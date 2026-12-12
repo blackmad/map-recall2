@@ -5,6 +5,8 @@
 import { compileStorefront } from './storefronts.js';
 import { STOREFRONT_SPECS } from './storefrontSpecs.js';
 import { STOREFRONT_WALLS } from './storefrontWalls.generated.js';
+import { STOREFRONT_SPEC_FIT } from './storefrontSpecFit.generated.js';
+import { fitSpec, specFitOn, type FrontSpecStamp } from './storefrontSpecFit.js';
 import { along, arch, lettering, stripedAwning, type Front, type FrontBox } from './landmarkFronts.js';
 
 const span = (xs: number[], half: number) => xs.flatMap(x => [x - half, x + half]);
@@ -384,9 +386,16 @@ export const FRONTS: Record<string, Front> = { bijenkorf: BIJENKORF, beurs: BEUR
   'massimo-pretorius': MASSIMO_PRETORIUS, 'massimo-janhanzen': MASSIMO_JAN_HANZEN, 'massimo-ostade': MASSIMO_OSTADE };
 
 /** Hand-tuned storefronts from one-line specs (storefrontSpecs.ts), on their reference walls. */
+// Lane chain-fronts-specs-20261212 (`?specFit=0` off, storefrontSpecFit.ts): a spec keeps to its own stretch and its
+// host's ground storey; its pand carries the drawn span (`frontSpec`) so the decorator can let the other shops draw.
+const SPEC_STAMP = new Map<Front, FrontSpecStamp>();
 export const STOREFRONT_BY_SLUG: ReadonlyMap<string, Front> = new Map(Object.entries(STOREFRONT_SPECS).flatMap(([slug, spec]) => {
   const wall = STOREFRONT_WALLS[slug];
-  return spec && wall ? [[slug, compileStorefront(slug, spec, wall)] as const] : [];
+  if (!spec || !wall) return [];
+  if (!specFitOn()) return [[slug, compileStorefront(slug, spec, wall)] as const];
+  const fit = STOREFRONT_SPEC_FIT[slug], front = compileStorefront(slug, fit ? fitSpec(spec, fit) : spec, wall);
+  if (front.storefront) SPEC_STAMP.set(front, [wall.start[0], wall.start[1], wall.end[0], wall.end[1], front.outline[0][0] / wall.lengthM, front.outline[front.outline.length - 1][0] / wall.lengthM, slug]);
+  return [[slug, front] as const];
 }));
 export const STOREFRONT_FRONTS: readonly Front[] = [...STOREFRONT_BY_SLUG.values()];
 export const FRONT_LIST: readonly Front[] = [...Object.values(FRONTS), ...STOREFRONT_FRONTS];
@@ -407,6 +416,7 @@ export function decorateFront<T extends GeoFeature>(feature: T): T {
   const height = Number(feature.properties.height);
   const capped = front.bodyTopM != null && Number.isFinite(height) ? Math.min(height, front.bodyTopM) : height;
   // A storefront leaves its building alone: generic upper storeys, own height and colour.
-  if (front.storefront) return { ...feature, properties: { ...feature.properties, frontCarrier: front.name, ...(front.carrierHex ? { colour: front.carrierHex, sideColour: front.carrierHex } : {}) } };
+  const stamp = SPEC_STAMP.get(front);
+  if (front.storefront) return { ...feature, properties: { ...feature.properties, frontCarrier: front.name, ...(front.carrierHex ? { colour: front.carrierHex, sideColour: front.carrierHex } : {}), ...(stamp ? { frontSpec: stamp } : {}) } };
   return { ...feature, properties: { ...feature.properties, frontCarrier: front.name, height: capped, sideColour: front.hex, colour: front.hex } };
 }

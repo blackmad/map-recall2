@@ -8,10 +8,10 @@
     "id": "chunk-face-nassau-162289",
     "category": "street-survey",
     "name": "face-nassau-162289",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.glb?asset=2cd430bf575f9014",
-    "sha256": "2cd430bf575f9014faa47d7f59210c5e7cc3d73b581238613b2c2c91f266373a",
-    "bytes": 1035860,
-    "triangles": 46836,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.glb?asset=91d5dc221791bfc4",
+    "sha256": "91d5dc221791bfc4a5f953fc6263c7b589aef8c3562a905b99ffdc548a374ba4",
+    "bytes": 1036116,
+    "triangles": 46848,
     "primitives": 34,
     "instance": {
      "anchor": [
@@ -2163,7 +2163,7 @@
         2.976
        ]
       },
-      "triangles": 1236,
+      "triangles": 1248,
       "ranges": [
        {
         "primitive": 11,
@@ -2188,12 +2188,12 @@
        {
         "primitive": 26,
         "firstTriangle": 19376,
-        "triangleCount": 668
+        "triangleCount": 674
        },
        {
         "primitive": 27,
         "firstTriangle": 5208,
-        "triangleCount": 12
+        "triangleCount": 18
        },
        {
         "primitive": 29,
@@ -2214,16 +2214,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.kr.glb?asset=804cb1c8178359d2",
-     "sha256": "804cb1c8178359d2ddbf4b6ddbf9d85f10b4fb175338ed399f7fad659d70ffcc",
-     "bytes": 1045504,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.kr.glb?asset=7665d436338cab92",
+     "sha256": "7665d436338cab92ed9570c9d8ba497bae25694fd09b425e6bce1a16f48b0b30",
+     "bytes": 1045540,
      "triangles": 46844,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "2cd430bf575f9014",
+     "sourceHash": "91d5dc221791bfc4",
      "buildVersion": 4,
-     "bytes": 38116,
+     "bytes": 38144,
      "triangles": 1500
     }
    }

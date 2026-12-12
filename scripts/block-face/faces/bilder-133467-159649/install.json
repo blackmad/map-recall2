@@ -8,9 +8,9 @@
     "id": "chunk-face-bilder-133467-159649",
     "category": "street-survey",
     "name": "face-bilder-133467-159649",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-133467-159649.glb?asset=b2f36dee8418141c",
-    "sha256": "b2f36dee8418141c0fba501ff59d68350a0bbbcb968dea6da1e716ed7aeed169",
-    "bytes": 134460,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-133467-159649.glb?asset=f76ef4409179d1e3",
+    "sha256": "f76ef4409179d1e31bc6aa898589554701c87a5bb2558effeea7e408bb5bb7aa",
+    "bytes": 134496,
     "triangles": 5210,
     "primitives": 15,
     "instance": {
@@ -365,9 +365,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "b2f36dee8418141c",
+     "sourceHash": "f76ef4409179d1e3",
      "buildVersion": 4,
-     "bytes": 39320,
+     "bytes": 39348,
      "triangles": 1498
     }
    }

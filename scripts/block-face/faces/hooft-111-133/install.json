@@ -8,9 +8,9 @@
     "id": "chunk-face-hooft-111-133",
     "category": "street-survey",
     "name": "face-hooft-111-133",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-111-133.glb?asset=b4c8aeb7912a3ca4",
-    "sha256": "b4c8aeb7912a3ca43f90de2fd4c537034bc08929c3a1ede6bff79ef8c78f0819",
-    "bytes": 474952,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-111-133.glb?asset=bd97d797926393f4",
+    "sha256": "bd97d797926393f446a4313dd3283d1a397f0605bbf5a69efe1441fd98756b46",
+    "bytes": 475268,
     "triangles": 19430,
     "primitives": 52,
     "instance": {
@@ -1487,9 +1487,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "b4c8aeb7912a3ca4",
+     "sourceHash": "bd97d797926393f4",
      "buildVersion": 4,
-     "bytes": 48208,
+     "bytes": 48444,
      "triangles": 1476
     }
    }

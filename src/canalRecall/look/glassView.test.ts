@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { cityProgramKey, createCityLookMaterial, createCityUniforms, glassViewOn, variantDefines, variantKey, type CityVariant } from './cityLook.ts';
-import { GLASS_ENV_LINEAR, GLASS_REFLECT, GLASS_REFLECT_GLSL, GLASS_VIEW, GLASS_VIEW_GLSL, GLASS_VIEW_CURTAIN_LINEAR, GLASS_VIEW_INTERIOR_LINEAR, GLASS_VIEW_NET_LINEAR, GLASS_VIEW_ROLLER_LINEAR, PANE_NONE, glassViewCoverInto, glassViewEnabled, glassViewEnvInto, glassViewInteriorInto, glassViewInto, glassViewKind, glassViewR, glassViewState, glassViewTilt, type PaneAt } from './glassReflect.ts';
+import { GLASS_VIEW_DEFAULT, GLASS_ENV_LINEAR, GLASS_REFLECT, GLASS_REFLECT_GLSL, GLASS_VIEW, GLASS_VIEW_GLSL, GLASS_VIEW_CURTAIN_LINEAR, GLASS_VIEW_INTERIOR_LINEAR, GLASS_VIEW_NET_LINEAR, GLASS_VIEW_ROLLER_LINEAR, PANE_NONE, glassViewCoverInto, glassViewEnabled, glassViewEnvInto, glassViewInteriorInto, glassViewInto, glassViewKind, glassViewR, glassViewState, glassViewTilt, type PaneAt } from './glassReflect.ts';
 import { WINDOW_SDF_GLSL, windowSdfGlsl } from './windowSdf.ts';
 
 const compiled = (m: any) => {
@@ -30,24 +30,43 @@ const describe = (v: CityVariant) => {
   return { key: m.customProgramCacheKey?.() ?? `unlit|${variantKey(v)}`, vkey: variantKey(v), defines: JSON.stringify(m.defines), uniforms: Object.keys(s.uniforms).sort().join(','), vs: s.vertexShader, fs: s.fragmentShader };
 };
 
-test('flag: off by default in the lane; ?glassView=1, the global or GLASS_VIEW=1 turn it on', () => {
+test('flag: on by default since 2026-12-12 (owner approved); ?glassView=0, the global or GLASS_VIEW=0 turn it off', () => {
+  assert.equal(GLASS_VIEW_DEFAULT, true);
   withFlag(undefined, () => {
-    assert.equal(glassViewEnabled(''), false);
+    assert.equal(glassViewEnabled(''), true);
+    assert.equal(glassViewEnabled('?cityLook=1'), true);
     assert.equal(glassViewEnabled('?glassView=0'), false);
     assert.equal(glassViewEnabled('?cityLook=1&glassView=1'), true);
+    // No page (Node): the env decides, on unless GLASS_VIEW=0.
+    const env = process.env.GLASS_VIEW;
+    try {
+      delete process.env.GLASS_VIEW; assert.equal(glassViewEnabled(), true);
+      process.env.GLASS_VIEW = '0'; assert.equal(glassViewEnabled(), false);
+      process.env.GLASS_VIEW = '1'; assert.equal(glassViewEnabled(), true);
+    } finally { if (env === undefined) delete process.env.GLASS_VIEW; else process.env.GLASS_VIEW = env; }
   });
   withFlag(true, () => assert.equal(glassViewEnabled(), true));
   withFlag(false, () => assert.equal(glassViewEnabled(), false));
 });
 
-test('flag off: shader text, program keys, defines and uniforms are the shipped ones', () => {
+test('default: the unset flag draws the view (the same programs as the flag on)', () => {
+  for (const v of VARIANTS) assert.deepEqual(withFlag(undefined, () => describe(v)), withFlag(true, () => describe(v)), variantKey(v));
+  withFlag(undefined, () => {
+    assert.equal(cityProgramKey({ lit: true, kind: 'slot' }), 'city-look-v4|lit|slot|gview');
+    assert.equal(cityProgramKey({ lit: true, kind: 'chunk', windows: true, farWindows: true }), 'city-look-v4|lit|chunk|wsdf2|fwin|gview');
+    // Where the view does not apply (unlit, no analytic windows, records, tagged reflective glass), the shipped key.
+    assert.equal(cityProgramKey({ lit: true, kind: 'chunk' }), 'city-look-v4|lit|chunk');
+  });
+});
+
+test('flag off (global false): shader text, program keys, defines and uniforms are the shipped ones', () => {
   // The window module's constant is the off text of the new function.
   assert.equal(windowSdfGlsl(false), WINDOW_SDF_GLSL);
   assert.doesNotMatch(WINDOW_SDF_GLSL, /cityGlassK|cityGlassOff/);
-  withFlag(undefined, () => {
+  withFlag(false, () => {
     for (const v of VARIANTS) {
       const off = describe(v), explicit = describe({ ...v, glassView: false });
-      assert.deepEqual(off, explicit, `${variantKey(v)}: the unset flag is the off text`);
+      assert.deepEqual(off, explicit, `${variantKey(v)}: the page flag off is the off text`);
       assert.doesNotMatch(off.fs, /cityGlassView|cityGlassK|CITY_GLASS_VIEW|CITY_GLASS_DEBUG/, `${variantKey(v)}: no view code`);
       assert.doesNotMatch(off.key + off.vkey + off.defines, /gview|gdbg|GLASS_VIEW|GLASS_DEBUG/, `${variantKey(v)}: no view key or define`);
     }
@@ -58,7 +77,7 @@ test('flag off: shader text, program keys, defines and uniforms are the shipped 
 });
 
 test('flag on: lit chunks with analytic windows and lit slot meshes take their own program; everything else is unchanged', () => {
-  const on = (v: CityVariant) => withFlag(true, () => describe(v)), off = (v: CityVariant) => withFlag(undefined, () => describe(v));
+  const on = (v: CityVariant) => withFlag(true, () => describe(v)), off = (v: CityVariant) => withFlag(false, () => describe(v));
   for (const v of VARIANTS) {
     const a = off(v), b = on(v), applies = withFlag(true, () => glassViewOn(v));
     assert.equal(applies, v.lit && !(v.records && v.kind === 'chunk') && !(v.reflect && v.kind === 'slot') && (v.kind === 'slot' || !!v.windows), `${variantKey(v)}: where it applies`);
@@ -68,7 +87,7 @@ test('flag on: lit chunks with analytic windows and lit slot meshes take their o
     assert.deepEqual(JSON.parse(b.defines), { ...JSON.parse(a.defines), CITY_GLASS_VIEW: '' });
     assert.equal(b.uniforms, a.uniforms, 'no new uniform');
     assert.equal(b.vs, a.vs, 'the vertex stage is shared');
-    assert.match(b.fs, /cityGlassView\(normalize\(\(vec4\(normal, 0\.0\) \* viewMatrix\)\.xyz\), normalize\(\(vec4\(vViewPosition, 0\.0\) \* viewMatrix\)\.xyz\), cityGlassId, cityQa, cityGlassPx, cityGround, cityGlassMuntin\) \* cityGlassK/);
+    assert.match(b.fs, /cityGlassView\(normalize\(\(vec4\(normal, 0\.0\) \* viewMatrix\)\.xyz\), normalize\(\(vec4\(vViewPosition, 0\.0\) \* viewMatrix\)\.xyz\), cityGlassId, (cityGlassHouse, cityGlassPaneM, )?cityQa, cityGlassPx, cityGround, cityGlassMuntin\) \* cityGlassK/);
     assert.match(b.fs, /diffuseColor\.rgb \*= 1\.0 - cityGlassK;/);
     // Arithmetic only: the view adds no texture fetch.
     const fetches = (s: string) => (s.match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
@@ -76,7 +95,8 @@ test('flag on: lit chunks with analytic windows and lit slot meshes take their o
   }
   // Program count: the variants map one-to-one, so the set of programs is the same size on and off.
   const keys = (flag: boolean | undefined) => new Set(VARIANTS.filter(v => v.lit).map(v => withFlag(flag, () => cityProgramKey(v))));
-  assert.equal(keys(true).size, keys(undefined).size);
+  assert.equal(keys(true).size, keys(false).size);
+  assert.equal(keys(undefined).size, keys(false).size);
 });
 
 test('flagged variant pins: the chunk program draws black glass and keeps its share; the slot program picks the stock glass layer', () => {

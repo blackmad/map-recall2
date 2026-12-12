@@ -5,6 +5,7 @@
 //   PW_PORT=4494 BUNDLES_DIR=<bundles> SHOP_FRAMES_JOB=<OUT>/job.json \
 //     bash /tmp/canal-pw.sh npx playwright test tests/e2e/shop-interiors-frames.spec.ts --project=desktop --workers=1
 //   npx tsx scripts/shop-interiors/frames.ts sheet       # photo | today | with, one row per pose
+//   npx tsx scripts/shop-interiors/frames.ts prep-notes  # NOTE_POSES (David's ride poses, no panorama) as the job
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import sharp from 'sharp';
 import { captureYear, listPanoramas, orderRecencyFirst, pickRecencyFirst } from '../panoramas/pick.ts';
@@ -81,8 +82,64 @@ export const CORNER_POSES: typeof SHOP_POSES = [
 export const FEEDBACK_POSES: typeof SHOP_POSES = [
   { key: 'hudsonhof-085815', label: 'Hudsonhof return, evertsen-91-135 (pand 0363100012085815): residential, no Dirk', target: [4.852278, 52.370011], minM: 8, maxM: 30, lookDownDeg: 6 },
   { key: 'club204-ccd27292', label: 'ccd27292 Club 204, Overtoom (cut painted cells)', target: [4.860215, 52.359165], minM: 6, maxM: 18, lookDownDeg: 6 },
+  // Lane shop-glass-20261212 (feedback cluster A, round-48 regressions; shopCellRooms.ts): the subject of each note. The
+  // exact ride poses are NOTE_POSES below (`frames.ts prep-notes`).
+  { key: 'salsa-d4e8e0ab', label: 'd4e8e0ab Salsa Shop, Amstelstraat (room with no glass)', target: [4.89990, 52.36588], minM: 4, maxM: 16, lookDownDeg: 6 },
+  { key: 'amstelstraat-de1c32da', label: 'de1c32da / 60832119 Amstelstraat (no glass; half window)', target: [4.89947, 52.36592], minM: 4, maxM: 16, lookDownDeg: 6 },
+  { key: 'paardenstraat-bdf1d78b', label: 'bdf1d78b Paardenstraat, Amsterdamsche Bank (black cells)', target: [4.89800, 52.36650], minM: 4, maxM: 20, lookDownDeg: 6 },
+  { key: 'regulier-969841cf', label: '969841cf Reguliersbreestraat corner (black curved ground floor)', target: [4.89535, 52.36628], minM: 6, maxM: 25, lookDownDeg: 6 },
+  { key: 'rokin-e38c6002', label: 'e38c6002 Rokin, Tours Tickets / Capisoft (blurry interior)', target: [4.89220, 52.37120], minM: 4, maxM: 18, lookDownDeg: 6 },
+  { key: 'dam-2a6c7f00', label: '2a6c7f00 Dam, curved shop room (camera inside)', target: [4.89290, 52.37370], minM: 3, maxM: 15, lookDownDeg: 6 },
+  { key: 'damstraat-8396709d', label: '8396709d Damstraat (black block of shop windows)', target: [4.89540, 52.37225], minM: 4, maxM: 20, lookDownDeg: 6 },
+  { key: 'renes-028002dc', label: "028002dc Rene's Croissants (internal partition)", target: [4.89455, 52.37195], minM: 3, maxM: 15, lookDownDeg: 6 },
+  { key: 'hugo-cdcf78a1', label: 'cdcf78a1 2e Hugo de Grootstraat (half window)', target: [4.87360, 52.37478], minM: 4, maxM: 16, lookDownDeg: 6 },
+  { key: 'houthavens-aab904f3', label: 'aab904f3 Barentszstraat, Houthavens (black windows at distance)', target: [4.87847, 52.39166], minM: 6, maxM: 30, lookDownDeg: 4 },
+  // Lane chain-fronts-specs-20261212 (chainFrontOnce.ts, storefrontSpecFit.ts, hotelFront.ts): David's 12-12 notes.
+  { key: 'ah-westermarkt-4bbb6778', label: '4bbb6778 AH Westermarkt: blocky AH and white logo panel over the real logo (old chain fascia)', target: [4.883929, 52.373908], minM: 6, maxM: 20, lookDownDeg: 6 },
+  { key: 'ah-fhs-4d040a66', label: '4d040a66 AH Frederik Hendrikstraat: white bars round the logo (old chain logo panel)', target: [4.873603, 52.375525], minM: 6, maxM: 20, lookDownDeg: 6 },
+  { key: 'salvo-093d1931', label: '093d1931 / eccff7f9 Salvo Italian under the De Aardige Pers spec, 2e Hugo de Grootstraat 9', target: [4.874401, 52.374182], minM: 6, maxM: 20, lookDownDeg: 6 },
+  { key: 'el-torado-5b5469d3', label: '5b5469d3 El Torado spec over the first-floor windows, Reguliersbreestraat', target: [4.894716, 52.366691], minM: 6, maxM: 20, lookDownDeg: 4 },
+  { key: 'kemang-097185b4', label: '097185b4 KEMANG: minimarket template (OSM shop=convenience), not a spec', target: [4.87337, 52.374677], minM: 6, maxM: 20, lookDownDeg: 6 },
+  { key: 'el-fath-2f926fff', label: '2f926fff EL FATH: minimarket template (OSM shop=convenience), really a butcher/greengrocer', target: [4.873106, 52.375622], minM: 6, maxM: 20, lookDownDeg: 6 },
+  { key: 'hema-1fcd668d', label: '1fcd668d HEMA unit beside the AH row, Haarlemmerplein 10 (chain units)', target: [4.884634, 52.384728], minM: 6, maxM: 25, lookDownDeg: 6 },
+  { key: 'balraj-68427cca', label: '68427cca Balraj spec and the OMA S FRIET frites unit, Haarlemmerdijk', target: [4.888496, 52.382024], minM: 6, maxM: 20, lookDownDeg: 6 },
+  { key: 'sweets-fb253929', label: 'fb253929 SWEETS bridge-keeper house drawn as a glazed hotel shopfront, Nassauplein', target: [4.881911, 52.385101], minM: 8, maxM: 25, lookDownDeg: 4 },
+  { key: 'stach-82f80a53', label: '82f80a53 STACH corner, Haarlemmerstraat (corner pier, not changed by this lane)', target: [4.889647, 52.381383], minM: 6, maxM: 20, lookDownDeg: 6 },
+  { key: 'tea-stories-df2059f4', label: 'df2059f4 Tea Stories corner, Haarlemmerdijk (dark chamfer, not changed by this lane)', target: [4.886135, 52.383332], minM: 6, maxM: 20, lookDownDeg: 6 },
+
 ];
-const POSE_SET = ({ feedback: FEEDBACK_POSES, notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES, corner: CORNER_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES;
+
+/**
+ * Lane shop-glass-20261212: David's ride poses for the notes above, as he stood. The note's `context.mapCenter` is the
+ * camera's look-ahead point, `camera - player` game px (3 per m, y south) ahead of the rider: the rider is mapCenter less
+ * that; the heading is player.angle + 90 deg. His frames are first person. `frames.ts prep-notes` writes a job of these with
+ * no panorama, for in-game before | after frames.
+ */
+export const NOTE_POSES: Array<{ key: string; label: string; lngLat: [number, number]; headingDeg: number }> = [
+  { key: 'd4e8e0ab', label: 'd4e8e0ab Salsa Shop, Amstelstraat: "looks bad" (room, no glass)', lngLat: [4.89979, 52.366177], headingDeg: 160.0 },
+  { key: 'de1c32da', label: 'de1c32da / 60832119 Amstelstraat: "why no glass?" / "weird half window"', lngLat: [4.899454, 52.366215], headingDeg: 184.2 },
+  { key: 'bdf1d78b', label: 'bdf1d78b Paardenstraat: "why black?"', lngLat: [4.898158, 52.366225], headingDeg: 340.7 },
+  { key: '969841cf', label: '969841cf Reguliersbreestraat: "awful black/blank corner"', lngLat: [4.895862, 52.36624], headingDeg: 271.5 },
+  { key: 'e38c6002', label: 'e38c6002 Rokin: "blurry interior"', lngLat: [4.892775, 52.371404], headingDeg: 251.5 },
+  { key: '2a6c7f00', label: '2a6c7f00 Dam: "weird when I\'m close"', lngLat: [4.892696, 52.37343], headingDeg: 21.9 },
+  { key: '8396709d', label: '8396709d Damstraat: "poking out the edges, totally black"', lngLat: [4.894915, 52.372151], headingDeg: 72.6 },
+  { key: '028002dc', label: '028002dc Rene\'s Croissants: "internal partition"', lngLat: [4.894759, 52.372222], headingDeg: 204.9 },
+  { key: 'cdcf78a1', label: 'cdcf78a1 2e Hugo de Grootstraat: "half window"', lngLat: [4.873123, 52.374721], headingDeg: 81.5 },
+  { key: 'aab904f3', label: 'aab904f3 Barentszstraat, Houthavens: "black at this draw distance"', lngLat: [4.878784, 52.391612], headingDeg: 276.8 },
+];
+
+/** `prep-notes`: a job of NOTE_POSES (no panorama) at 1440 x 900 dpr 2, for the spec's variants. */
+function prepNotes(): void {
+  mkdirSync(OUT, { recursive: true });
+  const poses = NOTE_POSES.map(n => {
+    const rd = lngLatToRd(n.lngLat[0], n.lngLat[1]);
+    const pose: FramePose = { rd: { x: rd[0], y: rd[1] }, lngLat: n.lngLat, eyeHeightM: PANO_EYE_HEIGHT_M, cameraNap: null, headingDeg: n.headingDeg, lookDownDeg: 6, vfovDeg: FPS_FOV_DEG, width: W, height: H, clipped: [] };
+    return { key: n.key, label: n.label, lngLat: n.lngLat, headingDeg: n.headingDeg, fps: fpsFor(pose), pano: 'none', panoTime: '----------', distanceM: 0 };
+  });
+  writeFileSync(`${OUT}/job.json`, JSON.stringify({ out: OUT, width: W, height: H, dpr: 2, poses, variants: VARIANTS }, null, 1));
+  console.log(`wrote ${OUT}/job.json (${poses.length} poses)`);
+}
+const POSE_SET = (({ feedback: FEEDBACK_POSES, notes: SHOP_POSES, closer: CLOSER_POSES, perf: PERF_POSES, late: LATE_POSES, block: BLOCK_POSES, ground: GROUND_POSES, model: MODEL_POSES, corner: CORNER_POSES } as Record<string, typeof SHOP_POSES>)[process.env.SHOP_FRAMES_SET ?? 'notes'] ?? SHOP_POSES).filter(p => !process.env.SHOP_FRAMES_KEYS || process.env.SHOP_FRAMES_KEYS.split(',').includes(p.key));
 
 type Pano = { pano_id: string; timestamp: string; geometry: { coordinates: [number, number, number] }; tags?: string[]; _links: any };
 const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
@@ -141,18 +198,20 @@ async function sheet(): Promise<void> {
   const job = JSON.parse(readFileSync(`${OUT}/job.json`, 'utf8'));
   const pw = 720, ph = 450, gap = 6, rows: Buffer[] = [];
   for (const p of job.poses) {
-    const names = Object.keys(job.variants), files = [`${OUT}/${p.key}-photo.png`, ...names.map(n => `${OUT}/${p.key}-${n}.png`)];
+    // A note pose (prep-notes) has no panorama: its row is the variants alone.
+    const photo = existsSync(`${OUT}/${p.key}-photo.png`) ? [`${OUT}/${p.key}-photo.png`] : [];
+    const names = Object.keys(job.variants), files = [...photo, ...names.map(n => `${OUT}/${p.key}-${n}.png`)];
     if (!files.every(existsSync)) { console.log(`${p.key}: missing frames`); continue; }
-    const caps = [`panorama ${p.pano} ${p.panoTime.slice(0, 10)} (CC BY 4.0) | ${p.label}`, ...names.map(n => `${n}: ?engine=own&cam=fps${job.variants[n]}`)];
+    const caps = [...(photo.length ? [`panorama ${p.pano} ${p.panoTime.slice(0, 10)} (CC BY 4.0) | ${p.label}`] : []), ...names.map((n, i) => `${!photo.length && !i ? `${p.label} | ` : ''}${n}: ?engine=own&cam=fps${job.variants[n]}`)];
     const panels = await Promise.all(files.map((f, i) => label(f, caps[i], pw, ph)));
     const row = await sharp({ create: { width: pw * files.length + gap * (files.length - 1), height: ph, channels: 3, background: '#111' } }).composite(panels.map((input, i) => ({ input, left: i * (pw + gap), top: 0 }))).jpeg({ quality: 86 }).toBuffer();
     writeFileSync(`${OUT}/row-${p.key}.jpg`, row);
     rows.push(row);
   }
-  const total = rows.length * ph + (rows.length - 1) * gap, cols = 1 + Object.keys(job.variants).length;
+  const total = rows.length * ph + (rows.length - 1) * gap, cols = (job.poses.some((p: { key: string }) => existsSync(`${OUT}/${p.key}-photo.png`)) ? 1 : 0) + Object.keys(job.variants).length;
   await sharp({ create: { width: pw * cols + gap * (cols - 1), height: total, channels: 3, background: '#111' } }).composite(rows.map((input, i) => ({ input, left: 0, top: i * (ph + gap) }))).jpeg({ quality: 84 }).toFile(`${OUT}/sheet.jpg`);
   console.log(`wrote ${OUT}/sheet.jpg (${rows.length} rows)`);
 }
 
 const cmd = process.argv[2];
-if (cmd === 'prep') await prep(); else if (cmd === 'sheet') await sheet(); else console.log('usage: frames.ts prep | sheet');
+if (cmd === 'prep') await prep(); else if (cmd === 'prep-notes') prepNotes(); else if (cmd === 'sheet') await sheet(); else console.log('usage: frames.ts prep | prep-notes | sheet');

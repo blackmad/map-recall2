@@ -1,4 +1,6 @@
 // node --import tsx --test src/canalRecall/look/glassReflect.test.ts
+// Pins the draw without glass with a view (on by default since 2026-12-12): first, before the modules read the flag.
+import '../testing/glassViewOff.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';

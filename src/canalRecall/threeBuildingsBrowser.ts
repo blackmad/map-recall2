@@ -93,7 +93,7 @@ import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX } from './nearRooms.js';
-import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn } from './shopCellRooms.js';
+import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase } from './modelFronts.js';
 import { shop3dInteriorsOn } from './shopProps/flags.js';
 import { DETAIL_LEAD_M, DETAIL_LEAD_M_TOUCH, DETAIL_MAX_TILES, DETAIL_MAX_TILES_TOUCH, detailBlock, ringDistanceToTile, type DetailBlock } from './detailRing.js';
@@ -142,7 +142,9 @@ function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<strin
       if (!f.properties.shopTemplate) continue;
       const rk = roomTileOfFeature(f);
       if (rk && tiles.has(rk)) add(ROOMS_PREFIX + rk, f);
-      // The cell-room tier (shopCellRooms.ts): the store's cell rooms, by its footprint centre's z20 tile.
+      // The cell-room tier (shopCellRooms.ts): the store's cell rooms, by its footprint centre's z20 tile; with
+      // `?cellRoomCells` in every near z20 tile its rings touch (each chunk builds the cells whose glass is in its tile).
+      if (cellTiles.size && cellRoomCellsOn()) { for (const ck of cellRoomTilesOfFeature(f)) if (cellTiles.has(ck)) add(CELL_ROOMS_PREFIX + ck, f); continue; }
       const ck = cellTiles.size ? cellRoomTileOfFeature(f) : null;
       if (ck && cellTiles.has(ck)) add(CELL_ROOMS_PREFIX + ck, f);
     }
@@ -154,7 +156,18 @@ function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<strin
 }
 /** A near-room tier chunk: a shop's template rooms (`rooms:`) or a store's cell rooms (`cellrooms:`). */
 /** A pane range's building id (`<id>:pane`, `<id>:cellpane`), or null for any other range. */
-const paneBase = (id: string): string | null => id.endsWith(PANE_SUFFIX) ? id.slice(0, -PANE_SUFFIX.length) : id.endsWith(CELL_PANE_SUFFIX) ? id.slice(0, -CELL_PANE_SUFFIX.length) : null;
+const paneBase = (id: string): string | null => id.endsWith(PANE_SUFFIX) ? id.slice(0, -PANE_SUFFIX.length) : cellPaneBase(id);
+/** `?cellRoomCells`: a chunk's per-tile cell pane ranges by building id (`<id>:cellpane@<x>/<y>`), indexed once per ranges map. */
+const tilePaneIndex = new WeakMap<Map<string, unknown>, Map<string, string[]>>();
+function tilePanesOf(ranges: Map<string, unknown>, id: string): readonly string[] {
+  let index = tilePaneIndex.get(ranges);
+  if (!index) {
+    index = new Map();
+    for (const k of ranges.keys()) { if (!k.includes(CELL_PANE_SUFFIX + '@')) continue; const base = cellPaneBase(k)!; const l = index.get(base); if (l) l.push(k); else index.set(base, [k]); }
+    tilePaneIndex.set(ranges, index);
+  }
+  return index.get(id) ?? [];
+}
 const isRoomKey = (key: string): boolean => key.startsWith(ROOMS_PREFIX) || key.startsWith(CELL_ROOMS_PREFIX);
 const chunkMode = (key: string): 'walls' | 'extras' | 'coarse' | 'rooms' | 'cellRooms' => key.startsWith(EXTRAS_PREFIX) ? 'extras' : key.startsWith(ROOMS_PREFIX) ? 'rooms' : key.startsWith(CELL_ROOMS_PREFIX) ? 'cellRooms' : key.startsWith(COARSE_PREFIX) ? 'coarse' : 'walls';
 /**
@@ -2160,7 +2173,7 @@ export class ThreeBuildings {
       this.busy.set(w, key);
       const mode = this.modeFor(key), special = isKitKey(key) || key.startsWith(BOAT_PREFIX);
       // `?terraceRows=1` (terraceRows.ts): the worker cannot read the page's query, so the job carries the flag.
-      pool.post(w, { key, gen, ...options, features: source, mode, shellRoofs: true, ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }), ...(kitMergeOn() ? {} : { kitMerge: false }), ...(pavilionsOn() ? {} : { pavilions: false }),
+      pool.post(w, { key, gen, ...options, features: source, mode, shellRoofs: true, ...(mode === 'cellRooms' && cellRoomCellsOn() ? { cellTile: key.slice(CELL_ROOMS_PREFIX.length) } : {}), ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }), ...(kitMergeOn() ? {} : { kitMerge: false }), ...(pavilionsOn() ? {} : { pavilions: false }),
         ...(mode === 'walls' && !special && this.recordChunks() ? { facadeRecord: { specBase: houseSpecsBase() } } : {}),
         special: isKitKey(key) ? 'kits' : key.startsWith(BOAT_PREFIX) ? 'boats' : undefined,
         boats: key.startsWith(BOAT_PREFIX) ? this.boatTiles.get(key.slice(BOAT_PREFIX.length)) ?? [] : undefined,
@@ -2171,7 +2184,7 @@ export class ThreeBuildings {
     const options = { surveyedEnvelopeData: this.surveyedEnvelopeTransport.envelopes, surveyedEnvelopeRevision: this.surveyedEnvelopeTransport.revision, look: this.look, streets: this.streetsFor(source), profiles: this.appearanceProfiles, contextFeatures: this.contextGroups.get(key) ?? this.contextFor(source), appearanceRevision: this.appearanceRevision, hostOpenings: this.openingsFor(key, source), hostOpeningRevision: this.openingRevision(key, source) };
     const result = isKitKey(key) ? {chunk:this.buildKits(source),boundParentIds:[]}
       : key.startsWith(BOAT_PREFIX) ? {chunk:this.buildBoats(key.slice(BOAT_PREFIX.length)),boundParentIds:[]}
-      : buildTransportedEnvelopeChunk(source,{...options,mode:this.modeFor(key),shellRoofs:true});
+      : buildTransportedEnvelopeChunk(source,{...options,mode:this.modeFor(key),shellRoofs:true,...(key.startsWith(CELL_ROOMS_PREFIX) && cellRoomCellsOn() ? { cellTile: key.slice(CELL_ROOMS_PREFIX.length) } : {})});
     this.install(key, source, result.chunk, performance.now() - t0, options, result.boundParentIds);
   }
 
@@ -2391,6 +2404,7 @@ export class ThreeBuildings {
       if (this.groundBase && !job.key.startsWith(BOAT_PREFIX) && !job.lift) {
         const features = new Map<string, Feature>();
         for (const f of job.source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); } }
+        for (const r of job.chunk.ranges) { const base = r.id.includes(CELL_PANE_SUFFIX + '@') ? cellPaneBase(r.id) : null; const f = base !== null ? features.get(base) : undefined; if (f) features.set(r.id, f); }
         job.lift = { applied: new Map(), pending: new Set(job.chunk.ranges.map(r => r.id)), features };
         job.ranges = new Map(job.chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
         (job.lift as GroundLift & { todo?: string[] }).todo = [...job.lift.pending];
@@ -2442,6 +2456,7 @@ export class ThreeBuildings {
     if (!lift && this.groundBase && !key.startsWith(BOAT_PREFIX)) {
       const features = new Map<string, Feature>();
       for (const f of source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); } }
+      for (const r of chunk.ranges) { const base = r.id.includes(CELL_PANE_SUFFIX + '@') ? cellPaneBase(r.id) : null; const f = base !== null ? features.get(base) : undefined; if (f) features.set(r.id, f); }
       lift = { applied: new Map(), pending: new Set(chunk.ranges.map(r => r.id)), features };
       const ranges = new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
       this.applyGroundLift(chunk.positions, ranges, lift, Infinity, chunk.uvs ?? null);
@@ -2542,7 +2557,7 @@ export class ThreeBuildings {
     if (!entry.mesh) return;
     const attribute = entry.mesh.geometry.getAttribute('hidden');
     let touched = false;
-    for (const id0 of ids) for (const id of paneBase(id0) !== null || modelFrontBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX, id0 + MODEL_FRONT_SUFFIX]) {
+    for (const id0 of ids) for (const id of paneBase(id0) !== null || modelFrontBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX, id0 + MODEL_FRONT_SUFFIX, ...tilePanesOf(entry.ranges, id0)]) {
       const range = entry.ranges.get(id);
       if (!range) continue;
       // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): a bespoke model's shop board (`<id>:front`) draws only while
@@ -2781,7 +2796,8 @@ export class ThreeBuildings {
   private refreshRoomPanes(): void {
     const ids: string[] = [];
     for (const [key, entry] of this.chunks) if (key.startsWith(ROOMS_PREFIX) && entry.mesh) ids.push(...paneIdsOf(entry.ranges.keys()));
-    for (const [key, entry] of this.chunks) if (key.startsWith(CELL_ROOMS_PREFIX) && entry.mesh) ids.push(...cellPaneIdsOf(entry.ranges.keys()));
+    const tiled = cellRoomCellsOn();
+    for (const [key, entry] of this.chunks) if (key.startsWith(CELL_ROOMS_PREFIX) && entry.mesh) ids.push(...(tiled ? [...entry.ranges.keys()].map(id => cellPaneTileId(id, key.slice(CELL_ROOMS_PREFIX.length))) : cellPaneIdsOf(entry.ranges.keys())));
     this.setHidden('rooms-near', ids);
   }
 

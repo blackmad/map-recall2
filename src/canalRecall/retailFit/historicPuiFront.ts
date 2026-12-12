@@ -12,6 +12,7 @@
 // window), 'neon' (lit script letters on the wall over the pui). Every colour, pane grid and door side is a per-pand
 // read (historic-puis.json `front`, with its source); nothing here is a guess beyond the proportions below, which are
 // the six brown-bar crops' medians (artifacts/retail-fit/photos/puis).
+import { paneFillOn } from '../shopCellRooms.js';
 import type { Builder, RetailFrontInput } from '../retailFront.js';
 
 /** Round 6: 'none': the photo's pui carries no lettering; the kit draws its front and no name. */
@@ -84,6 +85,8 @@ export const PUI_KIT = {
   bandLetterM: 0.44, glassLetterM: 0.45, glassAt: 0.6, neonLetterM: 0.5, letterOutM: 0.02,
 } as const;
 
+/** `?paneFill` (shopCellRooms.ts): the reflection strip's two steps, as shares of the glass from its head. */
+export const PANE_FILL_REFLECT = [0.06, 0.14] as const;
 const DEFAULT_GLASS = '#2a2420', REFLECT = '#4a4a48', SKY = '#8c9196';
 const mix = (a: string, b: string, t: number) => { const p = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 function shade(hex: string, k: number): string {
@@ -176,9 +179,18 @@ export function historicPuiFront(b: Builder, host: HistoricPuiHost, input: Pick<
       // Panel inset lines on the plinth (one sunk panel per bay, its rim a step lighter).
       const i = K.panelInsetM;
       if (a1 - a0 > 2 * i + 0.2 && K.plinthM - K.sillM > 2 * i + 0.1) b.panel(a0 + i, a1 - i, K.plinthOutM + 0.005, base + i, sill - K.sillM - i, shade(plinth, 0.85));
-      const zr = glassTop - (glassTop - sill) * K.reflectShare;
-      b.panel(a0, a1, K.glassOutM, sill, zr, glass);
-      b.panel(a0, a1, K.glassOutM, zr, glassTop, mix(glass, REFLECT, 0.55));
+      if (paneFillOn()) {
+        // Lane shop-glass-20261212 (`?paneFill`, shopCellRooms.ts; "half window"): the reflection a soft two-step strip
+        // over the top PANE_FILL_REFLECT of the glass, not an opaque grey third.
+        const h = glassTop - sill, z1 = glassTop - h * PANE_FILL_REFLECT[0], z2 = glassTop - h * PANE_FILL_REFLECT[1];
+        b.panel(a0, a1, K.glassOutM, sill, z2, glass);
+        b.panel(a0, a1, K.glassOutM, z2, z1, mix(glass, REFLECT, 0.14));
+        b.panel(a0, a1, K.glassOutM, z1, glassTop, mix(glass, REFLECT, 0.3));
+      } else {
+        const zr = glassTop - (glassTop - sill) * K.reflectShare;
+        b.panel(a0, a1, K.glassOutM, sill, zr, glass);
+        b.panel(a0, a1, K.glassOutM, zr, glassTop, mix(glass, REFLECT, 0.55));
+      }
       if (!widest || a1 - a0 > widest[1] - widest[0]) widest = [a0, a1];
       let [cols, rows] = f.panes ?? [1, 1];
       cols = Math.max(1, Math.min(cols, Math.floor((a1 - a0) / K.minPaneM))); rows = Math.max(1, Math.min(rows, Math.floor((glassTop - sill) / K.minPaneM)));

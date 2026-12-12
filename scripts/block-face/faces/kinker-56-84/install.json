@@ -8,10 +8,10 @@
     "id": "chunk-face-kinker-56-84",
     "category": "street-survey",
     "name": "face-kinker-56-84",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-56-84.glb?asset=94f5b48fb0ee65eb",
-    "sha256": "94f5b48fb0ee65eb94a14f8d5e96defabaa1cc7aeae88e9f72c694049a1c4b18",
-    "bytes": 519264,
-    "triangles": 22934,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-56-84.glb?asset=09c329402bde2896",
+    "sha256": "09c329402bde2896234303dc3e6a27d5193b48a111d3b65a672123ebeb565135",
+    "bytes": 520344,
+    "triangles": 22954,
     "primitives": 35,
     "instance": {
      "anchor": [
@@ -28,7 +28,7 @@
       -24.154
      ],
      "max": [
-      30.904,
+      30.906,
       18.844,
       1
      ]
@@ -228,7 +228,7 @@
         0.176
        ]
       },
-      "triangles": 2916,
+      "triangles": 2924,
       "ranges": [
        {
         "primitive": 0,
@@ -258,12 +258,12 @@
        {
         "primitive": 16,
         "firstTriangle": 0,
-        "triangleCount": 1792
+        "triangleCount": 1796
        },
        {
         "primitive": 21,
         "firstTriangle": 0,
-        "triangleCount": 12
+        "triangleCount": 16
        },
        {
         "primitive": 23,
@@ -562,12 +562,12 @@
         -14.826
        ],
        "max": [
-        30.904,
+        30.906,
         18.844,
         1
        ]
       },
-      "triangles": 8912,
+      "triangles": 8924,
       "ranges": [
        {
         "primitive": 2,
@@ -597,12 +597,12 @@
        {
         "primitive": 17,
         "firstTriangle": 2832,
-        "triangleCount": 2276
+        "triangleCount": 2282
        },
        {
         "primitive": 18,
         "firstTriangle": 72,
-        "triangleCount": 48
+        "triangleCount": 54
        },
        {
         "primitive": 20,
@@ -653,17 +653,17 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-56-84.kr.glb?asset=c692876a9c1edda5",
-     "sha256": "c692876a9c1edda52b9a3644b4d506498ac49f27bb676685b14249df9d7f0df1",
-     "bytes": 524968,
-     "triangles": 23052,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-56-84.kr.glb?asset=c86b8af5c48012a7",
+     "sha256": "c86b8af5c48012a7c5b739ef76a567f51138e08fcc0d4c8771e3cd8c07d25331",
+     "bytes": 525636,
+     "triangles": 23056,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "94f5b48fb0ee65eb",
+     "sourceHash": "09c329402bde2896",
      "buildVersion": 4,
-     "bytes": 45600,
-     "triangles": 1441
+     "bytes": 46580,
+     "triangles": 1477
     }
    }
   }

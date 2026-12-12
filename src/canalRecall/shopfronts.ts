@@ -99,6 +99,10 @@ import { shopHostOn } from './groundFloor/synth.js';
 import { refinedTemplate } from './shopKinds2.js';
 import { shopTradesOn, tradedTemplate } from './shopTrades.js';
 import { modelFrontOf, modelFrontsOn } from './modelFronts.js';
+import { chainFrontOnceOn, chainUnitsOn, legacyChainFate, type ChainFate } from './chainFrontOnce.js';
+import { CHAIN_TEMPLATES, RETAIL_TEMPLATES } from './retailTemplates.js';
+import { RETAIL_CHAINS } from './retailChains.js';
+import { specBeside, specFitOn, type FrontSpecStamp, type UnitRow } from './storefrontSpecFit.js';
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
 let extract: ShopfrontExtract | null = null;
@@ -171,7 +175,7 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // Lane r25-d: a row only a span or the fill added is not there with `?shopSpan=0` / `?shopFill=0`.
   let row = (fsqRows.has(id) && !retailFsqOn()) || (spanRows.size && spanRows.has(id) && !shopSpanOn()) || (fillRows.size && fillRows.has(id) && !shopFillOn()) ? undefined : templates.buildings[id];
   const paint = templates.paint?.[id] ?? templates.prior?.[id];
-  const span = row && templates.spans && shopSpanOn() ? templates.spans[id] : undefined;
+  let span = row && templates.spans && shopSpanOn() ? templates.spans[id] : undefined;
   // Lane shop-tenant-data (`?shopStale=1`, retailStaleness.ts): a stale row draws its successor (template by name).
   const succ = row && templates.stale?.[id] && shopStaleAllows(id, staleSure) ? templates.stale[id] : undefined;
   if (succ) row = succ[4] === 1 ? [0, succ[1], succ[2], succ[3], 1] : [0, succ[1], succ[2], succ[3]];
@@ -179,6 +183,11 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   const trade = row && !succ && shopTradesOn() ? templates.trade?.[id] : undefined;
   const full = row && !succ && shopTradesOn() ? templates.names?.[id] : undefined;
   if (full && row) { const r = row.slice() as typeof row; r[3] = full; row = r; }
+  // Lane chain-fronts-specs-20261212 (`?specFit=0` off, storefrontSpecFit.ts): a storefront spec's pand keeps its other
+  // businesses, each over its own stretch beside the spec (Salvo Italian beside De Aardige Pers, note 093d1931).
+  const fp = feature.properties;
+  const beside = specFitOn() && Array.isArray(fp.frontSpec) && typeof fp.frontCarrier === 'string' && fp.shopTemplate === undefined ? specBeside(fp.frontCarrier, fp.frontSpec as FrontSpecStamp, templates.units?.[id] as UnitRow[] | undefined, row) : null;
+  if (beside) { row = beside.row as NonNullable<typeof row>; span = undefined; }
   // A compiled world-v1 cell arrives with its shopTemplate already stamped (scripts/world/pipeline.ts runs this decorator
   // at compile time), so the successor overrides that stamp; without the flag a stamped feature is left as it came.
   const name = row && (feature.properties.shopTemplate === undefined || succ || trade || full) ? succ?.[0] ?? refinedTemplate(tradedTemplate(templates.templates[row[0]], trade), templates.refine?.[id]) : undefined;
@@ -193,11 +202,14 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // Not keyed on `name`: a feature that arrives with its shopTemplate already stamped still takes its record.
   const gf = row && feature.properties.groundFloor === undefined ? groundFloorFor(id) : undefined;
   // Lane shop-host-fit (`?shopHost=1`): the pand's ground-floor units, each business its own piece of the street wall.
-  const units = name && !span && shopHostOn() ? templates.units?.[id]?.flatMap(u => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
+  const named = (u: readonly [number, number, number, number, number, string?]) => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : [];
+  // Batch 2 (chainFrontOnce.ts chainUnits, `?chainUnits=0` off): a pand whose units hold a chain besides its own row.
+  const chainUnit = !beside && name && !span && !shopHostOn() && chainUnitsOn() && row ? templates.units?.[id]?.some(u => (CHAIN_TEMPLATES as readonly string[]).includes(templates!.templates[u[0]]) && !(u[0] === row![0] && (u[5] ?? '') === (row![3] ?? ''))) : false;
+  const units = beside && name ? beside.units.flatMap(named) : name && !span && (shopHostOn() || chainUnit) ? templates.units?.[id]?.flatMap(u => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
   if (!name && !stamp && !gf) return feature;
   // Lane shop-interiors-20261211 (`?modelFronts=1`, modelFronts.ts): the board's foot where a bespoke model covers the pand.
   const modelFront = name && modelFrontsOn() ? modelFrontOf(id) : undefined;
-  return { ...feature, properties: { ...feature.properties, ...(modelFront !== undefined ? { modelFront } : {}), ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...((succ || full) && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
+  return { ...feature, properties: { ...feature.properties, ...(modelFront !== undefined ? { modelFront } : {}), ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(beside && name ? { shopBesideSpec: 1 } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...((succ || full) && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
 }
 
 /** Install the published extract; null removes it (every building falls back to the old random shops). */
@@ -224,6 +236,15 @@ function withShopAnchors<T extends GeoFeature>(feature: T): T {
   const at = shopAnchorsFor(String(feature.properties.id ?? ''));
   return at ? { ...feature, properties: { ...feature.properties, shopAnchors: at } } : feature;
 }
+const chainFates = new Map<string, ChainFate>();
+let chainFatesFor: ShopTemplateExtract | null = null;
+/** Lane chain-fronts-specs-20261212: what an old chain front with no retail row becomes (chainFrontOnce.ts), once per pand. */
+function chainFateOf(id: string, chain: [string, number, number]): ChainFate {
+  if (chainFatesFor !== templates) { chainFates.clear(); chainFatesFor = templates; }
+  let fate = chainFates.get(id);
+  if (!fate) chainFates.set(id, fate = legacyChainFate(id, chain[0], chain[1], chain[2], templates!.buildings, templates!.templates, RETAIL_TEMPLATES, RETAIL_CHAINS));
+  return fate;
+}
 function decorateShopfrontOnly<T extends GeoFeature>(feature: T): T {
   if (!extract) return decorateShopTemplate(feature);
   feature = decorateShopTemplate(feature);
@@ -234,7 +255,10 @@ function decorateShopfrontOnly<T extends GeoFeature>(feature: T): T {
   const id = String(p.id ?? ''), chain = extract.chains?.[id], look = chain ? SUPERMARKET_CHAINS[chain[0]] : undefined;
   // A block whose ground floor also holds cafés or a bakery keeps those fronts in their own colours.
   const mixed = !!kind && kind !== 'groundShop' && kind !== 'shopWindow';
-  if (chain && look) return { ...feature, properties: { ...p, shopKind: mixed ? kind : 'shopWindow', shopChain: chain, ...(mixed ? (extract.colours?.[id] ? { shopColour: extract.colours[id] } : {}) : { shopColour: look.fascia }) } };
+  // Lane chain-fronts-specs-20261212 (chainFrontOnce.ts, `?chainFrontOnce=0` off): a chain pand with no retail row of its
+  // own either leaves its store to the sibling that holds the row (no `shopChain`, so no second fascia) or takes one.
+  const fate = chain && look && templates && p.shopTemplate === undefined && chainFrontOnceOn() ? chainFateOf(id, chain) : undefined;
+  if (chain && look) return { ...feature, properties: { ...p, shopKind: mixed ? kind : 'shopWindow', ...(fate?.fate === 'drop' ? {} : { shopChain: chain }), ...(fate?.fate === 'move' ? { shopTemplate: fate.row } : {}), ...(mixed ? (extract.colours?.[id] ? { shopColour: extract.colours[id] } : {}) : { shopColour: look.fascia }) } };
   const colour = extract.colours?.[id], at = extract.signatures?.[id];
   return { ...feature, properties: { ...p, ...(kind ? { shopKind: kind } : { shopQuiet: true }), ...(colour ? { shopColour: colour } : {}), ...(at ? { shopSignature: at } : {}) } };
 }

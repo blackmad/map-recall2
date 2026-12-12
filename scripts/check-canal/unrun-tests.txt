@@ -51,39 +51,24 @@ scripts/review/apply-source-assemblies.test.ts
 scripts/review/apply-source-silhouette.test.ts
 scripts/review/awning-geometry.test.ts
 scripts/review/build-district-material-report.test.ts
-scripts/review/build-neighbourhood-candidate.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
-scripts/review/building-gable-candidate.test.ts  # red on 2026-12-12: reads review-data/building-source-comparison/case-24.json, which is not in the checkout
-scripts/review/candidate-geometry-publication.test.ts  # red on 2026-12-12: reads public/data/city-expansion/current.json, which is not in the checkout
 scripts/review/check-review-artifact-binding.test.mjs
 scripts/review/compact-normal-attributes.test.ts
 scripts/review/district-notes.test.ts  # not tried: mentions a browser, the network, a server or the emulator
 scripts/review/door-heuristics.test.ts
-scripts/review/facade-feature-self-review.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
-scripts/review/freeze-facade-regressions.test.mjs  # red on 2026-12-12: reads public/data/city-expansion and .cache/city-appearance/review-notes, not in the checkout
 scripts/review/ground-tier-upper-context.test.ts
-scripts/review/moeders-awning-lod.test.ts  # red on 2026-12-12: reads a public/data/city-expansion/releases manifest that is not in the checkout
 scripts/review/next-stage-registration.test.ts
 scripts/review/next-stage-roofs.test.ts
 scripts/review/opening-frame-clearance.test.ts
-scripts/review/opening-head-alignment.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
-scripts/review/prepare-supplemental-geometry.test.ts  # red on 2026-12-12: reads public/data/city-expansion/current.json, which is not in the checkout
 scripts/review/retail-awning-sign.test.ts
 scripts/review/retail-registration.test.ts
-scripts/review/retail-source-corrections.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
 scripts/review/roof-coverage-corrections.test.ts
-scripts/review/roof-plane-browser.test.ts  # not tried: mentions a browser, the network, a server or the emulator
-scripts/review/roof-plane-experiment.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
-scripts/review/sample-composition-audit.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
 scripts/review/source-component-preview.test.ts
-scripts/review/source-geometry-corrections.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
 scripts/review/source-shape-preview.test.ts
-scripts/review/source-to-owner-candidate.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
 scripts/review/staged-owner-output.test.ts
 scripts/review/study-physical-sign-export.test.ts
 scripts/review/thousand-building-inventory-targets.test.ts
 scripts/review/thousand-building-materialize.test.ts
 scripts/review/wall-colour-overpaint.test.ts
-scripts/review/workbench-roofs.test.ts  # red on 2026-12-12: reads public/data/facade-repair-preview/cases.json, which is not in the checkout
 scripts/ride-watch/rideWatch.test.ts  # not tried: mentions a browser, the network, a server or the emulator
 scripts/route-history/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
 scripts/street-appearance/marnixstraat-pilot.test.ts
@@ -203,7 +188,6 @@ src/canalRecall/rowHeads.test.ts
 src/canalRecall/rowStoop.test.ts
 src/canalRecall/scanFinder/targets.test.ts
 src/canalRecall/segmentedGrouping.test.ts
-src/canalRecall/shopCellRooms.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/shopCornerWrap.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/shopCornice.test.ts
 src/canalRecall/shopFixFlags.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes

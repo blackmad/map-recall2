@@ -8,10 +8,10 @@
     "id": "chunk-face-utrechtse-48-76",
     "category": "street-survey",
     "name": "face-utrechtse-48-76",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=671d5d1060a505b1",
-    "sha256": "671d5d1060a505b165295667cc29fb2cc0c3a701c2785dd7e59b1eec9bc90255",
-    "bytes": 489496,
-    "triangles": 19180,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=a6e29f57ab90b641",
+    "sha256": "a6e29f57ab90b6416eeeb91c331ae845be6655caeaf2a2d06e3b93f78d4dfccb",
+    "bytes": 489664,
+    "triangles": 19184,
     "primitives": 55,
     "instance": {
      "anchor": [
@@ -1083,7 +1083,7 @@
         0.597
        ]
       },
-      "triangles": 1526,
+      "triangles": 1530,
       "ranges": [
        {
         "primitive": 3,
@@ -1108,7 +1108,7 @@
        {
         "primitive": 30,
         "firstTriangle": 6872,
-        "triangleCount": 932
+        "triangleCount": 934
        },
        {
         "primitive": 41,
@@ -1118,7 +1118,7 @@
        {
         "primitive": 42,
         "firstTriangle": 312,
-        "triangleCount": 148
+        "triangleCount": 150
        },
        {
         "primitive": 43,
@@ -1139,16 +1139,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.kr.glb?asset=b2b9a60c7ccab2e7",
-     "sha256": "b2b9a60c7ccab2e7b02b3587c429894d24b50996c7d1ade63a0d7d76b09a03e6",
-     "bytes": 497836,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.kr.glb?asset=b0f973a1be6aa53f",
+     "sha256": "b0f973a1be6aa53f977742ee095e901e8398deec39f259b35126fd2f40e5e0a3",
+     "bytes": 497908,
      "triangles": 19462,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "671d5d1060a505b1",
+     "sourceHash": "a6e29f57ab90b641",
      "buildVersion": 4,
-     "bytes": 53840,
+     "bytes": 53868,
      "triangles": 1494
     }
    }

@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import { stoneAccentsOn } from '../look/stoneAccents.ts';
 
 export type AtlasLevel = { size: number; colour: Uint8Array; mask: Uint8Array };
 export type Atlas = {
@@ -76,7 +77,8 @@ export function sourceHash(root: string): string {
  */
 export async function loadAtlas(root: string, cacheDir: string, look = 'photo', size = 256): Promise<{ atlas: Atlas; cached: boolean; ms: number }> {
   const t0 = performance.now();
-  const key = `${look}-${size}-slots-${sourceHash(root)}`, file = path.join(cacheDir, `atlas-${key}.bin.gz`);
+  // `STONE_ACCENTS=1` paints the cells' stone inks differently (bayTextures.ts STONE_CELLS): its own cache entry.
+  const key = `${look}-${size}-slots-${sourceHash(root)}${stoneAccentsOn() ? '-stoneAccents' : ''}`, file = path.join(cacheDir, `atlas-${key}.bin.gz`);
   let colour: Uint8Array, mask: Uint8Array, layers: number, total: number, cached = false;
   if (fs.existsSync(file)) {
     const bytes = gunzipSync(fs.readFileSync(file)), head = new DataView(bytes.buffer, bytes.byteOffset, 8);

@@ -1,0 +1,49 @@
+{
+ "generatedAt": "2026-12-12T07:54:52.498Z",
+ "population": {
+  "centrumPands": 16168,
+  "skipped": {
+   "route industrial": 11,
+   "model-covered": 685,
+   "route kit": 135,
+   "not meshed": 60,
+   "route bare": 518
+  },
+  "drawnGenericOrDefault": 14759,
+  "byRoute": {
+   "modern": 2207,
+   "generic": 7852,
+   "spec": 4700
+  },
+  "pre1945": 11626
+ },
+ "stated": {
+  "anyStore": 771,
+  "byStore": {
+   "spec": 456,
+   "register": 321,
+   "survey": 204,
+   "face": 56
+  },
+  "none": 13988,
+  "pre1945None": 10906
+ },
+ "painted": {
+  "anyStore": 315,
+  "byStore": {
+   "spec": 189,
+   "register": 183,
+   "survey": 82
+  },
+  "stillDrawnBrick": 205,
+  "stillDrawnBrickByStore": {
+   "spec": 150,
+   "register": 162,
+   "survey": 15
+  }
+ },
+ "drawn": {
+  "brick": 12569,
+  "paintedOrSmooth": 2190
+ }
+}

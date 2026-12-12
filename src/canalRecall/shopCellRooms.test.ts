@@ -2,7 +2,7 @@
 // Regression: note 816c73b2, HEMA Kinkerstraat 313 at Jan Pieter Heijestraat, pand 0363100012093995.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CELL_GLASS_MIN_M, CELL_PANE_SUFFIX, CELL_ROOM_LEAVE_M, CELL_ROOM_NEAR_M, cellGlassSpans, cellGlassZ, cellRoomTileBox, cellRoomTileOf, cellRoomTileOfFeature, nearCellRoomTiles } from './shopCellRooms.js';
+import { cellPaneBase, CELL_GLASS_MIN_M, CELL_PANE_SUFFIX, CELL_ROOM_LEAVE_M, CELL_ROOM_NEAR_M, cellGlassSpans, cellGlassZ, cellRoomTileBox, cellRoomTileOf, cellRoomTileOfFeature, nearCellRoomTiles } from './shopCellRooms.js';
 import { buildChunk } from './threeBuildingMesh.js';
 import { PANE_SUFFIX } from './nearRooms.js';
 
@@ -60,7 +60,8 @@ test('HEMA Kinkerstraat 313 (note 816c73b2): the cells along Jan Pieter Heijestr
   // The walls chunk draws plain glass in the cells as its own range, apart from the template bays' panes.
   const walls = build('walls', true), wallsOff = build('walls', false);
   const range = (c: typeof walls, id: string) => c.ranges.find(r => r.id === id)?.count ?? 0;
-  assert.ok(range(walls, hema.id + CELL_PANE_SUFFIX) > 0, 'the cells draw plain glass in the walls chunk');
+  const cellPanes = (c: typeof walls) => c.ranges.filter(r => cellPaneBase(r.id) === hema.id).reduce((n, r) => n + r.count, 0);
+  assert.ok(cellPanes(walls) > 0, 'the cells draw plain glass in the walls chunk');
   assert.equal(range(walls, hema.id + PANE_SUFFIX), range(wallsOff, hema.id + PANE_SUFFIX), 'the template panes are unchanged');
 });
 
@@ -114,7 +115,7 @@ const buildClub = (mode: 'walls' | 'cellRooms', cut: boolean) => {
 };
 
 test('Club 204, Overtoom (note ccd27292): the painted cells the front cuts are glass with rooms, not flat shelves', () => {
-  const panes = (c: ReturnType<typeof buildClub>) => c.ranges.find(r => r.id === club.id + CELL_PANE_SUFFIX)?.count ?? 0;
+  const panes = (c: ReturnType<typeof buildClub>) => c.ranges.filter(r => cellPaneBase(r.id) === club.id).reduce((n, r) => n + r.count, 0);
   const off = buildClub('walls', false), on = buildClub('walls', true);
   assert.ok(panes(off) > 0, 'the whole cells already draw panes');
   assert.ok(panes(on) > panes(off), `cut cells add panes: ${panes(off)} -> ${panes(on)}`);

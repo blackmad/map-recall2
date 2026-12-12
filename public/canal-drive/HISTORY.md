@@ -1,5 +1,87 @@
 # Canal Recall — what is built
 
+## Round 50 (2026-12-12): shop glass and fronts, doors through plinth lines, health practices, depth round 4
+
+- **Depth round 4** (entry below): glass with a view on by default, party seams 321 → 15 on the Dam tiles, H'ART and
+  Amsterdam Museum rebuilt, return ground storeys (third export of the 54 return faces, refused none). The in-game frame
+  at `return-grid-evertsen-91-135` shows the Hudsonhof return's ground storey as a white band with no window or door,
+  where the panorama has a large window, two small ones and a green door: the openings drop between the soup and the
+  installed GLB. Kept (a blank white band is closer than brown brick), but no note or picture claims it; the depth
+  session traces it for round 51 on a browser frame, not Node renders.
+- **Model doors (lane model-fixes, dfbe2662a6).** `hand-block-kit.ts` `cut()` dropped every measured opening that
+  crossed a wall-band line, leaving only the stone surround (David: "door looks wrong", "no door on this last house").
+  Now cut through each face crossed (`facesCrossed`); `Front.bandCut: false` opts out (brede-school-kinkerbuurt,
+  driekoningenstraat-1-17 on gate failures, Leliman Tugela on judgement). 17 GLBs: Prinsengracht 318-332 (its own 1.5 m
+  `concrete` bands and 1.5 m stoop boxes became white souterrains and `stoopFront` flights), Nieuwe Spiegelstraat 6,
+  Westermarkt 1 and 17, and 14 restored by the kit fix alone. Survey: 31 builders with a grey first band over 0.8 m,
+  23 with solid stoop blocks (lane stoops-bases running, photo by photo), 100 doorless numbered-address segments
+  (`HAND_BLOCK_DOORLESS_LOG=1`).
+- **Shop glass (e929a6a0e4)**: rooms kept inside the building, no grey panels or black panes; `roomGlass` held off
+  (its streaks read as opaque white bars at the Amstelstraat). **Chain fronts and specs (fbc66a1dab)**: one front per
+  supermarket, spec fronts held to their own unit and ground storey, chain units on shared pands, corner runs. **Facade
+  fits (4c38a95a27)**: pilasters stop at the board, run ends, shutters clear of doors.
+- **Shop sources (43e3c0beea)**: ATP chains need a BAG shop unit, ATP refreshed 12-05, 25 FSQ health practices
+  (TTH drawn at Bilderdijkstraat 44-H; David asked about Van Oldenbarneveldtstraat 48-A, open). Templates published,
+  trades and refine restaged, spec fit regenerated.
+- **Painted fronts (1aba100f75)** merged behind its flag; the city-wide read continues. **Retirements**: dead review
+  scripts (2a739698ca) and the city-expansion readers (306b58f795).
+- **Gate**: first run 1,120/4 (frontages needed a re-bake after the template publish, buurt pages stale,
+  `partySeams.test.ts` unwired); fixed in 028f158c18.
+
+## Retired: scripts that read the deleted city-expansion data (2026-12-12)
+
+- **Why.** David, 2026-12-12, third step after the two retirements below. `public/data/city-expansion` was deleted with the Da Costa study on 2026-10-01 (HISTORY, "Da Costa study retired; city-expansion removed"), and the preview packet with the workbench today. Scripts that only read them could no longer run.
+- **Removed (13 files).** `check-contextual-floors.ts` (the preview packet), `check-city-appearance-roofs.ts`, `check-district-evaluation-gallery.mjs`, `fidelity/build-repair-report.mjs`, three `scripts/facade-eval` scripts (wall-colour sample and measurement, OCR crops), and the four red `scripts/review` tests that read city-expansion from the checkout, with `freeze-facade-regressions.mjs` and `prepare-supplemental-geometry.ts`, which only those tests used. npm scripts dropped: `test:city-appearance-roofs` (also out of `test:city-appearance`), `test:district-gallery`, `test:facade-regression-freeze`, `report:facade-repair`; `test:facade-thousand` loses two files.
+- **Kept, on purpose.** The district pipeline (`scripts/city-appearance/run-district-pipeline.ts`) writes city-expansion itself, so its stages that read it (`build-district-evaluation-report.ts`, `publish-district-evaluation.mjs`, `publish-area-geometry-demo.ts`) still work in a full run; `build-district-evaluation-report.test.ts` passes in the gate. The pipeline has had no commits since September; retiring it is a separate decision (TODO).
+- **Gate.** 1,116 passed, 0 failed in 2.8 minutes on main `6d81f6c7c4` plus the second retirement and this change; `test:check-canal` 70/70.
+
+## Retired: the rest of the facade repair preview's scripts (2026-12-12)
+
+- **Why.** David, 2026-12-12, after the workbench and the preview page went (entry below): retire the other `scripts/review` scripts that read the preview packet, `public/data/facade-repair-preview/cases.json`. The packet is no longer in the checkout, so none of them can run.
+- **Removed (49 code files).** Scripts that read the packet (the case-N candidate builders and stagers, the twelve `check-reviewed-*` checks and their aggregator `check-reviewed-cases.ts`, the `refresh-reviewed-*` siblings' inputs, `capture-facade-preview.mjs`, `report-case-framing.ts`, the thousand-building extraction and stager), their tests, the modules only they used (among them `src/canalRecall/facade/floorRowCorrections.ts` and `openingFrameCorrections.ts`), and `roof-plane-browser.test.ts`, which served the retired page. npm scripts dropped: `test:workbench-roofs`, `test:source-geometry-review`, `test:roof-plane-experiment`, `report:case-framing`; three others lost a dead file.
+- **Board.** Steps 0–3 and 5 of the September case-repair plan under item 10 are retired with it; steps 4 and 6–8 (crop tops, panorama boresight, the coordinator, profiling) use tools that remain and stay.
+- **Kept.** The correction and readiness JSON files and the notes beside the scripts (`src/canalRecall/facade/correctionsRegistry.ts` still loads the corrections; the first gate run caught that), anything still imported by code that stays, `district-notes.ts` (it serves the district evaluation notes), and readers of the packet outside `scripts/review` (`check-contextual-floors.ts`, `check-city-appearance-roofs.ts`, three `scripts/facade-eval` scripts, the district evaluation publishers, `cityAppearanceViewer.ts`). Four red `scripts/review` tests remain; they read `public/data/city-expansion`, which is also gone (TODO).
+- **Gate.** 1,116 passed, 0 failed in 3.7 minutes on main `8e8d901ac7` plus this change; `test:check-canal` 70/70; lint green.
+
+## Depth and row colour, round 4 (2026-12-12): glass on, seams closed, side walls with ground floors (#408)
+
+- **Glass with a view on by default** (owner approved 2026-12-12 after the per-house rework). The per-window dice made
+  a patchwork (owner: "why do the windows look like a patchwork?", "blue on one level and brown on another"). Now each
+  house (facade uv origin quantised to 2 m) picks one look; one window in five departs; the row opposite reflects as
+  neutral grey `#85868a`; panes wider than 1.8 m always reflect; c19 sashes lean to net curtains. Measured shares kept:
+  covered 0.34, dark 0.13, reflect 0.53 over 584k windows. Blind reads: pass 1 picked at 3 of 4, pass 2 at 4 of 4
+  against the old glass. Ride check (David's recorded ride, `--real`, two alternating off/on pairs): hitches/min
+  488 -> 497 and 444 -> 456, frames over 33 ms 295 -> 312 and 261 -> 271, p99 42.6 -> 43.0 and 40.4 -> 40.8 ms; same
+  sign in both pairs, about 2-3 %; no notch or pixel-ratio steps. `?glassView=0` restores the flat glass;
+  `?glassCoherent=0` the per-window glass.
+- **Party seams** (notes 12d40e24, 65294b6d). The mesher hid a front edge under 0.1 m as a party wall because its
+  decimetre key matched its own reverse, and a sub-decimetre spike's two sides hid each other. Now the hiding edge
+  must run back along it (cos <= -0.98). Open seams on tiles 8414/5384 + 8413/5384: 321 -> 15.
+  `check-wall-mesh-defects` section 6 holds the ceilings (8 and 7) and the four notes' pands at zero. No world
+  recompile needed; shells match after the next `--shell` bake.
+- **The two Dam notes** (b9fa4591, 7c214fe8) are landmark walls (Industrieele Groote Club's Rokin side, Nieuwe Kerk),
+  handed to the landmark owner.
+- **H'ART (note 1038017a) and the Burgerweeshuis** (`amsterdam-museum`): window panels were stacked wrong (surround
+  4 cm off the brick, glass box 15 cm proud, bars 9 cm off the glass). Now the surround is set in, the glass is 2 cm
+  proud and the 3 cm bars rest on the glass; same triangles; glb-openings pokes 3 -> 0.
+- **Returns get a ground storey.** A return without a wrapping shop takes its front's residential ground floor
+  (finish, window rhythm, door share; at most one door unless the front has more than one per 6 m). A new stated
+  field `returns[].ground` (from panorama reads, with receipts) wins; 11 returns are stated on 10 faces (Hudsonhof:
+  white render, transom row, cream band, brick plinth, green doors). Frame colour: the faces' `palette.frame` was a
+  photo reading of white at the photo's exposure (evertsen `#acab93` equals its white point), so it read as
+  khaki/cream; now pale greys draw sunlit white and named swatches draw as named. Counts over 86 returns: 47 shop
+  (unchanged), 11 stated, 19 copied, 9 plain. Blind read (Hudsonhof, Zaanhof, Marnix): the new frames picked at 3 of
+  3, high confidence. Still off: the Hudsonhof front's measured brick reads olive (`#473a28`) where the photo is
+  red-brown; storey heights leave about 1.5 m of brick above the band (photo about 1 m). Needs the 54-face re-export
+  (in the round-50 build).
+- **Flags built and off.** `?stoneAccents=1`: cream/sandstone extras and the painted cells' stucco/stone inks go to
+  measured neutral white `#e8e7e3` / grey `#c2c2bd`. Panoramas: 11 of 15 streets have white or light-grey accents,
+  2 buff brick, 1 grey stone; 49 % of generic buildings drew warm accents. The rows-rule dice fix (no dice extras on
+  described houses) is on a lane branch, not merged: 4,003 of 4,015 described houses would lose parts; the blind read
+  split (2 for, 1 against at low confidence, 1 undecided); it waits for the owner.
+- **Harness.** Crisp spots added for poses that lacked them; the old `return-grid-evertsen-91-135` rider stood inside
+  pand 070651 and was re-pinned on Hudsonhof.
+
 ## Round 49 (2026-12-12): side shops limited, cut shop cells glazed, sharp lettering on desktop, monuments, depth round 3
 
 - **Side shop evidence limited** (lane shopfront-feedback, 6e06d84aa1; note "Hudsonhof drawn as a Dirk"). `kitRetail.ts`

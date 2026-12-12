@@ -8,10 +8,10 @@
     "id": "chunk-face-blasius-74-110",
     "category": "street-survey",
     "name": "face-blasius-74-110",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-blasius-74-110.glb?asset=ca1aeede4c594e02",
-    "sha256": "ca1aeede4c594e02b12f7d0469718cf97f2859ac26cfe62d8aa07e48418e0a02",
-    "bytes": 761632,
-    "triangles": 32419,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-blasius-74-110.glb?asset=6b50b28ab42e851d",
+    "sha256": "6b50b28ab42e851d583b7ef655b7a8a1d6962039b9d39e88c21fe8b8f22585a8",
+    "bytes": 761844,
+    "triangles": 32423,
     "primitives": 62,
     "instance": {
      "anchor": [
@@ -2196,7 +2196,7 @@
         0.528
        ]
       },
-      "triangles": 2621,
+      "triangles": 2625,
       "ranges": [
        {
         "primitive": 18,
@@ -2216,12 +2216,12 @@
        {
         "primitive": 44,
         "firstTriangle": 10916,
-        "triangleCount": 1712
+        "triangleCount": 1714
        },
        {
         "primitive": 45,
         "firstTriangle": 0,
-        "triangleCount": 184
+        "triangleCount": 186
        },
        {
         "primitive": 55,
@@ -2247,10 +2247,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "ca1aeede4c594e02",
+     "sourceHash": "6b50b28ab42e851d",
      "buildVersion": 4,
-     "bytes": 45264,
-     "triangles": 1461
+     "bytes": 45908,
+     "triangles": 1465
     }
    }
   }

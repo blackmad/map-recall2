@@ -8,10 +8,10 @@
     "id": "chunk-face-bol-24-38-r1",
     "category": "street-survey",
     "name": "face-bol-24-38-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-24-38-r1.glb?asset=f0a4edb849cd8dfb",
-    "sha256": "f0a4edb849cd8dfb77899ceb17dad7404825b3a7d1d739b97529e5574bf31742",
-    "bytes": 82816,
-    "triangles": 2611,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-24-38-r1.glb?asset=8710e62ce3cd5a79",
+    "sha256": "8710e62ce3cd5a79b8a68848aadde64b7d28f8e4163edc0aef6eae7710ba24cb",
+    "bytes": 83540,
+    "triangles": 2615,
     "primitives": 16,
     "instance": {
      "anchor": [
@@ -200,7 +200,7 @@
         0.507
        ]
       },
-      "triangles": 1372,
+      "triangles": 1376,
       "ranges": [
        {
         "primitive": 0,
@@ -225,7 +225,7 @@
        {
         "primitive": 6,
         "firstTriangle": 508,
-        "triangleCount": 532
+        "triangleCount": 534
        },
        {
         "primitive": 7,
@@ -235,7 +235,7 @@
        {
         "primitive": 9,
         "firstTriangle": 12,
-        "triangleCount": 12
+        "triangleCount": 14
        },
        {
         "primitive": 10,
@@ -271,16 +271,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-24-38-r1.kr.glb?asset=5a923c72bf29e63b",
-     "sha256": "5a923c72bf29e63b9000e17dd16a918f3a43b3daef994d9ba19599403ad6f333",
-     "bytes": 97832,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-24-38-r1.kr.glb?asset=164f6204477479b1",
+     "sha256": "164f6204477479b1e98469a28b26f05142350c3775bd83c89aab6f3b596af05b",
+     "bytes": 97868,
      "triangles": 3341,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "f0a4edb849cd8dfb",
+     "sourceHash": "8710e62ce3cd5a79",
      "buildVersion": 4,
-     "bytes": 38068,
+     "bytes": 38072,
      "triangles": 1489
     }
    }

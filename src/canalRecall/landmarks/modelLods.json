@@ -1096,29 +1096,29 @@
   }
  },
  "hart-museum": {
-  "sourceHash": "e5b49b2b94517146",
+  "sourceHash": "211c6205946e9a53",
   "buildVersion": 3,
-  "bytes": 184284,
-  "triangles": 12582,
+  "bytes": 182164,
+  "triangles": 12586,
   "far": true,
   "lod2": {
-   "sourceHash": "e5b49b2b94517146",
+   "sourceHash": "211c6205946e9a53",
    "buildVersion": 6,
-   "bytes": 13484,
+   "bytes": 12668,
    "triangles": 680
   }
  },
  "amsterdam-museum": {
-  "sourceHash": "7fc58e2e3332dc72",
+  "sourceHash": "324ceb731928b545",
   "buildVersion": 3,
-  "bytes": 113060,
+  "bytes": 112676,
   "triangles": 6811,
   "far": true,
   "lod2": {
-   "sourceHash": "7fc58e2e3332dc72",
+   "sourceHash": "324ceb731928b545",
    "buildVersion": 6,
-   "bytes": 16120,
-   "triangles": 1050
+   "bytes": 16572,
+   "triangles": 1072
   }
  },
  "national-holocaust-museum": {
@@ -6844,15 +6844,15 @@
   }
  },
  "rapenburgerstraat-4": {
-  "sourceHash": "1970d2972392d8a5",
+  "sourceHash": "f7aabe9441a49195",
   "buildVersion": 3,
-  "bytes": 167032,
-  "triangles": 10772,
+  "bytes": 167224,
+  "triangles": 10788,
   "far": true,
   "lod2": {
-   "sourceHash": "1970d2972392d8a5",
+   "sourceHash": "f7aabe9441a49195",
    "buildVersion": 6,
-   "bytes": 32244,
+   "bytes": 32184,
    "triangles": 1500
   }
  },
@@ -8516,16 +8516,16 @@
   }
  },
  "sportstraat-gratama-noord": {
-  "sourceHash": "d38dc0e4157de67b",
+  "sourceHash": "f1d8f565c70fa42d",
   "buildVersion": 3,
-  "bytes": 171032,
-  "triangles": 11452,
+  "bytes": 171620,
+  "triangles": 11504,
   "far": true,
   "lod2": {
-   "sourceHash": "d38dc0e4157de67b",
+   "sourceHash": "f1d8f565c70fa42d",
    "buildVersion": 6,
-   "bytes": 18928,
-   "triangles": 677,
+   "bytes": 19032,
+   "triangles": 684,
    "cap": 700
   }
  },
@@ -8544,44 +8544,44 @@
   }
  },
  "sportstraat-gratama-oost": {
-  "sourceHash": "c344f5d09ab4bd15",
+  "sourceHash": "3e05270b46dc4e69",
   "buildVersion": 3,
-  "bytes": 194788,
-  "triangles": 13195,
+  "bytes": 195572,
+  "triangles": 13248,
   "far": true,
   "lod2": {
-   "sourceHash": "c344f5d09ab4bd15",
+   "sourceHash": "3e05270b46dc4e69",
    "buildVersion": 6,
-   "bytes": 18292,
-   "triangles": 696,
+   "bytes": 18328,
+   "triangles": 685,
    "cap": 700
   }
  },
  "theseusstraat-gratama-noord": {
-  "sourceHash": "ccd8d3b42df1acbb",
+  "sourceHash": "174ba690b366be0b",
   "buildVersion": 3,
-  "bytes": 209572,
-  "triangles": 14525,
+  "bytes": 211176,
+  "triangles": 14648,
   "far": true,
   "lod2": {
-   "sourceHash": "ccd8d3b42df1acbb",
+   "sourceHash": "174ba690b366be0b",
    "buildVersion": 6,
-   "bytes": 18904,
-   "triangles": 684,
+   "bytes": 19148,
+   "triangles": 694,
    "cap": 700
   }
  },
  "theseusstraat-gratama-zuid": {
-  "sourceHash": "4d8f020dbc46c185",
+  "sourceHash": "f7a7a11e20aeb67d",
   "buildVersion": 3,
-  "bytes": 186020,
-  "triangles": 12695,
+  "bytes": 186712,
+  "triangles": 12748,
   "far": true,
   "lod2": {
-   "sourceHash": "4d8f020dbc46c185",
+   "sourceHash": "f7a7a11e20aeb67d",
    "buildVersion": 6,
-   "bytes": 18400,
-   "triangles": 691,
+   "bytes": 18568,
+   "triangles": 698,
    "cap": 700
   }
  },
@@ -9129,14 +9129,14 @@
   }
  },
  "epen-hobbemakade": {
-  "sourceHash": "b8061e9570a89f62",
+  "sourceHash": "a33eeb044a36bfe6",
   "buildVersion": 2,
-  "bytes": 76100,
-  "triangles": 4964,
+  "bytes": 76168,
+  "triangles": 4974,
   "lod2": {
-   "sourceHash": "b8061e9570a89f62",
+   "sourceHash": "a33eeb044a36bfe6",
    "buildVersion": 6,
-   "bytes": 12324,
+   "bytes": 12380,
    "triangles": 600,
    "cap": 600
   }
@@ -9194,15 +9194,15 @@
   }
  },
  "vorkink-bourbonstraat": {
-  "sourceHash": "8c7272360c40a2af",
+  "sourceHash": "46f861409c8454ce",
   "buildVersion": 2,
-  "bytes": 94120,
-  "triangles": 6047,
+  "bytes": 94600,
+  "triangles": 6084,
   "lod2": {
-   "sourceHash": "8c7272360c40a2af",
+   "sourceHash": "46f861409c8454ce",
    "buildVersion": 6,
-   "bytes": 13732,
-   "triangles": 599,
+   "bytes": 13776,
+   "triangles": 600,
    "cap": 600
   }
  },
@@ -9364,15 +9364,15 @@
   }
  },
  "baanders-roosevelt-maasstraat": {
-  "sourceHash": "db8e361ded2d23f1",
+  "sourceHash": "c41408491775e1a2",
   "buildVersion": 3,
-  "bytes": 132132,
-  "triangles": 8488,
+  "bytes": 134160,
+  "triangles": 8638,
   "far": true,
   "lod2": {
-   "sourceHash": "db8e361ded2d23f1",
+   "sourceHash": "c41408491775e1a2",
    "buildVersion": 6,
-   "bytes": 14696,
+   "bytes": 14980,
    "triangles": 595,
    "cap": 600
   }
@@ -9695,27 +9695,27 @@
   }
  },
  "kloveniersburgwal-29-39": {
-  "sourceHash": "e23f8ca5e2c356d2",
+  "sourceHash": "2577391977e7a95c",
   "buildVersion": 2,
-  "bytes": 79376,
-  "triangles": 4629,
+  "bytes": 80484,
+  "triangles": 4708,
   "lod2": {
-   "sourceHash": "e23f8ca5e2c356d2",
+   "sourceHash": "2577391977e7a95c",
    "buildVersion": 6,
-   "bytes": 16436,
+   "bytes": 16812,
    "triangles": 599,
    "cap": 600
   }
  },
  "bloemgracht-63-87": {
-  "sourceHash": "ab23cfc7619b970b",
+  "sourceHash": "011c0a656c39672d",
   "buildVersion": 2,
-  "bytes": 58580,
-  "triangles": 3081,
+  "bytes": 58824,
+  "triangles": 3098,
   "lod2": {
-   "sourceHash": "ab23cfc7619b970b",
+   "sourceHash": "011c0a656c39672d",
    "buildVersion": 6,
-   "bytes": 16640,
+   "bytes": 17080,
    "triangles": 595,
    "cap": 600
   }
@@ -10513,14 +10513,14 @@
   }
  },
  "oudezijds-achterburgwal-74-82": {
-  "sourceHash": "7c7f1b3cb1f7752b",
+  "sourceHash": "bab230d248d139a7",
   "buildVersion": 2,
-  "bytes": 62704,
-  "triangles": 3086,
+  "bytes": 62996,
+  "triangles": 3101,
   "lod2": {
-   "sourceHash": "7c7f1b3cb1f7752b",
+   "sourceHash": "bab230d248d139a7",
    "buildVersion": 6,
-   "bytes": 14300,
+   "bytes": 14236,
    "triangles": 400,
    "cap": 400
   }
@@ -10602,15 +10602,15 @@
   }
  },
  "oudezijds-achterburgwal-151-155": {
-  "sourceHash": "ec82f7bf78b691ff",
+  "sourceHash": "748ba27312daa15f",
   "buildVersion": 2,
-  "bytes": 56648,
-  "triangles": 2555,
+  "bytes": 58456,
+  "triangles": 2597,
   "lod2": {
-   "sourceHash": "ec82f7bf78b691ff",
+   "sourceHash": "748ba27312daa15f",
    "buildVersion": 6,
-   "bytes": 14236,
-   "triangles": 399,
+   "bytes": 15108,
+   "triangles": 400,
    "cap": 400
   }
  },
@@ -10641,28 +10641,28 @@
   }
  },
  "westermarkt-1-17": {
-  "sourceHash": "e30cbc9e1d77239a",
+  "sourceHash": "079ef95dd140c83d",
   "buildVersion": 2,
-  "bytes": 58684,
-  "triangles": 2642,
+  "bytes": 59636,
+  "triangles": 2709,
   "lod2": {
-   "sourceHash": "e30cbc9e1d77239a",
+   "sourceHash": "079ef95dd140c83d",
    "buildVersion": 6,
-   "bytes": 14804,
-   "triangles": 359,
+   "bytes": 14628,
+   "triangles": 353,
    "cap": 360
   }
  },
  "herengracht-464-474": {
-  "sourceHash": "523e792d4bc8c26c",
+  "sourceHash": "8f44bd8a81b66a22",
   "buildVersion": 2,
-  "bytes": 55988,
-  "triangles": 2972,
+  "bytes": 56308,
+  "triangles": 2992,
   "lod2": {
-   "sourceHash": "523e792d4bc8c26c",
+   "sourceHash": "8f44bd8a81b66a22",
    "buildVersion": 6,
    "bytes": 13344,
-   "triangles": 396,
+   "triangles": 395,
    "cap": 400
   }
  },
@@ -10720,14 +10720,14 @@
   }
  },
  "nieuwe-spiegelstraat-2-18": {
-  "sourceHash": "03408840931c0102",
+  "sourceHash": "95b0958b1f88d8a2",
   "buildVersion": 2,
-  "bytes": 39524,
-  "triangles": 1667,
+  "bytes": 40024,
+  "triangles": 1709,
   "lod2": {
-   "sourceHash": "03408840931c0102",
+   "sourceHash": "95b0958b1f88d8a2",
    "buildVersion": 6,
-   "bytes": 13396,
+   "bytes": 13388,
    "triangles": 400,
    "cap": 400
   }
@@ -10759,28 +10759,28 @@
   }
  },
  "prinsengracht-318-332": {
-  "sourceHash": "a5ce175813054234",
+  "sourceHash": "d7e995b3ca70b554",
   "buildVersion": 2,
-  "bytes": 50136,
-  "triangles": 2383,
+  "bytes": 51624,
+  "triangles": 2482,
   "lod2": {
-   "sourceHash": "a5ce175813054234",
+   "sourceHash": "d7e995b3ca70b554",
    "buildVersion": 6,
-   "bytes": 13792,
-   "triangles": 398,
+   "bytes": 13532,
+   "triangles": 399,
    "cap": 400
   }
  },
  "prinsengracht-791-807": {
-  "sourceHash": "328cec9e5225ec3a",
+  "sourceHash": "fdf858e10b10e2b2",
   "buildVersion": 2,
-  "bytes": 57064,
-  "triangles": 2629,
+  "bytes": 59400,
+  "triangles": 2788,
   "lod2": {
-   "sourceHash": "328cec9e5225ec3a",
+   "sourceHash": "fdf858e10b10e2b2",
    "buildVersion": 6,
-   "bytes": 13744,
-   "triangles": 400,
+   "bytes": 13632,
+   "triangles": 394,
    "cap": 400
   }
  },

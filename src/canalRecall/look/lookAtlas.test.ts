@@ -65,3 +65,15 @@ test('loadLookAtlas inflates gzip, passes decoded bytes through and refuses anyt
     assert.equal((await loadLookAtlas('x', 'photo', 4, false, 2, 3, (async () => { throw new Error('offline'); }) as unknown as typeof fetch)).reason, 'error');
   } finally { delete g.__canalRecallLookAtlas; }
 }));
+
+test('stoneAccents (default off) repaints the cells: its own stored atlas, no shipped extract', async () => {
+  const src = 'https://rideamsterdam.example/canal-drive/js/three-buildings.bundle.js?v=3f9a12';
+  assert.ok(!lookAtlasStamp(src, '')!.includes('stoneAccents'), 'off: the stamp as before');
+  assert.ok(lookAtlasStamp(src, '?stoneAccents=1')!.endsWith('~stoneAccents'));
+  const g = globalThis as { __canalRecallLookAtlas?: unknown; __canalRecallStoneAccents?: boolean };
+  g.__canalRecallLookAtlas = 'extract'; g.__canalRecallStoneAccents = true;
+  try {
+    const serve = (async () => new Response(gzipSync(atlasBytes(4, 3)) as BodyInit)) as unknown as typeof fetch;
+    assert.equal((await loadLookAtlas('x', 'photo', 4, false, 2, 3, serve)).reason, 'disabled');
+  } finally { delete g.__canalRecallLookAtlas; delete g.__canalRecallStoneAccents; }
+});

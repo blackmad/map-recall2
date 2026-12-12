@@ -1,34 +1,106 @@
 {
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
+        {
+            "date": "2026-12-12",
+            "title": "Doors are back",
+            "text": "Doors and ground-floor windows that crossed a stone plinth line were silently left out of 17 modelled buildings, leaving an empty frame or a blank wall. Westermarkt 17 has its arched red double door behind an iron gate again, Nieuwe Spiegelstraat 6 its red latticed door in a stone surround, and Prinsengracht 318–324 lose a 1.5 m grey band for white basements, stoops with rails and a shop front at the pavement.",
+            "where": [
+                4.8833,
+                52.3737
+            ],
+            "images": [
+                {
+                    "src": "whats-new/2026-12-12-round50/westermarkt-17-door.webp",
+                    "alt": "Westermarkt 17 before, after and in a street panorama: a blank cream wall gains an arched red double door behind an iron gate",
+                    "caption": "Westermarkt 17: before, after, photo",
+                    "guard": {
+                        "panels": 3,
+                        "gutter": 6,
+                        "pair": [
+                            0,
+                            1
+                        ]
+                    }
+                },
+                {
+                    "src": "whats-new/2026-12-12-round50/prinsengracht-318-stoops.webp",
+                    "alt": "Prinsengracht 318-324 before, after and in a street panorama: a tall grey band under the houses becomes white basements with two stoops with railings",
+                    "caption": "Prinsengracht 318–324: before, after, photo",
+                    "guard": {
+                        "panels": 3,
+                        "gutter": 6,
+                        "pair": [
+                            0,
+                            1
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "date": "2026-12-12",
+            "title": "Shop fronts that fit their shop",
+            "text": "Shop fronts drawn from photographs now stay on their own shop's ground floor and turn the corner with it, instead of a black slab where the corner shop should be. Supermarkets draw one front each, a chain's sign goes on a building shared with others, pilasters stop at the sign board and roller shutters keep clear of doors. The picture shows the Tea Stories corner.",
+            "where": [
+                4.886135,
+                52.383332
+            ],
+            "images": [
+                {
+                    "src": "whats-new/2026-12-12-round50/tea-stories-corner.webp",
+                    "alt": "Tea Stories on a street corner before, after and in a street panorama: a black slab at the corner becomes a glazed shop front that wraps the corner",
+                    "caption": "Before, after, photo",
+                    "guard": {
+                        "panels": 3,
+                        "gutter": 6,
+                        "pair": [
+                            0,
+                            1
+                        ],
+                        "target": [
+                            0.36,
+                            0.3,
+                            0.2,
+                            0.35
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "date": "2026-12-12",
+            "title": "Health practices on the map",
+            "text": "Dentists, physiotherapists and other health practices that the open shop data missed are now placed from Foursquare's open places, 25 of them, each checked against a BAG address. The store-finder data for chains was refreshed too, and a chain store now needs a BAG shop unit at its address before it draws."
+        },
+    {
+        "date": "2026-12-12",
+        "title": "Glass that belongs to its house",
+        "text": "Windows no longer flicker between curtains, sky and dark rooms one by one. Each house's windows share a look, the street opposite reflects as grey, and big shop-sized panes reflect.",
+        "images": [
+            {
+                "src": "whats-new/2026-12-12-glass-per-house/rozengracht.webp",
+                "alt": "The Rozengracht from the same pose, before with windows in mixed curtain, sky and dark looks, after with each house's windows sharing one look",
+                "caption": "Before (top), after (bottom)",
+                "guard": {
+                    "panels": 2,
+                    "reason": "before over after"
+                }
+            }
+        ]
+    },
+    {
+        "date": "2026-12-12",
+        "title": "No more slits between buildings",
+        "text": "Thin see-through gaps where two fronts meet are closed (Albert Heijn | Mendoza, Damstraat)."
+    },
     {
         "date": "2026-12-12",
         "title": "No shop windows on walls without a shop",
-        "text": "A shop's window display could spread along every side wall of its block, even sides tens of metres from the shop: the Hudsonhof drew a Dirk on a 24 m courtyard wall. A side wall now takes a shop window only when the shop is at that corner, and then for its first 9 m. 18 side walls on 12 buildings changed, about 200 m of false glass gone.",
+        "text": "A shop's window display could spread along every side wall of its block, even sides tens of metres from the shop: the Hudsonhof drew a Dirk across a 24 m courtyard wall. A side wall now takes a shop window only when the shop is at that corner, and then for its first 9 m. 18 side walls on 12 buildings lost about 200 m of false glass. Those walls are still plain brick where the real ones have a rendered ground floor with doors and windows; that comes next.",
         "where": [
             4.8565,
             52.3705
-        ],
-        "images": [
-            {
-                "src": "whats-new/2026-12-12-round49/hudsonhof-side-shop.webp",
-                "alt": "The Hudsonhof courtyard wall in a street panorama, before with a run of dark shop glass beside it, after as plain brick with windows",
-                "caption": "The real street, before, after",
-                "guard": {
-                    "panels": 3,
-                    "pair": [
-                        1,
-                        2
-                    ],
-                    "reason": "panorama | before | after",
-                    "target": [
-                        0,
-                        0.3,
-                        0.36,
-                        0.26
-                    ]
-                }
-            }
         ]
     },
     {

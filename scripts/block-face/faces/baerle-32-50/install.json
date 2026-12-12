@@ -8,9 +8,9 @@
     "id": "chunk-face-baerle-32-50",
     "category": "street-survey",
     "name": "face-baerle-32-50",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.glb?asset=3e986576dd5be615",
-    "sha256": "3e986576dd5be61509b11b15fd01a5de218065c9634f81b9af4b424fcb2ca67f",
-    "bytes": 404328,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.glb?asset=2587b1889744cca7",
+    "sha256": "2587b1889744cca71a198de7dba9a6b37e5fbc30a7d59966cbf3434cd9f11c60",
+    "bytes": 404748,
     "triangles": 16314,
     "primitives": 42,
     "instance": {
@@ -961,16 +961,16 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.kr.glb?asset=dd4cef3ba7111047",
-     "sha256": "dd4cef3ba7111047b972069a5010a9bbab6bb4cb11562e327b51739ae149da47",
-     "bytes": 420920,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.kr.glb?asset=71b1fdf15aeddbd4",
+     "sha256": "71b1fdf15aeddbd437ea1ae48c0df464cedd627a862655305463d3ad951830aa",
+     "bytes": 421340,
      "triangles": 17230,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "3e986576dd5be615",
+     "sourceHash": "2587b1889744cca7",
      "buildVersion": 4,
-     "bytes": 50880,
+     "bytes": 51196,
      "triangles": 1494
     }
    }

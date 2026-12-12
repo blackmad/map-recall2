@@ -12,12 +12,16 @@ import { PreviewSession } from './house-preview/preview.ts';
 import { shellStreets, shellProfiles } from './world/shellBake.ts';
 import { buildFeatureChunk, asPolygons, meshBuildingFor, ORIGIN } from '../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../src/canalRecall/buildingContextIndex.ts';
-import { layoutProbe, windowlessProbe, type Chunk } from '../src/canalRecall/threeBuildingMesh.ts';
+import { buildChunk, layoutProbe, windowlessProbe, type Chunk, type MeshBuilding } from '../src/canalRecall/threeBuildingMesh.ts';
+import { openSeams, type SeamFootprint } from '../src/canalRecall/partySeams.ts';
+import { seamFootprints, tileSeams } from './look/open-seam-census.ts';
 
 const REPO_ROOT = new URL('../', import.meta.url).pathname;
 type Feature = Parameters<typeof meshBuildingFor>[0];
 const boxOf = (f: Feature): [number, number, number, number] => { const b: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity]; for (const [x, y] of asPolygons(f.geometry).flat(2)) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } return b; };
 const session = new PreviewSession('photo');
+/** Open seams per tile after the party-seams fix (section 6), measured 2026-12-12: 203 and 118 before, 8 and 7 after. */
+const OPEN_SEAM_CEILING: ReadonlyArray<[string, number]> = [['8414/5384', 8], ['8413/5384', 7]];
 async function pand(id: string, mode: 'walls' | 'extras' = 'walls'): Promise<{ f: Feature; ch: Chunk; start: number; count: number; footprint: FootprintEdge[] }> {
   const rows = await session.rows(session.tileOf(id)), styled = rows.map(r => r.styled as Feature);
   const f = styled.find(g => String(g.properties.id).endsWith(id));
@@ -142,5 +146,35 @@ for (const [id, drop] of [['0363100012160800', 0.67], ['0363100012149625', 0.52]
   assert.equal(windowlessFacet(0, 0.5, bay, row), false, 'a facet that takes in only pier keeps its cell');
   assert.equal(windowlessFacet(0.6, need + 0.01, bay, row), false, 'a facet wide enough for the window and its piers keeps it');
   assert.equal(windowlessFacet(0.9, 0.7, bay, { ...row, axes: [] }), false, 'no windows in the row, nothing to drop');
+}
+// --- 6. Open seams between two fronts (lane party-seams 2026-12-12; feedback 12d40e24, 65294b6d) ----------------------
+{
+  // A BAG edge under 0.1 m has both ends in one decimetre key, so its reverse key is its own: it used to hide as its own
+  // party wall and leave a see-through slit where two fronts meet (src/canalRecall/partySeams.test.ts has the cases).
+  const origin = { lng: 4.9, lat: 52.37 }, kx = 111_320 * Math.cos(origin.lat * Math.PI / 180);
+  const house = (id: string, ring: Array<[number, number]>, heightM: number) => ({ id, polygons: [[[...ring, ring[0]].map(([x, y]) => [origin.lng + x / kx, origin.lat + y / 110_540])]], heightM, minHeightM: 0, style: 'canal', wallHex: '#84503a', plainLayer: 1, bare: true, lid: { hex: '#555555', flatLayer: 2 } }) as unknown as MeshBuilding;
+  const fp = (b: MeshBuilding): SeamFootprint => ({ id: b.id, minM: 0, topM: b.heightM, rings: b.polygons[0].map(r => r.map(([lng, lat]) => [(lng - origin.lng) * kx, (lat - origin.lat) * 110_540] as [number, number])) });
+  const east = house('east', [[0.265, -10], [6, -10], [6, 0], [0.333, 0], [0.265, 0]], 15.8), west = house('west', [[-5, -10], [0.265, -10], [0.265, 0], [-5, 0]], 11.4);
+  const ch = buildChunk([east, west], origin, 'walls', Float32Array.from([-20, 8, 30, 8]));
+  assert.deepEqual(openSeams(ch, [east, west].map(fp)).map(s => `${s.id} edge ${s.edge}`), [], 'a 6.8 cm front edge at the seam carries its wall');
+}
+// The notes' pands, each built alone with its neighbours as context (as a chunk edge would have it): no open seam.
+// 0363100012164997 (AH) | 169178 (Mendoza): 164997's 6.8 cm front edge at the seam; 0363100012167922 (the croissant shop,
+// Damstraat) | 167910: 167922's two 6.8 cm front jogs.
+for (const id of ['0363100012164997', '0363100012169178', '0363100012167922', '0363100012167910']) {
+  const rows = await session.rows(session.tileOf(id)), styled = rows.map(r => r.styled as Feature);
+  const f = styled.find(g => String(g.properties.id).endsWith(id))!;
+  const context = new BuildingContextIndex(styled, boxOf).neighbors([f], g => g.properties.id === f.properties.id) as Feature[];
+  const ch = buildFeatureChunk([f] as never, 'photo', 'walls', shellStreets(REPO_ROOT, [f] as never), shellProfiles(REPO_ROOT), context as never) as unknown as Chunk;
+  const seams = openSeams(ch, [f, ...context].flatMap(seamFootprints), g => g.id === String(f.properties.id));
+  assert.deepEqual(seams.map(s => `edge ${s.edge} ${(s.lenM * 100).toFixed(1)} cm`), [], `${id}: no open seam (12d40e24, 65294b6d)`);
+}
+// The two tiles round the notes, each one walls chunk: open seams counted, at most the measured remainder (2026-12-12,
+// scripts/look/open-seam-census.ts; before the fix 203 and 118, all but 8 and 7 sub-decimetre edges). The remainder:
+// 0.07-0.6 m jogs undrawn by another path (cut behind a stepped neighbour front, unconfirmed) and long walls at passages.
+// A rise means seams came back.
+for (const [tile, ceiling] of OPEN_SEAM_CEILING) {
+  const { seams } = await tileSeams(session, tile);
+  assert.ok(seams.length <= ceiling, `${tile}: ${seams.length} open seams, at most ${ceiling} (${seams.slice(0, 5).map(s => `${s.id.replace(/^.*\./, '')} e${s.edge} ${(s.lenM * 100).toFixed(1)} cm`).join(', ')})`);
 }
 console.log('wall mesh defect checks: passed');

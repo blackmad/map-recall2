@@ -30,13 +30,19 @@ test('no extras: the grid uniforms are WINDOW_GRID_BOX and the frame literal, bi
   assert.equal(strip(WINDOW_GRID_BOX_GLSL), strip(WINDOW_GRID_GLSL));
 });
 
-test('windowGridLook: all three extras, in range, or nothing', () => {
+test('windowGridLook: an own box (W and H in range), an own frame, both, or nothing', () => {
   assert.equal(windowGridLook(undefined), null);
   assert.equal(windowGridLook(RETURN), null);
   assert.equal(windowGridLook({ ...RETURN, windowGridW: 0.4 }), null, 'no height');
   assert.equal(windowGridLook({ ...RETURN, ...OWN, windowGridW: 0.95 }), null, 'wider than the bay');
   assert.deepEqual(windowGridLook({ ...RETURN, ...OWN, windowGridFrame: 'white' })!.frame, [0.86, 0.85, 0.82], 'a malformed frame is the stock frame');
-  assert.deepEqual(windowGridLook({ ...RETURN, ...OWN, windowGridFrame: '#a5aea1' })!.frame.map(v => Math.round(v * 255)), [0xa5, 0xae, 0xa1], 'the uniform still takes one (nothing writes it)');
+  assert.deepEqual(windowGridLook({ ...RETURN, ...OWN, windowGridFrame: '#a5aea1' })!.frame.map(v => Math.round(v * 255)), [0xa5, 0xae, 0xa1], 'the uniform takes the frame');
+  // A frame with no own box (lane return-ground: a front window under RETURN_GRID_MIN_WIDTH): the stock box in that frame.
+  const fo = windowGridLook({ ...RETURN, windowGridFrame: '#DBDBDB' })!;
+  assert.deepEqual(fo.box, [WINDOW_GRID_BOX.x0, WINDOW_GRID_BOX.y0, WINDOW_GRID_BOX.x1, WINDOW_GRID_BOX.y1]);
+  assert.deepEqual(fo.frame.map(v => Math.round(v * 255)), [219, 219, 219]);
+  assert.equal(fo.key, 'stock|#dbdbdb');
+  assert.equal(windowGridLook({ ...RETURN, windowGridW: 0.95, windowGridH: 0.5, windowGridFrame: '#dbdbdb' })!.key, 'stock|#dbdbdb', 'an out-of-range box keeps the stock box');
   const g = windowGridLook({ ...RETURN, ...OWN })!;
   assert.ok(Math.abs(g.box[2] - g.box[0] - 0.498) < 1e-12 && Math.abs(g.box[3] - g.box[1] - 0.533) < 1e-12, 'the box is the front window');
   assert.ok(Math.abs((g.box[0] + g.box[2]) / 2 - 0.5) < 1e-12 && Math.abs((g.box[1] + g.box[3]) / 2 - (WINDOW_GRID_BOX.y0 + WINDOW_GRID_BOX.y1) / 2) < 1e-12, 'centred as the stock box');

@@ -19,6 +19,7 @@ import { presetOpenings, type OpeningRow, type Openings } from './facadeOpenings
 import { C19_HEAD } from './bayTextures.js';
 import type { FacadeStyle } from './genericFacades.js';
 import { pilasterHex } from './look/pilasterTone.js';
+import { pilasterRunXs } from './shopVerticals.js';
 import { fitProjectionFor } from './projectionWindowFit.js';
 import { HEAD, headGrammarOf, headPieces, headRise, type HeadGrammar } from './houseLine/headGrammar.js';
 import { cornerFitOn } from './feedbackLateFlags.js';
@@ -1429,7 +1430,8 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     if (c.layout.storeys < 1) return;
     // A dice pilaster takes the wall's own colour; a stated one stays pale (look/pilasterTone.ts, `?pilasterTone=0`).
     const hex = pilasterHex(c, r < 0.6 ? WHITE : STONE), z0 = storeyZ(c, 0) - 0.15, z1 = c.top - 0.45;
-    const xs = c.f.len >= 9 && r < 0.3 ? pierXs(c) : [0, c.f.len];
+    // pilasterRunEnds (shopVerticals.ts, note efe909ed): none at a facet joint in mid-run.
+    const xs = pilasterRunXs(c.f.len >= 9 && r < 0.3 ? pierXs(c) : [0, c.f.len], c.runStart, c.runEnd);
     for (const x of xs.slice(0, 6)) {
       const a0 = Math.max(0, Math.min(c.f.len - 0.42, x - 0.21)), a1 = a0 + 0.42;
       s.box(c.f, a0, a1, 0, 0.1, z0, z1, hex, true);
