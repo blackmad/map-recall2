@@ -3,15 +3,15 @@
  "face": "utrechtse-48-76",
  "chunks": [
   {
-   "seq": 205,
+   "seq": 184,
    "entry": {
     "id": "chunk-face-utrechtse-48-76",
     "category": "street-survey",
     "name": "face-utrechtse-48-76",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=a80914b20560a035",
-    "sha256": "a80914b20560a0351a34870bb5b3658a9002ffa09b39172510016140a79d2b70",
-    "bytes": 489676,
-    "triangles": 19184,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=88fa1512db61c227",
+    "sha256": "88fa1512db61c227d92607506e3c65f9bfe80b3b63463086f2b03e02eedddf56",
+    "bytes": 489488,
+    "triangles": 19228,
     "primitives": 55,
     "instance": {
      "anchor": [
@@ -1083,7 +1083,7 @@
         0.597
        ]
       },
-      "triangles": 1530,
+      "triangles": 1574,
       "ranges": [
        {
         "primitive": 3,
@@ -1093,12 +1093,12 @@
        {
         "primitive": 11,
         "firstTriangle": 0,
-        "triangleCount": 189
+        "triangleCount": 217
        },
        {
         "primitive": 12,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 16
        },
        {
         "primitive": 26,
@@ -1108,7 +1108,7 @@
        {
         "primitive": 30,
         "firstTriangle": 6872,
-        "triangleCount": 934
+        "triangleCount": 938
        },
        {
         "primitive": 41,
@@ -1139,17 +1139,17 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.kr.glb?asset=b0f973a1be6aa53f",
-     "sha256": "b0f973a1be6aa53f977742ee095e901e8398deec39f259b35126fd2f40e5e0a3",
-     "bytes": 497908,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.kr.glb?asset=1955524b63e7174e",
+     "sha256": "1955524b63e7174e153eca11fe96a7e9be4b9c1da9cbae7bd52ea13f516deaa4",
+     "bytes": 497912,
      "triangles": 19462,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "a80914b20560a035",
+     "sourceHash": "88fa1512db61c227",
      "buildVersion": 4,
-     "bytes": 53872,
-     "triangles": 1494
+     "bytes": 53736,
+     "triangles": 1491
     }
    }
   }

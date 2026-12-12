@@ -23,6 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012237118",
+   "returns": {"upper": [{"street":"Govert Flinckstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-30_13-20-52_00354","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"three to four windows per storey, some blind panels"}}]},
    "slug": "helst-237118",
    "address": "Eerste Van der Helststraat 51",
    "type": {

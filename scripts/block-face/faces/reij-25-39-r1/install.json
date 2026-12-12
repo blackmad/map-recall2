@@ -3,15 +3,15 @@
  "face": "reij-25-39-r1",
  "chunks": [
   {
-   "seq": 180,
+   "seq": 197,
    "entry": {
     "id": "chunk-face-reij-25-39-r1",
     "category": "street-survey",
     "name": "face-reij-25-39-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-reij-25-39-r1.glb?asset=08698c6cd19ed1ef",
-    "sha256": "08698c6cd19ed1eff69478e060f8b8eb2bc031c8651a2a8c9bb01090fb2d601b",
-    "bytes": 150508,
-    "triangles": 5446,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-reij-25-39-r1.glb?asset=67254ffa09b099cb",
+    "sha256": "67254ffa09b099cb6dffe398699e2d03329a277d24a00cafbac2d716e86c3536",
+    "bytes": 152084,
+    "triangles": 5532,
     "primitives": 15,
     "instance": {
      "anchor": [
@@ -28,7 +28,7 @@
       -9.08
      ],
      "max": [
-      16.974,
+      16.943,
       8.694,
       0.961
      ]
@@ -563,22 +563,22 @@
         -9.028
        ],
        "max": [
-        16.974,
+        16.943,
         8.534,
         0.961
        ]
       },
-      "triangles": 1167,
+      "triangles": 1253,
       "ranges": [
        {
         "primitive": 0,
         "firstTriangle": 0,
-        "triangleCount": 178
+        "triangleCount": 231
        },
        {
         "primitive": 1,
         "firstTriangle": 0,
-        "triangleCount": 8
+        "triangleCount": 31
        },
        {
         "primitive": 6,
@@ -593,7 +593,7 @@
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 2
+        "triangleCount": 8
        },
        {
         "primitive": 9,
@@ -603,7 +603,7 @@
        {
         "primitive": 10,
         "firstTriangle": 3168,
-        "triangleCount": 794
+        "triangleCount": 798
        },
        {
         "primitive": 11,
@@ -629,10 +629,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "08698c6cd19ed1ef",
+     "sourceHash": "67254ffa09b099cb",
      "buildVersion": 4,
-     "bytes": 37740,
-     "triangles": 1400
+     "bytes": 38152,
+     "triangles": 1446
     }
    }
   }

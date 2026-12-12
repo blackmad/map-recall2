@@ -22,6 +22,7 @@ import { RETAIL_CHAINS, chainForTags } from '../../src/canalRecall/retailChains.
 import { retailRealOn } from '../../src/canalRecall/retailPages.ts';
 import { isIndieTemplate } from '../../src/canalRecall/retailIndependents.ts';
 import { retailFsqOn } from '../../src/canalRecall/retailFsq.ts';
+import { otherAddressUnit } from '../../src/canalRecall/retailFsqUnits.ts';
 // Lane retail-real: a chain round 6 does not template (retailChains.ts) takes its type's template and the word '@<key>';
 // RETAIL_REAL=0 stages round n's extract.
 const chainOf = (tags: Record<string, string>): string | null => { if (!retailRealOn()) return null; const t = typeForTags(tags); return t && CHAIN_TEMPLATES.includes(t) ? null : chainForTags(tags); };
@@ -182,6 +183,10 @@ const isClosed = (n: Node): boolean => {
   return closed;
 };
 const occupied = new Set<string>();
+// Lane fsq-units-20261212: FSQ adds that met a held pand, with the verdict (another BAG unit or the same business).
+const fsqHeld: Array<{ id: string; name: string; pand: string; holder: number; holderName: string; other: boolean; at: [number, number]; t: RetailTemplate; addr: string; holderAddr: string }> = [];
+let nodeIdx: Map<number, Node> | null = null;
+const nodeById = () => (nodeIdx ??= new Map(allNodes.map(n => [n.id, n])));
 for (const n of allNodes) {
   const tags = n.tags ?? {};
   if (Number(tags.level) > 0 || !templateForTags(tags) || isClosed(n) || isFsq(n) || isBroad(n) || r4Only(tags)) continue;
@@ -218,6 +223,15 @@ for (const n of allNodes) {
   // A chain outranks a type on one pand (an AH with a bar upstairs mapped at street level stays the AH).
   const held = placed.get(hit.id);
   if (held && (isFsq(n) || isBroad(n) || r4Only(tags) || RETAIL_TEMPLATES.indexOf(held.t) <= RETAIL_TEMPLATES.indexOf(t))) {
+    // Lane fsq-units-20261212: an FSQ add whose address names another BAG unit than the pand's holder is a second
+    // business there (TTH Oldenbarneveldt, 48A, on the Frederik Hendrikstraat 81 AH's block): template-units.ts seats it
+    // as its own unit. The holder's row is not touched.
+    if (isFsq(n)) {
+      const hn = nodeById().get(held.node), apart = hn ? Math.hypot((hn.lon - n.lon) * KX, (hn.lat - n.lat) * KY) : 0;
+      const other = hn && otherAddressUnit(tags, hn.tags ?? {}, apart);
+      fsqHeld.push({ id: tags['source:retail'], name: tags.name ?? '', pand: bagKey(hit.id), holder: held.node, holderName: held.name, other: !!other, at: [n.lon, n.lat], t, addr: `${tags['addr:street'] ?? ''} ${tags['addr:housenumber'] ?? ''}`.trim(), holderAddr: hn ? `${hn.tags?.['addr:street'] ?? ''} ${hn.tags?.['addr:housenumber'] ?? ''}`.trim() : '' });
+      if (other) continue;
+    }
     // Storefronts 2.0: enrich an unnamed OSM shopfront from a matching Foursquare / second-source record on the same pand.
     if (held && !held.name && !held.chain && tags.name) {
       placed.set(hit.id, { ...held, name: tags.name, tags: `${held.tags} name=${tags.name} source=${isFsq(n) ? 'fsq-name' : 'second-name'}` });
@@ -554,7 +568,10 @@ console.log(`staged ${placed.size} pands -> ${STAGING} (${(fs.statSync(STAGING).
 // Lane r25-h-span-doors-20261129: the spans' street doors, level fascia and one board (span-doors.ts, spanDoors.ts).
 if (process.env.SHOP_SPAN_BUILD !== '0' && process.env.SPAN_DOORS_BUILD !== '0') await (await import('./span-doors.ts')).patchSpanExtras({ fetch: true });
 // Lane shop-host-fit (groundFloor/units.ts, template-units.ts): the other businesses on a templated pand, one unit each.
-if (process.env.TEMPLATE_UNITS_BUILD !== '0') (await import('./template-units.ts')).patchUnits();
+const fsqOther = fsqHeld.filter(f => f.other);
+console.log(`fsq on a held pand: ${fsqHeld.length} (${fsqOther.length} at another BAG address unit, offered to template-units.ts; ${fsqHeld.length - fsqOther.length} the same unit, dropped)`);
+fs.writeFileSync('data/retail-ground/fsq-held.json', JSON.stringify({ note: 'build-templates.ts: FSQ adds whose pand another business holds; other = their address names another BAG unit (retailFsqUnits.ts otherAddressUnit), seated by template-units.ts', rows: fsqHeld }, null, 1));
+if (process.env.TEMPLATE_UNITS_BUILD !== '0') (await import('./template-units.ts')).patchUnits({ fsq: fsqOther.map(f => ({ id: f.id, name: f.name, at: f.at, t: f.t, pand: `NL.IMBAG.Pand.${f.pand}`, fsq: true as const })) });
 if (process.argv.includes('--publish')) { fs.copyFileSync(STAGING, PUBLISHED); console.log(`published -> ${PUBLISHED}`); }
 
 function edgeDistM(ring: [number, number][], x: number, y: number): number {

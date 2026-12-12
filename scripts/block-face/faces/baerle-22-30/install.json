@@ -3,15 +3,15 @@
  "face": "baerle-22-30",
  "chunks": [
   {
-   "seq": 217,
+   "seq": 212,
    "entry": {
     "id": "chunk-face-baerle-22-30",
     "category": "street-survey",
     "name": "face-baerle-22-30",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-22-30.glb?asset=6fbaf943b48fa058",
-    "sha256": "6fbaf943b48fa05846770e6cd4c6e26b843eba40df7f939fa5ac4965ce28800b",
-    "bytes": 208040,
-    "triangles": 7356,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-22-30.glb?asset=63b10a97578ec728",
+    "sha256": "63b10a97578ec728a9e7e378a8c2b9015f4368319a18928007a01b12e6caf717",
+    "bytes": 214972,
+    "triangles": 7787,
     "primitives": 33,
     "instance": {
      "anchor": [
@@ -23,7 +23,7 @@
     },
     "bounds": {
      "min": [
-      -17.34,
+      -17.313,
       0,
       -29.613
      ],
@@ -150,7 +150,7 @@
       },
       "bounds": {
        "min": [
-        -17.34,
+        -17.313,
         0,
         -29.613
        ],
@@ -160,7 +160,7 @@
         0.558
        ]
       },
-      "triangles": 2025,
+      "triangles": 2456,
       "ranges": [
        {
         "primitive": 0,
@@ -170,12 +170,12 @@
        {
         "primitive": 2,
         "firstTriangle": 0,
-        "triangleCount": 255
+        "triangleCount": 525
        },
        {
         "primitive": 3,
         "firstTriangle": 0,
-        "triangleCount": 48
+        "triangleCount": 137
        },
        {
         "primitive": 6,
@@ -185,7 +185,7 @@
        {
         "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 24
+        "triangleCount": 96
        },
        {
         "primitive": 11,
@@ -423,10 +423,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "6fbaf943b48fa058",
+     "sourceHash": "63b10a97578ec728",
      "buildVersion": 4,
-     "bytes": 42048,
-     "triangles": 1221
+     "bytes": 43552,
+     "triangles": 1330
     }
    }
   }

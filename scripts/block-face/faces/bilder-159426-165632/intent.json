@@ -15,6 +15,7 @@
  "houses": [
   {
    "pandId": "0363100012159426",
+   "returns": {"upper": [{"street":"Jacob van Lennepstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-31_08-46-40_01661","capturedAt":"2025-07-31","readBy":"Claude (lane return-ground round 53)","read":"windows on every storey"}}]},
    "slug": "bface-159426",
    "address": "Bilderdijkstraat 202",
    "design": {

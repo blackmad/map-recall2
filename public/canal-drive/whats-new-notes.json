@@ -3,6 +3,51 @@
   "notes": [
         {
             "date": "2026-12-12",
+            "title": "Side walls only get windows the photo shows",
+            "text": "Every corner side wall's upper storeys were read against the street panorama: 64 show windows, 9 are blank brick or render, 13 can't be seen. The game had drawn a window grid on all of them; now only the 64 get one, and the rest stay plain wall. The windows and doors that remain are cut into the wall with depth instead of lying on it, so all 54 corner blocks show them. At the Marnixplein the two invented upper windows are gone and the one real ground-floor window stays. The side walls' own brick colour is next.",
+            "where": [
+                4.877551,
+                52.376421
+            ],
+            "images": [
+                {
+                    "src": "whats-new/2026-12-12-round52/marnix-blank-return.webp",
+                    "alt": "A corner side wall at the Marnixplein before, after and in a street panorama: two large upper windows disappear, leaving the one ground-floor window the photo shows",
+                    "caption": "Before, after, photo",
+                    "guard": {
+                        "panels": 3,
+                        "gutter": 0,
+                        "pair": [
+                            0,
+                            1
+                        ],
+                        "frame": [
+                            0,
+                            0.07,
+                            1,
+                            0.93
+                        ],
+                        "target": [
+                            0.25,
+                            0.07,
+                            0.45,
+                            0.5
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "date": "2026-12-12",
+            "title": "TTH has its own front",
+            "text": "The TTH dental practice now draws at its real address, Van Oldenbarneveldtstraat 48A, as its own front on the corner block whose Albert Heijn faces the Frederik Hendrikstraat. A business from Foursquare's open places used to be dropped whenever its building already had a shop, even at a different address in a large block.",
+            "where": [
+                4.87432518,
+                52.37530432
+            ]
+        },
+        {
+            "date": "2026-12-12",
             "title": "Corner side walls get their ground floor",
             "text": "Where a row ends at a side street, the side wall's ground floor now takes the storey the panorama shows: at the Hudsonhof a white rendered band with a row of small top lights, wide windows with side lights and green doors, where it was bare brick and then a blank white band. Every window frame and door on these side walls had been facing into the wall, so the game never drew them; they face the street now on 30 corners, and the other 24 follow.",
             "where": [

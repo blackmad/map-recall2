@@ -17,9 +17,9 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## Model and shop follow-ups after round 50 (P1, 2026-12-12)
 
-- **24 return faces refused on the GLB audit (depth session).** Since the winding fix the parts face out and sit
-  coplanar or 2 cm off the wall (zfight, zfight-tight, opening-outside); list in HISTORY round 51. Offset or recess
-  them so all 54 install without FORCE; the forced 21 carry the same counts. The upper brick reads olive (`#473a28`).
+- **Returns, next gaps (depth session).** The 21 FORCE faces fail on their fronts (lane face-fronts-audit); a return's
+  own wall colour (Marnix pink vs the photo's dark red, Hudsonhof olive `#473a28`); blank-wall features (anchors, vents,
+  blind panels, oculi, brick bands).
 - **Grey bases (stoops done in round 51).** 14 builders on the grey-band list are untouched: herengracht-491-505,
   prinsengracht-791-807, westermarkt-1-17, nieuwe-spiegelstraat-2-18, bloemgracht-20-36, bloemgracht-63-87,
   kloveniersburgwal-117-143, kloveniersburgwal-29-39, kromme-waal-9-38, oudezijds-voorburgwal-92-160, geldersekade-3-55,
@@ -30,8 +30,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   bloemgracht-63-87). Read them; make the log a warning in `audit:glb` once the count is down.
 - **Band-cut opt-outs** to photo-check: driekoningenstraat-1-17 rustica, brede-school-kinkerbuurt glass halls,
   Leliman Tugela frieze windows.
-- **TTH at Van Oldenbarneveldtstraat 48A does not draw**: its pand 0363100012137990 already hosts an OSM shop and FSQ
-  adds never displace one. Seat an FSQ add as its own unit on a multi-unit pand (`units`), then check the frame.
+- **FSQ adds set aside at second-sources** (P3): 1,559 `addsOnOsmPand` are treated as the same place as the OSM shop;
+  apply `otherAddressUnit` there too so a different-address business reaches template-units.
 - **Health practices source**: BAG health-care units as the base layer, names from OSM/FSQ by address; check whether
   AGB (Vektis) or LRZa offer an open bulk download. BAG alone misses some (48A is "overige gebruiksfunctie"). Awaiting
   David's yes.

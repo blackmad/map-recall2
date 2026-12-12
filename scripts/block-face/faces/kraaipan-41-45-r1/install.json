@@ -3,15 +3,15 @@
  "face": "kraaipan-41-45-r1",
  "chunks": [
   {
-   "seq": 181,
+   "seq": 198,
    "entry": {
     "id": "chunk-face-kraaipan-41-45-r1",
     "category": "street-survey",
     "name": "face-kraaipan-41-45-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kraaipan-41-45-r1.glb?asset=f891c7a1000f1eba",
-    "sha256": "f891c7a1000f1eba5e04442d794c93b7af072c9c3b6e1974a8b2a32925988364",
-    "bytes": 72156,
-    "triangles": 2201,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kraaipan-41-45-r1.glb?asset=c7f1091d57502587",
+    "sha256": "c7f1091d57502587d315c2fd28d85e0dfd74f46857d9733acda1997c40d92fcb",
+    "bytes": 72848,
+    "triangles": 2243,
     "primitives": 12,
     "instance": {
      "anchor": [
@@ -28,7 +28,7 @@
       -9.07
      ],
      "max": [
-      8.402,
+      8.377,
       10.995,
       0.881
      ]
@@ -232,22 +232,22 @@
         -9.07
        ],
        "max": [
-        8.402,
+        8.377,
         10.315,
         0.881
        ]
       },
-      "triangles": 1126,
+      "triangles": 1168,
       "ranges": [
        {
         "primitive": 0,
         "firstTriangle": 0,
-        "triangleCount": 132
+        "triangleCount": 156
        },
        {
         "primitive": 1,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 16
        },
        {
         "primitive": 3,
@@ -262,7 +262,7 @@
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 2
+        "triangleCount": 8
        },
        {
         "primitive": 6,
@@ -298,10 +298,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "f891c7a1000f1eba",
+     "sourceHash": "c7f1091d57502587",
      "buildVersion": 4,
-     "bytes": 35520,
-     "triangles": 1496
+     "bytes": 35624,
+     "triangles": 1495
     }
    }
   }

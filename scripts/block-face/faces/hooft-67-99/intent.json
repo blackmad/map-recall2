@@ -119,6 +119,7 @@
  "houses": [
   {
    "pandId": "0363100012254583",
+   "returns": {"upper": [{"street":"Honthorststraat","read":"blank","evidence":{"source":"panorama","pano":"recording_2025-07-30_09-59-09_01366","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"white render with two round oculi, no windows"}}]},
    "slug": "hface-254583",
    "address": "Pieter Cornelisz. Hooftstraat 67",
    "design": {

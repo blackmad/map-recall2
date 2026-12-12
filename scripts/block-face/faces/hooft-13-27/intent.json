@@ -848,6 +848,7 @@
   },
   {
    "pandId": "0363100012165990",
+   "returns": {"upper": [{"street":"Hobbemastraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-09-29_08-09-56_01229","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 53)","read":"two windows and two blind panels per storey"}}]},
    "slug": "hface-165990",
    "address": "Pieter Cornelisz. Hooftstraat 27",
    "design": {

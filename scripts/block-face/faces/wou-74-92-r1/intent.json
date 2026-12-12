@@ -23,6 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012164235",
+   "returns": {"upper": [{"street":"Ceintuurbaan","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-09-29_07-24-00_01360","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 53)","read":"white render, three to four windows per storey"}}]},
    "slug": "wou-164235",
    "address": "Van Woustraat 92",
    "type": {

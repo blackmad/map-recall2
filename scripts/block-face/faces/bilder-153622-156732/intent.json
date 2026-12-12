@@ -273,6 +273,7 @@
   },
   {
    "pandId": "0363100012156732",
+   "returns": {"upper": [{"street":"Jacob van Lennepstraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"recording_2025-07-31_08-46-40_01653","capturedAt":"2025-07-31","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
    "slug": "bface-156732",
    "address": "Bilderdijkstraat 203 (corner)",
    "design": {

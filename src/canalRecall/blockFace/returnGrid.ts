@@ -13,6 +13,9 @@
  *    (the blank-walls census's street test: rays square and +-30 degrees from the wall reach a routing centreline with no
  *    footprint in between), and carrying no glass already (a modelled second front, `KIT_FLANKS` rears);
  *  - not where a photograph says the return is blank: the face house's `returns.blank` (the evidence, a citation);
+ *  - upper storeys only where a panorama shows windows (round 53, `RETURN_UPPER_READS=0` off): the house's
+ *    `returns.upper` read for that street is `windows` (its `perStorey`, when counted, is the bay count); a `blank`,
+ *    `unseen` or absent read leaves the row's plain wall and copies no ground (a stated ground still draws);
  *  - the grid follows the face's own front: its storey lines (the grid starts on top of the front's ground storey and
  *    its pitch is the mean of the upper storeys it covers, so every painted storey ends on the front's storey line) and
  *    its window width (the front's upper-storey glass width sets the bay pitch through the shader's window box). Whole
@@ -37,7 +40,7 @@ import { WINDOW_GRID_BAY_M, WINDOW_GRID_BOX, WINDOW_GRID_STOREY_M } from '../loo
 import { rearEdges, wallAt } from './rear.ts';
 import { swatch } from '../buildingRecipe/intent.ts';
 import { SUNLIT_WHITE_LUMA } from '../look/measuredWhitePoints.ts';
-import type { ReturnGroundStatement } from './intent.ts';
+import type { ReturnGroundStatement, ReturnUpperStatement } from './intent.ts';
 
 /** A return shorter than this (free span) is not painted: a corner chamfer or a jog. */
 export const RETURN_MIN_M = 3;
@@ -69,7 +72,9 @@ export interface ReturnEdgeReport {
   street?: string;
   /** The painted span's middle (lng, lat), for the panorama read of `returns.ground` (pass 5). */
   midLngLat?: [number, number];
-  skipped?: 'shared' | 'short' | 'no-street' | 'glazed' | 'no-wall' | 'no-storey' | 'photo-blank';
+  skipped?: 'shared' | 'short' | 'no-street' | 'glazed' | 'no-wall' | 'no-storey' | 'photo-blank' | 'upper-blank' | 'upper-unseen' | 'upper-unread';
+  /** The upper storeys' read (round 53, `returns.upper`): what the panorama shows and its receipt; absent with the flag off. */
+  upper?: { read: ReturnUpperStatement['read'] | 'unread'; pano?: string; perStorey?: number };
 }
 export interface ReturnReport { pandId: string; edges: ReturnEdgeReport[]; windows: number; trianglesAdded: number; blankEvidence?: string }
 
@@ -90,6 +95,8 @@ export interface ReturnOptions {
   frame?: string | null;
   /** The house's `returns.ground`: the ground storeys a panorama shows (round 2); a stated ground wins over the copied one. */
   ground?: readonly ReturnGroundStatement[];
+  /** The house's `returns.upper`: what a panorama shows of the upper storeys (round 53); the grid draws only on `windows`. */
+  upper?: readonly ReturnUpperStatement[];
 }
 
 export type StreetSeg = { a: [number, number]; b: [number, number]; name: string };
@@ -283,6 +290,17 @@ export function returnGroundOn(): boolean {
   const g = globalThis as { __canalRecallReturnGround?: boolean; process?: { env?: Record<string, string | undefined> } };
   if (typeof g.__canalRecallReturnGround === 'boolean') return g.__canalRecallReturnGround;
   return g.process?.env?.RETURN_GROUND !== '0';
+}
+
+/**
+ * `RETURN_UPPER_READS=0` (node; globalThis.__canalRecallReturnUpperReads = false): the grid paints every free return as
+ * before round 53. On (the default): only a return whose `returns.upper` read is `windows` takes the grid (and a copied
+ * ground: a residential flank); a blank, unseen or unread return keeps the row's plain wall, a stated ground aside.
+ */
+export function returnUpperReadsOn(): boolean {
+  const g = globalThis as { __canalRecallReturnUpperReads?: boolean; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallReturnUpperReads === 'boolean') return g.__canalRecallReturnUpperReads;
+  return g.process?.env?.RETURN_UPPER_READS !== '0';
 }
 
 /** The sunlit white a measured white frame is drawn at (sRGB byte; look/measuredWhitePoints.ts SUNLIT_WHITE_LUMA). */
@@ -688,6 +706,13 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     let bays = Math.max(1, Math.round(spanM / want));
     if (spanM / bays > RETURN_BAY_RANGE[1]) bays++;
     else if (bays > 1 && spanM / bays < RETURN_BAY_RANGE[0] * 0.8) bays--;
+    // The upper storeys' read (round 53, `RETURN_UPPER_READS`): the grid paints only a return a panorama shows with windows,
+    // at the counted windows per storey where the read gives them; blank, unseen and unread returns stay plain wall.
+    const upperOn = returnUpperReadsOn();
+    const upperSt = upperOn ? (opts.upper?.find(u => u.street && u.street === seen.name) ?? opts.upper?.find(u => !u.street)) : undefined;
+    const upperRead = upperSt?.read ?? 'unread', drawUpper = !upperOn || upperRead === 'windows';
+    if (upperOn && drawUpper && upperSt?.perStorey) bays = upperSt.perStorey;
+    const upperReport: ReturnEdgeReport['upper'] = upperOn ? { read: upperRead, ...(upperSt ? { pano: upperSt.evidence.pano } : {}), ...(upperSt?.perStorey ? { perStorey: upperSt.perStorey } : {}) } : undefined;
     const bayM = spanM / bays;
     const sv = WINDOW_GRID_STOREY_M / storeyM;
     // The return's ground storey (lane return-ground, `RETURN_GROUND`): the front's own residential ground floor, unless a
@@ -696,12 +721,13 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     const frame = pass5 ? opts.frame ?? null : null;
     // A stated ground for this return: the statement naming its street, else one naming none.
     const stated = pass5 ? (opts.ground?.find(g => g.street && g.street === seen.name) ?? opts.ground?.find(g => !g.street)) : undefined;
-    const groundPlan = pass5 && (opts.fronts?.length || stated) ? returnGroundPlan(group, facts, e, { sa, sb, y0, groundM: h[groundN - 1], la, d, nL, sOf, offOf, fronts: opts.fronts ?? [], bays, stated }) : null;
+    // A copied ground needs a residential flank: a return read with windows (round 53); a stated ground draws anyway.
+    const groundPlan = pass5 && (stated || (drawUpper && opts.fronts?.length)) ? returnGroundPlan(group, facts, e, { sa, sb, y0, groundM: h[groundN - 1], la, d, nL, sOf, offOf, fronts: opts.fronts ?? [], bays, stated }) : null;
     const gBayM = groundPlan?.bayM ?? bayM;
     const yg0 = y0 - h[groundN - 1];
     // Clip the shell wall triangles of this plane: the upper rectangle to the grid, the ground bays to theirs.
     const gridPos: number[] = [], gridNrm: number[] = [], groundPos: number[] = [], groundNrm: number[] = [], finishPos: number[] = [], finishNrm: number[] = [];
-    const rects: { rect: { s0: number; s1: number; y0: number; y1: number }; pos: number[]; nrm: number[] }[] = [{ rect: { s0: sa, s1: sb, y0, y1 }, pos: gridPos, nrm: gridNrm }];
+    const rects: { rect: { s0: number; s1: number; y0: number; y1: number }; pos: number[]; nrm: number[] }[] = drawUpper ? [{ rect: { s0: sa, s1: sb, y0, y1 }, pos: gridPos, nrm: gridNrm }] : [];
     // A stated ground's facing runs from its plinth to its stated top (round 3); its openings are geometry, not grid.
     const geom = groundPlan?.geom, gTop = geom?.topM != null ? Math.min(y0, yg0 + geom.topM) : y0;
     if (groundPlan?.bays && geom) {
@@ -713,6 +739,7 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     // The openings' holes come first: whatever wall, grid or facing lies there is cut away (round 52, RETURN_RECESS).
     const openings = groundPlan?.bays ? returnOpenings(groundPlan, { sa, bayM: gBayM, yg0, groundM: h[groundN - 1], topY: gTop }) : [];
     rects.unshift(...openings.map(o => ({ rect: { s0: o.s0, s1: o.s1, y0: o.y0, y1: o.y1 }, pos: [] as number[], nrm: [] as number[] })));
+    if (!rects.length) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), ...street, skipped: `upper-${upperRead as 'blank' | 'unseen' | 'unread'}`, ...(upperReport ? { upper: upperReport } : {}) }); continue; }
     const lo = Math.min(...rects.map(r => r.rect.y0));
     let colour: T.Color | null = null, wallMat: T.MeshStandardMaterial | null = null, added = 0;
     const meshes: T.Mesh[] = [];
@@ -761,7 +788,7 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
       if (g !== g0) g.dispose();
       g0.dispose(); m.geometry = ng;
     }
-    if (!gridPos.length || !colour) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), ...street, skipped: 'no-wall' }); continue; }
+    if ((drawUpper && !gridPos.length) || !colour) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), ...street, skipped: 'no-wall' }); continue; }
     // The wall's own measured tint and white point carry to the return (pass 5): the front and its return are one brick.
     const wallTint = pass5 && wallMat ? measuredOf(wallMat) : {};
     const inv = (group.matrixWorld.clone()).invert();
@@ -782,8 +809,8 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     // material extras the city look reads as uniforms (windowGridGlsl.ts windowGridLook). Pass 5 adds the frame colour the
     // face states (returnFrameHex), absent: the stock frame. Absent W/H, the shader draws WINDOW_GRID_BOX.
     const extras = look ? returnGridExtras(look.widthM, look.heightM, bayM, storeyM) : null;
-    gridMesh(gridPos, gridNrm, y0, sv, { ...(extras ?? {}), ...(frame ? { windowGridFrame: frame } : {}) }, 'shell/return-grid', colour, wallTint);
-    const windows = bays * k;
+    if (drawUpper) gridMesh(gridPos, gridNrm, y0, sv, { ...(extras ?? {}), ...(frame ? { windowGridFrame: frame } : {}) }, 'shell/return-grid', colour, wallTint);
+    const windows = drawUpper ? bays * k : 0;
     let ground: ReturnGroundReport | undefined;
     if (groundPlan) {
       ground = groundPlan.report;
@@ -811,7 +838,7 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     report.windows += windows; report.trianglesAdded += added;
     const mid = at(sa + spanM / 2), midLL = rdToLngLat({ x: mid[0] + NSGI_ALIGNMENT_M.east, y: mid[1] + NSGI_ALIGNMENT_M.north });
     const midLngLat: [number, number] | undefined = pass5 ? [+midLL[0].toFixed(7), +midLL[1].toFixed(7)] : undefined;
-    report.edges.push({ ...base, spanM: +spanM.toFixed(2), bays, storeys: k, windows, bayM: +bayM.toFixed(2), storeyM: +storeyM.toFixed(2), ...street, ...(midLngLat ? { midLngLat } : {}), ...(extras ? { grid: extras } : {}), ...(frame ? { frame } : {}), ...(ground ? { ground } : {}) });
+    report.edges.push({ ...base, spanM: +spanM.toFixed(2), bays, storeys: k, windows, bayM: +bayM.toFixed(2), storeyM: +storeyM.toFixed(2), ...street, ...(midLngLat ? { midLngLat } : {}), ...(extras && drawUpper ? { grid: extras } : {}), ...(frame ? { frame } : {}), ...(ground ? { ground } : {}), ...(upperReport ? { upper: upperReport } : {}) });
   }
   return report;
 }

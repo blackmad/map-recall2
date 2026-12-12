@@ -23,6 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012108224",
+   "returns": {"upper": [{"street":"Kraaipanstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-06-20_08-09-45_04352","capturedAt":"2025-06-20","readBy":"Claude (lane return-ground round 53)","read":"about five windows per storey"}}]},
    "slug": "kraaipan-108224",
    "address": "Kraaipanstraat 63A",
    "type": {
@@ -63,6 +64,7 @@
   },
   {
    "pandId": "0363100012145617",
+   "returns": {"upper": [{"street":"Kraaipanstraat","read":"unseen","evidence":{"source":"panorama","pano":"recording_2025-06-20_08-09-45_04336","capturedAt":"2025-06-20","readBy":"Claude (lane return-ground round 53)","read":"trees fill the cut at 32 m"}}]},
    "slug": "kraaipan-145617",
    "address": "Kraaipanstraat 65A",
    "type": {

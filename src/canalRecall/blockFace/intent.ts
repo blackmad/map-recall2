@@ -76,7 +76,7 @@ export interface BlockFaceHouse {
   /** A photograph shows this pand's side return blank (blockFace/returnGrid.ts): `blank` is the citation (image and what it
    *  shows). Absent: a street-facing return takes the painted window grid on its upper storeys. `ground`: the return's
    *  ground storey as a panorama shows it (ReturnGroundStatement); a stated ground wins over the one copied from the front. */
-  returns?: {blank?: string; ground?: ReturnGroundStatement[]};
+  returns?: {blank?: string; ground?: ReturnGroundStatement[]; upper?: ReturnUpperStatement[]};
 }
 
 /**
@@ -112,6 +112,20 @@ export interface ReturnGroundStatement {
   evidence: {source: 'panorama'; pano: string; capturedAt: string; readBy: string; read: string};
 }
 
+/**
+ * What a panorama shows of a return's upper storeys (lane return-ground round 53). The painted window grid draws only on
+ * a return read `windows`; `blank` (no glass: plain brick, blind niches, an oculus the grid cannot draw) and `unseen`
+ * (the cut does not show it: trees, distance, scaffold) leave the wall plain, as does a return with no read at all:
+ * unstated never means dice. `perStorey`, where counted, is the grid's bay count. One statement per street, as
+ * `returns.ground`; `street` absent covers every return of the house.
+ */
+export interface ReturnUpperStatement {
+  street?: string;
+  read: 'windows' | 'blank' | 'unseen';
+  perStorey?: number;
+  evidence: {source: 'panorama'; pano: string; capturedAt: string; readBy: string; read: string};
+}
+
 export const RETURN_GROUND_TOKENS = /^[wdp](?: [wdp])*$/;
 
 /** Problems with one house's `returns` (an empty list: valid). */
@@ -119,8 +133,17 @@ export function returnsProblems(r: BlockFaceHouse['returns'], at: string): strin
   const out: string[] = [];
   if (r === undefined) return out;
   if (r.blank !== undefined && (typeof r.blank !== 'string' || !r.blank.trim())) out.push(`${at}.returns.blank must be a citation string (the photograph that shows the return blank)`);
-  if (r.blank === undefined && r.ground === undefined) out.push(`${at}.returns needs blank or ground`);
-  if (r.blank !== undefined && r.ground !== undefined) out.push(`${at}.returns: a blank return has no ground statement`);
+  if (r.blank === undefined && r.ground === undefined && r.upper === undefined) out.push(`${at}.returns needs blank, ground or upper`);
+  if (r.blank !== undefined && (r.ground !== undefined || r.upper !== undefined)) out.push(`${at}.returns: a blank return has no ground or upper statement`);
+  for (const [k, u] of (r.upper ?? []).entries()) {
+    const uat = `${at}.returns.upper[${k}]`;
+    if (!['windows', 'blank', 'unseen'].includes(u.read)) out.push(`${uat}.read must be windows|blank|unseen`);
+    if (u.perStorey !== undefined && !(Number.isInteger(u.perStorey) && u.perStorey >= 1 && u.perStorey <= 20)) out.push(`${uat}.perStorey must be an integer 1-20`);
+    if (u.perStorey !== undefined && u.read !== 'windows') out.push(`${uat}.perStorey only on a windows read`);
+    if (u.street !== undefined && (typeof u.street !== 'string' || !u.street.trim())) out.push(`${uat}.street must be a street name`);
+    const ev = u.evidence;
+    if (!ev || ev.source !== 'panorama' || !ev.pano || !/^\d{4}-\d{2}-\d{2}/.test(ev.capturedAt ?? '') || !ev.readBy || !ev.read) out.push(`${uat}.evidence needs {source: 'panorama', pano, capturedAt, readBy, read}`);
+  }
   for (const [k, g] of (r.ground ?? []).entries()) {
     const gat = `${at}.returns.ground[${k}]`;
     if (g.finish !== 'render' && g.finish !== 'brick') out.push(`${gat}.finish must be render|brick`);

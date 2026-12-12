@@ -870,6 +870,7 @@
   },
   {
    "pandId": "0363100012236701",
+   "returns": {"upper": [{"street":"De Genestetstraat","read":"unseen","evidence":{"source":"panorama","pano":"TMX7316010203-002550_pano_0000_002141","capturedAt":"2022-04-29","readBy":"Claude (lane return-ground round 53)","read":"37.3 m away; the cut shows the street, not the return"}}]},
    "slug": "lennepkade-236701",
    "address": "Jacob van Lennepkade 15A",
    "design": {

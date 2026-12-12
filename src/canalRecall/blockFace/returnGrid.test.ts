@@ -169,8 +169,9 @@ test('returnGroundBays: the front\'s door share from the far end, windows where 
 
 test('marnix-c 169033 (lane return-ground): the residential front\'s ground on the return, a door from the far end, white frames; a corner shop keeps it plain; RETURN_GROUND=0 = pass 4', async () => {
   const loaded = loadFace('marnix-c'), {facts, strip} = loaded;
-  // The copied ground: the face without its stated grounds (round 2's `returns.ground` reads, tested below).
-  const face = {...loaded.face, houses: loaded.face.houses.map(h => ({...h, returns: undefined}))} as typeof loaded.face;
+  // The copied ground: the face without its stated grounds (round 2's `returns.ground` reads, tested below), on a return
+  // read with upper windows (round 53: a copied ground needs a residential flank).
+  const face = {...loaded.face, houses: loaded.face.houses.map(h => ({...h, returns: h.pandId.endsWith('169033') ? {upper: [upperRead('windows')]} : undefined}))} as typeof loaded.face;
   const gr = globalThis as {__canalRecallReturnGround?: boolean};
   const compile = async (on: boolean, kitRetail?: any) => {
     gr.__canalRecallReturnGround = on;
@@ -211,6 +212,7 @@ test('returnDoorCap (round 2): one door per return unless the pand\'s ground has
   assert.deepEqual(returnGroundBays(6, 2, 2, 3), ['window', 'window', 'door', 'window', 'window', 'door'], 'a cap above the share changes nothing');
 });
 
+const upperRead = (read: 'windows' | 'blank' | 'unseen', over: Record<string, unknown> = {}) => ({read, evidence: {source: 'panorama' as const, pano: 'TMX-upper', capturedAt: '2024-12-17', readBy: 'test', read: `upper storeys: ${read}`}, ...over});
 const stated = (over: Record<string, unknown> = {}) => ({finish: 'render', colour: '#e4e0d4', openings: 'w d w', sillM: 0.85, transomM: 0.3, topM: 3.2, plinth: {heightM: 0.5}, band: {heightM: 0.35, colour: '#ece9e0'}, lights: 2, evidence: {source: 'panorama', pano: 'TMX-test', capturedAt: '2022-06-28', readBy: 'test', read: 'white render, a window, a door, a window'}, ...over});
 
 test('returns.ground (round 2): validation; statedGroundBays reads w d p from the corner', () => {
@@ -234,7 +236,7 @@ test('marnix-c 169033 with a stated ground: the statement wins over the front\'s
   const i = face.houses.findIndex(h => h.pandId.endsWith('169033'));
   // The shipped read (panorama b_20241217_0841_Track14_Sphere_00045): one window in the middle, blank brick either side.
   assert.deepEqual(face.houses[i].returns?.ground?.map(g => [g.street, g.finish, g.openings]), [['Nieuwe Tuinstraat', 'brick', 'p w p']]);
-  const withStated = {...face, houses: face.houses.map((h, j) => (j === i ? {...h, returns: {ground: [stated({openings: 'w w d', frame: '#26392f', door: '#22322b'})]}} : h))} as typeof face;
+  const withStated = {...face, houses: face.houses.map((h, j) => (j === i ? {...h, returns: {ground: [stated({openings: 'w w d', frame: '#26392f', door: '#22322b'})], upper: [upperRead('windows')]}} : h))} as typeof face;
   assert.doesNotThrow(() => validateBlockFace(JSON.parse(JSON.stringify(withStated)), undefined, fileTypeLoader()));
   const gr = globalThis as {__canalRecallReturnGround?: boolean};
   gr.__canalRecallReturnGround = true;
@@ -309,3 +311,37 @@ const worldTriangles = async (glb: Uint8Array) => {
   }
   return out;
 };
+
+test('returns.upper (round 53): validation; the grid paints only a return read with windows, at the counted bays', async () => {
+  assert.deepEqual(returnsProblems({upper: [upperRead('blank')]}, 'h'), []);
+  assert.deepEqual(returnsProblems({upper: [upperRead('windows', {perStorey: 3, street: 'X'})], ground: [stated() as any]}, 'h'), []);
+  assert.match(returnsProblems({upper: [upperRead('blank', {perStorey: 2})]}, 'h').join(), /perStorey only/);
+  assert.match(returnsProblems({upper: [upperRead('windows', {perStorey: 0})]}, 'h').join(), /perStorey must/);
+  assert.match(returnsProblems({upper: [{read: 'maybe', evidence: upperRead('blank').evidence} as any]}, 'h').join(), /windows\|blank\|unseen/);
+  assert.match(returnsProblems({upper: [upperRead('blank', {evidence: {source: 'panorama', pano: 'x'}})] as any}, 'h').join(), /evidence/);
+  assert.match(returnsProblems({blank: 'x', upper: [upperRead('blank')]}, 'h').join(), /blank return/);
+  const loaded = loadFace('marnix-c'), {facts, strip} = loaded;
+  // The shipped read: 169033's Nieuwe Tuinstraat return is dark brick with anchors and a band, no upper windows.
+  const i = loaded.face.houses.findIndex(h => h.pandId.endsWith('169033'));
+  assert.deepEqual(loaded.face.houses[i].returns?.upper?.map(u => [u.street, u.read]), [['Nieuwe Tuinstraat', 'blank']]);
+  const gu = globalThis as {__canalRecallReturnUpperReads?: boolean; __canalRecallReturnGround?: boolean};
+  const compile = async (face: typeof loaded.face, reads: boolean) => {
+    gu.__canalRecallReturnUpperReads = reads; gu.__canalRecallReturnGround = true;
+    try { return await withFlag(true, () => compileBlockFace(face, facts, 'face-marnix-c', {strip})); } finally { delete gu.__canalRecallReturnUpperReads; delete gu.__canalRecallReturnGround; }
+  };
+  const edge = (r: Awaited<ReturnType<typeof compile>>) => r.returns!.find(x => x.pandId.endsWith('169033'))!.edges.find(x => x.street === 'Nieuwe Tuinstraat' && x.lengthM > 5)!;
+  const on = await compile(loaded.face, true), e = edge(on);
+  assert.equal(e.windows, 0, 'no painted upper windows on the blank return');
+  assert.deepEqual(e.upper, {read: 'blank', pano: 'b_20241217_0841_Track14_Sphere_00045'});
+  assert.equal(e.ground?.source, 'stated', 'the stated ground (one window) still draws');
+  const off = await compile(loaded.face, false), eo = edge(off);
+  assert.ok(eo.windows > 0, 'RETURN_UPPER_READS=0: the grid as before'); assert.equal(eo.upper, undefined);
+  // Unread: no statement at all leaves the wall plain, and no copied ground either.
+  const bare = {...loaded.face, houses: loaded.face.houses.map(h => ({...h, returns: undefined}))} as typeof loaded.face;
+  const u = edge(await compile(bare, true));
+  assert.equal(u.skipped, 'upper-unread'); assert.equal(u.windows ?? 0, 0); assert.equal(u.ground, undefined);
+  // A windows read with a count: the grid takes that many bays.
+  const counted = {...loaded.face, houses: loaded.face.houses.map((h, j) => (j === i ? {...h, returns: {upper: [upperRead('windows', {perStorey: 3})]}} : {...h, returns: undefined}))} as typeof loaded.face;
+  const c = edge(await compile(counted, true));
+  assert.equal(c.bays, 3); assert.equal(c.upper?.perStorey, 3); assert.ok(c.windows > 0);
+});

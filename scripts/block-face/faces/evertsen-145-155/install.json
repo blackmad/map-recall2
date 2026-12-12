@@ -3,15 +3,15 @@
  "face": "evertsen-145-155",
  "chunks": [
   {
-   "seq": 202,
+   "seq": 180,
    "entry": {
     "id": "chunk-face-evertsen-145-155",
     "category": "street-survey",
     "name": "face-evertsen-145-155",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-145-155.glb?asset=1aff42eeb0f14d22",
-    "sha256": "1aff42eeb0f14d225a05af139298b8e5d72fb43626d3a2a2e3ea30266af803ff",
-    "bytes": 235844,
-    "triangles": 8510,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-145-155.glb?asset=1bd769d014f8aecd",
+    "sha256": "1bd769d014f8aecd902204a378b323eaf4c1cdf462aa0cf164e3f5f2a701c1ea",
+    "bytes": 237308,
+    "triangles": 8612,
     "primitives": 38,
     "instance": {
      "anchor": [
@@ -23,12 +23,12 @@
     },
     "bounds": {
      "min": [
-      -21.581,
+      -21.547,
       0,
       -11.029
      ],
      "max": [
-      21.541,
+      21.515,
       18.58,
       0.598
      ]
@@ -236,7 +236,7 @@
       },
       "bounds": {
        "min": [
-        -21.581,
+        -21.547,
         0,
         -8.028
        ],
@@ -246,7 +246,7 @@
         0.502
        ]
       },
-      "triangles": 1498,
+      "triangles": 1556,
       "ranges": [
        {
         "primitive": 1,
@@ -256,12 +256,12 @@
        {
         "primitive": 16,
         "firstTriangle": 0,
-        "triangleCount": 103
+        "triangleCount": 135
        },
        {
         "primitive": 17,
         "firstTriangle": 0,
-        "triangleCount": 13
+        "triangleCount": 35
        },
        {
         "primitive": 22,
@@ -276,7 +276,7 @@
        {
         "primitive": 27,
         "firstTriangle": 0,
-        "triangleCount": 826
+        "triangleCount": 830
        },
        {
         "primitive": 28,
@@ -361,7 +361,7 @@
        },
        {
         "primitive": 27,
-        "firstTriangle": 826,
+        "firstTriangle": 830,
         "triangleCount": 904
        },
        {
@@ -447,7 +447,7 @@
        },
        {
         "primitive": 27,
-        "firstTriangle": 1730,
+        "firstTriangle": 1734,
         "triangleCount": 968
        },
        {
@@ -661,22 +661,22 @@
         -8.23
        ],
        "max": [
-        21.541,
+        21.515,
         18.58,
         0.138
        ]
       },
-      "triangles": 1151,
+      "triangles": 1195,
       "ranges": [
        {
         "primitive": 11,
         "firstTriangle": 0,
-        "triangleCount": 33
+        "triangleCount": 60
        },
        {
         "primitive": 12,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 17
        },
        {
         "primitive": 24,
@@ -686,7 +686,7 @@
        {
         "primitive": 26,
         "firstTriangle": 0,
-        "triangleCount": 814
+        "triangleCount": 818
        },
        {
         "primitive": 30,
@@ -717,17 +717,17 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-145-155.kr.glb?asset=b4ac919dbb5eaf66",
-     "sha256": "b4ac919dbb5eaf66d4ba7ff32112798612d9b468a81929297b16a318eb6b8053",
-     "bytes": 242372,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-145-155.kr.glb?asset=cd2bf17f783fb991",
+     "sha256": "cd2bf17f783fb99160be99b73b606b53b695014589efe5b19bfe82d1a673626a",
+     "bytes": 242320,
      "triangles": 8670,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "1aff42eeb0f14d22",
+     "sourceHash": "1bd769d014f8aecd",
      "buildVersion": 4,
-     "bytes": 45744,
-     "triangles": 1377
+     "bytes": 46064,
+     "triangles": 1387
     }
    }
   }

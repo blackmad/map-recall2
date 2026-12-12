@@ -24,6 +24,7 @@
  "houses": [
   {
    "pandId": "0363100012082977",
+   "returns": {"upper": [{"street":"Orteliusstraat","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"2025_09_25_09_30_15_00240","capturedAt":"2025-09-25","readBy":"Claude (lane return-ground round 53)","read":"two windows per storey"}}]},
    "slug": "evertsen-082977",
    "address": "Jan Evertsenstraat 145",
    "type": {
@@ -301,6 +302,7 @@
   },
   {
    "pandId": "0363100012131504",
+   "returns": {"upper": [{"street":"Orteliuskade","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"2025_09_25_08_37_35_00487","capturedAt":"2025-09-25","readBy":"Claude (lane return-ground round 53)","read":"two windows per storey and balconies"}}]},
    "slug": "evertsen-131504",
    "address": "Jan Evertsenstraat 155",
    "design": {

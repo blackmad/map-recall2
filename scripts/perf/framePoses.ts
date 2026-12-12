@@ -197,6 +197,11 @@ export const DEPTH_POSE_DEFS = [
  { name: 'return-ground-marnix-169033', at: [4.877551, 52.376421] as LngLat, headingDeg: 36 },
  { name: 'return-ground-lennepkade-236701', at: [4.876121, 52.366067] as LngLat, headingDeg: 82 },
  { name: 'return-ground-zaanhof-094000', at: [4.872147, 52.392067] as LngLat, headingDeg: 173 },
+  // Return upper storeys (lane return-ground round 53): two returns the panoramas show blank, from the panorama spots:
+  // hooft-67-99 0363100012254583 (Honthorststraat, white render with two oculi; recording_2025-07-30_09-59-09_01366) and
+  // marnix-124-138 0363100012174914 (Nieuwe Egelantiersstraat, a brick gable with anchors; b_20241217_0841_Track13_Sphere_00007).
+ { name: 'return-upper-hooft-254583', at: [4.881196, 52.360218] as LngLat, headingDeg: 265 },
+ { name: 'return-upper-marnix-174914', at: [4.876877, 52.375424] as LngLat, headingDeg: 39 },
   // Lane party-seams (2026-12-12): David's notes at the riders' own poses (context.player through the note's map centre,
   // heading player.angle + 90). 65294b6d, the "striped gap" between Damstraat's croissant shop (0363100012167922) and its
   // north-west neighbour (167910); 12d40e24, the see-through slit between AH (0363100012164997) and Mendoza (169178): both a

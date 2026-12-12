@@ -69,6 +69,7 @@
   },
   {
    "pandId": "0363100012158811",
+   "returns": {"upper": [{"street":"Quellijnstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-09-29_09-14-27_01102","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 53)","read":"brick side wall with two to three windows per storey"}}]},
    "slug": "bol-158811",
    "address": "Ferdinand Bolstraat 24",
    "type": {

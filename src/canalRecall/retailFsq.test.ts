@@ -120,7 +120,7 @@ test('health: street-level addresses only, a vet filed as a doctor is a vet', as
 // 0363100012137990, the Albert Heijn's), 7 m from the note's pose: which address is the live practice awaits David.
 // Owner, 2026-12-12: the practice is at Van Oldenbarneveldtstraat 48A (VBO 0363010001163749); FSQ's Bilderdijkstraat 44
 // and point were 500 m off. The corrected add stays on 48A's pand and no FSQ row is left on the 44-H pand. (48A's pand
-// already hosts an OSM shop, so the add does not draw there yet: TODO "TTH ... does not draw".)
+// already hosts an OSM shop; lane fsq-units-20261212 seats it there as its own unit: the test after this one.)
 test('regression: TTH Oldenbarneveldt is hosted at Van Oldenbarneveldtstraat 48A, not Bilderdijkstraat 44', async () => {
   const fs = await import('node:fs');
   const hosts = JSON.parse(fs.readFileSync('data/retail-ground/source-hosts.json', 'utf8')) as { adds: Array<{ id: string; source: string; pand?: string; corrected?: string; tags: Record<string, string> }> };
@@ -133,4 +133,54 @@ test('regression: TTH Oldenbarneveldt is hosted at Van Oldenbarneveldtstraat 48A
   assert.equal(add!.tags.amenity, 'dentist');
   const x = JSON.parse(fs.readFileSync('data/retail-ground/shop-templates.json', 'utf8')) as { templates: string[]; buildings: Record<string, [number, ...unknown[]]>; fsq?: string[] };
   assert.ok(!x.fsq?.includes('NL.IMBAG.Pand.0363100012065764'), 'no FSQ row left on the Bilderdijkstraat 44-H pand');
+});
+
+// Lane fsq-units-20261212 (owner, 2026-12-12): pand 0363100012137990 is the Frederik Hendrikstraat / Van
+// Oldenbarneveldtstraat block. Its row is the Albert Heijn (OSM node 4396190563, Frederik Hendrikstraat 81, BAG winkel
+// unit of 1070 m2); TTH Oldenbarneveldt's 48A (VBO 0363010001163749) is another unit 49 m east on the Van
+// Oldenbarneveldtstraat wall. FSQ stays lowest precedence: its own unit on a wall no other unit uses, the AH's unit and
+// the minimarket's unchanged, and with ?retailFsq=0 the pand draws as before the lane.
+test('regression: TTH Oldenbarneveldt is seated on 0363100012137990 as a dentalClinic unit; the AH keeps its unit', async () => {
+  const fs = await import('node:fs');
+  const { otherAddressUnit, fsqStretch, FSQ_UNIT_MAX_M } = await import('./retailFsqUnits.js');
+  const tth = { 'addr:street': 'Van Oldenbarneveldtstraat', 'addr:housenumber': '48A' };
+  assert.ok(otherAddressUnit(tth, { 'addr:street': 'Frederik Hendrikstraat', 'addr:housenumber': '81' }, 49));
+  assert.ok(!otherAddressUnit(tth, { 'addr:street': 'Van Oldenbarneveldtstraat', 'addr:housenumber': '48' }, 49), 'a bare 48 may be 48A');
+  assert.ok(otherAddressUnit(tth, { 'addr:street': 'Van Oldenbarneveldtstraat', 'addr:housenumber': '48B' }, 0));
+  assert.ok(!otherAddressUnit(tth, { 'addr:street': 'Van Oldenbarneveldtstraat', 'addr:housenumber': '46-50' }, 0), 'a range over 48');
+  assert.ok(!otherAddressUnit(tth, {}, 3) && otherAddressUnit(tth, {}, 12), 'no holder address: by distance');
+  assert.ok(!otherAddressUnit({ 'addr:street': 'Overtoom' }, { 'addr:street': 'Overtoom', 'addr:housenumber': '1' }, 50), 'no add number: never');
+  assert.deepEqual(fsqStretch(0, 37.2, 30), [30 - FSQ_UNIT_MAX_M / 2, 30 + FSQ_UNIT_MAX_M / 2]);
+  assert.deepEqual(fsqStretch(0, 37.2, 1), [0, FSQ_UNIT_MAX_M]);
+  assert.deepEqual(fsqStretch(2, 6, 4), [2, 6]);
+
+  const PAND = 'NL.IMBAG.Pand.0363100012137990';
+  for (const file of ['data/retail-ground/shop-templates.json', 'public/data/extracts/amsterdam/shop-templates.json']) {
+    const x = JSON.parse(fs.readFileSync(file, 'utf8')) as ShopTemplateExtract;
+    const units = x.units?.[PAND], idx = x.fsqUnits?.[PAND];
+    assert.ok(units && idx?.length === 1, `${file}: one FSQ unit on the pand`);
+    const u = units![idx![0]];
+    assert.equal(x.templates[u[0]], 'dentalClinic', file);
+    assert.equal(u[5], 'TTH', file);
+    // On the Van Oldenbarneveldtstraat wall, on the wall in front of 48A's point (6 m: the point is inside the pand), at most FSQ_UNIT_MAX_M long.
+    const kx = 111_320 * Math.cos(52.3753 * Math.PI / 180), ky = 110_540, mid = [(u[1] + u[3]) / 2, (u[2] + u[4]) / 2];
+    assert.ok(Math.hypot((mid[0] - 4.87432518) * kx, (mid[1] - 52.37530432) * ky) < 8, `${file}: unit at 48A`);
+    assert.ok(Math.hypot((u[3] - u[1]) * kx, (u[4] - u[2]) * ky) <= FSQ_UNIT_MAX_M + 0.01, `${file}: unit width`);
+    // The OSM row (Albert Heijn) and the minimarket keep their units exactly.
+    assert.equal(x.templates[x.buildings[PAND][0]], 'ah');
+    assert.deepEqual(units!.filter((_, i) => !idx!.includes(i)), [[0, 4.873587, 52.37557, 4.873561, 52.375532, ''], [60, 4.873558, 52.375527, 4.873532, 52.375488, 'MAROKKAANSE']]);
+    // Every FSQ unit index names a row of its pand's units.
+    for (const [k, is] of Object.entries(x.fsqUnits ?? {})) for (const i of is) assert.ok(x.units?.[k]?.[i], `${k} ${i}`);
+  }
+  // The stamp: with the flag on the pand draws its units, TTH's marked beside the AH's own; off, exactly as before.
+  const x = JSON.parse(fs.readFileSync('data/retail-ground/shop-templates.json', 'utf8')) as ShopTemplateExtract;
+  const f = { type: 'Feature', properties: { id: PAND, height: 14, minHeight: 0 }, geometry: { type: 'Polygon', coordinates: [box(0, 0, 30, 30)] } } as Feature;
+  const stamp = (ext: ShopTemplateExtract, on: boolean) => withFsq(on, () => { setShopTemplates(ext); try { return decorateShopTemplate(f).properties as Record<string, unknown>; } finally { setShopTemplates(null); } });
+  const on = stamp(x, true), units = on.shopUnits as unknown[][];
+  assert.ok(units?.some(u => u[0] === 'dentalClinic' && u[5] === 'TTH' && u[6] === 1), 'TTH unit marked beside');
+  assert.ok(units?.some(u => u[0] === 'ah' && u.length === 6), 'the AH unit');
+  const before = { ...x, units: { ...x.units, [PAND]: x.units![PAND].filter((_, i) => !x.fsqUnits![PAND].includes(i)) } };
+  delete (before as { fsqUnits?: unknown }).fsqUnits;
+  assert.equal(JSON.stringify(stamp(x, false)), JSON.stringify(stamp(before, false)), '?retailFsq=0 draws the pand as before the lane');
+  assert.equal(JSON.stringify(stamp(before, true)), JSON.stringify(stamp(before, false)), 'without fsqUnits the flag changes nothing here');
 });
