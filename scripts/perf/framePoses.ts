@@ -150,9 +150,9 @@ export const DEPTH_POSE_DEFS = [
   { name: 'return-bilder-133467-eb79eb08', at: [4.871962, 52.367424] as LngLat, headingDeg: 90 },
   { name: 'bare-box-092454-426e6067', at: [4.860682, 52.357866] as LngLat, headingDeg: 31 },
   // Returns re-export (lane face-returns-export, 2026-12-12): the two installed faces with the most painted return, each
-  // rider 12-16 m along and 6-12 m out from the return's BAG edge, facing its middle. Hudsonhof: evertsen-91-135's
+  // rider 12 m along and 10-12 m out from the return's BAG edge, facing its middle. Hudsonhof: evertsen-91-135's
   // 26 m return on pand 0363100012085815; Willemsparkweg: baerle-32-50's 28 m return on 0363100012237282.
-  { name: 'return-evertsen-085815-hudsonhof', at: [4.852138, 52.370128] as LngLat, headingDeg: 144 },
+  { name: 'return-evertsen-085815-hudsonhof', at: [4.852096, 52.370084] as LngLat, headingDeg: 125 },
   { name: 'return-baerle-237282-willemspark', at: [4.878316, 52.358064] as LngLat, headingDeg: 292 },
 ] as const;
 
