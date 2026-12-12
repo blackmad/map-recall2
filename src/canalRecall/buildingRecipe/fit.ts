@@ -1608,10 +1608,11 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
       const tops = [...elevation.openings.value.map(o => o.bottomM + o.heightM), ...(elevation.dressings?.value ?? []).map(d => 'heightM' in d && 'bottomM' in d ? d.bottomM + d.heightM : -Infinity), ...(elevation.ornaments?.value ?? []).map(o => Math.max(...o.profile.map(p => p[1]))), ...elevation.bands.value.filter(b => b.heightM < 1.5).map(b => b.bottomM + b.heightM)];
       const bottom = Math.max(c.bottomM - want, ...tops.filter(t => t > c.bottomM - want - 1e-9 && t < c.bottomM + 1e-9).map(t => t + 0.01)), h = round(c.bottomM - bottom);
       if (h >= CORNICE_SHADOW_BAND.minM / 2 && bottom > layout.groundBase + 0.5) {
-        // A painted storey (4 cm) running up under the band lay 1 cm behind it: a coplanar overlap across the front at
-        // the install audit (P.C. Hooftstraat 17, hooft-13-27 160173: 0.8 m2; Van Baerlestraat 50, baerle-32-50 162838:
-        // 0.9 m2). It stops at the band's foot, the band in front of it covering what it drew there.
-        for (const b of elevation.bands.value) if (b.id.startsWith(PAINTED_STOREY_ID) && b.bottomM < bottom - 0.1 && b.bottomM + b.heightM > bottom + 1e-9) b.heightM = round(bottom - b.bottomM);
+        // A painted storey (4 cm) or the per-front facing (3 cm) running up under the band lay 1-2 cm behind it: a
+        // coplanar overlap across the front at the install audit (P.C. Hooftstraat 17, hooft-13-27 160173: 0.8 m2; Van
+        // Baerlestraat 50, baerle-32-50 162838: 0.9 m2; Oudezijds Achterburgwal, wallen-oza-41-57 177943 front b: 1.2 m2).
+        // It stops at the band's foot, the band in front of it covering what it drew there.
+        for (const b of elevation.bands.value) if ((b.id.startsWith(PAINTED_STOREY_ID) || b.id === 'facing') && b.bottomM < bottom - 0.1 && b.bottomM + b.heightM > bottom + 1e-9) b.heightM = round(bottom - b.bottomM);
         elevation.bands.value.push({id: 'cornice-shadow', leftM: 0, bottomM: round(bottom), widthM: Math.floor(width * 1000) / 1000, heightM: h, depthM: CORNICE_SHADOW_BAND.depthM, surface: 'wall', shadow: CORNICE_SHADOW_BAND.shadow});
       }
     }
