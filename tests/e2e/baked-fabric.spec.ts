@@ -15,6 +15,15 @@ import { CRISP_SPOTS } from '../../scripts/look/crispSpots';
 //   PW_PORT=4663 BUNDLES_DIR=<scratch> /tmp/canal-pw.sh npx playwright test baked-fabric --project=desktop --workers=1
 const SPOT = CRISP_SPOTS.find(s => s.name === 'da-costakade-user')!;
 const OUT = 'artifacts/baked-fabric';
+// The detailed tier (`near:` and `extras:` chunks) follows the rider, not the camera: its block is wherever the last live
+// `sync` (or a late pending aim) put it before the camera was held, and that varies with load (observed centres
+// 2026-12-12: the route start, and two points over a kilometre from it). Round 48's gate got it at this pose in the
+// flag-off frame only: dormers, chimneys and trims over the mid-field, flag-off sharpness 1860 against 1334, ratio 0.73
+// with nothing wrong in either tier. So both frames park the block 3 km behind the camera, where no tile of it (2x2 z16
+// tiles, 150 m lead, 320 m ahead) can reach the frame, and the comparison is the baked tier against the runtime coarse
+// tier alone.
+const BACK = ((SPOT.bearing ?? 0) + 180) * Math.PI / 180;
+const DETAIL_PARK: [number, number] = [SPOT.center[0] + 3000 * Math.sin(BACK) / (111320 * Math.cos(SPOT.center[1] * Math.PI / 180)), SPOT.center[1] + 3000 * Math.cos(BACK) / 111320];
 test.use({ viewport: { width: SPOT.viewport![0], height: SPOT.viewport![1] } });
 
 async function frame(page: Page, baked: boolean) {
@@ -24,19 +33,29 @@ async function frame(page: Page, baked: boolean) {
   const jump = () => page.evaluate((pose) => {
     const vm = (window as any).canalRecallGame.vectorMap;
     vm.sync = () => {}; vm.aimAtWorld = () => {};
+    // A pending aim is applied when the engine or its building layer comes up late (applyPendingAim), which would move
+    // the camera and the block after the hold; the route's next stretch would add its tiles to the block.
+    vm.pendingAim = null;
+    const tb = vm._threeBuildings;
+    tb?.setRoute?.(null); tb?.setDetailCentre?.(pose.park[0], pose.park[1]);
     const g = vm._ownGround;
-    vm.jumpToLngLat({ ...pose, elevation: g?.ready ? g.heightAt(pose.center) : 0 });
-  }, { center: SPOT.center, zoom: SPOT.zoom, bearing: SPOT.bearing, pitch: SPOT.pitch });
+    vm.jumpToLngLat({ center: pose.center, zoom: pose.zoom, bearing: pose.bearing, pitch: pose.pitch, elevation: g?.ready ? g.heightAt(pose.center) : 0 });
+  }, { center: SPOT.center, zoom: SPOT.zoom, bearing: SPOT.bearing, pitch: SPOT.pitch, park: DETAIL_PARK });
   await jump(); await settleWorld(page, 'baked-fabric first jump'); await jump(); await settleWorld(page, 'baked-fabric second jump');
   await page.waitForTimeout(3000);
   const state = await page.evaluate(() => (window as any).canalRecallGame.vectorMap._bakedCoarse?.stats?.() ?? null);
   // Why the tier is off, when it is (ownWorldView.bakedCoarseOff: flag, no-shel, layer-table, look), for the failure log.
   const off = await page.evaluate(() => { const vm = (window as any).canalRecallGame.vectorMap; return { on: vm.bakedCoarseOn ?? null, off: vm.bakedCoarseOff ?? null, world: vm.worldSettled?.() ?? null }; });
+  // Where the detailed tier is, for the log and the tripwire below: its tiles, its centre, and which tier owns the pose.
+  const detail = await page.evaluate((c) => {
+    const tb = (window as any).canalRecallGame.vectorMap._threeBuildings;
+    return { tiles: tb?.detailTiles ? [...tb.detailTiles].sort() : [], centre: tb?.rider ?? null, atPose: tb?.tierAt ? tb.tierAt(c[0], c[1]).owner : null };
+  }, SPOT.center);
   const url: string = await page.evaluate(() => (window as any).canalRecallGame.vectorMap.captureFrame().then((c: HTMLCanvasElement | null) => c?.toDataURL('image/png') ?? ''));
   const png = Buffer.from(url.split(',')[1], 'base64');
   writeFileSync(`${OUT}/${baked ? 'baked' : 'off'}.png`, png);
   const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
-  return { state, off, sharpness: frameSharpness(data, info.width, info.height, info.channels, SPOT.band as Rect) };
+  return { state, off, detail, sharpness: frameSharpness(data, info.width, info.height, info.channels, SPOT.band as Rect) };
 }
 
 test('baked fabric: the houses at da-costakade-user draw with the baked tier on (sync held)', async ({ page }, info) => {
@@ -50,8 +69,9 @@ test('baked fabric: the houses at da-costakade-user draw with the baked tier on 
   const on = await frame(page, true), off = await frame(page, false);
   const ratio = on.sharpness.laplacianVar / off.sharpness.laplacianVar;
   writeFileSync(`${OUT}/result.json`, JSON.stringify({ on, off, ratio }, null, 1));
-  console.log('baked-fabric', JSON.stringify({ on: on.sharpness, off: off.sharpness, ratio: +ratio.toFixed(3), baked: on.state, why: on.off }));
+  console.log('baked-fabric', JSON.stringify({ on: on.sharpness, off: off.sharpness, ratio: +ratio.toFixed(3), baked: on.state, why: on.off, detail: { on: on.detail, off: off.detail } }));
   expect(on.state, 'the baked tier ran').not.toBeNull();
+  expect([on.detail.atPose, off.detail.atPose], 'the detailed tier is parked away from the pose in both frames').not.toContain('facade');
   expect(on.state.cells, 'baked cells resident').toBeGreaterThan(0);
   expect(on.state.fading, 'no baked cell stuck in its dissolve').toBe(0);
   expect(on.state.drawn, 'every resident baked cell drawn').toBe(on.state.cells);
