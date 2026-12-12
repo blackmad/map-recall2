@@ -102,6 +102,9 @@ export const DEPTH_POSE_DEFS = [
   { name: 'wall-own-render-148253', at: [4.840729, 52.38331] as LngLat, headingDeg: 176 },
   // Lane E: a front that stays smooth with the finish rule (own measured, pand 0363100012131851, 1993), 9 m away: the mottle.
   { name: 'wall-mottle-131851', at: [4.906588, 52.402341] as LngLat, headingDeg: 312 },
+  // Lane E: painted canal-belt fronts on the c19/canal smooth cell (stucco mottle; the finish rule does not touch them).
+  { name: 'wall-stucco-156636', at: [4.889424, 52.355709] as LngLat, headingDeg: 193 },
+  { name: 'wall-stucco-179904', at: [4.891995, 52.360806] as LngLat, headingDeg: 257 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

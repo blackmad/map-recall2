@@ -66,4 +66,6 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'wall-vantijen-pool-082691', center: [4.796053101852212, 52.37905655822883], zoom: 20.63848891161059, bearing: 187, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'wall-own-render-148253', center: [4.840750121980909, 52.38312563082388], zoom: 20.638355926340324, bearing: 176, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'wall-mottle-131851', center: [4.906362881673004, 52.4024646683084], zoom: 20.637733838317175, bearing: 312, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-stucco-156636', center: [4.889355928269399, 52.35552891752205], zoom: 20.639257392710164, bearing: 193, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+  { name: 'wall-stucco-179904', center: [4.891700114930436, 52.36076442468406], zoom: 20.63909098902031, bearing: 257, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
