@@ -1,5 +1,44 @@
 # Canal Recall — what is built
 
+## Depth and row colour, round 4 (2026-12-12): glass on, seams closed, side walls with ground floors (#408)
+
+- **Glass with a view on by default** (owner approved 2026-12-12 after the per-house rework). The per-window dice made
+  a patchwork (owner: "why do the windows look like a patchwork?", "blue on one level and brown on another"). Now each
+  house (facade uv origin quantised to 2 m) picks one look; one window in five departs; the row opposite reflects as
+  neutral grey `#85868a`; panes wider than 1.8 m always reflect; c19 sashes lean to net curtains. Measured shares kept:
+  covered 0.34, dark 0.13, reflect 0.53 over 584k windows. Blind reads: pass 1 picked at 3 of 4, pass 2 at 4 of 4
+  against the old glass. Ride check (David's recorded ride, `--real`, two alternating off/on pairs): hitches/min
+  488 -> 497 and 444 -> 456, frames over 33 ms 295 -> 312 and 261 -> 271, p99 42.6 -> 43.0 and 40.4 -> 40.8 ms; same
+  sign in both pairs, about 2-3 %; no notch or pixel-ratio steps. `?glassView=0` restores the flat glass;
+  `?glassCoherent=0` the per-window glass.
+- **Party seams** (notes 12d40e24, 65294b6d). The mesher hid a front edge under 0.1 m as a party wall because its
+  decimetre key matched its own reverse, and a sub-decimetre spike's two sides hid each other. Now the hiding edge
+  must run back along it (cos <= -0.98). Open seams on tiles 8414/5384 + 8413/5384: 321 -> 15.
+  `check-wall-mesh-defects` section 6 holds the ceilings (8 and 7) and the four notes' pands at zero. No world
+  recompile needed; shells match after the next `--shell` bake.
+- **The two Dam notes** (b9fa4591, 7c214fe8) are landmark walls (Industrieele Groote Club's Rokin side, Nieuwe Kerk),
+  handed to the landmark owner.
+- **H'ART (note 1038017a) and the Burgerweeshuis** (`amsterdam-museum`): window panels were stacked wrong (surround
+  4 cm off the brick, glass box 15 cm proud, bars 9 cm off the glass). Now the surround is set in, the glass is 2 cm
+  proud and the 3 cm bars rest on the glass; same triangles; glb-openings pokes 3 -> 0.
+- **Returns get a ground storey.** A return without a wrapping shop takes its front's residential ground floor
+  (finish, window rhythm, door share; at most one door unless the front has more than one per 6 m). A new stated
+  field `returns[].ground` (from panorama reads, with receipts) wins; 11 returns are stated on 10 faces (Hudsonhof:
+  white render, transom row, cream band, brick plinth, green doors). Frame colour: the faces' `palette.frame` was a
+  photo reading of white at the photo's exposure (evertsen `#acab93` equals its white point), so it read as
+  khaki/cream; now pale greys draw sunlit white and named swatches draw as named. Counts over 86 returns: 47 shop
+  (unchanged), 11 stated, 19 copied, 9 plain. Blind read (Hudsonhof, Zaanhof, Marnix): the new frames picked at 3 of
+  3, high confidence. Still off: the Hudsonhof front's measured brick reads olive (`#473a28`) where the photo is
+  red-brown; storey heights leave about 1.5 m of brick above the band (photo about 1 m). Needs the 54-face re-export
+  (in the round-50 build).
+- **Flags built and off.** `?stoneAccents=1`: cream/sandstone extras and the painted cells' stucco/stone inks go to
+  measured neutral white `#e8e7e3` / grey `#c2c2bd`. Panoramas: 11 of 15 streets have white or light-grey accents,
+  2 buff brick, 1 grey stone; 49 % of generic buildings drew warm accents. The rows-rule dice fix (no dice extras on
+  described houses) is on a lane branch, not merged: 4,003 of 4,015 described houses would lose parts; the blind read
+  split (2 for, 1 against at low confidence, 1 undecided); it waits for the owner.
+- **Harness.** Crisp spots added for poses that lacked them; the old `return-grid-evertsen-91-135` rider stood inside
+  pand 070651 and was re-pinned on Hudsonhof.
+
 ## Round 49 (2026-12-12): side shops limited, cut shop cells glazed, sharp lettering on desktop, monuments, depth round 3
 
 - **Side shop evidence limited** (lane shopfront-feedback, 6e06d84aa1; note "Hudsonhof drawn as a Dirk"). `kitRetail.ts`

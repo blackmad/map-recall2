@@ -57,13 +57,22 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   `runBuff` off, `flatRoofs`, `annexes`, `narrowFacetWindows` and `runDesign=houses` as defaults (dd5fbdec52), and
   the returns now draw the front's window size. `flatRoofs`, `annexes` and `runDesign=houses` are baked: they need
   the world recompile (`world:compile --no-policy --shell`).
-- **Glass rework (`?glassView`, off; lane running, per house).** David on the round-3 page: "not sure", and the
-  frames are a "patchwork": each window picks curtain, blind, dark or reflection at random, upper floors mirror sky
-  blue and lower ones brown. The rework picks the treatment per house, not per window. Earlier evidence: blind read
-  5 of 5, then 6 of 6 twice on top of the new windows; paired GPU cost +0.10 to +0.27 ms a frame at the two heaviest
-  poses (`?glassCost=1`). Before default-on: David's look at the reworked frames, the headed ride gate, and the
-  blemishes (blinds read as flat pale cards at the Lennep block and Rozengracht; one bright band at
-  Brederodestraat 25).
+- **Shipped in round 4 (HISTORY 2026-12-12, "glass on, seams closed"):** glass with a view on by default
+  (per house), party seams closed, H'ART and Burgerweeshuis window panels, returns with a ground storey.
+- **Round 4, open:**
+  - `?stoneAccents=1` (built, off): goes to the owner's decision page.
+  - Dice extras on described houses (rows rule): fix on branch `lane/windows-accents-20261212` (a2d26f8a3c), not
+    merged; 4,003 of 4,015 described houses would lose parts. Owner's decision.
+  - Canal stoops behind `?stoops=1`: branch `lane/canal-stoops-20261212` (b3a7262202). Evidence covers about 6.5 % of
+    belt pands; the AHN raised-block test (P 0.67, R 0.57) is a ranking aid only. The branch also fixes the geotiff
+    reader: Node decoded every row of a multi-row predictor-1 block as its first row, so AHN5 reads in Node were
+    wrong. Scripts that use `scripts/lib/ahnFootprint.ts` may need re-running.
+  - Hudsonhof (evertsen-91-135): the front's measured brick reads olive (`#473a28`), the photo is red-brown. Needs a
+    new wall measurement. Storey heights leave about 1.5 m of brick above the band (photo about 1 m).
+  - Rokin skewed windows (note 742e70e9): need an in-browser frame before a fix.
+  - Five returns where a shop wraps the corner but `kitRetail` misses it (kinker-2-30 157476, blasius 143521, and
+    three more): the return then draws plain.
+  - Dam notes b9fa4591 and 7c214fe8 are landmark walls, with the landmark owner.
 - **Round-3 defaults, harms left open:**
   - `wallSurface`: the brick reads somewhat lighter than the photographs (lightness held by the 2026-10-16
     brighter-palette ruling); two white streets turn brick (below).
