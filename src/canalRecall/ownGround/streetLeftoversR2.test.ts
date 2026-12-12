@@ -3,28 +3,35 @@
 // culverts (6aefafbb, Cornelis Lelylaan by BRU0386).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { GROUND_TRIALS, TRIAL_DEFAULTS_ON, trialOn } from './groundFixes.js';
+import { GROUND_TRIALS, TRIAL_DEFAULTS_ON, groundTrialFlags, trialOn } from './groundFixes.js';
 import { GroundStore, toLocal } from './groundStore.js';
 import { buildCell, type PackedMesh } from './groundCell.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { prepareWays, resolvePriorSidewalks, type LocalWay } from './streets.js';
-import { planLaneStrips } from './laneStrips.js';
-import { findStopIslands } from './stopIslands.js';
-import { DIP_BLEND_M, fillAt, planStreetDips, type DipWay } from './streetDips.js';
+import { laneStrips, planLaneStrips } from './laneStrips.js';
+import { emptyMesh } from './drape.js';
+import { findStopIslands, isStop, TRAM_PLATFORMS_FILE } from './stopIslands.js';
+import { DIP_BLEND_M, fillAt, loadFill, planStreetDips, storeFill, STREET_DIPS_EXTRACT, type DipCellFile, type DipWay } from './streetDips.js';
 import type { Vec2 } from './surface.js';
 
 const ROOT = 'public/data/extracts/amsterdam';
 const read = async (path: string) => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 
-test('laneStrips, stopIslands and streetDips are opt-in trials (off: the build as before)', () => {
-  for (const t of ['laneStrips', 'stopIslands', 'streetDips'] as const) {
+test('laneStrips and stopIslands are on by default (=0 turns each off, integrator round 47); streetDips stays opt-in', () => {
+  for (const t of ['laneStrips', 'stopIslands'] as const) {
     assert.ok((GROUND_TRIALS as readonly string[]).includes(t));
-    assert.equal(TRIAL_DEFAULTS_ON.has(t), false);
-    assert.equal(trialOn(undefined, t), false);
+    assert.equal(TRIAL_DEFAULTS_ON.has(t), true);
+    assert.equal(trialOn(undefined, t), true);
+    assert.equal(trialOn({}, t), true);
+    assert.deepEqual(groundTrialFlags(`?${t}=0`), { [t]: false });
+    assert.equal(trialOn(groundTrialFlags(`?${t}=0`), t), false);
   }
+  assert.equal(TRIAL_DEFAULTS_ON.has('streetDips'), false);
+  assert.equal(trialOn(undefined, 'streetDips'), false);
+  assert.equal(trialOn(groundTrialFlags('?streetDips=1'), 'streetDips'), true);
 });
 
 /** A cell's input, its ways and road index as buildCell prepares them. */
@@ -63,7 +70,9 @@ test('696a0b23 Eerste Constantijn Huygensstraat: one red strip runs on across th
   const near = strips.map(s => s.pts.filter(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 14)).sort((a, b) => b.length - a.length)[0];
   assert.ok(near && near.length >= 20, `a strip through the mouth (${near?.length ?? 0} stations near)`);
   for (let i = 1; i < near.length; i++) assert.ok(Math.hypot(near[i][0] - near[i - 1][0], near[i][1] - near[i - 1][1]) < 1.6, 'continuous');
-  const on = buildCell({ ...input, trials: { laneStrips: true } }).layers.cycle, off = buildCell(input).layers.cycle;
+  // On by default: the default build is the strips' build; `?laneStrips=0` is the build before.
+  const on = buildCell(input).layers.cycle, off = buildCell({ ...input, trials: { laneStrips: false } }).layers.cycle;
+  assert.deepEqual([...(buildCell({ ...input, trials: { laneStrips: true } }).layers.cycle?.positions ?? [])], [...(on?.positions ?? [])], 'the default is laneStrips on');
   // Every 10 cm along the centre and 0.5 m either side of it.
   const probes: Vec2[] = [];
   for (let i = 1; i < near.length; i++) {
@@ -77,7 +86,7 @@ test('696a0b23 Eerste Constantijn Huygensstraat: one red strip runs on across th
 
 test('1c053e46 Jacob van Lennepstraat by the Odebrug: no sliver of red along the kerb, strips or not', async () => {
   const { input, p } = await cellAt(4.87199, 52.36605);
-  for (const trials of [{}, { laneStrips: true }]) {
+  for (const trials of [{ laneStrips: false }, { laneStrips: true }]) {
     const cyc = buildCell({ ...input, trials }).layers.cycle;
     let hits = 0;
     for (let dx = -8; dx <= 8; dx += 1) for (let dy = -8; dy <= 8; dy += 1) if (covered(cyc, p[0] + dx, p[1] + dy)) hits++;
@@ -85,14 +94,38 @@ test('1c053e46 Jacob van Lennepstraat by the Odebrug: no sliver of red along the
   }
 });
 
-test('cb5129dd / 31e521ff Kinkerstraat at Ten Katestraat: the tram-stop platforms are found and raised (stopIslands)', async () => {
+test('cb5129dd / 31e521ff Kinkerstraat at Ten Katestraat: the crossing refuges beside the tram are found and raised (stopIslands)', async () => {
   const { input, p, ways, index } = await cellAt(4.867583, 52.365901);
   const trams = ways.filter(w => (w.tags.embedded_rails ?? '').split(';').includes('tram')).map(w => w.points);
   const isl = findStopIslands(index, trams).filter(k => index.ringsOf(k)[0].some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 30));
-  assert.ok(isl.length >= 2, `two platforms at the stop (${isl.length})`);
-  const on = buildCell({ ...input, trials: { stopIslands: true } }), off = buildCell(input);
+  assert.ok(isl.length >= 2, `two refuges at the crossing (${isl.length})`);
+  const on = buildCell(input), off = buildCell({ ...input, trials: { stopIslands: false } });
   assert.ok((on.stats.roads?.stopIslands?.islands ?? 0) >= 2);
   assert.equal(off.stats.roads?.stopIslands, undefined);
+});
+
+// tram-platforms-v1 (scripts/own-ground/stage-tram-platforms.ts): published, or the lane's staging until it is.
+const PLATFORMS = [join(ROOT, TRAM_PLATFORMS_FILE), join(ROOT, 'staging/tram-platforms', TRAM_PLATFORMS_FILE)].find(f => existsSync(f));
+const readStaged = async (path: string) => read(path === TRAM_PLATFORMS_FILE && PLATFORMS ? relative(ROOT, PLATFORMS) : path);
+
+test('stopIslands round 3: the Ten Katestraat islands are refuges (no white line), the Nicolaas Beetsstraat platforms are stops', { skip: PLATFORMS ? false : 'tram-platforms-v1 not staged or published' }, async () => {
+  const store = new GroundStore(readStaged, { parks: true, roads: true, rails: true, trials: { stopIslands: true } });
+  await store.init();
+  const at = toLocal(4.866194, 52.365675), key = store.cellAt(at[0], at[1]);
+  const input = await store.cellInput(key, 0);
+  assert.ok((input.platforms?.length ?? 0) > 0, 'platforms reach the cell input');
+  const ways = [input.osm, ...input.osmAround].filter(e => !!e).flatMap(e => prepareWays(e!.ways, input.project));
+  const trams = ways.filter(w => (w.tags.embedded_rails ?? '').split(';').includes('tram')).map(w => w.points);
+  const index = new RoadIndex([input.roads, ...(input.roadsAround ?? [])]);
+  const near = (lng: number, lat: number) => { const q = toLocal(lng, lat); return findStopIslands(index, trams).filter(k => index.ringsOf(k)[0].some(r => Math.hypot(r[0] - q[0], r[1] - q[1]) < 30)); };
+  const tenKate = near(4.867583, 52.365901), beets = [...near(4.866194, 52.365675), ...near(4.864959, 52.365294)];
+  assert.ok(tenKate.length >= 2 && tenKate.every(k => !isStop(index.ringsOf(k)[0], input.platforms!)), 'Ten Katestraat: refuges');
+  assert.ok(beets.length >= 2 && beets.every(k => isStop(index.ringsOf(k)[0], input.platforms!)), 'Nicolaas Beetsstraat: stops');
+  const built = buildCell(input).stats.roads?.stopIslands;
+  assert.ok(built && built.stops >= 2 && built.refuges >= 2, JSON.stringify(built));
+  // Without the extract every island is a refuge: no white line.
+  const bare = buildCell({ ...input, platforms: undefined }).stats.roads?.stopIslands;
+  assert.equal(bare?.stops, 0);
 });
 
 test('streetDips: a short dry hollow is filled, a long dry one is not, a culvert is, an underpass never', () => {
@@ -141,4 +174,41 @@ test('6aefafbb Cornelis Lelylaan: the covered cycle underpass (1361458551) draws
   assert.ok(!strips.some(s => s.ways.includes(1361458551)));
   // The cycleways either side still draw.
   assert.ok(strips.some(s => s.ways.includes(1435107982)) && strips.some(s => s.ways.includes(1435107981)));
+});
+
+test('laneStrips round 3: a cell plans only a window round its square, and draws the same strips', async () => {
+  const { input, ways, index, store } = await cellAt(4.874379, 52.363695);
+  const [x0, y0, x1, y1] = input.rect, emits = (q: Vec2) => q[0] >= x0 && q[0] < x1 && q[1] >= y0 && q[1] < y1;
+  const h = (x: number, y: number) => store.surface.ground(x, y);
+  const a = emptyMesh(), b = emptyMesh();
+  const sa = laneStrips(a, ways, index, h, { emits }), sb = laneStrips(b, ways, index, h, { emits, window: [x0, y0, x1, y1] });
+  assert.ok(sa.strips > 0);
+  assert.equal(sb.strips, sa.strips);
+  assert.deepEqual([...b.positions], [...a.positions]);
+  assert.deepEqual([...b.indices], [...a.indices]);
+  assert.ok(sb.chains < sa.chains, `the window plans fewer chain runs (${sb.chains} < ${sa.chains})`);
+});
+
+test('streetDips round 4: street-dips-v1 holds the planned fills (1 cm), and a store reads them without planning', async () => {
+  const at = toLocal(4.848452, 52.358243);
+  const planner = new GroundStore(read, { parks: false, roads: false, rails: false });
+  await planner.init();
+  const key = planner.cellAt(at[0], at[1]), { fills } = await planner.planDipsCell(key);
+  assert.ok(fills.some(f => f.culvert && f.ways.includes(122528707)), 'the Lelylaan culvert is planned');
+  // Stored and loaded: the same fill to 1 cm, the water mask exactly.
+  for (const f of fills) {
+    const g = loadFill(storeFill(f));
+    assert.equal(g.id, f.id); assert.equal(g.pts.length, f.pts.length); assert.equal(g.culvert, f.culvert);
+    assert.ok(g.pts.every((p, i) => Math.hypot(p[0] - f.pts[i][0], p[1] - f.pts[i][1]) < 0.01));
+    assert.ok(g.z.every((z, i) => Math.abs(z - f.z[i]) < 0.001));
+    assert.deepEqual(g.wet ? [...g.wet] : null, f.wet ? [...f.wet] : null);
+  }
+  // The published extract: the cell's file holds the same fills, and a store with the trial places them.
+  const published = existsSync(join(ROOT, STREET_DIPS_EXTRACT, 'cells.json'));
+  if (!published) return;
+  const file = JSON.parse(gunzipSync(readFileSync(join(ROOT, STREET_DIPS_EXTRACT, 'cells', `${key}.json.gz`))).toString()) as DipCellFile;
+  assert.deepEqual(file.fills.map(f => f.id).sort(), fills.map(f => f.id).sort(), 'the published cell matches the planner (re-stage: npx tsx scripts/own-ground/stage-street-dips.ts --publish)');
+  const store = new GroundStore(read, { parks: false, roads: false, rails: false, trials: { streetDips: true } });
+  await store.init(); await store.prepareCell(key);
+  assert.ok(store.surface.fills.some(f => f.culvert && f.ways.includes(122528707)));
 });

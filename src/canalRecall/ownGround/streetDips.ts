@@ -204,3 +204,38 @@ export function fillAt(f: Fill, x: number, y: number, r: number): number {
   const w = (1 - smooth01((best - f.half) / DIP_BLEND_M)) * endW;
   return w <= 0 ? NaN : r + w * (z - r);
 }
+
+/**
+ * street-dips-v1 (scripts/own-ground/stage-street-dips.ts): the fills planned offline, one file per cell holding the
+ * fills whose first station lies in it, so no store plans at runtime (round 4: planning cost a worker cell ~110 ms and
+ * ran on the main thread too). `cells.json` lists the cells with any.
+ */
+export const STREET_DIPS_EXTRACT = 'street-dips-v1';
+export interface DipCellsManifest { version: 1; source: string; cells: string[] }
+/** A fill as stored: coordinates at 1 cm, levels at 1 mm, the water mask run-length coded (zeros first). */
+export interface StoredFill { id: string; pts: number[]; z: number[]; half: number; bbox: [number, number, number, number]; depth: number; ways: number[]; culvert: boolean; wet?: { w: number; runs: number[] } }
+export interface DipCellFile { version: 1; fills: StoredFill[] }
+
+const r2 = (v: number) => Math.round(v * 100) / 100, r3 = (v: number) => Math.round(v * 1000) / 1000;
+export function storeFill(f: Fill): StoredFill {
+  let wet: StoredFill['wet'];
+  if (f.wet && f.wetW) {
+    const runs: number[] = [];
+    let cur = 0, n = 0;
+    for (const v of f.wet) { if (v === cur) n++; else { runs.push(n); cur = v; n = 1; } }
+    runs.push(n);
+    wet = { w: f.wetW, runs };
+  }
+  return { id: f.id, pts: f.pts.flatMap(p => [r2(p[0]), r2(p[1])]), z: f.z.map(r3), half: r3(f.half), bbox: f.bbox.map(r2) as StoredFill['bbox'], depth: r3(f.depth), ways: f.ways, culvert: f.culvert, ...(wet ? { wet } : {}) };
+}
+export function loadFill(s: StoredFill): Fill {
+  const pts: Vec2[] = [];
+  for (let i = 0; i + 1 < s.pts.length; i += 2) pts.push([s.pts[i], s.pts[i + 1]]);
+  let wet: Uint8Array | undefined;
+  if (s.wet) {
+    wet = new Uint8Array(s.wet.runs.reduce((a, b) => a + b, 0));
+    let at = 0;
+    s.wet.runs.forEach((n, k) => { if (k % 2) wet!.fill(1, at, at + n); at += n; });
+  }
+  return { id: s.id, pts, z: s.z, half: s.half, bbox: s.bbox, depth: s.depth, ways: s.ways, culvert: s.culvert, ...(wet ? { wet, wetW: s.wet!.w } : {}) };
+}
