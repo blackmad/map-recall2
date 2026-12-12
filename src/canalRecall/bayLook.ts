@@ -8,7 +8,7 @@ import { SHOP_KINDS, archetypeFor, paletteFor, type Archetype, type BayKind, typ
 import { GROUND_PAINTS, PERIOD_WALLS } from './look/palette.js';
 import { brickLiftOn, brickLiftV2ProfileWall, periodWallList } from './look/brickLift.js';
 import { measuredPoolDraw, measuredPoolDrawWide } from './look/measuredWallPool.js';
-import { wallFamilyFor } from './look/wallFamilies.js';
+import { labOf, rgbOf, wallFamilyFor, wallFamilyOf } from './look/wallFamilies.js';
 import { realDoorSwatch, realLookOn } from './look/realLook.js';
 import { hashSeed } from './wallBays.js';
 import type { ArchitecturalRecipe } from './streetAppearance.js';
@@ -21,6 +21,7 @@ import { buurtKitEnabled } from './buurtGenerator/kitFlag.js';
 import { KIT_MULLION_SHARE } from './buurtGenerator/kit/frontKit.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
 import { postwarKitFor, type PostwarKit, type PostwarStyle } from './postwarKit/kit.js';
+import { labToRgb, rgbToLab } from './look/brickTone.js';
 import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, C19_KEYSTONE_OF_ARCH, brickToneHex, brickToneStrength, c19WindowsOn, statedPick, type StatedWindows } from './look/c19Windows.js';
 import { MODERN_CORRECTED, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './look/modernWindows.js';
 
@@ -388,6 +389,30 @@ export function postwarStyleIndex(s: PostwarStyle): number {
   return s === 'tall' && BAY_STYLES.modern.length <= 9 ? 1 : index;
 }
 
+/** Lane E: the brick-tone family of a wall the finish rule moved to brick (a modern swatch by its own family). */
+const BRICK_STYLES = new Set(['brick', 'brickDark']);
+const SWATCH_TONE: Record<string, string> = { 'brick-red': 'red-brick', 'brick-buff': 'buff-brick', 'brick-dark': 'dark-brick' };
+/**
+ * The tone of a moved front's wall: brickToneHex at strength `s` by its family, but chroma never below the photographed
+ * brick's floor (C/L 0.38, look/c19Windows.ts BRICK_TONE: Kinkerstraat red 0.38-0.46, the strips' brown 0.44), nor below
+ * its own chroma where that is already lower. The pools and runs are photographed readings (C/L median 0.35 and 0.31):
+ * the full keep would take them to 0.19, a grey-brown; the swatches (median 0.50, red 0.96) come down to the band.
+ */
+export const MOVED_BRICK_CL_FLOOR = 0.38;
+export function movedBrickTone(hex: string, s: number, swatchFamily?: string): string {
+  const toned = brickToneHex(hex, s, movedBrickFamily(hex, swatchFamily));
+  if (toned === hex) return hex;
+  const [L0, a0, b0] = rgbToLab(rgbOf(hex)), [L, a, b] = rgbToLab(rgbOf(toned)), C = Math.hypot(a, b);
+  const floor = Math.min(Math.hypot(a0, b0), MOVED_BRICK_CL_FLOOR * L0);
+  if (C >= floor || C === 0) return toned;
+  const k = floor / C;
+  return '#' + labToRgb([L, a * k, b * k]).map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+}
+export function movedBrickFamily(hex: string, swatchFamily?: string): string {
+  if (swatchFamily && SWATCH_TONE[swatchFamily]) return SWATCH_TONE[swatchFamily];
+  const f = wallFamilyOf(rgbOf(hex));
+  return BRICK_TONE_FAMILIES.includes(f) ? f : labOf(hex).L < 36 ? 'dark-brick' : 'brown-brick';
+}
 export function bayLookFor(id: string, year: number | null, heightM: number, look: Look, shopfront?: ShopKind | 'quiet', recipe?: ArchitecturalRecipe, periodWall?: string, profile?: BuurtProfile | null, modern?: Pick<ModernFacts, 'footprintM2' | 'buildingType'> & { at?: readonly [number, number] }, spec?: { pale?: boolean; dark?: boolean; arch?: boolean; tall?: boolean; bays?: number; windowH?: number; painted?: boolean; sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six'; plainHead?: boolean }, at?: readonly [number, number], pandId?: string | null, run?: { seed: string; hex?: string | null } | null, described = false, statedWindows?: StatedWindows | null) {
   const buurt = !recipe && look === 'photo' && profile ? profile : null;
   const archetype: Archetype = recipe?.facadeAssembly === 'stacked-iron-balcony' ? 'c19' : recipe ? (recipe.family === 'masonry' ? (recipe.period === 'c19' || recipe.period === 'school' ? recipe.period : 'canal') : 'modern')
@@ -487,6 +512,13 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   const tone = brickToneStrength();
   if (tone > 0 && look === 'photo' && family && !family.painted && (family.source === 'family' || family.source === 'run-family') && BRICK_TONE_FAMILIES.includes(family.family)
     && !recipe && !spec && !described && palette.wall === family.hex) palette.wall = brickToneHex(palette.wall, tone, family.family);
+  // Lane E (`?wallSurface=1`): a front the finish rule moved to brick takes the same tone correction on its wall, whatever
+  // the colour's source (era swatch, pool wall, contemporary wall, run median): a swatch by its own family, any other
+  // colour by the brick family it classifies to (wallFamilies.ts wallFamilyOf; a paint reading as dark or brown brick by
+  // lightness, as wallFamilyFor does). Fronts brick today, and the flag off, never reach this.
+  const movedWall = vocab?.finishFrom !== undefined && BRICK_STYLES.has(vocab.style) ? vocab.wall
+    : contemporary?.finishFrom !== undefined && !contemporary.painted ? contemporary.wall : null;
+  if (tone > 0 && movedWall && palette.wall === movedWall) palette.wall = movedBrickTone(movedWall, tone, vocab?.family);
   // A shop's ground floor is painted, and the paint is its own colour, not the brick's.
   const paints = GROUND_PAINTS[look];
   return {
