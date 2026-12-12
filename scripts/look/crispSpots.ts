@@ -98,4 +98,7 @@ export const DEPTH_CRISP_SPOTS: readonly CrispSpot[] = [
   { name: 'grille-bilder-3589e9d3', center: [4.872441251630455, 52.362211423734166], zoom: 20.639051024070323, bearing: 349, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'return-bilder-133467-eb79eb08', center: [4.87226468709532, 52.367424], zoom: 20.638874882985707, bearing: 90, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
   { name: 'bare-box-092454-426e6067', center: [4.86083786165823, 52.35802442113495], zoom: 20.639186976050045, bearing: 31, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'curved-front-237084', center: [4.877162410021493, 52.35858023456091], zoom: 20.639165918543178, bearing: 292, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'curved-front-105700', center: [4.856106297183643, 52.35437335332199], zoom: 20.639295716395868, bearing: 209, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
+ { name: 'curved-front-103370', center: [4.856580734843725, 52.35103116522278], zoom: 20.63940852354487, bearing: 255, pitch: 85, band: { x0: 0, y0: 0.3, x1: 1, y1: 0.75 }, viewport: [1440, 900] },
 ];
