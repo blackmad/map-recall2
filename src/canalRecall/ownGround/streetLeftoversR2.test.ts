@@ -20,8 +20,8 @@ import type { Vec2 } from './surface.js';
 const ROOT = 'public/data/extracts/amsterdam';
 const read = async (path: string) => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 
-test('laneStrips and stopIslands are on by default (=0 turns each off, integrator round 47); streetDips stays opt-in', () => {
-  for (const t of ['laneStrips', 'stopIslands'] as const) {
+test('laneStrips, stopIslands and streetDips are on by default (=0 turns each off; laneStrips and stopIslands integrator round 47, streetDips round 5)', () => {
+  for (const t of ['laneStrips', 'stopIslands', 'streetDips'] as const) {
     assert.ok((GROUND_TRIALS as readonly string[]).includes(t));
     assert.equal(TRIAL_DEFAULTS_ON.has(t), true);
     assert.equal(trialOn(undefined, t), true);
@@ -29,9 +29,6 @@ test('laneStrips and stopIslands are on by default (=0 turns each off, integrato
     assert.deepEqual(groundTrialFlags(`?${t}=0`), { [t]: false });
     assert.equal(trialOn(groundTrialFlags(`?${t}=0`), t), false);
   }
-  assert.equal(TRIAL_DEFAULTS_ON.has('streetDips'), false);
-  assert.equal(trialOn(undefined, 'streetDips'), false);
-  assert.equal(trialOn(groundTrialFlags('?streetDips=1'), 'streetDips'), true);
 });
 
 /** A cell's input, its ways and road index as buildCell prepares them. */
@@ -180,7 +177,7 @@ test('streetDips round 5: a footway beside a culvert fill comes up with it to it
 });
 
 test('6aefafbb Cornelis Lelylaan by BRU0386: the culvert under the street and the cycle paths is filled, and the footways beside come up with them (streetDips)', async () => {
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true, trials: { streetDips: true } });
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true }); // streetDips on by default (round 5)
   await store.init();
   const p = toLocal(4.848452, 52.358243), key = store.cellAt(p[0], p[1]);
   await store.cellInput(key, 0);
@@ -208,8 +205,8 @@ test('6aefafbb Cornelis Lelylaan by BRU0386: the culvert under the street and th
   // At the cycle path's culvert bottom the ground stands on the rims' line, metres over the relief.
   const bottom = toLocal(4.848020, 52.357876);
   assert.ok(store.surface.ground(bottom[0], bottom[1]) - store.surface.relief(bottom[0], bottom[1]) > 1.5);
-  // Off: the relief.
-  const plain = new GroundStore(read, { parks: true, roads: true, rails: true });
+  // `?streetDips=0`: the relief.
+  const plain = new GroundStore(read, { parks: true, roads: true, rails: true, trials: { streetDips: false } });
   await plain.init(); await plain.cellInput(key, 0);
   assert.equal(plain.surface.fills.length, 0);
   assert.ok(Math.abs(plain.surface.ground(bottom[0], bottom[1]) - plain.surface.relief(bottom[0], bottom[1])) < 1e-9);
