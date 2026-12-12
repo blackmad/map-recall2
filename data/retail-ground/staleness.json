@@ -1,6 +1,6 @@
 {
  "rule": "src/canalRecall/retailStaleness.ts scoreStaleness (stale >= STALE_AT, check >= CHECK_AT) + markDuplicates; scripts/retail-ground/staleness.ts",
- "today": "2026-12-11",
+ "today": "2026-12-12",
  "sources": {
   "osm": "OpenStreetMap (ODbL) via .cache/retail-ground/overpass*.json; last edit via Overpass out meta",
   "fsq": "fsq-places-amsterdam-20261117.json, fsq-closed-amsterdam-20261117.json (FSQ OS Places, Apache-2.0)",
