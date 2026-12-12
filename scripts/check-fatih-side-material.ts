@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { ROOF_EDGE, roofEdgeOn } from '../src/canalRecall/roofs/roofEdge.ts';
 import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { KITS, decorateKitRoof, kitGeometry } from '../src/canalRecall/landmarkKits.ts';
@@ -21,7 +22,7 @@ for(const look of ['photo'] as const){
  assert.equal(building.heightM,16,'material does not raise nave to tower height');
  if(look!=='photo')assert.notEqual(building.plainLayer,FATIH_MASONRY_LAYER);
 }
-for(const mode of ['walls','coarse'] as const){const shell=buildFeatureChunk([feature],'photo',mode);const tops=Array.from(shell.positions).filter((_,i)=>i%3===2);assert(Math.max(...tops)<=16.001,'coarse kit shell preserves semantic nave eaves, never tower maximum');}
+for(const mode of ['walls','coarse'] as const){const shell=buildFeatureChunk([feature],'photo',mode);const tops=Array.from(shell.positions).filter((_,i)=>i%3===2);assert(Math.max(...tops)<=16.001+(roofEdgeOn()?ROOF_EDGE.h:0),'coarse kit shell preserves semantic nave eaves (plus the flat-roof coping), never tower maximum');}
 const neighbour={...feature,properties:{...feature.properties,id:'retained-neighbour'}};
 assert.notEqual(meshBuildingFor(neighbour,'photo')!.plainLayer,FATIH_MASONRY_LAYER,'override is exact identity');
 const kx=111320*Math.cos(ORIGIN.lat*Math.PI/180), local=([x,y]:number[]):[number,number]=>[(x-ORIGIN.lng)*kx,(y-ORIGIN.lat)*110540];
