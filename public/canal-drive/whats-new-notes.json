@@ -3,6 +3,11 @@
   "notes": [
     {
         "date": "2026-12-12",
+        "title": "Sharp picture again when you stand still",
+        "text": "Since this morning's update, standing still could make the game drop to a blurrier picture with no shadows. The new flagpoles asked for a redraw many times a second, and the quality check mistook the quiet pauses between redraws for slow frames. Both are fixed, so a still view keeps full sharpness and shadows."
+    },
+    {
+        "date": "2026-12-12",
         "title": "The shop owns its ground floor",
         "text": "Where a shop fills the ground floor, the house above no longer draws its own door frames, steps, flower boxes and windows through the shop window. Fysio Beter on the Overtoom is one clean shopfront now. Across the city's 11,000 shops, about 76 km of house parts that stood in front of shops are gone.",
         "images": [

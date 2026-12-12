@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Hotfix 2026-12-12: a still rider no longer walks the governor down
+
+- **Symptom:** after round 46 (f2a62dd685) a rider held still dropped to pixel ratio 0.75 with shadows off within seconds (probe: 5–6 ladder steps per pose; round 45: 0).
+- **Causes:** (1) `flagLayer.ts` requested a mast rebuild on every `setSuspended(false)`, which the world view calls each frame: about 8 rebuilds and repaints a second, the same bug acd6030ede fixed in TerraceLayer. (2) Since render-on-change (acd6030ede) a still world draws only on demand, and `detailGovernor` counted 125–500 ms gaps between demand draws as slow frames. The logged "p75 41.67 ms" was the governor's fixed step estimate, not a measurement.
+- **Fix (1efc7ca3db):** only waking from suspension rebuilds masts; the governor ignores gaps where the host skipped display frames because nothing asked for a draw (`?governorIdle=0` restores the old reading). Tests: `flagLayer.test.ts`, `detailGovernor.test.ts`; probe `tests/e2e/governor-probe.spec.ts` shows 0 steps.
+- **Not fixed here:** the CI frame-budget overage. belt-24s and westerkerk were already 5–6 % over at round 45 (budget pinned 11-28); round 46 added ~70–100 k triangles (rooms coplanar separation ~18 k, cell-room tier, facade cells +28–42 k, new Herengracht models +33 k at westerkerk). Re-pinning or trimming is a round-47 decision.
+
 ## Round 46 (2026-12-12): the shop owns its ground storey, street fixes on by default, flags, four buildings, three monument passes
 
 - **Why this round.** David's shop feedback, clustered by cause (feedback-systemic rule, 12-11): the biggest
