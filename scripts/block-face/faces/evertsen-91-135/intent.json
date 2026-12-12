@@ -1327,6 +1327,28 @@
      "the wide lisene steps up to 15.6 m (drawn as a plain full lisene)",
      "trees and a pole ghost the 23-37 m strip"
     ]
+   },
+   "returns": {
+    "ground": [
+     {
+      "street": "Hudsonhof",
+      "finish": "render",
+      "colour": "#e6e3da",
+      "frame": "#ece9e0",
+      "windowM": [
+       1.4,
+       1.5
+      ],
+      "openings": "d w w d w w d w d w w",
+      "evidence": {
+       "source": "panorama",
+       "pano": "TMX7316010203-002638_pano_0007_000008",
+       "capturedAt": "2022-06-28",
+       "readBy": "Claude (lane return-ground round 2)",
+       "read": "Hudsonhof side, cut at headings 45 and 125 from the pano: the ground storey is white render on a low dark brick plinth under a white band, with white frames: from the Jan Evertsenstraat gate end a glazed entrance door under glass block, the two windows of no. 30, a door with side lights, a wide window over the letterboxes (two bays), a door, a window, a door, two windows to the far end. Read, not drawn: the brick plinth, the glass block, the gate passage at the corner end (part of the front)."
+      }
+     }
+    ]
    }
   },
   {

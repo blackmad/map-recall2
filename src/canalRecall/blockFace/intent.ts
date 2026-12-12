@@ -74,8 +74,51 @@ export interface BlockFaceHouse {
   /** Required for `design`/`sameAs` houses; a typed house inherits its type's rhythm and gives only what differs. */
   rhythm: RhythmSpec;
   /** A photograph shows this pand's side return blank (blockFace/returnGrid.ts): `blank` is the citation (image and what it
-   *  shows). Absent: a street-facing return takes the painted window grid on its upper storeys. */
-  returns?: {blank: string};
+   *  shows). Absent: a street-facing return takes the painted window grid on its upper storeys. `ground`: the return's
+   *  ground storey as a panorama shows it (ReturnGroundStatement); a stated ground wins over the one copied from the front. */
+  returns?: {blank?: string; ground?: ReturnGroundStatement[]};
+}
+
+/**
+ * A street-facing return's ground storey as read from a panorama (lane return-ground round 2, returnGrid.ts). `street`
+ * picks the return by the street it faces (the edge report's `street`); absent, every painted return of the pand.
+ * `openings` lists the ground bays from the corner with the front outward, space-separated: `w` window, `d` door, `p`
+ * blank wall; the ground storey is divided into that many equal bays. `finish`: `render` (painted or rendered, `colour`
+ * required) or `brick` (the wall as the return already draws it). `frame` is the ground's own frame colour where it
+ * differs from the face's; `windowM` the ground windows' outer [width, height] in metres where the panorama shows them
+ * (absent: the front's ground window). The evidence is the read itself: which panorama, when, who read it and what it shows.
+ */
+export interface ReturnGroundStatement {
+  street?: string;
+  finish: 'render' | 'brick';
+  colour?: string;
+  openings: string;
+  frame?: string;
+  windowM?: [number, number];
+  evidence: {source: 'panorama'; pano: string; capturedAt: string; readBy: string; read: string};
+}
+
+export const RETURN_GROUND_TOKENS = /^[wdp](?: [wdp])*$/;
+
+/** Problems with one house's `returns` (an empty list: valid). */
+export function returnsProblems(r: BlockFaceHouse['returns'], at: string): string[] {
+  const out: string[] = [];
+  if (r === undefined) return out;
+  if (r.blank !== undefined && (typeof r.blank !== 'string' || !r.blank.trim())) out.push(`${at}.returns.blank must be a citation string (the photograph that shows the return blank)`);
+  if (r.blank === undefined && r.ground === undefined) out.push(`${at}.returns needs blank or ground`);
+  if (r.blank !== undefined && r.ground !== undefined) out.push(`${at}.returns: a blank return has no ground statement`);
+  for (const [k, g] of (r.ground ?? []).entries()) {
+    const gat = `${at}.returns.ground[${k}]`;
+    if (g.finish !== 'render' && g.finish !== 'brick') out.push(`${gat}.finish must be render|brick`);
+    if (g.finish === 'render' && !/^#[0-9a-f]{6}$/i.test(g.colour ?? '')) out.push(`${gat}.colour (#rrggbb) required for a render finish`);
+    if (g.colour !== undefined && !/^#[0-9a-f]{6}$/i.test(g.colour)) out.push(`${gat}.colour must be #rrggbb`);
+    if (g.frame !== undefined && !/^#[0-9a-f]{6}$/i.test(g.frame)) out.push(`${gat}.frame must be #rrggbb`);
+    if (g.windowM !== undefined && !(Array.isArray(g.windowM) && g.windowM.length === 2 && g.windowM.every(v => typeof v === 'number' && v > 0.3 && v < 4))) out.push(`${gat}.windowM must be [width, height] in metres (0.3-4)`);
+    if (typeof g.openings !== 'string' || !RETURN_GROUND_TOKENS.test(g.openings)) out.push(`${gat}.openings must be space-separated w|d|p from the corner`);
+    const e = g.evidence;
+    if (!e || e.source !== 'panorama' || !e.pano?.trim() || !/^\d{4}-\d{2}-\d{2}/.test(e.capturedAt ?? '') || !e.readBy?.trim() || !e.read?.trim()) out.push(`${gat}.evidence must be {source:'panorama', pano, capturedAt (ISO date), readBy, read}`);
+  }
+  return out;
 }
 
 export interface BlockFaceIntent {
@@ -303,7 +346,7 @@ export function validateBlockFace(input: unknown, order?: string[], load: TypeLo
       if (trading && !front.shopfront && !front.groundFront) problems.push(`${at}: ${g.use} ground floor needs a shopfront (or a historic groundFront)`);
       if (front.shopfront?.sign && g.name && !g.name.toUpperCase().replace(/[^A-Z0-9]/g, '').includes(front.shopfront.sign.text.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4))) problems.push(`${at}: sign "${front.shopfront.sign.text}" does not match the use name "${g.name}"`);
     }
-    if (h.returns !== undefined && (typeof h.returns?.blank !== 'string' || !h.returns.blank.trim())) problems.push(`${at}.returns.blank must be a citation string (the photograph that shows the return blank)`);
+    problems.push(...returnsProblems(h.returns, at));
     for (const k of ['bays', 'windowsPerStorey', 'symmetry', 'groundFloor', 'signage', 'roofline', 'citation'] as const) if (!h.rhythm?.[k]) problems.push(`${at}.rhythm.${k} required (acceptance checklist: rhythm spec before modelling)`);
   }
   for (const g of [...(face?.continuity?.corniceGroups ?? []), ...(face?.continuity?.identical ?? []), ...(face?.continuity?.atticLines ?? [])]) {

@@ -98,6 +98,22 @@
     ],
     "photoGroundRows": 1,
     "citation": "auto-place: transvaal-1920-three-storey scored 1 on storeys 1, wall 1, stucco 1, columns 1; strip 2020-04-29 span 238-520"
+   },
+   "returns": {
+    "ground": [
+     {
+      "street": "De la Reijstraat",
+      "finish": "brick",
+      "openings": "d w",
+      "evidence": {
+       "source": "panorama",
+       "pano": "recording_2025-06-20_08-09-45_04423",
+       "capturedAt": "2025-06-20",
+       "readBy": "Claude (lane return-ground round 2)",
+       "read": "Stepped-gable side (the same type as reij 123796): brick ground storey, a blue door at the corner end and a white-framed window."
+      }
+     }
+    ]
    }
   }
  ],

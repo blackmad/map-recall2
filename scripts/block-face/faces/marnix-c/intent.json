@@ -91,6 +91,22 @@
     "schemaLimits": [
      "pilaster strips, drainpipes, brick bands and stone lintel detail not modelled"
     ]
+   },
+   "returns": {
+    "ground": [
+     {
+      "street": "Nieuwe Tuinstraat",
+      "finish": "brick",
+      "openings": "p w p",
+      "evidence": {
+       "source": "panorama",
+       "pano": "b_20241217_0841_Track14_Sphere_00045",
+       "capturedAt": "2024-12-17",
+       "readBy": "Claude (lane return-ground round 2)",
+       "read": "Side on Nieuwe Tuinstraat: brick ground storey with one two-light window in the middle, blank brick either side (a meter cabinet stands against the far bay); no door."
+      }
+     }
+    ]
    }
   },
   {
@@ -393,6 +409,22 @@
     "photoGables": 1,
     "schemaLimits": [
      "pilaster strips, drainpipes, brick bands and stone lintel detail not modelled"
+    ]
+   },
+   "returns": {
+    "ground": [
+     {
+      "street": "Marnixplein",
+      "finish": "brick",
+      "openings": "w p",
+      "evidence": {
+       "source": "panorama",
+       "pano": "b_20241217_0841_Track12_Sphere_00010",
+       "capturedAt": "2024-12-17",
+       "readBy": "Claude (lane return-ground round 2)",
+       "read": "Side on Marnixplein: brick ground storey, one two-light window at the corner end, blank brick beyond it."
+      }
+     }
     ]
    }
   }

@@ -181,16 +181,18 @@ export const DEPTH_POSE_DEFS = [
   // Rider note 31ab9a46 (2026-12-11, "grates offset from windows", by the Swapfiets shop): the rider's own pose, from the
   // note's player position and angle. Fixed in code by the run grid for extras; this pose is for the frame that closes it.
  { name: 'grates-swapfiets-31ab9a46', at: [4.870439, 52.370257] as LngLat, headingDeg: 89 },
-  // Block-face returns with the front's own window (lane blank-walls pass 4, job C): Vespuccistraat at Evertsenstraat,
-  // looking south-west at the painted return of 0363100012070651 (chunk-face-evertsen-91-135, 12.9 m, 4 bays x 3
-  // storeys); the frame-counts run at this pose shows the return-grid material instances' draws and the program count.
- { name: 'return-grid-evertsen-91-135', at: [4.85358, 52.37043] as LngLat, headingDeg: 231 },
+  // Block-face returns with the front's own window (lane blank-walls pass 4, job C; re-pinned by lane return-ground round
+  // 2): the pass-4 rider stood about 5 m inside pand 0363100012070651. Now on Hudsonhof, at panorama
+  // TMX7316010203-002638_pano_0007_000010's spot, 8 m out from the middle of evertsen-91-135's 26 m Hudsonhof return
+  // (0363100012085815), facing it square-on (east-north-east); the frame-counts run at this pose shows the return-grid
+  // material instances' draws and the program count. The 070651 Vespuccistraat return is return-ground-evertsen-070651.
+ { name: 'return-grid-evertsen-91-135', at: [4.852169, 52.369991] as LngLat, headingDeg: 81 },
   // Return ground storeys (lane return-ground, 2026-12-12): residential returns that take their front's ground floor,
   // each rider about 9 m out and 2.4 m along from the return's middle, facing it: marnix-c 0363100012169033 (Nieuwe
   // Tuinstraat, window + door), lennepkade-1-17 0363100012236701 (De Genestetstraat, the cream rendered ground storey),
   // zaanhof-1-20 0363100012094000 (Zaanhof, window + door).
-  // return-grid-evertsen-91-135's rider stands about 5 m inside pand 0363100012070651 (behind its Jan Evertsenstraat
-  // front); this one stands in Vespuccistraat, 9 m out from the same 12.9 m return, facing it (west).
+  // The 12.9 m Vespuccistraat return of 0363100012070651 (the pass-4 return-grid-evertsen-91-135 pose stood inside that
+  // pand): from Vespuccistraat, 9 m out, facing it (west).
  { name: 'return-ground-evertsen-070651', at: [4.853818, 52.370404] as LngLat, headingDeg: 278 },
  { name: 'return-ground-marnix-169033', at: [4.877551, 52.376421] as LngLat, headingDeg: 36 },
  { name: 'return-ground-lennepkade-236701', at: [4.876121, 52.366067] as LngLat, headingDeg: 82 },

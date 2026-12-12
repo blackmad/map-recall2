@@ -18,7 +18,10 @@
  *    its window width (the front's upper-storey glass width sets the bay pitch through the shader's window box). Whole
  *    windows only: the span holds a whole number of bays (the metre UVs are stretched by at most the rounding, so no
  *    window is cut by the corner or the rear end), and only whole storeys under the eaves and the wall top are painted;
- *  - the ground storey stays plain: a shop on the front does not wrap round the corner (a corner shop is cornerShop.ts's).
+ *  - the ground storey (pass 5, `RETURN_GROUND=0` off: plain, as pass 4): a shop already on the return (kitRetail's
+ *    corner shop) keeps it as it is; else the house's stated `returns.ground` (a panorama read: openings from the corner,
+ *    finish, evidence) when it has one; else the front's own residential ground copied (returnGroundPlan), with one door
+ *    per return unless the pand's ground has a door more often than every RETURN_DOOR_SPACING_M (returnDoorCap).
  *
  * Geometry: the return wall's triangles are clipped to the painted rectangle; the inside goes to its own mesh
  * (`shell/return-grid`, the wall's colour, metre UVs along the wall, material `windowGrid` + `chunkReturn`), the rest
@@ -29,11 +32,12 @@ import fs from 'node:fs';
 import * as T from 'three';
 import type { BuildingFacts } from '../buildingRecipe/facts.ts';
 import { pointInRing } from '../buildingRecipe/facts.ts';
-import { lngLatToRd, NSGI_ALIGNMENT_M } from '../facade/rdNew.ts';
+import { lngLatToRd, NSGI_ALIGNMENT_M, rdToLngLat } from '../facade/rdNew.ts';
 import { WINDOW_GRID_BAY_M, WINDOW_GRID_BOX, WINDOW_GRID_STOREY_M } from '../look/windowGridGlsl.ts';
 import { rearEdges, wallAt } from './rear.ts';
 import { swatch } from '../buildingRecipe/intent.ts';
 import { SUNLIT_WHITE_LUMA } from '../look/measuredWhitePoints.ts';
+import type { ReturnGroundStatement } from './intent.ts';
 
 /** A return shorter than this (free span) is not painted: a corner chamfer or a jog. */
 export const RETURN_MIN_M = 3;
@@ -63,6 +67,8 @@ export interface ReturnEdgeReport {
   ground?: ReturnGroundReport;
   streetM?: number;
   street?: string;
+  /** The painted span's middle (lng, lat), for the panorama read of `returns.ground` (pass 5). */
+  midLngLat?: [number, number];
   skipped?: 'shared' | 'short' | 'no-street' | 'glazed' | 'no-wall' | 'no-storey' | 'photo-blank';
 }
 export interface ReturnReport { pandId: string; edges: ReturnEdgeReport[]; windows: number; trianglesAdded: number; blankEvidence?: string }
@@ -82,6 +88,8 @@ export interface ReturnOptions {
   fronts?: readonly ReturnFrontRef[];
   /** The frame colour the grid draws (returnFrameHex of the face's palette); absent: the stock frame. */
   frame?: string | null;
+  /** The house's `returns.ground`: the ground storeys a panorama shows (round 2); a stated ground wins over the copied one. */
+  ground?: readonly ReturnGroundStatement[];
 }
 
 export type StreetSeg = { a: [number, number]; b: [number, number]; name: string };
@@ -325,20 +333,46 @@ export interface ReturnGroundReport {
   grid?: { windowGridW: number; windowGridH: number };
   /** Why the ground storey stays plain. */
   plain?: 'shop-front' | 'shop-on-return' | 'no-openings' | 'no-front';
+  /** `stated`: the house's `returns.ground` (a panorama read); `front`: copied from the front. */
+  source?: 'stated' | 'front';
+  /** The stated ground's panorama and reader. */
+  stated?: { pano: string; readBy: string };
+  /** Copied grounds: the pand's ground doors per metre of front, and the door cap it gives (RETURN_DOOR_SPACING_M). */
+  doorsPerM?: number;
+  maxDoors?: number;
 }
 
 /**
  * The return's ground bays from its front's ground storey: `doors` doors and `windows` windows on the front. The doors
  * keep the front's share (at least one where the front has one and the return two bays or more; at most a third of the
- * bays, rounded up), from the far end, away from the corner; the other bays are windows when the front's ground has
- * windows, else plain panels. Bay 0 is the bay at the corner.
+ * bays, rounded up, and at most `maxDoors`, returnDoorCap), from the far end, away from the corner; the other bays are
+ * windows when the front's ground has windows, else plain panels. Bay 0 is the bay at the corner.
  */
-export function returnGroundBays(bays: number, doors: number, windows: number): GroundBayKind[] {
+export function returnGroundBays(bays: number, doors: number, windows: number, maxDoors = Infinity): GroundBayKind[] {
   const out: GroundBayKind[] = Array.from({ length: bays }, () => (windows > 0 ? 'window' : 'panel'));
   if (!doors || bays < 2) return doors || windows ? out : out.map(() => 'panel');
-  const n = Math.min(Math.ceil(bays / 3), Math.max(1, Math.round(bays * doors / (doors + windows))));
+  const n = Math.min(Math.max(1, maxDoors), Math.ceil(bays / 3), Math.max(1, Math.round(bays * doors / (doors + windows))));
   for (let k = 0; k < n; k++) out[bays - 1 - Math.floor(k * bays / n)] = 'door';
   return out;
+}
+
+/** A copied ground draws one door per return unless the pand's ground has doors closer than this (m of front per door). */
+export const RETURN_DOOR_SPACING_M = 6;
+/**
+ * The door cap for a copied ground (round 2): `doors` residential doors on `frontM` metres of the pand's ground fronts.
+ * One door or fewer per RETURN_DOOR_SPACING_M of front: one door on the return, however many bays the copied module
+ * repeats (evertsen 085815's gate module, panel door panel, gave three). Denser: the front's density over the return's
+ * span, `round(spanM * doors / frontM)`, at least one.
+ */
+export function returnDoorCap(doors: number, frontM: number, spanM: number): number {
+  if (!doors || !(frontM > 0)) return 0;
+  const perM = doors / frontM;
+  return perM * RETURN_DOOR_SPACING_M <= 1 ? 1 : Math.max(1, Math.round(spanM * perM));
+}
+
+/** A stated ground's bays (`w d p`, from the corner). */
+export function statedGroundBays(openings: string): GroundBayKind[] {
+  return openings.trim().split(/\s+/).map(t => (t === 'd' ? 'door' : t === 'w' ? 'window' : 'panel'));
 }
 
 type Opening = { id: string; kind: 'door' | 'window' | 'shop'; a0: number; a1: number; y0: number; y1: number; leaf?: string; frameHex?: string };
@@ -372,8 +406,12 @@ export interface ReturnGroundPlan {
   /** The front's ground window (outer box, m), median. */
   window?: { widthM: number; heightM: number } | null;
   door?: { widthM: number; heightM: number; leaf: string; frame: string | null };
-  /** The front's painted ground storey (`groundPaint`): its facing material. */
+  /** The front's painted ground storey (`groundPaint`): its facing material; or a stated render. */
   finish?: { material: T.MeshStandardMaterial; hex: string };
+  /** The ground's own bay pitch (m) where it differs from the grid's (a stated ground: span / its openings). */
+  bayM?: number;
+  /** The ground windows' frame colour where stated. */
+  frame?: string;
 }
 const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
@@ -387,7 +425,7 @@ const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); retu
  * colour, and its painted ground storey (a `wall` ground front's `colour`, `paintedStoreys` 0) as the return's finish.
  */
 export function returnGroundPlan(group: T.Group, facts: BuildingFacts, e: { a: number[]; b: number[] },
-  w: { sa: number; sb: number; y0: number; groundM: number; la: number[]; d: number[]; nL: number[]; sOf: (v: V3) => number; offOf: (v: V3) => number; fronts: readonly ReturnFrontRef[]; bays: number }): ReturnGroundPlan {
+  w: { sa: number; sb: number; y0: number; groundM: number; la: number[]; d: number[]; nL: number[]; sOf: (v: V3) => number; offOf: (v: V3) => number; fronts: readonly ReturnFrontRef[]; bays: number; stated?: ReturnGroundStatement }): ReturnGroundPlan {
   // The corner: the free span's end nearer the front line.
   const fr = facts.fronts.map(f => f.endpointsRD), nearFront = (p: number[]) => Math.min(...fr.map(([a, b]) => segDistance(p, a, b)));
   const len = Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]), at = (s: number) => [e.a[0] + (e.b[0] - e.a[0]) * s / len, e.a[1] + (e.b[1] - e.a[1]) * s / len];
@@ -415,19 +453,39 @@ export function returnGroundPlan(group: T.Group, facts: BuildingFacts, e: { a: n
   // gives its residential openings (a shopfront's `residentialDoor`); with none, the pand's nearest front whose ground
   // is not a shop (evertsen 085815's Hudsonhof gate module) gives the ground.
   const fn = facts.fronts[0].outwardNormalRD, fl = Math.hypot(fn[0], fn[1]), fL = [fn[0] / fl, -fn[1] / fl];
-  const ranked: { ref: ReturnFrontRef; root: T.Object3D; m: number; openings: Opening[] }[] = [];
+  const ranked: { ref: ReturnFrontRef; root: T.Object3D; m: number; widthM: number; openings: Opening[] }[] = [];
+  const tL = [fL[1], -fL[0]];
   for (const ref of w.fronts) {
     const root = group.getObjectByName(`elevation/${ref.id}`);
     if (!root) continue;
-    let m = Infinity;
+    let m = Infinity, a0 = Infinity, a1 = -Infinity;
     root.traverse(o => {
       if (!(o instanceof T.Mesh)) return;
       const pos = (o.geometry as T.BufferGeometry).getAttribute('position');
-      for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); if (v.y < w.y0) m = Math.min(m, Math.hypot(v.x - corner[0], v.z - corner[1])); }
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+        if (v.y < w.y0) { m = Math.min(m, Math.hypot(v.x - corner[0], v.z - corner[1])); const a = v.x * tL[0] + v.z * tL[1]; a0 = Math.min(a0, a); a1 = Math.max(a1, a); }
+      }
     });
-    ranked.push({ ref, root, m, openings: groundOpenings(root, fL, yg0, w.y0).filter(o => o.kind !== 'shop') });
+    ranked.push({ ref, root, m, widthM: Number.isFinite(a1 - a0) ? a1 - a0 : 0, openings: groundOpenings(root, fL, yg0, w.y0).filter(o => o.kind !== 'shop') });
   }
   ranked.sort((p, q) => p.m - q.m);
+  const medianBox = (os: Opening[]) => { const ww = median(os.map(o => o.a1 - o.a0)), hh = median(os.map(o => o.y1 - o.y0)); return ww && hh ? { widthM: ww, heightM: hh } : null; };
+  // A stated ground (the house's `returns.ground`, a panorama read) wins over the copied one: its openings, from the
+  // corner, in equal bays over the span; its finish; the front's window and door sizes where the front has them.
+  if (w.stated) {
+    const st = w.stated, along = statedGroundBays(st.openings), all = ranked.flatMap(r => r.openings);
+    const win = st.windowM ? { widthM: st.windowM[0], heightM: st.windowM[1] } : medianBox(all.filter(o => o.kind === 'window')), door = medianBox(all.filter(o => o.kind === 'door'));
+    const leaf = all.find(o => o.kind === 'door' && o.leaf)?.leaf ?? '#1e1e1e', dFrame = st.frame ?? all.find(o => o.kind === 'door' && o.frameHex)?.frameHex ?? null;
+    let finish: ReturnGroundPlan['finish'];
+    // A render is drawn like a painted ground storey (oudWest.ts paintStoreys): the wall's facing in the stated colour, as authored.
+    if (st.finish === 'render' && st.colour) { const mat = new T.MeshStandardMaterial({ color: st.colour, roughness: 0.9 }); mat.userData = { tintSource: 'measured' }; finish = { material: mat, hex: st.colour.toLowerCase() }; }
+    return {
+      report: { source: 'stated', bays: along.map(k => k[0]).join(''), ...(finish ? { finish: finish.hex } : {}), stated: { pano: st.evidence.pano, readBy: st.evidence.readBy } },
+      bays: cornerAtStart ? along : [...along].reverse(), bayM: (w.sb - w.sa) / along.length, window: win,
+      ...(door ? { door: { ...door, leaf, frame: dFrame } } : {}), ...(finish ? { finish } : {}), ...(st.frame ? { frame: st.frame } : {}),
+    };
+  }
   if (!ranked.length) return { report: { plain: 'no-front' } };
   const best = !ranked[0].ref.shop || ranked[0].openings.length ? ranked[0] : ranked.find(r => !r.ref.shop);
   if (!best) return { report: { front: ranked[0].ref.id, plain: 'shop-front' } };
@@ -440,14 +498,18 @@ export function returnGroundPlan(group: T.Group, facts: BuildingFacts, e: { a: n
     const mat = o.material as T.MeshStandardMaterial; finish = { material: mat, hex: `#${mat.color.getHexString()}` };
   });
   if (!doors.length && !windows.length && !finish) return { report: { front: best.ref.id, plain: 'no-openings' } };
-  const along = returnGroundBays(w.bays, doors.length, windows.length);
+  // The door cap: the pand's residential ground doors over the width of its ground fronts (returnDoorCap).
+  const pandDoors = ranked.reduce((n, r) => n + r.openings.filter(o => o.kind === 'door').length, 0), pandM = ranked.reduce((s, r) => s + r.widthM, 0);
+  const maxDoors = returnDoorCap(pandDoors, pandM, w.sb - w.sa);
+  const along = returnGroundBays(w.bays, doors.length, windows.length, maxDoors || Infinity);
   // Bay 0 at the corner: in s order the bays run from sa, so a corner at sb reverses them.
   const bays = cornerAtStart ? along : [...along].reverse();
   const wW = median(windows.map(o => o.a1 - o.a0)), wH = median(windows.map(o => o.y1 - o.y0));
   const dW = median(doors.map(o => o.a1 - o.a0)), dH = median(doors.map(o => o.y1 - o.y0));
   const leaf = doors.find(o => o.leaf)?.leaf ?? '#1e1e1e', dFrame = doors.find(o => o.frameHex)?.frameHex ?? null;
   return {
-    report: { front: best.ref.id, bays: along.map(k => k[0]).join(''), ...(finish ? { finish: finish.hex } : {}) },
+    report: { source: 'front', front: best.ref.id, bays: along.map(k => k[0]).join(''), ...(finish ? { finish: finish.hex } : {}),
+      ...(pandM > 0 ? { doorsPerM: +(pandDoors / pandM).toFixed(3) } : {}), ...(maxDoors ? { maxDoors } : {}) },
     bays, window: wW && wH ? { widthM: wW, heightM: wH } : null,
     ...(dW && dH ? { door: { widthM: dW, heightM: dH, leaf, frame: dFrame } } : {}), ...(finish ? { finish } : {}),
   };
@@ -547,18 +609,21 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     if (spanM / bays > RETURN_BAY_RANGE[1]) bays++;
     else if (bays > 1 && spanM / bays < RETURN_BAY_RANGE[0] * 0.8) bays--;
     const bayM = spanM / bays;
-    const su = WINDOW_GRID_BAY_M / bayM, sv = WINDOW_GRID_STOREY_M / storeyM;
+    const sv = WINDOW_GRID_STOREY_M / storeyM;
     // The return's ground storey (lane return-ground, `RETURN_GROUND`): the front's own residential ground floor, unless a
     // shop stands at the corner (returnGroundPlan). Its bays are the grid's bays, so ground and upper windows line up.
     const pass5 = returnGroundOn();
     const frame = pass5 ? opts.frame ?? null : null;
-    const groundPlan = pass5 && opts.fronts?.length ? returnGroundPlan(group, facts, e, { sa, sb, y0, groundM: h[groundN - 1], la, d, nL, sOf, offOf, fronts: opts.fronts, bays }) : null;
+    // A stated ground for this return: the statement naming its street, else one naming none.
+    const stated = pass5 ? (opts.ground?.find(g => g.street && g.street === seen.name) ?? opts.ground?.find(g => !g.street)) : undefined;
+    const groundPlan = pass5 && (opts.fronts?.length || stated) ? returnGroundPlan(group, facts, e, { sa, sb, y0, groundM: h[groundN - 1], la, d, nL, sOf, offOf, fronts: opts.fronts ?? [], bays, stated }) : null;
+    const gBayM = groundPlan?.bayM ?? bayM;
     const yg0 = y0 - h[groundN - 1];
     // Clip the shell wall triangles of this plane: the upper rectangle to the grid, the ground bays to theirs.
     const gridPos: number[] = [], gridNrm: number[] = [], groundPos: number[] = [], groundNrm: number[] = [], finishPos: number[] = [], finishNrm: number[] = [];
     const rects: { rect: { s0: number; s1: number; y0: number; y1: number }; pos: number[]; nrm: number[] }[] = [{ rect: { s0: sa, s1: sb, y0, y1 }, pos: gridPos, nrm: gridNrm }];
     if (groundPlan?.bays) {
-      groundPlan.bays.forEach((kind, j) => { if (kind === 'window') rects.push({ rect: { s0: sa + j * bayM, s1: sa + (j + 1) * bayM, y0: yg0, y1: y0 }, pos: groundPos, nrm: groundNrm }); });
+      groundPlan.bays.forEach((kind, j) => { if (kind === 'window') rects.push({ rect: { s0: sa + j * gBayM, s1: sa + (j + 1) * gBayM, y0: yg0, y1: y0 }, pos: groundPos, nrm: groundNrm }); });
       if (groundPlan.finish) rects.push({ rect: { s0: sa, s1: sb, y0: yg0, y1: y0 }, pos: finishPos, nrm: finishNrm });
     }
     const lo = Math.min(...rects.map(r => r.rect.y0));
@@ -613,7 +678,7 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     // The wall's own measured tint and white point carry to the return (pass 5): the front and its return are one brick.
     const wallTint = pass5 && wallMat ? measuredOf(wallMat) : {};
     const inv = (group.matrixWorld.clone()).invert();
-    const gridMesh = (posA: number[], nrmA: number[], v0: number, sv: number, extras: Record<string, unknown>, name: string, col: T.Color, tint: Record<string, unknown>) => {
+    const gridMesh = (posA: number[], nrmA: number[], v0: number, sv: number, extras: Record<string, unknown>, name: string, col: T.Color, tint: Record<string, unknown>, su = WINDOW_GRID_BAY_M / bayM) => {
       const uv: number[] = [];
       for (let i = 0; i < posA.length; i += 3) { const v: V3 = [posA[i], posA[i + 1], posA[i + 2]]; uv.push((sOf(v) - sa) * su, (v[1] - v0) * sv); }
       const gg = new T.BufferGeometry();
@@ -638,8 +703,9 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
       if (groundPlan.bays) {
         const gm = groundPlan.finish?.material, fillColour = gm ? gm.color.clone() : colour, fillTint = gm ? measuredOf(gm) : wallTint;
         // A ground window wider than the grid box allows (a cafe window filling its bay) is drawn at 0.85 of the bay.
-        const gExtras = returnGridExtras(groundPlan.window ? Math.min(groundPlan.window.widthM, 0.85 * bayM) : null, groundPlan.window?.heightM ?? null, bayM, h[groundN - 1]);
-        if (groundPos.length) gridMesh(groundPos, groundNrm, yg0, WINDOW_GRID_STOREY_M / h[groundN - 1], { ...(gExtras ?? {}), ...(frame ? { windowGridFrame: frame } : {}) }, 'shell/return-ground', fillColour, fillTint);
+        const gExtras = returnGridExtras(groundPlan.window ? Math.min(groundPlan.window.widthM, 0.85 * gBayM) : null, groundPlan.window?.heightM ?? null, gBayM, h[groundN - 1]);
+        const gFrame = groundPlan.frame ?? frame;
+        if (groundPos.length) gridMesh(groundPos, groundNrm, yg0, WINDOW_GRID_STOREY_M / h[groundN - 1], { ...(gExtras ?? {}), ...(gFrame ? { windowGridFrame: gFrame } : {}) }, 'shell/return-ground', fillColour, fillTint, WINDOW_GRID_BAY_M / gBayM);
         if (finishPos.length && gm) {
           const fg = new T.BufferGeometry();
           fg.setAttribute('position', new T.Float32BufferAttribute(finishPos, 3));
@@ -647,13 +713,15 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
           const fm = new T.Mesh(fg, gm); fm.name = 'shell/return-finish'; fm.userData = { component: 'shell', surface: 'wall', pandId: facts.pandId, chunkReturn: true };
           fm.applyMatrix4(inv); group.add(fm);
         }
-        const doorTris = addReturnDoors(group, inv, groundPlan, { sa, bayM, yg0, groundM: h[groundN - 1], la, d, nL, tops, pandId: facts.pandId });
+        const doorTris = addReturnDoors(group, inv, groundPlan, { sa, bayM: gBayM, yg0, groundM: h[groundN - 1], la, d, nL, tops, pandId: facts.pandId });
         report.trianglesAdded += doorTris;
         ground = { ...ground, ...(gExtras ? { grid: gExtras } : {}) };
       }
     }
     report.windows += windows; report.trianglesAdded += added;
-    report.edges.push({ ...base, spanM: +spanM.toFixed(2), bays, storeys: k, windows, bayM: +bayM.toFixed(2), storeyM: +storeyM.toFixed(2), ...street, ...(extras ? { grid: extras } : {}), ...(frame ? { frame } : {}), ...(ground ? { ground } : {}) });
+    const mid = at(sa + spanM / 2), midLL = rdToLngLat({ x: mid[0] + NSGI_ALIGNMENT_M.east, y: mid[1] + NSGI_ALIGNMENT_M.north });
+    const midLngLat: [number, number] | undefined = pass5 ? [+midLL[0].toFixed(7), +midLL[1].toFixed(7)] : undefined;
+    report.edges.push({ ...base, spanM: +spanM.toFixed(2), bays, storeys: k, windows, bayM: +bayM.toFixed(2), storeyM: +storeyM.toFixed(2), ...street, ...(midLngLat ? { midLngLat } : {}), ...(extras ? { grid: extras } : {}), ...(frame ? { frame } : {}), ...(ground ? { ground } : {}) });
   }
   return report;
 }

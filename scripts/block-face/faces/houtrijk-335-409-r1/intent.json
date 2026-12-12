@@ -68,6 +68,22 @@
    },
    "rhythm": {
     "citation": "auto-place: spaarndammer-1933-stair-ladder-five scored 0.77 on eaves 1, storeys 1, stucco 1, columns 0; strip 2021-03-19 span 2874-3491"
+   },
+   "returns": {
+    "ground": [
+     {
+      "street": "Hembrugstraat",
+      "finish": "brick",
+      "openings": "d w w",
+      "evidence": {
+       "source": "panorama",
+       "pano": "2025_10_02_08_47_34_00968",
+       "capturedAt": "2025-10-02",
+       "readBy": "Claude (lane return-ground round 2)",
+       "read": "Side on Hembrugstraat: brick, a shallow white-framed porch front on the ground storey: a white glazed door at the corner end, then a run of windows."
+      }
+     }
+    ]
    }
   }
  ],

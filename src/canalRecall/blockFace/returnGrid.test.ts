@@ -7,10 +7,10 @@ import test from 'node:test';
 import {NodeIO} from '@gltf-transform/core';
 import {KHRMeshQuantization} from '@gltf-transform/extensions';
 import type {BuildingFacts} from '../buildingRecipe/facts.ts';
-import {validateBlockFace} from './intent.ts';
+import {returnsProblems, validateBlockFace} from './intent.ts';
 import {fileTypeLoader} from './typeLibrary.ts';
 import {compileBlockFace} from './compile.ts';
-import {freeSpan, MEASURED_WHITE, RETURN_FRAME_WHITE, RETURN_GRID_MIN_WIDTH, returnFrameHex, returnGridExtras, returnGroundBays, splitTriangle} from './returnGrid.ts';
+import {freeSpan, MEASURED_WHITE, RETURN_FRAME_WHITE, RETURN_GRID_MIN_WIDTH, returnFrameHex, returnGridExtras, returnDoorCap, returnGroundBays, RETURN_DOOR_SPACING_M, splitTriangle, statedGroundBays} from './returnGrid.ts';
 import {chunkReturnsEnabled, chunkReturnsOn} from '../look/chunkReturns.ts';
 import {rearEdges} from './rear.ts';
 import {slotForMaterial} from '../look/cityLook.ts';
@@ -165,7 +165,9 @@ test('returnGroundBays: the front\'s door share from the far end, windows where 
 });
 
 test('marnix-c 169033 (lane return-ground): the residential front\'s ground on the return, a door from the far end, white frames; a corner shop keeps it plain; RETURN_GROUND=0 = pass 4', async () => {
-  const {face, facts, strip} = loadFace('marnix-c');
+  const loaded = loadFace('marnix-c'), {facts, strip} = loaded;
+  // The copied ground: the face without its stated grounds (round 2's `returns.ground` reads, tested below).
+  const face = {...loaded.face, houses: loaded.face.houses.map(h => ({...h, returns: undefined}))} as typeof loaded.face;
   const gr = globalThis as {__canalRecallReturnGround?: boolean};
   const compile = async (on: boolean, kitRetail?: any) => {
     gr.__canalRecallReturnGround = on;
@@ -189,4 +191,56 @@ test('marnix-c 169033 (lane return-ground): the residential front\'s ground on t
   const side = {a: edge.a as [number, number], b: edge.b as [number, number], n: edge.n as [number, number], lengthM: e.lengthM, streetM: 7, why: 'osm-shop-on-side'};
   const shop = await compile(true, {pands: new Map([[f.pandId, {live: null, sides: [side]}]])});
   assert.equal(shop.returns!.find(x => x.pandId.endsWith('169033'))!.edges.find(x => x.windows)!.ground?.plain, 'shop-on-return');
+});
+
+test('returnDoorCap (round 2): one door per return unless the pand\'s ground has a door more often than every 6 m', () => {
+  assert.equal(RETURN_DOOR_SPACING_M, 6);
+  // evertsen 085815: the gate module m2 (panel, door, panel) is the pand's one residential door on ~30 m of ground front.
+  assert.equal(returnDoorCap(1, 30, 26), 1);
+  assert.equal(returnDoorCap(2, 12, 26), 1, 'exactly one per 6 m: still one');
+  // A row of narrow houses, a door every 4 m: the return keeps that density over its span.
+  assert.equal(returnDoorCap(5, 20, 12), 3);
+  assert.equal(returnDoorCap(5, 20, 2), 1, 'at least one');
+  assert.equal(returnDoorCap(0, 20, 12), 0, 'no doors on the front: none');
+  // The cap applied: eight bays of a door-only module give one door, at the far end.
+  assert.deepEqual(returnGroundBays(8, 1, 0, 1), ['panel', 'panel', 'panel', 'panel', 'panel', 'panel', 'panel', 'door']);
+  assert.deepEqual(returnGroundBays(8, 1, 0), ['panel', 'panel', 'door', 'panel', 'panel', 'door', 'panel', 'door'], 'uncapped: the round-1 three doors');
+  assert.deepEqual(returnGroundBays(6, 2, 2, 3), ['window', 'window', 'door', 'window', 'window', 'door'], 'a cap above the share changes nothing');
+});
+
+const stated = (over: Record<string, unknown> = {}) => ({finish: 'render', colour: '#e4e0d4', openings: 'w d w', evidence: {source: 'panorama', pano: 'TMX-test', capturedAt: '2022-06-28', readBy: 'test', read: 'white render, a window, a door, a window'}, ...over});
+
+test('returns.ground (round 2): validation; statedGroundBays reads w d p from the corner', () => {
+  assert.deepEqual(statedGroundBays('w w d p'), ['window', 'window', 'door', 'panel']);
+  assert.deepEqual(returnsProblems({ground: [stated() as any]}, 'h'), []);
+  assert.deepEqual(returnsProblems({blank: 'pano x shows it blank'}, 'h'), []);
+  assert.deepEqual(returnsProblems(undefined, 'h'), []);
+  assert.match(returnsProblems({ground: [stated({colour: undefined}) as any]}, 'h').join(), /colour/);
+  assert.match(returnsProblems({ground: [stated({openings: 'w,d'}) as any]}, 'h').join(), /openings/);
+  assert.match(returnsProblems({ground: [stated({evidence: {source: 'panorama', pano: 'x'}}) as any]}, 'h').join(), /evidence/);
+  assert.match(returnsProblems({blank: 'x', ground: [stated() as any]}, 'h').join(), /blank return/);
+  assert.deepEqual(returnsProblems({ground: [stated({finish: 'brick', colour: undefined}) as any]}, 'h'), []);
+});
+
+test('marnix-c 169033 with a stated ground: the statement wins over the front\'s copy (its openings, its render)', async () => {
+  const {face, facts, strip} = loadFace('marnix-c');
+  const i = face.houses.findIndex(h => h.pandId.endsWith('169033'));
+  // The shipped read (panorama b_20241217_0841_Track14_Sphere_00045): one window in the middle, blank brick either side.
+  assert.deepEqual(face.houses[i].returns?.ground?.map(g => [g.street, g.finish, g.openings]), [['Nieuwe Tuinstraat', 'brick', 'p w p']]);
+  const withStated = {...face, houses: face.houses.map((h, j) => (j === i ? {...h, returns: {ground: [stated({openings: 'w w d', frame: '#26392f'})]}} : h))} as typeof face;
+  assert.doesNotThrow(() => validateBlockFace(JSON.parse(JSON.stringify(withStated)), undefined, fileTypeLoader()));
+  const gr = globalThis as {__canalRecallReturnGround?: boolean};
+  gr.__canalRecallReturnGround = true;
+  try {
+    const on = await withFlag(true, () => compileBlockFace(withStated, facts, 'face-marnix-c', {strip}));
+    const e = on.returns!.find(x => x.pandId.endsWith('169033'))!.edges.find(x => x.windows)!;
+    assert.equal(e.ground?.source, 'stated');
+    assert.equal(e.ground?.bays, 'wwd');
+    assert.equal(e.ground?.finish, '#e4e0d4');
+    assert.deepEqual(e.ground?.stated, {pano: 'TMX-test', readBy: 'test'});
+    assert.ok(Array.isArray(e.midLngLat) && Math.abs(e.midLngLat![0] - 4.877) < 0.01);
+    const mats = await materials(on.chunk.glb);
+    assert.ok(mats.some(m => m.extras.chunkReturn === true && m.extras.windowGridFrame === '#26392f'), 'the stated ground frame on the ground grid');
+    assert.ok(mats.some(m => m.extras.chunkReturn === true && m.extras.windowGridFrame === '#dbdbdb'), 'the upper grid keeps the face frame');
+  } finally { delete gr.__canalRecallReturnGround; }
 });

@@ -93,6 +93,22 @@
     ],
     "photoGroundRows": 1,
     "citation": "auto-place: transvaal-1920-three-storey scored 1 on storeys 1, wall 1, stucco 1; strip 2017-04-06 span 480-724"
+   },
+   "returns": {
+    "ground": [
+     {
+      "street": "Kraaipanstraat",
+      "finish": "brick",
+      "openings": "w",
+      "evidence": {
+       "source": "panorama",
+       "pano": "recording_2025-06-20_08-09-45_04544",
+       "capturedAt": "2025-06-20",
+       "readBy": "Claude (lane return-ground round 2)",
+       "read": "Side on Kraaipanstraat behind the bike racks: brick ground storey with one white-framed window, no door."
+      }
+     }
+    ]
    }
   }
  ],
