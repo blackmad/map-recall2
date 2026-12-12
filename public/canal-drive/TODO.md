@@ -3868,12 +3868,12 @@ All 5,333 origins are published (see HISTORY, 2026-09-30).
 ---
 
 ## P2 — Weight and reach
-- **Shop and street flags still off after round 47 (2026-12-12):**
+- **Cmd-K jump, follow-ups (2026-12-12):** the palette has no on-screen button yet, so phones cannot reach it (`window.CanalPlaceJump.open()` is ready for one). Its strings are English only and not yet in `src/i18n`. It does not search single buildings by address; `click-poi-info` addresses only appear as detail lines.
+- **Shop and street flags still off after round 49 (2026-12-12; crispLetters level 1 went on in round 49):**
   - `modelFronts`: model-fronts.json is not published because the tenants are stale.
   - `surveySurface`: built but not yet judged in frames.
   - `shopHost`: better at 3–4 of 16 poses.
   - `kitDress`: waits on the `shopRooms2` pairing (Intertoys board, restaurant room) and `install-pending-faces.sh`.
-  - `crispLetters`: consider the level-1 flip in round 47.
   Each one needs its own A/B pair before it flips.
 - **Shop follow-ups from round 46:**
   - **Kit board letters:** lettered kit boards read small and thin beside SUN CITY. Scale the letters to the

@@ -1,5 +1,32 @@
 # Canal Recall — what is built
 
+## Round 49 (2026-12-12): side shops limited, cut shop cells glazed, sharp lettering on desktop, monuments, depth round 3
+
+- **Side shop evidence limited** (lane shopfront-feedback, 6e06d84aa1; note "Hudsonhof drawn as a Dirk"). `kitRetail.ts`
+  `sideShopEvidence` let an OSM shop anywhere nearer a side than the front, or any BAG shop unit on another street, dress
+  a block face's whole side as glass. Now an OSM shop counts within 6 m of the side; BAG units only on a side that meets
+  the front within 8 m and, when the side's street is known, addressed on it; a BAG-dressed side draws 9 m from the
+  corner. Panorama-read sides keep the old rule. 18 sides on 12 pands, side glass 689 m → 493 m; 10 kitRetail
+  variants reinstalled. The Hudsonhof return is now plain brick where the photo has white render (second export).
+- **Cut shop cells get panes and rooms** (a3a2865e59, note ccd27292 "why flat?" at Club 204, Overtoom):
+  `cellGlassSpans` returned only panes wholly inside a quad, so a cell cut by a store front kept painted shelves.
+  2,395 cut cells on 1,472 stores (about 6.1 km of glass) now glaze. `?cellCutPanes=0` restores. Club 204's own bays
+  still paint (wall set back 0.32 m, over `ROOM_STEP_MAX_M` 0.3).
+- **Sharp shop lettering on desktop** (lane crisp-letters, b21373034e; David's "why still blurry text for swapfiets?").
+  `CRISP_LETTERS_DESKTOP_DEFAULT` = 1; touch stays 0. Cost at aerial-marineterrein-user +1 program, +11 MB; David
+  raised that pose's desktop ceilings to 34 programs / 492 MB (`raisedBy` in frame-budget.json). Level 2 (+37 MB) only
+  helps chain logos and stays off. The floating Swapfiets label was already gone (d4381c1aed); the round-46 picture
+  that still showed it was replaced.
+- **Depth round 3** (integrate/depth-20261211 @ 78020bdda2, HISTORY entry below): wallSurface, flatRoofs, annexes,
+  narrowFacetWindows on, runBuff off, runDesign=houses; the 54 return faces re-exported a second time with the front's
+  window size (all 54 installed, 21 force-installed as before). World recompiled.
+- **Monuments:** Bergstraat 5 and 11 (2ed8a51164), the first model from Stadsarchief Beeldbank photographs (no panorama
+  reaches the lane; neck-gable `flower` option added, the 38 other users byte-identical); Binnen Bantammerstraat 3-27
+  and Geldersekade 75-83 (d63551bde8; the Waalsteeg houses of row 5 have no photo).
+- **Gate:** PR #411 (45 never-run test files wired), the five review tools retired (8435544ad0),
+  `narrowFacetWindows.test.ts` wired. wallSurface on by default broke two canvas stubs: `paintSurface` now falls back
+  when a canvas gives no image data. Gate 1,114 passed, 0 failed.
+
 ## Retired: the reconstruction workbench, the facade repair preview and their review tools (2026-12-12)
 
 - **Why.** David, 2026-12-12: retire five review tools whose tests the gate never ran (case-24 source comparison, facade repair preview, facade history evidence, reconstruction run, review state). They were the September facade-reconstruction loop. Nothing but mechanical renames touched them after mid-October, the data they read (`public/data/facade-repair-preview`, `public/data/city-expansion`, `review-data/reconstruction`) is no longer in the checkout, and the game loads none of their code.
@@ -18,6 +45,11 @@
   - `test:expansion-inventory` (3 files): two tests leave a folder in the shared `.cache` on every run (44 were there), and one pins a hash of a cache folder that is not in the checkout.
 - **Also out, as before.** Five scripts that hold a `scripts/review` test (11 files) wait on whether those tools are retired; 16 scripts hold a red or untried test; 155 files are named by no npm script.
 - **Gate.** 1,112 passed, 0 failed in 2.6 minutes on main `16478c21f4` plus this change; `test:check-canal` 70/70. The new steps ran green once in an earlier run of the same gate and were skipped as unchanged in this one.
+## Free Ride starts at the rider or a rotating landmark; feedback saves fire and forget (2026-12-12)
+
+- **Free Ride start** (`src/canalRecall/game/freeRideStart.ts`, wired in `game-route.js` `_freeRideStart`). The user asked for GPS first and otherwise a rotation. GPS is read only when the permission is already `granted` (`_tourHere`, no prompt) and the fix lies inside the city's geocode viewbox. Otherwise the start is the next of `FREE_RIDE_START_ROTATION` (central, westerkerk, rijksmuseum, rembrandt, maritime, mint), with the position kept in `canalRecall.freeRideStart.v1`. A re-roll after an unreachable start skips GPS and advances the rotation. Before this, the start was the fame-weighted `pickSurpriseStart` draw, which often repeated the same famous square.
+- **Cmd/Ctrl-K jump to a place** (`src/canalRecall/game/placeSearch.ts` ranking, `placeJump.ts` palette, installed from `presentationRuntime.ts`; `game-route.js` `_jumpToPlace`). It searches `routePois` (landmarks), `_clickPoiInfo.rows` (about 11k named businesses, deferred, so they join the index once loaded) and the neighbourhood, quarter and suburb polygons of `boundaries.json` (centroid of the largest outer ring). Matching ignores accents and apostrophes. Ranking is exact, then prefix, then word prefix, then a substring of three or more characters (Dutch compounds: "kerk" finds Westerkerk), then kind (area, landmark, business), then shorter name. A business row with a landmark's name folds into the landmark. Picking a place switches the pattern to Free Ride and starts there through `_freeRideStartOverride`. Streets and canals are deliberately not searchable, so the palette cannot answer a quiz ride. The game freezes while the palette is open (`_placeJumpOpen`, as with `_feedbackOpen`).
+- **Feedback fire and forget** (`src/canalRecall/feedback/browser.ts`). Save closes the dialog at once and the upload runs in the background. The note's fields, screenshot promise and draft key are captured at click time, so reopening the dialog cannot change a pending note. The local draft is removed only after the save lands. A failure shows a `.cf-toast` notice and keeps the draft for the next open. `tests/e2e/feedback.spec.ts` covers the failure path.
 
 ## Landmark audits remember each model, and the gate counts the tests it never runs (2026-12-12)
 

@@ -127,3 +127,51 @@ test('the landing page Free ride link (?ride=free) starts Free Ride without the 
   expect((await game(page)).freeRide).toBe(true);
   await expect(page.locator('#free-ride-bar')).toBeVisible();
 });
+
+// User 2026-12-12: Free Ride starts where the rider is when location is already shared (no prompt), and otherwise
+// rotates through a few places instead of opening on the same square (game/freeRideStart.ts).
+test('free ride starts at the rider when location is already shared', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 52.36578, longitude: 4.88316 }); // Leidsegracht
+  await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
+  await page.goto('/canal-drive/?ride=free');
+  await expect.poll(async () => (await game(page)).state, { timeout: 90_000 }).toBe(4);
+  expect(await page.evaluate(() => (window as any).canalRecallGame.routeFrom?.id)).toBe('here');
+});
+
+test('without location, consecutive free rides start at different places', async ({ page }) => {
+  await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
+  await page.addInitScript(() => { try { localStorage.removeItem('canalRecall.freeRideStart.v1'); } catch { /* fresh profile */ } });
+  await page.goto('/canal-drive/?ride=free');
+  await expect.poll(async () => (await game(page)).state, { timeout: 90_000 }).toBe(4);
+  const first = await page.evaluate(() => (window as any).canalRecallGame.routeFrom?.id);
+  const second = await page.evaluate(async () => {
+    const g = (window as any).canalRecallGame;
+    const start = await g._freeRideStart(g._curatedRoutePois());
+    return start?.id;
+  });
+  // A re-roll after an unreachable start also advances the rotation, so only the order is fixed.
+  const rotation = ['central', 'westerkerk', 'rijksmuseum', 'rembrandt', 'maritime', 'mint'];
+  expect(rotation).toContain(first);
+  expect(second).toBe(rotation[(rotation.indexOf(first) + 1) % rotation.length]);
+});
+
+// User 2026-12-12: Cmd/Ctrl-K jumps to a building, business or area with autocomplete (game/placeJump.ts).
+test('Cmd-K finds a place by part of its name and starts a Free Ride there', async ({ page }) => {
+  await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
+  await page.goto('/canal-drive/?ride=free');
+  await expect.poll(async () => (await game(page)).state, { timeout: 90_000 }).toBe(4);
+  await page.keyboard.press('ControlOrMeta+k');
+  const box = page.locator('.pj-input');
+  await expect(box).toBeFocused();
+  await box.fill('rijksmus');
+  await expect(page.locator('.pj-item').first()).toContainText('Rijksmuseum');
+  await page.screenshot({ path: `artifacts/place-jump/palette-${test.info().project.name}.png` });
+  await box.press('Enter');
+  await expect(page.locator('.pj-dialog')).not.toBeVisible();
+  await expect.poll(() => page.evaluate(() => {
+    const g = (window as any).canalRecallGame;
+    return g.state === 4 && g.routeFrom?.id === 'jump' ? g.routeFrom.name : null;
+  }), { timeout: 90_000 }).toBe('Rijksmuseum');
+  expect((await game(page)).freeRide).toBe(true);
+});

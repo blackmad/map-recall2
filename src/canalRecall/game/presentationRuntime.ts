@@ -47,6 +47,7 @@ import { isCar, isBoat, isTransit, isPitchedView } from './modes';
 // Free Ride's methods ride in this bundle (they draw over this frame).
 import { installFreeRide } from './freeRideRuntime';
 import { installChainedRun } from './chainedRunRuntime';
+import { installPlaceJump } from './placeJump';
 import { readSightings, sightingCredit } from './landmarkQuestion';
 import { withheldNames } from '../ownMap/labelPolicy';
 import { zoomBadgeShouldFlash, zoomBadgeText } from '../hudCopy';
@@ -2440,5 +2441,7 @@ export class GamePresentationRuntime {
 
 installFreeRide(GamePresentationRuntime);
 installChainedRun(GamePresentationRuntime);
+// Cmd/Ctrl-K jump to a place (placeJump.ts); starts a Free Ride there through game-route.js `_jumpToPlace`.
+installPlaceJump();
 window.CanalRecallGameModules = window.CanalRecallGameModules || [];
 window.CanalRecallGameModules.push(GamePresentationRuntime);
