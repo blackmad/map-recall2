@@ -23,6 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012148979",
+   "returns": {"upper": [{"street":"Orteliusstraat","read":"unseen","evidence":{"source":"panorama","pano":"2025_09_25_08_03_55_00564","capturedAt":"2025-09-25","readBy":"Claude (lane return-ground round 53)","read":"a tree fills the cut at 24 m"}}]},
    "slug": "evertsen-148979",
    "address": "Jan Evertsenstraat 150",
    "type": {

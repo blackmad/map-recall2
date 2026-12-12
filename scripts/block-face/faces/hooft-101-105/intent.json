@@ -45,6 +45,7 @@
  "houses": [
   {
    "pandId": "0363100012236916",
+   "returns": {"upper": [{"street":"Van de Veldestraat","read":"unseen","evidence":{"source":"panorama","pano":"recording_2025-07-30_09-59-09_01295","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"38 deg oblique at 29.5 m; the cut shows the street"}}]},
    "slug": "hface-236916",
    "address": "Pieter Cornelisz. Hooftstraat 101",
    "design": {

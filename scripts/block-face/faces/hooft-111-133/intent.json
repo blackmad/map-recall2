@@ -1335,6 +1335,7 @@
   },
   {
    "pandId": "0363100012158051",
+   "returns": {"upper": [{"street":"Van Baerlestraat","read":"blank","evidence":{"source":"panorama","pano":"recording_2025-07-30_09-59-09_01139","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"blind recessed panels in the brick where windows would be; no glass"}}]},
    "slug": "hface-158051",
    "address": "Pieter Cornelisz. Hooftstraat 133",
    "design": {

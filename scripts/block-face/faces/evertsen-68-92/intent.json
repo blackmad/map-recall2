@@ -23,6 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012134746",
+   "returns": {"upper": [{"street":"Vespuccistraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"2025_09_26_09_12_44_00529","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
    "slug": "evertsen-134746",
    "address": "Jan Evertsenstraat 92",
    "type": {
@@ -983,6 +984,7 @@
   },
   {
    "pandId": "0363100012096961",
+   "returns": {"upper": [{"street":"Marco Polostraat","read":"windows","evidence":{"source":"panorama","pano":"2025_09_26_09_12_44_00523","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 53)","read":"about three windows per storey"}}]},
    "slug": "evertsen-096961",
    "address": "Jan Evertsenstraat 68",
    "type": {

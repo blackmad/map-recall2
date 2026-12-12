@@ -23,6 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012070081",
+   "returns": {"upper": [{"street":"(cycleway)","read":"windows","perStorey":4,"evidence":{"source":"panorama","pano":"2025_09_26_09_12_44_00717","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 53)","read":"four windows per storey"}}]},
    "slug": "evertsen-070081",
    "address": "Jan Evertsenstraat 142",
    "design": {
@@ -1376,6 +1377,7 @@
   },
   {
    "pandId": "0363100012107849",
+   "returns": {"upper": [{"street":"Vespuccistraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"2025_09_26_09_12_44_00529","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
    "slug": "evertsen-107849",
    "address": "Jan Evertsenstraat 94",
    "type": {

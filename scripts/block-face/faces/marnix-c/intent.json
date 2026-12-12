@@ -93,6 +93,7 @@
     ]
    },
    "returns": {
+    "upper": [{"street":"Nieuwe Tuinstraat","read":"blank","evidence":{"source":"panorama","pano":"b_20241217_0841_Track14_Sphere_00045","capturedAt":"2024-12-17","readBy":"Claude (lane return-ground round 53)","read":"dark red-brown brick wall, wall anchors, small vents and a yellow brick band; no upper windows"}}],
     "ground": [
      {
       "street": "Nieuwe Tuinstraat",
@@ -418,6 +419,7 @@
     ]
    },
    "returns": {
+    "upper": [{"street":"Marnixplein","read":"blank","evidence":{"source":"panorama","pano":"b_20241217_0841_Track12_Sphere_00010","capturedAt":"2024-12-17","readBy":"Claude (lane return-ground round 53)","read":"dark red-brown brick wall with wall anchors and a yellow band; no upper windows"}}],
     "ground": [
      {
       "street": "Marnixplein",

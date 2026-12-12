@@ -70,6 +70,7 @@
  "houses": [
   {
    "pandId": "0363100012237282",
+   "returns": {"upper": [{"street":"Alexander Boersstraat","read":"unseen","evidence":{"source":"panorama","pano":"recording_2025-07-30_10-47-04_00062","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"cut looks 40 deg off down Alexander Boersstraat; the return is not in view"}}, {"street":"Willemsparkweg","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-30_10-47-04_00050","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"about three windows per storey, balconies"}}]},
    "slug": "hface-237282",
    "address": "Van Baerlestraat 46-50",
    "design": {
