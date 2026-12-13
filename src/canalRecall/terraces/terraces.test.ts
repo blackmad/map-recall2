@@ -173,3 +173,20 @@ test('a park-sized permit keeps MAX_TABLE_UNITS units round the premises', async
   assert.equal(sets.length, MAX_TABLE_UNITS);
   assert.ok(sets.every(u => Math.hypot(u.x, u.y) < 30), 'clustered at the premises corner');
 });
+
+test('decodeUnits runtime cap (c1695b30): caps oversized permits at MAX_RUNTIME_TABLE_UNITS and drops orphaned parasols', async () => {
+  const { decodeUnits, MAX_RUNTIME_TABLE_UNITS } = await import('../engine/terraceLayer.ts');
+  const units: [number, number, number, number, number?][] = [];
+  for (let i = 0; i < 35; i++) {
+    units.push([2, i * 20, 0, 0]);
+    units.push([6, i * 20, 0, 0, 0]);
+  }
+  const decoded = decodeUnits({
+    models: ['set-brown', 'set-bistro', 'set-restaurant', 'set-bar', 'set-modern', 'set-wall', 'parasol', 'planter', 'screen'],
+    terraces: [{ id: 'big', name: 'Big', category: 'Restaurant', spec: 'Restaurant', style: 'restaurant', lng: 4.91486, lat: 52.37739, areaM2: 160, hours: { sunThu: ['07:00', '00:00'], friSat: ['07:00', '01:00'] }, begin: '2026-01-01', end: '2030-01-01', poly: [], units }],
+  });
+  const tables = decoded.filter(u => u.m === 2);
+  const parasols = decoded.filter(u => u.m === 6);
+  assert.equal(tables.length, MAX_RUNTIME_TABLE_UNITS);
+  assert.equal(parasols.length, MAX_RUNTIME_TABLE_UNITS, 'only parasols paired with kept tables survive');
+});

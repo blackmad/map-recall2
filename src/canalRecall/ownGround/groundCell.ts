@@ -36,7 +36,7 @@ import { crossingWays } from './railingRuns.js';
 import { inLandedPlatform } from './landedPlatforms.js';
 import { pierMesh, pierOverWater, type PlacedPier } from './piers.js';
 import { pavedAreaSurface, type OsmGroundExtract } from './osmGround.js';
-import { buildGroundExtras, drawMotorRail, drawMotorSign, motorEntrySigns, motorRails, type GroundExtrasCell, type GroundExtrasStats } from './groundExtras.js';
+import { BARRIER_BLOCKED_ROAD_CLASSES, buildGroundExtras, drawMotorRail, drawMotorSign, motorEntrySigns, motorRails, wayBarrierBlocker, type ExtraLineKind, type GroundExtrasCell, type GroundExtrasStats } from './groundExtras.js';
 import { buildParks, cullCovered, decodeLine, drapeBisect, flatten, CULL_MARGIN_M, CULL_RES_M, CLEARANCE_M, CLEARANCE_FAR_M, PARK_LIFT, SURFACE_LAYER, SurfaceIndex, type ParkBuildStats, type ParksCell, type SurfaceRaster } from './parks.js';
 import { COURTYARD_SURFACES, type CourtyardsCell } from './courtyards.js';
 import { OPEN_GROUND_COVERS, OPEN_GROUND_DRAPE, OPEN_GROUND_LAYER, OPEN_GROUND_LIFT, type OpenGroundCell } from './groundSurface.js';
@@ -686,7 +686,21 @@ export function buildCell(input: CellInput): BuiltCell {
   // nothing here runs, the cell is byte-identical to before.
   let extras: GroundExtrasStats | undefined;
   if (input.extras) {
-    const built = buildGroundExtras(input.extras, onStreet, touch ? 1 : lod, drapeBound); // a touch cell draws the fills only, as its doc says
+    const clipLines = !touch && lod === 0 && input.extras.lines.length > 0;
+    const wayBlocked = clipLines ? wayBarrierBlocker(ways.map(w => ({ points: w.points, halfWidth: w.section.halfWidth, tags: w.tags }))) : null;
+    const barrierClip = clipLines
+      ? {
+          blocked: (x: number, y: number, kind: ExtraLineKind) => {
+            if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return true; }
+            if (roadIndex && roadIndex.findAll(x, y).some(k => {
+              const cls = roadIndex.drawClass(k);
+              return kind === 'site' ? cls !== 'square' && BARRIER_BLOCKED_ROAD_CLASSES.has(cls) : BARRIER_BLOCKED_ROAD_CLASSES.has(cls);
+            })) return true;
+            return wayBlocked ? wayBlocked(x, y) : false;
+          },
+        }
+      : undefined;
+    const built = buildGroundExtras(input.extras, onStreet, touch ? 1 : lod, drapeBound, barrierClip); // a touch cell draws the fills only, as its doc says
     for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'park');
     extras = built.stats;
   }

@@ -33,7 +33,7 @@ export const EDGE_CLEAR_M = 0.75;
 export const PARASOL_MIN_DEPTH_M = 2.4;
 export const EDGE_MIN_DEPTH_M = 2.0;
 export const EDGE_MIN_AREA_M2 = 10;
-export const MAX_TABLE_UNITS = 48;
+export const MAX_TABLE_UNITS = 20;
 
 export const STYLE_SET: Readonly<Record<TerraceStyle, TerraceModelId>> = {
   brown: 'set-brown', bistro: 'set-bistro', restaurant: 'set-restaurant', bar: 'set-bar', modern: 'set-modern',
