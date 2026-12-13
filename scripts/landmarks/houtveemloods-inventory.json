@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "houtveemloods",
+  "pand": "0363100012204406",
+  "brief": "scripts/landmarks/houtveemloods-brief.md",
+  "signature": [
+    "w03-323-other-1",
+    "w03-323-canopy-2"
+  ],
+  "walls": [
+    {
+      "tag": "w01-233",
+      "bearing": 233,
+      "lengthM": 152.2,
+      "centre": [
+        4.8643995,
+        52.395983
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-233-other-1",
+          "kind": "other",
+          "description": "sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
+          "where": "w01-233: sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
+          "approxSizeM": [
+            120,
+            26
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-233"
+        }
+      ]
+    },
+    {
+      "tag": "w02-53",
+      "bearing": 53,
+      "lengthM": 152.2,
+      "centre": [
+        4.865573,
+        52.396539
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-53-other-1",
+          "kind": "other",
+          "description": "sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
+          "where": "w02-53: sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
+          "approxSizeM": [
+            120,
+            26
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-53"
+        }
+      ]
+    },
+    {
+      "tag": "w03-323",
+      "bearing": 323,
+      "lengthM": 101.1,
+      "centre": [
+        4.864302,
+        52.396802
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-01_12-40-51_00509",
+      "capturedAt": "2025-07-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-323-other-1",
+          "kind": "other",
+          "description": "sage-green corrugated-steel port warehouse hall with deep dark forest-green overhanging roof fascia and dark base plinth",
+          "where": "w03-323: sage-green corrugated-steel port warehouse hall with deep dark forest-green overhanging roof fascia and dark base plinth",
+          "approxSizeM": [
+            100,
+            26
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-323",
+          "crop": "w03-323.jpg"
+        },
+        {
+          "id": "w03-323-canopy-2",
+          "kind": "canopy",
+          "description": "giant pale-grey industrial roller loading doors along the dark base band",
+          "where": "w03-323: giant pale-grey industrial roller loading doors along the dark base band",
+          "approxSizeM": [
+            10,
+            5.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-323",
+          "crop": "w03-323.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w04-143",
+      "bearing": 143,
+      "lengthM": 101,
+      "centre": [
+        4.8656705,
+        52.39572
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-143-other-1",
+          "kind": "other",
+          "description": "sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
+          "where": "w04-143: sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
+          "approxSizeM": [
+            120,
+            26
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-143"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "koivistokade-24",
+  "countedBy": "counted from rectified panorama w06-255 (2025_10_02_10_23_36_00624, 2025-10-02)",
+  "facades": [
+    {
+      "name": "Koivistokade 24 (OSCAR Offices) WSW terraced facade (254°)",
+      "bearing": 254,
+      "photo": "artifacts/landmark-briefs/koivistokade-24/w06-255.jpg",
+      "alongM": [0.0, 34.0],
+      "heightM": [4.2, 15.8],
+      "rows": [7, 7, 7],
+      "columns": 7,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Three symmetrical upper storeys of seven warm timber-framed office bays behind cantilevered pale-concrete balcony decks along the 34 m WSW facade."
+    }
+  ]
+}

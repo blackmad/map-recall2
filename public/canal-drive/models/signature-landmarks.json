@@ -1794,16 +1794,16 @@
       "bytes": 264608,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a925d2edca6f5080",
+        "sourceHash": "56c78a88dd26cd4b",
         "buildVersion": 2,
-        "bytes": 119852,
-        "triangles": 7231
+        "bytes": 130080,
+        "triangles": 6840
       },
       "lod2": {
-        "sourceHash": "a925d2edca6f5080",
+        "sourceHash": "56c78a88dd26cd4b",
         "buildVersion": 6,
-        "bytes": 88124,
-        "triangles": 5428
+        "bytes": 32140,
+        "triangles": 1402
       }
     },
     "heineken-experience-amsterdam": {
@@ -1876,16 +1876,16 @@
       "bytes": 147968,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "5faf5b6d479c4a92",
+        "sourceHash": "ed859c74479852cd",
         "buildVersion": 2,
-        "bytes": 53644,
-        "triangles": 2770
+        "bytes": 57900,
+        "triangles": 1891
       },
       "lod2": {
-        "sourceHash": "5faf5b6d479c4a92",
+        "sourceHash": "ed859c74479852cd",
         "buildVersion": 6,
-        "bytes": 15900,
-        "triangles": 616
+        "bytes": 34492,
+        "triangles": 620
       }
     },
     "montelbaanstoren-amsterdam": {
@@ -3168,7 +3168,8 @@
       "suppressOsmIds": [
         "w266597659",
         "NL.IMBAG.Pand.0363100012172836",
-        "NL.IMBAG.Pand.0363100012171348"
+        "NL.IMBAG.Pand.0363100012171348",
+        "NL.IMBAG.Pand.0363100012172951"
       ],
       "footprint": {
         "centre": [
@@ -3200,13 +3201,13 @@
         "max": [
           19.859149932861328,
           14.050000190734863,
-          8.273353576660156
+          8.800000190734863
         ]
       },
       "placement": {
         "anchor": [
-          4.884504573703975,
-          52.383878142688026
+          4.8845017646442015,
+          52.383879713846675
         ],
         "altitudeMetres": 0,
         "modelRotationDegrees": 42.500973669600626,
@@ -3216,23 +3217,23 @@
       "extent": {
         "widthMetres": 37.95852470397949,
         "heightMetres": 14.050000286102296,
-        "depthMetres": 16.546707153320312,
-        "depthCoverage": 0.9600000337022272
+        "depthMetres": 17.07335376739502,
+        "depthCoverage": 0.990554799830389
       },
-      "triangles": 3752,
-      "bytes": 40696,
+      "triangles": 4552,
+      "bytes": 45624,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7f4aae83c2b2ffd3",
+        "sourceHash": "f52bd9b6c9b05a2b",
         "buildVersion": 2,
-        "bytes": 24144,
-        "triangles": 908
+        "bytes": 26004,
+        "triangles": 1028
       },
       "lod2": {
-        "sourceHash": "7f4aae83c2b2ffd3",
+        "sourceHash": "f52bd9b6c9b05a2b",
         "buildVersion": 6,
-        "bytes": 5156,
-        "triangles": 74
+        "bytes": 5420,
+        "triangles": 90
       }
     },
     "delamar": {
@@ -13210,17 +13211,17 @@
       "bytes": 371884,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "0d07839d951e7eb0",
+        "sourceHash": "eb6f855f25d880ad",
         "buildVersion": 3,
-        "bytes": 279408,
-        "triangles": 20337,
+        "bytes": 275708,
+        "triangles": 18853,
         "far": true
       },
       "lod2": {
-        "sourceHash": "0d07839d951e7eb0",
+        "sourceHash": "eb6f855f25d880ad",
         "buildVersion": 6,
-        "bytes": 22944,
-        "triangles": 1062
+        "bytes": 42988,
+        "triangles": 1146
       }
     },
     "hnk-sloterdijk": {
@@ -92170,17 +92171,16 @@
       "bytes": 220684,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8fe5dc825485f631",
-        "buildVersion": 3,
-        "bytes": 118340,
-        "triangles": 7732,
-        "far": true
+        "sourceHash": "2327732154ef19d3",
+        "buildVersion": 2,
+        "bytes": 74552,
+        "triangles": 3271
       },
       "lod2": {
-        "sourceHash": "8fe5dc825485f631",
+        "sourceHash": "2327732154ef19d3",
         "buildVersion": 6,
-        "bytes": 13908,
-        "triangles": 628
+        "bytes": 11100,
+        "triangles": 493
       }
     },
     "atrium-zuidas": {
@@ -311913,17 +311913,11 @@
       "triangles": 2384,
       "bytes": 60024,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "lod1": {
-        "sourceHash": "ccfb76189e6d6532",
-        "buildVersion": 2,
-        "bytes": 41588,
-        "triangles": 2392
-      },
       "lod2": {
-        "sourceHash": "ccfb76189e6d6532",
+        "sourceHash": "3c208b5cb39576f5",
         "buildVersion": 6,
-        "bytes": 6884,
-        "triangles": 164
+        "bytes": 6984,
+        "triangles": 168
       }
     },
     "huis-met-de-kabouters": {
@@ -317648,6 +317642,237 @@
       },
       "triangles": 2424,
       "bytes": 43032,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "houtveemloods": {
+      "id": "houtveemloods",
+      "name": "Houtveemloods",
+      "modelUrl": "./models/houtveemloods.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012204406"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86506579,
+          52.39626071
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 172.6,
+        "widthMetres": 182.4
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 26.4,
+      "bagYear": 2003,
+      "surveyed": {
+        "anchor": [
+          4.86506579,
+          52.39626071
+        ],
+        "northOffsetDegrees": 0,
+        "source": "PDOK BAG 0363100012204406 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/houtveemloods-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      },
+      "materialOverrides": {
+        "green": "#76877a",
+        "slate": "#2e3935",
+        "stone": "#9ba1a4",
+        "concrete": "#646c69",
+        "dark": "#232a28"
+      },
+      "attribution": {
+        "title": "Houtveemloods (Houthavens / Minervahaven port timber warehouse hall)",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012204406",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact 10-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -94.49154663085938,
+          1.9073486612342094e-7,
+          -93.67675018310547
+        ],
+        "max": [
+          83.29486846923828,
+          26.399999618530273,
+          93.88957977294922
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86506579,
+          52.39626071
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 187.5663299560547,
+        "heightMetres": 26.399999427795407,
+        "depthMetres": 177.78641510009766,
+        "depthCoverage": 0.9747062231365002
+      },
+      "triangles": 2032,
+      "bytes": 36928,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "koivistokade-24": {
+      "id": "koivistokade-24",
+      "name": "Koivistokade 24 (OSCAR Offices)",
+      "modelUrl": "./models/koivistokade-24.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012254404"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87669902,
+          52.39782442
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 68.8,
+        "widthMetres": 82
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.9,
+      "bagYear": 2024,
+      "surveyed": {
+        "anchor": [
+          4.87669902,
+          52.39782442
+        ],
+        "northOffsetDegrees": 0,
+        "source": "PDOK BAG 0363100012254404 (CC0) in scripts/landmarks/koivistokade-24-footprints.json; completed 4-storey heights measured from 2025 Gemeente Amsterdam panoramas (CC BY 4.0)."
+      },
+      "materialOverrides": {
+        "stone": "#d5d3cd",
+        "ochre": "#7c543c",
+        "glass": "#496c7e",
+        "concrete": "#8e908d",
+        "slate": "#383e42"
+      },
+      "attribution": {
+        "title": "Koivistokade 24-34 (OSCAR Offices / VUE Cinema Houthavens, 2024)",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012254404",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact 72-vertex BAG footprint (CC0) with completed 2025 Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -25.091995239257812,
+          -1.9073486612342094e-7,
+          -26.953392028808594
+        ],
+        "max": [
+          46.176719665527344,
+          18.920000076293945,
+          57.53629684448242
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87669902,
+          52.39782442
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 84.48968887329102,
+        "heightMetres": 18.92000026702881,
+        "depthMetres": 71.26871490478516,
+        "depthCoverage": 0.8691306695705507
+      },
+      "triangles": 6640,
+      "bytes": 100852,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "haparandadam-2": {
+      "id": "haparandadam-2",
+      "name": "Haparandadam 2",
+      "modelUrl": "./models/haparandadam-2.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012248827"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88001399,
+          52.39598414
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 39.3,
+        "widthMetres": 42.3
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 44.1,
+      "bagYear": 2020,
+      "surveyed": {
+        "anchor": [
+          4.88001399,
+          52.39598414
+        ],
+        "northOffsetDegrees": 0,
+        "source": "PDOK BAG 0363100012248827 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/haparandadam-2-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      },
+      "materialOverrides": {
+        "bronze": "#594b44",
+        "stone": "#e0ddd6",
+        "glass": "#4b6a7a",
+        "frame": "#393432",
+        "slate": "#414548"
+      },
+      "attribution": {
+        "title": "Haparandadam 2 (Semicircular bronze waterfront tower, Houthavens, 2020)",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012248827",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact 76-vertex semicircular BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -23.407867431640625,
+          -0.0000015258789289873675,
+          -19.248390197753906
+        ],
+        "max": [
+          17.001117706298828,
+          44.04999923706055,
+          24.176576614379883
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88001399,
+          52.39598414
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 43.42496681213379,
+        "heightMetres": 44.050000762939476,
+        "depthMetres": 40.40898513793945,
+        "depthCoverage": 0.9552951569252827
+      },
+      "triangles": 9372,
+      "bytes": 134228,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }

@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "id": "koivistokade-24",
+  "pand": "0363100012254404",
+  "brief": "scripts/landmarks/koivistokade-24-brief.md",
+  "signature": [
+    "w04-344-canopy-1",
+    "w04-344-window-shape-2",
+    "w05-344-window-shape-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-74",
+      "bearing": 74,
+      "lengthM": 71.2,
+      "centre": [
+        4.8771965,
+        52.397787
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-74-window-shape-1",
+          "kind": "window-shape",
+          "description": "four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "where": "w01-74: four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "approxSizeM": [
+            14,
+            15.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-74"
+        }
+      ]
+    },
+    {
+      "tag": "w02-164",
+      "bearing": 164,
+      "lengthM": 60.2,
+      "centre": [
+        4.8769185,
+        52.397404
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-164-window-shape-1",
+          "kind": "window-shape",
+          "description": "four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "where": "w02-164: four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "approxSizeM": [
+            14,
+            15.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-164"
+        }
+      ]
+    },
+    {
+      "tag": "w03-254",
+      "bearing": 254,
+      "lengthM": 44.2,
+      "centre": [
+        4.876403,
+        52.3975185
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-254-window-shape-1",
+          "kind": "window-shape",
+          "description": "four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "where": "w03-254: four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "approxSizeM": [
+            14,
+            15.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-254"
+        }
+      ]
+    },
+    {
+      "tag": "w04-344",
+      "bearing": 344,
+      "lengthM": 16.9,
+      "centre": [
+        4.876431,
+        52.3977305
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00627",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-344-canopy-1",
+          "kind": "canopy",
+          "description": "recessed cinema entrance canopy and tall glazed elevator tower",
+          "where": "w04-344: recessed cinema entrance canopy and tall glazed elevator tower",
+          "approxSizeM": [
+            14,
+            5.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-344",
+          "crop": "w04-344.jpg"
+        },
+        {
+          "id": "w04-344-window-shape-2",
+          "kind": "window-shape",
+          "description": "four storeys of pale-concrete cantilevered balcony decks and warm timber-framed office glazing",
+          "where": "w04-344: four storeys of pale-concrete cantilevered balcony decks and warm timber-framed office glazing",
+          "approxSizeM": [
+            16,
+            15.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-344",
+          "crop": "w04-344.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w05-344",
+      "bearing": 344,
+      "lengthM": 14.8,
+      "centre": [
+        4.8769455,
+        52.3980755
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00636",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-344-window-shape-1",
+          "kind": "window-shape",
+          "description": "curved double-height blue-glass OSCAR OFFICES corner pavilion under overhanging concrete roof",
+          "where": "w05-344: curved double-height blue-glass OSCAR OFFICES corner pavilion under overhanging concrete roof",
+          "approxSizeM": [
+            14,
+            15.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-344",
+          "crop": "w05-344.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w06-255",
+      "bearing": 255,
+      "lengthM": 11.7,
+      "centre": [
+        4.8765265,
+        52.3978025
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00624",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-255-window-shape-1",
+          "kind": "window-shape",
+          "description": "four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "where": "w06-255: four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "approxSizeM": [
+            14,
+            15.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w06-255",
+          "crop": "w06-255.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w07-344",
+      "bearing": 344,
+      "lengthM": 9.5,
+      "centre": [
+        4.876723,
+        52.398026
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00632",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-344-window-shape-1",
+          "kind": "window-shape",
+          "description": "four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "where": "w07-344: four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "approxSizeM": [
+            14,
+            15.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-344",
+          "crop": "w07-344.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w08-303",
+      "bearing": 303,
+      "lengthM": 4.6,
+      "centre": [
+        4.876537,
+        52.3979565
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00628",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-303-window-shape-1",
+          "kind": "window-shape",
+          "description": "four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "where": "w08-303: four storeys of cantilevered pale-concrete balcony decks with warm timber-framed glazing",
+          "approxSizeM": [
+            14,
+            15.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w08-303",
+          "crop": "w08-303.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

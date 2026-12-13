@@ -1,0 +1,18 @@
+{
+  "id": "haparandadam-2",
+  "countedBy": "counted from rectified panorama w01-132 (2025_09_29_07_20_07_00852, 2025-09-29)",
+  "facades": [
+    {
+      "name": "Haparandadam 2 SW flat chord bronze facade (230°)",
+      "bearing": 230,
+      "photo": "artifacts/landmark-briefs/haparandadam-2/w01-132.jpg",
+      "alongM": [0.0, 41.0],
+      "heightM": [6.5, 42.8],
+      "rows": [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+      "columns": 8,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Eleven upper storeys of curved dark metallic bronze spandrel bands and recessed glazed loggia bays rising to 43.4 m."
+    }
+  ]
+}

@@ -278349,5 +278349,140 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free flat-colour geometry on the exact 5-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
     }
+  },
+  {
+    "id": "houtveemloods",
+    "name": "Houtveemloods",
+    "modelUrl": "./models/houtveemloods.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012204406"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.86506579,
+        52.39626071
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 172.6,
+      "widthMetres": 182.4
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 26.4,
+    "bagYear": 2003,
+    "surveyed": {
+      "anchor": [
+        4.86506579,
+        52.39626071
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012204406 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/houtveemloods-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "green": "#76877a",
+      "slate": "#2e3935",
+      "stone": "#9ba1a4",
+      "concrete": "#646c69",
+      "dark": "#232a28"
+    },
+    "attribution": {
+      "title": "Houtveemloods (Houthavens / Minervahaven port timber warehouse hall)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012204406",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 10-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "koivistokade-24",
+    "name": "Koivistokade 24 (OSCAR Offices)",
+    "modelUrl": "./models/koivistokade-24.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012254404"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87669902,
+        52.39782442
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 68.8,
+      "widthMetres": 82.0
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 18.9,
+    "bagYear": 2024,
+    "surveyed": {
+      "anchor": [
+        4.87669902,
+        52.39782442
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012254404 (CC0) in scripts/landmarks/koivistokade-24-footprints.json; completed 4-storey heights measured from 2025 Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "stone": "#d5d3cd",
+      "ochre": "#7c543c",
+      "glass": "#496c7e",
+      "concrete": "#8e908d",
+      "slate": "#383e42"
+    },
+    "attribution": {
+      "title": "Koivistokade 24-34 (OSCAR Offices / VUE Cinema Houthavens, 2024)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012254404",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 72-vertex BAG footprint (CC0) with completed 2025 Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "haparandadam-2",
+    "name": "Haparandadam 2",
+    "modelUrl": "./models/haparandadam-2.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012248827"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88001399,
+        52.39598414
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 39.3,
+      "widthMetres": 42.3
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 44.1,
+    "bagYear": 2020,
+    "surveyed": {
+      "anchor": [
+        4.88001399,
+        52.39598414
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012248827 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/haparandadam-2-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "bronze": "#594b44",
+      "stone": "#e0ddd6",
+      "glass": "#4b6a7a",
+      "frame": "#393432",
+      "slate": "#414548"
+    },
+    "attribution": {
+      "title": "Haparandadam 2 (Semicircular bronze waterfront tower, Houthavens, 2020)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012248827",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 76-vertex semicircular BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
   }
 ]
