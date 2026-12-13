@@ -164,11 +164,13 @@ function polygon(m: MeshArrays, rings: readonly (readonly Vec2[])[], height: Hei
  * exactly as before. `budget`: triangles before street tiers are dropped (Infinity keeps every street); `skipBridges`:
  * no bridge ways (a flat band at the relief would disagree with the deck the full cell draws: the stand-in leaves the
  * gap); `drapeStreets`: street bands take a vertex every FAR_RAIL_STEP_M, never under the land mesh (as the rails),
- * since a stand-in is seen from the saddle, not from 2 km; `streetsOnly`: no land grid, green or water (the 50 m land
+ * since a stand-in is seen from the saddle, not from 2 km, and bridge ways ride at least the lower of their ends so
+ * they span canals at bank height instead of dipping into water; `streetsOnly`: no land grid, green or water (the 50 m land
  * grid stands above a canal's water polygon where its banks are higher: a stand-in drew ~60 m of land over the
- * Singelgracht; the overview layer under it already has the water).
+ * Singelgracht; the overview layer under it already has the water); `includeService`: include `highway=service` ways
+ * when all tiers are kept.
  */
-export interface FarBuildOptions { budget?: number; skipBridges?: boolean; drapeStreets?: boolean; streetsOnly?: boolean }
+export interface FarBuildOptions { budget?: number; skipBridges?: boolean; drapeStreets?: boolean; streetsOnly?: boolean; includeService?: boolean }
 
 export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOURS, options: FarBuildOptions = {}): BuiltFar {
   const t0 = Date.now();
@@ -187,6 +189,7 @@ export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOUR
   };
   for (let tiers = STREET_TIERS.length; tiers >= 0; tiers--) {
     const wanted = new Set(STREET_TIERS.slice(0, tiers).flat());
+    if (options.includeService && tiers === STREET_TIERS.length) wanted.add('service');
     const meshes = input.cells.map(() => emptyMesh(true));
     const byLayer: Record<string, number> = { land: 0, water: 0, green: 0, street: 0 };
     const count = (k: string, m: MeshArrays, before: number) => { byLayer[k] += (m.indices.length - before) / 3; };
@@ -243,10 +246,14 @@ export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOUR
       if (i < 0) continue;
       const m = meshes[i], n = m.indices.length;
       const own = w.section.bands[0]?.surface, colour = cycle || own === 'cycle' ? FAR.cycle : own === 'klinker' ? FAR.klinker : FAR.asphalt;
+      const pts = simplify(w.points, FAR_SIMPLIFY_M);
       if (options.drapeStreets) {
         const landAt = (x: number, y: number) => { const c = input.cells.find(q => inRect(q.rect, x, y)) ?? input.cells[i]; return farLandAt(height, c.rect, x, y); };
-        ribbon(m, simplify(w.points, FAR_SIMPLIFY_M), cycle ? 0 : (ext.left - ext.right) / 2, width, (x, y) => Math.max(height(x, y), landAt(x, y)), cycle ? FAR_LIFT.cycle : FAR_LIFT.street, { step: FAR_RAIL_STEP_M, colour });
-      } else ribbon(m, simplify(w.points, FAR_SIMPLIFY_M), cycle ? 0 : (ext.left - ext.right) / 2, width, height, cycle ? FAR_LIFT.cycle : FAR_LIFT.street, { step: 1e9, colour });
+        const ground: HeightFn = (x, y) => Math.max(height(x, y), landAt(x, y));
+        const ends = w.tags.bridge && w.tags.bridge !== 'no' ? Math.min(height(...pts[0]), height(...pts[pts.length - 1])) : -Infinity;
+        const h: HeightFn = ends > -Infinity ? (x, y) => Math.max(ground(x, y), ends) : ground;
+        ribbon(m, pts, cycle ? 0 : (ext.left - ext.right) / 2, width, h, cycle ? FAR_LIFT.cycle : FAR_LIFT.street, { step: FAR_RAIL_STEP_M, colour });
+      } else ribbon(m, pts, cycle ? 0 : (ext.left - ext.right) / 2, width, height, cycle ? FAR_LIFT.cycle : FAR_LIFT.street, { step: 1e9, colour });
       count('street', m, n);
     }
     const triangles = meshes.reduce((t, m) => t + m.indices.length / 3, 0);

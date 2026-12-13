@@ -37,14 +37,22 @@ test('a stand-in keeps every street tier the far budget would drop', () => {
   assert.ok(stand.stats.byLayer.street > far.stats.byLayer.street);
 });
 
-test('a stand-in leaves bridge ways out: no flat band where the full cell draws a deck', () => {
+test('a stand-in draws bridge ways at bank height (never dipping into the canal) and includes service roads', () => {
   const plain = [street(1, [[100, 300], [900, 300]])];
-  const withBridge = [...plain, street(2, [[100, 700], [900, 700]], { bridge: 'yes' })];
-  assert.equal(buildRoadsStandIn(input(withBridge)).stats.byLayer.street, buildRoadsStandIn(input(plain)).stats.byLayer.street);
-  // The far ring itself still draws it.
-  assert.ok(buildFarBlock(input(withBridge)).stats.byLayer.street > buildFarBlock(input(plain)).stats.byLayer.street);
-  // `bridge=no` is a street.
-  assert.ok(buildRoadsStandIn(input([...plain, street(3, [[100, 700], [900, 700]], { bridge: 'no' })])).stats.byLayer.street > buildRoadsStandIn(input(plain)).stats.byLayer.street);
+  const withBridge = [...plain, street(2, [[100, 700], [500, 700], [900, 700]], { bridge: 'yes' })];
+  // Canal bed dips to 0 m between banks at 2 m: the bridge stand-in stays at >= 2 m + FAR_LIFT.street.
+  const canalGround = (x: number) => (x > 200 && x < 800 ? 0 : 2);
+  const b = buildRoadsStandIn(input(withBridge, canalGround));
+  assert.ok(b.stats.byLayer.street > buildRoadsStandIn(input(plain, canalGround)).stats.byLayer.street);
+  const pos = b.parts[0].mesh.positions, zs: number[] = [];
+  for (let k = 0; k < pos.length; k += 3) if (Math.abs(pos[k + 1] - 700) < 10 && pos[k] > 300 && pos[k] < 700) zs.push(pos[k + 2]);
+  assert.ok(zs.length > 0 && zs.every(z => z >= 2), `bridge dipped into water (${Math.min(...zs).toFixed(2)})`);
+  // `skipBridges` opt-in still omits bridges if requested.
+  assert.equal(buildFarBlock(input(withBridge), undefined, { budget: Infinity, skipBridges: true, drapeStreets: true, streetsOnly: true }).stats.byLayer.street, buildRoadsStandIn(input(plain)).stats.byLayer.street);
+  // `service` roads are included in stand-ins, while the default far ring still omits them.
+  const withService = [...plain, street(3, [[100, 500], [900, 500]], { highway: 'service' })];
+  assert.ok(buildRoadsStandIn(input(withService)).stats.byLayer.street > buildRoadsStandIn(input(plain)).stats.byLayer.street);
+  assert.equal(buildFarBlock(input(withService)).stats.byLayer.street, buildFarBlock(input(plain)).stats.byLayer.street);
 });
 
 test('a stand-in street is draped: never under the land mesh over a hump between its bends', () => {

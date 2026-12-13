@@ -7,8 +7,9 @@
 // thinned). A stand-in is the far ring's build of that one cell's streets (farRing.ts buildFarBlock `streetsOnly`):
 // every street and cycle path as a band of its mapped width draped on the relief, from the cell's own OSM and relief
 // only, over the overview layer's land and water (no land fill: it never puts land over water). It is drawn as soon as it is built and dissolves under the full cell like a far part does: the full
-// cell fades in over it, then the stand-in goes. It never disagrees with the final corridor: no bridge ways (a gap
-// over the water, not a deck at the wrong height), no tunnels, nothing at a street-name level (no labels).
+// cell fades in over it, then the stand-in goes. Bridge ways ride at least the lower of their ends (bank height)
+// so there is no gap over canals while waiting for the full cell, and `service` roads are included. No tunnels,
+// nothing at a street-name level (no labels).
 //
 // `?roadsFirst=0` turns it off: no stand-in is asked, built or drawn (today's ground exactly).
 
@@ -22,12 +23,13 @@ export function roadsFirstFlag(search?: string): boolean {
 }
 
 /**
- * A stand-in: the far build of one cell's streets and cycle paths only (every tier kept, bridges left out, draped on
- * the relief) and its rails. No land, green or water: the far land grid stood over narrow water (a stand-in drew ~60 m
- * of land across the Singelgracht at Ferdinand Bolstraat); the overview layer beneath already draws the water.
+ * A stand-in: the far build of one cell's streets and cycle paths (every tier including service, bridges at bank
+ * height, draped on the relief) and its rails. No land, green or water: the far land grid stood over narrow water (a
+ * stand-in drew ~60 m of land across the Singelgracht at Ferdinand Bolstraat); the overview layer beneath already draws
+ * the water.
  */
 export function buildRoadsStandIn(input: FarBlockInput, colours: FarColours = FAR_COLOURS): BuiltFar {
-  return buildFarBlock(input, colours, { budget: Infinity, skipBridges: true, drapeStreets: true, streetsOnly: true });
+  return buildFarBlock(input, colours, { budget: Infinity, drapeStreets: true, streetsOnly: true, includeService: true });
 }
 
 /**
