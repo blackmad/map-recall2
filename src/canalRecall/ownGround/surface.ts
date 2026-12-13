@@ -177,6 +177,7 @@ export class GroundSurface {
   /** Tunnel cuts (tunnels.ts): ramps into tunnels and slots through embankments, placed once each. */
   readonly cuts: Cut[] = [];
   private readonly cutBuckets = new Map<number, Cut[]>();
+  private hasUnderFloor = false;
 
   /** applyLocalToRdInto's out pair (read at once, never held). */
   private readonly rdScratch = new Float64Array(2);
@@ -205,19 +206,43 @@ export class GroundSurface {
     const r0 = this.relief(x, y);
     // streetDips: the fills of short dips under streets (streetDips.ts), the higher of the relief and the fill.
     const r = this.fillBuckets.size ? this.filled(x, y, r0) : r0;
-    if (!this.cutBuckets.size) return r;
-    const list = this.cutBuckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
-    if (!list) return r;
-    let z = NaN;
-    for (const c of list) {
-      const [x0, y0, x1, y1] = c.bbox;
-      if (x < x0 || x > x1 || y < y0 || y > y1) continue;
-      const h = locateCut(c, x, y);
-      if (!h) continue;
-      const v = cutRelief(c, h, r);
-      if (v === v) z = z === z ? Math.max(z, v) : v;
+    let z = r;
+    if (this.cutBuckets.size) {
+      const list = this.cutBuckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
+      if (list) {
+        let cz = NaN;
+        for (const c of list) {
+          const [x0, y0, x1, y1] = c.bbox;
+          if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+          const h = locateCut(c, x, y);
+          if (!h) continue;
+          const v = cutRelief(c, h, r);
+          if (v === v) cz = cz === cz ? Math.max(cz, v) : v;
+        }
+        if (cz === cz) z = cz;
+      }
     }
-    return z === z ? z : r;
+    if (this.hasUnderFloor) {
+      const dlist = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
+      if (dlist) {
+        for (const deck of dlist) {
+          const p = deck.profile;
+          if (p.underFloorZ === undefined || !p.under?.length) continue;
+          const [x0, y0, x1, y1] = p.bbox;
+          if (x < x0 - 5 || x > x1 + 5 || y < y0 - 5 || y > y1 + 5) continue;
+          const at = GroundSurface.locate(deck, x, y);
+          if (at.d === Infinity) continue;
+          // Extend 2.5 m behind each abutment wall so the 5 m land grid stays flat up to the wall face.
+          if (!p.under.some(([a, b]) => at.s >= a - 2.5 && at.s <= b + 2.5)) continue;
+          const excess = at.lateral - (at.halfWidth + 1.0);
+          if (excess >= 3.0) continue;
+          const w = excess <= 0 ? 1 : 1 - smoothstep(excess / 3.0);
+          const cap = z + w * (p.underFloorZ - z);
+          z = Math.min(z, cap);
+        }
+      }
+    }
+    return z;
   };
 
   /** Place a tunnel cut (tunnels.ts) and index it for `ground`, `height` and `cutFloor`. */
@@ -345,6 +370,7 @@ export class GroundSurface {
     }
     const deck: DeckSurface = { profile, z, ends, span, ease, ...(this.bisectStations ? { bisect: true as const } : {}) };
     this.decks.push(deck);
+    if (profile.underFloorZ !== undefined) this.hasUnderFloor = true;
     const [x0, y0, x1, y1] = profile.bbox, pad = deckPad(profile);
     this.deckLog.note(x0 - pad, y0 - pad, x1 + pad, y1 + pad);
     for (let bx = Math.floor((x0 - pad) / BUCKET_M); bx <= Math.floor((x1 + pad) / BUCKET_M); bx++)
@@ -464,6 +490,13 @@ export class GroundSurface {
   height = (x: number, y: number): number => this.lifted(x, y, false);
 
   /**
+   * Riding-surface z for a rider moving along unit vector `dir`: over a deck's `under` span (an overpass above a park
+   * or street), a rider heading across the deck passes underneath at ground level while a rider heading along the deck
+   * stays on the bridge.
+   */
+  heightForHeading = (x: number, y: number, dir: Vec2): number => this.lifted(x, y, false, dir);
+
+  /**
    * The riding surface for a street passing under a way deck (lane F1b 2026-11-14, Lelylaan 07ec0473): as `height`,
    * except that a deck lifts nothing at a point whose station lies in one of its `under` ranges (wayDecks.ts HOLE_M: the
    * hole past the water where a street or cycle path runs beneath the deck). The survey's ground polygons there drape on
@@ -495,7 +528,7 @@ export class GroundSurface {
     return !(s <= c.lo[k] + HOLE_CARRY_PAD_M || s >= c.hi[k] - HOLE_CARRY_PAD_M);
   }
 
-  private lifted(x: number, y: number, skipUnder: boolean): number {
+  private lifted(x: number, y: number, skipUnder: boolean, heading?: Vec2): number {
     const g = this.ground(x, y);
     const list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     // In a tunnel cut's strip the floor, unless a deck crosses over it (a street bridged over a ramp keeps its deck).
@@ -509,6 +542,14 @@ export class GroundSurface {
       const at = GroundSurface.locate(deck, x, y);
       if (at.d === Infinity) continue;
       if (skipUnder && GroundSurface.inUnderStreets(deck, at.s, x, y)) continue;
+      if (!skipUnder && heading && GroundSurface.inUnderStreets(deck, at.s, x, y)) {
+        const n = p.s.length;
+        let lo = 0, hi = n - 1;
+        while (lo < hi) { const mid = (lo + hi) >> 1; if (p.s[mid] < at.s) lo = mid + 1; else hi = mid; }
+        const a = Math.max(0, lo - 1), b = Math.min(n - 1, lo + 1);
+        const dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1;
+        if (Math.abs(heading[0] * (dx / l) + heading[1] * (dy / l)) < 0.5) continue;
+      }
       // The ease toward each deck end uses this point's own relief, so the deck
       // corners meet sloping ground as exactly as the centreline does.
       const e = GroundSurface.easeWeight(at.s, deck.span, deck.ease);
