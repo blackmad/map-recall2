@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxesIntersect, glyphBox, multiplyMat4, projectLocalBox, StartTagLatch, startTagCentreY, START_TAG_GAP_PX, START_TAG_HIDE_M } from './vehicleScreenBox.ts';
 import { anchorInView, EngineCamera } from '../engine/cameraMap.ts';
-import { boatZoomScale, ferryZoomScale, transitZoomScale, VEHICLE_ZOOM_MAX_SCALE } from './vehicleZoomScale.ts';
+import { bikeViewDistanceScale, BIKE_VIEW_MAX_SCALE, BIKE_VIEW_MIN_SCALE, boatZoomScale, ferryZoomScale, transitZoomScale, VEHICLE_ZOOM_MAX_SCALE } from './vehicleZoomScale.ts';
 
 const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 
@@ -46,6 +46,17 @@ test('ferry and transit grow when zoomed out like the boat, never shrinking belo
     assert.ok(scale(0.3) > 1.4, 'zoomed out: grown');
     assert.equal(scale(0.1), VEHICLE_ZOOM_MAX_SCALE, 'slider minimum: capped');
   }
+});
+
+test('bikeViewDistanceScale scales bike with view distance and clamps bounds', () => {
+  const close = bikeViewDistanceScale(150, 1080);
+  const mid = bikeViewDistanceScale(476, 1350);
+  const far = bikeViewDistanceScale(1703, 1266);
+  assert.ok(close < mid && mid < far, 'scale grows with view distance');
+  assert.equal(bikeViewDistanceScale(10, 2000), BIKE_VIEW_MIN_SCALE, 'very close: clamped to min');
+  assert.equal(bikeViewDistanceScale(20000, 500), BIKE_VIEW_MAX_SCALE, 'very far: clamped to max');
+  assert.equal(bikeViewDistanceScale(0, 1000, 1.25), 1.25, 'invalid distance falls back');
+  assert.equal(bikeViewDistanceScale(500, 0, 1.25), 1.25, 'invalid focal falls back');
 });
 
 test('the START tag goes once the rider is 50 m on or a question is up, and returns for a new start (d18eca)', () => {

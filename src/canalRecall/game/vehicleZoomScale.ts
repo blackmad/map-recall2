@@ -43,3 +43,29 @@ export function boatZoomScale(zoom: number, referenceZoom = BOAT_REFERENCE_ZOOM)
  */
 export const ferryZoomScale = boatZoomScale;
 export const transitZoomScale = boatZoomScale;
+
+/** Base world length of the normalised bike model (`normaliseTo * BIKE_GAME_SCALE` in player-vehicles-source.js). */
+export const BIKE_BASE_LENGTH_M = 2.15 * 4.5;
+/** Reference metres-per-CSS-px at the bike (1440×900 chase default) where the bike reads ~21 px (~7.5 m world length). */
+export const BIKE_VIEW_REF_MPP = 0.35;
+export const BIKE_VIEW_REF_LENGTH_M = 7.5;
+export const BIKE_VIEW_EXPONENT = 0.7;
+/** Never shrink below 1.5× real size (3.225 m) or grow beyond 12× real size (25.8 m). */
+export const BIKE_VIEW_MIN_SCALE = 1.5 / 4.5;
+export const BIKE_VIEW_MAX_SCALE = 12 / 4.5;
+
+/**
+ * Scale multiplier (on `BIKE_GAME_SCALE`) from the 3D camera-to-bike view distance
+ * and focal length (CSS px). Keeps the bike readable when zoomed out or on a
+ * phone, and prevents it from towering over streets and canal houses in the
+ * close chase camera.
+ */
+export function bikeViewDistanceScale(viewDistanceM: number, focalPx: number, fallback = 1): number {
+  if (!(viewDistanceM > 0) || !(focalPx > 0) || !Number.isFinite(viewDistanceM) || !Number.isFinite(focalPx)) {
+    return fallback;
+  }
+  const mpp = viewDistanceM / focalPx;
+  const targetLengthM = BIKE_VIEW_REF_LENGTH_M * (mpp / BIKE_VIEW_REF_MPP) ** BIKE_VIEW_EXPONENT;
+  const scale = targetLengthM / BIKE_BASE_LENGTH_M;
+  return Math.max(BIKE_VIEW_MIN_SCALE, Math.min(BIKE_VIEW_MAX_SCALE, scale));
+}
