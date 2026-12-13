@@ -12104,9 +12104,9 @@
           -19.332735061645508
         ],
         "max": [
-          7.360000133514404,
+          7.260033130645752,
           18.219999313354492,
-          20.186845779418945
+          20.186689376831055
         ]
       },
       "placement": {
@@ -12120,25 +12120,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 39.51958084106445,
+        "widthMetres": 39.51942443847656,
         "heightMetres": 18.21999936103821,
-        "depthMetres": 15.991514682769775,
-        "depthCoverage": 1.7533039478333934
+        "depthMetres": 15.891547679901123,
+        "depthCoverage": 1.7423436014084528
       },
-      "triangles": 5270,
-      "bytes": 66996,
+      "triangles": 5358,
+      "bytes": 67068,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ca930553b0cc6272",
+        "sourceHash": "c4910b82d020bff6",
         "buildVersion": 2,
-        "bytes": 23304,
-        "triangles": 906
+        "bytes": 23580,
+        "triangles": 970
       },
       "lod2": {
-        "sourceHash": "ca930553b0cc6272",
+        "sourceHash": "c4910b82d020bff6",
         "buildVersion": 6,
-        "bytes": 4744,
-        "triangles": 102
+        "bytes": 5864,
+        "triangles": 170
       }
     },
     "oude-lutherse-kerk": {

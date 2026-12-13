@@ -23,22 +23,57 @@ export function buildPendingVenueLandmark(id:string,_w:number,_d:number,b:Buildi
   // Owner describes a front house and two rear houses joined by stairs.
   // Their measured roof heights differ; the low rear service bay stays low.
   mass(-20,20,3.35,25,0,13.9,'brick');mass(-20,20,-6.2,3.35,0,9.2,'brick');mass(-20,20,-13.6,-6.2,0,7.6,'brick');mass(-20,20,-22,-13.6,0,4.1,'stone');
-  roofZ(-4.9,2.0,-6.0,3.25,9.2,15.7);roofZ(-7.05,5.35,-13.4,-6.25,7.6,11.95);
-  quad([[-.55,13.95,3.4],[6.45,13.95,3.4],[6.45,13.95,17.1],[-.55,13.95,17.1]],'slate');
+  // Pitched rear roofs clipped to the skewed BAG footprint (dx/dz ≈ 0.291) as closed solids.
+  const skewRoof=(z0:number,z1:number,cx:number,halfW:number,eave:number,ridge:number)=>{
+   const p=section(ring,-20,20,z0,z1);if(p.length<3)return;
+   const clipLine=(poly:P[],side:1|-1)=>{const out:P[]=[];for(let i=0;i<poly.length;i++){const a=poly[i],q=poly[(i+1)%poly.length],fa=side*(a[0]-(cx+.291*a[1])),fq=side*(q[0]-(cx+.291*q[1]));if(fa>=0)out.push(a);if((fa>=0)!==(fq>=0)){const t=fa/(fa-fq);out.push([a[0]+t*(q[0]-a[0]),a[1]+t*(q[1]-a[1])]);}}return out;};
+   const yAt=(px:number,pz:number)=>eave+(ridge-eave)*Math.max(0,1-Math.abs(px-(cx+.291*pz))/halfW);
+   for(const side of [-1,1] as const){
+    const sPoly=clipLine(p,side);if(sPoly.length<3)continue;
+    // Ensure CCW winding in (x, z) so outward normals are consistent for top, bottom, and side walls.
+    let area=0;for(let i=0;i<sPoly.length;i++){const a=sPoly[i],q=sPoly[(i+1)%sPoly.length];area+=a[0]*q[1]-q[0]*a[1];}
+    if(area<0)sPoly.reverse();
+    const g=new T.ShapeGeometry(new T.Shape(sPoly.map(v=>new T.Vector2(...v))));
+    const pos=g.attributes.position,idx=g.index!,arr:number[]=[];
+    const pushTri=(a:number[],q:number[],r:number[])=>{arr.push(...a,...q,...r);};
+    for(let i=0;i<idx.count;i+=3){
+     const pts=[idx.getX(i),idx.getX(i+1),idx.getX(i+2)].map(k=>[pos.getX(k),pos.getY(k)]);
+     const top=pts.map(([px,pz])=>[px,yAt(px,pz),pz]);
+     const bot=pts.map(([px,pz])=>[px,eave,pz]);
+     const ta=new T.Vector3(...top[0]),tq=new T.Vector3(...top[1]),tr=new T.Vector3(...top[2]);
+     if(tq.clone().sub(ta).cross(tr.clone().sub(ta)).y<0){top.reverse();bot.reverse();}
+     pushTri(top[0],top[1],top[2]);
+     pushTri(bot[0],bot[2],bot[1]);
+    }
+    for(let i=0;i<sPoly.length;i++){
+     const [x0,z0p]=sPoly[i],[x1,z1p]=sPoly[(i+1)%sPoly.length];
+     const y0=yAt(x0,z0p),y1=yAt(x1,z1p);
+     if(y0>eave+1e-4||y1>eave+1e-4){
+      const b0=[x0,eave,z0p],b1=[x1,eave,z1p],t1=[x1,y1,z1p],t0=[x0,y0,z0p];
+      if(y1>eave+1e-4)pushTri(b0,b1,t1);
+      if(y0>eave+1e-4)pushTri(b0,t1,t0);
+     }
+    }
+    const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(arr,3));bg.computeVertexNormals();b.add(bg,'slate');
+   }
+  };
+  skewRoof(-6.2,3.35,0.2,4.4,9.2,15.7);skewRoof(-13.6,-6.2,0.5,4.8,7.6,11.95);
+  mass(-20,20,3.35,16.65,13.9,14.02,'slate');
   mass(1.6,7.4,16.65,25,13.9,15.6,'brick');
-  const x=4.40,z=frontZ(x)+.03,width=5.65;
+  // Front BAG edge spans x ∈ [2.289, 7.260] (4.97 m wide, centred at x ≈ 4.77).
+  const x=4.77,z=frontZ(x)+.03,width=4.94;
   // Current grey stone surround and brown wood doors, as photographed by
   // Commons' own photographer; ornate historic raised cornice retained.
-  b.box(x,0,z-.07,width,4.65,.27,'slate');b.box(x,0,z+.10,width*.92,4.35,.23,'brick');
-  for(const u of [-1.72,-.28,1.20]){b.box(x+u,.24,z+.26,1.17,3.22,.11,'glass');b.box(x+u,.15,z+.38,.12,4.12,.12,'brick');}
-  b.box(x+2.28,.18,z+.35,.80,4.1,.15,'brick');b.sign('18',x+2.28,2.8,z+.45,.06,'gold');
-  b.box(x,3.60,z+.29,width,.88,.22,'slate');b.sign('SEXMUSEUM',x,3.73,z+.45,.10,'gold');b.sign('VENUSTEMPEL',x,4.20,z+.40,.065,'gold');
-  for(const y of [5.15,8.65,12.05])for(const u of [-1.87,0,1.87])window(x+u,y,frontZ(x+u)+.06,1.40,2.66);
-  b.box(x,15.0,z+.14,width+.18,.35,.58,'stone');b.box(x,15.35,z+.13,width+.27,.35,.66,'stone');
-  for(const u of [-1.80,1.80])window(x+u,15.9,z+.26,1.40,1.03);
-  arch(x,15.95,z+.25,1.7,1.83,'stone',.24);arch(x,16.10,z+.52,1.12,1.4,'dark');
-  const crown=new T.Shape();crown.moveTo(-2.9,0);crown.lineTo(-1.15,0);crown.quadraticCurveTo(-.9,1.30,0,1.55);crown.quadraticCurveTo(.9,1.30,1.15,0);crown.lineTo(2.9,0);crown.lineTo(2.9,.27);crown.lineTo(1.26,.27);crown.quadraticCurveTo(.9,1.57,0,1.8);crown.quadraticCurveTo(-.9,1.57,-1.26,.27);crown.lineTo(-2.9,.27);crown.closePath();b.add(new T.ExtrudeGeometry(crown,{depth:.4,bevelEnabled:false,curveSegments:9}),'stone',x,16.15,z+.44);
-  b.box(x,17.95,z+.53,.56,.27,.6,'stone');for(const u of [-2.60,2.60]){b.box(x+u,15.75,z+.38,.45,1.5,.5,'stone');b.box(x+u,17.25,z+.4,.65,.23,.65,'stone');}
+  b.box(x,0,z-.07,width,4.65,.27,'slate');b.box(x,0,z+.10,width*.92,3.55,.23,'brick');
+  for(const u of [-1.50,-.25,1.02]){b.box(x+u,.24,z+.26,1.02,3.22,.11,'glass');b.box(x+u,.15,z+.38,.10,3.40,.12,'brick');}
+  b.box(x+1.98,.18,z+.35,.72,3.37,.15,'brick');b.sign('18',x+1.98,2.8,z+.45,.055,'gold');
+  b.box(x,3.55,z+.29,width,1.08,.22,'slate');b.sign('SEXMUSEUM',x,3.63,z+.45,.068,'gold',width-.36);b.sign('VENUSTEMPEL',x,4.21,z+.45,.048,'gold',width-.36);
+  for(const y of [5.15,8.65,12.05])for(const u of [-1.58,0,1.58])window(x+u,y,frontZ(x+u)+.06,1.18,2.66);
+  b.box(x,15.0,z+.14,width,.35,.58,'stone');b.box(x,15.35,z+.13,width+.04,.35,.66,'stone');
+  for(const u of [-1.56,1.56])window(x+u,15.9,z+.26,1.18,1.03);
+  arch(x,15.95,z+.25,1.52,1.83,'stone',.24);arch(x,16.10,z+.52,1.00,1.4,'dark');
+  const crown=new T.Shape();crown.moveTo(-2.46,0);crown.lineTo(-1.02,0);crown.quadraticCurveTo(-.80,1.30,0,1.55);crown.quadraticCurveTo(.80,1.30,1.02,0);crown.lineTo(2.46,0);crown.lineTo(2.46,.27);crown.lineTo(1.12,.27);crown.quadraticCurveTo(.80,1.57,0,1.8);crown.quadraticCurveTo(-.80,1.57,-1.12,.27);crown.lineTo(-2.46,.27);crown.closePath();b.add(new T.ExtrudeGeometry(crown,{depth:.4,bevelEnabled:false,curveSegments:9}),'stone',x,16.15,z+.44);
+  b.box(x,17.95,z+.53,.52,.27,.6,'stone');for(const u of [-2.22,2.22]){b.box(x+u,15.75,z+.38,.40,1.5,.5,'stone');b.box(x+u,17.25,z+.4,.52,.23,.65,'stone');}
  }else if(id==='oude-lutherse-kerk'){
   // Skewed three-aisled gallery church. Main nave roof is21.93m above ground;
   // no invented tower/dome. The1884annex preserves allthree mapped court holes.

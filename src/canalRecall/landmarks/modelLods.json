@@ -1885,15 +1885,15 @@
   }
  },
  "sexmuseum-venustempel": {
-  "sourceHash": "ca930553b0cc6272",
+  "sourceHash": "c4910b82d020bff6",
   "buildVersion": 2,
-  "bytes": 23304,
-  "triangles": 906,
+  "bytes": 23580,
+  "triangles": 970,
   "lod2": {
-   "sourceHash": "ca930553b0cc6272",
+   "sourceHash": "c4910b82d020bff6",
    "buildVersion": 6,
-   "bytes": 4744,
-   "triangles": 102
+   "bytes": 5864,
+   "triangles": 170
   }
  },
  "oude-lutherse-kerk": {
