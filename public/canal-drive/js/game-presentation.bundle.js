@@ -2421,6 +2421,9 @@
   }
   var ferryZoomScale = boatZoomScale;
   var transitZoomScale = boatZoomScale;
+  var BIKE_BASE_LENGTH_M = 2.15 * 4.5;
+  var BIKE_VIEW_MIN_SCALE = 1.5 / 4.5;
+  var BIKE_VIEW_MAX_SCALE = 12 / 4.5;
 
   // src/canalRecall/game/vehicleScreenBox.ts
   function glyphBox(x, y, radius) {
@@ -3699,7 +3702,7 @@
       if (!this._freeRideRestore) this._freeRideRestore = { labels: !!map._labelsVisible };
       map.setLabelsVisible?.(true);
       map.setRoute(null, this.osmLoader, false);
-      map.setStreetHighlights(this.track, this.osmLoader, /* @__PURE__ */ new Set(), "", -1, null);
+      map.setStreetHighlights(this.track, this.osmLoader, /* @__PURE__ */ new Set(), "", -1, null, false);
       this.track.hideStartTag = true;
       this._freeRidePlaces = null;
       this._freeRidePlacesFrom = null;
