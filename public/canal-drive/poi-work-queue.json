@@ -2907,6 +2907,50 @@
         "path": "models/fire-station-weesp/"
       },
       "validation": "Root and independent source/gallery/native recognition pass with prior failure evidence retained. Exact loaded asset, route/pin/sourced card, scale1, exact masks, resident neighbors and disabled/load-failure fallback pass. Desktop/touch fixed-GPS stationary-rider pan and90-frame on/off/on performance pass; see local-acceptance.json for exact hash/timings."
+    },
+    {
+      "id": "dijkman-muziek",
+      "task": "Dijkman Muziek (Rozengracht) — custom landmark model",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-13",
+      "address": "Rozengracht",
+      "feedbackId": "d9cd87e3",
+      "notes": "Feedback d9cd87e3: \"dijkman should be custom modeled\"."
+    },
+    {
+      "id": "mr-blou",
+      "task": "Mr. Blou — custom landmark model",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-13",
+      "coords": [52.36900, 4.87745],
+      "feedbackId": "69c6abf6",
+      "notes": "Feedback 69c6abf6: \"custom model mr blou\"."
+    },
+    {
+      "id": "lab111-wg-terrein",
+      "task": "LAB111 and WG-terrein buildings — custom landmark models",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-13",
+      "coords": [52.36375, 4.86685],
+      "feedbackId": "70948387",
+      "notes": "Feedback 70948387: \"custom model lab111, and as much of WG as possible\"."
+    },
+    {
+      "id": "ten-katemarkt",
+      "task": "Ten Katemarkt — custom landmark model",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-13",
+      "coords": [52.36623, 4.86740],
+      "feedbackId": "b70dc869",
+      "notes": "Feedback b70dc869: \"we should probably custom model tenkatemarkt\"."
     }
   ],
   "dominantBuildingInventory": "./dominant-building-backlog.json"
