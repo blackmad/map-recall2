@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "id": "kinkerstraat-65-87",
+ "pand": "0363100012106015",
+ "brief": "scripts/landmarks/kinkerstraat-65-87-brief.md",
+ "signature": [
+  "stepped-brick-gables-65-67",
+  "vitaminstore-neo-renaissance-69-73",
+  "mezzanine-shop-row-75-87",
+  "bracketed-frieze-and-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-335",
+   "bearing": 335,
+   "lengthM": 50.1,
+   "centre": [4.8716724, 52.3670045],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00460",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "stepped-brick-gables-65-67",
+     "kind": "other",
+     "where": "Kinkerstraat 65 and 67 (s 0-12.6 m): warm red-brown brick fronts crowned by stepped brick gables with stone coping",
+     "approxSizeM": [12.6, 17.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00460",
+     "how": "stepped gable crowns over 65 and 67 with stone coping and attic window"
+    },
+    {
+     "id": "vitaminstore-neo-renaissance-69-73",
+     "kind": "other",
+     "where": "Kinkerstraat 69-73 (s 12.6-30.2 m): dark brown-brick 9-axis front with white stone bands, keystones, pointed left gable, and twin dormers",
+     "approxSizeM": [17.6, 17.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00460",
+     "how": "dark greyBrick wall with white sill/impost courses, keystones, left pointed gable, and two dormers"
+    },
+    {
+     "id": "mezzanine-shop-row-75-87",
+     "kind": "window-shape",
+     "where": "Kinkerstraat 75-87 (s 30.2-57.8 m): seven-pand 1890s row with two-storey shopfront + mezzanine transom windows below two storeys of T-windows",
+     "approxSizeM": [27.6, 14.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00460",
+     "how": "ground shopfronts + mezzanine windows (y 3.7-5.1 m) + upper T-windows with keystones across all 7 pands"
+    },
+    {
+     "id": "bracketed-frieze-and-dormers",
+     "kind": "other",
+     "where": "Kinkerstraat 75-87 roofline: bold white bracketed frieze cornice and seven pediment roof dormers",
+     "approxSizeM": [27.6, 3.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00460",
+     "how": "projecting white cornice ledge on brackets + pediment dormers above each pand"
+    }
+   ]
+  }
+ ]
+}

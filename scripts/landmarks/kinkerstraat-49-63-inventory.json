@@ -1,0 +1,96 @@
+{
+ "schemaVersion": 1,
+ "id": "kinkerstraat-49-63",
+ "pand": "0363100012160810",
+ "brief": "scripts/landmarks/kinkerstraat-49-63-brief.md",
+ "signature": [
+  "neo-renaissance-gables-and-speklagen",
+  "blocked-arch-voussoirs-and-frieze-cornice",
+  "pediment-roof-dormers",
+  "mensink-corner-return"
+ ],
+ "walls": [
+  {
+   "tag": "w01-335",
+   "bearing": 335,
+   "lengthM": 60.3,
+   "centre": [4.8728185, 52.367336],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00477",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "neo-renaissance-gables-and-speklagen",
+     "kind": "other",
+     "where": "Kinkerstraat 49A-53A (s 0-31 m): brown-red brick fronts with continuous white stone speklagen, blocked/sunburst window heads, and stepped/pointed neo-renaissance gables at 49A, 51 (Chez Rome), and 53A",
+     "approxSizeM": [31.0, 17.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00477",
+     "how": "continuous white speklagen bands, white springer/keystone blocks over T-windows, and stepped/pointed gable crowns with white coping and attic windows"
+    },
+    {
+     "id": "blocked-arch-voussoirs-and-frieze-cornice",
+     "kind": "other",
+     "where": "Kinkerstraat 55-63 (s 31-60.3 m): red-orange brick fronts with white sill/impost courses, white blocked voussoirs and keystones, and continuous white bracketed frieze cornice",
+     "approxSizeM": [29.3, 14.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00477",
+     "how": "terracotta-red brick walls with white sill/impost strips, white keystone/springer blocks, and bold projecting white cornice frieze on brackets"
+    },
+    {
+     "id": "pediment-roof-dormers",
+     "kind": "other",
+     "where": "roofline of 49A, 53, 55, 57, 59, 61, 63: white pediment dormers with central windows",
+     "approxSizeM": [60.3, 2.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00477",
+     "how": "white pediment dormer assemblies along the roof line above the frieze cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w03-247",
+   "bearing": 247,
+   "lengthM": 12.3,
+   "centre": [4.8724544, 52.367168],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_02012",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "mensink-corner-return",
+     "kind": "window-shape",
+     "where": "Bilderdijkstraat side return of Kinkerstraat 63 (Bakery Cafe Mensink): dusty-rose ground shopfront pui, four glazed T-window axes and two blind arched axes, white speklagen, blocked voussoirs, white bracketed frieze cornice, and pediment dormer",
+     "approxSizeM": [12.3, 16.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_02012",
+     "how": "measured W03 front with pink/rose shopfront band, 4 glazed T-window columns, white speklagen/voussoirs, bracketed frieze cornice, and dormer"
+    }
+   ]
+  },
+  {
+   "tag": "w02-156",
+   "bearing": 156,
+   "lengthM": 17.9,
+   "centre": [4.8727715, 52.367194],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-155",
+   "bearing": 155,
+   "lengthM": 9.0,
+   "centre": [4.8729705, 52.3672175],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ]
+}

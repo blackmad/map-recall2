@@ -1,0 +1,30 @@
+{
+ "id": "kinkerstraat-49-63",
+ "name": "Kinkerstraat 49A-63 (1886-1893 neo-renaissance & brick-arched row)",
+ "category": "ordinary",
+ "heightMetres": 17.5,
+ "galleryView": {
+  "yawDeg": -25,
+  "pitchDeg": 16
+ },
+ "bagYear": 1889,
+ "surveyedSource": "BAG panden 0363100012160810..0363100012133467 (9 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-11-29, 2025-06-30, 2025-07-31).",
+ "identity": {
+  "addresses": "Kinkerstraat 49A-63 / Bilderdijkstraat (9 BAG panden)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7a5343",
+  "ochre": "#9c563f",
+  "stone": "#eceae0",
+  "frame": "#f1f0e8",
+  "red": "#6e2e2a",
+  "pink": "#a47a6c",
+  "dark": "#26292b",
+  "slate": "#4d5257"
+ },
+ "attribution": {
+  "title": "Kinkerstraat 49A-63 (1886-1893 historic commercial row)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

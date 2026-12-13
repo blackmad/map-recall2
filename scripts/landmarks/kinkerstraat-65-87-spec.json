@@ -1,0 +1,30 @@
+{
+ "id": "kinkerstraat-65-87",
+ "name": "Kinkerstraat 65-87 (1893 stepped gables & mezzanine shop row)",
+ "category": "ordinary",
+ "heightMetres": 18,
+ "galleryView": {
+  "yawDeg": -25,
+  "pitchDeg": 16
+ },
+ "bagYear": 1893,
+ "surveyedSource": "BAG panden 0363100012106015..0363100012156991 (10 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-11-29, 2025-06-30).",
+ "identity": {
+  "addresses": "Kinkerstraat 65-87 (10 BAG panden)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7c5240",
+  "ochre": "#925740",
+  "greyBrick": "#5d4c42",
+  "stone": "#eceae0",
+  "frame": "#f1f0e8",
+  "red": "#8f322a",
+  "dark": "#26292b",
+  "slate": "#4d5257"
+ },
+ "attribution": {
+  "title": "Kinkerstraat 65-87 (1893 historic commercial row)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

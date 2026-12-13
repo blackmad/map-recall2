@@ -686,6 +686,8 @@ import {buildKinkerstraat265} from './kinkerstraat-265-builder';
 import {buildKinkerstraat227} from './kinkerstraat-227-builder';
 import {buildKinkerstraat109} from './kinkerstraat-109-builder';
 import {buildKinkerstraat173} from './kinkerstraat-173-builder';
+import {buildKinkerstraat49_63} from './kinkerstraat-49-63-builder';
+import {buildKinkerstraat65_87} from './kinkerstraat-65-87-builder';
 import {buildPolitiebureauPostjesweg} from './politiebureau-postjesweg-builder';
 import {buildQuarterPlaza} from './ibis-city-west-builder';
 import {buildWinkelcentrumPlein4045} from './winkelcentrum-plein-40-45-builder';
@@ -1518,6 +1520,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='kinkerstraat-227')buildKinkerstraat227(w,d,helpers);
     else if(id==='kinkerstraat-109')buildKinkerstraat109(w,d,helpers);
     else if(id==='kinkerstraat-173')buildKinkerstraat173(w,d,helpers);
+    else if(id==='kinkerstraat-49-63')buildKinkerstraat49_63(w,d,helpers);
+    else if(id==='kinkerstraat-65-87')buildKinkerstraat65_87(w,d,helpers);
     else if(id==='politiebureau-postjesweg')buildPolitiebureauPostjesweg(w,d,helpers);
     else if(id==='ibis-city-west')buildQuarterPlaza(w,d,helpers);
     else if(id==='winkelcentrum-plein-40-45')buildWinkelcentrumPlein4045(w,d,helpers);
