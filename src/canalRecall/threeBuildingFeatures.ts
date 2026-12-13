@@ -67,6 +67,7 @@ import { periodWallList } from './look/brickLift.js';
 import { hashSeed } from './wallBays.js';
 import { industrialKitEnabled, industrialMeshSpec, industrialWallHex } from './industrial/industrialKit.js';
 import { applyGlazing, glazingOf } from './glassParts.js';
+import { applyHouthavensCommercial, houthavensCommercialEnabled, shouldUseHouthavensCommercial } from './houthavensCommercial.js';
 import { pavilionFrontOf } from './pavilionFronts.js';
 import { CHAIN_TEMPLATES, REAL_ONLY_TEMPLATES, RETAIL_HELD, RETAIL_TEMPLATES, TEMPLATE_LOOKS, realAccepted, retailGroundOn, type RetailTemplate } from './retailTemplates.js';
 import { frontBoardHex, retailNotesOn } from './retailNotes.js';
@@ -318,7 +319,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // A house with its own spec wall (houseSpec/decorate.ts specRecipe.wallHex) keeps drawing it, as today: no run.
   const wallRun = wallRunsOn() && !rowLook && !design && !specRecipeOf(p)?.wallHex ? wallRunOf(p) : null;
   const bay = bayLookFor(rowLook?.seed ?? (typeof p.rowSeries === 'string' ? p.rowSeries : sid), lookYear, rowLook?.heightM ?? (Number(p.height) || heightM), look as Look, shopfrontOf(p) ?? 'quiet', undefined, periodWallOf(p), rowLook ? null : profile,
-    lookYear !== null && lookYear >= 1945 ? { footprintM2: footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
+    lookYear !== null && lookYear >= 1945 ? { footprintM2: footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : p.industrial === 'office' ? 'office' : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
     design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at), rowLook || design ? null : id, wallRun,
     // Lane C: kit walls, hand-modelled fronts, the large tier and HouseSpec pands keep their draw under ?c19Windows / ?brickTone.
     !!(p.kitWall || p.frontCarrier || p.largeTier || p.specRecipe || p.houseSpec),
@@ -639,6 +640,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (glazing && !p.kitWall && !p.gardenShed && !p.frontCarrier && !(industrial && industrial !== 'office')) applyGlazing(building, glazing, look, p.colour);
   else if (pavilion && !p.kitWall && !p.gardenShed && !p.frontCarrier && !industrial && applyGlazing(building, pavilion.material, look, undefined, pavilion)) {
     if (pavilion.retail && building.retailFront) building.retailFront = { ...building.retailFront, board: { fascia: pavilion.retail.board.fascia, letters: pavilion.retail.board.letters } };
+  }
+  else if (!p.kitWall && !p.gardenShed && !p.frontCarrier && !p.largeTier && !p.specRecipe && !p.houseSpec && typeof p.rowFront !== 'string' && houthavensCommercialEnabled()
+    && shouldUseHouthavensCommercial({ buurtCode: profile?.code, year: lookYear, heightM: heightM - minHeightM, buildingType: typeof p.buildingType === 'string' ? p.buildingType : null, industrial })) {
+    applyHouthavensCommercial(building, id, heightM - minHeightM, look, sourcedWall);
   }
   if (p.utilityKiosk && !p.gardenRoom) Object.assign(building, asUtilityKiosk(building));
   return building;
