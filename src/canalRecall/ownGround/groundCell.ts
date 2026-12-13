@@ -540,13 +540,19 @@ export function buildCell(input: CellInput): BuiltCell {
   };
   const keepLand = (x: number, y: number) => inCell(x, y) && (!mask || maskDistance(mask, x, y) > -(step * 0.71 + 0.2)) && !underOwnSurface(x, y) && !underGreen(x, y);
   let landMesh = bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, keepLand) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, keepLand);
-  if (greenRings.length && landMesh.indices.length) {
+  if ((greenRings.length || (cover && surveyed) || (roadCover && roadDrawn)) && landMesh.indices.length) {
     const p = landMesh.positions, idx = landMesh.indices, keep: number[] = [];
+    const ownPark = surveyed ? (k: number) => k < surveyed.own : null;
     for (let t = 0; t < idx.length; t += 3) {
       const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
       const ax = p[a], ay = p[a + 1], bx = p[b], by = p[b + 1], cx = p[c], cy = p[c + 1];
+      const minX = Math.min(ax, bx, cx) - 0.1, maxX = Math.max(ax, bx, cx) + 0.1;
+      const minY = Math.min(ay, by, cy) - 0.1, maxY = Math.max(ay, by, cy) + 0.1;
+      if (cover && ownPark && cover.every(minX, minY, maxX, maxY, ownPark)) continue;
+      if (roadCover && roadDrawn && roadCover.every(minX, minY, maxX, maxY, roadDrawn)) continue;
       const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3;
-      if (!(cover && (cover.find(ax, ay) >= 0 || cover.find(bx, by) >= 0 || cover.find(cx, cy) >= 0 || cover.find(mx, my) >= 0))
+      if (greenRings.length
+        && !(cover && (cover.find(ax, ay) >= 0 || cover.find(bx, by) >= 0 || cover.find(cx, cy) >= 0 || cover.find(mx, my) >= 0))
         && inGreenUnion(ax, ay) && inGreenUnion(bx, by) && inGreenUnion(cx, cy) && inGreenUnion(mx, my)) continue;
       keep.push(idx[t], idx[t + 1], idx[t + 2]);
     }
@@ -619,9 +625,8 @@ export function buildCell(input: CellInput): BuiltCell {
     let layer = a.kind === 'paved' ? pavedAreaSurface(a) : areaLayer[a.kind];
     if (!layer) continue;
     if ((layer === 'park' || layer === 'wood') && isCourtyard(a)) { layer = 'garden'; courtyardGreens++; }
-    // Only the green fills need the clearance refinement (see drapeBisect): the land under a street or a square is
-    // culled by the road partition or sits under paving that is already 3-4 cm clear.
-    const clearance = layer === 'park' || layer === 'wood' || layer === 'garden' ? (fine ? CLEARANCE_M : CLEARANCE_FAR_M) : undefined;
+    // Keep area fills clear of the ±5 mm z-fight band on slopes at full detail.
+    const clearance = fine ? -0.006 : CLEARANCE_FAR_M;
     let m = emptyMesh();
     for (const r of a.rings) {
       const pts = r.slice(0, -1).map(input.project);

@@ -48,7 +48,7 @@ export const PAINT_ON_SURVEY = false;
 export const RAIL_GROOVE_M = 0.1;
 export const ROAD_MARK_LIFT = { lane: 0.056, paint: 0.062, rail: 0.066 } as const;
 export const LIFT = {
-  area: 0.015,
+  area: 0.01,
   crossing: 0.025,
   carriageway: 0.03,
   cycleLane: 0.036,
