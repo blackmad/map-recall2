@@ -317227,14 +317227,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -33.78729248046875,
+          -33.385066986083984,
           -9.536743306171047e-8,
-          -21.1910400390625
+          -22.013347625732422
         ],
         "max": [
-          21.716081619262695,
-          50.86000061035156,
-          32.653175354003906
+          22.452863693237305,
+          49.95000076293945,
+          32.22221755981445
         ]
       },
       "placement": {
@@ -317248,13 +317248,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 55.503374099731445,
-        "heightMetres": 50.860000705718996,
-        "depthMetres": 53.844215393066406,
-        "depthCoverage": 1.045518745496435
+        "widthMetres": 55.83793067932129,
+        "heightMetres": 49.950000858306886,
+        "depthMetres": 54.235565185546875,
+        "depthCoverage": 1.0531177705931432
       },
-      "triangles": 10380,
-      "bytes": 163348,
+      "triangles": 9372,
+      "bytes": 148824,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     },
     "danzigerkade-15": {

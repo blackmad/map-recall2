@@ -4,12 +4,20 @@ import source from './danzigerkade-165-footprints.json';
 import {openTopPrism, upwardRoofPlane} from './house-geometry';
 
 /**
- * Danzigerkade 165 (PVH Europe / Tommy Hilfiger HQ, Houthavens, 2018).
+ * Danzigerkade 165 (PVH Europe / Tommy Hilfiger HQ — MVSA Architects, 2018).
  * Native east/south metres from BAG pand 0363100012240529 (danzigerkade-165-footprints.json).
+ *
+ * Massing from 3DBAG LoD2.2 + Amsterdam panoramas:
+ *  - Full 13-vertex BAG footprint forms the low 1-storey sculptural white folded-origami podium & glass lobby (0..4.40 m),
+ *    leaving the west prow (X: -32.8..-19) open as a dramatic low entrance pavilion.
+ *  - 11-storey cantilevered tower rises on the central/eastern ~950 m2 footprint (4.40..45.70 m) with a flared white
+ *    boat-prow belly (7.0..11.4 m), ten bold 1.30 m-deep pure-white cantilevered horizontal blade fins, continuous dark
+ *    ribbon glazing, and a solid white sculptural west shear spine.
+ *  - Stepped 12th-storey upper plateau (45.70..49.60 m, matching 3DBAG's 498 m2 49.6 m plate) + rooftop skylight (50.85 m).
  */
 export function buildDanzigerkade165(_w: number, _d: number, b: BuildingTools) {
   const {add, box} = b;
-  const ring = source.rings[0] as [number, number][];
+  const fullRing = source.rings[0] as [number, number][];
 
   function makeShape(pts: [number, number][]) {
     return new T.Shape(pts.map(p => new T.Vector2(p[0], p[1])));
@@ -23,7 +31,6 @@ export function buildDanzigerkade165(_w: number, _d: number, b: BuildingTools) {
     return g;
   }
 
-  // Outward miter offset for a negative-signed-area (CCW in X-east/Z-south) polygon
   function offsetRing(pts: [number, number][], dist: number): [number, number][] {
     const n = pts.length;
     const out: [number, number][] = [];
@@ -52,114 +59,128 @@ export function buildDanzigerkade165(_w: number, _d: number, b: BuildingTools) {
     return out;
   }
 
-  // ---- 1. Main Chamfered Tower Shaft on Exact 13-Vertex BAG Ring (0..45.80 m) ----
-  const baseShape = makeShape(ring);
-  add(openTopPrism(baseShape, 0, 45.80), 'stone');
-  add(upwardRoofPlane(baseShape, 45.80), 'slate');
+  // ---- 1. Low 1-Storey Sculptural White Podium Pavilion on Full 13-Vertex BAG Ring (0..4.40 m) ----
+  const fullShape = makeShape(fullRing);
+  add(openTopPrism(fullShape, 0, 4.40), 'stone');
+  add(upwardRoofPlane(fullShape, 4.40), 'slate');
+  // Projecting crisp white folded-origami roof overhang around the low podium pavilion (4.40..4.88 m -> 48 cm clear!)
+  add(closedPrism(makeShape(offsetRing(fullRing, 0.55)), 4.40, 4.88), 'stone');
 
-  // ---- 2. Sculptural White Cantilevered Prow Apron & Ten Horizontal Floor-Slab Fins ----
-  const prowShape = makeShape(offsetRing(ring, 0.90));
-  add(closedPrism(prowShape, 6.85, 8.20), 'stone');
+  // Ground-floor lobby glazing on the low podium perimeter (e6 NW pavilion, e11 E main entry, e7 W)
+  for (let i = 0; i < fullRing.length; i++) {
+    const a = fullRing[i], c = fullRing[(i + 1) % fullRing.length];
+    const dx = c[0] - a[0], dz = c[1] - a[1], len = Math.hypot(dx, dz);
+    if (len < 5.0) continue;
+    const ux = dx / len, uz = dz / len;
+    const nx = -uz, nz = ux;
+    const ang = Math.atan2(nx, nz);
+    const pt = (u: number, out = 0): [number, number] => [a[0] + ux * u + nx * out, a[1] + uz * u + nz * out];
 
-  const finShape = makeShape(offsetRing(ring, 0.66));
-  for (let fl = 0; fl < 10; fl++) {
-    const y0 = 11.40 + fl * 3.70;
-    add(closedPrism(finShape, y0, y0 + 0.66), 'stone');
+    if (i === 11 || i === 6 || i === 0) {
+      const margin = 1.0, span = len - 2 * margin;
+      const [gx, gz] = pt(len / 2, 0.0);
+      box(gx, 0.08, gz, span, 4.10, 0.20, 'glass', ang);
+      const nMull = Math.max(2, Math.round(span / 2.6));
+      for (let m = 0; m <= nMull; m++) {
+        const u = margin + (m / nMull) * span;
+        const [mx, mz] = pt(u, 0.22);
+        box(mx, 0.08, mz, 0.10, 4.10, 0.10, 'frame', ang);
+      }
+      // Dark revolving entrance door portal on east main entry (e11 / w03-75)
+      if (i === 11) {
+        const [dx0, dz0] = pt(len * 0.56, 0.36);
+        box(dx0, 0.05, dz0, 3.20, 3.10, 0.56, 'slate', ang);
+      }
+    }
   }
 
-  // ---- 3. Continuous Recessed Dark Ribbon Glazing & Ground Lobby on All Major Walls ----
-  const lobbyEdges = new Set([0, 6, 11]); // w05-74, w01-322 NW front, w03-75 E entry
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i];
-    const c = ring[(i + 1) % ring.length];
-    const dx = c[0] - a[0], dz = c[1] - a[1];
-    const len = Math.hypot(dx, dz);
-    if (len < 4.5) continue;
+  // ---- 2. Main 11-Storey Cantilevered Tower Footprint (Central/East ~950 m2, Stepped Back from West Podium!) ----
+  // Follows exact BAG edges on NE/NW/S/E and cuts cleanly across the 3DBAG 45.7 m tower line on the west side.
+  const nwCut: [number, number] = [-21.48, 3.00];  // on e6 (t=0.48), leaves west low podium open!
+  const swCut: [number, number] = [-14.90, 28.14]; // on e8 (t=0.30), leaves west low podium open!
+  const towerRing: [number, number][] = [
+    fullRing[0],  // [9.989, -14.445]
+    fullRing[1],  // [8.411, -19.954]
+    fullRing[3],  // [2.49, -15.576]
+    nwCut,        // [-21.48, 3.00]  -> clean 30.2 m straight NW waterfront tower facade!
+    swCut,        // [-14.90, 28.14] -> 25.9 m sculptural white west shear spine!
+    fullRing[9],  // [13.415, 20.193]
+    fullRing[11], // [20.611, 18.127]
+    fullRing[12], // [11.316, -15.465]
+  ];
+  const towerShape = makeShape(towerRing);
+  add(openTopPrism(towerShape, 4.40, 49.40), 'stone');
+  add(upwardRoofPlane(towerShape, 49.40), 'slate');
+
+  // ---- 3. Sculptural Flared White Boat-Prow Belly (7.20..11.40 m) & Eleven Bold 1.35 m-Deep White Blade Fins ----
+  // Flared white boat-prow collar hovering over the low 4.4 m podium
+  const prowShape = makeShape(offsetRing(towerRing, 1.50));
+  add(closedPrism(prowShape, 7.10, 8.20), 'stone');
+  add(closedPrism(prowShape, 10.65, 11.45), 'stone');
+
+  // Eleven iconic 1.35 m-deep pure-white cantilevered horizontal floor-slab blade fins!
+  const bladeShape = makeShape(offsetRing(towerRing, 1.35));
+  for (let fl = 0; fl < 11; fl++) {
+    const y0 = 14.40 + fl * 3.40;
+    if (y0 + 0.56 <= 49.20) {
+      add(closedPrism(bladeShape, y0, y0 + 0.56), 'stone');
+    }
+  }
+  // Crisp flat overhanging white roof blade sitting cleanly on 49.40 (49.40..49.95 -> 55 cm clear!)
+  add(closedPrism(bladeShape, 49.40, 49.95), 'stone');
+
+  // ---- 4. Continuous Recessed Ribbon Glazing & Sculptural White West Shear Spine ----
+  for (let i = 0; i < towerRing.length; i++) {
+    const a = towerRing[i], c = towerRing[(i + 1) % towerRing.length];
+    const dx = c[0] - a[0], dz = c[1] - a[1], len = Math.hypot(dx, dz);
+    if (len < 5.0) continue;
 
     const ux = dx / len, uz = dz / len;
     const nx = -uz, nz = ux;
     const ang = Math.atan2(nx, nz);
     const pt = (u: number, out = 0): [number, number] => [a[0] + ux * u + nx * out, a[1] + uz * u + nz * out];
 
-    const margin = Math.min(0.85, len * 0.12);
+    // Edge 3 (nwCut -> swCut, 25.9 m west end): iconic SOLID bright-white sculptural shear spine framing the blades!
+    if (i === 3) {
+      const [sx, sz] = pt(len / 2, 0.50);
+      box(sx, 7.10, sz, len * 0.42, 42.20, 1.00, 'stone', ang);
+      // Recessed glazing on the right half of the west elevation
+      for (let fl = 0; fl < 11; fl++) {
+        const y0 = 11.65 + fl * 3.40;
+        if (y0 + 2.55 > 49.2) break;
+        const [gx, gz] = pt(len * 0.78, 0.0);
+        box(gx, y0, gz, len * 0.36, 2.55, 0.20, 'glass', ang);
+      }
+      continue;
+    }
+
+    const margin = 0.90;
     const span = len - 2 * margin;
-    const midU = len / 2;
 
-    // Ground-floor double-height lobby glass or podium glazing
-    if (lobbyEdges.has(i)) {
-      const [gx, gz] = pt(midU, 0.0);
-      box(gx, 0.05, gz, span, 6.55, 0.20, 'glass', ang);
-      const nMull = Math.max(2, Math.round(span / 2.6));
-      for (let m = 0; m <= nMull; m++) {
-        const u = margin + (m / nMull) * span;
-        const [mx, mz] = pt(u, 0.23);
-        box(mx, 0.05, mz, 0.11, 6.55, 0.12, 'frame', ang);
-      }
-      // Revolving dark entrance door on main east entry (e11 / w03-75)
-      if (i === 11) {
-        const [dx0, dz0] = pt(len * 0.56, 0.42);
-        box(dx0, 0.05, dz0, 3.20, 3.10, 0.60, 'slate', ang);
-        const [dgx, dgz] = pt(len * 0.56, 0.78);
-        box(dgx, 0.20, dgz, 2.50, 2.75, 0.10, 'glass', ang);
-      }
-    } else if (i === 7) {
-      // West wall (w04-254): sculpted white structural corner pier + tall recessed ground glass
-      const [px, pz] = pt(2.2, 0.38);
-      box(px, 0.0, pz, 2.6, 6.80, 0.76, 'stone', ang);
-      const [gx, gz] = pt(len * 0.60, 0.0);
-      box(gx, 0.10, gz, len * 0.68, 6.45, 0.20, 'glass', ang);
-    } else {
-      // Secondary podium ribbon window
-      const [gx, gz] = pt(midU, 0.0);
-      box(gx, 2.40, gz, span, 4.10, 0.20, 'glass', ang);
-    }
+    // Recessed mezzanine ribbon glass (5.05..6.90 m) + prow-belly ribbon glass (8.35..10.45 m)
+    const [mgx, mgz] = pt(len / 2, 0.0);
+    box(mgx, 5.05, mgz, span, 1.85, 0.20, 'glass', ang);
+    box(mgx, 8.35, mgz, span, 2.10, 0.20, 'glass', ang);
 
-    // Ten upper ribbon glazing bands cleanly between the cantilevered white floor-slab fins
-    // Uniform ~4.1 m bay rhythm across the 51.9 m NW chamfered facade (e1:1, e3:3, e4:1, e6:6 -> 11 uniform bays)
-    const bays = i === 6 ? 6 : i === 3 ? 3 : i === 1 || i === 4 ? 1 : Math.max(1, Math.round(span / 4.4));
-    for (let fl = 0; fl < 10; fl++) {
-      const y0 = 8.42 + fl * 3.70; // 22 cm above slab top (8.20, 12.06, ...) and 23 cm below next slab
-      const winH = 2.72;
-      const bayW = span / bays;
+    // Eleven continuous dark ribbon glazing storeys cleanly between the 1.35 m cantilevered white blade fins
+    // Edge 1 (7.3 m) = 2 bays + Edge 2 (30.2 m) = 8 bays -> 10 uniform ~3.1 m bays along the 322 deg NW tower front!
+    const bays = i === 2 ? 8 : i === 1 ? 2 : Math.max(1, Math.round(span / 3.8));
+    const bayW = span / bays;
+    for (let fl = 0; fl < 11; fl++) {
+      const y0 = 11.65 + fl * 3.40;
+      const winH = 2.55;
+      if (y0 + winH > 49.25) break;
       for (let k = 0; k < bays; k++) {
-        const u = i === 1 ? len - 2.35 : margin + (k + 0.5) * bayW;
+        const u = margin + (k + 0.5) * bayW;
         const [gx, gz] = pt(u, 0.0);
-        const paneW = i === 1 || i === 3 || i === 4 || i === 6 ? 3.25 : Math.max(1.2, bayW - 0.48);
-        box(gx, y0, gz, Math.min(paneW, bayW - 0.45), winH, 0.20, 'glass', ang);
+        const paneW = i === 1 || i === 2 ? Math.min(2.95, bayW - 0.46) : Math.max(0.8, bayW - 0.46);
+        box(gx, y0, gz, paneW, winH, 0.20, 'glass', ang);
       }
-      // Slim dark vertical mullions clear of glazing front (+0.10 -> +0.18..+0.28)
-      const nMull = bays;
-      for (let m = 0; m <= nMull; m++) {
-        const u = margin + (m / nMull) * span;
-        const [mx, mz] = pt(u, 0.23);
-        box(mx, y0, mz, 0.14, winH, 0.10, 'frame', ang);
+      for (let m = 0; m <= bays; m++) {
+        const u = margin + m * bayW;
+        const [mx, mz] = pt(u, 0.22);
+        box(mx, y0, mz, 0.10, winH, 0.10, 'frame', ang);
       }
     }
-  }
-
-  // ---- 4. Stepped-Back Top Crown (45.80..49.60 m) & Rooftop Mechanical Penthouse (49.60..50.85 m) ----
-  {
-    const a = ring[11], c = ring[12]; // e11 (74.5 deg east axis)
-    const dx = c[0] - a[0], dz = c[1] - a[1], len = Math.hypot(dx, dz);
-    const ux = dx / len, uz = dz / len;
-    const nx = -uz, nz = ux;
-    const ang = Math.atan2(nx, nz);
-
-    // Crown strictly inside 3DBAG 49.6 m roof plateau (X:[-16.9,9.0], Z:[-7.6,26.2])
-    const cx = -2.2, cz = 9.5;
-    const cw = 21.0, cd = 16.0;
-    box(cx, 45.80, cz, cw, 3.60, cd, 'stone', ang);
-    // Crown projecting white roof rim sitting cleanly on top (49.40..49.86 -> 46 cm clear of 49.40!)
-    box(cx, 49.40, cz, cw + 0.90, 0.46, cd + 0.90, 'stone', ang);
-    // Ribbon glazing on all 4 crown sides
-    const offU = (u: number, v: number): [number, number] => [cx + ux * u + nx * v, cz + uz * u + nz * v];
-    for (const s of [-1, 1]) {
-      const [gx, gz] = offU(0, s * (cd / 2));
-      box(gx, 46.30, gz, cw - 1.6, 2.55, 0.20, 'glass', ang);
-      const [gx2, gz2] = offU(s * (cw / 2), 0);
-      box(gx2, 46.30, gz2, cd - 1.6, 2.55, 0.20, 'glass', ang + Math.PI / 2);
-    }
-    // Mechanical penthouse matching 3DBAG 50.8 m plate
-    box(-0.6, 49.86, 12.2, 8.8, 1.00, 5.4, 'slate', ang);
   }
 }
