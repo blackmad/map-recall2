@@ -19,8 +19,13 @@ export function local(b: BuildingTools, deg: number, origin: V2 = [0, 0]): Kit {
   const add = (g: T.BufferGeometry, c: Col, x = 0, y = 0, z = 0, angle = 0) => {
     g.rotateY(angle); g.translate(x, y, z); g.rotateY(th); g.translate(origin[0], 0, origin[1]); b.add(g, c);
   };
+  const sign: BuildingTools['sign'] = (text, x, y, z, pixel, c, maxWidth, angle = 0) => {
+    const rx = x * Math.cos(th) + z * Math.sin(th) + origin[0];
+    const rz = -x * Math.sin(th) + z * Math.cos(th) + origin[1];
+    b.sign(text, rx, y, rz, pixel, c, maxWidth, angle + th);
+  };
   const no = () => { throw new Error('church-kit: only add() is available in a local frame'); };
-  return {add, box: no, prism: no, gableRoof: no, hip: no, window: no, clock: no, sign: no} as Kit;
+  return {add, box: no, prism: no, gableRoof: no, hip: no, window: no, clock: no, sign} as Kit;
 }
 
 /**
@@ -48,7 +53,10 @@ export function localB(b: BuildingTools, deg: number, origin: V2 = [0, 0]): Kit 
     }
     inner.add(g, c);
   };
-  return {...inner, add} as Kit;
+  const sign: BuildingTools['sign'] = (text, x, y, z, pixel, c, maxWidth, angle = 0) => {
+    inner.sign(text, x, y, -z, pixel, c, maxWidth, Math.PI - angle);
+  };
+  return {...inner, add, sign} as Kit;
 }
 
 /** Wall frame: origin on the wall plane, outward normal n; tangent is the viewer's right facing the wall. */
