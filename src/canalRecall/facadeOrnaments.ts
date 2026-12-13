@@ -1247,6 +1247,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   } },
   // --- Doors ------------------------------------------------------------------------------------
   { id: 'door-surround', styles: CANAL, p: { canal: 0.5, c19: 0.4 }, street: true, group: 'door-frame', build: (c, s, r) => {
+    if (c.shopfront && c.groundLevel) return;
     // White jambs, an entablature over the door and the fanlight's radiating bars.
     if (c.recipe && c.recipe.trimDensity !== 'ornate') { restrainedDoorSurround(c, s, r); return; }
     const d = doorSpan(c); if (!d) return;
@@ -1262,6 +1263,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     }
   } },
   { id: 'portiek', styles: CANAL, p: { c19: 0.35, canal: 0.06 }, street: true, group: 'door-frame', build: (c, s) => {
+    if (c.shopfront && c.groundLevel) return;
     // Dress the existing painted entrance; a second solid door panel duplicates its leaf.
     const d = doorSpan(c); if (!d || !c.groundLevel) return;
     const l = d.x - d.hw - 0.05, rr = d.x + d.hw + 0.05, top = d.z1 + 0.3;
@@ -1275,6 +1277,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     for (let k = 0; k < 4; k++) s.box(c.f, l + 0.02, rr - 0.02, 0, 0.75 - k * 0.18, c.base + k * 0.2, c.base + (k + 1) * 0.2, STONE);
   } },
   { id: 'brick-door-arch', styles: ['school'], p: 0.4, street: true, group: 'door-frame', build: (c, s) => {
+    if (c.shopfront && c.groundLevel) return;
     // A deep brick surround stepped out twice round the door, a stone block over it.
     const d = doorSpan(c); if (!d) return;
     const l = d.x - d.hw, rr = d.x + d.hw, brick = shadeHex(c.wallHex, 0.78), top = d.z1 + 0.05;
@@ -1306,7 +1309,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   { id: 'window-sills', styles: ['canal', 'c19', 'school'], p: { canal: 0.6, c19: 0.5, school: 0.35 }, wide: true, build: (c, s, r) => {
     // A proud sill under every window, white on a canal house, stone on the School's brick.
     const hex = c.style === 'school' || r < 0.25 ? STONE : WHITE, n = storeysThatFit(c, s, 4, 6);
-    for (let k = -1; k < n; k++) for (const w of windowSpans(c, k)) s.strip(c.f, w.x - w.hw - 0.07, w.x + w.hw + 0.07, 0.11, w.z0 - 0.08, w.z0, hex);
+    for (let k = c.shopfront && c.groundLevel ? 0 : -1; k < n; k++) for (const w of windowSpans(c, k)) s.strip(c.f, w.x - w.hw - 0.07, w.x + w.hw + 0.07, 0.11, w.z0 - 0.08, w.z0, hex);
   } },
   { id: 'white-lintels', styles: CANAL, p: { canal: 0.4, c19: 0.12 }, wide: true, group: 'window-head', build: (c, s, r) => {
     // A white flat arch over each window, with a keystone on the grander houses.
@@ -1476,7 +1479,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   } },
   { id: 'stone-plinth-band', styles: ['school'], p: 0.45, wide: true, group: 'plinth', build: (c, s, r) => {
     // A band of natural stone or glazed tile along the foot, under a pale course.
-    if (!c.groundLevel) return;
+    if (!c.groundLevel || c.shopfront) return;
     const hex = r < 0.5 ? BLUESTONE : pickOf(GLAZED_TILE, r * 2);
     for (const [a0, a1] of aroundDoor(c, 0, c.f.len, 0.02)) { s.strip(c.f, a0, a1, 0.05, c.base, c.base + 0.85, hex); s.strip(c.f, a0, a1, 0.08, c.base + 0.85, c.base + 0.95, CREAM); }
   } },

@@ -57,6 +57,18 @@ export function chainPageCells(logos: Readonly<Record<string, readonly [number, 
   return out;
 }
 
+/** The 2 x 4 logo cells of primary logo atlas page 0 (7 logos; cell 7 is the glyph cell) or page 1 (3 logos), in page px. */
+export function logoAtlasCells(page: 0 | 1, count: number, pageSize = 512): Array<[number, number, number, number]> {
+  const cols = 2, rows = 4, cw = pageSize / cols, ch = pageSize / rows;
+  const out: Array<[number, number, number, number]> = [];
+  for (let i = 0; i < count; i++) {
+    if (page === 0 && i === 7) continue;
+    const x0 = (i % cols) * cw, y0 = Math.floor(i / cols) * ch;
+    out.push([x0, y0, x0 + cw, y0 + ch]);
+  }
+  return out;
+}
+
 /** Each texel's cell board on a page drawn at `size` px (RGBA rows, y down): the cells scaled from `pageSize`, each
  *  board the per-channel median of the ring one texel inside the cell's edge (the padding, which the downscale blurs
  *  at its very edge; a logo touching its edge is outvoted). Returns the boards and a texel -> board index map (-1: none). */

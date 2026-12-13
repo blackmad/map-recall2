@@ -16,6 +16,17 @@
 /** The upper facade's vertical parts that would otherwise come down into a shop's board. */
 export const SHOP_VERTICALS: ReadonlySet<string> = new Set(['corner-pilasters', 'brick-fins', 'vertical-fins', 'pale-masonry-accents']);
 
+/** Balconies and upper-storey trim/corbel boxes that must stop above a shopfront fascia cap (notes 18bd2443, 744f5819). */
+export const SHOP_SIGN_CLEAR_COMPONENTS: ReadonlySet<string> = new Set([
+  'iron-balconies', 'juliet-balcony', 'brick-balcony', 'balcony-slabs', 'glass-balconies', 'gallery-walkway', 'row-balcony',
+  'floor-cornices', 'string-courses', 'window-sills', 'white-lintels', 'stucco-hoods', 'eared-surrounds',
+]);
+
+/** The floor (absolute z) for balconies and trim/corbel boxes on a shopfront wall: above the shop board cap. */
+export function shopSignClearFloor(id: string, shopfront: boolean | undefined, capTop: number): number | null {
+  return shopfront && SHOP_SIGN_CLEAR_COMPONENTS.has(id) ? capTop : null;
+}
+
 export const SHOP_PILASTER_DEFAULT = true;
 
 /** Whether the rule is on for a query string / env value (`shopPilaster` / SHOP_PILASTER, 0 or 1). */
