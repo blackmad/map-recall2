@@ -523,19 +523,36 @@ export function buildCell(input: CellInput): BuiltCell {
     .filter(r => r.pts.length >= 3).map(({ pts, holes }) => ({ pts, holes, bb: [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))] }))
     .filter(g => g.bb[2] > x0 && g.bb[0] < x1 && g.bb[3] > y0 && g.bb[1] < y1 && g.bb[2] - g.bb[0] >= step + 0.5 && g.bb[3] - g.bb[1] >= step + 0.5);
   let greenCulled = 0;
+  const inGreenUnion = (x: number, y: number) => {
+    for (const g of greenRings) {
+      if (x < g.bb[0] || x > g.bb[2] || y < g.bb[1] || y > g.bb[3]) continue;
+      if (pointInRing(g.pts, x, y) && !g.holes.some(h => pointInRing(h, x, y))) return true;
+    }
+    return false;
+  };
   const underGreen = (x: number, y: number) => {
     if (!greenRings.length) return false;
     const h = step / 2 + 0.25, probes: Vec2[] = [];
     for (const dx of [-h, 0, h]) for (const dy of [-h, 0, h]) probes.push([x + dx, y + dy]);
     if (cover && probes.some(q => cover!.find(q[0], q[1]) >= 0)) return false;
-    for (const g of greenRings) {
-      if (x - h < g.bb[0] || x + h > g.bb[2] || y - h < g.bb[1] || y + h > g.bb[3]) continue;
-      if (probes.every(q => pointInRing(g.pts, q[0], q[1]) && !g.holes.some(h => pointInRing(h, q[0], q[1])))) { greenCulled++; return true; }
-    }
+    if (probes.every(([px, py]) => inGreenUnion(px, py))) { greenCulled++; return true; }
     return false;
   };
   const keepLand = (x: number, y: number) => inCell(x, y) && (!mask || maskDistance(mask, x, y) > -(step * 0.71 + 0.2)) && !underOwnSurface(x, y) && !underGreen(x, y);
-  add('land', bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, keepLand) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, keepLand), 'land');
+  let landMesh = bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, keepLand) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, keepLand);
+  if (greenRings.length && landMesh.indices.length) {
+    const p = landMesh.positions, idx = landMesh.indices, keep: number[] = [];
+    for (let t = 0; t < idx.length; t += 3) {
+      const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
+      const ax = p[a], ay = p[a + 1], bx = p[b], by = p[b + 1], cx = p[c], cy = p[c + 1];
+      const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3;
+      if (!(cover && (cover.find(ax, ay) >= 0 || cover.find(bx, by) >= 0 || cover.find(cx, cy) >= 0 || cover.find(mx, my) >= 0))
+        && inGreenUnion(ax, ay) && inGreenUnion(bx, by) && inGreenUnion(cx, cy) && inGreenUnion(mx, my)) continue;
+      keep.push(idx[t], idx[t + 1], idx[t + 2]);
+    }
+    if (keep.length !== idx.length) landMesh = { ...landMesh, indices: keep };
+  }
+  add('land', landMesh, 'land');
   phase('land');
 
   // Areas.
