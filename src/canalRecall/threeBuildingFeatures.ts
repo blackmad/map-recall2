@@ -500,7 +500,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     // A back-garden shed (gardenSheds.ts): bare walls in a weathered muted colour, a tarred flat lid, nothing else.
     building.bare = true; building.wallHex = shedWallHex(id); building.lid = { hex: SHED_LID_HEX, flatLayer: roofBase + 3 };
     if (bay.plainKept !== undefined && building.plainLayer === bay.plain) building.plainLayer = bay.plainKept;
-    building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined;
+    building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
     if (p.gardenRoom) {
       // A garden room (gardenRooms.ts): flat-colour slat or black walls, the measured (or EPDM) lid. The glass,
       // joints and fascia come from buildFeatureChunk, which knows the neighbours.
@@ -511,9 +511,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     }
   }
   if (p.kitWall) {
-    // A landmark kit's walls: its own stone or brick colour, bare or in a window grid.
+    // A landmark kit's walls: its own stone or brick colour, bare or in a window grid; never hosts kit storefronts.
     building.wallHex = String(p.kitWallHex ?? building.wallHex);
     building.plainWalls = p.kitWall === 'plain' || p.kitWall === 'flat';
+    building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
     if (id === 'NL.IMBAG.Pand.0363100012167944' && look === 'photo') building.plainLayer = FATIH_MASONRY_LAYER;
     if (p.kitWall === 'flat') { building.bare = true; building.plainLayer = roofBase + 3; }
   }
@@ -534,7 +535,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       if(plan.repeatedTerrace){
         // One observed material family also owns exposed returns and roof-side closures.
         building.wallHex=plan.repeatedTerrace.wallHex??building.wallHex;
-        building.shop=false;building.shopfront=false;building.signature=undefined;building.chain=undefined;
+        building.shop=false;building.shopfront=false;building.signature=undefined;building.chain=undefined;building.retailFront=undefined;
       }
     }
   }
@@ -550,7 +551,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     const surface = (industrial === 'shed' || industrial === 'works') && flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
     building.plainLayer = surface ?? roofBase + 3;
     building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.parapetM = undefined; building.layoutScale = undefined;
-    building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined;
+    building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
     if (industrial === 'tank') { building.roof = undefined; building.flatRoof = undefined; building.measuredRoof = undefined; }
     building.industrial = industrialMeshSpec(id, industrial, heightM - minHeightM, footprintAreaM2(feature.geometry), tone);
   }

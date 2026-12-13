@@ -138,9 +138,9 @@ export class Builder {
     }
   }
   /** A panel carrying a texture rect (u0, v0, u1, v1) of `layer` (the logo layer). */
-  textured(a0: number, a1: number, o: number, z0: number, z1: number, layer: number, r: readonly [number, number, number, number], tint = '#ffffff'): void {
+  textured(a0: number, a1: number, o: number, z0: number, z1: number, layer: number, r: readonly [number, number, number, number], tint = '#ffffff', lit = true): void {
     const first = this.out.length;
-    this.panel(a0, a1, o, z0, z1, tint, true);
+    this.panel(a0, a1, o, z0, z1, tint, lit);
     for (const t of this.out.slice(first)) {
       t.layer = layer;
       t.uv = t.p.map(q => { const a = (q[0] - this.e.x0) * this.e.ux + (q[1] - this.e.y0) * this.e.uy; return [r[0] + (r[2] - r[0]) * (a - a0) / (a1 - a0), r[1] + (r[3] - r[1]) * (q[2] - z0) / (z1 - z0)] as [number, number]; });
@@ -223,10 +223,11 @@ export class Builder {
     const w = (q.a1 - q.a0) * h, n = this.N(side, 0, 0), right: V3 = [-n[1], n[0], 0];
     const pts = [this.P(a, oMid - w / 2, zMid - h / 2), this.P(a, oMid + w / 2, zMid - h / 2), this.P(a, oMid + w / 2, zMid + h / 2), this.P(a, oMid - w / 2, zMid + h / 2)];
     const first = this.out.length;
-    this.face(pts, n, hex, lit);
+    const wc = wordColours(hex, accent);
+    this.face(pts, n, wc.hex, lit);
     const ref = this.P(a, oMid, zMid), r = q.rect;
     for (const t of this.out.slice(first)) {
-      t.layer = layer; t.accentHex = accent;
+      t.layer = layer; t.accentHex = wc.accentHex;
       t.uv = t.p.map(p => [r[0] + (r[2] - r[0]) * (((p[0] - ref[0]) * right[0] + (p[1] - ref[1]) * right[1]) / w + 0.5), r[1] + (r[3] - r[1]) * ((p[2] - zMid) / h + 0.5)] as [number, number]);
     }
   }
@@ -789,7 +790,7 @@ const hexOf = (n: number): string => '#' + n.toString(16).padStart(6, '0');
 /** Feedback cause 9 (lane shop-interiors, `?oneRoom=0` off; notes 8d1956d8, d9561067, 8318be3f, 06bc9b79): the bays of
  *  one front share one room: a bay's shell reaches halfway across a mullion gap to its roomed neighbour and draws no
  *  side wall there; every prop stands behind the glass plane (ROOM_PROP_BACK_M). */
-export const ROOM_JOIN_GAP_M = 0.8;
+export const ROOM_JOIN_GAP_M = 1.8;
 const ROOM_PROP_BACK_M = -0.08;
 export function oneRoomOn(): boolean {
   const g = globalThis as { __canalRecallOneRoom?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -954,10 +955,18 @@ export const BLADE_STATS = { kept: 0, moved: 0, dropped: 0 };
 export function templateBladeAt(prefer: 'start' | 'end', s0: number, s1: number, span: RetailFrontInput['span'], word: [number, number] | null, on = BLADE_CLEAR.on()): number | null {
   const ends = { start: s0 + 0.3, end: s1 - 0.3 };
   if (!on) return ends[prefer];
-  const free = (k: 'start' | 'end') => !(k === 'start' ? span?.joinStart : span?.joinEnd) && !(word && ends[k] > word[0] - 0.15 && ends[k] < word[1] + 0.15);
-  const k = free(prefer) ? prefer : free(prefer === 'start' ? 'end' : 'start') ? (prefer === 'start' ? 'end' : 'start') : null;
-  BLADE_STATS[k === null ? 'dropped' : k === prefer ? 'kept' : 'moved']++;
-  return k === null ? null : ends[k];
+  const pier = Math.min(0.14, (s1 - s0) * 0.1);
+  const pierEnds = { start: s0 + pier, end: s1 - pier };
+  const clear = (x: number) => !(word && x > word[0] - 0.15 && x < word[1] + 0.15);
+  const freeAt = (k: 'start' | 'end', pos: Record<'start' | 'end', number>) => !(k === 'start' ? span?.joinStart : span?.joinEnd) && clear(pos[k]);
+  const other: 'start' | 'end' = prefer === 'start' ? 'end' : 'start';
+  const pick = freeAt(prefer, ends) ? { k: prefer, x: ends[prefer] }
+    : freeAt(other, ends) ? { k: other, x: ends[other] }
+    : freeAt(prefer, pierEnds) ? { k: prefer, x: pierEnds[prefer] }
+    : freeAt(other, pierEnds) ? { k: other, x: pierEnds[other] }
+    : null;
+  BLADE_STATS[pick === null ? 'dropped' : pick.k === prefer ? 'kept' : 'moved']++;
+  return pick === null ? null : pick.x;
 }
 export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boolean {
   return look.word === 'name' && !input.word?.trim() && !input.logo && !input.chain && !input.board && !input.span && look.board !== 'frame' && look.mount !== 'wall';
@@ -982,7 +991,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   b.far = far;
   // Lane retail-fit round 5: a historic pui draws its own front (or only its name) in the template's place.
   if (input.host) { historicPuiFront(b, input.host, input, s0, s1, base, base + Math.min(Math.max(2.8, groundM), 4.6), retailDoor(input, s0, s1)); return b.out; }
-  const top = base + Math.min(Math.max(2.8, groundM), 4.6) - FRONT.fasciaGapM, bottom = top - FRONT.fasciaM;
+  // Clamp storefront top height below the 2nd-floor window sill line (groundM) so low ground storeys never cover upper sills.
+  const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), 4.6);
+  const top = base + effGroundM - FRONT.fasciaGapM, bottom = top - FRONT.fasciaM;
   // Lane retail-real (coordinator 2026-11-15): a red-light front is lane R's window-front part (groundParts/
   // redLightFront.ts: glazed doors in a cream frame, kick panels, curtains, a lit red tube on the head), with no pui
   // fascia, riser or recessed door; `?retailReal=0` keeps round n's redGlow box.
@@ -1048,7 +1059,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     const wM = Math.min(availW, hM * aspect), actualH = wM / aspect, mid = (w0 + w1) / 2;
     const z0 = (top + bottom) / 2 - actualH / 2;
     // `?signFlush=1` (signFlush.ts logoTint): a chain page's ground texels take the quad's tint, the board.
-    b.textured(mid - wM / 2, mid + wM / 2, FRONT.fasciaOutM + FRONT.letterOutM + (box ? 0.025 : 0), z0, z0 + actualH, input.logo.layer, input.logo.rect, logoTint(board));
+    b.textured(mid - wM / 2, mid + wM / 2, FRONT.fasciaOutM + FRONT.letterOutM + (box ? 0.025 : 0), z0, z0 + actualH, input.logo.layer, input.logo.rect, logoTint(board), look.lit);
     drawnWord = [mid - wM / 2, mid + wM / 2];
   } else if (word && !look.glassWord && availW > 0.4) {
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
@@ -1139,10 +1150,18 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const bladeAt = look.blade ? templateBladeAt(door && door.a0 < (s0 + s1) / 2 ? 'start' : 'end', s0, s1, input.span, drawnWord) : null;
   if (look.blade && bladeAt !== null) {
     const at = bladeAt;
-    const [z0, z1] = templateBladeBand(top);
-    b.box(at - 0.025, at + 0.025, 0.05, 0.65, z1, z1 + TEMPLATE_BLADE.bracketM, '#2a2a2a', false, true);
-    b.box(at - 0.045, at + 0.045, 0.16, 0.68, z0, z1, calibrateFasciaHex(look.blade), look.lit, true);
-    if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.047, side, 0.42, (z0 + z1) / 2, 0.42, input.letters, look.bladeInk ?? '#d0101b', calibrateFasciaHex(look.blade), look.lit);
+    let [z0, z1] = templateBladeBand(top);
+    // Keep perpendicular blade sign clear of the awning hood/slope below the fascia.
+    if (awning && z0 < bottom + 0.02) {
+      const shift = bottom + 0.02 - z0;
+      z0 += shift;
+      z1 = Math.min(top + FRONT.capM - TEMPLATE_BLADE.bracketM, z1 + shift);
+    }
+    if (z1 - z0 >= 0.3) {
+      b.box(at - 0.025, at + 0.025, 0.05, 0.65, z1, z1 + TEMPLATE_BLADE.bracketM, '#2a2a2a', false, true);
+      b.box(at - 0.045, at + 0.045, 0.16, 0.68, z0, z1, calibrateFasciaHex(look.blade), look.lit, true);
+      if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.047, side, 0.42, (z0 + z1) / 2, Math.min(0.42, (z1 - z0) * 0.76), input.letters, look.bladeInk ?? '#d0101b', calibrateFasciaHex(look.blade), look.lit);
+    }
   }
   if (props?.outside) {
     const runs = pieces.flatMap(([p0, p1]) => door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + 0.1, door.a0 - 0.32], [door.a1 + 0.32, p1 - 0.1]] : [[p0 + 0.1, p1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
@@ -1439,7 +1458,8 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
         if (zr - o.z0 > 0.05) bb.panel(c0, c1, props?.inside ? INSIDE.riserOutM : 0.015, o.z0, zr, shadeHex(frame, 1.12));
         const room3d = !!input.gfRooms && look.content !== 'redGlow' && shop3dInteriorsOn(), from = bb.out.length;
         if (room3d && input.roomTier !== 'walls') {
-          shopRoom3d(bb, input, c0, c1, o.z0, glassTop, i * 4 + bay, undefined, roomDepthOf(input, c0, c1));
+          const shell = oneRoomOn() ? roomShell(segs, k => (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
+          shopRoom3d(bb, input, c0, c1, o.z0, glassTop, i * 4 + bay, shell, roomDepthOf(input, shell?.r0 ?? c0, shell?.r1 ?? c1));
           if (roomGlassOn()) roomGlazing(bb, c0, c1, zr, glassTop, `${seed}:gf`, frame);
           for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'room';
         } else if (look.content === 'redGlow') content(bb, look, c0, c1, zr, glassTop - FRONT.headGapM, seed);
@@ -1473,37 +1493,44 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
   // The sign outside the openings: a fascia band over them, letters on the wall, a lightbox.
   const sg = signIdx !== undefined ? ops[signIdx] : undefined;
   const crownTop = Math.max(...ops.map(o => o.crown));
+  let drawnWord: [number, number] | null = null;
   if (gf.sign.kind === 'fascia' && !gf.fascia.inOpening) {
     const h = Math.min(gf.fascia.heightM ?? FRONT.fasciaM, 1.0), z1 = top - 0.08, z0 = Math.max(crownTop + 0.04, z1 - h);
     if (z1 - z0 >= 0.25) {
       // Lane shops-ride-review (note 8d7fa6e3): the board's ends stand GF_END_CLEAR_M past the end piers' sides, which
       // shared their plane and flickered in dotted lines up the front's two outer posts.
       b.slab(s0 - GF_END_CLEAR_M, s1 + GF_END_CLEAR_M, 0.01, FRONT.fasciaOutM, z0, z1, boardHex, 'bottom', true, look.lit);
-      letterBoard(b, input, look, word, s0 + 0.1, s1 - 0.1, z0, z1, FRONT.fasciaOutM + FRONT.letterOutM, ink, boardHex);
+      drawnWord = letterBoard(b, input, look, word, s0 + 0.1, s1 - 0.1, z0, z1, FRONT.fasciaOutM + FRONT.letterOutM, ink, boardHex);
     }
   } else if (gf.sign.kind === 'wall-letters' && sg && word) {
     const z0 = sg.crown + 0.08, z1 = top - 0.08;
-    if (z1 - z0 >= 0.3) b.word(word, sg.a0, sg.a1, (z0 + z1) / 2, FRONT.letterOutM + 0.01, Math.min(0.7, z1 - z0 - 0.04), look.letters === boardHex ? ink : look.letters, finish, look.lit, input.letters);
+    if (z1 - z0 >= 0.3) drawnWord = b.word(word, sg.a0, sg.a1, (z0 + z1) / 2, FRONT.letterOutM + 0.01, Math.min(0.7, z1 - z0 - 0.04), look.letters === boardHex ? ink : look.letters, finish, look.lit, input.letters);
   } else if (gf.sign.kind === 'lightbox' && sg) {
     const z0 = sg.crown + 0.06, z1 = Math.min(top - 0.06, z0 + 0.8);
     if (z1 - z0 >= 0.3) {
       if (input.logo) {
         const hM = z1 - z0, wM = Math.min(sg.a1 - sg.a0, hM * input.logo.aspect), mid = (sg.a0 + sg.a1) / 2;
-        b.textured(mid - wM / 2, mid + wM / 2, 0.12, z0, z0 + wM / input.logo.aspect, input.logo.layer, input.logo.rect, logoTint(boardHex));
+        b.textured(mid - wM / 2, mid + wM / 2, 0.12, z0, z0 + wM / input.logo.aspect, input.logo.layer, input.logo.rect, logoTint(boardHex), look.lit);
+        drawnWord = [mid - wM / 2, mid + wM / 2];
       } else {
         const mid = (sg.a0 + sg.a1) / 2, wM = Math.min(sg.a1 - sg.a0, 3);
         b.box(mid - wM / 2, mid + wM / 2, 0, 0.12, z0, z1, boardHex, look.lit, true);
-        letterBoard(b, input, look, word, mid - wM / 2, mid + wM / 2, z0, z1, 0.12 + FRONT.letterOutM, ink, boardHex);
+        drawnWord = letterBoard(b, input, look, word, mid - wM / 2, mid + wM / 2, z0, z1, 0.12 + FRONT.letterOutM, ink, boardHex);
       }
     }
   }
   if (gf.sign.blade || look.blade) {
-    const firstPier = gf.piers.map(p => [s0 + p.a0 * W, s0 + p.a1 * W]).find(([p0, p1]) => p1 - p0 >= 0.15) ?? [s0, s0 + 0.3];
-    const at = (firstPier[0] + firstPier[1]) / 2, z = Math.min(top - 0.3, Math.max(base + 2.6, (sg?.spring ?? base + 3) - 0.2));
-    const hex = look.blade ?? boardHex;
-    b.box(at - 0.03, at + 0.03, 0.05, 0.85, z + 0.35, z + 0.4, '#2a2a2a', false, true);
-    b.box(at - 0.05, at + 0.05, 0.25, 0.8, z - 0.25, z + 0.35, hex, look.lit, true);
-    if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.052, side, 0.52, z + 0.05, 0.44, input.letters, look.bladeInk ?? '#d0101b', hex, look.lit);
+    const piers = gf.piers.map(p => [s0 + p.a0 * W, s0 + p.a1 * W] as [number, number]).filter(([p0, p1]) => p1 - p0 >= 0.15);
+    const clearOfWord = (a: number) => !drawnWord || a <= drawnWord[0] - 0.2 || a >= drawnWord[1] + 0.2;
+    const clearPier = piers.find(([p0, p1]) => clearOfWord((p0 + p1) / 2));
+    const at = clearPier ? (clearPier[0] + clearPier[1]) / 2 : templateBladeAt('start', s0, s1, input.span, drawnWord);
+    if (at !== null) {
+      const z = Math.min(top - 0.3, Math.max(base + 2.6, (sg?.spring ?? base + 3) - 0.2));
+      const hex = look.blade ?? boardHex;
+      b.box(at - 0.03, at + 0.03, 0.05, 0.85, z + 0.35, z + 0.4, '#2a2a2a', false, true);
+      b.box(at - 0.05, at + 0.05, 0.25, 0.8, z - 0.25, z + 0.35, hex, look.lit, true);
+      if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.052, side, 0.52, z + 0.05, 0.44, input.letters, look.bladeInk ?? '#d0101b', hex, look.lit);
+    }
   }
   // On the pavement: the template's props in front of each shop opening, else its pavement goods along the front.
   if (props?.outside) {
@@ -1516,13 +1543,17 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
 }
 
 /** A logo or the name on a board over [a0, a1] x [z0, z1] at `o` out (the chain's logo when it has one). */
-function letterBoard(b: Builder, input: RetailFrontInput, look: TemplateLook, word: string | undefined, a0: number, a1: number, z0: number, z1: number, o: number, ink: string, board: string): void {
+function letterBoard(b: Builder, input: RetailFrontInput, look: TemplateLook, word: string | undefined, a0: number, a1: number, z0: number, z1: number, o: number, ink: string, board: string): [number, number] | null {
   const h = z1 - z0;
   if (input.logo) {
     const hM = Math.min(h - 0.06, 0.9), wM = Math.min(a1 - a0 - 0.1, hM * input.logo.aspect), mid = (a0 + a1) / 2;
-    if (wM > 0.1) b.textured(mid - wM / 2, mid + wM / 2, o, (z0 + z1) / 2 - wM / input.logo.aspect / 2, (z0 + z1) / 2 + wM / input.logo.aspect / 2, input.logo.layer, input.logo.rect, logoTint(board));
+    if (wM > 0.1) {
+      b.textured(mid - wM / 2, mid + wM / 2, o, (z0 + z1) / 2 - wM / input.logo.aspect / 2, (z0 + z1) / 2 + wM / input.logo.aspect / 2, input.logo.layer, input.logo.rect, logoTint(board), look.lit);
+      return [mid - wM / 2, mid + wM / 2];
+    }
   } else if (word) {
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
-    b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, a0 + 0.1, a1 - 0.1, (z0 + z1) / 2, o, Math.min(face ? h - 0.04 : MAX_LETTER_H, h - 0.04), ink, board, look.lit, input.letters, face);
+    return b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, a0 + 0.1, a1 - 0.1, (z0 + z1) / 2, o, Math.min(face ? h - 0.04 : MAX_LETTER_H, h - 0.04), ink, board, look.lit, input.letters, face);
   }
+  return null;
 }

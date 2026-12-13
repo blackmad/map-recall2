@@ -152,6 +152,7 @@ export function signatureQuads(px: number, py: number, wall: SignatureWall, wall
     );
   }
   // Blade sign near the end of the frontage closest to the point, above the awning: iron bracket and a 0.9 m board.
+  if (a1 - a0 < 0.2) return out;
   const along = Math.max(0.6, Math.min(L - 0.6, (px - wall.x0) * ux + (py - wall.y0) * uy));
   const at = Math.max(a0 + 0.1, Math.min(a1 - 0.1, along < L / 2 ? 0.6 : L - 0.6));
   const [sb, st] = bladeBand(base, groundM, zt);
