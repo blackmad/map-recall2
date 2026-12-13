@@ -93,8 +93,9 @@ function aroundDoor(c: ExtraContext, a0: number, a1: number, margin = 0.12): Arr
   if (r < a1 - 0.05) out.push([Math.max(a0, r), a1]);
   return out;
 }
-/** How many upper storeys of per-window dressing fit `room` triangles at `perWindow` each (at least 1, at most `max`). */
+/** How many upper storeys of per-window dressing fit `room` triangles at `perWindow` each (0 when the wall has no upper storeys; otherwise at least 1, at most `max`). */
 function storeysThatFit(c: ExtraContext, s: ExtraSink, perWindow: number, max: number): number {
+  if (c.layout.storeys < 1) return 0;
   const per = Math.max(1, windowSpans(c, 0).length) * perWindow;
   return Math.max(1, Math.min(max, c.layout.storeys, Math.floor(s.room() / per)));
 }
