@@ -1,7 +1,7 @@
 [
  {
   "slug": "apollobuurt",
-  "buildings": 9,
+  "buildings": 10,
   "kits": 0,
   "facts": 25,
   "origins": 64,
@@ -107,7 +107,7 @@
  },
  {
   "slug": "de-pijp",
-  "buildings": 74,
+  "buildings": 75,
   "kits": 0,
   "facts": 38,
   "origins": 94,
@@ -194,7 +194,7 @@
  },
  {
   "slug": "grachtengordel",
-  "buildings": 139,
+  "buildings": 143,
   "kits": 0,
   "facts": 151,
   "origins": 91,
@@ -533,7 +533,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 115,
+  "buildings": 116,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -544,7 +544,7 @@
  },
  {
   "slug": "oude-pijp",
-  "buildings": 36,
+  "buildings": 37,
   "kits": 0,
   "facts": 26,
   "origins": 33,
@@ -590,7 +590,7 @@
  },
  {
   "slug": "prinses-irenebuurt-e-o",
-  "buildings": 4,
+  "buildings": 5,
   "kits": 0,
   "facts": 30,
   "origins": 31,

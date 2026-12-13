@@ -54,7 +54,7 @@
     },
     {
       "file": "public/canal-drive/models/signature-landmarks.json",
-      "sha256": "82f6cc82b269603fa35495fb54fd81b3004b7567aca8dfb9a93ee702adbe3280"
+      "sha256": "03db0d7a386847c9601aa8df3cb68a8e93c699725f66d1bcd93d413e8b9ef11f"
     },
     {
       "file": "scripts/street-appearance/bake-frontages.ts",
@@ -70,11 +70,11 @@
     },
     {
       "file": "src/canalRecall/threeBuildingFeatures.ts",
-      "sha256": "a52e5f434a6feb05a46eef7fb0a8df94dedbccd957febea0213d7c37a6737da3"
+      "sha256": "11bc34fd58a3a39fce03c561f06622b25e206192331a11b4ac04f8e91709b1cb"
     },
     {
       "file": "src/canalRecall/threeBuildingMesh.ts",
-      "sha256": "96579bb1b9ced60564b49afe00177b86e0d2ae0946093047a33f3bb6e41d46ce"
+      "sha256": "5a92408f2a8fcb3de7157f0f47b6fb551b51254f3bd964dbba5a7f54c8a9d39c"
     },
     {
       "file": "src/canalRecall/genericFacades.ts",
@@ -86,7 +86,7 @@
     },
     {
       "file": "src/canalRecall/threeBuildingsBrowser.ts",
-      "sha256": "bae90f8c490446c13e6a21d2c0d81ffed30f60e266aab35eba30408ed8852c1f"
+      "sha256": "9b3c9a036c94431adfc2244b135bf779de524a0d5e18e296d0f8a1c79438d4a4"
     },
     {
       "file": "src/canalRecall/streetCrown.ts",
@@ -102,11 +102,11 @@
     },
     {
       "file": "src/canalRecall/facadeOrnaments.ts",
-      "sha256": "d1a0cffe3cee500ef02e5a0833fd0ed18c6a1fd4dc80a3a0e8aa72eabae405cd"
+      "sha256": "d0f0835f6e20208e99a84acc9104839d05c1f0045f0af8baa5b3d857ace568c5"
     },
     {
       "file": "src/canalRecall/facadeExtras.ts",
-      "sha256": "3512eba6295925ed2f4fc8cc0ae0e4504504dcd7148152847d91702fbe51e683"
+      "sha256": "142abbf84d3a8f70ac22d953e403021e00aa6d4ee161049795313b4f5bb23041"
     },
     {
       "file": "src/canalRecall/facadeOpenings.ts",
@@ -114,7 +114,7 @@
     },
     {
       "file": "src/canalRecall/facadeExtraCore.ts",
-      "sha256": "a1cbe2f1ea28e92e9db886dd1754b16261faf5e7d0594f551230cb118a3b180b"
+      "sha256": "0dab2778029bc8705391fea828678f1cad6441e95539ec6fb55b01cdfe628898"
     },
     {
       "file": "src/canalRecall/shopCanopies.ts",

@@ -8,7 +8,7 @@
     "westerkerk 0363100012174405": { "decision": "hide", "reason": "10 m2 buttress pand on the south flank (share 0.61)" },
     "westerkerk 0363100012174406": { "decision": "hide", "reason": "10 m2 buttress pand on the south flank (share 0.58)" },
     "walloon-church 0363100012178656": { "decision": "hide", "reason": "19 m2 sliver on the church's south edge, centroid under the footprint (share 0.36); an annex of the church" },
-    "the-movies 0363100012172951": { "decision": "keep", "reason": "67 m2 terrace-width house beside the cinema block, centroid outside the footprint (share 0.73 is footprint dilation)" },
+    "the-movies 0363100012172951": { "decision": "hide", "reason": "Suppressed in manualCatalogue.json by Lane 3 overlap audit (d67bd1076a)" },
     "delamar 0363100012168520": { "decision": "keep", "reason": "98 m2 end house of the curved west row, row-width, partly under the footprint halo (share 0.62); the audit's 80% standard does not hide it" },
     "delamar 0363100012169854": { "decision": "keep", "reason": "79 m2 end house of the north row, row-width (share 0.71)" },
     "kleine-komedie 0363100012179634": { "decision": "keep", "reason": "108 m2 frontage house south of the theatre block (share 0.62, under 0.8)" },
