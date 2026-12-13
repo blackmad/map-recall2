@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "oba-buitenveldert",
+  "pand": "0363100012135359",
+  "generated": "2026-12-13",
+  "signature": [
+    "w-oba-red-plinth-and-glazed-storefront",
+    "w-grey-stucco-vertical-slit-windows"
+  ],
+  "budget": {
+    "target": 1800,
+    "notes": "Exact 80-vertex BAG footprint for OBA Buitenveldert (Willem van Weldammelaan 5, 1968) including its curved apsidal bays, continuous red-base silver-framed ground storefront, light-grey stucco upper volume with 8 vertical slit windows, high corner ribbon window, and rooftop mechanical penthouse."
+  },
+  "walls": [
+    {
+      "tag": "w01-90",
+      "facing": "E",
+      "bearing": 90,
+      "lengthM": 34.7,
+      "evidence": "inferred",
+      "panoId": null,
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w02-270",
+      "facing": "W",
+      "bearing": 270,
+      "lengthM": 20.7,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-29_08-47-49_01179",
+      "checked": true,
+      "items": [
+        {
+          "id": "w-oba-red-plinth-and-glazed-storefront",
+          "kind": "sign",
+          "description": "Continuous silver-framed ground-floor library glazing over a bold OBA-red base spandrel band along Willem van Weldammelaan",
+          "where": "W ground floor (w02-270)",
+          "approxSizeM": [20.5, 2.9],
+          "plan": "modelled",
+          "seenIn": "w02-270",
+          "crop": "w02-270.jpg"
+        },
+        {
+          "id": "w-grey-stucco-vertical-slit-windows",
+          "kind": "window-shape",
+          "description": "Smooth light-grey stucco upper volume pierced by eight narrow tall vertical slit windows and a high 3-pane corner ribbon window",
+          "where": "W upper facade (w02-270)",
+          "approxSizeM": [20.5, 6.7],
+          "plan": "modelled",
+          "seenIn": "w02-270",
+          "crop": "w02-270.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w03-90",
+      "facing": "E",
+      "bearing": 90,
+      "lengthM": 14.7,
+      "evidence": "inferred",
+      "panoId": null,
+      "checked": true,
+      "items": []
+    }
+  ]
+}

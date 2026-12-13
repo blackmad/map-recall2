@@ -1,0 +1,18 @@
+{
+  "id": "oba-buitenveldert",
+  "countedBy": "counted from rectified panorama w02-270 (recording_2025-07-29_08-47-49_01179, 2025-07-29)",
+  "facades": [
+    {
+      "name": "OBA Buitenveldert W vertical slit windows (270°)",
+      "bearing": 270,
+      "photo": "artifacts/landmark-briefs/oba-buitenveldert/w02-270.jpg",
+      "alongM": [4.24, 25.00],
+      "heightM": [3.5, 6.3],
+      "rows": [8],
+      "columns": 8,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Eight symmetrical narrow vertical slit windows across the 20.7 m smooth light-grey stucco west facade above the OBA red-base storefront."
+    }
+  ]
+}

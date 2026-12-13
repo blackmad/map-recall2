@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "stadsloket-nieuw-west",
+  "pand": "0363100012253671",
+  "generated": "2026-12-13",
+  "signature": [
+    "s-cream-civic-french-balcony-facade",
+    "s-stepped-brown-brick-residential-wing"
+  ],
+  "budget": {
+    "target": 3200,
+    "notes": "Exact 62-vertex BAG footprint with 2 courtyard holes for Stadsloket Nieuw-West (Osdorpplein 946, 2022): 3-storey pale-cream brick civic podium over dark glazed ground floor with 12 regular French-balcony window axes, stepping up to a 6-storey warm brown-brick residential wing."
+  },
+  "walls": [
+    {
+      "tag": "w01-72",
+      "facing": "E",
+      "bearing": 72,
+      "lengthM": 83.3,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002529_pano_0000_000374",
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w02-162",
+      "facing": "S",
+      "bearing": 162,
+      "lengthM": 74.2,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002837_pano_0003_000056",
+      "checked": true,
+      "items": [
+        {
+          "id": "s-cream-civic-french-balcony-facade",
+          "kind": "window-shape",
+          "description": "Three-storey pale-cream brick civic wing with dark glazed ground floor and two upper tiers of twelve regular vertical French-balcony window axes framed in warm bronze",
+          "where": "S civic facade (w02-162)",
+          "approxSizeM": [54, 12.4],
+          "plan": "modelled",
+          "seenIn": "w02-162",
+          "crop": "w02-162.jpg"
+        },
+        {
+          "id": "s-stepped-brown-brick-residential-wing",
+          "kind": "other",
+          "description": "Six-storey warm brown-brick residential wing rising above the east end of the civic podium with regular square glazed bays and recessed corner loggias",
+          "where": "E/SE stepped residential wing (w02-162)",
+          "approxSizeM": [22, 23.4],
+          "plan": "modelled",
+          "seenIn": "w02-162",
+          "crop": "w02-162.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w03-252",
+      "facing": "W",
+      "bearing": 252,
+      "lengthM": 53.3,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002397_pano_0005_000158",
+      "checked": true,
+      "items": []
+    }
+  ]
+}

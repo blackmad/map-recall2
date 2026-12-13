@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "stadsloket-zuid",
+  "pand": "0363100012090647",
+  "generated": "2026-12-13",
+  "signature": [
+    "n-concrete-waffle-grid-and-canopy",
+    "e-monumental-concrete-exoskeleton"
+  ],
+  "budget": {
+    "target": 7000,
+    "notes": "Exact 295-vertex BAG footprint for Stadsloket Zuid (President Kennedylaan 923, 2008): 6-storey monumental pale architectural concrete waffle-grid exoskeleton with deeply recessed square windows on all four faces and central ground-floor entrance canopy."
+  },
+  "walls": [
+    {
+      "tag": "w01-95",
+      "facing": "E",
+      "bearing": 95,
+      "lengthM": 47.4,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-14_11-01-54_00951",
+      "checked": true,
+      "items": [
+        {
+          "id": "e-monumental-concrete-exoskeleton",
+          "kind": "window-shape",
+          "description": "Six-storey pale architectural concrete structural waffle grid with deeply recessed square glazed bays along the long east and west elevations",
+          "where": "E and W elevations (w01-95)",
+          "approxSizeM": [96, 22],
+          "plan": "modelled",
+          "seenIn": "w01-95",
+          "crop": "w01-95.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-185",
+      "facing": "S",
+      "bearing": 185,
+      "lengthM": 40.9,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000521_pano_0001_000642",
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w03-5",
+      "facing": "N",
+      "bearing": 5,
+      "lengthM": 40.7,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-14_11-01-54_01775",
+      "checked": true,
+      "items": [
+        {
+          "id": "n-concrete-waffle-grid-and-canopy",
+          "kind": "canopy",
+          "description": "Eleven-bay pale concrete waffle-grid main facade on President Kennedylaan with central projecting entrance canopy and glazed Stadsloket lobby",
+          "where": "N main entrance facade (w03-5)",
+          "approxSizeM": [44, 22],
+          "plan": "modelled",
+          "seenIn": "w03-5",
+          "crop": "w03-5.jpg"
+        }
+      ]
+    }
+  ]
+}

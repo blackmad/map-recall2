@@ -1,0 +1,18 @@
+{
+  "id": "stadsloket-nieuw-west",
+  "countedBy": "counted from rectified panorama w02-162 (TMX7316010203-002837_pano_0003_000056, 2022-12-07)",
+  "facades": [
+    {
+      "name": "Stadsloket Nieuw-West S civic wing (162°)",
+      "bearing": 162,
+      "photo": "artifacts/landmark-briefs/stadsloket-nieuw-west/w02-162.jpg",
+      "alongM": [0.5, 55.7],
+      "heightM": [3.8, 11.4],
+      "rows": [12, 12],
+      "columns": 12,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Twelve symmetrical French-balcony window axes across the two upper civic storeys along the 56.4 m south facade."
+    }
+  ]
+}

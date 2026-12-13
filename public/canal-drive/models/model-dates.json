@@ -337,8 +337,8 @@
       "dateSource": "asset-update"
     },
     "amsterdams-lyceum": {
-      "updatedAt": "2026-11-29T02:38:10.915Z",
-      "version": "8fe5dc825485f631",
+      "updatedAt": "2026-12-13T19:09:29.865Z",
+      "version": "2327732154ef19d3",
       "dateSource": "asset-update"
     },
     "amsterdams-lyceum.lod1": {
@@ -422,8 +422,8 @@
       "dateSource": "asset-update"
     },
     "apollohal": {
-      "updatedAt": "2026-12-13T16:13:31.622Z",
-      "version": "ccfb76189e6d6532",
+      "updatedAt": "2026-12-13T19:09:29.876Z",
+      "version": "3c208b5cb39576f5",
       "dateSource": "asset-update"
     },
     "apollohal.lod1": {
@@ -4437,8 +4437,8 @@
       "dateSource": "asset-update"
     },
     "heineken-experience-amsterdam": {
-      "updatedAt": "2026-10-13T14:29:38.910Z",
-      "version": "5faf5b6d479c4a92",
+      "updatedAt": "2026-12-13T19:09:29.820Z",
+      "version": "ed859c74479852cd",
       "dateSource": "asset-update"
     },
     "heineken-experience-amsterdam.lod1": {
@@ -7941,6 +7941,11 @@
       "version": "a730d2fb627f2ef8",
       "dateSource": "asset-update"
     },
+    "oba-buitenveldert": {
+      "updatedAt": "2026-12-13T19:14:04.169Z",
+      "version": "86d07c927cc02483",
+      "dateSource": "asset-update"
+    },
     "oba-ijburg": {
       "updatedAt": "2026-12-13T18:58:17.295Z",
       "version": "b5c761a2827872ce",
@@ -10564,6 +10569,16 @@
     "stadsbank-van-lening.lod2": {
       "updatedAt": "2026-12-13T16:13:35.178Z",
       "version": "0cfb42d2b0b83ee4",
+      "dateSource": "asset-update"
+    },
+    "stadsloket-nieuw-west": {
+      "updatedAt": "2026-12-13T19:14:04.183Z",
+      "version": "c3c5a88e04d947e4",
+      "dateSource": "asset-update"
+    },
+    "stadsloket-zuid": {
+      "updatedAt": "2026-12-13T19:18:18.856Z",
+      "version": "c90a4082dad6e356",
       "dateSource": "asset-update"
     },
     "stadsschouwburg": {

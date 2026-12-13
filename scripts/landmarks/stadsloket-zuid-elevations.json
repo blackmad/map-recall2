@@ -1,0 +1,18 @@
+{
+  "id": "stadsloket-zuid",
+  "countedBy": "counted from rectified panorama w03-5 (recording_2025-07-14_11-01-54_01775, 2025-07-14)",
+  "facades": [
+    {
+      "name": "Stadsloket Zuid N facade (5°)",
+      "bearing": 5,
+      "photo": "artifacts/landmark-briefs/stadsloket-zuid/w03-5.jpg",
+      "alongM": [1.5, 45.7],
+      "heightM": [3.5, 21.8],
+      "rows": [11, 11, 11, 11, 11],
+      "columns": 11,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Eleven regular concrete waffle-grid bays across the five upper storeys above the President Kennedylaan entrance."
+    }
+  ]
+}
