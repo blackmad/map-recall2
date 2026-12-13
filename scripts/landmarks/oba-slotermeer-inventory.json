@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "oba-slotermeer",
+  "pand": "0363100012241007",
+  "generated": "2026-12-13",
+  "signature": [
+    "n-panoramic-library-windows-and-stepped-wing",
+    "n-taupe-brick-upper-storeys"
+  ],
+  "budget": {
+    "target": 2600,
+    "notes": "Exact BAG footprint with interior courtyard hole for OBA Slotermeer / De Honingraat (Slotermeerlaan 103, 2013): stepped taupe-grey brick cultural & residential block (19.3 m main / 25.3 m 6-storey east wing) with tall 1st-floor white-framed panoramic library glazing and regular upper residential windows."
+  },
+  "walls": [
+    {
+      "tag": "w01-195",
+      "facing": "S",
+      "bearing": 195,
+      "lengthM": 51.5,
+      "evidence": "inferred",
+      "panoId": null,
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w02-15",
+      "facing": "N",
+      "bearing": 15,
+      "lengthM": 51.5,
+      "evidence": "photo",
+      "panoId": "recording_2025-10-02_10-04-24_02697",
+      "checked": true,
+      "items": [
+        {
+          "id": "n-panoramic-library-windows-and-stepped-wing",
+          "kind": "window-shape",
+          "description": "Tall 1st-floor panoramic library windows in crisp white frames below a stepped 6-storey left wing and 4-storey main right wing in taupe-grey brick",
+          "where": "N main street facade (w02-15)",
+          "approxSizeM": [48, 25],
+          "plan": "modelled",
+          "seenIn": "w02-15",
+          "crop": "w02-15.jpg"
+        },
+        {
+          "id": "n-taupe-brick-upper-storeys",
+          "kind": "window-shape",
+          "description": "Regular horizontal rows of deeply recessed rectangular residential windows with pale grey-green frames across the upper taupe-grey brick storeys",
+          "where": "N upper storeys (w02-15)",
+          "approxSizeM": [48, 12],
+          "plan": "modelled",
+          "seenIn": "w02-15",
+          "crop": "w02-15.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w03-105",
+      "facing": "E",
+      "bearing": 105,
+      "lengthM": 38.4,
+      "evidence": "photo",
+      "panoId": "recording_2025-06-17_12-33-25_00059",
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w04-285",
+      "facing": "W",
+      "bearing": 285,
+      "lengthM": 38.4,
+      "evidence": "inferred",
+      "panoId": null,
+      "checked": true,
+      "items": []
+    }
+  ]
+}

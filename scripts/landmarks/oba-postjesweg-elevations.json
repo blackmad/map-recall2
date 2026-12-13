@@ -1,0 +1,18 @@
+{
+  "id": "oba-postjesweg",
+  "countedBy": "counted from rectified panorama w03-180 (2025_10_01_11_11_11_00471, 2025-10-01)",
+  "facades": [
+    {
+      "name": "OBA Postjesweg S upper tower grid (180°)",
+      "bearing": 180,
+      "photo": "artifacts/landmark-briefs/oba-postjesweg/w03-180.jpg",
+      "alongM": [1.0, 44.2],
+      "heightM": [20.0, 39.2],
+      "rows": [8, 8, 8, 8, 8, 8],
+      "columns": 8,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Eight regular vertical window axes across the upper 5 tower storeys above the 4-storey central glass atrium."
+    }
+  ]
+}

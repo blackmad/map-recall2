@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "spinoza20first",
+  "pand": "0363100012253721",
+  "generated": "2026-12-13",
+  "signature": [
+    "ene-concrete-modular-grid-and-stepped-4th-storey",
+    "ene-double-height-central-entrance-portal"
+  ],
+  "budget": {
+    "target": 4600,
+    "notes": "Exact BAG footprint for Spinoza20first (H.J.E. Wenckebachweg 44, 2022): pale architectural concrete 3-storey modular frame grid stepping up to a 4-storey north-east wing (17.6 m) with dark charcoal roof fascia, alternating window and grey louver bays, and double-height central entrance stair-hall."
+  },
+  "walls": [
+    {
+      "tag": "w01-62",
+      "facing": "E",
+      "bearing": 62,
+      "lengthM": 76.9,
+      "evidence": "photo",
+      "panoId": "recording_2025-06-26_09-25-50_03443",
+      "checked": true,
+      "items": [
+        {
+          "id": "ene-concrete-modular-grid-and-stepped-4th-storey",
+          "kind": "window-shape",
+          "description": "Three-storey pale architectural concrete modular grid stepping up to a fourth storey on the right half with dark charcoal roof fascia and regular window-plus-louver bays",
+          "where": "ENE main facade (w01-62)",
+          "approxSizeM": [76, 17.6],
+          "plan": "modelled",
+          "seenIn": "w01-62",
+          "crop": "w01-62.jpg"
+        },
+        {
+          "id": "ene-double-height-central-entrance-portal",
+          "kind": "other",
+          "description": "Double-height recessed central entrance stair-hall portal interrupting the ground and first floors of the concrete grid",
+          "where": "ENE centre (w01-62)",
+          "approxSizeM": [13, 7.6],
+          "plan": "modelled",
+          "seenIn": "w01-62",
+          "crop": "w01-62.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-242",
+      "facing": "W",
+      "bearing": 242,
+      "lengthM": 63.7,
+      "evidence": "inferred",
+      "panoId": null,
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w03-152",
+      "facing": "S",
+      "bearing": 152,
+      "lengthM": 33.8,
+      "evidence": "inferred",
+      "panoId": null,
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w04-332",
+      "facing": "N",
+      "bearing": 332,
+      "lengthM": 33.8,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000250_pano_0001_000350",
+      "checked": true,
+      "items": []
+    }
+  ]
+}

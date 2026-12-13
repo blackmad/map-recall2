@@ -316028,6 +316028,684 @@
       "triangles": 3832,
       "bytes": 60900,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "oba-slotermeer": {
+      "id": "oba-slotermeer",
+      "name": "OBA Slotermeer (De Honingraat)",
+      "landmarkId": "library-oba-slotermeer",
+      "modelUrl": "./models/oba-slotermeer.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012241007"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.81973166,
+          52.3793429
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 60,
+        "widthMetres": 50
+      },
+      "surveyed": {
+        "anchor": [
+          4.81973166,
+          52.3793429
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012241007 ring (RD, PDOK BAG WFS, CC0) in native east/south metres (scripts/landmarks/oba-slotermeer-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 25.2,
+      "bagYear": 2013,
+      "measuredOverrides": true,
+      "materialOverrides": {
+        "brick": "#7b776c",
+        "stone": "#e4e3dc",
+        "glass": "#4e6472",
+        "slate": "#55585e"
+      },
+      "attribution": {
+        "title": "OBA Slotermeer / De Honingraat, Slotermeerlaan 103 (2013 library & residential block)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012241007",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012241007 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": [
+        [
+          32.053,
+          5.237
+        ],
+        [
+          35.767,
+          -8.869
+        ],
+        [
+          32.786,
+          -9.632
+        ],
+        [
+          -14.019,
+          -22.071
+        ],
+        [
+          -15.32,
+          -17.152
+        ],
+        [
+          -17.245,
+          -9.877
+        ],
+        [
+          -17.479,
+          -8.991
+        ],
+        [
+          -20.1,
+          0.919
+        ],
+        [
+          -21.203,
+          5.088
+        ],
+        [
+          -23.836,
+          15.044
+        ],
+        [
+          2.645,
+          22.064
+        ],
+        [
+          25.956,
+          28.243
+        ]
+      ],
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -23.836000442504883,
+          7.629394644936838e-7,
+          -22.070999145507812
+        ],
+        "max": [
+          35.766998291015625,
+          25.200000762939453,
+          28.243000030517578
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.81973166,
+          52.3793429
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 59.60299873352051,
+        "heightMetres": 25.19999999999999,
+        "depthMetres": 50.31399917602539,
+        "depthCoverage": 1.0062799835205078
+      },
+      "triangles": 1784,
+      "bytes": 33188,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "oba-postjesweg": {
+      "id": "oba-postjesweg",
+      "name": "OBA Postjesweg (New West)",
+      "landmarkId": "library-oba-postjesweg",
+      "modelUrl": "./models/oba-postjesweg.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012248844"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.83532282,
+          52.36453038
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 45,
+        "widthMetres": 48
+      },
+      "surveyed": {
+        "anchor": [
+          4.83532282,
+          52.36453038
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012248844 ring (RD, PDOK BAG WFS, CC0) in native east/south metres (scripts/landmarks/oba-postjesweg-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 39.8,
+      "bagYear": 2019,
+      "measuredOverrides": true,
+      "materialOverrides": {
+        "brick": "#4c4846",
+        "stone": "#e8e6e1",
+        "glass": "#587282",
+        "slate": "#55585e",
+        "red": "#b52a24",
+        "gold": "#c9a456"
+      },
+      "attribution": {
+        "title": "OBA Postjesweg / New West, Postjesweg 340 (2019 library & residential tower)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012248844",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012248844 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": [
+        [
+          -22.253,
+          -17.772
+        ],
+        [
+          -22.237,
+          -12.195
+        ],
+        [
+          -22.235,
+          -11.197
+        ],
+        [
+          -22.219,
+          -5.491
+        ],
+        [
+          -22.218,
+          -4.493
+        ],
+        [
+          -22.205,
+          1.204
+        ],
+        [
+          -22.204,
+          2.202
+        ],
+        [
+          -22.184,
+          7.902
+        ],
+        [
+          -22.183,
+          8.9
+        ],
+        [
+          -22.168,
+          14.597
+        ],
+        [
+          -22.167,
+          15.595
+        ],
+        [
+          -22.153,
+          21.29
+        ],
+        [
+          -22.152,
+          22.288
+        ],
+        [
+          -22.138,
+          27.85
+        ],
+        [
+          -22.138,
+          28.863
+        ],
+        [
+          -21.126,
+          28.859
+        ],
+        [
+          -16.071,
+          28.853
+        ],
+        [
+          -15.075,
+          28.85
+        ],
+        [
+          -10.007,
+          28.838
+        ],
+        [
+          -9.011,
+          28.836
+        ],
+        [
+          -3.616,
+          28.813
+        ],
+        [
+          -2.619,
+          28.811
+        ],
+        [
+          2.782,
+          28.802
+        ],
+        [
+          3.785,
+          28.801
+        ],
+        [
+          9.178,
+          28.789
+        ],
+        [
+          10.18,
+          28.792
+        ],
+        [
+          15.235,
+          28.779
+        ],
+        [
+          16.23,
+          28.773
+        ],
+        [
+          21.298,
+          28.749
+        ],
+        [
+          22.299,
+          28.751
+        ],
+        [
+          22.295,
+          27.739
+        ],
+        [
+          22.279,
+          22.195
+        ],
+        [
+          22.274,
+          21.198
+        ],
+        [
+          22.27,
+          15.503
+        ],
+        [
+          22.265,
+          14.507
+        ],
+        [
+          22.242,
+          8.796
+        ],
+        [
+          22.238,
+          7.8
+        ],
+        [
+          22.217,
+          2.105
+        ],
+        [
+          22.213,
+          1.109
+        ],
+        [
+          22.199,
+          -4.589
+        ],
+        [
+          22.195,
+          -5.585
+        ],
+        [
+          22.18,
+          -11.295
+        ],
+        [
+          22.175,
+          -12.292
+        ],
+        [
+          22.155,
+          -17.851
+        ],
+        [
+          22.157,
+          -18.85
+        ],
+        [
+          21.157,
+          -18.846
+        ],
+        [
+          21.157,
+          -18.792
+        ],
+        [
+          16.111,
+          -18.784
+        ],
+        [
+          16.111,
+          -18.838
+        ],
+        [
+          15.107,
+          -18.839
+        ],
+        [
+          15.107,
+          -18.785
+        ],
+        [
+          10.001,
+          -18.769
+        ],
+        [
+          10.001,
+          -18.823
+        ],
+        [
+          8.996,
+          -18.824
+        ],
+        [
+          8.996,
+          -18.77
+        ],
+        [
+          3.657,
+          -18.755
+        ],
+        [
+          3.657,
+          -18.809
+        ],
+        [
+          2.779,
+          -18.81
+        ],
+        [
+          2.652,
+          -18.81
+        ],
+        [
+          2.652,
+          -18.756
+        ],
+        [
+          -2.735,
+          -18.742
+        ],
+        [
+          -2.735,
+          -18.796
+        ],
+        [
+          -3.236,
+          -18.796
+        ],
+        [
+          -3.74,
+          -18.797
+        ],
+        [
+          -3.74,
+          -18.743
+        ],
+        [
+          -9.092,
+          -18.731
+        ],
+        [
+          -9.092,
+          -18.785
+        ],
+        [
+          -10.097,
+          -18.786
+        ],
+        [
+          -10.097,
+          -18.732
+        ],
+        [
+          -15.197,
+          -18.721
+        ],
+        [
+          -15.197,
+          -18.775
+        ],
+        [
+          -16.202,
+          -18.776
+        ],
+        [
+          -16.202,
+          -18.723
+        ],
+        [
+          -21.256,
+          -18.713
+        ],
+        [
+          -21.256,
+          -18.771
+        ],
+        [
+          -22.251,
+          -18.766
+        ]
+      ],
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -22.59000015258789,
+          -1.9073486612342094e-7,
+          -19.219999313354492
+        ],
+        "max": [
+          22.6299991607666,
+          39.79999923706055,
+          29.199621200561523
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.83532282,
+          52.36453038
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 48.419620513916016,
+        "heightMetres": 39.79999942779541,
+        "depthMetres": 45.21999931335449,
+        "depthCoverage": 0.9420833190282186
+      },
+      "triangles": 5004,
+      "bytes": 73404,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "spinoza20first": {
+      "id": "spinoza20first",
+      "name": "Spinoza20first",
+      "landmarkId": "school-spinoza20first",
+      "modelUrl": "./models/spinoza20first.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012253721"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.925789,
+          52.33613116
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 83,
+        "widthMetres": 116
+      },
+      "surveyed": {
+        "anchor": [
+          4.925789,
+          52.33613116
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012253721 ring (RD, PDOK BAG WFS, CC0) in native east/south metres (scripts/landmarks/spinoza20first-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.4,
+      "bagYear": 2022,
+      "measuredOverrides": true,
+      "materialOverrides": {
+        "concrete": "#cfd1cc",
+        "stone": "#e1e3de",
+        "glass": "#4b606e",
+        "slate": "#45494e"
+      },
+      "attribution": {
+        "title": "Spinoza20first, H.J.E. Wenckebachweg 44 (2022 secondary school)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012253721",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012253721 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": [
+        [
+          -52.535,
+          -47.72
+        ],
+        [
+          -22.581,
+          8.41
+        ],
+        [
+          -25.86,
+          10.156
+        ],
+        [
+          -15.351,
+          29.847
+        ],
+        [
+          -12.078,
+          28.104
+        ],
+        [
+          0.657,
+          51.955
+        ],
+        [
+          30.317,
+          36.152
+        ],
+        [
+          30.449,
+          36.081
+        ],
+        [
+          27.234,
+          30.053
+        ],
+        [
+          21.641,
+          19.564
+        ],
+        [
+          23.01,
+          18.834
+        ],
+        [
+          14.859,
+          3.547
+        ],
+        [
+          13.489,
+          4.278
+        ],
+        [
+          11.462,
+          0.479
+        ],
+        [
+          6.678,
+          -8.493
+        ],
+        [
+          4.452,
+          -12.666
+        ],
+        [
+          1.3,
+          -18.576
+        ],
+        [
+          -2.338,
+          -25.399
+        ],
+        [
+          -8.849,
+          -37.599
+        ],
+        [
+          -22.72,
+          -63.637
+        ],
+        [
+          -23.238,
+          -63.36
+        ]
+      ],
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -52.53499984741211,
+          1.9073486612342094e-7,
+          -63.637001037597656
+        ],
+        "max": [
+          30.448999404907227,
+          18.399999618530273,
+          51.95500183105469
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.925789,
+          52.33613116
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 115.59200286865234,
+        "heightMetres": 18.399999427795407,
+        "depthMetres": 82.98399925231934,
+        "depthCoverage": 0.7153793038993046
+      },
+      "triangles": 3188,
+      "bytes": 53936,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

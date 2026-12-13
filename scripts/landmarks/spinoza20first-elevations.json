@@ -1,0 +1,18 @@
+{
+  "id": "spinoza20first",
+  "countedBy": "counted from rectified panorama w01-62 (recording_2025-06-26_09-25-50_03443, 2025-06-26)",
+  "facades": [
+    {
+      "name": "Spinoza20first ENE 2nd-floor modular bays (62°)",
+      "bearing": 62,
+      "photo": "artifacts/landmark-briefs/spinoza20first/w01-62.jpg",
+      "alongM": [36.5, 113.5],
+      "heightM": [8.4, 12.6],
+      "rows": [18],
+      "columns": 18,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Eighteen regular concrete-framed window bays along the continuous 2nd-floor band of the 76.9 m ENE facade."
+    }
+  ]
+}

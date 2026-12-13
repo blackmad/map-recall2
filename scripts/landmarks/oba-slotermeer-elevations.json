@@ -1,0 +1,18 @@
+{
+  "id": "oba-slotermeer",
+  "countedBy": "counted from rectified panorama w02-15 (recording_2025-10-02_10-04-24_02697, 2025-10-02)",
+  "facades": [
+    {
+      "name": "OBA Slotermeer N upper storeys (15°)",
+      "bearing": 15,
+      "photo": "artifacts/landmark-briefs/oba-slotermeer/w02-15.jpg",
+      "alongM": [3.2, 51.6],
+      "heightM": [8.6, 17.8],
+      "rows": [11, 11],
+      "columns": 11,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Eleven regular window axes across the 2nd and 3rd upper residential storeys above the 1st-floor panoramic library windows."
+    }
+  ]
+}

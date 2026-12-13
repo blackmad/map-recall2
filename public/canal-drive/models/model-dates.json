@@ -7966,6 +7966,16 @@
       "version": "f7c20e18a5a45851",
       "dateSource": "asset-update"
     },
+    "oba-postjesweg": {
+      "updatedAt": "2026-12-13T19:29:07.900Z",
+      "version": "9dd87ee359c095a7",
+      "dateSource": "asset-update"
+    },
+    "oba-slotermeer": {
+      "updatedAt": "2026-12-13T19:26:29.282Z",
+      "version": "9630d681524ac5b8",
+      "dateSource": "asset-update"
+    },
     "oba-spaarndammerbuurt": {
       "updatedAt": "2026-11-19T17:49:36.881Z",
       "version": "cd682a003e8dede8",
@@ -10319,6 +10329,11 @@
     "spinoza-standbeeld.lod2": {
       "updatedAt": "2026-11-22T16:06:21.132Z",
       "version": "40572fb11184006a",
+      "dateSource": "asset-update"
+    },
+    "spinoza20first": {
+      "updatedAt": "2026-12-13T19:26:29.347Z",
+      "version": "7810af3beb7cd7fb",
       "dateSource": "asset-update"
     },
     "splendor": {

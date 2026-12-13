@@ -1,5 +1,5 @@
 {
-  "toolchain": "f45e1af94c86e1aaab61d350f4c63a3ef234e9501f410476668057d90fb01b9c",
+  "toolchain": "dc4abab87400866fed8853e5dab11c3665bd170635881ce754911ca1048e8273",
   "models": {
     "abn-amro-hoofdkantoor": "a2bf839fb604c5596d68667f5550b52b9128f10bab69f585ce9d4ddbf90eb04d",
     "academie-theater-dans": "62f33256f5850e38cb25cc0d0088b439af30a71406639a2c650a177f4d45a031",
@@ -546,6 +546,8 @@
     "oba-buitenveldert": "06afb1da02a6c080d2ece4aa9e9fd6350d9f4462ecd4d69117f4636c7331eb61",
     "oba-ijburg": "4c90b544bb9f4e01c2722ad71f8bb29a59af3a63765aad808f8b77aa41473557",
     "oba-oosterdok": "5f2aa7e7930577684175e480aad221f7b8a91e2bc68270b4ac90dc84c8d99041",
+    "oba-postjesweg": "303a1bfd85ad124ac97e5b678c131b0a5fecd06d71072e26091dae3c6705fbc1",
+    "oba-slotermeer": "4c68f52ab332a008f22eba7c9b05bc6445cf402908b8eeb01a69ab8f3df76228",
     "oba-spaarndammerbuurt": "3e01657f46fd2271413219c63989d0c699bec571537c635225087952246b4a46",
     "oba-staatsliedenbuurt": "9b39531f20736a4ab39de766ac6e688a8d54ff068f64f8919c2c9a3b0391fd32",
     "obrechtkerk": "3ab3e0adb2b1413d0319052cd955dca752819db7c756d3438b49c76e736f4560",
@@ -706,6 +708,7 @@
     "spiegelhof": "4b5ed6a6ab6679f65a7b5d5bb691e59a7b5ed4f068c36f8c267b13bfea334be5",
     "spinoza-lyceum": "c1e97f073bef2d48cab7dc80f141d2c62c4958f80707da864139624948dc775b",
     "spinoza-standbeeld": "e93c05b58c388f8be90861622eab5de1427a5561d1fe1bb521fc57cbb24997e6",
+    "spinoza20first": "1bc253f4e7bd0b2e4d3ab241865ed3c89beb90b678aa990be89ccc62111b2747",
     "splendor": "9d1c168d6981af128677bd6ccddea16efb6dc23f32ddc94035c580c44599f0d3",
     "sportfondsenbad-oost": "6aad426367b68981f38cc7ce9b84346ae45eda7cc33be800ac22dce37a96d232",
     "sportplaza-mercator": "aa219fbdb3f429551a1238b299da08c2a8f63721a219b081ab509f5e0237ca42",

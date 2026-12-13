@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "oba-postjesweg",
+  "pand": "0363100012248844",
+  "generated": "2026-12-13",
+  "signature": [
+    "s-four-storey-central-glass-atrium",
+    "s-white-concrete-grid-dark-brick-tower"
+  ],
+  "budget": {
+    "target": 4800,
+    "notes": "Exact BAG footprint for OBA Postjesweg / New West (Postjesweg 340, 2019): pale precast concrete structural grid framing dark charcoal-brown brick infill with vertical slit windows, stepped 15.5 m north wing rising to a 40.2 m south tower, and iconic 4-storey central glass atrium over the 7-bay OBA retail ground floor."
+  },
+  "walls": [
+    {
+      "tag": "w01-270",
+      "facing": "W",
+      "bearing": 270,
+      "lengthM": 47.6,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000535_pano_0000_006204",
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w02-90",
+      "facing": "E",
+      "bearing": 90,
+      "lengthM": 47.6,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002083_pano_0000_002891",
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w03-180",
+      "facing": "S",
+      "bearing": 180,
+      "lengthM": 44.4,
+      "evidence": "photo",
+      "panoId": "2025_10_01_11_11_11_00471",
+      "checked": true,
+      "items": [
+        {
+          "id": "s-four-storey-central-glass-atrium",
+          "kind": "window-shape",
+          "description": "Monumental four-storey full-glass central atrium window spanning the middle bays of the Postjesweg south front above the glazed OBA & New West retail ground floor",
+          "where": "S main Postjesweg facade (w03-180)",
+          "approxSizeM": [16.5, 14.5],
+          "plan": "modelled",
+          "seenIn": "w03-180",
+          "crop": "w03-180.jpg"
+        },
+        {
+          "id": "s-white-concrete-grid-dark-brick-tower",
+          "kind": "other",
+          "description": "Pale precast concrete structural exoskeleton grid over dark charcoal-brown brick infill panels with regular tall vertical window slits rising to 40 m",
+          "where": "S tower and flanking bays (w03-180)",
+          "approxSizeM": [44, 40],
+          "plan": "modelled",
+          "seenIn": "w03-180",
+          "crop": "w03-180.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w04-0",
+      "facing": "N",
+      "bearing": 0,
+      "lengthM": 43.5,
+      "evidence": "photo",
+      "panoId": "2025_10_01_11_11_11_00313",
+      "checked": true,
+      "items": []
+    }
+  ]
+}
