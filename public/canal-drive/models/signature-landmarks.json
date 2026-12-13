@@ -14424,14 +14424,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -31.598173141479492,
+          -28.365234375,
           -3.814697322468419e-7,
-          -20.178213119506836
+          -25.707242965698242
         ],
         "max": [
-          37.2844123840332,
+          24.94484519958496,
           40.349998474121094,
-          21.906097412109375
+          26.61064338684082
         ]
       },
       "placement": {
@@ -14445,25 +14445,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 68.8825855255127,
+        "widthMetres": 53.31007957458496,
         "heightMetres": 40.349998855590826,
-        "depthMetres": 42.08431053161621,
-        "depthCoverage": 0.6813907619431838
+        "depthMetres": 52.31788635253906,
+        "depthCoverage": 0.8470834853818484
       },
-      "triangles": 19868,
-      "bytes": 233480,
+      "triangles": 19484,
+      "bytes": 231952,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9d693c1565161b91",
+        "sourceHash": "1f907455a25829cb",
         "buildVersion": 2,
-        "bytes": 63216,
-        "triangles": 3010
+        "bytes": 65036,
+        "triangles": 2981
       },
       "lod2": {
-        "sourceHash": "9d693c1565161b91",
+        "sourceHash": "1f907455a25829cb",
         "buildVersion": 6,
-        "bytes": 10944,
-        "triangles": 397
+        "bytes": 11112,
+        "triangles": 388
       }
     },
     "petruskerk": {

@@ -2216,15 +2216,15 @@
   }
  },
  "sint-agneskerk": {
-  "sourceHash": "9d693c1565161b91",
+  "sourceHash": "1f907455a25829cb",
   "buildVersion": 2,
-  "bytes": 63216,
-  "triangles": 3010,
+  "bytes": 65036,
+  "triangles": 2981,
   "lod2": {
-   "sourceHash": "9d693c1565161b91",
+   "sourceHash": "1f907455a25829cb",
    "buildVersion": 6,
-   "bytes": 10944,
-   "triangles": 397
+   "bytes": 11112,
+   "triangles": 388
   }
  },
  "petruskerk": {
