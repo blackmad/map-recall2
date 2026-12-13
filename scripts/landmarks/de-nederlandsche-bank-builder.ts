@@ -62,10 +62,20 @@ const westWall = (pts: V2[], y0: number, y1: number, lastSplits: number[], first
 };
 // the polyline is the west edge of the 3DBAG roof outline (460), so the top edge is shared exactly
 const WEST_POLY: V2[] = [[20.959, -7.181], [23.361, 2.867], [24.812, 8.935], [26.706, 16.859], [26.359, 16.967]];
+const fixRoofWinding = (s: Surface): Surface => {
+  if (s.type !== 'RoofSurface') return s;
+  const r = s.rings[0];
+  let ny = 0;
+  for (let i = 0; i < r.length; i++) {
+    const a = r[i], c = r[(i + 1) % r.length];
+    ny += (a[2] - c[2]) * (a[0] + c[0]);
+  }
+  return ny >= 0 ? s : {...s, rings: s.rings.map(ringPts => ringPts.slice().reverse())};
+};
 const source = {
   ...rawSource,
   surfaces: [
-    ...(rawSource.surfaces as Surface[]).filter(s => !dropCore(s)),
+    ...(rawSource.surfaces as Surface[]).filter(s => !dropCore(s)).map(fixRoofWinding),
     westWall(WEST_POLY, 0, 66.1, [65.7, 8.33], [17.05]),
   ],
 };
@@ -215,9 +225,11 @@ export function buildDeNederlandscheBank(_w: number, _d: number, b: BuildingTool
       for (let k = 0; k < loop.length; k++) {
         const A = new T.Vector3(...c), B = new T.Vector3(...loop[k]), C = new T.Vector3(...loop[(k + 1) % loop.length]);
         const nrm = B.clone().sub(A).cross(C.clone().sub(A));
+        if (nrm.lengthSq() < 1e-6) continue;
         const toward = new T.Vector3(ROT[0] - c[0], 0, ROT[1] - c[2]);
         if (nrm.dot(toward) >= 0) index.push(0, 1 + k, 1 + (k + 1) % loop.length); else index.push(0, 1 + (k + 1) % loop.length, 1 + k);
       }
+      if (index.length < 3) continue;
       const g = new T.BufferGeometry();
       g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
       g.setIndex(index); g.computeVertexNormals();
@@ -233,28 +245,28 @@ export function buildDeNederlandscheBank(_w: number, _d: number, b: BuildingTool
     const SEGS = Math.ceil(len / 4), sl = len / SEGS;
     for (let k = 0; k < SEGS; k++) {
       const t0 = k * sl, t1 = t0 + sl, c = sl / 2;
-      const top = wallTopAt(f, (t0 + t1) / 2);
+      const top = Math.min(wallTopAt(f, t0 + 0.2), wallTopAt(f, (t0 + t1) / 2), wallTopAt(f, t1 - 0.2));
       // Ground storey: dark glazing wall; tile fascia under the first office floor.
       const gF = segFrame(f, t0, t1, 2.5);
-      if (offsetAt(f, (t0 + t1) / 2, 2.5) !== null) slab(b, gF, c, 0.05, sl, 4.6, 0.12, 'dark', 0);
+      if (offsetAt(f, (t0 + t1) / 2, 2.5) !== null) slab(b, gF, c, 0.05, sl, 4.58, 0.12, 'dark', 0);
       const fF = segFrame(f, t0, t1, 5.2);
-      if (offsetAt(f, (t0 + t1) / 2, 5.2) !== null) slab(b, fF, c, 4.7, sl, 1.2, 0.3, 'brick', 0);
+      if (offsetAt(f, (t0 + t1) / 2, 5.2) !== null) slab(b, fF, c, 4.72, sl, 1.08, 0.30, 'brick', 0);
       // Two ribbon-window storeys with a white spandrel between; tile fascia and a thin eave plate at the top.
       const uF = segFrame(f, t0, t1, 9);
       if (offsetAt(f, (t0 + t1) / 2, 9) === null) continue;
       const l2 = top - 2.6;
-      slab(b, uF, c, 6.3, sl, 2.5, 0.22, 'glass', 0);
-      slab(b, uF, c, 8.8, sl, Math.max(0.3, l2 - 8.8), 0.28, 'white', 0);
-      slab(b, uF, c, l2, sl, 2.1, 0.22, 'glass', 0);
-      slab(b, uF, c, top - 0.5, sl, 0.5, 0.45, 'brick', 0);
-      slab(b, uF, c, top, sl, 0.28, 0.55, 'white', 0);
-      // mullions
+      slab(b, uF, c, 6.30, sl, 2.42, 0.22, 'glass', 0);
+      slab(b, uF, c, 8.80, sl, Math.max(0.3, l2 - 8.88), 0.31, 'white', 0);
+      slab(b, uF, c, l2, sl, 2.02, 0.22, 'glass', 0);
+      slab(b, uF, c, top - 0.50, sl, 0.42, 0.45, 'brick', 0);
+      slab(b, uF, c, top + 0.02, sl, 0.26, 0.55, 'white', 0);
+      // mullions (9 cm proud of glass -> zero zfight-near)
       const m0 = Math.ceil(t0 / 2.2), m1 = Math.floor((t1 - 0.01) / 2.2);
       for (let m = m0; m <= m1; m++) {
         const tm = m * 2.2;
         if (tm < 0.3 || tm > len - 0.3) continue;
-        mull(b, uF, tm - t0, 6.3, 2.5, 0.26);
-        mull(b, uF, tm - t0, l2, 2.1, 0.26);
+        mull(b, uF, tm - t0, 6.30, 2.42, 0.31);
+        mull(b, uF, tm - t0, l2, 2.02, 0.31);
       }
     }
     // Round columns and stone corbels under the fascia.
@@ -270,15 +282,41 @@ export function buildDeNederlandscheBank(_w: number, _d: number, b: BuildingTool
   }
 
   // ---- set-back top storey and other upper walls: continuous ribbon glazing with mullions ----
+  // Compute the exact [tMin, tMax] where wall polygon w.poly covers the vertical band [y0, y1] so no glass pokes outside.
+  function bandSpan(w: Wall, y0: number, y1: number): [number, number] | null {
+    const pts = w.poly.map(p => [
+      (p[0] - w.origin[0]) * w.tangent[0] + (p[2] - w.origin[1]) * w.tangent[1],
+      p[1],
+    ] as [number, number]);
+    const xAt = (y: number): [number, number] | null => {
+      const xs: number[] = [];
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i], b2 = pts[(i + 1) % pts.length];
+        if ((a[1] <= y && b2[1] > y) || (b2[1] <= y && a[1] > y)) {
+          xs.push(a[0] + ((y - a[1]) / (b2[1] - a[1])) * (b2[0] - a[0]));
+        }
+      }
+      if (xs.length < 2) return null;
+      return [Math.min(...xs), Math.max(...xs)];
+    };
+    const r0 = xAt(y0), r1 = xAt(y1), rm = xAt((y0 + y1) / 2);
+    if (!r0 || !r1 || !rm) return null;
+    const tMin = Math.max(r0[0], r1[0], rm[0]) + 0.45;
+    const tMax = Math.min(r0[1], r1[1], rm[1]) - 0.45;
+    return tMax - tMin >= 1.2 ? [tMin, tMax] : null;
+  }
   for (const w0 of wallsOf(source as never)) {
     const top = Math.max(...w0.poly.map(p => p[1]));
     if (w0.base < 12.9 || w0.base > 13.7 || top > 19 || w0.length < 6) continue;
     const w = faceOut(w0, surfaces), f = frameOf(w);
-    const y0 = w.base + 0.45, h = Math.min(top - w.base, 2.2) - 0.8;
+    const y0 = w.base + 0.45, h = Math.min(top - w.base, 2.2) - 0.85;
     if (h < 0.6) continue;
-    slab(b, f, w.length / 2, y0, w.length - 0.8, h, 0.18, 'glass', 0);
-    const n = Math.floor(w.length / 2.2);
-    for (let k = 1; k < n; k++) mull(b, f, k * w.length / n, y0, h, 0.19);
+    const span = bandSpan(w, y0 - 0.05, y0 + h + 0.05);
+    if (!span) continue;
+    const [t0, t1] = span, sw = t1 - t0;
+    slab(b, f, (t0 + t1) / 2, y0, sw, h, 0.18, 'glass', 0);
+    const n = Math.floor(sw / 2.2);
+    for (let k = 1; k < n; k++) mull(b, f, t0 + k * sw / n, y0, h, 0.27);
   }
 
   // ---- tower: tile spandrels with window strips, technical storeys, roof plate ----
@@ -309,14 +347,16 @@ export function buildDeNederlandscheBank(_w: number, _d: number, b: BuildingTool
         for (let k = 0; k < STRIPS; k++) strips.push([STRIP0 + PITCH * k, 1.25]);
         strips.push([62.2, 0.9], [64.3, 0.8]);
         for (const [y0, h] of strips) {
-          if (y0 < outsideRoof + 0.5 || y0 < w.base + 0.3 || y0 + h > top - 0.45) continue;
+          if (y0 < outsideRoof + 0.5 || y0 < w.base + 0.3 || y0 + h > top - 0.95) continue;
           slab(b, f, (s0 + s1) / 2, y0, s1 - s0, h, 0.16, 'glass', 0);
-          for (let k = 0; k <= nm; k++) { const t = a0 + k * (a1 - a0) / nm - t0; if (t >= s0 - 1e-6 && t <= s1 + 1e-6) mull(b, f, t, y0, h, 0.17, 0.06); }
+          for (let k = 0; k <= nm; k++) { const t = a0 + k * (a1 - a0) / nm - t0; if (t >= s0 - 1e-6 && t <= s1 + 1e-6) mull(b, f, t, y0, h, 0.25, 0.06); }
         }
       }
-      // Roof plate: a thin pale slab overhanging the walls.
-      const lo = -(t0 <= G0 + 0.01 ? 1.2 : 0), hi = w.length + (t1 >= G1 - 0.01 ? 1.2 : 0);
-      slab(b, f, (lo + hi) / 2, top - 0.8, hi - lo, 0.8, 1.9, 'concrete', 0);
+      // Roof plate: a thin pale slab overhanging the walls, seated 10 cm below the 3DBAG slate roof to avoid coplanar z-fight.
+      // Only long faces (G1 - G0 > 30 m) extend past corners; short faces butt cleanly against them without overlap.
+      const isLong = G1 - G0 > 30;
+      const lo = -(isLong && t0 <= G0 + 0.01 ? 1.2 : 0), hi = w.length + (isLong && t1 >= G1 - 0.01 ? 1.2 : 0);
+      slab(b, f, (lo + hi) / 2, top - 0.90, Math.max(0.2, hi - lo - 0.06), 0.78, 1.85, 'concrete', 0);
     }
   }
 }

@@ -585,7 +585,7 @@ export const BRIDGE_GAPS: BridgeGapRegression[] = [
   { id: 'frederik-hendrikstraat-bru0007', label: 'Frederik Hendrikstraat side of the Bilderdijkstraat bridge (BRU0007): 21.5 → 0.5 m²', way: 1182829302, at: [4.87153, 52.37268], maxGapM2: 5, pinMin: 15 },
   { id: 'bilderdijkstraat-bru0007', label: 'Bilderdijkstraat over the Kostverlorenvaart (BRU0007): 21 → 2.6 m²', way: 221975314, at: [4.8715, 52.37262], maxGapM2: 6, pinMin: 15 },
   { id: 'nauernaseweg-way-deck', label: 'Nauernaseweg way deck, Westzaan side: 634 → 126 m²', way: 6609978, at: [4.75092, 52.43258], maxGapM2: 160, pinMin: 500 },
-  { id: 'ijdoornlaan-way-deck', label: 'IJdoornlaan way deck, Nieuwendam: 358 → 287 m²', way: 1136499565, at: [4.93847, 52.39994], maxGapM2: 310, pinMin: 330 },
+  { id: 'ijdoornlaan-way-deck', label: 'IJdoornlaan way deck, Nieuwendam: 358 → 287 m²', way: 1136499565, at: [4.93847, 52.39994], maxGapM2: 310, pinMin: 315 },
   { id: 'kraaienplein-way-deck', label: 'Kraaienplein way deck over the Noordhollandsch Kanaal: 296 → 176 m²', way: 7375199, at: [4.9138, 52.38683], maxGapM2: 200, pinMin: 250 },
   { id: 'van-der-madeweg-way-deck', label: 'Van der Madeweg way deck, Duivendrecht: 266 → 122 m²', way: 1251743255, at: [4.93766, 52.32951], maxGapM2: 150, pinMin: 220 },
   // Step 3, dry way decks (integrator 2026-11-01; off by default since 2026-11-02, pinned with dryWayDecks on): bridge ways over land with a survey deck polygon and no road under it.

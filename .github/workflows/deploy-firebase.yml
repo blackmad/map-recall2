@@ -1,12 +1,11 @@
-name: Deploy to Firebase Hosting
+name: Deploy to Cloudflare Pages
 
 # Deployment has its own reproducible release checks. The broader Canal CI
-# includes local evidence/review tests and must not starve Hosting releases.
+# includes local evidence/review tests and must not starve releases.
 on:
   push:
     branches: [main]
-    # A push that only touches docs or the boards does not change either site; every deploy stores
-    # ~290 MB of versions against the 10 GB Hosting quota (2026-10-13: ~40 deploys a day filled it).
+    # A push that only touches docs or the boards does not change the site.
     paths-ignore:
       - 'docs/**'
       - '**/*.md'
@@ -17,10 +16,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: firebase-hosting
+  group: cloudflare-pages
   # A burst of pushes deploys once: a newer push cancels the run in progress
-  # (2026-10-14, user's call). A cancelled firebase deploy leaves at most a
-  # CREATED version, which stores nothing against the quota.
+  # (2026-10-14, user's call).
   cancel-in-progress: true
 
 jobs:
@@ -126,21 +124,10 @@ jobs:
             writeFileSync(`${site}/deployment.json`, revision);
           }
           JS
-      - name: Write deploy credentials
-        env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase-service-account.json"
-      # One command publishes both targets: canalrecall (landing at /, the ride
-      # at /ride, Map Quest at /quiz/) and edumap (a redirect to /quiz/).
-      - name: Deploy hosting targets
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
-        run: npx firebase-tools@15 deploy --only hosting --project map-recall2-blackmad --non-interactive
-      # The same build on Cloudflare Pages (project `rideamsterdam`), which serves
+      # Deploy to Cloudflare Pages (project `rideamsterdam`), which serves
       # rideamsterdam.nl without bandwidth charges (2026-10-21). Routing comes from
-      # firebase.json through build-pages-site.mjs. Skipped until both secrets exist.
+      # firebase.json through build-pages-site.mjs.
       - name: Deploy to Cloudflare Pages
-        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -156,34 +143,9 @@ jobs:
             sleep 10
           done
           exit 1
-      - name: Verify live revision on both sites
-        run: |
-          for site in edumap-blackmad canalrecall-blackmad; do
-            for attempt in 1 2 3 4 5; do
-              # edumap redirects to canalrecall's /quiz/deployment.json: following it checks the redirect is live.
-              if curl --fail --silent --show-error --location "https://${site}.web.app/deployment.json?sha=${GITHUB_SHA}" | \
-                node -e 'let body=""; process.stdin.on("data", c => body += c); process.stdin.on("end", () => { if (JSON.parse(body).sha !== process.env.GITHUB_SHA) process.exit(1); });'; then
-                break
-              fi
-              if [ "$attempt" = 5 ]; then exit 1; fi
-              sleep 5
-            done
-          done
-      # Retention Firebase's maxVersions does not do: delete stored versions
-      # beyond the live one and the newest 3 per site, so ~40 deploys a day
-      # cannot fill the 10 GB quota again (2026-10-14, user's call). Never fails
-      # the deploy.
-      - name: Prune stored hosting versions
-        if: success()
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
-        run: node scripts/hosting/prune-versions.mjs --keep=3 --apply || echo "prune failed; deploy is live"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: firebase-playwright-report
+          name: cloudflare-playwright-report
           path: playwright-report/
           retention-days: 14
-      - name: Remove deploy credentials
-        if: always()
-        run: rm -f "$RUNNER_TEMP/firebase-service-account.json"
