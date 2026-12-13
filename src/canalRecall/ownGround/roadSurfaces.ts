@@ -756,7 +756,7 @@ export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, 
       // over the bundled carriageway beside it, whose deck-level asphalt floated over its deck in a saw-toothed seam;
       // without banks (`?bankClimb=0`) the rule is the old one, so the A10 over the Diemen tram keeps its level.
       if (d.profile.banks && at.lateral > at.halfWidth) banked = Math.max(banked, at.z);
-      else plain = Math.max(plain, at.z);
+      else if (!d.profile.edges || at.lateral <= at.halfWidth + 0.5) plain = Math.max(plain, at.z);
     }
     return Math.max(z, inside ? plain : Math.max(plain, banked));
   };

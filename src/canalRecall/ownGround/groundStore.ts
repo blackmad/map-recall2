@@ -1077,9 +1077,13 @@ export class GroundStore {
         if (edges) { profile.edges = edges; profile.bbox = edgesBox(profile, edges); }
         if (stepSurvey) await pace('waydecks-survey-edges');
         // wayEnds: hole windows where a street crosses under the deck's way-end stretches (wayDecks.ts wayEndWindows).
-        // Not under an overFlat deck: its footprint's top and body cover the whole stretch, and a window there tore the
-        // ground open beside the quays (Haarlemmer Houttuinen frames, lane dips-deck-ends).
-        if (profile.wayEnds && !profile.overFlat) { const w = wayEndWindows(profile.wayEnds, holeCrossStations(profile, crossersIn(profile.bbox))); if (w.length) profile.under = [...(profile.under ?? []), ...w].sort((a, b) => a[0] - b[0]); }
+        // On an overFlat deck (e.g. Haarlemmer Houttuinen 7376117 over BRU0095), the dry way-end stretches are under
+        // so h=0 ground polygons (parking, footways, frontage roads) beneath or beside the viaduct stay on the ground
+        // instead of climbing to the deck; holeCarry keeps the approach road lifted at the ends.
+        if (profile.wayEnds) {
+          if (profile.overFlat) profile.under = [...(profile.under ?? []), ...profile.wayEnds].sort((a, b) => a[0] - b[0]);
+          else { const w = wayEndWindows(profile.wayEnds, holeCrossStations(profile, crossersIn(profile.bbox))); if (w.length) profile.under = [...(profile.under ?? []), ...w].sort((a, b) => a[0] - b[0]); }
+        }
         if (stepSurvey) await pace('waydecks-survey-ends');
         if (profile.under && this.options.holeCarried !== false) { const carry = holeCarry(profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox)); if (carry) profile.underCarry = carry; }
         await pace('waydecks-survey');
@@ -1146,6 +1150,7 @@ export class GroundStore {
     }
     for (const spec of DRY_OVERPASSES) {
       if (done.has(spec.id)) continue;
+      if (this.options.wayEnds === false && this.fallbackByCell.get(key)?.some(b => b.id === spec.id)) continue;
       const sx = spec.origin[0] + spec.axis[0] * spec.range[0], sy = spec.origin[1] + spec.axis[1] * spec.range[0];
       if (this.cellAt(sx, sy) !== key) continue;
       const profile = dryOverpassProfile(spec, this.deckGround);
@@ -1164,7 +1169,8 @@ export class GroundStore {
     let rings = this.flatByCell.get(key);
     if (!rings) {
       const quant = this.elevation.quantization.xy;
-      rings = (this.fallbackByCell.get(key) ?? []).map(b => {
+      const list = (this.fallbackByCell.get(key) ?? []).filter(b => this.options.wayEnds === false || !isDryOverpass(b.id));
+      rings = list.map(b => {
         const ring = decodeFallback(b, quant, this.toScene).ring, pts: Vec2[] = [];
         for (let i = 0; i < ring.length; i += 2) pts.push([ring[i], ring[i + 1]]);
         return pts;
@@ -1175,7 +1181,9 @@ export class GroundStore {
   }
   /** Register id and movable flag of each flat deck of `flatDecks(key)`, same order. */
   flatDeckMeta(key: string): { id: string; movable: boolean }[] {
-    return (this.fallbackByCell.get(key) ?? []).map(b => ({ id: b.id, movable: b.type === 'Beweegbare brug' }));
+    return (this.fallbackByCell.get(key) ?? [])
+      .filter(b => this.options.wayEnds === false || !isDryOverpass(b.id))
+      .map(b => ({ id: b.id, movable: b.type === 'Beweegbare brug' }));
   }
 
   /** Measured bridge ids per cell, for diagnostics and named regressions. */

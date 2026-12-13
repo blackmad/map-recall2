@@ -82,3 +82,27 @@ describe('dryOverpasses (Vondelbrug BRU0200)', () => {
     assert.ok(approachZ > -0.4 && approachZ < 0.1, `north approach should be smooth ~-0.2m, got ${approachZ}`);
   });
 });
+
+describe('dryOverpasses (Haarlemmer Houttuinen viaduct BRU0095)', () => {
+  it('replaces the flat fallback with a measured viaduct deck and keeps ground streets low', async () => {
+    assert.equal(isDryOverpass('BRU0095'), true);
+    const store = new GroundStore(readExtract, { roads: true });
+    await store.init();
+    const spec = DRY_OVERPASSES.find(o => o.id === 'BRU0095')!;
+    const [ox, oy] = spec.origin, [ux, uy] = spec.axis;
+    const key = store.cellAt(ox + ux * 150, oy + uy * 150);
+    const input = await store.cellInput(key, 0);
+    const cell = buildCell(input);
+
+    assert.equal(input.flatDeckMeta?.some(m => m.id === 'BRU0095'), false, 'BRU0095 flat fallback is replaced');
+    const bru = cell.stats.bridges.decks.find(d => d.id === 'BRU0095');
+    assert.ok(bru, 'BRU0095 should be built as a measured bridge deck');
+    assert.equal(cell.stats.bridges.floating.filter(f => f.startsWith('BRU0095:')).length, 0, 'no floating ends');
+
+    const mx = ox + ux * 150, my = oy + uy * 150;
+    const deckZ = store.surface.height(mx, my);
+    const underZ = store.surface.streetHeight(mx, my);
+    assert.ok(deckZ > 3.7 && deckZ < 4.2, `expected viaduct deck z ~3.9m, got ${deckZ}`);
+    assert.ok(underZ < 0.5, `expected under-viaduct ground z <= 0.5m, got ${underZ}`);
+  });
+});

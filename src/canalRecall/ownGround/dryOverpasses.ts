@@ -96,6 +96,45 @@ export const DRY_OVERPASSES: readonly DryOverpassSpec[] = [
       named: true,
     },
   },
+  {
+    id: 'BRU0095',
+    name: 'Haarlemmer Houttuinen viaduct',
+    evidence:
+      'Gemeente Amsterdam Brug 95 (Haarlemmer Houttuinen viaduct over Korte Prinsengracht / Jacob Oliepad, ' +
+      'OSM 7376117/7376114/445997919/526583459/616189699, layer 1-2). BGT h>=1 deck polygons span s=100..195 m ' +
+      '(half-width 10.5 m around shifted centreline (-813.59, 1450.93) dir (0.817401, -0.57607)); NW ramp s=50..100 m ' +
+      'climbs from +1.50 m to +3.60 m, viaduct span s=100..195 m rises to +4.15 m over water/quays (relief -0.43..+0.60 m), ' +
+      'SE ramp descends from +4.15 m (s=210 m) to +3.48 m (s=230 m). Replacing the 92x78 m flat fallback avoids ' +
+      'draping its outer corners to -0.15 m and adds clean retaining walls along the ramp flanks.',
+    origin: [-813.59, 1450.93],
+    axis: [0.817401, -0.57607],
+    range: [50, 230],
+    deckSpan: [65, 215],
+    underSpans: [[100, 195]],
+    underFloorZ: 0.25,
+    zKnots: [
+      [50, 1.50],
+      [98, 3.60],
+      [195, 4.15],
+      [210, 4.15],
+      [230, 3.48],
+    ],
+    widthKnots: [
+      [50, 8.0],
+      [95, 8.5],
+      [105, 10.5],
+      [195, 11.0],
+      [205, 9.0],
+      [230, 8.5],
+    ],
+    facts: {
+      arches: 1,
+      shapes: ['flat'],
+      family: 'concrete',
+      parapet: 'iron-rail',
+      named: true,
+    },
+  },
 ];
 
 const BY_ID = new Map(DRY_OVERPASSES.map(o => [o.id, o]));
