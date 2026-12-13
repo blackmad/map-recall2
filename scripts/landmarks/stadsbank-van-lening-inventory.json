@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "stadsbank-van-lening",
+  "pand": "0363100012179122",
+  "brief": "scripts/landmarks/stadsbank-van-lening-brief.md",
+  "signature": [
+    "ese-twin-black-gables",
+    "ese-renaissance-portal",
+    "ese-shuttered-brick-wing",
+    "ese-hipped-roof-dormers",
+    "w-nes-sandstone-wing"
+  ],
+  "walls": [
+    {
+      "tag": "w01-3",
+      "bearing": 3,
+      "lengthM": 56.4,
+      "centre": [4.894047, 52.370773],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "North flank along narrow Enge Lombardsteeg / party boundary (no street panorama); plain historic brick/stone flank inferred.",
+      "items": []
+    },
+    {
+      "tag": "w02-102",
+      "bearing": 102,
+      "lengthM": 42.1,
+      "centre": [4.8944015, 52.37057],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_06-42-40_02213",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "Principal 42.1 m Oudezijds Voorburgwal canal front: left 7-bay brown-brick 1614/1669 classical wing with white sandstone portal and dark-green shutters, right twin-gable black-painted brick 1669 warehouses with bold white speklagen and arched windows (also verified from Wikimedia StadsbankvanLening.jpg).",
+      "items": [
+        {
+          "id": "ese-renaissance-portal",
+          "kind": "relief",
+          "where": "centre bay of left 7-bay brown-brick wing (u 12.2 m, y 0-6.2 m), white sandstone Dutch Renaissance entrance portal with scrolled pediment and dark inscription tablet",
+          "approxSizeM": [3.2, 6.2],
+          "plan": "modelled",
+          "how": "White sandstone rusticated pilasters, arched dark doorway, dark inscription plaque and classical pediment",
+          "seenIn": "Wikimedia:StadsbankvanLening.jpg"
+        },
+        {
+          "id": "ese-shuttered-brick-wing",
+          "kind": "window-shape",
+          "where": "left 24.4 m brown-brick wing, 7 bays across 3 storeys with white multi-pane windows and flanking dark-green wooden shutters",
+          "approxSizeM": [24.4, 13.4],
+          "plan": "modelled",
+          "how": "Seven regular axes of white-framed multi-pane windows flanked by dark-green wooden shutters under a white classical eaves cornice",
+          "seenIn": "recording_2025-06-16_06-42-40_02213"
+        },
+        {
+          "id": "ese-hipped-roof-dormers",
+          "kind": "other",
+          "where": "atop left brown-brick wing (y 13.4-19.2 m), steep grey-slate hipped roof with arched white-framed dormers",
+          "approxSizeM": [24.4, 5.8],
+          "plan": "modelled",
+          "how": "Watertight steep grey-slate hipped roof with 3 arched white-framed roof dormers",
+          "seenIn": "recording_2025-06-16_06-42-40_02213"
+        },
+        {
+          "id": "ese-twin-black-gables",
+          "kind": "other",
+          "where": "right 17.7 m of canal front (u 24.4-42.1 m), twin steep triangular black-painted brick 1669 warehouse gables with bold white horizontal speklagen, white-arched centre windows and white coping",
+          "approxSizeM": [17.7, 19.2],
+          "plan": "modelled",
+          "how": "Twin steep charcoal-black brick gables with white horizontal speklagen, white coping, tall arched multi-pane centre warehouse windows and white-trimmed side windows",
+          "seenIn": "recording_2025-06-16_06-42-40_02213"
+        }
+      ]
+    },
+    {
+      "tag": "w03-281",
+      "bearing": 281,
+      "lengthM": 18.7,
+      "centre": [4.8936135, 52.370623],
+      "evidence": "photo",
+      "panoId": "b_20250114_1026_Track17_Sphere_00003",
+      "capturedAt": "2025-01-14",
+      "checked": true,
+      "note": "West Nes facade: pale ashlar sandstone with dark bluestone plinth and tall ground-floor windows with dark wrought-iron security grilles.",
+      "items": [
+        {
+          "id": "w-nes-sandstone-wing",
+          "kind": "window-shape",
+          "where": "west Nes facade (y 0-13.4 m), pale sandstone ashlar facade with bluestone plinth and tall rectangular windows with iron grilles",
+          "approxSizeM": [18.7, 13.4],
+          "plan": "modelled",
+          "how": "Pale sandstone rear wing facade with dark bluestone plinth and 3 storeys of white-framed recessed windows",
+          "seenIn": "b_20250114_1026_Track17_Sphere_00003"
+        }
+      ]
+    },
+    {
+      "tag": "w04-279",
+      "bearing": 279,
+      "lengthM": 14.1,
+      "centre": [4.8941425, 52.370468],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Interior courtyard west wall (no street panorama); plain brick courtyard elevation inferred.",
+      "items": []
+    },
+    {
+      "tag": "w05-269",
+      "bearing": 269,
+      "lengthM": 8.3,
+      "centre": [4.893637, 52.3707495],
+      "evidence": "photo",
+      "panoId": "b_20250114_1026_Track17_Sphere_00004",
+      "capturedAt": "2025-01-14",
+      "checked": true,
+      "note": "North-west continuation of Nes sandstone wing.",
+      "items": []
+    },
+    {
+      "tag": "w06-178",
+      "bearing": 178,
+      "lengthM": 7.7,
+      "centre": [4.894104, 52.3705285],
+      "evidence": "inferred",
+      "panoId": "recording_2025-06-16_06-42-40_02161",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "South courtyard setback wall (panorama captures neighbouring no. 302).",
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Wikimedia Commons — StadsbankvanLening.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:StadsbankvanLening.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    {
+      "name": "PDOK BAG WFS & 3DBAG LoD2.2 (pand 0363100012179122)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012179122",
+      "licence": "CC BY 4.0 / CC0"
+    }
+  ]
+}

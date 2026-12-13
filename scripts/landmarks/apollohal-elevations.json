@@ -1,0 +1,18 @@
+{
+  "id": "apollohal",
+  "countedBy": "counted from rectified panorama crop w01-231 (recording_2025-07-14_12-49-24_01849, 2025-07-14) and Wikimedia Apollohal.jpg using ribbon convention (continuous curtain wall counts as 1 opening)",
+  "facades": [
+    {
+      "name": "Stadionweg main hall flank (SW)",
+      "bearing": 231,
+      "photo": "artifacts/landmark-briefs/apollohal/w01-231.jpg",
+      "alongM": [0, 74.0],
+      "heightM": [5.0, 12.2],
+      "rows": [1],
+      "columns": 1,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Continuous upper steel-and-glass clerestory curtain wall along the 74 m Stadionweg flank above the warm sand-brick lower wall (ribbon convention: 1 continuous glazed opening)."
+    }
+  ]
+}

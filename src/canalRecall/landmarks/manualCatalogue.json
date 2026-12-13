@@ -272736,5 +272736,1130 @@
         ]
       ]
     }
+  },
+  {
+    "id": "astoria",
+    "name": "Astoria",
+    "landmarkId": "extract_landmarks_1056905101",
+    "modelUrl": "./models/astoria.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012172425"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88530489,
+        52.37532384
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 34.8,
+      "widthMetres": 32.8
+    },
+    "surveyed": {
+      "anchor": [
+        4.88530489,
+        52.37532384
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012172425 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.02 m NAP (scripts/landmarks/astoria-footprints.json). Facade bays, bowed erkers, octagonal turret, clock gables, mosaics, ASTORIA portal and roof crestings measured from Gemeente Amsterdam panoramas (2024/2025, CC BY 4.0) and Wikimedia Commons Astoria_Amsterdam_3.jpg (CC BY-SA 3.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 37.2,
+    "bagYear": 1904,
+    "materialOverrides": {
+      "stone": "#b9b4a8",
+      "white": "#e4e2da",
+      "concrete": "#55585b",
+      "slate": "#4e545c",
+      "frame": "#2e3336",
+      "dark": "#26292c",
+      "glass": "#4f6370",
+      "gold": "#cfa754",
+      "blue": "#6f8fa0",
+      "ochre": "#a89a78",
+      "green": "#62735d"
+    },
+    "attribution": {
+      "title": "Gebouw Astoria, Keizersgracht 174-176 (H.H. Baanders & Gerrit van Arkel, 1904-1905)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012172425",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012172425 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0) and Wikimedia Commons (CC BY-SA 3.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.88544768,
+            52.37539952
+          ],
+          [
+            4.88541963,
+            52.37540934
+          ],
+          [
+            4.88532616,
+            52.3754421
+          ],
+          [
+            4.88531966,
+            52.37544437
+          ],
+          [
+            4.88529334,
+            52.3754536
+          ],
+          [
+            4.88528684,
+            52.37545587
+          ],
+          [
+            4.88528137,
+            52.37545779
+          ],
+          [
+            4.88528057,
+            52.37545786
+          ],
+          [
+            4.88520834,
+            52.37548245
+          ],
+          [
+            4.88508338,
+            52.37534617
+          ],
+          [
+            4.8850426,
+            52.37530169
+          ],
+          [
+            4.885029,
+            52.37528686
+          ],
+          [
+            4.88510982,
+            52.37525909
+          ],
+          [
+            4.88512342,
+            52.37527392
+          ],
+          [
+            4.88515847,
+            52.37526188
+          ],
+          [
+            4.88519926,
+            52.37530636
+          ],
+          [
+            4.88525195,
+            52.37528827
+          ],
+          [
+            4.88521116,
+            52.37524379
+          ],
+          [
+            4.88536977,
+            52.3751893
+          ],
+          [
+            4.88537075,
+            52.37519014
+          ],
+          [
+            4.8853949,
+            52.37521508
+          ],
+          [
+            4.8853975,
+            52.37521777
+          ],
+          [
+            4.8854119,
+            52.37523264
+          ],
+          [
+            4.88541268,
+            52.37523376
+          ],
+          [
+            4.88545422,
+            52.37527844
+          ],
+          [
+            4.88545715,
+            52.37528156
+          ],
+          [
+            4.88547958,
+            52.37530545
+          ],
+          [
+            4.8854825,
+            52.37530856
+          ],
+          [
+            4.88553816,
+            52.37536781
+          ],
+          [
+            4.88544768,
+            52.37539952
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "onze-lieve-vrouwekerk",
+    "name": "Onze-Lieve-Vrouwekerk",
+    "landmarkId": "extract_landmarks_973543038",
+    "modelUrl": "./models/onze-lieve-vrouwekerk.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012169365"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88437226,
+        52.3731265
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 44,
+      "widthMetres": 23
+    },
+    "surveyed": {
+      "anchor": [
+        4.88437226,
+        52.3731265
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012169365 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.41 m NAP (scripts/landmarks/onze-lieve-vrouwekerk-footprints.json). Tripartite Neo-Gothic Keizersgracht front, buttresses, pinnacles, pointed-arch portal, 4-light tracery window, rose window and cruciform roofs from Gemeente Amsterdam panorama (2025, CC BY 4.0), Wikimedia Commons RM2535 photo (CC BY-SA 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 31.4,
+    "bagYear": 1852,
+    "materialOverrides": {
+      "brick": "#8c6a5c",
+      "stone": "#d6d2c6",
+      "slate": "#4b5159",
+      "glass": "#5a6c78",
+      "red": "#5b372c",
+      "dark": "#2a2d30",
+      "frame": "#363a3e"
+    },
+    "attribution": {
+      "title": "Onze-Lieve-Vrouwekerk, Keizersgracht 220 (Theo Molkenboer, 1852-1854, Rijksmonument 2535)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012169365",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012169365 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0) and Wikimedia Commons (CC BY-SA 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.88457584,
+            52.37319349
+          ],
+          [
+            4.88450082,
+            52.37319593
+          ],
+          [
+            4.88450233,
+            52.37321331
+          ],
+          [
+            4.88429435,
+            52.37322007
+          ],
+          [
+            4.88429394,
+            52.37321545
+          ],
+          [
+            4.88424642,
+            52.37321699
+          ],
+          [
+            4.88424515,
+            52.37320229
+          ],
+          [
+            4.88421854,
+            52.37320316
+          ],
+          [
+            4.88420964,
+            52.37320973
+          ],
+          [
+            4.88417919,
+            52.37321072
+          ],
+          [
+            4.88417866,
+            52.37320445
+          ],
+          [
+            4.8841427,
+            52.37320562
+          ],
+          [
+            4.88414322,
+            52.37321178
+          ],
+          [
+            4.88412186,
+            52.37321246
+          ],
+          [
+            4.88412149,
+            52.37320825
+          ],
+          [
+            4.88395274,
+            52.37321374
+          ],
+          [
+            4.88394679,
+            52.3731452
+          ],
+          [
+            4.88395394,
+            52.37314497
+          ],
+          [
+            4.88394446,
+            52.37303574
+          ],
+          [
+            4.88410774,
+            52.37303043
+          ],
+          [
+            4.88410883,
+            52.37304306
+          ],
+          [
+            4.88412427,
+            52.37304256
+          ],
+          [
+            4.88412493,
+            52.37305028
+          ],
+          [
+            4.88423932,
+            52.37304659
+          ],
+          [
+            4.88423866,
+            52.37303886
+          ],
+          [
+            4.88425406,
+            52.37303836
+          ],
+          [
+            4.88425297,
+            52.37302571
+          ],
+          [
+            4.88455791,
+            52.3730158
+          ],
+          [
+            4.88455913,
+            52.37302778
+          ],
+          [
+            4.88456296,
+            52.37302764
+          ],
+          [
+            4.88456332,
+            52.37303115
+          ],
+          [
+            4.88457111,
+            52.37303086
+          ],
+          [
+            4.88457223,
+            52.37304205
+          ],
+          [
+            4.88456061,
+            52.37304248
+          ],
+          [
+            4.88456302,
+            52.37306638
+          ],
+          [
+            4.8845705,
+            52.37306616
+          ],
+          [
+            4.8845709,
+            52.37307003
+          ],
+          [
+            4.88457955,
+            52.37306976
+          ],
+          [
+            4.88458073,
+            52.37308142
+          ],
+          [
+            4.88457207,
+            52.37308174
+          ],
+          [
+            4.88457786,
+            52.37313903
+          ],
+          [
+            4.88458651,
+            52.3731387
+          ],
+          [
+            4.88458768,
+            52.3731504
+          ],
+          [
+            4.88457903,
+            52.37315072
+          ],
+          [
+            4.88457943,
+            52.37315464
+          ],
+          [
+            4.88457195,
+            52.37315492
+          ],
+          [
+            4.88457431,
+            52.37317831
+          ],
+          [
+            4.88458326,
+            52.37317797
+          ],
+          [
+            4.88458449,
+            52.3731902
+          ],
+          [
+            4.88457686,
+            52.37319049
+          ],
+          [
+            4.88457717,
+            52.37319344
+          ],
+          [
+            4.88457584,
+            52.37319349
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "apollohal",
+    "name": "Apollohal",
+    "landmarkId": "extract_landmarks_906265396",
+    "modelUrl": "./models/apollohal.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012134507"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88420796,
+        52.34849923
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 92,
+      "widthMetres": 46
+    },
+    "surveyed": {
+      "anchor": [
+        4.88420796,
+        52.34849923
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012134507 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 1.38 m NAP (scripts/landmarks/apollohal-footprints.json). Barrel-vault roof, steel-and-glass curtain walls, cantilevered entrance canopy, APOLLOHAL lettering and attached brick director house with porthole window from Gemeente Amsterdam panoramas (2024/2025, CC BY 4.0), Wikimedia Commons Apollohal.jpg (CC BY-SA 3.0), Rijksmonumentenregister 527829 (CC0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 15,
+    "bagYear": 1934,
+    "materialOverrides": {
+      "glass": "#68899e",
+      "white": "#dcdfe0",
+      "ochre": "#bfb096",
+      "brick": "#8c6d56",
+      "concrete": "#b9bdbb",
+      "slate": "#8c9296",
+      "dark": "#34393e",
+      "frame": "#9ea5a8",
+      "gold": "#e0e4e6"
+    },
+    "attribution": {
+      "title": "Apollohal, Apollolaan 2 (Albert Boeken & W. Zweedijk, 1934, Rijksmonument 527829)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012134507",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012134507 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0) and Wikimedia Commons (CC BY-SA 3.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.88445324,
+            52.34863819
+          ],
+          [
+            4.88437597,
+            52.34869631
+          ],
+          [
+            4.88441496,
+            52.34871576
+          ],
+          [
+            4.88428034,
+            52.34881696
+          ],
+          [
+            4.88428258,
+            52.34881809
+          ],
+          [
+            4.88424259,
+            52.34884787
+          ],
+          [
+            4.88414455,
+            52.34879848
+          ],
+          [
+            4.88413145,
+            52.34880823
+          ],
+          [
+            4.88418809,
+            52.34883676
+          ],
+          [
+            4.88413671,
+            52.34887503
+          ],
+          [
+            4.88406743,
+            52.34884049
+          ],
+          [
+            4.88406624,
+            52.34884137
+          ],
+          [
+            4.88394786,
+            52.34878232
+          ],
+          [
+            4.8839256,
+            52.34879905
+          ],
+          [
+            4.88389851,
+            52.34878553
+          ],
+          [
+            4.88390595,
+            52.34877995
+          ],
+          [
+            4.88392078,
+            52.3487688
+          ],
+          [
+            4.88381901,
+            52.34871804
+          ],
+          [
+            4.88380418,
+            52.34872918
+          ],
+          [
+            4.88379675,
+            52.34873476
+          ],
+          [
+            4.88376966,
+            52.34872124
+          ],
+          [
+            4.88377735,
+            52.34871547
+          ],
+          [
+            4.88379191,
+            52.34870452
+          ],
+          [
+            4.88368201,
+            52.34864968
+          ],
+          [
+            4.88366576,
+            52.34864158
+          ],
+          [
+            4.883812,
+            52.34853171
+          ],
+          [
+            4.88386228,
+            52.34849391
+          ],
+          [
+            4.88408925,
+            52.34832331
+          ],
+          [
+            4.88413913,
+            52.34828582
+          ],
+          [
+            4.8842835,
+            52.34817731
+          ],
+          [
+            4.88433904,
+            52.34813537
+          ],
+          [
+            4.88435097,
+            52.34812635
+          ],
+          [
+            4.88435173,
+            52.34812673
+          ],
+          [
+            4.88435406,
+            52.34812492
+          ],
+          [
+            4.88435264,
+            52.34812421
+          ],
+          [
+            4.88438148,
+            52.3481025
+          ],
+          [
+            4.88436124,
+            52.34809234
+          ],
+          [
+            4.88445458,
+            52.34802214
+          ],
+          [
+            4.88447491,
+            52.34803225
+          ],
+          [
+            4.88448601,
+            52.34802394
+          ],
+          [
+            4.88451721,
+            52.34800122
+          ],
+          [
+            4.88468301,
+            52.34808389
+          ],
+          [
+            4.8849971,
+            52.34824053
+          ],
+          [
+            4.88496231,
+            52.34826615
+          ],
+          [
+            4.88495365,
+            52.34826183
+          ],
+          [
+            4.88487049,
+            52.34832438
+          ],
+          [
+            4.88445324,
+            52.34863819
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "huis-met-de-kabouters",
+    "name": "Huis met de Kabouters",
+    "landmarkId": "extract_landmarks_245730530",
+    "modelUrl": "./models/huis-met-de-kabouters.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012236309",
+      "NL.IMBAG.Pand.0363100012233516"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.90421501,
+        52.35595058
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 24,
+      "widthMetres": 22
+    },
+    "surveyed": {
+      "anchor": [
+        4.90421501,
+        52.35595058
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Combined BAG union of 0363100012236309 (Ceintuurbaan 253-255) and 0363100012233516 (Ceintuurbaan 251) (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.13 m NAP. Twin chalet gables, golden-ochre timber bay windows with sculpted white gnomes, central timber balconies, copper dragons and slate turret roofs from Wikimedia Commons Huis_met_de_kabouters_amsterdam.jpg (CC BY-SA 3.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 23.5,
+    "bagYear": 1885,
+    "materialOverrides": {
+      "brick": "#8f4a3c",
+      "ochre": "#c99a45",
+      "white": "#e6e2d6",
+      "concrete": "#9a9b98",
+      "slate": "#4e555e",
+      "glass": "#4d616e",
+      "copper": "#589c84",
+      "dark": "#292c30"
+    },
+    "attribution": {
+      "title": "Huis met de Kabouters, Ceintuurbaan 251-255 (A.C. Boerma, 1884-1885)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012236309",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on combined BAG 0363100012236309 + 0363100012233516 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Wikimedia Commons (CC BY-SA 3.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.90422251,
+            52.35591474
+          ],
+          [
+            4.904257,
+            52.35592574
+          ],
+          [
+            4.90426536,
+            52.355916
+          ],
+          [
+            4.90431545,
+            52.35593198
+          ],
+          [
+            4.9043071,
+            52.35594171
+          ],
+          [
+            4.90434278,
+            52.35595309
+          ],
+          [
+            4.90434278,
+            52.35595309
+          ],
+          [
+            4.90436774,
+            52.35596104
+          ],
+          [
+            4.90437605,
+            52.35595133
+          ],
+          [
+            4.90441013,
+            52.35596211
+          ],
+          [
+            4.90440175,
+            52.35597189
+          ],
+          [
+            4.90443523,
+            52.35598257
+          ],
+          [
+            4.90437934,
+            52.3560483
+          ],
+          [
+            4.90434177,
+            52.35609247
+          ],
+          [
+            4.90433391,
+            52.35610171
+          ],
+          [
+            4.90424145,
+            52.35607223
+          ],
+          [
+            4.90415567,
+            52.35604488
+          ],
+          [
+            4.90405696,
+            52.3560134
+          ],
+          [
+            4.904071,
+            52.35599691
+          ],
+          [
+            4.90415829,
+            52.35589426
+          ],
+          [
+            4.90418865,
+            52.35590394
+          ],
+          [
+            4.90419699,
+            52.35589421
+          ],
+          [
+            4.90423087,
+            52.35590497
+          ],
+          [
+            4.90422251,
+            52.35591474
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "stadsbank-van-lening",
+    "name": "Stadsbank van Lening",
+    "landmarkId": "extract_landmarks_916837711",
+    "modelUrl": "./models/stadsbank-van-lening.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012179122"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.89406194,
+        52.37057966
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 60,
+      "widthMetres": 45
+    },
+    "surveyed": {
+      "anchor": [
+        4.89406194,
+        52.37057966
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012179122 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.58 m NAP (scripts/landmarks/stadsbank-van-lening-footprints.json). Left 7-bay brown-brick classical wing with Renaissance portal and shutters, right twin charcoal-black 1669 warehouse gables with white speklagen, and west Nes sandstone wing from Gemeente Amsterdam panoramas (2025, CC BY 4.0), Wikimedia Commons StadsbankvanLening.jpg (CC BY-SA 3.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 19.6,
+    "bagYear": 1614,
+    "materialOverrides": {
+      "brick": "#7b6252",
+      "concrete": "#2c3034",
+      "white": "#e8e6de",
+      "green": "#2f4434",
+      "stone": "#b6b1a3",
+      "slate": "#515860",
+      "glass": "#4d616e",
+      "dark": "#222528"
+    },
+    "attribution": {
+      "title": "Stadsbank van Lening, Oudezijds Voorburgwal 300 (founded 1614, expanded 1669 & 1809)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012179122",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012179122 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0) and Wikimedia Commons (CC BY-SA 3.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.89444578,
+            52.37071313
+          ],
+          [
+            4.89446106,
+            52.37075863
+          ],
+          [
+            4.89364072,
+            52.37078623
+          ],
+          [
+            4.89363393,
+            52.37078646
+          ],
+          [
+            4.89363592,
+            52.37071071
+          ],
+          [
+            4.89361403,
+            52.37064554
+          ],
+          [
+            4.89358634,
+            52.37054642
+          ],
+          [
+            4.89392244,
+            52.3705141
+          ],
+          [
+            4.89392885,
+            52.37053905
+          ],
+          [
+            4.89404828,
+            52.37052756
+          ],
+          [
+            4.89416111,
+            52.370531
+          ],
+          [
+            4.89413097,
+            52.37040583
+          ],
+          [
+            4.89433967,
+            52.37038777
+          ],
+          [
+            4.89435913,
+            52.37044985
+          ],
+          [
+            4.89436059,
+            52.37044968
+          ],
+          [
+            4.89439284,
+            52.37055108
+          ],
+          [
+            4.89439138,
+            52.37055125
+          ],
+          [
+            4.89444578,
+            52.37071313
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "yab-yum-singel",
+    "name": "Yab Yum (Singel 295)",
+    "landmarkId": "extract_landmarks_347862491",
+    "modelUrl": "./models/yab-yum-singel.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012171294"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88863982,
+        52.37053393
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 31,
+      "widthMetres": 23
+    },
+    "surveyed": {
+      "anchor": [
+        4.88863982,
+        52.37053393
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of BAG 0363100012171294 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.67 m NAP (scripts/landmarks/yab-yum-singel-footprints.json). Singel 7-bay brick front with bluestone stoops, curved navy awnings, diminishing white sash windows and classical cornice, plus Spuistraat rear shopfronts from Gemeente Amsterdam panoramas (2025, CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 19.6,
+    "bagYear": 1762,
+    "materialOverrides": {
+      "brick": "#5e4c46",
+      "concrete": "#7c8082",
+      "white": "#e8e6de",
+      "stone": "#c4c1b8",
+      "blue": "#222c42",
+      "red": "#8c3b32",
+      "slate": "#454c54",
+      "glass": "#526673",
+      "dark": "#202326"
+    },
+    "attribution": {
+      "title": "Singel 295-305 (historic 1762 canal-house ensemble, former Yab Yum / Hotel Estherea)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012171294",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on BAG 0363100012171294 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8889661,
+            52.37054486
+          ],
+          [
+            4.8887861,
+            52.37054182
+          ],
+          [
+            4.88879297,
+            52.3705802
+          ],
+          [
+            4.88874738,
+            52.37058325
+          ],
+          [
+            4.88875725,
+            52.37063836
+          ],
+          [
+            4.88855135,
+            52.37064088
+          ],
+          [
+            4.88854898,
+            52.37062748
+          ],
+          [
+            4.88854542,
+            52.37060738
+          ],
+          [
+            4.88854408,
+            52.37059979
+          ],
+          [
+            4.88854107,
+            52.3705829
+          ],
+          [
+            4.88853738,
+            52.37056362
+          ],
+          [
+            4.88853575,
+            52.37055514
+          ],
+          [
+            4.88853118,
+            52.37053122
+          ],
+          [
+            4.88852862,
+            52.37051408
+          ],
+          [
+            4.88852737,
+            52.37050559
+          ],
+          [
+            4.8885255,
+            52.37049304
+          ],
+          [
+            4.88852615,
+            52.37049135
+          ],
+          [
+            4.88852248,
+            52.37047275
+          ],
+          [
+            4.88852091,
+            52.37046471
+          ],
+          [
+            4.88851695,
+            52.37044464
+          ],
+          [
+            4.88870252,
+            52.37043386
+          ],
+          [
+            4.88870394,
+            52.37044179
+          ],
+          [
+            4.88894264,
+            52.37045709
+          ],
+          [
+            4.88895363,
+            52.37049848
+          ],
+          [
+            4.8889661,
+            52.37054486
+          ]
+        ]
+      ]
+    }
   }
 ]

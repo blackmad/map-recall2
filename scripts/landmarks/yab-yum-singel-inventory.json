@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "yab-yum-singel",
+  "pand": "0363100012171294",
+  "brief": "scripts/landmarks/yab-yum-singel-brief.md",
+  "signature": [
+    "w-navy-awnings",
+    "w-bluestone-stoops",
+    "w-diminishing-sash-windows",
+    "w-white-cornice",
+    "e-spuistraat-shopfronts"
+  ],
+  "walls": [
+    {
+      "tag": "w01-276",
+      "bearing": 276,
+      "lengthM": 21.9,
+      "centre": [4.8885335, 52.370525],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_04-42-37_01415",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "Principal 21.9 m Singel canal facade (7 bays across 4 diminishing storeys, raised bluestone stoops, curved navy-blue ground-floor awnings, white classical cornice and steep slate roof).",
+      "items": [
+        {
+          "id": "w-navy-awnings",
+          "kind": "canopy",
+          "where": "ground floor across all 7 Singel bays (y 3.0-4.3 m), curved navy-blue scalloped entrance and window awnings",
+          "approxSizeM": [21.5, 1.3],
+          "plan": "modelled",
+          "how": "Seven curved quarter-cylinder navy-blue fabric awnings projecting 1.05 m over each ground-floor bay",
+          "seenIn": "recording_2025-06-16_04-42-37_01415"
+        },
+        {
+          "id": "w-bluestone-stoops",
+          "kind": "other",
+          "where": "ground level at entrance bays (u 2.2 and 14.5 m), raised bluestone entrance steps with dark iron railings",
+          "approxSizeM": [3.2, 1.2],
+          "plan": "modelled",
+          "how": "Stepped bluestone entrance stoops with dark iron handrails",
+          "seenIn": "recording_2025-06-16_04-42-37_01415"
+        },
+        {
+          "id": "w-diminishing-sash-windows",
+          "kind": "window-shape",
+          "where": "all 7 bays across 4 storeys (y 1.0-14.5 m), wide white-framed multi-pane sash windows diminishing upward",
+          "approxSizeM": [21.5, 13.5],
+          "plan": "modelled",
+          "how": "Seven vertical axes of white-framed multi-pane sash windows stepping down in height on each upper storey",
+          "seenIn": "recording_2025-06-16_04-42-37_01415"
+        },
+        {
+          "id": "w-white-cornice",
+          "kind": "other",
+          "where": "eaves line (y 15.5-15.9 m), projecting white wooden classical cornice under steep dark-slate hipped roof",
+          "approxSizeM": [21.9, 0.45],
+          "plan": "modelled",
+          "how": "Projecting white moulded classical cornice band along the full Singel frontage",
+          "seenIn": "recording_2025-06-16_04-42-37_01415"
+        }
+      ]
+    },
+    {
+      "tag": "w02-100",
+      "bearing": 100,
+      "lengthM": 9.9,
+      "centre": [4.8889535, 52.3705005],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_04-42-37_01311",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "Spuistraat east rear facade (9.9 m): twin 3-bay fronts with white-framed ground shopfront on left and terracotta-red timber doors/shopfront on right.",
+      "items": [
+        {
+          "id": "e-spuistraat-shopfronts",
+          "kind": "window-shape",
+          "where": "Spuistraat ground floor (y 0-3.6 m), left white-framed multi-pane shopfront and right terracotta-red panelled doors and shopfront",
+          "approxSizeM": [9.8, 3.6],
+          "plan": "modelled",
+          "how": "Twin Spuistraat shopfronts (white-framed left, terracotta-red timber right) below 3 storeys of white-framed sash windows",
+          "seenIn": "recording_2025-06-16_04-42-37_01311"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "PDOK BAG WFS & 3DBAG LoD2.2 (pand 0363100012171294)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171294",
+      "licence": "CC BY 4.0 / CC0"
+    }
+  ]
+}

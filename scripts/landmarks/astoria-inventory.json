@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "id": "astoria",
+  "pand": "0363100012172425",
+  "brief": "scripts/landmarks/astoria-brief.md",
+  "signature": [
+    "se-corner-clock-gable",
+    "ne-corner-clock-gable",
+    "corner-roof-cresting",
+    "ne-octagonal-turret",
+    "se-bowed-erker",
+    "ne-bowed-erker",
+    "se-astoria-portal",
+    "se-mosaic-tableau"
+  ],
+  "walls": [
+    {
+      "tag": "w01-120",
+      "bearing": 120,
+      "lengthM": 23,
+      "centre": [4.8854565, 52.3752805],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_04-42-37_02947",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "Principal Keizersgracht SE facade (22.9 m), also verified in full height from b_20241121_1354_Track03_Sphere_00770 (2024) and Wikimedia Astoria_Amsterdam_3.jpg.",
+      "items": [
+        {
+          "id": "se-astoria-portal",
+          "kind": "lettering",
+          "where": "lower centre-left (u 10-15.5 m from corner), dark bluestone two-storey portal with arched double doors, gold ASTORIA lettering and flanking lanterns",
+          "approxSizeM": [5.4, 8.2],
+          "plan": "modelled",
+          "how": "Rusticated bluestone portal frame, arched dark double doors, gilded ASTORIA fascia sign, wall lanterns and 3-light arched 1st-floor window",
+          "seenIn": "recording_2025-06-16_04-42-37_02947"
+        },
+        {
+          "id": "se-bowed-erker",
+          "kind": "window-shape",
+          "where": "right corner bay (u 1.8-6.2 m from corner), 1st and 2nd storeys, two-storey curved bay window topped by wrought-iron balcony",
+          "approxSizeM": [4.4, 8.2],
+          "plan": "modelled",
+          "how": "5-faceted bowed sandstone bay window across 2 storeys with stone mullions, dark glazing and wrought-iron balcony railing at 3rd floor",
+          "seenIn": "b_20241121_1354_Track03_Sphere_00770"
+        },
+        {
+          "id": "se-mosaic-tableau",
+          "kind": "relief",
+          "where": "right corner bay, 5th storey (y 20.5-24.6 m), arched colourful allegorical tile mosaic panel",
+          "approxSizeM": [4.2, 3.8],
+          "plan": "simplified",
+          "how": "Arched stone-framed recessed panel with multi-tone sky/figure/base colour blocks representing the allegorical tile tableau",
+          "seenIn": "Wikimedia:Astoria_Amsterdam_3.jpg"
+        },
+        {
+          "id": "se-corner-clock-gable",
+          "kind": "clock",
+          "where": "top of right corner tower (y 26.5-31.4 m), curved Jugendstil gable with circular white clock dial and twin stone obelisk finials",
+          "approxSizeM": [6.5, 5.0],
+          "plan": "modelled",
+          "how": "Curved sandstone gable, twin tapered obelisk finials, recessed circular white clock face with dark hands",
+          "seenIn": "Wikimedia:Astoria_Amsterdam_3.jpg"
+        },
+        {
+          "id": "corner-roof-cresting",
+          "kind": "crest",
+          "where": "crown of corner tower slate roof (y 35.1-37.2 m), openwork wrought-iron E.H.L.B. roof cresting and finials",
+          "approxSizeM": [3.4, 2.2],
+          "plan": "simplified",
+          "how": "Openwork wrought-iron cresting frame with finials at the apex of the curved pyramidal corner slate roof",
+          "seenIn": "Wikimedia:Astoria_Amsterdam_3.jpg"
+        },
+        {
+          "id": "se-wall-dormer",
+          "kind": "other",
+          "where": "centre-left roof eaves (y 21.5-26.5 m), projecting 3-light stone wall-dormer gable and left curved attic gablet",
+          "approxSizeM": [4.2, 5.0],
+          "plan": "modelled",
+          "how": "Stone wall-dormer with 3 tall lights and coping, plus stepped/curved left end gablet with stone cartouche",
+          "seenIn": "b_20241121_1354_Track03_Sphere_00770"
+        }
+      ]
+    },
+    {
+      "tag": "w02-30",
+      "bearing": 30,
+      "lengthM": 20.2,
+      "centre": [4.8854125, 52.375415],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_04-42-37_03073",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "Principal Leliegracht NE facade (leaf-off 2024 view b_20250120_0926_Track10_Sphere_00005 shows full height clearly).",
+      "items": [
+        {
+          "id": "ne-bowed-erker",
+          "kind": "window-shape",
+          "where": "left corner bay (u 1.8-6.0 m from corner), 1st and 2nd storeys, bowed bay window with 3rd-floor wrought-iron balcony",
+          "approxSizeM": [4.2, 8.2],
+          "plan": "modelled",
+          "how": "5-faceted bowed sandstone bay window across 2 storeys with stone mullions, dark glazing and wrought-iron balcony railing",
+          "seenIn": "b_20250120_0926_Track10_Sphere_00005"
+        },
+        {
+          "id": "ne-corner-clock-gable",
+          "kind": "clock",
+          "where": "top of left corner tower (y 26.5-31.4 m), curved Jugendstil gable with circular white clock dial and twin finials",
+          "approxSizeM": [6.5, 5.0],
+          "plan": "modelled",
+          "how": "Curved sandstone gable, twin tapered obelisk finials, circular white clock dial with dark hands",
+          "seenIn": "b_20250120_0926_Track10_Sphere_00005"
+        },
+        {
+          "id": "ne-octagonal-turret",
+          "kind": "tower",
+          "where": "u 7.5-11.8 m from corner, corbelled 3-sided bay window (y 15-26 m) rising into an open-arcade octagonal stone bell turret (y 26.5-34 m)",
+          "approxSizeM": [3.8, 19.0],
+          "plan": "modelled",
+          "how": "Corbelled 3-sided projecting stone erker with stacked windows, open-arcade octagonal turret piers and pointed spirelet",
+          "seenIn": "b_20250120_0926_Track10_Sphere_00005"
+        },
+        {
+          "id": "ne-lower-mosaic",
+          "kind": "relief",
+          "where": "u 8.2-11.0 m from corner, 1st floor above bluestone plinth (y 4.2-7.6 m), arched allegorical tile tableau",
+          "approxSizeM": [2.6, 3.2],
+          "plan": "simplified",
+          "how": "Arched stone-framed recessed colour-block mosaic panel",
+          "seenIn": "b_20250120_0926_Track10_Sphere_00005"
+        },
+        {
+          "id": "ne-ridge-cresting",
+          "kind": "balcony-ironwork",
+          "where": "ridge of Leliegracht and Keizersgracht wing roofs (y 27.9-29.5 m), wrought-iron roof crestings",
+          "approxSizeM": [12.0, 1.5],
+          "plan": "simplified",
+          "how": "Slender horizontal rails and vertical posts along the main wing ridges",
+          "seenIn": "Wikimedia:Astoria_Amsterdam_3.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w03-210",
+      "bearing": 210,
+      "lengthM": 6.3,
+      "centre": [4.8850725, 52.375275],
+      "evidence": "inferred",
+      "panoId": "TMX7316010203-002951_pano_0011_000138",
+      "capturedAt": "2023-01-30",
+      "checked": true,
+      "note": "Interior courtyard/rear SW wall of low rear wing (5.3 m high, occluded from street by Keizersgracht 178); plain rear wall inferred.",
+      "items": []
+    },
+    {
+      "tag": "w04-120",
+      "bearing": 120,
+      "lengthM": 5.7,
+      "centre": [4.8851815, 52.3752865],
+      "evidence": "inferred",
+      "panoId": "recording_2025-06-16_04-42-37_02945",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "Interior courtyard lightwell wall (occluded from street by neighbouring canal houses); plain rear fenestration inferred.",
+      "items": []
+    },
+    {
+      "tag": "w05-30",
+      "bearing": 30,
+      "lengthM": 5.6,
+      "centre": [4.885247, 52.3754725],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_04-42-37_03076",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "NW continuation of Leliegracht facade (bay 3, secondary arched entrance and triple-light windows).",
+      "items": [
+        {
+          "id": "ne-side-entrance",
+          "kind": "window-shape",
+          "where": "far right of Leliegracht front, ground floor in bluestone plinth, segmental-arched secondary entrance",
+          "approxSizeM": [2.8, 3.6],
+          "plan": "modelled",
+          "how": "Arched dark recessed doorway with transom and stone surround in bluestone plinth",
+          "seenIn": "b_20250120_0926_Track10_Sphere_00005"
+        }
+      ]
+    },
+    {
+      "tag": "w06-300",
+      "bearing": 300,
+      "lengthM": 5.6,
+      "centre": [4.8852345, 52.375268],
+      "evidence": "inferred",
+      "panoId": "recording_2025-06-16_04-42-37_03210",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "Interior courtyard lightwell wall facing NW (occluded from street); plain rear fenestration inferred.",
+      "items": []
+    },
+    {
+      "tag": "w07-211",
+      "bearing": 211,
+      "lengthM": 4.2,
+      "centre": [4.8852285, 52.3752995],
+      "evidence": "inferred",
+      "panoId": "b_20241121_1354_Track03_Sphere_00776",
+      "capturedAt": "2024-11-21",
+      "checked": true,
+      "note": "Interior courtyard lightwell wall facing SW (occluded from street); plain rear fenestration inferred.",
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Wikimedia Commons — Astoria_Amsterdam_3.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Astoria_Amsterdam_3.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    {
+      "name": "PDOK BAG WFS & 3DBAG LoD2.2 (pand 0363100012172425)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012172425",
+      "licence": "CC BY 4.0 / CC0"
+    }
+  ]
+}

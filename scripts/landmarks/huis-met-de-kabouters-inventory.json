@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "huis-met-de-kabouters",
+  "pand": "0363100012236309",
+  "brief": "scripts/landmarks/huis-met-de-kabouters-brief.md",
+  "signature": [
+    "nnw-twin-chalet-gables",
+    "nnw-twin-ochre-erkers-gnomes",
+    "nnw-central-timber-balconies",
+    "nnw-copper-dragons",
+    "nnw-turret-chimneys-cresting"
+  ],
+  "walls": [
+    {
+      "tag": "w01-333",
+      "bearing": 333,
+      "lengthM": 21.3,
+      "centre": [4.90428, 52.35601],
+      "evidence": "photo",
+      "panoId": "Wikimedia:Huis_met_de_kabouters_amsterdam.jpg",
+      "capturedAt": "2011-04-03",
+      "checked": true,
+      "note": "Full Ceintuurbaan 251-255 NNW facade uniting BAG 0363100012236309 (253-255) and 0363100012233516 (251), verified from Wikimedia Commons Huis_met_de_kabouters_amsterdam.jpg.",
+      "items": [
+        {
+          "id": "nnw-twin-chalet-gables",
+          "kind": "other",
+          "where": "left and right thirds (u 3.8 and 17.5 m, y 15.6-22.2 m), twin steep gables with golden-ochre chalet timber bargeboards and trusses, flanking a central smaller gable",
+          "approxSizeM": [21.2, 6.6],
+          "plan": "modelled",
+          "how": "Twin steep brick gables with golden-ochre projecting chalet bargeboards and king-post timber trusses, plus smaller central pointed gable",
+          "seenIn": "Wikimedia:Huis_met_de_kabouters_amsterdam.jpg"
+        },
+        {
+          "id": "nnw-twin-ochre-erkers-gnomes",
+          "kind": "sculpture",
+          "where": "left and right bays (u 3.8 and 17.5 m, y 3.8-11.7 m), two-storey golden-ochre timber bay windows with four white sculpted gnomes perched on their 2nd-floor corners",
+          "approxSizeM": [3.8, 7.9],
+          "plan": "simplified",
+          "how": "Twin two-storey projecting golden-ochre timber bay windows with multi-light glazing and four simplified white sculpted gnome figures perched on the mid-level brackets",
+          "seenIn": "Wikimedia:Huis_met_de_kabouters_amsterdam.jpg"
+        },
+        {
+          "id": "nnw-central-timber-balconies",
+          "kind": "balcony-ironwork",
+          "where": "centre bay (u 10.6 m, y 3.8-11.8 m), two-storey ornate golden-ochre timber balcony loggia with posts and carved railings",
+          "approxSizeM": [4.6, 8.0],
+          "plan": "modelled",
+          "how": "Two-storey projecting golden-ochre timber balcony decks, slender vertical posts and open horizontal/vertical timber balustrades",
+          "seenIn": "Wikimedia:Huis_met_de_kabouters_amsterdam.jpg"
+        },
+        {
+          "id": "nnw-copper-dragons",
+          "kind": "sculpture",
+          "where": "outer gable eaves shoulders (u 0.5 and 20.8 m, y 16.0-17.8 m), oxidized green-copper winged dragons/griffins",
+          "approxSizeM": [1.4, 1.8],
+          "plan": "simplified",
+          "how": "Simplified oxidized-green copper winged dragon silhouettes perched on the outer gable eaves shoulders",
+          "seenIn": "Wikimedia:Huis_met_de_kabouters_amsterdam.jpg"
+        },
+        {
+          "id": "nnw-turret-chimneys-cresting",
+          "kind": "crest",
+          "where": "atop both twin slate gable roofs (y 21.4-23.2 m), ornate brick chimneys with dark wrought-iron roof crestings",
+          "approxSizeM": [3.0, 2.0],
+          "plan": "simplified",
+          "how": "Twin steep grey-slate pyramidal turret roofs topped with brick-and-stone chimney stacks and wrought-iron finial crestings",
+          "seenIn": "Wikimedia:Huis_met_de_kabouters_amsterdam.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Wikimedia Commons — Huis_met_de_kabouters_amsterdam.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Huis_met_de_kabouters_amsterdam.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    {
+      "name": "PDOK BAG WFS & 3DBAG LoD2.2 (panden 0363100012236309 & 0363100012233516)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012236309",
+      "licence": "CC BY 4.0 / CC0"
+    }
+  ]
+}

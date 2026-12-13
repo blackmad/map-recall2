@@ -1,0 +1,18 @@
+{
+  "id": "yab-yum-singel",
+  "countedBy": "counted from rectified panorama w01-276 (recording_2025-06-16_04-42-37_01415, 2025-06-16)",
+  "facades": [
+    {
+      "name": "Singel canal front upper storeys (W)",
+      "bearing": 277,
+      "photo": "artifacts/landmark-briefs/yab-yum-singel/w01-276.jpg",
+      "alongM": [0.95, 22.95],
+      "heightM": [4.0, 14.5],
+      "rows": [12, 12, 12, 12],
+      "columns": 12,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Four joined 3-bay canal houses (12 symmetrical axes) across 4 diminishing upper storeys above the navy-blue ground-floor awnings."
+    }
+  ]
+}

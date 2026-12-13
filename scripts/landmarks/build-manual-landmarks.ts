@@ -749,6 +749,12 @@ import {buildArchipelMakassarplein} from './archipel-makassarplein-builder';
 import {buildJungleSwindenstraat} from './jungle-swindenstraat-builder';
 import {buildDeWalvis} from './de-walvis-builder';
 import {buildHotelArena} from './hotel-arena-builder';
+import {buildAstoria} from './astoria-builder';
+import {buildOnzeLieveVrouwekerk} from './onze-lieve-vrouwekerk-builder';
+import {buildApollohal} from './apollohal-builder';
+import {buildHuisMetDeKabouters} from './huis-met-de-kabouters-builder';
+import {buildStadsbankVanLening} from './stadsbank-van-lening-builder';
+import {buildYabYumSingel} from './yab-yum-singel-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -1783,6 +1789,12 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='herengracht-174-184')buildHerengracht174184(w,d,helpers);
     else if(id==='raadhuisstraat-38-50')buildRaadhuisstraat3850(w,d,helpers);
     else if(id==='keizersgracht-181-183')buildKeizersgracht181183(w,d,helpers);
+    else if(id==='astoria')buildAstoria(w,d,helpers);
+    else if(id==='onze-lieve-vrouwekerk')buildOnzeLieveVrouwekerk(w,d,helpers);
+    else if(id==='apollohal')buildApollohal(w,d,helpers);
+    else if(id==='huis-met-de-kabouters')buildHuisMetDeKabouters(w,d,helpers);
+    else if(id==='stadsbank-van-lening')buildStadsbankVanLening(w,d,helpers);
+    else if(id==='yab-yum-singel')buildYabYumSingel(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

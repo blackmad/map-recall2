@@ -421,6 +421,11 @@
       "version": "e426cff6c279a236",
       "dateSource": "asset-update"
     },
+    "apollohal": {
+      "updatedAt": "2026-12-13T16:13:31.622Z",
+      "version": "ccfb76189e6d6532",
+      "dateSource": "asset-update"
+    },
     "arcam": {
       "updatedAt": "2026-10-20T10:12:36.508Z",
       "version": "14011d4bd844b10e",
@@ -554,6 +559,11 @@
     "asterweg-23.lod2": {
       "updatedAt": "2026-11-07T14:08:58.133Z",
       "version": "c8f0bd867e45ec34",
+      "dateSource": "asset-update"
+    },
+    "astoria": {
+      "updatedAt": "2026-12-13T16:13:31.581Z",
+      "version": "f4b039c2fee2792c",
       "dateSource": "asset-update"
     },
     "athenaeum": {
@@ -1987,13 +1997,13 @@
       "dateSource": "asset-update"
     },
     "de-balie.lod1": {
-      "updatedAt": "2026-12-06T10:12:11.247Z",
-      "version": "ff3444221efe32b4",
+      "updatedAt": "2026-12-13T09:08:42.588Z",
+      "version": "76861295a341b35f",
       "dateSource": "asset-update"
     },
     "de-balie.lod2": {
-      "updatedAt": "2026-12-06T10:12:11.248Z",
-      "version": "1faffb464a508f40",
+      "updatedAt": "2026-12-13T09:08:43.047Z",
+      "version": "b65ce9d7dcfe442e",
       "dateSource": "asset-update"
     },
     "de-bazel": {
@@ -5151,6 +5161,11 @@
       "version": "ba15195477df0868",
       "dateSource": "asset-update"
     },
+    "huis-met-de-kabouters": {
+      "updatedAt": "2026-12-13T16:13:31.635Z",
+      "version": "7982a5934a337f8c",
+      "dateSource": "asset-update"
+    },
     "huize-frankendael": {
       "updatedAt": "2026-10-20T10:15:50.108Z",
       "version": "7030412c2dd4963a",
@@ -5842,13 +5857,13 @@
       "dateSource": "asset-update"
     },
     "kleine-komedie.lod1": {
-      "updatedAt": "2026-12-02T05:12:46.583Z",
-      "version": "e8c457a19d2f0fef",
+      "updatedAt": "2026-12-13T09:08:42.530Z",
+      "version": "592e95c432569b2d",
       "dateSource": "asset-update"
     },
     "kleine-komedie.lod2": {
-      "updatedAt": "2026-12-02T05:12:46.584Z",
-      "version": "db93c698c768c0f7",
+      "updatedAt": "2026-12-13T09:08:42.837Z",
+      "version": "bb20c67b63abf4e3",
       "dateSource": "asset-update"
     },
     "kleine-trippenhuis": {
@@ -8064,6 +8079,11 @@
     "ons-lieve-heer-op-solder.lod2": {
       "updatedAt": "2026-12-02T04:44:22.316Z",
       "version": "74402d746e3d1959",
+      "dateSource": "asset-update"
+    },
+    "onze-lieve-vrouwekerk": {
+      "updatedAt": "2026-12-13T16:13:31.601Z",
+      "version": "b514cac7d9a70dc2",
       "dateSource": "asset-update"
     },
     "oost-indisch-huis": {
@@ -10461,6 +10481,11 @@
       "version": "f36893a7deb689d8",
       "dateSource": "asset-update"
     },
+    "stadsbank-van-lening": {
+      "updatedAt": "2026-12-13T16:13:31.650Z",
+      "version": "824931b7cc096f01",
+      "dateSource": "asset-update"
+    },
     "stadsschouwburg": {
       "updatedAt": "2026-10-13T23:32:19.082Z",
       "version": "7f98a62276012210",
@@ -11082,13 +11107,13 @@
       "dateSource": "asset-update"
     },
     "tuschinski.lod1": {
-      "updatedAt": "2026-12-01T20:24:14.097Z",
-      "version": "2497cea45dec0d20",
+      "updatedAt": "2026-12-13T09:08:42.646Z",
+      "version": "f0704181101ea3d6",
       "dateSource": "asset-update"
     },
     "tuschinski.lod2": {
-      "updatedAt": "2026-12-01T20:24:14.097Z",
-      "version": "ebc2cf81efa8f8b7",
+      "updatedAt": "2026-12-13T09:08:43.917Z",
+      "version": "4c4fed4ee67ce969",
       "dateSource": "asset-update"
     },
     "tweede-atjehstraat-2": {
@@ -12444,6 +12469,11 @@
     "y-helling.lod2": {
       "updatedAt": "2026-11-07T14:08:58.201Z",
       "version": "f44fdd8c9dabd5fd",
+      "dateSource": "asset-update"
+    },
+    "yab-yum-singel": {
+      "updatedAt": "2026-12-13T16:13:31.672Z",
+      "version": "021a145bd9c8f388",
       "dateSource": "asset-update"
     },
     "zaal-100": {

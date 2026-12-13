@@ -1,0 +1,18 @@
+{
+  "id": "huis-met-de-kabouters",
+  "countedBy": "counted from Wikimedia Commons Huis_met_de_kabouters_amsterdam.jpg (Ceintuurbaan 251-255)",
+  "facades": [
+    {
+      "name": "Ceintuurbaan 251-255 front (NNW)",
+      "bearing": 333,
+      "photo": "artifacts/landmark-briefs/huis-met-de-kabouters/wiki-ref.jpg",
+      "alongM": [0, 21.3],
+      "heightM": [11.8, 22.8],
+      "rows": [7],
+      "columns": 7,
+      "symmetric": true,
+      "gables": 2,
+      "note": "Top full storey (3rd floor) across the unified symmetric 3-house ensemble under the twin tall chalet gables and central gablet (3 peaks)."
+    }
+  ]
+}

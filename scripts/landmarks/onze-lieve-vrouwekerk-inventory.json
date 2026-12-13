@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "onze-lieve-vrouwekerk",
+  "pand": "0363100012169365",
+  "brief": "scripts/landmarks/onze-lieve-vrouwekerk-brief.md",
+  "signature": [
+    "e-gothic-portal",
+    "e-great-lancet-window",
+    "e-gable-rose-window",
+    "e-buttresses-pinnacles",
+    "e-gable-cross",
+    "e-iron-fence"
+  ],
+  "walls": [
+    {
+      "tag": "w01-272",
+      "bearing": 272,
+      "lengthM": 19.8,
+      "centre": [4.884003, 52.3731315],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Enclosed rear west end of basilica (built-in on 3 sides inside the Keizersgracht/Prinsengracht block, no street panorama); plain brick rear elevation inferred under 3DBAG nave roof.",
+      "items": []
+    },
+    {
+      "tag": "w02-183",
+      "bearing": 183,
+      "lengthM": 11.1,
+      "centre": [4.8840775, 52.3730355],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Enclosed south courtyard flank (no street panorama); plain brick wall inferred.",
+      "items": []
+    },
+    {
+      "tag": "w03-184",
+      "bearing": 184,
+      "lengthM": 7.8,
+      "centre": [4.884245, 52.373046],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Enclosed south transept/aisle flank (no street panorama); plain brick wall inferred.",
+      "items": []
+    },
+    {
+      "tag": "w04-90",
+      "bearing": 90,
+      "lengthM": 7.7,
+      "centre": [4.884592, 52.373103],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_04-42-37_00691",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "Principal Keizersgracht east Neo-Gothic facade (18.5 m total width across central bay, 4 buttresses and 2 side-aisle bays), verified in full height from Wikimedia Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg.",
+      "items": [
+        {
+          "id": "e-gothic-portal",
+          "kind": "window-shape",
+          "where": "lower centre (y 0-8.9 m), projecting pale-stone pointed-arch portal with twin dark-brown Gothic doors, rose tympanum and crocket gablet",
+          "approxSizeM": [5.8, 8.9],
+          "plan": "modelled",
+          "how": "Pointed-arch pale stone portal surround, twin dark-brown arched doors with central trumeau, circular rose tracery tympanum, steep pointed gablet with trefoil relief and flanking blind arcade",
+          "seenIn": "recording_2025-06-16_04-42-37_00691"
+        },
+        {
+          "id": "e-great-lancet-window",
+          "kind": "window-shape",
+          "where": "middle centre (y 8.6-19.8 m), monumental 4-light Gothic pointed-arch traceried window with rose head",
+          "approxSizeM": [4.8, 11.2],
+          "plan": "modelled",
+          "how": "Deeply moulded pale-stone pointed arch surround, 4-light leaded glazing with stone mullions and transoms, and circular stone rose tracery in the pointed head",
+          "seenIn": "Wikimedia:Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg"
+        },
+        {
+          "id": "e-gable-rose-window",
+          "kind": "window-shape",
+          "where": "upper central gable (y 21.6-25.2 m), large circular stone rose window in pointed gable recess flanked by blind trefoil panels",
+          "approxSizeM": [3.4, 3.6],
+          "plan": "modelled",
+          "how": "Circular stone wheel-tracery rose window with radial spokes set in the steep pointed brick-and-stone gable",
+          "seenIn": "Wikimedia:Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg"
+        },
+        {
+          "id": "e-buttresses-pinnacles",
+          "kind": "tower",
+          "where": "four stepped brick buttresses flanking central bay (to 28.8 m) and outer side aisles (to 17.8 m), capped with pale-stone Gothic pinnacles",
+          "approxSizeM": [18.5, 28.8],
+          "plan": "modelled",
+          "how": "Four stepped brick buttresses aligned to the exact BAG projections, pale-stone weatherings, and four octagonal pale-stone pinnacles with spirelets and finials",
+          "seenIn": "Wikimedia:Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg"
+        },
+        {
+          "id": "e-gable-cross",
+          "kind": "crest",
+          "where": "apex of central brick gable (y 29.3-31.4 m), Gothic finial cross",
+          "approxSizeM": [1.0, 2.1],
+          "plan": "modelled",
+          "how": "Dark metal/stone Gothic cross on a moulded stone apex pedestal",
+          "seenIn": "Wikimedia:Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg"
+        },
+        {
+          "id": "e-aisle-blind-tracery",
+          "kind": "relief",
+          "where": "both side-aisle bays (y 5.5-12.2 m), large pale-stone blind pointed-arch traceried panels under raking aisle gables",
+          "approxSizeM": [2.4, 6.5],
+          "plan": "modelled",
+          "how": "Pointed-arch pale-stone blind panels with moulded surrounds and stone raking gable copings on both side aisles",
+          "seenIn": "Wikimedia:Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg"
+        },
+        {
+          "id": "e-iron-fence",
+          "kind": "balcony-ironwork",
+          "where": "street boundary in front of facade (y 0-1.35 m), wrought-iron Gothic-arch picket fence",
+          "approxSizeM": [18.0, 1.35],
+          "plan": "simplified",
+          "how": "Dark wrought-iron horizontal rails, posts and regular vertical pickets along the Keizersgracht frontage",
+          "seenIn": "recording_2025-06-16_04-42-37_00691"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Wikimedia Commons — Amsterdam, de Onze-Lieve-Vrouwekerk RM2535",
+      "url": "https://commons.wikimedia.org/wiki/File:Amsterdam,_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "name": "PDOK BAG WFS & 3DBAG LoD2.2 (pand 0363100012169365)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012169365",
+      "licence": "CC BY 4.0 / CC0"
+    }
+  ]
+}

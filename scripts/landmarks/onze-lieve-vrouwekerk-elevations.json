@@ -1,0 +1,18 @@
+{
+  "id": "onze-lieve-vrouwekerk",
+  "countedBy": "counted from Wikimedia Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg and panorama recording_2025-06-16_04-42-37_00691 (2025-06-16)",
+  "facades": [
+    {
+      "name": "Keizersgracht Neo-Gothic front (E)",
+      "bearing": 94,
+      "photo": "artifacts/landmark-briefs/onze-lieve-vrouwekerk/wiki-ref.jpg",
+      "alongM": [4.6, 16.6],
+      "heightM": [8.5, 26.0],
+      "rows": [1, 1],
+      "columns": 1,
+      "symmetric": true,
+      "gables": 3,
+      "note": "Central nave bay above the portal: monumental 4-light pointed-arch traceried window (y 8.6-19.8 m) stacked directly below the circular gable rose window (y 21.6-25.2 m), symmetric about the nave centreline."
+    }
+  ]
+}

@@ -10995,5 +10995,77 @@
    "bytes": 13500,
    "triangles": 446
   }
+ },
+ "astoria": {
+  "sourceHash": "f4b039c2fee2792c",
+  "buildVersion": 2,
+  "bytes": 48168,
+  "triangles": 1879,
+  "lod2": {
+   "sourceHash": "f4b039c2fee2792c",
+   "buildVersion": 6,
+   "bytes": 8216,
+   "triangles": 221
+  }
+ },
+ "onze-lieve-vrouwekerk": {
+  "sourceHash": "b514cac7d9a70dc2",
+  "buildVersion": 2,
+  "bytes": 22488,
+  "triangles": 879,
+  "lod2": {
+   "sourceHash": "b514cac7d9a70dc2",
+   "buildVersion": 6,
+   "bytes": 6548,
+   "triangles": 200
+  }
+ },
+ "apollohal": {
+  "sourceHash": "ccfb76189e6d6532",
+  "buildVersion": 2,
+  "bytes": 41588,
+  "triangles": 2392,
+  "lod2": {
+   "sourceHash": "ccfb76189e6d6532",
+   "buildVersion": 6,
+   "bytes": 6884,
+   "triangles": 164
+  }
+ },
+ "huis-met-de-kabouters": {
+  "sourceHash": "7982a5934a337f8c",
+  "buildVersion": 2,
+  "bytes": 29724,
+  "triangles": 1012,
+  "lod2": {
+   "sourceHash": "7982a5934a337f8c",
+   "buildVersion": 6,
+   "bytes": 4880,
+   "triangles": 94
+  }
+ },
+ "stadsbank-van-lening": {
+  "sourceHash": "824931b7cc096f01",
+  "buildVersion": 2,
+  "bytes": 33940,
+  "triangles": 1288,
+  "lod2": {
+   "sourceHash": "824931b7cc096f01",
+   "buildVersion": 6,
+   "bytes": 5564,
+   "triangles": 115
+  }
+ },
+ "yab-yum-singel": {
+  "sourceHash": "021a145bd9c8f388",
+  "buildVersion": 2,
+  "bytes": 42388,
+  "triangles": 1648,
+  "lod2": {
+   "sourceHash": "021a145bd9c8f388",
+   "buildVersion": 6,
+   "bytes": 7640,
+   "triangles": 166
+  }
  }
 }

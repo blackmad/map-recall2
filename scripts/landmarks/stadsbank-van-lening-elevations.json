@@ -1,0 +1,18 @@
+{
+  "id": "stadsbank-van-lening",
+  "countedBy": "counted from rectified panorama w02-102 (recording_2025-06-16_06-42-40_02213, 2025-06-16) and Wikimedia StadsbankvanLening.jpg",
+  "facades": [
+    {
+      "name": "Oudezijds Voorburgwal brown-brick wing (ESE)",
+      "bearing": 102,
+      "photo": "artifacts/landmark-briefs/stadsbank-van-lening/wiki-ref.jpg",
+      "alongM": [0.5, 25.0],
+      "heightM": [7.0, 12.6],
+      "rows": [7, 7],
+      "columns": 7,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Left 7-bay historic brown-brick 1614/1669 wing across its 3 upper shuttered storeys above the ground/souterrain level."
+    }
+  ]
+}

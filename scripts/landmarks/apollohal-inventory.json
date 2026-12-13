@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "id": "apollohal",
+  "pand": "0363100012134507",
+  "brief": "scripts/landmarks/apollohal-brief.md",
+  "signature": [
+    "barrel-vault-roof",
+    "sw-curtain-wall",
+    "sw-cantilever-canopy",
+    "nw-apollohal-lettering",
+    "nw-porthole-directors-house",
+    "se-arched-glass-end"
+  ],
+  "walls": [
+    {
+      "tag": "w01-231",
+      "bearing": 231,
+      "lengthM": 77.3,
+      "centre": [4.883948, 52.3484035],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-14_12-49-24_01849",
+      "capturedAt": "2025-07-14",
+      "checked": true,
+      "note": "Long Stadionweg SW facade: warm pale sand-brick lower wall (y 0-5.2 m) with rainwater pipes, recessed grey double service doors and APOLLOHAL lettering near SE end, topped by continuous blue steel-framed glass curtain wall under the overhanging barrel-vault roof.",
+      "items": [
+        {
+          "id": "barrel-vault-roof",
+          "kind": "dome",
+          "where": "full 91.9 x 42.2 m hall roof, sweeping shallow arched barrel vault (eaves 12.1 m, ridge 14.5 m) with overhanging silver fascia",
+          "approxSizeM": [91.9, 14.5],
+          "plan": "modelled",
+          "how": "Multi-segment curved barrel-vault roof shell with upward normals and overhanging pale aluminium fascia",
+          "seenIn": "Wikimedia:Apollohal.jpg"
+        },
+        {
+          "id": "sw-curtain-wall",
+          "kind": "window-shape",
+          "where": "upper half of entire 77 m Stadionweg wall (y 5.2-12.0 m), continuous blue-tinted steel-and-glass curtain wall",
+          "approxSizeM": [76.5, 6.8],
+          "plan": "modelled",
+          "how": "Continuous recessed blue glazing band divided by regular silver-white vertical steel columns and horizontal transoms",
+          "seenIn": "recording_2025-07-14_12-49-24_01849"
+        },
+        {
+          "id": "sw-service-doors",
+          "kind": "other",
+          "where": "lower ochre brick wall near SE entrance end, recessed pale-grey double doors and APOLLOHAL lettering",
+          "approxSizeM": [4.5, 3.8],
+          "plan": "modelled",
+          "how": "Recessed pale-grey metal double doors and metallic APOLLOHAL sign beside the entrance canopy",
+          "seenIn": "Wikimedia:Apollohal.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-51",
+      "bearing": 51,
+      "lengthM": 62.3,
+      "centre": [4.884644, 52.348536],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "NE flank facing Apollo Hotel / canal side (no street panorama within 35 m); symmetrical ochre lower wall and upper curtain wall inferred.",
+      "items": []
+    },
+    {
+      "tag": "w03-52",
+      "bearing": 52,
+      "lengthM": 18.8,
+      "centre": [4.8843555, 52.348777],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "NE setback flank near director's house (no street panorama); plain matching brick/curtain wall inferred.",
+      "items": []
+    },
+    {
+      "tag": "w04-322",
+      "bearing": 322,
+      "lengthM": 16.5,
+      "centre": [4.8840565, 52.348802],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-15_12-19-22_00446",
+      "capturedAt": "2025-07-15",
+      "checked": true,
+      "note": "Apollolaan NW end left section: attached 3-storey brown-brick director's house with circular ground-floor porthole window and ribbon windows, beside the arched glazed hall end with APOLLOHAL lettering.",
+      "items": [
+        {
+          "id": "nw-porthole-directors-house",
+          "kind": "window-shape",
+          "where": "NE corner on Apollolaan, 3-storey warm brown-brick director's house with circular ground-floor porthole window and white-framed ribbon windows",
+          "approxSizeM": [9.5, 9.6],
+          "plan": "modelled",
+          "how": "3-storey brick wing with concrete floor bands, circular white-framed porthole window on ground floor and wide horizontal ribbon windows above",
+          "seenIn": "recording_2025-07-15_12-19-22_00446"
+        },
+        {
+          "id": "nw-apollohal-lettering",
+          "kind": "lettering",
+          "where": "upper arched glass curtain wall facing Apollolaan (y 10.6 m), bold silver-white APOLLOHAL lettering",
+          "approxSizeM": [10.0, 1.4],
+          "plan": "modelled",
+          "how": "Silver-white fascia lettering APOLLOHAL mounted across the glazed Apollolaan arch",
+          "seenIn": "recording_2025-07-15_12-19-22_00446"
+        }
+      ]
+    },
+    {
+      "tag": "w05-321",
+      "bearing": 321,
+      "lengthM": 11.1,
+      "centre": [4.8837475, 52.348668],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-15_12-19-22_00441",
+      "capturedAt": "2025-07-15",
+      "checked": true,
+      "note": "Apollolaan NW end right section: glazed upper arch, pale plaster band, glazed ground floor and curved barrel-vaulted glass entrance canopy.",
+      "items": [
+        {
+          "id": "nw-arched-porches",
+          "kind": "canopy",
+          "where": "two projecting entrance porches along Apollolaan ground floor, curved transparent barrel-vaulted canopies",
+          "approxSizeM": [3.2, 3.6],
+          "plan": "modelled",
+          "how": "Two projecting entrance porches with arched silver-framed canopies on the exact BAG projections",
+          "seenIn": "recording_2025-07-15_12-19-22_00441"
+        }
+      ]
+    },
+    {
+      "tag": "w06-231",
+      "bearing": 231,
+      "lengthM": 10,
+      "centre": [4.8844175, 52.348066],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-14_12-49-24_01840",
+      "capturedAt": "2025-07-14",
+      "checked": true,
+      "note": "SE Stadionweg main entrance lobby: full-height blue glass curtain wall with dramatic cantilevered flat entrance canopy.",
+      "items": [
+        {
+          "id": "sw-cantilever-canopy",
+          "kind": "canopy",
+          "where": "SE Stadionweg main entrance (y 3.6-4.0 m), wide cantilevered flat silver-white entrance canopy projecting 3.4 m over glazed doors",
+          "approxSizeM": [10.5, 0.45],
+          "plan": "modelled",
+          "how": "Cantilevered flat pale aluminium canopy slab with dark underside over full-height glazed entrance lobby",
+          "seenIn": "recording_2025-07-14_12-49-24_01840"
+        }
+      ]
+    },
+    {
+      "tag": "w07-321",
+      "bearing": 321,
+      "lengthM": 8.9,
+      "centre": [4.883882, 52.3487315],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-15_12-19-22_00443",
+      "capturedAt": "2025-07-15",
+      "checked": true,
+      "note": "Apollolaan NW centre section between the two entrance porches; continuous upper glazed arch and pale plaster band.",
+      "items": []
+    },
+    {
+      "tag": "w08-321",
+      "bearing": 321,
+      "lengthM": 8.6,
+      "centre": [4.8842225, 52.348829],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Recessed NW wall behind director's house (no street panorama); plain brick wall inferred.",
+      "items": []
+    },
+    {
+      "tag": "w09-50",
+      "bearing": 50,
+      "lengthM": 5.5,
+      "centre": [4.8842005, 52.348869],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "NE side of director's house (no street panorama); plain brick wall with matching bands inferred.",
+      "items": []
+    },
+    {
+      "tag": "w10-141",
+      "bearing": 141,
+      "lengthM": 5,
+      "centre": [4.8841965, 52.3488365],
+      "evidence": "photo",
+      "panoId": "Wikimedia:Apollohal.jpg",
+      "capturedAt": "2011-08-01",
+      "checked": true,
+      "note": "SE end wall (42.2 m total across hall end) verified from Wikimedia Apollohal.jpg: full-height sweeping arched blue glass curtain wall following the barrel-vault roof.",
+      "items": [
+        {
+          "id": "se-arched-glass-end",
+          "kind": "window-shape",
+          "where": "full 42.2 m SE end wall, full-height sweeping arched blue glass curtain wall with white steel mullions",
+          "approxSizeM": [42.0, 14.2],
+          "plan": "modelled",
+          "how": "Full-height arched blue glazing following the barrel-vault profile with regular vertical silver-white steel columns and horizontal transoms",
+          "seenIn": "Wikimedia:Apollohal.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w11-231",
+      "bearing": 231,
+      "lengthM": 4.5,
+      "centre": [4.8844765, 52.34802],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-14_12-49-24_01839",
+      "capturedAt": "2025-07-14",
+      "checked": true,
+      "note": "SE corner continuation of the full-height blue glass curtain wall with overhanging white roof fascia.",
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Wikimedia Commons — Apollohal.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Apollohal.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    {
+      "name": "Rijksmonumentenregister 527829",
+      "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527829",
+      "licence": "CC0"
+    },
+    {
+      "name": "PDOK BAG WFS & 3DBAG LoD2.2 (pand 0363100012134507)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012134507",
+      "licence": "CC BY 4.0 / CC0"
+    }
+  ]
+}

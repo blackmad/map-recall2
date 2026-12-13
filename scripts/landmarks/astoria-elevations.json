@@ -1,0 +1,17 @@
+{
+  "id": "astoria",
+  "countedBy": "counted from rectified panorama crop w02-30 (b_20250120_0926_Track10_Sphere_00005, 2024) + Wikimedia Astoria_Amsterdam_3.jpg",
+  "facades": [
+    {
+      "name": "Leliegracht right wing upper storeys (NE)",
+      "bearing": 30,
+      "photo": "artifacts/landmark-briefs/astoria/w02-30.alt.jpg",
+      "alongM": [13.0, 26.8],
+      "heightM": [4.0, 23.6],
+      "rows": [3, 3, 3, 3, 3],
+      "columns": 3,
+      "symmetric": true,
+      "note": "Three-bay regular Leliegracht wing right of the octagonal stair turret across the 5 upper storeys above the bluestone plinth."
+    }
+  ]
+}
