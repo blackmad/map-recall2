@@ -545,7 +545,7 @@ if (cityGlassK > 0.0) {
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
-    vec3 cityPU = (cityLX * cityUY.y - cityLY * cityUX.y) / cityDet, cityPV = (cityLY * cityUX.x - cityLX * cityUX.x) / cityDet;
+    vec3 cityPU = (cityLX * cityUY.y - cityLY * cityUX.y) / cityDet, cityPV = (cityLY * cityUX.x - cityLX * cityUY.x) / cityDet;
     vec3 cityW0 = cityLP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y;
     cityGlassId = cityGlassHash(floor(cityW0 / 0.7));
     cityGround = cityW0.z < 3.6 ? 1.0 : 0.0;${coherent ? `
@@ -554,7 +554,7 @@ if (cityGlassK > 0.0) {
     cityGlassHouse = cityGlassHash(vec3(floor(cityO.xy / ${GLASS_HOUSE_GRID_M.toFixed(2)}), 7.0));` : ''}
     float cityMu = length(cityPU);${coherent ? `
     cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;` : ''}
-    cityQa = vec4(-cityGlassOff.xy / max(cityGlassOff.zw, vec2(1e-5)), -cityGlassOff.x * cityMu, cityMu * length(vec2(cityUX.x, cityUY.x)));
+    cityQa = vec4(-cityGlassOff.xy / max(cityGlassOff.zw, vec2(1e-5)), -cityGlassOff.x * cityMu, max(cityMu * length(vec2(cityUX.x, cityUY.x)), length(cityPV) * length(vec2(cityUX.y, cityUY.y))));
   }
 #endif
   totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId, ${coherent ? 'cityGlassHouse, cityGlassPaneM, ' : ''}cityQa, cityGlassPx, cityGround, cityGlassMuntin) * cityGlassK;

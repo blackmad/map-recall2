@@ -31,7 +31,7 @@ import { streetWallBuilding, frontageLayoutScale, axisUnitPlan, AXIS_UNIT_U, PRO
 import { storeyDraw, storeyGuardOn, storeyPlan, storeyPlanDraws, storeyPlanProbe, storeyRejectPrior } from './houseSpec/storeyPlan.js';
 import { structureGuess, structurePriorStoreys } from './houseSpec/structurePrior.js';
 import { BAY_ENTRIES, BAY_LAYER_COUNT, bayLookFor, bayVariant } from './bayLook.js';
-import { CROWN_STYLES, bandCapM, eavesBandM, extendTopQuads, headBandM } from './eavesClearance.js';
+import { CROWN_STYLES, eavesBandM, extendTopQuads, resolveEavesBandM } from './eavesClearance.js';
 /** A plain piece's foot at most this high takes the whole-repeat v lift (the drape's foot tolerance, 2 mm). */
 const PLAIN_FOOT_Z_M = 0.002;
 /** Whole v repeats added to a plain piece at the foot: more than the deepest drape (3.1 m of 3 m repeats) takes off. */
@@ -1423,12 +1423,16 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const layout = b.bare ? null : layoutRun(b.style, runLengths(run), facadeTop - base, runSeed(b, first, streetRun), base < 0.5, runScale, run.map(r => doorAllowed.has(r.e)));
       // The roof's eaves and the crown extras hang in front of the wall's top: the same storeys go under them, the plain
       // band fills the rest (eavesClearance.ts). One band per building; a recipe, a stated plan and a row keep their grid.
-      if (layout && layout.storeys > 0 && b.plainLayer !== undefined && !b.recipe && !b.specRecipe && !b.rowSeries && !eavesBand && !b.plainWalls && !b.bare) {
-        const upperM = layout.storeyM * layout.storeys;
-        // The band rides on the top storey's own uv (extendTopQuads, no triangle), so it stays under that cell's sills.
-        const bandSill = (b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))?.sill;
-        const band = Math.min(headBandM(roofEavesM, CROWN_STYLES.has(b.style), b.openings?.upper?.head ?? 0.842, upperM, layout.storeys), bandSill === undefined ? Infinity : bandCapM(bandSill, upperM, layout.storeys));
-        if (band && (upperM - band) / layout.storeys >= EAVES_MIN_STOREY_M) { layout.storeyM = (upperM - band) / layout.storeys; parapet += band; facadeTop -= band; lowered = band; }
+      if (layout && b.plainLayer !== undefined && !b.recipe && !b.specRecipe && !b.rowSeries && !eavesBand && !b.plainWalls && !b.bare) {
+        const openings = b.openings ?? (b.layers ? undefined : presetOpenings(b.id, b.style));
+        if (layout.storeys > 0) {
+          const upperM = layout.storeyM * layout.storeys;
+          const band = resolveEavesBandM(roofEavesM, CROWN_STYLES.has(b.style), openings?.upper?.head ?? 0.842, openings?.upper?.sill, upperM, layout.storeys, EAVES_MIN_STOREY_M);
+          if (band > 0) { layout.storeyM = (upperM - band) / layout.storeys; parapet += band; facadeTop -= band; lowered = band; }
+        } else if (roofEavesM > 0 && layout.groundM > 0) {
+          const band = resolveEavesBandM(roofEavesM, false, openings?.ground?.head ?? 0.842, undefined, layout.groundM, 1, EAVES_MIN_STOREY_M);
+          if (band > 0) { layout.groundM -= band; parapet += band; facadeTop -= band; lowered = band; }
+        }
       }
       if (layoutProbe.sink && layout) layoutProbe.sink(b.id, { storeys: layout.storeys, groundM: layout.groundM, storeyM: layout.storeyM, bays: units ? layout.bays : layout.bays * (b.openings?.upper?.axes.length ?? 1), street: run.some(({ e }) => doorAllowed.has(e)), lengthM: layout.lengthM, base, style: b.style, axes: b.openings?.upper?.axes.length ?? 1, recipe: !!b.recipe, fit: specBays ? (b.specRecipe?.bays || b.specRecipe?.storeys ? 'spec' : 'prior') : null, exposedM: facadeTop - base });
       if(layout&&b.recipe?.facadeAssembly==='stacked-open-balcony'&&base<.5){

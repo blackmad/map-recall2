@@ -615,12 +615,15 @@ export class LabelLayer {
     }
     lap(full ? 'occlusion (full)' : 'occlusion (between)');
     // Label budget (#161 lever 3, `?labelCalm=1`): thin the POI winners before they are recorded as winners.
+    // At street/chase level (not aerial), bound both the `beyond` top-up and landmarks so far-horizon buildings
+    // don't keep POI labels on screen (feedback 7161d204).
     if (this.calm) {
       this.placed = calmLabels(this.placed, {
         width: vp.width, height: vp.height,
         distanceOf: l => { const at = original.get(l.id)?.at, t = frame.target; return at && t ? Math.hypot(at[0] - t[0], at[1] - t[1]) : null; },
         isLandmark: l => this.aerialPoiIds.has(l.id),
         isGamePoint: l => (original.get(l.id)?.priority ?? 0) >= 1e6,
+        ...(this._aerialPoisOnly ? {} : { maxBeyondM: 250, landmarkMaxM: 320 }),
       });
     }
     if (full) {

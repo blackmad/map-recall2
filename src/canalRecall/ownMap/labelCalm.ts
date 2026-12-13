@@ -30,6 +30,10 @@ export interface CalmLabelInput {
   /** Top up to this many shop names (and landmarks) from beyond the reach when the street is short of them. */
   min?: number;
   shopM?: number;
+  /** Max ground distance (m) for the `beyond` top-up when a street has fewer than `min` near POIs (default Infinity). */
+  maxBeyondM?: number;
+  /** Max ground distance (m) for landmarks in street/chase views (default Infinity; landmarks stay exempt when unset). */
+  landmarkMaxM?: number;
 }
 
 /** 0 on the corridor axis (centre column, bottom of the frame) rising toward the top corners. Lower wins. */
@@ -39,16 +43,24 @@ export function corridorDistance(x: number, y: number, width: number, height: nu
 
 export function calmLabels(placed: readonly PlacedLabel[], input: CalmLabelInput): PlacedLabel[] {
   const max = input.max ?? CALM_POI_MAX, shopM = input.shopM ?? CALM_SHOP_M, min = Math.min(input.min ?? CALM_POI_MIN, max);
+  const maxBeyondM = input.maxBeyondM ?? Infinity, landmarkMaxM = input.landmarkMaxM ?? Infinity;
   const keep = new Set<PlacedLabel>();
   const pois: PlacedLabel[] = [], beyond: { l: PlacedLabel; d: number }[] = [];
   let landmarks = 0;
   for (const l of placed) {
     if (l.kind !== 'poi' || l.x === undefined || l.y === undefined || input.isGamePoint?.(l)) { keep.add(l); continue; }
-    // Signature landmarks are the point of the ride: exempt from the top third, the reach and the cap (they are few).
-    if (input.isLandmark(l)) { keep.add(l); landmarks++; continue; }
+    // Signature landmarks are the point of the ride: exempt from the top third and the cap, bounded only by landmarkMaxM when set.
+    if (input.isLandmark(l)) {
+      const dist = input.distanceOf(l);
+      if (dist !== null && dist > landmarkMaxM) continue;
+      keep.add(l); landmarks++; continue;
+    }
     if (l.y < input.height * CALM_TOP_SHARE) continue;
     const dist = input.distanceOf(l);
-    if (dist !== null && dist > shopM) { beyond.push({ l, d: dist }); continue; }
+    if (dist !== null && dist > shopM) {
+      if (dist <= maxBeyondM) beyond.push({ l, d: dist });
+      continue;
+    }
     pois.push(l);
   }
   const byCorridor = (a: PlacedLabel, b: PlacedLabel) => corridorDistance(a.x!, a.y!, input.width, input.height) - corridorDistance(b.x!, b.y!, input.width, input.height) || (a.id < b.id ? -1 : 1);
