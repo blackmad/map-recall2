@@ -218,10 +218,10 @@ export function terraceModel(id: TerraceModelId, lo = false): TerraceMesh {
 /** Placement sizes per set: half extents along/across the unit and the grid pitch (metres). */
 export interface UnitSize { halfX: number; halfY: number; pitchX: number; pitchY: number }
 export const UNIT_SIZE: Readonly<Record<'set-brown' | 'set-bistro' | 'set-restaurant' | 'set-modern' | 'set-bar' | 'set-wall', UnitSize>> = {
-  'set-brown': { halfX: 0.76, halfY: 0.32, pitchX: 1.7, pitchY: 1.5 },
-  'set-bistro': { halfX: 0.76, halfY: 0.32, pitchX: 1.7, pitchY: 1.4 },
-  'set-restaurant': { halfX: 0.83, halfY: 0.83, pitchX: 2.1, pitchY: 2.1 },
-  'set-modern': { halfX: 0.81, halfY: 0.36, pitchX: 1.8, pitchY: 1.5 },
-  'set-bar': { halfX: 0.68, halfY: 0.32, pitchX: 1.6, pitchY: 1.4 },
-  'set-wall': { halfX: 0.7, halfY: 0.3, pitchX: 1.8, pitchY: 1.0 },
+  'set-brown': { halfX: 0.76, halfY: 0.32, pitchX: 2.3, pitchY: 1.9 },
+  'set-bistro': { halfX: 0.76, halfY: 0.32, pitchX: 2.3, pitchY: 1.9 },
+  'set-restaurant': { halfX: 0.83, halfY: 0.83, pitchX: 2.7, pitchY: 2.7 },
+  'set-modern': { halfX: 0.81, halfY: 0.36, pitchX: 2.4, pitchY: 2.0 },
+  'set-bar': { halfX: 0.68, halfY: 0.32, pitchX: 2.1, pitchY: 1.8 },
+  'set-wall': { halfX: 0.7, halfY: 0.3, pitchX: 2.2, pitchY: 1.2 },
 };

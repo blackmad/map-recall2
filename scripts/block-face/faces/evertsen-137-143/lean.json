@@ -1,0 +1,341 @@
+{
+ "face": "evertsen-137-143",
+ "startedAt": "2026-12-13T20:20:34.361Z",
+ "models": {
+  "author": "qwen4:35b-a3b",
+  "judge": "qwen4:35b-a3b",
+  "partition": "qwen4:35b-a3b"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": false,
+   "error": "0363100012138503: Opening escapes its wall"
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012138503",
+     "address": "Jan Evertsenstraat 137A",
+     "year": 1926,
+     "widthM": 1.01,
+     "eaves": {
+      "bagM": 20.08,
+      "skylineM": 19,
+      "useM": 19,
+      "why": "strip skyline 19 m (3DBAG 20.08)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 6
+     },
+     "cols": null,
+     "rows": 5,
+     "wall": "#584129",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012100052",
+     "address": "Jan Evertsenstraat 139",
+     "year": 1926,
+     "widthM": 4.07,
+     "eaves": {
+      "bagM": 13.47,
+      "skylineM": 14.97,
+      "useM": 14.97,
+      "why": "strip skyline 14.97 m (3DBAG 13.47)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#56422b",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012151275",
+     "address": "Jan Evertsenstraat 141",
+     "year": 1926,
+     "widthM": 6.18,
+     "eaves": {
+      "bagM": 13.47,
+      "skylineM": 14.95,
+      "useM": 14.95,
+      "why": "strip skyline 14.95 m (3DBAG 13.47)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#58442d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012115917",
+     "address": "Jan Evertsenstraat 143",
+     "year": 1926,
+     "widthM": 11.12,
+     "eaves": {
+      "bagM": 13.1,
+      "skylineM": 14.9,
+      "useM": 14.9,
+      "why": "strip skyline 14.9 m (3DBAG 13.10)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#56442f",
+     "ground": "other",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      19,
+      14.5
+     ],
+     "wall": [
+      "#584129",
+      "#593b2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      14.97,
+      14.5
+     ],
+     "wall": [
+      "#56422b",
+      "#5a3d2f"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      14.95,
+      14.5
+     ],
+     "wall": [
+      "#58442d",
+      "#5b3e30"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      14.9,
+      14.9
+     ],
+     "wall": [
+      "#56442f",
+      "#5c3e31"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Cornice is a stucco band; read from the ruler at the top of the upper-storey wall where the roof slope begins.",
+    "2: Cornice is a stucco band; read from the ruler at the top of the upper-storey wall where the roof slope begins.",
+    "3: Cornice is a stucco band; read from the ruler at the top of the upper-storey wall where the roof slope begins.",
+    "4: Cornice is the top of the raised side block (neck gable); read from the ruler at the top of the plumb brick sides."
+   ]
+  },
+  "corniceBands": [
+   "#6f5b44",
+   "#42443b",
+   "#45473d",
+   "#5c5240"
+  ],
+  "partition": {
+   "method": "code",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012138503"
+     ],
+     "crowns": [
+      [
+       "0363100012138503"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012100052"
+     ],
+     "crowns": [
+      [
+       "0363100012100052"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d3",
+     "plots": [
+      "0363100012151275"
+     ],
+     "crowns": [
+      [
+       "0363100012151275"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d4",
+     "plots": [
+      "0363100012115917"
+     ],
+     "crowns": [
+      [
+       "0363100012115917"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": [
+    {
+     "designs": [
+      "d2",
+      "d3"
+     ],
+     "body": 0.4
+    }
+   ]
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 19079,
+     "cacheCreation": 0,
+     "cacheRead": 0,
+     "output": 1584,
+     "total": 20663
+    },
+    "ms": 74852,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 14490,
+     "cacheCreation": 0,
+     "cacheRead": 0,
+     "output": 783,
+     "total": 15273
+    },
+    "ms": 41385,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [
+    {
+     "design": "d3",
+     "n": 3,
+     "field": "bays",
+     "read": "2",
+     "drawn": "3",
+     "fix": "plot 3 shows 2 window openings per upper storey; the design draws 3"
+    },
+    {
+     "design": "d4",
+     "n": 4,
+     "field": "bays",
+     "read": "2",
+     "drawn": "4",
+     "fix": "plot 4 shows 2 window openings per upper storey; the design draws 4"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d3",
+     "n": 3,
+     "field": "bays",
+     "read": "2",
+     "drawn": "3",
+     "how": "repair"
+    },
+    {
+     "design": "d4",
+     "n": 4,
+     "field": "bays",
+     "read": "2",
+     "drawn": "4",
+     "how": "repair"
+    }
+   ]
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     2
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d3",
+    "plots": [
+     3
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d4",
+    "plots": [
+     4
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   }
+  ]
+ },
+ "status": "failed",
+ "why": "compile: 0363100012138503: Facade dressing escapes its wall",
+ "tokens": 41472,
+ "seconds": 147
+}

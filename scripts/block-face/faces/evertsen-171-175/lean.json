@@ -1,0 +1,138 @@
+{
+ "face": "evertsen-171-175",
+ "startedAt": "2026-12-13T20:23:06.304Z",
+ "models": {
+  "author": "qwen4:35b-a3b",
+  "judge": "qwen4:35b-a3b",
+  "partition": "qwen4:35b-a3b"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": false,
+   "error": "Invalid block face evertsen-171-175:"
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012148630",
+     "address": "Jan Evertsenstraat 171",
+     "year": 1972,
+     "widthM": 100.66,
+     "eaves": {
+      "bagM": 12.8,
+      "skylineM": 22.77,
+      "useM": 12.8,
+      "why": "3DBAG (skyline 22.77 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": 41,
+     "rows": null,
+     "wall": "#3f3d29",
+     "ground": "office",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      12.8,
+      13
+     ],
+     "wall": [
+      "#3f3d29",
+      "#564636"
+     ],
+     "family": "brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Flat roof parapet or stucco cornice band at the top of the facade."
+   ]
+  },
+  "corniceBands": [
+   "#474431"
+  ],
+  "partition": {
+   "method": "code",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012148630"
+     ],
+     "crowns": [
+      [
+       "0363100012148630"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 30484,
+     "cacheCreation": 0,
+     "cacheRead": 0,
+     "output": 488,
+     "total": 30972
+    },
+    "ms": 209887,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 14139,
+     "cacheCreation": 0,
+     "cacheRead": 0,
+     "output": 492,
+     "total": 14631
+    },
+    "ms": 43073,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [],
+   "receipts": []
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1
+    ],
+    "firstErrors": [
+     "Invalid block face evertsen-171-175-d1:",
+     "Invalid intent evertsen-148630:",
+     "front front0.bays[0]: expected integer 0..16",
+     "front front0.doorBay: expected integer 0..40",
+     "front front0.groundFront.bays: 1..8 bays left to right"
+    ],
+    "errors": [
+     "Invalid block face evertsen-171-175-d1:",
+     "Invalid intent evertsen-148630:",
+     "front front0.doorBay: expected integer 0..7"
+    ],
+    "settled": []
+   }
+  ]
+ },
+ "status": "held:author-invalid",
+ "why": "d1: Invalid block face evertsen-171-175-d1:; d1: Invalid intent evertsen-148630:; d1: front front0.doorBay: expected integer 0..7",
+ "tokens": 65574,
+ "seconds": 443
+}

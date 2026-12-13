@@ -1,0 +1,19 @@
+{
+ "face": "evertsen-473-781",
+ "startedAt": "2026-12-13T20:52:55.496Z",
+ "models": {
+  "author": "qwen4:35b-a3b",
+  "judge": "qwen4:35b-a3b",
+  "partition": "qwen4:35b-a3b"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": false,
+   "error": "0363100012113136: Grouped frontage is not a straight surveyed wall"
+  }
+ },
+ "status": "held:frontage",
+ "why": "the kit refuses the surveyed frontage of 113136 with any design: 0363100012113136: Grouped frontage is not a straight surveyed wall",
+ "tokens": 0,
+ "seconds": 19
+}

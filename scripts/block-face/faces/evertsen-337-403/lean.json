@@ -1,0 +1,1248 @@
+{
+ "face": "evertsen-337-403",
+ "startedAt": "2026-12-13T20:45:56.300Z",
+ "models": {
+  "author": "qwen4:35b-a3b",
+  "judge": "qwen4:35b-a3b",
+  "partition": "qwen4:35b-a3b"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012146173",
+     "address": "Jan Evertsenstraat 337",
+     "year": 1960,
+     "widthM": 6.73,
+     "eaves": {
+      "bagM": 4.15,
+      "skylineM": 22.98,
+      "useM": 4.15,
+      "why": "3DBAG (skyline 22.98 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#9d9c8a",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012116286",
+     "address": "Jan Evertsenstraat 339",
+     "year": 1960,
+     "widthM": 7.37,
+     "eaves": {
+      "bagM": 23.34,
+      "skylineM": 23.6,
+      "useM": 23.6,
+      "why": "strip skyline 23.6 m (3DBAG 23.34)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 7
+     },
+     "cols": 3,
+     "rows": 6,
+     "wall": "#5c402a",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      4.15,
+      4.15
+     ],
+     "wall": [
+      "#9d9c8a",
+      "#a19889"
+     ],
+     "family": "grey-buff",
+     "how": "read red-brown, measured grey-buff (balanced L*64 C*10 hue 87: greyer and lighter than red-brown brick (C* under 12, L* over 46), grey-buff)"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      23.6,
+      23
+     ],
+     "wall": [
+      "#5c402a",
+      "#613d2d"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Cornice read as the top of the visible brick wall at the ruler's 23.0 m line; the building's top is cut off by the photo frame.",
+    "2: Cornice read as the top of the visible brick wall at the ruler's 23.0 m line; the building's top is cut off by the photo frame."
+   ]
+  },
+  "corniceBands": [
+   "#544f30",
+   "#6e6256"
+  ],
+  "partition": {
+   "method": "code",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012146173"
+     ],
+     "crowns": [
+      [
+       "0363100012146173"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012116286"
+     ],
+     "crowns": [
+      [
+       "0363100012116286"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 19326,
+     "cacheCreation": 0,
+     "cacheRead": 0,
+     "output": 839,
+     "total": 20165
+    },
+    "ms": 64795,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 14557,
+     "cacheCreation": 0,
+     "cacheRead": 0,
+     "output": 829,
+     "total": 15386
+    },
+    "ms": 25890,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 14076,
+     "cacheCreation": 0,
+     "cacheRead": 0,
+     "output": 419,
+     "total": 14495
+    },
+    "ms": 29473,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "bays",
+     "read": "2",
+     "drawn": "3",
+     "fix": "plot 2 shows 2 window openings per upper storey; the design draws 3"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "bays",
+     "read": "2",
+     "drawn": "3",
+     "how": "repair"
+    }
+   ]
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1
+    ],
+    "firstErrors": [
+     "Invalid block face evertsen-337-403-d1:",
+     "Invalid intent evertsen-146173:",
+     "front front0.shopfront.sign: a wall-mounted sign with a fascia board; mount it on the fascia or drop the board",
+     "front front0.shopfront.awning.colour: unknown colour undefined"
+    ],
+    "errors": [],
+    "settled": [
+     {
+      "component": "shopfront.awning.colour",
+      "what": "read but refused by the kit, not drawn: unknown colour undefined"
+     }
+    ]
+   },
+   {
+    "design": "d2",
+    "plots": [
+     2
+    ],
+    "firstErrors": [
+     "Invalid block face evertsen-337-403-d2:",
+     "Invalid intent evertsen-116286:",
+     "front front0.balconies.rail: only a timber-bracketed balcony has a rail choice (or a stone-console or iron-bracketed one)"
+    ],
+    "errors": [],
+    "settled": []
+   }
+  ],
+  "windows": [
+   {
+    "design": "d1",
+    "front": 0,
+    "where": "design front 0",
+    "changes": {
+     "windowHeights": [
+      0.62,
+      0.65
+     ],
+     "headLines": [
+      0.82,
+      0.73
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read; storey 1: strip window 0.65 of the storey (head 0.68) vs drawn 0.58 (1 plot(s): 146173)",
+    "unsettled": []
+   },
+   {
+    "design": "d2",
+    "front": 0,
+    "where": "none",
+    "changes": {},
+    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read; storey 2: strip window 0.45 of the storey (head 0.79, the drawn head: the strip heads sit off the drawn storey lines) vs drawn 0.55 (1 plot(s): 116286); kept; storey 3: strip window 0.5 of the storey (head 0.77, the drawn head: the strip heads sit off the drawn storey lines) vs drawn 0.54 (1 plot(s): 116286); kept; storey 4: strip window 0.46 of the storey (head 0.73, the drawn head: the strip heads sit off the drawn storey lines) vs drawn 0.5 (1 plot(s): 116286); kept",
+    "unsettled": []
+   },
+   {
+    "design": "d1",
+    "front": 0,
+    "where": "design front 0 (final, after the revise)",
+    "changes": {
+     "windowHeights": [
+      0.62,
+      0.65
+     ],
+     "headLines": [
+      0.82,
+      0.73
+     ]
+    },
+    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read; storey 1: strip window 0.65 of the storey (head 0.68) vs drawn 0.58 (1 plot(s): 146173)",
+    "unsettled": [],
+    "fallback": [
+     "width unread: the stated width kept"
+    ]
+   }
+  ],
+  "glassRead": [
+   {
+    "design": "d2",
+    "front": 0,
+    "colour": "",
+    "receipt": "lean glass read (glassRead.ts): d2 glass #48514e refused: it is the wall (#3d4d47, Delta E 4.3), not glass; the stock glass stays"
+   }
+  ],
+  "frontAnswers": [
+   {
+    "design": "d1",
+    "field": "roof",
+    "receipt": "lean hidden roof (frontAnswers.ts): plot 1: the photo cuts the roof off (Bare tree and sky are visible to the left of the building, so no screen; the photo's top edge cuts off the roof; the ground floor has a door and windows, not shop glazing.); the cornice only, no gable, dormers or roof form drawn (was gable flat, roof flat)",
+    "drawn": true
+   },
+   {
+    "design": "d2",
+    "field": "roof",
+    "receipt": "lean hidden roof (frontAnswers.ts): plot 2: the photo cuts the roof off (The full brick facade is visible with no obstruction; the photo's top edge cuts off the roof; the ground floor has a door and windows, not shop glazing.); the cornice only, no gable, dormers or roof form drawn (was gable flat, roof flat)",
+    "drawn": true
+   }
+  ],
+  "doorRead": {
+   "error": "claude: success 429",
+   "tokens": 0,
+   "settled": []
+  },
+  "skyOverCornice": [
+   2
+  ],
+  "revise": [
+   {
+    "pass": 2,
+    "tokens": 18739,
+    "note": "The render matches the photo: both plots show the correct house count, flat rooflines, window patterns, balcony placement, and ground-floor shopfronts.",
+    "applied": [],
+    "refused": []
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/evertsen-337-403/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 146173|116286"
+     },
+     {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 6 (100 % of 1 plots) vs model 6",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 116286 read 2 vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.707 (1 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "146173 model 3.062 vs strip 4.15"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": false,
+      "detail": "strip not rectified: 43.35 m between plots 1 and 2"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "2 parapet front(s), no roof mass over them"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.07 (1 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.04 (3 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "146173 unread; 116286 ok"
+     }
+    ],
+    "triangles": 3591,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/evertsen-337-403/r0w",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 146173|116286"
+     },
+     {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 6 (100 % of 1 plots) vs model 6",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 116286 read 2 vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.707 (1 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "146173 model 3.062 vs strip 4.15"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": false,
+      "detail": "strip not rectified: 43.35 m between plots 1 and 2"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "2 parapet front(s), no roof mass over them"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.07 (1 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.04 (3 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "146173 unread; 116286 ok"
+     }
+    ],
+    "triangles": 3591,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/evertsen-337-403/r1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 146173|116286"
+     },
+     {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 6 (100 % of 1 plots) vs model 6",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 116286 read 2 vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.763 (1 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "146173 model 3.062 vs strip 4.15"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": false,
+      "detail": "strip not rectified: 43.35 m between plots 1 and 2"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "2 parapet front(s), no roof mass over them"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.07 (1 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.04 (3 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "146173 unread; 116286 ok"
+     }
+    ],
+    "triangles": 3591,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/evertsen-337-403/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 146173|116286"
+     },
+     {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 6 (100 % of 1 plots) vs model 6",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 116286 read 2 vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.763 (1 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "146173 model 3.062 vs strip 4.15"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": false,
+      "detail": "strip not rectified: 43.35 m between plots 1 and 2"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "2 parapet front(s), no roof mass over them"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.07 (1 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.04 (3 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "146173 unread; 116286 ok"
+     }
+    ],
+    "triangles": 3591,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/evertsen-337-403/pwf",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 146173|116286"
+     },
+     {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 6 (100 % of 1 plots) vs model 6",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 116286 read 2 vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.763 (1 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "146173 model 3.062 vs strip 4.15"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": false,
+      "detail": "strip not rectified: 43.35 m between plots 1 and 2"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "2 parapet front(s), no roof mass over them"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.07 (1 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.04 (3 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "146173 unread; 116286 ok"
+     }
+    ],
+    "triangles": 3591,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/evertsen-337-403/ph",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 146173|116286"
+     },
+     {
+      "id": "install-audit",
+      "pass": true,
+      "detail": "the install's GLB audit passes (party-wall holes exempt)"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 6 (100 % of 1 plots) vs model 6",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 116286 read 2 vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 0 read); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "souterrain",
+      "pass": true,
+      "detail": "souterrain: no consensus (0 of 0 voting plots, 1 read); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.763 (1 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "146173 model 3.062 vs strip 4.15"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "strip-gaps",
+      "pass": false,
+      "detail": "strip not rectified: 43.35 m between plots 1 and 2"
+     },
+     {
+      "id": "render-gaps",
+      "pass": true,
+      "detail": "no undrawn stretch inside the face"
+     },
+     {
+      "id": "parapet-roof",
+      "pass": true,
+      "detail": "2 parapet front(s), no roof mass over them"
+     },
+     {
+      "id": "roof-over-sky",
+      "pass": true,
+      "detail": "no flat or cornice front with a roof the strip shows"
+     },
+     {
+      "id": "roof-over-sky-near",
+      "pass": true,
+      "detail": "none in the dead band"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d1: width strip/drawn unread (0 plot(s)), height share strip-drawn 0.07 (1 storey reading(s))",
+      "design": "d1"
+     },
+     {
+      "id": "window-size",
+      "pass": true,
+      "detail": "d2: width strip/drawn unread (0 plot(s)), height share strip-drawn -0.04 (3 storey reading(s))",
+      "design": "d2"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "146173 unread; 116286 ok"
+     }
+    ],
+    "triangles": 3591,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   }
+  ],
+  "judge": {
+   "verdict": "hold",
+   "tags": [
+    "ground-floor",
+    "wall-colour",
+    "white-detail",
+    "balconies"
+   ],
+   "holds": [
+    1,
+    2
+   ],
+   "note": "Plot 1 is a white-cream building with a shopfront but is modelled as a blank red-brown brick wall, and plot 2 is missing all its white window surrounds and projecting balconies.",
+   "identicalPlots": "none-identical",
+   "plots": [
+    {
+     "n": 1,
+     "photoUpperRows": 0,
+     "modelUpperRows": 0,
+     "photoWall": "white-cream",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "none-in-photo",
+     "verdict": "hold",
+     "tags": [
+      "wall-colour",
+      "ground-floor"
+     ]
+    },
+    {
+     "n": 2,
+     "photoUpperRows": 5,
+     "modelUpperRows": 5,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "absent",
+     "verdict": "hold",
+     "tags": [
+      "white-detail",
+      "balconies"
+     ]
+    }
+   ]
+  },
+  "compare": [
+   {
+    "round": 1,
+    "stopped": "reserve",
+    "why": "stopped to keep the judge reserve: 69417 left of the cap, round expected 50000 + reserve 25000"
+   }
+  ],
+  "verdict": {
+   "rules": {
+    "plotMissHoldShare": 0.5,
+    "judgeSamples": 2,
+    "persistSamples": 2,
+    "exposure": {
+     "clippedMax": 0.1,
+     "lumaMin": 70,
+     "lumaMax": 185
+    },
+    "colourReadShare": 0.5,
+    "overDrawn": [
+     0.8,
+     1.25
+    ],
+    "eavesM": 0.6
+   },
+   "verdict": "hold",
+   "holds": [
+    {
+     "id": "interference",
+     "rule": "kit",
+     "plots": [
+      1,
+      2
+     ],
+     "what": "plots 1 and 2 (146173|116286): the kit's interference gate (overlap, z-fight or an unsupported eaves step)"
+    },
+    {
+     "id": "strip-gaps",
+     "rule": "1",
+     "what": "strip not rectified: 43.35 m between plots 1 and 2",
+     "plots": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "colour",
+     "rule": "4",
+     "what": "strip over drawn wall (linear) median 0.763 on 1 well-exposed plots, bar 0.8-1.25"
+    },
+    {
+     "id": "eaves",
+     "rule": "5",
+     "plots": [
+      1
+     ],
+     "what": "plot 1 (146173): eaves drawn 3.062 m, strip 4.15 m, 3DBAG 4.15 m"
+    }
+   ],
+   "samples": 2,
+   "perSample": [
+    [
+     1,
+     2
+    ],
+    [
+     1
+    ]
+   ],
+   "persistent": [
+    1
+   ],
+   "share": 0.5,
+   "judgeSamples": [
+    {
+     "verdict": "hold",
+     "plots": [
+      {
+       "n": 1,
+       "photoUpperRows": 0,
+       "modelUpperRows": 0,
+       "photoWall": "white-cream",
+       "modelWall": "red-brown-brick",
+       "whiteDetail": "none-in-photo",
+       "verdict": "hold",
+       "tags": [
+        "wall-colour",
+        "not-drawn"
+       ]
+      },
+      {
+       "n": 2,
+       "photoUpperRows": 5,
+       "modelUpperRows": 5,
+       "photoWall": "red-brown-brick",
+       "modelWall": "red-brown-brick",
+       "whiteDetail": "none-in-photo",
+       "verdict": "pass",
+       "tags": []
+      }
+     ],
+     "identicalPlots": "none-identical",
+     "note": "Plot 1 is a white-cream building in the photo but is modelled as a blank red-brown brick wall."
+    }
+   ]
+  }
+ },
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "own",
+   "plots": [
+    1
+   ]
+  },
+  {
+   "id": "d2",
+   "kind": "own",
+   "plots": [
+    2
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "front",
+   "what": "upper-storey wall panels appear to be dark cladding or painted panels rather than stucco or brick; kit wallMaterial may not capture this accurately (plots 1)"
+  },
+  {
+   "component": "shopfront.awning.colour",
+   "what": "read but refused by the kit, not drawn: unknown colour undefined (plots 1)"
+  },
+  {
+   "component": "balconies",
+   "what": "balcony guards appear to be green-painted metal panels rather than simple iron rails; kit rail values do not include panel guards (plots 2)"
+  },
+  {
+   "component": "front",
+   "what": "a yellow curved element (possibly stair tower or cladding) is visible at the left edge but cannot be expressed in the kit (plots 2)"
+  },
+  {
+   "component": "roof",
+   "what": "d1: plot 1: the photo cuts the roof off (Bare tree and sky are visible to the left of the building, so no screen; the photo's top edge cuts off the roof; the ground floor has a door and windows, not shop glazing.); read, not drawn: the cornice only"
+  },
+  {
+   "component": "roof",
+   "what": "d2: plot 2: the photo cuts the roof off (The full brick facade is visible with no obstruction; the photo's top edge cuts off the roof; the ground floor has a door and windows, not shop glazing.); read, not drawn: the cornice only"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/evertsen-337-403/intent.json",
+  "manifestEntry": "artifacts/lean-faces/evertsen-337-403/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/evertsen-337-403/review/strip-sheet.png"
+ },
+ "repairList": [
+  {
+   "id": "judge",
+   "rule": "2",
+   "plots": [
+    1
+   ],
+   "what": "plot 1: ground-floor, wall-colour, not-drawn (2/2 samples structural)"
+  },
+  {
+   "id": "judge",
+   "rule": "2",
+   "plots": [
+    2
+   ],
+   "what": "plot 2: white-detail, balconies (1/2 samples structural)"
+  }
+ ],
+ "tokensByStage": {
+  "front-read": 6707,
+  "author": 20165,
+  "author-repair": 15386,
+  "author-reconcile": 14495,
+  "door-read": 0,
+  "revise-p2": 18739,
+  "judge": 5091,
+  "judge-sample-2": 5060
+ },
+ "status": "held:self-check",
+ "why": "interference (rule kit): plots 1 and 2 (146173|116286): the kit's interference gate (overlap, z-fight or an unsupported eaves step); strip-gaps (rule 1): strip not rectified: 43.35 m between plots 1 and 2; colour (rule 4): strip over drawn wall (linear) median 0.763 on 1 well-exposed plots, bar 0.8-1.25; eaves (rule 5): plot 1 (146173): eaves drawn 3.062 m, strip 4.15 m, 3DBAG 4.15 m",
+ "tokens": 85643,
+ "seconds": 230
+}

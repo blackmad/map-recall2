@@ -364,4 +364,25 @@ assert.deepEqual([back.player.x, back.player.y], [A.land.x, A.land.y]);
   assert.equal(afterFerryMove(open, { x: 200, y: -290 }, water), 'sailing');
 }
 
+// Single-stop pier whose GTFS stop sits over water (Buiksloterweg): edgeBoarding
+// still constructs the pier edge from land -> stop, and boardingTerminal covers
+// the access width (18 px) rather than only a 9 px point.
+{
+  const wetStop: Terminal = { id: 'W', name: 'Buiksloterweg', x: 0, y: -12, land: { x: 0, y: 12 } };
+  const wetOther: Terminal = { id: 'W2', name: 'Centraal', x: 0, y: -600, land: { x: 0, y: -630 } };
+  const wetLink: FerryLink = { id: 'F3:W:W2', ref: 'F3', from: wetStop, to: wetOther, points: [wetStop, wetOther] };
+  const wetSegments: Segment[] = [
+    { points: [wetStop.land, wetStop], type: 'ferry-access', width: 18, name: '', ferryTerminal: wetStop },
+    { points: [wetStop, wetOther], type: 'ferry', width: 45, name: '', ferryLink: wetLink },
+  ];
+  const wetGame = (player: Partial<FerryPlayer>): FerryGame => ({
+    travelMode: 'car',
+    player: { x: 0, y: -12, angle: -Math.PI / 2, speed: 20, vx: 0, vy: -20, maxSpeed: 300, length: 12, width: 5, ...player },
+    track: { segments: wetSegments, getNearestRoad: () => ({ segIdx: 0 }) },
+  });
+  const alongEdge = wetGame({ x: 30, y: -6 });
+  assert.ok(edgeBoarding(alongEdge.player, alongEdge.track, water), 'edgeBoarding works when the single stop is over water');
+  assert.equal(beginFerryFrame(wetGame({ x: 14, y: -12 }), water), true, 'boards anywhere across the 18 px access half-width');
+}
+
 console.log('Ferry boarding, water steering and docking passed');

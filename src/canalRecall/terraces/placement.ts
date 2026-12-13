@@ -33,7 +33,7 @@ export const EDGE_CLEAR_M = 0.75;
 export const PARASOL_MIN_DEPTH_M = 2.4;
 export const EDGE_MIN_DEPTH_M = 2.0;
 export const EDGE_MIN_AREA_M2 = 10;
-export const MAX_TABLE_UNITS = 120;
+export const MAX_TABLE_UNITS = 48;
 
 export const STYLE_SET: Readonly<Record<TerraceStyle, TerraceModelId>> = {
   brown: 'set-brown', bistro: 'set-bistro', restaurant: 'set-restaurant', bar: 'set-bar', modern: 'set-modern',
@@ -166,13 +166,16 @@ export function placeTerrace(id: string, style: TerraceStyle, polys: readonly Po
     const nu = Math.max(1, Math.floor((u1 - u0) / pu)), nv = Math.max(1, Math.floor((v1 - v0) / pv));
     const ou = u0 + (u1 - u0 - nu * pu) / 2 + pu / 2, ov = v0 + (v1 - v0 - nv * pv) / 2 + pv / 2;
     const c = Math.cos(axis), s = Math.sin(axis), out: PlacedUnit[] = [];
-    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
-      const [x, y] = rot([ou + i * pu, ov + j * pv], c, s);
-      const pts = footprint(x, y, axis, size, alongX);
-      if (!pts.every(inAny) || !clearOfEdges(pts)) continue;
-      const lv = levelAt(pts);
-      if (lv === null) continue;
-      out.push({ model, x, y, yawDeg: axisDeg + yaw, level: lv });
+    for (let i = 0; i < nu; i++) {
+      if (nu >= 5 && nv >= 2 && i % 4 === 3) continue;
+      for (let j = 0; j < nv; j++) {
+        const [x, y] = rot([ou + i * pu, ov + j * pv], c, s);
+        const pts = footprint(x, y, axis, size, alongX);
+        if (!pts.every(inAny) || !clearOfEdges(pts)) continue;
+        const lv = levelAt(pts);
+        if (lv === null) continue;
+        out.push({ model, x, y, yawDeg: axisDeg + yaw, level: lv });
+      }
     }
     return out;
   };

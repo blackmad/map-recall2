@@ -96,7 +96,8 @@ export function usageOf(u: {input?: number; cacheCreation?: number; cacheRead?: 
 /** Cache key over everything that changes the answer; images by content, not path. */
 export function callKey(req: ModelCallRequest, readFile: (p: string) => Buffer = fs.readFileSync): string {
   const h = createHash('sha256');
-  h.update(JSON.stringify([req.backend, req.model, req.system, req.prompt, req.schema ?? null, req.effort ?? null]));
+  const thinkOff = req.backend === 'ollama' && process.env.OLLAMA_THINK !== '1';
+  h.update(JSON.stringify([req.backend, req.model, req.system, req.prompt, req.schema ?? null, req.effort ?? null, ...(thinkOff ? ['think:false'] : [])]));
   for (const img of req.images ?? []) h.update(createHash('sha256').update(readFile(img)).digest('hex'));
   if (req.sample && req.sample > 1) h.update(`sample:${req.sample}`);
   // Face round 9: images inline instead of through the Read tool (a new request to the model, so a new key).
@@ -199,13 +200,30 @@ async function callClaude(req: ModelCallRequest) {
 
 async function callOllama(req: ModelCallRequest) {
   const images = (req.images ?? []).map(p => fs.readFileSync(p).toString('base64'));
-  const body = {model: req.model, stream: false, format: req.schema, options: {temperature: 0},
+  const thinkOff = process.env.OLLAMA_THINK !== '1';
+  const body = {model: req.model, stream: true, ...(thinkOff ? {think: false} : {}), format: req.schema, options: {temperature: 0},
     messages: [{role: 'system', content: req.system}, {role: 'user', content: req.prompt, images}]};
   const res = await fetch(process.env.OLLAMA_URL ?? 'http://127.0.0.1:11434/api/chat', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body), signal: AbortSignal.timeout(req.timeoutMs ?? 600_000)});
-  const j: any = await res.json();
-  const usage = usageOf({input: j.prompt_eval_count, output: j.eval_count});
-  if (!res.ok) return {raw: JSON.stringify(j), error: `ollama ${res.status}`, usage};
-  const raw = String(j.message?.content ?? '');
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    return {raw: errText, error: `ollama ${res.status}`, usage: ZERO};
+  }
+  let raw = '', input = 0, output = 0, buf = '';
+  const reader = res.body!.getReader(), dec = new TextDecoder();
+  while (true) {
+    const {done, value} = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, {stream: true});
+    for (let nl = buf.indexOf('\n'); nl !== -1; nl = buf.indexOf('\n')) {
+      const line = buf.slice(0, nl).trim();
+      buf = buf.slice(nl + 1);
+      if (!line) continue;
+      const chunk = JSON.parse(line);
+      if (chunk.message?.content) raw += String(chunk.message.content);
+      if (chunk.done) { input = chunk.prompt_eval_count ?? input; output = chunk.eval_count ?? output; }
+    }
+  }
+  const usage = usageOf({input, output});
   try { return {value: JSON.parse(raw), raw, usage}; } catch { return {value: raw, raw, usage, error: req.schema ? 'ollama: answer is not JSON' : undefined}; }
 }
 

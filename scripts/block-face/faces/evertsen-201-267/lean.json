@@ -1,0 +1,225 @@
+{
+ "face": "evertsen-201-267",
+ "startedAt": "2026-12-13T20:42:06.403Z",
+ "models": {
+  "author": "qwen4:35b-a3b",
+  "judge": "qwen4:35b-a3b",
+  "partition": "qwen4:35b-a3b"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012089205",
+     "address": "Jan Evertsenstraat 201",
+     "year": 1961,
+     "widthM": 6.6,
+     "eaves": {
+      "bagM": 4.2,
+      "skylineM": 14.35,
+      "useM": 4.2,
+      "why": "3DBAG (skyline 14.35 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#686959",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012128966",
+     "address": "Jan Evertsenstraat 203",
+     "year": 1961,
+     "widthM": 7.37,
+     "eaves": {
+      "bagM": 23.25,
+      "skylineM": 23.6,
+      "useM": 23.6,
+      "why": "strip skyline 23.6 m (3DBAG 23.25)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 7
+     },
+     "cols": 2,
+     "rows": 6,
+     "wall": "#5d422b",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      4.2,
+      4.2
+     ],
+     "wall": [
+      "#686959",
+      "#775749"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      23.6,
+      23
+     ],
+     "wall": [
+      "#5d422b",
+      "#633f2e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Cornice is a flat roofline / parapet edge; the top of the building is cut off by the photo crop.",
+    "2: Cornice is a flat roofline / parapet edge; the top of the building is cut off by the photo crop."
+   ]
+  },
+  "corniceBands": [
+   "#4c3623",
+   "#736455"
+  ],
+  "partition": {
+   "method": "code",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012089205"
+     ],
+     "crowns": [
+      [
+       "0363100012089205"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012128966"
+     ],
+     "crowns": [
+      [
+       "0363100012128966"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 19283,
+     "cacheCreation": 0,
+     "cacheRead": 0,
+     "output": 811,
+     "total": 20094
+    },
+    "ms": 81845,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 14660,
+     "cacheCreation": 0,
+     "cacheRead": 0,
+     "output": 799,
+     "total": 15459
+    },
+    "ms": 50508,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [],
+   "receipts": []
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1
+    ],
+    "firstErrors": [
+     "Invalid block face evertsen-201-267-d1:",
+     "Invalid intent evertsen-089205:",
+     "intent.fronts[0].eavesM: coordinate/metric field not allowed in an intent recipe",
+     "front front0.doorBay: expected integer 0..4",
+     "front front0.windows: undefined not in sash|sash-small-panes|cross|plain|arched|shop|two-light|ladder|sash-6-over-6|sash-8-over-8|sash-9-over-9|six-pane|t-window|small-over-one|cross-transom|casement-toplight|casement-transom|casement-gridded-toplight|casement-triple|casement-toplight-double|casement-gridded-toplight-double|casement-pair|casement-small-panes|casement-sidelights-toplight|sash-4-over-4|sash-1-over-1"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     2
+    ],
+    "firstErrors": [
+     "Invalid block face evertsen-201-267-d2:",
+     "Invalid intent evertsen-128966:",
+     "intent.fronts[0].eavesM: coordinate/metric field not allowed in an intent recipe"
+    ],
+    "errors": [],
+    "settled": []
+   }
+  ],
+  "windows": [
+   {
+    "design": "d1",
+    "front": 0,
+    "where": "none",
+    "changes": {},
+    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read",
+    "unsettled": []
+   },
+   {
+    "design": "d2",
+    "front": 0,
+    "where": "none",
+    "changes": {},
+    "receipt": "lean window size (strip openings, windowSize.ts): width: no plot read",
+    "unsettled": []
+   }
+  ],
+  "frontAnswers": [
+   {
+    "design": "d1",
+    "field": "roof",
+    "receipt": "lean hidden roof (frontAnswers.ts): plot 1: the photo cuts the roof off (Only a narrow sliver of the facade is visible at the far left edge; the rest is hidden by a grey construction screen.); the cornice only, no gable, dormers or roof form drawn (was gable flat, roof flat)",
+    "drawn": true
+   }
+  ],
+  "doorRead": {
+   "error": "claude: success 429",
+   "tokens": 0,
+   "settled": []
+  }
+ },
+ "status": "failed",
+ "why": "compile: Invalid block face evertsen-201-267:",
+ "tokens": 42213,
+ "seconds": 192
+}

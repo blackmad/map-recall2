@@ -86,9 +86,9 @@ export {leanContinuity};
 
 export const RETAIL_BOTH_WAYS = new Set(['ceintuurbaan-157-191']);
 
-export interface RunOptions { /** Round C: a previous accepted run (intent.json + review/model-ortho.png) whose crowns anchor this one's (crownAnchor.ts). */ anchor?: string; /** Round 20: the door read (doorRead.ts); false skips it. */ doorRead?: boolean; authorModel?: string; authorBackend?: Backend; judgeModel?: string; partitionModel?: string; judge?: boolean; patchRounds?: number; retail?: 'hold' | 'allow'; ledgerFace?: string;
+export interface RunOptions { /** Round C: a previous accepted run (intent.json + review/model-ortho.png) whose crowns anchor this one's (crownAnchor.ts). */ anchor?: string; /** Round 20: the door read (doorRead.ts); false skips it. */ doorRead?: boolean; authorModel?: string; authorBackend?: Backend; judgeModel?: string; judgeBackend?: Backend; partitionModel?: string; partitionBackend?: Backend; judge?: boolean; patchRounds?: number; retail?: 'hold' | 'allow'; ledgerFace?: string;
   /** Round 3: the front read (cornice line and wall family by eye; default on) and the compare loop (default 2 rounds, only on a face the judge holds). */
-  frontRead?: boolean; readModel?: string; compareRounds?: number; compareModel?: string;
+  frontRead?: boolean; readModel?: string; readBackend?: Backend; compareRounds?: number; compareModel?: string; compareBackend?: Backend;
   /** Recalibration (2026-11-30): `recal` (default) stages by stageVerdict.ts (named defects hold, the rest a repair list,
    *  the judge sampled twice); `legacy` is the old rule (every failing check, any judge-held plot). */
   verdict?: 'recal' | 'legacy';
@@ -153,7 +153,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const joinedGround = () => ff.plots.some(p => p.read?.groundRun && p.read.groundRun !== 'own') ? ff.plots.map(p => !!p.read?.groundRun && p.read.groundRun !== 'own') : undefined;
   // 1b. Front read (round 3): the cornice line and the wall family by eye, one call; the wall re-fitted inside the family.
   if (o.frontRead !== false && !(retail.length && !laneAuthored(face) && o.retail !== 'allow' && !(o.retail === undefined && RETAIL_BOTH_WAYS.has(face)))) {
-    const fr = await frontRead(ff, {model: o.readModel, ledgerFace});
+    const fr = await frontRead(ff, {model: o.readModel, backend: o.readBackend, ledgerFace});
     if (fr.answer) {
       const changes = await applyFrontRead(ff, fr.answer);
       state.stages.frontRead = {plots: changes, notes: fr.answer.plots.map(p => `${p.n}: ${p.note}`)};
@@ -178,7 +178,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
   if (retail.length && !laneAuthored(face) && o.retail !== 'allow' && !(o.retail === undefined && RETAIL_BOTH_WAYS.has(face))) return stop('held:retail-conflict', `${retail.length} plot(s) carry a retail-template shopfront the chunk would replace: ${retail.map(p => p.slice(-6)).join(', ')}`);
 
   // 2. Partition.
-  const {partition} = await partitionFace(ff, {model: o.partitionModel, noModel: false, ledgerFace});
+  const {partition} = await partitionFace(ff, {model: o.partitionModel, backend: o.partitionBackend, noModel: false, ledgerFace});
   state.stages.partition = {method: partition.method, designs: partition.designs, unclear: partition.unclear};
   const number = (id: string) => ff.plots.findIndex(p => p.pandId === id) + 1;
   console.log(`${face}: partition ${partition.designs.map(d => `${d.id}[${d.plots.map(number).join(',')}]`).join(' ')} (${partition.method})`);
@@ -515,7 +515,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     const fits = compareRoundFits({spent: tokens(), cap: faceCapTokens(), lastRound: revise.filter(c => c.tokens).at(-1)?.tokens});
     if (!fits.ok) { revise.push({pass, stopped: 'reserve', why: fits.why}); break; }
     const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: prev.modelOrtho, overlay: prev.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(prev.dir, 'revise'), round: pass, revise: {pass, of: passes, skyPlots, repairs: kitRepairs(prev.checks, p6 => { const i = ff.plots.findIndex(p => p.pandId.endsWith(p6)); return i < 0 ? null : i + 1; })}, focus: flaggedPlots(prev.checks, ff.plots.map(p => ({pandId: p.pandId, design: designOf.get(p.pandId) ?? ''})))},
-      {model: o.authorModel, ledgerFace});
+      {model: o.authorModel, backend: o.authorBackend, ledgerFace});
     const applied = cr.outcomes.filter(x => x.applied).map(x => x.patch), refused = cr.outcomes.filter(x => !x.applied);
     revise.push({pass, tokens: cr.usage.total, error: cr.error, note: cr.answer?.note, applied, refused: refused.map(x => ({patch: x.patch, why: x.why}))});
     console.log(`${face} revise p${pass}: ${applied.length} applied, ${refused.length} refused${cr.error ? ` (${cr.error})` : ''}; ${cr.answer?.note ?? ''}`);
@@ -681,7 +681,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
   let judged: any = null;
   if (o.judge !== false) {
     if (tokens() >= faceCapTokens()) return stop('stopped:cap', 'cap reached before the judge');
-    judged = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: last.modelOrtho, spans: ff.plots.map(p => p.px), outDir: last.dir}, {model: o.judgeModel, ledgerFace});
+    judged = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: last.modelOrtho, spans: ff.plots.map(p => p.px), outDir: last.dir}, {model: o.judgeModel, backend: o.judgeBackend, ledgerFace});
     state.stages.judge = {verdict: judged.verdict, tags: judged.tags, holds: judged.holds, note: judged.answer?.note, identicalPlots: judged.answer?.identicalPlots, plots: judged.answer?.plots, error: judged.error};
   }
 
@@ -697,7 +697,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       const fits = compareRoundFits({spent: tokens(), cap: faceCapTokens(), lastRound: compare.filter(c => c.tokens).at(-1)?.tokens});
       if (!fits.ok) { compare.push({round: k, stopped: 'reserve', why: fits.why}); console.log(`${face} compare r${k}: ${fits.why}`); break; }
       const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: final.modelOrtho, overlay: final.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(final.dir, 'compare'), round: k, judge: judgeNote},
-        {model: o.compareModel, ledgerFace});
+        {model: o.compareModel, backend: o.compareBackend, ledgerFace});
       const applied = cr.outcomes.filter(x => x.applied).map(x => x.patch), refused = cr.outcomes.filter(x => !x.applied);
       compare.push({round: k, tokens: cr.usage.total, error: cr.error, note: cr.answer?.note, applied, refused: refused.map(x => ({patch: x.patch, why: x.why}))});
       console.log(`${face} compare r${k}: ${applied.length} applied, ${refused.length} refused${cr.error ? ` (${cr.error})` : ''}; ${cr.answer?.note ?? ''}`);
@@ -734,7 +734,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       state.stages.selfCheck = rounds.map(r => ({dir: path.relative(process.cwd(), r.dir), checks: r.checks.map(c => ({id: c.id, pass: c.pass, detail: c.detail, ...(c.design ? {design: c.design} : {})})), triangles: r.report.triangles?.chunk, instancing: {groups: r.instancing.groups.map((g: any) => g.members.map((m: string) => number(m))), savedPercent: r.instancing.savedPercent}}));
       state.stages.judgeBeforeCompare = state.stages.judge;
       if (judgeMayRun(tokens(), faceCapTokens())) {
-        judged = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: final.modelOrtho, spans: ff.plots.map(p => p.px), outDir: final.dir}, {model: o.judgeModel, ledgerFace, stage: 'judge-after-compare'});
+        judged = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: final.modelOrtho, spans: ff.plots.map(p => p.px), outDir: final.dir}, {model: o.judgeModel, backend: o.judgeBackend, ledgerFace, stage: 'judge-after-compare'});
         state.stages.judge = {verdict: judged.verdict, tags: judged.tags, holds: judged.holds, note: judged.answer?.note, identicalPlots: judged.answer?.identicalPlots, plots: judged.answer?.plots, error: judged.error};
       } else state.stages.judge = {...state.stages.judge, note: `${state.stages.judge.note ?? ''} (before the compare loop; the cap left no tokens to judge again)`};
     }
@@ -754,7 +754,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     const samples = [judged.answer as JudgeAnswer];
     for (let k = 2; k <= STAGE_RULES.judgeSamples && judgeMayRun(tokens(), faceCapTokens()); k++) {
       const more = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: lastRun.modelOrtho, spans: ff.plots.map(p => p.px), outDir: lastRun.dir},
-        {model: o.judgeModel, ledgerFace, stage: `judge-sample-${k}`, sample: k, images: judged.imageSet});
+        {model: o.judgeModel, backend: o.judgeBackend, ledgerFace, stage: `judge-sample-${k}`, sample: k, images: judged.imageSet});
       if (more.answer) samples.push(more.answer);
     }
     const parapetPlots = houseIntents(intent).map((h, i) => isParapetFront((h.fronts?.[0] ?? {}) as Record<string, unknown>) ? i + 1 : 0).filter(n => n);
@@ -784,8 +784,17 @@ export async function runFace(face: string, o: RunOptions = {}) {
 
 if (process.argv[1]?.endsWith('lean/run-face.ts')) {
   const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
+  const parseSpec = (s?: string): {model?: string; backend?: Backend} => !s ? {} : s.startsWith('ollama:') ? {backend: 'ollama', model: s.slice(7)} : {model: s};
+  const shared = parseSpec(arg('model'));
+  const a = parseSpec(arg('author-model')), j = parseSpec(arg('judge-model')), p = parseSpec(arg('partition-model')), r = parseSpec(arg('read-model')), c = parseSpec(arg('compare-model'));
   const face = arg('face');
   if (!face) throw Error('Use --face=<id>');
-  await runFace(face, {authorModel: arg('author-model'), judgeModel: arg('judge-model'), partitionModel: arg('partition-model'), judge: !process.argv.includes('--no-judge'),
-    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, frontRead: !process.argv.includes('--no-front-read'), compareRounds: arg('compare-rounds') ? +arg('compare-rounds')! : undefined, compareModel: arg('compare-model'), readModel: arg('read-model'), retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face'), anchor: arg('anchor'), revisePasses: arg('revise-passes') ? +arg('revise-passes')! : undefined, frontageProbe: !process.argv.includes('--no-frontage-probe'), verdict: arg('verdict') === 'legacy' ? 'legacy' : 'recal'});
+  await runFace(face, {
+    authorModel: a.model ?? shared.model, authorBackend: a.backend ?? shared.backend,
+    judgeModel: j.model ?? shared.model, judgeBackend: j.backend ?? shared.backend,
+    partitionModel: p.model ?? shared.model, partitionBackend: p.backend ?? shared.backend,
+    readModel: r.model ?? shared.model, readBackend: r.backend ?? shared.backend,
+    compareModel: c.model ?? shared.model, compareBackend: c.backend ?? shared.backend,
+    judge: !process.argv.includes('--no-judge'),
+    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, frontRead: !process.argv.includes('--no-front-read'), compareRounds: arg('compare-rounds') ? +arg('compare-rounds')! : undefined, retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face'), anchor: arg('anchor'), revisePasses: arg('revise-passes') ? +arg('revise-passes')! : undefined, frontageProbe: !process.argv.includes('--no-frontage-probe'), verdict: arg('verdict') === 'legacy' ? 'legacy' : 'recal'});
 }

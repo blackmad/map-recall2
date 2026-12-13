@@ -9,8 +9,8 @@ import { meanAngle, nearCluster, nearestBerth, onPierEdge, PIER_EDGE_WATER_AHEAD
  * Distances are game pixels (3 px per metre).
  */
 
-/** The rider must reach the end of the terminal access (its half-width), not merely the ramp. */
-export const BOARD_RADIUS = 9;
+/** The rider must reach the end of the terminal access (its half-width, 18 px = 6 m), not merely the ramp. */
+export const BOARD_RADIUS = 18;
 /**
  * GTFS ferry stops sit on the quay edge as often as over the rendered water,
  * and the access towards the nearest street can run along the quay (Centraal
@@ -256,7 +256,13 @@ export function edgeBoarding(player: FerryPlayer, track: FerryTrack, isWater: Wa
   if (player.speed < 1) return null;
   for (const pier of ferryPiersOf(track)) {
     if (!nearCluster(pier, player)) continue;
-    const edge = pierEdge(pier, meanAngle(pier.map(t => pierShore(t, isWater)?.angle)));
+    const shoreAngle = (t: Terminal) => {
+      const angle = pierShore(t, isWater)?.angle;
+      if (angle != null) return angle;
+      const dx = t.x - t.land.x, dy = t.y - t.land.y;
+      return Math.hypot(dx, dy) > 1 ? Math.atan2(dy, dx) : null;
+    };
+    const edge = pierEdge(pier, meanAngle(pier.map(shoreAngle)));
     if (!edge || !onPierEdge(edge, player)) continue;
     if (angleBetween(player.angle, Math.atan2(edge.normal.y, edge.normal.x)) > BOARD_HEADING_TOLERANCE) continue;
     let water: Point | null = null;

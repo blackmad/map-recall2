@@ -1,0 +1,98 @@
+{
+ "face": "evertsen-269-335",
+ "startedAt": "2026-12-13T20:45:19.839Z",
+ "models": {
+  "author": "qwen4:35b-a3b",
+  "judge": "qwen4:35b-a3b",
+  "partition": "qwen4:35b-a3b"
+ },
+ "stages": {
+  "frontageProbe": {
+   "ok": true
+  },
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012072394",
+     "address": "Jan Evertsenstraat 269",
+     "year": 1961,
+     "widthM": 6.78,
+     "eaves": {
+      "bagM": 4.15,
+      "skylineM": 13.1,
+      "useM": 4.15,
+      "why": "3DBAG (skyline 13.1 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#492f19",
+     "ground": "shop",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012124383",
+     "address": "Jan Evertsenstraat 271",
+     "year": 1961,
+     "widthM": 7.27,
+     "eaves": {
+      "bagM": 23.3,
+      "skylineM": 23.65,
+      "useM": 23.65,
+      "why": "strip skyline 23.65 m (3DBAG 23.30)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 6
+     },
+     "cols": 2,
+     "rows": 5,
+     "wall": "#64472f",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      4.15,
+      4.15
+     ],
+     "wall": [
+      "#492f19",
+      "#5d3929"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      23.65,
+      23
+     ],
+     "wall": [
+      "#64472f",
+      "#614335"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Cornice is a flat roofline or parapet edge; read is approximate because the top of the building is partly obscured by the grey overlay.",
+    "2: Cornice is a flat roofline or gutter; read is approximate because the top of the building is partly obscured by the grey overlay."
+   ]
+  }
+ },
+ "status": "held:strip",
+ "why": "2 of 2 plot(s) under scaffold or a construction screen in the photo: 1 072394 screen, 2 124383 screen",
+ "tokens": 6855,
+ "seconds": 35
+}

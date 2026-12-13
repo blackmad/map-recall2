@@ -1,17 +1,17 @@
 {
  "permits": 4317,
  "terraces": 2169,
- "units": 32382,
+ "units": 16950,
  "unitsByModel": {
-  "set-restaurant": 7780,
-  "screen": 669,
-  "parasol": 5563,
-  "set-bistro": 6790,
-  "set-wall": 939,
-  "set-modern": 7240,
-  "set-brown": 2590,
-  "planter": 460,
-  "set-bar": 351
+  "set-restaurant": 4166,
+  "screen": 660,
+  "parasol": 2736,
+  "set-bistro": 3131,
+  "set-wall": 737,
+  "set-modern": 3554,
+  "set-brown": 1343,
+  "planter": 461,
+  "set-bar": 162
  },
  "rejected": {
   "no terrace geometry": 1617,
@@ -75,8 +75,8 @@
   }
  },
  "strayPolygonsDropped": 21,
- "terracesWithoutTableUnits": 20,
- "singleUnitFallback": 272,
- "unitsOnParking": 245,
+ "terracesWithoutTableUnits": 21,
+ "singleUnitFallback": 341,
+ "unitsOnParking": 131,
  "temporaryTerraceRows": 0
 }

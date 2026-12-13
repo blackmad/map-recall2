@@ -1,0 +1,69 @@
+{
+ "district": "de-baarsjes",
+ "title": "De Baarsjes & Geuzenbuurt (Plan West: Columbus-, Paramaribo-, Balboa-, Chassé-, Ortelius-, Franklin-, Geuzenhof- and Pieter van der Doesbuurt)",
+ "buurten": [
+  "EM01",
+  "EM02",
+  "EM04",
+  "ER02",
+  "EN01",
+  "EN02",
+  "EN03",
+  "EN04",
+  "EK04",
+  "EL01",
+  "EL02",
+  "EL03"
+ ],
+ "years": [
+  1915,
+  1940
+ ],
+ "evidence": [
+  "docs/handoffs/buurt-generators-20261115.md: De Baarsjes Plan West (EM01/02/04, ER02, EN01-04, EK04) has 2,404 of 2,577 dated pands (93%) in 1915-1940 with 12.3 m median eaves; Geuzenbuurt/Pieter van der Doesbuurt (EL01-03) adds 1915-1940 perimeter blocks (12.6 m median eaves)"
+ ],
+ "design": {
+  "groundM": 3.1,
+  "storeyM": 3.0,
+  "axisM": 2.03,
+  "windowShare": 0.71,
+  "windows": "casement-toplight",
+  "whiteFrames": true,
+  "heads": {
+   "shape": "flat",
+   "dressing": "none"
+  },
+  "sills": false,
+  "cornice": "simple",
+  "crown": "cornice",
+  "wall": {
+   "material": "brick",
+   "family": "brown-brick",
+   "hex": "#5b4e47",
+   "evidence": "Plan West 1920s-1930s brown-brick perimeter-block baseline (matches Hoofddorpplein/Rivierenbuurt calibrated brown-brick family until district sheet measurements)"
+  },
+  "roofStorey": {
+   "kind": "none",
+   "dormersPerFront": 0
+  },
+  "extras": []
+ },
+ "families": [
+  {
+   "id": "baarsjes-three",
+   "storeys": 3,
+   "label": "three-storey Plan West row (eaves 8.4-10.6 m)"
+  },
+  {
+   "id": "baarsjes-four",
+   "storeys": 4,
+   "label": "four-storey Plan West block (eaves 10.6-13.6 m): main family"
+  },
+  {
+   "id": "baarsjes-five",
+   "storeys": 5,
+   "label": "five-storey Plan West block (eaves 13.6-16.6 m)"
+  }
+ ],
+ "notDrawn": []
+}

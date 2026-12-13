@@ -16,8 +16,8 @@ import {settleGableCount} from '../../../src/canalRecall/blockFace/lean/gableCou
 import {spanCamera, type StripCamera} from '../../../src/canalRecall/blockFace/lean/stripProjection.ts';
 
 /** Round E 1: each strip span's camera (stripProjection.ts), for the settles that compare in the strip's projection. */
-export function stripCameras(strip: {cameraHeightM?: number; spans: {pandId: string; panoramas?: {distanceM: number; obliquityDeg: number}[]}[]}): Map<string, StripCamera> {
-  return new Map(strip.spans.flatMap(sp => { const c = sp.panoramas ? spanCamera({panoramas: sp.panoramas}, strip.cameraHeightM) : null; return c ? [[sp.pandId, c] as [string, StripCamera]] : []; }));
+export function stripCameras(strip: {cameraHeightM?: number; spans?: {pandId: string; panoramas?: {distanceM: number; obliquityDeg: number}[]}[]}): Map<string, StripCamera> {
+  return new Map((strip.spans ?? []).flatMap(sp => { const c = sp.panoramas ? spanCamera({panoramas: sp.panoramas}, strip.cameraHeightM) : null; return c ? [[sp.pandId, c] as [string, StripCamera]] : []; }));
 }
 
 export const SKYLINE = {skyLuma: 212, skySpread: 40, renderSky: [159, 184, 207] as const, renderTol: 8, runM: 0.3, solid: 0.8, bandM: 0.06, stepM: 0.1} as const;
