@@ -20,7 +20,7 @@ export function buildMoermanskkade241(_w: number, _d: number, b: BuildingTools) 
   add(openTopPrism(baseShape, 0, 15.20), 'stone');
   add(upwardRoofPlane(baseShape, 15.20), 'concrete');
 
-  // Helper to place a diagonal weathered-oak timber strut cleanly along an edge (no coplanar z-fight)
+  // Helper to place a true smooth rotated 3D weathered-oak timber beam along an edge (zero stair-stepping, zero z-fight!)
   function addTimberStrut(
     pt: (u: number, out?: number) => [number, number],
     u0: number,
@@ -28,17 +28,24 @@ export function buildMoermanskkade241(_w: number, _d: number, b: BuildingTools) 
     u1: number,
     y1: number,
     out: number,
-    ang: number,
+    _ang: number,
   ) {
-    const steps = 11;
-    const du = (u1 - u0) / steps;
-    const dy = (y1 - y0) / steps;
-    const segW = Math.hypot(du, dy) * 0.62;
-    for (let s = 0; s < steps; s++) {
-      const f = (s + 0.5) / steps;
-      const [sx, sz] = pt(u0 + (u1 - u0) * f, out);
-      box(sx, y0 + (y1 - y0) * f - 0.68, sz, Math.max(0.42, segW * 0.55), 1.36, 0.14, 'ochre', ang);
-    }
+    const [x0, z0] = pt(u0, out);
+    const [x1, z1] = pt(u1, out);
+    const p0 = new T.Vector3(x0, y0, z0);
+    const p1 = new T.Vector3(x1, y1, z1);
+    const dir = new T.Vector3().subVectors(p1, p0);
+    const beamLen = dir.length();
+    dir.normalize();
+    // Outward normal of the wall edge (difference between out+1 and out)
+    const [nx0, nz0] = pt(u0, out + 1);
+    const normal = new T.Vector3(nx0 - x0, 0, nz0 - z0).normalize();
+    const side = new T.Vector3().crossVectors(dir, normal).normalize();
+    const geom = new T.BoxGeometry(0.46, beamLen, 0.16);
+    const m = new T.Matrix4().makeBasis(side, dir, normal);
+    geom.applyMatrix4(m);
+    geom.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    add(geom, 'ochre');
   }
 
   // ---- 2. Facades: Iconic Timber-Diagrid East Waterfront, Colonnaded West Front & Long Ribbon Sides ----

@@ -317086,7 +317086,12 @@
       "landmarkId": "library-oba-waterlandplein",
       "modelUrl": "./models/oba-waterlandplein.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012239985"
+        "NL.IMBAG.Pand.0363100012239985",
+        "w280779881",
+        "w280779904",
+        "w280780185",
+        "w280780532",
+        "w280780513"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -317151,14 +317156,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -53.641998291015625,
+          -53.830970764160156,
           -1.9073486612342094e-7,
-          -46.0359992980957
+          -46.233158111572266
         ],
         "max": [
-          57.21099853515625,
-          48,
-          37.26599884033203
+          57.408203125,
+          50.599998474121094,
+          37.46318054199219
         ]
       },
       "placement": {
@@ -317172,13 +317177,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 110.85299682617188,
-        "heightMetres": 48.000000190734866,
-        "depthMetres": 83.30199813842773,
-        "depthCoverage": 1.0036385317882859
+        "widthMetres": 111.23917388916016,
+        "heightMetres": 50.59999866485596,
+        "depthMetres": 83.69633865356445,
+        "depthCoverage": 1.0083896223321018
       },
-      "triangles": 3916,
-      "bytes": 66688,
+      "triangles": 7588,
+      "bytes": 123208,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     },
     "danzigerkade-165": {
@@ -317565,8 +317570,8 @@
         "depthMetres": 58.31200981140137,
         "depthCoverage": 1.0158886726724976
       },
-      "triangles": 4268,
-      "bytes": 72288,
+      "triangles": 3068,
+      "bytes": 55924,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     },
     "moermanskkade-241b": {
