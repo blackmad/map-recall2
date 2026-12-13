@@ -1505,14 +1505,31 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
     b.box(at - 0.05, at + 0.05, 0.25, 0.8, z - 0.25, z + 0.35, hex, look.lit, true);
     if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.052, side, 0.52, z + 0.05, 0.44, input.letters, look.bladeInk ?? '#d0101b', hex, look.lit);
   }
-  // On the pavement: the template's props in front of each shop opening, else its pavement goods along the front.
+  // On the pavement: the template's props in front of each shop opening (clear of doors and sized to the pavement depth), else its pavement goods along the front.
   if (props?.outside) {
-    const runs = shops.map(({ o }) => [o.a0 + 0.1, o.a1 - 0.1] as [number, number]).filter(([r0, r1]) => r1 - r0 > 0.5);
+    const rawRuns = shops.map(({ o }) => [o.a0 + 0.1, o.a1 - 0.1] as [number, number]);
+    const runs = clearDoorRuns(rawRuns, doors);
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
     const pave = base + propPavementLift();
-    b.put(outsideProps(props, runs, input.seed), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
+    b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
   } else pavement(b, look, s0, s1, base + propPavementLift(), input.seed);
   return [...b.out, ...bb.out];
+}
+
+/** Subtract door clear-zones (`[d0 - padM, d1 + padM]`) from pavement prop runs so parked bikes and displays never block a doorway. */
+export function clearDoorRuns(raw: readonly (readonly [number, number])[], doors: readonly (readonly [number, number])[], padM = 0.32, minRunM = 0.5): Array<[number, number]> {
+  let runs: Array<[number, number]> = raw.map(([a, b]) => [a, b]);
+  for (const [d0, d1] of doors) {
+    const c0 = d0 - padM, c1 = d1 + padM;
+    runs = runs.flatMap(([r0, r1]) => {
+      if (c1 <= r0 || c0 >= r1) return [[r0, r1] as [number, number]];
+      const out: Array<[number, number]> = [];
+      if (c0 > r0) out.push([r0, c0]);
+      if (c1 < r1) out.push([c1, r1]);
+      return out;
+    });
+  }
+  return runs.filter(([r0, r1]) => r1 - r0 > minRunM);
 }
 
 /** A logo or the name on a board over [a0, a1] x [z0, z1] at `o` out (the chain's logo when it has one). */

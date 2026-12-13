@@ -32,14 +32,37 @@ export const PARKING_LIFT_M = 0.03;
 /** One decoded unit: model index, lng/lat, yaw (radians, ccw from east), slot colour index (-1 none), level (0 pavement, 1 carriageway). */
 export interface DecodedUnit { m: number; lng: number; lat: number; yaw: number; c: number; level: number }
 
+/** Per-terrace cap on table sets decoded at runtime (keeps large permits from flooding the pavement with tables, c1695b30). */
+export const MAX_RUNTIME_TABLE_UNITS = 20;
+const TABLE_MODELS = new Set(['set-brown', 'set-bistro', 'set-restaurant', 'set-bar', 'set-modern', 'set-wall']);
+
 /** Every unit of the extract with its absolute lng/lat (anchor + decimetre offset in the game's local frame). */
-export function decodeUnits(ex: Pick<TerracesExtract, 'terraces' | 'models'>): DecodedUnit[] {
+export function decodeUnits(ex: Pick<TerracesExtract, 'terraces' | 'models'>, maxTables = MAX_RUNTIME_TABLE_UNITS): DecodedUnit[] {
   const out: DecodedUnit[] = [];
+  const tableIdx = new Set<number>();
+  let parasolIdx = -1;
+  ex.models.forEach((name, idx) => {
+    if (TABLE_MODELS.has(name)) tableIdx.add(idx);
+    if (name === 'parasol') parasolIdx = idx;
+  });
   for (const t of ex.terraces) {
     const [ax, ay] = toLocal(t.lng, t.lat);
-    for (const u of t.units) {
+    const emit = (u: (typeof t.units)[number]) => {
       const [lng, lat] = fromLocal(ax + u[1] / 10, ay + u[2] / 10);
       out.push({ m: u[0], lng, lat, yaw: u[3] * Math.PI / 180, c: u[4] ?? -1, level: u[5] ?? 0 });
+    };
+    const tables = t.units.filter(u => tableIdx.has(u[0]));
+    if (tables.length <= maxTables) {
+      for (const u of t.units) emit(u);
+      continue;
+    }
+    // Keep the tables nearest the terrace anchor (premises) when a permit exceeds the cap, and drop orphaned parasols.
+    const keptSet = new Set([...tables].sort((a, b) => (a[1] * a[1] + a[2] * a[2]) - (b[1] * b[1] + b[2] * b[2])).slice(0, maxTables));
+    const keptPos = new Set([...keptSet].map(u => `${u[1]},${u[2]}`));
+    for (const u of t.units) {
+      if (tableIdx.has(u[0])) { if (keptSet.has(u)) emit(u); }
+      else if (u[0] === parasolIdx) { if (keptPos.has(`${u[1]},${u[2]}`)) emit(u); }
+      else emit(u);
     }
   }
   return out;

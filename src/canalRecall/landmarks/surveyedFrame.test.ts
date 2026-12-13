@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import catalogue from './manualCatalogue.json' with { type: 'json' };
 import namenmonument from '../../../scripts/landmarks/holocaust-namenmonument-footprints.json' with { type: 'json' };
+import { placementFor, type SignatureModelSpec } from './signaturePlacement.ts';
 
 type Surveyed = { anchor: [number, number]; northOffsetDegrees: number };
 const surveyedOf = (id: string): Surveyed => {
@@ -46,4 +47,24 @@ test('El Tawheed stays on its own pand, not the Tweede Kostverlorenkade block (f
   const fromBlock = Math.hypot((lon - 4.862354) * metresPerDegLon, (lat - 52.366445) * 111_320);
   assert.ok(fromMosque < 15, `footprint centre is ${fromMosque.toFixed(1)} m from the mosque pand`);
   assert.ok(fromBlock > 150, `footprint centre is ${fromBlock.toFixed(1)} m from the canal-side block`);
+});
+
+// Feedback 8d549b53 (Westermarkt 52.3746, 4.8846): "I dont' think homomonument levitates here?"
+// Homomonument's GLB has y = 0 at Westermarkt pavement and steps extending down to bottomY = -2.1 m below the canal.
+// Loaders shift imported vertices by -bounds.min[1] (+2.1 m); surveyedPlacement must compensate in altitudeMetres so
+// y = 0 remains grounded on the square instead of floating 2.1 m in the air.
+test('Homomonument (8d549b53): below-ground surveyed models compensate for -min.y so y = 0 stays grounded', () => {
+  const homo = (catalogue as unknown as SignatureModelSpec[]).find(e => e.id === 'homomonument');
+  assert.ok(homo?.surveyed, 'homomonument is a surveyed catalogue entry');
+  const p = placementFor(homo, { min: [-18, -2.1, -18], max: [20, 0.6, 18] });
+  assert.equal(p.altitudeMetres, -2.1, 'altitudeMetres offsets the loader\'s -min.y lift');
+  // Effective world Y of any GLB vertex y is (y - min.y) + altitudeMetres = y.
+  const worldY = (y: number) => (y - (-2.1)) + p.altitudeMetres;
+  assert.ok(Math.abs(worldY(0.02) - 0.02) < 1e-9, 'flush stone sits 2 cm proud of pavement');
+  assert.ok(Math.abs(worldY(0.60) - 0.60) < 1e-9, 'podium sits 60 cm above pavement');
+  assert.ok(Math.abs(worldY(-1.47) - (-1.47)) < 1e-9, 'canal platform sits at -1.47 m');
+
+  // Surveyed models with non-negative min.y (e.g. NAP-datum exports) are unaffected.
+  const pPos = placementFor(homo, { min: [-10, 1.5, -10], max: [10, 15, 10] });
+  assert.equal(pPos.altitudeMetres, homo.groundAltitudeMetres);
 });

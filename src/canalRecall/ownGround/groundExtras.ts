@@ -220,12 +220,143 @@ const ringWidth = (pts: readonly Vec2[]): number => {
   return per ? Math.abs(a) / per : Infinity;
 };
 
+/** Step used when testing barrier polylines against roads, cycleways, footpaths, and underpasses, metres. */
+export const BARRIER_CLIP_STEP_M = 0.5;
+/** Surviving unblocked barrier fragment shorter than this is dropped (prevents stray unfinished gate/wall stubs), metres. */
+export const BARRIER_MIN_RUN_M = 1.0;
+
+/** BGT road surface classes a ground-extras wall or fence must never cut across. */
+export const BARRIER_BLOCKED_ROAD_CLASSES: ReadonlySet<string> = new Set([
+  'carriage', 'cycle', 'foot', 'pedestrian', 'driveway', 'square',
+]);
+
+export interface BarrierClip {
+  /** True when a local point lies on a road, cycleway, footpath, square, or underpass cut where a barrier must not stand. */
+  blocked: (x: number, y: number, kind: ExtraLineKind) => boolean;
+}
+
+/**
+ * Split a barrier polyline at any segment crossing a blocked surface (road, cycleway, footpath, underpass),
+ * dropping blocked spans and any residual stub shorter than `minRunM`. Completely clear segments keep their
+ * exact original vertices.
+ */
+export function clipBarrierPolyline(
+  pts: readonly Vec2[],
+  blocked: (x: number, y: number) => boolean,
+  stepM = BARRIER_CLIP_STEP_M,
+  minRunM = BARRIER_MIN_RUN_M,
+): Vec2[][] {
+  if (pts.length < 2) return [];
+  const out: Vec2[][] = [];
+  let run: Vec2[] = [];
+  let runLen = 0;
+  const pushPt = (p: Vec2) => {
+    const prev = run[run.length - 1];
+    if (prev) {
+      const d = Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+      if (d < 1e-4) return;
+      runLen += d;
+    }
+    run.push(p);
+  };
+  const flush = () => {
+    if (run.length >= 2 && runLen >= minRunM) out.push(run);
+    run = [];
+    runLen = 0;
+  };
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (l < 1e-4) continue;
+    const n = Math.max(1, Math.ceil(l / stepM));
+    let segAllClear = true;
+    const clear: boolean[] = [];
+    for (let k = 0; k <= n; k++) {
+      const t = k / n;
+      const ok = !blocked(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
+      clear.push(ok);
+      if (!ok) segAllClear = false;
+    }
+    if (segAllClear) {
+      pushPt(a);
+      pushPt(b);
+      continue;
+    }
+    let start = -1;
+    for (let k = 0; k <= n; k++) {
+      if (clear[k]) {
+        if (start < 0) start = k;
+      } else {
+        if (start >= 0) {
+          const p0: Vec2 = [a[0] + (b[0] - a[0]) * (start / n), a[1] + (b[1] - a[1]) * (start / n)];
+          const p1: Vec2 = [a[0] + (b[0] - a[0]) * ((k - 1) / n), a[1] + (b[1] - a[1]) * ((k - 1) / n)];
+          pushPt(p0);
+          if (k - 1 > start) pushPt(p1);
+          start = -1;
+        }
+        flush();
+      }
+    }
+    if (start >= 0) {
+      const p0: Vec2 = [a[0] + (b[0] - a[0]) * (start / n), a[1] + (b[1] - a[1]) * (start / n)];
+      pushPt(p0);
+      if (n > start) pushPt(b);
+    }
+  }
+  flush();
+  return out;
+}
+
+/** Fast grid-indexed point blocker from OSM ground-level ways (roads, cycleways, footways, paths) for barrier clipping. */
+export function wayBarrierBlocker(
+  ways: readonly { points: readonly Vec2[]; halfWidth: number; tags?: Readonly<Record<string, string>> }[],
+  minClearM = 1.0,
+): (x: number, y: number) => boolean {
+  const CELL = 20;
+  interface Seg { ax: number; ay: number; dx: number; dy: number; l2: number; r2: number }
+  const grid = new Map<string, Seg[]>();
+  for (const w of ways) {
+    if (w.points.length < 2) continue;
+    const tags = w.tags;
+    if (tags) {
+      if (!tags.highway) continue;
+      if (tags.bridge && tags.bridge !== 'no') continue;
+    }
+    const r = Math.max(w.halfWidth, minClearM), r2 = r * r;
+    for (let i = 1; i < w.points.length; i++) {
+      const [ax, ay] = w.points[i - 1], [bx, by] = w.points[i];
+      const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+      if (l2 < 1e-6) continue;
+      const seg: Seg = { ax, ay, dx, dy, l2, r2 };
+      const x0 = Math.floor((Math.min(ax, bx) - r) / CELL), x1 = Math.floor((Math.max(ax, bx) + r) / CELL);
+      const y0 = Math.floor((Math.min(ay, by) - r) / CELL), y1 = Math.floor((Math.max(ay, by) + r) / CELL);
+      for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) {
+        const k = `${gx},${gy}`;
+        let list = grid.get(k);
+        if (!list) grid.set(k, list = []);
+        list.push(seg);
+      }
+    }
+  }
+  if (!grid.size) return () => false;
+  return (x: number, y: number): boolean => {
+    const list = grid.get(`${Math.floor(x / CELL)},${Math.floor(y / CELL)}`);
+    if (!list) return false;
+    for (let i = 0; i < list.length; i++) {
+      const s = list[i];
+      const t = Math.max(0, Math.min(1, ((x - s.ax) * s.dx + (y - s.ay) * s.dy) / s.l2));
+      const ex = x - (s.ax + t * s.dx), ey = y - (s.ay + t * s.dy);
+      if (ex * ex + ey * ey <= s.r2) return true;
+    }
+    return false;
+  };
+}
+
 /**
  * The cell's ground extras as meshes: pitch fills in their own layers (`turf`, `clay`) over the paving they lie on,
  * football lines in the street paint, plaza walls and site fences in the furniture. A `touch` / LOD 1 cell draws the
  * fills only (as the parks drop their furniture far away).
  */
-export function buildGroundExtras(cell: GroundExtrasCell, height: HeightFn, lod: 0 | 1, bound?: DrapeBound): { layers: Partial<Record<'turf' | 'clay' | 'paint' | 'furniture', MeshArrays>>; stats: GroundExtrasStats } {
+export function buildGroundExtras(cell: GroundExtrasCell, height: HeightFn, lod: 0 | 1, bound?: DrapeBound, clip?: BarrierClip): { layers: Partial<Record<'turf' | 'clay' | 'paint' | 'furniture', MeshArrays>>; stats: GroundExtrasStats } {
   const fine = lod === 0;
   const layers: Partial<Record<'turf' | 'clay' | 'paint' | 'furniture', MeshArrays>> = {};
   const get = (k: 'turf' | 'clay' | 'paint' | 'furniture', colours = false) => (layers[k] ??= emptyMesh(colours));
@@ -246,12 +377,32 @@ export function buildGroundExtras(cell: GroundExtrasCell, height: HeightFn, lod:
   if (fine) for (const l of cell.lines) {
     const pts = decodeLine(l.g);
     const furniture = get('furniture', true);
-    if (l.k === 'site') { stats.fenceM += siteFence(furniture, pts, height); continue; }
-    if (l.k === 'fence') { stats.fenceM += fence(furniture, pts, height); stats.walls++; continue; }
+    const blocked = clip ? (x: number, y: number) => clip.blocked(x, y, l.k) : null;
+    if (l.k === 'site') {
+      const runs = blocked ? clipBarrierPolyline(pts, blocked) : [pts];
+      for (const run of runs) stats.fenceM += siteFence(furniture, run, height);
+      continue;
+    }
+    if (l.k === 'fence') {
+      const runs = blocked ? clipBarrierPolyline(pts, blocked) : [pts];
+      for (const run of runs) { stats.fenceM += fence(furniture, run, height); stats.walls++; }
+      continue;
+    }
     const closedRing = pts.length > 3 && Math.hypot(pts[0][0] - pts.at(-1)![0], pts[0][1] - pts.at(-1)![1]) < 0.15;
-    if (closedRing && ringWidth(pts) < THIN_RING_M) wallBlock(furniture, pts, height, PLAZA_WALL_H);
-    else stats.wallM += strip(furniture, pts, height, 0.3, PLAZA_WALL_H, C.wall, C.wallCap);
-    stats.walls++;
+    if (closedRing && ringWidth(pts) < THIN_RING_M) {
+      if (!blocked) { wallBlock(furniture, pts, height, PLAZA_WALL_H); stats.walls++; continue; }
+      const runs = clipBarrierPolyline(pts, blocked);
+      // Unclipped closed ring: extrude the thin wall polygon as before; partially blocked: emit only clear spans.
+      if (runs.length === 1 && runs[0].length === pts.length) {
+        wallBlock(furniture, pts, height, PLAZA_WALL_H);
+        stats.walls++;
+      } else {
+        for (const run of runs) { stats.wallM += strip(furniture, run, height, 0.3, PLAZA_WALL_H, C.wall, C.wallCap); stats.walls++; }
+      }
+      continue;
+    }
+    const runs = blocked ? clipBarrierPolyline(pts, blocked) : [pts];
+    for (const run of runs) { stats.wallM += strip(furniture, run, height, 0.3, PLAZA_WALL_H, C.wall, C.wallCap); stats.walls++; }
   }
   for (const k of Object.keys(layers) as (keyof typeof layers)[]) if (!layers[k]!.indices.length) delete layers[k];
   return { layers, stats };

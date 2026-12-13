@@ -395,7 +395,7 @@ export function scaledExtent(
  */
 export function placementFor(spec: SignatureModelSpec, bounds: ModelBounds): SignaturePlacement {
   // A surveyed model is not fitted to anything: it already knows where it is.
-  if (spec.surveyed) return surveyedPlacement(spec, spec.surveyed);
+  if (spec.surveyed) return surveyedPlacement(spec, spec.surveyed, bounds);
   if (!spec.footprint) {
     throw new Error(`"${spec.id}" is neither surveyed nor given a footprint to fit to.`);
   }
@@ -443,6 +443,7 @@ export function placementFor(spec: SignatureModelSpec, bounds: ModelBounds): Sig
 function surveyedPlacement(
   spec: SignatureModelSpec,
   surveyed: SurveyedAnchor,
+  bounds: ModelBounds,
 ): SignaturePlacement {
   const basis=surveyed.horizontalBasis;
   if (basis) {
@@ -452,11 +453,16 @@ function surveyedPlacement(
       throw new Error('Surveyed horizontal basis must be finite and preserve the normalized frontage handedness.');
     }
   }
+  // Surveyed models are authored with y = 0 at street/ground level; vertices below y = 0 are
+  // intentional substructure (e.g. Homomonument's canal steps to -2.1 m, quay walls, pontoons,
+  // foundation skirts). Loaders translate the mesh vertically by -bounds.min[1], so compensate in
+  // altitudeMetres when bounds.min[1] < 0 so y = 0 stays grounded instead of levitating.
+  const belowGroundOffset = Number.isFinite(bounds.min[1]) && bounds.min[1] < 0 ? bounds.min[1] : 0;
   return {
     ...(basis ? { horizontalBasis: basis } : {}),
     // `?modelDatum=1` (streetChunks/chunkDatum.ts): onto the building tiles' datum; street chunks move in chunkAnchor.
     anchor: surveyedAnchor(surveyed.anchor, !!spec.chunkPands),
-    altitudeMetres: spec.groundAltitudeMetres,
+    altitudeMetres: spec.groundAltitudeMetres + belowGroundOffset,
     modelRotationDegrees: basis ? normaliseBearing(Math.atan2(basis.x[0],-basis.x[1])*180/Math.PI) : normaliseBearing(90 + surveyed.northOffsetDegrees),
     facadeBearingDegrees: spec.footprint
       ? normaliseBearing(spec.footprint.headingDegrees + spec.facingOffsetDegrees)
