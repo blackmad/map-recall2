@@ -189,7 +189,7 @@ export interface CutPortal {
 }
 
 /** Planner options. `portalEnds` (#269, default off here; the stores turn it on, `?portalEnds=0` off): a mouth's top is the street's plateau within COVER_LID_MAX_M and its lid runs on to it. */
-export interface PlanOptions { /** Yield inside a way's scan too (scanWaySteps; lane load-stretch, the page with `?loadSlice` ground). */ fine?: boolean; portalEnds?: boolean; /** #270 (default off here; the stores turn it on, `?rampGaps=0` off): scanWay bridges a long same-side wall gap where the bank carries on (bridgeBankGaps). */ rampGaps?: boolean; /** Lane G1 (#376; default off here, the stores turn it on, `?portalSanity=0` off): portal sanity (PORTAL_SANITY): a dark mouth only with a tunnel way ahead and both sides bounded, motor ramps bounded on both sides, parallel tunnel ways one slot, the slot floor the median of its samples. */ portalSanity?: boolean }
+export interface PlanOptions { /** Yield inside a way's scan too (scanWaySteps; lane load-stretch, the page with `?loadSlice` ground). */ fine?: boolean; portalEnds?: boolean; /** #270 (default off here; the stores turn it on, `?rampGaps=0` off): scanWay bridges a long same-side wall gap where the bank carries on (bridgeBankGaps). */ rampGaps?: boolean; /** Lane G1 (#376; default off here, the stores turn it on, `?portalSanity=0` off): portal sanity (PORTAL_SANITY): a dark mouth only with a tunnel way ahead and both sides bounded, motor ramps bounded on both sides, parallel tunnel ways one slot, the slot floor the median of its samples. */ portalSanity?: boolean; /** Railway track polylines in the neighbourhood: non-tunnel roads crossing under a rail embankment get a slot cut. */ rails?: readonly (readonly Vec2[])[] }
 
 /**
  * Portal sanity (lane G1 of the Ground v2 plan, issue #376). G0's audit found closed mouths with no tunnel way within
@@ -754,6 +754,75 @@ export function saneMouths(cuts: Cut[], ways: readonly CutWay[]): number {
   return dropped;
 }
 
+/** Slot cuts for non-tunnel roads passing under a railway embankment whose DTM relief spikes >=2 m over both sides. */
+function railUnderpassCuts(ways: readonly CutWay[], rails: readonly (readonly Vec2[])[], ground: HeightFn, within: (p: Vec2) => boolean, existing: readonly Cut[]): Cut[] {
+  const out: Cut[] = [];
+  const crossPt = (a: Vec2, b: Vec2, c: Vec2, d: Vec2): number | null => {
+    const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1], den = rx * sy - ry * sx;
+    if (Math.abs(den) < 1e-12) return null;
+    const qx = c[0] - a[0], qy = c[1] - a[1], t = (qx * sy - qy * sx) / den, u = (qx * ry - qy * rx) / den;
+    return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : null;
+  };
+  for (const w of ways) {
+    if (w.tunnel || !rideableTags(w.tags) || existing.some(c => c.way === w.id)) continue;
+    const hits: { s: number; p: Vec2 }[] = [];
+    let sAcc = 0;
+    for (let i = 0; i + 1 < w.points.length; i++) {
+      const a = w.points[i], b = w.points[i + 1], segL = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (const r of rails) {
+        for (let j = 0; j + 1 < r.length; j++) {
+          const t = crossPt(a, b, r[j], r[j + 1]);
+          if (t === null) continue;
+          const p: Vec2 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          if (!within(p)) continue;
+          const s = sAcc + segL * t;
+          if (!hits.some(h => Math.abs(h.s - s) < 30)) hits.push({ s, p });
+        }
+      }
+      sAcc += segL;
+    }
+    if (!hits.length) continue;
+    const st = stationsAlong(w.points, STATION_M);
+    for (const h of hits) {
+      const gx = ground(h.p[0], h.p[1]);
+      const before = st.s.map((s, idx) => ({ s, idx, z: ground(st.p[idx][0], st.p[idx][1]) })).filter(q => q.s >= h.s - 45 && q.s <= h.s - 4);
+      const after = st.s.map((s, idx) => ({ s, idx, z: ground(st.p[idx][0], st.p[idx][1]) })).filter(q => q.s >= h.s + 4 && q.s <= h.s + 45);
+      if (!before.length || !after.length) continue;
+      let minB = Infinity, iB = before[0].idx, minA = Infinity, iA = after[0].idx;
+      for (const q of before) if (q.z < minB) { minB = q.z; iB = q.idx; }
+      for (const q of after) if (q.z < minA) { minA = q.z; iA = q.idx; }
+      if (gx - minB < 2.0 || gx - minA < 2.0 || Math.abs(minB - minA) > 2.5) continue;
+      // Trim outward ends to where ground first drops within 0.4 m of each side's low floor (+2 m margin).
+      let startIdx = iB, endIdx = iA;
+      for (let k = before.length - 1; k >= 0; k--) if (before[k].z <= minB + 0.4) { startIdx = Math.max(0, before[k].idx - 1); break; }
+      for (let k = 0; k < after.length; k++) if (after[k].z <= minA + 0.4) { endIdx = Math.min(st.p.length - 1, after[k].idx + 1); break; }
+      if (endIdx - startIdx < 2) continue;
+      const pSub = st.p.slice(startIdx, endIdx + 1), tSub = st.t.slice(startIdx, endIdx + 1);
+      const s0 = st.s[startIdx], sSub = st.s.slice(startIdx, endIdx + 1).map(s => s - s0), L = sSub[sSub.length - 1] || 1;
+      const za = ground(pSub[0][0], pSub[0][1]), zb = ground(pSub[pSub.length - 1][0], pSub[pSub.length - 1][1]);
+      const floor = sSub.map(s => za + (zb - za) * (s / L));
+      const half = Math.max(w.half + 3.5, 6.5);
+      const sides: [SideScan | null, SideScan | null][] = pSub.map((p, i) => {
+        const nx = -tSub[i][1], ny = tSub[i][0];
+        const side = (sg: number): SideScan => {
+          const rim = median([1, 1.5, 2, 3].map(d => ground(p[0] + nx * sg * (half + d), p[1] + ny * sg * (half + d))));
+          return { reach: half, wall: true, rim: Math.max(rim, floor[i]), depth: Math.max(0, rim - floor[i]) };
+        };
+        return [side(1), side(-1)];
+      });
+      const cut = buildCut(`underpass:${w.id}:${Math.round(h.s)}`, 'slot', motorOnlyTags(w.tags), pSub, sSub, floor, sides, half);
+      cut.floor = floor; cut.left = cut.left.map(() => half); cut.right = cut.right.map(() => half);
+      for (const [at, sg] of [[0, 1], [pSub.length - 1, -1]] as const) {
+        const d: Vec2 = [tSub[at][0] * sg, tSub[at][1] * sg];
+        const top = median([2, 3, 4, 5].map(m => ground(pSub[at][0] + d[0] * m, pSub[at][1] + d[1] * m)));
+        if (top - floor[at] >= SLOT_PORTAL_MIN_M) cut.portals.push({ at, dir: d, top, open: true });
+      }
+      out.push(cut);
+    }
+  }
+  return out;
+}
+
 /**
  * Plan every cut around a set of portals. `ways` are the candidate roads of the neighbourhood (cutWays), `ground` the
  * raw relief (no cuts). Ramps: the open ways at each portal and the tunnel ways themselves (open in the DTM where a
@@ -877,6 +946,7 @@ export function* planCutsSteps(ways: readonly CutWay[], ground: HeightFn, within
     if (slot) cuts.push(slot);
     yield;
   }
+  if (opts?.rails?.length) cuts.push(...railUnderpassCuts(ways, opts.rails, ground, within, cuts));
   if (opts?.fine) yield;
   mergeNeighbours(cuts, ground);
   if (opts?.fine) yield;

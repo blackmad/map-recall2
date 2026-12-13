@@ -361,3 +361,14 @@ test('planCutsSteps fine (?loadSlice ground): more steps inside each way scan, t
   assert.deepEqual(fine.cuts, coarse.cuts);
   assert.ok(coarse.cuts.length > 0);
 });
+
+test('planCuts rails: a non-tunnel road crossing under a rail embankment spike gets a slot cut; a flat crossing does not', () => {
+  const ways = [way(10, { highway: 'secondary' }, [[0, -40], [0, 40]])];
+  const rails = [[[-30, 0], [30, 0]] as [number, number][]];
+  const embankment = (_x: number, y: number) => (Math.abs(y) < 10 ? 4.2 : 0);
+  const cuts = planCuts(ways, embankment, () => true, new Set(), undefined, { rails });
+  assert.equal(cuts.length, 1);
+  assert.equal(cuts[0].kind, 'slot');
+  assert.ok(cuts[0].floor.every(f => f < 0.5), 'slot floor stays at street level');
+  assert.deepEqual(planCuts(ways, () => 0, () => true, new Set(), undefined, { rails }), []);
+});
