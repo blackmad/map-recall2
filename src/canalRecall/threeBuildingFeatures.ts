@@ -646,7 +646,22 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     applyHouthavensCommercial(building, id, heightM - minHeightM, look, sourcedWall);
   }
   if (p.utilityKiosk && !p.gardenRoom) Object.assign(building, asUtilityKiosk(building));
+  if (isUnderHaarlemmerViaductArch(polygons, minHeightM, building.heightM)) {
+    building.heightM = Math.min(building.heightM, VIADUCT_ARCH_MAX_H_M);
+    building.roof = undefined;
+    building.measuredRoof = undefined;
+    building.flatRoof = undefined;
+    building.parapetM = undefined;
+    building.setbackCrown = false;
+  }
   return building;
+}
+
+const VIADUCT_ARCH_MAX_H_M = 3.45;
+function isUnderHaarlemmerViaductArch(polygons: ReturnType<typeof asPolygons>, minHeightM: number, heightM: number): boolean {
+  if (minHeightM >= 2.5 || heightM >= 6.0) return false;
+  const pt = polygons[0]?.[0]?.[0];
+  return !!pt && pt[0] >= 4.8840 && pt[0] <= 4.8905 && pt[1] >= 52.3824 && pt[1] <= 52.3858;
 }
 
 
@@ -842,6 +857,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
       // A church host's raw maximum can be its towers. Its semantic kit eaves
       // must survive coarse LOD or a full-height capped shell buries the roof.
       building.heightM = f.properties.kitRoof ? wallTopHeightM(f.properties) : Number(f.properties.height) || building.heightM;
+      if (isUnderHaarlemmerViaductArch(building.polygons, building.minHeightM, building.heightM)) building.heightM = Math.min(building.heightM, VIADUCT_ARCH_MAX_H_M);
       building.roof = undefined;
       building.extras = false;
       if (building.flatRoof) building.flatRoof = { ...building.flatRoof, coarse: true };

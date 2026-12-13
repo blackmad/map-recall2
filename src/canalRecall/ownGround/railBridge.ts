@@ -255,6 +255,16 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
         face(mesh, [[ao[0], ao[1], au], [bo[0], bo[1], bu], [bo[0], bo[1], bc], [ao[0], ao[1], ac]], C.archTrim, out);
         face(mesh, [[ai[0], ai[1], ac], [bi[0], bi[1], bc], [bo[0], bo[1], bc], [ao[0], ao[1], ac]], C.archTrim, [0, 0, 1]);
         face(mesh, [[ai[0], ai[1], a.top], [bi[0], bi[1], b.top], [bi[0], bi[1], bc], [ai[0], ai[1], ac]], C.brick, [-out[0], -out[1], 0]);
+        // Recessed brick backing wall over land so gaps between arch-unit shops show viaduct masonry, while roads/water stay open.
+        const mx = (ao[0] + bo[0]) / 2, my = (ao[1] + bo[1]) / 2;
+        if (!input.far && input.under(mx, my) === 'land') {
+          const gA = input.ground(ao[0], ao[1]), gB = input.ground(bo[0], bo[1]);
+          if (a.soffit - gA >= MIN_CLEAR_M && b.soffit - gB >= MIN_CLEAR_M) {
+            const ab0 = edgePoint(a, side, 0.55), bb0 = edgePoint(b, side, 0.55);
+            const g = Math.min(gA, gB) - 0.3;
+            face(mesh, [[ab0[0], ab0[1], g], [bb0[0], bb0[1], g], [bb0[0], bb0[1], b.soffit - 0.15], [ab0[0], ab0[1], a.soffit - 0.15]], C.brick, out);
+          }
+        }
       } else {
         // The viaduct: a dark edge beam over the slab's side, a low upstand and a steel railing on it.
         const ao = edgePoint(a, side, -0.02), bo = edgePoint(b, side, -0.02), ai = edgePoint(a, side, 0.25), bi = edgePoint(b, side, 0.25);
