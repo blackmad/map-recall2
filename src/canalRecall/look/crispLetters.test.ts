@@ -56,7 +56,7 @@ test('crispLetters default: desktop pages take the default, =0 is off, touch and
       G.matchMedia = prev.matchMedia;
     }
   };
-  assert.equal(CRISP_LETTERS_DESKTOP_DEFAULT, 1, 'level 1 on desktop (David 2026-12-12)');
+  assert.equal(CRISP_LETTERS_DESKTOP_DEFAULT, 2, 'level 2 on desktop (includes chain logo pages)');
   assert.equal(page('?engine=own', false, crispLettersLevel), CRISP_LETTERS_DESKTOP_DEFAULT, 'desktop default');
   assert.equal(page('?engine=own&crispLetters=0', false, crispLettersLevel), 0, '=0 is the off switch');
   assert.equal(page('?crispLetters=2', false, crispLettersLevel), 2);
