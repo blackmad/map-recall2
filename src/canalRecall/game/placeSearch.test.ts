@@ -50,3 +50,22 @@ test('centroid of a square ring is its middle', () => {
   const c = ringCentroid([[0, 0], [0, 2], [2, 2], [2, 0]])!;
   assert.deepEqual([c.lat, c.lng], [1, 1]);
 });
+
+test('chain businesses at distinct locations are all kept, while same-spot duplicates fold', () => {
+  const chains = buildPlaceIndex(placesFromSources({
+    businesses: [
+      ['n1', 'The Breakfast Club', 4.891244, 52.351118, 'food', 'a restaurant', 'Cornelis Troostplein 4-H'],
+      ['n2', 'The Breakfast Club', 4.882913, 52.384580, 'food', 'a restaurant', 'Haarlemmerplein 31-H'],
+      ['n3', 'The Breakfast Club', 4.867425, 52.367554, 'food', 'a restaurant', 'Bellamystraat 2-H'],
+      // Same spot (< 50 m) as n3: should fold.
+      ['w3', 'The Breakfast Club', 4.867440, 52.367560, 'food', 'a restaurant', 'Bellamystraat 2-H'],
+    ],
+  }));
+  const hits = searchPlaces(chains, 'breakfast club');
+  assert.equal(hits.length, 3);
+  assert.deepEqual(hits.map(h => h.detail), [
+    'a restaurant · Cornelis Troostplein 4-H',
+    'a restaurant · Haarlemmerplein 31-H',
+    'a restaurant · Bellamystraat 2-H',
+  ]);
+});

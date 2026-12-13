@@ -29,9 +29,18 @@ export function normalizeName(text: string): string {
 
 const KIND_ORDER: Record<PlaceKind, number> = { area: 0, landmark: 1, business: 2 };
 
-/** One entry per kind and name; the first source wins (pass landmarks before businesses). */
+const SAME_SPOT_M = 50;
+
+function metersApart(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const dLat = (a.lat - b.lat) * 111_320;
+  const dLng = (a.lng - b.lng) * 111_320 * Math.cos(a.lat * Math.PI / 180);
+  return Math.hypot(dLat, dLng);
+}
+
+/** One entry per area/landmark name; businesses keep distinct locations (> 50 m apart). */
 export function buildPlaceIndex(places: readonly SearchPlace[]): PlaceIndex {
   const seen = new Set<string>();
+  const businessesByName = new Map<string, Indexed[]>();
   const out: Indexed[] = [];
   for (const place of places) {
     if (!place.name || !Number.isFinite(place.lat) || !Number.isFinite(place.lng)) continue;
@@ -39,7 +48,17 @@ export function buildPlaceIndex(places: readonly SearchPlace[]): PlaceIndex {
     if (!norm) continue;
     const key = `${place.kind}:${norm}`;
     // A business that shares a landmark's name (the museum's shop row) is the landmark.
-    if (seen.has(key) || (place.kind === 'business' && seen.has(`landmark:${norm}`))) continue;
+    if (place.kind === 'business') {
+      if (seen.has(`landmark:${norm}`)) continue;
+      const existing = businessesByName.get(norm);
+      if (existing?.some(other => metersApart(other, place) < SAME_SPOT_M)) continue;
+      const entry: Indexed = { ...place, norm, words: norm.split(' ') };
+      if (existing) existing.push(entry);
+      else businessesByName.set(norm, [entry]);
+      out.push(entry);
+      continue;
+    }
+    if (seen.has(key)) continue;
     seen.add(key);
     out.push({ ...place, norm, words: norm.split(' ') });
   }

@@ -9108,15 +9108,32 @@
     return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’'`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   }
   var KIND_ORDER = { area: 0, landmark: 1, business: 2 };
+  var SAME_SPOT_M = 50;
+  function metersApart(a, b) {
+    const dLat = (a.lat - b.lat) * 111320;
+    const dLng = (a.lng - b.lng) * 111320 * Math.cos(a.lat * Math.PI / 180);
+    return Math.hypot(dLat, dLng);
+  }
   function buildPlaceIndex(places) {
     const seen = /* @__PURE__ */ new Set();
+    const businessesByName = /* @__PURE__ */ new Map();
     const out = [];
     for (const place of places) {
       if (!place.name || !Number.isFinite(place.lat) || !Number.isFinite(place.lng)) continue;
       const norm2 = normalizeName(place.name);
       if (!norm2) continue;
       const key = `${place.kind}:${norm2}`;
-      if (seen.has(key) || place.kind === "business" && seen.has(`landmark:${norm2}`)) continue;
+      if (place.kind === "business") {
+        if (seen.has(`landmark:${norm2}`)) continue;
+        const existing = businessesByName.get(norm2);
+        if (existing?.some((other) => metersApart(other, place) < SAME_SPOT_M)) continue;
+        const entry = { ...place, norm: norm2, words: norm2.split(" ") };
+        if (existing) existing.push(entry);
+        else businessesByName.set(norm2, [entry]);
+        out.push(entry);
+        continue;
+      }
+      if (seen.has(key)) continue;
       seen.add(key);
       out.push({ ...place, norm: norm2, words: norm2.split(" ") });
     }
