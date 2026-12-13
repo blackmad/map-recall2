@@ -14,7 +14,7 @@
 import { createRecipeLook, RECIPE_LOOK_SHARED } from '../../../src/canalRecall/buildingRecipe/recipeLook.ts';
 import { plainBounds, withinView } from '../../../src/canalRecall/engine/worldStreamer.ts';
 import { normaliseLandmarkMaterials } from '../../../src/canalRecall/landmarks/landmarkShading.ts';
-import { attachRetailFit, installRetailApertures, installRetailApertureTemplates } from '../../../src/canalRecall/retailFit/three.ts';
+import { attachRetailFit, installRetailApertures, installRetailApertureTemplates, retailAperturesReady } from '../../../src/canalRecall/retailFit/three.ts';
 import { ApertureBatch } from '../../../src/canalRecall/retailFit/apertureBatch.ts';
 import { shopRoomLayers } from '../../../src/canalRecall/look/shopRoomAtlas.ts';
 import { shopRoomBase } from '../../../src/canalRecall/retailPages.ts';
@@ -253,8 +253,16 @@ export class SignatureLandmarks {
   _loadBuildingTypes() {
     if (!this._aperturesRequested && typeof window !== 'undefined' && typeof fetch === 'function') {
       this._aperturesRequested = true;
-      fetch(new URL('./retail-apertures.json', window.location.href)).then(r => (r.ok ? r.json() : null)).then(d => { if (d) installRetailApertures(d); }).catch(() => {});
-      fetch(new URL('../data/extracts/amsterdam/shop-templates.json', window.location.href)).then(r => (r.ok ? r.json() : null)).then(d => { if (d) installRetailApertureTemplates(d); }).catch(() => {});
+      const base = document.baseURI || window.location.href;
+      Promise.all([
+        fetch(new URL('./retail-apertures.json', base)).then(r => (r.ok ? r.json() : null)).catch(() => null),
+        fetch(new URL('../data/extracts/amsterdam/shop-templates.json', base)).then(r => (r.ok ? r.json() : null)).catch(() => null),
+      ]).then(([ap, st]) => {
+        if (this._removed) return;
+        if (ap) installRetailApertures(ap);
+        if (st) installRetailApertureTemplates(st);
+        if (retailAperturesReady()) this._attachPendingApertures();
+      });
     }
     if (this.streetChunks !== true || !this.buildingTypes) return;
     const script = document.createElement('script');
@@ -300,7 +308,7 @@ export class SignatureLandmarks {
     const dropped = (this._entries || []).filter(entry => ids.has(entry.spec.id));
     if (!dropped.length) return;
     this._entries = this._entries.filter(entry => !ids.has(entry.spec.id));
-    for (const entry of dropped) { this._levelFades?.finish(entry); this.shown.delete(entry.spec.id); this._unbatch(entry); entry.holder?.parent?.remove(entry.holder); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
+    for (const entry of dropped) { this._levelFades?.finish(entry); this.shown.delete(entry.spec.id); this._unbatch(entry); this._apertureBatch?.remove(entry.spec.id); entry.holder?.parent?.remove(entry.holder); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
     this._applySuppression();
     this.map.triggerRepaint();
   }
@@ -340,6 +348,7 @@ export class SignatureLandmarks {
           const show = this._nearby(entry.spec, entry.placement.anchor, ctx.bounds()) && this.canShowModel(entry.spec);
           entry.holder.visible = show;
           if (entry.batched) for (const id of entry.batchIds) this._batch.setVisible(id, show);
+          if (this._apertureBatch?.has(entry.spec.id)) this._apertureBatch.setVisible(entry.spec.id, show && entry.level === 'full');
           // Picking: world-space ray, against matrixWorld (which now includes the frame).
           entry.pickProjection = show ? ctx.clipFromWorld : null;
           if (show) any = true;
@@ -370,6 +379,7 @@ export class SignatureLandmarks {
     this._levelFades?.flush();
     for (const entry of this._entries) { entry.holder?.parent?.remove(entry.holder); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
     this._batch?.dispose(); this._batch = null;
+    this._apertureBatch?.dispose(); this._apertureBatch = null;
     this._entries = [];
     this.shown.clear();
     this._loader = null;
@@ -1435,8 +1445,7 @@ export class SignatureLandmarks {
       enuFromWorld.premultiply(new THREE.Matrix3().set(1, 0, 0, 0, -1, 0, 0, 0, 1)).multiplyScalar(1 / units);
     }
     if (level === 'full') {
-      group.updateMatrix();
-      attachRetailFit(THREE, spec, imported, new THREE.Matrix4().copy(transform).multiply(group.matrix), (lng, lat) => this.maplibregl.MercatorCoordinate.fromLngLat([lng, lat], 0));
+      this._attachEntryApertures(spec, group, imported, transform);
     }
     holder.matrix.copy(transform);
     holder.matrixWorldNeedsUpdate = true;
@@ -1790,19 +1799,45 @@ export class SignatureLandmarks {
 
   _ensureApertureBatch(transform) {
     if (this._apertureBatch) return this._apertureBatch;
-    if (!this._sharedRoot || !this.cityLook) return null;
+    const city = this._recipeLook?.city;
+    if (!this._sharedRoot || !city) return null;
     const t = transform.elements;
     const lo = retailLogoLayer() + shopRoomBase();
+    if (city.uniforms?.shopRoomRange) city.uniforms.shopRoomRange.value = [lo, lo + shopRoomLayers()];
     this._apertureBatch = new ApertureBatch(THREE, {
       parent: this._sharedRoot,
       origin: [t[12], t[13], t[14]],
-      material: () => {
-        const mat = this.cityLook.material({ lit: this._lit, kind: 'slot', side: THREE.FrontSide });
-        if (mat?.uniforms?.shopRoomRange) mat.uniforms.shopRoomRange.value = [lo, lo + shopRoomLayers()];
-        return mat;
-      },
+      material: () => city.material({ lit: !!this.sharedFrame, kind: 'slot', side: THREE.DoubleSide }),
     });
     return this._apertureBatch;
+  }
+
+  _attachEntryApertures(spec, group, imported, transform) {
+    if (this._apertureBatch?.has(spec.id)) {
+      this._apertureBatch.setVisible(spec.id, true);
+      return 0;
+    }
+    group.updateMatrix();
+    const apBatch = this._ensureApertureBatch(transform);
+    return attachRetailFit(
+      THREE,
+      spec,
+      imported,
+      new THREE.Matrix4().copy(transform).multiply(group.matrix),
+      (lng, lat) => this.maplibregl.MercatorCoordinate.fromLngLat([lng, lat], 0),
+      apBatch,
+    );
+  }
+
+  _attachPendingApertures() {
+    if (!this._entries?.length) return;
+    let added = 0;
+    for (const entry of this._entries) {
+      if (entry.level !== 'full' || !entry.imported) continue;
+      if (this._apertureBatch?.has(entry.spec.id)) continue;
+      added += this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.transform);
+    }
+    if (added > 0) this.map?.triggerRepaint();
   }
 
   _landmarkBatch(entry) {
@@ -1932,6 +1967,8 @@ export class SignatureLandmarks {
     // A street chunk changes how it stands on the relief with its level (lane R4-C #245): per pand at full, one lift at lod2.
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) this._applyChunkPandBases(entry);
     this._syncBatch(entry);
+    if (entry.level === 'full') this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.transform);
+    else this._apertureBatch?.setVisible(entry.spec.id, false);
     this._attachShadowStandIn(entry);
     this.map.triggerRepaint();
   }

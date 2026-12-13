@@ -48,6 +48,7 @@ export class ApertureBatch {
   setVisible(modelId: string, visible: boolean): void { this.inner.setVisible(modelId, visible); }
   remove(modelId: string): void { this.inner.remove(modelId); }
   has(modelId: string): boolean { return this.inner.has(modelId); }
+  dispose(): void { this.inner.dispose(); }
   meshes(): any[] { return this.inner.meshes(); }
   stats(): BatchStats { return this.inner.stats(); }
 }

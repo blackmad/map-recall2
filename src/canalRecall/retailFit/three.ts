@@ -10,12 +10,17 @@ import type { ApertureBatch } from './apertureBatch.js';
 import type { ShopAperture } from './types.js';
 import { retailLogoLayer } from '../retailLogos.js';
 import { shopRoomBase } from '../retailPages.js';
-import { liveShopOf, type LiveShop, type ShopTemplateTable } from '../kitRetail/kitRetail.js';
+import { liveShopOf, pandKey, type LiveShop, type ShopTemplateTable } from '../kitRetail/kitRetail.js';
 import { RETAIL_CHAINS } from '../retailChains.js';
 import { TEMPLATE_LOOKS, type RetailTemplate } from '../retailTemplates.js';
 
+type UnitSpanRow = readonly [number, number, number, number, number, string?];
+export type ApertureShopTemplateTable = ShopTemplateTable & {
+  units?: Record<string, readonly UnitSpanRow[]>;
+};
+
 let extractedApertures: Record<string, ShopAperture[]> = {};
-let liveShopTable: ShopTemplateTable | null = null;
+let liveShopTable: ApertureShopTemplateTable | null = null;
 
 /** Install pre-extracted offline apertures (`public/canal-drive/retail-apertures.json`) at startup. */
 export function installRetailApertures(data: { models?: Record<string, ShopAperture[]> } | null | undefined): void {
@@ -23,8 +28,13 @@ export function installRetailApertures(data: { models?: Record<string, ShopApert
 }
 
 /** Install the live `shop-templates.json` extract so custom-geometry apertures match real tenants & signage. */
-export function installRetailApertureTemplates(table: ShopTemplateTable | null | undefined): void {
+export function installRetailApertureTemplates(table: ApertureShopTemplateTable | null | undefined): void {
   liveShopTable = table ?? null;
+}
+
+/** True once both `retail-apertures.json` and `shop-templates.json` have been installed. */
+export function retailAperturesReady(): boolean {
+  return !!liveShopTable && Object.keys(extractedApertures).length > 0;
 }
 
 /** Pre-extracted openings for `modelId` from either staged fits or offline `retail-apertures.json`. */
@@ -32,57 +42,125 @@ export function openingsForModel(modelId: string): readonly ShopAperture[] | nul
   return storedOpenings(modelId) ?? extractedApertures[modelId] ?? null;
 }
 
-/** Match each custom-geometry opening to its live tenant on `suppressOsmIds` (within 6 m or by street-chunk pand index). */
-function matchLiveTenants(
+/** 2D distance from point `(px, pz)` to line segment `(ax, az)-(bx, bz)`. */
+function distToSegment2D(px: number, pz: number, ax: number, az: number, bx: number, bz: number): number {
+  const dx = bx - ax, dz = bz - az;
+  const lenSq = dx * dx + dz * dz;
+  if (lenSq <= 1e-9) return Math.hypot(px - ax, pz - az);
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / lenSq));
+  return Math.hypot(px - (ax + t * dx), pz - (az + t * dz));
+}
+
+type TenantMatch = {
+  key: string;
+  template: string;
+  word?: string;
+  chainKey?: string;
+  mid: [number, number];
+  pandIdx: number;
+  seg?: [[number, number], [number, number]];
+};
+
+/** Match each custom-geometry opening to its live tenant on `suppressOsmIds` (unit spans first, then pand points). */
+export function matchLiveTenants(
   ops: readonly ShopAperture[],
   suppressOsmIds: readonly string[] | undefined,
   toNative: (lng: number, lat: number) => [number, number],
+  table: ApertureShopTemplateTable | null = liveShopTable,
 ): ApertureItem[] {
-  if (!liveShopTable || !suppressOsmIds?.length) {
-    return ops.map(op => ({ op, template: 'boutique' }));
-  }
-  const byPandIdx = new Map<number, LiveShop>();
-  const shops: Array<{ shop: LiveShop; pt: [number, number]; pandIdx: number }> = [];
-  for (let i = 0; i < suppressOsmIds.length; i++) {
-    const shop = liveShopOf(liveShopTable, suppressOsmIds[i], k => RETAIL_CHAINS[k]?.word);
-    if (!shop) continue;
-    byPandIdx.set(i, shop);
-    shops.push({ shop, pt: toNative(shop.at[0], shop.at[1]), pandIdx: i });
-  }
-  if (!shops.length) return ops.map(op => ({ op, template: 'boutique' }));
+  if (!table || !suppressOsmIds?.length) return [];
 
-  // Assign each opening to its matching pand's shop (exact pand index on streetChunks, else nearest within 6 m)
-  const assignments = ops.map(op => {
-    let hit: LiveShop | undefined = op.pand !== undefined ? byPandIdx.get(op.pand) : undefined;
-    if (!hit) {
-      let bestD = 6.0;
-      for (const s of shops) {
-        const d = Math.hypot(s.pt[0] - op.base[0], s.pt[1] - op.base[2]);
-        if (d < bestD) { bestD = d; hit = s.shop; }
+  const byPandIdx = new Map<number, TenantMatch>();
+  const unitTenants: TenantMatch[] = [];
+  const pointTenants: TenantMatch[] = [];
+
+  for (let i = 0; i < suppressOsmIds.length; i++) {
+    const key = pandKey(suppressOsmIds[i]);
+    const unitRows = table.units?.[key];
+    if (unitRows && unitRows.length > 0) {
+      for (let uIdx = 0; uIdx < unitRows.length; uIdx++) {
+        const u = unitRows[uIdx];
+        const template = table.templates[u[0]];
+        if (!template) continue;
+        const raw = u[5]?.trim() || undefined;
+        const chainKey = raw?.startsWith('@') ? raw.slice(1) : undefined;
+        const word = chainKey ? RETAIL_CHAINS[chainKey]?.word : raw;
+        const p0 = toNative(u[1], u[2]);
+        const p1 = toNative(u[3], u[4]);
+        unitTenants.push({
+          key: `${key}:u${uIdx}`,
+          template,
+          ...(word ? { word } : {}),
+          ...(chainKey ? { chainKey } : {}),
+          mid: [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2],
+          pandIdx: i,
+          seg: [p0, p1],
+        });
+      }
+      continue;
+    }
+
+    const shop: LiveShop | null = liveShopOf(table, suppressOsmIds[i], k => RETAIL_CHAINS[k]?.word);
+    if (!shop) continue;
+    const pt = toNative(shop.at[0], shop.at[1]);
+    const t: TenantMatch = {
+      key,
+      template: shop.template,
+      ...(shop.word ? { word: shop.word } : {}),
+      ...(shop.chainKey ? { chainKey: shop.chainKey } : {}),
+      mid: pt,
+      pandIdx: i,
+    };
+    byPandIdx.set(i, t);
+    pointTenants.push(t);
+  }
+  if (!unitTenants.length && !pointTenants.length) return [];
+
+  // Assign each opening to its matching unit span (within 6.5 m) or pand shop (exact pand index or nearest within 8 m).
+  const assignments: Array<{ op: ShopAperture; tenant: TenantMatch }> = [];
+  for (const op of ops) {
+    let hit: TenantMatch | undefined;
+    if (unitTenants.length) {
+      let bestD = 6.5;
+      for (const u of unitTenants) {
+        if (op.pand !== undefined && op.pand !== u.pandIdx) continue;
+        const d = distToSegment2D(op.base[0], op.base[2], u.seg![0][0], u.seg![0][1], u.seg![1][0], u.seg![1][1]);
+        if (d < bestD) { bestD = d; hit = u; }
       }
     }
-    return { op, shop: hit };
-  });
+    if (!hit && op.pand !== undefined) hit = byPandIdx.get(op.pand);
+    if (!hit && pointTenants.length) {
+      let bestD = 8.0;
+      for (const s of pointTenants) {
+        const d = Math.hypot(s.mid[0] - op.base[0], s.mid[1] - op.base[2]);
+        if (d < bestD) { bestD = d; hit = s; }
+      }
+    }
+    if (hit) assignments.push({ op, tenant: hit });
+  }
+  if (!assignments.length) return [];
 
-  // Pick the widest bay per live shop as `isPrimary = true` (1 aperture-safe sign per tenant run)
-  const primaryForShop = new Map<LiveShop, ShopAperture>();
-  for (const { op, shop } of assignments) {
-    if (!shop) continue;
-    const prev = primaryForShop.get(shop);
-    if (!prev || op.widthM > prev.widthM) primaryForShop.set(shop, op);
+  // Pick one primary bay per tenant (closest to the tenant midpoint among its street-facing bays, preferring wider bays).
+  const primaryForTenant = new Map<string, { op: ShopAperture; score: number }>();
+  for (const { op, tenant } of assignments) {
+    const dist = Math.hypot(tenant.mid[0] - op.base[0], tenant.mid[1] - op.base[2]);
+    // Lower score wins: prefer bays >= 1.6 m wide near the center of the tenant span.
+    const widthPenalty = op.widthM < 1.6 ? 10 : 0;
+    const score = dist + widthPenalty - Math.min(op.widthM, 4) * 0.25;
+    const prev = primaryForTenant.get(tenant.key);
+    if (!prev || score < prev.score) primaryForTenant.set(tenant.key, { op, score });
   }
 
-  return assignments.map(({ op, shop }) => {
-    if (!shop) return { op, template: 'boutique' };
-    const chain = shop.chainKey ? RETAIL_CHAINS[shop.chainKey] : undefined;
-    const look = TEMPLATE_LOOKS[shop.template as RetailTemplate];
-    const isPrimary = primaryForShop.get(shop) === op;
-    const signName = shop.word ?? (look?.word && look.word !== 'name' ? look.word : undefined);
+  return assignments.map(({ op, tenant }) => {
+    const chain = tenant.chainKey ? RETAIL_CHAINS[tenant.chainKey] : undefined;
+    const look = TEMPLATE_LOOKS[tenant.template as RetailTemplate];
+    const isPrimary = primaryForTenant.get(tenant.key)?.op === op;
+    const signName = tenant.word ?? (look?.word && look.word !== 'name' ? look.word : undefined);
     const ink = chain?.letters ?? look?.letters ?? '#f2ede2';
     const bg = chain?.fascia ?? look?.fascia ?? '#222428';
     return {
       op,
-      template: shop.template,
+      template: tenant.template,
       ...(isPrimary && signName ? { sign: { name: signName, ink, bg, isPrimary: true } } : {}),
     };
   });
@@ -106,6 +184,7 @@ export function attachRetailFit(
   if (!ops || !ops.length) return 0;
 
   const v = new THREE.Vector3();
+  imported.updateMatrix?.();
   const inv = new THREE.Matrix4().copy(toMercator).multiply(imported.matrix).invert();
   const toNative = (lng: number, lat: number): [number, number] => {
     const c = mercatorOf(lng, lat);
@@ -113,11 +192,12 @@ export function attachRetailFit(
     return [v.x, v.z];
   };
 
-  // Path A: Shared ApertureBatch with arch-clipped Parallax Interior + Aperture-Safe Signage (inset -12 mm behind mullions)
+  // Path A: Shared ApertureBatch with arch-clipped Parallax Interior + Aperture-Safe Signage (+12 mm proud of opaque glass, behind 3D mullions)
   if (apertureBatch && !hasRetailFit(spec.id)) {
     const logoLayer = retailLogoLayer();
     const roomLayerBase = logoLayer + shopRoomBase();
     const items = matchLiveTenants(ops, spec.suppressOsmIds, toNative);
+    if (!items.length) return 0;
     const data = buildApertureGeometry(items, roomLayerBase, undefined, logoLayer);
     if (!data.triangles) return 0;
     const matrixInParent = new THREE.Matrix4().copy(toMercator).multiply(imported.matrix);

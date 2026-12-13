@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { APERTURE_INSET_M, apertureOutline2D, buildApertureGeometry, chooseApertureSign } from './apertureFit.js';
+import { matchLiveTenants, type ApertureShopTemplateTable } from './three.js';
 import { SHOP_ROOM_FAMILIES, SHOP_ROOM_LAYERS, encodeShopRoomAccent, roomFamilyForTemplate, shopRoomCell } from '../look/shopRoomAtlas.js';
 import type { ShopAperture } from './types.js';
 
@@ -35,12 +36,13 @@ test('Storefronts 2.0: ShopRoomAtlas maps all 12 curated room families across 3 
   assert.match(hex, /^#[0-9a-f]{6}$/);
 });
 
-test('Storefronts 2.0: apertureFit builds exact arch/polygon-clipped geometry inset -12 mm behind host mullions', () => {
+test('Storefronts 2.0: apertureFit builds exact arch/polygon-clipped geometry proud of opaque glass (+12 mm)', () => {
   const flat = buildApertureGeometry([{ op: baseOp('flat'), template: 'bakery' }], 251);
   assert.equal(flat.triangles, 2, 'flat aperture is exactly 2 triangles');
-  // Inset along +n = [0, 1] -> z = 0 + 1 * (-0.012) = -0.012
+  // Offset along +n = [0, 1] -> z = 0 + 1 * (+0.012) = +0.012
+  assert.ok(APERTURE_INSET_M > 0, 'offset must be positive to sit in front of opaque GLB glass');
   for (let i = 0; i < flat.positions.length; i += 3) {
-    assert.ok(Math.abs(flat.positions[i + 2] - APERTURE_INSET_M) < 1e-6, `inset ${flat.positions[i + 2]}`);
+    assert.ok(Math.abs(flat.positions[i + 2] - APERTURE_INSET_M) < 1e-6, `offset ${flat.positions[i + 2]}`);
   }
 
   for (const head of ['round', 'segmental', 'pointed'] as const) {
@@ -66,4 +68,41 @@ test('Storefronts 2.0: chooseApertureSign picks aperture-safe signage and leaves
   const flatTall = chooseApertureSign(baseOp('flat'), { name: 'APPLE', isPrimary: true });
   assert.equal(flatTall.kind, 'interior-hung');
   if (flatTall.kind === 'interior-hung') assert.ok(flatTall.depthM < -0.1, 'hung behind glass');
+});
+
+test('Storefronts 2.0: matchLiveTenants maps multi-unit pands (Kinkerstraat 89 Albert Heijn) and skips non-shop models', () => {
+  const table: ApertureShopTemplateTable = {
+    source: 'Overpass 2026-12-01',
+    templates: ['ah', 'hairdresser'],
+    buildings: { 'NL.IMBAG.Pand.0363100012092013': [0, 10, 0] },
+    units: {
+      'NL.IMBAG.Pand.0363100012092013': [
+        [0, 20, 0, 4, 0, ''],
+        [1, 4, 0, -8, 0, 'HAARSTUDIO'],
+      ],
+    },
+  };
+  const ops: ShopAperture[] = [
+    baseOp('flat', { id: 'a1', base: [18, 0.15, 2.5], widthM: 3.4 }),
+    baseOp('flat', { id: 'a2', base: [12, 0.15, 2.5], widthM: 3.4 }),
+    baseOp('flat', { id: 'a3', base: [6, 0.15, 2.5], widthM: 3.4 }),
+    baseOp('flat', { id: 'h1', base: [-2, 0.15, 2.5], widthM: 3.4 }),
+  ];
+  const items = matchLiveTenants(ops, ['NL.IMBAG.Pand.0363100012092013'], (x, z) => [x, z], table);
+  assert.equal(items.length, 4);
+  assert.equal(items[0].template, 'ah');
+  assert.equal(items[1].template, 'ah');
+  assert.equal(items[1].sign?.name, 'ALBERT HEIJN');
+  assert.equal(items[1].sign?.isPrimary, true);
+  assert.equal(items[0].sign, undefined, 'only primary AH bay carries the sign');
+  assert.equal(items[3].template, 'hairdresser');
+  assert.equal(items[3].sign?.name, 'HAARSTUDIO');
+  assert.equal(items[3].sign?.isPrimary, true);
+
+  // Building AH geometry includes room + backing band + AH logo + ALBERT HEIJN glyphs
+  const geom = buildApertureGeometry([items[1]], 251, undefined, 240);
+  assert.ok(geom.triangles > 20, `expected room + band + logo + letters, got ${geom.triangles}`);
+
+  // Models with no matching shop stay un-dressed (no fake boutique interiors on churches/residences)
+  assert.deepEqual(matchLiveTenants(ops, ['NL.IMBAG.Pand.9999999999999999'], (x, z) => [x, z], table), []);
 });
