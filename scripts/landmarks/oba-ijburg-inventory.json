@@ -1,0 +1,88 @@
+{
+  "id": "oba-ijburg",
+  "pand": "0363100012070481",
+  "generated": "2026-12-13",
+  "signature": [
+    "se-oba-library-front-and-loggia-grid",
+    "sw-eight-bay-loggia-and-first-floor-glazing"
+  ],
+  "budget": {
+    "target": 2600,
+    "notes": "Exact BAG footprint for OBA IJburg courtyard block (Diemerparklaan 79, 2008): 5-storey warm tan brick structural pier grid with ground-floor shopfronts and red OBA library bay, 1st-floor tall panoramic glazing, and 3 upper tiers of deeply recessed loggias."
+  },
+  "walls": [
+    {
+      "tag": "w01-311",
+      "facing": "NW",
+      "bearing": 311,
+      "lengthM": 80,
+      "inferred": true,
+      "items": [],
+      "evidence": "inferred",
+      "checked": true,
+      "panoId": null
+    },
+    {
+      "tag": "w02-131",
+      "facing": "SE",
+      "bearing": 131,
+      "lengthM": 80,
+      "inferred": false,
+      "items": [
+        {
+          "id": "se-oba-library-front-and-loggia-grid",
+          "kind": "sign",
+          "description": "Ten-bay warm tan brick structural grid with ground-floor glazed library & retail bays including red OBA entrance accent, tall 1st-floor panoramic windows, and three upper tiers of deeply recessed shadowed loggias",
+          "plan": "modelled",
+          "seenIn": "w02-131",
+          "approxSizeM": [
+            78,
+            18.2
+          ],
+          "crop": "w02-131.jpg",
+          "where": "SE facade (w02-131)"
+        }
+      ],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "recording_2025-09-25_11-53-27_01078"
+    },
+    {
+      "tag": "w03-221",
+      "facing": "SW",
+      "bearing": 221,
+      "lengthM": 56.7,
+      "inferred": false,
+      "items": [
+        {
+          "id": "sw-eight-bay-loggia-and-first-floor-glazing",
+          "kind": "window-shape",
+          "description": "Eight regular vertical bays across the 56.7 m SW front: ground-floor recessed entries, tall 1st-floor 3-pane glazed bands, and three upper storeys of deep brick-framed loggias with glass balustrades",
+          "plan": "modelled",
+          "seenIn": "w03-221",
+          "approxSizeM": [
+            50,
+            18.2
+          ],
+          "crop": "w03-221.jpg",
+          "where": "SW facade (w03-221)"
+        }
+      ],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "recording_2025-09-25_11-53-27_01418"
+    },
+    {
+      "tag": "w04-41",
+      "facing": "NE",
+      "bearing": 41,
+      "lengthM": 56.7,
+      "inferred": false,
+      "items": [],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "recording_2025-09-25_11-53-27_01061"
+    }
+  ],
+  "schemaVersion": 1
+}

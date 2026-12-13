@@ -1742,8 +1742,8 @@
       "dateSource": "asset-update"
     },
     "concertgebouw": {
-      "updatedAt": "2026-11-29T01:48:06.048Z",
-      "version": "a925d2edca6f5080",
+      "updatedAt": "2026-12-13T18:52:12.608Z",
+      "version": "56c78a88dd26cd4b",
       "dateSource": "asset-update"
     },
     "concertgebouw.lod1": {
@@ -2297,8 +2297,8 @@
       "dateSource": "asset-update"
     },
     "de-nederlandsche-bank": {
-      "updatedAt": "2026-12-13T18:44:03.377Z",
-      "version": "efa6a619bd3dcdaf",
+      "updatedAt": "2026-12-13T18:52:58.545Z",
+      "version": "5820a672daf484ba",
       "dateSource": "asset-update"
     },
     "de-nederlandsche-bank.lod1": {
@@ -7141,6 +7141,11 @@
       "version": "cf1651cda158d23c",
       "dateSource": "asset-update"
     },
+    "metis-montessori-lyceum": {
+      "updatedAt": "2026-12-13T18:58:17.244Z",
+      "version": "566e4174ef03c7e7",
+      "dateSource": "asset-update"
+    },
     "metz-keizersgracht-455": {
       "updatedAt": "2026-12-01T12:40:37.667Z",
       "version": "f8b5ec6158df89e6",
@@ -7449,6 +7454,11 @@
     "museum-geelvinck-hinlopen": {
       "updatedAt": "2026-12-13T16:20:24.692Z",
       "version": "9eb64292b4fcc43a",
+      "dateSource": "asset-update"
+    },
+    "museum-of-bags-and-purses": {
+      "updatedAt": "2026-12-13T19:00:36.865Z",
+      "version": "4584f55de6dff6e0",
       "dateSource": "asset-update"
     },
     "museum-van-loon": {
@@ -7929,6 +7939,11 @@
     "noorlander-hasebroekstraat.lod2": {
       "updatedAt": "2026-12-07T09:16:21.625Z",
       "version": "a730d2fb627f2ef8",
+      "dateSource": "asset-update"
+    },
+    "oba-ijburg": {
+      "updatedAt": "2026-12-13T18:58:17.295Z",
+      "version": "b5c761a2827872ce",
       "dateSource": "asset-update"
     },
     "oba-oosterdok": {
@@ -10122,8 +10137,8 @@
       "dateSource": "asset-update"
     },
     "sloterdijk-station": {
-      "updatedAt": "2026-11-10T04:58:53.719Z",
-      "version": "0d07839d951e7eb0",
+      "updatedAt": "2026-12-13T18:52:12.546Z",
+      "version": "eb6f855f25d880ad",
       "dateSource": "asset-update"
     },
     "sloterdijk-station.lod1": {

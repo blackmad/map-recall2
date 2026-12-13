@@ -1,0 +1,115 @@
+{
+  "id": "museum-of-bags-and-purses",
+  "pand": "0363100012178853",
+  "generated": "2026-12-13",
+  "signature": [
+    "s-573-sandstone-risalit-and-curved-pediment",
+    "s-571-triangular-pediment",
+    "s-rusticated-sandstone-souterrain",
+    "s-ten-bay-double-mansion"
+  ],
+  "budget": {
+    "target": 3200,
+    "notes": "Exact BAG footprint for Herengracht 571-573 (26.9 m double mansion) with sandstone souterrain, 573 central rusticated sandstone risalit & curved pediment with finial, 571 triangular classical pediment, 10 axes of cross-mullion windows, roof dormers, and watertight hipped slate roof."
+  },
+  "walls": [
+    {
+      "tag": "w01-163",
+      "facing": "S",
+      "bearing": 163,
+      "lengthM": 26.9,
+      "inferred": false,
+      "items": [
+        {
+          "id": "s-573-sandstone-risalit-and-curved-pediment",
+          "kind": "relief",
+          "description": "Two-storey rusticated pale sandstone central risalit on Herengracht 573 with curved hood pediment over the piano-nobile window, crowning segmental pediment with carved central scroll/shell finial, and flanking street lanterns",
+          "plan": "modelled",
+          "seenIn": "w01-163",
+          "approxSizeM": [
+            3,
+            11.8
+          ],
+          "crop": "w01-163.jpg",
+          "where": "S facade (w01-163)"
+        },
+        {
+          "id": "s-571-triangular-pediment",
+          "kind": "relief",
+          "description": "Wide classical triangular roof pediment with dentil cornice spanning the central three bays of Herengracht 571, flanked by curved roof dormers",
+          "plan": "modelled",
+          "seenIn": "w01-163",
+          "approxSizeM": [
+            8.2,
+            2.6
+          ],
+          "crop": "w01-163.jpg",
+          "where": "S facade (w01-163)"
+        },
+        {
+          "id": "s-rusticated-sandstone-souterrain",
+          "kind": "other",
+          "description": "Full-width rusticated pale Bentheimer sandstone ground/souterrain plinth with arched basement doors and grilled windows",
+          "plan": "modelled",
+          "seenIn": "w01-163",
+          "approxSizeM": [
+            26.9,
+            3.2
+          ],
+          "crop": "w01-163.jpg",
+          "where": "S facade (w01-163)"
+        },
+        {
+          "id": "s-ten-bay-double-mansion",
+          "kind": "window-shape",
+          "description": "Ten regular vertical axes of tall piano-nobile and shorter upper-storey cream-framed cross-mullion windows in dark brown brick",
+          "plan": "modelled",
+          "seenIn": "w01-163",
+          "approxSizeM": [
+            26,
+            8.5
+          ],
+          "crop": "w01-163.jpg",
+          "where": "S facade (w01-163)"
+        }
+      ],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "TMX7316010203-002975_pano_0001_000200"
+    },
+    {
+      "tag": "w02-343",
+      "facing": "N",
+      "bearing": 343,
+      "lengthM": 11.8,
+      "inferred": true,
+      "items": [],
+      "evidence": "inferred",
+      "checked": true,
+      "panoId": null
+    },
+    {
+      "tag": "w03-343",
+      "facing": "N",
+      "bearing": 343,
+      "lengthM": 8.9,
+      "inferred": true,
+      "items": [],
+      "evidence": "inferred",
+      "checked": true,
+      "panoId": null
+    },
+    {
+      "tag": "w04-73",
+      "facing": "E",
+      "bearing": 73,
+      "lengthM": 4.2,
+      "inferred": false,
+      "items": [],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "TMX7316010203-002958_pano_0001_000085"
+    }
+  ],
+  "schemaVersion": 1
+}

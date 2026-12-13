@@ -1790,8 +1790,8 @@
         "depthMetres": 68.57587814331055,
         "depthCoverage": 1.0674536036841187
       },
-      "triangles": 19473,
-      "bytes": 270092,
+      "triangles": 17087,
+      "bytes": 264608,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "a925d2edca6f5080",
@@ -13206,8 +13206,8 @@
         "depthMetres": 158.10000610351562,
         "depthCoverage": 1.9901648494072213
       },
-      "triangles": 38876,
-      "bytes": 458320,
+      "triangles": 28334,
+      "bytes": 371884,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "0d07839d951e7eb0",
@@ -39554,7 +39554,7 @@
         "min": [
           -58.38623046875,
           0,
-          -61.00006866455078
+          -61.004981994628906
         ],
         "max": [
           87.02189636230469,
@@ -39575,11 +39575,11 @@
       "extent": {
         "widthMetres": 145.4081268310547,
         "heightMetres": 71.75599670410156,
-        "depthMetres": 140.2276611328125,
-        "depthCoverage": 1.2453611113038412
+        "depthMetres": 140.23257446289062,
+        "depthCoverage": 1.2454047465620837
       },
-      "triangles": 20100,
-      "bytes": 267596,
+      "triangles": 19798,
+      "bytes": 233992,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "5c4dd5b7b9966aed",
@@ -313228,6 +313228,814 @@
       },
       "triangles": 883,
       "bytes": 19916,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "museum-of-bags-and-purses": {
+      "id": "museum-of-bags-and-purses",
+      "name": "Museum of Bags and Purses (Tassenmuseum Hendrikje)",
+      "landmarkId": "article_landmarks_Q2077489",
+      "modelUrl": "./models/museum-of-bags-and-purses.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012178853"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89670714,
+          52.36523347
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 33,
+        "widthMetres": 29
+      },
+      "surveyed": {
+        "anchor": [
+          4.89670714,
+          52.36523347
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012178853 ring (RD, PDOK BAG WFS, CC0) in native east/south metres (scripts/landmarks/museum-of-bags-and-purses-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.3,
+      "bagYear": 1665,
+      "measuredOverrides": true,
+      "materialOverrides": {
+        "brick": "#4a3730",
+        "stone": "#d6d1c6",
+        "white": "#eae6dc",
+        "frame": "#223029",
+        "glass": "#4b5e68",
+        "slate": "#3c4148",
+        "bronze": "#2b2b29"
+      },
+      "attribution": {
+        "title": "Museum of Bags and Purses (Tassenmuseum Hendrikje), Herengracht 571-573 (1665 double mansion)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012178853",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012178853 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": [
+        [
+          13.628,
+          -12.92
+        ],
+        [
+          10.871,
+          -12.047
+        ],
+        [
+          9.728,
+          -15.657
+        ],
+        [
+          -1.533,
+          -12.27
+        ],
+        [
+          -2.761,
+          -16.352
+        ],
+        [
+          -4.075,
+          -15.966
+        ],
+        [
+          -3.61,
+          -14.428
+        ],
+        [
+          -4.807,
+          -12.82
+        ],
+        [
+          -4.007,
+          -10.593
+        ],
+        [
+          -2.82,
+          -10.077
+        ],
+        [
+          -2.219,
+          -8.087
+        ],
+        [
+          -10.802,
+          -5.498
+        ],
+        [
+          -11.257,
+          -7.006
+        ],
+        [
+          -10.289,
+          -8.403
+        ],
+        [
+          -11.312,
+          -11.45
+        ],
+        [
+          -12.72,
+          -11.853
+        ],
+        [
+          -13.154,
+          -13.293
+        ],
+        [
+          -14.36,
+          -12.938
+        ],
+        [
+          -12.057,
+          -5.119
+        ],
+        [
+          -6.779,
+          12.606
+        ],
+        [
+          -6.405,
+          12.493
+        ],
+        [
+          -6.437,
+          12.388
+        ],
+        [
+          -4.283,
+          11.739
+        ],
+        [
+          -4.251,
+          11.844
+        ],
+        [
+          -2.193,
+          11.225
+        ],
+        [
+          -2.178,
+          11.272
+        ],
+        [
+          0.1,
+          10.586
+        ],
+        [
+          0.086,
+          10.538
+        ],
+        [
+          2.24,
+          9.89
+        ],
+        [
+          2.209,
+          9.784
+        ],
+        [
+          4.363,
+          9.136
+        ],
+        [
+          4.395,
+          9.241
+        ],
+        [
+          4.777,
+          9.126
+        ],
+        [
+          4.8,
+          9.202
+        ],
+        [
+          5.47,
+          8.996
+        ],
+        [
+          7.095,
+          8.499
+        ],
+        [
+          10.098,
+          7.579
+        ],
+        [
+          10.121,
+          7.655
+        ],
+        [
+          13.193,
+          6.725
+        ],
+        [
+          13.167,
+          6.639
+        ],
+        [
+          18.989,
+          4.856
+        ],
+        [
+          18.963,
+          4.77
+        ]
+      ],
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.359999656677246,
+          -9.536743306171047e-8,
+          -16.351999282836914
+        ],
+        "max": [
+          19.296207427978516,
+          16.25,
+          13.358439445495605
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89670714,
+          52.36523347
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 33.65620708465576,
+        "heightMetres": 16.250000095367433,
+        "depthMetres": 29.71043872833252,
+        "depthCoverage": 1.02449788718388
+      },
+      "triangles": 3072,
+      "bytes": 53860,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "metis-montessori-lyceum": {
+      "id": "metis-montessori-lyceum",
+      "name": "Metis Montessori Lyceum",
+      "landmarkId": "school-metis-montessori-lyceum",
+      "modelUrl": "./models/metis-montessori-lyceum.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012080098",
+        "way/1452340704"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.92540382,
+          52.35858935
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 42,
+        "widthMetres": 34
+      },
+      "surveyed": {
+        "anchor": [
+          4.92540382,
+          52.35858935
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012080098 ring (RD, PDOK BAG WFS, CC0) in native east/south metres (scripts/landmarks/metis-montessori-lyceum-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 7.4,
+      "bagYear": 1991,
+      "measuredOverrides": true,
+      "materialOverrides": {
+        "brick": "#645f50",
+        "concrete": "#9e9d95",
+        "stone": "#dedcd4",
+        "frame": "#263848",
+        "glass": "#4a5d6c",
+        "slate": "#585b60",
+        "bronze": "#3b3532"
+      },
+      "attribution": {
+        "title": "Metis Montessori Lyceum, Derde Oosterparkstraat 360 (1991 school)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012080098",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012080098 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": [
+        [
+          12.101,
+          -20.854
+        ],
+        [
+          12.035,
+          -20.954
+        ],
+        [
+          -21.56,
+          -6.882
+        ],
+        [
+          -21.51,
+          -6.764
+        ],
+        [
+          -18.358,
+          0.765
+        ],
+        [
+          -13.033,
+          13.475
+        ],
+        [
+          -5.921,
+          10.496
+        ],
+        [
+          -7.312,
+          7.175
+        ],
+        [
+          0.316,
+          3.98
+        ],
+        [
+          1.109,
+          3.834
+        ],
+        [
+          1.884,
+          3.614
+        ],
+        [
+          2.636,
+          3.323
+        ],
+        [
+          3.261,
+          3.016
+        ],
+        [
+          3.859,
+          2.661
+        ],
+        [
+          4.426,
+          2.258
+        ],
+        [
+          12.053,
+          -0.937
+        ],
+        [
+          13.444,
+          2.384
+        ],
+        [
+          20.564,
+          -0.599
+        ]
+      ],
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -21.559999465942383,
+          -9.536743306171047e-8,
+          -20.95400047302246
+        ],
+        "max": [
+          20.56399917602539,
+          7.400000095367432,
+          13.475000381469727
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.92540382,
+          52.35858935
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 42.12399864196777,
+        "heightMetres": 7.400000190734865,
+        "depthMetres": 34.42900085449219,
+        "depthCoverage": 1.0126176721909468
+      },
+      "triangles": 4328,
+      "bytes": 73868,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "oba-ijburg": {
+      "id": "oba-ijburg",
+      "name": "OBA IJburg",
+      "landmarkId": "library-oba-ijburg",
+      "modelUrl": "./models/oba-ijburg.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012070481"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.99644333,
+          52.35667706
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 95,
+        "widthMetres": 98
+      },
+      "surveyed": {
+        "anchor": [
+          4.99644333,
+          52.35667706
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012070481 ring (RD, PDOK BAG WFS, CC0) in native east/south metres (scripts/landmarks/oba-ijburg-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.4,
+      "bagYear": 2008,
+      "measuredOverrides": true,
+      "materialOverrides": {
+        "brick": "#c2a88c",
+        "frame": "#27292c",
+        "glass": "#4d6170",
+        "slate": "#55585e",
+        "red": "#b52a24"
+      },
+      "attribution": {
+        "title": "OBA IJburg, Diemerparklaan 79 (2008 library & courtyard block)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012070481",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012070481 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": [
+        [
+          0.28,
+          42.624
+        ],
+        [
+          4.186,
+          38.177
+        ],
+        [
+          5.039,
+          37.203
+        ],
+        [
+          8.945,
+          32.763
+        ],
+        [
+          9.787,
+          31.797
+        ],
+        [
+          13.687,
+          27.36
+        ],
+        [
+          14.559,
+          26.367
+        ],
+        [
+          18.488,
+          21.885
+        ],
+        [
+          19.345,
+          20.912
+        ],
+        [
+          23.271,
+          16.447
+        ],
+        [
+          24.127,
+          15.476
+        ],
+        [
+          28.031,
+          11.029
+        ],
+        [
+          28.882,
+          10.054
+        ],
+        [
+          32.792,
+          5.615
+        ],
+        [
+          33.644,
+          4.643
+        ],
+        [
+          37.518,
+          0.227
+        ],
+        [
+          38.444,
+          -0.827
+        ],
+        [
+          42.325,
+          -5.233
+        ],
+        [
+          43.133,
+          -6.169
+        ],
+        [
+          47.079,
+          -10.657
+        ],
+        [
+          47.678,
+          -11.34
+        ],
+        [
+          42.832,
+          -15.597
+        ],
+        [
+          39.745,
+          -18.31
+        ],
+        [
+          38.783,
+          -19.155
+        ],
+        [
+          35.696,
+          -21.867
+        ],
+        [
+          34.734,
+          -22.712
+        ],
+        [
+          31.316,
+          -25.716
+        ],
+        [
+          30.347,
+          -26.567
+        ],
+        [
+          26.929,
+          -29.57
+        ],
+        [
+          25.915,
+          -30.461
+        ],
+        [
+          22.459,
+          -33.497
+        ],
+        [
+          21.49,
+          -34.349
+        ],
+        [
+          18.065,
+          -37.359
+        ],
+        [
+          17.095,
+          -38.21
+        ],
+        [
+          14.008,
+          -40.923
+        ],
+        [
+          13.039,
+          -41.774
+        ],
+        [
+          9.944,
+          -44.494
+        ],
+        [
+          5.091,
+          -48.757
+        ],
+        [
+          4.433,
+          -48.007
+        ],
+        [
+          0.525,
+          -43.558
+        ],
+        [
+          -0.31,
+          -42.607
+        ],
+        [
+          -4.203,
+          -38.174
+        ],
+        [
+          -5.062,
+          -37.197
+        ],
+        [
+          -8.943,
+          -32.778
+        ],
+        [
+          -9.802,
+          -31.8
+        ],
+        [
+          -13.704,
+          -27.356
+        ],
+        [
+          -14.559,
+          -26.383
+        ],
+        [
+          -18.447,
+          -21.956
+        ],
+        [
+          -19.304,
+          -20.98
+        ],
+        [
+          -23.255,
+          -16.482
+        ],
+        [
+          -24.103,
+          -15.516
+        ],
+        [
+          -28.052,
+          -11.02
+        ],
+        [
+          -28.87,
+          -10.089
+        ],
+        [
+          -32.801,
+          -5.613
+        ],
+        [
+          -33.649,
+          -4.647
+        ],
+        [
+          -37.553,
+          -0.202
+        ],
+        [
+          -38.398,
+          0.76
+        ],
+        [
+          -42.306,
+          5.209
+        ],
+        [
+          -43.151,
+          6.172
+        ],
+        [
+          -47.074,
+          10.638
+        ],
+        [
+          -47.698,
+          11.348
+        ],
+        [
+          -42.853,
+          15.602
+        ],
+        [
+          -39.769,
+          18.309
+        ],
+        [
+          -38.797,
+          19.162
+        ],
+        [
+          -35.704,
+          21.877
+        ],
+        [
+          -34.736,
+          22.728
+        ],
+        [
+          -31.304,
+          25.74
+        ],
+        [
+          -30.337,
+          26.589
+        ],
+        [
+          -26.875,
+          29.628
+        ],
+        [
+          -25.908,
+          30.477
+        ],
+        [
+          -22.44,
+          33.522
+        ],
+        [
+          -21.475,
+          34.369
+        ],
+        [
+          -18.052,
+          37.374
+        ],
+        [
+          -17.088,
+          38.22
+        ],
+        [
+          -13.997,
+          40.934
+        ],
+        [
+          -13.027,
+          41.785
+        ],
+        [
+          -9.934,
+          44.5
+        ],
+        [
+          -5.097,
+          48.747
+        ],
+        [
+          -4.481,
+          48.043
+        ],
+        [
+          -0.567,
+          43.595
+        ]
+      ],
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -47.698001861572266,
+          -3.4332276754867053e-7,
+          -48.75699996948242
+        ],
+        "max": [
+          47.678001403808594,
+          18.399999618530273,
+          48.74700164794922
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.99644333,
+          52.35667706
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 97.50400161743164,
+        "heightMetres": 18.39999996185304,
+        "depthMetres": 95.37600326538086,
+        "depthCoverage": 0.9732245231161312
+      },
+      "triangles": 5368,
+      "bytes": 72180,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }

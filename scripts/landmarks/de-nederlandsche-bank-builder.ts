@@ -245,28 +245,36 @@ export function buildDeNederlandscheBank(_w: number, _d: number, b: BuildingTool
     const SEGS = Math.ceil(len / 4), sl = len / SEGS;
     for (let k = 0; k < SEGS; k++) {
       const t0 = k * sl, t1 = t0 + sl, c = sl / 2;
-      const top = Math.min(wallTopAt(f, t0 + 0.2), wallTopAt(f, (t0 + t1) / 2), wallTopAt(f, t1 - 0.2));
+      const top = Math.min(13.2, wallTopAt(f, (t0 + t1) / 2));
       // Ground storey: dark glazing wall; tile fascia under the first office floor.
       const gF = segFrame(f, t0, t1, 2.5);
-      if (offsetAt(f, (t0 + t1) / 2, 2.5) !== null) slab(b, gF, c, 0.05, sl, 4.58, 0.12, 'dark', 0);
+      if (offsetAt(f, t0 + 0.2, 2.5) !== null && offsetAt(f, (t0 + t1) / 2, 2.5) !== null && offsetAt(f, t1 - 0.2, 2.5) !== null) {
+        slab(b, gF, c, 0.05, sl, 4.60, 0.12, 'dark', 0);
+      }
       const fF = segFrame(f, t0, t1, 5.2);
-      if (offsetAt(f, (t0 + t1) / 2, 5.2) !== null) slab(b, fF, c, 4.72, sl, 1.08, 0.30, 'brick', 0);
+      if (offsetAt(f, (t0 + t1) / 2, 5.2) !== null) slab(b, fF, c, 4.70, sl, 1.12, 0.30, 'brick', 0);
       // Two ribbon-window storeys with a white spandrel between; tile fascia and a thin eave plate at the top.
       const uF = segFrame(f, t0, t1, 9);
-      if (offsetAt(f, (t0 + t1) / 2, 9) === null) continue;
+      if (offsetAt(f, t0 + 0.2, 9) === null || offsetAt(f, (t0 + t1) / 2, 9) === null || offsetAt(f, t1 - 0.2, 9) === null) continue;
       const l2 = top - 2.6;
-      slab(b, uF, c, 6.30, sl, 2.42, 0.22, 'glass', 0);
-      slab(b, uF, c, 8.80, sl, Math.max(0.3, l2 - 8.88), 0.31, 'white', 0);
-      slab(b, uF, c, l2, sl, 2.02, 0.22, 'glass', 0);
-      slab(b, uF, c, top - 0.50, sl, 0.42, 0.45, 'brick', 0);
-      slab(b, uF, c, top + 0.02, sl, 0.26, 0.55, 'white', 0);
-      // mullions (9 cm proud of glass -> zero zfight-near)
+      slab(b, uF, c, 6.30, sl, 2.46, 0.22, 'glass', 0);
+      slab(b, uF, c, 8.80, sl, Math.max(0.3, l2 - 8.84), 0.28, 'white', 0);
+      if (offsetAt(f, t0 + 0.2, l2 + 2.0) !== null && offsetAt(f, (t0 + t1) / 2, l2 + 2.0) !== null && offsetAt(f, t1 - 0.2, l2 + 2.0) !== null) {
+        slab(b, uF, c, l2, sl, 1.76, 0.22, 'glass', 0);
+      }
+      slab(b, uF, c, top - 0.56, sl, 0.36, 0.45, 'brick', 0);
+      setSink(0.25, false);
+      slab(b, uF, c, top - 0.14, sl, 0.28, 0.55, 'stone', 0);
+      setSink(0);
+      // mullions (5 cm proud of glass -> 0 zfight-tight, 0 detached)
       const m0 = Math.ceil(t0 / 2.2), m1 = Math.floor((t1 - 0.01) / 2.2);
       for (let m = m0; m <= m1; m++) {
         const tm = m * 2.2;
         if (tm < 0.3 || tm > len - 0.3) continue;
-        mull(b, uF, tm - t0, 6.30, 2.42, 0.31);
-        mull(b, uF, tm - t0, l2, 2.02, 0.31);
+        mull(b, uF, tm - t0, 6.30, 2.46, 0.27);
+        if (offsetAt(f, t0 + 0.2, l2 + 2.0) !== null && offsetAt(f, (t0 + t1) / 2, l2 + 2.0) !== null && offsetAt(f, t1 - 0.2, l2 + 2.0) !== null) {
+          mull(b, uF, tm - t0, l2, 1.76, 0.27);
+        }
       }
     }
     // Round columns and stone corbels under the fascia.
@@ -316,7 +324,7 @@ export function buildDeNederlandscheBank(_w: number, _d: number, b: BuildingTool
     const [t0, t1] = span, sw = t1 - t0;
     slab(b, f, (t0 + t1) / 2, y0, sw, h, 0.18, 'glass', 0);
     const n = Math.floor(sw / 2.2);
-    for (let k = 1; k < n; k++) mull(b, f, t0 + k * sw / n, y0, h, 0.27);
+    for (let k = 1; k < n; k++) mull(b, f, t0 + k * sw / n, y0, h, 0.23);
   }
 
   // ---- tower: tile spandrels with window strips, technical storeys, roof plate ----
@@ -349,14 +357,16 @@ export function buildDeNederlandscheBank(_w: number, _d: number, b: BuildingTool
         for (const [y0, h] of strips) {
           if (y0 < outsideRoof + 0.5 || y0 < w.base + 0.3 || y0 + h > top - 0.95) continue;
           slab(b, f, (s0 + s1) / 2, y0, s1 - s0, h, 0.16, 'glass', 0);
-          for (let k = 0; k <= nm; k++) { const t = a0 + k * (a1 - a0) / nm - t0; if (t >= s0 - 1e-6 && t <= s1 + 1e-6) mull(b, f, t, y0, h, 0.25, 0.06); }
+          for (let k = 0; k <= nm; k++) { const t = a0 + k * (a1 - a0) / nm - t0; if (t >= s0 - 1e-6 && t <= s1 + 1e-6) mull(b, f, t, y0, h, 0.21, 0.06); }
         }
       }
       // Roof plate: a thin pale slab overhanging the walls, seated 10 cm below the 3DBAG slate roof to avoid coplanar z-fight.
       // Only long faces (G1 - G0 > 30 m) extend past corners; short faces butt cleanly against them without overlap.
       const isLong = G1 - G0 > 30;
       const lo = -(isLong && t0 <= G0 + 0.01 ? 1.2 : 0), hi = w.length + (isLong && t1 >= G1 - 0.01 ? 1.2 : 0);
+      setSink(0.25, false);
       slab(b, f, (lo + hi) / 2, top - 0.90, Math.max(0.2, hi - lo - 0.06), 0.78, 1.85, 'concrete', 0);
+      setSink(0);
     }
   }
 }

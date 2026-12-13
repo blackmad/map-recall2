@@ -1,0 +1,120 @@
+{
+  "id": "metis-montessori-lyceum",
+  "pand": "0363100012080098",
+  "generated": "2026-12-13",
+  "signature": [
+    "nw-ten-bay-school-facade",
+    "nw-central-recessed-entrance"
+  ],
+  "budget": {
+    "target": 1200,
+    "notes": "Exact BAG footprint for Metis Montessori Lyceum (Derde Oosterparkstraat 360, 1991) with 10 regular wide slate-blue-framed window bays, white lower corner spandrels, concrete lintels, and central recessed entrance with dark motto fascia."
+  },
+  "walls": [
+    {
+      "tag": "w01-337",
+      "facing": "NW",
+      "bearing": 337,
+      "lengthM": 36.4,
+      "inferred": false,
+      "items": [
+        {
+          "id": "nw-ten-bay-school-facade",
+          "kind": "window-shape",
+          "description": "Ten regular wide rectangular classroom window bays across the 36.4 m olive-taupe brick facade with dark slate-blue frames, white lower side spandrels, and pale concrete lintels",
+          "plan": "modelled",
+          "seenIn": "w01-337",
+          "approxSizeM": [
+            35,
+            6.2
+          ],
+          "crop": "w01-337.jpg",
+          "where": "NW facade (w01-337)"
+        },
+        {
+          "id": "nw-central-recessed-entrance",
+          "kind": "other",
+          "description": "Central two-bay recessed ground-floor entrance with dark fascia lintel, double glazed blue-framed doors, and flanking sidelights",
+          "plan": "modelled",
+          "seenIn": "w01-337",
+          "approxSizeM": [
+            7.2,
+            3.2
+          ],
+          "crop": "w01-337.jpg",
+          "where": "NW facade (w01-337)"
+        }
+      ],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "recording_2025-06-20_09-22-37_00516"
+    },
+    {
+      "tag": "w02-247",
+      "facing": "SW",
+      "bearing": 247,
+      "lengthM": 22.1,
+      "inferred": false,
+      "items": [],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "recording_2025-06-20_09-22-37_00507"
+    },
+    {
+      "tag": "w03-67",
+      "facing": "NE",
+      "bearing": 67,
+      "lengthM": 21.9,
+      "inferred": false,
+      "items": [],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "recording_2025-06-19_10-17-35_00946"
+    },
+    {
+      "tag": "w04-157",
+      "facing": "SE",
+      "bearing": 157,
+      "lengthM": 8.3,
+      "inferred": false,
+      "items": [],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "recording_2025-06-20_09-22-37_00005"
+    },
+    {
+      "tag": "w05-157",
+      "facing": "SE",
+      "bearing": 157,
+      "lengthM": 8.2,
+      "inferred": false,
+      "items": [],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "recording_2025-06-20_09-22-37_00003"
+    },
+    {
+      "tag": "w06-157",
+      "facing": "SE",
+      "bearing": 157,
+      "lengthM": 7.8,
+      "inferred": false,
+      "items": [],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "recording_2025-06-20_09-22-37_00007"
+    },
+    {
+      "tag": "w07-157",
+      "facing": "SE",
+      "bearing": 157,
+      "lengthM": 7.7,
+      "inferred": false,
+      "items": [],
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "recording_2025-06-20_09-22-37_00001"
+    }
+  ],
+  "schemaVersion": 1
+}

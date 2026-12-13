@@ -1,0 +1,17 @@
+{
+  "id": "metis-montessori-lyceum",
+  "countedBy": "counted from rectified panorama w01-337 (recording_2025-06-20_09-22-37_00516, 2025-06-20)",
+  "facades": [
+    {
+      "name": "Metis Montessori Lyceum upper storey (NW)",
+      "bearing": 337,
+      "photo": "artifacts/landmark-briefs/metis-montessori-lyceum/w01-337.jpg",
+      "heightM": [3.8, 6.8],
+      "rows": [10],
+      "columns": 10,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Ten symmetrical wide rectangular classroom window bays along the 36.4 m Derde Oosterparkstraat front."
+    }
+  ]
+}

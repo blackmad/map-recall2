@@ -1,0 +1,18 @@
+{
+  "id": "museum-of-bags-and-purses",
+  "countedBy": "counted from rectified panorama w01-163 (TMX7316010203-002975_pano_0001_000200, 2023-02-20)",
+  "facades": [
+    {
+      "name": "Herengracht 571-573 upper storeys (S)",
+      "bearing": 163,
+      "photo": "artifacts/landmark-briefs/museum-of-bags-and-purses/w01-163.jpg",
+      "alongM": [0.12, 27.02],
+      "heightM": [3.3, 12.0],
+      "rows": [10, 10],
+      "columns": 10,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Ten regular vertical window axes across the piano nobile and upper storey of the united 1665 double mansion (Herengracht 571 + 573)."
+    }
+  ]
+}
