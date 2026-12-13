@@ -85,3 +85,16 @@ test('railMeshes: the structure is drawn only with `under`, and only under a bri
   const ground = railMeshes({ ...base, ways: [{ ...way, bridge: false }], under: () => 'land' });
   assert.equal(ground.structure.indices.length, 0);
 });
+
+test('rail bridge: masonry style draws brick piers, spandrel arches, and far simplification', async () => {
+  const { RAIL_BRIDGE_COLOURS } = await import('./railBridge.ts');
+  const st = deck(40, 8, false);
+  const own = st.slice(1).map(() => true);
+  const near = railBridgeMesh({ stations: st, own, ground: () => 0, under: () => 'land', far: false, style: 'masonry' });
+  const far = railBridgeMesh({ stations: st, own, ground: () => 0, under: () => 'land', far: true, style: 'masonry' });
+  assert.ok(near.stats.piers >= 3, `expected closer masonry piers, got ${near.stats.piers}`);
+  assert.equal(near.stats.railingMetres, 0, 'masonry viaduct has brick parapet instead of steel railing');
+  assert.ok(far.stats.triangles < near.stats.triangles, `far ${far.stats.triangles} vs near ${near.stats.triangles}`);
+  const hasBrick = near.mesh.colors?.some((c, i) => i % 3 === 0 && Math.abs(c - RAIL_BRIDGE_COLOURS.brick[0]) < 0.01);
+  assert.ok(hasBrick, 'masonry mesh should include brick-coloured vertices');
+});

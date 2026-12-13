@@ -48,6 +48,8 @@ export interface RailDeckStation {
 }
 
 export type UnderKind = 'water' | 'road' | 'rail' | 'land';
+export type RailBridgeStyle = 'concrete' | 'masonry';
+
 export interface RailBridgeInput {
   /** One run of consecutive deck stations along a way. */
   stations: readonly RailDeckStation[];
@@ -57,26 +59,31 @@ export interface RailBridgeInput {
   /** What lies at (x, y) under the deck. */
   under: (x: number, y: number) => UnderKind;
   far: boolean;
+  /** Viaduct structural style over land/road (default 'concrete'). */
+  style?: RailBridgeStyle;
 }
 
 export interface RailBridgeStats { runs: number; piers: number; girderMetres: number; viaductMetres: number; railingMetres: number; triangles: number }
 
-/** Greatest distance between piers, metres: viaduct (column rows) and girder spans. */
-export const RAIL_PIER_SPAN_M = { viaduct: 14, girder: 30 } as const;
+/** Greatest distance between piers, metres: concrete viaduct (column rows), masonry brick arches, and girder spans. */
+export const RAIL_PIER_SPAN_M = { viaduct: 14, masonry: 9, girder: 30 } as const;
 /** Least land-to-soffit clearance for a pier, metres (less: the deck is on its embankment there). */
 export const MIN_CLEAR_M = 1.2;
 /** Pier footprint along the track (half), and the margin round it that must be clear land, metres. */
-export const PIER = { halfLen: 0.45, margin: 0.6, column: 0.35, columnStep: 4.2, crosshead: 0.7 } as const;
+export const PIER = { halfLen: 0.45, masonryHalfLen: 0.65, margin: 0.6, column: 0.35, columnStep: 4.2, crosshead: 0.7, archDrop: 1.2, impostH: 0.25 } as const;
 /** Through plate girder: its top over the slab top, its bottom under the soffit, its half thickness, metres. */
 export const GIRDER = { rise: 1.25, drop: 0.45, half: 0.22 } as const;
 /** Edge railing: height over the slab top, rail and post half sections, post step, metres. */
-export const RAIL_RAILING = { height: 1.1, rail: 0.04, post: 0.04, postStep: 3.0, upstand: 0.3 } as const;
-/** sRGB 0..1: concrete piers, steel girders (the NS grey-green), the railing, the viaduct's edge beam. */
+export const RAIL_RAILING = { height: 1.1, rail: 0.04, post: 0.04, postStep: 3.0, upstand: 0.3, masonryParapet: 0.45, copingH: 0.12 } as const;
+/** sRGB 0..1: concrete piers, steel girders (the NS grey-green), the railing, the viaduct's edge beam, and masonry brick-arch tones. */
 export const RAIL_BRIDGE_COLOURS = {
   pier: [0.64, 0.62, 0.58] as RGB,
   girder: [0.36, 0.42, 0.42] as RGB,
   railing: [0.3, 0.31, 0.31] as RGB,
   edge: [0.42, 0.42, 0.41] as RGB,
+  brick: [0.46, 0.25, 0.20] as RGB,
+  archTrim: [0.68, 0.65, 0.59] as RGB,
+  archShadow: [0.22, 0.17, 0.16] as RGB,
 };
 
 const lerp = (a: number, b: number, f: number) => a + (b - a) * f;
@@ -131,6 +138,18 @@ export function placePiers(sites: readonly { s: number }[], start: number, end: 
   return out;
 }
 
+/** Evidenced 19th-century brick-arch railway viaduct corridors (local metres). */
+export const MASONRY_VIADUCT_BOXES: readonly { id: string; label: string; minX: number; maxX: number; minY: number; maxY: number }[] = [
+  // Haarlemmer Houttuinen / Westerdok "De Bogen" (4.8840..4.8905, 52.3824..52.3858).
+  { id: 'haarlemmer-houttuinen-bogen', label: 'Haarlemmer Houttuinen brick-arch rail viaduct (De Bogen)', minX: -1088, maxX: -645, minY: 1370, maxY: 1747 },
+  // Oostertoegang historic brick-arch rail viaduct east of Centraal (4.9015..4.9065, 52.3770..52.3792).
+  { id: 'oostertoegang-viaduct', label: 'Oostertoegang brick-arch rail viaduct', minX: 102, maxX: 442, minY: 774, maxY: 1017 },
+];
+
+export function isMasonryViaduct(x: number, y: number): boolean {
+  return MASONRY_VIADUCT_BOXES.some(b => x >= b.minX && x <= b.maxX && y >= b.minY && y <= b.maxY);
+}
+
 /** The structure under and beside one run of a rail deck. */
 export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stats: RailBridgeStats } {
   const mesh = emptyMesh(true), stats: RailBridgeStats = { runs: 0, piers: 0, girderMetres: 0, viaductMetres: 0, railingMetres: 0, triangles: 0 };
@@ -142,13 +161,14 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   let waterM = 0;
   for (let i = 0; i + 1 < st.length; i++) { const m = at(st, (st[i].s + st[i + 1].s) / 2); if (input.under(m.p[0], m.p[1]) === 'water') waterM += st[i + 1].s - st[i].s; }
   const girder = waterM >= 4;
+  const masonry = !girder && input.style === 'masonry';
   const ownAt = (s: number) => { for (let i = 0; i + 1 < st.length; i++) if (s >= st[i].s && s <= st[i + 1].s) return input.own[i]; return false; };
   const edgePoint = (q: RailDeckStation, side: 1 | -1, inset = 0): Vec2 => { const o = side > 0 ? q.left - inset : -(q.right - inset); return [q.p[0] + q.n[0] * o * q.k, q.p[1] + q.n[1] * o * q.k]; };
   // Piers.
   const sites = pierSites(input);
   // A way's end is an abutment where the deck meets its land (no clearance under the soffit); elsewhere the deck runs on
   // as the next bridge way, whose own piers stand about half a span off (the greedy starts that far back).
-  const span = girder ? RAIL_PIER_SPAN_M.girder : RAIL_PIER_SPAN_M.viaduct;
+  const span = girder ? RAIL_PIER_SPAN_M.girder : masonry ? RAIL_PIER_SPAN_M.masonry : RAIL_PIER_SPAN_M.viaduct;
   const abut = (q: RailDeckStation) => q.soffit - input.ground(q.p[0], q.p[1]) < MIN_CLEAR_M;
   const first = st[0], last = st[st.length - 1];
   const piers = placePiers(sites, abut(first) ? first.s : first.s - span / 2, abut(last) ? last.s : last.s + span / 2, span);
@@ -157,7 +177,15 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
     const q = at(st, s), g = sites.find(x => x.s === s)!.ground - 0.3, u: Vec2 = [-q.n[1], q.n[0]];
     const width = (q.left + q.right) * q.k, mid = (q.left - q.right) / 2 * q.k, c: Vec2 = [q.p[0] + q.n[0] * mid, q.p[1] + q.n[1] * mid];
     stats.piers++;
-    if (girder || input.far) {
+    if (masonry) {
+      if (input.far) {
+        box(mesh, c, q.n, Math.max(0.5, width / 2 - 0.2), PIER.masonryHalfLen, g, q.soffit, C.brick, false);
+      } else {
+        const springZ = Math.max(g + 0.5, q.soffit - PIER.archDrop);
+        box(mesh, c, q.n, Math.max(0.5, width / 2 - 0.15), PIER.masonryHalfLen, g, springZ, C.brick, false);
+        box(mesh, c, q.n, Math.max(0.5, width / 2 - 0.1), PIER.masonryHalfLen + 0.06, springZ, springZ + PIER.impostH, C.archTrim, false);
+      }
+    } else if (girder || input.far) {
       // A pier wall across the deck (girder spans on the banks; the far ring's columns).
       box(mesh, c, q.n, Math.max(0.5, width / 2 - 0.4), PIER.halfLen, g, q.soffit, C.pier, false);
     } else {
@@ -167,6 +195,36 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
       for (let j = 0; j < n; j++) {
         const o = -half + (2 * half * j) / (n - 1), p: Vec2 = [c[0] + q.n[0] * o, c[1] + q.n[1] * o];
         box(mesh, p, u, PIER.column, PIER.column, g, q.soffit - PIER.crosshead, C.pier, false);
+      }
+    }
+  }
+  // Masonry arch spandrels between consecutive piers on outer sides.
+  if (masonry && !input.far) {
+    const N = 6;
+    const archBounds = [first.s, ...piers, last.s];
+    for (let k = 0; k + 1 < archBounds.length; k++) {
+      const s0 = archBounds[k] + PIER.masonryHalfLen, s1 = archBounds[k + 1] - PIER.masonryHalfLen;
+      if (s1 - s0 < 1.5) continue;
+      const midS = (s0 + s1) / 2;
+      if (!ownAt(midS) && !ownAt(s0 + 0.2) && !ownAt(s1 - 0.2)) continue;
+      for (const side of [1, -1] as const) {
+        const mq = at(st, midS);
+        if (side > 0 ? mq.sharedL : mq.sharedR) continue;
+        const out: V3 = [mq.n[0] * side, mq.n[1] * side, 0];
+        for (let m = 0; m < N; m++) {
+          const t0 = m / N, t1 = (m + 1) / N;
+          const qa = at(st, s0 + (s1 - s0) * t0), qb = at(st, s0 + (s1 - s0) * t1);
+          const ao = edgePoint(qa, side, -0.02), bo = edgePoint(qb, side, -0.02);
+          const ai = edgePoint(qa, side, 0.35), bi = edgePoint(qb, side, 0.35);
+          const archTopA = qa.soffit - 0.15, archTopB = qb.soffit - 0.15;
+          const springA = archTopA - PIER.archDrop, springB = archTopB - PIER.archDrop;
+          const za = springA + (archTopA - springA) * Math.sin(Math.PI * t0);
+          const zb = springB + (archTopB - springB) * Math.sin(Math.PI * t1);
+          // Brick spandrel haunch above the arch curve.
+          face(mesh, [[ao[0], ao[1], za], [bo[0], bo[1], zb], [bo[0], bo[1], archTopB], [ao[0], ao[1], archTopA]], C.brick, out);
+          // Recessed arch intrados/soffit.
+          face(mesh, [[ai[0], ai[1], za], [bi[0], bi[1], zb], [bo[0], bo[1], zb], [ao[0], ao[1], za]], C.archShadow, [0, 0, -1]);
+        }
       }
     }
   }
@@ -188,6 +246,15 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
           face(mesh, [[ai[0], ai[1], a.top], [bi[0], bi[1], b.top], [bi[0], bi[1], bt0], [ai[0], ai[1], at0]], C.girder, [-out[0], -out[1], 0]);
           face(mesh, [[ai[0], ai[1], ab], [bi[0], bi[1], bb], [bo[0], bo[1], bb], [ao[0], ao[1], ab]], C.girder, [0, 0, -1]);
         }
+      } else if (masonry) {
+        // Brick spandrel parapet with stone coping along the viaduct edge.
+        const ao = edgePoint(a, side, -0.02), bo = edgePoint(b, side, -0.02), ai = edgePoint(a, side, 0.28), bi = edgePoint(b, side, 0.28);
+        const au = a.top + RAIL_RAILING.masonryParapet, bu = b.top + RAIL_RAILING.masonryParapet;
+        const ac = au + RAIL_RAILING.copingH, bc = bu + RAIL_RAILING.copingH;
+        face(mesh, [[ao[0], ao[1], a.soffit - 0.15], [bo[0], bo[1], b.soffit - 0.15], [bo[0], bo[1], bu], [ao[0], ao[1], au]], C.brick, out);
+        face(mesh, [[ao[0], ao[1], au], [bo[0], bo[1], bu], [bo[0], bo[1], bc], [ao[0], ao[1], ac]], C.archTrim, out);
+        face(mesh, [[ai[0], ai[1], ac], [bi[0], bi[1], bc], [bo[0], bo[1], bc], [ao[0], ao[1], ac]], C.archTrim, [0, 0, 1]);
+        face(mesh, [[ai[0], ai[1], a.top], [bi[0], bi[1], b.top], [bi[0], bi[1], bc], [ai[0], ai[1], ac]], C.brick, [-out[0], -out[1], 0]);
       } else {
         // The viaduct: a dark edge beam over the slab's side, a low upstand and a steel railing on it.
         const ao = edgePoint(a, side, -0.02), bo = edgePoint(b, side, -0.02), ai = edgePoint(a, side, 0.25), bi = edgePoint(b, side, 0.25);

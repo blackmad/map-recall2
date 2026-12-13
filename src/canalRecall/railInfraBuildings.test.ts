@@ -72,3 +72,22 @@ test('railInfraEnricher: fetched once, a missing table changes nothing; composes
   (await both(tile, signal))!([{ properties: { id: 'v' }, geometry: null }]);
   assert.deepEqual(order, ['facts:1']);
 });
+
+test('applyRailInfra: infill keeps under-viaduct pands flat and clamped below the soffit', () => {
+  const table: RailInfraTable = { version: 1, source: 't', ids: {}, canopies: {}, infill: { a: 4.2, b: 4.2 } };
+  const g = { type: 'Polygon', coordinates: [[[4.9, 52.3], [4.9001, 52.3], [4.9001, 52.3001], [4.9, 52.3]]] };
+  const features: { properties: Record<string, unknown>; geometry: typeof g }[] = [
+    { properties: { id: 'a', minHeight: 0, height: 5.5, roofShape: 'gabled', roofPlanned: true }, geometry: g },
+    { properties: { id: 'b', minHeight: 0, height: 3.8 }, geometry: g },
+    { properties: { id: 'c', minHeight: 0, height: 9.0, roofShape: 'gabled' }, geometry: g },
+  ];
+  const r = applyRailInfra(features, table);
+  assert.deepEqual(r, { viaducts: 0, canopies: 0, pieces: 0, infill: 2 });
+  assert.equal(features[0].properties.underViaduct, true);
+  assert.equal(features[0].properties.height, 4.2);
+  assert.equal(features[0].properties.roofShape, 'flat');
+  assert.equal(features[0].properties.roofPlanned, false);
+  assert.equal(features[1].properties.height, 3.8);
+  assert.equal(features[2].properties.underViaduct, undefined);
+  assert.equal(features[2].properties.height, 9.0);
+});

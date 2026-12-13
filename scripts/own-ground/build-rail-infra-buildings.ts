@@ -15,6 +15,7 @@ import polygonClipping from 'polygon-clipping';
 import { fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { decodePlatforms, decodeRail, isRailCell, RAIL_EXTRACT } from '../../src/canalRecall/ownGround/railTracks.ts';
 import { CANOPY, classifyRailInfra, infraShares, RAIL_INFRA_FILE, type InfraVerdict, type PandUse, type RailInfraTable, type Vec2 } from '../../src/canalRecall/railInfraBuildings.ts';
+import { isMasonryViaduct } from '../../src/canalRecall/ownGround/railBridge.ts';
 
 const ROOT = 'public/data/extracts/amsterdam';
 const OUT = 'artifacts/own-ground/staging/rail-infra';
@@ -142,6 +143,12 @@ async function main(): Promise<void> {
       const touch = [...keptUnder].find(k => ringsTouch(mine, ringsOf.get(k)!, ROW_TOUCH_M));
       if (!touch) continue;
       r.kind = null; r.why = `an arch in a row with ${touch} (in use)`; delete table.ids[r.id]; keptUnder.add(r.id); changed = true;
+    }
+  }
+  for (const r of report) {
+    if (!r.kind && !table.ids[r.id] && r.height <= 6.5 && r.minHeight < 2.5) {
+      const [lx, ly] = toLocal(r.at[0], r.at[1]);
+      if (isMasonryViaduct(lx, ly)) (table.infill ??= {})[r.id] = 4.2;
     }
   }
   mkdirSync(OUT, { recursive: true });

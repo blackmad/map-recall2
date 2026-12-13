@@ -555,7 +555,15 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   }
   // Facade extras for every faced building.
   // Never on a landmark kit's walls: church hosts drew hoist beams and stray strips (user 2026-10-03).
-  building.extras = !building.bare && !p.kitWall && !p.largeTier;
+  building.extras = !building.bare && !p.kitWall && !p.largeTier && !p.underViaduct;
+  // Occupied units under a rail viaduct (e.g. Haarlemmer Houttuinen "De Bogen"): flat-topped, no pitched roof or
+  // parapet lip poking into the viaduct soffit, and a cohesive muted brick/infill tone.
+  if (p.underViaduct) {
+    building.roof = undefined;
+    building.flatRoof = { lip: false, box: false, areaM2: footprintAreaM2(feature.geometry) };
+    building.lid = { hex: '#2e2b29', flatLayer: roofBase + 3 };
+    if (look === 'photo' && !p.kitWall && !sourcedWall) building.wallHex = '#4b3d37';
+  }
   // Lane shop-band-ground (`?shopRun=1`, shopRun.ts): the shop's anchor points (its businesses, template, chain and
   // signature); the mesher keeps the shop ground on the runs they pick and draws `quiet` on the rest.
   if (quietRun && (building.shopfront || building.shop) && !SHOP_RUN_EXEMPT.has(id) && !building.bare && !p.frontCarrier && !p.kitWall && !p.gardenShed) {

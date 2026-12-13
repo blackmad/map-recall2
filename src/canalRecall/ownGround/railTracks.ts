@@ -30,7 +30,7 @@ import earcut from 'earcut';
 import { emptyMesh, vertex, vertexNormals, type MeshArrays } from './drape.js';
 import { ABUTMENT_M, levelAt, RAIL_GRADE, type WayLevel } from './railProfile.js';
 import { inSpan, type RailSpan } from './railSpans.js';
-import { railBridgeMesh, type RailBridgeStats, type RailDeckStation, type UnderKind } from './railBridge.js';
+import { isMasonryViaduct, railBridgeMesh, type RailBridgeStats, type RailDeckStation, type UnderKind } from './railBridge.js';
 import type { HeightFn, Vec2 } from './surface.js';
 
 export const RAIL_VERSION = 1 as const;
@@ -489,7 +489,9 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
         const [nx, ny, k] = normals[i], st = top(i) - S.topLift, lr = needed(i) ? bedReach[i][0] : reach(i, 1), rr = needed(i) ? bedReach[i][1] : reach(i, -1);
         deck.push({ p: pts[i], n: [nx, ny], k, s: along[i], top: st, soffit: st - S.slabDepth, left: lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap, right: rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap, sharedL: lr != null, sharedR: rr != null });
       }
-      const b = railBridgeMesh({ stations: deck, own: runOwn, ground: input.height, under, far: !!input.far });
+      const mid = deck[deck.length >> 1].p;
+      const style = way.kind === 'rail' && isMasonryViaduct(mid[0], mid[1]) ? 'masonry' : 'concrete';
+      const b = railBridgeMesh({ stations: deck, own: runOwn, ground: input.height, under, far: !!input.far, style });
       if (b.stats.runs) {
         appendMesh(structure, b.mesh);
         const t = stats.structure ??= { runs: 0, piers: 0, girderMetres: 0, viaductMetres: 0, railingMetres: 0, triangles: 0 };

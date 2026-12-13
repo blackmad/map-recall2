@@ -139,6 +139,8 @@ export interface RailInfraTable {
   canopies: Record<string, CanopyPiece[]>;
   /** Canopy id → the roof's underside, metres over the ground, where it is not the source's minHeight (a standing pand measured to its roof). */
   canopyBase?: Record<string, number>;
+  /** Kept under-viaduct pand id → max roof height (m) so arch-infill units stay under the viaduct soffit. */
+  infill?: Record<string, number>;
 }
 export const RAIL_INFRA_FILE = 'rail-infra-buildings.json';
 /** Canopy look: a thin light metal roof, dark fascia. */
@@ -152,11 +154,23 @@ interface Feature { type?: string; properties: Record<string, unknown>; geometry
  * Apply the table to one tile's features in place: a viaduct is removed, a canopy replaced by its pieces over the
  * platforms (thin, flat, on the source's minHeight). Returns the counts.
  */
-export function applyRailInfra(features: Feature[], table: RailInfraTable): { viaducts: number; canopies: number; pieces: number } {
+export function applyRailInfra(features: Feature[], table: RailInfraTable): { viaducts: number; canopies: number; pieces: number; infill?: number } {
   const out = { viaducts: 0, canopies: 0, pieces: 0 };
+  let infill = 0;
   for (let i = features.length - 1; i >= 0; i--) {
     const f = features[i], id = String(f.properties?.id ?? ''), kind = table.ids[id];
-    if (!kind) continue;
+    if (!kind) {
+      const maxH = table.infill?.[id];
+      if (maxH !== undefined) {
+        infill++;
+        f.properties.underViaduct = true;
+        f.properties.roofShape = 'flat';
+        f.properties.roofPlanned = false;
+        const h = Number(f.properties.height);
+        f.properties.height = Number.isFinite(h) ? Math.min(h, maxH) : maxH;
+      }
+      continue;
+    }
     features.splice(i, 1);
     if (kind === 'viaduct') { out.viaducts++; continue; }
     out.canopies++;
@@ -170,7 +184,7 @@ export function applyRailInfra(features: Feature[], table: RailInfraTable): { vi
       });
     });
   }
-  return out;
+  return infill ? { ...out, infill } : out;
 }
 
 type Enricher = (tile: { z: number; x: number; y: number }, signal: AbortSignal) => Promise<((features: Feature[]) => void) | undefined | void>;
