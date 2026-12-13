@@ -118,7 +118,7 @@ test('flagged variant pins: the chunk program draws black glass and keeps its sh
       for (let i = fs.indexOf('{', at); i < fs.length; i++) { if (fs[i] === '{') depth++; else if (fs[i] === '}' && --depth === 0) { end = i; break; } }
       assert.doesNotMatch(fs.slice(at, end), /\b(dFdx|dFdy|fwidth)\b/, 'no derivative inside the glass branch');
     }
-    assert.match(chunk.fs, /vec3 cityGP = -vViewPosition, cityGX = dFdx\(cityGP\), cityGY = dFdy\(cityGP\);\nvec2 cityUX = dFdx\(cityUv\), cityUY = dFdy\(cityUv\);\n#endif\nif \(cityGlassK > 0\.0\) \{/);
+    assert.match(chunk.fs, /vec3 cityLP = vFacPos, cityLX = dFdx\(cityLP\), cityLY = dFdy\(cityLP\);\nvec2 cityUX = dFdx\(cityUv\), cityUY = dFdy\(cityUv\);\n#endif\nif \(cityGlassK > 0\.0\) \{/);
     assert.doesNotMatch(chunk.fs, /gc = min\(gc \* glassGain/, 'no longer scaled to the wall (glassGain)');
     const slot = describe({ lit: true, kind: 'slot' });
     assert.equal(slot.key, 'city-look-v4|lit|slot|gview');

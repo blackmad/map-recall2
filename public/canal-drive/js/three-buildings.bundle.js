@@ -994,7 +994,7 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
 cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${t2.glass}.0) < 0.5 ? 1.0 : 0.0;`,dte=`
 cityC /= max(1.0 - cityGlassK, 1e-4);`,nL=e=>`
 #ifndef CITY_SLOT
-vec3 cityGP = -vViewPosition, cityGX = dFdx(cityGP), cityGY = dFdy(cityGP);
+vec3 cityLP = vFacPos, cityLX = dFdx(cityLP), cityLY = dFdy(cityLP);
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
 if (cityGlassK > 0.0) {
@@ -1003,12 +1003,12 @@ if (cityGlassK > 0.0) {
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
-    vec3 cityPU = (cityGX * cityUY.y - cityGY * cityUX.y) / cityDet, cityPV = (cityGY * cityUX.x - cityGX * cityUY.x) / cityDet;
-    vec3 cityW0 = (vec4(cityGP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;
+    vec3 cityPU = (cityLX * cityUY.y - cityLY * cityUX.y) / cityDet, cityPV = (cityLY * cityUX.x - cityLX * cityUX.x) / cityDet;
+    vec3 cityW0 = cityLP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y;
     cityGlassId = cityGlassHash(floor(cityW0 / 0.7));
     cityGround = cityW0.z < 3.6 ? 1.0 : 0.0;${e?`
-    // The front's house: the world point of facade uv (0, 0) (its wall run's start), in plan, on a ${Wm} m grid.
-    vec3 cityO = (vec4(cityGP - cityPU * vFacUv.x - cityPV * vFacUv.y - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;
+    // The front's house: the local point of facade uv (0, 0) (its wall run's start), in plan, on a ${Wm} m grid.
+    vec3 cityO = cityLP - cityPU * vFacUv.x - cityPV * vFacUv.y;
     cityGlassHouse = cityGlassHash(vec3(floor(cityO.xy / ${Wm.toFixed(2)}), 7.0));`:""}
     float cityMu = length(cityPU);${e?`
     cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;`:""}
@@ -1056,6 +1056,9 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -1113,6 +1116,7 @@ vGrid = 0.0;
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
+  vFacPos = position;
 #endif
 ${WP}`,lL=`
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
@@ -1136,6 +1140,9 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_SWAP
 flat varying float vCityUnder;
 #endif
@@ -1232,6 +1239,9 @@ ${hL}
 attribute float hidden;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -1250,6 +1260,9 @@ uniform float wallGain;
 ${vP}
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_SWAP
 flat varying float vCityUnder;
 #endif

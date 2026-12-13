@@ -976,7 +976,7 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
 }`;var XG={legacy:.9,sunny:1},JG=(e=d3())=>XG[e],Ya=JG(),W2=255/b1,QG=255/228,ZG=255/243,eW=255/246,pS=[{cell:"brick",tileM:pr.brick,clampUv:!1,litGain:W2*Ya,skyTint:!1},{cell:"stucco",tileM:pr.stucco,clampUv:!1,litGain:ZG*Ya,skyTint:!1},{cell:"stone",tileM:pr.stone,clampUv:!1,litGain:QG*Ya,skyTint:!1},{cell:"white",tileM:1,clampUv:!1,litGain:1,skyTint:!1},{cell:"door",tileM:pr.door,clampUv:!1,litGain:1,skyTint:!1},{cell:"glass",tileM:pr.glass,clampUv:!0,litGain:1,skyTint:!0},{cell:"tile",tileM:pr.roofTile,clampUv:!1,litGain:W2*Ya,skyTint:!1},{cell:"slate",tileM:pr.slate,clampUv:!1,litGain:W2*Ya,skyTint:!1},{cell:"flat",tileM:pr.bitumen,clampUv:!1,litGain:W2*Ya,skyTint:!1},{cell:"brick20",tileM:pr.brick,clampUv:!1,litGain:W2*Ya,skyTint:!1},{cell:"whiteStucco",tileM:pr.stucco,clampUv:!1,litGain:eW*Ya,skyTint:!1},{cell:"glassTint",tileM:pr.glass,clampUv:!0,litGain:1,skyTint:!0}],nW=pS.length,tW=Object.fromEntries(pS.map((e,n)=>[e.cell,n])),hS=64,E4e=f1.school;var rW="vec3(1.0, 0.824, 0.122)";var v4e=`
 cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${tW.glass}.0) < 0.5 ? 1.0 : 0.0;`;var mS=e=>`
 #ifndef CITY_SLOT
-vec3 cityGP = -vViewPosition, cityGX = dFdx(cityGP), cityGY = dFdy(cityGP);
+vec3 cityLP = vFacPos, cityLX = dFdx(cityLP), cityLY = dFdy(cityLP);
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
 if (cityGlassK > 0.0) {
@@ -985,12 +985,12 @@ if (cityGlassK > 0.0) {
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
-    vec3 cityPU = (cityGX * cityUY.y - cityGY * cityUX.y) / cityDet, cityPV = (cityGY * cityUX.x - cityGX * cityUY.x) / cityDet;
-    vec3 cityW0 = (vec4(cityGP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;
+    vec3 cityPU = (cityLX * cityUY.y - cityLY * cityUX.y) / cityDet, cityPV = (cityLY * cityUX.x - cityLX * cityUX.x) / cityDet;
+    vec3 cityW0 = cityLP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y;
     cityGlassId = cityGlassHash(floor(cityW0 / 0.7));
     cityGround = cityW0.z < 3.6 ? 1.0 : 0.0;${e?`
-    // The front's house: the world point of facade uv (0, 0) (its wall run's start), in plan, on a ${B8} m grid.
-    vec3 cityO = (vec4(cityGP - cityPU * vFacUv.x - cityPV * vFacUv.y - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;
+    // The front's house: the local point of facade uv (0, 0) (its wall run's start), in plan, on a ${B8} m grid.
+    vec3 cityO = cityLP - cityPU * vFacUv.x - cityPV * vFacUv.y;
     cityGlassHouse = cityGlassHash(vec3(floor(cityO.xy / ${B8.toFixed(2)}), 7.0));`:""}
     float cityMu = length(cityPU);${e?`
     cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;`:""}
@@ -1038,6 +1038,9 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -1095,6 +1098,7 @@ vGrid = 0.0;
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
+  vFacPos = position;
 #endif
 ${fS}`,dW=`
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
@@ -1118,6 +1122,9 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_SWAP
 flat varying float vCityUnder;
 #endif
@@ -1214,6 +1221,9 @@ ${bW}
 attribute float hidden;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -1232,6 +1242,9 @@ uniform float wallGain;
 ${BM}
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_SWAP
 flat varying float vCityUnder;
 #endif

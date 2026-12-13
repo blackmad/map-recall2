@@ -525,16 +525,18 @@ cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) <
 const GLASS_VIEW_CHUNK_SHARE = /* glsl */ `
 cityC /= max(1.0 - cityGlassK, 1e-4);`;
 /**
- * The window's identity for its interior (dark room or curtain): the world position of its pane's centre, from the
- * pixel's position and the screen derivatives of position and facade uv (chunk quads restart their uv, so the uv alone
- * repeats per storey type), quantised to 0.7 m. The same derivatives give where on the pane the pixel is (q -1..1, metres
- * across, metres per pixel) and the storey (ground: the centre under 3.6 m). A slot mesh's pane has no window table:
- * one interior, hash 0.5, the pane's centre (look/glassReflect.ts PANE_NONE). The derivatives are taken before the
- * glass branch, in uniform control flow (inside a non-uniform branch they are undefined by spec).
+ * The window's identity for its interior (dark room or curtain): the local position of its pane's centre (metres
+ * relative to ORIGIN, invariant to camera movement — in sharedFrame, `-vViewPosition` is camera-relative and
+ * `viewMatrix` is identity), from the pixel's position and the screen derivatives of position and facade uv (chunk
+ * quads restart their uv, so the uv alone repeats per storey type), quantised to 0.7 m. The same derivatives give
+ * where on the pane the pixel is (q -1..1, metres across, metres per pixel) and the storey (ground: the centre under
+ * 3.6 m). A slot mesh's pane has no window table: one interior, hash 0.5, the pane's centre (look/glassReflect.ts
+ * PANE_NONE). The derivatives are taken before the glass branch, in uniform control flow (inside a non-uniform branch
+ * they are undefined by spec).
  */
 const glassViewEmissive = (coherent: boolean): string => /* glsl */ `
 #ifndef CITY_SLOT
-vec3 cityGP = -vViewPosition, cityGX = dFdx(cityGP), cityGY = dFdy(cityGP);
+vec3 cityLP = vFacPos, cityLX = dFdx(cityLP), cityLY = dFdy(cityLP);
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
 if (cityGlassK > 0.0) {
@@ -543,12 +545,12 @@ if (cityGlassK > 0.0) {
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
-    vec3 cityPU = (cityGX * cityUY.y - cityGY * cityUX.y) / cityDet, cityPV = (cityGY * cityUX.x - cityGX * cityUY.x) / cityDet;
-    vec3 cityW0 = (vec4(cityGP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;
+    vec3 cityPU = (cityLX * cityUY.y - cityLY * cityUX.y) / cityDet, cityPV = (cityLY * cityUX.x - cityLX * cityUX.x) / cityDet;
+    vec3 cityW0 = cityLP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y;
     cityGlassId = cityGlassHash(floor(cityW0 / 0.7));
     cityGround = cityW0.z < 3.6 ? 1.0 : 0.0;${coherent ? `
-    // The front's house: the world point of facade uv (0, 0) (its wall run's start), in plan, on a ${GLASS_HOUSE_GRID_M} m grid.
-    vec3 cityO = (vec4(cityGP - cityPU * vFacUv.x - cityPV * vFacUv.y - viewMatrix[3].xyz, 0.0) * viewMatrix).xyz;
+    // The front's house: the local point of facade uv (0, 0) (its wall run's start), in plan, on a ${GLASS_HOUSE_GRID_M} m grid.
+    vec3 cityO = cityLP - cityPU * vFacUv.x - cityPV * vFacUv.y;
     cityGlassHouse = cityGlassHash(vec3(floor(cityO.xy / ${GLASS_HOUSE_GRID_M.toFixed(2)}), 7.0));` : ''}
     float cityMu = length(cityPU);${coherent ? `
     cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;` : ''}
@@ -649,6 +651,9 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -713,6 +718,7 @@ vGrid = 0.0;
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
+  vFacPos = position;
 #endif
 ${SHOP_INTERIOR_VERTEX_BODY}`;
 
@@ -741,6 +747,9 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_SWAP
 flat varying float vCityUnder;
 #endif
@@ -858,6 +867,9 @@ const RECORD_VERTEX_DECLS = /* glsl */ `
 attribute float hidden;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -878,6 +890,9 @@ uniform float wallGain;
 ${FACADE_RECORD_GLSL}
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_SWAP
 flat varying float vCityUnder;
 #endif
