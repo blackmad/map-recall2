@@ -749,7 +749,7 @@ export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, 
       const [x0, y0, x1, y1] = d.profile.bbox;
       if (x < x0 - P || x > x1 + P || y < y0 - P || y > y1 + P) continue;
       const at = GroundSurface.locate(d, x, y);
-      if (at.d === Infinity) continue;
+      if (at.d === Infinity || at.lateral > at.halfWidth + P) continue;
       if (at.lateral <= at.halfWidth) inside = true;
       // A way deck's bank climb (DeckProfile.banks, lane crossing-grade 2026-11-14) lifts it to the bank tops: a point
       // inside another deck and off this one keeps its own deck's level. The Lelylaan slip (OSM 7382983) stood 0.4 m

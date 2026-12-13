@@ -2813,6 +2813,18 @@ test('deckLevelHeight does not lift points >0.5m outside surveyed deck edges (Ha
   assert.ok(dh(20, 6.5) - g < 1.0, 'outside surveyed edges (>0.5m): follows blended surface.height, not full deck height');
 });
 
+test('deckLevelHeight does not lift points >15m outside a deck without surveyed edges (Westerdokskade)', () => {
+  const n = 41, x = new Float64Array(n), y = new Float64Array(n).fill(12), s = new Float64Array(n), h = new Float64Array(n), hw = new Float64Array(n).fill(4);
+  for (let i = 0; i < n; i++) { x[i] = i; s[i] = i; }
+  const surface = new GroundSurface(flatField(() => 1, 2, 100, [[-1, -1], [0, -1], [-1, 0], [0, 0]]), IDENTITY, 1);
+  surface.addDeck({ id: 'PLAIN', name: 'PLAIN', family: 'way-deck', x, y, s, h, halfWidth: hw, water: [15, 25], deck: [5, 35], bbox: [0, 8, 40, 16] } as DeckProfile);
+  const deck = surface.decks[0], g = surface.ground(20, -10);
+  for (let i = 0; i < n; i++) deck.z[i] = g + 4.0;
+  const dh = deckLevelHeight(surface, [0, -15, 40, 20]);
+  assert.ok(Math.abs(dh(20, 12) - g - 4.0) < 1e-9, 'inside deck: full deck height');
+  assert.ok(Math.abs(dh(20, -10) - g) < 1e-9, 'far outside halfWidth (>15m): ground height, not deck height');
+});
+
 test('way decks run on to the way\'s own end nodes over a sag (wayEnds, Haarlemmer Houttuinen 7376117 under BRU0095, lane dips-deck-ends 2026-11-14)', () => {
   // A 100 m viaduct way 0..100, water x 52..78, the relief filtered under it: 3.3 at x 0 sagging gently (no 4 % climb
   // anywhere near the water) to -0.1 beside the water, back up to 4.4 at x 100.
