@@ -268,6 +268,8 @@ import {buildValley} from './valley-builder';
 import {buildNdsmWarehouseComplex} from './ndsm-warehouse-complex-builder';
 import {openTopPrism, upwardRoofPlane} from './house-geometry';
 import {fittedSignLayout} from './sign-layout';
+import {buildSignLabelGeometry, getSignFontAtlas, type SignFontAtlas} from './sign-label';
+const signLabelAtlas: SignFontAtlas | null = process.env.SIGN_LABEL !== '0' ? await getSignFontAtlas() : null;
 import {buildNieuweKerk} from './nieuwe-kerk-builder';
 import {buildConcertgebouw} from './concertgebouw-builder';
 import {buildStadhuis,setStoperaOpeningsMode} from './stadhuis-builder';
@@ -767,7 +769,7 @@ const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525
  // orthophoto (#939696 to #747b82) and of its underside in panorama recording_2025-06-17_09-10-34_02640 (#5e6c69). Used by no other model.
  canopyGlass:'#86908f'};
 type Colour=keyof typeof palette;
-let parts: {g:T.BufferGeometry,c:Colour,hex?:string,unlit?:boolean}[]=[];
+let parts: {g:T.BufferGeometry,c:Colour,hex?:string,unlit?:boolean,label?:boolean}[]=[];
 /** Native decal geometry is already transformed by its builder; do not translate it again. */
 function addDecal(g:T.BufferGeometry,hex:string,unlit=true){
  if(!/^#[a-f0-9]{6}$/i.test(hex))throw Error(`Invalid decal color: ${hex}`);
@@ -806,7 +808,7 @@ Object.assign(letters,{
 });
 // `angle` (optional, radians about +Y like box): the sign faces rotateY(angle) of +Z, its text running along rotateY(angle)
 // of +X from (x, z). Absent, the letters are placed exactly as before.
-function sign(text:string,x:number,y:number,z:number,pixel:number,c:Colour='white',maxWidth?:number,angle?:number){const layout=fittedSignLayout(text,letters,pixel,maxWidth);pixel=layout.pixel;let u=layout.start;const ca=Math.cos(angle??0),sa=Math.sin(angle??0);for(let ch of text){let rows=letters[ch];if(rows)for(let j=0;j<7;j++)for(let k=0;k<rows[j].length;k++)if(rows[j][k]==='1'){if(angle===undefined)box(x+u+k*pixel,y+(6-j)*pixel,z,pixel*.85,pixel*.85,.08,c);else{const t=u+k*pixel;box(x+t*ca,y+(6-j)*pixel,z-t*sa,pixel*.85,pixel*.85,.08,c,angle);}}u+=((rows?.[0].length??3)+1)*pixel;}}
+function sign(text:string,x:number,y:number,z:number,pixel:number,c:Colour='white',maxWidth?:number,angle?:number){if(signLabelAtlas){const g=buildSignLabelGeometry(signLabelAtlas,text,x,y,z,pixel,maxWidth,angle??0);if(g)parts.push({g,c,label:true});return;}const layout=fittedSignLayout(text,letters,pixel,maxWidth);pixel=layout.pixel;let u=layout.start;const ca=Math.cos(angle??0),sa=Math.sin(angle??0);for(let ch of text){let rows=letters[ch];if(rows)for(let j=0;j<7;j++)for(let k=0;k<rows[j].length;k++)if(rows[j][k]==='1'){if(angle===undefined)box(x+u+k*pixel,y+(6-j)*pixel,z,pixel*.85,pixel*.85,.08,c);else{const t=u+k*pixel;box(x+t*ca,y+(6-j)*pixel,z-t*sa,pixel*.85,pixel*.85,.08,c,angle);}}u+=((rows?.[0].length??3)+1)*pixel;}}
 function music(){box(0,0,0,70,1.1,43,'stone');box(0,1.1,0,66,18.7,40,'glass');box(8,1.1,-3,35,17.5,28,'white'); // auditorium visible through foyer
  for(let x=-32;x<=32;x+=4){box(x,1.1,20.2,.19,18.7,.3,'frame');box(x,1.1,-20.2,.19,18.7,.3,'frame');}for(let z=-18;z<=18;z+=4){for(let x of [-33.2,33.2])box(x,1.1,z,.3,18.7,.19,'frame');}for(let y of [6,11,16]){box(0,y,20.25,66,.2,.3,'frame');box(0,y,-20.25,66,.2,.3,'frame');for(let x of [-33.25,33.25])box(x,y,0,.3,.2,40,'frame');}
  box(0,20,0,77,1.5,48,'slate');box(0,19.7,0,77,.35,48,'white');box(-13,4,21,21,1,7,'red'); // foyer connector
@@ -935,37 +937,41 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  const preciseMesh=spec.preservePositionPrecision?doc.createMesh(`${id}-precise`):null;
  const protection=spec.preservePositionPrecision?graphicProtectionBounds(parts.filter(p=>p.unlit).map(p=>p.g)):[];
  doc.getRoot().setDefaultScene(scene);
- const groups=new Map<string,{colour:Colour;hex:string;unlit:boolean;precise:boolean;geometries:T.BufferGeometry[]}>();
+ const groups=new Map<string,{colour:Colour;hex:string;unlit:boolean;precise:boolean;label:boolean;geometries:T.BufferGeometry[]}>();
  for(const part of parts){
-  const hex=part.hex??spec.materialOverrides?.[part.c]??(id==='keith-haring-mural'&&part.c==='brick'?'#564840':palette[part.c]),unlit=!!part.unlit;
-  const materialName=part.hex?`decal-${hex.slice(1)}-${unlit?'unlit':'lit'}`:part.c;
+  const hex=part.hex??spec.materialOverrides?.[part.c]??(id==='keith-haring-mural'&&part.c==='brick'?'#564840':palette[part.c]),unlit=!!part.unlit,label=!!part.label;
+  const materialName=label?`sign-label-${part.c}`:part.hex?`decal-${hex.slice(1)}-${unlit?'unlit':'lit'}`:part.c;
   const split=spec.preservePositionPrecision?(unlit?{precise:part.g}:splitGraphicSupportGeometry(part.g,protection)):{ordinary:part.g};
   for(const [precision,g]of Object.entries(split)){
    if(!g)continue;
-   const precise=precision==='precise',key=`${materialName}|${precise?'precise':'ordinary'}`;
+   const precise=precision==='precise',key=`${materialName}|${precise?'precise':'ordinary'}|${label?'label':'solid'}`;
    let group=groups.get(key);
-   if(!group){group={colour:part.c,hex,unlit,precise,geometries:[]};groups.set(key,group);}
+   if(!group){group={colour:part.c,hex,unlit,precise,label,geometries:[]};groups.set(key,group);}
    group.geometries.push(g.index?g.toNonIndexed():g);
   }
  }
+ const fontTexture=signLabelAtlas&&[...groups.values()].some(g=>g.label)?doc.createTexture('sign-font-atlas').setMimeType('image/png').setImage(signLabelAtlas.png):null;
  const unlitExtension=[...groups.values()].some(group=>group.unlit)?doc.createExtension(KHRMaterialsUnlit):null;
  for(const [groupKey,group]of groups){
   const name=groupKey.split('|')[0];
   const positions=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('position').array)));
   const normals=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('normal').array)));
   for(const value of positions)all.push(value);
-  const rgb=new T.Color(group.hex),material=doc.createMaterial(name).setBaseColorFactor([rgb.r,rgb.g,rgb.b,1]).setMetallicFactor(0).setRoughnessFactor(.9).setDoubleSided(true).setExtras(slotExtras(name,group.hex)??{});
+  const rgb=new T.Color(group.hex),material=doc.createMaterial(name).setBaseColorFactor([rgb.r,rgb.g,rgb.b,1]).setMetallicFactor(0).setRoughnessFactor(.9).setDoubleSided(true).setExtras(group.label?{signLabel:true}:slotExtras(name,group.hex)??{});
+  if(group.label&&fontTexture){material.setBaseColorTexture(fontTexture).setAlphaMode('MASK').setAlphaCutoff(0.45);}
   if(group.unlit)material.setExtension('KHR_materials_unlit',unlitExtension!.createUnlit());
   // Shared look (`?cityLook=1`, look/cityLook.ts): the slot follows from the palette name; audit:glb gates new exports at 100 %.
   // Builder-declared slots (material-slot-tags.ts) win over inference; absent a tag the export is unchanged.
   // `measuredOverrides` specs only: a stated wall colour is drawn as stated (material-slot-tags.ts statedOverrideExtras). Without the flag: unchanged.
-  else{const tag=slotTagFor(id,name),base=tag?tagExtras(inferredSlotExtras(name,group.hex),tag):inferredSlotExtras(name,group.hex);
+  else if(!group.label){const tag=slotTagFor(id,name),base=tag?tagExtras(inferredSlotExtras(name,group.hex),tag):inferredSlotExtras(name,group.hex);
    // Reflective glass (glass-finish-tags.ts, `?glassReflect=1`): an extra on tagged materials only.
    material.setExtras(glassFinishExtras(statedOverrideExtras(base,spec.measuredOverrides&&!name.startsWith('decal-')?spec.materialOverrides?.[name]:undefined,group.hex),glassFinishTagFor(id,name)));}
-  if(id==='conservatorium'&&!name.startsWith('decal-')&&group.colour==='glass')material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,.28]).setAlphaMode('BLEND');
+  if(id==='conservatorium'&&!name.startsWith('decal-')&&!group.label&&group.colour==='glass')material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,.28]).setAlphaMode('BLEND');
   const opacity=(spec as {materialOpacity?:Record<string,number>}).materialOpacity?.[group.colour];
-  if(opacity!==undefined&&id!=='conservatorium'&&!name.startsWith('decal-'))material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,opacity]).setAlphaMode('BLEND');
-  (group.precise?preciseMesh!:mesh).addPrimitive(doc.createPrimitive().setExtras(spec.preservePositionPrecision?{positionPrecision:group.precise?'exact':'ordinary'}:{}).setAttribute('POSITION',doc.createAccessor().setType('VEC3').setArray(positions).setBuffer(buffer)).setAttribute('NORMAL',doc.createAccessor().setType('VEC3').setArray(normals).setBuffer(buffer)).setMaterial(material));
+  if(opacity!==undefined&&id!=='conservatorium'&&!name.startsWith('decal-')&&!group.label)material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,opacity]).setAlphaMode('BLEND');
+  const prim=doc.createPrimitive().setExtras(spec.preservePositionPrecision?{positionPrecision:group.precise?'exact':'ordinary'}:{}).setAttribute('POSITION',doc.createAccessor().setType('VEC3').setArray(positions).setBuffer(buffer)).setAttribute('NORMAL',doc.createAccessor().setType('VEC3').setArray(normals).setBuffer(buffer)).setMaterial(material);
+  if(group.label){const uvs=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('uv').array)));prim.setAttribute('TEXCOORD_0',doc.createAccessor().setType('VEC2').setArray(uvs).setBuffer(buffer));}
+  (group.precise?preciseMesh!:mesh).addPrimitive(prim);
  }
  const ordinaryNode=doc.createNode(id).setMesh(mesh);scene.addChild(ordinaryNode);
  if(preciseMesh?.listPrimitives().length)scene.addChild(doc.createNode(`${id}-precise`).setMesh(preciseMesh));

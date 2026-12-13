@@ -66,15 +66,17 @@ b.add(sg,x<-10&&z>-27&&z<29?'glass':'slate');
  // Northeast portico. Tall columns are above the ground entrance canopy;
  // the embossed pediment sits below the much taller nave roof behind it.
  const cx=6.0,front=40.05,width=17.2;
- b.box(cx,0,front-2,width,6.0,4.0,'stone');b.box(cx,6.0,front-3.2,width,10.2,1.4,'stone');
+ b.box(cx,0,front-2,width,6.0,4.0,'stone');b.box(cx,6.0,front-3.2,width,10.5,1.4,'stone');
  for(const x of[cx-8,cx-5.8,cx-1.95,cx+1.95,cx+5.8,cx+8]){
   const g=new T.CylinderGeometry(.36,.43,9.7,10);b.add(g,'stone',x,11.25,front+.18);b.box(x,6.0,front+.18,1.0,.4,1.0,'stone');b.box(x,15.9,front+.18,1.05,.45,1.05,'stone');
  }
  // Three central tall bays and the two outer bays sit on the recessed
  // loggia wall. Columns stay proud of it, rather than inside a footprint prism.
  for(const dx of[-7,-3.9,0,3.9,7]){const x=cx+dx;
-  b.box(x,6.6,37.68,1.7,6.55,.13,'glass');b.box(x,6.65,37.82,.12,6.5,.1,'stone');b.box(x,9.6,37.82,1.7,.12,.1,'stone');
-  b.box(x,13.65,37.68,1.75,1.65,.13,'glass');b.box(x,13.65,37.82,.12,1.65,.10,'stone');
+  b.box(x,6.52,37.65,1.94,6.71,.12,'stone');
+  b.box(x,6.6,37.72,1.7,6.55,.12,'glass');b.box(x,6.65,37.82,.10,6.5,.1,'frame');b.box(x,9.6,37.82,1.7,.12,.1,'frame');
+  b.box(x,13.57,37.65,1.99,1.81,.12,'stone');
+  b.box(x,13.65,37.72,1.75,1.65,.12,'glass');b.box(x,13.65,37.82,.10,1.65,.10,'frame');
  }
  b.box(cx,16.35,front,width+1.1,1.0,1.6,'stone');b.sign('CONCERTGEBOUW',cx,16.6,front+.86,.15,'dark');
  const ped=new T.Shape([new T.Vector2(-9.3,0),new T.Vector2(9.3,0),new T.Vector2(0,4.9)]),pg=new T.ExtrudeGeometry(ped,{depth:.55,bevelEnabled:false});b.add(pg,'stone',cx,17.4,front-.05);
