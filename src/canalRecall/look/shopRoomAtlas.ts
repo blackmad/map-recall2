@@ -643,7 +643,88 @@ export function paintShopRoomCell(col: Ctx2D, em: Ctx2D | null, family: ShopRoom
   }
   vgrad(col, x0 + half, fy, half, qtr, 'rgba(0,0,0,0.2)', 'rgba(0,0,0,0)');
 
+  if (em) paintMidPlaneProps(em, family, x0, y0, half, cellW);
   col.restore();
+}
+
+/**
+ * Paint trade-specific mid-plane foreground silhouettes into the emissive canvas's RED channel (`mask.r`)
+ * over the left half (`x0..x0+half`, `y0..y0+cellW`) using `lighter` compositing so `mask.g` (emissive) is untouched.
+ * Sampled at `z = 0.42 * roomDepth` by shopInteriorGlsl.ts for 3-layer parallax depth.
+ */
+function paintMidPlaneProps(em: Ctx2D, family: ShopRoomFamily, x0: number, y0: number, half: number, cellW: number): void {
+  em.save();
+  (em as Ctx2D & { globalCompositeOperation?: string }).globalCompositeOperation = 'lighter';
+  const Y = (f: number) => y0 + cellW * f;
+  const rect = (rx: number, ry: number, rw: number, rh: number, a = 0.85) => {
+    em.fillStyle = `rgba(255,0,0,${a})`;
+    em.fillRect(x0 + half * rx, Y(ry), half * rw, cellW * rh);
+  };
+  const circ = (cx: number, cy: number, r: number, a = 0.85) => {
+    em.fillStyle = `rgba(255,0,0,${a})`;
+    em.beginPath();
+    em.arc(x0 + half * cx, Y(cy), half * r, 0, Math.PI * 2);
+    em.fill();
+  };
+  switch (family) {
+    case 'bikeWorkshop': {
+      // Hanging bicycle wheels & frame from ceiling hooks + front workbench
+      for (const cx of [0.28, 0.72]) {
+        rect(cx - 0.015, 0.0, 0.03, 0.16, 0.75);
+        circ(cx, 0.24, 0.11, 0.9);
+      }
+      rect(0.28, 0.22, 0.44, 0.035, 0.85);
+      rect(0.08, 0.74, 0.84, 0.26, 0.7);
+      break;
+    }
+    case 'floristBotanical': {
+      // Hanging planters from top + foreground flower bucket stand
+      for (const cx of [0.22, 0.52, 0.80]) {
+        rect(cx - 0.01, 0.0, 0.02, 0.15, 0.7);
+        circ(cx, 0.20, 0.09, 0.9);
+        circ(cx - 0.05, 0.26, 0.055, 0.75);
+        circ(cx + 0.05, 0.25, 0.055, 0.75);
+      }
+      rect(0.10, 0.72, 0.80, 0.28, 0.68);
+      break;
+    }
+    case 'lightingShop': {
+      // Cluster of varied pendant chandeliers at mid-depth
+      for (const [cx, cy, r] of [[0.20, 0.22, 0.07], [0.42, 0.30, 0.09], [0.64, 0.18, 0.06], [0.82, 0.28, 0.08]] as const) {
+        rect(cx - 0.01, 0.0, 0.02, cy, 0.75);
+        circ(cx, cy, r, 0.9);
+      }
+      break;
+    }
+    case 'brownCafeAmber':
+    case 'cocktailGlow':
+    case 'diningRoom':
+    case 'specialtyCoffee': {
+      // Hanging glassware rack + café table silhouette
+      rect(0.16, 0.0, 0.02, 0.14, 0.7);
+      rect(0.82, 0.0, 0.02, 0.14, 0.7);
+      rect(0.12, 0.13, 0.76, 0.04, 0.85);
+      rect(0.16, 0.68, 0.68, 0.05, 0.85);
+      rect(0.47, 0.73, 0.06, 0.27, 0.8);
+      break;
+    }
+    case 'warmBakery':
+    case 'takeawayCounter':
+    case 'organicMarket': {
+      // Tiered pastry / produce display stand
+      rect(0.10, 0.64, 0.80, 0.36, 0.72);
+      rect(0.18, 0.52, 0.64, 0.12, 0.65);
+      break;
+    }
+    case 'vacantPapered':
+      break;
+    default: {
+      // Clean mid-room display counter
+      rect(0.12, 0.70, 0.76, 0.30, 0.65);
+      break;
+    }
+  }
+  em.restore();
 }
 
 /** Paint one full 2x2 page (page = 0..SHOP_ROOM_LAYERS-1) onto a `size x size` colour canvas and optional emissive canvas. */

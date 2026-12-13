@@ -135,7 +135,7 @@ test('a large glazed unit (wider than coverMaxM) never draws a covered state; c1
     assert.ok(Math.abs(luma(big) - luma(ref)) > 1e-4, 'the cover is dropped');
   }
   assert.ok(GLASS_VIEW_COHERENT_GLSL.includes(`paneM <= ${GLASS_VIEW_COHERENT.coverMaxM.toFixed(1)}`));
-  const k = { roller: 0, net: 0, curtain: 0 }; for (const h of hashes) k[glassViewKind(h, 2, GLASS_VIEW_COHERENT)]++;
+  const k = { roller: 0, net: 0, curtain: 0, venetian: 0 }; for (const h of hashes) k[glassViewKind(h, 2, GLASS_VIEW_COHERENT)]++;
   assert.ok(k.net / hashes.length > 0.6, JSON.stringify(k));
 });
 

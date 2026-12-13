@@ -143,7 +143,7 @@ test('the view (TS twin of cityGlassView): three states, covered panes of three 
     const cs = g ? GLASS_VIEW.coveredGround : GLASS_VIEW.coveredUpper;
     assert.ok(Math.abs(c.covered / N - cs) < 0.06 && Math.abs(c.dark / N - GLASS_VIEW.dark) < 0.06, JSON.stringify(c));
   }
-  const kinds = (m: number) => { const c = { roller: 0, net: 0, curtain: 0 }; for (const h of hs) c[glassViewKind(h, m)]++; return c; };
+  const kinds = (m: number) => { const c = { roller: 0, net: 0, curtain: 0, venetian: 0 }; for (const h of hs) c[glassViewKind(h, m)]++; return c; };
   const kp = kinds(0), km = kinds(2);
   assert.ok(kp.roller > kp.net && kp.net > kp.curtain && km.net > km.roller && km.curtain < N / 4, JSON.stringify({ kp, km }));
   // The dark room is neutral-cool, not brown.
