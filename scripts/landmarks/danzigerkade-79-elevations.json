@@ -1,0 +1,18 @@
+{
+  "id": "danzigerkade-79",
+  "countedBy": "counted from rectified panorama w01-344 (TMX7316060226-000463_pano_0000_004115, 2019-11-06)",
+  "facades": [
+    {
+      "name": "Danzigerkade 79 north waterfront ribbon facade (344°)",
+      "bearing": 344,
+      "photo": "artifacts/landmark-briefs/danzigerkade-79/w01-344.jpg",
+      "alongM": [0.0, 43.7],
+      "heightM": [5.4, 33.0],
+      "rows": [8, 8, 8, 8, 8, 8, 8, 8],
+      "columns": 8,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Eight upper storeys of continuous dark reflective curtain-wall glazing separated by projecting dark-bronze and pale-silver horizontal spandrel bands along the 43.7 m north waterfront facade."
+    }
+  ]
+}

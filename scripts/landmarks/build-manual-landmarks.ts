@@ -772,6 +772,9 @@ import {buildSpinoza20first} from './spinoza20first-builder';
 import {buildObaBanne} from './oba-banne-builder';
 import {buildObaGeuzenveld} from './oba-geuzenveld-builder';
 import {buildObaWaterlandplein} from './oba-waterlandplein-builder';
+import {buildDanzigerkade165} from './danzigerkade-165-builder';
+import {buildDanzigerkade15} from './danzigerkade-15-builder';
+import {buildDanzigerkade79} from './danzigerkade-79-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -1831,6 +1834,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='oba-banne')buildObaBanne(w,d,helpers);
     else if(id==='oba-geuzenveld')buildObaGeuzenveld(w,d,helpers);
     else if(id==='oba-waterlandplein')buildObaWaterlandplein(w,d,helpers);
+    else if(id==='danzigerkade-165')buildDanzigerkade165(w,d,helpers);
+    else if(id==='danzigerkade-15')buildDanzigerkade15(w,d,helpers);
+    else if(id==='danzigerkade-79')buildDanzigerkade79(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

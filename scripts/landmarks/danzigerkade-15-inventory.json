@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "id": "danzigerkade-15",
+  "pand": "0363100012249437",
+  "brief": "scripts/landmarks/danzigerkade-15-brief.md",
+  "signature": [
+    "w02-254-window-1",
+    "w02-254-cornice-2",
+    "w02-254-balcony-3"
+  ],
+  "walls": [
+    {
+      "tag": "w01-164",
+      "bearing": 164,
+      "lengthM": 80.5,
+      "centre": [
+        4.8765665,
+        52.398679
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-164-window-1",
+          "kind": "window-shape",
+          "description": "six storeys of dark steel-framed office bays inferred from adjacent elevations",
+          "where": "w01-164: six storeys of dark steel-framed office bays inferred from adjacent elevations",
+          "approxSizeM": [
+            76,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-164"
+        }
+      ]
+    },
+    {
+      "tag": "w02-254",
+      "bearing": 254,
+      "lengthM": 46.2,
+      "centre": [
+        4.8758505,
+        52.3987695
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00903",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-254-window-1",
+          "kind": "window-shape",
+          "description": "tall double-height ground storefronts and five upper storeys of multi-pane office windows",
+          "where": "w02-254: tall double-height ground storefronts and five upper storeys of multi-pane office windows",
+          "approxSizeM": [
+            42,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-254",
+          "crop": "w02-254.jpg"
+        },
+        {
+          "id": "w02-254-cornice-2",
+          "kind": "other",
+          "description": "exposed dark charcoal-green steel H-columns and horizontal I-beam floor spandrels",
+          "where": "w02-254: exposed dark charcoal-green steel H-columns and horizontal I-beam floor spandrels",
+          "approxSizeM": [
+            46,
+            0.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-254",
+          "crop": "w02-254.jpg"
+        },
+        {
+          "id": "w02-254-balcony-3",
+          "kind": "balcony-ironwork",
+          "description": "flanking exterior diagonal steel fire-escape staircases on outer bays",
+          "where": "w02-254: flanking exterior diagonal steel fire-escape staircases on outer bays",
+          "approxSizeM": [
+            4.5,
+            16
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-254",
+          "crop": "w02-254.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w03-345",
+      "bearing": 345,
+      "lengthM": 40.6,
+      "centre": [
+        4.876552,
+        52.3993615
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-345-window-1",
+          "kind": "window-shape",
+          "description": "six storeys of dark steel-framed office glazing inferred from street elevations",
+          "where": "w03-345: six storeys of dark steel-framed office glazing inferred from street elevations",
+          "approxSizeM": [
+            36,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-345"
+        }
+      ]
+    },
+    {
+      "tag": "w04-254",
+      "bearing": 254,
+      "lengthM": 36.5,
+      "centre": [
+        4.876339,
+        52.3991545
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-254-window-1",
+          "kind": "window-shape",
+          "description": "inner courtyard steel-frame office glazing inferred from street bays",
+          "where": "w04-254: inner courtyard steel-frame office glazing inferred from street bays",
+          "approxSizeM": [
+            32,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-254"
+        }
+      ]
+    },
+    {
+      "tag": "w05-344",
+      "bearing": 344,
+      "lengthM": 26.5,
+      "centre": [
+        4.876226,
+        52.398964
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-344-window-1",
+          "kind": "window-shape",
+          "description": "inner courtyard steel-frame office glazing inferred from street bays",
+          "where": "w05-344: inner courtyard steel-frame office glazing inferred from street bays",
+          "approxSizeM": [
+            22,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-344"
+        }
+      ]
+    },
+    {
+      "tag": "w06-345",
+      "bearing": 345,
+      "lengthM": 17.2,
+      "centre": [
+        4.8758795,
+        52.398992
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00893",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-345-relief-1",
+          "kind": "relief",
+          "description": "solid dark red-brown brick north gable wall with large framed mural panel",
+          "where": "w06-345: solid dark red-brown brick north gable wall with large framed mural panel",
+          "approxSizeM": [
+            10,
+            16
+          ],
+          "plan": "modelled",
+          "seenIn": "w06-345",
+          "crop": "w06-345.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w07-74",
+      "bearing": 74,
+      "lengthM": 17,
+      "centre": [
+        4.8769305,
+        52.3992115
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00816",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-74-window-1",
+          "kind": "window-shape",
+          "description": "six storeys of dark steel-framed office windows along Danzigerkade",
+          "where": "w07-74: six storeys of dark steel-framed office windows along Danzigerkade",
+          "approxSizeM": [
+            15.5,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-74",
+          "crop": "w07-74.jpg"
+        },
+        {
+          "id": "w07-74-balcony-2",
+          "kind": "balcony-ironwork",
+          "description": "exterior diagonal steel fire-escape staircases flanking the facade",
+          "where": "w07-74: exterior diagonal steel fire-escape staircases flanking the facade",
+          "approxSizeM": [
+            3.5,
+            16
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-74",
+          "crop": "w07-74.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w08-74",
+      "bearing": 74,
+      "lengthM": 10.9,
+      "centre": [
+        4.877053,
+        52.398954
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00810",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-74-window-1",
+          "kind": "window-shape",
+          "description": "six storeys of steel-grid office glazing with exterior fire-escape stair",
+          "where": "w08-74: six storeys of steel-grid office glazing with exterior fire-escape stair",
+          "approxSizeM": [
+            9.6,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w08-74",
+          "crop": "w08-74.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w09-73",
+      "bearing": 73,
+      "lengthM": 10,
+      "centre": [
+        4.8771135,
+        52.398822
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00807",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w09-73-window-1",
+          "kind": "window-shape",
+          "description": "six storeys of dark steel-framed glazing with exterior staircase bay",
+          "where": "w09-73: six storeys of dark steel-framed glazing with exterior staircase bay",
+          "approxSizeM": [
+            8.8,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w09-73",
+          "crop": "w09-73.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w10-75",
+      "bearing": 75,
+      "lengthM": 9.7,
+      "centre": [
+        4.8768585,
+        52.399369
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00819",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w10-75-window-1",
+          "kind": "window-shape",
+          "description": "six storeys of dark steel-framed office windows with stair bay",
+          "where": "w10-75: six storeys of dark steel-framed office windows with stair bay",
+          "approxSizeM": [
+            8.5,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w10-75",
+          "crop": "w10-75.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w11-75",
+      "bearing": 75,
+      "lengthM": 9.5,
+      "centre": [
+        4.87602,
+        52.398972
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w11-75-window-1",
+          "kind": "window-shape",
+          "description": "courtyard return steel-frame glazing inferred from street bays",
+          "where": "w11-75: courtyard return steel-frame glazing inferred from street bays",
+          "approxSizeM": [
+            8,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w11-75"
+        }
+      ]
+    },
+    {
+      "tag": "w12-75",
+      "bearing": 75,
+      "lengthM": 6,
+      "centre": [
+        4.8769945,
+        52.399073
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00813",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w12-75-door-1",
+          "kind": "canopy",
+          "description": "recessed glazed lobby entrance with projecting dark steel canopy and full-height glass atrium slot",
+          "where": "w12-75: recessed glazed lobby entrance with projecting dark steel canopy and full-height glass atrium slot",
+          "approxSizeM": [
+            4.8,
+            4.2
+          ],
+          "plan": "modelled",
+          "seenIn": "w12-75",
+          "crop": "w12-75.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w13-75",
+      "bearing": 75,
+      "lengthM": 5,
+      "centre": [
+        4.877045,
+        52.3988775
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00808",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w13-75-balcony-1",
+          "kind": "balcony-ironwork",
+          "description": "recessed steel fire-escape staircase alcove",
+          "where": "w13-75: recessed steel fire-escape staircase alcove",
+          "approxSizeM": [
+            4.2,
+            16
+          ],
+          "plan": "modelled",
+          "seenIn": "w13-75",
+          "crop": "w13-75.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w14-74",
+      "bearing": 74,
+      "lengthM": 4.8,
+      "centre": [
+        4.876936,
+        52.3991115
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00814",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w14-74-balcony-1",
+          "kind": "balcony-ironwork",
+          "description": "recessed steel fire-escape staircase alcove",
+          "where": "w14-74: recessed steel fire-escape staircase alcove",
+          "approxSizeM": [
+            4,
+            16
+          ],
+          "plan": "modelled",
+          "seenIn": "w14-74",
+          "crop": "w14-74.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w15-75",
+      "bearing": 75,
+      "lengthM": 4.7,
+      "centre": [
+        4.8768485,
+        52.3992985
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00818",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w15-75-balcony-1",
+          "kind": "balcony-ironwork",
+          "description": "recessed steel fire-escape staircase alcove",
+          "where": "w15-75: recessed steel fire-escape staircase alcove",
+          "approxSizeM": [
+            4,
+            16
+          ],
+          "plan": "modelled",
+          "seenIn": "w15-75",
+          "crop": "w15-75.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w16-75",
+      "bearing": 75,
+      "lengthM": 4.5,
+      "centre": [
+        4.876974,
+        52.3990175
+      ],
+      "evidence": "photo",
+      "panoId": "2025_10_02_10_23_36_00811",
+      "capturedAt": "2025-10-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w16-75-door-1",
+          "kind": "canopy",
+          "description": "glazed entrance slot with steel canopy",
+          "where": "w16-75: glazed entrance slot with steel canopy",
+          "approxSizeM": [
+            3.8,
+            4.2
+          ],
+          "plan": "modelled",
+          "seenIn": "w16-75",
+          "crop": "w16-75.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

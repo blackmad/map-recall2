@@ -1,0 +1,18 @@
+{
+  "id": "danzigerkade-165",
+  "countedBy": "counted from rectified panorama w01-322 (TMX7316010203-002498_pano_0001_000126, 2022-04-08)",
+  "facades": [
+    {
+      "name": "Danzigerkade 165 NW waterfront ribbon facade (322°)",
+      "bearing": 322,
+      "photo": "artifacts/landmark-briefs/danzigerkade-165/w01-322.jpg",
+      "alongM": [0.0, 51.9],
+      "heightM": [8.4, 45.6],
+      "rows": [11, 11, 11, 11, 11, 11, 11, 11, 11, 11],
+      "columns": 11,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Ten continuous horizontal dark-glass ribbon storeys separated by projecting bright-white cantilevered floor-slab fins along the 51.9 m NW chamfered waterfront wall."
+    }
+  ]
+}

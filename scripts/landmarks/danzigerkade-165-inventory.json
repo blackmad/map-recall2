@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "id": "danzigerkade-165",
+  "pand": "0363100012240529",
+  "brief": "scripts/landmarks/danzigerkade-165-brief.md",
+  "signature": [
+    "w01-322-window-1",
+    "w01-322-cornice-2",
+    "w01-322-arch-3"
+  ],
+  "walls": [
+    {
+      "tag": "w01-322",
+      "bearing": 322,
+      "lengthM": 51.9,
+      "centre": [
+        4.8752925,
+        52.4021565
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000126",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-322-window-1",
+          "kind": "window-shape",
+          "description": "ten continuous horizontal ribbon glazing bands on floors 2-11",
+          "where": "w01-322: ten continuous horizontal ribbon glazing bands on floors 2-11",
+          "approxSizeM": [
+            48,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-322",
+          "crop": "w01-322.jpg"
+        },
+        {
+          "id": "w01-322-cornice-2",
+          "kind": "other",
+          "description": "eleven projecting bright-white horizontal floor-slab fins wrapping the NW chamfered facade",
+          "where": "w01-322: eleven projecting bright-white horizontal floor-slab fins wrapping the NW chamfered facade",
+          "approxSizeM": [
+            52.5,
+            0.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-322",
+          "crop": "w01-322.jpg"
+        },
+        {
+          "id": "w01-322-arch-3",
+          "kind": "other",
+          "description": "sculptural white cantilevered prow apron over recessed ground lobby",
+          "where": "w01-322: sculptural white cantilevered prow apron over recessed ground lobby",
+          "approxSizeM": [
+            52,
+            2.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-322",
+          "crop": "w01-322.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-164",
+      "bearing": 164,
+      "lengthM": 49.5,
+      "centre": [
+        4.8754275,
+        52.4018965
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004116",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-164-window-1",
+          "kind": "window-shape",
+          "description": "ten horizontal ribbon glazing bands across the south facade",
+          "where": "w02-164: ten horizontal ribbon glazing bands across the south facade",
+          "approxSizeM": [
+            44,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-164",
+          "crop": "w02-164.jpg"
+        },
+        {
+          "id": "w02-164-cornice-2",
+          "kind": "other",
+          "description": "eleven projecting white floor-slab fins along the south facade",
+          "where": "w02-164: eleven projecting white floor-slab fins along the south facade",
+          "approxSizeM": [
+            49.5,
+            0.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-164",
+          "crop": "w02-164.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w03-75",
+      "bearing": 75,
+      "lengthM": 34.9,
+      "centre": [
+        4.875707,
+        52.402109
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000139",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-75-door-1",
+          "kind": "canopy",
+          "description": "dark revolving entrance door set in the tall double-height all-glass lobby",
+          "where": "w03-75: dark revolving entrance door set in the tall double-height all-glass lobby",
+          "approxSizeM": [
+            3.2,
+            3
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-75",
+          "crop": "w03-75.jpg"
+        },
+        {
+          "id": "w03-75-window-2",
+          "kind": "window-shape",
+          "description": "double-height all-glass lobby curtain wall under the white cantilevered soffit",
+          "where": "w03-75: double-height all-glass lobby curtain wall under the white cantilevered soffit",
+          "approxSizeM": [
+            28,
+            6.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-75",
+          "crop": "w03-75.jpg"
+        },
+        {
+          "id": "w03-75-window-3",
+          "kind": "window-shape",
+          "description": "ten upper ribbon glazing bands between projecting white floor slabs",
+          "where": "w03-75: ten upper ribbon glazing bands between projecting white floor slabs",
+          "approxSizeM": [
+            32,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-75",
+          "crop": "w03-75.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w04-254",
+      "bearing": 254,
+      "lengthM": 20.7,
+      "centre": [
+        4.875035,
+        52.401924
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000116",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-254-window-1",
+          "kind": "window-shape",
+          "description": "ten horizontal ribbon glazing bands across the west elevation",
+          "where": "w04-254: ten horizontal ribbon glazing bands across the west elevation",
+          "approxSizeM": [
+            18,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-254",
+          "crop": "w04-254.jpg"
+        },
+        {
+          "id": "w04-254-cornice-2",
+          "kind": "other",
+          "description": "sculptural white structural pier and projecting floor-slab fins",
+          "where": "w04-254: sculptural white structural pier and projecting floor-slab fins",
+          "approxSizeM": [
+            20.7,
+            0.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-254",
+          "crop": "w04-254.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w05-74",
+      "bearing": 74,
+      "lengthM": 5.8,
+      "centre": [
+        4.875605,
+        52.402275
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001972_pano_0000_000528",
+      "capturedAt": "2021-01-21",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-74-window-1",
+          "kind": "window-shape",
+          "description": "short east waterfront return with double-height glazing and upper ribbon bands",
+          "where": "w05-74: short east waterfront return with double-height glazing and upper ribbon bands",
+          "approxSizeM": [
+            4.6,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-74",
+          "crop": "w05-74.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

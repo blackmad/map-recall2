@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "id": "danzigerkade-79",
+  "pand": "0363100012249414",
+  "brief": "scripts/landmarks/danzigerkade-79-brief.md",
+  "signature": [
+    "w01-344-window-1",
+    "w01-344-cornice-2",
+    "w02-254-window-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-344",
+      "bearing": 344,
+      "lengthM": 43.7,
+      "centre": [
+        4.87568,
+        52.4014035
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004115",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-344-window-1",
+          "kind": "window-shape",
+          "description": "recessed double-height curved lobby glazing and eight upper curtain-wall ribbon storeys",
+          "where": "w01-344: recessed double-height curved lobby glazing and eight upper curtain-wall ribbon storeys",
+          "approxSizeM": [
+            40,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-344",
+          "crop": "w01-344.jpg"
+        },
+        {
+          "id": "w01-344-cornice-2",
+          "kind": "other",
+          "description": "undulating cantilevered dark-bronze and pale-silver horizontal floor-slab bands",
+          "where": "w01-344: undulating cantilevered dark-bronze and pale-silver horizontal floor-slab bands",
+          "approxSizeM": [
+            43.7,
+            0.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-344",
+          "crop": "w01-344.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-254",
+      "bearing": 254,
+      "lengthM": 18,
+      "centre": [
+        4.8754505,
+        52.4011535
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004211",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-254-window-1",
+          "kind": "window-shape",
+          "description": "tall reflective curtain-wall glazing with closely spaced dark vertical mullions",
+          "where": "w02-254: tall reflective curtain-wall glazing with closely spaced dark vertical mullions",
+          "approxSizeM": [
+            16,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-254",
+          "crop": "w02-254.jpg"
+        },
+        {
+          "id": "w02-254-balcony-2",
+          "kind": "balcony-ironwork",
+          "description": "sculptural projecting rounded dark-bronze bay capsule",
+          "where": "w02-254: sculptural projecting rounded dark-bronze bay capsule",
+          "approxSizeM": [
+            7.5,
+            6.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-254",
+          "crop": "w02-254.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w03-74",
+      "bearing": 74,
+      "lengthM": 17.8,
+      "centre": [
+        4.87613,
+        52.4012535
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000158",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-74-door-1",
+          "kind": "canopy",
+          "description": "dark revolving entrance door set in the curved double-height lobby under cantilevered soffit",
+          "where": "w03-74: dark revolving entrance door set in the curved double-height lobby under cantilevered soffit",
+          "approxSizeM": [
+            3.2,
+            3
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-74",
+          "crop": "w03-74.jpg"
+        },
+        {
+          "id": "w03-74-window-2",
+          "kind": "window-shape",
+          "description": "double-height curved lobby glass and upper ribbon glazing behind pilotis columns",
+          "where": "w03-74: double-height curved lobby glass and upper ribbon glazing behind pilotis columns",
+          "approxSizeM": [
+            15.5,
+            5
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-74",
+          "crop": "w03-74.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w04-164",
+      "bearing": 164,
+      "lengthM": 16.2,
+      "centre": [
+        4.8757955,
+        52.4011035
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004079",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-164-window-1",
+          "kind": "window-shape",
+          "description": "dark-bronze spandrels and reflective ribbon glazing along the south facade",
+          "where": "w04-164: dark-bronze spandrels and reflective ribbon glazing along the south facade",
+          "approxSizeM": [
+            14,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-164",
+          "crop": "w04-164.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w05-164",
+      "bearing": 164,
+      "lengthM": 12.3,
+      "centre": [
+        4.8755985,
+        52.4010595
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004086",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-164-window-1",
+          "kind": "window-shape",
+          "description": "cantilevered rounded upper-storey curtain wall over recessed pilotis undercroft",
+          "where": "w05-164: cantilevered rounded upper-storey curtain wall over recessed pilotis undercroft",
+          "approxSizeM": [
+            11,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-164",
+          "crop": "w05-164.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w06-74",
+      "bearing": 74,
+      "lengthM": 11.9,
+      "centre": [
+        4.876045,
+        52.4013985
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000155",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-74-window-1",
+          "kind": "window-shape",
+          "description": "tall curved corner glazing and upper dark-mullion ribbon bands",
+          "where": "w06-74: tall curved corner glazing and upper dark-mullion ribbon bands",
+          "approxSizeM": [
+            10.5,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w06-74",
+          "crop": "w06-74.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w07-254",
+      "bearing": 254,
+      "lengthM": 11.8,
+      "centre": [
+        4.8753755,
+        52.401279
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004103",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-254-window-1",
+          "kind": "window-shape",
+          "description": "curved west curtain wall with horizontal dark-bronze bands",
+          "where": "w07-254: curved west curtain wall with horizontal dark-bronze bands",
+          "approxSizeM": [
+            10.5,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-254",
+          "crop": "w07-254.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w08-164",
+      "bearing": 164,
+      "lengthM": 10.1,
+      "centre": [
+        4.875985,
+        52.4011285
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000166",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-164-window-1",
+          "kind": "window-shape",
+          "description": "south elevation reflective ribbon glazing and dark spandrel bands",
+          "where": "w08-164: south elevation reflective ribbon glazing and dark spandrel bands",
+          "approxSizeM": [
+            8.8,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w08-164",
+          "crop": "w08-164.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w09-164",
+      "bearing": 164,
+      "lengthM": 5.5,
+      "centre": [
+        4.876098,
+        52.40114
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000165",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w09-164-window-1",
+          "kind": "window-shape",
+          "description": "south-east return curtain-wall glazing",
+          "where": "w09-164: south-east return curtain-wall glazing",
+          "approxSizeM": [
+            4.2,
+            2.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w09-164",
+          "crop": "w09-164.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

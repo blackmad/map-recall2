@@ -317180,6 +317180,239 @@
       "triangles": 3916,
       "bytes": 66688,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "danzigerkade-165": {
+      "id": "danzigerkade-165",
+      "name": "Danzigerkade 165",
+      "modelUrl": "./models/danzigerkade-165.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012240529"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87546929,
+          52.40211786
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 53.4,
+        "widthMetres": 51.5
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 50.85,
+      "bagYear": 2018,
+      "surveyed": {
+        "anchor": [
+          4.87546929,
+          52.40211786
+        ],
+        "northOffsetDegrees": 0,
+        "source": "PDOK BAG 0363100012240529 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/danzigerkade-165-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      },
+      "materialOverrides": {
+        "stone": "#eff1ee",
+        "glass": "#334756",
+        "frame": "#262f35",
+        "slate": "#434c52"
+      },
+      "attribution": {
+        "title": "Danzigerkade 165 (PVH Europe / Tommy Hilfiger HQ, 2018)",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012240529",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact 13-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -33.78729248046875,
+          -9.536743306171047e-8,
+          -21.1910400390625
+        ],
+        "max": [
+          21.716081619262695,
+          50.86000061035156,
+          32.653175354003906
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87546929,
+          52.40211786
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 55.503374099731445,
+        "heightMetres": 50.860000705718996,
+        "depthMetres": 53.844215393066406,
+        "depthCoverage": 1.045518745496435
+      },
+      "triangles": 10380,
+      "bytes": 163348,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "danzigerkade-15": {
+      "id": "danzigerkade-15",
+      "name": "Danzigerkade 15",
+      "modelUrl": "./models/danzigerkade-15.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012249437"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87679207,
+          52.39902972
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 93.6,
+        "widthMetres": 93.2
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 31,
+      "bagYear": 2020,
+      "surveyed": {
+        "anchor": [
+          4.87679207,
+          52.39902972
+        ],
+        "northOffsetDegrees": 0,
+        "source": "PDOK BAG 0363100012249437 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/danzigerkade-15-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      },
+      "materialOverrides": {
+        "concrete": "#273332",
+        "slate": "#1f2a29",
+        "glass": "#344954",
+        "frame": "#1d2726",
+        "brick": "#764133",
+        "blue": "#4a7788",
+        "ochre": "#c49455"
+      },
+      "attribution": {
+        "title": "Danzigerkade 15-55 (Houthavens steel-frame office campus, 2020)",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012249437",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact 125-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -71.12527465820312,
+          1.9073486612342094e-7,
+          -42.21799850463867
+        ],
+        "max": [
+          23.315486907958984,
+          30.899999618530273,
+          50.97100067138672
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87679207,
+          52.39902972
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 94.44076156616211,
+        "heightMetres": 30.899999427795407,
+        "depthMetres": 93.18899917602539,
+        "depthCoverage": 0.9998819654079977
+      },
+      "triangles": 15328,
+      "bytes": 234116,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "danzigerkade-79": {
+      "id": "danzigerkade-79",
+      "name": "Danzigerkade 79",
+      "modelUrl": "./models/danzigerkade-79.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012249414"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87578385,
+          52.40123729
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 55.4,
+        "widthMetres": 46
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 38.9,
+      "bagYear": 2018,
+      "surveyed": {
+        "anchor": [
+          4.87578385,
+          52.40123729
+        ],
+        "northOffsetDegrees": 0,
+        "source": "PDOK BAG 0363100012249414 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/danzigerkade-79-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      },
+      "materialOverrides": {
+        "slate": "#32302f",
+        "bronze": "#463f3a",
+        "stone": "#e3e5e2",
+        "glass": "#384e5c",
+        "frame": "#242628",
+        "concrete": "#4a4d50"
+      },
+      "attribution": {
+        "title": "Danzigerkade 79 (Calvin Klein / PVH Europe waterfront tower, 2018)",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012249414",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact 84-vertex rounded-corner BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -30.220172882080078,
+          9.536743306171047e-8,
+          -25.03044319152832
+        ],
+        "max": [
+          26.550201416015625,
+          38.91999816894531,
+          22.28447723388672
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87578385,
+          52.40123729
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 56.7703742980957,
+        "heightMetres": 38.91999807357788,
+        "depthMetres": 47.31492042541504,
+        "depthCoverage": 1.0285852266394573
+      },
+      "triangles": 15680,
+      "bytes": 209520,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
