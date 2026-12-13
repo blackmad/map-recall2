@@ -308,6 +308,12 @@ export const GLASS_VIEW = {
   coverParallax: 0,
   /** Virtual 3D room depth (in half-pane units, 0 = flat) for the dark room interior. */
   roomDepth: 0,
+  /** Per-window virtual room box XY shift (0 = centered) so adjacent windows see different room angles. */
+  roomShift: 0,
+  /** Share of roller-blind windows that render as analytic Venetian horizontal slats (0 = none). */
+  venetianShare: 0,
+  /** Warm 2700K interior lamp glow strength in 3D dark rooms (0 = off). */
+  lampWarmth: 0,
 } as const;
 type Widen<T> = { readonly [K in keyof T]: T[K] extends number ? number : T[K] extends readonly number[] ? readonly number[] : T[K] extends string ? string : T[K] };
 export type GlassViewParams = Widen<typeof GLASS_VIEW>;
@@ -358,6 +364,9 @@ export const GLASS_VIEW_COHERENT: GlassViewParams = {
   coverMaxM: 1.8,
   coverParallax: 0.09,
   roomDepth: 1.35,
+  roomShift: 0.35,
+  venetianShare: 0.25,
+  lampWarmth: 0.35,
 };
 /** Plan grid (m) the front's uv origin is quantised to for its house hash. */
 export const GLASS_HOUSE_GRID_M = 2.0;
@@ -395,11 +404,12 @@ export function glassViewState(hash: number, ground: number, P: GlassViewParams 
   const s = fract(hash * 3.71), cs = P.coveredUpper + (P.coveredGround - P.coveredUpper) * ground;
   return s < cs ? 'covered' : s < cs + P.dark ? 'dark' : 'reflect';
 }
-export type GlassViewKind = 'roller' | 'net' | 'curtain';
+export type GlassViewKind = 'roller' | 'net' | 'curtain' | 'venetian';
 /** The covering a covered window has: by hash, with shares by its muntin (plain or not). */
 export function glassViewKind(hash: number, muntin = 0, P: GlassViewParams = GLASS_VIEW): GlassViewKind {
   const k = fract(hash * 5.31), c = muntin > 0.5 ? P.kindsMuntin : P.kindsPlain;
-  return k < c[0] ? 'roller' : k < c[1] ? 'net' : 'curtain';
+  if (k < c[0]) return P.venetianShare > 0 && fract(hash * 31.7) < P.venetianShare ? 'venetian' : 'roller';
+  return k < c[1] ? 'net' : 'curtain';
 }
 
 /** The room behind the glass (linear), +-spread by window. */
@@ -453,11 +463,15 @@ function glassViewRoomShade(
   vy: number,
   vz: number,
   roomDepth: number,
+  roomShift: number,
+  lampWarmth: number,
   wHash: number,
   out: number[],
 ): void {
-  const cx = Math.max(-0.998, Math.min(0.998, qx));
-  const cy = Math.max(-0.998, Math.min(0.998, qy));
+  const ox = roomShift * (2 * fract(wHash * 37.9) - 1);
+  const oy = 0.6 * roomShift * (2 * fract(wHash * 47.3) - 1);
+  const cx = Math.max(-0.998, Math.min(0.998, (qx + ox) / (1 + roomShift)));
+  const cy = Math.max(-0.998, Math.min(0.998, (qy + oy) / (1 + 0.6 * roomShift)));
   const tz = roomDepth / vz;
   const tx = vx > 1e-4 ? (1 - cx) / vx : vx < -1e-4 ? (-1 - cx) / vx : 1e5;
   const ty = vy > 1e-4 ? (1 - cy) / vy : vy < -1e-4 ? (-1 - cy) / vy : 1e5;
@@ -466,14 +480,14 @@ function glassViewRoomShade(
   const df = Math.max(0, Math.min(1, hz / roomDepth));
   let gain = 1.0;
   let warmR = 0, warmG = 0, warmB = 0;
-  const hasLamp = fract(wHash * 53.1) < 0.30;
+  const hasLamp = lampWarmth > 0 && fract(wHash * 53.1) < 0.35;
   const lampX = 0.28 * (2 * fract(wHash * 19.7) - 1);
   if (tHit === tz) {
     const edge = Math.max(Math.abs(hx), Math.abs(hy));
     gain = 0.70 + 0.28 * (1 - smooth(0.45, 1.0, edge));
     if (hasLamp) {
       const dLamp = Math.hypot(hx - lampX, hy - 0.12);
-      const glow = 0.26 * (1 - smooth(0.05, 0.70, dLamp));
+      const glow = lampWarmth * 0.75 * (1 - smooth(0.05, 0.70, dLamp));
       warmR = glow * 1.5; warmG = glow * 1.12; warmB = glow * 0.72;
     }
   } else if (tHit === tx) {
@@ -482,7 +496,7 @@ function glassViewRoomShade(
     gain = 1.28 - 0.43 * df;
     if (hasLamp) {
       const dCeil = Math.hypot(hx - lampX, df - 0.55);
-      const cGlow = 0.35 * (1 - smooth(0.04, 0.40, dCeil));
+      const cGlow = lampWarmth * (1 - smooth(0.04, 0.40, dCeil));
       warmR = cGlow * 1.6; warmG = cGlow * 1.25; warmB = cGlow * 0.80;
     }
   } else {
@@ -512,7 +526,7 @@ export function glassViewCoverInto(
   const edge = Math.min(0.2, Math.max(0.02, 3 / Math.max(at.px, 1)));
   for (let c = 0; c < 3; c++) out[c] = behind[c];
   const hasParallax = P.coverParallax > 0 && (at.wm ?? 0) > 0.01 && ray !== undefined;
-  const depthScale = kind === 'net' ? 0.7 : kind === 'curtain' ? 1.25 : 1.0;
+  const depthScale = kind === 'net' ? 0.7 : kind === 'curtain' ? 1.25 : kind === 'venetian' ? 0.9 : 1.0;
   const d = hasParallax ? P.coverParallax * depthScale : 0;
   const vx = ray ? ray[0] : 0, vy = ray ? ray[1] : 0, vz = ray ? ray[2] : 1;
   const qx = at.qx + (vx / vz) * d;
@@ -526,6 +540,20 @@ export function glassViewCoverInto(
     if (!inBox) return;
     const N = GLASS_VIEW_NET_LINEAR, s = (0.9 + 0.1 * qy) * revealAo;
     for (let c = 0; c < 3; c++) out[c] += (N[c] * s * (1 - 0.5 * F) - out[c]) * P.netCover;
+    return;
+  }
+  if (kind === 'venetian') {
+    if (!inBox) return;
+    const hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
+    const cover = smooth(hem - edge, hem + edge, qy) * fade;
+    const slatFreq = 32 + 14 * fract(hash * 23.7);
+    const aa = 1 - smooth(0.25, 0.55, at.mpp / 0.045);
+    const slatPhase = fract(qy * slatFreq * 0.5 + hash * 7.1);
+    const slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
+    const slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (Math.sin(slatPhase * 6.2831853) * 0.65 - 0.15);
+    const shadow = 1 - P.hemShadow * fade * (1 - smooth(0, 0.25, hem - qy)) * (1 - smooth(hem - edge, hem + edge, qy));
+    const B = GLASS_VIEW_ROLLER_LINEAR;
+    for (let c = 0; c < 3; c++) out[c] = (out[c] * shadow) + (B[c] * slatShade * revealAo * (1 - 0.35 * F) - out[c] * shadow) * cover * 0.88;
     return;
   }
   if (kind === 'roller') {
@@ -574,7 +602,7 @@ export function glassViewInto(n0: readonly number[], v: readonly number[], hash:
     const vx = -(v[0] * tx + v[1] * ty), vy = -(v[0] * bx + v[1] * by + v[2] * bz) / bl;
     const vz = Math.max(nv, 0.08);
     ray = [vx, vy, vz];
-    if (P.roomDepth > 0) glassViewRoomShade(I, at.qx, at.qy, vx, vy, vz, P.roomDepth, hash, I);
+    if (P.roomDepth > 0) glassViewRoomShade(I, at.qx, at.qy, vx, vy, vz, P.roomDepth, P.roomShift, P.lampWarmth, hash, I);
   }
   for (let c = 0; c < 3; c++) g[c] = I[c] * (1 - R) + env[c] * R;
   if (state === 'covered') glassViewCoverInto(h, at, g, F, g, P, ray);
@@ -614,7 +642,9 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float 
   float gvX = -dot(v, cityT3), gvY = -dot(v, cityB3), gvZ = max(nv, 0.08);
   bool hasPane = paneM > 0.01;
   if (hasPane) {
-    vec2 cq = clamp(qa.xy, vec2(-0.998), vec2(0.998));
+    float rOx = ${f(P.roomShift)} * (2.0 * fract(cityW * 37.9) - 1.0);
+    float rOy = ${f(0.6 * P.roomShift)} * (2.0 * fract(cityW * 47.3) - 1.0);
+    vec2 cq = clamp((qa.xy + vec2(rOx, rOy)) / vec2(${f(1 + P.roomShift)}, ${f(1 + 0.6 * P.roomShift)}), vec2(-0.998), vec2(0.998));
     float tz = ${f(P.roomDepth)} / gvZ;
     float tx = gvX > 1e-4 ? (1.0 - cq.x) / gvX : (gvX < -1e-4 ? (-1.0 - cq.x) / gvX : 1e5);
     float ty = gvY > 1e-4 ? (1.0 - cq.y) / gvY : (gvY < -1e-4 ? (-1.0 - cq.y) / gvY : 1e5);
@@ -623,16 +653,16 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float 
     float df = clamp(hp.z / ${f(P.roomDepth)}, 0.0, 1.0);
     float rGain = 1.0;
     vec3 rWarm = vec3(0.0);
-    bool hasLamp = fract(cityW * 53.1) < 0.30;
+    bool hasLamp = ${f(P.lampWarmth)} > 0.0 && fract(cityW * 53.1) < 0.35;
     float lampX = 0.28 * (2.0 * fract(cityW * 19.7) - 1.0);
     if (tHit == tz) {
       rGain = 0.70 + 0.28 * (1.0 - smoothstep(0.45, 1.0, max(abs(hp.x), abs(hp.y))));
-      if (hasLamp) rWarm = vec3(1.5, 1.12, 0.72) * (0.26 * (1.0 - smoothstep(0.05, 0.70, length(hp.xy - vec2(lampX, 0.12)))));
+      if (hasLamp) rWarm = vec3(1.5, 1.12, 0.72) * (${f(P.lampWarmth * 0.75)} * (1.0 - smoothstep(0.05, 0.70, length(hp.xy - vec2(lampX, 0.12)))));
     } else if (tHit == tx) {
       rGain = 1.15 - 0.43 * df;
     } else if (gvY > 0.0) {
       rGain = 1.28 - 0.43 * df;
-      if (hasLamp) rWarm = vec3(1.6, 1.25, 0.80) * (0.35 * (1.0 - smoothstep(0.04, 0.40, length(vec2(hp.x - lampX, df - 0.55)))));
+      if (hasLamp) rWarm = vec3(1.6, 1.25, 0.80) * (${f(P.lampWarmth)} * (1.0 - smoothstep(0.04, 0.40, length(vec2(hp.x - lampX, df - 0.55)))));
     } else {
       rGain = 0.85 - 0.30 * df;
     }
@@ -643,15 +673,27 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float 
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f(P.fadePx[0])}, ${f(P.fadePx[1])}, px);
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
     vec2 kinds = muntin > 0.5 ? vec2(${f(P.kindsMuntin[0])}, ${f(P.kindsMuntin[1])}) : vec2(${f(P.kindsPlain[0])}, ${f(P.kindsPlain[1])});${hasDepth ? `
-    float dScale = k >= kinds.x && k < kinds.y ? 0.7 : (k < kinds.x ? 1.0 : 1.25);
+    bool isVenetian = k < kinds.x && ${f(P.venetianShare)} > 0.0 && fract(hash * 31.7) < ${f(P.venetianShare)};
+    float dScale = k >= kinds.x && k < kinds.y ? 0.7 : (isVenetian ? 0.9 : (k < kinds.x ? 1.0 : 1.25));
     float covD = hasPane ? ${f(P.coverParallax)} * dScale : 0.0;
     vec2 covQ = qa.xy + vec2(gvX, gvY) * (covD / gvZ);
     float covXm = qa.z + (gvX / gvZ) * (covD * 0.5 * paneM);
     float revealAo = hasPane ? (1.0 - 0.14 * smoothstep(0.84, 1.0, abs(covQ.x))) * (1.0 - 0.16 * smoothstep(0.84, 1.0, covQ.y)) : 1.0;
     if (!hasPane || (abs(covQ.x) <= 1.0 && abs(covQ.y) <= 1.0)) {` : `
+    bool isVenetian = false;
     vec2 covQ = qa.xy; float covXm = qa.z; float revealAo = 1.0;`}
     if (k >= kinds.x && k < kinds.y) {
       o = mix(o, ${v3(GLASS_VIEW_NET_LINEAR)} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f(P.netCover)});
+    } else if (isVenetian) {
+      float hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
+      float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
+      float slatFreq = 32.0 + 14.0 * fract(hash * 23.7);
+      float aa = 1.0 - smoothstep(0.25, 0.55, qa.w / 0.045);
+      float slatPhase = fract(covQ.y * slatFreq * 0.5 + hash * 7.1);
+      float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
+      float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);
+      float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
+      o = mix(o * shadow, ${v3(GLASS_VIEW_ROLLER_LINEAR)} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
       float hem = e < 0.2 ? -1.2 : -0.6 + 1.3 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;

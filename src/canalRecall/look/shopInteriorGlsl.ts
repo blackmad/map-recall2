@@ -175,11 +175,18 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
     roomCol *= mix(0.74, 1.0, cornerAo);
   }
 
-  // Mid-depth (z = 0.42 * roomDepth) architectural counter/display + hanging pendant lamp plane
+  // Mid-depth (z = 0.42 * roomDepth) trade-specific silhouette (mask.r) + counter + hanging pendant lamp plane
   float midEm = 0.0;
   float tMid = (0.42 * roomDepth) / dz;
   if (tMid < tHit) {
     vec2 mp = clampedUv + vec2(dx, dy) * tMid;
+    if (mp.x > 0.02 && mp.x < 0.98 && mp.y > 0.02 && mp.y < 0.98) {
+      vec3 midCoord = vec3(cellOrg + vec2(0.01 + mp.x * 0.48, 0.01 + mp.y * 0.98) * 0.5, layer);
+      float propMask = texture(masks, midCoord).r;
+      if (propMask > 0.02) {
+        roomCol = mix(roomCol, roomCol * vec3(0.42, 0.39, 0.36) + vec3(0.03, 0.025, 0.02), propMask * 0.68);
+      }
+    }
     if (mp.x > 0.08 && mp.x < 0.92 && mp.y > 0.0 && mp.y < 0.34) {
       float counterEdge = smoothstep(0.34, 0.31, mp.y);
       roomCol = mix(roomCol, roomCol * vec3(0.72, 0.68, 0.64) + vec3(0.06, 0.05, 0.04), counterEdge * 0.45);

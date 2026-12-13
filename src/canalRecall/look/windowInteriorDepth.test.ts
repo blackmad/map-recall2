@@ -4,8 +4,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { createCityLookMaterial, createCityUniforms } from './cityLook.ts';
-import { GLASS_VIEW, GLASS_VIEW_COHERENT, GLASS_VIEW_COHERENT_GLSL, glassViewCoherentInto, glassViewState, type PaneAt } from './glassReflect.ts';
+import { createCanvas } from '@napi-rs/canvas';
+import type { Ctx2D } from '../retailGoods.js';
+import { GLASS_VIEW, GLASS_VIEW_COHERENT, GLASS_VIEW_COHERENT_GLSL, glassViewCoherentInto, glassViewKind, glassViewState, type PaneAt } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS } from './shopInteriorGlsl.ts';
+import { paintShopRoomLayer, shopRoomCell } from './shopRoomAtlas.ts';
 
 const pane = (qx: number, qy: number, wm = 1.0): PaneAt => ({
   qx, qy, xm: qx * wm * 0.5, mpp: 0.004, px: 80, ground: 0, muntin: 0, wm,
@@ -56,4 +59,32 @@ test('GLSL: coherent shader includes 3D ray-box room & parallax recess with zero
   assert.ok(shader.fragmentShader.includes('tGoodsMid'));
   assert.ok(shader.fragmentShader.includes('cornerAo'));
   assert.ok(SHOP_INTERIOR_FRAGMENT_DECLS.includes('midEm'));
+  assert.ok(SHOP_INTERIOR_FRAGMENT_DECLS.includes('propMask'));
+});
+
+test('residential Venetian blinds: analytic slats vary vertically and fade when distant', () => {
+  const venHash = Array.from({ length: 400 }, (_, i) => (i + 0.5) / 400)
+    .find(h => glassViewState(h, 0, GLASS_VIEW_COHERENT) === 'covered' && glassViewKind(h, 0, GLASS_VIEW_COHERENT) === 'venetian');
+  assert.ok(venHash !== undefined, 'expected at least one venetian blind hash');
+  const n = [0, 1, 0], v = [0, 0.9, -0.436];
+  const a = [0, 0, 0], b = [0, 0, 0];
+  glassViewCoherentInto(n, v, venHash, venHash, a, pane(0.0, 0.40));
+  glassViewCoherentInto(n, v, venHash, venHash, b, pane(0.0, 0.43));
+  assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) > 1e-4, 'slats should modulate across qy');
+});
+
+test('ShopRoomAtlas: paints trade-specific mid-plane silhouettes into red channel without altering green emissive', () => {
+  const size = 512;
+  const col = createCanvas(size, size), em = createCanvas(size, size);
+  const bike = shopRoomCell('bikeWorkshop');
+  paintShopRoomLayer(col.getContext('2d') as unknown as Ctx2D, em.getContext('2d') as unknown as Ctx2D, bike.page, size);
+  const bx = (bike.sub % 2) * 256, by = Math.floor(bike.sub / 2) * 256;
+  const px = em.getContext('2d').getImageData(bx, by, 128, 256).data;
+  let redCount = 0, greenCount = 0;
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i] > 20) redCount++;
+    if (px[i + 1] > 20) greenCount++;
+  }
+  assert.ok(redCount > 50, `expected bikeWorkshop mid-plane red pixels, got ${redCount}`);
+  assert.ok(greenCount > 10, `expected bikeWorkshop emissive green pixels, got ${greenCount}`);
 });

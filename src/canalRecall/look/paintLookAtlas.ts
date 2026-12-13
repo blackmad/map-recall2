@@ -233,7 +233,7 @@ function paintShopRoomPage(colour: Uint8Array, mask: Uint8Array, layer: number, 
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     const from = ((size - 1 - y) * size + x) * 4, at = layer * px + y * size + x;
     colour[at * 4] = colPx[from]; colour[at * 4 + 1] = colPx[from + 1]; colour[at * 4 + 2] = colPx[from + 2]; colour[at * 4 + 3] = 255;
-    mask[at * 2] = 0; mask[at * 2 + 1] = emPx[from + 1];
+    mask[at * 2] = emPx[from]; mask[at * 2 + 1] = emPx[from + 1];
   }
 }
 
