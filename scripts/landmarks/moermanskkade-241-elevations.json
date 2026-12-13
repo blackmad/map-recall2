@@ -1,0 +1,18 @@
+{
+  "id": "moermanskkade-241",
+  "countedBy": "counted from rectified panorama w03-251 (2025_09_29_07_54_42_00569, 2025-09-29)",
+  "facades": [
+    {
+      "name": "Moermanskkade 241 (BARTS HQ) west concrete ribbon facade (251°)",
+      "bearing": 251,
+      "photo": "artifacts/landmark-briefs/moermanskkade-241/w03-251.jpg",
+      "alongM": [0.0, 34.5],
+      "heightM": [5.0, 14.8],
+      "rows": [7, 7],
+      "columns": 7,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Two symmetrical horizontal pale-concrete ribbon office storeys over the recessed ground colonnade, topped by a set-back glazed penthouse under a cantilevered white roof wing."
+    }
+  ]
+}

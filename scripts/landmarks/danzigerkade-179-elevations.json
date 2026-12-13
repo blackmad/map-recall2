@@ -1,0 +1,18 @@
+{
+  "id": "danzigerkade-179",
+  "countedBy": "counted from rectified panorama w01-340 (TMX7316010203-002498_pano_0001_000111, 2022-04-08)",
+  "facades": [
+    {
+      "name": "Danzigerkade 179 north waterfront metallic ribbon facade (342°)",
+      "bearing": 342,
+      "photo": "artifacts/landmark-briefs/danzigerkade-179/w01-340.jpg",
+      "alongM": [0.0, 22.1],
+      "heightM": [8.4, 36.2],
+      "rows": [5, 5, 5, 5, 5, 5, 5, 5, 5],
+      "columns": 5,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Nine upper storeys of pewter-metallic framed curtain-wall glazing separated by projecting horizontal slab ledges above the ribbed concrete podium."
+    }
+  ]
+}

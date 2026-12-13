@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "id": "moermanskkade-241b",
+  "pand": "0363100012240348",
+  "brief": "scripts/landmarks/moermanskkade-241b-brief.md",
+  "signature": [
+    "w03-251-other-1",
+    "w04-71-canopy-1",
+    "w04-71-window-shape-2"
+  ],
+  "walls": [
+    {
+      "tag": "w01-161",
+      "bearing": 161,
+      "lengthM": 79.7,
+      "centre": [
+        4.871305,
+        52.399179
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-161-window-shape-1",
+          "kind": "window-shape",
+          "description": "dark anthracite studio hall and east-end horizontal blue-grey office ribbon glazing",
+          "where": "w01-161: dark anthracite studio hall and east-end horizontal blue-grey office ribbon glazing",
+          "approxSizeM": [
+            36,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-161"
+        }
+      ]
+    },
+    {
+      "tag": "w02-341",
+      "bearing": 341,
+      "lengthM": 79.6,
+      "centre": [
+        4.871147,
+        52.39946
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-341-window-shape-1",
+          "kind": "window-shape",
+          "description": "dark anthracite studio hall and east-end horizontal blue-grey office ribbon glazing",
+          "where": "w02-341: dark anthracite studio hall and east-end horizontal blue-grey office ribbon glazing",
+          "approxSizeM": [
+            36,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-341"
+        }
+      ]
+    },
+    {
+      "tag": "w03-251",
+      "bearing": 251,
+      "lengthM": 33.1,
+      "centre": [
+        4.870673,
+        52.3992025
+      ],
+      "evidence": "photo",
+      "panoId": "2025_09_29_07_54_42_00558",
+      "capturedAt": "2025-09-29",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-251-other-1",
+          "kind": "other",
+          "description": "dark anthracite corrugated-metal television studio soundstage wall with horizontal drip rail and service doors",
+          "where": "w03-251: dark anthracite corrugated-metal television studio soundstage wall with horizontal drip rail and service doors",
+          "approxSizeM": [
+            33,
+            22
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-251",
+          "crop": "w03-251.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w04-71",
+      "bearing": 71,
+      "lengthM": 33.1,
+      "centre": [
+        4.871779,
+        52.3994365
+      ],
+      "evidence": "photo",
+      "panoId": "2025_09_29_07_54_42_00507",
+      "capturedAt": "2025-09-29",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-71-canopy-1",
+          "kind": "canopy",
+          "description": "Mediahaven recessed double-height dark-glass atrium portal with wide monumental entry stair and cantilevered dark studio overhang",
+          "where": "w04-71: Mediahaven recessed double-height dark-glass atrium portal with wide monumental entry stair and cantilevered dark studio overhang",
+          "approxSizeM": [
+            16,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-71",
+          "crop": "w04-71.jpg"
+        },
+        {
+          "id": "w04-71-window-shape-2",
+          "kind": "window-shape",
+          "description": "multi-storey blue-tinted wraparound office curtain-wall glazing flanking the atrium",
+          "where": "w04-71: multi-storey blue-tinted wraparound office curtain-wall glazing flanking the atrium",
+          "approxSizeM": [
+            14,
+            3.2
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-71",
+          "crop": "w04-71.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

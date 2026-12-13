@@ -1,0 +1,18 @@
+{
+  "id": "moermanskkade-241b",
+  "countedBy": "counted from rectified panorama w04-71 (2025_09_29_07_54_42_00507, 2025-09-29)",
+  "facades": [
+    {
+      "name": "Mediahaven (Moermanskkade 107) east waterfront atrium facade (71°)",
+      "bearing": 71,
+      "photo": "artifacts/landmark-briefs/moermanskkade-241b/w04-71.jpg",
+      "alongM": [0.0, 33.1],
+      "heightM": [9.5, 22.0],
+      "rows": [6, 6, 6],
+      "columns": 6,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Three upper bands of dark-anthracite and blue-tinted curtain-wall glazing wrapping over the recessed double-height glass atrium portal and monumental entry stair."
+    }
+  ]
+}

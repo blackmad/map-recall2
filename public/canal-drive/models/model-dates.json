@@ -2006,6 +2006,11 @@
       "version": "40390685f6a12304",
       "dateSource": "asset-update"
     },
+    "danzigerkade-179": {
+      "updatedAt": "2026-12-13T20:42:57.333Z",
+      "version": "b637263338182666",
+      "dateSource": "asset-update"
+    },
     "danzigerkade-79": {
       "updatedAt": "2026-12-13T20:23:10.750Z",
       "version": "f83e6d292273199a",
@@ -7219,6 +7224,16 @@
     "moco-museum.lod2": {
       "updatedAt": "2026-11-07T14:08:58.170Z",
       "version": "86345b9b19b77d01",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-241": {
+      "updatedAt": "2026-12-13T20:42:57.376Z",
+      "version": "43f221bc74e74135",
+      "dateSource": "asset-update"
+    },
+    "moermanskkade-241b": {
+      "updatedAt": "2026-12-13T20:42:57.393Z",
+      "version": "10f34c949bc303bb",
       "dateSource": "asset-update"
     },
     "molenwerf-2-10": {

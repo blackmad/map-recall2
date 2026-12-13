@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "id": "danzigerkade-179",
+  "pand": "0363100012249130",
+  "brief": "scripts/landmarks/danzigerkade-179-brief.md",
+  "signature": [
+    "w01-340-window-shape-1",
+    "w01-340-other-2",
+    "w02-251-canopy-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-340",
+      "bearing": 340,
+      "lengthM": 22.1,
+      "centre": [
+        4.8746645,
+        52.401578
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000111",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-340-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine storeys of pewter-metallic ribbon curtain-wall glazing with closely spaced mullions",
+          "where": "w01-340: nine storeys of pewter-metallic ribbon curtain-wall glazing with closely spaced mullions",
+          "approxSizeM": [
+            20,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-340",
+          "crop": "w01-340.jpg"
+        },
+        {
+          "id": "w01-340-other-2",
+          "kind": "other",
+          "description": "ribbed light-grey architectural concrete podium base with projecting horizontal slab ledges above",
+          "where": "w01-340: ribbed light-grey architectural concrete podium base with projecting horizontal slab ledges above",
+          "approxSizeM": [
+            22,
+            6.2
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-340",
+          "crop": "w01-340.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-251",
+      "bearing": 251,
+      "lengthM": 15,
+      "centre": [
+        4.87462,
+        52.4013805
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000100",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-251-canopy-1",
+          "kind": "canopy",
+          "description": "Residence Inn recessed glazed hotel entrance portal under curved concrete canopy",
+          "where": "w02-251: Residence Inn recessed glazed hotel entrance portal under curved concrete canopy",
+          "approxSizeM": [
+            12,
+            4.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-251",
+          "crop": "w02-251.jpg"
+        },
+        {
+          "id": "w02-251-window-shape-2",
+          "kind": "window-shape",
+          "description": "nine upper storeys of metallic-ribbed curtain-wall glazing",
+          "where": "w02-251: nine upper storeys of metallic-ribbed curtain-wall glazing",
+          "approxSizeM": [
+            13.5,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-251",
+          "crop": "w02-251.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w03-70",
+      "bearing": 70,
+      "lengthM": 12.6,
+      "centre": [
+        4.875174,
+        52.401608
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004189",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-70-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w03-70: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-70",
+          "crop": "w03-70.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w04-79",
+      "bearing": 79,
+      "lengthM": 12.5,
+      "centre": [
+        4.8752255,
+        52.4015
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004115",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-79-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w04-79: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-79",
+          "crop": "w04-79.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w05-164",
+      "bearing": 164,
+      "lengthM": 12.1,
+      "centre": [
+        4.8748425,
+        52.4013025
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004214",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-164-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w05-164: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-164",
+          "crop": "w05-164.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w06-346",
+      "bearing": 346,
+      "lengthM": 12,
+      "centre": [
+        4.8749025,
+        52.401625
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004138",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-346-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w06-346: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w06-346",
+          "crop": "w06-346.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w07-166",
+      "bearing": 166,
+      "lengthM": 10.7,
+      "centre": [
+        4.875168,
+        52.401433
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004103",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-166-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w07-166: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-166",
+          "crop": "w07-166.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w08-164",
+      "bearing": 164,
+      "lengthM": 10.6,
+      "centre": [
+        4.8750575,
+        52.4013415
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004101",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-164-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w08-164: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w08-164",
+          "crop": "w08-164.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w09-344",
+      "bearing": 344,
+      "lengthM": 7.5,
+      "centre": [
+        4.875044,
+        52.4016405
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004136",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w09-344-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w09-344: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w09-344",
+          "crop": "w09-344.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w10-168",
+      "bearing": 168,
+      "lengthM": 7,
+      "centre": [
+        4.874711,
+        52.4012735
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000094",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w10-168-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w10-168: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w10-168",
+          "crop": "w10-168.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w11-259",
+      "bearing": 259,
+      "lengthM": 6.8,
+      "centre": [
+        4.874543,
+        52.401469
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000103",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w11-259-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w11-259: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w11-259",
+          "crop": "w11-259.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w12-75",
+      "bearing": 75,
+      "lengthM": 5.3,
+      "centre": [
+        4.8751215,
+        52.401378
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000463_pano_0000_004201",
+      "capturedAt": "2019-11-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w12-75-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w12-75: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w12-75",
+          "crop": "w12-75.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w13-254",
+      "bearing": 254,
+      "lengthM": 5.2,
+      "centre": [
+        4.8745225,
+        52.4015215
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002498_pano_0001_000104",
+      "capturedAt": "2022-04-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w13-254-window-shape-1",
+          "kind": "window-shape",
+          "description": "nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "where": "w13-254: nine upper storeys of pewter-framed ribbon glazing above ribbed concrete podium",
+          "approxSizeM": [
+            9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w13-254",
+          "crop": "w13-254.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

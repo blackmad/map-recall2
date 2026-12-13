@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "id": "moermanskkade-241",
+  "pand": "0363100012240446",
+  "brief": "scripts/landmarks/moermanskkade-241-brief.md",
+  "signature": [
+    "w03-251-colonnade-1",
+    "w03-251-window-shape-2",
+    "w04-71-other-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-161",
+      "bearing": 161,
+      "lengthM": 77.5,
+      "centre": [
+        4.8714555,
+        52.398815
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-161-window-shape-1",
+          "kind": "window-shape",
+          "description": "pale-concrete horizontal ribbon office glazing inferred from end elevations",
+          "where": "w01-161: pale-concrete horizontal ribbon office glazing inferred from end elevations",
+          "approxSizeM": [
+            70,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-161"
+        }
+      ]
+    },
+    {
+      "tag": "w02-341",
+      "bearing": 341,
+      "lengthM": 77.5,
+      "centre": [
+        4.8712905,
+        52.399108
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-341-window-shape-1",
+          "kind": "window-shape",
+          "description": "pale-concrete horizontal ribbon office glazing inferred from end elevations",
+          "where": "w02-341: pale-concrete horizontal ribbon office glazing inferred from end elevations",
+          "approxSizeM": [
+            70,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-341"
+        }
+      ]
+    },
+    {
+      "tag": "w03-251",
+      "bearing": 251,
+      "lengthM": 34.5,
+      "centre": [
+        4.8708345,
+        52.3988485
+      ],
+      "evidence": "photo",
+      "panoId": "2025_09_29_07_54_42_00569",
+      "capturedAt": "2025-09-29",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-251-colonnade-1",
+          "kind": "colonnade",
+          "description": "recessed pale-concrete ground colonnade and loading/entry bay",
+          "where": "w03-251: recessed pale-concrete ground colonnade and loading/entry bay",
+          "approxSizeM": [
+            32,
+            4.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-251",
+          "crop": "w03-251.jpg"
+        },
+        {
+          "id": "w03-251-window-shape-2",
+          "kind": "window-shape",
+          "description": "two continuous pale-concrete framed horizontal ribbon office storeys and set-back glazed penthouse under cantilevered white roof wing",
+          "where": "w03-251: two continuous pale-concrete framed horizontal ribbon office storeys and set-back glazed penthouse under cantilevered white roof wing",
+          "approxSizeM": [
+            32,
+            2.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-251",
+          "crop": "w03-251.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w04-71",
+      "bearing": 71,
+      "lengthM": 19.4,
+      "centre": [
+        4.8718755,
+        52.3991385
+      ],
+      "evidence": "photo",
+      "panoId": "2025_09_29_07_54_42_00501",
+      "capturedAt": "2025-09-29",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-71-other-1",
+          "kind": "other",
+          "description": "criss-crossing diagonal weathered-oak timber exoskeleton inside crisp white concrete frame",
+          "where": "w04-71: criss-crossing diagonal weathered-oak timber exoskeleton inside crisp white concrete frame",
+          "approxSizeM": [
+            19,
+            14.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-71",
+          "crop": "w04-71.jpg"
+        },
+        {
+          "id": "w04-71-window-shape-2",
+          "kind": "window-shape",
+          "description": "double-height glazed and fluted-glass waterfront front under cantilevered penthouse roof",
+          "where": "w04-71: double-height glazed and fluted-glass waterfront front under cantilevered penthouse roof",
+          "approxSizeM": [
+            18,
+            12.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-71",
+          "crop": "w04-71.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w05-73",
+      "bearing": 73,
+      "lengthM": 15.1,
+      "centre": [
+        4.8719605,
+        52.3989925
+      ],
+      "evidence": "photo",
+      "panoId": "2025_09_29_07_54_42_00497",
+      "capturedAt": "2025-09-29",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-73-other-1",
+          "kind": "other",
+          "description": "diagonal weathered-oak timber exoskeleton and BARTS entrance portal inside crisp white frame",
+          "where": "w05-73: diagonal weathered-oak timber exoskeleton and BARTS entrance portal inside crisp white frame",
+          "approxSizeM": [
+            15,
+            14.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-73",
+          "crop": "w05-73.jpg"
+        },
+        {
+          "id": "w05-73-canopy-2",
+          "kind": "canopy",
+          "description": "timber-framed entrance portal set into full-height waterfront glazing",
+          "where": "w05-73: timber-framed entrance portal set into full-height waterfront glazing",
+          "approxSizeM": [
+            3.2,
+            3.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-73",
+          "crop": "w05-73.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

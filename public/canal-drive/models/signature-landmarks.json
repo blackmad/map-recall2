@@ -317413,6 +317413,237 @@
       "triangles": 15680,
       "bytes": 209520,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "danzigerkade-179": {
+      "id": "danzigerkade-179",
+      "name": "Danzigerkade 179 (Residence Inn)",
+      "modelUrl": "./models/danzigerkade-179.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012249130"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87491487,
+          52.40138109
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 49.8,
+        "widthMetres": 43.6
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 38.4,
+      "bagYear": 2018,
+      "surveyed": {
+        "anchor": [
+          4.87491487,
+          52.40138109
+        ],
+        "northOffsetDegrees": 0,
+        "source": "PDOK BAG 0363100012249130 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/danzigerkade-179-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      },
+      "materialOverrides": {
+        "concrete": "#a7a9a5",
+        "stone": "#8c9194",
+        "slate": "#5f6467",
+        "glass": "#3d525f",
+        "frame": "#3d4245"
+      },
+      "attribution": {
+        "title": "Danzigerkade 179 (Residence Inn / Moxy Hotel, Houthavens, 2018)",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012249130",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact 36-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -28.011220932006836,
+          1.9073486612342094e-7,
+          -31.321449279785156
+        ],
+        "max": [
+          22.758243560791016,
+          38.400001525878906,
+          13.352893829345703
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87491487,
+          52.40138109
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 50.76946449279785,
+        "heightMetres": 38.40000133514404,
+        "depthMetres": 44.67434310913086,
+        "depthCoverage": 1.0246408969984142
+      },
+      "triangles": 15586,
+      "bytes": 233884,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "moermanskkade-241": {
+      "id": "moermanskkade-241",
+      "name": "BARTS HQ (Moermanskkade 101)",
+      "modelUrl": "./models/moermanskkade-241.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012240446"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87163837,
+          52.39896559
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 84.5,
+        "widthMetres": 57.4
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 24.8,
+      "bagYear": 2014,
+      "surveyed": {
+        "anchor": [
+          4.87163837,
+          52.39896559
+        ],
+        "northOffsetDegrees": 0,
+        "source": "PDOK BAG 0363100012240446 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/moermanskkade-241-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      },
+      "materialOverrides": {
+        "stone": "#e6e7e3",
+        "concrete": "#8e918f",
+        "ochre": "#9d8366",
+        "glass": "#476574",
+        "frame": "#343c41",
+        "slate": "#444a4e"
+      },
+      "attribution": {
+        "title": "BARTS HQ (Moermanskkade 101, Houthavens)",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012240446",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact 9-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -60.96299362182617,
+          -1.9073486612342094e-7,
+          -28.581022262573242
+        ],
+        "max": [
+          24.606111526489258,
+          24.100000381469727,
+          29.730987548828125
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87163837,
+          52.39896559
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 85.56910514831543,
+        "heightMetres": 24.100000572204593,
+        "depthMetres": 58.31200981140137,
+        "depthCoverage": 1.0158886726724976
+      },
+      "triangles": 4268,
+      "bytes": 72288,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "moermanskkade-241b": {
+      "id": "moermanskkade-241b",
+      "name": "Mediahaven (Moermanskkade 107)",
+      "modelUrl": "./models/moermanskkade-241b.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012240348"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87144145,
+          52.39932425
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 86.1,
+        "widthMetres": 56.9
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 23.5,
+      "bagYear": 2013,
+      "surveyed": {
+        "anchor": [
+          4.87144145,
+          52.39932425
+        ],
+        "northOffsetDegrees": 0,
+        "source": "PDOK BAG 0363100012240348 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/moermanskkade-241b-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      },
+      "materialOverrides": {
+        "slate": "#2e3336",
+        "concrete": "#585d61",
+        "glass": "#426378",
+        "frame": "#394046"
+      },
+      "attribution": {
+        "title": "Mediahaven (Moermanskkade 107, Houthavens)",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012240348",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the exact 5-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -58.11480712890625,
+          -7.629394644936838e-7,
+          -28.16130828857422
+        ],
+        "max": [
+          29.02867889404297,
+          23.450000762939453,
+          29.440441131591797
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87144145,
+          52.39932425
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 87.14348602294922,
+        "heightMetres": 23.450001525878918,
+        "depthMetres": 57.601749420166016,
+        "depthCoverage": 1.0123330302313887
+      },
+      "triangles": 1984,
+      "bytes": 36256,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
