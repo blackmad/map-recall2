@@ -44,7 +44,11 @@ export function refinedTemplateForTags(tags: Readonly<Record<string, string>>): 
   if (amenity && /^(bar|pub|nightclub|cafe)$/.test(amenity) && /^(primary|only)$/.test(tags.lgbtq ?? '')) return 'queerBar';
   if (shop === 'lighting' || shop === 'electrical') return 'lighting';
   if (shop === 'appliance') return 'appliance';
-  if (shop === 'electronics' && (APPLIANCE_BRANDS[tags['brand:wikidata'] ?? ''] || APPLIANCE_NAMES.test(tags.brand ?? name) || tags.appliance)) return 'appliance';
+  // Lane fb-shop-extent-20261213 (note 8318be3f, Coolblue classified as cellphone instead of appliance):
+  // match appliance chains across electronics, mobile_phone, computer, consumer_electronics, electrical, and generic shop=yes.
+  const isApplianceBrand = !!(APPLIANCE_BRANDS[tags['brand:wikidata'] ?? ''] || APPLIANCE_NAMES.test(tags.brand ?? name) || APPLIANCE_NAMES.test(name));
+  if (isApplianceBrand && (shop === 'electronics' || shop === 'mobile_phone' || shop === 'computer' || shop === 'consumer_electronics' || shop === 'electrical' || shop === 'yes')) return 'appliance';
+  if (shop === 'electronics' && tags.appliance) return 'appliance';
   return null;
 }
 

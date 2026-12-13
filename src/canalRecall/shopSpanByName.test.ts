@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { NAME_SPAN_M, memberRow, sameNameNeighbours, shopSpanNameOn } from './shopSpanByName.js';
+import { NAME_SPAN_M, memberRow, sameNameNeighbours, shopSpanNameOn, unifySpanBoard } from './shopSpanByName.js';
 
 // Named regression, note 7089a49b (De Clercqstraat, Sterk on pands 0363100012236141 and 0363100012236815).
 const STERK_WINE = 'NL.IMBAG.Pand.0363100012236141', STERK_MINI = 'NL.IMBAG.Pand.0363100012236815';
@@ -26,7 +26,19 @@ test('a name-span member draws the host\'s template and chain, keeping its own n
   assert.equal(memberRow(same, host), same);
 });
 
-test('SHOP_SPAN_NAME gates the rule (off by default)', () => {
-  assert.equal(shopSpanNameOn({}), false);
+test('SHOP_SPAN_NAME is on by default (note 7089a49b Sterk); SHOP_SPAN_NAME=0 turns it off', () => {
+  assert.equal(shopSpanNameOn({}), true);
   assert.equal(shopSpanNameOn({ SHOP_SPAN_NAME: '1' }), true);
+  assert.equal(shopSpanNameOn({ SHOP_SPAN_NAME: '0' }), false);
+});
+
+test('unifySpanBoard picks one consistent board across adjacent same-business pands (Sterk 7089a49b)', () => {
+  assert.equal(
+    unifySpanBoard(STERK_WINE, [STERK_WINE, STERK_MINI], undefined, { [STERK_MINI]: '#e0e5ea/#707479' }),
+    '#e0e5ea/#707479',
+  );
+  assert.equal(
+    unifySpanBoard(STERK_WINE, [STERK_WINE, STERK_MINI], { [STERK_WINE]: '#f1f1ec/#1f4e9c/#ece9e2' }, { [STERK_MINI]: '#e0e5ea/#707479' }),
+    '#f1f1ec/#1f4e9c/#ece9e2',
+  );
 });

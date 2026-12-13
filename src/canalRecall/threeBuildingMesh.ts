@@ -59,6 +59,7 @@ import type { ChainLook } from './shopfronts.js';
 import type { RetailTemplate } from './retailTemplates.js';
 import type { GoodsKind } from './retailGoods.js';
 import { spanOnRun } from './shopSpan.js';
+import { clampStretch, fillRunMaxM, maxFrontageM } from './shopExtent.js';
 import { houseDoorHex, spanDoorOnRun } from './spanDoors.js';
 import { retailFrontTris, retailDoor, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT, storeCellLook, shopCellFillTris, oneRoomOn, roomShell, type RetailFrontInput } from './retailFront.js';
 import { CELL_PANE_SUFFIX, cellGlassSpans, cellGlassZ, shopCellRoomsOn, cellRoomCellsOn, cellPaneGoodsOn, roomGlassOn, roomClipOn, cellPaneTileId, cellRoomTileOfLocal, roomDepthIn, ROOM_JOIN_PIER_M, ROOM_MIN_DEPTH_M, CURVE_GLASS_MIN_M, CURVE_FACET_MAX_M, CURVE_TURN_MAX_DEG } from './shopCellRooms.js';
@@ -673,24 +674,30 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // Lane r25-h (spanDoors.ts, `?spanEven=0` off): a span member's fascia and pui top from the span's one ground storey.
   if (front.span && front.spanGround) groundM = front.spanGround;
   // A model front's board (modelFronts.ts) stays at MODEL_FRONT_MAX_M round the shop's point: the model's run is no store's.
-  const half = Math.min((L - 0.6) / 2, (front.signOnly ? MODEL_FRONT_MAX_M : RETAIL_FRONT.maxSpanM) / 2);
+  // Lane fb-shop-extent-20261213 (f3fd3d12 GSM West, 228f57ec HEMA): clamp single-shop default width to its trade cap.
+  const tradeMaxM = maxFrontageM(front.template);
+  const half = Math.min((L - 0.6) / 2, (front.signOnly ? MODEL_FRONT_MAX_M : Math.min(RETAIL_FRONT.maxSpanM, tradeMaxM)) / 2);
   let s0 = Math.max(0.3, Math.min(L - 0.3 - 2 * half, along - half)), s1 = s0 + 2 * half;
   // Lane shop-interiors-20261211 (frontGround.ts, `?frontGround=0` off; feedback cause 1): the store owns its stretch of
   // the ground storey: its unit's frontage (template-units.ts) when the pand holds several, else the pand's whole street
-  // run when that is a shop's (up to HOST_LONG_RUN_M; a longer run is a block's frontage, note 228f57ec).
+  // run when that fits the trade's frontage cap (fillRunMaxM; a longer run is a block's frontage, notes f3fd3d12, 228f57ec).
   let filledRun = false, filledAsIs = false;
   const s00 = s0, s10 = s1;
+  const fillMaxM = fillRunMaxM(front.template);
   if (wrapOk && !front.signOnly && (frontGroundOn() || frontGroundProbe.sink) && !front.span && !front.redLight && !front.groundFloor) {
     const own = front.units?.length ? front.units.find(u => u.template === front.template && (u.word ?? '') === (front.word ?? '')) ?? front.units.find(u => u.template === front.template) : undefined;
     if (own) {
       const on = (lng: number, lat: number) => ((lng - origin.lng) * kx - e.x0) * e.ux + ((lat - origin.lat) * M_PER_DEG_LAT - e.y0) * e.uy;
       const off = (lng: number, lat: number) => Math.abs(((lng - origin.lng) * kx - e.x0) * e.nx + ((lat - origin.lat) * M_PER_DEG_LAT - e.y0) * e.ny);
       const a = Math.max(0.3, Math.min(on(own.s[0], own.s[1]), on(own.s[2], own.s[3]))), z = Math.min(L - 0.3, Math.max(on(own.s[0], own.s[1]), on(own.s[2], own.s[3])));
-      if (z - a >= 2 && off((own.s[0] + own.s[2]) / 2, (own.s[1] + own.s[3]) / 2) < 3 && (z - a > s1 - s0 || front.besideSpec)) { s0 = a; s1 = z; }
-    } else if (!front.units?.length && L <= HOST_LONG_RUN_M && L - 0.6 > s1 - s0) { s0 = 0.3; s1 = L - 0.3; filledRun = true; }
+      if (z - a >= 2 && off((own.s[0] + own.s[2]) / 2, (own.s[1] + own.s[3]) / 2) < 3) {
+        const [ca, cz] = clampStretch(a, z, along, tradeMaxM);
+        s0 = ca; s1 = cz;
+      }
+    } else if (!front.units?.length && L <= fillMaxM && L - 0.6 > s1 - s0) { s0 = 0.3; s1 = L - 0.3; filledRun = true; }
     // Note 838bed6c (Koffie Salon, Eerste Helmersstraat, pand 0363100012162951): a 5.3 m run the default front already
     // fills is the store's whole run too, so it wraps its corner.
-    else if (!front.units?.length && L <= HOST_LONG_RUN_M && s1 - s0 >= L - 0.6 - 1e-6) filledRun = filledAsIs = true;
+    else if (!front.units?.length && L <= fillMaxM && s1 - s0 >= L - 0.6 - 1e-6) filledRun = filledAsIs = true;
   }
   // The census (scripts/feedback/extras-census.ts) measures against the store's run with the rule off too.
   const storeSpans = frontGroundProbe.sink ? spansOnRun(run.parts, s0, s1, base + groundM) : undefined;
@@ -1324,9 +1331,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       if (shopKeep && !shopKeep[runList.indexOf(run)] && !b.recipe) b = quietShopRun(b);
       // Note 228f57ec (HEMA, Jan Pieter Heijestraat 0363100012093995): a block's long street run is not the front's shop; its
       // shop cells keep the pand's own colour, not the board's red end to end. A canal house's short front is unchanged.
-      if (b.blockAccentHex && (b.shopfront || b.shop) && runAccentHex(b, runLen(run)) !== b.accentHex) {
+      const multiUnitBlock = (b.retailFront?.units?.length ?? 0) > 1;
+      const effectiveAccent = multiUnitBlock && b.blockAccentHex ? b.blockAccentHex : runAccentHex(b, runLen(run));
+      if (b.blockAccentHex && (b.shopfront || b.shop) && effectiveAccent !== b.accentHex) {
         if (blockAccentProbe.sink && mode === 'walls') blockAccentProbe.sink(b.id, runLen(run), run.some(({ e }) => doorAllowed.has(e)));
-        b = { ...b, accentHex: runAccentHex(b, runLen(run)) };
+        b = { ...b, accentHex: effectiveAccent };
       }
       // A HouseSpec's bay count fits the street run's grid (houseSpec/decorate.ts); a street-appearance recipe keeps its own.
       const parapetSpec = b.parapetM && !b.bare && top - b.parapetM - base >= 5 ? b.parapetM : 0;
