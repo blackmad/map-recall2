@@ -278337,9 +278337,9 @@
     },
     "materialOverrides": {
       "slate": "#2e3336",
-      "concrete": "#585d61",
-      "glass": "#426378",
-      "frame": "#394046"
+      "concrete": "#585f64",
+      "glass": "#57849e",
+      "frame": "#343b40"
     },
     "attribution": {
       "title": "Mediahaven (Moermanskkade 107, Houthavens)",

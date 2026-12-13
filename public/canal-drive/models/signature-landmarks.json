@@ -317600,9 +317600,9 @@
       },
       "materialOverrides": {
         "slate": "#2e3336",
-        "concrete": "#585d61",
-        "glass": "#426378",
-        "frame": "#394046"
+        "concrete": "#585f64",
+        "glass": "#57849e",
+        "frame": "#343b40"
       },
       "attribution": {
         "title": "Mediahaven (Moermanskkade 107, Houthavens)",
@@ -317615,14 +317615,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -58.11480712890625,
-          -7.629394644936838e-7,
-          -28.16130828857422
+          -58.138423919677734,
+          -3.814697322468419e-7,
+          -28.08744239807129
         ],
         "max": [
-          29.02867889404297,
-          23.450000762939453,
-          29.440441131591797
+          28.568584442138672,
+          23.5,
+          29.322111129760742
         ]
       },
       "placement": {
@@ -317636,13 +317636,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 87.14348602294922,
-        "heightMetres": 23.450001525878918,
-        "depthMetres": 57.601749420166016,
-        "depthCoverage": 1.0123330302313887
+        "widthMetres": 86.7070083618164,
+        "heightMetres": 23.500000381469732,
+        "depthMetres": 57.40955352783203,
+        "depthCoverage": 1.0089552465348337
       },
-      "triangles": 1984,
-      "bytes": 36256,
+      "triangles": 2424,
+      "bytes": 43032,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
