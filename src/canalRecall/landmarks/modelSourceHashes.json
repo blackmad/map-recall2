@@ -1,5 +1,5 @@
 {
-  "toolchain": "8fd98eb10d29d55b3288fee884766e79b05fe3f0ab836f10b42a4878b7f145d8",
+  "toolchain": "975f795eff2d43d0850185d681cbdef042f5de4c18f4dc2684ba1f7b9c1788e5",
   "models": {
     "abn-amro-hoofdkantoor": "a2bf839fb604c5596d68667f5550b52b9128f10bab69f585ce9d4ddbf90eb04d",
     "academie-theater-dans": "62f33256f5850e38cb25cc0d0088b439af30a71406639a2c650a177f4d45a031",
@@ -137,7 +137,7 @@
     "dageraad": "6df4ad12079478118fb6269e3afa5a166b2f454c3b15121dd95e6ca726d16c33",
     "damrak-37": "d03d83e362a78ae4b531d91fe818e1cb77de1f7d7f7cb7a129de04b2babe8bd5",
     "de-ateliers": "2f010df2084cf38b741b856c286be76805b737f1932ab9b1132c1cac3885a5d0",
-    "de-balie": "fa478a35b3127eece234161d32c331de9c5d9796f719a06e58080169aefcc96d",
+    "de-balie": "d2d4a274f8791f48c1887086e1536bb52e8220fc236988ceda683394a98c6242",
     "de-bazel": "a7be27ba1f3a08fcc97e4aa5782e3a0cf42558b2e5076d9fa529d5eeaa1a3e60",
     "de-beurs-van-berlage": "59f3d3c2fd1499da594a040a1c87f73f43c089d72015a73b2342cf49a7d1f1b8",
     "de-bijenkorf": "47a52d827aaee876cf363137f029c0c6c659b352a26634cf2f9a5a1d77546b9c",
@@ -397,7 +397,7 @@
     "kiosk-ramons-coffee": "d6c88cdfc4607b5a50b59d3e01b1e90939da84cdc648a07f90a3f903e1234076",
     "kiosk-stubbes-haring": "2df58090ae515b9808cec18750c782bf9f150d2b04d60dd3973b8800ae172d0b",
     "klapmutsenveem-30": "95c58941140a1b3a914e2df8ff43c95c5f8a468c1219d950596c7831eaa20e13",
-    "kleine-komedie": "dd964220c097f81105195e74feffba0a8d343e555b73319436cb05f0d432f539",
+    "kleine-komedie": "7165f626e1e74cdb3333e1ef8b51b084cc4561da9d495273a51abc02646bad2f",
     "kleine-trippenhuis": "ef398c7171f9231a92ac55bbc98dc5a8271b2c550d0e769564c960d81a2a8ed6",
     "klimhal": "b2dd2f405d87994ce67aac614062562e7d4c2917b1f5f9de13f6f1719a1c0f07",
     "klimmuur-centraal": "c1a7ff6bc7e5a82374452d043d0fd3e3cab5a251186206688a1bd583b6ded12a",
@@ -753,7 +753,7 @@
     "trippenhuis": "fc4e9b0a34925e6d3745a1bc22dd9865b3fb68d15da76425611eb2065292a7af",
     "tropenmuseum": "6e65cbe816407516b27b86f9ff6cca8ace32650cf0abed79d5125f1fbd203df4",
     "tugelahuis-tugelaweg": "2edf0b2f43b61ddbc433e4fdfa27fe78dd8a99509b52c59ceecb5de303a565ae",
-    "tuschinski": "63345b4adcb0e7ac997c3e255133100475e2d31d0072d701a309c03724d263c8",
+    "tuschinski": "833a37204ba867a04e08d25c6d8804d7875167e41076e0aa7dc5197dd33a0da1",
     "tweede-atjehstraat-2": "48fb6a1fe01af9a3f5b9bab7213fdc8acc3a4100b681b6b821873a47778e4b95",
     "tweede-hugo-de-grootstraat-43": "0257ebbcf701b7980f42691ac5d72047f20c89a1cb577a3f3b071c48d3945462",
     "uilenburger-synagoge": "48bf54e767546a0da2d482a19b86f3b70c199a8739ec28589cfeef6f3fb87e51",

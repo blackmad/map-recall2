@@ -818,28 +818,28 @@
   }
  },
  "kleine-komedie": {
-  "sourceHash": "557428fd16229a05",
+  "sourceHash": "1305963d9b8347f4",
   "buildVersion": 2,
-  "bytes": 19796,
-  "triangles": 542,
+  "bytes": 20160,
+  "triangles": 558,
   "lod2": {
-   "sourceHash": "557428fd16229a05",
+   "sourceHash": "1305963d9b8347f4",
    "buildVersion": 6,
-   "bytes": 4364,
+   "bytes": 4264,
    "triangles": 66,
    "cap": 600
   }
  },
  "de-balie": {
-  "sourceHash": "ef419bc4b3082817",
+  "sourceHash": "f7eb7c6559566ef9",
   "buildVersion": 2,
-  "bytes": 28660,
-  "triangles": 1276,
+  "bytes": 29072,
+  "triangles": 1290,
   "lod2": {
-   "sourceHash": "ef419bc4b3082817",
+   "sourceHash": "f7eb7c6559566ef9",
    "buildVersion": 6,
-   "bytes": 6900,
-   "triangles": 162
+   "bytes": 6544,
+   "triangles": 164
   }
  },
  "anne-frank-house": {
@@ -1003,15 +1003,15 @@
   }
  },
  "tuschinski": {
-  "sourceHash": "ad6f31e557e3e1a4",
+  "sourceHash": "d13f2d9facd54834",
   "buildVersion": 2,
-  "bytes": 51596,
-  "triangles": 2328,
+  "bytes": 51832,
+  "triangles": 2329,
   "lod2": {
-   "sourceHash": "ad6f31e557e3e1a4",
+   "sourceHash": "d13f2d9facd54834",
    "buildVersion": 6,
-   "bytes": 9692,
-   "triangles": 301
+   "bytes": 9408,
+   "triangles": 300
   }
  },
  "pathe-city": {

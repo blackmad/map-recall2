@@ -11,11 +11,12 @@
  *   npx tsx scripts/landmarks/audit-building-overlaps.ts [--top=25] [--min-m2=4] [--cell=1] [--only=id1,id2] [--json=path]
  */
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 import {
-  allSpecs, buildingsIn, byIdIndex, glbFootprint, indexAround, kindOf,
+  ROOT, allSpecs, buildingsIn, glbFootprint, kindOf, tileXY,
 } from '../lib/placedFootprints';
 import {claimedIds, LANDMARK_KINDS} from '../lib/landmarkAbutterCandidates';
-import {ringsFootprint, type Footprint, type LngLat, type TileBuilding} from '../../src/canalRecall/landmarks/osmUnderModels';
+import {outerRings, ringsFootprint, type Footprint, type LngLat, type Ring, type TileBuilding} from '../../src/canalRecall/landmarks/osmUnderModels';
 
 const M_PER_DEG_LAT = 111_320;
 const args = process.argv.slice(2);
@@ -74,6 +75,32 @@ interface LoadedModel {
   own: Footprint | null;
 }
 
+/** Raw (pre-dropNestedDuplicates) tile polygons by id, so stepped building:part complexes keep their base tiers. */
+const TILES_DIR = `${ROOT}/public/data/extracts/amsterdam/building-tiles/14`;
+const rawTileLoaded = new Set<string>();
+const rawById = new Map<string, Ring[]>();
+function indexRawAround(centre: LngLat, radiusDeg = 0.004) {
+  const [x0, y1] = tileXY(centre[0] - radiusDeg, centre[1] - radiusDeg);
+  const [x1, y0] = tileXY(centre[0] + radiusDeg, centre[1] + radiusDeg);
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+    const key = `${x}/${y}`;
+    if (rawTileLoaded.has(key)) continue;
+    rawTileLoaded.add(key);
+    const file = `${TILES_DIR}/${x}/${y}.geojson.gz`;
+    if (!fs.existsSync(file)) continue;
+    const raw = JSON.parse(zlib.gunzipSync(fs.readFileSync(file)).toString()).features as Array<{ properties: { id?: string }; geometry: { type: string; coordinates: unknown } }>;
+    for (const f of raw) {
+      if (!f.properties?.id) continue;
+      const id = String(f.properties.id);
+      const rings = outerRings(f.geometry);
+      if (!rings.length) continue;
+      const prev = rawById.get(id);
+      if (prev) prev.push(...rings);
+      else rawById.set(id, [...rings]);
+    }
+  }
+}
+
 const t0 = Date.now();
 const claimed = claimedIds();
 const specs = allSpecs().filter(s => ONLY.length ? ONLY.includes(s.id) : LANDMARK_KINDS.has(kindOf(s)));
@@ -86,11 +113,8 @@ for (const spec of specs) {
   if (!glb) { skippedNoGlb++; continue; }
   const centre = (spec.surveyed?.anchor ?? spec.footprint?.centre ?? [(glb.bounds.w + glb.bounds.e) / 2, (glb.bounds.s + glb.bounds.n) / 2]) as LngLat;
   const suppress = new Set(spec.suppressOsmIds.map(String));
-  indexAround(centre);
-  const ownRings = [...suppress]
-    .map(id => byIdIndex.get(id))
-    .filter((b): b is TileBuilding => !!b)
-    .flatMap(b => b.rings);
+  indexRawAround(centre);
+  const ownRings = [...suppress].flatMap(id => rawById.get(id) ?? []);
   loaded.push({
     id: spec.id,
     name: spec.name ?? spec.id,

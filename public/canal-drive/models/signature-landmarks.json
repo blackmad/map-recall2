@@ -3989,7 +3989,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -16.37506675720215,
+          -16.049999237060547,
           0,
           -12.312620162963867
         ],
@@ -4001,33 +4001,33 @@
       },
       "placement": {
         "anchor": [
-          4.896027591416243,
-          52.36678826887563
+          4.896025930435051,
+          52.3667881633722
         ],
         "altitudeMetres": 0,
         "modelRotationDegrees": 354.06110855527527,
         "facadeBearingDegrees": 84.06110855527527,
-        "scale": 0.9739358693454567
+        "scale": 0.9831548842669796
       },
       "extent": {
-        "widthMetres": 34.66658020019531,
+        "widthMetres": 34.34151268005371,
         "heightMetres": 18.5,
         "depthMetres": 24.625240325927734,
         "depthCoverage": 1.0165116789185717
       },
-      "triangles": 3320,
-      "bytes": 47604,
+      "triangles": 3344,
+      "bytes": 49220,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "557428fd16229a05",
+        "sourceHash": "1305963d9b8347f4",
         "buildVersion": 2,
-        "bytes": 19796,
-        "triangles": 542
+        "bytes": 20160,
+        "triangles": 558
       },
       "lod2": {
-        "sourceHash": "557428fd16229a05",
+        "sourceHash": "1305963d9b8347f4",
         "buildVersion": 6,
-        "bytes": 4364,
+        "bytes": 4264,
         "triangles": 66,
         "cap": 600
       }
@@ -4064,8 +4064,8 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -21.9244441986084,
-          -9.536743306171047e-8,
+          -21.700000762939453,
+          -1.3424850703555613e-15,
           -16.75
         ],
         "max": [
@@ -4076,34 +4076,34 @@
       },
       "placement": {
         "anchor": [
-          4.882894208566497,
-          52.36299992888245
+          4.882893998003039,
+          52.3630001538405
         ],
         "altitudeMetres": 0,
         "modelRotationDegrees": 60.24849035185457,
         "facadeBearingDegrees": 150.24849035185457,
-        "scale": 1.0012279210984274
+        "scale": 1.006281825041728
       },
       "extent": {
-        "widthMetres": 44.68888854980469,
-        "heightMetres": 21.10000047683716,
+        "widthMetres": 44.46444511413574,
+        "heightMetres": 21.100000381469727,
         "depthMetres": 33.56561279296875,
         "depthCoverage": 0.9970620461029664
       },
-      "triangles": 8132,
-      "bytes": 98232,
+      "triangles": 8208,
+      "bytes": 99340,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ef419bc4b3082817",
+        "sourceHash": "f7eb7c6559566ef9",
         "buildVersion": 2,
-        "bytes": 28660,
-        "triangles": 1276
+        "bytes": 29072,
+        "triangles": 1290
       },
       "lod2": {
-        "sourceHash": "ef419bc4b3082817",
+        "sourceHash": "f7eb7c6559566ef9",
         "buildVersion": 6,
-        "bytes": 6900,
-        "triangles": 162
+        "bytes": 6544,
+        "triangles": 164
       }
     },
     "anne-frank-house": {
@@ -5377,7 +5377,7 @@
         "max": [
           21.387990951538086,
           30.899999618530273,
-          36.400760650634766
+          33.3746223449707
         ]
       },
       "placement": {
@@ -5391,25 +5391,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 69.04008865356445,
+        "widthMetres": 66.01395034790039,
         "heightMetres": 30.899999622106552,
         "depthMetres": 48.3765811920166,
         "depthCoverage": 1.3220687942778944
       },
       "triangles": 15072,
-      "bytes": 193588,
+      "bytes": 194344,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ad6f31e557e3e1a4",
+        "sourceHash": "d13f2d9facd54834",
         "buildVersion": 2,
-        "bytes": 51596,
-        "triangles": 2328
+        "bytes": 51832,
+        "triangles": 2329
       },
       "lod2": {
-        "sourceHash": "ad6f31e557e3e1a4",
+        "sourceHash": "d13f2d9facd54834",
         "buildVersion": 6,
-        "bytes": 9692,
-        "triangles": 301
+        "bytes": 9408,
+        "triangles": 300
       }
     },
     "pathe-city": {
