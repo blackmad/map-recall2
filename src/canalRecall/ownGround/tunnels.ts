@@ -148,6 +148,9 @@ export const TUNNEL_COLOURS = {
 /** Highways that are no way through a tunnel's portal for this purpose (indoor, vertical, or not built). */
 const NOT_A_ROAD = new Set(['steps', 'corridor', 'elevator', 'platform', 'proposed', 'construction', 'bus_stop', 'raceway', 'abandoned', 'disused', 'razed']);
 
+/** Open underpasses under rail embankments where OSM omits `tunnel=yes` on the road/busway (id -> min half-width, m). */
+const UNDERPASS_CUT_WAYS = new Map<number, number>([[143073718, 9.5]]); // Oostertoegang busway/tram underpass
+
 export const isTunnelTags = (t: Record<string, string>): boolean => !!t.tunnel && t.tunnel !== 'no' && t.tunnel !== 'building_passage' && t.tunnel !== 'culvert';
 const isBridgeTags = (t: Record<string, string>): boolean => !!t.bridge && t.bridge !== 'no';
 const roadLike = (t: Record<string, string>): boolean => !!t.highway && !NOT_A_ROAD.has(t.highway) && t.area !== 'yes';
@@ -614,7 +617,7 @@ export function cutWays(ways: readonly OsmWay[], project: (p: [number, number]) 
   for (const w of ways) {
     if (seen.has(w.id) || w.g.length < 2 || !roadLike(w.tags) || isBridgeTags(w.tags)) continue;
     seen.add(w.id);
-    out.push({ id: w.id, tags: w.tags, points: w.g.map(project), half: drawnHalfWidth(w.tags), tunnel: isTunnelTags(w.tags) });
+    out.push({ id: w.id, tags: w.tags, points: w.g.map(project), half: Math.max(drawnHalfWidth(w.tags), UNDERPASS_CUT_WAYS.get(w.id) ?? 0), tunnel: isTunnelTags(w.tags) || UNDERPASS_CUT_WAYS.has(w.id) });
   }
   return out;
 }
@@ -657,7 +660,7 @@ const lengthOf = (pts: readonly Vec2[]) => pts.reduce((a, p, i) => (i ? a + Math
  * relief just outside its two portals, and it opens where the relief over the run rises SLOT_MIN_EXCESS_M over it.
  */
 export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, boolean] }, ground: HeightFn, sanity?: { cover: readonly { ways: CutWay[]; points: Vec2[] }[]; median: boolean }): Cut | null {
-  if (!run.ends[0] || !run.ends[1] || !run.ways.every(w => rideableTags(w.tags))) return null;
+  if (!run.ends[0] || !run.ends[1] || !run.ways.every(w => rideableTags(w.tags) || UNDERPASS_CUT_WAYS.has(w.id))) return null;
   const L = lengthOf(run.points);
   if (L > SLOT_MAX_M || L < 4) return null;
   // The run on SLOT_EXT_M past each portal: the DTM smears the embankment's face over the road outside it.
