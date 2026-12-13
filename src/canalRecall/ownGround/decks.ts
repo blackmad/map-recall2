@@ -597,6 +597,58 @@ function flatRows(ring: readonly Vec2[], u: Vec2, height: HeightFn, overWater: W
 }
 
 /**
+ * Apron rings for any end of a flat-deck footprint that still sits over water (same bank reach as `flatDeckBody`),
+ * so the water mask's street channel (`deckRingsAround`) covers the extended bridge approaches too instead of cutting
+ * survey paving/park paths right over the apron (e.g. Vondelpark footbridges BRU2557 / BRU2551).
+ */
+export function flatDeckAprons(ring: readonly Vec2[], overWater: WaterTest, axis?: Vec2): Vec2[][] {
+  if (ring.length < 3) return [];
+  const u = axis ?? footprintAxis(ring).u, f = ringFrame(ring, u), { centre, v } = f;
+  const n = ring.length, len = f.along[1] - f.along[0];
+  if (!(len > 0.2)) return [];
+  const step = Math.max(1, len / 40), count = Math.max(2, Math.ceil(len / step));
+  let first: { c: Vec2; L: Vec2; R: Vec2 } | null = null, last: { c: Vec2; L: Vec2; R: Vec2 } | null = null;
+  for (let i = 0; i <= count; i++) {
+    const s = f.along[0] + 0.05 + (len - 0.1) * i / count, O: Vec2 = [centre[0] + u[0] * s, centre[1] + u[1] * s];
+    let t0 = Infinity, t1 = -Infinity;
+    for (let k = 0; k < n; k++) {
+      const a = ring[k], b = ring[(k + 1) % n];
+      const da = (a[0] - O[0]) * u[0] + (a[1] - O[1]) * u[1], db = (b[0] - O[0]) * u[0] + (b[1] - O[1]) * u[1];
+      if ((da > 0) === (db > 0) || da === db) continue;
+      const t = da / (da - db), x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, w = (x - O[0]) * v[0] + (y - O[1]) * v[1];
+      t0 = Math.min(t0, w); t1 = Math.max(t1, w);
+    }
+    if (!(t1 - t0 > 0.5)) continue;
+    const L: Vec2 = [O[0] + v[0] * t1, O[1] + v[1] * t1], R: Vec2 = [O[0] + v[0] * t0, O[1] + v[1] * t0];
+    const row = { c: [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2] as Vec2, L, R };
+    if (!first) first = row;
+    last = row;
+  }
+  if (!first || !last || first === last) return [];
+  const out: Vec2[][] = [];
+  for (const end of [0, 1] as const) {
+    const r = end === 0 ? first : last;
+    if (!overWater(r.c[0], r.c[1]) && !overWater(r.L[0], r.L[1]) && !overWater(r.R[0], r.R[1])) continue;
+    const dir = end === 0 ? -1 : 1, hw: Vec2 = [(r.L[0] - r.R[0]) / 2, (r.L[1] - r.R[1]) / 2];
+    let land = -1;
+    for (let d = 0.5; d <= DECK_REACH_MAX_M; d += 0.5) {
+      const cx = r.c[0] + u[0] * dir * d, cy = r.c[1] + u[1] * dir * d;
+      if (!overWater(cx, cy) && !overWater(cx + hw[0], cy + hw[1]) && !overWater(cx - hw[0], cy - hw[1])) { land = d; break; }
+    }
+    if (land < 0) continue;
+    // Overlap 0.2 m back into the footprint so the 1 m mask raster has no slit between ring and apron.
+    const back = -0.2, reach = land + ABUTMENT_DEPTH_M;
+    const L0: Vec2 = [r.L[0] + u[0] * dir * back, r.L[1] + u[1] * dir * back];
+    const R0: Vec2 = [r.R[0] + u[0] * dir * back, r.R[1] + u[1] * dir * back];
+    const R1: Vec2 = [r.R[0] + u[0] * dir * reach, r.R[1] + u[1] * dir * reach];
+    const L1: Vec2 = [r.L[0] + u[0] * dir * reach, r.L[1] + u[1] * dir * reach];
+    const cross = (R0[0] - L0[0]) * (L1[1] - L0[1]) - (R0[1] - L0[1]) * (L1[0] - L0[0]);
+    out.push(cross > 0 ? [L0, R0, R1, L1] : [L0, L1, R1, R0]);
+  }
+  return out;
+}
+
+/**
  * An unmeasured footprint (CCW ring, scene coords): its top draped on the
  * surface, and the kit's body over the stretch that crosses water (the
  * crossing axis `opts.axis`, from the bridge ways through it, else its long

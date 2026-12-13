@@ -94,7 +94,7 @@ export const pacer = (budgetMs = PACE_BUDGET_MS, step?: string): ((at?: string) 
 export const CUT_REACH_M = 600;
 /** Store phases that end a page slice as a step of their own (frameBudget.ts `close`, the ground-slice mark's id). */
 const CLOSING_PHASES: ReadonlySet<string> = new Set(['parse:osm', 'parse:parks', 'parse:roads', 'parse:marks', 'parse:rail', 'parse:courtyards', 'parse:openGround', 'parse:water', 'relief:insert', 'relief:synth', 'cuts:ways', 'decks:place']);
-import { deckReach, movableApproaches, pointInRing } from './decks.js';
+import { deckReach, flatDeckAprons, footprintAxis, movableApproaches, pointInRing } from './decks.js';
 import { prepareWays, isBridgeWay } from './streets.js';
 import { DIP_FOOT_REACH_M, DIP_MAX_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
 import { OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
@@ -1494,10 +1494,18 @@ export class GroundStore {
     // ends (user 2026-10-16, a Prinsengracht bridge). The reach is read off the water polygons (the mask is built from these rings).
     const wetAround = waterTest(waterAround.flatMap(g => g?.polygons ?? []), this.options.planShare !== false);
     const wetGround = this.options.wetGround === false ? [] : this.wetGroundOf(roadsAround[around.indexOf(key)] ?? null, waterAround, roadsAround);
+    const flatAprons = (rings: readonly Vec2[][]): Vec2[][] => rings.flatMap(ring => {
+      if (ring.length < 3) return [];
+      let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
+      for (const [rx, ry] of ring) { if (rx < bx0) bx0 = rx; if (rx > bx1) bx1 = rx; if (ry < by0) by0 = ry; if (ry > by1) by1 = ry; }
+      if (!near([bx0, by0, bx1, by1])) return [];
+      const through = bridgeLines.filter(l => l.some(q => pointInRing(ring, q[0], q[1])) || l.some((q, i) => i > 0 && pointInRing(ring, (q[0] + l[i - 1][0]) / 2, (q[1] + l[i - 1][1]) / 2)));
+      return flatDeckAprons(ring, wetAround, footprintAxis(ring, through).u);
+    });
     const deckRingsAround: Vec2[][] = [
       // Deterministic: the decks of the 3×3 (a store that prepared the neighbours also holds decks of cells beyond it).
       ...deckOrder((this.det ? around.flatMap(k => this.decks(k)) : this.surface.decks).filter(d => near(d.profile.bbox))).map(d => GroundSurface.footprint(d, this.options.deckEnds === false ? undefined : deckReach(d, wetAround, this.options.reachDeckWidth !== false).reach)),
-      ...around.flatMap(k => [...this.flatDecks(k), ...(k === key ? own : approaches(k)).map(a => a.ring)]),
+      ...around.flatMap(k => { const fl = this.flatDecks(k); return [...fl, ...flatAprons(fl), ...(k === key ? own : approaches(k)).map(a => a.ring)]; }),
       // Ground polygons standing over mapped water at street height (a plein over a canal: the Muntplein over the Singel,
       // wetGround.ts): decks too, so the water mask never cuts them (user 2026-10-30, water through the Muntplein).
       ...wetGround,
