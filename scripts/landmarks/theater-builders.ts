@@ -15,7 +15,14 @@ export function buildTheaterLandmark(id:string,w:number,d:number,b:BuildingTools
   // Measured rebuild 2026-12-01 (hall, Prinsengracht 471-473, 18.6 m front): felix-meritis-builder.ts.
   buildFelixMeritis(w,d,b);
  }else if(id==='kleine-komedie'){
-  box(0,0,0,width*.98,13.5,depth*.97,'brick');gable(0,13.5,0,width*.98,5,depth*.97,'slate');const z=front+.06;
+  // Stepped rear matching the 6-pand BAG footprint (0363100012171100 + side pands): main hall runs back to z=-10.35
+  // (world tz=-11.0 after fitted-bbox centring from front canopies) and a 5.8 m rear wing (tx=-5.9..-0.1) runs to z=-16.05,
+  // leaving the rear-left (escape-rembrandtplein) and rear-right (rembrandtplein-3-9-halvemaansteeg-9-21) corners clear.
+  const bodyW=width*.98,zFront=front,zBack=-10.2,bodyD=zFront-zBack,bodyZc=(zFront+zBack)/2;
+  const wingW=5.4,wingXc=-2.9,wingZ0=-16.05,wingD=zBack-wingZ0+.2;
+  box(0,0,bodyZc,bodyW,13.5,bodyD,'brick');gable(0,13.5,bodyZc,bodyW,5,bodyD,'slate');
+  box(wingXc,0,wingZ0+wingD/2,wingW,13.5,wingD,'brick');box(wingXc,13.5,wingZ0+wingD/2,wingW,.4,wingD,'slate');
+  const z=front+.06;
   for(const y of [.1,5.1,9.3,13.3])box(0,y,z,width,.25,.4,'stone');for(let i=0;i<6;i++){let x=(i-2.5)*width*.15;win(x,.5,z,2.1,3.8,true);win(x,5.6,z,2.05,3);win(x,9.8,z,2.05,2.5);}
   box(0,13.6,z,width+.4,.35,.7,'white');text('KLEINE KOMEDIE',0,4.3,z+.45,.22,'red');
   for(const x of [-width*.29,0,width*.29]){box(x,3.4,z+.5,2.8,.15,1.6,'glass');box(x,3.5,z+.5,2.9,.09,1.7,'frame');}
@@ -32,7 +39,13 @@ export function buildTheaterLandmark(id:string,w:number,d:number,b:BuildingTools
   // Before this lane the builder drew round-headed dark holes and a 10.6 m eave (the photo's cornice is at 12.3 m).
   // Walls and gables were `stone` until lane landmark-tone3-20261202, now `brick`.
   const wd=width*.98,zf=depth*.49,eave=12.3,s='stone' as C,brick='brick' as C,pane='glass' as C;
-  box(0,0,0,wd,eave,depth*.98,brick);
+  // Extruded brick body following the stepped BAG rear (0363100012168684) so the rear-left notch stays clear of
+  // max-euwe-centrum while preserving the full front (tz=+zf) and SE side wall (tx=-wd/2, tz=-4..+zf).
+  // Shape coords (tx, -tz) rotated by -PI/2 around X map (tx, -tz, 0..eave) -> (tx, 0..eave, tz).
+  {const planPts:[number,number][]=[[-wd/2,zf],[wd/2,zf],[wd/2,-21.7],[2.8,-17.0],[2.5,-13.6],[-1.4,-13.6],[-1.7,-9.8],[-5.8,-9.8],[-6.0,-6.2],[-12.7,-6.2],[-14.3,-5.4],[-wd/2,-3.8]];
+   const sh=new T.Shape(planPts.map(([px,pz])=>new T.Vector2(px,-pz)));
+   const bodyG=new T.ExtrudeGeometry(sh,{depth:eave,bevelEnabled:false});bodyG.rotateX(-Math.PI/2);add(bodyG,brick,0,0,0);
+   const capG=new T.ExtrudeGeometry(sh,{depth:.15,bevelEnabled:false});capG.rotateX(-Math.PI/2);add(capG,'slate',0,eave,0);}
   // Pavilions project 0.25 m; their wall runs up to the gable foot.
   for(const x of [-13.2,13.2])box(x,0,zf+.12,6.6,eave+.4,.25,brick);
   const zw=(x:number)=>Math.abs(x)>9.8?zf+.25:zf;
@@ -42,10 +55,10 @@ export function buildTheaterLandmark(id:string,w:number,d:number,b:BuildingTools
   // Cornice: frieze, modillions, corona.
   box(0,eave-.55,zf+.2,19.8,.3,.4,s);for(let x=-9.5;x<=9.5;x+=.95)box(x,eave-.25,zf+.33,.16,.22,.42,s);box(0,eave-.03,zf+.32,19.3,.34,.7,s);
   for(const x of [-13.2,13.2])box(x,eave-.1,zf+.4,7.1,.5,.5,s);
-  // Roof: pavilion gable roofs run back; the centre block carries a steep slate mansard (photo: 60 deg slope, dormers on it).
-  const rd=depth*.98;
-  for(const x of [-13.2,13.2]){const g=new T.Shape();g.moveTo(-3.3,0);g.lineTo(3.3,0);g.lineTo(0,6.1);g.closePath();add(new T.ExtrudeGeometry(g,{depth:rd,bevelEnabled:false}),'slate',x,eave,-rd/2);}
-  {const hh=rd/2,p=new T.Shape();p.moveTo(-hh,0);p.lineTo(hh,0);p.lineTo(hh-2.3,3.8);p.lineTo(-hh+2.3,3.8);p.closePath();const g=new T.ExtrudeGeometry(p,{depth:19.8,bevelEnabled:false});g.translate(0,0,-9.9);g.rotateY(Math.PI/2);add(g,'slate',0,eave,0);}
+  // Roof: pavilion gable roofs run back within their respective wings (left stops at tz=-4.5, right at tz=-19.5);
+  // the centre block carries a steep slate mansard stopping at tz=-6.6 so no roof overhangs the rear-left notch.
+  for(const [x,zRear] of [[-13.2,-4.0],[13.2,-19.5]] as const){const g=new T.Shape(),rLen=zf-zRear;g.moveTo(-3.3,0);g.lineTo(3.3,0);g.lineTo(0,6.1);g.closePath();add(new T.ExtrudeGeometry(g,{depth:rLen,bevelEnabled:false}),'slate',x,eave,zRear);}
+  {const mRear=-6.2,mLen=zf-mRear,hh=mLen/2,p=new T.Shape();p.moveTo(-hh,0);p.lineTo(hh,0);p.lineTo(hh-2.3,3.8);p.lineTo(-hh+2.3,3.8);p.closePath();const g=new T.ExtrudeGeometry(p,{depth:19.8,bevelEnabled:false});g.translate(0,0,-9.9);g.rotateY(Math.PI/2);add(g,'slate',0,eave,(zf+mRear)/2);}
   // A segmental relieving arch ring (stone-edged brick on the photo) with voussoir blocks and a keystone.
   const ring=(x:number,y:number,z:number,span:number,rise:number,t:number)=>{const R=(span*span/4+rise*rise)/(2*rise),cy=rise-R,th=Math.asin(Math.min(1,(span/2)/R)),a0=Math.PI/2-th,a1=Math.PI/2+th,sh=new T.Shape();
    sh.moveTo(Math.cos(a0)*R,cy+Math.sin(a0)*R);sh.absarc(0,cy,R,a0,a1,false);sh.lineTo(Math.cos(a1)*(R-t),cy+Math.sin(a1)*(R-t));sh.absarc(0,cy,R-t,a1,a0,true);sh.closePath();

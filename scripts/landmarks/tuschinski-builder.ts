@@ -336,12 +336,12 @@ export function buildTuschinski(b: BuildingTools) {
   const walls = new T.ExtrudeGeometry(shape, {depth: 19, bevelEnabled: false});
   walls.rotateX(Math.PI / 2); walls.translate(0, 19, 0); add(walls, 'stone');
   const roof = new T.ShapeGeometry(shape); roof.rotateX(Math.PI / 2); add(roof, 'slate', 0, 19.04, 0);
-  // Vetted original roof masses from museumKits: auditorium, foyer, rear stage. The foyer hip is 12 x 10 m and set 2 m further
-  // back than before (front edge ~5 m behind the facade): in every panorama the sky shows above the railing, never a roof.
-  for (const [lng, lat, len, wid] of [[4.894505, 52.366213, 30, 26], [4.894645, 52.366444, 12, 10]]) {
+  // Vetted original roof masses from museumKits: auditorium, foyer, rear stage, sized to stay inside the Tuschinski
+  // footprint ring (the earlier 30x26 auditorium hip and 12x10 foyer hip overhung the east wall into reguliersbreestraat-30-36).
+  for (const [lng, lat, len, wid] of [[4.894505, 52.366213, 20, 24], [4.894645, 52.366444, 10, 9]]) {
     const p = coordV([lng, lat]), v = [[-len / 2, 0, -wid / 2], [len / 2, 0, -wid / 2], [len / 2, 0, wid / 2], [-len / 2, 0, wid / 2], [0, 3, 0]], f = [0, 1, 4, 1, 2, 4, 2, 3, 4, 3, 0, 4], g = new T.BufferGeometry();
     g.setAttribute('position', new T.Float32BufferAttribute(f.flatMap(i => v[i]), 3)); g.computeVertexNormals(); g.rotateY(26.6 * Math.PI / 180); add(g, 'slate', p.x, 19, p.y);
   }
-  const stage = coordV([4.894405, 52.366062]); box(stage.x, 19, stage.y, 26, 5.2, 10, 'stone', -63.4 * Math.PI / 180); box(stage.x, 24.2, stage.y, 26, 0.8, 10, 'slate', -63.4 * Math.PI / 180);
+  const stage = coordV([4.894415, 52.366105]); box(stage.x, 19, stage.y, 19, 5.2, 9, 'stone', -63.4 * Math.PI / 180); box(stage.x, 24.2, stage.y, 19, 0.8, 9, 'slate', -63.4 * Math.PI / 180);
   buildTuschinskiFront(b);
 }
