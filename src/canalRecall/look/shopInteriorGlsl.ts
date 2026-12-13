@@ -73,21 +73,42 @@ void shopGoodsParallaxSample(vec2 atlasUv, float layer, out vec3 outCol, out flo
   float em = 0.08;
   if (tHit == tz) {
     vec2 backUv = cellOrg + clamp(hp.xy, vec2(0.025), vec2(0.975)) / grid;
-    col = texture(cells, vec3(backUv, layer)).rgb * 0.92;
+    float cornerAo = smoothstep(0.0, 0.14, min(min(hp.x, 1.0 - hp.x), min(hp.y, 1.0 - hp.y)));
+    col = texture(cells, vec3(backUv, layer)).rgb * 0.92 * mix(0.76, 1.0, cornerAo);
   } else if (tHit == tx) {
     // Clean neutral architectural plaster/wood side wall (no stretched edge stripes)
-    col = mix(vec3(0.32, 0.29, 0.26), vec3(0.22, 0.20, 0.18), df);
+    col = mix(vec3(0.32, 0.29, 0.26), vec3(0.20, 0.18, 0.16), df);
   } else if (dy > 0.0) {
-    col = mix(vec3(0.46, 0.44, 0.40), vec3(0.34, 0.32, 0.29), df);
+    col = mix(vec3(0.46, 0.44, 0.40), vec3(0.32, 0.30, 0.27), df);
     float strip = smoothstep(0.18, 0.02, abs(hp.x - 0.5)) * smoothstep(0.35, 0.08, abs(df - 0.5));
     col += vec3(1.0, 0.94, 0.80) * strip * 0.55;
     em += strip * 0.45;
   } else {
     float plank = mod(floor(hp.z * 6.0), 2.0);
-    col = mix(vec3(0.28, 0.23, 0.18), vec3(0.22, 0.18, 0.14), plank) * mix(1.0, 0.72, df);
+    col = mix(vec3(0.28, 0.23, 0.18), vec3(0.22, 0.18, 0.14), plank) * mix(1.0, 0.70, df);
+  }
+
+  // Mid-depth (z = 0.44 * roomDepth) display shelf & hanging pendant lamp plane
+  float tGoodsMid = (0.44 * roomDepth) / dz;
+  if (tGoodsMid < tHit) {
+    vec2 mp = uv + vec2(dx, dy) * tGoodsMid;
+    if (mp.x > 0.06 && mp.x < 0.94 && mp.y > 0.0 && mp.y < 0.24) {
+      float shelfEdge = smoothstep(0.24, 0.21, mp.y);
+      col = mix(col, col * vec3(0.74, 0.70, 0.66) + vec3(0.05, 0.04, 0.03), shelfEdge * 0.42);
+    }
+    if (mp.y > 0.74 && mp.y < 0.98) {
+      float lx = min(abs(mp.x - 0.28), abs(mp.x - 0.72));
+      float cord = smoothstep(0.012, 0.004, lx) * step(0.82, mp.y);
+      float shade = smoothstep(0.065, 0.045, length(vec2(lx, (mp.y - 0.79) * 1.4)));
+      float bulb = smoothstep(0.045, 0.012, length(vec2(lx, (mp.y - 0.77) * 1.3)));
+      col = mix(col, vec3(0.14, 0.13, 0.12), max(cord, shade) * 0.55);
+      col += vec3(1.0, 0.90, 0.70) * bulb * 0.45;
+      em += bulb * 0.50;
+    }
   }
 
   col *= mix(0.72, 1.0, smoothstep(1.0, 0.84, uv.y));
+  col *= mix(0.86, 1.0, smoothstep(0.0, 0.04, min(uv.x, 1.0 - uv.x)));
   float ndotv = clamp(dot(N, -V), 0.0, 1.0);
   float fresnel = 0.04 + 0.34 * pow(1.0 - ndotv, 4.0);
   vec3 skyRefl = mix(vec3(0.42, 0.41, 0.39), vec3(0.66, 0.74, 0.80), smoothstep(0.15, 0.92, uv.y));
@@ -149,8 +170,13 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   vec3 sampleCoord = vec3(cellOrg + localUv * 0.5, layer);
   vec3 roomCol = texture(cells, sampleCoord).rgb;
   float emMask = texture(masks, sampleCoord).g;
+  if (tHit == tz) {
+    float cornerAo = smoothstep(0.0, 0.14, min(min(hp.x, 1.0 - hp.x), min(hp.y, 1.0 - hp.y)));
+    roomCol *= mix(0.74, 1.0, cornerAo);
+  }
 
-  // Subtle mid-depth (z = 0.42 * roomDepth) architectural counter/display shadow plane
+  // Mid-depth (z = 0.42 * roomDepth) architectural counter/display + hanging pendant lamp plane
+  float midEm = 0.0;
   float tMid = (0.42 * roomDepth) / dz;
   if (tMid < tHit) {
     vec2 mp = clampedUv + vec2(dx, dy) * tMid;
@@ -158,13 +184,22 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
       float counterEdge = smoothstep(0.34, 0.31, mp.y);
       roomCol = mix(roomCol, roomCol * vec3(0.72, 0.68, 0.64) + vec3(0.06, 0.05, 0.04), counterEdge * 0.45);
     }
+    if (mp.y > 0.72 && mp.y < 0.98) {
+      float lx = min(abs(mp.x - 0.28), abs(mp.x - 0.72));
+      float cord = smoothstep(0.012, 0.004, lx) * step(0.81, mp.y);
+      float shade = smoothstep(0.068, 0.045, length(vec2(lx, (mp.y - 0.78) * 1.4)));
+      float bulb = smoothstep(0.048, 0.012, length(vec2(lx, (mp.y - 0.76) * 1.3))) * warmth;
+      roomCol = mix(roomCol, vec3(0.14, 0.13, 0.12), max(cord, shade) * 0.50);
+      roomCol += vec3(1.0, 0.90, 0.70) * bulb * 0.42;
+      midEm = bulb * 0.45;
+    }
   }
 
   // Depth falloff + subtle brand/room tint + warm interior lighting
   float depthShade = mix(1.0, 0.64, depthFrac);
   vec3 interior = roomCol * depthShade * mix(vec3(1.0), tintCol, 0.22) * (0.65 + 0.55 * warmth);
-  // Soft architectural lintel / awning shadow along the very top of the glass (replaces opaque grey REFLECT bars)
-  float lintelAo = mix(0.68, 1.0, smoothstep(1.0, 0.80, clampedUv.y));
+  // Soft architectural lintel / awning shadow & side frame AO along the glass perimeter
+  float lintelAo = mix(0.68, 1.0, smoothstep(1.0, 0.80, clampedUv.y)) * mix(0.86, 1.0, smoothstep(0.0, 0.04, min(clampedUv.x, 1.0 - clampedUv.x)));
   interior *= lintelAo;
 
   // Physical daytime Schlick Fresnel glass reflection (F0 = 0.04 -> 0.38 at grazing angles)
@@ -175,5 +210,5 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   float sheen = 0.04 * smoothstep(0.3, 0.9, clampedUv.y + 0.2 * clampedUv.x);
 
   outCol = mix(interior, skyRefl, fresnel) + vec3(sheen);
-  outEmissive = (emMask * (0.35 + 0.55 * warmth) + 0.06 * warmth) * (1.0 - fresnel);
+  outEmissive = ((emMask + midEm) * (0.35 + 0.55 * warmth) + 0.06 * warmth) * (1.0 - fresnel);
 }`;
