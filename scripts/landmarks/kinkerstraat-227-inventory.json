@@ -1,0 +1,106 @@
+{
+ "schemaVersion": 1,
+ "id": "kinkerstraat-227",
+ "pand": "0363100012078005",
+ "brief": "scripts/landmarks/kinkerstraat-227-brief.md",
+ "signature": [
+  "sawtooth-prows-and-recessed-bays",
+  "mint-blue-frames-and-penthouse",
+  "ground-arcade-columns",
+  "polychrome-banded-east-wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-159",
+   "bearing": 159,
+   "lengthM": 66.2,
+   "centre": [4.8649645, 52.3650605],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002787_pano_0000_002270",
+   "capturedAt": "2022-09-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "w01-south",
+     "kind": "window-shape",
+     "where": "tree-screened south rear elevation facing courtyard/playground",
+     "approxSizeM": [66.2, 15.0],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002787_pano_0000_002270",
+     "how": "zoned brick wall with regular white-framed windows matching storey heights"
+    }
+   ]
+  },
+  {
+   "tag": "w02-69",
+   "bearing": 69,
+   "lengthM": 27.4,
+   "centre": [4.865653, 52.3650665],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00196",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "polychrome-banded-east-wing",
+     "kind": "other",
+     "where": "Nicolaas Beetsstraat east elevation: alternating horizontal bands of ochre, pale cream, mauve-grey and brown brick across 4 storeys, 5 bays of wide white-framed windows, large ground daycare windows, and 5 projecting concrete roof beams",
+     "approxSizeM": [27.4, 13.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00196",
+     "how": "striped horizontal colour bands on w02-69 and w09-68, 5 bays of white-framed openings, and 5 projecting concrete roof beams"
+    }
+   ]
+  },
+  {
+   "tag": "w05-69",
+   "bearing": 69,
+   "lengthM": 12.9,
+   "centre": [4.8655505, 52.365288],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00201",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-339",
+   "bearing": 339,
+   "lengthM": 6.8,
+   "centre": [4.8650115, 52.365264],
+   "evidence": "photo",
+   "panoId": "2025_10_01_05_29_50_00192",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "sawtooth-prows-and-recessed-bays",
+     "kind": "window-shape",
+     "where": "entire Kinkerstraat front: six 6.7 m recessed bays alternating with seven 4.35 m projecting prows with central brick spines, mint-blue corner window frames and cream spandrel panels",
+     "approxSizeM": [68.0, 15.8],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00192",
+     "how": "recessedBayFront() on w10..w15 and prowFront() on w20, w23..w28 with central brick spines, cream ledges, and mint-blue frames"
+    },
+    {
+     "id": "mint-blue-frames-and-penthouse",
+     "kind": "other",
+     "where": "all Kinkerstraat upper storeys and set-back fourth storey: pale mint-blue window frames, corner balcony rails, and continuous mint-blue fourth-storey penthouse band",
+     "approxSizeM": [68.0, 12.0],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00192",
+     "how": "mint-blue frame colour across all Kinkerstraat windows, cream roof cornice band at y 12.0 m, and mint-blue setbackAbove penthouse"
+    },
+    {
+     "id": "ground-arcade-columns",
+     "kind": "colonnade",
+     "where": "entire Kinkerstraat ground floor: recessed dark-framed shopfronts behind concrete/brick arcade piers under the projecting prows",
+     "approxSizeM": [68.0, 3.6],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00192",
+     "how": "recessed shop openings flanking central concrete arcade piers on every bay and prow"
+    }
+   ]
+  }
+ ]
+}

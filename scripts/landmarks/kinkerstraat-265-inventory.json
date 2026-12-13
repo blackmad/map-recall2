@@ -1,0 +1,201 @@
+{
+ "schemaVersion": 1,
+ "id": "kinkerstraat-265",
+ "pand": "0363100012215185",
+ "brief": "scripts/landmarks/kinkerstraat-265-brief.md",
+ "signature": [
+  "curved-balcony-loggias",
+  "curtain-wall-flanks",
+  "top-ribbon-windows",
+  "ground-shop-arcade"
+ ],
+ "walls": [
+  {
+   "tag": "w01-339",
+   "bearing": 339,
+   "lengthM": 98.3,
+   "centre": [4.8635915, 52.364923],
+   "evidence": "photo",
+   "panoId": "2025_10_01_05_29_50_00213",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "curved-balcony-loggias",
+     "kind": "balcony-ironwork",
+     "where": "all six 16.4 m bay units, storeys 1-3: deep central loggia with curved brick first-floor parapet and two curved cantilevered concrete balconies with dark bar railings",
+     "approxSizeM": [5.2, 8.0],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00213",
+     "how": "bayUnitWins + bayUnitExtra: 1.5 m recessed loggia opening, curved grey-brick parapet at y 4.05 m, two roundedBalcony slabs with dark bar railings at y 7.35 and 10.15 m"
+    },
+    {
+     "id": "curtain-wall-flanks",
+     "kind": "window-shape",
+     "where": "left and right flanks of every loggia, storeys 1-3: three-storey white-framed glazed curtain-wall bays with blue-grey spandrel bands",
+     "approxSizeM": [4.0, 8.0],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00213",
+     "how": "bayUnitWins: three glass rows and two blue-grey spandrel rows per flank in white frames with horizontal frame rails"
+    },
+    {
+     "id": "top-ribbon-windows",
+     "kind": "window-shape",
+     "where": "fourth storey centred over every bay unit: wide continuous white-framed ribbon window",
+     "approxSizeM": [11.2, 1.5],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00213",
+     "how": "ribbon() across 11.2 m in white frames"
+    },
+    {
+     "id": "ground-shop-arcade",
+     "kind": "colonnade",
+     "where": "entire Kinkerstraat ground floor: glazed shopfront arcade (including HEMA 313) behind dark piers under a light concrete lintel beam",
+     "approxSizeM": [98.3, 3.9],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00213",
+     "how": "18 glazed shop bays + continuous concrete lintel band at y 3.55-3.95 m"
+    }
+   ]
+  },
+  {
+   "tag": "w02-249",
+   "bearing": 249,
+   "lengthM": 41.2,
+   "centre": [4.863001, 52.3645485],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00321",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w02-bays",
+     "kind": "balcony-ironwork",
+     "where": "Jan Pieter Heijestraat front: two curved-balcony loggia and curtain-wall bay units flanked by punched window columns over HEMA shopfront",
+     "approxSizeM": [41.2, 15.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00321",
+     "how": "same bayUnitWins + bayUnitExtra at s 10.3 and 27.2, plus punched columns at s 1.4, 36.8, 39.6"
+    }
+   ]
+  },
+  {
+   "tag": "w03-159",
+   "bearing": 159,
+   "lengthM": 40.8,
+   "centre": [4.8633895, 52.364443],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_01531",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03-bays",
+     "kind": "balcony-ironwork",
+     "where": "Borgerstraat front: two bay units + left punched column over closed brick ground floor with service bays",
+     "approxSizeM": [40.8, 15.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_01531",
+     "how": "bayUnitWins + bayUnitExtra at s 11.6 and 28.0 over service doors"
+    }
+   ]
+  },
+  {
+   "tag": "w04-159",
+   "bearing": 159,
+   "lengthM": 40.2,
+   "centre": [4.8638647, 52.3647961],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_01522",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "w04-rear",
+     "kind": "window-shape",
+     "where": "pale cream-grey brick courtyard facade with white-framed ribbon windows",
+     "approxSizeM": [40.2, 15.3],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_10-53-44_01522",
+     "how": "zoned pale-brick walls with white-framed ribbon windows on all storeys"
+    }
+   ]
+  },
+  {
+   "tag": "w05-339",
+   "bearing": 339,
+   "lengthM": 14.9,
+   "centre": [4.8636515, 52.3646185],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-159",
+   "bearing": 159,
+   "lengthM": 10.8,
+   "centre": [4.863736, 52.3645365],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_01526",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "w06-rear",
+     "kind": "window-shape",
+     "where": "pale cream-grey brick wing with white-framed ribbon windows",
+     "approxSizeM": [10.8, 15.3],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-31_10-53-44_01526",
+     "how": "zoned pale-brick wall with white-framed window bands"
+    }
+   ]
+  },
+  {
+   "tag": "w07-69",
+   "bearing": 69,
+   "lengthM": 9.5,
+   "centre": [4.8643555, 52.365028],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00355",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-69",
+   "bearing": 69,
+   "lengthM": 8.3,
+   "centre": [4.8635275, 52.3646285],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_01522",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-159",
+   "bearing": 159,
+   "lengthM": 8.1,
+   "centre": [4.8636161, 52.36469],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_01527",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-69",
+   "bearing": 69,
+   "lengthM": 4.8,
+   "centre": [4.8636032, 52.36471],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": []
+  }
+ ]
+}

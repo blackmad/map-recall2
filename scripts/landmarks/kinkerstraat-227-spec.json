@@ -1,0 +1,31 @@
+{
+ "id": "kinkerstraat-227",
+ "name": "Kinkerstraat 227-263 (1983 sawtooth arcade block)",
+ "category": "ordinary",
+ "heightMetres": 16,
+ "galleryView": {
+  "yawDeg": -25,
+  "pitchDeg": 16
+ },
+ "bagYear": 1983,
+ "surveyedSource": "BAG pand 0363100012078005 via bag-shell-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2025-06-30, 2025-07-31, 2025-10-01).",
+ "identity": {
+  "addresses": "Kinkerstraat 227-263 / Nicolaas Beetsstraat (pand 0363100012078005)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8d5846",
+  "blue": "#9ec2c4",
+  "stone": "#dedcd2",
+  "concrete": "#aba99f",
+  "frame": "#e9ece8",
+  "ochre": "#c2a866",
+  "greyBrick": "#9a8f8c",
+  "dark": "#2d3234",
+  "slate": "#575a5c"
+ },
+ "attribution": {
+  "title": "Kinkerstraat 227-263 (1983 housing-over-shops arcade block)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

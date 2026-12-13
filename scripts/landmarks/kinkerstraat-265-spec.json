@@ -1,0 +1,30 @@
+{
+ "id": "kinkerstraat-265",
+ "name": "Kinkerstraat 265-313 (HEMA / curved-balcony block, 1992)",
+ "category": "ordinary",
+ "heightMetres": 16,
+ "galleryView": {
+  "yawDeg": -25,
+  "pitchDeg": 16
+ },
+ "bagYear": 1992,
+ "surveyedSource": "BAG panden 0363100012215185, 0363100012126730, 0363100012093995 merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2025-06-30, 2025-07-31, 2025-10-01).",
+ "identity": {
+  "addresses": "Kinkerstraat 265-313 / Jan Pieter Heijestraat / Borgerstraat (panden 0363100012215185, 0363100012126730, 0363100012093995)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "greyBrick": "#848680",
+  "stone": "#b9bab0",
+  "concrete": "#9c9d96",
+  "frame": "#eceee8",
+  "blue": "#6a7b89",
+  "dark": "#2c2f32",
+  "slate": "#525558",
+  "red": "#c43b31"
+ },
+ "attribution": {
+  "title": "Kinkerstraat 265-313 (1992 housing-over-shops block)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

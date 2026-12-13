@@ -1,0 +1,29 @@
+{
+ "id": "kinkerstraat-109",
+ "name": "Kinkerstraat 109-161 (1989 arcade & curved drum block)",
+ "category": "ordinary",
+ "heightMetres": 16.5,
+ "galleryView": {
+  "yawDeg": -25,
+  "pitchDeg": 16
+ },
+ "bagYear": 1989,
+ "surveyedSource": "BAG panden 0363100012149986..0363100012079593 (13 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2025-06-30, 2025-07-31).",
+ "identity": {
+  "addresses": "Kinkerstraat 109-161 / Tollensstraat (13 BAG panden)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6d5d52",
+  "concrete": "#92948f",
+  "stone": "#dfdfd6",
+  "frame": "#eaede8",
+  "blue": "#84a5b6",
+  "dark": "#2d3033",
+  "slate": "#525558"
+ },
+ "attribution": {
+  "title": "Kinkerstraat 109-161 (1989 two-storey arcade housing block)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

@@ -66,8 +66,10 @@ if (at >= 0) {
   const end = text.indexOf('\n }', start + 3) + 3;
   text = text.slice(0, start + 1) + body + text.slice(end);
 } else {
-  const close = text.lastIndexOf('\n }');
-  text = text.slice(0, close + 3) + ',\n' + body + text.slice(close + 3);
+  const m = /\n {1,2}\}(?=\s*\]\s*$)/.exec(text);
+  if (!m) throw new Error('catalogue-entry-from-shell: could not locate closing entry');
+  const endPos = m.index + m[0].length;
+  text = text.slice(0, endPos) + ',\n' + body + text.slice(endPos);
 }
 JSON.parse(text);
 fs.writeFileSync(cat, text);

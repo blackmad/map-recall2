@@ -1,0 +1,29 @@
+{
+ "id": "kinkerstraat-173",
+ "name": "Kinkerstraat 173-225 (1982 arcade & cream penthouse block)",
+ "category": "ordinary",
+ "heightMetres": 16,
+ "galleryView": {
+  "yawDeg": -25,
+  "pitchDeg": 16
+ },
+ "bagYear": 1982,
+ "surveyedSource": "BAG panden 0363100012148565..0363100012131204 (10 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2025-06-30, 2025-07-31).",
+ "identity": {
+  "addresses": "Kinkerstraat 173-225 / Ten Katestraat / Nicolaas Beetsstraat (10 BAG panden)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7c5c4e",
+  "stone": "#e4e3d8",
+  "concrete": "#a2a49c",
+  "frame": "#eeefe6",
+  "red": "#7b3940",
+  "dark": "#2d3033",
+  "slate": "#55585a"
+ },
+ "attribution": {
+  "title": "Kinkerstraat 173-225 (1982 arcade housing block with cream penthouse pavilions)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

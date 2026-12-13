@@ -1,0 +1,149 @@
+{
+ "schemaVersion": 1,
+ "id": "kinkerstraat-173",
+ "pand": "0363100012148565",
+ "brief": "scripts/landmarks/kinkerstraat-173-brief.md",
+ "signature": [
+  "cream-penthouse-pavilions",
+  "set-back-cream-top-storey",
+  "ground-shop-arcade",
+  "hooded-brick-window-groups"
+ ],
+ "walls": [
+  {
+   "tag": "w02-339",
+   "bearing": 339,
+   "lengthM": 43.9,
+   "centre": [4.866967, 52.365737],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00388",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "cream-penthouse-pavilions",
+     "kind": "tower",
+     "where": "three projecting cream penthouse pavilions per 44 m wing (six total along Kinkerstraat): cream-clad upper box over a projecting cream ledge, burgundy-red central panel between two glazed doors, overhanging white cornice, and paired concrete roof hoist beams",
+     "approxSizeM": [6.4, 3.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00388",
+     "how": "penthousePavilion() in extra() at each pavilion centre on w02-339 and w03-339"
+    },
+    {
+     "id": "set-back-cream-top-storey",
+     "kind": "other",
+     "where": "entire fourth storey behind the main brick parapet: pale cream cladding with ribbon windows",
+     "approxSizeM": [110.0, 2.2],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00388",
+     "how": "setbackAbove 12.6 with setbackColour cream and ribbon windows in zone()"
+    },
+    {
+     "id": "ground-shop-arcade",
+     "kind": "colonnade",
+     "where": "entire Kinkerstraat ground floor: recessed dark-framed shopfronts behind concrete piers under a continuous grey concrete lintel beam",
+     "approxSizeM": [110.0, 3.9],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00388",
+     "how": "recessed shop bays + continuous concrete lintel band at y 3.55-3.95 m"
+    },
+    {
+     "id": "hooded-brick-window-groups",
+     "kind": "window-shape",
+     "where": "storeys 1-3 across w02-339 and w03-339: warm brown-red brick with alternating triple (wide-narrow-wide) and paired window groups under cream projecting lintel hoods",
+     "approxSizeM": [43.9, 8.6],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00388",
+     "how": "measured rhythmic window groups + projecting cream lintel hoods in extra()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-339",
+   "bearing": 339,
+   "lengthM": 43.8,
+   "centre": [4.8662275, 52.365559],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00378",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "w03-mirror-wing",
+     "kind": "tower",
+     "where": "west 43.8 m Kinkerstraat wing matching w02-339 with three cream penthouse pavilions, hooded brick window groups, and shop arcade",
+     "approxSizeM": [43.8, 15.4],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00378",
+     "how": "same mainWingFront() helper with 3 penthouse pavilions"
+    }
+   ]
+  },
+  {
+   "tag": "w01-159",
+   "bearing": 159,
+   "lengthM": 98.4,
+   "centre": [4.8667047, 52.3654807],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00098",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-69",
+   "bearing": 69,
+   "lengthM": 28.1,
+   "centre": [4.867563, 52.3657455],
+   "evidence": "photo",
+   "panoId": "b_20241211_0838_Track43_Sphere_00046",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-249",
+   "bearing": 249,
+   "lengthM": 24.0,
+   "centre": [4.8657704, 52.3653335],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00200",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w06-339",
+   "bearing": 339,
+   "lengthM": 11.4,
+   "centre": [4.8674105, 52.365844],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00394",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-339",
+   "bearing": 339,
+   "lengthM": 11.3,
+   "centre": [4.8657835, 52.3654525],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00372",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-339",
+   "bearing": 339,
+   "lengthM": 10.3,
+   "centre": [4.866602, 52.365641],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00384",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  }
+ ]
+}
