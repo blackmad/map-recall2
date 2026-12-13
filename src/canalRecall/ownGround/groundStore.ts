@@ -17,7 +17,7 @@ import { ChangeLog } from './changeLog.js';
 import { trialOn, type GroundTrialFlags } from './groundFixes.js';
 import { lngLatToRd } from '../facade/rdNew.js';
 import { cellKey, localToLngLat, validateIndex, type BridgeExtract, type ElevationIndex, type WaterCell } from '../elevation/elevationData.js';
-import { DRY_OVERPASSES, dryOverpassProfile, isDryOverpass } from './dryOverpasses.js';
+import { DRY_OVERPASSES, dryOverpassProfile, isDryOverpass, isDryOverpassReplaced } from './dryOverpasses.js';
 import { decodeFallback, decodeProfile, type DeckProfile } from '../elevation/bridgeDeck.js';
 import { applyLocalToRdInto, extendTile, fitLocalToRd, GroundField, readGroundTile, tileKey, type GroundIndex } from './heightField.js';
 import { GroundSurface, type DeckSurface, type Vec2 } from './surface.js';
@@ -474,7 +474,11 @@ export class GroundStore {
     const quant = elevation.quantization.xy, size = elevation.cellSizeM;
     const cellOf = (x: number, y: number) => cellKey(Math.floor(x * quant / size), Math.floor(y * quant / size));
     this.measuredByCell = new Map();
-    for (const b of bridges.measured) { const k = cellOf(b.p[0], b.p[1]); (this.measuredByCell.get(k) ?? this.measuredByCell.set(k, []).get(k)!).push(b); }
+    for (const b of bridges.measured) {
+      if (this.options.wayEnds !== false && isDryOverpassReplaced(b.id)) continue;
+      const k = cellOf(b.p[0], b.p[1]);
+      (this.measuredByCell.get(k) ?? this.measuredByCell.set(k, []).get(k)!).push(b);
+    }
     this.fallbackByCell = new Map();
     for (const b of bridges.fallback) { const k = cellOf(b.ring[0], b.ring[1]); (this.fallbackByCell.get(k) ?? this.fallbackByCell.set(k, []).get(k)!).push(b); }
     this.boatsByCell = new Map();
@@ -929,7 +933,9 @@ export class GroundStore {
     // Each polygon with its box: a station tests only the polygons around it.
     const wet = waterTest(waters.flatMap(w => w?.polygons ?? []), this.options.planShare !== false);
     const claimed = this.claimedBy(around);
-    const ways = this.det ? this.wayDeckComponents(osms, [x0 - pad, y0 - pad, x1 + pad, y1 + pad], [x0, y0, x1, y1]) : bridgeWayInputs(osms, id => this.wayDeckIds.has(id), [x0 - pad, y0 - pad, x1 + pad, y1 + pad]);
+    const wayEnds = this.options.wayEnds !== false;
+    const rawWays = this.det ? this.wayDeckComponents(osms, [x0 - pad, y0 - pad, x1 + pad, y1 + pad], [x0, y0, x1, y1]) : bridgeWayInputs(osms, id => this.wayDeckIds.has(id), [x0 - pad, y0 - pad, x1 + pad, y1 + pad]);
+    const ways = wayEnds ? rawWays.filter(w => !isDryOverpassReplaced(`OSM${w.id}`)) : rawWays;
     pageFrameBudget()?.close('waydecks-setup');
     // A component may reach past this cell's relief pad: its relief too, so the answer does not depend on what else is loaded.
     if (this.det && ways.length) {
@@ -942,7 +948,7 @@ export class GroundStore {
     await pace();
     const crossings: ReturnType<typeof wayDeckCrossing>[] = [];
     // wayEnds: holes from the way's end nodes; a claim by a flat footprint alone may take an overFlat deck (hard: the measured decks' claim).
-    const wayEnds = this.options.wayEnds !== false, hard = wayEnds ? this.claimedBy(around, false) : undefined;
+    const hard = wayEnds ? this.claimedBy(around, false) : undefined;
     const climb = this.options.bankClimb !== false ? { hole: this.options.holeClimb !== false, bank: true, ...(wayEnds ? { ends: true, hard } : {}) } : this.options.holeClimb !== false;
     for (const w of chained) { crossings.push(wayDeckCrossing(w, wet, claimed, ground, climb)); pageFrameBudget()?.close('waydecks-crossing'); await pace(); }
     const { profiles, covered } = groupWayDecks(crossings, wet, ground, climb), dry = new Set<DeckProfile>();
