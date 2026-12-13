@@ -824,7 +824,7 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${e?"float house, float paneM, ":
     } else {
       rGain = 0.85 - 0.30 * df;
     }
-    roomC *= vec3(rGain) + rWarm;
+    roomC = roomC * rGain + rWarm * 0.14;
   }`:""}
   vec3 o = mix(roomC, env, R);
   if (s < cs${e?` && paneM <= ${Be(n.coverMaxM)}`:""}) {

@@ -502,9 +502,9 @@ function glassViewRoomShade(
   } else {
     gain = 0.85 - 0.30 * df;
   }
-  out[0] = I[0] * (gain + warmR);
-  out[1] = I[1] * (gain + warmG);
-  out[2] = I[2] * (gain + warmB);
+  out[0] = I[0] * gain + warmR * 0.14;
+  out[1] = I[1] * gain + warmG * 0.14;
+  out[2] = I[2] * gain + warmB * 0.14;
 }
 
 /**
@@ -666,7 +666,7 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float 
     } else {
       rGain = 0.85 - 0.30 * df;
     }
-    roomC *= vec3(rGain) + rWarm;
+    roomC = roomC * rGain + rWarm * 0.14;
   }` : ''}
   vec3 o = mix(roomC, env, R);
   if (s < cs${coherent ? ` && paneM <= ${f(P.coverMaxM)}` : ''}) {
