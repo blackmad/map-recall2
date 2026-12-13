@@ -1,5 +1,5 @@
 {
-  "toolchain": "d7d3ac6660a39a6e2a069b7c7601ede1425c2dfabf649be435c232348fdc26e8",
+  "toolchain": "8fd98eb10d29d55b3288fee884766e79b05fe3f0ab836f10b42a4878b7f145d8",
   "models": {
     "abn-amro-hoofdkantoor": "a2bf839fb604c5596d68667f5550b52b9128f10bab69f585ce9d4ddbf90eb04d",
     "academie-theater-dans": "62f33256f5850e38cb25cc0d0088b439af30a71406639a2c650a177f4d45a031",
@@ -668,14 +668,14 @@
     "schreierstoren": "0db8fdf0493c2065bc99c5c200d6a1ba45b95ff9be64e7c572a3fcd7bf7b6f29",
     "schutterstoren": "985ebd236a3da80bf3e9685f70eec9e7c6732d68e541f4f3c60a1487dd10412e",
     "sea-palace": "7128d4777527aa04059df8b505cb57818e9bc87fd7881f50396ed6262c6f5aeb",
-    "sexmuseum-venustempel": "88bf892ff727fdf52024a3f4961b14c0e8b14581ed952cb4457e5a9c3a0b4358",
+    "sexmuseum-venustempel": "417ca91e6999868e55d2547bb7f1ac93d770374ed26e4038244d13e9b8051145",
     "shell-technology-centre": "b19df12b617592c7ce1a751a8fdbe4ef2fad80539a9d8b04e2d6cacb6a0c066f",
     "silodam": "34d56e38c3b7c3c5af46ded8d79c4b2c7d84db2ab2ec8284e3fb58b8382324ef",
     "singel-162-182": "ac778230b73a478fba6f193928c05dd890060779bdcddbe6b54a6ce55c2dc16c",
     "singel-184-208": "7cb7b32b9fd6d288bf860bd303a0260e50c2fdaf95d4065e24dd0b3a58e3903c",
     "singel-20-34": "f6abe1c5adc05dcd52c07f24a6405c12e9e1d50d9d85c2afddfe04d2021766d9",
     "singelkerk": "73da738626153a45329598ed229f461ca6e0e57e2129baff7a304f33862ddbe1",
-    "sint-agneskerk": "6c6e082e9b9263b179307f02e541296f39bbe4eb5a4d33151d62e0e8a38b3071",
+    "sint-agneskerk": "58466f19678eaed9a34c58cfe95b5390ff383d4305a048019024bc1055af43f9",
     "sint-jacob-plantage": "80665a42a95195590e15614ff379addb6d64d41dc797741de66f7b03ff8bcaf5",
     "sint-jorishof": "96176745e52d0dc7250b8ac4a6df8e1c058e937a5908b62bb0ccdeed9291a65a",
     "sint-nicolaas": "fe50543ed7b97dfaa8df3bc14a1ecb25d90946a7390c4e506fb1f05343737647",

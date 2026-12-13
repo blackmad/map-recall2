@@ -24,6 +24,7 @@ import {
 import type { DeckSurface, HeightFn, Vec2 } from './surface.js';
 import { sideWidths } from '../elevation/bridgeDeck.js';
 import { waterOutside, type CrossingTest } from './railingRuns.js';
+import { dryOverpassFacts, isDryOverpass } from './dryOverpasses.js';
 import { HOLE_M } from './wayDecks.js';
 /** How far outside a way deck's edge over a hole the drop is looked for (past the deck's DECK_BLEND_M). */
 export const HOLE_DROP_PROBE_M = 1.5;
@@ -288,10 +289,10 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     const zAt = (q: Vec2, w: number) => (!height ? z : w > hw + 0.01 ? Math.max(z, height(q[0], q[1])) : height(q[0], q[1]));
     return { s: p.s[i], c: [p.x[i], p.y[i]], n, L, R, z, zL: zAt(L, hl), zR: zAt(R, hr),
       water: overWater(p.x[i], p.y[i]), wL: overWater(L[0], L[1]), wR: overWater(R[0], R[1]), gL: ground(L[0], L[1]), gR: ground(R[0], R[1]),
-      // Over a hole past a way deck's water (wayDecks.ts HOLE_M: an underpass, its ramps) an edge with a drop outside it
-      // (the riding surface HOLE_DROP_PROBE_M out more than HOLE_M under the deck) takes a parapet, as over the water; an
-      // edge beside another deck at its level (a dual carriageway's other half) does not.
-      ...(p.under?.some(([a, b]) => p.s[i] >= a - 1e-6 && p.s[i] <= b + 1e-6) && height
+      // Over a hole past a way deck's water (wayDecks.ts HOLE_M: an underpass, its ramps) or a dry overpass
+      // (dryOverpasses.ts), an edge with a drop outside it takes a parapet, as over the water; an edge beside
+      // another deck at its level does not.
+      ...((isDryOverpass(p.id) || p.under?.some(([a, b]) => p.s[i] >= a - 1e-6 && p.s[i] <= b + 1e-6)) && height
         ? { oL: height(L[0] + n[0] * HOLE_DROP_PROBE_M, L[1] + n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M, oR: height(R[0] - n[0] * HOLE_DROP_PROBE_M, R[1] - n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M }
         : waterOutside(L, R, n, overWater, plein)) };
   });
@@ -303,6 +304,15 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     if (last && k > 0 && rows[k - 1].water) last[1] = rows[k].s; else runs.push([rows[k].s, rows[k].s]);
   }
   let spans: [number, number][] = p.water ? [[Math.max(p.water[0], rows[0].s), Math.min(p.water[1], rows[rows.length - 1].s)]] : runs;
+  let floorZ = waterZ;
+  if (!spans.length && p.under?.length) {
+    spans = p.under.map(([a, b]): [number, number] => [Math.max(a, rows[0].s), Math.min(b, rows[rows.length - 1].s)]).filter(([a, b]) => b > a);
+    let minG = Infinity;
+    for (const r of rows) {
+      if (spans.some(([a, b]) => r.s >= a - 1 && r.s <= b + 1)) minG = Math.min(minG, r.gL, r.gR, ground(r.c[0], r.c[1]));
+    }
+    if (Number.isFinite(minG)) floorZ = minG;
+  }
   const hint = registerHint(p.id);
   const onSpan = idx.filter(i => p.s[i] >= p.deck[0] && p.s[i] <= p.deck[1]);
   // No water measured or mapped under a humped deck: the water polygon stops at the bridge (BRU0016, the
@@ -314,8 +324,9 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   const roadWidths = onSpan.map(i => 2 * p.halfWidth[i]).sort((a, b) => a - b), width = roadWidths[roadWidths.length >> 1] ?? 2 * p.halfWidth[idx[0]];
   const hump = Math.max(0, ...onSpan.map(i => p.h[i])), waterM = spans.reduce((s, [a, b]) => s + Math.max(0, b - a), 0);
   const flush = isFlushDeck(deck, onSpan), material = materialOf(p.family, hint);
-  const mouth = canalMouth(deck, flush, width, hint, widths);
-  const facts = mouth ? mouthFacts(bridgeFacts(p.id), material === 'masonry', waterM) : bridgeFacts(p.id);
+  const mouth = !isDryOverpass(p.id) && canalMouth(deck, flush, width, hint, widths);
+  const baseFacts = dryOverpassFacts(p.id) ?? bridgeFacts(p.id);
+  const facts = mouth ? mouthFacts(baseFacts, material === 'masonry', waterM) : baseFacts;
   // beltArches (bridgeBelt.ts, feedback fd835ca9 Hennetjesbrug): the classic-deck arch rule holds inside the belt only.
   const mid = rows[rows.length >> 1].c;
   const kind = measuredKind(p.family, width, hump, waterM, hint, facts, trial.beltArches ? insideBelt(mid[0], mid[1]) : undefined);
@@ -323,7 +334,7 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   // classicSpan (lane street-leftovers-20261211, feedback fd835ca9): a classic deck the belt rule turned from an arch into a
   // girder spans its water in one, as the 19th/early-20th-century steel decks outside the belt do (the Hennetjesbrug BRU0179).
   const oneSpan = !!trial.classicSpan && kind === 'girder' && waterM <= CLASSIC_ONE_SPAN_M && measuredKind(p.family, width, hump, waterM, hint, facts) === 'arch';
-  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, parapet: [p.deck[0], p.deck[1]], spans, waterZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
+  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
   info?.push({ id: p.id, kind, triangles: k.triangles, level: k.level, railingPosts: k.railingPosts, piers: k.piers, arches: k.arches, abutments: k.abutments, lamps: k.lamps, topRows: idx.length, ...(mouth ? { mouth } : {}), ...(sides ? { parapetSides: sides } : {}) });
   return mesh;
 }

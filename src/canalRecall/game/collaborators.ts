@@ -306,6 +306,8 @@ export interface VectorMap {
     activeName: string, activeSegmentIndex: number,
     /** The route line, when shown: the highlight follows its same-name way. */
     routePath?: readonly WorldPoint[] | null,
+    /** False in Free Ride: the track's finishPoint is plumbing and must not draw the destination disc. */
+    showDestination?: boolean,
   ): void;
   /** Paint the just-answered street's name on the road; null clears it. */
   setAnsweredStreetName?(track: Track, loader: OsmLoader, stamp: { name: string; segmentIndex: number; correct: boolean } | null, rider?: Readonly<{ x: number; y: number; angle: number }>): void;

@@ -1657,10 +1657,10 @@ export class OwnGround {
   // ------------------------------------------------------------------ surface queries
 
   /** Riding-surface height (scene z, metres above +1.37 NAP ≈ the old street level) under a lng/lat. */
-  heightAt(lngLat: LngLat): number {
+  heightAt(lngLat: LngLat, heading?: Vec2): number {
     if (!this.ready) return 0;
     const [x, y] = toLocal(lngLat[0], lngLat[1]);
-    return this.store.surface.height(x, y);
+    return heading ? this.store.surface.heightForHeading(x, y, heading) : this.store.surface.height(x, y);
   }
 
   /** Relief only (no decks) under a lng/lat, or undefined while it is not resident. */
@@ -1852,7 +1852,7 @@ export class OwnGround {
     const dir: Vec2 = [Math.cos(angle), -Math.sin(angle)];
     const wheelbase = contacts ? Math.abs(contacts[1] - contacts[0]) : 1.2;
     const mid = contacts ? (contacts[0] + contacts[1]) / 2 : 0;
-    const pose = surfaceRiderPose(this.store.surface.height, x + dir[0] * mid, y + dir[1] * mid, dir, wheelbase || 1.2);
+    const pose = surfaceRiderPose((px, py) => this.store.surface.heightForHeading(px, py, dir), x + dir[0] * mid, y + dir[1] * mid, dir, wheelbase || 1.2);
     return { heightM: pose.z, pitch: pose.pitch };
   }
 

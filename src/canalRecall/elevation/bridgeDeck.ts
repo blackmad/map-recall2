@@ -74,6 +74,8 @@ export interface DeckProfile {
   caps?: { left: Float64Array; right: Float64Array };
   /** Way decks only (ownGround/wayDecks.ts HOLE_M): station ranges past the water over a hole in the relief (an underpass, its ramps). */
   under?: [number, number][];
+  /** Dry overpasses (ownGround/dryOverpasses.ts): measured floor z (scene m) under the `under` span, capping the AHN DTM's interpolation saddle. */
+  underFloorZ?: number;
   /**
    * Per lateral column the stations of a hole range the survey draws at ground level running on from the deck end: the
    * deck's own carriageway and verges, which keep the deck's lift under holeStreets (ownGround/bridgeGaps.ts holeCarry,

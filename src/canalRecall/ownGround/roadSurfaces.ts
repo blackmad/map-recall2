@@ -817,7 +817,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const carry = input.bridgeCarry === true && !far;
   /** redDedupe: the fietspad's bounded float, the pavement cut under it. */
   const redOwn = input.redDedupe === true;
-  const carryIn: CarryInput = { land: landHeight, deck: deckHeight, overWater: input.overWater, carried: (x, y) => !!deckSurface([x, y]) };
+  const carryIn: CarryInput = { land: streetHeight, deck: deckHeight, overWater: input.overWater, carried: (x, y) => !!deckSurface([x, y]) };
   const decisions = new Map<number, { d: DeckDecision; before: readonly number[] | null }>();
   const decide = (k: number) => {
     let e = decisions.get(k);

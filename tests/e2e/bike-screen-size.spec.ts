@@ -22,9 +22,9 @@ test('the chase bike takes a similar share of the screen on desktop and phone', 
     const map = g.vectorMap.camera;
     const metresPerPx = 156543.03392 * Math.cos(map.center().lat * Math.PI / 180) / 2 ** map.zoom();
     const bike = g.vectorMap._playerBike;
-    const lengthM = 2.15 * bike.options.gameScale * bike.viewportScale();
+    const lengthM = 2.15 * bike.options.gameScale * bike.viewportScale() * (bike.zoomScale || 1);
     return lengthM / metresPerPx / Math.min(innerWidth, innerHeight);
   });
-  expect(share, 'bike length as a share of the viewport short side').toBeGreaterThan(0.04);
-  expect(share).toBeLessThan(0.08);
+  expect(share, 'bike length as a share of the viewport short side').toBeGreaterThan(0.02);
+  expect(share).toBeLessThan(0.06);
 });

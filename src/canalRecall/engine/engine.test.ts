@@ -657,3 +657,30 @@ test('FrameHost clear guard (#216): every frame clears with the sky at alpha 1 a
   off.host.redraw();
   assert.deepEqual(off.clears.at(-1)!.colour, [0, 0, 0, 0], '?skyClear=0: the old behaviour clears to transparent after a reset');
 });
+
+test('setStreetHighlights: showDestination=false clears and hides the ground destination disc (Free Ride)', async () => {
+  const { OwnWorldView } = await import('./ownWorldView');
+  const calls: Array<[number, number] | null> = [];
+  const fake: any = {
+    ready: true,
+    activeStreetKey: '',
+    activeStreetRoute: null,
+    destinationKey: '',
+    ownGroundState: { highlight: null, destination: null },
+    _ownGround: {
+      setHighlight() {},
+      setDestination(d: [number, number] | null) { calls.push(d); },
+    },
+  };
+  const track = { isOpenTrack: true, finishPoint: { x: 10, y: 20 }, segments: [] };
+  const loader: any = { worldToLngLat: (x: number, y: number) => [4.89 + x * 1e-5, 52.37 + y * 1e-5] };
+
+  OwnWorldView.prototype.setStreetHighlights.call(fake, track, loader, new Set(), '', -1, null);
+  assert.ok(fake.ownGroundState.destination !== null, 'normal ride sets the destination disc');
+  assert.equal(calls.length, 1);
+
+  OwnWorldView.prototype.setStreetHighlights.call(fake, track, loader, new Set(), '', -1, null, false);
+  assert.equal(fake.ownGroundState.destination, null, 'Free Ride clears the destination disc');
+  assert.equal(fake.destinationKey, '');
+  assert.equal(calls.at(-1), null);
+});

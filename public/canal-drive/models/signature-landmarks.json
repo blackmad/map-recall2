@@ -12104,9 +12104,9 @@
           -19.332735061645508
         ],
         "max": [
-          7.360000133514404,
+          7.260033130645752,
           18.219999313354492,
-          20.186845779418945
+          20.186689376831055
         ]
       },
       "placement": {
@@ -12120,25 +12120,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 39.51958084106445,
+        "widthMetres": 39.51942443847656,
         "heightMetres": 18.21999936103821,
-        "depthMetres": 15.991514682769775,
-        "depthCoverage": 1.7533039478333934
+        "depthMetres": 15.891547679901123,
+        "depthCoverage": 1.7423436014084528
       },
-      "triangles": 5270,
-      "bytes": 66996,
+      "triangles": 5358,
+      "bytes": 67068,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ca930553b0cc6272",
+        "sourceHash": "c4910b82d020bff6",
         "buildVersion": 2,
-        "bytes": 23304,
-        "triangles": 906
+        "bytes": 23580,
+        "triangles": 970
       },
       "lod2": {
-        "sourceHash": "ca930553b0cc6272",
+        "sourceHash": "c4910b82d020bff6",
         "buildVersion": 6,
-        "bytes": 4744,
-        "triangles": 102
+        "bytes": 5864,
+        "triangles": 170
       }
     },
     "oude-lutherse-kerk": {
@@ -14424,14 +14424,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -31.598173141479492,
+          -28.365234375,
           -3.814697322468419e-7,
-          -20.178213119506836
+          -25.707242965698242
         ],
         "max": [
-          37.2844123840332,
+          24.94484519958496,
           40.349998474121094,
-          21.906097412109375
+          26.61064338684082
         ]
       },
       "placement": {
@@ -14445,25 +14445,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 68.8825855255127,
+        "widthMetres": 53.31007957458496,
         "heightMetres": 40.349998855590826,
-        "depthMetres": 42.08431053161621,
-        "depthCoverage": 0.6813907619431838
+        "depthMetres": 52.31788635253906,
+        "depthCoverage": 0.8470834853818484
       },
-      "triangles": 19868,
-      "bytes": 233480,
+      "triangles": 19484,
+      "bytes": 231952,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9d693c1565161b91",
+        "sourceHash": "1f907455a25829cb",
         "buildVersion": 2,
-        "bytes": 63216,
-        "triangles": 3010
+        "bytes": 65036,
+        "triangles": 2981
       },
       "lod2": {
-        "sourceHash": "9d693c1565161b91",
+        "sourceHash": "1f907455a25829cb",
         "buildVersion": 6,
-        "bytes": 10944,
-        "triangles": 397
+        "bytes": 11112,
+        "triangles": 388
       }
     },
     "petruskerk": {

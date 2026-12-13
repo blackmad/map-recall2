@@ -17,6 +17,7 @@ import { ChangeLog } from './changeLog.js';
 import { trialOn, type GroundTrialFlags } from './groundFixes.js';
 import { lngLatToRd } from '../facade/rdNew.js';
 import { cellKey, localToLngLat, validateIndex, type BridgeExtract, type ElevationIndex, type WaterCell } from '../elevation/elevationData.js';
+import { DRY_OVERPASSES, dryOverpassProfile, isDryOverpass } from './dryOverpasses.js';
 import { decodeFallback, decodeProfile, type DeckProfile } from '../elevation/bridgeDeck.js';
 import { applyLocalToRdInto, extendTile, fitLocalToRd, GroundField, readGroundTile, tileKey, type GroundIndex } from './heightField.js';
 import { GroundSurface, type DeckSurface, type Vec2 } from './surface.js';
@@ -681,7 +682,7 @@ export class GroundStore {
     await yieldToFrame('decks-place');
     // One width per deck side (bridgeGaps, issue #178): the measured decks around take the survey's deck-level edges
     // before anything here reads them (each deck once, from its owner cell's roads, so every store agrees).
-    if (this.bridgeGapsOn) await Promise.all(GroundStore.neighbours(key).flatMap(n => this.decks(n).filter(d => !isWayDeckFamily(d.profile.family)).map(d => this.deckEdges(n, d))));
+    if (this.bridgeGapsOn) await Promise.all(GroundStore.neighbours(key).flatMap(n => this.decks(n).filter(d => !isWayDeckFamily(d.profile.family) && !isDryOverpass(d.profile.id)).map(d => this.deckEdges(n, d))));
     if (this.options.wayDecks !== false) await this.placeWayDecks(key);
     await yieldToFrame('prepare-waydecks');
     if (this.options.tunnels !== false) await Promise.all(GroundStore.neighbours(key).map(n => this.planCutsFor(n)));
@@ -1137,6 +1138,17 @@ export class GroundStore {
     for (const b of this.measuredByCell.get(key) ?? []) {
       if (done.has(b.id)) continue;
       const profile = decodeProfile(b, quant, this.toScene);
+      if (within) {
+        const [a0, b0, a1, b1] = profile.bbox;
+        if (a1 < within[0] || a0 > within[2] || b1 < within[1] || b0 > within[3]) continue;
+      }
+      placed.push(this.surface.addDeck(profile, this.deckGround));
+    }
+    for (const spec of DRY_OVERPASSES) {
+      if (done.has(spec.id)) continue;
+      const sx = spec.origin[0] + spec.axis[0] * spec.range[0], sy = spec.origin[1] + spec.axis[1] * spec.range[0];
+      if (this.cellAt(sx, sy) !== key) continue;
+      const profile = dryOverpassProfile(spec, this.deckGround);
       if (within) {
         const [a0, b0, a1, b1] = profile.bbox;
         if (a1 < within[0] || a0 > within[2] || b1 < within[1] || b0 > within[3]) continue;
