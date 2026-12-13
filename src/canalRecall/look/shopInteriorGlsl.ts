@@ -151,20 +151,26 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   vec3 hp = vec3(clampedUv.x + dx * tHit, clampedUv.y + dy * tHit, dz * tHit);
   float depthFrac = clamp(hp.z / roomDepth, 0.0, 1.0);
 
+  // Tile wide fronts (aspect > 1.35) seamlessly with mirror-repeat so back-wall shelves stay sharp and proportional.
+  float hTiles = max(1.0, floor(aspect / 1.35 + 0.5));
+  float txU = clamp(hp.x, 0.0, 1.0) * hTiles;
+  float txF = fract(txU);
+  float tiledHpX = hTiles > 1.0 ? (mod(floor(txU), 2.0) < 0.5 ? txF : 1.0 - txF) : clamp(hp.x, 0.0, 1.0);
+
   // Map hit surface to its sub-region inside the 256x256 room cell (0..0.5 in layer UV)
   vec2 localUv;
   if (tHit == tz) {
     // Back wall: u in [0.01, 0.49], v in [0.01, 0.99]
-    localUv = vec2(0.01 + clamp(hp.x, 0.0, 1.0) * 0.48, 0.01 + clamp(hp.y, 0.0, 1.0) * 0.98);
+    localUv = vec2(0.01 + tiledHpX * 0.48, 0.01 + clamp(hp.y, 0.0, 1.0) * 0.98);
   } else if (tHit == tx) {
     // Side wall: u in [0.51, 0.99], v in [0.51, 0.99]
     localUv = vec2(0.51 + depthFrac * 0.48, 0.51 + clamp(hp.y, 0.0, 1.0) * 0.48);
   } else if (dy > 0.0) {
     // Ceiling: u in [0.51, 0.99], v in [0.26, 0.49]
-    localUv = vec2(0.51 + clamp(hp.x, 0.0, 1.0) * 0.48, 0.26 + depthFrac * 0.23);
+    localUv = vec2(0.51 + tiledHpX * 0.48, 0.26 + depthFrac * 0.23);
   } else {
     // Floor: u in [0.51, 0.99], v in [0.01, 0.24]
-    localUv = vec2(0.51 + clamp(hp.x, 0.0, 1.0) * 0.48, 0.01 + depthFrac * 0.23);
+    localUv = vec2(0.51 + tiledHpX * 0.48, 0.01 + depthFrac * 0.23);
   }
 
   vec3 sampleCoord = vec3(cellOrg + localUv * 0.5, layer);
@@ -181,7 +187,10 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   if (tMid < tHit) {
     vec2 mp = clampedUv + vec2(dx, dy) * tMid;
     if (mp.x > 0.02 && mp.x < 0.98 && mp.y > 0.02 && mp.y < 0.98) {
-      vec3 midCoord = vec3(cellOrg + vec2(0.01 + mp.x * 0.48, 0.01 + mp.y * 0.98) * 0.5, layer);
+      float mxU = mp.x * hTiles;
+      float mxF = fract(mxU);
+      float tiledMpX = hTiles > 1.0 ? (mod(floor(mxU), 2.0) < 0.5 ? mxF : 1.0 - mxF) : mp.x;
+      vec3 midCoord = vec3(cellOrg + vec2(0.01 + tiledMpX * 0.48, 0.01 + mp.y * 0.98) * 0.5, layer);
       float propMask = texture(masks, midCoord).r;
       if (propMask > 0.02) {
         roomCol = mix(roomCol, roomCol * vec3(0.42, 0.39, 0.36) + vec3(0.03, 0.025, 0.02), propMask * 0.68);
@@ -192,7 +201,8 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
       roomCol = mix(roomCol, roomCol * vec3(0.72, 0.68, 0.64) + vec3(0.06, 0.05, 0.04), counterEdge * 0.45);
     }
     if (mp.y > 0.72 && mp.y < 0.98) {
-      float lx = min(abs(mp.x - 0.28), abs(mp.x - 0.72));
+      float lampCount = max(2.0, floor(aspect * 0.9 + 0.5));
+      float lx = abs(fract(mp.x * lampCount) - 0.5) / lampCount * aspect;
       float cord = smoothstep(0.012, 0.004, lx) * step(0.81, mp.y);
       float shade = smoothstep(0.068, 0.045, length(vec2(lx, (mp.y - 0.78) * 1.4)));
       float bulb = smoothstep(0.048, 0.012, length(vec2(lx, (mp.y - 0.76) * 1.3))) * warmth;
