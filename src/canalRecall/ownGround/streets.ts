@@ -56,7 +56,9 @@ export const LIFT = {
   paint: 0.046,
   rail: 0.05,
   raisedBase: 0.03,
-  route: 0.07,
+  // Above SIDEWALK_TOP (0.14 m) + DRAPE_TOL.foot.float (0.03 m) + kerb line (0.174 m) so route/highlight ribbons
+  // never clip under pedestrian streets or plazas.
+  route: 0.195,
 } as const;
 
 export type StreetLayer = Surface | 'paint' | 'kerb' | 'tram' | 'bollard';

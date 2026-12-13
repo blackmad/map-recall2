@@ -60,7 +60,7 @@ import { cutMesh, disposeTiles, setTileReach } from '../rendererShared/tiledGeom
 import { cellTileGrid, type CellTile } from './cellTiles.js';
 import { inTouchRing, residentRadius, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewReachM } from '../engine/worldStreamer.js';
 import { farBlockCells, farBlocksWithin, farRadiusM, horizonReachM, FAR_KEEP_M, FAR_STEP_M, type BuiltFar } from './farRing.js';
-import { routeRibbon } from './streets.js';
+import { LIFT, routeRibbon } from './streets.js';
 import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
 import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surface.js';
 import { gardenTone, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
@@ -1910,14 +1910,14 @@ export class OwnGround {
     this.overlayRevision = this.surfaceRevision;
     const H = this.store.surface.height;
     const routeNear = this.routeLine ? this.clipToResident(this.routeLine) : [];
-    this.setOverlay('casing', merge(routeNear.map(l => routeRibbon(l, H, 2.6, 0.06))), this.base.routeCasing, 3);
-    this.setOverlay('route', merge(routeNear.map(l => routeRibbon(l, H, 1.6, 0.07))), this.base.route, 4);
+    this.setOverlay('casing', merge(routeNear.map(l => routeRibbon(l, H, 2.6, LIFT.route - 0.01))), this.base.routeCasing, 3);
+    this.setOverlay('route', merge(routeNear.map(l => routeRibbon(l, H, 1.6, LIFT.route))), this.base.route, 4);
     const lights = this.highlightLines ? this.highlightLines.flatMap(l => this.clipToResident(l)) : [];
-    this.setOverlay('highlight', merge(lights.map(l => routeRibbon(l, H, 3.2, 0.075))), this.base.highlight, 5);
+    this.setOverlay('highlight', merge(lights.map(l => routeRibbon(l, H, 3.2, LIFT.route + 0.005))), this.base.highlight, 5);
     let ring = emptyMesh();
     if (this.destination) {
       const m = emptyMesh();
-      disc(m, this.destination, 3.2, H, 0.08, 28);
+      disc(m, this.destination, 3.2, H, LIFT.route + 0.01, 28);
       ring = m;
     }
     this.setOverlay('destination', ring, this.base.destination, 6);
