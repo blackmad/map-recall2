@@ -22,6 +22,7 @@ import { sameName } from '../../src/canalRecall/retailSources.ts';
 import { splitFrontage, UNIT } from '../../src/canalRecall/groundFloor/units.ts';
 import { facing, lngLatOf, local, near, type Building } from './city.ts';
 import { fsqStretch } from '../../src/canalRecall/retailFsqUnits.ts';
+import { clampStretch, maxFrontageM } from '../../src/canalRecall/shopExtent.ts';
 
 export const STAGING = 'data/retail-ground/shop-templates.json', PUBLISHED = 'public/data/extracts/amsterdam/shop-templates.json';
 export const REACH_M = 12;
@@ -91,7 +92,9 @@ export function templateUnits(unseated: readonly Unseated[], tpl: TemplatesIn) {
       const split = splitFrontage(e.len, list.map(t => ({ key: t.key, s: segDist(t.x, t.y, e).s })));
       for (const u of split) {
         const t = list.find(x => x.key === u.key)!, ux = (e.x1 - e.x0) / e.len, uy = (e.y1 - e.y0) / e.len;
-        const [s0, s1] = t.fsq ? fsqStretch(u.s0, u.s1, segDist(t.x, t.y, e).s) : [u.s0, u.s1];
+        const pos = segDist(t.x, t.y, e).s;
+        const capM = maxFrontageM(tpl.templates[t.t] ?? '');
+        const [s0, s1] = t.fsq ? fsqStretch(u.s0, u.s1, pos) : clampStretch(u.s0, u.s1, pos, capM);
         const a = lngLatOf(e.x0 + ux * s0, e.y0 + uy * s0), b = lngLatOf(e.x0 + ux * s1, e.y0 + uy * s1);
         if (t.fsq) { fsqRows.push(rows.length); fsqSeated++; }
         rows.push([t.t, +a[0].toFixed(7), +a[1].toFixed(7), +b[0].toFixed(7), +b[1].toFixed(7), t.word]);

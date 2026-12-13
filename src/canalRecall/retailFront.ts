@@ -156,15 +156,15 @@ export class Builder {
     if (bottom) this.face([P(a0, o0, z0), P(a1, o0, z0), P(a1, o1, z0), P(a0, o1, z0)], [0, 0, -1], hex, lit);
   }
   /** Round 3c + Storefronts 2.0: a horizontal member with baked vertex AO on its underside soffit (0.68x). */
-  slab(a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, hex: string, seen: 'top' | 'bottom', ends = false, lit?: boolean): void {
+  slab(a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, hex: string, seen: 'top' | 'bottom', ends: boolean | { start?: boolean; end?: boolean } = false, lit?: boolean): void {
     const P = this.P.bind(this), N = this.N.bind(this);
     this.face([P(a0, o1, z0), P(a1, o1, z0), P(a1, o1, z1), P(a0, o1, z1)], N(0, 1, 0), hex, lit);
     const z = seen === 'top' ? z1 : z0;
     this.face([P(a0, o0, z), P(a1, o0, z), P(a1, o1, z), P(a0, o1, z)], [0, 0, seen === 'top' ? 1 : -1], hex, lit, seen === 'bottom' ? 0.68 : 1);
-    if (ends) {
-      this.face([P(a0, o0, z0), P(a0, o1, z0), P(a0, o1, z1), P(a0, o0, z1)], N(-1, 0, 0), hex, lit, 0.88);
-      this.face([P(a1, o0, z0), P(a1, o1, z0), P(a1, o1, z1), P(a1, o0, z1)], N(1, 0, 0), hex, lit, 0.88);
-    }
+    const endStart = typeof ends === 'boolean' ? ends : !!ends.start;
+    const endEnd = typeof ends === 'boolean' ? ends : !!ends.end;
+    if (endStart) this.face([P(a0, o0, z0), P(a0, o1, z0), P(a0, o1, z1), P(a0, o0, z1)], N(-1, 0, 0), hex, lit, 0.88);
+    if (endEnd) this.face([P(a1, o0, z0), P(a1, o1, z0), P(a1, o1, z1), P(a1, o0, z1)], N(1, 0, 0), hex, lit, 0.88);
   }
   /** A slim upright (mullion, post, pier): its front and both ends with subtle side AO. */
   fin(a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, hex: string): void {
@@ -232,9 +232,9 @@ export class Builder {
   }
   /** The word centred on [a0, a1] at height zMid, letters at most `maxH` m tall, from the logo layer's lettering cell
    *  (retailLogos.ts glyphLayout); the shortest form that fits at legible size (fitWord), else nothing: a plain board. Returns the lettering's extent along the wall (null: none drawn). */
-  word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }): [number, number] | null {
+  word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }, keepFullMultiWord = false): [number, number] | null {
     if (this.far || (layer === undefined && !face)) return null;
-    const fit = fitWord(text, a1 - a0, maxH, face?.face);
+    const fit = fitWord(text, a1 - a0, maxH, face?.face, keepFullMultiWord ? { keepFullMultiWord: true } : undefined);
     if (!fit) return null;
     const { quads, width } = face ? typeLayout(face.face, fit.text) : glyphLayout(fit.text), h = fit.heightM, w0 = (a0 + a1) / 2 - (width * h) / 2;
     if (face) layer = face.layer;
@@ -258,6 +258,12 @@ export class Builder {
  * 2.6 css px at the first-person lens (72 deg, 900 px) from 12 m. A name that cannot reach it is not lettered at all.
  */
 export const MIN_LETTER_H = 0.35;
+/**
+ * Lane fb-shop-extent-20261213 (notes f0863d66 Lunchroom Wilhelmina, 5e3c2e7f Checkpoint Charlie): a multi-word
+ * business name may scale down to 0.24 m (still ~18 cm caps, realistic on a 4-5 m Dutch shopfront) before dropping
+ * trailing words, avoiding aggressive truncation like "LUNCHROOM" instead of "LUNCHROOM WILHELMINA".
+ */
+export const MIN_MULTIWORD_LETTER_H = 0.24;
 /** The tallest letter quad: caps 0.36 m on the 0.6 m board. */
 export const MAX_LETTER_H = 0.5;
 /** A stem's width as a share of the letter quad's height (Helvetica Neue Bold at the atlas's size). */
@@ -266,16 +272,27 @@ export const LETTER_STEM = 0.142;
 export const strokePx = (m: number, distM = 12, vfovDeg = 72, heightPx = 900) => m * (heightPx / 2 / Math.tan(vfovDeg * Math.PI / 360)) / distM;
 
 /**
- * The lettering a fascia `availM` wide draws: the whole text if it fits at a letter height of at least MIN_LETTER_H,
- * else the longest leading run of whole words that does, else null (a plain board: broken letters read worse than none).
+ * The lettering a fascia `availM` wide draws: the whole text if it fits at a letter height of at least MIN_LETTER_H
+ * (or MIN_MULTIWORD_LETTER_H for a multi-word full name before truncating words), else the longest leading run of whole
+ * words that fits at MIN_LETTER_H, else null (a plain board: broken letters read worse than none).
  */
-/** The smallest letter quad a face draws (its caps as tall as the bold sans's at MIN_LETTER_H). */
-export const minLetterH = (face?: TypeFace) => (face ? MIN_LETTER_H * 0.725 / capShare(face) : MIN_LETTER_H);
-export function fitWord(text: string, availM: number, maxH: number, face?: TypeFace): { text: string; heightM: number; widthM: number } | null {
+/** The smallest letter quad a face draws (its caps as tall as the bold sans's at `baseH`). */
+export const minLetterH = (face?: TypeFace, baseH = MIN_LETTER_H) => (face ? baseH * 0.725 / capShare(face) : baseH);
+export function fitWord(text: string, availM: number, maxH: number, face?: TypeFace, opts?: { keepFullMultiWord?: boolean }): { text: string; heightM: number; widthM: number } | null {
   const words = text.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return null;
   // Lane retail-real: a face's quad is its whole row (ascender to descender), so its minimum keeps the same cap height
   // as the bold sans at MIN_LETTER_H (caps 0.725 of that quad).
   const minH = minLetterH(face);
+  if (opts?.keepFullMultiWord && words.length > 1) {
+    // Allow full multi-word names (e.g. "LUNCHROOM WILHELMINA", "CHECKPOINT CHARLIE") down to MIN_MULTIWORD_LETTER_H
+    // on narrow 4-5 m Dutch shopfronts before dropping trailing words.
+    const full = words.join(' '), fullLayout = face ? typeLayout(face, full) : glyphLayout(full);
+    if (fullLayout.quads.length && fullLayout.width > 0) {
+      const h = Math.min(maxH, availM / fullLayout.width);
+      if (h >= minLetterH(face, MIN_MULTIWORD_LETTER_H) - 1e-9) return { text: full, heightM: h, widthM: fullLayout.width * h };
+    }
+  }
   for (let k = words.length; k >= 1; k--) {
     const t = words.slice(0, k).join(' '), { quads, width } = face ? typeLayout(face, t) : glyphLayout(t);
     if (!quads.length || width <= 0) continue;
@@ -1010,7 +1027,12 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Lane r25-h (spanDoors.ts): a span member's street door: the board, cap and bead stop either side of its bay.
   const sd = input.spanDoor, pieces = frontPieces(s0, s1, sd && [sd.a0, sd.a1]);
   const unnamed = noEmptyBoardOn() && unnamedBoard(input, look);
-  for (const [p0, p1] of pieces) {
+  for (const [pi, [p0, p1]] of pieces.entries()) {
+    // Lane fb-shop-extent-20261213 (note 769be519 Wiel tot Wiel): at a span join end, suppress interior fascia end-caps
+    // and cornice overhang so adjacent pands form one seamless continuous fascia run without vertical seams or z-fighting.
+    const joinL = !!input.span?.joinStart && pi === 0;
+    const joinR = !!input.span?.joinEnd && pi === pieces.length - 1;
+    const cap0 = joinL ? p0 : p0 - 0.04, cap1 = joinR ? p1 : p1 + 0.04;
     if (onWall) {
       // Storefronts 2.0: architectural stone/lintel band + subtle pin-mount backing bar behind wall-mounted channel letters (FEBO, HEMA).
       b.slab(p0, p1, 0.005, 0.04, bottom, top, shadeHex(wallHex, 0.94), 'bottom', false);
@@ -1018,11 +1040,11 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     } else if (unnamed) {
       // `?noEmptyBoard=1` (note 4c8f913e): no name to letter, no board: the cap closes the pui's head instead, and the
       // band above it is plain wall, flush, so the shop cell's painted fascia behind (in the board's colour) is covered.
-      b.slab(p0 - 0.04, p1 + 0.04, 0.01, FRONT.capOutM, bottom, bottom + FRONT.capM, cap, 'bottom');
-      b.slab(p0 - 0.04, p1 + 0.04, 0.005, 0.02, bottom + FRONT.capM, top + FRONT.capM, wallHex, 'bottom', false);
+      b.slab(cap0, cap1, 0.01, FRONT.capOutM, bottom, bottom + FRONT.capM, cap, 'bottom');
+      b.slab(cap0, cap1, 0.005, 0.02, bottom + FRONT.capM, top + FRONT.capM, wallHex, 'bottom', false);
     } else {
-      b.slab(p0, p1, 0.01, FRONT.fasciaOutM, bottom, top, board, 'bottom', true, look.lit);
-      b.slab(p0 - 0.04, p1 + 0.04, 0.01, FRONT.capOutM, top, top + FRONT.capM, cap, 'bottom');
+      b.slab(p0, p1, 0.01, FRONT.fasciaOutM, bottom, top, board, 'bottom', { start: !joinL, end: !joinR }, look.lit);
+      b.slab(cap0, cap1, 0.01, FRONT.capOutM, top, top + FRONT.capM, cap, 'bottom');
     }
     b.slab(p0, p1, 0.01, FRONT.fasciaOutM - 0.02, puiTop, bottom, frame, 'bottom');
   }
@@ -1037,7 +1059,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // The lettering this front draws on its board, along the wall (note 6a5d75e4: the blade keeps out of it, templateBladeAt).
   let drawnWord: [number, number] | null = null;
   if (onWall && word && availW > 0.4) {
-    drawnWord = b.word(word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, 0.04 + FRONT.letterOutM, FRONT.fasciaM - 0.08, look.letters, shadeHex(wallHex, 0.94), look.lit, input.letters);
+    drawnWord = b.word(word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, 0.04 + FRONT.letterOutM, FRONT.fasciaM - 0.08, look.letters, shadeHex(wallHex, 0.94), look.lit, input.letters, undefined, !!input.ownWord);
   } else if (input.logo && input.span?.word !== null && availW > 0.3) {
     const box = (input.goods !== undefined || input.chain !== undefined) && input.logo.aspect < 1.6, chainBox = box && input.chain !== undefined;
     const hM = chainBox ? FRONT.fasciaM - 0.08 : box ? 0.85 : input.chain ? FRONT.fasciaM - 0.1 : FRONT.fasciaM - 0.12;
@@ -1052,7 +1074,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     drawnWord = [mid - wM / 2, mid + wM / 2];
   } else if (word && !look.glassWord && availW > 0.4) {
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
-    drawnWord = b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face);
+    drawnWord = b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face, !!input.ownWord);
   }
   if (input.signOnly) return b.out;
   const windows = look.content === 'redGlow';

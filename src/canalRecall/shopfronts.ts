@@ -54,13 +54,18 @@ const CHAIN_WIKIDATA: Record<string, string> = {
 };
 const CHAIN_NAMES: Array<[RegExp, string]> = [[/^(albert heijn|ah\b)/, 'ah'], [/^jumbo\b/, 'jumbo'], [/^lidl\b/, 'lidl'], [/^aldi\b/, 'aldi'], [/^dirk\b/, 'dirk'], [/^vomar\b/, 'vomar'], [/^ekoplaza\b/, 'ekoplaza'], [/^spar\b/, 'spar'], [/^deka(markt)?\b/, 'dekamarkt'], [/^plus\b/, 'plus']];
 
-/** The supermarket chain an OSM supermarket or convenience store belongs to, or null for an independent. */
+/** The supermarket chain an OSM supermarket, convenience, or organic store belongs to, or null for an independent. */
 export function chainForTags(tags: Record<string, string>): string | null {
-  if (tags.shop !== 'supermarket' && tags.shop !== 'convenience') return null;
+  if (tags.shop !== 'supermarket' && tags.shop !== 'convenience' && tags.shop !== 'organic' && tags.shop !== 'health_food') return null;
   const byId = CHAIN_WIKIDATA[tags['brand:wikidata'] ?? ''];
   if (byId) return byId;
-  const label = (tags.brand ?? tags.name ?? '').trim().toLowerCase();
-  return CHAIN_NAMES.find(([re]) => re.test(label))?.[1] ?? null;
+  for (const raw of [tags.brand, tags.name, tags.short_name]) {
+    if (!raw) continue;
+    const label = raw.trim().toLowerCase();
+    const hit = CHAIN_NAMES.find(([re]) => re.test(label));
+    if (hit) return hit[1];
+  }
+  return null;
 }
 
 /** Sign colours for businesses with no colour of their own in OSM: deep shop-sign colours that read on brick. */
@@ -201,7 +206,18 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   const bike = name && !succ ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined;
   // Lane retail-r3-20261129: the pand's own board measured on its panorama (retailShopBoard.ts; `?shopBoard=0` ignores it).
   // Lane r25-h: a span member takes the span's one board (and its frame colour) with `?spanEven` on.
-  const spanBoard = name && span && spanEvenOn() ? /^(#[0-9a-f]{6}\/#[0-9a-f]{6})(?:\/(#[0-9a-f]{6}))?$/i.exec(templates.spanBoards?.[id] ?? '') : null;
+  // Lane fb-shop-extent-20261213 (notes 7089a49b, 838bed6c): when a span member lacks an explicit `spanBoards` entry,
+  // inherit a shared board from its span siblings (matching the same span run) so adjacent pands never show mixed colours.
+  let rawSpanBoard = name && span && spanEvenOn() ? templates.spanBoards?.[id] : undefined;
+  if (name && span && spanEvenOn() && !rawSpanBoard && templates.spans) {
+    const key = span.join(',');
+    for (const [sid, sp] of Object.entries(templates.spans)) {
+      if (sp.join(',') !== key) continue;
+      if (templates.spanBoards?.[sid]) { rawSpanBoard = templates.spanBoards[sid]; break; }
+      if (!rawSpanBoard && templates.boards?.[sid]) rawSpanBoard = templates.boards[sid];
+    }
+  }
+  const spanBoard = rawSpanBoard ? /^(#[0-9a-f]{6}\/#[0-9a-f]{6})(?:\/(#[0-9a-f]{6}))?$/i.exec(rawSpanBoard) : null;
   const board = name ? spanBoard?.[1] ?? templates.boards?.[id] : undefined;
   const spanDoor = name && span && spanDoorsOn() ? templates.spanDoors?.[id] : undefined, spanGround = name && span && spanEvenOn() ? templates.spanGround?.[id] : undefined;
   // Lane ground-floor (`?groundFloor=1`): the pand's ground-floor record, from the extract only the flag's loader installs.
@@ -209,9 +225,11 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   const gf = row && feature.properties.groundFloor === undefined ? groundFloorFor(id) : undefined;
   // Lane shop-host-fit (`?shopHost=1`): the pand's ground-floor units, each business its own piece of the street wall.
   const named = (u: readonly [number, number, number, number, number, string?]) => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : [];
-  // Batch 2 (chainFrontOnce.ts chainUnits, `?chainUnits=0` off): a pand whose units hold a chain besides its own row.
-  const chainUnit = !beside && name && !span && !shopHostOn() && chainUnitsOn() && row ? fsqOn || !!pandUnits?.some(u => (CHAIN_TEMPLATES as readonly string[]).includes(templates!.templates[u[0]]) && !(u[0] === row![0] && (u[5] ?? '') === (row![3] ?? ''))) : false;
-  const units = beside && name ? beside.units.flatMap(named) : name && !span && (shopHostOn() || chainUnit) ? pandUnits?.flatMap((u, i) => templates!.templates[u[0]] ? [fsqOn && fsqIdx!.includes(i) ? [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5], 1] as const : [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
+  // Batch 2 (chainFrontOnce.ts chainUnits, `?chainUnits=0` off) + lane fb-shop-extent-20261213 (note f3fd3d12, GSM West):
+  // stamp `shopUnits` for any multi-unit pand when `chainUnitsOn()` so the mesher clamps the primary shop to its own unit
+  // width instead of flooding the whole multi-bay block, while `chainUnitsBeside` still draws extra fronts only for chains/FSQ.
+  const multiUnit = !beside && name && !span && !shopHostOn() && chainUnitsOn() && row ? fsqOn || (pandUnits?.length ?? 0) > 1 : false;
+  const units = beside && name ? beside.units.flatMap(named) : name && !span && (shopHostOn() || multiUnit) ? pandUnits?.flatMap((u, i) => templates!.templates[u[0]] ? [fsqOn && fsqIdx!.includes(i) ? [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5], 1] as const : [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
   if (!name && !stamp && !gf) return feature;
   // Lane shop-interiors-20261211 (`?modelFronts=1`, modelFronts.ts): the board's foot where a bespoke model covers the pand.
   const modelFront = name && modelFrontsOn() ? modelFrontOf(id) : undefined;
@@ -266,5 +284,8 @@ function decorateShopfrontOnly<T extends GeoFeature>(feature: T): T {
   const fate = chain && look && templates && p.shopTemplate === undefined && chainFrontOnceOn() ? chainFateOf(id, chain) : undefined;
   if (chain && look) return { ...feature, properties: { ...p, shopKind: mixed ? kind : 'shopWindow', ...(fate?.fate === 'drop' ? {} : { shopChain: chain }), ...(fate?.fate === 'move' ? { shopTemplate: fate.row } : {}), ...(mixed ? (extract.colours?.[id] ? { shopColour: extract.colours[id] } : {}) : { shopColour: look.fascia }) } };
   const colour = extract.colours?.[id], at = extract.signatures?.[id];
-  return { ...feature, properties: { ...p, ...(kind ? { shopKind: kind } : { shopQuiet: true }), ...(colour ? { shopColour: colour } : {}), ...(at ? { shopSignature: at } : {}) } };
+  // Lane fb-shop-extent-20261213 (note ecaaec22, AH 0363100012237139): a pand that already has a stamped `shopTemplate`
+  // is a confirmed ground-floor shop even when `shopfronts.json` lacks it; never mark it `shopQuiet: true`.
+  const resolvedKind = kind ?? (p.shopTemplate !== undefined ? 'groundShop' : undefined);
+  return { ...feature, properties: { ...p, ...(resolvedKind ? { shopKind: resolvedKind } : { shopQuiet: true }), ...(colour ? { shopColour: colour } : {}), ...(at ? { shopSignature: at } : {}) } };
 }

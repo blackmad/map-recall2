@@ -106,7 +106,7 @@ const WIKIDATA: Record<string, RetailTemplate> = {
   Q17502722: 'dirk', Q2609459: 'etos', Q903805: 'hema', Q2634111: 'action', Q582245: 'febo', Q124807442: 'stach', Q3317555: 'bruna',
 };
 const NAMES: Array<[RegExp, RetailTemplate]> = [
-  [/^(albert heijn|ah to go|ah\b)/, 'ah'], [/^jumbo( city| foodmarkt)?$/, 'jumbo'], [/^dirk( van den broek| vd broek)?$/, 'dirk'],
+  [/^(albert heijn|ah to go|ah xl|a\.?h\.?\b)/, 'ah'], [/^jumbo( city| foodmarkt)?$/, 'jumbo'], [/^dirk( van den broek| vd broek)?$/, 'dirk'],
   [/^etos\b/, 'etos'], [/^hema$/, 'hema'], [/^action$/, 'action'], [/^febo\b/, 'febo'], [/^stach\b/, 'stach'], [/^sla$/, 'sla'],
   [/^bruna\b/, 'bruna'], [/^bestsellers?( amsterdam)?$/, 'bestseller'], [/duck(s)? store/, 'duck'],
   [/western union|^ria\b|moneygram/, 'moneyTransfer'],
@@ -121,13 +121,14 @@ const FOOD = new Set(['fast_food', 'restaurant']);
  */
 export function templateForTags(tags: Record<string, string>): RetailTemplate | null {
   const name = (tags.name ?? '').trim().toLowerCase(), label = (tags.brand ?? tags.name ?? '').trim().toLowerCase();
+  const extraLabels = [tags.short_name, tags.operator].filter((v): v is string => !!v).map(v => v.trim().toLowerCase());
   const { amenity, shop } = tags, cuisine = tags.cuisine;
   // A chain's pick-up point or restaurant (HEMA restaurant, Jumbo Pick Up Point, Chinees restaurant Jumbo) is not its front.
   const notFront = /pick ?up|restaurant|e-store|chinees/.test(name);
   if (!notFront) {
     const byId = WIKIDATA[tags['brand:wikidata'] ?? ''];
     if (byId) return byId;
-    const hit = NAMES.find(([re]) => re.test(label) || re.test(name));
+    const hit = NAMES.find(([re]) => re.test(label) || re.test(name) || extraLabels.some(v => re.test(v)));
     // Western Union and friends also on brand:wikidata-less agents; a plain amenity=money_transfer too.
     if (hit) return hit[1];
   }
@@ -136,15 +137,15 @@ export function templateForTags(tags: Record<string, string>): RetailTemplate | 
   if (/coffee ?shop/.test(name) && amenity === 'bar') return 'coffeeshop';
   if (shop === 'smartshop' || shop === 'head_shop' || /smart ?shop|head ?shop/.test(name)) return 'smartshop';
   if (amenity === 'pub') return 'brownBar';
-  if (amenity === 'bar' && !/cocktail|lounge|club|wine|sky|rooftop|hotel|barney/.test(name) && tags.bar !== 'cocktail') return 'brownBar';
-  if (amenity === 'cafe' && /^(caf[eé]|eetcaf[eé]|proeflokaal|tapperij|bodega)(?=[\s']|$)/.test(name) && !has(cuisine, /coffee_shop/)) return 'brownBar';
-  if (shop === 'bicycle' || amenity === 'bicycle_rental' && !!name) return 'bike';
+  if (amenity === 'bar' && !/cocktail|lounge|club|wine|sky|rooftop|hotel|barney|coffee|koffie|espresso|roaster|lunchroom|brunch|tea|matcha|juice|smoothie/.test(name) && tags.bar !== 'cocktail' && !has(cuisine, /coffee|tea|bakery|breakfast|brunch|lunch/)) return 'brownBar';
+  if (amenity === 'cafe' && /^(caf[eé]|eetcaf[eé]|proeflokaal|tapperij|bodega)(?=[\s']|$)/.test(name) && !has(cuisine, /coffee|tea|bakery|breakfast|brunch|lunch/)) return 'brownBar';
+  if (shop === 'bicycle' || (amenity === 'bicycle_rental' && !!name) || (shop === 'sports' && /\b(giant|fiets|bike|bicycle|rijwiel)\b/.test(name))) return 'bike';
   // Window brothels: unnamed (or name:signed=no) amenity=brothel nodes; named clubs are not window rows.
   if (amenity === 'brothel' && (!tags.name || tags['name:signed'] === 'no')) return 'redLight';
   if (amenity && FOOD.has(amenity) && (has(cuisine, /^(kebab|doner|döner|shawarma|turkish)$/) || /d[oö]ner|kebab|shoarma|shawarma/.test(name))) return 'doner';
   if (amenity && FOOD.has(amenity) && (has(cuisine, /^(indonesian|surinamese|chinese_indonesian)$/) || /\btoko\b|roti/.test(name))) return 'toko';
   if (/\btoko\b/.test(name) && (shop || amenity)) return 'toko';
-  if (shop === 'butcher') return 'butcher';
+  if (shop === 'butcher' || shop === 'meat' || shop === 'poultry' || (!!shop && shop !== 'vacant' && /\b(slager|slagerij|keurslager|keurslagerij|butcher|poelier)\b/.test(name))) return 'butcher';
   if (shop === 'greengrocer') return 'greengrocer';
   if (shop === 'convenience' && (has(tags.produce, /./) || /groente|fruit|verse|agf/.test(name))) return 'greengrocer';
   // A bloemist (round 6): shop=florist, or a named garden shop selling flowers.
