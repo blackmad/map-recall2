@@ -472,7 +472,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // stopIslands: tram-stop platforms raised over the survey's pavement with kerb faces and a track-side line (stopIslands.ts).
     if (lod === 0 && trialOn(input.trials, 'stopIslands')) {
       const trams = ways.filter(w => (w.tags.embedded_rails ?? '').split(';').includes('tram')).map(w => w.points);
-      const isl = stopIslandMeshes(roadIndex, findStopIslands(roadIndex, trams), trams, onLand, input.platforms ?? []);
+      const isl = stopIslandMeshes(roadIndex, findStopIslands(roadIndex, trams), trams, onStreet, input.platforms ?? []);
       add('paving', isl.paving, 'bgtFoot'); add('kerb', isl.kerb, 'bgtFoot'); add('paint', isl.paint, 'bgtFoot');
       stopIslandStats = isl.stats;
     }
@@ -793,7 +793,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const carryRed = input.bridgeGaps !== false && input.bridgeCarry !== false, dedupe = input.redDedupe !== false;
     if (trialOn(input.trials, 'laneStrips')) {
       // laneStrips: one strip per cycleway chain across the mouths; the bridge ways keep cycleThrough's carried bands.
-      strips = laneStrips(red, ways, roadIndex, onMark, { emits: p => p[0] >= x0 && p[0] < x1 && p[1] >= y0 && p[1] < y1, window: [x0, y0, x1, y1], ...(holeStreets ? { offLimits: (x: number, y: number) => surface.streetDeckWeight(x, y) > 0 && !roadIndex.onDeck(x, y) } : {}), ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) });
+      strips = laneStrips(red, ways, roadIndex, onMark, { emits: p => p[0] >= x0 && p[0] < x1 && p[1] >= y0 && p[1] < y1, window: [x0, y0, x1, y1], ...(holeStreets ? { offLimits: (x: number, y: number) => (surface.streetDeckWeight(x, y) > 0 && !roadIndex.onDeck(x, y)) || (surface.deckWeight(x, y) > 0 && surface.streetDeckWeight(x, y) === 0) } : {}), ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) });
       if (carryRed) through = cycleThrough(red, ways, w => own.has(w.id) && isBridgeWay(w), roadIndex, onMark, { bridges: true, deckHeight: surface.height, ...(dedupe ? { bgtWidth: true, ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) } : {}), ...(input.laneAlign !== false ? { align: true } : {}) });
     } else through = cycleThrough(red, ways, w => own.has(w.id), roadIndex, onMark, { ...(carryRed ? { bridges: true, deckHeight: surface.height } : {}), ...(dedupe ? { bgtWidth: true, ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) } : {}), ...(input.laneAlign !== false ? { align: true } : {}) });
     add('cycle', red, 'cycleThrough');
