@@ -1,0 +1,18 @@
+{
+  "id": "oba-waterlandplein",
+  "countedBy": "counted from rectified panorama w01-336 (recording_2025-09-24_12-05-52_00779, 2025-09-24)",
+  "facades": [
+    {
+      "name": "OBA Waterlandplein NNW 1st-floor library band (336°)",
+      "bearing": 336,
+      "photo": "artifacts/landmark-briefs/oba-waterlandplein/w01-336.jpg",
+      "alongM": [0.0, 80.84],
+      "heightM": [4.0, 7.6],
+      "rows": [12],
+      "columns": 12,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Twelve symmetrical wide 1st-floor glazed library & health-centre bays along the 80.8 m NNW Waterlandplein podium facade."
+    }
+  ]
+}

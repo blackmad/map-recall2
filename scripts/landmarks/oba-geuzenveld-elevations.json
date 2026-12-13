@@ -1,0 +1,18 @@
+{
+  "id": "oba-geuzenveld",
+  "countedBy": "counted from rectified panorama w01-179 (recording_2025-07-17_04-06-15_01755, 2025-07-17)",
+  "facades": [
+    {
+      "name": "OBA Geuzenveld S 1st-floor library ribbon (179°)",
+      "bearing": 179,
+      "photo": "artifacts/landmark-briefs/oba-geuzenveld/w01-179.jpg",
+      "alongM": [29.0, 62.5],
+      "heightM": [4.0, 7.6],
+      "rows": [10],
+      "columns": 10,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Ten symmetrical glazed bays framed by crisp white mullions along the cantilevered 1st-floor library ribbon on Albardakade."
+    }
+  ]
+}

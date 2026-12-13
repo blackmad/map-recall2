@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "oba-waterlandplein",
+  "pand": "0363100012239985",
+  "generated": "2026-12-13",
+  "signature": [
+    "nnw-brown-brick-commercial-podium",
+    "nnw-stepped-residential-tower-and-white-bands"
+  ],
+  "budget": {
+    "target": 3600,
+    "notes": "Exact 5-vertex BAG footprint for OBA Waterlandplein (Waterlandplein 302, 2013): 2-storey dark-brown brick commercial & library podium (9.8 m) with 12-bay glazed ground & 1st-floor bands, stepped 26.5 m residential slab with horizontal white-and-ochre brick banding, and corner residential tower."
+  },
+  "walls": [
+    {
+      "tag": "w01-336",
+      "facing": "NNW",
+      "bearing": 336,
+      "lengthM": 80.8,
+      "evidence": "photo",
+      "panoId": "recording_2025-09-24_12-05-52_00779",
+      "checked": true,
+      "items": [
+        {
+          "id": "nnw-brown-brick-commercial-podium",
+          "kind": "window-shape",
+          "description": "Two-storey dark-brown brick commercial, health-centre and OBA library podium with 12 regular glazed ground-floor shopfronts and continuous 1st-floor library windows",
+          "where": "NNW Waterlandplein front (w01-336)",
+          "approxSizeM": [78, 9.8],
+          "plan": "modelled",
+          "seenIn": "w01-336",
+          "crop": "w01-336.jpg"
+        },
+        {
+          "id": "nnw-stepped-residential-tower-and-white-bands",
+          "kind": "tower",
+          "description": "Stepped dark-brown and warm-ochre brick residential block (26.5 m) and high corner tower rising above the podium with crisp horizontal white brick window-sill bands",
+          "where": "NNW upper residential massing (w01-336)",
+          "approxSizeM": [48, 26.5],
+          "plan": "modelled",
+          "seenIn": "w01-336",
+          "crop": "w01-336.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-206",
+      "facing": "SSW",
+      "bearing": 206,
+      "lengthM": 73.2,
+      "evidence": "photo",
+      "panoId": "recording_2025-09-24_12-05-52_00897",
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w03-66",
+      "facing": "ENE",
+      "bearing": 66,
+      "lengthM": 69.2,
+      "evidence": "photo",
+      "panoId": "recording_2025-09-24_12-05-52_00818",
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w04-156",
+      "facing": "SSE",
+      "bearing": 156,
+      "lengthM": 49.5,
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000501_pano_0001_002083",
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w05-296",
+      "facing": "WNW",
+      "bearing": 296,
+      "lengthM": 20.2,
+      "evidence": "photo",
+      "panoId": "recording_2025-09-24_12-05-52_00789",
+      "checked": true,
+      "items": []
+    }
+  ]
+}

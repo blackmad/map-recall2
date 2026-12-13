@@ -1,0 +1,17 @@
+{
+  "id": "oba-banne",
+  "countedBy": "counted from rectified panorama w01-127 (recording_2025-06-30_08-45-16_00333, 2025-06-30)",
+  "facades": [
+    {
+      "name": "OBA Banne SE glass pavilion (127°)",
+      "bearing": 127,
+      "photo": "artifacts/landmark-briefs/oba-banne/w01-127.jpg",
+      "heightM": [0.4, 7.8],
+      "rows": [14, 14],
+      "columns": 14,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Fourteen symmetrical double-height glazed curtain-wall bays separated by crisp white vertical mullions and a mid-height transom."
+    }
+  ]
+}

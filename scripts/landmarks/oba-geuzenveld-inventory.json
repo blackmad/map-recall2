@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "oba-geuzenveld",
+  "pand": "0363100012121137",
+  "generated": "2026-12-13",
+  "signature": [
+    "s-cantilevered-white-library-ribbon",
+    "w-48m-cream-residential-tower"
+  ],
+  "budget": {
+    "target": 3200,
+    "notes": "Exact 49-vertex BAG footprint for OBA Geuzenveld (Albardakade 3, 2002) with grey-blue brick ground floor, cantilevered white-framed 1st-floor continuous glazed library ribbon, grey-brick 2nd-floor setback, and soaring 47.8 m pale-cream residential tower on the west half."
+  },
+  "walls": [
+    {
+      "tag": "w01-179",
+      "facing": "S",
+      "bearing": 179,
+      "lengthM": 33.2,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-17_04-06-15_01755",
+      "checked": true,
+      "items": [
+        {
+          "id": "s-cantilevered-white-library-ribbon",
+          "kind": "window-shape",
+          "description": "Cantilevered white-framed 1st-floor glazed library ribbon band (10 regular bays) above a grey-blue brick ground floor",
+          "where": "S Albardakade podium facade (w01-179)",
+          "approxSizeM": [32, 7.6],
+          "plan": "modelled",
+          "seenIn": "w01-179",
+          "crop": "w01-179.jpg"
+        },
+        {
+          "id": "w-48m-cream-residential-tower",
+          "kind": "tower",
+          "description": "Soaring 15-storey pale-cream brick residential tower rising to 47.8 m on the west half of the BAG footprint with recessed balcony bands",
+          "where": "W tower volume (w01-179)",
+          "approxSizeM": [26, 47.8],
+          "plan": "modelled",
+          "seenIn": "w01-179",
+          "crop": "w01-179.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-359",
+      "facing": "N",
+      "bearing": 359,
+      "lengthM": 33.2,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-17_04-06-15_01741",
+      "checked": true,
+      "items": []
+    },
+    {
+      "tag": "w03-89",
+      "facing": "E",
+      "bearing": 89,
+      "lengthM": 22.4,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-17_04-06-15_01749",
+      "checked": true,
+      "items": []
+    }
+  ]
+}

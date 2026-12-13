@@ -316706,6 +316706,480 @@
       "triangles": 3188,
       "bytes": 53936,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "oba-banne": {
+      "id": "oba-banne",
+      "name": "OBA Banne (Banne Centrum)",
+      "landmarkId": "library-oba-banne",
+      "modelUrl": "./models/oba-banne.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012239467"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91706155,
+          52.4077773
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 29,
+        "widthMetres": 33
+      },
+      "surveyed": {
+        "anchor": [
+          4.91706155,
+          52.4077773
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012239467 ring (RD, PDOK BAG WFS, CC0) in native east/south metres (scripts/landmarks/oba-banne-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 8.2,
+      "bagYear": 2013,
+      "measuredOverrides": true,
+      "materialOverrides": {
+        "brick": "#cfc7a8",
+        "stone": "#eceee9",
+        "glass": "#4c6370",
+        "slate": "#55585e",
+        "blue": "#2c79b5"
+      },
+      "attribution": {
+        "title": "OBA Banne / Banne Centrum, Bezaanjachtplein 249 (2013 glass plaza pavilion)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012239467",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012239467 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": [
+        [
+          3.213,
+          -16.274
+        ],
+        [
+          -14.711,
+          7.679
+        ],
+        [
+          -3.215,
+          16.263
+        ],
+        [
+          14.714,
+          -7.667
+        ]
+      ],
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.711000442504883,
+          1.9073486612342094e-7,
+          -16.27400016784668
+        ],
+        "max": [
+          14.71399974822998,
+          8.199999809265137,
+          16.26300048828125
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91706155,
+          52.4077773
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 32.53700065612793,
+        "heightMetres": 8.19999961853027,
+        "depthMetres": 29.425000190734863,
+        "depthCoverage": 0.891666672446511
+      },
+      "triangles": 468,
+      "bytes": 14064,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "oba-geuzenveld": {
+      "id": "oba-geuzenveld",
+      "name": "OBA Geuzenveld",
+      "landmarkId": "library-oba-geuzenveld",
+      "modelUrl": "./models/oba-geuzenveld.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012121137"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.80229425,
+          52.37797947
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 67,
+        "widthMetres": 25
+      },
+      "surveyed": {
+        "anchor": [
+          4.80229425,
+          52.37797947
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012121137 ring (RD, PDOK BAG WFS, CC0) in native east/south metres (scripts/landmarks/oba-geuzenveld-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 47.8,
+      "bagYear": 2002,
+      "measuredOverrides": true,
+      "materialOverrides": {
+        "brick": "#6e7378",
+        "stone": "#e7e5dd",
+        "glass": "#4c6575",
+        "slate": "#52565c"
+      },
+      "attribution": {
+        "title": "OBA Geuzenveld, Albardakade 3 (2002 library podium & 48 m residential tower)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012121137",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012121137 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": [
+        [
+          16.108,
+          11.074
+        ],
+        [
+          16.115,
+          11.802
+        ],
+        [
+          49.34,
+          11.156
+        ],
+        [
+          49.343,
+          10.426
+        ],
+        [
+          53.163,
+          10.352
+        ],
+        [
+          52.732,
+          -11.972
+        ],
+        [
+          48.845,
+          -11.897
+        ],
+        [
+          48.825,
+          -12.643
+        ],
+        [
+          15.62,
+          -12.011
+        ],
+        [
+          15.64,
+          -11.249
+        ],
+        [
+          0.042,
+          -10.945
+        ],
+        [
+          -1.084,
+          -11.013
+        ],
+        [
+          -1.063,
+          -11.929
+        ],
+        [
+          -2.558,
+          -11.907
+        ],
+        [
+          -2.544,
+          -10.894
+        ],
+        [
+          -6.259,
+          -10.812
+        ],
+        [
+          -11.222,
+          -10.716
+        ],
+        [
+          -11.218,
+          -10.495
+        ],
+        [
+          -11.289,
+          -10.491
+        ],
+        [
+          -11.331,
+          -10.67
+        ],
+        [
+          -13.729,
+          -10.261
+        ],
+        [
+          -13.234,
+          -8.634
+        ],
+        [
+          -12.823,
+          -6.984
+        ],
+        [
+          -12.497,
+          -5.315
+        ],
+        [
+          -12.705,
+          -5.275
+        ],
+        [
+          -12.456,
+          -3.664
+        ],
+        [
+          -12.278,
+          -2.044
+        ],
+        [
+          -12.172,
+          -0.417
+        ],
+        [
+          -12.168,
+          -0.296
+        ],
+        [
+          -13.157,
+          -0.272
+        ],
+        [
+          -13.119,
+          1.264
+        ],
+        [
+          -12.14,
+          1.24
+        ],
+        [
+          -12.139,
+          1.529
+        ],
+        [
+          -12.187,
+          3.084
+        ],
+        [
+          -12.302,
+          4.636
+        ],
+        [
+          -12.483,
+          6.181
+        ],
+        [
+          -12.277,
+          6.203
+        ],
+        [
+          -12.554,
+          7.894
+        ],
+        [
+          -12.905,
+          9.571
+        ],
+        [
+          -13.33,
+          11.231
+        ],
+        [
+          -10.899,
+          11.56
+        ],
+        [
+          -10.862,
+          11.375
+        ],
+        [
+          -10.781,
+          11.393
+        ],
+        [
+          -10.777,
+          11.611
+        ],
+        [
+          -5.849,
+          11.508
+        ],
+        [
+          -2.109,
+          11.438
+        ],
+        [
+          -2.087,
+          12.438
+        ],
+        [
+          -0.577,
+          12.428
+        ],
+        [
+          -0.612,
+          11.4
+        ]
+      ],
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -13.729000091552734,
+          -1.9073486612342094e-7,
+          -12.907154083251953
+        ],
+        "max": [
+          53.377166748046875,
+          47.79999923706055,
+          12.437999725341797
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.80229425,
+          52.37797947
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 67.10616683959961,
+        "heightMetres": 47.79999942779541,
+        "depthMetres": 25.34515380859375,
+        "depthCoverage": 1.01380615234375
+      },
+      "triangles": 3648,
+      "bytes": 50612,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "oba-waterlandplein": {
+      "id": "oba-waterlandplein",
+      "name": "OBA Waterlandplein",
+      "landmarkId": "library-oba-waterlandplein",
+      "modelUrl": "./models/oba-waterlandplein.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012239985"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.95515105,
+          52.39327657
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 111,
+        "widthMetres": 83
+      },
+      "surveyed": {
+        "anchor": [
+          4.95515105,
+          52.39327657
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012239985 ring (RD, PDOK BAG WFS, CC0) in native east/south metres (scripts/landmarks/oba-waterlandplein-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 48,
+      "bagYear": 2013,
+      "measuredOverrides": true,
+      "materialOverrides": {
+        "brick": "#5a4942",
+        "ochre": "#c7a474",
+        "stone": "#e6e4dc",
+        "glass": "#4d6474",
+        "slate": "#46494e"
+      },
+      "attribution": {
+        "title": "OBA Waterlandplein, Waterlandplein 302 (2013 library podium & residential towers)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012239985",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012239985 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": [
+        [
+          57.211,
+          17.212
+        ],
+        [
+          29.188,
+          -46.036
+        ],
+        [
+          -44.719,
+          -13.27
+        ],
+        [
+          -53.642,
+          4.827
+        ],
+        [
+          11.964,
+          37.266
+        ]
+      ],
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -53.641998291015625,
+          -1.9073486612342094e-7,
+          -46.0359992980957
+        ],
+        "max": [
+          57.21099853515625,
+          48,
+          37.26599884033203
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.95515105,
+          52.39327657
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 110.85299682617188,
+        "heightMetres": 48.000000190734866,
+        "depthMetres": 83.30199813842773,
+        "depthCoverage": 1.0036385317882859
+      },
+      "triangles": 3916,
+      "bytes": 66688,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

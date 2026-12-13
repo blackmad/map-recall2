@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "oba-banne",
+  "pand": "0363100012239467",
+  "generated": "2026-12-13",
+  "signature": [
+    "se-double-height-glass-pavilion",
+    "sw-yellow-brick-pier-end"
+  ],
+  "budget": {
+    "target": 1200,
+    "notes": "Exact 4-vertex BAG footprint for OBA Banne / Banne Centrum (Bezaanjachtplein 249, 2013): double-height all-glass plaza pavilion with crisp white vertical structural mullions on the 30 m SE front and pale-yellow brick piers with blue-transom shopfronts on the 14.3 m SW end."
+  },
+  "walls": [
+    {
+      "tag": "w01-127",
+      "facing": "SE",
+      "bearing": 127,
+      "lengthM": 29.9,
+      "evidence": "photo",
+      "panoId": "recording_2025-06-30_08-45-16_00333",
+      "checked": true,
+      "items": [
+        {
+          "id": "se-double-height-glass-pavilion",
+          "kind": "window-shape",
+          "description": "Double-height all-glass plaza curtain wall divided into 14 regular vertical bays by crisp white structural mullions and horizontal mid-transom",
+          "where": "SE Bezaanjachtplein plaza facade (w01-127)",
+          "approxSizeM": [28.5, 8.2],
+          "plan": "modelled",
+          "seenIn": "w01-127",
+          "crop": "w01-127.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-217",
+      "facing": "SW",
+      "bearing": 217,
+      "lengthM": 14.3,
+      "evidence": "photo",
+      "panoId": "recording_2025-09-15_10-42-50_00151",
+      "checked": true,
+      "items": [
+        {
+          "id": "sw-yellow-brick-pier-end",
+          "kind": "other",
+          "description": "Pale-yellow brick projecting piers framing glazed ground shopfronts with bright blue top transoms and recessed upper windows",
+          "where": "SW end facade (w02-217)",
+          "approxSizeM": [14.3, 8.2],
+          "plan": "modelled",
+          "seenIn": "w02-217",
+          "crop": "w02-217.jpg"
+        }
+      ]
+    }
+  ]
+}

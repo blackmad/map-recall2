@@ -7941,9 +7941,19 @@
       "version": "a730d2fb627f2ef8",
       "dateSource": "asset-update"
     },
+    "oba-banne": {
+      "updatedAt": "2026-12-13T19:37:51.697Z",
+      "version": "09b06e45150974c0",
+      "dateSource": "asset-update"
+    },
     "oba-buitenveldert": {
       "updatedAt": "2026-12-13T19:14:04.169Z",
       "version": "86d07c927cc02483",
+      "dateSource": "asset-update"
+    },
+    "oba-geuzenveld": {
+      "updatedAt": "2026-12-13T19:36:58.851Z",
+      "version": "92aef6d81aee59d8",
       "dateSource": "asset-update"
     },
     "oba-ijburg": {
@@ -8004,6 +8014,11 @@
     "oba-staatsliedenbuurt.lod2": {
       "updatedAt": "2026-11-16T07:27:46.297Z",
       "version": "60fb0bb3c9c8c204",
+      "dateSource": "asset-update"
+    },
+    "oba-waterlandplein": {
+      "updatedAt": "2026-12-13T19:38:53.666Z",
+      "version": "46f2ea19acf2f5e3",
       "dateSource": "asset-update"
     },
     "obrechtkerk": {
