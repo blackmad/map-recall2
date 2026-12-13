@@ -137,7 +137,9 @@ export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane re
   trade?: Record<string, string>; names?: Record<string, string>;
   /** Lane shop-host-fit (scripts/retail-ground/template-units.ts, groundFloor/units.ts; drawn with `?shopHost=1` only): a pand
    *  holding several businesses -> one unit each, [template index, lng0, lat0, lng1, lat1, word] on its street wall. */
-  units?: Record<string, Array<[number, number, number, number, number, string]>> };
+  units?: Record<string, Array<[number, number, number, number, number, string]>>;
+  /** Lane fsq-units-20261212 (template-units.ts): per pand, the indices into `units` an FSQ add at another BAG address unit holds; drawn beside the pand's own row, gone with `?retailFsq=0`. */
+  fsqUnits?: Record<string, number[]> };
 let templates: ShopTemplateExtract | null = null, darkReads: Set<string> = new Set(), neutralReads: Set<string> = new Set(), quietReads: Set<string> = new Set(), fsqRows: Set<string> = new Set(), spanRows: Set<string> = new Set(), fillRows: Set<string> = new Set(), staleSure: Set<string> = new Set();
 /** Install the template extract (only the flag's loader calls this); null removes it. Absent = nothing stamped. */
 /**
@@ -186,7 +188,11 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // Lane chain-fronts-specs-20261212 (`?specFit=0` off, storefrontSpecFit.ts): a storefront spec's pand keeps its other
   // businesses, each over its own stretch beside the spec (Salvo Italian beside De Aardige Pers, note 093d1931).
   const fp = feature.properties;
-  const beside = specFitOn() && Array.isArray(fp.frontSpec) && typeof fp.frontCarrier === 'string' && fp.shopTemplate === undefined ? specBeside(fp.frontCarrier, fp.frontSpec as FrontSpecStamp, templates.units?.[id] as UnitRow[] | undefined, row) : null;
+  // Lane fsq-units-20261212: a pand's FSQ units (TTH Oldenbarneveldt beside the Frederik Hendrikstraat AH) count only
+  // with `?retailFsq` on; off, the pand's units are exactly those before the lane (none when only its own row is left).
+  const fsqIdx = templates.fsqUnits?.[id], fsqOn = !!fsqIdx?.length && retailFsqOn();
+  const pandUnits = !fsqIdx?.length || fsqOn ? templates.units?.[id] : ((r) => (r && r.length > 1 ? r : undefined))(templates.units?.[id]?.filter((_, i) => !fsqIdx.includes(i)));
+  const beside = specFitOn() && Array.isArray(fp.frontSpec) && typeof fp.frontCarrier === 'string' && fp.shopTemplate === undefined ? specBeside(fp.frontCarrier, fp.frontSpec as FrontSpecStamp, pandUnits as UnitRow[] | undefined, row) : null;
   if (beside) { row = beside.row as NonNullable<typeof row>; span = undefined; }
   // A compiled world-v1 cell arrives with its shopTemplate already stamped (scripts/world/pipeline.ts runs this decorator
   // at compile time), so the successor overrides that stamp; without the flag a stamped feature is left as it came.
@@ -204,8 +210,8 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // Lane shop-host-fit (`?shopHost=1`): the pand's ground-floor units, each business its own piece of the street wall.
   const named = (u: readonly [number, number, number, number, number, string?]) => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : [];
   // Batch 2 (chainFrontOnce.ts chainUnits, `?chainUnits=0` off): a pand whose units hold a chain besides its own row.
-  const chainUnit = !beside && name && !span && !shopHostOn() && chainUnitsOn() && row ? templates.units?.[id]?.some(u => (CHAIN_TEMPLATES as readonly string[]).includes(templates!.templates[u[0]]) && !(u[0] === row![0] && (u[5] ?? '') === (row![3] ?? ''))) : false;
-  const units = beside && name ? beside.units.flatMap(named) : name && !span && (shopHostOn() || chainUnit) ? templates.units?.[id]?.flatMap(u => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
+  const chainUnit = !beside && name && !span && !shopHostOn() && chainUnitsOn() && row ? fsqOn || !!pandUnits?.some(u => (CHAIN_TEMPLATES as readonly string[]).includes(templates!.templates[u[0]]) && !(u[0] === row![0] && (u[5] ?? '') === (row![3] ?? ''))) : false;
+  const units = beside && name ? beside.units.flatMap(named) : name && !span && (shopHostOn() || chainUnit) ? pandUnits?.flatMap((u, i) => templates!.templates[u[0]] ? [fsqOn && fsqIdx!.includes(i) ? [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5], 1] as const : [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
   if (!name && !stamp && !gf) return feature;
   // Lane shop-interiors-20261211 (`?modelFronts=1`, modelFronts.ts): the board's foot where a bespoke model covers the pand.
   const modelFront = name && modelFrontsOn() ? modelFrontOf(id) : undefined;

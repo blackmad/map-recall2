@@ -15,6 +15,7 @@
  "houses": [
   {
    "pandId": "0363100012133467",
+   "returns": {"upper": [{"street":"Kinkerstraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"recording_2025-06-30_05-16-46_00472","capturedAt":"2025-06-30","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
    "slug": "bface-133467",
    "address": "Bilderdijkstraat 169-171 (Mensink)",
    "design": {

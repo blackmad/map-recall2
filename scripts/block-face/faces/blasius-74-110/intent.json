@@ -1157,6 +1157,7 @@
   },
   {
    "pandId": "0363100012143521",
+   "returns": {"upper": [{"street":"(cycleway)","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-06-20_10-43-25_00072","capturedAt":"2025-06-20","readBy":"Claude (lane return-ground round 53)","read":"apartment block, windows and balconies on every storey (behind trees)"}}]},
    "slug": "blasius-143521",
    "address": "Blasiusstraat 74A",
    "design": {

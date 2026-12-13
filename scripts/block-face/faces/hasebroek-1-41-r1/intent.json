@@ -23,6 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012165485",
+   "returns": {"upper": [{"street":"Ten Katestraat","read":"windows","evidence":{"source":"panorama","pano":"TMX7316010203-000879_pano_0000_001604","capturedAt":"2018-07-29","readBy":"Claude (lane return-ground round 53)","read":"three to four windows per storey, balconies"}}]},
    "slug": "hasebroek-165485",
    "address": "Hasebroekstraat 1",
    "type": {

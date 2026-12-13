@@ -3,7 +3,7 @@ import {diamondLatticeRows, letters, patternPanel, poly, slab} from './nearbar-k
 import {flushFaces, resetFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, mergeGableHalves, roofSlope, stripDormer, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
-import {cornice, oculus, weldTJunctions} from './canal-front-kit';
+import {cornice, oculus, stoop, stoopFront, weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {clipSlab, houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import source from './geldersekade-2-16-footprints.json';
@@ -321,7 +321,8 @@ export function buildGeldersekade216(_w: number, _d: number, b: BuildingTools) {
     ownEdge: true,
     segs: [
       // pand 4: dark brick, a stoop door, three bays, white attic
-      {s: [0, 7.6], bands: [[14.75, C.charcoal], [99, C.stone]], wins: [
+      // a grey hardstone plinth (1.1 m) holds the souterrain lights (b_20250108_1349_Track19_Sphere_00454)
+      {s: [0, 7.6], bands: [[1.1, C.plinth], [14.75, C.charcoal], [99, C.stone]], wins: [
         ...[1.5, 3.8].flatMap(s => [sash(s, 1.3, [2.4, 4.65]), grid(s, 1.1, [0.4, 1.3], 2, 1)]),
         door(6.1, 1.1, [1.15, 3.4]), grid(6.1, 1.1, [3.5, 4.65], 2, 1),
         ...cols([1.5, 3.8, 6.1], 1.35, [[5.35, 7.75], [8.45, 10.95], [11.75, 13.4]]),
@@ -354,7 +355,8 @@ export function buildGeldersekade216(_w: number, _d: number, b: BuildingTools) {
     ],
     extra: (t, F) => {
       // pand 4: stoop, attic cornice, balustrade
-      slab(t, F.f, 6.1, 0, 1.8, 1.15, 1.2, C.plinth, -0.05);
+      // the landing before the door, its flight down south along the front, iron rails (Track19_Sphere_00452/00454)
+      stoop(t, F.f, {t0: 5.4, t1: 7.0, top: 1.15, depth: 1.2, flights: [{t: 5.4, dir: -1, n: 4}], stone: C.plinth, rail: C.flatRoof});
       doorCase(t, F, 6.1, 1.1, 1.15, 4.75, 0.18, onHouse(F, fGelderN, -0.023));
       cornice(t, F.f, 0, 7.6, 16.55, {h: 0.55, proj: 0.4, col: C.stone});
       balustrade(t, F, 0.1, 7.5, 17.1, 0.8);
@@ -363,7 +365,8 @@ export function buildGeldersekade216(_w: number, _d: number, b: BuildingTools) {
       slab(t, F.f, 12.05, 5.3, 8.9, 0.45, 0.16, C.stone, 0);
       letters(t, F.f, 'SHIP CHANDLERS WAREHOUSE', 12.05, 5.35, 0.16, 0.045, 0.02, C.dark);
       poly(t, F.f, 12.05, 4.4, [[-0.7, 0], [0.7, 0], [0.45, 0.35], [0, 0.5], [-0.45, 0.35]], 0.1, C.stone, 0);
-      slab(t, F.f, 12.05, 0, 1.6, 0.95, 1.1, C.plinth, -0.05);
+      // Ship Chandlers: the low stoop straight out to the pavement between rails (Track19_Sphere_00449/00451)
+      stoopFront(t, F.f, {t: 12.05, w: 1.7, top: 0.95, depth: 0.7, n: 3, stone: C.plinth, rail: C.flatRoof});
       poly(t, F.f, 12.05, 15.7, [[-1.2, 0.5], [-0.6, 0.15], [0, 0], [0.6, 0.15], [1.2, 0.5], [1.2, 0.62], [0.6, 0.3], [0, 0.15], [-0.6, 0.3], [-1.2, 0.62]], 0.08, C.stone, 0.02);
       cornice(t, F.f, 7.6, 16.5, 16.55, {h: 0.55, proj: 0.4, col: C.stone});
       balustrade(t, F, 7.7, 16.4, 17.1, 0.8);

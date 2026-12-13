@@ -129,6 +129,7 @@
   },
   {
    "pandId": "0363100012115917",
+   "returns": {"upper": [{"street":"Orteliusstraat","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"2025_09_25_09_30_15_00241","capturedAt":"2025-09-25","readBy":"Claude (lane return-ground round 53)","read":"tower part, two windows per storey"}}]},
    "slug": "evertsen-115917",
    "address": "Jan Evertsenstraat 143",
    "type": {

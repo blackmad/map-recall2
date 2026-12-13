@@ -24,6 +24,7 @@
  "houses": [
   {
    "pandId": "0363100012153066",
+   "returns": {"upper": [{"street":"De Clercqstraat","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"recording_2025-07-03_08-35-58_00418","capturedAt":"2025-07-03","readBy":"Claude (lane return-ground round 53)","read":"narrow corner block, two windows per storey"}}]},
    "slug": "clercq-153066",
    "address": "De Clercqstraat 22",
    "design": {

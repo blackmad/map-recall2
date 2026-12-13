@@ -11,7 +11,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import type {BuildingFacts} from './facts.ts';
-import {fitIntent} from './fit.ts';
+import {fitIntent, TRIM_DORMER_SILL_M} from './fit.ts';
+import {FOOT_CLEARS_M} from '../landmarks/geometryAudit.ts';
 import {validateIntent, type CanalHouseIntent} from './intent.ts';
 import {resolvePlacement} from '../blockFace/houseType.ts';
 import {defaultTypeLoader} from '../blockFace/typeLibrary.ts';
@@ -64,7 +65,8 @@ test('dormerSize: Gorontalostraat 31 dormer sill 1.0 m over the eaves, 1.4 m tal
   const sized = dormers(house('indisch-1926-white-attic', GOR, 'Gorontalostraat'));
   const plain = dormers(house('indisch-1926-white-attic', GOR, 'Gorontalostraat', f => { delete f.dormerSize; }));
   assert.equal(sized.length, 1);
-  assert.ok(Math.abs(sized[0].bottomM - plain[0].bottomM - 0.95) < 1e-9, `sill ${sized[0].bottomM} vs default ${plain[0].bottomM}`);
+  // The flat trim dormer's default sill is TRIM_DORMER_SILL_M (8 cm, clear of the install audit's 6 cm FOOT_CLEARS_M).
+  assert.ok(Math.abs(sized[0].bottomM - plain[0].bottomM - (1 - TRIM_DORMER_SILL_M)) < 1e-9, `sill ${sized[0].bottomM} vs default ${plain[0].bottomM}`);
   assert.equal(sized[0].heightM, 1.4);
   assert.equal(sized[0].setbackM, 1.6);
   // The flat style's own default: 1.8 m tall, 0.35 m back.
@@ -162,4 +164,18 @@ test('a dormer front behind the mansard face at its foot: the glass starts over 
   // A plain (trim) dormer 5 cm back is crossed under the 5 cm clearance: no front wall, as before.
   const plain = fitOf(f => { f.roofFront = 'mansard'; f.dormerStyle = 'pediment'; delete f.dormerBody; }).recipe.elevations[0].dormers!.value[0];
   assert.equal(plain.frontWall, undefined);
+});
+
+test('trim dormer sill (face-fronts audit 2026-12-12): a dormer drawn all in trim stands TRIM_DORMER_SILL_M over the wall top, clear of the audit FOOT_CLEARS_M; host-bodied dormers keep 5 cm', () => {
+  const facts = factsOf('gorontalo-25-47', GOR);
+  const fitOf = (patch: (f: Record<string, unknown>) => void) => fitIntent(house('indisch-1926-white-attic', GOR, 'Gorontalostraat', f => { delete f.dormerSize; delete f.dormerWindow; patch(f); }), facts);
+  const top = (r: ReturnType<typeof fitOf>) => r.recipe.elevations[0].dormers!.value[0].bottomM;
+  // The same house with a stone dormer body: the wall top + 5 cm, as before.
+  const trim = fitOf(f => { f.dormerStyle = 'pediment'; }), stone = fitOf(f => { f.dormerStyle = 'pediment'; f.dormerBody = 'stone'; });
+  assert.equal(trim.recipe.elevations[0].dormers!.value[0].wallSurface, 'trim');
+  assert.ok(Math.abs(top(trim) - top(stone) - (TRIM_DORMER_SILL_M - 0.05)) < 1e-9, `trim ${top(trim)} vs stone ${top(stone)}`);
+  assert.ok(TRIM_DORMER_SILL_M - FOOT_CLEARS_M >= 0.015, 'the trim dormer foot clears the audit by at least 1.5 cm');
+  // On a mansard too (wallen-oza-41-57 177915: a pediment dormer 5 cm over the mansard foot read 2.7 m2 outside).
+  const mTrim = fitOf(f => { f.roofFront = 'mansard'; f.dormerStyle = 'pediment'; }), mStone = fitOf(f => { f.roofFront = 'mansard'; f.dormerStyle = 'pediment'; f.dormerBody = 'stone'; });
+  assert.ok(Math.abs(top(mTrim) - top(mStone) - (TRIM_DORMER_SILL_M - 0.05)) < 1e-9, `mansard trim ${top(mTrim)} vs stone ${top(mStone)}`);
 });

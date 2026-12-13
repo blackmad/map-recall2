@@ -78,7 +78,9 @@
  },
  "palettes": {
   "yellow-trim": {
-   "brick": "#a57a5c",
+   "brick": "#7e6452",
+   "wallTint": "measured",
+   "whitePoint": "#c1beb7",
    "frame": "#d8aa3c",
    "door": "#d4b04a",
    "stone": "#efece2",
@@ -135,11 +137,77 @@
     "142675"
    ],
    "citation": "strip.jpg 2021-03-19 (40 px/m, camera 2.1 m), ruler crop 7-22 m: brick to 6.6 m, white render to the 7.5 m eaves and up the gable to 11.5 m; wide windows 8.55-11.3 m at 0.65-2.85 and 4.1-6.05 m; narrow first-floor window 1.0 m; arched doors 1.5 m wide, apex 2.85 m, paired at the party wall; attic light 9.3-10.7 m at 7.7-9.0 m"
+  },
+  {
+   "face": "zaanhof-1-20",
+   "pands": [
+    "094000",
+    "146841",
+    "142675",
+    "087177",
+    "123914",
+    "096324",
+    "147168",
+    "111405",
+    "103385",
+    "107452"
+   ],
+   "citation": "wall colour (lane row-palette-tone-20261212, scripts/look/unmeasured-wall-survey.ts): each front rectified out of the 2025-10-02 city panorama at 25 px/m, median of the wall-class pixels 1-8 m up, and the front's light-trim white: 094000 #7b6151 (white #c5c9c5, 18013 px, 2025_10_02_08_47_34_00556); 146841 #816453 (white #ced0cb, 16104 px, 2025_10_02_08_47_34_00555); 142675 #846658 (white #d6d4d7, 16876 px, 2025_10_02_08_47_34_00554); 087177 #856757 (white #d8d4d5, 16467 px, 2025_10_02_08_47_34_00552); 123914 #8c6f5e (white #c5c5c2, 14627 px, 2025_10_02_08_47_34_00551); 096324 #8d6f5e (white #c7c4c0, 17571 px, 2025_10_02_08_47_34_00550); 147168 #927263 (white #bab1ad, 17640 px, 2025_10_02_08_47_34_00549); 111405 #8d705f (white #c9c5c3, 18566 px, 2025_10_02_08_47_34_00548); 103385 #826759 (white #c7c4c0, 19342 px, 2025_10_02_08_47_34_00546); 107452 #7c6254 (white #c8c6c6, 18075 px, 2025_10_02_08_47_34_00545)"
+  },
+  {
+   "face": "zaanhof-125-134",
+   "pands": [
+    "127622",
+    "139676",
+    "063074",
+    "131844",
+    "109397"
+   ],
+   "citation": "wall colour (lane row-palette-tone-20261212, scripts/look/unmeasured-wall-survey.ts): each front rectified out of the 2025-10-02 city panorama at 25 px/m, median of the wall-class pixels 1-8 m up, and the front's light-trim white: 127622 #92745c (white #bdbbb3, 16867 px, 2025_10_02_08_47_34_00497); 139676 #6e5744 (white #bdbfba, 19300 px, 2025_10_02_08_47_34_00496); 063074 #644e3f (white #afb2b1, 18153 px, 2025_10_02_08_47_34_00495); 131844 #5a483b (white #989d9f, 17685 px, 2025_10_02_08_47_34_00494); 109397 #57473a (white #9ea4a1, 18591 px, 2025_10_02_08_47_34_00493)"
+  },
+  {
+   "face": "zaanhof-23-34",
+   "pands": [
+    "114944",
+    "109995",
+    "074829",
+    "065518",
+    "097562",
+    "141963"
+   ],
+   "citation": "wall colour (lane row-palette-tone-20261212, scripts/look/unmeasured-wall-survey.ts): each front rectified out of the 2025-10-02 city panorama at 25 px/m, median of the wall-class pixels 1-8 m up, and the front's light-trim white: 114944 #806656 (white #cac8c3, 18047 px, 2025_10_02_08_47_34_00543); 109995 #715b45 (white #c2beb6, 12819 px, 2025_10_02_08_47_34_00541); 074829 #82644f (white #cdcac5, 17587 px, 2025_10_02_08_47_34_00540); 065518 #795e4b (white #bdb8af, 19478 px, 2025_10_02_08_47_34_00539); 097562 #735b49 (white #c1bcb6, 19110 px, 2025_10_02_08_47_34_00538); 141963 #7c634f (white #bebdb7, 17213 px, 2025_10_02_08_47_34_00537)"
+  },
+  {
+   "face": "zaanhof-52-55",
+   "pands": [
+    "127918",
+    "098344"
+   ],
+   "citation": "wall colour (lane row-palette-tone-20261212, scripts/look/unmeasured-wall-survey.ts): each front rectified out of the 2025-10-02 city panorama at 25 px/m, median of the wall-class pixels 1-8 m up, and the front's light-trim white: 127918 #806556 (white #cdc5c4, 19447 px, 2025_10_02_08_47_34_00532); 098344 #7b6251 (white #cac6c1, 17991 px, 2025_10_02_08_47_34_00531)"
+  },
+  {
+   "face": "zaanhof-71-78",
+   "pands": [
+    "085115",
+    "074750",
+    "080422",
+    "116468"
+   ],
+   "citation": "wall colour (lane row-palette-tone-20261212, scripts/look/unmeasured-wall-survey.ts): each front rectified out of the 2025-10-02 city panorama at 25 px/m, median of the wall-class pixels 1-8 m up, and the front's light-trim white: 085115 #795f4d (white #c0beb6, 17590 px, 2025_10_02_08_47_34_00522); 074750 #725947 (white #adaba6, 18304 px, 2025_10_02_08_47_34_00521); 080422 #755c49 (white #b7b0a9, 19313 px, 2025_10_02_08_47_34_00520); 116468 #7b614e (white #bfbdb4, 18127 px, 2025_10_02_08_47_34_00519)"
+  },
+  {
+   "face": "zaanhof-99-104",
+   "pands": [
+    "066165",
+    "116074",
+    "131022"
+   ],
+   "citation": "wall colour (lane row-palette-tone-20261212, scripts/look/unmeasured-wall-survey.ts): each front rectified out of the 2025-10-02 city panorama at 25 px/m, median of the wall-class pixels 1-8 m up, and the front's light-trim white: 066165 #98765d (white #beb2a8, 16989 px, 2025_10_02_08_47_34_00503); 116074 #94755e (white #bfb5ab, 18305 px, 2025_10_02_08_47_34_00502); 131022 #a17d64 (white #b9b0aa, 16494 px, 2025_10_02_08_47_34_00501)"
   }
  ],
  "schemaLimits": [],
  "notes": [
-  "Palette: the type palette (match.measuredWall false): half of each front is white render and the 2021 strips are sunlit past the trim white point (render #f5f5ed-#fefefe, clipped), so the strip wall reads #cfaa82-#dbb185 brick-and-mortar for a red-brown brick. 2026-10-24: brick #a57a5c (was #9c6a52, 15 deg too red against both photos): the overcast 2017-04-24 crop of Zaanhof 19 (pand-reference all-walls, 0363100012107452 w01-249) reads brick #554438 under render #9c9b92, white-balanced to the render's #f2efe6 that is #846a57 (hue 23 deg); the sunlit 2021 strip's hue is 32 deg. Hue taken between them, lightness kept a step above the old palette (the city reads too dark).",
+  "Palette brick, 2026-12-12 (lane row-palette-tone-20261212): measured, #7e6452 under the trim white #c1beb7, the per-channel median of all 30 Zaanhof fronts read off the 2025-10-02 panoramas at eye level (1-8 m, wall-class pixels; per-front reads in `evidence`), drawn as a measured wall (wallTint measured: sunlit #927460, luma 121; the 30 sunlit reads have median luma 117, 92-162). Was #a57a5c, unmeasured, lightness kept 'a step above': cityTint lifted it to #b28d73 and the Zaanhof chunks' strip exposure (stripOverDrawn 1.6-3.35, the 2021 strips sunlit past their trim white) multiplied it by the 2.5 clamp, so the fronts drew peach #ffcba7 (luma 187 x cell) against the panorama's 117. One brick for the whole 1919 campaign (Walenkamp): the reads differ by light, not by brick. Earlier: Palette: the type palette (match.measuredWall false): half of each front is white render and the 2021 strips are sunlit past the trim white point (render #f5f5ed-#fefefe, clipped), so the strip wall reads #cfaa82-#dbb185 brick-and-mortar for a red-brown brick. 2026-10-24: brick #a57a5c (was #9c6a52, 15 deg too red against both photos): the overcast 2017-04-24 crop of Zaanhof 19 (pand-reference all-walls, 0363100012107452 w01-249) reads brick #554438 under render #9c9b92, white-balanced to the render's #f2efe6 that is #846a57 (hue 23 deg); the sunlit 2021 strip's hue is 32 deg. Hue taken between them, lightness kept a step above the old palette (the city reads too dark).",
   "Door reveal (#239): Zaanhof 1-20 (zaanhof-1-20, 2024 panoramas either side, door-reveal-sheet --photos --half=1.2): each door stands at the back of a round-arched brick porch on piers with white imposts; the pier returns read 0.24 m at -25 deg (094000), 0.40 m at 34 deg (146841) and 0.18 m at 31 deg (142675) in the facade plane, i.e. (return / sin of the view angle) 0.57, 0.72 and 0.35 m to the yellow frame face, 0.70, 0.85 and 0.49 m to its back; set a 0.7 m portiek, brick jambs, no step."
  ]
 }

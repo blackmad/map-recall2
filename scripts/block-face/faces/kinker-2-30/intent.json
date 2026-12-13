@@ -25,6 +25,7 @@
  "houses": [
   {
    "pandId": "0363100012157476",
+   "returns": {"upper": [{"street":"Da Costastraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"recording_2025-07-03_10-58-37_00906","capturedAt":"2025-07-03","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
    "slug": "kinker-157476",
    "address": "Kinkerstraat 30",
    "type": {
@@ -816,6 +817,7 @@
   },
   {
    "pandId": "0363100012161331",
+   "returns": {"upper": [{"street":"Nassaukade","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-03_10-58-37_00391","capturedAt":"2025-07-03","readBy":"Claude (lane return-ground round 53)","read":"many windows per storey"}}]},
    "slug": "kinker-161331",
    "address": "Kinkerstraat 2 (corner)",
    "type": {

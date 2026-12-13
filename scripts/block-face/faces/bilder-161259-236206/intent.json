@@ -497,6 +497,7 @@
   },
   {
    "pandId": "0363100012236206",
+   "returns": {"upper": [{"street":"Bilderdijkstraat","read":"unseen","evidence":{"source":"panorama","pano":"recording_2025-07-31_08-46-40_01876","capturedAt":"2025-07-31","readBy":"Claude (lane return-ground round 53)","read":"26.6 m off across the square; which wall is the return is unclear"}}]},
    "slug": "bface-236206",
    "address": "Bilderdijkstraat 108-110",
    "design": {

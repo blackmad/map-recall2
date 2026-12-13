@@ -70,6 +70,7 @@
     "citation": "auto-place: spaarndammer-1933-stair-ladder-five scored 0.77 on eaves 1, storeys 1, stucco 1, columns 0; strip 2021-03-19 span 2874-3491"
    },
    "returns": {
+    "upper": [{"street":"Hembrugstraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"2025_10_02_08_47_34_00968","capturedAt":"2025-10-02","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}],
     "ground": [
      {
       "street": "Hembrugstraat",

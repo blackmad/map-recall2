@@ -8632,23 +8632,24 @@
   },
   {
    "id": "fsq:4dd2302545dd9197faef9d64",
-   "lon": 4.870275,
-   "lat": 52.371281,
+   "lon": 4.87432518,
+   "lat": 52.37530432,
    "tags": {
     "amenity": "dentist",
     "healthcare": "dentist",
     "name": "TTH Oldenbarneveldt",
-    "addr:street": "Bilderdijkstraat",
-    "addr:housenumber": "44"
+    "addr:street": "Van Oldenbarneveldtstraat",
+    "addr:housenumber": "48A"
    },
    "source": "fsq",
-   "pand": "0363100012065764",
+   "pand": "0363100012137990",
    "at": [
-    4.870275,
-    52.371281
+    4.87432518,
+    52.37530432
    ],
    "refreshed": "2025-07-08",
-   "label": "Health and Medicine > Dentist"
+   "label": "Health and Medicine > Dentist",
+   "corrected": "2026-12-12 owner: the practice is at Van Oldenbarneveldtstraat 48A (VBO 0363010001163749); FSQ gave Bilderdijkstraat 44"
   },
   {
    "id": "fsq:4dd230f11f6ef5f6cccebc05",

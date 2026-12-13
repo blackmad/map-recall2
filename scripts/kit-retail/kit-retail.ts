@@ -3,7 +3,7 @@
  * the live retail layer into their sign slots and onto their side street faces (src/canalRecall/kitRetail/).
  *
  *   node --import tsx scripts/kit-retail/kit-retail.ts [--out=artifacts/kit-retail/inventory.json]
- *        [--stage=hooft-29-63,...] [--stage-dir=staging/kit-retail] [--dress] [--reads=data/kit-retail/side-face-reads.json | --reads=none]
+ *        [--stage=hooft-29-63,...] [--stage-dir=staging/kit-retail] [--after-only] [--dress] [--reads=data/kit-retail/side-face-reads.json | --reads=none]
  *
  * Inventory: every installed block-face chunk (chunks.json) and installed per-house recipe model (catalogue.json) with a
  * baked `shopfront`; how many disagree with shop-templates.json today (name, trade); how many have a side street face
@@ -228,10 +228,11 @@ if (stage) {
   for (const id of stage.split(',')) {
     const input = faceInputs.get(id);
     if (!input) { console.warn(`${id}: not an installed face`); continue; }
-    const before = await compileFace(id, {outDir: path.join(dirOut, id, 'before')});
+    // `--after-only`: skip the as-installed compile (the variant gate and audits read only the after GLB).
+    const before = process.argv.includes('--after-only') ? null : await compileFace(id, {outDir: path.join(dirOut, id, 'before')});
     // `--dress`: the tenant dress (kitRetail.ts dressShopSlot): chain rows letter the kit's sign in the chain's colours.
     const after = await compileFace(id, {outDir: path.join(dirOut, id, 'after'), kitRetail: process.argv.includes('--dress') ? {...input, dress: chainLook} : input});
     const kr = (after.report as any).kitRetail;
-    console.log(`${id}: tris ${before.report.triangles.chunk} -> ${after.report.triangles.chunk}, primitives ${before.report.primitives.chunk} -> ${after.report.primitives.chunk}; live names ${Object.values(kr.decisions).filter((d: any) => d.use === 'live').length}; corner shops ${kr.corners.filter((c: any) => !c.skipped).length} (skipped ${kr.corners.filter((c: any) => c.skipped).map((c: any) => `${c.pandId.slice(-6)}:${c.skipped}`).join(' ') || 'none'})`);
+    console.log(`${id}: tris ${before?.report.triangles.chunk ?? '-'} -> ${after.report.triangles.chunk}, primitives ${before?.report.primitives.chunk ?? '-'} -> ${after.report.primitives.chunk}; audit ${after.report.passed ? 'pass' : 'FAIL'}; live names ${Object.values(kr.decisions).filter((d: any) => d.use === 'live').length}; corner shops ${kr.corners.filter((c: any) => !c.skipped).length} (skipped ${kr.corners.filter((c: any) => c.skipped).map((c: any) => `${c.pandId.slice(-6)}:${c.skipped}`).join(' ') || 'none'})`);
   }
 }

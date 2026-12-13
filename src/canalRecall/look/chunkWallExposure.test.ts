@@ -6,7 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { CHUNK_WALL_EXPOSURE_DATA } from './chunkWallExposureData.ts';
-import { CHUNK_WALL_GAIN_RANGE, PHOTO_MATCHED_SLOTS, UNRECORDED_GAIN_SLOTS, chunkWallExposure, chunkWallGain, photoMatchedWallTint } from './chunkWallExposure.ts';
+import { CHUNK_STRIP_RATIO_TRUSTED, CHUNK_WALL_GAIN_RANGE, PHOTO_MATCHED_SLOTS, UNRECORDED_GAIN_SLOTS, appliedStripRatio, chunkWallExposure, chunkWallGain, photoMatchedWallTint } from './chunkWallExposure.ts';
+import { BATCH_GATES } from '../blockFace/batchInstall.ts';
 import { FALLBACK_WALL_GAIN } from './measuredWhitePoints.ts';
 import { measuredWallGain, sceneSlotHex, srgbToLinear, sunlitMeasuredWall } from './sunny.ts';
 import { cityTint, hexToRgb } from './palette.ts';
@@ -32,11 +33,19 @@ test('chunk wall gain: strip white to a sunlit white, times strip over drawn; fa
   assert.equal(chunkWallGain({ white: null, stripOverDrawn: null }), FALLBACK_WALL_GAIN);
   assert.equal(chunkWallGain({ white: [181, 181, 181], stripOverDrawn: null }), measuredWallGain([181, 181, 181]));
   assert.ok(Math.abs(chunkWallGain({ white: '#b5b5b5', stripOverDrawn: 1.2 }) - measuredWallGain([181, 181, 181]) * 1.2) < 1e-12);
-  assert.equal(chunkWallGain({ white: [181, 181, 181], stripOverDrawn: 9 }), CHUNK_WALL_GAIN_RANGE[1]);
-  assert.equal(chunkWallGain({ white: [181, 181, 181], stripOverDrawn: 0.01 }), CHUNK_WALL_GAIN_RANGE[0]);
-  // The faces matched to an overcast strip brighten; Bilderdijkstraat 135-153, lifted 1.44x over its strip by eye, darkens.
+  // Bounded: the white's gain (WALL_GAIN_RANGE) times a trusted ratio stays inside CHUNK_WALL_GAIN_RANGE.
+  assert.ok(chunkWallGain({ white: '#323232', stripOverDrawn: 1.25 }) <= CHUNK_WALL_GAIN_RANGE[1]);
+  assert.ok(chunkWallGain({ white: '#ffffff', stripOverDrawn: 0.8 }) >= CHUNK_WALL_GAIN_RANGE[0]);
+  // A ratio outside the installer's gate (BATCH_GATES.stripOverDrawn) is not a reference: the strip white's gain alone
+  // (lane row-palette-tone-20261212: the Zaanhof strips read 3.35, sunlit past their white, and drew brown brick peach).
+  assert.deepEqual([...CHUNK_STRIP_RATIO_TRUSTED], [...BATCH_GATES.stripOverDrawn]);
+  for (const r of [9, 3.348, 1.26, 0.79, 0.01]) assert.equal(chunkWallGain({ white: [181, 181, 181], stripOverDrawn: r }), measuredWallGain([181, 181, 181]), `ratio ${r}`);
+  for (const r of [0.8, 1, 1.25]) assert.ok(Math.abs(chunkWallGain({ white: [181, 181, 181], stripOverDrawn: r }) - measuredWallGain([181, 181, 181]) * r) < 1e-12, `ratio ${r}`);
+  // The faces matched to an overcast strip brighten. Bilderdijkstraat 135-153 (ratio 0.484, "lifted 1.44x over its
+  // strip by eye") was darkened to 0.53 until 2026-12-12; its panorama fronts read 1.43x what it drew, so it now takes its white's gain.
   for (const name of MEASURED_FACES.slice(0, 4)) assert.ok(chunkWallGain(chunkWallExposure(name)) > 1.1, name);
-  assert.ok(chunkWallGain(chunkWallExposure('face-bilder-236022-167243')) < 0.7);
+  assert.equal(appliedStripRatio(chunkWallExposure('face-bilder-236022-167243')), 1);
+  assert.equal(appliedStripRatio(chunkWallExposure('face-zaanhof-1-20')), 1);
 });
 
 test('photo-matched wall tint: walls only, sunny only, measured tints unchanged; GLB brick without an exposure takes the generic gain', () => {
@@ -55,7 +64,7 @@ test('photo-matched wall tint: walls only, sunny only, measured tints unchanged;
   assert.equal(photoMatchedWallTint('brick', drawn, null, null, 'legacy'), drawn, 'no exposure, legacy look: byte-identical');
   assert.equal(photoMatchedWallTint('brick', drawn, null, 'measured', 'sunny'), drawn, 'no exposure, measured: its own white');
   // A white wall does not clip into another hue: it saturates at white.
-  assert.match(photoMatchedWallTint('stucco', '#f4f0e8', { white: [150, 150, 150], stripOverDrawn: 2 }, null, 'sunny'), /^#f[0-9a-f]f[0-9a-f]f[0-9a-f]$/);
+  assert.match(photoMatchedWallTint('stucco', '#f4f0e8', { white: [100, 100, 100], stripOverDrawn: 1.25 }, null, 'sunny'), /^#f[0-9a-f]f[0-9a-f]f[0-9a-f]$/);
 });
 
 test('chunk specs carry the exposure: every chunk, the house chunks on the fallback', () => {

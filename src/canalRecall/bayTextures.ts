@@ -830,9 +830,13 @@ export function bayTextures(v: BayVariant, brick: CanvasImageSource, look: Look)
   const key = variantKey(v, look) + (retailGroundOn() && (SHOP_KINDS as readonly string[]).includes(v.kind) && !RETAIL_HELD_KINDS.includes(v.kind) ? '|pui' : ''), hit = cache.get(key);
   if (hit) return hit;
   const w = BAY_PX, h = v.kind === 'upper' || v.kind === 'upperTall' || v.kind === 'attic' || v.kind === 'plain' ? STOREY_PX : GROUND_PX;
+  // `willReadFrequently`: a CPU-backed canvas. Every consumer reads these back (paintLookArrays draws each one into its
+  // scratch and calls getImageData). A default canvas is GPU-raster, so each of the ~380 reads waited on the GPU
+  // process's queue behind the WebGL frames (RasterImplementation::ReadbackImagePixels → WaitForCmd): 23 s of main
+  // thread in a 30 s trace under SwiftShader, and the photo-look spec's multi-minute CI stalls (2026-12-12).
   const make = (pass: Pass) => {
     const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
-    draw(new Painter(canvas.getContext('2d')!, pass, look), v, w, h, brick);
+    draw(new Painter(canvas.getContext('2d', { willReadFrequently: true })!, pass, look), v, w, h, brick);
     return canvas;
   };
   const out = { colour: make('colour'), mask: make('mask') };

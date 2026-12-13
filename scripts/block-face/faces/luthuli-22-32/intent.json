@@ -52,6 +52,7 @@
  "houses": [
   {
    "pandId": "0363100012124743",
+   "returns": {"upper": [{"street":"Albert Luthulistraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-06-20_08-09-45_04468","capturedAt":"2025-06-20","readBy":"Claude (lane return-ground round 53)","read":"about five windows per storey"}}, {"street":"Krugerstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-06-20_08-09-45_04470","capturedAt":"2025-06-20","readBy":"Claude (lane return-ground round 53)","read":"about four windows per storey, behind a tree"}}]},
    "slug": "luthuli-124743",
    "address": "Albert Luthulistraat 30A",
    "type": {

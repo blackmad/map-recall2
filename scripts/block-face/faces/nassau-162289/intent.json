@@ -1031,6 +1031,7 @@
   },
   {
    "pandId": "0363100012162530",
+   "returns": {"upper": [{"street":"Potgieterstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-03_10-58-37_00849","capturedAt":"2025-07-03","readBy":"Claude (lane return-ground round 53)","read":"windows on every storey, some painted blind"}}]},
    "slug": "nassau-162530",
    "address": "Nassaukade 300",
    "design": {

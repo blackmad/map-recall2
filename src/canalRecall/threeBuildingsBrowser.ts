@@ -2604,8 +2604,14 @@ export class ThreeBuildings {
   /** Whether the complementary dissolve runs (the flag, and a material with the city look's `swap` variant). */
   private get complement(): boolean { return SWAP_COMPLEMENT && !!this.material?.uniforms?.citySwapUnder; }
 
-  /** A swap slot over the coarse shells for `ids` at coverage `value`; undefined when none is free. */
+  /** A swap slot over the coarse shells for `ids` at coverage `value`; undefined when none is free.
+   *  Disabled by default (`?detailSwapComplement=1` to re-enable) because painting `swapSlot` on
+   *  `coarseEntries` during `near:` fades causes window glass to flicker between dark charcoal and
+   *  light grey on camera turns. */
   private claimSwapSlot(ids: ReadonlySet<string>, value: number): number | undefined {
+    try {
+      if (new URLSearchParams((globalThis as { location?: { search?: string } }).location?.search ?? '').get('detailSwapComplement') !== '1') return undefined;
+    } catch { return undefined; }
     const slot = this.swapSlots.claim(ids, value);
     if (slot < 0) return undefined;
     this.paintShells(ids, slot, true);

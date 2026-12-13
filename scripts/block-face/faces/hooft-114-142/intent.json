@@ -109,6 +109,7 @@
  "houses": [
   {
    "pandId": "0363100012162374",
+   "returns": {"upper": [{"street":"Van Baerlestraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-30_09-59-09_01143","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"two to three windows per storey"}}]},
    "slug": "hface-162374",
    "address": "Pieter Cornelisz. Hooftstraat 142F",
    "design": {

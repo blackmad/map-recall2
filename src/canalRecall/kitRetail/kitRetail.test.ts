@@ -9,6 +9,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {decidePand, decideShopSlot, fillIntentSlots, fillShopSlot, liveShopOf, nameChainFromOsm, nameKey, namesAgree, SIDE_EVIDENCE, sideShopEvidence, sideShopExtent, sideStreetFaces, type P2, type PandGroundUse, signTextOf, sourceDateOf, type KitRetailPand, type LiveShop, type ShopTemplateTable} from './kitRetail.ts';
 import {kitRetailEnabled} from './flag.ts';
+import {addCornerShop, clearOfNeighbours, CORNER_SHOP} from './cornerShop.ts';
+import {variantRefusal} from '../../../scripts/kit-retail/variantGate.ts';
+import * as T from 'three';
 import {lngLatToRd, rdToLngLat} from '../rdCoordinates.ts';
 import {chunkSpecWith} from '../landmarks/ordinaryChunks.ts';
 // Kit tenant dress (kitDress.ts) runs with the shopfront gate.
@@ -178,7 +181,9 @@ test('block-face compile: an empty kit retail input is byte-identical; a live na
   const area = ring.reduce((s, p, i) => s + p[0] * ring[(i + 1) % ring.length][1] - ring[(i + 1) % ring.length][0] * p[1], 0), sg = area > 0 ? 1 : -1;
   for (let i = 0; i < ring.length; i++) {
     const a = ring[i], b = ring[(i + 1) % ring.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]), n: [number, number] = [sg * (b[1] - a[1]) / len, -sg * (b[0] - a[0]) / len];
-    if (Math.abs(n[0] * nf[0] + n[1] * nf[1]) < 0.5 && len > 4 && (!best || len > best.len)) best = {a, b, n, len};
+    // Not a party wall of the slice's other houses (cornerShop.ts clearOfNeighbours would skip it).
+    const side = {a, b, n, lengthM: len, streetM: 6}, others = [...facts.entries()].filter(([id]) => id !== '0363100012158272').flatMap(([, f]: [string, any]) => f.surveyFootprintPolygonsRD.map((p: number[][][]) => p[0]));
+    if (Math.abs(n[0] * nf[0] + n[1] * nf[1]) < 0.5 && len > 4 && clearOfNeighbours(side, others) === side && (!best || len > best.len)) best = {a, b, n, len};
   }
   assert.ok(best);
   const pands = new Map<string, KitRetailPand>([['0363100012158272', {live: live('Tesla'), sides: [{a: best!.a, b: best!.b, n: best!.n, lengthM: best!.len, streetM: 6, why: 'bag-shop-corner'}]}]]);
@@ -191,6 +196,17 @@ test('block-face compile: an empty kit retail input is byte-identical; a live na
   assert.notDeepEqual(Buffer.from(filled.chunk.glb), Buffer.from(plain.chunk.glb));
   // The corner shop counts against the pand budget (the inferred rear grid spends what is left), so the chunk stays in budget.
   assert.ok(filled.chunk.report.triangles.chunk - plain.chunk.report.triangles.chunk < 600);
+  // Lane kitretail-gate-20261212: the `.kr.glb` variant passes the same GLB audit as the face (compile.ts geometryAudit +
+  // the install gate's regressions). The corner shop's sheets 1.5-2 cm off the brick read as 31-104 m2 of z-fight per
+  // variant; the pui box with the panes in reveals adds none.
+  const {geometryAudit, regressions} = await import('../landmarks/geometryAudit.ts');
+  const {loadMaterialSoup} = await import('../../../scripts/landmarks/material-soup.ts');
+  const os = await import('node:os');
+  const auditOf = async (glb: Uint8Array) => { const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kit-retail-')), 'chunk.glb'); fs.writeFileSync(f, glb); return geometryAudit(await loadMaterialSoup(f), {}); };
+  const [a, b] = [await auditOf(filled.chunk.glb), await auditOf(plain.chunk.glb)];
+  const z = (x: typeof a) => x.counts['zfight-m2'] + x.counts['zfight-tight-m2'];
+  assert.ok(z(a) <= z(b) + 0.1, `corner shop z-fight: ${z(a)} m2 with, ${z(b)} m2 without`);
+  assert.deepEqual(regressions(a.counts, undefined), regressions(b.counts, undefined), JSON.stringify(a.counts));
 });
 
 test('a nameless chain-template row takes its pand\'s OSM name; everything else is the same object', () => {
@@ -207,4 +223,70 @@ test('a nameless chain-template row takes its pand\'s OSM name; everything else 
   assert.equal(nameChainFromOsm(null, use, chain), null);
   // The filled word letters a nameless baked slot like any live name.
   assert.equal(decideShopSlot(sf({name: undefined, sign: undefined}), nameChainFromOsm(gg, use, chain), '2022-03-21').word, 'GALL & GALL');
+});
+
+// Lane kitretail-gate-20261212: the corner shop's depth, its party-wall clip, and the variant install gate.
+/** A 10 m side wall on local z = 0 facing +z (south), 6 m high: what rear.ts `wallAt` finds on a kit house. */
+function wallGroup() {
+  const g = new T.Group(), pos = [0, 0, 0, 10, 0, 0, 10, 6, 0, 0, 0, 0, 10, 6, 0, 0, 6, 0];
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  const m = new T.Mesh(geo, new T.MeshStandardMaterial()); m.name = 'shell/wall'; m.userData = {surface: 'wall'};
+  g.add(m);
+  return g;
+}
+
+test('corner shop: an applied pui with the glass in reveals; every face out, nothing within 3 cm of a parallel face', () => {
+  const g = wallGroup();
+  // RD: the anchor at the origin, RD y north; the side faces south (RD n = [0, -1], local +z).
+  const r = addCornerShop(g, {a: [0, 0], b: [10, 0], n: [0, -1], lengthM: 10, streetM: 6}, [0, 0], 3.6, {pui: '#1c1c1a', fascia: '#1c1c1a', glass: '#2a3a42', sign: 'TESLA'}, 'p');
+  assert.equal(r.skipped, undefined);
+  assert.ok(r.panes >= 3);
+  // Every triangle of the shop, its winding normal (what back-face culling reads) and its plane offset from the wall.
+  const tris: {part: string; n: number[]; z: number; c: number[]}[] = [];
+  for (const m of g.children.filter(o => o.name.startsWith('shop/corner-')) as T.Mesh[]) {
+    const p = m.geometry.getAttribute('position');
+    for (let k = 0; k < p.count; k += 3) {
+      const v = [0, 1, 2].map(j => [p.getX(k + j), p.getY(k + j), p.getZ(k + j)]);
+      const u = v[1].map((x, i) => x - v[0][i]), w = v[2].map((x, i) => x - v[0][i]);
+      const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n);
+      tris.push({part: m.name.slice(12), n: n.map(x => x / l), z: (v[0][2] + v[1][2] + v[2][2]) / 3, c: [0, 1, 2].map(i => (v[0][i] + v[1][i] + v[2][i]) / 3)});
+    }
+  }
+  const facing = tris.filter(t => t.n[2] > 0.99);
+  // Nothing on the street side faces into the wall.
+  assert.equal(tris.filter(t => t.n[2] < -0.5).length, 0, 'no triangle faces into the wall');
+  // Parallel faces stand at the pui face, the glass at the back of the reveal, and the letters in front: no two depths
+  // (nor the brick at 0) closer than the audit's 3 cm tight tolerance.
+  const depths = [...new Set(facing.map(t => +t.z.toFixed(3)))].sort((a, b) => a - b);
+  assert.deepEqual(depths, [CORNER_SHOP.puiDepthM - CORNER_SHOP.revealM, CORNER_SHOP.puiDepthM, CORNER_SHOP.puiDepthM + CORNER_SHOP.lettersProudM].map(x => +x.toFixed(3)));
+  for (const [i, d] of [0, ...depths].entries()) if (i) assert.ok(d - [0, ...depths][i - 1] >= 0.03, `faces ${[0, ...depths][i - 1]} and ${d} m off the wall are under 3 cm apart`);
+  assert.ok(facing.filter(t => t.part === 'glass').every(t => Math.abs(t.z - (CORNER_SHOP.puiDepthM - CORNER_SHOP.revealM)) < 1e-6), 'glass at the back of the reveal');
+  // The reveals and box ends exist and face out of the solid (into the opening, out of the box).
+  assert.ok(tris.some(t => t.part === 'board' && t.n[1] > 0.99) && tris.some(t => t.part === 'board' && t.n[1] < -0.99), 'sill and soffit reveals');
+  assert.ok(tris.some(t => t.part === 'fascia' && t.n[1] > 0.99 && t.c[2] < CORNER_SHOP.puiDepthM), 'the closed top');
+  const ends = tris.filter(t => Math.abs(t.n[0]) > 0.99 && t.c[2] < CORNER_SHOP.puiDepthM - CORNER_SHOP.revealM);
+  assert.ok(ends.length >= 4 && ends.every(t => (t.c[0] < 5) === (t.n[0] < 0)), 'box ends face out of the box');
+});
+
+test('clearOfNeighbours: a side along a neighbour\'s wall is cut to its clear run; a neighbour square on at the end is not', () => {
+  const side = {a: [0, 0] as [number, number], b: [10, 0] as [number, number], n: [0, -1] as [number, number], lengthM: 10, streetM: 6};
+  // A neighbour whose wall runs along x 0..4 just south of the side (2 cm off: the BAG party wall in sub-segments).
+  const along = [[0, -0.02], [4, -0.02], [4, -5], [0, -5]];
+  const cut = clearOfNeighbours(side, [along])!;
+  assert.ok(Math.abs(cut.a[0] - 4.1) < 0.11 && cut.b[0] === 10, JSON.stringify(cut));
+  assert.ok(Math.abs(cut.lengthM - 5.9) < 0.11);
+  // A neighbour meeting the side's end square on (its wall along y at x = 10): the side is untouched.
+  const square = [[10, 0], [15, 0], [15, 8], [10, 8]];
+  assert.equal(clearOfNeighbours(side, [square]), side);
+  // Wholly against a neighbour: no run.
+  assert.equal(clearOfNeighbours(side, [[[-1, -0.05], [11, -0.05], [11, -5], [-1, -5]]]), null);
+});
+
+test('a variant installs only on a passed staged report; a failed one names its cause', () => {
+  assert.equal(variantRefusal({passed: true}), null);
+  const why = variantRefusal({passed: false, gates: [{pass: true}], interference: [], audit: {passWithPartyExemption: false, out: ['  FAIL geometry-regression: geometry audit grew past ...: coplanar overlap 73.9 m2', '  FAIL holes: 3 open loops'], holes: {verdict: 'pass (all large loops are trimmed party walls covered by the neighbour)'}}});
+  assert.match(why!, /^audit geometry-regression: /);
+  assert.doesNotMatch(why!, /holes/);
+  assert.match(variantRefusal({passed: false, gates: [{pass: false, pand: '0363100012158272', id: 'triangles'}], audit: {passWithPartyExemption: true}})!, /^gates 158272\/triangles$/);
+  assert.equal(variantRefusal({}), 'no staged report verdict');
 });

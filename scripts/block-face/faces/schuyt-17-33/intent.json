@@ -75,6 +75,7 @@
  "houses": [
   {
    "pandId": "0363100012164601",
+   "returns": {"upper": [{"street":"Van Breestraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"recording_2025-07-30_11-08-35_00540","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey"}}]},
    "slug": "hface-164601",
    "address": "Cornelis Schuytstraat 17",
    "design": {
@@ -993,6 +994,7 @@
   },
   {
    "pandId": "0363100012157483",
+   "returns": {"upper": [{"street":"Valeriusstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-30_11-08-35_01514","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"about two windows per storey, behind a tree"}}]},
    "slug": "hface-157483",
    "address": "Cornelis Schuytstraat 33",
    "design": {

@@ -4,6 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop} from './canal-front-kit';
 import source from './kloveniersburgwal-39-45-footprints.json';
 
 /**
@@ -50,6 +51,7 @@ type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][]
 const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows});
 const DOOR = (back: Col = C.dark, transom?: number, cols = 1): OpenOpts =>
   ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, cols, bars: transom === undefined ? [] : [transom], back});
+const BARS: OpenOpts = {depth: 0.17, edge: 0.07, bar: 0.04, frame: C.dark, cols: 4, rows: 1};
 const SHOP: OpenOpts = {depth: 0.2, edge: 0.08, bar: 0.06, frame: C.shop, cols: 2, rows: 1};
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
 const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts): Win[] => ys.flatMap(y => cols.map(s => ({s, w, y, o})));
@@ -143,26 +145,39 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
       },
       { // K41: door in the first bay over the stoop, tall ground windows, three bays on three storeys
         s: [4.62, 10.85],
-        bands: [[99, C.brick]],
+        // the hardstone plinth (1.4 m) with the barred cellar door under the landing and barred souterrain windows under the
+        // other bays; the door stands on the landing at the plinth top (recording_2025-07-03_03-29-47_03177, July 2025)
+        bands: [[1.4, C.plinth], [99, C.brick]],
         wins: [
-          {s: 5.93, w: 1.1, y: [1.0, 3.95], o: DOOR(C.dark, 2.2)},
+          {s: 5.93, w: 1.1, y: [1.45, 3.95], o: DOOR(C.dark, 2.55)},
+          {s: 5.93, w: 0.75, y: [0.05, 1.2], o: {...BARS, cols: 3, back: C.dark}},
+          ...cells([7.87, 9.63], 1.05, [[0.3, 1.2]], BARS),
           ...cells([7.87, 9.63], 1.22, [[1.5, 4.0]], SASH(2, 2)),
           ...cells([5.93, 7.87, 9.63], 1.25, neckRows41, SASH(2, 2)),
         ],
       },
       { // K43: tall ground windows, the door in the third bay over the stoop
         s: [10.85, 17.29],
-        bands: [[99, C.brick]],
+        // the hardstone plinth (1.4 m): the glazed double cellar door under the first bay, a barred souterrain window under the
+        // second, a four-pane cellar light under the landing (recording_2025-07-03_03-29-47_03178, July 2025)
+        bands: [[1.4, C.plinth], [99, C.brick]],
         wins: [
-          {s: 15.85, w: 1.1, y: [1.0, 3.95], o: DOOR(C.dark, 2.2)},
+          {s: 15.85, w: 1.1, y: [1.45, 3.95], o: DOOR(C.dark, 2.55)},
+          {s: 12.55, w: 1.05, y: [0.05, 1.3], o: DOOR(C.dark, 0.75, 2)},
+          {s: 13.9, w: 1.05, y: [0.3, 1.2], o: BARS},
+          {s: 16.3, w: 0.95, y: [0.15, 1.1], o: SASH(2, 2)},
           ...cells([12.0, 13.9], 1.25, [[1.5, 4.2]], SASH(2, 2)),
           ...cells([12.0, 13.9, 15.85], 1.3, neckRows43, SASH(2, 2)),
         ],
       },
       { // K45: three bays on the raised ground floor and two storeys, the door in the third bay
         s: [17.29, 23.6],
-        bands: [[1.2, C.plinth], [99, C.pink]],
+        // the hardstone plinth with two barred souterrain windows and the cellar door under the landing; its top just under the
+        // door sill (recording_2025-07-03_03-29-47_03179, July 2025)
+        bands: [[1.15, C.plinth], [99, C.pink]],
         wins: [
+          ...cells([18.5, 20.55], 1.05, [[0.25, 1.05]], BARS),
+          {s: 23.0, w: 0.75, y: [0.05, 1.0], o: DOOR(C.dark)},
           ...cells([18.5, 20.55], 1.25, [[1.5, 4.3]], SASH(2, 2)),
           {s: 22.55, w: 1.15, y: [1.2, 4.3], o: DOOR(C.dark, 2.5)},
           ...cells([18.5, 20.55, 22.55], 1.26, k45Rows, SASH(2, 3)),
@@ -178,21 +193,24 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
       slab(tools, F.f, 1.8, 14.5, 1.8, 1.4, 0.9, C.stone, -0.3);
       gableLight(tools, F, 1.8, 1.4, 14.65, 15.75, 0.6, 1);
       // K41: door surround, the stoop, the neck gable with white claws, the attic light
-      doorSurround(tools, F, 5.93, 1.1, 1.0, 3.95);
-      slab(tools, F.f, 5.6, 0, 1.4, 1.0, 1.2, C.plinth, 0);
+      doorSurround(tools, F, 5.93, 1.1, 1.45, 3.95);
+      // the landing with its flight down south along the front, black iron rails (03177)
+      stoop(tools, F.f, {t0: 5.15, t1: 6.65, top: 1.4, depth: 1.3, flights: [{t: 6.65, dir: 1, n: 4}], stone: C.plinth, rail: C.slate});
       neckGable(tools, F.f, {x0: 4.65, x1: 10.82, axis: 7.85, neckHalf: 1.35, shoulderY: 14.4, clawTopY: 15.6, corniceY: 17.2, corniceH: 0.18,
         corniceHalf: 1.55, apexY: 18.6, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
       for (const s of [4.95, 10.55]) slab(tools, F.f, s, 14.3, 0.6, 0.45, 0.3, C.stone, -0.15);
       gableLight(tools, F, 7.87, 1.25, 14.0, 15.3, 0, 1);
       // K43: the same, door in the third bay
-      doorSurround(tools, F, 15.85, 1.1, 1.0, 3.95);
-      slab(tools, F.f, 16.2, 0, 2.1, 1.0, 1.2, C.plinth, 0);
+      doorSurround(tools, F, 15.85, 1.1, 1.45, 3.95);
+      // the landing with its flight down north along the front, black iron rails (03178)
+      stoop(tools, F.f, {t0: 15.2, t1: 17.2, top: 1.4, depth: 1.3, flights: [{t: 15.2, dir: -1, n: 4}], stone: C.plinth, rail: C.slate});
       neckGable(tools, F.f, {x0: 10.88, x1: 17.26, axis: 13.9, neckHalf: 1.35, shoulderY: 14.4, clawTopY: 15.5, corniceY: 16.9, corniceH: 0.18,
         corniceHalf: 1.55, apexY: 18.2, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
       for (const s of [11.18, 16.96]) slab(tools, F.f, s, 14.3, 0.6, 0.45, 0.3, C.stone, -0.15);
       gableLight(tools, F, 13.9, 1.25, 14.0, 15.1, 0, 1);
       // K45: the stoop, the straight white cornice, the dormer
-      slab(tools, F.f, 22.5, 0, 2.0, 1.2, 1.2, C.plinth, 0);
+      // the landing with its flight down north along the front, black iron rails (03179)
+      stoop(tools, F.f, {t0: 21.85, t1: 23.5, top: 1.2, depth: 1.3, flights: [{t: 21.85, dir: -1, n: 4}], stone: C.plinth, rail: C.slate});
       longBand(tools, F, 17.29, 23.6, 12.0, 12.7, 0.35, C.stone);
       slab(tools, F.f, 20.55, 12.7, 1.5, 1.9, 1.2, C.stone, -0.9);
       gableLight(tools, F, 20.55, 1.1, 13.4, 14.5, 0.3, 1);

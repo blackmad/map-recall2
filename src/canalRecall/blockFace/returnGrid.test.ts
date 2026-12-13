@@ -2,6 +2,7 @@
 // node --import tsx --test <this file>
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {NodeIO} from '@gltf-transform/core';
@@ -10,9 +11,11 @@ import type {BuildingFacts} from '../buildingRecipe/facts.ts';
 import {returnsProblems, validateBlockFace} from './intent.ts';
 import {fileTypeLoader} from './typeLibrary.ts';
 import {compileBlockFace} from './compile.ts';
-import {freeSpan, MEASURED_WHITE, RETURN_FRAME_WHITE, RETURN_GRID_MIN_WIDTH, returnFrameHex, returnGridExtras, returnDoorCap, returnGroundBays, RETURN_DOOR_SPACING_M, splitTriangle, statedGroundBays} from './returnGrid.ts';
+import {freeSpan, MEASURED_WHITE, RETURN_FRAME_WHITE, RETURN_GRID_MIN_WIDTH, returnFrameHex, returnGridExtras, returnDoorCap, returnGroundBays, RETURN_DOOR_SPACING_M, returnWallColourOn, splitTriangle, statedGroundBays} from './returnGrid.ts';
 import {chunkReturnsEnabled, chunkReturnsOn} from '../look/chunkReturns.ts';
 import {rearEdges} from './rear.ts';
+import {geometryAudit, regressions} from '../landmarks/geometryAudit.ts';
+import {loadMaterialSoup} from '../../../scripts/landmarks/material-soup.ts';
 import {slotForMaterial} from '../look/cityLook.ts';
 import {paintsWindowGrid} from '../glbRaster/windowGrid.ts';
 import {WINDOW_GRID_BAY_M, WINDOW_GRID_STOREY_M} from '../look/windowGridGlsl.ts';
@@ -166,8 +169,9 @@ test('returnGroundBays: the front\'s door share from the far end, windows where 
 
 test('marnix-c 169033 (lane return-ground): the residential front\'s ground on the return, a door from the far end, white frames; a corner shop keeps it plain; RETURN_GROUND=0 = pass 4', async () => {
   const loaded = loadFace('marnix-c'), {facts, strip} = loaded;
-  // The copied ground: the face without its stated grounds (round 2's `returns.ground` reads, tested below).
-  const face = {...loaded.face, houses: loaded.face.houses.map(h => ({...h, returns: undefined}))} as typeof loaded.face;
+  // The copied ground: the face without its stated grounds (round 2's `returns.ground` reads, tested below), on a return
+  // read with upper windows (round 53: a copied ground needs a residential flank).
+  const face = {...loaded.face, houses: loaded.face.houses.map(h => ({...h, returns: h.pandId.endsWith('169033') ? {upper: [upperRead('windows')]} : undefined}))} as typeof loaded.face;
   const gr = globalThis as {__canalRecallReturnGround?: boolean};
   const compile = async (on: boolean, kitRetail?: any) => {
     gr.__canalRecallReturnGround = on;
@@ -208,6 +212,7 @@ test('returnDoorCap (round 2): one door per return unless the pand\'s ground has
   assert.deepEqual(returnGroundBays(6, 2, 2, 3), ['window', 'window', 'door', 'window', 'window', 'door'], 'a cap above the share changes nothing');
 });
 
+const upperRead = (read: 'windows' | 'blank' | 'unseen', over: Record<string, unknown> = {}) => ({read, evidence: {source: 'panorama' as const, pano: 'TMX-upper', capturedAt: '2024-12-17', readBy: 'test', read: `upper storeys: ${read}`}, ...over});
 const stated = (over: Record<string, unknown> = {}) => ({finish: 'render', colour: '#e4e0d4', openings: 'w d w', sillM: 0.85, transomM: 0.3, topM: 3.2, plinth: {heightM: 0.5}, band: {heightM: 0.35, colour: '#ece9e0'}, lights: 2, evidence: {source: 'panorama', pano: 'TMX-test', capturedAt: '2022-06-28', readBy: 'test', read: 'white render, a window, a door, a window'}, ...over});
 
 test('returns.ground (round 2): validation; statedGroundBays reads w d p from the corner', () => {
@@ -231,7 +236,7 @@ test('marnix-c 169033 with a stated ground: the statement wins over the front\'s
   const i = face.houses.findIndex(h => h.pandId.endsWith('169033'));
   // The shipped read (panorama b_20241217_0841_Track14_Sphere_00045): one window in the middle, blank brick either side.
   assert.deepEqual(face.houses[i].returns?.ground?.map(g => [g.street, g.finish, g.openings]), [['Nieuwe Tuinstraat', 'brick', 'p w p']]);
-  const withStated = {...face, houses: face.houses.map((h, j) => (j === i ? {...h, returns: {ground: [stated({openings: 'w w d', frame: '#26392f'})]}} : h))} as typeof face;
+  const withStated = {...face, houses: face.houses.map((h, j) => (j === i ? {...h, returns: {ground: [stated({openings: 'w w d', frame: '#26392f', door: '#22322b'})], upper: [upperRead('windows')]}} : h))} as typeof face;
   assert.doesNotThrow(() => validateBlockFace(JSON.parse(JSON.stringify(withStated)), undefined, fileTypeLoader()));
   const gr = globalThis as {__canalRecallReturnGround?: boolean};
   gr.__canalRecallReturnGround = true;
@@ -250,5 +255,143 @@ test('marnix-c 169033 with a stated ground: the statement wins over the front\'s
     assert.ok(!mats.some(m => m.extras.chunkReturn === true && m.extras.windowGridFrame === '#26392f'), 'no ground grid under a stated ground');
     assert.ok(mats.some(m => m.extras.chunkReturn === true && m.extras.windowGridFrame === '#dbdbdb'), 'the upper grid keeps the face frame');
     assert.ok(mats.some(m => m.extras.canalhouseSurface === 'trim' && m.extras.tint === '#ece9e0'), 'the band');
+    // Round 50: the parts were in the GLB but wound into the wall, so the game (single-sided) culled them. Read the
+    // exported triangles: everything on the return's render faces out of it, as the render does; the band soffit down.
+    // Round 52: the openings stand in holes (RETURN_RECESS): frame ring 3 cm in, glass at the back of the 10 cm reveal,
+    // the reveals in the render; nothing on the render's face (the GLB audit's z-fight gate).
+    const tris = await worldTriangles(on.chunk.glb);
+    const stucco = tris.filter(t => t.tint === '#e4e0d4');
+    const N = unit(stucco.reduce((s, t) => s.map((x, k) => x + t.n[k] * t.area), [0, 0, 0]));
+    const dot = (a: number[]) => a[0] * N[0] + a[1] * N[1] + a[2] * N[2];
+    const render = stucco.filter(t => dot(t.n) > 0.9), reveals = stucco.filter(t => Math.abs(dot(t.n)) < 0.1);
+    assert.ok(render.length > 0 && reveals.length > 0, 'the render facing and its reveals');
+    const P0 = render[0].c, dist = (v: number[]) => v.reduce((s, x, k) => s + (x - P0[k]) * N[k], 0);
+    const along = unit([N[2], 0, -N[0]]), sOf = (v: number[]) => v[0] * along[0] + v[2] * along[2];
+    const rs = render.flatMap(t => t.v.map(sOf)), ry = render.flatMap(t => t.v.map(v => v[1]));
+    const [s0, s1, y0, y1] = [Math.min(...rs), Math.max(...rs), Math.min(...ry) - 0.6, Math.max(...ry) + 0.1];
+    const onReturn = (tint: string) => tris.filter(t => t.tint === tint && Math.abs(dist(t.c)) < 0.12 && sOf(t.c) > s0 && sOf(t.c) < s1 && t.c[1] > y0 && t.c[1] < y1);
+    for (const [tint, what, depth] of [['#26392f', 'window and transom frames', -0.03], ['#2a3a42', 'glass', -0.1], ['#22322b', 'door leaf', -0.08]] as const) {
+      const ts = onReturn(tint);
+      assert.ok(ts.length > 0, `${what} on the return`);
+      assert.deepEqual(ts.filter(t => dot(t.n) < 0.9).length, 0, `${what}: ${ts.length} triangles, all facing out of the wall`);
+      assert.ok(ts.every(t => Math.abs(dist(t.c) - depth) < 0.005), `${what} stand ${depth} m from the render's face`);
+    }
+    const band = onReturn('#ece9e0');
+    assert.ok(band.some(t => dot(t.n) > 0.9), 'the band face');
+    assert.ok(band.some(t => t.n[1] < -0.9), 'the band soffit faces down');
+    assert.equal(band.filter(t => dot(t.n) < -0.5).length, 0, 'no band triangle faces into the wall');
+    // The shared GLB audit (what compile.ts gates the install on): this face is a new export, so no coplanar overlap past
+    // 0.5 m2 and no opening part detached, buried, overhanging or outside its wall.
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'return-ground-')), 'chunk.glb');
+    fs.writeFileSync(file, on.chunk.glb);
+    const audit = geometryAudit(await loadMaterialSoup(file), {});
+    assert.deepEqual(regressions(audit.counts, undefined), [], JSON.stringify(audit.counts));
   } finally { delete gr.__canalRecallReturnGround; }
+});
+
+const unit = (v: number[]) => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+/** The GLB's triangles in world space with their winding normal (what back-face culling sees), centroid and area. */
+const worldTriangles = async (glb: Uint8Array) => {
+  const doc = await new NodeIO().registerExtensions([KHRMeshQuantization]).readBinary(glb);
+  const out: {tint: string; v: number[][]; c: number[]; n: number[]; area: number}[] = [];
+  for (const node of doc.getRoot().listNodes()) {
+    const mesh = node.getMesh(); if (!mesh) continue;
+    const M = node.getWorldMatrix();
+    const xf = (p: number[]) => [0, 1, 2].map(r => M[r] * p[0] + M[4 + r] * p[1] + M[8 + r] * p[2] + M[12 + r]);
+    for (const prim of mesh.listPrimitives()) {
+      const tint = String((prim.getMaterial()?.getExtras() as {tint?: string} | undefined)?.tint ?? ''), pos = prim.getAttribute('POSITION')!, idx = prim.getIndices();
+      const n = idx ? idx.getCount() : pos.getCount(), at = (i: number) => xf(pos.getElement(idx ? idx.getScalar(i) : i, []) as number[]);
+      for (let i = 0; i + 2 < n; i += 3) {
+        const v = [at(i), at(i + 1), at(i + 2)], u = v[1].map((x, k) => x - v[0][k]), w = v[2].map((x, k) => x - v[0][k]);
+        const cr = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], area = Math.hypot(...cr) / 2;
+        if (area < 1e-6) continue;
+        out.push({tint, v, c: [0, 1, 2].map(k => (v[0][k] + v[1][k] + v[2][k]) / 3), n: unit(cr), area});
+      }
+    }
+  }
+  return out;
+};
+
+test('returns.upper (round 53): validation; the grid paints only a return read with windows, at the counted bays', async () => {
+  assert.deepEqual(returnsProblems({upper: [upperRead('blank')]}, 'h'), []);
+  assert.deepEqual(returnsProblems({upper: [upperRead('windows', {perStorey: 3, street: 'X'})], ground: [stated() as any]}, 'h'), []);
+  assert.match(returnsProblems({upper: [upperRead('blank', {perStorey: 2})]}, 'h').join(), /perStorey only/);
+  assert.match(returnsProblems({upper: [upperRead('windows', {perStorey: 0})]}, 'h').join(), /perStorey must/);
+  assert.match(returnsProblems({upper: [{read: 'maybe', evidence: upperRead('blank').evidence} as any]}, 'h').join(), /windows\|blank\|unseen/);
+  assert.match(returnsProblems({upper: [upperRead('blank', {evidence: {source: 'panorama', pano: 'x'}})] as any}, 'h').join(), /evidence/);
+  assert.match(returnsProblems({blank: 'x', upper: [upperRead('blank')]}, 'h').join(), /blank return/);
+  const loaded = loadFace('marnix-c'), {facts, strip} = loaded;
+  // The shipped read: 169033's Nieuwe Tuinstraat return is dark brick with anchors and a band, no upper windows.
+  const i = loaded.face.houses.findIndex(h => h.pandId.endsWith('169033'));
+  assert.deepEqual(loaded.face.houses[i].returns?.upper?.map(u => [u.street, u.read]), [['Nieuwe Tuinstraat', 'blank']]);
+  const gu = globalThis as {__canalRecallReturnUpperReads?: boolean; __canalRecallReturnGround?: boolean};
+  const compile = async (face: typeof loaded.face, reads: boolean) => {
+    gu.__canalRecallReturnUpperReads = reads; gu.__canalRecallReturnGround = true;
+    try { return await withFlag(true, () => compileBlockFace(face, facts, 'face-marnix-c', {strip})); } finally { delete gu.__canalRecallReturnUpperReads; delete gu.__canalRecallReturnGround; }
+  };
+  const edge = (r: Awaited<ReturnType<typeof compile>>) => r.returns!.find(x => x.pandId.endsWith('169033'))!.edges.find(x => x.street === 'Nieuwe Tuinstraat' && x.lengthM > 5)!;
+  const on = await compile(loaded.face, true), e = edge(on);
+  assert.equal(e.windows, 0, 'no painted upper windows on the blank return');
+  assert.deepEqual(e.upper, {read: 'blank', pano: 'b_20241217_0841_Track14_Sphere_00045'});
+  assert.equal(e.ground?.source, 'stated', 'the stated ground (one window) still draws');
+  const off = await compile(loaded.face, false), eo = edge(off);
+  assert.ok(eo.windows > 0, 'RETURN_UPPER_READS=0: the grid as before'); assert.equal(eo.upper, undefined);
+  // Unread: no statement at all leaves the wall plain, and no copied ground either.
+  const bare = {...loaded.face, houses: loaded.face.houses.map(h => ({...h, returns: undefined}))} as typeof loaded.face;
+  const u = edge(await compile(bare, true));
+  assert.equal(u.skipped, 'upper-unread'); assert.equal(u.windows ?? 0, 0); assert.equal(u.ground, undefined);
+  // A windows read with a count: the grid takes that many bays.
+  const counted = {...loaded.face, houses: loaded.face.houses.map((h, j) => (j === i ? {...h, returns: {upper: [upperRead('windows', {perStorey: 3})]}} : {...h, returns: undefined}))} as typeof loaded.face;
+  const c = edge(await compile(counted, true));
+  assert.equal(c.bays, 3); assert.equal(c.upper?.perStorey, 3); assert.ok(c.windows > 0);
+});
+
+const wallRead = (over: Record<string, unknown> = {}) => ({street: 'Nieuwe Tuinstraat', finish: 'brick', colour: '#816950', whitePoint: '#b8a883', evidence: {source: 'panorama', pano: 'TMX-wall', capturedAt: '2024-12-17', readBy: 'test', read: 'brown brick', patch: [[0, 1, 4.4, 5.4]]}, ...over});
+
+test('returns.wall (round 54): validation; a stated colour paints the return wall measured, a render as stucco; unstated or RETURN_WALL_COLOUR=0 = as before', async () => {
+  assert.deepEqual(returnsProblems({wall: [wallRead() as any]}, 'h'), []);
+  assert.deepEqual(returnsProblems({wall: [wallRead({finish: 'render', colour: '#ffffff', whitePoint: undefined}) as any]}, 'h'), []);
+  assert.match(returnsProblems({wall: [wallRead({finish: 'stone'}) as any]}, 'h').join(), /finish/);
+  assert.match(returnsProblems({wall: [wallRead({colour: 'red'}) as any]}, 'h').join(), /colour/);
+  assert.match(returnsProblems({wall: [wallRead({whitePoint: 'white'}) as any]}, 'h').join(), /whitePoint/);
+  assert.match(returnsProblems({wall: [wallRead({evidence: {source: 'panorama', pano: 'x'}}) as any]}, 'h').join(), /evidence/);
+  assert.match(returnsProblems({wall: [wallRead({evidence: {...wallRead().evidence, patch: [[0, 1, 2]]}}) as any]}, 'h').join(), /patch/);
+  assert.match(returnsProblems({blank: 'x', wall: [wallRead() as any]}, 'h').join(), /blank return/);
+  const gw = globalThis as {__canalRecallReturnWallColour?: boolean};
+  assert.equal(returnWallColourOn(), process.env.RETURN_WALL_COLOUR !== '0');
+  const loaded = loadFace('marnix-c'), {facts, strip} = loaded;
+  const i = loaded.face.houses.findIndex(h => h.pandId.endsWith('169033'));
+  // The shipped read (b_20241217_0841_Track14_Sphere_00045): brown brick at eye level (1-8 m), #755d44; no measured
+  // front in the photo to anchor it (round 54b), so it is read but not drawn (round 54c): the look's fallback gain for a
+  // measured wall with no white point would draw it ~1.17x over the photo.
+  assert.deepEqual(loaded.face.houses[i].returns?.wall?.map(w => [w.street, w.finish, w.colour, w.whitePoint, w.notDrawn]), [['Nieuwe Tuinstraat', 'brick', '#755d44', undefined, 'unanchored brick (fallback gain ~1.17x)']]);
+  assert.match(returnsProblems({wall: [wallRead({notDrawn: ' '}) as any]}, 'h').join(), /notDrawn/);
+  const withWall = (w: unknown) => ({...loaded.face, houses: loaded.face.houses.map((h, j) => (j === i ? {...h, returns: {...h.returns, wall: w ? [w] : undefined}} : h))}) as typeof loaded.face;
+  const compile = async (face: typeof loaded.face, colour: boolean) => {
+    gw.__canalRecallReturnWallColour = colour;
+    try { return await withFlag(true, () => compileBlockFace(face, facts, 'face-marnix-c', {strip})); } finally { delete gw.__canalRecallReturnWallColour; }
+  };
+  const edge = (r: Awaited<ReturnType<typeof compile>>) => r.returns!.find(x => x.pandId.endsWith('169033'))!.edges.find(x => x.street === 'Nieuwe Tuinstraat' && x.lengthM > 5)!;
+  const on = await compile(withWall(wallRead()), true);
+  assert.deepEqual(edge(on).wall, {finish: 'brick', colour: '#816950', pano: 'TMX-wall'});
+  const shipped = await compile(loaded.face, true);
+  assert.deepEqual(edge(shipped).wall, {finish: 'brick', colour: '#755d44', pano: 'b_20241217_0841_Track14_Sphere_00045', notDrawn: 'unanchored brick (fallback gain ~1.17x)'}, 'the held read is on the edge report');
+  const mats = await materials(on.chunk.glb);
+  // The wall joins the face's wall bucket (soup.ts groups by material): find it by its stated tint.
+  const wall = mats.filter(m => m.extras.tint === '#816950');
+  assert.ok(wall.length > 0, 'the return wall at the stated colour');
+  assert.ok(wall.every(m => m.extras.tintSource === 'measured' && m.extras.tintWhitePoint === '#b8a883'), 'measured, with its white point');
+  assert.ok(wall.every(m => m.extras.materialSlot === 'brick'), 'brick keeps the brick cell');
+  // A render: the stucco slot at the stated colour.
+  const rendered = await materials((await compile(withWall(wallRead({finish: 'render', colour: '#f4f1ea', whitePoint: undefined})), true)).chunk.glb);
+  const rw = rendered.filter(m => m.extras.tint === '#f4f1ea');
+  assert.ok(rw.length > 0 && rw.every(m => m.extras.materialSlot === 'stucco'), 'a render is stucco');
+  // Off, and unstated: byte-identical to a face with no wall statement.
+  const bare = (await compile(withWall(null), true)).chunk.glb;
+  assert.equal(edge(await compile(withWall(null), true)).wall, undefined);
+  assert.ok(Buffer.from((await compile(loaded.face, false)).chunk.glb).equals(Buffer.from(bare)), 'RETURN_WALL_COLOUR=0: byte-identical');
+  // An unanchored brick held back (`notDrawn`): the row colour, byte-identical to no statement.
+  assert.ok(Buffer.from(shipped.chunk.glb).equals(Buffer.from(bare)), 'the held Marnix read leaves the row colour byte-identical');
+  assert.ok(Buffer.from((await compile(withWall(wallRead({notDrawn: 'unanchored brick (fallback gain ~1.17x)'})), true)).chunk.glb).equals(Buffer.from(bare)), 'a held read with a white point: byte-identical too');
+  assert.ok(!(await materials(bare)).some(m => m.extras.tint === '#816950'));
 });

@@ -3,6 +3,7 @@ import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells} from './canal-ensemble-kit';
+import {stoop} from './canal-front-kit';
 import source from './prins-hendrikkade-171-175-footprints.json';
 
 /**
@@ -102,6 +103,11 @@ function mirrored(F: Omit<Front, 'extra'> & {extra: Extra}): Front {
   };
 }
 
+/** A stoop laid out in the photo's reading order (landing a..b, a flight at x descending d), drawn through the mirror `m`. */
+function stoopM(b: BuildingTools, F: FR, m: (t: number) => number, a: number, c: number, top: number, flights: [number, -1 | 1, number][]) {
+  stoop(b, F.f, {t0: m(c), t1: m(a), top, depth: 1.3, flights: flights.map(([x, d, n]) => ({t: m(x), dir: (-d) as -1 | 1, n})), stone: C.base, rail: C.slate});
+}
+
 export function buildPrinsHendrikkade171175(_w: number, _d: number, b: BuildingTools) {
   const raw0 = source as unknown as Src;
   const feet = raw0.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
@@ -180,7 +186,8 @@ export function buildPrinsHendrikkade171175(_w: number, _d: number, b: BuildingT
     ],
     extra: (tools, F, m = (t: number) => t) => {
       // 171: stoop, the sandstone entablature with triglyphs and consoles, the balustrade, vases and the ship group
-      slab(tools, F.f, m(4.9), 0, 2.4, 2.9, 1.3, C.base, 0);
+      // 171's landing beside 172's, its flight down west along the front, iron rails (b_20250108_1041_Track15_Sphere_00002)
+      stoopM(tools, F, m, 4.6, 6.3, 2.9, [[4.6, -1, 8]]);
       longBand(tools, F, m(6.34), m(0), 16.9, 18.3, 0.12, C.stone);
       for (const s of [0.35, 1.9, 3.2, 4.5, 6.0]) slab(tools, F.f, m(s), 17.0, 0.32, 1.3, 0.22, C.stone, 0.12);
       longBand(tools, F, m(6.34), m(0), 18.3, 19.1, 0.45, C.stone);
@@ -197,8 +204,8 @@ export function buildPrinsHendrikkade171175(_w: number, _d: number, b: BuildingT
       poly(tools, F.f, m(3.05), 20.2, [[-1.3, 0], [1.3, 0], [1.25, 0.8], [0.9, 1.4], [0.4, 1.9], [-0.2, 2.0], [-0.8, 1.6], [-1.2, 0.9]], 0.5, C.stone, -0.05);
       poly(tools, F.f, m(3.05), 20.35, [[-1.0, 0.25], [1.0, 0.25], [0.75, 0], [-0.75, 0]], 0.1, C.base, 0.45);
       // 172: the stoop, the frieze with four consoles and recessed panels, the lambrequin, the cornice and the hoist hood
-      slab(tools, F.f, m(7.8), 0, 3.2, 2.6, 1.3, C.base, 0);
-      slab(tools, F.f, m(7.8), 2.6, 3.2, 0.12, 1.35, C.stone, 0);
+      // 172's landing beside 171's, its flight down east along the front, iron rails (Track15_Sphere_00002)
+      stoopM(tools, F, m, 6.38, 8.7, 2.6, [[8.7, 1, 8]]);
       longBand(tools, F, m(13.37), m(6.34), 16.2, 18.4, 0.1, C.stone);
       for (const s of [6.6, 8.95, 11.15, 13.1]) slab(tools, F.f, m(s), 15.9, 0.36, 2.5, 0.3, C.stone, 0.1);
       for (const [s0, s1] of [[6.8, 8.75], [9.15, 10.95], [11.35, 12.9]]) slab(tools, F.f, m((s0 + s1) / 2), 16.55, s1 - s0, 1.4, 0.04, C.base, 0.1);
@@ -206,7 +213,8 @@ export function buildPrinsHendrikkade171175(_w: number, _d: number, b: BuildingT
       longBand(tools, F, m(13.37), m(6.34), 18.4, 19.1, 0.5, C.stone);
       slab(tools, F.f, m(10.05), 19.1, 0.6, 0.55, 0.6, C.stone, -0.1);
       // 173: the stoop, the empire door case, the entablature with consoles and the hoist beam
-      slab(tools, F.f, m(18.2), 0, 2.0, 2.3, 1.3, C.base, 0);
+      // the landing before the empire door case, its flight down west along the front, rails (Track15_Sphere_00004)
+      stoopM(tools, F, m, 17.7, 19.1, 2.3, [[17.7, -1, 7]]);
       for (const d of [-1, 1]) slab(tools, F.f, m(k173[2] + d * 0.72), 2.3, 0.22, 4.3, 0.12, C.stone, 0);
       slab(tools, F.f, m(k173[2]), 6.6, 1.95, 0.4, 0.2, C.stone, 0);
       longBand(tools, F, m(19.13), m(13.37), 17.6, 19.0, 0.1, C.stone);
@@ -214,7 +222,8 @@ export function buildPrinsHendrikkade171175(_w: number, _d: number, b: BuildingT
       longBand(tools, F, m(19.13), m(13.37), 19.0, 19.8, 0.5, C.stone);
       slab(tools, F.f, m(16.4), 18.4, 0.22, 0.3, 1.0, C.stone, 0.4);
       // 174-175: two stoops, the oculi, the chamfered gable's copings, the flat top and its hoist beams
-      for (const s of [k174[0], k174[2]]) slab(tools, F.f, m(s), 0, 1.8, 1.9, 1.3, C.base, 0);
+      // both doors' landings with their flights down east along the front, rails (Track15_Sphere_00004/00005)
+      for (const s of [k174[0], k174[2]]) stoopM(tools, F, m, s - 0.7, s + 0.7, 1.9, [[s + 0.7, 1, 6]]);
       for (const s of [20.45, 26.75]) {
         const ring = Array.from({length: 12}, (_, k) => { const a = 2 * Math.PI * k / 12; return [0.3 * Math.cos(a), 0.3 + 0.3 * Math.sin(a)] as [number, number]; });
         poly(tools, F.f, m(s), 12.2, ring, 0.08, C.stone, 0.02);

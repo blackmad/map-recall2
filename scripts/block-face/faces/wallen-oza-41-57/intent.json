@@ -16,7 +16,8 @@
  "authoring": {"author": "claude-sonnet-5.5 (wallen faces lane) pass 1; claude-opus-5.5 (historic canal-house library lane) pass 2 with the historic schema", "passes": 2, "note": "Oudezijds Achterburgwal 41-57 (odd, canal side), 8 pands, 9 fronts (53 and 55 share one pand). Pass 2 re-read the strip with a pixel-row ruler (staging/w zoom crops: z1-z6 gables/cornices, g1-g3 ground floors) and the Rijksmonumentenregister texts: eaves are measured on the strip (continuity.measuredEaves) because 3DBAG reads the gabled roofs behind the cornices of 45 and 49 as 1.6-1.8 m low eaves, and 57's gable foot 1.9 m low; ground storeys are separate openings (pier arcades, timber puien, door + roller shutters), not one shop glass; gables carry wing pieces, ears, cartouches and finials; 43 has a mansard with a pedimented dormer; cornices are cream over dark or red window frames."},
  "houses": [
   {
-   "pandId": "0363100012177916", "slug": "wface-177916", "address": "Oudezijds Achterburgwal 41",
+   "pandId": "0363100012177916",
+   "returns": {"upper": [{"street":"Molensteeg","read":"unseen","evidence":{"source":"panorama","pano":"recording_2025-06-30_05-16-46_01529","capturedAt":"2025-06-30","readBy":"Claude (lane return-ground round 53)","read":"the cut looks down Molensteeg; the return is the gap"}}]}, "slug": "wface-177916", "address": "Oudezijds Achterburgwal 41",
    "design": {"fronts": [{"id": "front0", "street": "Oudezijds Achterburgwal", "gable": "neck", "crownCap": "rounded", "storeys": 3, "bays": [2, 2, 3], "atticWindows": 1, "doorBay": null, "basement": "none", "cornice": "none", "windows": "sash-small-panes", "hoist": false, "tallGround": true,
       "crownRise": 0.85, "gableOrnament": {"wings": "volutes"},
       "groundFront": {"kind": "pui", "bays": ["glazed-door", "window"], "colour": "cream-painted", "evidence": "strip 2025-01-14 rows 557-778 (g1 x 0-504): cream timber pui of two bays, upper lights over a cream panel, lit door left, display window right"}}],
@@ -81,7 +82,8 @@
     "schemaLimits": ["the neck is 0.35 of the front width on the photo; the library neck is 0.5", "the krab (crab) of the monument text reads as the carved shell in the cap on the photo: modelled as a cartouche, no finial"]}
   },
   {
-   "pandId": "0363100012177943", "slug": "wface-177943", "address": "Oudezijds Achterburgwal 53-55",
+   "pandId": "0363100012177943",
+   "returns": {"upper": [{"street":"Monnikenstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-03_03-29-47_02892","capturedAt":"2025-07-03","readBy":"Claude (lane return-ground round 53)","read":"windows on every storey"}}]}, "slug": "wface-177943", "address": "Oudezijds Achterburgwal 53-55",
    "design": {"fronts": [
       {"id": "a", "street": "Oudezijds Achterburgwal", "share": 0.45, "gable": "bell", "crownCap": "rounded", "storeys": 3, "bays": 3, "atticWindows": 1, "doorBay": null, "basement": "none", "cornice": "none", "windows": "sash", "hoist": true, "tallGround": true,
        "crownRise": 1.19, "gableOrnament": {"wings": "scrolls", "cartouche": true},
@@ -97,7 +99,8 @@
     "schemaLimits": ["a: red-white diamond hatch (luik) is a glazed light in the model", "b: iron lamp bracket on the facade not modelled", "b: balustrade band over the arcade modelled as the arcade beam"]}
   },
   {
-   "pandId": "0363100012177946", "slug": "wface-177946", "address": "Oudezijds Achterburgwal 57",
+   "pandId": "0363100012177946",
+   "returns": {"upper": [{"street":"Monnikenstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-03_03-29-47_02907","capturedAt":"2025-07-03","readBy":"Claude (lane return-ground round 53)","read":"windows on every storey"}}]}, "slug": "wface-177946", "address": "Oudezijds Achterburgwal 57",
    "design": {"fronts": [{"id": "front0", "street": "Oudezijds Achterburgwal", "gable": "neck", "crownCap": "rounded", "storeys": 4, "bays": 3, "atticWindows": 1, "doorBay": null, "basement": "stoop-and-windows", "cornice": "none", "windows": "sash", "hoist": false, "bands": "storey", "windowSurround": "none",
       "crownRise": 1.09, "gableOrnament": {"wings": "volutes", "ears": true, "cartouche": true, "finial": "crab"}}],
     "roof": {"material": "black-tile"}, "palette": {"brick": "black-painted", "frame": "white", "door": "black", "stone": "cream"}},

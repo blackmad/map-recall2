@@ -1,5 +1,91 @@
 # Canal Recall — what is built
 
+## Retired: the Da Costa neighbourhood study's pages, server and pipeline (2026-12-12)
+
+- **Why.** David, 2026-12-12, after the district pipeline (entry below). The Da Costa study was retired on 2026-10-01; its neighbourhood demo (`da-costa-block.html`), review page (`neighbourhood-review.html`), server and acquisition-to-publication scripts stayed behind, and the server called the pipeline removed today.
+- **Removed (61 files).** The two pages with their scripts and styles, `scripts/da-costa-block/serve-neighbourhood.mjs` and the `--neighbourhood` branch of `scripts/facade-rebuild/serve-router-review.mjs`, the `/api/neighbourhood` routes and their state helpers in `server.ts`, the study's acquire, prepare, infer, compile, record, promote and publish scripts, and the twelve browser checks that drove the two pages. npm scripts dropped: `demo:neighbourhood`, `prepare:neighbourhood`, `publish:neighbourhood`, `inventory:neighbourhood`, `test:facade-opening-render`; `test:neighbourhood` loses its review-page check.
+- **Kept.** Every `da-costa-block` module that live code still imports, and their Node checks: `neighbourhood-core.ts` (block faces), `panorama-file-cache.ts` (street appearance; its test is a gate step), `tree-typology.js` (tree models), the facade helpers under `public/canal-drive/da-costa-block/` (`wall-intervals`, `face-containment`, `awning-evidence`, `machine-signs`, `roof-assessment`, `frontage-camera`, `neighbourhood-bounds`, `evidence`), `bay-geometry.ts`, `footprint-elevations.ts`, `roof-geometry.mjs`, `roof-components.mjs`, `visual-review.mjs`, `review-input-pins.mjs`, `area-config.mjs`. Also `public/data/da-costa-block` (Node checks read it), the Da Costakade landmark models and the da-costabuurt buurt page, which are game content.
+- **Gate.** 1,117 passed, 0 failed in 2.9 minutes on main `f326b581c1` plus the pipeline retirement and this change; `test:check-canal` 70/70; `server.ts` loads.
+
+## Retired: the city-appearance district pipeline and its viewer pages (2026-12-12)
+
+- **Why.** David, 2026-12-12, after the three retirements below. The pipeline (`scripts/city-appearance`) turned panoramas and building data into district facade releases in `public/data/city-expansion`. That output went with the Da Costa study on 2026-10-01, the pipeline had no commits since September, and the game loads none of its code (traced from every bundle `index.html` loads).
+- **Removed (138 files).** 114 code files and pages: the pipeline's scripts (`run-district-pipeline.ts`, `run-area-pipeline.ts`, the publishers, the fidelity extraction and evaluation, the quality loop, rectification, local materials), its checks (`check-city-appearance-*`, `check-city-*pipeline*`, `check-district-*`, `check-facade-fidelity.ts`), the `cityAppearance*` modules only these used, the pages `city-appearance.html`, `case24-gable-city-preview.html`, `source-to-owner-city-preview.html`, `district-evaluation.html` and `panorama-audit.html` with their bundles and scripts, and the `/api/district-evaluation/notes` route in `server.ts`. Also its 24 published files in `public/data/city-appearance` (7.3 MB), read only by the viewer. 53 npm scripts are gone, including `build:appearance-viewer` (out of `build`) and six that #411 had put into the gate (`test:district-evaluation`, `test:district-materials:worker`, `test:facade-partial-sources`, `test:local-wall-colours`, `test:rectification-resume`, `test:source-evaluation`).
+- **Kept.** `cityAppearanceFacadeRecipes`, `cityAppearanceThree` and the modules under them, and `fidelity/synthetic-fixture.ts`: facade-recipe tests in `scripts/review` still cover them. `cityAppearancePublicRealm.ts`: the Homomonument ground builder uses it. The pipeline's area, district and fidelity JSON and notes (472 KB) stay in `scripts/city-appearance`; three thousand-building review scripts read two of them. The game's own extract checks (`check-city-extract.ts`, `check-city-extracts.ts`, `check-city-street-name-origins.ts`) were never part of it.
+- **Left broken, as it already was.** The Da Costa neighbourhood server (`scripts/da-costa-block/serve-neighbourhood.mjs`) still calls the removed `publish-demo.ts` and serves the removed panorama audit; the study it served was retired on 2026-10-01 (TODO).
+- **Gate.** 1,117 passed, 0 failed in 3.1 minutes on main `f326b581c1` plus this change; `test:check-canal` 70/70; lint green; `server.ts` loads; no npm script names a removed file.
+
+## Round 54 (2026-12-12): return wall colour
+
+- **Return wall colour (depth session, 53fdc519de).** The "returns draw 40-50 luma too light" finding was the reader,
+  not the draw path: it sampled the sunlit upper wall, which panoramas show lighter. Measured fronts were right
+  (Evertsen 97 draws 77.1 vs photo 77.2). The reader now takes an eye-level (1-8 m) median and anchors to the pand's
+  measured front in the same photo. 4 grounded walls draw (Hudsonhof 085815 73.5 vs 70.6, evertsen 093459, hooft
+  254583, wou 164235); 16 unanchored brick reads stay in the intents with `notDrawn` and print on the edge report,
+  because a measured wall with no white point takes `FALLBACK_WALL_GAIN` 1.106 (Marnix 169033 would draw 19 too light).
+  Whether to keep, drop or anchor-only that gain is with David. `RETURN_WALL_COLOUR=0` is byte-identical.
+- **Zaanhof 1-20 front (luma 202 vs 85)** is a different cause: unmeasured, type palette `zaanhof-1919-white-gable`
+  brick authored "a step above", through the cityTint lift and full south sun. A palette-tone lane surveys every
+  unmeasured palette against panoramas.
+
+## Round 53 (2026-12-12): face fronts repaired, kit-retail variants gated, CI look stall
+
+- **Face fronts (depth session, 483443d680).** 45 of 54 faces pass the audit with no FORCE (was 33). Causes fixed with
+  tests: opening hosts re-read on centroid planes (fronts about 1 deg off joined the wrong wall cluster), glass-block
+  joints 8.5 cm proud, trim-dormer sills 8 cm, dormers spread either side of a part-front crown, saddle roofs clear a
+  parallel rake, painted storeys stop at the cornice shadow band, shop piers stop under a rigid canopy (Jan
+  Evertsenstraat). 13 fit-golden recipes re-recorded. FORCE now 9: dormers through the roof behind (nassau,
+  utrechtse, evertsen-152) and single cases.
+- **Kit-retail gate (lane kitretail-gate, ee3cf8992e).** `.kr`/`.kd` variants were installed with no audit; their
+  corner shops were sheets 2, 3.5 and 4.5 cm off the brick (39 of 47 failed). Now a 16 cm pui box with panes in 7 cm
+  reveals; `clearOfNeighbours` drops sides that run along a face neighbour's wall; `install-variant.ts` refuses a
+  variant whose staged compile fails (`FORCE_KR`, 10 whose plain face fails identically). 47 installed.
+- **CI look stall (lane ci-look-stall, 25ad201484).** building-look.spec.ts:12 stalled in CI rest on 3 of 4 main runs.
+  A trace put 23 of 30 s in `getImageData` in `paintLookArrays`: the ~380 `bayTextures` canvases were GPU-backed, so
+  each readback waited behind the WebGL frames. `willReadFrequently` makes them CPU canvases; under E-cores plus
+  ground-spots the spec went from a 4.5 min timeout to 5/5 passes. ci.yml uploads `test-results/` and
+  `playwright-report/` when a check:canal job fails.
+- **Return wall colour held**: measured right, but every return draws 40-50 luma lighter than its photo (Hudsonhof 124
+  vs 71, Marnix 127 vs 92); zaanhof-1-20's front at 109397 too (202 vs 85). The depth lane traces the shared path.
+
+## Round 52 (2026-12-12): return openings recessed, return grids only where photographed, FSQ units
+
+- **Recessed return openings (depth session, 296085e800).** Every return opening is cut through the wall with 10 cm
+  reveals; frames 3 cm in, glass at the back, leaves 8 cm in, doors on a 12 cm step; winding from each quad's normal.
+  Nothing lies on the wall face, so all 24 faces refused in round 51 pass the audit. Fifth export of the 54 faces:
+  refused none; the 21 FORCE faces fail identically with returns off (their fronts; lane face-fronts-audit).
+- **Return upper reads (89c8e36ad2).** All 86 painted return edges read against their panoramas: 64 windows, 9 blank,
+  13 unseen; the grid had been invented on 22. New intent field `returns.upper` with a receipt per read; the grid draws
+  only on `windows` (at `perStorey` when read); blank, unseen or unread returns keep the row's plain wall (unstated is
+  never dice). `RETURN_UPPER_READS=0` restores the old grid. Checked in game at Marnix 169033.
+- **FSQ units (lane fsq-units, ed68207838).** An FSQ add whose address is another unit than its pand's holder
+  (`otherAddressUnit`) is seated as its own unit on a street wall no other unit uses, at most 8 m wide; `fsqUnits` marks
+  it and `?retailFsq=0` drops it. 8 held adds: 1 seated (TTH at 48A beside the Frederik Hendrikstraat 81 AH), 7
+  rightly not. The 2024 panorama of 48A shows scaffolding, so the front is not photo-checked.
+- Still open: a return's own wall colour (Marnix pink vs dark red, Hudsonhof olive), blank-wall features.
+
+## Round 51 (2026-12-12): return parts face the street, stoops on 23 monument rows, TTH moved, two retirements
+
+- **Returns face outward (depth session, 97fa81da6e).** `wallPainter`'s flip sign was inverted: every frame, pane, door
+  and band on a return faced into the wall, so the game's one-sided materials culled them (the Node raster draws both
+  sides, which hid it; the round 1–2 copied return doors were never visible in the game either). A test now reads the
+  exported chunk GLB in world space. Fourth export of the 54 faces: 30 installed (the 21 FORCE faces among them),
+  **24 refused by the GLB audit**: with the parts facing out, frames and glass sit coplanar or 2 cm off the wall
+  (zfight, zfight-tight), and some openings poke (opening-outside). The forced faces carry the same counts
+  (evertsen-91-135 zfight 50.7 m2) and read right in game at `return-grid-evertsen-91-135`; the 24 keep their old
+  installs until the depth lane offsets or recesses the parts.
+- **Stoops and bases (lanes stoops-bases, stoops-bases2).** 23 monument builders: solid grey stoop boxes became
+  `stoop()`/`stoopFront()` flights with rails, cellar doors and souterrain lights where photographed; grey bands set to
+  the photographed plinth height and finish. singel-184-208 joined `LOD2_GUARD_SKIP_IDS`. Traps: an opening whose y0
+  equals a band top is dropped; `dark` rails count as openings; the openings gate's greedy wall clustering is sensitive
+  to stoop width (PHK 149, Ship Chandlers).
+- **TTH** (owner): the practice is at Van Oldenbarneveldtstraat 48A; FSQ gave Bilderdijkstraat 44, 500 m off. The
+  record is corrected in `source-hosts.json` (`corrected`), and `second-sources.ts --apply` now keeps corrected adds.
+  The true pand already hosts an OSM shop, so the FSQ add does not draw there yet (TODO). BAG lists 48A as "overige
+  gebruiksfunctie", not health care: a BAG-only health layer would have missed it.
+- **Retired** (speed-up session): the city-appearance district pipeline (138 files, 2115d50976) and the Da Costa block
+  study with the neighbourhood review (61 files, b41a50b4a2).
+
 ## Round 50 (2026-12-12): shop glass and fronts, doors through plinth lines, health practices, depth round 4
 
 - **Depth round 4** (entry below): glass with a view on by default, party seams 321 → 15 on the Dam tiles, H'ART and

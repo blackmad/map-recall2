@@ -342,10 +342,13 @@ console.log(`${SOURCE}: ${JSON.stringify(report.counts)} -> ${OUT}`);
 if (process.argv.includes('--apply')) {
   const cur = fs.existsSync(HOSTS) ? JSON.parse(fs.readFileSync(HOSTS, 'utf8')) : { note: 'second-sources.ts --apply: OSM node hosts moved by a second source, and businesses OSM lacks', hosts: {}, adds: [], provenance: {} };
   for (const k of Object.keys(cur.hosts)) if (cur.hosts[k].source === SOURCE) delete cur.hosts[k];
-  cur.adds = cur.adds.filter((a: { source: string }) => a.source !== SOURCE);
+  // An add an owner corrected by hand (`corrected`: who, when, the true address) survives a re-apply, and the source's
+  // fresh row with that id does not replace it (TTH, 2026-12-12: FSQ gave the wrong street).
+  cur.adds = cur.adds.filter((a: { source: string; corrected?: string }) => a.source !== SOURCE || a.corrected);
+  const corrected = new Set(cur.adds.filter((a: { corrected?: string }) => a.corrected).map((a: { id: string }) => a.id));
   for (const v of moves) if (why.has(v.source.id)) cur.hosts[v.osm!.id] = { pand: v.source.pand, at: v.source.at, source: SOURCE, name: v.source.name, was: v.osm!.pand, why: why.get(v.source.id) };
   // An FSQ add carries the pand its address names and the unit's point there (build-templates.ts hosts it on that pand).
-  for (const v of realAdds) if (why.has(v.source.id)) cur.adds.push({ id: v.source.id, lon: v.source.at[0], lat: v.source.at[1], tags: (v.source as Rec).tags, source: SOURCE, ...(SOURCE === 'fsq' ? { pand: v.source.pand, at: (v.source as Rec).meta.hostAt, refreshed: (v.source as Rec).meta.refreshed, label: (v.source as Rec).meta.label } : {}) });
+  for (const v of realAdds) if (why.has(v.source.id) && !corrected.has(v.source.id)) cur.adds.push({ id: v.source.id, lon: v.source.at[0], lat: v.source.at[1], tags: (v.source as Rec).tags, source: SOURCE, ...(SOURCE === 'fsq' ? { pand: v.source.pand, at: (v.source as Rec).meta.hostAt, refreshed: (v.source as Rec).meta.refreshed, label: (v.source as Rec).meta.label } : {}) });
   cur.provenance[SOURCE] = provenance;
   fs.writeFileSync(HOSTS, JSON.stringify(cur, null, 1));
   console.log(`applied: ${Object.values(cur.hosts).filter((h: any) => h.source === SOURCE).length} hosts, ${cur.adds.filter((a: any) => a.source === SOURCE).length} adds -> ${HOSTS}`);

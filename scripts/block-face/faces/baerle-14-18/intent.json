@@ -51,6 +51,7 @@
  "houses": [
   {
    "pandId": "0363100012155878",
+   "returns": {"upper": [{"street":"Pieter Cornelisz. Hooftstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-30_09-59-09_01668","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"dark-painted brick; per storey one sash window and one blind (bricked) niche"}}]},
    "slug": "hface-155878",
    "address": "Van Baerlestraat 18",
    "design": {

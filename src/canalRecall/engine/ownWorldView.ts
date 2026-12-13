@@ -34,6 +34,7 @@ import { cellBounds, cellKeyOf, cellOf, parseCellKey } from '../world/cellGrid';
 import { isTouchPointer, START_SETTLE_GROUND_RADIUS_M, START_SETTLE_LEGACY_CAP_MS, StartSettleHold, startSettleCoveredFrameMs, startSettleGates, startSettleCapMs, startSettleEnabled, type StartSettleStep } from './startSettle';
 import { anchorInView, CameraMap, EngineCamera, unitsPerMetre, mercatorX, mercatorY, lngOfMercatorX, latOfMercatorY } from './cameraMap';
 import { GameCameraSolver, lngLatToWorld, worldToLngLat, type GameCamera, type LoaderFrame } from './gameCamera';
+import { bikeViewDistanceScale } from '../game/vehicleZoomScale';
 import { clearCamera, clearanceResidents, residentIndex } from './cameraClearance';
 import { clearEye, coverAheadPoints, easePullIn, eyeInsideBuilding, footprintsNear, footprintTopM, nearPlaneReachM, EYE_WALL_MARGIN_M, type Eye } from './streetVisibility';
 import { RiderCoverTracker } from './riderCover';
@@ -2062,7 +2063,6 @@ export class OwnWorldView implements WorldViewOracles {
     if (player) { this.riderAngle = Number.isFinite(player.angle) ? player.angle : null; this.coverLoader = loader; }
     const bike = this._playerBike;
     if (!bike || !player || !loader) return;
-    bike.zoomScale = zoomScale;
     const lngLat = worldToLngLat(player.x, player.y, loader);
     const surface = this.riderSurface();
     if (surface && visible) {
@@ -2070,6 +2070,15 @@ export class OwnWorldView implements WorldViewOracles {
       bike.setSurfacePose?.(this.easeRiderSurface(pose.heightM) + 0.22, pose.pitch);
     }
     this.bikeHudShow = visible;
+    const cam = this.cameraMap.camera;
+    const frame = cam.frame();
+    const bikePos = cam.enuOf(lngLat[0], lngLat[1], Number.isFinite(bike.altitudeM) ? bike.altitudeM : 0.22);
+    const viewDistanceM = Math.hypot(
+      bikePos[0] - frame.eye[0],
+      bikePos[1] - frame.eye[1],
+      bikePos[2] - frame.eye[2],
+    );
+    bike.zoomScale = bikeViewDistanceScale(viewDistanceM, frame.focal, zoomScale);
     bike.update(lngLat, player.angle, visible && !this.fpsDrawn, player.steerInput || 0, player.distancePx || 0);
   }
   setPlayerBoat(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
@@ -2140,8 +2149,13 @@ export class OwnWorldView implements WorldViewOracles {
   private buildingsRouteRef: unknown = null;
   private buildingsRoute: [number, number][] | null = null;
 
-  setStreetHighlights(track: any, loader: LoaderFrame, _learned: Set<string>, activeName: string, activeSegmentIndex: number, routePath: unknown = null): void {
+  setStreetHighlights(track: any, loader: LoaderFrame, _learned: Set<string>, activeName: string, activeSegmentIndex: number, routePath: unknown = null, showDestination = true): void {
     if (track && loader) { this.coverTrack = track; this.coverLoader = loader; }
+    if (!showDestination && (this.destinationKey !== '' || this.ownGroundState.destination)) {
+      this.destinationKey = '';
+      this.ownGroundState.destination = null;
+      this._ownGround?.setDestination(null);
+    }
     if (!this.ready || !track || !loader) return;
     const key = `${activeName || ''}:${activeSegmentIndex}`;
     if (key !== this.activeStreetKey || routePath !== this.activeStreetRoute) {
@@ -2158,7 +2172,7 @@ export class OwnWorldView implements WorldViewOracles {
       this.ownGroundState.highlight = lines.length ? lines : null;
       this._ownGround?.setHighlight(this.ownGroundState.highlight);
     }
-    const finish = track.isOpenTrack && track.finishPoint;
+    const finish = showDestination && track.isOpenTrack && track.finishPoint;
     const destination = finish ? worldToLngLat(finish.x, finish.y, loader) : null;
     const dkey = destination ? destination.map(v => v.toFixed(7)).join(',') : '';
     if (dkey !== this.destinationKey) { this.destinationKey = dkey; this.ownGroundState.destination = destination; this._ownGround?.setDestination(destination); }

@@ -4,6 +4,7 @@ import type {Col} from './modern-front-kit';
 import {buildHandBlock, drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {gableWall, rollaagBand, type V2} from './shell-gable-fit';
 import {houseShells, isParty} from './canal-ensemble-kit';
+import {stoop} from './canal-front-kit';
 import {cells, cornice, faceWindow, front, gableEndsOn, line, nearestRing, onFront, pair, stripesBetween, windowKinds, type Line} from './canal-monument-row-kit';
 import source from './herengracht-141-147-footprints.json';
 
@@ -23,7 +24,7 @@ import source from './herengracht-141-147-footprints.json';
  * Roofs: houseShells from the 3DBAG heights: 141 a flat-topped mansard with the pointed gable and its short saddle drawn on
  * the front (the 3DBAG roof of 141 is a tangle of slivers), 147 a saddle behind its cornice.
  * Not drawn: the gilt lettering "GEBOUW DE KOOPHANDEL" over 141's entrance, the carving and ironwork of its balcony (a plain
- * slab and posts), 147's stoop railing.
+ * slab and posts).
  */
 const C = {
   h141: 'brick',
@@ -92,7 +93,13 @@ export function buildHerengracht141147(_w: number, _d: number, b: BuildingTools)
 
   // ---- 147: the cornice house with its hoist beam -----------------------------------------------------------------------------
   const b147 = [1.17, 3.0, 4.74];
+  // the hardstone plinth (1.2 m) holds the souterrain: a cellar door under the left bay, barred windows under the middle bay and under the landing;
+  // the stoop's landing before the Empire door with its flight descending north along the front, black iron rails
+  // (recording_2025-06-16_03-46-32_00779, June 2025)
   const f147 = front('w01-300', L147, [[1.2, C.hard], [99, C.h147]], [
+    {s: 1.17, w: 0.8, y: [0.05, 1.1], o: DOOR()},
+    {s: 3.0, w: 0.9, y: [0.3, 1.0], o: SASH(3, 1)},
+    {s: 4.74, w: 0.7, y: [0.25, 0.85], o: SASH(2, 1)},
     ...cells(b147.slice(0, 2), 1.3, [pair(1.3, 5.0)], SASH(2, 4)),
     {s: 4.74, w: 1.1, y: [1.3, 3.4], o: DOOR(), head: {spring: 3.0, segmental: true}},
     {s: 4.74, w: 1.1, y: [3.55, 4.75], o: SASH(2, 1)},
@@ -102,7 +109,7 @@ export function buildHerengracht141147(_w: number, _d: number, b: BuildingTools)
     drawHoistBeam(t, F, 3.0, 15.95, {c: C.dark, reach: 0.7, out: 0.04, hood: {pitch: 35, half: 0.25}});
     for (const s of [4.08, 5.4]) slab(t, F.f, s, 1.2, 0.25, 3.75, 0.12, C.white, 0);
     slab(t, F.f, 4.74, 4.85, 1.6, 0.3, 0.18, C.white, 0);
-    slab(t, F.f, 4.74, 0, 1.5, 1.2, 1.2, C.hard, 0);
+    stoop(t, F.f, {t0: 3.95, t1: Math.min(L147.L - 0.05, 5.55), top: 1.25, depth: 1.1, flights: [{t: 3.95, dir: -1, n: 4}], stone: C.hard, rail: C.slate});
   });
 
   const pandCol: Col[] = [C.h141, C.h147];

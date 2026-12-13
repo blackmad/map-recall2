@@ -7,6 +7,8 @@
 // such a wall through `cityWallTint` (L clamped to 0.3-0.6, S floored at 0.12), so a pale or grey measured wall counted
 // as off-tone when it was drawn exactly (Oud-West kit, #98).
 import { BRICK_CELL_MEAN, MEASURED_TINT_SOURCE, cityTint, hexToRgb } from './palette.ts';
+import { sceneSlotHex } from './sunny.ts';
+import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 
 export interface DrawnWallPalette { brick: string; wallMaterial?: string; wallTint?: string }
 
@@ -22,5 +24,23 @@ export function drawnWallTint(p: DrawnWallPalette): string {
 /** Rec. 709 luma (sRGB bytes) of the wall drawn head-on: the tint times the brick cell mean (the texture it multiplies). */
 export function drawnWallLuma(p: DrawnWallPalette): number {
   const [r, g, b] = hexToRgb(drawnWallTint(p));
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) * (p.wallMaterial === 'stucco' ? 1 : BRICK_CELL_MEAN);
+}
+
+/**
+ * The wall tint a street chunk draws in the sunny look, head-on and facing the light, before the cell texture
+ * (recipeLook.ts `materialFor`): a measured wall at its sunlit exposure (sunny.ts `sceneSlotHex` with the palette's
+ * `whitePoint`), any other wall through cityTint and the chunk's strip exposure (chunkWallExposure.ts
+ * `photoMatchedWallTint`). Lane row-palette-tone-20261212 compares this with the panorama's eye-level wall.
+ */
+export function drawnChunkWallHex(p: DrawnWallPalette & { whitePoint?: string }, exposure: WallExposure | null | undefined): string {
+  const slot = p.wallMaterial === 'stucco' ? 'stucco' : 'brick', measured = slot === 'brick' && isMeasuredWall(p);
+  const src = measured ? MEASURED_TINT_SOURCE : undefined;
+  return photoMatchedWallTint(slot, cityTint(slot, sceneSlotHex(slot, p.brick, src, 'sunny', measured ? p.whitePoint ?? null : null), src), exposure, src, 'sunny');
+}
+
+/** Rec. 709 luma of `drawnChunkWallHex` times the cell it multiplies (the brick cell mean; stucco 1). */
+export function drawnChunkWallLuma(p: DrawnWallPalette & { whitePoint?: string }, exposure: WallExposure | null | undefined): number {
+  const [r, g, b] = hexToRgb(drawnChunkWallHex(p, exposure));
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) * (p.wallMaterial === 'stucco' ? 1 : BRICK_CELL_MEAN);
 }

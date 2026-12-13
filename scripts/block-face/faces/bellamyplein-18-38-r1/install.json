@@ -1155,10 +1155,10 @@
      "triangles": 1294
     },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bellamyplein-18-38-r1.kr.glb?asset=ceccc1c5b088efda",
-     "sha256": "ceccc1c5b088efda562dce8667be7da749f4fdefdc01bc00f15382ff1c93f731",
-     "bytes": 539912,
-     "triangles": 24093,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bellamyplein-18-38-r1.kr.glb?asset=24f2d3e46f234d72",
+     "sha256": "24f2d3e46f234d7257a51bd6981f9b90b428d4b6c3165701841181fd291ceb86",
+     "bytes": 555384,
+     "triangles": 24213,
      "asOf": "2026-11-14"
     }
    }

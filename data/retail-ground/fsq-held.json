@@ -1,0 +1,125 @@
+{
+ "note": "build-templates.ts: FSQ adds whose pand another business holds; other = their address names another BAG unit (retailFsqUnits.ts otherAddressUnit), seated by template-units.ts",
+ "rows": [
+  {
+   "id": "fsq:4bc107c14cdfc9b633029421",
+   "name": "café spiuyt",
+   "pand": "0363100012169558",
+   "holder": 1477529682,
+   "holderName": "De Gieter",
+   "other": false,
+   "at": [
+    4.8857318,
+    52.3626625
+   ],
+   "t": "brownBar",
+   "addr": "korte leidsedwarsstraat 179",
+   "holderAddr": ""
+  },
+  {
+   "id": "fsq:4c76abaf3adda14354be0aaf",
+   "name": "Lange Leidse Dwarsstraat",
+   "pand": "0363100012168559",
+   "holder": 1483619826,
+   "holderName": "El Vino",
+   "other": false,
+   "at": [
+    4.884825,
+    52.36392
+   ],
+   "t": "brownBar",
+   "addr": "",
+   "holderAddr": "Lange Leidsedwarsstraat 54"
+  },
+  {
+   "id": "fsq:54f7591b498e15fb46286014",
+   "name": "Restaurant Da Pepino",
+   "pand": "0363100012172373",
+   "holder": 1444572961,
+   "holderName": "Peppino",
+   "other": false,
+   "at": [
+    4.884573,
+    52.363436
+   ],
+   "t": "eatery",
+   "addr": "Leidskruisstraat 32",
+   "holderAddr": ""
+  },
+  {
+   "id": "fsq:574dae59498eaa071efeaba8",
+   "name": "Pizza Bar Loulou",
+   "pand": "0363100012164694",
+   "holder": 2366138134,
+   "holderName": "Loulou Pizzabar",
+   "other": false,
+   "at": [
+    4.9074603,
+    52.355823
+   ],
+   "t": "eatery",
+   "addr": "Weesperzijde 42a",
+   "holderAddr": ""
+  },
+  {
+   "id": "fsq:5abfd0349ef8ef11769e931c",
+   "name": "Kebabi",
+   "pand": "0363100012233561",
+   "holder": 1688841879,
+   "holderName": "Parck",
+   "other": false,
+   "at": [
+    4.8633894,
+    52.3599773
+   ],
+   "t": "doner",
+   "addr": "Overtoom 428",
+   "holderAddr": ""
+  },
+  {
+   "id": "fsq:5d3226d5521fa50008b2a6ae",
+   "name": "Café Carbon",
+   "pand": "0363100012169235",
+   "holder": 9609724683,
+   "holderName": "Schout bij-nacht",
+   "other": false,
+   "at": [
+    4.884225,
+    52.378731
+   ],
+   "t": "eatery",
+   "addr": "",
+   "holderAddr": ""
+  },
+  {
+   "id": "fsq:6144b043375a4075361f902d",
+   "name": "mono bono",
+   "pand": "0363100012182303",
+   "holder": 251165506,
+   "holderName": "Café Bern",
+   "other": false,
+   "at": [
+    4.900995,
+    52.372521
+   ],
+   "t": "coffeeBar",
+   "addr": "",
+   "holderAddr": ""
+  },
+  {
+   "id": "fsq:4dd2302545dd9197faef9d64",
+   "name": "TTH Oldenbarneveldt",
+   "pand": "0363100012137990",
+   "holder": 4396190563,
+   "holderName": "Albert Heijn",
+   "other": true,
+   "at": [
+    4.87432518,
+    52.37530432
+   ],
+   "t": "dentalClinic",
+   "addr": "Van Oldenbarneveldtstraat 48A",
+   "holderAddr": "Frederik Hendrikstraat 81"
+  }
+ ]
+}

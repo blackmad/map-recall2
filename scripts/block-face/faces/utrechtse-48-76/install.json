@@ -3,15 +3,15 @@
  "face": "utrechtse-48-76",
  "chunks": [
   {
-   "seq": 184,
+   "seq": 180,
    "entry": {
     "id": "chunk-face-utrechtse-48-76",
     "category": "street-survey",
     "name": "face-utrechtse-48-76",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=a6e29f57ab90b641",
-    "sha256": "a6e29f57ab90b6416eeeb91c331ae845be6655caeaf2a2d06e3b93f78d4dfccb",
-    "bytes": 489664,
-    "triangles": 19184,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=4ef5181b3c4c34cb",
+    "sha256": "4ef5181b3c4c34cbb2b7c30512460ce8193e564a5f9f0bdcc8cdb2048ce81919",
+    "bytes": 488996,
+    "triangles": 19228,
     "primitives": 55,
     "instance": {
      "anchor": [
@@ -1079,11 +1079,11 @@
        ],
        "max": [
         39.593,
-        17.128,
+        17.158,
         0.597
        ]
       },
-      "triangles": 1530,
+      "triangles": 1574,
       "ranges": [
        {
         "primitive": 3,
@@ -1093,12 +1093,12 @@
        {
         "primitive": 11,
         "firstTriangle": 0,
-        "triangleCount": 189
+        "triangleCount": 217
        },
        {
         "primitive": 12,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 16
        },
        {
         "primitive": 26,
@@ -1108,7 +1108,7 @@
        {
         "primitive": 30,
         "firstTriangle": 6872,
-        "triangleCount": 934
+        "triangleCount": 938
        },
        {
         "primitive": 41,
@@ -1139,17 +1139,17 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.kr.glb?asset=b0f973a1be6aa53f",
-     "sha256": "b0f973a1be6aa53f977742ee095e901e8398deec39f259b35126fd2f40e5e0a3",
-     "bytes": 497908,
-     "triangles": 19462,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.kr.glb?asset=eae88b6277082960",
+     "sha256": "eae88b6277082960e8e85269419ab98c27d2e032885eef7bf7ec98e45c325b3a",
+     "bytes": 501516,
+     "triangles": 19580,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "a6e29f57ab90b641",
+     "sourceHash": "4ef5181b3c4c34cb",
      "buildVersion": 4,
-     "bytes": 53868,
-     "triangles": 1494
+     "bytes": 54672,
+     "triangles": 1493
     }
    }
   }

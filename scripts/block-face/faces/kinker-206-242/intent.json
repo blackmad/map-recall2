@@ -25,6 +25,7 @@
  "houses": [
   {
    "pandId": "0363100012236953",
+   "returns": {"upper": [{"street":"Nicolaas Beetsstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-31_10-03-10_01514","capturedAt":"2025-07-31","readBy":"Claude (lane return-ground round 53)","read":"about four windows per storey and painted blind panels"}}]},
    "slug": "kinker-236953",
    "address": "Kinkerstraat 242",
    "type": {

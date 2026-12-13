@@ -3,7 +3,7 @@ import {letters, poly, ringSlab, slab, type Frame} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, mergeGableHalves, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
-import {cornice, oculus, weldTJunctions} from './canal-front-kit';
+import {cornice, oculus, stoop, weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {clipSlab, houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import {neckGable, type NeckGableSpec} from './neck-gable';
@@ -205,7 +205,8 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
       cornice(t, F.f, 10.5, 16.6, 15.3, {h: 0.6, proj: 0.45, col: C.stone, out: o3 - 0.04});
       // house 4: stoop, attic and its cornice
       const o4 = onHouse(F, fNZV_N, HO.h4);
-      slab(t, F.f, 17.75, 0, 1.6, 1.3, 1.5, C.plinth, o4 - 0.05);
+      // the landing with its flight down south along the front, rails (b_20250109_1300_Track10_Sphere_00183, recording_2025-06-30_05-16-46_00832)
+      stoop(t, shifted(F.f, o4 - 0.05), {t0: 17.05, t1: 18.45, top: 1.3, depth: 1.4, flights: [{t: 18.45, dir: 1, n: 4}], stone: C.plinth, rail: C.flatRoof});
       slab(t, F.f, 19.8, 15.85, 6.45, 0.12, 0.16, C.stone, o4 - 0.04);
       cornice(t, F.f, 16.6, 23.05, 17.1, {h: 0.9, proj: 0.5, col: C.stone, out: o4 - 0.04});
     },
@@ -258,7 +259,8 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
       const o0 = onHouse(F, fNZV_S, HO.p0);
       for (const side of [-1, 1]) slab(t, F.f, 7.05 + side * 0.66, 1.5, 0.26, 3.1, 0.18, C.stone, o0 - 0.08);
       poly(t, F.f, 7.05, 4.55, [[-0.79, 0], [0.79, 0], [0.79, 0.15], [0.55, 0.5], [0, 0.68], [-0.55, 0.5], [-0.79, 0.15]], 0.18, C.stone, o0 - 0.08);
-      slab(t, F.f, 7.05, 0, 1.7, 1.5, 1.3, C.plinth, o0 - 0.05);
+      // the landing before the arched door case, its flight down south along the front over the basement light, rails (Track10_Sphere_00130)
+      stoop(t, shifted(F.f, o0 - 0.05), {t0: 6.25, t1: 7.85, top: 1.5, depth: 1.3, flights: [{t: 7.85, dir: 1, n: 5}], stone: C.plinth, rail: C.flatRoof});
       slab(t, F.f, 8.9, 8.45, 5.2, 0.3, 0.1, C.stone, o0 - 0.04);
       const p0: NeckGableSpec = {x0: 6.05, x1: 11.7, axis: 8.9, neckHalf: 1.45, shoulderY: 11.2, clawTopY: 13.4, corniceY: 14.75, corniceH: 0.25,
         corniceHalf: 1.75, apexY: 15.6, crown: 'segment', footScroll: false, thick: 0.4};
@@ -267,7 +269,8 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
       oculus(t, F.f, 8.9, 13.75, 0.38, {ring: C.stone, frame: C.frame, out: o0});
       // pand 1: stoop, the neck gable and its shuttered light
       const o1 = onHouse(F, fNZV_S, HO.p1);
-      slab(t, F.f, 12.6, 0, 1.6, 1.1, 1.1, C.plinth, o1 - 0.05);
+      // the landing, its flight down south along the front, rails (Track10_Sphere_00130)
+      stoop(t, shifted(F.f, o1 - 0.05), {t0: 11.85, t1: 13.35, top: 1.1, depth: 1.1, flights: [{t: 13.35, dir: 1, n: 3}], stone: C.plinth, rail: C.flatRoof});
       const p1: NeckGableSpec = {x0: 11.8, x1: 17.0, axis: 14.4, neckHalf: 1.1, shoulderY: 11.0, clawTopY: 12.9, corniceY: 14.5, corniceH: 0.22,
         corniceHalf: 1.35, apexY: 15.3, crown: 'segment', footScroll: false, thick: 0.4};
       neckGable(t, shifted(F.f, o1), p1, {wall: C.stone, trim: C.stone, neck: C.brick});

@@ -21,6 +21,7 @@ import { RETAIL_TEMPLATES, TEMPLATE_LOOKS, signWord, templateForTags, type Retai
 import { sameName } from '../../src/canalRecall/retailSources.ts';
 import { splitFrontage, UNIT } from '../../src/canalRecall/groundFloor/units.ts';
 import { facing, lngLatOf, local, near, type Building } from './city.ts';
+import { fsqStretch } from '../../src/canalRecall/retailFsqUnits.ts';
 
 export const STAGING = 'data/retail-ground/shop-templates.json', PUBLISHED = 'public/data/extracts/amsterdam/shop-templates.json';
 export const REACH_M = 12;
@@ -28,7 +29,9 @@ export const REACH_M = 12;
 export const EXTRAS = 'data/retail-ground/unit-extras.json';
 /** Multi-tenant pands (multi-tenant.ts). */
 export const MULTI_FILE = 'data/retail-ground/multi-tenant.json';
-export type Unseated = { id: string; name: string; at: [number, number]; t: string };
+/** `pand` pins the business to that pand (an FSQ add hosted by its own address); `fsq` marks a lowest-precedence
+ *  tenant (lane fsq-units-20261212): seated only on a street wall no other unit uses, at most FSQ_UNIT_MAX_M wide. */
+export type Unseated = { id: string; name: string; at: [number, number]; t: string; pand?: string; fsq?: true };
 export type TemplatesIn = { templates: string[]; buildings: Record<string, [number, number, number, string?, (0 | 1)?, unknown?]>; spans?: Record<string, unknown> };
 export type UnitRow = [number, number, number, number, number, string];
 export type Seat = { pand: string; id: string; name: string; wallM: number; s0: number; s1: number };
@@ -44,7 +47,7 @@ const wordFor = (t: string, name: string) => (TEMPLATE_LOOKS[t as RetailTemplate
 
 /** Seat the unseated businesses on per-unit fronts; `units` for the extract plus the counts and the seat list. */
 export function templateUnits(unseated: readonly Unseated[], tpl: TemplatesIn) {
-  type Tenant = { key: string; name: string; t: number; word: string; x: number; y: number; own: boolean };
+  type Tenant = { key: string; name: string; t: number; word: string; x: number; y: number; own: boolean; fsq?: true };
   const pands = new Map<string, { b: Building; tenants: Tenant[] }>();
   const skipped: Record<string, number> = {};
   const bump = (r: string) => { skipped[r] = (skipped[r] ?? 0) + 1; };
@@ -54,7 +57,7 @@ export function templateUnits(unseated: readonly Unseated[], tpl: TemplatesIn) {
     const [x, y] = local(u.at[0], u.at[1]);
     let best: { b: Building; d: number } | null = null;
     for (const b of near(x, y)) {
-      if (!tpl.buildings[keyOf(b)]) continue;
+      if (!tpl.buildings[keyOf(b)] || (u.pand && keyOf(b) !== u.pand)) continue;
       const d = inside(x, y, b.ring) ? 0 : Math.min(...ringEdges(b.ring).map(e => segDist(x, y, e).d));
       if (d <= REACH_M && (!best || d < best.d)) best = { b, d };
     }
@@ -64,10 +67,10 @@ export function templateUnits(unseated: readonly Unseated[], tpl: TemplatesIn) {
     if (row[5]) { bump('red-light row'); continue; }
     let p = pands.get(k);
     if (!p) { const [rx, ry] = local(row[1], row[2]); pands.set(k, p = { b: best.b, tenants: [{ key: `row:${k}`, name: row[3] ?? '', t: row[0], word: row[3] ?? '', x: rx, y: ry, own: true }] }); }
-    p.tenants.push({ key: u.id, name: u.name, t, word: wordFor(u.t, u.name), x, y, own: false });
+    p.tenants.push({ key: u.id, name: u.name, t, word: wordFor(u.t, u.name), x, y, own: false, ...(u.fsq ? { fsq: true as const } : {}) });
   }
-  const units: Record<string, UnitRow[]> = {}, seats: Seat[] = [];
-  let crowded = 0, noStreetWall = 0;
+  const units: Record<string, UnitRow[]> = {}, seats: Seat[] = [], fsqUnits: Record<string, number[]> = {};
+  let crowded = 0, noStreetWall = 0, fsqSeated = 0;
   for (const [k, p] of pands) {
     const walls = ringEdges(p.b.ring).filter(e => e.len >= UNIT.minM && facing(p.b, e));
     if (!walls.length) { noStreetWall += p.tenants.length - 1; continue; }
@@ -77,22 +80,31 @@ export function templateUnits(unseated: readonly Unseated[], tpl: TemplatesIn) {
       let list = byWall.get(w); if (!list) byWall.set(w, list = []);
       if (t.own) list.unshift(t); else list.push(t);
     }
-    const rows: UnitRow[] = [];
+    // Lane fsq-units-20261212: an FSQ tenant never shares a wall with another business's unit (that would move the
+    // other's stretch); FSQ tenants alone on a wall split it among themselves.
+    for (const [e, list] of byWall) if (list.some(t => t.fsq) && list.some(t => !t.fsq)) {
+      for (const t of list.filter(t => t.fsq)) bump('fsq: its wall holds another unit');
+      const keep = list.filter(t => !t.fsq); if (keep.length) byWall.set(e, keep); else byWall.delete(e);
+    }
+    const rows: UnitRow[] = [], fsqRows: number[] = [];
     for (const [e, list] of byWall) {
       const split = splitFrontage(e.len, list.map(t => ({ key: t.key, s: segDist(t.x, t.y, e).s })));
       for (const u of split) {
         const t = list.find(x => x.key === u.key)!, ux = (e.x1 - e.x0) / e.len, uy = (e.y1 - e.y0) / e.len;
-        const a = lngLatOf(e.x0 + ux * u.s0, e.y0 + uy * u.s0), b = lngLatOf(e.x0 + ux * u.s1, e.y0 + uy * u.s1);
+        const [s0, s1] = t.fsq ? fsqStretch(u.s0, u.s1, segDist(t.x, t.y, e).s) : [u.s0, u.s1];
+        const a = lngLatOf(e.x0 + ux * s0, e.y0 + uy * s0), b = lngLatOf(e.x0 + ux * s1, e.y0 + uy * s1);
+        if (t.fsq) { fsqRows.push(rows.length); fsqSeated++; }
         rows.push([t.t, +a[0].toFixed(7), +a[1].toFixed(7), +b[0].toFixed(7), +b[1].toFixed(7), t.word]);
-        if (!t.own) seats.push({ pand: k, id: t.key, name: t.name, wallM: +e.len.toFixed(1), s0: +u.s0.toFixed(1), s1: +u.s1.toFixed(1) });
+        if (!t.own) seats.push({ pand: k, id: t.key, name: t.name, wallM: +e.len.toFixed(1), s0: +s0.toFixed(1), s1: +s1.toFixed(1) });
       }
       crowded += list.filter(t => !t.own && !split.some(u => u.key === t.key)).length;
     }
     // Only pands where a second business got a unit: a pand with its own row alone keeps today's front.
-    if (rows.length > 1 && seats.some(s => s.pand === k)) units[k] = rows;
+    if (rows.length > 1 && seats.some(s => s.pand === k)) { units[k] = rows; if (fsqRows.length) fsqUnits[k] = fsqRows; }
   }
-  const stats = { unseated: unseated.length, seated: seats.length, pands: Object.keys(units).length, crowded, noStreetWall, skipped, minUnitM: UNIT.minM };
-  return { units: Object.fromEntries(Object.entries(units).sort((a, b) => (a[0] < b[0] ? -1 : 1))), seats, stats };
+  const stats = { unseated: unseated.length, seated: seats.length, pands: Object.keys(units).length, crowded, noStreetWall, skipped, minUnitM: UNIT.minM, fsqSeated, fsqPands: Object.keys(fsqUnits).length };
+  const sorted = <T>(m: Record<string, T>) => Object.fromEntries(Object.entries(m).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+  return { units: sorted(units), fsqUnits: sorted(fsqUnits), seats, stats };
 }
 
 /** OSM nodes by id from the Overpass cache, as unseated entries (a review run's hand list). */
@@ -103,7 +115,7 @@ export function extraNodes(ids: readonly number[]): Unseated[] {
 }
 
 /** Write `units` into the staged extract (replacing any old ones). */
-export function patchUnits(opts: { staleness?: string; base?: 'published' | 'staged'; extra?: number[] } = {}) {
+export function patchUnits(opts: { staleness?: string; base?: 'published' | 'staged'; extra?: number[]; /** FSQ adds on a held pand at another address unit (build-templates.ts). */ fsq?: Unseated[] } = {}) {
   const file = opts.staleness ?? 'data/retail-ground/staleness.json';
   if (!fs.existsSync(file)) { console.log(`template units: no ${file}, skipped`); return null; }
   const unseated = (JSON.parse(fs.readFileSync(file, 'utf8')) as { unseated?: Unseated[] }).unseated ?? [];
@@ -124,11 +136,16 @@ export function patchUnits(opts: { staleness?: string; base?: 'published' | 'sta
   const listed = fs.existsSync(EXTRAS) ? (JSON.parse(fs.readFileSync(EXTRAS, 'utf8')) as { nodes: Array<{ id: number }> }).nodes.map(n => n.id) : [];
   const have = new Set(unseated.map(u => u.id));
   unseated.push(...extraNodes([...new Set([...listed, ...(opts.extra ?? [])])]).filter(u => !have.has(u.id)));
+  // Lane fsq-units-20261212: last, so every other tenant is placed as before; one the lists above already hold (by id,
+  // or the same sign word within 25 m) is not seated twice.
+  for (const f of opts.fsq ?? []) if (!unseated.some(u => u.id === f.id || u.id === f.id.replace(/^fsq:/, '') || (sameName(u.name, f.name) && Math.hypot((u.at[0] - f.at[0]) * 68_000, (u.at[1] - f.at[1]) * 111_000) <= 25))) unseated.push(f);
   if (opts.base === 'published') fs.copyFileSync(PUBLISHED, STAGING);
   const staged = JSON.parse(fs.readFileSync(STAGING, 'utf8')) as TemplatesIn & Record<string, unknown>;
-  delete staged.units;
+  delete staged.units; delete staged.fsqUnits;
   const r = templateUnits(unseated, staged);
   if (Object.keys(r.units).length) staged.units = r.units;
+  // The units each pand owes to FSQ (indices into units[pand]); `?retailFsq=0` draws the pand without them.
+  if (Object.keys(r.fsqUnits).length) staged.fsqUnits = r.fsqUnits;
   fs.writeFileSync(STAGING, JSON.stringify(staged));
   console.log(`template units: ${JSON.stringify(r.stats)} -> ${STAGING} units`);
   return r;

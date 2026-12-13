@@ -3,14 +3,14 @@
  "face": "zaanhof-52-55",
  "chunks": [
   {
-   "seq": 94,
+   "seq": 217,
    "entry": {
     "id": "chunk-face-zaanhof-52-55",
     "category": "street-survey",
     "name": "face-zaanhof-52-55",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-zaanhof-52-55.glb?asset=c0af1f5f0c6e0b28",
-    "sha256": "c0af1f5f0c6e0b28f5d828af48746fdc1314d94cc369e7c115b574a8b6b53eee",
-    "bytes": 69672,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-zaanhof-52-55.glb?asset=2dcb3b0ccbf5482e",
+    "sha256": "2dcb3b0ccbf5482eecb87d8c2ce43a4b22a7387de40e49fbcb6468eda772cc99",
+    "bytes": 69888,
     "triangles": 2193,
     "primitives": 11,
     "instance": {
@@ -290,13 +290,7 @@
        }
       ]
      }
-    ],
-    "lod2": {
-     "sourceHash": "c0af1f5f0c6e0b28",
-     "buildVersion": 4,
-     "bytes": 36524,
-     "triangles": 1491
-    }
+    ]
    }
   }
  ]

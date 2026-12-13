@@ -4,9 +4,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
-if (process.argv.includes('--neighbourhood')) {
-  await import('../da-costa-block/serve-neighbourhood.mjs');
-} else {
 const root = path.resolve(process.env.ROUTER_REVIEW_ROOT || '.cache/facade-rebuild/router-review');
 const port = Number(process.env.ROUTER_REVIEW_PORT || 5194);
 const manifest = JSON.parse(await fs.readFile(path.join(root, 'manifest.json')));
@@ -88,4 +85,3 @@ http.createServer(async (req, res) => {
     return json(res, 404, { error: 'Unknown route' });
   } catch (e) { return json(res, 400, { error: e.message }); }
 }).listen(port, '127.0.0.1', () => console.log(`Review ${manifest.items.length} facades at http://127.0.0.1:${port}/`));
-}

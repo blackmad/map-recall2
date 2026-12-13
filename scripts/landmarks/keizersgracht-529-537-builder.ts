@@ -5,6 +5,7 @@ import {buildHandBlock, longBand, squareFrontTops, type Front, type P2, type Win
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import source from './keizersgracht-529-537-footprints.json';
+import {stoop} from './canal-front-kit';
 
 /**
  * Keizersgracht 529, 535 and 537 (monument ensembles, lane mon-keizersgracht-529-537-20261211), on the inner side of the
@@ -83,6 +84,7 @@ export function buildKeizersgracht529537(_w: number, _d: number, b: BuildingTool
     wins: [
       ...cells(ax.slice(0, 2), 1.05, [[0.4, 1.5]], {...white(2, 1), back: C.dark}),
       ...cells(ax.slice(0, 2), 1.3, [[2.05, 4.55]], white(2, 3)),
+      {s: 6.2, w: 1.2, y: [0.05, 1.6], o: DOOR()},
       {s: 6.2, w: 1.0, y: [2.05, 4.45], o: DOOR()},
       {s: 6.2, w: 1.0, y: [4.6, 5.3], o: SASH(C.frame, 3, 1)},
       ...cells(ax, 1.3, [[7.05, 9.55]], white(2, 3)),
@@ -94,9 +96,11 @@ export function buildKeizersgracht529537(_w: number, _d: number, b: BuildingTool
     const dS = doorLeft ? mid - 1.25 : mid + 1.25, wS = doorLeft ? mid + 0.55 : mid - 0.55;
     return {
       s: [s0, s1] as [number, number],
-      bands: [[1.65, C.hard], [99, C.b535]] as [number, Col][],
+      // the brick runs down to a low plinth; the cellar door under the stoop's landing (recording_2025-06-16_06-21-55_00390)
+      bands: [[0.25, C.hard], [99, C.b535]] as [number, Col][],
       wins: [
-        {s: wS, w: 0.95, y: [0.3, 1.35] as [number, number], o: {...white(2, 1), back: C.dark}},
+        {s: dS, w: 0.75, y: [0.05, 1.5] as [number, number], o: DOOR()},
+        {s: wS + (doorLeft ? 0.15 : -0.15), w: 1.1, y: [0.3, 1.5] as [number, number], o: {...white(3, 2), back: C.dark}},
         {s: dS, w: 0.9, y: [2.0, 4.75] as [number, number], o: DOOR(2.1)},
         {s: wS, w: 1.4, y: [2.3, 4.6] as [number, number], o: white(2, 3)},
         ...cells([mid - 0.85, mid + 0.85], 1.15, [[6.1, 7.75], [8.45, 10.05]], white(2, 3)),
@@ -110,7 +114,8 @@ export function buildKeizersgracht529537(_w: number, _d: number, b: BuildingTool
       // 529: door surround with its cornice, stoop, sills, the triglyph frieze and cornice, dormers
       for (const s of [5.55, 6.85]) slab(t, F.f, s, 1.75, 0.25, 3.65, 0.1, C.stone, 0);
       slab(t, F.f, 6.2, 5.4, 1.65, 0.25, 0.2, C.stone, 0);
-      slab(t, F.f, 6.2, 0, 1.8, 1.85, 1.5, C.hard, 0);
+      // the landing over the double cellar door, its flight down south with the scrolled rail (06-21-55_00393, June 2025)
+      stoop(t, F.f, {t0: 5.3, t1: 7.1, top: 1.85, depth: 1.3, flights: [{t: 5.3, dir: -1, n: 6}], stone: C.hard, rail: C.slate});
       for (const s of ax) for (const y of [6.95, 10.45]) slab(t, F.f, s, y, 1.45, 0.08, 0.1, C.stone, 0);
       longBand(t, F, 0, 7.41, 12.65, 13.45, 0.06, C.stone);
       for (let s = 0.45; s < 7.2; s += 0.9) slab(t, F.f, s, 12.75, 0.3, 0.6, 0.05, C.stone, 0.06);
@@ -119,7 +124,9 @@ export function buildKeizersgracht529537(_w: number, _d: number, b: BuildingTool
       // 535 / 537: stoops, the shoulder ledge, the necks with claws and bell crowns, the oculus, white edging
       for (const [mid, doorLeft] of [[n535, true], [n537, false]] as [number, boolean][]) {
         const dS = doorLeft ? mid - 1.25 : mid + 1.25;
-        slab(t, F.f, dS, 0, 1.2, 1.95, 1.3, C.hard, 0);
+        // the flights of the pair descend towards each other, in front of the souterrain windows (06-21-55_00390)
+        const t0 = Math.max(doorLeft ? 14.93 : 18.65, dS - 0.6), t1 = Math.min(doorLeft ? 18.55 : L - 0.05, dS + 0.6);
+        stoop(t, F.f, {t0, t1, top: 1.95, depth: 1.2, flights: [doorLeft ? {t: t1, dir: 1, n: 5} : {t: t0, dir: -1, n: 5}], stone: C.hard, rail: C.slate});
         for (const s of [dS - 0.53, dS + 0.53]) slab(t, F.f, s, 1.95, 0.16, 2.9, 0.08, C.stone, 0);
         const x0 = doorLeft ? 14.88 : 18.6, x1 = doorLeft ? 18.6 : L;
         longBand(t, F, x0, x1, 10.75, 10.9, 0.08, C.stone);

@@ -371,6 +371,7 @@
  "houses": [
   {
    "pandId": "0363100012237370",
+   "returns": {"upper": [{"street":"Valeriusstraat","read":"windows","perStorey":2,"evidence":{"source":"panorama","pano":"recording_2025-07-30_11-08-35_00646","capturedAt":"2025-07-30","readBy":"Claude (lane return-ground round 53)","read":"two windows per storey"}}]},
    "slug": "schuyt-237370",
    "address": "Cornelis Schuytstraat 30",
    "design": {

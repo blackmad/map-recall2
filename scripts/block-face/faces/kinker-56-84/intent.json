@@ -24,6 +24,7 @@
  "houses": [
   {
    "pandId": "0363100012152566",
+   "returns": {"upper": [{"street":"Bilderdijkstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-07-31_10-53-44_00490","capturedAt":"2025-07-31","readBy":"Claude (lane return-ground round 53)","read":"windows on every storey"}}]},
    "slug": "kinker-152566",
    "address": "Kinkerstraat 76-84",
    "type": {
@@ -344,6 +345,7 @@
   },
   {
    "pandId": "0363100012236441",
+   "returns": {"upper": [{"street":"Da Costakade","read":"windows","evidence":{"source":"panorama","pano":"b_20241129_0829_Track32_Sphere_00073","capturedAt":"2024-11-29","readBy":"Claude (lane return-ground round 53)","read":"windows on every storey"}}]},
    "slug": "kinker-236441",
    "address": "Kinkerstraat 56-62",
    "type": {

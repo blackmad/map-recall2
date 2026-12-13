@@ -187,6 +187,18 @@ export interface RecipeRoofInput {
   sideFronts?: {id: string; eavesM: number; endpointsRD: number[][]; outwardNormalRD: number[]}[];
 }
 
+/** A crown rake counts as parallel to a saddle side within this many degrees (saddleUnderProfile's automatic clearance). */
+export const RAKE_PARALLEL_DEG = 1;
+/** True when a sloped segment of the crown outline (rise and run both over 0.3 m) runs within RAKE_PARALLEL_DEG of `tan`. */
+export function rakeParallel(profile: [number, number][], tan: number): boolean {
+  const pitch = Math.atan(tan) * 180 / Math.PI;
+  for (let i = 1; i < profile.length; i++) {
+    const dx = Math.abs(profile[i][0] - profile[i - 1][0]), dy = Math.abs(profile[i][1] - profile[i - 1][1]);
+    if (dx > 0.3 && dy > 0.3 && Math.abs(Math.atan2(dy, dx) * 180 / Math.PI - pitch) <= RAKE_PARALLEL_DEG) return true;
+  }
+  return false;
+}
+
 export interface SaddleFit { ridgeM: number; pitchDeg: number; sideEavesM: number; centreM: number }
 
 /**
@@ -223,8 +235,13 @@ export function saddleUnderProfile(profile: [number, number][], widthM: number, 
   // only `marginM` plumb. A saddle pitched to a point gable's rake runs parallel to the crown wall's raking top face, and
   // 3 cm plumb at 45 degrees is 2.1 cm square to it: inside the GLB audit's zfight-tight band (Transvaalbuurt 1911 rows,
   // 2026-11-01). The pitch does not depend on the margin (both sides of `need` shift by it), so only the ridge drops.
-  if (opts.clearM !== undefined) {
-    m = Math.max(m, opts.clearM * Math.sqrt(1 + tan * tan));
+  // Without the flag the clearance still applies where it is needed (face-fronts audit 2026-12-12): a crown rake running
+  // parallel to the saddle (within RAKE_PARALLEL_DEG) whose plumb margin is inside the zfight-tight band square to the
+  // slope. P.C. Hooftstraat 77-83 (hooft-67-99) and Bilderdijkstraat 114 (bilder-161259-236206): point gables over
+  // saddles, 0.3-0.7 m2 of brick 2 cm under the slate per rake. Other saddles keep the 3 cm plumb margin, byte-identical.
+  const clearM = opts.clearM ?? (rakeParallel(profile, tan) && m / Math.sqrt(1 + tan * tan) < RAKE_CLEAR_M ? RAKE_CLEAR_M : undefined);
+  if (clearM !== undefined) {
+    m = Math.max(m, clearM * Math.sqrt(1 + tan * tan));
     ridge0 = top - m;
   }
   const ridgeM = bound(tan), sideEavesM = ridgeM - tan * c;

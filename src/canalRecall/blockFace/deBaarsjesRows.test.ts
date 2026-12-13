@@ -24,6 +24,7 @@ import {compileBuilding} from '../buildingRecipe/compile.ts';
 import {WINDOWS, validateIntent, type FrontIntent} from '../buildingRecipe/intent.ts';
 import {WINDOW_KINDS} from '../buildingRecipe/deBaarsjesIntent.ts';
 import {GLASS_BLOCK, balconyRunGeometry, glassBlockBand, measuredMortar} from '../buildingRecipe/amsterdamSchool.ts';
+import {GEOMETRY_THRESHOLDS} from '../landmarks/geometryAudit.ts';
 import {houseIntents, validateBlockFace, type BlockFaceIntent} from './intent.ts';
 import {mirrorFront} from './houseType.ts';
 import {mergeCoplanar} from './recipeRoof.ts';
@@ -102,7 +103,8 @@ test('measured glass-block band: joints from the band colour, deeper steps only 
   const plain = glassBlockBand(b), measured = glassBlockBand({...b, colour: '#4c4d3d'});
   assert.equal(zMax(plain.glass), GLASS_BLOCK.proudM);
   assert.equal(zMax(plain.grid), GLASS_BLOCK.gridProudM);
-  assert.ok(zMax(measured.grid) - zMax(measured.glass) >= 0.03 && zMax(measured.glass) >= 0.03, 'steps clear of the 3 cm z-fight tolerance');
+  // The audit's zfight-tight band is inclusive of 3 cm (gap <= zTightTol): joints exactly 3 cm over the glass failed 91-135.
+  assert.ok(zMax(measured.grid) - zMax(measured.glass) > GEOMETRY_THRESHOLDS.zTightTol + 0.005 && zMax(measured.glass) > GEOMETRY_THRESHOLDS.zTightTol + 0.005, 'steps clear of the 3 cm zfight-tight band');
 });
 
 test('mergeCoplanar: the memoised merge gives the restart-from-scratch result (hash recorded from the old algorithm)', () => {

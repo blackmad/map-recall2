@@ -124,6 +124,7 @@
   },
   {
    "pandId": "0363100012166997",
+   "returns": {"upper": [{"street":"Bilderdijkkade","read":"unseen","evidence":{"source":"panorama","pano":"b_20241129_0829_Track03_Sphere_00144","capturedAt":"2024-11-29","readBy":"Claude (lane return-ground round 53)","read":"28.4 m away across the water; the return is not distinguishable"}}]},
    "slug": "kinker-166997",
    "address": "Kinkerstraat 112-114",
    "type": {

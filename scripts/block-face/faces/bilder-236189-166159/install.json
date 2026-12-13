@@ -447,10 +447,10 @@
      "triangles": 1483
     },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-236189-166159.kr.glb?asset=2f57d25d54c120d8",
-     "sha256": "2f57d25d54c120d8ea61041e2c442479b1be994dd1aef5d85e87af55deb642c8",
-     "bytes": 283116,
-     "triangles": 11458,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-236189-166159.kr.glb?asset=e81bdfc14cddf9fb",
+     "sha256": "e81bdfc14cddf9fba98b91694b89ef08288b53a15da929f8294653e4d400f29b",
+     "bytes": 285292,
+     "triangles": 11556,
      "asOf": "2026-11-14"
     }
    }

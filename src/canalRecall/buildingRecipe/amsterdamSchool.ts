@@ -87,7 +87,7 @@ export function steppedTowerCap(parent: T.Object3D, plan: [number, number][], y1
 }
 
 /** Glass-block band: pale grey-green blocks, a light mortar grid. */
-export const GLASS_BLOCK = {glass: '#aebbb8', mortar: '#d4d2ca', proudM: 0.015, gridProudM: 0.025, jointM: 0.03, measuredMortarK: 1.3, measuredProudM: 0.04, measuredGridProudM: 0.07};
+export const GLASS_BLOCK = {glass: '#aebbb8', mortar: '#d4d2ca', proudM: 0.015, gridProudM: 0.025, jointM: 0.03, measuredMortarK: 1.3, measuredProudM: 0.04, measuredGridProudM: 0.085};
 
 /** Joint colour of a measured glass-block band: the measured glass lifted `measuredMortarK` (the strip median holds both). */
 export function measuredMortar(glass: string): string {
@@ -99,9 +99,10 @@ export function measuredMortar(glass: string): string {
  * Glass-block band over a rigid canopy (facade frame): one glass panel `proudM` in front of the wall (front face and its
  * four 1.5 cm reveals) and the mortar joints of a `cellM` grid as flat strips just in front of it. About 2 triangles per
  * joint: a 6 x 1 m band is ~90 triangles. A measured band (`colour`, counted rows) stands `measuredProudM` (4 cm) proud
- * with its joints 3 cm over it: the default 1.5 cm and 1 cm steps lie under the GLB audit's 3 cm z-fight tolerance (178 m2
- * of coplanar overlap on Jan Evertsenstraat 91-135, the first face that placed measured bands). Without a colour the band
- * is byte-identical to before.
+ * with its joints 4.5 cm over it: the default 1.5 cm and 1 cm steps lie under the GLB audit's 3 cm z-fight tolerance (178 m2
+ * of coplanar overlap on Jan Evertsenstraat 91-135, the first face that placed measured bands), and joints exactly 3 cm over
+ * the glass still counted as zfight-tight (the audit's 2-3 cm band is inclusive: 3.5 m2 on 91-135, 4.6 m2 on 94-142, 3.3 m2 on
+ * 68-92). Without a colour the band is byte-identical to before.
  */
 export function glassBlockBand(b: {leftM: number; widthM: number; bottomM: number; topM: number; cellM: number; colour?: string}) {
   const g = b.colour ? {...GLASS_BLOCK, proudM: GLASS_BLOCK.measuredProudM, gridProudM: GLASS_BLOCK.measuredGridProudM} : GLASS_BLOCK;

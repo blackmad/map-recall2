@@ -4,6 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop, stoopFront} from './canal-front-kit';
 import source from './kloveniersburgwal-47-55-footprints.json';
 
 /**
@@ -113,9 +114,12 @@ export function buildKloveniersburgwal4755(_w: number, _d: number, b: BuildingTo
       },
       { // K49: grey ground storey with two doors, three bays on four storeys
         s: [11.55, 16.9],
-        bands: [[2.6, C.base], [99, C.k49]],
+        // the ground storey is cream stucco on a 0.3 m grey plinth: the front door left, a four-leaf glazed double door under the
+        // two right bays (recording_2025-07-03_03-29-47_03183, July 2025)
+        bands: [[0.3, C.base], [2.6, C.stone], [99, C.k49]],
         wins: [
-          ...cells([12.5, 14.35], 1.0, [[0.1, 2.4]], DOOR(C.dark)),
+          {s: 12.5, w: 1.0, y: [0.35, 2.4], o: DOOR(C.dark)},
+          {s: 15.05, w: 1.9, y: [0.35, 2.35], o: {depth: 0.22, edge: 0.08, bar: 0.06, frame: C.dark, cols: 4, rows: 4}},
           ...cells([12.5, 14.35, 16.05], 1.05, [[2.9, 5.6], [6.8, 9.3], [10.2, 11.8], [12.8, 14.4]], SASH(2, 2)),
         ],
       },
@@ -132,18 +136,24 @@ export function buildKloveniersburgwal4755(_w: number, _d: number, b: BuildingTo
       },
       { // K53: white stucco, arched ground and second floors, square first and third
         s: [23.75, 32.84],
-        bands: [[99, C.k53]],
+        // a dark grey plinth (1.05 m) under the stucco; the two doors stand on one landing (03186)
+        bands: [[1.05, C.base], [99, C.k53]],
         wins: [
-          ...k53Cols.slice(0, 2).map(s => arched(s, 1.25, [0.35, 3.7], DOOR(C.dark, 2.6))),
-          ...k53Cols.slice(2).map(s => arched(s, 1.05, [0.9, 3.7], SASH(2, 2))),
+          ...k53Cols.slice(0, 2).map(s => arched(s, 1.25, [1.1, 3.7], DOOR(C.dark, 1.85))),
+          ...k53Cols.slice(2).map(s => arched(s, 1.05, [1.3, 3.7], SASH(2, 2))),
           ...cells(k53Cols, 1.2, [[5.0, 7.1], [11.7, 14.0]], SASH(2, 2)),
           ...k53Cols.map(s => arched(s, 1.2, [8.2, 10.7], SASH(2, 2))),
         ],
       },
       { // K55: door with transom over the stoop, three bays, gable windows
         s: [32.84, 39.2],
-        bands: [[99, C.k55]],
+        // a hardstone plinth (1.35 m): a cellar light under the landing, a barred souterrain window, the double cellar door with
+        // its grilles under the south bay (recording_2025-07-03_03-29-47_03188, July 2025)
+        bands: [[1.35, C.base], [99, C.k55]],
         wins: [
+          {s: 33.55, w: 0.7, y: [0.2, 1.0], o: SASH(2, 2)},
+          {s: 36.2, w: 0.9, y: [0.3, 1.2], o: {...SASH(4, 1), frame: C.dark}},
+          {s: 37.95, w: 1.4, y: [0.05, 1.3], o: DOOR(C.dark, undefined, 2)},
           {s: 33.8, w: 1.0, y: [1.45, 3.55], o: DOOR(C.dark)},
           {s: 33.8, w: 1.0, y: [3.65, 5.35], o: SASH(2, 1)},
           ...cells([35.9, 37.85], 1.2, [[2.05, 5.35]], SASH(2, 3)),
@@ -176,7 +186,9 @@ export function buildKloveniersburgwal4755(_w: number, _d: number, b: BuildingTo
       for (const s of [17.3, 23.4]) slab(tools, F.f, s, 14.25, 0.6, 0.5, 0.3, C.stone, -0.15);
       gableLight(tools, F, 20.4, 1.1, 14.4, 15.7, 0, 1);
       // K53: the stoop, dentil sill courses, the cornice, the raised pediment with three oculi and the obelisk
-      slab(tools, F.f, 26.0, 0, 3.6, 0.35, 1.2, C.base, 0);
+      // one landing before both doors with its rail, the flight straight out before the north door (03186)
+      stoopFront(tools, F.f, {t: 24.75, w: 1.5, top: 1.05, depth: 1.3, n: 3, stone: C.base, rail: C.slate});
+      stoop(tools, F.f, {t0: 25.5, t1: 28.1, top: 1.05, depth: 1.3, flights: [], stone: C.base, rail: C.slate});
       for (const y of [4.75, 8.0, 11.5]) {
         longBand(tools, F, 23.75, 32.84, y, y + 0.15, 0.1, C.stone);
         for (let t = 23.95; t < 32.7; t += 0.4) slab(tools, F.f, t, y - 0.15, 0.16, 0.15, 0.08, C.stone, 0);
@@ -192,7 +204,8 @@ export function buildKloveniersburgwal4755(_w: number, _d: number, b: BuildingTo
       slab(tools, F.f, 28.3, 18.0, 0.35, 0.7, 0.35, C.stone, -0.2);
       poly(tools, F.f, 28.3, 18.7, [[-0.12, 0], [0.12, 0], [0, 0.5]], 0.2, C.stone, -0.15);
       // K55: the stoop, the white sill and ground cornice, white plaques, the point gable's white edges and red shutters
-      slab(tools, F.f, 33.6, 0, 1.6, 1.4, 1.2, C.base, 0);
+      // the landing before the door, its flight down south along the front, black rails (03188)
+      stoop(tools, F.f, {t0: 32.95, t1: 34.4, top: 1.4, depth: 1.25, flights: [{t: 34.4, dir: 1, n: 4}], stone: C.base, rail: C.slate});
       longBand(tools, F, 32.84, 39.2, 5.6, 5.85, 0.15, C.stone);
       for (const s of [34.9, 36.9]) slab(tools, F.f, s, 9.0, 0.7, 0.35, 0.06, C.stone, 0);
       for (const [s, w, y0, y1] of [[35.95, 1.2, 12.35, 14.05], [35.95, 0.95, 14.75, 15.95]] as [number, number, number, number][]) {

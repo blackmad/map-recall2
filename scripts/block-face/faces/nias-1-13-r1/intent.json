@@ -182,6 +182,7 @@
   },
   {
    "pandId": "0363100012125631",
+   "returns": {"upper": [{"street":"Menadostraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-09-26_07-29-39_00451","capturedAt":"2025-09-26","readBy":"Claude (lane return-ground round 53)","read":"windows on every storey"}}]},
    "slug": "nias-125631",
    "address": "Niasstraat 13",
    "type": {

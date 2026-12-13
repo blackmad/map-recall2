@@ -40,6 +40,17 @@ jobs:
       # check:canal includes focused Playwright specs (building-look), so the jobs need a browser too (2026-10-29).
       - run: npx playwright install --with-deps chromium
       - run: npm run check:canal:${{ matrix.part }}
+      # A failed browser spec keeps its trace (trace: 'retain-on-failure'); without this upload it died with the runner,
+      # and the photo-look stall (2026-12-12) had to be re-found locally. Open with `npx playwright show-trace`.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: check-canal-${{ matrix.part }}-playwright
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
 
   e2e-smoke:
     name: e2e smoke (boot)

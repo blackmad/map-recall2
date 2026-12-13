@@ -4,6 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop} from './canal-front-kit';
 import source from './groenburgwal-45-73-footprints.json';
 
 /**
@@ -131,7 +132,9 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
         s: [6.6, 12.7],
         bands: [[2.0, C.plinth], [16.95, C.red], [99, C.stone]],
         wins: [
-          ...cells([7.9, 9.8], 1.0, [[0.4, 1.5]], SASH(2, 1)),
+          // the cellar door under the north bay, the souterrain light under the middle one (recording_2025-07-03_04-36-25_00002)
+          {s: 7.9, w: 0.95, y: [0.05, 1.5], o: DOOR(C.dark)},
+          {s: 9.8, w: 1.0, y: [0.4, 1.5], o: SASH(2, 1)},
           ...cells([7.9, 9.8], 1.3, [[2.05, 4.3]], SASH(2, 3)),
           {s: 11.75, w: 1.1, y: [2.05, 4.3], o: DOOR(C.dark, 1.6)},
           ...cells([7.9, 9.8, 11.75], 1.3, rowsD, SASH(2, 3)),
@@ -177,6 +180,8 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
           ...cells([28.63, 30.68], 1.3, [[0.15, 1.2]], SASH(2, 1)),
           ...cells([28.63, 30.68], 1.5, [[2.11, 4.71]], SASH(2, 3)),
           {s: 32.73, w: 1.3, y: [2.05, 4.71], o: DOOR(C.dark, 1.9, 2)},
+          // the souterrain door 55A under the landing (recording_2025-07-03_03-29-47_03766)
+          {s: 32.85, w: 0.8, y: [0.05, 1.5], o: DOOR(C.dark)},
           ...cells([28.63, 30.68, 32.73], 1.5, [[5.41, 7.91], [8.76, 10.66], [11.71, 13.31]], SASH(2, 3)),
         ],
       },
@@ -202,7 +207,8 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
       longBand(tools, F, 0, 12.7, 16.9, 17.05, 0.12, C.stone);
       longBand(tools, F, 0, 12.7, 18.6, 18.9, 0.35, C.stone);
       poly(tools, F.f, 7.0, 18.9, [[-3.4, 0], [3.4, 0], [0, 1.1]], 0.45, C.stone, -0.35);
-      slab(tools, F.f, 11.8, 0, 1.8, 1.4, 1.1, C.plinth, 0);
+      // the landing at the plinth top, its flight down north along the front past the souterrain light, heavy iron rails (00002)
+      stoop(tools, F.f, {t0: 10.9, t1: 12.65, top: 2.0, depth: 1.5, flights: [{t: 10.9, dir: -1, n: 6}], stone: C.plinth, rail: C.flatRoof});
       // #49: sill and head bands of the coupled first floor, the gevelsteen, the bell gable with its claw feet, the hoist beam
       longBand(tools, F, 13.2, 18.25, 4.0, 4.14, 0.22, C.stone);
       longBand(tools, F, 13.2, 18.25, 5.9, 6.02, 0.2, C.stone);
@@ -211,6 +217,9 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
         corniceHalf: 1.25, apexY: 14.0, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
       for (const s of [13.1, 18.15]) slab(tools, F.f, s, 11.1, 0.5, 0.45, 0.3, C.stone, -0.15);
       slab(tools, F.f, 15.7, 12.15, 0.16, 0.16, 0.6, C.dark, 0);
+      // #51: two stone steps up to the double door (03768)
+      slab(tools, F.f, 19.86, 0, 2.0, 0.85, 0.6, C.plinth, 0);
+      slab(tools, F.f, 19.86, 0, 2.0, 0.42, 0.3, C.plinth, 0.6);
       // #51: white door cornice, neck gable with white sandstone claws, the attic light, the hoist hood
       slab(tools, F.f, 19.86, 3.98, 2.3, 0.15, 0.12, C.stone, 0);
       neckGable(tools, F.f, {x0: 18.63, x1: 22.78, axis: 20.68, neckHalf: 1.1, shoulderY: 7.6, clawTopY: 9.0, corniceY: 10.0, corniceH: 0.15,
@@ -223,13 +232,14 @@ export function buildGroenburgwal4573(_w: number, _d: number, b: BuildingTools) 
         corniceHalf: 0.85, apexY: 13.1, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.red, trim: C.stone});
       gableLight(tools, F, 25.1, 0.6, 10.95, 11.6, 0, 0);
       // #55: the stoop, the string course under the gable, the neck gable with white claw feet, the attic light, hoist beam
-      slab(tools, F.f, 32.3, 0, 1.4, 1.7, 0.9, C.plinth, 0);
+      // the landing at the plinth top, its flight down north along the front, iron rails (03766)
+      stoop(tools, F.f, {t0: 31.95, t1: 33.85, top: 2.0, depth: 1.4, flights: [{t: 31.95, dir: -1, n: 6}], stone: C.plinth, rail: C.flatRoof});
       longBand(tools, F, 27.3, 33.9, 13.75, 13.88, 0.08, C.stone);
       neckGable(tools, F.f, {x0: 27.5, x1: 33.85, axis: 30.68, neckHalf: 1.3, shoulderY: 14.4, clawTopY: 17.0, corniceY: 17.65, corniceH: 0.15,
         corniceHalf: 1.45, apexY: 18.35, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
       for (const s of [27.9, 33.45]) slab(tools, F.f, s, 14.2, 0.8, 0.9, 0.38, C.stone, -0.15);
       gableLight(tools, F, 30.73, 1.4, 14.5, 15.5, 0, 1);
-      slab(tools, F.f, 30.9, 16.4, 0.16, 0.16, 0.6, C.dark, 0);
+      slab(tools, F.f, 30.9, 16.4, 0.16, 0.16, 0.6, C.flatRoof, 0);
       // #57: the string course, the deep white cornice, the pointed brick dormer and its light
       longBand(tools, F, 33.9, 39.6, 3.95, 4.08, 0.08, C.stone);
       longBand(tools, F, 33.9, 39.6, 12.1, 13.2, 0.35, C.stone);

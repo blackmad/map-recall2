@@ -180,7 +180,7 @@ export class GameFreeRideRuntime {
     if (!this._freeRideRestore) this._freeRideRestore = { labels: !!map._labelsVisible };
     map.setLabelsVisible?.(true);
     map.setRoute(null, this.osmLoader, false);
-    map.setStreetHighlights(this.track, this.osmLoader, new Set(), '', -1, null);
+    map.setStreetHighlights(this.track, this.osmLoader, new Set(), '', -1, null, false);
     this.track.hideStartTag = true;
     this._freeRidePlaces = null;
     this._freeRidePlacesFrom = null;

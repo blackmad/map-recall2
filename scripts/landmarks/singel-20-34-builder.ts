@@ -4,6 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type WallGeom, type Zone} from './hand-block-kit';
 import {clipSlab, houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop, stoopFront} from './canal-front-kit';
 import source from './singel-20-34-footprints.json';
 
 /**
@@ -205,19 +206,24 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
     segs: [
       { // #36: dark brown brick, the carved door surround up the stoop, two tall windows, three storeys of three bays
         s: [0, 6.56],
-        bands: [[0.9, C.plinth], [14.95, C.brick], [99, C.stone]],
+        // the hardstone plinth with two barred souterrain windows and the cellar door under the landing (03-46-32_00911)
+        bands: [[1.25, C.plinth], [14.95, C.brick], [99, C.stone]],
         wins: [
           {s: 1.55, w: 0.95, y: [1.3, 5.6], o: DOOR([3.3])},
           ...cells([3.48, 5.42], 1.3, [[1.75, 5.64]], SASH(2, 4)),
-          ...cells([1.52], 0.8, [[0.2, 0.85]], SASH(2, 1, C.frame, C.dark)),
+          {s: 1.55, w: 0.8, y: [0.05, 1.15], o: DOOR()},
+          ...cells([3.48, 5.42], 1.15, [[0.15, 1.15]], SASH(2, 1, C.dark, C.dark)),
           ...cells(C36, 1.3, [[6.8, 9.3], [10.05, 12.25]], SASH(2, 3)),
           ...cells(C36, 1.3, [[12.9, 14.7]], SASH(2, 2)),
         ],
       },
       { // #34: orange-brown brick, the door and two windows, three storeys of three bays, the plastered frieze
         s: [6.56, 11.3],
-        bands: [[0.9, C.plinth], [13.25, C.tan], [99, C.stone]],
+        // the hardstone plinth with a souterrain window and the cellar door (00910); the stoop is hidden by shrubs: kept
+        bands: [[1.15, C.plinth], [13.25, C.tan], [99, C.stone]],
         wins: [
+          {s: 8.95, w: 0.9, y: [0.25, 1.05], o: SASH(2, 1)},
+          {s: 10.35, w: 0.7, y: [0.05, 1.05], o: DOOR()},
           {s: 7.68, w: 0.95, y: [1.2, 4.6], o: DOOR([2.7])},
           ...cells([8.95, 10.35], 1.0, [[1.6, 4.63]], SASH(2, 3)),
           ...cells(C34, 1.0, [[5.34, 7.5], [8.04, 9.87]], SASH(2, 3)),
@@ -239,9 +245,12 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       },
       { // #30: orange-brown brick, the door and two windows, three storeys of three bays, the attic storey in the entablature
         s: [17.5, 23.04],
-        bands: [[0.9, C.plinth], [12.9, C.tan], [99, C.stone]],
+        // the carved grey stone basement to the sills: a barred window and the cellar hatch (03-46-32_00908)
+        bands: [[1.65, C.plinth], [12.9, C.tan], [99, C.stone]],
         wins: [
           {s: 18.52, w: 1.1, y: [1.7, 4.6], o: DOOR([2.2], C.door)},
+          {s: 20.25, w: 1.0, y: [0.3, 1.4], o: SASH(3, 1, C.dark, C.dark)},
+          {s: 21.99, w: 1.0, y: [0.05, 1.3], o: DOOR()},
           ...cells([20.25, 21.99], 1.25, [[1.85, 4.75]], SASH(2, 3)),
           ...cells(C30, 1.25, [[5.5, 7.72]], SASH(2, 3)),
           ...cells(C30, 1.25, [[8.42, 10.17], [10.97, 12.67]], SASH(2, 2)),
@@ -250,11 +259,13 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       },
       { // #28: red-brown brick, two windows and the door under its oval light, three storeys, the neck gable
         s: [23.04, 28.69],
-        bands: [[0.9, C.plinth], [99, C.red]],
+        // the plastered plinth with the black cellar hatch and a barred window (03-46-32_00907)
+        bands: [[1.45, C.plinth], [99, C.red]],
         wins: [
           ...cells([24.15, 25.9], 1.05, [[1.6, 4.6]], SASH(2, 3)),
           {s: 27.65, w: 1.0, y: [1.2, 4.6], o: DOOR([2.75])},
-          ...cells([24.15, 25.9], 1.0, [[0.25, 0.8]], SASH(2, 1, C.frame, C.dark)),
+          {s: 24.15, w: 1.2, y: [0.05, 1.35], o: DOOR()},
+          {s: 25.9, w: 0.9, y: [0.3, 1.3], o: SASH(3, 1, C.dark, C.dark)},
           ...cells([24.15, 27.65], 1.0, [[5.55, 7.82]], SASH(2, 3)),
           {s: 25.9, w: 1.25, y: [5.55, 7.82], o: SASH(2, 3)},
           ...cells([24.15, 27.65], 1.0, [[8.58, 10.2], [10.9, 12.29]], SASH(2, 2)),
@@ -265,7 +276,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
     extra: (tools, F) => {
       // #36: the stoop, the carved door surround and its crest, the cornice under the lettered frieze, the cornice over it,
       // the balustrade and the crest of the gekuifde attiek
-      slab(tools, F.f, 1.55, 0, 1.8, 1.3, 1.15, C.plinth, 0);
+      stoop(tools, F.f, {t0: 0.75, t1: 2.35, top: 1.3, depth: 1.15, flights: [{t: 2.35, dir: 1, n: 5}], stone: C.plinth, rail: C.flatRoof}); // flight down north (00911)
       for (const t of [0.85, 2.25]) slab(tools, F.f, t, 1.3, 0.22, 4.4, 0.12, C.stone, 0);
       poly(tools, F.f, 0, 0, [[0.6, 5.7], [2.5, 5.7], [2.3, 6.2], [1.55, 6.7], [0.8, 6.2]], 0.16, C.stone, 0);
       longBand(tools, F, 0.27, 6.56, 14.95, 15.25, 0.15, C.stone);
@@ -276,7 +287,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       slab(tools, F.f, 7.68, 0, 1.5, 1.2, 1.0, C.plinth, 0);
       longBand(tools, F, 6.56, 11.3, 14.1, 14.7, 0.4, C.stone);
       // #32: the stoop to the bel-etage door, the shutters of the two top storeys, the deep frieze and cornice, the urns
-      slab(tools, F.f, 12.52, 0, 1.9, 1.85, 1.6, C.plinth, 0);
+      stoop(tools, F.f, {t0: 11.75, t1: 13.3, top: 1.85, depth: 1.2, flights: [{t: 11.75, dir: -1, n: 5}], stone: C.plinth, rail: C.flatRoof}); // the flight to the red door descends south, its rail (00909/00910)
       for (const [y0, y1] of [[10.97, 12.66], [13.42, 14.6]]) shutters(tools, F, 14.42, 1.25, y0, y1);
       longBand(tools, F, 11.3, 17.5, 15.6, 16.4, 0.45, C.stone);
       for (const t of [12.1, 14.0, 15.9]) {
@@ -284,13 +295,14 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
         poly(tools, F.f, 0, 0, [[t - 0.22, 16.52], [t + 0.22, 16.52], [t + 0.3, 16.8], [t + 0.12, 17.05], [t - 0.12, 17.05], [t - 0.3, 16.8]], 0.4, C.stone, 0.0);
       }
       // #30: the stoop, the consoles between the attic lights, the cornice, the attic panel's coping and its crest
-      slab(tools, F.f, 18.52, 0, 1.6, 1.7, 1.2, C.plinth, 0);
+      stoop(tools, F.f, {t0: 17.7, t1: 19.35, top: 1.7, depth: 1.2, flights: [{t: 19.35, dir: 1, n: 5}], stone: C.plinth, rail: C.flatRoof}); // flight down north (00908)
       for (const t of [17.75, 19.38, 21.12, 22.8]) slab(tools, F.f, t, 13.33, 0.3, 1.37, 0.22, C.stone, 0);
       longBand(tools, F, 17.5, 23.04, 14.7, 15.13, 0.4, C.stone);
       longBand(tools, F, 17.5, 23.04, 16.3, 16.5, 0.2, C.stone);
       poly(tools, F.f, 0, 0, [[19.6, 16.5], [20.9, 16.5], [20.6, 16.75], [20.25, 16.85], [19.9, 16.75]], 0.2, C.stone, 0);
       // #28: the stoop, the shutters, the neck gable with white claws and segmental crown, its window and shutters
-      slab(tools, F.f, 27.65, 0, 1.6, 1.2, 1.2, C.plinth, 0);
+      // #28 and #26 share one landing before both doors, a flight down each end (00906/00907)
+      stoop(tools, F.f, {t0: 26.9, t1: 30.4, top: 1.25, depth: 1.2, flights: [{t: 26.9, dir: -1, n: 4}, {t: 30.4, dir: 1, n: 4}], stone: C.plinth, rail: C.flatRoof});
       shutters(tools, F, 25.9, 1.25, 10.9, 12.29, 0.5);
       neckGable(tools, F.f, {x0: 23.08, x1: 28.65, axis: 25.9, neckHalf: 1.2, shoulderY: 12.6, clawTopY: 14.8, corniceY: 15.8, corniceH: 0.3,
         corniceHalf: 1.4, apexY: 16.74, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.stone, neck: C.red, trim: C.stone});
@@ -308,7 +320,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
     segs: [
       { // #26: charcoal brick, the door between side lights in its white surround, two windows, three storeys, the neck gable
         s: [28.69, 34.1],
-        bands: [[0.9, C.plinth], [99, C.charcoal]],
+        bands: [[1.2, C.plinth], [99, C.charcoal]],
         wins: [
           {s: 29.65, w: 0.85, y: [1.3, 4.6], o: DOOR([2.65])},
           ...cells([29.05, 30.25], 0.3, [[1.9, 3.9]], SASH(1, 2)),
@@ -320,7 +332,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       },
       { // #24: the grey stone pui (two windows and the door), three storeys of three tall bays under the lettered frieze
         s: [34.1, 40.1],
-        bands: [[3.9, C.plinth], [14.4, C.charcoal], [99, C.stone]],
+        bands: [[3.9, C.stone], [14.4, C.charcoal], [99, C.stone]], // the pui is pale rusticated stone (00904)
         wins: [
           ...cells([35.26, 37.24], 1.4, [[0.9, 3.4]], SASH(2, 2)),
           {s: 39.21, w: 1.2, y: [0.2, 3.4], o: DOOR([2.5])},
@@ -332,9 +344,11 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       { // #22: dark brown brick, the door with side lights in its surround up the stoop, two windows, three storeys, and the
         // plastered attic storey under the straight cornice that replaced the neck
         s: [40.1, 46.34],
-        bands: [[0.9, C.plinth], [14.73, C.brick], [99, C.stone]],
+        // the grey stone plinth with souterrain windows, one under the landing (03-46-32_00903)
+        bands: [[1.35, C.plinth], [14.73, C.brick], [99, C.stone]],
         wins: [
           {s: 41.38, w: 0.95, y: [1.4, 4.25], o: DOOR([2.2])},
+          ...cells([41.38, 43.18, 45.04], 0.9, [[0.2, 1.15]], SASH(2, 1, C.frame, C.dark)),
           ...cells([40.67, 42.09], 0.3, [[1.9, 4.2]], SASH(1, 2)),
           ...cells([43.18, 45.04], 1.2, [[1.6, 4.5]], SASH(2, 3)),
           ...cells([41.48, 45.04], 1.3, [[5.6, 7.9], [8.46, 10.73]], SASH(2, 3)),
@@ -346,8 +360,10 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       },
       { // #20: dark brown brick, two windows and the door, three storeys of three bays with railings, the console cornice
         s: [46.34, 51.2],
-        bands: [[0.9, C.plinth], [11.31, C.brick], [99, C.stone]],
+        // a white-painted plinth with the cellar door (03-46-32_00902)
+        bands: [[1.5, C.stone], [11.31, C.brick], [99, C.stone]],
         wins: [
+          {s: 47.19, w: 0.8, y: [0.05, 1.3], o: DOOR()},
           ...cells([47.19, 48.68], 1.15, [[1.6, 3.85]], SASH(2, 2)),
           {s: 50.19, w: 1.0, y: [0.9, 3.85], o: DOOR([2.35])},
           ...cells(C20, 1.15, [[4.31, 6.56]], SASH(2, 3)),
@@ -356,8 +372,10 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       },
       { // #18: grey-brown brick, two windows and the door, two storeys of three bays, the console cornice
         s: [51.2, 57.29],
-        bands: [[0.9, C.plinth], [9.95, C.grey], [99, C.stone]],
+        // a cream-painted plinth with two souterrain windows (03-46-32_00901)
+        bands: [[1.5, C.stone], [9.95, C.grey], [99, C.stone]],
         wins: [
+          ...cells([52.37, 54.23], 1.1, [[0.2, 1.3]], SASH(2, 2)),
           ...cells([52.37, 54.23], 1.25, [[1.6, 4.39]], SASH(2, 3)),
           {s: 56.08, w: 1.0, y: [1.0, 4.3], o: DOOR([2.55])},
           ...cells(C18, 1.25, [[5.16, 6.96], [7.55, 9.35]], SASH(2, 3)),
@@ -368,7 +386,6 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       // #26: the door surround with its cornice, the neck gable with white claws and the segmental crown, its light
       for (const t of [28.85, 30.45]) slab(tools, F.f, t, 1.2, 0.22, 3.7, 0.12, C.stone, 0);
       slab(tools, F.f, 29.65, 4.9, 1.9, 0.25, 0.25, C.stone, 0);
-      slab(tools, F.f, 29.65, 0, 1.8, 1.3, 1.2, C.plinth, 0);
       neckGable(tools, F.f, {x0: 28.73, x1: 34.06, axis: 31.38, neckHalf: 1.22, shoulderY: 12.75, clawTopY: 15.3, corniceY: 15.6, corniceH: 0.3,
         corniceHalf: 1.4, apexY: 16.56, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.stone, neck: C.charcoal, trim: C.stone});
       gableLight(tools, F, 31.38, 1.3, 12.9, 13.98, 0, 1);
@@ -381,7 +398,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       poly(tools, F.f, 0, 0, [[36.0, 16.8], [38.5, 16.8], [38.5, 18.1], [38.0, 18.5], [37.6, 18.9], [37.25, 19.2], [36.9, 18.9], [36.5, 18.5], [36.0, 18.1]], 0.35, C.stone, 0);
       // #22: the stoop, the door surround, the second-storey railings, the straight cornice, the attic storey's pilasters
       // and its cornice
-      slab(tools, F.f, 41.38, 0, 2.0, 1.4, 1.1, C.plinth, 0);
+      stoop(tools, F.f, {t0: 40.35, t1: 42.4, top: 1.4, depth: 1.1, flights: [{t: 42.4, dir: 1, n: 5}], stone: C.plinth, rail: C.flatRoof}); // flight down north, scrolled rail (00903)
       for (const t of [40.42, 42.34]) slab(tools, F.f, t, 1.4, 0.2, 3.5, 0.12, C.stone, 0);
       slab(tools, F.f, 41.38, 4.9, 2.2, 0.25, 0.25, C.stone, 0);
       for (const s of C22) railing(tools, F, s, s === 43.18 ? 1.05 : 1.2, 8.5, 0.5);
@@ -389,12 +406,12 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       for (const t of [40.35, 42.33, 44.11, 46.1]) slab(tools, F.f, t, 14.73, 0.3, 1.9, 0.1, C.stone, 0);
       longBand(tools, F, 40.1, 46.34, 16.65, 17.0, 0.3, C.stone);
       // #20: the stoop, the window railings of the first two storeys, the console frieze and cornice
-      slab(tools, F.f, 50.19, 0, 1.6, 0.9, 1.2, C.plinth, 0);
+      stoopFront(tools, F.f, {t: 50.19, w: 1.3, top: 0.9, depth: 0.4, n: 3, stone: C.plinth, rail: C.flatRoof}); // steps straight out between scrolled rails (00902)
       for (const s of C20) { railing(tools, F, s, 1.1, 4.31, 0.5); railing(tools, F, s, 1.1, 7.13, 0.45); }
       for (const t of [46.45, 48.0, 49.5, 51.05]) slab(tools, F.f, t, 11.35, 0.3, 0.95, 0.3, C.stone, 0);
       longBand(tools, F, 46.34, 51.2, 12.34, 12.77, 0.45, C.stone);
       // #18: the stoop, the frieze consoles and the cornice
-      slab(tools, F.f, 56.08, 0, 1.6, 1.0, 1.2, C.plinth, 0);
+      stoop(tools, F.f, {t0: 55.3, t1: 56.9, top: 1.0, depth: 1.1, flights: [{t: 55.3, dir: -1, n: 4}], stone: C.plinth, rail: C.flatRoof}); // flight down south (00901)
       for (const t of [51.4, 57.05]) slab(tools, F.f, t, 9.95, 0.3, 0.65, 0.3, C.stone, 0);
       longBand(tools, F, 51.2, 57.29, 10.6, 11.2, 0.45, C.stone);
     },
@@ -412,6 +429,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
       wins: [
         ...cells([58.55, 60.35, 63.98, 65.78, 67.55], 1.3, [[2.3, 5.25]], SASH(2, 4)),
         {s: 62.17, w: 1.1, y: [2.0, 5.25], o: DOOR([2.05])},
+        {s: 62.17, w: 1.0, y: [0.05, 1.75], o: DOOR()},
         ...cells([58.55, 65.78], 0.9, [[0.6, 1.2]], SASH(3, 1, C.dark, C.dark)),
         ...cells(CMAN, 1.3, [[6.53, 8.63]], SASH(2, 3)),
         ...cells(CMAN, 1.3, [[9.55, 11.18]], SASH(2, 2)),
@@ -420,7 +438,7 @@ export function buildSingel2034(_w: number, _d: number, b: BuildingTools) {
     }],
     extra: (tools, F) => {
       // the double stoop, the white door surround and its cornice with the name tablet, the console cornice, the dormer
-      slab(tools, F.f, 62.17, 0, 3.6, 2.0, 1.2, C.plinth, 0);
+      stoop(tools, F.f, {t0: 61.3, t1: 63.05, top: 2.0, depth: 1.2, flights: [{t: 61.3, dir: -1, n: 7}, {t: 63.05, dir: 1, n: 7}], stone: C.plinth, rail: C.flatRoof}); // a flight down each side, the cellar door under (00899)
       for (const t of [61.15, 63.2]) slab(tools, F.f, t, 2.0, 0.35, 3.5, 0.15, C.stone, 0);
       slab(tools, F.f, 62.17, 5.5, 2.5, 0.28, 0.3, C.stone, 0);
       slab(tools, F.f, 62.17, 6.0, 1.3, 0.3, 0.06, C.stone, 0);

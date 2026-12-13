@@ -197,6 +197,16 @@ export const DEPTH_POSE_DEFS = [
  { name: 'return-ground-marnix-169033', at: [4.877551, 52.376421] as LngLat, headingDeg: 36 },
  { name: 'return-ground-lennepkade-236701', at: [4.876121, 52.366067] as LngLat, headingDeg: 82 },
  { name: 'return-ground-zaanhof-094000', at: [4.872147, 52.392067] as LngLat, headingDeg: 173 },
+  // Return upper storeys (lane return-ground round 53): two returns the panoramas show blank, from the panorama spots:
+  // hooft-67-99 0363100012254583 (Honthorststraat, white render with two oculi; recording_2025-07-30_09-59-09_01366) and
+  // marnix-124-138 0363100012174914 (Nieuwe Egelantiersstraat, a brick gable with anchors; b_20241217_0841_Track13_Sphere_00007).
+ { name: 'return-upper-hooft-254583', at: [4.881196, 52.360218] as LngLat, headingDeg: 265 },
+ { name: 'return-upper-marnix-174914', at: [4.876877, 52.375424] as LngLat, headingDeg: 39 },
+  // Return wall colour (lane return-ground round 54): two returns whose measured colour already matched the row's, from
+  // their panorama spots, held unchanged: zaanhof-125-134 0363100012109397 (Zaanhof, 2025_10_02_08_47_34_00488) and
+  // evertsen-43-57 0363100012126620 (Marco Polostraat, b_20241206_0806_Track35_Sphere_00315).
+ { name: 'return-wall-zaanhof-109397', at: [4.872140, 52.392088] as LngLat, headingDeg: 349 },
+ { name: 'return-wall-evertsen-126620', at: [4.855407, 52.370746] as LngLat, headingDeg: 91 },
   // Lane party-seams (2026-12-12): David's notes at the riders' own poses (context.player through the note's map centre,
   // heading player.angle + 90). 65294b6d, the "striped gap" between Damstraat's croissant shop (0363100012167922) and its
   // north-west neighbour (167910); 12d40e24, the see-through slit between AH (0363100012164997) and Mendoza (169178): both a
@@ -218,6 +228,14 @@ export const DEPTH_POSE_DEFS = [
   { name: 'dice-keizersgracht-172282', at: [4.884798, 52.367306] as LngLat, headingDeg: 5 },
   { name: 'dice-singel-177238', at: [4.888101, 52.371657] as LngLat, headingDeg: 345 },
   { name: 'dice-keizersgracht-175658', at: [4.891565, 52.363781] as LngLat, headingDeg: 235 },
+  // Lane face-fronts-audit (2026-12-12): fronts whose install audit failed in the generator, each rider square-on in front
+  // of the change. Jan Evertsenstraat 97 (evertsen-91-135 0363100012094286, 9 m out): the measured glass-block bands over
+  // the canopies, joints now 4.5 cm over the blocks; Van Baerlestraat 22-30 (baerle-22-30 0363100012122051, 16 m out): two
+  // dormers moved off the point crown to the roof either side of it; Jan Evertsenstraat 61-63 (evertsen-59-89, 10 m out
+  // at the party wall of 0363100012107408 and 107315): the shop piers end under the canopy, the lisenes stand on the band.
+  { name: 'fronts-evertsen-97-glassblocks', at: [4.853234, 52.370492] as LngLat, headingDeg: 165 },
+  { name: 'fronts-baerle-122051-dormers', at: [4.877985, 52.358957] as LngLat, headingDeg: 247 },
+  { name: 'fronts-evertsen-61-shoppiers', at: [4.855056, 52.370813] as LngLat, headingDeg: 165 },
 ] as const;
 
 /** Where the rider "heads for" (the race finish), 150 m along the heading: the ride needs a destination. */

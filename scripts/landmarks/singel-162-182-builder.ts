@@ -4,6 +4,7 @@ import {fabricAwning, type Col} from './modern-front-kit';
 import {buildHandBlock, drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {stoop, stoopFront} from './canal-front-kit';
 import type {BellCrestSpec} from './shell-gable-fit';
 import {bell, cells, cornice, dormer, faceWindow, footScroll, front, gableEndsOn, line, nearestRing, onFront, pair, proud, puiFront, windowKinds, type Line} from './canal-monument-row-kit';
 import source from './singel-162-182-footprints.json';
@@ -193,9 +194,15 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 176: near-black brick, the frieze with its pediment -----------------------------------------------------------------
   const b176 = [1.21, 2.81, 4.33];
-  const f176 = front('w01-125', L176, [[99, C.s176]], [
+  // the ground storey is clad in pale stone to 2.5 m: a street door in the first bay, a window in the second, and the stoop's
+  // landing at 2.05 before the bel-etage door in the third, its flight down north along the front over a grilled window
+  // (recording_2025-06-16_03-46-32_01394/01395, June 2025)
+  const f176 = front('w01-125', L176, [[2.5, C.pale], [99, C.s176]], [
+    {s: 1.21, w: 0.9, y: [0.05, 2.3], o: DOOR()},
+    {s: 2.81, w: 1.0, y: [0.5, 2.3], o: SASH(2, 2)},
+    {s: 4.33, w: 0.9, y: [0.3, 1.7], o: SASH(2, 2)},
     ...cells(b176.slice(0, 2), 1.2, [pair(3.69, 6.16)], SASH(2, 3)),
-    {s: 4.33, w: 1.05, y: [1.0, 4.55], o: DOOR()},
+    {s: 4.33, w: 1.05, y: [2.1, 4.55], o: DOOR()},
     {s: 4.33, w: 1.1, y: [4.64, 6.16], o: SASH(2, 2)},
     ...cells(b176, 1.2, [pair(6.83, 9.01), pair(9.62, 11.1)], SASH(2, 3)),
   ], (t, F) => {
@@ -203,13 +210,15 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
     for (const s of [0.25, 1.95, 3.5, 5.05]) slab(t, F.f, s, 11.55, 0.22, 0.95, 0.3, C.white, 0);
     longBand(t, F, 0, F.len, 12.5, 12.85, 0.45, C.white);
     poly(t, F.f, 2.8, 12.85, [[-1.2, 0], [1.2, 0], [0, 0.95]], 0.35, C.white, -0.2);
-    slab(t, F.f, 4.33, 0, 1.5, 1.0, 1.1, C.hard, 0);
+    stoop(t, F.f, {t0: 3.55, t1: Math.min(L176.L - 0.05, 5.1), top: 2.05, depth: 1.3, flights: [{t: 3.55, dir: -1, n: 7}], stone: C.hard, rail: C.slate});
   });
 
   // ---- 178: the bell with its window across the foot, vases at the feet --------------------------------------------------
   const b178 = [0.99, 2.82, 4.64];
   const g178: BellCrestSpec = {axis: 2.82, half: 2.0, neckHalf: 1.08, footY: 12.6, shoulderY: 13.95, neckTopY: 14.05, headRise: 0.66};
-  const f178 = front('w01-125', L178, [[99, C.s178]], [
+  // a white-plastered plinth with a souterrain light; two steps up to the door with rails (03-46-32_01394)
+  const f178 = front('w01-125', L178, [[0.95, C.white], [99, C.s178]], [
+    {s: 2.82, w: 0.9, y: [0.2, 0.8], o: SASH(2, 1)},
     {s: 0.99, w: 1.0, y: [1.1, 3.6], o: DOOR()},
     {s: 0.99, w: 1.0, y: [3.7, 4.36], o: SASH(2, 1)},
     ...cells(b178.slice(1), 1.25, [pair(1.6, 4.36)], SASH(2, 3)),
@@ -219,7 +228,7 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
     faceWindow(t, F, 2.82, 12.62, 0.85, 0.86, 0.12, FD);
     for (const s of [0.35, F.len - 0.35]) footScroll(t, F, s, 12.6, 0.5, 0.9, C.white);
     slab(t, F.f, 2.82, 14.65, 0.25, 0.65, 0.25, C.white, -0.05);
-    slab(t, F.f, 0.99, 0, 1.5, 1.1, 1.1, C.hard, 0);
+    stoopFront(t, F.f, {t: 0.99, w: 1.2, top: 1.1, depth: 0.5, n: 3, stone: C.hard, rail: C.slate});
   });
 
   // ---- 180 (1905): the tower bay and the balconied bay ---------------------------------------------------------------------
