@@ -1,5 +1,5 @@
 {
-  "toolchain": "8e5bde4d8e0ef5ff55b917413c94183ec73ccc1c10bb0f1e9a013faec8ec36a7",
+  "toolchain": "df069be0fde6b8aa88415ebaef315b33db444e0e5d8af59cdd4d7f249ddf99c4",
   "models": {
     "abn-amro-hoofdkantoor": "a2bf839fb604c5596d68667f5550b52b9128f10bab69f585ce9d4ddbf90eb04d",
     "academie-theater-dans": "62f33256f5850e38cb25cc0d0088b439af30a71406639a2c650a177f4d45a031",
@@ -507,6 +507,7 @@
     "muntplein-1": "739bf1c30f5f1203a3dab063f487fd2ef92ce6431593678adb4762c0470aac50",
     "munttoren-amsterdam": "862bd5c29831f8c35a083df483d82786c74904a75a77c9efc91f1418dab89918",
     "museum-amsterdam-noord": "fb5e0b18d8993d7e3ce379d1bebdf0353d5532300057618dcdbd9254b3dfffd8",
+    "museum-geelvinck-hinlopen": "3b8e66864a4064d9bae3df433c51cee6ea2467fb866b26ca082fdd3578791ae8",
     "museum-van-loon": "dcffccb70655756a8dd6d4ad8296106c633255ddf7e95d3eb775c237ed4a23c4",
     "muziekgebouw-bimhuis": "7cb66be34649bf7472fa25c20f10d54599b10553b7aab08e88a9b59c22967300",
     "muziekschool-jacob-van-campen": "e1ce7f2ecdec2a983f40dc38bc9e70417d30133f61c1661fdf9855d48496adc0",
@@ -517,6 +518,7 @@
     "ndsm-container-arch": "04aceb0756c9e03ea065707f87c271f0ff472ba21f11819d8092e42d43209017",
     "ndsm-warehouse-complex": "e9d51c4d63346b4e742ba56d1c5006d226bb775294d7f89cb16879c5592aea80",
     "nemo": "cb18c7ffb606d1596065be0d6eb60d41ee5389b1b7cf9d4e9c32e43bb72268aa",
+    "netherlands-media-art-institute": "c173f6317988bdc16fb1fa365de8ace9f5a653932a41ec169a55c190cdefca47",
     "nfta-markenplein": "7014e29114ef3949b2210e0077913764739257d6451b52e2143a5f20069bb0a9",
     "nieuw-dakota": "48e8000701ef934446623ce04077b922135ebd129b5e41cefed3d7b93ae1fda4",
     "nieuw-engeland": "26aa598b23d0f904c7669e7e9286b753484ae65be9274143cb186901d68b4f90",
@@ -698,6 +700,7 @@
     "sphinx-hotel": "05e7579298c31f0f2b5d104dbe0260e7388b1f8b5e04c9709491ab20bdffcf4f",
     "spiegelgracht-6-20": "43639082a1198643171d4ee2e4c4e24eeb5dbbcbf08db49cc63892ed1e074c04",
     "spiegelhof": "4b5ed6a6ab6679f65a7b5d5bb691e59a7b5ed4f068c36f8c267b13bfea334be5",
+    "spinoza-lyceum": "c1e97f073bef2d48cab7dc80f141d2c62c4958f80707da864139624948dc775b",
     "spinoza-standbeeld": "e93c05b58c388f8be90861622eab5de1427a5561d1fe1bb521fc57cbb24997e6",
     "splendor": "9d1c168d6981af128677bd6ccddea16efb6dc23f32ddc94035c580c44599f0d3",
     "sportfondsenbad-oost": "6aad426367b68981f38cc7ce9b84346ae45eda7cc33be800ac22dce37a96d232",

@@ -1,0 +1,18 @@
+{
+  "id": "spinoza-lyceum",
+  "countedBy": "counted from rectified panorama w02-336 (TMX7316010203-001966_pano_0000_000477, 2021-01-18) using ribbon convention",
+  "facades": [
+    {
+      "name": "Spinoza Lyceum canal front (NNW)",
+      "bearing": 336,
+      "photo": "artifacts/landmark-briefs/spinoza-lyceum/w02-336.jpg",
+      "alongM": [2.0, 36.2],
+      "heightM": [3.0, 10.5],
+      "rows": [12, 12],
+      "columns": 12,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Twelve regular two-storey glazed bays divided by crisp white vertical pilasters and a mid-storey horizontal floor band along the 36.3 m canal front."
+    }
+  ]
+}

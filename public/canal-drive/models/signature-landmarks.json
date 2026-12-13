@@ -312495,6 +312495,740 @@
         "bytes": 7640,
         "triangles": 166
       }
+    },
+    "museum-geelvinck-hinlopen": {
+      "id": "museum-geelvinck-hinlopen",
+      "name": "Museum Geelvinck-Hinlopen",
+      "landmarkId": "extract_landmarks_1406835702",
+      "modelUrl": "./models/museum-geelvinck-hinlopen.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012167981"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89453337,
+          52.36454656
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 21,
+        "widthMetres": 16
+      },
+      "surveyed": {
+        "anchor": [
+          4.89453337,
+          52.36454656
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012167981 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground -0.25 m NAP (scripts/landmarks/museum-geelvinck-hinlopen-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.2,
+      "bagYear": 1687,
+      "materialOverrides": {
+        "brick": "#6e524a",
+        "concrete": "#8c9094",
+        "white": "#e6e2d4",
+        "stone": "#d6cfba",
+        "green": "#2d3b32",
+        "slate": "#464d54",
+        "glass": "#4e6370",
+        "gold": "#c9a650",
+        "bronze": "#222528",
+        "dark": "#1e2124"
+      },
+      "attribution": {
+        "title": "Museum Geelvinck-Hinlopen, Herengracht 518 (1687 double canal mansion)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012167981",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012167981 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.894435,
+              52.36456229
+            ],
+            [
+              4.89443804,
+              52.36456188
+            ],
+            [
+              4.89443809,
+              52.36455819
+            ],
+            [
+              4.89443827,
+              52.36455767
+            ],
+            [
+              4.89443863,
+              52.3645568
+            ],
+            [
+              4.89443894,
+              52.36455619
+            ],
+            [
+              4.89443918,
+              52.36455575
+            ],
+            [
+              4.89443944,
+              52.36455524
+            ],
+            [
+              4.89444033,
+              52.36455418
+            ],
+            [
+              4.89444109,
+              52.36455357
+            ],
+            [
+              4.89444167,
+              52.36455312
+            ],
+            [
+              4.89444189,
+              52.36455293
+            ],
+            [
+              4.89444235,
+              52.36455258
+            ],
+            [
+              4.89444269,
+              52.36455239
+            ],
+            [
+              4.89444363,
+              52.36455187
+            ],
+            [
+              4.89444408,
+              52.36455163
+            ],
+            [
+              4.89444452,
+              52.36455138
+            ],
+            [
+              4.89444589,
+              52.36455095
+            ],
+            [
+              4.89444657,
+              52.36455074
+            ],
+            [
+              4.89444726,
+              52.36455051
+            ],
+            [
+              4.8944482,
+              52.36455032
+            ],
+            [
+              4.89444875,
+              52.36455021
+            ],
+            [
+              4.89444972,
+              52.36455004
+            ],
+            [
+              4.89445123,
+              52.36454982
+            ],
+            [
+              4.89445251,
+              52.36454964
+            ],
+            [
+              4.89445344,
+              52.36454951
+            ],
+            [
+              4.89445398,
+              52.36454943
+            ],
+            [
+              4.89448709,
+              52.36454488
+            ],
+            [
+              4.89449073,
+              52.36454439
+            ],
+            [
+              4.89449181,
+              52.36454423
+            ],
+            [
+              4.89449465,
+              52.36454432
+            ],
+            [
+              4.89449613,
+              52.36454444
+            ],
+            [
+              4.89449855,
+              52.36454484
+            ],
+            [
+              4.89450057,
+              52.36454538
+            ],
+            [
+              4.89450263,
+              52.36454622
+            ],
+            [
+              4.89450457,
+              52.36454719
+            ],
+            [
+              4.89450617,
+              52.36454841
+            ],
+            [
+              4.89450736,
+              52.36454962
+            ],
+            [
+              4.89450814,
+              52.36455078
+            ],
+            [
+              4.8945088,
+              52.36455223
+            ],
+            [
+              4.89452852,
+              52.36454953
+            ],
+            [
+              4.89452641,
+              52.3645439
+            ],
+            [
+              4.89454892,
+              52.36454065
+            ],
+            [
+              4.8945511,
+              52.36454645
+            ],
+            [
+              4.89456945,
+              52.36454395
+            ],
+            [
+              4.89456949,
+              52.36454105
+            ],
+            [
+              4.89456987,
+              52.36453922
+            ],
+            [
+              4.89457037,
+              52.36453826
+            ],
+            [
+              4.8945713,
+              52.36453679
+            ],
+            [
+              4.89457287,
+              52.36453536
+            ],
+            [
+              4.89457441,
+              52.3645343
+            ],
+            [
+              4.89457593,
+              52.36453346
+            ],
+            [
+              4.89457799,
+              52.3645328
+            ],
+            [
+              4.89458057,
+              52.3645322
+            ],
+            [
+              4.89458539,
+              52.36453151
+            ],
+            [
+              4.89459026,
+              52.36453083
+            ],
+            [
+              4.89459759,
+              52.36452983
+            ],
+            [
+              4.89460395,
+              52.36452895
+            ],
+            [
+              4.89461275,
+              52.36452775
+            ],
+            [
+              4.89461774,
+              52.36452706
+            ],
+            [
+              4.89461993,
+              52.36452676
+            ],
+            [
+              4.89462214,
+              52.36452645
+            ],
+            [
+              4.89462324,
+              52.36452631
+            ],
+            [
+              4.89462504,
+              52.3645263
+            ],
+            [
+              4.89462606,
+              52.36452639
+            ],
+            [
+              4.89462802,
+              52.36452656
+            ],
+            [
+              4.89462997,
+              52.36452691
+            ],
+            [
+              4.89463144,
+              52.36452729
+            ],
+            [
+              4.89463255,
+              52.36452762
+            ],
+            [
+              4.89463354,
+              52.36452807
+            ],
+            [
+              4.89463455,
+              52.36452853
+            ],
+            [
+              4.89463566,
+              52.36452903
+            ],
+            [
+              4.89463633,
+              52.36452951
+            ],
+            [
+              4.89463712,
+              52.36453006
+            ],
+            [
+              4.89463806,
+              52.36453091
+            ],
+            [
+              4.89463906,
+              52.3645321
+            ],
+            [
+              4.89463975,
+              52.36453321
+            ],
+            [
+              4.89464021,
+              52.36453429
+            ],
+            [
+              4.89464377,
+              52.36453382
+            ],
+            [
+              4.89471048,
+              52.36471111
+            ],
+            [
+              4.89449852,
+              52.36474049
+            ],
+            [
+              4.894435,
+              52.36456229
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.688000202178955,
+          -4.7683716530855236e-8,
+          -22.098583221435547
+        ],
+        "max": [
+          12.277702331542969,
+          18.200000762939453,
+          2.2960000038146973
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89453337,
+          52.36454656
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 24.394583225250244,
+        "heightMetres": 18.20000081062317,
+        "depthMetres": 18.965702533721924,
+        "depthCoverage": 1.1853564083576202
+      },
+      "triangles": 2537,
+      "bytes": 48356,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "netherlands-media-art-institute": {
+      "id": "netherlands-media-art-institute",
+      "name": "Netherlands Media Art Institute",
+      "landmarkId": "extract_landmarks_583101340",
+      "modelUrl": "./models/netherlands-media-art-institute.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012169113"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88423934,
+          52.37128482
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 29,
+        "widthMetres": 7.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.88423934,
+          52.37128482
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012169113 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.33 m NAP (scripts/landmarks/netherlands-media-art-institute-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15.2,
+      "bagYear": 1715,
+      "materialOverrides": {
+        "brick": "#4c4a47",
+        "white": "#e8e6de",
+        "stone": "#dedad0",
+        "green": "#29342d",
+        "slate": "#454c54",
+        "glass": "#4d616e",
+        "bronze": "#24272a"
+      },
+      "attribution": {
+        "title": "Netherlands Media Art Institute, Keizersgracht 264 (1715 canal house)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012169113",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012169113 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.88441637,
+              52.37128217
+            ],
+            [
+              4.88441688,
+              52.37128773
+            ],
+            [
+              4.88441847,
+              52.37130551
+            ],
+            [
+              4.88399979,
+              52.37131955
+            ],
+            [
+              4.88399734,
+              52.37129212
+            ],
+            [
+              4.88406826,
+              52.37128974
+            ],
+            [
+              4.88410267,
+              52.37130388
+            ],
+            [
+              4.88410096,
+              52.37128478
+            ],
+            [
+              4.8841856,
+              52.37128195
+            ],
+            [
+              4.88418648,
+              52.37129172
+            ],
+            [
+              4.88422825,
+              52.37129032
+            ],
+            [
+              4.88422567,
+              52.37126144
+            ],
+            [
+              4.88441395,
+              52.37125513
+            ],
+            [
+              4.88441409,
+              52.37125666
+            ],
+            [
+              4.88441524,
+              52.37126955
+            ],
+            [
+              4.88441637,
+              52.37128217
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -16.475000381469727,
+          -1.9073486612342094e-7,
+          -3.9779999256134033
+        ],
+        "max": [
+          12.944106101989746,
+          15.199999809265137,
+          3.385999917984009
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88423934,
+          52.37128482
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 29.419106483459473,
+        "heightMetres": 15.200000000000003,
+        "depthMetres": 7.363999843597412,
+        "depthCoverage": 0.9818666458129883
+      },
+      "triangles": 1380,
+      "bytes": 29824,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "spinoza-lyceum": {
+      "id": "spinoza-lyceum",
+      "name": "Spinoza Lyceum",
+      "landmarkId": "school-spinoza-lyceum",
+      "modelUrl": "./models/spinoza-lyceum.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012237427"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86670853,
+          52.34305192
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 58,
+        "widthMetres": 60
+      },
+      "surveyed": {
+        "anchor": [
+          4.86670853,
+          52.34305192
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Vertex average of BAG 0363100012237427 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above 3DBAG ground 0.75 m NAP (scripts/landmarks/spinoza-lyceum-footprints.json). Facades measured from Gemeente Amsterdam panoramas (CC BY 4.0) and 3DBAG LoD2.2 (CC BY 4.0)."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 11.4,
+      "bagYear": 2013,
+      "materialOverrides": {
+        "brick": "#a26a52",
+        "concrete": "#3a3d40",
+        "white": "#e6e6e2",
+        "slate": "#6e7378",
+        "glass": "#4c6778"
+      },
+      "attribution": {
+        "title": "Spinoza Lyceum, Peter van Anrooystraat 8 (2013 school building)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012237427",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on BAG 0363100012237427 footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0) and facade proportions from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.86658633,
+              52.34289225
+            ],
+            [
+              4.86674701,
+              52.34293618
+            ],
+            [
+              4.86674401,
+              52.34294029
+            ],
+            [
+              4.86674577,
+              52.34294077
+            ],
+            [
+              4.8667051,
+              52.34299641
+            ],
+            [
+              4.86670334,
+              52.34299593
+            ],
+            [
+              4.86670167,
+              52.34299822
+            ],
+            [
+              4.86720554,
+              52.3431359
+            ],
+            [
+              4.86720031,
+              52.34314309
+            ],
+            [
+              4.86699249,
+              52.34342836
+            ],
+            [
+              4.86697571,
+              52.34342375
+            ],
+            [
+              4.86648944,
+              52.34329078
+            ],
+            [
+              4.86635546,
+              52.34326423
+            ],
+            [
+              4.86652291,
+              52.34294951
+            ],
+            [
+              4.86654043,
+              52.34295429
+            ],
+            [
+              4.86654207,
+              52.34295205
+            ],
+            [
+              4.86654032,
+              52.34295157
+            ],
+            [
+              4.8665811,
+              52.34289618
+            ],
+            [
+              4.86658302,
+              52.3428967
+            ],
+            [
+              4.86658633,
+              52.34289225
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -23.889999389648438,
+          4.7683716530855236e-8,
+          -41.744998931884766
+        ],
+        "max": [
+          33.93600082397461,
+          11.199999809265137,
+          17.704999923706055
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86670853,
+          52.34305192
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 59.44999885559082,
+        "heightMetres": 11.19999976158142,
+        "depthMetres": 57.82600021362305,
+        "depthCoverage": 0.9637666702270508
+      },
+      "triangles": 883,
+      "bytes": 19916,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "spinoza-lyceum",
+  "pand": "0363100012237427",
+  "brief": "scripts/landmarks/spinoza-lyceum-brief.md",
+  "signature": [
+    "nnw-canal-pilaster-curtain-wall",
+    "ene-panoramic-hall-and-gym-slot",
+    "dark-recessed-plinth"
+  ],
+  "walls": [
+    {
+      "tag": "w01-156",
+      "bearing": 156,
+      "lengthM": 37.6,
+      "centre": [4.866941, 52.343038],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "South schoolyard flank (no street panorama); matching warm brick and white-pilaster curtain-wall rhythm inferred.",
+      "items": []
+    },
+    {
+      "tag": "w02-336",
+      "bearing": 336,
+      "lengthM": 37.6,
+      "centre": [4.866733, 52.3433565],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001966_pano_0000_000477",
+      "capturedAt": "2021-01-18",
+      "checked": true,
+      "note": "Principal 36.3 m NNW canal facade: warm red-brown brick over dark recessed plinth with continuous two-storey dark glass curtain wall divided by crisp white vertical pilasters.",
+      "items": [
+        {
+          "id": "nnw-canal-pilaster-curtain-wall",
+          "kind": "window-shape",
+          "where": "upper 2 storeys of 36.3 m canal front (y 3.0-10.3 m), continuous dark glass band divided by regular white vertical pilasters",
+          "approxSizeM": [35.0, 7.3],
+          "plan": "modelled",
+          "how": "Continuous two-storey dark glazing framed in warm red-brown brick with regular projecting white vertical pilasters and mid-storey floor band",
+          "seenIn": "TMX7316010203-001966_pano_0000_000477"
+        },
+        {
+          "id": "dark-recessed-plinth",
+          "kind": "other",
+          "where": "ground floor around all street/canal sides (y 0-2.8 m), dark charcoal base with horizontal clerestory ribbon windows",
+          "approxSizeM": [36.0, 2.8],
+          "plan": "modelled",
+          "how": "Dark charcoal base podium with continuous clerestory ribbon glazing",
+          "seenIn": "recording_2024-09-02_09-15-33_00785"
+        }
+      ]
+    },
+    {
+      "tag": "w03-252",
+      "bearing": 252,
+      "lengthM": 36.8,
+      "centre": [4.8664405, 52.343107],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001894_pano_0000_002560",
+      "capturedAt": "2020-08-27",
+      "checked": true,
+      "note": "West facade seen through trees: matching warm brick and white-pilaster two-storey glazing rhythm.",
+      "items": []
+    },
+    {
+      "tag": "w04-66",
+      "bearing": 66,
+      "lengthM": 35.7,
+      "centre": [4.867099, 52.343284],
+      "evidence": "photo",
+      "panoId": "recording_2024-09-02_09-15-33_00785",
+      "capturedAt": "2024-09-02",
+      "checked": true,
+      "note": "East facade (34.8 m): south half panoramic two-storey glazed hall with bold white fascia band, north half monumental warm-brick gym wall pierced by a single tall vertical stair slot window.",
+      "items": [
+        {
+          "id": "ene-panoramic-hall-and-gym-slot",
+          "kind": "window-shape",
+          "where": "east facade (34.8 m): left panoramic two-storey glazed hall with bold white fascia band, right monumental brick gym wall with single tall vertical stair window",
+          "approxSizeM": [34.8, 11.1],
+          "plan": "modelled",
+          "how": "Two-storey panoramic blue-tinted glazing with white fascia band on the left half and single tall vertical glazed slot on the warm-brick right half",
+          "seenIn": "recording_2024-09-02_09-15-33_00785"
+        }
+      ]
+    },
+    {
+      "tag": "w05-342",
+      "bearing": 342,
+      "lengthM": 9.6,
+      "centre": [4.8664245, 52.3432785],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001966_pano_0000_000475",
+      "capturedAt": "2021-01-18",
+      "checked": true,
+      "note": "NW corner continuation along the canal: warm brick end pier and white-pilaster glazing.",
+      "items": []
+    },
+    {
+      "tag": "w06-245",
+      "bearing": 245,
+      "lengthM": 7.4,
+      "centre": [4.8665595, 52.342926],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "South projecting entrance pavilion flank (no street panorama); plain brick flank inferred.",
+      "items": []
+    },
+    {
+      "tag": "w07-68",
+      "bearing": 68,
+      "lengthM": 7.4,
+      "centre": [4.866725, 52.342966],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "South projecting entrance pavilion east flank (no street panorama); plain brick flank inferred.",
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "PDOK BAG WFS & 3DBAG LoD2.2 (pand 0363100012237427)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012237427",
+      "licence": "CC BY 4.0 / CC0"
+    }
+  ]
+}

@@ -426,6 +426,16 @@
       "version": "ccfb76189e6d6532",
       "dateSource": "asset-update"
     },
+    "apollohal.lod1": {
+      "updatedAt": "2026-12-13T16:13:34.638Z",
+      "version": "4c8b2e26cd0545ea",
+      "dateSource": "asset-update"
+    },
+    "apollohal.lod2": {
+      "updatedAt": "2026-12-13T16:13:35.047Z",
+      "version": "d44e76d5b1d08614",
+      "dateSource": "asset-update"
+    },
     "arcam": {
       "updatedAt": "2026-10-20T10:12:36.508Z",
       "version": "14011d4bd844b10e",
@@ -564,6 +574,16 @@
     "astoria": {
       "updatedAt": "2026-12-13T16:13:31.581Z",
       "version": "f4b039c2fee2792c",
+      "dateSource": "asset-update"
+    },
+    "astoria.lod1": {
+      "updatedAt": "2026-12-13T16:13:34.592Z",
+      "version": "6cbba58a8c1696f0",
+      "dateSource": "asset-update"
+    },
+    "astoria.lod2": {
+      "updatedAt": "2026-12-13T16:13:34.838Z",
+      "version": "9b485f356565b01c",
       "dateSource": "asset-update"
     },
     "athenaeum": {
@@ -5166,6 +5186,16 @@
       "version": "7982a5934a337f8c",
       "dateSource": "asset-update"
     },
+    "huis-met-de-kabouters.lod1": {
+      "updatedAt": "2026-12-13T16:13:34.658Z",
+      "version": "e79770c0d86cab0c",
+      "dateSource": "asset-update"
+    },
+    "huis-met-de-kabouters.lod2": {
+      "updatedAt": "2026-12-13T16:13:35.096Z",
+      "version": "ae3234d87f4416b1",
+      "dateSource": "asset-update"
+    },
     "huize-frankendael": {
       "updatedAt": "2026-10-20T10:15:50.108Z",
       "version": "7030412c2dd4963a",
@@ -7416,6 +7446,11 @@
       "version": "80527fdf7ccc3b56",
       "dateSource": "asset-update"
     },
+    "museum-geelvinck-hinlopen": {
+      "updatedAt": "2026-12-13T16:20:24.692Z",
+      "version": "9eb64292b4fcc43a",
+      "dateSource": "asset-update"
+    },
     "museum-van-loon": {
       "updatedAt": "2026-10-13T23:31:54.426Z",
       "version": "80cffff2239f5b0a",
@@ -7559,6 +7594,11 @@
     "nemo.lod2": {
       "updatedAt": "2026-11-07T14:08:58.173Z",
       "version": "b43faed3f8833084",
+      "dateSource": "asset-update"
+    },
+    "netherlands-media-art-institute": {
+      "updatedAt": "2026-12-13T16:21:07.537Z",
+      "version": "90ba85ca1f526294",
       "dateSource": "asset-update"
     },
     "nfta-markenplein": {
@@ -8084,6 +8124,16 @@
     "onze-lieve-vrouwekerk": {
       "updatedAt": "2026-12-13T16:13:31.601Z",
       "version": "b514cac7d9a70dc2",
+      "dateSource": "asset-update"
+    },
+    "onze-lieve-vrouwekerk.lod1": {
+      "updatedAt": "2026-12-13T16:13:34.615Z",
+      "version": "532fa08100361a10",
+      "dateSource": "asset-update"
+    },
+    "onze-lieve-vrouwekerk.lod2": {
+      "updatedAt": "2026-12-13T16:13:34.923Z",
+      "version": "02b068b529822e06",
       "dateSource": "asset-update"
     },
     "oost-indisch-huis": {
@@ -10231,6 +10281,11 @@
       "version": "bda0ba90dc02553e",
       "dateSource": "asset-update"
     },
+    "spinoza-lyceum": {
+      "updatedAt": "2026-12-13T16:23:14.664Z",
+      "version": "0b4c668a4cb68f10",
+      "dateSource": "asset-update"
+    },
     "spinoza-standbeeld": {
       "updatedAt": "2026-11-22T15:36:31.826Z",
       "version": "9cd3c499ca8e180d",
@@ -10484,6 +10539,16 @@
     "stadsbank-van-lening": {
       "updatedAt": "2026-12-13T16:13:31.650Z",
       "version": "824931b7cc096f01",
+      "dateSource": "asset-update"
+    },
+    "stadsbank-van-lening.lod1": {
+      "updatedAt": "2026-12-13T16:13:34.678Z",
+      "version": "ab90ec434a2f3248",
+      "dateSource": "asset-update"
+    },
+    "stadsbank-van-lening.lod2": {
+      "updatedAt": "2026-12-13T16:13:35.178Z",
+      "version": "0cfb42d2b0b83ee4",
       "dateSource": "asset-update"
     },
     "stadsschouwburg": {
@@ -12474,6 +12539,16 @@
     "yab-yum-singel": {
       "updatedAt": "2026-12-13T16:13:31.672Z",
       "version": "021a145bd9c8f388",
+      "dateSource": "asset-update"
+    },
+    "yab-yum-singel.lod1": {
+      "updatedAt": "2026-12-13T16:13:34.700Z",
+      "version": "819ed771e8b7a537",
+      "dateSource": "asset-update"
+    },
+    "yab-yum-singel.lod2": {
+      "updatedAt": "2026-12-13T16:13:35.290Z",
+      "version": "1ed32f9e58f26b91",
       "dateSource": "asset-update"
     },
     "zaal-100": {

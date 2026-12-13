@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "museum-geelvinck-hinlopen",
+  "pand": "0363100012167981",
+  "brief": "scripts/landmarks/museum-geelvinck-hinlopen-brief.md",
+  "signature": [
+    "nne-double-bordestrap",
+    "nne-classical-portal-cartouche",
+    "nne-sculpted-console-cornice",
+    "nne-five-bay-mansion"
+  ],
+  "walls": [
+    {
+      "tag": "w01-13",
+      "bearing": 13,
+      "lengthM": 14.8,
+      "centre": [4.8946135, 52.3647095],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002970_pano_0009_000100",
+      "capturedAt": "2023-02-13",
+      "checked": true,
+      "note": "Principal 14.8 m Herengracht 518 canal mansion facade: 5 symmetric bays in warm plum-brown brick, pale bluestone plinth, symmetrical double bordestrap stoop, cream sandstone portal with fanlight, wall lanterns and sculpted cartouche, and monumental 4-console classical cornice.",
+      "items": [
+        {
+          "id": "nne-double-bordestrap",
+          "kind": "other",
+          "where": "lower centre (u 4.0-10.8 m, y 0-2.4 m), symmetrical double-flight bluestone stoop with wrought-iron railings",
+          "approxSizeM": [6.8, 2.4],
+          "plan": "modelled",
+          "how": "Central raised bluestone landing with symmetrical left and right stair flights and wrought-iron handrails",
+          "seenIn": "TMX7316010203-002970_pano_0009_000100"
+        },
+        {
+          "id": "nne-classical-portal-cartouche",
+          "kind": "crest",
+          "where": "centre bay bel-etage (u 7.4 m, y 2.2-7.1 m), cream sandstone classical portal with twin dark-green panelled doors, semicircular fanlight, flanking lanterns and sculpted coat-of-arms cartouche above cornice",
+          "approxSizeM": [3.2, 5.0],
+          "plan": "modelled",
+          "how": "Cream sandstone pilasters and bracketed entablature, twin dark-green doors, arched fanlight, flanking lanterns and gold/cream sculpted cartouche",
+          "seenIn": "TMX7316010203-002970_pano_0009_000100"
+        },
+        {
+          "id": "nne-sculpted-console-cornice",
+          "kind": "relief",
+          "where": "eaves crown (y 14.1-15.5 m), deep projecting cream classical cornice supported by four large carved scroll consoles",
+          "approxSizeM": [14.8, 1.5],
+          "plan": "modelled",
+          "how": "Multi-stepped projecting cream classical cornice and frieze punctuated by four deep projecting carved consoles",
+          "seenIn": "TMX7316010203-002970_pano_0009_000100"
+        },
+        {
+          "id": "nne-five-bay-mansion",
+          "kind": "window-shape",
+          "where": "five symmetric bays across 3 diminishing storeys above bluestone plinth",
+          "approxSizeM": [14.0, 11.5],
+          "plan": "modelled",
+          "how": "Five regular axes of cream-framed tall windows with dark-green cross-mullion sashes diminishing upward",
+          "seenIn": "TMX7316010203-002970_pano_0009_000100"
+        }
+      ]
+    },
+    {
+      "tag": "w02-284",
+      "bearing": 284,
+      "lengthM": 9.5,
+      "centre": [4.894476, 52.364631],
+      "evidence": "inferred",
+      "panoId": "recording_2025-06-16_06-42-40_01133",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "note": "West party wall abutting Herengracht 516 (panorama captures neighbouring no. 516); plain party wall inferred.",
+      "items": []
+    },
+    {
+      "tag": "w03-193",
+      "bearing": 193,
+      "lengthM": 4.6,
+      "centre": [4.894616, 52.364551],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Private south canal-garden rear elevation (no street panorama); plain garden-facing brick elevation inferred.",
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "PDOK BAG WFS & 3DBAG LoD2.2 (pand 0363100012167981)",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012167981",
+      "licence": "CC BY 4.0 / CC0"
+    }
+  ]
+}

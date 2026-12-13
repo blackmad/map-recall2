@@ -1,0 +1,18 @@
+{
+  "id": "netherlands-media-art-institute",
+  "countedBy": "counted from rectified panorama w02-93 (TMX7316010203-003026_pano_0001_000058, 2023-04-11)",
+  "facades": [
+    {
+      "name": "Keizersgracht 264 upper storeys (E)",
+      "bearing": 94,
+      "photo": "artifacts/landmark-briefs/netherlands-media-art-institute/w02-93.alt.jpg",
+      "alongM": [0.1, 5.7],
+      "heightM": [4.0, 12.6],
+      "rows": [3, 3, 3],
+      "columns": 3,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Three symmetrical vertical window axes across the 3 diminishing upper storeys below the white attic balustrade crown."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "museum-geelvinck-hinlopen",
+  "countedBy": "counted from rectified panorama w01-13 (TMX7316010203-002970_pano_0009_000100, 2023-02-13)",
+  "facades": [
+    {
+      "name": "Herengracht 518 upper storeys (NNE)",
+      "bearing": 13,
+      "photo": "artifacts/landmark-briefs/museum-geelvinck-hinlopen/w01-13.jpg",
+      "alongM": [0.0, 14.8],
+      "heightM": [6.5, 13.6],
+      "rows": [5, 5],
+      "columns": 5,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Five symmetrical window axes across the 1st and 2nd upper storeys below the 4-console classical cornice."
+    }
+  ]
+}
