@@ -385,15 +385,22 @@ class Game {
     // frame instead of a game frozen behind a live map (Android emulator pass,
     // 2026-10-23). The error is reported once per message, not once per frame.
     let savedPose = null;
+    this._inFixedLoop = typeof alpha === 'number';
+    this._deferCameraUpdate = this._frameAlpha !== null && this.state === GameState.RACING && !this._intro && !this._quizFreezesRide();
+    this._deferredCameraUpdate = false;
     try {
       this._update(dt);
       savedPose = this._applyRenderPose(this.state === GameState.RACING && !this._intro && !this._quizFreezesRide());
+      if (this._deferredCameraUpdate && this.player) this.camera.update(this.player, this._cameraDt || dt);
       this._render();
     } catch (error) {
       this._reportFrameError(error);
     } finally {
       if (savedPose && this.player) Object.assign(this.player, savedPose);
       this._fixedStepped = false;
+      this._inFixedLoop = false;
+      this._deferCameraUpdate = false;
+      this._deferredCameraUpdate = false;
       this.input.clear();
     }
   }
@@ -540,7 +547,7 @@ class Game {
     const previousPlayerPosition = this._prevPose
       ? { x: this._prevPose.x, y: this._prevPose.y }
       : { x: this.player.x, y: this.player.y };
-    if (!this._fixedStepped) {
+    if (!this._fixedStepped && !this._inFixedLoop) {
       this._stepPlayerPhysics(dt);
     }
     if (this._zoomBadgeTimer > 0) this._zoomBadgeTimer -= dt;
@@ -562,7 +569,8 @@ class Game {
     // Particles + camera + sound
     this._emitCarParticles();
     this.particles.update(dt);
-    this.camera.update(this.player, this._cameraDt || dt);
+    if (this._deferCameraUpdate) this._deferredCameraUpdate = true;
+    else this.camera.update(this.player, this._cameraDt || dt);
     this.sound.update(this.player.speed, this.player.throttle, this.player.maxSpeed);
 
     if (!this.freeRide && !this.player.ferryOrigin && this.track.getDistanceToFinish(this.player.x, this.player.y) < FINISH_RADIUS) {
