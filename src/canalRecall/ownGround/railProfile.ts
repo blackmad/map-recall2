@@ -43,6 +43,10 @@
 
 import type { HeightFn, Vec2 } from './surface.js';
 import type { RailKind, RailPlatform, RailWay } from './railTracks.js';
+import { isMasonryViaduct } from './railBridge.js';
+
+/** Minimum slab-top clearance (metres over relief) for 19th-century brick-arch viaducts (`railBridge.ts` MASONRY_VIADUCT_BOXES) so soffits clear under-viaduct retail and street underpasses. */
+export const MASONRY_VIADUCT_MIN_DECK_CLEAR_M = 6.0;
 
 /**
  * Steepest grade per kind (rise over run), a little over practice so a measured ramp (a tunnel cut's floor) is never
@@ -212,15 +216,16 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
       }
       for (let j = 0; j < members.length; j++) if (d[j] < Infinity) { const w = 1 / Math.max(d[j], 1e-3); wsum[j] += w; zsum[j] += w * z[a]; }
     }
+    const floorZ = (i: number) => (onBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? h0[i] + MASONRY_VIADUCT_MIN_DECK_CLEAR_M : h0[i]);
     const free = members.filter(i => !isAnchor.has(i));
-    for (const i of free) { const j = local.get(i)!; z[i] = Math.max(h0[i], wsum[j] > 0 ? zsum[j] / wsum[j] : h0[i]); }
+    for (const i of free) { const j = local.get(i)!; z[i] = Math.max(floorZ(i), wsum[j] > 0 ? zsum[j] / wsum[j] : h0[i]); }
     for (let it = 0; it < HARMONIC_ITERATIONS; it++) {
       let change = 0;
       for (const i of free) {
         let ws = 0, zs = 0;
         for (const e of adj[i]) if (e.bridge) { const w = 1 / Math.max(e.len, 0.1); ws += w; zs += w * z[e.to]; }
         if (!ws) continue;
-        const next = Math.max(h0[i], z[i] + HARMONIC_OMEGA * (zs / ws - z[i]));
+        const next = Math.max(floorZ(i), z[i] + HARMONIC_OMEGA * (zs / ws - z[i]));
         change = Math.max(change, Math.abs(next - z[i]));
         z[i] = next;
       }

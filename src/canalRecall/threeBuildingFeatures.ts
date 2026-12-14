@@ -562,10 +562,24 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // Occupied units under a rail viaduct (e.g. Haarlemmer Houttuinen "De Bogen"): flat-topped, no pitched roof or
   // parapet lip poking into the viaduct soffit, and a cohesive muted brick/infill tone.
   if (p.underViaduct) {
+    building.underViaduct = true;
     building.roof = undefined;
     building.flatRoof = { lip: false, box: false, areaM2: footprintAreaM2(feature.geometry) };
     building.lid = { hex: '#2e2b29', flatLayer: roofBase + 3 };
+    building.parapetM = undefined;
+    building.noStoop = true;
     if (look === 'photo' && !p.kitWall && !sourcedWall) building.wallHex = '#4b3d37';
+    if (!building.shopfront && !building.shop && !building.retailFront && !building.chain && !p.kitWall && !p.largeTier) {
+      building.style = 'modern';
+      building.accentHex = '#2f2d2b';
+      building.layers = {
+        upper: bayLayer('modern', 0, 'upper'),
+        ground: bayLayer('modern', 0, 'ground'),
+        door: bayLayer('modern', 0, 'groundDoor'),
+      };
+      building.plainLayer = bayLayer('modern', 0, 'plain');
+      building.openings = bayVariantOpenings({ archetype: 'modern', kind: 'upper', ...bayPreset('modern', 0) }, look);
+    }
   }
   // Lane shop-band-ground (`?shopRun=1`, shopRun.ts): the shop's anchor points (its businesses, template, chain and
   // signature); the mesher keeps the shop ground on the runs they pick and draws `quiet` on the rest.

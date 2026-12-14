@@ -18,7 +18,7 @@ export function recipeSlotFor(intent: CanalHouseIntent) {
     // A block-face return's stated render (blockFace/returnGrid.ts) names its own slot.
     if (typeof mesh.userData.returnSlot === 'string') return mesh.userData.returnSlot;
     if (surface === 'roof') return (mesh.material as T.MeshStandardMaterial).color.getHSL({h: 0, s: 0, l: 0}).l > 0.36 ? 'bitumen' : roofSlot;
-    return ({wall: wallSlot, accent: 'accent', stone: 'stone', trim: 'frame', joinery: 'frame', paint: 'paint', door: 'door', shop: 'door', awning: 'door', sign: 'door', glass: 'glass'} as Record<string, string>)[surface] ?? 'brick';
+    return ({wall: wallSlot, accent: 'accent', stone: 'stone', trim: 'frame', joinery: 'frame', paint: 'paint', door: 'door', shop: 'door', awning: 'door', sign: 'door', signLogo: 'signLogo', glass: 'glass'} as Record<string, string>)[surface] ?? 'brick';
   };
 }
 
@@ -41,14 +41,17 @@ export function groupToBuckets(group: T.Object3D, toFrame: T.Matrix4, slotFor: (
       ? {windowGridW: ud.windowGridW as number, windowGridH: ud.windowGridH as number} : null;
     // Its frame colour (returnGrid.ts returnFrameHex, lane return-ground): with or without its own box.
     const frame = grid && typeof ud.windowGridFrame === 'string' ? {windowGridFrame: ud.windowGridFrame as string} : null;
-    const key = `${material.color.getHexString()}_${slot}${measured ? '_measured' : ''}${white ? `_wp${white.replace('#', '')}` : ''}${grid ? '_return' : ''}${own ? `_g${own.windowGridW}_${own.windowGridH}` : ''}${frame ? `_f${frame.windowGridFrame.replace('#', '')}` : ''}`;
+    const signLogo = object.userData.signLogo as import('../buildingRecipe/signLogos.ts').SignLogoSpec | undefined;
+    const key = signLogo
+      ? `signLogo_${signLogo.slug}_${signLogo.colour.replace('#', '').toLowerCase()}`
+      : `${material.color.getHexString()}_${slot}${measured ? '_measured' : ''}${white ? `_wp${white.replace('#', '')}` : ''}${grid ? '_return' : ''}${own ? `_g${own.windowGridW}_${own.windowGridH}` : ''}${frame ? `_f${frame.windowGridFrame.replace('#', '')}` : ''}`;
     let bucket = buckets.get(key);
-    if (!bucket) { bucket = {key, slot, tint: '#' + material.color.getHexString(), surface, positions: [], normals: [], uvs: [], ...(measured ? {tintSource: 'measured' as const} : {}), ...(white ? {tintWhitePoint: white} : {}), ...(grid ? {chunkReturn: true as const} : {}), ...(own ?? {}), ...(frame ?? {})}; buckets.set(key, bucket); }
+    if (!bucket) { bucket = {key, slot, tint: '#' + material.color.getHexString(), surface, positions: [], normals: [], uvs: [], ...(measured ? {tintSource: 'measured' as const} : {}), ...(white ? {tintWhitePoint: white} : {}), ...(grid ? {chunkReturn: true as const} : {}), ...(own ?? {}), ...(frame ?? {}), ...(signLogo ? {signLogo} : {})}; buckets.set(key, bucket); }
     const geometry: T.BufferGeometry = (object.geometry.index ? object.geometry.toNonIndexed() : object.geometry.clone())
       .applyMatrix4(new T.Matrix4().multiplyMatrices(toFrame, object.matrixWorld));
     if (!geometry.getAttribute('normal')) geometry.computeVertexNormals();
     const positions = geometry.getAttribute('position').array;
-    if (grid && geometry.getAttribute('uv')) bucket.uvs.push(...Array.from(geometry.getAttribute('uv').array as ArrayLike<number>));
+    if ((grid || signLogo) && geometry.getAttribute('uv')) bucket.uvs.push(...Array.from(geometry.getAttribute('uv').array as ArrayLike<number>));
     else if (slot === 'glass') bucket.uvs.push(...paneUvs(positions));
     else if (surface === 'roof') bucket.uvs.push(...Array.from(canalhouseRoofUvs(geometry, 1).array));
     else bucket.uvs.push(...metreBoxUvs(positions));
