@@ -2951,6 +2951,102 @@
       "coords": [52.36623, 4.86740],
       "feedbackId": "b70dc869",
       "notes": "Feedback b70dc869: \"we should probably custom model tenkatemarkt\"."
+    },
+    {
+      "id": "ikaria-park",
+      "task": "Ikaria Park (Bilderdijkpark 1A / De Clercqstraat area) — custom landmark model",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Bilderdijkpark 1A",
+      "coords": [52.37214, 4.87025],
+      "feedbackId": "f6be9cf6",
+      "notes": "Feedback f6be9cf6: \"custom ikaria park model please\"."
+    },
+    {
+      "id": "de-clercqstraat-corner-fbd382db",
+      "task": "De Clercqstraat corner building — high-quality custom model",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "De Clercqstraat (near 22–27)",
+      "coords": [52.37164, 4.87220],
+      "feedbackId": "fbd382db",
+      "notes": "Feedback fbd382db: \"didn't I ask for a high quality custom model for this building?\"."
+    },
+    {
+      "id": "nassaukade-elandsgracht-decal-ec46089f",
+      "task": "Nassaukade / Elandsgracht building (near Dr. Falafel, Nassaukade 900) — fix interior model and implement real-life decal",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Nassaukade 900 area",
+      "coords": [52.36832, 4.87688],
+      "feedbackId": "ec46089f",
+      "notes": "Feedback ec46089f: \"awful inside model, please look up the decal this has in real life and implement that\". Nearby existing model: kiosk-dr-falafel (Nassaukade 900); verify exact target from feedback screenshot."
+    },
+    {
+      "id": "hirschgebouw-storefronts",
+      "task": "Hirschgebouw (Leidseplein 23–31) — add Apple Store and Albert Heijn storefronts",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Leidseplein 23–31",
+      "coords": [52.36360, 4.88236],
+      "feedbackId": "7e2c1b85",
+      "notes": "Feedback 7e2c1b85: \"we should put the apple store and albert heijn in here\". Upgrade existing hirschgebouw model (NL.IMBAG.Pand.0363100012165488)."
+    },
+    {
+      "id": "dominicuskerk-overhaul",
+      "task": "Dominicuskerk (Spuistraat 12) — model overhaul",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Spuistraat 12",
+      "coords": [52.37701, 4.89347],
+      "feedbackId": "f49a64fc",
+      "notes": "Feedback f49a64fc: \"looks like this church needs an overhaul of the model\". Overhaul existing dominicuskerk model (lm-extract_landmarks_1569842434)."
+    },
+    {
+      "id": "nassaukade-elandsgracht-54beaaad",
+      "task": "Nassaukade / Elandsgracht building (near Nassaukade 900) — custom landmark model",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Nassaukade / Elandsgracht area",
+      "coords": [52.36835, 4.87687],
+      "feedbackId": "54beaaad",
+      "notes": "Feedback 54beaaad: \"custom model this\". Very close to ec46089f (52.36832, 4.87688); verify exact building from feedback screenshot before modelling."
+    },
+    {
+      "id": "wg-terrein-school-e1b76f2b",
+      "task": "Brede school De Kinkerbuurt / WG-terrein school (Borgerstraat 109) — custom landmark model",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Borgerstraat 109 (near WG-terrein)",
+      "coords": [52.36434, 4.86619],
+      "feedbackId": "e1b76f2b",
+      "notes": "Feedback e1b76f2b: \"custom model this school\". Nearest school in extract: Brede school De Kinkerbuurt (Borgerstraat 109); verify exact building from feedback screenshot."
+    },
+    {
+      "id": "houthavens-building-009d15fb",
+      "task": "Houthavens building (Houthavenkade / Haparandaweg area) — height fix and custom model",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Houthavenkade / Haparandaweg area",
+      "coords": [52.39432, 4.87678],
+      "feedbackId": "009d15fb",
+      "notes": "Feedback 009d15fb: \"too low if I remember correctly - this building should probably get custom modeled\". Near Parkblok (NL.IMBAG.Pand.0363100012247232) and Houthaven Blok 0 / IJ4you; verify exact building from feedback screenshot."
     }
   ],
   "dominantBuildingInventory": "./dominant-building-backlog.json"
