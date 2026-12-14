@@ -449,8 +449,34 @@ const FAR_LEVELS: Level[] = [
 /** Base post spacing per kind, metres (scaled by the level). */
 const POST_STEP: Record<BridgeKind, number> = { arch: 5, girder: 2.6, footbridge: 2.2, bascule: 3 };
 
+/** Minimum shift (metres) of a face's open-water span vs the centreline span to lay out arches per face (skewed wide bridges, e.g. Torensluis BRU0009). */
+const SKEW_ARCH_MIN_M = 3;
+/** Shortest open-water run on one face (metres) that gets its own arch layout. */
+const SKEW_ARCH_MIN_SPAN_M = 6;
+function sideWaterSpan(rows: readonly KitRow[], key: 'wL' | 'wR', p0: number, p1: number): [number, number] | null {
+  const runs: [number, number][] = [];
+  for (const r of rows) {
+    if (r.s < p0 - 0.5 || r.s > p1 + 0.5 || !r[key]) continue;
+    const last = runs[runs.length - 1];
+    if (last && r.s - last[1] <= 4) last[1] = r.s; else runs.push([r.s, r.s]);
+  }
+  let best: [number, number] | null = null;
+  for (const [a, b] of runs) {
+    const s0 = Math.max(p0, a), s1 = Math.min(p1, b);
+    if (s1 - s0 >= SKEW_ARCH_MIN_SPAN_M && (!best || s1 - s0 > best[1] - best[0])) best = [s0, s1];
+  }
+  return best;
+}
+
 /** Build one bridge's body, coarsening until it fits the budget. */
 export function buildKit(raw: KitInput): { mesh: MeshArrays; info: KitInfo } {
+  let sideSpans: [[number, number], [number, number]] | undefined;
+  if (raw.kind === 'arch' && !raw.facts?.openings?.length && raw.spans.length === 1) {
+    const [p0, p1] = raw.parapet, c0 = Math.max(p0, raw.spans[0][0]), c1 = Math.min(p1, raw.spans[0][1]);
+    const sL = sideWaterSpan(raw.rows, 'wL', p0, p1), sR = sideWaterSpan(raw.rows, 'wR', p0, p1);
+    const shifted = (sp: [number, number] | null) => !!sp && (Math.abs(sp[0] - c0) >= SKEW_ARCH_MIN_M || Math.abs(sp[1] - c1) >= SKEW_ARCH_MIN_M);
+    if (shifted(sL) || shifted(sR)) sideSpans = [sL ?? [c0, c1], sR ?? [c0, c1]];
+  }
   const input = { ...raw, rows: cleanWater(raw.rows, raw.spans) };
   kitTrace.input?.(input);
   const named = !!raw.facts?.named;
@@ -459,7 +485,7 @@ export function buildKit(raw: KitInput): { mesh: MeshArrays; info: KitInfo } {
   const levels = input.lod === 0 ? NEAR_LEVELS : FAR_LEVELS, budget = kitAllowance(input) + (input.budget ?? (input.lod === 0 ? (named ? KIT_BUDGET.named : KIT_BUDGET.near) : (named ? KIT_BUDGET.namedFar : KIT_BUDGET.far)));
   let last: { mesh: MeshArrays; info: KitInfo } | null = null;
   for (let k = 0; k < levels.length; k++) {
-    last = buildAt(input, levels[k], k);
+    last = buildAt(input, levels[k], k, sideSpans);
     if (last.info.triangles <= budget) break;
   }
   return last!;
@@ -495,7 +521,7 @@ export const kitTrace: { fn: ((id: string, level: number, parts: Record<string, 
  */
 export const parapetTrace: { fn: ((id: string, side: 1 | -1, line: { s: number; p: Vec2; out: Vec2 }[], at: { level: number; piece: number }) => void) | null } = { fn: null };
 
-function buildAt(input: KitInput, lv: Level, level: number): { mesh: MeshArrays; info: KitInfo } {
+function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number, number], [number, number]]): { mesh: MeshArrays; info: KitInfo } {
   const m = emptyMesh(true), { rows, kind, waterZ } = input;
   const info: KitInfo = { kind, triangles: 0, level, railingPosts: 0, piers: 0, arches: 0, abutments: 0, lamps: 0 };
   if (rows.length < 2) return { mesh: m, info };
@@ -507,59 +533,90 @@ function buildAt(input: KitInput, lv: Level, level: number): { mesh: MeshArrays;
   // Arches (arch kind): one per span up to PIER_SPAN_M, three up to 60 m, five beyond; piers between.
   const arches: Arch[] = [], piers: number[] = [];
   const zAt = (s: number) => rowAt(rows, s).z;
-  if (lv.flatFace) { /* last resort: the face as one wall, no openings */ } else if (kind === 'arch' && facts?.arches) {
-    // Measured openings: at their measured places (fractions of the deck span), else the count spread over the water.
-    const [p0, p1] = input.parapet, len = p1 - p0;
-    let cuts: [number, number, number | null][];
-    if (facts.openings?.length) cuts = facts.openings.map(([f0, f1, drop]) => [p0 + f0 * len, p0 + f1 * len, drop]);
-    else {
-      const ws = input.spans.length ? input.spans : [[p0 + len * 0.15, p1 - len * 0.15] as [number, number]];
-      const w0 = Math.max(p0, Math.min(...ws.map(w => w[0]))), w1 = Math.min(p1, Math.max(...ws.map(w => w[1]))), n = facts.arches;
-      const ratio = openingRatios(n), total = ratio.reduce((a, b) => a + b, 0), span = Math.max(1, w1 - w0);
-      const cut = ratio.map((_, j) => w0 + span * ratio.slice(0, j).reduce((a, b) => a + b, 0) / total).concat(w1);
-      cuts = ratio.map((_, j) => [cut[j] + (j > 0 ? PIER_LEN / 2 : 0), cut[j + 1] - (j < n - 1 ? PIER_LEN / 2 : 0), null]);
-      for (let j = 1; j < n; j++) piers.push(cut[j]);
-    }
+  const buildFactArches = (w0: number, w1: number, outArches: Arch[], outPiers?: number[]) => {
+    const n = facts!.arches!, ratio = openingRatios(n), total = ratio.reduce((a, b) => a + b, 0), span = Math.max(1, w1 - w0);
+    const cut = ratio.map((_, j) => w0 + span * ratio.slice(0, j).reduce((a, b) => a + b, 0) / total).concat(w1);
+    const cuts: [number, number, number | null][] = ratio.map((_, j) => [cut[j] + (j > 0 ? PIER_LEN / 2 : 0), cut[j + 1] - (j < n - 1 ? PIER_LEN / 2 : 0), null]);
+    if (outPiers) for (let j = 1; j < n; j++) outPiers.push(cut[j]);
     cuts.forEach(([s0, s1, drop], j) => {
       if (s1 - s0 < 0.8) return;
-      const shape = facts.shapes?.[j] ?? facts.shapes?.[0] ?? 'segmental', half = (s1 - s0) / 2, mid = (s0 + s1) / 2;
+      const shape = facts!.shapes?.[j] ?? facts!.shapes?.[0] ?? 'segmental', half = (s1 - s0) / 2, mid = (s0 + s1) / 2;
       const under = zAt(mid) - COPE_M - (shape === 'flat' ? 0.35 : RING_M + 0.12);
       const crown = Math.min(under, drop !== null ? zAt(mid) - drop : under);
       if (crown - waterZ < 0.5) return;
-      if (shape === 'flat') { arches.push({ s0, s1, spring: crown, crown, R: Infinity, mid, shape }); return; }
+      if (shape === 'flat') { outArches.push({ s0, s1, spring: crown, crown, R: Infinity, mid, shape }); return; }
       let spring = shape === 'round' ? crown - half : waterZ + 0.25, rise = crown - spring;
       if (spring < waterZ + 0.1) { spring = waterZ + 0.1; rise = crown - spring; }
       if (rise > half) { spring = crown - half; rise = half; }
-      arches.push({ s0, s1, spring, crown, R: (half * half + rise * rise) / (2 * rise), mid, shape });
+      outArches.push({ s0, s1, spring, crown, R: (half * half + rise * rise) / (2 * rise), mid, shape });
     });
+  };
+  const buildSpanArches = (w0: number, w1: number, outArches: Arch[], outPiers?: number[]) => {
+    const span = w1 - w0;
+    if (span < 1.5) return;
+    const nb = span <= PIER_SPAN_M ? 1 : span <= 60 ? 3 : 5;
+    // The middle arch is the widest (the boat channel), the side arches smaller.
+    const ratio = nb === 1 ? [1] : nb === 3 ? [1, 1.6, 1] : [0.8, 1, 1.3, 1, 0.8], total = ratio.reduce((a, b) => a + b, 0);
+    const cut = ratio.map((_, j) => w0 + span * ratio.slice(0, j).reduce((a, b) => a + b, 0) / total).concat(w1);
+    for (let j = 0; j < nb; j++) {
+      const s0 = cut[j] + (j > 0 ? PIER_LEN / 2 : 0), s1 = cut[j + 1] - (j < nb - 1 ? PIER_LEN / 2 : 0);
+      if (j > 0 && outPiers) outPiers.push(cut[j]);
+      const half = (s1 - s0) / 2, mid = (s0 + s1) / 2;
+      // Crown under the deck: the arch ring and the coping band fit between the intrados and the deck top.
+      const crown = zAt(mid) - COPE_M - RING_M - 0.12;
+      let spring = waterZ + 0.25, rise = crown - spring;
+      if (rise < 0.4) continue; // too low for an arch: the face stays a wall over the water
+      // Segmental arch; a rise over the half chord becomes a semicircle on raised springs.
+      if (rise > half) { spring = crown - half; rise = half; }
+      const R = (half * half + rise * rise) / (2 * rise);
+      outArches.push({ s0, s1, spring, crown, R, mid, shape: 'segmental' });
+    }
+  };
+  let archesL: Arch[] = arches, archesR: Arch[] = arches;
+  const skewed = !lv.flatFace && kind === 'arch' && !!sideSpans;
+  if (lv.flatFace) { /* last resort: the face as one wall, no openings */ } else if (skewed) {
+    archesL = []; archesR = [];
+    if (facts?.arches) {
+      buildFactArches(sideSpans![0][0], sideSpans![0][1], archesL, piers);
+      buildFactArches(sideSpans![1][0], sideSpans![1][1], archesR);
+    } else {
+      buildSpanArches(sideSpans![0][0], sideSpans![0][1], archesL, piers);
+      buildSpanArches(sideSpans![1][0], sideSpans![1][1], archesR);
+    }
+  } else if (kind === 'arch' && facts?.arches) {
+    // Measured openings: at their measured places (fractions of the deck span), else the count spread over the water.
+    const [p0, p1] = input.parapet, len = p1 - p0;
+    if (facts.openings?.length) {
+      const cuts: [number, number, number | null][] = facts.openings.map(([f0, f1, drop]) => [p0 + f0 * len, p0 + f1 * len, drop]);
+      cuts.forEach(([s0, s1, drop], j) => {
+        if (s1 - s0 < 0.8) return;
+        const shape = facts.shapes?.[j] ?? facts.shapes?.[0] ?? 'segmental', half = (s1 - s0) / 2, mid = (s0 + s1) / 2;
+        const under = zAt(mid) - COPE_M - (shape === 'flat' ? 0.35 : RING_M + 0.12);
+        const crown = Math.min(under, drop !== null ? zAt(mid) - drop : under);
+        if (crown - waterZ < 0.5) return;
+        if (shape === 'flat') { arches.push({ s0, s1, spring: crown, crown, R: Infinity, mid, shape }); return; }
+        let spring = shape === 'round' ? crown - half : waterZ + 0.25, rise = crown - spring;
+        if (spring < waterZ + 0.1) { spring = waterZ + 0.1; rise = crown - spring; }
+        if (rise > half) { spring = crown - half; rise = half; }
+        arches.push({ s0, s1, spring, crown, R: (half * half + rise * rise) / (2 * rise), mid, shape });
+      });
+    } else {
+      const ws = input.spans.length ? input.spans : [[p0 + len * 0.15, p1 - len * 0.15] as [number, number]];
+      const w0 = Math.max(p0, Math.min(...ws.map(w => w[0]))), w1 = Math.min(p1, Math.max(...ws.map(w => w[1])));
+      buildFactArches(w0, w1, arches, piers);
+    }
   } else for (const [w0, w1] of input.spans) {
     const span = w1 - w0;
     if (span < 1.5) continue;
-    if (kind === 'arch') {
-      const nb = span <= PIER_SPAN_M ? 1 : span <= 60 ? 3 : 5;
-      // The middle arch is the widest (the boat channel), the side arches smaller.
-      const ratio = nb === 1 ? [1] : nb === 3 ? [1, 1.6, 1] : [0.8, 1, 1.3, 1, 0.8], total = ratio.reduce((a, b) => a + b, 0);
-      const cut = ratio.map((_, j) => w0 + span * ratio.slice(0, j).reduce((a, b) => a + b, 0) / total).concat(w1);
-      for (let j = 0; j < nb; j++) {
-        const s0 = cut[j] + (j > 0 ? PIER_LEN / 2 : 0), s1 = cut[j + 1] - (j < nb - 1 ? PIER_LEN / 2 : 0);
-        if (j > 0) piers.push(cut[j]);
-        const half = (s1 - s0) / 2, mid = (s0 + s1) / 2;
-        // Crown under the deck: the arch ring and the coping band fit between the intrados and the deck top.
-        const crown = zAt(mid) - COPE_M - RING_M - 0.12;
-        let spring = waterZ + 0.25, rise = crown - spring;
-        if (rise < 0.4) continue; // too low for an arch: the face stays a wall over the water
-        // Segmental arch; a rise over the half chord becomes a semicircle on raised springs.
-        if (rise > half) { spring = crown - half; rise = half; }
-        const R = (half * half + rise * rise) / (2 * rise);
-        arches.push({ s0, s1, spring, crown, R, mid, shape: 'segmental' });
-      }
-    } else if (!input.swing && !input.oneSpan && !TRUSS_SHAPE[input.id]?.oneSpan && span > (kind === 'footbridge' ? 20 : PIER_SPAN_M)) { // a light footbridge spans a canal-belt canal in one
+    if (kind === 'arch') buildSpanArches(w0, w1, arches, piers);
+    else if (!input.swing && !input.oneSpan && !TRUSS_SHAPE[input.id]?.oneSpan && span > (kind === 'footbridge' ? 20 : PIER_SPAN_M)) { // a light footbridge spans a canal-belt canal in one
       const nb = Math.max(2, Math.min(7, Math.round(span / BAY_M)));
       for (let j = 1; j < nb; j++) piers.push(w0 + span * j / nb);
     }
   }
-  info.arches = arches.length;
-  const archOf = (s: number) => arches.find(a => s >= a.s0 - 1e-6 && s <= a.s1 + 1e-6) ?? null;
+  const allArches = skewed ? [...archesL, ...archesR] : arches;
+  info.arches = skewed ? Math.max(archesL.length, archesR.length) : arches.length;
+  const archOf = (s: number, list: readonly Arch[] = arches) => list.find(a => s >= a.s0 - 1e-6 && s <= a.s1 + 1e-6) ?? null;
   // The vault never rises into the ring and coping under a deck that falls faster than the arch.
   const intrados = (a: Arch, s: number) => {
     if (a.shape === 'flat') return Math.min(a.crown, zAt(s) - COPE_M - 0.3);
@@ -571,12 +628,12 @@ function buildAt(input: KitInput, lv: Level, level: number): { mesh: MeshArrays;
   // The parapet follows the spine alone; the faces also take the arch segments (fewer per arch on a multi-arch bridge).
   const extra: number[] = [input.parapet[0], input.parapet[1]];
   if (input.lod === 0) for (const [l0, l1] of input.leaves ?? []) extra.push(l0 - 0.05, l0 + 0.05, l1 - 0.05, l1 + 0.05);
-  const spine = spineStations(rows, lv.tol, extra, input.lod === 0, input.lateralTol), segs = Math.max(2, Math.round(lv.archSegs * (arches.length > 1 ? 0.75 : 1)));
+  const spine = spineStations(rows, lv.tol, extra, input.lod === 0, input.lateralTol), segs = Math.max(2, Math.round(lv.archSegs * (info.arches > 1 ? 0.75 : 1)));
   const archSt: number[] = [];
-  for (const a of arches) { const n = a.shape === 'flat' ? 1 : segs; for (let j = 0; j <= n; j++) archSt.push(a.s0 + (a.s1 - a.s0) * j / n); }
+  for (const a of allArches) { const n = a.shape === 'flat' ? 1 : segs; for (let j = 0; j <= n; j++) archSt.push(a.s0 + (a.s1 - a.s0) * j / n); }
   // Inside an arch its own segments carry the face; a spine station there stays only where the deck edge leaves their chord by > 3 cm.
   const keepSpine = (s: number) => {
-    const a = arches.find(x => s > x.s0 + 0.04 && s < x.s1 - 0.04);
+    const a = allArches.find(x => s > x.s0 + 0.04 && s < x.s1 - 0.04);
     if (!a) return true;
     const j = Math.floor((s - a.s0) / ((a.s1 - a.s0) / segs)), s0 = a.s0 + (a.s1 - a.s0) * j / segs, s1 = a.s0 + (a.s1 - a.s0) * (j + 1) / segs, t = (s - s0) / (s1 - s0);
     const r = rowAt(rows, s), r0 = rowAt(rows, s0), r1 = rowAt(rows, s1);
@@ -589,16 +646,21 @@ function buildAt(input: KitInput, lv: Level, level: number): { mesh: MeshArrays;
 
   // Side faces, left (+n) and right.
   for (let k = 0; k + 1 < R.length; k++) {
-    const a = R[k], b = R[k + 1], mid = (a.s + b.s) / 2, arch = archOf(mid);
+    const a = R[k], b = R[k + 1], mid = (a.s + b.s) / 2, archC = skewed ? null : archOf(mid);
     for (const side of [1, -1] as const) {
+      const arch = skewed ? archOf(mid, side > 0 ? archesL : archesR) : archC;
+      const sideSpan = skewed ? (side > 0 ? sideSpans![0] : sideSpans![1]) : null;
       const pa = side > 0 ? a.L : a.R, pb = side > 0 ? b.L : b.R, za = side > 0 ? a.zL : a.zR, zb = side > 0 ? b.zL : b.zR;
-      const wa = side > 0 ? a.wL : a.wR, wb = side > 0 ? b.wL : b.wR, ga = side > 0 ? a.gL : a.gR, gb = side > 0 ? b.gL : b.gR;
+      const wa = sideSpan ? (a.s >= sideSpan[0] - 0.05 && a.s <= sideSpan[1] + 0.05) : (side > 0 ? a.wL : a.wR);
+      const wb = sideSpan ? (b.s >= sideSpan[0] - 0.05 && b.s <= sideSpan[1] + 0.05) : (side > 0 ? b.wL : b.wR);
+      const ga = side > 0 ? a.gL : a.gR, gb = side > 0 ? b.gL : b.gR;
       const o = [(a.n[0] + b.n[0]) * side, (a.n[1] + b.n[1]) * side, 0];
       const wall = (z0a: number, z0b: number, z1a: number, z1b: number, col: RGB) => {
         if (z1a - z0a < 0.01 && z1b - z0b < 0.01) return;
         face(m, [[pa[0], pa[1], z1a], [pb[0], pb[1], z1b], [pb[0], pb[1], z0b], [pa[0], pa[1], z0a]], col, o);
       };
-      const water = wa || wb;
+      const water = sideSpan ? (mid >= sideSpan[0] && mid <= sideSpan[1]) : (wa || wb);
+      if (sideSpan && !water && !arch) continue;
       if (!water && !arch && !lv.land) continue;
       // A face segment half over the water ends at the water bottom along its whole length: a land bottom at one end
       // and a water bottom at the other slanted its lower edge, a brick wedge hanging into the canal at each abutment
@@ -627,12 +689,26 @@ function buildAt(input: KitInput, lv: Level, level: number): { mesh: MeshArrays;
       }
     }
     // Underside over water: the vault in an arch, else the soffit (girder kinds).
-    if (arch) {
-      const ia = intrados(arch, a.s), ib = intrados(arch, b.s);
+    if (!skewed && archC) {
+      const ia = intrados(archC, a.s), ib = intrados(archC, b.s);
       if (lv.soffit) face(m, [[a.L[0], a.L[1], ia], [a.R[0], a.R[1], ia], [b.R[0], b.R[1], ib], [b.L[0], b.L[1], ib]], pal.vault, [0, 0, -1]);
     } else if (kind !== 'arch' && lv.soffit && a.water && b.water) {
       const za = a.z - thickness, zb = b.z - thickness;
       face(m, [[a.L[0], a.L[1], za], [a.R[0], a.R[1], za], [b.R[0], b.R[1], zb], [b.L[0], b.L[1], zb]], inJoint(mid) ? C.joint : C.soffit, [0, 0, -1]);
+    }
+  }
+  // Skewed arch vaults: pair each south arch with its north counterpart so the barrel vaults run parallel to the canal.
+  if (skewed && lv.soffit) {
+    const pairCount = Math.min(archesL.length, archesR.length);
+    for (let j = 0; j < pairCount; j++) {
+      const aL = archesL[j], aR = archesR[j], n = aL.shape === 'flat' ? 1 : segs;
+      for (let u = 0; u < n; u++) {
+        const sL0 = aL.s0 + (aL.s1 - aL.s0) * u / n, sL1 = aL.s0 + (aL.s1 - aL.s0) * (u + 1) / n;
+        const sR0 = aR.s0 + (aR.s1 - aR.s0) * u / n, sR1 = aR.s0 + (aR.s1 - aR.s0) * (u + 1) / n;
+        const rL0 = rowAt(rows, sL0), rL1 = rowAt(rows, sL1), rR0 = rowAt(rows, sR0), rR1 = rowAt(rows, sR1);
+        const iL0 = intrados(aL, sL0), iL1 = intrados(aL, sL1), iR0 = intrados(aR, sR0), iR1 = intrados(aR, sR1);
+        face(m, [[rL0.L[0], rL0.L[1], iL0], [rR0.R[0], rR0.R[1], iR0], [rR1.R[0], rR1.R[1], iR1], [rL1.L[0], rL1.L[1], iL1]], pal.vault, [0, 0, -1]);
+      }
     }
   }
 
@@ -654,7 +730,16 @@ function buildAt(input: KitInput, lv: Level, level: number): { mesh: MeshArrays;
   }
   const tFaces = m.indices.length / 3;
   // Arch ends: the springing faces of the piers and abutments, across the width from the spring down past the water, facing the opening.
-  for (const a of lv.ring ? arches : []) for (const [s, dir] of [[a.s0, 1], [a.s1, -1]] as const) {
+  if (skewed && lv.ring) {
+    const pairCount = Math.min(archesL.length, archesR.length);
+    for (let j = 0; j < pairCount; j++) {
+      const aL = archesL[j], aR = archesR[j];
+      for (const [sL, sR, dir] of [[aL.s0, aR.s0, 1], [aL.s1, aR.s1, -1]] as const) {
+        const rL = rowAt(rows, sL), rR = rowAt(rows, sR), u = [rL.n[1] * dir, -rL.n[0] * dir, 0];
+        face(m, [[rL.L[0], rL.L[1], aL.spring], [rR.R[0], rR.R[1], aR.spring], [rR.R[0], rR.R[1], waterZ - 0.4], [rL.L[0], rL.L[1], waterZ - 0.4]], pal.pier, u);
+      }
+    }
+  } else for (const a of lv.ring ? arches : []) for (const [s, dir] of [[a.s0, 1], [a.s1, -1]] as const) {
     const r = rowAt(rows, s), u = [r.n[1] * dir, -r.n[0] * dir, 0];
     face(m, [[r.L[0], r.L[1], a.spring], [r.R[0], r.R[1], a.spring], [r.R[0], r.R[1], waterZ - 0.4], [r.L[0], r.L[1], waterZ - 0.4]], pal.pier, u);
   }
