@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-376-380",
+  "pand": "0363100012158308",
+  "brief": "docs/images/kinkerstraat/kinker-376-380-sheet.jpg",
+  "signature": [
+    "four-storey-keystone-trio-376-380",
+    "coloured-shop-fascias-and-dormers"
+  ],
+  "walls": [
+    {
+      "tag": "w01-159",
+      "bearing": 159,
+      "lengthM": 15.5,
+      "centre": [4.86060, 52.36465],
+      "evidence": "photo",
+      "panoId": "kinker-376-380-sheet",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "four-storey-keystone-trio-376-380",
+          "kind": "window-shape",
+          "where": "Kinkerstraat 376-380 upper four storeys (s 0..15.5 m, y 3.6..15.5 m)",
+          "approxSizeM": [15.5, 11.9],
+          "seenIn": "docs/images/kinkerstraat/kinker-376-380-sheet.jpg",
+          "plan": "modelled",
+          "how": "Three matching 3-axis 4-storey red-brown brick facades with white blocked keystones over every upper window"
+        },
+        {
+          "id": "coloured-shop-fascias-and-dormers",
+          "kind": "other",
+          "where": "Kinkerstraat 376-380 ground fascias and roofline",
+          "approxSizeM": [15.5, 16.5],
+          "seenIn": "docs/images/kinkerstraat/kinker-376-380-sheet.jpg",
+          "plan": "modelled",
+          "how": "Dark 380, blue De Kinker fascia on 378, red-orange Ria fascia on 376, continuous white cornice, and three white pediment dormers"
+        }
+      ]
+    }
+  ]
+}

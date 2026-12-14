@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-206-242",
+  "pand": "0363100012233589",
+  "brief": "docs/images/kinkerstraat/kinker-206-242-sheet.jpg",
+  "signature": [
+    "pointed-gable-houses-234-242",
+    "fat-phills-white-attic-224",
+    "action-and-etos-row-206-216"
+  ],
+  "walls": [
+    {
+      "tag": "w01-158",
+      "bearing": 158,
+      "lengthM": 78.1,
+      "centre": [4.86520, 52.36525],
+      "evidence": "photo",
+      "panoId": "kinker-206-242-sheet",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "pointed-gable-houses-234-242",
+          "kind": "other",
+          "where": "Kinkerstraat 234-242 (s 0..20.2 m)",
+          "approxSizeM": [20.2, 16.0],
+          "seenIn": "docs/images/kinkerstraat/kinker-206-242-sheet.jpg",
+          "plan": "modelled",
+          "how": "Dark-brick Sun City corner beside four narrow neo-renaissance brick houses crowned by pointed gables and white stone trim"
+        },
+        {
+          "id": "fat-phills-white-attic-224",
+          "kind": "other",
+          "where": "Kinkerstraat 224 (s 32.4..40.6 m)",
+          "approxSizeM": [8.2, 16.5],
+          "seenIn": "docs/images/kinkerstraat/kinker-206-242-sheet.jpg",
+          "plan": "modelled",
+          "how": "Wide 4-axis brown-brick front over dark shopfront, crowned by a continuous white attic storey"
+        },
+        {
+          "id": "action-and-etos-row-206-216",
+          "kind": "window-shape",
+          "where": "Kinkerstraat 206-216 (s 54.8..78.1 m)",
+          "approxSizeM": [23.3, 15.8],
+          "seenIn": "docs/images/kinkerstraat/kinker-206-242-sheet.jpg",
+          "plan": "modelled",
+          "how": "Action cream-fascia shopfront with white dotted sill courses and three dormers, flanked by Etos and Tex & Leder with pediment dormers"
+        }
+      ]
+    }
+  ]
+}

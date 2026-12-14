@@ -235,6 +235,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'kinkerstraat-49-63': 400, 'kinkerstraat-65-87': 400, 'kinkerstraat-31-49': 400, 'kinkerstraat-315-359': 400,
   'kinkerstraat-142-178': 400, 'kinkerstraat-334-374': 400, 'kinkerstraat-288-332': 400, 'kinkerstraat-244-286': 400,
   'kinkerstraat-363-371': 400, 'kinkerstraat-120-138': 400, 'kinkerstraat-186-202': 400, 'kinkerstraat-386-392': 400,
+  'kinkerstraat-1-29': 400, 'kinkerstraat-2-30': 400, 'kinkerstraat-56-84': 400, 'kinkerstraat-86-110': 400,
+  'kinkerstraat-112-116': 400, 'kinkerstraat-206-242': 400, 'kinkerstraat-376-380': 400,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

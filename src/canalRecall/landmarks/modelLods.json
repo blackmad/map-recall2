@@ -11585,5 +11585,92 @@
    "triangles": 399,
    "cap": 400
   }
+ },
+ "kinkerstraat-1-29": {
+  "sourceHash": "faefe815f768e834",
+  "buildVersion": 2,
+  "bytes": 77548,
+  "triangles": 4863,
+  "lod2": {
+   "sourceHash": "faefe815f768e834",
+   "buildVersion": 6,
+   "bytes": 11336,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "kinkerstraat-2-30": {
+  "sourceHash": "c15f6887d8326d65",
+  "buildVersion": 2,
+  "bytes": 76960,
+  "triangles": 4712,
+  "lod2": {
+   "sourceHash": "c15f6887d8326d65",
+   "buildVersion": 6,
+   "bytes": 11736,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "kinkerstraat-56-84": {
+  "sourceHash": "547f3de0ae9feaf6",
+  "buildVersion": 2,
+  "bytes": 74928,
+  "triangles": 4388,
+  "lod2": {
+   "sourceHash": "547f3de0ae9feaf6",
+   "buildVersion": 6,
+   "bytes": 11824,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "kinkerstraat-86-110": {
+  "sourceHash": "65f8b359d7e66b50",
+  "buildVersion": 2,
+  "bytes": 71428,
+  "triangles": 4327,
+  "lod2": {
+   "sourceHash": "65f8b359d7e66b50",
+   "buildVersion": 6,
+   "bytes": 10984,
+   "triangles": 395,
+   "cap": 400
+  }
+ },
+ "kinkerstraat-112-116": {
+  "lod2": {
+   "sourceHash": "4e4cac171f5396e8",
+   "buildVersion": 6,
+   "bytes": 10596,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "kinkerstraat-206-242": {
+  "sourceHash": "9325cd247db15bbf",
+  "buildVersion": 2,
+  "bytes": 80824,
+  "triangles": 5199,
+  "lod2": {
+   "sourceHash": "9325cd247db15bbf",
+   "buildVersion": 6,
+   "bytes": 11588,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "kinkerstraat-376-380": {
+  "sourceHash": "470ae0b9f036f556",
+  "buildVersion": 2,
+  "bytes": 37124,
+  "triangles": 1810,
+  "lod2": {
+   "sourceHash": "470ae0b9f036f556",
+   "buildVersion": 6,
+   "bytes": 10280,
+   "triangles": 400,
+   "cap": 400
+  }
  }
 }

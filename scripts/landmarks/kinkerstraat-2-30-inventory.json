@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-2-30",
+  "pand": "0363100012236814",
+  "brief": "docs/images/kinkerstraat/kinker-2-30-sheet.jpg",
+  "signature": [
+    "west-trio-22-30",
+    "speklagen-row-6-20",
+    "stepped-gable-and-cafecito-2-4"
+  ],
+  "walls": [
+    {
+      "tag": "w01-157",
+      "bearing": 157,
+      "lengthM": 83.4,
+      "centre": [4.87520, 52.36800],
+      "evidence": "photo",
+      "panoId": "kinker-2-30-sheet",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "west-trio-22-30",
+          "kind": "other",
+          "where": "Kinkerstraat 22-30 (s 0..27.1 m)",
+          "approxSizeM": [27.1, 18.0],
+          "seenIn": "docs/images/kinkerstraat/kinker-2-30-sheet.jpg",
+          "plan": "modelled",
+          "how": "Dark-painted 28 beside warm brick 30 and tall dormered 22-24 with prominent cornice and tall dormers"
+        },
+        {
+          "id": "speklagen-row-6-20",
+          "kind": "other",
+          "where": "Kinkerstraat 6-20 (s 27.1..70.1 m)",
+          "approxSizeM": [43.0, 17.1],
+          "seenIn": "docs/images/kinkerstraat/kinker-2-30-sheet.jpg",
+          "plan": "modelled",
+          "how": "Continuous 9-pand neo-renaissance red-brick row with white speklagen, blocked window heads, dark shopfronts, and rhythmic pediment dormers"
+        },
+        {
+          "id": "stepped-gable-and-cafecito-2-4",
+          "kind": "other",
+          "where": "Kinkerstraat 2-4 (s 70.1..83.4 m)",
+          "approxSizeM": [13.3, 17.6],
+          "seenIn": "docs/images/kinkerstraat/kinker-2-30-sheet.jpg",
+          "plan": "modelled",
+          "how": "Dark-brick stepped gable at 4 beside Cafecito's white-painted ground storey and red-brick speklagen corner at 2"
+        }
+      ]
+    }
+  ]
+}

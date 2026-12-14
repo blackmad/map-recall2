@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-56-84",
+  "pand": "0363100012236441",
+  "brief": "docs/images/kinkerstraat/kinker-56-84-sheet.jpg",
+  "signature": [
+    "xenos-horizontal-lintel-block-76-84",
+    "neo-renaissance-gable-parade-56-74"
+  ],
+  "walls": [
+    {
+      "tag": "w01-155",
+      "bearing": 155,
+      "lengthM": 57.1,
+      "centre": [4.87220, 52.36725],
+      "evidence": "photo",
+      "panoId": "kinker-56-84-sheet",
+      "capturedAt": "2024-11-29",
+      "checked": true,
+      "items": [
+        {
+          "id": "xenos-horizontal-lintel-block-76-84",
+          "kind": "window-shape",
+          "where": "Kinkerstraat 76-84 (s 0..15.8 m)",
+          "approxSizeM": [15.8, 17.0],
+          "seenIn": "docs/images/kinkerstraat/kinker-56-84-sheet.jpg",
+          "plan": "modelled",
+          "how": "Post-war brown-brick block with continuous white concrete lintel bands, dark shopfront with white fascia, and two raised rooftop box pavilions"
+        },
+        {
+          "id": "neo-renaissance-gable-parade-56-74",
+          "kind": "other",
+          "where": "Kinkerstraat 56-74 (s 15.8..57.1 m)",
+          "approxSizeM": [41.3, 18.5],
+          "seenIn": "docs/images/kinkerstraat/kinker-56-84-sheet.jpg",
+          "plan": "modelled",
+          "how": "Rhythmic sequence of stepped and pointed neo-renaissance brick gables with white stone copings, speklagen, and blocked window heads"
+        }
+      ]
+    }
+  ]
+}

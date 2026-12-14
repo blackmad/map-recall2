@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-112-116",
+  "pand": "0363100012166997",
+  "brief": "docs/images/kinkerstraat/kinker-112-116-sheet.jpg",
+  "signature": [
+    "straddling-brick-dormer-tower",
+    "moulded-brick-ornament-bay-112"
+  ],
+  "walls": [
+    {
+      "tag": "w01-157",
+      "bearing": 157,
+      "lengthM": 16.1,
+      "centre": [4.87024, 52.36679],
+      "evidence": "photo",
+      "panoId": "kinker-112-116-sheet",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "straddling-brick-dormer-tower",
+          "kind": "other",
+          "where": "Party line between 114 and 116 (s 3.6..7.2 m, y 14.0..16.5 m)",
+          "approxSizeM": [3.6, 2.5],
+          "seenIn": "docs/images/kinkerstraat/kinker-112-116-sheet.jpg",
+          "plan": "modelled",
+          "how": "Twin-bay brick wall dormer rising cleanly above the cornice straddling the 114/116 seam"
+        },
+        {
+          "id": "moulded-brick-ornament-bay-112",
+          "kind": "relief",
+          "where": "East bay of Kinkerstraat 112 (s 13.0..16.0 m)",
+          "approxSizeM": [3.0, 16.2],
+          "seenIn": "docs/images/kinkerstraat/kinker-112-116-sheet.jpg",
+          "plan": "modelled",
+          "how": "Projecting corbelled brick relief piers, decorative horizontal brick band, and crowning brick chimney tower"
+        }
+      ]
+    }
+  ]
+}

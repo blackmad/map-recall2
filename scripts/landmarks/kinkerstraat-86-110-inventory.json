@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-86-110",
+  "pand": "0363100012236027",
+  "brief": "docs/images/kinkerstraat/kinker-86-110-sheet.jpg",
+  "signature": [
+    "red-brick-shopfront-row-86-110",
+    "cornice-and-pediment-dormers-86-110"
+  ],
+  "walls": [
+    {
+      "tag": "w01-155",
+      "bearing": 155,
+      "lengthM": 58.9,
+      "centre": [4.87095, 52.36700],
+      "evidence": "photo",
+      "panoId": "kinker-86-110-sheet",
+      "capturedAt": "2024-11-29",
+      "checked": true,
+      "items": [
+        {
+          "id": "red-brick-shopfront-row-86-110",
+          "kind": "window-shape",
+          "where": "Kinkerstraat 86-110 (s 0..58.9 m)",
+          "approxSizeM": [58.9, 14.2],
+          "seenIn": "docs/images/kinkerstraat/kinker-86-110-sheet.jpg",
+          "plan": "modelled",
+          "how": "10 contiguous warm red-brown brick shopfronts with white blocked window heads, stone bands, and cream ground accents on 100 and 86"
+        },
+        {
+          "id": "cornice-and-pediment-dormers-86-110",
+          "kind": "other",
+          "where": "Kinkerstraat 86-110 roofline (y 14.1..16.8 m)",
+          "approxSizeM": [58.9, 2.7],
+          "seenIn": "docs/images/kinkerstraat/kinker-86-110-sheet.jpg",
+          "plan": "modelled",
+          "how": "Continuous white cornice ledge topped by 10 rhythmic white pediment roof dormers"
+        }
+      ]
+    }
+  ]
+}

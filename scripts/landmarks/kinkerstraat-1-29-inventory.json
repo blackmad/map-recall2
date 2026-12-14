@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-1-29",
+  "pand": "0363100012103619",
+  "brief": "docs/images/kinkerstraat/kinker-1-29-sheet.jpg",
+  "signature": [
+    "ashoka-1930s-horizontal-block-7-17",
+    "neo-renaissance-trio-19-23",
+    "east-and-west-shopfronts-1-5-25-29"
+  ],
+  "walls": [
+    {
+      "tag": "w01-337",
+      "bearing": 337,
+      "lengthM": 92.3,
+      "centre": [4.87520, 52.36820],
+      "evidence": "photo",
+      "panoId": "kinker-1-29-sheet",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "ashoka-1930s-horizontal-block-7-17",
+          "kind": "window-shape",
+          "where": "Kinkerstraat 7-17 (s 27.0..60.5 m)",
+          "approxSizeM": [33.5, 15.4],
+          "seenIn": "docs/images/kinkerstraat/kinker-1-29-sheet.jpg",
+          "plan": "modelled",
+          "how": "1930s dark-brown brick block with white stone fascia band above shopfronts, grouped horizontal windows, and dark eaves cornice"
+        },
+        {
+          "id": "neo-renaissance-trio-19-23",
+          "kind": "other",
+          "where": "Kinkerstraat 19-23 (s 60.6..77.5 m)",
+          "approxSizeM": [16.9, 18.0],
+          "seenIn": "docs/images/kinkerstraat/kinker-1-29-sheet.jpg",
+          "plan": "modelled",
+          "how": "Three tall neo-renaissance red-brick fronts with white ground/mezzanine stucco on 21-23, stone speklagen, and tall brick wall dormers"
+        },
+        {
+          "id": "east-and-west-shopfronts-1-5-25-29",
+          "kind": "other",
+          "where": "Kinkerstraat 1-5 (s 0..27.0 m) and 25-29 (s 77.5..92.3 m)",
+          "approxSizeM": [41.8, 15.5],
+          "seenIn": "docs/images/kinkerstraat/kinker-1-29-sheet.jpg",
+          "plan": "modelled",
+          "how": "Corner 1 dark brick, 3-5 brick with red 7 Days fascia and tall dormers, and 25-29 lighter brick trio with white frieze panels and pediment dormers"
+        }
+      ]
+    }
+  ]
+}
