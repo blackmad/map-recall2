@@ -1,0 +1,304 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "kate-25-31",
+ "street": "Ten Katestraat",
+ "sources": [
+  {
+   "id": "strip-2023-01-12",
+   "kind": "street-panorama",
+   "capturedAt": "2023-01-12",
+   "image": "staging/block-face/kate-25-31/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Ten Katestraat 25-31: 1915 dark red-brown brick four-storey row sharing one 12.8 m cornice line, stacked stone-console iron balconies, pointed gable on 27, Bar Kaat at 31."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012071572",
+   "slug": "kate-071572",
+   "address": "Ten Katestraat 25",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ten Katestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 1,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "dormerBody": "stone",
+      "dormerAt": [{"from": 0.1, "to": 0.36}],
+      "roofFront": "mansard",
+      "partyClip": true,
+      "groundFront": {
+       "kind": "wall",
+       "bays": ["window", "door", "door"]
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#221c1a",
+     "frame": "#e8e6de",
+     "door": "#1b1d1b",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": ["woonfunctie"],
+    "photoDate": "2023-01-12",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-12: residential window left, paired dark doors right"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: 1 + 2 doors | 1: 3 | 2: 3 | 3: 3 | roof: 1 dormer",
+    "symmetry": "3-bay residential front",
+    "groundFloor": "window left, dark doors right",
+    "signage": "none",
+    "roofline": "simple cornice with left dormer",
+    "citation": "strip 2023-01-12 pand 1 (071572)",
+    "photoRows": [3, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012233527",
+   "slug": "kate-233527",
+   "address": "Ten Katestraat 27",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ten Katestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "casement-toplight",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "balconies": {
+       "storeys": [2, 3],
+       "bays": [0],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "atticWindows": 1,
+      "partyClip": true,
+      "groundFront": {
+       "kind": "wall",
+       "bays": ["door", "window"]
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#221c1a",
+     "frame": "#e8e6de",
+     "door": "#1b1d1b",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "evidence": "strip 2023-01-12: pointed gable crown over 12.8 m eaves"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": ["woonfunctie"],
+    "photoDate": "2023-01-12",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-12: dark house door left, window right"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: door + 1 | 1: 2 | 2: 2 | 3: 2 | gable: 1",
+    "symmetry": "2-bay gabled front",
+    "groundFloor": "door left, window right",
+    "signage": "none",
+    "roofline": "pointed brick gable with attic window",
+    "citation": "strip 2023-01-12 pand 2 (233527)",
+    "photoRows": [2, 2, 2, 2, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012139746",
+   "slug": "kate-139746",
+   "address": "Ten Katestraat 29",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ten Katestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "balconies": {
+       "storeys": [2, 3],
+       "bays": [0],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "dormerBody": "stone",
+      "dormerAt": [{"from": 0.25, "to": 0.55}],
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#d8d4c8",
+       "fascia": true,
+       "fasciaColour": "#d8d4c8",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#a8a498",
+        "extent": {"from": 0, "to": 0.65}
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#201b19",
+     "frame": "#e8e6de",
+     "door": "#1b1d1b",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2023-01-12",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-12: light cream fascia shopfront with awning"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | roof: 1 dormer",
+    "symmetry": "3-bay shopfront block",
+    "groundFloor": "cream storefront with striped awning",
+    "signage": "plain cream fascia",
+    "roofline": "simple cornice with dormer",
+    "citation": "strip 2023-01-12 pand 3 (139746)",
+    "photoRows": [1, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012093654",
+   "slug": "kate-093654",
+   "address": "Ten Katestraat 31",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ten Katestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "casement-toplight",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "balconies": {
+       "storeys": [2, 3],
+       "bays": [1],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1e3428",
+       "fascia": true,
+       "fasciaColour": "#e4e2d8",
+       "residentialDoor": {"side": "left", "colour": "#181a18"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#201b19",
+     "frame": "#e8e6de",
+     "door": "#1b1d1b",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "cafe",
+    "name": "Bar Kaat",
+    "category": "amenity=cafe",
+    "osm": {"type": "node", "id": 8727834772, "name": "Bar Kaat"},
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2023-01-12",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-12: dark green Bar Kaat shopfront with white fascia and left residential door"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: door + cafe | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "2-bay corner cafe",
+    "groundFloor": "dark green storefront, white fascia, left door",
+    "signage": "white fascia",
+    "roofline": "simple cornice",
+    "citation": "strip 2023-01-12 pand 4 (093654)",
+    "photoRows": [2, 2, 2, 2],
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {
+    "pands": ["0363100012071572", "0363100012233527", "0363100012139746", "0363100012093654"],
+    "trust": "photo",
+    "reference": "0363100012139746",
+    "evidence": "strip 2023-01-12: 25-31 share one continuous eaves line at 12.8 m"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 68,
+   "evidence": "strip 2023-01-12: 25, 29, 31 have steep tiled mansards behind the 12.8 m cornice; 27 has front gable roof"
+  }
+ }
+}

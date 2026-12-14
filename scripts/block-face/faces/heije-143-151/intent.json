@@ -1,0 +1,404 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "heije-143-151",
+ "street": "Jan Pieter Heijestraat",
+ "sources": [
+  {
+   "id": "strip-2024-11-29",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-29",
+   "image": "staging/block-face/heije-143-151/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Jan Pieter Heijestraat 143A-151: 143A dark brown brick with white bands and Coffee Roastery; 145 warm terracotta with 2-bay wall dormer (Paloma Blanca); 147 charcoal painted brick with yellow Fenan Klein Afrika shopfront and centre tower dormer; 149 tan brick stepped gable (Speijers Platen); 151 long 1900 corner block with 6 window axes, 2 blind right bays, 2 pediment dormers."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012162048",
+   "slug": "heije-162048",
+   "address": "Jan Pieter Heijestraat 143A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "bayWidths": [0.95, 0.95, 1.1],
+      "storeys": 4,
+      "storeyHeights": [3.4, 3.1, 3.0, 2.9],
+      "bands": "painted",
+      "bandLines": ["sill", "transom", "head"],
+      "bandHeights": {"sill": 0.09, "transom": 0.08, "head": 0.12},
+      "bandStoreys": [1, 2, 3],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#eae6dc",
+       "fascia": true,
+       "fasciaColour": "#eae6dc",
+       "residentialDoor": {"side": "right", "colour": "#242622"},
+       "shopShare": 0.74,
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#2b3029",
+        "fit": "shop"
+       },
+       "sign": {
+        "text": "COFFEE ROASTERY",
+        "textColour": "#ece9e0",
+        "mount": "awning"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#6c5d4b",
+     "frame": "#eeeeea",
+     "door": "#242622",
+     "stone": "#ece9e0",
+     "stoneMaterial": "painted",
+     "cornice": "#e4e0d6"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "cafe",
+    "name": "Coffee Roastery",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: white surround, dark green-black awning Coffee Roastery, right door"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop + door | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "paired left axes + right door axis",
+    "groundFloor": "white-framed cafe storefront with dark awning",
+    "signage": "dark awning",
+    "roofline": "bracketed cornice",
+    "citation": "strip 2024-11-29: 4 storeys, 3 bays, dark brown brick with white bands",
+    "photoRows": [2, 3, 3, 3],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012160566",
+   "slug": "heije-160566",
+   "address": "Jan Pieter Heijestraat 145",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.3, 3.1, 3.1, 3.1],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "keystone": true}},
+      "axisHeads": {"1": {"kind": "round", "storeys": [3]}},
+      "balconies": {"storeys": [1, 2, 3], "bays": [1], "style": "guard"},
+      "tower": {"bays": {"from": 0, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#3e2c1e",
+       "fascia": true,
+       "fasciaColour": "#3e2c1e",
+       "sign": {
+        "text": "PALOMA BLANCA",
+        "textColour": "#d8b478"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#826a50",
+     "frame": "#eeeeea",
+     "door": "#24221e",
+     "stone": "#e4dfd4",
+     "cornice": "#e0dbd0"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Paloma Blanca",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: dark wood storefront Paloma Blanca"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | attic: 2",
+    "symmetry": "asymmetric 2-bay left wall dormer",
+    "groundFloor": "dark brown restaurant storefront",
+    "signage": "fascia",
+    "roofline": "cornice with 2-bay brick wall dormer on left",
+    "citation": "strip 2024-11-29: 4 storeys + 2-bay dormer, terracotta brick, centre balconies",
+    "photoRows": [2, 3, 3, 3, 2],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012157551",
+   "slug": "heije-157551",
+   "address": "Jan Pieter Heijestraat 147",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.4, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "widthCourses": 2}},
+      "balconies": {"storeys": [1, 2, 3], "bays": [1], "style": "guard"},
+      "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#d9b61c",
+       "fascia": true,
+       "fasciaColour": "#1e1f1c",
+       "residentialDoor": {"side": "left", "colour": "#20201c"},
+       "shopShare": 0.82,
+       "sign": {
+        "text": "FENAN KLEIN AFRIKA",
+        "textColour": "#f2e8c0"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4f493b",
+     "wallMaterial": "painted-brick",
+     "frame": "#efefe9",
+     "door": "#20201c",
+     "stone": "#e6e3da",
+     "stoneMaterial": "painted",
+     "cornice": "#e2dfd6"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Fenan Klein Afrika",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: yellow storefront with black fascia Fenan Klein Afrika, door left"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 3 | 2: 3 | 3: 3 | attic: 1",
+    "symmetry": "symmetric 3-bay with centre wall dormer",
+    "groundFloor": "bright yellow storefront with dark fascia",
+    "signage": "fascia",
+    "roofline": "cornice with centre 1-bay wall dormer",
+    "citation": "strip 2024-11-29: 4 storeys + centre dormer, charcoal painted brick, centre balconies",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012166333",
+   "slug": "heije-166333",
+   "address": "Jan Pieter Heijestraat 149",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "shouldered",
+      "shouldered": {"shoulder": 0.4, "rise": 2.6, "steps": 3},
+      "crownEdge": "none",
+      "gableOrnament": {"finial": "ball"},
+      "atticWindows": 1,
+      "cornice": "none",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.4, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "keystone": true}},
+      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e6e2d8",
+       "fascia": true,
+       "fasciaColour": "#e6e2d8",
+       "residentialDoor": {"side": "left", "colour": "#24221e"},
+       "shopShare": 0.78
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#8d6d50",
+     "frame": "#eeeeea",
+     "door": "#24221e",
+     "stone": "#e4dfd4",
+     "cornice": "#e0dbd0"
+    },
+    "roof": {
+     "material": "slate",
+     "form": "saddle",
+     "pitchDeg": 35,
+     "rakeClear": true
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Speijers Platen",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: white-cream storefront Speijers Platen, door left"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 3 | 2: 3 | 3: 3 | attic: 1",
+    "symmetry": "symmetric 3-bay stepped gable",
+    "groundFloor": "cream storefront with left door",
+    "signage": "hanging sign",
+    "roofline": "stepped gable with pointed top",
+    "citation": "strip 2024-11-29: 4 storeys + stepped gable, tan brick, centre balconies",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012160800",
+   "slug": "heije-160800",
+   "address": "Jan Pieter Heijestraat 151",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "doorPairs": true,
+      "windows": "t-window",
+      "bays": 6,
+      "gridAt": {"from": 0, "to": 0.76},
+      "bayWidths": [0.9, 1.0, 1.0, 1.35, 1.0, 1.0],
+      "axisWindows": {"3": "casement-toplight-double"},
+      "storeys": 4,
+      "storeyHeights": [3.4, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "keystone": true}},
+      "balconies": {"storeys": [1, 2, 3], "bays": [1], "style": "guard"},
+      "dormers": 2,
+      "dormerAt": [{"from": 0.10, "to": 0.21}, {"from": 0.67, "to": 0.78}],
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#826248",
+       "fascia": true,
+       "fasciaColour": "#e4dfd4",
+       "residentialDoor": {"side": "left", "colour": "#24221e"},
+       "shopShare": 0.88,
+       "displayWindows": 5,
+       "awning": {
+        "style": "fabric-dutch",
+        "colour": "#2a2c26",
+        "extent": {"from": 0.20, "to": 0.56}
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#9e7452",
+     "frame": "#eeeeea",
+     "door": "#24221e",
+     "stone": "#e4dfd4",
+     "cornice": "#e2ddd2"
+    },
+    "roof": {
+     "material": "slate",
+     "form": "saddle",
+     "pitchDeg": 35,
+     "rakeClear": true
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Macey's",
+    "bag": ["industriefunctie", "woonfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: Macey's (dark awnings) + corner Mr. Gyoza on Eerste Helmersstraat"
+   },
+   "rhythm": {
+    "bays": "6 window axes + 2 blind right bays",
+    "windowsPerStorey": "ground: doors + shop | 1: 6 | 2: 6 | 3: 6",
+    "symmetry": "corner block with 2 blind right bays",
+    "groundFloor": "left residential doors, brick storefront with dark awnings, white corner shop window",
+    "signage": "dark awnings",
+    "roofline": "heavy cornice with 2 pediment dormers",
+    "citation": "strip 2024-11-29: 4 storeys, 6 active + 2 blind bays, warm tan brick",
+    "photoRows": [2, 6, 6, 6, 2],
+    "photoGables": 0,
+    "schemaLimits": ["blind checker-brick panels on rightmost 2 bays"]
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012162048", "stripRow": 303, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~12.4 m, 3DBAG read flat roof top behind cornice"},
+   {"pand": "0363100012160566", "stripRow": 287, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~12.8 m below 2-bay wall dormer"},
+   {"pand": "0363100012157551", "stripRow": 287, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~12.8 m below centre wall dormer"}
+  ],
+  "corniceGroups": [
+   {
+    "pands": ["0363100012166333", "0363100012160800"],
+    "evidence": "strip 2024-11-29: 1900 pair sharing cornice line at ~12.9-13.0 m"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 30,
+   "evidence": "strip 2024-11-29 shows sky above cornices and gables"
+  }
+ }
+}

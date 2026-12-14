@@ -1,0 +1,406 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "damrak-21-27",
+ "street": "Damrak",
+ "sources": [
+  {
+   "id": "strip-2022-06-23",
+   "kind": "street-panorama",
+   "capturedAt": "2022-06-23",
+   "image": "staging/block-face/damrak-21-27/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Damrak 21-26: 26 pale sandstone Jugendstil Utrecht building with steep point gable; 25 red-brick stepped gable with white bands; 24 brown brick with white attic frieze; 23 narrow brown brick neck gable; 21 wide cream-ochre Art Nouveau front."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012178317",
+   "slug": "damrak-178317",
+   "address": "Damrak 26",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Damrak",
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "crownEdge": "none",
+      "crownRise": 1.65,
+      "cornice": "none",
+      "doorBay": 0,
+      "windows": "casement-triple",
+      "axisWindows": {"0": "plain", "2": "plain"},
+      "bays": 3,
+      "bayWidths": [1.0, 2.8, 1.0],
+      "storeys": 5,
+      "storeyHeights": [4.8, 4.4, 4.4, 4.4, 3.8],
+      "windowHeights": [0.65, 0.72, 0.72, 0.72, 0.55],
+      "atticWindows": 1,
+      "atticShape": "round",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242628",
+       "bays": [1, 1],
+       "fascia": true,
+       "fasciaColour": "#242628",
+       "sign": {
+        "text": "TOURS & TICKETS",
+        "textColour": "#e0483e",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#e2d49c",
+     "wallMaterial": "stucco",
+     "frame": "#2b2d30",
+     "door": "#222426",
+     "stone": "#e2d49c",
+     "cornice": "#e2d49c"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Tours & Tickets",
+    "category": "shop=ticket",
+    "osm": {"type": "node", "id": 4212536375, "name": "Tours & Tickets", "tags": "shop=ticket"},
+    "bag": ["kantoorfunctie", "winkelfunctie"],
+    "photoDate": "2022-06-23",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-06-23: dark shopfront Tours & Tickets"
+   },
+   "rhythm": {
+    "bays": "3 unequal axes (narrow side bays, wide centre bay)",
+    "windowsPerStorey": "ground: shop + side bays | 1: 3 | 2: 3 | 3: 3 | 4: 3 | gable: 1",
+    "symmetry": "symmetric monumental facade",
+    "groundFloor": "dark recessed Tours & Tickets storefront",
+    "signage": "red lettering on dark fascia",
+    "roofline": "steep sandstone point gable with upper oculus over 3-window frieze storey",
+    "citation": "strip 2022-06-23: 5 storeys + steep point gable with oculus, sandstone stucco",
+    "photoRows": [3, 3, 3, 3, 3, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012178241",
+   "slug": "damrak-178241",
+   "address": "Damrak 25",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Damrak",
+      "basement": "none",
+      "hoist": false,
+      "gable": "step",
+      "crownSteps": 4,
+      "crownRise": 1.45,
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "bayWidths": [0.85, 1.35, 0.85],
+      "storeys": 4,
+      "storeyHeights": [4.3, 4.5, 4.5, 4.4],
+      "windowHeights": [0.65, 0.72, 0.72, 0.68],
+      "bands": "painted",
+      "bandLines": ["sill", "head"],
+      "bandStoreys": [1, 2, 3],
+      "atticWindows": 1,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#4e3c30",
+       "entrance": "centre",
+       "displayWindows": 2,
+       "fascia": true,
+       "fasciaColour": "#2b2b2e",
+       "sign": {
+        "text": "JAMIN",
+        "textColour": "#f2efe8",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#c6a088",
+     "frame": "#ece8de",
+     "door": "#4e3c30",
+     "stone": "#ece8de",
+     "stoneMaterial": "painted",
+     "cornice": "#e8e4da"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Jamin",
+    "category": "shop=confectionery",
+    "osm": {"type": "node", "id": 2721771802, "name": "Jamin", "tags": "shop=confectionery"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2022-06-23",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-06-23: wood-framed shopfront with dark fascia Jamin"
+   },
+   "rhythm": {
+    "bays": "3 axes (wider centre)",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | gable: 1",
+    "symmetry": "symmetric Neo-Renaissance stepped gable",
+    "groundFloor": "timber storefront under dark Jamin fascia",
+    "signage": "white script on dark fascia",
+    "roofline": "stepped gable with white stone coping",
+    "citation": "strip 2022-06-23: 4 storeys + stepped gable, red brick with white horizontal bands",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012178242",
+   "slug": "damrak-178242",
+   "address": "Damrak 24",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Damrak",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "sash-4-over-4",
+      "axisWindows": {"1": "casement-pair"},
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.7, 3.6, 3.6, 3.5],
+      "windowHeights": [0.65, 0.72, 0.72, 0.68],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#6a4630",
+       "bays": [1, 2],
+       "fascia": true,
+       "fasciaColour": "#3a3836",
+       "sign": {
+        "text": "HOLLAND EXPERIENCE",
+        "textColour": "#e4dfd4",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#9e8676",
+     "frame": "#eae8e0",
+     "door": "#8a3a2c",
+     "stone": "#e6e2d8",
+     "cornice": "#e8e4da"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Holland Experience",
+    "category": "shop=gift",
+    "osm": {"type": "node", "id": 4212544091, "name": "Holland Experience", "tags": "shop=gift"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-06-23",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-06-23: red house door left, timber storefront right"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "3-bay facade with centre casements and outer sashes",
+    "groundFloor": "red house door left, timber storefront right",
+    "signage": "dark fascia",
+    "roofline": "tall white frieze cornice",
+    "citation": "strip 2022-06-23: 4 storeys, 3 bays, brown brick with white frieze",
+    "photoRows": [2, 3, 3, 3],
+    "photoGables": 0,
+    "schemaLimits": ["single small attic slit inside the white frieze on Damrak 24"]
+   }
+  },
+  {
+   "pandId": "0363100012178244",
+   "slug": "damrak-178244",
+   "address": "Damrak 23",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Damrak",
+      "basement": "none",
+      "hoist": true,
+      "gable": "spout",
+      "crownRise": 1.25,
+      "cornice": "none",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "bayWidths": [1.5, 0.8, 0.8],
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.1, 3.0, 2.9],
+      "windowHeights": [0.65, 0.72, 0.72, 0.68],
+      "windowSurround": "sill",
+      "atticWindows": 1,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e6e2d6",
+       "bays": [1, 2],
+       "displayWindows": 1,
+       "fascia": true,
+       "fasciaColour": "#e6e2d6",
+       "sign": {
+        "text": "SUPERMARKET",
+        "textColour": "#a8322c",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#ad9583",
+     "frame": "#eae8e0",
+     "door": "#e6e2d6",
+     "stone": "#e4dfd4",
+     "cornice": "#e0dcd2"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Damrak Supermarket",
+    "category": "shop=convenience",
+    "osm": {"type": "node", "id": 4212536384, "name": "Damrak Supermarket", "tags": "shop=convenience"},
+    "bag": ["woonfunctie", "winkelfunctie"],
+    "photoDate": "2022-06-23",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-06-23: white storefront with red Supermarket sign"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | gable: 1",
+    "symmetry": "symmetric narrow neck-gabled canal house",
+    "groundFloor": "white shopfront with Supermarket fascia",
+    "signage": "red text on white fascia",
+    "roofline": "neck gable with rounded pediment and concave scrolls",
+    "citation": "strip 2022-06-23: 4 storeys + neck gable, 3 bays, brown brick",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012170948",
+   "slug": "damrak-170948",
+   "address": "Damrak 21",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Damrak",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "casement-triple",
+      "bays": [1, 3, 3, 7],
+      "storeys": 4,
+      "storeyHeights": [4.2, 4.4, 4.4, 3.0],
+      "windowHead": {"kind": "segmental", "storeys": [1, 2]},
+      "windowHeights": [0.65, 0.72, 0.72, 0.65],
+      "balconies": {
+       "storeys": [1],
+       "bays": [0, 2],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242220",
+       "entrance": "centre",
+       "displayWindows": 3,
+       "fascia": true,
+       "fasciaColour": "#e6d6b4",
+       "sign": {
+        "text": "AMSTERDAM EXPERIENCE",
+        "textColour": "#9c3028",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#ebcf96",
+     "wallMaterial": "stucco",
+     "frame": "#3a3c3a",
+     "door": "#6e4228",
+     "stone": "#e8d7b3",
+     "cornice": "#e2d2ae"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Amsterdam Experience",
+    "category": "shop=gift",
+    "osm": {"type": "node", "id": 2721771705, "name": "Amsterdam Experience", "tags": "shop=gift"},
+    "bag": ["kantoorfunctie", "winkelfunctie"],
+    "photoDate": "2022-06-23",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-06-23: wide arched dark shopfront with red fascia sign Amsterdam Experience"
+   },
+   "rhythm": {
+    "bays": "3 wide bays on storeys 1-2, 7 slit windows on storey 3",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 7",
+    "symmetry": "symmetric Art Nouveau facade",
+    "groundFloor": "wide arched dark storefront with red glass transom",
+    "signage": "red script on cream frieze",
+    "roofline": "deep overhanging flat cornice between twin corner turrets",
+    "citation": "strip 2022-06-23: 4 storeys, 3+3+7 bays, cream-ochre brick/stone",
+    "photoRows": [1, 3, 3, 7],
+    "photoGables": 0,
+    "schemaLimits": ["twin corner roof turrets above the deep eaves canopy on Damrak 21"]
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012178317", "stripRow": 348, "evidence": "strip 2022-06-23 row 348 (21.82 m): base of Utrecht point gable above 3-window frieze storey"},
+   {"pand": "0363100012178242", "stripRow": 585, "evidence": "strip 2022-06-23 row 585 (15.90 m): top of white frieze parapet"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 18,
+   "evidence": "strip 2022-06-23 shows sky above all 5 crowns and cornices"
+  }
+ }
+}

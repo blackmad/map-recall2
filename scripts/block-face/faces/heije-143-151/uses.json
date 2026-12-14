@@ -1,0 +1,384 @@
+{
+ "street": "Jan Pieter Heijestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012162048",
+   "addresses": [
+    "Jan Pieter Heijestraat 143A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brederodestraat 63",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000595687"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1221354016,
+     "lngLat": [
+      4.865064,
+      52.3613702
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "143",
+      "addr:postcode": "1054MG",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "cafe",
+      "check_date": "2025-01-07",
+      "cuisine": "lunch",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "internet_access": "yes",
+      "internet_access:fee": "no",
+      "name": "Coffee Roastery",
+      "opening_hours": "Mo-Su 09:00-18:00",
+      "operator": "Coffee Plaza",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 370 8495",
+      "smoking": "no",
+      "website": "https://coffeeroastery.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160566",
+   "addresses": [
+    "Jan Pieter Heijestraat 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 145-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000686335"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4796174421,
+     "lngLat": [
+      4.8650861,
+      52.3613142
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "145",
+      "addr:postcode": "1054MG",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "restaurant",
+      "check_date": "2025-01-07",
+      "cuisine": "maroccan",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Paloma Blanca",
+      "name:nl": "Paloma Blanca",
+      "opening_hours": "Tu-Su 18:00-22:00",
+      "outdoor_seating": "no",
+      "payment:cash": "yes",
+      "phone": "+31 20 612 6485",
+      "smoking": "no",
+      "website": "https://www.palomablanca.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1479216915,
+     "lngLat": [
+      4.8649958,
+      52.3612609
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "parallel",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "way",
+     "id": 1479216915,
+     "lngLat": [
+      4.8649958,
+      52.3612609
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "parallel",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157551",
+   "addresses": [
+    "Jan Pieter Heijestraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 147-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000686343"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4796168223,
+     "lngLat": [
+      4.8651169,
+      52.3612668
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "147",
+      "addr:postcode": "1054MG",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "restaurant",
+      "check_date": "2025-01-07",
+      "cuisine": "african;ethiopian",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Fenan Klein Afrika",
+      "name:nl": "Fenan Klein Afrika",
+      "outdoor_seating": "no",
+      "payment:cash": "yes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1479216915,
+     "lngLat": [
+      4.8649958,
+      52.3612609
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "parallel",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "way",
+     "id": 1479216915,
+     "lngLat": [
+      4.8649958,
+      52.3612609
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "parallel",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166333",
+   "addresses": [
+    "Jan Pieter Heijestraat 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 149-H",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000686351"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8932661542,
+     "lngLat": [
+      4.8651537,
+      52.3612148
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "149",
+      "addr:postcode": "1054MG",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date": "2025-01-07",
+      "mobile": "+31 6 43 43 79 08",
+      "name": "Speijers Platen",
+      "opening_hours": "Tu-Th 12:00-18:00; Fr-Sa 10:00-18:00",
+      "second_hand": "yes",
+      "shop": "music",
+      "website": "https://speijersplaten.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160800",
+   "addresses": [
+    "Jan Pieter Heijestraat 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 151-H",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010012106125"
+    },
+    {
+     "address": "Eerste Helmersstraat 176-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000544967"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809963025,
+     "lngLat": [
+      4.8653234,
+      52.3611051
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "174-H",
+      "addr:postcode": "1054EK",
+      "addr:street": "Eerste Helmersstraat",
+      "air_conditioning": "yes",
+      "amenity": "restaurant",
+      "brewery": "kirin;sapporo;hitachino",
+      "capacity": "26",
+      "check_date:opening_hours": "2026-07-15",
+      "contact:instagram": "https://www.instagram.com/mr_gyoza/",
+      "cuisine": "japanese",
+      "description": "Mr.Gyoza is Amsterdam's Japanese gyoza bar, izakaya & cocktail bar. Enjoy handcrafted gyoza, Japanese shared dining, karaage, premium sake and creative cocktails in a cozy setting with an open kitchen.",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "email": "info@mrgyoza.nl",
+      "indoor_seating": "yes",
+      "name": "Mr. Gyoza",
+      "opening_hours": "Tu-Th 18:00-22:00; Fr-Sa 18:00-23:00; Su,Mo closed; 2026 Aug 04-2026 Aug 17 closed",
+      "opening_hours:url": "https://www.mrgyoza.nl/",
+      "outdoor_seating": "no",
+      "payment:american_express": "yes",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 6 365 74514",
+      "reservation": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "source:opening_hours": "website",
+      "start_date": "2022-02-09",
+      "stroller": "no",
+      "takeaway": "yes",
+      "toilets": "yes",
+      "website": "https://www.mrgyoza.nl",
+      "website:menu": "https://www.mrgyoza.nl/menu"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "node",
+     "id": 8932661541,
+     "lngLat": [
+      4.8651858,
+      52.3611673
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "151",
+      "addr:postcode": "1054MG",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date": "2025-01-07",
+      "name": "Macey's",
+      "shop": "beauty",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1479216916,
+     "lngLat": [
+      4.8650762,
+      52.3611358
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "parallel",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "way",
+     "id": 1479216916,
+     "lngLat": [
+      4.8650762,
+      52.3611358
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "parallel",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  }
+ ]
+}

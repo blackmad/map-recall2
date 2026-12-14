@@ -1,0 +1,327 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "rokin-22-28",
+ "street": "Rokin",
+ "sources": [
+  {
+   "id": "strip-2025-01-08",
+   "kind": "street-panorama",
+   "capturedAt": "2025-01-08",
+   "image": "staging/block-face/rokin-22-28/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Rokin 22-28: 28 pale stucco 5-storey pedimented front (Urban Outfitters); 26 ornate red-brick neck gable (FuLu Mandarijn); 24 brown brick 5-storey with stone lintels (Xin Hai); 22 white-painted spout gable (The Italian Bakerij)."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012253866",
+   "slug": "rokin-253866",
+   "address": "Rokin 28",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rokin",
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "crownEdge": "none",
+      "crownRise": 0.45,
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "casement-pair",
+      "bays": 3,
+      "storeys": 5,
+      "storeyHeights": [4.6, 4.0, 3.8, 3.8, 3.6],
+      "windowHeights": [0.65, 0.70, 0.70, 0.70, 0.65],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#4e565c",
+       "entrance": "centre",
+       "displayWindows": 2,
+       "fascia": true,
+       "fasciaColour": "#4e565c",
+       "sign": {
+        "text": "URBAN OUTFITTERS",
+        "textColour": "#26282a",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#5c5b4f",
+     "wallMaterial": "stucco",
+     "frame": "#2a2c2e",
+     "door": "#4e565c",
+     "stone": "#5c5b4f",
+     "cornice": "#5a584d"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Urban Outfitters",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2025-01-08",
+    "agreement": "photo-only",
+    "note": "strip 2025-01-08: grey-slate Urban Outfitters storefront"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | 4: 3",
+    "symmetry": "symmetric 5-storey 3-bay limestone-stucco front",
+    "groundFloor": "grey-slate storefront with Urban Outfitters sign",
+    "signage": "dark letters on grey fascia",
+    "roofline": "shallow triangular pediment",
+    "citation": "strip 2025-01-08: 5 storeys, 3 bays, pale stone stucco, shallow pediment",
+    "photoRows": [1, 3, 3, 3, 3],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012253931",
+   "slug": "rokin-253931",
+   "address": "Rokin 26",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rokin",
+      "basement": "none",
+      "hoist": false,
+      "gable": "neck",
+      "crownCap": "rounded",
+      "crownEdge": "none",
+      "crownShoulder": "convex",
+      "crownNeckWidth": 0.56,
+      "crownRise": 1.0,
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [4.1, 4.1, 4.1, 4.0],
+      "windowHeights": [0.65, 0.72, 0.72, 0.65],
+      "bands": "painted",
+      "bandLines": ["sill", "head"],
+      "bandStoreys": [1, 2, 3],
+      "atticWindows": 1,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#9c9484",
+       "bays": [1, 2],
+       "displayWindows": 2,
+       "fascia": true,
+       "fasciaColour": "#9c9484",
+       "sign": {
+        "text": "FULU MANDARIJN",
+        "textColour": "#2a241e",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4a483a",
+     "frame": "#d4d0c6",
+     "door": "#222424",
+     "stone": "#d4d0c6",
+     "stoneMaterial": "painted",
+     "cornice": "#d4d0c6"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "FuLu Mandarijn",
+    "category": "amenity=restaurant",
+    "osm": {"type": "node", "id": 2724000589, "name": "FuLu Mandarijn", "tags": "amenity=restaurant"},
+    "bag": ["bijeenkomstfunctie", "woonfunctie"],
+    "photoDate": "2025-01-08",
+    "agreement": "osm-and-photo",
+    "note": "strip 2025-01-08: stone ground floor with arched left door and restaurant windows"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 3 | 2: 3 | 3: 3 | gable: 1",
+    "symmetry": "symmetric ornate 3-bay front",
+    "groundFloor": "stone ground storey, door left",
+    "signage": "stone fascia",
+    "roofline": "heavy cornice with central neck gable",
+    "citation": "strip 2025-01-08: 4 storeys + neck gable, 3 bays, brick with heavy white banding",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012175351",
+   "slug": "rokin-175351",
+   "address": "Rokin 24",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rokin",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "crownCap": "rounded",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 5,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.1, 2.9],
+      "windowHeights": [0.65, 0.72, 0.72, 0.68, 0.62],
+      "windowSurround": "stone-lintel",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#3c464e",
+       "bays": [1, 2],
+       "displayWindows": 1,
+       "fascia": true,
+       "fasciaColour": "#3c464e",
+       "sign": {
+        "text": "XIN HAI",
+        "textColour": "#e8e4da",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3e3a2c",
+     "frame": "#cbc8be",
+     "door": "#222424",
+     "stone": "#c8c4b8",
+     "cornice": "#c8c4b8"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "Xin Hai",
+    "category": "shop=massage",
+    "osm": {"type": "node", "id": 4212657881, "name": "Xin Hai", "tags": "shop=massage"},
+    "bag": ["kantoorfunctie", "winkelfunctie"],
+    "photoDate": "2025-01-08",
+    "agreement": "osm-and-photo",
+    "note": "strip 2025-01-08: slate-blue storefront right, door left"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 3 | 2: 3 | 3: 3 | 4: 3",
+    "symmetry": "symmetric 5-storey 3-bay front",
+    "groundFloor": "slate-blue storefront right, door left",
+    "signage": "fascia",
+    "roofline": "cornice with rounded central crest",
+    "citation": "strip 2025-01-08: 5 storeys, 3 bays, brown brick with stone lintels",
+    "photoRows": [2, 3, 3, 3, 3],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012175348",
+   "slug": "rokin-175348",
+   "address": "Rokin 22",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rokin",
+      "basement": "none",
+      "hoist": false,
+      "gable": "spout",
+      "crownEdge": "none",
+      "crownRise": 0.95,
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash-4-over-4",
+      "bays": [1, 3, 3, 1],
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.6, 3.6, 3.2],
+      "windowHeights": [0.65, 0.72, 0.72, 0.62],
+      "atticWindows": 1,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242422",
+       "entrance": "none",
+       "displayWindows": 1,
+       "fascia": true,
+       "fasciaColour": "#242422",
+       "sign": {
+        "text": "THE ITALIAN BAKERIJ",
+        "textColour": "#e8e4da",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#73776d",
+     "wallMaterial": "stucco",
+     "frame": "#cbc8be",
+     "door": "#242422",
+     "stone": "#73776d",
+     "cornice": "#6f7369"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "The Italian Bakerij",
+    "category": "amenity=cafe",
+    "osm": {"type": "node", "id": 4212657856, "name": "The Italian Bakerij", "tags": "amenity=cafe"},
+    "bag": ["winkelfunctie", "kantoorfunctie"],
+    "photoDate": "2025-01-08",
+    "agreement": "osm-and-photo",
+    "note": "strip 2025-01-08: dark storefront The Italian Bakerij under white-painted facade"
+   },
+   "rhythm": {
+    "bays": "3 bays storeys 1-2, 1 centre window storey 3",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 1 | gable: 1",
+    "symmetry": "symmetric white-painted gable front",
+    "groundFloor": "dark storefront",
+    "signage": "dark fascia",
+    "roofline": "pointed spout gable",
+    "citation": "strip 2025-01-08: 4 storeys + spout gable, white stucco",
+    "photoRows": [1, 3, 3, 1, 1],
+    "photoGables": 1
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012175351", "stripRow": 297, "evidence": "strip 2025-01-08 row 297 (16.40 m): cornice line below rounded crest on Rokin 24"},
+   {"pand": "0363100012175348", "stripRow": 385, "evidence": "strip 2025-01-08 row 385 (14.20 m): gable foot on Rokin 22"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 25,
+   "evidence": "strip 2025-01-08 shows sky above all 4 crowns and cornices"
+  }
+ }
+}

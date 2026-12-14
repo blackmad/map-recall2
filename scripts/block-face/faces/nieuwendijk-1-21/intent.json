@@ -1,0 +1,753 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "nieuwendijk-1-21",
+ "street": "Nieuwendijk",
+ "sources": [
+  {
+   "id": "strip-2019-05-10",
+   "kind": "street-panorama",
+   "capturedAt": "2019-05-10",
+   "image": "staging/block-face/nieuwendijk-1-21/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "strip-2022-06-27",
+   "kind": "street-panorama",
+   "capturedAt": "2022-06-27",
+   "image": "staging/block-face/nieuwendijk-1-21/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Nieuwendijk 1-19 (odd): 1 bell gable 4-bay; 3 heavy cornice 3-bay; 5 point gable; 7 dark brick bell gable; 9 frieze cornice; 11 twin gables + central erker; 13 cornice + arched crest; 15 4-storey brick + central balcony; 17 asymmetric modern brick; 19 cream stucco + arched crest."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012179080",
+   "slug": "nieuwendijk-179080",
+   "address": "Nieuwendijk 1",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": true,
+      "gable": "bell",
+      "crownRise": 1.2,
+      "atticWindows": 1,
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash-1-over-1",
+      "bays": 4,
+      "storeys": 3,
+      "storeyHeights": [3.6, 3.4, 3.2],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242222",
+       "fascia": true,
+       "fasciaColour": "#242222",
+       "displayWindows": 3
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3c3533",
+     "wallTint": "measured",
+     "whitePoint": "#c8c4bc",
+     "frame": "#3a3838",
+     "door": "#1e1c1c",
+     "stone": "#b8b2a8",
+     "cornice": "#b8b2a8"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Wok Town",
+    "category": "amenity=fast_food",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-and-photo",
+    "note": "strip 2019-05-10: dark glazed storefront Wok Town"
+   },
+   "rhythm": {
+    "bays": "4 narrow axes",
+    "windowsPerStorey": "ground: storefront | 1: 4 | 2: 4 | gable: 1",
+    "symmetry": "symmetric 4-bay bell-gable house",
+    "groundFloor": "dark 3-bay glass storefront",
+    "signage": "fascia",
+    "roofline": "bell gable with hoist",
+    "photoRows": [1, 4, 4, 1],
+    "photoGables": 1,
+    "citation": "strip 2019-05-10: 3 full storeys, 4 bays, dark brown brick, bell gable"
+   }
+  },
+  {
+   "pandId": "0363100012179081",
+   "slug": "nieuwendijk-179081",
+   "address": "Nieuwendijk 3",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": true,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.5, 3.4, 3.2],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "stone",
+        "keystone": true
+       }
+      },
+      "bands": "storey",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#4c3c35",
+       "fascia": true,
+       "fasciaColour": "#4c3c35",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#7a2626"
+       },
+       "sign": {
+        "text": "WONDER BAR",
+        "textColour": "#d8b464",
+        "mount": "awning"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#645450",
+     "wallTint": "measured",
+     "whitePoint": "#b9bcb9",
+     "frame": "#dcd8d0",
+     "door": "#2a2220",
+     "stone": "#b8b0a4",
+     "cornice": "#c8c2b6"
+    },
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "bar",
+    "name": "Wonder Bar One",
+    "category": "amenity=bar",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-and-photo",
+    "note": "strip 2019-05-10: red awning Wonder Bar"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay facade",
+    "groundFloor": "red awning storefront",
+    "signage": "red awning",
+    "roofline": "heavy bracketed cornice with hoist",
+    "photoRows": [1, 3, 3, 3],
+    "photoGables": 0,
+    "citation": "strip 2019-05-10: 4 storeys, 3 bays, brown brick with keystones and deep cornice"
+   }
+  },
+  {
+   "pandId": "0363100012179082",
+   "slug": "nieuwendijk-179082",
+   "address": "Nieuwendijk 5A-5B",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": true,
+      "gable": "point",
+      "crownRise": 1.25,
+      "atticWindows": 3,
+      "cornice": "none",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.5, 3.3, 3.2],
+      "bands": "storey",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e2c2c",
+       "fascia": true,
+       "fasciaColour": "#2e2c2c"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#413b35",
+     "wallTint": "measured",
+     "whitePoint": "#a5a39b",
+     "frame": "#c8c4bc",
+     "door": "#222020",
+     "stone": "#b2aea4",
+     "cornice": "#b2aea4"
+    },
+    "roof": {
+     "material": "black-tile",
+     "rakeClear": true
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Dutch Souvenirs Gifts",
+    "category": "shop=gift",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-only",
+    "note": "strip 2019-05-10: Q&Q Company storefront (Dutch Souvenirs Gifts in OSM)"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | gable: 3",
+    "symmetry": "symmetric 3-bay point-gable facade",
+    "groundFloor": "dark glass storefront",
+    "signage": "fascia",
+    "roofline": "pointed brick gable with 3 attic lights and hoist",
+    "photoRows": [1, 3, 3, 3],
+    "photoGables": 1,
+    "citation": "strip 2019-05-10: 3 storeys, 3 bays, brown brick point gable"
+   }
+  },
+  {
+   "pandId": "0363100012179620",
+   "slug": "nieuwendijk-179620",
+   "address": "Nieuwendijk 7A-7C",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": true,
+      "gable": "neck",
+      "crownRise": 1.3,
+      "crownNeckWidth": 0.65,
+      "atticWindows": 1,
+      "atticSize": {"span": 1.1, "rise": 1.0, "sill": 0.2},
+      "gableOrnament": {
+       "wings": "volutes",
+       "finial": "crab"
+      },
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash-1-over-1",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.1, 2.8, 2.5],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#4a443e",
+       "fascia": true,
+       "fasciaColour": "#4a443e",
+       "entrance": "left"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#44433b",
+     "wallTint": "measured",
+     "whitePoint": "#9ca196",
+     "frame": "#c8c6be",
+     "door": "#2a2824",
+     "stone": "#b8b6ac",
+     "cornice": "#b8b6ac"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Dutch Souvenirs",
+    "category": "shop=gift",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-and-photo",
+    "note": "strip 2019-05-10: souvenir shop entrance left, stone cladding"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | gable: 2",
+    "symmetry": "symmetric 3-bay neck-gable front",
+    "groundFloor": "stone-clad shopfront with left door",
+    "signage": "fascia",
+    "roofline": "neck gable with volute wings and hoist",
+    "photoRows": [2, 3, 3, 1],
+    "photoGables": 1,
+    "citation": "strip 2019-05-10: 3 storeys, 3 bays, dark brick, neck gable with 2 attic windows"
+   }
+  },
+  {
+   "pandId": "0363100012179078",
+   "slug": "nieuwendijk-179078",
+   "address": "Nieuwendijk 9A-9E",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": true,
+      "gable": "cornice",
+      "cornice": "frieze",
+      "doorBay": null,
+      "windows": "sash-1-over-1",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.9, 3.7, 3.5, 3.4],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#5e5854",
+       "fascia": true,
+       "fasciaColour": "#c8c2b8",
+       "entrance": "left",
+       "sign": {
+        "text": "ORVIETO",
+        "textColour": "#2a4028"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4f4b4a",
+     "wallTint": "measured",
+     "whitePoint": "#b0b0ad",
+     "frame": "#d4d0c8",
+     "door": "#2a2826",
+     "stone": "#c8c4bc",
+     "cornice": "#c8c4bc"
+    },
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Ristorante Orvieto",
+    "category": "amenity=restaurant",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2022-06-27",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-06-27: cream fascia Ristorante Orvieto"
+   },
+   "rhythm": {
+    "bays": "2 wide axes",
+    "windowsPerStorey": "ground: storefront | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "2-bay tall front",
+    "groundFloor": "cream-framed restaurant entrance",
+    "signage": "cream fascia ORVIETO",
+    "roofline": "tall white frieze cornice with hoist",
+    "photoRows": [1, 2, 2, 2],
+    "photoGables": 0,
+    "citation": "strip 2022-06-27: 4 storeys, 2 wide bays, dark brick, white frieze cornice"
+   }
+  },
+  {
+   "pandId": "0363100012179077",
+   "slug": "nieuwendijk-179077",
+   "address": "Nieuwendijk 11",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "spout",
+      "crownGroups": [{"from": 0, "to": 0}, {"from": 2, "to": 2}],
+      "crownRise": 0.95,
+      "atticWindows": 1,
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.5, 3.2, 3.1],
+      "bayWindows": {
+       "bays": {"from": 1, "to": 1},
+       "storeys": [1, 2],
+       "finish": "painted",
+       "cap": "flat"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#6b373b",
+       "fascia": true,
+       "fasciaColour": "#6b373b",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#8a2228"
+       },
+       "sign": {
+        "text": "WONDER LOUNGE",
+        "textColour": "#4070b8",
+        "mount": "awning"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4a403a",
+     "wallTint": "measured",
+     "whitePoint": "#adaaa4",
+     "frame": "#c6c2ba",
+     "door": "#2a2222",
+     "stone": "#c6c2ba",
+     "cornice": "#c6c2ba"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "bar",
+    "name": "Wonder Lounge",
+    "category": "amenity=bar",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-and-photo",
+    "note": "strip 2019-05-10: red awning Wonder Lounge"
+   },
+   "rhythm": {
+    "bays": "3 window axes with central painted erker",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | gables: 2",
+    "symmetry": "symmetric 3-bay with central erker and twin outer gables",
+    "groundFloor": "red awning storefront",
+    "signage": "red awning",
+    "roofline": "twin outer brick spout gables flanking central erker",
+    "photoRows": [1, 3, 3, 2],
+    "citation": "strip 2019-05-10: 3 storeys, 3 bays, central 2-storey painted erker, twin outer gables"
+   }
+  },
+  {
+   "pandId": "0363100012179076",
+   "slug": "nieuwendijk-179076",
+   "address": "Nieuwendijk 13",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": true,
+      "gable": "cornice",
+      "cornice": "simple",
+      "gableOrnament": {
+       "gablet": "crest",
+       "gabletLight": "arched"
+      },
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.9, 3.6, 3.5],
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#383229",
+       "fascia": true,
+       "fasciaColour": "#48483e",
+       "sign": {
+        "text": "POKE PERFECT",
+        "textColour": "#d8dcd0"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#463e39",
+     "wallTint": "measured",
+     "whitePoint": "#ababa9",
+     "frame": "#c4c2bc",
+     "door": "#262420",
+     "stone": "#b8b4ac",
+     "cornice": "#b8b4ac"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Poke Perfect",
+    "category": "amenity=fast_food",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-and-photo",
+    "note": "strip 2019-05-10: olive-grey fascia Poke Perfect"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | gablet: 1",
+    "symmetry": "symmetric 3-bay front with central arched crest",
+    "groundFloor": "olive-grey fascia storefront",
+    "signage": "fascia",
+    "roofline": "cornice with central arched gablet and hoist",
+    "photoRows": [1, 3, 3],
+    "citation": "strip 2019-05-10: 3 storeys, 3 bays, brown brick, keystones, central arched gablet"
+   }
+  },
+  {
+   "pandId": "0363100012179075",
+   "slug": "nieuwendijk-179075",
+   "address": "Nieuwendijk 15",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "two-light",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [4.2, 3.6, 3.4, 3.2],
+      "balconies": {
+       "storeys": [1],
+       "bays": [1],
+       "style": "guard"
+      },
+      "bands": "storey",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#5a524a",
+       "fascia": true,
+       "fasciaColour": "#5a524a",
+       "head": "round"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#5d5450",
+     "wallTint": "measured",
+     "whitePoint": "#a9a6aa",
+     "frame": "#3a3836",
+     "door": "#242220",
+     "stone": "#9c8d7a",
+     "cornice": "#8e7e6c"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "other",
+    "name": "Groenendael",
+    "category": "tourism=hostel",
+    "bag": ["winkelfunctie", "bijeenkomstfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-only",
+    "note": "strip 2019-05-10: arched dark stone ground opening with roller shutter"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: arched storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay Jugendstil brick front",
+    "groundFloor": "arched dark stone portal",
+    "signage": "fascia",
+    "roofline": "deep bracketed brick cornice",
+    "photoRows": [1, 3, 3, 3],
+    "photoGables": 0,
+    "citation": "strip 2019-05-10: 4 storeys, 3 bays, brown-tan brick, arched shopfront, 1st-floor balcony"
+   }
+  },
+  {
+   "pandId": "0363100012179070",
+   "slug": "nieuwendijk-179070",
+   "address": "Nieuwendijk 17A-17E",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "none",
+      "doorBay": null,
+      "windows": "plain",
+      "bays": [3, 3, 3, 2],
+      "bayWidths": [0.8, 1.8, 0.8],
+      "storeys": 4,
+      "storeyHeights": [3.6, 2.9, 2.8, 2.7],
+      "storeyAxes": {
+       "3": [0, 1]
+      },
+      "balconies": {
+       "storeys": [2],
+       "bays": [1],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#4d4b49",
+       "fascia": true,
+       "fasciaColour": "#4d4b49",
+       "displayWindows": 3
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#5a5252",
+     "wallTint": "measured",
+     "whitePoint": "#b9bab9",
+     "frame": "#d4d4d2",
+     "door": "#242424",
+     "stone": "#c8c8c6",
+     "cornice": "#c8c8c6"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Chills & Thrills Smartshop",
+    "category": "shop=convenience",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-and-photo",
+    "note": "strip 2019-05-10: dark grey storefront with white upper frames"
+   },
+   "rhythm": {
+    "bays": "3 unequal axes (narrow-wide-narrow)",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 2",
+    "symmetry": "asymmetric 1980s infill",
+    "groundFloor": "dark grey storefront",
+    "signage": "fascia",
+    "roofline": "flat parapet",
+    "photoRows": [1, 3, 3, 2],
+    "photoGables": 0,
+    "citation": "strip 2019-05-10: 4 storeys, unequal 3-bay dark brick infill with balcony"
+   }
+  },
+  {
+   "pandId": "0363100012179069",
+   "slug": "nieuwendijk-179069",
+   "address": "Nieuwendijk 19A-19C",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "gableOrnament": {
+       "gablet": "crest",
+       "gabletLight": "arched"
+      },
+      "doorBay": null,
+      "windows": "sash-1-over-1",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.9, 3.6, 3.5],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "stone",
+        "keystone": true
+       }
+      },
+      "bands": "storey",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242020",
+       "fascia": true,
+       "fasciaColour": "#242020",
+       "sign": {
+        "text": "LOST IN AMSTERDAM",
+        "textColour": "#d83028"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#6c665c",
+     "wallMaterial": "stucco",
+     "frame": "#8a8278",
+     "door": "#201c1c",
+     "stone": "#9e9688",
+     "cornice": "#9e9688"
+    },
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "cafe",
+    "name": "Lost in amsterdam",
+    "category": "amenity=cafe",
+    "bag": ["overige gebruiksfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-and-photo",
+    "note": "strip 2019-05-10: black storefront with red Lost in Amsterdam sign"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | gablet: 1",
+    "symmetry": "symmetric 3-bay cream stucco facade with arched crest",
+    "groundFloor": "black storefront with red neon sign",
+    "signage": "fascia",
+    "roofline": "cornice with central arched crest",
+    "photoRows": [1, 3, 3],
+    "citation": "strip 2019-05-10: 3 storeys, 3 bays, cream stucco, segmental arches, arched crest"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012179080", "stripRow": 477, "evidence": "strip 2019-05-10: bell gable foot sits above 2nd-floor windows (~10.2 m)"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true
+ }
+}

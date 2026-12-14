@@ -1,0 +1,89 @@
+{
+ "street": "Jan Pieter Heijestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012159137",
+   "addresses": [
+    "Jan Pieter Heijestraat 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 153-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000686366"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8932661539,
+     "lngLat": [
+      4.86544,
+      52.3607852
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "153",
+      "addr:postcode": "1054MG",
+      "addr:street": "Jan Pieter Heijestraat",
+      "beauty": "nails",
+      "name": "Vief",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012153827",
+   "addresses": [
+    "Jan Pieter Heijestraat 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 155-H",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000686374"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4920782321,
+     "lngLat": [
+      4.8654677,
+      52.3607389
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "155",
+      "addr:postcode": "1054MG",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date": "2025-01-16",
+      "email": "bloomyseason@outlook.com",
+      "name": "Sunny days Chineese massage",
+      "name:nl": "Sunny days Chineese massage",
+      "opening_hours": "Mo-Su 11:00-22:00",
+      "payment:cash": "yes",
+      "phone": "+31 20 785 1661",
+      "shop": "massage",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

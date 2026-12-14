@@ -1,0 +1,539 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "heije-115-119",
+ "street": "Jan Pieter Heijestraat",
+ "sources": [
+  {
+   "id": "strip-2024-11-29",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-29",
+   "image": "staging/block-face/heije-115-119/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Jan Pieter Heijestraat 113-119D: 113 stepped corner block (blind corner bay + 3-storey 3-bay + 4-storey 2-bay); 115 BBrood! tall 4-storey + stepped gable; 117 Jan Pieter IJsje tall 4-storey + right 2-bay tower; 119/119A Roz & Trakteren mirrored pair; 119B/119C Following Lucy mirrored pair with green awnings; 119D Gebrouwen door Vrouwen 4-storey corner."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012163628",
+   "slug": "heije-163628",
+   "address": "Jan Pieter Heijestraat 113",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "share": 0.68,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "gridAt": {"from": 0.30, "to": 0.97},
+      "storeys": 3,
+      "storeyHeights": [3.6, 3.5, 3.4],
+      "dormers": 1,
+      "dormerAt": [{"from": 0.52, "to": 0.68}],
+      "dormerStyle": "plain",
+      "dormerBody": "timber",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e4868",
+       "fascia": true,
+       "fasciaColour": "#e8e6de",
+       "sign": {"text": "NEW CLEAN BROTHERS", "textColour": "#20242a"}
+      }
+     },
+     {
+      "id": "front1",
+      "share": 0.32,
+      "stepBody": true,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 1,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.4, 3.3, 3.2],
+      "balconies": {"storeys": [2], "bays": [0], "style": "guard"},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e6e2d8",
+       "fascia": true,
+       "fasciaColour": "#e6e2d8"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#8d6b4f",
+     "frame": "#e8e6de",
+     "door": "#242420",
+     "stone": "#e4dfd4",
+     "cornice": "#e0dbd0"
+    },
+    "roof": {
+     "material": "red-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "NEW Clean Brothers",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: blue-white laundry NEW Clean Brothers left, white storefront right"
+   },
+   "rhythm": {
+    "bays": "6 bays (blind left + 3 lower + 2 raised)",
+    "windowsPerStorey": "ground: 2 shops | 1: 3+2 | 2: 3+2 | 3: 0+2",
+    "symmetry": "stepped 3-storey and 4-storey corner block",
+    "groundFloor": "laundry storefront left, white shopfront right",
+    "signage": "fascia",
+    "roofline": "3-storey cornice with dormer left, 4-storey raised cornice right",
+    "citation": "strip 2024-11-29: stepped 1905 corner block, red-brown brick",
+    "photoGables": 0,
+    "schemaLimits": ["blank arched stucco panel on leftmost blind bay"]
+   }
+  },
+  {
+   "pandId": "0363100012161873",
+   "slug": "heije-161873",
+   "address": "Jan Pieter Heijestraat 115",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "shouldered",
+      "shouldered": {"shoulder": 0.3, "rise": 3.8, "flatTop": 1.5, "steps": 3},
+      "atticWindows": 1,
+      "cornice": "none",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.1],
+      "windowSurround": "keystone",
+      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e6e0d2",
+       "fascia": true,
+       "fasciaColour": "#e6e0d2",
+       "residentialDoor": {"side": "right", "colour": "#242420"},
+       "shopShare": 0.76,
+       "sign": {"text": "BBROOD", "textColour": "#3a2e22"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#675746",
+     "frame": "#efefe9",
+     "door": "#242420",
+     "stone": "#e6e2d8",
+     "stoneMaterial": "painted",
+     "cornice": "#e2ded4"
+    },
+    "roof": {
+     "material": "slate",
+     "form": "saddle",
+     "pitchDeg": 35,
+     "rakeClear": true
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "BBrood!",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: cream shopfront BBrood! with right residential door"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop + door | 1: 3 | 2: 3 | 3: 3 | attic: 1",
+    "symmetry": "tall 4-storey + stepped gable",
+    "groundFloor": "cream bakery storefront with right door",
+    "signage": "window lettering",
+    "roofline": "tall stepped gable with 1 attic window",
+    "citation": "strip 2024-11-29: 4 storeys + tall stepped gable, brown brick with white bands",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012161535",
+   "slug": "heije-161535",
+   "address": "Jan Pieter Heijestraat 117",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.1],
+      "windowSurround": "stone-lintel",
+      "balconies": {"storeys": [1, 2, 3], "bays": [1], "style": "guard"},
+      "tower": {"bays": {"from": 1, "to": 2}, "rise": 1.3, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#a5d4b2",
+       "fascia": true,
+       "fasciaColour": "#a5d4b2",
+       "sign": {"text": "JAN PIETER IJSJE", "textColour": "#263c2e"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#6d6253",
+     "frame": "#efefe9",
+     "door": "#242420",
+     "stone": "#e6e2d8",
+     "cornice": "#e2ded4"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Jan Pieter IJsje",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: mint-green storefront Jan Pieter IJsje"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | attic: 2",
+    "symmetry": "asymmetric 2-bay right wall dormer",
+    "groundFloor": "mint-green ice cream shopfront",
+    "signage": "fascia",
+    "roofline": "cornice with 2-bay right wall dormer",
+    "citation": "strip 2024-11-29: 4 storeys + 2-bay right dormer, grey-brown brick, centre balconies",
+    "photoRows": [2, 3, 3, 3, 2],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012099777",
+   "slug": "heije-099777",
+   "address": "Jan Pieter Heijestraat 119",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.1],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "axisHeads": {"1": {"kind": "round", "storeys": [3]}},
+      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e2ddd0",
+       "fascia": true,
+       "fasciaColour": "#262420",
+       "sign": {"text": "ROZ", "textColour": "#e8e2d0"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#78624d",
+     "frame": "#eeeeea",
+     "door": "#242420",
+     "stone": "#e4dfd4",
+     "cornice": "#e0dbd0"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Roz",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: cream storefront with black fascia Roz"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | attic: 1",
+    "symmetry": "paired with 119A",
+    "groundFloor": "cream storefront with dark fascia",
+    "signage": "fascia",
+    "roofline": "cornice with centre 1-bay tower dormer",
+    "citation": "strip 2024-11-29: 4 storeys + centre dormer, red-brown brick, centre balconies",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012113896",
+   "slug": "heije-113896",
+   "address": "Jan Pieter Heijestraat 119A",
+   "sameAs": "0363100012099777",
+   "overrides": {
+    "fronts": [
+     {
+      "doorBay": 0,
+      "shopfront": {
+       "colour": "#e6e2d8",
+       "fascia": true,
+       "fasciaColour": "#e6e2d8",
+       "sign": {"text": "TRAKTEREN", "textColour": "#242420"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#735d49"
+    }
+   },
+   "groundFloor": {
+    "use": "cafe",
+    "name": "Trakteren",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: white-framed cafe storefront Trakteren"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | attic: 1",
+    "symmetry": "paired with 119",
+    "groundFloor": "cream cafe storefront",
+    "signage": "fascia",
+    "roofline": "cornice with centre 1-bay tower dormer",
+    "citation": "strip 2024-11-29: 4 storeys + centre dormer, red-brown brick, centre balconies",
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012159595",
+   "slug": "heije-159595",
+   "address": "Jan Pieter Heijestraat 119B",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.1],
+      "windowSurround": "keystone",
+      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "tower": {"bays": {"from": 0, "to": 1}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e3628",
+       "fascia": true,
+       "fasciaColour": "#7fa86a",
+       "awning": {"style": "fabric-straight", "colour": "#7fa86a"},
+       "sign": {"text": "FOLLOWING LUCY", "textColour": "#f2efe8", "mount": "awning"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#71614e",
+     "frame": "#efefe9",
+     "door": "#242420",
+     "stone": "#e6e2d8",
+     "cornice": "#e2ded4"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Following Lucy",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: sage-green awning Following Lucy spanning 119B-119C"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | attic: 2",
+    "symmetry": "mirrored pair with 119C",
+    "groundFloor": "sage-green awning clothing shopfront",
+    "signage": "sage-green awning",
+    "roofline": "cornice with 2-bay left wall dormer",
+    "citation": "strip 2024-11-29: 4 storeys + 2-bay left arched dormer, red-brown brick",
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012167116",
+   "slug": "heije-167116",
+   "address": "Jan Pieter Heijestraat 119C",
+   "sameAs": "0363100012159595",
+   "overrides": {
+    "fronts": [
+     {
+      "doorBay": 0,
+      "tower": {"bays": {"from": 1, "to": 2}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
+      "shopfront": {
+       "colour": "#2e3628",
+       "fascia": true,
+       "fasciaColour": "#7fa86a",
+       "awning": {"style": "fabric-straight", "colour": "#7fa86a"},
+       "sign": null
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#75624e"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Following Lucy",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: sage-green awning continuation of Following Lucy (119B-C)"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | attic: 2",
+    "symmetry": "mirrored pair with 119B",
+    "groundFloor": "sage-green awning clothing shopfront",
+    "signage": "sage-green awning",
+    "roofline": "cornice with 2-bay right wall dormer",
+    "citation": "strip 2024-11-29: 4 storeys + 2-bay right arched dormer, red-brown brick",
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012156137",
+   "slug": "heije-156137",
+   "address": "Jan Pieter Heijestraat 119D",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "bayWidths": [0.95, 0.9, 0.9],
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.3, 3.2, 3.2],
+      "bands": "painted",
+      "bandLines": ["sill", "head"],
+      "bandHeights": {"sill": 0.1, "head": 0.12},
+      "bandStoreys": [1, 2, 3],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#4e3422",
+       "fascia": true,
+       "fasciaColour": "#3a281a",
+       "residentialDoor": {"side": "left", "colour": "#3a281a"},
+       "shopShare": 0.72,
+       "sign": {"text": "GEBROUWEN DOOR VROUWEN", "textColour": "#e6dfc8"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#776452",
+     "frame": "#efefe9",
+     "door": "#3a281a",
+     "stone": "#e6e2d8",
+     "stoneMaterial": "painted",
+     "cornice": "#e2ded4"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "bar",
+    "name": "Gebrouwen door Vrouwen",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: dark wood pub front Gebrouwen door Vrouwen"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: door + pub | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "3-bay corner block",
+    "groundFloor": "wood-framed pub front with left door",
+    "signage": "fascia",
+    "roofline": "heavy cornice",
+    "citation": "strip 2024-11-29: 4 storeys, 3 bays, brown brick with white bands",
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012163628", "front": "front0", "stripRow": 460, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: left 3-storey wing cornice at ~10.6 m"},
+   {"pand": "0363100012163628", "front": "front1", "stripRow": 340, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: right 4-storey wing cornice at ~13.6 m"},
+   {"pand": "0363100012161873", "stripRow": 348, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: main cornice/gable foot at ~13.4 m below stepped gable"},
+   {"pand": "0363100012161535", "stripRow": 348, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~13.4 m below right 2-bay wall dormer"},
+   {"pand": "0363100012099777", "stripRow": 356, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~13.2 m below centre tower"},
+   {"pand": "0363100012113896", "stripRow": 356, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~13.2 m below centre tower"},
+   {"pand": "0363100012159595", "stripRow": 356, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~13.2 m below 2-bay wall dormer"},
+   {"pand": "0363100012167116", "stripRow": 356, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~13.2 m below 2-bay wall dormer"}
+  ],
+  "corniceGroups": [],
+  "identical": [
+   {"pands": ["0363100012099777", "0363100012113896"], "evidence": "strip 2024-11-29: mirrored 1903 pair 119-119A"},
+   {"pands": ["0363100012159595", "0363100012167116"], "evidence": "strip 2024-11-29: mirrored 1903 pair 119B-119C"}
+  ],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 30,
+   "evidence": "strip 2024-11-29 shows sky above cornices and gables"
+  }
+ }
+}

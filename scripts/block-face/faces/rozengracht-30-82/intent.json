@@ -1,0 +1,172 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "rozengracht-30-82",
+ "street": "Rozengracht",
+ "sources": [
+  {
+   "id": "strip-2025-01-20",
+   "kind": "street-panorama",
+   "capturedAt": "2025-01-20",
+   "image": "staging/block-face/rozengracht-30-82/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Rozengracht 34-36: 36 brown brick with white neck gable van der Linde; 34 brown brick shouldered gable De Kinderboekwinkel."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012168613",
+   "slug": "rozengracht-168613",
+   "address": "Rozengracht 36",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rozengracht",
+      "basement": "none",
+      "hoist": true,
+      "gable": "neck",
+      "crownCap": "rounded",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "six-pane",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.6, 3.2, 3.2],
+      "atticWindows": 1,
+      "atticWindowWidth": 1.1,
+      "gableOrnament": {"wings": "scrolls", "finial": "vase"},
+      "balconies": {"storeys": [3], "bays": [1], "style": "guard"},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e4e2d8",
+       "fascia": true,
+       "fasciaColour": "#e4e2d8",
+       "entrance": "centre",
+       "glazing": "single",
+       "stallriser": "low",
+       "residentialDoor": {"side": "right", "colour": "#1c1e1c"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#231e19",
+     "frame": "#222422",
+     "door": "#1c1e1c",
+     "stone": "#e4e2d8",
+     "cornice": "#e4e2d8"
+    },
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "evidence": "strip 2025-01-20: neck gable over 13.53 m cornice"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "van der Linde",
+    "category": "craft",
+    "osm": {"type": "node", "id": 1588328786, "name": "van der Linde"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2025-01-20",
+    "agreement": "osm-and-photo",
+    "note": "strip 2025-01-20: cream shopfront with right residential door"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: shop + door | 1: 3 | 2: 3 | 3: 3 | gable: 1",
+    "symmetry": "symmetric above ground",
+    "groundFloor": "cream shopfront with right residential door",
+    "signage": "none",
+    "roofline": "neck gable with white scrolls and rounded cap",
+    "citation": "strip 2025-01-20 pand 1 (168613)",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012168646",
+   "slug": "rozengracht-168646",
+   "address": "Rozengracht 34",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rozengracht",
+      "basement": "none",
+      "hoist": false,
+      "gable": "shouldered",
+      "shouldered": {"shoulder": 1.6, "rise": 1.3, "flatTop": 3.4},
+      "cornice": "none",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.1],
+      "windowSurround": "sill",
+      "atticWindows": 4,
+      "atticShape": "rectangular",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#202220",
+       "fascia": true,
+       "fasciaColour": "#202220",
+       "sign": {"text": "DE KINDERBOEKWINKEL", "textColour": "#d4c898"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4c382c",
+     "frame": "#e8e6dc",
+     "door": "#1c1e1c",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "black-tile",
+     "source": "front",
+     "evidence": "strip 2025-01-20: broad shouldered brick attic front over 12.9 m storey line"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "de kinderboekwinkel",
+    "osm": {"type": "node", "id": 2720972145, "name": "VaM - Voeding als Medicatie"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2025-01-20",
+    "agreement": "conflict",
+    "note": "OSM lists VaM; strip 2025-01-20 shows de kinderboekwinkel on dark fascia"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3 | 3: 3 | attic: 4",
+    "symmetry": "symmetric",
+    "groundFloor": "dark shopfront de kinderboekwinkel",
+    "signage": "gold lettering on dark fascia",
+    "roofline": "broad shouldered brick gable with 4-light attic window",
+    "citation": "strip 2025-01-20 pand 2 (168646)",
+    "photoRows": [1, 3, 3, 3, 4],
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012168646", "stripRow": 253, "evidence": "strip 2025-01-20: gable shoulder at ~12.9 m (3DBAG 15.78 reads attic top)"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 60,
+   "evidence": "strip 2025-01-20: 36 and 34 use front gable roofs"
+  }
+ }
+}

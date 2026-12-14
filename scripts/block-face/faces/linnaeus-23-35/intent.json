@@ -1,0 +1,409 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "linnaeus-23-35",
+ "street": "Linnaeusstraat",
+ "sources": [
+  {
+   "id": "strip-2023-01-02",
+   "kind": "street-panorama",
+   "capturedAt": "2023-01-02",
+   "image": "staging/block-face/linnaeus-23-35/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Linnaeusstraat 23-35: 23-27 tall 1881 brick trio with bracketed cornices and pediment dormers; 29 gabled pub De Biertuin; 31-35 1985 7-bay flat apartment block with Baldev shopfront."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012154124",
+   "slug": "linnaeus-154124",
+   "address": "Linnaeusstraat 23",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Linnaeusstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       4.5,
+       4.2,
+       4.1,
+       3.9
+      ],
+      "windowSurround": "keystone",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "timber",
+      "dormerSize": {
+       "sill": 0.2,
+       "rise": 1.5,
+       "setback": 0.35
+      },
+      "partyClip": true
+     }
+    ],
+    "palette": {
+     "brick": "#453832",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa",
+     "frame": "#e6e2d8",
+     "door": "#2c2824",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2023-01-02",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-02: residential front behind hedge, door right"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: 2 + door | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "matching trio with 25 and 27",
+    "groundFloor": "residential entrance right",
+    "signage": "none",
+    "roofline": "bracketed cornice, 1 pediment dormer",
+    "citation": "strip 2023-01-02 pand 1: 4 tall storeys, 3 bays, centre balconies, pediment dormer"
+   }
+  },
+  {
+   "pandId": "0363100012159201",
+   "slug": "linnaeus-159201",
+   "address": "Linnaeusstraat 25",
+   "sameAs": "0363100012154124",
+   "overrides": {
+    "fronts": [
+     {
+      "doorBay": 0
+     }
+    ],
+    "palette": {
+     "brick": "#4f4640",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "overige gebruiksfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2023-01-02",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-02: residential front, door left"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: door + 2 | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "matching trio with 23 and 27",
+    "groundFloor": "residential entrance left",
+    "signage": "none",
+    "roofline": "bracketed cornice, 1 pediment dormer",
+    "citation": "strip 2023-01-02 pand 2: matches 23"
+   }
+  },
+  {
+   "pandId": "0363100012152605",
+   "slug": "linnaeus-152605",
+   "address": "Linnaeusstraat 27",
+   "sameAs": "0363100012154124",
+   "overrides": {
+    "fronts": [
+     {
+      "doorBay": 0
+     }
+    ],
+    "palette": {
+     "brick": "#423a35",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    }
+   },
+   "groundFloor": {
+    "use": "office",
+    "name": "Huisartsenpraktijk Linnaeus",
+    "category": "amenity=doctors",
+    "osm": {
+     "type": "node",
+     "id": 12754527634,
+     "name": "Huisartsenpraktijk Linnaeus"
+    },
+    "bag": [
+     "gezondheidszorgfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: townhouse medical practice in 23-27 trio"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: door + 2 | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "matching trio with 23 and 25",
+    "groundFloor": "residential-style entrance left",
+    "signage": "none",
+    "roofline": "bracketed cornice, 1 pediment dormer",
+    "citation": "strip 2023-01-02 pand 3: matches 23-25"
+   }
+  },
+  {
+   "pandId": "0363100012112463",
+   "slug": "linnaeus-112463",
+   "address": "Linnaeusstraat 29",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Linnaeusstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "step",
+      "crownSteps": 3,
+      "crownRise": 1.05,
+      "atticWindows": 1,
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [
+       4,
+       4,
+       4
+      ],
+      "windowSurround": "stone-lintel",
+      "balconies": {
+       "storeys": [
+        1
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2c2420",
+       "fascia": true,
+       "fasciaColour": "#2c2420",
+       "sign": {
+        "text": "DE BIERTUIN",
+        "textColour": "#ece6d8"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3b332d",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa",
+     "frame": "#e6e2d8",
+     "door": "#2a2420",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "red-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "bar",
+    "name": "De Biertuin",
+    "category": "amenity=pub",
+    "osm": {
+     "type": "node",
+     "id": 94829657,
+     "name": "De Biertuin"
+    },
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: dark pub front De Biertuin"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3",
+    "symmetry": "symmetric 3-bay gabled front",
+    "groundFloor": "dark pub storefront De Biertuin",
+    "signage": "De Biertuin fascia",
+    "roofline": "stepped gable with 1 attic window",
+    "citation": "strip 2023-01-02 pand 4: 3 storeys + stepped gable, 3 bays"
+   }
+  },
+  {
+   "pandId": "0363100012109340",
+   "slug": "linnaeus-109340",
+   "address": "Linnaeusstraat 31-35",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Linnaeusstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "none",
+      "parapet": {
+       "courses": 18,
+       "coping": true
+      },
+      "doorBay": 2,
+      "windows": "casement-pair",
+      "bays": 7,
+      "bayWidths": [
+       1.6,
+       1.6,
+       2.2,
+       2.2,
+       1.6,
+       1.6,
+       1.6
+      ],
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.6,
+       3.6,
+       3.6
+      ],
+      "windowSurround": "sill",
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        2,
+        3
+       ],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#22201e",
+       "fascia": true,
+       "fasciaColour": "#22201e",
+       "bays": [
+        4,
+        6
+       ],
+       "sign": {
+        "text": "BALDEV",
+        "textColour": "#d8c88a"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4e453d",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa",
+     "frame": "#e6e2d8",
+     "door": "#2a2824",
+     "stone": "#dedad0",
+     "cornice": "#524c46"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat",
+     "evidence": "strip 2023-01-02 shows flat brick parapet against sky"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Baldev",
+    "category": "shop=jewelry",
+    "osm": {
+     "type": "node",
+     "id": 2826835539,
+     "name": "Baldev"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: Baldev Juweliers on right 3 bays, residential left and centre"
+   },
+   "rhythm": {
+    "bays": "7 bays: 2 left, 2 wider balcony bays centre, 3 right",
+    "windowsPerStorey": "ground: 2 + door + Baldev shop | 1-3: 7",
+    "symmetry": "asymmetric 1985 apartment block",
+    "groundFloor": "Baldev storefront on right 3 bays, residential entrance centre",
+    "signage": "Baldev fascia on right 3 bays",
+    "roofline": "flat brick parapet",
+    "citation": "strip 2023-01-02 pand 5: 4 storeys, 7 bays, 2 centre balcony stacks, flat parapet"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {
+    "pands": [
+     "0363100012154124",
+     "0363100012159201",
+     "0363100012152605"
+    ],
+    "trust": "photo",
+    "reference": "0363100012159201",
+    "evidence": "strip 2023-01-02: Linnaeusstraat 23, 25, 27 share one continuous bracketed cornice line at ~16.9 m"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 65,
+   "evidence": "strip 2023-01-02 shows steep mansard slate roof on 23-27, gable on 29, flat roof behind parapet on 31-35"
+  },
+  "measuredEaves": [
+   {
+    "pand": "0363100012112463",
+    "stripRow": 404,
+    "frontRoof": {
+     "topRow": 233,
+     "pitchDeg": 65
+    },
+    "evidence": "strip 2023-01-02: cornice at ~12.0 m under 3-step gable to ~16.2 m"
+   }
+  ]
+ }
+}

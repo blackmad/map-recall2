@@ -1,0 +1,274 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "overtoom-93-101",
+ "street": "Overtoom",
+ "sources": [
+  {
+   "id": "strip-2024-11-29",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-29",
+   "image": "staging/block-face/overtoom-93-101/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Overtoom 93A-101: 93A four-storey brick with white erker and deep entablature; 95-99 twin 1927 five-storey Amsterdam School blocks; 101 three-storey corner shop Bonsoir."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012155990",
+   "slug": "overtoom-155990",
+   "address": "Overtoom 93A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Overtoom",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "entablature": {"rise": 1.4, "cap": 0.35, "frieze": "trim", "architrave": 0.14},
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.6, 3.5, 3.5],
+      "windowSurround": "stone-lintel",
+      "bayWindows": {"bays": {"from": 1, "to": 1}, "storeys": [1], "finish": "painted", "cap": "flat"},
+      "balconies": {"storeys": [2], "bays": [1], "style": "stone-console", "rail": "iron"},
+      "dormers": 1,
+      "dormerStyle": "arched",
+      "dormerBody": "stone",
+      "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 1.1},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222422",
+       "fascia": true,
+       "fasciaColour": "#dcd4c4"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#82785e",
+     "frame": "#efeee8",
+     "door": "#1e201e",
+     "stone": "#eae6dc",
+     "cornice": "#eae6dc"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only",
+    "note": "strip 2024-11-29: dark storefront behind tram stop, cream fascia"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 (centre erker) | 2: 3 (centre balcony) | 3: 3 | roof: 1 arched dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark storefront with cream fascia",
+    "signage": "none",
+    "roofline": "deep white entablature cornice with central arched stone dormer",
+    "citation": "strip 2024-11-29 pand 1 (155990)",
+    "photoRows": [1, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012237187",
+   "slug": "overtoom-237187",
+   "address": "Overtoom 95-95A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Overtoom",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "casement-toplight",
+      "bays": 4,
+      "bayWidths": [1.3, 0.85, 0.85, 1.3],
+      "axisWindows": {"0": "casement-triple", "3": "casement-triple"},
+      "storeys": 5,
+      "storeyHeights": [3.7, 3.4, 3.4, 3.4, 3.4],
+      "balconies": {"storeys": [1, 2, 3], "bays": [1, 2], "style": "guard"},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222624",
+       "fascia": true,
+       "fasciaColour": "#ddd5c4",
+       "displayWindows": 2,
+       "sign": {"text": "KOFFIE ACADEMIE", "textColour": "#2b251c"},
+       "residentialDoor": {"side": "left", "colour": "#1c1e1c"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#241b13",
+     "frame": "#efeee8",
+     "door": "#1c1e1c",
+     "stone": "#e4e0d4",
+     "cornice": "#e4e0d4"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "bar",
+    "name": "Koffie Academie",
+    "category": "amenity=bar",
+    "osm": {"type": "node", "id": 4846043122, "name": "Koffie Academie"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: cream awning Koffie Academie storefront"
+   },
+   "rhythm": {
+    "bays": "4 axes (wide outer triple-lights, paired inner balcony axes)",
+    "windowsPerStorey": "ground: door + shop | 1: 4 | 2: 4 | 3: 4 | 4: 4",
+    "symmetry": "paired with 97-99",
+    "groundFloor": "dark storefront with cream awning",
+    "signage": "cream awning",
+    "roofline": "simple white eaves band over flat roof",
+    "citation": "strip 2024-11-29 pand 2 (237187)",
+    "photoRows": [2, 4, 4, 4, 4],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012236976",
+   "slug": "overtoom-236976",
+   "address": "Overtoom 97-99",
+   "sameAs": "0363100012237187",
+   "overrides": {
+    "fronts": [
+     {
+      "shopfront": {
+       "colour": "#222422",
+       "fascia": true,
+       "fasciaColour": "#222422",
+       "awning": {"style": "none", "colour": "#222422"},
+       "sign": {"text": "TAKE WOK", "textColour": "#e06428", "mount": "fascia", "align": "left"},
+       "residentialDoor": {"side": "left", "colour": "#1c1e1c"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#1d1610"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Take Wok",
+    "category": "amenity=restaurant",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: Take Wok dark fascia left and Snackbar Miriam right"
+   },
+   "rhythm": {
+    "bays": "4 axes (wide outer triple-lights, paired inner balcony axes)",
+    "windowsPerStorey": "ground: door + restaurant | 1: 4 | 2: 4 | 3: 4 | 4: 4",
+    "symmetry": "paired with 95-95A",
+    "groundFloor": "dark restaurant fascia Take Wok and Snackbar Miriam",
+    "signage": "orange lettering TAKE WOK on dark fascia",
+    "roofline": "simple white eaves band over flat roof",
+    "citation": "strip 2024-11-29 pand 3 (236976)",
+    "photoRows": [2, 4, 4, 4, 4],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012160269",
+   "slug": "overtoom-160269",
+   "address": "Overtoom 101",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Overtoom",
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "crownBays": {"from": 1, "to": 1},
+      "crownRise": 0.9,
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.5, 3.2, 3.2],
+      "windowSurround": "stone-lintel",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222422",
+       "fascia": true,
+       "fasciaColour": "#e2ded2",
+       "sign": {"text": "BONSOIR", "textColour": "#8e2420"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#32281e",
+     "frame": "#efeee8",
+     "door": "#1e201e",
+     "stone": "#dcd8cc",
+     "cornice": "#dcd8cc"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Bonsoir",
+    "category": "shop=convenience",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: Bonsoir convenience shop white fascia"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3",
+    "symmetry": "symmetric",
+    "groundFloor": "dark storefront with cream Bonsoir fascia",
+    "signage": "red lettering BONSOIR on cream fascia",
+    "roofline": "simple cornice with central pointed brick gablet",
+    "citation": "strip 2024-11-29 pand 4 (160269)",
+    "photoRows": [1, 3, 3],
+    "photoGables": 1
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {
+    "pands": ["0363100012237187", "0363100012236976"],
+    "evidence": "strip 2024-11-29: matching 1927 five-storey Amsterdam School pair"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "survey",
+   "evidence": "strip 2024-11-29: 3DBAG LoD2.2 roofs match mansard and flat rooflines"
+  }
+ }
+}

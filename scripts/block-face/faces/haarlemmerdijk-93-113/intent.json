@@ -1,0 +1,730 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "haarlemmerdijk-93-113",
+ "street": "Haarlemmerdijk",
+ "sources": [
+  {
+   "id": "strip-2022-12-15",
+   "kind": "street-panorama",
+   "capturedAt": "2022-12-15",
+   "image": "staging/block-face/haarlemmerdijk-93-113/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Haarlemmerdijk 95-113 (odd), trimmed after 93 to avoid 3.66 m BAG frontage split gap on 165105: 95 (1905 4-storey frieze cornice, Keurslagerij Pouw), 97-105 (1997 merged pand: 97 4-storey Diva + 99-101 twin point gables Het Vachtje + 103 brick balconies + 105 glass stair tower), 107-109 (1665 dark painted-brick pair, De Mof), 111 (1940 3-storey frieze, Vermeiden Antiek), 113 (1981 3-storey with balcony & dormer, meili)."
+ },
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "measuredEaves": [
+   {
+    "pand": "0363100012176699",
+    "stripRow": 138,
+    "evidence": "strip 2022-12-15: white frieze cornice top of No. 95 at row 138 (~15.43 m)"
+   },
+   {
+    "pand": "0363100012165106",
+    "front": "a",
+    "stripRow": 133,
+    "evidence": "strip 2022-12-15: bracketed cornice top of No. 97 at row 133 (~15.55 m)"
+   },
+   {
+    "pand": "0363100012165106",
+    "front": "b",
+    "stripRow": 256,
+    "evidence": "strip 2022-12-15: eaves line under twin gables of No. 99-101 at row 256 (~12.48 m)"
+   },
+   {
+    "pand": "0363100012165106",
+    "front": "c",
+    "stripRow": 223,
+    "evidence": "strip 2022-12-15: cornice top of No. 103 at row 223 (~13.3 m)"
+   },
+   {
+    "pand": "0363100012165106",
+    "front": "d",
+    "stripRow": 155,
+    "evidence": "strip 2022-12-15: top of No. 105 stair tower at row 155 (~15.0 m)"
+   },
+   {
+    "pand": "0363100012176579",
+    "front": "a",
+    "stripRow": 307,
+    "evidence": "strip 2022-12-15: cornice eaves of No. 107 at row 307 (~11.2 m)"
+   },
+   {
+    "pand": "0363100012176579",
+    "front": "b",
+    "stripRow": 286,
+    "evidence": "strip 2022-12-15: tall frieze cornice top of No. 109 at row 286 (~11.72 m)"
+   },
+   {
+    "pand": "0363100012176578",
+    "stripRow": 379,
+    "evidence": "strip 2022-12-15: frieze cornice top of No. 111 at row 379 (~9.4 m)"
+   },
+   {
+    "pand": "0363100012176702",
+    "stripRow": 384,
+    "evidence": "strip 2022-12-15: cornice top of No. 113 at row 384 (~9.28 m)"
+   }
+  ],
+  "photoTops": [
+   {
+    "pand": "0363100012176579",
+    "front": "a",
+    "row": 235,
+    "evidence": "strip 2022-12-15: pediment dormer peak of No. 107 at row 235 (~13.0 m)"
+   },
+   {
+    "pand": "0363100012176702",
+    "row": 332,
+    "evidence": "strip 2022-12-15: dormer peak of No. 113 at row 332 (~10.57 m)"
+   }
+  ],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 22,
+   "evidence": "strip 2022-12-15 shows sky above cornices and gables along 95-113"
+  }
+ },
+ "houses": [
+  {
+   "pandId": "0363100012176699",
+   "slug": "haarlemmerdijk-176699",
+   "address": "Haarlemmerdijk 95",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerdijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "frieze",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       4.1,
+       3.8,
+       3.7,
+       3.8
+      ],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e3138",
+       "fascia": true,
+       "fasciaColour": "#2e3138",
+       "entrance": "right",
+       "glazing": "single",
+       "stallriser": "low",
+       "stallriserColour": "#2e3138",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#303646"
+       },
+       "sign": {
+        "text": "KEURSLAGERIJ POUW",
+        "textColour": "#e8e4dc",
+        "mount": "awning"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#484141",
+     "frame": "#e8e4da",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "bitumen",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Keurslagerij Pouw",
+    "category": "shop=butcher",
+    "osm": {
+     "type": "node",
+     "id": 10829630288,
+     "name": "Keurslagerij Pouw",
+     "tags": "shop=butcher"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: blue-striped awning Keurslagerij Pouw, 4-storey brown brick with white frieze cornice"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric",
+    "groundFloor": "storefront with blue awning",
+    "signage": "awning",
+    "roofline": "deep white frieze cornice",
+    "citation": "haarlemmerdijk-93-113 strip.jpg (2022-12-15) x 0-237",
+    "photoRows": [
+     1,
+     3,
+     3,
+     3
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012165106",
+   "slug": "haarlemmerdijk-165106",
+   "address": "Haarlemmerdijk 97-105",
+   "design": {
+    "fronts": [
+     {
+      "id": "a",
+      "street": "Haarlemmerdijk",
+      "share": 0.22,
+      "stepBody": true,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       4.1,
+       3.8,
+       3.7,
+       3.95
+      ],
+      "windowSurround": "stone-lintel",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8ce",
+       "fascia": true,
+       "fasciaColour": "#dcd8ce",
+       "entrance": "left",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#dcd8ce",
+       "sign": {
+        "text": "DIVA",
+        "textColour": "#2b2824"
+       }
+      }
+     },
+     {
+      "id": "b",
+      "street": "Haarlemmerdijk",
+      "share": 0.4,
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "crownGroups": [
+       {
+        "from": 0,
+        "to": 1
+       },
+       {
+        "from": 2,
+        "to": 3
+       }
+      ],
+      "crownRise": 0.75,
+      "cornice": "none",
+      "doorBay": null,
+      "windows": "casement-pair",
+      "bays": 4,
+      "storeys": 3,
+      "storeyHeights": [
+       4.2,
+       4.1,
+       4.15
+      ],
+      "windowSurround": "sill",
+      "atticWindows": 1,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#3b3a3c",
+       "fascia": true,
+       "fasciaColour": "#3b3a3c",
+       "entrance": "centre",
+       "glazing": "split",
+       "displayWindows": 4,
+       "stallriser": "low",
+       "stallriserColour": "#3b3a3c",
+       "sign": {
+        "text": "HET VACHTJE",
+        "textColour": "#9ab8d4"
+       }
+      }
+     },
+     {
+      "id": "c",
+      "street": "Haarlemmerdijk",
+      "share": 0.21,
+      "stepBody": true,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "casement-pair",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.3,
+       3.2,
+       3.0
+      ],
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        0,
+        1
+       ],
+       "style": "guard"
+      },
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#3b3a3c",
+       "fascia": true,
+       "fasciaColour": "#3b3a3c",
+       "entrance": "none",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#3b3a3c"
+      }
+     },
+     {
+      "id": "d",
+      "street": "Haarlemmerdijk",
+      "share": 0.17,
+      "stepBody": true,
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "casement-triple",
+      "bays": 1,
+      "storeys": 5,
+      "storeyHeights": [
+       3.6,
+       3.0,
+       2.9,
+       2.8,
+       2.7
+      ],
+      "windowShare": 0.72,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#3b3a3c",
+       "fascia": true,
+       "fasciaColour": "#3b3a3c",
+       "entrance": "none",
+       "glazing": "single",
+       "stallriser": "low",
+       "stallriserColour": "#3b3a3c"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#433935",
+     "frame": "#e8e4da",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "black-tile",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Diva / Het Vachtje",
+    "category": "shop=jewelry; shop=pet",
+    "osm": {
+     "type": "node",
+     "id": 11237905551,
+     "name": "Diva",
+     "tags": "shop=jewelry"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: cream storefront Diva left, twin point-gable Het Vachtje middle, balconied brick wing & glass stairwell right"
+   },
+   "rhythm": {
+    "bays": "10 axes across 4 sections (3+4+2+1)",
+    "windowsPerStorey": "ground: storefronts | 1: 10 | 2: 10 | 3: 6 + 2 gables | 4: 1",
+    "symmetry": "twin point gables over middle 4-bay section",
+    "groundFloor": "cream storefront left, dark storefronts across middle/right",
+    "signage": "fascia",
+    "roofline": "bracketed cornice left, twin point gables, heavy cornice, flat stairwell tower",
+    "citation": "haarlemmerdijk-93-113 strip.jpg (2022-12-15) x 237-1154",
+    "photoRows": [
+     4,
+     10,
+     10,
+     6,
+     1,
+     2
+    ],
+    "photoGables": 2
+   }
+  },
+  {
+   "pandId": "0363100012176579",
+   "slug": "haarlemmerdijk-176579",
+   "address": "Haarlemmerdijk 107-109",
+   "design": {
+    "fronts": [
+     {
+      "id": "a",
+      "street": "Haarlemmerdijk",
+      "share": 0.5,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "casement-triple",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [
+       3.8,
+       3.7,
+       3.7
+      ],
+      "windowShare": 0.72,
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "timber",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#3b2320",
+       "fascia": true,
+       "fasciaColour": "#3b2320",
+       "entrance": "right",
+       "glazing": "single",
+       "stallriser": "low",
+       "stallriserColour": "#3b2320",
+       "sign": {
+        "text": "DE MOF",
+        "textColour": "#e8e4dc"
+       }
+      }
+     },
+     {
+      "id": "b",
+      "street": "Haarlemmerdijk",
+      "share": 0.5,
+      "stepBody": true,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "frieze",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [
+       4.0,
+       3.8,
+       3.92
+      ],
+      "windowShare": 0.68,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#5c251e",
+       "fascia": true,
+       "fasciaColour": "#5c251e",
+       "entrance": "right",
+       "glazing": "single",
+       "stallriser": "low",
+       "stallriserColour": "#5c251e",
+       "sign": {
+        "text": "DE MOF",
+        "textColour": "#e8e4dc"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3a3a3a",
+     "wallMaterial": "painted-brick",
+     "frame": "#e8e4da",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "slate",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "De Mof",
+    "category": "shop=clothes",
+    "osm": {
+     "type": "node",
+     "id": 2721294312,
+     "name": "De Mof",
+     "tags": "shop=clothes"
+    },
+    "bag": [
+     "woonfunctie",
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: dark painted-brick pair De Mof with dark red shopfronts"
+   },
+   "rhythm": {
+    "bays": "3 axes left + 3 axes right",
+    "windowsPerStorey": "ground: two storefronts | 1: 6 | 2: 6 | roof: 1 dormer left",
+    "symmetry": "paired dark painted fronts",
+    "groundFloor": "dark red storefronts",
+    "signage": "fascia",
+    "roofline": "simple cornice + pediment dormer left, tall frieze cornice right",
+    "citation": "haarlemmerdijk-93-113 strip.jpg (2022-12-15) x 1155-1510",
+    "photoRows": [
+     3,
+     6,
+     6,
+     1
+    ],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012176578",
+   "slug": "haarlemmerdijk-176578",
+   "address": "Haarlemmerdijk 111",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerdijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "frieze",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [
+       3.4,
+       3.0,
+       3.0
+      ],
+      "windowShare": 0.68,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8ce",
+       "fascia": true,
+       "fasciaColour": "#dcd8ce",
+       "entrance": "right",
+       "glazing": "single",
+       "stallriser": "low",
+       "stallriserColour": "#3a322e",
+       "sign": {
+        "text": "VERMEIDEN",
+        "textColour": "#2b2824"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3d3735",
+     "frame": "#e8e4da",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "bitumen",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Vermeiden Antiek",
+    "category": "shop=antiques",
+    "osm": {
+     "type": "node",
+     "id": 11415096962,
+     "name": "Vermeiden Antiek",
+     "tags": "shop=antiques"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: cream storefront Vermeiden Antiek, 3-storey brown brick with white frieze cornice"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3",
+    "symmetry": "symmetric",
+    "groundFloor": "cream storefront",
+    "signage": "fascia",
+    "roofline": "white frieze cornice",
+    "citation": "haarlemmerdijk-93-113 strip.jpg (2022-12-15) x 1509-1678",
+    "photoRows": [
+     1,
+     3,
+     3
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012176702",
+   "slug": "haarlemmerdijk-176702",
+   "address": "Haarlemmerdijk 113",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerdijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "casement-triple",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [
+       3.4,
+       3.1,
+       2.9
+      ],
+      "windowShare": 0.72,
+      "balconies": {
+       "storeys": [
+        2
+       ],
+       "bays": [
+        0,
+        1
+       ],
+       "style": "guard"
+      },
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "dormerBody": "timber",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8ce",
+       "fascia": true,
+       "fasciaColour": "#dcd8ce",
+       "entrance": "left",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#dcd8ce",
+       "sign": {
+        "text": "MEILI",
+        "textColour": "#2b2824"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#443d39",
+     "frame": "#e8e4da",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "slate",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "meili",
+    "category": "shop=bakery",
+    "osm": {
+     "type": "node",
+     "id": 2721294364,
+     "name": "meili",
+     "tags": "shop=bakery"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: cream storefront meili, 3-storey corner brown brick with balcony and dormer"
+   },
+   "rhythm": {
+    "bays": "2 wide multi-light axes",
+    "windowsPerStorey": "ground: storefront | 1: 2 | 2: 2 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "cream storefront",
+    "signage": "fascia",
+    "roofline": "simple white cornice + 1 dormer",
+    "citation": "haarlemmerdijk-93-113 strip.jpg (2022-12-15) x 1678-1842",
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
+    "photoGables": 0
+   }
+  }
+ ]
+}

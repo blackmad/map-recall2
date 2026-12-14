@@ -1,0 +1,367 @@
+{
+ "street": "Vijzelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179397",
+   "addresses": [
+    "Vijzelstraat 39",
+    "Vijzelstraat 39C",
+    "Vijzelstraat 39D",
+    "Vijzelstraat 39E",
+    "Vijzelstraat 39F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 39",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000854747"
+    },
+    {
+     "address": "Vijzelstraat 39",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 111,
+     "bagId": "0363010012583308"
+    },
+    {
+     "address": "Vijzelstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012583309"
+    },
+    {
+     "address": "Vijzelstraat 39D",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012583310"
+    },
+    {
+     "address": "Vijzelstraat 39E",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012583311"
+    },
+    {
+     "address": "Vijzelstraat 39F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012583312"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725879145,
+     "lngLat": [
+      4.8932996,
+      52.3659838
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39",
+      "addr:postcode": "1017HE",
+      "addr:street": "Vijzelstraat",
+      "amenity": "bar",
+      "name": "Feijoa",
+      "opening_hours": "Mo-Th 17:00-01:00, Fr,Sa 17:00-03:00, Su 17:00-01:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179456",
+   "addresses": [
+    "Vijzelstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 41",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000989222"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725879270,
+     "lngLat": [
+      4.8933001,
+      52.3659389
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41",
+      "addr:postcode": "1017HE",
+      "addr:street": "Vijzelstraat",
+      "amenity": "restaurant",
+      "name": "Bella Regina",
+      "opening_hours": "Mo-Su 12:00-24:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.bellaregina.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179455",
+   "addresses": [
+    "Vijzelstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 43",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003695342"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179387",
+   "addresses": [
+    "Vijzelstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 45",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 232,
+     "bagId": "0363010003695343"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725879296,
+     "lngLat": [
+      4.8932569,
+      52.3658668
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45",
+      "addr:postcode": "1017HE",
+      "addr:street": "Vijzelstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "cuisine": "local",
+      "name": "Senses by Lard Bertelsen",
+      "opening_hours": "We-Sa 18:00-23:00",
+      "opening_hours:kitchen": "We-Sa 18:00-21:30",
+      "phone": "+31 20 530 6266",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.sensesrestaurant.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168046",
+   "addresses": [
+    "Vijzelstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 49",
+     "use": "logiesfunctie",
+     "areaM2": 1774,
+     "bagId": "0363010003695344"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725879307,
+     "lngLat": [
+      4.8932578,
+      52.3657859
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49",
+      "addr:postcode": "1017HE",
+      "addr:street": "Vijzelstraat",
+      "check_date": "2025-03-15",
+      "check_date:internet_access": "2025-03-15",
+      "internet_access": "wlan",
+      "name": "The Albus",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.albushotel.com/en/index.html",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168180",
+   "addresses": [
+    "Vijzelstraat 51B",
+    "Vijzelstraat 51C",
+    "Vijzelstraat 51A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000854756"
+    },
+    {
+     "address": "Vijzelstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000854757"
+    },
+    {
+     "address": "Vijzelstraat 51A",
+     "use": "winkelfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000987013"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12850635648,
+     "lngLat": [
+      4.8931911,
+      52.3657094
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51",
+      "addr:postcode": "1017HE",
+      "addr:street": "Vijzelstraat",
+      "amenity": "recycling",
+      "brand": "Statiegeld Retourshop",
+      "brand:wikidata": "Q134520082",
+      "name": "Statiegeld Retourshop",
+      "operator": "Statiegeld Nederland",
+      "operator:wikidata": "Q110995428",
+      "recycling:deposit": "only",
+      "recycling_type": "centre"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168179",
+   "addresses": [
+    "Vijzelstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 55-H",
+     "use": "winkelfunctie",
+     "areaM2": 366,
+     "bagId": "0363010001007329"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725879476,
+     "lngLat": [
+      4.8931845,
+      52.3656386
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55-H",
+      "addr:postcode": "1017HE",
+      "addr:street": "Vijzelstraat",
+      "branch": "Amsterdam",
+      "brand": "De Slegte",
+      "brand:website": "https://www.deslegte.com/",
+      "brand:wikidata": "Q2176175",
+      "check_date": "2024-05-24",
+      "description": "Volgens de website op 53, maar in bagviewer bestaat dat adres niet. Volgens mij is dit wel het juiste gebouw.",
+      "email": "amsterdam@deslegte.com",
+      "name": "De Slegte",
+      "opening_hours": "Mo 12:00-18:00; Tu-Sa 10:00-18:00; Su 12:00-17:00",
+      "phone": "+31 20 3419464",
+      "shop": "books",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.deslegte.com/amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168181",
+   "addresses": [
+    "Vijzelstraat 57A",
+    "Vijzelstraat 57B",
+    "Vijzelstraat 57C",
+    "Vijzelstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 59",
+     "use": "winkelfunctie",
+     "areaM2": 153,
+     "bagId": "0363010001007114"
+    },
+    {
+     "address": "Vijzelstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001039749"
+    },
+    {
+     "address": "Vijzelstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001039750"
+    },
+    {
+     "address": "Vijzelstraat 57C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001039751"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

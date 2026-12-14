@@ -1,0 +1,1288 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "ceintuurbaan-105-153",
+ "street": "Ceintuurbaan",
+ "sources": [
+  {
+   "id": "strip-2020-02-17",
+   "kind": "street-panorama",
+   "capturedAt": "2020-02-17",
+   "image": "staging/block-face/ceintuurbaan-105-153/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Ceintuurbaan 105-139: 15 late-19th-c. brick retail-and-apartment fronts (Sissy-Boy through Game Mania)."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012164665",
+   "slug": "ceintuurbaan-164665",
+   "address": "Ceintuurbaan 111",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.9,
+       3.7,
+       3.6,
+       3.4
+      ],
+      "windowSurround": "keystone",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "timber",
+      "dormerSize": {
+       "sill": 0.2,
+       "rise": 1.4,
+       "setback": 0.35
+      },
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#b0aba2",
+       "fascia": true,
+       "fasciaColour": "#b0aba2",
+       "sign": {
+        "text": "MOISE",
+        "textColour": "#2a2824"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#342e28",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Moise",
+    "category": "shop=clothes",
+    "osm": {
+     "type": "node",
+     "id": 332642299,
+     "name": "Moise"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: light grey Moise storefront"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront + door | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "paired with 115",
+    "groundFloor": "light grey Moise storefront",
+    "signage": "Moise fascia",
+    "roofline": "bracketed cornice, 1 pediment dormer",
+    "citation": "strip 2023-01-03 pand 2: 4 storeys, 3 bays, brown brick, centre balconies"
+   }
+  },
+  {
+   "pandId": "0363100012163931",
+   "slug": "ceintuurbaan-163931",
+   "address": "Ceintuurbaan 113",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "neck",
+      "crownCap": "rounded",
+      "crownCapRise": "low",
+      "crownShoulder": "concave",
+      "crownAt": {
+       "from": 0.15,
+       "to": 0.85
+      },
+      "atticWindows": 2,
+      "atticShape": "rectangular",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.9,
+       3.7,
+       3.6,
+       3.4
+      ],
+      "windowSurround": "keystone",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2c2422",
+       "fascia": true,
+       "fasciaColour": "#2c2422",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#7a2c2e"
+       },
+       "sign": {
+        "text": "GREENDAY",
+        "textColour": "#ece6d8",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#312c26",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Today Is Greenday",
+    "category": "amenity=fast_food",
+    "osm": {
+     "type": "node",
+     "id": 2817610270,
+     "name": "Today Is Greenday"
+    },
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: dark fascia with burgundy awning"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: door + storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "centrepiece of 111-115 trio",
+    "groundFloor": "dark storefront with burgundy awning",
+    "signage": "fascia above awning",
+    "roofline": "rounded neck gable with twin arched attic lights",
+    "citation": "strip 2023-01-03 pand 3: 4 storeys + neck gable, 3 bays"
+   }
+  },
+  {
+   "pandId": "0363100012166861",
+   "slug": "ceintuurbaan-166861",
+   "address": "Ceintuurbaan 115",
+   "sameAs": "0363100012164665",
+   "overrides": {
+    "fronts": [
+     {
+      "doorBay": 0,
+      "shopfront": {
+       "colour": "#2e2422",
+       "fascia": true,
+       "fasciaColour": "#2e2422",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#7a2c2e"
+       },
+       "sign": null
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#342e27",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "photoDate": "2020-02-17",
+    "agreement": "photo-only",
+    "note": "strip 2023-01-03: dark storefront with burgundy awning"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: door + storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "paired with 111",
+    "groundFloor": "dark storefront with burgundy awning",
+    "signage": "none",
+    "roofline": "bracketed cornice, 1 pediment dormer",
+    "citation": "strip 2023-01-03 pand 4: matches 111"
+   }
+  },
+  {
+   "pandId": "0363100012164424",
+   "slug": "ceintuurbaan-164424",
+   "address": "Ceintuurbaan 117",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 5,
+      "storeyHeights": [
+       3.7,
+       3.1,
+       3,
+       2.9,
+       2.7
+      ],
+      "windowSurround": "stone-lintel",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1e1d1b",
+       "fascia": true,
+       "fasciaColour": "#1e1d1b",
+       "sign": {
+        "text": "O MY BAG",
+        "textColour": "#ece8dc"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#332c26",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#36322e",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "O My Bag",
+    "category": "shop=bag",
+    "osm": {
+     "type": "node",
+     "id": 2817610446,
+     "name": "O My Bag"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: black O My Bag fascia"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront | 1-4: 3",
+    "symmetry": "symmetric 3-bay front",
+    "groundFloor": "black O My Bag storefront",
+    "signage": "O My Bag fascia",
+    "roofline": "flat simple cornice",
+    "citation": "strip 2023-01-03 pand 5: 5 storeys, 3 bays, brown brick, centre balconies"
+   }
+  },
+  {
+   "pandId": "0363100012164182",
+   "slug": "ceintuurbaan-164182",
+   "address": "Ceintuurbaan 119",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 5,
+      "storeyHeights": [
+       3.7,
+       3.2,
+       3.1,
+       3,
+       2.8
+      ],
+      "windowSurround": "stone-lintel",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2c2220",
+       "fascia": true,
+       "fasciaColour": "#2c2220",
+       "sign": {
+        "text": "KAM KEE",
+        "textColour": "#ece8dc"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#38312b",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Kam Kee",
+    "category": "amenity=restaurant",
+    "osm": {
+     "type": "node",
+     "id": 249628974,
+     "name": "Kam Kee"
+    },
+    "bag": [
+     "bijeenkomstfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: dark Kam Kee storefront"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront | 1-4: 3",
+    "symmetry": "symmetric 3-bay front",
+    "groundFloor": "dark Kam Kee storefront",
+    "signage": "Kam Kee fascia",
+    "roofline": "flat simple cornice",
+    "citation": "strip 2023-01-03 pand 6: 5 storeys, 3 bays, brown brick, centre balconies"
+   }
+  },
+  {
+   "pandId": "0363100012166100",
+   "slug": "ceintuurbaan-166100",
+   "address": "Ceintuurbaan 121",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.7,
+       3.6,
+       3.6
+      ],
+      "windowSurround": "stone-lintel",
+      "bayWindows": {
+       "bays": {
+        "from": 0,
+        "to": 0
+       },
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "oriel": {
+        "span": 1.1,
+        "projection": 0.45,
+        "returns": 0.3,
+        "frontLights": 2,
+        "paintedStoreys": [
+         1,
+         2,
+         3
+        ],
+        "console": true
+       }
+      },
+      "dormers": 1,
+      "dormerStyle": "pointed",
+      "dormerBody": "timber",
+      "dormerSize": {
+       "sill": 0.2,
+       "rise": 1.3,
+       "setback": 0.35
+      },
+      "dormerAt": [
+       {
+        "from": 0.08,
+        "to": 0.28
+       }
+      ],
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2a2824",
+       "fascia": true,
+       "fasciaColour": "#2a2824",
+       "sign": {
+        "text": "PIZZA TAXI",
+        "textColour": "#ece8dc"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#363029",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Pizza Taxi Da Paolo & Seba",
+    "category": "amenity=restaurant",
+    "osm": {
+     "type": "node",
+     "id": 332642301,
+     "name": "Pizza Taxi Da Paolo & Seba"
+    },
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: dark fascia Pizza Taxi"
+   },
+   "rhythm": {
+    "bays": "3 window axes, white bay window on left axis",
+    "windowsPerStorey": "ground: storefront + door | 1-3: oriel + 2 windows",
+    "symmetry": "asymmetric with left bay window",
+    "groundFloor": "dark storefront with white trim",
+    "signage": "fascia",
+    "roofline": "cornice with turret dormer left",
+    "citation": "strip 2023-01-03 pand 7: 4 storeys, left white canted bay window"
+   }
+  },
+  {
+   "pandId": "0363100012166279",
+   "slug": "ceintuurbaan-166279",
+   "address": "Ceintuurbaan 123",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.7,
+       3.6,
+       3.5
+      ],
+      "windowSurround": "stone-lintel",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#22201e",
+       "fascia": true,
+       "fasciaColour": "#22201e",
+       "sign": {
+        "text": "O MY BAG",
+        "textColour": "#ece8dc"
+       }
+      },
+      "dormers": 0
+     }
+    ],
+    "palette": {
+     "brick": "#332b25",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "O My Bag",
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "photo-only",
+    "note": "strip 2023-01-03: black fascia O MY BAG"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay front",
+    "groundFloor": "black O My Bag storefront",
+    "signage": "O My Bag fascia",
+    "roofline": "cornice with central pointed gablet",
+    "citation": "strip 2023-01-03 pand 8: 4 storeys, 3 bays, centre balconies"
+   }
+  },
+  {
+   "pandId": "0363100012158002",
+   "slug": "ceintuurbaan-158002",
+   "address": "Ceintuurbaan 125",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.7,
+       3.6,
+       3.5
+      ],
+      "windowSurround": "stone-lintel",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#22201e",
+       "fascia": true,
+       "fasciaColour": "#22201e"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#2d2622",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "photoDate": "2020-02-17",
+    "agreement": "photo-only",
+    "note": "strip 2023-01-03: continuation of black O My Bag storefront"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay front",
+    "groundFloor": "black storefront",
+    "signage": "none",
+    "roofline": "flat cornice",
+    "citation": "strip 2023-01-03 pand 9: 4 storeys, 3 bays, flat cornice"
+   }
+  },
+  {
+   "pandId": "0363100012236359",
+   "slug": "ceintuurbaan-236359",
+   "address": "Ceintuurbaan 127-129",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 5,
+      "windows": "t-window",
+      "bays": 6,
+      "storeys": 4,
+      "storeyHeights": [
+       3.7,
+       3.6,
+       3.5,
+       3.4
+      ],
+      "windowSurround": "stone-lintel",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        4
+       ],
+       "style": "guard"
+      },
+      "bayWindows": {
+       "bays": {
+        "from": 2,
+        "to": 2
+       },
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "oriel": {
+        "span": 1.25,
+        "projection": 0.45,
+        "returns": 0.3,
+        "frontLights": 3,
+        "paintedStoreys": [
+         1,
+         2,
+         3
+        ],
+        "console": true
+       }
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#262422",
+       "fascia": true,
+       "fasciaColour": "#262422",
+       "sign": {
+        "text": "VINTAGE OUTLET",
+        "textColour": "#d8c88a"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#352c25",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Vintage Outlet",
+    "category": "shop=clothes",
+    "osm": {
+     "type": "node",
+     "id": 2817610767,
+     "name": "Vintage Outlet"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: dark fascia Vintage Outlet"
+   },
+   "rhythm": {
+    "bays": "6 window axes with white bay window in centre-right",
+    "windowsPerStorey": "ground: storefront | 1-3: 6",
+    "symmetry": "asymmetric 6-bay block",
+    "groundFloor": "dark Vintage Outlet storefront",
+    "signage": "Vintage Outlet fascia",
+    "roofline": "simple cornice",
+    "citation": "strip 2023-01-03 pand 10: 4 storeys, 6 bays, white bay window"
+   }
+  },
+  {
+   "pandId": "0363100012155952",
+   "slug": "ceintuurbaan-155952",
+   "address": "Ceintuurbaan 131",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.7,
+       3.6,
+       3.5,
+       3.5
+      ],
+      "windowSurround": "keystone",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "timber",
+      "dormerSize": {
+       "sill": 0.05,
+       "rise": 0.85,
+       "setback": 0.35
+      },
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e4e0d6",
+       "fascia": true,
+       "fasciaColour": "#e4e0d6",
+       "sign": {
+        "text": "WINTER",
+        "textColour": "#262420"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#2e2823",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Winter",
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "photo-only",
+    "note": "strip 2023-01-03: white fascia W Winter"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: door + storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay front",
+    "groundFloor": "white storefront",
+    "signage": "Winter fascia",
+    "roofline": "bracketed cornice, 1 pediment dormer",
+    "citation": "strip 2023-01-03 pand 11: 4 storeys, 3 bays, centre balconies, 1 dormer"
+   }
+  },
+  {
+   "pandId": "0363100012166842",
+   "slug": "ceintuurbaan-166842",
+   "address": "Ceintuurbaan 133",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 5,
+      "storeyHeights": [
+       3.6,
+       2.8,
+       2.7,
+       2.6,
+       2.4
+      ],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#262422",
+       "fascia": true,
+       "fasciaColour": "#262422",
+       "sign": {
+        "text": "HIZI HAIR",
+        "textColour": "#ece8dc"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3b322a",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#383430",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "Hizi Hair",
+    "category": "shop=hairdresser",
+    "osm": {
+     "type": "node",
+     "id": 2817610883,
+     "name": "Hizi Hair"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: dark fascia Hizi Hair"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront | 1-4: 3",
+    "symmetry": "symmetric 3-bay front",
+    "groundFloor": "dark Hizi Hair storefront",
+    "signage": "Hizi Hair fascia",
+    "roofline": "flat simple cornice",
+    "citation": "strip 2023-01-03 pand 12: 5 storeys, 3 bays, flat roof"
+   }
+  },
+  {
+   "pandId": "0363100012162740",
+   "slug": "ceintuurbaan-162740",
+   "address": "Ceintuurbaan 135",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 5,
+      "storeyHeights": [
+       3.6,
+       2.8,
+       2.7,
+       2.6,
+       2.4
+      ],
+      "windowSurround": "sill",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "dormers": 1,
+      "dormerStyle": "box",
+      "dormerBody": "zinc",
+      "dormerAt": [
+       {
+        "from": 0.15,
+        "to": 0.85
+       }
+      ],
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1f3d2c",
+       "fascia": true,
+       "fasciaColour": "#1f3d2c",
+       "sign": {
+        "text": "THAI SPA NIRVANA",
+        "textColour": "#ece8dc"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#40352e",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#383430",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "Thai Spa Nirvana",
+    "category": "shop=massage",
+    "osm": {
+     "type": "node",
+     "id": 2817610913,
+     "name": "Thai Spa Nirvana"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: dark green storefront"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront | 1-4: 3",
+    "symmetry": "symmetric 3-bay front",
+    "groundFloor": "dark green Thai Spa storefront",
+    "signage": "dark green fascia",
+    "roofline": "flat cornice with wide flat dormer",
+    "citation": "strip 2023-01-03 pand 13: 5 storeys, 3 bays, flat box dormer"
+   }
+  },
+  {
+   "pandId": "0363100012164203",
+   "slug": "ceintuurbaan-164203",
+   "address": "Ceintuurbaan 137",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 5,
+      "storeyHeights": [
+       3.6,
+       2.8,
+       2.7,
+       2.6,
+       2.4
+      ],
+      "windowSurround": "sill",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dedad0",
+       "fascia": true,
+       "fasciaColour": "#dedad0",
+       "sign": {
+        "text": "CITYWASH",
+        "textColour": "#242220"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3e342c",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#383430",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "CityWash",
+    "category": "shop=laundry",
+    "osm": {
+     "type": "node",
+     "id": 332644231,
+     "name": "CityWash"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: white fascia Wasserette CityWash"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront | 1-4: 3",
+    "symmetry": "symmetric 3-bay front",
+    "groundFloor": "white CityWash storefront",
+    "signage": "CityWash fascia",
+    "roofline": "flat simple cornice",
+    "citation": "strip 2023-01-03 pand 14: 5 storeys, 3 bays, centre balconies"
+   }
+  },
+  {
+   "pandId": "0363100012166935",
+   "slug": "ceintuurbaan-166935",
+   "address": "Ceintuurbaan 139",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 5,
+      "storeyHeights": [
+       3.8,
+       3.4,
+       3.3,
+       3.3,
+       3.1
+      ],
+      "windowSurround": "sill",
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242220",
+       "fascia": true,
+       "fasciaColour": "#242220",
+       "sign": {
+        "text": "GAME MANIA",
+        "textColour": "#ece8dc"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3a322b",
+     "frame": "#e4e0d6",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#b8b4aa"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Game Mania",
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2020-02-17",
+    "agreement": "photo-only",
+    "note": "strip 2023-01-03: black fascia Game Mania"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront | 1-4: 3",
+    "symmetry": "symmetric 3-bay tall front",
+    "groundFloor": "black Game Mania storefront",
+    "signage": "Game Mania fascia",
+    "roofline": "tall flat cornice",
+    "citation": "strip 2023-01-03 pand 15: 5 tall storeys, 3 bays"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {
+    "pand": "0363100012164665",
+    "stripRow": 172,
+    "evidence": "strip 2020-02-17: bracketed cornice line at ~14.9 m"
+   },
+   {
+    "pand": "0363100012163931",
+    "stripRow": 172,
+    "evidence": "strip 2020-02-17: bracketed cornice line at ~14.9 m"
+   },
+   {
+    "pand": "0363100012166861",
+    "stripRow": 172,
+    "evidence": "strip 2020-02-17: bracketed cornice line at ~14.9 m"
+   },
+   {
+    "pand": "0363100012166279",
+    "stripRow": 222,
+    "evidence": "strip 2020-02-17: cornice line at ~13.6 m below central pointed dormer",
+    "frontRoof": {
+     "topRow": 182,
+     "pitchDeg": 70
+    }
+   },
+   {
+    "pand": "0363100012155952",
+    "stripRow": 226,
+    "frontRoof": {
+     "topRow": 188,
+     "pitchDeg": 70
+    },
+    "evidence": "strip 2020-02-17: cornice line at ~13.5 m below dormer and steep mansard"
+   }
+  ],
+  "corniceGroups": [
+   {
+    "pands": [
+     "0363100012166842",
+     "0363100012162740",
+     "0363100012164203"
+    ],
+    "evidence": "strip 2020-02-17: 133-137 matching 5-storey trio at ~14.1 m"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 70,
+   "evidence": "strip 2023-01-03 shows steep mansards and flat roofs behind cornices"
+  }
+ }
+}

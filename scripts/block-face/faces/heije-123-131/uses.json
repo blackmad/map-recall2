@@ -1,0 +1,463 @@
+{
+ "street": "Jan Pieter Heijestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012153354",
+   "addresses": [
+    "Jan Pieter Heijestraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 121-H",
+     "use": "winkelfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000686235"
+    },
+    {
+     "address": "Kanaalstraat 67-H",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000697498"
+    },
+    {
+     "address": "Kanaalstraat 67B",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010011323453"
+    },
+    {
+     "address": "Kanaalstraat 67A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010011323454"
+    },
+    {
+     "address": "Kanaalstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010011323456"
+    },
+    {
+     "address": "Kanaalstraat 69A",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010011259480"
+    },
+    {
+     "address": "Kanaalstraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010011259481"
+    },
+    {
+     "address": "Kanaalstraat 69C",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010011259482"
+    },
+    {
+     "address": "Kanaalstraat 69D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011259483"
+    },
+    {
+     "address": "Kanaalstraat 69E",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010011259484"
+    },
+    {
+     "address": "Kanaalstraat 69F",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010011259485"
+    },
+    {
+     "address": "Kanaalstraat 69G",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010011259486"
+    },
+    {
+     "address": "Kanaalstraat 69K",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010011259488"
+    },
+    {
+     "address": "Kanaalstraat 69L",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010011259489"
+    },
+    {
+     "address": "Kanaalstraat 69M",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010011259490"
+    },
+    {
+     "address": "Kanaalstraat 69H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010011259487"
+    }
+   ],
+   "units": 19,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4899547623,
+     "lngLat": [
+      4.8644359,
+      52.3623449
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "121",
+      "addr:postcode": "1054ME",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "fast_food",
+      "check_date": "2025-01-16",
+      "cuisine": "sandwich;bagel",
+      "delivery": "yes",
+      "drive_through": "no",
+      "indoor_seating": "yes",
+      "name": "Flo's Appetizing",
+      "outdoor_seating": "yes",
+      "takeaway": "yes",
+      "website": "https://www.flosappetizing.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156517",
+   "addresses": [
+    "Jan Pieter Heijestraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 123-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000686243"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4899547523,
+     "lngLat": [
+      4.8644712,
+      52.3622762
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "123",
+      "addr:postcode": "1054ME",
+      "addr:street": "Jan Pieter Heijestraat",
+      "name": "Aldisco",
+      "name:nl": "Aldisco",
+      "opening_hours": "Mo-Su 17:00-02:00",
+      "payment:cash": "yes",
+      "phone": "+31 20 389 2359",
+      "shop": "supermarket",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159620",
+   "addresses": [
+    "Jan Pieter Heijestraat 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 125-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000686252"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4899551822,
+     "lngLat": [
+      4.8645082,
+      52.3622321
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "125",
+      "addr:postcode": "1054ME",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "fast_food",
+      "indoor_seating": "yes",
+      "name": "Best Doner",
+      "outdoor_seating": "yes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166132",
+   "addresses": [
+    "Jan Pieter Heijestraat 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 127-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000686261"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5351235327,
+     "lngLat": [
+      4.8645309,
+      52.3621912
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "127",
+      "addr:postcode": "1054ME",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "fast_food",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Sushito",
+      "opening_hours": "Mo-Su 11:00-21:30",
+      "outdoor_seating": "yes",
+      "website": "https://sushito.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162958",
+   "addresses": [
+    "Jan Pieter Heijestraat 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 129-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000686269"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4899547524,
+     "lngLat": [
+      4.8645578,
+      52.3621534
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "129",
+      "addr:postcode": "1054ME",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date": "2025-03-10",
+      "email": "info@loenatix.nl",
+      "name": "Loenatix",
+      "name:nl": "Loenatix",
+      "opening_hours": "Tu-Fr 11:00-18:00; Sa 13:00-17:00",
+      "shop": "clothes",
+      "website": "https://www.loenatix.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012156754",
+   "addresses": [
+    "Jan Pieter Heijestraat 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 131-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000686274"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4796174821,
+     "lngLat": [
+      4.8645867,
+      52.3621093
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "131",
+      "addr:postcode": "1054ME",
+      "addr:street": "Jan Pieter Heijestraat",
+      "female": "yes",
+      "male": "yes",
+      "name": "Tony Hairstyling",
+      "name:nl": "Tony Hairstyling",
+      "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:00-17:00",
+      "payment:cash": "yes",
+      "phone": "+31 20 616 2408",
+      "shop": "hairdresser",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11519770937,
+     "lngLat": [
+      4.8645713,
+      52.3621119
+     ],
+     "tags": {
+      "addr:housenumber": "131",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "restaurant",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Warung Celebes",
+      "opening_hours": "Mo-Fr, Su 16:00-21:00",
+      "outdoor_seating": "no",
+      "phone": "+31 20 684 4336",
+      "website": "https://warungcelebes.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166256",
+   "addresses": [
+    "Jan Pieter Heijestraat 131A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 131A-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000686278"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4796173322,
+     "lngLat": [
+      4.8646179,
+      52.3620665
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "131",
+      "addr:postcode": "1054ME",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "fast_food",
+      "cuisine": "indonesian;catering",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "drive_through": "no",
+      "name": "Warung Celebes",
+      "name:nl": "Warung Celebes",
+      "opening_hours": "Su-Fr 16:00-21:00",
+      "outdoor_seating": "no",
+      "phone": "+31 20 684 4336",
+      "smoking": "no",
+      "takeaway": "only",
+      "website": "https://warungcelebes.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012166730",
+   "addresses": [
+    "Jan Pieter Heijestraat 131B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 131B-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000686282"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10712344317,
+     "lngLat": [
+      4.8646513,
+      52.3620164
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "131",
+      "addr:postcode": "1054ME",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "Spaghetteria Caffè Jan Pieter Heijestraat",
+      "outdoor_seating": "yes",
+      "website": "https://www.spaghetteria.com/vestigingen/amsterdam-caffe-jan-pieter-heijestraat/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

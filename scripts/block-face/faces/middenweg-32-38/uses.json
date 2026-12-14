@@ -1,0 +1,210 @@
+{
+ "street": "Middenweg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012076072",
+   "addresses": [
+    "Middenweg 40",
+    "Middenweg 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Middenweg 42",
+     "use": "winkelfunctie",
+     "areaM2": 376,
+     "bagId": "0363010001003769"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4243547115,
+     "lngLat": [
+      4.9296312,
+      52.3541203
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "40",
+      "addr:postcode": "1097BP",
+      "addr:street": "Middenweg",
+      "name": "Dam Feestartikelen",
+      "opening_hours": "Mo 13:00-18:00; Tu-Fr 09:00-18:00; Sa 09:00-17:00",
+      "shop": "party"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236582",
+   "addresses": [
+    "Middenweg 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Middenweg 38-H",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001023246"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4243547114,
+     "lngLat": [
+      4.9295497,
+      52.354188
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38",
+      "addr:postcode": "1097BP",
+      "addr:street": "Middenweg",
+      "name": "Teaupe",
+      "opening_hours": "Tu-Fr 10:00-18:00; Sa 10:00-17:30",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165263",
+   "addresses": [
+    "Middenweg 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Middenweg 36-H",
+     "use": "winkelfunctie",
+     "areaM2": 159,
+     "bagId": "0363010012579264"
+    },
+    {
+     "address": "Middenweg 36-H",
+     "use": "winkelfunctie",
+     "areaM2": 139,
+     "bagId": "0363010012076392"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 410288717,
+     "lngLat": [
+      4.9294823,
+      52.3542286
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1097BP",
+      "addr:street": "Middenweg",
+      "name": "Klein Berlijn",
+      "shop": "clothes",
+      "website": "https://kleinberlijn.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165971",
+   "addresses": [
+    "Middenweg 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Middenweg 34-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000743567"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1580946629,
+     "lngLat": [
+      4.9294181,
+      52.3542723
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:postcode": "1097BP",
+      "addr:street": "Middenweg",
+      "name": "Carla",
+      "opening_hours": "We-Sa 12:00-17:00",
+      "shop": "clothes",
+      "website": "https://www.carlavoorvrouwelijkemode.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012162622",
+   "addresses": [
+    "Middenweg 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Middenweg 32-H",
+     "use": "winkelfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001013018"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 393142916,
+     "lngLat": [
+      4.929352,
+      52.3543105
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "32",
+      "addr:postcode": "1097BP",
+      "addr:street": "Middenweg",
+      "amenity": "cafe",
+      "brand": "Coffee Company",
+      "brand:wikidata": "Q108927063",
+      "cuisine": "coffee_shop",
+      "name": "Coffee Company",
+      "opening_hours": "Mo-Fr 07:30-17:00; Sa 08:00-17:00; Su 09:00-17:00",
+      "takeaway": "yes",
+      "website": "https://www.coffeecompany.nl/locations/middenweg-32",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

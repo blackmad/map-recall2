@@ -1,0 +1,565 @@
+{
+ "street": "Vijzelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180258",
+   "addresses": [
+    "Vijzelstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 81",
+     "use": "winkelfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001994364"
+    },
+    {
+     "address": "Keizersgracht 660A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001994365"
+    },
+    {
+     "address": "Keizersgracht 660B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001994366"
+    },
+    {
+     "address": "Keizersgracht 660D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001994368"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175151",
+   "addresses": [
+    "Vijzelstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 83",
+     "use": "winkelfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001166084"
+    },
+    {
+     "address": "Vijzelstraat 83",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012086212"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2736379327,
+     "lngLat": [
+      4.8924244,
+      52.3635419
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "83",
+      "addr:postcode": "1017HG",
+      "addr:street": "Vijzelstraat",
+      "name": "Vijzel Vintage",
+      "shop": "second_hand",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180260",
+   "addresses": [
+    "Vijzelstraat 85B",
+    "Vijzelstraat 85A",
+    "Vijzelstraat 85C",
+    "Vijzelstraat 85E",
+    "Vijzelstraat 85F",
+    "Vijzelstraat 85D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 85B",
+     "use": "winkelfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000854780"
+    },
+    {
+     "address": "Vijzelstraat 85A",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000854781"
+    },
+    {
+     "address": "Vijzelstraat 85C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001166085"
+    },
+    {
+     "address": "Vijzelstraat 85E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012086213"
+    },
+    {
+     "address": "Vijzelstraat 85F",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012086214"
+    },
+    {
+     "address": "Vijzelstraat 85D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012086211"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3374387924,
+     "lngLat": [
+      4.8924046,
+      52.3635027
+     ],
+     "tags": {
+      "check_date": "2023-04-17",
+      "name": "Giftshop A & S",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180259",
+   "addresses": [
+    "Vijzelstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 87-H",
+     "use": "winkelfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000854782"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2736379479,
+     "lngLat": [
+      4.8923966,
+      52.3634639
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87-H",
+      "addr:postcode": "1017HG",
+      "addr:street": "Vijzelstraat",
+      "check_date": "2023-04-17",
+      "name": "Priwet Rossia",
+      "opening_hours": "10:00-22:00",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.priwetrossia.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175158",
+   "addresses": [
+    "Vijzelstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 89-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000854785"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2736379585,
+     "lngLat": [
+      4.8923808,
+      52.3634227
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "89-H",
+      "addr:postcode": "1017HG",
+      "addr:street": "Vijzelstraat",
+      "amenity": "fast_food",
+      "check_date": "2023-04-17",
+      "cuisine": "italian",
+      "delivery": "yes",
+      "name": "Pesto Presto",
+      "opening_hours": "Mo-Fr 08:00-14:30",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://www.pestopresto.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175157",
+   "addresses": [
+    "Vijzelstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 91-H",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000854787"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175156",
+   "addresses": [
+    "Vijzelstraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 93-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000544248"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2736379701,
+     "lngLat": [
+      4.8923523,
+      52.3633436
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "93-H",
+      "addr:postcode": "1017HH",
+      "addr:street": "Vijzelstraat",
+      "check_date": "2025-11-03",
+      "internet_access": "no",
+      "level": "0",
+      "name": "Wake 'n Bake",
+      "opening_hours": "07:00-17:00",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 6 53764546",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175155",
+   "addresses": [
+    "Vijzelstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 95-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000854794"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3374387925,
+     "lngLat": [
+      4.8923371,
+      52.3633131
+     ],
+     "tags": {
+      "check_date": "2023-04-17",
+      "facebook": "https://www.facebook.com/impactoseedbank/",
+      "name": "Impacto Seedbank",
+      "shop": "seeds",
+      "website": "https://www.impactoseedbank.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175154",
+   "addresses": [
+    "Vijzelstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 97-H",
+     "use": "industriefunctie",
+     "areaM2": 99,
+     "bagId": "0363010000854798"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13604824439,
+     "lngLat": [
+      4.8923278,
+      52.363275
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97-H",
+      "addr:postcode": "1017HH",
+      "addr:street": "Vijzelstraat",
+      "amenity": "fast_food",
+      "check_date": "2026-07-19",
+      "cuisine": "asian",
+      "name": "Siam Bowl",
+      "source": "BAG",
+      "source:date": "2026-02-27"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175153",
+   "addresses": [
+    "Vijzelstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 99-H",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000854800"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175152",
+   "addresses": [
+    "Vijzelstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 101-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000854803"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165050",
+   "addresses": [
+    "Vijzelstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Vijzelstraat 103-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001006822"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165079",
+   "addresses": [
+    "Vijzelstraat 105",
+    "Vijzelstraat 107",
+    "Vijzelstraat 109",
+    "Vijzelstraat 111",
+    "Vijzelstraat 111A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 245A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001031306"
+    },
+    {
+     "address": "Kerkstraat 245B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001031307"
+    },
+    {
+     "address": "Kerkstraat 245C",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001031308"
+    },
+    {
+     "address": "Kerkstraat 245D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001031309"
+    },
+    {
+     "address": "Kerkstraat 245E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001031310"
+    },
+    {
+     "address": "Kerkstraat 245F",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001031311"
+    },
+    {
+     "address": "Kerkstraat 245G",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001031312"
+    },
+    {
+     "address": "Kerkstraat 245H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001031313"
+    },
+    {
+     "address": "Kerkstraat 245K",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001031314"
+    },
+    {
+     "address": "Kerkstraat 245L",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001031315"
+    },
+    {
+     "address": "Kerkstraat 247",
+     "use": "winkelfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001031316"
+    },
+    {
+     "address": "Vijzelstraat 105",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001031317"
+    },
+    {
+     "address": "Vijzelstraat 107",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001031318"
+    },
+    {
+     "address": "Vijzelstraat 109",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001031319"
+    },
+    {
+     "address": "Vijzelstraat 111",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001031320"
+    },
+    {
+     "address": "Vijzelstraat 111A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001031321"
+    },
+    {
+     "address": "Vijzelstraat 111",
+     "use": "winkelfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012065608"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7824913273,
+     "lngLat": [
+      4.8923879,
+      52.3630367
+     ],
+     "tags": {
+      "check_date": "2023-04-17",
+      "cuisine": "coffee_shop",
+      "name": "Vlaamsch Broodhuis",
+      "opening_hours": "Mo-Sa 08:00-17:00; Su 09:00-17:00",
+      "shop": "bakery",
+      "website": "https://www.vlaamschbroodhuys.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

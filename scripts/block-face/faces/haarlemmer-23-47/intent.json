@@ -1,0 +1,667 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "haarlemmer-23-47",
+ "street": "Haarlemmerstraat",
+ "sources": [
+  {
+   "id": "strip-2022-12-15",
+   "kind": "street-panorama",
+   "capturedAt": "2022-12-15",
+   "image": "staging/block-face/haarlemmer-23-47/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Haarlemmerstraat 23-47 (odd), from Buiten Brouwersstraat to Binnen Oranjestraat: 23-25 (1760 4-storey cornice, It's a present), 27 (1838 4-storey neck gable, Daskas), 29-41 (1994 5-storey modern block with roof hoods, Rumors), 43 (1759 narrow 1-bay front, Vintage Island), 45 (1729 spout/bell gable over wide 3-bay, Haarlemmer electronica), 47 (1816 dark painted-brick 4-storey with heavy cornice and arched dormer, Namaskar)."
+ },
+ "continuity": {
+  "streetLevel": "shared",
+  "streetLevelPands": {
+   "pands": [
+    "0363100012179501"
+   ],
+   "evidence": "strip 2022-12-15: continuous flat Haarlemmerstraat pavement under 23-47 despite 3DBAG maaiveld +1.38 m jump on 45"
+  },
+  "corniceGroups": [],
+  "identical": [],
+  "measuredEaves": [
+   {
+    "pand": "0363100012171115",
+    "stripRow": 182,
+    "evidence": "strip 2022-12-15: white cornice top at row 182 (~15.38 m)"
+   },
+   {
+    "pand": "0363100012179560",
+    "stripRow": 232,
+    "evidence": "strip 2022-12-15: neck gable eaves at row 232 (~14.12 m)"
+   },
+   {
+    "pand": "0363100012179557",
+    "stripRow": 126,
+    "evidence": "strip 2022-12-15: main parapet top at row 126 (~16.78 m)"
+   },
+   {
+    "pand": "0363100012179550",
+    "stripRow": 340,
+    "evidence": "strip 2022-12-15: narrow front eaves at row 340 (~11.42 m)"
+   },
+   {
+    "pand": "0363100012179501",
+    "stripRow": 245,
+    "evidence": "strip 2022-12-15: gable base above 2nd upper row at row 245 (~13.8 m)"
+   },
+   {
+    "pand": "0363100012179549",
+    "stripRow": 164,
+    "evidence": "strip 2022-12-15: heavy white cornice top at row 164 (~15.82 m)"
+   }
+  ],
+  "photoTops": [
+   {
+    "pand": "0363100012179549",
+    "row": 110,
+    "evidence": "strip 2022-12-15: arched dormer top at row 110 (~17.2 m)"
+   }
+  ],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 35,
+   "evidence": "strip 2022-12-15 shows sky above cornices and gables across 23-47"
+  }
+ },
+ "houses": [
+  {
+   "pandId": "0363100012171115",
+   "slug": "haarlemmer-171115",
+   "address": "Haarlemmerstraat 23-25",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash-6-over-6",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       4.0,
+       3.9,
+       3.8,
+       3.65
+      ],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8ce",
+       "fascia": true,
+       "fasciaColour": "#dcd8ce",
+       "entrance": "centre",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#dcd8ce",
+       "sign": {
+        "text": "IT'S A PRESENT",
+        "textColour": "#2b2824"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#493e36",
+     "frame": "#e8e4da",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "It's a present",
+    "category": "shop=gift",
+    "osm": {
+     "type": "node",
+     "id": 1223236844,
+     "name": "It's a present",
+     "tags": "shop=gift"
+    },
+    "bag": [
+     "woonfunctie",
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: cream storefront It's a present"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric",
+    "groundFloor": "cream storefront",
+    "signage": "fascia",
+    "roofline": "simple white cornice",
+    "citation": "haarlemmer-23-47 strip.jpg (2022-12-15) x 0-206",
+    "photoRows": [
+     1,
+     3,
+     3,
+     3
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012179560",
+   "slug": "haarlemmer-179560",
+   "address": "Haarlemmerstraat 27",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "neck",
+      "crownCap": "rounded",
+      "crownRise": 1.1,
+      "crownNeckWidth": 0.54,
+      "crownCapWidth": 0.68,
+      "crownShoulderRise": 0.42,
+      "cornice": "none",
+      "doorBay": null,
+      "windows": "sash-6-over-6",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.6,
+       3.4,
+       3.3
+      ],
+      "windowSurround": "sill",
+      "atticWindows": 1,
+      "gableOrnament": {
+       "wings": "volutes"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#5c342e",
+       "fascia": true,
+       "fasciaColour": "#5c342e",
+       "entrance": "centre",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#3a2824",
+       "sign": {
+        "text": "DASKAS",
+        "textColour": "#f0ece2"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4b413c",
+     "frame": "#e8e4da",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "black-tile",
+     "squareSaddle": true
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Daskas",
+    "category": "shop=gift",
+    "osm": {
+     "type": "node",
+     "id": 1223236850,
+     "name": "Daskas",
+     "tags": "shop=gift"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: red-brown storefront Daskas, tall 4-storey neck gable"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | gable: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "red-brown storefront",
+    "signage": "fascia",
+    "roofline": "neck gable with volutes and cornice cap",
+    "citation": "haarlemmer-23-47 strip.jpg (2022-12-15) x 206-425",
+    "photoRows": [
+     2,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012179557",
+   "slug": "haarlemmer-179557",
+   "address": "Haarlemmerstraat 29-41",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "none",
+      "doorBay": null,
+      "windows": "casement-triple",
+      "bays": 5,
+      "storeys": 5,
+      "storeyHeights": [
+       3.8,
+       3.3,
+       3.3,
+       3.2,
+       3.18
+      ],
+      "windowShare": 0.66,
+      "towers": [
+       {
+        "bays": {
+         "from": 1,
+         "to": 1
+        },
+        "rise": 0.55,
+        "cap": "flat",
+        "lightRise": 0.6,
+        "lightSill": 0.1
+       },
+       {
+        "bays": {
+         "from": 3,
+         "to": 3
+        },
+        "rise": 0.55,
+        "cap": "flat",
+        "lightRise": 0.6,
+        "lightSill": 0.1
+       }
+      ],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#3b3a3c",
+       "fascia": true,
+       "fasciaColour": "#3b3a3c",
+       "entrance": "left",
+       "glazing": "split",
+       "displayWindows": 4,
+       "stallriser": "low",
+       "stallriserColour": "#3b3a3c",
+       "sign": {
+        "text": "RUMORS",
+        "textColour": "#e8e4dc"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3f3a36",
+     "frame": "#d6d8d4",
+     "door": "#2a2a2c",
+     "stone": "#c8cac6",
+     "cornice": "#c8cac6",
+     "wallTint": "measured",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Rumors",
+    "category": "shop=clothes",
+    "osm": {
+     "type": "node",
+     "id": 1223236771,
+     "name": "Rumors",
+     "tags": "shop=clothes"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: 5-storey 1994 block Rumors (ground partially occluded by delivery vans)"
+   },
+   "rhythm": {
+    "bays": "5 wide bays",
+    "windowsPerStorey": "ground: storefront | 1: 5 | 2: 5 | 3: 5 | 4: 5 | towers: 2",
+    "symmetry": "paired glazed tower bays on axes 2 and 4",
+    "groundFloor": "dark grey glazed retail base",
+    "signage": "fascia",
+    "roofline": "flat parapet with two projecting roof hoods",
+    "citation": "haarlemmer-23-47 strip.jpg (2022-12-15) x 424-1305",
+    "photoRows": [
+     2,
+     5,
+     5,
+     5,
+     5
+    ],
+    "photoGables": 2
+   }
+  },
+  {
+   "pandId": "0363100012179550",
+   "slug": "haarlemmer-179550",
+   "address": "Haarlemmerstraat 43",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "crownRise": 0.85,
+      "cornice": "none",
+      "doorBay": null,
+      "windows": "plain",
+      "bays": 1,
+      "storeys": 3,
+      "storeyHeights": [
+       4.1,
+       3.7,
+       3.6
+      ],
+      "windowShare": 0.42,
+      "windowSurround": "sill",
+      "atticWindows": 0,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e2d2e",
+       "fascia": true,
+       "fasciaColour": "#2e2d2e",
+       "entrance": "centre",
+       "glazing": "single",
+       "stallriser": "low",
+       "stallriserColour": "#2e2d2e",
+       "sign": {
+        "text": "VINTAGE ISLAND",
+        "textColour": "#e8e4dc"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#1e1d1e",
+     "wallMaterial": "painted-brick",
+     "frame": "#dcdad4",
+     "door": "#222422",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Vintage Island",
+    "category": "shop=clothes",
+    "osm": {
+     "type": "node",
+     "id": 1223236763,
+     "name": "Vintage Island",
+     "tags": "shop=clothes"
+    },
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: narrow 1.47 m front wedge of No. 43 Vintage Island"
+   },
+   "rhythm": {
+    "bays": "1 window axis",
+    "windowsPerStorey": "ground: storefront | 1: 1 | 2: 1",
+    "symmetry": "1-bay narrow front",
+    "groundFloor": "dark storefront",
+    "signage": "fascia",
+    "roofline": "pointed gable",
+    "citation": "haarlemmer-23-47 strip.jpg (2022-12-15) x 1305-1364",
+    "photoRows": [
+     1,
+     1,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012179501",
+   "slug": "haarlemmer-179501",
+   "address": "Haarlemmerstraat 45",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "bell",
+      "crownShoulder": "straight",
+      "crownRise": 1.15,
+      "cornice": "none",
+      "doorBay": null,
+      "windows": "sash-6-over-6",
+      "bays": [
+       3,
+       3,
+       3
+      ],
+      "storeys": 3,
+      "storeyHeights": [
+       5.4,
+       4.4,
+       4.0
+      ],
+      "windowSurround": "sill",
+      "atticWindows": 1,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#d8d6ce",
+       "fascia": true,
+       "fasciaColour": "#d8d6ce",
+       "entrance": "right",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#dcd8ce",
+       "sign": {
+        "text": "HAARLEMMER",
+        "textColour": "#2b2824"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#383635",
+     "wallMaterial": "painted-brick",
+     "frame": "#e8e4da",
+     "door": "#dcd8ce",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "black-tile",
+     "squareSaddle": true
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Haarlemmer electronica",
+    "category": "shop=mobile_phone",
+    "osm": {
+     "type": "node",
+     "id": 1223236870,
+     "name": "Haarlemmer electronica",
+     "tags": "shop=mobile_phone"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: cream storefront Haarlemmer electronica, dark charcoal bell-gable front"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | gable: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "cream storefront with right door",
+    "signage": "fascia",
+    "roofline": "bell gable with attic window",
+    "citation": "haarlemmer-23-47 strip.jpg (2022-12-15) x 1364-1577",
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012179549",
+   "slug": "haarlemmer-179549",
+   "address": "Haarlemmerstraat 47",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "entablature": {
+       "rise": 1.3,
+       "cap": 0.3,
+       "frieze": "trim",
+       "architrave": 0.1
+      },
+      "doorBay": null,
+      "windows": "sash-6-over-6",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       4.5,
+       3.8,
+       3.6,
+       3.9
+      ],
+      "windowSurround": "sill",
+      "dormers": 1,
+      "dormerStyle": "arched",
+      "dormerBody": "stone",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8ce",
+       "fascia": true,
+       "fasciaColour": "#dcd8ce",
+       "entrance": "right",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#dcd8ce",
+       "sign": {
+        "text": "NAMASKAR",
+        "textColour": "#2b2824"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3d3b39",
+     "wallMaterial": "painted-brick",
+     "frame": "#e8e4da",
+     "door": "#dcd8ce",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "whitePoint": "#98948e"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Namaskar",
+    "category": "amenity=restaurant",
+    "osm": {
+     "type": "node",
+     "id": 1223236794,
+     "name": "Namaskar",
+     "tags": "amenity=restaurant"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: cream storefront Namaskar, dark painted brick, heavy white cornice + arched dormer"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | roof: 1 arched dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "cream storefront with right door",
+    "signage": "fascia",
+    "roofline": "heavy white entablature cornice with 1 central arched dormer",
+    "citation": "haarlemmer-23-47 strip.jpg (2022-12-15) x 1577-1900",
+    "photoRows": [
+     1,
+     3,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  }
+ ]
+}

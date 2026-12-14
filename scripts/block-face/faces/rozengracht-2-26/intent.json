@@ -1,0 +1,552 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "rozengracht-2-26",
+ "street": "Rozengracht",
+ "sources": [
+  {
+   "id": "strip-2021-12-29",
+   "kind": "street-panorama",
+   "capturedAt": "2021-12-29",
+   "image": "staging/block-face/rozengracht-2-26/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Rozengracht 2A-26: 26 Broodje Mokum; 24 Kessens dark painted brick; 16-22 1994 apartment block; 14-12 brick fronts; 8-10 tall stuccoed Blokker; 4-6; 2A-2B Oude Wester."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012168644",
+   "slug": "rozengracht-168644",
+   "address": "Rozengracht 26",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rozengracht",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.8, 4.1, 4.1],
+      "bands": "painted",
+      "bandLines": ["sill", "head"],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#5c2020",
+       "fascia": true,
+       "fasciaColour": "#5c2020",
+       "awning": {"style": "fabric-straight", "colour": "#7a2424"},
+       "sign": {"text": "BROODJE MOKUM", "textColour": "#f0ece2", "mount": "awning"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#6a6660",
+     "wallTint": "measured",
+     "frame": "#e8e6dc",
+     "door": "#1c1e1c",
+     "stone": "#dedad0",
+     "cornice": "#e4e0d4"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Broodje Mokum",
+    "category": "amenity=fast_food",
+    "osm": {"type": "node", "id": 12085380769, "name": "Broodje Mokum"},
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2021-12-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2021-12-29: dark red awning Broodje Mokum"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shop | 1: 2 | 2: 2",
+    "symmetry": "symmetric",
+    "groundFloor": "dark red awning storefront",
+    "signage": "dark red awning",
+    "roofline": "bracketed white cornice",
+    "citation": "strip 2021-12-29 pand 1 (168644)",
+    "photoRows": [1, 2, 2],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012168645",
+   "slug": "rozengracht-168645",
+   "address": "Rozengracht 24",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rozengracht",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "six-pane",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.5, 3.4, 3.4],
+      "dormers": 1,
+      "dormerStyle": "arched",
+      "dormerBody": "stone",
+      "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 1.0},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd6c4",
+       "fascia": true,
+       "fasciaColour": "#dcd6c4",
+       "awning": {"style": "fabric-straight", "colour": "#243b68"},
+       "sign": {"text": "KESSENS", "textColour": "#262420"}
+      }
+     }
+    ],
+    "palette": {
+     "wallMaterial": "painted-brick",
+     "brick": "#4a4844",
+     "wallTint": "measured",
+     "frame": "#e8e6dc",
+     "door": "#1c1e1c",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Kessens",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2021-12-29",
+    "agreement": "photo-only",
+    "note": "strip 2021-12-29: cream fascia KESSENS with blue awning"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3 | 3: 3 | roof: 1 arched dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "cream Kessens fascia with blue awning",
+    "signage": "dark lettering KESSENS on cream fascia",
+    "roofline": "simple cornice with central arched stone dormer",
+    "citation": "strip 2021-12-29 pand 2 (168645)",
+    "photoRows": [1, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012172773",
+   "slug": "rozengracht-172773",
+   "address": "Rozengracht 16-22",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rozengracht",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "none",
+      "parapet": {"courses": 6, "coping": true},
+      "doorBay": 3,
+      "windows": "casement-pair",
+      "bays": 7,
+      "storeys": 5,
+      "storeyHeights": [3.3, 2.9, 2.8, 2.8, 2.9],
+      "balconies": {"storeys": [3, 4], "bays": [2, 3, 4], "style": "guard"},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2a2b28",
+       "fascia": true,
+       "fasciaColour": "#2a2b28",
+       "sign": {"text": "DONG SON", "textColour": "#e6e2d8", "align": "left"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#403e3b",
+     "frame": "#343634",
+     "door": "#1e201e",
+     "stone": "#8c867c",
+     "cornice": "#a29c90"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Thaise Afhaal Dong Son",
+    "category": "amenity=restaurant",
+    "osm": {"type": "node", "id": 2720971582, "name": "Thaise Afhaal Dong Son"},
+    "bag": ["bijeenkomstfunctie", "winkelfunctie"],
+    "photoDate": "2021-12-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2021-12-29: 1994 apartment block with ground restaurants"
+   },
+   "rhythm": {
+    "bays": "7 window axes",
+    "windowsPerStorey": "ground: shop | 1: 7 | 2: 7 | 3: 7 | 4: 7",
+    "symmetry": "symmetric",
+    "groundFloor": "ground shops and central apartment entry",
+    "signage": "dark fascia",
+    "roofline": "flat parapet",
+    "citation": "strip 2021-12-29 pand 3 (172773)",
+    "photoRows": [3, 7, 7, 7, 7],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012174012",
+   "slug": "rozengracht-174012",
+   "address": "Rozengracht 14",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rozengracht",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.5, 3.4, 3.4],
+      "windowSurround": "keystone",
+      "dormers": 1,
+      "dormerStyle": "arched",
+      "dormerBody": "brick",
+      "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 1.0},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242624",
+       "fascia": true,
+       "fasciaColour": "#e4e0d4",
+       "awning": {"style": "fabric-straight", "colour": "#7a2020"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#1f1c1b",
+     "frame": "#e6e4da",
+     "door": "#1c1e1c",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["overige gebruiksfunctie"],
+    "photoDate": "2021-12-29",
+    "agreement": "photo-only",
+    "note": "strip 2021-12-29: red awning shopfront with cream fascia"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3 | 3: 3 | roof: 1 arched dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "cream fascia with red awning",
+    "signage": "none",
+    "roofline": "simple cornice with central arched brick dormer",
+    "citation": "strip 2021-12-29 pand 4 (174012)",
+    "photoRows": [1, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012172578",
+   "slug": "rozengracht-172578",
+   "address": "Rozengracht 12",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rozengracht",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "bayWidths": [0.85, 1.45],
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "balconies": {"storeys": [2, 3], "bays": [1], "style": "iron-bracketed", "rail": "iron"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 1.0},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#202220",
+       "fascia": true,
+       "fasciaColour": "#202220"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#201b19",
+     "frame": "#e6e4da",
+     "door": "#1c1e1c",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["overige gebruiksfunctie", "kantoorfunctie"],
+    "photoDate": "2021-12-29",
+    "agreement": "photo-only",
+    "note": "strip 2021-12-29: dark charcoal shopfront"
+   },
+   "rhythm": {
+    "bays": "2 unequal window axes (narrow left, wide balcony right)",
+    "windowsPerStorey": "ground: shop | 1: 2 | 2: 2 | 3: 2 | roof: 1 pedimented dormer",
+    "symmetry": "asymmetric",
+    "groundFloor": "dark storefront",
+    "signage": "none",
+    "roofline": "simple cornice with central pedimented dormer",
+    "citation": "strip 2021-12-29 pand 5 (172578)",
+    "photoRows": [1, 2, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012172580",
+   "slug": "rozengracht-172580",
+   "address": "Rozengracht 8-10",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rozengracht",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 5,
+      "storeys": 5,
+      "storeyHeights": [3.9, 3.6, 3.6, 3.5, 3.5],
+      "windowHead": {"kind": "segmental"},
+      "balconies": {"storeys": [2, 3], "bays": [1, 3], "style": "iron-bracketed", "rail": "iron"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerAt": [{"from": 0.3, "to": 0.7}],
+      "dormerWindow": {"light": 1.2, "apron": 0.2, "tall": 1.2},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#202226",
+       "fascia": true,
+       "fasciaColour": "#202226",
+       "sign": {"text": "BLOKKER", "textColour": "#e6e8ec"}
+      }
+     }
+    ],
+    "palette": {
+     "wallMaterial": "stucco",
+     "brick": "#68645e",
+     "frame": "#e8e6de",
+     "door": "#1c1e20",
+     "stone": "#dcd8ca",
+     "cornice": "#dcd8ca"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Blokker",
+    "category": "shop=houseware",
+    "osm": {"type": "node", "id": 13013851609, "name": "Blokker"},
+    "bag": ["winkelfunctie", "overige gebruiksfunctie"],
+    "photoDate": "2021-12-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2021-12-29: Blokker dark fascia storefront"
+   },
+   "rhythm": {
+    "bays": "5 window axes",
+    "windowsPerStorey": "ground: shop | 1: 5 | 2: 5 | 3: 5 | 4: 5 | roof: 1 wide dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark Blokker storefront",
+    "signage": "white lettering BLOKKER on dark fascia",
+    "roofline": "heavy cornice with wide central pedimented dormer",
+    "citation": "strip 2021-12-29 pand 6 (172580)",
+    "photoRows": [1, 5, 5, 5, 5, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012174039",
+   "slug": "rozengracht-174039",
+   "address": "Rozengracht 4-6",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rozengracht",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 4,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.5, 3.4, 3.4],
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 1.0},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8cc",
+       "fascia": true,
+       "fasciaColour": "#dcd8cc"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#383431",
+     "frame": "#e8e6dc",
+     "door": "#1c1e1c",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2021-12-29",
+    "agreement": "bag-only",
+    "note": "strip 2021-12-29: white-framed shopfront"
+   },
+   "rhythm": {
+    "bays": "4 window axes",
+    "windowsPerStorey": "ground: shop | 1: 4 | 2: 4 | 3: 4 | roof: 1 dormer",
+    "symmetry": "4-bay front",
+    "groundFloor": "cream shopfront",
+    "signage": "none",
+    "roofline": "simple cornice with pedimented dormer",
+    "citation": "strip 2021-12-29 pand 7 (174039)",
+    "photoRows": [1, 4, 4, 4, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012172775",
+   "slug": "rozengracht-172775",
+   "address": "Rozengracht 2A-2B",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rozengracht",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 5,
+      "storeys": 4,
+      "storeyHeights": [4.1, 4.1, 4.1, 4.0],
+      "windowSurround": "keystone",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 1.0},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242220",
+       "fascia": true,
+       "fasciaColour": "#242220",
+       "awning": {"style": "fabric-straight", "colour": "#942420"},
+       "sign": {"text": "OUDE WESTER", "textColour": "#f0ece2", "mount": "awning"},
+       "residentialDoor": {"side": "left", "colour": "#1c1e1c"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#373330",
+     "frame": "#e8e6dc",
+     "door": "#1c1e1c",
+     "stone": "#dedad0",
+     "cornice": "#e4e0d4"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Oude Wester",
+    "category": "amenity=restaurant",
+    "osm": {"type": "node", "id": 5551560327, "name": "Oude Wester"},
+    "bag": ["bijeenkomstfunctie", "woonfunctie"],
+    "photoDate": "2021-12-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2021-12-29: red awning De Oude Wester, left residential door"
+   },
+   "rhythm": {
+    "bays": "5 equal window axes",
+    "windowsPerStorey": "ground: door + restaurant | 1: 5 | 2: 5 | 3: 5 | roof: 1 pedimented dormer",
+    "symmetry": "symmetric above ground",
+    "groundFloor": "red awning restaurant with left residential door",
+    "signage": "red awning OUDE WESTER",
+    "roofline": "heavy white cornice with central pedimented dormer",
+    "citation": "strip 2021-12-29 pand 8 (172775)",
+    "photoRows": [1, 5, 5, 5, 1],
+    "photoGables": 1
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012174012", "stripRow": 418, "evidence": "strip 2021-12-29: cornice at ~13.8 m"},
+   {"pand": "0363100012172578", "stripRow": 462, "evidence": "strip 2021-12-29: cornice at ~12.7 m (3DBAG 10.61 reads side slope)"},
+   {"pand": "0363100012174039", "stripRow": 418, "evidence": "strip 2021-12-29: cornice at ~13.8 m (3DBAG 10.61 reads lower wing)"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "keepSurvey": ["0363100012172773"],
+   "pitchDeg": 60,
+   "evidence": "strip 2021-12-29: steep pitched roofs behind cornices clear dormers; 16-22 keeps flat 3DBAG roof"
+  }
+ }
+}

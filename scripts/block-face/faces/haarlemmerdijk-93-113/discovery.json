@@ -1,8 +1,7 @@
 {
  "street": "Haarlemmerdijk",
- "seed": "0363100012165105",
+ "seed": "0363100012176699",
  "members": [
-  "0363100012165105",
   "0363100012176699",
   "0363100012165106",
   "0363100012176579",
@@ -12,7 +11,7 @@
  "ends": [
   {
    "side": "left",
-   "reason": "next fronting pand 0363100012167792 6.4 m on shares no party wall (cross street or gap)"
+   "reason": "trimmed at 0363100012176699 (face continues: 165105)"
   },
   {
    "side": "right",
@@ -31,6 +30,10 @@
   {
    "pandId": "0363100012167789",
    "reason": "frontage 34.2 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012167790",
+   "reason": "frontage 52.4 m from Haarlemmerdijk"
   },
   {
    "pandId": "0363100012165070",
@@ -69,10 +72,6 @@
    "reason": "frontage 56.8 m from Haarlemmerdijk"
   },
   {
-   "pandId": "0363100012167826",
-   "reason": "frontage 58.9 m from Haarlemmerdijk"
-  },
-  {
    "pandId": "0363100012167832",
    "reason": "frontage 56.6 m from Haarlemmerdijk"
   },
@@ -107,6 +106,14 @@
   {
    "pandId": "0363100012169519",
    "reason": "frontage 35.7 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012169520",
+   "reason": "frontage 67.5 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012169521",
+   "reason": "frontage 67.6 m from Haarlemmerdijk"
   },
   {
    "pandId": "0363100012169522",
@@ -149,28 +156,36 @@
    "reason": "frontage 31.6 m from Haarlemmerdijk"
   },
   {
+   "pandId": "0363100012173281",
+   "reason": "frontage 142.0 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012173284",
+   "reason": "frontage 142.1 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012173287",
+   "reason": "frontage 142.1 m from Haarlemmerdijk"
+  },
+  {
    "pandId": "0363100012176281",
    "reason": "frontage 37.8 m from Haarlemmerdijk"
   },
   {
-   "pandId": "0363100012176496",
-   "reason": "frontage 58.9 m from Haarlemmerdijk"
-  },
-  {
-   "pandId": "0363100012176497",
-   "reason": "frontage 51.7 m from Haarlemmerdijk"
-  },
-  {
-   "pandId": "0363100012176498",
-   "reason": "frontage 51.6 m from Haarlemmerdijk"
-  },
-  {
-   "pandId": "0363100012176499",
-   "reason": "frontage 51.7 m from Haarlemmerdijk"
-  },
-  {
    "pandId": "0363100012171445",
    "reason": "frontage 39.0 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012172655",
+   "reason": "sightline to Haarlemmerdijk crosses 0363100012173483"
+  },
+  {
+   "pandId": "0363100012173293",
+   "reason": "frontage 86.2 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012173294",
+   "reason": "frontage 82.1 m from Haarlemmerdijk"
   },
   {
    "pandId": "0363100012173295",
@@ -203,6 +218,10 @@
   {
    "pandId": "0363100012173302",
    "reason": "frontage 79.3 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012173466",
+   "reason": "frontage 50.1 m from Haarlemmerdijk"
   },
   {
    "pandId": "0363100012173470",
@@ -273,6 +292,46 @@
    "reason": "sightline to Haarlemmerdijk crosses 0363100012167808"
   },
   {
+   "pandId": "0363100012176453",
+   "reason": "frontage 66.0 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012176496",
+   "reason": "frontage 58.9 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012176497",
+   "reason": "frontage 51.7 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012176498",
+   "reason": "frontage 51.6 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012176499",
+   "reason": "frontage 51.7 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012176500",
+   "reason": "frontage 51.6 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012176503",
+   "reason": "frontage 75.1 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012176505",
+   "reason": "frontage 70.1 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012176519",
+   "reason": "frontage 51.8 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012176564",
+   "reason": "frontage 65.9 m from Haarlemmerdijk"
+  },
+  {
    "pandId": "0363100012176448",
    "reason": "frontage 51.3 m from Haarlemmerdijk"
   },
@@ -291,22 +350,6 @@
   {
    "pandId": "0363100012176452",
    "reason": "frontage 60.0 m from Haarlemmerdijk"
-  },
-  {
-   "pandId": "0363100012176500",
-   "reason": "frontage 51.6 m from Haarlemmerdijk"
-  },
-  {
-   "pandId": "0363100012176503",
-   "reason": "frontage 75.1 m from Haarlemmerdijk"
-  },
-  {
-   "pandId": "0363100012176519",
-   "reason": "frontage 51.8 m from Haarlemmerdijk"
-  },
-  {
-   "pandId": "0363100012176564",
-   "reason": "frontage 65.9 m from Haarlemmerdijk"
   },
   {
    "pandId": "0363100012176501",
@@ -393,6 +436,38 @@
    "reason": "sightline to Haarlemmerdijk crosses 0363100012176571"
   },
   {
+   "pandId": "0363100012177652",
+   "reason": "frontage 33.6 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012177654",
+   "reason": "frontage 35.7 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012177655",
+   "reason": "sightline to Haarlemmerdijk crosses 0363100012176282"
+  },
+  {
+   "pandId": "0363100012177656",
+   "reason": "frontage 33.7 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012177660",
+   "reason": "frontage 36.7 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012177661",
+   "reason": "frontage 33.8 m from Haarlemmerdijk"
+  },
+  {
+   "pandId": "0363100012177672",
+   "reason": "sightline to Haarlemmerdijk crosses 0363100012176282"
+  },
+  {
+   "pandId": "0363100012177673",
+   "reason": "sightline to Haarlemmerdijk crosses 0363100012176282"
+  },
+  {
    "pandId": "0363100012176638",
    "reason": "frontage 57.3 m from Haarlemmerdijk"
   },
@@ -433,30 +508,6 @@
    "reason": "frontage 58.8 m from Haarlemmerdijk"
   },
   {
-   "pandId": "0363100012177652",
-   "reason": "frontage 33.6 m from Haarlemmerdijk"
-  },
-  {
-   "pandId": "0363100012177654",
-   "reason": "frontage 35.7 m from Haarlemmerdijk"
-  },
-  {
-   "pandId": "0363100012177655",
-   "reason": "sightline to Haarlemmerdijk crosses 0363100012176282"
-  },
-  {
-   "pandId": "0363100012177656",
-   "reason": "frontage 33.7 m from Haarlemmerdijk"
-  },
-  {
-   "pandId": "0363100012177672",
-   "reason": "sightline to Haarlemmerdijk crosses 0363100012176282"
-  },
-  {
-   "pandId": "0363100012177673",
-   "reason": "sightline to Haarlemmerdijk crosses 0363100012176282"
-  },
-  {
    "pandId": "0363100012176648",
    "reason": "frontage 57.0 m from Haarlemmerdijk"
   },
@@ -493,10 +544,6 @@
    "reason": "sightline to Haarlemmerdijk crosses 0363100012177668"
   },
   {
-   "pandId": "0363100012177665",
-   "reason": "sightline to Haarlemmerdijk crosses 0363100012176284"
-  },
-  {
    "pandId": "0363100012177667",
    "reason": "sightline to Haarlemmerdijk crosses 0363100012177586"
   },
@@ -522,10 +569,6 @@
   },
   {
    "pandId": "0363100012171351",
-   "reason": "fronts the other side / another direction"
-  },
-  {
-   "pandId": "0363100012171354",
    "reason": "fronts the other side / another direction"
   },
   {
@@ -613,14 +656,6 @@
    "reason": "fronts the other side / another direction"
   },
   {
-   "pandId": "0363100012177584",
-   "reason": "fronts the other side / another direction"
-  },
-  {
-   "pandId": "0363100012177585",
-   "reason": "fronts the other side / another direction"
-  },
-  {
    "pandId": "0363100012177586",
    "reason": "fronts the other side / another direction"
   },
@@ -640,18 +675,8 @@
  "areaHalfSizeM": 90,
  "pands": [
   {
-   "pandId": "0363100012165105",
-   "alongM": 0,
-   "widthM": 3.07,
-   "eavesM": 14.1,
-   "roofMaxM": 15.13,
-   "storeys3dbag": 4,
-   "builtYear": 1825,
-   "uncertainty": []
-  },
-  {
    "pandId": "0363100012176699",
-   "alongM": 8.16,
+   "alongM": 0,
    "widthM": 5.93,
    "eavesM": 15.75,
    "roofMaxM": 15.78,
@@ -661,7 +686,7 @@
   },
   {
    "pandId": "0363100012165106",
-   "alongM": 22.59,
+   "alongM": 14.43,
    "widthM": 22.93,
    "eavesM": 13.98,
    "roofMaxM": 16.87,
@@ -673,7 +698,7 @@
   },
   {
    "pandId": "0363100012176579",
-   "alongM": 38.49,
+   "alongM": 30.33,
    "widthM": 8.87,
    "eavesM": 11.18,
    "roofMaxM": 12.68,
@@ -685,7 +710,7 @@
   },
   {
    "pandId": "0363100012176578",
-   "alongM": 45.03,
+   "alongM": 36.87,
    "widthM": 4.22,
    "eavesM": 8.4,
    "roofMaxM": 10.62,
@@ -695,7 +720,7 @@
   },
   {
    "pandId": "0363100012176702",
-   "alongM": 49.19,
+   "alongM": 41.03,
    "widthM": 4.1,
    "eavesM": 10.27,
    "roofMaxM": 13.22,

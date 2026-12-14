@@ -2,82 +2,9 @@
  "street": "Haarlemmerdijk",
  "sources": {
   "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
-  "osm": "OpenStreetMap via Overpass, fetched 2026-11-10T08:37:56.616Z (ODbL)"
+  "osm": "OpenStreetMap via Overpass (face cache), fetched 2026-11-10T08:37:56.616Z (ODbL)"
  },
  "pands": [
-  {
-   "pandId": "0363100012165105",
-   "addresses": [
-    "Haarlemmerdijk 93B",
-    "Haarlemmerdijk 93A"
-   ],
-   "groundUnits": [
-    {
-     "address": "Haarlemmerdijk 93B",
-     "use": "winkelfunctie",
-     "areaM2": 175,
-     "bagId": "0363010000656093"
-    },
-    {
-     "address": "Haarlemmerdijk 93A",
-     "use": "woonfunctie",
-     "areaM2": 248,
-     "bagId": "0363010000656094"
-    }
-   ],
-   "units": 2,
-   "osm": [
-    {
-     "type": "node",
-     "id": 11415021264,
-     "lngLat": [
-      4.886609,
-      52.3829032
-     ],
-     "tags": {
-      "female": "yes",
-      "name": "Haarstijl",
-      "shop": "hairdresser",
-      "wheelchair": "yes"
-     },
-     "fetchedAt": "2026-11-10T08:37:56.616Z",
-     "match": "frontage",
-     "distanceM": 4.7
-    },
-    {
-     "type": "node",
-     "id": 11415082101,
-     "lngLat": [
-      4.8865367,
-      52.3829462
-     ],
-     "tags": {
-      "name": "Hang Eleven",
-      "shop": "clothes",
-      "wheelchair": "no"
-     },
-     "fetchedAt": "2026-11-10T08:37:56.616Z",
-     "match": "inside",
-     "distanceM": 0
-    },
-    {
-     "type": "node",
-     "id": 11415082389,
-     "lngLat": [
-      4.8866015,
-      52.3829051
-     ],
-     "tags": {
-      "name": "Jis",
-      "shop": "jewelry",
-      "wheelchair": "yes"
-     },
-     "fetchedAt": "2026-11-10T08:37:56.616Z",
-     "match": "frontage",
-     "distanceM": 4.3
-    }
-   ]
-  },
   {
    "pandId": "0363100012176699",
    "addresses": [
@@ -124,10 +51,10 @@
    "pandId": "0363100012165106",
    "addresses": [
     "Haarlemmerdijk 97",
+    "Haarlemmerdijk 99D",
     "Haarlemmerdijk 99A",
     "Haarlemmerdijk 99B",
     "Haarlemmerdijk 99C",
-    "Haarlemmerdijk 99D",
     "Haarlemmerdijk 99E",
     "Haarlemmerdijk 101",
     "Haarlemmerdijk 105A",
@@ -353,16 +280,16 @@
    ],
    "groundUnits": [
     {
-     "address": "Haarlemmerdijk 113",
-     "use": "winkelfunctie",
-     "areaM2": 32,
-     "bagId": "0363010000656124"
-    },
-    {
      "address": "Binnen Dommersstraat 1",
      "use": "woonfunctie",
      "areaM2": 113,
      "bagId": "0363010000586641"
+    },
+    {
+     "address": "Haarlemmerdijk 113",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000656124"
     }
    ],
    "units": 2,

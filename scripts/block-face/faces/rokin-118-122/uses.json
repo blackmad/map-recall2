@@ -1,0 +1,169 @@
+{
+ "street": "Rokin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168057",
+   "addresses": [
+    "Rokin 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 122-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 435,
+     "bagId": "0363010000795842"
+    },
+    {
+     "address": "Rokin 122-2",
+     "use": "kantoorfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000795843"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212657850,
+     "lngLat": [
+      4.8919679,
+      52.3685584
+     ],
+     "tags": {
+      "name": "Mathieu Hart",
+      "shop": "antiques",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168058",
+   "addresses": [
+    "Rokin 120A",
+    "Rokin 120B",
+    "Rokin 120C",
+    "Rokin 120D",
+    "Rokin 120E",
+    "Rokin 120F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 120A",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001007768"
+    },
+    {
+     "address": "Rokin 120D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012146161"
+    },
+    {
+     "address": "Rokin 120E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012146162"
+    },
+    {
+     "address": "Rokin 120F",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012146163"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212657877,
+     "lngLat": [
+      4.8919483,
+      52.368615
+     ],
+     "tags": {
+      "amenity": "teeth_whitening",
+      "name": "Tandartspraktijk Wit"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168059",
+   "addresses": [
+    "Rokin 118",
+    "Rokin 118A",
+    "Rokin 118B",
+    "Rokin 118C",
+    "Rokin 118D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 118",
+     "use": "winkelfunctie",
+     "areaM2": 728,
+     "bagId": "0363010000795840"
+    },
+    {
+     "address": "Rokin 118A",
+     "use": "winkelfunctie",
+     "areaM2": 311,
+     "bagId": "0363010012158900"
+    },
+    {
+     "address": "Rokin 118B",
+     "use": "kantoorfunctie",
+     "areaM2": 153,
+     "bagId": "0363010012158901"
+    },
+    {
+     "address": "Rokin 118C",
+     "use": "woonfunctie",
+     "areaM2": 221,
+     "bagId": "0363010012158902"
+    },
+    {
+     "address": "Rokin 118D",
+     "use": "woonfunctie",
+     "areaM2": 243,
+     "bagId": "0363010012158903"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724038547,
+     "lngLat": [
+      4.891919,
+      52.3686564
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "118",
+      "addr:postcode": "1012LB",
+      "addr:street": "Rokin",
+      "name": "La Panetteria",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}
