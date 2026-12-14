@@ -72,7 +72,8 @@ test('programs: glassView off is untouched by the coherence flag; on, one progra
   // The house: the facade uv origin in plan, no derivative inside the glass branch (asserted in glassView.test.ts).
   const chunk = withGlobals(true, undefined, () => describe({ lit: true, kind: 'chunk', windows: true }));
   assert.match(chunk.fs, /vec3 cityO = cityLP - cityPU \* vFacUv\.x - cityPV \* vFacUv\.y;/);
-  assert.match(chunk.fs, /cityGlassHouse = cityGlassHash\(vec3\(floor\(cityO\.xy \/ 2\.00\), 7\.0\)\);/);
+  assert.match(chunk.fs, /vec2 cityWallCell = floor\(cityO\.xy \/ 2\.00 \+ vec2\(0\.317, 0\.713\)\);/);
+  assert.match(chunk.fs, /cityGlassHouse = cityGlassHash\(vec3\(cityWallCell, 7\.0\)\);/);
 });
 
 const N = 400, hashes = Array.from({ length: N }, (_, k) => (Math.sin((k + 1) * 91.17) * 43758.5453) % 1).map(h => (h < 0 ? h + 1 : h));
