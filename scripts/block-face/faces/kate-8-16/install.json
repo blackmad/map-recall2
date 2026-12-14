@@ -1,0 +1,517 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "kate-8-16",
+ "chunks": [
+  {
+   "seq": 227,
+   "entry": {
+    "id": "chunk-face-kate-8-16",
+    "category": "street-survey",
+    "name": "face-kate-8-16",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kate-8-16.glb?asset=8077e0a40ad9b610",
+    "sha256": "8077e0a40ad9b610940b26dc1c5d16cb2702c5637b0b75e6d371c135f09f41ac",
+    "bytes": 208636,
+    "triangles": 7844,
+    "primitives": 26,
+    "instance": {
+     "anchor": [
+      4.8664038883973255,
+      52.36744020829424
+     ],
+     "northOffsetDegrees": 248.2945,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -15.701,
+      0,
+      -23.491
+     ],
+     "max": [
+      24.153,
+      17.219,
+      0.6
+     ]
+    },
+    "height": 17.219,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012110457",
+     "NL.IMBAG.Pand.0363100012117439",
+     "NL.IMBAG.Pand.0363100012096370",
+     "NL.IMBAG.Pand.0363100012164456"
+    ],
+    "replaces": [
+     "ordinary-0363100012110457",
+     "ordinary-0363100012117439",
+     "ordinary-0363100012096370",
+     "ordinary-0363100012164456"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8664464,
+         52.367375
+        ],
+        [
+         4.8663451,
+         52.3673503
+        ],
+        [
+         4.8663512,
+         52.3673398
+        ],
+        [
+         4.8663896,
+         52.3672848
+        ],
+        [
+         4.8664752,
+         52.3673071
+        ],
+        [
+         4.8664759,
+         52.3673069
+        ],
+        [
+         4.866485,
+         52.3673185
+        ],
+        [
+         4.8664828,
+         52.3673191
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8664126,
+         52.3674268
+        ],
+        [
+         4.8662832,
+         52.3673951
+        ],
+        [
+         4.8663007,
+         52.3673683
+        ],
+        [
+         4.8663231,
+         52.3673624
+        ],
+        [
+         4.8663352,
+         52.3673653
+        ],
+        [
+         4.8663451,
+         52.3673503
+        ],
+        [
+         4.8664464,
+         52.367375
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8663789,
+         52.3674785
+        ],
+        [
+         4.8662494,
+         52.3674469
+        ],
+        [
+         4.8662832,
+         52.3673951
+        ],
+        [
+         4.8664126,
+         52.3674268
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8660281,
+         52.367578
+        ],
+        [
+         4.8660541,
+         52.3675386
+        ],
+        [
+         4.8659808,
+         52.3675205
+        ],
+        [
+         4.8660201,
+         52.3674606
+        ],
+        [
+         4.8662308,
+         52.3675111
+        ],
+        [
+         4.8662695,
+         52.3674518
+        ],
+        [
+         4.8663789,
+         52.3674785
+        ],
+        [
+         4.8662724,
+         52.3676418
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "kate-110457",
+      "pandId": "0363100012110457",
+      "buildingId": "NL.IMBAG.Pand.0363100012110457",
+      "address": "Ten Katestraat 14-16",
+      "frontage": {
+       "x0": -14.504,
+       "x1": -7.808,
+       "widthM": 6.696
+      },
+      "bounds": {
+       "min": [
+        -15.701,
+        0,
+        -7.501
+       ],
+       "max": [
+        -7.808,
+        16.325,
+        0.6
+       ]
+      },
+      "triangles": 1754,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 288
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 171
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 748
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 152
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 19
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "kate-117439",
+      "pandId": "0363100012117439",
+      "buildingId": "NL.IMBAG.Pand.0363100012117439",
+      "address": "Ten Katestraat 12",
+      "frontage": {
+       "x0": -7.808,
+       "x1": -1.608,
+       "widthM": 6.2
+      },
+      "bounds": {
+       "min": [
+        -7.809,
+        0,
+        -9.534
+       ],
+       "max": [
+        -1.608,
+        16.33,
+        0.6
+       ]
+      },
+      "triangles": 1759,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 288,
+        "triangleCount": 276
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 88,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 24,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 60,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 748,
+        "triangleCount": 640
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 308
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 168,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 19,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 12,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "kate-096370",
+      "pandId": "0363100012096370",
+      "buildingId": "NL.IMBAG.Pand.0363100012096370",
+      "address": "Ten Katestraat 10",
+      "frontage": {
+       "x0": -1.608,
+       "x1": 4.592,
+       "widthM": 6.201
+      },
+      "bounds": {
+       "min": [
+        -1.61,
+        0,
+        -9.535
+       ],
+       "max": [
+        4.592,
+        16.331,
+        0.6
+       ]
+      },
+      "triangles": 2009,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 564,
+        "triangleCount": 276
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 176,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 135
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 60,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 120,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 1388,
+        "triangleCount": 672
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 308,
+        "triangleCount": 308
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 340,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 31,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 19,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "kate-164456",
+      "pandId": "0363100012164456",
+      "buildingId": "NL.IMBAG.Pand.0363100012164456",
+      "address": "Ten Katestraat 8",
+      "frontage": {
+       "x0": 4.592,
+       "x1": 24.153,
+       "widthM": 19.561
+      },
+      "bounds": {
+       "min": [
+        4.591,
+        0,
+        -23.491
+       ],
+       "max": [
+        24.153,
+        17.219,
+        0.275
+       ]
+      },
+      "triangles": 2322,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 192
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 2060,
+        "triangleCount": 1392
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 520,
+        "triangleCount": 274
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 47
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

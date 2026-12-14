@@ -14,7 +14,8 @@ import type {CanalHouseRecipe} from '../canalhouseRecipes.ts';
 import {SIGN_TEXT, type CanalHouseIntent, type FrontIntent} from './intent.ts';
 import type {FitReport} from './fit.ts';
 import {frontEnds} from './historicPasses.ts';
-import {letteringGeometry} from './signage.ts';
+import {letteringGeometry, logoQuadGeometry} from './signage.ts';
+import {signLogoFor, type SignLogoSpec} from './signLogos.ts';
 
 export interface WindowCanopiesIntent {
   /** 0-based upper storey whose windows carry a canopy (1 = the first floor). */
@@ -104,17 +105,31 @@ export function addWindowCanopies(group: T.Group, intent: CanalHouseIntent, reci
     if (!elevation || !f) continue;
     const {facade, A, B} = frontEnds(group, recipe, f);
     const projection = wc.projection ?? WINDOW_CANOPY.projection, valance = wc.valance ?? WINDOW_CANOPY.valance;
-    const body: number[] = [], letters: number[] = [];
+    const body: number[] = [], letters: number[] = [], logoPos: number[] = [], logoUvs: number[] = [];
+    const logo = wc.sign ? signLogoFor(wc.sign.text) : null;
     for (const s of canopySpans(elevation.openings.value, wc.storey, A.x, B.x)) {
       const sec = canopySection(s.head + WINDOW_CANOPY.over, projection, valance);
       prism(body, sec.top, s.x0, s.x1);
       prism(body, sec.valance, s.x0, s.x1);
       canopies++;
       if (wc.sign) {
-        const w = s.x1 - s.x0, l = letteringGeometry({text: wc.sign.text, heightM: valance * WINDOW_CANOPY.letterShare, maxWidthM: w * WINDOW_CANOPY.letterSpan}, f.mirrored);
-        const cx = (s.x0 + s.x1) / 2, cy = sec.nose - valance / 2, z = projection + WINDOW_CANOPY.letterProud;
-        for (let i = 0; i < l.positions.length; i += 3) letters.push(l.positions[i] + cx, l.positions[i + 1] + cy, l.positions[i + 2] + z);
-        letteringTris += l.triangles;
+        const w = s.x1 - s.x0;
+        const cx = (s.x0 + s.x1) / 2, cy = sec.nose - valance / 2;
+        if (logo) {
+          const z = projection + 0.032;
+          const maxW = w * WINDOW_CANOPY.letterSpan, maxH = valance * 0.78;
+          let lw = maxH * logo.aspect, lh = maxH;
+          if (lw > maxW) { lw = maxW; lh = lw / logo.aspect; }
+          const quad = logoQuadGeometry(lw, lh, f.mirrored);
+          for (let i = 0; i < quad.positions.length; i += 3) logoPos.push(quad.positions[i] + cx, quad.positions[i + 1] + cy, quad.positions[i + 2] + z);
+          for (const u of quad.uvs) logoUvs.push(u);
+          letteringTris += quad.triangles;
+        } else {
+          const z = projection + WINDOW_CANOPY.letterProud;
+          const l = letteringGeometry({text: wc.sign.text, heightM: valance * WINDOW_CANOPY.letterShare, maxWidthM: w * WINDOW_CANOPY.letterSpan}, f.mirrored);
+          for (let i = 0; i < l.positions.length; i += 3) letters.push(l.positions[i] + cx, l.positions[i + 1] + cy, l.positions[i + 2] + z);
+          letteringTris += l.triangles;
+        }
       }
     }
     if (!body.length) continue;
@@ -122,7 +137,16 @@ export function addWindowCanopies(group: T.Group, intent: CanalHouseIntent, reci
     const m = new T.Mesh(g, new T.MeshStandardMaterial({color: wc.colour, roughness: 0.9}));
     m.name = `window-canopies/${front.id}`; m.userData = {component: 'window-canopies', surface: 'awning', pandId: intent.pandId};
     facade.add(m);
-    if (letters.length) {
+    if (logoPos.length && logo) {
+      const lg = new T.BufferGeometry();
+      lg.setAttribute('position', new T.Float32BufferAttribute(logoPos, 3));
+      lg.setAttribute('uv', new T.Float32BufferAttribute(logoUvs, 2));
+      lg.computeVertexNormals();
+      const spec: SignLogoSpec = {slug: logo.slug, colour: wc.sign!.textColour, file: logo.file, ...(logo.keepColor ? {keepColor: true} : {})};
+      const lm = new T.Mesh(lg, new T.MeshStandardMaterial({color: wc.sign!.textColour, roughness: 0.6}));
+      lm.name = 'sign/logo'; lm.userData = {component: 'sign', surface: 'signLogo', pandId: intent.pandId, signLogo: spec};
+      facade.add(lm);
+    } else if (letters.length) {
       const lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(letters, 3)); lg.computeVertexNormals();
       const lm = new T.Mesh(lg, new T.MeshStandardMaterial({color: wc.sign!.textColour, roughness: 0.6}));
       lm.name = 'sign/lettering'; lm.userData = {component: 'sign', surface: 'sign', pandId: intent.pandId};

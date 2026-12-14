@@ -3,7 +3,7 @@
  "face": "hooft-67-99",
  "chunks": [
   {
-   "seq": 227,
+   "seq": 239,
    "entry": {
     "id": "chunk-face-hooft-67-99",
     "category": "street-survey",
@@ -1749,17 +1749,11 @@
       ]
      }
     ],
-    "lod2": {
-     "sourceHash": "9f45f168c80c4fe5",
-     "buildVersion": 4,
-     "bytes": 52552,
-     "triangles": 1499
-    },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-67-99.kr.glb?asset=0294665f64ed3904",
-     "sha256": "0294665f64ed390490c2ead70ca55ef1102eac2acc50a05cce352824c3257b8a",
-     "bytes": 553248,
-     "triangles": 21142,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-67-99.kr.glb?asset=aaadb3b02505a056",
+     "sha256": "aaadb3b02505a056c2288da6329eb616867253382799ab2431ae7cd330ec5548",
+     "bytes": 563332,
+     "triangles": 20980,
      "asOf": "2026-11-14"
     }
    }

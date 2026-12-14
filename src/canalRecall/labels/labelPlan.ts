@@ -66,9 +66,13 @@ export function shopLabelsOn(): boolean {
 }
 /** Minor upstairs lodging POIs (B&Bs / apartment hotels below landmark rank) are suppressed so they do not float over ground-floor shops. */
 export const MAJOR_HOTEL_RANK = 55;
-/** A label candidate the storefront sign replaces: an OSM POI of a storefront category, a minor upstairs lodging POI, or a branded chain shop. */
+/** Minor unmodeled street-art plaques (e.g. doorway mini-figures, rank < 45) are suppressed so they do not float over shopfronts; notable monuments/sculptures (>= 45) stay. */
+export const MAJOR_ART_RANK = 45;
+/** A label candidate the storefront sign replaces: an OSM POI of a storefront category, a minor upstairs lodging/street-art POI, or a branded chain shop. */
 export const signedByStorefront = (source: 'own' | 'brand', category?: string, rank?: number): boolean =>
-  source === 'brand' || STOREFRONT_CATEGORIES.has(category ?? '') || (category === 'lodging' && rank !== undefined && rank < MAJOR_HOTEL_RANK);
+  source === 'brand' || STOREFRONT_CATEGORIES.has(category ?? '') ||
+  (category === 'lodging' && rank !== undefined && rank < MAJOR_HOTEL_RANK) ||
+  (category === 'art' && rank !== undefined && rank < MAJOR_ART_RANK);
 
 export function categoryClass(category: PoiCategory | string | undefined): LabelClass {
   switch (category) {

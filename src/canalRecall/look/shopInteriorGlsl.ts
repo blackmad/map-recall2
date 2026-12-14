@@ -57,7 +57,7 @@ void shopGoodsParallaxSample(vec2 atlasUv, float layer, out vec3 outCol, out flo
 #ifdef SHOP_PANE_FILL
   float roomDepth = 0.35; // shopCellRooms.ts PANE_FILL_GOODS_DEPTH (?paneFill)
 #else
-  float roomDepth = 1.05;
+  float roomDepth = 0.68;
 #endif
   float dx = dot(V, T) / 0.85;
   float dy = dot(V, B);
@@ -130,7 +130,7 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
 #ifdef SHOP_PANE_FILL
   float roomDepth = 0.5; // shopCellRooms.ts PANE_FILL_ROOM_DEPTH (?paneFill)
 #else
-  float roomDepth = 1.35;
+  float roomDepth = 0.68;
 #endif
   vec2 clampedUv = clamp(uv, vec2(0.002), vec2(0.998));
   float dx = dot(V, T) / aspect;
@@ -147,7 +147,7 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
 
   // Tile wide fronts (aspect > 1.35) seamlessly with mirror-repeat so back-wall shelves stay sharp and proportional.
   float hTiles = max(1.0, floor(aspect / 1.35 + 0.5));
-  float txU = fract(hp.x) * hTiles;
+  float txU = hp.x * hTiles;
   float txF = fract(txU);
   float tiledHpX = hTiles > 1.0 ? (mod(floor(txU), 2.0) < 0.5 ? txF : 1.0 - txF) : fract(hp.x);
 
@@ -171,7 +171,8 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   vec3 roomCol = texture(cells, sampleCoord).rgb;
   float emMask = texture(masks, sampleCoord).g;
   if (tHit == tz) {
-    float cornerAo = smoothstep(0.0, 0.14, min(min(hp.x, 1.0 - hp.x), min(hp.y, 1.0 - hp.y)));
+    float xEdge = aspect > 1.2 ? min(clampedUv.x, 1.0 - clampedUv.x) : min(hp.x, 1.0 - hp.x);
+    float cornerAo = smoothstep(0.0, 0.14, min(xEdge, min(hp.y, 1.0 - hp.y)));
     roomCol *= mix(0.74, 1.0, cornerAo);
   }
 

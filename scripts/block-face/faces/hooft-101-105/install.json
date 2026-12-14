@@ -3,15 +3,15 @@
  "face": "hooft-101-105",
  "chunks": [
   {
-   "seq": 214,
+   "seq": 241,
    "entry": {
     "id": "chunk-face-hooft-101-105",
     "category": "street-survey",
     "name": "face-hooft-101-105",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-101-105.glb?asset=13a7a87230f3666a",
-    "sha256": "13a7a87230f3666a2880f87e982838beaf3165ca7650fd76446bc776e2e6e97d",
-    "bytes": 172240,
-    "triangles": 6259,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-101-105.glb?asset=57d6e661c32df796",
+    "sha256": "57d6e661c32df7961a0694954ef4122d3f8827de7da84486ea3f109a35afc018",
+    "bytes": 168484,
+    "triangles": 6009,
     "primitives": 20,
     "instance": {
      "anchor": [
@@ -30,7 +30,7 @@
      "max": [
       10.234,
       19.331,
-      0.696
+      0.721
      ]
     },
     "height": 19.331,
@@ -169,10 +169,10 @@
        "max": [
         3.351,
         19.331,
-        0.696
+        0.721
        ]
       },
-      "triangles": 2885,
+      "triangles": 2635,
       "ranges": [
        {
         "primitive": 2,
@@ -182,37 +182,37 @@
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 173
+        "triangleCount": 178
        },
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 88
+        "triangleCount": 15
        },
        {
         "primitive": 7,
         "firstTriangle": 0,
-        "triangleCount": 256
+        "triangleCount": 88
        },
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 1024
+        "triangleCount": 256
        },
        {
         "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 276
+        "triangleCount": 1024
        },
        {
         "primitive": 10,
         "firstTriangle": 0,
-        "triangleCount": 360
+        "triangleCount": 276
        },
        {
-        "primitive": 12,
+        "primitive": 11,
         "firstTriangle": 0,
-        "triangleCount": 276
+        "triangleCount": 360
        },
        {
         "primitive": 14,
@@ -237,7 +237,7 @@
        {
         "primitive": 19,
         "firstTriangle": 0,
-        "triangleCount": 2
+        "triangleCount": 8
        }
       ]
      },
@@ -276,27 +276,27 @@
         "triangleCount": 48
        },
        {
-        "primitive": 6,
+        "primitive": 7,
         "firstTriangle": 88,
         "triangleCount": 36
        },
        {
-        "primitive": 7,
+        "primitive": 8,
         "firstTriangle": 256,
         "triangleCount": 184
        },
        {
-        "primitive": 8,
+        "primitive": 9,
         "firstTriangle": 1024,
         "triangleCount": 836
        },
        {
-        "primitive": 9,
+        "primitive": 10,
         "firstTriangle": 276,
         "triangleCount": 136
        },
        {
-        "primitive": 10,
+        "primitive": 11,
         "firstTriangle": 360,
         "triangleCount": 360
        },
@@ -322,7 +322,7 @@
        },
        {
         "primitive": 19,
-        "firstTriangle": 2,
+        "firstTriangle": 8,
         "triangleCount": 2
        }
       ]
@@ -362,27 +362,27 @@
         "triangleCount": 133
        },
        {
-        "primitive": 6,
+        "primitive": 7,
         "firstTriangle": 124,
         "triangleCount": 36
        },
        {
-        "primitive": 7,
+        "primitive": 8,
         "firstTriangle": 440,
         "triangleCount": 12
        },
        {
-        "primitive": 8,
+        "primitive": 9,
         "firstTriangle": 1860,
         "triangleCount": 704
        },
        {
-        "primitive": 10,
+        "primitive": 11,
         "firstTriangle": 720,
         "triangleCount": 160
        },
        {
-        "primitive": 11,
+        "primitive": 12,
         "firstTriangle": 0,
         "triangleCount": 124
        },
@@ -410,17 +410,11 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-101-105.kr.glb?asset=95dd03b2c7158c2c",
-     "sha256": "95dd03b2c7158c2c86a8adf213bebd96b61a70ea368d7c455a4c02a55e001f43",
-     "bytes": 175032,
-     "triangles": 6419,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-101-105.kr.glb?asset=aa85932860aa5d05",
+     "sha256": "aa85932860aa5d05663a52f3c27300dd4e33241854fc109d600295182cd90d8e",
+     "bytes": 171108,
+     "triangles": 6139,
      "asOf": "2026-11-14"
-    },
-    "lod2": {
-     "sourceHash": "13a7a87230f3666a",
-     "buildVersion": 4,
-     "bytes": 49900,
-     "triangles": 1481
     }
    }
   }

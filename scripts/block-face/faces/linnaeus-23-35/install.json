@@ -1,0 +1,574 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "linnaeus-23-35",
+ "chunks": [
+  {
+   "seq": 231,
+   "entry": {
+    "id": "chunk-face-linnaeus-23-35",
+    "category": "street-survey",
+    "name": "face-linnaeus-23-35",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-linnaeus-23-35.glb?asset=b455e09c64a70383",
+    "sha256": "b455e09c64a70383912beff49f127f2f06656e2803475c66277e16e1e15234f1",
+    "bytes": 253924,
+    "triangles": 9671,
+    "primitives": 30,
+    "instance": {
+     "anchor": [
+      4.9241826625094784,
+      52.36234945028205
+     ],
+     "northOffsetDegrees": 72.7187,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -19.007,
+      0,
+      -17.738
+     ],
+     "max": [
+      25.946,
+      20.052,
+      0.505
+     ]
+    },
+    "height": 20.052,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012154124",
+     "NL.IMBAG.Pand.0363100012159201",
+     "NL.IMBAG.Pand.0363100012152605",
+     "NL.IMBAG.Pand.0363100012112463",
+     "NL.IMBAG.Pand.0363100012109340"
+    ],
+    "replaces": [
+     "ordinary-0363100012154124",
+     "ordinary-0363100012159201",
+     "ordinary-0363100012152605",
+     "ordinary-0363100012112463",
+     "ordinary-0363100012109340"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9243363,
+         52.3625093
+        ],
+        [
+         4.9243129,
+         52.3625533
+        ],
+        [
+         4.9241016,
+         52.3625086
+        ],
+        [
+         4.9241037,
+         52.3625045
+        ],
+        [
+         4.9241047,
+         52.3625047
+        ],
+        [
+         4.9241352,
+         52.3624437
+        ],
+        [
+         4.9243293,
+         52.3624835
+        ],
+        [
+         4.9243171,
+         52.3625058
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9243293,
+         52.3624835
+        ],
+        [
+         4.9241352,
+         52.3624437
+        ],
+        [
+         4.9241649,
+         52.3623842
+        ],
+        [
+         4.9243614,
+         52.3624248
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9243614,
+         52.3624248
+        ],
+        [
+         4.9241649,
+         52.3623842
+        ],
+        [
+         4.9241934,
+         52.3623275
+        ],
+        [
+         4.9243922,
+         52.3623689
+        ],
+        [
+         4.9243911,
+         52.3623704
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9244363,
+         52.3623798
+        ],
+        [
+         4.9243911,
+         52.3623704
+        ],
+        [
+         4.9243922,
+         52.3623689
+        ],
+        [
+         4.9241934,
+         52.3623275
+        ],
+        [
+         4.9242201,
+         52.362274
+        ],
+        [
+         4.9244666,
+         52.3623262
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9244604,
+         52.3623249
+        ],
+        [
+         4.9242201,
+         52.362274
+        ],
+        [
+         4.9242934,
+         52.3621263
+        ],
+        [
+         4.9245415,
+         52.3621795
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "linnaeus-154124",
+      "pandId": "0363100012154124",
+      "buildingId": "NL.IMBAG.Pand.0363100012154124",
+      "address": "Linnaeusstraat 23",
+      "frontage": {
+       "x0": -18.543,
+       "x1": -10.975,
+       "widthM": 7.568
+      },
+      "bounds": {
+       "min": [
+        -19.007,
+        0,
+        -15.323
+       ],
+       "max": [
+        -10.974,
+        20.052,
+        0.276
+       ]
+      },
+      "triangles": 1761,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 119
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 860
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "linnaeus-159201",
+      "pandId": "0363100012159201",
+      "buildingId": "NL.IMBAG.Pand.0363100012159201",
+      "address": "Linnaeusstraat 25",
+      "frontage": {
+       "x0": -10.975,
+       "x1": -4.054,
+       "widthM": 6.921
+      },
+      "bounds": {
+       "min": [
+        -11.268,
+        0,
+        -14.133
+       ],
+       "max": [
+        -4.054,
+        20.029,
+        0.276
+       ]
+      },
+      "triangles": 1758,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 70
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 244,
+        "triangleCount": 256
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 72,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 860,
+        "triangleCount": 860
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 252,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 180,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 12,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 10,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "linnaeus-152605",
+      "pandId": "0363100012152605",
+      "buildingId": "NL.IMBAG.Pand.0363100012152605",
+      "address": "Linnaeusstraat 27",
+      "frontage": {
+       "x0": -4.054,
+       "x1": 2.554,
+       "widthM": 6.608
+      },
+      "bounds": {
+       "min": [
+        -4.383,
+        0,
+        -14.28
+       ],
+       "max": [
+        2.554,
+        20.052,
+        0.307
+       ]
+      },
+      "triangles": 1769,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 500,
+        "triangleCount": 256
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 132,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 1720,
+        "triangleCount": 860
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 504,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 360,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 21,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 15,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "linnaeus-112463",
+      "pandId": "0363100012112463",
+      "buildingId": "NL.IMBAG.Pand.0363100012112463",
+      "address": "Linnaeusstraat 29",
+      "frontage": {
+       "x0": 2.554,
+       "x1": 8.776,
+       "widthM": 6.222
+      },
+      "bounds": {
+       "min": [
+        1.916,
+        0,
+        -17.723
+       ],
+       "max": [
+        8.776,
+        16.17,
+        0.24
+       ]
+      },
+      "triangles": 1449,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 119
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 756,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 192,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 2580,
+        "triangleCount": 648
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 86
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 540,
+        "triangleCount": 114
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "linnaeus-109340",
+      "pandId": "0363100012109340",
+      "buildingId": "NL.IMBAG.Pand.0363100012109340",
+      "address": "Linnaeusstraat 31-35",
+      "frontage": {
+       "x0": 8.776,
+       "x1": 25.942,
+       "widthM": 17.166
+      },
+      "bounds": {
+       "min": [
+        8.241,
+        0,
+        -17.738
+       ],
+       "max": [
+        25.946,
+        15.529,
+        0.505
+       ]
+      },
+      "triangles": 2934,
+      "ranges": [
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 924,
+        "triangleCount": 276
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 3228,
+        "triangleCount": 1312
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 128
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 732
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 54
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 654,
+        "triangleCount": 354
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
