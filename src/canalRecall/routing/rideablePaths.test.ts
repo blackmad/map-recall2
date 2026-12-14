@@ -80,13 +80,15 @@ test('park footways: admitted inside leisure=park unless a tag or sign forbids c
   assert.ok(isParkPathCandidate({ highway: 'path', surface: 'compacted' }));
   assert.ok(isParkPathCandidate({ highway: 'footway', foot: 'yes' }));
   for (const tags of [
-    { highway: 'footway', bicycle: 'no' }, { highway: 'footway', bicycle: 'dismount' }, { highway: 'path', bicycle: 'use_sidepath' },
+    { highway: 'footway', bicycle: 'no' }, { highway: 'path', bicycle: 'use_sidepath' },
     { highway: 'footway', access: 'private' }, { highway: 'path', access: 'forestry' }, { highway: 'footway', foot: 'designated' },
     { highway: 'footway', traffic_sign: 'NL:G7' }, { highway: 'footway', traffic_sign: 'NL:G07' }, { highway: 'footway', traffic_sign: 'NL:G7-ZB,OB' },
     { highway: 'footway', traffic_sign: 'NL:G07zb' }, { highway: 'path', traffic_sign: 'NL:G9' }, { highway: 'footway', traffic_sign: 'NL:C15' },
     { highway: 'footway', footway: 'sidewalk' }, { highway: 'footway', footway: 'crossing' }, { highway: 'steps' }, { highway: 'bridleway' },
     { highway: 'footway', area: 'yes' }, { highway: 'footway', level: '1' },
   ] as Array<Record<string, string>>) assert.ok(!isParkPathCandidate(tags), JSON.stringify(tags));
+  // Feedback 02297507 (Houthavenpark grey paving_stones paths): bicycle=dismount park paths stay playable (flagged as restricted in HUD).
+  assert.ok(isParkPathCandidate({ highway: 'footway', surface: 'paving_stones', bicycle: 'dismount' }));
   // A bike permission overrides a closed access; G11/G13 are cycle-path signs, not bans.
   assert.ok(isParkPathCandidate({ highway: 'footway', access: 'no', bicycle: 'yes' }));
   assert.ok(isParkPathCandidate({ highway: 'path', traffic_sign: 'NL:G13' }));
@@ -121,4 +123,22 @@ test('park footways join through admitRideableWays only with inPark; without it 
   const ways = parkPathWays({ ways: [{ id: 'park_30', osm: 'w30', highway: 'footway', path: [A, [52.3630, 4.9400]] }, { id: 'park_1', osm: 'w1', highway: 'path', path: [A] }] });
   assert.deepEqual(ways, [{ id: 'park_30:0', nodes: [{ lat: A[0], lon: A[1] }, { lat: 52.3630, lon: 4.9400 }], tags: { name: '', highway: 'footway', parkPath: 'yes' }, highway: 'footway' }]);
   assert.deepEqual(parkPathWays(null), []);
+});
+
+// Feedback 8ad71fbf (Vondelpark entrance) & 02297507 (Houthavenpark grey paths)
+test('short park-entrance connectors and bicycle=dismount park paths admit into the graph (8ad71fbf, 02297507)', () => {
+  const streetEdge: LatLon = [52.3600, 4.9400];
+  const gate: LatLon = [52.3601, 4.9400];
+  const insidePark: LatLon = [52.3602, 4.9400];
+  const farInside: LatLon = [52.3630, 4.9400];
+  // Only 1 of 3 vertices of w40 is inside the park polygon, yet it is a ~22 m entrance connector.
+  const inPark = ([lat, lon]: LatLon) => lon < 4.9405 && lat >= 52.36018;
+  const osm = [
+    way('w40', { highway: 'footway', surface: 'paving_stones', bicycle: 'dismount' }, [streetEdge, gate, insidePark]),
+    way('w41', { highway: 'footway', surface: 'paving_stones' }, [insidePark, [52.3615, 4.9400], farInside]),
+    // A long (150 m+) sidewalk outside the park that merely touches the park edge at one end stays out.
+    way('w42', { highway: 'footway' }, [B, [52.3610, 4.9420], [52.3620, 4.9400]]),
+  ];
+  const result = admitRideableWays(routing, osm, { inPark });
+  assert.deepEqual(result.added.map((e) => e.osm), ['w40', 'w41']);
 });

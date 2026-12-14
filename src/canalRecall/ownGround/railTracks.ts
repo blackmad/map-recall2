@@ -730,3 +730,66 @@ export function platformMeshes(platforms: readonly RailPlatform[], ways: readonl
   }
   return { mesh, stats };
 }
+
+/**
+ * Thresholds for deciding whether an OSM `railway=tram` way is already drawn by a street's embedded tram rails
+ * (feedback 3a303a05 @ 52.36188, 4.88205, Leidsebosje / Stadhouderskade / Hobbemastraat: "why do the rails just stop here?").
+ * Only streets that actually carry `embedded_rails=tram` draw rails; matching plain carriageways or crossing streets
+ * perpendicular to the track dropped short junction tram ways and left rails abruptly stopping at intersections.
+ */
+export const TRAM_EMBEDDED_MATCH = {
+  maxDistM: 5,
+  minParallelCos: Math.cos((35 * Math.PI) / 180),
+  maxCoveredShare: 1 / 3,
+  sampleStepM: 5,
+} as const;
+
+/** True when an OSM street way actually draws embedded tram rails. */
+export function hasEmbeddedTramTag(tags: Readonly<Record<string, string | undefined>>): boolean {
+  return (tags.embedded_rails ?? '').split(';').includes('tram');
+}
+
+function pointToSegDist(p: Vec2, a: Vec2, b: Vec2): number {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+  const t = l2 > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2)) : 0;
+  return Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]);
+}
+
+/**
+ * True when a `railway=tram` polyline is already represented by a parallel embedded-tram street (so rail-v1 should
+ * skip it to avoid doubling rails). A tram crossing a plain carriageway (no `embedded_rails=tram`) or crossing an
+ * embedded-tram street at a junction angle (> 35°) returns false and stays continuous in rail-v1.
+ */
+export function isTramCoveredByEmbeddedStreet(
+  points: readonly Vec2[],
+  lookupEmbeddedSegments: (p: Vec2) => readonly (readonly [Vec2, Vec2])[],
+  opts: Partial<typeof TRAM_EMBEDDED_MATCH> = {},
+): boolean {
+  const maxDistM = opts.maxDistM ?? TRAM_EMBEDDED_MATCH.maxDistM;
+  const minParallelCos = opts.minParallelCos ?? TRAM_EMBEDDED_MATCH.minParallelCos;
+  const maxCoveredShare = opts.maxCoveredShare ?? TRAM_EMBEDDED_MATCH.maxCoveredShare;
+  const sampleStepM = opts.sampleStepM ?? TRAM_EMBEDDED_MATCH.sampleStepM;
+  let total = 0;
+  let covered = 0;
+  for (let i = 0; i + 1 < points.length; i++) {
+    const a = points[i], b = points[i + 1];
+    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    if (len < 1e-6) continue;
+    const tx = dx / len, ty = dy / len;
+    const n = Math.max(1, Math.ceil(len / sampleStepM));
+    for (let k = 0; k < n; k++) {
+      const f = (k + 0.5) / n;
+      const p: Vec2 = [a[0] + dx * f, a[1] + dy * f];
+      total++;
+      let hit = false;
+      for (const [sa, sb] of lookupEmbeddedSegments(p)) {
+        if (pointToSegDist(p, sa, sb) >= maxDistM) continue;
+        const sx = sb[0] - sa[0], sy = sb[1] - sa[1], sl = Math.hypot(sx, sy);
+        if (sl < 1e-6) continue;
+        if (Math.abs((tx * sx + ty * sy) / sl) >= minParallelCos) { hit = true; break; }
+      }
+      if (hit) covered++;
+    }
+  }
+  return total > 0 && covered > total * maxCoveredShare;
+}
