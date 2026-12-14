@@ -1,0 +1,27 @@
+{
+  "id": "da-costakade-49",
+  "note": "Audit declarations for De Liefde (Da Costakade 49-85 / Bilderdijkstraat, Charles Vandenhove 1992, BAG 0363100012077314): two monumental two-storey public colonnaded through-passageways linking Da Costakade and Bilderdijkstraat through the open central courtyard, plus zero-lot party wall bearings adjoining the north and south perimeter blocks.",
+  "partyWallBearings": [21, 160, 202],
+  "throughPassages": [
+    {
+      "axisBearing": 111.9,
+      "corridor": [
+        [23.12, 26.01],
+        [25.18, 20.91],
+        [9.33, 14.54],
+        [7.25, 19.63]
+      ],
+      "evidence": "Gemeente Amsterdam panoramas b_20241211_0838_Track39_Sphere_00074 (2024-12-11, CC BY 4.0) and TMX7316010203-002059_pano_0000_000223 (2021, w01-112.alt.jpg): between the 1st and 2nd recessed arched loggia towers from the south end of Da Costakade 49-85, a two-storey (~6.85 m high, ~4.5 m wide) public colonnaded passageway framed by splayed pale stone piers, fluted classical stone entablature and a free-standing round Tuscan column opens straight through the 12.1 m East wing into the south-east corner of the open central courtyard (3DBAG GroundSurface ring[1] / WallSurface #117)."
+    },
+    {
+      "axisBearing": 111.9,
+      "corridor": [
+        [-31.06, -14.95],
+        [-33.12, -9.85],
+        [-16.21, -3.06],
+        [-14.26, -8.20]
+      ],
+      "evidence": "Gemeente Amsterdam panorama recording_2025-06-18_08-56-14_00935 (2025-06-18, CC BY 4.0, w02-292.jpg): between the 1st and 2nd recessed arched loggia towers from the north end of the Bilderdijkstraat facade, the matching two-storey (~6.85 m high, ~4.5 m wide) public colonnaded passageway with splayed stone portal, fluted stone entablature and dark-and-white panelled side colonnade walls cuts straight through the 13.2 m West wing into the north-west corner of the open central courtyard (3DBAG GroundSurface ring[1] / WallSurface #30)."
+    }
+  ]
+}

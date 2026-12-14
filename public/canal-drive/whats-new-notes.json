@@ -3,6 +3,26 @@
   "notes": [
     {
       "date": "2026-12-14",
+      "title": "De Liefde (Da Costakade 49–85) rebuilt with open courtyard and through-passageways",
+      "text": "Rebuilt Charles Vandenhove's 1992 De Liefde complex between Da Costakade and Bilderdijkstraat on its full 154-surface 3DBAG LoD2.2 courtyard shell (48,009 triangles), opening the central courtyard to ground level with its stepped amphitheatre terraces, diagonal stone promenade, sculpted central rondel and 25.4 m courtyard bell/stair tower. Both monumental two-storey public colonnaded through-passageways now cut open from Da Costakade and Bilderdijkstraat into the courtyard with splayed pale-stone portals, fluted Doric entablatures, free-standing round Tuscan stone columns and coffered soffits, alongside 1.55 m deep recessed arched balcony loggia stacks, oversailing classical stone cornices, sloped slate mansard dormers, barrel-vaulted belvederes, twin central clock-and-volute towers, and Kinderopvang De Liefde lettering.",
+      "where": [
+        4.871613,
+        52.371804
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-14-de-liefde-courtyard-passageway.webp",
+          "alt": "Four views of the rebuilt De Liefde complex: Da Costakade 49-85 canalfront, aerial view of the open stepped central courtyard, eye-level view through the two-storey colonnaded Tuscan passageway, and interior courtyard view",
+          "caption": "De Liefde rebuilt with its open stepped central courtyard, 1.55 m recessed arched loggias, barrel-vaulted clock/volute towers, and both two-storey colonnaded public passageways",
+          "guard": {
+            "kind": "grid",
+            "reason": "Four-view showcase of the rebuilt De Liefde complex (Da Costakade canalfront, open stepped central courtyard aerial, Da Costakade colonnaded passageway, and inner courtyard view)"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
       "title": "Calmer house windows, opaque shopfronts, new trade interiors and cleaner crossings",
       "text": "Eliminated mid-distance window snow and harmonized per-house window tone without pitch-black panes, added opaque shopfront backing while removing duplicate transom signs, introduced daycare and kinderopvang storefronts plus Partou, piano shop, art-café, Japanese restaurant and car-dealership upgrades, and smoothed bike-lane paint continuity while removing raised zebra-crossing sidewalk blocks on Marnixstraat."
     },

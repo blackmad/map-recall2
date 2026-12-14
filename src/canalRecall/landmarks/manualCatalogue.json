@@ -278831,7 +278831,9 @@
     "name": "De Liefde (Da Costakade 49-85)",
     "modelUrl": "./models/da-costakade-49.glb",
     "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012077314"
+      "NL.IMBAG.Pand.0363100012077314",
+      "w276306612",
+      "r3674348"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -278856,12 +278858,16 @@
       "source": "PDOK BAG 0363100012077314 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/da-costakade-49-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
     },
     "materialOverrides": {
-      "brick": "#844b3d",
-      "stone": "#dcd7c8",
-      "slate": "#3c434a",
-      "concrete": "#8f928e",
-      "glass": "#405c6c",
-      "dark": "#25292e"
+      "brick": "#8d4d3e",
+      "stone": "#ded9ca",
+      "white": "#f3f4ef",
+      "frame": "#efefe9",
+      "slate": "#383f47",
+      "concrete": "#9a9992",
+      "greyBrick": "#6e3e33",
+      "bronze": "#272b30",
+      "glass": "#385364",
+      "dark": "#23272c"
     },
     "attribution": {
       "title": "De Liefde (Da Costakade 49-85 / Bilderdijkstraat, Charles Vandenhove 1992)",

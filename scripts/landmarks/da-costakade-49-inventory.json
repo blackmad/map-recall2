@@ -4,35 +4,61 @@
   "pand": "0363100012077314",
   "brief": "scripts/landmarks/da-costakade-49-brief.md",
   "signature": [
-    "w02-292-window-shape-1",
-    "w02-292-balcony-ironwork-1",
-    "w01-112-window-shape-1"
+    "w01-112-east-passageway",
+    "w02-292-west-passageway",
+    "w01-112-clock-volute-tower",
+    "w02-292-clock-volute-tower",
+    "w01-112-recessed-loggias",
+    "w02-292-recessed-loggias",
+    "w03-202-courtyard-terraces-and-tower",
+    "w09-290-deliefde-lettering"
   ],
   "walls": [
     {
       "tag": "w01-112",
       "bearing": 112,
       "lengthM": 68.8,
-      "centre": [
-        4.8720737,
-        52.371816
-      ],
+      "centre": [4.8720737, 52.371816],
       "evidence": "photo",
       "panoId": "b_20241211_0838_Track39_Sphere_00074",
       "capturedAt": "2024-12-11",
       "checked": true,
       "items": [
         {
-          "id": "w01-112-window-shape-1",
-          "kind": "window-shape",
-          "description": "68.8 m Bilderdijkstraat postmodern red-brown brick facade with cream-stone window surrounds, stacked recessed arched loggias, and arched attic storey",
-          "where": "Bilderdijkstraat ESE front",
-          "approxSizeM": [
-            68.8,
-            20.3
-          ],
+          "id": "w01-112-east-passageway",
+          "kind": "colonnade",
+          "where": "southern 3-bay group of Da Costakade 49-85 between 1st and 2nd loggia towers, floors 0-1 (0..6.85 m)",
+          "approxSizeM": [5.4, 7.0],
           "plan": "modelled",
-          "seenIn": "Gemeente Amsterdam panorama undefined (undefined)"
+          "how": "holedWall open cut through Wall #71 and courtyard Wall #117 with 12.1 m colonnaded tunnel walls, coffered stone ceiling soffit, splayed pale-stone portal piers, fluted Doric entablature lintel, and free-standing round Tuscan stone column",
+          "seenIn": "b_20241211_0838_Track39_Sphere_00074 (2024-12-11) and TMX7316010203-002059_pano_0000_000223 (2021)"
+        },
+        {
+          "id": "w01-112-clock-volute-tower",
+          "kind": "clock",
+          "where": "central 2-bay pavilion tower of Da Costakade canalfront, rising above cornice to 20.8 m",
+          "approxSizeM": [6.4, 20.8],
+          "plan": "modelled",
+          "how": "2-bay recessed arched loggia risalit topped by 3-column open classical belvedere, round white 3D clock face with dark rim and hands, twin carved stone spiral volute scrolls on shoulders, and curved barrel-vaulted stone cap",
+          "seenIn": "TMX7316010203-002059_pano_0000_000223 (2021, w01-112.alt.jpg)"
+        },
+        {
+          "id": "w01-112-recessed-loggias",
+          "kind": "balcony-ironwork",
+          "where": "five vertical loggia pavilion stacks along Da Costakade (1+1+2+1+1 bays), floors 0-4 plus barrel-vaulted belvederes",
+          "approxSizeM": [18.0, 19.3],
+          "plan": "modelled",
+          "how": "true 1.55 m deep holedWall recessed balcony niches with brick segmental-arch spandrels, dark iron balustrade railings, recessed white-framed glazed doors, 2-column rooftop belvederes and curved segmental barrel-vaulted stone caps",
+          "seenIn": "b_20241211_0838_Track39_Sphere_00074 (2024-12-11) and TMX7316010203-002059_pano_0000_000223 (2021)"
+        },
+        {
+          "id": "w01-112-cornice-dormers-windows",
+          "kind": "window-shape",
+          "where": "four regular window groups on main 60 m wing plus 4-storey 8.8 m north wing along Da Costakade",
+          "approxSizeM": [68.8, 17.8],
+          "plan": "modelled",
+          "how": "0.76 m oversailing 3-tier cream-stone classical eaves cornices, sloped dark-slate mansard roofs with semicircular arched white-framed dormers, and 3D cream-stone window surrounds with bracketed hoods, white 2x2 casements, and dark Juliet bars",
+          "seenIn": "b_20241211_0838_Track39_Sphere_00074 (2024-12-11) and TMX7316010203-002059_pano_0000_000223 (2021)"
         }
       ]
     },
@@ -40,38 +66,47 @@
       "tag": "w02-292",
       "bearing": 292,
       "lengthM": 55.5,
-      "centre": [
-        4.871074,
-        52.3717524
-      ],
+      "centre": [4.871074, 52.3717524],
       "evidence": "photo",
       "panoId": "recording_2025-06-18_08-56-14_00935",
       "capturedAt": "2025-06-18",
       "checked": true,
       "items": [
         {
-          "id": "w02-292-window-shape-1",
-          "kind": "window-shape",
-          "description": "5-storey 1992 Charles Vandenhove postmodern red-brown brick canalfront (De Liefde) with cream-stone classically framed windows, recessed arched loggias, continuous 5th-storey semi-circular arched attic windows, and central stepped arched pediment crown",
-          "where": "Da Costakade WNW canalfront (55.5 m)",
-          "approxSizeM": [
-            55.5,
-            20.3
-          ],
+          "id": "w02-292-west-passageway",
+          "kind": "colonnade",
+          "where": "northern 3-bay group of Bilderdijkstraat front between 1st and 2nd loggia towers, floors 0-1 (0..6.85 m)",
+          "approxSizeM": [5.4, 7.0],
           "plan": "modelled",
-          "seenIn": "Gemeente Amsterdam panorama undefined (undefined)"
+          "how": "holedWall open cut through Wall #22 and courtyard Wall #30 with 13.2 m dark-and-white panelled colonnade tunnel walls, coffered stone ceiling soffit, splayed stone portal piers, fluted Doric entablature, and Tuscan column",
+          "seenIn": "recording_2025-06-18_08-56-14_00935 (2025-06-18, w02-292.jpg)"
         },
         {
-          "id": "w02-292-balcony-ironwork-1",
-          "kind": "balcony-ironwork",
-          "description": "Recessed arched balcony loggias with curved dark-metal balustrades and wide arched ground-floor courtyard carriage portal",
-          "where": "Da Costakade loggia bays",
-          "approxSizeM": [
-            12,
-            14
-          ],
+          "id": "w02-292-clock-volute-tower",
+          "kind": "clock",
+          "where": "central 2-bay pavilion tower of Bilderdijkstraat streetfront, rising above cornice to 20.8 m",
+          "approxSizeM": [6.4, 20.8],
           "plan": "modelled",
-          "seenIn": "Gemeente Amsterdam panorama undefined (undefined)"
+          "how": "2-bay recessed arched loggia risalit topped by 3-column open classical belvedere, round white 3D clock face, twin carved stone spiral volute scrolls, and curved barrel-vaulted stone cap",
+          "seenIn": "recording_2025-06-18_08-56-14_00935 (2025-06-18, w02-292.jpg)"
+        },
+        {
+          "id": "w02-292-recessed-loggias",
+          "kind": "balcony-ironwork",
+          "where": "four vertical loggia pavilion stacks along main Bilderdijkstraat span plus ground-floor arched carriage/parking gate",
+          "approxSizeM": [16.0, 19.3],
+          "plan": "modelled",
+          "how": "1.55 m deep holedWall recessed balcony niches with segmental-arch brick spandrels, dark iron railings, 2-column barrel-vaulted belvedere caps, and 1-storey segmental-arched dark metal parking gate next to 2nd loggia tower",
+          "seenIn": "recording_2025-06-18_08-56-14_00935 (2025-06-18, w02-292.jpg)"
+        },
+        {
+          "id": "w02-292-cornice-dormers-windows",
+          "kind": "window-shape",
+          "where": "regular window groups across Bilderdijkstraat streetfront",
+          "approxSizeM": [55.5, 17.8],
+          "plan": "modelled",
+          "how": "oversailing 3-tier cream-stone eaves cornice, sloped dark-slate mansard with semicircular arched white dormers, and 3D bracketed stone-hooded 2x2 casement windows with dark Juliet bars",
+          "seenIn": "recording_2025-06-18_08-56-14_00935 (2025-06-18, w02-292.jpg)"
         }
       ]
     },
@@ -79,26 +114,20 @@
       "tag": "w03-202",
       "bearing": 202,
       "lengthM": 24.1,
-      "centre": [
-        4.8713806,
-        52.371605
-      ],
+      "centre": [4.8713806, 52.371605],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
       "items": [
         {
-          "id": "w03-202-window-shape-1",
-          "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w03-202 (undefined)",
-          "approxSizeM": [
-            24,
-            17.8
-          ],
+          "id": "w03-202-courtyard-terraces-and-tower",
+          "kind": "tower",
+          "where": "open central courtyard stepped amphitheatre wings (9.6 m, 12.3 m, 15.6 m) and 25.4 m east courtyard stair/bell lantern tower",
+          "approxSizeM": [35.0, 25.4],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "full 31-vertex open central courtyard to y=0 from 3DBAG GroundSurface ring[1], stepped 9.6 m and 12.3 m stone-coped terraces with dark railings, courtyard windows, diagonal stone walkway between the two passageways, and 25.4 m brick stair/bell tower with belfry lantern and pyramidal slate spire",
+          "seenIn": "inferred from 3DBAG LoD2.2 surfaces #131-#152 and passageway views in w01-112 / w02-292"
         }
       ]
     },
@@ -106,25 +135,19 @@
       "tag": "w04-22",
       "bearing": 22,
       "lengthM": 23.5,
-      "centre": [
-        4.8717446,
-        52.3719159
-      ],
+      "centre": [4.8717446, 52.3719159],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
       "items": [
         {
-          "id": "w04-22-window-shape-1",
+          "id": "w04-22-return-windows",
           "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w04-22 (undefined)",
-          "approxSizeM": [
-            24,
-            17.8
-          ],
+          "where": "north stepped return elevation (e19)",
+          "approxSizeM": [23.5, 16.7],
           "plan": "modelled",
+          "how": "cream-stone-framed windows and stone terrace copings matching 3DBAG LoD2.2 stepped heights",
           "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
         }
       ]
@@ -133,52 +156,31 @@
       "tag": "w05-202",
       "bearing": 202,
       "lengthM": 20.9,
-      "centre": [
-        4.871746,
-        52.3715627
-      ],
+      "centre": [4.871746, 52.3715627],
       "evidence": "photo",
       "panoId": "recording_2025-07-03_08-35-58_00433",
       "capturedAt": "2025-07-03",
       "checked": true,
-      "items": [
-        {
-          "id": "w05-202-window-shape-1",
-          "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w05-202 (undefined)",
-          "approxSizeM": [
-            21,
-            17.8
-          ],
-          "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
-        }
-      ]
+      "note": "Crop shows adjoining southern perimeter block hiding the lower zero-lot party wall; upper visible brick return has stone cornice trim.",
+      "items": []
     },
     {
       "tag": "w06-112",
       "bearing": 112,
       "lengthM": 20.1,
-      "centre": [
-        4.8711621,
-        52.3715604
-      ],
+      "centre": [4.8711621, 52.3715604],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
       "items": [
         {
-          "id": "w06-112-window-shape-1",
+          "id": "w06-112-return-windows",
           "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w06-112 (undefined)",
-          "approxSizeM": [
-            20,
-            17.8
-          ],
+          "where": "south-west rear return facade (Wall #11)",
+          "approxSizeM": [20.1, 17.8],
           "plan": "modelled",
+          "how": "postmodern red-brown brick rear elevation with cream-stone hooded 2x2 windows and stone cornice",
           "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
         }
       ]
@@ -187,25 +189,19 @@
       "tag": "w07-292",
       "bearing": 292,
       "lengthM": 17.3,
-      "centre": [
-        4.8719516,
-        52.3719496
-      ],
+      "centre": [4.8719516, 52.3719496],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
       "items": [
         {
-          "id": "w07-292-window-shape-1",
+          "id": "w07-292-return-windows",
           "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w07-292 (undefined)",
-          "approxSizeM": [
-            17,
-            17.8
-          ],
+          "where": "north-east rear/garden elevation (Wall #127)",
+          "approxSizeM": [17.3, 17.8],
           "plan": "modelled",
+          "how": "postmodern red-brown brick rear elevation with cream-stone hooded 2x2 windows and stone cornice",
           "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
         }
       ]
@@ -214,53 +210,32 @@
       "tag": "w08-21",
       "bearing": 21,
       "lengthM": 13.2,
-      "centre": [
-        4.8721681,
-        52.3721242
-      ],
+      "centre": [4.8721681, 52.3721242],
       "evidence": "photo",
       "panoId": "b_20241211_0838_Track39_Sphere_00063",
       "capturedAt": "2024-12-11",
       "checked": true,
-      "items": [
-        {
-          "id": "w08-21-window-shape-1",
-          "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w08-21 (undefined)",
-          "approxSizeM": [
-            13,
-            17.8
-          ],
-          "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
-        }
-      ]
+      "note": "North end abuts adjacent 19th-century brick building Da Costakade 47 with stone coping at roof edge.",
+      "items": []
     },
     {
       "tag": "w09-290",
       "bearing": 290,
       "lengthM": 12.2,
-      "centre": [
-        4.8708919,
-        52.3714696
-      ],
+      "centre": [4.8708919, 52.3714696],
       "evidence": "photo",
       "panoId": "recording_2025-06-18_08-56-14_00942",
       "capturedAt": "2025-06-18",
       "checked": true,
       "items": [
         {
-          "id": "w09-290-window-shape-1",
-          "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w09-290 (undefined)",
-          "approxSizeM": [
-            12,
-            17.8
-          ],
+          "id": "w09-290-deliefde-lettering",
+          "kind": "lettering",
+          "where": "above ground-floor arched kindergarten entrance of south-west Bilderdijkstraat loggia tower (Wall #14)",
+          "approxSizeM": [2.4, 0.85],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "b.sign('De Liefde') white lettering mounted on brick spandrel above glazed kindergarten entrance, beneath 4 recessed arched loggia balconies and 2-column barrel-vaulted stone belvedere cap",
+          "seenIn": "recording_2025-06-18_08-56-14_00942 (2025-06-18, w09-290.jpg)"
         }
       ]
     },
@@ -268,142 +243,72 @@
       "tag": "w10-292",
       "bearing": 292,
       "lengthM": 8.9,
-      "centre": [
-        4.8720534,
-        52.3721076
-      ],
+      "centre": [4.8720534, 52.3721076],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
-      "items": [
-        {
-          "id": "w10-292-window-shape-1",
-          "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w10-292 (undefined)",
-          "approxSizeM": [
-            9,
-            17.8
-          ],
-          "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
-        }
-      ]
+      "note": "Rear wall of 4-storey north wing (Wall #26), dressed with cream-stone framed windows.",
+      "items": []
     },
     {
       "tag": "w11-201",
       "bearing": 201,
       "lengthM": 7.2,
-      "centre": [
-        4.8719488,
-        52.3720335
-      ],
+      "centre": [4.8719488, 52.3720335],
       "evidence": "photo",
       "panoId": "b_20241211_0838_Track39_Sphere_00074",
       "capturedAt": "2024-12-11",
       "checked": true,
-      "items": [
-        {
-          "id": "w11-201-window-shape-1",
-          "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w11-201 (undefined)",
-          "approxSizeM": [
-            7,
-            17.8
-          ],
-          "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
-        }
-      ]
+      "note": "Oblique view of return wall with standard cream-stone framed windows and stone coping.",
+      "items": []
     },
     {
       "tag": "w12-21",
       "bearing": 21,
       "lengthM": 7.2,
-      "centre": [
-        4.8719801,
-        52.372082
-      ],
+      "centre": [4.8719801, 52.372082],
       "evidence": "photo",
       "panoId": "b_20241211_0838_Track39_Sphere_00064",
       "capturedAt": "2024-12-11",
       "checked": true,
-      "items": [
-        {
-          "id": "w12-21-window-shape-1",
-          "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w12-21 (undefined)",
-          "approxSizeM": [
-            7,
-            17.8
-          ],
-          "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
-        }
-      ]
+      "note": "Low 4.1 m rear garden annex wall behind neighbouring house.",
+      "items": []
     },
     {
       "tag": "w13-292",
       "bearing": 292,
       "lengthM": 6,
-      "centre": [
-        4.8715681,
-        52.3719293
-      ],
+      "centre": [4.8715681, 52.3719293],
       "evidence": "photo",
       "panoId": "recording_2025-06-18_08-56-14_00976",
       "capturedAt": "2025-06-18",
       "checked": true,
-      "items": [
-        {
-          "id": "w13-292-window-shape-1",
-          "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w13-292 (undefined)",
-          "approxSizeM": [
-            6,
-            17.8
-          ],
-          "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
-        }
-      ]
+      "note": "6 m west-facing return of north courtyard wing visible behind Bilderdijkstraat row, dressed with cream-stone framed windows.",
+      "items": []
     },
     {
       "tag": "w14-292",
       "bearing": 292,
       "lengthM": 5.8,
-      "centre": [
-        4.8719151,
-        52.3720693
-      ],
+      "centre": [4.8719151, 52.3720693],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
-      "items": [
-        {
-          "id": "w14-292-window-shape-1",
-          "kind": "window-shape",
-          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
-          "where": "wall w14-292 (undefined)",
-          "approxSizeM": [
-            6,
-            17.8
-          ],
-          "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
-        }
-      ]
+      "note": "4.1 m north garden annex wall (Wall #5).",
+      "items": []
     }
   ],
   "sources": [
     {
       "name": "Gemeente Amsterdam panoramas",
       "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "PDOK BAG & 3DBAG LoD2.2 (pand 0363100012077314)",
+      "url": "https://3dbag.nl/nl/viewer?rdx=119866&rdy=487222",
       "licence": "CC BY 4.0"
     }
   ]

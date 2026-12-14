@@ -318580,7 +318580,9 @@
       "name": "De Liefde (Da Costakade 49-85)",
       "modelUrl": "./models/da-costakade-49.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012077314"
+        "NL.IMBAG.Pand.0363100012077314",
+        "w276306612",
+        "r3674348"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -318605,12 +318607,16 @@
         "source": "PDOK BAG 0363100012077314 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/da-costakade-49-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
       },
       "materialOverrides": {
-        "brick": "#844b3d",
-        "stone": "#dcd7c8",
-        "slate": "#3c434a",
-        "concrete": "#8f928e",
-        "glass": "#405c6c",
-        "dark": "#25292e"
+        "brick": "#8d4d3e",
+        "stone": "#ded9ca",
+        "white": "#f3f4ef",
+        "frame": "#efefe9",
+        "slate": "#383f47",
+        "concrete": "#9a9992",
+        "greyBrick": "#6e3e33",
+        "bronze": "#272b30",
+        "glass": "#385364",
+        "dark": "#23272c"
       },
       "attribution": {
         "title": "De Liefde (Da Costakade 49-85 / Bilderdijkstraat, Charles Vandenhove 1992)",
@@ -318623,14 +318629,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -51.697914123535156,
-          4.7683716530855236e-8,
-          -37.94711685180664
+          -51.65345001220703,
+          -9.536743306171047e-8,
+          -37.90211868286133
         ],
         "max": [
-          44.4161262512207,
-          25.40999984741211,
-          43.12995910644531
+          44.924808502197266,
+          25.420000076293945,
+          43.08816909790039
         ]
       },
       "placement": {
@@ -318638,31 +318644,26 @@
           4.87161318,
           52.37180352
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -9.536743306171047e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 96.11404037475586,
-        "heightMetres": 25.409999799728393,
-        "depthMetres": 81.07707595825195,
-        "depthCoverage": 1.0009515550401475
+        "widthMetres": 96.5782585144043,
+        "heightMetres": 25.42000017166138,
+        "depthMetres": 80.99028778076172,
+        "depthCoverage": 0.9998800960587867
       },
-      "triangles": 17036,
-      "bytes": 238660,
+      "triangles": 48009,
+      "bytes": 721052,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1149838998a6423c",
-        "buildVersion": 2,
-        "bytes": 55704,
-        "triangles": 2690
-      },
-      "lod2": {
-        "sourceHash": "1149838998a6423c",
-        "buildVersion": 6,
-        "bytes": 9444,
-        "triangles": 340
+        "sourceHash": "79be4a77d59e5511",
+        "buildVersion": 3,
+        "bytes": 282316,
+        "triangles": 17202,
+        "far": true
       }
     },
     "houseboat-mondrian-bilderdijk": {

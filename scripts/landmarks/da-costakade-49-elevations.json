@@ -1,18 +1,34 @@
 {
   "id": "da-costakade-49",
-  "countedBy": "counted from rectified panorama w02-292 (recording_2025-06-18_08-56-14_00935, 2025-06-18)",
+  "countedBy": "counted from rectified Gemeente Amsterdam panoramas w01-112.alt (TMX7316010203-002059_pano_0000_000223, 2021) and w02-292 (recording_2025-06-18_08-56-14_00935, 2025-06-18)",
   "facades": [
     {
-      "name": "Da Costakade 49 De Liefde postmodern canalfront (292 deg)",
+      "name": "Da Costakade 49-85 De Liefde main canalfront (112 deg)",
+      "bearing": 112,
+      "photo": "artifacts/landmark-briefs/da-costakade-49/w01-112.alt.jpg",
+      "alongM": [0.3, 60.2],
+      "heightM": [6.4, 14.5],
+      "openings": ["glass"],
+      "depthBand": 3.2,
+      "rows": [20, 20, 20],
+      "columns": 20,
+      "symmetric": true,
+      "gables": 0,
+      "note": "20 bays across the 60 m main 5-storey Da Costakade facade (1+3+1+4+2+4+1+3+1 bays of recessed arched loggia towers and bracketed cream-stone windows) measured on the three uninterrupted upper residential storeys above the 2-storey public passageway."
+    },
+    {
+      "name": "Bilderdijkstraat De Liefde main streetfront (292 deg)",
       "bearing": 292,
       "photo": "artifacts/landmark-briefs/da-costakade-49/w02-292.jpg",
-      "alongM": [0.0, 44.0],
-      "heightM": [3.5, 14.8],
-      "rows": [11, 11, 11],
-      "columns": 11,
-      "symmetric": false,
+      "alongM": [0.0, 59.0],
+      "heightM": [6.4, 14.5],
+      "openings": ["glass"],
+      "depthBand": 3.2,
+      "rows": [20, 20, 20],
+      "columns": 20,
+      "symmetric": true,
       "gables": 0,
-      "note": "Three upper residential storeys of cream-framed postmodern windows below the arched 5th-storey attic and central stepped pediment crown."
+      "note": "20 bays across the 59 m main 5-storey Bilderdijkstraat facade (1+3+1+4+2+4+1+3+1 bays of recessed arched loggia towers and bracketed cream-stone windows) measured on the three uninterrupted upper residential storeys above the 2-storey public passageway."
     }
   ]
 }
