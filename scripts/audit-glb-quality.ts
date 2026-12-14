@@ -124,6 +124,22 @@ async function auditGeometry(id: string, file: string): Promise<GeometryAuditRep
   return geometryAudit(await loadMaterialSoup(file), {facades: spec?.facades, th: LAYERED_SHEET_IDS.has(id) ? {floatTol: 0.10, joinTol: 0.10} : undefined});
 }
 
+/** Warn (never fail) when a non-tiny building has very low triangle density or sticker-only glazing (<1.5% trim). */
+export function flatnessWarning(report: Pick<QualityReport, 'triangles' | 'bounds'>, slots?: SlotCoverage): string | undefined {
+  const {min, max} = report.bounds;
+  const wallBoxArea = 2 * ((max[0] - min[0]) + (max[2] - min[2])) * (max[1] - min[1]);
+  if (!(wallBoxArea >= 80)) return undefined;
+  const reasons: string[] = [];
+  const triDensity = report.triangles / wallBoxArea;
+  if (triDensity < 0.5) reasons.push(`low triangle density (${triDensity.toFixed(2)} tris/m2 across ${Math.round(wallBoxArea)} m2 bbox walls)`);
+  if (slots?.materials.length) {
+    const glassShare = slots.materials.filter(m => m.slot === 'glass' || /glass|window|pane/i.test(m.name)).reduce((s, m) => s + m.share, 0);
+    const frameShare = slots.materials.filter(m => ['frame', 'white', 'stone'].includes(m.slot ?? '') || /frame|white|trim|mullion|sill|stone/i.test(m.name)).reduce((s, m) => s + m.share, 0);
+    if (glassShare > 0.02 && frameShare < 0.015) reasons.push(`sticker-style glazing (${(glassShare * 100).toFixed(1)}% glass, ${(frameShare * 100).toFixed(1)}% frame/trim)`);
+  }
+  return reasons.length ? reasons.join('; ') : undefined;
+}
+
 /** Geometry findings join the report; within the baseline they stay warnings, growth past it fails the model. */
 function mergeGeometry(report: QualityReport, g: GeometryAuditReport, base: Record<string, number> | undefined): string[] {
   const grown = regressions(g.counts, base);
@@ -325,6 +341,8 @@ async function main(): Promise<void> {
         mergeSlots(report, slots, flag('write-slot-baseline') ? slots.coverage : slotBaseline?.models[t.id]);
       } catch (e) { report.findings.push({kind: 'material-slots-error', severity: 'warn', message: String(e).slice(0, 200)}); }
     }
+    const flatMsg = flatnessWarning(report, slots);
+    if (flatMsg) report.findings.push({kind: 'flat-facade', severity: 'warn', message: flatMsg});
     // Signature inventory (landmark-inventory-gate.ts): fails only for a landmark that requires one; rows print under the gates.
     let inventoryLines: string[] = [];
     if (arg('set') !== 'ordinary' && arg('set') !== 'kit' && !flag('no-inventory') && !arg('file')) {

@@ -19,6 +19,12 @@ export function buildObaIjburg(_w: number, _d: number, b: BuildingTools) {
   const fullShape = makeShape(ring);
   add(openTopPrism(fullShape, 0, 18.40), 'brick');
   add(upwardRoofPlane(fullShape, 18.40), 'slate');
+  for (let i = 0; i < ring.length - 1; i++) {
+    const a = ring[i], q = ring[i + 1];
+    const l = Math.hypot(q[0] - a[0], q[1] - a[1]);
+    if (l < 0.8) continue;
+    box((a[0] + q[0]) / 2, 18.28, (a[1] + q[1]) / 2, l + 0.14, 0.24, 0.36, 'stone', Math.atan2(-(q[1] - a[1]) / l, (q[0] - a[0]) / l));
+  }
 
   /**
    * Build the signature 5-storey OBA IJburg structural brick pier & recessed loggia grid on any side.
@@ -60,8 +66,12 @@ export function buildObaIjburg(_w: number, _d: number, b: BuildingTools) {
       const u = margin + (i + 0.5) * pitch;
       const [gx, gz] = pt(u, -0.06);
 
-      // Ground floor: shopfront / entrance glazing (y = 0.05..3.55 m)
+      // Ground floor: shopfront / entrance glazing (y = 0.05..3.55 m) + vertical mullions
       box(gx, 0.05, gz, bayW, 3.50, 0.36, 'glass', ang);
+      for (const s of [-1, 0, 1]) {
+        const [mx, mz] = pt(u + s * (bayW * 0.24), 0.17);
+        box(mx, 0.05, mz, 0.09, 3.50, 0.08, 'frame', ang);
+      }
       if (i === obaBayIdx) {
         // Signature red OBA library fascia sign above the entrance bay on Diemerparklaan (w02-131)
         const [ox, oz] = pt(u, 0.24);
@@ -78,9 +88,14 @@ export function buildObaIjburg(_w: number, _d: number, b: BuildingTools) {
       // 2nd, 3rd, 4th floors: deeply recessed loggias (y = 8.15..10.95, 11.65..14.45, 15.15..17.75 m)
       for (const [y0, h] of [[8.15, 2.80], [11.65, 2.80], [15.15, 2.60]] as [number, number][]) {
         box(gx, y0, gz, bayW, h, 0.36, 'glass', ang);
-        // Shadowed dark loggia soffit / top frame bar (+0.22)
+        // Shadowed dark loggia soffit / top frame bar + vertical mullions + balcony rail (+0.18..0.22)
         const [sx, sz] = pt(u, 0.18);
         box(sx, y0 + h - 0.16, sz, bayW - 0.06, 0.16, 0.10, 'frame', ang);
+        box(sx, y0 + 0.92, sz, bayW - 0.06, 0.07, 0.08, 'frame', ang);
+        for (const s of [-1, 1]) {
+          const [mx, mz] = pt(u + s * (bayW * 0.18), 0.17);
+          box(mx, y0 + 0.05, mz, 0.08, h - 0.20, 0.08, 'frame', ang);
+        }
       }
     }
   }
