@@ -178,10 +178,10 @@ export function raisedPilasterEntrance(c: ExtraContext, s: ExtraSink): void {
   s.wallQuad(c.f, [[a - .04, crown], [apex, z], [apex, z - .055], [a - .04, crown - .055]], .17, colour);
   s.wallQuad(c.f, [[apex, z], [b + .04, crown], [b + .04, crown - .055], [apex, z - .055]], .17, colour);
   s.strip(c.f, a - .04, b + .04, .17, crown - .055, crown, colour);
-  // A joined floor course continues the portal's horizontal hierarchy across the front.
+  // A joined floor course continues the portal's horizontal hierarchy across the front, kept clear of openings.
   const floor = c.base + c.layout.groundM;
-  s.strip(c.f, 0, c.f.len, .12, floor - .12, floor - .04, colour);
-  s.strip(c.f, 0, c.f.len, .16, floor - .04, floor + .015, colour);
+  drawClearBand(c, s, 0, floor - .12, floor - .04, .12, colour);
+  drawClearBand(c, s, 0, floor - .04, floor + .015, .16, colour);
   s.commit();
 }
 
@@ -868,6 +868,54 @@ function rowBandHoles(c: ExtraContext): Array<readonly [number, number, number, 
   for (const d of [doorSpan(c), stoopDoor(c)]) if (d) holes.push([d.x - d.hw - 0.3, d.x + d.hw + 0.3, d.z0 - m, d.z1 + 1.0]);
   return holes;
 }
+/** Minimum vertical clearance (m) between a horizontal band and any window or door opening. */
+export const BAND_GLASS_CLEAR_M = 0.02;
+type WallOpeningRect = { a0: number; a1: number; z0: number; z1: number; storey: number };
+/** Every window and door opening on wall `c` (row boxes when stated, else bay-grid windows and doors). */
+function wallOpeningRects(c: ExtraContext): WallOpeningRect[] {
+  const out: WallOpeningRect[] = [];
+  if (c.rowDress?.windows?.length) {
+    for (const w of rowWindowsOf(c)) out.push({ a0: w.x0, a1: w.x1, z0: w.z0, z1: w.z1, storey: w.storey - 1 });
+  } else {
+    for (let k = 0; k < c.layout.storeys; k++) for (const w of windowSpans(c, k)) out.push({ a0: w.x - w.hw, a1: w.x + w.hw, z0: w.z0, z1: w.z1, storey: k });
+  }
+  for (const w of windowSpans(c, -1)) out.push({ a0: w.x - w.hw, a1: w.x + w.hw, z0: w.z0, z1: w.z1, storey: -1 });
+  for (const d of [...doorSpans(c), ...(stoopDoor(c) ? [stoopDoor(c)!] : [])]) out.push({ a0: d.x - d.hw, a1: d.x + d.hw, z0: d.z0, z1: d.z1, storey: -1 });
+  return out;
+}
+/** Clear vertical spandrel [lo, hi] below upper storey `k` (between storey `k - 1` opening heads and storey `k` sills). */
+export function spandrelBounds(c: ExtraContext, k: number, openings: readonly WallOpeningRect[] = wallOpeningRects(c)): [number, number] {
+  let belowMax = c.base, aboveMin = c.top;
+  for (const o of openings) {
+    if (o.storey === k - 1 && o.z1 > belowMax) belowMax = o.z1;
+    if (o.storey === k && o.z0 < aboveMin) aboveMin = o.z0;
+  }
+  const lo = belowMax > c.base ? belowMax + BAND_GLASS_CLEAR_M : c.base;
+  const hi = aboveMin < c.top ? aboveMin - BAND_GLASS_CLEAR_M : c.top;
+  return [lo, hi];
+}
+/** Fit a horizontal band [z0, z1] into storey `k`'s spandrel without cutting any window glass; null when no room fits. */
+export function fitBandToSpandrel(c: ExtraContext, k: number, z0: number, z1: number, minH = 0.035, openings?: readonly WallOpeningRect[]): [number, number] | null {
+  const [lo, hi] = spandrelBounds(c, k, openings);
+  if (hi - lo < minH) return null;
+  if (z0 >= lo && z1 <= hi) return [z0, z1];
+  const h = Math.min(z1 - z0, hi - lo);
+  const a0 = Math.max(lo, Math.min(z0, hi - h));
+  return [a0, a0 + h];
+}
+/** Draw a horizontal band across the wall in storey `k`'s spandrel, breaking around any opening it would still intersect. */
+function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1: number, out: number, hex: string, minH = 0.035): void {
+  const openings = wallOpeningRects(c);
+  const fit = fitBandToSpandrel(c, k, z0, z1, minH, openings);
+  if (!fit) return;
+  const [bz0, bz1] = fit, m = 0.02;
+  const cutHoles: Array<readonly [number, number, number, number]> = [];
+  for (const o of openings) {
+    if (o.z0 < bz1 + 0.01 && o.z1 > bz0 - 0.01) cutHoles.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
+  }
+  if (!cutHoles.length) s.strip(c.f, 0, c.f.len, out, bz0, bz1, hex);
+  else rowBand(c, s, cutHoles, bz0, bz1, out, hex);
+}
 /** One band course [z0, z1] across the wall, broken at `holes`. */
 function rowBand(c: ExtraContext, s: ExtraSink, holes: ReadonlyArray<readonly [number, number, number, number]>, z0: number, z1: number, out: number, hex: string): void {
   const cut = holes.filter(h => h[2] < z1 && h[3] > z0).sort((a, b) => a[0] - b[0]);
@@ -898,13 +946,18 @@ function rowBands(c: ExtraContext, s: ExtraSink, kind: 'speklagen' | 'string-cou
     }
     return true;
   }
+  const openings = wallOpeningRects(c);
   for (let k = 0; k < Math.min(6, l.storeys); k++) {
-    const z = kind === 'floor-cornices' ? storeyZ(c, k) - 0.06 : storeyZ(c, k) + o.upper.sill * l.storeyM - ROW_BANDS.course - 0.02;
-    if (z + ROW_BANDS.course > top) continue;
-    // Floor-line courses: thin dull stone (Weteringschans 168096, blind review 6: two heavy white bands where the photo
-    // has faint stone string courses). Sill courses keep their 20 cm.
-    if (kind === 'floor-cornices') rowBand(c, s, [], z, z + ROW_BANDS.floor, ROW_BANDS.floorOut, hex);
-    else rowBand(c, s, holes, z, z + ROW_BANDS.course, ROW_BANDS.courseOut, hex);
+    const rowSills = c.rowDress.windows?.length ? rowWindowsOf(c).filter(w => w.storey === k + 1).map(w => w.z0) : [];
+    const sillZ = rowSills.length ? Math.min(...rowSills) : storeyZ(c, k) + o.upper.sill * l.storeyM;
+    const rawZ = kind === 'floor-cornices' ? storeyZ(c, k) - 0.06 : sillZ - ROW_BANDS.course - 0.02;
+    const bandH = kind === 'floor-cornices' ? ROW_BANDS.floor : ROW_BANDS.course;
+    if (rawZ + bandH > top) continue;
+    const fit = fitBandToSpandrel(c, k, rawZ, rawZ + bandH, 0.04, openings);
+    if (!fit || fit[1] > top) continue;
+    // Floor-line courses: thin dull stone (Weteringschans 168096, blind review 6); broken at any opening that crosses them.
+    if (kind === 'floor-cornices') rowBand(c, s, holes, fit[0], fit[1], ROW_BANDS.floorOut, hex);
+    else rowBand(c, s, holes, fit[0], fit[1], ROW_BANDS.courseOut, hex);
   }
   return true;
 }
@@ -1386,11 +1439,14 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   } },
   // --- Bands and courses ---------------------------------------------------------------------
   { id: 'floor-cornices', styles: CANAL, p: { canal: 0.3, c19: 0.2 }, wide: true, build: (c, s, r) => {
-    // A white band course at every floor line.
+    // A white band course at every floor line, aligned strictly inside the spandrel clear of windows.
     const hex = r < 0.7 ? WHITE : STONE;
     if (rowBands(c, s, 'floor-cornices', ROW_BANDS.floorHex)) return;
-    // A stated band (c.bandM, houseSpec/routeAFields.ts) is centred on the floor line at its height.
-    for (let k = 0; k < Math.min(6, c.layout.storeys); k++) { const z = storeyZ(c, k); s.strip(c.f, 0, c.f.len, 0.08, c.bandM ? z - c.bandM / 2 : z - 0.03, c.bandM ? z + c.bandM / 2 : z + 0.04, hex); }
+    // A stated band (c.bandM, houseSpec/routeAFields.ts) is centred on the floor line at its height, clamped to the spandrel.
+    for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
+      const z = storeyZ(c, k);
+      drawClearBand(c, s, k, c.bandM ? z - c.bandM / 2 : z - 0.03, c.bandM ? z + c.bandM / 2 : z + 0.04, 0.08, hex);
+    }
   } },
   { id: 'speklagen', styles: CANAL, p: 0, wide: true, build: (c, s) => {
     // Lane WG step 3 (houseSpec/routeAFields.ts bands `speklagen`): bacon courses, stone courses across the plain wall
@@ -1409,24 +1465,29 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     }
   } },
   { id: 'string-courses', styles: CANAL, p: { c19: 0.45, canal: 0.1 }, wide: true, build: (c, s) => {
-    // 19th century: a thin proud stone ledge running through the sills of each storey (the bay
-    // drawing paints the flat band; this only adds its drip edge).
+    // 19th century: a thin proud stone ledge running through the sills of each storey, strictly inside the spandrel.
     if (rowBands(c, s, 'string-courses', CREAM)) return;
     const o = openingsOf(c);
-    for (let k = 0; k < Math.min(6, c.layout.storeys); k++) { const z = storeyZ(c, k) + o.upper.sill * c.layout.storeyM; s.strip(c.f, 0, c.f.len, 0.06, c.bandM ? z - 0.04 - c.bandM : z - 0.1, z - 0.04, CREAM); }
+    for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
+      const z = storeyZ(c, k) + o.upper.sill * c.layout.storeyM;
+      drawClearBand(c, s, k, c.bandM ? z - 0.04 - c.bandM : z - 0.1, z - 0.04, 0.06, CREAM);
+    }
   } },
   { id: 'ribbon-bands', styles: ['school'], p: 0.35, wide: true, build: (c, s, r) => {
-    // The School's horizontal emphasis: pale bands above and below every window row.
+    // The School's horizontal emphasis: pale bands above and below every window row, clamped to spandrels.
     const hex = r < 0.6 ? CREAM : WHITE;
     for (let k = 0; k < Math.min(5, c.layout.storeys); k++) {
       const w = windowSpans(c, k)[0]; if (!w) continue;
-      s.strip(c.f, 0, c.f.len, 0.06, w.z0 - 0.14, w.z0 - 0.02, hex);
-      s.strip(c.f, 0, c.f.len, 0.06, w.z1 + 0.04, w.z1 + 0.14, hex);
+      drawClearBand(c, s, k, w.z0 - 0.14, w.z0 - 0.02, 0.06, hex);
+      drawClearBand(c, s, k + 1, w.z1 + 0.04, w.z1 + 0.14, 0.06, hex);
     }
   } },
   { id: 'floor-slab-edges', styles: ['postwar', 'modern', 'tower'], p: { postwar: 0.4, modern: 0.25, tower: 0.3 }, wide: true, build: (c, s) => {
-    // Strokenbouw and later: the white concrete floor-slab edges read as bands across the front.
-    for (let k = 0; k < Math.min(10, c.layout.storeys); k++) { const z = storeyZ(c, k); s.strip(c.f, 0, c.f.len, 0.1, z - 0.12, z + 0.1, WHITE); }
+    // Strokenbouw and later: the white concrete floor-slab edges read as bands across the front, clear of glass.
+    for (let k = 0; k < Math.min(10, c.layout.storeys); k++) {
+      const z = storeyZ(c, k);
+      drawClearBand(c, s, k, z - 0.12, z + 0.1, 0.1, WHITE);
+    }
   } },
   // --- Piers, pilasters, fins ------------------------------------------------------------------
   { id: 'corner-pilasters', styles: CANAL, p: { canal: 0.22, c19: 0.3 }, wide: true, street: true, build: (c, s, r) => {

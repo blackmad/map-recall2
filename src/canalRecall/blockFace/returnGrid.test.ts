@@ -336,10 +336,14 @@ test('returns.upper (round 53): validation; the grid paints only a return read w
   assert.equal(e.ground?.source, 'stated', 'the stated ground (one window) still draws');
   const off = await compile(loaded.face, false), eo = edge(off);
   assert.ok(eo.windows > 0, 'RETURN_UPPER_READS=0: the grid as before'); assert.equal(eo.upper, undefined);
-  // Unread: no statement at all leaves the wall plain, and no copied ground either.
+  // Unread or unseen exposed street/canal flanks get upper-storey windows (never blank brown brick), without copying ground doors.
   const bare = {...loaded.face, houses: loaded.face.houses.map(h => ({...h, returns: undefined}))} as typeof loaded.face;
   const u = edge(await compile(bare, true));
-  assert.equal(u.skipped, 'upper-unread'); assert.equal(u.windows ?? 0, 0); assert.equal(u.ground, undefined);
+  assert.equal(u.skipped, undefined); assert.ok(u.windows > 0, 'unread exposed flank gets upper windows'); assert.equal(u.ground, undefined);
+  assert.deepEqual(u.upper, {read: 'unread'});
+  const unseen = {...loaded.face, houses: loaded.face.houses.map((h, j) => (j === i ? {...h, returns: {upper: [upperRead('unseen')]}} : {...h, returns: undefined}))} as typeof loaded.face;
+  const us = edge(await compile(unseen, true));
+  assert.equal(us.skipped, undefined); assert.ok(us.windows > 0, 'unseen canal/street flank gets upper windows'); assert.equal(us.ground, undefined);
   // A windows read with a count: the grid takes that many bays.
   const counted = {...loaded.face, houses: loaded.face.houses.map((h, j) => (j === i ? {...h, returns: {upper: [upperRead('windows', {perStorey: 3})]}} : {...h, returns: undefined}))} as typeof loaded.face;
   const c = edge(await compile(counted, true));
