@@ -348,6 +348,11 @@ export type GlassViewParams = Widen<typeof GLASS_VIEW>;
  */
 export const GLASS_VIEW_COHERENT: GlassViewParams = {
   ...GLASS_VIEW,
+  interior: '#2b2e34',
+  curtain: '#9a968f',
+  roller: '#9c9993',
+  net: '#aba8a2',
+  netCover: 0.50,
   coveredGround: 0.345,
   coveredUpper: 0.345,
   dark: 0.12,
@@ -359,8 +364,9 @@ export const GLASS_VIEW_COHERENT: GlassViewParams = {
   rowAmp: 0.3,
   rowTone: '#85868a',
   reflMin: 0.64,
+  reflVar: 0.06,
   kindsMuntin: [0.15, 0.85],
-  depart: 0.2,
+  depart: 0.10,
   coverMaxM: 1.8,
   coverParallax: 0.09,
   roomDepth: 1.35,
@@ -538,7 +544,7 @@ export function glassViewCoverInto(
   const inBox = !hasParallax || (Math.abs(qx) <= 1.0 && Math.abs(qy) <= 1.0);
   if (kind === 'net') {
     if (!inBox) return;
-    const N = GLASS_VIEW_NET_LINEAR, s = (0.9 + 0.1 * qy) * revealAo;
+    const N = linHex(P.net), s = (0.9 + 0.1 * qy) * revealAo;
     for (let c = 0; c < 3; c++) out[c] += (N[c] * s * (1 - 0.5 * F) - out[c]) * P.netCover;
     return;
   }
@@ -547,13 +553,13 @@ export function glassViewCoverInto(
     const hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
     const cover = smooth(hem - edge, hem + edge, qy) * fade;
     const slatFreq = 18 + 10 * fract(hash * 23.7);
-    const slatPitch = 1.2 / slatFreq;
-    const aa = 1 - smooth(0.14, 0.30, at.mpp / slatPitch);
+    const slatPitch = 0.85 / slatFreq;
+    const aa = 1 - smooth(0.12, 0.24, at.mpp / slatPitch);
     const slatPhase = fract(qy * slatFreq * 0.5 + hash * 7.1);
     const slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
     const slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (Math.sin(slatPhase * 6.2831853) * 0.65 - 0.15);
     const shadow = 1 - P.hemShadow * fade * (1 - smooth(0, 0.25, hem - qy)) * (1 - smooth(hem - edge, hem + edge, qy));
-    const B = GLASS_VIEW_ROLLER_LINEAR;
+    const B = linHex(P.roller);
     for (let c = 0; c < 3; c++) out[c] = (out[c] * shadow) + (B[c] * slatShade * revealAo * (1 - 0.35 * F) - out[c] * shadow) * cover * 0.88;
     return;
   }
@@ -563,7 +569,7 @@ export function glassViewCoverInto(
     const cover = smooth(hem - edge, hem + edge, qy) * fade;
     const bar = 1 - P.hemBar * (1 - smooth(0, 2 * edge + 0.04, qy - hem)) * smooth(hem - edge, hem, qy);
     const shadow = 1 - P.hemShadow * fade * (1 - smooth(0, 0.25, hem - qy)) * (1 - smooth(hem - edge, hem + edge, qy));
-    const B = GLASS_VIEW_ROLLER_LINEAR, s = (0.82 + 0.18 * smooth(-1, 1, -qy)) * revealAo;
+    const B = linHex(P.roller), s = (0.82 + 0.18 * smooth(-1, 1, -qy)) * revealAo;
     for (let c = 0; c < 3; c++) out[c] = (out[c] * shadow) + (B[c] * s * bar * (1 - 0.4 * F) - out[c] * shadow) * cover;
     return;
   }
@@ -572,8 +578,8 @@ export function glassViewCoverInto(
   const cover = (parted ? smooth(0.1 + 0.2 * e, 0.3 + 0.2 * e, Math.abs(qx)) : 1) * fade;
   const pitch = P.foldPitch[0] + (P.foldPitch[1] - P.foldPitch[0]) * fract(hash * 17.1), depth = P.foldDepth[0] + (P.foldDepth[1] - P.foldDepth[0]) * fract(hash * 21.7);
   const w = 2 * Math.PI * xm / pitch;
-  const fold = 1 + depth * (1 - smooth(0.25, 0.5, at.mpp / pitch)) * (0.5 * Math.sin(w + 40 * hash) + 0.3 * Math.sin(w * 0.618 + 23 * hash) + 0.2 * Math.sin(w * 1.37 + 7 * hash));
-  const C = GLASS_VIEW_CURTAIN_LINEAR, head = (1 - P.head * smooth(0.62, 0.74, qy)) * revealAo;
+  const fold = 1 + depth * (1 - smooth(0.16, 0.34, at.mpp / pitch)) * (0.5 * Math.sin(w + 40 * hash) + 0.3 * Math.sin(w * 0.618 + 23 * hash) + 0.2 * Math.sin(w * 1.37 + 7 * hash));
+  const C = linHex(P.curtain), head = (1 - P.head * smooth(0.62, 0.74, qy)) * revealAo;
   for (let c = 0; c < 3; c++) out[c] += (C[c] * fold * head * (1 - 0.5 * F) - out[c]) * cover;
 }
 
@@ -591,8 +597,8 @@ export function glassViewInto(n0: readonly number[], v: readonly number[], hash:
   const s0 = glassViewState(h, at.ground, P), F = glassViewR(nv, P);
   // Coherent glass: a large glazed unit reflects rather than draw one pale blind across it.
   const state = s0 === 'covered' && (at.wm ?? 0) > P.coverMaxM ? 'reflect' : s0;
-  // Mid-distance dark-room LOD: dark interiors stay deep close up (px >= 28) and gain daytime reflection as panes shrink so distant windows never collapse to flat black.
-  const darkFloor = P.roomDepth > 0 ? 0.5 * (1 - smooth(10, 28, at.px)) : 0;
+  // Dark-room LOD: gentle 0.22 close-up floor prevents pitch-black upper-window holes while keeping 3D interior depth; lifts to 0.58 at mid-distance.
+  const darkFloor = P.roomDepth > 0 ? 0.22 + 0.36 * (1 - smooth(10, 28, at.px)) : 0;
   const R = state === 'dark' ? Math.max(F, darkFloor) : Math.min(1, Math.max(F, glassViewReflMin(h, P)));
   const I = [0, 0, 0], g = [0, 0, 0];
   glassViewInteriorInto(hash, I, P);
@@ -638,9 +644,9 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float 
   vec3 rowC = ${v3(linHex(P.rowTone))} * (${f(P.rowLo)} + ${f(P.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f(P.rowStorey)} + hash * 17.0));
   vec3 env = mix(rowC, mix(${v3(GLASS_ENV_LINEAR.horizon)}, ${v3(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f(SKY0)})), smoothstep(-${f(P.skyBlend)}, ${f(P.skyBlend)}, r.z)) * (1.0 + ${f(P.ramp)} * qa.y);
   float s = fract(hash * 3.71), cs = mix(${f(P.coveredUpper)}, ${f(P.coveredGround)}, ground);
-  float darkFloor = ${hasDepth ? '0.5 * (1.0 - smoothstep(10.0, 28.0, px))' : '0.0'};
+  float darkFloor = ${hasDepth ? '0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))' : '0.0'};
   float R = s >= cs && s < cs + ${f(P.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f(P.reflMin)} + ${f(P.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
-  vec3 roomC = ${v3(GLASS_VIEW_INTERIOR_LINEAR)} * (1.0 + ${f(P.spread)} * (2.0 * fract(${coherent ? 'cityW' : 'hash'} * 7.13) - 1.0));${hasDepth ? `
+  vec3 roomC = ${v3(linHex(P.interior))} * (1.0 + ${f(P.spread)} * (2.0 * fract(${coherent ? 'cityW' : 'hash'} * 7.13) - 1.0));${hasDepth ? `
   vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
   vec3 cityB3 = normalize(cross(n, cityT3));
   float gvX = -dot(v, cityT3), gvY = -dot(v, cityB3), gvZ = max(nv, 0.08);
@@ -687,29 +693,29 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float 
     bool isVenetian = false;
     vec2 covQ = qa.xy; float covXm = qa.z; float revealAo = 1.0;`}
     if (k >= kinds.x && k < kinds.y) {
-      o = mix(o, ${v3(GLASS_VIEW_NET_LINEAR)} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f(P.netCover)});
+      o = mix(o, ${v3(linHex(P.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f(P.netCover)});
     } else if (isVenetian) {
       float hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float slatFreq = 18.0 + 10.0 * fract(hash * 23.7);
-      float slatPitch = 1.2 / slatFreq;
-      float aa = 1.0 - smoothstep(0.14, 0.30, qa.w / slatPitch);
+      float slatPitch = 0.85 / slatFreq;
+      float aa = 1.0 - smoothstep(0.12, 0.24, qa.w / slatPitch);
       float slatPhase = fract(covQ.y * slatFreq * 0.5 + hash * 7.1);
       float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
       float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);
       float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v3(GLASS_VIEW_ROLLER_LINEAR)} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
+      o = mix(o * shadow, ${v3(linHex(P.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
       float hem = e < 0.2 ? -1.2 : -0.6 + 1.3 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float bar = 1.0 - ${f(P.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
       float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v3(GLASS_VIEW_ROLLER_LINEAR)} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
+      o = mix(o * shadow, ${v3(linHex(P.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
     } else {
       float cover = (fract(hash * 19.3) < 0.5 ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
       float pitch = ${f(P.foldPitch[0])} + ${f(P.foldPitch[1] - P.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
-      float fold = 1.0 + (${f(P.foldDepth[0])} + ${f(P.foldDepth[1] - P.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.25, 0.5, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
-      o = mix(o, ${v3(GLASS_VIEW_CURTAIN_LINEAR)} * fold * (1.0 - ${f(P.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
+      float fold = 1.0 + (${f(P.foldDepth[0])} + ${f(P.foldDepth[1] - P.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
+      o = mix(o, ${v3(linHex(P.curtain))} * fold * (1.0 - ${f(P.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
     }${hasDepth ? `
     }` : ''}
   }

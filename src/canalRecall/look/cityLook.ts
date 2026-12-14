@@ -536,7 +536,8 @@ cityC /= max(1.0 - cityGlassK, 1e-4);`;
  */
 const glassViewEmissive = (coherent: boolean): string => /* glsl */ `
 #ifndef CITY_SLOT
-vec3 cityLP = vFacPos, cityLX = dFdx(cityLP), cityLY = dFdy(cityLP);
+vec3 cityLP = vFacPos, cityVP = -vViewPosition;
+vec3 cityLX = (vec4(dFdx(cityVP), 0.0) * viewMatrix).xyz, cityLY = (vec4(dFdy(cityVP), 0.0) * viewMatrix).xyz;
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
 if (cityGlassK > 0.0) {
@@ -547,11 +548,13 @@ if (cityGlassK > 0.0) {
   if (abs(cityDet) > 1e-12) {
     vec3 cityPU = (cityLX * cityUY.y - cityLY * cityUX.y) / cityDet, cityPV = (cityLY * cityUX.x - cityLX * cityUY.x) / cityDet;
     vec3 cityW0 = cityLP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y;
-    cityGlassId = cityGlassHash(floor(cityW0 / 0.7));
-    cityGround = cityW0.z < 3.6 ? 1.0 : 0.0;${coherent ? `
-    // The front's house: the local point of facade uv (0, 0) (its wall run's start), in plan, on a ${GLASS_HOUSE_GRID_M} m grid.
+    cityGround = cityW0.z < 3.6 ? 1.0 : 0.0;
+    // The front's house: the local point of facade uv (0, 0) (its wall run's start), in plan, on a ${GLASS_HOUSE_GRID_M} m grid with an irrational offset to avoid integer-metre seams.
     vec3 cityO = cityLP - cityPU * vFacUv.x - cityPV * vFacUv.y;
-    cityGlassHouse = cityGlassHash(vec3(floor(cityO.xy / ${GLASS_HOUSE_GRID_M.toFixed(2)}), 7.0));` : ''}
+    vec2 cityWallCell = floor(cityO.xy / ${GLASS_HOUSE_GRID_M.toFixed(2)} + vec2(0.317, 0.713));
+    // Exact UV-cell window identity: invariant across every pixel of the pane (zero 0.7 m boundary snow).
+    cityGlassId = cityGlassHash(vec3(floor(cityUv) + mod(cityWallCell, 256.0) * 19.0, cityGlassIdx + 1.0 + cityGround * 5.0));${coherent ? `
+    cityGlassHouse = cityGlassHash(vec3(cityWallCell, 7.0));` : ''}
     float cityMu = length(cityPU);${coherent ? `
     cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;` : ''}
     cityQa = vec4(-cityGlassOff.xy / max(cityGlassOff.zw, vec2(1e-5)), -cityGlassOff.x * cityMu, max(cityMu * length(vec2(cityUX.x, cityUY.x)), length(cityPV) * length(vec2(cityUX.y, cityUY.y))));
@@ -767,6 +770,7 @@ float cityGlassK = 0.0;
 vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
 float cityGlassPx = 1e3;
 float cityGlassMuntin = 0.0;
+float cityGlassIdx = 0.0;
 ${view}
 ${fragmentDecls(windowSdfGlsl(true))}`;
 const GLASS_VIEW_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_GLSL), GLASS_VIEW_COHERENT_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_COHERENT_GLSL);
