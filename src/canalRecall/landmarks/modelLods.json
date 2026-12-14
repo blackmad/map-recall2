@@ -11558,5 +11558,17 @@
       "triangles": 400,
       "cap": 400
     }
+  },
+  "sportcity-haarlemmer-houttuinen": {
+    "sourceHash": "7b45e5ceb1e6338c",
+    "buildVersion": 2,
+    "bytes": 43172,
+    "triangles": 1020
+  },
+  "squash-city": {
+    "sourceHash": "844dec06637bd7fb",
+    "buildVersion": 2,
+    "bytes": 72284,
+    "triangles": 2572
   }
 }

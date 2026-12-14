@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "squash-city",
+  "pand": "0363100012175054",
+  "brief": "scripts/landmarks/squash-city-brief.md",
+  "signature": [
+    "w06-94-squashcity-rooftop-logo",
+    "w06-94-mansard-crown-corbels",
+    "w06-94-cafe-conservatory",
+    "w04-97-gabled-wing-loggia",
+    "w02-185-south-corbels-and-sign",
+    "w05-281-ketelhuis-crenellated-gable"
+  ],
+  "walls": [
+    {
+      "tag": "w01-5",
+      "bearing": 5,
+      "lengthM": 59.1,
+      "centre": [
+        4.8894265,
+        52.383468
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Narrow (~1 m) service gap facing the rear of the Ketelmakerstraat 20-30 housing block (0363100012175526); kept as clean 3DBAG LoD2.2 wall massing.",
+      "items": []
+    },
+    {
+      "tag": "w02-185",
+      "bearing": 185,
+      "lengthM": 35.1,
+      "centre": [
+        4.889553,
+        52.383151
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002938_pano_0011_000151",
+      "capturedAt": "2023-01-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-185-south-corbels-and-sign",
+          "kind": "sign",
+          "where": "upper right of the 33.6 m south railway-facing hall wall, beneath the 16 heavy dark overhanging cantilever roof corbels",
+          "approxSizeM": [
+            5.4,
+            2.1
+          ],
+          "plan": "modelled",
+          "how": "3D projecting white lightbox sign panel with extruded red Squash + dark-grey City and lunging squash-player relief, under 16 dark diagonal cantilever eaves corbels, vertical corrugated upper ribs and 14 steel-framed lower masonry bays",
+          "seenIn": "TMX7316010203-002938_pano_0011_000151 (2023-01-16)"
+        }
+      ]
+    },
+    {
+      "tag": "w03-216",
+      "bearing": 216,
+      "lengthM": 22.4,
+      "centre": [
+        4.889084,
+        52.3832895
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "South-west flank facing the elevated railway viaduct; northern bay visible at oblique right of recording_2025-06-17_11-17-15_00108 as historic brick with white cornice, 3x3 upper sash window and dark door.",
+      "items": []
+    },
+    {
+      "tag": "w04-97",
+      "bearing": 97,
+      "lengthM": 16,
+      "centre": [
+        4.8898435,
+        52.3833415
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-17_10-48-55_01013",
+      "capturedAt": "2025-06-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-97-gabled-wing-loggia",
+          "kind": "balcony-ironwork",
+          "where": "upper floor of the 16 m white vertical-corrugated north-east pitched gable wing, plus angled charcoal ground bike screen and WELKOM entrance recess",
+          "approxSizeM": [
+            8.0,
+            2.6
+          ],
+          "plan": "modelled",
+          "how": "deep recessed upper balcony loggia with glass-and-steel balustrade and inner glazed doors set into profiled vertical corrugated white gable, paired dark ventilation louvres to the left, angled dark-charcoal ground screen wall, and recessed glazed WELKOM entrance doors",
+          "seenIn": "recording_2025-06-17_10-48-55_01013 (2025-06-17)"
+        }
+      ]
+    },
+    {
+      "tag": "w05-281",
+      "bearing": 281,
+      "lengthM": 16,
+      "centre": [
+        4.888972,
+        52.3834185
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-17_11-17-15_00108",
+      "capturedAt": "2025-06-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-281-ketelhuis-crenellated-gable",
+          "kind": "window-shape",
+          "where": "entire 14.7 m historic 19th-century brick boilerhouse west gable along Bickersgracht (Ketelmakerstraat 4)",
+          "approxSizeM": [
+            14.7,
+            15.4
+          ],
+          "plan": "modelled",
+          "how": "3-merlon central crenellated brick crown turret and 2-merlon corner turrets with cream stone cross inlays, stepped stone rake blocks, horizontal buff speklagen bands, three segmental-arched multi-pane steel industrial windows with buff arch rings, dark double portal and 3x4 side windows",
+          "seenIn": "recording_2025-06-17_11-17-15_00108 (2025-06-17)"
+        },
+        {
+          "id": "w05-281-vandebron-sign",
+          "kind": "lettering",
+          "where": "centre of west brick boilerhouse facade between ground portal lintel and central arched upper window",
+          "approxSizeM": [
+            2.9,
+            0.48
+          ],
+          "plan": "modelled",
+          "how": "white vandebron sign lettering above the central dark steel portal lintel",
+          "seenIn": "recording_2025-06-17_11-17-15_00108 (2025-06-17)"
+        }
+      ]
+    },
+    {
+      "tag": "w06-94",
+      "bearing": 94,
+      "lengthM": 12,
+      "centre": [
+        4.889872,
+        52.383213
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-17_10-48-55_01016",
+      "capturedAt": "2025-06-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-94-squashcity-rooftop-logo",
+          "kind": "lettering",
+          "where": "top central dark-charcoal stepped mansard crown fascia (y 16.5-18.3 m) above the white corrugated main front",
+          "approxSizeM": [
+            8.4,
+            1.65
+          ],
+          "plan": "modelled",
+          "how": "3D extruded vector Arial Black channel lettering for Squash + C + custom 3D vector lunging squash-player silhouette and diagonal racket-swing arc forming the i + ty in crisp white relief, lit by four projecting gooseneck spotlight arms below",
+          "seenIn": "recording_2025-06-17_10-48-55_01016 (2025-06-17)"
+        },
+        {
+          "id": "w06-94-mansard-crown-corbels",
+          "kind": "relief",
+          "where": "stepped dark-charcoal mansard roof fascia (15.5-19.08 m), heavy shoulder corbel dentils, profiled white vertical corrugated middle facade with braced double gallery window, and charcoal tie-rod band",
+          "approxSizeM": [
+            16.5,
+            13.8
+          ],
+          "plan": "modelled",
+          "how": "stepped dark mansard crown fascia with coping rim, 3+3 heavy dark shoulder corbels over painted-brick steel-framed corner piers, 3D vertical corrugated ribs, recessed 2-bay braced squash-gallery window, and dark ribbed mid-band with 8 steel cross-tie brackets",
+          "seenIn": "recording_2025-06-17_10-48-55_01016 (2025-06-17)"
+        },
+        {
+          "id": "w06-94-cafe-conservatory",
+          "kind": "canopy",
+          "where": "ground floor projecting 3.2 m east across the 11.75 m forecourt front",
+          "approxSizeM": [
+            11.8,
+            5.35
+          ],
+          "plan": "modelled",
+          "how": "6-bay white-mullioned glazed café conservatory pavilion on exact 3DBAG footprint projection with white kick-panels, dark glazed panes and hipped dark-slate lean-to roof",
+          "seenIn": "recording_2025-06-17_10-48-55_01016 (2025-06-17)"
+        }
+      ]
+    },
+    {
+      "tag": "w07-213",
+      "bearing": 213,
+      "lengthM": 8.5,
+      "centre": [
+        4.889243,
+        52.3831835
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Low 7.4 m link wall tucked directly against the railway viaduct; kept on 3DBAG LoD2.2 shell.",
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "PDOK BAG pand 0363100012175054",
+      "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+      "licence": "CC0"
+    },
+    {
+      "name": "3DBAG LoD2.2 NL.IMBAG.Pand.0363100012175054",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012175054",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

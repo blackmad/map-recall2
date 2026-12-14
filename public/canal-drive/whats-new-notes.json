@@ -3,6 +3,15 @@
   "notes": [
     {
       "date": "2026-12-14",
+      "title": "Squash City (Ketelmakerstraat 6) with 3D rooftop SquashCity logo",
+      "text": "Added a 16,242-triangle bespoke model of Squash City on Bickerseiland (Ketelmakerstraat 6 & historic Ketelhuis at Ketelmakerstraat 4), complete with the stepped charcoal mansard crown and 3D extruded SquashCity rooftop channel lettering and lunging squash-player emblem, four gooseneck spotlights, 6-bay hipped-roof café conservatory, gabled east wing with recessed glass-railed loggia, south railway-facing corbelled hall wall with SquashCity lightbox sign, and the crenellated 19th-century brick boilerhouse west gable along Bickersgracht. Also upgraded the nearby Haarlemmer Houttuinen 39-43 (SportCity) twin historic houses to 4,422 triangles with 3D sash frames, clapboard siding, Rijksmonument 1287 roof dormer and rear hall skylights.",
+      "where": [
+        4.889603,
+        52.38331
+      ]
+    },
+    {
+      "date": "2026-12-14",
       "title": "De Liefde (Da Costakade 49–85) rebuilt with open courtyard and through-passageways",
       "text": "Rebuilt Charles Vandenhove's 1992 De Liefde complex between Da Costakade and Bilderdijkstraat on its full 154-surface 3DBAG LoD2.2 courtyard shell (48,009 triangles), opening the central courtyard to ground level with its stepped amphitheatre terraces, diagonal stone promenade, sculpted central rondel and 25.4 m courtyard bell/stair tower. Both monumental two-storey public colonnaded through-passageways now cut open from Da Costakade and Bilderdijkstraat into the courtyard with splayed pale-stone portals, fluted Doric entablatures, free-standing round Tuscan stone columns and coffered soffits, alongside 1.55 m deep recessed arched balcony loggia stacks, oversailing classical stone cornices, sloped slate mansard dormers, barrel-vaulted belvederes, twin central clock-and-volute towers, and Kinderopvang De Liefde lettering.",
       "where": [

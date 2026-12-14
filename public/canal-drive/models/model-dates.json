@@ -11067,8 +11067,8 @@
       "dateSource": "asset-update"
     },
     "sportcity-haarlemmer-houttuinen": {
-      "updatedAt": "2026-12-14T08:02:49.084Z",
-      "version": "d5621c7397f4becf",
+      "updatedAt": "2026-12-14T12:13:51.561Z",
+      "version": "7b45e5ceb1e6338c",
       "dateSource": "asset-update"
     },
     "sportfondsenbad-oost": {
@@ -11154,6 +11154,11 @@
     "spuistraat-172.lod2": {
       "updatedAt": "2026-11-29T02:38:17.013Z",
       "version": "4c694db9c51f2bcf",
+      "dateSource": "asset-update"
+    },
+    "squash-city": {
+      "updatedAt": "2026-12-14T12:13:51.616Z",
+      "version": "844dec06637bd7fb",
       "dateSource": "asset-update"
     },
     "staal-copernicus": {

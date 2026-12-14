@@ -1,5 +1,5 @@
 {
-  "toolchain": "d1e254fdc9671d618ceac084b4dbef9659d7d7a7a5db2ff93261bf2892c6736f",
+  "toolchain": "bfcd89c889db480cffbeee08a5618e361eca47e65190033842b62aba6ac4dcee",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -755,13 +755,14 @@
     "spinoza-standbeeld": "d644cb4d206596201ecb9437fc143e4e036c2e9715b0b26b1846cb5daa20bc13",
     "spinoza20first": "c02725efe4f4d4f9d6c5cf59a4314f3e5a8a53beeb1eaf38bd7182acee257ce1",
     "splendor": "ce1b1be9e1f24f1b67ff4dc1bf2b81b34d03ee1bde0e48b8926644083f4dc417",
-    "sportcity-haarlemmer-houttuinen": "7bc1ce032f87a7c9ad3c48c0a4f18ed05a5e5a8975b6aa6110fd1b9a6782757d",
+    "sportcity-haarlemmer-houttuinen": "11aeb2e4ca5e4703cca58401313bef862de031ca9406cdcdb95f8b774dec9ed9",
     "sportfondsenbad-oost": "16b48f5cc660ac4b20b411f63883af14d4217c819237750569947f25e985c3ae",
     "sportplaza-mercator": "f5ae067f7c37feb96f0b8646a5e5d6ea5c9e28e55e5bede29686694b460c3c12",
     "sportstraat-gratama-noord": "671d9d92b5f12b772050d4c7aef3bfbbf2c646b11ffcffa4fa326da68c93e31c",
     "sportstraat-gratama-oost": "a574b274c7342a333fdf6d2d32977f6cbc65c8b56f57b78f098a1183464b0ef5",
     "sportstraat-gratama-west": "03c9b858a77d1a3dffb096039ea93685fb85c2db2671b98d14b68ab11b16fd79",
     "spuistraat-172": "6076413ae4dc64b2e2b968583ad82137612db244b94eea2b5eb25c9e7c4c4de5",
+    "squash-city": "813e9f7c0f8df7f0cbc3012da903d12897577d1ba52a47bb9b6d76d6e84888e8",
     "staal-copernicus": "0c5651ad8ccbcfb3be9f5abc856ee3d446e80ec316f0cb84355e91e2115f9d2a",
     "staal-pythagoras-noord": "b75002092bef179c5ea5a43f65672fbf5bc76bb325c40820f7dc58169de3906f",
     "staal-pythagoras-zuid": "369e2b86fd0b95bbc11bb25e9b75768a9ea84d35bfceba05db39803f634edfba",
