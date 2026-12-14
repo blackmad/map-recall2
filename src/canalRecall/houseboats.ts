@@ -359,32 +359,58 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
       }
       return { id, tris: sink.tris };
     }
-    const half = Math.max(0.8, W / 2 - 0.6);
+    const half = Math.max(0.8, W / 2 - 0.55), k = half / (W / 2);
     // The cabin ends 0.28 L aft of centre; a measured roofed share (cabins + 2.2 m wheelhouse) sets where it starts.
-    const fore = share ? Math.max(2, Math.min(0.75 * L, share * L - 2.2)) - 0.28 * L : 0.34 * L;
-    const c0 = Math.min(-fore * stern, 0.28 * L * stern), c1 = Math.max(-fore * stern, 0.28 * L * stern), cabinTop = hullTop + 1.9;
-    box(c0, c1, -half, half, hullTop, cabinTop, cabinHex);
-    box(c0 - 0.15, c1 + 0.15, -half - 0.15, half + 0.15, cabinTop, cabinTop + 0.12, roofHex, true, FRAME);
-    sideWindows(c0 + 0.4, c1 - 0.4, -half, hullTop + 0.55, hullTop + 1.5, 2.1, 1.1);
-    sideWindows(c0 + 0.4, c1 - 0.4, half, hullTop + 0.55, hullTop + 1.5, 2.1, 1.1);
-    // Pots along the cabin roof, the barge dweller's garden, and the stove pipe.
-    const roofZ = cabinTop + 0.12, pots = Math.min(2, Math.floor((c1 - c0) / 5));
-    for (let k = 0; k < pots; k++) if (hash(`${id}:roofpot${k}`) < 0.75) plant(c0 + (c1 - c0) * (k + 0.5) / (pots + 0.5), (k % 2 ? 1 : -1) * half * 0.5, roofZ, `roofpot${k}`);
-    pipe(stern > 0 ? c1 - 0.8 : c0 + 0.8, half * 0.5, roofZ);
-    const w0 = Math.min(0.33 * L * stern, (0.33 * L + 2.2) * stern), w1 = Math.max(0.33 * L * stern, (0.33 * L + 2.2) * stern);
-    const wh = Math.max(0.7, Math.min(half, 1.2)), whTop = hullTop + 2.4;
+    // Clip the cabin to the inset hull plan so a long cabin on a pointed hull (e.g. w847470320) never overhangs water.
+    const fore = share ? Math.max(2, Math.min(0.72 * L, share * L - 2.2)) - 0.28 * L : 0.34 * L;
+    const c0 = Math.min(-fore * stern, 0.28 * L * stern), c1 = Math.max(-fore * stern, 0.28 * L * stern), cabinTop = hullTop + 1.85;
+    const cabinPlan = clipPlan(clipPlan(frame.local.map(([a, b]) => [a, b * k] as [number, number]), 0, c0, true), 0, c1, false);
+    const roofZ = cabinTop + 0.12;
+    if (cabinPlan.length >= 3) {
+      const world = cabinPlan.map(([a, b]) => { const p = at(a, b, 0); return [p[0], p[1]] as [number, number]; });
+      pontoon(world, hullTop, cabinTop, null, cabinHex);
+      pontoon(world, cabinTop, roofZ, roofHex, FRAME);
+      let sw0 = c0 + 0.4, sw1 = c1 - 0.4;
+      while (sw0 < sw1 && crossSection(cabinPlan, sw0).width < 2 * half * 0.96) sw0 += 0.25;
+      while (sw1 > sw0 && crossSection(cabinPlan, sw1).width < 2 * half * 0.96) sw1 -= 0.25;
+      if (sw1 - sw0 > 1.4) {
+        sideWindows(sw0 + 0.25, sw1 - 0.25, -half, hullTop + 0.55, hullTop + 1.45, 2.1, 1.1);
+        sideWindows(sw0 + 0.25, sw1 - 0.25, half, hullTop + 0.55, hullTop + 1.45, 2.1, 1.1);
+      }
+      // Pots along the cabin roof, the barge dweller's garden, and the stove pipe.
+      const pots = Math.min(2, Math.floor((c1 - c0) / 5));
+      for (let kPot = 0; kPot < pots; kPot++) {
+        const pa = c0 + (c1 - c0) * (kPot + 0.5) / (pots + 0.5);
+        const cw = crossSection(cabinPlan, pa).width;
+        if (cw > 1.4 && hash(`${id}:roofpot${kPot}`) < 0.75) plant(pa, (kPot % 2 ? 1 : -1) * Math.min(half * 0.5, cw * 0.3), roofZ, `roofpot${kPot}`);
+      }
+      const pipeA = stern > 0 ? c1 - 0.8 : c0 + 0.8;
+      const pipeW = crossSection(cabinPlan, pipeA).width;
+      if (pipeW > 1.0) pipe(pipeA, Math.min(half * 0.5, pipeW * 0.3), roofZ);
+    }
+    const whEnd = Math.min(0.46 * L, 0.33 * L + 2.2), whStart = Math.max(0.29 * L, whEnd - 2.2);
+    const w0 = Math.min(whStart * stern, whEnd * stern), w1 = Math.max(whStart * stern, whEnd * stern);
+    const sternBeam = Math.min(widthAt(w0), widthAt(w1));
+    const wh = Math.max(0.65, Math.min(half, 1.2, sternBeam > 0.8 ? sternBeam - 0.3 : half)), whTop = hullTop + 2.4;
     box(w0, w1, -wh, wh, hullTop, whTop, cabinHex);
     box(w0 - 0.15, w1 + 0.15, -wh - 0.15, wh + 0.15, whTop, whTop + 0.12, roofHex, true, FRAME);
-    sideWindows(w0 + 0.2, w1 - 0.2, -wh, hullTop + 1.25, hullTop + 2.1, 2.2, 1.6);
-    sideWindows(w0 + 0.2, w1 - 0.2, wh, hullTop + 1.25, hullTop + 2.1, 2.2, 1.6);
+    sideWindows(w0 + 0.2, w1 - 0.2, -wh, hullTop + 1.25, hullTop + 2.1, 2.2, 1.5);
+    sideWindows(w0 + 0.2, w1 - 0.2, wh, hullTop + 1.25, hullTop + 2.1, 2.2, 1.5);
+    // Forward and aft wheelhouse windows so the stuurhut reads as a glazed helm rather than a solid box.
+    const ww = Math.max(0.4, wh - 0.22);
+    for (const [endA, sgn] of [[w0 - 0.04, -1], [w1 + 0.04, 1]] as const) {
+      const fA = endA - sgn * 0.015, nDir = dir(sgn, 0, 0);
+      sink.quad(at(fA, -ww - 0.08, hullTop + 1.18), at(fA, ww + 0.08, hullTop + 1.18), at(fA, ww + 0.08, hullTop + 2.18), at(fA, -ww - 0.08, hullTop + 2.18), FRAME, nDir);
+      sink.quad(at(endA, -ww, hullTop + 1.26), at(endA, ww, hullTop + 1.26), at(endA, ww, hullTop + 2.1), at(endA, -ww, hullTop + 2.1), GLASS, nDir);
+    }
     // A Dutch flag on a staff at the stern, flying aft.
     const staffA = stern * (L / 2 - 0.6);
     if (Math.abs(staffA) > Math.max(Math.abs(w0), Math.abs(w1)) + 0.4 && widthAt(staffA) > 0.4) {
       const z = sheer(cx + ux * staffA, cy + uy * staffA), poleTop = z + 2.4;
       box(staffA - 0.05, staffA + 0.05, -0.05, 0.05, z, poleTop, FRAME);
-      for (let k = 0; k < 3; k++) {
-        const zt = poleTop - 0.05 - k * 0.22, zb = zt - 0.22, a1 = staffA + stern * 1.0;
-        for (const s of [-1, 1]) sink.quad(at(staffA, 0, zb), at(a1, 0, zb), at(a1, 0, zt), at(staffA, 0, zt), FLAG[k], dir(0, s, 0));
+      for (let kFlag = 0; kFlag < 3; kFlag++) {
+        const zt = poleTop - 0.05 - kFlag * 0.22, zb = zt - 0.22, a1 = staffA + stern * 1.0;
+        for (const s of [-1, 1]) sink.quad(at(staffA, 0, zb), at(a1, 0, zb), at(a1, 0, zt), at(staffA, 0, zt), FLAG[kFlag], dir(0, s, 0));
       }
     }
   }
@@ -401,6 +427,32 @@ export function houseboatsByTile(boats: readonly Houseboat[]): Map<string, House
     let list = out.get(key);
     if (!list) out.set(key, list = []);
     list.push(boat);
+  }
+  return out;
+}
+
+/**
+ * z14 boat-tile keys around `riderLngLat` (within `radiusTiles` in x and y) that exist in `boatTiles`.
+ * Ensures waterfront and canal tiles near the rider still draw their houseboats even if a tile carries
+ * no resident building features yet (or is mostly water).
+ */
+export function nearbyBoatTiles(
+  boatTiles: ReadonlyMap<string, unknown>,
+  riderLngLat: readonly [number, number] | null | undefined,
+  radiusTiles = 1,
+): string[] {
+  if (!boatTiles.size || !riderLngLat) return [];
+  const [lng, lat] = riderLngLat;
+  if (!Number.isFinite(lng) || !Number.isFinite(lat)) return [];
+  const n = 2 ** 14, rad = lat * Math.PI / 180;
+  const cx = Math.floor(((lng + 180) / 360) * n);
+  const cy = Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n);
+  const out: string[] = [];
+  for (let dx = -radiusTiles; dx <= radiusTiles; dx++) {
+    for (let dy = -radiusTiles; dy <= radiusTiles; dy++) {
+      const key = `${cx + dx}/${cy + dy}`;
+      if (boatTiles.has(key)) out.push(key);
+    }
   }
   return out;
 }

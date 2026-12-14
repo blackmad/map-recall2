@@ -15,21 +15,14 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import { encodePlatforms, encodeRail, isRailPlatform, railOf, RAIL_ATTRIBUTION, RAIL_EXTRACT, RAIL_VERSION, type RailCell, type RailManifest, type RailPlatform, type RailWay } from '../../src/canalRecall/ownGround/railTracks.ts';
+import { encodePlatforms, encodeRail, hasEmbeddedTramTag, isRailPlatform, isTramCoveredByEmbeddedStreet, railOf, RAIL_ATTRIBUTION, RAIL_EXTRACT, RAIL_VERSION, type RailCell, type RailManifest, type RailPlatform, type RailWay } from '../../src/canalRecall/ownGround/railTracks.ts';
 
 type Vec2 = [number, number];
 const argOf = (k: string) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : undefined; };
 const PBF = argOf('--pbf') ?? '.cache/osm-source/Amsterdam.osm.pbf';
 const OUT = 'artifacts/own-ground/staging/rail-v1';
 const ROOT = 'public/data/extracts/amsterdam';
-const TRAM_ON_STREET_M = 5;
-const CARRIAGEWAY = new Set(['primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'living_street', 'busway', 'primary_link', 'secondary_link', 'tertiary_link', 'trunk', 'trunk_link']);
 
-function segDist(p: Vec2, a: Vec2, b: Vec2): number {
-  const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
-  const t = l2 > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2)) : 0;
-  return Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]);
-}
 const metres = (pts: readonly Vec2[]) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
 
 async function main(): Promise<void> {
@@ -41,13 +34,14 @@ async function main(): Promise<void> {
   execFileSync('osmium', ['export', '--overwrite', '-f', 'geojsonseq', '-x', 'print_record_separator=false', '-o', seq, filtered]);
   const store = new GroundStore(async path => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); });
   await store.init();
-  // Street segments that carry trams or cars, per 50 m bucket, for the tram separation test.
+  // Street segments that actually draw embedded tram rails, per 50 m bucket, for the tram deduplication test.
+  // Plain carriageways without embedded_rails=tram draw no rails, so crossing tram ways must never be dropped against them.
   const streets = new Map<string, [Vec2, Vec2][]>();
   const bucket = (p: Vec2) => `${Math.floor(p[0] / 50)}:${Math.floor(p[1] / 50)}`;
   for (const key of store.osmCells) {
     const osm = await store.osmCell(key);
     for (const w of osm?.ways ?? []) {
-      if (!((w.tags.embedded_rails ?? '').includes('tram') || CARRIAGEWAY.has(w.tags.highway))) continue;
+      if (!hasEmbeddedTramTag(w.tags)) continue;
       const pts = w.g.map(p => toLocal(p[0], p[1]));
       for (let i = 0; i + 1 < pts.length; i++) {
         const seg: [Vec2, Vec2] = [pts[i], pts[i + 1]];
@@ -56,10 +50,11 @@ async function main(): Promise<void> {
       }
     }
   }
-  const nearStreet = (p: Vec2) => {
+  const nearEmbeddedSegments = (p: Vec2): [Vec2, Vec2][] => {
     const bx = Math.floor(p[0] / 50), by = Math.floor(p[1] / 50);
-    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const [a, b] of streets.get(`${bx + dx}:${by + dy}`) ?? []) if (segDist(p, a, b) < TRAM_ON_STREET_M) return true;
-    return false;
+    const out: [Vec2, Vec2][] = [];
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const seg of streets.get(`${bx + dx}:${by + dy}`) ?? []) out.push(seg);
+    return out;
   };
   const byCell = new Map<string, RailWay[]>();
   const counts: Record<string, number> = {}, km: Record<string, number> = {}, dropped: Record<string, number> = {};
@@ -81,11 +76,8 @@ async function main(): Promise<void> {
     if (!r) { const k = `${f.properties.railway}:${f.properties.tunnel ? 'tunnel' : 'other'}`; dropped[k] = (dropped[k] ?? 0) + 1; continue; }
     const points = f.geometry.coordinates.map(([lng, lat]) => toLocal(lng, lat));
     if (r.kind === 'tram') {
-      // Samples every ~5 m: separated when at most a third of them lie near a street.
-      const samples: Vec2[] = [];
-      for (let i = 0; i + 1 < points.length; i++) { const [a, b] = [points[i], points[i + 1]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 5)); for (let k = 0; k < n; k++) samples.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
-      const on = samples.filter(nearStreet).length;
-      if (on > samples.length / 3) { dropped['tram:on-street'] = (dropped['tram:on-street'] ?? 0) + 1; continue; }
+      // Drop only when a parallel street with embedded_rails=tram already draws these rails.
+      if (isTramCoveredByEmbeddedStreet(points, nearEmbeddedSegments)) { dropped['tram:on-street'] = (dropped['tram:on-street'] ?? 0) + 1; continue; }
     }
     const way: RailWay = { ...r, points };
     // Every own-ground cell the way passes through (samples every 25 m).

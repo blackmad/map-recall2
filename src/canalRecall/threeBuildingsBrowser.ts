@@ -55,7 +55,7 @@ import { shopStaleOn } from './retailStaleness.js';
 import { retailGroundOn } from './retailTemplates.js';
 import { setShopAnchors, shopRunOn } from './shopRun.js';
 import { setGroundFloors, groundFloorOn } from './groundFloor/extract.js';
-import { boatForLandmark, houseboatGeometry, houseboatsByTile, type Houseboat } from './houseboats.js';
+import { boatForLandmark, houseboatGeometry, houseboatsByTile, nearbyBoatTiles, type Houseboat } from './houseboats.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
 import { FALLBACK_REACH_M, SegmentGrid, streetSegments } from './streetFronts.js';
 import { buildPrismGrid, buildPrismIndex, pickPrismGrid, type PrismEntry, type PrismGrid } from './prismPick.js';
@@ -1319,6 +1319,10 @@ export class ThreeBuildings {
       // Houseboats ride along with the resident building tiles, one chunk per tile.
       if (this.boatTiles.size) for (const feature of features) { const g = this.groupOf(feature); if (g.tile !== null && this.boatTiles.has(g.tile)) groups.set(BOAT_PREFIX + g.tile, NO_SOURCE); }
     }
+    // Always keep houseboat chunks in the rider's z14 neighbourhood (3x3) even when a waterfront/canal tile carries no resident building features.
+    if (this.boatTiles.size && this.rider) {
+      for (const tile of nearbyBoatTiles(this.boatTiles, this.rider, 1)) groups.set(BOAT_PREFIX + tile, NO_SOURCE);
+    }
     // The near-room tier (nearRooms.ts): a shop of a detailed tile whose z18 tile is near the rider also builds its room
     // there. Derived from the near lists after either grouping path (the segmented grouper's maps are its cache: copied).
     if (this.roomTiles.size || this.cellRoomTiles.size) groups = withRoomGroups(groups, this.roomTiles, this.cellRoomTiles);
@@ -2068,7 +2072,12 @@ export class ThreeBuildings {
     this.boatTiles = houseboatsByTile(boats);
     this.boatIds = new Set(boats.map(b => b.id));
     for (const entry of this.bakedEntries.values()) this.applyHidden(entry, new Set(entry.ranges.keys()));
-    for (const key of [...this.chunks.keys()]) if (key.startsWith(BOAT_PREFIX)) this.dropChunk(key);
+    for (const key of [...this.chunks.keys(), ...this.inflight.keys()]) if (key.startsWith(BOAT_PREFIX)) {
+      this.dropChunk(key);
+      this.inflight.delete(key);
+      this.inflightOptions.delete(key);
+      this.gens.set(key, (this.gens.get(key) ?? 0) + 1);
+    }
     this.setFeatures(this.lastFeatures);
   }
 
