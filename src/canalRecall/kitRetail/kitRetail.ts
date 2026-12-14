@@ -40,6 +40,8 @@ export interface LiveShop {
   fsq: boolean;
   /** Source date (YYYY-MM-DD) of the table, or of the pand's own OSM check_date when newer. */
   asOf: string | null;
+  /** Explicit OSM check_date when present on the pand's OSM node. */
+  checkDate?: string;
   awning?: string;
   /** The table's whole sign name (`names`), when it has one: "JAN PIETER IJSJE" where `word` is a shortened board word. */
   full?: string;
@@ -66,6 +68,7 @@ export function liveShopOf(table: ShopTemplateTable, pandId: string, chainWord: 
   const tableDate = sourceDateOf(table.source);
   const asOf = [tableDate, checkDate ?? null].filter((d): d is string => !!d).sort().at(-1) ?? null;
   return {template, ...(word ? {word} : {}), ...(chainKey ? {chainKey} : {}), at: [row[1], row[2]], fsq: !!table.fsq?.includes(key), asOf,
+    ...(checkDate ? {checkDate} : {}),
     ...(table.awnings?.[key] ? {awning: table.awnings[key]} : {}), ...(!chainKey && table.names?.[key] ? {full: table.names[key]} : {})};
 }
 
@@ -135,7 +138,7 @@ export function photoDateOf(sf: ShopfrontIntent | undefined, groundFloorDate?: s
   return groundFloorDate ?? (sf?.evidence ? DATE.exec(sf.evidence)?.[1] ?? null : null);
 }
 
-export function decideShopSlot(sf: ShopfrontIntent | undefined, live: LiveShop | null, photoDate: string | null): SlotDecision {
+export function decideShopSlot(sf: ShopfrontIntent | undefined, live: LiveShop | null, photoDate: string | null, rejectedOsm?: string): SlotDecision {
   const bakedName = bakedNameOf(sf);
   const base = {bakedName, photoDate, ...(live?.word ? {liveName: live.word} : {}), liveAsOf: live?.asOf ?? null};
   if (!sf) return {use: 'baked', why: 'no-shopfront', ...base};
@@ -145,6 +148,11 @@ export function decideShopSlot(sf: ShopfrontIntent | undefined, live: LiveShop |
   // sign (a monogram, an emblem), which stays as photographed.
   if (!bakedName && LOGO_ONLY.test(sf.evidence ?? '')) return {use: 'baked', why: 'baked-unnamed', ...base};
   if (bakedName && namesAgree(bakedName, live.word)) return {use: 'baked', why: 'agree', ...base};
+  // A conflict already reviewed against the strip (groundFloor.agreement === 'conflict'): do not regress the photo-verified
+  // sign back to the exact stale OSM name unless OSM has an explicit check_date newer than the photo.
+  if (bakedName && rejectedOsm && namesAgree(rejectedOsm, live.word) && !(live.checkDate && photoDate && live.checkDate > photoDate)) {
+    return {use: 'baked', why: 'baked-fresher', ...base};
+  }
   if (!live.asOf) return {use: 'baked', why: 'live-undated', ...base};
   // The strip is the evidence until a newer source says otherwise; an undated strip loses to any dated live row.
   if (photoDate && live.asOf <= photoDate) return {use: 'baked', why: 'baked-fresher', ...base};
@@ -391,20 +399,20 @@ export function letterBlankSlot(sf: ShopfrontIntent, text: string): ShopfrontInt
 }
 
 /** One pand's slot decision over its fronts: one live business per pand, so a pand with two baked shops keeps both. */
-export function decidePand<F extends {shopfront?: ShopfrontIntent}>(fronts: readonly F[], live: LiveShop | null, groundFloorDate: string | null | undefined): {decision: SlotDecision; front: number} {
+export function decidePand<F extends {shopfront?: ShopfrontIntent}>(fronts: readonly F[], live: LiveShop | null, groundFloorDate: string | null | undefined, rejectedOsm?: string): {decision: SlotDecision; front: number} {
   const shops = fronts.map((f, k) => ({f, k})).filter(x => x.f.shopfront);
   if (shops.length !== 1) return {decision: {use: 'baked', why: shops.length ? 'multi-shop' : 'no-shopfront', bakedName: shops.map(x => bakedNameOf(x.f.shopfront)).filter(Boolean).join(' | ') || undefined, liveAsOf: live?.asOf ?? null, ...(live?.word ? {liveName: live.word} : {})}, front: -1};
   const sf = shops[0].f.shopfront!;
-  return {decision: decideShopSlot(sf, live, photoDateOf(sf, groundFloorDate)), front: shops[0].k};
+  return {decision: decideShopSlot(sf, live, photoDateOf(sf, groundFloorDate), rejectedOsm), front: shops[0].k};
 }
 
 /** The intents with the live names in their slots; the same objects where nothing changes (byte-identical compile). */
-export function fillIntentSlots<I extends {pandId: string; fronts: {shopfront?: ShopfrontIntent}[]}>(intents: I[], dates: (pandId: string) => string | null | undefined, input: KitRetailInput): {intents: I[]; decisions: Map<string, SlotDecision>} {
+export function fillIntentSlots<I extends {pandId: string; fronts: {shopfront?: ShopfrontIntent}[]}>(intents: I[], dates: (pandId: string) => string | null | undefined, input: KitRetailInput, rejectedOsm?: (pandId: string) => string | undefined): {intents: I[]; decisions: Map<string, SlotDecision>} {
   const decisions = new Map<string, SlotDecision>();
   const out = intents.map(intent => {
     const p = input.pands.get(intent.pandId);
     const live = p?.live ?? null;
-    const picked = decidePand(intent.fronts, live, dates(intent.pandId)), front = picked.front;
+    const picked = decidePand(intent.fronts, live, dates(intent.pandId), rejectedOsm?.(intent.pandId)), front = picked.front;
     // The whole name (`names`) where the live name wins: "JAN PIETER IJSJE", not its board word.
     const full = input.letterBlank && picked.decision.use === 'live' && live?.full ? signTextOf(live.full) : null;
     const decision = full ? {...picked.decision, word: full, liveName: live!.full} : picked.decision;

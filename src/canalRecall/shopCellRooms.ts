@@ -248,8 +248,14 @@ export function roomDepthIn(edge: { x0: number; y0: number; ux: number; uy: numb
       if (Math.abs(den) < 1e-12) continue;
       const wx = s.x0 - px, wy = s.y0 - py, t = (wx * ey - wy * ex) / den, u = (wx * dy - wy * dx) / den;
       if (!(t > 1e-4 && u >= -1e-9 && u <= 1 + 1e-9 && t < best)) continue;
-      // A piece of the same front stepped a few cm back (a pui traced in steps) is not the room's end.
-      if (t < STEP_IGNORE_M && Math.abs(ex * edge.nx + ey * edge.ny) < 0.1 * Math.hypot(ex, ey)) continue;
+      // A piece of the same front stepped a few cm back (a pui traced in steps) — or the short jog connecting two
+      // stepped pieces (e.g. a 14 cm facade step on G-Star, P.C. Hooftstraat 26-28) — is not the room's back wall.
+      if (t < STEP_IGNORE_M) {
+        const len = Math.hypot(ex, ey);
+        const d0 = Math.abs((s.x0 - edge.x0) * edge.nx + (s.y0 - edge.y0) * edge.ny);
+        const d1 = Math.abs((s.x1 - edge.x0) * edge.nx + (s.y1 - edge.y0) * edge.ny);
+        if (Math.abs(ex * edge.nx + ey * edge.ny) < 0.1 * len || (d0 < STEP_IGNORE_M && d1 < STEP_IGNORE_M)) continue;
+      }
       best = t;
     }
   }

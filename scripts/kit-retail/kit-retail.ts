@@ -129,7 +129,7 @@ function rowFor(kind: Row['kind'], source: string, intent: CanalHouseIntent, gf:
   const sf = intent.fronts.find(f => f.shopfront)?.shopfront;
   const vetoed = vetoedOf.get(intent.pandId);
   if (!sf && !input.sides.length && !vetoed) return null;
-  const {decision} = decidePand(intent.fronts, input.live, gf?.photoDate);
+  const {decision} = decidePand(intent.fronts, input.live, gf?.photoDate, gf?.agreement === 'conflict' ? gf?.osm?.name : undefined);
   const tags = tagsOf(gf), bakedTrade = [templateForTags(tags), indieTemplateForTags(tags)].filter((t): t is NonNullable<typeof t> => !!t) as string[];
   const live = input.live;
   return {kind, source, pandId: intent.pandId, address: intent.address, baked: bakedNameOf(sf) ?? null, bakedTrade, photoDate: decision.photoDate ?? gf?.photoDate ?? null,

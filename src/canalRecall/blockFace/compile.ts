@@ -622,7 +622,12 @@ export interface PreparedFace {
 function facePlanner(face: BlockFaceIntent, factsByPand: Map<string, BuildingFacts>, options: FacePlanOptions) {
   let intents = houseIntents(face);
   let kitDecisions: Map<string, SlotDecision> | undefined;
-  if (options.kitRetail) ({intents, decisions: kitDecisions} = fillIntentSlots(intents, p => face.houses.find(h => h.pandId === p)?.groundFloor?.photoDate, options.kitRetail));
+  if (options.kitRetail) ({intents, decisions: kitDecisions} = fillIntentSlots(
+    intents,
+    p => face.houses.find(h => h.pandId === p)?.groundFloor?.photoDate,
+    options.kitRetail,
+    p => { const gf = face.houses.find(h => h.pandId === p)?.groundFloor; return gf?.agreement === 'conflict' ? gf.osm?.name : undefined; },
+  ));
   const facts = faceFactsOnTrustedGround(face, factsByPand, options.terrainAt);
   const slits = closeFrontSlits(facts);
   const roofSource = options.roofSource ?? face.continuity.roof?.source ?? 'survey', keepSurvey = new Set(face.continuity.roof?.keepSurvey ?? []);

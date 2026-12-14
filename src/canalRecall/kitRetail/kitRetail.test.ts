@@ -154,12 +154,29 @@ test('?kitRetail=0 draws the baked chunk; a chunk without a variant is the same 
   g.__canalRecallKitRetail = false;
   assert.deepEqual(chunkSpecWith(variant, new Set()), plain);
   delete g.__canalRecallKitRetail;
-  // Lane shop-kit-dress: a `kitDress` variant draws only with ?kitDress=1; off, the kit retail one as before.
+  // Lane shop-kit-dress: kitDress is on by default; ?kitDress=0 falls back to the kitRetail variant.
   const dressed = {...variant, kitDress: {modelUrl: './models/ordinary-buildings/chunks/chunk-face-hooft-29-63.kd.glb', sha256: 'y', bytes: 1, triangles: 1, asOf: '2026-11-14'}};
-  assert.deepEqual(chunkSpecWith(dressed, new Set()), chunkSpecWith(variant, new Set()));
-  g.__canalRecallKitDress = true;
   assert.equal(chunkSpecWith(dressed, new Set()).modelUrl, dressed.kitDress.modelUrl);
+  g.__canalRecallKitDress = false;
+  assert.deepEqual(chunkSpecWith(dressed, new Set()), chunkSpecWith(variant, new Set()));
   delete g.__canalRecallKitDress;
+});
+
+test('photo-verified conflicts keep the strip name against stale unverified OSM; a newer check_date still wins', () => {
+  const mcqueen = sf({name: 'Alexander McQueen', sign: {text: 'ALEXANDER MCQUEEN', textColour: '#f0ece4', span: 0.7}});
+  assert.equal(decideShopSlot(mcqueen, live('CORNELIANI', '2026-11-14'), '2024-12-11', 'Corneliani').use, 'baked');
+  const verified: LiveShop = {...live('CORNELIANI', '2026-11-14'), checkDate: '2025-06-01'};
+  assert.equal(decideShopSlot(mcqueen, verified, '2024-12-11', 'Corneliani').use, 'live');
+});
+
+test('cornerShop uses indexed brand logo quad (signLogo) instead of stick lettering when available', () => {
+  const grp = wallGroup();
+  const side = {a: [0, 0] as P2, b: [8, 0] as P2, n: [0, -1] as P2, lengthM: 8, streetM: 4, why: 'osm' as const};
+  addCornerShop(grp, side, [0, 0], 4.2, {pui: '#8a5a30', fascia: '#7a4e2a', glass: '#2a3a42', sign: 'LOUIS VUITTON'}, '0363100012254583');
+  const logoMesh = grp.children.find(c => c.name === 'shop/corner-logo') as T.Mesh | undefined;
+  assert.ok(logoMesh, 'LOUIS VUITTON corner shop should emit shop/corner-logo');
+  assert.equal(logoMesh.userData.surface, 'signLogo');
+  assert.equal(logoMesh.userData.signLogo.slug, 'louis-vuitton');
 });
 
 test('block-face compile: an empty kit retail input is byte-identical; a live name and a corner change only the shop', async () => {

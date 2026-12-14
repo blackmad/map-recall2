@@ -46,10 +46,11 @@ export function roomTris(template: string, c0: number, c1: number, floor: number
   // A salon's dark wainscot on the back wall (the mirror wall's lower half in most of the photos).
   if (look.accent) m.quad(P(c0, -D + 0.005, floor), P(c1, -D + 0.005, floor), P(c1, -D + 0.005, floor + 0.75), P(c0, -D + 0.005, floor + 0.75), look.accent, [0, 1, 0]);
   else m.quad(P(c0, -D + 0.005, floor), P(c1, -D + 0.005, floor), P(c1, -D + 0.005, floor + 0.1), P(c0, -D + 0.005, floor + 0.1), shadeOf(look.wall, 0.6), [0, 1, 0]);
-  // Pendant lamps, each a lit shade facing the street, hung 0.3 m under the ceiling, at seeded depths.
+  // Pendant lamps, each a lit shade facing the street, hung 0.3 m under the ceiling, at seeded depths inside the room.
   const lamps = Math.max(1, Math.round((c1 - c0) / ROOM.lampPitchM)), r = (k: string) => hash01(`${seed}:${k}:lamp`);
+  const yNear = Math.min(0.7, D * 0.45), yFar = Math.max(yNear, D - 0.5);
   for (let k = 0; k < lamps; k++) {
-    const x = c0 + (c1 - c0) * (k + 0.5) / lamps, y = -0.7 - r(`${k}`) * (D - 1.2), z = ceil - 0.3;
+    const x = c0 + (c1 - c0) * (k + 0.5) / lamps, y = -(yNear + r(`${k}`) * (yFar - yNear)), z = ceil - 0.3;
     m.quad(P(x - 0.12, y, z - 0.08), P(x + 0.12, y, z - 0.08), P(x + 0.08, y, z + 0.04), P(x - 0.08, y, z + 0.04), look.lamp, [0, 1, 0], true);
   }
   return m.tris;

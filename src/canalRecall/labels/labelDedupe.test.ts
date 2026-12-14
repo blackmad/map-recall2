@@ -48,6 +48,8 @@ test('storefront chips: shops, food and bike POIs and branded chains drop by def
   assert.equal(signedByStorefront('own', 'food'), true);
   assert.equal(signedByStorefront('own', 'shop'), true);
   assert.equal(signedByStorefront('own', 'lodging'), false);
+  assert.equal(signedByStorefront('own', 'lodging', 70), false);
+  assert.equal(signedByStorefront('own', 'lodging', 35), true);
   assert.equal(signedByStorefront('own', 'culture'), false);
   assert.equal(signedByStorefront('brand'), true);
   assert.equal(shopLabelsOn(), false);

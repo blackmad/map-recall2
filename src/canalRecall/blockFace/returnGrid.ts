@@ -855,6 +855,9 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
       const wm = new T.Mesh(wg, stMat); wm.name = 'shell/return-wall'; wm.userData = { component: 'shell', surface: 'wall', pandId: facts.pandId, chunkReturn: true, ...stData };
       wm.applyMatrix4(inv); group.add(wm);
     }
+    if (upperSt?.read === 'blank' && upperSt.oculi && upperSt.oculi > 0) {
+      report.trianglesAdded += addReturnOculi(group, inv, upperSt.oculi, { sa, sb, y0, y1, la, d, nL, frame: frame ?? '#ece9e0', pandId: facts.pandId });
+    }
     let ground: ReturnGroundReport | undefined;
     if (groundPlan) {
       ground = groundPlan.report;
@@ -885,4 +888,77 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     report.edges.push({ ...base, spanM: +spanM.toFixed(2), bays, storeys: k, windows, bayM: +bayM.toFixed(2), storeyM: +storeyM.toFixed(2), ...street, ...(midLngLat ? { midLngLat } : {}), ...(extras && drawUpper ? { grid: extras } : {}), ...(frame ? { frame } : {}), ...(ground ? { ground } : {}), ...(upperReport ? { upper: upperReport } : {}), ...wallReport });
   }
   return report;
+}
+
+/** Draw `count` round oculi (stone/frame surround ring + recessed dark glass disc) on a blank return wall. */
+function addReturnOculi(
+  group: T.Group,
+  inv: T.Matrix4,
+  count: number,
+  w: { sa: number; sb: number; y0: number; y1: number; la: [number, number]; d: readonly number[]; nL: readonly number[]; frame: string; pandId: string },
+): number {
+  const spanM = w.sb - w.sa, wallH = w.y1 - w.y0;
+  if (spanM < 2 || wallH < 2) return 0;
+  const rOuter = Math.min(0.65, wallH * 0.14, spanM / (count * 4));
+  const rInner = rOuter * 0.78;
+  const yMid = w.y0 + wallH * 0.52;
+  const segs = 16;
+  const frameOut = 0.08, glassOut = 0.04;
+  // Determine tangent orientation so (t x up) points along +nL.
+  const crossN = (-w.d[1]) * w.nL[0] + w.d[0] * w.nL[1];
+  const tSign = crossN >= 0 ? 1 : -1;
+  const P = (s: number, y: number, out: number): [number, number, number] => [
+    w.la[0] + w.d[0] * s + w.nL[0] * out,
+    y,
+    w.la[1] + w.d[1] * s + w.nL[1] * out,
+  ];
+  const ringPos: number[] = [], glassPos: number[] = [];
+  const pushTri = (arr: number[], a: [number, number, number], b: [number, number, number], c: [number, number, number]) => {
+    if (tSign > 0) arr.push(...a, ...b, ...c);
+    else arr.push(...a, ...c, ...b);
+  };
+  for (let i = 0; i < count; i++) {
+    const cx = w.sa + spanM * (i + 0.5) / count;
+    const centre = P(cx, yMid, glassOut);
+    for (let k = 0; k < segs; k++) {
+      const a0 = (k / segs) * Math.PI * 2, a1 = ((k + 1) / segs) * Math.PI * 2;
+      const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+      // Dark glass disc at glassOut (+4 cm proud of wall)
+      const g0 = P(cx + c0 * rInner, yMid + s0 * rInner, glassOut);
+      const g1 = P(cx + c1 * rInner, yMid + s1 * rInner, glassOut);
+      pushTri(glassPos, centre, g0, g1);
+      // Frame front annulus at frameOut (+8 cm proud of wall)
+      const fo0 = P(cx + c0 * rOuter, yMid + s0 * rOuter, frameOut);
+      const fo1 = P(cx + c1 * rOuter, yMid + s1 * rOuter, frameOut);
+      const fi0 = P(cx + c0 * rInner, yMid + s0 * rInner, frameOut);
+      const fi1 = P(cx + c1 * rInner, yMid + s1 * rInner, frameOut);
+      pushTri(ringPos, fi0, fo0, fo1);
+      pushTri(ringPos, fi0, fo1, fi1);
+      // Outer rim cylinder back to wall (0..frameOut)
+      const bo0 = P(cx + c0 * rOuter, yMid + s0 * rOuter, 0);
+      const bo1 = P(cx + c1 * rOuter, yMid + s1 * rOuter, 0);
+      pushTri(ringPos, fo0, bo0, bo1);
+      pushTri(ringPos, fo0, bo1, fo1);
+      // Inner reveal cylinder from frameOut back to glassOut
+      pushTri(ringPos, g0, fi0, fi1);
+      pushTri(ringPos, g0, fi1, g1);
+    }
+  }
+  let tris = 0;
+  for (const [pos, col, surface, name] of [
+    [ringPos, w.frame, 'trim', 'shell/return-oculi-frame'],
+    [glassPos, '#2a3a42', 'glass', 'shell/return-oculi-glass'],
+  ] as const) {
+    if (!pos.length) continue;
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    g.computeVertexNormals();
+    const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: col, roughness: surface === 'glass' ? 0.2 : 0.8 }));
+    m.name = name;
+    m.userData = { component: 'shell', surface, pandId: w.pandId };
+    m.applyMatrix4(inv);
+    group.add(m);
+    tris += pos.length / 9;
+  }
+  return tris;
 }

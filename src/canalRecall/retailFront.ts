@@ -20,7 +20,7 @@ import { baySeed, goodsTileRect } from './shopProps/variety.js';
 import { shop3dInteriorsOn, shopPassOn } from './shopProps/flags.js';
 import { archetypeFor, interiorTris, roomThemeFor } from './shopProps/archetypes/index.js';
 import { intoRoom, ROOM, roomTris } from './shopProps/interiors.js';
-import { cellPaneGoodsOn, roomGlassOn } from './shopCellRooms.js';
+import { cellPaneGoodsOn, ROOM_MIN_DEPTH_M, roomGlassOn } from './shopCellRooms.js';
 import { boardWord, CHAIN_TEMPLATES, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
@@ -593,6 +593,8 @@ export type RetailFrontInput = {
   /** Lane ground-floor: a held or unaccepted template drawn only for its ground-floor record: a neutral fill (dark frame
    *  and board, glass, the type's goods; no template board colours, awning or blade). */
   neutral?: boolean;
+  /** Solid building-material intervals `[a0, a1]` at the facade flag's mounting height, excluding windows. */
+  flagRuns?: ReadonlyArray<readonly [number, number]>;
   /** Round 6: a bike shop's class (retailBikes.ts bikeShopClass, staged per pand): side-on bikes parked against the
    *  front (used: a muted irregular row; premium: a neat clean row; rental: the fleet's identical bikes) and two to
    *  four side-on behind the glass. Absent: the template's racks and pavement discs. */
@@ -951,8 +953,9 @@ function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number,
   const v = Math.floor(hash01(`${input.seed}:room3d`) * 4), arch = archetypeFor(input.template, id), theme = roomThemeFor(arch, v);
   const look = { wall: hexOf(theme.wall), floor: hexOf(theme.floor), ceiling: hexOf(theme.wall), lamp: hexOf(theme.light), accent: hexOf(theme.wainscot) };
   // Lane shop-glass-20261212 (`?roomClip`): a room the footprint makes shallower is drawn to that depth, its props pressed
-  // to fit (note 2a6c7f00: the curved Dam room stood out into the plaza).
-  const D = depthM !== undefined && depthM < ROOM.depthM ? depthM : undefined, k = D !== undefined ? D / ROOM.depthM : 1;
+  // to fit (note 2a6c7f00: the curved Dam room stood out into the plaza). Never collapse below ROOM_MIN_DEPTH_M or props
+  // squash behind the back wall.
+  const D = depthM !== undefined && depthM < ROOM.depthM ? Math.max(ROOM_MIN_DEPTH_M, depthM) : undefined, k = D !== undefined ? D / ROOM.depthM : 1;
   const wallPull = roomGlassOn() ? ROOM_3D_PULL : ROOM_PULL;
   const propPull = roomGlassOn() ? ROOM_3D_PROP_PULL : ROOM_PROP_PULL;
   b.put(roomTris(input.template, shell?.r0 ?? c0, shell?.r1 ?? c1, base, head, `${input.seed}:bay${bay}`, D, look, shell?.sides), p => [p[0], p[1], p[2]], hex => glassTone(hex, wallPull));
