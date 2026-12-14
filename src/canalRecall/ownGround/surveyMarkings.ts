@@ -251,6 +251,14 @@ export class SurveyMarker {
     return k !== undefined && ix.drawClass(k) === 'carriage';
   };
 
+  /** On a ground carriageway or cycle path polygon (red cycle crossings bridge flush into the fietspad at oblique edges). */
+  onCarriageOrCycle = (x: number, y: number): boolean => {
+    const ix = this.input.index, k = ix.findAll(x, y).find(j => ix.records[j].h === 0);
+    if (k === undefined) return false;
+    const c = ix.drawClass(k);
+    return c === 'carriage' || c === 'cycle';
+  };
+
   /**
    * On a ground road-level polygon (carriageway, parking, cycle lane or fietspad: ZEBRA_CLASSES), exactly: what a zebra
    * is painted across. Planned, oriented and clipped with it, so a crossing is one row across the whole road.
@@ -347,14 +355,14 @@ export class SurveyMarker {
   }
 
   /**
-   * A bar from a to b of `width`, clipped: drawn over the runs (≥ minRun) where its centre and both edges lie on a
-   * carriageway. Returns the number of pieces.
+   * A bar from a to b of `width`, clipped: drawn over the runs (≥ minRun) where its centre and both edges satisfy `on`
+   * (default: ground carriageway). Returns the number of pieces.
    */
-  bar(m: MeshArrays, a: Vec2, b: Vec2, width: number, lift: number, minRun = 0.3, out?: [Vec2, Vec2][]): number {
+  bar(m: MeshArrays, a: Vec2, b: Vec2, width: number, lift: number, minRun = 0.3, out?: [Vec2, Vec2][], on: (x: number, y: number) => boolean = this.onCarriage): number {
     const d = sub(b, a), len = Math.hypot(d[0], d[1]);
     if (len < 1e-3) return 0;
     const u: Vec2 = [d[0] / len, d[1] / len], n = left(u), h = width / 2;
-    const ok = (s: number) => { const p = add(a, u, s); return this.onCarriage(p[0], p[1]) && this.onCarriage(p[0] + n[0] * h, p[1] + n[1] * h) && this.onCarriage(p[0] - n[0] * h, p[1] - n[1] * h); };
+    const ok = (s: number) => { const p = add(a, u, s); return on(p[0], p[1]) && on(p[0] + n[0] * h, p[1] + n[1] * h) && on(p[0] - n[0] * h, p[1] - n[1] * h); };
     const steps = Math.max(1, Math.ceil(len / CLIP_STEP_M)), ds = len / steps;
     let pieces = 0, start = -1;
     const flush = (end: number) => {
@@ -428,17 +436,47 @@ export function wayDirAt(points: readonly Vec2[], at: Vec2, half = ROAD_DIR_HALF
 export function crossingStripPoints(ways: readonly LocalWay[], marks: readonly RoadMark[]): { p: Vec2; r: Vec2 }[] {
   const grid = new SegGrid<LocalWay>(8), out: { p: Vec2; r: Vec2 }[] = [];
   const pts = marks.filter(m => m.kind === 'zebra' || m.kind === 'blocks');
-  if (!pts.length) return out;
+  const crossWays = ways.filter(w => isCrossingWay(w) && !isBridge(w) && !isCycleWay(w) && !!crossingPaint(w.tags));
+  if (!pts.length && !crossWays.length) return out;
   for (const w of ways) if (isCarriageWay(w)) for (let i = 0; i + 1 < w.points.length; i++) grid.add(w.points[i], w.points[i + 1], w, 1);
+  const emit = (p: Vec2, r: Vec2) => {
+    const n = left(r);
+    out.push({ p, r });
+    // And along the walking line across the road: the voetpad strips BGT maps between the lanes and across the
+    // fietspad lie off the node (lane zebra-munt 2026-10-30, Arcam), each tested as a strip on its own.
+    for (let v = STRIP_STEP_M; v <= STRIP_REACH_M; v += STRIP_STEP_M) for (const s of [1, -1]) out.push({ p: add(p, n, s * v), r });
+  };
   for (const m of pts) {
     let best: { w: LocalWay; d: number } | null = null;
     for (const sg of grid.near(m.p)) { const d = segDist(m.p, sg.a, sg.b); if (d <= NODE_ON_WAY_M && (!best || d < best.d)) best = { w: sg.item, d }; }
     if (!best) continue;
-    const r = wayDirAt(best.w.points, m.p), n = left(r);
-    out.push({ p: m.p, r });
-    // And along the walking line across the road: the voetpad strips BGT maps between the lanes and across the
-    // fietspad lie off the node (lane zebra-munt 2026-10-30, Arcam), each tested as a strip on its own.
-    for (let v = STRIP_STEP_M; v <= STRIP_REACH_M; v += STRIP_STEP_M) for (const s of [1, -1]) out.push({ p: add(m.p, n, s * v), r });
+    emit(m.p, wayDirAt(best.w.points, m.p));
+  }
+  // Also seed from footway/path crossing ways (e.g. highway=footway + crossing=zebra without a separate crossing node,
+  // Marnixstraat 2cf12154): where a crossing way crosses a carriageway, BGT voetpad strips across the road draw as carriageway.
+  const segHit = (a: Vec2, b: Vec2, c: Vec2, d: Vec2): Vec2 | null => {
+    const rx = b[0] - a[0], ry = b[1] - a[1], sx = d[0] - c[0], sy = d[1] - c[1], den = rx * sy - ry * sx;
+    if (Math.abs(den) < 1e-9) return null;
+    const qpx = c[0] - a[0], qpy = c[1] - a[1];
+    const t = (qpx * sy - qpy * sx) / den, u = (qpx * ry - qpy * rx) / den;
+    if (t < -1e-4 || t > 1 + 1e-4 || u < -1e-4 || u > 1 + 1e-4) return null;
+    return [a[0] + t * rx, a[1] + t * ry];
+  };
+  for (const w of crossWays) {
+    for (let i = 0; i + 1 < w.points.length; i++) {
+      const a = w.points[i], b = w.points[i + 1], len = dist(a, b);
+      const steps = Math.max(1, Math.ceil(len / 6)), seen = new Set<object>();
+      for (let s = 0; s <= steps; s++) {
+        const probe: Vec2 = [a[0] + ((b[0] - a[0]) * s) / steps, a[1] + ((b[1] - a[1]) * s) / steps];
+        for (const sg of grid.near(probe)) {
+          if (seen.has(sg)) continue;
+          seen.add(sg);
+          const hit = segHit(a, b, sg.a, sg.b);
+          if (!hit) continue;
+          emit(hit, wayDirAt(sg.item.points, hit));
+        }
+      }
+    }
   }
   return out;
 }
@@ -876,10 +914,17 @@ export function buildSurveyMarkings(input: SurveyMarkingInput): { paint: MeshArr
       const node = marks.find(m => segDist(m.p, run.a, run.b) < 2 && (m.kind === 'zebra' || m.kind === 'blocks'));
       if (!node && !isCrossingWay(w)) { st.cycleUnbacked = (st.cycleUnbacked ?? 0) + 1; continue; }
       // Beside a zebra: parallel to it and abutting it, when the moved red lies on the carriageway as well.
+      // Clip the red bar against carriageway+cycle (and extend slightly into abutting fietspads) so oblique
+      // fietspad boundaries never leave klinker/asphalt gaps on either end of the crossing (Leidseplein cbb6c708).
       const aligned = alignCycleCrossing(plans, run.a, run.b, width);
+      const extendEnd = (p: Vec2, dir: Vec2): Vec2 => (mk.onCarriageOrCycle(p[0] + dir[0] * 0.6, p[1] + dir[1] * 0.6) && !mk.onCarriage(p[0] + dir[0] * 0.6, p[1] + dir[1] * 0.6) ? add(p, dir, 0.5) : p);
       let ra = run.a, rb = run.b;
-      if (aligned && mk.bar(mk.red, aligned[0], aligned[1], width, lift.red, 1.0)) { [ra, rb] = aligned; st.cycleAligned = (st.cycleAligned ?? 0) + 1; }
-      else if (!mk.bar(mk.red, run.a, run.b, width, lift.red, 1.0)) continue;
+      const drawRed = (a0: Vec2, b0: Vec2) => {
+        const d0 = unit(sub(b0, a0));
+        return mk.bar(mk.red, extendEnd(a0, neg(d0)), extendEnd(b0, d0), width, lift.red, 1.0, undefined, mk.onCarriageOrCycle);
+      };
+      if (aligned && drawRed(aligned[0], aligned[1])) { [ra, rb] = aligned; st.cycleAligned = (st.cycleAligned ?? 0) + 1; }
+      else if (!drawRed(run.a, run.b)) continue;
       const ru = unit(sub(rb, ra)), n = left(ru);
       st.cycleCrossings++;
       addCrossing(ra, rb, width / 2);

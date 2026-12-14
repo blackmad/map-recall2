@@ -218,12 +218,40 @@ export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts
       for (let k = a; k <= b; k++) inStrip[k] = true;
       stats.mouths++; stats.mouthMetres += len;
     }
-    // Carry centre and width straight across each bridged mouth.
+    // Carry centre and width straight across each bridged mouth. Anchor on the interior fietspad width behind each
+    // mouth edge (not the single outermost station, which clips obliquely against tapered BGT polygon corners and
+    // pinched mouths down to BGT_WIDTH_MIN_M, e.g. Leidseplein cbb6c708).
+    const anchorWidth = (edge: number, step: -1 | 1): number => {
+      const ws: number[] = [];
+      for (let t = 1; t <= STRIP_WIDTH_HALF; t++) {
+        const q = edge + t * step;
+        if (q < 0 || q >= n || !onF[q]) break;
+        ws.push(W[q]);
+      }
+      if (ws.length < 2) ws.push(W[edge]);
+      ws.sort((x, y) => x - y);
+      return ws[ws.length >> 1];
+    };
     for (let i = 0; i < n;) {
       if (!inStrip[i] || onF[i]) { i++; continue; }
       let j = i; while (j + 1 < n && inStrip[j + 1] && !onF[j + 1]) j++;
       const a = i - 1, b = j + 1; i = j + 1;
-      for (let k = a + 1; k < b; k++) { const t = (k - a) / (b - a); C[k] = [C[a][0] + (C[b][0] - C[a][0]) * t, C[a][1] + (C[b][1] - C[a][1]) * t]; W[k] = W[a] + (W[b] - W[a]) * t; }
+      const wA = anchorWidth(a, -1), wB = anchorWidth(b, 1);
+      if (W[a] < 0.8 * wA) {
+        W[a] = wA;
+        if (a - 1 >= 0 && onF[a - 1]) {
+          const sl = Math.hypot(S[a].p[0] - S[a - 1].p[0], S[a].p[1] - S[a - 1].p[1]);
+          C[a] = [C[a - 1][0] + S[a - 1].d[0] * sl, C[a - 1][1] + S[a - 1].d[1] * sl];
+        }
+      }
+      if (W[b] < 0.8 * wB) {
+        W[b] = wB;
+        if (b + 1 < n && onF[b + 1]) {
+          const sl = Math.hypot(S[b + 1].p[0] - S[b].p[0], S[b + 1].p[1] - S[b].p[1]);
+          C[b] = [C[b + 1][0] - S[b + 1].d[0] * sl, C[b + 1][1] - S[b + 1].d[1] * sl];
+        }
+      }
+      for (let k = a + 1; k < b; k++) { const t = (k - a) / (b - a); C[k] = [C[a][0] + (C[b][0] - C[a][0]) * t, C[a][1] + (C[b][1] - C[a][1]) * t]; W[k] = wA + (wB - wA) * t; }
     }
     // Strips: maximal runs in the strip, smoothed, drawn.
     for (let i = 0; i < n;) {
@@ -231,7 +259,7 @@ export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts
       let j = i; while (j + 1 < n && inStrip[j + 1]) j++;
       const a = i, b = j; i = j + 1;
       if ((b - a) * STRIP_STEP_M < STRIP_MIN_M) continue;
-      const pts: Vec2[] = [], wid: number[] = [], lift: number[] = [];
+      const pts: Vec2[] = [], medW: number[] = [], lift: number[] = [];
       for (let k = a; k <= b; k++) {
         // Symmetric window tapers to 0 at the ends so k = a + 1 / b - 1 stay centred instead of jumping longitudinally.
         const h = Math.min(STRIP_SMOOTH, k - a, b - k);
@@ -241,9 +269,17 @@ export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts
         const ws: number[] = [];
         for (let q = Math.max(a, k - STRIP_WIDTH_HALF); q <= Math.min(b, k + STRIP_WIDTH_HALF); q++) ws.push(W[q]);
         ws.sort((x, y) => x - y);
-        wid.push(Math.max(BGT_WIDTH_MIN_M, Math.min(BGT_WIDTH_MAX_M, ws[ws.length >> 1])));
+        medW.push(Math.max(BGT_WIDTH_MIN_M, Math.min(BGT_WIDTH_MAX_M, ws[ws.length >> 1])));
         const at = index.classAt(pts[pts.length - 1][0], pts[pts.length - 1][1]);
         lift.push(ROAD_MARK_LIFT.lane + (at !== null && RAISED.has(at) ? raisedLift : 0));
+      }
+      // Smooth the running-median widths symmetrically so flares and mouth transitions taper without sawtooth steps.
+      const wid: number[] = [];
+      for (let idx = 0; idx < medW.length; idx++) {
+        const h = Math.min(STRIP_SMOOTH, idx, medW.length - 1 - idx);
+        let sw = 0, c = 0;
+        for (let q = idx - h; q <= idx + h; q++) { sw += medW[q]; c++; }
+        wid.push(sw / c);
       }
       out.push({ pts, wid, lift, ways: [...new Set(S.slice(a, b + 1).map(q => q.way))] });
     }
@@ -259,20 +295,26 @@ function emit(m: MeshArrays, pts: readonly Vec2[], wid: readonly number[], lift:
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], d = norm([b[0] - a[0], b[1] - a[1]]);
     return [-d[1], d[0]];
   });
-  const row = (i: number): [number, number] => {
+  // Three vertices per row (left, centre, right) cut transverse chord sag/float by 4x so wide strips hug road crowns
+  // and hollows without poking through zebra paint (+6 mm above) or dipping under the asphalt/fietspad surface.
+  const row = (i: number): [number, number, number] => {
     const p = pts[i], h = wid[i] / 2, [nx, ny] = nrm[i];
     const lx = p[0] + nx * h, ly = p[1] + ny * h, rx = p[0] - nx * h, ry = p[1] - ny * h;
-    return [vertex(m, lx, ly, height(lx, ly) + lift[i]), vertex(m, rx, ry, height(rx, ry) + lift[i])];
+    return [
+      vertex(m, lx, ly, height(lx, ly) + lift[i]),
+      vertex(m, p[0], p[1], height(p[0], p[1]) + lift[i]),
+      vertex(m, rx, ry, height(rx, ry) + lift[i]),
+    ];
   };
-  let metres = 0, prev: [number, number] | null = null, prevI = -1;
+  let metres = 0, prev: [number, number, number] | null = null, prevI = -1;
   for (let i = 0; i + 1 < n; i++) {
     const mid: Vec2 = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2];
     if (emits && !emits(mid)) { prev = null; continue; }
     // A corner in a way deck's blend: the survey's own fietspad is drawn there (the strip's corner would climb with the blend).
     if (offLimits && [i, i + 1].some(k => { const p = pts[k], h = wid[k] / 2, [nx, ny] = nrm[k]; return offLimits(p[0] + nx * h, p[1] + ny * h) || offLimits(p[0] - nx * h, p[1] - ny * h); })) { prev = null; continue; }
     const a = prev && prevI === i ? prev : row(i), b = row(i + 1);
-    // a = start (left, right), b = end; CCW seen from above, as drape.ts ribbon.
-    m.indices.push(a[1], b[1], b[0], a[1], b[0], a[0]);
+    // a = start (left, centre, right), b = end; CCW seen from above, as drape.ts ribbon.
+    m.indices.push(a[2], b[2], b[1], a[2], b[1], a[1], a[1], b[1], b[0], a[1], b[0], a[0]);
     metres += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
     prev = b; prevI = i + 1;
   }
