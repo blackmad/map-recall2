@@ -787,6 +787,7 @@ import {buildObaMolenwijk} from './oba-molenwijk-builder';
 import {buildObaGanzenhoef} from './oba-ganzenhoef-builder';
 import {buildObaReigersbos} from './oba-reigersbos-builder';
 import {buildObaBijlmerplein} from './oba-bijlmerplein-builder';
+import {buildDominicuskerk} from './dominicuskerk-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -860,7 +861,7 @@ const SNAP_OPTS=new Map<string,{embed?:number;maxBuried?:number;maxFloat?:number
   // default 2 cm they sat 2.1-2.8 cm off it after quantisation, 221 m2 of tight-band z-fight (2026-10-24, audit-regen review; the
   // accepted 2026-10-13 export audits 1.9 m2, this one 1.9).
   ['allard-pierson',{embed:-.055}]]); // per-model snapOpenings overrides
-const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','de-bijenkorf','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','vredeskerk','scheepvaarthuis','dominicuskerk','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','allard-pierson','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
+const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','de-bijenkorf','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','vredeskerk','scheepvaarthuis','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','allard-pierson','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
 function snapPartOpenings(id:string){
  if(!SNAP_OPENING_IDS.has(id)||process.env.SNAP_SKIP===id)return;
  const positions:number[]=[],indices:number[]=[],triMaterial:number[]=[],names:string[]=[],spans:{g:T.BufferGeometry;from:number}[]=[];
@@ -1284,7 +1285,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['athenaeum','scheltema','haarlemmermeerstation'].includes(id))buildBookshopsStationLandmark(id,w,d,helpers);
     else if(['willet-holthuysen','amsterdam-pipe-museum'].includes(id))buildCanalCollectionLandmark(id,w,d,helpers);
     else if(['groote-museum','artis-library'].includes(id))buildArtisHeritageLandmark(id,w,d,helpers);
-    else if(['dominicuskerk','vredeskerk'].includes(id))buildNeoChurchLandmark(id,w,d,helpers);
+    else if(id==='dominicuskerk')buildDominicuskerk(w,d,helpers);
+    else if(id==='vredeskerk')buildNeoChurchLandmark(id,w,d,helpers);
     else if(['badhuistheater','cinecenter','studiok'].includes(id))buildNeighbourhoodVenueLandmark(id,w,d,helpers);
     else if(id==='lab111')buildLab111(w,d,helpers);
     else if(id==='wg-helmersplantsoen-1-11')buildWgHelmersplantsoen111(w,d,helpers);
