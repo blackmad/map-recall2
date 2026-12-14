@@ -1,0 +1,420 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "heije-40-56",
+ "street": "Jan Pieter Heijestraat",
+ "sources": [
+  {
+   "id": "strip-2024-12-11",
+   "kind": "street-panorama",
+   "capturedAt": "2024-12-11",
+   "image": "staging/block-face/heije-40-56/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Jan Pieter Heijestraat 40A-56: 54-56 as two-axis 1915 brick fronts with white bands and shopfronts; 42A-52A as bellamy-1915-green-tile (all door-left, point-gable right); 40A as two-axis end bay."
+ },
+ "types": [
+  "bellamy-1915-green-tile"
+ ],
+ "houses": [
+  {
+   "pandId": "0363100012571479",
+   "slug": "heije-571479",
+   "address": "Jan Pieter Heijestraat 56",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [
+       3.2,
+       3.1,
+       3.0,
+       2.8
+      ],
+      "windowHead": {
+       "kind": "segmental"
+      },
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e2c26",
+       "fascia": true,
+       "fasciaColour": "#3a3228"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#704a37",
+     "frame": "#e8e4da",
+     "door": "#222420",
+     "stone": "#e4e0d6",
+     "cornice": "#e0dcd2"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "photo-only",
+    "note": "strip 2024-12-11 x 0-199: ground-floor storefront under 3 upper storeys of 2 axes with white bands and 1 dormer"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "paired with 54",
+    "groundFloor": "dark storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice, 1 dormer",
+    "citation": "strip 2024-12-11 x 0-199: 4 storeys (ground + 3 upper), 2 axes, white lintel/sill bands, 1 dormer"
+   }
+  },
+  {
+   "pandId": "0363100012162489",
+   "slug": "heije-162489",
+   "address": "Jan Pieter Heijestraat 54",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [
+       3.2,
+       3.1,
+       3.0,
+       2.8
+      ],
+      "windowHead": {
+       "kind": "segmental"
+      },
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#d8d0be",
+       "fascia": true,
+       "fasciaColour": "#d8d0be"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#704a37",
+     "frame": "#e8e4da",
+     "door": "#2a2822",
+     "stone": "#e4e0d6",
+     "cornice": "#e0dcd2"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": [
+     "bijeenkomstfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "photo-only",
+    "note": "strip 2024-12-11 x 199-360: cream-painted ground-floor shopfront under 3 upper storeys of 2 axes"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "paired with 56",
+    "groundFloor": "cream-painted storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice, 1 dormer",
+    "citation": "strip 2024-12-11 x 199-360: 4 storeys (ground + 3 upper), 2 axes, white lintel/sill bands, 1 dormer"
+   }
+  },
+  {
+   "pandId": "0363100012127322",
+   "slug": "heije-127322",
+   "address": "Jan Pieter Heijestraat 52A",
+   "type": {
+    "type": "bellamy-1915-green-tile",
+    "measuredPalette": {
+     "brick": "#74543e",
+     "evidence": "strip 2024-12-11 x 360-633: warm brown brick"
+    },
+    "crown": "point-gable"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 360-633: double green door left, paired windows right"
+   },
+   "rhythm": {
+    "citation": "strip 2024-12-11 x 360-633: bellamy-1915-green-tile, door left, point-gable over right pair"
+   }
+  },
+  {
+   "pandId": "0363100012147904",
+   "slug": "heije-147904",
+   "address": "Jan Pieter Heijestraat 50A",
+   "type": {
+    "type": "bellamy-1915-green-tile",
+    "measuredPalette": {
+     "brick": "#74543e",
+     "evidence": "strip 2024-12-11 x 633-874: warm brown brick"
+    },
+    "crown": "point-gable"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 633-874: double green door left, paired windows right"
+   },
+   "rhythm": {
+    "citation": "strip 2024-12-11 x 633-874: bellamy-1915-green-tile, door left, point-gable over right pair"
+   }
+  },
+  {
+   "pandId": "0363100012109054",
+   "slug": "heije-109054",
+   "address": "Jan Pieter Heijestraat 48A",
+   "type": {
+    "type": "bellamy-1915-green-tile",
+    "measuredPalette": {
+     "brick": "#74543e",
+     "evidence": "strip 2024-12-11 x 874-1118: warm brown brick"
+    },
+    "crown": "point-gable"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 874-1118: double green door left, paired windows right"
+   },
+   "rhythm": {
+    "citation": "strip 2024-12-11 x 874-1118: bellamy-1915-green-tile, door left, point-gable over right pair"
+   }
+  },
+  {
+   "pandId": "0363100012147847",
+   "slug": "heije-147847",
+   "address": "Jan Pieter Heijestraat 46A",
+   "type": {
+    "type": "bellamy-1915-green-tile",
+    "measuredPalette": {
+     "brick": "#74543e",
+     "evidence": "strip 2024-12-11 x 1118-1342: warm brown brick"
+    },
+    "crown": "point-gable"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 1118-1342: double green door left, paired windows right"
+   },
+   "rhythm": {
+    "citation": "strip 2024-12-11 x 1118-1342: bellamy-1915-green-tile, door left, point-gable over right pair"
+   }
+  },
+  {
+   "pandId": "0363100012065334",
+   "slug": "heije-065334",
+   "address": "Jan Pieter Heijestraat 44A",
+   "type": {
+    "type": "bellamy-1915-green-tile",
+    "measuredPalette": {
+     "brick": "#74543e",
+     "evidence": "strip 2024-12-11 x 1342-1556: warm brown brick"
+    },
+    "crown": "point-gable"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 1342-1556: double green door left, paired windows right"
+   },
+   "rhythm": {
+    "citation": "strip 2024-12-11 x 1342-1556: bellamy-1915-green-tile, door left, point-gable over right pair"
+   }
+  },
+  {
+   "pandId": "0363100012073446",
+   "slug": "heije-073446",
+   "address": "Jan Pieter Heijestraat 42A",
+   "type": {
+    "type": "bellamy-1915-green-tile",
+    "measuredPalette": {
+     "brick": "#85624c",
+     "evidence": "strip 2024-12-11 x 1556-1810: lighter warm brown brick"
+    },
+    "crown": "point-gable"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 1556-1810: double green door left, paired windows right"
+   },
+   "rhythm": {
+    "citation": "strip 2024-12-11 x 1556-1810: bellamy-1915-green-tile, door left, point-gable over right pair"
+   }
+  },
+  {
+   "pandId": "0363100012064006",
+   "slug": "heije-064006",
+   "address": "Jan Pieter Heijestraat 40A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "small-over-one",
+      "bays": 2,
+      "bayWidths": [
+       0.85,
+       1.25
+      ],
+      "storeys": 4,
+      "storeyHeights": [
+       3.2,
+       3.1,
+       3.0,
+       2.8
+      ],
+      "windowHeights": [
+       0.58,
+       0.7,
+       0.65,
+       0.55
+      ],
+      "tilePanels": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "colour": "#4f8a70",
+       "place": "sills",
+       "axes": [
+        0
+       ],
+       "count": 3,
+       "courses": false
+      },
+      "dormers": 0,
+      "partyClip": true
+     }
+    ],
+    "palette": {
+     "brick": "#87644e",
+     "frame": "#efefe9",
+     "door": "#1f3026",
+     "stone": "#e4e2da",
+     "cornice": "#e0ded4"
+    },
+    "roof": {
+     "material": "red-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 1810-1959: two-axis end bay of the 1915 terrace, door left, tall window right"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: door + 1 | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "end bay of the 1915 terrace",
+    "groundFloor": "door left, tall window right",
+    "signage": "none",
+    "roofline": "simple cornice, 1 dormer",
+    "citation": "strip 2024-12-11 x 1810-1959: 4 storeys, 2 axes, stair bay left, flat cornice"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {
+    "pands": [
+     "0363100012571479",
+     "0363100012162489"
+    ],
+    "evidence": "strip 2024-12-11 x 0-360: matching 1915 two-axis fronts at the same cornice height"
+   },
+   {
+    "pands": [
+     "0363100012127322",
+     "0363100012147904",
+     "0363100012109054",
+     "0363100012147847",
+     "0363100012065334",
+     "0363100012073446",
+     "0363100012064006"
+    ],
+    "evidence": "strip 2024-12-11 x 360-1959: continuous 1915 green-tile terrace cornice line"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 30,
+   "evidence": "strip 2024-12-11 shows sky above the gables and cornices"
+  }
+ }
+}

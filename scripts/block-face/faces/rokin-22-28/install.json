@@ -1,0 +1,486 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "rokin-22-28",
+ "chunks": [
+  {
+   "seq": 275,
+   "entry": {
+    "id": "chunk-face-rokin-22-28",
+    "category": "street-survey",
+    "name": "face-rokin-22-28",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rokin-22-28.glb?asset=ee7f8df5db5db82f",
+    "sha256": "ee7f8df5db5db82fa56a061dc5017d70ac65c91ace74649dc18343bc2dd35e7b",
+    "bytes": 184972,
+    "triangles": 6040,
+    "primitives": 32,
+    "instance": {
+     "anchor": [
+      4.8926502379942685,
+      52.371712353035164
+     ],
+     "northOffsetDegrees": 273.7948,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -11.594,
+      0,
+      -20.14
+     ],
+     "max": [
+      11.27,
+      21.695,
+      0.497
+     ]
+    },
+    "height": 21.695,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012253866",
+     "NL.IMBAG.Pand.0363100012253931",
+     "NL.IMBAG.Pand.0363100012175351",
+     "NL.IMBAG.Pand.0363100012175348"
+    ],
+    "replaces": [
+     "ordinary-0363100012253866",
+     "ordinary-0363100012253931",
+     "ordinary-0363100012175351",
+     "ordinary-0363100012175348"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.892645,
+         52.3716628
+        ],
+        [
+         4.8923884,
+         52.3716696
+        ],
+        [
+         4.8923814,
+         52.3716189
+        ],
+        [
+         4.8926365,
+         52.3716087
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8924201,
+         52.3717192
+        ],
+        [
+         4.8924183,
+         52.3716927
+        ],
+        [
+         4.8923777,
+         52.3716938
+        ],
+        [
+         4.8923761,
+         52.3716699
+        ],
+        [
+         4.892645,
+         52.3716628
+        ],
+        [
+         4.8926521,
+         52.3717168
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8926562,
+         52.3717587
+        ],
+        [
+         4.8923592,
+         52.3717617
+        ],
+        [
+         4.8923564,
+         52.3717198
+        ],
+        [
+         4.8926521,
+         52.3717168
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8925006,
+         52.3718123
+        ],
+        [
+         4.8924332,
+         52.3718126
+        ],
+        [
+         4.8924297,
+         52.371761
+        ],
+        [
+         4.8926562,
+         52.3717587
+        ],
+        [
+         4.8926563,
+         52.3717628
+        ],
+        [
+         4.8926439,
+         52.371763
+        ],
+        [
+         4.8926444,
+         52.3717726
+        ],
+        [
+         4.8926568,
+         52.3717723
+        ],
+        [
+         4.8926589,
+         52.3718135
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "rokin-253866",
+      "pandId": "0363100012253866",
+      "buildingId": "NL.IMBAG.Pand.0363100012253866",
+      "address": "Rokin 28",
+      "frontage": {
+       "x0": -11.569,
+       "x1": -5.52,
+       "widthM": 6.048
+      },
+      "bounds": {
+       "min": [
+        -11.594,
+        0,
+        -17.614
+       ],
+       "max": [
+        -5.52,
+        21.695,
+        0.183
+       ]
+      },
+      "triangles": 1315,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 62
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 648
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 146
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 210
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "rokin-253931",
+      "pandId": "0363100012253931",
+      "buildingId": "NL.IMBAG.Pand.0363100012253931",
+      "address": "Rokin 26",
+      "frontage": {
+       "x0": -5.52,
+       "x1": 0.503,
+       "widthM": 6.024
+      },
+      "bounds": {
+       "min": [
+        -5.952,
+        0,
+        -18.398
+       ],
+       "max": [
+        0.503,
+        20.242,
+        0.497
+       ]
+      },
+      "triangles": 1779,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 456
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 704
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 98
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 104
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 210,
+        "triangleCount": 158
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "rokin-175351",
+      "pandId": "0363100012175351",
+      "buildingId": "NL.IMBAG.Pand.0363100012175351",
+      "address": "Rokin 24",
+      "frontage": {
+       "x0": 0.503,
+       "x1": 5.17,
+       "widthM": 4.667
+      },
+      "bounds": {
+       "min": [
+        -0.499,
+        0,
+        -20.14
+       ],
+       "max": [
+        5.173,
+        16.87,
+        0.497
+       ]
+      },
+      "triangles": 1742,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 139
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 312
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 948
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 92
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 26
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 368,
+        "triangleCount": 170
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 6,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 1,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 2,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "rokin-175348",
+      "pandId": "0363100012175348",
+      "buildingId": "NL.IMBAG.Pand.0363100012175348",
+      "address": "Rokin 22",
+      "frontage": {
+       "x0": 5.17,
+       "x1": 11.263,
+       "widthM": 6.093
+      },
+      "bounds": {
+       "min": [
+        4.402,
+        0,
+        -15.517
+       ],
+       "max": [
+        11.27,
+        16.446,
+        0.236
+       ]
+      },
+      "triangles": 1204,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 948,
+        "triangleCount": 688
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 92
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 26,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 538,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 8,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 7,
+        "triangleCount": 4
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

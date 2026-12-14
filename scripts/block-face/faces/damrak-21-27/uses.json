@@ -1,0 +1,401 @@
+{
+ "street": "Damrak",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178317",
+   "addresses": [
+    "Damrak 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 26-H",
+     "use": "kantoorfunctie",
+     "areaM2": 455,
+     "bagId": "0363010000614621"
+    },
+    {
+     "address": "Damrak 26-1",
+     "use": "kantoorfunctie",
+     "areaM2": 314,
+     "bagId": "0363010000614622"
+    },
+    {
+     "address": "Damrak 26",
+     "use": "winkelfunctie",
+     "areaM2": 400,
+     "bagId": "0363010012074705"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212536375,
+     "lngLat": [
+      4.8968913,
+      52.376286
+     ],
+     "tags": {
+      "name": "Tours & Tickets",
+      "shop": "ticket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178241",
+   "addresses": [
+    "Damrak 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 25",
+     "use": "winkelfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000945210"
+    },
+    {
+     "address": "Damrak 25",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012074704"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251147171,
+     "lngLat": [
+      4.8969676,
+      52.3763472
+     ],
+     "tags": {
+      "information": "office",
+      "name": "Lindbergh",
+      "tourism": "information"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721771802,
+     "lngLat": [
+      4.8969586,
+      52.3763349
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25",
+      "addr:postcode": "1012LJ",
+      "addr:street": "Damrak",
+      "branch": "Amsterdam Damrak",
+      "brand": "Jamin",
+      "brand:website": "https://jamin.nl",
+      "brand:wikidata": "Q2291848",
+      "email": "damrak@dejamin.nl",
+      "name": "Jamin",
+      "opening_hours": "Mo-Sa 09:00-17:00",
+      "phone": "+31 20 8202901",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://jamin.nl/winkel/amsterdam-damrak/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178242",
+   "addresses": [
+    "Damrak 24A",
+    "Damrak 24B",
+    "Damrak 24C",
+    "Damrak 24D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 24A",
+     "use": "winkelfunctie",
+     "areaM2": 306,
+     "bagId": "0363010000614615"
+    },
+    {
+     "address": "Damrak 24B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000614616"
+    },
+    {
+     "address": "Damrak 24C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000614617"
+    },
+    {
+     "address": "Damrak 24D",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000614618"
+    },
+    {
+     "address": "Nieuwendijk 101-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000752257"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3458361036,
+     "lngLat": [
+      4.8964473,
+      52.3765654
+     ],
+     "tags": {
+      "name": "Chaplin",
+      "shop": "jewelry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212544091,
+     "lngLat": [
+      4.897032,
+      52.3763764
+     ],
+     "tags": {
+      "name": "Holland Experience",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178244",
+   "addresses": [
+    "Damrak 23A",
+    "Damrak 23B",
+    "Damrak 23D",
+    "Damrak 23E",
+    "Damrak 23F",
+    "Damrak 23G",
+    "Damrak 23C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 23A",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001028163"
+    },
+    {
+     "address": "Damrak 23B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001028164"
+    },
+    {
+     "address": "Damrak 23D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001028166"
+    },
+    {
+     "address": "Damrak 23E",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001028167"
+    },
+    {
+     "address": "Damrak 23F",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001028168"
+    },
+    {
+     "address": "Damrak 23G",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001028169"
+    },
+    {
+     "address": "Damrak 23C",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010001028165"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212536384,
+     "lngLat": [
+      4.8971126,
+      52.3764122
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1012LJ",
+      "addr:street": "Damrak",
+      "name": "Damrak Supermarket",
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170948",
+   "addresses": [
+    "Damrak 20A",
+    "Damrak 20B",
+    "Damrak 20C",
+    "Damrak 20D",
+    "Damrak 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 20A",
+     "use": "kantoorfunctie",
+     "areaM2": 290,
+     "bagId": "0363010001008167"
+    },
+    {
+     "address": "Damrak 20B",
+     "use": "kantoorfunctie",
+     "areaM2": 270,
+     "bagId": "0363010001008168"
+    },
+    {
+     "address": "Damrak 20C",
+     "use": "kantoorfunctie",
+     "areaM2": 288,
+     "bagId": "0363010001008169"
+    },
+    {
+     "address": "Damrak 20D",
+     "use": "kantoorfunctie",
+     "areaM2": 250,
+     "bagId": "0363010001008170"
+    },
+    {
+     "address": "Damrak 21",
+     "use": "winkelfunctie",
+     "areaM2": 644,
+     "bagId": "0363010001008171"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251147170,
+     "lngLat": [
+      4.8972749,
+      52.3765815
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "18",
+      "addr:postcode": "1012LH",
+      "addr:street": "Damrak",
+      "charge": "10 EUR",
+      "contact:instagram": "sexmuseum_amsterdam",
+      "email": "info.sexmuseumamsterdam@gmail.com",
+      "fee": "yes",
+      "min_age": "16",
+      "name": "Venustempel Sexmuseum",
+      "name:en": "Sexmuseum",
+      "name:he": "מוזיאון הסקס",
+      "name:nl": "Venustempel Sexmuseum",
+      "name:ru": "Музей секса",
+      "name:zh": "性博物館",
+      "opening_hours": "Mo-Su 10:00-18:00",
+      "phone": "+31 20 622 8376",
+      "toilets:wheelchair": "no",
+      "tourism": "museum",
+      "website": "https://sexmuseumamsterdam.nl/",
+      "wheelchair": "no",
+      "wikidata": "Q3329876",
+      "wikimedia_commons": "Category:Sexmuseum Amsterdam",
+      "wikipedia": "nl:Sexmuseum"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "node",
+     "id": 2721771496,
+     "lngLat": [
+      4.8972206,
+      52.3765427
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1012LH",
+      "addr:street": "Damrak",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Pastabar",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    },
+    {
+     "type": "node",
+     "id": 2721771705,
+     "lngLat": [
+      4.8971761,
+      52.3765067
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012LH",
+      "addr:street": "Damrak",
+      "name": "Amsterdam Experience",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

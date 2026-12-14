@@ -41,6 +41,7 @@
      "timestamp": "2023-01-12T10:22:09.795350Z",
      "distanceM": 5.6,
      "obliquityDeg": 8.2,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -48,6 +49,7 @@
      "timestamp": "2023-01-12T10:22:07.800330Z",
      "distanceM": 7,
      "obliquityDeg": 31.1,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -68,6 +70,7 @@
      "timestamp": "2023-01-12T10:22:10.885330Z",
      "distanceM": 5.5,
      "obliquityDeg": 2.8,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -75,6 +78,7 @@
      "timestamp": "2023-01-12T10:22:09.795350Z",
      "distanceM": 7,
      "obliquityDeg": 38.7,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -82,6 +86,7 @@
      "timestamp": "2023-01-12T10:22:11.930280Z",
      "distanceM": 7.4,
      "obliquityDeg": 41.6,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -102,6 +107,7 @@
      "timestamp": "2023-01-12T10:22:11.930280Z",
      "distanceM": 5.6,
      "obliquityDeg": 4.3,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -109,6 +115,7 @@
      "timestamp": "2023-01-12T10:21:44.275500Z",
      "distanceM": 5.4,
      "obliquityDeg": 31,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -116,6 +123,7 @@
      "timestamp": "2023-01-12T10:22:10.885330Z",
      "distanceM": 7.5,
      "obliquityDeg": 43,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -136,6 +144,7 @@
      "timestamp": "2023-01-12T10:22:12.995300Z",
      "distanceM": 5.7,
      "obliquityDeg": 8.9,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -143,6 +152,7 @@
      "timestamp": "2023-01-12T10:21:42.875500Z",
      "distanceM": 6.5,
      "obliquityDeg": 21.5,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -150,6 +160,7 @@
      "timestamp": "2023-01-12T10:21:40.980530Z",
      "distanceM": 10.5,
      "obliquityDeg": 40.1,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -174,6 +185,12 @@
   "2019-04-30": 2,
   "2020-05-11": 1,
   "2023-01-10": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
  },
  "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
  "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"

@@ -1,0 +1,204 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253924",
+   "addresses": [
+    "Kalverstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 1",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000696734"
+    },
+    {
+     "address": "Kromelleboogsteeg 7",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001019921"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14109859519,
+     "lngLat": [
+      4.8921457,
+      52.3725049
+     ],
+     "tags": {
+      "name": "Tissot",
+      "shop": "watches"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175380",
+   "addresses": [
+    "Kalverstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 3",
+     "use": "winkelfunctie",
+     "areaM2": 870,
+     "bagId": "0363010000696736"
+    },
+    {
+     "address": "Kromelleboogsteeg 5",
+     "use": "winkelfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000965750"
+    },
+    {
+     "address": "Kromelleboogsteeg 5C",
+     "use": "kantoorfunctie",
+     "areaM2": 176,
+     "bagId": "0363010012592014"
+    },
+    {
+     "address": "Kromelleboogsteeg 5",
+     "use": "winkelfunctie",
+     "areaM2": 365,
+     "bagId": "0363010012592013"
+    },
+    {
+     "address": "Kromelleboogsteeg 5D",
+     "use": "kantoorfunctie",
+     "areaM2": 170,
+     "bagId": "0363010012592015"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000643,
+     "lngLat": [
+      4.8921262,
+      52.3724591
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "check_date:opening_hours": "2026-08-21",
+      "name": "American Eagle",
+      "opening_hours:signed": "no",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175379",
+   "addresses": [
+    "Kalverstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 7",
+     "use": "winkelfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000696739"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001415,
+     "lngLat": [
+      4.8921272,
+      52.3723692
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "brand": "Kapten & Son",
+      "check_date": "2026-08-21",
+      "check_date:opening_hours": "2026-08-21",
+      "name": "Kapten & Son",
+      "opening_hours:signed": "no",
+      "shop": "bag"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175385",
+   "addresses": [
+    "Kalverstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 292,
+     "bagId": "0363010000696741"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001501,
+     "lngLat": [
+      4.8921277,
+      52.3723243
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "name": "Elbenwald",
+      "opening_hours": "Mo 11:00-20:00; Tu,We,Fr,Sa 10:00-20:00; Th 10:00-21:00; Su 11:00-19:00",
+      "shop": "anime",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 14109854475,
+     "lngLat": [
+      4.892067,
+      52.372312
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.9
+    }
+   ]
+  }
+ ]
+}

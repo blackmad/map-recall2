@@ -1,0 +1,201 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "damrak-31-32",
+ "street": "Damrak",
+ "sources": [
+  {
+   "id": "strip-2022-06-23",
+   "kind": "street-panorama",
+   "capturedAt": "2022-06-23",
+   "image": "staging/block-face/damrak-31-32/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 2,
+  "note": "Damrak 31-32: 32 is a 4-storey 3-bay dark plum-brown brick commercial front with centre balcony and flat-topped frieze parapet; 31 is a 5-storey 2-unequal-bay cream front with flat roof and Marco Polo awning."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012178311",
+   "slug": "damrak-178311",
+   "address": "Damrak 32",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Damrak",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.6, 3.6, 3.7],
+      "windowHeights": [0.60, 0.70, 0.70, 0.70],
+      "windowSurround": "sill",
+      "windowHead": {
+       "kind": "round",
+       "storeys": [3],
+       "archRing": {"colour": "wall", "style": "solid"}
+      },
+      "balconies": {
+       "storeys": [2],
+       "bays": [1],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "doorBay": null,
+      "shopfront": {
+       "colour": "#222224",
+       "entrance": "none",
+       "displayWindows": 1,
+       "fascia": true,
+       "fasciaColour": "#1e1e20",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#242426"
+       },
+       "sign": {
+        "text": "ALLSTARS",
+        "textColour": "#f2efe8",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#b2a094",
+     "frame": "#eae8e2",
+     "door": "#2a2824",
+     "stone": "#e4dfd4",
+     "cornice": "#e0dbd0"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Allstars",
+    "category": "amenity=restaurant",
+    "osm": {"type": "node", "id": 4212536383, "name": "Allstars", "tags": "amenity=restaurant"},
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2022-06-23",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-06-23: black awning storefront right 2 bays, hotel entrance door left bay"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay upper facade with centre balcony",
+    "groundFloor": "black storefront and awning on bays 1-2, hotel door left bay 0",
+    "signage": "dark fascia",
+    "roofline": "frieze cornice parapet",
+    "citation": "strip 2022-06-23: 4 storeys, 3 bays, plum-brown brick, centre balcony storey 2, frieze parapet",
+    "photoRows": [1, 3, 3, 3],
+    "photoGables": 0,
+    "schemaLimits": ["arched top-storey brick niches and stepped side piers on Damrak 32 frieze parapet"]
+   }
+  },
+  {
+   "pandId": "0363100012178319",
+   "slug": "damrak-178319",
+   "address": "Damrak 31",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Damrak",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "casement-pair",
+      "axisWindows": {"1": "plain"},
+      "bays": 2,
+      "bayWidths": [1.55, 0.75],
+      "storeys": 5,
+      "storeyHeights": [3.6, 3.8, 3.8, 3.8, 3.8],
+      "windowHeights": [0.65, 0.70, 0.72, 0.72, 0.68],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+       "shopfront": {
+        "colour": "#e2ded4",
+        "entrance": "right",
+        "displayWindows": 1,
+        "fascia": true,
+        "fasciaColour": "#d8d4c8",
+        "awning": {
+         "style": "fabric-straight",
+         "colour": "#b8342a"
+        },
+        "sign": {
+         "text": "MARCO POLO",
+         "textColour": "#f2efe8",
+         "mount": "awning"
+        }
+       }
+      }
+     ],
+     "palette": {
+      "brick": "#e2c79a",
+      "wallMaterial": "stucco",
+      "frame": "#e8e6de",
+      "door": "#2a2824",
+      "stone": "#8c8a84",
+      "cornice": "#6c6a64"
+     },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Marco Polo",
+    "category": "amenity=restaurant",
+    "osm": {"type": "node", "id": 2721772061, "name": "Marco Polo", "tags": "amenity=restaurant"},
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2022-06-23",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-06-23: red awning Marco Polo left bay, entrance door right bay"
+   },
+   "rhythm": {
+    "bays": "2 unequal axes (wide left, narrow right)",
+    "windowsPerStorey": "ground: shop + door | 1: 2 | 2: 2 | 3: 2 | 4: 2",
+    "symmetry": "asymmetric 2-bay grid",
+    "groundFloor": "white shopfront with red awning on left bay, side door right bay",
+    "signage": "red awning",
+    "roofline": "flat parapet cornice",
+    "citation": "strip 2022-06-23: 5 storeys, 2 unequal bays, cream-beige rendered/brick front, flat roof",
+    "photoRows": [1, 2, 2, 2, 2],
+    "photoGables": 0,
+    "schemaLimits": ["yellow spandrel panels and dark grey vertical pier bands on Damrak 31"]
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012178311", "stripRow": 335, "evidence": "strip 2022-06-23 row 335 (14.42 m): flat parapet top"},
+   {"pand": "0363100012178319", "stripRow": 132, "evidence": "strip 2022-06-23 row 132 (19.50 m): flat parapet top"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 25,
+   "evidence": "strip 2022-06-23 shows sky above Damrak 32 frieze parapet and Damrak 31 flat parapet"
+  }
+ }
+}

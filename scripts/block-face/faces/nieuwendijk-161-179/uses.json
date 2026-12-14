@@ -1,0 +1,244 @@
+{
+ "street": "Nieuwendijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179706",
+   "addresses": [
+    "Nieuwendijk 161"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 161",
+     "use": "winkelfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000752332"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771426,
+     "lngLat": [
+      4.894957,
+      52.3754009
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "161",
+      "addr:postcode": "1012ME",
+      "addr:street": "Nieuwendijk",
+      "name": "Farlys",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179705",
+   "addresses": [
+    "Nieuwendijk 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 163",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000752333"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1894994043,
+     "lngLat": [
+      4.8947456,
+      52.3753742
+     ],
+     "tags": {
+      "bicycle": "yes",
+      "hiking": "yes",
+      "information": "guidepost",
+      "name": "Nieuwendijk",
+      "note": "Information sign displays a QR code and short URL for this location on the IJdijken cycle & hiking route",
+      "note:url": "URL requires mobile User-Agent",
+      "tourism": "information",
+      "url": "http://onh.nl/ndijk",
+      "website": "http://www.ijdijkenroute.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "node",
+     "id": 2721771427,
+     "lngLat": [
+      4.8948988,
+      52.3753467
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "163",
+      "addr:postcode": "1012ME",
+      "addr:street": "Nieuwendijk",
+      "name": "Schouten Juwelier",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179704",
+   "addresses": [
+    "Nieuwendijk 165"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 165",
+     "use": "winkelfunctie",
+     "areaM2": 276,
+     "bagId": "0363010000752335"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1894994043,
+     "lngLat": [
+      4.8947456,
+      52.3753742
+     ],
+     "tags": {
+      "bicycle": "yes",
+      "hiking": "yes",
+      "information": "guidepost",
+      "name": "Nieuwendijk",
+      "note": "Information sign displays a QR code and short URL for this location on the IJdijken cycle & hiking route",
+      "note:url": "URL requires mobile User-Agent",
+      "tourism": "information",
+      "url": "http://onh.nl/ndijk",
+      "website": "http://www.ijdijkenroute.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "node",
+     "id": 2721771428,
+     "lngLat": [
+      4.8948552,
+      52.3753106
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "165",
+      "addr:postcode": "1012ME",
+      "addr:street": "Nieuwendijk",
+      "name": "Candle Palace",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179703",
+   "addresses": [
+    "Nieuwendijk 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwendijk 167",
+     "use": "winkelfunctie",
+     "areaM2": 225,
+     "bagId": "0363010000752337"
+    },
+    {
+     "address": "Onze Lieve Vrouwesteeg 6",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000946670"
+    },
+    {
+     "address": "Onze Lieve Vrouwesteeg 8",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000946672"
+    },
+    {
+     "address": "Onze Lieve Vrouwesteeg 10",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000946673"
+    },
+    {
+     "address": "Onze Lieve Vrouwesteeg 12",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000946674"
+    },
+    {
+     "address": "Onze Lieve Vrouwesteeg 14",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000946675"
+    },
+    {
+     "address": "Onze Lieve Vrouwesteeg 16",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000946676"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721771429,
+     "lngLat": [
+      4.8948262,
+      52.3752745
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "167",
+      "addr:postcode": "1012ME",
+      "addr:street": "Nieuwendijk",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

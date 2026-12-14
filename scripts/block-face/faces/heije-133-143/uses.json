@@ -1,0 +1,251 @@
+{
+ "street": "Jan Pieter Heijestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012160041",
+   "addresses": [
+    "Jan Pieter Heijestraat 133",
+    "Jan Pieter Heijestraat 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 133-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000686289"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1697854980,
+     "lngLat": [
+      4.8647878,
+      52.3619134
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date": "2025-09-13",
+      "recycling:paper": "yes",
+      "recycling:waste": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "node",
+     "id": 4794966821,
+     "lngLat": [
+      4.8647467,
+      52.3618546
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "133-135",
+      "addr:postcode": "1054ME",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "pub",
+      "check_date": "2025-01-04",
+      "email": "info@cafequelle.nl",
+      "indoor_seating": "yes",
+      "name": "Café Quelle",
+      "name:nl": "Café Quelle",
+      "opening_hours": "PH,Mo-Su 14:00-20:00",
+      "outdoor_seating": "yes",
+      "payment:cash": "yes",
+      "phone": "+31 20 618 1530",
+      "website": "http://cafequelle.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161014",
+   "addresses": [
+    "Jan Pieter Heijestraat 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 137-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000686307"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4794954022,
+     "lngLat": [
+      4.8648327,
+      52.3617211
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "137",
+      "addr:postcode": "1054MG",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "restaurant",
+      "cuisine": "ramen",
+      "name": "Betsu Bara",
+      "outdoor_seating": "no",
+      "website": "https://betsubara.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161300",
+   "addresses": [
+    "Jan Pieter Heijestraat 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 139-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000686314"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4899547525,
+     "lngLat": [
+      4.8648545,
+      52.3616773
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "139",
+      "addr:postcode": "1054MG",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "restaurant",
+      "changing_table": "no",
+      "check_date": "2025-03-10",
+      "cuisine": "italian",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "email": "damiano139@hotmail.com",
+      "indoor_seating": "yes",
+      "name": "Da Damiano",
+      "name:nl": "Da Damiano",
+      "opening_hours": "Tu-Su 16:00-23:00",
+      "outdoor_seating": "yes",
+      "payment:cash": "yes",
+      "phone": "+31 20 685 0795",
+      "toilets": "yes",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012235951",
+   "addresses": [
+    "Jan Pieter Heijestraat 141",
+    "Jan Pieter Heijestraat 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brederodestraat 68-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000595700"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 141-H",
+     "use": "winkelfunctie",
+     "areaM2": 226,
+     "bagId": "0363010000686321"
+    },
+    {
+     "address": "Jan Pieter Heijestraat 143",
+     "use": "winkelfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000686328"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4796174422,
+     "lngLat": [
+      4.8649429,
+      52.3615463
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "141",
+      "addr:postcode": "1054MG",
+      "addr:street": "Jan Pieter Heijestraat",
+      "brand": "STACH",
+      "brand:wikidata": "Q124807442",
+      "check_date": "2025-07-29",
+      "name": "STACH",
+      "opening_hours": "Mo-Fr 07:30-22:00; Sa-Su 08:30-22:00",
+      "shop": "deli",
+      "website": "https://stach-food.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1479216912,
+     "lngLat": [
+      4.8647816,
+      52.3615911
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "parallel",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "way",
+     "id": 1479216912,
+     "lngLat": [
+      4.8647816,
+      52.3615911
+     ],
+     "tags": {
+      "amenity": "parking",
+      "orientation": "parallel",
+      "parking": "street_side"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  }
+ ]
+}

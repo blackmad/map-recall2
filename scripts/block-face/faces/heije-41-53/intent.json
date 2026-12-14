@@ -1,0 +1,295 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "heije-41-53",
+ "street": "Jan Pieter Heijestraat",
+ "sources": [
+  {
+   "id": "strip-2024-12-11",
+   "kind": "street-panorama",
+   "capturedAt": "2024-12-11",
+   "image": "staging/block-face/heije-41-53/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Jan Pieter Heijestraat 41-53: 41 as 2-axis end bay; 43-47 as 8-axis symmetric 1915 block; 49, 51, 53 as bellamy-1915-green-tile."
+ },
+ "types": [
+  "bellamy-1915-green-tile"
+ ],
+ "houses": [
+  {
+   "pandId": "0363100012145336",
+   "slug": "heije-145336",
+   "address": "Jan Pieter Heijestraat 41",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 1,
+      "windows": "small-over-one",
+      "bays": 2,
+      "bayWidths": [
+       1.25,
+       0.85
+      ],
+      "storeys": 4,
+      "storeyHeights": [
+       3.2,
+       3.1,
+       3.0,
+       2.8
+      ],
+      "windowHeights": [
+       0.58,
+       0.7,
+       0.65,
+       0.55
+      ],
+      "tilePanels": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "colour": "#4f8a70",
+       "place": "sills",
+       "axes": [
+        1
+       ],
+       "count": 3,
+       "courses": false
+      },
+      "dormers": 0,
+      "partyClip": true
+     }
+    ],
+    "palette": {
+     "brick": "#574230",
+     "frame": "#eeeeea",
+     "door": "#1f3026",
+     "stone": "#e4e2da",
+     "cornice": "#e0ded4"
+    },
+    "roof": {
+     "material": "red-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 0-178: 2-axis end bay, tall window left, double green door right"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: 1 + door | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "end bay of the 1915 terrace",
+    "groundFloor": "tall window left, double door right",
+    "signage": "none",
+    "roofline": "simple cornice",
+    "citation": "strip 2024-12-11 x 0-178: 4 storeys, 2 axes, stair bay right"
+   }
+  },
+  {
+   "pandId": "0363100012237047",
+   "slug": "heije-237047",
+   "address": "Jan Pieter Heijestraat 43",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 3,
+      "windows": "small-over-one",
+      "bays": 8,
+      "bayWidths": [
+       1.0,
+       1.0,
+       0.85,
+       1.1,
+       1.1,
+       0.85,
+       1.0,
+       1.0
+      ],
+      "storeys": 4,
+      "storeyHeights": [
+       3.2,
+       3.1,
+       3.0,
+       2.8
+      ],
+      "windowHeights": [
+       0.58,
+       0.7,
+       0.65,
+       0.55
+      ],
+      "tilePanels": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "colour": "#4f8a70",
+       "place": "sills",
+       "axes": [
+        2,
+        5
+       ],
+       "count": 3,
+       "courses": false
+      },
+      "dormers": 2,
+      "dormerStyle": "plain",
+      "roofFront": "mansard",
+      "partyClip": true
+     }
+    ],
+    "palette": {
+     "brick": "#574230",
+     "frame": "#eeeeea",
+     "door": "#1f3026",
+     "stone": "#e4e2da",
+     "cornice": "#e0ded4"
+    },
+    "roof": {
+     "material": "red-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 178-819: 8-axis symmetric 1915 block with central gateway and flanking stair bays"
+   },
+   "rhythm": {
+    "bays": "8 window axes",
+    "windowsPerStorey": "ground: 2 + door + gateway + door + 2 | 1: 8 | 2: 8 | 3: 8",
+    "symmetry": "symmetric about central gateway",
+    "groundFloor": "central arched gateway flanked by stair doors and paired windows",
+    "signage": "none",
+    "roofline": "cornice with flanking gables and raised centre",
+    "citation": "strip 2024-12-11 x 178-819: 4 storeys, 8 symmetric axes"
+   }
+  },
+  {
+   "pandId": "0363100012109543",
+   "slug": "heije-109543",
+   "address": "Jan Pieter Heijestraat 49",
+   "type": {
+    "type": "bellamy-1915-green-tile",
+    "mirror": true,
+    "measuredPalette": {
+     "brick": "#56412f",
+     "evidence": "strip 2024-12-11 x 819-1087: warm brown brick"
+    },
+    "crown": "point-gable"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 819-1087: bellamy-1915-green-tile mirrored (pair left, door right)"
+   },
+   "rhythm": {
+    "citation": "strip 2024-12-11 x 819-1087: bellamy-1915-green-tile mirrored"
+   }
+  },
+  {
+   "pandId": "0363100012128983",
+   "slug": "heije-128983",
+   "address": "Jan Pieter Heijestraat 51",
+   "type": {
+    "type": "bellamy-1915-green-tile",
+    "measuredPalette": {
+     "brick": "#56412f",
+     "evidence": "strip 2024-12-11 x 1088-1321: warm brown brick"
+    },
+    "crown": "point-gable"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 1088-1321: bellamy-1915-green-tile (door left, pair right)"
+   },
+   "rhythm": {
+    "citation": "strip 2024-12-11 x 1088-1321: bellamy-1915-green-tile"
+   }
+  },
+  {
+   "pandId": "0363100012117355",
+   "slug": "heije-117355",
+   "address": "Jan Pieter Heijestraat 53",
+   "type": {
+    "type": "bellamy-1915-green-tile",
+    "mirror": true,
+    "measuredPalette": {
+     "brick": "#56412f",
+     "evidence": "strip 2024-12-11 x 1321-1564: warm brown brick"
+    },
+    "crown": "point-gable"
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-11",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-11 x 1321-1564: bellamy-1915-green-tile mirrored (pair left, door right)"
+   },
+   "rhythm": {
+    "citation": "strip 2024-12-11 x 1321-1564: bellamy-1915-green-tile mirrored"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {
+    "pands": [
+     "0363100012145336",
+     "0363100012237047",
+     "0363100012109543",
+     "0363100012128983",
+     "0363100012117355"
+    ],
+    "evidence": "strip 2024-12-11: continuous 1915 green-tile terrace cornice line"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 30,
+   "evidence": "strip 2024-12-11 shows sky above the gables and cornices"
+  }
+ }
+}

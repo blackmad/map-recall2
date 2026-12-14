@@ -1,0 +1,977 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "rozengracht-2-26",
+ "chunks": [
+  {
+   "seq": 277,
+   "entry": {
+    "id": "chunk-face-rozengracht-2-26",
+    "category": "street-survey",
+    "name": "face-rozengracht-2-26",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rozengracht-2-26.glb?asset=851e95ff6825b7d6",
+    "sha256": "851e95ff6825b7d697a2bd8addb029d9504a3c394ad7bdd46608b23bbce6b710",
+    "bytes": 402536,
+    "triangles": 15615,
+    "primitives": 52,
+    "instance": {
+     "anchor": [
+      4.882265494194124,
+      52.373925267309964
+     ],
+     "northOffsetDegrees": 337.8924,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -33.023,
+      0,
+      -24.735
+     ],
+     "max": [
+      37.798,
+      21.425,
+      1.437
+     ]
+    },
+    "height": 21.425,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012168644",
+     "NL.IMBAG.Pand.0363100012168645",
+     "NL.IMBAG.Pand.0363100012172773",
+     "NL.IMBAG.Pand.0363100012174012",
+     "NL.IMBAG.Pand.0363100012172578",
+     "NL.IMBAG.Pand.0363100012172580",
+     "NL.IMBAG.Pand.0363100012174039",
+     "NL.IMBAG.Pand.0363100012172775"
+    ],
+    "replaces": [
+     "ordinary-0363100012168644",
+     "ordinary-0363100012168645",
+     "ordinary-0363100012172773",
+     "ordinary-0363100012174012",
+     "ordinary-0363100012172578",
+     "ordinary-0363100012172580",
+     "ordinary-0363100012174039",
+     "ordinary-0363100012172775"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8818544,
+         52.3739129
+        ],
+        [
+         4.881768,
+         52.3738931
+        ],
+        [
+         4.8818085,
+         52.3738248
+        ],
+        [
+         4.8818373,
+         52.3738167
+        ],
+        [
+         4.8819033,
+         52.3738329
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8818535,
+         52.3740479
+        ],
+        [
+         4.8818502,
+         52.3740472
+        ],
+        [
+         4.8818431,
+         52.3740588
+        ],
+        [
+         4.8817744,
+         52.374043
+        ],
+        [
+         4.8817948,
+         52.3740097
+        ],
+        [
+         4.8818361,
+         52.3740191
+        ],
+        [
+         4.8818703,
+         52.3739631
+        ],
+        [
+         4.8818294,
+         52.3739538
+        ],
+        [
+         4.8819033,
+         52.3738329
+        ],
+        [
+         4.881975,
+         52.3738489
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8821303,
+         52.3740381
+        ],
+        [
+         4.8818927,
+         52.3739838
+        ],
+        [
+         4.881975,
+         52.3738491
+        ],
+        [
+         4.8822075,
+         52.3739104
+        ],
+        [
+         4.8822082,
+         52.3739105
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8822038,
+         52.3740627
+        ],
+        [
+         4.8821262,
+         52.3740449
+        ],
+        [
+         4.8822082,
+         52.3739105
+        ],
+        [
+         4.8822089,
+         52.3739106
+        ],
+        [
+         4.8822836,
+         52.3739291
+        ],
+        [
+         4.8822851,
+         52.3739296
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8822486,
+         52.3741385
+        ],
+        [
+         4.8821666,
+         52.3741197
+        ],
+        [
+         4.8822038,
+         52.3740627
+        ],
+        [
+         4.8822851,
+         52.3739296
+        ],
+        [
+         4.8822865,
+         52.3739302
+        ],
+        [
+         4.8823642,
+         52.3739492
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8823873,
+         52.3741702
+        ],
+        [
+         4.8822486,
+         52.3741385
+        ],
+        [
+         4.8823642,
+         52.3739493
+        ],
+        [
+         4.8825,
+         52.3739856
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8825145,
+         52.3741479
+        ],
+        [
+         4.8824149,
+         52.3741251
+        ],
+        [
+         4.8825,
+         52.3739856
+        ],
+        [
+         4.8825979,
+         52.3740114
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8827425,
+         52.3740486
+        ],
+        [
+         4.8827437,
+         52.3740592
+        ],
+        [
+         4.8827408,
+         52.3740593
+        ],
+        [
+         4.882742,
+         52.3740704
+        ],
+        [
+         4.882745,
+         52.3740702
+        ],
+        [
+         4.8827454,
+         52.3740733
+        ],
+        [
+         4.8827424,
+         52.3740735
+        ],
+        [
+         4.8827437,
+         52.3740845
+        ],
+        [
+         4.8827466,
+         52.3740844
+        ],
+        [
+         4.8827472,
+         52.3740895
+        ],
+        [
+         4.8827443,
+         52.3740896
+        ],
+        [
+         4.8827451,
+         52.3740967
+        ],
+        [
+         4.882748,
+         52.3740966
+        ],
+        [
+         4.8827485,
+         52.3741003
+        ],
+        [
+         4.8825379,
+         52.3741095
+        ],
+        [
+         4.8825979,
+         52.3740114
+        ],
+        [
+         4.8826037,
+         52.3740129
+        ],
+        [
+         4.8826026,
+         52.3740145
+        ],
+        [
+         4.8826148,
+         52.3740176
+        ],
+        [
+         4.8826159,
+         52.374016
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "rozengracht-168644",
+      "pandId": "0363100012168644",
+      "buildingId": "NL.IMBAG.Pand.0363100012168644",
+      "address": "Rozengracht 26",
+      "frontage": {
+       "x0": -31.363,
+       "x1": -26.723,
+       "widthM": 4.64
+      },
+      "bounds": {
+       "min": [
+        -33.023,
+        0,
+        -9.405
+       ],
+       "max": [
+        -26.463,
+        13.479,
+        1.394
+       ]
+      },
+      "triangles": 997,
+      "ranges": [
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 121
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 284
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 0,
+        "triangleCount": 142
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 0,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 0,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 0,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "rozengracht-168645",
+      "pandId": "0363100012168645",
+      "buildingId": "NL.IMBAG.Pand.0363100012168645",
+      "address": "Rozengracht 24",
+      "frontage": {
+       "x0": -26.723,
+       "x1": -21.52,
+       "widthM": 5.203
+      },
+      "bounds": {
+       "min": [
+        -26.728,
+        0,
+        -24.735
+       ],
+       "max": [
+        -20.879,
+        16.073,
+        1.437
+       ]
+      },
+      "triangles": 1578,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 196
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 156,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 284,
+        "triangleCount": 748
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 94
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 72,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 11,
+        "triangleCount": 22
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 11,
+        "triangleCount": 50
+       }
+      ]
+     },
+     {
+      "recipeId": "rozengracht-172773",
+      "pandId": "0363100012172773",
+      "buildingId": "NL.IMBAG.Pand.0363100012172773",
+      "address": "Rozengracht 16-22",
+      "frontage": {
+       "x0": -21.52,
+       "x1": -4.255,
+       "widthM": 17.265
+      },
+      "bounds": {
+       "min": [
+        -21.52,
+        0,
+        -15.598
+       ],
+       "max": [
+        -3.817,
+        14.705,
+        0.586
+       ]
+      },
+      "triangles": 2941,
+      "ranges": [
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 27
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 1376
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 732
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
+        "triangleCount": 280
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 220,
+        "triangleCount": 386
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "rozengracht-174012",
+      "pandId": "0363100012174012",
+      "buildingId": "NL.IMBAG.Pand.0363100012174012",
+      "address": "Rozengracht 14",
+      "frontage": {
+       "x0": -4.255,
+       "x1": 1.419,
+       "widthM": 5.674
+      },
+      "bounds": {
+       "min": [
+        -4.255,
+        0,
+        -15.926
+       ],
+       "max": [
+        1.848,
+        16.14,
+        1.067
+       ]
+      },
+      "triangles": 1250,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 195
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 316,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 600
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 104
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 606,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 33,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 61,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "rozengracht-172578",
+      "pandId": "0363100012172578",
+      "buildingId": "NL.IMBAG.Pand.0363100012172578",
+      "address": "Rozengracht 12",
+      "frontage": {
+       "x0": 1.419,
+       "x1": 7.23,
+       "widthM": 5.811
+      },
+      "bounds": {
+       "min": [
+        1.419,
+        0,
+        -22.614
+       ],
+       "max": [
+        7.842,
+        15.621,
+        0.75
+       ]
+      },
+      "triangles": 1483,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 468
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 70
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 436,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 600,
+        "triangleCount": 504
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 744,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 61,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 70,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "rozengracht-172580",
+      "pandId": "0363100012172580",
+      "buildingId": "NL.IMBAG.Pand.0363100012172580",
+      "address": "Rozengracht 8-10",
+      "frontage": {
+       "x0": 7.23,
+       "x1": 17.325,
+       "widthM": 10.095
+      },
+      "bounds": {
+       "min": [
+        7.23,
+        0,
+        -22.421
+       ],
+       "max": [
+        17.922,
+        21.425,
+        0.684
+       ]
+      },
+      "triangles": 3717,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 468,
+        "triangleCount": 712
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 1832
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 152
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 0,
+        "triangleCount": 74
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 864,
+        "triangleCount": 584
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 81,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 83,
+        "triangleCount": 19
+       }
+      ]
+     },
+     {
+      "recipeId": "rozengracht-174039",
+      "pandId": "0363100012174039",
+      "buildingId": "NL.IMBAG.Pand.0363100012174039",
+      "address": "Rozengracht 4-6",
+      "frontage": {
+       "x0": 17.325,
+       "x1": 24.576,
+       "widthM": 7.251
+      },
+      "bounds": {
+       "min": [
+        17.325,
+        0,
+        -16.812
+       ],
+       "max": [
+        25.019,
+        15.852,
+        -0.052
+       ]
+      },
+      "triangles": 1347,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 66
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 584,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 1032,
+        "triangleCount": 768
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 0,
+        "triangleCount": 128
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1448,
+        "triangleCount": 174
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 105,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 102,
+        "triangleCount": 26
+       }
+      ]
+     },
+     {
+      "recipeId": "rozengracht-172775",
+      "pandId": "0363100012172775",
+      "buildingId": "NL.IMBAG.Pand.0363100012172775",
+      "address": "Rozengracht 2A-2B",
+      "frontage": {
+       "x0": 24.576,
+       "x1": 35.26,
+       "widthM": 10.684
+      },
+      "bounds": {
+       "min": [
+        24.576,
+        0,
+        -12.036
+       ],
+       "max": [
+        37.798,
+        19.06,
+        0.622
+       ]
+      },
+      "triangles": 2302,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 179
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 732,
+        "triangleCount": 340
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 1800,
+        "triangleCount": 1148
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 164
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 142,
+        "triangleCount": 110
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1622,
+        "triangleCount": 256
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 118,
+        "triangleCount": 22
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 128,
+        "triangleCount": 27
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

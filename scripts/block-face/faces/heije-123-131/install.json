@@ -1,0 +1,926 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "heije-123-131",
+ "chunks": [
+  {
+   "seq": 246,
+   "entry": {
+    "id": "chunk-face-heije-123-131",
+    "category": "street-survey",
+    "name": "face-heije-123-131",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-heije-123-131.glb?asset=305c1900550d16a9",
+    "sha256": "305c1900550d16a994b89a915c5fb9dda73097588be47fb5565acf9b43789709",
+    "bytes": 318444,
+    "triangles": 11114,
+    "primitives": 52,
+    "instance": {
+     "anchor": [
+      4.864514581159565,
+      52.36216763580045
+     ],
+     "northOffsetDegrees": 68.7354,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -22.335,
+      0,
+      -19.125
+     ],
+     "max": [
+      20.89,
+      15.761,
+      1.046
+     ]
+    },
+    "height": 15.761,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012153354",
+     "NL.IMBAG.Pand.0363100012156517",
+     "NL.IMBAG.Pand.0363100012159620",
+     "NL.IMBAG.Pand.0363100012166132",
+     "NL.IMBAG.Pand.0363100012162958",
+     "NL.IMBAG.Pand.0363100012156754",
+     "NL.IMBAG.Pand.0363100012166256",
+     "NL.IMBAG.Pand.0363100012166730"
+    ],
+    "replaces": [
+     "ordinary-0363100012153354",
+     "ordinary-0363100012156517",
+     "ordinary-0363100012159620",
+     "ordinary-0363100012166132",
+     "ordinary-0363100012162958",
+     "ordinary-0363100012156754",
+     "ordinary-0363100012166256",
+     "ordinary-0363100012166730"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8646559,
+         52.3624169
+        ],
+        [
+         4.8644107,
+         52.3623578
+        ],
+        [
+         4.864401,
+         52.362345
+        ],
+        [
+         4.8644356,
+         52.3622904
+        ],
+        [
+         4.8646309,
+         52.3623383
+        ],
+        [
+         4.8646676,
+         52.3622823
+        ],
+        [
+         4.8647324,
+         52.3622979
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8645866,
+         52.3623274
+        ],
+        [
+         4.8644356,
+         52.3622904
+        ],
+        [
+         4.864462,
+         52.3622497
+        ],
+        [
+         4.8646132,
+         52.3622869
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.864685,
+         52.3622557
+        ],
+        [
+         4.864673,
+         52.362274
+        ],
+        [
+         4.8646395,
+         52.3622658
+        ],
+        [
+         4.8646301,
+         52.3622611
+        ],
+        [
+         4.8646132,
+         52.3622869
+        ],
+        [
+         4.864462,
+         52.3622497
+        ],
+        [
+         4.8644892,
+         52.3622076
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.864752,
+         52.3622252
+        ],
+        [
+         4.8647252,
+         52.3622656
+        ],
+        [
+         4.8644892,
+         52.3622076
+        ],
+        [
+         4.8645154,
+         52.3621671
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8647781,
+         52.3621859
+        ],
+        [
+         4.864752,
+         52.3622252
+        ],
+        [
+         4.8645154,
+         52.3621671
+        ],
+        [
+         4.8645409,
+         52.3621277
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8646926,
+         52.3621649
+        ],
+        [
+         4.8645409,
+         52.3621277
+        ],
+        [
+         4.8645691,
+         52.3620825
+        ],
+        [
+         4.8647223,
+         52.3621202
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8647223,
+         52.3621202
+        ],
+        [
+         4.8645691,
+         52.3620825
+        ],
+        [
+         4.8645949,
+         52.3620413
+        ],
+        [
+         4.8647495,
+         52.3620793
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8648057,
+         52.3620978
+        ],
+        [
+         4.8647468,
+         52.3620833
+        ],
+        [
+         4.8647495,
+         52.3620793
+        ],
+        [
+         4.8645949,
+         52.3620413
+        ],
+        [
+         4.8646179,
+         52.3620046
+        ],
+        [
+         4.8646431,
+         52.3619968
+        ],
+        [
+         4.8648402,
+         52.3620453
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "heije-153354",
+      "pandId": "0363100012153354",
+      "buildingId": "NL.IMBAG.Pand.0363100012153354",
+      "address": "Jan Pieter Heijestraat 121",
+      "frontage": {
+       "x0": -21.198,
+       "x1": -14.675,
+       "widthM": 6.523
+      },
+      "bounds": {
+       "min": [
+        -22.335,
+        0,
+        -19.125
+       ],
+       "max": [
+        -8.093,
+        15.389,
+        1.046
+       ]
+      },
+      "triangles": 1602,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 83
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 784
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 0,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 0,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 0,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "heije-156517",
+      "pandId": "0363100012156517",
+      "buildingId": "NL.IMBAG.Pand.0363100012156517",
+      "address": "Jan Pieter Heijestraat 123",
+      "frontage": {
+       "x0": -14.675,
+       "x1": -9.81,
+       "widthM": 4.864
+      },
+      "bounds": {
+       "min": [
+        -14.781,
+        0,
+        -11.115
+       ],
+       "max": [
+        -9.809,
+        14.705,
+        0.321
+       ]
+      },
+      "triangles": 1260,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 26
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 692
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 126,
+        "triangleCount": 76
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 180,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 6,
+        "triangleCount": 15
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 5,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 10,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "heije-159620",
+      "pandId": "0363100012159620",
+      "buildingId": "NL.IMBAG.Pand.0363100012159620",
+      "address": "Jan Pieter Heijestraat 125",
+      "frontage": {
+       "x0": -9.81,
+       "x1": -4.77,
+       "widthM": 5.04
+      },
+      "bounds": {
+       "min": [
+        -9.919,
+        0,
+        -14.411
+       ],
+       "max": [
+        -4.769,
+        14.7,
+        0.295
+       ]
+      },
+      "triangles": 1525,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 59
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 132,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 60,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 784,
+        "triangleCount": 800
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 110
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 152
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 328,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 21,
+        "triangleCount": 26
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 10,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 12,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "heije-166132",
+      "pandId": "0363100012166132",
+      "buildingId": "NL.IMBAG.Pand.0363100012166132",
+      "address": "Jan Pieter Heijestraat 127",
+      "frontage": {
+       "x0": -4.77,
+       "x1": 0.079,
+       "widthM": 4.849
+      },
+      "bounds": {
+       "min": [
+        -4.938,
+        0,
+        -17.431
+       ],
+       "max": [
+        0.08,
+        15.761,
+        0.27
+       ]
+      },
+      "triangles": 1322,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 65
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 692,
+        "triangleCount": 680
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 152
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 0,
+        "triangleCount": 82
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 496,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 0,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "heije-162958",
+      "pandId": "0363100012162958",
+      "buildingId": "NL.IMBAG.Pand.0363100012162958",
+      "address": "Jan Pieter Heijestraat 129",
+      "frontage": {
+       "x0": 0.079,
+       "x1": 4.796,
+       "widthM": 4.717
+      },
+      "bounds": {
+       "min": [
+        -0.09,
+        0,
+        -17.496
+       ],
+       "max": [
+        4.797,
+        13.016,
+        0.243
+       ]
+      },
+      "triangles": 1237,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 32
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 1584,
+        "triangleCount": 680
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 50
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 0,
+        "triangleCount": 152
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 716,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "heije-156754",
+      "pandId": "0363100012156754",
+      "buildingId": "NL.IMBAG.Pand.0363100012156754",
+      "address": "Jan Pieter Heijestraat 131",
+      "frontage": {
+       "x0": 4.796,
+       "x1": 10.171,
+       "widthM": 5.375
+      },
+      "bounds": {
+       "min": [
+        4.69,
+        0,
+        -11.3
+       ],
+       "max": [
+        10.171,
+        15.287,
+        0.155
+       ]
+      },
+      "triangles": 1531,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 264,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 108,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 1372,
+        "triangleCount": 668
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 202,
+        "triangleCount": 122
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 936,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 47,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 16,
+        "triangleCount": 1
+       }
+      ]
+     },
+     {
+      "recipeId": "heije-166256",
+      "pandId": "0363100012166256",
+      "buildingId": "NL.IMBAG.Pand.0363100012166256",
+      "address": "Jan Pieter Heijestraat 131A",
+      "frontage": {
+       "x0": 10.171,
+       "x1": 15.08,
+       "widthM": 4.909
+      },
+      "bounds": {
+       "min": [
+        10.062,
+        0,
+        -11.335
+       ],
+       "max": [
+        15.08,
+        15.293,
+        0.185
+       ]
+      },
+      "triangles": 1521,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 120,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 2264,
+        "triangleCount": 636
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 252,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 50,
+        "triangleCount": 146
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 0,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 1084,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 51,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 17,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "heije-166730",
+      "pandId": "0363100012166730",
+      "buildingId": "NL.IMBAG.Pand.0363100012166730",
+      "address": "Jan Pieter Heijestraat 131B",
+      "frontage": {
+       "x0": 15.08,
+       "x1": 19.456,
+       "widthM": 4.376
+      },
+      "bounds": {
+       "min": [
+        14.446,
+        0,
+        -15.742
+       ],
+       "max": [
+        20.89,
+        14.613,
+        1.032
+       ]
+      },
+      "triangles": 1116,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 69
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 396,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 120,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 2040,
+        "triangleCount": 488
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 504,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 110
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 1224,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 19,
+        "triangleCount": 9
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

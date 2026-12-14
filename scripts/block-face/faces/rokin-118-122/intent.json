@@ -1,0 +1,248 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "rokin-118-122",
+ "street": "Rokin",
+ "sources": [
+  {
+   "id": "strip-2025-01-08",
+   "kind": "street-panorama",
+   "capturedAt": "2025-01-08",
+   "image": "staging/block-face/rokin-118-122/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Rokin 118-122: 122 olive-brown 6-storey front with double-height dark wood shopfront and heavy white frieze cornice; 120 red-brown 5-storey 2-bay front with white window surrounds and pedimented dormer; 118 dark-brick upper over cream-rendered lower storeys with full-width balcony."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012168057",
+   "slug": "rokin-168057",
+   "address": "Rokin 122",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rokin",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "sash-4-over-4",
+      "bays": 3,
+      "storeys": 6,
+      "storeyHeights": [3.2, 3.0, 3.85, 3.7, 3.55, 3.43],
+      "windowHeights": [0.65, 0.65, 0.72, 0.68, 0.65, 0.62],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e1c16",
+       "storeys": 2,
+       "bays": [1, 2],
+       "displayWindows": 2,
+       "fascia": true,
+       "fasciaColour": "#241612"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#1a1813",
+     "frame": "#d6d4cc",
+     "door": "#2e1c16",
+     "stone": "#dcdad0",
+     "cornice": "#dcdad0"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Mathieu Hart",
+    "category": "shop=antiques",
+    "osm": {"type": "node", "id": 4212657850, "name": "Mathieu Hart", "tags": "shop=antiques"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2025-01-08",
+    "agreement": "osm-and-photo",
+    "note": "strip 2025-01-08: double-height dark mahogany shopfront"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground+1: double-height shop | 2: 3 | 3: 3 | 4: 3 | 5: 3",
+    "symmetry": "symmetric 3-bay upper facade",
+    "groundFloor": "double-height dark wood antiques shopfront",
+    "signage": "dark fascia",
+    "roofline": "tall white bracketed frieze cornice",
+    "citation": "strip 2025-01-08: 6 storeys (2-storey shopfront + 4 upper storeys), 3 bays, olive-brown brick",
+    "photoRows": [2, 3, 3, 3, 3],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012168058",
+   "slug": "rokin-168058",
+   "address": "Rokin 120",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rokin",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 5,
+      "storeyHeights": [3.2, 3.9, 3.8, 2.8, 2.7],
+      "windowHeights": [0.65, 0.76, 0.74, 0.65, 0.62],
+      "windowSurround": "full-frame",
+      "bands": "painted",
+      "bandLines": ["sill", "head"],
+      "bandStoreys": [3, 4],
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#687684",
+       "bays": [1, 1],
+       "displayWindows": 1,
+       "fascia": true,
+       "fasciaColour": "#687684"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#434437",
+     "frame": "#dcdad2",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "stoneMaterial": "painted",
+     "cornice": "#dcd8ce"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "Tandartspraktijk Wit",
+    "category": "amenity=teeth_whitening",
+    "osm": {"type": "node", "id": 4212657877, "name": "Tandartspraktijk Wit", "tags": "amenity=teeth_whitening"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2025-01-08",
+    "agreement": "osm-and-photo",
+    "note": "strip 2025-01-08: grey-blue shopfront right, door left"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 2 | 2: 2 | 3: 2 | 4: 2 | attic: 1",
+    "symmetry": "2-bay facade with white window frames",
+    "groundFloor": "grey-blue storefront right, door left",
+    "signage": "none",
+    "roofline": "heavy cornice with central pedimented attic dormer",
+    "citation": "strip 2025-01-08: 5 storeys, 2 bays, red-brown brick with white stone surrounds",
+    "photoRows": [2, 2, 2, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012168059",
+   "slug": "rokin-168059",
+   "address": "Rokin 118",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Rokin",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "sash-4-over-4",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [4.3, 4.4, 4.15, 4.19],
+      "windowHeights": [0.65, 0.64, 0.64, 0.62],
+      "bands": "painted",
+      "bandLines": ["sill", "head"],
+      "bandStoreys": [1],
+      "balconies": {
+       "storeys": [1],
+       "bays": [0, 1, 2],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd4c2",
+       "bays": [0, 1],
+       "displayWindows": 1,
+       "fascia": true,
+       "fasciaColour": "#dcd4c2",
+       "sign": {
+        "text": "LA PANETTERIA",
+        "textColour": "#4a4236",
+        "mount": "fascia"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#403f37",
+     "frame": "#d6d4cc",
+     "door": "#dcd4c2",
+     "stone": "#dcd4c2",
+     "stoneMaterial": "painted",
+     "cornice": "#d8d0be"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "La Panetteria",
+    "category": "shop=bakery",
+    "osm": {"type": "node", "id": 2724038547, "name": "La Panetteria", "tags": "shop=bakery"},
+    "bag": ["winkelfunctie", "kantoorfunctie"],
+    "photoDate": "2025-01-08",
+    "agreement": "osm-and-photo",
+    "note": "strip 2025-01-08: cream stucco arched bakery storefront La Panetteria"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop + door | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay front with cream lower storeys and dark brick upper",
+    "groundFloor": "cream stucco bakery storefront left, door right",
+    "signage": "lettering over bakery arch",
+    "roofline": "white frieze cornice",
+    "citation": "strip 2025-01-08: 4 storeys, 3 bays, cream lower + dark brick upper",
+    "photoRows": [2, 3, 3, 3],
+    "photoGables": 0,
+    "schemaLimits": ["arched bakery openings on Rokin 118 ground floor and wide steel-framed studio glazing on storey 1"]
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 25,
+   "evidence": "strip 2025-01-08 shows sky above all three cornices"
+  }
+ }
+}

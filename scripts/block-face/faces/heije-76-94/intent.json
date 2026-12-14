@@ -1,0 +1,417 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "heije-76-94",
+ "street": "Jan Pieter Heijestraat",
+ "sources": [
+  {
+   "id": "strip-2024-12-11",
+   "kind": "street-panorama",
+   "capturedAt": "2024-12-11",
+   "image": "staging/block-face/heije-76-94/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Jan Pieter Heijestraat 76-94: 82-94 (7 shopfronts across 154391: 3+3+2+2+3+3+2 bays, 7 dormers, continuous bracketed cornice); 80 Super market Afoulki (2 bays, mint-green front + red-white awning, 1 dormer); 76-78 Wakuli (6 bays across 2 fronts, dark storefronts, 2 dormers)."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012154391",
+   "slug": "heije-154391",
+   "address": "Jan Pieter Heijestraat 82-94",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "share": 0.1667,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242624",
+       "fascia": true,
+       "fasciaColour": "#242624",
+       "sign": {"text": "KASHMIR LOUNGE", "textColour": "#e8e2d0"}
+      }
+     },
+     {
+      "id": "front1",
+      "share": 0.1667,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "balconies": {"storeys": [1], "bays": [1, 2], "style": "guard"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e2c26",
+       "fascia": true,
+       "fasciaColour": "#2e2c26",
+       "awning": {"style": "fabric-straight", "colour": "#524a3c"},
+       "sign": {"text": "ZEE DUIVEL", "textColour": "#e8e2d0", "mount": "awning"}
+      }
+     },
+     {
+      "id": "front2",
+      "share": 0.1111,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242628",
+       "fascia": true,
+       "fasciaColour": "#263c5a",
+       "sign": {"text": "ROSTI", "textColour": "#e8e2d0"}
+      }
+     },
+     {
+      "id": "front3",
+      "share": 0.1111,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242628",
+       "fascia": true,
+       "fasciaColour": "#263c5a"
+      }
+     },
+     {
+      "id": "front4",
+      "share": 0.1667,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#bfc2be",
+       "fascia": true,
+       "fasciaColour": "#bfc2be",
+       "sign": {"text": "HAAR IN DE WIND", "textColour": "#282a2c", "mount": "fascia"}
+      }
+     },
+     {
+      "id": "front5",
+      "share": 0.1667,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2a2c24",
+       "fascia": true,
+       "fasciaColour": "#2a2c24",
+       "awning": {"style": "fabric-straight", "colour": "#666b30"},
+       "sign": {"text": "JOHNNY AT THE SPOT", "textColour": "#f0eee6", "mount": "awning"}
+      }
+     },
+     {
+      "id": "front6",
+      "share": 0.1110,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 1,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242628",
+       "fascia": true,
+       "fasciaColour": "#263c5a"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#634c38",
+     "frame": "#e6e4dc",
+     "door": "#242622",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Kashmir Lounge",
+    "bag": ["bijeenkomstfunctie", "winkelfunctie"],
+    "photoDate": "2024-12-11",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-11: 7 ground shopfronts across 82-94 (Kashmir Lounge, Zee Duivel, Rosti, Haar in de wind, Johnny at the spot)"
+   },
+   "rhythm": {
+    "bays": "18 window axes across 7 bays-groups (3+3+2+2+3+3+2)",
+    "windowsPerStorey": "ground: 7 shops | 1: 18 | 2: 18 | 3: 18 | attic: 7",
+    "symmetry": "1905 uniform block of 7 modules",
+    "groundFloor": "7 shopfronts with dark/grey fascias and awnings",
+    "signage": "fascias and awnings",
+    "roofline": "continuous heavy cornice with 7 pediment dormers",
+    "citation": "strip 2024-12-11: 4 storeys, 18 axes, brown brick, 7 dormers",
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012157641",
+   "slug": "heije-157641",
+   "address": "Jan Pieter Heijestraat 80",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#7fb88c",
+       "fascia": true,
+       "fasciaColour": "#7fb88c",
+       "awning": {"style": "fabric-straight", "colour": "#9a342c"},
+       "sign": {"text": "SUPER MARKET AFOULKI", "textColour": "#f2efe8", "mount": "awning"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#67503a",
+     "frame": "#e6e4dc",
+     "door": "#242622",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Super market Afoulki",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-12-11",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-11: mint-green storefront with red-striped awning Super market Afoulki"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shop | 1: 2 | 2: 2 | 3: 2 | attic: 1",
+    "symmetry": "2-bay infill matching adjacent 82-94 and 76-78",
+    "groundFloor": "mint-green storefront with red awning",
+    "signage": "red awning",
+    "roofline": "heavy cornice with 1 pediment dormer",
+    "citation": "strip 2024-12-11: 4 storeys, 2 axes, brown brick, 1 dormer",
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012233558",
+   "slug": "heije-233558",
+   "address": "Jan Pieter Heijestraat 76-78",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "share": 0.5,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222420",
+       "fascia": true,
+       "fasciaColour": "#222420",
+       "sign": {"text": "WAKULI", "textColour": "#e8e4da"}
+      }
+     },
+     {
+      "id": "front1",
+      "share": 0.5,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222420",
+       "fascia": true,
+       "fasciaColour": "#222420"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#5f4833",
+     "frame": "#e6e4dc",
+     "door": "#222420",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "red-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "cafe",
+    "name": "Wakuli",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-12-11",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-11: black-framed twin storefronts Wakuli"
+   },
+   "rhythm": {
+    "bays": "6 window axes (3+3)",
+    "windowsPerStorey": "ground: 2 shops | 1: 6 | 2: 6 | 3: 6 | attic: 2",
+    "symmetry": "paired 3-bay corner block",
+    "groundFloor": "twin dark storefronts",
+    "signage": "fascia",
+    "roofline": "heavy cornice with 2 pediment dormers",
+    "citation": "strip 2024-12-11: 4 storeys, 6 axes, brown brick, 2 dormers",
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012154391", "front": "front0", "stripRow": 278, "evidence": "strip 2024-12-11: continuous cornice line at ~12.88 m"},
+   {"pand": "0363100012154391", "front": "front1", "stripRow": 278, "evidence": "strip 2024-12-11: continuous cornice line at ~12.88 m"},
+   {"pand": "0363100012154391", "front": "front2", "stripRow": 278, "evidence": "strip 2024-12-11: continuous cornice line at ~12.88 m"},
+   {"pand": "0363100012154391", "front": "front3", "stripRow": 278, "evidence": "strip 2024-12-11: continuous cornice line at ~12.88 m"},
+   {"pand": "0363100012154391", "front": "front4", "stripRow": 278, "evidence": "strip 2024-12-11: continuous cornice line at ~12.88 m"},
+   {"pand": "0363100012154391", "front": "front5", "stripRow": 278, "evidence": "strip 2024-12-11: continuous cornice line at ~12.88 m"},
+   {"pand": "0363100012154391", "front": "front6", "stripRow": 278, "evidence": "strip 2024-12-11: continuous cornice line at ~12.88 m"},
+   {"pand": "0363100012157641", "stripRow": 278, "evidence": "strip 2024-12-11: continuous cornice line at ~12.88 m"},
+   {"pand": "0363100012233558", "front": "front0", "stripRow": 278, "evidence": "strip 2024-12-11: continuous cornice line at ~12.88 m"},
+   {"pand": "0363100012233558", "front": "front1", "stripRow": 278, "evidence": "strip 2024-12-11: continuous cornice line at ~12.88 m"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 30,
+   "evidence": "strip 2024-12-11 shows sky above mansard dormers"
+  }
+ }
+}

@@ -1,0 +1,436 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "kalver-101-125",
+ "street": "Kalverstraat",
+ "sources": [
+  {
+   "id": "strip-2016-08-15",
+   "kind": "street-panorama",
+   "capturedAt": "2016-08-15",
+   "image": "staging/block-face/kalver-101-125/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 2,
+  "note": "Kalverstraat 101-113: 101 dark brick neo-Renaissance 4-bay with central gablet; 103 brown brick 4-storey 3-bay; 105 tall cream stucco 4-storey 3-bay; 107 cream stucco 4-storey 3-bay Baroque bell gable; 109 cream stucco 4-storey 3-bay cornice; 111-113 cream stucco 4-storey 2-bay classical front."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012176766",
+   "slug": "kalver-176766",
+   "address": "Kalverstraat 101",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Kalverstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "step",
+      "crownBays": {"from": 1, "to": 2},
+      "crownSteps": 2,
+      "crownRise": 0.9,
+      "atticWindows": 1,
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "cross-transom",
+      "bays": 4,
+      "storeys": 3,
+      "storeyHeights": [3.9, 4.0, 3.9],
+      "windowSurround": "full-frame",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#3d332c",
+       "fascia": true,
+       "fasciaColour": "#3d332c"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#463a33",
+     "wallTint": "measured",
+     "whitePoint": "#b9ab9c",
+     "frame": "#d8d0c4",
+     "door": "#2a2420",
+     "stone": "#b9ab9c",
+     "cornice": "#b9ab9c"
+    },
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "form": "attic",
+     "pitchDeg": 60
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Ecco",
+    "category": "shop=shoes",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2016-08-15",
+    "agreement": "osm-only",
+    "note": "strip 2016-08-15: wide dark brick storefront (for brands board, Ecco in OSM 2025)"
+   },
+   "rhythm": {
+    "bays": "4 narrow axes",
+    "windowsPerStorey": "ground: storefront | 1: 4 | 2: 4 | gablet: 1",
+    "symmetry": "symmetric 4-bay front with 2-bay central gablet",
+    "groundFloor": "wide dark storefront",
+    "signage": "fascia",
+    "roofline": "cornice with central stepped gablet",
+    "photoRows": [1, 4, 4, 1],
+    "citation": "strip 2016-08-15: 3 storeys, 4 bays, red-brown brick with stone mullions and central dormer gable"
+   }
+  },
+  {
+   "pandId": "0363100012176765",
+   "slug": "kalver-176765",
+   "address": "Kalverstraat 103",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Kalverstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "casement-pair",
+      "bays": 3,
+      "windowShare": 0.68,
+      "storeys": 4,
+      "storeyHeights": [4.2, 3.8, 3.7, 3.6],
+      "windowSurround": "stone-lintel",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#7a7e82",
+       "fascia": true,
+       "fasciaColour": "#7a7e82"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#8a7b6f",
+     "wallTint": "measured",
+     "whitePoint": "#c6c5b6",
+     "frame": "#ece8e0",
+     "door": "#2a2b2c",
+     "stone": "#d5cec0",
+     "cornice": "#dcd4c4"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Armani Exchange",
+    "category": "shop=clothes",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2016-08-15",
+    "agreement": "osm-only",
+    "note": "strip 2016-08-15: grey storefront Kids Foot Locker (Armani Exchange in OSM 2025)"
+   },
+   "rhythm": {
+    "bays": "3 wide axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay facade",
+    "groundFloor": "grey glass storefront",
+    "signage": "fascia",
+    "roofline": "heavy projecting cream cornice",
+    "photoRows": [1, 3, 3, 3],
+    "photoGables": 0,
+    "citation": "strip 2016-08-15: 4 storeys, 3 wide bays, brown brick, heavy cornice"
+   }
+  },
+  {
+   "pandId": "0363100012175464",
+   "slug": "kalver-175464",
+   "address": "Kalverstraat 105",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Kalverstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "plain",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [4.2, 4.0, 3.6, 3.3],
+      "windowHeights": [0.75, 0.72, 0.65, 0.55],
+      "bands": "storey",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e2824",
+       "fascia": true,
+       "fasciaColour": "#2e2824",
+       "entrance": "right",
+       "display": "#c4a878"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#8a8076",
+     "wallMaterial": "stucco",
+     "frame": "#3d3936",
+     "door": "#2a2624",
+     "stone": "#9c9286",
+     "cornice": "#9c9286"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Cheese & More by Henri Willig",
+    "category": "shop=cheese",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2016-08-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2016-08-15: warm lit cheese shop under tall stone piers"
+   },
+   "rhythm": {
+    "bays": "3 vertical axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay stucco front",
+    "groundFloor": "tall stone-pier storefront, entrance right",
+    "signage": "fascia",
+    "roofline": "stepped heavy cornice",
+    "photoRows": [2, 3, 3, 3],
+    "photoGables": 0,
+    "citation": "strip 2016-08-15: 4 storeys, 3 bays, cream stucco with dark window frames"
+   }
+  },
+  {
+   "pandId": "0363100012175463",
+   "slug": "kalver-175463",
+   "address": "Kalverstraat 107",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Kalverstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "bell",
+      "crownRise": 0.85,
+      "crownShoulder": "concave",
+      "gableOrnament": {
+       "wings": "scrolls",
+       "finial": "crab",
+       "cartouche": true
+      },
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.2, 3.1, 3.0, 2.8],
+      "windowSurround": "full-frame",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#282426",
+       "fascia": true,
+       "fasciaColour": "#282426"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#7a6e62",
+     "wallMaterial": "stucco",
+     "frame": "#8a847c",
+     "door": "#222022",
+     "stone": "#8e8274",
+     "cornice": "#8e8274"
+    },
+    "roof": {
+     "material": "black-tile",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Mini So",
+    "category": "shop=gift",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2016-08-15",
+    "agreement": "osm-only",
+    "note": "strip 2016-08-15: dark shopfront with shutter (Steps in 2016, Mini So in OSM)"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay front with central Rococo gable",
+    "groundFloor": "dark storefront",
+    "signage": "fascia",
+    "roofline": "ornate scrolled bell gable",
+    "photoRows": [1, 3, 3, 3],
+    "photoGables": 1,
+    "citation": "strip 2016-08-15: 4 storeys, 3 bays, cream painted facade with scrolled gable crest"
+   }
+  },
+  {
+   "pandId": "0363100012176770",
+   "slug": "kalver-176770",
+   "address": "Kalverstraat 109",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Kalverstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "sash-1-over-1",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.7, 3.5, 3.4],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#464240",
+       "fascia": true,
+       "fasciaColour": "#464240",
+       "sign": {
+        "text": "TAFT",
+        "textColour": "#c8c2ba"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#8e7f71",
+     "wallMaterial": "stucco",
+     "frame": "#4a4848",
+     "door": "#242424",
+     "stone": "#9c8d7e",
+     "cornice": "#9c8d7e"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Taft",
+    "category": "shop=shoes",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2016-08-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2016-08-15: grey storefront with TAFT sign"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay facade",
+    "groundFloor": "grey glass storefront with TAFT fascia",
+    "signage": "fascia",
+    "roofline": "bracketed cornice",
+    "photoRows": [1, 3, 3, 3],
+    "photoGables": 0,
+    "citation": "strip 2016-08-15: 4 storeys, 3 bays, cream painted brick with dark-framed windows"
+   }
+  },
+  {
+   "pandId": "0363100012176771",
+   "slug": "kalver-176771",
+   "address": "Kalverstraat 111-113",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Kalverstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [4.2, 4.0, 3.7, 3.6],
+      "windowSurround": "full-frame",
+      "balconies": {
+       "storeys": [1],
+       "bays": [0, 1],
+       "style": "guard"
+      },
+      "dormers": 1,
+      "dormerAt": [{"from": 0.1, "to": 0.55}],
+      "dormerStyle": "box",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#433f3d",
+       "fascia": true,
+       "fasciaColour": "#433f3d"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#796e60",
+     "wallMaterial": "stucco",
+     "frame": "#3d3c3c",
+     "door": "#222222",
+     "stone": "#8b7f70",
+     "cornice": "#8b7f70"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Swarovski",
+    "category": "shop=jewelry",
+    "bag": ["woonfunctie"],
+    "photoDate": "2016-08-15",
+    "agreement": "osm-only",
+    "note": "strip 2016-08-15: dark grey storefront (Taft extension in 2016, Swarovski in OSM 2025)"
+   },
+   "rhythm": {
+    "bays": "2 wide axes",
+    "windowsPerStorey": "ground: storefront | 1: 2 | 2: 2 | 3: 2 | roof: 1 dormer",
+    "symmetry": "symmetric 2-bay classical facade",
+    "groundFloor": "dark grey glass storefront",
+    "signage": "fascia",
+    "roofline": "heavy cornice with 1 box dormer",
+    "photoRows": [1, 2, 2, 2, 1],
+    "citation": "strip 2016-08-15: 4 storeys, 2 wide bays, cream stucco classical facade with 1st-floor guards"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012175463", "stripRow": 452, "evidence": "strip 2016-08-15: gable foot cornice above 3rd-floor windows at ~12.1 m"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true
+ }
+}

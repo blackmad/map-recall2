@@ -1,0 +1,226 @@
+{
+ "street": "Rokin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253866",
+   "addresses": [
+    "Rokin 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 28",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1330,
+     "bagId": "0363010000961974"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253931",
+   "addresses": [
+    "Rokin 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 26",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 430,
+     "bagId": "0363010000795757"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000589,
+     "lngLat": [
+      4.8926194,
+      52.3716882
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012KS",
+      "addr:street": "Rokin",
+      "amenity": "restaurant",
+      "name": "FuLu Mandarijn",
+      "name:zh": "福祿",
+      "opening_hours": "Mo-Th,Su 11:30-22:00; Fr-Sa 11:30-22:30",
+      "reservation": "recommended",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://fulumandarijn.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175351",
+   "addresses": [
+    "Rokin 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 24-H",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000795752"
+    },
+    {
+     "address": "Rokin 24-O",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000795753"
+    },
+    {
+     "address": "Rokin 24-1",
+     "use": "kantoorfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000795754"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212657868,
+     "lngLat": [
+      4.8926283,
+      52.3717319
+     ],
+     "tags": {
+      "shop": "gift",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212657881,
+     "lngLat": [
+      4.8924977,
+      52.3717394
+     ],
+     "tags": {
+      "name": "Xin Hai",
+      "shop": "massage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175348",
+   "addresses": [
+    "Rokin 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spaarpotsteeg 6",
+     "use": "kantoorfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012571305"
+    },
+    {
+     "address": "Rokin 22",
+     "use": "winkelfunctie",
+     "areaM2": 335,
+     "bagId": "0363010001172182"
+    },
+    {
+     "address": "Spaarpotsteeg 4",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010011259040"
+    },
+    {
+     "address": "Rokin 22",
+     "use": "winkelfunctie",
+     "areaM2": 119,
+     "bagId": "0363010011259041"
+    },
+    {
+     "address": "Spaarpotsteeg 8",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011259050"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000542,
+     "lngLat": [
+      4.8926175,
+      52.371859
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012KS",
+      "addr:street": "Rokin",
+      "amenity": "fast_food",
+      "brand": "Subway",
+      "brand:wikidata": "Q244457",
+      "brand:wikipedia": "en:Subway (restaurant)",
+      "changing_table": "no",
+      "changing_table:adult": "no",
+      "check_date": "2026-07-13",
+      "comment": "Voor de trappen zijn 2 krappe zitplekken, maar met rolstoel kun je niet verder de winkel in en dus niet bestellen. Daarvoor moet je een trap op.",
+      "cuisine": "sandwich",
+      "diet:vegan": "no",
+      "diet:vegetarian": "no",
+      "entrance:kerb:height": "0.6",
+      "entrance:step_count": "3",
+      "entrance:width": "1",
+      "name": "Subway",
+      "ramp:wheelchair": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "wheelchair": "no",
+      "wheelchair:turning_circle": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    },
+    {
+     "type": "node",
+     "id": 4212657856,
+     "lngLat": [
+      4.8926324,
+      52.3717934
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2026-07-13",
+      "name": "The Italian Bakerij",
+      "panoramax": "7a32d45f-4c1f-430a-bb6e-914075428ea9",
+      "shop": "bakery",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

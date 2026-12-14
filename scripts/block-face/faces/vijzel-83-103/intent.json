@@ -1,0 +1,981 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "vijzel-83-103",
+ "street": "Vijzelstraat",
+ "sources": [
+  {
+   "id": "strip-2025-06-16",
+   "kind": "street-panorama",
+   "capturedAt": "2025-06-16",
+   "image": "staging/block-face/vijzel-83-103/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "strip-2024-12-03",
+   "kind": "street-panorama",
+   "capturedAt": "2024-12-03",
+   "image": "staging/block-face/vijzel-83-103/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "phase-a-lane5",
+  "passes": 1,
+  "note": "Vijzelstraat 81-111A (odd), between Keizersgracht and Kerkstraat: 13 pands (16 historic fronts including 165079 4-front corner Vlaamsch Broodhuis)."
+ },
+ "houses": [
+  {
+   "pandId": "0363100012180258",
+   "slug": "vface-180258",
+   "address": "Vijzelstraat 81",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "ladder",
+      "bays": [1, 2, 2, 2, 2],
+      "storeys": 5,
+      "storeyHeights": [3.5, 3.6, 3.6, 3.5, 3.5],
+      "windowSurround": "sill",
+      "bands": "storey",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#242218",
+       "fascia": true,
+       "fasciaColour": "#242218",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#47464a",
+     "wallMaterial": "stucco",
+     "frame": "#dedad0",
+     "door": "#242218",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat",
+     "evidence": "2024-12-03 strip shows 1927 Amsterdam School flat brick parapet at ~17.75 m"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-03: dark shopfront, 5-storey brown brick Amsterdam School corner with horizontal ladder window bands."
+   },
+   "rhythm": {
+    "bays": "2 wide ladder-window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | 3: 2 | 4: 2",
+    "symmetry": "near-symmetric",
+    "groundFloor": "dark storefront",
+    "signage": "none",
+    "roofline": "flat brick parapet",
+    "citation": "strip.jpg pand 1 (x 0-251 px)",
+    "photoRows": [1, 4, 4, 4, 4],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012175151",
+   "slug": "vface-175151",
+   "address": "Vijzelstraat 83",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.6, 3.8, 3.7],
+      "windowSurround": "sill",
+      "balconies": {
+       "storeys": [2],
+       "bays": [0, 1, 2],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#22221a",
+       "fascia": true,
+       "fasciaColour": "#22221a",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3c3c3c",
+     "wallMaterial": "stucco",
+     "frame": "#dedad0",
+     "door": "#22221a",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat",
+     "evidence": "2024-12-03 strip shows flat cornice parapet at ~11.2 m"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Vijzel Vintage",
+    "category": "shop=second_hand",
+    "osm": {"type": "node", "id": 2736379327, "name": "Vijzel Vintage"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: dark shopfront, 3 storeys, 3 bays, 2nd floor balcony."
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 3 | 2: 3 (with balcony)",
+    "symmetry": "symmetric",
+    "groundFloor": "dark vintage shopfront",
+    "signage": "none legible",
+    "roofline": "flat cornice",
+    "citation": "strip.jpg pand 2 (x 251-437 px)",
+    "photoRows": [1, 3, 3],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012180260",
+   "slug": "vface-180260",
+   "address": "Vijzelstraat 85B",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "casement-triple",
+      "bays": 1,
+      "storeys": 3,
+      "storeyHeights": [3.8, 4.3, 4.2],
+      "windowHead": {"kind": "round"},
+      "windowSurround": "stone-lintel",
+      "bayWindows": {"bay": 0, "storeys": [1]},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#181414",
+       "fascia": true,
+       "fasciaColour": "#181414",
+       "sign": {
+        "text": "GIFTSHOP",
+        "textColour": "#d83828",
+        "mount": "fascia"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#504c49",
+     "frame": "#dedad0",
+     "door": "#181414",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Giftshop A & S",
+    "category": "shop=gift",
+    "osm": {"type": "node", "id": 3374387924, "name": "Giftshop A & S"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: dark fascia with red neon Giftshop sign, ornate white stone wide bay window on 1st floor and arched window on 2nd, pediment dormer."
+   },
+   "rhythm": {
+    "bays": "1 wide ornate bay",
+    "windowsPerStorey": "ground: shopfront | 1: 1 bay window | 2: 1 wide arched | roof: 1 pediment dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark shopfront with red lettering",
+    "signage": "GIFTSHOP red on black fascia",
+    "roofline": "bracketed cornice with 1 pediment dormer",
+    "citation": "strip.jpg pand 3 (x 437-623 px)",
+    "photoRows": [1, 1, 1, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012180259",
+   "slug": "vface-180259",
+   "address": "Vijzelstraat 87",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.8, 4.1, 3.8],
+      "windowSurround": "sill",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#181c1a",
+       "fascia": true,
+       "fasciaColour": "#181c1a",
+       "sign": {
+        "text": "PRIWET",
+        "textColour": "#f2efe8",
+        "mount": "fascia"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#797d77",
+     "frame": "#dedad0",
+     "door": "#181c1a",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Priwet Rossia",
+    "category": "shop=convenience",
+    "osm": {"type": "node", "id": 2736379479, "name": "Priwet Rossia"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2025-06-16",
+    "agreement": "osm-and-photo",
+    "note": "strip 2025-06-16: black fascia PRIWET, dark painted brick, 3 storeys, 2 bays, pediment dormer."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shop | 1: 2 | 2: 2 | roof: 1 pediment dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "black fascia shopfront",
+    "signage": "PRIWET white on black fascia",
+    "roofline": "simple cornice with 1 pediment dormer",
+    "citation": "strip.jpg pand 4 (x 623-783 px)",
+    "photoRows": [1, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012175158",
+   "slug": "vface-175158",
+   "address": "Vijzelstraat 89",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "bell",
+      "cornice": "none",
+      "crownCap": "flat",
+      "crownShoulder": "concave",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.5, 3.1, 2.8],
+      "atticWindows": 1,
+      "windowSurround": "sill",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#404238",
+       "fascia": true,
+       "fasciaColour": "#404238",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#55514c",
+     "frame": "#dedad0",
+     "door": "#404238",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "red-tile"}
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Pesto Presto",
+    "category": "amenity=fast_food",
+    "osm": {"type": "node", "id": 2736379585, "name": "Pesto Presto"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: grey-olive shopfront (white van partially masks lower left), 3 storeys + neck/spout gable with white cornice cap."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | gable: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "grey-olive storefront",
+    "signage": "none legible",
+    "roofline": "spout gable with stone cap",
+    "citation": "strip.jpg pand 5 (x 783-993 px)",
+    "photoRows": [1, 2, 2, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012175157",
+   "slug": "vface-175157",
+   "address": "Vijzelstraat 91",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "bell",
+      "cornice": "none",
+      "crownCap": "rounded",
+      "crownShoulder": "concave",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.5, 3.1, 2.8],
+      "atticWindows": 1,
+      "windowSurround": "sill",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8cc",
+       "fascia": true,
+       "fasciaColour": "#dcd8cc",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#544c42",
+     "frame": "#dedad0",
+     "door": "#24221e",
+     "stone": "#d4cec0",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "red-tile"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-03: light cream shopfront, 3 storeys + bell gable."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | gable: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "cream storefront",
+    "signage": "none",
+    "roofline": "bell gable",
+    "citation": "strip.jpg pand 6 (x 993-1164 px)",
+    "photoRows": [1, 2, 2, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012175156",
+   "slug": "vface-175156",
+   "address": "Vijzelstraat 93",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.6, 3.4, 2.9],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd6c8",
+       "fascia": true,
+       "fasciaColour": "#dcd6c8",
+       "sign": {
+        "text": "WAKE N BAKE",
+        "textColour": "#262420",
+        "mount": "fascia"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#818480",
+     "frame": "#dedad0",
+     "door": "#24221e",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat",
+     "evidence": "2024-12-03 strip shows flat cornice parapet at ~13.7 m"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Wake 'n Bake",
+    "category": "shop=bakery",
+    "osm": {"type": "node", "id": 2736379701, "name": "Wake 'n Bake"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: cream shopfront Wake 'n Bake, dark charcoal brick, 4 storeys, 2 bays, flat cornice."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "symmetric",
+    "groundFloor": "cream bakery storefront",
+    "signage": "WAKE N BAKE on cream fascia",
+    "roofline": "flat cornice",
+    "citation": "strip.jpg pand 7 (x 1164-1328 px)",
+    "photoRows": [1, 2, 2, 2],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012175155",
+   "slug": "vface-175155",
+   "address": "Vijzelstraat 95",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.6, 3.4, 2.9],
+      "windowSurround": "keystone",
+      "dormers": 1,
+      "dormerStyle": "arched",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2b291e",
+       "fascia": true,
+       "fasciaColour": "#2b291e",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#929391",
+     "frame": "#dedad0",
+     "door": "#2b291e",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Impacto Seedbank",
+    "category": "shop=seeds",
+    "osm": {"type": "node", "id": 3374387925, "name": "Impacto Seedbank"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: dark wood shopfront, dark slate-blue painted brick, white keystones, 4 storeys, 2 bays, arched dormer."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | 3: 2 | roof: 1 arched dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark storefront",
+    "signage": "none legible",
+    "roofline": "bracketed cornice with 1 arched dormer",
+    "citation": "strip.jpg pand 8 (x 1328-1493 px)",
+    "photoRows": [1, 2, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012175154",
+   "slug": "vface-175154",
+   "address": "Vijzelstraat 97",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.7, 3.8, 3.6],
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#424a46",
+       "fascia": true,
+       "fasciaColour": "#424a46",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#71756e",
+     "frame": "#dedad0",
+     "door": "#424a46",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Siam Bowl",
+    "category": "amenity=fast_food",
+    "osm": {"type": "node", "id": 13604824439, "name": "Siam Bowl"},
+    "bag": ["industriefunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: grey shopfront Siam Bowl, 3 storeys, 2 bays, bracketed cornice, 1 dormer."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "grey restaurant storefront",
+    "signage": "none legible",
+    "roofline": "bracketed cornice with 1 dormer",
+    "citation": "strip.jpg pand 9 (x 1492-1657 px)",
+    "photoRows": [1, 2, 2],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012175153",
+   "slug": "vface-175153",
+   "address": "Vijzelstraat 99",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": [1, 2, 2, 1],
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.2, 3.1, 2.9],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e485a",
+       "fascia": true,
+       "fasciaColour": "#d4d4cc",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#54473b",
+     "frame": "#dedad0",
+     "door": "#2e485a",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat",
+     "evidence": "2024-12-03 strip and 3DBAG (eaves 12.81 m, max 12.81 m) show flat cornice roof"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-03: pale fascia over blue shopfront, 4 storeys, 2 bays on 1-2 and wide tripartite band on 3, flat overhanging cornice."
+   },
+   "rhythm": {
+    "bays": "2 bays on storeys 1-2, 1 wide band on storey 3",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | 3: 1 wide",
+    "symmetry": "symmetric",
+    "groundFloor": "blue storefront with pale fascia",
+    "signage": "none legible",
+    "roofline": "flat cornice",
+    "citation": "strip.jpg pand 10 (x 1657-1820 px)",
+    "photoRows": [1, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012175152",
+   "slug": "vface-175152",
+   "address": "Vijzelstraat 101",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.6, 3.4, 3.2],
+      "windowSurround": "sill",
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e2620",
+       "fascia": true,
+       "fasciaColour": "#7a2c24",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#68635c",
+     "frame": "#dedad0",
+     "door": "#2e2620",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-03: dark storefront with dark red fascia, 3 storeys, 2 bays, simple cornice and 1 dormer."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark storefront with red fascia",
+    "signage": "none legible",
+    "roofline": "simple cornice with 1 dormer",
+    "citation": "strip.jpg pand 11 (x 1820-1986 px)",
+    "photoRows": [1, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012165050",
+   "slug": "vface-165050",
+   "address": "Vijzelstraat 103",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Vijzelstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [4.1, 4.4, 4.2],
+      "windowSurround": "stone-lintel",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd6c4",
+       "fascia": false,
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#c4baa0"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#796e65",
+     "frame": "#dedad0",
+     "door": "#dcd6c4",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {"material": "red-tile"}
+   },
+   "groundFloor": {
+    "use": "other",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "bag-only",
+    "note": "strip 2024-12-03: beige awning storefront, 3 storeys, 3 bays, bracketed cornice and ornate pediment dormer."
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | roof: 1 pediment dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "beige awning storefront",
+    "signage": "none",
+    "roofline": "bracketed cornice with 1 pediment dormer",
+    "citation": "strip.jpg pand 12 (x 1986-2233 px)",
+    "photoRows": [1, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012165079",
+   "slug": "vface-165079",
+   "address": "Vijzelstraat 105-111A",
+   "design": {
+    "fronts": [
+     {
+      "id": "a",
+      "street": "Vijzelstraat",
+      "share": 0.28,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 4.1, 4.0],
+      "windowSurround": "keystone",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "palette": {
+       "brick": "#50524e",
+       "frame": "#dedad0",
+       "stone": "#d8d2c4"
+      },
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dedad0",
+       "fascia": true,
+       "fasciaColour": "#dedad0",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     },
+     {
+      "id": "b",
+      "street": "Vijzelstraat",
+      "share": 0.18,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "arched",
+      "bays": [1, 2, 1, 3],
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.8, 3.8, 3.3],
+      "bayWindows": {"bay": 0, "storeys": [2]},
+      "dormers": 0,
+      "palette": {
+       "brick": "#543f35",
+       "frame": "#dedad0",
+       "stone": "#c8b8a4"
+      },
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#5c241c",
+       "fascia": true,
+       "fasciaColour": "#5c241c",
+       "displayWindows": 1,
+       "stallriser": "low"
+      }
+     },
+     {
+      "id": "c",
+      "street": "Vijzelstraat",
+      "share": 0.16,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.8, 3.7],
+      "windowSurround": "sill",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "palette": {
+       "brick": "#4c4a44",
+       "frame": "#dedad0",
+       "stone": "#d4cec0"
+      },
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd6c8",
+       "fascia": true,
+       "fasciaColour": "#dcd6c8",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     },
+     {
+      "id": "d",
+      "street": "Vijzelstraat",
+      "share": 0.38,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.8, 4.0, 3.8, 3.5],
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#243632",
+       "fascia": true,
+       "fasciaColour": "#243632",
+       "sign": {
+        "text": "VLAAMSCH BROODHUIS",
+        "textColour": "#d8c89c",
+        "mount": "fascia"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#5f5a56",
+     "frame": "#dedad0",
+     "door": "#243632",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Vlaamsch Broodhuis",
+    "category": "shop=bakery",
+    "osm": {"type": "node", "id": 7824913273, "name": "Vlaamsch Broodhuis"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: corner pand spans 4 historic fronts (105-111A): 3-bay dark brick + pediment dormer, 4-storey brick with red oriel, narrow 2-bay house, ornate 4-storey corner Vlaamsch Broodhuis."
+   },
+   "rhythm": {
+    "bays": "4 fronts: a 3 bays, b 2/1/3 bays, c 2 bays, d 3 bays",
+    "windowsPerStorey": "a: shop | 3 | 3 | dormer; b: shop | 2 | 1 oriel | 3; c: shop | 2 | 2 | dormer; d: shop | 3 | 3 | 3 | dormer",
+    "symmetry": "each front symmetric",
+    "groundFloor": "four storefronts along corner block",
+    "signage": "VLAAMSCH BROODHUIS on dark green corner fascia",
+    "roofline": "varied cornices and pediment dormers",
+    "citation": "strip.jpg pand 13 (x 2233-2930 px)",
+    "photoRows": [4, 10, 9, 6, 2],
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012180260", "stripRow": 437, "evidence": "2024-12-03 strip: cornice at ~12.4 m"},
+   {"pand": "0363100012180259", "stripRow": 460, "evidence": "2024-12-03 strip: cornice at ~11.8 m"},
+   {"pand": "0363100012175158", "stripRow": 557, "evidence": "2024-12-03 strip: spout gable foot at ~9.4 m (3DBAG 8.32 m misreads)"},
+   {"pand": "0363100012175157", "stripRow": 557, "evidence": "2024-12-03 strip: bell gable foot at ~9.4 m"},
+   {"pand": "0363100012175155", "stripRow": 385, "evidence": "2024-12-03 strip: cornice at ~13.7 m"},
+   {"pand": "0363100012165079", "front": "a", "stripRow": 445, "evidence": "2024-12-03 strip: 105 cornice at ~12.2 m"},
+   {"pand": "0363100012165079", "front": "b", "stripRow": 337, "evidence": "2024-12-03 strip: 107 top cornice at ~14.9 m"},
+   {"pand": "0363100012165079", "front": "c", "stripRow": 465, "evidence": "2024-12-03 strip: 109 cornice at ~11.7 m"},
+   {"pand": "0363100012165079", "front": "d", "stripRow": 333, "evidence": "2024-12-03 strip: 111 cornice at ~15.0 m"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 65,
+   "evidence": "2025-06-16 strip shows steep gables and slated roofs behind cornices on Vijzelstraat 81-111"
+  }
+ }
+}

@@ -1,0 +1,420 @@
+{
+ "street": "Utrechtsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169212",
+   "addresses": [
+    "Utrechtsestraat 18A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 18A",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000834454"
+    },
+    {
+     "address": "Herengracht 587-2",
+     "use": "kantoorfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012075209"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725878508,
+     "lngLat": [
+      4.8975792,
+      52.3653455
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18A",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "name": "Property Of...",
+      "shop": "bag",
+      "website": "https://thepropertyof.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169159",
+   "addresses": [
+    "Utrechtsestraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 18",
+     "use": "logiesfunctie",
+     "areaM2": 234,
+     "bagId": "0363010000834453"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5060048556,
+     "lngLat": [
+      4.8975642,
+      52.3653926
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "bar",
+      "name": "Bar Bitterbal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171121",
+   "addresses": [
+    "Utrechtsestraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 16-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000834450"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725878434,
+     "lngLat": [
+      4.8975401,
+      52.3654449
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16-H",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "pub",
+      "check_date": "2025-03-15",
+      "indoor_seating": "yes",
+      "name": "Hunter's The Bar",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171122",
+   "addresses": [
+    "Utrechtsestraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 14-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000834448"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725878222,
+     "lngLat": [
+      4.8975372,
+      52.3654806
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2025-03-15",
+      "name": "Hunter's Coffeeshop",
+      "outdoor_seating": "yes",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://hunters-coffeeshop.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178850",
+   "addresses": [
+    "Utrechtsestraat 12A",
+    "Utrechtsestraat 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 12A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001019738"
+    },
+    {
+     "address": "Utrechtsestraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001019739"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5060022035,
+     "lngLat": [
+      4.8974734,
+      52.365514
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "cuisine": "vietnamese",
+      "email": "info@omai.nl",
+      "indoor_seating": "yes",
+      "name": "Ô MAI Vietnamees Restaurant",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "outdoor_seating": "yes",
+      "website": "https://omai.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178849",
+   "addresses": [
+    "Utrechtsestraat 10A",
+    "Utrechtsestraat 10B",
+    "Utrechtsestraat 10C",
+    "Utrechtsestraat 10D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000954131"
+    },
+    {
+     "address": "Utrechtsestraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000954132"
+    },
+    {
+     "address": "Utrechtsestraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000954133"
+    },
+    {
+     "address": "Utrechtsestraat 10D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954134"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4349806693,
+     "lngLat": [
+      4.8974588,
+      52.3655429
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10HS",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2023-09-13",
+      "cuisine": "salad",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "SLA",
+      "opening_hours": "Mo-Su 11:30-21:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 896 0694",
+      "toilets:wheelchair": "no",
+      "website": "https://ilovesla.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178845",
+   "addresses": [
+    "Utrechtsestraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 8-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000834443"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5060048555,
+     "lngLat": [
+      4.8974864,
+      52.3655971
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "fast_food",
+      "check_date": "2025-03-15",
+      "cuisine": "burger",
+      "drive_through": "no",
+      "indoor_seating": "yes",
+      "name": "Burgermeester",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178942",
+   "addresses": [
+    "Utrechtsestraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 6-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000834440"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725879687,
+     "lngLat": [
+      4.8974539,
+      52.3656457
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "cuisine": "french;dutch;international",
+      "email": "info@kleinbreda-amsterdam.com",
+      "indoor_seating": "yes",
+      "name": "Klein Breda",
+      "opening_hours": "Mo-Su 12:00-14:30,18:00-22:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 362 0030",
+      "source": "Website;local knowledge;survey",
+      "source:date": "2014-02-11",
+      "website": "https://www.bredagroup-amsterdam.com/restaurant-kleinbreda/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178844",
+   "addresses": [
+    "Utrechtsestraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000834437"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1759851506,
+     "lngLat": [
+      4.897438,
+      52.3656807
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "pub",
+      "check_date": "2023-04-11",
+      "contact:facebook": "https://www.facebook.com/dragshowbarLellebel/",
+      "description": "Small cozy bar with stage annex dance floor, drag queen contests, karaoke, jazz nights and wonderfull authentic art deco lights. Before entering check the Barbi & Ken collection in the window.",
+      "lgbtq": "primary",
+      "name": "Lellebel",
+      "opening_hours": "Mo-Th,Su 20:00-03:00; Fr-Sa 20:00-04:00",
+      "website": "https://www.lellebel.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

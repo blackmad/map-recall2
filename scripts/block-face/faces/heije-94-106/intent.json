@@ -1,0 +1,462 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "heije-94-106",
+ "street": "Jan Pieter Heijestraat",
+ "sources": [
+  {
+   "id": "strip-2024-11-29",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-29",
+   "image": "staging/block-face/heije-94-106/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Jan Pieter Heijestraat 94A-108: 108 Makelaar Bert (1899 corner block, arched white ground front, 5 right bays + blind left bays, mansard + 2 dormers); 104-106 twin 3-bay brick fronts with centre arched dormers; 100-102 Objet (6-bay 1905 block with 2 balconies and 2 dormers); 96-98 (@my Surinaamse broodjes & Coffieshop, 2x3 bays); 94A (vita Lente / MyCorner, 2 wide-spaced axes)."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012104660",
+   "slug": "heije-104660",
+   "address": "Jan Pieter Heijestraat 108",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 5,
+      "gridAt": {"from": 0.30, "to": 0.99},
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.4, 3.4, 3.4],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "keystone": true}},
+      "dormers": 2,
+      "dormerAt": [{"from": 0.38, "to": 0.49}, {"from": 0.68, "to": 0.79}],
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcdad2",
+       "fascia": true,
+       "fasciaColour": "#dcdad2",
+       "head": "round",
+       "displayWindows": 6,
+       "awning": {"style": "fabric-straight", "colour": "#204088"},
+       "sign": {"text": "MAKELAAR BERT", "textColour": "#204088"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#674b38",
+     "frame": "#e8e6de",
+     "door": "#222420",
+     "stone": "#e0dbd0",
+     "cornice": "#e0dbd0"
+    },
+    "roof": {
+     "material": "red-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "office",
+    "name": "Makelaar Bert",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: white arched ground arcade Makelaar Bert with blue awnings"
+   },
+   "rhythm": {
+    "bays": "5 window axes + 2 blind left bays",
+    "windowsPerStorey": "ground: arched shopfront | 1: 5 | 2: 5 | 3: 5 | attic: 2",
+    "symmetry": "1899 corner block with blind left return wall",
+    "groundFloor": "white arched ground front with blue awnings",
+    "signage": "fascia",
+    "roofline": "bracketed cornice with red-tile mansard and 2 pediment dormers",
+    "citation": "strip 2024-11-29: 4 storeys, 5 active + 2 blind bays, red-brown brick",
+    "photoGables": 0,
+    "schemaLimits": ["two blind brick arch panels on left corner flank"]
+   }
+  },
+  {
+   "pandId": "0363100012237320",
+   "slug": "heije-237320",
+   "address": "Jan Pieter Heijestraat 106",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.4, 3.2, 3.1, 3.1],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "keystone": true}},
+      "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e3028",
+       "fascia": true,
+       "fasciaColour": "#2e3028",
+       "awning": {"style": "fabric-straight", "colour": "#686658"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#483824",
+     "wallTint": "measured",
+     "frame": "#e4e2d8",
+     "door": "#223426",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only",
+    "note": "strip 2024-11-29: dark storefront with striped awning"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3 | 3: 3 | attic: 1",
+    "symmetry": "paired with 104",
+    "groundFloor": "dark storefront with striped awning",
+    "signage": "none",
+    "roofline": "cornice with centre 1-bay wall dormer",
+    "citation": "strip 2024-11-29: 4 storeys + centre dormer, dark brown brick, centre balconies",
+    "photoRows": [1, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012237175",
+   "slug": "heije-237175",
+   "address": "Jan Pieter Heijestraat 104",
+   "sameAs": "0363100012237320",
+   "overrides": {
+    "fronts": [
+     {
+      "doorBay": 2,
+      "balconies": {"storeys": [1, 2, 3], "bays": [1], "style": "guard"}
+     }
+    ],
+    "palette": {
+     "brick": "#463a26",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "bag-only",
+    "note": "strip 2024-11-29: dark storefront with striped awning matching 106"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3 | 3: 3 | attic: 1",
+    "symmetry": "paired with 106",
+    "groundFloor": "dark storefront with striped awning",
+    "signage": "none",
+    "roofline": "cornice with centre 1-bay wall dormer",
+    "citation": "strip 2024-11-29: 4 storeys + centre dormer, dark brown brick, centre balconies",
+    "photoRows": [1, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012121222",
+   "slug": "heije-121222",
+   "address": "Jan Pieter Heijestraat 100-102",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "share": 0.5,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.4, 3.1, 3.1, 3.0],
+      "bands": "painted",
+      "bandLines": ["sill", "head"],
+      "bandHeights": {"sill": 0.1, "head": 0.12},
+      "bandStoreys": [1, 2, 3],
+      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#262826",
+       "fascia": true,
+       "fasciaColour": "#c6c4bc"
+      }
+     },
+     {
+      "id": "front1",
+      "share": 0.5,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.4, 3.1, 3.1, 3.0],
+      "bands": "painted",
+      "bandLines": ["sill", "head"],
+      "bandHeights": {"sill": 0.1, "head": 0.12},
+      "bandStoreys": [1, 2, 3],
+      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#262826",
+       "fascia": true,
+       "fasciaColour": "#c6c4bc",
+       "sign": {"text": "OBJET", "textColour": "#262826"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#564836",
+     "frame": "#e4e4dc",
+     "door": "#223426",
+     "stone": "#dedad0",
+     "stoneMaterial": "painted",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "red-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Objet",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: dark storefront with pale grey fascia Objet"
+   },
+   "rhythm": {
+    "bays": "6 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 6 | 2: 6 | 3: 6 | attic: 2",
+    "symmetry": "symmetric 6-bay 1905 block",
+    "groundFloor": "dark storefront with pale grey fascia",
+    "signage": "fascia",
+    "roofline": "heavy cornice with red-tile mansard and 2 pediment dormers",
+    "citation": "strip 2024-11-29: 4 storeys, 6 axes, dark brown brick with white bands, 2 dormers",
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012236700",
+   "slug": "heije-236700",
+   "address": "Jan Pieter Heijestraat 96-98",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "share": 0.5,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.3, 3.1, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "widthCourses": 2}},
+      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#467a32",
+       "fascia": true,
+       "fasciaColour": "#467a32",
+       "sign": {"text": "MY SURINAAMSE BROODJES", "textColour": "#f2efe8"}
+      }
+     },
+     {
+      "id": "front1",
+      "share": 0.5,
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.3, 3.1, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "stone", "widthCourses": 2}},
+      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "tower": {"bays": {"from": 1, "to": 2}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#68a244",
+       "fascia": true,
+       "fasciaColour": "#68a244",
+       "sign": {"text": "COFFIESHOP", "textColour": "#f2efe8"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#635440",
+     "frame": "#e6e4dc",
+     "door": "#242622",
+     "stone": "#e0dbd0",
+     "cornice": "#e0dbd0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "@my Surinaamse broodjes",
+    "bag": ["winkelfunctie", "bijeenkomstfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: green storefronts @my Surinaamse broodjes (98) and Coffieshop (96)"
+   },
+   "rhythm": {
+    "bays": "6 window axes (3+3)",
+    "windowsPerStorey": "ground: 2 shops | 1: 6 | 2: 6 | 3: 6 | attic: 3",
+    "symmetry": "paired 1900 double front (dormer left, 2-bay wall dormer right)",
+    "groundFloor": "green shopfronts",
+    "signage": "green fascias",
+    "roofline": "cornice with pediment dormer left and 2-bay wall dormer right",
+    "citation": "strip 2024-11-29: 4 storeys, 6 axes, brown brick",
+    "photoRows": [4, 6, 6, 6, 3],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012116622",
+   "slug": "heije-116622",
+   "address": "Jan Pieter Heijestraat 94A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 2,
+      "storeyWindowWidths": {"1": 0.95, "2": 0.95, "3": 0.95},
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.4, 3.4, 3.3],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "wallAnchors": {"storeys": [1, 2, 3]},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#202220",
+       "fascia": true,
+       "fasciaColour": "#202220",
+       "residentialDoor": {"side": "left", "colour": "#4e3422"},
+       "shopShare": 0.78,
+       "sign": {"text": "MYCORNER", "textColour": "#e8e2d0"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#674c38",
+     "frame": "#e6e4dc",
+     "door": "#4e3422",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "MyCorner",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "photo-only",
+    "note": "strip 2024-11-29: black storefront MYCORNER with left brown residential door (OSM lists vita Lente on Jacob van Lennepstraat 94)"
+   },
+   "rhythm": {
+    "bays": "2 wide-spaced window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "2-axis corner block",
+    "groundFloor": "black storefront with left residential door",
+    "signage": "fascia",
+    "roofline": "heavy cornice",
+    "citation": "strip 2024-11-29: 4 storeys, 2 wide-spaced axes, red-brown brick with wall anchors",
+    "photoRows": [2, 2, 2, 2],
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012104660", "stripRow": 315, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~14.0 m below mansard roof"},
+   {"pand": "0363100012237320", "stripRow": 363, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~12.8 m below centre wall dormer"},
+   {"pand": "0363100012237175", "stripRow": 363, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~12.8 m below centre wall dormer"},
+   {"pand": "0363100012121222", "front": "front0", "stripRow": 371, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~12.6 m below red-tile mansard"},
+   {"pand": "0363100012121222", "front": "front1", "stripRow": 371, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~12.6 m below red-tile mansard"},
+   {"pand": "0363100012236700", "front": "front0", "stripRow": 375, "evidence": "strip 2024-11-29: cornice at ~12.5 m"},
+   {"pand": "0363100012236700", "front": "front1", "stripRow": 375, "evidence": "strip 2024-11-29: cornice at ~12.5 m"},
+   {"pand": "0363100012116622", "stripRow": 331, "frontRoof": {"pitchDeg": 30}, "evidence": "strip 2024-11-29: cornice at ~13.6 m"}
+  ],
+  "corniceGroups": [],
+  "identical": [
+   {"pands": ["0363100012237320", "0363100012237175"], "evidence": "strip 2024-11-29: mirrored 1899 pair 104-106"}
+  ],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 30,
+   "evidence": "strip 2024-11-29 shows mansards and sky above cornices"
+  }
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "middenweg-32-38",
+ "street": "Middenweg",
+ "sources": [
+  {
+   "id": "strip-2023-01-02",
+   "kind": "street-panorama",
+   "capturedAt": "2023-01-02",
+   "image": "staging/block-face/middenweg-32-38/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Middenweg 32-40: 1890s 3-storey brick shop-and-upper-flat row (Dam Feestartikelen, Teaupe, Klein Berlijn, Carla, Coffee Company)."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012076072",
+   "slug": "middenweg-076072",
+   "address": "Middenweg 40",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Middenweg",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.6, 3.4],
+      "windowSurround": "keystone",
+      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2a2c2e",
+       "fascia": true,
+       "fasciaColour": "#8a2222",
+       "sign": {"text": "DAM FEESTARTIKELEN", "textColour": "#f2efe8"}
+      }
+     }
+    ],
+    "palette": {"brick": "#5c4335", "frame": "#eeeeea", "door": "#222420", "stone": "#e4e0d6", "cornice": "#e0dcd2"},
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Dam Feestartikelen",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: dark grey storefront with red fascia"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3",
+    "symmetry": "paired with 38",
+    "groundFloor": "dark storefront with red fascia",
+    "signage": "fascia",
+    "roofline": "bracketed cornice, 1 dormer",
+    "citation": "strip 2023-01-02: 3 storeys, 3 bays, dark brown brick with white bands"
+   }
+  },
+  {
+   "pandId": "0363100012236582",
+   "slug": "middenweg-236582",
+   "address": "Middenweg 38",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Middenweg",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.6, 3.4],
+      "windowSurround": "keystone",
+      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {"colour": "#5a5d5e", "fascia": true, "fasciaColour": "#5a5d5e"}
+     }
+    ],
+    "palette": {"brick": "#684c3c", "frame": "#efefe9", "door": "#3a2822", "stone": "#e5e1d7", "cornice": "#e1ddd3"},
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Teaupe",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: grey storefront"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3",
+    "symmetry": "paired with 40",
+    "groundFloor": "grey storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice, 1 dormer",
+    "citation": "strip 2023-01-02: 3 storeys, 3 bays, brown brick with white bands"
+   }
+  },
+  {
+   "pandId": "0363100012165263",
+   "slug": "middenweg-165263",
+   "address": "Middenweg 36",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Middenweg",
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.6, 3.4],
+      "windowSurround": "keystone",
+      "balconies": {"storeys": [2], "bays": [1], "style": "guard"},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#cfc8b8",
+       "fascia": true,
+       "fasciaColour": "#cfc8b8",
+       "sign": {"text": "KLEINBERLIJN", "textColour": "#262420"}
+      }
+     }
+    ],
+    "palette": {"brick": "#70503e", "frame": "#eeeeea", "door": "#4a2c20", "stone": "#e4e0d6", "cornice": "#e0dcd2"},
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Klein Berlijn",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: cream stone storefront Klein Berlijn, bell gable"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3",
+    "symmetry": "3-bay gabled centrepiece",
+    "groundFloor": "cream stone storefront",
+    "signage": "fascia",
+    "roofline": "bell gable",
+    "citation": "strip 2023-01-02: 3 storeys + gable, 3 bays, brown brick"
+   }
+  },
+  {
+   "pandId": "0363100012165971",
+   "slug": "middenweg-165971",
+   "address": "Middenweg 34",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Middenweg",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.6, 3.4],
+      "windowSurround": "keystone",
+      "balconies": {"storeys": [2], "bays": [1], "style": "guard"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#9e9484",
+       "fascia": true,
+       "fasciaColour": "#9e9484",
+       "sign": {"text": "CARLA", "textColour": "#f2efe8"}
+      }
+     }
+    ],
+    "palette": {"brick": "#785844", "frame": "#efefe9", "door": "#7a7266", "stone": "#e5e1d7", "cornice": "#e1ddd3"},
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Carla",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: taupe storefront Carla"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3",
+    "symmetry": "3-bay front",
+    "groundFloor": "taupe storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice, 1 dormer",
+    "citation": "strip 2023-01-02: 3 storeys, 3 bays, brown brick"
+   }
+  },
+  {
+   "pandId": "0363100012162622",
+   "slug": "middenweg-162622",
+   "address": "Middenweg 32",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Middenweg",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.6, 3.4],
+      "windowSurround": "keystone",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222422",
+       "fascia": true,
+       "fasciaColour": "#222422",
+       "sign": {"text": "COFFEE COMPANY", "textColour": "#f2efe8"}
+      }
+     }
+    ],
+    "palette": {"brick": "#6c4e3c", "frame": "#eeeeea", "door": "#222420", "stone": "#e4e0d6", "cornice": "#e0dcd2"},
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "cafe",
+    "name": "Coffee Company",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: dark storefront Coffee Company"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: cafe | 1: 2 | 2: 2",
+    "symmetry": "2-bay corner front",
+    "groundFloor": "dark cafe storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice, 1 dormer",
+    "citation": "strip 2023-01-02: 3 storeys, 2 bays, brown brick"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {"pands": ["0363100012076072", "0363100012236582"], "evidence": "strip 2023-01-02: matching cornice height on 38-40"}
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {"source": "recipe", "pitchDeg": 30, "rakeClear": 0.12, "evidence": "strip 2023-01-02 shows mansard roofs and bell gable"}
+ }
+}

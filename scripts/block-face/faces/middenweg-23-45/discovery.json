@@ -1,0 +1,428 @@
+{
+ "street": "Middenweg",
+ "seed": "0363100012153750",
+ "members": [
+  "0363100012153750",
+  "0363100012159689",
+  "0363100012152998",
+  "0363100012162639",
+  "0363100012158535"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012153750 (face continues: 237205 153661 070411 153133 237095 156682 160438)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012158535 (face continues: 166142 160031 152974 165733 162613 163387 106738 089037 165304 062610 124497 146413 127812 154368 154171 236303)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012062154",
+   "reason": "frontage 43.9 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012075476",
+   "reason": "frontage 50.8 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012082515",
+   "reason": "frontage 66.5 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012097216",
+   "reason": "frontage 77.6 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012115630",
+   "reason": "frontage 48.1 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012125908",
+   "reason": "frontage 38.4 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012150930",
+   "reason": "no frontage on Middenweg: No footprint edge faces Middenweg"
+  },
+  {
+   "pandId": "0363100012153086",
+   "reason": "frontage 89.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012153098",
+   "reason": "frontage 89.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012153315",
+   "reason": "frontage 72.6 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012153630",
+   "reason": "sightline to Middenweg crosses 0363100012161632"
+  },
+  {
+   "pandId": "0363100012155594",
+   "reason": "frontage 77.8 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012155900",
+   "reason": "frontage 61.8 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012156352",
+   "reason": "frontage 50.4 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012156463",
+   "reason": "frontage 77.5 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012156574",
+   "reason": "frontage 87.8 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012157096",
+   "reason": "frontage 74.6 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012158029",
+   "reason": "frontage 77.9 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012158036",
+   "reason": "frontage 89.4 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012158064",
+   "reason": "frontage 89.4 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012158361",
+   "reason": "frontage 91.8 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012158700",
+   "reason": "sightline to Middenweg crosses 0363100012237205"
+  },
+  {
+   "pandId": "0363100012160032",
+   "reason": "frontage 94.8 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012160080",
+   "reason": "sightline to Middenweg crosses 0363100012161043"
+  },
+  {
+   "pandId": "0363100012160338",
+   "reason": "frontage 127.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012160363",
+   "reason": "sightline to Middenweg crosses 0363100012152633"
+  },
+  {
+   "pandId": "0363100012161057",
+   "reason": "frontage 78.6 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012161110",
+   "reason": "frontage 127.4 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012161632",
+   "reason": "sightline to Middenweg crosses 0363100012162622"
+  },
+  {
+   "pandId": "0363100012161784",
+   "reason": "frontage 37.6 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012162058",
+   "reason": "frontage 88.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012162098",
+   "reason": "frontage 32.1 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012162101",
+   "reason": "frontage 84.4 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012162336",
+   "reason": "frontage 84.6 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012162543",
+   "reason": "frontage 80.9 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012162630",
+   "reason": "frontage 60.5 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012162642",
+   "reason": "frontage 89.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012162857",
+   "reason": "frontage 54.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012163543",
+   "reason": "frontage 127.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012164032",
+   "reason": "frontage 44.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012164096",
+   "reason": "sightline to Middenweg crosses 0363100012158700"
+  },
+  {
+   "pandId": "0363100012164661",
+   "reason": "frontage 89.6 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012164913",
+   "reason": "frontage 87.5 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012165215",
+   "reason": "frontage 86.5 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012165286",
+   "reason": "frontage 77.6 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012165321",
+   "reason": "sightline to Middenweg crosses 0363100012164146"
+  },
+  {
+   "pandId": "0363100012165360",
+   "reason": "frontage 56.5 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012165606",
+   "reason": "frontage 89.4 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012165934",
+   "reason": "frontage 127.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012166371",
+   "reason": "frontage 38.2 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012166418",
+   "reason": "frontage 41.9 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012166501",
+   "reason": "frontage 51.2 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012166907",
+   "reason": "frontage 68.2 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012167178",
+   "reason": "frontage 31.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012167192",
+   "reason": "sightline to Middenweg crosses 0363100012152633"
+  },
+  {
+   "pandId": "0363100012167332",
+   "reason": "frontage 89.3 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012183254",
+   "reason": "sightline to Middenweg crosses 0363100012154171"
+  },
+  {
+   "pandId": "0363100012193284",
+   "reason": "frontage 61.1 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012194780",
+   "reason": "frontage 35.4 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012194781",
+   "reason": "frontage 30.4 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012198165",
+   "reason": "sightline to Middenweg crosses 0363100012164146"
+  },
+  {
+   "pandId": "0363100012198166",
+   "reason": "sightline to Middenweg crosses 0363100012164735"
+  },
+  {
+   "pandId": "0363100012202973",
+   "reason": "sightline to Middenweg crosses 0363100012237095"
+  },
+  {
+   "pandId": "0363100012207846",
+   "reason": "frontage 74.1 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012209247",
+   "reason": "frontage 74.0 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012236223",
+   "reason": "frontage 127.2 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012236349",
+   "reason": "frontage 68.4 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012236466",
+   "reason": "sightline to Middenweg crosses 0363100012076072"
+  },
+  {
+   "pandId": "0363100012236861",
+   "reason": "frontage 50.2 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012240692",
+   "reason": "frontage 35.6 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012253737",
+   "reason": "frontage 44.5 m from Middenweg"
+  },
+  {
+   "pandId": "0363100012076072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012152633",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012157763",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012161043",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012162622",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164146",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164735",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165263",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165971",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012235955",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236330",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236502",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236582",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236825",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012153750",
+   "alongM": 0,
+   "widthM": 4.93,
+   "eavesM": 14.65,
+   "roofMaxM": 14.66,
+   "storeys3dbag": 4,
+   "builtYear": 1902,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012159689",
+   "alongM": 4.95,
+   "widthM": 4.98,
+   "eavesM": 15.55,
+   "roofMaxM": 15.57,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012152998",
+   "alongM": 10.1,
+   "widthM": 5.32,
+   "eavesM": 6.29,
+   "roofMaxM": 15.32,
+   "storeys3dbag": 4,
+   "builtYear": 1906,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade.",
+    "Frontage rebuilt as the facade chord over a BAG bay outline (was the 5.32 m bay front; blockFace/bayOutline.ts)."
+   ]
+  },
+  {
+   "pandId": "0363100012162639",
+   "alongM": 15.92,
+   "widthM": 6.33,
+   "eavesM": 16.06,
+   "roofMaxM": 16.11,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade.",
+    "Frontage rebuilt as the facade chord over a BAG bay outline (was the 6.33 m bay front; blockFace/bayOutline.ts)."
+   ]
+  },
+  {
+   "pandId": "0363100012158535",
+   "alongM": 22.26,
+   "widthM": 6.34,
+   "eavesM": 16.1,
+   "roofMaxM": 16.14,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade.",
+    "Frontage rebuilt as the facade chord over a BAG bay outline (was the 6.34 m bay front; blockFace/bayOutline.ts)."
+   ]
+  }
+ ]
+}
