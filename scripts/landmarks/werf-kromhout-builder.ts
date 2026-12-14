@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell} from './worship-shell';
-import {getSink, poly, put, ringFrame, setSink, slab, type Frame} from './nearbar-kit';
+import {getSink, letters, poly, put, ringFrame, setSink, slab, type Frame} from './nearbar-kit';
 import {glyphRuns} from './mixed-case-glyphs';
 import source from './werf-kromhout-footprints.json';
 
@@ -84,8 +84,7 @@ export function buildWerfKromhout(_w: number, _d: number, b: BuildingTools & {ma
     void runs;
     if (g.museum) {
       slab(b, G, tc, 7.35, 2.9, 0.75, 0.05, 'blue', 0.03);
-      const m = glyphRuns('MUSEUM', 0.075);
-      for (const r of m.runs) slab(b, G, tc - m.width / 2 + (r.t0 + r.t1) / 2, 7.46 + r.y0, r.t1 - r.t0, r.y1 - r.y0, 0.02, 'white', 0.08);
+      letters(b, G, 'MUSEUM', tc, 7.46, 0.08, 0.075, 0.02, 'white');
     }
     // white rakes along both slopes, inside the gable outline
     for (const [xe, ye] of [[g.t0 - tc, g.yl], [g.t1 - tc, g.yr]] as const) {

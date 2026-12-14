@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {geomOf} from './cut-face';
-import {slab, poly, put, type Frame} from './nearbar-kit';
+import {letters, slab, poly, put, type Frame} from './nearbar-kit';
 import type {Surface} from './worship-shell';
 import {frameAt, type Chord, type Sec} from './street-front-kit';
 import {glyphRuns, MIXED_CASE_GLYPHS} from './mixed-case-glyphs';
@@ -183,6 +183,9 @@ export function pedimentSolid(b: BuildingTools, f: Frame, t: number, y: number, 
  * between letters (spaced shop lettering such as E S C A P E). Returns the set width.
  */
 export function lettering(b: BuildingTools, f: Frame, text: string, t: number, y: number, px: number, d: number, c: Col, out = 0, track = 0) {
+  if (track === 0 && typeof b.sign === 'function') {
+    return letters(b, f, text, t, y, out, px, d, c);
+  }
   let width = 0;
   const glyphs = [...text].map(ch => glyphRuns(ch, px, MIXED_CASE_GLYPHS));
   for (const g of glyphs) width += g.width;

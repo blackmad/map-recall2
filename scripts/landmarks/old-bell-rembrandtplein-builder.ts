@@ -1,8 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {put, ringFrame, slab, type Frame} from './nearbar-kit';
-import {glyphRuns} from './mixed-case-glyphs';
+import {letters, put, ringFrame, slab, type Frame} from './nearbar-kit';
 import {speklagen} from '../../src/canalRecall/landmarks/speklagen';
 import {steppedGable} from '../../src/canalRecall/landmarks/steppedGable';
 import source from './old-bell-rembrandtplein-footprints.json';
@@ -147,10 +146,9 @@ function glazing(b: BuildingTools, F: Face, t0: number, t1: number, y0: number, 
   for (const y of bars) slab(b, F.f, tc, y - 0.04, w - 2 * B, 0.08, 0.05, frame, o);
   for (let k = 1; k < cols; k++) slab(b, F.f, t0 + w * k / cols, y0 + B, 0.07, y1 - y0 - 2 * B, 0.09, frame, o);
 }
-/** Text from the mixed-case glyph table, centred at t, baseline y. */
-function text(b: BuildingTools, F: Face, s: string, t: number, y: number, px: number, pxY: number, d: number, col: string, out: number) {
-  const {runs, width} = glyphRuns(s, px);
-  for (const r of runs) slab(b, F.f, t - width / 2 + (r.t0 + r.t1) / 2, y + r.y0 / px * pxY, r.t1 - r.t0, (r.y1 - r.y0) / px * pxY, d, col, out);
+/** Text set as crisp sticker-label quads via nearbar-kit letters(), centred at t, baseline y. */
+function text(b: BuildingTools, F: Face, s: string, t: number, y: number, px: number, _pxY: number, d: number, col: string, out: number) {
+  letters(b, F.f, s, t, y, out, px, d, col);
 }
 
 // ---- roof and mansard ------------------------------------------------------------------------------------------------

@@ -602,50 +602,25 @@ function puiAt(p: Painter, w: number, h: number, kind: BayKind): void {
       return;
     }
     const warm = kind === 'shopDeli' || kind === 'shopFlorist' || kind === 'shopCafe' || kind === 'groundShop' ? '255,196,128' : '236,214,180';
-    if (shopPassOn()) {
-      // Lane retail-pass round 3 (`?shopPass=1`): the shelves and goods read as a bookshop behind every generic shop
-      // (blind 2026-11-19). The panoramas show dark reflective glass with a hint of a lit room: two soft pools of
-      // light deep in the shop, a row of ceiling points, the street's reflection over the top and a streak.
-      for (const [cx, cy, rr, a] of [[0.3, 0.5, 0.34, 0.16], [0.72, 0.56, 0.28, 0.12]] as const) {
-        const X = x0 + gw * cx, Y = y0 + gh * cy, R = gw * rr, rg = ctx.createRadialGradient(X, Y, 0, X, Y, R);
-        rg.addColorStop(0, `rgba(${warm},${a})`); rg.addColorStop(1, `rgba(${warm},0)`); ctx.fillStyle = rg; ctx.fillRect(X - R, Y - R, 2 * R, 2 * R);
-      }
-      for (let x = x0 + gw / 8; x < x1; x += gw / 4) { ctx.fillStyle = 'rgba(255,228,184,0.45)'; ctx.fillRect(x - 4, y0 + gh * 0.33, 8, 3); }
-      const sky = ctx.createLinearGradient(0, y0, 0, y0 + gh * 0.5);
-      sky.addColorStop(0, 'rgba(150,164,174,0.40)'); sky.addColorStop(0.6, 'rgba(130,144,154,0.16)'); sky.addColorStop(1, 'rgba(140,154,164,0)');
-      ctx.fillStyle = sky; ctx.fillRect(x0, y0, gw, gh * 0.5);
-      ctx.fillStyle = 'rgba(214,222,228,0.08)'; ctx.beginPath(); ctx.moveTo(x0 + gw * 0.55, y0); ctx.lineTo(x0 + gw * 0.72, y0); ctx.lineTo(x0 + gw * 0.42, y1); ctx.lineTo(x0 + gw * 0.25, y1); ctx.closePath(); ctx.fill();
-      return;
+    // Dark reflective glass with a hint of a lit room: two soft pools of warm light deep in the shop,
+    // a row of ceiling points, the street's reflection over the top and a diagonal streak.
+    for (const [cx, cy, rr, a] of [[0.3, 0.5, 0.34, 0.16], [0.72, 0.56, 0.28, 0.12]] as const) {
+      const X = x0 + gw * cx, Y = y0 + gh * cy, R = gw * rr, rg = ctx.createRadialGradient(X, Y, 0, X, Y, R);
+      rg.addColorStop(0, `rgba(${warm},${a})`); rg.addColorStop(1, `rgba(${warm},0)`); ctx.fillStyle = rg; ctx.fillRect(X - R, Y - R, 2 * R, 2 * R);
     }
-    // The interior glow band: shelf light across the middle of the pane, soft above and below.
-    const band = ctx.createLinearGradient(0, y0 + gh * 0.22, 0, y0 + gh * 0.72);
-    band.addColorStop(0, `rgba(${warm},0)`); band.addColorStop(0.45, `rgba(${warm},0.20)`); band.addColorStop(1, `rgba(${warm},0)`);
-    ctx.fillStyle = band; ctx.fillRect(x0, y0 + gh * 0.22, gw, gh * 0.5);
-    // Shelves: faint lit edges, and dim goods between them (low saturation).
-    for (const t of [0.34, 0.5, 0.66]) { ctx.fillStyle = `rgba(${warm},0.16)`; ctx.fillRect(x0 + 6, y0 + gh * t, gw - 12, 2); }
-    const GOODS = ['86,74,62', '104,88,70', '70,72,74', '112,96,78', '92,70,58'];
-    // Round 3: goods dimmer and uneven (a sheet of equal squares read as a brown stripe across every shop).
-    for (let r = 0; r < 2; r++) for (let x = x0 + 10, k = 0; x < x1 - 22; x += 13 + ((k * 7 + r * 5) % 11), k++) { ctx.fillStyle = `rgba(${GOODS[(k * 3 + r) % GOODS.length]},0.38)`; const hh = gh * (0.07 + 0.05 * (((k * 5 + r) % 4) / 3)); ctx.fillRect(x, y0 + gh * (0.48 + r * 0.16) - hh, 8 + ((k * 3) % 7), hh); }
-    // Ceiling lights: a row of small warm points under the head.
-    for (let x = x0 + gw / 10; x < x1; x += gw / 5) { ctx.fillStyle = 'rgba(255,226,180,0.35)'; ctx.fillRect(x - 5, y0 + 6, 10, 3); }
-    // Round 3: the street in the glass. The upper third reflects the sky and the far side (pale grey-blue fading down
-    // into the interior) and a soft diagonal streak crosses the pane: shop glass by day, not a dark painted board.
-    const sky = ctx.createLinearGradient(0, y0, 0, y0 + gh * 0.42);
-    sky.addColorStop(0, 'rgba(160,174,184,0.42)'); sky.addColorStop(0.55, 'rgba(140,154,164,0.20)'); sky.addColorStop(1, 'rgba(150,164,174,0)');
-    ctx.fillStyle = sky; ctx.fillRect(x0, y0, gw, gh * 0.42);
-    ctx.fillStyle = 'rgba(214,222,228,0.10)'; ctx.beginPath(); ctx.moveTo(x0 + gw * 0.55, y0); ctx.lineTo(x0 + gw * 0.72, y0); ctx.lineTo(x0 + gw * 0.42, y1); ctx.lineTo(x0 + gw * 0.25, y1); ctx.closePath(); ctx.fill();
+    for (let x = x0 + gw / 8; x < x1; x += gw / 4) { ctx.fillStyle = 'rgba(255,228,184,0.45)'; ctx.fillRect(x - 4, y0 + gh * 0.33, 8, 3); }
+    const sky = ctx.createLinearGradient(0, y0, 0, y0 + gh * 0.5);
+    sky.addColorStop(0, 'rgba(150,164,174,0.40)'); sky.addColorStop(0.6, 'rgba(130,144,154,0.16)'); sky.addColorStop(1, 'rgba(140,154,164,0)');
+    ctx.fillStyle = sky; ctx.fillRect(x0, y0, gw, gh * 0.5);
+    ctx.fillStyle = 'rgba(214,222,228,0.08)'; ctx.beginPath(); ctx.moveTo(x0 + gw * 0.55, y0); ctx.lineTo(x0 + gw * 0.72, y0); ctx.lineTo(x0 + gw * 0.42, y1); ctx.lineTo(x0 + gw * 0.25, y1); ctx.closePath(); ctx.fill();
   });
   if (p.pass === 'mask') { ctx.fillStyle = '#000'; ctx.fillRect(x0, y0, gw, gh); }
-  // Round 3 (after the glass's mask, so the bars keep the paint's tint): a transom bar at the door head (a quarter down the glass) with the transom light over it, and a sill over
-  // the stall riser.
+  // Transom bar at the door head (a quarter down the glass) and sill in the pui's frame colour, each with its shadow.
   if (!bar) {
-    // Transom bar and sill in the pui's paint, each with its shadow; the glass set back (shadow along its head and side).
-    p.fill('wall', '#f6f3ec'); const tz = y0 + Math.round(gh * 0.27); ctx.fillRect(x0, tz, gw, 8); ctx.fillRect(x0 - f, y1, gw + 2 * f, 9);
+    p.fill('ink', frame); const tz = y0 + Math.round(gh * 0.27); ctx.fillRect(x0, tz, gw, 8); ctx.fillRect(x0 - f, y1, gw + 2 * f, 9);
     p.shade(() => { ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(x0, tz + 8, gw, 4); ctx.fillRect(x0 - f, y1 + 9, gw + 2 * f, 5); ctx.fillRect(x0, y0, gw, 6); ctx.fillRect(x0, y0, 5, gh); });
   }
   p.fill('ink', frame);
-  // Round 3c (lane retail-look): the café's half-curtain in a dark linen; the pale #9c8f7c read as a beige board in every frame.
-  if (kind === 'shopCafe') { p.fill('ink', '#5e564c'); ctx.fillRect(x0, y0 + Math.round(gh * 0.62), gw, Math.round(gh * 0.38)); }
   if (bar) {
     // Small panes: muntins over the whole glass, a transom bar, and an inner shadow so the glass reads set back.
     p.fill('ink', frame);

@@ -1,9 +1,8 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {getSink, ledgeStrip, put, ringFrame, setSink, slab, type Frame} from './nearbar-kit';
+import {getSink, ledgeStrip, letters, put, ringFrame, setSink, slab, type Frame} from './nearbar-kit';
 import {timberWindow} from './wallen-more-kit';
-import {glyphRuns} from './mixed-case-glyphs';
 import {cantedBayOn} from './canted-bay-kit';
 import {balustrade} from '../../src/canalRecall/landmarks/balustrade';
 import source from './dikker-thijs-leidsestraat-footprints.json';
@@ -67,12 +66,9 @@ export function buildDikkerThijsLeidsestraat(_w: number, _d: number, b: Building
   setSink(sink0);
 }
 
-/** White script lettering on the sign band: mixed-case pixel letters, taller than wide (the script's capitals). */
+/** White script lettering on the sign band via nearbar-kit letters(). */
 function script(b: BuildingTools, F: Frame, text: string, tc: number, px: number) {
-  const {runs, width} = glyphRuns(text, px);
-  const sy = 0.12 / px, y0 = H.sign[0] + 0.22;
-  // the script's strokes are bold: every pixel run is widened by 0.4 px (neighbouring runs overlap, which reads as one stroke)
-  for (const r of runs) ledgeStrip(b, F, tc - width / 2 + (r.t0 + r.t1) / 2, y0 + r.y0 * sy, r.t1 - r.t0 + 0.4 * px, (r.y1 - r.y0) * sy, 0.06, 'concrete', 0.3);
+  letters(b, F, text, tc, H.sign[0] + 0.22, 0.3, px, 0.06, 'concrete');
 }
 
 /** Granite pier of alternating long and short blocks with sunk joints. */
