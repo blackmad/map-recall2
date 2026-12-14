@@ -1,0 +1,18 @@
+{
+  "id": "dominicuskerk",
+  "countedBy": "counted from rectified panorama w02-136 (recording_2025-06-16_03-46-32_01112, 2025-06-16)",
+  "facades": [
+    {
+      "name": "Dominicuskerk Spuistraat SE Neo-Gothic facade (136 deg)",
+      "bearing": 136,
+      "photo": "artifacts/landmark-briefs/dominicuskerk/w02-136.jpg",
+      "alongM": [6.0, 38.0],
+      "heightM": [13.2, 20.0],
+      "rows": [6],
+      "columns": 6,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Six Neo-Gothic pointed-arch aisle windows below six aligned clerestory windows separated by stepped buttresses with stone pinnacles."
+    }
+  ]
+}
