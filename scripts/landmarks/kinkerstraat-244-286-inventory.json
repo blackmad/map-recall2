@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 1,
+ "id": "kinkerstraat-244-286",
+ "pand": "0363100012236631",
+ "brief": "scripts/landmarks/kinkerstraat-244-286-brief.md",
+ "signature": [
+  "pale-stucco-fronts-264-272",
+  "brick-arched-row-250-286",
+  "dark-kruidvat-block-244-248"
+ ],
+ "walls": [
+  {
+   "tag": "w01-159",
+   "bearing": 159,
+   "lengthM": 79.4,
+   "centre": [4.8647, 52.3656],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00358",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "pale-stucco-fronts-264-272",
+     "kind": "other",
+     "where": "Kinkerstraat 264-272 (s 32.9-45.3 m): three pale-grey painted stucco fronts with stone cornices and pediment dormers",
+     "approxSizeM": [12.4, 15.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00358",
+     "how": "light greyBrick stucco band with white-framed T-windows, cornice, and dormers"
+    },
+    {
+     "id": "brick-arched-row-250-286",
+     "kind": "other",
+     "where": "Kinkerstraat 274-286 and 250-262: red-brown brick-arched and plain-brick fronts with white courses, blocked heads, frieze cornices, and dormers",
+     "approxSizeM": [61.7, 15.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00358",
+     "how": "measured brick fronts with white sill/impost bands, blocked heads, white cornices, and dormers"
+    },
+    {
+     "id": "dark-kruidvat-block-244-248",
+     "kind": "window-shape",
+     "where": "Kinkerstraat 244-248 (s 74.1-91.8 m): dark brown post-war infill block over the red Kruidvat shopfront with flat parapet and 4 storeys of regular windows",
+     "approxSizeM": [17.7, 15.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00358",
+     "how": "dark ochre-brown post-war front with red ground fascia band and regular 4-storey window grid"
+    }
+   ]
+  }
+ ]
+}

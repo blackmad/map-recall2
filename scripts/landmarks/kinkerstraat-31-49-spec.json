@@ -1,0 +1,29 @@
+{
+ "id": "kinkerstraat-31-49",
+ "name": "Kinkerstraat 31-49 (1886-1890 historic commercial row)",
+ "category": "ordinary",
+ "heightMetres": 17,
+ "galleryView": {
+  "yawDeg": -25,
+  "pitchDeg": 16
+ },
+ "bagYear": 1889,
+ "surveyedSource": "BAG panden 0363100012158968..0363100012157926 (10 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11, 2025-07-03).",
+ "identity": {
+  "addresses": "Kinkerstraat 31-49 (10 BAG panden)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8d634d",
+  "ochre": "#a7795c",
+  "greyBrick": "#4e463d",
+  "stone": "#eceae0",
+  "frame": "#f1f0e8",
+  "dark": "#26292b",
+  "slate": "#383b3e"
+ },
+ "attribution": {
+  "title": "Kinkerstraat 31-49 (1886-1890 historic commercial row)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

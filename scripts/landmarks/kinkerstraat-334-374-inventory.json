@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 1,
+ "id": "kinkerstraat-334-374",
+ "pand": "0363100012166359",
+ "brief": "scripts/landmarks/kinkerstraat-334-374-brief.md",
+ "signature": [
+  "plain-brick-row-364-374",
+  "gabled-balcony-axis-344-362",
+  "brick-arched-334-342"
+ ],
+ "walls": [
+  {
+   "tag": "w01-159",
+   "bearing": 159,
+   "lengthM": 74.9,
+   "centre": [4.8615, 52.3645],
+   "evidence": "photo",
+   "panoId": "2025_10_01_05_29_50_00240",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "plain-brick-row-364-374",
+     "kind": "window-shape",
+     "where": "Kinkerstraat 364-374 (s 0-30.1 m): six 4-storey red-brown plain-brick fronts with white cornices and pediment dormers",
+     "approxSizeM": [30.1, 15.5],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00240",
+     "how": "6 measured 3-axis fronts with white cornice and pediment dormers"
+    },
+    {
+     "id": "gabled-balcony-axis-344-362",
+     "kind": "balcony-ironwork",
+     "where": "Kinkerstraat 344-362 (s 30.1-79.6 m): ten 1902 dark-brick fronts with centre balconettes and tall stepped/curved gables on 362 and 344-352",
+     "approxSizeM": [49.5, 17.5],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00240",
+     "how": "10 measured fronts with centre balconettes, tall stepped/pointed gable crowns on 362 & 344-352, and dormers"
+    },
+    {
+     "id": "brick-arched-334-342",
+     "kind": "other",
+     "where": "Kinkerstraat 334-342 (s 79.6-99.5 m): wide brick-arched fronts with white sill/impost bands, blocked white heads, heavy white frieze cornice, and dormers",
+     "approxSizeM": [19.9, 15.0],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_05_29_50_00240",
+     "how": "white speklagen/voussoirs, heavy white frieze cornice, and 5 dormers"
+    }
+   ]
+  }
+ ]
+}

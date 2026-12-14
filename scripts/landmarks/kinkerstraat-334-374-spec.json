@@ -1,0 +1,28 @@
+{
+ "id": "kinkerstraat-334-374",
+ "name": "Kinkerstraat 334-374 (even-side 1902 balcony-axis & gable row)",
+ "category": "ordinary",
+ "heightMetres": 18,
+ "galleryView": {
+  "yawDeg": 155,
+  "pitchDeg": 16
+ },
+ "bagYear": 1902,
+ "surveyedSource": "BAG panden 0363100012166359..0363100012072741 (18 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11, 2025-10-01).",
+ "identity": {
+  "addresses": "Kinkerstraat 334-374 (18 BAG panden)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7c503e",
+  "ochre": "#684839",
+  "stone": "#eceae0",
+  "frame": "#f1f0e8",
+  "dark": "#26292b",
+  "slate": "#464a4e"
+ },
+ "attribution": {
+  "title": "Kinkerstraat 334-374 (even-side historic commercial row)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

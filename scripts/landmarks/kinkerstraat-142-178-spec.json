@@ -1,0 +1,30 @@
+{
+ "id": "kinkerstraat-142-178",
+ "name": "Kinkerstraat 142-178 (1985 arcade, SNS Bank & historic row)",
+ "category": "ordinary",
+ "heightMetres": 17,
+ "galleryView": {
+  "yawDeg": 155,
+  "pitchDeg": 16
+ },
+ "bagYear": 1900,
+ "surveyedSource": "BAG panden 0363100012237396..0363100012164341 (11 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11, 2025-06-30).",
+ "identity": {
+  "addresses": "Kinkerstraat 142-178 (11 BAG panden)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8c5743",
+  "greyBrick": "#595346",
+  "ochre": "#6e5c4c",
+  "stone": "#eceae0",
+  "concrete": "#9c9d95",
+  "frame": "#f1f0e8",
+  "dark": "#26292b",
+  "slate": "#464a4e"
+ },
+ "attribution": {
+  "title": "Kinkerstraat 142-178 (even-side mixed commercial row)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

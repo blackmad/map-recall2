@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 1,
+ "id": "kinkerstraat-288-332",
+ "pand": "0363100012159927",
+ "brief": "scripts/landmarks/kinkerstraat-288-332-brief.md",
+ "signature": [
+  "brick-arched-row-322-332",
+  "black-and-neo-renaissance-296-306",
+  "olive-infill-288-292"
+ ],
+ "walls": [
+  {
+   "tag": "w02-159",
+   "bearing": 159,
+   "lengthM": 28.3,
+   "centre": [4.8634, 52.3652],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00335",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-arched-row-322-332",
+     "kind": "other",
+     "where": "Kinkerstraat 322-332 (s 0-30.2 m): continuous red brick-arched row with white sill/impost courses, blocked white heads, heavy white frieze cornice, and pediment dormers",
+     "approxSizeM": [30.2, 15.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00335",
+     "how": "white courses, blocked heads, frieze cornice, and 6 pediment dormers"
+    },
+    {
+     "id": "black-and-neo-renaissance-296-306",
+     "kind": "other",
+     "where": "Kinkerstraat 296-306 (s 58.3-83.0 m): black-painted 306 next to white-banded neo-renaissance 296-304",
+     "approxSizeM": [24.7, 15.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00335",
+     "how": "charcoal slate 306 + white speklagen and blocked heads on 296-304"
+    },
+    {
+     "id": "olive-infill-288-292",
+     "kind": "window-shape",
+     "where": "Kinkerstraat 288-292 (s 83.0-95.3 m): olive-grey 1985 infill block with wide horizontal windows and a central pointed gable dormer",
+     "approxSizeM": [12.3, 16.0],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00335",
+     "how": "greyBrick infill with wide white-framed windows and central gable crown"
+    }
+   ]
+  }
+ ]
+}

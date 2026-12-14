@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 1,
+ "id": "kinkerstraat-31-49",
+ "pand": "0363100012158968",
+ "brief": "scripts/landmarks/kinkerstraat-31-49-brief.md",
+ "signature": [
+  "black-painted-corner-31",
+  "plain-brick-row-33-47",
+  "neo-renaissance-corner-49"
+ ],
+ "walls": [
+  {
+   "tag": "w01-337",
+   "bearing": 337,
+   "lengthM": 53.5,
+   "centre": [4.87382, 52.36766],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00916",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "black-painted-corner-31",
+     "kind": "other",
+     "where": "Kinkerstraat 31 (s 0-5.2 m): black-painted brick corner front with two axes of white-framed T-windows and white keystones",
+     "approxSizeM": [5.2, 13.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00916",
+     "how": "charcoal slate wall band with 2 axes of white-framed T-windows and white keystones"
+    },
+    {
+     "id": "plain-brick-row-33-47",
+     "kind": "window-shape",
+     "where": "Kinkerstraat 33-47 (s 5.2-53.0 m): eight 1890s 3-axis red-brown brick fronts with heavy cream cornices, white pediment dormers (box dormer on 33), and shopfronts",
+     "approxSizeM": [47.8, 15.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00916",
+     "how": "8 measured 3-axis fronts in graded brick tones with heavy cream cornice ledge and roof dormers"
+    },
+    {
+     "id": "neo-renaissance-corner-49",
+     "kind": "other",
+     "where": "Kinkerstraat 49 (s 53.0-57.5 m): neo-renaissance brick front with white speklagen, relieving arches, and brick wall dormer rising through the cornice",
+     "approxSizeM": [4.5, 16.5],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_10-58-37_00916",
+     "how": "white speklagen, blocked white heads, and brick wall dormer crown"
+    }
+   ]
+  }
+ ]
+}
