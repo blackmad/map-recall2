@@ -230,5 +230,55 @@ export function interiorPart0(c: InteriorCtx): boolean {
     addPlant(hw * 0.82, z0, -1.42, 1.05);
     return true;
   }
+  if (tpl === 'daycare') {
+    // Kinderopvang / Dutch daycare playroom (Partou, CompaNanny, Kindergarden — feedback 49443449):
+    // warm bright cream playroom, birch cubby shelves with colourful toy bins, low child-sized play tables & tiny chairs,
+    // soft colourful play mat, pinned children's art display, cheerful window-art cutouts near the front glass.
+    addPendants([-hw * 0.5, 0, hw * 0.5], 0xfff8e4, 0xffe4a0, 0xf2ece2);
+    const birch = M(0xdcc296), paleBirch = M(0xe8d4b0);
+    const toyColors = [M(0xe45a48), M(0xf4c430), M(0x4aa0d8), M(0x4ca86c), M(0xf08c38)];
+    // Soft colourful play mat on the floor
+    box(hw * 1.48, 0.025, 0.96, 0, z0 + 0.015, -0.78, M([0x88c4a8, 0x8cb8d8, 0xe8c488, 0xd8a8b8][vi]));
+    // Low birch cubby shelving unit along back wall with colourful wooden toy storage bins
+    box(hw * 1.76, 0.86, 0.36, 0, z0 + 0.43, -1.58, birch);
+    for (let r = 0; r < 2; r++) {
+      const sy = z0 + 0.24 + r * 0.36;
+      for (let i = 0, x = -hw * 0.72; x <= hw * 0.72; x += 0.36, i++) {
+        box(0.24, 0.22, 0.28, x, sy, -1.5, toyColors[(i + r + vi) % toyColors.length]);
+      }
+    }
+    // Pinned children's drawings & colourful art board along the upper back wall
+    box(hw * 1.54, 0.54, 0.03, 0, z0 + 1.46, -1.74, paleBirch);
+    for (let i = 0, x = -hw * 0.6; x <= hw * 0.6; x += 0.38, i++) {
+      box(0.26, 0.32, 0.015, x, z0 + 1.46, -1.71, M(0xfaf8f2));
+      box(0.16, 0.14, 0.01, x, z0 + 1.48, -1.7, toyColors[(i + vi) % toyColors.length]);
+    }
+    // Low child-sized play tables & tiny colourful chairs in the foreground
+    const tableXs = hw > 1.35 ? [-hw * 0.44, hw * 0.44] : [0];
+    for (const [ti, tx] of tableXs.entries()) {
+      box(0.76, 0.045, 0.56, tx, z0 + 0.48, -0.74, paleBirch);
+      for (const lx of [-0.32, 0.32]) for (const lz of [-0.22, 0.22]) {
+        cyl(0.022, 0.024, 0.46, tx + lx, z0 + 0.23, -0.74 + lz, birch, 6);
+      }
+      // Wooden building blocks on the play table
+      box(0.1, 0.1, 0.1, tx - 0.12, z0 + 0.55, -0.72, toyColors[ti % toyColors.length]);
+      box(0.1, 0.1, 0.1, tx + 0.08, z0 + 0.55, -0.76, toyColors[(ti + 1) % toyColors.length]);
+      // Two tiny colourful chairs beside each table
+      for (const [ci, cx] of [tx - 0.5, tx + 0.5].entries()) {
+        const cMat = toyColors[(ti * 2 + ci + vi) % toyColors.length];
+        box(0.26, 0.035, 0.26, cx, z0 + 0.28, -0.74, cMat);
+        box(0.26, 0.24, 0.035, cx, z0 + 0.42, -0.85, cMat);
+        cyl(0.02, 0.02, 0.26, cx, z0 + 0.13, -0.74, birch, 6);
+      }
+    }
+    // Cheerful colourful paper window-art decals near the front glass
+    const decalCount = Math.max(3, Math.floor((hw * 1.6) / 0.55));
+    for (let i = 0; i < decalCount; i++) {
+      const dx = -hw * 0.72 + (i + 0.5) * ((hw * 1.44) / decalCount);
+      const dy = z0 + 1.25 + (i % 2) * 0.28;
+      sph(0.09, dx, dy, -0.18, toyColors[(i + vi) % toyColors.length]);
+    }
+    return true;
+  }
   return false;
 }

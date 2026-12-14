@@ -46,6 +46,8 @@ export const INDIE_BREAKOUT_TEMPLATES = [
   'pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican',
   // Pass 2 Lane F (feedback 92265097 vape shop, a1a86844 piano/music instrument store): appended last so indices stay unchanged.
   'vape', 'musicStore',
+  // Pass 3 Lane K (feedback 49443449 Partou / Dutch kinderopvang chains): appended last so indices stay unchanged.
+  'daycare',
 ] as const;
 export type IndieTemplate = (typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number];
 
@@ -145,12 +147,21 @@ const R4_HEALTH = /^(dentist|doctors|clinic|veterinary|hospital|medical_supply|p
 const R4_HORECA = /^(bar|nightclub|hookah_lounge|casino|biergarten|stripclub|music_venue|karaoke_box|gambling|adult_gaming_centre|amusement_arcade|escape_game|hotel|hostel|guest_house|apartment)$/;
 export function indieR4ForTags(tags: Record<string, string>): IndieTemplate | null {
   const { amenity, shop, craft, office, healthcare, tourism, leisure } = tags;
+  const name = (tags.name ?? '').trim();
   if (shop === 'vacant' || tags['disused:shop'] || tags['disused:amenity']) return null;
+  // Pass 3 Lane K (feedback 49443449 Partou / kinderopvang chains): dedicated daycare/kinderopvang archetype before famServices.
+  const isDaycareExplicit = /\b(kinderdagverblijf|kinderopvang|kindercentrum|peuterspeelzaal|buitenschoolse opvang|bso|cr[eè]che|daycare|partou|compananny|kindergarden|smallsteps|korein|woest zuid|blos kinderopvang|hero kindercentra|hestia kinderopvang|impuls kinderopvang)\b/i.test(name);
+  const isDaycareShortChain = /^(partou|compananny|kindergarden|smallsteps|blos|korein|hero|hestia|woest zuid|impuls)\b/i.test(name);
+  if (amenity === 'kindergarten' || amenity === 'childcare' || isDaycareExplicit
+    || (isDaycareShortChain && (amenity === 'school' || !!office || !shop || shop === 'yes'))) return 'daycare';
+  // Pass 3 Lane K (feedback c264913e Artsy Avenue): art cafes / atelier cafes classify as coffeeBar, never office or famServices.
+  if (/\b(artsy avenue|art ?caf[eé]|atelier ?caf[eé]|kunst ?caf[eé]|gallery ?caf[eé])(?![a-z])/i.test(name)
+    || ((shop === 'art' || tourism === 'gallery' || amenity === 'arts_centre' || amenity === 'studio' || !!office) && /\b(caf[eé]|koffie|coffee|espresso)(?![a-z])/i.test(name))) return 'coffeeBar';
   if (shop === 'sports' || shop === 'outdoor' || shop === 'fishing' || shop === 'scuba_diving' || shop === 'ski') return 'sportsShop';
   if (shop === 'chemist' || shop === 'cosmetics' || shop === 'perfumery') return 'drugstore';
   if (shop === 'optician' || shop === 'hearing_aids' || shop === 'sunglasses') return 'opticien';
   if (shop === 'computer' || shop === 'electronics' || shop === 'hifi' || shop === 'camera' || shop === 'telecommunication' || shop === 'appliance' || shop === 'video_games'
-    || craft === 'electronics_repair' || shop === 'repair' && /phone|gsm|telefoon|mobile|iphone|computer|pc\b|laptop/i.test(tags.name ?? '')) return 'electronics';
+    || craft === 'electronics_repair' || shop === 'repair' && /phone|gsm|telefoon|mobile|iphone|computer|pc\b|laptop/i.test(name)) return 'electronics';
   if (shop === 'wine' || shop === 'alcohol' || shop === 'beverages') return 'wineShop';
   if (shop === 'art' || tourism === 'gallery' || shop === 'frame' || amenity === 'arts_centre') return 'gallery';
   // Home goods read as the round-2 showroom (sofa, lamps, a sideboard) on the home contact sheet; second-hand and charity
@@ -158,12 +169,15 @@ export function indieR4ForTags(tags: Record<string, string>): IndieTemplate | nu
   if (shop === 'houseware' || shop === 'kitchen' || shop === 'curtain' || shop === 'flooring' || shop === 'carpet' || shop === 'interior' || shop === 'bathroom_furnishing' || shop === 'antiques') return 'homeShop';
   if (shop === 'second_hand' || shop === 'charity' || shop === 'wigs') return 'secondHand';
   // Breakout subcategories from famFood / famGoods / famServices / famHoreca / famHealth (storefronts-3d-20261208):
-  if (shop === 'chocolate' || (shop === 'confectionery' && /chocolat|bonbon|praline|cacao/i.test(tags.name ?? ''))) return 'chocolatier';
+  if (shop === 'chocolate' || (shop === 'confectionery' && /chocolat|bonbon|praline|cacao/i.test(name))) return 'chocolatier';
   if (shop && /^(deli|pasta|spices|farm|health_food|dairy|organic|patisserie|tea|coffee)$/.test(shop)) return 'deli';
   if (shop === 'musical_instrument' || craft === 'musical_instrument' || craft === 'piano_tuner'
-    || (shop === 'music' && /\b(piano|vleugel|gitaar|guitar|viool|violin|instrument|muziekinstrument|brass|drum|synth)\b/i.test(tags.name ?? ''))) return 'musicStore';
+    || (shop === 'music' && /\b(piano|piano'?s|vleugel|clavis|cristofori|keymusic|bax ?music|muziek(handel|winkel|huis)?|gitaar|guitar|viool|violin|instrument|muziekinstrument|brass|drum|synth|orgel|klavier|harp|cello)\b/i.test(name))
+    || (!!shop && /\b(piano|piano'?s|vleugel|clavis|cristofori|keymusic|muziekinstrument)\b/i.test(name))) return 'musicStore';
   if (shop === 'music') return 'recordShop';
-  if (shop === 'e-cigarette' || shop === 'vape' || (shop === 'tobacco' && /\b(vape|vapor|e-?sigaret|e-?cig|shisha)\b/i.test(tags.name ?? ''))) return 'vape';
+  if (shop === 'e-cigarette' || shop === 'vape' || (shop === 'tobacco' && /\b(vape|vapor|e-?sigaret|e-?cig|shisha)\b/i.test(name))) return 'vape';
+  // Pass 3 Lane K (feedback 73f8f0bc car dealership): classify shop=car and auto/moto dealers as garage, not generic famGoods.
+  if (shop === 'car' || shop === 'car_repair' || shop === 'car_parts' || shop === 'tyres' || shop === 'motorcycle' || craft === 'car_repair') return 'garage';
   if (shop === 'toys' || shop === 'games') return 'toyShop';
   if (shop === 'pet' || shop === 'pet_grooming') return 'petShop';
   if (shop === 'hardware' || shop === 'doityourself' || shop === 'paint' || shop === 'tool_hire') return 'hardware';
@@ -274,6 +288,7 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   mexican: { fascia: '#9e3e24', letters: '#f7f0e2', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'condensed', frame: '#264246' },
   vape: { fascia: '#1a1c26', letters: '#4ce0f5', word: 'name', content: 'shelves', lit: true, goods: 'tobacco', face: 'condensed', frame: '#181a22' },
   musicStore: { fascia: '#261c16', letters: '#e8c468', word: 'name', content: 'shelves', lit: true, goods: 'books', face: 'serif', frame: '#2a1e16' },
+  daycare: { fascia: '#f5f2ea', letters: '#1f6e5c', word: 'name', content: 'shelves', lit: true, face: 'condensed', frame: '#e8e4da' },
 };
 
 /**

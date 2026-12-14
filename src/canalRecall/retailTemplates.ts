@@ -138,7 +138,7 @@ export function templateForTags(tags: Record<string, string>): RetailTemplate | 
   if (shop === 'smartshop' || shop === 'head_shop' || /smart ?shop|head ?shop/.test(name)) return 'smartshop';
   if (amenity === 'pub' && !/^(primary|only)$/.test(tags.lgbtq ?? '')) return 'brownBar';
   if (amenity === 'bar' && !/^(primary|only)$/.test(tags.lgbtq ?? '') && !/cocktail|lounge|club|wine|sky|rooftop|hotel|barney|coffee|koffie|espresso|roaster|lunchroom|brunch|tea|matcha|juice|smoothie|taproom|craft|natural|bierbar|brewpub|pamela|queer|lgbt/.test(name) && tags.bar !== 'cocktail' && !has(cuisine, /coffee|tea|bakery|breakfast|brunch|lunch/)) return 'brownBar';
-  if (amenity === 'cafe' && /^(caf[eé]|eetcaf[eé]|proeflokaal|tapperij|bodega)(?=[\s']|$)/.test(name) && !has(cuisine, /coffee|tea|bakery|breakfast|brunch|lunch/)) return 'brownBar';
+  if (amenity === 'cafe' && /^(caf[eé]|eetcaf[eé]|proeflokaal|tapperij|bodega)(?=[\s']|$)/.test(name) && !/\b(art|artsy|atelier|gallery|galerie)\b/.test(name) && !has(cuisine, /coffee|tea|bakery|breakfast|brunch|lunch/)) return 'brownBar';
   if (shop === 'bicycle' || (amenity === 'bicycle_rental' && !!name) || (shop === 'sports' && /\b(giant|fiets|bike|bicycle|rijwiel)\b/.test(name))) return 'bike';
   // Window brothels: unnamed (or name:signed=no) amenity=brothel nodes; named clubs are not window rows.
   if (amenity === 'brothel' && (!tags.name || tags['name:signed'] === 'no')) return 'redLight';

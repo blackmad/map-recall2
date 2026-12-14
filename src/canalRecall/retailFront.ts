@@ -818,6 +818,23 @@ function drawWindowDressing(b: Builder, tpl: string, c0: number, c1: number, zr:
     }
     return;
   }
+  if (tpl === 'daycare') {
+    // Kinderopvang / daycare window dressing (Partou, CompaNanny — feedback 49443449): soft frosted lower privacy
+    // band + cheerful colourful paper-cutout window art decals along the glass.
+    const bandH = h * 0.28;
+    b.panel(c0 + 0.02, c1 - 0.02, o, zr + 0.02, zr + bandH, '#f0ece2', false, 0.94);
+    const decals = ['#e45a48', '#f4c430', '#4aa0d8', '#4ca86c', '#f08c38'];
+    const count = Math.max(2, Math.floor((c1 - c0) / 0.55));
+    const step = (c1 - c0 - 0.12) / count;
+    for (let k = 0; k < count; k++) {
+      const dx = c0 + 0.06 + (k + 0.5) * step;
+      const dz = zr + bandH + 0.18 + (k % 2) * 0.22;
+      if (dz + 0.14 < head - 0.06) {
+        b.panel(dx - 0.09, dx + 0.09, o + 0.004, dz, dz + 0.16, decals[k % decals.length], false, 0.96);
+      }
+    }
+    return;
+  }
   if (FROSTED_BAND_TEMPLATES.has(tpl)) {
     // Soft etched/frosted lower privacy film on offices, clinics, practices, salons
     const bandH = h * 0.38;
@@ -1026,7 +1043,12 @@ function varyPanes(recs: GoodsTileRec[], doors: ReadonlyArray<readonly [number, 
 /** The glass of one bay over [c0, c1] x [zr, head], `panes` panes `pw` wide (round 3c / lane retail-real / round 7);
  *  shared by the template front and the ground-floor inset (groundFloorFrontTris). With `recs` (lane shop-variety) its
  *  goods tiles are recorded for varyPanes. */
-function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: number, c1: number, zr: number, head: number, bay: number, panes: number, pw: number, seed: string, recs?: GoodsTileRec[]): void {
+function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: number, c1: number, zr: number, head: number, bay: number, panes: number, pw: number, seed: string, recs?: GoodsTileRec[], skipBacking = false): void {
+  // Pass 3 Lane K (feedback 8447caf8, e778e63e): every non-redGlow retail window pane carries an opaque room backing
+  // behind the glazing so host brick can never bleed through transparent/tiled panes or micro-seams.
+  if (!skipBacking && look.content !== 'redGlow') {
+    b.panel(c0, c1, FRONT.contentOutM - 0.004, zr, head, ROOM_BACKING_HEX, false, 0.9);
+  }
   const passProps = shopPassOn() && !!shopPropsFor(input.template)?.inside;
   if (look.window === 'plate' && !(cellPaneGoodsOn() && input.shopRoom !== undefined)) {
     if (cellPaneGoodsOn()) {
@@ -1251,8 +1273,13 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const zr = base + FRONT.riserM;
   const segs = retailWindowBays(input, s0, s1);
   const lightHex = glassTone('#424a50', 0.65);
-  if (door && puiTop - head > 0.25) b.panel(door.a0, door.a1, FRONT.contentOutM, head + FRONT.transomM, puiTop, lightHex, false, 0.76);
-  if (door && puiTop - head > 0.25) b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, head + FRONT.transomM, frame, 'bottom');
+  if (door && puiTop - head > 0.25) {
+    b.panel(door.a0, door.a1, FRONT.contentOutM, head + FRONT.transomM, puiTop, lightHex, false, 0.76);
+    b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, head + FRONT.transomM, frame, 'bottom');
+  } else if (door && puiTop - head > 0.01) {
+    // Close narrow header strip above the door so raw host brick never shows under the fascia bead.
+    b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, puiTop, frame, 'bottom');
+  }
   const props = shopPropsFor(input.template);
   const recs: GoodsTileRec[] | undefined = look.goods && input.variety !== undefined && shopVarietyOn() ? [] : undefined;
   for (const [bay, [c0, c1]] of segs.entries()) {
@@ -1273,7 +1300,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       const from = b.out.length;
       b.panel(c0, c1, 0.006, zr, head, ROOM_BACKING_HEX, false, 0.9);
       const paneFrom = b.out.length;
-      fillPanes(b, look, input, c0, c1, zr, head, bay, panes, pw, seed, recs);
+      fillPanes(b, look, input, c0, c1, zr, head, bay, panes, pw, seed, recs, true);
       if (cellPaneGoodsOn()) {
         const drawn = b.out.slice(paneFrom), luma = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255); };
         if (!drawn.some(t => t.layer !== undefined) && (!drawn.length || drawn.reduce((m, t) => m + luma(t.hex), 0) / drawn.length < CELL_PANE_LIT_MIN)) {
@@ -1297,6 +1324,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     if (hasLights) {
       b.slab(c0, c1, 0.01, FRONT.frameOutM - 0.03, head, head + FRONT.transomM, frame, 'bottom');
       b.panel(c0, c1, FRONT.contentOutM, head + FRONT.transomM, puiTop, lightHex, false, 0.76);
+    } else if (puiTop - head > 0.01) {
+      // Close narrow strip between window head and fascia bead so raw host brick never bleeds through.
+      b.slab(c0, c1, 0.01, FRONT.frameOutM - 0.03, head, puiTop, frame, 'bottom');
     }
     // Storefronts 2.0: 3D mullions with side returns in near mode (skip in far mode for 12-tri coarse budget).
     if (!far) for (let k = 1; k < panes; k++) { const a = c0 + k * pw; b.fin(a - FRONT.mullionM / 2, a + FRONT.mullionM / 2, FRONT.contentOutM, FRONT.frameOutM - 0.03, zr, puiTop, frame); }
@@ -1307,7 +1337,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   }
   if (recs && look.goods) varyPanes(recs, door ? [[door.a0, door.a1]] : [], look.goods, input);
   // Lane retail-r2: the name on the glass of the widest pane (a restaurant's gilt letters, a salon's frosted film).
-  if (look.glassWord && word && !input.logo && !windows) glassName(b, look, input, word, segs, zr, head);
+  // Pass 3 Lane K: never draw a duplicate glass/transom name when the main fascia already displays the shop name.
+  if (look.glassWord && word && !drawnWord && !input.logo && !windows) glassName(b, look, input, word, segs, zr, head);
   const awning = input.awning ?? look.awning;
   if (awning) {
     const useMarkies = MARKIES_TEMPLATES.has(input.template);
@@ -1435,7 +1466,7 @@ export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: numb
       // Lane shop-glass-20261212 (`?cellPaneGoods`, note bdf1d78b "why black?"): beyond the room tier the cell shows the
       // store's own painted goods, as its template bays do (fillPanes), on a lit glass where the store has none.
       const look = frontLook(input), from = b.out.length, panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM)));
-      fillPanes(b, look, input, c0, c1, z0, z1, 100 + cell, panes, (c1 - c0) / panes, baySeed(input.seed, 100 + cell));
+      fillPanes(b, look, input, c0, c1, z0, z1, 100 + cell, panes, (c1 - c0) / panes, baySeed(input.seed, 100 + cell), undefined, true);
       // A look with no painted goods (a plate-glass chain, HEMA) fills the pane flat and dark: lit glass instead.
       const drawn = b.out.slice(from), luma = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255); };
       if (!drawn.some(t => t.layer !== undefined) && (!drawn.length || drawn.reduce((m, t) => m + luma(t.hex), 0) / drawn.length < CELL_PANE_LIT_MIN)) {
@@ -1589,8 +1620,9 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
     : gf.sign.kind === 'wall-letters' ? !!sgOut && !!word && top - 0.16 - sgOut.crown >= 0.3
       : gf.sign.kind === 'lightbox' ? !!sgOut && Math.min(top - 0.06, sgOut.crown + 0.86) - (sgOut.crown + 0.06) >= 0.3 : false;
   const named = !!(word || input.logo);
-  const inOpeningBoard = gf.sign.kind === 'board-in-opening' || (gf.sign.kind === 'fascia' && gf.fascia.inOpening)
-    || (named && !outsideFits && (gf.sign.kind === 'fascia' || gf.sign.kind === 'wall-letters' || gf.sign.kind === 'lightbox'));
+  const inOpeningBoard = !outsideFits && (gf.sign.kind === 'board-in-opening' || (gf.sign.kind === 'fascia' && gf.fascia.inOpening)
+    || (named && (gf.sign.kind === 'fascia' || gf.sign.kind === 'wall-letters' || gf.sign.kind === 'lightbox')));
+  let drewInOpeningSign = false;
   const hasDoorOpening = ops.some(o => o.kind === 'door');
   const lightHex = glassTone('#7f8b93', 0.5);
   // Lane shop-variety: the goods tiles of every shop opening, planned together with the front's doors.
@@ -1637,7 +1669,6 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
           for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'room';
         } else if (look.content === 'redGlow') content(bb, look, c0, c1, zr, glassTop - FRONT.headGapM, seed);
         else {
-          if (room3d) bb.panel(c0, c1, 0.006, zr, glassTop, ROOM_BACKING_HEX, false, 0.9);
           fillPanes(bb, look, input, c0, c1, zr, glassTop, i * 4 + bay, panes, pw, seed, recs);
           if (room3d) for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'pane';
         }
@@ -1648,6 +1679,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
         // The board inside the opening (The Sting's black board at the arch's springing; Scheltema's blue band).
         bb.slab(o.a0 + 0.04, o.a1 - 0.04, 0, FRONT.frameOutM, glassTop, o.spring, boardHex, 'bottom', false, look.lit);
         letterBoard(bb, input, look, word, o.a0 + 0.04, o.a1 - 0.04, glassTop, o.spring, FRONT.frameOutM + FRONT.letterOutM, ink, boardHex);
+        drewInOpeningSign = true;
       }
       // An arched head's fanlight: dark glass under the arch, a transom bar on the springing line.
       if (o.crown - o.spring > 0.05) {
@@ -1667,7 +1699,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
   const sg = signIdx !== undefined ? ops[signIdx] : undefined;
   const crownTop = Math.max(...ops.map(o => o.crown));
   let drawnWord: [number, number] | null = null;
-  if (gf.sign.kind === 'fascia' && !gf.fascia.inOpening) {
+  if (!drewInOpeningSign && gf.sign.kind === 'fascia' && !gf.fascia.inOpening) {
     const h = Math.min(gf.fascia.heightM ?? FRONT.fasciaM, 1.0), z1 = top - 0.08, z0 = Math.max(crownTop + 0.04, z1 - h);
     if (z1 - z0 >= 0.25) {
       // Lane shops-ride-review (note 8d7fa6e3): the board's ends stand GF_END_CLEAR_M past the end piers' sides, which
@@ -1675,10 +1707,10 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
       b.slab(s0 - GF_END_CLEAR_M, s1 + GF_END_CLEAR_M, 0.01, FRONT.fasciaOutM, z0, z1, boardHex, 'bottom', true, look.lit);
       drawnWord = letterBoard(b, input, look, word, s0 + 0.1, s1 - 0.1, z0, z1, FRONT.fasciaOutM + FRONT.letterOutM, ink, boardHex);
     }
-  } else if (gf.sign.kind === 'wall-letters' && sg && word) {
+  } else if (!drewInOpeningSign && gf.sign.kind === 'wall-letters' && sg && word) {
     const z0 = sg.crown + 0.08, z1 = top - 0.08;
     if (z1 - z0 >= 0.3) drawnWord = b.word(word, sg.a0, sg.a1, (z0 + z1) / 2, FRONT.letterOutM + 0.01, Math.min(0.7, z1 - z0 - 0.04), look.letters === boardHex ? ink : look.letters, finish, look.lit, input.letters);
-  } else if (gf.sign.kind === 'lightbox' && sg) {
+  } else if (!drewInOpeningSign && gf.sign.kind === 'lightbox' && sg) {
     const z0 = sg.crown + 0.06, z1 = Math.min(top - 0.06, z0 + 0.8);
     if (z1 - z0 >= 0.3) {
       if (input.logo) {
