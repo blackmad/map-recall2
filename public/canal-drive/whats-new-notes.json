@@ -3,6 +3,24 @@
   "notes": [
     {
       "date": "2026-12-14",
+      "title": "22 iconic Amsterdam houseboats and a Houseboats gallery filter",
+      "text": "Added 22 bespoke houseboat models in their own Houseboats category on What's New — including the Bilderdijkgracht Mondrian houseboat, the Amstel houseboat with a 1959 Buick on its roof, De Poezenboot, Botel, Kapitein Anna, Radio Veronica, De Bonte Zwaan, Lightship LV12, Schoonschip eco-arks, Nessy (The Boat) in Corten steel, and the Waternet Floating Office.",
+      "where": [
+        4.8931,
+        52.3781
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Canal houseboats back on the water",
+      "text": "Wired the Amsterdam houseboat extract (3,083 arks, converted barges and hullboxes) into the world engine so houseboats render along Bilderdijkgracht, the canal belt, the Amstel and IJ waterways again.",
+      "where": [
+        4.8719,
+        52.3698
+      ]
+    },
+    {
+      "date": "2026-12-14",
       "title": "New shop interiors, glazed vacant bays, canal flank windows, houseboats and park paths",
       "text": "More Amsterdam storefronts now have bespoke 3D interiors — vape shops, music stores, coffee bars, locksmiths, offices and queer bars with angled rainbow flags — alongside brighter Albert Heijn, HEMA and bar interiors and glazed vacant bays instead of black rectangles. Upper-floor string courses now align to spandrels without cutting windows, canal-facing side walls carry windows, brick palettes drop stray pink and yellow tints, houseboats load reliably with tapered barge hulls, tram rails stay continuous across junctions, and park entrance paths ride smoothly."
     },
