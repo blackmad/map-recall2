@@ -8617,7 +8617,6 @@
     if (bicycle === "private" || bicycle === "customers") return "Private \u2014 no public cycling";
     return "No cycling in real life";
   }
-  var PARK_BICYCLE_DENIED = /* @__PURE__ */ new Set([...BICYCLE_DENIED, "use_sidepath"]);
 
   // src/canalRecall/osm/roadProjection.ts
   var PIXELS_PER_METER2 = 3;
