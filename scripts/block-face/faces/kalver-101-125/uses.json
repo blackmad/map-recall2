@@ -1,0 +1,282 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176766",
+   "addresses": [
+    "Kalverstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 101",
+     "use": "winkelfunctie",
+     "areaM2": 420,
+     "bagId": "0363010000696806"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000379,
+     "lngLat": [
+      4.8913776,
+      52.3698046
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "branch": "Amsterdam (Kalverstraat)",
+      "brand": "Ecco",
+      "brand:website": "https://nl.ecco.com",
+      "brand:wikidata": "Q1280255",
+      "brand:wikipedia": "nl:ECCO",
+      "check_date": "2025-11-15",
+      "name": "Ecco",
+      "phone": "+31 85 114 9111",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://nl.ecco.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176765",
+   "addresses": [
+    "Kalverstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 103",
+     "use": "winkelfunctie",
+     "areaM2": 418,
+     "bagId": "0363010000965584"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000382,
+     "lngLat": [
+      4.8913341,
+      52.3697505
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "brand": "Kids Foot Locker",
+      "brand:wikidata": "Q108100400",
+      "check_date": "2025-11-15",
+      "clothes": "children",
+      "name": "Armani Exchange",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175464",
+   "addresses": [
+    "Kalverstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 105",
+     "use": "winkelfunctie",
+     "areaM2": 448,
+     "bagId": "0363010000696809"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000385,
+     "lngLat": [
+      4.8913201,
+      52.3696965
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "105",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "check_date": "2025-11-13",
+      "email": "cm.kalverstraat@henriwillig.com",
+      "name": "Cheese & More by Henri Willig",
+      "opening_hours": "Mo-Su 10:00-19:00",
+      "phone": "+31 6 8370 9622",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://henriwillig.com/bezoek-ons/kaaswinkels/amsterdam/kalverstraat/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175463",
+   "addresses": [
+    "Kalverstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 107",
+     "use": "winkelfunctie",
+     "areaM2": 288,
+     "bagId": "0363010000696810"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000387,
+     "lngLat": [
+      4.8912912,
+      52.3696514
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "107",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "check_date": "2025-11-15",
+      "name": "Mini So",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176770",
+   "addresses": [
+    "Kalverstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Watersteeg 8",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001026143"
+    },
+    {
+     "address": "Watersteeg 10",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001026144"
+    },
+    {
+     "address": "Kalverstraat 109",
+     "use": "winkelfunctie",
+     "areaM2": 697,
+     "bagId": "0363010001026147"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000389,
+     "lngLat": [
+      4.8913064,
+      52.3696065
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "109",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "check_date": "2025-11-15",
+      "name": "Taft",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176771",
+   "addresses": [],
+   "groundUnits": [
+    {
+     "address": "Watersteeg 12",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001026145"
+    },
+    {
+     "address": "Watersteeg 14",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001026146"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000400,
+     "lngLat": [
+      4.891205,
+      52.3694803
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "113",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "brand": "Swarovski",
+      "brand:wikidata": "Q611115",
+      "brand:wikipedia": "en:Swarovski",
+      "check_date": "2025-11-13",
+      "name": "Swarovski",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  }
+ ]
+}

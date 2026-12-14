@@ -1,0 +1,337 @@
+{
+ "street": "Overtoom",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012236959",
+   "addresses": [
+    "Overtoom 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 71",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000768453"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2411543475,
+     "lngLat": [
+      4.8762559,
+      52.3628032
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "71",
+      "addr:postcode": "1054HC",
+      "addr:street": "Overtoom",
+      "amenity": "fast_food",
+      "brand": "Domino's",
+      "brand:wikidata": "Q839466",
+      "brand:wikipedia": "nl:Domino's Pizza",
+      "check_date": "2026-07-14",
+      "cuisine": "pizza",
+      "indoor_seating": "yes",
+      "name": "Domino's",
+      "opening_hours": "Mo-Th 12:00-23:00; Fr 12:00-23:30",
+      "outdoor_seating": "no",
+      "phone": "+31 20 412 2131",
+      "takeaway": "yes",
+      "website": "https://www.dominos.nl/winkel/nl-amsterdamovertoom-30571"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160936",
+   "addresses": [
+    "Overtoom 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 73-H",
+     "use": "winkelfunctie",
+     "areaM2": 240,
+     "bagId": "0363010001020805"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809449329,
+     "lngLat": [
+      4.8761877,
+      52.3627833
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73-H",
+      "addr:postcode": "1054HC",
+      "addr:street": "Overtoom",
+      "check_date": "2026-07-14",
+      "name": "AD Amsterdam huidkliniek",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012164792",
+   "addresses": [
+    "Overtoom 75",
+    "Overtoom 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 75-H",
+     "use": "winkelfunctie",
+     "areaM2": 360,
+     "bagId": "0363010000768457"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 467095833,
+     "lngLat": [
+      4.8760405,
+      52.3627578
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "77-81",
+      "addr:postcode": "1054HC",
+      "addr:street": "Overtoom",
+      "brand": "Etos",
+      "brand:website": "https://www.etos.nl/",
+      "brand:wikidata": "Q2609459",
+      "brand:wikipedia": "nl:Etos",
+      "check_date": "2026-07-14",
+      "name": "Etos",
+      "opening_hours": "Mo 11:00-18:00; Tu-Sa 09:00-18:00; Su 12:00-18:00",
+      "phone": "+31 20 616 7011",
+      "ref": "7270",
+      "shop": "chemist",
+      "website": "https://www.etos.nl/winkels/amsterdam/overtoom-77-81-7270/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160855",
+   "addresses": [
+    "Overtoom 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 79-H",
+     "use": "winkelfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001020806"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809449381,
+     "lngLat": [
+      4.8759243,
+      52.3627191
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "79-H",
+      "addr:postcode": "1054HC",
+      "addr:street": "Overtoom",
+      "check_date": "2026-07-14",
+      "name": "Centraal Stomerij",
+      "shop": "dry_cleaning",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012155842",
+   "addresses": [
+    "Overtoom 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 81-H",
+     "use": "winkelfunctie",
+     "areaM2": 305,
+     "bagId": "0363010000768470"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809450539,
+     "lngLat": [
+      4.8758365,
+      52.3627008
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "81-H",
+      "addr:postcode": "1054HC",
+      "addr:street": "Overtoom",
+      "amenity": "pharmacy",
+      "check_date": "2026-07-14",
+      "healthcare": "pharmacy",
+      "name": "Wittop Koning",
+      "opening_hours": "Mo-Fr 08:30-17:30",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.wittopkoning.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012157398",
+   "addresses": [
+    "Overtoom 83"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012163204",
+   "addresses": [
+    "Overtoom 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 85-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000768475"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2809450566,
+     "lngLat": [
+      4.8756754,
+      52.3626552
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "85-H",
+      "addr:postcode": "1054HC",
+      "addr:street": "Overtoom",
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "indoor_seating": "yes",
+      "name": "Effendy",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012149493",
+   "addresses": [
+    "Overtoom 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 87-H",
+     "use": "winkelfunctie",
+     "areaM2": 699,
+     "bagId": "0363010000906696"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 497170755,
+     "lngLat": [
+      4.8756788,
+      52.3625432
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103-107",
+      "addr:postcode": "1054BV",
+      "addr:street": "Eerste Constantijn Huygensstraat",
+      "name": "Huygens Place",
+      "stars": "4",
+      "tourism": "hotel",
+      "website": "https://huygensplace.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2809450583,
+     "lngLat": [
+      4.8755733,
+      52.3626368
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87-H",
+      "addr:postcode": "1054HC",
+      "addr:street": "Overtoom",
+      "check_date": "2024-07-15",
+      "name": "Schooltje.nl",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,617 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "middenweg-32-38",
+ "chunks": [
+  {
+   "seq": 246,
+   "entry": {
+    "id": "chunk-face-middenweg-32-38",
+    "category": "street-survey",
+    "name": "face-middenweg-32-38",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-middenweg-32-38.glb?asset=45974a90ea778669",
+    "sha256": "45974a90ea77866989d7a0789322f9152d2ba6fa2184bb40ff7ea273c897ddae",
+    "bytes": 192492,
+    "triangles": 6367,
+    "primitives": 32,
+    "instance": {
+     "anchor": [
+      4.929534476633237,
+      52.35425688304114
+     ],
+     "northOffsetDegrees": 227.5978,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -22.943,
+      0,
+      -15.865
+     ],
+     "max": [
+      16.549,
+      15.85,
+      0.312
+     ]
+    },
+    "height": 15.85,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012076072",
+     "NL.IMBAG.Pand.0363100012236582",
+     "NL.IMBAG.Pand.0363100012165263",
+     "NL.IMBAG.Pand.0363100012165971",
+     "NL.IMBAG.Pand.0363100012162622"
+    ],
+    "replaces": [
+     "ordinary-0363100012076072",
+     "ordinary-0363100012236582",
+     "ordinary-0363100012165263",
+     "ordinary-0363100012165971",
+     "ordinary-0363100012162622"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9296283,
+         52.3541937
+        ],
+        [
+         4.929492,
+         52.3541166
+        ],
+        [
+         4.9296302,
+         52.354031
+        ],
+        [
+         4.9297334,
+         52.3540932
+        ],
+        [
+         4.9297195,
+         52.3541018
+        ],
+        [
+         4.9297319,
+         52.3541098
+        ],
+        [
+         4.9296808,
+         52.3541439
+        ],
+        [
+         4.9296925,
+         52.3541508
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9296283,
+         52.3541937
+        ],
+        [
+         4.929564,
+         52.3542367
+        ],
+        [
+         4.9294235,
+         52.3541571
+        ],
+        [
+         4.9294882,
+         52.3541144
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.929565,
+         52.3542374
+        ],
+        [
+         4.9295018,
+         52.3542793
+        ],
+        [
+         4.9293602,
+         52.3541991
+        ],
+        [
+         4.9294235,
+         52.3541571
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9295018,
+         52.3542793
+        ],
+        [
+         4.9294384,
+         52.3543212
+        ],
+        [
+         4.9292969,
+         52.354241
+        ],
+        [
+         4.9293602,
+         52.3541991
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9294384,
+         52.3543212
+        ],
+        [
+         4.9293863,
+         52.3543557
+        ],
+        [
+         4.9293864,
+         52.3543567
+        ],
+        [
+         4.9293559,
+         52.3543584
+        ],
+        [
+         4.9293557,
+         52.3543574
+        ],
+        [
+         4.9292018,
+         52.3542684
+        ],
+        [
+         4.9292701,
+         52.3542239
+        ],
+        [
+         4.9292982,
+         52.3542401
+        ],
+        [
+         4.9292969,
+         52.354241
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "middenweg-076072",
+      "pandId": "0363100012076072",
+      "buildingId": "NL.IMBAG.Pand.0363100012076072",
+      "address": "Middenweg 40",
+      "frontage": {
+       "x0": -15.981,
+       "x1": -9.499,
+       "widthM": 6.483
+      },
+      "bounds": {
+       "min": [
+        -22.943,
+        0,
+        -12.701
+       ],
+       "max": [
+        -9.499,
+        14.016,
+        0.244
+       ]
+      },
+      "triangles": 1618,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 86
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 656
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 23
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "middenweg-236582",
+      "pandId": "0363100012236582",
+      "buildingId": "NL.IMBAG.Pand.0363100012236582",
+      "address": "Middenweg 38",
+      "frontage": {
+       "x0": -9.499,
+       "x1": -3.009,
+       "widthM": 6.49
+      },
+      "bounds": {
+       "min": [
+        -9.566,
+        0,
+        -13.107
+       ],
+       "max": [
+        -3.009,
+        13.996,
+        0.294
+       ]
+      },
+      "triangles": 1382,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 46
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 608
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 152
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 138,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 23,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 9,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 2,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "middenweg-165263",
+      "pandId": "0363100012165263",
+      "buildingId": "NL.IMBAG.Pand.0363100012165263",
+      "address": "Middenweg 36",
+      "frontage": {
+       "x0": -3.009,
+       "x1": 3.342,
+       "widthM": 6.351
+      },
+      "bounds": {
+       "min": [
+        -3.083,
+        0,
+        -13.141
+       ],
+       "max": [
+        3.342,
+        15.85,
+        0.212
+       ]
+      },
+      "triangles": 1145,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 55
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 96,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 656,
+        "triangleCount": 508
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 264,
+        "triangleCount": 114
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 43,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 9,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "middenweg-165971",
+      "pandId": "0363100012165971",
+      "buildingId": "NL.IMBAG.Pand.0363100012165971",
+      "address": "Middenweg 34",
+      "frontage": {
+       "x0": 3.342,
+       "x1": 9.694,
+       "widthM": 6.353
+      },
+      "bounds": {
+       "min": [
+        3.272,
+        0,
+        -13.162
+       ],
+       "max": [
+        9.696,
+        14.459,
+        0.312
+       ]
+      },
+      "triangles": 1240,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 96,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 60,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 608,
+        "triangleCount": 584
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 132,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 378,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 53,
+        "triangleCount": 15
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 12,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 11,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "middenweg-162622",
+      "pandId": "0363100012162622",
+      "buildingId": "NL.IMBAG.Pand.0363100012162622",
+      "address": "Middenweg 32",
+      "frontage": {
+       "x0": 9.694,
+       "x1": 14.925,
+       "widthM": 5.231
+      },
+      "bounds": {
+       "min": [
+        9.46,
+        0,
+        -15.865
+       ],
+       "max": [
+        16.549,
+        15.771,
+        0.279
+       ]
+      },
+      "triangles": 982,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 192,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 72,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 1164,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 176,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 498,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 68,
+        "triangleCount": 29
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 17,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 13,
+        "triangleCount": 5
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

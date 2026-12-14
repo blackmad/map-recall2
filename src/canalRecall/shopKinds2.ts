@@ -51,12 +51,12 @@ export function cuisineTemplateForTags(tags: Readonly<Record<string, string>>): 
   // Dedicated templates already cover kebab/doner, toko/Indonesian/Surinamese, frites, and pancakes.
   if (hasCuisine(cuisine, /^(kebab|doner|döner|shawarma|indonesian|surinamese|chinese_indonesian|friture|fries|chips|pancakes?)$/)) return null;
   if (/\b(d[oö]ner|kebab|shoarma|shawarma|toko|roti)\b/.test(name)) return null;
-  if (hasCuisine(cuisine, /^(pizza|italian|pasta)$/) || (amenity === 'restaurant' && /\b(pizzeria|trattoria|osteria|ristorante)\b/.test(name))) return 'pizzeria';
+  if (hasCuisine(cuisine, /^(pizza|italian|pasta|italian_pizza)$/) || (amenity === 'restaurant' && /\b(pizzeria|trattoria|osteria|ristorante)\b/.test(name))) return 'pizzeria';
   if (hasCuisine(cuisine, /^(japanese|sushi|ramen|izakaya|yakitori|udon|soba|teppanyaki)$/) || /\b(sushi|ramen|izakaya)\b/.test(name)) return 'japanese';
   if (hasCuisine(cuisine, /^(chinese|thai|korean|vietnamese|asian|noodle|dim_sum|cantonese|sichuan|malaysian|nepalese_tibetan|oriental)$/)
     || (amenity === 'restaurant' && /\b(dim ?sum|pho\b|bibimbap|hot ?pot|noodle)\b/.test(name))) return 'asian';
   if (hasCuisine(cuisine, /^(indian|nepalese|pakistani|sri_lankan|bangladeshi|curry)$/) || (amenity === 'restaurant' && /\b(tandoori|masala|maharaja|taj mahal|namaste|bollywood)\b/.test(name))) return 'indian';
-  if (amenity === 'restaurant' && (hasCuisine(cuisine, /^(steak_house|argentinian|grill|barbecue|steak|burger)$/) || /\b(steak ?house|grill ?room|argentijns|gaucho|el rancho)\b/.test(name))) return 'steakhouse';
+  if (hasCuisine(cuisine, /^burger$/) || (amenity === 'restaurant' && (hasCuisine(cuisine, /^(steak_house|argentinian|grill|barbecue|steak)$/) || /\b(steak ?house|grill ?room|argentijns|gaucho|el rancho)\b/.test(name)))) return 'steakhouse';
   if (hasCuisine(cuisine, /^(mexican|tacos|burrito|tex-mex|colombian|peruvian|latin_american|spanish|tapas)$/) || /\b(taqueria|cantina|tapas)\b/.test(name)) return 'mexican';
   return null;
 }

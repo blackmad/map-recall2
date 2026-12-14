@@ -1,0 +1,647 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "utrechtse-4-18",
+ "street": "Utrechtsestraat",
+ "sources": [
+  {
+   "id": "strip-2024-12-03",
+   "kind": "street-panorama",
+   "capturedAt": "2024-12-03",
+   "image": "staging/block-face/utrechtse-4-18/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "phase-a-lane5",
+  "passes": 1,
+  "note": "Utrechtsestraat 4-18A (even), between Rembrandtplein and Herengracht: 9 pands, 4-storey brick & stucco storefronts plus 3-storey bell-gabled 12A (O Mai)."
+ },
+ "houses": [
+  {
+   "pandId": "0363100012169212",
+   "slug": "uface-169212",
+   "address": "Utrechtsestraat 18A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Utrechtsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.8, 4.1, 3.9, 3.6],
+      "windowHead": {"kind": "segmental"},
+      "windowSurround": "keystone",
+      "bands": "storey",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#24221a",
+       "fascia": true,
+       "fasciaColour": "#24221a",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4e422e",
+     "frame": "#dedad0",
+     "door": "#24221a",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Property Of...",
+    "category": "shop=bag",
+    "osm": {"type": "node", "id": 6814949576, "name": "Property Of..."},
+    "bag": ["winkelfunctie", "kantoorfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: dark fascia shopfront (Property Of...), 4-storey brown-red brick with cream bands and keystones, pediment dormer."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | 3: 2 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark fascia storefront",
+    "signage": "dark fascia, lettering faint",
+    "roofline": "bracketed cornice with 1 pediment dormer",
+    "citation": "strip.jpg pand 1 (x 0-219 px)",
+    "photoRows": [1, 2, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012169159",
+   "slug": "uface-169159",
+   "address": "Utrechtsestraat 18",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Utrechtsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.8, 4.1, 4.0, 3.6],
+      "windowSurround": "keystone",
+      "bands": "storey",
+      "bayWindows": {"bay": 1, "storeys": [2]},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1e2018",
+       "fascia": true,
+       "fasciaColour": "#1e2018",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#57533b",
+     "frame": "#dedad0",
+     "door": "#1e2018",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat",
+     "evidence": "2024-12-03 strip and 3DBAG (eaves 15.70 m, max 15.74 m) show flat parapet behind ornate attic cornice"
+    }
+   },
+   "groundFloor": {
+    "use": "bar",
+    "name": "Bar Bitterbal",
+    "category": "amenity=bar",
+    "osm": {"type": "node", "id": 11520636044, "name": "Bar Bitterbal"},
+    "bag": ["logiesfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: dark fascia shopfront, 3-bay brick & cream stone facade with projecting centre oriel on 2nd floor."
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: bar front | 1: 3 | 2: 3 (centre bay window) | 3: 3",
+    "symmetry": "symmetric",
+    "groundFloor": "black fascia bar front",
+    "signage": "gold lettering on dark fascia (illegible at strip resolution)",
+    "roofline": "heavy stone cornice parapet",
+    "citation": "strip.jpg pand 2 (x 219-496 px)",
+    "photoRows": [1, 3, 3, 3],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171121",
+   "slug": "uface-171121",
+   "address": "Utrechtsestraat 16",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Utrechtsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.6, 3.4, 3.1],
+      "windowSurround": "sill",
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#181d18",
+       "fascia": true,
+       "fasciaColour": "#181d18",
+       "sign": {
+        "text": "HUNTER'S",
+        "textColour": "#d8d4c8",
+        "mount": "fascia"
+       },
+       "displayWindows": 1,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#201e17",
+     "frame": "#dedad0",
+     "door": "#181d18",
+     "stone": "#d4cebe",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "zinc"}
+   },
+   "groundFloor": {
+    "use": "bar",
+    "name": "Hunter's The Bar",
+    "category": "amenity=pub",
+    "osm": {"type": "node", "id": 6814949574, "name": "Hunter's The Bar"},
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: dark fascia with HUNTER'S sign over parasols; 4 storeys, 2 bays, central zinc dormer."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: pub front | 1: 2 | 2: 2 | 3: 2 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark pub front with black umbrellas",
+    "signage": "HUNTER'S on dark fascia",
+    "roofline": "simple cornice with 1 central dormer",
+    "citation": "strip.jpg pand 3 (x 496-661 px)",
+    "photoRows": [1, 2, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171122",
+   "slug": "uface-171122",
+   "address": "Utrechtsestraat 14",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Utrechtsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.4, 3.2, 3.0],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#181d18",
+       "fascia": true,
+       "fasciaColour": "#181d18",
+       "sign": {
+        "text": "HUNTER'S",
+        "textColour": "#d8d4c8",
+        "mount": "fascia"
+       },
+       "displayWindows": 1,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#26241d",
+     "frame": "#dedad0",
+     "door": "#181d18",
+     "stone": "#d4cebe",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat",
+     "evidence": "2024-12-03 strip shows sky directly above simple cornice, no gable or dormer"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Hunter's Coffeeshop",
+    "category": "shop=cannabis",
+    "osm": {"type": "node", "id": 1581349368, "name": "Hunter's Coffeeshop"},
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: dark fascia HUNTER'S; 4 storeys, 2 bays, flat cornice."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "symmetric",
+    "groundFloor": "dark storefront with parasols",
+    "signage": "HUNTER'S on dark fascia",
+    "roofline": "simple cornice",
+    "citation": "strip.jpg pand 4 (x 660-825 px)",
+    "photoRows": [1, 2, 2, 2],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012178850",
+   "slug": "uface-178850",
+   "address": "Utrechtsestraat 12A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Utrechtsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "bell",
+      "cornice": "none",
+      "crownCap": "rounded",
+      "crownShoulder": "concave",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.5, 3.1, 2.9],
+      "atticWindows": 1,
+      "windowSurround": "sill",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#c8961c",
+       "fascia": true,
+       "fasciaColour": "#c8961c",
+       "sign": {
+        "text": "O MAI",
+        "textColour": "#262018",
+        "mount": "fascia"
+       },
+       "displayWindows": 1,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#1c1b16",
+     "frame": "#dedad0",
+     "door": "#c8961c",
+     "stone": "#d8d2c2",
+     "cornice": "#d4cec0"
+    },
+    "roof": {"material": "red-tile"}
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "O Mai Vietnamese Kitchen",
+    "category": "amenity=restaurant",
+    "osm": {"type": "node", "id": 6814949573, "name": "Ô MAI Vietnamees Restaurant"},
+    "bag": ["bijeenkomstfunctie", "woonfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: bright yellow-ochre shopfront O MAI Vietnamese Kitchen, 3 storeys + bell gable."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | gable: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "yellow-ochre framed restaurant front",
+    "signage": "O MAI on yellow fascia",
+    "roofline": "bell gable with rounded stone cap",
+    "citation": "strip.jpg pand 5 (x 825-991 px)",
+    "photoRows": [1, 2, 2, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012178849",
+   "slug": "uface-178849",
+   "address": "Utrechtsestraat 10A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Utrechtsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "crownCap": "rounded",
+      "crownCapSpan": "wide",
+      "doorBay": 1,
+      "windows": "sash",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.8, 4.0, 3.8, 3.3],
+      "windowSurround": "full-frame",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8cc",
+       "fascia": false,
+       "sign": {
+        "text": "SLA",
+        "textColour": "#2a2b26",
+        "mount": "glazing"
+       },
+       "displayWindows": 1,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#21231f",
+     "frame": "#e2ded4",
+     "door": "#e2ded4",
+     "stone": "#dcd7ca",
+     "cornice": "#d8d3c6"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat",
+     "evidence": "2024-12-03 strip and 3DBAG (eaves 15.06 m, max 15.27 m) show curved cornice parapet against sky"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "SLA",
+    "category": "amenity=restaurant",
+    "osm": {"type": "node", "id": 3691916991, "name": "SLA"},
+    "bag": ["bijeenkomstfunctie", "woonfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: cream-white storefront SLA, door right, dark grey-olive brick with white window surrounds, curved pediment cornice."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shop + door | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "symmetric",
+    "groundFloor": "cream storefront, door right",
+    "signage": "SLA on glazing",
+    "roofline": "curved bracketed cornice",
+    "citation": "strip.jpg pand 6 (x 992-1185 px)",
+    "photoRows": [2, 2, 2, 2],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012178845",
+   "slug": "uface-178845",
+   "address": "Utrechtsestraat 8",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Utrechtsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.7, 3.8, 3.6, 3.2],
+      "windowHead": {"kind": "segmental"},
+      "windowSurround": "keystone",
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dedad0",
+       "fascia": true,
+       "fasciaColour": "#3a3d3c",
+       "sign": {
+        "text": "BURGERMEESTER",
+        "textColour": "#f2efe8",
+        "mount": "fascia"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3a3b34",
+     "frame": "#e2ded4",
+     "door": "#3a3d3c",
+     "stone": "#dad5c8",
+     "cornice": "#d6d1c4"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Burgermeester",
+    "category": "amenity=fast_food",
+    "osm": {"type": "node", "id": 6814949572, "name": "Burgermeester"},
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: dark fascia BURGERMEESTER over light framed shopfront, 4 storeys, 2 bays, segmental heads, 1 dormer."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 2 | 2: 2 | 3: 2 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "light storefront with dark fascia",
+    "signage": "BURGERMEESTER white on dark fascia",
+    "roofline": "simple cornice with 1 central dormer",
+    "citation": "strip.jpg pand 7 (x 1184-1366 px)",
+    "photoRows": [1, 2, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012178942",
+   "slug": "uface-178942",
+   "address": "Utrechtsestraat 6",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Utrechtsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.5, 3.3, 2.9],
+      "windowHead": {"kind": "round"},
+      "windowSurround": "keystone",
+      "bands": "storey",
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1d2c28",
+       "fascia": true,
+       "fasciaColour": "#1d2c28",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4d4134",
+     "frame": "#e2ded4",
+     "door": "#1d2c28",
+     "stone": "#ded9cc",
+     "cornice": "#d8d3c6"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Klein Breda",
+    "category": "amenity=restaurant",
+    "osm": {"type": "node", "id": 6814949571, "name": "Klein Breda"},
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: dark green-teal shopfront with tan parasols, warm red brick upper with cream stone arches/bands, 1 dormer."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 2 | 2: 2 | 3: 2 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark green-teal storefront",
+    "signage": "none legible",
+    "roofline": "simple cornice with 1 central dormer",
+    "citation": "strip.jpg pand 8 (x 1367-1551 px)",
+    "photoRows": [1, 2, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012178844",
+   "slug": "uface-178844",
+   "address": "Utrechtsestraat 4",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Utrechtsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 1,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.9, 3.8, 3.6],
+      "windowSurround": "sill",
+      "bands": "storey",
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8cc",
+       "fascia": false,
+       "sign": {
+        "text": "LELLEBEL",
+        "textColour": "#262420",
+        "mount": "glazing"
+       },
+       "displayWindows": 1,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#21231f",
+     "frame": "#e2ded4",
+     "door": "#e2ded4",
+     "stone": "#dcd7ca",
+     "cornice": "#d8d3c6"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "bar",
+    "name": "Lellebel",
+    "category": "amenity=pub",
+    "osm": {"type": "node", "id": 6814949570, "name": "Lellebel"},
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: cream-white shopfront Lellebel, door right, dark grey-brown brick upper with light sill bands, 1 dormer."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: bar + door | 1: 2 | 2: 2 | 3: 2 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "cream bar front, door right",
+    "signage": "LELLEBEL on glazing",
+    "roofline": "simple cornice with 1 central dormer",
+    "citation": "strip.jpg pand 9 (x 1551-1742 px)",
+    "photoRows": [2, 2, 2, 2, 1],
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012178850", "stripRow": 397, "evidence": "2024-12-03 strip: bell-gable foot at ~10.1 m"},
+   {"pand": "0363100012178849", "stripRow": 213, "evidence": "2024-12-03 strip: cornice top at ~14.7 m"},
+   {"pand": "0363100012178845", "stripRow": 233, "evidence": "2024-12-03 strip: cornice top at ~14.2 m"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 45,
+   "evidence": "2024-12-03 strip shows steep slated roofs behind cornices on 18A, 16, 8, 6, 4 and flat parapets on 18, 14, 10A"
+  }
+ }
+}

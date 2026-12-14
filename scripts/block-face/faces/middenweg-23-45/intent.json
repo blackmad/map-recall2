@@ -1,0 +1,282 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "middenweg-23-45",
+ "street": "Middenweg",
+ "sources": [
+  {
+   "id": "strip-2023-01-02",
+   "kind": "street-panorama",
+   "capturedAt": "2023-01-02",
+   "image": "staging/block-face/middenweg-23-45/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Middenweg 23-31: 1890s-1900s 3-storey brick shop-and-upper-flat row (Pizza Beppe, Linnaeus Boekhandel, Cream Beauty)."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012153750",
+   "slug": "middenweg-153750",
+   "address": "Middenweg 23",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Middenweg",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.6, 3.4],
+      "windowSurround": "keystone",
+      "balconies": {"storeys": [2], "bays": [1], "style": "guard"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222420",
+       "fascia": true,
+       "fasciaColour": "#222420",
+       "sign": {"text": "PIZZA BEPPE", "textColour": "#f2efe8"}
+      }
+     }
+    ],
+    "palette": {"brick": "#6b4d3a", "frame": "#eeeeea", "door": "#222420", "stone": "#e4e0d6", "cornice": "#e0dcd2"},
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Pizza Beppe",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: dark storefront Pizza Beppe"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: restaurant | 1: 3 | 2: 3",
+    "symmetry": "3-bay front with centre balcony",
+    "groundFloor": "dark restaurant storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice, 1 dormer",
+    "citation": "strip 2023-01-02: 3 storeys, 3 bays, brown brick with white bands"
+   }
+  },
+  {
+   "pandId": "0363100012159689",
+   "slug": "middenweg-159689",
+   "address": "Middenweg 25",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Middenweg",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.6, 3.4, 3.0],
+      "windowSurround": "keystone",
+      "balconies": {"storeys": [1, 2, 3], "bays": [1], "style": "guard"},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {"colour": "#4a4d48", "fascia": true, "fasciaColour": "#4a4d48"}
+     }
+    ],
+    "palette": {"brick": "#765440", "frame": "#efefe9", "door": "#3a3c38", "stone": "#e5e1d7", "cornice": "#e1ddd3"},
+    "roof": {"material": "bitumen"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2023-01-02",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-02: grey storefront"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3",
+    "symmetry": "3-bay front with centre balconies",
+    "groundFloor": "grey storefront",
+    "signage": "none",
+    "roofline": "bracketed cornice",
+    "citation": "strip 2023-01-02: 3 storeys, 3 bays, brown brick"
+   }
+  },
+  {
+   "pandId": "0363100012152998",
+   "slug": "middenweg-152998",
+   "address": "Middenweg 27",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Middenweg",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.6, 3.4],
+      "windowSurround": "keystone",
+      "balconies": {"storeys": [1, 2], "bays": [0, 1], "style": "guard"},
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {"colour": "#454844", "fascia": true, "fasciaColour": "#454844"}
+     }
+    ],
+    "palette": {"brick": "#846044", "frame": "#eeeeea", "door": "#3a3c38", "stone": "#e4e0d6", "cornice": "#e0dcd2"},
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "other",
+    "bag": ["sportfunctie"],
+    "photoDate": "2023-01-02",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-02: dark grey ground front"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: commercial | 1: 2 | 2: 2",
+    "symmetry": "2-bay front with balconies",
+    "groundFloor": "dark grey commercial front",
+    "signage": "none",
+    "roofline": "bracketed cornice, 1 dormer",
+    "citation": "strip 2023-01-02: 3 storeys, 2 bays, ochre-brown brick"
+   }
+  },
+  {
+   "pandId": "0363100012162639",
+   "slug": "middenweg-162639",
+   "address": "Middenweg 29",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Middenweg",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.6, 3.4],
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#8a362a",
+       "fascia": true,
+       "fasciaColour": "#8a362a",
+       "sign": {"text": "LINNAEUS BOEKHANDEL", "textColour": "#f2efe8"}
+      }
+     }
+    ],
+    "palette": {"brick": "#8c6244", "frame": "#efefe9", "door": "#2a2822", "stone": "#e5e1d7", "cornice": "#e1ddd3"},
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Linnaeus Boekhandel",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: terracotta-red fascia Linnaeus Boekhandel"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3",
+    "symmetry": "paired with 31",
+    "groundFloor": "terracotta-red storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice",
+    "citation": "strip 2023-01-02: 3 storeys, 3 bays, warm brick"
+   }
+  },
+  {
+   "pandId": "0363100012158535",
+   "slug": "middenweg-158535",
+   "address": "Middenweg 31",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Middenweg",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.6, 3.4],
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd6ca",
+       "fascia": true,
+       "fasciaColour": "#dcd6ca",
+       "sign": {"text": "CREAM BEAUTY", "textColour": "#262420"}
+      }
+     }
+    ],
+    "palette": {"brick": "#8e6446", "frame": "#eeeeea", "door": "#e8e4da", "stone": "#e4e0d6", "cornice": "#e0dcd2"},
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "Cream Beauty",
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2023-01-02",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-02: cream storefront Cream Beauty"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3",
+    "symmetry": "paired with 29",
+    "groundFloor": "cream storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice",
+    "citation": "strip 2023-01-02: 3 storeys, 3 bays, warm brick"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012153750", "stripRow": 206, "evidence": "strip 2023-01-02: cornice at 13.0 m above ground"},
+   {"pand": "0363100012159689", "stripRow": 126, "evidence": "strip 2023-01-02: top eaves at 15.0 m above ground"},
+   {"pand": "0363100012152998", "stripRow": 206, "evidence": "strip 2023-01-02: cornice at 13.0 m above ground"},
+   {"pand": "0363100012162639", "stripRow": 146, "evidence": "strip 2023-01-02: cornice at 14.5 m above ground"},
+   {"pand": "0363100012158535", "stripRow": 146, "evidence": "strip 2023-01-02: cornice at 14.5 m above ground"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {"source": "recipe", "pitchDeg": 30, "evidence": "strip 2023-01-02 shows mansard and flat roofs"}
+ }
+}

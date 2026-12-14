@@ -1,0 +1,301 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "heije-133-143",
+ "street": "Jan Pieter Heijestraat",
+ "sources": [
+  {
+   "id": "strip-2024-11-29",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-29",
+   "image": "staging/block-face/heije-133-143/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Jan Pieter Heijestraat 133-143: 133-135 Café Quelle (red-terracotta with white bands); 137 Betsu Bara & 139 Da Damiano (brown brick with balconies); 141-143 STACH (brown brick with white bands and black awning)."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012160041",
+   "slug": "heije-160041",
+   "address": "Jan Pieter Heijestraat 133",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 5,
+      "windows": "t-window",
+      "bays": 6,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.0],
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1e3a2c",
+       "fascia": true,
+       "fasciaColour": "#1e3a2c",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#1e3a2c"
+       },
+       "sign": {
+        "text": "CAFE QUELLE",
+        "textColour": "#e8ece4",
+        "mount": "awning"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#9e4838",
+     "frame": "#eeeeea",
+     "door": "#e8e4da",
+     "stone": "#e6e2d8",
+     "cornice": "#e2ded4"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "bar",
+    "name": "Cafe Quelle",
+    "bag": ["bijeenkomstfunctie", "woonfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: dark green awning Café Quelle, terracotta brick with white bands"
+   },
+   "rhythm": {
+    "bays": "6 window axes",
+    "windowsPerStorey": "ground: pub + door | 1: 6 | 2: 6 | 3: 6",
+    "symmetry": "6-bay corner block",
+    "groundFloor": "dark green awning pub front",
+    "signage": "dark green awning",
+    "roofline": "bracketed cornice, 2 dormers",
+    "citation": "strip 2024-11-29: 4 storeys, 6 bays, red-terracotta brick with white bands"
+   }
+  },
+  {
+   "pandId": "0363100012161014",
+   "slug": "heije-161014",
+   "address": "Jan Pieter Heijestraat 137",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.0],
+      "balconies": {
+       "storeys": [1, 2],
+       "bays": [1],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222420",
+       "fascia": true,
+       "fasciaColour": "#222420",
+       "sign": {
+        "text": "BETSU BARA",
+        "textColour": "#f0ece2"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#5e4636",
+     "frame": "#efefe9",
+     "door": "#e8e4da",
+     "stone": "#e4e0d6",
+     "cornice": "#e0dcd2"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Betsu Bara",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: dark storefront Betsu Bara, brown brick with centre balconies"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: restaurant | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "paired with 139",
+    "groundFloor": "dark storefront",
+    "signage": "fascia",
+    "roofline": "simple cornice, 1 dormer",
+    "citation": "strip 2024-11-29: 4 storeys, 3 bays, brown brick with centre balconies"
+   }
+  },
+  {
+   "pandId": "0363100012161300",
+   "slug": "heije-161300",
+   "address": "Jan Pieter Heijestraat 139",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.0],
+      "balconies": {
+       "storeys": [1, 2],
+       "bays": [1],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#d8d2c6",
+       "fascia": true,
+       "fasciaColour": "#3b2c22",
+       "sign": {
+        "text": "DA DAMIANO",
+        "textColour": "#f2efe8"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#644c3a",
+     "frame": "#eeeeea",
+     "door": "#e8e4da",
+     "stone": "#e5e1d7",
+     "cornice": "#e1ddd3"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Da Damiano",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: cream front with dark fascia Da Damiano"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: restaurant | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "paired with 137",
+    "groundFloor": "cream front with dark fascia",
+    "signage": "fascia",
+    "roofline": "simple cornice, 1 dormer",
+    "citation": "strip 2024-11-29: 4 storeys, 3 bays, brown brick with centre balconies"
+   }
+  },
+  {
+   "pandId": "0363100012235951",
+   "slug": "heije-235951",
+   "address": "Jan Pieter Heijestraat 141",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 6,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.0],
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#181818",
+       "fascia": true,
+       "fasciaColour": "#181818",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#181818"
+       },
+       "sign": {
+        "text": "STACH",
+        "textColour": "#f4f2ec",
+        "mount": "awning"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#6a4a38",
+     "frame": "#efefe9",
+     "door": "#222420",
+     "stone": "#e6e2d8",
+     "cornice": "#e2ded4"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "STACH",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: black awning STACH across 141-143"
+   },
+   "rhythm": {
+    "bays": "6 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 6 | 2: 6 | 3: 6",
+    "symmetry": "6-bay corner block",
+    "groundFloor": "black awning STACH storefront",
+    "signage": "black awning",
+    "roofline": "bracketed cornice, 2 dormers",
+    "citation": "strip 2024-11-29: 4 storeys, 6 bays, brown brick with white bands"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {
+    "pands": ["0363100012161014", "0363100012161300"],
+    "evidence": "strip 2024-11-29: matching cornice height on 137-139"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 30,
+   "evidence": "strip 2024-11-29 shows sky above cornices"
+  }
+ }
+}

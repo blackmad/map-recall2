@@ -43,3 +43,17 @@ test('sorted by pand count, helpers', () => {
   assert.equal(thumb3dUrl('https://x/ui/shopfronts/generic-bakery.webp'), 'https://x/ui/shopfronts/3d/generic-bakery.webp');
   assert.equal(thumb3dUrl(null), null);
 });
+test('refine and trade templates are counted with refine taking precedence over trade', () => {
+  const withRefine = buildShopfrontIndex({
+    extract: { ...extract, trade: { p3: 'erotic', p4: 'garage' }, refine: { p4: 'pizzeria' } },
+    chainTemplates: ['ah'], chainTypeTemplates: ['supermarket'], chains: { lidl: { name: 'Lidl', template: 'supermarket' } },
+    brandAccepted: () => false, logoSource: () => undefined, thumbBase: 'https://x/',
+  });
+  const by = Object.fromEntries(withRefine.map(e => [`${e.kind}:${e.id}`, e]));
+  assert.equal(by['template:pizzeria'].pands, 1);
+  assert.equal(by['template:pizzeria'].example?.pand, 'p4');
+  assert.equal(by['template:erotic'].pands, 1);
+  assert.equal(by['template:erotic'].example?.pand, 'p3');
+  assert.equal(by['template:garage'].pands, 0);
+  assert.equal(by['template:brownBar'].pands, 0);
+});

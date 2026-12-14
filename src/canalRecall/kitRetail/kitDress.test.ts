@@ -34,7 +34,7 @@ test('one room across a shop pand\'s ground panes; upper windows and other pands
   assert.equal(plan.runs.length, 1);
   const run = plan.runs[0];
   assert.equal(run.pand, 0);
-  assert.equal(run.family, 'takeawayCounter');
+  assert.equal(run.family, 'diningRoom');
   assert.equal(run.widthM, 5);
   assert.equal(run.heightM, 2.9);
   // Every vertex of the four shop triangles, none of the upper window's or pand 1's.
@@ -45,8 +45,8 @@ test('one room across a shop pand\'s ground panes; upper windows and other pands
   assert.deepEqual(at(0), [0, 0]);
   assert.ok(Math.abs(at(1)[0] - 0.4) < 1e-9, 'left pane ends at 2/5 of the run');
   assert.deepEqual(at(8), [1, 1]);
-  const {page, sub} = shopRoomCell('takeawayCounter');
-  const enc = encodeShopRoomAccent(sub, 5 / 2.9, SHOP_ROOM_WARMTH.takeawayCounter);
+  const {page, sub} = shopRoomCell('diningRoom');
+  const enc = encodeShopRoomAccent(sub, 5 / 2.9, SHOP_ROOM_WARMTH.diningRoom);
   assert.equal(plan.writes.get(0)!.page, page);
   assert.deepEqual(plan.writes.get(0)!.accent, [1, 3, 5].map(i => parseInt(enc.slice(i, i + 2), 16)));
 });

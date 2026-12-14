@@ -313,17 +313,31 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     for (const y of [168, 196]) for (let x = 10; x < W - 20; x += 22) { rect(p, x, y, 20, 22, '#c0c4c6'); oval(p, x + 10, y + 2, 10, 6, pick(p.r, flavours)); rect(p, x, y + 2, 20, 10, 'rgba(0,0,0,0)'); }
   },
   waffles(p) {
-    // A wafel/stroopwafel shop: plates of waffles with toppings stacked on tiers, a pink menu board.
+    // A wafel/stroopwafel shop: warm lit display case of golden waffles & caramel stacks, gift tins on shelves, menu board.
     room(p, '#ffe3ef', '#c48a9a', '255,240,246', 2);
-    menuBoard(p, 10, 26, W - 20, 54, '#ff6fa8', '#ffffff', 3, ['#c98a3a', '#e85a8c', '#7a3b1a']);
-    shelves(p, [128, 172], '#ffffff');
-    for (const y of [128, 172]) for (let x = 8; x < W - 20; x += 28) {
-      oval(p, x + 12, y - 4, 13, 4, '#ffffff');
-      rect(p, x + 2, y - 18, 20, 14, '#d9a050');
-      for (let k = 0; k < 4; k++) rect(p, x + 3 + k * 5, y - 18, 1, 14, 'rgba(120,70,20,0.5)');
-      oval(p, x + 12, y - 18, 10, 4, pick(p.r, ['#e85a8c', '#7a3b1a', '#ffffff', '#c8262d', '#f2d36a']));
+    menuBoard(p, 10, 26, W - 20, 52, '#d84e82', '#ffffff', 3, ['#c98a3a', '#e85a8c', '#7a3b1a']);
+    vgrad(p, 6, 92, W - 12, 88, [[0, 'rgba(130,80,90,0.12)'], [1, 'rgba(130,80,90,0.03)']]);
+    shelves(p, [124, 168], '#ffffff', 6, W - 6);
+    for (const y of [124, 168]) {
+      glow(p, W * 0.5, y - 10, 44, '255,232,190', 0.28);
+      for (let x = 10; x < W - 22; x += 26) {
+        if (p.r() < 0.38) {
+          // Decorative stroopwafel tin canister
+          round(p, x + 2, y - 22, 18, 22, 2, pick(p.r, ['#223a6a', '#c8343a', '#d89a30', '#f4efe2']));
+          rect(p, x + 2, y - 24, 18, 3, '#d8b048');
+          rect(p, x + 5, y - 16, 12, 7, 'rgba(255,255,255,0.45)');
+        } else {
+          // Stoneware plate with golden waffle stack & topping glaze
+          oval(p, x + 12, y - 3, 12, 3.5, '#f6f4f0');
+          round(p, x + 3, y - 16, 18, 12, 2, '#cf9240');
+          for (let k = 0; k < 4; k++) rect(p, x + 5 + k * 4, y - 16, 1.2, 12, 'rgba(110,60,18,0.42)');
+          oval(p, x + 12, y - 16, 8.5, 3, pick(p.r, ['#6e3418', '#d9547c', '#f4ede0', '#b86824']));
+        }
+      }
     }
-    rect(p, 4, 196, W - 8, 34, '#f2f2f2');
+    rect(p, 6, 188, W - 12, 42, '#eadce0'); rect(p, 6, 188, W - 12, 4, '#ffffff');
+    rect(p, 20, 174, 38, 14, '#c4c8cc'); rect(p, 24, 171, 30, 3, '#8a8e92');
+    rect(p, 84, 174, 38, 14, '#c4c8cc'); rect(p, 88, 171, 30, 3, '#8a8e92');
   },
   doner(p) {
     // A doner/shoarma takeaway: the turning spit behind the counter, lit photo menu panels overhead.
@@ -413,31 +427,63 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     rect(p, 0, 226, W, 4, '#0a3d91');
   },
   ducks(p) {
-    // Lane shopfront-feedback-20261123 (David's note 7fb182c1, "can we see some ducks in the window?"): shelves of
-    // rubber ducks behind, and at the glass a pyramid of big ducks round one giant duck, so they read from the street.
+    // Collectibles & toy/duck shop display: oak-backed shelving of sculpted collectible ducks & gift boxes, plus a
+    // museum-style stepped birch plinth with boxed sets and a balanced centerpiece duck (fits both duck & toyShop).
     room(p, '#fff6d0', '#d8c890', '255,250,220', 2);
-    shelves(p, [52, 88, 124], '#ffffff');
+    vgrad(p, 8, 24, W - 16, 114, [[0, '#d8c9a8'], [1, '#c4b18e']]);
+    rect(p, 8, 24, W - 16, 3, '#b09b76');
+    shelves(p, [56, 92, 128], '#f6f2ea', 8, W - 8);
     const duck = (x: number, y: number, s: number, col: string) => {
-      oval(p, x, y - 7 * s, 9 * s, 7 * s, col); poly(p, [[x - 9 * s, y - 9 * s], [x - 13 * s, y - 15 * s], [x - 6 * s, y - 11 * s]], col);
-      oval(p, x + 4 * s, y - 17 * s, 5.5 * s, 5.5 * s, col); poly(p, [[x + 8 * s, y - 18 * s], [x + 14 * s, y - 16 * s], [x + 8 * s, y - 14 * s]], '#ff7a1a');
-      oval(p, x + 5.5 * s, y - 19 * s, 1.1 * s, 1.1 * s, '#111'); oval(p, x - 1 * s, y - 9 * s, 4 * s, 2.5 * s, 'rgba(255,255,255,0.35)');
+      oval(p, x, y - 1.5 * s, 9 * s, 2.2 * s, 'rgba(0,0,0,0.2)');
+      oval(p, x, y - 6.5 * s, 8.5 * s, 6.2 * s, col);
+      oval(p, x - 0.5 * s, y - 4 * s, 7 * s, 3 * s, 'rgba(0,0,0,0.14)');
+      poly(p, [[x - 8 * s, y - 8 * s], [x - 11.5 * s, y - 13 * s], [x - 5.5 * s, y - 10 * s]], col);
+      oval(p, x + 3.5 * s, y - 15 * s, 5 * s, 5 * s, col);
+      poly(p, [[x + 7.5 * s, y - 16 * s], [x + 12.5 * s, y - 14.5 * s], [x + 7.5 * s, y - 13 * s]], '#d86820');
+      oval(p, x - 1 * s, y - 7.5 * s, 4.2 * s, 2.5 * s, 'rgba(255,255,255,0.26)');
     };
-    const tint = () => (p.r() < 0.75 ? '#ffd21f' : pick(p.r, ['#ff8a1f', '#e8457a', '#2f6fb0', '#ffffff', '#1d1d1b', '#3f8f4a']));
-    for (const y of [52, 88, 124]) for (let x = 12; x < W - 8; x += 15) duck(x, y, 0.8, tint());
-    // The window display: a stepped white plinth with rows of big ducks, the giant one in the middle.
-    rect(p, 6, 200, W - 12, 30, '#ffffff'); rect(p, 22, 170, W - 44, 30, '#f4f1e6'); rect(p, 6, 228, W - 12, 2, 'rgba(0,0,0,0.15)');
-    for (let x = 18; x < W - 10; x += 24) duck(x, 200, 1.5, tint());
-    for (let x = 34; x < W - 26; x += 26) if (Math.abs(x - W / 2) > 18) duck(x, 170, 1.4, tint());
-    duck(W / 2 - 4, 170, 2.6, '#ffd21f');
+    const giftBox = (x: number, y: number, bw: number, bh: number, col: string) => {
+      round(p, x, y - bh, bw, bh, 1.5, col);
+      rect(p, x + 2, y - bh + 2, bw - 4, bh * 0.42, 'rgba(255,255,255,0.25)');
+      rect(p, x, y - bh * 0.35, bw, 2, 'rgba(255,255,255,0.45)');
+    };
+    const tint = () => (p.r() < 0.58 ? '#ebb822' : pick(p.r, ['#d86a28', '#9e2c3a', '#2b5b8c', '#f0eadc', '#2a2c30', '#3a7a4a']));
+    for (const y of [56, 92, 128]) {
+      for (let x = 14; x < W - 14; x += 18) {
+        if (p.r() < 0.34) giftBox(x - 6, y, 13, 15, pick(p.r, ['#c8382c', '#2b5b8c', '#ebb822', '#3a7a4a', '#f0eadc']));
+        else duck(x, y, 0.72, tint());
+      }
+    }
+    // Stepped white/birch foreground display plinth with boxed gift sets flanking a balanced centerpiece duck
+    rect(p, 8, 198, W - 16, 32, '#f6f3ec'); rect(p, 8, 198, W - 16, 4, '#c8a878');
+    rect(p, 26, 172, W - 52, 26, '#ece6d8'); rect(p, 26, 172, W - 52, 3, '#c8a878');
+    rect(p, 8, 228, W - 16, 2, 'rgba(0,0,0,0.18)');
+    giftBox(14, 198, 18, 22, '#c8382c');
+    giftBox(118, 198, 18, 22, '#2b5b8c');
+    for (const dx of [46, 102]) duck(dx, 198, 1.05, tint());
+    duck(W / 2 - 2, 172, 1.55, '#ebb822');
+    giftBox(34, 172, 14, 16, '#3a7a4a');
+    giftBox(102, 172, 14, 16, '#d86a28');
   },
   deli(p) {
-    // A deli/café counter (Stach): cakes and sandwiches in a glass counter, a chalkboard, shelves of jars.
+    // A deli / chocolatier counter: chalkboard menu, warm pendant glow, jars with brass lids, marble-topped glass vitrine.
     room(p, '#e9e2d4', '#8a7a62', '255,236,200', 3);
-    rect(p, 12, 26, 60, 50, '#2a2a28'); for (let y = 34; y < 72; y += 6) rect(p, 18, y, 30 + p.r() * 18, 2, '#e8e2d2');
-    shelves(p, [74, 108], '#6a4a2a', 80, W);
-    for (const y of [74, 108]) for (let x = 84; x < W - 8; x += 11) { round(p, x, y - 16, 9, 16, 2, pick(p.r, ['#c8462a', '#f2c230', '#6a8a3a', '#e8e2d2', '#7a3a1a'])); rect(p, x, y - 18, 9, 3, '#d9d4c7'); }
-    rect(p, 4, 140, W - 8, 90, '#cfc8b8'); rect(p, 8, 144, W - 16, 50, 'rgba(250,246,236,0.85)');
-    for (const y of [166, 190]) for (let x = 12; x < W - 16; x += 22) { rect(p, x, y - 12, 18, 12, pick(p.r, ['#e8c27a', '#c9883e', '#f4e1c8', '#6a8a3a', '#7a3a1a', '#f6efe0'])); rect(p, x, y - 12, 18, 3, pick(p.r, ['#ffffff', '#c8262d', '#7aa83a'])); }
+    rect(p, 10, 26, 58, 52, '#242624');
+    rect(p, 8, 24, 62, 2, '#5a3a22'); rect(p, 8, 78, 62, 2, '#5a3a22');
+    for (let y = 34; y < 74; y += 6) rect(p, 16, y, 26 + p.r() * 20, 2, '#ebe5d5');
+    shelves(p, [72, 108], '#6a4a2a', 76, W - 4);
+    for (const y of [72, 108]) for (let x = 80; x < W - 10; x += 11) {
+      round(p, x, y - 16, 9, 16, 2, pick(p.r, ['#b8462a', '#d8a62e', '#5a7a3a', '#ebe5d5', '#6e3418']));
+      rect(p, x, y - 18, 9, 2.5, '#d4a848');
+    }
+    glow(p, W * 0.5, 134, 56, '255,220,160', 0.32);
+    rect(p, 6, 138, W - 12, 92, '#cfc6b4');
+    rect(p, 4, 188, W - 8, 42, '#5e6456'); rect(p, 4, 186, W - 8, 4, '#f0eadc');
+    rect(p, 10, 142, W - 20, 44, 'rgba(250,246,236,0.88)');
+    for (const y of [162, 184]) for (let x = 14; x < W - 16; x += 22) {
+      round(p, x, y - 11, 17, 11, 2, pick(p.r, ['#e6c078', '#c6843c', '#f2e0c4', '#5a7a3a', '#6a341a', '#f6efe0']));
+      rect(p, x + 1, y - 11, 15, 2.5, pick(p.r, ['#f6f2ea', '#b8282c', '#74a238', '#d4a848']));
+    }
   },
   bowls(p) {
     // A salad bar (SLA): white and pale wood, green bowls on the counter, plants on shelves.
@@ -460,12 +506,26 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     rect(p, 0, H - 26, W, 26, '#d9302f');
   },
   fastfood(p) {
-    // A fast-food counter: a row of lit photo menu screens, the steel counter and the kitchen glow behind.
+    // A fast-food counter: illuminated menu screens, stainless kitchen pass with heat glow, fluted counter & order trays.
     room(p, '#3a2e2a', '#2a2422', '255,240,220', 2);
-    for (let k = 0; k < 3; k++) menuBoard(p, 6 + k * 47, 24, 44, 60, '#2b2422', '#ffffff', 1, ['#e8a23a', '#c8462a', '#f2c230']);
-    rect(p, 0, 92, W, 70, '#7a6a5a'); for (let x = 6; x < W; x += 24) rect(p, x, 100, 18, 40, '#c8c4bc');
-    rect(p, 0, 162, W, 68, '#d6d2cc'); rect(p, 0, 162, W, 6, '#ffbc0d');
-    for (let x = 14; x < W - 14; x += 40) { rect(p, x, 150, 22, 12, '#c8262d'); rect(p, x + 2, 144, 18, 6, '#f2c230'); }
+    for (let k = 0; k < 3; k++) {
+      menuBoard(p, 6 + k * 47, 24, 44, 58, '#26201e', '#ffffff', 1, ['#e8a23a', '#c8462a', '#f2c230']);
+      glow(p, 28 + k * 47, 52, 28, '255,220,160', 0.2);
+    }
+    rect(p, 0, 90, W, 72, '#62564a');
+    rect(p, 4, 92, W - 8, 14, '#b8bcc0');
+    glow(p, W * 0.5, 114, 56, '255,210,120', 0.24);
+    for (let x = 10; x < W - 12; x += 26) {
+      rect(p, x, 110, 20, 46, '#2a2624');
+      rect(p, x + 2, 112, 16, 26, '#c4c2bc');
+    }
+    rect(p, 0, 162, W, 68, '#d6d2cc'); rect(p, 0, 162, W, 5, '#e8a824');
+    for (let x = 4; x < W; x += 10) rect(p, x, 168, 2, 62, 'rgba(0,0,0,0.08)');
+    for (let x = 14; x < W - 20; x += 42) {
+      rect(p, x, 158, 28, 4, '#242424');
+      round(p, x + 2, 146, 12, 12, 2, '#b83028');
+      round(p, x + 16, 142, 8, 16, 1.5, '#f4efe2');
+    }
   },
   bainMarie(p) {
     // A toko/Surinamese takeaway: the bain-marie of trays under heat lamps, a menu board, posters.
@@ -541,13 +601,41 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     rect(p, 0, 196, W, 34, '#3a3430');
   },
   pancakes(p) {
-    // A pannenkoekenhuis: warm wooden room, checked half-curtains, plates of pancakes on tables.
+    // A pannenkoekenhuis: timber panelling, copper pans & Delft wall plates, pendant lamps, laid table with stacked pancakes.
     room(p, '#a8682a', '#5a3a1e', '255,200,130', 3);
-    for (let y = 30; y < 120; y += 12) rect(p, 0, y, W, 1.2, 'rgba(60,30,10,0.35)');
-    for (const x of [30, 90]) { for (let k = 0; k < 3; k++) { oval(p, x + k * 16, 70, 7, 7, '#7a4a22'); } }
-    rect(p, 0, 128, W, 102, '#e8e2d2');
-    for (let y = 128; y < 230; y += 12) for (let x = 0; x < W; x += 12) if (((x + y) / 12) % 2) rect(p, x, y, 12, 12, '#b8302a');
-    for (let k = 0; k < 5; k++) rect(p, k * 32, 128, 2.5, 102, '#3a2010');
+    vgrad(p, 0, 20, W, 125, [[0, '#8c5422'], [1, '#75441a']]);
+    for (let y = 28; y < 140; y += 12) rect(p, 0, y, W, 1, 'rgba(50,24,8,0.32)');
+    rect(p, 8, 42, 48, 38, '#24221e');
+    for (let y = 49; y < 74; y += 6) rect(p, 14, y, 22 + p.r() * 14, 1.8, '#efe5d0');
+    // Brass rail with Delft-blue ceramic plates & copper pans on wall
+    rect(p, 64, 52, W - 72, 2, '#c8a048');
+    for (let k = 0; k < 4; k++) {
+      const px = 76 + k * 17;
+      oval(p, px, 42, 6.5, 6.5, '#f2eee4');
+      oval(p, px, 42, 3.8, 3.8, k % 2 === 0 ? '#2b548a' : '#b87638');
+      rect(p, px - 1, 54, 2, 9, '#b87638');
+      oval(p, px, 68, 6.5, 6.5, '#b86828');
+      oval(p, px - 1.5, 66.5, 2.2, 1.8, 'rgba(255,230,180,0.35)');
+    }
+    for (const lx of [34, 114]) {
+      rect(p, lx, 0, 1, 24, '#241810');
+      poly(p, [[lx - 9, 32], [lx + 9, 32], [lx + 5, 24], [lx - 5, 24]], '#2e2218');
+      glow(p, lx, 36, 26, '255,196,118', 0.45);
+    }
+    // Lower timber wainscot & laid café table with stacked pannenkoeken
+    rect(p, 0, 142, W, 86, '#5c381c'); rect(p, 0, 140, W, 3, '#3e2412');
+    for (let x = 14; x < W; x += 22) rect(p, x, 143, 1.5, 84, 'rgba(0,0,0,0.2)');
+    // Café table + woven red/cream runner + stoneware plates with golden pannenkoeken + bentwood chairs
+    round(p, 16, 158, 12, 54, 3, '#3a2212'); round(p, W - 28, 158, 12, 54, 3, '#3a2212');
+    rect(p, 26, 178, W - 52, 8, '#7a4c28'); rect(p, 72, 186, 6, 40, '#3e2412');
+    rect(p, 48, 178, W - 96, 5, '#b8322c');
+    for (let x = 52; x < W - 52; x += 8) rect(p, x, 178, 4, 5, '#efe8da');
+    for (const px of [48, 102]) {
+      oval(p, px, 176, 14, 3.5, '#f6f2ea');
+      oval(p, px, 173, 11, 3, '#d49a48');
+      oval(p, px, 170.5, 10, 2.5, '#c48636');
+    }
+    round(p, 72, 162, 7, 14, 2, '#5a321a');
   },
   brownBar(p) {
     // A bruin café by day: dark wood, a bar with bottles on a lit back shelf, globe lamps, a figure or two at the bar.
@@ -798,14 +886,33 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     rect(p, 0, 210, W, 40, '#d8d2c6');
   },
   goodsMixed(p) {
-    // Lane r25-c: a shop of goods no trade cell says (toys, music, stationery, hardware, party, games): a lit room, wall
-    // shelves of boxed and loose goods in mixed colours, a display table in the middle with stacked items, a counter.
+    // Lane r25-c: a shop of specialty/mixed goods (toys, pet, hardware, homeware): architectural shelving bays,
+    // varied packaged boxes & canisters with label bands, and a two-tier oak display table at the glass.
     room(p, '#e8e2d8', '#a8987e', '255,240,215', 3);
-    shelves(p, [52, 84, 116], '#f4f0e8', 4, W - 4);
-    for (const y of [52, 84, 116]) packets(p, 6, W - 6, y, 12, 24, ['#c8402e', '#2f6fb0', '#e8b040', '#3a8a4a', '#f4efe2', '#6a4a8a', '#1d1d1b', '#e87a3a'], 6, 14);
-    rect(p, 24, 168, 102, 8, '#7a5e44'); rect(p, 28, 176, 6, 34, '#5a4632'); rect(p, 116, 176, 6, 34, '#5a4632');
-    for (let x = 30; x < 120; x += 12 + p.r() * 6) round(p, x, 148 + p.r() * 6, 10, 20 - p.r() * 6, 2, pick(p.r, ['#c8402e', '#2f6fb0', '#e8b040', '#3a8a4a', '#f4efe2']));
-    rect(p, 0, 210, W, 40, '#bcae96');
+    vgrad(p, 6, 26, W - 12, 114, [[0, '#dcd4c6'], [1, '#cec4b4']]);
+    for (const vx of [6, 52, 98, W - 9]) rect(p, vx, 26, 3, 114, '#7a5e44');
+    shelves(p, [58, 92, 126], '#f2eee6', 6, W - 6);
+    const cols = ['#b83d2e', '#2d6298', '#d9a436', '#3d7c49', '#efeae0', '#5e467c', '#24262a', '#d47032'];
+    for (const y of [58, 92, 126]) {
+      for (const [b0, b1] of [[10, 50], [56, 96], [102, W - 10]] as const) {
+        for (let x = b0; x < b1 - 4;) {
+          const w = 7 + p.r() * 7, h = 13 + p.r() * 12, col = pick(p.r, cols);
+          round(p, x, y - h, Math.min(w, b1 - x), h, 1.5, col);
+          rect(p, x + 1, y - h * 0.65, Math.min(w, b1 - x) - 2, 3, 'rgba(255,255,255,0.35)');
+          x += w + 1.5;
+        }
+      }
+    }
+    rect(p, 0, 208, W, 42, '#bcae96');
+    for (let y = 212; y < 248; y += 9) rect(p, 0, y, W, 1, 'rgba(0,0,0,0.08)');
+    // Two-tier solid oak display table with curated boxed & canister items
+    rect(p, 18, 166, 114, 7, '#7a5e44'); rect(p, 22, 173, 6, 36, '#5a4632'); rect(p, 122, 173, 6, 36, '#5a4632');
+    rect(p, 26, 192, 98, 4, '#6a5038');
+    for (let x = 26; x < 120; x += 17) {
+      const h = 15 + p.r() * 7;
+      round(p, x, 166 - h, 13, h, 2, pick(p.r, cols));
+      rect(p, x + 2, 166 - h + 3, 9, 3, 'rgba(255,255,255,0.4)');
+    }
   },
 };
 

@@ -9128,6 +9128,22 @@
   }
 
   // src/canalRecall/game/placeSearch.ts
+  var BRAND_ALIASES = {
+    "saint laurent": ["ysl", "yves saint laurent"],
+    "yves saint laurent": ["ysl", "saint laurent"],
+    "albert heijn": ["ah"]
+  };
+  function variantsFor(norm2) {
+    const out = [{ norm: norm2, words: norm2.split(" ") }];
+    const aliases = BRAND_ALIASES[norm2];
+    if (aliases) {
+      for (const alias of aliases) {
+        const aNorm = normalizeName(alias);
+        if (aNorm && aNorm !== norm2) out.push({ norm: aNorm, words: aNorm.split(" ") });
+      }
+    }
+    return out;
+  }
   function normalizeName(text) {
     return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’'`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   }
@@ -9151,7 +9167,7 @@
         if (seen.has(`landmark:${norm2}`)) continue;
         const existing = businessesByName.get(norm2);
         if (existing?.some((other) => metersApart(other, place) < SAME_SPOT_M)) continue;
-        const entry = { ...place, norm: norm2, words: norm2.split(" ") };
+        const entry = { ...place, norm: norm2, words: norm2.split(" "), variants: variantsFor(norm2) };
         if (existing) existing.push(entry);
         else businessesByName.set(norm2, [entry]);
         out.push(entry);
@@ -9159,16 +9175,25 @@
       }
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push({ ...place, norm: norm2, words: norm2.split(" ") });
+      out.push({ ...place, norm: norm2, words: norm2.split(" "), variants: variantsFor(norm2) });
     }
     return { places: out };
   }
-  function tokenScore(token, place) {
-    if (place.norm === token) return 0;
-    if (place.norm.startsWith(token)) return 1;
-    if (place.words.some((word) => word.startsWith(token))) return 2;
-    if (token.length >= 3 && place.norm.includes(token)) return 3;
+  function variantTokenScore(token, variant) {
+    if (variant.norm === token) return 0;
+    if (variant.norm.startsWith(token)) return 1;
+    if (variant.words.some((word) => word.startsWith(token))) return 2;
+    if (token.length >= 3 && variant.norm.includes(token)) return 3;
     return Infinity;
+  }
+  function scoreVariant(tokens, normQuery, variant) {
+    let score = 0;
+    for (const token of tokens) {
+      const s = variantTokenScore(token, variant);
+      if (s === Infinity) return Infinity;
+      score += s;
+    }
+    return variant.norm === normQuery ? -1 : score;
   }
   function searchPlaces(index2, query, limit = 8) {
     const norm2 = normalizeName(query);
@@ -9176,20 +9201,15 @@
     const tokens = norm2.split(" ");
     const scored = [];
     for (const place of index2.places) {
-      let score = 0;
-      for (const token of tokens) {
-        const s = tokenScore(token, place);
-        if (s === Infinity) {
-          score = Infinity;
-          break;
-        }
-        score += s;
+      let best = Infinity;
+      for (const variant of place.variants) {
+        const s = scoreVariant(tokens, norm2, variant);
+        if (s < best) best = s;
       }
-      if (place.norm === norm2) score = -1;
-      if (score !== Infinity) scored.push({ place, score });
+      if (best !== Infinity) scored.push({ place, score: best });
     }
     scored.sort((a, b) => a.score - b.score || KIND_ORDER[a.place.kind] - KIND_ORDER[b.place.kind] || a.place.name.length - b.place.name.length || a.place.name.localeCompare(b.place.name));
-    return scored.slice(0, limit).map(({ place: { norm: _n, words: _w, ...rest } }) => rest);
+    return scored.slice(0, limit).map(({ place: { norm: _n, words: _w, variants: _v, ...rest } }) => rest);
   }
   function ringCentroid(ring) {
     if (!ring.length) return null;
@@ -9209,6 +9229,29 @@
     return { lat: cy / (3 * a), lng: cx / (3 * a) };
   }
   var AREA_KINDS = /* @__PURE__ */ new Set(["neighbourhood", "neighborhood", "quarter", "suburb", "district", "borough", "island"]);
+  var TEMPLATE_LABELS = {
+    ah: "a supermarket",
+    jumbo: "a supermarket",
+    dirk: "a supermarket",
+    etos: "a drugstore",
+    hema: "a department store",
+    kruidvat: "a drugstore",
+    febo: "fast food",
+    mcdonalds: "fast food",
+    brownBar: "a brown caf\xE9",
+    famFood: "food",
+    famGoods: "a shop",
+    famServices: "services",
+    famHealth: "health",
+    famHoreca: "caf\xE9 / restaurant",
+    clothes: "a clothing shop",
+    boutique: "a boutique"
+  };
+  function templateDetail(tpl) {
+    if (!tpl) return "a shop";
+    if (TEMPLATE_LABELS[tpl]) return TEMPLATE_LABELS[tpl];
+    return tpl.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+  }
   function placesFromSources(input2) {
     const out = [];
     for (const b of input2.boundaries ?? []) {
@@ -9224,6 +9267,15 @@
       const [osmId, name, lng, lat, , description, address] = row;
       if (!name) continue;
       out.push({ id: `poi:${osmId}`, name, lat, lng, kind: "business", detail: [description, address].filter(Boolean).join(" \xB7 ") });
+    }
+    const tplNames = input2.shopTemplates?.templates ?? [];
+    for (const [pandId, row] of Object.entries(input2.shopTemplates?.buildings ?? {})) {
+      const [tplIdx, lng, lat, rawName] = row;
+      const name = typeof rawName === "string" ? rawName.trim() : "";
+      if (!name) continue;
+      const tpl = tplNames[tplIdx] ?? "";
+      if (tpl === "vacant") continue;
+      out.push({ id: `shop:${pandId}`, name, lat, lng, kind: "business", detail: templateDetail(tpl) });
     }
     return out;
   }
@@ -9253,6 +9305,8 @@
   var indexKey = "";
   var boundaries = null;
   var boundariesLoading = null;
+  var shopTemplates = null;
+  var shopTemplatesLoading = null;
   function loadBoundaries(g) {
     if (boundaries || boundariesLoading) return boundariesLoading ?? Promise.resolve();
     const path = g._activeCity?.().extractPath;
@@ -9266,12 +9320,26 @@
     });
     return boundariesLoading;
   }
+  function loadShopTemplates(g) {
+    if (shopTemplates || shopTemplatesLoading) return shopTemplatesLoading ?? Promise.resolve();
+    const path = g._activeCity?.().extractPath;
+    if (!path) return Promise.resolve();
+    shopTemplatesLoading = fetch(new URL(`${path}/shop-templates.json`, location.href)).then((r) => r.ok ? r.json() : {}).then((data) => {
+      shopTemplates = data && typeof data === "object" ? data : {};
+    }).catch(() => {
+      shopTemplates = {};
+    }).finally(() => {
+      shopTemplatesLoading = null;
+    });
+    return shopTemplatesLoading;
+  }
   function currentIndex(g) {
     const landmarks = g.routePois ?? [];
     const businesses = g._clickPoiInfo?.rows ?? [];
-    const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}`;
+    const shopCount = shopTemplates ? Object.keys(shopTemplates.buildings ?? {}).length : -1;
+    const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}:${shopCount}`;
     if (!index || key !== indexKey) {
-      index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [] }));
+      index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [], shopTemplates: shopTemplates ?? void 0 }));
       indexKey = key;
     }
     return index;
@@ -9419,6 +9487,9 @@
     dialog.showModal();
     input.focus();
     void loadBoundaries(g).then(() => {
+      if (dialog?.open && input.value) update();
+    });
+    void loadShopTemplates(g).then(() => {
       if (dialog?.open && input.value) update();
     });
   }

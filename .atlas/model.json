@@ -1,0 +1,2353 @@
+{
+ "name": "Map Recall",
+ "exclude": [
+  "tests/**",
+  "test-results/**",
+  "artifacts/**",
+  "docs/**",
+  "data/**",
+  "staging/**",
+  "review-data/**",
+  "fixtures/**",
+  "public/data/**",
+  "functions/test/**",
+  "functions/lib/**",
+  "**/*.test.ts",
+  "**/*.test.tsx",
+  "**/*.test.mjs",
+  "**/*.test.mts",
+  "**/*.test.js",
+  "**/*.test.py",
+  "**/*.fixture.ts",
+  "**/*.gen.ts",
+  "**/*.generated.ts",
+  "**/*.bundle.js",
+  "public/canal-drive/js/recall-store/**",
+  "*.config.ts"
+ ],
+ "open": [
+  "world"
+ ],
+ "root": {
+  "id": "world",
+  "kind": "world",
+  "name": "Map Recall",
+  "children": [
+   {
+    "id": "players",
+    "kind": "actor",
+    "name": "Players",
+    "summary": "Ride Amsterdam and learn its street names"
+   },
+   {
+    "id": "builders",
+    "kind": "actor",
+    "name": "Builders",
+    "summary": "People and agents adding buildings and data"
+   },
+   {
+    "id": "sys",
+    "kind": "system",
+    "name": "Map Recall",
+    "summary": "Learn a city's streets by riding it",
+    "children": [
+     {
+      "id": "game",
+      "kind": "container",
+      "name": "Canal Recall game",
+      "summary": "Ride through Amsterdam, name what you pass",
+      "children": [
+       {
+        "id": "game-page",
+        "name": "Legacy game page",
+        "summary": "Canvas game loop, car, HUD, input",
+        "paths": [
+         "public/canal-drive/js/game*.js",
+         "public/canal-drive/js/car.js",
+         "public/canal-drive/js/camera.js",
+         "public/canal-drive/js/hud.js",
+         "public/canal-drive/js/input.js",
+         "public/canal-drive/js/player.js",
+         "public/canal-drive/js/renderer.js",
+         "public/canal-drive/js/particles.js",
+         "public/canal-drive/js/sound.js",
+         "public/canal-drive/js/utils.js",
+         "public/canal-drive/js/constants.js",
+         "public/canal-drive/js/osm-loader.js",
+         "public/canal-drive/js/road-network.js",
+         "public/canal-drive/js/ferry-travel.js",
+         "public/canal-drive/js/loading-screen.js",
+         "public/canal-drive/js/runtime-config.js",
+         "public/canal-drive/js/build-stamp.js",
+         "public/canal-drive/js/feedback/**"
+        ]
+       },
+       {
+        "id": "game-play",
+        "name": "Play loop",
+        "summary": "Rides, questions, rounds and modes",
+        "children": [
+         {
+          "id": "game-landmark-q",
+          "name": "Landmark questions",
+          "summary": "Pick, ask and review landmarks on the ride",
+          "paths": [
+           "src/canalRecall/game/landmark*"
+          ]
+         },
+         {
+          "id": "game-routes",
+          "name": "Route picking",
+          "summary": "Choose destinations, runs and tours",
+          "paths": [
+           "src/canalRecall/game/route*",
+           "src/canalRecall/game/dailyRide*",
+           "src/canalRecall/game/chainedRun*",
+           "src/canalRecall/game/tour*",
+           "src/canalRecall/game/recentDestinations*",
+           "src/canalRecall/game/destinationDedupe*",
+           "src/canalRecall/game/surprisePick*",
+           "src/canalRecall/game/travelProfile*",
+           "src/canalRecall/game/rideDistance*"
+          ]
+         },
+         {
+          "id": "game-freeride",
+          "name": "Free ride",
+          "summary": "Open exploration with a collection",
+          "paths": [
+           "src/canalRecall/game/freeRide*"
+          ]
+         },
+         {
+          "id": "game-recall-rt",
+          "name": "Recall rounds",
+          "summary": "When to teach, ask or stay silent",
+          "paths": [
+           "src/canalRecall/game/recall*",
+           "src/canalRecall/game/teaching*",
+           "src/canalRecall/game/questionBudget*",
+           "src/canalRecall/game/placeStreak*",
+           "src/canalRecall/game/silentPass*",
+           "src/canalRecall/game/driveByTrigger*",
+           "src/canalRecall/game/progressStore*",
+           "src/canalRecall/game/sessionCounters*"
+          ]
+         },
+         {
+          "id": "game-core",
+          "name": "Game core",
+          "summary": "Modes, places, intro, pause and finish screens",
+          "paths": [
+           "src/canalRecall/game/**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "game-learning",
+        "name": "Recall & facts",
+        "summary": "Spaced review of streets, bridges and facts",
+        "paths": [
+         "src/canalRecall/recall*",
+         "src/canalRecall/knowledge*",
+         "src/canalRecall/answerPath*",
+         "src/canalRecall/routeHistory*",
+         "src/canalRecall/ridePriority*",
+         "src/canalRecall/rideHeartbeat*",
+         "src/canalRecall/askableBridges*",
+         "src/canalRecall/bridge*",
+         "src/canalRecall/neighborhoodState*",
+         "src/canalRecall/facts/**",
+         "src/canalRecall/buildingFacts*",
+         "src/canalRecall/buildingArticles*"
+        ]
+       },
+       {
+        "id": "game-hud",
+        "name": "HUD & cards",
+        "summary": "Compass, notice cards, labels, touch controls",
+        "paths": [
+         "src/canalRecall/hud*",
+         "src/canalRecall/bottomHudLayout*",
+         "src/canalRecall/compass*",
+         "src/canalRecall/noticeCards*",
+         "src/canalRecall/cardKindLabel*",
+         "src/canalRecall/gameUi*",
+         "src/canalRecall/touchControls*",
+         "src/canalRecall/viewport*",
+         "src/canalRecall/loadSteps*",
+         "src/canalRecall/pixelFont*",
+         "src/canalRecall/blockLetters*",
+         "src/canalRecall/mapGuard*",
+         "src/canalRecall/mapStyle*",
+         "src/canalRecall/place*",
+         "src/canalRecall/clickPoiInfo*",
+         "src/canalRecall/orientationPois*",
+         "src/canalRecall/ownPois*",
+         "src/canalRecall/streetOverlayStyle*",
+         "src/canalRecall/landmarkNames*",
+         "src/canalRecall/labels/**",
+         "src/canalRecall/overlay/**",
+         "src/canalRecall/onboarding/**",
+         "src/canalRecall/poiC*",
+         "src/canalRecall/poiR*"
+        ]
+       },
+       {
+        "id": "game-keepsakes",
+        "name": "Stamps & sharing",
+        "summary": "Stamp album, postcards, share cards, What's New",
+        "paths": [
+         "src/canalRecall/stamp*",
+         "src/canalRecall/share*",
+         "src/canalRecall/runShareCard*",
+         "src/canalRecall/largeLetter*",
+         "src/canalRecall/whatsNew*",
+         "src/canalRecall/collection/**",
+         "src/canalRecall/devlog/**"
+        ]
+       },
+       {
+        "id": "game-routing",
+        "name": "Roads & routing",
+        "summary": "Road graph, route search, ferries, transit",
+        "paths": [
+         "src/canalRecall/routing/**",
+         "src/canalRecall/osm/**",
+         "src/canalRecall/drive/**",
+         "src/canalRecall/transit/**",
+         "src/canalRecall/ferry/**",
+         "src/canalRecall/carRoadGuard*",
+         "src/canalRecall/streetFollow*",
+         "src/canalRecall/cycleTracks*",
+         "src/canalRecall/cameraYaw*",
+         "src/canalRecall/streamingLookAhead*"
+        ]
+       },
+       {
+        "id": "game-pages",
+        "name": "Site pages",
+        "summary": "Landing, explorer, coverage and district pages",
+        "paths": [
+         "src/canalRecall/landing/**",
+         "src/canalRecall/explorer/**",
+         "src/canalRecall/coverage/**",
+         "src/canalRecall/designsPage/**",
+         "src/canalRecall/buurtPages/**",
+         "src/canalRecall/streetSurveys/**",
+         "src/canalRecall/scanFinder/**",
+         "src/canalRecall/retailPages*",
+         "src/canalRecall/review/**",
+         "src/canalRecall/testing/**",
+         "src/canalRecall/panoramas/**"
+        ]
+       },
+       {
+        "id": "game-telemetry",
+        "name": "Telemetry",
+        "summary": "Anonymous counters, error reports, player feedback",
+        "paths": [
+         "src/canalRecall/analytics/**",
+         "src/canalRecall/monitoring*",
+         "src/canalRecall/feedback/**",
+         "src/canalRecall/featureFlags*",
+         "src/canalRecall/firebaseShared*"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "engine",
+      "kind": "container",
+      "name": "3D engine",
+      "summary": "Streams the city and draws each frame",
+      "children": [
+       {
+        "id": "eng-geo",
+        "quiet": true,
+        "name": "Geo maths",
+        "summary": "Dutch grid, tile and distance maths",
+        "paths": [
+         "src/canalRecall/slippyTiles*",
+         "src/canalRecall/rdCoordinates*",
+         "src/canalRecall/hypot2*",
+         "src/canalRecall/chunkKeyDistance*",
+         "src/canalRecall/geometryBounds*"
+        ]
+       },
+       {
+        "id": "eng-frame",
+        "name": "Frame engine",
+        "summary": "three.js frame: cameras, streaming, budgets, layers",
+        "children": [
+         {
+          "id": "eng-governor",
+          "name": "Frame budget",
+          "summary": "Keeps frames smooth; records hitches",
+          "paths": [
+           "src/canalRecall/engine/frame*",
+           "src/canalRecall/engine/detailGovernor*",
+           "src/canalRecall/engine/drawLimit*",
+           "src/canalRecall/engine/glCounters*",
+           "src/canalRecall/engine/governorExcuse*",
+           "src/canalRecall/engine/gpuBurn*",
+           "src/canalRecall/engine/hitch*",
+           "src/canalRecall/engine/perfHud*",
+           "src/canalRecall/engine/tierProbe*",
+           "src/canalRecall/engine/swapProbe*",
+           "src/canalRecall/engine/aerialPower*",
+           "src/canalRecall/engine/arrivalPace*",
+           "src/canalRecall/renderGovernor*",
+           "src/canalRecall/buildScheduling*"
+          ]
+         },
+         {
+          "id": "eng-camera",
+          "name": "Cameras",
+          "summary": "Rider, first-person and map cameras",
+          "paths": [
+           "src/canalRecall/engine/camera*",
+           "src/canalRecall/engine/fpsCamera*",
+           "src/canalRecall/engine/gameCamera*",
+           "src/canalRecall/engine/worldCameraOf*",
+           "src/canalRecall/engine/corridorFocus*",
+           "src/canalRecall/engine/riderCover*"
+          ]
+         },
+         {
+          "id": "eng-stream",
+          "name": "World streaming",
+          "summary": "Loads, uploads and reveals city cells",
+          "paths": [
+           "src/canalRecall/engine/world*",
+           "src/canalRecall/engine/ownWorldView*",
+           "src/canalRecall/engine/nullWorldView*",
+           "src/canalRecall/engine/uploadCoordinator*",
+           "src/canalRecall/engine/workerPool*",
+           "src/canalRecall/engine/loadSlice*",
+           "src/canalRecall/engine/publishStages*",
+           "src/canalRecall/engine/cellSkip*",
+           "src/canalRecall/engine/bakedCoarse*",
+           "src/canalRecall/engine/far*",
+           "src/canalRecall/engine/boxGrid*",
+           "src/canalRecall/engine/idleBoxGrid*",
+           "src/canalRecall/engine/view*",
+           "src/canalRecall/engine/settle*",
+           "src/canalRecall/engine/start*",
+           "src/canalRecall/engine/liftRestart*",
+           "src/canalRecall/engine/levelDissolve*",
+           "src/canalRecall/engine/popFade*",
+           "src/canalRecall/engine/reveal*",
+           "src/canalRecall/engine/browser*",
+           "src/canalRecall/engine/feedbackWorldSnapshot*"
+          ]
+         },
+         {
+          "id": "eng-layers",
+          "name": "Scene layers",
+          "summary": "Labels, sky, water, markets, highlights",
+          "paths": [
+           "src/canalRecall/engine/**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "eng-shared",
+        "name": "Shared renderer",
+        "summary": "Materials and meshes both renderers use",
+        "paths": [
+         "src/canalRecall/rendererShared/**"
+        ]
+       },
+       {
+        "id": "eng-ground",
+        "name": "Ground & water",
+        "summary": "Roads, quays, canals, bridges, terrain",
+        "paths": [
+         "src/canalRecall/ownGround/**",
+         "src/canalRecall/ownMap/**",
+         "src/canalRecall/elevation/**",
+         "src/canalRecall/groundParts/**",
+         "src/canalRecall/overviewTiles/**",
+         "src/canalRecall/overviewTransition/**"
+        ]
+       },
+       {
+        "id": "eng-world",
+        "name": "City tiles",
+        "summary": "Baked world cells and building tiles",
+        "paths": [
+         "src/canalRecall/world/**",
+         "src/canalRecall/streetChunks/**",
+         "src/canalRecall/tileBuildings/**",
+         "src/canalRecall/bag*",
+         "src/canalRecall/buildingTile*",
+         "src/canalRecall/buildingSpecialChunks*",
+         "src/canalRecall/tiles3dMetadata*",
+         "src/canalRecall/three*",
+         "src/canalRecall/viewResidency*",
+         "src/canalRecall/detailRing*",
+         "src/canalRecall/gameTileEnricher*",
+         "src/canalRecall/flatGeobuf*",
+         "src/canalRecall/cityAppearanceStreamer*",
+         "src/canalRecall/cityAppearanceTiles*",
+         "src/canalRecall/cityAppearanceContextTiles*",
+         "src/canalRecall/farFronts*",
+         "src/canalRecall/coarseSplit*",
+         "src/canalRecall/buildingLadder*",
+         "src/canalRecall/largeBuildingTier*"
+        ]
+       },
+       {
+        "id": "eng-street",
+        "name": "Street life",
+        "summary": "Trees, parks, houseboats, markets, sculptures",
+        "paths": [
+         "src/canalRecall/trees/**",
+         "src/canalRecall/terraces/**",
+         "src/canalRecall/streetFurniture/**",
+         "src/canalRecall/sculptures/**",
+         "src/canalRecall/kiosks/**",
+         "src/canalRecall/markets/**",
+         "src/canalRecall/stylisedTrees*",
+         "src/canalRecall/allotment*",
+         "src/canalRecall/garden*",
+         "src/canalRecall/roseBeds*",
+         "src/canalRecall/terraceRows*",
+         "src/canalRecall/yardFill*",
+         "src/canalRecall/houseboats*",
+         "src/canalRecall/streetArt*"
+        ]
+       },
+       {
+        "id": "eng-viewers",
+        "name": "Viewers & renders",
+        "summary": "Galleries, Node renders, review viewers",
+        "paths": [
+         "src/canalRecall/nodeFrame/**",
+         "src/canalRecall/glbRaster/**",
+         "src/canalRecall/glb/**",
+         "src/canalRecall/rendererSpike/**",
+         "src/canalRecall/gallery*",
+         "src/canalRecall/buildingGallery*",
+         "src/canalRecall/landmarkGallery*",
+         "src/canalRecall/housePlayground*",
+         "src/canalRecall/landmarkKitsViewer*",
+         "src/canalRecall/facadeCompareViewer*",
+         "src/canalRecall/pointCloudFacadesViewer*",
+         "src/canalRecall/cityAppearanceViewer*",
+         "src/canalRecall/cityAppearanceThree*",
+         "src/canalRecall/renderingSpike*",
+         "src/canalRecall/reconstructionWorkbench*",
+         "src/canalRecall/case24GableCityPreview*"
+        ]
+       },
+       {
+        "id": "eng-browser",
+        "name": "Browser 3D glue",
+        "summary": "Page-side sources bundled for the legacy game",
+        "paths": [
+         "public/canal-drive/js/*-source.js",
+         "public/canal-drive/js/three-global-shim.cjs",
+         "public/canal-drive/js/park-landscape.js",
+         "public/canal-drive/js/artis-animals.js",
+         "public/canal-drive/js/allotment-canopy*.js",
+         "public/canal-drive/js/rose-garden-data.js",
+         "public/canal-drive/js/own-map-footprints.worker.js"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "buildings",
+      "kind": "container",
+      "name": "Buildings",
+      "summary": "Turns house descriptions into 3D fronts",
+      "children": [
+       {
+        "id": "b-spec",
+        "name": "House specs",
+        "summary": "One record per house, merged by evidence",
+        "paths": [
+         "src/canalRecall/houseSpec/**",
+         "src/canalRecall/houseLine/**",
+         "src/canalRecall/designUnits/**"
+        ]
+       },
+       {
+        "id": "b-blockface",
+        "name": "Block faces",
+        "summary": "A whole street front drawn as one row",
+        "children": [
+         {
+          "id": "b-bf-lean",
+          "name": "Lean pipeline",
+          "summary": "Cheap photo reads into face intents",
+          "paths": [
+           "src/canalRecall/blockFace/lean/**"
+          ]
+         },
+         {
+          "id": "b-bf-core",
+          "name": "Face kit",
+          "summary": "Intent vocabulary, layout and row geometry",
+          "paths": [
+           "src/canalRecall/blockFace/**"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "b-recipes",
+        "name": "Building recipes",
+        "summary": "Parametric recipes for large and typed buildings",
+        "paths": [
+         "src/canalRecall/buildingRecipe/**",
+         "src/canalRecall/blockBuilding/**",
+         "src/canalRecall/buildingTypes/**",
+         "src/canalRecall/building/**",
+         "src/canalRecall/postwarKit/**",
+         "src/canalRecall/industrial/**",
+         "src/canalRecall/ordinaryBuildings/**",
+         "src/canalRecall/ordinaryBuildingPilot/**"
+        ]
+       },
+       {
+        "id": "b-landmarks",
+        "name": "Landmarks",
+        "summary": "Loading, LODs and kits for bespoke models",
+        "paths": [
+         "src/canalRecall/landmarks/**",
+         "src/canalRecall/landmark*",
+         "src/canalRecall/worship*",
+         "src/canalRecall/museumKits*",
+         "src/canalRecall/publicBuilding*",
+         "src/canalRecall/pavilionFronts*",
+         "src/canalRecall/railInfraBuildings*",
+         "src/canalRecall/undergroundBuildings*",
+         "src/canalRecall/mixedFillTowers*",
+         "src/canalRecall/towerPodium*",
+         "src/canalRecall/contemporaryFamily*"
+        ]
+       },
+       {
+        "id": "b-facade",
+        "name": "Facades",
+        "summary": "Windows, doors, bays and wall dressing",
+        "paths": [
+         "src/canalRecall/facade/**",
+         "src/canalRecall/facade*",
+         "src/canalRecall/wall*",
+         "src/canalRecall/bay*",
+         "src/canalRecall/glass*",
+         "src/canalRecall/glazedMaterial*",
+         "src/canalRecall/kit*",
+         "src/canalRecall/genericFacades*",
+         "src/canalRecall/modernFacades*",
+         "src/canalRecall/hostWallOpenings*",
+         "src/canalRecall/frontageQuads*",
+         "src/canalRecall/bentFrontFacets*",
+         "src/canalRecall/compoundFrontageLayout*",
+         "src/canalRecall/regularCanalFrontage*",
+         "src/canalRecall/repeatedTerraceFrontage*",
+         "src/canalRecall/partyWallStoreys*",
+         "src/canalRecall/pendingWalls*",
+         "src/canalRecall/spanDoors*",
+         "src/canalRecall/stoop*",
+         "src/canalRecall/segmentedGrouping*",
+         "src/canalRecall/streetFacadeRendering*",
+         "src/canalRecall/streetFronts*",
+         "src/canalRecall/streetGableEnds*",
+         "src/canalRecall/projectionWindowFit*"
+        ]
+       },
+       {
+        "id": "b-canalhouse",
+        "name": "Canal houses",
+        "summary": "Gables, cornices, hoists and stoops",
+        "paths": [
+         "src/canalRecall/canalhouse*",
+         "src/canalRecall/monumentGables*",
+         "src/canalRecall/gableTrim*"
+        ]
+       },
+       {
+        "id": "b-roofs",
+        "name": "Roofs",
+        "summary": "Roof shapes, crowns, ridges and heights",
+        "paths": [
+         "src/canalRecall/roofs/**",
+         "src/canalRecall/roof*",
+         "src/canalRecall/pyramidalRoof*",
+         "src/canalRecall/crownOutline*",
+         "src/canalRecall/streetCrown*",
+         "src/canalRecall/streetRidge*",
+         "src/canalRecall/sourceVisualRoof*",
+         "src/canalRecall/repeatedTerraceRoof*",
+         "src/canalRecall/guessedHeights*",
+         "src/canalRecall/osmMinHeight*",
+         "src/canalRecall/appearanceHeight*"
+        ]
+       },
+       {
+        "id": "b-look",
+        "name": "District looks",
+        "summary": "Colour, brick and style per neighbourhood",
+        "paths": [
+         "src/canalRecall/look/**",
+         "src/canalRecall/beltLook/**",
+         "src/canalRecall/buurtProfiles/**",
+         "src/canalRecall/buurtGenerator/**",
+         "src/canalRecall/cityAppearance*",
+         "src/canalRecall/streetAppearance*",
+         "src/canalRecall/buildingAppearance*",
+         "src/canalRecall/appearanceBrickMaterial*",
+         "src/canalRecall/buildingStyle*",
+         "src/canalRecall/buildingPaintInherit*"
+        ]
+       },
+       {
+        "id": "b-retail",
+        "name": "Shops",
+        "summary": "Shopfronts, signs and chain branding",
+        "paths": [
+         "src/canalRecall/retailFit/**",
+         "src/canalRecall/kitRetail/**",
+         "src/canalRecall/shopProps/**",
+         "src/canalRecall/groundFloor/**",
+         "src/canalRecall/retail*",
+         "src/canalRecall/shop*",
+         "src/canalRecall/storefront*",
+         "src/canalRecall/signRead*"
+        ]
+       },
+       {
+        "id": "b-geometry",
+        "name": "Building geometry",
+        "summary": "Footprints, passages, prisms and mesh helpers",
+        "paths": [
+         "src/canalRecall/*",
+         "src/canalRecall/**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "quiz",
+      "kind": "container",
+      "name": "Map Recall quiz",
+      "summary": "React quiz: find and name places",
+      "children": [
+       {
+        "id": "quiz-shell",
+        "name": "App shell",
+        "summary": "Entry, city list, feature loading",
+        "paths": [
+         "src/App.tsx",
+         "src/main.tsx",
+         "src/CardGallery.tsx",
+         "src/mapQuestSite.ts",
+         "src/siteLinks.ts",
+         "src/types.ts",
+         "src/data/**",
+         "src/dataSources/**"
+        ]
+       },
+       {
+        "id": "quiz-screens",
+        "name": "Screens",
+        "summary": "Map, question overlays, postcards, settings",
+        "paths": [
+         "src/components/**"
+        ]
+       },
+       {
+        "id": "quiz-questions",
+        "name": "Question logic",
+        "summary": "Plans questions, hints, answers and trivia",
+        "paths": [
+         "src/mapRecall/**"
+        ]
+       },
+       {
+        "id": "quiz-progress",
+        "name": "Progress",
+        "summary": "Spaced repetition, stamps, cloud sync",
+        "paths": [
+         "src/progress/**",
+         "src/progressRepository.ts",
+         "src/spacedRepetition.ts"
+        ]
+       },
+       {
+        "id": "quiz-account",
+        "name": "Account",
+        "summary": "Sign-in and Firebase setup",
+        "paths": [
+         "src/AuthContext.tsx",
+         "src/firebase.ts",
+         "src/firebaseConfig.ts"
+        ]
+       },
+       {
+        "id": "quiz-i18n",
+        "name": "Languages",
+        "summary": "English and Dutch messages",
+        "paths": [
+         "src/i18n/**"
+        ]
+       },
+       {
+        "id": "quiz-utils",
+        "quiet": true,
+        "name": "Geo helpers",
+        "summary": "OSM parsing, distances, feature cache",
+        "paths": [
+         "src/utils/**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "server",
+      "kind": "container",
+      "name": "Server & cloud",
+      "summary": "Local dev server and one cloud function",
+      "children": [
+       {
+        "id": "srv-dev",
+        "name": "Dev server",
+        "summary": "Serves the game and review APIs locally",
+        "paths": [
+         "server.ts",
+         "scripts/review/district-notes.*",
+         "scripts/review/reconstruction-workbench-router.*",
+         "scripts/review/pano-anchor-router.*"
+        ]
+       },
+       {
+        "id": "srv-analytics",
+        "name": "Analytics endpoint",
+        "summary": "Counts gameplay events without storing people",
+        "paths": [
+         "functions/src/**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "pipelines",
+      "kind": "container",
+      "name": "Data pipelines",
+      "summary": "Fetch open data, bake what the game loads",
+      "children": [
+       {
+        "id": "p-lib",
+        "quiet": true,
+        "name": "Script helpers",
+        "summary": "Shared file, cache and model-call helpers",
+        "paths": [
+         "scripts/lib/**"
+        ]
+       },
+       {
+        "id": "p-extract",
+        "name": "City extract",
+        "summary": "Streets, canals and transit from OpenStreetMap",
+        "paths": [
+         "scripts/build-amsterdam-*",
+         "scripts/enrich-*",
+         "scripts/ensure-*",
+         "scripts/patch-*",
+         "scripts/select-municipality-bbox*",
+         "scripts/data/**"
+        ]
+       },
+       {
+        "id": "p-facts",
+        "name": "Facts & names",
+        "summary": "Street-name origins, articles, photos, translations",
+        "paths": [
+         "scripts/add-dutch-*",
+         "scripts/apply-*",
+         "scripts/fetch-*street*",
+         "scripts/fetch-article-bodies*",
+         "scripts/fetch-neighborhood-history*",
+         "scripts/fetch-area-photos*",
+         "scripts/fetch-place-photos*",
+         "scripts/fetch-amsterdam-bridge-register*",
+         "scripts/translate-*",
+         "scripts/*-translation-batch*",
+         "scripts/publish-*street*",
+         "scripts/publish-local-facts*",
+         "scripts/build-street-articles*",
+         "scripts/build-street-knowledge*",
+         "scripts/build-neighborhood-stories*",
+         "scripts/build-local-facts*",
+         "scripts/build-click-poi-info*",
+         "scripts/build-orientation-pois*",
+         "scripts/build-building-articles*",
+         "scripts/build-building-facts*",
+         "scripts/build-askable-bridges*",
+         "scripts/build-bridge-*",
+         "scripts/build-public-buildings*",
+         "scripts/build-worship-buildings*",
+         "scripts/build-supermarkets*",
+         "scripts/discover-bridge-wikidata*",
+         "scripts/stage-*",
+         "scripts/clean-neighborhood-text*",
+         "scripts/mine-area-facts*",
+         "scripts/scrub-*",
+         "scripts/fill-neighborhood-gaps*",
+         "scripts/merge-branded-pois*",
+         "scripts/normalise-landmark-names*",
+         "scripts/promote-building-articles*",
+         "scripts/prune-area-photos*",
+         "scripts/resolve-*",
+         "scripts/street-art-commons-images*",
+         "scripts/content/**",
+         "scripts/monument-register/**"
+        ]
+       },
+       {
+        "id": "p-ground",
+        "name": "Ground & roads",
+        "summary": "Bakes road, water and bridge surfaces",
+        "paths": [
+         "scripts/own-ground/**",
+         "scripts/own-map/**",
+         "scripts/roads/**",
+         "scripts/routing/**",
+         "scripts/land-mask/**",
+         "scripts/elevation/**",
+         "scripts/crossings/**"
+        ]
+       },
+       {
+        "id": "p-world",
+        "name": "World compile",
+        "summary": "Building tiles, LODs and baked world cells",
+        "paths": [
+         "scripts/world/**",
+         "scripts/street-chunks/**",
+         "scripts/building-tiles/**",
+         "scripts/overview-tiles/**",
+         "scripts/coverage/**",
+         "scripts/glb/**",
+         "scripts/glb-raster/**",
+         "scripts/build-lod1-*",
+         "scripts/publish-lod1-city*",
+         "scripts/build-bag-buildings*",
+         "scripts/build-osm-building*",
+         "scripts/build-3dbag-appearance*",
+         "scripts/fetch-3dbag-tiles*",
+         "scripts/probe-3dbag-metadata*",
+         "scripts/cache-*",
+         "scripts/build-basemap-hide-ids*",
+         "scripts/drop-*",
+         "scripts/fix-*",
+         "scripts/fill-*",
+         "scripts/survey-bag-gaps*",
+         "scripts/survey-new-pands*",
+         "scripts/publish-bag-gaps*",
+         "scripts/split-*",
+         "scripts/cut-*",
+         "scripts/reconcile-building-type-pands*",
+         "scripts/build-kit-locations*",
+         "scripts/build-model-first-added*",
+         "scripts/build-building-overview*"
+        ]
+       },
+       {
+        "id": "p-street",
+        "name": "Parks & street life",
+        "summary": "Trees, gardens, houseboats, sculptures, street art",
+        "paths": [
+         "scripts/trees/**",
+         "scripts/street-furniture/**",
+         "scripts/sculptures/**",
+         "scripts/sculpture-splat/**",
+         "scripts/houseboat-kinds/**",
+         "scripts/markets/**",
+         "scripts/terraces/**",
+         "scripts/build-allotment-*",
+         "scripts/allotment-house-source*",
+         "scripts/fetch-allotment-areas*",
+         "scripts/build-osm-trees*",
+         "scripts/osm-tree-supplement*",
+         "scripts/import-amsterdam-trees*",
+         "scripts/build-park-landscape*",
+         "scripts/build-rose-gardens*",
+         "scripts/build-artis-animals*",
+         "scripts/artis-original-animals*",
+         "scripts/build-houseboats*",
+         "scripts/build-street-art*",
+         "scripts/publish-street-art-photos*",
+         "scripts/build-yard-fill*",
+         "scripts/survey-garden-rooms*",
+         "scripts/garden-room-ortho-sheet*"
+        ]
+       },
+       {
+        "id": "p-site",
+        "name": "Site build",
+        "summary": "Bundles, asset stamps, pages and deploy prep",
+        "paths": [
+         "scripts/build-3d-bundles*",
+         "scripts/build-canal-engine*",
+         "scripts/esbuild-ride-bundle*",
+         "scripts/stamp-canal-assets*",
+         "scripts/write-*",
+         "scripts/assemble-canalrecall-site*",
+         "scripts/add-noindex*",
+         "scripts/build-vehicle-model*",
+         "scripts/build-ferry-model*",
+         "scripts/*-bike*",
+         "scripts/build-devlog*",
+         "scripts/build-designs-*",
+         "scripts/build-buurt-pages*",
+         "scripts/build-covers*",
+         "scripts/publish-enamel-css*",
+         "scripts/render-large-letter-*",
+         "scripts/hosting/**",
+         "scripts/whats-new/**",
+         "scripts/landing/**",
+         "scripts/explorer/**",
+         "scripts/teaser/**",
+         "scripts/preview/**",
+         "scripts/tours/**",
+         "scripts/collection/**",
+         "scripts/knowledge-map/**",
+         "scripts/route-history/**",
+         "scripts/daily-ride/**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "lm",
+      "kind": "container",
+      "name": "Landmark production",
+      "summary": "One hand-written script per bespoke landmark",
+      "children": [
+       {
+        "id": "bp-lm-fire",
+        "name": "Fire stations",
+        "summary": "Every Amsterdam fire station, photo to model",
+        "paths": [
+         "scripts/landmarks/fire-station-*"
+        ]
+       },
+       {
+        "id": "bp-lm-churches",
+        "name": "Churches",
+        "summary": "Churches, synagogues and other worship buildings",
+        "paths": [
+         "scripts/landmarks/*kerk*builder*",
+         "scripts/landmarks/*synagog*builder*",
+         "scripts/landmarks/worship*builder*",
+         "scripts/landmarks/*moskee*builder*",
+         "scripts/landmarks/*church*builder*",
+         "scripts/landmarks/*kapel*builder*"
+        ]
+       },
+       {
+        "id": "bp-lm-museums",
+        "name": "Museums",
+        "summary": "Museum buildings large and small",
+        "paths": [
+         "scripts/landmarks/*museum*builder*",
+         "scripts/landmarks/museums*builder*"
+        ]
+       },
+       {
+        "id": "bp-lm-venues",
+        "name": "Hotels & venues",
+        "summary": "Hotels, cafes, kiosks, theatres, nightlife",
+        "paths": [
+         "scripts/landmarks/hotel-*builder*",
+         "scripts/landmarks/*-hotel*builder*",
+         "scripts/landmarks/cafe-*builder*",
+         "scripts/landmarks/*-cafe*builder*",
+         "scripts/landmarks/kiosk-*builder*",
+         "scripts/landmarks/nightlife*builder*",
+         "scripts/landmarks/venue*builder*",
+         "scripts/landmarks/*theater*builder*",
+         "scripts/landmarks/*bioscoop*builder*"
+        ]
+       },
+       {
+        "id": "bp-lm-statues",
+        "name": "Statues & monuments",
+        "summary": "Statues, memorials and monuments",
+        "paths": [
+         "scripts/landmarks/*standbeeld*builder*",
+         "scripts/landmarks/*monument*builder*",
+         "scripts/landmarks/*beeld*builder*"
+        ]
+       },
+       {
+        "id": "bp-lm-builders",
+        "name": "Other landmarks",
+        "summary": "Offices, schools, bridges, towers, addresses",
+        "paths": [
+         "scripts/landmarks/*-builder.*",
+         "scripts/landmarks/*-builders.*"
+        ]
+       },
+       {
+        "id": "lm-tooling",
+        "name": "Landmark tooling",
+        "summary": "Shared kits, evidence, review and installs",
+        "children": [
+         {
+          "id": "bp-lm-kits",
+          "name": "Landmark kits",
+          "summary": "Reusable parts: churches, turrets, glazing, lettering",
+          "paths": [
+           "scripts/landmarks/*-kit.*",
+           "scripts/landmarks/kit-*",
+           "scripts/landmarks/*-kit-*",
+           "scripts/landmarks/*-shared.*",
+           "scripts/landmarks/*-lib.*"
+          ]
+         },
+         {
+          "id": "bp-lm-big",
+          "name": "Big-building tools",
+          "summary": "Walls, openings and shells for full blocks",
+          "paths": [
+           "scripts/landmarks/big-*"
+          ]
+         },
+         {
+          "id": "bp-lm-prep",
+          "name": "Evidence prep",
+          "summary": "Fetch photos, footprints and sources per landmark",
+          "paths": [
+           "scripts/landmarks/*-prepare.*",
+           "scripts/landmarks/*-acquire.*",
+           "scripts/landmarks/*-extract.*",
+           "scripts/landmarks/*-draft.*",
+           "scripts/landmarks/*-research.*",
+           "scripts/landmarks/*-survey.*",
+           "scripts/landmarks/*-sources.*",
+           "scripts/landmarks/*-inventory.*",
+           "scripts/landmarks/commons-*"
+          ]
+         },
+         {
+          "id": "bp-lm-review",
+          "name": "Review captures",
+          "summary": "Panoramas, crops and sheets for judging likeness",
+          "paths": [
+           "scripts/landmarks/review-*",
+           "scripts/landmarks/*-review.*",
+           "scripts/landmarks/capture*",
+           "scripts/landmarks/pano*",
+           "scripts/landmarks/landmark-views.*",
+           "scripts/landmarks/*-shots.*",
+           "scripts/landmarks/*-shot.*",
+           "scripts/landmarks/*-sheet*",
+           "scripts/landmarks/*-crops.*",
+           "scripts/landmarks/*-panoramas.*",
+           "scripts/landmarks/facade-*"
+          ]
+         },
+         {
+          "id": "bp-lm-checks",
+          "name": "Landmark checks",
+          "summary": "Geometry and install checks per landmark",
+          "paths": [
+           "scripts/landmarks/check-*",
+           "scripts/landmarks/*-check.*",
+           "scripts/landmarks/*-check-*"
+          ]
+         },
+         {
+          "id": "bp-lm-pipeline",
+          "name": "Catalogue & LODs",
+          "summary": "Backlogs, catalogue entries, LOD builds, installs",
+          "paths": [
+           "scripts/landmarks/build-*",
+           "scripts/landmarks/landmark-*",
+           "scripts/landmarks/catalogue-*",
+           "scripts/landmarks/attachment*",
+           "scripts/landmarks/shell-*",
+           "scripts/landmarks/*-install.*",
+           "scripts/landmarks/backlog-*",
+           "scripts/landmarks/audit-*",
+           "scripts/landmarks/list-*",
+           "scripts/landmarks/installed-*",
+           "scripts/landmarks/*-tags.*",
+           "scripts/landmarks/*-register.*"
+          ]
+         },
+         {
+          "id": "bp-lm-helpers",
+          "name": "Landmark helpers",
+          "summary": "Per-landmark walls, exports, stats and probes",
+          "paths": [
+           "scripts/landmarks/**"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "production",
+      "kind": "container",
+      "name": "House production",
+      "summary": "Photos and registers become ordinary houses",
+      "children": [
+       {
+        "id": "bp-house",
+        "name": "House line",
+        "summary": "Describe, stage and publish ordinary houses",
+        "paths": [
+         "scripts/house-specs/**",
+         "scripts/house-line/**",
+         "scripts/house-frames/**",
+         "scripts/house-crops/**",
+         "scripts/house-preview/**",
+         "scripts/house-audit/**",
+         "scripts/design-units/**",
+         "scripts/front-records/**",
+         "scripts/register-facts/**"
+        ]
+       },
+       {
+        "id": "bp-blockface",
+        "name": "Block faces",
+        "summary": "Whole street fronts from photos, block by block",
+        "paths": [
+         "scripts/block-face/**",
+         "scripts/da-costa-block/**",
+         "scripts/haparandaweg/**",
+         "scripts/mercatorplein/**"
+        ]
+       },
+       {
+        "id": "bp-recipes",
+        "name": "Recipes & kits",
+        "summary": "Canal-house, postwar and ordinary building kits",
+        "paths": [
+         "scripts/building-recipes/**",
+         "scripts/canalhouse-recipes/**",
+         "scripts/building-types/**",
+         "scripts/postwar-kit/**",
+         "scripts/ordinary-buildings/**",
+         "scripts/ordinary-backlog/**",
+         "scripts/ordinary-building-pilot/**",
+         "scripts/newbuild/**",
+         "scripts/large-tier/**",
+         "scripts/industrial/**",
+         "scripts/kit-stoep/**"
+        ]
+       },
+       {
+        "id": "bp-looks",
+        "name": "District looks",
+        "summary": "Measure and assign each neighbourhood's look",
+        "paths": [
+         "scripts/look/**",
+         "scripts/city-appearance/**",
+         "scripts/street-appearance/**",
+         "scripts/buurt-generators/**",
+         "scripts/buurt-profiles/**",
+         "scripts/centrum-looks/**",
+         "scripts/belt-look/**",
+         "scripts/look-atlas/**",
+         "scripts/street-surveys/**"
+        ]
+       },
+       {
+        "id": "bp-facade",
+        "name": "Facade reading",
+        "summary": "Read walls, roofs and openings from imagery",
+        "paths": [
+         "scripts/facade-rebuild/**",
+         "scripts/facade-eval/**",
+         "scripts/facade-twin/**",
+         "scripts/roofline-eval/**",
+         "scripts/roofs/**",
+         "scripts/roof-glazing/**",
+         "scripts/pointcloud/**",
+         "scripts/panoramas/**",
+         "scripts/pano-facades/**",
+         "scripts/pand-reference/**",
+         "scripts/bridge-reference/**",
+         "scripts/image-to-3d/**",
+         "scripts/vision/**",
+         "scripts/jev/**",
+         "scripts/city-glass/**",
+         "scripts/build-facade-*",
+         "scripts/extract-facade-grammar-openrouter*",
+         "scripts/build-roof-*",
+         "scripts/build-satellite-roof-colours*",
+         "scripts/build-panorama-facade-review*",
+         "scripts/fetch-monument-gables*",
+         "scripts/fetch-amsterdam-monuments*",
+         "scripts/attach-fact-openings*"
+        ]
+       },
+       {
+        "id": "bp-retail",
+        "name": "Shops",
+        "summary": "Real shop names, signs and storefront fits",
+        "paths": [
+         "scripts/retail-ground/**",
+         "scripts/retail-fit/**",
+         "scripts/retail-real/**",
+         "scripts/storefronts/**",
+         "scripts/shop-props/**",
+         "scripts/kit-retail/**",
+         "scripts/ground-floor/**",
+         "scripts/build-shopfronts*",
+         "scripts/shopfront-census*"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "quality",
+      "kind": "container",
+      "name": "Checks & review",
+      "summary": "Regression checks, perf rides, human review",
+      "children": [
+       {
+        "id": "q-checks",
+        "name": "Named regressions",
+        "summary": "One check per place or rule that once broke",
+        "children": [
+         {
+          "id": "q-chk-geometry",
+          "name": "Landmark geometry",
+          "summary": "Each landmark's mesh still matches its plan",
+          "paths": [
+           "scripts/check-*-geometry.*"
+          ]
+         },
+         {
+          "id": "q-chk-roads",
+          "name": "Driving & roads",
+          "summary": "Car stays on roads; routes stay sane",
+          "paths": [
+           "scripts/check-canal*",
+           "scripts/check-road-*",
+           "scripts/check-route*",
+           "scripts/check-router-*",
+           "scripts/check-bridge-*",
+           "scripts/check-cycle-*",
+           "scripts/check-street-follow*",
+           "scripts/check-boat-*",
+           "scripts/check-bike-access*",
+           "scripts/check-transit-*",
+           "scripts/check-camera-follow*",
+           "scripts/check-start-heading*",
+           "scripts/check-intro-flight*",
+           "scripts/check-slippy-tiles*",
+           "scripts/check-rd-coordinates*",
+           "scripts/check-trackpad-twist*"
+          ]
+         },
+         {
+          "id": "q-chk-city",
+          "name": "City & facades",
+          "summary": "Buildings, roofs, trees and districts render right",
+          "paths": [
+           "scripts/check-city-*",
+           "scripts/check-facade-*",
+           "scripts/check-building*",
+           "scripts/check-roof-*",
+           "scripts/check-neighbourhood-*",
+           "scripts/check-neighborhood-*",
+           "scripts/check-wall-*",
+           "scripts/check-frontage-*",
+           "scripts/check-lod1-*",
+           "scripts/check-landmark-*",
+           "scripts/check-signature-*",
+           "scripts/check-tree-*",
+           "scripts/check-machine-*",
+           "scripts/check-district-*",
+           "scripts/check-allotment-*",
+           "scripts/check-houseboat*",
+           "scripts/check-large-tier*",
+           "scripts/check-three-buildings*",
+           "scripts/check-osm-*"
+          ]
+         },
+         {
+          "id": "q-chk-other",
+          "name": "Game & content",
+          "summary": "Recall rules, HUD layout, facts, translations",
+          "paths": [
+           "scripts/check-*"
+          ]
+         }
+        ]
+       },
+       {
+        "id": "q-gate",
+        "name": "Gate & audits",
+        "summary": "The pre-merge gate and data audits",
+        "paths": [
+         "scripts/check-canal/**",
+         "scripts/audit/**",
+         "scripts/audit-*",
+         "scripts/fixtures/**",
+         "scripts/install-git-hooks*"
+        ]
+       },
+       {
+        "id": "q-perf",
+        "name": "Performance",
+        "summary": "Timed rides, hitch recordings, memory and GPU probes",
+        "paths": [
+         "scripts/perf/**",
+         "scripts/ride-watch/**",
+         "scripts/ride-review/**",
+         "scripts/perf-*",
+         "scripts/heap-*",
+         "scripts/gpu-*",
+         "scripts/time-to-ride-*",
+         "scripts/start-*",
+         "scripts/pop-*",
+         "scripts/ride-perf-*",
+         "scripts/aerial-*",
+         "scripts/motion-stutter*",
+         "scripts/measure-*",
+         "scripts/reveal-light-cold*",
+         "scripts/swap-shader-check*",
+         "scripts/detached-load*",
+         "scripts/pan-fill*",
+         "scripts/ring-edge-ride*",
+         "scripts/frame-luminance*",
+         "scripts/facade-load-breakdown*",
+         "scripts/highlight-perf*",
+         "scripts/review-city-performance*",
+         "scripts/camera-shim-calls*"
+        ]
+       },
+       {
+        "id": "q-review",
+        "name": "Review tools",
+        "summary": "Sheets and queues for judging models and feedback",
+        "paths": [
+         "scripts/review/**",
+         "scripts/landmark-review/**",
+         "scripts/feedback/**",
+         "scripts/sentry/**",
+         "scripts/analysis/**",
+         "scripts/research/**",
+         "scripts/analytics-report*"
+        ]
+       },
+       {
+        "id": "q-pages",
+        "name": "Review pages",
+        "summary": "Browser pages for labs, demos and review",
+        "paths": [
+         "public/canal-drive/**"
+        ]
+       },
+       {
+        "id": "q-stories",
+        "name": "Storybook",
+        "summary": "Fixed HUD and card states to inspect",
+        "paths": [
+         "stories/**"
+        ]
+       },
+       {
+        "id": "q-shots",
+        "name": "Screenshot scripts",
+        "summary": "Capture rides and sheets for before/after",
+        "paths": [
+         "scripts/*-shots.*",
+         "scripts/*-sheet.*",
+         "scripts/capture-*",
+         "scripts/compare-*",
+         "scripts/live-play-*",
+         "scripts/facade-screens*",
+         "scripts/facade-ab-ipad*",
+         "scripts/arrival-frames*",
+         "scripts/roof-street-*",
+         "scripts/highlight-*",
+         "scripts/roofs-offset-poses*",
+         "scripts/street-haze-*",
+         "scripts/review-covers-*",
+         "scripts/review-allotment-houses*"
+        ]
+       },
+       {
+        "id": "q-other",
+        "name": "Other scripts",
+        "summary": "One-off surveys, imports and experiments",
+        "paths": [
+         "scripts/*",
+         "scripts/**"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "extracts",
+      "kind": "datastore",
+      "name": "City extracts",
+      "summary": "Versioned Amsterdam data files the game loads",
+      "detect": {
+       "text": "data/extracts/",
+       "label": "files"
+      }
+     }
+    ]
+   },
+   {
+    "id": "outside",
+    "kind": "outside",
+    "name": "Outside services",
+    "summary": "Open data, hosting, monitoring, AI models",
+    "children": [
+     {
+      "id": "ext-osm",
+      "kind": "external",
+      "name": "OpenStreetMap",
+      "summary": "Streets, canals, buildings, map tiles",
+      "detect": {
+       "hosts": "api\\.openstreetmap\\.org|overpass-api\\.de|overpass\\.kumi\\.systems|tiles\\.openfreemap\\.org",
+       "label": "HTTPS"
+      }
+     },
+     {
+      "id": "ext-pdok",
+      "kind": "external",
+      "name": "PDOK",
+      "summary": "Dutch national maps, addresses, aerial photos",
+      "detect": {
+       "hosts": "pdok\\.nl",
+       "label": "HTTPS"
+      }
+     },
+     {
+      "id": "ext-3dbag",
+      "kind": "external",
+      "name": "3DBAG",
+      "summary": "3D shapes of every Dutch building",
+      "detect": {
+       "hosts": "3dbag\\.nl",
+       "label": "HTTPS"
+      }
+     },
+     {
+      "id": "ext-ams",
+      "kind": "external",
+      "name": "Amsterdam open data",
+      "summary": "Street panoramas, trees, bridges, monuments",
+      "detect": {
+       "hosts": "data\\.amsterdam\\.nl|maps\\.amsterdam\\.nl",
+       "label": "HTTPS"
+      }
+     },
+     {
+      "id": "ext-rce",
+      "kind": "external",
+      "name": "Monument register",
+      "summary": "National heritage descriptions of listed buildings",
+      "detect": {
+       "hosts": "cultureelerfgoed\\.nl",
+       "label": "HTTPS"
+      }
+     },
+     {
+      "id": "ext-archive",
+      "kind": "external",
+      "name": "City archive",
+      "summary": "Historic photos of Amsterdam buildings",
+      "detect": {
+       "hosts": "archief\\.amsterdam",
+       "label": "HTTPS"
+      }
+     },
+     {
+      "id": "ext-wiki",
+      "kind": "external",
+      "name": "Wikimedia",
+      "summary": "Wikipedia text, Commons photos, Wikidata",
+      "detect": {
+       "hosts": "wikipedia\\.org|wikimedia\\.org|wikidata\\.org",
+       "label": "HTTPS"
+      }
+     },
+     {
+      "id": "ext-firebase",
+      "kind": "external",
+      "name": "Firebase",
+      "summary": "Sign-in, saved progress, hosting, functions",
+      "detect": {
+       "packages": [
+        "firebase",
+        "firebase-admin",
+        "firebase-functions"
+       ],
+       "hosts": "firestore\\.googleapis\\.com|firebasehosting\\.googleapis\\.com|firebaseappcheck",
+       "label": "SDK"
+      }
+     },
+     {
+      "id": "ext-sentry",
+      "kind": "external",
+      "name": "Sentry",
+      "summary": "Collects errors from players' browsers",
+      "detect": {
+       "packages": [
+        "@sentry/*"
+       ],
+       "hosts": "sentry\\.io",
+       "label": "errors"
+      }
+     },
+     {
+      "id": "ext-llm",
+      "kind": "external",
+      "name": "AI models",
+      "summary": "Read photos, write and translate text",
+      "detect": {
+       "packages": [
+        "@google/genai"
+       ],
+       "hosts": "openrouter\\.ai|generativelanguage\\.googleapis\\.com|127\\.0\\.0\\.1:11434|localhost:11434",
+       "text": "claude -p",
+       "label": "prompts"
+      }
+     },
+     {
+      "id": "ext-ci",
+      "kind": "external",
+      "name": "GitHub Actions",
+      "summary": "Runs the gate, nightly rides, deploys"
+     }
+    ]
+   }
+  ]
+ },
+ "links": [
+  {
+   "from": "players",
+   "to": "game",
+   "label": "HTTPS"
+  },
+  {
+   "from": "players",
+   "to": "quiz",
+   "label": "HTTPS"
+  },
+  {
+   "from": "builders",
+   "to": "production",
+   "label": "npm run"
+  },
+  {
+   "from": "builders",
+   "to": "lm",
+   "label": "npm run"
+  },
+  {
+   "from": "builders",
+   "to": "pipelines",
+   "label": "npm run"
+  },
+  {
+   "from": "builders",
+   "to": "q-review",
+   "label": "reviews"
+  },
+  {
+   "from": "ext-ci",
+   "to": "q-gate",
+   "label": "on push"
+  },
+  {
+   "from": "ext-ci",
+   "to": "q-perf",
+   "label": "nightly"
+  },
+  {
+   "from": "game-page",
+   "to": "game-play",
+   "label": "bundles"
+  },
+  {
+   "from": "game-page",
+   "to": "engine",
+   "label": "bundles"
+  },
+  {
+   "from": "game-page",
+   "to": "buildings",
+   "label": "bundles"
+  },
+  {
+   "from": "src/canalRecall/analytics/client.ts",
+   "to": "functions/src/index.ts",
+   "label": "beacon"
+  },
+  {
+   "from": "server.ts",
+   "to": "game-page",
+   "label": "serves"
+  },
+  {
+   "from": "q-pages",
+   "to": "srv-dev",
+   "label": "HTTP"
+  }
+ ],
+ "labels": [
+  {
+   "from": "server.ts",
+   "to": "scripts/**",
+   "label": "mounts"
+  },
+  {
+   "from": "scripts/**",
+   "to": "src/**",
+   "label": "imports"
+  },
+  {
+   "from": "stories/**",
+   "to": "src/**",
+   "label": "renders"
+  },
+  {
+   "from": "functions/**",
+   "to": "src/**",
+   "label": "schema"
+  }
+ ],
+ "notes": {
+  "public/canal-drive/js/allotment-canopy.js": "Draws tree canopy over allotment gardens.",
+  "public/canal-drive/js/district-evaluation-notes.js": "Saves reviewer notes on district evaluations.",
+  "public/canal-drive/js/facade-recipe-source.js": "Browser entry for facade recipe rendering.",
+  "public/canal-drive/js/feedback/browser.js": "In-game feedback form.",
+  "public/canal-drive/js/feedback/cloud.js": "Sends feedback notes to the cloud.",
+  "public/canal-drive/js/model-reuse-review.js": "Review page for reused building models.",
+  "public/canal-drive/js/neighbourhood-review-assisted.js": "Neighbourhood review with machine suggestions.",
+  "public/canal-drive/js/neighbourhood-review.js": "Neighbourhood review page logic.",
+  "public/canal-drive/js/own-map-footprints.worker.js": "Worker that prepares building footprints for the map.",
+  "public/canal-drive/js/panorama-audit.js": "Panorama audit page logic.",
+  "scripts/allotment-house-source.ts": "Source data for allotment houses.",
+  "scripts/apply-wikimedia-image-overrides.ts": "Applies hand-picked Wikimedia image choices.",
+  "scripts/build-amsterdam-extract.ts": "Builds the Amsterdam extract from OpenStreetMap.",
+  "scripts/build-osm-building-appearance.ts": "Building appearance hints from OpenStreetMap.",
+  "scripts/build-osm-trees.ts": "Builds tree data from OpenStreetMap.",
+  "scripts/check-allotment-canopy.mjs": "Checks allotment canopy.",
+  "scripts/check-allotment-gardens.ts": "Checks allotment gardens.",
+  "scripts/check-allotment-house-render.ts": "Checks allotment house render.",
+  "scripts/check-allotment-houses.ts": "Checks allotment houses.",
+  "scripts/check-amstel-hotel-geometry.ts": "Checks the Amstel Hotel landmark geometry.",
+  "scripts/check-amstel-towers.ts": "Checks amstel towers.",
+  "scripts/check-artis-animals.mjs": "Checks artis animals.",
+  "scripts/check-awning-evidence.mjs": "Checks awning evidence.",
+  "scripts/check-beest-boulders-geometry.ts": "Checks the Beest Boulders landmark geometry.",
+  "scripts/check-beest-het-lab-geometry.ts": "Checks the Beest het Lab landmark geometry.",
+  "scripts/check-beta-boulders-geometry.ts": "Checks the Beta Boulders landmark geometry.",
+  "scripts/check-beurs-berlage-geometry.ts": "Checks the Beurs Berlage landmark geometry.",
+  "scripts/check-blauwe-theehuis-geometry.ts": "Checks the Blauwe Theehuis landmark geometry.",
+  "scripts/check-blind-storefront-review.mjs": "Checks blind storefront review.",
+  "scripts/check-boom-chicago-geometry.ts": "Checks the Boom Chicago landmark geometry.",
+  "scripts/check-boomkerk-geometry.ts": "Checks the Boomkerk landmark geometry.",
+  "scripts/check-brasa-tunnel-filters.mjs": "Checks brasa tunnel filters.",
+  "scripts/check-brouwerij-het-ij-geometry.ts": "Checks the Brouwerij het Ij landmark geometry.",
+  "scripts/check-building-color-extraction.ts": "Checks building color extraction.",
+  "scripts/check-building-lod.ts": "Checks building lod.",
+  "scripts/check-cafe-kobalt-geometry.ts": "Checks the Cafe Kobalt landmark geometry.",
+  "scripts/check-camera-follow.mjs": "Checks camera follow.",
+  "scripts/check-canal-answer-path.ts": "Checks canal answer path.",
+  "scripts/check-canal-buildings.ts": "Checks canal buildings.",
+  "scripts/check-canal-car.ts": "Checks canal car.",
+  "scripts/check-canal-cities.ts": "Checks canal cities.",
+  "scripts/check-canal-overlay.ts": "Checks canal overlay.",
+  "scripts/check-canal-preferences.ts": "Checks canal preferences.",
+  "scripts/check-canal-street-overlays.ts": "Checks canal street overlays.",
+  "scripts/check-canals-museum-geometry.ts": "Checks the Canals Museum landmark geometry.",
+  "scripts/check-centraal-complex.ts": "Checks centraal complex.",
+  "scripts/check-city-appearance-context-tiles.ts": "Checks city appearance context tiles.",
+  "scripts/check-city-appearance-facades.ts": "Checks city appearance facades.",
+  "scripts/check-city-appearance-machine-signs.mjs": "Checks city appearance machine signs.",
+  "scripts/check-city-appearance-public-realm.ts": "Checks city appearance public realm.",
+  "scripts/check-city-appearance-roofs.ts": "Checks city appearance roofs.",
+  "scripts/check-city-appearance-route.ts": "Checks city appearance route.",
+  "scripts/check-city-appearance-streamer.ts": "Checks city appearance streamer.",
+  "scripts/check-city-appearance-three.ts": "Checks city appearance three.",
+  "scripts/check-city-appearance-tiles.ts": "Checks city appearance tiles.",
+  "scripts/check-city-area-pipeline.ts": "Checks city area pipeline.",
+  "scripts/check-city-demo-publication.ts": "Checks city demo publication.",
+  "scripts/check-city-district-pipeline.mjs": "Checks city district pipeline.",
+  "scripts/check-city-extract.ts": "Checks city extract.",
+  "scripts/check-city-extracts.ts": "Checks city extracts.",
+  "scripts/check-click-poi-info.ts": "Checks click poi info.",
+  "scripts/check-collectie-six-boundary.ts": "Checks collectie six boundary.",
+  "scripts/check-concertgebouw-geometry.ts": "Checks the Concertgebouw landmark geometry.",
+  "scripts/check-conservatorium-geometry.ts": "Checks the Conservatorium landmark geometry.",
+  "scripts/check-coplanar-surfaces.ts": "Checks coplanar surfaces.",
+  "scripts/check-cycle-track.ts": "Checks cycle track.",
+  "scripts/check-dageraad-geometry.ts": "Checks the Dageraad landmark geometry.",
+  "scripts/check-de-gooyer-geometry.ts": "Checks the De Gooyer landmark geometry.",
+  "scripts/check-district-evaluation-gallery.mjs": "Checks district evaluation gallery.",
+  "scripts/check-district-publication.ts": "Checks district publication.",
+  "scripts/check-dominant-building-triage.ts": "Checks dominant building triage.",
+  "scripts/check-el-tawheed-geometry.ts": "Checks the El Tawheed landmark geometry.",
+  "scripts/check-electric-ladyland-geometry.ts": "Checks the Electric Ladyland landmark geometry.",
+  "scripts/check-expanded-aerial-promotion.mjs": "Checks expanded aerial promotion.",
+  "scripts/check-facade-camera.ts": "Checks facade camera.",
+  "scripts/check-facade-elevations.ts": "Checks facade elevations.",
+  "scripts/check-facade-external-identity.ts": "Checks facade external identity.",
+  "scripts/check-facade-fidelity.ts": "Checks facade fidelity.",
+  "scripts/check-facade-grammar-inference.ts": "Checks facade grammar inference.",
+  "scripts/check-facade-identity.ts": "Checks facade identity.",
+  "scripts/check-facade-legacy-inputs.ts": "Checks facade legacy inputs.",
+  "scripts/check-facade-opening-layout.mjs": "Checks facade opening layout.",
+  "scripts/check-facade-photo-recipe.ts": "Checks facade photo recipe.",
+  "scripts/check-facade-point-cloud.ts": "Checks facade point cloud.",
+  "scripts/check-facade-recipe.ts": "Checks facade recipe.",
+  "scripts/check-facade-registration-fixtures.ts": "Checks facade registration fixtures.",
+  "scripts/check-face-containment.mjs": "Checks face containment.",
+  "scripts/check-faralda-geometry.ts": "Checks the Faralda landmark geometry.",
+  "scripts/check-fatih-side-material.ts": "Checks fatih side material.",
+  "scripts/check-footprint-elevations.ts": "Checks footprint elevations.",
+  "scripts/check-frontage-camera-render.mjs": "Checks frontage camera render.",
+  "scripts/check-frontage-camera.mjs": "Checks frontage camera.",
+  "scripts/check-gerard-dou-synagogue-geometry.ts": "Checks the Gerard Dou Synagogue landmark geometry.",
+  "scripts/check-groot-melkhuis-geometry.ts": "Checks the Groot Melkhuis landmark geometry.",
+  "scripts/check-hannekes-boom-geometry.ts": "Checks the Hannekes Boom landmark geometry.",
+  "scripts/check-haparandaweg-2-4-geometry.ts": "Checks the Haparandaweg 2 4 landmark geometry.",
+  "scripts/check-heineken-geometry.ts": "Checks the Heineken landmark geometry.",
+  "scripts/check-homomonument-ground.ts": "Checks homomonument ground.",
+  "scripts/check-hospital-visibility.ts": "Checks hospital visibility.",
+  "scripts/check-host-opening-chunks.ts": "Checks host opening chunks.",
+  "scripts/check-house-geometry.ts": "Checks the House landmark geometry.",
+  "scripts/check-huize-frankendael-geometry.ts": "Checks the Huize Frankendael landmark geometry.",
+  "scripts/check-idfa-pavilion-geometry.ts": "Checks the IDFA Pavilion landmark geometry.",
+  "scripts/check-ing-house-geometry.ts": "Checks the ING House landmark geometry.",
+  "scripts/check-inventory-tree-streaming.mjs": "Checks inventory tree streaming.",
+  "scripts/check-jeruzalemkerk-geometry.ts": "Checks the Jeruzalemkerk landmark geometry.",
+  "scripts/check-keith-haring-mural-geometry.ts": "Checks the Keith Haring Mural landmark geometry.",
+  "scripts/check-keizersgrachtkerk-geometry.ts": "Checks the Keizersgrachtkerk landmark geometry.",
+  "scripts/check-kinderkookkafe-geometry.ts": "Checks the Kinderkookkafe landmark geometry.",
+  "scripts/check-klimmuur-centraal-geometry.ts": "Checks the Klimmuur Centraal landmark geometry.",
+  "scripts/check-lekstraat-synagoge-geometry.ts": "Checks the Lekstraat Synagoge landmark geometry.",
+  "scripts/check-luther-museum-geometry.ts": "Checks the Luther Museum landmark geometry.",
+  "scripts/check-machine-signs.mjs": "Checks machine signs.",
+  "scripts/check-manual-poi-researched-facts.ts": "Checks manual poi researched facts.",
+  "scripts/check-map-recall-local-facts.ts": "Checks map recall local facts.",
+  "scripts/check-meerpadkerk-geometry.ts": "Checks the Meerpadkerk landmark geometry.",
+  "scripts/check-midwest-geometry.ts": "Checks the Midwest landmark geometry.",
+  "scripts/check-monk-amsterdam-geometry.ts": "Checks the Monk Amsterdam landmark geometry.",
+  "scripts/check-mountain-network-geometry.ts": "Checks the Mountain Network landmark geometry.",
+  "scripts/check-muiderpoort-geometry.ts": "Checks the Muiderpoort landmark geometry.",
+  "scripts/check-multatuli-geometry.ts": "Checks the Multatuli landmark geometry.",
+  "scripts/check-municipal-tree-data.mjs": "Checks municipal tree data.",
+  "scripts/check-munttoren-geometry.ts": "Checks the Munttoren landmark geometry.",
+  "scripts/check-museum-amsterdam-noord-geometry.ts": "Checks the Museum Amsterdam Noord landmark geometry.",
+  "scripts/check-naco-house-geometry.ts": "Checks the Naco House landmark geometry.",
+  "scripts/check-national-monument-geometry.ts": "Checks the National Monument landmark geometry.",
+  "scripts/check-ndsm-container-arch-geometry.ts": "Checks the NDSM Container Arch landmark geometry.",
+  "scripts/check-ndsm-warehouse-complex-geometry.ts": "Checks the NDSM Warehouse Complex landmark geometry.",
+  "scripts/check-neighborhood-gaps.ts": "Checks neighborhood gaps.",
+  "scripts/check-neighborhood-transitions.ts": "Checks neighborhood transitions.",
+  "scripts/check-neighbourhood-bays.ts": "Checks neighbourhood bays.",
+  "scripts/check-neighbourhood-budget.mjs": "Checks neighbourhood budget.",
+  "scripts/check-neighbourhood-camera.ts": "Checks neighbourhood camera.",
+  "scripts/check-neighbourhood-evidence.mjs": "Checks neighbourhood evidence.",
+  "scripts/check-neighbourhood-height.ts": "Checks neighbourhood height.",
+  "scripts/check-neighbourhood-promotion.mjs": "Checks neighbourhood promotion.",
+  "scripts/check-neighbourhood-roofs.mjs": "Checks neighbourhood roofs.",
+  "scripts/check-neighbourhood-visibility.ts": "Checks neighbourhood visibility.",
+  "scripts/check-neighbourhood-visual-review.mjs": "Checks neighbourhood visual review.",
+  "scripts/check-nemo-geometry.ts": "Checks the Nemo landmark geometry.",
+  "scripts/check-nes-rozentheater-repairs.ts": "Checks nes rozentheater repairs.",
+  "scripts/check-nieuw-dakota-geometry.ts": "Checks the Nieuw Dakota landmark geometry.",
+  "scripts/check-nieuwe-kerk-geometry.ts": "Checks the Nieuwe Kerk landmark geometry.",
+  "scripts/check-nieuwendammerkerk-geometry.ts": "Checks the Nieuwendammerkerk landmark geometry.",
+  "scripts/check-nikolaas-myrakerk-geometry.ts": "Checks the Nikolaas Myrakerk landmark geometry.",
+  "scripts/check-oba-oosterdok-geometry.ts": "Checks the OBA Oosterdok landmark geometry.",
+  "scripts/check-orientation-pois.ts": "Checks orientation pois.",
+  "scripts/check-osm-building-appearance.ts": "Checks osm building appearance.",
+  "scripts/check-osm-tree-supplement.mjs": "Checks osm tree supplement.",
+  "scripts/check-our-lord-attic-geometry.ts": "Checks the Our Lord Attic landmark geometry.",
+  "scripts/check-palace-dam-geometry.ts": "Checks the Palace Dam landmark geometry.",
+  "scripts/check-palm-tree-allocation.mjs": "Checks palm tree allocation.",
+  "scripts/check-panorama-variety-review.ts": "Checks panorama variety review.",
+  "scripts/check-park-landscape-streaming.mjs": "Checks park landscape streaming.",
+  "scripts/check-petruskerk-geometry.ts": "Checks the Petruskerk landmark geometry.",
+  "scripts/check-piramides-geometry.ts": "Checks the Piramides landmark geometry.",
+  "scripts/check-play-delight.ts": "Checks play delight.",
+  "scripts/check-pllek-geometry.ts": "Checks the Pllek landmark geometry.",
+  "scripts/check-posthoornkerk-geometry.ts": "Checks the Posthoornkerk landmark geometry.",
+  "scripts/check-pulitzer-amsterdam-geometry.ts": "Checks the Pulitzer Amsterdam landmark geometry.",
+  "scripts/check-rai-amsterdam-geometry.ts": "Checks the RAI Amsterdam landmark geometry.",
+  "scripts/check-rai-europahal-geometry.ts": "Checks the RAI Europahal landmark geometry.",
+  "scripts/check-rasphuispoort-geometry.ts": "Checks the Rasphuispoort landmark geometry.",
+  "scripts/check-rasphuispoort-host-opening.ts": "Checks rasphuispoort host opening.",
+  "scripts/check-review-calibration.mjs": "Checks review calibration.",
+  "scripts/check-rgb-city-demo.ts": "Checks rgb city demo.",
+  "scripts/check-road-graph.ts": "Checks road graph.",
+  "scripts/check-roof-assessment.mjs": "Checks roof assessment.",
+  "scripts/check-roof-components.mjs": "Checks roof components.",
+  "scripts/check-route-mastery.ts": "Checks route mastery.",
+  "scripts/check-signature-landmark-loading.mjs": "Checks signature landmark loading.",
+  "scripts/check-singelkerk-geometry.ts": "Checks the Singelkerk landmark geometry.",
+  "scripts/check-sint-agneskerk-geometry.ts": "Checks the Sint Agneskerk landmark geometry.",
+  "scripts/check-sloterdijk-geometry.ts": "Checks the Sloterdijk landmark geometry.",
+  "scripts/check-social-history-geometry.ts": "Checks the Social History landmark geometry.",
+  "scripts/check-spaced-repetition.ts": "Checks spaced repetition.",
+  "scripts/check-stadhuis-geometry.ts": "Checks the Stadhuis landmark geometry.",
+  "scripts/check-stadsschouwburg-roof-geometry.ts": "Checks the Stadsschouwburg Roof landmark geometry.",
+  "scripts/check-start-heading.ts": "Checks start heading.",
+  "scripts/check-storefront-roof-publication.mjs": "Checks storefront roof publication.",
+  "scripts/check-straat-museum-geometry.ts": "Checks the Straat Museum landmark geometry.",
+  "scripts/check-street-name-origins.ts": "Checks street name origins.",
+  "scripts/check-teaching-surface.ts": "Checks teaching surface.",
+  "scripts/check-the-rock-geometry.ts": "Checks the The Rock landmark geometry.",
+  "scripts/check-this-is-holland-geometry.ts": "Checks the This Is Holland landmark geometry.",
+  "scripts/check-tree-alder-birch-batch.mjs": "Checks tree alder birch batch.",
+  "scripts/check-tree-cherry-poplar-batch.mjs": "Checks tree cherry poplar batch.",
+  "scripts/check-tree-crown-orientation.mjs": "Checks tree crown orientation.",
+  "scripts/check-tree-cultivar-colours.mjs": "Checks tree cultivar colours.",
+  "scripts/check-tree-elm-ash-batch.mjs": "Checks tree elm ash batch.",
+  "scripts/check-tree-honey-locust-batch.mjs": "Checks tree honey locust batch.",
+  "scripts/check-tree-species-batch.mjs": "Checks tree species batch.",
+  "scripts/check-tree-spreading-batch.mjs": "Checks tree spreading batch.",
+  "scripts/check-tree-typology.mjs": "Checks tree typology.",
+  "scripts/check-tree-willow-serviceberry-batch.mjs": "Checks tree willow serviceberry batch.",
+  "scripts/check-treehouse-ndsm-geometry.ts": "Checks the Treehouse NDSM landmark geometry.",
+  "scripts/check-uilenburger-synagoge-geometry.ts": "Checks the Uilenburger Synagoge landmark geometry.",
+  "scripts/check-uva-roeterseiland-geometry.ts": "Checks the UVA Roeterseiland landmark geometry.",
+  "scripts/check-valley-geometry.ts": "Checks the Valley landmark geometry.",
+  "scripts/check-vinoly-geometry.ts": "Checks the Vinoly landmark geometry.",
+  "scripts/check-vondeltuin-geometry.ts": "Checks the Vondeltuin landmark geometry.",
+  "scripts/check-w139-geometry.ts": "Checks the W139 landmark geometry.",
+  "scripts/check-wall-bays.ts": "Checks wall bays.",
+  "scripts/check-wall-intervals.mjs": "Checks wall intervals.",
+  "scripts/check-westergas-hall-geometry.ts": "Checks the Westergas Hall landmark geometry.",
+  "scripts/check-westerkerk-annex-geometry.ts": "Checks the Westerkerk Annex landmark geometry.",
+  "scripts/check-wine-guildhall-geometry.ts": "Checks the Wine Guildhall landmark geometry.",
+  "scripts/check-zuiveringshallen-geometry.ts": "Checks the Zuiveringshallen landmark geometry.",
+  "scripts/city-appearance/build-panorama-audit-sheet.mjs": "Builds panorama audit sheet.",
+  "scripts/city-appearance/collect-routing-reuse.mjs": "Collects routing reuse.",
+  "scripts/city-appearance/validate-district-release.mjs": "Validates district release.",
+  "scripts/da-costa-block/audit-neighbourhood-heights.ts": "Audits neighbourhood heights.",
+  "scripts/da-costa-block/check-demo.mjs": "Checks demo.",
+  "scripts/da-costa-block/compare-agent-review.mjs": "Compares agent review.",
+  "scripts/da-costa-block/publish-neighbourhood.mjs": "Publishes neighbourhood.",
+  "scripts/da-costa-block/review-dependencies.mjs": "Reviews dependencies.",
+  "scripts/da-costa-block/serve-neighbourhood.mjs": "Serves neighbourhood.",
+  "scripts/da-costa-block/summarize-neighbourhood.mjs": "Summarizes neighbourhood.",
+  "scripts/enrich-amsterdam-wikimedia.ts": "Adds Wikimedia photos and text to the extract.",
+  "scripts/enrich-brand-identifiers.ts": "Adds brand ids to shops.",
+  "scripts/enrich-city-profile.ts": "Adds a city profile to the extract.",
+  "scripts/facade-rebuild/build-external-identity-review.ts": "Builds external identity review.",
+  "scripts/facade-rebuild/build-recipe-fixtures.ts": "Builds recipe fixtures.",
+  "scripts/facade-rebuild/build-registration-review.ts": "Builds registration review.",
+  "scripts/facade-rebuild/capture-baseline.ts": "Captures baseline.",
+  "scripts/facade-rebuild/capture-city-variety-photos.ts": "Captures city variety photos.",
+  "scripts/facade-rebuild/capture-expansion-inference.ts": "Captures expansion inference.",
+  "scripts/facade-rebuild/capture-fitted-photos.ts": "Captures fitted photos.",
+  "scripts/facade-rebuild/capture-recipes.ts": "Captures recipes.",
+  "scripts/facade-rebuild/critique-opening-panels.ts": "Critiques opening panels.",
+  "scripts/facade-rebuild/migrate-allowlisted-cache.ts": "Migrates allowlisted cache.",
+  "scripts/facade-rebuild/summarize-city-variety-photo.ts": "Summarizes city variety photo.",
+  "scripts/house-specs/wall-exposure/eval-refs.py": "Evaluates wall-exposure reference reads.",
+  "scripts/image-to-3d/dump-basecolor.mjs": "Dumps basecolor.",
+  "scripts/image-to-3d/inspect-glb.mjs": "Inspects glb.",
+  "scripts/landmarks/afas-live-builder.ts": "Builds the Afas Live model.",
+  "scripts/landmarks/afrikahuis-builder.ts": "Builds the Afrikahuis model.",
+  "scripts/landmarks/afrikahuis-check.ts": "Checks the Afrikahuis model.",
+  "scripts/landmarks/afrikahuis-decoded-check.mjs": "Checks the Afrikahuis Decoded model.",
+  "scripts/landmarks/allard-pierson-builder.ts": "Builds the Allard Pierson model.",
+  "scripts/landmarks/amsta-de-poort-builder.ts": "Builds the Amsta de Poort model.",
+  "scripts/landmarks/amstel-hotel-builder.ts": "Builds the Amstel Hotel model.",
+  "scripts/landmarks/animal-kit.ts": "Reusable parts kit: animal.",
+  "scripts/landmarks/arti-et-amicitiae-builder.ts": "Builds the Arti Et Amicitiae model.",
+  "scripts/landmarks/artis-entry-builders.ts": "Builds the artis entry group of models.",
+  "scripts/landmarks/artis-heritage-builders.ts": "Builds the artis heritage group of models.",
+  "scripts/landmarks/audit-detail.ts": "Audits landmark detail levels.",
+  "scripts/landmarks/beest-boulders-builder.ts": "Builds the Beest Boulders model.",
+  "scripts/landmarks/beest-het-lab-builder.ts": "Builds the Beest het Lab model.",
+  "scripts/landmarks/beta-boulders-builder.ts": "Builds the Beta Boulders model.",
+  "scripts/landmarks/beurs-berlage-builder.ts": "Builds the Beurs Berlage model.",
+  "scripts/landmarks/bitterzoet-builder.ts": "Builds the Bitterzoet model.",
+  "scripts/landmarks/bookshops-station-builders.ts": "Builds the bookshops station group of models.",
+  "scripts/landmarks/boomkerk-builder.ts": "Builds the Boomkerk model.",
+  "scripts/landmarks/brouwerij-het-ij-builder.ts": "Builds the Brouwerij het Ij model.",
+  "scripts/landmarks/brouwerij-het-ij-extract.mjs": "Extracts footprints and sources for Brouwerij het Ij.",
+  "scripts/landmarks/bust-kit.ts": "Reusable parts kit: bust.",
+  "scripts/landmarks/cafe-kobalt-export.ts": "Exports the Cafe Kobalt model.",
+  "scripts/landmarks/cafe-kobalt-panorama.ts": "Cuts panorama views of Cafe Kobalt.",
+  "scripts/landmarks/canal-collection-builders.ts": "Builds the canal collection group of models.",
+  "scripts/landmarks/canal-museum-builders.ts": "Builds the canal museum group of models.",
+  "scripts/landmarks/canal-renaissance-builders.ts": "Builds the canal renaissance group of models.",
+  "scripts/landmarks/capture-parks.mjs": "Captures parks.",
+  "scripts/landmarks/carre-builder.ts": "Builds the Carre model.",
+  "scripts/landmarks/centraal-complex-builder.ts": "Builds the Centraal Complex model.",
+  "scripts/landmarks/centraal-cuypers-builder.ts": "Builds the Centraal Cuypers model.",
+  "scripts/landmarks/check-alder-birch-review.mjs": "Checks alder birch review.",
+  "scripts/landmarks/check-bos-landscape.mjs": "Checks bos landscape.",
+  "scripts/landmarks/check-botanical-landscape.mjs": "Checks botanical landscape.",
+  "scripts/landmarks/check-brasa-tunnel-game.mjs": "Checks brasa tunnel game.",
+  "scripts/landmarks/check-central-park-landscape.mjs": "Checks central park landscape.",
+  "scripts/landmarks/check-cherry-poplar-review.mjs": "Checks cherry poplar review.",
+  "scripts/landmarks/check-common-tree-models.mjs": "Checks common tree models.",
+  "scripts/landmarks/check-compact-public-park-game.mjs": "Checks compact public park game.",
+  "scripts/landmarks/check-compact-public-park-landscape.mjs": "Checks compact public park landscape.",
+  "scripts/landmarks/check-cultivar-colours-review.mjs": "Checks cultivar colours review.",
+  "scripts/landmarks/check-elm-ash-tree-review.mjs": "Checks elm ash tree review.",
+  "scripts/landmarks/check-evergreen-palm-review.mjs": "Checks evergreen palm review.",
+  "scripts/landmarks/check-globose-tree-review.mjs": "Checks globose tree review.",
+  "scripts/landmarks/check-honey-locust-review.mjs": "Checks honey locust review.",
+  "scripts/landmarks/check-large-park-landscape.mjs": "Checks large park landscape.",
+  "scripts/landmarks/check-manual-landmarks.ts": "Checks manual landmarks.",
+  "scripts/landmarks/check-museum-park-landscape.mjs": "Checks museum park landscape.",
+  "scripts/landmarks/check-next-public-park-landscape.mjs": "Checks next public park landscape.",
+  "scripts/landmarks/check-niod-geometry.ts": "Checks the Niod model geometry.",
+  "scripts/landmarks/check-osm-tree-coverage.mjs": "Checks osm tree coverage.",
+  "scripts/landmarks/check-park-game.mjs": "Checks park game.",
+  "scripts/landmarks/check-public-park-eight-game.mjs": "Checks public park eight game.",
+  "scripts/landmarks/check-public-park-eight-landscape.mjs": "Checks public park eight landscape.",
+  "scripts/landmarks/check-rem-eiland-geometry.ts": "Checks the Rem Eiland model geometry.",
+  "scripts/landmarks/check-requested-street-buildings.mjs": "Checks requested street buildings.",
+  "scripts/landmarks/check-rijksmuseum-geometry.ts": "Checks the Rijksmuseum model geometry.",
+  "scripts/landmarks/check-six-park-landscape.mjs": "Checks six park landscape.",
+  "scripts/landmarks/check-spreading-tree-review.mjs": "Checks spreading tree review.",
+  "scripts/landmarks/check-staged-landmarks.ts": "Checks staged landmarks.",
+  "scripts/landmarks/check-tree-game-preference.mjs": "Checks tree game preference.",
+  "scripts/landmarks/check-tree-model-review.mjs": "Checks tree model review.",
+  "scripts/landmarks/check-tree-orientation-review.mjs": "Checks tree orientation review.",
+  "scripts/landmarks/check-tree-species-review.mjs": "Checks tree species review.",
+  "scripts/landmarks/check-visible-landmark-loading.mjs": "Checks visible landmark loading.",
+  "scripts/landmarks/check-westermarkt-paving.mjs": "Checks westermarkt paving.",
+  "scripts/landmarks/check-willow-serviceberry-tree-review.mjs": "Checks willow serviceberry tree review.",
+  "scripts/landmarks/civic-kit.ts": "Reusable parts kit: civic.",
+  "scripts/landmarks/clothing-kit.ts": "Reusable parts kit: clothing.",
+  "scripts/landmarks/club-raum-builder.ts": "Builds the Club Raum model.",
+  "scripts/landmarks/collectie-six-export.ts": "Exports the Collectie Six model.",
+  "scripts/landmarks/community-music-builders.ts": "Builds the community music group of models.",
+  "scripts/landmarks/conservatorium-builder.ts": "Builds the Conservatorium model.",
+  "scripts/landmarks/crea-builder.ts": "Builds the Crea model.",
+  "scripts/landmarks/cristofori-builder.ts": "Builds the Cristofori model.",
+  "scripts/landmarks/cultural-builders.ts": "Builds the cultural group of models.",
+  "scripts/landmarks/dageraad-builder.ts": "Builds the Dageraad model.",
+  "scripts/landmarks/de-uitkijk-builder.ts": "Builds the De Uitkijk model.",
+  "scripts/landmarks/dorus-theus-brug-builder.ts": "Builds the Dorus Theus Brug model.",
+  "scripts/landmarks/dorus-theus-brug-export.ts": "Exports the Dorus Theus Brug model.",
+  "scripts/landmarks/dump-facade-openings.ts": "Window and door openings for Dump Facade.",
+  "scripts/landmarks/eastern-bank-museum-builders.ts": "Builds the eastern bank museum group of models.",
+  "scripts/landmarks/el-tawheed-builder.ts": "Builds the El Tawheed model.",
+  "scripts/landmarks/electric-ladyland-acquire.py": "Downloads raw source data for Electric Ladyland.",
+  "scripts/landmarks/electric-ladyland-export-draft.ts": "Exports a draft model of Electric Ladyland.",
+  "scripts/landmarks/escape-rembrandtplein-builder.ts": "Builds the Escape Rembrandtplein model.",
+  "scripts/landmarks/export-brouwerij-draft.ts": "Exports a draft model of Export Brouwerij.",
+  "scripts/landmarks/export-haparandaweg-2-4-draft.ts": "Exports a draft model of Export Haparandaweg 2 4.",
+  "scripts/landmarks/eye-builder.ts": "Builds the Eye model.",
+  "scripts/landmarks/fire-station-anton-builder.ts": "Builds the Anton fire station model.",
+  "scripts/landmarks/fire-station-anton-check-compressed.ts": "Checks the compressed Anton fire station model.",
+  "scripts/landmarks/fire-station-anton-check-geometry.ts": "Checks the Anton fire station model.",
+  "scripts/landmarks/fire-station-anton-export-draft.ts": "Exports a draft model of Anton fire station.",
+  "scripts/landmarks/fire-station-anton-panoramas.ts": "Cuts panorama views of Anton fire station.",
+  "scripts/landmarks/fire-station-dirk-builder.ts": "Builds the Dirk fire station model.",
+  "scripts/landmarks/fire-station-dirk-check-compressed.ts": "Checks the compressed Dirk fire station model.",
+  "scripts/landmarks/fire-station-dirk-check-geometry.ts": "Checks the Dirk fire station model.",
+  "scripts/landmarks/fire-station-dirk-export-draft.ts": "Exports a draft model of Dirk fire station.",
+  "scripts/landmarks/fire-station-dirk-panoramas.ts": "Cuts panorama views of Dirk fire station.",
+  "scripts/landmarks/fire-station-driemond-acquire.py": "Downloads raw source data for Driemond fire station.",
+  "scripts/landmarks/fire-station-driemond-builder.ts": "Builds the Driemond fire station model.",
+  "scripts/landmarks/fire-station-driemond-check-compressed.ts": "Checks the compressed Driemond fire station model.",
+  "scripts/landmarks/fire-station-driemond-check-geometry.ts": "Checks the Driemond fire station model.",
+  "scripts/landmarks/fire-station-driemond-export-draft.ts": "Exports a draft model of Driemond fire station.",
+  "scripts/landmarks/fire-station-driemond-panoramas.ts": "Cuts panorama views of Driemond fire station.",
+  "scripts/landmarks/fire-station-driemond-prepare.py": "Prepares plan sources for Driemond fire station.",
+  "scripts/landmarks/fire-station-hendrik-builder.ts": "Builds the Hendrik fire station model.",
+  "scripts/landmarks/fire-station-hendrik-check-export.ts": "Checks the Hendrik fire station model.",
+  "scripts/landmarks/fire-station-hendrik-check.ts": "Checks the Hendrik fire station model.",
+  "scripts/landmarks/fire-station-hendrik-prepare.py": "Prepares plan sources for Hendrik fire station.",
+  "scripts/landmarks/fire-station-ijsbrand-acquire.py": "Downloads raw source data for Ijsbrand fire station.",
+  "scripts/landmarks/fire-station-ijsbrand-builder.ts": "Builds the Ijsbrand fire station model.",
+  "scripts/landmarks/fire-station-ijsbrand-check-compressed.ts": "Checks the compressed Ijsbrand fire station model.",
+  "scripts/landmarks/fire-station-ijsbrand-check-geometry.ts": "Checks the Ijsbrand fire station model.",
+  "scripts/landmarks/fire-station-ijsbrand-export-draft.ts": "Exports a draft model of Ijsbrand fire station.",
+  "scripts/landmarks/fire-station-ijsbrand-panoramas.ts": "Cuts panorama views of Ijsbrand fire station.",
+  "scripts/landmarks/fire-station-ijsbrand-prepare.py": "Prepares plan sources for Ijsbrand fire station.",
+  "scripts/landmarks/fire-station-nico-builder.ts": "Builds the Nico fire station model.",
+  "scripts/landmarks/fire-station-nico-check-compressed.ts": "Checks the compressed Nico fire station model.",
+  "scripts/landmarks/fire-station-nico-check-geometry.ts": "Checks the Nico fire station model.",
+  "scripts/landmarks/fire-station-nico-export-draft.ts": "Exports a draft model of Nico fire station.",
+  "scripts/landmarks/fire-station-nico-prepare.py": "Prepares plan sources for Nico fire station.",
+  "scripts/landmarks/fire-station-osdorp-acquire.py": "Downloads raw source data for Osdorp fire station.",
+  "scripts/landmarks/fire-station-osdorp-builder.ts": "Builds the Osdorp fire station model.",
+  "scripts/landmarks/fire-station-osdorp-check-apertures.ts": "Checks the Osdorp fire station model.",
+  "scripts/landmarks/fire-station-osdorp-check-compressed.ts": "Checks the compressed Osdorp fire station model.",
+  "scripts/landmarks/fire-station-osdorp-check-geometry.ts": "Checks the Osdorp fire station model.",
+  "scripts/landmarks/fire-station-osdorp-export-draft.ts": "Exports a draft model of Osdorp fire station.",
+  "scripts/landmarks/fire-station-osdorp-panoramas.ts": "Cuts panorama views of Osdorp fire station.",
+  "scripts/landmarks/fire-station-osdorp-prepare.py": "Prepares plan sources for Osdorp fire station.",
+  "scripts/landmarks/fire-station-pieter-acquire.py": "Downloads raw source data for Pieter fire station.",
+  "scripts/landmarks/fire-station-pieter-builder.ts": "Builds the Pieter fire station model.",
+  "scripts/landmarks/fire-station-pieter-check-compressed.ts": "Checks the compressed Pieter fire station model.",
+  "scripts/landmarks/fire-station-pieter-check-geometry.ts": "Checks the Pieter fire station model.",
+  "scripts/landmarks/fire-station-pieter-export-draft.ts": "Exports a draft model of Pieter fire station.",
+  "scripts/landmarks/fire-station-pieter-panoramas.ts": "Cuts panorama views of Pieter fire station.",
+  "scripts/landmarks/fire-station-pieter-prepare.py": "Prepares plan sources for Pieter fire station.",
+  "scripts/landmarks/fire-station-teunis-acquire.py": "Downloads raw source data for Teunis fire station.",
+  "scripts/landmarks/fire-station-teunis-builder.ts": "Builds the Teunis fire station model.",
+  "scripts/landmarks/fire-station-teunis-check-apertures.ts": "Checks the Teunis fire station model.",
+  "scripts/landmarks/fire-station-teunis-check-compressed.ts": "Checks the compressed Teunis fire station model.",
+  "scripts/landmarks/fire-station-teunis-export-draft.ts": "Exports a draft model of Teunis fire station.",
+  "scripts/landmarks/fire-station-teunis-panoramas.ts": "Cuts panorama views of Teunis fire station.",
+  "scripts/landmarks/fire-station-victor-acquire.py": "Downloads raw source data for Victor fire station.",
+  "scripts/landmarks/fire-station-victor-builder.ts": "Builds the Victor fire station model.",
+  "scripts/landmarks/fire-station-victor-check-compressed.ts": "Checks the compressed Victor fire station model.",
+  "scripts/landmarks/fire-station-victor-check-geometry.ts": "Checks the Victor fire station model.",
+  "scripts/landmarks/fire-station-victor-export-draft.ts": "Exports a draft model of Victor fire station.",
+  "scripts/landmarks/fire-station-victor-panoramas.ts": "Cuts panorama views of Victor fire station.",
+  "scripts/landmarks/fire-station-victor-prepare.py": "Prepares plan sources for Victor fire station.",
+  "scripts/landmarks/fire-station-weesp-builder.ts": "Builds the Weesp fire station model.",
+  "scripts/landmarks/fire-station-weesp-check-compressed.ts": "Checks the compressed Weesp fire station model.",
+  "scripts/landmarks/fire-station-weesp-check-geometry.ts": "Checks the Weesp fire station model.",
+  "scripts/landmarks/fire-station-weesp-export-draft.ts": "Exports a draft model of Weesp fire station.",
+  "scripts/landmarks/fire-station-weesp-panoramas.ts": "Cuts panorama views of Weesp fire station.",
+  "scripts/landmarks/fire-station-weesp-prepare.py": "Prepares plan sources for Weesp fire station.",
+  "scripts/landmarks/fire-station-willem-acquire.py": "Downloads raw source data for Willem fire station.",
+  "scripts/landmarks/fire-station-willem-builder.ts": "Builds the Willem fire station model.",
+  "scripts/landmarks/fire-station-willem-check-compressed.ts": "Checks the compressed Willem fire station model.",
+  "scripts/landmarks/fire-station-willem-check-geometry.ts": "Checks the Willem fire station model.",
+  "scripts/landmarks/fire-station-willem-export-draft.ts": "Exports a draft model of Willem fire station.",
+  "scripts/landmarks/fire-station-willem-panoramas.ts": "Cuts panorama views of Willem fire station.",
+  "scripts/landmarks/fire-station-willem-prepare.py": "Prepares plan sources for Willem fire station.",
+  "scripts/landmarks/fire-station-zebra-acquire.py": "Downloads raw source data for Zebra fire station.",
+  "scripts/landmarks/fire-station-zebra-builder.ts": "Builds the Zebra fire station model.",
+  "scripts/landmarks/fire-station-zebra-check-compressed.ts": "Checks the compressed Zebra fire station model.",
+  "scripts/landmarks/fire-station-zebra-check-geometry.ts": "Checks the Zebra fire station model.",
+  "scripts/landmarks/fire-station-zebra-export-draft.ts": "Exports a draft model of Zebra fire station.",
+  "scripts/landmarks/fire-station-zebra-pano-acquire.py": "Downloads street panoramas for Zebra fire station.",
+  "scripts/landmarks/fire-station-zebra-panoramas.ts": "Cuts panorama views of Zebra fire station.",
+  "scripts/landmarks/fire-station-zebra-prepare.py": "Prepares plan sources for Zebra fire station.",
+  "scripts/landmarks/garage-noord-builder.ts": "Builds the Garage Noord model.",
+  "scripts/landmarks/gerard-dou-synagogue-cpu-review.mjs": "Renders review shots of Gerard Dou Synagogue.",
+  "scripts/landmarks/gerard-dou-synagogue-export.ts": "Exports the Gerard Dou Synagogue model.",
+  "scripts/landmarks/gerard-dou-synagogue-extract.mjs": "Extracts footprints and sources for Gerard Dou Synagogue.",
+  "scripts/landmarks/groot-melkhuis-builder.ts": "Builds the Groot Melkhuis model.",
+  "scripts/landmarks/hallen-house-builders.ts": "Builds the hallen house group of models.",
+  "scripts/landmarks/haparandaweg-11-builder.ts": "Builds the Haparandaweg 11 model.",
+  "scripts/landmarks/haparandaweg-11-check-geometry.ts": "Checks the Haparandaweg 11 model geometry.",
+  "scripts/landmarks/haparandaweg-11-export-draft.ts": "Exports a draft model of Haparandaweg 11.",
+  "scripts/landmarks/haparandaweg-11-extract.mjs": "Extracts footprints and sources for Haparandaweg 11.",
+  "scripts/landmarks/haparandaweg-13-builder.ts": "Builds the Haparandaweg 13 model.",
+  "scripts/landmarks/haparandaweg-13-check-geometry.ts": "Checks the Haparandaweg 13 model geometry.",
+  "scripts/landmarks/haparandaweg-13-export-draft.ts": "Exports a draft model of Haparandaweg 13.",
+  "scripts/landmarks/haparandaweg-13-extract.mjs": "Extracts footprints and sources for Haparandaweg 13.",
+  "scripts/landmarks/haparandaweg-2-4-builder.ts": "Builds the Haparandaweg 2 4 model.",
+  "scripts/landmarks/haparandaweg-2-4-extract.mjs": "Extracts footprints and sources for Haparandaweg 2 4.",
+  "scripts/landmarks/haparandaweg-57-builder.ts": "Builds the Haparandaweg 57 model.",
+  "scripts/landmarks/haparandaweg-57-check-geometry.ts": "Checks the Haparandaweg 57 model geometry.",
+  "scripts/landmarks/haparandaweg-57-export-draft.ts": "Exports a draft model of Haparandaweg 57.",
+  "scripts/landmarks/haparandaweg-57-extract.mjs": "Extracts footprints and sources for Haparandaweg 57.",
+  "scripts/landmarks/haparandaweg-8-338-builder.ts": "Builds the Haparandaweg 8 338 model.",
+  "scripts/landmarks/haparandaweg-8-338-check-geometry.ts": "Checks the Haparandaweg 8 338 model geometry.",
+  "scripts/landmarks/haparandaweg-8-338-export-draft.ts": "Exports a draft model of Haparandaweg 8 338.",
+  "scripts/landmarks/haparandaweg-8-338-extract.mjs": "Extracts footprints and sources for Haparandaweg 8 338.",
+  "scripts/landmarks/haparandaweg-9-builder.ts": "Builds the Haparandaweg 9 model.",
+  "scripts/landmarks/haparandaweg-9-check-geometry.ts": "Checks the Haparandaweg 9 model geometry.",
+  "scripts/landmarks/haparandaweg-9-export-draft.ts": "Exports a draft model of Haparandaweg 9.",
+  "scripts/landmarks/haparandaweg-9-extract.mjs": "Extracts footprints and sources for Haparandaweg 9.",
+  "scripts/landmarks/hash-hemp-builders.ts": "Builds the hash hemp group of models.",
+  "scripts/landmarks/heineken-builder.ts": "Builds the Heineken model.",
+  "scripts/landmarks/historic-civic-builders.ts": "Builds the historic civic group of models.",
+  "scripts/landmarks/holocaust-namenmonument-builder.ts": "Builds the Holocaust Namenmonument model.",
+  "scripts/landmarks/hortus-builders.ts": "Builds the hortus group of models.",
+  "scripts/landmarks/huize-frankendael-acquire.py": "Downloads raw source data for Huize Frankendael.",
+  "scripts/landmarks/huize-frankendael-export-draft.ts": "Exports a draft model of Huize Frankendael.",
+  "scripts/landmarks/idfa-pavilion-builder.ts": "Builds the IDFA Pavilion model.",
+  "scripts/landmarks/independent-cinemas-builders.ts": "Builds the independent cinemas group of models.",
+  "scripts/landmarks/industrieele-groote-club-builder.ts": "Builds the Industrieele Groote Club model.",
+  "scripts/landmarks/ing-house-builder.ts": "Builds the ING House model.",
+  "scripts/landmarks/instrument-kit.ts": "Reusable parts kit: instrument.",
+  "scripts/landmarks/keith-haring-mural-builder.ts": "Builds the Keith Haring Mural model.",
+  "scripts/landmarks/kesbeke-builder.ts": "Builds the Kesbeke model.",
+  "scripts/landmarks/kesbeke-check-geometry.mts": "Checks the Kesbeke model geometry.",
+  "scripts/landmarks/kesbeke-extract.mjs": "Extracts footprints and sources for Kesbeke.",
+  "scripts/landmarks/kesbeke-source-crops.mts": "Crops reference photos of Kesbeke Source.",
+  "scripts/landmarks/kinderkookkafe-builder.ts": "Builds the Kinderkookkafe model.",
+  "scripts/landmarks/klimmuur-centraal-builder.ts": "Builds the Klimmuur Centraal model.",
+  "scripts/landmarks/kraanspoor-builder.ts": "Builds the Kraanspoor model.",
+  "scripts/landmarks/lekstraat-synagoge-builder.ts": "Builds the Lekstraat Synagoge model.",
+  "scripts/landmarks/lekstraat-synagoge-export-draft.ts": "Exports a draft model of Lekstraat Synagoge.",
+  "scripts/landmarks/lekstraat-synagoge-panoramas.ts": "Cuts panorama views of Lekstraat Synagoge.",
+  "scripts/landmarks/lekstraat-synagoge-prepare.mjs": "Prepares plan sources for Lekstraat Synagoge.",
+  "scripts/landmarks/lofi-builder.ts": "Builds the Lofi model.",
+  "scripts/landmarks/luther-museum-acquire.py": "Downloads raw source data for Luther Museum.",
+  "scripts/landmarks/luther-museum-builder.ts": "Builds the Luther Museum model.",
+  "scripts/landmarks/luther-museum-decoded-check.mjs": "Checks the Luther Museum Decoded model.",
+  "scripts/landmarks/luther-museum-draft.ts": "Exports a draft model of Luther Museum.",
+  "scripts/landmarks/luther-museum-extract.mjs": "Extracts footprints and sources for Luther Museum.",
+  "scripts/landmarks/luther-museum-panoramas.ts": "Cuts panorama views of Luther Museum.",
+  "scripts/landmarks/luther-museum-review.mjs": "Renders review shots of Luther Museum.",
+  "scripts/landmarks/max-euwe-centrum-builder.ts": "Builds the Max Euwe Centrum model.",
+  "scripts/landmarks/mediamatic-builder.ts": "Builds the Mediamatic model.",
+  "scripts/landmarks/meerpadkerk-acquire.py": "Downloads raw source data for Meerpadkerk.",
+  "scripts/landmarks/meerpadkerk-builder.ts": "Builds the Meerpadkerk model.",
+  "scripts/landmarks/meerpadkerk-export.ts": "Exports the Meerpadkerk model.",
+  "scripts/landmarks/meerpadkerk-prepare.mjs": "Prepares plan sources for Meerpadkerk.",
+  "scripts/landmarks/meervaart-builder.ts": "Builds the Meervaart model.",
+  "scripts/landmarks/midwest-builder.ts": "Builds the Midwest model.",
+  "scripts/landmarks/monk-amsterdam-builder.ts": "Builds the Monk Amsterdam model.",
+  "scripts/landmarks/montelbaanstoren-builder.ts": "Builds the Montelbaanstoren model.",
+  "scripts/landmarks/morgan-mees-builder.ts": "Builds the Morgan Mees model.",
+  "scripts/landmarks/multatuli-builder.ts": "Builds the Multatuli model.",
+  "scripts/landmarks/munttoren-builder.ts": "Builds the Munttoren model.",
+  "scripts/landmarks/muziekgebouw-bimhuis-builder.ts": "Builds the Muziekgebouw Bimhuis model.",
+  "scripts/landmarks/national-monument-builder.ts": "Builds the National Monument model.",
+  "scripts/landmarks/ndsm-container-arch-builder.ts": "Builds the NDSM Container Arch model.",
+  "scripts/landmarks/ndsm-warehouse-complex-builder.ts": "Builds the NDSM Warehouse Complex model.",
+  "scripts/landmarks/ndsm-warehouse-complex-extract.mjs": "Extracts footprints and sources for NDSM Warehouse Complex.",
+  "scripts/landmarks/neighbourhood-venues-builders.ts": "Builds the neighbourhood venues group of models.",
+  "scripts/landmarks/nemo-builder.ts": "Builds the Nemo model.",
+  "scripts/landmarks/nes-rozentheater-builders.ts": "Builds the nes rozentheater group of models.",
+  "scripts/landmarks/nieuw-dakota-builder.ts": "Builds the Nieuw Dakota model.",
+  "scripts/landmarks/nieuw-engeland-builder.ts": "Builds the Nieuw Engeland model.",
+  "scripts/landmarks/nieuwe-kerk-builder.ts": "Builds the Nieuwe Kerk model.",
+  "scripts/landmarks/nieuwendammerkerk-acquire.py": "Downloads raw source data for Nieuwendammerkerk.",
+  "scripts/landmarks/nieuwendammerkerk-export-draft.ts": "Exports a draft model of Nieuwendammerkerk.",
+  "scripts/landmarks/nieuwendammerkerk-panoramas.ts": "Cuts panorama views of Nieuwendammerkerk.",
+  "scripts/landmarks/nieuwendammerkerk-research.py": "Collects research sources for Nieuwendammerkerk.",
+  "scripts/landmarks/nikolaas-myrakerk-builder.ts": "Builds the Nikolaas Myrakerk model.",
+  "scripts/landmarks/niod-builder.ts": "Builds the Niod model.",
+  "scripts/landmarks/oba-oosterdok-builder.ts": "Builds the OBA Oosterdok model.",
+  "scripts/landmarks/oost-indisch-builders.ts": "Builds the oost indisch group of models.",
+  "scripts/landmarks/oosterparkkerk-builder.ts": "Builds the Oosterparkkerk model.",
+  "scripts/landmarks/oosterparkkerk-check.ts": "Checks the Oosterparkkerk model.",
+  "scripts/landmarks/oosterparkkerk-export-draft.ts": "Exports a draft model of Oosterparkkerk.",
+  "scripts/landmarks/our-lord-attic-builder.ts": "Builds the Our Lord Attic model.",
+  "scripts/landmarks/palace-dam-builder.ts": "Builds the Palace Dam model.",
+  "scripts/landmarks/park-pavilion-builders.ts": "Builds the park pavilion group of models.",
+  "scripts/landmarks/pathe-de-munt-builder.ts": "Builds the Pathe de Munt model.",
+  "scripts/landmarks/perdu-builder.ts": "Builds the Perdu model.",
+  "scripts/landmarks/pinto-tulip-builders.ts": "Builds the pinto tulip group of models.",
+  "scripts/landmarks/plantage-museum-builders.ts": "Builds the plantage museum group of models.",
+  "scripts/landmarks/pllek-builder.ts": "Builds the Pllek model.",
+  "scripts/landmarks/podium-mozaiek-export.ts": "Exports the Podium Mozaiek model.",
+  "scripts/landmarks/podium-mozaiek-source-crops.mts": "Crops reference photos of Podium Mozaiek Source.",
+  "scripts/landmarks/posthoornkerk-builder.ts": "Builds the Posthoornkerk model.",
+  "scripts/landmarks/posthoornkerk-panoramas.ts": "Cuts panorama views of Posthoornkerk.",
+  "scripts/landmarks/posthoornkerk-review.mjs": "Renders review shots of Posthoornkerk.",
+  "scripts/landmarks/pulitzer-amsterdam-builder.ts": "Builds the Pulitzer Amsterdam model.",
+  "scripts/landmarks/q-factory-builder.ts": "Builds the Q Factory model.",
+  "scripts/landmarks/raadhuisstraat-galerij-builder.ts": "Builds the Raadhuisstraat Galerij model.",
+  "scripts/landmarks/radion-builder.ts": "Builds the Radion model.",
+  "scripts/landmarks/review-afrikahuis-label-baseline.mjs": "Renders review shots of Afrikahuis Label Baseline.",
+  "scripts/landmarks/review-afrikahuis-load-failure.mjs": "Renders review shots of Afrikahuis Load Failure.",
+  "scripts/landmarks/review-afrikahuis-source.mjs": "Renders review shots of Afrikahuis Source.",
+  "scripts/landmarks/review-concertgebouw.mjs": "Renders review shots of Concertgebouw.",
+  "scripts/landmarks/review-faralda.mjs": "Renders review shots of Faralda.",
+  "scripts/landmarks/review-fatih-side-material.mjs": "Renders review shots of Fatih Side Material.",
+  "scripts/landmarks/review-nemo.mjs": "Renders review shots of Nemo.",
+  "scripts/landmarks/review-nes-rozentheater-repairs.mjs": "Renders review shots of Nes Rozentheater Repairs.",
+  "scripts/landmarks/review-nieuwe-kerk.mjs": "Renders review shots of Nieuwe Kerk.",
+  "scripts/landmarks/review-palace-dam.mjs": "Renders review shots of Palace Dam.",
+  "scripts/landmarks/review-stadhuis.mjs": "Renders review shots of Stadhuis.",
+  "scripts/landmarks/rijksmuseum-builder.ts": "Builds the Rijksmuseum model.",
+  "scripts/landmarks/roode-bioscoop-builder.ts": "Builds the Roode Bioscoop model.",
+  "scripts/landmarks/sameplace-builder.ts": "Builds the Sameplace model.",
+  "scripts/landmarks/secondary-church-builders.ts": "Builds the secondary church group of models.",
+  "scripts/landmarks/silodam-builder.ts": "Builds the Silodam model.",
+  "scripts/landmarks/sint-agneskerk-builder.ts": "Builds the Sint Agneskerk model.",
+  "scripts/landmarks/sint-jorishof-builder.ts": "Builds the Sint Jorishof model.",
+  "scripts/landmarks/sint-nicolaas-builder.ts": "Builds the Sint Nicolaas model.",
+  "scripts/landmarks/skatecafe-builder.ts": "Builds the Skatecafe model.",
+  "scripts/landmarks/sloterdijk-station-builder.ts": "Builds the Sloterdijk Station model.",
+  "scripts/landmarks/small-museums-builders.ts": "Builds the small museums group of models.",
+  "scripts/landmarks/social-history-builder.ts": "Builds the Social History model.",
+  "scripts/landmarks/splendor-builder.ts": "Builds the Splendor model.",
+  "scripts/landmarks/stadhuis-builder.ts": "Builds the Stadhuis model.",
+  "scripts/landmarks/the-rock-builder.ts": "Builds the The Rock model.",
+  "scripts/landmarks/theater-bellevue-builder.ts": "Builds the Theater Bellevue model.",
+  "scripts/landmarks/this-is-holland-acquire.py": "Downloads raw source data for This Is Holland.",
+  "scripts/landmarks/this-is-holland-builder.ts": "Builds the This Is Holland model.",
+  "scripts/landmarks/this-is-holland-draft-export.ts": "Exports the This Is Holland Draft model.",
+  "scripts/landmarks/this-is-holland-extract.mjs": "Extracts footprints and sources for This Is Holland.",
+  "scripts/landmarks/treehouse-ndsm-builder.ts": "Builds the Treehouse NDSM model.",
+  "scripts/landmarks/tympanum-arch-kit.ts": "Reusable parts kit: tympanum arch.",
+  "scripts/landmarks/uilenburger-synagoge-acquire.py": "Downloads raw source data for Uilenburger Synagoge.",
+  "scripts/landmarks/uilenburger-synagoge-builder.ts": "Builds the Uilenburger Synagoge model.",
+  "scripts/landmarks/uilenburger-synagoge-export-draft.ts": "Exports a draft model of Uilenburger Synagoge.",
+  "scripts/landmarks/uilenburger-synagoge-prepare.mjs": "Prepares plan sources for Uilenburger Synagoge.",
+  "scripts/landmarks/uilenburger-synagoge-review.mjs": "Renders review shots of Uilenburger Synagoge.",
+  "scripts/landmarks/universiteitstheater-builder.ts": "Builds the Universiteitstheater model.",
+  "scripts/landmarks/uva-roeterseiland-builder.ts": "Builds the UVA Roeterseiland model.",
+  "scripts/landmarks/vinoly-builder.ts": "Builds the Vinoly model.",
+  "scripts/landmarks/vondeltuin-builder.ts": "Builds the Vondeltuin model.",
+  "scripts/landmarks/vu-hoofdgebouw-builder.ts": "Builds the Vu Hoofdgebouw model.",
+  "scripts/landmarks/w139-builder.ts": "Builds the W139 model.",
+  "scripts/landmarks/warehouse-theatre-builders.ts": "Builds the warehouse theatre group of models.",
+  "scripts/landmarks/westergas-bazenwoning-west-builder.ts": "Builds the Westergas Bazenwoning West model.",
+  "scripts/landmarks/westergas-gosschalklaan-12-builder.ts": "Builds the Westergas Gosschalklaan 12 model.",
+  "scripts/landmarks/westergas-hall-builders.ts": "Builds the westergas hall group of models.",
+  "scripts/landmarks/westerkerk-builder.ts": "Builds the Westerkerk model.",
+  "scripts/landmarks/willem-de-zwijger-frontage-builder.ts": "Builds the Willem de Zwijger Frontage model.",
+  "scripts/landmarks/willem-de-zwijger-frontage-geometry-check.ts": "Checks the Willem de Zwijger Frontage Geometry model.",
+  "scripts/landmarks/worship-kit.ts": "Reusable parts kit: worship.",
+  "scripts/landmarks/worship-walls.ts": "Wall layout for Worship.",
+  "scripts/landmarks/zaal-100-builder.ts": "Builds the Zaal 100 model.",
+  "scripts/landmarks/ziggo-dome-builder.ts": "Builds the Ziggo Dome model.",
+  "scripts/landmarks/zonnehuis-builder.ts": "Builds the Zonnehuis model.",
+  "scripts/landmarks/zuiveringshallen-builders.ts": "Builds the zuiveringshallen group of models.",
+  "scripts/lib/building-colors.ts": "Shared building colour helpers.",
+  "scripts/lib/cached-json-fetch.ts": "Fetches JSON with a disk cache.",
+  "scripts/lib/factTranslation.ts": "Translates facts between Dutch and English.",
+  "scripts/merge-branded-pois.ts": "Merges branded shops into points of interest.",
+  "scripts/ordinary-building-pilot/acquire-references.mjs": "Downloads sources for references.",
+  "scripts/ordinary-buildings/amstelstraat16-builder.ts": "Builds the Amstelstraat16 house model.",
+  "scripts/ordinary-buildings/brouwers1-builder.ts": "Builds the Brouwers1 house model.",
+  "scripts/ordinary-buildings/brouwers1-check.ts": "Checks the Brouwers1 house model.",
+  "scripts/ordinary-buildings/brouwers1-export.ts": "Exports the Brouwers1 house model.",
+  "scripts/ordinary-buildings/build-amstelstraat16-details.ts": "Builds facade details for Amstelstraat16.",
+  "scripts/ordinary-buildings/build-canal-belt-box-details.mjs": "Builds facade details for Canal Belt Box.",
+  "scripts/ordinary-buildings/build-canal-belt-details.mjs": "Builds facade details for Canal Belt.",
+  "scripts/ordinary-buildings/build-canal-belt-spui-details.mjs": "Builds facade details for Canal Belt Spui.",
+  "scripts/ordinary-buildings/build-keizers603-details.mjs": "Builds facade details for Keizers603.",
+  "scripts/ordinary-buildings/build-kerk136-details.ts": "Builds facade details for Kerk136.",
+  "scripts/ordinary-buildings/build-kerk206-details.mjs": "Builds facade details for Kerk206.",
+  "scripts/ordinary-buildings/build-nieuwespiegel555.ts": "Builds nieuwespiegel555.",
+  "scripts/ordinary-buildings/build-prinsen211-details.ts": "Builds facade details for Prinsen211.",
+  "scripts/ordinary-buildings/build-prinsen215-details.ts": "Builds facade details for Prinsen215.",
+  "scripts/ordinary-buildings/build-prinsen485-details.ts": "Builds facade details for Prinsen485.",
+  "scripts/ordinary-buildings/build-prinsen767.ts": "Builds prinsen767.",
+  "scripts/ordinary-buildings/build-rokin-north-details.mjs": "Builds facade details for Rokin North.",
+  "scripts/ordinary-buildings/build-rokin-south-details.mjs": "Builds facade details for Rokin South.",
+  "scripts/ordinary-buildings/check-kerk136-geometry.ts": "Checks the Kerk136 landmark geometry.",
+  "scripts/ordinary-buildings/check-nieuwespiegel555.ts": "Checks nieuwespiegel555.",
+  "scripts/ordinary-buildings/check-prinsen215-geometry.ts": "Checks the Prinsen215 landmark geometry.",
+  "scripts/ordinary-buildings/check-prinsen485-geometry.ts": "Checks the Prinsen485 landmark geometry.",
+  "scripts/ordinary-buildings/check-prinsen767-draft.ts": "Checks prinsen767 draft.",
+  "scripts/ordinary-buildings/export-ordinary-geometry.ts": "Exports ordinary geometry.",
+  "scripts/ordinary-buildings/keizers575-builder.ts": "Builds the Keizers575 house model.",
+  "scripts/ordinary-buildings/keizers575-check.ts": "Checks the Keizers575 house model.",
+  "scripts/ordinary-buildings/keizers575-export.ts": "Exports the Keizers575 house model.",
+  "scripts/ordinary-buildings/kerk136-builder.ts": "Builds the Kerk136 house model.",
+  "scripts/ordinary-buildings/leids67-builder.ts": "Builds the Leids67 house model.",
+  "scripts/ordinary-buildings/leids67-check.ts": "Checks the Leids67 house model.",
+  "scripts/ordinary-buildings/leids67-export.ts": "Exports the Leids67 house model.",
+  "scripts/ordinary-buildings/nieuwespiegel555-builder.ts": "Builds the Nieuwespiegel555 house model.",
+  "scripts/ordinary-buildings/prepare-nieuwespiegel555-spec.ts": "Prepares nieuwespiegel555 spec.",
+  "scripts/ordinary-buildings/prinsen211-builder.ts": "Builds the Prinsen211 house model.",
+  "scripts/ordinary-buildings/prinsen215-builder.ts": "Builds the Prinsen215 house model.",
+  "scripts/ordinary-buildings/prinsen485-builder.ts": "Builds the Prinsen485 house model.",
+  "scripts/ordinary-buildings/prinsen767-builder.ts": "Builds the Prinsen767 house model.",
+  "scripts/own-ground/probe-rail-ways.ts": "Probes rail ways in the ground data.",
+  "scripts/perf/gl-program-census-dump.js": "Dumps a census of GL shader programs.",
+  "scripts/pointcloud/measure-tile.ts": "Measures tile.",
+  "scripts/review-allotment-houses.mjs": "Reviews allotment houses.",
+  "scripts/review/build-case20-dormer-candidate.ts": "Builds case20 dormer candidate.",
+  "scripts/review/build-case22-gable-candidate.ts": "Builds case22 gable candidate.",
+  "scripts/review/build-case25-flat-candidate.ts": "Builds case25 flat candidate.",
+  "scripts/review/build-case30-glazed-balcony-door-candidate.ts": "Builds case30 glazed balcony door candidate.",
+  "scripts/review/build-wall-material-demo.ts": "Builds wall material demo.",
+  "scripts/review/capture-wall-material-demo.ts": "Captures wall material demo.",
+  "scripts/review/check-blockfaces.ts": "Checks blockfaces.",
+  "scripts/review/check-facade-preview.ts": "Checks facade preview.",
+  "scripts/review/check-ordinary-ten-game.mjs": "Checks ordinary ten game.",
+  "scripts/review/district-notes.ts": "API for district review notes.",
+  "scripts/review/publish-preview-revision.ts": "Publishes preview revision.",
+  "scripts/review/reconstruction-workbench-router.ts": "API for the reconstruction workbench.",
+  "scripts/review/review-snapshot.ts": "Reviews snapshot.",
+  "scripts/review/sample-composition-audit.ts": "Samples composition audit.",
+  "scripts/storefronts/montage.mjs": "Montage of storefront renders.",
+  "scripts/storefronts/wallside.ts": "Finds which wall side a storefront faces.",
+  "scripts/street-appearance/review-frontage-probe.mjs": "Reviews frontage probe.",
+  "scripts/street-appearance/review-retry-pages.mjs": "Reviews retry pages.",
+  "server.ts": "Express dev server: game, Vite and review APIs.",
+  "src/App.tsx": "Quiz app: rounds, map and scoring.",
+  "src/AuthContext.tsx": "Sign-in state for the app.",
+  "src/CardGallery.tsx": "Gallery of answer and postcard cards.",
+  "src/canalRecall/building/facadeGrammarInference.ts": "Infers facade grammar from evidence.",
+  "src/canalRecall/building/facadePointCloud.ts": "Reads facade shape from point clouds.",
+  "src/canalRecall/buildingStyle.ts": "Picks colours and style per building.",
+  "src/canalRecall/canalhouseEntranceCheeks.ts": "Side walls flanking a canal-house entrance.",
+  "src/canalRecall/canalhouseGlazedBay.ts": "Glazed bay window for canal houses.",
+  "src/canalRecall/canalhouseOpeningRecess.ts": "Recessed window and door openings.",
+  "src/canalRecall/canalhouseOpeningTemplates.ts": "Window and door templates for canal houses.",
+  "src/canalRecall/canalhouseRoofInsert.ts": "Inserts set into a canal-house roof.",
+  "src/canalRecall/canalhouseRoofJunctions.ts": "Where canal-house roof planes meet.",
+  "src/canalRecall/canalhouseRoofVolume.ts": "Canal-house roof volume.",
+  "src/canalRecall/canalhouseSymmetricRoof.ts": "Symmetric roof behind a gable.",
+  "src/canalRecall/carRoadGuard.ts": "Keeps the vehicle on drivable roads.",
+  "src/canalRecall/cityAppearanceRoute.ts": "City appearance along a route.",
+  "src/canalRecall/facade/bagIdentity.ts": "Matches facades to BAG building ids.",
+  "src/canalRecall/facade/elevationCandidates.ts": "Candidate elevations for a facade.",
+  "src/canalRecall/facade/elevations.ts": "Facade elevation model.",
+  "src/canalRecall/facade/externalIdentityReview.ts": "Review of facade matches to outside sources.",
+  "src/canalRecall/facade/facadeFeatureScore.ts": "Scores facade features against evidence.",
+  "src/canalRecall/facade/facadeMeshCompiler.ts": "Compiles a facade recipe into a mesh.",
+  "src/canalRecall/facade/photoRecipe.ts": "Facade recipe read from a photo.",
+  "src/canalRecall/facade/pointCloudGeometry.ts": "Facade geometry from point clouds.",
+  "src/canalRecall/facade/recipe.ts": "Facade recipe types.",
+  "src/canalRecall/facade/recipeFixtures.ts": "Sample facade recipes.",
+  "src/canalRecall/facade/recipeMaterials.ts": "Materials for facade recipes.",
+  "src/canalRecall/facade/registrationGold.ts": "Hand-checked photo registrations.",
+  "src/canalRecall/facade/wallColourPublication.ts": "Publishes measured wall colours.",
+  "src/canalRecall/facts/reviewData.ts": "Data for the facts review page.",
+  "src/canalRecall/facts/reviewPage.ts": "Facts review page.",
+  "src/canalRecall/feedback/browser.ts": "Browser entry for player feedback.",
+  "src/canalRecall/ferry/network.ts": "Ferry routes and stops.",
+  "src/canalRecall/game/manualPoiCatalog.ts": "Hand-curated points of interest.",
+  "src/canalRecall/game/routeKnowledge.ts": "How well the player knows a route.",
+  "src/canalRecall/knowledgeReview.ts": "Review screen of what the player knows.",
+  "src/canalRecall/landmarks/manualModels.ts": "List of hand-made landmark models.",
+  "src/canalRecall/neighborhoodState.ts": "Per-neighbourhood progress state.",
+  "src/canalRecall/ordinaryBuildingPilot/viewer.mjs": "Viewer for the ordinary-building pilot.",
+  "src/canalRecall/ordinaryBuildings/gallery.mjs": "Gallery of ordinary building models.",
+  "src/canalRecall/ordinaryBuildings/materialTrial.mjs": "Material trial page for ordinary buildings.",
+  "src/canalRecall/overlay/enamelIcons.tsx": "Enamel-sign style icons.",
+  "src/canalRecall/overlay/mount.tsx": "Mounts the React overlay on the game.",
+  "src/canalRecall/pointCloudFacadesViewer.ts": "Viewer for point-cloud facades.",
+  "src/canalRecall/reconstructionWorkbench.ts": "Workbench for reconstructing one building.",
+  "src/canalRecall/routing/roadGraph.ts": "Road graph and route search.",
+  "src/canalRecall/sourceVisualRoof.ts": "Roof shape from source imagery.",
+  "src/canalRecall/streetChunks/index.ts": "Street chunk loader entry.",
+  "src/canalRecall/streetOverlayStyle.ts": "Map style for street overlays.",
+  "src/canalRecall/surveyedBuildingEnvelope.ts": "Surveyed outer shell of a building.",
+  "src/canalRecall/surveyedEnvelopeMeshBinding.ts": "Binds surveyed shells to meshes.",
+  "src/components/AccountChip.tsx": "Signed-in user chip.",
+  "src/components/AuthModal.tsx": "Sign-in dialog.",
+  "src/components/DebugPlacesModal.tsx": "Debug list of quiz places.",
+  "src/components/GameHeader.tsx": "Score and round header.",
+  "src/components/GameOverSummary.tsx": "End-of-round results.",
+  "src/components/GuessNameModeOverlay.tsx": "Overlay for name-this-place questions.",
+  "src/components/LoadingProgressModal.tsx": "Loading progress dialog.",
+  "src/components/LookAroundLink.tsx": "Link to street-level imagery.",
+  "src/components/PinpointModeOverlay.tsx": "Overlay for find-on-the-map questions.",
+  "src/components/PostcardRack.tsx": "Rack of earned postcards.",
+  "src/components/RelationQuestionOverlay.tsx": "Overlay for relation questions.",
+  "src/components/SettingsModal.tsx": "Game settings dialog.",
+  "src/components/SiteSwitch.tsx": "Switch between the quiz and the game.",
+  "src/components/WikipediaCard.tsx": "Wikipedia summary card.",
+  "src/data/cities.ts": "Cities the quiz can load.",
+  "src/dataSources/featureProvider.ts": "Loads a city's map features.",
+  "src/firebase.ts": "Firebase app, auth and Firestore handles.",
+  "src/firebaseConfig.ts": "Firebase project settings.",
+  "src/mapRecall/localFacts.ts": "Local facts shown with answers.",
+  "src/mapRecall/neighborhoodStories.ts": "Short stories per neighbourhood.",
+  "src/mapRecall/waterImportance.ts": "Ranks waterways by importance.",
+  "src/progress/ProgressPage.tsx": "Progress page.",
+  "src/progressRepository.ts": "Loads and saves progress.",
+  "src/spacedRepetition.ts": "Spaced-repetition scheduling.",
+  "src/utils/featureCache.ts": "Caches fetched map features.",
+  "src/utils/featureIdentity.ts": "Stable ids for map features.",
+  "src/utils/osm.ts": "OpenStreetMap query helpers.",
+  "stories/canal-drive/CanalDrive.stories.tsx": "Stories for the game HUD.",
+  "stories/canal-drive/LargeLetterPostcard.stories.tsx": "Stories for large-letter postcards."
+ }
+}

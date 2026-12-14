@@ -26,12 +26,13 @@ export const SHOP_ROOM_FAMILIES = [
   'vacantPapered',
 ] as const;
 
-/** Lane shop-interiors-20261211 (`?shopRooms2=1`, SHOP_ROOMS2=1; default off): eight more rooms after the twelve, in
- *  two more layers, so every page and cell of the first three keeps its index. David's 12-11 ride notes: a launderette
- *  with no machines (27636aa8), a restaurant drawn as a takeaway counter (3ae2d40e), a makelaar behind shop shelving
- *  (ee4d4a77), lamp and appliance shops drawn as phone shops (34fc9d56, 8318be3f), an artisanal coffee bar no different
- *  from any café (c544841b), and a queer bar (Pamela, 2011111c) as a dark brown café. With the flag the supermarket and
- *  brown-café rooms are also repainted lighter ("a less sad AH", c80559c2). */
+/** Lane shop-interiors-20261211 (default on; `?shopRooms2=0`, SHOP_ROOMS2=0 turns it off): twelve more rooms after
+ *  the twelve, in three more layers, so every page and cell of the first three keeps its index. David's 12-11 ride
+ *  notes: a launderette with no machines (27636aa8), a restaurant drawn as a takeaway counter (3ae2d40e), a makelaar
+ *  behind shop shelving (ee4d4a77), lamp and appliance shops drawn as phone shops (34fc9d56, 8318be3f), an artisanal
+ *  coffee bar no different from any café (c544841b), and a queer bar (Pamela, 2011111c) as a dark brown café. With
+ *  the flag the supermarket and brown-café rooms are also repainted lighter ("a less sad AH", c80559c2). Four more
+ *  families (gymFitness, medicalClinic, autoWorkshop, hotelLobby) fill layer 5 (24 rooms across 6 layers). */
 export const SHOP_ROOM_FAMILIES_2 = [
   'laundromat',
   'diningRoom',
@@ -41,16 +42,25 @@ export const SHOP_ROOM_FAMILIES_2 = [
   'specialtyCoffee',
   'cocktailGlow',
   'organicMarket',
+  'gymFitness',
+  'medicalClinic',
+  'autoWorkshop',
+  'hotelLobby',
 ] as const;
 
 export type ShopRoomFamily = (typeof SHOP_ROOM_FAMILIES)[number] | (typeof SHOP_ROOM_FAMILIES_2)[number];
+
+export const SHOP_ROOMS2_DEFAULT = true;
+export function shopRooms2Enabled(search?: string | null, env?: string | null): boolean {
+  return !(/[?&]shopRooms2=0\b/.test(search ?? '') || env === '0');
+}
 
 let rooms2Cached: boolean | undefined;
 /** The flag for this page, worker (engine/workerPool.ts forwards it) or process; a test sets `__canalRecallShopRooms2`. */
 export function shopRooms2On(): boolean {
   const g = globalThis as { __canalRecallShopRooms2?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
   if (typeof g.__canalRecallShopRooms2 === 'boolean') return g.__canalRecallShopRooms2;
-  return (rooms2Cached ??= /[?&]shopRooms2=1\b/.test(g.location?.search ?? '') || g.process?.env?.SHOP_ROOMS2 === '1');
+  return (rooms2Cached ??= !(/[?&]shopRooms2=0\b/.test(g.location?.search ?? '') || g.process?.env?.SHOP_ROOMS2 === '0'));
 }
 
 /** The families the atlas paints under the current flags, in cell order. */
@@ -63,7 +73,7 @@ export const SHOP_ROOM_GRID = 2;
 export const SHOP_ROOM_PER_LAYER = SHOP_ROOM_GRID * SHOP_ROOM_GRID;
 /** The flag-off layer count (3); callers that allocate layers use shopRoomLayers(). */
 export const SHOP_ROOM_LAYERS = Math.ceil(SHOP_ROOM_FAMILIES.length / SHOP_ROOM_PER_LAYER);
-/** Layers the room families take under the current flags: 3, or 5 with `?shopRooms2=1`. */
+/** Layers the room families take under the current flags: 3, or 6 with shopRooms2On() (default). */
 export function shopRoomLayers(on = shopRooms2On()): number { return Math.ceil(shopRoomFamilies(on).length / SHOP_ROOM_PER_LAYER); }
 
 /** Where a room family sits in the shop-room layers: page and sub-cell index (0..3). */
@@ -108,18 +118,23 @@ export const SHOP_ROOM_WARMTH: Readonly<Record<ShopRoomFamily, number>> = {
   specialtyCoffee: 0.84,
   cocktailGlow: 0.8,
   organicMarket: 0.86,
+  gymFitness: 0.9,
+  medicalClinic: 0.92,
+  autoWorkshop: 0.78,
+  hotelLobby: 0.84,
 };
 
 /**
- * Flag on: the room a template or goods kind asks for among the eight new families, else null (the old mapping).
+ * Flag on: the room a template or goods kind asks for among the twelve new families, else null (the old mapping).
  * Laundry, restaurants, offices (famServices: makelaars, travel agents, insurers, the rows OSM gives `office=*`), lamp
  * and appliance shops, independent coffee bars (coffeeBar: amenity=cafe that is not a brown café), cocktail and queer
- * bars, organic and health-food grocers.
+ * bars, organic and specialty food grocers, fitness studios, medical/dental/vet clinics, auto garages & locksmiths,
+ * and boutique hotel lobbies.
  */
 export function roomFamily2(template: string, goods?: string): ShopRoomFamily | null {
   switch (template) {
     case 'laundry': return 'laundromat';
-    case 'eatery': case 'restaurant': case 'famHoreca': case 'hotel':
+    case 'eatery': case 'restaurant': case 'famHoreca':
     case 'pizzeria': case 'japanese': case 'asian': case 'indian': case 'steakhouse': case 'mexican':
       return 'diningRoom';
     // Lane shop-tenant-data-20261211 (shopTrades.ts): travel and copy shops are counters and desks too.
@@ -128,7 +143,11 @@ export function roomFamily2(template: string, goods?: string): ShopRoomFamily | 
     case 'appliance': return 'applianceShowroom';
     case 'coffeeBar': return 'specialtyCoffee';
     case 'cocktailBar': case 'queerBar': return 'cocktailGlow';
-    case 'deli': case 'organic': return 'organicMarket';
+    case 'deli': case 'organic': case 'famFood': return 'organicMarket';
+    case 'fitness': return 'gymFitness';
+    case 'dentalClinic': case 'veterinary': case 'practice': case 'famHealth': return 'medicalClinic';
+    case 'garage': case 'locksmith': return 'autoWorkshop';
+    case 'hotel': return 'hotelLobby';
   }
   if (goods === 'laundry') return 'laundromat';
   if (goods === 'dining') return 'diningRoom';
@@ -214,7 +233,9 @@ type RoomPalette = {
   hasRacks?: boolean;
   isPapered?: boolean;
   /** Flag-on families: what stands against the back wall in place of the generic shelves. */
-  motif?: 'machines' | 'tables' | 'desks' | 'lamps' | 'appliances' | 'espresso' | 'backbar' | 'crates' | 'aisles';
+  motif?: 'machines' | 'tables' | 'desks' | 'lamps' | 'appliances' | 'espresso' | 'backbar' | 'crates' | 'aisles' | 'gym' | 'clinic' | 'workshop' | 'lobby';
+  /** Optional custom floor style for the floor quadrant. */
+  floorStyle?: 'strips' | 'rubberTiles' | 'clinicalTiles' | 'concreteSlabs' | 'herringbone';
 };
 
 const PALETTES: Readonly<Record<ShopRoomFamily, RoomPalette>> = {
@@ -399,6 +420,42 @@ const PALETTES: Readonly<Record<ShopRoomFamily, RoomPalette>> = {
     lampRgb: '255,232,184', lampHex: '#fff0cc', lampStyle: 'pendant',
     accentBands: ['#5c8a3c', '#d84a2c', '#f2b92e', '#7cb342', '#ee7f2c', '#8a4a2c'],
     hasCounter: false, motif: 'crates',
+  },
+  gymFitness: {
+    wallTop: '#dfe4e8', wallBot: '#cfd6dc', dado: '#282c32',
+    sideTop: '#d4dade', sideBot: '#c4ccd2',
+    ceiling: '#d8dee4', floorA: '#2a2d32', floorB: '#23262b',
+    shelfWood: '#343942', counter: '#2f343c', counterTop: '#565c66',
+    lampRgb: '240,248,255', lampHex: '#f6fbff', lampStyle: 'strip',
+    accentBands: ['#2868c0', '#c83428', '#e6a824', '#46505a'],
+    hasCounter: false, motif: 'gym', floorStyle: 'rubberTiles',
+  },
+  medicalClinic: {
+    wallTop: '#f4f7f6', wallBot: '#e8efed', dado: '#6b9890',
+    sideTop: '#eaf0ee', sideBot: '#dde6e3',
+    ceiling: '#f2f5f4', floorA: '#d4dbd8', floorB: '#c8d0cd',
+    shelfWood: '#dce4e2', counter: '#e8eeec', counterTop: '#ffffff',
+    lampRgb: '255,248,234', lampHex: '#fff9eb', lampStyle: 'strip',
+    accentBands: ['#3c7c78', '#78a8a0', '#ffffff', '#b8d4cf'],
+    hasCounter: false, motif: 'clinic', floorStyle: 'clinicalTiles',
+  },
+  autoWorkshop: {
+    wallTop: '#b4b8bc', wallBot: '#9ea4aa', dado: '#2f343a',
+    sideTop: '#a6acb0', sideBot: '#92989e',
+    ceiling: '#8e949a', floorA: '#7a7e82', floorB: '#6d7175',
+    shelfWood: '#3a3f46', counter: '#34383e', counterTop: '#9aa0a6',
+    lampRgb: '246,252,255', lampHex: '#f6fcff', lampStyle: 'strip',
+    accentBands: ['#c23228', '#2e3a46', '#d8a028', '#8a929a'],
+    hasCounter: false, motif: 'workshop', floorStyle: 'concreteSlabs',
+  },
+  hotelLobby: {
+    wallTop: '#d6c5ae', wallBot: '#c6b196', dado: '#4d3220',
+    sideTop: '#cab89e', sideBot: '#baa488',
+    ceiling: '#cbb9a0', floorA: '#8b613c', floorB: '#734d2c',
+    shelfWood: '#4a2e1c', counter: '#4e301e', counterTop: '#ebe3d4',
+    lampRgb: '255,204,132', lampHex: '#ffda98', lampStyle: 'pendant',
+    accentBands: ['#d4a848', '#2c3e38', '#8c4428', '#f2e8d4'],
+    hasCounter: false, motif: 'lobby', floorStyle: 'herringbone',
   },
 };
 
@@ -610,6 +667,43 @@ export function paintShopRoomCell(col: Ctx2D, em: Ctx2D | null, family: ShopRoom
     col.fillStyle = 'rgba(0,0,0,0.14)';
     col.fillRect(x0 + half + (k * half) / 4, y0, 2, half);
   }
+  if (family === 'gymFitness') {
+    col.fillStyle = '#24282e';
+    col.fillRect(x0 + half + 8, y0 + half * 0.22, half - 16, half * 0.38);
+    vgrad(col, x0 + half + 10, y0 + half * 0.24, half - 20, half * 0.34, '#b8c8d4', '#82929e');
+    col.fillStyle = '#d8dde2';
+    col.fillRect(x0 + half + 8, y0 + half * 0.50, half - 16, 2);
+  } else if (family === 'medicalClinic') {
+    col.fillStyle = '#ffffff';
+    col.fillRect(x0 + half, y0 + half * 0.67, half, 2);
+    col.fillStyle = '#dce4e2';
+    col.fillRect(x0 + half + half * 0.24, y0 + half * 0.22, half * 0.52, half * 0.32);
+    col.fillStyle = '#f8fbfa';
+    col.fillRect(x0 + half + half * 0.26, y0 + half * 0.24, half * 0.48, half * 0.28);
+  } else if (family === 'autoWorkshop') {
+    for (let k = 1; k <= 4; k++) {
+      col.fillStyle = 'rgba(0,0,0,0.08)';
+      col.fillRect(x0 + half, y0 + k * half * 0.14, half, 1);
+    }
+    col.fillStyle = '#c23228';
+    col.fillRect(x0 + half, y0 + half * 0.67, half, 2);
+  } else if (family === 'hotelLobby') {
+    col.fillStyle = '#d4a848';
+    col.fillRect(x0 + half, y0 + half * 0.67, half, 2);
+    for (const sx of [0.3, 0.7]) {
+      const lx = x0 + half + half * sx, ly = y0 + half * 0.34;
+      radGlow(col, lx, ly, half * 0.26, pal.lampRgb, 0.45);
+      col.fillStyle = '#f4ead6';
+      col.fillRect(lx - 3, ly - 5, 6, 9);
+      col.fillStyle = '#d4a848';
+      col.fillRect(lx - 2, ly + 4, 4, 3);
+      if (em) {
+        radGlow(em, lx, ly, half * 0.22, '0,255,0', 0.72);
+        em.fillStyle = '#00ff00';
+        em.fillRect(lx - 3, ly - 5, 6, 9);
+      }
+    }
+  }
   if (pal.lampStyle !== 'none') {
     radGlow(col, x0 + half * 1.5, y0 + half * 0.2, half * 0.42, pal.lampRgb, 0.22);
   }
@@ -617,7 +711,46 @@ export function paintShopRoomCell(col: Ctx2D, em: Ctx2D | null, family: ShopRoom
   // --- 3. CEILING (WebGL v in [0.25, 0.5] -> canvas y0+half..y0+half+qtr) ---
   col.fillStyle = pal.ceiling;
   col.fillRect(x0 + half, y0 + half, half, qtr);
-  if (pal.lampStyle !== 'none') {
+  if (family === 'gymFitness' || family === 'autoWorkshop') {
+    for (const fy of [0.28, 0.72]) {
+      const ly = y0 + half + qtr * fy;
+      radGlow(col, x0 + half + half * 0.5, ly, qtr * 0.45, pal.lampRgb, 0.42);
+      col.fillStyle = pal.lampHex;
+      col.fillRect(x0 + half + 12, ly - 2.5, half - 24, 5);
+      if (em) {
+        radGlow(em, x0 + half + half * 0.5, ly, qtr * 0.38, '0,255,0', 0.55);
+        em.fillStyle = '#00ff00';
+        em.fillRect(x0 + half + 12, ly - 2.5, half - 24, 5);
+      }
+    }
+  } else if (family === 'medicalClinic') {
+    const px = x0 + half + half * 0.18, py = y0 + half + qtr * 0.22, pw = half * 0.64, ph = qtr * 0.56;
+    radGlow(col, x0 + half * 1.5, y0 + half + qtr * 0.5, qtr * 0.8, pal.lampRgb, 0.48);
+    col.fillStyle = '#dce4e2';
+    col.fillRect(px - 2, py - 2, pw + 4, ph + 4);
+    col.fillStyle = pal.lampHex;
+    col.fillRect(px, py, pw, ph);
+    if (em) {
+      em.fillStyle = '#00ff00';
+      em.fillRect(px, py, pw, ph);
+    }
+  } else if (family === 'hotelLobby') {
+    col.fillStyle = 'rgba(77,50,32,0.16)';
+    col.fillRect(x0 + half + 6, y0 + half + 4, half - 12, qtr - 8);
+    col.fillStyle = pal.ceiling;
+    col.fillRect(x0 + half + 10, y0 + half + 7, half - 20, qtr - 14);
+    const cx = x0 + half * 1.5, cy = y0 + half + qtr * 0.5;
+    radGlow(col, cx, cy, qtr * 0.78, pal.lampRgb, 0.55);
+    col.fillStyle = '#d4a848';
+    col.beginPath(); col.arc(cx, cy, 8, 0, Math.PI * 2); col.fill();
+    col.fillStyle = pal.lampHex;
+    col.beginPath(); col.arc(cx, cy, 5, 0, Math.PI * 2); col.fill();
+    if (em) {
+      radGlow(em, cx, cy, qtr * 0.6, '0,255,0', 0.85);
+      em.fillStyle = '#00ff00';
+      em.beginPath(); em.arc(cx, cy, 6, 0, Math.PI * 2); em.fill();
+    }
+  } else if (pal.lampStyle !== 'none') {
     const cx1 = x0 + half + half * 0.3, cx2 = x0 + half + half * 0.7;
     const cy = y0 + half + qtr * 0.5;
     radGlow(col, cx1, cy, qtr * 0.6, pal.lampRgb, 0.45);
@@ -636,11 +769,45 @@ export function paintShopRoomCell(col: Ctx2D, em: Ctx2D | null, family: ShopRoom
   const fy = y0 + half + qtr;
   col.fillStyle = pal.floorA;
   col.fillRect(x0 + half, fy, half, qtr);
-  const strips = 6;
-  for (let k = 0; k < strips; k++) {
-    if (k % 2 === 1) {
-      col.fillStyle = pal.floorB;
-      col.fillRect(x0 + half, fy + (k * qtr) / strips, half, qtr / strips);
+  if (pal.floorStyle === 'rubberTiles') {
+    const cols = 6, rows = 4, tw = half / cols, th = qtr / rows;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      if ((r + c) % 2 === 1) { col.fillStyle = pal.floorB; col.fillRect(x0 + half + c * tw, fy + r * th, tw, th); }
+      col.fillStyle = 'rgba(255,255,255,0.06)';
+      col.fillRect(x0 + half + c * tw + 2, fy + r * th + 2, 1.5, 1.5);
+    }
+  } else if (pal.floorStyle === 'clinicalTiles') {
+    const cols = 4, rows = 2, tw = half / cols, th = qtr / rows;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      if ((r + c) % 2 === 1) { col.fillStyle = pal.floorB; col.fillRect(x0 + half + c * tw, fy + r * th, tw, th); }
+      col.fillStyle = 'rgba(0,0,0,0.08)';
+      col.fillRect(x0 + half + c * tw, fy + r * th, tw, 1);
+      col.fillRect(x0 + half + c * tw, fy + r * th, 1, th);
+    }
+  } else if (pal.floorStyle === 'concreteSlabs') {
+    col.fillStyle = pal.floorB;
+    col.fillRect(x0 + half, fy + qtr * 0.5, half, qtr * 0.5);
+    col.fillStyle = 'rgba(0,0,0,0.18)';
+    col.fillRect(x0 + half, fy + qtr * 0.5, half, 1.5);
+    for (let k = 1; k < 3; k++) col.fillRect(x0 + half + (k * half) / 3, fy, 1.5, qtr);
+  } else if (pal.floorStyle === 'herringbone') {
+    const step = 10;
+    for (let y = fy; y < fy + qtr; y += step) {
+      for (let x = x0 + half; x < x0 + cellW; x += step * 2) {
+        const alt = ((Math.floor((y - fy) / step) + Math.floor((x - x0 - half) / (step * 2))) % 2) === 0;
+        col.fillStyle = alt ? pal.floorB : '#9b6e44';
+        col.fillRect(x, y, step - 1, step / 2 - 0.5);
+        col.fillStyle = alt ? '#9b6e44' : pal.floorB;
+        col.fillRect(x + step, y + step / 2, step - 1, step / 2 - 0.5);
+      }
+    }
+  } else {
+    const strips = 6;
+    for (let k = 0; k < strips; k++) {
+      if (k % 2 === 1) {
+        col.fillStyle = pal.floorB;
+        col.fillRect(x0 + half, fy + (k * qtr) / strips, half, qtr / strips);
+      }
     }
   }
   vgrad(col, x0 + half, fy, half, qtr, 'rgba(0,0,0,0.2)', 'rgba(0,0,0,0)');
@@ -716,6 +883,39 @@ function paintMidPlaneProps(em: Ctx2D, family: ShopRoomFamily, x0: number, y0: n
       // Tiered pastry / produce display stand
       rect(0.10, 0.64, 0.80, 0.36, 0.72);
       rect(0.18, 0.52, 0.64, 0.12, 0.65);
+      break;
+    }
+    case 'gymFitness': {
+      // Hanging punching bag on ceiling chain + foreground bench/rack frame
+      rect(0.49, 0.0, 0.02, 0.22, 0.75);
+      rect(0.42, 0.22, 0.16, 0.36, 0.9);
+      rect(0.12, 0.76, 0.36, 0.06, 0.85);
+      rect(0.16, 0.82, 0.04, 0.18, 0.8);
+      rect(0.40, 0.82, 0.04, 0.18, 0.8);
+      break;
+    }
+    case 'medicalClinic': {
+      // Articulated clinical exam lamp boom + foreground medical trolley silhouette
+      rect(0.50, 0.0, 0.02, 0.22, 0.75);
+      rect(0.42, 0.20, 0.18, 0.05, 0.88);
+      rect(0.10, 0.74, 0.30, 0.26, 0.72);
+      break;
+    }
+    case 'autoWorkshop': {
+      // Suspended air-hose reel + foreground workshop tool trolley silhouette
+      rect(0.28, 0.0, 0.02, 0.16, 0.75);
+      circ(0.29, 0.22, 0.08, 0.88);
+      rect(0.60, 0.70, 0.30, 0.30, 0.75);
+      break;
+    }
+    case 'hotelLobby': {
+      // Twin boutique lobby pendant globes + foreground lounge table & tall plant silhouette
+      for (const [cx, cy] of [[0.32, 0.22], [0.68, 0.22]] as const) {
+        rect(cx - 0.01, 0.0, 0.02, cy, 0.75);
+        circ(cx, cy, 0.065, 0.88);
+      }
+      rect(0.76, 0.72, 0.14, 0.28, 0.72);
+      circ(0.83, 0.64, 0.09, 0.82);
       break;
     }
     case 'vacantPapered':
@@ -913,6 +1113,169 @@ function paintMotif(col: Ctx2D, em: Ctx2D | null, pal: RoomPalette, x0: number, 
         }
       }
       glow(em, x0 + 2, Y(0.3), half - 4, 2, 0.5);
+      break;
+    }
+    case 'gym': {
+      // Fitness studio: full-width mirror band with chrome stretch bar, dumbbell rack left, cardio towers right.
+      const mx = x0 + 5, mw = half - 10, my = Y(0.18), mh = Y(0.60) - my;
+      col.fillStyle = '#24282e'; col.fillRect(mx - 2, my - 2, mw + 4, mh + 4);
+      vgrad(col, mx, my, mw, mh, '#b8c8d4', '#7e8e9c');
+      col.fillStyle = 'rgba(255,255,255,0.22)';
+      col.fillRect(mx + mw * 0.14, my + 2, mw * 0.10, mh - 4);
+      col.fillRect(mx + mw * 0.56, my + 2, mw * 0.06, mh - 4);
+      col.fillStyle = 'rgba(0,0,0,0.22)';
+      col.fillRect(mx + mw * 0.34, my, 1.5, mh);
+      col.fillRect(mx + mw * 0.68, my, 1.5, mh);
+      // Horizontal stretch / ballet bar across mirror
+      col.fillStyle = 'rgba(0,0,0,0.28)'; col.fillRect(mx, Y(0.505), mw, 3);
+      col.fillStyle = '#e4e9ee'; col.fillRect(mx, Y(0.49), mw, 3);
+      for (const bx of [0.16, 0.5, 0.84]) { col.fillStyle = '#2c3036'; col.fillRect(mx + mw * bx - 2, Y(0.49), 4, 8); }
+      glow(em, mx, my, mw, 3, 0.6);
+      // Left: two-tier dumbbell rack
+      const rx = x0 + 6, rw = half * 0.44;
+      col.fillStyle = '#24282e';
+      col.fillRect(rx + 2, Y(0.68), 3, Y(0.95) - Y(0.68));
+      col.fillRect(rx + rw - 5, Y(0.68), 3, Y(0.95) - Y(0.68));
+      for (const ty of [0.73, 0.85]) {
+        col.fillStyle = '#383e46'; col.fillRect(rx, Y(ty), rw, 4);
+        for (let k = 0; k < 4; k++) {
+          const dx = rx + 5 + k * ((rw - 10) / 4);
+          col.fillStyle = k % 2 === 0 ? '#181a1e' : '#2868c0';
+          col.fillRect(dx, Y(ty - 0.05), 4, Y(0.05) - Y(0));
+          col.fillRect(dx + 6, Y(ty - 0.05), 4, Y(0.05) - Y(0));
+          col.fillStyle = '#d4dae0'; col.fillRect(dx + 4, Y(ty - 0.03), 2, 2);
+        }
+      }
+      // Right: vertical cardio consoles & weight-stack frame
+      for (let k = 0; k < 2; k++) {
+        const cx = x0 + half * (0.58 + k * 0.21), cw = half * 0.16;
+        col.fillStyle = '#252930'; col.fillRect(cx + cw * 0.32, Y(0.42), cw * 0.36, Y(0.92) - Y(0.42));
+        col.fillStyle = '#1c2026'; col.fillRect(cx, Y(0.36), cw, Y(0.48) - Y(0.36));
+        col.fillStyle = '#bceaff'; col.fillRect(cx + 2, Y(0.375), cw - 4, Y(0.45) - Y(0.375));
+        glow(em, cx + 2, Y(0.375), cw - 4, Y(0.45) - Y(0.375), 0.78);
+        col.fillStyle = '#1e2228'; col.fillRect(cx - 2, Y(0.86), cw + 4, Y(0.95) - Y(0.86));
+      }
+      break;
+    }
+    case 'clinic': {
+      // Clean Dutch dental / GP / physio / vet clinic: sage wainscot rail, cabinetry, lit viewscreen, exam chair.
+      col.fillStyle = '#ffffff'; col.fillRect(x0, Y(0.675), half, 2.5);
+      // Left built-in white medical cabinetry + lit recessed instrument niche
+      const cx = x0 + 5, cw = half * 0.42;
+      col.fillStyle = '#f8fbfa'; col.fillRect(cx, Y(0.16), cw, Y(0.39) - Y(0.16));
+      col.fillStyle = '#e0e8e6'; col.fillRect(cx + cw / 2 - 1, Y(0.17), 2, Y(0.38) - Y(0.17));
+      col.fillStyle = '#f4f8f7'; col.fillRect(cx, Y(0.41), cw, Y(0.57) - Y(0.41));
+      radGlow(col, cx + cw / 2, Y(0.49), cw * 0.65, pal.lampRgb, 0.42);
+      glow(em, cx + 2, Y(0.42), cw - 4, Y(0.56) - Y(0.42), 0.55);
+      for (let k = 0; k < 4; k++) {
+        col.fillStyle = acc[k % acc.length];
+        col.fillRect(cx + 5 + k * ((cw - 10) / 4), Y(0.48), 5, Y(0.56) - Y(0.48));
+      }
+      col.fillStyle = '#f6f9f8'; col.fillRect(cx, Y(0.60), cw, Y(0.94) - Y(0.60));
+      col.fillStyle = '#dce4e2'; col.fillRect(cx, Y(0.60), cw, 3);
+      for (let r = 0; r < 3; r++) col.fillRect(cx + 3, Y(0.66 + r * 0.09), cw - 6, 1.5);
+      // Center-right illuminated medical display screen
+      const sx = x0 + half * 0.54, sw = half * 0.34;
+      col.fillStyle = '#283036'; col.fillRect(sx, Y(0.20), sw, Y(0.41) - Y(0.20));
+      col.fillStyle = '#d8f4f6'; col.fillRect(sx + 2, Y(0.215), sw - 4, Y(0.395) - Y(0.215));
+      glow(em, sx + 2, Y(0.215), sw - 4, Y(0.395) - Y(0.215), 0.82);
+      col.fillStyle = 'rgba(42,120,130,0.45)';
+      col.fillRect(sx + 5, Y(0.26), sw * 0.55, 2);
+      col.fillRect(sx + 5, Y(0.31), sw * 0.72, 2);
+      col.fillRect(sx + 5, Y(0.35), sw * 0.42, 2);
+      // Treatment / dental chair silhouette + overhead clinical lamp
+      const chx = x0 + half * 0.70;
+      col.fillStyle = '#c4ccd0'; col.fillRect(chx - 5, Y(0.76), 10, Y(0.94) - Y(0.76));
+      col.fillRect(chx - 11, Y(0.92), 22, 4);
+      col.fillStyle = '#3c7c78';
+      col.fillRect(chx - 14, Y(0.68), 28, Y(0.78) - Y(0.68));
+      col.fillRect(chx - 11, Y(0.53), 22, Y(0.69) - Y(0.53));
+      col.fillStyle = '#5aa09a'; col.fillRect(chx - 8, Y(0.55), 16, 4);
+      col.fillStyle = '#c4ccd0'; col.fillRect(chx + 10, Y(0.44), 2, Y(0.70) - Y(0.44));
+      col.fillStyle = '#ffffff'; col.fillRect(chx - 6, Y(0.42), 16, 5);
+      glow(em, chx - 6, Y(0.42), 16, 6, 0.85);
+      // Slender potted clinic plant on far right
+      col.fillStyle = '#f0f4f2'; col.fillRect(x0 + half - 14, Y(0.84), 10, Y(0.95) - Y(0.84));
+      col.fillStyle = '#4d7c58';
+      col.beginPath(); col.ellipse(x0 + half - 9, Y(0.77), 5, 14, 0, 0, Math.PI * 2); col.fill();
+      break;
+    }
+    case 'workshop': {
+      // Auto garage & technical workshop: pegboard + red tool cabinet left, hydraulic lift posts & tyre rack right.
+      col.fillStyle = '#c23228'; col.fillRect(x0, Y(0.675), half, 2);
+      // Left: perforated pegboard with tool silhouettes + under-shelf LED + red rolling tool chest
+      const px = x0 + 5, pw = half * 0.41;
+      col.fillStyle = '#383e46'; col.fillRect(px, Y(0.20), pw, Y(0.48) - Y(0.20));
+      col.fillStyle = 'rgba(0,0,0,0.35)';
+      for (let ry = 0.23; ry < 0.47; ry += 0.04) for (let rx = 4; rx < pw - 3; rx += 5) col.fillRect(px + rx, Y(ry), 1, 1);
+      col.fillStyle = '#c4ccd4';
+      for (let k = 0; k < 6; k++) col.fillRect(px + 5 + k * ((pw - 10) / 6), Y(0.25), 2.5, Y(0.33 + (k % 3) * 0.04) - Y(0.25));
+      col.fillStyle = '#f4fbff'; col.fillRect(px + 2, Y(0.48), pw - 4, 3);
+      glow(em, px + 2, Y(0.48), pw - 4, 4, 0.78);
+      // Red mechanic tool cabinet
+      col.fillStyle = '#c23228'; col.fillRect(px, Y(0.58), pw, Y(0.92) - Y(0.58));
+      col.fillStyle = '#1c2024'; col.fillRect(px, Y(0.56), pw, 4);
+      col.fillStyle = '#dce2e8';
+      for (let d = 0; d < 5; d++) col.fillRect(px + 3, Y(0.61 + d * 0.058), pw - 6, 2);
+      col.fillStyle = '#1c2024';
+      col.fillRect(px + 4, Y(0.92), 5, 5); col.fillRect(px + pw - 9, Y(0.92), 5, 5);
+      // Right: hydraulic lift posts + wall tyre rack
+      for (const lx of [0.54, 0.87]) {
+        const postX = x0 + half * lx;
+        col.fillStyle = '#2e3a46'; col.fillRect(postX, Y(0.14), 7, Y(0.95) - Y(0.14));
+        col.fillStyle = '#c23228'; col.fillRect(postX + 1, Y(0.48), 5, 6);
+        col.fillStyle = '#4a5460'; col.fillRect(postX - 4, Y(0.56), 15, 4);
+      }
+      // Wall-mounted tyre rack between posts
+      col.fillStyle = '#3a4048'; col.fillRect(x0 + half * 0.56, Y(0.40), half * 0.34, 3);
+      for (let k = 0; k < 4; k++) {
+        const tx = x0 + half * 0.60 + k * (half * 0.075);
+        col.fillStyle = '#1b1d20';
+        col.beginPath(); col.ellipse(tx, Y(0.32), 4.5, 16, 0, 0, Math.PI * 2); col.fill();
+        col.fillStyle = '#8e969e';
+        col.beginPath(); col.ellipse(tx, Y(0.32), 2, 7, 0, 0, Math.PI * 2); col.fill();
+      }
+      break;
+    }
+    case 'lobby': {
+      // Boutique hotel lobby: brass-framed walnut key-rack panel, warm sconces, fluted walnut reception desk.
+      col.fillStyle = '#d4a848'; col.fillRect(x0, Y(0.675), half, 2);
+      // Walnut key-rack panel
+      const kx = x0 + half * 0.16, kw = half * 0.68, ky = Y(0.20), kh = Y(0.65) - ky;
+      col.fillStyle = '#d4a848'; col.fillRect(kx - 2, ky - 2, kw + 4, kh + 4);
+      col.fillStyle = '#3c2416'; col.fillRect(kx, ky, kw, kh);
+      radGlow(col, x0 + half * 0.5, ky + 10, kw * 0.5, pal.lampRgb, 0.38);
+      glow(em, kx + 2, ky + 1, kw - 4, 3, 0.72);
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
+        const bx = kx + 5 + c * ((kw - 10) / 5), by = ky + 10 + r * ((kh - 16) / 3);
+        col.fillStyle = '#20130c'; col.fillRect(bx, by, (kw - 14) / 5 - 2, (kh - 20) / 3 - 2);
+        col.fillStyle = '#e6be5a'; col.fillRect(bx + 2, by + 4, 2, 5);
+      }
+      // Flanking wall sconces
+      for (const sx of [0.08, 0.92]) {
+        const lx = x0 + half * sx, ly = Y(0.34);
+        radGlow(col, lx, ly, half * 0.24, pal.lampRgb, 0.55);
+        col.fillStyle = '#f6ebd6'; col.fillRect(lx - 3, ly - 5, 6, 9);
+        col.fillStyle = '#d4a848'; col.fillRect(lx - 2, ly + 4, 4, 3);
+        if (em) {
+          radGlow(em, lx, ly, half * 0.2, '0,255,0', 0.8);
+          em.fillStyle = '#00ff00'; em.fillRect(lx - 3, ly - 5, 6, 9);
+        }
+      }
+      // Fluted walnut reception desk + marble counter + brass desk lamp + lounge chair
+      const dx = x0 + 6, dw = half * 0.68;
+      col.fillStyle = '#4e301e'; col.fillRect(dx, Y(0.68), dw, Y(0.95) - Y(0.68));
+      for (let x = dx + 4; x < dx + dw - 4; x += 6) {
+        col.fillStyle = 'rgba(0,0,0,0.28)'; col.fillRect(x, Y(0.69), 2, Y(0.95) - Y(0.69));
+      }
+      col.fillStyle = '#efe8da'; col.fillRect(dx - 2, Y(0.66), dw + 4, 5);
+      col.fillStyle = '#d4a848'; col.fillRect(dx + dw * 0.2, Y(0.63), 5, 4);
+      col.fillStyle = '#ffda98'; col.fillRect(dx + dw * 0.68, Y(0.59), 10, 6);
+      glow(em, dx + dw * 0.68, Y(0.59), 10, 7, 0.78);
+      // Warm leather armchair silhouette on far right
+      col.fillStyle = '#8c4428';
+      col.fillRect(x0 + half * 0.78, Y(0.75), half * 0.16, Y(0.91) - Y(0.75));
+      col.fillRect(x0 + half * 0.80, Y(0.66), half * 0.12, Y(0.76) - Y(0.66));
       break;
     }
   }

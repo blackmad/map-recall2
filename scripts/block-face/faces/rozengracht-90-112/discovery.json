@@ -2,7 +2,6 @@
  "street": "Rozengracht",
  "seed": "0363100012174090",
  "members": [
-  "0363100012174167",
   "0363100012174168",
   "0363100012174079",
   "0363100012174090"
@@ -10,7 +9,7 @@
  "ends": [
   {
    "side": "left",
-   "reason": "trimmed at 0363100012174167 (face continues: 174089 185685)"
+   "reason": "trimmed at 0363100012174168 (face continues: 174089 185685 174167)"
   },
   {
    "side": "right",
@@ -553,16 +552,6 @@
  ],
  "areaHalfSizeM": 90,
  "pands": [
-  {
-   "pandId": "0363100012174167",
-   "alongM": -27.96,
-   "widthM": 4.13,
-   "eavesM": 12.4,
-   "roofMaxM": 15.59,
-   "storeys3dbag": 5,
-   "builtYear": 1856,
-   "uncertainty": []
-  },
   {
    "pandId": "0363100012174168",
    "alongM": -10.99,

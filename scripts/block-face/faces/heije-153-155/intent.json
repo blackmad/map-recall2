@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "heije-153-155",
+ "street": "Jan Pieter Heijestraat",
+ "sources": [
+  {
+   "id": "strip-2024-11-29",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-29",
+   "image": "staging/block-face/heije-153-155/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Jan Pieter Heijestraat 153-155: mirrored 1901 pair (Vief, Sunny days Chineese massage), 4 storeys, 3 bays, centre balconies on storeys 2-3, outer-bay brick wall-dormer towers, cream shopfronts with inner residential doors."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012159137",
+   "slug": "heije-159137",
+   "address": "Jan Pieter Heijestraat 153",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "balconies": {"storeys": [2, 3], "bays": [1], "style": "guard"},
+      "tower": {"bays": {"from": 0, "to": 0}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e2ddd2",
+       "fascia": true,
+       "fasciaColour": "#e2ddd2",
+       "residentialDoor": {"side": "right", "colour": "#242420"},
+       "shopShare": 0.7
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#67503c",
+     "frame": "#e8e6de",
+     "door": "#242420",
+     "stone": "#e0dbd0",
+     "cornice": "#e0dbd0"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "Vief",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: cream shopfront Vief on left, dark residential door on right"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop + door | 1: 3 | 2: 3 | 3: 3 | attic: 1",
+    "symmetry": "mirrored pair with 155",
+    "groundFloor": "cream storefront with right residential door",
+    "signage": "window lettering",
+    "roofline": "heavy cornice with left-bay brick tower dormer",
+    "citation": "strip 2024-11-29: 4 storeys + left tower dormer, red-brown brick, centre balconies on 2nd-3rd",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012153827",
+   "slug": "heije-153827",
+   "address": "Jan Pieter Heijestraat 155",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 3.0],
+      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
+      "balconies": {"storeys": [2, 3], "bays": [1], "style": "guard"},
+      "tower": {"bays": {"from": 2, "to": 2}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e2ddd2",
+       "fascia": true,
+       "fasciaColour": "#e2ddd2",
+       "residentialDoor": {"side": "left", "colour": "#242420"},
+       "shopShare": 0.7
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#624d39",
+     "frame": "#e8e6de",
+     "door": "#242420",
+     "stone": "#e0dbd0",
+     "cornice": "#e0dbd0"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "Sunny days Chineese massage",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: dark residential door on left, cream shopfront on right"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 3 | 2: 3 | 3: 3 | attic: 1",
+    "symmetry": "mirrored pair with 153",
+    "groundFloor": "left residential door with cream storefront",
+    "signage": "window lettering",
+    "roofline": "heavy cornice with right-bay brick tower dormer",
+    "citation": "strip 2024-11-29: 4 storeys + right tower dormer, red-brown brick, centre balconies on 2nd-3rd",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {
+    "pands": ["0363100012159137", "0363100012153827"],
+    "evidence": "strip 2024-11-29: twin 1901 fronts sharing continuous cornice line at ~12.9 m"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 30,
+   "evidence": "strip 2024-11-29 shows sky above cornices"
+  }
+ }
+}

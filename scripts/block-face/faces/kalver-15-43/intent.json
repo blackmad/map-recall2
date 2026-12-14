@@ -1,0 +1,312 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "kalver-15-43",
+ "street": "Kalverstraat",
+ "sources": [
+  {
+   "id": "strip-2019-01-15",
+   "kind": "street-panorama",
+   "capturedAt": "2019-01-15",
+   "image": "staging/block-face/kalver-15-43/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "strip-2019-05-10",
+   "kind": "street-panorama",
+   "capturedAt": "2019-05-10",
+   "image": "staging/block-face/kalver-15-43/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 2,
+  "note": "Kalverstraat 1-9 (odd): 1 3-bay limestone; 3 wide 3-bay neo-Renaissance with 3 mansard dormers; 7 narrow 3-bay stepped gable; 9 2-bay bracketed cornice."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012253924",
+   "slug": "kalver-253924",
+   "address": "Kalverstraat 1",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Kalverstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "sash-1-over-1",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.9, 3.7, 3.6],
+      "windowSurround": "full-frame",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#322f2e",
+       "fascia": true,
+       "fasciaColour": "#322f2e"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3e3a36",
+     "wallTint": "measured",
+     "whitePoint": "#a4aba9",
+     "frame": "#a4aba9",
+     "door": "#222020",
+     "stone": "#68615e",
+     "cornice": "#615a58"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Tissot",
+    "category": "shop=watches",
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-only",
+    "note": "strip 2019-05-10: dark grey TRI storefront (Tissot in OSM)"
+   },
+   "rhythm": {
+    "bays": "3 narrow axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3",
+    "symmetry": "symmetric 3-bay stone-pilaster facade",
+    "groundFloor": "dark grey storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice",
+    "photoRows": [1, 3, 3],
+    "photoGables": 0,
+    "citation": "strip 2019-05-10: 3 storeys, 3 bays, grey limestone front"
+   }
+  },
+  {
+   "pandId": "0363100012175380",
+   "slug": "kalver-175380",
+   "address": "Kalverstraat 3",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Kalverstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "casement-triple",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [5.9, 4.3, 4.1],
+      "windowHead": {
+       "kind": "round",
+       "storeys": [1],
+       "archRing": {
+        "colour": "stone"
+       }
+      },
+      "dormers": 3,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#383432",
+       "fascia": true,
+       "fasciaColour": "#383432"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4f4642",
+     "wallTint": "measured",
+     "whitePoint": "#aeb0a3",
+     "frame": "#aeb0a3",
+     "door": "#222020",
+     "stone": "#6e6969",
+     "cornice": "#6e6969"
+    },
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "form": "attic",
+     "pitchDeg": 70
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "American Eagle",
+    "category": "shop=clothes",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-01-15",
+    "agreement": "osm-only",
+    "note": "strip 2019-01-15: Snipes dark storefront (American Eagle in OSM)"
+   },
+   "rhythm": {
+    "bays": "3 wide tripartite axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | roof: 3 dormers",
+    "symmetry": "symmetric 3-bay neo-Renaissance facade with 3 dormers",
+    "groundFloor": "wide dark storefront",
+    "signage": "fascia",
+    "roofline": "heavy cornice with 3 pediment dormers on slate mansard",
+    "photoRows": [1, 3, 3, 3],
+    "citation": "strip 2019-01-15: 3 tall storeys, 3 wide bays, brown brick with stone piers, 3 dormers"
+   }
+  },
+  {
+   "pandId": "0363100012175379",
+   "slug": "kalver-175379",
+   "address": "Kalverstraat 7",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Kalverstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "step",
+      "crownRise": 0.9,
+      "atticWindows": 1,
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash-1-over-1",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.3, 2.9, 2.8, 2.7],
+      "bands": "speklagen",
+      "speklagen": {"spacing": 8, "courses": 2},
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#c8bca8",
+       "fascia": true,
+       "fasciaColour": "#c8bca8",
+       "display": "#d4b888"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#625642",
+     "wallTint": "measured",
+     "whitePoint": "#a8aba9",
+     "frame": "#c4c2bc",
+     "door": "#242220",
+     "stone": "#c4c2bc",
+     "cornice": "#c4c2bc"
+    },
+    "roof": {
+     "material": "black-tile",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Kapten & Son",
+    "category": "shop=bag",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-01-15",
+    "agreement": "osm-only",
+    "note": "strip 2019-01-15: cream Bijou Brigitte storefront (Kapten & Son in OSM)"
+   },
+   "rhythm": {
+    "bays": "3 narrow axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | gable: 1",
+    "symmetry": "narrow 3-bay stepped front",
+    "groundFloor": "cream lit storefront",
+    "signage": "fascia",
+    "roofline": "stepped gable",
+    "photoRows": [1, 3, 3, 3, 1],
+    "citation": "strip 2019-01-15: 4 storeys, 3 narrow bays, brick with stone bands, stepped top"
+   }
+  },
+  {
+   "pandId": "0363100012175385",
+   "slug": "kalver-175385",
+   "address": "Kalverstraat 9",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Kalverstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "two-light",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [4.0, 3.9, 3.7],
+      "balconies": {
+       "storeys": [2],
+       "bays": [0, 1],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#27221e",
+       "fascia": true,
+       "fasciaColour": "#27221e"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#2c2924",
+     "wallTint": "measured",
+     "whitePoint": "#98948e",
+     "frame": "#3a3836",
+     "door": "#1e1c1a",
+     "stone": "#574d48",
+     "cornice": "#574d48"
+    },
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Elbenwald",
+    "category": "shop=anime",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-only",
+    "note": "strip 2019-05-10: dark OP=OP storefront (Elbenwald in OSM)"
+   },
+   "rhythm": {
+    "bays": "2 wide axes",
+    "windowsPerStorey": "ground: storefront | 1: 2 | 2: 2",
+    "symmetry": "symmetric 2-bay dark brick front",
+    "groundFloor": "dark storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice",
+    "photoRows": [1, 2, 2],
+    "photoGables": 0,
+    "citation": "strip 2019-05-10: 3 tall storeys, 2 wide bays, dark brown brick with top balcony guards"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "streetLevelPands": {
+   "pands": ["0363100012175379", "0363100012175385"],
+   "evidence": "strip 2019-01-15: continuous shopfront sills across Kalverstraat 1-9 (3DBAG groundNAP 0.45-0.48 is in rear/courtyard)"
+  },
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true
+ }
+}

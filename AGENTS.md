@@ -48,6 +48,13 @@ This repository is Ride Amsterdam (the 3D ride, `public/canal-drive/` plus
 - **Shared files.** One agent at a time owns shared catalogue, dispatcher and
   bundle registration. Leaf agents work in their own worktree and branch,
   and return a commit SHA plus their verification results (see `CLAUDE.md`).
+- **What's New images.** Every `public/canal-drive/whats-new-notes.json` entry
+  for a visible change must include `images` (before/after pair or clear
+  in-game screenshot) — do not ship text-only What's New cards. Store the image
+  files in the separate `~/Code/map-recall2-screenshots`
+  (`blackmad/map-recall2-screenshots`) repository under `whats-new/`, never in
+  this repository, link them from the entry's `images` array, and verify with
+  `npm run check:whats-new-images`.
 
 ## Dutch localization
 

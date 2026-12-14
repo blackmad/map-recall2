@@ -1,0 +1,147 @@
+{
+ "street": "Damrak",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178311",
+   "addresses": [
+    "Damrak 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 32",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 565,
+     "bagId": "0363010000614627"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251147173,
+     "lngLat": [
+      4.8965471,
+      52.3760831
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "32",
+      "addr:postcode": "1012LK",
+      "addr:street": "Damrak",
+      "name": "De Oranje Tulp",
+      "name:en": "Orange Tulip",
+      "name:nl": "De Oranje Tulp",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 463753651,
+     "lngLat": [
+      4.8965067,
+      52.3760275
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:postcode": "1012LK",
+      "addr:street": "Damrak",
+      "name": "Amsterdam is My Style",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    },
+    {
+     "type": "node",
+     "id": 4212536383,
+     "lngLat": [
+      4.8965759,
+      52.3760736
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Allstars"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13081433735,
+     "lngLat": [
+      4.8965663,
+      52.3760262
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "cash_in": "no",
+      "cash_out": "yes",
+      "indoor": "no",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230",
+      "source": "survey"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178319",
+   "addresses": [
+    "Damrak 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damrak 31",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 750,
+     "bagId": "0363010000614626"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721772061,
+     "lngLat": [
+      4.8966233,
+      52.3761088
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1012LJ",
+      "addr:street": "Damrak",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Marco Polo",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

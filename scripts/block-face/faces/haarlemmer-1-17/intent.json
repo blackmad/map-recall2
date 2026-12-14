@@ -1,0 +1,595 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "haarlemmer-1-17",
+ "street": "Haarlemmerstraat",
+ "sources": [
+  {
+   "id": "strip-2022-12-15",
+   "kind": "street-panorama",
+   "capturedAt": "2022-12-15",
+   "image": "staging/block-face/haarlemmer-1-17/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 2,
+  "note": "Haarlemmerstraat 1-17 (odd), from Singel to Buiten Brouwersstraat: 1 (1630 bell gable, Zilch), 3 (1996 4-storey frieze cornice, Zilch Outlet), 5 (1770 red-brick 4-storey with wide top attic window, Daily Fresh), 7-9 (1743 paired pand: 7 bracketed cornice Chabrol Wines + 9 neck gable Bistrot Neuf), 11 (1905 grey stucco neck gable, Rangoli)."
+ },
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "measuredEaves": [
+   {
+    "pand": "0363100012179422",
+    "stripRow": 262,
+    "evidence": "strip 2022-12-15: foot of bell gable shoulders at row 262 (~10.7 m)"
+   },
+   {
+    "pand": "0363100012171108",
+    "stripRow": 155,
+    "evidence": "strip 2022-12-15: cornice top over cream frieze at row 155 (~13.35 m)"
+   },
+   {
+    "pand": "0363100012171107",
+    "stripRow": 193,
+    "evidence": "strip 2022-12-15: simple cornice top at row 193 (~12.4 m)"
+   },
+   {
+    "pand": "0363100012171114",
+    "front": "a",
+    "stripRow": 148,
+    "evidence": "strip 2022-12-15: bracketed cornice of No. 7 at row 148 (~13.5 m)"
+   },
+   {
+    "pand": "0363100012171114",
+    "front": "b",
+    "stripRow": 262,
+    "evidence": "strip 2022-12-15: eaves cornice under neck gable of No. 9 at row 262 (~10.7 m)"
+   },
+   {
+    "pand": "0363100012171116",
+    "stripRow": 282,
+    "evidence": "strip 2022-12-15: neck gable eaves line of No. 11 at row 282 (~10.2 m)"
+   }
+  ],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 35,
+   "evidence": "strip 2022-12-15 shows sky directly behind cornices and gables across 1-17"
+  }
+ },
+ "houses": [
+  {
+   "pandId": "0363100012179422",
+   "slug": "haarlemmer-179422",
+   "address": "Haarlemmerstraat 1",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "bell",
+      "crownAt": {
+       "from": 0,
+       "to": 0.74
+      },
+      "crownRise": 1.45,
+      "cornice": "none",
+      "doorBay": null,
+      "windows": "sash-6-over-6",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [
+       3.6,
+       3.6,
+       3.5
+      ],
+      "windowSurround": "sill",
+      "atticWindows": 1,
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#d8d4ca",
+       "fascia": true,
+       "fasciaColour": "#d8d4ca",
+       "entrance": "centre",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#383430",
+       "sign": {
+        "text": "ZILCH",
+        "textColour": "#2b2824"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4b413c",
+     "frame": "#e8e4da",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#9e9a94"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Zilch",
+    "category": "shop=clothes",
+    "osm": {
+     "type": "node",
+     "id": 2721574823,
+     "name": "Zilch",
+     "tags": "shop=clothes"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: light timber shopfront Zilch"
+   },
+   "rhythm": {
+    "bays": "3 window axes (2 under bell gable, 1 right corner bay)",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | gable: 1",
+    "symmetry": "bell gable over left two-thirds",
+    "groundFloor": "pale timber shopfront",
+    "signage": "fascia",
+    "roofline": "bell gable with white stone coping",
+    "citation": "haarlemmer-1-17 strip.jpg (2022-12-15) x 0-244",
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012171108",
+   "slug": "haarlemmer-171108",
+   "address": "Haarlemmerstraat 3",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "frieze",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.1,
+       2.9,
+       3.55
+      ],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8ce",
+       "fascia": true,
+       "fasciaColour": "#dcd8ce",
+       "entrance": "left",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#343230",
+       "sign": {
+        "text": "ZILCH OUTLET",
+        "textColour": "#2a2824"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3e3633",
+     "frame": "#e8e4da",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#9e9a94"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Zilch Outlet",
+    "category": "shop=clothes",
+    "osm": {
+     "type": "node",
+     "id": 1223236896,
+     "name": "Zilch Outlet",
+     "tags": "shop=clothes"
+    },
+    "bag": [
+     "woonfunctie",
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: pale grey-cream fascia Zilch Outlet"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay front",
+    "groundFloor": "pale storefront with dark glazing",
+    "signage": "fascia",
+    "roofline": "deep cream attic frieze and cornice",
+    "citation": "haarlemmer-1-17 strip.jpg (2022-12-15) x 243-484",
+    "photoRows": [
+     1,
+     3,
+     3,
+     3
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171107",
+   "slug": "haarlemmer-171107",
+   "address": "Haarlemmerstraat 5",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash-6-over-6",
+      "storeyWindows": {
+       "3": "casement-triple"
+      },
+      "storeyWindowWidths": {
+       "3": 2.1
+      },
+      "bays": [
+       3,
+       3,
+       3,
+       1
+      ],
+      "storeys": 4,
+      "storeyHeights": [
+       3.6,
+       3.1,
+       2.9,
+       2.8
+      ],
+      "windowHeights": [
+       0.6,
+       0.72,
+       0.72,
+       0.48
+      ],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8ce",
+       "fascia": true,
+       "fasciaColour": "#dcd8ce",
+       "entrance": "right",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#2d3b2d",
+       "sign": {
+        "text": "DAILY FRESH",
+        "textColour": "#2b5c34"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4e3934",
+     "frame": "#e8e4da",
+     "door": "#222422",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#9e9a94"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Daily Fresh",
+    "category": "shop=supermarket",
+    "osm": {
+     "type": "node",
+     "id": 2721579215,
+     "name": "Daily Fresh",
+     "tags": "shop=supermarket"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: Daily Fresh supermarket, white fascia with green lettering"
+   },
+   "rhythm": {
+    "bays": "3 axes on floors 1-2, 1 wide 3-light attic window on floor 3",
+    "windowsPerStorey": "ground: shop + door | 1: 3 | 2: 3 | 3: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "white fascia storefront with door right",
+    "signage": "green fascia text",
+    "roofline": "simple white cornice",
+    "citation": "haarlemmer-1-17 strip.jpg (2022-12-15) x 485-708",
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171114",
+   "slug": "haarlemmer-171114",
+   "address": "Haarlemmerstraat 7-9",
+   "design": {
+    "fronts": [
+     {
+      "id": "a",
+      "street": "Haarlemmerstraat",
+      "share": 0.45,
+      "stepBody": true,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.3,
+       3.2,
+       3.2
+      ],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8ce",
+       "fascia": true,
+       "fasciaColour": "#dcd8ce",
+       "entrance": "centre",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#dcd8ce",
+       "sign": {
+        "text": "CHABROL WINES",
+        "textColour": "#2b2824"
+       }
+      }
+     },
+     {
+      "id": "b",
+      "street": "Haarlemmerstraat",
+      "share": 0.55,
+      "basement": "none",
+      "hoist": false,
+      "gable": "neck",
+      "crownCap": "rounded",
+      "crownRise": 0.85,
+      "crownNeckWidth": 0.64,
+      "crownCapWidth": 0.76,
+      "crownShoulderRise": 0.55,
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [
+       3.8,
+       3.5,
+       3.4
+      ],
+      "windowSurround": "sill",
+      "atticWindows": 1,
+      "gableOrnament": {
+       "wings": "volutes",
+       "cartouche": true
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "palette": {
+       "brick": "#443c38"
+      },
+      "shopfront": {
+       "colour": "#2e2928",
+       "fascia": true,
+       "fasciaColour": "#2e2928",
+       "entrance": "centre",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#2e2928",
+       "sign": {
+        "text": "BISTROT NEUF",
+        "textColour": "#d95b43"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4d433e",
+     "frame": "#e8e4da",
+     "door": "#2a2824",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce",
+     "wallTint": "measured",
+     "whitePoint": "#9e9a94"
+    },
+    "roof": {
+     "material": "black-tile",
+     "squareSaddle": true
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Chabrol Wines / Bistrot Neuf",
+    "category": "shop=wine; amenity=restaurant",
+    "osm": {
+     "type": "node",
+     "id": 1223236858,
+     "name": "Bistrot Neuf",
+     "tags": "amenity=restaurant"
+    },
+    "bag": [
+     "winkelfunctie",
+     "bijeenkomstfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: No. 7 Chabrol Wines (left, cream fascia) + No. 9 Bistrot Neuf (right, dark fascia with red neon)"
+   },
+   "rhythm": {
+    "bays": "3 axes left (No. 7) + 3 axes right (No. 9)",
+    "windowsPerStorey": "ground: two storefronts | 1: 6 | 2: 6 | 3: 3 left | gable: 1 right",
+    "symmetry": "two distinct historic fronts in one BAG pand",
+    "groundFloor": "cream storefront left, dark storefront right",
+    "signage": "fascia signs",
+    "roofline": "bracketed cornice left (13.5 m) + ornate neck gable right (10.7 m eaves to 13.4 m peak)",
+    "citation": "haarlemmer-1-17 strip.jpg (2022-12-15) x 707-1159",
+    "photoRows": [
+     4,
+     6,
+     6,
+     3,
+     1
+    ],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012171116",
+   "slug": "haarlemmer-171116",
+   "address": "Haarlemmerstraat 11",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Haarlemmerstraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "neck",
+      "crownCap": "rounded",
+      "crownRise": 0.95,
+      "cornice": "none",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [
+       3.6,
+       3.3,
+       3.3
+      ],
+      "windowSurround": "sill",
+      "atticWindows": 1,
+      "gableOrnament": {
+       "wings": "volutes"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e312c",
+       "fascia": true,
+       "fasciaColour": "#dcd8ce",
+       "entrance": "centre",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "low",
+       "stallriserColour": "#2e312c",
+       "sign": {
+        "text": "RANGOLI",
+        "textColour": "#2b2824"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#464441",
+     "wallMaterial": "painted-brick",
+     "whitePoint": "#9e9a94",
+     "frame": "#e8e4da",
+     "door": "#222422",
+     "stone": "#dcd8ce",
+     "cornice": "#dcd8ce"
+    },
+    "roof": {
+     "material": "slate",
+     "squareSaddle": true
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Rangoli",
+    "category": "amenity=restaurant",
+    "osm": {
+     "type": "node",
+     "id": 1223236797,
+     "name": "Rangoli",
+     "tags": "amenity=restaurant"
+    },
+    "bag": [
+     "bijeenkomstfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2022-12-15",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-12-15: grey stucco front, white fascia, dark storefront Rangoli"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | gable: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "dark storefront with cream fascia",
+    "signage": "fascia",
+    "roofline": "neck gable with volutes and rounded cap",
+    "citation": "haarlemmer-1-17 strip.jpg (2022-12-15) x 1159-1334",
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
+    "photoGables": 1
+   }
+  }
+ ]
+}

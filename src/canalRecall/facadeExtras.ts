@@ -25,6 +25,7 @@ import { postwarKitEnabled } from './postwarKit/flag.js';
 import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans, type Span } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
 import { noHouseFlagDiceOn } from './shopProps/flags.js';
+import { pickSolidWallX, solidWallRunsAtZ } from './flags/flagPlacement.js';
 import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn, garageFitOn } from './feedbackLateFlags.js';
 
 export { ExtraSink, hash01, chanceFor } from './facadeExtraCore.js';
@@ -376,9 +377,15 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     s.box(c.f, x + 0.56, x + 0.67, 0.14, 0.25, z, z + 0.24, IRON); s.box(c.f, x + 0.575, x + 0.655, 0.13, 0.26, z + 0.04, z + 0.2, '#e8c878'); } },
   { id: 'house-flag', styles: ['canal', 'c19'], p: 0.06, build: (c, s, r) => {
     if (c.layout.storeys < 1) return;
-    const z = storeyZ(c, 0) + 0.5; s.box(c.f, 0.5, 0.54, 0, 1.6, z, z + 0.04, '#d9d4c7');
+    const z = storeyZ(c, 0) + 0.5;
+    const wins = c.rowDress?.windows?.length
+      ? rowWindowsOf(c).map(w => ({ a0: w.x0, a1: w.x1, z0: w.z0, z1: w.z1 }))
+      : windowSpans(c, 0).map(w => ({ a0: w.x - w.hw, a1: w.x + w.hw, z0: w.z0, z1: w.z1 }));
+    const x = pickSolidWallX(solidWallRunsAtZ(0, c.f.len, z, c.base, c.top, wins), 0.52);
+    if (x === null) return;
+    s.box(c.f, x - 0.02, x + 0.02, 0, 1.6, z, z + 0.04, '#d9d4c7');
     const colours = r < 0.4 ? ['#ae1c28', '#ffffff', '#21468b'] : r < 0.7 ? ['#ec0000', '#000000', '#ec0000'] : ['#e40303', '#ff8c00', '#008026'];
-    colours.forEach((hex, i) => s.box(c.f, 0.52, 0.55, 0.6, 1.55, z - 0.15 - i * 0.2, z - i * 0.2, hex)); } },
+    colours.forEach((hex, i) => s.box(c.f, x, x + 0.03, 0.6, 1.55, z - 0.15 - i * 0.2, z - i * 0.2, hex)); } },
   // Never dice (p 0, feedback cdf3ec11 2026-11-29, Sumatrakade: the tan 5 cm planks every 2 m on a random 1-in-40 wall
   // of any style read as "random yellow lines" across the ground storeys; nothing says the building is under repair).
   // Register-stated only.

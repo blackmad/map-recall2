@@ -1,0 +1,262 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "ceintuurbaan-93-101",
+ "street": "Ceintuurbaan",
+ "sources": [
+  {
+   "id": "strip-2023-01-03",
+   "kind": "street-panorama",
+   "capturedAt": "2023-01-03",
+   "image": "staging/block-face/ceintuurbaan-93-101/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Ceintuurbaan 93-101: 93 three-bay brown brick shopfront (Subway) with pediment dormer; 95-99 nine-bay brown brick trio with centre balconies and 3 pediment dormers; 101 three-bay matching end with Toverschaar."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012156313",
+   "slug": "ceintuurbaan-156313",
+   "address": "Ceintuurbaan 93",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.3, 3.2, 3.0],
+      "windowSurround": "keystone",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "timber",
+      "dormerSize": {
+       "sill": 0.2,
+       "rise": 1.5,
+       "setback": 0.35
+      },
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#243b2c",
+       "fascia": true,
+       "fasciaColour": "#243b2c",
+       "sign": {
+        "text": "SUBWAY",
+        "textColour": "#f0d038"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#312624",
+     "frame": "#e6e2d8",
+     "door": "#2a2824",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Subway",
+    "category": "amenity=fast_food",
+    "osm": {"type": "node", "id": 332689452, "name": "Subway"},
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2023-01-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: dark green Subway fascia and storefront"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: storefront + door | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay front",
+    "groundFloor": "dark green Subway storefront",
+    "signage": "Subway fascia",
+    "roofline": "white bracketed cornice, mansard slate roof with 1 pediment dormer",
+    "citation": "strip 2023-01-03 pand 1: 4 storeys, 3 bays, brown brick, 1 pediment dormer",
+    "schemaLimits": ["two small skylights flanking the dormer are not drawn"]
+   }
+  },
+  {
+   "pandId": "0363100012155384",
+   "slug": "ceintuurbaan-155384",
+   "address": "Ceintuurbaan 95-99",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 4,
+      "windows": "t-window",
+      "bays": 9,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.6, 3.5, 3.3],
+      "windowSurround": "keystone",
+      "balconies": {
+       "storeys": [1, 2],
+       "bays": [1, 4, 7],
+       "style": "guard"
+      },
+      "dormers": 3,
+      "dormerStyle": "pediment",
+      "dormerBody": "timber",
+      "dormerSize": {
+       "sill": 0.2,
+       "rise": 1.5,
+       "setback": 0.35
+      },
+      "dormerAt": [
+       {"from": 0.105, "to": 0.225},
+       {"from": 0.44, "to": 0.56},
+       {"from": 0.77, "to": 0.89}
+      ],
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#403c38",
+       "fascia": true,
+       "fasciaColour": "#403c38"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#2a201e",
+     "frame": "#e6e2d8",
+     "door": "#2c2a26",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2023-01-03",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-03: three retail units across 95-99 (Jacobs / shop / ATM)"
+   },
+   "rhythm": {
+    "bays": "9 window axes (3+3+3)",
+    "windowsPerStorey": "ground: storefronts | 1: 9 | 2: 9 | 3: 9",
+    "symmetry": "three repeated 3-bay compositions",
+    "groundFloor": "three retail storefronts",
+    "signage": "retail fascias",
+    "roofline": "white bracketed cornice, mansard slate roof with 3 pediment dormers",
+    "citation": "strip 2023-01-03 pand 2: 4 storeys, 9 bays, brown brick, balconies on axes 1/4/7, 3 pediment dormers",
+    "schemaLimits": ["ground floor combines three distinct shopfronts under one pand"]
+   }
+  },
+  {
+   "pandId": "0363100012163640",
+   "slug": "ceintuurbaan-163640",
+   "address": "Ceintuurbaan 101",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ceintuurbaan",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.6, 3.5, 3.3],
+      "windowSurround": "keystone",
+      "balconies": {
+       "storeys": [1, 2],
+       "bays": [1],
+       "style": "guard"
+      },
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "timber",
+      "dormerSize": {
+       "sill": 0.2,
+       "rise": 1.5,
+       "setback": 0.35
+      },
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2e2c28",
+       "fascia": true,
+       "fasciaColour": "#2e2c28",
+       "sign": {
+        "text": "TOVERSCHAAR",
+        "textColour": "#ece8dc"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#221b18",
+     "frame": "#e6e2d8",
+     "door": "#2c2a26",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Toverschaar",
+    "category": "shop=tailor",
+    "osm": {"type": "node", "id": 2817609912, "name": "Toverschaar"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2023-01-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-03: dark fascia Dry Cleaning Tailor Leather (Toverschaar)"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: door + storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "symmetric 3-bay front matching 95-99",
+    "groundFloor": "dark storefront, door left",
+    "signage": "dark fascia",
+    "roofline": "white bracketed cornice aligned with 95-99, 1 pediment dormer",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGroundRows": 1,
+    "photoGables": 0,
+    "citation": "strip 2023-01-03 pand 3: 4 storeys, 3 bays, brown brick, centre balconies, 1 pediment dormer"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {
+    "pands": ["0363100012155384", "0363100012163640"],
+    "evidence": "strip 2023-01-03: 95-99 and 101 share one continuous bracketed white cornice line at ~14.2 m"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 70,
+   "evidence": "strip 2023-01-03 shows steep mansard slate roof behind cornice carrying pediment dormers"
+  }
+ }
+}

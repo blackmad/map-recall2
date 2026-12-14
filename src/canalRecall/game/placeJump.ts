@@ -6,7 +6,7 @@
 // Free Ride only shows names it may show: the palette searches places, not
 // streets or canals, so it cannot answer a quiz ride's question.
 
-import { buildPlaceIndex, placesFromSources, searchPlaces, type BoundaryRecord, type ClickPoiRowLike, type PlaceIndex, type SearchPlace } from './placeSearch';
+import { buildPlaceIndex, placesFromSources, searchPlaces, type BoundaryRecord, type ClickPoiRowLike, type PlaceIndex, type SearchPlace, type ShopTemplatesLike } from './placeSearch';
 
 interface JumpGame {
   routePois?: Array<{ id: string; name?: string; lat: number; lng: number }>;
@@ -45,6 +45,8 @@ let index: PlaceIndex | null = null;
 let indexKey = '';
 let boundaries: BoundaryRecord[] | null = null;
 let boundariesLoading: Promise<void> | null = null;
+let shopTemplates: ShopTemplatesLike | null = null;
+let shopTemplatesLoading: Promise<void> | null = null;
 
 function loadBoundaries(g: JumpGame): Promise<void> {
   if (boundaries || boundariesLoading) return boundariesLoading ?? Promise.resolve();
@@ -58,12 +60,25 @@ function loadBoundaries(g: JumpGame): Promise<void> {
   return boundariesLoading;
 }
 
+function loadShopTemplates(g: JumpGame): Promise<void> {
+  if (shopTemplates || shopTemplatesLoading) return shopTemplatesLoading ?? Promise.resolve();
+  const path = g._activeCity?.().extractPath;
+  if (!path) return Promise.resolve();
+  shopTemplatesLoading = fetch(new URL(`${path}/shop-templates.json`, location.href))
+    .then(r => (r.ok ? r.json() : {}))
+    .then((data: ShopTemplatesLike) => { shopTemplates = data && typeof data === 'object' ? data : {}; })
+    .catch(() => { shopTemplates = {}; })
+    .finally(() => { shopTemplatesLoading = null; });
+  return shopTemplatesLoading;
+}
+
 function currentIndex(g: JumpGame): PlaceIndex {
   const landmarks = g.routePois ?? [];
   const businesses = g._clickPoiInfo?.rows ?? [];
-  const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}`;
+  const shopCount = shopTemplates ? Object.keys(shopTemplates.buildings ?? {}).length : -1;
+  const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}:${shopCount}`;
   if (!index || key !== indexKey) {
-    index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [] }));
+    index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [], shopTemplates: shopTemplates ?? undefined }));
     indexKey = key;
   }
   return index;
@@ -171,6 +186,7 @@ export function openPlaceJump() {
   dialog!.showModal();
   input.focus();
   void loadBoundaries(g).then(() => { if (dialog?.open && input.value) update(); });
+  void loadShopTemplates(g).then(() => { if (dialog?.open && input.value) update(); });
 }
 
 function otherDialogOpen() {

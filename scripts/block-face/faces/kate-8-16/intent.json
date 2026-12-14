@@ -1,0 +1,323 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "kate-8-16",
+ "street": "Ten Katestraat",
+ "sources": [
+  {
+   "id": "strip-2023-01-12",
+   "kind": "street-panorama",
+   "capturedAt": "2023-01-12",
+   "image": "staging/block-face/kate-8-16/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Ten Katestraat 8-16: 16-10 three 1916 brick houses with bracketed cornice, centre balconies, pointed brick dormers; 8 three-part former school/corner complex."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012110457",
+   "slug": "kate-110457",
+   "address": "Ten Katestraat 14-16",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ten Katestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "bayWidths": [0.85, 1.0, 1.45],
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.0],
+      "balconies": {
+       "storeys": [2, 3],
+       "bays": [1],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "dormers": 1,
+      "dormerStyle": "pointed",
+      "dormerBody": "brick",
+      "dormerAt": [{"from": 0.25, "to": 0.55}],
+      "dormerWindow": {"light": 0.85, "apron": 0.35, "tall": 1.05},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#202220",
+       "fascia": true,
+       "fasciaColour": "#202220",
+       "residentialDoor": {"side": "right", "colour": "#181a18"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#241f1e",
+     "frame": "#efeee8",
+     "door": "#1c1e1c",
+     "stone": "#e6e2d8",
+     "cornice": "#e4e0d6"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "bar",
+    "name": "Bar Centraal",
+    "category": "amenity=bar",
+    "osm": {"type": "node", "id": 2809208207, "name": "Bar Centraal"},
+    "bag": ["winkelfunctie", "bijeenkomstfunctie"],
+    "photoDate": "2023-01-12",
+    "agreement": "osm-and-photo",
+    "note": "strip 2023-01-12: dark charcoal bar storefront left, house door right"
+   },
+   "rhythm": {
+    "bays": "3 unequal axes (narrow left, balcony centre, wide pair right)",
+    "windowsPerStorey": "ground: storefront + door | 1: 3 | 2: 3 | 3: 3 | roof: 1 pointed dormer",
+    "symmetry": "asymmetric",
+    "groundFloor": "dark storefront left, residential door right",
+    "signage": "dark fascia",
+    "roofline": "bracketed cornice, pointed brick dormer over middle axis",
+    "citation": "strip 2023-01-12 pand 1 (110457)",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012117439",
+   "slug": "kate-117439",
+   "address": "Ten Katestraat 12",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ten Katestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "casement-toplight",
+      "bays": 3,
+      "bayWidths": [0.85, 1.0, 1.35],
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.3, 3.2, 3.0],
+      "balconies": {
+       "storeys": [2, 3],
+       "bays": [1],
+       "style": "stone-console",
+       "rail": "iron"
+      },
+      "dormers": 1,
+      "dormerStyle": "pointed",
+      "dormerBody": "brick",
+      "dormerAt": [{"from": 0.28, "to": 0.58}],
+      "dormerWindow": {"light": 0.85, "apron": 0.35, "tall": 1.05},
+      "partyClip": true,
+      "groundFront": {
+       "kind": "pui",
+       "bays": ["door", "window", "window"],
+       "colour": "#262824"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#1c1817",
+     "frame": "#efeee8",
+     "door": "#1c1e1c",
+     "stone": "#e6e2d8",
+     "cornice": "#e4e0d6"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": ["woonfunctie"],
+    "photoDate": "2023-01-12",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-12: dark timber pui with door left and glazed ground bays"
+   },
+   "rhythm": {
+    "bays": "3 unequal axes (narrow left, balcony centre, wide right)",
+    "windowsPerStorey": "ground: door + 2 | 1: 3 | 2: 3 | 3: 3 | roof: 1 pointed dormer",
+    "symmetry": "asymmetric",
+    "groundFloor": "dark timber pui, door left",
+    "signage": "none",
+    "roofline": "bracketed cornice, pointed brick dormer over middle axis",
+    "citation": "strip 2023-01-12 pand 2 (117439)",
+    "photoRows": [3, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012096370",
+   "slug": "kate-096370",
+   "address": "Ten Katestraat 10",
+   "sameAs": "0363100012117439",
+   "overrides": {
+    "fronts": [
+     {
+      "windowSurround": "stone-lintel",
+      "dormerAt": [{"from": 0.28, "to": 0.58}]
+     }
+    ],
+    "palette": {
+     "brick": "#211e1d"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": ["woonfunctie"],
+    "photoDate": "2023-01-12",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-12: dark timber pui with door left, market stall in front"
+   },
+   "rhythm": {
+    "bays": "3 unequal axes (narrow left, balcony centre, wide right)",
+    "windowsPerStorey": "ground: door + 2 | 1: 3 | 2: 3 | 3: 3 | roof: 1 pointed dormer",
+    "symmetry": "asymmetric",
+    "groundFloor": "dark timber pui, door left",
+    "signage": "none",
+    "roofline": "bracketed cornice, pointed brick dormer over middle axis",
+    "citation": "strip 2023-01-12 pand 3 (096370)",
+    "photoRows": [3, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012164456",
+   "slug": "kate-164456",
+   "address": "Ten Katestraat 8",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Ten Katestraat",
+      "share": 0.42,
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "none",
+      "parapet": {"courses": 24, "coping": true},
+      "doorBay": null,
+      "windows": "casement-triple",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [4.4, 4.4, 4.4],
+      "windowSurround": "stone-lintel",
+      "dormers": 0,
+      "partyClip": true,
+      "groundFront": {
+       "kind": "wall",
+       "bays": ["window", "window", "window"]
+      }
+     },
+     {
+      "id": "front1",
+      "street": "Ten Katestraat",
+      "share": 0.25,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "casement-triple",
+      "bays": 2,
+      "bayWidths": [0.65, 1.45],
+      "storeys": 2,
+      "storeyHeights": [4.5, 4.5],
+      "roofFront": "mansard",
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "dormerLights": 4,
+      "dormerAt": [{"from": 0.32, "to": 0.85}],
+      "partyClip": true,
+      "groundFront": {
+       "kind": "wall",
+       "bays": ["window", "window"]
+      }
+     },
+     {
+      "id": "front2",
+      "street": "Ten Katestraat",
+      "share": 0.33,
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "cornice": "none",
+      "doorBay": 0,
+      "windows": "casement-triple",
+      "windowHead": {"kind": "round"},
+      "bays": 1,
+      "storeys": 2,
+      "storeyHeights": [4.6, 5.2],
+      "atticWindows": 1,
+      "atticShape": "arched",
+      "doorArch": {"span": 2.2, "apex": 3.4},
+      "partyClip": true
+     }
+    ],
+    "palette": {
+     "brick": "#1c1918",
+     "frame": "#efeee8",
+     "door": "#1e201e",
+     "stone": "#dedad0",
+     "cornice": "#e2ded4"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": ["woonfunctie", "industriefunctie"],
+    "photoDate": "2023-01-12",
+    "agreement": "bag-only",
+    "note": "strip 2023-01-12: three-part 1915 former school/atelier front, arched entrance right"
+   },
+   "rhythm": {
+    "bays": "3 tall bays left + 2 unequal bays middle + 1 wide arched gable right",
+    "windowsPerStorey": "ground: 3 + 2 + arch | 1: 3 + 2 + 1 | 2: 3 + dormer + 1",
+    "symmetry": "three distinct asymmetrical sections",
+    "groundFloor": "brick wall with tall triple windows and arched portal right",
+    "signage": "none",
+    "roofline": "flat parapet left, bracketed cornice with dormer middle, tall pointed brick gable right",
+    "citation": "strip 2023-01-12 pand 4 (164456)"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [
+   {
+    "pands": ["0363100012110457", "0363100012117439", "0363100012096370"],
+    "trust": "photo",
+    "reference": "0363100012110457",
+    "evidence": "strip 2023-01-12: 16, 12 and 10 share one continuous bracketed cornice at 13.43 m"
+   }
+  ],
+  "measuredEaves": [
+   {"pand": "0363100012164456", "front": "front0", "stripRow": 193, "evidence": "strip 2023-01-12: flat parapet top at 14.8 m"},
+   {"pand": "0363100012164456", "front": "front1", "stripRow": 390, "evidence": "strip 2023-01-12: middle wing cornice at 9.9 m"},
+   {"pand": "0363100012164456", "front": "front2", "stripRow": 320, "evidence": "strip 2023-01-12: gable shoulder at ~11.6 m"}
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "keepSurvey": ["0363100012164456"],
+   "pitchDeg": 68,
+   "evidence": "strip 2023-01-12: 10-16 have steep tiled mansards with dormers behind the 13.43 m cornice; 8 keeps 3DBAG roof"
+  }
+ }
+}

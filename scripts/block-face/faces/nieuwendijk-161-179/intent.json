@@ -1,0 +1,297 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "nieuwendijk-161-179",
+ "street": "Nieuwendijk",
+ "sources": [
+  {
+   "id": "strip-2019-05-10",
+   "kind": "street-panorama",
+   "capturedAt": "2019-05-10",
+   "image": "staging/block-face/nieuwendijk-161-179/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 3,
+  "note": "Nieuwendijk 161-167 (odd): 161 ornate neck gable; 163-167 4-storey cornices with central white pediment dormer on 167."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012179706",
+   "slug": "nieuwendijk-179706",
+   "address": "Nieuwendijk 161",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "neck",
+      "crownRise": 1.85,
+      "crownCap": "pediment",
+      "atticWindows": 1,
+      "gableOrnament": {
+       "wings": "volutes",
+       "finial": "vase"
+      },
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "cross-transom",
+      "bays": 4,
+      "storeys": 3,
+      "storeyHeights": [4.2, 3.2, 3.1],
+      "bands": "storey",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#3a393c",
+       "fascia": true,
+       "fasciaColour": "#3a393c",
+       "head": "round"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4e4844",
+     "wallTint": "measured",
+     "whitePoint": "#a6a29b",
+     "frame": "#b8b4ac",
+     "door": "#222224",
+     "stone": "#c2beb4",
+     "cornice": "#c2beb4"
+    },
+    "roof": {
+     "material": "black-tile",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Farlys",
+    "category": "shop=clothes",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-only",
+    "note": "strip 2019-05-10: dark grey shuttered arched storefront (Farlys in OSM)"
+   },
+   "rhythm": {
+    "bays": "4 narrow axes",
+    "windowsPerStorey": "ground: arched storefront | 1: 4 | 2: 4 | gable: 1",
+    "symmetry": "symmetric 4-bay ornate neck gable",
+    "groundFloor": "arched dark grey storefront",
+    "signage": "fascia",
+    "roofline": "tall pedimented neck gable with stone volutes",
+    "photoRows": [1, 4, 4, 1],
+    "photoGables": 1,
+    "citation": "strip 2019-05-10: 3 storeys, 4 bays, brown brick, ornate neck gable with volute wings"
+   }
+  },
+  {
+   "pandId": "0363100012179705",
+   "slug": "nieuwendijk-179705",
+   "address": "Nieuwendijk 163",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "crownCap": "segmental",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 4,
+      "storeys": 4,
+      "storeyHeights": [3.9, 3.6, 3.4, 3.2],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#49433b",
+       "fascia": true,
+       "fasciaColour": "#49433b"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4c4a46",
+     "wallTint": "measured",
+     "whitePoint": "#a6a9a3",
+     "frame": "#bab8b0",
+     "door": "#242220",
+     "stone": "#bebbb2",
+     "cornice": "#bebbb2"
+    },
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Schouten Juwelier",
+    "category": "shop=jewelry",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-only",
+    "note": "strip 2019-05-10: Dolce e Gelato storefront (Schouten Juwelier in OSM)"
+   },
+   "rhythm": {
+    "bays": "4 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 4 | 2: 4 | 3: 4",
+    "symmetry": "symmetric 4-bay facade with central segmental cornice crest",
+    "groundFloor": "dark storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice with central segmental cap",
+    "photoRows": [1, 4, 4, 4],
+    "photoGables": 0,
+    "citation": "strip 2019-05-10: 4 storeys, 4 bays, brown brick, segmental-capped cornice"
+   }
+  },
+  {
+   "pandId": "0363100012179704",
+   "slug": "nieuwendijk-179704",
+   "address": "Nieuwendijk 165",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 4,
+      "windowShare": 0.72,
+      "storeys": 4,
+      "storeyHeights": [4.2, 3.9, 3.8, 3.6],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#555250",
+       "fascia": true,
+       "fasciaColour": "#555250"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#443d3b",
+     "wallTint": "measured",
+     "whitePoint": "#a8a39d",
+     "frame": "#b4b0a8",
+     "door": "#222020",
+     "stone": "#b4b0a8",
+     "cornice": "#b4b0a8"
+    },
+    "roof": {
+     "material": "bitumen",
+     "source": "front",
+     "form": "flat"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Candle Palace",
+    "category": "shop=gift",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "osm-only",
+    "note": "strip 2019-05-10: ZP Souvenirs storefront (Candle Palace in OSM)"
+   },
+   "rhythm": {
+    "bays": "4 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 4 | 2: 4 | 3: 4",
+    "symmetry": "symmetric 4-bay glazed facade",
+    "groundFloor": "grey shuttered storefront",
+    "signage": "fascia",
+    "roofline": "heavy projecting cornice",
+    "photoRows": [1, 4, 4, 4],
+    "photoGables": 0,
+    "citation": "strip 2019-05-10: 4 storeys, 4 bays, dark brown brick, wide window band"
+   }
+  },
+  {
+   "pandId": "0363100012179703",
+   "slug": "nieuwendijk-179703",
+   "address": "Nieuwendijk 167",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Nieuwendijk",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "two-light",
+      "bays": 3,
+      "windowShare": 0.72,
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.4, 3.2, 3.0],
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {"sill": 0.15, "rise": 1.5, "setback": 0.8},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2d3b54",
+       "fascia": true,
+       "fasciaColour": "#2d3b54"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#504a46",
+     "wallTint": "measured",
+     "whitePoint": "#afb0aa",
+     "frame": "#c4c2bc",
+     "door": "#222428",
+     "stone": "#d2d4d2",
+     "cornice": "#d2d4d2"
+    },
+    "roof": {
+     "material": "slate",
+     "source": "front",
+     "form": "attic",
+     "pitchDeg": 70
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2019-05-10",
+    "agreement": "photo-only",
+    "note": "strip 2019-05-10: active blue storefront (OSM marked vacant)"
+   },
+   "rhythm": {
+    "bays": "3 wide axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3 | roof: 1 dormer",
+    "symmetry": "symmetric 3-bay facade with central dormer",
+    "groundFloor": "dark blue storefront",
+    "signage": "fascia",
+    "roofline": "heavy cornice with 1 central white pediment dormer",
+    "photoRows": [1, 3, 3, 3, 1],
+    "citation": "strip 2019-05-10: 4 storeys, 3 wide bays, brown brick, central white pediment dormer"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012179706", "stripRow": 394, "evidence": "strip 2019-05-10: neck-gable foot above 2nd-floor windows at ~10.5 m"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true
+ }
+}

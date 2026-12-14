@@ -34,8 +34,6 @@ export function archetypeFor(tpl: string, id = ''): string {
   if (/^(sla)$/.test(k) || tpl === 'sla') return 'saladBar';
   if (/^(ekoplaza|odin)/.test(k)) return 'organic';
   if (/^(jamin)/.test(k)) return 'candy';
-  // Asian supermarkets by name (note 171d2e91, Hong Kong, Kinkerstraat; Amsterdam's others): the toko room.
-  if (/^(amazing-oriental|hong-kong|oriental|asia|asian|toko|wah-nam-hong|dun-yong|tjin|kam-yin|sun-ming|lucky-mart|new-king|eko-asia|asian-food)/.test(k) || tpl === 'toko') return 'toko';
   if (/^(rataplan|used-products)/.test(k) || tpl === 'secondHand') return 'thrift';
   if (/^(praxis|gamma|karwei|toolstation|bouwmaat|pontmeyer|technische-unie)/.test(k)) return 'hardware';
   if (/^(intertoys|pipoos)/.test(k)) return 'toys';
@@ -89,21 +87,30 @@ export function archetypeFor(tpl: string, id = ''): string {
   if (/^(episode)$/.test(k)) return 'episode';
   if (/^(anne-and-max)$/.test(k)) return 'anneMax';
   if (/^(burger-king)$/.test(k)) return 'burgerKing';
-  if (/^(kinki)$/.test(k)) return 'kinki';
+  if (/^kinki(-kappers)?$/.test(k)) return 'kinki';
   if (/^(kwantum)$/.test(k)) return 'kwantum';
   if (/^(zuivelhoeve)$/.test(k)) return 'zuivelhoeve';
   if (/^(henri-willig)$/.test(k)) return 'henriWillig';
   if (/^(wok-to-walk)$/.test(k)) return 'wokToWalk';
   if (/^(simon-levelt)$/.test(k)) return 'simonLevelt';
-  if (/^(vlaamsch-broodhuis)$/.test(k)) return 'vlaamschBrood';
+  if (/^vlaamsch-broodhu[iy]s$/.test(k)) return 'vlaamschBrood';
   if (/^(amsterdam-cheese-company)$/.test(k)) return 'amsterdamCheese';
   if (/^(kfc|taco-mundo|halal-fried|johnny-s-burger|kwalitaria|smullers|eazie|julia-s)/.test(k)) return 'fastCasual';
   if (/^(vitaminstore|normal|trekpleister|da)$/.test(k)) return 'drugstore';
-  if (/^(spar-express|shell-select|cafe-bonjour)/.test(k) || tpl === 'minimarket') return 'minimarket';
-  if (['eatery', 'restaurant', 'famHoreca'].includes(tpl)) return 'bistro';
+  if (/^(spar-express|shell-select|cafe-bonjour)/.test(k)) return 'minimarket';
   if (['pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican'].includes(tpl)) return tpl;
+  if (['pizza'].includes(tpl)) return 'pizzeria';
+  if (tpl === 'toko') return 'toko';
+  if (['eatery', 'restaurant', 'famHoreca'].includes(tpl)) return 'bistro';
+  // Asian supermarkets by name (note 171d2e91, Hong Kong, Kinkerstraat; Amsterdam's others): the toko room
+  // (only grocery/market rows, never sit-down restaurants like New King or Oriental City).
+  if (['supermarket', 'minimarket', 'famFood', 'deli', 'organic', 'variety', 'famGoods', ''].includes(tpl)
+    && /^(amazing-oriental|hong-kong|oriental|asia|asian|toko|wah-nam-hong|dun-yong|tjin|kam-yin|sun-ming|lucky-mart|eko-asia|asian-food)/.test(k)) return 'toko';
+  if (tpl === 'minimarket') return 'minimarket';
+  if (['famFood'].includes(tpl)) return 'deli';
+  if (tpl === 'snackbar') return 'snackbar';
   if (['chemist', 'drugstore', 'etos', 'kruidvat'].includes(tpl)) return 'drugstore';
-  if (['fastFood', 'snackbar', 'takeaway', 'mcdonalds'].includes(tpl)) return 'fastCasual';
+  if (['fastFood', 'takeaway', 'mcdonalds'].includes(tpl)) return 'fastCasual';
   if (['sportsShop'].includes(tpl)) return 'sports';
   return tpl;
 }
@@ -111,7 +118,38 @@ export function archetypeFor(tpl: string, id = ''): string {
 /** Per-archetype room atmosphere with generative seeded variations (variant 0..3) so generic city stores never look identical! */
 export function roomThemeFor(arch: string, v = 0): RoomTheme {
   const vi = ((v | 0) % 4 + 4) % 4;
-  if (arch === 'office') return { wall: 0xeeeeea, wainscot: 0xd8d8d2, floor: 0x8c8478, floorStyle: 'wood', light: 0xf8faff, intensity: 2.9, frame: 0x2c3a4e };
+  if (arch === 'office') {
+    const ofs = [
+      { wall: 0xeeeeea, wainscot: 0xd8d8d2, floor: 0x8c8478, floorStyle: 'wood', light: 0xf8faff, intensity: 2.9, frame: 0x2c3a4e },
+      { wall: 0xf2ede4, wainscot: 0x2c3a4e, floor: 0x8a6c4e, floorStyle: 'herringbone', light: 0xf6f9ff, intensity: 2.9, frame: 0x243042 },
+      { wall: 0xe8ece8, wainscot: 0x4e5c56, floor: 0x7c7870, floorStyle: 'wood', light: 0xf4faf8, intensity: 2.9, frame: 0x2a3632 },
+      { wall: 0xeae8e4, wainscot: 0x424448, floor: 0x9c8264, floorStyle: 'wood', light: 0xf8faff, intensity: 2.9, frame: 0x222428 },
+    ];
+    return ofs[vi];
+  }
+  if (arch === 'garage') {
+    const gs = [
+      { wall: 0xdce0e4, wainscot: 0x2c3036, floor: 0x62666c, floorStyle: 'tile', light: 0xf0f6ff, intensity: 2.9, frame: 0x282c32 },
+      { wall: 0xe6e4de, wainscot: 0x1e4c8a, floor: 0x6c7074, floorStyle: 'tile', light: 0xf4f8ff, intensity: 2.9, frame: 0x1e4c8a },
+      { wall: 0xe6e8ea, wainscot: 0xb82424, floor: 0x5a5e64, floorStyle: 'tile', light: 0xf2f6fc, intensity: 2.9, frame: 0x22262c },
+      { wall: 0xe4dfd4, wainscot: 0x344a3c, floor: 0x6a6c68, floorStyle: 'tile', light: 0xf6f6ec, intensity: 2.8, frame: 0x2a302c },
+    ];
+    return gs[vi];
+  }
+  if (arch === 'practice') {
+    const ps = [
+      { wall: 0xedf4f2, wainscot: 0x1f6e6a, floor: 0xa88c68, floorStyle: 'wood', light: 0xf4fcfa, intensity: 2.8, frame: 0x1f6e6a, blade: { hex: 0x1f6e6a, glyph: 'cross' } },
+      { wall: 0xf4f2ec, wainscot: 0x4a6c82, floor: 0xb49670, floorStyle: 'wood', light: 0xf8faf6, intensity: 2.8, frame: 0x365264, blade: { hex: 0x365264, glyph: 'cross' } },
+      { wall: 0xe8efe8, wainscot: 0x5c7a64, floor: 0xc2a882, floorStyle: 'wood', light: 0xf4fff6, intensity: 2.8, frame: 0x3a5442, blade: { hex: 0x3a5442, glyph: 'cross' } },
+      { wall: 0xf2ece2, wainscot: 0x8c705c, floor: 0x9e805e, floorStyle: 'wood', light: 0xfff8ec, intensity: 2.8, frame: 0x4e4238, blade: { hex: 0x4e4238, glyph: 'cross' } },
+    ];
+    return ps[vi];
+  }
+  if (arch === 'estateAgent') return { wall: 0xf4f3ef, wainscot: 0x1f2f52, floor: 0x9c805e, floorStyle: 'herringbone', light: 0xf8faff, intensity: 3.0, frame: 0x1f2f52 };
+  if (arch === 'travelAgency') return { wall: 0xf0f4f8, wainscot: 0x1f5fa8, floor: 0xb69c78, floorStyle: 'wood', light: 0xfff8ec, intensity: 3.0, frame: 0x1f5fa8, awning: ['#1f5fa8', '#f6f4ee'] };
+  if (arch === 'copyShop') return { wall: 0xf4f4f2, wainscot: 0xc8202a, floor: 0xb8bcc0, floorStyle: 'tile', light: 0xf8fcff, intensity: 3.0, frame: 0x24262a };
+  if (arch === 'locksmith') return { wall: 0xeae6dc, wainscot: 0x26282c, floor: 0x74767a, floorStyle: 'tile', light: 0xfff4d4, intensity: 2.9, frame: 0xf2c419 };
+  if (arch === 'snackbar') return { wall: 0xf4efe4, wainscot: 0x1e2024, floor: 0x6c6862, floorStyle: 'checker', light: 0xffe8b0, intensity: 3.0, frame: 0x1e2024, awning: ['#1e2024', '#f2d16b'], blade: { hex: 0x1e2024, glyph: 'patat' } };
   if (arch === 'lighting') return { wall: 0x4a4540, wainscot: 0x2c2926, floor: 0x6a5a48, floorStyle: 'wood', light: 0xffe0a8, intensity: 3.2, frame: 0x26231f };
   if (arch === 'appliance') return { wall: 0xf0f2f4, wainscot: 0xd8dcdf, floor: 0xb4b8bc, floorStyle: 'tile', light: 0xf6faff, intensity: 3.0, frame: 0x1d5fb4 };
   if (arch === 'bistro') {
@@ -281,11 +319,25 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
   if (arch === 'saladBar') return { wall: 0xf4f6f2, wainscot: 0xa4bc9e, floor: 0xd2c4aa, floorStyle: 'wood', light: 0xf8fff4, intensity: 3.0, frame: 0x2c4834, blade: { hex: 0x3a6e44, glyph: 'sla' } };
   if (arch === 'organic') return { wall: 0xeee6d6, wainscot: 0x7c5a38, floor: 0x826242, floorStyle: 'wood', light: 0xffecc0, intensity: 2.9, frame: 0x22462e, awning: ['#2a5e3a', '#f4efe2'], blade: { hex: 0x3a7c3c, glyph: 'eko' } };
   if (arch === 'candy') return { wall: 0xf8dce6, wainscot: 0xe88cb0, floor: 0xeae2d8, floorStyle: 'tile', light: 0xfff4e0, intensity: 3.1, frame: 0xd83278, awning: ['#e84a8a', '#ffffff'] };
-  if (['cafe', 'coffeeBar', 'pancake'].includes(arch)) return { wall: 0x6b4e38, wainscot: 0x3b2618, floor: 0x523926, floorStyle: 'wood', light: 0xffc87a, intensity: 2.9, frame: 0x22201e, awning: ['#243a2e', '#f2e8d4'] };
   if (arch === 'thrift') return { wall: 0xeee6d6, wainscot: 0x6c8c4c, floor: 0x9c8264, floorStyle: 'wood', light: 0xfff0cc, intensity: 2.9, frame: 0x2e5830, awning: ['#548c3c', '#f4a824'], blade: { hex: 0x2e5830, glyph: 'vintage' } };
-  if (arch === 'minimarket') return { wall: 0xf2eee4, wainscot: 0x2e6440, floor: 0xb6b2aa, floorStyle: 'tile', light: 0xfff8e6, intensity: 3.0, frame: 0x1e3828, awning: ['#2e6e3e', '#f4c828'] };
-  if (arch === 'bistro') return { wall: 0xebd9c4, wainscot: 0x425c4c, floor: 0x7c5a3e, floorStyle: 'wood', light: 0xffd288, intensity: 2.9, frame: 0x24343c, awning: ['#2c4252', '#f4ece0'] };
-  if (arch === 'coffeeshop') return { wall: 0x263c30, wainscot: 0x1a2820, floor: 0x463222, floorStyle: 'wood', light: 0xffb860, intensity: 2.8, frame: 0x1a2c22, awning: ['#1e4c2e', '#d8a434'] };
+  if (arch === 'minimarket') {
+    const ms = [
+      { wall: 0xf2eee4, wainscot: 0x2e6440, floor: 0xb6b2aa, floorStyle: 'tile', light: 0xfff8e6, intensity: 3.0, frame: 0x1e3828, awning: ['#2e6e3e', '#f4c828'] },
+      { wall: 0xf4f0e8, wainscot: 0xb82824, floor: 0xc2beb6, floorStyle: 'tile', light: 0xfff6e2, intensity: 3.0, frame: 0x8c201c, awning: ['#c82824', '#f6f2e8'] },
+      { wall: 0xf0f4f8, wainscot: 0x1e4c8c, floor: 0xbac0c8, floorStyle: 'tile', light: 0xf6faff, intensity: 3.0, frame: 0x1a3c70, awning: ['#1e4c8c', '#ffffff'] },
+      { wall: 0xf0ece2, wainscot: 0x363c42, floor: 0xb2aea6, floorStyle: 'tile', light: 0xfff6e0, intensity: 3.0, frame: 0x262a2e, awning: ['#2c3036', '#f2b824'] },
+    ];
+    return ms[vi];
+  }
+  if (arch === 'coffeeshop') {
+    const cs = [
+      { wall: 0x263c30, wainscot: 0x1a2820, floor: 0x463222, floorStyle: 'wood', light: 0xffb860, intensity: 2.8, frame: 0x1a2c22, awning: ['#1e4c2e', '#d8a434'] },
+      { wall: 0x3c2026, wainscot: 0x241216, floor: 0x483224, floorStyle: 'wood', light: 0xffb868, intensity: 2.8, frame: 0x281418, awning: ['#5c1c24', '#e8b848'] },
+      { wall: 0x222c3c, wainscot: 0x161c28, floor: 0x423024, floorStyle: 'wood', light: 0xffc06c, intensity: 2.8, frame: 0x1a2230, awning: ['#20324c', '#e2b248'] },
+      { wall: 0x3a2e22, wainscot: 0x223828, floor: 0x4c3624, floorStyle: 'wood', light: 0xffbe64, intensity: 2.8, frame: 0x1c2c20, awning: ['#224830', '#e8d8b8'] },
+    ];
+    return cs[vi];
+  }
   if (arch === 'brownBar') {
     const bb = [
       { wall: 0x4c301e, wainscot: 0x26160c, floor: 0x382416, floorStyle: 'wood', light: 0xffb45c, intensity: 2.9, frame: 0x1b3626, awning: ['#5c1c20', '#e8d8bc'], blade: { hex: 0xc8962e, glyph: 'beer' } },
@@ -295,24 +347,46 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
     ];
     return bb[vi];
   }
-  if (['pizzeria'].includes(arch)) return { wall: 0xd4b088, wainscot: 0x743620, floor: 0x7c5038, floorStyle: 'tile', light: 0xffbe68, intensity: 2.9, frame: 0x222832, awning: ['#b82824', '#f4efe6'], blade: { hex: 0xb82824, glyph: 'pizza' } };
+  if (arch === 'pizzeria') {
+    const pz = [
+      { wall: 0xd4b088, wainscot: 0x743620, floor: 0x7c5038, floorStyle: 'tile', light: 0xffbe68, intensity: 2.9, frame: 0x222832, awning: ['#b82824', '#f4efe6'], blade: { hex: 0xb82824, glyph: 'pizza' } },
+      { wall: 0xf2eadc, wainscot: 0x244c34, floor: 0x6e5440, floorStyle: 'tile', light: 0xffcc78, intensity: 2.9, frame: 0x1e3828, awning: ['#245238', '#f6f0e4'], blade: { hex: 0x244c34, glyph: 'pizza' } },
+      { wall: 0xe6d6be, wainscot: 0x8c2824, floor: 0x7c5a42, floorStyle: 'checker', light: 0xffc670, intensity: 2.9, frame: 0x2c201c, awning: ['#9c2420', '#f4ece0'], blade: { hex: 0x8c2824, glyph: 'pizza' } },
+      { wall: 0xe8dfd0, wainscot: 0x36383e, floor: 0x6c523c, floorStyle: 'wood', light: 0xffc874, intensity: 2.9, frame: 0x26282e, awning: ['#2c3038', '#f4ead8'], blade: { hex: 0x2c3038, glyph: 'pizza' } },
+    ];
+    return pz[vi];
+  }
   if (arch === 'toko') return { wall: 0xf0dec0, wainscot: 0x8c281c, floor: 0x866242, floorStyle: 'tile', light: 0xffd080, intensity: 3.0, frame: 0x6e1c14, awning: ['#b8241c', '#f4c430'] };
-  if (arch === 'doner') return { wall: 0xefe2cc, wainscot: 0x9e3e26, floor: 0x948674, floorStyle: 'tile', light: 0xffe2a8, intensity: 2.9, frame: 0x282422, awning: ['#b83220', '#f6e8cc'] };
+  if (arch === 'doner') {
+    const ds = [
+      { wall: 0xefe2cc, wainscot: 0x9e3e26, floor: 0x948674, floorStyle: 'tile', light: 0xffe2a8, intensity: 2.9, frame: 0x282422, awning: ['#b83220', '#f6e8cc'] },
+      { wall: 0xf4eee6, wainscot: 0xb82820, floor: 0x8c8882, floorStyle: 'tile', light: 0xffe6b4, intensity: 2.9, frame: 0x222428, awning: ['#c82820', '#ffffff'] },
+      { wall: 0xf0e6d4, wainscot: 0x1e5c68, floor: 0x908474, floorStyle: 'tile', light: 0xffe4ae, intensity: 2.9, frame: 0x1c3e46, awning: ['#1e5c68', '#f6eee0'] },
+      { wall: 0xebe0ce, wainscot: 0x2c2e32, floor: 0x82786e, floorStyle: 'tile', light: 0xffdfa2, intensity: 2.9, frame: 0x202226, awning: ['#2c2e32', '#e8a830'] },
+    ];
+    return ds[vi];
+  }
   if (['liquor', 'wineShop'].includes(arch)) return { wall: 0xe8dcc8, wainscot: 0x5c3c24, floor: 0x6e5038, floorStyle: 'wood', light: 0xffe2a8, intensity: 2.9, frame: 0x28201c, awning: ['#6e1e28', '#f2e8d8'] };
   if (['cheese'].includes(arch)) return { wall: 0xe6d2a4, wainscot: 0x6b4728, floor: 0x7c5438, floorStyle: 'tile', light: 0xffd274, intensity: 3.0, frame: 0x1e3828, awning: ['#c89420', '#f8f0d8'] };
-  if (['bakery', 'turkishBakery'].includes(arch)) return { wall: 0xe6d4b6, wainscot: 0x7c5230, floor: 0x825a3c, floorStyle: 'wood', light: 0xffd484, intensity: 2.9, frame: 0x243a2a, awning: ['#8c3c24', '#f4ead6'] };
   if (['gelato'].includes(arch)) return { wall: 0xf6ece0, wainscot: 0x9ec4c8, floor: 0xd6cfc2, floorStyle: 'tile', light: 0xfff2d8, intensity: 2.9, frame: 0xe4dcd0, awning: ['#e85a8c', '#ffffff'], blade: { hex: 0xe85a8c, glyph: 'cone' } };
   if (['donuts'].includes(arch)) return { wall: 0xf6ece0, wainscot: 0xf2b8c8, floor: 0xd6cfc2, floorStyle: 'tile', light: 0xfff2d8, intensity: 2.9, frame: 0xe4dcd0, awning: ['#e85a8c', '#ffffff'], blade: { hex: 0xe86420, glyph: 'dd' } };
   if (['nuts'].includes(arch)) return { wall: 0xeadac0, wainscot: 0x5c3c22, floor: 0x6c4c30, floorStyle: 'wood', light: 0xffd890, intensity: 2.9, frame: 0x3a2618, awning: ['#7a4822', '#f4ead8'] };
   if (['cosmetics'].includes(arch)) return { wall: 0x1e1b1a, wainscot: 0x141211, floor: 0x2c2826, floorStyle: 'tile', light: 0xffcf88, intensity: 2.6, frame: 0x18181a };
   if (['optician', 'opticien'].includes(arch)) return { wall: 0xece6dc, wainscot: 0xd0c6b6, floor: 0xb69c78, floorStyle: 'wood', light: 0xfff6e4, intensity: 2.9, frame: 0x24282c };
-  if (['jeweller'].includes(arch)) return { wall: 0x262c38, wainscot: 0x181c26, floor: 0x4c443c, floorStyle: 'wood', light: 0xffe8b8, intensity: 3.0, frame: 0x1a1e26 };
+  if (arch === 'jeweller') {
+    const jw = [
+      { wall: 0x262c38, wainscot: 0x181c26, floor: 0x4c443c, floorStyle: 'wood', light: 0xffe8b8, intensity: 3.0, frame: 0x1a1e26 },
+      { wall: 0xeee6da, wainscot: 0x3c2c22, floor: 0x765a40, floorStyle: 'herringbone', light: 0xfff0c8, intensity: 3.0, frame: 0x2c221a },
+      { wall: 0x1e342c, wainscot: 0x12221c, floor: 0x524438, floorStyle: 'wood', light: 0xffe6b0, intensity: 3.0, frame: 0x182822 },
+      { wall: 0x341c24, wainscot: 0x201016, floor: 0x4e3c34, floorStyle: 'wood', light: 0xffe4b0, intensity: 3.0, frame: 0x221418 },
+    ];
+    return jw[vi];
+  }
   if (['luggage'].includes(arch)) return { wall: 0xe8e4dc, wainscot: 0x2c3038, floor: 0x6e6a64, floorStyle: 'tile', light: 0xfff4e4, intensity: 2.9, frame: 0x1e2228 };
-  if (['clothes', 'boutique', 'shoes', 'secondHand'].includes(arch)) return { wall: 0xe8dfd2, wainscot: 0xc8beae, floor: 0x9c8264, floorStyle: 'wood', light: 0xffe8c4, intensity: 2.7, frame: 0x242426 };
+  if (arch === 'secondHand') return { wall: 0xe8dfd2, wainscot: 0xc8beae, floor: 0x9c8264, floorStyle: 'wood', light: 0xffe8c4, intensity: 2.7, frame: 0x242426 };
   if (['sports'].includes(arch)) return { wall: 0xeef2f6, wainscot: 0x0082c3, floor: 0x7c828a, floorStyle: 'tile', light: 0xf4faff, intensity: 2.9, frame: 0x006298 };
-  if (['books', 'bestseller', 'tobacco', 'souvenir', 'smartshop'].includes(arch)) return { wall: 0x6e4e34, wainscot: 0x442d1c, floor: 0x5a402a, floorStyle: 'wood', light: 0xffd28c, intensity: 2.7, frame: 0x223628 };
-  if (['hairdresser', 'beautySalon', 'tattoo'].includes(arch)) return { wall: 0x443e3a, wainscot: 0x262220, floor: 0x3a3634, floorStyle: 'wood', light: 0xffe4bc, intensity: 2.6, frame: 0x222020 };
-  if (['florist', 'greengrocer', 'sla'].includes(arch)) return { wall: 0xcfd6c6, wainscot: 0x6c543c, floor: 0x7c766c, floorStyle: 'tile', light: 0xfff4dc, intensity: 2.8, frame: 0x1f3d2b, awning: ['#2f6840', '#f4efe2'] };
+  if (arch === 'smartshop') return { wall: 0x6e4e34, wainscot: 0x442d1c, floor: 0x5a402a, floorStyle: 'wood', light: 0xffd28c, intensity: 2.7, frame: 0x223628 };
+  if (arch === 'sla') return { wall: 0xcfd6c6, wainscot: 0x6c543c, floor: 0x7c766c, floorStyle: 'tile', light: 0xfff4dc, intensity: 2.8, frame: 0x1f3d2b, awning: ['#2f6840', '#f4efe2'] };
   if (['hardware'].includes(arch)) return { wall: 0xdcdad4, wainscot: 0x4a4c50, floor: 0x8e8c86, floorStyle: 'tile', light: 0xf4f8ff, intensity: 2.7, frame: 0x2e3238, blade: { hex: 0xf4c818, glyph: 'verf' } };
   if (arch === 'chocolatier') return { wall: 0x5c3a28, wainscot: 0x2e1810, floor: 0x7c5a3e, floorStyle: 'checker', light: 0xffd284, intensity: 3.1, frame: 0x3a241a, awning: ['#3c2216', '#f2e4cc'], blade: { hex: 0x3a2218, glyph: 'choco' } };
   if (arch === 'deli') return { wall: 0xefe7d6, wainscot: 0x3e523a, floor: 0x8c6c4a, floorStyle: 'herringbone', light: 0xffe4a8, intensity: 2.9, frame: 0x2a3828, awning: ['#3e523a', '#f4ece0'], blade: { hex: 0x2e4830, glyph: 'deli' } };
@@ -321,10 +395,34 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
   if (arch === 'petShop' || arch === 'petshop') return { wall: 0xebf2ee, wainscot: 0x264844, floor: 0xb8a286, floorStyle: 'wood', light: 0xf4fcff, intensity: 2.9, frame: 0x264844, blade: { hex: 0x264844, glyph: 'dier' } };
   if (arch === 'stationery') return { wall: 0xf2ece0, wainscot: 0x223048, floor: 0x9c7c58, floorStyle: 'herringbone', light: 0xffecc4, intensity: 2.9, frame: 0x283854, blade: { hex: 0x223048, glyph: 'papier' } };
   if (arch === 'tailor') return { wall: 0xe6dfd2, wainscot: 0x242e3c, floor: 0x6e523a, floorStyle: 'herringbone', light: 0xffe4b0, intensity: 3.0, frame: 0x2b3648, blade: { hex: 0x243044, glyph: 'maat' } };
-  if (arch === 'fitness') return { wall: 0xe6e8ec, wainscot: 0x26282e, floor: 0x34363a, floorStyle: 'tile', light: 0xf4f8ff, intensity: 3.0, frame: 0x2c3038, blade: { hex: 0xc82828, glyph: 'gym' } };
-  if (arch === 'hotel') return { wall: 0xeae0d0, wainscot: 0x423022, floor: 0x7c583a, floorStyle: 'herringbone', light: 0xffdc94, intensity: 3.2, frame: 0x342820, blade: { hex: 0x2a241e, glyph: 'hotel' } };
+  if (arch === 'fitness') {
+    const ft = [
+      { wall: 0xe6e8ec, wainscot: 0x26282e, floor: 0x34363a, floorStyle: 'tile', light: 0xf4f8ff, intensity: 3.0, frame: 0x2c3038, blade: { hex: 0xc82828, glyph: 'gym' } },
+      { wall: 0xdce2ea, wainscot: 0x1e385c, floor: 0x32363c, floorStyle: 'tile', light: 0xf2f6ff, intensity: 3.0, frame: 0x1e2838, blade: { hex: 0x1e4c9a, glyph: 'gym' } },
+      { wall: 0xf0ebe2, wainscot: 0x8a745c, floor: 0xa68c6a, floorStyle: 'wood', light: 0xfff4e0, intensity: 2.9, frame: 0x3a322a, blade: { hex: 0x3a322a, glyph: 'gym' } },
+      { wall: 0xe4e6ea, wainscot: 0x2c2e34, floor: 0x3a3c42, floorStyle: 'tile', light: 0xf6faff, intensity: 3.0, frame: 0x24262c, blade: { hex: 0xe86418, glyph: 'gym' } },
+    ];
+    return ft[vi];
+  }
+  if (arch === 'hotel') {
+    const ht = [
+      { wall: 0xeae0d0, wainscot: 0x423022, floor: 0x7c583a, floorStyle: 'herringbone', light: 0xffdc94, intensity: 3.2, frame: 0x342820, blade: { hex: 0x2a241e, glyph: 'hotel' } },
+      { wall: 0xe4e8e0, wainscot: 0x203c32, floor: 0x6c5238, floorStyle: 'herringbone', light: 0xffe0a0, intensity: 3.1, frame: 0x1c3028, blade: { hex: 0x203c32, glyph: 'hotel' } },
+      { wall: 0xe8e4dc, wainscot: 0x222c40, floor: 0x785c40, floorStyle: 'wood', light: 0xffe2a8, intensity: 3.1, frame: 0x1e2638, blade: { hex: 0x222c40, glyph: 'hotel' } },
+      { wall: 0xede2d4, wainscot: 0x521e24, floor: 0x624630, floorStyle: 'herringbone', light: 0xffd890, intensity: 3.1, frame: 0x3a181c, blade: { hex: 0x521e24, glyph: 'hotel' } },
+    ];
+    return ht[vi];
+  }
   if (arch === 'cocktailBar') return { wall: 0x261e2c, wainscot: 0x181422, floor: 0x2c2224, floorStyle: 'checker', light: 0xff9850, intensity: 3.1, frame: 0x2e263c, blade: { hex: 0x8c2458, glyph: 'bar' } };
-  if (arch === 'dentalClinic') return { wall: 0xeef5f4, wainscot: 0xc4dcd8, floor: 0xc8d0d2, floorStyle: 'tile', light: 0xf4fcff, intensity: 2.6, frame: 0x2a585c, blade: { hex: 0x2a585c, glyph: 'cross' } };
+  if (arch === 'dentalClinic') {
+    const dc = [
+      { wall: 0xeef5f4, wainscot: 0xc4dcd8, floor: 0xc8d0d2, floorStyle: 'tile', light: 0xf4fcff, intensity: 2.6, frame: 0x2a585c, blade: { hex: 0x2a585c, glyph: 'cross' } },
+      { wall: 0xf2f4f6, wainscot: 0x486e88, floor: 0xc4c8cc, floorStyle: 'tile', light: 0xf6faff, intensity: 2.7, frame: 0x2c4a60, blade: { hex: 0x2c4a60, glyph: 'cross' } },
+      { wall: 0xf0f6f2, wainscot: 0x74a494, floor: 0xb49c7c, floorStyle: 'wood', light: 0xf8fffc, intensity: 2.7, frame: 0x2c5648, blade: { hex: 0x2c5648, glyph: 'cross' } },
+      { wall: 0xf4f6f8, wainscot: 0x4a5258, floor: 0xd0d4d8, floorStyle: 'tile', light: 0xf8fcff, intensity: 2.7, frame: 0x282e34, blade: { hex: 0x282e34, glyph: 'cross' } },
+    ];
+    return dc[vi];
+  }
   if (arch === 'veterinary') return { wall: 0xedf4f0, wainscot: 0x2c4e42, floor: 0xc4ccc8, floorStyle: 'tile', light: 0xf4fcff, intensity: 2.7, frame: 0x2c4e42, blade: { hex: 0x2c4e42, glyph: 'cross' } };
   if (arch === 'frites') return { wall: 0xf6efe0, wainscot: 0xd62428, floor: 0x4a4642, floorStyle: 'checker', light: 0xffe8a8, intensity: 3.0, frame: 0x2c2a2c, awning: ['#d62428', '#f6c818'], blade: { hex: 0xd62428, glyph: 'patat' } };
   if (arch === 'waffle') return { wall: 0xf8eae6, wainscot: 0xd85880, floor: 0x9c7c58, floorStyle: 'herringbone', light: 0xffe0b0, intensity: 3.0, frame: 0x462834, awning: ['#e85888', '#fff4e8'], blade: { hex: 0xe85888, glyph: 'wafel' } };
@@ -335,11 +433,27 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
   if (['butcher'].includes(arch)) return { wall: 0xf0ece4, wainscot: 0xd8d0c4, floor: 0xc2c8cc, floorStyle: 'tile', light: 0xfff4e0, intensity: 2.8, frame: 0x1c2c52, awning: ['#b82824', '#ffffff'] };
   if (['fishmonger'].includes(arch)) return { wall: 0xebf2f6, wainscot: 0x1e5282, floor: 0xbac6d0, floorStyle: 'tile', light: 0xf4fbff, intensity: 2.9, frame: 0x1a385c, awning: ['#1e5890', '#ffffff'], blade: { hex: 0x1e5890, glyph: 'vis' } };
   if (['laundry'].includes(arch)) return { wall: 0xeef4f8, wainscot: 0x3a78a8, floor: 0xc4ccd2, floorStyle: 'tile', light: 0xf4faff, intensity: 2.9, frame: 0x264868, blade: { hex: 0x2878b8, glyph: 'was' } };
-  if (['telecom', 'phone', 'electronics', 'gallery', 'exchange', 'moneyTransfer', 'famServices'].includes(arch)) return { wall: 0xeae8e4, wainscot: 0xd4d2cc, floor: 0xb8b2a6, floorStyle: 'tile', light: 0xf6f8fc, intensity: 2.7, frame: 0x22262c, blade: arch === 'gallery' ? { hex: 0x1c1e20, glyph: 'kunst' } : undefined };
+  if (arch === 'gallery') {
+    const gl = [
+      { wall: 0xeae8e4, wainscot: 0xd4d2cc, floor: 0xb8b2a6, floorStyle: 'tile', light: 0xf6f8fc, intensity: 2.8, frame: 0x22262c, blade: { hex: 0x1c1e20, glyph: 'kunst' } },
+      { wall: 0xf4f2ec, wainscot: 0xe2ded6, floor: 0xa68c6a, floorStyle: 'herringbone', light: 0xfff8ee, intensity: 2.9, frame: 0x262422, blade: { hex: 0x262422, glyph: 'kunst' } },
+      { wall: 0xdce0e4, wainscot: 0x484c52, floor: 0x888c90, floorStyle: 'tile', light: 0xf4f8fc, intensity: 2.8, frame: 0x1e2024, blade: { hex: 0x1e2024, glyph: 'kunst' } },
+      { wall: 0xe8e4d8, wainscot: 0x3c4a3e, floor: 0xb2a896, floorStyle: 'tile', light: 0xfff6e6, intensity: 2.8, frame: 0x242c24, blade: { hex: 0x242c24, glyph: 'kunst' } },
+    ];
+    return gl[vi];
+  }
+  if (['telecom', 'phone', 'electronics', 'exchange', 'moneyTransfer', 'famServices'].includes(arch)) return { wall: 0xeae8e4, wainscot: 0xd4d2cc, floor: 0xb8b2a6, floorStyle: 'tile', light: 0xf6f8fc, intensity: 2.7, frame: 0x22262c };
   if (['redLight'].includes(arch)) return { wall: 0x280c12, wainscot: 0x1a060a, floor: 0x2a1418, floorStyle: 'wood', light: 0xff2a4a, intensity: 3.4, frame: 0x261216 };
   if (['vacant'].includes(arch)) return { wall: 0x9a8870, wainscot: 0x7c6c56, floor: 0x6c6256, floorStyle: 'wood', light: 0xd8d2c8, intensity: 1.4, frame: 0x383430 };
-  if (['furnishing', 'homeShop', 'variety', 'famGoods'].includes(arch)) return { wall: 0xeee6da, wainscot: 0xd8ccb8, floor: 0x9c7e5e, floorStyle: 'wood', light: 0xffe4b0, intensity: 2.9, frame: 0x262422, awning: ['#3c4a42', '#f4ede2'] };
-  if (arch === 'bike') return { wall: 0xdfd8cc, wainscot: 0x323438, floor: 0x6e6a64, floorStyle: 'tile', light: 0xfff2d8, intensity: 2.9, frame: 0x1e1e20, awning: ['#1e2226', '#e8e4dc'], blade: { hex: 0x202428, glyph: 'bike' } };
+  if (arch === 'bike') {
+    const bk = [
+      { wall: 0xdfd8cc, wainscot: 0x323438, floor: 0x6e6a64, floorStyle: 'tile', light: 0xfff2d8, intensity: 2.9, frame: 0x1e1e20, awning: ['#1e2226', '#e8e4dc'], blade: { hex: 0x202428, glyph: 'bike' } },
+      { wall: 0xe6e4da, wainscot: 0x1f4232, floor: 0x6a645c, floorStyle: 'tile', light: 0xfff0d0, intensity: 2.9, frame: 0x1b3628, awning: ['#1f4232', '#f2ece0'], blade: { hex: 0x1f4232, glyph: 'bike' } },
+      { wall: 0xe4dcd0, wainscot: 0x223850, floor: 0x62666c, floorStyle: 'tile', light: 0xf4f8ff, intensity: 2.9, frame: 0x1e2c3e, awning: ['#223850', '#f4f0e8'], blade: { hex: 0x223850, glyph: 'bike' } },
+      { wall: 0xebe2d2, wainscot: 0x5c3c24, floor: 0x7c6248, floorStyle: 'wood', light: 0xffecc4, intensity: 2.9, frame: 0x38281c, awning: ['#8c3824', '#f4ece0'], blade: { hex: 0x38281c, glyph: 'bike' } },
+    ];
+    return bk[vi];
+  }
   if (arch === 'duck') return { wall: 0xd8eef6, wainscot: 0xf6c915, floor: 0x9c7c58, floorStyle: 'wood', light: 0xfff4d4, intensity: 2.9, frame: 0x1e2228, awning: ['#f6c915', '#ffffff'] };
   if (arch === 'kruidvat') return { wall: 0xf4ece0, wainscot: 0xd61f26, floor: 0xd8cec0, floorStyle: 'tile', light: 0xffe8c0, intensity: 3.1, frame: 0x2a2c30, blade: { hex: 0xd61f26, glyph: 'kv' } };
   if (arch === 'etos') return { wall: 0xf4eee6, wainscot: 0x262628, floor: 0xd0c8be, floorStyle: 'tile', light: 0xffe4b4, intensity: 3.0, frame: 0x1e1e20, blade: { hex: 0x1e1e20, glyph: 'etos' } };

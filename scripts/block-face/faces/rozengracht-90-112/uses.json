@@ -2,25 +2,9 @@
  "street": "Rozengracht",
  "sources": {
   "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
-  "osm": "OpenStreetMap via Overpass, fetched 2026-10-29T22:12:46.265Z (ODbL)"
+  "osm": "OpenStreetMap via Overpass (face cache), fetched 2026-10-29T22:12:46.265Z (ODbL)"
  },
  "pands": [
-  {
-   "pandId": "0363100012174167",
-   "addresses": [
-    "Rozengracht 112"
-   ],
-   "groundUnits": [
-    {
-     "address": "Rozengracht 112-H",
-     "use": "winkelfunctie",
-     "areaM2": 1,
-     "bagId": "0363010000947455"
-    }
-   ],
-   "units": 4,
-   "osm": []
-  },
   {
    "pandId": "0363100012174168",
    "addresses": [
@@ -32,6 +16,12 @@
     "Rozengracht 110"
    ],
    "groundUnits": [
+    {
+     "address": "Rozengracht 104-H",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000797547"
+    },
     {
      "address": "Rozengracht 108A",
      "use": "woonfunctie",
@@ -61,12 +51,6 @@
      "use": "overige gebruiksfunctie",
      "areaM2": 1,
      "bagId": "0363010000962003"
-    },
-    {
-     "address": "Rozengracht 104-H",
-     "use": "winkelfunctie",
-     "areaM2": 86,
-     "bagId": "0363010000797547"
     }
    ],
    "units": 11,
@@ -119,15 +103,15 @@
   {
    "pandId": "0363100012174079",
    "addresses": [
-    "Rozengracht 92",
-    "Rozengracht 92E",
-    "Rozengracht 92D",
-    "Rozengracht 92C",
-    "Rozengracht 92B",
-    "Rozengracht 92A",
-    "Rozengracht 94"
+    "Rozengracht 92"
    ],
    "groundUnits": [
+    {
+     "address": "Rozengracht 92-H",
+     "use": "winkelfunctie",
+     "areaM2": 274,
+     "bagId": "0363010000797543"
+    },
     {
      "address": "Bloemstraat 117-H",
      "use": "industriefunctie",
@@ -139,51 +123,9 @@
      "use": "industriefunctie",
      "areaM2": 49,
      "bagId": "0363010000964420"
-    },
-    {
-     "address": "Rozengracht 92-H",
-     "use": "winkelfunctie",
-     "areaM2": 274,
-     "bagId": "0363010000797543"
-    },
-    {
-     "address": "Rozengracht 92E",
-     "use": "woonfunctie",
-     "areaM2": 68,
-     "bagId": "0363010012610344"
-    },
-    {
-     "address": "Rozengracht 92D",
-     "use": "woonfunctie",
-     "areaM2": 50,
-     "bagId": "0363010012610343"
-    },
-    {
-     "address": "Rozengracht 92C",
-     "use": "woonfunctie",
-     "areaM2": 112,
-     "bagId": "0363010012610342"
-    },
-    {
-     "address": "Rozengracht 92B",
-     "use": "woonfunctie",
-     "areaM2": 47,
-     "bagId": "0363010012610341"
-    },
-    {
-     "address": "Rozengracht 92A",
-     "use": "woonfunctie",
-     "areaM2": 68,
-     "bagId": "0363010012610340"
-    },
-    {
-     "address": "Rozengracht 94",
-     "use": "bijeenkomstfunctie",
-     "areaM2": 183,
-     "bagId": "0363010012610339"
     }
    ],
-   "units": 18,
+   "units": 12,
    "osm": [
     {
      "type": "node",

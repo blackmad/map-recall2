@@ -1,0 +1,336 @@
+{
+ "street": "Jan Pieter Heijestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012163628",
+   "addresses": [
+    "Jan Pieter Heijestraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jacob van Lennepkade 179-H",
+     "use": "winkelfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000680680"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1687463013,
+     "lngLat": [
+      4.8640645,
+      52.3628941
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "179",
+      "addr:postcode": "1054ZM",
+      "addr:street": "Jacob van Lennepkade",
+      "check_date": "2025-01-04",
+      "laundry_service": "yes",
+      "name": "NEW Clean Brothers",
+      "name:en": "NEW Clean Brothers",
+      "opening_hours": "Mo-Sa 09:00-19:00; Su 09:00-18:00",
+      "phone": "+31 20 618 3637",
+      "self_service": "no",
+      "shop": "laundry",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161873",
+   "addresses": [
+    "Jan Pieter Heijestraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 115-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000686194"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4712834212,
+     "lngLat": [
+      4.8641644,
+      52.3627475
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "115",
+      "addr:postcode": "1054MD",
+      "addr:street": "Jan Pieter Heijestraat",
+      "changing_table": "no",
+      "check_date:opening_hours": "2025-01-25",
+      "email": "jpheijestraat@bbrood.nl",
+      "indoor_seating": "yes",
+      "name": "BBrood!",
+      "opening_hours": "Mo-Fr 07:30-17:00; Sa 08:00-17:00; Su 08:00-16:00",
+      "outdoor_seating": "no",
+      "payment:cash": "yes",
+      "phone": "+31 20 261 8979",
+      "shop": "bakery",
+      "website": "https://www.bbrood.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012161535",
+   "addresses": [
+    "Jan Pieter Heijestraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 117-H",
+     "use": "winkelfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000686206"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8932661543,
+     "lngLat": [
+      4.8641934,
+      52.3627119
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "117",
+      "addr:postcode": "1054MD",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "ice_cream",
+      "check_date": "2025-01-04",
+      "diet:vegan": "yes",
+      "indoor_seating": "yes",
+      "name": "Jan Pieter IJsje",
+      "outdoor_seating": "yes",
+      "website": "https://janpieterijsje.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012099777",
+   "addresses": [
+    "Jan Pieter Heijestraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 119-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000686213"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4899547522,
+     "lngLat": [
+      4.8642165,
+      52.3626704
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "119",
+      "addr:postcode": "1054MD",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "fast_food",
+      "check_date": "2025-01-04",
+      "cuisine": "shawarma;grill;falafel",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "drive_through": "no",
+      "indoor_seating": "yes",
+      "name": "Roz",
+      "outdoor_seating": "yes",
+      "takeaway": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012113896",
+   "addresses": [
+    "Jan Pieter Heijestraat 119A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 119A-H",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000686217"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1655998755,
+     "lngLat": [
+      4.8642344,
+      52.3626377
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "119A",
+      "addr:postcode": "1054MD",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "cafe",
+      "check_date": "2025-01-16",
+      "cuisine": "lunch;coffee",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "email": "trakteren@hotmail.com",
+      "indoor_seating": "yes",
+      "name": "Trakteren",
+      "opening_hours": "Tu-Fr 08:00-17:00; Sa 09:00-17:00; Su 10:00-17:00",
+      "outdoor_seating": "yes",
+      "payment:coins": "yes",
+      "payment:debit_cards": "yes",
+      "payment:notes": "yes",
+      "smoking": "no",
+      "website": "https://www.trakterenkoffie.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012159595",
+   "addresses": [
+    "Jan Pieter Heijestraat 119B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 119B-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000686221"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4899551821,
+     "lngLat": [
+      4.8642802,
+      52.3625794
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "119 B-C",
+      "addr:postcode": "1054MD",
+      "addr:street": "Jan Pieter Heijestraat",
+      "check_date": "2025-01-16",
+      "email": "info@followinglucy.com",
+      "name": "Following Lucy",
+      "name:nl": "Following Lucy",
+      "opening_hours": "Mo 13:00-19:00; Tu-Fr 11:00-19:00; Sa 10:00-18:00; Su 13:00-18:00",
+      "phone": "+31 20 489 9006",
+      "shop": "clothes",
+      "website": "https://followinglucy.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167116",
+   "addresses": [
+    "Jan Pieter Heijestraat 119C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jan Pieter Heijestraat 119C-H",
+     "use": "winkelfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001009808"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012156137",
+   "addresses": [
+    "Jan Pieter Heijestraat 119D"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1656117435,
+     "lngLat": [
+      4.8643161,
+      52.3625145
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "119 D",
+      "addr:street": "Jan Pieter Heijestraat",
+      "amenity": "pub",
+      "check_date": "2025-01-04",
+      "indoor_seating": "yes",
+      "name": "Gebrouwen door Vrouwen",
+      "opening_hours": "Mo off; Tu-Th 13:00-01:00; Fr 13:00-02:00; Sa 12:00-02:00; Su 12:00-00:00",
+      "outdoor_seating": "yes",
+      "payment:coins": "yes",
+      "payment:debit_cards": "yes",
+      "payment:notes": "yes",
+      "phone": "+31 20 758 3313",
+      "smoking": "no",
+      "toilets": "yes",
+      "toilets:wheelchair": "limited",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

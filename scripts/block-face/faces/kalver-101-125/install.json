@@ -1,0 +1,642 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "kalver-101-125",
+ "chunks": [
+  {
+   "seq": 239,
+   "entry": {
+    "id": "chunk-face-kalver-101-125",
+    "category": "street-survey",
+    "name": "face-kalver-101-125",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kalver-101-125.glb?asset=559cec6a41e1e104",
+    "sha256": "559cec6a41e1e1040937202707fa115608c5f78f85b5cdcdda01a26eb8d18c03",
+    "bytes": 263120,
+    "triangles": 8581,
+    "primitives": 46,
+    "instance": {
+     "anchor": [
+      4.89127721192298,
+      52.36968641335409
+     ],
+     "northOffsetDegrees": 106.2951,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -19.9,
+      0,
+      -24.932
+     ],
+     "max": [
+      16.472,
+      18.111,
+      0.969
+     ]
+    },
+    "height": 18.111,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012176766",
+     "NL.IMBAG.Pand.0363100012176765",
+     "NL.IMBAG.Pand.0363100012175464",
+     "NL.IMBAG.Pand.0363100012175463",
+     "NL.IMBAG.Pand.0363100012176770",
+     "NL.IMBAG.Pand.0363100012176771"
+    ],
+    "replaces": [
+     "ordinary-0363100012176766",
+     "ordinary-0363100012176765",
+     "ordinary-0363100012175464",
+     "ordinary-0363100012175463",
+     "ordinary-0363100012176770",
+     "ordinary-0363100012176771"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8915899,
+         52.3698167
+        ],
+        [
+         4.8913528,
+         52.3698382
+        ],
+        [
+         4.8913519,
+         52.3698375
+        ],
+        [
+         4.8913259,
+         52.3697836
+        ],
+        [
+         4.8915768,
+         52.3697613
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8916037,
+         52.3697589
+        ],
+        [
+         4.8913259,
+         52.3697836
+        ],
+        [
+         4.8913021,
+         52.3697344
+        ],
+        [
+         4.8915918,
+         52.3697088
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8913021,
+         52.3697344
+        ],
+        [
+         4.8912745,
+         52.3696819
+        ],
+        [
+         4.891274,
+         52.3696816
+        ],
+        [
+         4.8916158,
+         52.369653
+        ],
+        [
+         4.8916282,
+         52.3697055
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8915788,
+         52.3696561
+        ],
+        [
+         4.891274,
+         52.3696816
+        ],
+        [
+         4.8912735,
+         52.3696812
+        ],
+        [
+         4.891251,
+         52.3696367
+        ],
+        [
+         4.8915679,
+         52.3696102
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.891251,
+         52.3696367
+        ],
+        [
+         4.8912281,
+         52.3695907
+        ],
+        [
+         4.8915062,
+         52.3695677
+        ],
+        [
+         4.891496,
+         52.3695211
+        ],
+        [
+         4.8915762,
+         52.3695141
+        ],
+        [
+         4.8915865,
+         52.3695611
+        ],
+        [
+         4.8915722,
+         52.3695623
+        ],
+        [
+         4.8915825,
+         52.369609
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8912281,
+         52.3695907
+        ],
+        [
+         4.8912054,
+         52.369545
+        ],
+        [
+         4.8914961,
+         52.3695217
+        ],
+        [
+         4.8915062,
+         52.3695677
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "kalver-176766",
+      "pandId": "0363100012176766",
+      "buildingId": "NL.IMBAG.Pand.0363100012176766",
+      "address": "Kalverstraat 101",
+      "frontage": {
+       "x0": -17.653,
+       "x1": -11.308,
+       "widthM": 6.344
+      },
+      "bounds": {
+       "min": [
+        -19.9,
+        0,
+        -17.236
+       ],
+       "max": [
+        -11.308,
+        15.528,
+        0.157
+       ]
+      },
+      "triangles": 2003,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 115
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 1140
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 128
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 0,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 0,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "kalver-176765",
+      "pandId": "0363100012176765",
+      "buildingId": "NL.IMBAG.Pand.0363100012176765",
+      "address": "Kalverstraat 103",
+      "frontage": {
+       "x0": -11.308,
+       "x1": -5.605,
+       "widthM": 5.703
+      },
+      "bounds": {
+       "min": [
+        -13.997,
+        0,
+        -19.861
+       ],
+       "max": [
+        -5.605,
+        15.431,
+        0.283
+       ]
+      },
+      "triangles": 1050,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 66
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 456
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 138,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       }
+      ]
+     },
+     {
+      "recipeId": "kalver-175464",
+      "pandId": "0363100012175464",
+      "buildingId": "NL.IMBAG.Pand.0363100012175464",
+      "address": "Kalverstraat 105",
+      "frontage": {
+       "x0": -5.605,
+       "x1": 0.556,
+       "widthM": 6.162
+      },
+      "bounds": {
+       "min": [
+        -8.763,
+        0,
+        -23.174
+       ],
+       "max": [
+        0.556,
+        15.222,
+        0.47
+       ]
+      },
+      "triangles": 835,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 356
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 270,
+        "triangleCount": 134
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 28,
+        "triangleCount": 18
+       }
+      ]
+     },
+     {
+      "recipeId": "kalver-175463",
+      "pandId": "0363100012175463",
+      "buildingId": "NL.IMBAG.Pand.0363100012175463",
+      "address": "Kalverstraat 107",
+      "frontage": {
+       "x0": 0.556,
+       "x1": 5.81,
+       "widthM": 5.253
+      },
+      "bounds": {
+       "min": [
+        -2.535,
+        0,
+        -21.385
+       ],
+       "max": [
+        5.81,
+        14.943,
+        0.38
+       ]
+      },
+      "triangles": 2211,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 268
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 728
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 928
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 104
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 404,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 0,
+        "triangleCount": 19
+       }
+      ]
+     },
+     {
+      "recipeId": "kalver-176770",
+      "pandId": "0363100012176770",
+      "buildingId": "NL.IMBAG.Pand.0363100012176770",
+      "address": "Kalverstraat 109",
+      "frontage": {
+       "x0": 5.81,
+       "x1": 11.164,
+       "widthM": 5.355
+      },
+      "bounds": {
+       "min": [
+        2.421,
+        0,
+        -24.932
+       ],
+       "max": [
+        13.463,
+        14.367,
+        0.487
+       ]
+      },
+      "triangles": 1084,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 65
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 536
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 540,
+        "triangleCount": 152
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 46,
+        "triangleCount": 15
+       }
+      ]
+     },
+     {
+      "recipeId": "kalver-176771",
+      "pandId": "0363100012176771",
+      "buildingId": "NL.IMBAG.Pand.0363100012176771",
+      "address": "Kalverstraat 111-113",
+      "frontage": {
+       "x0": 11.164,
+       "x1": 16.419,
+       "widthM": 5.255
+      },
+      "bounds": {
+       "min": [
+        8.284,
+        0,
+        -19.462
+       ],
+       "max": [
+        16.472,
+        18.111,
+        0.969
+       ]
+      },
+      "triangles": 1398,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 300
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 408
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 692,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 9,
+        "triangleCount": 42
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 5,
+        "triangleCount": 4
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

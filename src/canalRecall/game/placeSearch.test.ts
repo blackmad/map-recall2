@@ -69,3 +69,35 @@ test('chain businesses at distinct locations are all kept, while same-spot dupli
     'a restaurant · Bellamystraat 2-H',
   ]);
 });
+
+test('shopTemplates fills in shops missing from click-poi-info and matches brand aliases like YSL', () => {
+  const withShops = buildPlaceIndex(placesFromSources({
+    businesses: [
+      ['n1', 'Prada', 4.8813254, 52.3602398, 'shop', 'a clothing shop', 'Pieter Cornelisz. Hooftstraat 63-H'],
+    ],
+    shopTemplates: {
+      templates: ['boutique', 'vacant', 'coffeeBar'],
+      buildings: {
+        'NL.IMBAG.Pand.0363100012236256': [0, 4.879246, 52.359795, 'SAINT LAURENT'],
+        // Same spot as click-poi-info Prada: should keep the richer click-poi-info row.
+        'NL.IMBAG.Pand.0363100012121077': [0, 4.88132, 52.36024, 'PRADA'],
+        // Vacant or unnamed: ignored.
+        'NL.IMBAG.Pand.0363100000000001': [1, 4.88, 52.36, 'OLD SHOP'],
+        'NL.IMBAG.Pand.0363100000000002': [2, 4.88, 52.36, ''],
+      },
+    },
+  }));
+  const ysl = searchPlaces(withShops, 'ysl');
+  assert.equal(ysl.length, 1);
+  assert.equal(ysl[0].name, 'SAINT LAURENT');
+  assert.equal(ysl[0].detail, 'a boutique');
+  assert.equal(searchPlaces(withShops, 'saint laurent')[0].name, 'SAINT LAURENT');
+  assert.equal(searchPlaces(withShops, 'yves saint laurent')[0].name, 'SAINT LAURENT');
+
+  const prada = searchPlaces(withShops, 'prada');
+  assert.equal(prada.length, 1);
+  assert.equal(prada[0].detail, 'a clothing shop · Pieter Cornelisz. Hooftstraat 63-H');
+
+  assert.equal(searchPlaces(withShops, 'old shop').length, 0);
+  assert.equal(searchPlaces(index, 'ah')[0].name, 'Albert Heijn');
+});

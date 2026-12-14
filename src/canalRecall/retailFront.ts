@@ -763,25 +763,37 @@ const FROSTED_BAND_TEMPLATES = new Set<string>(['office', 'practice', 'dentalCli
 const TILED_RISER_TEMPLATES = new Set<string>([
   'bakery', 'turkishBakery', 'deli', 'fishmonger', 'butcher', 'cheese', 'pizzeria', 'eatery',
   'cafe', 'coffeeBar', 'brownBar', 'chocolatier', 'gelato', 'pancake',
+  'asian', 'mexican', 'steakhouse', 'doner', 'frites', 'snackbar',
 ]);
 const TILE_RISER_HEXES = ['#1f3e32', '#5c2428', '#d8cfbe', '#223850', '#38463a'] as const;
 
-/** Wall-mounted illuminated menukast (menu display box) beside a restaurant or café entrance. */
-function drawMenukast(b: Builder, door: { a0: number; a1: number } | null, s0: number, s1: number, base: number, frame: string): void {
+/** Wall-mounted illuminated menukast (menu display box) beside a restaurant or café entrance: mounts either on an
+ *  adjacent solid wall cheek/pier or snug against the door jamb mullion with a vertical mounting stanchion down to the sill. */
+function drawMenukast(b: Builder, door: { a0: number; a1: number } | null, p0: number, p1: number, base: number, zr: number, head: number, frame: string): void {
   if (!door || b.far) return;
-  const w = 0.42, gap = 0.14;
-  // Prefer the wider side beside the door, staying inside the front span.
-  const leftSpace = door.a0 - s0 - FRONT.postM, rightSpace = s1 - FRONT.postM - door.a1;
-  let m0: number | null = null;
-  if (rightSpace >= w + gap && rightSpace >= leftSpace) m0 = door.a1 + gap;
-  else if (leftSpace >= w + gap) m0 = door.a0 - gap - w;
+  const w = 0.30, jambGap = 0.02;
+  const leftCheek = door.a0 - p0, rightCheek = p1 - door.a1;
+  const leftSolidCheek = leftCheek >= w + 0.08 && leftCheek - FRONT.postM - FRONT.mullionM < 0.4;
+  const rightSolidCheek = rightCheek >= w + 0.08 && rightCheek - FRONT.postM - FRONT.mullionM < 0.4;
+  const leftSpace = leftCheek - FRONT.postM, rightSpace = rightCheek - FRONT.postM;
+  let m0: number | null = null, needsPost = true;
+  if (rightSolidCheek) { m0 = door.a1 + 0.04; needsPost = false; }
+  else if (leftSolidCheek) { m0 = door.a0 - 0.04 - w; needsPost = false; }
+  else if (rightSpace >= w + jambGap + 0.04 && rightSpace >= leftSpace) m0 = door.a1 + jambGap;
+  else if (leftSpace >= w + jambGap + 0.04) m0 = door.a0 - jambGap - w;
   if (m0 === null) return;
-  const m1 = m0 + w, z0 = base + 1.18, z1 = base + 1.72;
-  b.box(m0, m1, FRONT.frameOutM - 0.02, FRONT.frameOutM + 0.055, z0, z1, shadeHex(frame, 0.85), false, true);
+  const m1 = m0 + w, z1 = Math.min(base + 1.68, head - 0.08), z0 = Math.min(base + 1.18, z1 - 0.36);
+  if (z1 - z0 < 0.32 || z0 <= zr + 0.05) return;
+  // Vertical mounting post connecting the menukast cleanly down to the stall riser sill (never floating over open glass).
+  if (needsPost) {
+    const mid = (m0 + m1) / 2;
+    b.box(mid - 0.024, mid + 0.024, FRONT.contentOutM + 0.01, FRONT.frameOutM - 0.025, zr - 0.04, z0, shadeHex(frame, 0.72));
+  }
+  b.box(m0, m1, FRONT.contentOutM + 0.01, FRONT.frameOutM + 0.035, z0, z1, shadeHex(frame, 0.85), false, true);
   // Warm lit cream menu sheet inside the slim dark/brass bezel
-  b.panel(m0 + 0.04, m1 - 0.04, FRONT.frameOutM + 0.059, z0 + 0.045, z1 - 0.045, '#f4ebd8', true);
+  b.panel(m0 + 0.032, m1 - 0.032, FRONT.frameOutM + 0.039, z0 + 0.04, z1 - 0.04, '#f4ebd8', true);
   // Subtle dark header bar on the menu card
-  b.panel(m0 + 0.06, m1 - 0.06, FRONT.frameOutM + 0.062, z1 - 0.12, z1 - 0.075, '#3a322c');
+  b.panel(m0 + 0.045, m1 - 0.045, FRONT.frameOutM + 0.043, z1 - 0.11, z1 - 0.068, '#3a322c');
 }
 
 /** Slim gooseneck / bracket fascia sconce lights over warm/historic signboards (6 tris per sconce). */
@@ -803,34 +815,41 @@ function drawFasciaSconces(b: Builder, pieces: readonly [number, number][], top:
   }
 }
 
-/** Window dressing & privacy layers: Japanese noren, Dutch café curtains (vitrage), or frosted lower privacy band. */
-function drawWindowDressing(b: Builder, tpl: string, c0: number, c1: number, zr: number, head: number, seed: string): void {
+/** Window dressing & privacy layers drawn per-pane behind the mullion front: Japanese noren, subtle frosted lower
+ *  privacy band with etched pinstripe gap, or low sill café curtain & brass rail (skipped on 3D room bays). */
+function drawWindowDressing(b: Builder, tpl: string, c0: number, c1: number, zr: number, head: number, panes: number, pw: number, seed: string, room3d: boolean): void {
   if (b.far) return;
   const h = head - zr;
   if (h < 0.8 || c1 - c0 < 0.6) return;
-  const o = FRONT.contentOutM + 0.022;
-  if (tpl === 'japanese') {
-    // Dark-indigo noren half-curtain valance split into crisp panels across the top of the glass
-    const norenH = Math.min(0.46, h * 0.24), panels = Math.max(2, Math.floor((c1 - c0) / 0.55)), pw = (c1 - c0) / panels;
-    const norenHex = hash01(`${seed}:noren`) < 0.65 ? '#223048' : '#3a2628';
-    for (let k = 0; k < panels; k++) {
-      b.panel(c0 + k * pw + 0.025, c0 + (k + 1) * pw - 0.025, o, head - norenH, head - 0.02, norenHex, false, 0.88);
+  const o = FRONT.contentOutM + 0.008;
+  const isNoren = tpl === 'japanese';
+  const isFrosted = FROSTED_BAND_TEMPLATES.has(tpl);
+  const isCurtain = !room3d && CURTAIN_TEMPLATES.has(tpl) && hash01(`${seed}:curtain`) < 0.45;
+  if (!isNoren && !isFrosted && !isCurtain) return;
+  const mClear = FRONT.mullionM / 2 + 0.015;
+  const norenHex = isNoren ? (hash01(`${seed}:noren`) < 0.65 ? '#223048' : '#3a2628') : '';
+  const curHex = tpl === 'indian' ? '#7a242c' : '#e8e0cf';
+  for (let k = 0; k < panes; k++) {
+    const x0 = c0 + k * pw + (k === 0 ? 0.025 : mClear);
+    const x1 = c0 + (k + 1) * pw - (k === panes - 1 ? 0.025 : mClear);
+    if (x1 - x0 < 0.25) continue;
+    if (isNoren) {
+      // Dark-indigo or burgundy noren valance split into crisp drops inside each pane
+      const norenH = Math.min(0.42, h * 0.22), drops = Math.max(2, Math.floor((x1 - x0) / 0.45)), dw = (x1 - x0) / drops;
+      for (let j = 0; j < drops; j++) {
+        b.panel(x0 + j * dw + 0.015, x0 + (j + 1) * dw - 0.015, o, head - norenH, head - 0.02, norenHex, false, 0.88);
+      }
+    } else if (isFrosted) {
+      // Subtle lower privacy band (0.24 * h) with a fine acid-etched pinstripe gap above it
+      const bandH = h * 0.24;
+      b.panel(x0, x1, o, zr + 0.02, zr + bandH - 0.032, '#d6dcd9', false, 0.9);
+      b.panel(x0, x1, o, zr + bandH - 0.018, zr + bandH, '#e8ece9', false, 0.94);
+    } else if (isCurtain) {
+      // Delicate low sill café rail & slim brass vitrage rod (<= 0.12 * h) so interior views remain clear
+      const curH = Math.min(0.24, h * 0.12);
+      b.panel(x0, x1, o, zr + 0.02, zr + curH - 0.014, curHex, false, 0.86);
+      b.panel(x0, x1, o + 0.003, zr + curH - 0.014, zr + curH, '#c8a248', false, 0.92);
     }
-    return;
-  }
-  if (FROSTED_BAND_TEMPLATES.has(tpl)) {
-    // Soft etched/frosted lower privacy film on offices, clinics, practices, salons
-    const bandH = h * 0.38;
-    b.panel(c0 + 0.02, c1 - 0.02, o, zr + 0.02, zr + bandH, '#d8dcd9', false, 0.9);
-    b.panel(c0 + 0.02, c1 - 0.02, o + 0.004, zr + bandH - 0.025, zr + bandH, '#eef1ee', false, 0.95);
-    return;
-  }
-  if (CURTAIN_TEMPLATES.has(tpl) && hash01(`${seed}:curtain`) < 0.45) {
-    // Classic half-height Dutch café curtain (vitrage) with brass rail
-    const curH = h * 0.28;
-    const hex = tpl === 'indian' ? '#7a242c' : '#e8e0cf';
-    b.panel(c0 + 0.02, c1 - 0.02, o, zr + 0.02, zr + curH, hex, false, 0.86);
-    b.panel(c0 + 0.02, c1 - 0.02, o + 0.004, zr + curH - 0.015, zr + curH + 0.015, '#c8a248', false, 0.92);
   }
 }
 
@@ -1263,7 +1282,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     // Storefronts 2.0: 3D mullions with side returns in near mode (skip in far mode for 12-tri coarse budget).
     if (!far) for (let k = 1; k < panes; k++) { const a = c0 + k * pw; b.fin(a - FRONT.mullionM / 2, a + FRONT.mullionM / 2, FRONT.contentOutM, FRONT.frameOutM - 0.03, zr, puiTop, frame); }
     // Generic storefront upgrades: noren / café curtains / frosted lower privacy bands behind mullions.
-    if (shopUpgradesOn() && !far) drawWindowDressing(b, input.template, c0, c1, zr, head, seed);
+    if (shopUpgradesOn() && !far) drawWindowDressing(b, input.template, c0, c1, zr, head, panes, pw, seed, room3d);
     // Transom lights carry their own glazing bars (two per pane) on cafés and small-paned fronts.
     if (hasLights && look.paneM && !far) for (let k = 0; k < panes; k++) for (const t of [1 / 3, 2 / 3]) { const a = c0 + (k + t) * pw; b.panel(a - 0.02, a + 0.02, 0.055, head + FRONT.transomM, puiTop, frame); }
   }
@@ -1280,7 +1299,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   }
   const bladeAt = look.blade ? templateBladeAt(door && door.a0 < (s0 + s1) / 2 ? 'start' : 'end', s0, s1, input.span, drawnWord) : null;
   if (shopUpgradesOn() && !far && !windows) {
-    if (MENUKAST_TEMPLATES.has(input.template)) drawMenukast(b, door, s0, s1, base, frame);
+    const doorPiece = door ? pieces.find(([a, c]) => door.a0 >= a && door.a1 <= c) ?? [s0, s1] : [s0, s1];
+    if (MENUKAST_TEMPLATES.has(input.template)) drawMenukast(b, door, doorPiece[0], doorPiece[1], base, zr, head, frame);
     if (!onWall && !unnamed && SCONCE_TEMPLATES.has(input.template)) drawFasciaSconces(b, pieces, top, frame);
   }
   if (look.blade && bladeAt !== null) {

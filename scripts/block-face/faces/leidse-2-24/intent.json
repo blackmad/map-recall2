@@ -1,0 +1,991 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "leidse-2-24",
+ "street": "Leidsestraat",
+ "sources": [
+  {
+   "id": "strip-2022-04-25",
+   "kind": "street-panorama",
+   "capturedAt": "2022-04-25",
+   "image": "staging/block-face/leidse-2-24/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "phase-a-lane5",
+  "passes": 1,
+  "note": "Leidsestraat 2-32 (even), between Koningsplein and Keizersgracht: 14 pands on 2022-04-25 strip (+1.15 m = 46 px sidewalk foot)."
+ },
+ "houses": [
+  {
+   "pandId": "0363100012176396",
+   "slug": "lface-176396",
+   "address": "Leidsestraat 32",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": [1, 6, 6, 6, 6],
+      "storeys": 5,
+      "storeyHeights": [4.2, 3.6, 3.5, 3.4, 3.3],
+      "windowSurround": "keystone",
+      "bands": "storey",
+      "dormers": 3,
+      "dormerStyle": "pediment",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2a2824",
+       "fascia": true,
+       "fasciaColour": "#2a2824",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#635e5a",
+     "frame": "#dedad0",
+     "door": "#2a2824",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Lululemon",
+    "category": "shop=clothes",
+    "osm": {"type": "node", "id": 12669703672, "name": "Lululemon"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: wide dark storefront, 5 storeys of 6 bays in red brick with cream stone bands, heavy bracketed cornice and 3 pediment dormers."
+   },
+   "rhythm": {
+    "bays": "6 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 6 | 2: 6 | 3: 6 | 4: 6 | roof: 3 pediment dormers",
+    "symmetry": "symmetric",
+    "groundFloor": "wide dark storefront",
+    "signage": "none legible",
+    "roofline": "heavy cornice with 3 pediment dormers",
+    "citation": "strip.jpg pand 1 (x 0-551 px)",
+    "photoRows": [1, 6, 6, 6, 6, 3],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012176397",
+   "slug": "lface-176397",
+   "address": "Leidsestraat 30A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [4.0, 3.6, 3.4, 3.2],
+      "windowSurround": "stone-lintel",
+      "dormers": 1,
+      "dormerStyle": "pointed",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1e1e20",
+       "fascia": true,
+       "fasciaColour": "#1e1e20",
+       "sign": {
+        "text": "NEW BALANCE",
+        "textColour": "#c83228",
+        "mount": "fascia"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#757472",
+     "wallMaterial": "stucco",
+     "frame": "#dedad0",
+     "door": "#1e1e20",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "New Balance",
+    "category": "shop=shoes",
+    "osm": {"type": "node", "id": 2729938426, "name": "New Balance"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: black shopfront NEW BALANCE, pale cream stucco, 4 storeys, 3 bays, bracketed cornice and 1 pointed dormer."
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 3 | 2: 3 | 3: 3 | roof: 1 pointed dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "black storefront",
+    "signage": "NEW BALANCE on black fascia",
+    "roofline": "bracketed cornice with 1 spire dormer",
+    "citation": "strip.jpg pand 2 (x 551-801 px)",
+    "photoRows": [1, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012176398",
+   "slug": "lface-176398",
+   "address": "Leidsestraat 28",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.4, 3.1, 2.9, 2.6],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#c8c6be",
+       "fascia": true,
+       "fasciaColour": "#c8c6be",
+       "displayWindows": 1,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#5b5853",
+     "wallMaterial": "painted-brick",
+     "frame": "#dedad0",
+     "door": "#c8c6be",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "bag-only",
+    "note": "strip 2022-04-25: pale grey shopfront, narrow dark painted brick house, 4 storeys, 2 bays, flat cornice."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "symmetric",
+    "groundFloor": "pale grey storefront",
+    "signage": "none",
+    "roofline": "flat cornice",
+    "citation": "strip.jpg pand 3 (x 801-929 px)",
+    "photoRows": [1, 2, 2, 2],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012176399",
+   "slug": "lface-176399",
+   "address": "Leidsestraat 26",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "bell",
+      "cornice": "none",
+      "crownCap": "rounded",
+      "crownShoulder": "concave",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.5, 3.0, 2.8],
+      "atticWindows": 1,
+      "windowSurround": "sill",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2a2622",
+       "fascia": true,
+       "fasciaColour": "#2a2622",
+       "displayWindows": 1,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#101010",
+     "frame": "#dedad0",
+     "door": "#2a2622",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "black-tile"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "bag-only",
+    "note": "strip 2022-04-25: narrow brown brick house, dark shopfront, 3 storeys, 2 bays, tall bell gable."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | gable: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "dark storefront",
+    "signage": "none",
+    "roofline": "bell gable with stone cap",
+    "citation": "strip.jpg pand 4 (x 929-1058 px)",
+    "photoRows": [1, 2, 2, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012171593",
+   "slug": "lface-171593",
+   "address": "Leidsestraat 24",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "arched",
+      "bays": [1, 1, 3],
+      "storeys": 3,
+      "storeyHeights": [4.0, 4.4, 4.5],
+      "bayWindows": {"bay": 0, "storeys": [1]},
+      "windowSurround": "keystone",
+      "bands": "storey",
+      "dormers": 1,
+      "dormerStyle": "arched",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1e1e1c",
+       "fascia": true,
+       "fasciaColour": "#1e1e1c",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4f4b48",
+     "frame": "#dedad0",
+     "door": "#1e1e1c",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Just Brands",
+    "category": "shop=clothes",
+    "osm": {"type": "node", "id": 2729938291, "name": "Just Brands"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: black shopfront (PME Legend / Just Brands), giant first-floor glazed oriel, 3 arched windows on 2nd floor, red brick with cream bands and arched dormer."
+   },
+   "rhythm": {
+    "bays": "1 wide oriel bay / 3 upper axes",
+    "windowsPerStorey": "ground: shopfront | 1: 1 wide oriel | 2: 3 | roof: 1 arched dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "black clothing storefront",
+    "signage": "PME LEGEND on black fascia",
+    "roofline": "heavy cornice with 1 wide arched dormer",
+    "citation": "strip.jpg pand 5 (x 1058-1309 px)",
+    "photoRows": [1, 1, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171591",
+   "slug": "lface-171591",
+   "address": "Leidsestraat 20",
+   "design": {
+    "fronts": [
+     {
+      "id": "a",
+      "street": "Leidsestraat",
+      "share": 0.5,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "cross",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [4.7, 4.5, 4.5],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#4a4c4e",
+       "fascia": true,
+       "fasciaColour": "#4a4c4e",
+       "sign": {
+        "text": "COS",
+        "textColour": "#d8d4c8",
+        "mount": "fascia"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     },
+     {
+      "id": "b",
+      "street": "Leidsestraat",
+      "share": 0.5,
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [4.0, 4.4, 4.4],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#4a4c4e",
+       "fascia": true,
+       "fasciaColour": "#4a4c4e",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#494441",
+     "frame": "#dedad0",
+     "door": "#4a4c4e",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "COS",
+    "category": "shop=clothes",
+    "osm": {"type": "node", "id": 2729938145, "name": "COS"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: grey COS shopfront spanning two historic brown-brick fronts (20B 2 wide bays left, 20A 3 bays right)."
+   },
+   "rhythm": {
+    "bays": "2 fronts: 2 wide bays left, 3 bays right",
+    "windowsPerStorey": "ground: 2 storefronts | 1: 2+3 | 2: 2+3",
+    "symmetry": "each front symmetric",
+    "groundFloor": "grey COS storefront",
+    "signage": "COS on grey fascia",
+    "roofline": "stepped heavy cornices",
+    "citation": "strip.jpg pand 6 (x 1309-1649 px)",
+    "photoRows": [2, 5, 5],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171603",
+   "slug": "lface-171603",
+   "address": "Leidsestraat 18",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [3.8, 3.6, 3.4],
+      "windowSurround": "sill",
+      "dormers": 1,
+      "dormerStyle": "arched",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#20201e",
+       "fascia": true,
+       "fasciaColour": "#20201e",
+       "sign": {
+        "text": "C'EST MAGNIFIQUE",
+        "textColour": "#d8d4c8",
+        "mount": "fascia"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#1c1b1b",
+     "frame": "#dedad0",
+     "door": "#20201e",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "C'est Magnifique",
+    "category": "shop=bakery",
+    "osm": {"type": "node", "id": 2729938059, "name": "C'est Magnifique"},
+    "bag": ["bijeenkomstfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: black awning bakery front, brown brick, 3 storeys, 2 bays, bracketed cornice and ornate arched dormer."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | roof: 1 arched dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "black bakery storefront",
+    "signage": "C'EST MAGNIFIQUE on dark fascia",
+    "roofline": "bracketed cornice with 1 arched dormer",
+    "citation": "strip.jpg pand 7 (x 1649-1810 px)",
+    "photoRows": [1, 2, 2, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012177447",
+   "slug": "lface-177447",
+   "address": "Leidsestraat 16",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "bell",
+      "cornice": "none",
+      "crownCap": "pediment",
+      "crownShoulder": "concave",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.6, 3.2, 3.0],
+      "atticWindows": 1,
+      "windowSurround": "sill",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222226",
+       "fascia": true,
+       "fasciaColour": "#222226",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#38383c",
+     "wallMaterial": "painted-brick",
+     "frame": "#dedad0",
+     "door": "#222226",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {"material": "black-tile"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Patrizia Pepe Hub",
+    "category": "shop=clothes",
+    "osm": {"type": "node", "id": 2729938029, "name": "Patrizia Pepe Hub"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: shuttered black shopfront, dark charcoal painted brick, 3 storeys, 3 bays, tall bell gable."
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 3 | 2: 3 | gable: 1",
+    "symmetry": "symmetric",
+    "groundFloor": "dark shuttered storefront",
+    "signage": "none",
+    "roofline": "bell gable with pedimented top",
+    "citation": "strip.jpg pand 8 (x 1810-1980 px)",
+    "photoRows": [1, 3, 3, 1],
+    "photoGables": 1
+   }
+  },
+  {
+   "pandId": "0363100012177448",
+   "slug": "lface-177448",
+   "address": "Leidsestraat 14",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 4.2, 4.1],
+      "windowSurround": "stone-lintel",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1c1c1c",
+       "fascia": true,
+       "fasciaColour": "#1c1c1c",
+       "sign": {
+        "text": "LUSH",
+        "textColour": "#e8e4da",
+        "mount": "fascia"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#3e3833",
+     "frame": "#dedad0",
+     "door": "#1c1c1c",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Lush",
+    "category": "shop=cosmetics",
+    "osm": {"type": "node", "id": 2729937784, "name": "Lush"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: black shopfront LUSH, brown-red brick, 3 storeys, 3 bays, ornate central dormer."
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 3 | 2: 3 | roof: 1 pediment dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "black LUSH storefront",
+    "signage": "LUSH on black fascia",
+    "roofline": "cornice with central pediment dormer",
+    "citation": "strip.jpg pand 9 (x 1980-2148 px)",
+    "photoRows": [1, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171601",
+   "slug": "lface-171601",
+   "address": "Leidsestraat 12",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.4, 3.2, 3.0],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#767a80",
+       "fascia": true,
+       "fasciaColour": "#767a80",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4c4743",
+     "frame": "#dedad0",
+     "door": "#767a80",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "bitumen"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Cold Culture",
+    "category": "shop=clothes",
+    "osm": {"type": "node", "id": 5027804222, "name": "Cold Culture"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: grey wood shopfront, brown brick, 4 storeys, 2 wide bays, heavy cornice."
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "symmetric",
+    "groundFloor": "grey wooden storefront",
+    "signage": "none",
+    "roofline": "heavy cornice",
+    "citation": "strip.jpg pand 10 (x 2148-2316 px)",
+    "photoRows": [1, 2, 2, 2],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171602",
+   "slug": "lface-171602",
+   "address": "Leidsestraat 8-10",
+   "design": {
+    "fronts": [
+     {
+      "id": "a",
+      "street": "Leidsestraat",
+      "share": 0.5,
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.4, 3.1, 2.9],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#22201e",
+       "fascia": true,
+       "fasciaColour": "#22201e",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     },
+     {
+      "id": "b",
+      "street": "Leidsestraat",
+      "share": 0.5,
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.3, 3.1, 2.8],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#22201e",
+       "fascia": true,
+       "fasciaColour": "#22201e",
+       "sign": {
+        "text": "LEVI'S",
+        "textColour": "#d8d4c8",
+        "mount": "fascia"
+       },
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#373330",
+     "frame": "#dedad0",
+     "door": "#22201e",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "bitumen"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Levi's",
+    "category": "shop=clothes",
+    "osm": {"type": "node", "id": 3459827591, "name": "Levi's"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: double dark shopfront LEVI'S across twin 3-bay brown brick fronts, 4 storeys, stepped flat heavy cornices."
+   },
+   "rhythm": {
+    "bays": "6 window axes (twin 3-bay fronts)",
+    "windowsPerStorey": "ground: 2 storefronts | 1: 6 | 2: 6 | 3: 6",
+    "symmetry": "twin symmetric fronts",
+    "groundFloor": "black double storefront",
+    "signage": "LEVI'S on dark fascia",
+    "roofline": "stepped flat heavy cornices",
+    "citation": "strip.jpg pand 11 (x 2316-2651 px)",
+    "photoRows": [2, 6, 6, 6],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171666",
+   "slug": "lface-171666",
+   "address": "Leidsestraat 6",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "flat",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "ladder",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.3, 3.0, 2.8],
+      "windowSurround": "sill",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2a2622",
+       "fascia": true,
+       "fasciaColour": "#2a2622",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#211f1e",
+     "frame": "#dedad0",
+     "door": "#2a2622",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Dutch Bakery",
+    "category": "shop=bakery",
+    "osm": {"type": "node", "id": 2729942013, "name": "Dutch Bakery"},
+    "bag": ["bijeenkomstfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: dark bakery shopfront, dark brown brick, 4 storeys, 2 wide ladder-window bays, simple cornice."
+   },
+   "rhythm": {
+    "bays": "2 wide ladder-window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "symmetric",
+    "groundFloor": "dark bakery storefront",
+    "signage": "none legible",
+    "roofline": "simple flat cornice",
+    "citation": "strip.jpg pand 12 (x 2651-2819 px)",
+    "photoRows": [1, 4, 4, 4],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171664",
+   "slug": "lface-171664",
+   "address": "Leidsestraat 4",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "ladder",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [4.0, 3.9, 3.8, 3.7],
+      "windowSurround": "sill",
+      "bands": "storey",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#8c826e",
+       "fascia": true,
+       "fasciaColour": "#8c826e",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#4d4941",
+     "wallMaterial": "painted-brick",
+     "frame": "#dedad0",
+     "door": "#4a4438",
+     "stone": "#dedad0",
+     "cornice": "#dedad0"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "bag-only",
+    "note": "strip 2022-04-25: pale tan stone facade, 4 storeys, 3 wide atelier bays with storey bands, heavy cornice and pediment dormer."
+   },
+   "rhythm": {
+    "bays": "3 wide window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 3 | 2: 3 | 3: 3 | roof: 1 pediment dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "stone storefront",
+    "signage": "none",
+    "roofline": "heavy cornice with 1 pediment dormer",
+    "citation": "strip.jpg pand 13 (x 2819-3072 px)",
+    "photoRows": [1, 6, 6, 6, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012171667",
+   "slug": "lface-171667",
+   "address": "Leidsestraat 2",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Leidsestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [4.4, 4.5, 4.4, 4.4],
+      "windowSurround": "sill",
+      "dormers": 1,
+      "dormerStyle": "flat",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#22262a",
+       "fascia": true,
+       "fasciaColour": "#22262a",
+       "displayWindows": 2,
+       "stallriser": "low"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#585044",
+     "wallMaterial": "stucco",
+     "frame": "#dedad0",
+     "door": "#22262a",
+     "stone": "#d8d2c4",
+     "cornice": "#cfc8b8"
+    },
+    "roof": {"material": "slate"}
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Amsterdam Cheese Company",
+    "category": "shop=cheese",
+    "osm": {"type": "node", "id": 2729938133, "name": "Amsterdam Cheese Company"},
+    "bag": ["winkelfunctie", "woonfunctie"],
+    "photoDate": "2022-04-25",
+    "agreement": "osm-and-photo",
+    "note": "strip 2022-04-25: tall corner stone facade, black shopfront, 4 tall storeys, 3 bays, deep overhanging cornice and wide flat attic dormer."
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shopfront | 1: 3 | 2: 3 | 3: 3 | roof: 1 wide dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark storefront",
+    "signage": "none legible",
+    "roofline": "deep cornice with 1 wide dormer",
+    "citation": "strip.jpg pand 14 (x 3073-3334 px)",
+    "photoRows": [1, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012176396", "stripRow": 308, "evidence": "2022-04-25 strip: bracketed cornice at ~18.0 m above sidewalk (+1.15 m foot)"},
+   {"pand": "0363100012176397", "stripRow": 460, "evidence": "2022-04-25 strip: cornice at ~14.2 m above sidewalk"},
+   {"pand": "0363100012176398", "stripRow": 548, "evidence": "2022-04-25 strip: flat cornice at ~12.0 m above sidewalk"},
+   {"pand": "0363100012176399", "stripRow": 656, "evidence": "2022-04-25 strip: bell gable foot at ~9.3 m above sidewalk"},
+   {"pand": "0363100012171593", "stripRow": 512, "evidence": "2022-04-25 strip: heavy cornice at ~12.9 m above sidewalk"},
+   {"pand": "0363100012171591", "front": "a", "stripRow": 480, "evidence": "2022-04-25 strip: 20B cornice at ~13.7 m above sidewalk"},
+   {"pand": "0363100012171591", "front": "b", "stripRow": 516, "evidence": "2022-04-25 strip: 20A cornice at ~12.8 m above sidewalk"},
+   {"pand": "0363100012171603", "stripRow": 596, "evidence": "2022-04-25 strip: bracketed cornice at ~10.8 m above sidewalk"},
+   {"pand": "0363100012177447", "stripRow": 620, "evidence": "2022-04-25 strip: bell gable foot at ~10.2 m above sidewalk"},
+   {"pand": "0363100012177448", "stripRow": 528, "evidence": "2022-04-25 strip: cornice at ~12.5 m above sidewalk"},
+   {"pand": "0363100012171601", "stripRow": 492, "evidence": "2022-04-25 strip: heavy cornice at ~13.4 m above sidewalk"},
+   {"pand": "0363100012171602", "front": "a", "stripRow": 498, "evidence": "2022-04-25 strip: 10 heavy cornice at ~13.25 m above sidewalk"},
+   {"pand": "0363100012171602", "front": "b", "stripRow": 508, "evidence": "2022-04-25 strip: 8 heavy cornice at ~13.0 m above sidewalk"},
+   {"pand": "0363100012171666", "stripRow": 508, "evidence": "2022-04-25 strip: simple cornice at ~13.0 m above sidewalk"},
+   {"pand": "0363100012171664", "stripRow": 412, "evidence": "2022-04-25 strip: heavy cornice at ~15.4 m above sidewalk"},
+   {"pand": "0363100012171667", "stripRow": 316, "evidence": "2022-04-25 strip: overhanging cornice at ~17.8 m above sidewalk"}
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 60,
+   "evidence": "2022-04-25 strip shows steep gables and slated roofs on Leidsestraat 2-32"
+  }
+ }
+}

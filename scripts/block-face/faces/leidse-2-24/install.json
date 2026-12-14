@@ -1,0 +1,1441 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "leidse-2-24",
+ "chunks": [
+  {
+   "seq": 242,
+   "entry": {
+    "id": "chunk-face-leidse-2-24",
+    "category": "street-survey",
+    "name": "face-leidse-2-24",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-leidse-2-24.glb?asset=e2dd3194e34ed424",
+    "sha256": "e2dd3194e34ed424d6bff40311e71bf607e0580076a50c157f9a1c72c605b0b1",
+    "bytes": 504548,
+    "triangles": 20178,
+    "primitives": 54,
+    "instance": {
+     "anchor": [
+      4.887413136911778,
+      52.366483114735495
+     ],
+     "northOffsetDegrees": 322.4178,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -44.346,
+      0,
+      -20.767
+     ],
+     "max": [
+      40.49,
+      21.126,
+      0.625
+     ]
+    },
+    "height": 21.126,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012176396",
+     "NL.IMBAG.Pand.0363100012176397",
+     "NL.IMBAG.Pand.0363100012176398",
+     "NL.IMBAG.Pand.0363100012176399",
+     "NL.IMBAG.Pand.0363100012171593",
+     "NL.IMBAG.Pand.0363100012171591",
+     "NL.IMBAG.Pand.0363100012171603",
+     "NL.IMBAG.Pand.0363100012177447",
+     "NL.IMBAG.Pand.0363100012177448",
+     "NL.IMBAG.Pand.0363100012171601",
+     "NL.IMBAG.Pand.0363100012171602",
+     "NL.IMBAG.Pand.0363100012171666",
+     "NL.IMBAG.Pand.0363100012171664",
+     "NL.IMBAG.Pand.0363100012171667"
+    ],
+    "replaces": [
+     "ordinary-0363100012176396",
+     "ordinary-0363100012176397",
+     "ordinary-0363100012176398",
+     "ordinary-0363100012176399",
+     "ordinary-0363100012171593",
+     "ordinary-0363100012171591",
+     "ordinary-0363100012171603",
+     "ordinary-0363100012177447",
+     "ordinary-0363100012177448",
+     "ordinary-0363100012171601",
+     "ordinary-0363100012171602",
+     "ordinary-0363100012171666",
+     "ordinary-0363100012171664",
+     "ordinary-0363100012171667"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8868785,
+         52.3664584
+        ],
+        [
+         4.8867873,
+         52.3664159
+        ],
+        [
+         4.8867185,
+         52.3663825
+        ],
+        [
+         4.8868974,
+         52.3662405
+        ],
+        [
+         4.8868991,
+         52.3662404
+        ],
+        [
+         4.8870594,
+         52.3663161
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8869534,
+         52.3664934
+        ],
+        [
+         4.8868785,
+         52.3664584
+        ],
+        [
+         4.8870586,
+         52.3663167
+        ],
+        [
+         4.887131,
+         52.3663511
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8870594,
+         52.3664557
+        ],
+        [
+         4.8870431,
+         52.366448
+        ],
+        [
+         4.8870342,
+         52.3664552
+        ],
+        [
+         4.8870504,
+         52.3664629
+        ],
+        [
+         4.8869907,
+         52.3665108
+        ],
+        [
+         4.8869534,
+         52.3664934
+        ],
+        [
+         4.887131,
+         52.3663511
+        ],
+        [
+         4.8871678,
+         52.3663688
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8870289,
+         52.3665286
+        ],
+        [
+         4.8869907,
+         52.3665108
+        ],
+        [
+         4.8870504,
+         52.3664629
+        ],
+        [
+         4.8870667,
+         52.3664706
+        ],
+        [
+         4.8870756,
+         52.3664634
+        ],
+        [
+         4.8870594,
+         52.3664557
+        ],
+        [
+         4.8871678,
+         52.3663688
+        ],
+        [
+         4.8872056,
+         52.3663863
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8870955,
+         52.3665682
+        ],
+        [
+         4.8870234,
+         52.366533
+        ],
+        [
+         4.8872056,
+         52.3663863
+        ],
+        [
+         4.8872788,
+         52.3664205
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8871992,
+         52.3666052
+        ],
+        [
+         4.887176,
+         52.3665941
+        ],
+        [
+         4.887166,
+         52.3666019
+        ],
+        [
+         4.8870955,
+         52.3665682
+        ],
+        [
+         4.8872788,
+         52.3664205
+        ],
+        [
+         4.8873782,
+         52.3664669
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8872848,
+         52.3666015
+        ],
+        [
+         4.8872359,
+         52.3665768
+        ],
+        [
+         4.8873782,
+         52.3664669
+        ],
+        [
+         4.887426,
+         52.3664883
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8873399,
+         52.3666177
+        ],
+        [
+         4.8872934,
+         52.3665946
+        ],
+        [
+         4.887426,
+         52.3664883
+        ],
+        [
+         4.8874755,
+         52.3665114
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8873604,
+         52.3666629
+        ],
+        [
+         4.8873558,
+         52.3666609
+        ],
+        [
+         4.8873409,
+         52.366659
+        ],
+        [
+         4.8873306,
+         52.3666537
+        ],
+        [
+         4.8873144,
+         52.3666377
+        ],
+        [
+         4.8874755,
+         52.3665114
+        ],
+        [
+         4.8875255,
+         52.3665334
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8873835,
+         52.3666979
+        ],
+        [
+         4.8873411,
+         52.366678
+        ],
+        [
+         4.8875255,
+         52.3665334
+        ],
+        [
+         4.8875734,
+         52.3665573
+        ],
+        [
+         4.8874474,
+         52.3666517
+        ],
+        [
+         4.8874442,
+         52.366651
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8874876,
+         52.3667469
+        ],
+        [
+         4.8873835,
+         52.3666979
+        ],
+        [
+         4.8874442,
+         52.366651
+        ],
+        [
+         4.8874474,
+         52.3666517
+        ],
+        [
+         4.8875734,
+         52.3665573
+        ],
+        [
+         4.8876218,
+         52.3665811
+        ],
+        [
+         4.8876692,
+         52.3666045
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8875363,
+         52.3667698
+        ],
+        [
+         4.8874876,
+         52.3667469
+        ],
+        [
+         4.8875263,
+         52.3667166
+        ],
+        [
+         4.8875467,
+         52.3667264
+        ],
+        [
+         4.8875868,
+         52.3666949
+        ],
+        [
+         4.8875663,
+         52.3666851
+        ],
+        [
+         4.8876692,
+         52.3666045
+        ],
+        [
+         4.8877171,
+         52.3666284
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8877059,
+         52.3667305
+        ],
+        [
+         4.8876808,
+         52.3667177
+        ],
+        [
+         4.8876609,
+         52.3667221
+        ],
+        [
+         4.8876223,
+         52.3667025
+        ],
+        [
+         4.8877182,
+         52.3666274
+        ],
+        [
+         4.8877923,
+         52.3666616
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.887747,
+         52.3667851
+        ],
+        [
+         4.8876774,
+         52.3667538
+        ],
+        [
+         4.8877925,
+         52.366662
+        ],
+        [
+         4.8878687,
+         52.3666975
+        ],
+        [
+         4.8878704,
+         52.3667161
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "lface-176396",
+      "pandId": "0363100012176396",
+      "buildingId": "NL.IMBAG.Pand.0363100012176396",
+      "address": "Leidsestraat 32",
+      "frontage": {
+       "x0": -44.216,
+       "x1": -30.432,
+       "widthM": 13.784
+      },
+      "bounds": {
+       "min": [
+        -44.346,
+        0,
+        -20.065
+       ],
+       "max": [
+        -30.43,
+        21.126,
+        0.496
+       ]
+      },
+      "triangles": 2909,
+      "ranges": [
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 348
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 1944
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 0,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 0,
+        "triangleCount": 21
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-176397",
+      "pandId": "0363100012176397",
+      "buildingId": "NL.IMBAG.Pand.0363100012176397",
+      "address": "Leidsestraat 30A",
+      "frontage": {
+       "x0": -30.432,
+       "x1": -24.191,
+       "widthM": 6.241
+      },
+      "bounds": {
+       "min": [
+        -30.56,
+        0,
+        -20.035
+       ],
+       "max": [
+        -24.141,
+        17.242,
+        0.301
+       ]
+      },
+      "triangles": 1414,
+      "ranges": [
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 43
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 348,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 1944,
+        "triangleCount": 760
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 0,
+        "triangleCount": 86
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 396,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 21,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-176398",
+      "pandId": "0363100012176398",
+      "buildingId": "NL.IMBAG.Pand.0363100012176398",
+      "address": "Leidsestraat 28",
+      "frontage": {
+       "x0": -24.191,
+       "x1": -21,
+       "widthM": 3.192
+      },
+      "bounds": {
+       "min": [
+        -24.191,
+        0,
+        -20.012
+       ],
+       "max": [
+        -20.95,
+        13.831,
+        0.125
+       ]
+      },
+      "triangles": 804,
+      "ranges": [
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 2704,
+        "triangleCount": 380
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 0,
+        "triangleCount": 104
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 546,
+        "triangleCount": 92
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 32,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 16,
+        "triangleCount": 22
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-176399",
+      "pandId": "0363100012176399",
+      "buildingId": "NL.IMBAG.Pand.0363100012176399",
+      "address": "Leidsestraat 26",
+      "frontage": {
+       "x0": -21,
+       "x1": -17.769,
+       "widthM": 3.231
+      },
+      "bounds": {
+       "min": [
+        -21,
+        0,
+        -19.961
+       ],
+       "max": [
+        -17.679,
+        12.248,
+        0.073
+       ]
+      },
+      "triangles": 1114,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 215
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 84,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 3084,
+        "triangleCount": 640
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 0,
+        "triangleCount": 104
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 638,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 0,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-171593",
+      "pandId": "0363100012171593",
+      "buildingId": "NL.IMBAG.Pand.0363100012171593",
+      "address": "Leidsestraat 24",
+      "frontage": {
+       "x0": -17.769,
+       "x1": -11.496,
+       "widthM": 6.273
+      },
+      "bounds": {
+       "min": [
+        -17.77,
+        0,
+        -20.711
+       ],
+       "max": [
+        -11.397,
+        15.454,
+        0.541
+       ]
+      },
+      "triangles": 1299,
+      "ranges": [
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 122
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 576,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 3724,
+        "triangleCount": 712
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 710,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 42,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 38,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-171591",
+      "pandId": "0363100012171591",
+      "buildingId": "NL.IMBAG.Pand.0363100012171591",
+      "address": "Leidsestraat 20",
+      "frontage": {
+       "x0": -11.496,
+       "x1": -2.987,
+       "widthM": 8.509
+      },
+      "bounds": {
+       "min": [
+        -11.497,
+        0,
+        -20.767
+       ],
+       "max": [
+        -2.987,
+        16.416,
+        0.38
+       ]
+      },
+      "triangles": 1378,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 83
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 144,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 12,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 4436,
+        "triangleCount": 632
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 0,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 0,
+        "triangleCount": 52
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 860,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 62,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 49,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-171603",
+      "pandId": "0363100012171603",
+      "buildingId": "NL.IMBAG.Pand.0363100012171603",
+      "address": "Leidsestraat 18",
+      "frontage": {
+       "x0": -2.987,
+       "x1": 1.044,
+       "widthM": 4.032
+      },
+      "bounds": {
+       "min": [
+        -3.226,
+        0,
+        -15.783
+       ],
+       "max": [
+        1.087,
+        13.509,
+        0.356
+       ]
+      },
+      "triangles": 935,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 288,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 36,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 5068,
+        "triangleCount": 420
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 52,
+        "triangleCount": 134
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1016,
+        "triangleCount": 78
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 82,
+        "triangleCount": 25
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 60,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-177447",
+      "pandId": "0363100012177447",
+      "buildingId": "NL.IMBAG.Pand.0363100012177447",
+      "address": "Leidsestraat 16",
+      "frontage": {
+       "x0": 1.044,
+       "x1": 5.286,
+       "widthM": 4.241
+      },
+      "bounds": {
+       "min": [
+        1.044,
+        0,
+        -14.918
+       ],
+       "max": [
+        5.286,
+        14.052,
+        0.229
+       ]
+      },
+      "triangles": 1093,
+      "ranges": [
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 348,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 5488,
+        "triangleCount": 656
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1094,
+        "triangleCount": 102
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 12,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 11,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-177448",
+      "pandId": "0363100012177448",
+      "buildingId": "NL.IMBAG.Pand.0363100012177448",
+      "address": "Leidsestraat 14",
+      "frontage": {
+       "x0": 5.286,
+       "x1": 9.477,
+       "widthM": 4.191
+      },
+      "bounds": {
+       "min": [
+        5.141,
+        0,
+        -18.519
+       ],
+       "max": [
+        9.477,
+        15.71,
+        0.5
+       ]
+      },
+      "triangles": 1019,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 63
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 432,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 6144,
+        "triangleCount": 460
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 0,
+        "triangleCount": 42
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1196,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 107,
+        "triangleCount": 16
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 66,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-171601",
+      "pandId": "0363100012171601",
+      "buildingId": "NL.IMBAG.Pand.0363100012171601",
+      "address": "Leidsestraat 12",
+      "frontage": {
+       "x0": 9.477,
+       "x1": 13.687,
+       "widthM": 4.21
+      },
+      "bounds": {
+       "min": [
+        9.312,
+        0,
+        -20.225
+       ],
+       "max": [
+        13.699,
+        13.44,
+        0.625
+       ]
+      },
+      "triangles": 719,
+      "ranges": [
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 588,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 84,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 6604,
+        "triangleCount": 364
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1292,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 52,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-171602",
+      "pandId": "0363100012171602",
+      "buildingId": "NL.IMBAG.Pand.0363100012171602",
+      "address": "Leidsestraat 8-10",
+      "frontage": {
+       "x0": 13.687,
+       "x1": 22.058,
+       "widthM": 8.372
+      },
+      "bounds": {
+       "min": [
+        12.954,
+        0,
+        -20.23
+       ],
+       "max": [
+        22.062,
+        13.29,
+        0.497
+       ]
+      },
+      "triangles": 2301,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 672,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 96,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 6968,
+        "triangleCount": 1104
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 186,
+        "triangleCount": 42
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1380,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 52,
+        "firstTriangle": 7,
+        "triangleCount": 201
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-171666",
+      "pandId": "0363100012171666",
+      "buildingId": "NL.IMBAG.Pand.0363100012171666",
+      "address": "Leidsestraat 6",
+      "frontage": {
+       "x0": 22.058,
+       "x1": 26.26,
+       "widthM": 4.201
+      },
+      "bounds": {
+       "min": [
+        21.893,
+        0,
+        -20.236
+       ],
+       "max": [
+        26.26,
+        13.04,
+        0.078
+       ]
+      },
+      "triangles": 1538,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 57
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 912,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 120,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 8072,
+        "triangleCount": 1004
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 104,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1638,
+        "triangleCount": 164
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 123,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 76,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-171664",
+      "pandId": "0363100012171664",
+      "buildingId": "NL.IMBAG.Pand.0363100012171664",
+      "address": "Leidsestraat 4",
+      "frontage": {
+       "x0": 26.26,
+       "x1": 32.6,
+       "widthM": 6.34
+      },
+      "bounds": {
+       "min": [
+        26.164,
+        0,
+        -10.815
+       ],
+       "max": [
+        32.6,
+        18.6,
+        0.411
+       ]
+      },
+      "triangles": 2525,
+      "ranges": [
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 81
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 732,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 9076,
+        "triangleCount": 1792
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 1802,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 128,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 88,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "lface-171667",
+      "pandId": "0363100012171667",
+      "buildingId": "NL.IMBAG.Pand.0363100012171667",
+      "address": "Leidsestraat 2",
+      "frontage": {
+       "x0": 32.6,
+       "x1": 39.139,
+       "widthM": 6.539
+      },
+      "bounds": {
+       "min": [
+        32.6,
+        0,
+        -12.934
+       ],
+       "max": [
+        40.49,
+        21.01,
+        0.399
+       ]
+      },
+      "triangles": 1130,
+      "ranges": [
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 58
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 1068,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 132,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 10868,
+        "triangleCount": 644
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 2042,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 140,
+        "triangleCount": 22
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 96,
+        "triangleCount": 6
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

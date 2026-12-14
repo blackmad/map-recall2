@@ -1,0 +1,192 @@
+{
+ "street": "Overtoom",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012155990",
+   "addresses": [
+    "Overtoom 93A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 93A-O",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000768487"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012237187",
+   "addresses": [
+    "Overtoom 95",
+    "Overtoom 95A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 95-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000768490"
+    },
+    {
+     "address": "Overtoom 95A-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000768495"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4846043122,
+     "lngLat": [
+      4.8746971,
+      52.3624155
+     ],
+     "tags": {
+      "amenity": "bar",
+      "check_date": "2025-03-12",
+      "name": "Koffie Academie",
+      "name:nl": "Koffie Academie",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012236976",
+   "addresses": [
+    "Overtoom 97",
+    "Overtoom 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 97-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000768501"
+    },
+    {
+     "address": "Overtoom 99-H",
+     "use": "winkelfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000768506"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12660022834,
+     "lngLat": [
+      4.8744533,
+      52.3623612
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Snackbar Miriam",
+      "outdoor_seating": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12660028143,
+     "lngLat": [
+      4.8745443,
+      52.3623789
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Take Wok"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012160269",
+   "addresses": [
+    "Overtoom 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Overtoom 101-HV",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001005335"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 497171384,
+     "lngLat": [
+      4.8742446,
+      52.3622867
+     ],
+     "tags": {
+      "addr:housenumber": "109",
+      "addr:street": "Overtoom",
+      "amenity": "restaurant",
+      "check_date": "2025-03-13",
+      "indoor_seating": "yes",
+      "name": "One Dim Sum",
+      "outdoor_seating": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "node",
+     "id": 1811018166,
+     "lngLat": [
+      4.8743943,
+      52.3623138
+     ],
+     "tags": {
+      "check_date": "2025-03-13",
+      "name": "Bonsoir",
+      "shop": "convenience",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12657349085,
+     "lngLat": [
+      4.8743176,
+      52.3624071
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  }
+ ]
+}

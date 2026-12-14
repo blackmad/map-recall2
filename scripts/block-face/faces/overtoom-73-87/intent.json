@@ -1,0 +1,593 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "overtoom-73-87",
+ "street": "Overtoom",
+ "sources": [
+  {
+   "id": "strip-2024-11-29",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-29",
+   "image": "staging/block-face/overtoom-73-87/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Overtoom 71-87: 71-79 three-storey 1873 brown brick fronts (with 4-storey right half on 77); 81-83 four-storey Apotheek Wittop Koning; 85 Effendy (3 brick bays + 1 stucco bay); 87 white stucco corner."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012236959",
+   "slug": "overtoom-236959",
+   "address": "Overtoom 71",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Overtoom",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 4.1, 3.9],
+      "windowHead": {"kind": "segmental"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {"sill": 0.15, "rise": 1.0, "setback": 0.35},
+      "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 0.8},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222426",
+       "fascia": true,
+       "fasciaColour": "#222426",
+       "sign": {"text": "DOMINOS", "textColour": "#e8ecee"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#1c1711",
+     "frame": "#e8e6de",
+     "door": "#1c1e20",
+     "stone": "#dcd6c8",
+     "cornice": "#dcd6c8"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Domino's",
+    "category": "amenity=fast_food",
+    "osm": {"type": "node", "id": 2411543475, "name": "Domino's"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: Domino's dark fascia storefront"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark storefront Domino's",
+    "signage": "white lettering on dark fascia",
+    "roofline": "simple cornice with central pedimented dormer",
+    "citation": "strip 2024-11-29 pand 1 (236959)",
+    "photoRows": [1, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012160936",
+   "slug": "overtoom-160936",
+   "address": "Overtoom 73",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Overtoom",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 4.1, 4.1],
+      "bayWindows": {"bays": {"from": 1, "to": 1}, "storeys": [1], "finish": "painted", "cap": "flat"},
+      "balconies": {"storeys": [2], "bays": [1], "style": "guard"},
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {"sill": 0.15, "rise": 1.0, "setback": 0.35},
+      "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 0.8},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1e2020",
+       "fascia": true,
+       "fasciaColour": "#1e2020"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#221c14",
+     "frame": "#e8e6de",
+     "door": "#1c1e1e",
+     "stone": "#dcd6c8",
+     "cornice": "#dcd6c8"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "AD Amsterdam huidkliniek",
+    "category": "shop=beauty",
+    "osm": {"type": "node", "id": 2809449329, "name": "AD Amsterdam huidkliniek"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-only",
+    "note": "strip 2024-11-29: dark ground storefront, white erker on first floor"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 (centre erker) | 2: 3 (centre balcony) | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark storefront",
+    "signage": "none",
+    "roofline": "simple cornice with central pedimented dormer",
+    "citation": "strip 2024-11-29 pand 2 (160936)",
+    "photoRows": [1, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012164792",
+   "slug": "overtoom-164792",
+   "address": "Overtoom 75-77",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Overtoom",
+      "share": 0.5,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 4.1, 4.1],
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {"sill": 0.45, "rise": 1.0, "setback": 0.9},
+      "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 0.8},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222424",
+       "fascia": true,
+       "fasciaColour": "#222424"
+      }
+     },
+     {
+      "id": "front1",
+      "street": "Overtoom",
+      "share": 0.5,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.8, 3.7, 3.6, 3.6],
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {"sill": 0.45, "rise": 1.0, "setback": 0.9},
+      "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 0.8},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#222424",
+       "fascia": true,
+       "fasciaColour": "#222424",
+       "sign": {"text": "ETOS", "textColour": "#e8ecee"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#221c14",
+     "frame": "#e8e6de",
+     "door": "#1c1e1e",
+     "stone": "#dcd6c8",
+     "cornice": "#e4e0d4"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Etos",
+    "category": "shop=chemist",
+    "osm": {"type": "node", "id": 467095833, "name": "Etos"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-only",
+    "note": "strip 2024-11-29: 75 three-storey left wing, 77 four-storey right wing with heavy cornice"
+   },
+   "rhythm": {
+    "bays": "3 + 3 window axes",
+    "windowsPerStorey": "ground: shop | 1: 3+3 | 2: 3+3 | 3: 0+3 | roof: 1+1 dormers",
+    "symmetry": "two 3-bay sections (three storeys left, four storeys right)",
+    "groundFloor": "dark Etos storefront",
+    "signage": "Etos fascia",
+    "roofline": "simple cornice left, heavy white cornice right, pedimented dormers",
+    "citation": "strip 2024-11-29 pand 3 (164792)"
+   }
+  },
+  {
+   "pandId": "0363100012160855",
+   "slug": "overtoom-160855",
+   "address": "Overtoom 79",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Overtoom",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [3.8, 4.0, 4.0],
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "dormerBody": "stone",
+      "dormerSize": {"sill": 0.15, "rise": 1.0, "setback": 0.35},
+      "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 0.8},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#2c363a",
+       "fascia": true,
+       "fasciaColour": "#2c363a",
+       "sign": {"text": "CENTRAAL", "textColour": "#7ec4d4"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#503b2e",
+     "frame": "#e8e6de",
+     "door": "#1c1e1e",
+     "stone": "#e4e0d4",
+     "cornice": "#e4e0d4"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "Centraal Stomerij",
+    "category": "shop=dry_cleaning",
+    "osm": {"type": "node", "id": 2809449381, "name": "Centraal Stomerij"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: dark teal fascia Centraal dry cleaners"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: shop | 1: 3 | 2: 3 | roof: 1 dormer",
+    "symmetry": "symmetric",
+    "groundFloor": "dark teal storefront Centraal",
+    "signage": "cyan lettering CENTRAAL on dark fascia",
+    "roofline": "heavy white cornice with central pedimented dormer",
+    "citation": "strip 2024-11-29 pand 4 (160855)",
+    "photoRows": [1, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012155842",
+   "slug": "overtoom-155842",
+   "address": "Overtoom 81",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Overtoom",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.4, 3.4, 3.3],
+      "windowHead": {"kind": "segmental"},
+      "dormers": 1,
+      "dormerStyle": "pointed",
+      "dormerBody": "stone",
+      "dormerSize": {"sill": 0.15, "rise": 1.0, "setback": 0.35},
+      "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 0.8},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#dcd8cc",
+       "fascia": true,
+       "fasciaColour": "#dcd8cc",
+       "sign": {"text": "APOTHEEK WITTOP", "textColour": "#2e4884"},
+       "residentialDoor": {"side": "left", "colour": "#222422"}
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#2c2818",
+     "wallTint": "measured",
+     "frame": "#e4e2d8",
+     "door": "#222422",
+     "stone": "#d8d4c8",
+     "cornice": "#4c3b30"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Apotheek Wittop Koning",
+    "category": "amenity=pharmacy",
+    "osm": {"type": "node", "id": 2809450539, "name": "Wittop Koning"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: Apotheek Wittop Koning cream fascia across 81-83"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 3 | 2: 3 | 3: 3 | roof: 1 pointed dormer",
+    "symmetry": "paired with 83",
+    "groundFloor": "cream pharmacy storefront with blue lettering",
+    "signage": "blue lettering APOTHEEK WITTOP on cream fascia",
+    "roofline": "dark bracketed cornice with central pointed dormer",
+    "citation": "strip 2024-11-29 pand 5 (155842)",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012157398",
+   "slug": "overtoom-157398",
+   "address": "Overtoom 83",
+   "sameAs": "0363100012155842",
+   "overrides": {
+    "fronts": [
+     {
+      "doorBay": 2,
+      "shopfront": {
+       "colour": "#dcd8cc",
+       "fascia": true,
+       "fasciaColour": "#dcd8cc",
+       "sign": {"text": "KONING", "textColour": "#2e4884"},
+       "residentialDoor": {"side": "right", "colour": "#222422"}
+      }
+     }
+    ]
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Koning",
+    "photoDate": "2024-11-29",
+    "agreement": "photo-only",
+    "note": "strip 2024-11-29: right half of Apotheek Wittop Koning"
+   },
+   "rhythm": {
+    "bays": "3 equal window axes",
+    "windowsPerStorey": "ground: shop + door | 1: 3 | 2: 3 | 3: 3 | roof: 1 pointed dormer",
+    "symmetry": "paired with 81",
+    "groundFloor": "cream pharmacy storefront with blue lettering",
+    "signage": "blue lettering KONING on cream fascia",
+    "roofline": "dark bracketed cornice with central pointed dormer",
+    "citation": "strip 2024-11-29 pand 6 (157398)",
+    "photoRows": [2, 3, 3, 3, 1],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012163204",
+   "slug": "overtoom-163204",
+   "address": "Overtoom 85",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Overtoom",
+      "share": 0.72,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.5, 3.5, 3.5],
+      "dormers": 1,
+      "dormerStyle": "pointed",
+      "dormerBody": "stone",
+      "dormerSize": {"sill": 0.6, "rise": 0.9, "setback": 1.4},
+      "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 0.75},
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#201e1c",
+       "fascia": true,
+       "fasciaColour": "#201e1c",
+       "sign": {"text": "EFFENDY", "textColour": "#e6e0d2"}
+      }
+     },
+     {
+      "id": "front1",
+      "street": "Overtoom",
+      "share": 0.28,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 1,
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.5, 3.5, 3.5],
+      "dormers": 0,
+      "partyClip": true,
+      "palette": {
+       "brick": "#d6d4c8"
+      },
+      "groundFront": {
+       "kind": "wall",
+       "bays": ["door"]
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#221c14",
+     "frame": "#e8e6de",
+     "door": "#1e201e",
+     "stone": "#dcd8cc",
+     "cornice": "#e0dcd0"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "cafe",
+    "name": "Effendy",
+    "category": "amenity=cafe",
+    "osm": {"type": "node", "id": 2809450566, "name": "Effendy"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-only",
+    "note": "strip 2024-11-29: Effendy dark storefront (3 brick bays) + white stucco door bay right"
+   },
+   "rhythm": {
+    "bays": "3 brick axes + 1 white stucco axis",
+    "windowsPerStorey": "ground: shop + door | 1: 4 | 2: 4 | 3: 4 | roof: 1 dormer",
+    "symmetry": "asymmetric two-tone front",
+    "groundFloor": "dark Effendy storefront left, stucco entry right",
+    "signage": "dark fascia",
+    "roofline": "heavy white cornice with pointed dormer",
+    "citation": "strip 2024-11-29 pand 7 (163204)"
+   }
+  },
+  {
+   "pandId": "0363100012149493",
+   "slug": "overtoom-149493",
+   "address": "Overtoom 87",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Overtoom",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.7, 3.6, 3.6, 3.6],
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1e2020",
+       "fascia": true,
+       "fasciaColour": "#1e2020",
+       "sign": {"text": "SCHOOLTJE", "textColour": "#e6e2d8"}
+      }
+     }
+    ],
+    "palette": {
+     "wallMaterial": "stucco",
+     "brick": "#9a9d94",
+     "frame": "#e8e6de",
+     "door": "#1e2020",
+     "stone": "#dcd8cc",
+     "cornice": "#e0dcd0"
+    },
+    "roof": {
+     "material": "black-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Schooltje.nl",
+    "category": "shop=clothes",
+    "osm": {"type": "node", "id": 2809450583, "name": "Schooltje.nl"},
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-only",
+    "note": "strip 2024-11-29: white stucco corner building, black shopfront"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: shop | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "symmetric",
+    "groundFloor": "black storefront",
+    "signage": "dark fascia",
+    "roofline": "heavy white cornice",
+    "citation": "strip 2024-11-29 pand 8 (149493)",
+    "photoRows": [1, 2, 2, 2],
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012164792", "front": "front0", "stripRow": 371, "evidence": "strip 2024-11-29: 75 left wing cornice aligns with 73 at 12.0 m"},
+   {"pand": "0363100012164792", "front": "front1", "stripRow": 263, "evidence": "strip 2024-11-29: 77 tall right wing cornice at ~14.7 m"}
+  ],
+  "corniceGroups": [
+   {
+    "pands": ["0363100012236959", "0363100012160936"],
+    "evidence": "strip 2024-11-29: 71 and 73 share 12.0 m eaves line"
+   },
+   {
+    "pands": ["0363100012155842", "0363100012157398"],
+    "evidence": "strip 2024-11-29: 81-83 Apotheek Wittop Koning share 13.7 m cornice"
+   },
+   {
+    "pands": ["0363100012163204", "0363100012149493"],
+    "evidence": "strip 2024-11-29: 85 and 87 cornices align at ~14.4 m"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "keepSurvey": ["0363100012163204", "0363100012149493"],
+   "pitchDeg": 65,
+   "evidence": "strip 2024-11-29: pitched roofs behind cornices on 71, 73, 79, 81-83 clear pedimented dormers; 75-77 uses front roof; 85-87 keep 3DBAG multi-wing roofs"
+  }
+ }
+}

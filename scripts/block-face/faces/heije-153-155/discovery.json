@@ -1,0 +1,719 @@
+{
+ "street": "Jan Pieter Heijestraat",
+ "seed": "0363100012159137",
+ "members": [
+  "0363100012159137",
+  "0363100012153827"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012159137 (face continues: 154345)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012153827 (face continues: 154204)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012064619",
+   "reason": "frontage 38.2 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012065282",
+   "reason": "frontage 83.2 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012067918",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012089651"
+  },
+  {
+   "pandId": "0363100012069330",
+   "reason": "frontage 46.2 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012070571",
+   "reason": "frontage 37.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012076434",
+   "reason": "frontage 57.5 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012081099",
+   "reason": "frontage 69.3 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012081104",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012114626"
+  },
+  {
+   "pandId": "0363100012084999",
+   "reason": "frontage 43.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012086457",
+   "reason": "frontage 45.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012086694",
+   "reason": "frontage 75.4 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012087680",
+   "reason": "frontage 31.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012088786",
+   "reason": "frontage 30.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012088924",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012217017"
+  },
+  {
+   "pandId": "0363100012089651",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012094086"
+  },
+  {
+   "pandId": "0363100012091705",
+   "reason": "frontage 76.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012094086",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012149625"
+  },
+  {
+   "pandId": "0363100012105198",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012164079"
+  },
+  {
+   "pandId": "0363100012109545",
+   "reason": "frontage 30.5 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012110977",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012158034"
+  },
+  {
+   "pandId": "0363100012113367",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012088924"
+  },
+  {
+   "pandId": "0363100012118751",
+   "reason": "frontage 61.5 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012120031",
+   "reason": "frontage 54.1 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012125246",
+   "reason": "frontage 46.4 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012125636",
+   "reason": "frontage 49.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012126245",
+   "reason": "frontage 34.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012127014",
+   "reason": "frontage 32.3 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012128595",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012081104"
+  },
+  {
+   "pandId": "0363100012131484",
+   "reason": "frontage 38.3 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012150457",
+   "reason": "frontage 38.5 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012152334",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012154345"
+  },
+  {
+   "pandId": "0363100012152606",
+   "reason": "frontage 64.3 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012152607",
+   "reason": "frontage 38.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012152772",
+   "reason": "frontage 81.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012152814",
+   "reason": "frontage 64.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012152986",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012114626"
+  },
+  {
+   "pandId": "0363100012153065",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012156860"
+  },
+  {
+   "pandId": "0363100012153120",
+   "reason": "frontage 92.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012153329",
+   "reason": "frontage 44.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012153732",
+   "reason": "frontage 71.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012153736",
+   "reason": "frontage 120.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012153805",
+   "reason": "frontage 48.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012154170",
+   "reason": "frontage 56.4 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012154320",
+   "reason": "frontage 88.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012154347",
+   "reason": "frontage 54.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012154365",
+   "reason": "frontage 42.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012155953",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012154204"
+  },
+  {
+   "pandId": "0363100012156036",
+   "reason": "frontage 35.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012156037",
+   "reason": "frontage 31.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012156559",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012160262"
+  },
+  {
+   "pandId": "0363100012156619",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012152334"
+  },
+  {
+   "pandId": "0363100012156860",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012160800"
+  },
+  {
+   "pandId": "0363100012157027",
+   "reason": "frontage 71.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012157268",
+   "reason": "frontage 51.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012157774",
+   "reason": "frontage 59.1 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012158534",
+   "reason": "frontage 91.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012158780",
+   "reason": "frontage 96.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012158808",
+   "reason": "frontage 66.2 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012158869",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012154204"
+  },
+  {
+   "pandId": "0363100012159060",
+   "reason": "frontage 46.5 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012159191",
+   "reason": "frontage 108.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012159507",
+   "reason": "frontage 114.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012159632",
+   "reason": "frontage 99.1 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012159678",
+   "reason": "frontage 86.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012159737",
+   "reason": "frontage 111.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012159862",
+   "reason": "frontage 105.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012160011",
+   "reason": "frontage 61.3 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012160262",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012161276"
+  },
+  {
+   "pandId": "0363100012160319",
+   "reason": "frontage 48.5 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012160361",
+   "reason": "frontage 35.4 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012160519",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012153065"
+  },
+  {
+   "pandId": "0363100012160738",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012153065"
+  },
+  {
+   "pandId": "0363100012161184",
+   "reason": "frontage 84.6 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012161236",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012160800"
+  },
+  {
+   "pandId": "0363100012161276",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012161560"
+  },
+  {
+   "pandId": "0363100012161336",
+   "reason": "frontage 48.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012161547",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012154204"
+  },
+  {
+   "pandId": "0363100012161560",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012162048"
+  },
+  {
+   "pandId": "0363100012161611",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012166851"
+  },
+  {
+   "pandId": "0363100012161662",
+   "reason": "frontage 94.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012161695",
+   "reason": "frontage 77.2 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012161813",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012154204"
+  },
+  {
+   "pandId": "0363100012161995",
+   "reason": "frontage 51.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012162217",
+   "reason": "frontage 38.1 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012162813",
+   "reason": "frontage 94.2 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012162973",
+   "reason": "frontage 55.6 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012163106",
+   "reason": "frontage 33.6 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012163159",
+   "reason": "frontage 74.4 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012163335",
+   "reason": "frontage 66.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012163344",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012161611"
+  },
+  {
+   "pandId": "0363100012163642",
+   "reason": "frontage 41.1 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012163835",
+   "reason": "frontage 61.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012163885",
+   "reason": "frontage 39.6 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012164069",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012154345"
+  },
+  {
+   "pandId": "0363100012164114",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012161611"
+  },
+  {
+   "pandId": "0363100012164140",
+   "reason": "frontage 43.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012164401",
+   "reason": "frontage 38.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012164432",
+   "reason": "frontage 32.4 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012164680",
+   "reason": "frontage 69.3 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012164920",
+   "reason": "frontage 80.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012165336",
+   "reason": "frontage 82.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012165380",
+   "reason": "frontage 59.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012165470",
+   "reason": "frontage 74.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012165598",
+   "reason": "frontage 68.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012165671",
+   "reason": "frontage 46.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012165673",
+   "reason": "frontage 102.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012165802",
+   "reason": "frontage 100.3 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012165942",
+   "reason": "frontage 56.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012166033",
+   "reason": "frontage 64.2 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012166398",
+   "reason": "frontage 54.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012166552",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012152334"
+  },
+  {
+   "pandId": "0363100012166812",
+   "reason": "frontage 79.5 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012166851",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012235951"
+  },
+  {
+   "pandId": "0363100012166872",
+   "reason": "no frontage on Jan Pieter Heijestraat: No footprint edge faces Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012166885",
+   "reason": "frontage 86.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012167069",
+   "reason": "frontage 89.6 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012183437",
+   "reason": "frontage 30.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012183769",
+   "reason": "frontage 46.3 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012183880",
+   "reason": "frontage 38.4 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012183962",
+   "reason": "frontage 43.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012187267",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012154204"
+  },
+  {
+   "pandId": "0363100012187331",
+   "reason": "frontage 30.2 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012187332",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012135187"
+  },
+  {
+   "pandId": "0363100012188381",
+   "reason": "frontage 30.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012191764",
+   "reason": "frontage 33.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012192105",
+   "reason": "frontage 64.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012192240",
+   "reason": "frontage 98.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012192319",
+   "reason": "frontage 54.2 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012195507",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012158034"
+  },
+  {
+   "pandId": "0363100012196607",
+   "reason": "frontage 59.3 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012196680",
+   "reason": "frontage 38.4 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012197933",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012159137"
+  },
+  {
+   "pandId": "0363100012199380",
+   "reason": "frontage 53.9 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012199676",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012154204"
+  },
+  {
+   "pandId": "0363100012202866",
+   "reason": "frontage 93.0 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012202960",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012236639"
+  },
+  {
+   "pandId": "0363100012204713",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012166987"
+  },
+  {
+   "pandId": "0363100012208467",
+   "reason": "frontage 81.5 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012211600",
+   "reason": "frontage 46.3 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012217873",
+   "reason": "frontage 70.1 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012219337",
+   "reason": "frontage 75.5 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012225495",
+   "reason": "frontage 86.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012229863",
+   "reason": "frontage 33.7 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012233714",
+   "reason": "sightline to Jan Pieter Heijestraat crosses 0363100012166987"
+  },
+  {
+   "pandId": "0363100012235893",
+   "reason": "no frontage on Jan Pieter Heijestraat: No footprint edge faces Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012236369",
+   "reason": "no frontage on Jan Pieter Heijestraat: No footprint edge faces Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012236390",
+   "reason": "no frontage on Jan Pieter Heijestraat: No footprint edge faces Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012236555",
+   "reason": "frontage 43.8 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012236578",
+   "reason": "frontage 34.1 m from Jan Pieter Heijestraat"
+  },
+  {
+   "pandId": "0363100012112146",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012114626",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012135187",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012138646",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012149625",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012154247",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158033",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012158034",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159905",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012159965",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164079",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164223",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012166987",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012216988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012217017",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012217018",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236137",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236140",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012236639",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012237073",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012159137",
+   "alongM": 0,
+   "widthM": 4.97,
+   "eavesM": 12.9,
+   "roofMaxM": 15.29,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012153827",
+   "alongM": 5.02,
+   "widthM": 5.08,
+   "eavesM": 12.95,
+   "roofMaxM": 15.31,
+   "storeys3dbag": 5,
+   "builtYear": 1901,
+   "uncertainty": []
+  }
+ ]
+}

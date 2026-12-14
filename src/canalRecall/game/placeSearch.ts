@@ -18,8 +18,28 @@ export interface SearchPlace {
   detail: string;
 }
 
-interface Indexed extends SearchPlace { norm: string; words: string[] }
+interface NameVariant { norm: string; words: string[] }
+interface Indexed extends SearchPlace { norm: string; words: string[]; variants: NameVariant[] }
 export interface PlaceIndex { places: Indexed[] }
+
+/** Common abbreviations/aliases not present as substrings in the canonical name. */
+const BRAND_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  'saint laurent': ['ysl', 'yves saint laurent'],
+  'yves saint laurent': ['ysl', 'saint laurent'],
+  'albert heijn': ['ah'],
+};
+
+function variantsFor(norm: string): NameVariant[] {
+  const out: NameVariant[] = [{ norm, words: norm.split(' ') }];
+  const aliases = BRAND_ALIASES[norm];
+  if (aliases) {
+    for (const alias of aliases) {
+      const aNorm = normalizeName(alias);
+      if (aNorm && aNorm !== norm) out.push({ norm: aNorm, words: aNorm.split(' ') });
+    }
+  }
+  return out;
+}
 
 /** Lower case, accents off, punctuation to spaces: "H’ART Museum" ~ "hart museum", "Café 't Smalle" ~ "cafe t smalle". */
 export function normalizeName(text: string): string {
@@ -52,7 +72,7 @@ export function buildPlaceIndex(places: readonly SearchPlace[]): PlaceIndex {
       if (seen.has(`landmark:${norm}`)) continue;
       const existing = businessesByName.get(norm);
       if (existing?.some(other => metersApart(other, place) < SAME_SPOT_M)) continue;
-      const entry: Indexed = { ...place, norm, words: norm.split(' ') };
+      const entry: Indexed = { ...place, norm, words: norm.split(' '), variants: variantsFor(norm) };
       if (existing) existing.push(entry);
       else businessesByName.set(norm, [entry]);
       out.push(entry);
@@ -60,19 +80,29 @@ export function buildPlaceIndex(places: readonly SearchPlace[]): PlaceIndex {
     }
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ ...place, norm, words: norm.split(' ') });
+    out.push({ ...place, norm, words: norm.split(' '), variants: variantsFor(norm) });
   }
   return { places: out };
 }
 
-/** How well one query token matches a place: 0 best, Infinity no match. */
-function tokenScore(token: string, place: Indexed): number {
-  if (place.norm === token) return 0;
-  if (place.norm.startsWith(token)) return 1;
-  if (place.words.some(word => word.startsWith(token))) return 2;
+/** How well one query token matches a name variant: 0 best, Infinity no match. */
+function variantTokenScore(token: string, variant: NameVariant): number {
+  if (variant.norm === token) return 0;
+  if (variant.norm.startsWith(token)) return 1;
+  if (variant.words.some(word => word.startsWith(token))) return 2;
   // Dutch compounds: "gracht" finds "Herengracht…", "kerk" finds "Westerkerk".
-  if (token.length >= 3 && place.norm.includes(token)) return 3;
+  if (token.length >= 3 && variant.norm.includes(token)) return 3;
   return Infinity;
+}
+
+function scoreVariant(tokens: readonly string[], normQuery: string, variant: NameVariant): number {
+  let score = 0;
+  for (const token of tokens) {
+    const s = variantTokenScore(token, variant);
+    if (s === Infinity) return Infinity;
+    score += s;
+  }
+  return variant.norm === normQuery ? -1 : score;
 }
 
 /** The best `limit` places for a query; every token must match. Empty query → nothing. */
@@ -82,20 +112,18 @@ export function searchPlaces(index: PlaceIndex, query: string, limit = 8): Searc
   const tokens = norm.split(' ');
   const scored: { place: Indexed; score: number }[] = [];
   for (const place of index.places) {
-    let score = 0;
-    for (const token of tokens) {
-      const s = tokenScore(token, place);
-      if (s === Infinity) { score = Infinity; break; }
-      score += s;
+    let best = Infinity;
+    for (const variant of place.variants) {
+      const s = scoreVariant(tokens, norm, variant);
+      if (s < best) best = s;
     }
-    if (place.norm === norm) score = -1;
-    if (score !== Infinity) scored.push({ place, score });
+    if (best !== Infinity) scored.push({ place, score: best });
   }
   scored.sort((a, b) => a.score - b.score
     || KIND_ORDER[a.place.kind] - KIND_ORDER[b.place.kind]
     || a.place.name.length - b.place.name.length
     || a.place.name.localeCompare(b.place.name));
-  return scored.slice(0, limit).map(({ place: { norm: _n, words: _w, ...rest } }) => rest);
+  return scored.slice(0, limit).map(({ place: { norm: _n, words: _w, variants: _v, ...rest } }) => rest);
 }
 
 /** Centre of a polygon given as rings of [lat, lng] (outer ring first): area-weighted, mean of points if degenerate. */
@@ -122,11 +150,32 @@ export interface BoundaryRecord { id: number | string; name?: string; kind?: str
 export interface RoutePoiLike { id: string | number; name?: string; lat: number; lng: number }
 /** click-poi-info.json row: [osmId, name, lng, lat, category, description, address, website, …]. */
 export type ClickPoiRowLike = readonly [string, string, number, number, string, string, string, ...unknown[]];
+/** shop-templates.json: storefront sign names keyed by BAG pand ID. */
+export interface ShopTemplatesLike {
+  templates?: readonly string[];
+  buildings?: Readonly<Record<string, readonly [number, number, number, string?, ...unknown[]]>>;
+}
+
+const TEMPLATE_LABELS: Readonly<Record<string, string>> = {
+  ah: 'a supermarket', jumbo: 'a supermarket', dirk: 'a supermarket',
+  etos: 'a drugstore', hema: 'a department store', kruidvat: 'a drugstore',
+  febo: 'fast food', mcdonalds: 'fast food',
+  brownBar: 'a brown café', famFood: 'food', famGoods: 'a shop',
+  famServices: 'services', famHealth: 'health', famHoreca: 'café / restaurant',
+  clothes: 'a clothing shop', boutique: 'a boutique',
+};
+
+function templateDetail(tpl: string): string {
+  if (!tpl) return 'a shop';
+  if (TEMPLATE_LABELS[tpl]) return TEMPLATE_LABELS[tpl];
+  return tpl.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+}
 
 export function placesFromSources(input: {
   landmarks?: readonly RoutePoiLike[];
   businesses?: readonly ClickPoiRowLike[];
   boundaries?: readonly BoundaryRecord[];
+  shopTemplates?: ShopTemplatesLike;
 }): SearchPlace[] {
   const out: SearchPlace[] = [];
   for (const b of input.boundaries ?? []) {
@@ -143,6 +192,15 @@ export function placesFromSources(input: {
     const [osmId, name, lng, lat, , description, address] = row;
     if (!name) continue;
     out.push({ id: `poi:${osmId}`, name, lat, lng, kind: 'business', detail: [description, address].filter(Boolean).join(' · ') });
+  }
+  const tplNames = input.shopTemplates?.templates ?? [];
+  for (const [pandId, row] of Object.entries(input.shopTemplates?.buildings ?? {})) {
+    const [tplIdx, lng, lat, rawName] = row;
+    const name = typeof rawName === 'string' ? rawName.trim() : '';
+    if (!name) continue;
+    const tpl = tplNames[tplIdx] ?? '';
+    if (tpl === 'vacant') continue;
+    out.push({ id: `shop:${pandId}`, name, lat, lng, kind: 'business', detail: templateDetail(tpl) });
   }
   return out;
 }

@@ -1,0 +1,566 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "heije-123-131",
+ "street": "Jan Pieter Heijestraat",
+ "sources": [
+  {
+   "id": "strip-2024-11-29",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-29",
+   "image": "staging/block-face/heije-123-131/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "agent",
+  "passes": 1,
+  "note": "Jan Pieter Heijestraat 121-131B: 121-125 brown brick 3-bay shops; 127-129 ochre brick mirrored pair (Sushito, Loenatix); 131-131A gabled pair with balconies; 131B Spaghetteria."
+ },
+ "types": [],
+ "houses": [
+  {
+   "pandId": "0363100012153354",
+   "slug": "heije-153354",
+   "address": "Jan Pieter Heijestraat 121",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 2.9],
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1f3a6d",
+       "fascia": true,
+       "fasciaColour": "#1f3a6d",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#1f3a6d"
+       },
+       "sign": {
+        "text": "FLO'S APPETIZING",
+        "textColour": "#f2efe8",
+        "mount": "awning"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#805c44",
+     "frame": "#eeeeea",
+     "door": "#e8e4da",
+     "stone": "#e4e0d6",
+     "cornice": "#e0dcd2"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Flo's Appetizing",
+    "bag": ["winkelfunctie", "industriefunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: blue awning Flo's Appetizing, white door right"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop + door | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "3-bay corner block",
+    "groundFloor": "blue awning storefront, door right",
+    "signage": "blue awning",
+    "roofline": "bracketed cornice",
+    "citation": "strip 2024-11-29: 4 storeys, 3 bays, brown brick with white bands"
+   }
+  },
+  {
+   "pandId": "0363100012156517",
+   "slug": "heije-156517",
+   "address": "Jan Pieter Heijestraat 123",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 2.9],
+      "windowSurround": "keystone",
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#7a2b24",
+       "fascia": true,
+       "fasciaColour": "#7a2b24",
+       "sign": {
+        "text": "ALDISCO",
+        "textColour": "#f2efe8"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#7d5942",
+     "frame": "#efefe9",
+     "door": "#2a2822",
+     "stone": "#e5e1d7",
+     "cornice": "#e1ddd3"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Aldisco",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: dark red fascia Aldisco"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "paired with 125",
+    "groundFloor": "storefront with dark red fascia",
+    "signage": "fascia",
+    "roofline": "bracketed cornice, 1 dormer",
+    "citation": "strip 2024-11-29: 4 storeys, 3 bays, brown brick with white bands"
+   }
+  },
+  {
+   "pandId": "0363100012159620",
+   "slug": "heije-159620",
+   "address": "Jan Pieter Heijestraat 125",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 2.9],
+      "windowSurround": "keystone",
+      "dormers": 1,
+      "dormerStyle": "plain",
+      "roofFront": "mansard",
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#d8cdb2",
+       "fascia": true,
+       "fasciaColour": "#d8cdb2",
+       "sign": {
+        "text": "BEST DONER",
+        "textColour": "#2b251c"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#7f5b43",
+     "frame": "#eeeeea",
+     "door": "#e8e4da",
+     "stone": "#e4e0d6",
+     "cornice": "#e0dcd2"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Best Doner",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: cream fascia Best Doner"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "paired with 123",
+    "groundFloor": "cream storefront",
+    "signage": "fascia",
+    "roofline": "bracketed cornice, 1 dormer",
+    "citation": "strip 2024-11-29: 4 storeys, 3 bays, brown brick with white bands"
+   }
+  },
+  {
+   "pandId": "0363100012166132",
+   "slug": "heije-166132",
+   "address": "Jan Pieter Heijestraat 127",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 2,
+      "bayWidths": [0.75, 1.45],
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.2, 3.1, 2.9],
+      "windowHead": {
+       "kind": "segmental"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#1c3d2c",
+       "fascia": true,
+       "fasciaColour": "#1c3d2c",
+       "sign": {
+        "text": "SUSHITO",
+        "textColour": "#d9e4d8"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#b58246",
+     "frame": "#efefe9",
+     "door": "#e8e4da",
+     "stone": "#e8e2d4",
+     "cornice": "#e4dfd2"
+    },
+    "roof": {
+     "material": "red-tile"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Sushito",
+    "bag": ["bijeenkomstfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: dark green fascia Sushito, yellow-ochre brick upper"
+   },
+   "rhythm": {
+    "bays": "2 unequal axes",
+    "windowsPerStorey": "ground: door + shop | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "mirrored with 129",
+    "groundFloor": "dark green Sushito storefront",
+    "signage": "fascia",
+    "roofline": "cornice",
+    "citation": "strip 2024-11-29: 4 storeys, ochre brick, wide right bay"
+   }
+  },
+  {
+   "pandId": "0363100012162958",
+   "slug": "heije-162958",
+   "address": "Jan Pieter Heijestraat 129",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 1,
+      "windows": "t-window",
+      "bays": 2,
+      "bayWidths": [1.45, 0.75],
+      "storeys": 4,
+      "storeyHeights": [3.6, 3.2, 3.1, 2.9],
+      "windowHead": {
+       "kind": "segmental"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e4e0d6",
+       "fascia": true,
+       "fasciaColour": "#e4e0d6",
+       "sign": {
+        "text": "LOENATIX",
+        "textColour": "#262420"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#b78448",
+     "frame": "#eeeeea",
+     "door": "#2a2822",
+     "stone": "#e7e1d3",
+     "cornice": "#e3ded1"
+    },
+    "roof": {
+     "material": "bitumen"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Loenatix",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: cream fascia Loenatix, yellow-ochre brick upper"
+   },
+   "rhythm": {
+    "bays": "2 unequal axes",
+    "windowsPerStorey": "ground: shop + door | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "mirrored with 127",
+    "groundFloor": "cream Loenatix storefront",
+    "signage": "fascia",
+    "roofline": "cornice",
+    "citation": "strip 2024-11-29: 4 storeys, ochre brick, wide left bay"
+   }
+  },
+  {
+   "pandId": "0363100012156754",
+   "slug": "heije-156754",
+   "address": "Jan Pieter Heijestraat 131",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "cornice": "simple",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 2.9],
+      "windowSurround": "keystone",
+      "balconies": {
+       "storeys": [1, 2],
+       "bays": [1],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#4d4b34",
+       "fascia": true,
+       "fasciaColour": "#4d4b34",
+       "sign": {
+        "text": "TONY HAIRSTYLING",
+        "textColour": "#f2efe8"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#78523c",
+     "frame": "#efefe9",
+     "door": "#222420",
+     "stone": "#e4e0d6",
+     "cornice": "#e0dcd2"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "services",
+    "name": "Tony Hairstyling",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: olive-dark fascia, door left, centre balconies, gable"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: door + shop | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "paired with 131A",
+    "groundFloor": "olive-dark storefront",
+    "signage": "fascia",
+    "roofline": "pointed gable",
+    "citation": "strip 2024-11-29: 4 storeys + gable, 3 bays, centre balconies"
+   }
+  },
+  {
+   "pandId": "0363100012166256",
+   "slug": "heije-166256",
+   "address": "Jan Pieter Heijestraat 131A",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "point",
+      "cornice": "simple",
+      "doorBay": 2,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 2.9],
+      "windowSurround": "keystone",
+      "balconies": {
+       "storeys": [1, 2],
+       "bays": [1],
+       "style": "guard"
+      },
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e2ded2",
+       "fascia": true,
+       "fasciaColour": "#e2ded2",
+       "sign": {
+        "text": "WARUNG CELEBES",
+        "textColour": "#262420"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#7a543e",
+     "frame": "#eeeeea",
+     "door": "#222420",
+     "stone": "#e5e1d7",
+     "cornice": "#e1ddd3"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Warung Celebes",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: cream fascia Warung Celebes, door right, centre balconies, gable"
+   },
+   "rhythm": {
+    "bays": "3 window axes",
+    "windowsPerStorey": "ground: shop + door | 1: 3 | 2: 3 | 3: 3",
+    "symmetry": "paired with 131",
+    "groundFloor": "cream storefront",
+    "signage": "fascia",
+    "roofline": "pointed gable",
+    "citation": "strip 2024-11-29: 4 storeys + gable, 3 bays, centre balconies"
+   }
+  },
+  {
+   "pandId": "0363100012166730",
+   "slug": "heije-166730",
+   "address": "Jan Pieter Heijestraat 131B",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Jan Pieter Heijestraat",
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": 0,
+      "windows": "t-window",
+      "bays": 2,
+      "storeys": 4,
+      "storeyHeights": [3.5, 3.2, 3.1, 2.9],
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "shopfront": {
+       "colour": "#e6dec8",
+       "fascia": true,
+       "fasciaColour": "#e6dec8",
+       "awning": {
+        "style": "fabric-straight",
+        "colour": "#e6dec8"
+       },
+       "sign": {
+        "text": "SPAGHETTERIA",
+        "textColour": "#2a241c",
+        "mount": "awning"
+       }
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#7c5640",
+     "frame": "#efefe9",
+     "door": "#222420",
+     "stone": "#e4e0d6",
+     "cornice": "#e0dcd2"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "restaurant",
+    "name": "Spaghetteria Caffè Jan Pieter Heijestraat",
+    "bag": ["winkelfunctie"],
+    "photoDate": "2024-11-29",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-11-29: cream awning Spaghetteria"
+   },
+   "rhythm": {
+    "bays": "2 window axes",
+    "windowsPerStorey": "ground: storefront | 1: 2 | 2: 2 | 3: 2",
+    "symmetry": "2-bay corner block",
+    "groundFloor": "cream awning storefront",
+    "signage": "cream awning",
+    "roofline": "bracketed cornice",
+    "citation": "strip 2024-11-29: 4 storeys, 2 bays, brown brick with white bands"
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {"pand": "0363100012153354", "stripRow": 310, "evidence": "strip 2024-11-29: cornice line at ~12.8 m"},
+   {"pand": "0363100012156517", "stripRow": 310, "evidence": "strip 2024-11-29: cornice line at ~12.8 m"},
+   {"pand": "0363100012159620", "stripRow": 310, "evidence": "strip 2024-11-29: cornice line at ~12.8 m"}
+  ],
+  "corniceGroups": [
+   {
+    "pands": ["0363100012166132", "0363100012162958"],
+    "evidence": "strip 2024-11-29: matching ochre brick pair 127-129"
+   },
+   {
+    "pands": ["0363100012156754", "0363100012166256"],
+    "evidence": "strip 2024-11-29: matching gabled pair 131-131A"
+   }
+  ],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 30,
+   "evidence": "strip 2024-11-29 shows sky above cornices and gables"
+  }
+ }
+}
