@@ -1,0 +1,18 @@
+{
+  "id": "oba-bijlmerplein",
+  "countedBy": "counted from rectified panorama w01-331 (recording_2025-09-01_06-33-45_08095, 2025-09-01)",
+  "facades": [
+    {
+      "name": "OBA Bijlmerplein NW dark-brick crescent (331 deg)",
+      "bearing": 331,
+      "photo": "artifacts/landmark-briefs/oba-bijlmerplein/w01-331.jpg",
+      "alongM": [60.0, 164.0],
+      "heightM": [8.6, 27.2],
+      "rows": [18, 18, 18, 18, 18],
+      "columns": 18,
+      "symmetric": true,
+      "gables": 1,
+      "note": "Five upper dark-brown brick residential storeys with horizontal concrete sill bands along the curved NW crescent."
+    }
+  ]
+}

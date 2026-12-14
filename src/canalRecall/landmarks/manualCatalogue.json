@@ -278141,7 +278141,7 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 31.0,
+    "heightMetres": 31,
     "bagYear": 2020,
     "surveyed": {
       "anchor": [
@@ -278184,7 +278184,7 @@
       ],
       "headingDegrees": 0,
       "lengthMetres": 55.4,
-      "widthMetres": 46.0
+      "widthMetres": 46
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -278410,7 +278410,7 @@
       ],
       "headingDegrees": 0,
       "lengthMetres": 68.8,
-      "widthMetres": 82.0
+      "widthMetres": 82
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -278483,6 +278483,284 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free flat-colour geometry on the exact 76-vertex semicircular BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "hva-wibauthuis",
+    "name": "Hogeschool van Amsterdam (Wibauthuis)",
+    "landmarkId": "school-hogeschool-van-amsterdam",
+    "modelUrl": "./models/hva-wibauthuis.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012241500"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.90988115,
+        52.3592622
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 74.4,
+      "widthMetres": 89.6
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 56.2,
+    "bagYear": 2015,
+    "surveyed": {
+      "anchor": [
+        4.90988115,
+        52.3592622
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012241500 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/hva-wibauthuis-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "brick": "#7b4637",
+      "stone": "#b8b5ae",
+      "glass": "#496470",
+      "frame": "#3d4448",
+      "slate": "#444a4e"
+    },
+    "attribution": {
+      "title": "Hogeschool van Amsterdam — Wibauthuis (Wibautstraat 3b, 2015)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012241500",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 32-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "antoni-van-leeuwenhoek",
+    "name": "Antoni van Leeuwenhoek",
+    "landmarkId": "hospital-antoni-van-leeuwenhoek",
+    "modelUrl": "./models/antoni-van-leeuwenhoek.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012149452"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.82606613,
+        52.35034096
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 178,
+      "widthMetres": 185.5
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 36.8,
+    "bagYear": 1973,
+    "surveyed": {
+      "anchor": [
+        4.82606613,
+        52.35034096
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012149452 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/antoni-van-leeuwenhoek-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "stone": "#dfdcd2",
+      "concrete": "#9c9d9a",
+      "blue": "#799ba4",
+      "slate": "#3d4449",
+      "glass": "#425c6c"
+    },
+    "attribution": {
+      "title": "Antoni van Leeuwenhoek / NKI Cancer Institute (Plesmanlaan 121)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012149452",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 102-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "oba-molenwijk",
+    "name": "OBA Molenwijk",
+    "landmarkId": "library-oba-molenwijk",
+    "modelUrl": "./models/oba-molenwijk.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012098534"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8929526,
+        52.41780642
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 28,
+      "widthMetres": 25.2
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 4.72,
+    "bagYear": 1971,
+    "surveyed": {
+      "anchor": [
+        4.8929526,
+        52.41780642
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012098534 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/oba-molenwijk-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "stone": "#c8c0ad",
+      "dark": "#31373c",
+      "concrete": "#8f928e",
+      "glass": "#425b68",
+      "white": "#eae8e1"
+    },
+    "attribution": {
+      "title": "OBA Molenwijk (Molenwijk 21, Amsterdam Noord)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012098534",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 13-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "oba-ganzenhoef",
+    "name": "OBA Ganzenhoef",
+    "landmarkId": "library-oba-ganzenhoef",
+    "modelUrl": "./models/oba-ganzenhoef.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012131914"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.97618466,
+        52.32271374
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 113,
+      "widthMetres": 106
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 18.55,
+    "bagYear": 1998,
+    "surveyed": {
+      "anchor": [
+        4.97618466,
+        52.32271374
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012131914 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/oba-ganzenhoef-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "stone": "#cec8b8",
+      "frame": "#b9c0c4",
+      "concrete": "#989b98",
+      "blue": "#9eb4be",
+      "glass": "#3c5460"
+    },
+    "attribution": {
+      "title": "OBA Ganzenhoef / Ganzenhoef Educatief Centrum (Bijlmerdreef 1289)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012131914",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 30-vertex curved BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "oba-reigersbos",
+    "name": "OBA Reigersbos",
+    "landmarkId": "library-oba-reigersbos",
+    "modelUrl": "./models/oba-reigersbos.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012073560"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.97644273,
+        52.29616893
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 53.2,
+      "widthMetres": 85.2
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 20.22,
+    "bagYear": 1984,
+    "surveyed": {
+      "anchor": [
+        4.97644273,
+        52.29616893
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012073560 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/oba-reigersbos-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "stone": "#bdbab0",
+      "white": "#eeede7",
+      "dark": "#2b3238",
+      "slate": "#5e656a",
+      "concrete": "#9c9e9a",
+      "glass": "#466575"
+    },
+    "attribution": {
+      "title": "OBA Reigersbos (Rossumplein 1, Amsterdam Zuidoost, 1984)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012073560",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 102-vertex curved BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "oba-bijlmerplein",
+    "name": "OBA Bijlmerplein",
+    "landmarkId": "library-oba-bijlmerplein",
+    "modelUrl": "./models/oba-bijlmerplein.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012079410"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.95487911,
+        52.31578601
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 164,
+      "widthMetres": 155.5
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 34.54,
+    "bagYear": 2005,
+    "surveyed": {
+      "anchor": [
+        4.95487911,
+        52.31578601
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012079410 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/oba-bijlmerplein-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "brick": "#523b32",
+      "stone": "#d5cbb2",
+      "white": "#dce1e3",
+      "dark": "#2a3035",
+      "concrete": "#9a9c98",
+      "glass": "#415c6a"
+    },
+    "attribution": {
+      "title": "OBA Bijlmerplein / OBA Imagine (Bijlmerplein 393, Amsterdam Zuidoost)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012079410",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 130-vertex curved BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
     }
   }
 ]

@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "oba-molenwijk",
+  "pand": "0363100012098534",
+  "brief": "scripts/landmarks/oba-molenwijk-brief.md",
+  "signature": [
+    "w01-358-window-shape-1",
+    "w04-268-window-shape-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-358",
+      "bearing": 358,
+      "lengthM": 27,
+      "centre": [
+        4.892966,
+        52.417921
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-02_11-20-56_00192",
+      "capturedAt": "2025-09-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-358-window-shape-1",
+          "kind": "window-shape",
+          "description": "Single-storey beige-brick community library hall with bold deep dark-charcoal upper fascia band and 4 regular multi-pane windows",
+          "where": "north entrance front",
+          "approxSizeM": [
+            27,
+            4.5
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w02-88",
+      "bearing": 88,
+      "lengthM": 24.6,
+      "centre": [
+        4.8931715,
+        52.4178155
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2024-09-30_09-22-08_00307",
+      "capturedAt": "2024-09-30",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-88-window-shape-1",
+          "kind": "window-shape",
+          "description": "Single-storey pale beige-brick pavilion facade with dark upper fascia or horizontal window strip",
+          "where": "wall w02-88 (undefined)",
+          "approxSizeM": [
+            25,
+            4
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w03-178",
+      "bearing": 178,
+      "lengthM": 16.2,
+      "centre": [
+        4.89306,
+        52.417702
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2024-09-30_09-22-08_00313",
+      "capturedAt": "2024-09-30",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-178-window-shape-1",
+          "kind": "window-shape",
+          "description": "Single-storey pale beige-brick pavilion facade with dark upper fascia or horizontal window strip",
+          "where": "wall w03-178 (undefined)",
+          "approxSizeM": [
+            16,
+            4
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w04-268",
+      "bearing": 268,
+      "lengthM": 16.1,
+      "centre": [
+        4.8927725,
+        52.4178435
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001763_pano_0000_001865",
+      "capturedAt": "2020-06-24",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-268-window-shape-1",
+          "kind": "window-shape",
+          "description": "Lower 3.4 m pale-brick library wing with recessed horizontal dark-spandrel window strips and thin roof coping",
+          "where": "west park front",
+          "approxSizeM": [
+            16,
+            3.4
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w05-179",
+      "bearing": 179,
+      "lengthM": 7.3,
+      "centre": [
+        4.8928305,
+        52.417772
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-179-window-shape-1",
+          "kind": "window-shape",
+          "description": "Single-storey pale beige-brick pavilion facade with dark upper fascia or horizontal window strip",
+          "where": "wall w05-179 (undefined)",
+          "approxSizeM": [
+            7,
+            4
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w06-268",
+      "bearing": 268,
+      "lengthM": 4.9,
+      "centre": [
+        4.8929395,
+        52.417721
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001763_pano_0000_001866",
+      "capturedAt": "2020-06-24",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-268-window-shape-1",
+          "kind": "window-shape",
+          "description": "Single-storey pale beige-brick pavilion facade with dark upper fascia or horizontal window strip",
+          "where": "wall w06-268 (undefined)",
+          "approxSizeM": [
+            5,
+            4
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

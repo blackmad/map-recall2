@@ -1,0 +1,18 @@
+{
+  "id": "hva-wibauthuis",
+  "countedBy": "counted from rectified panorama w06-340 (recording_2025-06-19_03-28-47_03484, 2025-06-19)",
+  "facades": [
+    {
+      "name": "HvA Wibauthuis SSE red-brown brick facade (160°)",
+      "bearing": 160,
+      "photo": "artifacts/landmark-briefs/hva-wibauthuis/w01-160.jpg",
+      "alongM": [0.0, 47.6],
+      "heightM": [4.6, 27.6],
+      "rows": [9, 9, 9, 9, 9, 9],
+      "columns": 9,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Six upper storeys of nine regular aluminium-framed university window bays framed by warm red-brown brick and pale horizontal stone bands."
+    }
+  ]
+}

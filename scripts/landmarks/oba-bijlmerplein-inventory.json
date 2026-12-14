@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "id": "oba-bijlmerplein",
+  "pand": "0363100012079410",
+  "brief": "scripts/landmarks/oba-bijlmerplein-brief.md",
+  "signature": [
+    "w01-331-window-shape-1",
+    "w02-106-canopy-1",
+    "w09-331-window-shape-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-331",
+      "bearing": 331,
+      "lengthM": 138.4,
+      "centre": [
+        4.9544936,
+        52.3159445
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_08095",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-331-window-shape-1",
+          "kind": "window-shape",
+          "description": "Curved 138 m dark-brown brick crescent with 5 upper horizontal ribbon storeys, concrete sill bands, and 2-storey pale glazed rooftop crown",
+          "where": "entire NW curved street facade",
+          "approxSizeM": [
+            138,
+            34
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w02-106",
+      "bearing": 106,
+      "lengthM": 44.1,
+      "centre": [
+        4.9544072,
+        52.3150387
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_01419",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-106-canopy-1",
+          "kind": "canopy",
+          "description": "Curved cream-yellow brick shopping drum with projecting curved retail canopy and rounded balconies",
+          "where": "SE curved shopping drum",
+          "approxSizeM": [
+            44,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w03-241",
+      "bearing": 241,
+      "lengthM": 43,
+      "centre": [
+        4.9537445,
+        52.3151145
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002170_pano_0002_000305",
+      "capturedAt": "2021-06-14",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-241-balcony-ironwork-1",
+          "kind": "balcony-ironwork",
+          "description": "Curved cream-yellow brick residential facade with stacked semicircular balconies above retail plinth",
+          "where": "SW curved plaza front",
+          "approxSizeM": [
+            43,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w04-61",
+      "bearing": 61,
+      "lengthM": 42,
+      "centre": [
+        4.9556358,
+        52.3159684
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_11-37-05_02198",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-61-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w04-61 (undefined)",
+          "approxSizeM": [
+            42,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w05-196",
+      "bearing": 196,
+      "lengthM": 30.5,
+      "centre": [
+        4.9541036,
+        52.3148852
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_01471",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-196-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w05-196 (undefined)",
+          "approxSizeM": [
+            31,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w06-137",
+      "bearing": 137,
+      "lengthM": 24.3,
+      "centre": [
+        4.9548778,
+        52.3154398
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_01430",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-137-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w06-137 (undefined)",
+          "approxSizeM": [
+            24,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w07-151",
+      "bearing": 151,
+      "lengthM": 22.4,
+      "centre": [
+        4.9546383,
+        52.3152791
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_01425",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-151-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w07-151 (undefined)",
+          "approxSizeM": [
+            22,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w08-152",
+      "bearing": 152,
+      "lengthM": 21.7,
+      "centre": [
+        4.9554842,
+        52.3157131
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_11-37-05_02328",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-152-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w08-152 (undefined)",
+          "approxSizeM": [
+            22,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w09-331",
+      "bearing": 331,
+      "lengthM": 20.5,
+      "centre": [
+        4.9535163,
+        52.3155527
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_08111",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w09-331-window-shape-1",
+          "kind": "window-shape",
+          "description": "OBA Imagine ground-floor glazed library entrance beneath 5 dark-brown brick residential storeys",
+          "where": "NW OBA Imagine library front",
+          "approxSizeM": [
+            21,
+            34
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w10-151",
+      "bearing": 151,
+      "lengthM": 15,
+      "centre": [
+        4.9552616,
+        52.3156188
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_01436",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w10-151-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w10-151 (undefined)",
+          "approxSizeM": [
+            15,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w11-241",
+      "bearing": 241,
+      "lengthM": 15,
+      "centre": [
+        4.9534391,
+        52.3154488
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_08053",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w11-241-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w11-241 (undefined)",
+          "approxSizeM": [
+            15,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w12-142",
+      "bearing": 142,
+      "lengthM": 13.5,
+      "centre": [
+        4.955084,
+        52.3155526
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_01434",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w12-142-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w12-142 (undefined)",
+          "approxSizeM": [
+            14,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w13-157",
+      "bearing": 157,
+      "lengthM": 12.1,
+      "centre": [
+        4.955705,
+        52.315782
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_11-37-05_02618",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w13-157-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w13-157 (undefined)",
+          "approxSizeM": [
+            12,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w14-61",
+      "bearing": 61,
+      "lengthM": 6.6,
+      "centre": [
+        4.9554023,
+        52.3162234
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_11-37-05_02641",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w14-61-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w14-61 (undefined)",
+          "approxSizeM": [
+            7,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w15-241",
+      "bearing": 241,
+      "lengthM": 5.4,
+      "centre": [
+        4.9536279,
+        52.3156187
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_08059",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w15-241-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w15-241 (undefined)",
+          "approxSizeM": [
+            5,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w16-62",
+      "bearing": 62,
+      "lengthM": 4.6,
+      "centre": [
+        4.9547653,
+        52.3153465
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-01_06-33-45_01447",
+      "capturedAt": "2025-09-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w16-62-window-shape-1",
+          "kind": "window-shape",
+          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "where": "wall w16-62 (undefined)",
+          "approxSizeM": [
+            5,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

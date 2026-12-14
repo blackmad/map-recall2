@@ -1,0 +1,18 @@
+{
+  "id": "oba-ganzenhoef",
+  "countedBy": "counted from rectified panorama w03-61 (recording_2025-09-08_06-59-14_01044, 2025-09-08)",
+  "facades": [
+    {
+      "name": "OBA Ganzenhoef NE curved concrete facade (61 deg)",
+      "bearing": 61,
+      "photo": "artifacts/landmark-briefs/oba-ganzenhoef/w03-61.jpg",
+      "alongM": [0.0, 43.2],
+      "heightM": [4.5, 14.2],
+      "rows": [8, 8, 8],
+      "columns": 8,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Three upper horizontal ribbon-window storeys divided by vertical aluminium pilasters."
+    }
+  ]
+}
