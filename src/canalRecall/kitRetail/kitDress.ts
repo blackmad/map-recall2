@@ -190,11 +190,11 @@ export function writeKitRooms(plan: KitDressPlan, roomBase: number, arrays: { la
   return plan.writes.size;
 }
 
-/** `?kitDress=1` (env KIT_DRESS=1): rooms behind kit shop glass. Default off until the frames are judged. */
+/** `?kitDress=0` (env KIT_DRESS=0) turns off rooms behind kit shop glass. Default on so block-face and corner shops show 3D parallax interiors. */
 export function kitDressEnabled(search?: string | null, env?: string | null): boolean {
   const q = search ? /[?&]kitDress=([01])\b/.exec(search)?.[1] : undefined;
   const v = q ?? (env === '0' || env === '1' ? env : undefined);
-  return v === '1';
+  return v !== '0';
 }
 let cached: boolean | undefined;
 export function kitDressOn(): boolean {

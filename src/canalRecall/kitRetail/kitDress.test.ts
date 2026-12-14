@@ -15,11 +15,12 @@ function quad(out: number[], x0: number, x1: number, y0: number, y1: number, z =
   out.push(x0, y0, z, x1, y0, z, x1, y1, z, x0, y0, z, x1, y1, z, x0, y1, z);
 }
 
-test('flag: off by default, ?kitDress=1 or KIT_DRESS=1 turns it on', () => {
-  assert.equal(kitDressEnabled(null, null), false);
-  assert.equal(kitDressEnabled('?engine=own', undefined), false);
+test('flag: on by default, ?kitDress=0 or KIT_DRESS=0 turns it off', () => {
+  assert.equal(kitDressEnabled(null, null), true);
+  assert.equal(kitDressEnabled('?engine=own', undefined), true);
   assert.equal(kitDressEnabled('?engine=own&kitDress=1', null), true);
   assert.equal(kitDressEnabled('?kitDress=0', '1'), false);
+  assert.equal(kitDressEnabled(null, '0'), false);
   assert.equal(kitDressEnabled(null, '1'), true);
 });
 

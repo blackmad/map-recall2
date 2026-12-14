@@ -267,7 +267,7 @@ export class LabelOverlay {
     const shopChips = shopLabelsOn();
     for (const f of own?.features || []) {
       const [lng, lat] = f.geometry.coordinates, p = f.properties;
-      if (!shopChips && signedByStorefront('own', p.category)) continue;
+      if (!shopChips && signedByStorefront('own', p.category, p.rank)) continue;
       out.push({ id: `own:${p.name}:${lng.toFixed(5)}`, name: p.name, lng, lat, heightM: HEIGHT_BAND_METRES[p.band as HeightBand] ?? 0, cls: categoryClass(p.category), rank: p.rank || 0 });
     }
     // The game's landmarks (the same set `setPlaces` hands `poi-labels`).

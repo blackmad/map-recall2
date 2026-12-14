@@ -1252,6 +1252,9 @@ export class SignatureLandmarks {
     entry.holder.matrix.makeTranslation(0, 0, base * entry.units).multiply(entry.transform);
     entry.holder.matrixWorldNeedsUpdate = true;
     if (entry.batched) entry.batched.forEach((mesh, i) => this._batch.setMatrix(entry.batchIds[i], this._batchMatrix(entry, mesh)));
+    if (this._apertureBatch?.has(entry.spec.id) && entry.group && entry.imported) {
+      this._apertureBatch.setMatrix(entry.spec.id, new THREE.Matrix4().copy(entry.holder.matrix).multiply(entry.group.matrix).multiply(entry.imported.matrix));
+    }
     return true;
   }
 
@@ -1812,18 +1815,19 @@ export class SignatureLandmarks {
     return this._apertureBatch;
   }
 
-  _attachEntryApertures(spec, group, imported, transform) {
+  _attachEntryApertures(spec, group, imported, holderMatrix) {
+    if (spec.chunkPands || spec.id?.startsWith('chunk-face-')) return 0;
     if (this._apertureBatch?.has(spec.id)) {
       this._apertureBatch.setVisible(spec.id, true);
       return 0;
     }
     group.updateMatrix();
-    const apBatch = this._ensureApertureBatch(transform);
+    const apBatch = this._ensureApertureBatch(holderMatrix);
     return attachRetailFit(
       THREE,
       spec,
       imported,
-      new THREE.Matrix4().copy(transform).multiply(group.matrix),
+      new THREE.Matrix4().copy(holderMatrix).multiply(group.matrix),
       (lng, lat) => this.maplibregl.MercatorCoordinate.fromLngLat([lng, lat], 0),
       apBatch,
     );
@@ -1835,7 +1839,7 @@ export class SignatureLandmarks {
     for (const entry of this._entries) {
       if (entry.level !== 'full' || !entry.imported) continue;
       if (this._apertureBatch?.has(entry.spec.id)) continue;
-      added += this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.transform);
+      added += this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.holder?.matrix || entry.transform);
     }
     if (added > 0) this.map?.triggerRepaint();
   }
@@ -1967,7 +1971,7 @@ export class SignatureLandmarks {
     // A street chunk changes how it stands on the relief with its level (lane R4-C #245): per pand at full, one lift at lod2.
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) this._applyChunkPandBases(entry);
     this._syncBatch(entry);
-    if (entry.level === 'full') this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.transform);
+    if (entry.level === 'full') this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.holder?.matrix || entry.transform);
     else this._apertureBatch?.setVisible(entry.spec.id, false);
     this._attachShadowStandIn(entry);
     this.map.triggerRepaint();

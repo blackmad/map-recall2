@@ -64,8 +64,11 @@ export function shopLabelsOn(): boolean {
   if (typeof g.__canalRecallShopLabels === 'boolean') return g.__canalRecallShopLabels;
   return /[?&]shopLabels=(1|true|on)\b/.test(g.location?.search ?? '');
 }
-/** A label candidate the storefront sign replaces: an OSM POI of a storefront category, or a branded chain shop. */
-export const signedByStorefront = (source: 'own' | 'brand', category?: string): boolean => source === 'brand' || STOREFRONT_CATEGORIES.has(category ?? '');
+/** Minor upstairs lodging POIs (B&Bs / apartment hotels below landmark rank) are suppressed so they do not float over ground-floor shops. */
+export const MAJOR_HOTEL_RANK = 55;
+/** A label candidate the storefront sign replaces: an OSM POI of a storefront category, a minor upstairs lodging POI, or a branded chain shop. */
+export const signedByStorefront = (source: 'own' | 'brand', category?: string, rank?: number): boolean =>
+  source === 'brand' || STOREFRONT_CATEGORIES.has(category ?? '') || (category === 'lodging' && rank !== undefined && rank < MAJOR_HOTEL_RANK);
 
 export function categoryClass(category: PoiCategory | string | undefined): LabelClass {
   switch (category) {

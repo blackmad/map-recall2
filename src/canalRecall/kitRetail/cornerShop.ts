@@ -18,7 +18,8 @@
  */
 import * as T from 'three';
 import {wallAt} from '../blockFace/rear.ts';
-import {letteringGeometry} from '../buildingRecipe/signage.ts';
+import {letteringGeometry, logoQuadGeometry} from '../buildingRecipe/signage.ts';
+import {signLogoFor, type SignLogoSpec} from '../buildingRecipe/signLogos.ts';
 import {lettersFor, type SideFace} from './kitRetail.ts';
 
 export const CORNER_SHOP = {pierM: 0.3, riserM: 0.45, fasciaM: 0.5, gapM: 0.06, paneM: 2.2, mullionM: 0.09, minSpanM: 2, puiDepthM: 0.16, revealM: 0.07, lettersProudM: 0.04};
@@ -78,10 +79,32 @@ export function addCornerShop(group: T.Group, side: SideFace, anchorRD: [number,
   level(fascia, s0, s1, top, 0, D, [0, 1, 0]);
   const meshes: [number[], string, string, string][] = [[board, style.pui, 'shop', 'board'], [glass, style.glass, 'glass', 'glass'], [fascia, style.fascia, 'shop', 'fascia']];
   if (style.sign) {
-    const l = letteringGeometry({text: style.sign, heightM: Math.min(0.34, c.fasciaM * 0.55), maxWidthM: (span - 0.24) * 0.7});
-    const letters: number[] = [], mid = (s0 + s1) / 2, yMid = top - c.fasciaM / 2;
-    for (let i = 0; i < l.positions.length; i += 3) letters.push(...P(mid + l.positions[i], yMid + l.positions[i + 1], D + c.lettersProudM + l.positions[i + 2]));
-    meshes.push([letters, style.letters ?? lettersFor(style.fascia), 'sign', 'lettering']);
+    const mid = (s0 + s1) / 2, yMid = top - c.fasciaM / 2;
+    const colour = style.letters ?? lettersFor(style.fascia);
+    const logo = signLogoFor(style.sign);
+    if (logo) {
+      const maxH = Math.min(0.36, c.fasciaM * 0.72), maxW = (span - 0.24) * 0.72;
+      let lw = maxH * logo.aspect, lh = maxH;
+      if (lw > maxW) { lw = maxW; lh = lw / logo.aspect; }
+      const quad = logoQuadGeometry(lw, lh);
+      const pos: number[] = [];
+      for (let i = 0; i < quad.positions.length; i += 3) pos.push(...P(mid + quad.positions[i], yMid + quad.positions[i + 1], D + c.lettersProudM + quad.positions[i + 2]));
+      const g = new T.BufferGeometry();
+      g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+      g.setAttribute('uv', new T.Float32BufferAttribute(quad.uvs, 2));
+      g.computeVertexNormals();
+      const spec: SignLogoSpec = {slug: logo.slug, colour, file: logo.file, ...(logo.keepColor ? {keepColor: true} : {})};
+      const m = new T.Mesh(g, new T.MeshStandardMaterial({color: colour, roughness: 0.6}));
+      m.name = 'shop/corner-logo';
+      m.userData = {component: 'cornerShop', surface: 'signLogo', pandId, signLogo: spec};
+      group.add(m);
+      report.triangles += quad.triangles;
+    } else {
+      const l = letteringGeometry({text: style.sign, heightM: Math.min(0.34, c.fasciaM * 0.55), maxWidthM: (span - 0.24) * 0.7});
+      const letters: number[] = [];
+      for (let i = 0; i < l.positions.length; i += 3) letters.push(...P(mid + l.positions[i], yMid + l.positions[i + 1], D + c.lettersProudM + l.positions[i + 2]));
+      meshes.push([letters, colour, 'sign', 'lettering']);
+    }
   }
   for (const [pos, colour, surface, part] of meshes) {
     if (!pos.length) continue;

@@ -2,7 +2,7 @@
 // Regression: note 816c73b2, HEMA Kinkerstraat 313 at Jan Pieter Heijestraat, pand 0363100012093995.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cellPaneBase, CELL_GLASS_MIN_M, CELL_PANE_SUFFIX, CELL_ROOM_LEAVE_M, CELL_ROOM_NEAR_M, cellGlassSpans, cellGlassZ, cellRoomTileBox, cellRoomTileOf, cellRoomTileOfFeature, nearCellRoomTiles } from './shopCellRooms.js';
+import { cellPaneBase, CELL_GLASS_MIN_M, CELL_PANE_SUFFIX, CELL_ROOM_LEAVE_M, CELL_ROOM_NEAR_M, cellGlassSpans, cellGlassZ, cellRoomTileBox, cellRoomTileOf, cellRoomTileOfFeature, nearCellRoomTiles, roomDepthIn } from './shopCellRooms.js';
 import { buildChunk } from './threeBuildingMesh.js';
 import { PANE_SUFFIX } from './nearRooms.js';
 
@@ -121,4 +121,18 @@ test('Club 204, Overtoom (note ccd27292): the painted cells the front cuts are g
   assert.ok(panes(on) > panes(off), `cut cells add panes: ${panes(off)} -> ${panes(on)}`);
   const roomsOff = buildClub('cellRooms', false), roomsOn = buildClub('cellRooms', true);
   assert.ok(roomsOn.vertexCount > roomsOff.vertexCount, `cut cells add rooms: ${roomsOff.vertexCount} -> ${roomsOn.vertexCount}`);
+});
+
+test('roomDepthIn: a 14 cm facade step jog (G-Star, P.C. Hooftstraat 26-28) does not collapse room depth to 0', () => {
+  // Stepped front along y=0..0.14 with a 14 cm perpendicular jog at x=7; back wall at y=-6.5.
+  const ring = [
+    { x0: 0, y0: -0.14, x1: 7.0, y1: -0.14 },
+    { x0: 7.0, y0: -0.14, x1: 7.01, y1: 0.0 },
+    { x0: 7.01, y0: 0.0, x1: 15.1, y1: 0.0 },
+    { x0: 15.1, y0: 0.0, x1: 15.1, y1: -6.5 },
+    { x0: 15.1, y0: -6.5, x1: 0, y1: -6.5 },
+    { x0: 0, y0: -6.5, x1: 0, y1: -0.14 },
+  ];
+  const edge = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: 1 };
+  assert.equal(roomDepthIn(edge, 6.8, 14.8, ring, 2.4), 2.4);
 });

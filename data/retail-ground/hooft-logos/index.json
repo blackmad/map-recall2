@@ -1,0 +1,310 @@
+{
+  "alexander-mcqueen": {
+    "file": "data/retail-ground/hooft-logos/alexander-mcqueen.png",
+    "w": 640,
+    "h": 184,
+    "aspect": 3.4783
+  },
+  "balenciaga": {
+    "file": "data/retail-ground/hooft-logos/balenciaga.png",
+    "w": 634,
+    "h": 60,
+    "aspect": 10.5667
+  },
+  "boss": {
+    "file": "data/retail-ground/hooft-logos/boss.png",
+    "w": 949,
+    "h": 114,
+    "aspect": 8.3246
+  },
+  "bottega-veneta": {
+    "file": "data/retail-ground/hooft-logos/bottega-veneta.png",
+    "w": 640,
+    "h": 57,
+    "aspect": 11.2281
+  },
+  "breitling": {
+    "file": "data/retail-ground/hooft-logos/breitling.png",
+    "w": 640,
+    "h": 297,
+    "aspect": 2.1549
+  },
+  "burberry": {
+    "file": "data/retail-ground/hooft-logos/burberry.png",
+    "w": 932,
+    "h": 125,
+    "aspect": 7.456
+  },
+  "bvlgari": {
+    "file": "data/retail-ground/hooft-logos/bvlgari.png",
+    "w": 632,
+    "h": 63,
+    "aspect": 10.0317
+  },
+  "canada-goose": {
+    "file": "data/retail-ground/hooft-logos/canada-goose.png",
+    "w": 640,
+    "h": 52,
+    "aspect": 12.3077
+  },
+  "carolina-herrera": {
+    "file": "data/retail-ground/hooft-logos/carolina-herrera.png",
+    "w": 625,
+    "h": 40,
+    "aspect": 15.625
+  },
+  "cartier": {
+    "file": "data/retail-ground/hooft-logos/cartier.png",
+    "w": 630,
+    "h": 176,
+    "aspect": 3.5795
+  },
+  "cavallaro-napoli": {
+    "file": "data/retail-ground/hooft-logos/cavallaro-napoli.png",
+    "w": 638,
+    "h": 130,
+    "aspect": 4.9077
+  },
+  "celine": {
+    "file": "data/retail-ground/hooft-logos/celine.png",
+    "w": 636,
+    "h": 128,
+    "aspect": 4.9688
+  },
+  "chanel": {
+    "file": "data/retail-ground/hooft-logos/chanel.png",
+    "w": 632,
+    "h": 100,
+    "aspect": 6.32
+  },
+  "chopard": {
+    "file": "data/retail-ground/hooft-logos/chopard.png",
+    "w": 615,
+    "h": 253,
+    "aspect": 2.4308
+  },
+  "cybex": {
+    "file": "data/retail-ground/hooft-logos/cybex.png",
+    "w": 640,
+    "h": 97,
+    "aspect": 6.5979
+  },
+  "diesel": {
+    "file": "data/retail-ground/hooft-logos/diesel.png",
+    "w": 640,
+    "h": 296,
+    "aspect": 2.1622,
+    "keepColor": true
+  },
+  "dior": {
+    "file": "data/retail-ground/hooft-logos/dior.png",
+    "w": 640,
+    "h": 179,
+    "aspect": 3.5754
+  },
+  "dolce-and-gabbana": {
+    "file": "data/retail-ground/hooft-logos/dolce-and-gabbana.png",
+    "w": 628,
+    "h": 62,
+    "aspect": 10.129
+  },
+  "emporio-armani": {
+    "file": "data/retail-ground/hooft-logos/emporio-armani.png",
+    "w": 640,
+    "h": 61,
+    "aspect": 10.4918
+  },
+  "fendi": {
+    "file": "data/retail-ground/hooft-logos/fendi.png",
+    "w": 632,
+    "h": 385,
+    "aspect": 1.6416
+  },
+  "gucci": {
+    "file": "data/retail-ground/hooft-logos/gucci.png",
+    "w": 632,
+    "h": 658,
+    "aspect": 0.9605
+  },
+  "hermes": {
+    "file": "data/retail-ground/hooft-logos/hermes.png",
+    "w": 960,
+    "h": 169,
+    "aspect": 5.6805
+  },
+  "iro": {
+    "file": "data/retail-ground/hooft-logos/iro.png",
+    "w": 224,
+    "h": 48,
+    "aspect": 4.6667
+  },
+  "isabel-marant": {
+    "file": "data/retail-ground/hooft-logos/isabel-marant.png",
+    "w": 634,
+    "h": 139,
+    "aspect": 4.5612
+  },
+  "iwc": {
+    "file": "data/retail-ground/hooft-logos/iwc.png",
+    "w": 636,
+    "h": 243,
+    "aspect": 2.6173
+  },
+  "jil-sander": {
+    "file": "data/retail-ground/hooft-logos/jil-sander.png",
+    "w": 635,
+    "h": 92,
+    "aspect": 6.9022
+  },
+  "loewe": {
+    "file": "data/retail-ground/hooft-logos/loewe.png",
+    "w": 640,
+    "h": 256,
+    "aspect": 2.5
+  },
+  "louis-vuitton": {
+    "file": "data/retail-ground/hooft-logos/louis-vuitton.png",
+    "w": 628,
+    "h": 758,
+    "aspect": 0.8285
+  },
+  "marina-rinaldi": {
+    "file": "data/retail-ground/hooft-logos/marina-rinaldi.png",
+    "w": 620,
+    "h": 107,
+    "aspect": 5.7944
+  },
+  "massimo-dutti": {
+    "file": "data/retail-ground/hooft-logos/massimo-dutti.png",
+    "w": 640,
+    "h": 96,
+    "aspect": 6.6667
+  },
+  "michael-kors": {
+    "file": "data/retail-ground/hooft-logos/michael-kors.png",
+    "w": 630,
+    "h": 60,
+    "aspect": 10.5
+  },
+  "moncler": {
+    "file": "data/retail-ground/hooft-logos/moncler.png",
+    "w": 632,
+    "h": 148,
+    "aspect": 4.2703
+  },
+  "montblanc": {
+    "file": "data/retail-ground/hooft-logos/montblanc.png",
+    "w": 633,
+    "h": 345,
+    "aspect": 1.8348
+  },
+  "mulberry": {
+    "file": "data/retail-ground/hooft-logos/mulberry.png",
+    "w": 635,
+    "h": 201,
+    "aspect": 3.1592
+  },
+  "omega": {
+    "file": "data/retail-ground/hooft-logos/omega.png",
+    "w": 640,
+    "h": 313,
+    "aspect": 2.0447
+  },
+  "panerai": {
+    "file": "data/retail-ground/hooft-logos/panerai.png",
+    "w": 640,
+    "h": 69,
+    "aspect": 9.2754
+  },
+  "prada": {
+    "file": "data/retail-ground/hooft-logos/prada.png",
+    "w": 640,
+    "h": 99,
+    "aspect": 6.4646
+  },
+  "ralph-lauren": {
+    "file": "data/retail-ground/hooft-logos/ralph-lauren.png",
+    "w": 640,
+    "h": 47,
+    "aspect": 13.617
+  },
+  "saint-laurent": {
+    "file": "data/retail-ground/hooft-logos/saint-laurent.png",
+    "w": 640,
+    "h": 134,
+    "aspect": 4.7761
+  },
+  "sandro": {
+    "file": "data/retail-ground/hooft-logos/sandro.png",
+    "w": 640,
+    "h": 101,
+    "aspect": 6.3366
+  },
+  "schaap-en-citroen": {
+    "file": "data/retail-ground/hooft-logos/schaap-en-citroen.png",
+    "w": 640,
+    "h": 61,
+    "aspect": 10.4918
+  },
+  "stone-island": {
+    "file": "data/retail-ground/hooft-logos/stone-island.png",
+    "w": 620,
+    "h": 212,
+    "aspect": 2.9245
+  },
+  "tag-heuer": {
+    "file": "data/retail-ground/hooft-logos/tag-heuer.png",
+    "w": 640,
+    "h": 554,
+    "aspect": 1.1552,
+    "keepColor": true
+  },
+  "tiffany-and-co": {
+    "file": "data/retail-ground/hooft-logos/tiffany-and-co.png",
+    "w": 640,
+    "h": 79,
+    "aspect": 8.1013
+  },
+  "tod-s": {
+    "file": "data/retail-ground/hooft-logos/tod-s.png",
+    "w": 629,
+    "h": 182,
+    "aspect": 3.456
+  },
+  "vacheron-constantin": {
+    "file": "data/retail-ground/hooft-logos/vacheron-constantin.png",
+    "w": 297,
+    "h": 98,
+    "aspect": 3.0306
+  },
+  "van-cleef-and-arpels": {
+    "file": "data/retail-ground/hooft-logos/van-cleef-and-arpels.png",
+    "w": 615,
+    "h": 73,
+    "aspect": 8.4247
+  },
+  "weekend": {
+    "file": "data/retail-ground/hooft-logos/weekend.png",
+    "w": 636,
+    "h": 118,
+    "aspect": 5.3898
+  },
+  "woolrich": {
+    "file": "data/retail-ground/hooft-logos/woolrich.png",
+    "w": 637,
+    "h": 135,
+    "aspect": 4.7185
+  },
+  "zadig-and-voltaire": {
+    "file": "data/retail-ground/hooft-logos/zadig-and-voltaire.png",
+    "w": 640,
+    "h": 88,
+    "aspect": 7.2727
+  },
+  "zegna": {
+    "file": "data/retail-ground/hooft-logos/zegna.png",
+    "w": 640,
+    "h": 157,
+    "aspect": 4.0764
+  }
+}

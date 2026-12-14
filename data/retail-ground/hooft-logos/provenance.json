@@ -1,0 +1,476 @@
+{
+  "boss": {
+    "name": "Hugo Boss",
+    "pois": 4,
+    "wikidata": "Q491627",
+    "file": "File:Hugo Boss logo 2021.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hugo_Boss_logo_2021.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Hugo_Boss_logo_2021.svg/960px-Hugo_Boss_logo_2021.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sha1": "d47cbab2d71b1ac79f7e1c5c12242123e7f44a7f",
+    "licence": "Public domain",
+    "artist": "Hugo Boss AG",
+    "fetched": "2026-11-15",
+    "reusedFrom": "hugo-boss"
+  },
+  "burberry": {
+    "name": "Burberry",
+    "pois": 3,
+    "wikidata": "Q390107",
+    "file": "File:Burberry Logo.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Burberry_Logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Burberry_Logo.svg/960px-Burberry_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sha1": "44915c875fba34ca5a1774cd81afd07200803574",
+    "licence": "Public domain",
+    "artist": "Burberry Group",
+    "fetched": "2026-11-15",
+    "reusedFrom": "burberry"
+  },
+  "hermes": {
+    "name": "Hermès",
+    "pois": 4,
+    "wikidata": "Q843887",
+    "file": "File:Hermes wordmark.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hermes_wordmark.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Hermes_wordmark.svg/960px-Hermes_wordmark.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "sha1": "d28857c2f718ff5cb25ef43145d5b2a8fa4088b4",
+    "licence": "Public domain",
+    "artist": "Hermès International S.A.",
+    "fetched": "2026-11-15",
+    "reusedFrom": "hermes"
+  },
+  "alexander-mcqueen": {
+    "name": "Alexander McQueen",
+    "wikidata": "Q13882231",
+    "file": "File:Logo of Alexander McQueen.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Logo_of_Alexander_McQueen.svg/960px-Logo_of_Alexander_McQueen.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo%20of%20Alexander%20McQueen.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "balenciaga": {
+    "name": "Balenciaga",
+    "wikidata": "Q1530892",
+    "file": "File:Balenciaga Logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Balenciaga_Logo.svg/960px-Balenciaga_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Balenciaga%20Logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "bvlgari": {
+    "name": "Bulgari",
+    "wikidata": "Q752515",
+    "file": "File:Bulgari logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Bulgari_logo.svg/960px-Bulgari_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Bulgari%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "cartier": {
+    "name": "Cartier",
+    "wikidata": "Q538587",
+    "file": "File:Cartier logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Cartier_logo.svg/960px-Cartier_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Cartier%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "chanel": {
+    "name": "Chanel",
+    "wikidata": "Q218115",
+    "file": "File:Chanel logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Chanel_logo.svg/960px-Chanel_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Chanel%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "cybex": {
+    "name": "Cybex",
+    "file": "File:CybexSignatureLogo.png",
+    "renderUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/CybexSignatureLogo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:CybexSignatureLogo.png",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "diesel": {
+    "name": "Diesel",
+    "wikidata": "Q158285",
+    "file": "File:Diesel.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Diesel.svg/960px-Diesel.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Diesel.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "dior": {
+    "name": "Christian Dior",
+    "wikidata": "Q542767",
+    "file": "File:Dior Logo 2022.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Dior_Logo_2022.svg/960px-Dior_Logo_2022.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Dior%20Logo%202022.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "dolce-and-gabbana": {
+    "name": "Dolce & Gabbana",
+    "wikidata": "Q214480",
+    "file": "File:Dolce & Gabbana - logo (Italy, 1985-).svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Dolce_%26_Gabbana_-_logo_%28Italy%2C_1985-%29.svg/960px-Dolce_%26_Gabbana_-_logo_%28Italy%2C_1985-%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Dolce%20%26%20Gabbana%20-%20logo%20(Italy%2C%201985-).svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "gucci": {
+    "name": "Gucci",
+    "wikidata": "Q178516",
+    "file": "File:Gucci logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Gucci_logo.svg/960px-Gucci_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Gucci%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "louis-vuitton": {
+    "name": "Louis Vuitton",
+    "wikidata": "Q191485",
+    "file": "File:Louis Vuitton logo and wordmark.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Louis_Vuitton_logo_and_wordmark.svg/960px-Louis_Vuitton_logo_and_wordmark.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Louis%20Vuitton%20logo%20and%20wordmark.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "massimo-dutti": {
+    "name": "Massimo Dutti",
+    "wikidata": "Q788231",
+    "file": "File:Massimo Dutti.png",
+    "renderUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Massimo_Dutti.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:Massimo%20Dutti.png",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "moncler": {
+    "name": "Moncler",
+    "wikidata": "Q1548951",
+    "file": "File:Logo Moncler Group.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Logo_Moncler_Group.svg/960px-Logo_Moncler_Group.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo%20Moncler%20Group.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "omega": {
+    "name": "Omega SA",
+    "wikidata": "Q659224",
+    "file": "File:Omega Logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Omega_Logo.svg/960px-Omega_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Omega%20Logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "prada": {
+    "name": "Prada",
+    "wikidata": "Q193136",
+    "file": "File:Prada-Logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Prada-Logo.svg/960px-Prada-Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Prada-Logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "saint-laurent": {
+    "name": "Yves Saint Laurent",
+    "wikidata": "Q2282172",
+    "file": "File:Logo of Yves Saint Laurent SAS.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Logo_of_Yves_Saint_Laurent_SAS.svg/960px-Logo_of_Yves_Saint_Laurent_SAS.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo%20of%20Yves%20Saint%20Laurent%20SAS.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "tiffany-and-co": {
+    "name": "Tiffany & Co.",
+    "wikidata": "Q1066858",
+    "file": "File:Tiffany & Co. wordmark 2003.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Tiffany_%26_Co._wordmark_2003.svg/960px-Tiffany_%26_Co._wordmark_2003.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Tiffany%20%26%20Co.%20wordmark%202003.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "weekend": {
+    "name": "Max Mara",
+    "wikidata": "Q1151774",
+    "file": "File:Max Mara logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Max_Mara_logo.svg/960px-Max_Mara_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Max%20Mara%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "bottega-veneta": {
+    "name": "Bottega Veneta",
+    "wikidata": "Q894683",
+    "file": "File:Logo of Bottega Veneta.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Logo_of_Bottega_Veneta.svg/960px-Logo_of_Bottega_Veneta.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo%20of%20Bottega%20Veneta.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "breitling": {
+    "name": "Breitling",
+    "wikidata": "Q658742",
+    "file": "File:Logo Breitling 2018 1884 P.png",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Logo_Breitling_2018_1884_P.png/960px-Logo_Breitling_2018_1884_P.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo%20Breitling%202018%201884%20P.png",
+    "licence": "CC BY-SA 4.0",
+    "fetched": "2026-12-13"
+  },
+  "canada-goose": {
+    "name": "Canada Goose",
+    "wikidata": "Q5029377",
+    "file": "File:Canada Goose 2023 logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Canada_Goose_2023_logo.svg/960px-Canada_Goose_2023_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Canada%20Goose%202023%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "celine": {
+    "name": "Celine",
+    "wikidata": "Q2943984",
+    "file": "File:Celine logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Celine_logo.svg/960px-Celine_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Celine%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "chopard": {
+    "name": "Chopard",
+    "wikidata": "Q662381",
+    "file": "File:Logo Chopard.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Logo_Chopard.svg/960px-Logo_Chopard.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo%20Chopard.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "emporio-armani": {
+    "name": "Emporio Armani",
+    "wikidata": "Q157054",
+    "file": "File:Emporio Armani logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Emporio_Armani_logo.svg/960px-Emporio_Armani_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Emporio%20Armani%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "fendi": {
+    "name": "Fendi",
+    "wikidata": "Q508090",
+    "file": "File:Fendi logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Fendi_logo.svg/960px-Fendi_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Fendi%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "isabel-marant": {
+    "name": "Isabel Marant",
+    "wikidata": "Q2601875",
+    "file": "File:Isabel Marant 2023 logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Isabel_Marant_2023_logo.svg/960px-Isabel_Marant_2023_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Isabel%20Marant%202023%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "iwc": {
+    "name": "IWC Schaffhausen",
+    "wikidata": "Q673891",
+    "file": "File:IWC Schaffhausen logo-white-transparent-bg.png",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/IWC_Schaffhausen_logo-white-transparent-bg.png/960px-IWC_Schaffhausen_logo-white-transparent-bg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:IWC%20Schaffhausen%20logo-white-transparent-bg.png",
+    "licence": "CC0",
+    "fetched": "2026-12-13"
+  },
+  "jil-sander": {
+    "name": "Jil Sander",
+    "wikidata": "Q1688996",
+    "file": "File:Jil Sander logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Jil_Sander_logo.svg/960px-Jil_Sander_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Jil%20Sander%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "loewe": {
+    "name": "Loewe",
+    "wikidata": "Q1209052",
+    "file": "File:Loewe logo (until 2014).svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Loewe_logo_%28until_2014%29.svg/960px-Loewe_logo_%28until_2014%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Loewe%20logo%20(until%202014).svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "marina-rinaldi": {
+    "name": "Marina Rinaldi",
+    "wikidata": "Q3848051",
+    "file": "File:Marina Rinaldi logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Marina_Rinaldi_logo.svg/960px-Marina_Rinaldi_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina%20Rinaldi%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "michael-kors": {
+    "name": "Michael Kors",
+    "wikidata": "Q3141145",
+    "file": "File:Michael Kors Logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Michael_Kors_Logo.svg/960px-Michael_Kors_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Michael%20Kors%20Logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "montblanc": {
+    "name": "Montblanc",
+    "wikidata": "Q156091",
+    "file": "File:Montblanc logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Montblanc_logo.svg/960px-Montblanc_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Montblanc%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "mulberry": {
+    "name": "Mulberry",
+    "wikidata": "Q1952202",
+    "file": "File:Mulberry logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Mulberry_logo.svg/960px-Mulberry_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Mulberry%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "panerai": {
+    "name": "Panerai",
+    "wikidata": "Q684003",
+    "file": "File:Panerai logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Panerai_logo.svg/960px-Panerai_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Panerai%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "schaap-en-citroen": {
+    "name": "Schaap en Citroen",
+    "wikidata": "Q18002536",
+    "file": "File:Schaap en Citroen Logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Schaap_en_Citroen_Logo.svg/960px-Schaap_en_Citroen_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Schaap%20en%20Citroen%20Logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "stone-island": {
+    "name": "Stone Island",
+    "wikidata": "Q1756846",
+    "file": "File:Stone-Island-Logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Stone-Island-Logo.svg/960px-Stone-Island-Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Stone-Island-Logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "tag-heuer": {
+    "name": "TAG Heuer",
+    "file": "File:TAG Heuer Logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/TAG_Heuer_Logo.svg/960px-TAG_Heuer_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:TAG%20Heuer%20Logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "vacheron-constantin": {
+    "name": "Vacheron Constantin",
+    "wikidata": "Q659029",
+    "file": "File:Vacheron Constantin logo.png",
+    "renderUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Vacheron_Constantin_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:Vacheron%20Constantin%20logo.png",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "van-cleef-and-arpels": {
+    "name": "Van Cleef & Arpels",
+    "wikidata": "Q1543541",
+    "file": "File:Van Cleef Arpels logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Van_Cleef_Arpels_logo.svg/960px-Van_Cleef_Arpels_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Van%20Cleef%20Arpels%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "woolrich": {
+    "name": "Woolrich",
+    "wikidata": "Q3569866",
+    "file": "File:Woolrich (black label)- logo, black (USA, 2024).svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Woolrich_%28black_label%29-_logo%2C_black_%28USA%2C_2024%29.svg/960px-Woolrich_%28black_label%29-_logo%2C_black_%28USA%2C_2024%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Woolrich%20(black%20label)-%20logo%2C%20black%20(USA%2C%202024).svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "zadig-and-voltaire": {
+    "name": "Zadig & Voltaire",
+    "wikidata": "Q3574520",
+    "file": "File:Logo Zadig et Voltaire.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Logo_Zadig_et_Voltaire.svg/960px-Logo_Zadig_et_Voltaire.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo%20Zadig%20et%20Voltaire.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "zegna": {
+    "name": "Zegna",
+    "wikidata": "Q1355742",
+    "file": "File:Zegna wordmark.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Zegna_wordmark.svg/960px-Zegna_wordmark.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Zegna%20wordmark.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "carolina-herrera": {
+    "name": "Carolina Herrera",
+    "file": "File:Carolina Herrera logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Carolina_Herrera_logo.svg/960px-Carolina_Herrera_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Carolina%20Herrera%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "ralph-lauren": {
+    "name": "Ralph Lauren Corporation",
+    "wikidata": "Q270640",
+    "file": "File:Ralph Lauren logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Ralph_Lauren_logo.svg/960px-Ralph_Lauren_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Ralph%20Lauren%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "sandro": {
+    "name": "Sandro Paris",
+    "wikidata": "Q16675657",
+    "file": "File:Sandro logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Sandro_logo.svg/960px-Sandro_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Sandro%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "tod-s": {
+    "name": "Tod's",
+    "wikidata": "Q1807563",
+    "file": "File:Tods.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Tods.svg/960px-Tods.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Tods.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-13"
+  },
+  "iro": {
+    "name": "IRO Paris",
+    "source": "https://www.iroparis.com/on/demandware.static/Sites-IRO-eur-Site/-/default/dwbc057593/images/logo-small.png",
+    "licence": "trademark logo; official brand site",
+    "fetched": "2026-12-13"
+  },
+  "cavallaro-napoli": {
+    "name": "Cavallaro Napoli",
+    "source": "https://www.cavallaronapoli.com/",
+    "licence": "trademark logo; official brand site",
+    "fetched": "2026-12-13"
+  },
+  "gassan": {
+    "name": "Gassan Diamonds",
+    "source": "https://assets-eu-01.kc-usercontent.com/f3c6491f-b1ec-01e4-bf22-cb84ae84970c/a2904c55-5974-43b8-9934-bc0b4deac315/Rolex-weblogo.png",
+    "licence": "trademark logo; official brand site",
+    "fetched": "2026-12-13"
+  },
+  "oger": {
+    "name": "Oger",
+    "source": "http://oger.nl/cdn/shop/files/New_logo_thumbnail_whatsapp.png",
+    "licence": "trademark logo; official brand site",
+    "fetched": "2026-12-13"
+  }
+}

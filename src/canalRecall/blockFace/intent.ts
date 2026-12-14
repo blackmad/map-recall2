@@ -123,6 +123,8 @@ export interface ReturnUpperStatement {
   street?: string;
   read: 'windows' | 'blank' | 'unseen';
   perStorey?: number;
+  /** Count of round oculi on a `blank` return wall (e.g. Louis Vuitton Honthorststraat return). */
+  oculi?: number;
   evidence: {source: 'panorama'; pano: string; capturedAt: string; readBy: string; read: string};
 }
 
@@ -176,6 +178,8 @@ export function returnsProblems(r: BlockFaceHouse['returns'], at: string): strin
     if (!['windows', 'blank', 'unseen'].includes(u.read)) out.push(`${uat}.read must be windows|blank|unseen`);
     if (u.perStorey !== undefined && !(Number.isInteger(u.perStorey) && u.perStorey >= 1 && u.perStorey <= 20)) out.push(`${uat}.perStorey must be an integer 1-20`);
     if (u.perStorey !== undefined && u.read !== 'windows') out.push(`${uat}.perStorey only on a windows read`);
+    if (u.oculi !== undefined && !(Number.isInteger(u.oculi) && u.oculi >= 1 && u.oculi <= 10)) out.push(`${uat}.oculi must be an integer 1-10`);
+    if (u.oculi !== undefined && u.read !== 'blank') out.push(`${uat}.oculi only on a blank read`);
     if (u.street !== undefined && (typeof u.street !== 'string' || !u.street.trim())) out.push(`${uat}.street must be a street name`);
     const ev = u.evidence;
     if (!ev || ev.source !== 'panorama' || !ev.pano || !/^\d{4}-\d{2}-\d{2}/.test(ev.capturedAt ?? '') || !ev.readBy || !ev.read) out.push(`${uat}.evidence needs {source: 'panorama', pano, capturedAt, readBy, read}`);
