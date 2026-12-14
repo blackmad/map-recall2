@@ -9,7 +9,7 @@ import { PANE_SETS, planPanes, shopVarietyEnabled, signatureTile, type PlanTile 
 import { CHAIN_LOGO_BASE, VARIETY_BASE, retailPageCount } from './retailPages.js';
 import { CHAIN_LOGO_PAGES } from './retailChainLogos.js';
 import { retailLogoLayer } from './retailLogos.js';
-import { SHOP_ROOM_LAYERS, shopRoomLayers } from './look/shopRoomAtlas.js';
+import { shopRoomLayers } from './look/shopRoomAtlas.js';
 import { retailFrontTris } from './retailFront.js';
 import { RETAIL_TEMPLATES, TEMPLATE_LOOKS } from './retailTemplates.js';
 

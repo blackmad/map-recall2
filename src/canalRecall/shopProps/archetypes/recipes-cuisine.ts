@@ -94,29 +94,63 @@ export function interiorPartCuisine(c: InteriorCtx): boolean {
   }
 
   if (tpl === 'indian') {
-    // Warm amber Indian/South Asian dining room: ochre/terracotta plaster, brass-framed back niches, dome brass
-    // pendants, burgundy side drapes, crisp linen dining tables with copper bowls.
+    // Warm amber Indian/South Asian dining room: ochre/terracotta plaster, brass-framed arch niches with spice ledges &
+    // pierced brass lanterns, copper tandoor & handi buffet counter, crisp linen dining tables with brass thali settings.
     const brass = M(0xd4a442, 0x6e4e14, 0.25, 0.32, 0.68);
     const drape = M([0x681c26, 0x541e2c, 0x74281e, 0x26423c][vi]);
     const linen = M(0xf6efe2);
+    const wood = M(0x4a261a);
     const copper = M(0xc86e3c, 0x482210, 0.12, 0.35, 0.62);
+    const lanternGlow = M(0xffe498, 0xffbe48, 0.92);
+    const spices = [M(0xe8a828), M(0xc83224), M(0x4a8238), M(0xd86c28)];
     addPendants([-hw * 0.5, 0, hw * 0.5], 0xffdc92, 0xffb848, 0x9c742c);
     // Burgundy accent curtains framing left & right window edges
     box(0.22, z1 - z0 - 0.1, 0.14, -hw * 0.92, (z0 + z1) / 2, -0.22, drape);
     box(0.22, z1 - z0 - 0.1, 0.14, hw * 0.92, (z0 + z1) / 2, -0.22, drape);
-    // Warm brass-framed decorative panels on the back wall
-    for (const nx of [-hw * 0.52, 0, hw * 0.52]) {
-      box(0.56, 0.92, 0.04, nx, z0 + 1.44, -1.72, brass);
-      box(0.46, 0.82, 0.05, nx, z0 + 1.44, -1.7, drape);
-      sph(0.05, nx, z0 + 1.48, -1.64, M(0xffe098, 0xffbe50, 0.9));
+    // Warm brass-framed arch alcoves + hanging pierced brass lanterns + spice shelf on the back wall
+    box(hw * 1.54, 0.04, 0.22, 0, z0 + 0.96, -1.6, wood);
+    for (const [ni, nx] of [-hw * 0.52, 0, hw * 0.52].entries()) {
+      cyl(0.24, 0.24, 0.04, nx, z0 + 1.9, -1.728, brass, 12).rotation.x = Math.PI / 2;
+      box(0.52, 0.86, 0.04, nx, z0 + 1.48, -1.72, brass);
+      box(0.42, 0.76, 0.02, nx, z0 + 1.48, -1.688, drape);
+      // Hanging glowing brass lantern inside each alcove
+      box(0.014, 0.22, 0.014, nx, z0 + 1.78, -1.58, brass);
+      cyl(0, 0.075, 0.07, nx, z0 + 1.63, -1.58, brass, 6);
+      cyl(0.068, 0.052, 0.14, nx, z0 + 1.53, -1.58, lanternGlow, 8);
+      cyl(0.045, 0.01, 0.04, nx, z0 + 1.44, -1.58, brass, 6);
+      // Colorful spice jars standing on the timber ledge
+      for (const [si, ox] of [-0.1, 0.1].entries()) {
+        cyl(0.036, 0.036, 0.11, nx + ox, z0 + 1.035, -1.58, spices[(ni * 2 + si) % spices.length], 8);
+        cyl(0.038, 0.038, 0.02, nx + ox, z0 + 1.1, -1.58, brass, 8);
+      }
     }
-    // White-linen dining tables with copper serving bowls & brass candleholders
-    for (const tx of [-hw * 0.42, hw * 0.42]) {
-      box(0.76, 0.34, 0.62, tx, z0 + 0.58, -0.68, linen);
-      cyl(0.04, 0.04, 0.44, tx, z0 + 0.22, -0.68, M(0x2a201c), 8);
-      cyl(0.11, 0.08, 0.08, tx - 0.12, z0 + 0.79, -0.66, copper, 10);
-      cyl(0.09, 0.07, 0.07, tx + 0.14, z0 + 0.785, -0.7, copper, 10);
-      cyl(0.025, 0.03, 0.12, tx, z0 + 0.81, -0.58, brass, 8);
+    // Hammered copper tandoor & handi buffet sideboard at mid-back
+    const cbW = Math.min(hw * 1.24, 1.52);
+    box(cbW, 0.66, 0.4, 0, z0 + 0.33, -1.26, wood);
+    box(cbW + 0.04, 0.04, 0.44, 0, z0 + 0.68, -1.26, brass);
+    cyl(0.11, 0.13, 0.06, 0, z0 + 0.73, -1.26, brass, 10);
+    sph(0.14, 0, z0 + 0.85, -1.26, copper).scale.set(1.15, 0.78, 1.15);
+    cyl(0.11, 0.09, 0.04, 0, z0 + 0.96, -1.26, brass, 10);
+    sph(0.03, 0, z0 + 1.0, -1.26, brass);
+    for (const hx of [-cbW * 0.34, cbW * 0.34]) {
+      sph(0.1, hx, z0 + 0.78, -1.26, copper).scale.set(1.1, 0.72, 1.1);
+      cyl(0.08, 0.065, 0.03, hx, z0 + 0.85, -1.26, brass, 10);
+    }
+    // White-linen dining tables with brass thali platters, katori curry bowls, copper vessels & carved wood chairs
+    const tw = Math.min(hw * 0.74, 0.82);
+    for (const tx of [-hw * 0.44, hw * 0.44]) {
+      box(tw, 0.34, 0.54, tx, z0 + 0.57, -0.66, linen);
+      cyl(0.04, 0.04, 0.4, tx, z0 + 0.2, -0.66, wood, 8);
+      // Brass thali platter + 3 vibrant curry katori bowls
+      cyl(0.14, 0.13, 0.018, tx - tw * 0.16, z0 + 0.75, -0.64, brass, 12);
+      for (const [ki, [ox, oz]] of [[-0.06, -0.04], [0.06, -0.04], [0, 0.05]].entries()) {
+        cyl(0.036, 0.028, 0.032, tx - tw * 0.16 + ox, z0 + 0.775, -0.64 + oz, spices[(ki + vi) % spices.length], 8);
+      }
+      cyl(0.085, 0.068, 0.07, tx + tw * 0.2, z0 + 0.78, -0.68, copper, 10);
+      cyl(0.025, 0.03, 0.12, tx + tw * 0.12, z0 + 0.8, -0.56, brass, 8);
+      // Carved dark-wood dining chair in front
+      box(0.32, 0.045, 0.22, tx, z0 + 0.42, -0.26, wood);
+      box(0.3, 0.34, 0.04, tx, z0 + 0.61, -0.17, drape);
     }
     return true;
   }

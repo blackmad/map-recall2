@@ -12,6 +12,7 @@
  */
 import fs from 'node:fs';
 import { refinedTemplateForTags } from '../../src/canalRecall/shopKinds2.ts';
+import { CHAIN_TEMPLATES } from '../../src/canalRecall/retailTemplates.ts';
 
 const PUBLISHED = 'public/data/extracts/amsterdam/shop-templates.json', STAGING = 'data/retail-ground/shop-refine.json';
 const CACHES = ['.cache/retail-ground/overpass.json', '.cache/retail-ground/overpass-broad-20261129.json', '.cache/retail-ground/overpass-extra.json'];
@@ -40,8 +41,8 @@ for (const [id, row] of Object.entries(ext.buildings)) {
   if (!hit) continue;
   const t = refinedTemplateForTags(hit.tags)!;
   if (t === ext.templates[row[0]]) continue;
-  // Chain rows (`@brand`) keep their chain template & archetype; only independent eateries/takeaways refine by cuisine.
-  if (CUISINE_SET.has(t) && word?.startsWith('@')) continue;
+  // Chain rows (`@brand` or chain templates like mcdonalds) keep their chain template & archetype; only independent eateries/takeaways refine by cuisine.
+  if (CUISINE_SET.has(t) && (word?.startsWith('@') || (CHAIN_TEMPLATES as readonly string[]).includes(ext.templates[row[0]]))) continue;
   refine[id] = t;
   from[id] = `${ext.templates[row[0]]} -> ${t} (${word ?? hit.tags.name ?? ''})`;
 }

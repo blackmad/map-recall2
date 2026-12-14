@@ -4,7 +4,7 @@
 
 import type { InteriorCtx } from './ctx.js';
 import type { Mat, MeshNode } from './ir.js';
-import { makeMirrorTex, makeBookSpineTex, makeBreadCrustTex, makeFlashWallTex } from './tex.js';
+import { makeMirrorTex, makeBookSpineTex, makeBreadCrustTex, makeFlashWallTex, makeVintagePosterTex } from './tex.js';
 
 export function interiorPart3(c: InteriorCtx): boolean {
   const { THREE, g, M, box, cyl, sph, addPendants, addPlant, addBoard, tpl, vi, hw, z0, z1, active } = c;
@@ -178,21 +178,48 @@ export function interiorPart3(c: InteriorCtx): boolean {
     box(0.68, 0.32, 0.42, hw * 0.26, z0 + 0.52, -0.58, M(0xb8925c));
     for (let i = 0; i < 4; i++) addBottle(hw * 0.26 - 0.22 + i * 0.15, z0 + 0.68, -0.58, wines[i % wines.length]);
   } else if (tpl === 'butcher') {
-    // BUTCHER (Keurslager): glass refrigerated display vitrine, wooden chopping block, plump hanging salamis!
+    // BUTCHER (Keurslager): readable Keurslagerij board, hanging cured salamis & Parma hams on stainless hook rail,
+    // end-grain oak butcher block with cleaver, stainless prep bench with classic dial scale, & fuller chilled meat case!
     addPendants([-hw * 0.48, hw * 0.48], 0xfff6e4, 0xffe4b4, 0x8c2424);
-    box(hw * 1.92, 0.14, 0.06, 0, z0 + 1.54, -1.72, M(0xa82828));
+    const steel = M(0xc8ced4), white = M(0xf4efe8), oak = M(0xb88c58), crimson = M(0xb82824);
+    box(hw * 1.92, 0.14, 0.04, 0, z0 + 1.94, -1.72, crimson);
+    addBoard(hw * 1.06, 0.36, 0, z0 + 1.66, -1.68, 'KEURSLAGERIJ', [['OSSENHAAS • BIEFSTUK', 'VERS'], ['ROOKWORST • SALAMI', 'AMBACHT']], '#9c1e20', '#ffffff', '#f4ece0');
+    // Overhead stainless meat-hook rail with hanging cured salamis & dry-cured hams!
+    box(hw * 1.66, 0.03, 0.03, 0, z0 + 1.38, -1.36, steel);
+    const hStem = z1 - (z0 + 1.38);
+    for (const rx of [-hw * 0.68, hw * 0.68]) cyl(0.012, 0.012, hStem, rx, z0 + 1.38 + hStem / 2, -1.36, steel, 6);
+    for (let i = 0, x = -hw * 0.66; x <= hw * 0.66; x += 0.28, i++) {
+      cyl(0.008, 0.008, 0.08, x, z0 + 1.33, -1.36, steel, 6);
+      if (i % 3 === 1) {
+        const ham = sph(0.085, x, z0 + 1.15, -1.36, M(0x7c2c20)); ham.scale.set(0.85, 1.55, 0.72);
+        cyl(0.016, 0.022, 0.08, x, z0 + 1.28, -1.36, M(0xf0e4cc), 6);
+      } else {
+        cyl(0.044, 0.048, 0.28, x, z0 + 1.16, -1.36, i % 2 === 0 ? M(0x8e3828) : M(0xd8c8b8), 8);
+      }
+    }
+    // Back-left: thick end-grain oak butcher block with steel cleaver
+    const bx = -hw * 0.64, bz = -1.38;
+    box(0.56, 0.68, 0.44, bx, z0 + 0.34, bz, M(0x9a7244));
+    box(0.6, 0.1, 0.48, bx, z0 + 0.73, bz, oak);
+    box(0.14, 0.08, 0.012, bx - 0.04, z0 + 0.82, bz, steel);
+    box(0.11, 0.028, 0.024, bx + 0.08, z0 + 0.84, bz, M(0x5c3c24));
+    // Back-right: stainless prep bench with classic Keurslager dial scale
+    const sx = hw * 0.64;
+    box(0.58, 0.74, 0.44, sx, z0 + 0.37, bz, steel);
+    box(0.24, 0.18, 0.2, sx, z0 + 0.83, bz, white);
+    cyl(0.075, 0.075, 0.02, sx, z0 + 0.84, bz + 0.108, M(0x282c30), 10).rotation.x = Math.PI / 2;
+    box(0.22, 0.025, 0.2, sx, z0 + 0.94, bz, steel);
+    // Foreground: fuller chilled glass meat vitrine with steaks, rolled roasts, sausages & parsley garnish
     box(hw * 1.72, 0.58, 0.7, 0, z0 + 0.29, -0.62, M(0xe8ecee));
-    box(hw * 1.66, 0.08, 0.64, 0, z0 + 0.62, -0.62, M(0xf4efe8));
+    box(hw * 1.72 + 0.012, 0.1, 0.716, 0, z0 + 0.14, -0.62, crimson);
+    box(hw * 1.66, 0.08, 0.64, 0, z0 + 0.62, -0.62, white);
     const vit = new THREE.Mesh(new THREE.BoxGeometry(hw * 1.68, 0.46, 0.64), new THREE.MeshLambertMaterial({ color: 0xdcf0fa, transparent: true, opacity: 0.34 }));
     vit.position.set(0, z0 + 0.85, -0.62); g.add(vit);
     const items = [M(0xb83834), M(0xd46a64), M(0x9c2c28), M(0xe2b89c)];
-    for (let i = 0, x = -hw * 0.68; x <= hw * 0.68; x += 0.34, i++) {
-      const it = sph(0.12, x, z0 + 0.72, -0.6, items[i % items.length]); it.scale.set(1.4, 0.5, 0.9);
-    }
-    box(0.62, 0.76, 0.48, -hw * 0.66, z0 + 0.38, -1.38, M(0xb88c58));
-    box(hw * 1.4, 0.03, 0.03, 0, z0 + 1.4, -1.35, M(0xb8bec2));
-    for (let i = 0, x = -hw * 0.52; x <= hw * 0.52; x += 0.28, i++) {
-      const sal = sph(0.065, x, z0 + 1.2, -1.35, M(0x8e3828)); sal.scale.set(0.85, 2.2, 0.85);
+    for (let i = 0, x = -hw * 0.68; x <= hw * 0.68; x += 0.32, i++) {
+      box(0.26, 0.022, 0.38, x, z0 + 0.672, -0.6, white);
+      const it = sph(0.11, x, z0 + 0.73, -0.6, items[i % items.length]); it.scale.set(1.25, 0.48, 0.9);
+      sph(0.032, x + 0.09, z0 + 0.72, -0.48, M(0x3a8238));
     }
   } else if (tpl === 'fishmonger') {
     // AUTHENTIC DUTCH VISHANDEL: nautical blue-and-white tile stripe, 'VERSE VIS • HARING • KIBBELING' chalkboard,
@@ -282,30 +309,55 @@ export function interiorPart3(c: InteriorCtx): boolean {
     addPlant(hw * 0.82, z0, -0.64, 0.9);
   } else if (tpl === 'tattoo') {
     // GRITTY AMSTERDAM TATTOO STUDIO (100% distinct from Hairdresser — ZERO vanity mirrors or shampoo!):
-    // Dense traditional flash-art poster wall (makeFlashWallTex!), glowing crimson neon 'TATTOO' bar & studio sign,
-    // black leather reclining tattoo chair with adjustable footrest, stainless rolling ink & machine trolley, industrial pendants!
+    // Framed flash-art poster wall grid, glowing crimson neon bar & studio sign, reclined black leather tattoo chair
+    // with headrest, armrests & rolling artist stool, glowing studio ring lamp, and rolling red ink & machine trolley!
     addPendants([-hw * 0.54, hw * 0.54], 0xffb898, 0xff6848, 0x181618);
-    const leather = M(0x1c1a1c), chrome = M(0xc8ced4), redNeon = M(0xff2848, 0xff1c3c, 0.98);
-    // Glowing neon ceiling accent bar + dense flash-art wall covering the entire upper back wall!
+    const leather = M(0x1c1a1c), chrome = M(0xc8ced4), redNeon = M(0xff2848, 0xff1c3c, 0.98), frameDark = M(0x161618);
+    // Glowing neon ceiling accent bar + center framed flash-art wall + 4 flanking framed flash prints
     cyl(0.022, 0.022, hw * 1.65, 0, z1 - 0.18, -1.68, redNeon, 8).rotation.z = Math.PI / 2;
-    const flashMesh = new THREE.Mesh(new THREE.PlaneGeometry(hw * 1.88, 0.96), new THREE.MeshBasicMaterial({ map: makeFlashWallTex() }));
-    flashMesh.position.set(0, z0 + 1.32, -1.72); g.add(flashMesh);
-    addBoard(hw * 0.84, 0.34, -hw * 0.44, z0 + 0.62, -1.7, 'TATTOO & PIERCING', [['WALK-INS WELCOME', 'CUSTOM']], '#161214', '#f8ecec', '#e82848');
-    // Foreground-left/center: black leather reclining tattoo chair on chrome hydraulic base with angled backrest & arm rest!
+    box(hw * 0.98, 0.86, 0.04, 0, z0 + 1.38, -1.72, frameDark);
+    const flashMesh = new THREE.Mesh(new THREE.PlaneGeometry(hw * 0.9, 0.78), new THREE.MeshBasicMaterial({ map: makeFlashWallTex() }));
+    flashMesh.position.set(0, z0 + 1.38, -1.692); g.add(flashMesh);
+    for (const [fi, fx] of [-hw * 0.72, hw * 0.72].entries()) {
+      for (const [ri, fy] of [z0 + 1.12, z0 + 1.6].entries()) {
+        box(0.32, 0.38, 0.03, fx, fy, -1.72, frameDark);
+        const fp = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 0.31), new THREE.MeshBasicMaterial({ map: (fi + ri) % 2 === 0 ? makeFlashWallTex() : makeVintagePosterTex(fi + ri) }));
+        fp.position.set(fx, fy, -1.698); g.add(fp);
+      }
+    }
+    addBoard(hw * 0.84, 0.34, -hw * 0.44, z0 + 0.62, -1.68, 'TATTOO & PIERCING', [['WALK-INS WELCOME', 'CUSTOM']], '#161214', '#f8ecec', '#e82848');
+    // Foreground-left/center: black leather reclining tattoo chair with headrest, armrests & rolling artist stool
     const tx = -hw * 0.22, tz = -0.68;
     cyl(0.28, 0.3, 0.06, tx, z0 + 0.03, tz, chrome, 14);
     cyl(0.055, 0.055, 0.42, tx, z0 + 0.24, tz, chrome, 10);
     box(0.56, 0.14, 0.92, tx, z0 + 0.5, tz, leather);
     const back = box(0.54, 0.56, 0.14, tx, z0 + 0.78, tz - 0.42, leather); back.rotation.x = -0.45;
+    const head = box(0.32, 0.14, 0.1, tx, z0 + 1.0, tz - 0.58, leather); head.rotation.x = -0.45;
     const foot = box(0.5, 0.34, 0.1, tx, z0 + 0.38, tz + 0.48, leather); foot.rotation.x = 0.55;
-    // Adjustable artist armrest tripod beside chair
-    cyl(0.02, 0.02, 0.66, tx + 0.44, z0 + 0.33, tz + 0.1, chrome, 8);
-    box(0.28, 0.07, 0.16, tx + 0.44, z0 + 0.68, tz + 0.1, leather);
-    // Foreground-right: red-and-steel rolling tattoo artist ink cart stocked with colourful pigment bottles!
-    box(0.56, 0.72, 0.42, hw * 0.54, z0 + 0.36, -0.64, M(0xb82028));
-    box(0.58, 0.04, 0.44, hw * 0.54, z0 + 0.74, -0.64, chrome);
+    for (const ax of [-0.3, 0.3]) box(0.08, 0.08, 0.42, tx + ax, z0 + 0.61, tz - 0.08, leather);
+    // Adjustable artist armrest tripod + rolling artist stool
+    cyl(0.02, 0.02, 0.66, tx + 0.48, z0 + 0.33, tz + 0.22, chrome, 8);
+    box(0.28, 0.07, 0.16, tx + 0.48, z0 + 0.68, tz + 0.22, leather);
+    cyl(0.16, 0.18, 0.04, -hw * 0.68, z0 + 0.02, -1.04, chrome, 10);
+    cyl(0.025, 0.025, 0.44, -hw * 0.68, z0 + 0.24, -1.04, chrome, 8);
+    cyl(0.15, 0.15, 0.06, -hw * 0.68, z0 + 0.48, -1.04, leather, 12);
+    // Glowing LED studio ring lamp angled beside chair
+    const rx = tx + 0.38, rz = tz - 0.36;
+    cyl(0.14, 0.16, 0.03, rx, z0 + 0.015, rz, M(0x1a1a1c), 10);
+    cyl(0.018, 0.018, 1.38, rx, z0 + 0.7, rz, M(0x222428), 8);
+    const ringBack = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.02, 8, 14), frameDark);
+    ringBack.position.set(rx, z0 + 1.44, rz - 0.012); g.add(ringBack);
+    const ringLed = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.018, 8, 14), M(0xfff6e8, 0xffe8d0, 0.95));
+    ringLed.position.set(rx, z0 + 1.44, rz + 0.008); g.add(ringLed);
+    // Foreground-right: red-and-steel rolling tattoo artist ink cart stocked with colourful pigment bottles & power supply!
+    box(0.56, 0.66, 0.42, hw * 0.56, z0 + 0.39, -0.64, M(0xb82028));
+    for (const cx of [-0.22, 0.22]) for (const cz of [-0.15, 0.15]) cyl(0.028, 0.028, 0.06, hw * 0.56 + cx, z0 + 0.03, -0.64 + cz, chrome, 8);
+    for (let d = 0; d < 3; d++) box(0.46, 0.022, 0.02, hw * 0.56, z0 + 0.24 + d * 0.16, -0.42, chrome);
+    box(0.58, 0.04, 0.44, hw * 0.56, z0 + 0.74, -0.64, chrome);
+    box(0.16, 0.08, 0.14, hw * 0.68, z0 + 0.8, -0.74, M(0x222428));
+    box(0.05, 0.025, 0.015, hw * 0.68, z0 + 0.8, -0.662, redNeon);
     const inks = [M(0x181818), M(0xd82828), M(0x288c48), M(0xf2c218), M(0x2468c8)];
-    for (let i = 0; i < 5; i++) cyl(0.024, 0.026, 0.12, hw * 0.54 - 0.18 + i * 0.09, z0 + 0.82, -0.64, inks[i], 8);
+    for (let i = 0; i < 5; i++) cyl(0.024, 0.026, 0.12, hw * 0.56 - 0.18 + i * 0.09, z0 + 0.82, -0.58, inks[i], 8);
   } else if (tpl === 'cosmetics' || tpl === 'rituals') {
     // LUXURY COSMETICS (Rituals, Douglas, Kiehl's): moody dark charcoal sanctuary, warm amber backlit shelves, dark slate sink & slender blossom branches!
     addPendants([-hw * 0.45, hw * 0.45], 0xffd898, 0xffb250, 0x1a1816);

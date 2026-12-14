@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { RETAIL_TEMPLATES } from '../../retailTemplates.js';
+import { coplanarPairs } from '../coplanar.js';
 import { archetypeFor, buildInteriorRecord, interiorTris, interiorToThree, meshCount, roomThemeFor, type ThreeLike } from './index.js';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
@@ -66,7 +67,7 @@ test(`triangle budget per shop at hw 2.5 (median well under 800, each <= ${BUDGE
 // original text (shopfronts.html before the port) against the recorder. The port was also checked byte-for-byte: the
 // serialised record of 143 archetypes x v 0..4 x hw {1.2, 2.5} x 3 shops equalled the original's (4290 cases).
 test('mesh counts match the original gallery code', () => {
-  const want: Array<[string, number, number]> = [['duck', 169, 97], ['wakuli', 68, 56], ['bagels', 42, 38], ['bike', 108, 100], ['tattoo', 26, 26], ['pizzeria', 61, 61], ['nothing-such', 198, 129]];
+  const want: Array<[string, number, number]> = [['duck', 169, 97], ['wakuli', 68, 56], ['bagels', 42, 38], ['bike', 108, 100], ['tattoo', 54, 54], ['pizzeria', 61, 61], ['nothing-such', 198, 129]];
   for (const [a, wide, narrow] of want) {
     assert.equal(meshCount(buildInteriorRecord(a, 2.5, 0, 3, null, 0)), wide, `${a} hw 2.5 v0`);
     assert.equal(meshCount(buildInteriorRecord(a, 1.2, 0, 3, null, 2)), narrow, `${a} hw 1.2 v2`);
@@ -90,4 +91,84 @@ test('interiorToThree builds one object per node with shared materials kept shar
   assert.equal(made.Mesh, meshCount(rec));
   assert.ok(texCalls >= 1, 'the kapper mirrors are textured');
   assert.ok(made.MeshStandardMaterial + (made.MeshBasicMaterial ?? 0) + (made.MeshLambertMaterial ?? 0) < made.Mesh, 'materials are shared, not one per mesh');
+});
+
+test('archetypeFor routes asian restaurants vs tokos, chain typo fixes, and non-supermarket breakouts', () => {
+  // Cuisine restaurants stay sit-down restaurants even when names look Asian/Oriental
+  assert.equal(archetypeFor('asian', 'asian'), 'asian');
+  assert.equal(archetypeFor('asian', 'new-king'), 'asian');
+  assert.equal(archetypeFor('asian', 'oriental-city'), 'asian');
+  assert.equal(archetypeFor('asian', 'asian-flavours'), 'asian');
+  assert.equal(archetypeFor('eatery', 'new-king'), 'bistro');
+  for (const c of ['japanese', 'indian', 'steakhouse', 'mexican']) assert.equal(archetypeFor(c, c), c);
+  // Pizzeria chains still get their branded interiors, generic pizzeria & pizza stay pizzeria
+  assert.equal(archetypeFor('pizzeria', 'new-york-pizza'), 'nyp');
+  assert.equal(archetypeFor('pizzeria', 'domino-s'), 'dominos');
+  assert.equal(archetypeFor('pizzeria', 'de-pizzabakkers'), 'pizzabakkers');
+  assert.equal(archetypeFor('pizzeria', 'papa-john-s'), 'pizzeria');
+  assert.equal(archetypeFor('pizzeria', 'pizzeria'), 'pizzeria');
+  assert.equal(archetypeFor('pizza', ''), 'pizzeria');
+  // Explicit toko & Asian grocery rows still resolve to toko
+  assert.equal(archetypeFor('toko', ''), 'toko');
+  assert.equal(archetypeFor('toko', 'toko'), 'toko');
+  assert.equal(archetypeFor('supermarket', 'amazing-oriental'), 'toko');
+  assert.equal(archetypeFor('supermarket', 'hong-kong'), 'toko');
+  assert.equal(archetypeFor('minimarket', 'dun-yong'), 'toko');
+  assert.equal(archetypeFor('famFood', 'wah-nam-hong'), 'toko');
+  // Chain regex typo fixes
+  assert.equal(archetypeFor('bakery', 'vlaamsch-broodhuys'), 'vlaamschBrood');
+  assert.equal(archetypeFor('bakery', 'vlaamsch-broodhuis'), 'vlaamschBrood');
+  assert.equal(archetypeFor('hairdresser', 'kinki-kappers'), 'kinki');
+  assert.equal(archetypeFor('hairdresser', 'kinki'), 'kinki');
+  // Non-supermarket breakouts
+  assert.equal(archetypeFor('famFood', ''), 'deli');
+  assert.equal(archetypeFor('snackbar', ''), 'snackbar');
+  assert.equal(archetypeFor('fastFood', ''), 'fastCasual');
+
+  // No non-supermarket RETAIL_TEMPLATE falls back to the 198-mesh supermarket recipe
+  const supermarketMeshes = meshCount(buildInteriorRecord('__supermarket_fallback__', 2.5, 0, 3, null, 0));
+  const allowedSupermarket = new Set(['supermarket', 'jumbo']);
+  for (const tpl of RETAIL_TEMPLATES) {
+    const arch = archetypeFor(tpl, '');
+    if (allowedSupermarket.has(tpl)) continue;
+    const m = meshCount(buildInteriorRecord(arch, 2.5, 0, 3, null, 0));
+    assert.notEqual(m, supermarketMeshes, `${tpl} -> ${arch} must not hit supermarket fallback`);
+  }
+});
+
+test('roomThemeFor has 4 distinct variants on high-count & new multi-variant templates, and bespoke themes for new trades', () => {
+  const multi = ['garage', 'practice', 'pizzeria', 'office', 'hotel', 'bike', 'minimarket', 'dentalClinic', 'coffeeshop', 'doner', 'gallery', 'fitness', 'jeweller'];
+  for (const a of multi) {
+    const sigs = new Set([0, 1, 2, 3].map(v => JSON.stringify(roomThemeFor(a, v))));
+    assert.equal(sigs.size, 4, `${a}: expected 4 distinct roomThemeFor variants, got ${sigs.size}`);
+  }
+  const fallbackTheme = JSON.stringify(roomThemeFor('__no_such_arch__', 0));
+  for (const a of ['estateAgent', 'travelAgency', 'copyShop', 'locksmith', 'snackbar']) {
+    assert.notEqual(JSON.stringify(roomThemeFor(a, 0)), fallbackTheme, `${a} has its own roomThemeFor entry`);
+  }
+});
+
+test('bespoke and enriched interiors meet richness counts and have zero coplanar overlaps across v=0..3', () => {
+  const targets = ['garage', 'practice', 'estateAgent', 'travelAgency', 'copyShop', 'locksmith', 'snackbar', 'fitness', 'dentalClinic', 'veterinary', 'indian', 'butcher', 'tattoo', 'gallery'];
+  const g = globalThis as { __canalRecallRoomCoplanar?: boolean };
+  for (const a of targets) {
+    const wideMeshes = meshCount(buildInteriorRecord(a, 2.5, 0, 3, null, 0));
+    assert.ok(wideMeshes >= 42, `${a}: expected >= 42 meshes at hw 2.5, got ${wideMeshes}`);
+    for (let v = 0; v < 4; v++) for (const hw of [1.2, 2.5]) {
+      // Zero coplanar pairs even before separateCoplanar (clean geometry for both Three.js gallery & toTris)
+      g.__canalRecallRoomCoplanar = false;
+      try {
+        const raw = interiorTris(a, hw, Z0, Z1, null, v);
+        assert.deepEqual(coplanarPairs(raw), [], `${a} v${v} hw${hw}: raw coplanar overlaps found`);
+      } finally {
+        delete g.__canalRecallRoomCoplanar;
+      }
+      // Also zero coplanar pairs with separateCoplanar active
+      assert.deepEqual(coplanarPairs(interiorTris(a, hw, Z0, Z1, null, v)), [], `${a} v${v} hw${hw}: post-separate coplanar overlaps`);
+    }
+  }
+  // Full catalog check across all 4 variants with roomCoplanar active
+  for (const a of ARCHS) for (let v = 0; v < 4; v++) {
+    assert.deepEqual(coplanarPairs(interiorTris(a, 1.6, Z0, Z1, null, v)), [], `${a} v${v}: catalog coplanar overlap`);
+  }
 });

@@ -3,6 +3,18 @@
   "notes": [
     {
       "date": "2026-12-14",
+      "title": "Storefront gallery & 3D interiors overhaul (garages, makelaars, snackbars, cuisines)",
+      "text": "The Shopfronts gallery now shows all cuisine-specific restaurants and trade templates with updated 3D thumbnails. Inside the ride, garages, GP/physio practices, makelaars, travel agencies, copy shops, locksmiths and Dutch snackbars now have their own bespoke 3D interiors instead of falling back to supermarket aisles, Asian restaurants keep their dining rooms, mid-distance parallax rooms cover gyms, clinics, workshops and hotel lobbies, and storefront planters, benches, menu boxes and window dressings sit cleanly without overlapping.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-14-storefronts-overhaul.webp",
+          "alt": "Six upgraded 3D Amsterdam storefronts: pizzeria, Asian restaurant, Japanese ramen bar, auto repair garage, makelaar estate agent, and Dutch snackbar",
+          "caption": "Updated 3D storefronts now live in the ride and at /shopfronts#generic"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
       "title": "22 iconic Amsterdam houseboats and a Houseboats gallery filter",
       "text": "Added 22 bespoke houseboat models in their own Houseboats category on What's New — including the Bilderdijkgracht Mondrian houseboat, the Amstel houseboat with a 1959 Buick on its roof, De Poezenboot, Botel, Kapitein Anna, Radio Veronica, De Bonte Zwaan, Lightship LV12, Schoonschip eco-arks, Nessy (The Boat) in Corten steel, and the Waternet Floating Office.",
       "where": [
