@@ -1,7 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { APERTURE_INSET_M, apertureOutline2D, buildApertureGeometry, chooseApertureSign } from './apertureFit.js';
-import { matchLiveTenants, type ApertureShopTemplateTable } from './three.js';
+import {
+  APERTURE_FIT_LIMITS,
+  attachRetailFit,
+  installRetailApertures,
+  isShopApertureEligible,
+  matchLiveTenants,
+  selectAutoRetailApertures,
+  type ApertureShopTemplateTable,
+} from './three.js';
 import { SHOP_ROOM_FAMILIES, SHOP_ROOM_LAYERS, encodeShopRoomAccent, roomFamilyForTemplate, shopRoomCell } from '../look/shopRoomAtlas.js';
 import type { ShopAperture } from './types.js';
 
@@ -105,4 +113,55 @@ test('Storefronts 2.0: matchLiveTenants maps multi-unit pands (Kinkerstraat 89 A
 
   // Models with no matching shop stay un-dressed (no fake boutique interiors on churches/residences)
   assert.deepEqual(matchLiveTenants(ops, ['NL.IMBAG.Pand.9999999999999999'], (x, z) => [x, z], table), []);
+});
+
+test('Storefronts 2.0: attachRetailFit skips block-face street chunks (chunk-face-* / chunkPands)', () => {
+  const noop = () => ({ x: 0, y: 0, z: 0 });
+  assert.equal(attachRetailFit(null, { id: 'chunk-face-hooft-30-78' }, {}, {}, noop, null), 0);
+  assert.equal(attachRetailFit(null, { id: 'custom-chunk', chunkPands: [{}] }, {}, {}, noop, null), 0);
+});
+
+test('Storefronts 2.0: isShopApertureEligible rejects foyers/curtain walls and narrow sash windows', () => {
+  // Stadsschouwburg theatre foyer (27.3 m x 4.4 m = 120.3 m2)
+  assert.equal(isShopApertureEligible(baseOp('flat', { widthM: 27.34, areaM2: 120.3 })), false);
+  // Begijnhof / historic cottage sash window (1.0 m wide)
+  assert.equal(isShopApertureEligible(baseOp('flat', { widthM: 1.0, areaM2: 1.8 })), false);
+  // Double-height curtain wall over area cap even if width <= maxWidthM
+  assert.equal(isShopApertureEligible(baseOp('flat', { widthM: 10.0, areaM2: APERTURE_FIT_LIMITS.maxAreaM2 + 5 })), false);
+  // Normal retail bay (3.2 m x 3.0 m)
+  assert.equal(isShopApertureEligible(baseOp('flat', { widthM: 3.2, areaM2: 9.6 })), true);
+});
+
+test('Storefronts 2.0: bespoke GLBs are default-OFF unless opted in or tagged isShopGlass', () => {
+  const normalBay = baseOp('flat', { id: 'bay-1', widthM: 3.2, areaM2: 9.6 });
+  const taggedBay = baseOp('flat', { id: 'shop-1', widthM: 3.2, areaM2: 9.6, isShopGlass: true });
+  const hugeFoyer = baseOp('flat', { id: 'foyer', widthM: 27.3, areaM2: 120.3, isShopGlass: true });
+
+  // Bespoke landmark with untagged ground glass -> 0 eligible apertures
+  assert.deepEqual(selectAutoRetailApertures({ id: 'stadsschouwburg' }, [normalBay]), []);
+
+  // Bespoke GLB with builder-tagged shop glass -> only eligible isShopGlass openings
+  assert.deepEqual(
+    selectAutoRetailApertures({ id: 'mixed-use-block' }, [normalBay, taggedBay, hugeFoyer]).map(o => o.id),
+    ['shop-1'],
+  );
+
+  // Explicitly opted-in commercial arcade -> eligible bays pass, huge foyer still rejected
+  assert.deepEqual(
+    selectAutoRetailApertures({ id: 'commercial-arcade', retailApertures: true }, [normalBay, hugeFoyer]).map(o => o.id),
+    ['bay-1'],
+  );
+
+  // Street chunks stay skipped even with opt-in / isShopGlass
+  assert.deepEqual(selectAutoRetailApertures({ id: 'chunk-face-test', retailApertures: true }, [taggedBay]), []);
+
+  // attachRetailFit returns 0 for un-opted bespoke GLBs even when apertures are installed
+  installRetailApertures({ models: { stadsschouwburg: [normalBay] } });
+  const fakeBatch = { addData() { throw new Error('must not attach to un-opted landmark'); } } as any;
+  const noop = () => ({ x: 0, y: 0, z: 0 });
+  assert.equal(
+    attachRetailFit(null, { id: 'stadsschouwburg', suppressOsmIds: ['NL.IMBAG.Pand.0363100012168738'] }, {}, {}, noop, fakeBatch),
+    0,
+  );
+  installRetailApertures({ models: {} });
 });

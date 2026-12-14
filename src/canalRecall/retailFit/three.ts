@@ -61,6 +61,41 @@ type TenantMatch = {
   seg?: [[number, number], [number, number]];
 };
 
+export const APERTURE_FIT_LIMITS = {
+  /** Narrower than this is a residential/historic sash window or door light, not a shopfront vitrine. */
+  minWidthM: 1.5,
+  /** Wider than this is a theatre foyer, hotel lobby, or office curtain wall, not a single shop bay. */
+  maxWidthM: 12.0,
+  /** Double-height curtain wall / atrium area cap (m2). */
+  maxAreaM2: 45.0,
+} as const;
+
+/** Geometric guardrail: only shop-bay-sized openings accept auto-matched retail interiors/signs. */
+export function isShopApertureEligible(op: Pick<ShopAperture, 'widthM' | 'areaM2'>): boolean {
+  return (
+    op.widthM >= APERTURE_FIT_LIMITS.minWidthM &&
+    op.widthM <= APERTURE_FIT_LIMITS.maxWidthM &&
+    op.areaM2 <= APERTURE_FIT_LIMITS.maxAreaM2
+  );
+}
+
+/**
+ * Policy gate for auto-matched ApertureBatch retail on bespoke GLBs:
+ *  - Block-face street chunks (`chunk-face-*` / `chunkPands`) already bake their own shopfronts & signs -> skip.
+ *  - Bespoke GLBs are default OFF (venues, museums, hotels, churches, and hand-signed shops must never have generic
+ *    retail punched into arbitrary ground-floor glass) unless either:
+ *      1. the catalogue spec explicitly opts in (`retailApertures: true`), or
+ *      2. the GLB builder explicitly tagged tenant glass (`isShopGlass: true`).
+ */
+export function selectAutoRetailApertures(
+  spec: { id: string; chunkPands?: unknown; retailApertures?: boolean },
+  ops: readonly ShopAperture[],
+): ShopAperture[] {
+  if (spec.chunkPands || spec.id.startsWith('chunk-face-')) return [];
+  const scoped = spec.retailApertures ? ops : ops.filter(op => op.isShopGlass === true);
+  return scoped.filter(isShopApertureEligible);
+}
+
 /** Match each custom-geometry opening to its live tenant on `suppressOsmIds` (unit spans first, then pand points). */
 export function matchLiveTenants(
   ops: readonly ShopAperture[],
@@ -68,7 +103,8 @@ export function matchLiveTenants(
   toNative: (lng: number, lat: number) => [number, number],
   table: ApertureShopTemplateTable | null = liveShopTable,
 ): ApertureItem[] {
-  if (!table || !suppressOsmIds?.length) return [];
+  const eligibleOps = ops.filter(isShopApertureEligible);
+  if (!table || !suppressOsmIds?.length || !eligibleOps.length) return [];
 
   const byPandIdx = new Map<number, TenantMatch>();
   const unitTenants: TenantMatch[] = [];
@@ -118,7 +154,7 @@ export function matchLiveTenants(
 
   // Assign each opening to its matching unit span (within 6.5 m) or pand shop (exact pand index or nearest within 8 m).
   const assignments: Array<{ op: ShopAperture; tenant: TenantMatch }> = [];
-  for (const op of ops) {
+  for (const op of eligibleOps) {
     let hit: TenantMatch | undefined;
     if (unitTenants.length) {
       let bestD = 6.5;
@@ -173,15 +209,22 @@ export function matchLiveTenants(
  */
 export function attachRetailFit(
   THREE: any,
-  spec: { id: string; template?: string; suppressOsmIds?: readonly string[] },
+  spec: { id: string; template?: string; suppressOsmIds?: readonly string[]; chunkPands?: unknown; retailApertures?: boolean },
   imported: any,
   toMercator: any,
   mercatorOf: (lng: number, lat: number) => { x: number; y: number; z: number },
   apertureBatch?: ApertureBatch | null,
 ): number {
   if (!retailFitOn()) return 0;
+  // Block-face street chunks already bake their own shopfronts, signs and brand logos (and lift vertices per-pand
+  // onto ground relief in _applyChunkPandBases), so ApertureBatch must not overlay duplicate signs/bands on them.
+  if (spec.chunkPands || spec.id.startsWith('chunk-face-')) return 0;
   const ops = openingsForModel(spec.id);
   if (!ops || !ops.length) return 0;
+
+  const isCuratedFit = hasRetailFit(spec.id);
+  const autoOps = apertureBatch && !isCuratedFit ? selectAutoRetailApertures(spec, ops) : [];
+  if (!isCuratedFit && !autoOps.length) return 0;
 
   const v = new THREE.Vector3();
   imported.updateMatrix?.();
@@ -193,10 +236,11 @@ export function attachRetailFit(
   };
 
   // Path A: Shared ApertureBatch with arch-clipped Parallax Interior + Aperture-Safe Signage (+12 mm proud of opaque glass, behind 3D mullions)
-  if (apertureBatch && !hasRetailFit(spec.id)) {
+  // Opt-in only on bespoke GLBs (requires `spec.retailApertures === true` or builder-tagged `isShopGlass` apertures).
+  if (apertureBatch && !isCuratedFit) {
     const logoLayer = retailLogoLayer();
     const roomLayerBase = logoLayer + shopRoomBase();
-    const items = matchLiveTenants(ops, spec.suppressOsmIds, toNative);
+    const items = matchLiveTenants(autoOps, spec.suppressOsmIds, toNative);
     if (!items.length) return 0;
     const data = buildApertureGeometry(items, roomLayerBase, undefined, logoLayer);
     if (!data.triangles) return 0;
@@ -206,7 +250,7 @@ export function attachRetailFit(
   }
 
   // Path B: Curated staged fits (retail-fits.json), using pre-stored openings only (zero main-thread mesh scan)
-  if (!hasRetailFit(spec.id)) return 0;
+  if (!isCuratedFit) return 0;
   const r = retailFitMesh(spec.id, null, [0, 0], toNative);
   if (!r) return 0;
 
