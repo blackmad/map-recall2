@@ -48,7 +48,7 @@ export function tradeTemplateForTags(tags: Readonly<Record<string, string>>): Tr
   if (shop === 'vacant' || tags['disused:shop']) return null;
   if (shop === 'tattoo' || /\btattoo|tatoeage|tattoeage/.test(name) && !!(shop || craft || amenity)) return 'tattoo';
   if (shop === 'locksmith' || shop === 'key_cutter' || craft === 'locksmith' || craft === 'key_cutter'
-    || !!(shop || craft) && /sleutel|locksmith|slotenmaker/.test(name)) return 'locksmith';
+    || !!(shop || craft) && /sleutel|locksmith|slotenmaker|schoenmaker|hakkenbar|mister ?minit/.test(name)) return 'locksmith';
   if (office === 'estate_agent' || shop === 'estate_agent' || /makelaar/.test(name) && !!(office || shop)) return 'estateAgent';
   if (shop === 'travel_agency' || shop === 'ticket' || office === 'travel_agent' || shop === 'travel') return 'travelAgency';
   if (shop === 'car_repair' || shop === 'car' || shop === 'tyres' || shop === 'car_parts' || shop === 'motorcycle' || craft === 'car_repair') return 'garage';

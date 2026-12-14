@@ -861,6 +861,26 @@ function glass(b: Builder, look: TemplateLook, a0: number, a1: number, z0: numbe
     return;
   }
   const h = z1 - z0;
+  if (cellPaneGoodsOn()) {
+    // Feedback c441f508 (Kinkerstraat solid black empty retail bay): never draw a pitch-black void for an unnamed or
+    // fallback retail bay; render realistic warm-glazed / daylight-reflective architectural glass with subtle sheen.
+    const baseTone = look.lit ? '#685e52' : '#56626c';
+    const lintelTone = look.lit ? '#4c443c' : '#3f4952';
+    b.panel(a0, a1, FRONT.contentOutM, z0, z1, baseTone, false, 0.95);
+    b.panel(a0, a1, FRONT.contentOutM + 0.004, z1 - h * 0.14, z1, lintelTone, false, 0.78);
+    // Subtle diagonal daylight reflection streak inside the pane
+    const w = a1 - a0;
+    if (w >= 0.35 && h >= 0.4) {
+      const lean = Math.min(h * 0.28, w * 0.32), sw = Math.max(0.06, w * 0.11);
+      const sx = a0 + 0.08 + Math.max(0, w - 0.16 - lean - sw) * (0.18 + 0.64 * hash01(`${seed}:glaze`));
+      b.face(
+        [b.P(sx, FRONT.contentOutM + 0.005, z0 + 0.04), b.P(sx + sw, FRONT.contentOutM + 0.005, z0 + 0.04),
+          b.P(sx + sw + lean, FRONT.contentOutM + 0.005, z1 - 0.04), b.P(sx + lean, FRONT.contentOutM + 0.005, z1 - 0.04)],
+        b.N(0, 1, 0), look.lit ? '#9a9286' : '#8696a4', false, 0.96,
+      );
+    }
+    return;
+  }
   const baseTone = look.lit ? '#2d2620' : '#1f1d1b';
   b.panel(a0, a1, FRONT.contentOutM, z0, z1, baseTone, false, 0.94);
   // Subtle top lintel shadow band (no opaque grey reflection bars)
@@ -893,6 +913,10 @@ function insideRelief(b: Builder, props: NonNullable<(typeof SHOP_PROPS)[string]
  *  Blind round 2 (2026-11-19): at 0.55 the rooms read as pale flat boxes against the photos' dark glass with warm
  *  points of light; the surfaces now sit near the glass's dark, lamps and mirrors (lit) carry the read. */
 export const ROOM_PULL = 0.75, ROOM_PROP_PULL = 0.4;
+/** Feedback c80559c2 / 816c73b2 / 2011111c (brighter 3D rooms for AH, HEMA, modern bars): when room glass glazing is
+ *  drawn in front of the 3D room (roomGlassOn), pull walls and props much less toward dark so lit white/oak/pastel
+ *  interiors stay bright and inviting rather than dark grey caves. */
+export const ROOM_3D_PULL = 0.36, ROOM_3D_PROP_PULL = 0.16;
 function shopRoom(b: Builder, template: string, props: NonNullable<(typeof SHOP_PROPS)[string]>, c0: number, c1: number, base: number, head: number, seed: string, bay: number): void {
   b.put(roomTris(template, c0, c1, base, head, `${seed}:bay${bay}`), p => [p[0], p[1], p[2]], hex => glassTone(hex, ROOM_PULL));
   for (const { tris, depth } of insideProps(props, c0, c1, seed, bay)) b.put(intoRoom(tris, depth, base), p => [p[0], p[1], p[2]], hex => glassTone(hex, ROOM_PROP_PULL));
@@ -929,13 +953,15 @@ function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number,
   // Lane shop-glass-20261212 (`?roomClip`): a room the footprint makes shallower is drawn to that depth, its props pressed
   // to fit (note 2a6c7f00: the curved Dam room stood out into the plaza).
   const D = depthM !== undefined && depthM < ROOM.depthM ? depthM : undefined, k = D !== undefined ? D / ROOM.depthM : 1;
-  b.put(roomTris(input.template, shell?.r0 ?? c0, shell?.r1 ?? c1, base, head, `${input.seed}:bay${bay}`, D, look, shell?.sides), p => [p[0], p[1], p[2]], hex => glassTone(hex, ROOM_PULL));
+  const wallPull = roomGlassOn() ? ROOM_3D_PULL : ROOM_PULL;
+  const propPull = roomGlassOn() ? ROOM_3D_PROP_PULL : ROOM_PROP_PULL;
+  b.put(roomTris(input.template, shell?.r0 ?? c0, shell?.r1 ?? c1, base, head, `${input.seed}:bay${bay}`, D, look, shell?.sides), p => [p[0], p[1], p[2]], hex => glassTone(hex, wallPull));
   const mid = (c0 + c1) / 2, hw = (c1 - c0) / 2, props = interiorTris(arch, hw, 0, head - base, { id, name: input.word }, v);
   // Every prop behind the glass plane (the near-room machines crossed it, note 06bc9b79).
   let front = -Infinity;
   if (shell) for (const t of props) for (const q of t.p) front = Math.max(front, q[1] * k);
   const dy = shell && front > ROOM_PROP_BACK_M ? ROOM_PROP_BACK_M - front : 0;
-  b.put(props, p => [mid + p[0], p[1] * k + dy, base + p[2]], hex => glassTone(hex, ROOM_PROP_PULL));
+  b.put(props, p => [mid + p[0], p[1] * k + dy, base + p[2]], hex => glassTone(hex, propPull));
 }
 
 /** A room's depth over [r0, r1] under `input.roomDepthM` (`?roomClip`), or undefined (ROOM.depthM). */
@@ -999,8 +1025,12 @@ function varyPanes(recs: GoodsTileRec[], doors: ReadonlyArray<readonly [number, 
  *  goods tiles are recorded for varyPanes. */
 function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: number, c1: number, zr: number, head: number, bay: number, panes: number, pw: number, seed: string, recs?: GoodsTileRec[]): void {
   const passProps = shopPassOn() && !!shopPropsFor(input.template)?.inside;
-  if (look.window === 'plate') {
-    b.panel(c0, c1, FRONT.contentOutM, zr, head, '#20272c', false, 0.92);
+  if (look.window === 'plate' && !(cellPaneGoodsOn() && input.shopRoom !== undefined)) {
+    if (cellPaneGoodsOn()) {
+      glass(b, { ...look, lit: false }, c0, c1, zr, head, seed);
+    } else {
+      b.panel(c0, c1, FRONT.contentOutM, zr, head, '#20272c', false, 0.92);
+    }
   } else if (look.goods && input.goods !== undefined && (!isGoods2(look.goods) || input.goods2 !== undefined) && !(input.shopRoom !== undefined && roomOverGoods(input.template, look.goods))) {
     // Keep all shop-specific window goods (cheese wheels, rubber ducks, doner spit, gelato counter, bread, books, etc.)
     const cell = goodsCell(look.goods), layer = (cell.block === 2 ? input.goods2! : input.goods) + cell.page, [u0, v0, u1, v1] = cell.rect;
@@ -1239,7 +1269,15 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       // arrives and hides it.
       const from = b.out.length;
       b.panel(c0, c1, 0.006, zr, head, ROOM_BACKING_HEX, false, 0.9);
+      const paneFrom = b.out.length;
       fillPanes(b, look, input, c0, c1, zr, head, bay, panes, pw, seed, recs);
+      if (cellPaneGoodsOn()) {
+        const drawn = b.out.slice(paneFrom), luma = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255); };
+        if (!drawn.some(t => t.layer !== undefined) && (!drawn.length || drawn.reduce((m, t) => m + luma(t.hex), 0) / drawn.length < CELL_PANE_LIT_MIN)) {
+          b.out.length = paneFrom;
+          b.panel(c0, c1, FRONT.contentOutM, zr, head, glassTone('#7d8a93', 0.42), false, 0.95);
+        }
+      }
       for (let i = from; i < b.out.length; i++) b.out[i].tag = 'pane';
     } else if (room3d) {
       const from = b.out.length;

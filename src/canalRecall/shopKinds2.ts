@@ -14,7 +14,7 @@
 
 export const CUISINE_TEMPLATES = ['pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican'] as const;
 export type CuisineTemplate = (typeof CUISINE_TEMPLATES)[number];
-export type RefinedTemplate = 'lighting' | 'appliance' | 'queerBar' | CuisineTemplate;
+export type RefinedTemplate = 'lighting' | 'appliance' | 'queerBar' | 'vape' | 'musicStore' | 'locksmith' | 'toko' | 'coffeeBar' | CuisineTemplate;
 
 let cached: boolean | undefined;
 /** The flag for this page, worker (engine/workerPool.ts forwards it) or process; a test sets `__canalRecallShopKinds2`. */
@@ -61,13 +61,26 @@ export function cuisineTemplateForTags(tags: Readonly<Record<string, string>>): 
   return null;
 }
 
+/**
+ * Known explicit Amsterdam queer bars (feedback 14c72c27 / 2011111c): matched alongside OSM `lgbtq=primary|only`
+ * so iconic venues (Pamela, Café 't Mandje, Prik, Saarein, Taboo, Bar Buka, SoHo, etc.) reliably fly a 3D rainbow flag
+ * and show a bright modern bar interior even when OSM omits the `lgbtq` tag.
+ */
+export const KNOWN_QUEER_BARS = /^(pamela\b|(caf[eé]\s+)?'?t\s+mandje\b|prik\b|saarein\b|taboo\b|bar\s+buka\b|soho\b|spijker(\s+bar)?\b|(the\s+)?queen'?s\s+head\b|lellebel\b|bar\s+blend\b|caf[eé]\s+montmartre\b|amstel\s+(fifty\s*four|54)\b|club\s+nyx\b|exit(\s+club)?\b|de\s+trut\b)/i;
+
+/** Asian supermarkets / toko groceries by name (feedback 171d2e91). */
+const ASIAN_GROCER_NAMES = /\b(amazing oriental|oriental|hong ?kong|wah nam hong|dun yong|tjin|kam yin|sun ming|shilla|seoul|asian ?(food|market|super|grocery)|eko ?asia|lucky ?mart|toko)\b/i;
+
+/** Specialty coffee roasters & artisanal coffee bars (feedback c544841b). */
+const SPECIALTY_COFFEE_NAMES = /\b(roast(er|ers|ery|ing)?|specialty|espresso ?bar|koffie ?bar|koffiebranderij|trakteren|uncommon|lot ?61|bocca|friedhats|dak\b|back to black|scandinavian embassy|rum baba|white label|monks|toki|wakuli|fuku|coffee ?company)\b/i;
+
 /** The refined template an OSM POI's tags ask for, or null (the row keeps its published template). */
 export function refinedTemplateForTags(tags: Readonly<Record<string, string>>): RefinedTemplate | null {
   const name = (tags.name ?? '').trim();
   const fix = TYPE_FIXES.find(f => f.name.test(name) && (!tags['addr:street'] || tags['addr:street'] === f.street));
   if (fix) return fix.refine;
-  const { amenity, shop } = tags;
-  if (amenity && /^(bar|pub|nightclub|cafe)$/.test(amenity) && /^(primary|only)$/.test(tags.lgbtq ?? '')) return 'queerBar';
+  const { amenity, shop, craft } = tags;
+  if (amenity && /^(bar|pub|nightclub|cafe)$/.test(amenity) && (/^(primary|only)$/.test(tags.lgbtq ?? '') || KNOWN_QUEER_BARS.test(name))) return 'queerBar';
   if (shop === 'lighting' || shop === 'electrical') return 'lighting';
   if (shop === 'appliance') return 'appliance';
   // Lane fb-shop-extent-20261213 (note 8318be3f, Coolblue classified as cellphone instead of appliance):
@@ -75,6 +88,13 @@ export function refinedTemplateForTags(tags: Readonly<Record<string, string>>): 
   const isApplianceBrand = !!(APPLIANCE_BRANDS[tags['brand:wikidata'] ?? ''] || APPLIANCE_NAMES.test(tags.brand ?? name) || APPLIANCE_NAMES.test(name));
   if (isApplianceBrand && (shop === 'electronics' || shop === 'mobile_phone' || shop === 'computer' || shop === 'consumer_electronics' || shop === 'electrical' || shop === 'yes')) return 'appliance';
   if (shop === 'electronics' && tags.appliance) return 'appliance';
+  // Pass 2 Lane F: vape shop (92265097), piano/music instrument store (a1a86844),
+  // Asian supermarket/toko (171d2e91), specialty coffee roaster/bar (c544841b).
+  if (shop === 'e-cigarette' || shop === 'vape' || (shop === 'tobacco' && /\b(vape|vapor|e-?sigaret|e-?cig|shisha)\b/i.test(name))) return 'vape';
+  if (shop === 'musical_instrument' || craft === 'musical_instrument' || craft === 'piano_tuner'
+    || (shop === 'music' && /\b(piano|vleugel|gitaar|guitar|viool|violin|instrument|muziekinstrument|brass|drum|synth)\b/i.test(name))) return 'musicStore';
+  if ((shop === 'supermarket' || shop === 'convenience' || shop === 'greengrocer' || shop === 'deli' || shop === 'asian' || shop === 'food') && ASIAN_GROCER_NAMES.test(name)) return 'toko';
+  if ((amenity === 'cafe' || shop === 'coffee') && SPECIALTY_COFFEE_NAMES.test(name)) return 'coffeeBar';
   return cuisineTemplateForTags(tags);
 }
 
