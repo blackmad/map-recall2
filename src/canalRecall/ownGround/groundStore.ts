@@ -733,9 +733,14 @@ export class GroundStore {
     if (!p) {
       p = (async () => {
         const osm = await this.osmCell(n);
-        if (!osm?.ways.some(w => isTunnelTags(w.tags))) return;
+        if (!osm?.ways.some(w => isTunnelTags(w.tags) || w.tags.railway === 'rail')) return;
         const [x0, y0, x1, y1] = this.cellRect(n), box: Rect = [x0 - CUT_REACH_M, y0 - CUT_REACH_M, x1 + CUT_REACH_M, y1 + CUT_REACH_M];
-        const [around] = await Promise.all([Promise.all(GroundStore.neighbours(n).map(k => this.cutWaysOf(k))), this.ensureRelief(box)]);
+        const [around, railCells] = await Promise.all([
+          Promise.all(GroundStore.neighbours(n).map(k => this.cutWaysOf(k))),
+          Promise.all(GroundStore.neighbours(n).map(k => this.railCell(k).catch(() => [] as RailWay[]))),
+          this.ensureRelief(box),
+        ]);
+        const railLines = railCells.flat().map(r => r.points);
         await this.planning(async () => {
           const t0 = performance.now();
           await yieldToFrame('cuts-in');
@@ -747,7 +752,7 @@ export class GroundStore {
           // settles overlaps between plans by key; otherwise a way is scanned once, by the first plan to reach it.
           const skip = this.det ? new Set<number>() : this.cutScanned;
           const fine = loadSliceOn('ground') && pageFrameBudget() !== null;
-          const steps = planCutsSteps(ways, this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
+          const steps = planCutsSteps(ways, this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, rails: railLines, ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
           const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
           for (let r = steps.next(); ; r = steps.next()) {
             if (r.done) {

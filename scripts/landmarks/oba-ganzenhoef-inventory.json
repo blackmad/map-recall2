@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "id": "oba-ganzenhoef",
+  "pand": "0363100012131914",
+  "brief": "scripts/landmarks/oba-ganzenhoef-brief.md",
+  "signature": [
+    "w01-331-window-shape-1",
+    "w02-241-colonnade-1",
+    "w05-133-window-shape-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-331",
+      "bearing": 331,
+      "lengthM": 102.3,
+      "centre": [
+        4.9758632,
+        52.3230487
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-08_06-59-14_01010",
+      "capturedAt": "2025-09-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-331-window-shape-1",
+          "kind": "window-shape",
+          "description": "Sweeping curved pale-concrete facade with vertical silver-aluminium pilasters, 3 horizontal ribbon-window bands, and set-back blue-grey attic",
+          "where": "NW curved street front",
+          "approxSizeM": [
+            102,
+            18
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w02-241",
+      "bearing": 241,
+      "lengthM": 64.5,
+      "centre": [
+        4.9754395,
+        52.3225715
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002155_pano_0000_004220",
+      "capturedAt": "2021-06-03",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-241-colonnade-1",
+          "kind": "colonnade",
+          "description": "Double-height curved entrance colonnade on tall cylindrical concrete columns supporting 3-storey ribbed concrete upper facade",
+          "where": "SW plaza entrance",
+          "approxSizeM": [
+            65,
+            18
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w03-61",
+      "bearing": 61,
+      "lengthM": 48.3,
+      "centre": [
+        4.9766907,
+        52.3230838
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-08_06-59-14_01044",
+      "capturedAt": "2025-09-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-61-window-shape-1",
+          "kind": "window-shape",
+          "description": "Curved pale-concrete facade with vertical aluminium mullions, ground-floor glazing, and 3 upper horizontal ribbon-window bands",
+          "where": "wall w03-61 (undefined)",
+          "approxSizeM": [
+            48,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w04-140",
+      "bearing": 140,
+      "lengthM": 33.1,
+      "centre": [
+        4.9761355,
+        52.3226026
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-08_06-59-14_01066",
+      "capturedAt": "2025-09-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-140-window-shape-1",
+          "kind": "window-shape",
+          "description": "Curved pale-concrete facade with vertical aluminium mullions, ground-floor glazing, and 3 upper horizontal ribbon-window bands",
+          "where": "wall w04-140 (undefined)",
+          "approxSizeM": [
+            33,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w05-133",
+      "bearing": 133,
+      "lengthM": 28.3,
+      "centre": [
+        4.9758101,
+        52.3224129
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-08_06-59-14_01072",
+      "capturedAt": "2025-09-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-133-window-shape-1",
+          "kind": "window-shape",
+          "description": "Curved pale-concrete educational wing crowned by set-back pale blue-grey metallic rooftop penthouse",
+          "where": "SE curved corner",
+          "approxSizeM": [
+            28,
+            18
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w06-147",
+      "bearing": 147,
+      "lengthM": 21.8,
+      "centre": [
+        4.9764547,
+        52.3227517
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-08_06-59-14_01062",
+      "capturedAt": "2025-09-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-147-window-shape-1",
+          "kind": "window-shape",
+          "description": "Curved pale-concrete facade with vertical aluminium mullions, ground-floor glazing, and 3 upper horizontal ribbon-window bands",
+          "where": "wall w06-147 (undefined)",
+          "approxSizeM": [
+            22,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w07-152",
+      "bearing": 152,
+      "lengthM": 21.2,
+      "centre": [
+        4.976726,
+        52.32285
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-08_06-59-14_01058",
+      "capturedAt": "2025-09-08",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-152-window-shape-1",
+          "kind": "window-shape",
+          "description": "Curved pale-concrete facade with vertical aluminium mullions, ground-floor glazing, and 3 upper horizontal ribbon-window bands",
+          "where": "wall w07-152 (undefined)",
+          "approxSizeM": [
+            21,
+            15
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

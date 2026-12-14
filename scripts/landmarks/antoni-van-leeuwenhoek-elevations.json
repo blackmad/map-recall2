@@ -1,0 +1,18 @@
+{
+  "id": "antoni-van-leeuwenhoek",
+  "countedBy": "counted from rectified panorama w02-179 (recording_2025-07-16_13-18-33_00081, 2025-07-16)",
+  "facades": [
+    {
+      "name": "Antoni van Leeuwenhoek south Plesmanlaan podium (179°)",
+      "bearing": 179,
+      "photo": "artifacts/landmark-briefs/antoni-van-leeuwenhoek/w02-179.jpg",
+      "alongM": [0.0, 78.6],
+      "heightM": [4.0, 11.8],
+      "rows": [4, 4],
+      "columns": 4,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Two horizontal clinical ribbon glazing bands along the pale cream limestone Plesmanlaan hospital podium."
+    }
+  ]
+}

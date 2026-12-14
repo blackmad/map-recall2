@@ -1,0 +1,18 @@
+{
+  "id": "oba-reigersbos",
+  "countedBy": "counted from rectified panorama w04-260 (recording_2025-09-12_13-25-57_00264, 2025-09-12)",
+  "facades": [
+    {
+      "name": "OBA Reigersbos west curved white slab (255 deg)",
+      "bearing": 255,
+      "photo": "artifacts/landmark-briefs/oba-reigersbos/w04-260.jpg",
+      "alongM": [0.0, 82.0],
+      "heightM": [5.4, 16.2],
+      "rows": [3, 3, 3],
+      "columns": 3,
+      "symmetric": false,
+      "gables": 3,
+      "note": "Three horizontal ribbon-window storeys along the curved 4-storey white modernist slab above the retail plaza canopy."
+    }
+  ]
+}
