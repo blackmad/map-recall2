@@ -133,3 +133,19 @@ test('isPandAbutment: a small footprint over the water beside a deck polygon, on
   assert.equal(isPandAbutment(house, () => false, street, -1.77, [deck], 2), false, 'dry');
   assert.equal(isPandAbutment([[0, 0], [12, 0], [12, 12], [0, 12]], wet, street, -1.77, [deck], 2), false, 'a canal house');
 });
+
+test('splitShoresAtRings: an OSM shore crossing a wet-ground ring keeps its exposed piece outside the ring (Torensluis embankment)', async () => {
+  const { splitShoresAtRings, quayWallMesh } = await import('./water');
+  const { insideRings } = await import('./wetGroundEdges');
+  // A 4 m shore running y = 4 -> 0; a wet-ground ring covers y in [1.2, 6] (midpoint y = 2 is inside!).
+  const shore: [number, number][] = [[0, 4], [0, 0]];
+  const ring: [number, number][] = [[-2, 1.2], [2, 1.2], [2, 6], [-2, 6]];
+  const inWet = insideRings([ring]);
+  const unsplit = quayWallMesh({ polygons: [], shores: [shore] }, () => 1.0, -1.77, 4, 0, inWet);
+  assert.equal(unsplit.indices.length, 0, 'unsplit: whole 4 m segment dropped because midpoint is inside ring');
+  const split = splitShoresAtRings([shore], [ring]);
+  const walled = quayWallMesh({ polygons: [], shores: split }, () => 1.0, -1.77, 4, 0, inWet);
+  assert.ok(walled.indices.length > 0, 'split: exposed y=[1.2, 0] piece is drawn');
+  // Every drawn vertex lies at y <= 1.2 + eps (none inside the wet-ground ring).
+  for (let i = 0; i < walled.positions.length; i += 3) assert.ok(walled.positions[i + 1] <= 1.21, `y=${walled.positions[i + 1]}`);
+});

@@ -404,3 +404,21 @@ test('bascule leaf kerbs run along the leaf edges, not across the road from a na
   assert.ok(stoneY.length > 0, 'the kerbs are drawn');
   assert.ok(Math.min(...stoneY) > 3.6, `every kerb vertex stays at the leaf edge (nearest ${Math.min(...stoneY).toFixed(2)} m off the line)`);
 });
+
+test('skewed wide arch bridges lay out arches per face over each face open-water span (Torensluis BRU0009)', () => {
+  // Centreline water [10, 30] (parapet [10, 30]), but L is only over water on [16, 30] (+6 m shift) and R on [10, 24] (-6 m shift).
+  const base = rows(20, 1.0, 10);
+  const skewedRows = base.map(r => ({ ...r, wL: r.s >= 16 && r.s <= 30, wR: r.s >= 10 && r.s <= 24 }));
+  const { mesh, info } = buildKit({ id: 'BRU0009', kind: 'arch', material: 'masonry', rows: skewedRows, parapet: [10, 30], spans: [[10, 30]], waterZ: -1.77, lod: 0, facts: { arches: 3, shapes: ['round'], named: true } });
+  assert.equal(info.arches, 3, 'all 3 arches fit on each skewed face');
+  // South face (y > 9) should have no brick/spandrel vertices in the buried east section x in [10.5, 15.5].
+  const p = mesh.positions;
+  let buriedL = 0, buriedR = 0;
+  for (let i = 0; i < p.length; i += 3) {
+    if (p[i + 2] > 1.2) continue; // ignore parapet/rail above deck
+    if (p[i + 1] > 9.5 && p[i] > 10.5 && p[i] < 15.5) buriedL++;
+    if (p[i + 1] < -9.5 && p[i] > 24.5 && p[i] < 29.5) buriedR++;
+  }
+  assert.equal(buriedL, 0, `no buried south-face vertices in x=[10.5, 15.5] (got ${buriedL})`);
+  assert.equal(buriedR, 0, `no buried north-face vertices in x=[24.5, 29.5] (got ${buriedR})`);
+});
