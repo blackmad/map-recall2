@@ -472,5 +472,68 @@
     "source": "http://oger.nl/cdn/shop/files/New_logo_thumbnail_whatsapp.png",
     "licence": "trademark logo; official brand site",
     "fetched": "2026-12-13"
+  },
+  "longchamp": {
+    "name": "Longchamp",
+    "wikidata": "Q1869471",
+    "file": "File:Longchamp logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Longchamp_logo.svg/960px-Longchamp_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Longchamp%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-14"
+  },
+  "tommy-hilfiger": {
+    "name": "Tommy Hilfiger",
+    "wikidata": "Q634881",
+    "file": "File:Tommy hilfig vectorlogo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Tommy_hilfig_vectorlogo.svg/960px-Tommy_hilfig_vectorlogo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Tommy%20hilfig%20vectorlogo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-14"
+  },
+  "versace": {
+    "name": "Versace",
+    "wikidata": "Q696376",
+    "file": "File:Versace old logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Versace_old_logo.svg/960px-Versace_old_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Versace%20old%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-14"
+  },
+  "bally": {
+    "name": "Bally",
+    "wikidata": "Q674986",
+    "file": "File:Bally Logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Bally_Logo.svg/960px-Bally_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Bally%20Logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-14"
+  },
+  "jimmy-choo": {
+    "name": "Jimmy Choo",
+    "wikidata": "Q1420096",
+    "file": "File:Jimmy Choo logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Jimmy_Choo_logo.svg/960px-Jimmy_Choo_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Jimmy%20Choo%20logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-14"
+  },
+  "la-perla": {
+    "name": "La Perla",
+    "wikidata": "Q1625504",
+    "file": "File:La Perla Logo New.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/La_Perla_Logo_New.svg/960px-La_Perla_Logo_New.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:La%20Perla%20Logo%20New.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-14"
+  },
+  "rimowa": {
+    "name": "Rimowa",
+    "wikidata": "Q691192",
+    "file": "File:RIMOWA Logo.svg",
+    "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/RIMOWA_Logo.svg/960px-RIMOWA_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:RIMOWA%20Logo.svg",
+    "licence": "Public domain",
+    "fetched": "2026-12-14"
   }
 }

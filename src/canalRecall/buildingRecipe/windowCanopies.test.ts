@@ -62,14 +62,14 @@ test('Saint Laurent 101: three lettered canopies over the first floor; absent = 
   assert.equal((body[0].material as T.MeshStandardMaterial).color.getHexString(), '1c1c1a');
   // two 4-sided prisms per canopy, 12 triangles each
   assert.equal(body[0].geometry.getAttribute('position').count / 72, 3);
-  const letters = meshes(withC.group).filter(m => m.name === 'sign/lettering' && m.parent === body[0].parent);
-  assert.ok(letters.some(m => (m.material as T.MeshStandardMaterial).color.getHexString() === 'f0ece4' && m.geometry.getAttribute('position').count > 100));
+  const signs = meshes(withC.group).filter(m => (m.name === 'sign/logo' || m.name === 'sign/lettering') && m.parent === body[0].parent);
+  assert.ok(signs.some(m => (m.material as T.MeshStandardMaterial).color.getHexString() === 'f0ece4' && m.name === 'sign/logo' && m.geometry.getAttribute('position').count === 18));
   const without = await compileBuilding(house(f => { delete f.windowCanopies; }), facts);
   const key = (g: T.Object3D) => meshes(g).filter(m => !m.name.startsWith('window-canopies/')).map(m => `${m.name}:${Array.from(m.geometry.getAttribute('position').array).map(x => x.toFixed(4)).join(',')}`);
   const a = key(withC.group), b = key(without.group);
-  // with canopies there is exactly one more lettering mesh (the canopies'), the rest is identical
+  // with canopies there is exactly one more sign mesh (the canopies'), the rest is identical
   assert.equal(a.length, b.length + 1);
   const rest = [...a]; for (const k of b) { const i = rest.indexOf(k); assert.ok(i >= 0, 'a mesh changed'); rest.splice(i, 1); }
   assert.equal(rest.length, 1);
-  assert.match(rest[0], /^sign\/lettering:/);
+  assert.match(rest[0], /^sign\/(?:logo|lettering):/);
 });

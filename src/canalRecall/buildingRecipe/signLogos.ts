@@ -44,9 +44,23 @@ export function loadSignLogoIndex(dir = SIGN_LOGO_DIR): Record<string, SignLogoE
   return data;
 }
 
+const SIGN_LOGO_ALIASES: Readonly<Record<string, string>> = {
+  'iwc-schaffhausen': 'iwc',
+  'weekend-max-mara': 'weekend',
+  'chopard-boutique': 'chopard',
+  'hugo-boss': 'boss',
+  'yves-saint-laurent': 'saint-laurent',
+  'bulgari': 'bvlgari',
+  'christian-dior': 'dior',
+  'omega-sa': 'omega',
+  'schaap-citroen': 'schaap-en-citroen',
+};
+
 export function signLogoFor(text: string, dir = SIGN_LOGO_DIR): (SignLogoEntry & { slug: string }) | null {
-  const slug = signLogoSlug(text);
-  const entry = loadSignLogoIndex(dir)[slug];
+  const raw = signLogoSlug(text);
+  const idx = loadSignLogoIndex(dir);
+  const slug = idx[raw] ? raw : (SIGN_LOGO_ALIASES[raw] ?? raw);
+  const entry = idx[slug];
   return entry ? { slug, ...entry } : null;
 }
 

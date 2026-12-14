@@ -11,6 +11,12 @@
     "h": 60,
     "aspect": 10.5667
   },
+  "bally": {
+    "file": "data/retail-ground/hooft-logos/bally.png",
+    "w": 640,
+    "h": 114,
+    "aspect": 5.614
+  },
   "boss": {
     "file": "data/retail-ground/hooft-logos/boss.png",
     "w": 949,
@@ -156,11 +162,29 @@
     "h": 92,
     "aspect": 6.9022
   },
+  "jimmy-choo": {
+    "file": "data/retail-ground/hooft-logos/jimmy-choo.png",
+    "w": 438,
+    "h": 547,
+    "aspect": 0.8007
+  },
+  "la-perla": {
+    "file": "data/retail-ground/hooft-logos/la-perla.png",
+    "w": 635,
+    "h": 105,
+    "aspect": 6.0476
+  },
   "loewe": {
     "file": "data/retail-ground/hooft-logos/loewe.png",
     "w": 640,
     "h": 256,
     "aspect": 2.5
+  },
+  "longchamp": {
+    "file": "data/retail-ground/hooft-logos/longchamp.png",
+    "w": 566,
+    "h": 96,
+    "aspect": 5.8958
   },
   "louis-vuitton": {
     "file": "data/retail-ground/hooft-logos/louis-vuitton.png",
@@ -228,6 +252,12 @@
     "h": 47,
     "aspect": 13.617
   },
+  "rimowa": {
+    "file": "data/retail-ground/hooft-logos/rimowa.png",
+    "w": 555,
+    "h": 100,
+    "aspect": 5.55
+  },
   "saint-laurent": {
     "file": "data/retail-ground/hooft-logos/saint-laurent.png",
     "w": 640,
@@ -271,6 +301,12 @@
     "h": 182,
     "aspect": 3.456
   },
+  "tommy-hilfiger": {
+    "file": "data/retail-ground/hooft-logos/tommy-hilfiger.png",
+    "w": 640,
+    "h": 36,
+    "aspect": 17.7778
+  },
   "vacheron-constantin": {
     "file": "data/retail-ground/hooft-logos/vacheron-constantin.png",
     "w": 297,
@@ -282,6 +318,12 @@
     "w": 615,
     "h": 73,
     "aspect": 8.4247
+  },
+  "versace": {
+    "file": "data/retail-ground/hooft-logos/versace.png",
+    "w": 640,
+    "h": 142,
+    "aspect": 4.507
   },
   "weekend": {
     "file": "data/retail-ground/hooft-logos/weekend.png",
