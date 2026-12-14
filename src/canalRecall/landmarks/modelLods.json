@@ -11346,6 +11346,13 @@
   "bytes": 43172,
   "triangles": 1020
  },
+ "da-costakade-49": {
+  "sourceHash": "79be4a77d59e5511",
+  "buildVersion": 3,
+  "bytes": 282316,
+  "triangles": 17202,
+  "far": true
+ },
  "squash-city": {
   "sourceHash": "844dec06637bd7fb",
   "buildVersion": 2,
