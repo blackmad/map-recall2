@@ -1,5 +1,5 @@
 {
-  "toolchain": "c077d328af84c259759eba8606258b226cf6b897d7ad0da537f761d61f2b068d",
+  "toolchain": "02d45c270811f9cc5378b8f306eff98fd5be987b7d3219c60567ce0157db0424",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -728,6 +728,7 @@
     "spinoza-standbeeld": "d644cb4d206596201ecb9437fc143e4e036c2e9715b0b26b1846cb5daa20bc13",
     "spinoza20first": "c02725efe4f4d4f9d6c5cf59a4314f3e5a8a53beeb1eaf38bd7182acee257ce1",
     "splendor": "ce1b1be9e1f24f1b67ff4dc1bf2b81b34d03ee1bde0e48b8926644083f4dc417",
+    "sportcity-haarlemmer-houttuinen": "6f465985a9df0bb508e706cab59c5d221ec0945dfcbfe23a969906098c33063b",
     "sportfondsenbad-oost": "16b48f5cc660ac4b20b411f63883af14d4217c819237750569947f25e985c3ae",
     "sportplaza-mercator": "f5ae067f7c37feb96f0b8646a5e5d6ea5c9e28e55e5bede29686694b460c3c12",
     "sportstraat-gratama-noord": "671d9d92b5f12b772050d4c7aef3bfbbf2c646b11ffcffa4fa326da68c93e31c",

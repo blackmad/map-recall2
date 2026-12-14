@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "sportcity-haarlemmer-houttuinen",
+  "pand": "0363100012167534",
+  "brief": "scripts/landmarks/sportcity-haarlemmer-houttuinen-brief.md",
+  "signature": [
+    "w02-43-sign-1",
+    "w02-43-window-shape-1",
+    "w02-43-balcony-ironwork-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-313",
+      "bearing": 313,
+      "lengthM": 37.3,
+      "centre": [
+        4.890889,
+        52.381205
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002620_pano_0006_000178",
+      "capturedAt": "2022-06-22",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-313-window-shape-1",
+          "kind": "window-shape",
+          "description": "Deep rear brick gym hall along the courtyard lane behind Posthoornkerk with regular industrial window bays",
+          "where": "NW courtyard lane wall",
+          "approxSizeM": [
+            37.3,
+            7.6
+          ],
+          "plan": "modelled",
+          "seenIn": "Gemeente Amsterdam panorama undefined (undefined)"
+        }
+      ]
+    },
+    {
+      "tag": "w02-43",
+      "bearing": 43,
+      "lengthM": 14.3,
+      "centre": [
+        4.891152,
+        52.381284
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_03-46-32_02480",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-43-sign-1",
+          "kind": "sign",
+          "description": "Bold white SPORTCITY. storefront lettering across the top of the dark anthracite ground-floor gym windows on both twin Haarlemmer Houttuinen fronts",
+          "where": "ground-floor dark gym storefront fascia (Haarlemmer Houttuinen 39-43)",
+          "approxSizeM": [
+            2.8,
+            0.45
+          ],
+          "plan": "modelled",
+          "seenIn": "Gemeente Amsterdam panorama undefined (undefined)"
+        },
+        {
+          "id": "w02-43-balcony-ironwork-1",
+          "kind": "balcony-ironwork",
+          "description": "Three black iron Juliet balcony railings across the 1st-floor tall windows of the pale off-white left twin house",
+          "where": "1st floor of left pale-white twin house",
+          "approxSizeM": [
+            7.1,
+            1
+          ],
+          "plan": "modelled",
+          "seenIn": "Gemeente Amsterdam panorama undefined (undefined)"
+        },
+        {
+          "id": "w02-43-window-shape-1",
+          "kind": "window-shape",
+          "description": "Twin historic 3+3 bay canal-district streetfronts (3-storey pale white left house + 4-storey brown brick right house) with white storefront cornice and white-framed upper windows",
+          "where": "Haarlemmer Houttuinen NE streetfront",
+          "approxSizeM": [
+            14.3,
+            14
+          ],
+          "plan": "modelled",
+          "seenIn": "Gemeente Amsterdam panorama undefined (undefined)"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

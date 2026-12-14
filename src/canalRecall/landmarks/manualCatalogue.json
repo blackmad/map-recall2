@@ -278779,5 +278779,51 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free flat-colour geometry on the exact 130-vertex curved BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
     }
+  },
+  {
+    "id": "sportcity-haarlemmer-houttuinen",
+    "name": "SportCity Haarlemmer Houttuinen",
+    "modelUrl": "./models/sportcity-haarlemmer-houttuinen.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012167534"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8909322,
+        52.38110914
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 36,
+      "widthMetres": 42
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 17.41,
+    "bagYear": 1793,
+    "surveyed": {
+      "anchor": [
+        4.8909322,
+        52.38110914
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012167534 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/sportcity-haarlemmer-houttuinen-footprints.json; elevations and SPORTCITY signage measured from Gemeente Amsterdam panorama recording_2025-06-16_03-46-32_02480 (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "brick": "#6f5649",
+      "white": "#e6e7e2",
+      "slate": "#3c434a",
+      "concrete": "#8f928e",
+      "glass": "#395260",
+      "dark": "#25292e"
+    },
+    "attribution": {
+      "title": "SportCity Haarlemmer Houttuinen (Haarlemmer Houttuinen 39-43, by Prinseneiland)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012167534",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on exact 16-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions and SPORTCITY storefront signage (CC BY 4.0)."
+    }
   }
 ]

@@ -788,6 +788,7 @@ import {buildObaGanzenhoef} from './oba-ganzenhoef-builder';
 import {buildObaReigersbos} from './oba-reigersbos-builder';
 import {buildObaBijlmerplein} from './oba-bijlmerplein-builder';
 import {buildDominicuskerk} from './dominicuskerk-builder';
+import {buildSportcityHaarlemmerHouttuinen} from './sportcity-haarlemmer-houttuinen-builder';
 const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
@@ -982,7 +983,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   const positions=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('position').array)));
   const normals=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('normal').array)));
   for(const value of positions)all.push(value);
-  const rgb=new T.Color(group.hex),material=doc.createMaterial(name).setBaseColorFactor([rgb.r,rgb.g,rgb.b,1]).setMetallicFactor(0).setRoughnessFactor(.9).setDoubleSided(true).setExtras(group.label?{signLabel:true}:slotExtras(name,group.hex)??{});
+  const rgb=new T.Color(group.hex),material=doc.createMaterial(name).setBaseColorFactor([rgb.r,rgb.g,rgb.b,1]).setMetallicFactor(0).setRoughnessFactor(.9).setDoubleSided(true).setExtras(group.label?{signLabel:true,...(slotExtras(group.colour,group.hex)??{})}:slotExtras(name,group.hex)??{});
   if(group.label&&fontTexture){material.setBaseColorTexture(fontTexture).setAlphaMode('MASK').setAlphaCutoff(0.45);}
   if(group.unlit)material.setExtension('KHR_materials_unlit',unlitExtension!.createUnlit());
   // Shared look (`?cityLook=1`, look/cityLook.ts): the slot follows from the palette name; audit:glb gates new exports at 100 %.
@@ -1863,6 +1864,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='oba-ganzenhoef')buildObaGanzenhoef(w,d,helpers);
     else if(id==='oba-reigersbos')buildObaReigersbos(w,d,helpers);
     else if(id==='oba-bijlmerplein')buildObaBijlmerplein(w,d,helpers);
+    else if(id==='sportcity-haarlemmer-houttuinen')buildSportcityHaarlemmerHouttuinen(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){
