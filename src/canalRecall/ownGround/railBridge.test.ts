@@ -98,3 +98,32 @@ test('rail bridge: masonry style draws brick piers, spandrel arches, and far sim
   const hasBrick = near.mesh.colors?.some((c, i) => i % 3 === 0 && Math.abs(c - RAIL_BRIDGE_COLOURS.brick[0]) < 0.01);
   assert.ok(hasBrick, 'masonry mesh should include brick-coloured vertices');
 });
+
+test('rail bridge: masonry viaduct keeps brick over land/road even when part of the way crosses water', () => {
+  const st = deck(40, 8, false);
+  const own = st.slice(1).map(() => true);
+  // Water only on s = 0..10; land/road on s = 10..40 (like Station West / De Bogen).
+  const r = railBridgeMesh({ stations: st, own, ground: () => 0, under: (x) => (x < 10 ? 'water' : x > 20 && x < 30 ? 'road' : 'land'), far: false, style: 'masonry' });
+  assert.ok(r.stats.girderMetres > 0 && r.stats.girderMetres <= 12, `expected girder only on water span, got ${r.stats.girderMetres}`);
+  assert.ok(r.stats.viaductMetres >= 25, `expected masonry viaduct on land/road, got ${r.stats.viaductMetres}`);
+});
+
+test('rail bridge: masonry piers align to De Bogen retail-gap hints and seal the outer gap', async () => {
+  const { DE_BOGEN_PIER_HINTS, PIER } = await import('./railBridge.ts');
+  // Synthetic 20 m run passing directly over two consecutive De Bogen gap hints near Beeldhouwschool.
+  const a = DE_BOGEN_PIER_HINTS[26], b = DE_BOGEN_PIER_HINTS[27];
+  const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+  const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+  const st: RailDeckStation[] = [-8, 0, len, len + 8].map(s => ({
+    p: [a[0] + ux * s, a[1] + uy * s], n: [nx, ny], k: 1, s, top: 6.2, soffit: 5.1, left: 2.45, right: 2.45, sharedL: false, sharedR: false,
+  }));
+  const r = railBridgeMesh({ stations: st, own: st.slice(1).map(() => true), ground: () => 0.5, under: () => 'land', far: false, style: 'masonry' });
+  assert.ok(r.stats.piers >= 2, `expected hinted piers at both gaps, got ${r.stats.piers}`);
+  // Outer pier vertices should extend past 2.45 m by PIER.retailGapOutM.
+  let maxOut = 0;
+  for (let i = 0; i < r.mesh.positions.length; i += 3) {
+    const px = r.mesh.positions[i] - a[0], py = r.mesh.positions[i + 1] - a[1];
+    maxOut = Math.max(maxOut, Math.abs(px * nx + py * ny));
+  }
+  assert.ok(maxOut >= 2.45 + PIER.retailGapOutM - 0.15, `expected pier extended to seal retail gap, got ${maxOut.toFixed(2)}`);
+});

@@ -140,8 +140,8 @@ export function placePiers(sites: readonly { s: number }[], start: number, end: 
 
 /** Evidenced 19th-century brick-arch railway viaduct corridors (local metres). */
 export const MASONRY_VIADUCT_BOXES: readonly { id: string; label: string; minX: number; maxX: number; minY: number; maxY: number }[] = [
-  // Haarlemmer Houttuinen / Westerdok "De Bogen" (4.8840..4.8905, 52.3824..52.3858).
-  { id: 'haarlemmer-houttuinen-bogen', label: 'Haarlemmer Houttuinen brick-arch rail viaduct (De Bogen)', minX: -1088, maxX: -645, minY: 1370, maxY: 1747 },
+  // Haarlemmer Houttuinen / Westerdok "De Bogen" (4.8840..4.8905, 52.3818..52.3858), including the Korte Prinsengracht span.
+  { id: 'haarlemmer-houttuinen-bogen', label: 'Haarlemmer Houttuinen brick-arch rail viaduct (De Bogen)', minX: -1088, maxX: -630, minY: 1300, maxY: 1747 },
   // Oostertoegang historic brick-arch rail viaduct east of Centraal (4.9015..4.9065, 52.3770..52.3792).
   { id: 'oostertoegang-viaduct', label: 'Oostertoegang brick-arch rail viaduct', minX: 102, maxX: 442, minY: 774, maxY: 1017 },
 ];
@@ -201,9 +201,14 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   if (st.length < 2 || !input.own.some(Boolean)) return { mesh, stats };
   stats.runs = 1;
   const C = RAIL_BRIDGE_COLOURS;
+  const edgePoint = (q: RailDeckStation, side: 1 | -1, inset = 0): Vec2 => { const o = side > 0 ? q.left - inset : -(q.right - inset); return [q.p[0] + q.n[0] * o * q.k, q.p[1] + q.n[1] * o * q.k]; };
   const segWater = st.slice(0, -1).map((_, i) => {
     const m = at(st, (st[i].s + st[i + 1].s) / 2);
-    return input.under(m.p[0], m.p[1]) === 'water';
+    if (input.under(m.p[0], m.p[1]) !== 'water') return false;
+    if (input.style !== 'masonry') return true;
+    // On a masonry viaduct, require water across both edges so a track grazing a quay wall stays brick masonry.
+    const pL = edgePoint(m, 1, 0), pR = edgePoint(m, -1, 0);
+    return input.under(pL[0], pL[1]) === 'water' && input.under(pR[0], pR[1]) === 'water';
   });
   const waterM = segWater.reduce((acc, w, i) => acc + (w ? st[i + 1].s - st[i].s : 0), 0);
   const concreteGirder = input.style !== 'masonry' && waterM >= 4;
@@ -211,7 +216,6 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   const isGirderSeg = (i: number) => concreteGirder || (isMasonry && segWater[i]);
   const isMasonrySeg = (i: number) => isMasonry && !segWater[i];
   const ownAt = (s: number) => { for (let i = 0; i + 1 < st.length; i++) if (s >= st[i].s && s <= st[i + 1].s) return input.own[i]; return false; };
-  const edgePoint = (q: RailDeckStation, side: 1 | -1, inset = 0): Vec2 => { const o = side > 0 ? q.left - inset : -(q.right - inset); return [q.p[0] + q.n[0] * o * q.k, q.p[1] + q.n[1] * o * q.k]; };
   // Piers.
   const sites = pierSites(input, isMasonry ? 0.5 : 1);
   // A way's end is an abutment where the deck meets its land (no clearance under the soffit); elsewhere the deck runs on
