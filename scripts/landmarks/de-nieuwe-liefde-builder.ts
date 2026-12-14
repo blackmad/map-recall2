@@ -1,8 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell} from './worship-shell';
-import {archBand, archSlab, facePanel, getSink, leanSlab, ledgeStrip, poly, put, segBand, setSink, slab, type Frame} from './nearbar-kit';
-import {glyphRuns} from './mixed-case-glyphs';
+import {archBand, archSlab, facePanel, getSink, leanSlab, ledgeStrip, letters, poly, put, segBand, setSink, slab, type Frame} from './nearbar-kit';
 import source from './de-nieuwe-liefde-footprints.json';
 
 /**
@@ -119,9 +118,8 @@ export function buildDeNieuweLiefde(_w: number, _d: number, b: BuildingTools & {
   }
   // the name over the south bay, between the ground arch and the first-floor sill
   {
-    const text = 'De Nieuwe Liefde', px = 0.04, pxY = 0.05, t0 = BAYS[0], y0 = 3.62, o = outAt(t0);
-    const {runs, width} = glyphRuns(text, px);
-    for (const r of runs) ledgeStrip(b, F, t0 - width / 2 + (r.t0 + r.t1) / 2, y0 + r.y0 / px * pxY, r.t1 - r.t0, (r.y1 - r.y0) / px * pxY, 0.035, 'dark', o);
+    const text = 'De Nieuwe Liefde', px = 0.04, t0 = BAYS[0], y0 = 3.62, o = outAt(t0);
+    letters(b, F, text, t0, y0, o, px, 0.035, 'dark');
   }
 
   // ---- first floor ----

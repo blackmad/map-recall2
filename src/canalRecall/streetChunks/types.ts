@@ -46,6 +46,8 @@ export interface Bucket {
    * instead of drawing the overcast reading. Exported as `tintWhitePoint`; only with `tintSource: measured`.
    */
   tintWhitePoint?: string;
+  /** Custom brand sign logo (buildingRecipe/signLogos.ts): packed into one embedded PNG atlas primitive per chunk. */
+  signLogo?: import('../buildingRecipe/signLogos.ts').SignLogoSpec;
 }
 
 export type BucketMap = Map<string, Bucket>;

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-angeline",
+  "pand": "w1456885844",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 297.8,
+      "lengthM": 38.6,
+      "centre": [
+        4.910904,
+        52.3729165
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Classic blue-and-white Dutch passenger hotel barge moored at Oosterdok.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            38.6,
+            3.1
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.openstreetmap.org/way/1456885844"
+        }
+      ]
+    }
+  ]
+}

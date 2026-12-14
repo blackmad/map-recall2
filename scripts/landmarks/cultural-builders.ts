@@ -31,18 +31,73 @@ function buildCulturalPass(id:string,w:number,d:number,b:BuildingTools,plan:Grid
  function grid(x:number,y:number,z:number,width:number,height:number,depth:number,c:Colour='stone',step=4){
   gridOpen();box(x,y,z,width,height,depth,c);box(x,y+height,z,width+.4,.3,depth+.4,'slate');gridClose();
   plan.record({x,y,z,width,height,depth,step});
-  for(const p of plan.panes())box(p.x,p.y,p.z,p.w,p.h,p.d,'glass');
+  for(const p of plan.panes()){
+   const zFace=p.w>=p.d;
+   const span=zFace?p.w:p.d,thk=zFace?p.d:p.w;
+   if(span<0.6)continue;
+   // Recessed glass pane + 5 cm proud frame, mullion, transom, and stone sill (zero z-fight)
+   box(p.x,p.y,p.z,p.w,p.h,p.d,'glass');
+   const dirX=zFace?0:(p.x>=x?1:-1),dirZ=zFace?(p.z>=z?1:-1):0;
+   const fOff=thk/2+0.02,ft=0.06;
+   const fx=p.x+dirX*fOff,fz=p.z+dirZ*fOff;
+   const fw=zFace?span-0.02:ft,fd=zFace?ft:span-0.02;
+   box(fx,p.y+p.h-.07,fz,fw,.07,fd,'frame');
+   box(fx,p.y+p.h*.54,fz,fw,.06,fd,'frame');
+   box(fx,p.y+.07,fz,zFace?.06:ft,p.h-.14,zFace?ft:.06,'frame');
+   for(const s of [-1,1]){
+    const off=s*(span/2-.035);
+    box(fx+(zFace?off:0),p.y+.07,fz+(zFace?0:off),zFace?.07:ft,p.h-.14,zFace?ft:.07,'frame');
+   }
+   box(fx,p.y,fz,zFace?span:ft+.02,.07,zFace?ft+.02:span,'stone');
+  }
  }
  function rail(x:number,y:number,z:number,width:number,depth:number){for(let s of [-1,1]){box(x,y,z+s*depth/2,width,.1,.12,'frame');box(x+s*width/2,y,z,.12,.1,depth,'frame');}for(let u=-width/2;u<=width/2;u+=3)for(let s of [-1,1])box(x+u,y-1,z+s*depth/2,.12,1,.12,'frame');}
  function ellipse(x:number,y:number,z:number,rx:number,rz:number,height:number,c:Colour){let g=new T.CylinderGeometry(1,1,height,24);g.scale(rx,1,rz);add(g,c,x,y+height/2,z);}
  function strut(a:T.Vector3,c:T.Vector3,r:number,colour:Colour){let delta=c.clone().sub(a),g=new T.CylinderGeometry(r,r,delta.length(),6);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize()));let mid=a.clone().add(c).multiplyScalar(.5);add(g,colour,mid.x,mid.y,mid.z);}
  if(id==='van-gogh-museum'){
-  // Rietveld's stacked rectilinear block with glass stair bay; Kurokawa's ellipse.
+  // Rietveld's stacked rectilinear block with recessed glazed base, clerestory & stair bay; Kurokawa's ribbed ellipse.
   let rw=w*.46,rd=d*.77,cx=-w*.25;
-  box(cx,0,0,rw,14,rd,'stone');box(cx,14,0,rw,1.3,rd,'white');box(cx+rw*.18,15.3,0,rw*.65,3.1,rd*.75,'stone');
-  for(let y of [4.7,10.2]){box(cx,y,rd/2+.04,rw,.8,.1,'dark');box(cx,y,-rd/2-.04,rw,.8,.1,'dark');}box(cx-rw/2-.03,1,0,.2,15.5,rd*.31,'glass');for(let z=-rd*.15;z<=rd*.15;z+=1.7)box(cx-rw/2-.2,1,z,.15,15.5,.1,'frame');
-  let ex=w*.27,rx=w*.23,rz=d*.36;ellipse(ex,0,0,rx,rz,6.5,'stone');let dome=new T.SphereGeometry(1,24,6,0,Math.PI*2,0,Math.PI/2);dome.scale(rx,3.7,rz);add(dome,'slate',ex,6.5,0);box(ex-w*.07,6.6,0,w*.2,5.4,d*.18,'stone',-.22);ellipse(ex,0,d*.25,rx*.92,rz*.49,4.2,'glass');
-  for(let i=0;i<16;i++){let a=i*Math.PI*2/16;box(ex+rx*Math.cos(a),.4,rz*Math.sin(a),.15,5.8,.15,'frame');}sign('VAN GOGH',cx,12.4,rd/2+.15,.14,'dark');
+  box(cx,0,0,rw,14,rd,'stone');
+  // Recessed ground-floor glazed plinth & entrance canopy on front/back (+Z/-Z)
+  for(const sz of [-1,1]){
+   box(cx,.2,sz*(rd/2+.02),rw*.72,3.4,.14,'glass');
+   for(let x=cx-rw*.34;x<=cx+rw*.34;x+=2.2)box(x,.2,sz*(rd/2+.09),.1,3.4,.08,'frame');
+   box(cx,3.6,sz*(rd/2+.45),rw*.76,.28,1.1,'white');
+  }
+  // Oversailing white attic cornice + recessed clerestory glazing
+  box(cx,13.6,0,rw+.24,.45,rd+.24,'white');
+  box(cx,14,0,rw+.4,.9,rd+.4,'white');
+  box(cx+rw*.18,14.85,0,rw*.65,3.55,rd*.75,'stone');
+  box(cx+rw*.18,18.35,0,rw*.69,.25,rd*.79,'white');
+  for(let y of [4.7,9.6]){
+   box(cx,y,rd/2+.04,rw+.08,.55,.14,'dark');
+   box(cx,y,-rd/2-.04,rw+.08,.55,.14,'dark');
+   box(cx,y+.55,rd/2+.06,rw+.12,.14,.18,'white');
+   box(cx,y+.55,-rd/2-.06,rw+.12,.14,.18,'white');
+  }
+  // West glass stair bay with vertical mullions & horizontal transoms (tucked under y=13.6 cornice)
+  box(cx-rw/2-.03,1,0,.2,12.5,rd*.31,'glass');
+  for(let z=-rd*.15;z<=rd*.15;z+=1.7)box(cx-rw/2-.16,1,z,.12,12.5,.1,'frame');
+  for(let y=4.0;y<=13.2;y+=3.1)box(cx-rw/2-.16,y,0,.12,.1,rd*.32,'frame');
+  // Kurokawa's elliptical wing: stone drum with vertical ribs + curved glass atrium with mullions + skylight lantern
+  let ex=w*.27,rx=w*.23,rz=d*.36;
+  ellipse(ex,0,0,rx,rz,6.5,'stone');
+  ellipse(ex,6.35,0,rx*1.02,rz*1.02,.32,'white');
+  for(let i=0;i<24;i++){
+   let a=i*Math.PI*2/24;
+   box(ex+rx*Math.cos(a),0,rz*Math.sin(a),.18,6.4,.18,'frame',-a);
+  }
+  let dome=new T.SphereGeometry(1,24,8,0,Math.PI*2,0,Math.PI/2);dome.scale(rx,3.7,rz);add(dome,'slate',ex,6.5,0);
+  box(ex-w*.07,6.6,0,w*.2,5.4,d*.18,'stone',-.22);
+  box(ex-w*.07+.35,7.2,d*.095,w*.17,4.2,.12,'glass',-.22);
+  // Curved glass entrance atrium with roof rim & mullions
+  ellipse(ex,0,d*.25,rx*.92,rz*.49,4.2,'glass');
+  ellipse(ex,4.2,d*.25,rx*.96,rz*.53,.32,'white');
+  for(let i=0;i<14;i++){
+   let a=(i/13)*Math.PI;
+   box(ex+rx*.93*Math.cos(a),0,d*.25+rz*.50*Math.sin(a),.12,4.2,.12,'frame',-a);
+  }
+  sign('VAN GOGH',cx,12.1,rd/2+.16,.14,'dark');
  }else if(id==='stedelijk-museum'){
   // Weissman's brick museum remains visible behind the new Museumplein wing.
   grid(0,0,-d*.29,w*.87,15.2,d*.33,'brick',5.8);
@@ -149,6 +204,16 @@ function buildCulturalPass(id:string,w:number,d:number,b:BuildingTools,plan:Grid
   box(w*.505,0,0,.35,3.8,3.8,'stone');box(w*.513,.4,0,.4,3,2.8,'dark');box(w*.515,12,0,.2,2,2,'white');sign('PARADISO',0,3.9,d*.5,.15,'white');
  }else if(id==='melkweg'){
   grid(0,0,0,w*.95,10,d*.9,'brick',4);prism(-w*.16,10,0,w*.48,d*.91,4.5,'slate');prism(w*.3,10,0,w*.24,d*.91,4.5,'slate');prism(-w*.16,10,d*.456,w*.49,.55,4.5,'brick');prism(w*.3,10,d*.456,w*.25,.55,4.5,'brick');
-  box(-w*.16,0,d*.5,w*.44,3.5,3.4,'glass');box(-w*.16,3.5,d*.5,w*.49,.45,4,'dark');sign('MELKWEG',-w*.13,7.7,d*.46,.24,'white');for(let x of [-w*.34,w*.13,w*.37]){box(x,11.5,d*.48,.15,1.4,.15,'white');box(x,12.1,d*.48,1.2,.15,.15,'white');}box(w*.25,0,-d*.28,w*.46,16,d*.33,'dark');box(w*.25,16,-d*.28,w*.47,.3,d*.34,'slate');
+  // Round oculus in the main gable peak (Lijnbaansgracht photo ref-n.jpg)
+  add(new T.CylinderGeometry(.95,.95,.25,16).rotateX(Math.PI/2),'stone',-w*.16,12.1,d*.456+.22);
+  add(new T.CylinderGeometry(.72,.72,.28,16).rotateX(Math.PI/2),'glass',-w*.16,12.1,d*.456+.25);
+  // Entrance glass vestibule with dark steel mullions and projecting canopy frame
+  box(-w*.16,0,d*.5,w*.44,3.5,3.4,'glass');
+  for(let u=-w*.36;u<=w*.05;u+=w*.1)box(u,0,d*.5+1.72,.12,3.5,.12,'frame');
+  box(-w*.16,3.5,d*.5,w*.49,.45,4,'dark');
+  for(const sx of [-1,1])box(-w*.16+sx*w*.22,0,d*.5+1.9,.18,3.6,.18,'frame');
+  sign('MELKWEG',-w*.13,10.1,d*.46+.25,.24,'white');
+  for(let x of [-w*.24,-w*.08,w*.3]){box(x,10.8,d*.456+.38,.14,1.0,.14,'white');box(x,11.25,d*.456+.38,.9,.14,.14,'white');}
+  box(w*.25,0,-d*.28,w*.46,16,d*.33,'dark');box(w*.25,16,-d*.28,w*.47,.3,d*.34,'slate');
  }else throw Error(`No builder for ${id}`);
 }

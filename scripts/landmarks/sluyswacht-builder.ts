@@ -1,7 +1,6 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {getSink, ledgeStrip, poly, ringFrame, sashWindows, setSink, slab, type Frame} from './nearbar-kit';
-import {glyphRuns} from './mixed-case-glyphs';
+import {getSink, ledgeStrip, letters, poly, ringFrame, sashWindows, setSink, slab, type Frame} from './nearbar-kit';
 import source from './sluyswacht-footprints.json';
 
 /**
@@ -193,8 +192,8 @@ function swGable(b: BuildingTools) {
   // two small attic windows (y 300-345)
   for (const s of [-1, 1]) win(b, F, c + s * 0.6, 0.5, h(345), h(302), 2, 2);
   // "de Sluyswacht" painted across the gable over the ground storey (2017-11 crop y 497-520)
-  const px = 0.036, sy = 1.55, text = 'de Sluyswacht', {runs, width} = glyphRuns(text, px);
-  for (const r of runs) ledgeStrip(b, F, c - width / 2 + (r.t0 + r.t1) / 2, h(520) + r.y0 * sy, r.t1 - r.t0, (r.y1 - r.y0) * sy, 0.025, 'white', 0.0);
+  const px = 0.036, text = 'de Sluyswacht';
+  letters(b, F, text, c, h(520), 0.0, px, 0.025, 'white');
   // ground storey at street level: the glazed door with its transom (left) and the window with its transom (right)
   const head = h(548);
   slab(b, F, 1.43, 0.8, 1.38, 0.12, 0.3, 'stone'); // door step

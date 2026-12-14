@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-doris",
+  "pand": "w268508334",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 164.8,
+      "lengthM": 24.9,
+      "centre": [
+        4.877391,
+        52.3996435
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Converted cargo barge in Westerkanaal with bottle-green hull, cream cabin and planted foredeck.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            24.9,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.openstreetmap.org/way/268508334"
+        }
+      ]
+    }
+  ]
+}

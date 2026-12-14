@@ -125,7 +125,7 @@ export const BRICK_TONE: Readonly<Record<string, { hueTarget: number; chromaKeep
   'red-brick': { hueTarget: 49, chromaKeep: 0.42 },
   'brown-brick': { hueTarget: 62, chromaKeep: 0.66 },
   'dark-brick': { hueTarget: 60, chromaKeep: 0.8 },
-  'buff-brick': { hueTarget: 72, chromaKeep: 0.8 },
+  'buff-brick': { hueTarget: 69, chromaKeep: 0.56 },
 };
 /** The brick families the correction applies to (look/wallFamilies.ts); never paint, render or stone. */
 export const BRICK_TONE_FAMILIES: readonly string[] = Object.keys(BRICK_TONE);

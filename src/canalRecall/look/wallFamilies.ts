@@ -94,12 +94,39 @@ export function sunlitDisplay(raw: readonly number[], gain: number): [number, nu
  */
 export const BRICK_CHROMA_LIFT = 2;
 export const BRICK_C_MAX = 36;
-/** A reading's display colour: sunlit exposure, then (brick only) the chroma lift. */
+/** Brick hue/chroma bounds (CIE Lab): guards against pink/mauve camera cast (< 38°) and overly bright canary yellow (> 73° or warm yellow C* > 22). */
+export const BRICK_HUE_MIN = 38;
+export const BRICK_HUE_MAX = 73;
+export const BRICK_PINK_TARGET_HUE = 42;
+export const BRICK_PINK_C_MAX = 24;
+export const BRICK_YELLOW_C_MAX = 22;
+
+/** Calibrate a brick wall hex into realistic Amsterdam brick hue/chroma bounds, keeping Lab L* unchanged. Painted families pass through untouched. */
+export function calibrateBrickWallHex(hex: string, family: WallFamily): string {
+  if (PAINTED_FAMILIES.has(family) || !/^#[0-9a-f]{6}$/i.test(hex)) return hex;
+  const [L, a, b] = rgbToLab(rgbOf(hex)), C = Math.hypot(a, b), h = ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360;
+  let h2 = h, C2 = C, changed = false;
+  if (C >= 8 && (h < BRICK_HUE_MIN || h > 300)) {
+    h2 = BRICK_PINK_TARGET_HUE;
+    C2 = Math.min(C, BRICK_PINK_C_MAX);
+    changed = true;
+  } else if (C >= 12 && (h > BRICK_HUE_MAX || (h > 66 && C > BRICK_YELLOW_C_MAX))) {
+    h2 = h <= 180 ? Math.min(h, BRICK_HUE_MAX) : h;
+    C2 = Math.min(C, BRICK_YELLOW_C_MAX);
+    changed = true;
+  }
+  if (!changed) return hex;
+  const rad = (h2 * Math.PI) / 180;
+  return hexOf(labToRgb([L, C2 * Math.cos(rad), C2 * Math.sin(rad)]));
+}
+
+/** A reading's display colour: sunlit exposure, then (brick only) the chroma lift and hue/chroma calibration. */
 export function displayOf(raw: readonly number[], gain: number, brick: boolean): [number, number, number] {
   const lit = sunlitDisplay(raw, gain);
   if (!brick) return lit;
   const [L, a, b] = rgbToLab(lit), C = Math.hypot(a, b), k = C > 0 ? Math.min(BRICK_CHROMA_LIFT, BRICK_C_MAX / C) : 1;
-  return labToRgb([L, a * k, b * k]).map(v => Math.max(0, Math.min(255, v))) as [number, number, number];
+  const lifted = labToRgb([L, a * k, b * k]).map(v => Math.max(0, Math.min(255, v))) as [number, number, number];
+  return rgbOf(calibrateBrickWallHex(hexOf(lifted), 'red-brick'));
 }
 /** The family of a display (sunlit) wall colour, from CIE L*, C*, hue. */
 export function wallFamilyOf(rgb: readonly number[]): WallFamily {
@@ -160,7 +187,7 @@ export function familyDraw(seed: string, year: number | null, archetype: string,
 /** A pand's own measured wall (16-digit BAG id, with or without the NL.IMBAG.Pand. prefix), or null. */
 export function measuredPandWall(id: string, t: WallFamilyTable = T): FamilyDraw | null {
   const row = t.pands[id.replace(/^NL\.IMBAG\.Pand\./, '')];
-  return row ? { hex: row[0], family: row[1], painted: PAINTED_FAMILIES.has(row[1]), source: 'measured' } : null;
+  return row ? { hex: calibrateBrickWallHex(row[0], row[1]), family: row[1], painted: PAINTED_FAMILIES.has(row[1]), source: 'measured' } : null;
 }
 /**
  * The families an unmeasured run (or lone pand) may draw under `?wallRuns=1`: brick only. Paint and render need a
@@ -296,7 +323,7 @@ export function runMeasuredWall(value: string): FamilyDraw | null {
   const m = /^(#[0-9a-f]{6})(?::(\d))?$/i.exec(value);
   if (!m) return null;
   const family = m[2] !== undefined && WALL_FAMILIES[Number(m[2])] ? WALL_FAMILIES[Number(m[2])] : wallFamilyOf(rgbOf(m[1]));
-  return { hex: m[1].toLowerCase(), family, painted: PAINTED_FAMILIES.has(family), source: 'run-measured' };
+  return { hex: calibrateBrickWallHex(m[1].toLowerCase(), family), family, painted: PAINTED_FAMILIES.has(family), source: 'run-measured' };
 }
 
 // --- the run flag (default on since 2026-12-11, the owner: "sure, wallruns=1 on by default") ----------------------------

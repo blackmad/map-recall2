@@ -117,7 +117,7 @@ There are 500+ npm scripts. Most `build:canal-*` scripts bundle one
 
 ## Deploy
 
-Pushing to `main` runs `.github/workflows/deploy-firebase.yml`. It builds the
+Pushing to `main` runs `.github/workflows/deploy-cloudflare.yml`. It builds the
 site once, runs a smoke test, and publishes it to:
 
 - **Cloudflare Pages** (project `rideamsterdam`), which serves

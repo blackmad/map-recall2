@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-nessy",
+  "pand": "w268452907",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 72.1,
+      "lengthM": 15.1,
+      "centre": [
+        4.8965595,
+        52.3617575
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Two-level peanut-shaped Corten steel houseboat at Amstelveld 32 designed by Tijmen Ploeg Architecten, with roof windows for daylight.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            15.1,
+            4.3
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.tijmenploegarchitecten.nl/projects/124-nessy-the-boat"
+        }
+      ]
+    }
+  ]
+}

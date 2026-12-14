@@ -275,6 +275,39 @@ export function splitAtRings(a: Vec2, b: Vec2, rings: readonly (readonly Vec2[])
   return out;
 }
 
+/**
+ * Split each shore polyline wherever a segment crosses one of `rings`, keeping the shoreline count unchanged so
+ * per-shore metadata (`shoreLevels`) stays aligned. Prevents quayWallMesh's midpoint skip (`inWet`) from dropping
+ * up to half a `quayStep` (2–4 m) of exposed quay wall outside a wet-ground ring (Torensluis east/west quays).
+ */
+export function splitShoresAtRings(shores: readonly Vec2[][], rings: readonly (readonly Vec2[])[]): Vec2[][] {
+  if (!rings.length) return shores as Vec2[][];
+  const boxes = rings.map(r => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of r) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    return [x0, y0, x1, y1] as const;
+  });
+  return shores.map(line => {
+    if (line.length < 2) return line;
+    let out: Vec2[] | null = null;
+    for (let i = 0; i + 1 < line.length; i++) {
+      const a = line[i], b = line[i + 1];
+      const sx0 = Math.min(a[0], b[0]), sx1 = Math.max(a[0], b[0]), sy0 = Math.min(a[1], b[1]), sy1 = Math.max(a[1], b[1]);
+      const hit: (readonly Vec2[])[] = [];
+      for (let k = 0; k < rings.length; k++) {
+        const bx = boxes[k];
+        if (bx[2] >= sx0 && bx[0] <= sx1 && bx[3] >= sy0 && bx[1] <= sy1) hit.push(rings[k]);
+      }
+      const pieces = hit.length ? splitAtRings(a, b, hit) : null;
+      if (pieces && pieces.length > 1) {
+        if (!out) out = line.slice(0, i + 1);
+        for (const [, p] of pieces) out.push(p);
+      } else if (out) out.push(b);
+    }
+    return out ?? line;
+  });
+}
+
 /** Footbridges only: a deck at most this wide (median over the span) may get water opened under it. */
 export const OPENING_MAX_WIDTH_M = 6;
 /** How far beside the deck edge the water must be found, metres. */

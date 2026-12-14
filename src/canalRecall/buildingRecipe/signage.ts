@@ -10,6 +10,7 @@
  */
 import * as T from 'three';
 import type {ShopSign} from './intent.ts';
+import {signLogoFor, type SignLogoSpec} from './signLogos.ts';
 
 type Stroke = [number, number][];
 const O: Stroke = [[1, 0], [0, 1], [0, 5], [1, 6], [3, 6], [4, 5], [4, 1], [3, 0], [1, 0]];
@@ -99,12 +100,57 @@ export interface SignPlacement { leftM: number; widthM: number; bottomM: number;
   /** Radians about the front's x axis: the lettering lies on a sloped face (a straight fabric awning's top); absent = upright. */
   slope?: number }
 
-/** Add the sign's lettering mesh to the elevation group; returns the triangle count added. */
+/** Single textured quad (2 triangles, facing +z) in sign-plane metres, origin at the block's centre, UVs in [0..1] (v=0 top). */
+export function logoQuadGeometry(widthM: number, heightM: number, mirrorX = false): {positions: number[]; uvs: number[]; triangles: number} {
+  const hw = widthM / 2, hh = heightM / 2;
+  // TL, BL, BR, TR in +z facing CCW order: (TL, BL, BR) and (TL, BR, TR).
+  const pts: [number, number, number, number][] = [
+    [-hw, hh, 0, 0],
+    [-hw, -hh, 0, 1],
+    [hw, -hh, 1, 1],
+    [hw, hh, 1, 0],
+  ];
+  const tris = [[0, 1, 2], [0, 2, 3]];
+  const positions: number[] = [], uvs: number[] = [];
+  for (const [a, b, c] of tris) {
+    const order = mirrorX ? [a, c, b] : [a, b, c];
+    for (const idx of order) {
+      const [x, y, u, v] = pts[idx];
+      positions.push(mirrorX ? -x : x, y, 0);
+      uvs.push(u, v);
+    }
+  }
+  return {positions, uvs, triangles: 2};
+}
+
+/** Add the sign's logo quad (when a brand logo is indexed) or stick-lettering mesh to the elevation group; returns triangles added. */
 export function addLettering(elevation: T.Object3D, f: SignPlacement, colour: string, pandId: string): number {
   const sign = f.sign; if (!sign) return 0;
   const pad = 0.12, avail = f.widthM - 2 * pad, span = sign.span ?? 0.8;
-  const lettering = letteringGeometry({text: sign.text, heightM: f.mount && f.mount !== 'fascia' ? Math.min(0.45, f.heightM * 0.6) : Math.min(0.34, f.heightM * 0.55), maxWidthM: avail * span, align: sign.align}, f.mirrored);
   const align = sign.align ?? 'centre';
+  const logo = signLogoFor(sign.text);
+  if (logo) {
+    const maxW = avail * span;
+    const maxH = f.mount && f.mount !== 'fascia' ? Math.min(0.55, f.heightM * 0.72) : Math.min(0.42, f.heightM * 0.72);
+    let w = maxH * logo.aspect, h = maxH;
+    if (w > maxW) { w = maxW; h = w / logo.aspect; }
+    const quad = logoQuadGeometry(w, h, f.mirrored);
+    const cx = align === 'left' ? pad + w / 2 : align === 'right' ? f.widthM - pad - w / 2 : f.widthM / 2;
+    const localX = f.mirrored ? f.frontLeftM + f.widthM - cx : f.frontLeftM + cx;
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(quad.positions, 3));
+    g.setAttribute('uv', new T.Float32BufferAttribute(quad.uvs, 2));
+    if (f.slope) g.rotateX(f.slope);
+    g.computeVertexNormals();
+    g.translate(localX, f.bottomM + f.heightM / 2, f.depthM + 0.055);
+    const spec: SignLogoSpec = {slug: logo.slug, colour, file: logo.file, ...(logo.keepColor ? {keepColor: true} : {})};
+    const mesh = new T.Mesh(g, new T.MeshStandardMaterial({color: colour, roughness: 0.6}));
+    mesh.name = 'sign/logo';
+    mesh.userData = {component: 'sign', surface: 'signLogo', pandId, signLogo: spec};
+    elevation.add(mesh);
+    return quad.triangles;
+  }
+  const lettering = letteringGeometry({text: sign.text, heightM: f.mount && f.mount !== 'fascia' ? Math.min(0.45, f.heightM * 0.6) : Math.min(0.34, f.heightM * 0.55), maxWidthM: avail * span, align: sign.align}, f.mirrored);
   // x of the block centre in viewer metres from the viewer's left of the fascia.
   const cx = align === 'left' ? pad + lettering.widthM / 2 : align === 'right' ? f.widthM - pad - lettering.widthM / 2 : f.widthM / 2;
   const localX = f.mirrored ? f.frontLeftM + f.widthM - cx : f.frontLeftM + cx;

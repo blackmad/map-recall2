@@ -11,7 +11,7 @@
  */
 import {NodeIO} from '@gltf-transform/core';
 import * as T from 'three';
-import {KHRMeshQuantization} from '@gltf-transform/extensions';
+import {KHRMaterialsUnlit, KHRMeshQuantization} from '@gltf-transform/extensions';
 import type {BuildingFacts} from '../buildingRecipe/facts.ts';
 import {pointInRing, trustFactsGround} from '../buildingRecipe/facts.ts';
 import type {TerrainAt} from '../bag3dCityJson.ts';
@@ -413,7 +413,7 @@ export function repitchFrontRoof(f: BuildingFacts, eavesNap: number, opts: {topN
 interface Tri { p: number[][]; n: number[]; slot: string; surface: string }
 
 export async function decodePands(glb: Uint8Array, pandCount: number): Promise<Tri[][]> {
-  const doc = await new NodeIO().registerExtensions([KHRMeshQuantization]).readBinary(glb);
+  const doc = await new NodeIO().registerExtensions([KHRMeshQuantization, KHRMaterialsUnlit]).readBinary(glb);
   const out: Tri[][] = Array.from({length: pandCount}, () => []);
   for (const mesh of doc.getRoot().listMeshes()) for (const prim of mesh.listPrimitives()) {
     const pos = prim.getAttribute('POSITION')!, idx = prim.getIndices()!, mat = prim.getMaterial()!, ex = mat.getExtras() as any;

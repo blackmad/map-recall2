@@ -1,0 +1,18 @@
+{
+  "id": "da-costakade-49",
+  "countedBy": "counted from rectified panorama w02-292 (recording_2025-06-18_08-56-14_00935, 2025-06-18)",
+  "facades": [
+    {
+      "name": "Da Costakade 49 De Liefde postmodern canalfront (292 deg)",
+      "bearing": 292,
+      "photo": "artifacts/landmark-briefs/da-costakade-49/w02-292.jpg",
+      "alongM": [0.0, 44.0],
+      "heightM": [3.5, 14.8],
+      "rows": [11, 11, 11],
+      "columns": 11,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Three upper residential storeys of cream-framed postmodern windows below the arched 5th-storey attic and central stepped pediment crown."
+    }
+  ]
+}

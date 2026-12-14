@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-haddock",
+  "pand": "w268998678",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 342.7,
+      "lengthM": 26.7,
+      "centre": [
+        4.9025495,
+        52.3644145
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Classic oxblood-and-cream converted barge moored on the Binnen-Amstel.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            26.7,
+            2.4
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.openstreetmap.org/way/268998678"
+        }
+      ]
+    }
+  ]
+}

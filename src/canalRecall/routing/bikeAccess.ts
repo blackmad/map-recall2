@@ -163,7 +163,13 @@ export function motorOnlyNames(features: readonly NamedRoutingFeature[], share =
  */
 const PARK_PATH_HIGHWAYS: ReadonlySet<string> = new Set(['footway', 'path']);
 const PARK_ACCESS_DENIED = new Set(['no', 'private', 'customers', 'permit', 'forestry', 'foot', 'agricultural', 'delivery', 'emergency']);
-const PARK_BICYCLE_DENIED = new Set([...BICYCLE_DENIED, 'use_sidepath']);
+/**
+ * Bikes are playable on `bicycle=dismount` park paths (just like `highway=pedestrian`
+ * with `bicycle=dismount`, flagged by `isBicycleRestricted` as "Walk bikes in real life"):
+ * feedback 02297507 (Houthavenpark, w525922634 / w985506748 `surface=paving_stones`).
+ * Hard bans (`no`, `private`, `customers`, `use_sidepath`) and Dutch no-cycling signs stay out.
+ */
+const PARK_BICYCLE_DENIED = new Set(['no', 'private', 'customers', 'use_sidepath']);
 const PARK_FOOTWAY_EXCLUDED = new Set(['sidewalk', 'crossing', 'traffic_island']);
 /** Dutch signs that forbid a bike: G7 voetpad, G9 ruiterpad, C1 gesloten voor alle voertuigen, C15 gesloten voor fietsen. */
 export const NO_CYCLING_SIGN = /\bNL:(?:G0?7|G0?9|C0?1|C15)(?![0-9])/i;

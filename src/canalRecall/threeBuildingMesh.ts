@@ -189,6 +189,8 @@ export type MeshBuilding = {
   plainLayer?: number;
   /** Bare walls only (a church): every row uses the plain layer and there are no doors. */
   plainWalls?: boolean;
+  /** Occupied arch-infill unit under a rail viaduct (no projecting cornice, no side-wall windows). */
+  underViaduct?: boolean;
   /** No facade at all (a shed, a landmark part, a building with no style): one plain quad per wall. */
   bare?: boolean;
   /** One door only, on the street wall nearest a street (utilityKiosk.ts). */
@@ -1569,7 +1571,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         // A projecting cornice under the flat lid: one sloped strip that catches the light and throws a shadow line.
         // Not over a shop board (shopCornice.ts, feedback 78e22104: a one-storey kiosk's cornice hid the top of its name).
         const overBoard = !!(b.retailFront || b.chain) && shopCorniceRuleOn() && corniceOverShopBoard(top, base, layout.groundM);
-        if (!b.surveyedEnvelope && !b.roof && b.plainLayer !== undefined && CORNICE_STYLES.has(b.style) && e.len >= 3.5 && !e.hole && !overBoard) {
+        if (!b.underViaduct && !b.surveyedEnvelope && !b.roof && b.plainLayer !== undefined && CORNICE_STYLES.has(b.style) && e.len >= 3.5 && !e.hole && !overBoard) {
           const z = top - CORNICE_TOP_GAP_M, out = 0.26, drop = CORNICE_DROP_M, nx = e.nx * out, ny = e.ny * out;
           const A: [number, number, number] = [e.x0, e.y0, z], B: [number, number, number] = [e.x1, e.y1, z];
           const C: [number, number, number] = [e.x1 + nx, e.y1 + ny, z - drop], D: [number, number, number] = [e.x0 + nx, e.y0 + ny, z - drop];
@@ -1602,7 +1604,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           const u = (a: number) => c0 + (c1 - c0) * (a - piece.a0) / (piece.a1 - piece.a0);
           quads.push({ kind: door ? 'door' : 'ground', e, u0: u(a0), u1: u(a1), v0: fit?.v0, v1: fit ? fit.v1 : 1, tint: door && !b.recipe?.groundWallHex ? tint : paint, layer, accent, z0: fit ? fit.z0 : base, z1: fit ? fit.z1 : groundTop, along0, along1, ...(doorsOn && door ? { doorFlat: 'traced' as const } : {}) });
           for (const [w0, w1] of fit?.walls ?? []) quads.push({ kind: 'ground-wall', e, u0: a0 / 5, u1: a1 / 5, v0: w0 / 3, v1: w1 / 3, layer: b.plainLayer!, accent, z0: w0, z1: w1, tint: paint, along0, along1 });
-        }else if (groundFacet === 'plain') quads.push({ kind: 'ground-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: base / 3, v1: groundTop / 3, layer: b.plainLayer!, accent, z0: base, z1: groundTop, tint: paint, along0: 0, along1: 1 });
+        }else if (groundFacet === 'plain' || (b.underViaduct && !streetRun && b.plainLayer !== undefined)) quads.push({ kind: 'ground-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: base / 3, v1: groundTop / 3, layer: b.plainLayer!, accent, z0: base, z1: groundTop, tint: paint, along0: 0, along1: 1 });
         else if (groundFacet) quads.push({ kind: 'ground', e, u0: facetU(groundFacet, s, layout.lengthM), u1: facetU(groundFacet, s + e.len, layout.lengthM), v1: 1, tint: paint, layer: b.layers ? b.layers.ground : cellLayer(b.style, 'ground', variant), accent, z0: base, z1: groundTop, along0: 0, along1: 1 });
         else for (const piece of edgeGroundPieces(layout, k, e.len)) {
           // An axis-unit door samples the half of the door cell around the door, clear of its side window (units.doorU).

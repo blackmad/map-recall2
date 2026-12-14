@@ -38,15 +38,34 @@ export const ROUTING_GRAPH_REVISION = 2;
 export type AdmissionClass = 'rideable' | 'service' | 'park';
 
 /**
+ * Maximum length (m) of a park-entrance connector that crosses a `leisure=park` boundary
+ * with at least one vertex inside the park (even if fewer than half its vertices lie inside,
+ * e.g. a 3-vertex entrance stub `[street, gate, insidePark]`; feedback 8ad71fbf / 02297507).
+ */
+export const PARK_ENTRANCE_CONNECTOR_MAX_M = 45;
+
+function lineLengthM(line: readonly LatLon[]): number {
+  let total = 0;
+  for (let i = 1; i < line.length; i++) total += metres(line[i - 1], line[i]);
+  return total;
+}
+
+/**
  * `inPark` (lane street-leftovers-20261211): when given, a footway or path that
  * `isParkPathCandidate` allows and that runs mostly (at least half its
- * vertices) inside a `leisure=park` polygon is admitted as `park`. Without it
- * the classes are exactly the D2 ones.
+ * vertices) inside a `leisure=park` polygon — or is a short entrance connector
+ * (<= PARK_ENTRANCE_CONNECTOR_MAX_M) reaching into the park — is admitted as `park`.
+ * Without it the classes are exactly the D2 ones.
  */
 export function admissionClass(tags: OsmWay['tags'], line?: readonly LatLon[], inPark?: (point: LatLon) => boolean): AdmissionClass | null {
   if (isRideablePathAdmission(tags)) return 'rideable';
   if (isAdmittedServiceWay(tags) && isBikeRoutingHighway(tags)) return 'service';
-  if (inPark && line && isParkPathCandidate(tags) && 2 * line.filter(inPark).length >= line.length) return 'park';
+  if (inPark && line && isParkPathCandidate(tags)) {
+    const insideCount = line.filter(inPark).length;
+    if (2 * insideCount >= line.length || (insideCount >= 1 && lineLengthM(line) <= PARK_ENTRANCE_CONNECTOR_MAX_M)) {
+      return 'park';
+    }
+  }
   return null;
 }
 

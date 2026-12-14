@@ -46,11 +46,12 @@ export const SHOP_ROOM_FAMILIES_2 = [
 export type ShopRoomFamily = (typeof SHOP_ROOM_FAMILIES)[number] | (typeof SHOP_ROOM_FAMILIES_2)[number];
 
 let rooms2Cached: boolean | undefined;
-/** The flag for this page, worker (engine/workerPool.ts forwards it) or process; a test sets `__canalRecallShopRooms2`. */
+/** The flag for this page, worker (engine/workerPool.ts forwards it) or process; a test sets `__canalRecallShopRooms2`.
+ *  Default on since Pass 2 Lane F (`?shopRooms2=0` / `SHOP_ROOMS2=0` turns it off). */
 export function shopRooms2On(): boolean {
   const g = globalThis as { __canalRecallShopRooms2?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
   if (typeof g.__canalRecallShopRooms2 === 'boolean') return g.__canalRecallShopRooms2;
-  return (rooms2Cached ??= /[?&]shopRooms2=1\b/.test(g.location?.search ?? '') || g.process?.env?.SHOP_ROOMS2 === '1');
+  return (rooms2Cached ??= !/[?&]shopRooms2=0\b/.test(g.location?.search ?? '') && g.process?.env?.SHOP_ROOMS2 !== '0');
 }
 
 /** The families the atlas paints under the current flags, in cell order. */
@@ -99,7 +100,7 @@ export const SHOP_ROOM_WARMTH: Readonly<Record<ShopRoomFamily, number>> = {
   takeawayCounter: 0.86,
   bikeWorkshop: 0.66,
   redlightVelvet: 0.76,
-  vacantPapered: 0.42,
+  vacantPapered: 0.64,
   laundromat: 0.94,
   diningRoom: 0.74,
   officeDesks: 0.9,
@@ -123,12 +124,13 @@ export function roomFamily2(template: string, goods?: string): ShopRoomFamily | 
     case 'pizzeria': case 'japanese': case 'asian': case 'indian': case 'steakhouse': case 'mexican':
       return 'diningRoom';
     // Lane shop-tenant-data-20261211 (shopTrades.ts): travel and copy shops are counters and desks too.
-    case 'famServices': case 'estateAgent': case 'travelAgency': case 'copyShop': case 'office': return 'officeDesks';
+    case 'famServices': case 'estateAgent': case 'travelAgency': case 'copyShop': case 'office': case 'locksmith': return 'officeDesks';
     case 'lighting': return 'lightingShop';
     case 'appliance': return 'applianceShowroom';
     case 'coffeeBar': return 'specialtyCoffee';
-    case 'cocktailBar': case 'queerBar': return 'cocktailGlow';
-    case 'deli': case 'organic': return 'organicMarket';
+    case 'cocktailBar': case 'queerBar': case 'vape': return 'cocktailGlow';
+    case 'deli': case 'organic': case 'toko': return 'organicMarket';
+    case 'hema': return 'supermarketAisle';
   }
   if (goods === 'laundry') return 'laundromat';
   if (goods === 'dining') return 'diningRoom';
@@ -164,11 +166,11 @@ export function roomFamilyForTemplate(template: RetailTemplate | string, goods?:
       return 'warmBakery';
     case 'ah': case 'jumbo': case 'dirk': case 'action': case 'supermarket': case 'variety': case 'minimarket': case 'petShop': case 'hardware':
       return 'supermarketAisle';
-    case 'brownBar': case 'coffeeshop': case 'smartshop': case 'gallgall': case 'liquor': case 'tattoo': case 'cocktailBar': case 'hotel':
+    case 'brownBar': case 'coffeeshop': case 'smartshop': case 'gallgall': case 'liquor': case 'tattoo': case 'cocktailBar': case 'hotel': case 'vape':
       return 'brownCafeAmber';
     case 'clothes': case 'shoes': case 'boutique': case 'optician': case 'furnishing': case 'jeweller': case 'gallery': case 'hema': case 'tailor': case 'toyShop':
       return 'boutiqueMinimal';
-    case 'books': case 'bruna': case 'bestseller': case 'tobacco': case 'souvenir': case 'duck': case 'famShops': case 'recordShop': case 'stationery':
+    case 'books': case 'bruna': case 'bestseller': case 'tobacco': case 'souvenir': case 'duck': case 'famShops': case 'recordShop': case 'stationery': case 'musicStore':
       return 'bookshopWood';
     case 'apotheek': case 'etos': case 'kruidvat': case 'chemist': case 'cosmetics': case 'phone': case 'telecom': case 'exchange': case 'moneyTransfer': case 'laundry': case 'famHealth': case 'famServices': case 'dentalClinic': case 'veterinary': case 'fitness':
       return 'pharmacyClean';

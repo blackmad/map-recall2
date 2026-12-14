@@ -19,9 +19,16 @@ export function buildObaBuitenveldert(_w: number, _d: number, b: BuildingTools) 
   const fullShape = makeShape(ring);
   add(openTopPrism(fullShape, 0, 9.60), 'concrete');
   add(upwardRoofPlane(fullShape, 9.60), 'slate');
+  for (let i = 0; i < ring.length - 1; i++) {
+    const a = ring[i], q = ring[i + 1];
+    const l = Math.hypot(q[0] - a[0], q[1] - a[1]);
+    if (l < 0.8) continue;
+    box((a[0] + q[0]) / 2, 9.48, (a[1] + q[1]) / 2, l + 0.10, 0.20, 0.28, 'stone', Math.atan2(-(q[1] - a[1]) / l, (q[0] - a[0]) / l));
+  }
 
   // Compact rooftop mechanical penthouse (visible in w02-270.jpg, y = 9.60..11.80 m)
   box(3.5, 9.60, -8.5, 6.5, 2.20, 5.2, 'concrete', 0);
+  box(3.5, 11.72, -8.5, 6.7, 0.18, 5.4, 'stone', 0);
 
   // ---- 2. West Street Front (e26: (-7.635,-21.714) -> (-7.719,-0.964), len = 20.75 m, w02-270.jpg) ----
   {
@@ -55,6 +62,9 @@ export function buildObaBuitenveldert(_w: number, _d: number, b: BuildingTools) 
       const u = 1.3 + (i + 0.5) * slitPitch;
       const [sx, sz] = pt(u, 0.0);
       box(sx, 3.85, sz, 0.48, 2.00, 0.20, 'glass', ang);
+      const [fx, fz] = pt(u, 0.14);
+      box(fx, 3.83, fz, 0.58, 0.08, 0.08, 'stone', ang);
+      box(fx, 5.79, fz, 0.54, 0.08, 0.06, 'stone', ang);
     }
 
     // High 3-pane horizontal ribbon window at the south-west corner (u = 15.8..20.2 m, y = 7.45..8.55 m)
@@ -99,5 +109,10 @@ export function buildObaBuitenveldert(_w: number, _d: number, b: BuildingTools) 
     const [gx, gz] = pt(len / 2, 0.0);
     box(gx, 0.75, gz, len - 1.6, 2.10, 0.20, 'glass', ang);
     box(gx, 4.40, gz, len - 1.6, 1.90, 0.20, 'glass', ang);
+    for (let u = 0.8; u <= len - 0.8 + 0.01; u += (len - 1.6) / 4) {
+      const [mx, mz] = pt(u, 0.14);
+      box(mx, 0.75, mz, 0.09, 2.10, 0.06, 'stone', ang);
+      box(mx, 4.40, mz, 0.09, 1.90, 0.06, 'stone', ang);
+    }
   }
 }

@@ -1,8 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {addShell} from './worship-shell';
-import {disc, facePanel, getSink, ringFrame, roofHeightAt, setSink, slab, type Frame} from './nearbar-kit';
+import {disc, facePanel, getSink, letters, ringFrame, roofHeightAt, setSink, slab, type Frame} from './nearbar-kit';
 import {wallsOf} from './worship-walls';
-import {glyphRuns} from './mixed-case-glyphs';
 import source from './conservatorium-van-amsterdam-footprints.json';
 
 /**
@@ -56,8 +55,7 @@ export function buildConservatoriumVanAmsterdam(_w: number, _d: number, b: Build
     const lines: [string, number][] = [['Conservatorium', 25.0], ['van Amsterdam', 22.3]];
     const px = 0.19, x0 = 3.4;
     for (const [text, y] of lines) {
-      const {runs} = glyphRuns(text, px);
-      for (const r of runs) facePanel(b, fixN, x0 + (r.t0 + r.t1) / 2, y + r.y0, r.t1 - r.t0, r.y1 - r.y0, 'stone', 0.5);
+      letters(b, fixN, text, x0 + ([...text].length * 6 - 1) * px / 2, y, 0.5, px, 0.04, 'stone');
     }
     disc(b, fixN, x0 - 1.75, 24.0, 1.3, 0.05, 'stone', 0.46);
     disc(b, fixN, L - 0.9, 24.4, 0.75, 0.05, 'blue', 0.46);

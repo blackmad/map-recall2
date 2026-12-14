@@ -66,11 +66,11 @@ export interface RailBridgeInput {
 export interface RailBridgeStats { runs: number; piers: number; girderMetres: number; viaductMetres: number; railingMetres: number; triangles: number }
 
 /** Greatest distance between piers, metres: concrete viaduct (column rows), masonry brick arches, and girder spans. */
-export const RAIL_PIER_SPAN_M = { viaduct: 14, masonry: 9, girder: 30 } as const;
+export const RAIL_PIER_SPAN_M = { viaduct: 14, masonry: 7.2, girder: 30 } as const;
 /** Least land-to-soffit clearance for a pier, metres (less: the deck is on its embankment there). */
 export const MIN_CLEAR_M = 1.2;
 /** Pier footprint along the track (half), and the margin round it that must be clear land, metres. */
-export const PIER = { halfLen: 0.45, masonryHalfLen: 0.65, margin: 0.6, column: 0.35, columnStep: 4.2, crosshead: 0.7, archDrop: 1.2, impostH: 0.25 } as const;
+export const PIER = { halfLen: 0.45, masonryHalfLen: 0.62, margin: 0.6, column: 0.35, columnStep: 4.2, crosshead: 0.7, archDrop: 0.70, impostH: 0.25, retailGapOutM: 0.40 } as const;
 /** Through plate girder: its top over the slab top, its bottom under the soffit, its half thickness, metres. */
 export const GIRDER = { rise: 1.25, drop: 0.45, half: 0.22 } as const;
 /** Edge railing: height over the slab top, rail and post half sections, post step, metres. */
@@ -146,6 +146,50 @@ export const MASONRY_VIADUCT_BOXES: readonly { id: string; label: string; minX: 
   { id: 'oostertoegang-viaduct', label: 'Oostertoegang brick-arch rail viaduct', minX: 102, maxX: 442, minY: 774, maxY: 1017 },
 ];
 
+/** Midpoints (local metres) of the ~1.1 m gaps between adjacent ~6 m under-viaduct retail bays along Haarlemmer Houttuinen (De Bogen). */
+export const DE_BOGEN_PIER_HINTS: readonly Vec2[] = [
+  [-989.24, 1641.6], [-984.06, 1636.89], [-978.85, 1632.15], [-973.63, 1627.4], [-968.38, 1622.6],
+  [-963.1, 1617.79], [-958.03, 1613.2], [-952.78, 1608.42], [-947.31, 1603.44], [-942.09, 1598.68],
+  [-936.92, 1593.99], [-931.71, 1589.25], [-926.46, 1584.47], [-921.21, 1579.67], [-915.96, 1574.89],
+  [-910.71, 1570.12], [-905.45, 1565.33], [-900.17, 1560.52], [-894.9, 1555.73], [-889.66, 1550.95],
+  [-879.37, 1541.57], [-873.85, 1536.53], [-868.59, 1531.75], [-863.34, 1526.97], [-858.1, 1522.18],
+  [-852.87, 1517.38], [-847.6, 1512.56], [-842.33, 1507.75], [-837.11, 1502.98], [-831.88, 1498.22],
+  [-827.2, 1492.94], [-822.64, 1487.31], [-816.94, 1482.72], [-810.74, 1478.49], [-805.56, 1473.44],
+  [-800.19, 1468.75], [-765.85, 1444.95], [-759.83, 1440.97], [-753.71, 1437.63],
+];
+
+function nearestHintS(st: readonly RailDeckStation[], hint: Vec2): { s: number; dist: number } {
+  let bestS = 0, bestD = Infinity;
+  for (let i = 0; i + 1 < st.length; i++) {
+    const a = st[i].p, b = st[i + 1].p, dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+    const t = l2 > 0 ? Math.max(0, Math.min(1, ((hint[0] - a[0]) * dx + (hint[1] - a[1]) * dy) / l2)) : 0;
+    const d = Math.hypot(a[0] + t * dx - hint[0], a[1] + t * dy - hint[1]);
+    if (d < bestD) { bestD = d; bestS = st[i].s + t * (st[i + 1].s - st[i].s); }
+  }
+  return { s: bestS, dist: bestD };
+}
+
+/** Place masonry piers aligned to retail-bay gap hints where present, filling any remaining spans greedily. */
+function placeMasonryPiers(sites: readonly { s: number }[], st: readonly RailDeckStation[], start: number, end: number, span: number): number[] {
+  const anchored: number[] = [];
+  for (const h of DE_BOGEN_PIER_HINTS) {
+    const { s, dist } = nearestHintS(st, h);
+    if (dist > 8 || s <= start + 1 || s >= end - 1) continue;
+    let best: number | undefined, bestDiff = 1.6;
+    for (const q of sites) { const d = Math.abs(q.s - s); if (d < bestDiff) { bestDiff = d; best = q.s; } }
+    if (best !== undefined && !anchored.some(x => Math.abs(x - best!) < 2)) anchored.push(best);
+  }
+  anchored.sort((a, b) => a - b);
+  const out: number[] = [];
+  const bounds = [start, ...anchored, end];
+  for (let i = 0; i + 1 < bounds.length; i++) {
+    const segPiers = placePiers(sites, bounds[i], bounds[i + 1], span);
+    out.push(...segPiers);
+    if (i + 1 < bounds.length - 1) out.push(bounds[i + 1]);
+  }
+  return out;
+}
+
 export function isMasonryViaduct(x: number, y: number): boolean {
   return MASONRY_VIADUCT_BOXES.some(b => x >= b.minX && x <= b.maxX && y >= b.minY && y <= b.maxY);
 }
@@ -157,35 +201,47 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   if (st.length < 2 || !input.own.some(Boolean)) return { mesh, stats };
   stats.runs = 1;
   const C = RAIL_BRIDGE_COLOURS;
-  // Water under the run (centre, every station): a girder run.
-  let waterM = 0;
-  for (let i = 0; i + 1 < st.length; i++) { const m = at(st, (st[i].s + st[i + 1].s) / 2); if (input.under(m.p[0], m.p[1]) === 'water') waterM += st[i + 1].s - st[i].s; }
-  const girder = waterM >= 4;
-  const masonry = !girder && input.style === 'masonry';
+  const segWater = st.slice(0, -1).map((_, i) => {
+    const m = at(st, (st[i].s + st[i + 1].s) / 2);
+    return input.under(m.p[0], m.p[1]) === 'water';
+  });
+  const waterM = segWater.reduce((acc, w, i) => acc + (w ? st[i + 1].s - st[i].s : 0), 0);
+  const concreteGirder = input.style !== 'masonry' && waterM >= 4;
+  const isMasonry = input.style === 'masonry';
+  const isGirderSeg = (i: number) => concreteGirder || (isMasonry && segWater[i]);
+  const isMasonrySeg = (i: number) => isMasonry && !segWater[i];
   const ownAt = (s: number) => { for (let i = 0; i + 1 < st.length; i++) if (s >= st[i].s && s <= st[i + 1].s) return input.own[i]; return false; };
   const edgePoint = (q: RailDeckStation, side: 1 | -1, inset = 0): Vec2 => { const o = side > 0 ? q.left - inset : -(q.right - inset); return [q.p[0] + q.n[0] * o * q.k, q.p[1] + q.n[1] * o * q.k]; };
   // Piers.
-  const sites = pierSites(input);
+  const sites = pierSites(input, isMasonry ? 0.5 : 1);
   // A way's end is an abutment where the deck meets its land (no clearance under the soffit); elsewhere the deck runs on
   // as the next bridge way, whose own piers stand about half a span off (the greedy starts that far back).
-  const span = girder ? RAIL_PIER_SPAN_M.girder : masonry ? RAIL_PIER_SPAN_M.masonry : RAIL_PIER_SPAN_M.viaduct;
+  const span = concreteGirder ? RAIL_PIER_SPAN_M.girder : isMasonry ? RAIL_PIER_SPAN_M.masonry : RAIL_PIER_SPAN_M.viaduct;
   const abut = (q: RailDeckStation) => q.soffit - input.ground(q.p[0], q.p[1]) < MIN_CLEAR_M;
   const first = st[0], last = st[st.length - 1];
-  const piers = placePiers(sites, abut(first) ? first.s : first.s - span / 2, abut(last) ? last.s : last.s + span / 2, span);
+  const startS = abut(first) ? first.s : first.s - span / 2;
+  const endS = abut(last) ? last.s : last.s + span / 2;
+  const piers = isMasonry ? placeMasonryPiers(sites, st, startS, endS, span) : placePiers(sites, startS, endS, span);
   for (const s of piers) {
     if (!ownAt(s)) continue;
     const q = at(st, s), g = sites.find(x => x.s === s)!.ground - 0.3, u: Vec2 = [-q.n[1], q.n[0]];
     const width = (q.left + q.right) * q.k, mid = (q.left - q.right) / 2 * q.k, c: Vec2 = [q.p[0] + q.n[0] * mid, q.p[1] + q.n[1] * mid];
     stats.piers++;
-    if (masonry) {
+    if (isMasonry) {
+      const hasHint = DE_BOGEN_PIER_HINTS.some(h => Math.hypot(h[0] - q.p[0], h[1] - q.p[1]) < 4);
+      const extL = hasHint && !q.sharedL ? PIER.retailGapOutM : 0;
+      const extR = hasHint && !q.sharedR ? PIER.retailGapOutM : 0;
+      const pMid = mid + (extL - extR) / 2, pHalf = Math.max(0.5, (width + extL + extR) / 2 - 0.1);
+      const pc: Vec2 = [q.p[0] + q.n[0] * pMid, q.p[1] + q.n[1] * pMid];
       if (input.far) {
-        box(mesh, c, q.n, Math.max(0.5, width / 2 - 0.2), PIER.masonryHalfLen, g, q.soffit, C.brick, false);
+        box(mesh, pc, q.n, pHalf, PIER.masonryHalfLen, g, q.soffit, C.brick, false);
       } else {
         const springZ = Math.max(g + 0.5, q.soffit - PIER.archDrop);
-        box(mesh, c, q.n, Math.max(0.5, width / 2 - 0.15), PIER.masonryHalfLen, g, springZ, C.brick, false);
-        box(mesh, c, q.n, Math.max(0.5, width / 2 - 0.1), PIER.masonryHalfLen + 0.06, springZ, springZ + PIER.impostH, C.archTrim, false);
+        box(mesh, pc, q.n, pHalf, PIER.masonryHalfLen, g, springZ, C.brick, false);
+        box(mesh, pc, q.n, pHalf + 0.05, PIER.masonryHalfLen + 0.06, springZ, springZ + PIER.impostH, C.archTrim, false);
+        if (hasHint) box(mesh, pc, q.n, pHalf, PIER.masonryHalfLen, springZ + PIER.impostH, q.soffit - 0.15, C.brick, false);
       }
-    } else if (girder || input.far) {
+    } else if (concreteGirder || input.far) {
       // A pier wall across the deck (girder spans on the banks; the far ring's columns).
       box(mesh, c, q.n, Math.max(0.5, width / 2 - 0.4), PIER.halfLen, g, q.soffit, C.pier, false);
     } else {
@@ -199,7 +255,7 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
     }
   }
   // Masonry arch spandrels between consecutive piers on outer sides.
-  if (masonry && !input.far) {
+  if (isMasonry && !input.far) {
     const N = 6;
     const archBounds = [first.s, ...piers, last.s];
     for (let k = 0; k + 1 < archBounds.length; k++) {
@@ -207,8 +263,9 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
       if (s1 - s0 < 1.5) continue;
       const midS = (s0 + s1) / 2;
       if (!ownAt(midS) && !ownAt(s0 + 0.2) && !ownAt(s1 - 0.2)) continue;
+      const mq = at(st, midS);
+      if (input.under(mq.p[0], mq.p[1]) === 'water') continue;
       for (const side of [1, -1] as const) {
-        const mq = at(st, midS);
         if (side > 0 ? mq.sharedL : mq.sharedR) continue;
         const out: V3 = [mq.n[0] * side, mq.n[1] * side, 0];
         for (let m = 0; m < N; m++) {
@@ -232,6 +289,7 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   for (let i = 0; i + 1 < st.length; i++) {
     if (!input.own[i]) continue;
     const a = st[i], b = st[i + 1], len = b.s - a.s;
+    const girder = isGirderSeg(i), masonry = isMasonrySeg(i);
     if (girder) stats.girderMetres += len; else stats.viaductMetres += len;
     for (const side of [1, -1] as const) {
       if (side > 0 ? a.sharedL || b.sharedL : a.sharedR || b.sharedR) continue;

@@ -8,8 +8,9 @@
  * range never depends on a shared vertex being owned by one pand.
  */
 import {Document, NodeIO} from '@gltf-transform/core';
-import {KHRMeshQuantization} from '@gltf-transform/extensions';
+import {KHRMaterialsUnlit, KHRMeshQuantization} from '@gltf-transform/extensions';
 import {quantize} from '@gltf-transform/functions';
+import {buildSignLogoAtlas, signLogoKey, type SignLogoSpec} from '../buildingRecipe/signLogos.ts';
 import type {BucketMap, PandMeta} from './types.ts';
 
 export interface ChunkGlbInput {
@@ -27,7 +28,11 @@ export async function writeChunkGlb(input: ChunkGlbInput): Promise<{bytes: Uint8
   const doc = new Document(), buffer = doc.createBuffer(), scene = doc.createScene(input.name), mesh = doc.createMesh(input.name);
   doc.getRoot().setDefaultScene(scene);
   const keys = new Map<string, {slot: string; tint: string; surface: string; tintSource?: 'measured'; tintWhitePoint?: string; chunkReturn?: true; grid?: {windowGridW?: number; windowGridH?: number; windowGridFrame?: string}}>();
-  for (const h of input.houses) for (const b of h.buckets.values()) if (!keys.has(b.key)) keys.set(b.key, {slot: b.slot, tint: b.tint, surface: b.surface, ...(b.tintSource ? {tintSource: b.tintSource} : {}), ...(b.tintWhitePoint ? {tintWhitePoint: b.tintWhitePoint} : {}), ...(b.chunkReturn ? {chunkReturn: true as const} : {}), ...(b.chunkReturn && ((b.windowGridW !== undefined && b.windowGridH !== undefined) || b.windowGridFrame !== undefined) ? {grid: {...(b.windowGridW !== undefined && b.windowGridH !== undefined ? {windowGridW: b.windowGridW, windowGridH: b.windowGridH} : {}), ...(b.windowGridFrame !== undefined ? {windowGridFrame: b.windowGridFrame} : {})}} : {})});
+  const logoSpecs: SignLogoSpec[] = [];
+  for (const h of input.houses) for (const b of h.buckets.values()) {
+    if (b.signLogo) { logoSpecs.push(b.signLogo); continue; }
+    if (!keys.has(b.key)) keys.set(b.key, {slot: b.slot, tint: b.tint, surface: b.surface, ...(b.tintSource ? {tintSource: b.tintSource} : {}), ...(b.tintWhitePoint ? {tintWhitePoint: b.tintWhitePoint} : {}), ...(b.chunkReturn ? {chunkReturn: true as const} : {}), ...(b.chunkReturn && ((b.windowGridW !== undefined && b.windowGridH !== undefined) || b.windowGridFrame !== undefined) ? {grid: {...(b.windowGridW !== undefined && b.windowGridH !== undefined ? {windowGridW: b.windowGridW, windowGridH: b.windowGridH} : {}), ...(b.windowGridFrame !== undefined ? {windowGridFrame: b.windowGridFrame} : {})}} : {})});
+  }
   const ordered = [...keys.entries()].sort(([ka, a], [kb, b]) => (SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot)) || ka.localeCompare(kb));
   for (const p of input.pands) p.ranges = [];
   let triangles = 0;
@@ -58,14 +63,54 @@ export async function writeChunkGlb(input: ChunkGlbInput): Promise<{bytes: Uint8
       .setAttribute('TEXCOORD_0', doc.createAccessor().setType('VEC2').setArray(Float32Array.from(uvs)).setBuffer(buffer));
     mesh.addPrimitive(primitive);
   });
+  let totalPrimitives = ordered.length;
+  if (logoSpecs.length) {
+    const atlas = await buildSignLogoAtlas(logoSpecs);
+    const primitiveIndex = totalPrimitives++;
+    const positions: number[] = [], normals: number[] = [], uvs: number[] = [], indices: number[] = [];
+    const ranges: number[][] = [];
+    input.houses.forEach((house, hi) => {
+      const first = indices.length / 3;
+      let count = 0;
+      for (const b of house.buckets.values()) {
+        if (!b.signLogo || !b.positions.length) continue;
+        const rect = atlas.rects.get(signLogoKey(b.signLogo.slug, b.signLogo.colour));
+        if (!rect) continue;
+        const [u0, v0, u1, v1] = rect;
+        const triCount = b.positions.length / 9;
+        for (let t = 0; t < triCount; t++) for (let k = 0; k < 3; k++) {
+          const v = t * 3 + k;
+          const idx = positions.length / 3;
+          positions.push(b.positions[v * 3], b.positions[v * 3 + 1], b.positions[v * 3 + 2]);
+          normals.push(b.normals[v * 3], b.normals[v * 3 + 1], b.normals[v * 3 + 2]);
+          uvs.push(u0 + b.uvs[v * 2] * (u1 - u0), v0 + b.uvs[v * 2 + 1] * (v1 - v0));
+          indices.push(idx);
+        }
+        count += triCount;
+      }
+      if (!count) return;
+      ranges.push([hi, first, count]);
+      input.pands[hi].ranges.push({primitive: primitiveIndex, firstTriangle: first, triangleCount: count});
+      triangles += count;
+    });
+    const unlit = doc.createExtension(KHRMaterialsUnlit);
+    const texture = doc.createTexture('sign-logos').setImage(atlas.png).setMimeType('image/png');
+    const material = doc.createMaterial('sign_logos').setBaseColorTexture(texture).setBaseColorFactor([0.92, 0.92, 0.92, 1]).setAlphaMode('BLEND').setMetallicFactor(0).setRoughnessFactor(0.6).setExtension('KHR_materials_unlit', unlit.createUnlit()).setExtras({canalhouseSurface: 'sign', materialSlot: 'signLogo', tint: '#ffffff', unlit: true});
+    const primitive = doc.createPrimitive().setMaterial(material).setExtras({pandRanges: ranges})
+      .setIndices(doc.createAccessor().setType('SCALAR').setArray(positions.length / 3 < 65536 ? Uint16Array.from(indices) : Uint32Array.from(indices)).setBuffer(buffer))
+      .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(Float32Array.from(positions)).setBuffer(buffer))
+      .setAttribute('NORMAL', doc.createAccessor().setType('VEC3').setArray(Float32Array.from(normals)).setBuffer(buffer))
+      .setAttribute('TEXCOORD_0', doc.createAccessor().setType('VEC2').setArray(Float32Array.from(uvs)).setBuffer(buffer));
+    mesh.addPrimitive(primitive);
+  }
   for (const p of input.pands) p.triangles = p.ranges.reduce((s, r) => s + r.triangleCount, 0);
   const node = doc.createNode(input.name).setMesh(mesh).setExtras({streetChunk: {version: 1, name: input.name, frame: input.frame, pands: input.pands}});
   scene.addChild(node);
-  const io = new NodeIO().registerExtensions([KHRMeshQuantization]);
+  const io = new NodeIO().registerExtensions([KHRMeshQuantization, KHRMaterialsUnlit]);
   let bytes = await io.writeBinary(doc), quantized = false;
   if (bytes.length > (input.maxBytes ?? 1_500_000)) {
     await doc.transform(quantize({pattern: /^NORMAL$/, quantizeNormal: 8}));
     bytes = await io.writeBinary(doc); quantized = true;
   }
-  return {bytes, triangles, primitives: ordered.length, quantized};
+  return {bytes, triangles, primitives: totalPrimitives, quantized};
 }

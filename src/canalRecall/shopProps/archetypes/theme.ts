@@ -24,11 +24,15 @@ export type RoomTheme = {
 export function archetypeFor(tpl: string, id = ''): string {
   const k = String(id || '').toLowerCase();
   // Lane shop-interiors-20261211 (ride notes 8318be3f, 34fc9d56, ee4d4a77, 2011111c): appliance and lamp shops, offices
-  // (an estate agent is not a pharmacy), and an explicit queer bar draws the cocktail bar's lit room.
+  // (an estate agent is not a pharmacy), and an explicit queer bar draws a bright modern bar room.
   if (/^(coolblue|mediamarkt|media-markt)$/.test(k) || tpl === 'appliance') return 'appliance';
   if (tpl === 'lighting') return 'lighting';
-  if (tpl === 'famServices') return 'office';
-  if (tpl === 'queerBar') return 'cocktailBar';
+  if (['famServices', 'estateAgent', 'office', 'travelAgency', 'copyShop'].includes(tpl)) return 'office';
+  if (tpl === 'queerBar') return 'queerBar';
+  if (tpl === 'locksmith') return 'locksmith';
+  if (tpl === 'vape') return 'vape';
+  if (tpl === 'musicStore') return 'musicStore';
+  if (tpl === 'coffeeBar') return 'coffeeBar';
   if (/^(bagels-and-beans)/.test(k)) return 'bagels';
   if (/^(wakuli)/.test(k)) return 'wakuli';
   if (/^(sla)$/.test(k) || tpl === 'sla') return 'saladBar';
@@ -111,9 +115,16 @@ export function archetypeFor(tpl: string, id = ''): string {
 /** Per-archetype room atmosphere with generative seeded variations (variant 0..3) so generic city stores never look identical! */
 export function roomThemeFor(arch: string, v = 0): RoomTheme {
   const vi = ((v | 0) % 4 + 4) % 4;
-  if (arch === 'office') return { wall: 0xeeeeea, wainscot: 0xd8d8d2, floor: 0x8c8478, floorStyle: 'wood', light: 0xf8faff, intensity: 2.9, frame: 0x2c3a4e };
-  if (arch === 'lighting') return { wall: 0x4a4540, wainscot: 0x2c2926, floor: 0x6a5a48, floorStyle: 'wood', light: 0xffe0a8, intensity: 3.2, frame: 0x26231f };
-  if (arch === 'appliance') return { wall: 0xf0f2f4, wainscot: 0xd8dcdf, floor: 0xb4b8bc, floorStyle: 'tile', light: 0xf6faff, intensity: 3.0, frame: 0x1d5fb4 };
+  if (arch === 'office') return { wall: 0xf0f0ec, wainscot: 0xd8d8d2, floor: 0x948c80, floorStyle: 'wood', light: 0xf8faff, intensity: 3.0, frame: 0x2c3a4e };
+  if (arch === 'lighting') return { wall: 0x5c544c, wainscot: 0x38322e, floor: 0x766450, floorStyle: 'wood', light: 0xffe4b0, intensity: 3.4, frame: 0x26231f };
+  if (arch === 'appliance') return { wall: 0xf2f4f6, wainscot: 0xd8dcdf, floor: 0xb8bcc0, floorStyle: 'tile', light: 0xf6faff, intensity: 3.1, frame: 0x1d5fb4 };
+  // Pass 2 Lane F: dedicated warm/bright themes for specialty coffee (c544841b), locksmith (10bafcd5), vape (92265097),
+  // piano/music store (a1a86844), and modern queer bars like Pamela (2011111c).
+  if (arch === 'coffeeBar') return { wall: 0xf4efe6, wainscot: 0xdccbb2, floor: 0xba9c78, floorStyle: 'wood', light: 0xfff4dc, intensity: 3.1, frame: 0x2c2824, awning: ['#d8cbb8', '#f6f2ea'], blade: { hex: 0x2c2824, glyph: 'coffee' } };
+  if (arch === 'locksmith') return { wall: 0xf4efe2, wainscot: 0xd8a820, floor: 0x7c7468, floorStyle: 'tile', light: 0xfff4d4, intensity: 3.0, frame: 0x242220, blade: { hex: 0xf2c419, glyph: 'key' } };
+  if (arch === 'vape') return { wall: 0x2c3240, wainscot: 0x1a1e28, floor: 0x3a404c, floorStyle: 'tile', light: 0x80e8ff, intensity: 3.1, frame: 0x181c24 };
+  if (arch === 'musicStore') return { wall: 0xf2eadc, wainscot: 0x5c3c24, floor: 0x7c5838, floorStyle: 'wood', light: 0xffe8b4, intensity: 3.0, frame: 0x241c16, blade: { hex: 0x241c16, glyph: 'music' } };
+  if (arch === 'queerBar') return { wall: 0xecdcd4, wainscot: 0x8c3c58, floor: 0x7c5c44, floorStyle: 'wood', light: 0xffd898, intensity: 3.2, frame: 0x2c2034, blade: { hex: 0xc83878, glyph: 'bar' } };
   if (arch === 'bistro') {
     const bs = [
       { wall: 0xebd9c4, wainscot: 0x425c4c, floor: 0x7c5a3e, floorStyle: 'wood', light: 0xffd288, intensity: 2.9, frame: 0x24343c, awning: ['#2c4252', '#f4ece0'], blade: { hex: 0x24343c, glyph: 'bistro' } },
@@ -281,7 +292,7 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
   if (arch === 'saladBar') return { wall: 0xf4f6f2, wainscot: 0xa4bc9e, floor: 0xd2c4aa, floorStyle: 'wood', light: 0xf8fff4, intensity: 3.0, frame: 0x2c4834, blade: { hex: 0x3a6e44, glyph: 'sla' } };
   if (arch === 'organic') return { wall: 0xeee6d6, wainscot: 0x7c5a38, floor: 0x826242, floorStyle: 'wood', light: 0xffecc0, intensity: 2.9, frame: 0x22462e, awning: ['#2a5e3a', '#f4efe2'], blade: { hex: 0x3a7c3c, glyph: 'eko' } };
   if (arch === 'candy') return { wall: 0xf8dce6, wainscot: 0xe88cb0, floor: 0xeae2d8, floorStyle: 'tile', light: 0xfff4e0, intensity: 3.1, frame: 0xd83278, awning: ['#e84a8a', '#ffffff'] };
-  if (['cafe', 'coffeeBar', 'pancake'].includes(arch)) return { wall: 0x6b4e38, wainscot: 0x3b2618, floor: 0x523926, floorStyle: 'wood', light: 0xffc87a, intensity: 2.9, frame: 0x22201e, awning: ['#243a2e', '#f2e8d4'] };
+  if (['cafe', 'pancake'].includes(arch)) return { wall: 0x86644a, wainscot: 0x4c3220, floor: 0x644832, floorStyle: 'wood', light: 0xffd48c, intensity: 3.0, frame: 0x22201e, awning: ['#243a2e', '#f2e8d4'] };
   if (arch === 'thrift') return { wall: 0xeee6d6, wainscot: 0x6c8c4c, floor: 0x9c8264, floorStyle: 'wood', light: 0xfff0cc, intensity: 2.9, frame: 0x2e5830, awning: ['#548c3c', '#f4a824'], blade: { hex: 0x2e5830, glyph: 'vintage' } };
   if (arch === 'minimarket') return { wall: 0xf2eee4, wainscot: 0x2e6440, floor: 0xb6b2aa, floorStyle: 'tile', light: 0xfff8e6, intensity: 3.0, frame: 0x1e3828, awning: ['#2e6e3e', '#f4c828'] };
   if (arch === 'bistro') return { wall: 0xebd9c4, wainscot: 0x425c4c, floor: 0x7c5a3e, floorStyle: 'wood', light: 0xffd288, intensity: 2.9, frame: 0x24343c, awning: ['#2c4252', '#f4ece0'] };
@@ -323,7 +334,7 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
   if (arch === 'tailor') return { wall: 0xe6dfd2, wainscot: 0x242e3c, floor: 0x6e523a, floorStyle: 'herringbone', light: 0xffe4b0, intensity: 3.0, frame: 0x2b3648, blade: { hex: 0x243044, glyph: 'maat' } };
   if (arch === 'fitness') return { wall: 0xe6e8ec, wainscot: 0x26282e, floor: 0x34363a, floorStyle: 'tile', light: 0xf4f8ff, intensity: 3.0, frame: 0x2c3038, blade: { hex: 0xc82828, glyph: 'gym' } };
   if (arch === 'hotel') return { wall: 0xeae0d0, wainscot: 0x423022, floor: 0x7c583a, floorStyle: 'herringbone', light: 0xffdc94, intensity: 3.2, frame: 0x342820, blade: { hex: 0x2a241e, glyph: 'hotel' } };
-  if (arch === 'cocktailBar') return { wall: 0x261e2c, wainscot: 0x181422, floor: 0x2c2224, floorStyle: 'checker', light: 0xff9850, intensity: 3.1, frame: 0x2e263c, blade: { hex: 0x8c2458, glyph: 'bar' } };
+  if (arch === 'cocktailBar') return { wall: 0x523c54, wainscot: 0x2c2034, floor: 0x4c3a3e, floorStyle: 'checker', light: 0xffc888, intensity: 3.2, frame: 0x2e263c, blade: { hex: 0x8c2458, glyph: 'bar' } };
   if (arch === 'dentalClinic') return { wall: 0xeef5f4, wainscot: 0xc4dcd8, floor: 0xc8d0d2, floorStyle: 'tile', light: 0xf4fcff, intensity: 2.6, frame: 0x2a585c, blade: { hex: 0x2a585c, glyph: 'cross' } };
   if (arch === 'veterinary') return { wall: 0xedf4f0, wainscot: 0x2c4e42, floor: 0xc4ccc8, floorStyle: 'tile', light: 0xf4fcff, intensity: 2.7, frame: 0x2c4e42, blade: { hex: 0x2c4e42, glyph: 'cross' } };
   if (arch === 'frites') return { wall: 0xf6efe0, wainscot: 0xd62428, floor: 0x4a4642, floorStyle: 'checker', light: 0xffe8a8, intensity: 3.0, frame: 0x2c2a2c, awning: ['#d62428', '#f6c818'], blade: { hex: 0xd62428, glyph: 'patat' } };
@@ -337,7 +348,7 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
   if (['laundry'].includes(arch)) return { wall: 0xeef4f8, wainscot: 0x3a78a8, floor: 0xc4ccd2, floorStyle: 'tile', light: 0xf4faff, intensity: 2.9, frame: 0x264868, blade: { hex: 0x2878b8, glyph: 'was' } };
   if (['telecom', 'phone', 'electronics', 'gallery', 'exchange', 'moneyTransfer', 'famServices'].includes(arch)) return { wall: 0xeae8e4, wainscot: 0xd4d2cc, floor: 0xb8b2a6, floorStyle: 'tile', light: 0xf6f8fc, intensity: 2.7, frame: 0x22262c, blade: arch === 'gallery' ? { hex: 0x1c1e20, glyph: 'kunst' } : undefined };
   if (['redLight'].includes(arch)) return { wall: 0x280c12, wainscot: 0x1a060a, floor: 0x2a1418, floorStyle: 'wood', light: 0xff2a4a, intensity: 3.4, frame: 0x261216 };
-  if (['vacant'].includes(arch)) return { wall: 0x9a8870, wainscot: 0x7c6c56, floor: 0x6c6256, floorStyle: 'wood', light: 0xd8d2c8, intensity: 1.4, frame: 0x383430 };
+  if (['vacant'].includes(arch)) return { wall: 0xc8ba9e, wainscot: 0xa8987c, floor: 0x8c8274, floorStyle: 'wood', light: 0xf2ece0, intensity: 2.2, frame: 0x484440 };
   if (['furnishing', 'homeShop', 'variety', 'famGoods'].includes(arch)) return { wall: 0xeee6da, wainscot: 0xd8ccb8, floor: 0x9c7e5e, floorStyle: 'wood', light: 0xffe4b0, intensity: 2.9, frame: 0x262422, awning: ['#3c4a42', '#f4ede2'] };
   if (arch === 'bike') return { wall: 0xdfd8cc, wainscot: 0x323438, floor: 0x6e6a64, floorStyle: 'tile', light: 0xfff2d8, intensity: 2.9, frame: 0x1e1e20, awning: ['#1e2226', '#e8e4dc'], blade: { hex: 0x202428, glyph: 'bike' } };
   if (arch === 'duck') return { wall: 0xd8eef6, wainscot: 0xf6c915, floor: 0x9c7c58, floorStyle: 'wood', light: 0xfff4d4, intensity: 2.9, frame: 0x1e2228, awning: ['#f6c915', '#ffffff'] };
@@ -346,7 +357,7 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
   if (arch === 'stach') return { wall: 0xf4f4f0, wainscot: 0x9ec8b0, floor: 0xc2b298, floorStyle: 'wood', light: 0xfff8e8, intensity: 3.0, frame: 0xf2f0ec, blade: { hex: 0x1a1a1c, glyph: 'stach' } };
   if (arch === 'hema') return { wall: 0xf6f4f0, wainscot: 0xd8d2c8, floor: 0xb89a74, floorStyle: 'wood', light: 0xfff6e4, intensity: 3.0, frame: 0x222428, blade: { hex: 0xe01e26, glyph: 'hema' } };
   if (arch === 'mcdonalds') return { wall: 0x3a342e, wainscot: 0x221e1a, floor: 0x5c544c, floorStyle: 'tile', light: 0xffd888, intensity: 3.0, frame: 0x24201c, blade: { hex: 0x1a482c, glyph: 'mcd' } };
-  if (arch === 'ah') return { wall: 0xf2f4f6, wainscot: 0xd8dee4, floor: 0xc8c4bc, floorStyle: 'tile', light: 0xf6faff, intensity: 2.9, frame: 0x1e2c3c, blade: { hex: 0x1c2026, glyph: 'ah' } };
+  if (arch === 'ah') return { wall: 0xf6f8fa, wainscot: 0xdce4ec, floor: 0xd2cec6, floorStyle: 'tile', light: 0xf8fcff, intensity: 3.2, frame: 0x1e2c3c, blade: { hex: 0x1c2026, glyph: 'ah' } };
   if (arch === 'jumbo') return { wall: 0xf2eee4, wainscot: 0x262628, floor: 0xc2beb6, floorStyle: 'tile', light: 0xfff6dc, intensity: 2.9, frame: 0x222224, blade: { hex: 0xf4c818, glyph: 'jumbo' } };
   if (arch === 'dirk') return { wall: 0xf4f0e8, wainscot: 0xd62026, floor: 0xc8c2b8, floorStyle: 'tile', light: 0xfff4de, intensity: 2.9, frame: 0x26282c, blade: { hex: 0xd62026, glyph: 'dirk' } };
   if (arch === 'gallgall') return { wall: 0xe8dcc8, wainscot: 0x5c3c24, floor: 0x6e5038, floorStyle: 'wood', light: 0xffe2a8, intensity: 2.9, frame: 0x1e1e20, awning: ['#3a3c40', '#34363a'], blade: { hex: 0x1e1e20, glyph: 'gall' } };

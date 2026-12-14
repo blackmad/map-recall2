@@ -1,5 +1,5 @@
 import type {BuildingTools} from './cultural-builders';
-import {glyphRuns} from './mixed-case-glyphs';
+import {letters} from './nearbar-kit';
 import {balcony, face, flushFaces, ledgeStrip, opening, planFrame, resetFaces, slab, sub, wall, type Col, type Face, type FR, type P2} from './modern-front-kit';
 
 /**
@@ -36,12 +36,9 @@ function french(b: BuildingTools, F: Face, t: number, y: number, w: number, h: n
   ledgeStrip(b, F.f, t, y + 0.9, w, 0.06, 0.04, 'frame', -0.1);
   ledgeStrip(b, F.f, t, y + 0.12, w, 0.04, 0.04, 'frame', -0.1);
 }
-/** Pixel lettering on face frame F from t0, baseline y. */
+/** Crisp lettering on face frame F from t0, baseline y. */
 function lettering(b: BuildingTools, F: FR, s: string, t0: number, y: number, px: number, c: Col, out = 0.05) {
-  [...s].forEach((ch, i) => {
-    if (ch === ' ') return;
-    for (const r of glyphRuns(ch, px).runs) ledgeStrip(b, F.f, t0 + i * 6 * px + (r.t0 + r.t1) / 2, y + r.y0, r.t1 - r.t0, r.y1 - r.y0, 0.05, c, out);
-  });
+  letters(b, F.f, s, t0 + textW(s, px) / 2, y, out, px, 0.05, c);
 }
 const textW = (s: string, px: number) => ([...s].length * 6 - 1) * px;
 

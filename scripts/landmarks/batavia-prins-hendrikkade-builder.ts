@@ -1,8 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {getSink, put, setSink, slab, type Frame} from './nearbar-kit';
-import {glyphRuns} from './mixed-case-glyphs';
+import {getSink, letters, put, setSink, slab, type Frame} from './nearbar-kit';
 import source from './batavia-prins-hendrikkade-footprints.json';
 
 /**
@@ -78,11 +77,8 @@ function porchAndHood(b: BuildingTools) {
   text(b, 'BATAVIA', dt, 3.7, 0.05, 0.045, HOOD.d);
 }
 
-function text(b: BuildingTools, s: string, t: number, y: number, px: number, pxY: number, out: number) {
-  const total = ([...s].length * 6 - 1) * px;
-  [...s].forEach((ch, i) => {
-    for (const r of glyphRuns(ch, px).runs) slab(b, F, t - total / 2 + i * 6 * px + (r.t0 + r.t1) / 2, y + (r.y0 / px) * pxY, r.t1 - r.t0, pxY, 0.04, 'gold', out);
-  });
+function text(b: BuildingTools, s: string, t: number, y: number, px: number, _pxY: number, out: number) {
+  letters(b, F, s, t, y, out, px, 0.04, 'gold');
 }
 
 /** Five windows per storey between slender brick mullion-piers standing proud of the glass. */

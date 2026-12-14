@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import './railBridge.test.ts';
 import './railSpans.test.ts';
 import '../railInfraBuildings.test.ts';
-import { RAIL_MERGE, RAIL_SECTION, RAIL_STRIPE, railMeshes, railSegIndex, railStripes, sideGap, yardReach, type RailWay } from './railTracks.ts';
+import { hasEmbeddedTramTag, isTramCoveredByEmbeddedStreet, RAIL_MERGE, RAIL_SECTION, RAIL_STRIPE, railMeshes, railSegIndex, railStripes, sideGap, yardReach, type RailWay } from './railTracks.ts';
 
 const track = (y: number, extra: Partial<RailWay> = {}): RailWay => ({ kind: 'rail', bridge: false, service: false, points: [[0, y], [60, y]], ...extra });
 const topAt = (m: { positions: number[] }, x: number, y: number, tol = 0.3) => {
@@ -97,4 +97,23 @@ test('compact cells keep the bed uv (sleepers across the track, not along world 
   assert.ok(cb.uvs && cb.uvs.length === ballast.uvs.length, 'ballast keeps its uv');
   assert.equal((c.layers as unknown as Record<string, { uvs?: Float32Array }>).land.uvs, undefined, 'other layers read the uv from x, y');
   assert.ok(gpuMeshBytes(cb as never) > ballast.positions.byteLength);
+});
+
+// Feedback 3a303a05 @ 52.36188, 4.88205 (Leidsebosje / Stadhouderskade / Hobbemastraat): "why do the rails just stop here?"
+test('tram rail continuity (3a303a05): keep tram crossings over non-embedded carriageways and perpendicular junctions, drop only parallel embedded tracks', () => {
+  assert.equal(hasEmbeddedTramTag({ highway: 'primary', name: 'Stadhouderskade' }), false);
+  assert.equal(hasEmbeddedTramTag({ highway: 'residential', name: 'Hobbemastraat', embedded_rails: 'tram' }), true);
+  assert.equal(hasEmbeddedTramTag({ highway: 'residential', embedded_rails: 'light_rail;tram' }), true);
+
+  // Stadhouderskade has no embedded_rails=tram, so lookup returns no embedded segments -> crossing tram is kept.
+  const crossingTram: [number, number][] = [[-1226.5, -902.1], [-1213.5, -921.7]];
+  assert.equal(isTramCoveredByEmbeddedStreet(crossingTram, () => []), false, 'crossing plain carriageway is kept');
+
+  // Even if the crossed street itself has embedded_rails=tram running perpendicular to the tram, the crossing tram stays.
+  const perpStreet: [[number, number], [number, number]][] = [[[-1240, -925], [-1200, -898]]];
+  assert.equal(isTramCoveredByEmbeddedStreet(crossingTram, () => perpStreet), false, 'perpendicular crossing over embedded street is kept');
+
+  // A tram running parallel along an embedded-rail street (like Hobbemastraat) IS covered and deduplicated.
+  const parallelStreet: [[number, number], [number, number]][] = [[[-1228, -901], [-1212, -923]]];
+  assert.equal(isTramCoveredByEmbeddedStreet(crossingTram, () => parallelStreet), true, 'parallel tram along embedded street is deduplicated');
 });

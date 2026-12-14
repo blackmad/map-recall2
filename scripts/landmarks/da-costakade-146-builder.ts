@@ -1,7 +1,6 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {ledgeStrip, poly, segBand, slab, type Frame} from './nearbar-kit';
-import {glyphRuns} from './mixed-case-glyphs';
+import {ledgeStrip, letters, poly, segBand, slab, type Frame} from './nearbar-kit';
 import {upwardRoofPlane} from './house-geometry';
 import {archOpeningWall, springing, type ArchOpening, type Tri} from '../../src/canalRecall/landmarks/archOpeningWall';
 
@@ -123,10 +122,9 @@ function opening(F: Face, t: number, y: number, w: number, h: number, o: OpenOpt
   for (let k = 1; k < rows; k++) ledgeStrip(B, F, t, y + ih * k / rows - 0.03, w - 2 * fw, 0.06, d, frame, out);
   for (const yb of o.bars ?? []) ledgeStrip(B, F, t, y + yb - 0.04, w - 2 * fw, o.transom ?? 0.08, d, frame, out);
 }
-/** Text set in 5 x 7 pixel runs (mixed-case-glyphs.ts), centred on t, baseline y, standing `out` + d off the wall. */
+/** Text set as crisp sticker-label quads via nearbar-kit letters(), centred on t, baseline y. */
 function text(f: Frame, s: string, t: number, y: number, px: number, out: number, d: number, c: Col) {
-  const {runs, width} = glyphRuns(s, px);
-  for (const r of runs) ledgeStrip(B, f, t - width / 2 + (r.t0 + r.t1) / 2, y + r.y0, r.t1 - r.t0, r.y1 - r.y0, d, c, out);
+  letters(B, f, s, t, y, out, px, d, c);
 }
 /** Wrought-iron balcony: stone slab on two consoles, a rail and balusters every 12 cm suggested by three bars. */
 function balcony(f: Frame, t: number, y: number, w: number, proj = 0.8) {

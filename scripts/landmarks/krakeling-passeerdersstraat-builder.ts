@@ -1,8 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {archBand, archSlab, facePanel, getSink, ledgeStrip, poly, put, ringFrame, roofHeightAt, segBand, setSink, slab, type Frame} from './nearbar-kit';
-import {glyphRuns} from './mixed-case-glyphs';
+import {archBand, archSlab, facePanel, getSink, ledgeStrip, letters, poly, put, ringFrame, roofHeightAt, segBand, setSink, slab, type Frame} from './nearbar-kit';
 import {paneGrid} from '../../src/canalRecall/landmarks/paneGrid';
 import {speklagen, type BandOpening} from '../../src/canalRecall/landmarks/speklagen';
 import source from './krakeling-passeerdersstraat-footprints.json';
@@ -137,10 +136,9 @@ function fleur(w: Wall, t: number, y: number) {
     slab(B, w.f, t, y + 0.1, 0.26, 0.04, 0.12, 'bronze');
   });
 }
-/** Mixed-case lettering as pixel runs (mixed-case-glyphs), centred at t with its baseline at y. */
+/** Mixed-case lettering as crisp sticker-label quads via nearbar-kit letters(), centred at t with its baseline at y. */
 function lettering(f: Frame, text: string, t: number, y: number, px: number, d: number, colour: string, out: number) {
-  const {runs, width} = glyphRuns(text, px);
-  for (const r of runs) slab(B, f, t - width / 2 + (r.t0 + r.t1) / 2, y + r.y0, r.t1 - r.t0, r.y1 - r.y0, d, colour, out);
+  letters(B, f, text, t, y, out, px, d, colour);
 }
 /** Arched door with its leaves (red), a cream frame and a brick arch with stone blocks. */
 function door(w: Wall, t: number, y0: number, y1: number, width: number, colour = 'red') {

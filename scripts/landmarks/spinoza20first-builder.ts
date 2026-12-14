@@ -19,6 +19,12 @@ export function buildSpinoza20first(_w: number, _d: number, b: BuildingTools) {
   const fullShape = makeShape(ring);
   add(openTopPrism(fullShape, 0, 13.40), 'concrete');
   add(upwardRoofPlane(fullShape, 13.40), 'slate');
+  for (let i = 0; i < ring.length - 1; i++) {
+    const a = ring[i], q = ring[i + 1];
+    const l = Math.hypot(q[0] - a[0], q[1] - a[1]);
+    if (l < 0.8) continue;
+    box((a[0] + q[0]) / 2, 13.28, (a[1] + q[1]) / 2, l + 0.12, 0.22, 0.34, 'stone', Math.atan2(-(q[1] - a[1]) / l, (q[0] - a[0]) / l));
+  }
 
   // Main ENE front chord along w01-62: (13.489, 4.278) -> (-22.72, -63.637), len = 76.96 m, brg 62 deg
   const A: [number, number] = [13.489, 4.278];
@@ -41,8 +47,12 @@ export function buildSpinoza20first(_w: number, _d: number, b: BuildingTools) {
     const pitch4 = (wingW - 1.6) / 9;
     for (let i = 0; i < 9; i++) {
       const u = 39.8 + (i + 0.5) * pitch4;
+      const bw = pitch4 * 0.68;
       const [gx, gz] = pt(u, -0.40);
-      box(gx, 14.0, gz, pitch4 * 0.68, 3.00, 0.24, 'glass', ang);
+      box(gx, 14.0, gz, bw, 3.00, 0.24, 'glass', ang);
+      const [fx, fz] = pt(u, -0.23);
+      box(fx, 15.55, fz, bw, 0.07, 0.06, 'frame', ang);
+      box(fx, 14.05, fz, 0.07, 2.90, 0.06, 'frame', ang);
       const [px, pz] = pt(u + pitch4 * 0.5, -0.22);
       box(px, 13.42, pz, 0.44, 4.10, 0.36, 'stone', ang);
     }
@@ -79,15 +89,20 @@ export function buildSpinoza20first(_w: number, _d: number, b: BuildingTools) {
       const [gx, gz] = pt(u, 0.0);
       // 2nd floor: continuous 18 regular bays (y = 8.95..12.40 m)
       box(gx, 8.95, gz, winW, 3.45, 0.20, 'glass', ang);
+      const [mx, mz] = pt(u - winW * 0.18, 0.15);
+      const [tx, tz] = pt(u - winW * 0.18, 0.15);
       // Ribbed grey aluminium ventilation louver panel on right third of each bay (+0.19, 9 cm clear of glass)
       const [lvx, lvz] = pt(u + winW * 0.24, 0.15);
-      box(lvx, 9.00, lvz, winW * 0.36, 3.35, 0.08, 'slate', ang);
+      box(lvx, 9.00, lvz, winW * 0.36, 3.35, 0.08, 'dark', ang);
 
       if (!inPortal) {
         // Ground floor (y = 0.10..3.95 m) & 1st floor (y = 4.75..8.15 m)
         box(gx, 0.10, gz, winW, 3.85, 0.20, 'glass', ang);
+        box(mx, 0.15, mz, 0.07, 3.75, 0.06, 'frame', ang);
         box(gx, 4.75, gz, winW, 3.40, 0.20, 'glass', ang);
-        box(lvx, 4.80, lvz, winW * 0.36, 3.30, 0.08, 'slate', ang);
+        box(mx, 4.80, mz, 0.07, 3.30, 0.06, 'frame', ang);
+        box(tx, 6.60, tz, winW * 0.56, 0.07, 0.06, 'frame', ang);
+        box(lvx, 4.80, lvz, winW * 0.36, 3.30, 0.08, 'dark', ang);
       }
     }
 

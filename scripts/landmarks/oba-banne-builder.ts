@@ -19,6 +19,12 @@ export function buildObaBanne(_w: number, _d: number, b: BuildingTools) {
   const fullShape = makeShape(ring);
   add(openTopPrism(fullShape, 0, 8.20), 'brick');
   add(upwardRoofPlane(fullShape, 8.20), 'slate');
+  for (let i = 0; i < ring.length - 1; i++) {
+    const a = ring[i], q = ring[i + 1];
+    const l = Math.hypot(q[0] - a[0], q[1] - a[1]);
+    if (l < 0.5) continue;
+    box((a[0] + q[0]) / 2, 8.06, (a[1] + q[1]) / 2, l + 0.12, 0.22, 0.30, 'stone', Math.atan2(-(q[1] - a[1]) / l, (q[0] - a[0]) / l));
+  }
 
   // ---- 2. Main SE Plaza Curtain Wall (e2: (-3.215,16.263) -> (14.714,-7.667), len = 29.91 m, w01-127.jpg) ----
   {
@@ -65,13 +71,20 @@ export function buildObaBanne(_w: number, _d: number, b: BuildingTools) {
     const pitch = (len - 1.8) / 4;
     for (let i = 0; i < 4; i++) {
       const u = 0.9 + (i + 0.5) * pitch;
+      const bw = pitch * 0.66;
       const [gx, gz] = pt(u, 0.0);
-      box(gx, 0.10, gz, pitch * 0.66, 3.30, 0.20, 'glass', ang);
+      box(gx, 0.10, gz, bw, 3.30, 0.20, 'glass', ang);
       if (isSW) {
         const [bx, bz] = pt(u, 0.15);
-        box(bx, 2.75, bz, pitch * 0.64, 0.62, 0.08, 'blue', ang);
+        box(bx, 2.75, bz, bw - 0.04, 0.62, 0.08, 'blue', ang);
       }
-      box(gx, 4.40, gz, pitch * 0.66, 2.80, 0.20, 'glass', ang);
+      box(gx, 4.40, gz, bw, 2.80, 0.20, 'glass', ang);
+      // Proud stone frame mullions, transoms and sills (+0.14 clear of glass)
+      const [fx, fz] = pt(u, 0.14);
+      box(fx, 4.40, fz, 0.08, 2.80, 0.06, 'stone', ang);
+      box(fx, 5.75, fz, bw, 0.07, 0.06, 'stone', ang);
+      box(fx, 4.38, fz, bw + 0.08, 0.09, 0.10, 'stone', ang);
+      if (!isSW) box(fx, 0.10, fz, 0.08, 3.30, 0.06, 'stone', ang);
     }
   }
 }

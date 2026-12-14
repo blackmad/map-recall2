@@ -69,7 +69,12 @@ const pagesDestination = (destination) =>
   destination.replace(/\/index\.html$/, '/').replace(/^(\/.+)\.html$/, '$1');
 
 const redirects = [];
-for (const r of target.redirects ?? []) redirects.push(`${splat(r.source)} ${r.destination} ${r.type ?? 301}`);
+for (const r of target.redirects ?? []) {
+  // Firebase `regex` redirects (e.g. redirecting the legacy .web.app host to rideamsterdam.nl)
+  // have no `source` glob and do not belong in Pages' own `_redirects`.
+  if (!r.source) continue;
+  redirects.push(`${splat(r.source)} ${r.destination} ${r.type ?? 301}`);
+}
 for (const r of target.rewrites ?? []) {
   const destination = pagesDestination(r.destination);
   // `/ride` → `ride.html` is Pages' own behaviour; a rule onto itself would loop.

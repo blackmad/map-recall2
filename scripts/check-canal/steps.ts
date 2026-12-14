@@ -206,7 +206,7 @@ export const REST_CHECKS = [
   'test:facade-eval-crop', 'test:machine-load',
   'test:map-recall-units', 'test:ordinary-backlog', 'test:panorama-file-cache', 'test:poi-collection',
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
-  'test:site-links', 'test:tours', 'test:wall-material-library',
+  'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback',
 ];
 
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */

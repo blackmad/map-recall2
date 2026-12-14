@@ -161,6 +161,7 @@
       <button type="button" data-kind="ordinary" aria-pressed="false">Ordinary</button>
       <button type="button" data-kind="street-survey" aria-pressed="false">Kit rows</button>
       <button type="button" data-kind="street-furniture" aria-pressed="false">Street furniture</button>
+      <button type="button" data-kind="houseboat" aria-pressed="false">Houseboats</button>
       <button type="button" data-kind="shopfronts" aria-pressed="false">Shopfronts</button>
       <button type="button" data-kind="plan" aria-pressed="false">Plan</button>
     </div>
@@ -339,8 +340,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && raf
 
 // ---------- DOM
 // Taxonomy: src/canalRecall/buildingCategory.ts. Only `landmark` counts as a landmark.
-const KIND_LABEL = { landmark: 'Landmark', ordinary: 'Ordinary', 'street-survey': 'Kit row', 'street-furniture': 'Street furniture' };
-const KIND_LONG = { landmark: 'Landmark', ordinary: 'Ordinary building', 'street-survey': 'Kit row (block face)', 'street-furniture': 'Street furniture' };
+const KIND_LABEL = { landmark: 'Landmark', ordinary: 'Ordinary', 'street-survey': 'Kit row', 'street-furniture': 'Street furniture', houseboat: 'Houseboat' };
+const KIND_LONG = { landmark: 'Landmark', ordinary: 'Ordinary building', 'street-survey': 'Kit row (block face)', 'street-furniture': 'Street furniture', houseboat: 'Houseboat' };
 function makeCard(item, isNew) {
   const art = document.createElement('article');
   art.className = 'card';
