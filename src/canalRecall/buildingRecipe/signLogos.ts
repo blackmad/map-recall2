@@ -7,9 +7,9 @@
  * packs the chunk's used logos onto ONE embedded transparent PNG atlas (zero WebGL2 array layers consumed; `cityLook`
  * preserves `material.map` / `transparent` materials untouched).
  */
-import fs from 'node:fs';
-import path from 'node:path';
-import sharp from 'sharp';
+import type * as FsMod from 'node:fs';
+import type * as PathMod from 'node:path';
+import type sharpType from 'sharp';
 
 export interface SignLogoEntry {
   /** Relative path to the source PNG (from repo root). */
@@ -37,6 +37,13 @@ export function clearSignLogoCache(): void { cache.clear(); }
 export function loadSignLogoIndex(dir = SIGN_LOGO_DIR): Record<string, SignLogoEntry> {
   const hit = cache.get(dir);
   if (hit) return hit;
+  const getBuiltin = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }).process?.getBuiltinModule;
+  if (!getBuiltin) {
+    cache.set(dir, {});
+    return {};
+  }
+  const fs = getBuiltin('node:fs') as typeof FsMod;
+  const path = getBuiltin('node:path') as typeof PathMod;
   const idxPath = path.join(dir, 'index.json');
   const data = fs.existsSync(idxPath) ? JSON.parse(fs.readFileSync(idxPath, 'utf8')) as Record<string, SignLogoEntry> : {};
   cache.set(dir, data);
@@ -76,6 +83,8 @@ export async function buildSignLogoAtlas(
     if (!uniq.has(k)) uniq.set(k, it);
   }
 
+  const sharpName = 'sharp';
+  const sharp = ((await import(/* @vite-ignore */ sharpName)) as { default: typeof sharpType }).default;
   const prepared: Array<{ key: string; buf: Buffer; dw: number; dh: number }> = [];
   for (const [key, it] of uniq) {
     // Trim transparent margins, then tint alpha mask to `colour` unless `keepColor` is set.

@@ -129,7 +129,7 @@ test('515fd246, 14c72c27: explicit and known Amsterdam queer bars fly a 3D rainb
 
   const spec = shopPropsFor('queerBar');
   assert.ok(spec?.outside?.some(r => r.props.some(p => p.prop === 'prideFlag')), 'queerBar carries prideFlag');
-  const tris = outsideProps(spec!, [[0.4, 4.6]], 'pamela-flag', 3.0, [[0.5, 4.5]]);
+  const tris = outsideProps(spec!, [[0.4, 4.6]], 'pamela-flag', 3.0);
   assert.ok(tris.length > 100, `3D rippled rainbow flag + pole has ${tris.length} tris`);
   const hexes = new Set(tris.map(t => t.hex));
   for (const stripe of FLAG_HEX.rainbow) assert.ok(hexes.has(stripe), `rainbow stripe ${stripe} present`);

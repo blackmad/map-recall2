@@ -25,7 +25,6 @@ scripts/buurt-generators/sheetFit.test.ts
 scripts/centrum-looks/photo-reads.test.ts
 scripts/collection/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
 scripts/content/apply-buurt-extracts.test.ts
-scripts/feedback/queue.test.mjs
 scripts/feedback/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
 scripts/haparandaweg/slot-tags.test.ts
 scripts/house-line/row-front/skyline.test.ts
@@ -80,7 +79,6 @@ src/canalRecall/curvedFacets.test.ts  # came with round 48 (6a2f715a57), before 
 src/canalRecall/designUnits/draw.test.ts  # red on 2026-12-12: assertion: "flag off: decorated features and mesh are byte-identical to the base"
 src/canalRecall/facade/wallMaterialDemoScope.test.ts
 src/canalRecall/farFronts.test.ts
-src/canalRecall/feedback/note.test.ts  # not tried: mentions a browser, the network, a server or the emulator
 src/canalRecall/feedbackLate.test.ts
 src/canalRecall/ferry/pierEdge.test.ts
 src/canalRecall/flags/flagCloth.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
