@@ -104,5 +104,12 @@ describe('dryOverpasses (Haarlemmer Houttuinen viaduct BRU0095)', () => {
     const underZ = store.surface.streetHeight(mx, my);
     assert.ok(deckZ > 3.7 && deckZ < 4.2, `expected viaduct deck z ~3.9m, got ${deckZ}`);
     assert.ok(underZ < 0.5, `expected under-viaduct ground z <= 0.5m, got ${underZ}`);
+
+    // East-quay bike underpass (s=185..190 m): overlapping OSM way-decks must not lift streetHeight above ground.
+    for (const s of [185, 190]) {
+      const ux_s = ox + ux * s, uy_s = oy + uy * s;
+      const st = store.surface.streetHeight(ux_s, uy_s);
+      assert.ok(st < 0.5, `expected east-quay underpass s=${s} streetHeight <= 0.5m, got ${st}`);
+    }
   });
 });

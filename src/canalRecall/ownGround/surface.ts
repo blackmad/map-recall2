@@ -339,7 +339,7 @@ export class GroundSurface {
   }
 
   /** Deck-top z at station s on the centreline, before the ease: approach chord on the relief + measured height. */
-  private static deckZ(p: DeckProfile, ends: [number, number], s: number): number {
+  static deckZ(p: DeckProfile, ends: [number, number], s: number): number {
     const n = p.s.length, u = (s - p.s[0]) / ((p.s[n - 1] - p.s[0]) || 1);
     return ends[0] + (ends[1] - ends[0]) * u + GroundSurface.at(p, s).h;
   }

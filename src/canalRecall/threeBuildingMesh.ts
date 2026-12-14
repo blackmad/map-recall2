@@ -31,7 +31,7 @@ import { streetWallBuilding, frontageLayoutScale, axisUnitPlan, AXIS_UNIT_U, PRO
 import { storeyDraw, storeyGuardOn, storeyPlan, storeyPlanDraws, storeyPlanProbe, storeyRejectPrior } from './houseSpec/storeyPlan.js';
 import { structureGuess, structurePriorStoreys } from './houseSpec/structurePrior.js';
 import { BAY_ENTRIES, BAY_LAYER_COUNT, bayLookFor, bayVariant } from './bayLook.js';
-import { CROWN_STYLES, bandCapM, eavesBandM, extendTopQuads, headBandM } from './eavesClearance.js';
+import { CROWN_STYLES, eavesBandM, extendTopQuads, resolveEavesBandM } from './eavesClearance.js';
 /** A plain piece's foot at most this high takes the whole-repeat v lift (the drape's foot tolerance, 2 mm). */
 const PLAIN_FOOT_Z_M = 0.002;
 /** Whole v repeats added to a plain piece at the foot: more than the deepest drape (3.1 m of 3 m repeats) takes off. */
@@ -59,6 +59,7 @@ import type { ChainLook } from './shopfronts.js';
 import type { RetailTemplate } from './retailTemplates.js';
 import type { GoodsKind } from './retailGoods.js';
 import { spanOnRun } from './shopSpan.js';
+import { clampStretch, fillRunMaxM, maxFrontageM } from './shopExtent.js';
 import { houseDoorHex, spanDoorOnRun } from './spanDoors.js';
 import { retailFrontTris, retailDoor, houseDoorOpening, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT, storeCellLook, shopCellFillTris, oneRoomOn, roomShell, type RetailFrontInput } from './retailFront.js';
 import { CELL_PANE_SUFFIX, cellGlassSpans, cellGlassZ, shopCellRoomsOn, cellRoomCellsOn, cellPaneGoodsOn, roomGlassOn, roomClipOn, cellPaneTileId, cellRoomTileOfLocal, roomDepthIn, ROOM_JOIN_PIER_M, ROOM_MIN_DEPTH_M, CURVE_GLASS_MIN_M, CURVE_FACET_MAX_M, CURVE_TURN_MAX_DEG } from './shopCellRooms.js';
@@ -673,24 +674,30 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // Lane r25-h (spanDoors.ts, `?spanEven=0` off): a span member's fascia and pui top from the span's one ground storey.
   if (front.span && front.spanGround) groundM = front.spanGround;
   // A model front's board (modelFronts.ts) stays at MODEL_FRONT_MAX_M round the shop's point: the model's run is no store's.
-  const half = Math.min((L - 0.6) / 2, (front.signOnly ? MODEL_FRONT_MAX_M : RETAIL_FRONT.maxSpanM) / 2);
+  // Lane fb-shop-extent-20261213 (f3fd3d12 GSM West, 228f57ec HEMA): clamp single-shop default width to its trade cap.
+  const tradeMaxM = maxFrontageM(front.template);
+  const half = Math.min((L - 0.6) / 2, (front.signOnly ? MODEL_FRONT_MAX_M : Math.min(RETAIL_FRONT.maxSpanM, tradeMaxM)) / 2);
   let s0 = Math.max(0.3, Math.min(L - 0.3 - 2 * half, along - half)), s1 = s0 + 2 * half;
   // Lane shop-interiors-20261211 (frontGround.ts, `?frontGround=0` off; feedback cause 1): the store owns its stretch of
   // the ground storey: its unit's frontage (template-units.ts) when the pand holds several, else the pand's whole street
-  // run when that is a shop's (up to HOST_LONG_RUN_M; a longer run is a block's frontage, note 228f57ec).
+  // run when that fits the trade's frontage cap (fillRunMaxM; a longer run is a block's frontage, notes f3fd3d12, 228f57ec).
   let filledRun = false, filledAsIs = false;
   const s00 = s0, s10 = s1;
+  const fillMaxM = fillRunMaxM(front.template);
   if (wrapOk && !front.signOnly && (frontGroundOn() || frontGroundProbe.sink) && !front.span && !front.redLight && !front.groundFloor) {
     const own = front.units?.length ? front.units.find(u => u.template === front.template && (u.word ?? '') === (front.word ?? '')) ?? front.units.find(u => u.template === front.template) : undefined;
     if (own) {
       const on = (lng: number, lat: number) => ((lng - origin.lng) * kx - e.x0) * e.ux + ((lat - origin.lat) * M_PER_DEG_LAT - e.y0) * e.uy;
       const off = (lng: number, lat: number) => Math.abs(((lng - origin.lng) * kx - e.x0) * e.nx + ((lat - origin.lat) * M_PER_DEG_LAT - e.y0) * e.ny);
       const a = Math.max(0.3, Math.min(on(own.s[0], own.s[1]), on(own.s[2], own.s[3]))), z = Math.min(L - 0.3, Math.max(on(own.s[0], own.s[1]), on(own.s[2], own.s[3])));
-      if (z - a >= 2 && off((own.s[0] + own.s[2]) / 2, (own.s[1] + own.s[3]) / 2) < 3 && (z - a > s1 - s0 || front.besideSpec)) { s0 = a; s1 = z; }
-    } else if (!front.units?.length && L <= HOST_LONG_RUN_M && L - 0.6 > s1 - s0) { s0 = 0.3; s1 = L - 0.3; filledRun = true; }
+      if (z - a >= 2 && off((own.s[0] + own.s[2]) / 2, (own.s[1] + own.s[3]) / 2) < 3) {
+        const [ca, cz] = clampStretch(a, z, along, tradeMaxM);
+        s0 = ca; s1 = cz;
+      }
+    } else if (!front.units?.length && L <= fillMaxM && L - 0.6 > s1 - s0) { s0 = 0.3; s1 = L - 0.3; filledRun = true; }
     // Note 838bed6c (Koffie Salon, Eerste Helmersstraat, pand 0363100012162951): a 5.3 m run the default front already
     // fills is the store's whole run too, so it wraps its corner.
-    else if (!front.units?.length && L <= HOST_LONG_RUN_M && s1 - s0 >= L - 0.6 - 1e-6) filledRun = filledAsIs = true;
+    else if (!front.units?.length && L <= fillMaxM && s1 - s0 >= L - 0.6 - 1e-6) filledRun = filledAsIs = true;
   }
   // The census (scripts/feedback/extras-census.ts) measures against the store's run with the rule off too.
   const storeSpans = frontGroundProbe.sink ? spansOnRun(run.parts, s0, s1, base + groundM) : undefined;
@@ -804,7 +811,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   const roomed = roomCuts.length ? { cuts: roomCuts } : {};
   // Lane shop-interiors-20261211 (shopCornerWrap.ts, `?shopCornerWrap=0` off; note 816c73b2, HEMA Kinkerstraat 313): a
   // front reaching its run's end at a corner fronts the other street's run from the corner too.
-  const spans = frontGroundOn() && !input.host ? spansOnRun(run.parts, s0, s1, base + groundM) : undefined;
+  const spans = frontGroundOn() && (!input.host || input.host.mode === 'kit') ? spansOnRun(run.parts, s0, s1, base + groundM) : undefined;
   const wrapped = (r0: { tris: SignTri[]; cut?: { e: Edge; cut: WallCut }; cuts?: Array<{ e: Edge; cut: WallCut }> }) => {
     const r = { ...r0, ...(spans ? { spans } : {}), ...(storeSpans ? { storeSpans } : {}) };
     if (!wrapOk || !shopCornerWrapOn() || front.span || front.redLight || input.host) return r;
@@ -839,7 +846,7 @@ const GROUND_TOP_TRUST_M = 1.6;
 export const GF_WALL_SLACK_M = 2.0;
 /** A run longer than the read's wall by this factor draws the front over the read's wall length only. */
 const GF_SPAN_SLACK = 1.25;
-function groundFloorFrontOn(front: NonNullable<MeshBuilding['retailFront']>, gf: GroundFloorDraw, b: MeshBuilding, run: ReturnType<typeof steppedRun<Edge>>, e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number }, base: number, groundM: number, along: number, pavementM?: number, opts?: { exact?: { s0: number; s1: number }; host?: boolean; roomTier?: 'walls' | 'rooms' }): { tris: SignTri[]; cuts?: Array<{ e: Edge; cut: WallCut }> } {
+function groundFloorFrontOn(front: NonNullable<MeshBuilding['retailFront']>, gf: GroundFloorDraw, b: MeshBuilding, run: ReturnType<typeof steppedRun<Edge>>, e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number }, base: number, groundM: number, along: number, pavementM?: number, opts?: { exact?: { s0: number; s1: number }; host?: boolean; roomTier?: 'walls' | 'rooms' }): { tris: SignTri[]; cuts?: Array<{ e: Edge; cut: WallCut }>; spans?: FrontSpan<Edge>[] } {
   const L = run.len;
   // The read's fractions are of its cut's wall (spanM); a run much longer than that (a corner block, a stepped run of
   // several fronts) draws the front over spanM around the shop's point, not stretched over the whole run.
@@ -856,7 +863,8 @@ function groundFloorFrontOn(front: NonNullable<MeshBuilding['retailFront']>, gf:
   const tris = groundFloorFrontTris(input, gf, e, s0, s1, base, base + topM);
   if (!tris.length) return { tris };
   const cuts = run.parts.filter(p => p.t1 - p.t0 > 0.05 && p.backM < 0.6).map(p => ({ e: p.e, cut: { a0: Math.max(0, (Math.max(s0, p.t0) - p.t0) / p.e.len), a1: Math.min(1, (Math.min(s1, p.t1) - p.t0) / p.e.len), z0: base - 1, z1: base + topM, other: `${b.id}:ground-floor` } }));
-  return { tris, cuts };
+  const spans = frontGroundOn() ? spansOnRun(run.parts, s0, s1, base + topM) : undefined;
+  return { tris, cuts, ...(spans ? { spans } : {}) };
 }
 
 /** Lane shop-host-fit: the unit fronts of a several-business pand (retailFrontOn); null when no unit lands on a wall. */
@@ -1323,9 +1331,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       if (shopKeep && !shopKeep[runList.indexOf(run)] && !b.recipe) b = quietShopRun(b);
       // Note 228f57ec (HEMA, Jan Pieter Heijestraat 0363100012093995): a block's long street run is not the front's shop; its
       // shop cells keep the pand's own colour, not the board's red end to end. A canal house's short front is unchanged.
-      if (b.blockAccentHex && (b.shopfront || b.shop) && runAccentHex(b, runLen(run)) !== b.accentHex) {
+      const multiUnitBlock = (b.retailFront?.units?.length ?? 0) > 1;
+      const effectiveAccent = multiUnitBlock && b.blockAccentHex ? b.blockAccentHex : runAccentHex(b, runLen(run));
+      if (b.blockAccentHex && (b.shopfront || b.shop) && effectiveAccent !== b.accentHex) {
         if (blockAccentProbe.sink && mode === 'walls') blockAccentProbe.sink(b.id, runLen(run), run.some(({ e }) => doorAllowed.has(e)));
-        b = { ...b, accentHex: runAccentHex(b, runLen(run)) };
+        b = { ...b, accentHex: effectiveAccent };
       }
       // A HouseSpec's bay count fits the street run's grid (houseSpec/decorate.ts); a street-appearance recipe keeps its own.
       const parapetSpec = b.parapetM && !b.bare && top - b.parapetM - base >= 5 ? b.parapetM : 0;
@@ -1423,12 +1433,16 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const layout = b.bare ? null : layoutRun(b.style, runLengths(run), facadeTop - base, runSeed(b, first, streetRun), base < 0.5, runScale, run.map(r => doorAllowed.has(r.e)));
       // The roof's eaves and the crown extras hang in front of the wall's top: the same storeys go under them, the plain
       // band fills the rest (eavesClearance.ts). One band per building; a recipe, a stated plan and a row keep their grid.
-      if (layout && layout.storeys > 0 && b.plainLayer !== undefined && !b.recipe && !b.specRecipe && !b.rowSeries && !eavesBand && !b.plainWalls && !b.bare) {
-        const upperM = layout.storeyM * layout.storeys;
-        // The band rides on the top storey's own uv (extendTopQuads, no triangle), so it stays under that cell's sills.
-        const bandSill = (b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))?.sill;
-        const band = Math.min(headBandM(roofEavesM, CROWN_STYLES.has(b.style), b.openings?.upper?.head ?? 0.842, upperM, layout.storeys), bandSill === undefined ? Infinity : bandCapM(bandSill, upperM, layout.storeys));
-        if (band && (upperM - band) / layout.storeys >= EAVES_MIN_STOREY_M) { layout.storeyM = (upperM - band) / layout.storeys; parapet += band; facadeTop -= band; lowered = band; }
+      if (layout && b.plainLayer !== undefined && !b.recipe && !b.specRecipe && !b.rowSeries && !eavesBand && !b.plainWalls && !b.bare) {
+        const openings = b.openings ?? (b.layers ? undefined : presetOpenings(b.id, b.style));
+        if (layout.storeys > 0) {
+          const upperM = layout.storeyM * layout.storeys;
+          const band = resolveEavesBandM(roofEavesM, CROWN_STYLES.has(b.style), openings?.upper?.head ?? 0.842, openings?.upper?.sill, upperM, layout.storeys, EAVES_MIN_STOREY_M);
+          if (band > 0) { layout.storeyM = (upperM - band) / layout.storeys; parapet += band; facadeTop -= band; lowered = band; }
+        } else if (roofEavesM > 0 && layout.groundM > 0) {
+          const band = resolveEavesBandM(roofEavesM, false, openings?.ground?.head ?? 0.842, undefined, layout.groundM, 1, EAVES_MIN_STOREY_M);
+          if (band > 0) { layout.groundM -= band; parapet += band; facadeTop -= band; lowered = band; }
+        }
       }
       if (layoutProbe.sink && layout) layoutProbe.sink(b.id, { storeys: layout.storeys, groundM: layout.groundM, storeyM: layout.storeyM, bays: units ? layout.bays : layout.bays * (b.openings?.upper?.axes.length ?? 1), street: run.some(({ e }) => doorAllowed.has(e)), lengthM: layout.lengthM, base, style: b.style, axes: b.openings?.upper?.axes.length ?? 1, recipe: !!b.recipe, fit: specBays ? (b.specRecipe?.bays || b.specRecipe?.storeys ? 'spec' : 'prior') : null, exposedM: facadeTop - base });
       if(layout&&b.recipe?.facadeAssembly==='stacked-open-balcony'&&base<.5){

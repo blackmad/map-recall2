@@ -1711,6 +1711,9 @@ class GameRouteRuntime {
           y: at._lastOffsetY - (lat - at._lastCenterLat) * 111320 * PIXELS_PER_METER,
         });
         segments.push(...CanalRecallFerry.ferrySegments(loaded.ferryNetwork, segments, project));
+        if (CanalRecallFerry.canalDockSegments && cityId === 'amsterdam') {
+          segments.push(...CanalRecallFerry.canalDockSegments(segments, project));
+        }
       }
       if (!segments.length) return { key, lat: centre.lat, lng: centre.lng, ways, segments, loaded };
       // A return visit restores the graph and surface index this device built last time for these exact segments.
@@ -1851,6 +1854,9 @@ class GameRouteRuntime {
             y: loader._lastOffsetY - (lat - loader._lastCenterLat) * 111320 * PIXELS_PER_METER,
           });
           segments.push(...CanalRecallFerry.ferrySegments(loader.ferryNetwork, segments, project));
+          if (CanalRecallFerry.canalDockSegments && this._activeCity().id === 'amsterdam') {
+            segments.push(...CanalRecallFerry.canalDockSegments(segments, project));
+          }
         }
 
         if (segments.length === 0) {

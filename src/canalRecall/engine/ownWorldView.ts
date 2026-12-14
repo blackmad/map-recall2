@@ -2047,7 +2047,10 @@ export class OwnWorldView implements WorldViewOracles {
   private surfaceAt(x: number, y: number): any {
     const vp = this.host.viewport();
     if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
-    return this.extras.pick(x, y, vp.width, vp.height, this._threeBuildings?.inspectAtScreen?.(x, y, vp.width, vp.height) ?? null);
+    const generic = this._threeBuildings?.inspectAtScreen?.(x, y, vp.width, vp.height) ?? null;
+    const tiles = (this as any)._tileBuildings?.inspectAtScreen?.(x, y, vp.width, vp.height) ?? null;
+    const base = tiles && (!generic || tiles.depth < generic.depth) ? tiles : generic;
+    return this.extras.pick(x, y, vp.width, vp.height, base);
   }
   /** A ground point on screen, viewport px, lifted with the own ground as `projectWorld` lifts it. */
   private anchorOnScreen(lngLat: [number, number]): [number, number] {

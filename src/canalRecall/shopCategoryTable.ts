@@ -25,7 +25,7 @@ function familyOf(t: RetailTemplate): PuiFamily {
   if (/^fam/.test(t)) return 'generic';
   if (t === 'redLight') return 'redLight';
   if (t === 'vacant') return 'vacant';
-  if (/^(brownBar|coffeeshop|cafe|coffeeBar|eatery|restaurant|cocktailBar|queerBar|hotel|pancake|pizza)$/.test(t)) return 'horeca';
+  if (/^(brownBar|coffeeshop|cafe|coffeeBar|eatery|restaurant|cocktailBar|queerBar|hotel|pancake|pizza|pizzeria|japanese|asian|indian|steakhouse|mexican)$/.test(t)) return 'horeca';
   if (/^(doner|toko|frites|snackbar|takeaway|fastFood|butcher|greengrocer|bakery|turkishBakery|nuts|cheese|waffle|gelato|chocolatier|deli|fishmonger|minimarket|supermarket)$/.test(t)) return 'food';
   if (/^(hairdresser|beautySalon|tattoo|cosmetics|drugstore)$/.test(t)) return 'beauty';
   if (/^(apotheek|chemist|optician|opticien|dentalClinic|veterinary|fitness|practice)$/.test(t)) return 'health';

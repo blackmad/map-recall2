@@ -59,7 +59,8 @@ test('GLSL: coherent shader includes 3D ray-box room & parallax recess with zero
   assert.ok(shader.fragmentShader.includes('tGoodsMid'));
   assert.ok(shader.fragmentShader.includes('cornerAo'));
   assert.ok(SHOP_INTERIOR_FRAGMENT_DECLS.includes('midEm'));
-  assert.ok(SHOP_INTERIOR_FRAGMENT_DECLS.includes('propMask'));
+  assert.ok(SHOP_INTERIOR_FRAGMENT_DECLS.includes('lampCount'));
+  assert.ok(!SHOP_INTERIOR_FRAGMENT_DECLS.includes('propMask'));
 });
 
 test('residential Venetian blinds: analytic slats vary vertically and fade when distant', () => {

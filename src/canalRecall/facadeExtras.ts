@@ -14,7 +14,7 @@ import type { FacadeStyle } from './genericFacades.js';
 import type { WallLayout } from './facadeLayout.js';
 import { ExtraSink, chanceFor, hash01, type ExtraContext, type FlatTri, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
 import { crownOverShopBoard, shopBoardCapTop, shopCorniceRuleOn } from './shopCornice.js';
-import { shopVerticalFloor } from './shopVerticals.js';
+import { shopSignClearFloor, shopVerticalFloor } from './shopVerticals.js';
 import { continuousShopCanopy } from './shopCanopies.js';
 import { genericStoopPlan, specStoopExtra } from './stoopExtra.js';
 import { doorStep, raisedDoor, raisedDoorDesigned, raisedDoorSpan, RAISED_DOOR_DESIGN, stoopDoorOn } from './stoopDoorStep.js';
@@ -206,6 +206,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     const x = c.f.len / 2; s.box(c.f, x - 0.1, x + 0.1, 0, 1.0, c.top - 0.6, c.top - 0.42, WOOD, true);
     s.slope(c.f, x - 0.35, x + 0.35, 0, 1.1, c.top - 0.05, c.top - 0.4, WOOD); } },
   { id: 'stoop', group: 'stoop', styles: ['canal'], p: 0.5, build: (c, s) => {
+    if (c.shopfront && c.groundLevel) return;
     // A spec-stated stoop (K-stoep #360) draws typed: flight, landing, iron balustrades (stoopExtra.ts). Where the
     // pavement has no room for it (or the budget), the three slabs below stand in, as before.
     // Stoops meet their door (stoopDoorStep.ts, `?stoopDoor=0` off): a stated stoop raises the door onto its landing;
@@ -220,6 +221,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     // under them and read as stray pickets (user 2026-10-03: "bunch of weird artifacts here too").
     if (hash01(`${c.id}:rail`) < 0.6) for (const dx of [-0.75, 0.72]) { s.box(c.f, x + dx, x + dx + 0.03, 0.1, 1.2, c.base + 0.75, c.base + 0.79, IRON); s.box(c.f, x + dx, x + dx + 0.03, 1.12, 1.16, c.base, c.base + 0.79, IRON); } } },
   { id: 'double-stoop', group: 'stoop', styles: ['canal'], p: 0.08, build: (c, s) => {
+    if (c.shopfront && c.groundLevel) return;
     const x = doorX(c); if (x == null || !c.groundLevel) return;
     if (stoopDoorOn()) { doorStep(c, s); return; }
     if (c.noStoop) return;
@@ -245,11 +247,13 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     const x = doorX(c); if (x == null) return; const z = c.base + c.layout.groundM + 0.25;
     s.box(c.f, x - 0.35, x + 0.35, 0, 0.06, z, z + 0.5, STONE); s.box(c.f, x - 0.25, x + 0.25, 0.06, 0.08, z + 0.08, z + 0.42, pickOf(['#3f6f8a', '#a8442c', '#c9a227'], hash01(c.id))); } },
   { id: 'door-pediment', group: 'door-frame', styles: ['canal'], p: 0.3, build: (c, s) => {
+    if (c.shopfront && c.groundLevel) return;
     const x = doorX(c); if (x == null) return; let z = c.base + Math.min(2.7, c.layout.groundM - 0.2);
     // doorHeadFit (default on, `?doorHeadFit=0` off): over the painted door's head, not through it (note 77f62561) nor floating half a metre over it.
     if (doorHeadFitOn()) { const h = doorHeadZ(c, 0.45); if (h == null) return; z = h; }
     s.box(c.f, x - 0.65, x + 0.65, 0, 0.18, z, z + 0.14, STONE, true); s.slope(c.f, x - 0.6, x + 0.6, 0, 0.16, z + 0.45, z + 0.14, STONE); } },
   { id: 'shutters-3d', styles: ['canal'], p: 0.3, build: (c, s, r) => {
+    if (c.shopfront && c.groundLevel) return;
     const hex = pickOf(SHUTTERS, r);
     // dressFit (wallDressFit.ts): beside the ground windows, their height, never over their glass.
     if (dressFitOn()) { groundShutters(c, s, hex); return; }
@@ -264,6 +268,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     const fit = flowerFitOn() ? windowSpans(c, 0) : null;
     for (const [i, x] of windowXs(c).slice(0, 4).entries()) { if (fit && fit.some(w => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17)); } } },
   { id: 'ground-flower-boxes', styles: ['canal', 'c19'], p: 0.2, build: (c, s, r) => {
+    if (c.shopfront && c.groundLevel) return;
     const z = c.base + 0.95;
     if (c.windowFit) { for (const [i, q] of windowPartPlan('ground-flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.22; s.box(c.f, q.a0, q.a1, 0, 0.28, t - 0.22, t, '#3a3f45', true); s.box(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.04, 0.3, t, t + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } return; }
     if (flowerFitOn()) { groundFlowerBoxesFit(c, s, r, z); return; }
@@ -310,6 +315,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     const z = c.top - 0.15; s.box(c.f, 0, c.f.len, 0, 0.3, z - 0.1, z + 0.1, STONE, true);
     for (let x = 0.4; x < c.f.len - 0.2; x += 1.1) s.box(c.f, x - 0.06, x + 0.06, 0, 0.24, z - 0.42, z - 0.1, STONE); } },
   { id: 'door-canopy', group: 'door-frame', styles: ['c19', 'school', 'postwar'], p: 0.25, build: (c, s) => {
+    if (c.shopfront && c.groundLevel) return;
     const x = doorX(c); if (x == null) return; let z = c.base + Math.min(2.6, c.layout.groundM - 0.25);
     if (doorHeadFitOn()) { const h = doorHeadZ(c, 0.06); if (h == null) return; z = h; }
     // A slim canopy over the door only (user 2026-10-03: "awful imposing extrusions on our canal house grammar"): 0.5 m out, not a 0.9 m black slab.
@@ -712,7 +718,10 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   const kept = (id: string) => !replay || replay.used.has(id);
   // shopPilaster (shopVerticals.ts, notes 62d018c1, a775e12d): on a shopfront wall a pilaster, fin or quoin stops at the
   // shop board's cap, as the crown does (shopCornice.ts). null: drawn as before.
-  const shopFloor = (id: string) => shopVerticalFloor(id, c.shopfront && c.groundLevel, shopBoardCapTop(c.base, c.layout.groundM));
+  const shopFloor = (id: string) => {
+    const cap = shopBoardCapTop(c.base, c.layout.groundM);
+    return shopVerticalFloor(id, c.shopfront && c.groundLevel, cap) ?? shopSignClearFloor(id, c.shopfront && c.groundLevel, cap);
+  };
   // One part drawn outside the loop: in a replay with the room it had with the flags at 0, placed on the drawn openings
   // and dropped if it then cuts their glass (glassKept); that room recorded.
   const part = (id: string, draw: () => void): boolean => {

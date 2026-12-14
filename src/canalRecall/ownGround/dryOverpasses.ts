@@ -37,6 +37,8 @@ export interface DryOverpassSpec {
   widthKnots: readonly (readonly [number, number])[];
   /** Bridge kit facts for `measuredDeckBody` (flat opening, brick abutments, parapets). */
   facts: BridgeFacts;
+  /** Overlapping measured/way deck ids replaced by this overpass (e.g. a partial OSM deck without `under`). */
+  replacesIds?: readonly string[];
 }
 
 const STEP_M = 0.5;
@@ -134,12 +136,15 @@ export const DRY_OVERPASSES: readonly DryOverpassSpec[] = [
       parapet: 'iron-rail',
       named: true,
     },
+    replacesIds: ['OSM7376117', 'OSM7376114', 'OSM445997919', 'OSM526583459', 'OSM616189699'],
   },
 ];
 
 const BY_ID = new Map(DRY_OVERPASSES.map(o => [o.id, o]));
+const REPLACED_IDS = new Set(DRY_OVERPASSES.flatMap(o => o.replacesIds ?? []));
 
 export const isDryOverpass = (id: string): boolean => BY_ID.has(id);
+export const isDryOverpassReplaced = (id: string): boolean => REPLACED_IDS.has(id);
 export const dryOverpassFacts = (id: string): BridgeFacts | null => BY_ID.get(id)?.facts ?? null;
 
 /** Build a `DeckProfile` for a dry overpass, re-based to the live relief at its two ends so approaches join smoothly. */

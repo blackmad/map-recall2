@@ -58,7 +58,7 @@ export const LABEL_GAP_PX = 6;
  * label for rue d'Alger - let's drop those now that we have storefront signs"). Hotels, culture, civic, landmarks and the
  * destination keep theirs. `?shopLabels=1` (or `window.__canalRecallShopLabels = true`) brings the chips back.
  */
-export const STOREFRONT_CATEGORIES: ReadonlySet<string> = new Set(['shop', 'food', 'bike']);
+export const STOREFRONT_CATEGORIES: ReadonlySet<string> = new Set(['shop', 'food', 'bike', 'cafe', 'restaurant', 'bar', 'bakery', 'retail']);
 export function shopLabelsOn(): boolean {
   const g = globalThis as { location?: { search?: string }; __canalRecallShopLabels?: unknown };
   if (typeof g.__canalRecallShopLabels === 'boolean') return g.__canalRecallShopLabels;

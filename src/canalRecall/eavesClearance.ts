@@ -42,6 +42,39 @@ export function headBandM(eavesM: number, crown: boolean, headFrac: number, uppe
   return band < EAVES_BAND_MIN_M ? 0 : Math.min(EAVES_BAND_MAX_M, band);
 }
 
+/** Minimum upper-storey height when a physical roof eave overhangs (m): shorter 2–3 storey houses still clear the roofline. */
+export const EAVES_ROOF_MIN_STOREY_M = 2.15;
+
+/**
+ * Resolve the eaves/crown band for a wall run, keeping top-storey window heads cleanly below overhanging roof eaves.
+ * Crown-only bands keep the zero-triangle `bandCapM` cap and `minStoreyM` floor; physical roof eaves (`roofEavesM > 0`)
+ * are never capped by `bandCapM` and may compress storeys down to `minRoofStoreyM` so 2–3 storey houses never clip their
+ * top windows through the roofline (feedback 25fa0994, Noordwal).
+ */
+export function resolveEavesBandM(
+  roofEavesM: number,
+  crown: boolean,
+  headFrac: number,
+  sillFrac: number | undefined,
+  upperM: number,
+  storeys: number,
+  minStoreyM = 2.5,
+  minRoofStoreyM = EAVES_ROOF_MIN_STOREY_M,
+): number {
+  if (storeys <= 0 || upperM <= 0) return 0;
+  let crownBand = crown ? headBandM(0, true, headFrac, upperM, storeys) : 0;
+  if (crownBand && sillFrac !== undefined) crownBand = Math.min(crownBand, bandCapM(sillFrac, upperM, storeys));
+  if (crownBand && (upperM - crownBand) / storeys < minStoreyM) crownBand = 0;
+
+  let roofBand = roofEavesM > 0 ? headBandM(roofEavesM, false, headFrac, upperM, storeys) : 0;
+  if (roofBand > 0) {
+    const maxSqueeze = Math.max(0, upperM - storeys * minRoofStoreyM);
+    roofBand = Math.min(roofBand, maxSqueeze);
+    if (roofBand < EAVES_BAND_MIN_M) roofBand = 0;
+  }
+  return Math.max(crownBand, roofBand);
+}
+
 /**
  * How far below `top` the roof's parts in front of these walls reach, metres (0 when none do, or less than
  * EAVES_BAND_MIN_M). A part counts when a vertex lies in front of one of the walls (0 to EAVES_REACH_M out, within its

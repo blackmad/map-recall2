@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "id": "antoni-van-leeuwenhoek",
+  "pand": "0363100012149452",
+  "brief": "scripts/landmarks/antoni-van-leeuwenhoek-brief.md",
+  "signature": [
+    "w01-269-window-shape-1",
+    "w02-179-canopy-1",
+    "w06-89-window-shape-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-269",
+      "bearing": 269,
+      "lengthM": 114.1,
+      "centre": [
+        4.8244418,
+        52.3503165
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-18-33_00319",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-269-window-shape-1",
+          "kind": "window-shape",
+          "description": "dark-framed multi-storey horizontal ribbon clinical and research wing",
+          "where": "w01-269: dark-framed multi-storey horizontal ribbon clinical and research wing",
+          "approxSizeM": [
+            100,
+            26
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-269",
+          "crop": "w01-269.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-179",
+      "bearing": 179,
+      "lengthM": 78.6,
+      "centre": [
+        4.8253838,
+        52.3494334
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-18-33_00081",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-179-canopy-1",
+          "kind": "canopy",
+          "description": "pale cream limestone hospital entrance podium along Plesmanlaan with wide glazed main lobby",
+          "where": "w02-179: pale cream limestone hospital entrance podium along Plesmanlaan with wide glazed main lobby",
+          "approxSizeM": [
+            74,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-179",
+          "crop": "w02-179.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w03-359",
+      "bearing": 359,
+      "lengthM": 54.6,
+      "centre": [
+        4.8248243,
+        52.3508336
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-359-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w03-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-359"
+        }
+      ]
+    },
+    {
+      "tag": "w04-359",
+      "bearing": 359,
+      "lengthM": 51.5,
+      "centre": [
+        4.8253016,
+        52.350573
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-359-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w04-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-359"
+        }
+      ]
+    },
+    {
+      "tag": "w05-269",
+      "bearing": 269,
+      "lengthM": 48.1,
+      "centre": [
+        4.8255309,
+        52.3508329
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-269-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w05-269: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-269"
+        }
+      ]
+    },
+    {
+      "tag": "w06-89",
+      "bearing": 89,
+      "lengthM": 39.3,
+      "centre": [
+        4.8269624,
+        52.3499462
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-02_11-44-00_01858",
+      "capturedAt": "2025-07-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-89-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w06-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w06-89",
+          "crop": "w06-89.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w07-89",
+      "bearing": 89,
+      "lengthM": 38.6,
+      "centre": [
+        4.8267928,
+        52.3502945
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-02_11-44-00_01850",
+      "capturedAt": "2025-07-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-89-window-shape-1",
+          "kind": "window-shape",
+          "description": "pale concrete and blue-teal modular hospital clinic wing under tall stepped ward tower",
+          "where": "w07-89: pale concrete and blue-teal modular hospital clinic wing under tall stepped ward tower",
+          "approxSizeM": [
+            36,
+            18
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-89",
+          "crop": "w07-89.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w08-89",
+      "bearing": 89,
+      "lengthM": 37.7,
+      "centre": [
+        4.8270153,
+        52.3496006
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-31-30_00046",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-89-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w08-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w08-89",
+          "crop": "w08-89.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w09-89",
+      "bearing": 89,
+      "lengthM": 27.8,
+      "centre": [
+        4.8261575,
+        52.3509314
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002392_pano_0005_000135",
+      "capturedAt": "2022-01-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w09-89-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w09-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w09-89",
+          "crop": "w09-89.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w10-89",
+      "bearing": 89,
+      "lengthM": 24.4,
+      "centre": [
+        4.8267807,
+        52.3506633
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-02_11-44-00_01842",
+      "capturedAt": "2025-07-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w10-89-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w10-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w10-89",
+          "crop": "w10-89.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w11-269",
+      "bearing": 269,
+      "lengthM": 23,
+      "centre": [
+        4.8249958,
+        52.3496838
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000032_pano_0000_000572",
+      "capturedAt": "2016-07-28",
+      "checked": true,
+      "items": [
+        {
+          "id": "w11-269-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w11-269: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w11-269",
+          "crop": "w11-269.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w12-271",
+      "bearing": 271,
+      "lengthM": 21.1,
+      "centre": [
+        4.8260052,
+        52.3495105
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002110_pano_0002_000114",
+      "capturedAt": "2021-04-21",
+      "checked": true,
+      "items": [
+        {
+          "id": "w12-271-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w12-271: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w12-271",
+          "crop": "w12-271.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w13-298",
+      "bearing": 298,
+      "lengthM": 20.4,
+      "centre": [
+        4.8263237,
+        52.3508997
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002392_pano_0005_000133",
+      "capturedAt": "2022-01-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w13-298-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w13-298: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w13-298",
+          "crop": "w13-298.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w14-60",
+      "bearing": 60,
+      "lengthM": 20.4,
+      "centre": [
+        4.8266538,
+        52.3509034
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002392_pano_0005_000123",
+      "capturedAt": "2022-01-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w14-60-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w14-60: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w14-60",
+          "crop": "w14-60.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w15-89",
+      "bearing": 89,
+      "lengthM": 20.2,
+      "centre": [
+        4.8246665,
+        52.3498961
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000032_pano_0000_000575",
+      "capturedAt": "2016-07-28",
+      "checked": true,
+      "items": [
+        {
+          "id": "w15-89-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w15-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w15-89",
+          "crop": "w15-89.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w16-359",
+      "bearing": 359,
+      "lengthM": 18.9,
+      "centre": [
+        4.8260152,
+        52.3510547
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-18-33_00363",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w16-359-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w16-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w16-359",
+          "crop": "w16-359.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w17-89",
+      "bearing": 89,
+      "lengthM": 18.6,
+      "centre": [
+        4.8252273,
+        52.3507547
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w17-89-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w17-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w17-89"
+        }
+      ]
+    },
+    {
+      "tag": "w18-89",
+      "bearing": 89,
+      "lengthM": 18.3,
+      "centre": [
+        4.8259579,
+        52.3495224
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002392_pano_0005_000188",
+      "capturedAt": "2022-01-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w18-89-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w18-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w18-89",
+          "crop": "w18-89.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w19-269",
+      "bearing": 269,
+      "lengthM": 17,
+      "centre": [
+        4.824805,
+        52.349503
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-18-33_00301",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w19-269-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w19-269: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w19-269",
+          "crop": "w19-269.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w20-179",
+      "bearing": 179,
+      "lengthM": 16.6,
+      "centre": [
+        4.8262982,
+        52.3493906
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-18-33_00064",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w20-179-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w20-179: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w20-179",
+          "crop": "w20-179.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w21-179",
+      "bearing": 179,
+      "lengthM": 16.6,
+      "centre": [
+        4.8267735,
+        52.3493962
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002392_pano_0005_000081",
+      "capturedAt": "2022-01-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w21-179-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w21-179: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w21-179",
+          "crop": "w21-179.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w22-359",
+      "bearing": 359,
+      "lengthM": 15.4,
+      "centre": [
+        4.8262522,
+        52.350767
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002392_pano_0005_000133",
+      "capturedAt": "2022-01-06",
+      "checked": true,
+      "items": [
+        {
+          "id": "w22-359-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w22-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w22-359",
+          "crop": "w22-359.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w23-180",
+      "bearing": 180,
+      "lengthM": 14.3,
+      "centre": [
+        4.8245646,
+        52.3498047
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-18-33_00302",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w23-180-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w23-180: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w23-180",
+          "crop": "w23-180.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w24-179",
+      "bearing": 179,
+      "lengthM": 13.5,
+      "centre": [
+        4.8250218,
+        52.3505916
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w24-179-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w24-179: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w24-179"
+        }
+      ]
+    },
+    {
+      "tag": "w25-0",
+      "bearing": 0,
+      "lengthM": 13.4,
+      "centre": [
+        4.8249011,
+        52.3495798
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000032_pano_0000_000576",
+      "capturedAt": "2016-07-28",
+      "checked": true,
+      "items": [
+        {
+          "id": "w25-0-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w25-0: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w25-0",
+          "crop": "w25-0.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w26-359",
+      "bearing": 359,
+      "lengthM": 12.9,
+      "centre": [
+        4.8256181,
+        52.3510502
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-18-33_00358",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w26-359-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w26-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w26-359",
+          "crop": "w26-359.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w27-359",
+      "bearing": 359,
+      "lengthM": 12.6,
+      "centre": [
+        4.8264863,
+        52.3509819
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-18-33_00370",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w27-359-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w27-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w27-359",
+          "crop": "w27-359.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w28-179",
+      "bearing": 179,
+      "lengthM": 11.6,
+      "centre": [
+        4.8260893,
+        52.3494166
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-18-33_00060",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w28-179-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w28-179: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w28-179",
+          "crop": "w28-179.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w29-90",
+      "bearing": 90,
+      "lengthM": 11.3,
+      "centre": [
+        4.8269473,
+        52.3504992
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-02_11-44-00_01846",
+      "capturedAt": "2025-07-02",
+      "checked": true,
+      "items": [
+        {
+          "id": "w29-90-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w29-90: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w29-90",
+          "crop": "w29-90.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w30-359",
+      "bearing": 359,
+      "lengthM": 11.2,
+      "centre": [
+        4.8257956,
+        52.3510206
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-16_13-18-33_00360",
+      "capturedAt": "2025-07-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w30-359-window-shape-1",
+          "kind": "window-shape",
+          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "where": "w30-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "approxSizeM": [
+            24,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w30-359",
+          "crop": "w30-359.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

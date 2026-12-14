@@ -9975,6 +9975,191 @@
     }
   }
 
+  // src/canalRecall/routing/roadGraph.ts
+  var CELL_LIMIT = 2 ** 25;
+
+  // src/canalRecall/ferry/network.ts
+  function connectedTerminals(origin, links) {
+    const found = /* @__PURE__ */ new Map();
+    for (const link of links) {
+      if (link.from.id === origin) found.set(link.to.id, link.to);
+      if (link.to.id === origin) found.set(link.from.id, link.from);
+    }
+    return [...found.values()];
+  }
+
+  // src/canalRecall/ferry/horizonBeacons.ts
+  var PIXELS_PER_METER3 = 3;
+  var WATER_BEACON_MAX_PX = 2200 * PIXELS_PER_METER3;
+  var WATER_BEACON_CLOSE_PX = 150 * PIXELS_PER_METER3;
+  var BIKE_DOCK_MAX_PX = 260 * PIXELS_PER_METER3;
+  var BIKE_DOCK_CLOSE_PX = 50 * PIXELS_PER_METER3;
+  var MAX_HORIZON_BEACONS = 5;
+  function normalizeAngle(a) {
+    return Math.atan2(Math.sin(a), Math.cos(a));
+  }
+  function clusterAnchor(cluster) {
+    let sx = 0, sy = 0;
+    for (const t2 of cluster) {
+      sx += t2.x;
+      sy += t2.y;
+    }
+    const first = cluster[0];
+    return {
+      x: sx / cluster.length,
+      y: sy / cluster.length,
+      name: first.name,
+      id: first.id,
+      kind: first.kind === "boat" ? "boat" : "ferry"
+    };
+  }
+  function waterDockBeacons(player, piers, links, project, viewport, maxDistancePx = WATER_BEACON_MAX_PX) {
+    const origin = player.ferryOrigin;
+    if (!origin || !piers.length) return { beacons: [], edgeHint: null };
+    const unarmed = new Set(player.ferryUnarmed || []);
+    const connected = player.ferryVessel === "boat" ? /* @__PURE__ */ new Set() : new Set(connectedTerminals(origin.id, links).map((t2) => t2.id));
+    const topMargin = viewport.topMargin ?? 92;
+    const sideMargin = viewport.sideMargin ?? 52;
+    const maxAnchorY = viewport.height - 64;
+    const candidates = [];
+    for (const cluster of piers) {
+      const armed = cluster.filter((t2) => !unarmed.has(t2.id));
+      if (!armed.length) continue;
+      const anchor = clusterAnchor(armed);
+      const distancePx = Math.hypot(anchor.x - player.x, anchor.y - player.y);
+      const primary = armed.some((t2) => connected.has(t2.id));
+      if (!primary && distancePx > maxDistancePx) continue;
+      const screen = project(anchor.x, anchor.y);
+      const inView = !!screen && !screen.offView && Number.isFinite(screen.x) && Number.isFinite(screen.y) && screen.x >= sideMargin && screen.x <= viewport.width - sideMargin && screen.y >= topMargin - 40 && screen.y <= maxAnchorY + 40;
+      candidates.push({
+        id: anchor.id,
+        name: anchor.name,
+        x: anchor.x,
+        y: anchor.y,
+        kind: anchor.kind,
+        distancePx,
+        distanceM: Math.max(1, Math.round(distancePx / PIXELS_PER_METER3)),
+        primary,
+        screen,
+        inView
+      });
+    }
+    candidates.sort((a, b) => Number(b.primary) - Number(a.primary) || a.distancePx - b.distancePx);
+    const beacons = [];
+    const minGapX = 96;
+    const horizonBandY = viewport.horizonBandY ?? Math.round(viewport.height * 0.34);
+    for (const c of candidates) {
+      if (!c.inView || !c.screen) continue;
+      if (beacons.length >= MAX_HORIZON_BEACONS) break;
+      if (beacons.some((b) => Math.abs(b.anchorX - c.screen.x) < minGapX)) continue;
+      const anchorY = Math.max(topMargin + 28, Math.min(maxAnchorY, c.screen.y));
+      const stem = c.primary ? 44 : 34;
+      const rawBadgeY = anchorY - stem;
+      const badgeY = Math.max(topMargin, Math.min(rawBadgeY, Math.max(horizonBandY, anchorY - 24)));
+      beacons.push({
+        id: c.id,
+        name: c.name,
+        distanceM: c.distanceM,
+        kind: c.kind,
+        action: "disembark",
+        primary: c.primary,
+        close: c.distancePx <= WATER_BEACON_CLOSE_PX,
+        anchorX: c.screen.x,
+        anchorY,
+        badgeY
+      });
+    }
+    let edgeHint = null;
+    const offscreenTarget = (!beacons.length ? candidates[0] : candidates.find((c) => c.primary && !c.inView)) ?? null;
+    if (offscreenTarget && !offscreenTarget.inView) {
+      const bearing = Math.atan2(offscreenTarget.y - player.y, offscreenTarget.x - player.x);
+      const delta = normalizeAngle(bearing - player.angle);
+      edgeHint = {
+        side: delta >= 0 ? "right" : "left",
+        name: offscreenTarget.name,
+        distanceM: offscreenTarget.distanceM,
+        kind: offscreenTarget.kind,
+        primary: offscreenTarget.primary
+      };
+    }
+    return { beacons, edgeHint };
+  }
+  function bikeDockBeacons(player, piers, project, viewport, maxDistancePx = BIKE_DOCK_MAX_PX) {
+    const topMargin = viewport.topMargin ?? 84;
+    const sideMargin = viewport.sideMargin ?? 48;
+    const maxAnchorY = viewport.height - 64;
+    const hits = [];
+    for (const cluster of piers) {
+      const boatStops = cluster.filter((t2) => t2.kind === "boat");
+      if (!boatStops.length) continue;
+      const anchor = clusterAnchor(boatStops);
+      const distancePx = Math.hypot(anchor.x - player.x, anchor.y - player.y);
+      if (distancePx > maxDistancePx) continue;
+      const screen = project(anchor.x, anchor.y);
+      if (!screen || screen.offView || !Number.isFinite(screen.x) || !Number.isFinite(screen.y)) continue;
+      if (screen.x < sideMargin || screen.x > viewport.width - sideMargin) continue;
+      if (screen.y < topMargin - 20 || screen.y > maxAnchorY + 20) continue;
+      const anchorY = Math.max(topMargin + 24, Math.min(maxAnchorY, screen.y));
+      hits.push({
+        distancePx,
+        beacon: {
+          id: anchor.id,
+          name: anchor.name,
+          distanceM: Math.max(1, Math.round(distancePx / PIXELS_PER_METER3)),
+          kind: "boat",
+          action: "board-boat",
+          primary: false,
+          close: distancePx <= BIKE_DOCK_CLOSE_PX,
+          anchorX: screen.x,
+          anchorY,
+          badgeY: Math.max(topMargin, anchorY - 32)
+        }
+      });
+    }
+    hits.sort((a, b) => a.distancePx - b.distancePx);
+    const out = [];
+    for (const h of hits) {
+      if (out.length >= 3) break;
+      if (out.some((b) => Math.abs(b.anchorX - h.beacon.anchorX) < 92)) continue;
+      out.push(h.beacon);
+    }
+    return out;
+  }
+
+  // src/canalRecall/ferry/pierEdge.ts
+  var PIER_CLUSTER_RADIUS = 80 * 3;
+  var PIER_EDGE_EXTENSION = 20 * 3;
+  var PIER_EDGE_REACH = 6 * 3;
+  var PIER_EDGE_WATER_AHEAD = 15 * 3;
+  var MIN_AXIS_SPAN = 10 * 3;
+  var MAX_AXIS_NORMAL_COS = Math.cos(50 * Math.PI / 180);
+  function pierClusters(terminals, radius = PIER_CLUSTER_RADIUS) {
+    const clusters = [];
+    for (const t2 of terminals) {
+      const joined = clusters.filter((c) => c.some((o) => Math.hypot(o.x - t2.x, o.y - t2.y) <= radius));
+      const merged = [t2, ...joined.flat()];
+      for (const c of joined) clusters.splice(clusters.indexOf(c), 1);
+      clusters.push(merged);
+    }
+    return clusters;
+  }
+
+  // src/canalRecall/ferry/travel.ts
+  var BOARD_HEADING_TOLERANCE = 60 * Math.PI / 180;
+  function ferryLinksOf(track) {
+    return track._ferryLinks ||= track.segments.flatMap((s) => s.ferryLink ? [s.ferryLink] : []);
+  }
+  function ferryAccessesOf(track) {
+    return track._ferryAccesses ||= track.segments.filter(
+      (s) => (s.type === "ferry-access" || s.type === "canal-dock") && s.ferryTerminal
+    );
+  }
+  function ferryPiersOf(track) {
+    return track._ferryPiers ||= pierClusters(ferryAccessesOf(track).map((s) => s.ferryTerminal));
+  }
+  var LAUNCH_SWEEP = 120 * Math.PI / 180;
+  var GRAZE_TURN = 4 * Math.PI / 180;
+
   // src/canalRecall/labels/sightlineOcclusion.ts
   var SIGHTLINE_CELL_M = 40;
   var SIGHTLINE_CLEARANCE_M = 0.75;
@@ -11731,9 +11916,10 @@
       const ctx = this.ctx;
       const layout = this._hudRects();
       const top = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10 : 72;
-      const title = `Ferry from ${player.ferryOrigin.name}`;
+      const isCanalBoat = player.ferryVessel === "boat";
+      const title = isCanalBoat ? `Canalboat from ${player.ferryOrigin.name}` : `Ferry from ${player.ferryOrigin.name}`;
       const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
-      const destination = near ? `${near.name} pier ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer onto it to dock` : `Dock at ${player.ferryDestinations || "the connected terminal"} or any ferry pier`;
+      const destination = near ? `${near.name} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike` : isCanalBoat ? "Steer to any canal dock or ferry pier to return to your bike" : `Dock at ${player.ferryDestinations || "the connected terminal"} or any ferry pier`;
       ctx.save();
       ctx.font = "600 15px sans-serif";
       const width = Math.min(CANVAS_W - 24, Math.max(ctx.measureText(title).width, ctx.measureText(destination).width) + 28);
@@ -11744,6 +11930,119 @@
       ctx.fillText(title, CANVAS_W / 2, top + 20, width - 16);
       ctx.font = "13px sans-serif";
       ctx.fillText(destination, CANVAS_W / 2, top + 39, width - 16);
+      ctx.restore();
+    }
+    /**
+     * Horizon & shoreline docking beacons:
+     * - Aboard a ferry or canalboat (both routed and Free Ride): clear shoreline
+     *   markers on the horizon showing where you can dock and turn back into a bike,
+     *   plus an edge chevron when the landing pier is off-axis.
+     * - On a bike: nearby canalboat dock markers within ~260 m so riders can spot
+     *   where to switch into a canalboat.
+     */
+    _renderWaterDockBeacons(player, showMiniMap) {
+      const track = this.track;
+      if (!track || !Array.isArray(track.segments)) return;
+      const piers = ferryPiersOf(track);
+      if (!piers.length) return;
+      const layout = this._hudRects();
+      const hudBottom = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 14 : 78;
+      const topMargin = player.ferryOrigin && !this.freeRide ? hudBottom + 60 : hudBottom + 12;
+      const viewport = {
+        width: CANVAS_W,
+        height: CANVAS_H,
+        topMargin,
+        sideMargin: 54,
+        horizonBandY: Math.round(CANVAS_H * 0.34)
+      };
+      const project = (x, y) => this.camera.worldToScreen(x, y);
+      let beacons = [];
+      let edgeHint = null;
+      if (player.ferryOrigin) {
+        const result = waterDockBeacons(player, piers, ferryLinksOf(track), project, viewport);
+        beacons = result.beacons;
+        edgeHint = result.edgeHint;
+      } else if (isCar(this.travelMode)) {
+        beacons = bikeDockBeacons(player, piers, project, viewport);
+      } else {
+        return;
+      }
+      if (!beacons.length && !edgeHint) return;
+      const formatDist = (m) => m >= 1e3 ? `${(m / 1e3).toFixed(1)} km` : `${m} m`;
+      const drawPill = (x, y, w, h, r) => {
+        const ctx2 = this.ctx;
+        ctx2.beginPath();
+        ctx2.roundRect(x, y, w, h, r);
+      };
+      const ctx = this.ctx;
+      ctx.save();
+      for (const b of beacons) {
+        const strong = b.primary || b.close;
+        const isBoard = b.action === "board-boat";
+        const icon = isBoard ? "\u26F5" : "\u{1F6B2}";
+        const label = `${icon} ${b.name} \xB7 ${formatDist(b.distanceM)}`;
+        ctx.font = strong ? "700 13px sans-serif" : "600 12px sans-serif";
+        const textW = ctx.measureText(label).width;
+        const padX = 11;
+        const pillW = Math.min(240, textW + padX * 2);
+        const pillH = strong ? 26 : 24;
+        const pillX = Math.max(12, Math.min(CANVAS_W - pillW - 12, b.anchorX - pillW / 2));
+        const pillY = b.badgeY - pillH / 2;
+        const fill2 = isBoard ? b.close ? "#185b73" : "rgba(24, 72, 92, 0.90)" : strong ? "#1d4f60" : "rgba(243, 236, 221, 0.94)";
+        const border = isBoard ? "#f3ecdd" : strong ? "#f3ecdd" : "#243a47";
+        const textColor = isBoard || strong ? "#fffaf0" : "#1d3240";
+        ctx.strokeStyle = strong || isBoard ? "rgba(255, 250, 240, 0.92)" : "rgba(36, 58, 71, 0.72)";
+        ctx.lineWidth = strong ? 2.5 : 1.75;
+        ctx.beginPath();
+        ctx.moveTo(b.anchorX, pillY + pillH);
+        ctx.lineTo(b.anchorX, b.anchorY);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(b.anchorX, b.anchorY, b.close ? 6 : 4, 0, Math.PI * 2);
+        ctx.fillStyle = fill2;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = border;
+        ctx.stroke();
+        ctx.shadowColor = "rgba(12, 24, 34, 0.28)";
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+        drawPill(pillX, pillY, pillW, pillH, pillH / 2);
+        ctx.fillStyle = fill2;
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.lineWidth = strong ? 2 : 1.25;
+        ctx.strokeStyle = border;
+        ctx.stroke();
+        ctx.fillStyle = textColor;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+      }
+      if (edgeHint) {
+        const arrow = edgeHint.side === "left" ? "\u25C0 " : " \u25B6";
+        const core = `\u{1F6B2} ${edgeHint.name} \xB7 ${formatDist(edgeHint.distanceM)}`;
+        const label = edgeHint.side === "left" ? `${arrow}${core}` : `${core}${arrow}`;
+        ctx.font = "700 13px sans-serif";
+        const pillW = Math.min(250, ctx.measureText(label).width + 22);
+        const pillH = 28;
+        const pillX = edgeHint.side === "left" ? 14 : CANVAS_W - pillW - 14;
+        const pillY = Math.max(topMargin + 12, Math.min(CANVAS_H * 0.42, CANVAS_H - 120));
+        ctx.shadowColor = "rgba(12, 24, 34, 0.32)";
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 2;
+        drawPill(pillX, pillY, pillW, pillH, pillH / 2);
+        ctx.fillStyle = "#1d4f60";
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#f3ecdd";
+        ctx.stroke();
+        ctx.fillStyle = "#fffaf0";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+      }
       ctx.restore();
     }
     /**
@@ -11847,8 +12146,11 @@
       this.vectorMap.sync(this.camera, this.osmLoader, this.canvas);
       this.vectorMap.setFerryTerminals?.(this.track, this.osmLoader);
       const pitched = isPitchedView(this.viewMode);
-      const byFerry = !!player.ferryOrigin;
-      const byBoat = isBoat(this.travelMode);
+      const byWaterCraft = !!player.ferryOrigin;
+      const byCanalBoat = byWaterCraft && player.ferryVessel === "boat";
+      const byFerry = byWaterCraft && !byCanalBoat;
+      const boatMode = isBoat(this.travelMode);
+      const byBoat = boatMode || byCanalBoat;
       const byTransit = isTransit(this.travelMode);
       const showBike = !byBoat && !byTransit && !byFerry;
       this.vectorMap.setPlayerBike(
@@ -11875,7 +12177,7 @@
       const litSegment = this.quizPromptName ? this.quizPromptSegmentIndex : reveal?.segmentIndex ?? -1;
       const litPoint = this.quizPromptName ? this.quizPromptPointIndex : reveal?.pointIndex ?? 0;
       const draped = !!this.vectorMap.ownGroundDrapesOverlays?.();
-      if (!free && (!byBoat || draped)) {
+      if (!free && (!boatMode || draped)) {
         this.vectorMap.setStreetHighlights(
           this.track,
           this.osmLoader,
@@ -11885,12 +12187,12 @@
           this.routeOptions.line ? this._liveRoutePath || this.routePath : null
         );
       }
-      if (!byBoat) {
+      if (!boatMode) {
         const stamp = this._answerStamp && this.raceTime < this._answerStamp.until ? this._answerStamp : null;
         this.vectorMap.setAnsweredStreetName?.(this.track, this.osmLoader, stamp, player);
       }
       if (!free) this.renderer.drawTrack(this.camera, this.track);
-      if (byBoat && !draped) {
+      if (boatMode && !draped) {
         this.renderer.drawQuestionFeature(
           this.camera,
           this.track,
@@ -11965,7 +12267,8 @@
       this._syncHudLayout();
       const teaching = this._teachingGate();
       const showMiniMap = canShowMiniMap(this.showMiniMap, teaching);
-      if (byFerry) this._renderFerryNotice(player, showMiniMap);
+      if (byWaterCraft) this._renderFerryNotice(player, showMiniMap);
+      this._renderWaterDockBeacons(player, showMiniMap);
       const roadName = isTransit(this.travelMode) ? this.track.getRoadName(player.x, player.y, player.angle) : this._routeQuestionRoadName(player.angle);
       let visibleRouteName = "";
       let routeAnswerHidden = false;

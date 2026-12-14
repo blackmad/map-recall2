@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "id": "oba-reigersbos",
+  "pand": "0363100012073560",
+  "brief": "scripts/landmarks/oba-reigersbos-brief.md",
+  "signature": [
+    "w04-260-canopy-1",
+    "w05-250-window-shape-1",
+    "w06-255-colonnade-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-75",
+      "bearing": 75,
+      "lengthM": 55.8,
+      "centre": [
+        4.976536,
+        52.29595
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7315120208-000089_pano_0000_006228",
+      "capturedAt": "2016-06-21",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-75-window-shape-1",
+          "kind": "window-shape",
+          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
+          "where": "wall w01-75 (undefined)",
+          "approxSizeM": [
+            56,
+            17
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w02-345",
+      "bearing": 345,
+      "lengthM": 37.9,
+      "centre": [
+        4.976352,
+        52.2963135
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001224_pano_0001_001874",
+      "capturedAt": "2019-06-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-345-window-shape-1",
+          "kind": "window-shape",
+          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
+          "where": "wall w02-345 (undefined)",
+          "approxSizeM": [
+            38,
+            17
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w03-165",
+      "bearing": 165,
+      "lengthM": 29,
+      "centre": [
+        4.9766335,
+        52.296226
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-165-window-shape-1",
+          "kind": "window-shape",
+          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
+          "where": "wall w03-165 (undefined)",
+          "approxSizeM": [
+            29,
+            17
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w04-260",
+      "bearing": 260,
+      "lengthM": 23.8,
+      "centre": [
+        4.9760905,
+        52.296137
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-12_13-25-57_00264",
+      "capturedAt": "2025-09-12",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-260-canopy-1",
+          "kind": "canopy",
+          "description": "Curved dark anthracite retail canopy over light-blue steel storefronts beneath 4-storey white curved modernist slab",
+          "where": "west plaza front",
+          "approxSizeM": [
+            24,
+            17
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w05-250",
+      "bearing": 250,
+      "lengthM": 23.7,
+      "centre": [
+        4.9762505,
+        52.295777
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-12_13-25-57_00255",
+      "capturedAt": "2025-09-12",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-250-window-shape-1",
+          "kind": "window-shape",
+          "description": "Curved 4-storey white modernist slab with horizontal ribbon glazing above dark-fascia retail plaza podium",
+          "where": "west-southwest plaza front",
+          "approxSizeM": [
+            24,
+            17
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w06-255",
+      "bearing": 255,
+      "lengthM": 17.9,
+      "centre": [
+        4.9761565,
+        52.2959545
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-12_13-25-57_00260",
+      "capturedAt": "2025-09-12",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-255-colonnade-1",
+          "kind": "colonnade",
+          "description": "Twin semicircular arched barrel-vault cutouts rising above the curved retail plaza canopy on cylindrical concrete columns",
+          "where": "central west plaza arcade",
+          "approxSizeM": [
+            18,
+            20
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w07-165",
+      "bearing": 165,
+      "lengthM": 14.8,
+      "centre": [
+        4.976539,
+        52.2956885
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002163_pano_0000_010443",
+      "capturedAt": "2021-06-09",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-165-window-shape-1",
+          "kind": "window-shape",
+          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
+          "where": "wall w07-165 (undefined)",
+          "approxSizeM": [
+            15,
+            17
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w08-164",
+      "bearing": 164,
+      "lengthM": 5.1,
+      "centre": [
+        4.9763965,
+        52.2956675
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-12_13-25-57_00247",
+      "capturedAt": "2025-09-12",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-164-window-shape-1",
+          "kind": "window-shape",
+          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
+          "where": "wall w08-164 (undefined)",
+          "approxSizeM": [
+            5,
+            17
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w09-339",
+      "bearing": 339,
+      "lengthM": 4.9,
+      "centre": [
+        4.9767335,
+        52.29642
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001224_pano_0001_001879",
+      "capturedAt": "2019-06-17",
+      "checked": true,
+      "items": [
+        {
+          "id": "w09-339-window-shape-1",
+          "kind": "window-shape",
+          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
+          "where": "wall w09-339 (undefined)",
+          "approxSizeM": [
+            5,
+            17
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

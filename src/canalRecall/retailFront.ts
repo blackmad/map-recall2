@@ -29,7 +29,7 @@ import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
-import { frontCoplanarOn } from './shopProps/flags.js';
+import { frontCoplanarOn, shopUpgradesOn } from './shopProps/flags.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
 
 export type V3 = [number, number, number];
@@ -138,9 +138,9 @@ export class Builder {
     }
   }
   /** A panel carrying a texture rect (u0, v0, u1, v1) of `layer` (the logo layer). */
-  textured(a0: number, a1: number, o: number, z0: number, z1: number, layer: number, r: readonly [number, number, number, number], tint = '#ffffff'): void {
+  textured(a0: number, a1: number, o: number, z0: number, z1: number, layer: number, r: readonly [number, number, number, number], tint = '#ffffff', lit = true): void {
     const first = this.out.length;
-    this.panel(a0, a1, o, z0, z1, tint, true);
+    this.panel(a0, a1, o, z0, z1, tint, lit);
     for (const t of this.out.slice(first)) {
       t.layer = layer;
       t.uv = t.p.map(q => { const a = (q[0] - this.e.x0) * this.e.ux + (q[1] - this.e.y0) * this.e.uy; return [r[0] + (r[2] - r[0]) * (a - a0) / (a1 - a0), r[1] + (r[3] - r[1]) * (q[2] - z0) / (z1 - z0)] as [number, number]; });
@@ -156,15 +156,15 @@ export class Builder {
     if (bottom) this.face([P(a0, o0, z0), P(a1, o0, z0), P(a1, o1, z0), P(a0, o1, z0)], [0, 0, -1], hex, lit);
   }
   /** Round 3c + Storefronts 2.0: a horizontal member with baked vertex AO on its underside soffit (0.68x). */
-  slab(a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, hex: string, seen: 'top' | 'bottom', ends = false, lit?: boolean): void {
+  slab(a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, hex: string, seen: 'top' | 'bottom', ends: boolean | { start?: boolean; end?: boolean } = false, lit?: boolean): void {
     const P = this.P.bind(this), N = this.N.bind(this);
     this.face([P(a0, o1, z0), P(a1, o1, z0), P(a1, o1, z1), P(a0, o1, z1)], N(0, 1, 0), hex, lit);
     const z = seen === 'top' ? z1 : z0;
     this.face([P(a0, o0, z), P(a1, o0, z), P(a1, o1, z), P(a0, o1, z)], [0, 0, seen === 'top' ? 1 : -1], hex, lit, seen === 'bottom' ? 0.68 : 1);
-    if (ends) {
-      this.face([P(a0, o0, z0), P(a0, o1, z0), P(a0, o1, z1), P(a0, o0, z1)], N(-1, 0, 0), hex, lit, 0.88);
-      this.face([P(a1, o0, z0), P(a1, o1, z0), P(a1, o1, z1), P(a1, o0, z1)], N(1, 0, 0), hex, lit, 0.88);
-    }
+    const endStart = typeof ends === 'boolean' ? ends : !!ends.start;
+    const endEnd = typeof ends === 'boolean' ? ends : !!ends.end;
+    if (endStart) this.face([P(a0, o0, z0), P(a0, o1, z0), P(a0, o1, z1), P(a0, o0, z1)], N(-1, 0, 0), hex, lit, 0.88);
+    if (endEnd) this.face([P(a1, o0, z0), P(a1, o1, z0), P(a1, o1, z1), P(a1, o0, z1)], N(1, 0, 0), hex, lit, 0.88);
   }
   /** A slim upright (mullion, post, pier): its front and both ends with subtle side AO. */
   fin(a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, hex: string): void {
@@ -223,18 +223,19 @@ export class Builder {
     const w = (q.a1 - q.a0) * h, n = this.N(side, 0, 0), right: V3 = [-n[1], n[0], 0];
     const pts = [this.P(a, oMid - w / 2, zMid - h / 2), this.P(a, oMid + w / 2, zMid - h / 2), this.P(a, oMid + w / 2, zMid + h / 2), this.P(a, oMid - w / 2, zMid + h / 2)];
     const first = this.out.length;
-    this.face(pts, n, hex, lit);
+    const wc = wordColours(hex, accent);
+    this.face(pts, n, wc.hex, lit);
     const ref = this.P(a, oMid, zMid), r = q.rect;
     for (const t of this.out.slice(first)) {
-      t.layer = layer; t.accentHex = accent;
+      t.layer = layer; t.accentHex = wc.accentHex;
       t.uv = t.p.map(p => [r[0] + (r[2] - r[0]) * (((p[0] - ref[0]) * right[0] + (p[1] - ref[1]) * right[1]) / w + 0.5), r[1] + (r[3] - r[1]) * ((p[2] - zMid) / h + 0.5)] as [number, number]);
     }
   }
   /** The word centred on [a0, a1] at height zMid, letters at most `maxH` m tall, from the logo layer's lettering cell
    *  (retailLogos.ts glyphLayout); the shortest form that fits at legible size (fitWord), else nothing: a plain board. Returns the lettering's extent along the wall (null: none drawn). */
-  word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }): [number, number] | null {
+  word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }, keepFullMultiWord = false): [number, number] | null {
     if (this.far || (layer === undefined && !face)) return null;
-    const fit = fitWord(text, a1 - a0, maxH, face?.face);
+    const fit = fitWord(text, a1 - a0, maxH, face?.face, keepFullMultiWord ? { keepFullMultiWord: true } : undefined);
     if (!fit) return null;
     const { quads, width } = face ? typeLayout(face.face, fit.text) : glyphLayout(fit.text), h = fit.heightM, w0 = (a0 + a1) / 2 - (width * h) / 2;
     if (face) layer = face.layer;
@@ -258,6 +259,12 @@ export class Builder {
  * 2.6 css px at the first-person lens (72 deg, 900 px) from 12 m. A name that cannot reach it is not lettered at all.
  */
 export const MIN_LETTER_H = 0.35;
+/**
+ * Lane fb-shop-extent-20261213 (notes f0863d66 Lunchroom Wilhelmina, 5e3c2e7f Checkpoint Charlie): a multi-word
+ * business name may scale down to 0.24 m (still ~18 cm caps, realistic on a 4-5 m Dutch shopfront) before dropping
+ * trailing words, avoiding aggressive truncation like "LUNCHROOM" instead of "LUNCHROOM WILHELMINA".
+ */
+export const MIN_MULTIWORD_LETTER_H = 0.24;
 /** The tallest letter quad: caps 0.36 m on the 0.6 m board. */
 export const MAX_LETTER_H = 0.5;
 /** A stem's width as a share of the letter quad's height (Helvetica Neue Bold at the atlas's size). */
@@ -266,16 +273,27 @@ export const LETTER_STEM = 0.142;
 export const strokePx = (m: number, distM = 12, vfovDeg = 72, heightPx = 900) => m * (heightPx / 2 / Math.tan(vfovDeg * Math.PI / 360)) / distM;
 
 /**
- * The lettering a fascia `availM` wide draws: the whole text if it fits at a letter height of at least MIN_LETTER_H,
- * else the longest leading run of whole words that does, else null (a plain board: broken letters read worse than none).
+ * The lettering a fascia `availM` wide draws: the whole text if it fits at a letter height of at least MIN_LETTER_H
+ * (or MIN_MULTIWORD_LETTER_H for a multi-word full name before truncating words), else the longest leading run of whole
+ * words that fits at MIN_LETTER_H, else null (a plain board: broken letters read worse than none).
  */
-/** The smallest letter quad a face draws (its caps as tall as the bold sans's at MIN_LETTER_H). */
-export const minLetterH = (face?: TypeFace) => (face ? MIN_LETTER_H * 0.725 / capShare(face) : MIN_LETTER_H);
-export function fitWord(text: string, availM: number, maxH: number, face?: TypeFace): { text: string; heightM: number; widthM: number } | null {
+/** The smallest letter quad a face draws (its caps as tall as the bold sans's at `baseH`). */
+export const minLetterH = (face?: TypeFace, baseH = MIN_LETTER_H) => (face ? baseH * 0.725 / capShare(face) : baseH);
+export function fitWord(text: string, availM: number, maxH: number, face?: TypeFace, opts?: { keepFullMultiWord?: boolean }): { text: string; heightM: number; widthM: number } | null {
   const words = text.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return null;
   // Lane retail-real: a face's quad is its whole row (ascender to descender), so its minimum keeps the same cap height
   // as the bold sans at MIN_LETTER_H (caps 0.725 of that quad).
   const minH = minLetterH(face);
+  if (opts?.keepFullMultiWord && words.length > 1) {
+    // Allow full multi-word names (e.g. "LUNCHROOM WILHELMINA", "CHECKPOINT CHARLIE") down to MIN_MULTIWORD_LETTER_H
+    // on narrow 4-5 m Dutch shopfronts before dropping trailing words.
+    const full = words.join(' '), fullLayout = face ? typeLayout(face, full) : glyphLayout(full);
+    if (fullLayout.quads.length && fullLayout.width > 0) {
+      const h = Math.min(maxH, availM / fullLayout.width);
+      if (h >= minLetterH(face, MIN_MULTIWORD_LETTER_H) - 1e-9) return { text: full, heightM: h, widthM: fullLayout.width * h };
+    }
+  }
   for (let k = words.length; k >= 1; k--) {
     const t = words.slice(0, k).join(' '), { quads, width } = face ? typeLayout(face, t) : glyphLayout(t);
     if (!quads.length || width <= 0) continue;
@@ -724,7 +742,108 @@ export function calibrateFasciaHex(hex: string): string {
 }
 
 /** Heritage shopfront templates that use a classic curved Dutch markies awning instead of a straight uitvalscherm. */
-const MARKIES_TEMPLATES = new Set<string>(['brownBar', 'bakery', 'cheese', 'florist', 'boutique', 'books', 'pancake', 'eatery', 'cafe']);
+const MARKIES_TEMPLATES = new Set<string>([
+  'brownBar', 'bakery', 'cheese', 'florist', 'boutique', 'books', 'pancake', 'eatery', 'cafe',
+  'pizzeria', 'indian', 'wineShop', 'chocolatier', 'deli', 'jeweller',
+]);
+
+const MENUKAST_TEMPLATES = new Set<string>([
+  'eatery', 'restaurant', 'pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican',
+  'pancake', 'coffeeBar', 'brownBar', 'cocktailBar', 'queerBar', 'hotel',
+]);
+const SCONCE_TEMPLATES = new Set<string>([
+  'eatery', 'restaurant', 'pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican',
+  'pancake', 'coffeeBar', 'brownBar', 'cocktailBar', 'bakery', 'boutique', 'books', 'jeweller',
+  'wineShop', 'chocolatier', 'deli', 'hotel',
+]);
+const CURTAIN_TEMPLATES = new Set<string>(['eatery', 'restaurant', 'cafe', 'coffeeBar', 'brownBar', 'pizzeria', 'indian', 'pancake']);
+const FROSTED_BAND_TEMPLATES = new Set<string>(['office', 'practice', 'dentalClinic', 'veterinary', 'beautySalon']);
+const TILED_RISER_TEMPLATES = new Set<string>([
+  'bakery', 'turkishBakery', 'deli', 'fishmonger', 'butcher', 'cheese', 'pizzeria', 'eatery',
+  'cafe', 'coffeeBar', 'brownBar', 'chocolatier', 'gelato', 'pancake',
+]);
+const TILE_RISER_HEXES = ['#1f3e32', '#5c2428', '#d8cfbe', '#223850', '#38463a'] as const;
+
+/** Wall-mounted illuminated menukast (menu display box) beside a restaurant or café entrance. */
+function drawMenukast(b: Builder, door: { a0: number; a1: number } | null, s0: number, s1: number, base: number, frame: string): void {
+  if (!door || b.far) return;
+  const w = 0.42, gap = 0.14;
+  // Prefer the wider side beside the door, staying inside the front span.
+  const leftSpace = door.a0 - s0 - FRONT.postM, rightSpace = s1 - FRONT.postM - door.a1;
+  let m0: number | null = null;
+  if (rightSpace >= w + gap && rightSpace >= leftSpace) m0 = door.a1 + gap;
+  else if (leftSpace >= w + gap) m0 = door.a0 - gap - w;
+  if (m0 === null) return;
+  const m1 = m0 + w, z0 = base + 1.18, z1 = base + 1.72;
+  b.box(m0, m1, FRONT.frameOutM - 0.02, FRONT.frameOutM + 0.055, z0, z1, shadeHex(frame, 0.85), false, true);
+  // Warm lit cream menu sheet inside the slim dark/brass bezel
+  b.panel(m0 + 0.04, m1 - 0.04, FRONT.frameOutM + 0.059, z0 + 0.045, z1 - 0.045, '#f4ebd8', true);
+  // Subtle dark header bar on the menu card
+  b.panel(m0 + 0.06, m1 - 0.06, FRONT.frameOutM + 0.062, z1 - 0.12, z1 - 0.075, '#3a322c');
+}
+
+/** Slim gooseneck / bracket fascia sconce lights over warm/historic signboards (6 tris per sconce). */
+function drawFasciaSconces(b: Builder, pieces: readonly [number, number][], top: number, frame: string): void {
+  if (b.far) return;
+  const armHex = shadeHex(frame, 0.72);
+  for (const [p0, p1] of pieces) {
+    const span = p1 - p0;
+    if (span < 2.2) continue;
+    const count = span >= 6.5 ? 3 : 2;
+    for (let i = 0; i < count; i++) {
+      const a = p0 + ((i + 0.5) / count) * span;
+      // Top arm strip from fascia cap out to lamp head (2 tris)
+      b.face([b.P(a - 0.015, FRONT.fasciaOutM, top + 0.05), b.P(a + 0.015, FRONT.fasciaOutM, top + 0.05), b.P(a + 0.015, FRONT.capOutM + 0.24, top + 0.05), b.P(a - 0.015, FRONT.capOutM + 0.24, top + 0.05)], [0, 0, 1], armHex);
+      // Downward lamp shade front (2 tris) + warm lit glow strip (2 tris)
+      b.panel(a - 0.055, a + 0.055, FRONT.capOutM + 0.24, top - 0.03, top + 0.05, armHex);
+      b.panel(a - 0.04, a + 0.04, FRONT.capOutM + 0.244, top - 0.03, top + 0.005, '#ffe0a0', true);
+    }
+  }
+}
+
+/** Window dressing & privacy layers: Japanese noren, Dutch café curtains (vitrage), or frosted lower privacy band. */
+function drawWindowDressing(b: Builder, tpl: string, c0: number, c1: number, zr: number, head: number, seed: string): void {
+  if (b.far) return;
+  const h = head - zr;
+  if (h < 0.8 || c1 - c0 < 0.6) return;
+  const o = FRONT.contentOutM + 0.022;
+  if (tpl === 'japanese') {
+    // Dark-indigo noren half-curtain valance split into crisp panels across the top of the glass
+    const norenH = Math.min(0.46, h * 0.24), panels = Math.max(2, Math.floor((c1 - c0) / 0.55)), pw = (c1 - c0) / panels;
+    const norenHex = hash01(`${seed}:noren`) < 0.65 ? '#223048' : '#3a2628';
+    for (let k = 0; k < panels; k++) {
+      b.panel(c0 + k * pw + 0.025, c0 + (k + 1) * pw - 0.025, o, head - norenH, head - 0.02, norenHex, false, 0.88);
+    }
+    return;
+  }
+  if (FROSTED_BAND_TEMPLATES.has(tpl)) {
+    // Soft etched/frosted lower privacy film on offices, clinics, practices, salons
+    const bandH = h * 0.38;
+    b.panel(c0 + 0.02, c1 - 0.02, o, zr + 0.02, zr + bandH, '#d8dcd9', false, 0.9);
+    b.panel(c0 + 0.02, c1 - 0.02, o + 0.004, zr + bandH - 0.025, zr + bandH, '#eef1ee', false, 0.95);
+    return;
+  }
+  if (CURTAIN_TEMPLATES.has(tpl) && hash01(`${seed}:curtain`) < 0.45) {
+    // Classic half-height Dutch café curtain (vitrage) with brass rail
+    const curH = h * 0.28;
+    const hex = tpl === 'indian' ? '#7a242c' : '#e8e0cf';
+    b.panel(c0 + 0.02, c1 - 0.02, o, zr + 0.02, zr + curH, hex, false, 0.86);
+    b.panel(c0 + 0.02, c1 - 0.02, o + 0.004, zr + curH - 0.015, zr + curH + 0.015, '#c8a248', false, 0.92);
+  }
+}
+
+/** Glazed ceramic tile stall riser accent on ~35% of classic food & hospitality puis. */
+function drawTiledRiser(b: Builder, tpl: string, c0: number, c1: number, base: number, zr: number, riserOut: number, seed: string): boolean {
+  if (b.far || !TILED_RISER_TEMPLATES.has(tpl) || hash01(`${seed}:tileRiser`) >= 0.35) return false;
+  const tileHex = TILE_RISER_HEXES[Math.floor(hash01(`${seed}:tileHex`) * TILE_RISER_HEXES.length)];
+  const plinthH = Math.min(0.11, (zr - base) * 0.25);
+  b.panel(c0, c1, riserOut, base, base + plinthH, '#2c2a28', false, 0.84);
+  b.panel(c0, c1, riserOut, base + plinthH, zr, tileHex, false, 0.92);
+  // Subtle grout line mid-riser so the ceramic courses catch the light
+  const mid = base + plinthH + (zr - base - plinthH) * 0.5;
+  b.panel(c0, c1, riserOut + 0.004, mid - 0.008, mid + 0.008, shadeHex(tileHex, 0.72), false, 0.8);
+  return true;
+}
 
 /**
  * Storefronts 2.0: clean architectural glazing fallback when parallax `shopRoom` is absent.
@@ -789,7 +908,7 @@ const hexOf = (n: number): string => '#' + n.toString(16).padStart(6, '0');
 /** Feedback cause 9 (lane shop-interiors, `?oneRoom=0` off; notes 8d1956d8, d9561067, 8318be3f, 06bc9b79): the bays of
  *  one front share one room: a bay's shell reaches halfway across a mullion gap to its roomed neighbour and draws no
  *  side wall there; every prop stands behind the glass plane (ROOM_PROP_BACK_M). */
-export const ROOM_JOIN_GAP_M = 0.8;
+export const ROOM_JOIN_GAP_M = 1.8;
 const ROOM_PROP_BACK_M = -0.08;
 export function oneRoomOn(): boolean {
   const g = globalThis as { __canalRecallOneRoom?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -954,10 +1073,18 @@ export const BLADE_STATS = { kept: 0, moved: 0, dropped: 0 };
 export function templateBladeAt(prefer: 'start' | 'end', s0: number, s1: number, span: RetailFrontInput['span'], word: [number, number] | null, on = BLADE_CLEAR.on()): number | null {
   const ends = { start: s0 + 0.3, end: s1 - 0.3 };
   if (!on) return ends[prefer];
-  const free = (k: 'start' | 'end') => !(k === 'start' ? span?.joinStart : span?.joinEnd) && !(word && ends[k] > word[0] - 0.15 && ends[k] < word[1] + 0.15);
-  const k = free(prefer) ? prefer : free(prefer === 'start' ? 'end' : 'start') ? (prefer === 'start' ? 'end' : 'start') : null;
-  BLADE_STATS[k === null ? 'dropped' : k === prefer ? 'kept' : 'moved']++;
-  return k === null ? null : ends[k];
+  const pier = Math.min(0.14, (s1 - s0) * 0.1);
+  const pierEnds = { start: s0 + pier, end: s1 - pier };
+  const clear = (x: number) => !(word && x > word[0] - 0.15 && x < word[1] + 0.15);
+  const freeAt = (k: 'start' | 'end', pos: Record<'start' | 'end', number>) => !(k === 'start' ? span?.joinStart : span?.joinEnd) && clear(pos[k]);
+  const other: 'start' | 'end' = prefer === 'start' ? 'end' : 'start';
+  const pick = freeAt(prefer, ends) ? { k: prefer, x: ends[prefer] }
+    : freeAt(other, ends) ? { k: other, x: ends[other] }
+    : freeAt(prefer, pierEnds) ? { k: prefer, x: pierEnds[prefer] }
+    : freeAt(other, pierEnds) ? { k: other, x: pierEnds[other] }
+    : null;
+  BLADE_STATS[pick === null ? 'dropped' : pick.k === prefer ? 'kept' : 'moved']++;
+  return pick === null ? null : pick.x;
 }
 export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boolean {
   return look.word === 'name' && !input.word?.trim() && !input.logo && !input.chain && !input.board && !input.span && look.board !== 'frame' && look.mount !== 'wall';
@@ -982,7 +1109,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   b.far = far;
   // Lane retail-fit round 5: a historic pui draws its own front (or only its name) in the template's place.
   if (input.host) { historicPuiFront(b, input.host, input, s0, s1, base, base + Math.min(Math.max(2.8, groundM), 4.6), retailDoor(input, s0, s1)); return b.out; }
-  const top = base + Math.min(Math.max(2.8, groundM), 4.6) - FRONT.fasciaGapM, bottom = top - FRONT.fasciaM;
+  // Clamp storefront top height below the 2nd-floor window sill line (groundM) so low ground storeys never cover upper sills.
+  const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), 4.6);
+  const top = base + effGroundM - FRONT.fasciaGapM, bottom = top - FRONT.fasciaM;
   // Lane retail-real (coordinator 2026-11-15): a red-light front is lane R's window-front part (groundParts/
   // redLightFront.ts: glazed doors in a cream frame, kick panels, curtains, a lit red tube on the head), with no pui
   // fascia, riser or recessed door; `?retailReal=0` keeps round n's redGlow box.
@@ -1010,7 +1139,12 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Lane r25-h (spanDoors.ts): a span member's street door: the board, cap and bead stop either side of its bay.
   const sd = input.spanDoor, pieces = frontPieces(s0, s1, sd && [sd.a0, sd.a1]);
   const unnamed = noEmptyBoardOn() && unnamedBoard(input, look);
-  for (const [p0, p1] of pieces) {
+  for (const [pi, [p0, p1]] of pieces.entries()) {
+    // Lane fb-shop-extent-20261213 (note 769be519 Wiel tot Wiel): at a span join end, suppress interior fascia end-caps
+    // and cornice overhang so adjacent pands form one seamless continuous fascia run without vertical seams or z-fighting.
+    const joinL = !!input.span?.joinStart && pi === 0;
+    const joinR = !!input.span?.joinEnd && pi === pieces.length - 1;
+    const cap0 = joinL ? p0 : p0 - 0.04, cap1 = joinR ? p1 : p1 + 0.04;
     if (onWall) {
       // Storefronts 2.0: architectural stone/lintel band + subtle pin-mount backing bar behind wall-mounted channel letters (FEBO, HEMA).
       b.slab(p0, p1, 0.005, 0.04, bottom, top, shadeHex(wallHex, 0.94), 'bottom', false);
@@ -1018,11 +1152,11 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     } else if (unnamed) {
       // `?noEmptyBoard=1` (note 4c8f913e): no name to letter, no board: the cap closes the pui's head instead, and the
       // band above it is plain wall, flush, so the shop cell's painted fascia behind (in the board's colour) is covered.
-      b.slab(p0 - 0.04, p1 + 0.04, 0.01, FRONT.capOutM, bottom, bottom + FRONT.capM, cap, 'bottom');
-      b.slab(p0 - 0.04, p1 + 0.04, 0.005, 0.02, bottom + FRONT.capM, top + FRONT.capM, wallHex, 'bottom', false);
+      b.slab(cap0, cap1, 0.01, FRONT.capOutM, bottom, bottom + FRONT.capM, cap, 'bottom');
+      b.slab(cap0, cap1, 0.005, 0.02, bottom + FRONT.capM, top + FRONT.capM, wallHex, 'bottom', false);
     } else {
-      b.slab(p0, p1, 0.01, FRONT.fasciaOutM, bottom, top, board, 'bottom', true, look.lit);
-      b.slab(p0 - 0.04, p1 + 0.04, 0.01, FRONT.capOutM, top, top + FRONT.capM, cap, 'bottom');
+      b.slab(p0, p1, 0.01, FRONT.fasciaOutM, bottom, top, board, 'bottom', { start: !joinL, end: !joinR }, look.lit);
+      b.slab(cap0, cap1, 0.01, FRONT.capOutM, top, top + FRONT.capM, cap, 'bottom');
     }
     b.slab(p0, p1, 0.01, FRONT.fasciaOutM - 0.02, puiTop, bottom, frame, 'bottom');
   }
@@ -1037,7 +1171,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // The lettering this front draws on its board, along the wall (note 6a5d75e4: the blade keeps out of it, templateBladeAt).
   let drawnWord: [number, number] | null = null;
   if (onWall && word && availW > 0.4) {
-    drawnWord = b.word(word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, 0.04 + FRONT.letterOutM, FRONT.fasciaM - 0.08, look.letters, shadeHex(wallHex, 0.94), look.lit, input.letters);
+    drawnWord = b.word(word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, 0.04 + FRONT.letterOutM, FRONT.fasciaM - 0.08, look.letters, shadeHex(wallHex, 0.94), look.lit, input.letters, undefined, !!input.ownWord);
   } else if (input.logo && input.span?.word !== null && availW > 0.3) {
     const box = (input.goods !== undefined || input.chain !== undefined) && input.logo.aspect < 1.6, chainBox = box && input.chain !== undefined;
     const hM = chainBox ? FRONT.fasciaM - 0.08 : box ? 0.85 : input.chain ? FRONT.fasciaM - 0.1 : FRONT.fasciaM - 0.12;
@@ -1048,11 +1182,11 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     const wM = Math.min(availW, hM * aspect), actualH = wM / aspect, mid = (w0 + w1) / 2;
     const z0 = (top + bottom) / 2 - actualH / 2;
     // `?signFlush=1` (signFlush.ts logoTint): a chain page's ground texels take the quad's tint, the board.
-    b.textured(mid - wM / 2, mid + wM / 2, FRONT.fasciaOutM + FRONT.letterOutM + (box ? 0.025 : 0), z0, z0 + actualH, input.logo.layer, input.logo.rect, logoTint(board));
+    b.textured(mid - wM / 2, mid + wM / 2, FRONT.fasciaOutM + FRONT.letterOutM + (box ? 0.025 : 0), z0, z0 + actualH, input.logo.layer, input.logo.rect, logoTint(board), look.lit);
     drawnWord = [mid - wM / 2, mid + wM / 2];
   } else if (word && !look.glassWord && availW > 0.4) {
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
-    drawnWord = b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face);
+    drawnWord = b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, w0 + safeInset, w1 - safeInset, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.08 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face, !!input.ownWord);
   }
   if (input.signOnly) return b.out;
   const windows = look.content === 'redGlow';
@@ -1095,7 +1229,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     if (windows) { content(b, look, c0, c1, zr, puiTop - FRONT.headGapM, seed); continue; }
     const panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM))), pw = (c1 - c0) / panes;
     const room3d = !!input.rooms?.includes(bay) && shop3dInteriorsOn(), room = room3d || !!input.rooms?.includes(bay) && !!props?.inside;
-    b.panel(c0, c1, props?.inside && !room ? INSIDE.riserOutM : 0.04, base, zr, riser, false, 0.92);
+    const riserOut = props?.inside && !room ? INSIDE.riserOutM : 0.04;
+    if (!shopUpgradesOn() || !drawTiledRiser(b, input.template, c0, c1, base, zr, riserOut, input.seed)) {
+      b.panel(c0, c1, riserOut, base, zr, riser, false, 0.92);
+    }
     b.slab(c0 - 0.02, c1 + 0.02, 0.01, FRONT.sillOutM + 0.02, zr - 0.05, zr, frame, 'top');
     if (room3d && input.roomTier === 'walls') {
       // The near-room tier: the bay keeps its pane (goods over a dark backing that closes the cut) until the rooms chunk
@@ -1122,6 +1259,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     }
     // Storefronts 2.0: 3D mullions with side returns in near mode (skip in far mode for 12-tri coarse budget).
     if (!far) for (let k = 1; k < panes; k++) { const a = c0 + k * pw; b.fin(a - FRONT.mullionM / 2, a + FRONT.mullionM / 2, FRONT.contentOutM, FRONT.frameOutM - 0.03, zr, puiTop, frame); }
+    // Generic storefront upgrades: noren / café curtains / frosted lower privacy bands behind mullions.
+    if (shopUpgradesOn() && !far) drawWindowDressing(b, input.template, c0, c1, zr, head, seed);
     // Transom lights carry their own glazing bars (two per pane) on cafés and small-paned fronts.
     if (hasLights && look.paneM && !far) for (let k = 0; k < panes; k++) for (const t of [1 / 3, 2 / 3]) { const a = c0 + (k + t) * pw; b.panel(a - 0.02, a + 0.02, 0.055, head + FRONT.transomM, puiTop, frame); }
   }
@@ -1137,12 +1276,24 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     }
   }
   const bladeAt = look.blade ? templateBladeAt(door && door.a0 < (s0 + s1) / 2 ? 'start' : 'end', s0, s1, input.span, drawnWord) : null;
+  if (shopUpgradesOn() && !far && !windows) {
+    if (MENUKAST_TEMPLATES.has(input.template)) drawMenukast(b, door, s0, s1, base, frame);
+    if (!onWall && !unnamed && SCONCE_TEMPLATES.has(input.template)) drawFasciaSconces(b, pieces, top, frame);
+  }
   if (look.blade && bladeAt !== null) {
     const at = bladeAt;
-    const [z0, z1] = templateBladeBand(top);
-    b.box(at - 0.025, at + 0.025, 0.05, 0.65, z1, z1 + TEMPLATE_BLADE.bracketM, '#2a2a2a', false, true);
-    b.box(at - 0.045, at + 0.045, 0.16, 0.68, z0, z1, calibrateFasciaHex(look.blade), look.lit, true);
-    if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.047, side, 0.42, (z0 + z1) / 2, 0.42, input.letters, look.bladeInk ?? '#d0101b', calibrateFasciaHex(look.blade), look.lit);
+    let [z0, z1] = templateBladeBand(top);
+    // Keep perpendicular blade sign clear of the awning hood/slope below the fascia.
+    if (awning && z0 < bottom + 0.02) {
+      const shift = bottom + 0.02 - z0;
+      z0 += shift;
+      z1 = Math.min(top + FRONT.capM - TEMPLATE_BLADE.bracketM, z1 + shift);
+    }
+    if (z1 - z0 >= 0.3) {
+      b.box(at - 0.025, at + 0.025, 0.05, 0.65, z1, z1 + TEMPLATE_BLADE.bracketM, '#2a2a2a', false, true);
+      b.box(at - 0.045, at + 0.045, 0.16, 0.68, z0, z1, calibrateFasciaHex(look.blade), look.lit, true);
+      if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.047, side, 0.42, (z0 + z1) / 2, Math.min(0.42, (z1 - z0) * 0.76), input.letters, look.bladeInk ?? '#d0101b', calibrateFasciaHex(look.blade), look.lit);
+    }
   }
   if (props?.outside) {
     const runs = pieces.flatMap(([p0, p1]) => door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + 0.1, door.a0 - 0.32], [door.a1 + 0.32, p1 - 0.1]] : [[p0 + 0.1, p1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
@@ -1439,7 +1590,8 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
         if (zr - o.z0 > 0.05) bb.panel(c0, c1, props?.inside ? INSIDE.riserOutM : 0.015, o.z0, zr, shadeHex(frame, 1.12));
         const room3d = !!input.gfRooms && look.content !== 'redGlow' && shop3dInteriorsOn(), from = bb.out.length;
         if (room3d && input.roomTier !== 'walls') {
-          shopRoom3d(bb, input, c0, c1, o.z0, glassTop, i * 4 + bay, undefined, roomDepthOf(input, c0, c1));
+          const shell = oneRoomOn() ? roomShell(segs, k => (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
+          shopRoom3d(bb, input, c0, c1, o.z0, glassTop, i * 4 + bay, shell, roomDepthOf(input, shell?.r0 ?? c0, shell?.r1 ?? c1));
           if (roomGlassOn()) roomGlazing(bb, c0, c1, zr, glassTop, `${seed}:gf`, frame);
           for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'room';
         } else if (look.content === 'redGlow') content(bb, look, c0, c1, zr, glassTop - FRONT.headGapM, seed);
@@ -1473,56 +1625,84 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
   // The sign outside the openings: a fascia band over them, letters on the wall, a lightbox.
   const sg = signIdx !== undefined ? ops[signIdx] : undefined;
   const crownTop = Math.max(...ops.map(o => o.crown));
+  let drawnWord: [number, number] | null = null;
   if (gf.sign.kind === 'fascia' && !gf.fascia.inOpening) {
     const h = Math.min(gf.fascia.heightM ?? FRONT.fasciaM, 1.0), z1 = top - 0.08, z0 = Math.max(crownTop + 0.04, z1 - h);
     if (z1 - z0 >= 0.25) {
       // Lane shops-ride-review (note 8d7fa6e3): the board's ends stand GF_END_CLEAR_M past the end piers' sides, which
       // shared their plane and flickered in dotted lines up the front's two outer posts.
       b.slab(s0 - GF_END_CLEAR_M, s1 + GF_END_CLEAR_M, 0.01, FRONT.fasciaOutM, z0, z1, boardHex, 'bottom', true, look.lit);
-      letterBoard(b, input, look, word, s0 + 0.1, s1 - 0.1, z0, z1, FRONT.fasciaOutM + FRONT.letterOutM, ink, boardHex);
+      drawnWord = letterBoard(b, input, look, word, s0 + 0.1, s1 - 0.1, z0, z1, FRONT.fasciaOutM + FRONT.letterOutM, ink, boardHex);
     }
   } else if (gf.sign.kind === 'wall-letters' && sg && word) {
     const z0 = sg.crown + 0.08, z1 = top - 0.08;
-    if (z1 - z0 >= 0.3) b.word(word, sg.a0, sg.a1, (z0 + z1) / 2, FRONT.letterOutM + 0.01, Math.min(0.7, z1 - z0 - 0.04), look.letters === boardHex ? ink : look.letters, finish, look.lit, input.letters);
+    if (z1 - z0 >= 0.3) drawnWord = b.word(word, sg.a0, sg.a1, (z0 + z1) / 2, FRONT.letterOutM + 0.01, Math.min(0.7, z1 - z0 - 0.04), look.letters === boardHex ? ink : look.letters, finish, look.lit, input.letters);
   } else if (gf.sign.kind === 'lightbox' && sg) {
     const z0 = sg.crown + 0.06, z1 = Math.min(top - 0.06, z0 + 0.8);
     if (z1 - z0 >= 0.3) {
       if (input.logo) {
         const hM = z1 - z0, wM = Math.min(sg.a1 - sg.a0, hM * input.logo.aspect), mid = (sg.a0 + sg.a1) / 2;
-        b.textured(mid - wM / 2, mid + wM / 2, 0.12, z0, z0 + wM / input.logo.aspect, input.logo.layer, input.logo.rect, logoTint(boardHex));
+        b.textured(mid - wM / 2, mid + wM / 2, 0.12, z0, z0 + wM / input.logo.aspect, input.logo.layer, input.logo.rect, logoTint(boardHex), look.lit);
+        drawnWord = [mid - wM / 2, mid + wM / 2];
       } else {
         const mid = (sg.a0 + sg.a1) / 2, wM = Math.min(sg.a1 - sg.a0, 3);
         b.box(mid - wM / 2, mid + wM / 2, 0, 0.12, z0, z1, boardHex, look.lit, true);
-        letterBoard(b, input, look, word, mid - wM / 2, mid + wM / 2, z0, z1, 0.12 + FRONT.letterOutM, ink, boardHex);
+        drawnWord = letterBoard(b, input, look, word, mid - wM / 2, mid + wM / 2, z0, z1, 0.12 + FRONT.letterOutM, ink, boardHex);
       }
     }
   }
   if (gf.sign.blade || look.blade) {
-    const firstPier = gf.piers.map(p => [s0 + p.a0 * W, s0 + p.a1 * W]).find(([p0, p1]) => p1 - p0 >= 0.15) ?? [s0, s0 + 0.3];
-    const at = (firstPier[0] + firstPier[1]) / 2, z = Math.min(top - 0.3, Math.max(base + 2.6, (sg?.spring ?? base + 3) - 0.2));
-    const hex = look.blade ?? boardHex;
-    b.box(at - 0.03, at + 0.03, 0.05, 0.85, z + 0.35, z + 0.4, '#2a2a2a', false, true);
-    b.box(at - 0.05, at + 0.05, 0.25, 0.8, z - 0.25, z + 0.35, hex, look.lit, true);
-    if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.052, side, 0.52, z + 0.05, 0.44, input.letters, look.bladeInk ?? '#d0101b', hex, look.lit);
+    const piers = gf.piers.map(p => [s0 + p.a0 * W, s0 + p.a1 * W] as [number, number]).filter(([p0, p1]) => p1 - p0 >= 0.15);
+    const clearOfWord = (a: number) => !drawnWord || a <= drawnWord[0] - 0.2 || a >= drawnWord[1] + 0.2;
+    const clearPier = piers.find(([p0, p1]) => clearOfWord((p0 + p1) / 2));
+    const at = clearPier ? (clearPier[0] + clearPier[1]) / 2 : templateBladeAt('start', s0, s1, input.span, drawnWord);
+    if (at !== null) {
+      const z = Math.min(top - 0.3, Math.max(base + 2.6, (sg?.spring ?? base + 3) - 0.2));
+      const hex = look.blade ?? boardHex;
+      b.box(at - 0.03, at + 0.03, 0.05, 0.85, z + 0.35, z + 0.4, '#2a2a2a', false, true);
+      b.box(at - 0.05, at + 0.05, 0.25, 0.8, z - 0.25, z + 0.35, hex, look.lit, true);
+      if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.052, side, 0.52, z + 0.05, 0.44, input.letters, look.bladeInk ?? '#d0101b', hex, look.lit);
+    }
   }
-  // On the pavement: the template's props in front of each shop opening, else its pavement goods along the front.
+  // On the pavement: the template's props in front of each shop opening (clear of doors and sized to the pavement depth), else its pavement goods along the front.
   if (props?.outside) {
-    const runs = shops.map(({ o }) => [o.a0 + 0.1, o.a1 - 0.1] as [number, number]).filter(([r0, r1]) => r1 - r0 > 0.5);
+    const rawRuns = shops.map(({ o }) => [o.a0 + 0.1, o.a1 - 0.1] as [number, number]);
+    const runs = clearDoorRuns(rawRuns, doors);
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
     const pave = base + propPavementLift();
-    b.put(outsideProps(props, runs, input.seed), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
+    b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
   } else pavement(b, look, s0, s1, base + propPavementLift(), input.seed);
   return [...b.out, ...bb.out];
 }
 
+/** Subtract door clear-zones (`[d0 - padM, d1 + padM]`) from pavement prop runs so parked bikes and displays never block a doorway. */
+export function clearDoorRuns(raw: readonly (readonly [number, number])[], doors: readonly (readonly [number, number])[], padM = 0.32, minRunM = 0.5): Array<[number, number]> {
+  let runs: Array<[number, number]> = raw.map(([a, b]) => [a, b]);
+  for (const [d0, d1] of doors) {
+    const c0 = d0 - padM, c1 = d1 + padM;
+    runs = runs.flatMap(([r0, r1]) => {
+      if (c1 <= r0 || c0 >= r1) return [[r0, r1] as [number, number]];
+      const out: Array<[number, number]> = [];
+      if (c0 > r0) out.push([r0, c0]);
+      if (c1 < r1) out.push([c1, r1]);
+      return out;
+    });
+  }
+  return runs.filter(([r0, r1]) => r1 - r0 > minRunM);
+}
+
 /** A logo or the name on a board over [a0, a1] x [z0, z1] at `o` out (the chain's logo when it has one). */
-function letterBoard(b: Builder, input: RetailFrontInput, look: TemplateLook, word: string | undefined, a0: number, a1: number, z0: number, z1: number, o: number, ink: string, board: string): void {
+function letterBoard(b: Builder, input: RetailFrontInput, look: TemplateLook, word: string | undefined, a0: number, a1: number, z0: number, z1: number, o: number, ink: string, board: string): [number, number] | null {
   const h = z1 - z0;
   if (input.logo) {
     const hM = Math.min(h - 0.06, 0.9), wM = Math.min(a1 - a0 - 0.1, hM * input.logo.aspect), mid = (a0 + a1) / 2;
-    if (wM > 0.1) b.textured(mid - wM / 2, mid + wM / 2, o, (z0 + z1) / 2 - wM / input.logo.aspect / 2, (z0 + z1) / 2 + wM / input.logo.aspect / 2, input.logo.layer, input.logo.rect, logoTint(board));
+    if (wM > 0.1) {
+      b.textured(mid - wM / 2, mid + wM / 2, o, (z0 + z1) / 2 - wM / input.logo.aspect / 2, (z0 + z1) / 2 + wM / input.logo.aspect / 2, input.logo.layer, input.logo.rect, logoTint(board), look.lit);
+      return [mid - wM / 2, mid + wM / 2];
+    }
   } else if (word) {
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
-    b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, a0 + 0.1, a1 - 0.1, (z0 + z1) / 2, o, Math.min(face ? h - 0.04 : MAX_LETTER_H, h - 0.04), ink, board, look.lit, input.letters, face);
+    return b.word(face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word, a0 + 0.1, a1 - 0.1, (z0 + z1) / 2, o, Math.min(face ? h - 0.04 : MAX_LETTER_H, h - 0.04), ink, board, look.lit, input.letters, face);
   }
+  return null;
 }

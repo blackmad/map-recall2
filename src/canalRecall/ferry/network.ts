@@ -2,7 +2,8 @@ import type { TransitNetwork } from '../transit/network';
 import { appendRoadGraph, type RoadGraph } from '../routing/roadGraph';
 
 export type Point = { x: number; y: number };
-export type Terminal = Point & { id: string; name: string; land: Point };
+export type VesselKind = 'ferry' | 'boat';
+export type Terminal = Point & { id: string; name: string; land: Point; kind?: VesselKind };
 export type FerryLink = { id: string; ref: string; from: Terminal; to: Terminal; points: Point[] };
 /**
  * Ferry and terminal-access segments carry an empty `name`: a name on a
@@ -17,7 +18,7 @@ export function nearestOnLand(point: Point, segments: readonly Segment[]): Point
   // of garbage at each ride start (iPhone start memory, 2026-11-27). Same arithmetic, same answer.
   let bx = point.x, by = point.y, bd = Infinity;
   for (const segment of segments) {
-    if (segment.type === 'ferry') continue;
+    if (segment.type === 'ferry' || segment.type === 'ferry-access' || segment.type === 'canal-dock') continue;
     const pts = segment.points;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i];

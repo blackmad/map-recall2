@@ -176,6 +176,12 @@ export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts
       if (i > 0 && j < n - 1 && j - i + 1 < THROUGH_SOLID_M) for (let k = i; k <= j; k++) onF[k] = false;
       i = j + 1;
     }
+    // Centre and width on the fietspad first, so mouth bridging can check the actual chord between C[a - 1] and C[b + 1].
+    const C: Vec2[] = new Array(n), W = new Float64Array(n);
+    for (let i = 0; i < n; i++) if (onF[i]) {
+      const [lo, hi] = span[i]!, c = (lo + hi) / 2, nx = -S[i].d[1], ny = S[i].d[0];
+      C[i] = [S[i].p[0] + nx * c, S[i].p[1] + ny * c]; W[i] = hi - lo;
+    }
     // Runs off the fietspad: a mouth when bridged, else the strip ends there.
     const inStrip = onF.slice();
     for (let i = 0; i < n;) {
@@ -198,18 +204,21 @@ export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts
       // side street's mouth ends the strip: the lane meets the crossing's own marking there.
       if (crossing) { stats.ends.crossing++; continue; }
       if (carriage * STRIP_STEP_M > THROUGH_MAX_M) { stats.ends.long++; continue; }
-      const da = S[a - 1].d, db = S[b + 1].d;
+      const da = a >= 2 && onF[a - 2] ? S[a - 2].d : S[a - 1].d;
+      const db = b + 2 < n && onF[b + 2] ? S[b + 2].d : S[b + 1].d;
       if (da[0] * db[0] + da[1] * db[1] < cosMax) { stats.ends.bent++; continue; }
+      // Also check the actual bridged chord between the two fietspad centres so parallel but laterally offset lanes
+      // never sweep diagonally across the carriageway.
+      const cdx = C[b + 1][0] - C[a - 1][0], cdy = C[b + 1][1] - C[a - 1][1], cl = Math.hypot(cdx, cdy);
+      if (cl > 1e-4) {
+        const chx = cdx / cl, chy = cdy / cl;
+        if (chx * da[0] + chy * da[1] < cosMax || chx * db[0] + chy * db[1] < cosMax) { stats.ends.bent++; continue; }
+      }
       if (owned >= STRIP_OWNED_SHARE * (b - a + 1)) { stats.ends.owned++; continue; }
       for (let k = a; k <= b; k++) inStrip[k] = true;
       stats.mouths++; stats.mouthMetres += len;
     }
-    // Centre and width per station: the fietspad's on it, carried straight across a mouth.
-    const C: Vec2[] = new Array(n), W = new Float64Array(n);
-    for (let i = 0; i < n; i++) if (onF[i]) {
-      const [lo, hi] = span[i]!, c = (lo + hi) / 2, nx = -S[i].d[1], ny = S[i].d[0];
-      C[i] = [S[i].p[0] + nx * c, S[i].p[1] + ny * c]; W[i] = hi - lo;
-    }
+    // Carry centre and width straight across each bridged mouth.
     for (let i = 0; i < n;) {
       if (!inStrip[i] || onF[i]) { i++; continue; }
       let j = i; while (j + 1 < n && inStrip[j + 1] && !onF[j + 1]) j++;
@@ -224,10 +233,11 @@ export function planLaneStrips(ways: readonly LocalWay[], index: RoadIndex, opts
       if ((b - a) * STRIP_STEP_M < STRIP_MIN_M) continue;
       const pts: Vec2[] = [], wid: number[] = [], lift: number[] = [];
       for (let k = a; k <= b; k++) {
+        // Symmetric window tapers to 0 at the ends so k = a + 1 / b - 1 stay centred instead of jumping longitudinally.
+        const h = Math.min(STRIP_SMOOTH, k - a, b - k);
         let sx = 0, sy = 0, c = 0;
-        for (let q = Math.max(a, k - STRIP_SMOOTH); q <= Math.min(b, k + STRIP_SMOOTH); q++) { sx += C[q][0]; sy += C[q][1]; c++; }
-        // The ends stay put (a strip ends on the fietspad's own centre).
-        pts.push(k === a || k === b ? C[k] : [sx / c, sy / c]);
+        for (let q = k - h; q <= k + h; q++) { sx += C[q][0]; sy += C[q][1]; c++; }
+        pts.push([sx / c, sy / c]);
         const ws: number[] = [];
         for (let q = Math.max(a, k - STRIP_WIDTH_HALF); q <= Math.min(b, k + STRIP_WIDTH_HALF); q++) ws.push(W[q]);
         ws.sort((x, y) => x - y);

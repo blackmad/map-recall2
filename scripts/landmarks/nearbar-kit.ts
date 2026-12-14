@@ -183,9 +183,15 @@ export const GL: Record<string, string[]> = {
   '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
   '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
 };
-/** Letters as solid pixel runs in a wall frame; back face at `out`. `pxY` (default px) stretches the glyphs vertically. Returns total width. */
+/** Letters as solid pixel runs in a wall frame (or crisp sticker-label quads when `b.sign` is provided); back face at `out`. `pxY` (default px) stretches the glyphs vertically. Returns total width. */
 export function letters(b: BuildingTools, f: Frame, text: string, t: number, y: number, out: number, px: number, d: number, colour: Col, pxY = px) {
-  const total = ([...text].length * 6 - 1) * px; let u = t - total / 2;
+  const total = ([...text].length * 6 - 1) * px;
+  if (typeof b.sign === 'function' && pxY === px) {
+    const angle = Math.atan2(f.n[0], f.n[1]);
+    b.sign(text, f.origin[0] + f.tangent[0] * t + f.n[0] * out, y, f.origin[1] + f.tangent[1] * t + f.n[1] * out, px, colour as never, total, angle);
+    return total;
+  }
+  let u = t - total / 2;
   for (const ch of text) {
     const rows = GL[ch];
     for (let j = 0; j < rows.length; j++) {

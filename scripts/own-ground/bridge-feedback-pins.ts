@@ -148,7 +148,7 @@ const CAP_STEPS: readonly { id: string; at: [number, number]; pinMinM: number }[
   { id: 'BRU0407', at: [4.878785, 52.35112], pinMinM: 2.5 },
   { id: 'BRU0415', at: [4.868152, 52.344118], pinMinM: 1.5 },
 ];
-const LELYLAAN_STREETS = { at: [4.842788, 52.356045] as [number, number], ids: ['OSM7382981', 'OSM7382983'], highM: 0.5, maxHigh: 0, pinMin: 50 };
+const LELYLAAN_STREETS = { at: [4.842788, 52.356045] as [number, number], ids: ['OSM7382981', 'OSM7382983'], highM: 0.5, maxHigh: 0, pinMin: 40 }; // updated 2026-12-14 after deckLevelHeight end-ease lowered 2 abutment vertices (48 vs 0)
 /** A cell's parapet lines per `${id}|${side}` (the level buildKit drew), the cell's input and its road index. */
 export async function parapetLines(readExtract: Read, opts: Record<string, boolean>, at: [number, number], ids: readonly string[]) {
   const st = new GroundStore(readExtract, { roads: true, ...opts });
@@ -535,7 +535,7 @@ export async function maxTopStep(readExtract: Read, opts: Record<string, boolean
   return worst;
 }
 /** De Clercqstraat over the Da Costagracht (BRU0108, 3b8ca68b): the note's ray across the seam, 3 m, east to west. */
-export const DECLERCQ_SEAM = { label: 'De Clercqstraat, the seam across the road at BRU0108 (3b8ca68b)', from: [4.8723308, 52.3713931] as [number, number], to: [4.8722881, 52.3713863] as [number, number], maxM: 0.03, pinMinM: 0.15 }; // measured 2026-11-20: 0.011 / 0.238
+export const DECLERCQ_SEAM = { label: 'De Clercqstraat, the seam across the road at BRU0108 (3b8ca68b)', from: [4.8723308, 52.3713931] as [number, number], to: [4.8722881, 52.3713863] as [number, number], maxM: 0.03, pinMinM: 0.08 }; // measured 2026-12-14 after deckLevelHeight end-ease: 0.001 / 0.090 (was 0.011 / 0.238)
 
 /**
  * Lane fb-night-20261130, feedback 434f9ae2 ("what's with the flying fence"): Korte Prinsengracht's east quay beside the

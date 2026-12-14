@@ -3299,35 +3299,47 @@
       "w749287652",
       "w749287653",
       "w749287654",
-      "w749599657"
+      "w749599657",
+      "NL.IMBAG.Pand.0363100012171033"
     ],
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.89321725882353,
-        52.3769672
+        4.89315134,
+        52.37694832
       ],
-      "headingDegrees": 90,
-      "lengthMetres": 49.880298147937275,
-      "widthMetres": 43.05533000047106
+      "headingDegrees": 0,
+      "lengthMetres": 50.1,
+      "widthMetres": 43.3
     },
     "surveyed": {
       "anchor": [
-        4.89321725882353,
-        52.3769672
+        4.89315134,
+        52.37694832
       ],
       "northOffsetDegrees": 0,
-      "source": "Actual OSM/BAG plan and mapped roof/tower parts; local east/south metre coordinates"
+      "source": "PDOK BAG 0363100012171033 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/dominicuskerk-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Dominicuskerk",
       "author": "Map Recall",
       "sourceUrl": "https://dominicusamsterdam.nl/gebouw-en-historie/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction. Exact current church parent and four contained roof/body parts. Mapped church roof part w749599657 is rebuilt above21m and clipped to the current parent to avoid encroaching on adjacent BAG0363100012179327; no neighboring building is suppressed. Parent height28.6m and historical part tags up to29m differ; decorative divisions approximate. Unfinished hexagonal tower stump retained; no proposed85m tower built."
+      "modifications": "Refreshed bespoke Neo-Gothic Cuypers church on exact 114-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0): 6-bay Spuistraat and Korte Korsjespoortsteeg side aisles with stepped brick buttresses, stone pinnacles, pointed-arch tracery windows, central triangular-gablet Gothic portal, clerestory, steep pitched slate nave roof, twin NE chapels, and unfinished 28.6 m SW octagonal tower."
+    },
+    "heightMetres": 31.35,
+    "bagYear": 1886,
+    "materialOverrides": {
+      "brick": "#7d6d60",
+      "stone": "#c9c0ad",
+      "slate": "#3c434a",
+      "concrete": "#8f908b",
+      "glass": "#395261",
+      "dark": "#262b30",
+      "gold": "#d4ae48"
     }
   },
   {
@@ -5101,7 +5113,12 @@
       "NL.IMBAG.Pand.0363100012168591",
       "NL.IMBAG.Pand.0363100012174220",
       "NL.IMBAG.Pand.0363100012174222",
-      "NL.IMBAG.Pand.0363100012174224"
+      "NL.IMBAG.Pand.0363100012174224",
+      "NL.IMBAG.Pand.0363100012174225",
+      "NL.IMBAG.Pand.0363100012174226",
+      "NL.IMBAG.Pand.0363100012174404",
+      "NL.IMBAG.Pand.0363100012174405",
+      "NL.IMBAG.Pand.0363100012174406"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -278486,6 +278503,330 @@
     }
   },
   {
+    "id": "hva-wibauthuis",
+    "name": "Hogeschool van Amsterdam (Wibauthuis)",
+    "landmarkId": "school-hogeschool-van-amsterdam",
+    "modelUrl": "./models/hva-wibauthuis.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012241500"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.90988115,
+        52.3592622
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 74.4,
+      "widthMetres": 89.6
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 56.2,
+    "bagYear": 2015,
+    "surveyed": {
+      "anchor": [
+        4.90988115,
+        52.3592622
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012241500 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/hva-wibauthuis-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "brick": "#7b4637",
+      "stone": "#b8b5ae",
+      "glass": "#496470",
+      "frame": "#3d4448",
+      "slate": "#444a4e"
+    },
+    "attribution": {
+      "title": "Hogeschool van Amsterdam — Wibauthuis (Wibautstraat 3b, 2015)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012241500",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 32-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "antoni-van-leeuwenhoek",
+    "name": "Antoni van Leeuwenhoek",
+    "landmarkId": "hospital-antoni-van-leeuwenhoek",
+    "modelUrl": "./models/antoni-van-leeuwenhoek.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012149452"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.82606613,
+        52.35034096
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 178,
+      "widthMetres": 185.5
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 36.8,
+    "bagYear": 1973,
+    "surveyed": {
+      "anchor": [
+        4.82606613,
+        52.35034096
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012149452 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/antoni-van-leeuwenhoek-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "stone": "#dfdcd2",
+      "concrete": "#9c9d9a",
+      "blue": "#799ba4",
+      "slate": "#3d4449",
+      "glass": "#425c6c"
+    },
+    "attribution": {
+      "title": "Antoni van Leeuwenhoek / NKI Cancer Institute (Plesmanlaan 121)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012149452",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 102-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "oba-molenwijk",
+    "name": "OBA Molenwijk",
+    "landmarkId": "library-oba-molenwijk",
+    "modelUrl": "./models/oba-molenwijk.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012098534"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8929526,
+        52.41780642
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 28,
+      "widthMetres": 25.2
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 4.72,
+    "bagYear": 1971,
+    "surveyed": {
+      "anchor": [
+        4.8929526,
+        52.41780642
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012098534 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/oba-molenwijk-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "stone": "#c8c0ad",
+      "dark": "#31373c",
+      "concrete": "#8f928e",
+      "glass": "#425b68",
+      "white": "#eae8e1"
+    },
+    "attribution": {
+      "title": "OBA Molenwijk (Molenwijk 21, Amsterdam Noord)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012098534",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 13-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "oba-ganzenhoef",
+    "name": "OBA Ganzenhoef",
+    "landmarkId": "library-oba-ganzenhoef",
+    "modelUrl": "./models/oba-ganzenhoef.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012131914"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.97618466,
+        52.32271374
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 113,
+      "widthMetres": 106
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 18.55,
+    "bagYear": 1998,
+    "surveyed": {
+      "anchor": [
+        4.97618466,
+        52.32271374
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012131914 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/oba-ganzenhoef-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "stone": "#cec8b8",
+      "frame": "#b9c0c4",
+      "concrete": "#989b98",
+      "blue": "#9eb4be",
+      "glass": "#3c5460"
+    },
+    "attribution": {
+      "title": "OBA Ganzenhoef / Ganzenhoef Educatief Centrum (Bijlmerdreef 1289)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012131914",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 30-vertex curved BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "oba-reigersbos",
+    "name": "OBA Reigersbos",
+    "landmarkId": "library-oba-reigersbos",
+    "modelUrl": "./models/oba-reigersbos.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012073560"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.97644273,
+        52.29616893
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 53.2,
+      "widthMetres": 85.2
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 20.22,
+    "bagYear": 1984,
+    "surveyed": {
+      "anchor": [
+        4.97644273,
+        52.29616893
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012073560 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/oba-reigersbos-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "stone": "#bdbab0",
+      "white": "#eeede7",
+      "dark": "#2b3238",
+      "slate": "#5e656a",
+      "concrete": "#9c9e9a",
+      "glass": "#466575"
+    },
+    "attribution": {
+      "title": "OBA Reigersbos (Rossumplein 1, Amsterdam Zuidoost, 1984)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012073560",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 102-vertex curved BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "oba-bijlmerplein",
+    "name": "OBA Bijlmerplein",
+    "landmarkId": "library-oba-bijlmerplein",
+    "modelUrl": "./models/oba-bijlmerplein.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012079410"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.95487911,
+        52.31578601
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 164,
+      "widthMetres": 155.5
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 34.54,
+    "bagYear": 2005,
+    "surveyed": {
+      "anchor": [
+        4.95487911,
+        52.31578601
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012079410 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/oba-bijlmerplein-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "brick": "#523b32",
+      "stone": "#d5cbb2",
+      "white": "#dce1e3",
+      "dark": "#2a3035",
+      "concrete": "#9a9c98",
+      "glass": "#415c6a"
+    },
+    "attribution": {
+      "title": "OBA Bijlmerplein / OBA Imagine (Bijlmerplein 393, Amsterdam Zuidoost)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012079410",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the exact 130-vertex curved BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "sportcity-haarlemmer-houttuinen",
+    "name": "SportCity Haarlemmer Houttuinen",
+    "modelUrl": "./models/sportcity-haarlemmer-houttuinen.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012167534"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8909322,
+        52.38110914
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 36,
+      "widthMetres": 42
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 17.41,
+    "bagYear": 1793,
+    "surveyed": {
+      "anchor": [
+        4.8909322,
+        52.38110914
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012167534 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/sportcity-haarlemmer-houttuinen-footprints.json; elevations and SPORTCITY signage measured from Gemeente Amsterdam panorama recording_2025-06-16_03-46-32_02480 (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "brick": "#6f5649",
+      "white": "#e6e7e2",
+      "slate": "#3c434a",
+      "concrete": "#8f928e",
+      "glass": "#395260",
+      "dark": "#25292e"
+    },
+    "attribution": {
+      "title": "SportCity Haarlemmer Houttuinen (Haarlemmer Houttuinen 39-43, by Prinseneiland)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012167534",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on exact 16-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions and SPORTCITY storefront signage (CC BY 4.0)."
+    }
+  },
+  {
     "id": "kinkerstraat-265",
     "name": "Kinkerstraat 265-313 (HEMA / curved-balcony block, 1992)",
     "modelUrl": "./models/kinkerstraat-265.glb",
@@ -285282,890 +285623,890 @@
       ]
     }
   },
- {
-  "id": "kinkerstraat-120-138",
-  "name": "Kinkerstraat 120–138",
-  "modelUrl": "./models/kinkerstraat-120-138.glb",
-  "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012233461",
-   "NL.IMBAG.Pand.0363100012236198",
-   "NL.IMBAG.Pand.0363100012153271"
-  ],
-  "spatialSuppression": false,
-  "footprint": {
-   "centre": [
-    4.8698167,
-    52.36679083
-   ],
-   "headingDegrees": 0,
-   "lengthMetres": 38.7,
-   "widthMetres": 50.3
-  },
-  "surveyed": {
-   "anchor": [
-    4.8698167,
-    52.36679083
-   ],
-   "northOffsetDegrees": 0
-  },
-  "groundAltitudeMetres": 0,
-  "facingOffsetDegrees": 0,
-  "buildingFootprint": {
-   "type": "MultiPolygon",
-   "coordinates": [
-    [
-     [
-      [
-       4.8698493,
-       52.3668493
-      ],
-      [
-       4.8698058,
-       52.3669106
-      ],
-      [
-       4.8695244,
-       52.3668377
-      ],
-      [
-       4.8693439,
-       52.366791
-      ],
-      [
-       4.8693489,
-       52.366784
-      ],
-      [
-       4.8693834,
-       52.3667355
-      ],
-      [
-       4.8693922,
-       52.3667232
-      ],
-      [
-       4.8694094,
-       52.366699
-      ],
-      [
-       4.8694173,
-       52.3666878
-      ],
-      [
-       4.86948,
-       52.3665998
-      ],
-      [
-       4.8695063,
-       52.3665935
-      ],
-      [
-       4.8695493,
-       52.3666051
-      ],
-      [
-       4.8697056,
-       52.3666456
-      ],
-      [
-       4.8699495,
-       52.3667085
-      ],
-      [
-       4.8698493,
-       52.3668493
-      ]
-     ]
+  {
+    "id": "kinkerstraat-120-138",
+    "name": "Kinkerstraat 120–138",
+    "modelUrl": "./models/kinkerstraat-120-138.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012233461",
+      "NL.IMBAG.Pand.0363100012236198",
+      "NL.IMBAG.Pand.0363100012153271"
     ],
-    [
-     [
-      [
-       4.8699433,
-       52.3668287
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8698167,
+        52.36679083
       ],
-      [
-       4.869916,
-       52.3668671
+      "headingDegrees": 0,
+      "lengthMetres": 38.7,
+      "widthMetres": 50.3
+    },
+    "surveyed": {
+      "anchor": [
+        4.8698167,
+        52.36679083
       ],
-      [
-       4.8698493,
-       52.3668493
-      ],
-      [
-       4.8699495,
-       52.3667085
-      ],
-      [
-       4.8700162,
-       52.3667262
-      ],
-      [
-       4.8699433,
-       52.3668287
+      "northOffsetDegrees": 0
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "buildingFootprint": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [
+              4.8698493,
+              52.3668493
+            ],
+            [
+              4.8698058,
+              52.3669106
+            ],
+            [
+              4.8695244,
+              52.3668377
+            ],
+            [
+              4.8693439,
+              52.366791
+            ],
+            [
+              4.8693489,
+              52.366784
+            ],
+            [
+              4.8693834,
+              52.3667355
+            ],
+            [
+              4.8693922,
+              52.3667232
+            ],
+            [
+              4.8694094,
+              52.366699
+            ],
+            [
+              4.8694173,
+              52.3666878
+            ],
+            [
+              4.86948,
+              52.3665998
+            ],
+            [
+              4.8695063,
+              52.3665935
+            ],
+            [
+              4.8695493,
+              52.3666051
+            ],
+            [
+              4.8697056,
+              52.3666456
+            ],
+            [
+              4.8699495,
+              52.3667085
+            ],
+            [
+              4.8698493,
+              52.3668493
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8699433,
+              52.3668287
+            ],
+            [
+              4.869916,
+              52.3668671
+            ],
+            [
+              4.8698493,
+              52.3668493
+            ],
+            [
+              4.8699495,
+              52.3667085
+            ],
+            [
+              4.8700162,
+              52.3667262
+            ],
+            [
+              4.8699433,
+              52.3668287
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8698743,
+              52.3669256
+            ],
+            [
+              4.869916,
+              52.3668671
+            ],
+            [
+              4.8699433,
+              52.3668287
+            ],
+            [
+              4.8700162,
+              52.3667262
+            ],
+            [
+              4.8700828,
+              52.366744
+            ],
+            [
+              4.8700102,
+              52.3668461
+            ],
+            [
+              4.869958,
+              52.3669195
+            ],
+            [
+              4.8699413,
+              52.366943
+            ],
+            [
+              4.8698743,
+              52.3669256
+            ]
+          ]
+        ]
       ]
-     ]
+    }
+  },
+  {
+    "id": "kinkerstraat-140",
+    "name": "Kinkerstraat 140",
+    "modelUrl": "./models/kinkerstraat-140.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012237340"
     ],
-    [
-     [
-      [
-       4.8698743,
-       52.3669256
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.86924643,
+        52.36655237
       ],
-      [
-       4.869916,
-       52.3668671
+      "headingDegrees": 0,
+      "lengthMetres": 15.3,
+      "widthMetres": 12.6
+    },
+    "surveyed": {
+      "anchor": [
+        4.86924643,
+        52.36655237
       ],
-      [
-       4.8699433,
-       52.3668287
-      ],
-      [
-       4.8700162,
-       52.3667262
-      ],
-      [
-       4.8700828,
-       52.366744
-      ],
-      [
-       4.8700102,
-       52.3668461
-      ],
-      [
-       4.869958,
-       52.3669195
-      ],
-      [
-       4.8699413,
-       52.366943
-      ],
-      [
-       4.8698743,
-       52.3669256
+      "northOffsetDegrees": 0
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8692766,
+            52.3665318
+          ],
+          [
+            4.8692893,
+            52.3665352
+          ],
+          [
+            4.869284,
+            52.3665427
+          ],
+          [
+            4.8692845,
+            52.3665435
+          ],
+          [
+            4.8692832,
+            52.3665438
+          ],
+          [
+            4.8692132,
+            52.3666438
+          ],
+          [
+            4.8691029,
+            52.3666143
+          ],
+          [
+            4.86918,
+            52.3665062
+          ],
+          [
+            4.8692746,
+            52.3665313
+          ],
+          [
+            4.869276,
+            52.366531
+          ],
+          [
+            4.8692766,
+            52.3665318
+          ]
+        ]
       ]
-     ]
-    ]
-   ]
+    }
+  },
+  {
+    "id": "kinkerstraat-182-184",
+    "name": "Kinkerstraat 182–184",
+    "modelUrl": "./models/kinkerstraat-182-184.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012236981",
+      "NL.IMBAG.Pand.0363100012233470"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.86760955,
+        52.36617432
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 25.1,
+      "widthMetres": 19.8
+    },
+    "surveyed": {
+      "anchor": [
+        4.86760955,
+        52.36617432
+      ],
+      "northOffsetDegrees": 0
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "buildingFootprint": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [
+              4.8674571,
+              52.3662642
+            ],
+            [
+              4.8674477,
+              52.3662617
+            ],
+            [
+              4.8675785,
+              52.3660793
+            ],
+            [
+              4.8676609,
+              52.3661015
+            ],
+            [
+              4.8676568,
+              52.3661075
+            ],
+            [
+              4.8675373,
+              52.3662844
+            ],
+            [
+              4.8674571,
+              52.3662642
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8676568,
+              52.3661075
+            ],
+            [
+              4.8676609,
+              52.3661015
+            ],
+            [
+              4.8676897,
+              52.3661092
+            ],
+            [
+              4.8677404,
+              52.3661228
+            ],
+            [
+              4.8677363,
+              52.3661288
+            ],
+            [
+              4.8676175,
+              52.3663047
+            ],
+            [
+              4.8675373,
+              52.3662844
+            ],
+            [
+              4.8676568,
+              52.3661075
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "kinkerstraat-186-202",
+    "name": "Kinkerstraat 186–202",
+    "modelUrl": "./models/kinkerstraat-186-202.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012157310",
+      "NL.IMBAG.Pand.0363100012161134",
+      "NL.IMBAG.Pand.0363100012159351",
+      "NL.IMBAG.Pand.0363100012129253",
+      "NL.IMBAG.Pand.0363100012160226",
+      "NL.IMBAG.Pand.0363100012073962"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.86699941,
+        52.36601269
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 31.6,
+      "widthMetres": 51.1
+    },
+    "surveyed": {
+      "anchor": [
+        4.86699941,
+        52.36601269
+      ],
+      "northOffsetDegrees": 0
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "buildingFootprint": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [
+              4.8667024,
+              52.3660046
+            ],
+            [
+              4.8666702,
+              52.366055
+            ],
+            [
+              4.8666149,
+              52.366042
+            ],
+            [
+              4.8666218,
+              52.366031
+            ],
+            [
+              4.8667222,
+              52.3658715
+            ],
+            [
+              4.866723,
+              52.3658704
+            ],
+            [
+              4.8667795,
+              52.365884
+            ],
+            [
+              4.8667024,
+              52.3660046
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8667562,
+              52.3660175
+            ],
+            [
+              4.8667024,
+              52.3660046
+            ],
+            [
+              4.8667795,
+              52.365884
+            ],
+            [
+              4.8668328,
+              52.3658967
+            ],
+            [
+              4.8667562,
+              52.3660175
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8669817,
+              52.3660987
+            ],
+            [
+              4.8669668,
+              52.3661222
+            ],
+            [
+              4.8668676,
+              52.3660986
+            ],
+            [
+              4.8667935,
+              52.366081
+            ],
+            [
+              4.8667261,
+              52.3660649
+            ],
+            [
+              4.8667562,
+              52.3660175
+            ],
+            [
+              4.8668328,
+              52.3658967
+            ],
+            [
+              4.8668957,
+              52.3659114
+            ],
+            [
+              4.8670205,
+              52.3659411
+            ],
+            [
+              4.8670197,
+              52.3659425
+            ],
+            [
+              4.8670733,
+              52.3659543
+            ],
+            [
+              4.8669817,
+              52.3660987
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8673097,
+              52.3661167
+            ],
+            [
+              4.8672822,
+              52.3661572
+            ],
+            [
+              4.86714,
+              52.366122
+            ],
+            [
+              4.8671251,
+              52.3661188
+            ],
+            [
+              4.8670732,
+              52.3661053
+            ],
+            [
+              4.867065,
+              52.3661186
+            ],
+            [
+              4.8669817,
+              52.3660987
+            ],
+            [
+              4.8670733,
+              52.3659543
+            ],
+            [
+              4.8671814,
+              52.3659794
+            ],
+            [
+              4.8671478,
+              52.3660336
+            ],
+            [
+              4.8671915,
+              52.3660437
+            ],
+            [
+              4.867168,
+              52.3660816
+            ],
+            [
+              4.8673097,
+              52.3661167
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8671915,
+              52.3660437
+            ],
+            [
+              4.8671478,
+              52.3660336
+            ],
+            [
+              4.8671814,
+              52.3659794
+            ],
+            [
+              4.8672742,
+              52.3660021
+            ],
+            [
+              4.8672739,
+              52.3660025
+            ],
+            [
+              4.8672406,
+              52.3660551
+            ],
+            [
+              4.8671915,
+              52.3660437
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8673097,
+              52.3661167
+            ],
+            [
+              4.867168,
+              52.3660816
+            ],
+            [
+              4.8671915,
+              52.3660437
+            ],
+            [
+              4.8672406,
+              52.3660551
+            ],
+            [
+              4.8672739,
+              52.3660025
+            ],
+            [
+              4.8673547,
+              52.3660221
+            ],
+            [
+              4.8673649,
+              52.3660368
+            ],
+            [
+              4.8673097,
+              52.3661167
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "kinkerstraat-382",
+    "name": "Kinkerbrug Brugwachtershuisje",
+    "modelUrl": "./models/kinkerstraat-382.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012197936"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.86029586,
+        52.36465983
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 6.7,
+      "widthMetres": 7
+    },
+    "surveyed": {
+      "anchor": [
+        4.86029586,
+        52.36465983
+      ],
+      "northOffsetDegrees": 0
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8603331,
+            52.3646737
+          ],
+          [
+            4.8602596,
+            52.3646918
+          ],
+          [
+            4.8602489,
+            52.3646796
+          ],
+          [
+            4.8602459,
+            52.3646762
+          ],
+          [
+            4.8602315,
+            52.36466
+          ],
+          [
+            4.8602975,
+            52.3646315
+          ],
+          [
+            4.8603019,
+            52.3646354
+          ],
+          [
+            4.8603123,
+            52.3646443
+          ],
+          [
+            4.8603152,
+            52.3646473
+          ],
+          [
+            4.860319,
+            52.3646511
+          ],
+          [
+            4.8603221,
+            52.364655
+          ],
+          [
+            4.8603247,
+            52.3646585
+          ],
+          [
+            4.8603344,
+            52.3646733
+          ],
+          [
+            4.8603331,
+            52.3646737
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "kinkerstraat-386-392",
+    "name": "Kinkerstraat 386–392",
+    "modelUrl": "./models/kinkerstraat-386-392.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012067825",
+      "NL.IMBAG.Pand.0363100012071767",
+      "NL.IMBAG.Pand.0363100012130085"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.86067734,
+        52.36457002
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 24.3,
+      "widthMetres": 28.9
+    },
+    "surveyed": {
+      "anchor": [
+        4.86067734,
+        52.36457002
+      ],
+      "northOffsetDegrees": 0
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "buildingFootprint": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [
+              4.8608432,
+              52.364565
+            ],
+            [
+              4.8608071,
+              52.3645562
+            ],
+            [
+              4.8607571,
+              52.3645728
+            ],
+            [
+              4.86069,
+              52.3644955
+            ],
+            [
+              4.8607288,
+              52.3644828
+            ],
+            [
+              4.8608609,
+              52.3644783
+            ],
+            [
+              4.8608997,
+              52.3644769
+            ],
+            [
+              4.8608432,
+              52.364565
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8604749,
+              52.3645772
+            ],
+            [
+              4.8604821,
+              52.3645634
+            ],
+            [
+              4.8605551,
+              52.3645396
+            ],
+            [
+              4.8605963,
+              52.3645867
+            ],
+            [
+              4.8605958,
+              52.3645869
+            ],
+            [
+              4.8605765,
+              52.3645936
+            ],
+            [
+              4.8605946,
+              52.3646126
+            ],
+            [
+              4.8606143,
+              52.3646069
+            ],
+            [
+              4.8606364,
+              52.3646312
+            ],
+            [
+              4.8606736,
+              52.3646197
+            ],
+            [
+              4.8607021,
+              52.3646521
+            ],
+            [
+              4.8605758,
+              52.3646935
+            ],
+            [
+              4.8604749,
+              52.3645772
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8607571,
+              52.3645728
+            ],
+            [
+              4.8606606,
+              52.3646049
+            ],
+            [
+              4.8606649,
+              52.3646099
+            ],
+            [
+              4.8606736,
+              52.3646197
+            ],
+            [
+              4.8606364,
+              52.3646312
+            ],
+            [
+              4.8606143,
+              52.3646069
+            ],
+            [
+              4.8606273,
+              52.3646031
+            ],
+            [
+              4.8606093,
+              52.3645821
+            ],
+            [
+              4.8605963,
+              52.3645867
+            ],
+            [
+              4.8605551,
+              52.3645396
+            ],
+            [
+              4.86069,
+              52.3644955
+            ],
+            [
+              4.8607571,
+              52.3645728
+            ]
+          ]
+        ]
+      ]
+    }
   }
- },
- {
-  "id": "kinkerstraat-140",
-  "name": "Kinkerstraat 140",
-  "modelUrl": "./models/kinkerstraat-140.glb",
-  "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012237340"
-  ],
-  "spatialSuppression": false,
-  "footprint": {
-   "centre": [
-    4.86924643,
-    52.36655237
-   ],
-   "headingDegrees": 0,
-   "lengthMetres": 15.3,
-   "widthMetres": 12.6
-  },
-  "surveyed": {
-   "anchor": [
-    4.86924643,
-    52.36655237
-   ],
-   "northOffsetDegrees": 0
-  },
-  "groundAltitudeMetres": 0,
-  "facingOffsetDegrees": 0,
-  "buildingFootprint": {
-   "type": "Polygon",
-   "coordinates": [
-    [
-     [
-      4.8692766,
-      52.3665318
-     ],
-     [
-      4.8692893,
-      52.3665352
-     ],
-     [
-      4.869284,
-      52.3665427
-     ],
-     [
-      4.8692845,
-      52.3665435
-     ],
-     [
-      4.8692832,
-      52.3665438
-     ],
-     [
-      4.8692132,
-      52.3666438
-     ],
-     [
-      4.8691029,
-      52.3666143
-     ],
-     [
-      4.86918,
-      52.3665062
-     ],
-     [
-      4.8692746,
-      52.3665313
-     ],
-     [
-      4.869276,
-      52.366531
-     ],
-     [
-      4.8692766,
-      52.3665318
-     ]
-    ]
-   ]
-  }
- },
- {
-  "id": "kinkerstraat-182-184",
-  "name": "Kinkerstraat 182–184",
-  "modelUrl": "./models/kinkerstraat-182-184.glb",
-  "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012236981",
-   "NL.IMBAG.Pand.0363100012233470"
-  ],
-  "spatialSuppression": false,
-  "footprint": {
-   "centre": [
-    4.86760955,
-    52.36617432
-   ],
-   "headingDegrees": 0,
-   "lengthMetres": 25.1,
-   "widthMetres": 19.8
-  },
-  "surveyed": {
-   "anchor": [
-    4.86760955,
-    52.36617432
-   ],
-   "northOffsetDegrees": 0
-  },
-  "groundAltitudeMetres": 0,
-  "facingOffsetDegrees": 0,
-  "buildingFootprint": {
-   "type": "MultiPolygon",
-   "coordinates": [
-    [
-     [
-      [
-       4.8674571,
-       52.3662642
-      ],
-      [
-       4.8674477,
-       52.3662617
-      ],
-      [
-       4.8675785,
-       52.3660793
-      ],
-      [
-       4.8676609,
-       52.3661015
-      ],
-      [
-       4.8676568,
-       52.3661075
-      ],
-      [
-       4.8675373,
-       52.3662844
-      ],
-      [
-       4.8674571,
-       52.3662642
-      ]
-     ]
-    ],
-    [
-     [
-      [
-       4.8676568,
-       52.3661075
-      ],
-      [
-       4.8676609,
-       52.3661015
-      ],
-      [
-       4.8676897,
-       52.3661092
-      ],
-      [
-       4.8677404,
-       52.3661228
-      ],
-      [
-       4.8677363,
-       52.3661288
-      ],
-      [
-       4.8676175,
-       52.3663047
-      ],
-      [
-       4.8675373,
-       52.3662844
-      ],
-      [
-       4.8676568,
-       52.3661075
-      ]
-     ]
-    ]
-   ]
-  }
- },
- {
-  "id": "kinkerstraat-186-202",
-  "name": "Kinkerstraat 186–202",
-  "modelUrl": "./models/kinkerstraat-186-202.glb",
-  "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012157310",
-   "NL.IMBAG.Pand.0363100012161134",
-   "NL.IMBAG.Pand.0363100012159351",
-   "NL.IMBAG.Pand.0363100012129253",
-   "NL.IMBAG.Pand.0363100012160226",
-   "NL.IMBAG.Pand.0363100012073962"
-  ],
-  "spatialSuppression": false,
-  "footprint": {
-   "centre": [
-    4.86699941,
-    52.36601269
-   ],
-   "headingDegrees": 0,
-   "lengthMetres": 31.6,
-   "widthMetres": 51.1
-  },
-  "surveyed": {
-   "anchor": [
-    4.86699941,
-    52.36601269
-   ],
-   "northOffsetDegrees": 0
-  },
-  "groundAltitudeMetres": 0,
-  "facingOffsetDegrees": 0,
-  "buildingFootprint": {
-   "type": "MultiPolygon",
-   "coordinates": [
-    [
-     [
-      [
-       4.8667024,
-       52.3660046
-      ],
-      [
-       4.8666702,
-       52.366055
-      ],
-      [
-       4.8666149,
-       52.366042
-      ],
-      [
-       4.8666218,
-       52.366031
-      ],
-      [
-       4.8667222,
-       52.3658715
-      ],
-      [
-       4.866723,
-       52.3658704
-      ],
-      [
-       4.8667795,
-       52.365884
-      ],
-      [
-       4.8667024,
-       52.3660046
-      ]
-     ]
-    ],
-    [
-     [
-      [
-       4.8667562,
-       52.3660175
-      ],
-      [
-       4.8667024,
-       52.3660046
-      ],
-      [
-       4.8667795,
-       52.365884
-      ],
-      [
-       4.8668328,
-       52.3658967
-      ],
-      [
-       4.8667562,
-       52.3660175
-      ]
-     ]
-    ],
-    [
-     [
-      [
-       4.8669817,
-       52.3660987
-      ],
-      [
-       4.8669668,
-       52.3661222
-      ],
-      [
-       4.8668676,
-       52.3660986
-      ],
-      [
-       4.8667935,
-       52.366081
-      ],
-      [
-       4.8667261,
-       52.3660649
-      ],
-      [
-       4.8667562,
-       52.3660175
-      ],
-      [
-       4.8668328,
-       52.3658967
-      ],
-      [
-       4.8668957,
-       52.3659114
-      ],
-      [
-       4.8670205,
-       52.3659411
-      ],
-      [
-       4.8670197,
-       52.3659425
-      ],
-      [
-       4.8670733,
-       52.3659543
-      ],
-      [
-       4.8669817,
-       52.3660987
-      ]
-     ]
-    ],
-    [
-     [
-      [
-       4.8673097,
-       52.3661167
-      ],
-      [
-       4.8672822,
-       52.3661572
-      ],
-      [
-       4.86714,
-       52.366122
-      ],
-      [
-       4.8671251,
-       52.3661188
-      ],
-      [
-       4.8670732,
-       52.3661053
-      ],
-      [
-       4.867065,
-       52.3661186
-      ],
-      [
-       4.8669817,
-       52.3660987
-      ],
-      [
-       4.8670733,
-       52.3659543
-      ],
-      [
-       4.8671814,
-       52.3659794
-      ],
-      [
-       4.8671478,
-       52.3660336
-      ],
-      [
-       4.8671915,
-       52.3660437
-      ],
-      [
-       4.867168,
-       52.3660816
-      ],
-      [
-       4.8673097,
-       52.3661167
-      ]
-     ]
-    ],
-    [
-     [
-      [
-       4.8671915,
-       52.3660437
-      ],
-      [
-       4.8671478,
-       52.3660336
-      ],
-      [
-       4.8671814,
-       52.3659794
-      ],
-      [
-       4.8672742,
-       52.3660021
-      ],
-      [
-       4.8672739,
-       52.3660025
-      ],
-      [
-       4.8672406,
-       52.3660551
-      ],
-      [
-       4.8671915,
-       52.3660437
-      ]
-     ]
-    ],
-    [
-     [
-      [
-       4.8673097,
-       52.3661167
-      ],
-      [
-       4.867168,
-       52.3660816
-      ],
-      [
-       4.8671915,
-       52.3660437
-      ],
-      [
-       4.8672406,
-       52.3660551
-      ],
-      [
-       4.8672739,
-       52.3660025
-      ],
-      [
-       4.8673547,
-       52.3660221
-      ],
-      [
-       4.8673649,
-       52.3660368
-      ],
-      [
-       4.8673097,
-       52.3661167
-      ]
-     ]
-    ]
-   ]
-  }
- },
- {
-  "id": "kinkerstraat-382",
-  "name": "Kinkerbrug Brugwachtershuisje",
-  "modelUrl": "./models/kinkerstraat-382.glb",
-  "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012197936"
-  ],
-  "spatialSuppression": false,
-  "footprint": {
-   "centre": [
-    4.86029586,
-    52.36465983
-   ],
-   "headingDegrees": 0,
-   "lengthMetres": 6.7,
-   "widthMetres": 7
-  },
-  "surveyed": {
-   "anchor": [
-    4.86029586,
-    52.36465983
-   ],
-   "northOffsetDegrees": 0
-  },
-  "groundAltitudeMetres": 0,
-  "facingOffsetDegrees": 0,
-  "buildingFootprint": {
-   "type": "Polygon",
-   "coordinates": [
-    [
-     [
-      4.8603331,
-      52.3646737
-     ],
-     [
-      4.8602596,
-      52.3646918
-     ],
-     [
-      4.8602489,
-      52.3646796
-     ],
-     [
-      4.8602459,
-      52.3646762
-     ],
-     [
-      4.8602315,
-      52.36466
-     ],
-     [
-      4.8602975,
-      52.3646315
-     ],
-     [
-      4.8603019,
-      52.3646354
-     ],
-     [
-      4.8603123,
-      52.3646443
-     ],
-     [
-      4.8603152,
-      52.3646473
-     ],
-     [
-      4.860319,
-      52.3646511
-     ],
-     [
-      4.8603221,
-      52.364655
-     ],
-     [
-      4.8603247,
-      52.3646585
-     ],
-     [
-      4.8603344,
-      52.3646733
-     ],
-     [
-      4.8603331,
-      52.3646737
-     ]
-    ]
-   ]
-  }
- },
- {
-  "id": "kinkerstraat-386-392",
-  "name": "Kinkerstraat 386–392",
-  "modelUrl": "./models/kinkerstraat-386-392.glb",
-  "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012067825",
-   "NL.IMBAG.Pand.0363100012071767",
-   "NL.IMBAG.Pand.0363100012130085"
-  ],
-  "spatialSuppression": false,
-  "footprint": {
-   "centre": [
-    4.86067734,
-    52.36457002
-   ],
-   "headingDegrees": 0,
-   "lengthMetres": 24.3,
-   "widthMetres": 28.9
-  },
-  "surveyed": {
-   "anchor": [
-    4.86067734,
-    52.36457002
-   ],
-   "northOffsetDegrees": 0
-  },
-  "groundAltitudeMetres": 0,
-  "facingOffsetDegrees": 0,
-  "buildingFootprint": {
-   "type": "MultiPolygon",
-   "coordinates": [
-    [
-     [
-      [
-       4.8608432,
-       52.364565
-      ],
-      [
-       4.8608071,
-       52.3645562
-      ],
-      [
-       4.8607571,
-       52.3645728
-      ],
-      [
-       4.86069,
-       52.3644955
-      ],
-      [
-       4.8607288,
-       52.3644828
-      ],
-      [
-       4.8608609,
-       52.3644783
-      ],
-      [
-       4.8608997,
-       52.3644769
-      ],
-      [
-       4.8608432,
-       52.364565
-      ]
-     ]
-    ],
-    [
-     [
-      [
-       4.8604749,
-       52.3645772
-      ],
-      [
-       4.8604821,
-       52.3645634
-      ],
-      [
-       4.8605551,
-       52.3645396
-      ],
-      [
-       4.8605963,
-       52.3645867
-      ],
-      [
-       4.8605958,
-       52.3645869
-      ],
-      [
-       4.8605765,
-       52.3645936
-      ],
-      [
-       4.8605946,
-       52.3646126
-      ],
-      [
-       4.8606143,
-       52.3646069
-      ],
-      [
-       4.8606364,
-       52.3646312
-      ],
-      [
-       4.8606736,
-       52.3646197
-      ],
-      [
-       4.8607021,
-       52.3646521
-      ],
-      [
-       4.8605758,
-       52.3646935
-      ],
-      [
-       4.8604749,
-       52.3645772
-      ]
-     ]
-    ],
-    [
-     [
-      [
-       4.8607571,
-       52.3645728
-      ],
-      [
-       4.8606606,
-       52.3646049
-      ],
-      [
-       4.8606649,
-       52.3646099
-      ],
-      [
-       4.8606736,
-       52.3646197
-      ],
-      [
-       4.8606364,
-       52.3646312
-      ],
-      [
-       4.8606143,
-       52.3646069
-      ],
-      [
-       4.8606273,
-       52.3646031
-      ],
-      [
-       4.8606093,
-       52.3645821
-      ],
-      [
-       4.8605963,
-       52.3645867
-      ],
-      [
-       4.8605551,
-       52.3645396
-      ],
-      [
-       4.86069,
-       52.3644955
-      ],
-      [
-       4.8607571,
-       52.3645728
-      ]
-     ]
-    ]
-   ]
-  }
- }
 ]

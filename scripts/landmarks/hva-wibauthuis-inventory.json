@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "hva-wibauthuis",
+  "pand": "0363100012241500",
+  "brief": "scripts/landmarks/hva-wibauthuis-brief.md",
+  "signature": [
+    "w01-160-window-shape-1",
+    "w02-70-window-shape-1",
+    "w03-250-window-shape-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-160",
+      "bearing": 160,
+      "lengthM": 47.6,
+      "centre": [
+        4.9101631,
+        52.3588283
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_12-01-53_00430",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-160-window-shape-1",
+          "kind": "window-shape",
+          "description": "warm red-brown brick Amstelcampus slab with crisp stone grid joints and large aluminium-framed university windows",
+          "where": "w01-160: warm red-brown brick Amstelcampus slab with crisp stone grid joints and large aluminium-framed university windows",
+          "approxSizeM": [
+            44,
+            28
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-160",
+          "crop": "w01-160.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w02-70",
+      "bearing": 70,
+      "lengthM": 45.4,
+      "centre": [
+        4.9103757,
+        52.3590939
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_10-43-25_02063",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-70-window-shape-1",
+          "kind": "window-shape",
+          "description": "warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "where": "w02-70: warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "approxSizeM": [
+            24,
+            28
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-70",
+          "crop": "w02-70.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w03-250",
+      "bearing": 250,
+      "lengthM": 38.2,
+      "centre": [
+        4.9094898,
+        52.3593289
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_03-28-47_03476",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-250-window-shape-1",
+          "kind": "window-shape",
+          "description": "warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "where": "w03-250: warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "approxSizeM": [
+            24,
+            28
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-250",
+          "crop": "w03-250.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w04-250",
+      "bearing": 250,
+      "lengthM": 38.1,
+      "centre": [
+        4.9097388,
+        52.358915
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_03-28-47_03466",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-250-window-shape-1",
+          "kind": "window-shape",
+          "description": "warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "where": "w04-250: warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "approxSizeM": [
+            24,
+            28
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-250",
+          "crop": "w04-250.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w05-70",
+      "bearing": 70,
+      "lengthM": 23.8,
+      "centre": [
+        4.9101824,
+        52.3594155
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-20_10-43-25_02055",
+      "capturedAt": "2025-06-20",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-70-window-shape-1",
+          "kind": "window-shape",
+          "description": "warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "where": "w05-70: warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "approxSizeM": [
+            24,
+            28
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-70",
+          "crop": "w05-70.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w06-340",
+      "bearing": 340,
+      "lengthM": 22.4,
+      "centre": [
+        4.9095474,
+        52.3595246
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-19_03-28-47_03484",
+      "capturedAt": "2025-06-19",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-340-window-shape-1",
+          "kind": "window-shape",
+          "description": "warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "where": "w06-340: warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "approxSizeM": [
+            24,
+            28
+          ],
+          "plan": "modelled",
+          "seenIn": "w06-340",
+          "crop": "w06-340.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w07-71",
+      "bearing": 71,
+      "lengthM": 10.8,
+      "centre": [
+        4.9098698,
+        52.3595111
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7315120208-000062_pano_0000_000134",
+      "capturedAt": "2016-06-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-71-canopy-1",
+          "kind": "canopy",
+          "description": "double-height recessed glass main entrance under projecting silver-grey canopy",
+          "where": "w07-71: double-height recessed glass main entrance under projecting silver-grey canopy",
+          "approxSizeM": [
+            10,
+            6
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-71",
+          "crop": "w07-71.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w08-339",
+      "bearing": 339,
+      "lengthM": 9,
+      "centre": [
+        4.9097824,
+        52.3595421
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7315120208-000062_pano_0000_000143",
+      "capturedAt": "2016-06-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-339-window-shape-1",
+          "kind": "window-shape",
+          "description": "warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "where": "w08-339: warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "approxSizeM": [
+            24,
+            28
+          ],
+          "plan": "modelled",
+          "seenIn": "w08-339",
+          "crop": "w08-339.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w09-340",
+      "bearing": 340,
+      "lengthM": 9,
+      "centre": [
+        4.9099576,
+        52.359479
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7315120208-000062_pano_0000_000141",
+      "capturedAt": "2016-06-01",
+      "checked": true,
+      "items": [
+        {
+          "id": "w09-340-window-shape-1",
+          "kind": "window-shape",
+          "description": "warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "where": "w09-340: warm red-brown brick masonry with pale stone horizontal bands and multi-pane university glazing",
+          "approxSizeM": [
+            24,
+            28
+          ],
+          "plan": "modelled",
+          "seenIn": "w09-340",
+          "crop": "w09-340.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "dominicuskerk",
+  "pand": "0363100012171033",
+  "brief": "scripts/landmarks/dominicuskerk-brief.md",
+  "signature": [
+    "w02-136-window-shape-1",
+    "w04-200-tower-1",
+    "w01-316-window-shape-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-316",
+      "bearing": 316,
+      "lengthM": 45.2,
+      "centre": [
+        4.8931705,
+        52.3770641
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000716_pano_0000_000860",
+      "capturedAt": "2018-05-14",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-316-window-shape-1",
+          "kind": "window-shape",
+          "description": "6-bay Neo-Gothic NW aisle facade along Korte Korsjespoortsteeg with stepped brick buttresses, continuous stone plinth and stringcourse, tall pointed-arch lancet windows, and upper clerestory",
+          "where": "NW Korte Korsjespoortsteeg facade",
+          "approxSizeM": [
+            45,
+            21
+          ],
+          "plan": "modelled",
+          "seenIn": "3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w02-136",
+      "bearing": 136,
+      "lengthM": 37.9,
+      "centre": [
+        4.8934561,
+        52.3769373
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_03-46-32_01112",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-136-window-shape-1",
+          "kind": "window-shape",
+          "description": "Signature 6-bay Spuistraat Neo-Gothic facade with projecting stepped brick buttresses, stone crocketed pinnacles, tall mullioned pointed-arch aisle and clerestory tracery windows, pierced stone parapet, and central triangular-gablet Gothic entrance portal",
+          "where": "SE Spuistraat main facade",
+          "approxSizeM": [
+            38,
+            25
+          ],
+          "plan": "modelled",
+          "seenIn": "3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w03-45",
+      "bearing": 45,
+      "lengthM": 23.5,
+      "centre": [
+        4.893529,
+        52.3771327
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002537_pano_0001_001185",
+      "capturedAt": "2022-04-22",
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-45-window-shape-1",
+          "kind": "window-shape",
+          "description": "NE choir/nave gable end flanked by twin 17 m corner chapels with pointed-arch Neo-Gothic windows and stone stringcourses",
+          "where": "NE choir end",
+          "approxSizeM": [
+            24,
+            25
+          ],
+          "plan": "modelled",
+          "seenIn": "3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w04-200",
+      "bearing": 200,
+      "lengthM": 9.1,
+      "centre": [
+        4.8931931,
+        52.3768313
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_04-42-37_00228",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-200-tower-1",
+          "kind": "tower",
+          "description": "Unfinished 28.6 m octagonal Neo-Gothic brick tower stump at SW corner with stone stringcourses, pointed-arch belfry lancets, and shallow slate pyramidal cap",
+          "where": "SW octagonal tower corner",
+          "approxSizeM": [
+            9,
+            29
+          ],
+          "plan": "modelled",
+          "seenIn": "3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w05-219",
+      "bearing": 219,
+      "lengthM": 4.9,
+      "centre": [
+        4.8931017,
+        52.3768588
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_04-42-37_00230",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-219-window-shape-1",
+          "kind": "window-shape",
+          "description": "SW octagonal tower angled bay with stone plinth, horizontal sandstone bands, and pointed-arch lancet window",
+          "where": "SW tower face",
+          "approxSizeM": [
+            5,
+            29
+          ],
+          "plan": "modelled",
+          "seenIn": "3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w06-198",
+      "bearing": 198,
+      "lengthM": 4.7,
+      "centre": [
+        4.8929891,
+        52.3768759
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-16_04-42-37_00230",
+      "capturedAt": "2025-06-16",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-198-window-shape-1",
+          "kind": "window-shape",
+          "description": "South corner return wall between SW octagonal tower and Spuistraat aisle with sandstone stringcourse",
+          "where": "S corner return",
+          "approxSizeM": [
+            5,
+            11
+          ],
+          "plan": "modelled",
+          "seenIn": "3DBAG LoD2.2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

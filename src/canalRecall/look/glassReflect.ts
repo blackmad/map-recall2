@@ -546,8 +546,9 @@ export function glassViewCoverInto(
     if (!inBox) return;
     const hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
     const cover = smooth(hem - edge, hem + edge, qy) * fade;
-    const slatFreq = 32 + 14 * fract(hash * 23.7);
-    const aa = 1 - smooth(0.25, 0.55, at.mpp / 0.045);
+    const slatFreq = 18 + 10 * fract(hash * 23.7);
+    const slatPitch = 1.2 / slatFreq;
+    const aa = 1 - smooth(0.14, 0.30, at.mpp / slatPitch);
     const slatPhase = fract(qy * slatFreq * 0.5 + hash * 7.1);
     const slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
     const slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (Math.sin(slatPhase * 6.2831853) * 0.65 - 0.15);
@@ -590,7 +591,9 @@ export function glassViewInto(n0: readonly number[], v: readonly number[], hash:
   const s0 = glassViewState(h, at.ground, P), F = glassViewR(nv, P);
   // Coherent glass: a large glazed unit reflects rather than draw one pale blind across it.
   const state = s0 === 'covered' && (at.wm ?? 0) > P.coverMaxM ? 'reflect' : s0;
-  const R = state === 'dark' ? F : Math.min(1, Math.max(F, glassViewReflMin(h, P)));
+  // Mid-distance dark-room LOD: dark interiors stay deep close up (px >= 28) and gain daytime reflection as panes shrink so distant windows never collapse to flat black.
+  const darkFloor = P.roomDepth > 0 ? 0.5 * (1 - smooth(10, 28, at.px)) : 0;
+  const R = state === 'dark' ? Math.max(F, darkFloor) : Math.min(1, Math.max(F, glassViewReflMin(h, P)));
   const I = [0, 0, 0], g = [0, 0, 0];
   glassViewInteriorInto(hash, I, P);
   let ray: [number, number, number] | undefined;
@@ -635,7 +638,8 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float 
   vec3 rowC = ${v3(linHex(P.rowTone))} * (${f(P.rowLo)} + ${f(P.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f(P.rowStorey)} + hash * 17.0));
   vec3 env = mix(rowC, mix(${v3(GLASS_ENV_LINEAR.horizon)}, ${v3(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f(SKY0)})), smoothstep(-${f(P.skyBlend)}, ${f(P.skyBlend)}, r.z)) * (1.0 + ${f(P.ramp)} * qa.y);
   float s = fract(hash * 3.71), cs = mix(${f(P.coveredUpper)}, ${f(P.coveredGround)}, ground);
-  float R = s >= cs && s < cs + ${f(P.dark)} ? F : min(1.0, max(F, ${f(P.reflMin)} + ${f(P.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
+  float darkFloor = ${hasDepth ? '0.5 * (1.0 - smoothstep(10.0, 28.0, px))' : '0.0'};
+  float R = s >= cs && s < cs + ${f(P.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f(P.reflMin)} + ${f(P.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
   vec3 roomC = ${v3(GLASS_VIEW_INTERIOR_LINEAR)} * (1.0 + ${f(P.spread)} * (2.0 * fract(${coherent ? 'cityW' : 'hash'} * 7.13) - 1.0));${hasDepth ? `
   vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
   vec3 cityB3 = normalize(cross(n, cityT3));
@@ -687,8 +691,9 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float 
     } else if (isVenetian) {
       float hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
-      float slatFreq = 32.0 + 14.0 * fract(hash * 23.7);
-      float aa = 1.0 - smoothstep(0.25, 0.55, qa.w / 0.045);
+      float slatFreq = 18.0 + 10.0 * fract(hash * 23.7);
+      float slatPitch = 1.2 / slatFreq;
+      float aa = 1.0 - smoothstep(0.14, 0.30, qa.w / slatPitch);
       float slatPhase = fract(covQ.y * slatFreq * 0.5 + hash * 7.1);
       float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
       float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);

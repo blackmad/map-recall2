@@ -63,21 +63,18 @@ void shopGoodsParallaxSample(vec2 atlasUv, float layer, out vec3 outCol, out flo
   float dy = dot(V, B);
   float dz = max(0.06, dot(V, -N));
   float tz = roomDepth / dz;
-  float tx = dx > 0.0001 ? (1.0 - uv.x) / dx : (dx < -0.0001 ? -uv.x / dx : 1e5);
   float ty = dy > 0.0001 ? (1.0 - uv.y) / dy : (dy < -0.0001 ? -uv.y / dy : 1e5);
-  float tHit = min(tz, min(tx, ty));
-  vec3 hp = vec3(uv.x + dx * tHit, uv.y + dy * tHit, dz * tHit);
+  // Avoid artificial internal side-wall partition planes between tiled panes: only hit back wall, ceiling, or floor.
+  float tHit = min(tz, ty);
+  vec3 hp = vec3(fract(uv.x + dx * tHit), uv.y + dy * tHit, dz * tHit);
   float df = clamp(hp.z / roomDepth, 0.0, 1.0);
 
   vec3 col;
   float em = 0.08;
   if (tHit == tz) {
     vec2 backUv = cellOrg + clamp(hp.xy, vec2(0.025), vec2(0.975)) / grid;
-    float cornerAo = smoothstep(0.0, 0.14, min(min(hp.x, 1.0 - hp.x), min(hp.y, 1.0 - hp.y)));
+    float cornerAo = smoothstep(0.0, 0.14, min(hp.y, 1.0 - hp.y));
     col = texture(cells, vec3(backUv, layer)).rgb * 0.92 * mix(0.76, 1.0, cornerAo);
-  } else if (tHit == tx) {
-    // Clean neutral architectural plaster/wood side wall (no stretched edge stripes)
-    col = mix(vec3(0.32, 0.29, 0.26), vec3(0.20, 0.18, 0.16), df);
   } else if (dy > 0.0) {
     col = mix(vec3(0.46, 0.44, 0.40), vec3(0.32, 0.30, 0.27), df);
     float strip = smoothstep(0.18, 0.02, abs(hp.x - 0.5)) * smoothstep(0.35, 0.08, abs(df - 0.5));
@@ -88,14 +85,10 @@ void shopGoodsParallaxSample(vec2 atlasUv, float layer, out vec3 outCol, out flo
     col = mix(vec3(0.28, 0.23, 0.18), vec3(0.22, 0.18, 0.14), plank) * mix(1.0, 0.70, df);
   }
 
-  // Mid-depth (z = 0.44 * roomDepth) display shelf & hanging pendant lamp plane
+  // Mid-depth (z = 0.44 * roomDepth) hanging pendant lamp plane (no floating partition cut)
   float tGoodsMid = (0.44 * roomDepth) / dz;
   if (tGoodsMid < tHit) {
     vec2 mp = uv + vec2(dx, dy) * tGoodsMid;
-    if (mp.x > 0.06 && mp.x < 0.94 && mp.y > 0.0 && mp.y < 0.24) {
-      float shelfEdge = smoothstep(0.24, 0.21, mp.y);
-      col = mix(col, col * vec3(0.74, 0.70, 0.66) + vec3(0.05, 0.04, 0.03), shelfEdge * 0.42);
-    }
     if (mp.y > 0.74 && mp.y < 0.98) {
       float lx = min(abs(mp.x - 0.28), abs(mp.x - 0.72));
       float cord = smoothstep(0.012, 0.004, lx) * step(0.82, mp.y);
@@ -147,15 +140,16 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   float tz = roomDepth / dz;
   float tx = dx > 0.0001 ? (1.0 - clampedUv.x) / dx : (dx < -0.0001 ? -clampedUv.x / dx : 1e5);
   float ty = dy > 0.0001 ? (1.0 - clampedUv.y) / dy : (dy < -0.0001 ? -clampedUv.y / dy : 1e5);
-  float tHit = min(tz, min(tx, ty));
+  // Avoid stray internal partition planes on wide/multi-pane storefronts: omit virtual side-wall cuts when aspect > 1.2.
+  float tHit = aspect > 1.2 ? min(tz, ty) : min(tz, min(tx, ty));
   vec3 hp = vec3(clampedUv.x + dx * tHit, clampedUv.y + dy * tHit, dz * tHit);
   float depthFrac = clamp(hp.z / roomDepth, 0.0, 1.0);
 
   // Tile wide fronts (aspect > 1.35) seamlessly with mirror-repeat so back-wall shelves stay sharp and proportional.
   float hTiles = max(1.0, floor(aspect / 1.35 + 0.5));
-  float txU = clamp(hp.x, 0.0, 1.0) * hTiles;
+  float txU = fract(hp.x) * hTiles;
   float txF = fract(txU);
-  float tiledHpX = hTiles > 1.0 ? (mod(floor(txU), 2.0) < 0.5 ? txF : 1.0 - txF) : clamp(hp.x, 0.0, 1.0);
+  float tiledHpX = hTiles > 1.0 ? (mod(floor(txU), 2.0) < 0.5 ? txF : 1.0 - txF) : fract(hp.x);
 
   // Map hit surface to its sub-region inside the 256x256 room cell (0..0.5 in layer UV)
   vec2 localUv;
@@ -181,25 +175,11 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
     roomCol *= mix(0.74, 1.0, cornerAo);
   }
 
-  // Mid-depth (z = 0.42 * roomDepth) trade-specific silhouette (mask.r) + counter + hanging pendant lamp plane
+  // Mid-depth (z = 0.42 * roomDepth) hanging pendant lamps only (no floating mid-room partition planes)
   float midEm = 0.0;
   float tMid = (0.42 * roomDepth) / dz;
   if (tMid < tHit) {
     vec2 mp = clampedUv + vec2(dx, dy) * tMid;
-    if (mp.x > 0.02 && mp.x < 0.98 && mp.y > 0.02 && mp.y < 0.98) {
-      float mxU = mp.x * hTiles;
-      float mxF = fract(mxU);
-      float tiledMpX = hTiles > 1.0 ? (mod(floor(mxU), 2.0) < 0.5 ? mxF : 1.0 - mxF) : mp.x;
-      vec3 midCoord = vec3(cellOrg + vec2(0.01 + tiledMpX * 0.48, 0.01 + mp.y * 0.98) * 0.5, layer);
-      float propMask = texture(masks, midCoord).r;
-      if (propMask > 0.02) {
-        roomCol = mix(roomCol, roomCol * vec3(0.42, 0.39, 0.36) + vec3(0.03, 0.025, 0.02), propMask * 0.68);
-      }
-    }
-    if (mp.x > 0.08 && mp.x < 0.92 && mp.y > 0.0 && mp.y < 0.34) {
-      float counterEdge = smoothstep(0.34, 0.31, mp.y);
-      roomCol = mix(roomCol, roomCol * vec3(0.72, 0.68, 0.64) + vec3(0.06, 0.05, 0.04), counterEdge * 0.45);
-    }
     if (mp.y > 0.72 && mp.y < 0.98) {
       float lampCount = max(2.0, floor(aspect * 0.9 + 0.5));
       float lx = abs(fract(mp.x * lampCount) - 0.5) / lampCount * aspect;

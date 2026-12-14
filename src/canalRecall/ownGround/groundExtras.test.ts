@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildGroundExtras, groundExtrasEnabled, isSite, motorEntrySigns, pitchCover, plazaWallKind, soccerLines, type GroundExtrasCell } from './groundExtras.ts';
+import { BARRIER_MIN_RUN_M, buildGroundExtras, clipBarrierPolyline, groundExtrasEnabled, isSite, motorEntrySigns, pitchCover, plazaWallKind, soccerLines, wayBarrierBlocker, type GroundExtrasCell } from './groundExtras.ts';
 import { encodeLine } from './parks.ts';
 
 test('pitchCover: the surface tag first, then the sport; hard courts and sand stay with the survey', () => {
@@ -76,4 +76,40 @@ test('motorEntrySigns: a sign where a motor-only way leaves a rideable road, on 
   assert.ok(Math.abs(g1.a - -Math.PI / 2) < 1e-9);
   assert.equal(signs.filter(s => s.k === 'G3').length, 1);
   assert.equal(motorEntrySigns(ways, new Set([1])).length, 0);
+});
+
+test('clipBarrierPolyline & wayBarrierBlocker: clips walls/fences across roads, cycleways, and underpasses and drops stray stubs (2c3f31b0, 27ae009e, 60747a9a, de53a6b2, fd8f72bb)', () => {
+  // A 20 m wall running west-to-east across a 4 m wide north-south cycleway at x = 10.
+  const blocked = wayBarrierBlocker([
+    { points: [[10, -20], [10, 20]], halfWidth: 2, tags: { highway: 'cycleway' } },
+    // An overhead bridge does not block a ground-level wall.
+    { points: [[30, -20], [30, 20]], halfWidth: 4, tags: { highway: 'primary', bridge: 'yes' } },
+  ]);
+  assert.equal(blocked(10, 0), true);
+  assert.equal(blocked(30, 0), false);
+
+  const runs = clipBarrierPolyline([[0, 0], [20, 0]], blocked);
+  assert.equal(runs.length, 2, 'wall split into two clear halves around the cycleway');
+  assert.ok(runs[0].every(([x]) => x <= 8.01), `left half stops before cycleway (${JSON.stringify(runs[0])})`);
+  assert.ok(runs[1].every(([x]) => x >= 11.99), `right half resumes after cycleway (${JSON.stringify(runs[1])})`);
+
+  // A short stray fence sitting mostly on a square/sidewalk leaves only a < 1 m stub and is suppressed.
+  const stub = clipBarrierPolyline([[0, 0], [6, 0]], (x) => x >= 0.4);
+  assert.equal(stub.length, 0, `stub shorter than ${BARRIER_MIN_RUN_M} m dropped`);
+
+  // buildGroundExtras with clip: suppresses a wall inside a road/underpass, keeps a clear wall.
+  const sq = (x: number, y: number, w: number, h: number) => encodeLine([[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]);
+  const cell: GroundExtrasCell = {
+    version: 1, key: '0_0', areas: [],
+    lines: [
+      { k: 'wall', g: encodeLine([[8, 0], [12, 0]]), id: 'on-cycleway' },
+      { k: 'fence', g: encodeLine([[9, 2], [11, 2]]), id: 'stray-gate' },
+      { k: 'wall', g: encodeLine([[25, 0], [35, 0]]), id: 'clear-seat-wall' },
+      { k: 'wall', g: sq(8.5, 5, 3, 0.4), id: 'blocked-thin-ring' },
+    ],
+  };
+  const clipped = buildGroundExtras(cell, () => 0, 0, undefined, { blocked: (x, y) => blocked(x, y) });
+  assert.equal(clipped.stats.walls, 1, 'only the clear seat wall survives');
+  assert.ok(clipped.stats.wallM > 9.9 && clipped.stats.wallM < 10.1, `clear wall length preserved (${clipped.stats.wallM})`);
+  assert.equal(clipped.stats.fenceM, 0, 'stray gate on cycleway dropped');
 });

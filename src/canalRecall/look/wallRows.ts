@@ -7,7 +7,7 @@
  * BAG outlines of a terrace share their party walls (identical or near-identical edges); OSM-only outlines and
  * redrawn pands drift by a few decimetres, hence the gap tolerance and the overlap length.
  */
-export type RowBuilding = { id: string; ring: readonly (readonly [number, number])[]; year: number | null; /** Wall height (the tiles' `height`); with `eavesBreakM` set, a step larger than that breaks the row. */ heightM?: number };
+export type RowBuilding = { id: string; ring: readonly (readonly number[])[]; year: number | null; /** Wall height (the tiles' `height`); with `eavesBreakM` set, a step larger than that breaks the row. */ heightM?: number };
 
 /** Two walls are one party wall when parallel within maxAngleDeg, at most maxGapM apart and overlapping minOverlapM. */
 export const PARTY_WALL = { maxGapM: 0.6, minOverlapM: 2, maxAngleDeg: 10 } as const;
@@ -142,5 +142,91 @@ export function decodeWallRunHexes(runWalls: unknown): Map<string, string> {
   const out = new Map<string, string>();
   if (!runWalls || typeof runWalls !== 'object' || Array.isArray(runWalls)) return out;
   for (const [k, v] of Object.entries(runWalls as Record<string, unknown>)) if (typeof v === 'string' && /^#[0-9a-f]{6}(?::\d)?$/i.test(v)) out.set(k, v);
+  return out;
+}
+
+/**
+ * Runtime multi-part complex wall-colour grouping (feedback e42dc759, Kattenburgerstraat / Marineterrein:
+ * "why three different brick colors on this building?" — corner stair tower + two wings).
+ *
+ * Connected parts of one building complex (sharing a party wall and built in the exact same year) should share
+ * a coherent brick/wall colour even when a taller stair tower breaks `RUN_EAVES_BREAK_M` or when the complex is
+ * post-1945 (where `wallRows` does not govern `wallHex`). Authored/measured walls are never overwritten and
+ * donate their colour to unmeasured parts of the same complex; otherwise the largest footprint wing donates.
+ */
+export interface ComplexPart {
+  id: string;
+  ring: readonly (readonly number[])[];
+  year: number | null;
+  heightM: number;
+  style: string;
+  wallHex: string;
+  wallRun?: string;
+  /** True when the wall colour is measured or explicitly authored (never overwritten; preferred donor). */
+  authored: boolean;
+  /** True when the part is eligible to participate (not bare/shed/industrial). */
+  eligible: boolean;
+}
+
+/** Max footprint (m²) of a pre-1945 stair tower / connector bridging same-year wings across an eaves step. */
+export const COMPLEX_TOWER_MAX_AREA_M2 = 90;
+
+function ringAreaM2(ring: readonly (readonly number[])[], refLat = 52.37): number {
+  const kx = kxAt(refLat);
+  let a = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    a += (ring[j][0] * kx) * (ring[i][1] * KY) - (ring[i][0] * kx) * (ring[j][1] * KY);
+  }
+  return Math.abs(a) * 0.5;
+}
+
+/**
+ * Returns `id -> { wallHex, wallRun? }` overrides for unauthored parts of multi-part complexes so touching
+ * same-year parts share one coherent wall colour.
+ */
+export function unifyComplexWalls(parts: readonly ComplexPart[], refLat = 52.37): Map<string, { wallHex: string; wallRun?: string }> {
+  const out = new Map<string, { wallHex: string; wallRun?: string }>();
+  if (parts.length < 2) return out;
+  const rows: RowBuilding[] = parts.map(p => ({ id: p.id, ring: p.ring, year: p.year, heightM: p.heightM }));
+  const pairs = partyWallPairs(rows, refLat);
+  if (!pairs.length) return out;
+  const areas = parts.map(p => ringAreaM2(p.ring, refLat));
+  const parent = parts.map((_, i) => i);
+  const find = (i: number): number => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  for (const [i, j] of pairs) {
+    const a = parts[i], b = parts[j];
+    if (!a.eligible || !b.eligible) continue;
+    if (a.style !== b.style) continue;
+    if (a.year === null || b.year === null || a.year !== b.year) continue;
+    // Post-1945 complexes: all touching same-year parts form one complex regardless of stair-tower height steps.
+    // Pre-1945: unify when a small stair tower / core bridges wings across a height step.
+    if (a.year < 1945 && Math.min(areas[i], areas[j]) >= COMPLEX_TOWER_MAX_AREA_M2) continue;
+    const ri = find(i), rj = find(j);
+    if (ri !== rj) parent[ri] = rj;
+  }
+  const groups = new Map<number, number[]>();
+  for (let i = 0; i < parts.length; i++) {
+    const r = find(i);
+    const list = groups.get(r);
+    if (list) list.push(i); else groups.set(r, [i]);
+  }
+  for (const idxs of groups.values()) {
+    if (idxs.length < 2) continue;
+    // Prefer an authored/measured member as donor; otherwise the largest footprint wing (tie-broken by smallest id).
+    let donor = idxs[0];
+    for (let k = 1; k < idxs.length; k++) {
+      const idx = idxs[k];
+      const da = parts[donor].authored, ia = parts[idx].authored;
+      if (ia !== da) { if (ia) donor = idx; continue; }
+      if (areas[idx] > areas[donor] + 1e-3 || (Math.abs(areas[idx] - areas[donor]) <= 1e-3 && parts[idx].id < parts[donor].id)) donor = idx;
+    }
+    const { wallHex, wallRun } = parts[donor];
+    for (const idx of idxs) {
+      if (idx === donor || parts[idx].authored) continue;
+      if (parts[idx].wallHex !== wallHex || (wallRun && parts[idx].wallRun !== wallRun)) {
+        out.set(parts[idx].id, wallRun ? { wallHex, wallRun } : { wallHex });
+      }
+    }
+  }
   return out;
 }

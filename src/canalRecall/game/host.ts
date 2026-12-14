@@ -37,6 +37,8 @@ import type { Bridge, BridgeCrossing, Landmark, LandmarkNotice, Neighborhood, Wo
 /** The player's boat or car. */
 export interface Vehicle extends WorldPoint {
   ferryOrigin?: import('../ferry/network').Terminal | null;
+  ferryVessel?: import('../ferry/network').VesselKind;
+  ferryUnarmed?: string[];
   ferryDestinations?: string;
   /** The nearest dockable pier while aboard (ferry/travel.ts afterFerryMove). */
   ferryNearest?: { name: string; distance: number } | null;

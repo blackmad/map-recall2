@@ -1,0 +1,18 @@
+{
+  "id": "oba-molenwijk",
+  "countedBy": "counted from rectified panorama w01-358 (recording_2025-09-02_11-20-56_00192, 2025-09-02)",
+  "facades": [
+    {
+      "name": "OBA Molenwijk north entrance front (358 deg)",
+      "bearing": 358,
+      "photo": "artifacts/landmark-briefs/oba-molenwijk/w01-358.jpg",
+      "alongM": [1.5, 26.5],
+      "heightM": [0.6, 2.68],
+      "rows": [4],
+      "columns": 4,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Four regular multi-pane square library windows below the deep dark-charcoal upper fascia band."
+    }
+  ]
+}

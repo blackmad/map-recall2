@@ -664,14 +664,21 @@ export class ThreeBuildings {
     // Baked coarse cells (lane R4-A #243) are picked from their resident features, in the chunk frame (the mesh sits at the cell origin).
     const baked = [...this.bakedEntries.values()].map(e => ({ key: `baked:${e.key}`, chunk: { mesh: e.mesh, source: this.bakedSources.get(e.key) ?? [], ranges: e.ranges, lift: e.applied ? { applied: e.applied } : undefined, offset: e.mesh.position } }));
     for (const [key, chunk] of [...this.chunks.entries(), ...baked.map(b => [b.key, b.chunk] as const)] as [string, { mesh: any; source: Feature[]; ranges: Map<string, { start: number; count: number }>; lift?: { applied: Map<string, number> }; offset?: any }][]) {
-      // Extras (dormers, chimneys) belong to buildings their walls chunk already holds.
-      if (!chunk.mesh || !chunk.source.length || key.startsWith(EXTRAS_PREFIX)) continue;
+      // Extras (dormers, chimneys) and room chunks belong to buildings their walls chunk already holds; hidden meshes cannot be clicked.
+      if (!chunk.mesh || !chunk.mesh.visible || !chunk.source.length || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key)) continue;
       chunk.mesh.updateWorldMatrix(true, false);
+      const lift = chunk.lift?.applied;
+      const bounds = this.liftRange(lift);
       const sphere = chunk.mesh.geometry.boundingSphere?.clone().applyMatrix4(chunk.mesh.matrixWorld);
-      if (sphere && !ray.intersectsSphere(sphere)) continue;
+      if (sphere) {
+        const liftPad = Math.max(Math.abs(bounds.min), Math.abs(bounds.max));
+        if (liftPad > 0) sphere.radius += liftPad;
+        if (!ray.intersectsSphere(sphere)) continue;
+      }
       const memo: object = chunk.offset ? chunk.source : chunk; // a baked cell's entry is made per click; its source list is stable
       let index = this.pickIndex.get(memo);
-      if (!index) this.pickIndex.set(memo, index = buildPrismIndex(chunk.source, ORIGIN));
+      // Rebuild if new features were streamed/pushed into `chunk.source` since the first click (feedback 0ffad7d5).
+      if (!index || index.length !== chunk.source.length) this.pickIndex.set(memo, index = buildPrismIndex(chunk.source, ORIGIN));
       let grid = this.pickGrid.get(memo);
       if (!grid || grid.entries !== index) this.pickGrid.set(memo, grid = buildPrismGrid(index));
       toLocal.copy(chunk.mesh.matrixWorld).invert();
@@ -680,8 +687,6 @@ export class ThreeBuildings {
       const unit = chunk.offset ? chunk.mesh.scale.x || 1 : 1;
       if (chunk.offset) { o.multiplyScalar(unit); d.multiplyScalar(unit); o.x += chunk.offset.x; o.y += chunk.offset.y; o.z += chunk.offset.z; }
       const hiddenAttribute = chunk.mesh.geometry.getAttribute('hidden');
-      const lift = chunk.lift?.applied;
-      const bounds = this.liftRange(lift);
       const skip = (id: string) => {
         const range = chunk.ranges.get(id);
         if (!range || this.hidden.has(id)) return true;

@@ -1,0 +1,18 @@
+{
+  "id": "sportcity-haarlemmer-houttuinen",
+  "countedBy": "counted from rectified panorama w02-43 (recording_2025-06-16_03-46-32_02480, 2025-06-16)",
+  "facades": [
+    {
+      "name": "SportCity Haarlemmer Houttuinen twin streetfront (43 deg)",
+      "bearing": 43,
+      "photo": "artifacts/landmark-briefs/sportcity-haarlemmer-houttuinen/w02-43.jpg",
+      "alongM": [0.0, 14.3],
+      "heightM": [4.0, 10.6],
+      "rows": [6, 6],
+      "columns": 6,
+      "symmetric": false,
+      "gables": 0,
+      "note": "Twin 3+3 bay Haarlemmer Houttuinen facades (pale off-white left house with Juliet balconies + brown brick right house) above the dark SportCity gym storefronts."
+    }
+  ]
+}

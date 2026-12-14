@@ -5,11 +5,15 @@
 // in front of the 3D interior. Outputs CityLook-compatible vertex arrays so every custom window shares the exact same
 // ShopRoomAtlas + shopInteriorGlsl.ts shader as extruded buildings.
 import { encodeShopRoomAccent, roomFamilyForTemplate, SHOP_ROOM_WARMTH, shopRoomCell, type ShopRoomFamily } from '../look/shopRoomAtlas.js';
-import { glyphLayout } from '../retailLogos.js';
+import { BAY_LAYER_COUNT } from '../bayLook.js';
+import { glyphLayout, logoFor } from '../retailLogos.js';
+import type { RetailTemplate } from '../retailTemplates.js';
+import { logoTint, wordColours } from '../signFlush.js';
 import type { FitHead, ShopAperture } from './types.js';
 
-/** Inset behind host glass/mullions (metres): negative puts the parallax patch 1.2 cm BEHIND custom 3D mullions. */
-export const APERTURE_INSET_M = -0.012;
+/** Offset proud of opaque host glass (metres): +12 mm sits cleanly in front of opaque GLB glass while staying well behind 50–90 mm 3D mullions/archivolts. */
+export const APERTURE_INSET_M = 0.012;
+const FLAT_LAYER = BAY_LAYER_COUNT + 3;
 
 export type ApertureGeometryData = {
   positions: Float32Array;
@@ -50,7 +54,7 @@ export function chooseApertureSign(
     return { kind: 'glass-letters', text, ink, vM: springH * 0.62, heightM: Math.min(0.32, op.widthM * 0.14) };
   }
   if (h >= 2.4 && op.widthM >= 1.8) {
-    return { kind: 'interior-hung', text, ink, bg, vM: h * 0.76, depthM: -0.15 };
+    return { kind: 'interior-hung', text, ink, bg, vM: Math.min(h - 0.30, h * 0.88), depthM: -0.15 };
   }
   return { kind: 'glass-letters', text, ink, vM: h * 0.68, heightM: Math.min(0.28, op.widthM * 0.14) };
 }
@@ -202,30 +206,68 @@ export function buildApertureGeometry(
       else idx.push(baseVert, baseVert + i, baseVert + i + 1);
     }
 
-    // Aperture-safe signage (tympanum, glass-letters, or interior-hung) using the shared lettering cell
+    // Aperture-safe signage (tympanum, glass-letters, or interior-hung) using the shared lettering/logo cells
     if (letterLayer !== undefined && item.sign) {
       const choice = chooseApertureSign(op, item.sign);
       if (choice.kind !== 'none') {
         const cleanText = choice.text.toUpperCase().replace(/[^A-Z0-9 &' ]+/g, '').trim();
         const layout = glyphLayout(cleanText);
-        if (layout.quads.length && layout.width > 0) {
-          const maxW = Math.max(0.4, op.widthM - 0.36);
-          const targetH = choice.kind === 'glass-letters' ? choice.heightM : 0.28;
-          const letterH = Math.min(targetH, maxW / layout.width);
+        const logo = item.template ? logoFor(item.template as RetailTemplate) : null;
+        const maxW = Math.max(0.4, op.widthM - 0.36);
+        const bgHex = choice.kind === 'glass-letters' ? '#242628' : choice.bg;
+        const outM = insetM + 0.014;
+        const bandOutM = insetM + 0.008;
+
+        if (logo && logo.aspect >= 1.4) {
+          // Wide horizontal chain logo (HEMA, Dirk, Jumbo, Action, Bruna, Kruidvat, ...): logo alone on a clean fascia band.
+          const logoH = Math.min(0.44, maxW / logo.aspect);
+          const logoW = logoH * logo.aspect;
+          if (choice.kind !== 'glass-letters') {
+            const bandH = Math.min(0.48, logoH + 0.14);
+            const bandW = Math.min(op.widthM - 0.16, Math.max(logoW + 0.3, op.widthM * 0.86));
+            pushQuad(op, -bandW / 2, bandW / 2, choice.vM - bandH / 2, choice.vM + bandH / 2, bandOutM, FLAT_LAYER, [0, 0, 1, 1], parseHexRgb(bgHex), [255, 255, 255], 255);
+          }
+          pushQuad(op, -logoW / 2, logoW / 2, choice.vM - logoH / 2, choice.vM + logoH / 2, outM, letterLayer + logo.page, logo.rect, parseHexRgb(logoTint(bgHex)), [255, 255, 255], 255);
+        } else if (layout.quads.length && layout.width > 0) {
+          // Compact/square chain logo (AH, Etos, McDonald's) pairs with the chain wordmark when space allows.
+          const showCompactLogo = !!logo && op.widthM >= 1.6;
+          const logoH = showCompactLogo ? 0.36 : 0;
+          const logoW = showCompactLogo && logo ? logoH * logo.aspect : 0;
+          const gap = showCompactLogo ? 0.12 : 0;
+          const textAvailW = Math.max(0.4, maxW - (showCompactLogo ? logoW + gap : 0));
+          const targetH = choice.kind === 'glass-letters' ? choice.heightM : 0.25;
+          const letterH = Math.min(targetH, textAvailW / layout.width);
           if (letterH >= 0.14) {
-            const totalW = layout.width * letterH;
-            const uStart = -totalW / 2;
-            const outM = choice.kind === 'interior-hung' ? Math.max(insetM + 0.004, choice.depthM) : insetM + 0.006;
-            const inkRgb = parseHexRgb(choice.ink);
-            const bgRgb = parseHexRgb(choice.kind === 'glass-letters' ? '#242628' : choice.bg);
+            const textW = layout.width * letterH;
+            const totalW = (showCompactLogo ? logoW + gap : 0) + textW;
+            if (choice.kind !== 'glass-letters') {
+              const bandH = Math.min(0.48, Math.max(logoH, letterH) + 0.14);
+              const bandW = Math.min(op.widthM - 0.16, Math.max(totalW + 0.3, op.widthM * 0.86));
+              pushQuad(op, -bandW / 2, bandW / 2, choice.vM - bandH / 2, choice.vM + bandH / 2, bandOutM, FLAT_LAYER, [0, 0, 1, 1], parseHexRgb(bgHex), [255, 255, 255], 255);
+            }
+            const leftEdge = -totalW / 2;
+            if (showCompactLogo && logo) {
+              pushQuad(op, leftEdge, leftEdge + logoW, choice.vM - logoH / 2, choice.vM + logoH / 2, outM, letterLayer + logo.page, logo.rect, parseHexRgb(logoTint(bgHex)), [255, 255, 255], 255);
+            }
+            const uStart = leftEdge + (showCompactLogo ? logoW + gap : 0);
+            const wc = wordColours(choice.ink, bgHex);
+            const tintRgb = parseHexRgb(wc.hex);
+            const accRgb = parseHexRgb(wc.accentHex);
             for (const q of layout.quads) {
               pushQuad(
                 op,
                 uStart + q.a0 * letterH, uStart + q.a1 * letterH,
                 choice.vM - letterH / 2, choice.vM + letterH / 2,
-                outM, letterLayer, q.rect, inkRgb, bgRgb, 255,
+                outM, letterLayer, q.rect, tintRgb, accRgb, 255,
               );
             }
+          } else if (showCompactLogo && logo) {
+            const bandH = Math.min(0.62, logoH + 0.16);
+            const bandW = Math.min(op.widthM - 0.16, Math.max(logoW + 0.3, op.widthM * 0.86));
+            if (choice.kind !== 'glass-letters') {
+              pushQuad(op, -bandW / 2, bandW / 2, choice.vM - bandH / 2, choice.vM + bandH / 2, bandOutM, FLAT_LAYER, [0, 0, 1, 1], parseHexRgb(bgHex), [255, 255, 255], 255);
+            }
+            pushQuad(op, -logoW / 2, logoW / 2, choice.vM - logoH / 2, choice.vM + logoH / 2, outM, letterLayer + logo.page, logo.rect, parseHexRgb(logoTint(bgHex)), [255, 255, 255], 255);
           }
         }
       }

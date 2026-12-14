@@ -31,6 +31,7 @@ const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCa
 const metres = (a: { lon: number; lat: number }, lon: number, lat: number) => Math.hypot((a.lon - lon) * 67800, (a.lat - lat) * 111320);
 
 const refine: Record<string, string> = {}, from: Record<string, string> = {};
+const CUISINE_SET = new Set(['pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican']);
 for (const [id, row] of Object.entries(ext.buildings)) {
   const [, lon, lat, word] = row;
   // A named row: the POI of that name within 40 m (an address host moves the row's point off the POI); else within 2 m.
@@ -39,6 +40,8 @@ for (const [id, row] of Object.entries(ext.buildings)) {
   if (!hit) continue;
   const t = refinedTemplateForTags(hit.tags)!;
   if (t === ext.templates[row[0]]) continue;
+  // Chain rows (`@brand`) keep their chain template & archetype; only independent eateries/takeaways refine by cuisine.
+  if (CUISINE_SET.has(t) && word?.startsWith('@')) continue;
   refine[id] = t;
   from[id] = `${ext.templates[row[0]]} -> ${t} (${word ?? hit.tags.name ?? ''})`;
 }

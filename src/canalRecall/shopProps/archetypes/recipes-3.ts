@@ -667,6 +667,91 @@ export function interiorPart3(c: InteriorCtx): boolean {
     box(hw * 1.46, 0.36, 0.58, -hw * 0.12, z0 + 0.18, -0.58, oak);
     for (let i = 0, x = -hw * 0.68; x <= hw * 0.42; x += 0.36, i++) addBouquetBucket(x, z0 + 0.36, -0.56, blooms[(i * 2 + vi) % blooms.length], 0.3);
     addPlant(hw * 0.72, z0, -0.56, 1.0);
+  } else if (tpl === 'lingerie') {
+    // LINGERIE BOUTIQUE (Superbra, Hunkemöller, Livera): blush/boudoir palette, rose-brass pendants,
+    // two-piece lingerie bust forms along the window, illuminated lingerie alcove shelves & delicate hanger rails.
+    const pal = [
+      { rug: 0x9c5668, brass: 0xd4ae64, wood: 0x5c3e32, silk: [0xd46a88, 0x1e181c, 0x8e243c, 0xf2dfd8, 0xc88a98] },
+      { rug: 0x38202c, brass: 0xd8b468, wood: 0x3c2824, silk: [0xa82848, 0x1a1418, 0xe8b4c4, 0xf4e8e4, 0x6a2038] },
+      { rug: 0x7c4a58, brass: 0xc8a45c, wood: 0x72503e, silk: [0xf0dcd8, 0x9c324c, 0x241c22, 0xd888a0, 0xc8a278] },
+      { rug: 0x5c2434, brass: 0xdab870, wood: 0x482c26, silk: [0xd85878, 0xf2e4de, 0x22181c, 0x8c1e38, 0xc89a70] },
+    ][vi];
+    addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe4dc, 0xffc4b8, 0x2a1c22);
+    const brass = M(pal.brass, 0, 0, 0.24, 0.88), wood = M(pal.wood, 0, 0, 0.54, 0.05);
+    const skin = M(0xe6ccb8), silk = pal.silk.map(c => M(c, 0, 0, 0.72, 0.06));
+    box(hw * 1.45, 0.02, 1.05, -hw * 0.08, z0 + 0.015, -0.82, M(pal.rug));
+
+    // Sculpted two-piece lingerie bust forms on brass pedestals in the foreground
+    const addLingerieForm = (mx: number, mz: number, setMat: Mat, s = 0.95) => {
+      cyl(0.16, 0.2, 0.04, mx, z0 + 0.02, mz, brass, 10);
+      cyl(0.022, 0.022, 0.78 * s, mx, z0 + 0.39 * s, mz, brass, 8);
+      // Lower hip + brief
+      cyl(0.105 * s, 0.145 * s, 0.22 * s, mx, z0 + 0.86 * s, mz, setMat, 10);
+      // Bare midriff waist
+      cyl(0.095 * s, 0.105 * s, 0.22 * s, mx, z0 + 1.08 * s, mz, skin, 10);
+      // Bust + bra band
+      cyl(0.125 * s, 0.098 * s, 0.24 * s, mx, z0 + 1.31 * s, mz, setMat, 10);
+      // Neck
+      cyl(0.038 * s, 0.048 * s, 0.12 * s, mx, z0 + 1.49 * s, mz, skin, 8);
+    };
+    addLingerieForm(-hw * 0.56, -0.58, silk[0], 0.95);
+    if (hw > 1.55) addLingerieForm(hw * 0.54, -0.62, silk[1], 0.92);
+    if (hw > 2.05) addLingerieForm(-hw * 0.04, -0.64, silk[2], 0.98);
+
+    // Back wall illuminated lingerie alcove shelves + delicate two-tier brass bra/slip rails
+    box(hw * 1.88, 0.02, 0.03, 0, z1 - 0.36, -1.66, M(0xffe4dc, 0xffc8b8, 0.85));
+    for (const [ri, sy] of [z0 + 1.56, z0 + 0.98].entries()) {
+      box(hw * 1.72, 0.035, 0.3, 0, sy, -1.56, wood);
+      for (const sx of [-hw * 0.78, hw * 0.78]) box(0.03, 0.56, 0.03, sx, sy - 0.28, -1.56, brass);
+      cyl(0.015, 0.015, hw * 1.64, 0, sy - 0.08, -1.46, brass, 8).rotation.z = Math.PI / 2;
+      for (let i = 0, x = -hw * 0.68; x <= hw * 0.68; x += 0.2, i++) {
+        box(0.13, 0.26, 0.05, x, sy - 0.24, -1.46, silk[(i + ri * 2) % silk.length]);
+      }
+      // Folded satin gift boxes on the shelf top
+      for (let i = 0, x = -hw * 0.58; x <= hw * 0.58; x += 0.36, i++) {
+        box(0.24, 0.08, 0.2, x, sy + 0.06, -1.56, silk[(i + ri + 1) % silk.length]);
+      }
+    }
+    // Foreground velvet ottoman / boudoir display bench
+    box(0.76, 0.26, 0.42, hw * 0.04, z0 + 0.26, -1.04, M(pal.rug));
+    for (const lx of [-0.3, 0.3]) box(0.035, 0.14, 0.34, hw * 0.04 + lx, z0 + 0.07, -1.04, brass);
+  } else if (tpl === 'erotic') {
+    // SEX SHOP / EROTIC BOUTIQUE: glowing neon transom tube, parted dark velvet privacy curtains,
+    // backlit display vitrines with sleek gift boxes, and a corset-clad pedestal display in the window.
+    const neonHex = [0xff4da6, 0xff2868, 0xd84dff, 0xff70a8][vi];
+    const neon = M(neonHex, neonHex, 1.0);
+    cyl(0.028, 0.028, hw * 1.84, 0, z1 - 0.12, -0.22, neon, 10).rotation.z = Math.PI / 2;
+    const curt = M([0x281020, 0x3a0c18, 0x1e1030, 0x26161c][vi]);
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 2; i++) cyl(0.12, 0.14, z1 - z0, side * (hw * 0.88 - i * 0.16), z0 + (z1 - z0) / 2, -0.32 - i * 0.05, curt, 10);
+    }
+
+    // Backlit wall vitrine shelves with glowing pink/violet strips and sleek boxes
+    const noir = M(0x161418, 0, 0, 0.42, 0.12), chrome = M(0xc8ccd0, 0, 0, 0.2, 0.85);
+    const items = [M(0xd82858), M(0x1c1820), M(0xe868a0), M(0xc8a048), M(0x782868)];
+    box(hw * 1.66, 1.82, 0.06, 0, z0 + 0.91, -1.68, noir);
+    for (let r = 0; r < 3; r++) {
+      const sy = z0 + 0.56 + r * 0.48;
+      box(hw * 1.58, 0.03, 0.28, 0, sy, -1.54, noir);
+      box(hw * 1.52, 0.015, 0.02, 0, sy + 0.38, -1.6, neon);
+      for (let i = 0, x = -hw * 0.62; x <= hw * 0.62; x += 0.26, i++) {
+        box(0.15, 0.22, 0.12, x, sy + 0.12, -1.54, items[(i + r * 2) % items.length]);
+      }
+    }
+
+    // Foreground lacquer display pedestal + corset bust + glowing neon base ring
+    const px = -hw * 0.18;
+    box(0.46, 0.72, 0.46, px, z0 + 0.36, -0.68, noir);
+    box(0.48, 0.03, 0.48, px, z0 + 0.73, -0.68, neon);
+    cyl(0.022, 0.022, 0.22, px, z0 + 0.85, -0.68, chrome, 8);
+    cyl(0.11, 0.14, 0.34, px, z0 + 1.12, -0.68, M(0x9c1838), 10);
+    cyl(0.12, 0.095, 0.24, px, z0 + 1.38, -0.68, M(0x181418), 10);
+    // Sleek glass-top counter on the right
+    if (hw > 1.45) {
+      box(0.72, 0.82, 0.46, hw * 0.44, z0 + 0.41, -0.84, noir);
+      box(0.74, 0.04, 0.48, hw * 0.44, z0 + 0.84, -0.84, chrome);
+      box(0.68, 0.02, 0.02, hw * 0.44, z0 + 0.78, -0.61, neon);
+    }
   } else if (tpl === 'clothes' || tpl === 'boutique' || tpl === 'episode' || tpl === 'shoes' || tpl === 'vanharen' || tpl === 'secondHand') {
     // STYLISH AMSTERDAM BOUTIQUE / CLOTHING (deterministic per-shop palette & layout randomization across 30+ chains!):
     const id = String(active?.id || tpl || '').toLowerCase();

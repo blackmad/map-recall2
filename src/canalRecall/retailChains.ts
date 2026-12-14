@@ -19,11 +19,44 @@ export type RetailChain = {
 };
 export const RETAIL_CHAINS: Record<string, RetailChain> = RETAIL_CHAINS_GEN as Record<string, RetailChain>;
 const byWikidata = new Map<string, string>(), byName = new Map<string, string>();
-for (const [k, c] of Object.entries(RETAIL_CHAINS)) { if (c.wikidata) byWikidata.set(c.wikidata, k); for (const n of c.names) byName.set(n.toLowerCase(), k); }
-/** The chain an OSM node's tags name (brand:wikidata, then brand or name exactly), or null. */
+const normChainName = (v: string): string => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9&'. -]+/g, ' ').replace(/\s+/g, ' ').trim();
+const prefixEntries: Array<{ norm: string; key: string }> = [];
+for (const [k, c] of Object.entries(RETAIL_CHAINS)) {
+  if (c.wikidata) byWikidata.set(c.wikidata, k);
+  for (const n of c.names) {
+    const low = n.trim().toLowerCase(), norm = normChainName(n);
+    byName.set(low, k);
+    if (norm && !byName.has(norm)) byName.set(norm, k);
+    if (norm.length >= 4) prefixEntries.push({ norm, key: k });
+  }
+}
+// Longest prefix first so "ekoplaza foodmarqt" matches before "ekoplaza", "intertoys xl" before "intertoys".
+prefixEntries.sort((a, b) => b.norm.length - a.norm.length);
+/** Prefix-safe major Dutch chains whose OSM nodes frequently carry a street/branch suffix (e.g. "Ekoplaza Waterlooplein",
+ *  "Intertoys Bilderdijkstraat", "Ekoplaza Foodmarqt Bilderdijkstraat", "MediaMarkt Arena"). */
+const PREFIX_MATCH_CHAINS: ReadonlySet<string> = new Set([
+  'ekoplaza', 'ekoplaza-foodmarqt', 'intertoys', 'intertoys-xl', 'lidl', 'aldi', 'vomar', 'spar', 'spar-city',
+  'dekamarkt', 'plus', 'holland-and-barrett', 'mediamarkt', 'praxis', 'praxis-city', 'gamma', 'karwei', 'blokker',
+  'xenos', 'zeeman', 'wibra', 'flying-tiger-copenhagen', 'dille-and-kamille', 'rituals', 'specsavers', 'pearle',
+  'hans-anders', 'eye-wish', 'vodafone', 'odido', 'kpn', 'burger-king', 'kfc', 'subway', 'new-york-pizza', 'domino-s',
+  'starbucks', 'bagels-and-beans', 'vlaamsch-broodhuys', 'simon-levelt', 'bakker-bart', 'het-zwarte-fietsenplan',
+]);
+/** The chain an OSM node's tags name (brand:wikidata, exact brand/name/short_name, or known Dutch chain prefix with
+ *  branch/location suffix), or null. */
 export function chainForTags(tags: Record<string, string>): string | null {
   const id = tags['brand:wikidata']; if (id && byWikidata.has(id)) return byWikidata.get(id)!;
-  for (const v of [tags.brand, tags.name]) { const k = v && byName.get(v.trim().toLowerCase()); if (k) return k; }
+  const candidates = [tags.brand, tags.name, tags.short_name].filter((v): v is string => !!v && !!v.trim());
+  for (const v of candidates) {
+    const exact = byName.get(v.trim().toLowerCase()) ?? byName.get(normChainName(v));
+    if (exact) return exact;
+  }
+  for (const v of candidates) {
+    const norm = normChainName(v);
+    for (const p of prefixEntries) {
+      if (!PREFIX_MATCH_CHAINS.has(p.key)) continue;
+      if (norm.startsWith(p.norm + ' ') || norm.startsWith(p.norm + '-')) return p.key;
+    }
+  }
   return null;
 }
 /** The chain key a staged template word names ('@lidl'), or null. */
@@ -52,5 +85,7 @@ export const CHAINS_OWN_FRONT: ReadonlySet<string> = new Set(['benu',
   // Lane shops-onesource-20261211: Het Zwarte Fietsenplan drew as a plain bike shop (the bike template has not won, so
   // the chain's colours never applied); four 2025 panoramas show dark capitals on a white fascia
   // (data/retail-ground/chain-board-receipts.json).
-  'het-zwarte-fietsenplan']);
+  'het-zwarte-fietsenplan',
+  // Lane fb-shop-extent-20261213 (note 00147b04): ensure Ekoplaza & Ekoplaza Foodmarqt always draw their own chain front.
+  'ekoplaza', 'ekoplaza-foodmarqt']);
 export const chainOwnFront = (key: string): boolean => CHAINS_OWN_FRONT.has(key);
