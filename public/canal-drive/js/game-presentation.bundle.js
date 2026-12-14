@@ -12,6 +12,30 @@
     return from + (to - from) * (1 - Math.exp(-t2 / HOLD_TAU_MS));
   }
 
+  // src/canalRecall/clearCanvas2d.ts
+  function isWebKitBrowser(nav = typeof navigator !== "undefined" ? navigator : void 0) {
+    const ua = nav?.userAgent ?? "";
+    if (!ua) return false;
+    if (/iPad|iPhone|iPod/i.test(ua)) return true;
+    if (/Macintosh/i.test(ua) && (nav?.maxTouchPoints ?? 0) > 1) return true;
+    return /AppleWebKit\//i.test(ua) && !/Chrome|CriOS|FxiOS|Edg|OPR/i.test(ua);
+  }
+  function clearCanvas2d(ctx, pixelWidth, pixelHeight, restoreScale = 1, forceCopyClear = isWebKitBrowser()) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, pixelWidth, pixelHeight);
+    if (forceCopyClear && pixelWidth > 0 && pixelHeight > 0) {
+      ctx.globalCompositeOperation = "copy";
+      ctx.fillStyle = "rgba(0, 0, 0, 0)";
+      ctx.fillRect(0, 0, pixelWidth, pixelHeight);
+      ctx.globalCompositeOperation = "source-over";
+    }
+    if (restoreScale !== 1) ctx.setTransform(restoreScale, 0, 0, restoreScale, 0, 0);
+  }
+
   // src/canalRecall/ownMap/frame.ts
   var ORIGIN = { lng: 4.9, lat: 52.37 };
   var KX = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180);
@@ -12082,7 +12106,10 @@
     _renderFrame() {
       this._syncViewportSize();
       const ctx = this.ctx;
-      ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+      const backingScale = this.viewport?.backingScale || 1;
+      const backingW = this.canvas?.width || Math.round(CANVAS_W * backingScale);
+      const backingH = this.canvas?.height || Math.round(CANVAS_H * backingScale);
+      clearCanvas2d(ctx, backingW, backingH, backingScale);
       this.hud.beginFrame?.();
       this._runTick();
       const utility = document.getElementById("utility-buttons");
