@@ -1,5 +1,5 @@
 {
-  "toolchain": "ff75c3f5574b4d77ab794ca3abf21b100a213591c1204aacd9659f177ac43b46",
+  "toolchain": "c077d328af84c259759eba8606258b226cf6b897d7ad0da537f761d61f2b068d",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -189,7 +189,7 @@
     "dikker-thijs-leidsestraat": "76a65fa1c47852894ef9ad1cafa96b86ceb6ec593aefe6ac2a01c41435460e65",
     "doelen-hotel": "efd7eb72338c27bd83c8367de27a2e6834f4860af1d7a4745af72d6a70b9a21a",
     "dominicus-savius-school": "62e73153a26c303bf29447ef73d513812c9d7ba5c70eb154127924b7ebc5b6ca",
-    "dominicuskerk": "4f7316d79ba70bfa12866cc3edfa3d883e6bab5cf51dbec21772eefc63933661",
+    "dominicuskerk": "f61cb9e14a3e0ee4a8784bf69b9d4c0cb02ccd72509b9c963d721d6790fe8790",
     "dorus-theus-brug": "1b0e1f2eec9410ddcbf3f3f4d4804b50e26d182e7c73a2c49c38fcb567949881",
     "doubletree-centraal": "3bffa9c0b17bf529028abcc866edb8942b36ef7ac9e0312ff028ab0ce3f715b9",
     "driekoningenstraat-1-17": "d28cec2e0cb3cc5b1a45ca442d1d8c173c138d1fe28bc6087bf06418175201ad",
@@ -765,7 +765,7 @@
     "telegraaf-gebouw": "d4e429d538f9c72dc533562bd52c02db0782db1bef2cca1f4cfad9f2f354dcdc",
     "teun-de-jager": "7080abe3110491931f8062fa0d4bccbf415fd770bff2f578ceb6609a300cea99",
     "the-edge": "c2832f77cdb2950595b320b0350ee149c5230255f8f7df080d7de6f1b9f94b05",
-    "the-movies": "c262aaa8d59def251956fa1dc4a7a4d7df765cc01d7b7a263d85cb8d3df07a28",
+    "the-movies": "948cc7b02ac0f2f0f15eb2230ea044066cabc96a3da99af4f04b23eb781086b9",
     "the-other-side": "1ecafd513098d10cfdbea4b311d45feef25bd97fa7e3cff0fe03ffc3aab23bcb",
     "the-rock": "da91891d5fc5762f0b96bb256b217bec21ce43b894f5317a9538db7dadb44f76",
     "theater-amsterdam": "88fbc5a3818f5f6a8ac4b48010b8a47ab337c7b7272805196a5735be76348e36",

@@ -8221,67 +8221,79 @@
         "w749287652",
         "w749287653",
         "w749287654",
-        "w749599657"
+        "w749599657",
+        "NL.IMBAG.Pand.0363100012171033"
       ],
       "spatialSuppression": false,
       "footprint": {
         "centre": [
-          4.89321725882353,
-          52.3769672
+          4.89315134,
+          52.37694832
         ],
-        "headingDegrees": 90,
-        "lengthMetres": 49.880298147937275,
-        "widthMetres": 43.05533000047106
+        "headingDegrees": 0,
+        "lengthMetres": 50.1,
+        "widthMetres": 43.3
       },
       "surveyed": {
         "anchor": [
-          4.89321725882353,
-          52.3769672
+          4.89315134,
+          52.37694832
         ],
         "northOffsetDegrees": 0,
-        "source": "Actual OSM/BAG plan and mapped roof/tower parts; local east/south metre coordinates"
+        "source": "PDOK BAG 0363100012171033 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/dominicuskerk-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
       },
       "groundAltitudeMetres": 0,
-      "facingOffsetDegrees": 90,
+      "facingOffsetDegrees": 0,
       "attribution": {
         "title": "Dominicuskerk",
         "author": "Map Recall",
         "sourceUrl": "https://dominicusamsterdam.nl/gebouw-en-historie/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free reconstruction. Exact current church parent and four contained roof/body parts. Mapped church roof part w749599657 is rebuilt above21m and clipped to the current parent to avoid encroaching on adjacent BAG0363100012179327; no neighboring building is suppressed. Parent height28.6m and historical part tags up to29m differ; decorative divisions approximate. Unfinished hexagonal tower stump retained; no proposed85m tower built."
+        "modifications": "Refreshed bespoke Neo-Gothic Cuypers church on exact 114-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0): 6-bay Spuistraat and Korte Korsjespoortsteeg side aisles with stepped brick buttresses, stone pinnacles, pointed-arch tracery windows, central triangular-gablet Gothic portal, clerestory, steep pitched slate nave roof, twin NE chapels, and unfinished 28.6 m SW octagonal tower."
+      },
+      "heightMetres": 31.35,
+      "bagYear": 1886,
+      "materialOverrides": {
+        "brick": "#7d6d60",
+        "stone": "#c9c0ad",
+        "slate": "#3c434a",
+        "concrete": "#8f908b",
+        "glass": "#395261",
+        "dark": "#262b30",
+        "gold": "#d4ae48"
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -20.1735782623291,
-          -1.9073486612342094e-7,
-          -26.551708221435547
+          -15.770999908447266,
+          -3.814697322468419e-7,
+          -28.658000946044922
         ],
         "max": [
-          29.70672035217285,
-          28.600000381469727,
-          16.51606559753418
+          34.32400131225586,
+          31.350000381469727,
+          15.414928436279297
         ]
       },
       "placement": {
         "anchor": [
-          4.89321725882353,
-          52.3769672
+          4.89315134,
+          52.37694832
         ],
         "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 180,
+        "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 49.88029861450195,
-        "heightMetres": 28.600000572204593,
-        "depthMetres": 43.06777381896973,
-        "depthCoverage": 1.0002890192340537
+        "widthMetres": 50.095001220703125,
+        "heightMetres": 31.35000076293946,
+        "depthMetres": 44.07292938232422,
+        "depthCoverage": 1.017850563102176
       },
-      "triangles": 14206,
-      "bytes": 173028,
+      "triangles": 4552,
+      "bytes": 71592,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "9208a4591318d8e9",
