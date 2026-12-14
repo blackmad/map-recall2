@@ -9,6 +9,7 @@
 // instance. The interface merged into the class below is what types it.
 
 import { holdProgress } from './loadProgress';
+import { clearCanvas2d } from '../clearCanvas2d';
 import { fpsLabelCapsFromQuery, type FpsLabelCaps } from '../engine/fpsCamera';
 import { hidesOffView } from './offView';
 import {
@@ -916,7 +917,10 @@ export class GamePresentationRuntime {
   _renderFrame(): void {
     this._syncViewportSize();
     const ctx = this.ctx;
-    ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+    const backingScale = this.viewport?.backingScale || 1;
+    const backingW = this.canvas?.width || Math.round(CANVAS_W * backingScale);
+    const backingH = this.canvas?.height || Math.round(CANVAS_H * backingScale);
+    clearCanvas2d(ctx, backingW, backingH, backingScale);
     this.hud.beginFrame?.();
     // Chained stops (chainedRunRuntime.ts): the run's clock, idle end, E key.
     this._runTick();

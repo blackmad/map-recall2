@@ -10,6 +10,7 @@
 // the road ahead, as answeredStreetNameLayer did) and the ferry landings.
 
 import { setDrawn, sharedLedger } from '../../game/labelDrawLedger';
+import { clearCanvas2d } from '../../clearCanvas2d';
 import { markerDuplicatePoiIds, type MarkedPlace } from '../../labels/labelDedupe';
 import { framePhases } from '../framePhases';
 import { LABEL_ROOT_CLASS } from '../../labels/labelStyle';
@@ -413,8 +414,7 @@ export class LabelLayer {
     const priorPose = this.drawnPose;
     this.drawnRev = rev;
     this.drawnPose = pose ?? null;
-    this.ctx.setTransform(1, 0, 0, 1, 0, 0);
-    this.ctx.clearRect(0, 0, w, h);
+    clearCanvas2d(this.ctx, w, h);
     this.placed = [];
     if (!shows) { this.drawn = []; this.fade?.clear(); setDrawn(sharedLedger(globalThis as never), 'engine', [], performance.now()); return; }
     // Which labels win only changes when the camera has moved enough (or every 400 ms while it creeps); in between
