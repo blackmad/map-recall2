@@ -14,7 +14,7 @@
 
 export const CUISINE_TEMPLATES = ['pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican'] as const;
 export type CuisineTemplate = (typeof CUISINE_TEMPLATES)[number];
-export type RefinedTemplate = 'lighting' | 'appliance' | 'queerBar' | 'vape' | 'musicStore' | 'locksmith' | 'toko' | 'coffeeBar' | CuisineTemplate;
+export type RefinedTemplate = 'lighting' | 'appliance' | 'queerBar' | 'vape' | 'musicStore' | 'locksmith' | 'toko' | 'coffeeBar' | 'daycare' | CuisineTemplate;
 
 let cached: boolean | undefined;
 /** The flag for this page, worker (engine/workerPool.ts forwards it) or process; a test sets `__canalRecallShopKinds2`. */
@@ -52,7 +52,8 @@ export function cuisineTemplateForTags(tags: Readonly<Record<string, string>>): 
   if (hasCuisine(cuisine, /^(kebab|doner|döner|shawarma|indonesian|surinamese|chinese_indonesian|friture|fries|chips|pancakes?)$/)) return null;
   if (/\b(d[oö]ner|kebab|shoarma|shawarma|toko|roti)\b/.test(name)) return null;
   if (hasCuisine(cuisine, /^(pizza|italian|pasta)$/) || (amenity === 'restaurant' && /\b(pizzeria|trattoria|osteria|ristorante)\b/.test(name))) return 'pizzeria';
-  if (hasCuisine(cuisine, /^(japanese|sushi|ramen|izakaya|yakitori|udon|soba|teppanyaki)$/) || /\b(sushi|ramen|izakaya)\b/.test(name)) return 'japanese';
+  if (hasCuisine(cuisine, /^(japanese|sushi|ramen|izakaya|yakitori|udon|soba|teppanyaki|okonomiyaki|donburi|katsu|bento|matcha)$/)
+    || /\b(sushi|ramen|izakaya|yakitori|matcha|manoto|akitsu|tokyo|kyoto|osaka|udon|soba|bento|teppanyaki|teriyaki|omakase|okonomiyaki|katsu|donburi)\b/.test(name)) return 'japanese';
   if (hasCuisine(cuisine, /^(chinese|thai|korean|vietnamese|asian|noodle|dim_sum|cantonese|sichuan|malaysian|nepalese_tibetan|oriental)$/)
     || (amenity === 'restaurant' && /\b(dim ?sum|pho\b|bibimbap|hot ?pot|noodle)\b/.test(name))) return 'asian';
   if (hasCuisine(cuisine, /^(indian|nepalese|pakistani|sri_lankan|bangladeshi|curry)$/) || (amenity === 'restaurant' && /\b(tandoori|masala|maharaja|taj mahal|namaste|bollywood)\b/.test(name))) return 'indian';
@@ -79,8 +80,19 @@ export function refinedTemplateForTags(tags: Readonly<Record<string, string>>): 
   const name = (tags.name ?? '').trim();
   const fix = TYPE_FIXES.find(f => f.name.test(name) && (!tags['addr:street'] || tags['addr:street'] === f.street));
   if (fix) return fix.refine;
-  const { amenity, shop, craft } = tags;
+  const { amenity, shop, craft, office, tourism } = tags;
   if (amenity && /^(bar|pub|nightclub|cafe)$/.test(amenity) && (/^(primary|only)$/.test(tags.lgbtq ?? '') || KNOWN_QUEER_BARS.test(name))) return 'queerBar';
+  // Pass 3 Lane K (feedback 49443449): Dutch kinderopvang / daycare chains (Partou, CompaNanny, Kindergarden, etc.).
+  const isDaycareExplicit = /\b(kinderdagverblijf|kinderopvang|kindercentrum|peuterspeelzaal|buitenschoolse opvang|bso|cr[eè]che|daycare|partou|compananny|kindergarden|smallsteps|korein|woest zuid|blos kinderopvang|hero kindercentra|hestia kinderopvang|impuls kinderopvang)\b/i.test(name);
+  const isDaycareShortChain = /^(partou|compananny|kindergarden|smallsteps|blos|korein|hero|hestia|woest zuid|impuls)\b/i.test(name);
+  if (amenity === 'kindergarten' || amenity === 'childcare' || isDaycareExplicit
+    || (isDaycareShortChain && (amenity === 'school' || !!office || !shop || shop === 'yes'))) return 'daycare';
+  // Pass 3 Lane K (feedback c264913e): art cafes classify as coffeeBar, never office.
+  const isArtContext = shop === 'art' || tourism === 'gallery' || amenity === 'arts_centre' || amenity === 'studio' || /\b(art|artsy|atelier|gallery|galerie)\b/i.test(name);
+  if (/\b(artsy avenue|art ?caf[eé]|atelier ?caf[eé]|kunst ?caf[eé]|gallery ?caf[eé])(?![a-z])/i.test(name)
+    || (amenity === 'cafe' && (isArtContext || !!office))
+    || (amenity !== 'pub' && isArtContext && /\b(caf[eé]|koffie|coffee|bar)(?![a-z])/i.test(name))
+    || (!!office && /\b(caf[eé]|koffie|coffee|espresso)(?![a-z])/i.test(name))) return 'coffeeBar';
   if (shop === 'lighting' || shop === 'electrical') return 'lighting';
   if (shop === 'appliance') return 'appliance';
   // Lane fb-shop-extent-20261213 (note 8318be3f, Coolblue classified as cellphone instead of appliance):
@@ -88,11 +100,12 @@ export function refinedTemplateForTags(tags: Readonly<Record<string, string>>): 
   const isApplianceBrand = !!(APPLIANCE_BRANDS[tags['brand:wikidata'] ?? ''] || APPLIANCE_NAMES.test(tags.brand ?? name) || APPLIANCE_NAMES.test(name));
   if (isApplianceBrand && (shop === 'electronics' || shop === 'mobile_phone' || shop === 'computer' || shop === 'consumer_electronics' || shop === 'electrical' || shop === 'yes')) return 'appliance';
   if (shop === 'electronics' && tags.appliance) return 'appliance';
-  // Pass 2 Lane F: vape shop (92265097), piano/music instrument store (a1a86844),
+  // Pass 2 Lane F + Pass 3 Lane K: vape shop (92265097), piano/music instrument store (a1a86844, d3235533),
   // Asian supermarket/toko (171d2e91), specialty coffee roaster/bar (c544841b).
   if (shop === 'e-cigarette' || shop === 'vape' || (shop === 'tobacco' && /\b(vape|vapor|e-?sigaret|e-?cig|shisha)\b/i.test(name))) return 'vape';
   if (shop === 'musical_instrument' || craft === 'musical_instrument' || craft === 'piano_tuner'
-    || (shop === 'music' && /\b(piano|vleugel|gitaar|guitar|viool|violin|instrument|muziekinstrument|brass|drum|synth)\b/i.test(name))) return 'musicStore';
+    || (shop === 'music' && /\b(piano|piano'?s|vleugel|clavis|cristofori|keymusic|bax ?music|muziek(handel|winkel|huis)?|gitaar|guitar|viool|violin|instrument|muziekinstrument|brass|drum|synth|orgel|klavier|harp|cello)\b/i.test(name))
+    || (!!shop && shop !== 'vacant' && /\b(piano|piano'?s|vleugel|clavis|cristofori|keymusic|muziekinstrument)\b/i.test(name))) return 'musicStore';
   if ((shop === 'supermarket' || shop === 'convenience' || shop === 'greengrocer' || shop === 'deli' || shop === 'asian' || shop === 'food') && ASIAN_GROCER_NAMES.test(name)) return 'toko';
   if ((amenity === 'cafe' || shop === 'coffee') && SPECIALTY_COFFEE_NAMES.test(name)) return 'coffeeBar';
   return cuisineTemplateForTags(tags);

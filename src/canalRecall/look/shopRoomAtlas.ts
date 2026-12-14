@@ -127,7 +127,7 @@ export function roomFamily2(template: string, goods?: string): ShopRoomFamily | 
     case 'famServices': case 'estateAgent': case 'travelAgency': case 'copyShop': case 'office': case 'locksmith': return 'officeDesks';
     case 'lighting': return 'lightingShop';
     case 'appliance': return 'applianceShowroom';
-    case 'coffeeBar': return 'specialtyCoffee';
+    case 'coffeeBar': case 'daycare': return 'specialtyCoffee';
     case 'cocktailBar': case 'queerBar': case 'vape': return 'cocktailGlow';
     case 'deli': case 'organic': case 'toko': return 'organicMarket';
     case 'hema': return 'supermarketAisle';
@@ -168,7 +168,7 @@ export function roomFamilyForTemplate(template: RetailTemplate | string, goods?:
       return 'supermarketAisle';
     case 'brownBar': case 'coffeeshop': case 'smartshop': case 'gallgall': case 'liquor': case 'tattoo': case 'cocktailBar': case 'hotel': case 'vape':
       return 'brownCafeAmber';
-    case 'clothes': case 'shoes': case 'boutique': case 'optician': case 'furnishing': case 'jeweller': case 'gallery': case 'hema': case 'tailor': case 'toyShop':
+    case 'clothes': case 'shoes': case 'boutique': case 'optician': case 'furnishing': case 'jeweller': case 'gallery': case 'hema': case 'tailor': case 'toyShop': case 'daycare':
       return 'boutiqueMinimal';
     case 'books': case 'bruna': case 'bestseller': case 'tobacco': case 'souvenir': case 'duck': case 'famShops': case 'recordShop': case 'stationery': case 'musicStore':
       return 'bookshopWood';

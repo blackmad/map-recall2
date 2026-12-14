@@ -27,12 +27,16 @@ export function archetypeFor(tpl: string, id = ''): string {
   // (an estate agent is not a pharmacy), and an explicit queer bar draws a bright modern bar room.
   if (/^(coolblue|mediamarkt|media-markt)$/.test(k) || tpl === 'appliance') return 'appliance';
   if (tpl === 'lighting') return 'lighting';
+  // Pass 3 Lane K: daycare / kinderopvang chains (49443449), art cafes (c264913e), piano stores (d3235533), Japanese restaurants (992744af)
+  if (tpl === 'daycare' || /^(partou|compananny|kindergarden|smallsteps|korein|woest-zuid|blos-kinderopvang|hero-kindercentra|hestia-kinderopvang|impuls-kinderopvang|kinderopvang|kinderdagverblijf)\b/.test(k)) return 'daycare';
+  if (/\b(artsy-avenue|art-?cafe|atelier-?cafe|kunst-?cafe)\b/.test(k)) return 'coffeeBar';
   if (['famServices', 'estateAgent', 'office', 'travelAgency', 'copyShop'].includes(tpl)) return 'office';
   if (tpl === 'queerBar') return 'queerBar';
   if (tpl === 'locksmith') return 'locksmith';
   if (tpl === 'vape') return 'vape';
-  if (tpl === 'musicStore') return 'musicStore';
+  if (tpl === 'musicStore' || /\b(piano|vleugel|clavis|cristofori|keymusic)\b/.test(k)) return 'musicStore';
   if (tpl === 'coffeeBar') return 'coffeeBar';
+  if (['eatery', 'restaurant', 'takeaway', 'famHoreca'].includes(tpl) && /\b(sushi|ramen|izakaya|yakitori|matcha|manoto|akitsu|tokyo|kyoto|osaka|udon|soba|bento)\b/.test(k)) return 'japanese';
   if (/^(bagels-and-beans)/.test(k)) return 'bagels';
   if (/^(wakuli)/.test(k)) return 'wakuli';
   if (/^(sla)$/.test(k) || tpl === 'sla') return 'saladBar';
@@ -116,6 +120,7 @@ export function archetypeFor(tpl: string, id = ''): string {
 export function roomThemeFor(arch: string, v = 0): RoomTheme {
   const vi = ((v | 0) % 4 + 4) % 4;
   if (arch === 'office') return { wall: 0xf0f0ec, wainscot: 0xd8d8d2, floor: 0x948c80, floorStyle: 'wood', light: 0xf8faff, intensity: 3.0, frame: 0x2c3a4e };
+  if (arch === 'daycare') return { wall: 0xfaf5ea, wainscot: 0xdce8dc, floor: 0xc8a878, floorStyle: 'wood', light: 0xfff6e0, intensity: 3.2, frame: 0xe8e4da };
   if (arch === 'lighting') return { wall: 0x5c544c, wainscot: 0x38322e, floor: 0x766450, floorStyle: 'wood', light: 0xffe4b0, intensity: 3.4, frame: 0x26231f };
   if (arch === 'appliance') return { wall: 0xf2f4f6, wainscot: 0xd8dcdf, floor: 0xb8bcc0, floorStyle: 'tile', light: 0xf6faff, intensity: 3.1, frame: 0x1d5fb4 };
   // Pass 2 Lane F: dedicated warm/bright themes for specialty coffee (c544841b), locksmith (10bafcd5), vape (92265097),
