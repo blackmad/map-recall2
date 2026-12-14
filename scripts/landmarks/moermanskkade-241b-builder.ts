@@ -112,8 +112,16 @@ export function buildMoermanskkade241b(_w: number, _d: number, b: BuildingTools)
     ];
     for (const [y0, y1] of ys) {
       for (const [v0, v1] of vSpans) {
-        const [gx, gz] = pt(uFace, (v0 + v1) / 2);
-        box(gx, y0, gz, v1 - v0, y1 - y0, 0.20, 'glass', ang + outSign * (Math.PI / 2));
+        const vm = (v0 + v1) / 2, vw = v1 - v0;
+        const [gx, gz] = pt(uFace, vm);
+        const sideAng = ang + outSign * (Math.PI / 2);
+        box(gx, y0, gz, vw, y1 - y0, 0.20, 'glass', sideAng);
+        const [fx, fz] = pt(uFace + outSign * 0.15, vm);
+        box(fx, (y0 + y1) / 2 - 0.04, fz, vw, 0.08, 0.06, 'frame', sideAng);
+        for (const s of [-1, 1]) {
+          const [mx, mz] = pt(uFace + outSign * 0.15, vm + s * (vw * 0.22));
+          box(mx, y0, mz, 0.08, y1 - y0, 0.06, 'frame', sideAng);
+        }
       }
     }
   }

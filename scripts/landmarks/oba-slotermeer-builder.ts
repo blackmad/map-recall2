@@ -17,10 +17,43 @@ export function buildObaSlotermeer(_w: number, _d: number, b: BuildingTools) {
     return s;
   }
 
+  /** Framed, mullioned & transomed window standing proud of the wall with zero z-fighting. */
+  function framedWin(
+    ptFn: (u: number, out?: number) => [number, number],
+    u: number,
+    y0: number,
+    wWin: number,
+    hWin: number,
+    angRad: number,
+    outOffset = 0,
+  ) {
+    const [gx, gz] = ptFn(u, outOffset);
+    box(gx, y0, gz, wWin, hWin, 0.20, 'glass', angRad);
+    const [fx, fz] = ptFn(u, outOffset + 0.14);
+    box(fx, y0 + hWin - 0.08, fz, wWin, 0.08, 0.06, 'stone', angRad);
+    box(fx, y0 + hWin * 0.56, fz, wWin, 0.06, 0.06, 'stone', angRad);
+    box(fx, y0 + 0.08, fz, 0.07, hWin - 0.16, 0.06, 'stone', angRad);
+    for (const s of [-1, 1]) {
+      const [jx, jz] = ptFn(u + s * (wWin / 2 - 0.04), outOffset + 0.14);
+      box(jx, y0 + 0.08, jz, 0.08, hWin - 0.16, 0.06, 'stone', angRad);
+    }
+    const [sx, sz] = ptFn(u, outOffset + 0.15);
+    box(sx, y0 - 0.02, sz, wWin + 0.10, 0.09, 0.10, 'stone', angRad);
+  }
+
+  /** Parapet coping along a perimeter edge. */
+  function parapet(a: [number, number], q: [number, number], yTop: number) {
+    const dx = q[0] - a[0], dz = q[1] - a[1], l = Math.hypot(dx, dz);
+    if (l < 0.5) return;
+    const angP = Math.atan2(-dz / l, dx / l);
+    box((a[0] + q[0]) / 2, yTop - 0.02, (a[1] + q[1]) / 2, l + 0.12, 0.22, 0.34, 'stone', angP);
+  }
+
   // ---- 1. Exact BAG Footprint Shell with interior courtyard (0..18.80 m warm taupe-grey brick) ----
   const fullShape = makeShape(rings[0], rings.slice(1));
   add(openTopPrism(fullShape, 0, 18.80), 'brick');
   add(upwardRoofPlane(fullShape, 18.80), 'slate');
+  for (let i = 0; i < rings[0].length - 1; i++) parapet(rings[0][i], rings[0][i + 1], 18.80);
 
   // Main N street front (e2: (32.786,-9.632) -> (-14.019,-22.071), len = 48.43 m, brg 15 deg)
   const A: [number, number] = [32.786, -9.632];
@@ -40,13 +73,16 @@ export function buildObaSlotermeer(_w: number, _d: number, b: BuildingTools) {
     for (const y0 of [19.4, 22.4]) {
       for (let i = 0; i < 5; i++) {
         const u = 1.6 + (i + 0.5) * (17.2 / 5);
-        const [gx, gz] = pt(u, -0.15);
-        box(gx, y0, gz, 2.20, 2.00, 0.24, 'glass', ang);
+        framedWin(pt, u, y0, 2.20, 2.00, ang, -0.15);
       }
     }
+    // Parapet coping on the 6-storey east wing roof (y = 25.20 m)
+    const [rwx, rwz] = pt(10.4, -wingD / 2 - 0.15);
+    box(rwx, 25.12, rwz, wingW + 0.24, 0.20, wingD + 0.24, 'stone', ang);
     // Recessed rooftop penthouse behind the right 4-storey wing (y = 18.80..20.80 m)
     const [px, pz] = pt(34.0, -5.5);
     box(px, 18.80, pz, 24.0, 2.00, 8.0, 'brick', ang);
+    box(px, 20.72, pz, 24.20, 0.18, 8.20, 'stone', ang);
   }
 
   // ---- 3. Main North Facade (e2, 48.43 m): Ground shopfronts, 1st-floor panoramic library windows, 11 upper axes ----
@@ -65,12 +101,7 @@ export function buildObaSlotermeer(_w: number, _d: number, b: BuildingTools) {
     const pitch = (len - 3.6) / 11;
     for (let i = 0; i < 11; i++) {
       const u = 1.8 + (i + 0.5) * pitch;
-      const [gx, gz] = pt(u, 0.0);
-      for (const y0 of [9.20, 13.40]) {
-        box(gx, y0, gz, 2.35, 2.35, 0.20, 'glass', ang);
-        const [sx, sz] = pt(u, 0.15);
-        box(sx, y0 - 0.06, sz, 2.45, 0.10, 0.08, 'stone', ang);
-      }
+      for (const y0 of [9.20, 13.40]) framedWin(pt, u, y0, 2.35, 2.35, ang);
     }
   }
 
@@ -93,10 +124,14 @@ export function buildObaSlotermeer(_w: number, _d: number, b: BuildingTools) {
     box(gx, 0.10, gz, l - 2.4, 3.40, 0.20, 'glass', ang2);
     box(gx, 4.30, gz, l - 2.4, 3.45, 0.20, 'glass', ang2);
     const pitch = (l - 2.4) / n;
+    for (let i = 0; i <= n; i++) {
+      const [mx, mz] = pt2(1.2 + i * pitch, 0.14);
+      box(mx, 0.10, mz, 0.10, 3.40, 0.06, 'stone', ang2);
+      box(mx, 4.30, mz, 0.10, 3.45, 0.06, 'stone', ang2);
+    }
     for (let i = 0; i < n; i++) {
       const u = 1.2 + (i + 0.5) * pitch;
-      const [wx, wz] = pt2(u, 0.0);
-      for (const y0 of [9.20, 13.40]) box(wx, y0, wz, Math.min(2.2, pitch * 0.56), 2.30, 0.20, 'glass', ang2);
+      for (const y0 of [9.20, 13.40]) framedWin(pt2, u, y0, Math.min(2.2, pitch * 0.56), 2.30, ang2);
     }
   }
 }

@@ -19,6 +19,12 @@ export function buildObaWaterlandplein(_w: number, _d: number, b: BuildingTools)
   const fullShape = makeShape(ring);
   add(openTopPrism(fullShape, 0, 9.80), 'brick');
   add(upwardRoofPlane(fullShape, 9.80), 'slate');
+  for (let i = 0; i < ring.length - 1; i++) {
+    const a = ring[i], q = ring[i + 1];
+    const l = Math.hypot(q[0] - a[0], q[1] - a[1]);
+    if (l < 0.8) continue;
+    box((a[0] + q[0]) / 2, 9.68, (a[1] + q[1]) / 2, l + 0.12, 0.22, 0.34, 'stone', Math.atan2(-(q[1] - a[1]) / l, (q[0] - a[0]) / l));
+  }
 
   // Main NNW Waterlandplein front (e1: (29.188,-46.036) -> (-44.719,-13.27), len = 80.84 m, brg 336 deg)
   const A: [number, number] = [29.188, -46.036];
@@ -61,8 +67,18 @@ export function buildObaWaterlandplein(_w: number, _d: number, b: BuildingTools)
         const onOchre = fl >= 3 && u >= 26.0;
         const [gx, gz] = pt(u, onOchre ? outFront + 0.12 : outFront);
         box(gx, y0, gz, 2.75, 1.85, 0.24, 'glass', ang);
+        if (u > 33) {
+          const [fx1, fz1] = pt(u, (onOchre ? outFront + 0.12 : outFront) + 0.13);
+          box(fx1, y0 + 0.04, fz1, 0.08, 1.76, 0.06, 'frame', ang);
+          box(fx1, y0 + 1.15, fz1, 2.55, 0.06, 0.06, 'frame', ang);
+        }
         const [gx2, gz2] = pt(u, onOchre ? outBack - 0.12 : outBack);
         box(gx2, y0, gz2, 2.75, 1.85, 0.24, 'glass', ang);
+        if (u > 34.0) {
+          const [fx2, fz2] = pt(u, (onOchre ? outBack - 0.12 : outBack) - 0.13);
+          box(fx2, y0 + 0.04, fz2, 0.08, 1.76, 0.06, 'frame', ang);
+          box(fx2, y0 + 1.15, fz2, 2.55, 0.06, 0.06, 'frame', ang);
+        }
         // Projecting balconies on alternating bays along the courtyard back (clear of the corner tower at u=9..31)
         if (u > 32.0 && (i + fl) % 2 === 0) {
           const [balX, balZ] = pt(u, outBack - 0.62);
