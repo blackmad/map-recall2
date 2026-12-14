@@ -29,7 +29,7 @@ import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
-import { frontCoplanarOn } from './shopProps/flags.js';
+import { frontCoplanarOn, shopUpgradesOn } from './shopProps/flags.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
 
 export type V3 = [number, number, number];
@@ -742,7 +742,108 @@ export function calibrateFasciaHex(hex: string): string {
 }
 
 /** Heritage shopfront templates that use a classic curved Dutch markies awning instead of a straight uitvalscherm. */
-const MARKIES_TEMPLATES = new Set<string>(['brownBar', 'bakery', 'cheese', 'florist', 'boutique', 'books', 'pancake', 'eatery', 'cafe']);
+const MARKIES_TEMPLATES = new Set<string>([
+  'brownBar', 'bakery', 'cheese', 'florist', 'boutique', 'books', 'pancake', 'eatery', 'cafe',
+  'pizzeria', 'indian', 'wineShop', 'chocolatier', 'deli', 'jeweller',
+]);
+
+const MENUKAST_TEMPLATES = new Set<string>([
+  'eatery', 'restaurant', 'pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican',
+  'pancake', 'coffeeBar', 'brownBar', 'cocktailBar', 'queerBar', 'hotel',
+]);
+const SCONCE_TEMPLATES = new Set<string>([
+  'eatery', 'restaurant', 'pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican',
+  'pancake', 'coffeeBar', 'brownBar', 'cocktailBar', 'bakery', 'boutique', 'books', 'jeweller',
+  'wineShop', 'chocolatier', 'deli', 'hotel',
+]);
+const CURTAIN_TEMPLATES = new Set<string>(['eatery', 'restaurant', 'cafe', 'coffeeBar', 'brownBar', 'pizzeria', 'indian', 'pancake']);
+const FROSTED_BAND_TEMPLATES = new Set<string>(['office', 'practice', 'dentalClinic', 'veterinary', 'beautySalon']);
+const TILED_RISER_TEMPLATES = new Set<string>([
+  'bakery', 'turkishBakery', 'deli', 'fishmonger', 'butcher', 'cheese', 'pizzeria', 'eatery',
+  'cafe', 'coffeeBar', 'brownBar', 'chocolatier', 'gelato', 'pancake',
+]);
+const TILE_RISER_HEXES = ['#1f3e32', '#5c2428', '#d8cfbe', '#223850', '#38463a'] as const;
+
+/** Wall-mounted illuminated menukast (menu display box) beside a restaurant or café entrance. */
+function drawMenukast(b: Builder, door: { a0: number; a1: number } | null, s0: number, s1: number, base: number, frame: string): void {
+  if (!door || b.far) return;
+  const w = 0.42, gap = 0.14;
+  // Prefer the wider side beside the door, staying inside the front span.
+  const leftSpace = door.a0 - s0 - FRONT.postM, rightSpace = s1 - FRONT.postM - door.a1;
+  let m0: number | null = null;
+  if (rightSpace >= w + gap && rightSpace >= leftSpace) m0 = door.a1 + gap;
+  else if (leftSpace >= w + gap) m0 = door.a0 - gap - w;
+  if (m0 === null) return;
+  const m1 = m0 + w, z0 = base + 1.18, z1 = base + 1.72;
+  b.box(m0, m1, FRONT.frameOutM - 0.02, FRONT.frameOutM + 0.055, z0, z1, shadeHex(frame, 0.85), false, true);
+  // Warm lit cream menu sheet inside the slim dark/brass bezel
+  b.panel(m0 + 0.04, m1 - 0.04, FRONT.frameOutM + 0.059, z0 + 0.045, z1 - 0.045, '#f4ebd8', true);
+  // Subtle dark header bar on the menu card
+  b.panel(m0 + 0.06, m1 - 0.06, FRONT.frameOutM + 0.062, z1 - 0.12, z1 - 0.075, '#3a322c');
+}
+
+/** Slim gooseneck / bracket fascia sconce lights over warm/historic signboards (6 tris per sconce). */
+function drawFasciaSconces(b: Builder, pieces: readonly [number, number][], top: number, frame: string): void {
+  if (b.far) return;
+  const armHex = shadeHex(frame, 0.72);
+  for (const [p0, p1] of pieces) {
+    const span = p1 - p0;
+    if (span < 2.2) continue;
+    const count = span >= 6.5 ? 3 : 2;
+    for (let i = 0; i < count; i++) {
+      const a = p0 + ((i + 0.5) / count) * span;
+      // Top arm strip from fascia cap out to lamp head (2 tris)
+      b.face([b.P(a - 0.015, FRONT.fasciaOutM, top + 0.05), b.P(a + 0.015, FRONT.fasciaOutM, top + 0.05), b.P(a + 0.015, FRONT.capOutM + 0.24, top + 0.05), b.P(a - 0.015, FRONT.capOutM + 0.24, top + 0.05)], [0, 0, 1], armHex);
+      // Downward lamp shade front (2 tris) + warm lit glow strip (2 tris)
+      b.panel(a - 0.055, a + 0.055, FRONT.capOutM + 0.24, top - 0.03, top + 0.05, armHex);
+      b.panel(a - 0.04, a + 0.04, FRONT.capOutM + 0.244, top - 0.03, top + 0.005, '#ffe0a0', true);
+    }
+  }
+}
+
+/** Window dressing & privacy layers: Japanese noren, Dutch café curtains (vitrage), or frosted lower privacy band. */
+function drawWindowDressing(b: Builder, tpl: string, c0: number, c1: number, zr: number, head: number, seed: string): void {
+  if (b.far) return;
+  const h = head - zr;
+  if (h < 0.8 || c1 - c0 < 0.6) return;
+  const o = FRONT.contentOutM + 0.022;
+  if (tpl === 'japanese') {
+    // Dark-indigo noren half-curtain valance split into crisp panels across the top of the glass
+    const norenH = Math.min(0.46, h * 0.24), panels = Math.max(2, Math.floor((c1 - c0) / 0.55)), pw = (c1 - c0) / panels;
+    const norenHex = hash01(`${seed}:noren`) < 0.65 ? '#223048' : '#3a2628';
+    for (let k = 0; k < panels; k++) {
+      b.panel(c0 + k * pw + 0.025, c0 + (k + 1) * pw - 0.025, o, head - norenH, head - 0.02, norenHex, false, 0.88);
+    }
+    return;
+  }
+  if (FROSTED_BAND_TEMPLATES.has(tpl)) {
+    // Soft etched/frosted lower privacy film on offices, clinics, practices, salons
+    const bandH = h * 0.38;
+    b.panel(c0 + 0.02, c1 - 0.02, o, zr + 0.02, zr + bandH, '#d8dcd9', false, 0.9);
+    b.panel(c0 + 0.02, c1 - 0.02, o + 0.004, zr + bandH - 0.025, zr + bandH, '#eef1ee', false, 0.95);
+    return;
+  }
+  if (CURTAIN_TEMPLATES.has(tpl) && hash01(`${seed}:curtain`) < 0.45) {
+    // Classic half-height Dutch café curtain (vitrage) with brass rail
+    const curH = h * 0.28;
+    const hex = tpl === 'indian' ? '#7a242c' : '#e8e0cf';
+    b.panel(c0 + 0.02, c1 - 0.02, o, zr + 0.02, zr + curH, hex, false, 0.86);
+    b.panel(c0 + 0.02, c1 - 0.02, o + 0.004, zr + curH - 0.015, zr + curH + 0.015, '#c8a248', false, 0.92);
+  }
+}
+
+/** Glazed ceramic tile stall riser accent on ~35% of classic food & hospitality puis. */
+function drawTiledRiser(b: Builder, tpl: string, c0: number, c1: number, base: number, zr: number, riserOut: number, seed: string): boolean {
+  if (b.far || !TILED_RISER_TEMPLATES.has(tpl) || hash01(`${seed}:tileRiser`) >= 0.35) return false;
+  const tileHex = TILE_RISER_HEXES[Math.floor(hash01(`${seed}:tileHex`) * TILE_RISER_HEXES.length)];
+  const plinthH = Math.min(0.11, (zr - base) * 0.25);
+  b.panel(c0, c1, riserOut, base, base + plinthH, '#2c2a28', false, 0.84);
+  b.panel(c0, c1, riserOut, base + plinthH, zr, tileHex, false, 0.92);
+  // Subtle grout line mid-riser so the ceramic courses catch the light
+  const mid = base + plinthH + (zr - base - plinthH) * 0.5;
+  b.panel(c0, c1, riserOut + 0.004, mid - 0.008, mid + 0.008, shadeHex(tileHex, 0.72), false, 0.8);
+  return true;
+}
 
 /**
  * Storefronts 2.0: clean architectural glazing fallback when parallax `shopRoom` is absent.
@@ -1128,7 +1229,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     if (windows) { content(b, look, c0, c1, zr, puiTop - FRONT.headGapM, seed); continue; }
     const panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM))), pw = (c1 - c0) / panes;
     const room3d = !!input.rooms?.includes(bay) && shop3dInteriorsOn(), room = room3d || !!input.rooms?.includes(bay) && !!props?.inside;
-    b.panel(c0, c1, props?.inside && !room ? INSIDE.riserOutM : 0.04, base, zr, riser, false, 0.92);
+    const riserOut = props?.inside && !room ? INSIDE.riserOutM : 0.04;
+    if (!shopUpgradesOn() || !drawTiledRiser(b, input.template, c0, c1, base, zr, riserOut, input.seed)) {
+      b.panel(c0, c1, riserOut, base, zr, riser, false, 0.92);
+    }
     b.slab(c0 - 0.02, c1 + 0.02, 0.01, FRONT.sillOutM + 0.02, zr - 0.05, zr, frame, 'top');
     if (room3d && input.roomTier === 'walls') {
       // The near-room tier: the bay keeps its pane (goods over a dark backing that closes the cut) until the rooms chunk
@@ -1155,6 +1259,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     }
     // Storefronts 2.0: 3D mullions with side returns in near mode (skip in far mode for 12-tri coarse budget).
     if (!far) for (let k = 1; k < panes; k++) { const a = c0 + k * pw; b.fin(a - FRONT.mullionM / 2, a + FRONT.mullionM / 2, FRONT.contentOutM, FRONT.frameOutM - 0.03, zr, puiTop, frame); }
+    // Generic storefront upgrades: noren / café curtains / frosted lower privacy bands behind mullions.
+    if (shopUpgradesOn() && !far) drawWindowDressing(b, input.template, c0, c1, zr, head, seed);
     // Transom lights carry their own glazing bars (two per pane) on cafés and small-paned fronts.
     if (hasLights && look.paneM && !far) for (let k = 0; k < panes; k++) for (const t of [1 / 3, 2 / 3]) { const a = c0 + (k + t) * pw; b.panel(a - 0.02, a + 0.02, 0.055, head + FRONT.transomM, puiTop, frame); }
   }
@@ -1170,6 +1276,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     }
   }
   const bladeAt = look.blade ? templateBladeAt(door && door.a0 < (s0 + s1) / 2 ? 'start' : 'end', s0, s1, input.span, drawnWord) : null;
+  if (shopUpgradesOn() && !far && !windows) {
+    if (MENUKAST_TEMPLATES.has(input.template)) drawMenukast(b, door, s0, s1, base, frame);
+    if (!onWall && !unnamed && SCONCE_TEMPLATES.has(input.template)) drawFasciaSconces(b, pieces, top, frame);
+  }
   if (look.blade && bladeAt !== null) {
     const at = bladeAt;
     let [z0, z1] = templateBladeBand(top);

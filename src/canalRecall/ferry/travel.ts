@@ -1,4 +1,4 @@
-import { BERTH_RADIUS, connectedTerminals, type FerryLink, type Point, type Segment, type Terminal } from './network';
+import { BERTH_RADIUS, connectedTerminals, type FerryLink, type Point, type Segment, type Terminal, type VesselKind } from './network';
 import { meanAngle, nearCluster, nearestBerth, onPierEdge, PIER_EDGE_WATER_AHEAD, pierClusters, pierEdge } from './pierEdge';
 
 /**
@@ -58,6 +58,13 @@ export const ACCESS_CORRIDOR = 20;
 export const FERRY_MAX_SPEED = 180;
 /** About 33 m long and 9 m wide, like the IJveer 60 model. */
 export const FERRY_SIZE = { length: 96, width: 27 } as const;
+/** Canalboat cruising cap when boarded from a bike at a canal dock. */
+export const BOAT_MAX_SPEED = 165;
+/** About 14 m long and 5 m wide, compact enough for Amsterdam's inner canals and bridges. */
+export const BOAT_SIZE = { length: 42, width: 15 } as const;
+
+type HullSize = { readonly length: number; readonly width: number };
+const vesselSizeOf = (terminal: Pick<Terminal, 'kind'>): HullSize => (terminal.kind === 'boat' ? BOAT_SIZE : FERRY_SIZE);
 
 export interface FerryPlayer extends Point {
   angle: number;
@@ -69,6 +76,8 @@ export interface FerryPlayer extends Point {
   width: number;
   isBoat?: boolean;
   ferryOrigin?: Terminal | null;
+  /** Which vessel the rider is aboard (`'ferry'` for IJ ferries, `'boat'` for canalboats). */
+  ferryVessel?: VesselKind;
   ferryDeparted?: boolean;
   /** Piers not yet dockable on this crossing (REARM_RADIUS hysteresis). Absent: all are. */
   ferryUnarmed?: string[];
@@ -117,9 +126,19 @@ export function ferryLinksOf(track: FerryTrack): FerryLink[] {
   return (track._ferryLinks ||= track.segments.flatMap(s => (s.ferryLink ? [s.ferryLink] : [])));
 }
 
-/** The terminal accesses (a dozen at most), cached on the track like its links. */
+/** The terminal accesses (IJ ferry piers + canalboat docks), cached on the track like its links. */
 export function ferryAccessesOf(track: FerryTrack): Segment[] {
-  return (track._ferryAccesses ||= track.segments.filter(s => s.type === 'ferry-access' && s.ferryTerminal));
+  return (track._ferryAccesses ||= track.segments.filter(
+    s => (s.type === 'ferry-access' || s.type === 'canal-dock') && s.ferryTerminal,
+  ));
+}
+
+/** Every dockable terminal on the track (IJ ferry piers and canalboat docks), once each. */
+export function allDockTerminalsOf(track: FerryTrack): Terminal[] {
+  const found = new Map<string, Terminal>();
+  for (const t of ferryTerminalsOf(ferryLinksOf(track))) found.set(t.id, t);
+  for (const s of ferryAccessesOf(track)) if (s.ferryTerminal) found.set(s.ferryTerminal.id, s.ferryTerminal);
+  return [...found.values()];
 }
 
 /** The terminals grouped by the quay they share, cached on the track. */
@@ -177,7 +196,7 @@ export type Boarding = { terminal: Terminal; berth: Point & { angle: number } };
 
 /** The terminal this rider boards at this frame, and where the vessel is launched. */
 export function boardingTerminal(player: FerryPlayer, access: Segment | undefined, isWater: WaterTest): Boarding | null {
-  const terminal = access?.type === 'ferry-access' ? access.ferryTerminal : undefined;
+  const terminal = (access?.type === 'ferry-access' || access?.type === 'canal-dock') ? access.ferryTerminal : undefined;
   if (!terminal || player.speed < 1) return null;
   if (Math.hypot(player.x - terminal.x, player.y - terminal.y) > BOARD_RADIUS) return null;
   // Not when riding back off the pier towards the street.
@@ -187,7 +206,7 @@ export function boardingTerminal(player: FerryPlayer, access: Segment | undefine
   const water = pierShore(terminal, isWater);
   if (!water) return null;
   if (water.angle !== null && angleBetween(player.angle, water.angle) > BOARD_HEADING_TOLERANCE) return null;
-  return { terminal, berth: launchBerth(water, player.angle, isWater) };
+  return { terminal, berth: launchBerth(water, player.angle, isWater, vesselSizeOf(terminal)) };
 }
 
 /**
@@ -211,9 +230,9 @@ export const LAUNCH_LEAD = 36; // 12 m
  * an inlet at Zamenhofstraat (16 m) and along the quay itself at Pontsteiger,
  * where the vessel drove ashore (2026-10-31). A ferry leaves towards open water.
  */
-export function openWaterHeading(from: Point, angle: number, isWater: WaterTest): number {
+export function openWaterHeading(from: Point, angle: number, isWater: WaterTest, size: HullSize = FERRY_SIZE): number {
   let best = angle, bestRun = -1;
-  const steps = 6, half = FERRY_SIZE.width / 2 + 3;
+  const steps = 6, half = size.width / 2 + 3;
   for (let i = 0; i <= 2 * steps; i++) {
     // 0, -1, 1, -2, 2, …: ties keep the heading nearest the boarding heading.
     const k = i === 0 ? 0 : (i % 2 ? -(i + 1) / 2 : i / 2);
@@ -235,10 +254,10 @@ export function openWaterHeading(from: Point, angle: number, isWater: WaterTest)
  * quay rather than half the hull ashore: move out along the heading by up to
  * half a hull length while still afloat.
  */
-function launchBerth(water: Point, heading: number, isWater: WaterTest): Point & { angle: number } {
-  const angle = openWaterHeading(water, heading, isWater);
+function launchBerth(water: Point, heading: number, isWater: WaterTest, size: HullSize = FERRY_SIZE): Point & { angle: number } {
+  const angle = openWaterHeading(water, heading, isWater, size);
   let berth = { x: water.x, y: water.y, angle };
-  for (let d = 6; d <= FERRY_SIZE.length / 2; d += 6) {
+  for (let d = 6; d <= size.length / 2; d += 6) {
     const x = water.x + Math.cos(angle) * d, y = water.y + Math.sin(angle) * d;
     if (!isWater(x, y)) break;
     berth = { x, y, angle };
@@ -271,29 +290,40 @@ export function edgeBoarding(player: FerryPlayer, track: FerryTrack, isWater: Wa
       if (isWater(x, y)) water = { x, y };
     }
     if (!water) continue;
-    return { terminal: nearestBerth(edge, player), berth: launchBerth(water, player.angle, isWater) };
+    const terminal = nearestBerth(edge, player);
+    return { terminal, berth: launchBerth(water, player.angle, isWater, vesselSizeOf(terminal)) };
   }
   return null;
 }
 
-export function board(player: FerryPlayer, boarding: Boarding, links: readonly FerryLink[]): void {
+export function board(
+  player: FerryPlayer,
+  boarding: Boarding,
+  links: readonly FerryLink[],
+  dockTerminals?: readonly Terminal[],
+): void {
   const { terminal, berth } = boarding;
+  const isBoat = terminal.kind === 'boat';
+  const size = vesselSizeOf(terminal);
   player.ferryOrigin = terminal;
+  player.ferryVessel = isBoat ? 'boat' : 'ferry';
   player.ferryDeparted = false;
   player.isBoat = true;
   player._bikeMaxSpeed = player.maxSpeed;
-  player.maxSpeed = Math.min(player.maxSpeed, FERRY_MAX_SPEED);
+  player.maxSpeed = Math.min(player.maxSpeed, isBoat ? BOAT_MAX_SPEED : FERRY_MAX_SPEED);
   player._bikeSize = { length: player.length, width: player.width };
-  player.length = FERRY_SIZE.length;
-  player.width = FERRY_SIZE.width;
+  player.length = size.length;
+  player.width = size.width;
   player.x = berth.x;
   player.y = berth.y;
   player.angle = berth.angle;
   player.vx = Math.cos(berth.angle) * player.speed;
   player.vy = Math.sin(berth.angle) * player.speed;
-  player.ferryDestinations = connectedTerminals(terminal.id, links).map(t => t.name).join(' or ');
-  player.ferryUnarmed = ferryTerminalsOf(links)
+  player.ferryDestinations = isBoat ? '' : connectedTerminals(terminal.id, links).map(t => t.name).join(' or ');
+  const all = dockTerminals ?? ferryTerminalsOf(links);
+  player.ferryUnarmed = all
     .filter(t => t.id === terminal.id || Math.hypot(berth.x - t.x, berth.y - t.y) <= REARM_RADIUS).map(t => t.id);
+  if (!player.ferryUnarmed.includes(terminal.id)) player.ferryUnarmed.push(terminal.id);
   player.ferryNearest = null;
 }
 
@@ -338,7 +368,7 @@ export function freeLanding(game: FerryGame, touches: readonly Point[]): (Point 
     const road = game.track.getNearestRoad(touch.x, touch.y, p.angle);
     if (!road || !Number.isFinite(road.x) || !Number.isFinite(road.y)) continue;
     const type = game.track.segments[road.segIdx]?.type;
-    if (type === 'ferry' || type === 'ferry-access') continue;
+    if (type === 'ferry' || type === 'ferry-access' || type === 'canal-dock') continue;
     if (Math.hypot(road.x! - touch.x, road.y! - touch.y) > FREE_LAND_REACH) continue;
     // Ride on along the street in the direction nearer the vessel's heading.
     let angle = Number.isFinite(road.angle) ? road.angle! : p.angle;
@@ -358,6 +388,7 @@ export function landAshore(player: FerryPlayer, at: Point & { angle: number }): 
 
 function leaveVessel(player: FerryPlayer): void {
   player.ferryOrigin = null;
+  player.ferryVessel = undefined;
   player.ferryTurn = undefined;
   player.ferryPress = undefined;
   player.ferryClear = undefined;
@@ -377,20 +408,22 @@ export function beginFerryFrame(game: FerryGame, isWater: WaterTest): boolean {
   if (game.travelMode !== 'car') return false;
   if (player.ferryOrigin) return true;
   const links = ferryLinksOf(game.track);
-  if (!links.length) return false;
-  // Every pier in reach, not only the nearest road's: at Centraal F3 a quay
+  const accesses = ferryAccessesOf(game.track);
+  if (!links.length && !accesses.length) return false;
+  const all = allDockTerminalsOf(game.track);
+  // Every pier/dock in reach, not only the nearest road's: at Centraal F3 a quay
   // cycleway passes 1.6 m from the stop, and the heading-aware nearest-road
   // lookup chose it over the 3 m access, so a rider 0.9 m from the stop and
   // facing the water stayed on the bike (feedback 05a7d02a, 2026-10-23).
-  for (const access of ferryAccessesOf(game.track)) {
+  for (const access of accesses) {
     const boarding = boardingTerminal(player, access, isWater);
     if (!boarding) continue;
-    board(player, boarding, links);
+    board(player, boarding, links, all);
     return true;
   }
   const boarding = edgeBoarding(player, game.track, isWater);
   if (!boarding) return false;
-  board(player, boarding, links);
+  board(player, boarding, links, all);
   return true;
 }
 
@@ -486,7 +519,7 @@ export function afterFerryMove(game: FerryGame, previous: Point, isWater: WaterT
   if (!origin) return 'ashore';
   const links = ferryLinksOf(game.track);
   if (Math.hypot(p.x - origin.x, p.y - origin.y) > DEPART_RADIUS) p.ferryDeparted = true;
-  const terminals = ferryTerminalsOf(links);
+  const terminals = allDockTerminalsOf(game.track);
   if (!terminals.some(t => t.id === origin.id)) terminals.push(origin);
   const distance = (t: Terminal) => Math.hypot(p.x - t.x, p.y - t.y);
   if (p.ferryUnarmed?.length) p.ferryUnarmed = p.ferryUnarmed.filter(id => {

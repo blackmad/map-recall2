@@ -41,6 +41,9 @@ export const INDIE_BREAKOUT_TEMPLATES = [
   // Lane shop-tenant-data-20261211 (shopTrades.ts, `?shopTrades=0` off): trades a row takes only through the extract's
   // `trade` map; appended last so every index above is unchanged.
   'locksmith', 'estateAgent', 'travelAgency', 'garage', 'copyShop', 'erotic', 'office', 'practice',
+  // Cuisine-specific restaurant storefronts (shopKinds2.ts, `?shopKinds2=0` off): refined from `eatery` / `takeaway`
+  // via OSM `cuisine=*`; appended last so every existing template index stays unchanged.
+  'pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican',
 ] as const;
 export type IndieTemplate = (typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number];
 
@@ -256,6 +259,14 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   //   practice      a physio or therapy practice: a white board, teal letters, frosted lower glass.
   office: { fascia: '#e6e6e2', letters: '#2a2c30', word: 'name', content: 'frosted', lit: true, face: 'condensed', letterM: 0.32 },
   practice: { fascia: '#f4f6f5', letters: '#1f6e6a', word: 'name', content: 'frosted', lit: true, face: 'condensed' },
+  // Cuisine-specific restaurant storefronts: all keep `goods: 'dining'` so a front without a room cut is never emptier
+  // than `eatery`, while differentiating fascia palette, lettering face, and frame tone by cuisine.
+  pizzeria: { fascia: '#7d2f22', letters: '#f6efe2', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'serif', frame: '#2c231f' },
+  japanese: { fascia: '#232426', letters: '#f2eadc', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'condensed', frame: '#2a2622' },
+  asian: { fascia: '#5c1c1a', letters: '#f0cc78', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'serif', frame: '#261e1c' },
+  indian: { fascia: '#4e1d26', letters: '#ecc874', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'serif', frame: '#2a1f22' },
+  steakhouse: { fascia: '#1f1d1c', letters: '#e8c488', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'condensed', frame: '#1e1b19' },
+  mexican: { fascia: '#9e3e24', letters: '#f7f0e2', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'condensed', frame: '#264246' },
 };
 
 /**
