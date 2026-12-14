@@ -55,6 +55,8 @@ export function archetypeFor(tpl: string, id = ''): string {
   if (/^(de-pizzabakkers)$/.test(k)) return 'pizzabakkers';
   if (/^(papa-john-s|pizza-beppe)/.test(k)) return 'pizzeria';
   if (/^(dunkin)/.test(k)) return 'donuts';
+  if (/^(hunkem|victoria-s-secret|livera|marlies-dekkers|intimissimi|sapph|superbra|lingerie|corset)/.test(k) || tpl === 'lingerie') return 'lingerie';
+  if (/^(condomerie|christine-le-duc|beate-uhse|mister-b|erotic|sexshop|sex-shop)/.test(k) || tpl === 'erotic') return 'erotic';
   if (/^(lucardi|pandora|siebel|swarovski)/.test(k)) return 'jeweller';
   if (/^(decathlon|jd-sports|bever)/.test(k)) return 'sports';
   if (/^(samsonite)/.test(k)) return 'luggage';
@@ -174,6 +176,24 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
       { wall: 0x4a4e58, wainscot: 0x262a34, floor: 0x5c4430, floorStyle: 'wood', light: 0xffce84, intensity: 2.9, frame: 0x1e222c, awning: ['#283a54', '#f2eadc'], blade: { hex: 0x1e222c, glyph: 'koffie' } },
     ];
     return cs[vi];
+  }
+  if (arch === 'lingerie') {
+    const ls = [
+      { wall: 0xebd8d8, wainscot: 0x2c1c26, floor: 0x6c4c3c, floorStyle: 'wood', light: 0xffe2d6, intensity: 2.9, frame: 0x1c181a, blade: { hex: 0x2c1c26, glyph: 'mode' } },
+      { wall: 0x38242e, wainscot: 0x1e141a, floor: 0x4e362c, floorStyle: 'wood', light: 0xffd4c4, intensity: 2.9, frame: 0x181416, blade: { hex: 0x1e141a, glyph: 'mode' } },
+      { wall: 0xf0e4dc, wainscot: 0x8e5c6c, floor: 0x826248, floorStyle: 'wood', light: 0xffe8d0, intensity: 2.9, frame: 0x281e22, awning: ['#8e5c6c', '#f6eee8'], blade: { hex: 0x8e5c6c, glyph: 'mode' } },
+      { wall: 0x4a202c, wainscot: 0x241218, floor: 0x5c4034, floorStyle: 'wood', light: 0xffdcb8, intensity: 2.9, frame: 0x1a1416, blade: { hex: 0x4a202c, glyph: 'mode' } },
+    ];
+    return ls[vi];
+  }
+  if (arch === 'erotic') {
+    const es = [
+      { wall: 0x261420, wainscot: 0x140c12, floor: 0x2a2428, floorStyle: 'tile', light: 0xff78b8, intensity: 2.8, frame: 0x141214 },
+      { wall: 0x32121a, wainscot: 0x160a0e, floor: 0x382224, floorStyle: 'wood', light: 0xff6898, intensity: 2.8, frame: 0x141214 },
+      { wall: 0x201630, wainscot: 0x120c1c, floor: 0x26222c, floorStyle: 'tile', light: 0xe878ff, intensity: 2.8, frame: 0x141214 },
+      { wall: 0x221c1e, wainscot: 0x141012, floor: 0x342826, floorStyle: 'wood', light: 0xffa8b8, intensity: 2.8, frame: 0x141214 },
+    ];
+    return es[vi];
   }
   if (['clothes', 'boutique', 'shoes'].includes(arch)) {
     const bs = [
