@@ -8,7 +8,7 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 37.2,
+      "bearing": 218.2,
       "lengthM": 65.4,
       "centre": [
         4.8885325,
@@ -24,7 +24,7 @@
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
             65.4,
-            6.3
+            6.8
           ],
           "plan": "modelled",
           "seenIn": "https://kapiteinanna.nl/"

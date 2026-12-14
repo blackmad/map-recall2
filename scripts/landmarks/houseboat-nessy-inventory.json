@@ -8,7 +8,7 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 72.1,
+      "bearing": 253.4,
       "lengthM": 15.1,
       "centre": [
         4.8965595,
@@ -24,7 +24,7 @@
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
             15.1,
-            4.3
+            4.2
           ],
           "plan": "modelled",
           "seenIn": "https://www.tijmenploegarchitecten.nl/projects/124-nessy-the-boat"

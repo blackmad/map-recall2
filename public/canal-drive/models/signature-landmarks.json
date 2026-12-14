@@ -25315,12 +25315,17 @@
       "materialOverrides": {
         "dark": "#1d2124",
         "white": "#e4e1d3",
-        "stone": "#8a8f90",
+        "stone": "#e4e1d3",
         "glass": "#5b707a",
         "slate": "#4a3d36",
         "brick": "#8b5e48",
         "red": "#8d3b2a",
-        "green": "#c7c78a"
+        "green": "#c7c78a",
+        "frame": "#ebe7dc",
+        "ochre": "#a6743d",
+        "bronze": "#9a783a",
+        "canopyGlass": "#5b707a",
+        "greyBrick": "#383e45"
       },
       "attribution": {
         "title": "Houseboat Museum (Hendrika Maria)",
@@ -25472,14 +25477,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -3.1379599571228027,
-          -0.5500000715255737,
-          -13.226754188537598
+          -3.565643072128296,
+          0,
+          -13.216201782226562
         ],
         "max": [
-          3.207319974899292,
-          7.099999904632568,
-          10.243753433227539
+          3.158269166946411,
+          9.02209186553955,
+          10.37386703491211
         ]
       },
       "placement": {
@@ -25493,19 +25498,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 23.470507621765137,
-        "heightMetres": 7.649999976158142,
-        "depthMetres": 6.345279932022095,
-        "depthCoverage": 1.4553394339500216
+        "widthMetres": 23.590068817138672,
+        "heightMetres": 9.02209186553955,
+        "depthMetres": 6.723912239074707,
+        "depthCoverage": 1.5421817062097951
       },
-      "triangles": 656,
-      "bytes": 14856,
+      "triangles": 12148,
+      "bytes": 206880,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "cf941fb165642276",
+        "sourceHash": "077b96fb9c6d0194",
         "buildVersion": 6,
-        "bytes": 3820,
-        "triangles": 34
+        "bytes": 8428,
+        "triangles": 242
+      },
+      "lod1": {
+        "sourceHash": "077b96fb9c6d0194",
+        "buildVersion": 2,
+        "bytes": 48964,
+        "triangles": 1884
       }
     },
     "sint-olofskapel": {
@@ -96429,7 +96440,8 @@
         "buildVersion": 6,
         "bytes": 6112,
         "triangles": 154
-      }
+      },
+      "category": "houseboat"
     },
     "hotel-boat-and-co": {
       "id": "hotel-boat-and-co",
@@ -318688,9 +318700,9 @@
           4.871597,
           52.365484
         ],
-        "headingDegrees": 152.3,
-        "lengthMetres": 19.6,
-        "widthMetres": 5.66
+        "headingDegrees": 155.1,
+        "lengthMetres": 19.58,
+        "widthMetres": 5.01
       },
       "surveyed": {
         "anchor": [
@@ -318703,18 +318715,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
-        "red": "#d42b23",
-        "blue": "#1f4fa3",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
+        "red": "#d62822",
+        "blue": "#1d4ea6",
+        "gold": "#f4c825",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -318723,7 +318739,7 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Houseboats_in_Amsterdam",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free houseboat model on OSM w276372361 outline: Bilderdijkgracht ark painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black)."
+        "modifications": "Original texture-free houseboat model on OSM w276372361 outline: Bilderdijkgracht houseboat painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black)."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -318831,14 +318847,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -7.741298198699951,
-          -0.5,
-          -9.716988563537598
+          -5.240310192108154,
+          0,
+          -9.033329963684082
         ],
         "max": [
-          6.382297992706299,
-          3.1500000953674316,
-          10.269988059997559
+          5.362295150756836,
+          4.045047760009766,
+          9.241291046142578
         ]
       },
       "placement": {
@@ -318846,25 +318862,31 @@
           4.871597,
           52.365484
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 152.29999999999995,
+        "facadeBearingDegrees": 155.10000000000002,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 19.986976623535156,
-        "heightMetres": 3.6500000953674316,
-        "depthMetres": 14.12359619140625,
-        "depthCoverage": 2.495335016149514
+        "widthMetres": 18.27462100982666,
+        "heightMetres": 4.045047760009766,
+        "depthMetres": 10.60260534286499,
+        "depthCoverage": 2.1162884915898186
       },
-      "triangles": 396,
-      "bytes": 15596,
+      "triangles": 7680,
+      "bytes": 155996,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "b020eddde8dd2416",
+        "sourceHash": "d1afbac8f3704f7d",
         "buildVersion": 6,
-        "bytes": 3128,
-        "triangles": 20
+        "bytes": 7956,
+        "triangles": 146
+      },
+      "lod1": {
+        "sourceHash": "d1afbac8f3704f7d",
+        "buildVersion": 2,
+        "bytes": 40344,
+        "triangles": 1200
       }
     },
     "kinkerstraat-265": {
@@ -331236,9 +331258,9 @@
           4.9167215,
           52.333054
         ],
-        "headingDegrees": 138.7,
-        "lengthMetres": 24.43,
-        "widthMetres": 15.03
+        "headingDegrees": 157.8,
+        "lengthMetres": 23.08,
+        "widthMetres": 7.99
       },
       "surveyed": {
         "anchor": [
@@ -331251,18 +331273,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -331303,14 +331329,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -13.706151962280273,
-          -0.5,
-          -14.134735107421875
+          -8.1392240524292,
+          -3.5762786065873797e-9,
+          -12.273456573486328
         ],
         "max": [
-          13.706151962280273,
-          4.78000020980835,
-          14.134735107421875
+          8.1392240524292,
+          5.179999828338623,
+          12.273456573486328
         ]
       },
       "placement": {
@@ -331318,20 +331344,32 @@
           4.9167215,
           52.333054
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 138.7,
+        "facadeBearingDegrees": 157.79999999999995,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 28.26947021484375,
-        "heightMetres": 5.28000020980835,
-        "depthMetres": 27.412303924560547,
-        "depthCoverage": 1.8238392498044276
+        "widthMetres": 24.546913146972656,
+        "heightMetres": 5.179999831914902,
+        "depthMetres": 16.2784481048584,
+        "depthCoverage": 2.037352703987284
       },
-      "triangles": 504,
-      "bytes": 13268,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 8558,
+      "bytes": 117496,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4ceff7b15f7fc0e3",
+        "buildVersion": 2,
+        "bytes": 44048,
+        "triangles": 1446
+      },
+      "lod2": {
+        "sourceHash": "4ceff7b15f7fc0e3",
+        "buildVersion": 6,
+        "bytes": 9004,
+        "triangles": 170
+      }
     },
     "houseboat-poezenboot": {
       "id": "houseboat-poezenboot",
@@ -331348,9 +331386,9 @@
           4.893109,
           52.3781325
         ],
-        "headingDegrees": 49.7,
-        "lengthMetres": 16.75,
-        "widthMetres": 9.19
+        "headingDegrees": 32.6,
+        "lengthMetres": 16.03,
+        "widthMetres": 4.92
       },
       "surveyed": {
         "anchor": [
@@ -331363,18 +331401,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#2f6444",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -331415,14 +331457,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -9.40277099609375,
-          -0.5,
-          -8.908914566040039
+          -6.4799652099609375,
+          -3.5762786065873797e-9,
+          -8.096879959106445
         ],
         "max": [
-          9.40277099609375,
-          3.7899999618530273,
-          9.019914627075195
+          6.470880508422852,
+          4.9219970703125,
+          8.22099494934082
         ]
       },
       "placement": {
@@ -331430,20 +331472,32 @@
           4.893109,
           52.3781325
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 49.69999999999999,
+        "facadeBearingDegrees": 32.60000000000002,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 18.8055419921875,
-        "heightMetres": 4.289999961853027,
-        "depthMetres": 17.928829193115234,
-        "depthCoverage": 1.950906332221462
+        "widthMetres": 16.317874908447266,
+        "heightMetres": 4.921997073888779,
+        "depthMetres": 12.950845718383789,
+        "depthCoverage": 2.6322857151186563
       },
-      "triangles": 264,
-      "bytes": 12624,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 5032,
+      "bytes": 76056,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d39a1fbf00c2642c",
+        "buildVersion": 2,
+        "bytes": 32524,
+        "triangles": 888
+      },
+      "lod2": {
+        "sourceHash": "d39a1fbf00c2642c",
+        "buildVersion": 6,
+        "bytes": 5876,
+        "triangles": 100
+      }
     },
     "houseboat-botel": {
       "id": "houseboat-botel",
@@ -331460,9 +331514,9 @@
           4.889531,
           52.4007435
         ],
-        "headingDegrees": 43.6,
-        "lengthMetres": 110.51,
-        "widthMetres": 22.31
+        "headingDegrees": 217.6,
+        "lengthMetres": 109.9,
+        "widthMetres": 11.57
       },
       "surveyed": {
         "anchor": [
@@ -331475,18 +331529,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -331531,14 +331589,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -38.293514251708984,
-          -0.5000000596046448,
-          -47.0472412109375
+          -36.535675048828125,
+          0,
+          -43.894378662109375
         ],
         "max": [
-          42.65404510498047,
-          15.649999618530273,
-          47.04889678955078
+          33.68521499633789,
+          17.905000686645508,
+          45.718814849853516
         ]
       },
       "placement": {
@@ -331546,20 +331604,33 @@
           4.889531,
           52.4007435
         ],
-        "altitudeMetres": -0.5000000596046448,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 43.60000000000002,
+        "facadeBearingDegrees": 217.60000000000002,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 94.09613800048828,
-        "heightMetres": 16.149999678134918,
-        "depthMetres": 80.94755935668945,
-        "depthCoverage": 3.6283083530564526
+        "widthMetres": 89.61319351196289,
+        "heightMetres": 17.905000686645508,
+        "depthMetres": 70.22089004516602,
+        "depthCoverage": 6.069221265787901
       },
-      "triangles": 2697,
-      "bytes": 48084,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 39592,
+      "bytes": 443372,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e8ed63518faa17c4",
+        "buildVersion": 3,
+        "bytes": 135392,
+        "triangles": 8268,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "e8ed63518faa17c4",
+        "buildVersion": 6,
+        "bytes": 18596,
+        "triangles": 786
+      }
     },
     "houseboat-kapitein-anna": {
       "id": "houseboat-kapitein-anna",
@@ -331576,9 +331647,9 @@
           4.8885325,
           52.4000735
         ],
-        "headingDegrees": 37.2,
-        "lengthMetres": 65.37,
-        "widthMetres": 11.85
+        "headingDegrees": 218.2,
+        "lengthMetres": 65.36,
+        "widthMetres": 11.34
       },
       "surveyed": {
         "anchor": [
@@ -331591,18 +331662,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -331811,14 +331886,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -21.336050033569336,
-          -0.5,
-          -26.162158966064453
+          -21.302080154418945,
+          0,
+          -26.16554069519043
         ],
         "max": [
-          21.326200485229492,
-          12.300000190734863,
-          26.162158966064453
+          21.306921005249023,
+          13.730974197387695,
+          26.110328674316406
         ]
       },
       "placement": {
@@ -331826,20 +331901,33 @@
           4.8885325,
           52.4000735
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 37.19999999999999,
+        "facadeBearingDegrees": 218.20000000000005,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 52.324317932128906,
-        "heightMetres": 12.800000190734863,
-        "depthMetres": 42.66225051879883,
-        "depthCoverage": 3.6001899171982132
+        "widthMetres": 52.275869369506836,
+        "heightMetres": 13.730974197387695,
+        "depthMetres": 42.60900115966797,
+        "depthCoverage": 3.7574075096708968
       },
-      "triangles": 1004,
-      "bytes": 20120,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 23388,
+      "bytes": 318232,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2232af364abcd775",
+        "buildVersion": 3,
+        "bytes": 88360,
+        "triangles": 4670,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "2232af364abcd775",
+        "buildVersion": 6,
+        "bytes": 12424,
+        "triangles": 448
+      }
     },
     "houseboat-veronica": {
       "id": "houseboat-veronica",
@@ -331858,7 +331946,7 @@
         ],
         "headingDegrees": 216.8,
         "lengthMetres": 47.62,
-        "widthMetres": 7.84
+        "widthMetres": 7.81
       },
       "surveyed": {
         "anchor": [
@@ -331871,18 +331959,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
-        "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
+        "red": "#cc2922",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -331891,7 +331983,7 @@
         "sourceUrl": "https://en.wikipedia.org/wiki/Radio_Veronica",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free houseboat model on OSM w183590838 outline: Legendary former offshore pirate radio broadcast ship moored at NDSM-pier with red/white/blue livery and tall radio mast."
+        "modifications": "Original texture-free houseboat model on OSM w183590838 outline: Legendary former offshore pirate radio broadcast ship moored at NDSM-pier with red/white/blue livery and tall radio masts."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -332011,14 +332103,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -14.572315216064453,
-          -0.4999999701976776,
-          -19.163341522216797
+          -14.550252914428711,
+          0,
+          -19.122406005859375
         ],
         "max": [
-          14.574695587158203,
-          15.850000381469727,
-          19.163341522216797
+          14.444390296936035,
+          17.51973533630371,
+          18.964508056640625
         ]
       },
       "placement": {
@@ -332026,25 +332118,40 @@
           4.8902185,
           52.4013785
         ],
-        "altitudeMetres": -0.4999999701976776,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 216.79999999999995,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 38.326683044433594,
-        "heightMetres": 16.350000351667404,
-        "depthMetres": 29.147010803222656,
-        "depthCoverage": 3.7177309697988083
+        "widthMetres": 38.0869140625,
+        "heightMetres": 17.51973533630371,
+        "depthMetres": 28.994643211364746,
+        "depthCoverage": 3.712502331800864
       },
-      "triangles": 920,
-      "bytes": 15992,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 22216,
+      "bytes": 297220,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "409d10cb85ee549b",
+        "buildVersion": 3,
+        "bytes": 111816,
+        "triangles": 5781,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "409d10cb85ee549b",
+        "buildVersion": 6,
+        "bytes": 30988,
+        "triangles": 1498
+      }
     },
     "houseboat-bonte-zwaan": {
       "id": "houseboat-bonte-zwaan",
       "name": "De Bonte Zwaan",
       "category": "houseboat",
+      "status": "held",
+      "heldReason": "Superseded by de-bonte-zwaan (panorama-measured Haparandadam 7 model on BAG 0363100012240915)",
       "landmarkId": "iconic_houseboat-bonte-zwaan",
       "modelUrl": "./models/houseboat-bonte-zwaan.glb",
       "suppressOsmIds": [
@@ -332056,9 +332163,9 @@
           4.880298,
           52.3967945
         ],
-        "headingDegrees": 73,
-        "lengthMetres": 50,
-        "widthMetres": 36.13
+        "headingDegrees": 229.9,
+        "lengthMetres": 47.57,
+        "widthMetres": 19.77
       },
       "surveyed": {
         "anchor": [
@@ -332071,18 +332178,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -332203,14 +332314,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -24.649826049804688,
-          -0.5,
-          -22.27400016784668
+          -23.99454689025879,
+          -3.5762786065873797e-9,
+          -23.50432014465332
         ],
         "max": [
-          24.649826049804688,
-          6.739999771118164,
-          22.27400016784668
+          25.283594131469727,
+          8.130000114440918,
+          22.43894386291504
         ]
       },
       "placement": {
@@ -332218,20 +332329,33 @@
           4.880298,
           52.3967945
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 73,
+        "facadeBearingDegrees": 229.89999999999998,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 49.299652099609375,
-        "heightMetres": 7.239999771118164,
-        "depthMetres": 44.54800033569336,
-        "depthCoverage": 1.2329919827205469
+        "widthMetres": 49.278141021728516,
+        "heightMetres": 8.130000118017197,
+        "depthMetres": 45.94326400756836,
+        "depthCoverage": 2.323887911359047
       },
-      "triangles": 524,
-      "bytes": 14464,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 17344,
+      "bytes": 225776,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "45fa83bb3ce184ad",
+        "buildVersion": 2,
+        "bytes": 58020,
+        "triangles": 2774
+      },
+      "lod2": {
+        "sourceHash": "45fa83bb3ce184ad",
+        "buildVersion": 6,
+        "bytes": 10148,
+        "triangles": 346
+      },
+      "held": true
     },
     "houseboat-gewoonboot": {
       "id": "houseboat-gewoonboot",
@@ -332248,9 +332372,9 @@
           4.896899,
           52.399156
         ],
-        "headingDegrees": 56.7,
-        "lengthMetres": 20.96,
-        "widthMetres": 12.58
+        "headingDegrees": 218.3,
+        "lengthMetres": 19.88,
+        "widthMetres": 6.64
       },
       "surveyed": {
         "anchor": [
@@ -332263,18 +332387,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -332315,14 +332443,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -12.211393356323242,
-          -0.5,
-          -11.006104469299316
+          -8.846267700195312,
+          -3.5762786065873797e-9,
+          -9.944055557250977
         ],
         "max": [
-          12.211393356323242,
-          3.7899999618530273,
-          11.006104469299316
+          8.846267700195312,
+          5.123511791229248,
+          9.944055557250977
         ]
       },
       "placement": {
@@ -332330,20 +332458,32 @@
           4.896899,
           52.399156
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 56.69999999999999,
+        "facadeBearingDegrees": 218.29999999999995,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 24.422786712646484,
-        "heightMetres": 4.289999961853027,
-        "depthMetres": 22.012208938598633,
-        "depthCoverage": 1.7497781350237387
+        "widthMetres": 19.888111114501953,
+        "heightMetres": 5.123511794805527,
+        "depthMetres": 17.692535400390625,
+        "depthCoverage": 2.664538463914251
       },
-      "triangles": 240,
-      "bytes": 9728,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 5768,
+      "bytes": 88860,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f232026adb1bf8ff",
+        "buildVersion": 2,
+        "bytes": 31064,
+        "triangles": 936
+      },
+      "lod2": {
+        "sourceHash": "f232026adb1bf8ff",
+        "buildVersion": 6,
+        "bytes": 6008,
+        "triangles": 114
+      }
     },
     "houseboat-lightship": {
       "id": "houseboat-lightship",
@@ -332360,9 +332500,9 @@
           4.9070185,
           52.3936125
         ],
-        "headingDegrees": 121.2,
-        "lengthMetres": 41.56,
-        "widthMetres": 7.61
+        "headingDegrees": 300.9,
+        "lengthMetres": 41.55,
+        "widthMetres": 7.42
       },
       "surveyed": {
         "anchor": [
@@ -332375,18 +332515,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
-        "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
+        "red": "#cc2922",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -332455,14 +332599,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -18.127538681030273,
-          -0.4999999701976776,
-          -11.72086238861084
+          -17.799068450927734,
+          0,
+          -11.494804382324219
         ],
         "max": [
-          18.124818801879883,
-          8.949999809265137,
-          11.719757080078125
+          17.988916397094727,
+          13.364999771118164,
+          11.762304306030273
         ]
       },
       "placement": {
@@ -332470,20 +332614,33 @@
           4.9070185,
           52.3936125
         ],
-        "altitudeMetres": -0.4999999701976776,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 121.19999999999999,
+        "facadeBearingDegrees": 300.9,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 36.252357482910156,
-        "heightMetres": 9.449999779462814,
-        "depthMetres": 23.440619468688965,
-        "depthCoverage": 3.0802390891838325
+        "widthMetres": 35.78798484802246,
+        "heightMetres": 13.364999771118164,
+        "depthMetres": 23.257108688354492,
+        "depthCoverage": 3.134381224845619
       },
-      "triangles": 939,
-      "bytes": 14628,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 23724,
+      "bytes": 290224,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "b57235c2ce62e900",
+        "buildVersion": 3,
+        "bytes": 104032,
+        "triangles": 5540,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "b57235c2ce62e900",
+        "buildVersion": 6,
+        "bytes": 28008,
+        "triangles": 1359
+      }
     },
     "houseboat-martini": {
       "id": "houseboat-martini",
@@ -332500,9 +332657,9 @@
           4.882691,
           52.371184
         ],
-        "headingDegrees": 186,
-        "lengthMetres": 18.9,
-        "widthMetres": 6.24
+        "headingDegrees": 183.8,
+        "lengthMetres": 18.88,
+        "widthMetres": 5.69
       },
       "surveyed": {
         "anchor": [
@@ -332515,18 +332672,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -332683,14 +332844,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -3.235341787338257,
-          -0.5,
-          -9.44297981262207
+          -3.0864665508270264,
+          0,
+          -9.580265045166016
         ],
         "max": [
-          3.3023416996002197,
-          3.5399999618530273,
-          9.44297981262207
+          3.431781053543091,
+          4.950683116912842,
+          9.467494010925293
         ]
       },
       "placement": {
@@ -332698,20 +332859,32 @@
           4.882691,
           52.371184
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 186,
+        "facadeBearingDegrees": 183.79999999999995,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 18.88595962524414,
-        "heightMetres": 4.039999961853027,
-        "depthMetres": 6.537683486938477,
-        "depthCoverage": 1.0477056870093713
+        "widthMetres": 19.04775905609131,
+        "heightMetres": 4.950683116912842,
+        "depthMetres": 6.518247604370117,
+        "depthCoverage": 1.145561969133588
       },
-      "triangles": 801,
-      "bytes": 15656,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 13828,
+      "bytes": 213500,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ed798d6942d1742e",
+        "buildVersion": 2,
+        "bytes": 55952,
+        "triangles": 2060
+      },
+      "lod2": {
+        "sourceHash": "ed798d6942d1742e",
+        "buildVersion": 6,
+        "bytes": 11232,
+        "triangles": 258
+      }
     },
     "houseboat-schoonschip-north": {
       "id": "houseboat-schoonschip-north",
@@ -332728,9 +332901,9 @@
           4.9065335,
           52.39109
         ],
-        "headingDegrees": 60.6,
-        "lengthMetres": 14.42,
-        "widthMetres": 12.46
+        "headingDegrees": 210.5,
+        "lengthMetres": 12.48,
+        "widthMetres": 7.24
       },
       "surveyed": {
         "anchor": [
@@ -332743,18 +332916,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -332795,14 +332972,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -9.338802337646484,
-          -0.5,
-          -8.96430492401123
+          -6.372883319854736,
+          -3.5762786065873797e-9,
+          -7.296929359436035
         ],
         "max": [
-          9.338802337646484,
-          6.460000038146973,
-          8.96430492401123
+          6.366166591644287,
+          7.247499942779541,
+          7.292965888977051
         ]
       },
       "placement": {
@@ -332810,20 +332987,32 @@
           4.9065335,
           52.39109
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 60.60000000000002,
+        "facadeBearingDegrees": 210.5,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 18.67760467529297,
-        "heightMetres": 6.960000038146973,
-        "depthMetres": 17.92860984802246,
-        "depthCoverage": 1.438893246229732
+        "widthMetres": 14.589895248413086,
+        "heightMetres": 7.24749994635582,
+        "depthMetres": 12.739049911499023,
+        "depthCoverage": 1.7595372805937877
       },
-      "triangles": 360,
-      "bytes": 12976,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 6400,
+      "bytes": 96368,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "0622260f2635ae26",
+        "buildVersion": 2,
+        "bytes": 36572,
+        "triangles": 1032
+      },
+      "lod2": {
+        "sourceHash": "0622260f2635ae26",
+        "buildVersion": 6,
+        "bytes": 6408,
+        "triangles": 128
+      }
     },
     "houseboat-schoonschip-south": {
       "id": "houseboat-schoonschip-south",
@@ -332840,9 +333029,9 @@
           4.9109115,
           52.393511
         ],
-        "headingDegrees": 15.6,
-        "lengthMetres": 17.44,
-        "widthMetres": 7.55
+        "headingDegrees": 208.4,
+        "lengthMetres": 17.01,
+        "widthMetres": 3.88
       },
       "surveyed": {
         "anchor": [
@@ -332855,18 +333044,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -332907,14 +333100,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -5.98112154006958,
-          -0.5,
-          -9.415809631347656
+          -5.83781099319458,
+          -3.5762786065873797e-9,
+          -8.482336044311523
         ],
         "max": [
-          5.98112154006958,
-          6.559999942779541,
-          9.415809631347656
+          5.83781099319458,
+          7.147500038146973,
+          8.482336044311523
         ]
       },
       "placement": {
@@ -332922,20 +333115,32 @@
           4.9109115,
           52.393511
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 15.600000000000023,
+        "facadeBearingDegrees": 208.39999999999998,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 18.831619262695312,
-        "heightMetres": 7.059999942779541,
-        "depthMetres": 11.96224308013916,
-        "depthCoverage": 1.5844030569720742
+        "widthMetres": 16.964672088623047,
+        "heightMetres": 7.1475000417232515,
+        "depthMetres": 11.67562198638916,
+        "depthCoverage": 3.009180924327103
       },
-      "triangles": 408,
-      "bytes": 12804,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 7216,
+      "bytes": 107272,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "910d515cc2f06103",
+        "buildVersion": 2,
+        "bytes": 38444,
+        "triangles": 1134
+      },
+      "lod2": {
+        "sourceHash": "910d515cc2f06103",
+        "buildVersion": 6,
+        "bytes": 6356,
+        "triangles": 144
+      }
     },
     "houseboat-angeline": {
       "id": "houseboat-angeline",
@@ -332967,18 +333172,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -333119,14 +333328,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -17.281654357910156,
-          -0.5,
-          -10.056784629821777
+          -17.25279998779297,
+          0,
+          -10.026887893676758
         ],
         "max": [
-          17.28029441833496,
-          5.079999923706055,
-          10.051254272460938
+          17.220422744750977,
+          6.369999885559082,
+          10.407469749450684
         ]
       },
       "placement": {
@@ -333134,20 +333343,32 @@
           4.910904,
           52.3729165
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 297.79999999999995,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 34.56194877624512,
-        "heightMetres": 5.579999923706055,
-        "depthMetres": 20.108038902282715,
-        "depthCoverage": 3.207023748370449
+        "widthMetres": 34.473222732543945,
+        "heightMetres": 6.369999885559082,
+        "depthMetres": 20.43435764312744,
+        "depthCoverage": 3.259068204645525
       },
-      "triangles": 885,
-      "bytes": 14588,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 15316,
+      "bytes": 237100,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d6632eeeb48629af",
+        "buildVersion": 2,
+        "bytes": 59860,
+        "triangles": 2416
+      },
+      "lod2": {
+        "sourceHash": "d6632eeeb48629af",
+        "buildVersion": 6,
+        "bytes": 10096,
+        "triangles": 302
+      }
     },
     "houseboat-svalbard": {
       "id": "houseboat-svalbard",
@@ -333164,9 +333385,9 @@
           4.939877,
           52.3776495
         ],
-        "headingDegrees": 94.9,
-        "lengthMetres": 27.01,
-        "widthMetres": 6.98
+        "headingDegrees": 97.9,
+        "lengthMetres": 26.97,
+        "widthMetres": 6.97
       },
       "surveyed": {
         "anchor": [
@@ -333179,18 +333400,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -333383,14 +333608,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -16.25065803527832,
-          -0.4999999701976776,
-          -3.945277452468872
+          -17.159645080566406,
+          0,
+          -3.989642381668091
         ],
         "max": [
-          13.5222749710083,
-          14.649999618530273,
-          3.941962480545044
+          13.523405075073242,
+          18.44443130493164,
+          4.1917724609375
         ]
       },
       "placement": {
@@ -333398,20 +333623,32 @@
           4.939877,
           52.3776495
         ],
-        "altitudeMetres": -0.4999999701976776,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 94.89999999999998,
+        "facadeBearingDegrees": 97.89999999999998,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 29.77293300628662,
-        "heightMetres": 15.149999588727951,
-        "depthMetres": 7.887239933013916,
-        "depthCoverage": 1.1299770677670367
+        "widthMetres": 30.68305015563965,
+        "heightMetres": 18.44443130493164,
+        "depthMetres": 8.18141484260559,
+        "depthCoverage": 1.1738041381069715
       },
-      "triangles": 952,
-      "bytes": 16620,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 17532,
+      "bytes": 237516,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7adc93a4859576d6",
+        "buildVersion": 2,
+        "bytes": 63168,
+        "triangles": 2689
+      },
+      "lod2": {
+        "sourceHash": "7adc93a4859576d6",
+        "buildVersion": 6,
+        "bytes": 11172,
+        "triangles": 348
+      }
     },
     "houseboat-prins-van-oranje": {
       "id": "houseboat-prins-van-oranje",
@@ -333428,9 +333665,9 @@
           4.877126,
           52.400124
         ],
-        "headingDegrees": 342.6,
-        "lengthMetres": 48.78,
-        "widthMetres": 7.22
+        "headingDegrees": 344.5,
+        "lengthMetres": 48.75,
+        "widthMetres": 6.05
       },
       "surveyed": {
         "anchor": [
@@ -333443,18 +333680,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -333527,14 +333768,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -8.483428001403809,
-          -0.5,
-          -23.776214599609375
+          -7.7869720458984375,
+          0,
+          -23.413219451904297
         ],
         "max": [
-          7.921282768249512,
-          7.299999713897705,
-          23.7723445892334
+          8.089740753173828,
+          11.418567657470703,
+          23.751148223876953
         ]
       },
       "placement": {
@@ -333542,20 +333783,32 @@
           4.877126,
           52.400124
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 342.6,
+        "facadeBearingDegrees": 344.5,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 47.54855918884277,
-        "heightMetres": 7.799999713897705,
-        "depthMetres": 16.40471076965332,
-        "depthCoverage": 2.2721206052151413
+        "widthMetres": 47.16436767578125,
+        "heightMetres": 11.418567657470703,
+        "depthMetres": 15.876712799072266,
+        "depthCoverage": 2.6242500494334324
       },
-      "triangles": 834,
-      "bytes": 15100,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 15500,
+      "bytes": 234772,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "9aca041f947abd31",
+        "buildVersion": 2,
+        "bytes": 58328,
+        "triangles": 2467
+      },
+      "lod2": {
+        "sourceHash": "9aca041f947abd31",
+        "buildVersion": 6,
+        "bytes": 9620,
+        "triangles": 310
+      }
     },
     "houseboat-doris": {
       "id": "houseboat-doris",
@@ -333572,7 +333825,7 @@
           4.877391,
           52.3996435
         ],
-        "headingDegrees": 164.8,
+        "headingDegrees": 343.9,
         "lengthMetres": 24.86,
         "widthMetres": 6.37
       },
@@ -333587,18 +333840,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#2f6444",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -333827,14 +334084,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -4.780812740325928,
-          -0.4999999701976776,
-          -12.053970336914062
+          -4.824643611907959,
+          0,
+          -12.069293975830078
         ],
         "max": [
-          4.776737689971924,
-          4.760000228881836,
-          12.053970336914062
+          5.352365493774414,
+          5.505000114440918,
+          12.007864952087402
         ]
       },
       "placement": {
@@ -333842,20 +334099,32 @@
           4.877391,
           52.3996435
         ],
-        "altitudeMetres": -0.4999999701976776,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 164.79999999999995,
+        "facadeBearingDegrees": 343.9,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 24.107940673828125,
-        "heightMetres": 5.2600001990795135,
-        "depthMetres": 9.557550430297852,
-        "depthCoverage": 1.5004003815224256
+        "widthMetres": 24.07715892791748,
+        "heightMetres": 5.505000114440918,
+        "depthMetres": 10.177009105682373,
+        "depthCoverage": 1.597646641394407
       },
-      "triangles": 963,
-      "bytes": 15960,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 15760,
+      "bytes": 239644,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4957fa3052df00a3",
+        "buildVersion": 2,
+        "bytes": 61312,
+        "triangles": 2377
+      },
+      "lod2": {
+        "sourceHash": "4957fa3052df00a3",
+        "buildVersion": 6,
+        "bytes": 10376,
+        "triangles": 312
+      }
     },
     "houseboat-najade": {
       "id": "houseboat-najade",
@@ -333872,9 +334141,9 @@
           4.888692,
           52.3905465
         ],
-        "headingDegrees": 7,
-        "lengthMetres": 28.85,
-        "widthMetres": 5.47
+        "headingDegrees": 185.4,
+        "lengthMetres": 28.84,
+        "widthMetres": 5.2
       },
       "surveyed": {
         "anchor": [
@@ -333887,18 +334156,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -333991,14 +334264,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -3.7518997192382812,
-          -0.4999999701976776,
-          -14.3149995803833
+          -3.692692756652832,
+          0,
+          -14.249344825744629
         ],
         "max": [
-          3.7360000610351562,
-          3.240000009536743,
-          14.3149995803833
+          3.4996607303619385,
+          4.873511791229248,
+          14.382217407226562
         ]
       },
       "placement": {
@@ -334006,20 +334279,32 @@
           4.888692,
           52.3905465
         ],
-        "altitudeMetres": -0.4999999701976776,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 7,
+        "facadeBearingDegrees": 185.39999999999998,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 28.6299991607666,
-        "heightMetres": 3.7399999797344208,
-        "depthMetres": 7.4878997802734375,
-        "depthCoverage": 1.3689030676916705
+        "widthMetres": 28.63156223297119,
+        "heightMetres": 4.873511791229248,
+        "depthMetres": 7.1923534870147705,
+        "depthCoverage": 1.3831449013489943
       },
-      "triangles": 752,
-      "bytes": 14052,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 14000,
+      "bytes": 222464,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "686e082a2f2ce68b",
+        "buildVersion": 2,
+        "bytes": 54384,
+        "triangles": 2123
+      },
+      "lod2": {
+        "sourceHash": "686e082a2f2ce68b",
+        "buildVersion": 6,
+        "bytes": 10648,
+        "triangles": 274
+      }
     },
     "houseboat-ark-van-amstel": {
       "id": "houseboat-ark-van-amstel",
@@ -334036,9 +334321,9 @@
           4.9069415,
           52.355859
         ],
-        "headingDegrees": 178.9,
-        "lengthMetres": 20.34,
-        "widthMetres": 9.5
+        "headingDegrees": 165.3,
+        "lengthMetres": 19.88,
+        "widthMetres": 5.06
       },
       "surveyed": {
         "anchor": [
@@ -334051,18 +334336,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -334103,14 +334392,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -5.0557074546813965,
-          -0.4999999701976776,
-          -10.265274047851562
+          -5.002230167388916,
+          -3.5762786065873797e-9,
+          -10.418095588684082
         ],
         "max": [
-          4.8517069816589355,
-          6.110000133514404,
-          10.265274047851562
+          5.072103977203369,
+          6.847499847412109,
+          10.243229866027832
         ]
       },
       "placement": {
@@ -334118,20 +334407,32 @@
           4.9069415,
           52.355859
         ],
-        "altitudeMetres": -0.4999999701976776,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 178.89999999999998,
+        "facadeBearingDegrees": 165.29999999999995,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 20.530548095703125,
-        "heightMetres": 6.610000103712082,
-        "depthMetres": 9.907414436340332,
-        "depthCoverage": 1.0428857301410877
+        "widthMetres": 20.661325454711914,
+        "heightMetres": 6.847499850988388,
+        "depthMetres": 10.074334144592285,
+        "depthCoverage": 1.9909751273897798
       },
-      "triangles": 468,
-      "bytes": 14056,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 7216,
+      "bytes": 101520,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "458b029dab340b84",
+        "buildVersion": 2,
+        "bytes": 34484,
+        "triangles": 1024
+      },
+      "lod2": {
+        "sourceHash": "458b029dab340b84",
+        "buildVersion": 6,
+        "bytes": 5884,
+        "triangles": 144
+      }
     },
     "houseboat-haddock": {
       "id": "houseboat-haddock",
@@ -334148,9 +334449,9 @@
           4.9025495,
           52.3644145
         ],
-        "headingDegrees": 342.7,
+        "headingDegrees": 162.9,
         "lengthMetres": 26.74,
-        "widthMetres": 4.39
+        "widthMetres": 4.32
       },
       "surveyed": {
         "anchor": [
@@ -334163,18 +334464,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
-        "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
+        "red": "#7e2a24",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -334319,14 +334624,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -4.884640216827393,
-          -0.4999999701976776,
-          -12.830835342407227
+          -4.934838771820068,
+          0,
+          -12.656550407409668
         ],
         "max": [
-          4.883960247039795,
-          7.099999904632568,
-          12.830835342407227
+          4.915910720825195,
+          8.017537117004395,
+          12.623184204101562
         ]
       },
       "placement": {
@@ -334334,20 +334639,32 @@
           4.9025495,
           52.3644145
         ],
-        "altitudeMetres": -0.4999999701976776,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 342.70000000000005,
+        "facadeBearingDegrees": 162.89999999999998,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 25.661670684814453,
-        "heightMetres": 7.599999874830246,
-        "depthMetres": 9.768600463867188,
-        "depthCoverage": 2.225193727532389
+        "widthMetres": 25.27973461151123,
+        "heightMetres": 8.017537117004395,
+        "depthMetres": 9.850749492645264,
+        "depthCoverage": 2.2802660862604776
       },
-      "triangles": 880,
-      "bytes": 15876,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 13448,
+      "bytes": 218728,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d0c255b000c6ceb1",
+        "buildVersion": 2,
+        "bytes": 54228,
+        "triangles": 2009
+      },
+      "lod2": {
+        "sourceHash": "d0c255b000c6ceb1",
+        "buildVersion": 6,
+        "bytes": 9144,
+        "triangles": 266
+      }
     },
     "houseboat-clubschip": {
       "id": "houseboat-clubschip",
@@ -334364,9 +334681,9 @@
           4.992098,
           52.3779175
         ],
-        "headingDegrees": 315.9,
-        "lengthMetres": 21.87,
-        "widthMetres": 10.75
+        "headingDegrees": 150.8,
+        "lengthMetres": 21.15,
+        "widthMetres": 5.62
       },
       "surveyed": {
         "anchor": [
@@ -334379,18 +334696,22 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
         "copper": "#8f4627"
       },
       "attribution": {
@@ -334431,14 +334752,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -11.468740463256836,
-          -0.5,
-          -11.645003318786621
+          -7.692657947540283,
+          -3.5762786065873797e-9,
+          -10.729591369628906
         ],
         "max": [
-          11.468740463256836,
-          12.350000381469727,
-          11.534003257751465
+          7.703884601593018,
+          10.140000343322754,
+          10.638656616210938
         ]
       },
       "placement": {
@@ -334446,20 +334767,32 @@
           4.992098,
           52.3779175
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 315.9,
+        "facadeBearingDegrees": 150.8,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 23.179006576538086,
-        "heightMetres": 12.850000381469727,
-        "depthMetres": 22.937480926513672,
-        "depthCoverage": 2.1337191559547604
+        "widthMetres": 21.368247985839844,
+        "heightMetres": 10.140000346899033,
+        "depthMetres": 15.3965425491333,
+        "depthCoverage": 2.739598318351121
       },
-      "triangles": 320,
-      "bytes": 11996,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 6732,
+      "bytes": 88400,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "54cf9b60943fa5bf",
+        "buildVersion": 2,
+        "bytes": 36504,
+        "triangles": 1108
+      },
+      "lod2": {
+        "sourceHash": "54cf9b60943fa5bf",
+        "buildVersion": 6,
+        "bytes": 7144,
+        "triangles": 132
+      }
     },
     "houseboat-nessy": {
       "id": "houseboat-nessy",
@@ -334476,9 +334809,9 @@
           4.8965595,
           52.3617575
         ],
-        "headingDegrees": 72.1,
-        "lengthMetres": 15.08,
-        "widthMetres": 3.16
+        "headingDegrees": 253.4,
+        "lengthMetres": 15.07,
+        "widthMetres": 2.91
       },
       "surveyed": {
         "anchor": [
@@ -334491,19 +334824,23 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
-        "copper": "#8f4627"
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#ad783e",
+        "copper": "#964a28"
       },
       "attribution": {
         "title": "Nessy, The Boat (Amstelveld)",
@@ -334643,14 +334980,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -7.239999771118164,
-          -0.4999999701976776,
-          -3.260999917984009
+          -7.272158622741699,
+          0,
+          -3.2319834232330322
         ],
         "max": [
-          7.239999771118164,
-          4.730000019073486,
-          3.260999917984009
+          7.246326446533203,
+          4.787199974060059,
+          3.2536656856536865
         ]
       },
       "placement": {
@@ -334658,20 +334995,32 @@
           4.8965595,
           52.3617575
         ],
-        "altitudeMetres": -0.4999999701976776,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 72.10000000000002,
+        "facadeBearingDegrees": 253.39999999999998,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 14.479999542236328,
-        "heightMetres": 5.229999989271164,
-        "depthMetres": 6.521999835968018,
-        "depthCoverage": 2.0639239987240563
+        "widthMetres": 14.518485069274902,
+        "heightMetres": 4.787199974060059,
+        "depthMetres": 6.485649108886719,
+        "depthCoverage": 2.2287453982428587
       },
-      "triangles": 425,
-      "bytes": 12008,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 4300,
+      "bytes": 70464,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a1304bb3705a50ec",
+        "buildVersion": 2,
+        "bytes": 22216,
+        "triangles": 738
+      },
+      "lod2": {
+        "sourceHash": "a1304bb3705a50ec",
+        "buildVersion": 6,
+        "bytes": 4528,
+        "triangles": 86
+      }
     },
     "houseboat-waternet-office": {
       "id": "houseboat-waternet-office",
@@ -334688,9 +335037,9 @@
           4.9000345,
           52.4018745
         ],
-        "headingDegrees": 22.5,
-        "lengthMetres": 24.52,
-        "widthMetres": 11.01
+        "headingDegrees": 215.9,
+        "lengthMetres": 23.87,
+        "widthMetres": 5.69
       },
       "surveyed": {
         "anchor": [
@@ -334703,19 +335052,23 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "dark": "#1d2226",
-        "white": "#f2efe6",
-        "concrete": "#969894",
-        "glass": "#4b6578",
-        "slate": "#43484d",
-        "frame": "#eae6dc",
-        "brick": "#9e533e",
+        "dark": "#1d2227",
+        "white": "#f4f1e8",
+        "stone": "#ece8dd",
+        "concrete": "#929590",
+        "glass": "#3f5a6e",
+        "canopyGlass": "#58768a",
+        "slate": "#3e444a",
+        "frame": "#eeeae0",
+        "brick": "#a4563f",
+        "greyBrick": "#383e45",
+        "bronze": "#9c7a3c",
         "red": "#b83227",
-        "blue": "#264d7a",
-        "gold": "#f2c629",
-        "green": "#4b7a4c",
-        "ochre": "#b88446",
-        "copper": "#8f4627"
+        "blue": "#234975",
+        "gold": "#dfb13b",
+        "green": "#53824b",
+        "ochre": "#c59b57",
+        "copper": "#964a28"
       },
       "attribution": {
         "title": "Waternet Floating Office",
@@ -334755,14 +335108,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -9.806400299072266,
-          -0.5,
-          -13.433695793151855
+          -9.411003112792969,
+          -3.5762786065873797e-9,
+          -11.430062294006348
         ],
         "max": [
-          9.738399505615234,
-          5.989999771118164,
-          13.433695793151855
+          9.354780197143555,
+          6.874754905700684,
+          11.413779258728027
         ]
       },
       "placement": {
@@ -334770,20 +335123,32 @@
           4.9000345,
           52.4018745
         ],
-        "altitudeMetres": -0.5,
+        "altitudeMetres": -3.5762786065873797e-9,
         "modelRotationDegrees": 90,
-        "facadeBearingDegrees": 22.5,
+        "facadeBearingDegrees": 215.89999999999998,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 26.86739158630371,
-        "heightMetres": 6.489999771118164,
-        "depthMetres": 19.5447998046875,
-        "depthCoverage": 1.7751861766292008
+        "widthMetres": 22.843841552734375,
+        "heightMetres": 6.874754909276962,
+        "depthMetres": 18.765783309936523,
+        "depthCoverage": 3.2980287012190725
       },
-      "triangles": 456,
-      "bytes": 13984,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 7756,
+      "bytes": 115348,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "39c72221efd91b2a",
+        "buildVersion": 2,
+        "bytes": 41560,
+        "triangles": 1368
+      },
+      "lod2": {
+        "sourceHash": "39c72221efd91b2a",
+        "buildVersion": 6,
+        "bytes": 6956,
+        "triangles": 154
+      }
     }
   }
 }

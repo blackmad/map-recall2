@@ -8,8 +8,8 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 15.6,
-      "lengthM": 17.4,
+      "bearing": 208.4,
+      "lengthM": 17,
       "centre": [
         4.9109115,
         52.393511
@@ -23,8 +23,8 @@
           "description": "Contemporary floating eco-villa in Schoonschip with white stucco, timber accents, solar roof and roof garden.",
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
-            17.4,
-            5.7
+            17,
+            5.9
           ],
           "plan": "modelled",
           "seenIn": "https://schoonschipamsterdam.org/"

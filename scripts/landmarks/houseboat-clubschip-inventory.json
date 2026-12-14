@@ -8,8 +8,8 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 315.9,
-      "lengthM": 21.9,
+      "bearing": 150.8,
+      "lengthM": 21.2,
       "centre": [
         4.992098,
         52.3779175
@@ -23,7 +23,7 @@
           "description": "Floating yacht-clubhouse in Buiten-IJ with navy-and-white maritime clubhouse and tall signal mast.",
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
-            21.9,
+            21.2,
             4
           ],
           "plan": "modelled",

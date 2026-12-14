@@ -8,8 +8,8 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 49.7,
-      "lengthM": 16.8,
+      "bearing": 32.6,
+      "lengthM": 16,
       "centre": [
         4.893109,
         52.3781325
@@ -23,8 +23,8 @@
           "description": "World-famous floating cat sanctuary moored on the Singel, with a fenced outdoor cat veranda and green timber cabin.",
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
-            16.8,
-            2.9
+            16,
+            3.1
           ],
           "plan": "modelled",
           "seenIn": "https://depoezenboot.nl/"

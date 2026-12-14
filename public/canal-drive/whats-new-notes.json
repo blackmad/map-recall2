@@ -3,6 +3,15 @@
   "notes": [
     {
       "date": "2026-12-14",
+      "title": "High-detail 3D overhaul of Amsterdam's iconic houseboats and Woonbootmuseum",
+      "text": "Rebuilt Amsterdam's bespoke houseboat fleet and the Prinsengracht Woonbootmuseum (1914 klipperaak Hendrika Maria) from 240–960-triangle block meshes into 4,300–39,592-triangle maritime models aligned to minimum-area hull frames without diagonal skew. Ship-hulled vessels now have smooth lofted hulls with sheer, flare, rubbing strakes, bulwarks, anchor windlasses, bollards, portholes and pitched Dutch skylights, while pontoon arks carry ribbed concrete caissons, cantilevered timber walkways, railings and gangplanks — alongside hero details including Botel's four stepped promenade decks, lifeboats and rooftop BOTEL sign, Kapitein Anna's curved paddlewheel sponsons and 12-float red paddle wheels, Radio Veronica and Lightship LV12's open steel lattice broadcast and lantern towers, Svalbard's twin schooner masts and standing rigging, traditional oak Dutch leeboards, De Poezenboot's fenced cat veranda, a sculpted finned 1959 Buick Electra 225 on the Amstel car-on-roof ark, Nessy's organic peanut-waisted Corten shell, Waternet's thatched upper volume, and the panorama-measured De Bonte Zwaan moved into the Houseboats gallery without duplicate harbour geometry.",
+      "where": [
+        4.882602,
+        52.370153
+      ]
+    },
+    {
+      "date": "2026-12-14",
       "title": "Squash City (Ketelmakerstraat 6) with 3D rooftop SquashCity logo",
       "text": "Added a 16,242-triangle bespoke model of Squash City on Bickerseiland (Ketelmakerstraat 6 & historic Ketelhuis at Ketelmakerstraat 4), complete with the stepped charcoal mansard crown and 3D extruded SquashCity rooftop channel lettering and lunging squash-player emblem, four gooseneck spotlights, 6-bay hipped-roof café conservatory, gabled east wing with recessed glass-railed loggia, south railway-facing corbelled hall wall with SquashCity lightbox sign, and the crenellated 19th-century brick boilerhouse west gable along Bickersgracht. Also upgraded the nearby Haarlemmer Houttuinen 39-43 (SportCity) twin historic houses to 4,422 triangles with 3D sash frames, clapboard siding, Rijksmonument 1287 roof dormer and rear hall skylights.",
       "where": [

@@ -8,8 +8,8 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 178.9,
-      "lengthM": 20.3,
+      "bearing": 165.3,
+      "lengthM": 19.9,
       "centre": [
         4.9069415,
         52.355859
@@ -23,8 +23,8 @@
           "description": "Two-level modern floating home on the Amstel River with panoramic glazing and roof terrace.",
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
-            20.3,
-            5.2
+            19.9,
+            5.6
           ],
           "plan": "modelled",
           "seenIn": "https://www.openstreetmap.org/way/278085464"

@@ -14056,12 +14056,17 @@
     "materialOverrides": {
       "dark": "#1d2124",
       "white": "#e4e1d3",
-      "stone": "#8a8f90",
+      "stone": "#e4e1d3",
       "glass": "#5b707a",
       "slate": "#4a3d36",
       "brick": "#8b5e48",
       "red": "#8d3b2a",
-      "green": "#c7c78a"
+      "green": "#c7c78a",
+      "frame": "#ebe7dc",
+      "ochre": "#a6743d",
+      "bronze": "#9a783a",
+      "canopyGlass": "#5b707a",
+      "greyBrick": "#383e45"
     },
     "attribution": {
       "title": "Houseboat Museum (Hendrika Maria)",
@@ -76139,9 +76144,11 @@
   {
     "id": "de-bonte-zwaan",
     "name": "De Bonte Zwaan",
+    "category": "houseboat",
     "modelUrl": "./models/de-bonte-zwaan.glb",
     "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012240915"
+      "NL.IMBAG.Pand.0363100012240915",
+      "w96706553"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -278894,9 +278901,9 @@
         4.871597,
         52.365484
       ],
-      "headingDegrees": 152.3,
-      "lengthMetres": 19.6,
-      "widthMetres": 5.66
+      "headingDegrees": 155.1,
+      "lengthMetres": 19.58,
+      "widthMetres": 5.01
     },
     "surveyed": {
       "anchor": [
@@ -278909,18 +278916,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
-      "red": "#d42b23",
-      "blue": "#1f4fa3",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
+      "red": "#d62822",
+      "blue": "#1d4ea6",
+      "gold": "#f4c825",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -278929,7 +278940,7 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Houseboats_in_Amsterdam",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free houseboat model on OSM w276372361 outline: Bilderdijkgracht ark painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black)."
+      "modifications": "Original texture-free houseboat model on OSM w276372361 outline: Bilderdijkgracht houseboat painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black)."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -279050,9 +279061,9 @@
         4.9167215,
         52.333054
       ],
-      "headingDegrees": 138.7,
-      "lengthMetres": 24.43,
-      "widthMetres": 15.03
+      "headingDegrees": 157.8,
+      "lengthMetres": 23.08,
+      "widthMetres": 7.99
     },
     "surveyed": {
       "anchor": [
@@ -279065,18 +279076,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -279130,9 +279145,9 @@
         4.893109,
         52.3781325
       ],
-      "headingDegrees": 49.7,
-      "lengthMetres": 16.75,
-      "widthMetres": 9.19
+      "headingDegrees": 32.6,
+      "lengthMetres": 16.03,
+      "widthMetres": 4.92
     },
     "surveyed": {
       "anchor": [
@@ -279145,18 +279160,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#2f6444",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -279210,9 +279229,9 @@
         4.889531,
         52.4007435
       ],
-      "headingDegrees": 43.6,
-      "lengthMetres": 110.51,
-      "widthMetres": 22.31
+      "headingDegrees": 217.6,
+      "lengthMetres": 109.9,
+      "widthMetres": 11.57
     },
     "surveyed": {
       "anchor": [
@@ -279225,18 +279244,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -279294,9 +279317,9 @@
         4.8885325,
         52.4000735
       ],
-      "headingDegrees": 37.2,
-      "lengthMetres": 65.37,
-      "widthMetres": 11.85
+      "headingDegrees": 218.2,
+      "lengthMetres": 65.36,
+      "widthMetres": 11.34
     },
     "surveyed": {
       "anchor": [
@@ -279309,18 +279332,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -279544,7 +279571,7 @@
       ],
       "headingDegrees": 216.8,
       "lengthMetres": 47.62,
-      "widthMetres": 7.84
+      "widthMetres": 7.81
     },
     "surveyed": {
       "anchor": [
@@ -279557,18 +279584,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
-      "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
+      "red": "#cc2922",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -279577,7 +279608,7 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Radio_Veronica",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free houseboat model on OSM w183590838 outline: Legendary former offshore pirate radio broadcast ship moored at NDSM-pier with red/white/blue livery and tall radio mast."
+      "modifications": "Original texture-free houseboat model on OSM w183590838 outline: Legendary former offshore pirate radio broadcast ship moored at NDSM-pier with red/white/blue livery and tall radio masts."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -279699,6 +279730,8 @@
     "id": "houseboat-bonte-zwaan",
     "name": "De Bonte Zwaan",
     "category": "houseboat",
+    "status": "held",
+    "heldReason": "Superseded by de-bonte-zwaan (panorama-measured Haparandadam 7 model on BAG 0363100012240915)",
     "landmarkId": "iconic_houseboat-bonte-zwaan",
     "modelUrl": "./models/houseboat-bonte-zwaan.glb",
     "suppressOsmIds": [
@@ -279710,9 +279743,9 @@
         4.880298,
         52.3967945
       ],
-      "headingDegrees": 73,
-      "lengthMetres": 50,
-      "widthMetres": 36.13
+      "headingDegrees": 229.9,
+      "lengthMetres": 47.57,
+      "widthMetres": 19.77
     },
     "surveyed": {
       "anchor": [
@@ -279725,18 +279758,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -279870,9 +279907,9 @@
         4.896899,
         52.399156
       ],
-      "headingDegrees": 56.7,
-      "lengthMetres": 20.96,
-      "widthMetres": 12.58
+      "headingDegrees": 218.3,
+      "lengthMetres": 19.88,
+      "widthMetres": 6.64
     },
     "surveyed": {
       "anchor": [
@@ -279885,18 +279922,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -279950,9 +279991,9 @@
         4.9070185,
         52.3936125
       ],
-      "headingDegrees": 121.2,
-      "lengthMetres": 41.56,
-      "widthMetres": 7.61
+      "headingDegrees": 300.9,
+      "lengthMetres": 41.55,
+      "widthMetres": 7.42
     },
     "surveyed": {
       "anchor": [
@@ -279965,18 +280006,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
-      "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
+      "red": "#cc2922",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -280058,9 +280103,9 @@
         4.882691,
         52.371184
       ],
-      "headingDegrees": 186,
-      "lengthMetres": 18.9,
-      "widthMetres": 6.24
+      "headingDegrees": 183.8,
+      "lengthMetres": 18.88,
+      "widthMetres": 5.69
     },
     "surveyed": {
       "anchor": [
@@ -280073,18 +280118,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -280254,9 +280303,9 @@
         4.9065335,
         52.39109
       ],
-      "headingDegrees": 60.6,
-      "lengthMetres": 14.42,
-      "widthMetres": 12.46
+      "headingDegrees": 210.5,
+      "lengthMetres": 12.48,
+      "widthMetres": 7.24
     },
     "surveyed": {
       "anchor": [
@@ -280269,18 +280318,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -280334,9 +280387,9 @@
         4.9109115,
         52.393511
       ],
-      "headingDegrees": 15.6,
-      "lengthMetres": 17.44,
-      "widthMetres": 7.55
+      "headingDegrees": 208.4,
+      "lengthMetres": 17.01,
+      "widthMetres": 3.88
     },
     "surveyed": {
       "anchor": [
@@ -280349,18 +280402,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -280429,18 +280486,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -280594,9 +280655,9 @@
         4.939877,
         52.3776495
       ],
-      "headingDegrees": 94.9,
-      "lengthMetres": 27.01,
-      "widthMetres": 6.98
+      "headingDegrees": 97.9,
+      "lengthMetres": 26.97,
+      "widthMetres": 6.97
     },
     "surveyed": {
       "anchor": [
@@ -280609,18 +280670,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -280826,9 +280891,9 @@
         4.877126,
         52.400124
       ],
-      "headingDegrees": 342.6,
-      "lengthMetres": 48.78,
-      "widthMetres": 7.22
+      "headingDegrees": 344.5,
+      "lengthMetres": 48.75,
+      "widthMetres": 6.05
     },
     "surveyed": {
       "anchor": [
@@ -280841,18 +280906,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -280938,7 +281007,7 @@
         4.877391,
         52.3996435
       ],
-      "headingDegrees": 164.8,
+      "headingDegrees": 343.9,
       "lengthMetres": 24.86,
       "widthMetres": 6.37
     },
@@ -280953,18 +281022,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#2f6444",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -281206,9 +281279,9 @@
         4.888692,
         52.3905465
       ],
-      "headingDegrees": 7,
-      "lengthMetres": 28.85,
-      "widthMetres": 5.47
+      "headingDegrees": 185.4,
+      "lengthMetres": 28.84,
+      "widthMetres": 5.2
     },
     "surveyed": {
       "anchor": [
@@ -281221,18 +281294,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -281338,9 +281415,9 @@
         4.9069415,
         52.355859
       ],
-      "headingDegrees": 178.9,
-      "lengthMetres": 20.34,
-      "widthMetres": 9.5
+      "headingDegrees": 165.3,
+      "lengthMetres": 19.88,
+      "widthMetres": 5.06
     },
     "surveyed": {
       "anchor": [
@@ -281353,18 +281430,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -281418,9 +281499,9 @@
         4.9025495,
         52.3644145
       ],
-      "headingDegrees": 342.7,
+      "headingDegrees": 162.9,
       "lengthMetres": 26.74,
-      "widthMetres": 4.39
+      "widthMetres": 4.32
     },
     "surveyed": {
       "anchor": [
@@ -281433,18 +281514,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
-      "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
+      "red": "#7e2a24",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -281602,9 +281687,9 @@
         4.992098,
         52.3779175
       ],
-      "headingDegrees": 315.9,
-      "lengthMetres": 21.87,
-      "widthMetres": 10.75
+      "headingDegrees": 150.8,
+      "lengthMetres": 21.15,
+      "widthMetres": 5.62
     },
     "surveyed": {
       "anchor": [
@@ -281617,18 +281702,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
       "copper": "#8f4627"
     },
     "attribution": {
@@ -281682,9 +281771,9 @@
         4.8965595,
         52.3617575
       ],
-      "headingDegrees": 72.1,
-      "lengthMetres": 15.08,
-      "widthMetres": 3.16
+      "headingDegrees": 253.4,
+      "lengthMetres": 15.07,
+      "widthMetres": 2.91
     },
     "surveyed": {
       "anchor": [
@@ -281697,19 +281786,23 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
-      "copper": "#8f4627"
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#ad783e",
+      "copper": "#964a28"
     },
     "attribution": {
       "title": "Nessy, The Boat (Amstelveld)",
@@ -281862,9 +281955,9 @@
         4.9000345,
         52.4018745
       ],
-      "headingDegrees": 22.5,
-      "lengthMetres": 24.52,
-      "widthMetres": 11.01
+      "headingDegrees": 215.9,
+      "lengthMetres": 23.87,
+      "widthMetres": 5.69
     },
     "surveyed": {
       "anchor": [
@@ -281877,19 +281970,23 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "dark": "#1d2226",
-      "white": "#f2efe6",
-      "concrete": "#969894",
-      "glass": "#4b6578",
-      "slate": "#43484d",
-      "frame": "#eae6dc",
-      "brick": "#9e533e",
+      "dark": "#1d2227",
+      "white": "#f4f1e8",
+      "stone": "#ece8dd",
+      "concrete": "#929590",
+      "glass": "#3f5a6e",
+      "canopyGlass": "#58768a",
+      "slate": "#3e444a",
+      "frame": "#eeeae0",
+      "brick": "#a4563f",
+      "greyBrick": "#383e45",
+      "bronze": "#9c7a3c",
       "red": "#b83227",
-      "blue": "#264d7a",
-      "gold": "#f2c629",
-      "green": "#4b7a4c",
-      "ochre": "#b88446",
-      "copper": "#8f4627"
+      "blue": "#234975",
+      "gold": "#dfb13b",
+      "green": "#53824b",
+      "ochre": "#c59b57",
+      "copper": "#964a28"
     },
     "attribution": {
       "title": "Waternet Floating Office",

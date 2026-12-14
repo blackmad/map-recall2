@@ -8,7 +8,7 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 121.2,
+      "bearing": 300.9,
       "lengthM": 41.6,
       "centre": [
         4.9070185,
@@ -24,7 +24,7 @@
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
             41.6,
-            3.8
+            4.6
           ],
           "plan": "modelled",
           "seenIn": "https://www.lightship-amsterdam.com/"

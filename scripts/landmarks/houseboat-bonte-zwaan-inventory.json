@@ -8,8 +8,8 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 73,
-      "lengthM": 50,
+      "bearing": 229.9,
+      "lengthM": 47.6,
       "centre": [
         4.880298,
         52.3967945
@@ -23,8 +23,8 @@
           "description": "Large two-storey floating creative studio hub at Haparandadam, converted from Amsterdam's former skipper's exchange.",
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
-            50,
-            6.5
+            47.6,
+            6.9
           ],
           "plan": "modelled",
           "seenIn": "https://www.debontezwaan.nl/"

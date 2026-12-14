@@ -8,7 +8,7 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 164.8,
+      "bearing": 343.9,
       "lengthM": 24.9,
       "centre": [
         4.877391,
@@ -24,7 +24,7 @@
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
             24.9,
-            2.4
+            2.8
           ],
           "plan": "modelled",
           "seenIn": "https://www.openstreetmap.org/way/268508334"

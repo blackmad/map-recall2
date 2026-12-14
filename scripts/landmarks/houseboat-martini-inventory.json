@@ -8,7 +8,7 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 186,
+      "bearing": 183.8,
       "lengthM": 18.9,
       "centre": [
         4.882691,
@@ -24,7 +24,7 @@
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
             18.9,
-            2.6
+            3
           ],
           "plan": "modelled",
           "seenIn": "https://www.martini-houseboat.nl/"

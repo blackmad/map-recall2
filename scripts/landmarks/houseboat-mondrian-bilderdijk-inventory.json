@@ -8,7 +8,7 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 152.3,
+      "bearing": 155.1,
       "lengthM": 19.6,
       "centre": [
         4.871597,
@@ -20,11 +20,11 @@
         {
           "id": "hull-1",
           "kind": "other",
-          "description": "Bilderdijkgracht ark painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black).",
+          "description": "Bilderdijkgracht houseboat painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black).",
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
             19.6,
-            3
+            3.4
           ],
           "plan": "modelled",
           "seenIn": "https://commons.wikimedia.org/wiki/Category:Houseboats_in_Amsterdam"

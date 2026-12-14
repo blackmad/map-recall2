@@ -8,8 +8,8 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 342.6,
-      "lengthM": 48.8,
+      "bearing": 344.5,
+      "lengthM": 48.7,
       "centre": [
         4.877126,
         52.400124
@@ -23,8 +23,8 @@
           "description": "Long converted Dutch cargo barge in Westerkanaal with dark steel hull, ochre gunwale stripe and aft wheelhouse.",
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
-            48.8,
-            2.6
+            48.7,
+            3.1
           ],
           "plan": "modelled",
           "seenIn": "https://www.openstreetmap.org/way/847470320"

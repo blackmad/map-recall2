@@ -29,12 +29,17 @@
   "materialOverrides": {
     "dark": "#1d2124",
     "white": "#e4e1d3",
-    "stone": "#8a8f90",
+    "stone": "#e4e1d3",
     "glass": "#5b707a",
     "slate": "#4a3d36",
     "brick": "#8b5e48",
     "red": "#8d3b2a",
-    "green": "#c7c78a"
+    "green": "#c7c78a",
+    "frame": "#ebe7dc",
+    "ochre": "#a6743d",
+    "bronze": "#9a783a",
+    "canopyGlass": "#5b707a",
+    "greyBrick": "#383e45"
   },
   "attribution": {
     "title": "Houseboat Museum (Hendrika Maria)",

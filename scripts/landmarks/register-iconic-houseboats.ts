@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { ICONIC_HOUSEBOATS } from './iconic-houseboats-builder';
+import { fitBoatFrame } from './houseboat-kit';
 
 const HOUSEBOATS_PATH = 'public/data/extracts/amsterdam/houseboats.json';
 const FOOTPRINTS_OUT = 'scripts/landmarks/iconic-houseboats-footprints.json';
@@ -29,30 +30,26 @@ for (const spec of ICONIC_HOUSEBOATS) {
   ]);
   footprints[spec.id] = { osmId: spec.osmId, centre: [cx, cy], ring: localRing };
 
-  // Principal axis for heading/length/width
-  let best: [number, number, number] = [0, 1, 0];
-  for (let i = 0; i < localRing.length - 1; i++) {
-    for (let j = i + 1; j < localRing.length - 1; j++) {
-      const d = Math.hypot(localRing[i][0] - localRing[j][0], localRing[i][1] - localRing[j][1]);
-      if (d > best[2]) best = [i, j, d];
-    }
-  }
-  const p = localRing[best[0]], q = localRing[best[1]];
-  const L = best[2] || 1;
-  const ux = (q[0] - p[0]) / L, uz = (q[1] - p[1]) / L;
-  let minT = Infinity, maxT = -Infinity;
-  for (const [x, z] of localRing) {
-    const t = x * uz - z * ux;
-    if (t < minT) minT = t;
-    if (t > maxT) maxT = t;
-  }
-  const W = Math.max(2.5, maxT - minT);
-  const headingDegrees = Number((((Math.atan2(ux, -uz) * 180) / Math.PI + 360) % 360).toFixed(1));
+  // Minimum-area oriented bounding box (avoids diagonal skew on rectangular arks and wide barges)
+  const frame = fitBoatFrame(localRing);
+  const headingDegrees = Number((((Math.atan2(frame.ux, -frame.uz) * 180) / Math.PI + 360) % 360).toFixed(1));
 
-  const entry = {
+  const isMondrian = spec.id === 'houseboat-mondrian-bilderdijk';
+  const isLightOrVeronica = spec.id === 'houseboat-lightship' || spec.id === 'houseboat-veronica';
+  const isOxblood = spec.id === 'houseboat-haddock';
+  const isPoezenOrDoris = spec.id === 'houseboat-poezenboot' || spec.id === 'houseboat-doris';
+  const isCorten = spec.id === 'houseboat-nessy' || spec.id === 'houseboat-waternet-office';
+
+  const entry: Record<string, unknown> = {
     id: spec.id,
     name: spec.name,
     category: 'houseboat',
+    ...(spec.id === 'houseboat-bonte-zwaan'
+      ? {
+          status: 'held',
+          heldReason: 'Superseded by de-bonte-zwaan (panorama-measured Haparandadam 7 model on BAG 0363100012240915)',
+        }
+      : {}),
     landmarkId: `iconic_${spec.id}`,
     modelUrl: `./models/${spec.id}.glb`,
     suppressOsmIds: [spec.osmId],
@@ -60,8 +57,8 @@ for (const spec of ICONIC_HOUSEBOATS) {
     footprint: {
       centre: [cx, cy],
       headingDegrees,
-      lengthMetres: Number(L.toFixed(2)),
-      widthMetres: Number(W.toFixed(2)),
+      lengthMetres: Number(frame.L.toFixed(2)),
+      widthMetres: Number(frame.W.toFixed(2)),
     },
     surveyed: {
       anchor: [cx, cy],
@@ -71,19 +68,23 @@ for (const spec of ICONIC_HOUSEBOATS) {
     groundAltitudeMetres: 0,
     facingOffsetDegrees: 0,
     materialOverrides: {
-      dark: '#1d2226',
-      white: '#f2efe6',
-      concrete: '#969894',
-      glass: '#4b6578',
-      slate: '#43484d',
-      frame: '#eae6dc',
-      brick: '#9e533e',
-      red: spec.id === 'houseboat-mondrian-bilderdijk' ? '#d42b23' : '#b83227',
-      blue: spec.id === 'houseboat-mondrian-bilderdijk' ? '#1f4fa3' : '#264d7a',
-      gold: '#f2c629',
-      green: '#4b7a4c',
-      ochre: '#b88446',
-      copper: '#8f4627',
+      dark: '#1d2227',
+      white: '#f4f1e8',
+      stone: '#ece8dd',
+      concrete: '#929590',
+      glass: '#3f5a6e',
+      canopyGlass: '#58768a',
+      slate: '#3e444a',
+      frame: '#eeeae0',
+      brick: '#a4563f',
+      greyBrick: '#383e45',
+      bronze: '#9c7a3c',
+      red: isMondrian ? '#d62822' : isLightOrVeronica ? '#cc2922' : isOxblood ? '#7e2a24' : '#b83227',
+      blue: isMondrian ? '#1d4ea6' : '#234975',
+      gold: isMondrian ? '#f4c825' : '#dfb13b',
+      green: isPoezenOrDoris ? '#2f6444' : '#53824b',
+      ochre: spec.id === 'houseboat-waternet-office' ? '#c59b57' : '#ad783e',
+      copper: isCorten ? '#964a28' : '#8f4627',
     },
     attribution: {
       title: spec.name,
@@ -115,7 +116,7 @@ for (const spec of ICONIC_HOUSEBOATS) {
       {
         tag: 'hull',
         bearing: headingDegrees,
-        lengthM: Number(L.toFixed(1)),
+        lengthM: Number(frame.L.toFixed(1)),
         centre: [cx, cy],
         evidence: 'inferred',
         checked: true,
@@ -125,7 +126,7 @@ for (const spec of ICONIC_HOUSEBOATS) {
             kind: 'other',
             description: spec.description,
             where: 'hull, cabin and signature superstructure',
-            approxSizeM: [Number(L.toFixed(1)), Number((spec.hullHeight + spec.cabinHeight).toFixed(1))],
+            approxSizeM: [Number(frame.L.toFixed(1)), Number((spec.hullHeight + spec.cabinHeight).toFixed(1))],
             plan: 'modelled',
             seenIn: spec.sourceUrl,
           },

@@ -8,8 +8,8 @@
   "walls": [
     {
       "tag": "hull",
-      "bearing": 56.7,
-      "lengthM": 21,
+      "bearing": 218.3,
+      "lengthM": 19.9,
       "centre": [
         4.896899,
         52.399156
@@ -23,8 +23,8 @@
           "description": "Off-grid sustainable floating meeting venue at NDSM with cedar-timber cladding, solar array and green roof.",
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
-            21,
-            3.5
+            19.9,
+            3.7
           ],
           "plan": "modelled",
           "seenIn": "https://www.gewoonboot.nl/"

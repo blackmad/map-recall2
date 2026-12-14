@@ -20,11 +20,11 @@
         {
           "id": "hull-1",
           "kind": "other",
-          "description": "Legendary former offshore pirate radio broadcast ship moored at NDSM-pier with red/white/blue livery and tall radio mast.",
+          "description": "Legendary former offshore pirate radio broadcast ship moored at NDSM-pier with red/white/blue livery and tall radio masts.",
           "where": "hull, cabin and signature superstructure",
           "approxSizeM": [
             47.6,
-            4.2
+            4.7
           ],
           "plan": "modelled",
           "seenIn": "https://en.wikipedia.org/wiki/Radio_Veronica"
