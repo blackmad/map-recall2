@@ -623,19 +623,49 @@ export function cafeBench(woodHex = '#6e4c2e', ironHex = '#222426'): PropTri[] {
   return m.tris;
 }
 
-/** Doorway planter box with layered evergreen shrub (olive/boxwood): 0.38 m wide, 0.78 m tall. 24 tris. */
+/** Doorway planter box: tapered architectural pot with collar rim, woody stem, and sculpted multi-tone boxwood/olive
+ *  topiary crown with secondary side cluster. 6 + 8 + 4 + 15 + 3 = 36 tris. */
 export function planterBox(potHex = '#383432', leafHex = '#3d6636'): PropTri[] {
   const m = new Mesh();
-  // Tapered-look architectural planter box + rim
-  m.box(-0.18, 0.18, -0.18, 0.18, 0, 0.36, potHex);
-  m.box(-0.2, 0.2, -0.2, 0.2, 0.34, 0.4, shade(potHex, 1.12));
-  // Layered evergreen foliage crown
-  m.bump(-0.2, 0.2, -0.2, 0.2, 0.38, 0.24, leafHex, shade(leafHex, 1.18));
-  m.bump(-0.14, 0.14, -0.14, 0.14, 0.56, 0.22, shade(leafHex, 1.14), shade(leafHex, 0.88));
+  // Tapered pot body (front + both sides; back faces the wall) and projecting collar rim.
+  m.quad([-0.115, 0.105, 0], [0.115, 0.105, 0], [0.155, 0.145, 0.33], [-0.155, 0.145, 0.33], potHex, [0, 1, -0.12]);
+  m.quad([-0.115, -0.105, 0], [-0.115, 0.105, 0], [-0.155, 0.145, 0.33], [-0.155, -0.145, 0.33], shade(potHex, 0.84), [-1, 0, -0.12]);
+  m.quad([0.115, 0.105, 0], [0.115, -0.105, 0], [0.155, -0.145, 0.33], [0.155, 0.145, 0.33], shade(potHex, 0.84), [1, 0, -0.12]);
+  m.box(-0.175, 0.175, -0.165, 0.165, 0.33, 0.39, shade(potHex, 1.14));
+  // Crossed woody stem rising from the pot into the crown.
+  m.strip([0, 0, 0.39], [0, 0, 0.56], 0.044, '#5a3f28', [0, 1, 0]);
+  m.strip([0, 0, 0.39], [0, 0, 0.56], 0.044, '#47301d', [1, 0, 0]);
+  // Sculpted 3-tier faceted boxwood/olive crown across a 220° street-facing arc (3 sectors x 5 tris = 15 tris).
+  const a0 = -Math.PI / 9, da = (Math.PI + (2 * Math.PI) / 9) / 3;
+  const pt = (r: number, z: number, k: number): V3 => {
+    const a = a0 + k * da;
+    return [r * Math.cos(a), r * Math.sin(a), z];
+  };
+  const apex: V3 = [0, 0.02, 0.86];
+  const darkG = shade(leafHex, 0.8), midG = leafHex, lightG = shade(leafHex, 1.18), tipG = shade(leafHex, 1.24);
+  for (let k = 0; k < 3; k++) {
+    const mid = a0 + (k + 0.5) * da, nx = Math.cos(mid), ny = Math.sin(mid);
+    const b0 = pt(0.105, 0.49, k), b1 = pt(0.105, 0.49, k + 1);
+    const w0 = pt(0.185, 0.61, k), w1 = pt(0.185, 0.61, k + 1);
+    const s0 = pt(0.145, 0.76, k), s1 = pt(0.145, 0.76, k + 1);
+    m.quad(b0, b1, w1, w0, k === 1 ? shade(darkG, 1.06) : darkG, [nx, ny, -0.35]);
+    m.quad(w0, w1, s1, s0, k === 1 ? shade(midG, 1.08) : midG, [nx, ny, 0.25]);
+    m.tri(s0, s1, apex, k === 1 ? tipG : lightG, [nx, ny, 0.85]);
+  }
+  // Asymmetric lower side foliage cluster (3 tris) so the silhouette reads organically from street angles.
+  const sx = -0.085, sy = 0.055, sr = 0.095, sTop: V3 = [sx, sy, 0.67];
+  const sRing = (k: number): V3 => {
+    const a = -Math.PI / 12 + (k / 3) * (Math.PI + Math.PI / 6);
+    return [sx + sr * Math.cos(a), sy + sr * Math.sin(a), 0.51];
+  };
+  for (let k = 0; k < 3; k++) {
+    const mid = -Math.PI / 12 + ((k + 0.5) / 3) * (Math.PI + Math.PI / 6);
+    m.tri(sRing(k), sRing(k + 1), sTop, k === 1 ? shade(leafHex, 1.14) : shade(leafHex, 0.92), [Math.cos(mid), Math.sin(mid), 0.75]);
+  }
   return m.tris;
 }
 
 /** Cost of each fixed-size prop (tested against its builder). */
-export const PROP_COST = { omafietsPerp: OMAFIETS_PERP_TRIS, bikeRackPerp: BIKE_RACK_PERP_TRIS, omafiets: OMAFIETS_LOW_TRIS, omafietsWindow: OMAFIETS_WINDOW_TRIS, bikeRack: BIKE_RACK_TRIS, bike: 54, bakfiets: 58, rail: 6, crate: 34, crateNoCard: 32, plant: 6, plantTall: 8, barberStation: 56, washBasin: 24, counter: 14, postcardSpinner: POSTCARD_SPINNER_TRIS, stylingStation: 78, plantFull: 30, plantFullTall: 32, cafeBench: 48, planterBox: 24 } as const;
+export const PROP_COST = { omafietsPerp: OMAFIETS_PERP_TRIS, bikeRackPerp: BIKE_RACK_PERP_TRIS, omafiets: OMAFIETS_LOW_TRIS, omafietsWindow: OMAFIETS_WINDOW_TRIS, bikeRack: BIKE_RACK_TRIS, bike: 54, bakfiets: 58, rail: 6, crate: 34, crateNoCard: 32, plant: 6, plantTall: 8, barberStation: 56, washBasin: 24, counter: 14, postcardSpinner: POSTCARD_SPINNER_TRIS, stylingStation: 78, plantFull: 30, plantFullTall: 32, cafeBench: 48, planterBox: 36 } as const;
 /** A bucket tier's cost for `w`. */
 export const bucketTierCost = (w: number) => 3 * (4 + Math.max(1, Math.floor(w / 0.27)) * 8);

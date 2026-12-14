@@ -28,6 +28,7 @@ const { CHAIN_LOGO_PAGES, chainLogo, TEMPLATE_CHAIN_LOGO, TEMPLATE_WORDMARK, tem
 const { RETAIL_CHAINS, chainOwnFront } = await import('../../src/canalRecall/retailChains.ts');
 const { BRAND_STYLES, ACCEPTED_BRANDS } = await import('../../src/canalRecall/retailBrandStyles.ts');
 const { buildShopfrontIndex, thumbFile } = await import('../../src/canalRecall/shopfrontIndex.ts');
+const { signFlushOn } = await import('../../src/canalRecall/shopFixFlags.ts');
 type FrontTri = import('../../src/canalRecall/retailFront.ts').FrontTri;
 type RetailTemplate = import('../../src/canalRecall/retailTemplates.ts').RetailTemplate;
 
@@ -48,8 +49,22 @@ const WORDS: Partial<Record<RetailTemplate, string>> = {
   eatery: 'PASTAI', takeaway: 'WARUNG CELEBES', boutique: 'ATELIER NOORD',
   salon: 'KAPPERSHUIS', minimarket: 'AVONDMARKT', beautySalon: 'STUDIO GLOW',
   jeweller: 'KENNETH', furnishing: 'HUIS & STIJL', laundry: 'SUPERVORM',
-  fish: 'MOLENAAR', gallery: 'GALERIE PRINS', famHoreca: 'DE KROON',
-  famShops: 'DE KINKER', famServices: 'STUDIO WEST', famHealth: 'FYSIOWEST',
+  fishmonger: 'MOLENAAR', gallery: 'GALERIE PRINS', famHoreca: 'DE KROON',
+  famGoods: 'DE KINKER', famServices: 'STUDIO WEST', famHealth: 'FYSIOWEST',
+  famFood: 'OLIJCK', coffeeBar: 'TRAKTEREN', hotel: 'AMBASSADE',
+  dentalClinic: 'TANDARTS JORDAAN', fitness: 'STUDIO KRACHT', homeShop: 'DE KASSTUGA',
+  deli: 'CAULILS', wineShop: 'CHABROL', electronics: 'RADIO HOLI',
+  hardware: 'GUNTERS & MEUSER', opticien: 'BRILLENHUIS', tailor: 'ATELIER GOUD',
+  drugstore: 'OMNIA', secondHand: 'LAURA DOLS', sportsShop: 'SMIT CRUYFF',
+  recordShop: 'CONCERTO', cocktailBar: 'VESPER', toyShop: 'SPEELGOEDHUIS',
+  petShop: 'DIERENVRIEND', queerBar: 'PAMELA', stationery: 'VLIEGER',
+  veterinary: 'DIERENKLINIEK', chocolatier: 'PUCCINI BOMBONI',
+  lighting: 'ELECTRO WALST', appliance: 'WITGOEDHUIS',
+  pizzeria: 'LA PERLA', japanese: 'FOU FOW', asian: 'NAM KEE',
+  indian: 'KOH-I-NOOR', steakhouse: 'CASTELL', mexican: 'LOS PILONES',
+  locksmith: 'SLEUTELKLUIS', estateAgent: 'MAKELAARDIJ', travelAgency: 'REISBURO',
+  garage: 'AUTOBEDRIJF', copyShop: 'COPY CENTER', erotic: 'CONDOMERIE',
+  office: 'ADVOCATEN', practice: 'HUISARTSEN',
 };
 const NAMES: Record<string, string> = {
   ah: 'Albert Heijn', hema: 'HEMA', febo: 'FEBO', sla: 'SLA', stach: 'Stach',
@@ -88,11 +103,14 @@ const isGoodsLayer = (layer: number) =>
   || (layer >= LOGO + VARIETY_BASE && layer < GOODS2_BASE + GOODS2_LAYERS);
 
 const tinted = new Map<string, Canvas>();
-function lettering(layer: number, ink: string, board: string): Canvas {
-  const key = `${layer}|${ink}|${board}`, hit = tinted.get(key); if (hit) return hit;
+function lettering(layer: number, ink: string): Canvas {
+  const key = `${layer}|${ink}`, hit = tinted.get(key); if (hit) return hit;
   const c = createCanvas(SIZE, SIZE), x = c.getContext('2d'); x.drawImage(pages.get(layer) as Image, 0, 0, SIZE, SIZE);
-  const d = x.getImageData(0, 0, SIZE, SIZE), a = hexRgb(ink), b = hexRgb(board);
-  for (let i = 0; i < d.data.length; i += 4) { const k = d.data[i] / 255; for (let j = 0; j < 3; j++) d.data[i + j] = Math.round(a[j] * k + b[j] * (1 - k)); }
+  const d = x.getImageData(0, 0, SIZE, SIZE), a = hexRgb(ink);
+  for (let i = 0; i < d.data.length; i += 4) {
+    const cover = d.data[i];
+    d.data[i] = a[0]; d.data[i + 1] = a[1]; d.data[i + 2] = a[2]; d.data[i + 3] = cover;
+  }
   x.putImageData(d, 0, 0); tinted.set(key, c); return c;
 }
 function hexRgb(h: string): number[] { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
@@ -246,7 +264,8 @@ function drawFront(tris: FrontTri[]): Canvas {
         ctx.restore();
         continue;
       }
-      const img = isLettering(tr.layer, tr.uv) ? lettering(tr.layer, tr.hex, (tr as { accentHex?: string }).accentHex ?? tr.hex) : pages.get(tr.layer)!;
+      const inkHex = signFlushOn() ? ((tr as { accentHex?: string }).accentHex ?? tr.hex) : tr.hex;
+      const img = isLettering(tr.layer, tr.uv) ? lettering(tr.layer, inkHex) : pages.get(tr.layer)!;
       const t = tr.uv.map(([u, v]) => [u * SIZE, (1 - v) * SIZE] as [number, number]);
       if (isGoodsLayer(tr.layer)) {
         // Storefronts 2.0: render every shop-specific goods quad inside a seamless 3D recessed room box (-0.85 m back) + Fresnel glass!

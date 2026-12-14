@@ -86,7 +86,7 @@ export const SHOP_PROPS_3D: Readonly<Record<string, ShopPropsSpec>> = {
   wokToWalk: { inside: [{ prop: 'wokBar', count: [1, 1], depth: [0.9, 1.2], widthM: 1.7 }] },
   rituals: { inside: [{ prop: 'ritualsSanctuary', count: [1, 1], depth: [1.2, 1.5], widthM: 1.8 }] },
   cosmetics: { inside: [{ prop: 'ritualsSanctuary', count: [1, 1], depth: [1.2, 1.5], widthM: 1.8 }] },
-  toko: { inside: [{ prop: 'donerSpit', count: [1, 1], depth: [0.9, 1.2] }] },
+  toko: { inside: [{ prop: 'shelfUnit', count: [1, 1], depth: [1.3, 1.6], widthM: 1.5 }, { prop: 'counter', count: [1, 1], depth: [0.6, 0.9], widthM: 1.3 }] },
   bakery: { inside: [{ prop: 'bakeryVitrine', count: [1, 1], depth: [0.9, 1.2], widthM: 1.7 }] },
   turkishBakery: { inside: [{ prop: 'bakeryVitrine', count: [1, 1], depth: [0.9, 1.2], widthM: 1.7 }] },
   gelato: { inside: [{ prop: 'bakeryVitrine', count: [1, 1], depth: [0.9, 1.2], widthM: 1.6 }] },
@@ -117,8 +117,8 @@ export const SHOP_PROPS_3D: Readonly<Record<string, ShopPropsSpec>> = {
   serviceApotheek: { inside: [{ prop: 'pharmacyCross', count: [1, 1], depth: [1.1, 1.4], widthM: 1.7 }] },
   hardware: { inside: [{ prop: 'hardwareRack', count: [1, 1], depth: [1.2, 1.5], widthM: 1.8 }] },
   praxis: { inside: [{ prop: 'hardwareRack', count: [1, 1], depth: [1.2, 1.5], widthM: 1.8 }] },
-  kpn: { inside: [{ prop: 'fastFoodKiosks', count: [1, 1], depth: [1.0, 1.3], widthM: 1.7 }] },
-  odido: { inside: [{ prop: 'fastFoodKiosks', count: [1, 1], depth: [1.0, 1.3], widthM: 1.7 }] },
+  kpn: { inside: [{ prop: 'counter', count: [1, 1], depth: [0.7, 1.0], widthM: 1.4 }, { prop: 'shelfUnit', count: [1, 1], depth: [1.4, 1.7], widthM: 1.5 }] },
+  odido: { inside: [{ prop: 'counter', count: [1, 1], depth: [0.7, 1.0], widthM: 1.4 }, { prop: 'shelfUnit', count: [1, 1], depth: [1.4, 1.7], widthM: 1.5 }] },
   bistro: {
     insideVariants: [
       [{ prop: 'bistroBooth', count: [1, 1], depth: [1.0, 1.3], widthM: 1.7 }],
@@ -166,7 +166,7 @@ export const SHOP_PROPS_3D: Readonly<Record<string, ShopPropsSpec>> = {
   petShop: { inside: [{ prop: 'shelfUnit', count: [1, 1], depth: [1.3, 1.6], widthM: 1.6 }, { prop: 'counter', count: [1, 1], depth: [0.65, 0.95], widthM: 1.2 }] },
   stationery: { inside: [{ prop: 'bookcase', count: [1, 1], depth: [1.3, 1.6], widthM: 1.7 }, { prop: 'counter', count: [1, 1], depth: [0.65, 0.95], widthM: 1.2 }] },
   tailor: { inside: [{ prop: 'garmentRack', count: [1, 1], depth: [1.2, 1.5], widthM: 1.5 }, { prop: 'counter', count: [1, 1], depth: [0.6, 0.9], widthM: 1.1 }] },
-  fitness: { inside: [{ prop: 'stylingStation', count: [2, 3], depth: [1.2, 1.5] }] },
+  fitness: { inside: [{ prop: 'counter', count: [1, 1], depth: [1.0, 1.3], widthM: 1.4 }, { prop: 'plant', count: [1, 2], depth: [0.45, 0.8], k: 1.2 }] },
   hotel: { inside: [{ prop: 'counter', count: [1, 1], depth: [1.1, 1.4], widthM: 1.5 }, { prop: 'plant', count: [1, 2], depth: [0.55, 0.85], k: 1.1 }] },
   cocktailBar: { inside: [{ prop: 'bistroBooth', count: [1, 1], depth: [0.9, 1.3], widthM: 1.7 }, { prop: 'counter', count: [1, 1], depth: [1.4, 1.7], widthM: 1.5 }] },
   dentalClinic: { inside: [{ prop: 'pharmacyCross', count: [1, 1], depth: [1.3, 1.6], widthM: 1.6 }, { prop: 'counter', count: [1, 1], depth: [0.6, 0.9], widthM: 1.2 }] },
@@ -185,18 +185,20 @@ export const SHOP_PROPS_PASS: Readonly<Record<string, ShopPropsSpec>> = {
  *  and doorway planter boxes, kept within 0.45 m of the wall and requiring at least 1.1 m of pavement. */
 const HORECA_UPGRADE_OUTSIDE: ShopPropsSpec = {
   outside: [
-    { props: [{ prop: 'cafeBench', weight: 1 }], pitchM: 2.8, y: 0.24, max: 1, minDepthM: 1.1 },
-    { props: [{ prop: 'planterBox', weight: 1 }], pitchM: 1.2, y: 0.26, max: 2, beside: true, minDepthM: 1.0 },
+    { props: [{ prop: 'planterBox', weight: 1 }], pitchM: 1.2, y: 0.28, max: 2, beside: true, minDepthM: 1.0 },
+    { props: [{ prop: 'cafeBench', weight: 1 }], pitchM: 2.8, y: 0.24, max: 1, even: true, minDepthM: 1.1 },
   ],
 };
 const PLANTER_UPGRADE_OUTSIDE: ShopPropsSpec = {
-  outside: [{ props: [{ prop: 'planterBox', weight: 1 }], pitchM: 1.2, y: 0.26, max: 2, beside: true, minDepthM: 1.0 }],
+  outside: [{ props: [{ prop: 'planterBox', weight: 1 }], pitchM: 1.2, y: 0.28, max: 2, beside: true, minDepthM: 1.0 }],
 };
 const SHOP_PROPS_UPGRADES: Readonly<Record<string, ShopPropsSpec>> = {
   eatery: HORECA_UPGRADE_OUTSIDE, restaurant: HORECA_UPGRADE_OUTSIDE, cafe: HORECA_UPGRADE_OUTSIDE, coffeeBar: HORECA_UPGRADE_OUTSIDE,
   brownBar: HORECA_UPGRADE_OUTSIDE, pizzeria: HORECA_UPGRADE_OUTSIDE, japanese: PLANTER_UPGRADE_OUTSIDE, asian: PLANTER_UPGRADE_OUTSIDE,
   indian: PLANTER_UPGRADE_OUTSIDE, steakhouse: PLANTER_UPGRADE_OUTSIDE, mexican: HORECA_UPGRADE_OUTSIDE, pancake: HORECA_UPGRADE_OUTSIDE,
   bakery: HORECA_UPGRADE_OUTSIDE, wineShop: PLANTER_UPGRADE_OUTSIDE, hotel: PLANTER_UPGRADE_OUTSIDE, boutique: PLANTER_UPGRADE_OUTSIDE,
+  deli: HORECA_UPGRADE_OUTSIDE, gelato: HORECA_UPGRADE_OUTSIDE, chocolatier: PLANTER_UPGRADE_OUTSIDE,
+  cocktailBar: PLANTER_UPGRADE_OUTSIDE, furnishing: PLANTER_UPGRADE_OUTSIDE, gallery: PLANTER_UPGRADE_OUTSIDE,
 };
 
 /** The template's props: round 1's under `?shopPass=1`, Storefronts 2.0 3D interiors under `?shop3dInteriors=1`, else SHOP_PROPS. */
@@ -303,18 +305,55 @@ function build(kind: PropKind, r: (k: string) => number, seed: string, i: number
   }
 }
 
+type OccupiedSpan = { x0: number; x1: number; yMin: number; yMax: number; z: number };
+const PAVEMENT_OCCUPANCY_MARGIN_M = 0.06;
+
+function conflictsInYZ(yMin: number, yMax: number, z: number, occ: OccupiedSpan): boolean {
+  return z < 1.5 && occ.z < 1.5
+    && Math.max(yMin - occ.yMax, occ.yMin - yMax, 0) < 0.45
+    && Math.abs(z - occ.z) < 0.25;
+}
+
+function subtractOccupiedRuns(
+  runs: ReadonlyArray<readonly [number, number]>,
+  occupied: ReadonlyArray<OccupiedSpan>,
+  yMin: number,
+  yMax: number,
+  z: number,
+): Array<[number, number]> {
+  let free: Array<[number, number]> = runs.map(([a, b]) => [a, b]);
+  for (const occ of occupied) {
+    if (!conflictsInYZ(yMin, yMax, z, occ)) continue;
+    const ox0 = occ.x0 - PAVEMENT_OCCUPANCY_MARGIN_M, ox1 = occ.x1 + PAVEMENT_OCCUPANCY_MARGIN_M;
+    free = free.flatMap(([r0, r1]) => {
+      if (ox1 <= r0 || ox0 >= r1) return [[r0, r1] as [number, number]];
+      const next: Array<[number, number]> = [];
+      if (ox0 > r0) next.push([r0, ox0]);
+      if (ox1 < r1) next.push([ox1, r1]);
+      return next;
+    });
+  }
+  return free.filter(([r0, r1]) => r1 - r0 >= 0.3);
+}
+
 /** Props on the pavement over the runs (wall metres either side of the door), in the slot frame (x along the wall,
  *  y out, z up from the pavement), seeded by the pand. */
 export function outsideProps(spec: ShopPropsSpec, runs: ReadonlyArray<readonly [number, number]>, seed: string, depthM = Infinity): PropTri[] {
   const out: PropTri[] = [];
+  const occupied: OccupiedSpan[] = [];
   (spec.outside ?? []).forEach((row, ri) => {
     if (depthM < (row.minDepthM ?? 0) || (row.maxDepthM !== undefined && depthM >= row.maxDepthM)) return;
     const r = (k: string) => hash01(`${seed}:out${ri}:${k}`), total = row.props.reduce((t, p) => t + p.weight, 0);
-    if (row.perp) { out.push(...perpRow(row, row.perp, runs, seed, r)); return; }
-    if (row.beside) { out.push(...besideRow(row, runs, seed, r)); return; }
-    if (row.even) { out.push(...evenRow(row, runs, seed, r)); return; }
+    const z = row.z ?? 0;
+    const yMin = row.perp ? row.perp.wallGapM : Math.min(row.y, row.y + (row.yAlt ?? 0));
+    const yMax = row.perp ? row.perp.wallGapM + OMAFIETS_SIZE.lengthM : Math.max(row.y, row.y + (row.yAlt ?? 0));
+    if (row.beside) { out.push(...besideRow(row, runs, seed, r, occupied)); return; }
+    const freeRuns = subtractOccupiedRuns(runs, occupied, yMin, yMax, z);
+    if (!freeRuns.length) return;
+    if (row.perp) { out.push(...perpRow(row, row.perp, freeRuns, seed, r, occupied)); return; }
+    if (row.even) { out.push(...evenRow(row, freeRuns, seed, r, occupied)); return; }
     let n = 0;
-    for (const [r0, r1] of runs) {
+    for (const [r0, r1] of freeRuns) {
       let x = r0 + 0.05;
       const placed: Array<{ kind: PropKind; x: number }> = [];
       while (n < (row.max ?? 99)) {
@@ -326,17 +365,18 @@ export function outsideProps(spec: ShopPropsSpec, runs: ReadonlyArray<readonly [
         if (w < 0.5 || x + w > r1 + 1e-6) break;
         const step = Math.max(row.pitchM, kind === 'bike' || kind === 'bakfiets' ? 0 : w + 0.04);
         const yaw = (r(K(`y${n}`, `${n}:yaw`)) - 0.5) * 2 * (row.yawJitter ?? 0), y = row.y + (n % 2 ? row.yAlt ?? 0 : 0);
-        out.push(...posed(build(kind, r, seed, n, w), { x: x + w / 2, y, z: row.z ?? 0, yaw, tilt: row.tilt, mirror: r(K(`m${n}`, `${n}:mirror`)) < (row.mirror ?? 0) }));
+        out.push(...posed(build(kind, r, seed, n, w), { x: x + w / 2, y, z, yaw, tilt: row.tilt, mirror: r(K(`m${n}`, `${n}:mirror`)) < (row.mirror ?? 0) }));
         placed.push({ kind, x: x + w / 2 });
+        occupied.push({ x0: x, x1: x + w, yMin: y, yMax: y, z });
         // A bike row packs bikes side by side with their wheels overlapping (as parked); every other prop sits its width apart.
         x += kind === 'bike' || kind === 'bakfiets' ? step + (r(K(`g${n}`, `${n}:gap`)) - 0.3) * 0.12 + (kind === 'bakfiets' ? 0.6 : 0) : step;
         n++;
       }
       if (placed.length && row.stand === 'rail') { const a = placed[0].x - 0.6, b = Math.min(r1, placed[placed.length - 1].x + 0.6); if (b - a > 0.4) out.push(...posed(rail(b - a), { x: (a + b) / 2, y: 0.18, z: 0 })); }
       if (placed.length && row.stand === 'skirt') {
-        const a = placed[0].x - 0.27, b = placed[placed.length - 1].x + 0.27, z = (row.z ?? 0) - 0.02, y = row.y + 0.2;
+        const a = placed[0].x - 0.27, b = placed[placed.length - 1].x + 0.27, zSkirt = z - 0.02, y = row.y + 0.2;
         out.push(...posed([
-          { p: [[a, y, 0], [b, y, 0], [b, y, z]], n: [0, 1, 0], hex: '#3d6b35' }, { p: [[a, y, 0], [b, y, z], [a, y, z]], n: [0, 1, 0], hex: '#3d6b35' },
+          { p: [[a, y, 0], [b, y, 0], [b, y, zSkirt]], n: [0, 1, 0], hex: '#3d6b35' }, { p: [[a, y, 0], [b, y, zSkirt], [a, y, zSkirt]], n: [0, 1, 0], hex: '#3d6b35' },
         ], { x: 0, y: 0, z: 0 }));
       }
     }
@@ -346,7 +386,7 @@ export function outsideProps(spec: ShopPropsSpec, runs: ReadonlyArray<readonly [
 
 /** Bikes parked perpendicular to the wall (lane shop-bikes-perp): per run a cluster about `pitchM` apart, centred with
  *  a seeded shift, every run that fits one getting at least one; hoops across the pavement between pairs. */
-function perpRow(row: OutsideRow, perp: NonNullable<OutsideRow['perp']>, runs: ReadonlyArray<readonly [number, number]>, seed: string, r: (k: string) => number): PropTri[] {
+function perpRow(row: OutsideRow, perp: NonNullable<OutsideRow['perp']>, runs: ReadonlyArray<readonly [number, number]>, seed: string, r: (k: string) => number, occupied: OccupiedSpan[]): PropTri[] {
   const out: PropTri[] = [], kind = row.props[0].prop, L = OMAFIETS_SIZE.lengthM, jitter = row.yawJitter ?? 0;
   // A bike's half-extent along the wall: half its bars, plus half its length swung by the largest yaw jitter.
   const half = OMAFIETS_SIZE.widthM / 2 + (L / 2) * Math.sin(jitter);
@@ -364,6 +404,7 @@ function perpRow(row: OutsideRow, perp: NonNullable<OutsideRow['perp']>, runs: R
     want[best]++;
   }
   let n = 0;
+  const z = row.z ?? 0;
   usable.forEach(([a, b], ri) => {
     const k = want[ri];
     if (!k) return;
@@ -372,7 +413,8 @@ function perpRow(row: OutsideRow, perp: NonNullable<OutsideRow['perp']>, runs: R
       const x = x0 + j * row.pitchM + (k > 1 ? (r(`${n}:slack`) - 0.5) * 0.06 : 0), back = r(`${n}:back`) < perp.backedIn;
       // Front wheel (-x in the bike's frame) to the wall: yaw +90 degrees; backed in: -90, the rear wheel to it.
       const yaw = (back ? -1 : 1) * Math.PI / 2 + (r(`${n}:yaw`) - 0.5) * 2 * jitter;
-      out.push(...posed(build(kind, r, seed, n), { x, y: perp.wallGapM + L / 2, z: row.z ?? 0, yaw }));
+      out.push(...posed(build(kind, r, seed, n), { x, y: perp.wallGapM + L / 2, z, yaw }));
+      occupied.push({ x0: x - half, x1: x + half, yMin: perp.wallGapM, yMax: perp.wallGapM + L, z });
       xs.push(x);
     }
     if (row.stand === 'hoops') for (let h = 0; h + 1 < xs.length; h += 2) {
@@ -385,7 +427,7 @@ function perpRow(row: OutsideRow, perp: NonNullable<OutsideRow['perp']>, runs: R
 
 /** Props beside the door (lane postcard-spinner): per run one at its door-side end (a lone run, no door: both ends if it
  *  is long enough), the longest run always, the others with a seeded chance, at most `max`. */
-function besideRow(row: OutsideRow, runs: ReadonlyArray<readonly [number, number]>, seed: string, r: (k: string) => number): PropTri[] {
+function besideRow(row: OutsideRow, runs: ReadonlyArray<readonly [number, number]>, seed: string, r: (k: string) => number, occupied: OccupiedSpan[]): PropTri[] {
   const out: PropTri[] = [], kind = row.props[0].prop, w = WIDTH[kind], gap = 0.1;
   const spots: Array<{ x: number; len: number }> = [];
   runs.forEach(([r0, r1], ri) => {
@@ -394,11 +436,21 @@ function besideRow(row: OutsideRow, runs: ReadonlyArray<readonly [number, number
     else spots.push({ x: ri < runs.length / 2 ? r1 - gap - w / 2 : r0 + gap + w / 2, len: r1 - r0 });
   });
   const longest = Math.max(0, ...spots.map(s => s.len));
+  const z = row.z ?? 0;
   let n = 0;
   for (const s of spots) {
     if (n >= (row.max ?? 99)) break;
     if (s.len < longest && r(K(`b${n}`, `${n}:skip`)) > 0.6) continue;
-    out.push(...posed(build(kind, r, seed, n), { x: s.x, y: row.y + (r(K(`y${n}`, `${n}:out`)) - 0.5) * 0.2, z: row.z ?? 0 }));
+    const y = row.y + (r(K(`y${n}`, `${n}:out`)) - 0.5) * 0.2;
+    const x0 = s.x - w / 2, x1 = s.x + w / 2;
+    const overlaps = occupied.some(occ =>
+      conflictsInYZ(y, y, z, occ)
+      && x1 + PAVEMENT_OCCUPANCY_MARGIN_M > occ.x0
+      && x0 - PAVEMENT_OCCUPANCY_MARGIN_M < occ.x1
+    );
+    if (overlaps) continue;
+    out.push(...posed(build(kind, r, seed, n), { x: s.x, y, z }));
+    occupied.push({ x0, x1, yMin: y, yMax: y, z });
     n++;
   }
   return out;
@@ -406,13 +458,20 @@ function besideRow(row: OutsideRow, runs: ReadonlyArray<readonly [number, number
 
 /** A row spread evenly over each whole run (lane shop-bikes): as many props as fit about `pitchM` apart, first and
  *  last at the run's ends, at most `max` over the front shared out by run length; hoops behind, one per two props. */
-function evenRow(row: OutsideRow, runs: ReadonlyArray<readonly [number, number]>, seed: string, r: (k: string) => number): PropTri[] {
+function evenRow(row: OutsideRow, runs: ReadonlyArray<readonly [number, number]>, seed: string, r: (k: string) => number, occupied: OccupiedSpan[]): PropTri[] {
   const out: PropTri[] = [], kind = row.props[0].prop, w = WIDTH[kind];
   const fits = runs.map(([r0, r1]) => (r1 - r0 >= w ? Math.floor((r1 - r0 - w) / row.pitchM + 1e-9) + 1 : 0));
-  // Over the cap, trim the run with the most props first, so the bikes stay spread over the whole front.
+  // Over the cap, trim the run with the most props first (breaking ties on the shorter run), so props stay spread or pick the roomiest bay.
   const want = fits.slice();
-  while (want.reduce((t, k) => t + k, 0) > (row.max ?? 99)) { const i = want.indexOf(Math.max(...want)); want[i]--; }
+  while (want.reduce((t, k) => t + k, 0) > (row.max ?? 99)) {
+    let drop = 0;
+    for (let i = 1; i < want.length; i++) {
+      if (want[i] > want[drop] || (want[i] === want[drop] && runs[i][1] - runs[i][0] < runs[drop][1] - runs[drop][0])) drop = i;
+    }
+    want[drop]--;
+  }
   let n = 0;
+  const z = row.z ?? 0;
   runs.forEach(([r0, r1], ri) => {
     const k = want[ri];
     if (!k) return;
@@ -421,7 +480,8 @@ function evenRow(row: OutsideRow, runs: ReadonlyArray<readonly [number, number]>
       // Seeded: a few centimetres of slack along, the line (front or back), a little turn, and now and then end for end.
       const slack = Math.min(0.08, Math.max(0, step - 0.5) / 2), x = k > 1 ? r0 + w / 2 + j * step + (r(`${n}:slack`) - 0.5) * 2 * slack * (j > 0 && j < k - 1 ? 1 : 0) : (r0 + r1) / 2;
       const y = row.y + (j % 2 ? row.yAlt ?? 0 : 0), yaw = (r(`${n}:yaw`) - 0.5) * 2 * (row.yawJitter ?? 0);
-      out.push(...posed(build(kind, r, seed, n), { x, y, z: row.z ?? 0, yaw, tilt: row.tilt, mirror: r(`${n}:mirror`) < (row.mirror ?? 0) }));
+      out.push(...posed(build(kind, r, seed, n), { x, y, z, yaw, tilt: row.tilt, mirror: r(`${n}:mirror`) < (row.mirror ?? 0) }));
+      occupied.push({ x0: x - w / 2, x1: x + w / 2, yMin: y, yMax: y, z });
       xs.push(x);
     }
     if (row.stand === 'hoops') {

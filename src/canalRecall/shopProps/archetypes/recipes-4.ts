@@ -3,7 +3,8 @@
 // Archetypes here: kwantum, furnishing, gallery, odido, telecom, laundry, redLight, vacant, exchange, serviceApotheek, apotheek, chocolatier, deli, recordShop, toyShop, petShop, hardware, stationery, tailor, fitness, hotel, cocktailBar, dentalClinic, veterinary, frites, waffle.
 
 import type { InteriorCtx } from './ctx.js';
-import { makeBoardTex, makeMirrorTex, makePersianRugTex, makeProductPackTex, makeAlbumCoverTex, makeToyBoxTex, makePaintingTex } from './tex.js';
+import type { Mat } from './ir.js';
+import { makeBoardTex, makeMirrorTex, makePersianRugTex, makeProductPackTex, makeAlbumCoverTex, makeToyBoxTex, makePaintingTex, makeVintagePosterTex } from './tex.js';
 
 export function interiorPart4(c: InteriorCtx): boolean {
   const { THREE, g, M, box, cyl, sph, addPendants, addPlant, addBoard, tpl, vi, hw, z0, z1, active } = c;
@@ -110,24 +111,48 @@ export function interiorPart4(c: InteriorCtx): boolean {
       addPlant(hw * 0.72, z0, -0.56, 1.05);
     }
   } else if (tpl === 'gallery') {
-    // AMSTERDAM ART GALLERY: crisp white gallery wall, 3 large framed procedural Dutch/modern paintings (makePaintingTex — zero RGB squares!),
-    // track spotlights, stepped marble pedestal with sculpted bronze ring-and-orb artwork & minimalist bench!
-    addPendants([-hw * 0.55, 0, hw * 0.55], 0xfff8ec, 0xffecc8, 0x1c1c1c);
-    for (let i = 0, x = -hw * 0.62; x <= hw * 0.62; x += hw * 0.62, i++) {
-      box(0.76, 0.98, 0.05, x, z0 + 1.18, -1.7, M(0x22201e));
-      const art = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.9), new THREE.MeshBasicMaterial({ map: makePaintingTex(i + vi) }));
-      art.position.set(x, z0 + 1.18, -1.66); g.add(art);
-      // Tiny gallery wall placard beside each painting
-      box(0.09, 0.06, 0.02, x + 0.44, z0 + 0.86, -1.7, M(0xf4f2ee));
+    // AMSTERDAM ART GALLERY: overhead matte-black spotlight track with angled spot cans, 3-4 varied framed artworks
+    // with crisp passe-partout mats, 2 sculpture plinths (bronze ring-and-orb + terracotta/brass amphora), & oak viewing bench!
+    const dark = M(0x1c1c1e), matWhite = M(0xf6f4ee), spotGlow = M(0xfff6e0, 0xffe4b0, 0.92);
+    box(hw * 1.72, 0.035, 0.05, 0, z1 - 0.14, -0.78, dark);
+    for (const rx of [-hw * 0.6, hw * 0.6]) box(0.02, 0.14, 0.02, rx, z1 - 0.07, -0.78, dark);
+    for (const sx of [-hw * 0.64, -hw * 0.22, hw * 0.22, hw * 0.64]) {
+      const sg = new THREE.Group();
+      sg.position.set(sx, z1 - 0.22, -0.78); sg.rotation.x = -0.45;
+      const can = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.12, 10), dark);
+      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.018, 10), spotGlow);
+      lens.position.set(0, -0.078, 0);
+      sg.add(can, lens); g.add(sg);
     }
-    // Stepped white marble sculpture plinth + sculpted bronze ring & suspended sphere!
-    box(0.46, 0.84, 0.46, -hw * 0.16, z0 + 0.42, -0.66, M(0xf0ece6));
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.032, 10, 20), M(0xc8983c));
-    ring.position.set(-hw * 0.16, z0 + 1.06, -0.66); ring.rotation.y = 0.4; g.add(ring);
-    sph(0.085, -hw * 0.16, z0 + 1.06, -0.66, M(0x28323c));
-    // Minimalist oak gallery viewing bench on right
-    box(0.76, 0.06, 0.34, hw * 0.48, z0 + 0.42, -0.6, M(0x8a6a4a));
-    for (const lx of [-0.3, 0.3]) box(0.05, 0.42, 0.3, hw * 0.48 + lx, z0 + 0.21, -0.6, M(0x22201e));
+    const artXs = hw > 1.55 ? [-hw * 0.72, -hw * 0.24, hw * 0.24, hw * 0.72] : [-hw * 0.62, 0, hw * 0.62];
+    const dims: Array<[number, number]> = [[0.62, 0.88], [0.76, 0.64], [0.58, 0.92], [0.68, 0.72]];
+    const frameCols = [M(0x22201e), M(0x6e4e32), M(0x1c1e22), M(0x8a6c4a)];
+    for (let i = 0; i < artXs.length; i++) {
+      const x = artXs[i], [aw, ah] = dims[(i + vi) % dims.length];
+      box(aw, ah, 0.05, x, z0 + 1.24, -1.72, frameCols[(i + vi) % frameCols.length]);
+      box(aw - 0.08, ah - 0.08, 0.012, x, z0 + 1.24, -1.682, matWhite);
+      const art = new THREE.Mesh(new THREE.PlaneGeometry(aw - 0.18, ah - 0.18), new THREE.MeshBasicMaterial({ map: makePaintingTex(i + vi) }));
+      art.position.set(x, z0 + 1.24, -1.668); g.add(art);
+      box(0.08, 0.05, 0.015, x + aw * 0.5 + 0.06, z0 + 0.92, -1.72, matWhite);
+    }
+    // Plinth 1 (left): stepped white marble plinth + sculpted bronze ring & dark steel orb!
+    box(0.46, 0.8, 0.46, -hw * 0.46, z0 + 0.4, -0.68, M(0xf0ece6));
+    box(0.48, 0.04, 0.48, -hw * 0.46, z0 + 0.82, -0.68, M(0xe2ddd4));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.03, 10, 18), M(0xc8983c));
+    ring.position.set(-hw * 0.46, z0 + 1.06, -0.68); ring.rotation.y = 0.4; g.add(ring);
+    sph(0.08, -hw * 0.46, z0 + 1.06, -0.68, M(0x28323c));
+    // Plinth 2 (right): tall dark basalt pedestal + modernist terracotta & brass vessel sculpture!
+    box(0.36, 0.96, 0.36, hw * 0.56, z0 + 0.48, -0.94, M(0x34383e));
+    box(0.38, 0.035, 0.38, hw * 0.56, z0 + 0.98, -0.94, M(0x52565e));
+    cyl(0.07, 0.11, 0.16, hw * 0.56, z0 + 1.08, -0.94, M(0xb85838), 10);
+    sph(0.11, hw * 0.56, z0 + 1.22, -0.94, M(0xb85838));
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.018, 8, 16), M(0xd8b048));
+    halo.position.set(hw * 0.56, z0 + 1.24, -0.94); halo.rotation.x = 0.35; g.add(halo);
+    // Minimalist oak gallery viewing bench in center-foreground + exhibition catalog
+    box(0.76, 0.06, 0.34, hw * 0.06, z0 + 0.42, -0.54, M(0x8a6a4a));
+    for (const lx of [-0.3, 0.3]) box(0.05, 0.42, 0.3, hw * 0.06 + lx, z0 + 0.21, -0.54, dark);
+    box(0.22, 0.03, 0.16, hw * 0.06, z0 + 0.465, -0.54, matWhite);
+    addBoard(0.68, 0.22, -hw * 0.52, z0 + 1.92, -1.7, 'GALERIE • KUNST', [['EXPOSITIE', 'OPEN']], '#f4f2ee', '#1c1e20', '#8a6a4a');
   } else if (tpl === 'odido') {
     // REAL AMSTERDAM ODIDO (vibrant magenta/coral 5G flagship with vertical glowing totem + circular demo islands — distinct from KPN!):
     box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xfff4fc, 0xffd8f0, 0.95));
@@ -479,18 +504,58 @@ export function interiorPart4(c: InteriorCtx): boolean {
     cyl(0.02, 0.02, 1.32, hw * 0.56, z0 + 0.66, -0.82, M(0xc8a248, 0, 0, 0.22, 0.85), 8);
     cyl(0.11, 0.17, 0.22, hw * 0.56, z0 + 1.32, -0.82, M(0xfff0c8, 0xffd280, 0.88), 10);
   } else if (tpl === 'fitness') {
-    box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8fcff, 0xe8f4ff, 0.95));
-    const mir = new THREE.Mesh(new THREE.PlaneGeometry(hw * 1.82, 1.38), new THREE.MeshStandardMaterial({ map: makeMirrorTex(), roughness: 0.1, metalness: 0.85 }));
-    mir.position.set(0, z0 + 0.86, -1.66); g.add(mir);
-    const steel = M(0x32363e, 0, 0, 0.3, 0.8), chrome = M(0xd0d4da, 0, 0, 0.18, 0.9);
-    box(hw * 1.4, 0.62, 0.34, -hw * 0.16, z0 + 0.31, -1.32, steel);
-    for (let i = 0, x = -hw * 0.74; x <= hw * 0.42; x += 0.24, i++) cyl(0.075, 0.075, 0.22, x, z0 + 0.66, -1.32, chrome, 10).rotation.x = Math.PI / 2;
-    // Weight bench + kettlebells in foreground left + punching bag on ceiling chain!
-    box(0.92, 0.1, 0.34, -hw * 0.46, z0 + 0.42, -0.66, M(0x9c282c));
-    for (const bx of [-hw * 0.72, -hw * 0.2]) box(0.06, 0.42, 0.28, bx, z0 + 0.21, -0.66, steel);
-    for (const [ki, kx] of [-hw * 0.04, hw * 0.12].entries()) sph(0.085, kx, z0 + 0.09, -0.58, ki === 0 ? M(0x2868c0) : M(0xe2a828));
-    cyl(0.16, 0.16, 0.92, hw * 0.36, z0 + 0.98, -0.68, M(0xc82828), 12);
-    cyl(0.015, 0.015, 0.48, hw * 0.36, z0 + 1.68, -0.68, chrome, 8);
+    // MODERN FITNESS & GYM STUDIO: wall mirror in matte-black frame, 2-tier dumbbell rack with dumbbell pairs,
+    // row of treadmills & spin bike with angled consoles facing the window, kettlebells, exercise mat & punching bag!
+    const led = M(0xf8fcff, 0xe8f4ff, 0.95), dark = M(0x1c1e22), steel = M(0x32363e, 0, 0, 0.3, 0.8), chrome = M(0xd0d4da, 0, 0, 0.18, 0.9);
+    const acc = M([0xc82828, 0x1e58a8, 0x7c8a6c, 0xe86418][vi]), scr = M(0x38b8f8, 0x2898e0, 0.72);
+    for (const lz of [-0.65, -1.25]) box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, lz, led);
+    box(hw * 1.88, 1.44, 0.04, 0, z0 + 0.86, -1.72, dark);
+    const mir = new THREE.Mesh(new THREE.PlaneGeometry(hw * 1.8, 1.36), new THREE.MeshStandardMaterial({ map: makeMirrorTex(), roughness: 0.1, metalness: 0.85 }));
+    mir.position.set(0, z0 + 0.86, -1.68); g.add(mir);
+    // Multi-tier dumbbell rack on back-left with pairs of rubber-coated dumbbells
+    const rx = -hw * 0.34, rw = hw * 0.96;
+    for (const sx of [-rw * 0.46, rw * 0.46]) box(0.05, 0.68, 0.34, rx + sx, z0 + 0.34, -1.38, steel);
+    for (const [ti, sy] of [z0 + 0.28, z0 + 0.58].entries()) {
+      box(rw, 0.04, 0.32, rx, sy, -1.38, steel);
+      for (let i = 0, dx = rx - rw * 0.36; dx <= rx + rw * 0.36; dx += 0.24, i++) {
+        cyl(0.016, 0.016, 0.18, dx, sy + 0.075, -1.36, chrome, 8).rotation.x = Math.PI / 2;
+        for (const wz of [-0.075, 0.075]) cyl(0.052, 0.052, 0.032, dx, sy + 0.075, -1.36 + wz, dark, 8).rotation.x = Math.PI / 2;
+        void ti; void i;
+      }
+    }
+    // Row of treadmills with angled glowing consoles facing the street window
+    const addTreadmill = (tx: number) => {
+      box(0.46, 0.06, 0.86, tx, z0 + 0.03, -0.66, steel);
+      box(0.38, 0.04, 0.82, tx, z0 + 0.08, -0.66, dark);
+      for (const mx of [-0.18, 0.18]) box(0.04, 0.86, 0.05, tx + mx, z0 + 0.46, -0.26, steel);
+      const cg = new THREE.Group();
+      cg.position.set(tx, z0 + 0.92, -0.24); cg.rotation.x = -0.45;
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.2, 0.07), dark);
+      const disp = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.11, 0.012), scr);
+      disp.position.set(0, 0.01, 0.048);
+      cg.add(body, disp); g.add(cg);
+    };
+    const treadXs = hw > 1.7 ? [-hw * 0.14, hw * 0.34] : [hw * 0.56];
+    for (const tx of treadXs) addTreadmill(tx);
+    // Spin bike with weighted flywheel & handlebars
+    const bx = hw > 1.7 ? hw * 0.76 : hw * 0.04;
+    box(0.28, 0.04, 0.64, bx, z0 + 0.02, -0.66, steel);
+    cyl(0.17, 0.17, 0.045, bx, z0 + 0.24, -0.44, chrome, 12).rotation.z = Math.PI / 2;
+    box(0.05, 0.62, 0.06, bx, z0 + 0.48, -0.46, acc);
+    box(0.05, 0.52, 0.06, bx, z0 + 0.42, -0.82, steel);
+    box(0.3, 0.03, 0.04, bx, z0 + 0.82, -0.46, dark);
+    box(0.14, 0.05, 0.18, bx, z0 + 0.7, -0.82, dark);
+    // Unrolled exercise mat, kettlebells & hanging punching bag on left/back-right
+    box(0.46, 0.025, 0.82, -hw * 0.56, z0 + 0.015, -0.6, M(0x2878a8));
+    cyl(0.055, 0.055, 0.46, -hw * 0.56, z0 + 0.06, -0.98, M(0x2878a8), 10).rotation.z = Math.PI / 2;
+    for (const [ki, kx] of [-hw * 0.72, -hw * 0.42].entries()) {
+      const kCol = ki === 0 ? M(0x2868c0) : M(0xe2a828);
+      sph(0.075, kx, z0 + 0.085, -0.56, kCol);
+      const kh = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.011, 6, 10), kCol);
+      kh.position.set(kx, z0 + 0.17, -0.56); g.add(kh);
+    }
+    cyl(0.16, 0.16, 0.88, hw * 0.64, z0 + 1.02, -1.28, acc, 12);
+    cyl(0.015, 0.015, 0.48, hw * 0.64, z0 + 1.7, -1.28, chrome, 8);
   } else if (tpl === 'hotel') {
     addPendants([-hw * 0.48, hw * 0.48], 0xffd888, 0xffb24c, 0xc8a248);
     const wal = M(0x6e4428, 0, 0, 0.46, 0.06), brass = M(0xe2b248, 0, 0, 0.2, 0.88), leather = M(0x8c4428);
@@ -534,29 +599,83 @@ export function interiorPart4(c: InteriorCtx): boolean {
     }
     cyl(0.035, 0.045, 0.18, hw * 0.14, z0 + 0.99, -0.76, brass, 10);
   } else if (tpl === 'dentalClinic') {
+    // CLEAN DUTCH DENTAL CLINIC: illuminated dental X-ray lightbox & clinic chart, cabinetry with drawers & handles,
+    // reception desk with monitor, contoured teal dental chair + surgical lamp, rolling instrument trolley & waiting chair!
     box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8fcff, 0xe8f4ff, 0.55));
-    const white = M(0xf4f8f8), teal = M(0x2a7882), chrome = M(0xc8ced4, 0, 0, 0.18, 0.9);
-    box(hw * 0.78, 0.82, 0.48, -hw * 0.52, z0 + 0.41, -0.78, white);
-    box(0.3, 0.22, 0.04, -hw * 0.52, z0 + 0.94, -0.78, M(0x1e2836, 0x60c8e8, 0.5));
+    const white = M(0xf4f8f8), teal = M(0x2a7882), chrome = M(0xc8ced4, 0, 0, 0.18, 0.9), scr = M(0x1e2836, 0x60c8e8, 0.5);
+    addBoard(hw * 0.78, 0.34, hw * 0.42, z0 + 1.56, -1.68, 'TANDARTSPRAKTIJK', [['CONTROLE • MONDHYGIËNE', 'OPEN']], '#eef5f4', '#1e3c40', '#2a7882');
+    // Glowing dental X-ray radiograph lightbox on back-left wall
+    box(0.54, 0.4, 0.04, -hw * 0.44, z0 + 1.44, -1.72, M(0x2c3438));
+    box(0.46, 0.32, 0.012, -hw * 0.44, z0 + 1.44, -1.69, M(0xa8e0f8, 0x60b8e8, 0.72));
+    for (const ry of [-0.05, 0.05]) box(0.34, 0.025, 0.01, -hw * 0.44, z0 + 1.44 + ry, -1.676, M(0xf4f8fc, 0xe4f4ff, 0.85));
+    // Back-left clinical storage cabinet bank with crisp drawer fronts & chrome pulls
+    box(hw * 0.86, 0.82, 0.4, -hw * 0.48, z0 + 0.41, -1.5, white);
+    for (let r = 0; r < 2; r++) for (const ox of [-hw * 0.2, hw * 0.2]) {
+      box(hw * 0.34, 0.18, 0.014, -hw * 0.48 + ox, z0 + 0.28 + r * 0.28, -1.288, M(0xe2ecea));
+      box(0.14, 0.018, 0.02, -hw * 0.48 + ox, z0 + 0.28 + r * 0.28, -1.268, chrome);
+    }
+    // Foreground-left reception counter with glowing monitor & appointment binder
+    box(hw * 0.68, 0.8, 0.46, -hw * 0.56, z0 + 0.4, -0.74, white);
+    box(0.32, 0.22, 0.03, -hw * 0.56, z0 + 0.94, -0.76, M(0x22262c));
+    box(0.28, 0.18, 0.01, -hw * 0.56, z0 + 0.94, -0.736, scr);
     // Reclined contoured dental chair centered cleanly in main window + articulated surgical lamp!
     box(0.46, 0.16, 0.92, -hw * 0.02, z0 + 0.36, -0.96, teal);
     const back = box(0.44, 0.56, 0.14, -hw * 0.02, z0 + 0.58, -1.36, teal); back.rotation.x = -0.55;
     box(0.24, 0.14, 0.1, -hw * 0.02, z0 + 0.84, -1.52, teal);
     cyl(0.14, 0.18, 0.28, -hw * 0.02, z0 + 0.14, -0.96, chrome, 10);
-    cyl(0.025, 0.025, 0.88, hw * 0.24, z0 + 0.78, -1.04, chrome, 8);
-    box(0.24, 0.07, 0.16, hw * 0.02, z0 + 1.24, -0.96, M(0xf8fcff, 0xd8f4ff, 0.55));
-    addPlant(hw * 0.48, z0, -1.42, 0.95);
+    cyl(0.025, 0.025, 0.88, hw * 0.22, z0 + 0.78, -1.04, chrome, 8);
+    box(0.24, 0.06, 0.16, hw * 0.02, z0 + 1.24, -0.96, M(0x283238));
+    box(0.18, 0.016, 0.12, hw * 0.02, z0 + 1.2, -0.96, M(0xf8fcff, 0xd8f4ff, 0.88));
+    // Rolling stainless instrument trolley beside the dental chair
+    cyl(0.14, 0.16, 0.03, hw * 0.36, z0 + 0.02, -0.8, chrome, 10);
+    cyl(0.02, 0.02, 0.86, hw * 0.36, z0 + 0.45, -0.8, chrome, 8);
+    for (const ty of [z0 + 0.58, z0 + 0.86]) box(0.32, 0.025, 0.24, hw * 0.36, ty, -0.8, chrome);
+    box(0.16, 0.07, 0.1, hw * 0.36, z0 + 0.91, -0.8, M(0x4ca8b0));
+    // Waiting chair & side magazine table in foreground-right + plant
+    box(0.36, 0.06, 0.34, hw * 0.68, z0 + 0.42, -0.52, teal);
+    box(0.36, 0.36, 0.05, hw * 0.68, z0 + 0.62, -0.68, teal);
+    for (const lx of [-0.14, 0.14]) box(0.03, 0.42, 0.3, hw * 0.68 + lx, z0 + 0.21, -0.52, chrome);
+    addPlant(hw * 0.68, z0, -1.42, 0.95);
   } else if (tpl === 'veterinary') {
+    // DUTCH VETERINARY CLINIC (Dierenarts): sign & green cross, pet food & prescription shelf, sage reception desk
+    // with monitor & treat jar, stainless exam table + overhead lamp, rolling instrument trolley, floor weigh scale & pet carrier!
     box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8fcff, 0xe8f4ff, 0.95));
-    const sage = M(0x2c5a48), white = M(0xf4f6f4), steel = M(0xc8ced4, 0, 0, 0.2, 0.9);
-    addBoard(hw * 0.82, 0.34, hw * 0.36, z0 + 1.44, -1.66, 'DIERENARTS', [['CONSULT • VACCINATIE', '']], '#2c4e42', '#f4f6f4', '#48b878');
-    box(0.4, 0.13, 0.06, -hw * 0.48, z0 + 1.42, -1.62, M(0x20a858, 0x38d878, 0.88));
-    box(0.13, 0.4, 0.06, -hw * 0.48, z0 + 1.42, -1.62, M(0x20a858, 0x38d878, 0.88));
-    box(hw * 0.84, 0.82, 0.48, -hw * 0.46, z0 + 0.41, -0.72, sage);
-    box(hw * 0.88, 0.05, 0.52, -hw * 0.46, z0 + 0.84, -0.72, white);
-    box(0.92, 0.06, 0.54, hw * 0.38, z0 + 0.78, -0.98, steel);
-    for (const lx of [-0.38, 0.38]) cyl(0.025, 0.025, 0.76, hw * 0.38 + lx, z0 + 0.38, -0.98, steel, 8);
-    addPlant(hw * 0.78, z0, -1.42, 0.9);
+    const sage = M(0x2c5a48), white = M(0xf4f6f4), steel = M(0xc8ced4, 0, 0, 0.2, 0.9), crossMat = M(0x20a858, 0x38d878, 0.88);
+    const kibble = [0, 1, 2, 3].map((pi) => new THREE.MeshStandardMaterial({ map: makeProductPackTex(pi), roughness: 0.5, metalness: 0.04 }));
+    addBoard(hw * 0.82, 0.34, hw * 0.36, z0 + 1.56, -1.68, 'DIERENARTS', [['CONSULT • VACCINATIE', 'OPEN']], '#2c4e42', '#f4f6f4', '#48b878');
+    box(0.4, 0.13, 0.06, -hw * 0.52, z0 + 1.54, -1.62, crossMat);
+    box(0.13, 0.4, 0.06, -hw * 0.52, z0 + 1.54, -1.62, crossMat);
+    // Back-left pet prescription food & care shelf
+    for (let r = 0; r < 2; r++) {
+      const sy = z0 + 0.38 + r * 0.42;
+      box(hw * 0.72, 0.035, 0.28, -hw * 0.52, sy, -1.52, white);
+      for (let i = 0, x = -hw * 0.76; x <= -hw * 0.28; x += 0.22, i++) {
+        box(0.16, 0.22, 0.14, x, sy + 0.13, -1.5, kibble[(i + r) % kibble.length]);
+      }
+    }
+    // Foreground-left sage reception desk with monitor & treat jar
+    box(hw * 0.74, 0.82, 0.48, -hw * 0.52, z0 + 0.41, -0.72, sage);
+    box(hw * 0.78, 0.05, 0.52, -hw * 0.52, z0 + 0.84, -0.72, white);
+    box(0.3, 0.22, 0.03, -hw * 0.62, z0 + 0.98, -0.74, M(0x22262c));
+    box(0.26, 0.18, 0.01, -hw * 0.62, z0 + 0.98, -0.716, M(0x1e2836, 0x60c8e8, 0.55));
+    cyl(0.06, 0.06, 0.14, -hw * 0.3, z0 + 0.94, -0.68, M(0xe8c478), 8);
+    // Stainless steel exam table + overhead surgical lamp + instrument trolley
+    box(0.86, 0.06, 0.5, hw * 0.34, z0 + 0.78, -1.04, steel);
+    for (const lx of [-0.36, 0.36]) cyl(0.025, 0.025, 0.76, hw * 0.34 + lx, z0 + 0.38, -1.04, steel, 8);
+    cyl(0.02, 0.02, 0.46, hw * 0.34, z0 + 1.54, -1.04, steel, 6);
+    cyl(0.08, 0.16, 0.1, hw * 0.34, z0 + 1.32, -1.04, M(0xf8fcff, 0xd8f4ff, 0.82), 10);
+    cyl(0.02, 0.02, 0.84, -hw * 0.04, z0 + 0.42, -1.24, steel, 8);
+    for (const ty of [z0 + 0.54, z0 + 0.82]) box(0.3, 0.025, 0.24, -hw * 0.04, ty, -1.24, steel);
+    cyl(0.035, 0.035, 0.1, -hw * 0.04, z0 + 0.88, -1.24, M(0x2878c8), 8);
+    // Stainless floor pet weigh scale + two-tone pet carrier in foreground!
+    box(0.48, 0.04, 0.38, -hw * 0.02, z0 + 0.02, -0.46, steel);
+    box(0.42, 0.015, 0.32, -hw * 0.02, z0 + 0.052, -0.46, M(0x282c30));
+    cyl(0.018, 0.018, 0.72, -hw * 0.02, z0 + 0.38, -0.62, steel, 6);
+    box(0.18, 0.1, 0.03, -hw * 0.02, z0 + 0.76, -0.62, M(0x22262c));
+    box(0.36, 0.28, 0.42, hw * 0.66, z0 + 0.14, -0.52, M(0x3a6e7c));
+    box(0.38, 0.05, 0.44, hw * 0.66, z0 + 0.16, -0.52, white);
+    for (const gx of [-0.08, 0, 0.08]) box(0.016, 0.18, 0.014, hw * 0.66 + gx, z0 + 0.14, -0.302, steel);
+    addPlant(hw * 0.78, z0, -1.44, 0.9);
   } else if (tpl === 'frites') {
     addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe498, 0xffc048, 0xc82428);
     const steel = M(0xc8ced4, 0, 0, 0.2, 0.9), red = M(0xd62428), yel = M(0xf4c418), fries = M(0xf0b828);
@@ -602,6 +721,309 @@ export function interiorPart4(c: InteriorCtx): boolean {
     for (let s = 0; s < 5; s++) cyl(0.11, 0.11, 0.03, hw * 0.26, z0 + 0.72 + s * 0.034, -0.6, caramel, 12);
     const cloche = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.24, 14), new THREE.MeshStandardMaterial({ color: 0xdcf0fa, transparent: true, opacity: 0.28, roughness: 0.1, metalness: 0.15 }));
     cloche.position.set(hw * 0.26, z0 + 0.82, -0.6); g.add(cloche);
+  } else if (tpl === 'garage') {
+    // AMSTERDAM AUTO REPAIR WORKSHOP BAY: overhead LED shop battens, 2-post hydraulic lift with raised car & open
+    // service hood, red steel rolling tool chest, wall tyre rack with black rubber tyres, diagnostic console & APK board!
+    const dark = M(0x24282e), steel = M(0x9ca4ac, 0, 0, 0.26, 0.82), liftCol = M([0x1b5296, 0x224c8a, 0xc82824, 0x2c4e3c][vi]);
+    const carCol = M([0x2c4e78, 0xb82e28, 0x3a6e54, 0xd8a828][vi]), red = M(0xc82428), tire = M(0x181a1c), chrome = M(0xd0d4da, 0, 0, 0.2, 0.9);
+    for (const lz of [-0.65, -1.25]) {
+      box(hw * 1.65, 0.04, 0.12, 0, z1 - 0.14, lz, dark);
+      box(hw * 1.6, 0.025, 0.08, 0, z1 - 0.178, lz, M(0xf6faff, 0xe4f2ff, 0.95));
+    }
+    addBoard(hw * 0.88, 0.38, -hw * 0.34, z0 + 1.86, -1.68, 'APK • ONDERHOUD', [['BANDEN • REMMEN • DIAGNOSE', 'SERVICE'], ['GARAGE • REPARATIE', 'OPEN']], '#1c2026', '#f4f6f8', '#e86418');
+    // 2-post hydraulic lift columns, carriages, crossbeam & swing arms
+    const cx = -hw * 0.14, cz = -1.04, postHalf = Math.min(hw * 0.48, 0.82);
+    for (const side of [-1, 1]) {
+      const px = cx + side * postHalf;
+      box(0.22, 0.03, 0.24, px, z0 + 0.015, cz, dark);
+      box(0.1, 1.82, 0.12, px, z0 + 0.91, cz, liftCol);
+      box(0.14, 0.32, 0.16, px, z0 + 0.78, cz, dark);
+      for (const az of [-0.18, 0.18]) box(postHalf * 0.65, 0.045, 0.05, px - side * postHalf * 0.32, z0 + 0.78, cz + az, liftCol);
+    }
+    box(postHalf * 2 + 0.12, 0.08, 0.12, cx, z0 + 1.84, cz, liftCol);
+    // Raised car chassis with cabin, open service hood, exposed engine block & 4 wheel-and-tire assemblies!
+    const carW = Math.min(hw * 0.82, 1.38);
+    box(carW, 0.28, 0.72, cx, z0 + 0.96, cz, carCol);
+    box(carW * 0.56, 0.24, 0.62, cx - carW * 0.06, z0 + 1.22, cz, M(0x28323c));
+    box(carW * 0.52, 0.04, 0.6, cx - carW * 0.06, z0 + 1.36, cz, carCol);
+    const hood = box(carW * 0.32, 0.03, 0.64, cx + carW * 0.32, z0 + 1.22, cz, carCol); hood.rotation.z = 0.52;
+    box(carW * 0.24, 0.14, 0.38, cx + carW * 0.3, z0 + 1.12, cz, dark);
+    for (const wx of [cx - carW * 0.32, cx + carW * 0.32]) for (const wz of [cz - 0.36, cz + 0.36]) {
+      cyl(0.15, 0.15, 0.08, wx, z0 + 0.82, wz, tire, 12).rotation.x = Math.PI / 2;
+      cyl(0.085, 0.085, 0.095, wx, z0 + 0.82, wz, chrome, 10).rotation.x = Math.PI / 2;
+    }
+    box(carW * 0.7, 0.04, 0.05, cx, z0 + 0.79, cz + 0.2, steel);
+    for (const hz of [cz - 0.2, cz + 0.2]) box(0.03, 0.07, 0.12, cx + carW * 0.5 + 0.015, z0 + 0.98, hz, M(0xfff0b0, 0xffe070, 0.85));
+    // Red steel rolling tool chest in foreground-right
+    const tx = hw * 0.66, tz = -0.52;
+    box(0.46, 0.7, 0.34, tx, z0 + 0.41, tz, red);
+    for (const wx of [-0.17, 0.17]) for (const wz of [-0.12, 0.12]) cyl(0.025, 0.025, 0.06, tx + wx, z0 + 0.03, tz + wz, dark, 8);
+    box(0.46, 0.03, 0.34, tx, z0 + 0.78, tz, dark);
+    for (let d = 0; d < 4; d++) box(0.38, 0.02, 0.018, tx, z0 + 0.2 + d * 0.14, tz + 0.18, chrome);
+    box(0.24, 0.02, 0.04, tx, z0 + 0.805, tz, chrome);
+    // Wall tyre rack with black rubber tyres on back-right wall (kept behind -1.43 so car wheels clear!)
+    const rx = hw * 0.6, rw = hw * 0.66;
+    for (const sy of [z0 + 0.92, z0 + 1.38]) box(rw, 0.04, 0.3, rx, sy, -1.58, steel);
+    for (const sx of [-rw * 0.48, rw * 0.48]) box(0.04, 0.68, 0.3, rx + sx, z0 + 1.15, -1.58, steel);
+    for (const sy of [z0 + 1.08, z0 + 1.54]) {
+      for (let x = rx - rw * 0.34; x <= rx + rw * 0.34; x += 0.22) {
+        const ty = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.05, 8, 12), tire);
+        ty.position.set(x, sy, -1.56); ty.rotation.y = Math.PI / 2; g.add(ty);
+      }
+    }
+    // Diagnostic console cart & oil drums on back-left
+    const dx = -hw * 0.74;
+    box(0.38, 0.78, 0.34, dx, z0 + 0.39, -1.48, dark);
+    box(0.34, 0.24, 0.035, dx, z0 + 0.94, -1.48, dark);
+    box(0.3, 0.2, 0.01, dx, z0 + 0.94, -1.456, M(0x2898d8, 0x38b8f8, 0.75));
+    cyl(0.11, 0.11, 0.34, hw * 0.42, z0 + 0.17, -1.48, M(0x1e4c8a), 10);
+    cyl(0.11, 0.11, 0.34, hw * 0.7, z0 + 0.17, -1.48, M(0xe8a828), 10);
+  } else if (tpl === 'practice') {
+    // DUTCH HUISARTS / FYSIOTHERAPIE PRACTICE: modern wood-slat reception desk with monitor, waiting chairs + leafy plant,
+    // clean HUISARTS • FYSIO board, examination couch with paper roll in back, 4 calm palette variants!
+    const acc = M([0x1f6e6a, 0x4a6c82, 0x5c7a64, 0x8c705c][vi]);
+    const wood = M([0xc29e70, 0xb89668, 0xcab088, 0x9e7c58][vi]);
+    const boardAcc = ['#1f6e6a', '#4a6c82', '#5c7a64', '#8c705c'][vi];
+    const cream = M(0xf4f2ec), white = M(0xf8faf8), steel = M(0xc8ced4), dark = M(0x22262c);
+    addPendants([-hw * 0.5, hw * 0.5], 0xf6fcf8, 0xffe8c8, [0x1f6e6a, 0x4a6c82, 0x5c7a64, 0x8c705c][vi]);
+    addBoard(hw * 0.94, 0.42, -hw * 0.38, z0 + 1.56, -1.68, 'HUISARTS • FYSIO', [['SPREEKUUR OP AFSPRAAK', 'OPEN'], ['FYSIOTHERAPIE • ZORG', '']], '#f6f8f7', '#1e2c2a', boardAcc);
+    // Back-right examination couch / physio treatment table with tilted headrest & white paper roll
+    const ex = hw * 0.34, ez = -1.36, couchW = Math.min(hw * 0.92, 1.32);
+    box(couchW, 0.14, 0.56, ex, z0 + 0.68, ez, cream);
+    const head = box(0.34, 0.12, 0.54, ex - couchW * 0.34, z0 + 0.78, ez, cream); head.rotation.z = -0.32;
+    cyl(0.055, 0.055, 0.5, ex - couchW * 0.46, z0 + 0.85, ez, white, 10).rotation.x = Math.PI / 2;
+    box(couchW * 0.72, 0.012, 0.48, ex + 0.08, z0 + 0.758, ez, white);
+    for (const lx of [-couchW * 0.38, couchW * 0.38]) for (const lz of [-0.22, 0.22]) cyl(0.024, 0.02, 0.62, ex + lx, z0 + 0.31, ez + lz, steel, 8);
+    // Framed medical spine / physio poster on back-right wall
+    box(0.46, 0.62, 0.03, hw * 0.56, z0 + 1.46, -1.72, wood);
+    box(0.38, 0.54, 0.012, hw * 0.56, z0 + 1.46, -1.698, white);
+    for (let s = 0; s < 4; s++) box(0.16, 0.04, 0.01, hw * 0.56, z0 + 1.34 + s * 0.08, -1.685, acc);
+    // Foreground-left modern vertical wood-slat reception desk with monitor & sanitizer
+    const rx = -hw * 0.44, rz = -0.68, rw = hw * 0.86;
+    box(rw, 0.82, 0.46, rx, z0 + 0.41, rz, cream);
+    const slatN = Math.max(5, Math.round(rw * 10));
+    for (let i = 0; i < slatN; i++) {
+      const sx = rx - rw * 0.46 + (i + 0.5) * ((rw * 0.92) / slatN);
+      box(0.032, 0.78, 0.025, sx, z0 + 0.41, rz + 0.248, wood);
+    }
+    box(rw + 0.04, 0.05, 0.52, rx, z0 + 0.845, rz, white);
+    box(0.05, 0.1, 0.05, rx - rw * 0.14, z0 + 0.92, rz - 0.04, dark);
+    box(0.34, 0.22, 0.03, rx - rw * 0.14, z0 + 1.06, rz - 0.04, dark);
+    box(0.3, 0.18, 0.01, rx - rw * 0.14, z0 + 1.06, rz - 0.018, M(0x78c8e8, 0x58b8d8, 0.65));
+    cyl(0.035, 0.038, 0.14, rx + rw * 0.24, z0 + 0.94, rz + 0.04, acc, 8);
+    // Foreground-right calm waiting chairs, small side table & leafy plant
+    for (const cx of [hw * 0.24, hw * 0.6]) {
+      box(0.32, 0.06, 0.34, cx, z0 + 0.42, -0.58, acc);
+      box(0.32, 0.36, 0.05, cx, z0 + 0.62, -0.74, acc);
+      for (const lx of [-0.12, 0.12]) box(0.028, 0.42, 0.28, cx + lx, z0 + 0.21, -0.58, wood);
+    }
+    addPlant(hw * 0.82, z0, -0.76, 0.95);
+  } else if (tpl === 'estateAgent') {
+    // AMSTERDAM MAKELAAR (Real Estate Agent): suspended cable-mounted backlit window property-listing cards
+    // (TE KOOP / VERKOCHT hanging near z = -0.38 with clean backing panels), sleek consultation table & chairs, Amsterdam print & plant!
+    const navy = M(0x1f2f52), cream = M(0xfaf8f2, 0xfff8e8, 0.65), oak = M(0xa68258), chrome = M(0xc8ced4), dark = M(0x22262c);
+    const photos = [M(0x7aa4cc), M(0xc87858), M(0x5c8c64), M(0xd8a858), M(0x6c7c98), M(0xb86848)];
+    box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, -0.82, M(0xf8faff, 0xeef4ff, 0.9));
+    box(hw * 1.7, 0.03, 0.08, 0, z1 - 0.12, -0.38, M(0xfff6e4, 0xffecc0, 0.85));
+    // Suspended cable-mounted backlit TE KOOP / VERKOCHT window property cards near z = -0.38
+    const cols = hw > 1.6 ? [-hw * 0.56, 0, hw * 0.56] : [-hw * 0.46, hw * 0.46];
+    const cableH = z1 - z0 - 0.35;
+    for (let ci = 0; ci < cols.length; ci++) {
+      const cx = cols[ci];
+      for (const ox of [-0.16, 0.16]) cyl(0.006, 0.006, cableH, cx + ox, z0 + 0.35 + cableH / 2, -0.38, chrome, 6);
+      for (const [ri, ry] of [z0 + 0.72, z0 + 1.28].entries()) {
+        const isSold = (ci + ri) % 3 === 1;
+        box(0.36, 0.42, 0.016, cx, ry, -0.38, navy);
+        box(0.32, 0.38, 0.01, cx, ry, -0.365, cream);
+        box(0.26, 0.18, 0.01, cx, ry + 0.06, -0.354, photos[(ci * 2 + ri) % photos.length]);
+        box(0.26, 0.06, 0.01, cx, ry - 0.11, -0.354, isSold ? M(0xc83828) : navy);
+      }
+    }
+    // Back wall makelaar board + framed Amsterdam canal map print
+    addBoard(hw * 0.92, 0.46, -hw * 0.38, z0 + 1.48, -1.68, 'MAKELAARDIJ • TAXATIES', [['TE KOOP • AANKOOP', 'AMSTERDAM'], ['BEZICHTIGING', 'AFSPRAAK']], '#1f2f52', '#ffffff', '#d8a848');
+    box(0.64, 0.52, 0.04, hw * 0.46, z0 + 1.46, -1.72, dark);
+    const mapArt = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 0.42), new THREE.MeshBasicMaterial({ map: makePaintingTex((vi + 1) % 4) }));
+    mapArt.position.set(hw * 0.46, z0 + 1.46, -1.692); g.add(mapArt);
+    // Mid-room sleek oak consultation table, chairs & architectural portfolio
+    box(hw * 1.08, 0.05, 0.54, -hw * 0.08, z0 + 0.74, -1.08, oak);
+    for (const lx of [-hw * 0.56, hw * 0.4]) box(0.05, 0.74, 0.46, lx, z0 + 0.37, -1.08, dark);
+    box(0.26, 0.03, 0.2, -hw * 0.22, z0 + 0.78, -1.08, M(0xf4f2ee));
+    box(0.22, 0.16, 0.025, hw * 0.12, z0 + 0.85, -1.12, dark);
+    for (const chx of [-hw * 0.38, hw * 0.22]) {
+      box(0.34, 0.05, 0.34, chx, z0 + 0.44, -1.36, navy);
+      box(0.34, 0.38, 0.05, chx, z0 + 0.65, -1.52, navy);
+      cyl(0.025, 0.025, 0.42, chx, z0 + 0.21, -1.36, chrome, 8);
+    }
+    addPlant(hw * 0.76, z0, -1.24, 1.0);
+  } else if (tpl === 'travelAgency') {
+    // DUTCH REISBUREAU (Travel Agency): bright holiday poster boards (VAKANTIE • VLIEGTICKETS), globe & model airliner
+    // on front display plinths, dual consultation desks with monitors & visitor chairs!
+    const blue = M(0x1f5fa8), white = M(0xf6f8fa), dark = M(0x22262c), chrome = M(0xc8ced4), gold = M(0xd8a840);
+    addPendants([-hw * 0.5, 0, hw * 0.5], 0xfff8ec, 0xffe4b8, 0x1f5fa8);
+    addBoard(hw * 1.02, 0.48, -hw * 0.28, z0 + 1.48, -1.68, 'VAKANTIE • VLIEGTICKETS', [['ZONVAKANTIE • STEDENTRIP', 'BOEK NU'], ['CURAÇAO • BALI • SPANJE', 'DEALS']], '#1f5fa8', '#ffffff', '#f4b824');
+    // Two bright holiday destination posters on back-right wall
+    for (const [pi, px] of [hw * 0.44, hw * 0.78].entries()) {
+      box(0.34, 0.48, 0.03, px, z0 + 1.46, -1.72, white);
+      const hp = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.42), new THREE.MeshBasicMaterial({ map: makeVintagePosterTex((pi + vi) % 3) }));
+      hp.position.set(px, z0 + 1.46, -1.698); g.add(hp);
+    }
+    // Dual consultation desks with lit travel monitors, brochures & visitor chairs
+    const deskW = Math.min(hw * 0.7, 0.9);
+    for (const [di, dx] of [-hw * 0.46, hw * 0.46].entries()) {
+      box(deskW, 0.045, 0.46, dx, z0 + 0.74, -1.08, white);
+      for (const sx of [-deskW * 0.44, deskW * 0.44]) box(0.04, 0.72, 0.4, dx + sx, z0 + 0.36, -1.08, blue);
+      box(0.05, 0.1, 0.05, dx, z0 + 0.81, -1.14, dark);
+      box(0.34, 0.22, 0.03, dx, z0 + 0.96, -1.14, dark);
+      box(0.3, 0.18, 0.01, dx, z0 + 0.96, -1.118, M(0x78c8f8, 0x58b4f0, 0.7));
+      box(0.14, 0.04, 0.18, dx + deskW * 0.26, z0 + 0.785, -1.04, di === 0 ? M(0xf4b824) : M(0xe85838));
+      box(0.3, 0.05, 0.3, dx, z0 + 0.44, -0.74, blue);
+      box(0.3, 0.32, 0.05, dx, z0 + 0.62, -0.58, blue);
+      cyl(0.022, 0.022, 0.42, dx, z0 + 0.21, -0.74, chrome, 8);
+    }
+    // Front-left display plinth with 3D globe
+    const gx = -hw * 0.54, gz = -0.44;
+    box(0.32, 0.66, 0.32, gx, z0 + 0.33, gz, blue);
+    box(0.34, 0.04, 0.34, gx, z0 + 0.68, gz, white);
+    cyl(0.02, 0.05, 0.12, gx, z0 + 0.76, gz, gold, 8);
+    sph(0.13, gx, z0 + 0.92, gz, M(0x2878b8));
+    const merid = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.012, 6, 14), gold);
+    merid.position.set(gx, z0 + 0.92, gz); merid.rotation.z = 0.35; g.add(merid);
+    // Front-right display plinth with model airliner
+    const ax = hw * 0.54, az = -0.44;
+    box(0.32, 0.66, 0.32, ax, z0 + 0.33, az, blue);
+    box(0.34, 0.04, 0.34, ax, z0 + 0.68, az, white);
+    cyl(0.015, 0.04, 0.18, ax, z0 + 0.79, az, chrome, 8);
+    const fuse = cyl(0.036, 0.028, 0.38, ax, z0 + 0.92, az, white, 10);
+    fuse.rotation.x = Math.PI / 2 - 0.22;
+    const wing = box(0.38, 0.016, 0.1, ax, z0 + 0.91, az, white); wing.rotation.x = -0.22;
+    const tail = box(0.02, 0.11, 0.08, ax, z0 + 0.92, az - 0.16, blue); tail.rotation.x = -0.22;
+    addPlant(0, z0, -1.46, 0.9);
+  } else if (tpl === 'copyShop') {
+    // PRINT & COPY CENTER: wide-format roll plotter with colorful print emerging, commercial photocopiers,
+    // front service counter with paper trimmer, neat shelves of white paper reams & colored cardstock (PRINT • COPY • BINDEN)!
+    const white = M(0xf6f6f4), grey = M(0xd8dce0), dark = M(0x282c32), red = M(0xc8202a), steel = M(0x4a4e54);
+    const cards = [M(0x00a4e0), M(0xe82888), M(0xf4c818), M(0x3ca048), M(0xf6f6f4)];
+    for (const lz of [-0.65, -1.25]) box(hw * 1.75, 0.04, 0.12, 0, z1 - 0.14, lz, M(0xf8fcff, 0xeef6ff, 0.95));
+    addBoard(hw * 1.06, 0.42, -hw * 0.22, z0 + 1.54, -1.68, 'PRINT • COPY • BINDEN', [['POSTERS • THESIS • FLYERS', 'KLAAR TERWIJL U WACHT']], '#ffffff', '#1e2024', '#c8202a');
+    // Back-right shelves of white A4/A3 paper reams & colorful CMYK cardstock
+    for (let r = 0; r < 3; r++) {
+      const sy = z0 + 0.34 + r * 0.38;
+      box(hw * 0.76, 0.035, 0.32, hw * 0.56, sy, -1.52, steel);
+      for (let i = 0, x = hw * 0.26; x <= hw * 0.86; x += 0.24, i++) {
+        box(0.2, 0.12, 0.24, x, sy + 0.08, -1.5, r === 2 ? cards[i % cards.length] : white);
+        if (r < 2) box(0.206, 0.03, 0.246, x, sy + 0.08, -1.5, r === 0 ? red : M(0x1e5ca8));
+      }
+    }
+    // Back-left commercial photocopier unit with paper drawers & glowing touchscreen
+    const kx = -hw * 0.52, kz = -1.38;
+    box(0.58, 0.9, 0.5, kx, z0 + 0.45, kz, M(0xe4e6ea));
+    for (let d = 0; d < 3; d++) box(0.5, 0.09, 0.02, kx, z0 + 0.2 + d * 0.16, kz + 0.26, dark);
+    box(0.56, 0.08, 0.46, kx, z0 + 0.94, kz, dark);
+    box(0.18, 0.12, 0.03, kx + 0.2, z0 + 1.04, kz + 0.16, dark);
+    box(0.14, 0.09, 0.01, kx + 0.2, z0 + 1.04, kz + 0.182, M(0x58c8f8, 0x38a8e8, 0.75));
+    // Foreground-left service counter with guillotine paper trimmer & bound flyer stacks
+    const sx = -hw * 0.44, sz = -0.62;
+    box(hw * 0.82, 0.74, 0.5, sx, z0 + 0.37, sz, white);
+    box(hw * 0.82 + 0.012, 0.12, 0.514, sx, z0 + 0.12, sz, red);
+    box(hw * 0.86, 0.05, 0.54, sx, z0 + 0.765, sz, grey);
+    box(0.32, 0.03, 0.26, sx - hw * 0.12, z0 + 0.805, sz, M(0x264868));
+    const arm = box(0.025, 0.03, 0.3, sx + 0.02, z0 + 0.85, sz, M(0xc8ced4)); arm.rotation.x = -0.28;
+    box(0.03, 0.04, 0.08, sx + 0.02, z0 + 0.89, sz + 0.12, red);
+    for (let i = 0; i < 3; i++) box(0.16, 0.04, 0.18, sx + hw * 0.18, z0 + 0.81 + i * 0.045, sz, cards[i]);
+    // Foreground-right wide-format roll plotter with colorful graphic print emerging!
+    const px = hw * 0.48, pz = -0.64;
+    for (const lx of [-0.32, 0.32]) box(0.05, 0.76, 0.36, px + lx, z0 + 0.38, pz, steel);
+    box(0.78, 0.24, 0.32, px, z0 + 0.88, pz, dark);
+    box(0.72, 0.12, 0.22, px, z0 + 1.06, pz - 0.04, white);
+    for (let i = 0; i < 4; i++) box(0.035, 0.06, 0.02, px - 0.26 + i * 0.06, z0 + 0.88, pz + 0.17, cards[i]);
+    const pg = new THREE.Group();
+    pg.position.set(px, z0 + 0.68, pz + 0.22); pg.rotation.x = 0.28;
+    const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.44, 0.012), white);
+    pg.add(sheet);
+    for (let i = 0; i < 4; i++) {
+      const band = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.32, 0.01), cards[i]);
+      band.position.set(-0.18 + i * 0.12, 0, 0.014); pg.add(band);
+    }
+    g.add(pg);
+  } else if (tpl === 'locksmith') {
+    // DUTCH SLEUTELMAKER (Locksmith): back pegboard wall with rows of brass/steel key blanks & heavy padlocks,
+    // front workbench with key-cutting machine, brass Euro lock-cylinder display, security safe & SLEUTELSERVICE board!
+    const dark = M(0x2c3036), yel = M(0xf2c419), brass = M(0xe6b838, 0, 0, 0.25, 0.88), steel = M(0xc8ced4, 0, 0, 0.22, 0.88), oak = M(0x9a7244);
+    addPendants([-hw * 0.48, hw * 0.48], 0xfff0c8, 0xffd278, 0x222428);
+    addBoard(hw * 1.12, 0.36, 0, z1 - 0.36, -1.68, 'SLEUTELSERVICE', [['SLEUTELS KLAAR IN 1 MINUUT', 'DIRECT'], ['SLOTEN • CILINDERS • KLUIS', '24/7']], '#f2c419', '#1a1a1a', '#1e2024');
+    // Back perforated pegboard wall with brass/steel key blanks & heavy padlocks
+    box(hw * 1.84, 1.24, 0.05, 0, z0 + 0.92, -1.66, dark);
+    box(hw * 1.84 + 0.012, 0.06, 0.06, 0, z0 + 1.54, -1.652, yel);
+    for (const [ri, ky] of [z0 + 1.3, z0 + 1.02].entries()) {
+      for (let i = 0, x = -hw * 0.78; x <= hw * 0.78; x += 0.3, i++) {
+        const km = (i + ri) % 2 === 0 ? brass : steel;
+        cyl(0.026, 0.026, 0.012, x, ky, -1.6, km, 8).rotation.x = Math.PI / 2;
+        box(0.016, 0.072, 0.01, x, ky - 0.044, -1.6, km);
+      }
+    }
+    for (let i = 0, x = -hw * 0.72; x <= hw * 0.72; x += 0.34, i++) {
+      box(0.11, 0.13, 0.05, x, z0 + 0.6, -1.58, i % 2 === 0 ? brass : steel);
+      const sh = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.011, 6, 10, Math.PI), steel);
+      sh.position.set(x, z0 + 0.67, -1.58); g.add(sh);
+    }
+    // Security safe on back-right floor
+    box(0.34, 0.38, 0.3, hw * 0.72, z0 + 0.19, -1.26, M(0x22262c));
+    cyl(0.045, 0.045, 0.025, hw * 0.72, z0 + 0.22, -1.1, steel, 10).rotation.x = Math.PI / 2;
+    // Front steel & butcher-block oak workbench with key-cutting machine & brass lock-cylinder display
+    box(hw * 1.62, 0.76, 0.54, 0, z0 + 0.38, -0.64, dark);
+    box(hw * 1.66, 0.06, 0.58, 0, z0 + 0.79, -0.64, oak);
+    const kx = -hw * 0.36, kz = -0.62;
+    box(0.38, 0.08, 0.28, kx, z0 + 0.86, kz, M(0x284e74));
+    cyl(0.085, 0.085, 0.2, kx - 0.09, z0 + 0.98, kz - 0.02, M(0x284e74), 10).rotation.x = Math.PI / 2;
+    cyl(0.06, 0.06, 0.024, kx + 0.06, z0 + 0.98, kz + 0.02, steel, 12).rotation.x = Math.PI / 2;
+    for (const jx of [0.02, 0.13]) box(0.055, 0.055, 0.07, kx + jx, z0 + 0.93, kz + 0.05, brass);
+    const guard = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.1, 0.02), new THREE.MeshLambertMaterial({ color: 0xdcf0fa, transparent: true, opacity: 0.35 }));
+    guard.position.set(kx + 0.06, z0 + 1.03, kz + 0.08); g.add(guard);
+    // Brass Euro-profile lock-cylinder display stand on right end of workbench
+    const cx = hw * 0.38;
+    box(0.46, 0.22, 0.22, cx, z0 + 0.93, -0.64, dark);
+    for (const ox of [-0.13, 0, 0.13]) {
+      const cm = ox === 0 ? steel : brass;
+      cyl(0.03, 0.03, 0.1, cx + ox, z0 + 0.96, -0.5, cm, 10).rotation.x = Math.PI / 2;
+      box(0.028, 0.04, 0.1, cx + ox, z0 + 0.92, -0.5, cm);
+    }
+  } else if (tpl === 'snackbar') {
+    // CLASSIC DUTCH SNACKBAR / CAFETARIA: curved lit glass snack vitrine with rows of golden kroketten, frikandellen
+    // & kaassoufflés, stainless fryer bank & exhaust hood, sauce dispensers, and SNACKBAR • KROKET • FRIKANDEL menu board!
+    const steel = M(0xc8ced4, 0, 0, 0.22, 0.88), dark = M(0x1e2024), gold = M(0xf2d16b), kroket = M(0xc87c2c), frik = M(0x7c4624), kaas = M(0xebb438);
+    addPendants([-hw * 0.54, 0, hw * 0.54], 0xffecc0, 0xffcc68, 0x222428);
+    // Back-right glowing snackbar menu board + back-left stainless fryer bank & exhaust hood
+    addBoard(hw * 0.96, 0.52, hw * 0.44, z0 + 1.5, -1.68, 'SNACKBAR • KROKET • FRIKANDEL', [['PATAT SPECIAAL', '€4.20'], ['RUNDVLEES KROKET', '€2.80'], ['FRIKANDEL SPECIAAL', '€3.10'], ['KAASSOUFFLÉ', '€2.90']], '#1c1e22', '#f6f2e8', '#f2d16b');
+    box(hw * 0.92, 0.84, 0.48, -hw * 0.46, z0 + 0.42, -1.44, steel);
+    box(hw * 0.96, 0.28, 0.54, -hw * 0.46, z0 + 1.66, -1.42, steel);
+    for (const fx of [-hw * 0.66, -hw * 0.26]) {
+      box(0.28, 0.06, 0.32, fx, z0 + 0.86, -1.42, dark);
+      box(0.18, 0.08, 0.2, fx, z0 + 0.92, -1.38, M(0xd8dde2));
+    }
+    // Foreground lit glass snack vitrine counter with kroketten, frikandellen, kaassoufflés & sauce pump dispensers!
+    box(hw * 1.72, 0.62, 0.62, -hw * 0.04, z0 + 0.31, -0.62, dark);
+    box(hw * 1.72 + 0.012, 0.12, 0.636, -hw * 0.04, z0 + 0.16, -0.62, gold);
+    box(hw * 1.76, 0.05, 0.66, -hw * 0.04, z0 + 0.645, -0.62, steel);
+    box(hw * 1.18, 0.03, 0.06, -hw * 0.24, z0 + 1.02, -0.62, M(0xffe8a0, 0xffd060, 0.95));
+    box(hw * 1.24, 0.04, 0.44, -hw * 0.24, z0 + 1.055, -0.62, steel);
+    const vGlass = new THREE.Mesh(new THREE.BoxGeometry(hw * 1.2, 0.38, 0.54), new THREE.MeshLambertMaterial({ color: 0xfff4e0, transparent: true, opacity: 0.28 }));
+    vGlass.position.set(-hw * 0.24, z0 + 0.86, -0.62); g.add(vGlass);
+    // Snack trays inside vitrine: kroketten, frikandellen & kaassoufflés
+    for (const [ti, tx] of [-hw * 0.62, -hw * 0.24, hw * 0.14].entries()) {
+      box(0.26, 0.025, 0.38, tx, z0 + 0.682, -0.6, steel);
+      for (const oz of [-0.1, 0, 0.1]) {
+        if (ti === 0) cyl(0.026, 0.026, 0.12, tx, z0 + 0.72, -0.6 + oz, kroket, 8).rotation.z = Math.PI / 2;
+        else if (ti === 1) cyl(0.018, 0.018, 0.17, tx, z0 + 0.715, -0.6 + oz, frik, 8).rotation.z = Math.PI / 2;
+        else box(0.11, 0.032, 0.075, tx, z0 + 0.715, -0.6 + oz, kaas);
+      }
+    }
+    // Iconic Dutch sauce pump tubs (mayonaise, curry, saté) on right end of counter
+    for (const [si, [sx, sMat]] of [[hw * 0.46, M(0xf4e898)], [hw * 0.6, M(0xa82020)], [hw * 0.74, M(0x6e4220)]].entries() as IterableIterator<[number, [number, Mat]]>) {
+      cyl(0.052, 0.052, 0.2, sx, z0 + 0.77, -0.6, sMat, 10);
+      cyl(0.012, 0.012, 0.08, sx, z0 + 0.91, -0.6, steel, 6);
+      box(0.05, 0.018, 0.018, sx, z0 + 0.94, -0.58, steel);
+      void si;
+    }
   } else {
     // Supermarkets / drugstores (AH, Ekoplaza, Lidl, Vomar, Jumbo, Dirk, SPAR, Kruidvat, Etos, Chemist):
     // Full-width refrigerated back wall + bright ceiling LED strips + stocked aisles + front fresh-produce crates!

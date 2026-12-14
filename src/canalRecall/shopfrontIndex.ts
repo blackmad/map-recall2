@@ -4,7 +4,7 @@
 
 /** shop-templates.json rows: [template index, lng, lat, word ('@<chain>' or a name), nearest flag]. */
 export type ShopTemplateRow = [number, number, number, string?, number?];
-export type ShopTemplateExtract = { templates: string[]; buildings: Record<string, ShopTemplateRow> };
+export type ShopTemplateExtract = { templates: string[]; buildings: Record<string, ShopTemplateRow>; trade?: Record<string, string>; refine?: Record<string, string> };
 export type ShopfrontEntry = {
   id: string; kind: 'chain' | 'template'; name: string; template: string; pands: number;
   example: { pand: string; lng: number; lat: number } | null;
@@ -61,7 +61,13 @@ export function buildShopfrontIndex(inp: ShopfrontIndexInput): ShopfrontEntry[] 
     if (!t) continue;
     if (w.startsWith('@')) { if (inp.chains[w.slice(1)]) bump(`chain:${w.slice(1)}`, pand, row); }
     else if (chainT.has(t)) bump(`template-chain:${t}`, pand, row);
-    else if (!typeT.has(t)) bump(`generic:${t}`, pand, row);
+    else if (!typeT.has(t)) {
+      const tr = x.trade?.[pand];
+      const traded = tr && !chainT.has(tr) && !typeT.has(tr) ? tr : t;
+      const ref = x.refine?.[pand];
+      const effective = ref && !chainT.has(ref) && !typeT.has(ref) ? ref : traded;
+      bump(`generic:${effective}`, pand, row);
+    }
   }
   const out: ShopfrontEntry[] = [];
   const entry = (kind: 'chain' | 'template', id: string, name: string, template: string, a: Acc | undefined, brandKey: string, logoKind: 'chain' | 'template'): ShopfrontEntry => ({
@@ -72,6 +78,7 @@ export function buildShopfrontIndex(inp: ShopfrontIndexInput): ShopfrontEntry[] 
   });
   for (const t of inp.chainTemplates) out.push(entry('chain', t, inp.names?.[t] ?? humanise(t), t, acc.get(`template-chain:${t}`), t, 'template'));
   for (const [k, ch] of Object.entries(inp.chains)) out.push(entry('chain', k, ch.name, ch.template, acc.get(`chain:${k}`), k, 'chain'));
-  for (const t of x.templates) if (!chainT.has(t) && !typeT.has(t)) out.push(entry('template', t, inp.names?.[t] ?? humanise(t), t, acc.get(`generic:${t}`), t, 'template'));
+  const allTemplates = new Set([...x.templates, ...Object.values(x.trade ?? {}), ...Object.values(x.refine ?? {})]);
+  for (const t of allTemplates) if (!chainT.has(t) && !typeT.has(t)) out.push(entry('template', t, inp.names?.[t] ?? humanise(t), t, acc.get(`generic:${t}`), t, 'template'));
   return out.sort((a, b) => b.pands - a.pands || a.name.localeCompare(b.name));
 }
