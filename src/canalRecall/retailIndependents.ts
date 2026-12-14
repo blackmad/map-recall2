@@ -44,6 +44,8 @@ export const INDIE_BREAKOUT_TEMPLATES = [
   // Cuisine-specific restaurant storefronts (shopKinds2.ts, `?shopKinds2=0` off): refined from `eatery` / `takeaway`
   // via OSM `cuisine=*`; appended last so every existing template index stays unchanged.
   'pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican',
+  // Pass 2 Lane F (feedback 92265097 vape shop, a1a86844 piano/music instrument store): appended last so indices stay unchanged.
+  'vape', 'musicStore',
 ] as const;
 export type IndieTemplate = (typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number];
 
@@ -158,7 +160,10 @@ export function indieR4ForTags(tags: Record<string, string>): IndieTemplate | nu
   // Breakout subcategories from famFood / famGoods / famServices / famHoreca / famHealth (storefronts-3d-20261208):
   if (shop === 'chocolate' || (shop === 'confectionery' && /chocolat|bonbon|praline|cacao/i.test(tags.name ?? ''))) return 'chocolatier';
   if (shop && /^(deli|pasta|spices|farm|health_food|dairy|organic|patisserie|tea|coffee)$/.test(shop)) return 'deli';
-  if (shop === 'music' || shop === 'musical_instrument') return 'recordShop';
+  if (shop === 'musical_instrument' || craft === 'musical_instrument' || craft === 'piano_tuner'
+    || (shop === 'music' && /\b(piano|vleugel|gitaar|guitar|viool|violin|instrument|muziekinstrument|brass|drum|synth)\b/i.test(tags.name ?? ''))) return 'musicStore';
+  if (shop === 'music') return 'recordShop';
+  if (shop === 'e-cigarette' || shop === 'vape' || (shop === 'tobacco' && /\b(vape|vapor|e-?sigaret|e-?cig|shisha)\b/i.test(tags.name ?? ''))) return 'vape';
   if (shop === 'toys' || shop === 'games') return 'toyShop';
   if (shop === 'pet' || shop === 'pet_grooming') return 'petShop';
   if (shop === 'hardware' || shop === 'doityourself' || shop === 'paint' || shop === 'tool_hire') return 'hardware';
@@ -267,6 +272,8 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   indian: { fascia: '#4e1d26', letters: '#ecc874', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'serif', frame: '#2a1f22' },
   steakhouse: { fascia: '#1f1d1c', letters: '#e8c488', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'condensed', frame: '#1e1b19' },
   mexican: { fascia: '#9e3e24', letters: '#f7f0e2', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'condensed', frame: '#264246' },
+  vape: { fascia: '#1a1c26', letters: '#4ce0f5', word: 'name', content: 'shelves', lit: true, goods: 'tobacco', face: 'condensed', frame: '#181a22' },
+  musicStore: { fascia: '#261c16', letters: '#e8c468', word: 'name', content: 'shelves', lit: true, goods: 'books', face: 'serif', frame: '#2a1e16' },
 };
 
 /**

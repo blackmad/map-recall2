@@ -87,5 +87,148 @@ export function interiorPart0(c: InteriorCtx): boolean {
     addBoard(hw * 0.9, 0.28, 0, z0 + 2.38, -1.74, 'WITGOED • TV • KEUKEN', [['VANDAAG BESTELD, MORGEN IN HUIS', '']], '#1d5fb4', '#ffffff', '#ff6a1a');
     return true;
   }
+  if (tpl === 'coffeeBar') {
+    // Artisanal / specialty coffee shop (feedback c544841b): warm minimalist oak espresso bar, stainless La Marzocco
+    // espresso machine, brass pour-over rack, floating oak shelves of specialty bean bags, glass pastry dome, warm globes.
+    addPendants([-hw * 0.52, 0, hw * 0.52], 0xfff2d0, 0xffd688, 0xf2ece2);
+    const oak = M(0xc8a474), paleOak = M(0xdcc098), cream = M(0xf6f2ea), steel = M(0xd0d6dc, 0, 0, 0.2, 0.85);
+    const matte = M(0x282624), brass = M(0xd8a848, 0, 0, 0.22, 0.82);
+    const bags = [M(0xd85838), M(0x2e6e58), M(0xe8a830), M(0x3a5a8c), M(0xc86878)];
+    addBoard(hw * 0.95, 0.34, -hw * 0.25, z1 - 0.38, -1.72, 'SPECIALTY COFFEE', [['FLAT WHITE • FILTER', '€3.80'], ['SINGLE ORIGIN BEANS', '€12.50']], '#f6f2ea', '#282624', '#c88838');
+    // Floating pale-oak shelves with specialty coffee bean bags & ceramic pour-over drippers
+    for (let r = 0; r < 2; r++) {
+      const sy = z0 + 1.05 + r * 0.36;
+      box(hw * 1.72, 0.035, 0.24, 0, sy, -1.6, paleOak);
+      for (let i = 0, x = -hw * 0.72; x <= hw * 0.72; x += 0.26, i++) {
+        box(0.12, 0.2, 0.08, x, sy + 0.12, -1.58, bags[(i + r + vi) % bags.length]);
+      }
+    }
+    // Minimalist pale-oak espresso bar counter with warm white terrazzo top
+    box(hw * 1.62, 0.84, 0.58, -hw * 0.06, z0 + 0.42, -0.82, oak);
+    box(hw * 1.66, 0.05, 0.62, -hw * 0.06, z0 + 0.865, -0.82, cream);
+    // Stainless La Marzocco espresso machine + dual hopper grinder
+    box(0.68, 0.36, 0.42, -hw * 0.34, z0 + 1.07, -0.86, steel);
+    box(0.64, 0.06, 0.12, -hw * 0.34, z0 + 1.28, -0.86, matte);
+    cyl(0.06, 0.04, 0.22, -hw * 0.34 + 0.48, z0 + 1.0, -0.86, matte, 10);
+    // Brass pour-over dripper bar & ceramic cups on right of counter
+    box(0.42, 0.03, 0.18, hw * 0.34, z0 + 0.9, -0.8, brass);
+    for (const dx of [-0.12, 0.12]) cyl(0.045, 0.02, 0.08, hw * 0.34 + dx, z0 + 0.96, -0.8, cream, 8);
+    // Pastry cloche on foreground right
+    cyl(0.14, 0.14, 0.03, hw * 0.58, z0 + 0.9, -0.78, paleOak, 12);
+    sph(0.08, hw * 0.58, z0 + 0.96, -0.78, M(0xd89440)).scale.set(1.2, 0.7, 0.9);
+    addPlant(hw * 0.82, z0, -1.42, 1.05);
+    return true;
+  }
+  if (tpl === 'locksmith') {
+    // Key store / locksmith / sleutelmaker (feedback 10bafcd5): pegged key-blank wall with rows of brass/silver keys,
+    // key-cutting grinder on solid workshop workbench, padlock rack, bright LED strip, yellow 'SLEUTELS • SLOTEN' board.
+    box(hw * 1.8, 0.04, 0.12, 0, z1 - 0.12, -0.86, M(0xf8fcff, 0xfff8e0, 0.95));
+    const board = M(0x3a3e44), brass = M(0xe4bc38, 0, 0, 0.25, 0.82), silver = M(0xc8ced4, 0, 0, 0.22, 0.88);
+    const bench = M(0xb89464), yellow = M(0xf2c419), dark = M(0x24262a);
+    addBoard(hw * 1.15, 0.34, 0, z1 - 0.36, -1.68, 'SLEUTELS • SLOTEN', [['HUISSLEUTELS • AUTOSLEUTELS', 'KLAAR TERWIJL U WACHT']], '#f2c419', '#1a1a1a', '#24262a');
+    // Pegboard key-blank display wall with shimmering rows of brass & silver key blanks
+    box(hw * 1.84, 1.24, 0.05, 0, z0 + 1.18, -1.72, board);
+    for (let r = 0; r < 4; r++) {
+      const ky = z0 + 0.76 + r * 0.28;
+      for (let i = 0, x = -hw * 0.8; x <= hw * 0.8; x += 0.2, i++) {
+        box(0.05, 0.14, 0.02, x, ky, -1.68, (i + r) % 2 === 0 ? brass : silver);
+      }
+    }
+    // Solid timber locksmith workbench + yellow accent kickplate
+    box(hw * 1.62, 0.78, 0.56, -hw * 0.06, z0 + 0.39, -0.78, dark);
+    box(hw * 1.66, 0.06, 0.6, -hw * 0.06, z0 + 0.81, -0.78, bench);
+    box(hw * 1.56, 0.14, 0.04, -hw * 0.06, z0 + 0.16, -0.49, yellow);
+    // Key-cutting machine on left-center of workbench
+    box(0.46, 0.26, 0.32, -hw * 0.36, z0 + 0.97, -0.78, M(0x2a588c));
+    cyl(0.08, 0.08, 0.04, -hw * 0.36, z0 + 1.0, -0.6, silver, 12).rotation.x = Math.PI / 2;
+    // Padlock & cylinder display stand on right of bench
+    box(0.44, 0.32, 0.12, hw * 0.38, z0 + 1.0, -0.76, yellow);
+    for (let k = -1; k <= 1; k++) box(0.08, 0.1, 0.04, hw * 0.38 + k * 0.13, z0 + 1.0, -0.69, brass);
+    return true;
+  }
+  if (tpl === 'vape') {
+    // Vape / e-cigarette shop (feedback 92265097): glowing cyan & magenta LED accent strips, backlit tiered vitrines
+    // stocked with colourful e-liquid bottles & pod kits, modern dark glass display counter.
+    cyl(0.022, 0.022, hw * 1.68, 0, z1 - 0.16, -1.66, M(0x4ce0f5, 0x38d8f0, 0.95), 8).rotation.z = Math.PI / 2;
+    const slate = M(0x222630), glassShelf = M(0xc8eaf4, 0x80d8f0, 0.25), neon = M(0x4ce0f5, 0x4ce0f5, 0.9);
+    const bottles = [M(0x4ce0f5), M(0xf058a8), M(0x58e078), M(0xf4b828), M(0x9c68f0)];
+    addBoard(hw * 1.05, 0.32, 0, z1 - 0.42, -1.7, 'VAPE • E-LIQUIDS', [['PODS • COILS • FLAVORS', '18+']], '#181c26', '#4ce0f5', '#f058a8');
+    // Backlit tiered wall vitrine with rows of colourful e-liquid bottles
+    for (let r = 0; r < 3; r++) {
+      const sy = z0 + 0.56 + r * 0.36;
+      box(hw * 1.76, 0.03, 0.26, 0, sy, -1.58, glassShelf);
+      box(hw * 1.72, 0.015, 0.02, 0, sy + 0.02, -1.68, neon);
+      for (let i = 0, x = -hw * 0.76; x <= hw * 0.76; x += 0.22, i++) {
+        cyl(0.03, 0.03, 0.15, x, sy + 0.095, -1.56, bottles[(i + r + vi) % bottles.length], 8);
+      }
+    }
+    // Front dark showcase counter with glowing cyan trim & pod boxes
+    box(hw * 1.54, 0.76, 0.52, 0, z0 + 0.38, -0.74, slate);
+    box(hw * 1.56, 0.04, 0.56, 0, z0 + 0.78, -0.74, glassShelf);
+    box(hw * 1.5, 0.03, 0.03, 0, z0 + 0.72, -0.46, M(0xf058a8, 0xf058a8, 0.9));
+    for (let i = 0, x = -hw * 0.54; x <= hw * 0.54; x += 0.36, i++) {
+      box(0.18, 0.1, 0.14, x, z0 + 0.85, -0.74, bottles[i % bottles.length]);
+    }
+    return true;
+  }
+  if (tpl === 'musicStore') {
+    // Piano / musical instrument store (feedback a1a86844): glossy ebony upright piano with ivory & black keys in the
+    // front window, hanging acoustic guitars along the warm back wall, brass horn & warm pendant lights.
+    addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe8b0, 0xffcc68, 0x261c16);
+    const ebony = M(0x1c1a1c, 0, 0, 0.2, 0.18), ivory = M(0xf8f6f0), walnut = M(0x7c4e2a), spruce = M(0xdcb474), brass = M(0xe4bc48, 0, 0, 0.2, 0.85);
+    addBoard(hw * 1.05, 0.34, 0, z1 - 0.36, -1.7, 'PIANO • MUZIEK', [['PIANO\'S • GITAREN • ACCESSOIRES', '']], '#261c16', '#f4e6c4', '#d8a848');
+    // Hanging acoustic guitars along the back wall
+    for (let i = 0, x = -hw * 0.7; x <= hw * 0.7; x += hw * 0.46, i++) {
+      cyl(0.14, 0.16, 0.07, x, z0 + 1.24, -1.66, i % 2 === 0 ? spruce : walnut, 12).rotation.x = Math.PI / 2;
+      box(0.05, 0.46, 0.04, x, z0 + 1.58, -1.66, walnut);
+      cyl(0.045, 0.045, 0.02, x, z0 + 1.26, -1.62, ebony, 10).rotation.x = Math.PI / 2;
+    }
+    // Glossy ebony upright piano right in the front window with unmistakable white & black keyboard!
+    const px = -hw * 0.16, pz = -0.82;
+    box(1.36, 1.18, 0.52, px, z0 + 0.59, pz, ebony);
+    box(1.32, 0.14, 0.32, px, z0 + 0.74, pz + 0.3, ebony); // keybed
+    box(1.22, 0.04, 0.22, px, z0 + 0.83, pz + 0.32, ivory); // white ivory keys
+    for (let k = -5; k <= 5; k++) {
+      if (k === -2 || k === 2) continue;
+      box(0.04, 0.035, 0.12, px + k * 0.1, z0 + 0.86, pz + 0.28, ebony); // black sharp keys
+    }
+    box(0.36, 0.26, 0.02, px, z0 + 1.02, pz + 0.28, ivory); // open sheet music
+    for (const ped of [-0.1, 0, 0.1]) box(0.03, 0.03, 0.1, px + ped, z0 + 0.06, pz + 0.28, brass);
+    // Piano bench in front + brass horn stand on right
+    box(0.68, 0.06, 0.32, px, z0 + 0.46, pz + 0.52, ebony);
+    for (const bx of [-0.28, 0.28]) box(0.04, 0.44, 0.26, px + bx, z0 + 0.22, pz + 0.52, ebony);
+    cyl(0.02, 0.02, 0.9, hw * 0.62, z0 + 0.45, -0.78, ebony, 6);
+    cyl(0.14, 0.04, 0.26, hw * 0.62, z0 + 0.98, -0.78, brass, 10);
+    return true;
+  }
+  if (tpl === 'queerBar') {
+    // Bright modern Amsterdam queer bar (Pamela / feedback 2011111c — never a sad dark brown bar!):
+    // Warm blush/cream walls, illuminated rainbow neon strip, backlit bottle shelves, pale marble bar counter, colourful stools.
+    addPendants([-hw * 0.52, 0, hw * 0.52], 0xffe8b4, 0xffc868, 0xd8a848);
+    const rainbow = [0xe40303, 0xff8c00, 0xffed00, 0x008026, 0x004dff, 0x750787];
+    const segW = (hw * 1.56) / rainbow.length;
+    rainbow.forEach((hex, k) => {
+      box(segW - 0.02, 0.045, 0.03, -hw * 0.78 + (k + 0.5) * segW, z1 - 0.2, -1.68, M(hex, hex, 0.95));
+    });
+    const barBody = M(0x8c3c58), marble = M(0xf4efe8), brass = M(0xe2b248, 0, 0, 0.2, 0.85);
+    const bottles = [M(0x28a898), M(0xe85878), M(0xf0b838), M(0x4878d8), M(0x9858c8)];
+    for (let r = 0; r < 3; r++) {
+      const sy = z0 + 0.56 + r * 0.34;
+      box(hw * 1.72, 0.04, 0.26, 0, sy, -1.58, marble);
+      box(hw * 1.68, 0.015, 0.02, 0, sy + 0.02, -1.68, M(0xffe098, 0xffc868, 0.9));
+      for (let i = 0, x = -hw * 0.72; x <= hw * 0.72; x += 0.24, i++) {
+        cyl(0.036, 0.036, 0.18, x, sy + 0.11, -1.56, bottles[(i + r) % bottles.length], 8);
+      }
+    }
+    box(hw * 1.54, 0.84, 0.5, -hw * 0.06, z0 + 0.42, -0.82, barBody);
+    box(hw * 1.58, 0.05, 0.56, -hw * 0.06, z0 + 0.865, -0.82, marble);
+    const seats = [M(0xe85878), M(0xf0b838), M(0x3898a8)];
+    for (const [si, sx] of [-hw * 0.52, -hw * 0.06, hw * 0.4].entries()) {
+      cyl(0.14, 0.14, 0.05, sx, z0 + 0.64, -0.46, seats[si % seats.length], 10);
+      cyl(0.02, 0.02, 0.62, sx, z0 + 0.31, -0.46, brass, 8);
+    }
+    addPlant(hw * 0.82, z0, -1.42, 1.05);
+    return true;
+  }
   return false;
 }
