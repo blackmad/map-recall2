@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-363-371",
+  "pand": "0363100012089984",
+  "brief": "docs/images/kinkerstraat/kinker-363-371-sheet.jpg",
+  "signature": [
+    "white-ground-363",
+    "pointed-gables",
+    "flamingo-balconies",
+    "stepped-gable-chimney-371"
+  ],
+  "walls": [
+    {
+      "tag": "w01-331",
+      "bearing": 331,
+      "lengthM": 31.8,
+      "centre": [4.86050, 52.36429],
+      "evidence": "photo",
+      "panoId": "kinker-363-371-sheet",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "white-ground-363",
+          "kind": "other",
+          "where": "Kinkerstraat 363-365 ground storey (s 0..10.1 m)",
+          "approxSizeM": [10.1, 3.7],
+          "seenIn": "docs/images/kinkerstraat/kinker-363-371-sheet.jpg",
+          "plan": "modelled",
+          "how": "White-painted ground wall band with recessed shopfronts and twin upper window rhythm"
+        },
+        {
+          "id": "pointed-gables",
+          "kind": "other",
+          "where": "363 left bay, 367 full front, and 369 right pair (y 14.0..17.8 m)",
+          "approxSizeM": [4.0, 3.4],
+          "seenIn": "docs/images/kinkerstraat/kinker-363-371-sheet.jpg",
+          "plan": "modelled",
+          "how": "Three straight-sided pointed brick gables via gableCrown with white stone coping and attic lights"
+        },
+        {
+          "id": "flamingo-balconies",
+          "kind": "balcony-ironwork",
+          "where": "365 axis 3 and 369 axes 3-4 on floors 1-3",
+          "approxSizeM": [3.6, 8.5],
+          "seenIn": "docs/images/kinkerstraat/kinker-363-371-sheet.jpg",
+          "plan": "modelled",
+          "how": "Stacked cantilevered balcony slabs and dark iron railings via balconette"
+        },
+        {
+          "id": "stepped-gable-chimney-371",
+          "kind": "other",
+          "where": "371 right pair (s 26.8..31.5 m, y 14.5..18.2 m)",
+          "approxSizeM": [4.5, 3.6],
+          "seenIn": "docs/images/kinkerstraat/kinker-363-371-sheet.jpg",
+          "plan": "modelled",
+          "how": "Stepped brick gable crown with stone copings beside a projecting brick chimney stack"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-140",
+  "pand": "0363100012237340",
+  "brief": "artifacts/landmark-briefs/pand-0363100012237340/contact.jpg",
+  "signature": [
+    "bellamyplein-corner-shopfront-140",
+    "mansard-dormer-140"
+  ],
+  "walls": [
+    {
+      "tag": "w01-156",
+      "bearing": 156,
+      "lengthM": 7.0,
+      "centre": [4.86862, 52.36645],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-30_05-16-46_00425",
+      "capturedAt": "2025-06-30",
+      "checked": true,
+      "items": [
+        {
+          "id": "bellamyplein-corner-shopfront-140",
+          "kind": "other",
+          "where": "Kinkerstraat 140 ground storey wrapping into Bellamyplein (s 0..7.0 m)",
+          "approxSizeM": [7.0, 3.9],
+          "seenIn": "recording_2025-06-30_05-16-46_00425",
+          "plan": "modelled",
+          "how": "White-framed classical shopfront band with recessed glazing and crowning white cornice moulding"
+        },
+        {
+          "id": "mansard-dormer-140",
+          "kind": "other",
+          "where": "Kinkerstraat 140 upper roof (y 13.5..16.2 m)",
+          "approxSizeM": [2.2, 2.0],
+          "seenIn": "recording_2025-06-30_05-16-46_00425",
+          "plan": "modelled",
+          "how": "White cornice ledge crowned by a central white box dormer against the dark mansard"
+        }
+      ]
+    }
+  ]
+}

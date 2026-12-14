@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-186-202",
+  "pand": "0363100012159351",
+  "brief": "docs/images/kinkerstraat/kinker-186-202-sheet.jpg",
+  "signature": [
+    "neo-renaissance-200-202",
+    "mcdonalds-dormers-192-198",
+    "bell-and-steep-gables-186-tk4"
+  ],
+  "walls": [
+    {
+      "tag": "w01-158",
+      "bearing": 158,
+      "lengthM": 46.2,
+      "centre": [4.86680, 52.36585],
+      "evidence": "photo",
+      "panoId": "kinker-186-202-sheet",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "neo-renaissance-200-202",
+          "kind": "other",
+          "where": "Kinkerstraat 200-202 (s 0..8.0 m)",
+          "approxSizeM": [8.0, 16.5],
+          "seenIn": "docs/images/kinkerstraat/kinker-186-202-sheet.jpg",
+          "plan": "modelled",
+          "how": "Twin 2-axis red-brick fronts with white speklagen, blocked heads, and pointed brick gables"
+        },
+        {
+          "id": "mcdonalds-dormers-192-198",
+          "kind": "other",
+          "where": "Kinkerstraat 192-198 (s 8.0..25.6 m)",
+          "approxSizeM": [17.6, 15.8],
+          "seenIn": "docs/images/kinkerstraat/kinker-186-202-sheet.jpg",
+          "plan": "modelled",
+          "how": "8-axis red-brick neo-renaissance front with horizontal white bands, wide left roof box dormer, and twin right brick dormer towers"
+        },
+        {
+          "id": "bell-and-steep-gables-186-tk4",
+          "kind": "other",
+          "where": "Kinkerstraat 186 and Ten Katestraat 4 (s 33.5..46.2 m)",
+          "approxSizeM": [12.7, 18.8],
+          "seenIn": "docs/images/kinkerstraat/kinker-186-202-sheet.jpg",
+          "plan": "modelled",
+          "how": "Curved bell gable on 186 beside the taller olive-brown brick steep-pitched street gable on Ten Katestraat 4"
+        }
+      ]
+    }
+  ]
+}

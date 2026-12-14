@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-182-184",
+  "pand": "0363100012236981",
+  "brief": "docs/images/kinkerstraat/kinker-182-184-sheet.jpg",
+  "signature": [
+    "glazed-gallery-fascia-182-184",
+    "recessed-loggia-and-stringcourses"
+  ],
+  "walls": [
+    {
+      "tag": "w01-157",
+      "bearing": 157,
+      "lengthM": 12.1,
+      "centre": [4.86730, 52.36605],
+      "evidence": "photo",
+      "panoId": "kinker-182-184-sheet",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "glazed-gallery-fascia-182-184",
+          "kind": "canopy",
+          "where": "Kinkerstraat 182-184 first-floor gallery fascia and red Kema Vlees awning (s 0..12.1 m)",
+          "approxSizeM": [12.0, 1.0],
+          "seenIn": "docs/images/kinkerstraat/kinker-182-184-sheet.jpg",
+          "plan": "modelled",
+          "how": "Continuous pale balustrade fascia band across both panden above the red Kema Vlees shopfront fascia"
+        },
+        {
+          "id": "recessed-loggia-and-stringcourses",
+          "kind": "window-shape",
+          "where": "Kinkerstraat 182-184 upper floors (y 4.4..15.3 m)",
+          "approxSizeM": [12.0, 10.9],
+          "seenIn": "docs/images/kinkerstraat/kinker-182-184-sheet.jpg",
+          "plan": "modelled",
+          "how": "Deep recessed corner loggia stack on 184, crisp horizontal white concrete stringcourses, and top-storey square lights"
+        }
+      ]
+    }
+  ]
+}

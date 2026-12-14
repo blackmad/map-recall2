@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-386-392",
+  "pand": "0363100012067825",
+  "brief": "docs/images/kinkerstraat/kinker-386-390-sheet.jpg",
+  "signature": [
+    "balcony-row-386-390",
+    "kostverlorenkade-corner-392"
+  ],
+  "walls": [
+    {
+      "tag": "w01-211",
+      "bearing": 211,
+      "lengthM": 17.2,
+      "centre": [4.86015, 52.36455],
+      "evidence": "photo",
+      "panoId": "kinker-386-390-sheet",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "balcony-row-386-390",
+          "kind": "balcony-ironwork",
+          "where": "Kinkerstraat 386-390 (s 0..14.2 m)",
+          "approxSizeM": [14.2, 14.5],
+          "seenIn": "docs/images/kinkerstraat/kinker-386-390-sheet.jpg",
+          "plan": "modelled",
+          "how": "Dark-brick shopfront row with red fascia on 390, twin stacked iron-railed balcony axes on 386-388, white cornice, and twin dormers"
+        }
+      ]
+    },
+    {
+      "tag": "w02-184",
+      "bearing": 184,
+      "lengthM": 11.6,
+      "centre": [4.86025, 52.36465],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-31_08-29-06_00066",
+      "capturedAt": "2025-07-31",
+      "checked": true,
+      "items": [
+        {
+          "id": "kostverlorenkade-corner-392",
+          "kind": "balcony-ironwork",
+          "where": "Kinkerstraat 392 south front facing Kostverlorenkade (s 0..11.6 m)",
+          "approxSizeM": [11.6, 16.5],
+          "seenIn": "recording_2025-07-31_08-29-06_00066",
+          "plan": "modelled",
+          "how": "Stone plinth, dark-brick ground storey, 5-axis Reform-brick upper wall, stacked projecting balconies on axis 4, and curved-shoulder gable crown"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-382",
+  "pand": "0363100012197936",
+  "brief": "artifacts/landmark-briefs/pand-0363100012197936/contact.jpg",
+  "signature": [
+    "bridge-control-windows-382",
+    "cantilevered-canopy-382"
+  ],
+  "walls": [
+    {
+      "tag": "w01-215",
+      "bearing": 215,
+      "lengthM": 5.5,
+      "centre": [4.85978, 52.36462],
+      "evidence": "photo",
+      "panoId": "2025_09_26_10_36_44_00901",
+      "capturedAt": "2025-09-26",
+      "checked": true,
+      "items": [
+        {
+          "id": "bridge-control-windows-382",
+          "kind": "window-shape",
+          "where": "Kinkerstraat 382 street and canal faces (y 2.1..3.8 m)",
+          "approxSizeM": [3.8, 1.6],
+          "seenIn": "2025_09_26_10_36_44_00901",
+          "plan": "modelled",
+          "how": "Multi-pane white-mullioned horizontal control-room ribbon windows wrapping the corner"
+        },
+        {
+          "id": "cantilevered-canopy-382",
+          "kind": "canopy",
+          "where": "Kinkerstraat 382 roof eave (y 4.35 m)",
+          "approxSizeM": [5.9, 0.25],
+          "seenIn": "2025_09_26_10_36_44_00901",
+          "plan": "modelled",
+          "how": "Broad projecting pale concrete/timber roof canopy slab overhanging all three visible sides"
+        }
+      ]
+    }
+  ]
+}

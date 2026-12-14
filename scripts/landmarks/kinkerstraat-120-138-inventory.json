@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "kinkerstraat-120-138",
+  "pand": "0363100012233461",
+  "brief": "docs/images/kinkerstraat/kinker-120-138-sheet.jpg",
+  "signature": [
+    "legerdump-fascia-134-138",
+    "pets-place-twin-gables-126-132",
+    "east-shopfronts-120-124"
+  ],
+  "walls": [
+    {
+      "tag": "w01-157",
+      "bearing": 157,
+      "lengthM": 42.7,
+      "centre": [4.86910, 52.36660],
+      "evidence": "photo",
+      "panoId": "kinker-120-138-sheet",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "legerdump-fascia-134-138",
+          "kind": "other",
+          "where": "Kinkerstraat 134-138 (s 0..14.8 m)",
+          "approxSizeM": [14.8, 15.0],
+          "seenIn": "docs/images/kinkerstraat/kinker-120-138-sheet.jpg",
+          "plan": "modelled",
+          "how": "Dark ground shopfront with prominent white fascia, 6 brown-brick axes, heavy cornice, and box dormers"
+        },
+        {
+          "id": "pets-place-twin-gables-126-132",
+          "kind": "other",
+          "where": "Kinkerstraat 126-132 (s 15.0..32.8 m)",
+          "approxSizeM": [17.7, 16.0],
+          "seenIn": "docs/images/kinkerstraat/kinker-120-138-sheet.jpg",
+          "plan": "modelled",
+          "how": "Dark timber-pier shopfront, 8 red-brick axes, twin pointed brick end gables, and central pediment dormers"
+        },
+        {
+          "id": "east-shopfronts-120-124",
+          "kind": "window-shape",
+          "where": "Kinkerstraat 120-124 (s 32.9..42.7 m)",
+          "approxSizeM": [9.7, 13.3],
+          "seenIn": "docs/images/kinkerstraat/kinker-120-138-sheet.jpg",
+          "plan": "modelled",
+          "how": "Two 3-axis late-19th-century brick shopfronts with white cornices and attic box dormers"
+        }
+      ]
+    }
+  ]
+}
