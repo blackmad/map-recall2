@@ -22,7 +22,7 @@ import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
 import { fitProjectionFor, projectionProbe } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
-import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans, type Span } from './facadeOrnaments.js';
+import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans, fitBandToSpandrel, type Span } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
 import { noHouseFlagDiceOn } from './shopProps/flags.js';
 import { DOOR_HEAD_CLEAR_M, doorHeadFitOn, flowerFitOn, garageFitOn } from './feedbackLateFlags.js';
@@ -328,7 +328,10 @@ const STREET_FURNITURE: readonly WallComponent[] = [
       // Shallow brick balconies (user 2026-10-03: "awful imposing extrusions on our canal house grammar"): 0.5 m out with a low parapet, not 1 m stacked boxes.
       s.box(c.f, x - 1.2, x + 1.2, 0, 0.5, z, z + 0.12, c.wallHex, true); s.box(c.f, x - 1.2, x + 1.2, 0.4, 0.5, z + 0.12, z + 0.8, c.wallHex); } } },
   { id: 'brick-bands', styles: ['school'], p: 0.35, build: (c, s) => {
-    for (let k = 0; k < c.layout.storeys; k++) s.box(c.f, 0, c.f.len, 0, 0.05, storeyZ(c, k) - 0.15, storeyZ(c, k), '#6b3a2c'); } },
+    for (let k = 0; k < c.layout.storeys; k++) {
+      const fit = fitBandToSpandrel(c, k, storeyZ(c, k) - 0.15, storeyZ(c, k));
+      if (fit) s.box(c.f, 0, c.f.len, 0, 0.05, fit[0], fit[1], '#6b3a2c');
+    } } },
   // No generic stair-glass (removed 2026-10-29, #94). Drawn at random on three in ten
   // school/postwar/modern walls, it put a full-height 1 m grey glass strip on fronts that
   // have none: Dam 2 (pand 0363100012253910) and the 1991 stone corner beside the Bijenkorf
@@ -537,10 +540,15 @@ export const FRONT_OF_WINDOW: ReadonlySet<string> = new Set([...WINDOW_PARTS, ..
   'console-cornice', 'kroonlijst', 'white-fascia', 'cornice-brackets', 'corbel-roofline']);
 /** How far a part may run onto a window's glass, across and up (m), before it counts as cutting it. */
 export const GLASS_CUT_TOL_M = 0.03;
-/** The glass of every window drawn on this wall (`c.openings`), ground row included, in wall coordinates. */
+/** The glass of every window drawn on this wall (`c.openings` or `c.rowDress.windows`), ground row included, in wall coordinates. */
 export function glassRects(c: ExtraContext): Span[] {
   const out: Span[] = [];
-  for (let k = -1; k < c.layout.storeys; k++) out.push(...windowSpans(c, k));
+  if (c.rowDress?.windows?.length) {
+    for (const w of rowWindowsOf(c)) out.push({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2, z0: w.z0, z1: w.z1 });
+    out.push(...windowSpans(c, -1));
+  } else {
+    for (let k = -1; k < c.layout.storeys; k++) out.push(...windowSpans(c, k));
+  }
   return out;
 }
 /** Whether any of `tris` runs onto a window's glass by more than GLASS_CUT_TOL_M both across and up (triangle bounds). */

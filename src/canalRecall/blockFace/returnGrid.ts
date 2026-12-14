@@ -44,8 +44,8 @@ import type { ReturnGroundStatement, ReturnUpperStatement, ReturnWallStatement }
 
 /** A return shorter than this (free span) is not painted: a corner chamfer or a jog. */
 export const RETURN_MIN_M = 3;
-/** A return is painted when a street or path centreline is this close in front of it, unblocked. */
-export const RETURN_STREET_M = 30;
+/** A return is painted when a street or path centreline (including across a canal) is this close in front of it, unblocked. */
+export const RETURN_STREET_M = 45;
 /** The bay pitch the front's window width asks for, clamped to this range (m). */
 export const RETURN_BAY_RANGE: readonly [number, number] = [2.2, 4.0];
 const PARTY_TOL_M = 0.12, PLANE_TOL_M = 0.15, SAMPLE_M = 0.25;
@@ -728,12 +728,15 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     let bays = Math.max(1, Math.round(spanM / want));
     if (spanM / bays > RETURN_BAY_RANGE[1]) bays++;
     else if (bays > 1 && spanM / bays < RETURN_BAY_RANGE[0] * 0.8) bays--;
-    // The upper storeys' read (round 53, `RETURN_UPPER_READS`): the grid paints only a return a panorama shows with windows,
-    // at the counted windows per storey where the read gives them; blank, unseen and unread returns stay plain wall.
+    // The upper storeys' read (round 53 + feedback 3b54d64d/181b51e6): an explicitly blank panorama read keeps the wall
+    // plain, while a windows read takes its counted bays; unseen (e.g. across a canal) and unread exposed street/canal
+    // flanks still get upper-storey windows so they do not render as blank brown brick. Copied residential ground stays
+    // gated on an explicit `windows` read so unread/unseen flanks do not invent ground doors.
     const upperOn = returnUpperReadsOn();
     const upperSt = upperOn ? (opts.upper?.find(u => u.street && u.street === seen.name) ?? opts.upper?.find(u => !u.street)) : undefined;
-    const upperRead = upperSt?.read ?? 'unread', drawUpper = !upperOn || upperRead === 'windows';
-    if (upperOn && drawUpper && upperSt?.perStorey) bays = upperSt.perStorey;
+    const upperRead = upperSt?.read ?? 'unread', drawUpper = !upperOn || upperRead !== 'blank';
+    const copyGroundOk = !upperOn || upperRead === 'windows';
+    if (upperOn && upperRead === 'windows' && upperSt?.perStorey) bays = upperSt.perStorey;
     const upperReport: ReturnEdgeReport['upper'] = upperOn ? { read: upperRead, ...(upperSt ? { pano: upperSt.evidence.pano } : {}), ...(upperSt?.perStorey ? { perStorey: upperSt.perStorey } : {}) } : undefined;
     const bayM = spanM / bays;
     const sv = WINDOW_GRID_STOREY_M / storeyM;
@@ -744,7 +747,7 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     // A stated ground for this return: the statement naming its street, else one naming none.
     const stated = pass5 ? (opts.ground?.find(g => g.street && g.street === seen.name) ?? opts.ground?.find(g => !g.street)) : undefined;
     // A copied ground needs a residential flank: a return read with windows (round 53); a stated ground draws anyway.
-    const groundPlan = pass5 && (stated || (drawUpper && opts.fronts?.length)) ? returnGroundPlan(group, facts, e, { sa, sb, y0, groundM: h[groundN - 1], la, d, nL, sOf, offOf, fronts: opts.fronts ?? [], bays, stated }) : null;
+    const groundPlan = pass5 && (stated || (copyGroundOk && opts.fronts?.length)) ? returnGroundPlan(group, facts, e, { sa, sb, y0, groundM: h[groundN - 1], la, d, nL, sOf, offOf, fronts: opts.fronts ?? [], bays, stated }) : null;
     const gBayM = groundPlan?.bayM ?? bayM;
     const yg0 = y0 - h[groundN - 1];
     // Clip the shell wall triangles of this plane: the upper rectangle to the grid, the ground bays to theirs.
