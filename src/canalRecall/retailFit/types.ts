@@ -48,6 +48,8 @@ export interface HostOpening {
   glassRecessM?: number;
   /** Whether host geometry already models 3D mullions/glazing bars in front of the glass plane. */
   hasHostMullions?: boolean;
+  /** True when the GLB builder explicitly tagged this glass as tenant/shop glass (`materialSlot: 'shop-glass'` or `canalhouseSurface: 'shop'`). */
+  isShopGlass?: boolean;
 }
 
 /** Universal Storefronts 2.0 custom-window aperture contract (aliases extended HostOpening). */
