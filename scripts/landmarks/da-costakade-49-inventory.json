@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "id": "da-costakade-49",
+  "pand": "0363100012077314",
+  "brief": "scripts/landmarks/da-costakade-49-brief.md",
+  "signature": [
+    "w02-292-window-shape-1",
+    "w02-292-balcony-ironwork-1",
+    "w01-112-window-shape-1"
+  ],
+  "walls": [
+    {
+      "tag": "w01-112",
+      "bearing": 112,
+      "lengthM": 68.8,
+      "centre": [
+        4.8720737,
+        52.371816
+      ],
+      "evidence": "photo",
+      "panoId": "b_20241211_0838_Track39_Sphere_00074",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "w01-112-window-shape-1",
+          "kind": "window-shape",
+          "description": "68.8 m Bilderdijkstraat postmodern red-brown brick facade with cream-stone window surrounds, stacked recessed arched loggias, and arched attic storey",
+          "where": "Bilderdijkstraat ESE front",
+          "approxSizeM": [
+            68.8,
+            20.3
+          ],
+          "plan": "modelled",
+          "seenIn": "Gemeente Amsterdam panorama undefined (undefined)"
+        }
+      ]
+    },
+    {
+      "tag": "w02-292",
+      "bearing": 292,
+      "lengthM": 55.5,
+      "centre": [
+        4.871074,
+        52.3717524
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-18_08-56-14_00935",
+      "capturedAt": "2025-06-18",
+      "checked": true,
+      "items": [
+        {
+          "id": "w02-292-window-shape-1",
+          "kind": "window-shape",
+          "description": "5-storey 1992 Charles Vandenhove postmodern red-brown brick canalfront (De Liefde) with cream-stone classically framed windows, recessed arched loggias, continuous 5th-storey semi-circular arched attic windows, and central stepped arched pediment crown",
+          "where": "Da Costakade WNW canalfront (55.5 m)",
+          "approxSizeM": [
+            55.5,
+            20.3
+          ],
+          "plan": "modelled",
+          "seenIn": "Gemeente Amsterdam panorama undefined (undefined)"
+        },
+        {
+          "id": "w02-292-balcony-ironwork-1",
+          "kind": "balcony-ironwork",
+          "description": "Recessed arched balcony loggias with curved dark-metal balustrades and wide arched ground-floor courtyard carriage portal",
+          "where": "Da Costakade loggia bays",
+          "approxSizeM": [
+            12,
+            14
+          ],
+          "plan": "modelled",
+          "seenIn": "Gemeente Amsterdam panorama undefined (undefined)"
+        }
+      ]
+    },
+    {
+      "tag": "w03-202",
+      "bearing": 202,
+      "lengthM": 24.1,
+      "centre": [
+        4.8713806,
+        52.371605
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w03-202-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w03-202 (undefined)",
+          "approxSizeM": [
+            24,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w04-22",
+      "bearing": 22,
+      "lengthM": 23.5,
+      "centre": [
+        4.8717446,
+        52.3719159
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-22-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w04-22 (undefined)",
+          "approxSizeM": [
+            24,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w05-202",
+      "bearing": 202,
+      "lengthM": 20.9,
+      "centre": [
+        4.871746,
+        52.3715627
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-03_08-35-58_00433",
+      "capturedAt": "2025-07-03",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-202-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w05-202 (undefined)",
+          "approxSizeM": [
+            21,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w06-112",
+      "bearing": 112,
+      "lengthM": 20.1,
+      "centre": [
+        4.8711621,
+        52.3715604
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-112-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w06-112 (undefined)",
+          "approxSizeM": [
+            20,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w07-292",
+      "bearing": 292,
+      "lengthM": 17.3,
+      "centre": [
+        4.8719516,
+        52.3719496
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-292-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w07-292 (undefined)",
+          "approxSizeM": [
+            17,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w08-21",
+      "bearing": 21,
+      "lengthM": 13.2,
+      "centre": [
+        4.8721681,
+        52.3721242
+      ],
+      "evidence": "photo",
+      "panoId": "b_20241211_0838_Track39_Sphere_00063",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-21-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w08-21 (undefined)",
+          "approxSizeM": [
+            13,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w09-290",
+      "bearing": 290,
+      "lengthM": 12.2,
+      "centre": [
+        4.8708919,
+        52.3714696
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-18_08-56-14_00942",
+      "capturedAt": "2025-06-18",
+      "checked": true,
+      "items": [
+        {
+          "id": "w09-290-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w09-290 (undefined)",
+          "approxSizeM": [
+            12,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w10-292",
+      "bearing": 292,
+      "lengthM": 8.9,
+      "centre": [
+        4.8720534,
+        52.3721076
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w10-292-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w10-292 (undefined)",
+          "approxSizeM": [
+            9,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w11-201",
+      "bearing": 201,
+      "lengthM": 7.2,
+      "centre": [
+        4.8719488,
+        52.3720335
+      ],
+      "evidence": "photo",
+      "panoId": "b_20241211_0838_Track39_Sphere_00074",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "w11-201-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w11-201 (undefined)",
+          "approxSizeM": [
+            7,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w12-21",
+      "bearing": 21,
+      "lengthM": 7.2,
+      "centre": [
+        4.8719801,
+        52.372082
+      ],
+      "evidence": "photo",
+      "panoId": "b_20241211_0838_Track39_Sphere_00064",
+      "capturedAt": "2024-12-11",
+      "checked": true,
+      "items": [
+        {
+          "id": "w12-21-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w12-21 (undefined)",
+          "approxSizeM": [
+            7,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w13-292",
+      "bearing": 292,
+      "lengthM": 6,
+      "centre": [
+        4.8715681,
+        52.3719293
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-06-18_08-56-14_00976",
+      "capturedAt": "2025-06-18",
+      "checked": true,
+      "items": [
+        {
+          "id": "w13-292-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w13-292 (undefined)",
+          "approxSizeM": [
+            6,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    },
+    {
+      "tag": "w14-292",
+      "bearing": 292,
+      "lengthM": 5.8,
+      "centre": [
+        4.8719151,
+        52.3720693
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w14-292-window-shape-1",
+          "kind": "window-shape",
+          "description": "Postmodern 1992 red-brown brick courtyard or return facade with cream-stone framed windows and recessed loggia balconies",
+          "where": "wall w14-292 (undefined)",
+          "approxSizeM": [
+            6,
+            17.8
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    }
+  ]
+}

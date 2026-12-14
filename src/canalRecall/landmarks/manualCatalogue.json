@@ -278825,5 +278825,51 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free flat-colour geometry on exact 16-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions and SPORTCITY storefront signage (CC BY 4.0)."
     }
+  },
+  {
+    "id": "da-costakade-49",
+    "name": "De Liefde (Da Costakade 49-85)",
+    "modelUrl": "./models/da-costakade-49.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012077314"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87161318,
+        52.37180352
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 96,
+      "widthMetres": 81
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 25.4,
+    "bagYear": 1992,
+    "surveyed": {
+      "anchor": [
+        4.87161318,
+        52.37180352
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012077314 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/da-costakade-49-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "brick": "#844b3d",
+      "stone": "#dcd7c8",
+      "slate": "#3c434a",
+      "concrete": "#8f928e",
+      "glass": "#405c6c",
+      "dark": "#25292e"
+    },
+    "attribution": {
+      "title": "De Liefde (Da Costakade 49-85 / Bilderdijkstraat, Charles Vandenhove 1992)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012077314",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on exact 26-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
   }
 ]
