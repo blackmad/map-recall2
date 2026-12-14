@@ -1669,7 +1669,8 @@
         "sourceHash": "d31693c109f93a16",
         "buildVersion": 6,
         "bytes": 27616,
-        "triangles": 1315
+        "triangles": 1315,
+        "cap": 600
       }
     },
     "bimhuis-in-amsterdam-the-netherlands": {
@@ -8199,16 +8200,16 @@
       "lod1": {
         "sourceHash": "61f392d3479c616f",
         "buildVersion": 2,
-        "bytes": 59696,
-        "triangles": 2582,
-        "lod1SourceHash": "61f392d3479c616f"
+        "bytes": 48524,
+        "triangles": 2924,
+        "lod1SourceHash": "52d3c2299be77259"
       },
       "lod2": {
         "sourceHash": "61f392d3479c616f",
         "buildVersion": 6,
         "bytes": 23716,
         "triangles": 1490,
-        "lod1SourceHash": "61f392d3479c616f"
+        "lod1SourceHash": "52d3c2299be77259"
       }
     },
     "dominicuskerk": {
@@ -8296,16 +8297,16 @@
       "bytes": 71592,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9208a4591318d8e9",
+        "sourceHash": "2cd849d7135c2a0e",
         "buildVersion": 2,
-        "bytes": 47304,
-        "triangles": 2376
+        "bytes": 26908,
+        "triangles": 960
       },
       "lod2": {
-        "sourceHash": "9208a4591318d8e9",
+        "sourceHash": "2cd849d7135c2a0e",
         "buildVersion": 6,
-        "bytes": 9528,
-        "triangles": 384
+        "bytes": 7072,
+        "triangles": 212
       }
     },
     "vredeskerk": {
@@ -9569,16 +9570,16 @@
       "lod1": {
         "sourceHash": "c18d6bd1c3587ccc",
         "buildVersion": 2,
-        "bytes": 67124,
-        "triangles": 2598,
-        "lod1SourceHash": "dc705a97405b41e0"
+        "bytes": 51308,
+        "triangles": 2619,
+        "lod1SourceHash": "d2af22de8199d63b"
       },
       "lod2": {
         "sourceHash": "c18d6bd1c3587ccc",
         "buildVersion": 6,
-        "bytes": 6592,
-        "triangles": 161,
-        "lod1SourceHash": "dc705a97405b41e0"
+        "bytes": 7424,
+        "triangles": 194,
+        "lod1SourceHash": "d2af22de8199d63b"
       }
     },
     "haarlemmermeerstation": {
@@ -11211,9 +11212,16 @@
       "lod2": {
         "sourceHash": "9a78d7e0e7bf9cca",
         "buildVersion": 6,
-        "bytes": 4172,
-        "triangles": 69,
-        "lod1SourceHash": "7b01f050efc44c91"
+        "bytes": 5720,
+        "triangles": 141,
+        "lod1SourceHash": "24e4c652d7cdd3b2"
+      },
+      "lod1": {
+        "sourceHash": "9a78d7e0e7bf9cca",
+        "buildVersion": 2,
+        "bytes": 31956,
+        "triangles": 1421,
+        "lod1SourceHash": "24e4c652d7cdd3b2"
       }
     },
     "hemp-gallery": {
@@ -11288,16 +11296,16 @@
       "lod1": {
         "sourceHash": "2af7bc5cc7ff7bd3",
         "buildVersion": 2,
-        "bytes": 55388,
-        "triangles": 1863,
-        "lod1SourceHash": "ec07b5e45db00b90"
+        "bytes": 44088,
+        "triangles": 2139,
+        "lod1SourceHash": "32c4b47ae1eabefc"
       },
       "lod2": {
         "sourceHash": "2af7bc5cc7ff7bd3",
         "buildVersion": 6,
-        "bytes": 6132,
-        "triangles": 178,
-        "lod1SourceHash": "ec07b5e45db00b90"
+        "bytes": 6564,
+        "triangles": 218,
+        "lod1SourceHash": "32c4b47ae1eabefc"
       }
     },
     "madame-tussauds": {
@@ -11372,16 +11380,16 @@
       "lod1": {
         "sourceHash": "8d16f23d246dd220",
         "buildVersion": 2,
-        "bytes": 59128,
-        "triangles": 2472,
-        "lod1SourceHash": "8c043f2e8edd34f7"
+        "bytes": 49660,
+        "triangles": 2857,
+        "lod1SourceHash": "42e701da9501a422"
       },
       "lod2": {
         "sourceHash": "8d16f23d246dd220",
         "buildVersion": 6,
-        "bytes": 12724,
-        "triangles": 707,
-        "lod1SourceHash": "8c043f2e8edd34f7"
+        "bytes": 12612,
+        "triangles": 700,
+        "lod1SourceHash": "42e701da9501a422"
       }
     },
     "amsterdam-dungeon": {
@@ -318937,7 +318945,21 @@
       },
       "triangles": 20195,
       "bytes": 269644,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4e73140dc6c9a66e",
+        "buildVersion": 3,
+        "bytes": 113164,
+        "triangles": 7527,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "4e73140dc6c9a66e",
+        "buildVersion": 6,
+        "bytes": 11764,
+        "triangles": 381,
+        "cap": 400
+      }
     },
     "kinkerstraat-227": {
       "id": "kinkerstraat-227",
@@ -319589,7 +319611,20 @@
       },
       "triangles": 14027,
       "bytes": 194424,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "0374ff69b37381b1",
+        "buildVersion": 2,
+        "bytes": 81056,
+        "triangles": 4802
+      },
+      "lod2": {
+        "sourceHash": "0374ff69b37381b1",
+        "buildVersion": 6,
+        "bytes": 12228,
+        "triangles": 385,
+        "cap": 400
+      }
     },
     "kinkerstraat-109": {
       "id": "kinkerstraat-109",
@@ -320253,7 +320288,20 @@
       },
       "triangles": 15686,
       "bytes": 213836,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "b59762d303b6820f",
+        "buildVersion": 2,
+        "bytes": 83484,
+        "triangles": 5093
+      },
+      "lod2": {
+        "sourceHash": "b59762d303b6820f",
+        "buildVersion": 6,
+        "bytes": 14732,
+        "triangles": 513,
+        "cap": 400
+      }
     },
     "kinkerstraat-173": {
       "id": "kinkerstraat-173",
@@ -320762,7 +320810,20 @@
       },
       "triangles": 14721,
       "bytes": 204824,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "1db5ccac3fd0c8f4",
+        "buildVersion": 2,
+        "bytes": 76944,
+        "triangles": 4892
+      },
+      "lod2": {
+        "sourceHash": "1db5ccac3fd0c8f4",
+        "buildVersion": 6,
+        "bytes": 11688,
+        "triangles": 383,
+        "cap": 400
+      }
     },
     "kinkerstraat-49-63": {
       "id": "kinkerstraat-49-63",
@@ -321195,7 +321256,20 @@
       },
       "triangles": 13858,
       "bytes": 200396,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "10a9a66e040d0bb5",
+        "buildVersion": 2,
+        "bytes": 70908,
+        "triangles": 4173
+      },
+      "lod2": {
+        "sourceHash": "10a9a66e040d0bb5",
+        "buildVersion": 6,
+        "bytes": 12764,
+        "triangles": 399,
+        "cap": 400
+      }
     },
     "kinkerstraat-65-87": {
       "id": "kinkerstraat-65-87",
@@ -321625,7 +321699,20 @@
       },
       "triangles": 10798,
       "bytes": 157956,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "cb9348d735151830",
+        "buildVersion": 2,
+        "bytes": 67348,
+        "triangles": 3845
+      },
+      "lod2": {
+        "sourceHash": "cb9348d735151830",
+        "buildVersion": 6,
+        "bytes": 12040,
+        "triangles": 398,
+        "cap": 400
+      }
     },
     "kinkerstraat-31-49": {
       "id": "kinkerstraat-31-49",
@@ -322014,7 +322101,20 @@
       },
       "triangles": 10298,
       "bytes": 147900,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a0bfe2ecbdddbe0e",
+        "buildVersion": 2,
+        "bytes": 66532,
+        "triangles": 3957
+      },
+      "lod2": {
+        "sourceHash": "a0bfe2ecbdddbe0e",
+        "buildVersion": 6,
+        "bytes": 11824,
+        "triangles": 400,
+        "cap": 400
+      }
     },
     "kinkerstraat-315-359": {
       "id": "kinkerstraat-315-359",
@@ -323564,7 +323664,21 @@
       },
       "triangles": 23366,
       "bytes": 313516,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "1ffcf57d633fb1e4",
+        "buildVersion": 3,
+        "bytes": 143836,
+        "triangles": 9829,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "1ffcf57d633fb1e4",
+        "buildVersion": 6,
+        "bytes": 11480,
+        "triangles": 396,
+        "cap": 400
+      }
     },
     "kinkerstraat-142-178": {
       "id": "kinkerstraat-142-178",
@@ -324023,7 +324137,20 @@
       },
       "triangles": 13805,
       "bytes": 192892,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e243935a40c03a25",
+        "buildVersion": 2,
+        "bytes": 74916,
+        "triangles": 4548
+      },
+      "lod2": {
+        "sourceHash": "e243935a40c03a25",
+        "buildVersion": 6,
+        "bytes": 12272,
+        "triangles": 400,
+        "cap": 400
+      }
     },
     "kinkerstraat-334-374": {
       "id": "kinkerstraat-334-374",
@@ -324631,7 +324758,20 @@
       },
       "triangles": 18353,
       "bytes": 249296,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "dec394513c44a847",
+        "buildVersion": 2,
+        "bytes": 84628,
+        "triangles": 5446
+      },
+      "lod2": {
+        "sourceHash": "dec394513c44a847",
+        "buildVersion": 6,
+        "bytes": 11632,
+        "triangles": 397,
+        "cap": 400
+      }
     },
     "kinkerstraat-288-332": {
       "id": "kinkerstraat-288-332",
@@ -325183,7 +325323,20 @@
       },
       "triangles": 16645,
       "bytes": 229404,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a1d8aed92e519381",
+        "buildVersion": 2,
+        "bytes": 76792,
+        "triangles": 4996
+      },
+      "lod2": {
+        "sourceHash": "a1d8aed92e519381",
+        "buildVersion": 6,
+        "bytes": 11832,
+        "triangles": 400,
+        "cap": 400
+      }
     },
     "kinkerstraat-244-286": {
       "id": "kinkerstraat-244-286",
@@ -325692,7 +325845,20 @@
       },
       "triangles": 15732,
       "bytes": 218596,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e8978241893b146a",
+        "buildVersion": 2,
+        "bytes": 82376,
+        "triangles": 5236
+      },
+      "lod2": {
+        "sourceHash": "e8978241893b146a",
+        "buildVersion": 6,
+        "bytes": 11752,
+        "triangles": 389,
+        "cap": 400
+      }
     },
     "kinkerstraat-363-371": {
       "id": "kinkerstraat-363-371",
@@ -325899,7 +326065,20 @@
       },
       "triangles": 5384,
       "bytes": 85144,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "bfc99c4b2daf33b8",
+        "buildVersion": 2,
+        "bytes": 38632,
+        "triangles": 2129
+      },
+      "lod2": {
+        "sourceHash": "bfc99c4b2daf33b8",
+        "buildVersion": 6,
+        "bytes": 10900,
+        "triangles": 396,
+        "cap": 400
+      }
     },
     "kinkerstraat-120-140": {
       "id": "kinkerstraat-120-140",
@@ -326990,7 +327169,20 @@
       },
       "triangles": 8096,
       "bytes": 120828,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "93a4913d9da99c06",
+        "buildVersion": 2,
+        "bytes": 55280,
+        "triangles": 3207
+      },
+      "lod2": {
+        "sourceHash": "93a4913d9da99c06",
+        "buildVersion": 6,
+        "bytes": 10996,
+        "triangles": 399,
+        "cap": 400
+      }
     },
     "kinkerstraat-140": {
       "id": "kinkerstraat-140",
@@ -327100,7 +327292,13 @@
       },
       "triangles": 2080,
       "bytes": 37932,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "1571e5cea0575c79",
+        "buildVersion": 6,
+        "bytes": 9696,
+        "triangles": 339
+      }
     },
     "kinkerstraat-182-184": {
       "id": "kinkerstraat-182-184",
@@ -327233,7 +327431,19 @@
       },
       "triangles": 3436,
       "bytes": 55256,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "14078fc585ad50bc",
+        "buildVersion": 2,
+        "bytes": 30584,
+        "triangles": 1481
+      },
+      "lod2": {
+        "sourceHash": "14078fc585ad50bc",
+        "buildVersion": 6,
+        "bytes": 13544,
+        "triangles": 567
+      }
     },
     "kinkerstraat-186-202": {
       "id": "kinkerstraat-186-202",
@@ -327538,7 +327748,20 @@
       },
       "triangles": 8403,
       "bytes": 125808,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "42d7f3411ab2a6e2",
+        "buildVersion": 2,
+        "bytes": 53716,
+        "triangles": 3033
+      },
+      "lod2": {
+        "sourceHash": "42d7f3411ab2a6e2",
+        "buildVersion": 6,
+        "bytes": 11636,
+        "triangles": 400,
+        "cap": 400
+      }
     },
     "kinkerstraat-382": {
       "id": "kinkerstraat-382",
@@ -327660,7 +327883,13 @@
       },
       "triangles": 219,
       "bytes": 9212,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "e65efdfa668bfdb9",
+        "buildVersion": 6,
+        "bytes": 4016,
+        "triangles": 47
+      }
     },
     "kinkerstraat-386-392": {
       "id": "kinkerstraat-386-392",
@@ -327870,7 +328099,20 @@
       },
       "triangles": 5402,
       "bytes": 86020,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ab2a4b65cdff6032",
+        "buildVersion": 2,
+        "bytes": 42048,
+        "triangles": 2162
+      },
+      "lod2": {
+        "sourceHash": "ab2a4b65cdff6032",
+        "buildVersion": 6,
+        "bytes": 11064,
+        "triangles": 399,
+        "cap": 400
+      }
     }
   }
 }
