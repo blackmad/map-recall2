@@ -45,8 +45,8 @@ import type { HeightFn, Vec2 } from './surface.js';
 import type { RailKind, RailPlatform, RailWay } from './railTracks.js';
 import { isMasonryViaduct } from './railBridge.js';
 
-/** Minimum slab-top clearance (metres over relief) for 19th-century brick-arch viaducts (`railBridge.ts` MASONRY_VIADUCT_BOXES) so soffits clear under-viaduct retail and street underpasses. */
-export const MASONRY_VIADUCT_MIN_DECK_CLEAR_M = 6.0;
+/** Minimum slab-top elevation (metres above scene datum) for 19th-century brick-arch viaducts (`railBridge.ts` MASONRY_VIADUCT_BOXES) so soffits clear under-viaduct retail and street underpasses. */
+export const MASONRY_VIADUCT_MIN_Z = 6.5;
 
 /**
  * Steepest grade per kind (rise over run), a little over practice so a measured ramp (a tunnel cut's floor) is never
@@ -177,7 +177,10 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
   // Beside a platform the land across the bed is the platform's top (where AHN has it): the centre's relief only.
   for (let i = 0; i < N; i++) if (!fixed[i] && !(under[i] && !onBridge[i])) h0[i] = Math.max(h0[i], hc[i]);
   const env = new Float64Array(N).fill(-Infinity), heap = new Heap();
-  for (let i = 0; i < N; i++) if (onGround[i]) { env[i] = h0[i]; heap.push(h0[i], i); }
+  for (let i = 0; i < N; i++) if (onGround[i]) {
+    const v = onBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? Math.max(h0[i], MASONRY_VIADUCT_MIN_Z) : h0[i];
+    env[i] = v; heap.push(v, i);
+  }
   let maxLift = 0;
   while (heap.size) {
     const [v, i] = heap.pop();
@@ -216,7 +219,7 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
       }
       for (let j = 0; j < members.length; j++) if (d[j] < Infinity) { const w = 1 / Math.max(d[j], 1e-3); wsum[j] += w; zsum[j] += w * z[a]; }
     }
-    const floorZ = (i: number) => (onBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? h0[i] + MASONRY_VIADUCT_MIN_DECK_CLEAR_M : h0[i]);
+    const floorZ = (i: number) => (onBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? Math.max(h0[i], MASONRY_VIADUCT_MIN_Z) : h0[i]);
     const free = members.filter(i => !isAnchor.has(i));
     for (const i of free) { const j = local.get(i)!; z[i] = Math.max(floorZ(i), wsum[j] > 0 ? zsum[j] / wsum[j] : h0[i]); }
     for (let it = 0; it < HARMONIC_ITERATIONS; it++) {
