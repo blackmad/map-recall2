@@ -127,10 +127,10 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   vec3 T = normalize(cross(B, N));
 
   // Analytical ray-box intersection against a virtual 3D room [0,1] x [0,1] x [0, roomDepth]
-#ifdef SHOP_PANE_FILL
+#if defined(SHOP_PANE_FILL) && !defined(CITY_SLOT)
   float roomDepth = 0.5; // shopCellRooms.ts PANE_FILL_ROOM_DEPTH (?paneFill)
 #else
-  float roomDepth = 1.35;
+  float roomDepth = 1.25;
 #endif
   vec2 clampedUv = clamp(uv, vec2(0.002), vec2(0.998));
   float dx = dot(V, T) / aspect;
@@ -175,20 +175,30 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
     roomCol *= mix(0.74, 1.0, cornerAo);
   }
 
-  // Mid-depth (z = 0.42 * roomDepth) hanging pendant lamps only (no floating mid-room partition planes)
+  // Mid-depth (z = 0.42 * roomDepth) hanging pendant lamps + trade-specific mid-plane silhouette (masks.r)
   float midEm = 0.0;
   float tMid = (0.42 * roomDepth) / dz;
   if (tMid < tHit) {
     vec2 mp = clampedUv + vec2(dx, dy) * tMid;
+    if (mp.x >= 0.0 && mp.x <= 1.0 && mp.y >= 0.0 && mp.y <= 1.0) {
+      float mTxU = fract(mp.x) * hTiles;
+      float mTxF = fract(mTxU);
+      float midTiledX = hTiles > 1.0 ? (mod(floor(mTxU), 2.0) < 0.5 ? mTxF : 1.0 - mTxF) : mp.x;
+      vec2 midUv = vec2(0.01 + midTiledX * 0.48, 0.01 + mp.y * 0.98);
+      float midSil = texture(masks, vec3(cellOrg + midUv * 0.5, layer)).r;
+      if (midSil > 0.08) {
+        roomCol = mix(roomCol, roomCol * 0.24 + vec3(0.05, 0.04, 0.035), smoothstep(0.08, 0.55, midSil) * 0.88);
+      }
+    }
     if (mp.y > 0.72 && mp.y < 0.98) {
       float lampCount = max(2.0, floor(aspect * 0.9 + 0.5));
       float lx = abs(fract(mp.x * lampCount) - 0.5) / lampCount * aspect;
       float cord = smoothstep(0.012, 0.004, lx) * step(0.81, mp.y);
-      float shade = smoothstep(0.068, 0.045, length(vec2(lx, (mp.y - 0.78) * 1.4)));
-      float bulb = smoothstep(0.048, 0.012, length(vec2(lx, (mp.y - 0.76) * 1.3))) * warmth;
-      roomCol = mix(roomCol, vec3(0.14, 0.13, 0.12), max(cord, shade) * 0.50);
-      roomCol += vec3(1.0, 0.90, 0.70) * bulb * 0.42;
-      midEm = bulb * 0.45;
+      float shade = smoothstep(0.075, 0.048, length(vec2(lx, (mp.y - 0.78) * 1.4)));
+      float bulb = smoothstep(0.052, 0.014, length(vec2(lx, (mp.y - 0.76) * 1.3))) * warmth;
+      roomCol = mix(roomCol, vec3(0.14, 0.13, 0.12), max(cord, shade) * 0.60);
+      roomCol += vec3(1.0, 0.90, 0.70) * bulb * 0.55;
+      midEm = bulb * 0.60;
     }
   }
 
