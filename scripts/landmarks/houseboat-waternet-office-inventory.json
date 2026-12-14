@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-waternet-office",
+  "pand": "w280614828",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 22.5,
+      "lengthM": 24.5,
+      "centre": [
+        4.9000345,
+        52.4018745
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Floating Waternet workspace in Buiksloterham designed by Attika Architekten, with pre-rusted Corten steel cladding, thatched facade and concrete caissons.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            24.5,
+            5.8
+          ],
+          "plan": "modelled",
+          "seenIn": "https://archello.com/project/waternet-floating-office"
+        }
+      ]
+    }
+  ]
+}

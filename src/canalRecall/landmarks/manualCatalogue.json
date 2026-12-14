@@ -278825,5 +278825,3099 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free flat-colour geometry on exact 16-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions and SPORTCITY storefront signage (CC BY 4.0)."
     }
+  },
+  {
+    "id": "da-costakade-49",
+    "name": "De Liefde (Da Costakade 49-85)",
+    "modelUrl": "./models/da-costakade-49.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012077314"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87161318,
+        52.37180352
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 96,
+      "widthMetres": 81
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 25.4,
+    "bagYear": 1992,
+    "surveyed": {
+      "anchor": [
+        4.87161318,
+        52.37180352
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012077314 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/da-costakade-49-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "brick": "#844b3d",
+      "stone": "#dcd7c8",
+      "slate": "#3c434a",
+      "concrete": "#8f928e",
+      "glass": "#405c6c",
+      "dark": "#25292e"
+    },
+    "attribution": {
+      "title": "De Liefde (Da Costakade 49-85 / Bilderdijkstraat, Charles Vandenhove 1992)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012077314",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on exact 26-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+    }
+  },
+  {
+    "id": "houseboat-mondrian-bilderdijk",
+    "name": "Mondrian Houseboat (Bilderdijkgracht)",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-mondrian-bilderdijk",
+    "modelUrl": "./models/houseboat-mondrian-bilderdijk.glb",
+    "suppressOsmIds": [
+      "w276372361"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.871597,
+        52.365484
+      ],
+      "headingDegrees": 152.3,
+      "lengthMetres": 19.6,
+      "widthMetres": 5.66
+    },
+    "surveyed": {
+      "anchor": [
+        4.871597,
+        52.365484
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w276372361; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#d42b23",
+      "blue": "#1f4fa3",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Mondrian Houseboat (Bilderdijkgracht)",
+      "author": "Map Recall",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Houseboats_in_Amsterdam",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w276372361 outline: Bilderdijkgracht ark painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black)."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.871609,
+            52.365413
+          ],
+          [
+            4.871523,
+            52.365527
+          ],
+          [
+            4.87152,
+            52.36556
+          ],
+          [
+            4.87155,
+            52.365567
+          ],
+          [
+            4.871593,
+            52.365542
+          ],
+          [
+            4.871671,
+            52.36543
+          ],
+          [
+            4.871673,
+            52.365427
+          ],
+          [
+            4.871674,
+            52.365423
+          ],
+          [
+            4.871674,
+            52.36542
+          ],
+          [
+            4.871673,
+            52.365416
+          ],
+          [
+            4.871671,
+            52.365413
+          ],
+          [
+            4.871668,
+            52.36541
+          ],
+          [
+            4.871664,
+            52.365407
+          ],
+          [
+            4.871659,
+            52.365405
+          ],
+          [
+            4.871654,
+            52.365403
+          ],
+          [
+            4.871649,
+            52.365402
+          ],
+          [
+            4.871643,
+            52.365401
+          ],
+          [
+            4.871637,
+            52.365401
+          ],
+          [
+            4.871631,
+            52.365402
+          ],
+          [
+            4.871626,
+            52.365403
+          ],
+          [
+            4.871621,
+            52.365405
+          ],
+          [
+            4.871616,
+            52.365407
+          ],
+          [
+            4.871612,
+            52.36541
+          ],
+          [
+            4.871609,
+            52.365413
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-car-roof",
+    "name": "Amstel Car-on-Roof Houseboat",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-car-roof",
+    "modelUrl": "./models/houseboat-car-roof.glb",
+    "suppressOsmIds": [
+      "w279859427"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9167215,
+        52.333054
+      ],
+      "headingDegrees": 138.7,
+      "lengthMetres": 24.43,
+      "widthMetres": 15.03
+    },
+    "surveyed": {
+      "anchor": [
+        4.9167215,
+        52.333054
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w279859427; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Amstel Car-on-Roof Houseboat",
+      "author": "Map Recall",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houseboat_with_car_atop.jpg",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w279859427 outline: Famous Amstel River houseboat along Korte Ouderkerkerdijk with a vintage black 1959 Buick Electra 225 mounted on its roof."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.916603,
+            52.333137
+          ],
+          [
+            4.916712,
+            52.333164
+          ],
+          [
+            4.91684,
+            52.332971
+          ],
+          [
+            4.916732,
+            52.332944
+          ],
+          [
+            4.916603,
+            52.333137
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-poezenboot",
+    "name": "De Poezenboot (The Catboat)",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-poezenboot",
+    "modelUrl": "./models/houseboat-poezenboot.glb",
+    "suppressOsmIds": [
+      "w266620719"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.893109,
+        52.3781325
+      ],
+      "headingDegrees": 49.7,
+      "lengthMetres": 16.75,
+      "widthMetres": 9.19
+    },
+    "surveyed": {
+      "anchor": [
+        4.893109,
+        52.3781325
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w266620719; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "De Poezenboot (The Catboat)",
+      "author": "Map Recall",
+      "sourceUrl": "https://depoezenboot.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w266620719 outline: World-famous floating cat sanctuary moored on the Singel, with a fenced outdoor cat veranda and green timber cabin."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.893015,
+            52.378083
+          ],
+          [
+            4.893073,
+            52.37806
+          ],
+          [
+            4.893203,
+            52.378181
+          ],
+          [
+            4.893142,
+            52.378205
+          ],
+          [
+            4.893015,
+            52.378083
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-botel",
+    "name": "Botel Amsterdam",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-botel",
+    "modelUrl": "./models/houseboat-botel.glb",
+    "suppressOsmIds": [
+      "w171606064"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.889531,
+        52.4007435
+      ],
+      "headingDegrees": 43.6,
+      "lengthMetres": 110.51,
+      "widthMetres": 22.31
+    },
+    "surveyed": {
+      "anchor": [
+        4.889531,
+        52.4007435
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w171606064; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Botel Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.amsterdam.info/hotels/botel/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w171606064 outline: Giant four-deck floating hotel ship moored at NDSM-pier in Amsterdam-Noord."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.889106,
+            52.40032
+          ],
+          [
+            4.88897,
+            52.400383
+          ],
+          [
+            4.88935,
+            52.400682
+          ],
+          [
+            4.889965,
+            52.401167
+          ],
+          [
+            4.890092,
+            52.401107
+          ],
+          [
+            4.889106,
+            52.40032
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-kapitein-anna",
+    "name": "Kapitein Anna (Paddle Steamer)",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-kapitein-anna",
+    "modelUrl": "./models/houseboat-kapitein-anna.glb",
+    "suppressOsmIds": [
+      "w171606950"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8885325,
+        52.4000735
+      ],
+      "headingDegrees": 37.2,
+      "lengthMetres": 65.37,
+      "widthMetres": 11.85
+    },
+    "surveyed": {
+      "anchor": [
+        4.8885325,
+        52.4000735
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w171606950; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Kapitein Anna (Paddle Steamer)",
+      "author": "Map Recall",
+      "sourceUrl": "https://kapiteinanna.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w171606950 outline: Historic 1911 steam paddle vessel (formerly Kapitein Kok) moored at NDSM-pier with side paddle boxes and tall funnel."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.888803,
+            52.400203
+          ],
+          [
+            4.888419,
+            52.399903
+          ],
+          [
+            4.888324,
+            52.39985
+          ],
+          [
+            4.888316,
+            52.399847
+          ],
+          [
+            4.888308,
+            52.399844
+          ],
+          [
+            4.8883,
+            52.399842
+          ],
+          [
+            4.888292,
+            52.39984
+          ],
+          [
+            4.888283,
+            52.399839
+          ],
+          [
+            4.888265,
+            52.399838
+          ],
+          [
+            4.888256,
+            52.399838
+          ],
+          [
+            4.888222,
+            52.399855
+          ],
+          [
+            4.88822,
+            52.399862
+          ],
+          [
+            4.88822,
+            52.399869
+          ],
+          [
+            4.88822,
+            52.399876
+          ],
+          [
+            4.888221,
+            52.399883
+          ],
+          [
+            4.888223,
+            52.39989
+          ],
+          [
+            4.888226,
+            52.399896
+          ],
+          [
+            4.888229,
+            52.399903
+          ],
+          [
+            4.888234,
+            52.399909
+          ],
+          [
+            4.888239,
+            52.399915
+          ],
+          [
+            4.888289,
+            52.399964
+          ],
+          [
+            4.88867,
+            52.400265
+          ],
+          [
+            4.888681,
+            52.400271
+          ],
+          [
+            4.888693,
+            52.400278
+          ],
+          [
+            4.888705,
+            52.400283
+          ],
+          [
+            4.888718,
+            52.400289
+          ],
+          [
+            4.888732,
+            52.400293
+          ],
+          [
+            4.888746,
+            52.400297
+          ],
+          [
+            4.888761,
+            52.400301
+          ],
+          [
+            4.888776,
+            52.400304
+          ],
+          [
+            4.888791,
+            52.400306
+          ],
+          [
+            4.888807,
+            52.400307
+          ],
+          [
+            4.888822,
+            52.400308
+          ],
+          [
+            4.888838,
+            52.400309
+          ],
+          [
+            4.888841,
+            52.4003
+          ],
+          [
+            4.888844,
+            52.400292
+          ],
+          [
+            4.888845,
+            52.400283
+          ],
+          [
+            4.888845,
+            52.400275
+          ],
+          [
+            4.888845,
+            52.400266
+          ],
+          [
+            4.888843,
+            52.400258
+          ],
+          [
+            4.88884,
+            52.400249
+          ],
+          [
+            4.888836,
+            52.400241
+          ],
+          [
+            4.888832,
+            52.400233
+          ],
+          [
+            4.888826,
+            52.400225
+          ],
+          [
+            4.888819,
+            52.400217
+          ],
+          [
+            4.888812,
+            52.40021
+          ],
+          [
+            4.888803,
+            52.400203
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-veronica",
+    "name": "Veronica (Radio Ship)",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-veronica",
+    "modelUrl": "./models/houseboat-veronica.glb",
+    "suppressOsmIds": [
+      "w183590838"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8902185,
+        52.4013785
+      ],
+      "headingDegrees": 216.8,
+      "lengthMetres": 47.62,
+      "widthMetres": 7.84
+    },
+    "surveyed": {
+      "anchor": [
+        4.8902185,
+        52.4013785
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w183590838; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Veronica (Radio Ship)",
+      "author": "Map Recall",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Radio_Veronica",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w183590838 outline: Legendary former offshore pirate radio broadcast ship moored at NDSM-pier with red/white/blue livery and tall radio mast."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.890306,
+            52.401505
+          ],
+          [
+            4.890362,
+            52.401535
+          ],
+          [
+            4.890425,
+            52.401551
+          ],
+          [
+            4.890432,
+            52.401512
+          ],
+          [
+            4.890401,
+            52.401465
+          ],
+          [
+            4.890134,
+            52.40126
+          ],
+          [
+            4.890126,
+            52.401253
+          ],
+          [
+            4.890116,
+            52.401246
+          ],
+          [
+            4.890106,
+            52.401239
+          ],
+          [
+            4.890095,
+            52.401234
+          ],
+          [
+            4.890084,
+            52.401228
+          ],
+          [
+            4.890072,
+            52.401223
+          ],
+          [
+            4.890059,
+            52.401218
+          ],
+          [
+            4.890046,
+            52.401214
+          ],
+          [
+            4.890033,
+            52.401211
+          ],
+          [
+            4.890019,
+            52.401208
+          ],
+          [
+            4.890005,
+            52.401206
+          ],
+          [
+            4.890006,
+            52.401215
+          ],
+          [
+            4.890007,
+            52.401225
+          ],
+          [
+            4.89001,
+            52.401235
+          ],
+          [
+            4.890013,
+            52.401245
+          ],
+          [
+            4.890018,
+            52.401254
+          ],
+          [
+            4.890023,
+            52.401264
+          ],
+          [
+            4.890029,
+            52.401273
+          ],
+          [
+            4.890037,
+            52.401282
+          ],
+          [
+            4.890045,
+            52.401291
+          ],
+          [
+            4.890306,
+            52.401505
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-bonte-zwaan",
+    "name": "De Bonte Zwaan",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-bonte-zwaan",
+    "modelUrl": "./models/houseboat-bonte-zwaan.glb",
+    "suppressOsmIds": [
+      "w96706553"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.880298,
+        52.3967945
+      ],
+      "headingDegrees": 73,
+      "lengthMetres": 50,
+      "widthMetres": 36.13
+    },
+    "surveyed": {
+      "anchor": [
+        4.880298,
+        52.3967945
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w96706553; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "De Bonte Zwaan",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.debontezwaan.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w96706553 outline: Large two-storey floating creative studio hub at Haparandadam, converted from Amsterdam's former skipper's exchange."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.880135,
+            52.396593
+          ],
+          [
+            4.880131,
+            52.396596
+          ],
+          [
+            4.880068,
+            52.396641
+          ],
+          [
+            4.880062,
+            52.396645
+          ],
+          [
+            4.880057,
+            52.396649
+          ],
+          [
+            4.880037,
+            52.396663
+          ],
+          [
+            4.880005,
+            52.396686
+          ],
+          [
+            4.879946,
+            52.396729
+          ],
+          [
+            4.880462,
+            52.396996
+          ],
+          [
+            4.880523,
+            52.396952
+          ],
+          [
+            4.880542,
+            52.396962
+          ],
+          [
+            4.880604,
+            52.396917
+          ],
+          [
+            4.880585,
+            52.396907
+          ],
+          [
+            4.88065,
+            52.396861
+          ],
+          [
+            4.880628,
+            52.396849
+          ],
+          [
+            4.880625,
+            52.396852
+          ],
+          [
+            4.880613,
+            52.396846
+          ],
+          [
+            4.880602,
+            52.39684
+          ],
+          [
+            4.880606,
+            52.396838
+          ],
+          [
+            4.880337,
+            52.396698
+          ],
+          [
+            4.880334,
+            52.3967
+          ],
+          [
+            4.880323,
+            52.396695
+          ],
+          [
+            4.880311,
+            52.396688
+          ],
+          [
+            4.880314,
+            52.396686
+          ],
+          [
+            4.880135,
+            52.396593
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-gewoonboot",
+    "name": "geWoonboot",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-gewoonboot",
+    "modelUrl": "./models/houseboat-gewoonboot.glb",
+    "suppressOsmIds": [
+      "w171838944"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.896899,
+        52.399156
+      ],
+      "headingDegrees": 56.7,
+      "lengthMetres": 20.96,
+      "widthMetres": 12.58
+    },
+    "surveyed": {
+      "anchor": [
+        4.896899,
+        52.399156
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w171838944; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "geWoonboot",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.gewoonboot.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w171838944 outline: Off-grid sustainable floating meeting venue at NDSM with cedar-timber cladding, solar array and green roof."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.89677,
+            52.399104
+          ],
+          [
+            4.896951,
+            52.399245
+          ],
+          [
+            4.897028,
+            52.399208
+          ],
+          [
+            4.896847,
+            52.399067
+          ],
+          [
+            4.89677,
+            52.399104
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-lightship",
+    "name": "Lightship Amsterdam (LV12)",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-lightship",
+    "modelUrl": "./models/houseboat-lightship.glb",
+    "suppressOsmIds": [
+      "w490965417"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9070185,
+        52.3936125
+      ],
+      "headingDegrees": 121.2,
+      "lengthMetres": 41.56,
+      "widthMetres": 7.61
+    },
+    "surveyed": {
+      "anchor": [
+        4.9070185,
+        52.3936125
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w490965417; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Lightship Amsterdam (LV12)",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.lightship-amsterdam.com/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w490965417 outline: Restored bright-red former British lightship LV12 moored in Johan van Hasseltkanaal with central steel lantern tower."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.906812,
+            52.393647
+          ],
+          [
+            4.906753,
+            52.393692
+          ],
+          [
+            4.906761,
+            52.393709
+          ],
+          [
+            4.906782,
+            52.393718
+          ],
+          [
+            4.906856,
+            52.393709
+          ],
+          [
+            4.907221,
+            52.393575
+          ],
+          [
+            4.90728,
+            52.393535
+          ],
+          [
+            4.907284,
+            52.393514
+          ],
+          [
+            4.907258,
+            52.393507
+          ],
+          [
+            4.907187,
+            52.393514
+          ],
+          [
+            4.906987,
+            52.393585
+          ],
+          [
+            4.906812,
+            52.393647
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-martini",
+    "name": "Martini Houseboat (Prinsengracht)",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-martini",
+    "modelUrl": "./models/houseboat-martini.glb",
+    "suppressOsmIds": [
+      "w266659809"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.882691,
+        52.371184
+      ],
+      "headingDegrees": 186,
+      "lengthMetres": 18.9,
+      "widthMetres": 6.24
+    },
+    "surveyed": {
+      "anchor": [
+        4.882691,
+        52.371184
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w266659809; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Martini Houseboat (Prinsengracht)",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.martini-houseboat.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w266659809 outline: Historic Prinsengracht houseboat (formerly Pantheos, painted in Mondrian colours in 1988) in deep navy and cream."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.882645,
+            52.371114
+          ],
+          [
+            4.88266,
+            52.371252
+          ],
+          [
+            4.882662,
+            52.371256
+          ],
+          [
+            4.882666,
+            52.371259
+          ],
+          [
+            4.88267,
+            52.371262
+          ],
+          [
+            4.882675,
+            52.371265
+          ],
+          [
+            4.882681,
+            52.371267
+          ],
+          [
+            4.882687,
+            52.371268
+          ],
+          [
+            4.882693,
+            52.371269
+          ],
+          [
+            4.8827,
+            52.371269
+          ],
+          [
+            4.882706,
+            52.371269
+          ],
+          [
+            4.882713,
+            52.371268
+          ],
+          [
+            4.882718,
+            52.371266
+          ],
+          [
+            4.882724,
+            52.371264
+          ],
+          [
+            4.882729,
+            52.371261
+          ],
+          [
+            4.882732,
+            52.371258
+          ],
+          [
+            4.882735,
+            52.371254
+          ],
+          [
+            4.882737,
+            52.37125
+          ],
+          [
+            4.882729,
+            52.371115
+          ],
+          [
+            4.882725,
+            52.371112
+          ],
+          [
+            4.882721,
+            52.371108
+          ],
+          [
+            4.882716,
+            52.371105
+          ],
+          [
+            4.882711,
+            52.371103
+          ],
+          [
+            4.882704,
+            52.371101
+          ],
+          [
+            4.882698,
+            52.371099
+          ],
+          [
+            4.882691,
+            52.371099
+          ],
+          [
+            4.882684,
+            52.371099
+          ],
+          [
+            4.882677,
+            52.371099
+          ],
+          [
+            4.88267,
+            52.3711
+          ],
+          [
+            4.882664,
+            52.371102
+          ],
+          [
+            4.882658,
+            52.371105
+          ],
+          [
+            4.882653,
+            52.371107
+          ],
+          [
+            4.882649,
+            52.371111
+          ],
+          [
+            4.882645,
+            52.371114
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-schoonschip-north",
+    "name": "Schoonschip Eco-Ark (North)",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-schoonschip-north",
+    "modelUrl": "./models/houseboat-schoonschip-north.glb",
+    "suppressOsmIds": [
+      "w280645658"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9065335,
+        52.39109
+      ],
+      "headingDegrees": 60.6,
+      "lengthMetres": 14.42,
+      "widthMetres": 12.46
+    },
+    "surveyed": {
+      "anchor": [
+        4.9065335,
+        52.39109
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w280645658; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Schoonschip Eco-Ark (North)",
+      "author": "Map Recall",
+      "sourceUrl": "https://schoonschipamsterdam.org/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w280645658 outline: Two-storey sustainable floating home in the Schoonschip community (Johan van Hasseltkanaal) with solar panels and sedum roof."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.906532,
+            52.391025
+          ],
+          [
+            4.906441,
+            52.391058
+          ],
+          [
+            4.906534,
+            52.391155
+          ],
+          [
+            4.906626,
+            52.391122
+          ],
+          [
+            4.906532,
+            52.391025
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-schoonschip-south",
+    "name": "Schoonschip Eco-Villa (South)",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-schoonschip-south",
+    "modelUrl": "./models/houseboat-schoonschip-south.glb",
+    "suppressOsmIds": [
+      "w294351816"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9109115,
+        52.393511
+      ],
+      "headingDegrees": 15.6,
+      "lengthMetres": 17.44,
+      "widthMetres": 7.55
+    },
+    "surveyed": {
+      "anchor": [
+        4.9109115,
+        52.393511
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w294351816; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Schoonschip Eco-Villa (South)",
+      "author": "Map Recall",
+      "sourceUrl": "https://schoonschipamsterdam.org/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w294351816 outline: Contemporary floating eco-villa in Schoonschip with white stucco, timber accents, solar roof and roof garden."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.910827,
+            52.393452
+          ],
+          [
+            4.910877,
+            52.393435
+          ],
+          [
+            4.910996,
+            52.39357
+          ],
+          [
+            4.910946,
+            52.393587
+          ],
+          [
+            4.910827,
+            52.393452
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-angeline",
+    "name": "Hotelboat Angeline",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-angeline",
+    "modelUrl": "./models/houseboat-angeline.glb",
+    "suppressOsmIds": [
+      "w1456885844"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.910904,
+        52.3729165
+      ],
+      "headingDegrees": 297.8,
+      "lengthMetres": 38.58,
+      "widthMetres": 6.27
+    },
+    "surveyed": {
+      "anchor": [
+        4.910904,
+        52.3729165
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w1456885844; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Hotelboat Angeline",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.openstreetmap.org/way/1456885844",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w1456885844 outline: Classic blue-and-white Dutch passenger hotel barge moored at Oosterdok."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.911157,
+            52.37283
+          ],
+          [
+            4.911143,
+            52.372828
+          ],
+          [
+            4.911126,
+            52.372827
+          ],
+          [
+            4.911114,
+            52.372826
+          ],
+          [
+            4.911098,
+            52.372827
+          ],
+          [
+            4.91108,
+            52.372828
+          ],
+          [
+            4.911062,
+            52.372831
+          ],
+          [
+            4.911045,
+            52.372834
+          ],
+          [
+            4.911027,
+            52.37284
+          ],
+          [
+            4.910682,
+            52.372952
+          ],
+          [
+            4.910666,
+            52.372959
+          ],
+          [
+            4.910655,
+            52.372967
+          ],
+          [
+            4.910652,
+            52.372972
+          ],
+          [
+            4.910651,
+            52.372985
+          ],
+          [
+            4.910653,
+            52.37299
+          ],
+          [
+            4.910655,
+            52.372993
+          ],
+          [
+            4.910663,
+            52.372999
+          ],
+          [
+            4.910681,
+            52.373006
+          ],
+          [
+            4.910689,
+            52.373007
+          ],
+          [
+            4.910707,
+            52.373006
+          ],
+          [
+            4.910725,
+            52.373002
+          ],
+          [
+            4.91107,
+            52.37289
+          ],
+          [
+            4.911088,
+            52.372883
+          ],
+          [
+            4.911102,
+            52.372877
+          ],
+          [
+            4.911116,
+            52.372869
+          ],
+          [
+            4.911128,
+            52.372861
+          ],
+          [
+            4.911137,
+            52.372853
+          ],
+          [
+            4.911143,
+            52.372847
+          ],
+          [
+            4.911151,
+            52.372837
+          ],
+          [
+            4.911157,
+            52.37283
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-svalbard",
+    "name": "Svalbard (Expedition Schooner)",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-svalbard",
+    "modelUrl": "./models/houseboat-svalbard.glb",
+    "suppressOsmIds": [
+      "w276686511"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.939877,
+        52.3776495
+      ],
+      "headingDegrees": 94.9,
+      "lengthMetres": 27.01,
+      "widthMetres": 6.98
+    },
+    "surveyed": {
+      "anchor": [
+        4.939877,
+        52.3776495
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w276686511; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Svalbard (Expedition Schooner)",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.openstreetmap.org/way/276686511",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w276686511 outline: Twin-masted expedition schooner moored along Zeeburgerkade in the Eastern Docklands."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.939779,
+            52.377622
+          ],
+          [
+            4.939769,
+            52.377623
+          ],
+          [
+            4.939758,
+            52.377624
+          ],
+          [
+            4.939748,
+            52.377626
+          ],
+          [
+            4.939737,
+            52.377628
+          ],
+          [
+            4.939728,
+            52.377631
+          ],
+          [
+            4.939718,
+            52.377634
+          ],
+          [
+            4.939709,
+            52.377638
+          ],
+          [
+            4.939701,
+            52.377642
+          ],
+          [
+            4.939693,
+            52.377646
+          ],
+          [
+            4.939686,
+            52.377651
+          ],
+          [
+            4.939679,
+            52.377657
+          ],
+          [
+            4.939687,
+            52.377662
+          ],
+          [
+            4.939695,
+            52.377666
+          ],
+          [
+            4.939704,
+            52.37767
+          ],
+          [
+            4.939713,
+            52.377674
+          ],
+          [
+            4.939723,
+            52.377677
+          ],
+          [
+            4.939733,
+            52.37768
+          ],
+          [
+            4.939743,
+            52.377682
+          ],
+          [
+            4.939754,
+            52.377684
+          ],
+          [
+            4.939765,
+            52.377685
+          ],
+          [
+            4.939776,
+            52.377685
+          ],
+          [
+            4.939787,
+            52.377685
+          ],
+          [
+            4.940045,
+            52.377663
+          ],
+          [
+            4.940051,
+            52.377662
+          ],
+          [
+            4.940056,
+            52.37766
+          ],
+          [
+            4.940061,
+            52.377657
+          ],
+          [
+            4.940066,
+            52.377655
+          ],
+          [
+            4.94007,
+            52.377651
+          ],
+          [
+            4.940072,
+            52.377648
+          ],
+          [
+            4.940074,
+            52.377644
+          ],
+          [
+            4.940075,
+            52.37764
+          ],
+          [
+            4.940075,
+            52.377636
+          ],
+          [
+            4.940073,
+            52.377632
+          ],
+          [
+            4.940071,
+            52.377629
+          ],
+          [
+            4.940068,
+            52.377625
+          ],
+          [
+            4.940064,
+            52.377622
+          ],
+          [
+            4.940059,
+            52.377619
+          ],
+          [
+            4.940054,
+            52.377617
+          ],
+          [
+            4.940048,
+            52.377616
+          ],
+          [
+            4.940042,
+            52.377615
+          ],
+          [
+            4.940035,
+            52.377614
+          ],
+          [
+            4.939779,
+            52.377622
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-prins-van-oranje",
+    "name": "Prins van Oranje",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-prins-van-oranje",
+    "modelUrl": "./models/houseboat-prins-van-oranje.glb",
+    "suppressOsmIds": [
+      "w847470320"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.877126,
+        52.400124
+      ],
+      "headingDegrees": 342.6,
+      "lengthMetres": 48.78,
+      "widthMetres": 7.22
+    },
+    "surveyed": {
+      "anchor": [
+        4.877126,
+        52.400124
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w847470320; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Prins van Oranje",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.openstreetmap.org/way/847470320",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w847470320 outline: Long converted Dutch cargo barge in Westerkanaal with dark steel hull, ochre gunwale stripe and aft wheelhouse."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.87724,
+            52.399925
+          ],
+          [
+            4.877237,
+            52.399916
+          ],
+          [
+            4.877225,
+            52.39991
+          ],
+          [
+            4.87721,
+            52.399912
+          ],
+          [
+            4.8772,
+            52.399918
+          ],
+          [
+            4.877154,
+            52.399971
+          ],
+          [
+            4.877114,
+            52.400059
+          ],
+          [
+            4.877016,
+            52.400277
+          ],
+          [
+            4.87701,
+            52.400331
+          ],
+          [
+            4.877055,
+            52.400338
+          ],
+          [
+            4.877103,
+            52.400289
+          ],
+          [
+            4.877242,
+            52.39998
+          ],
+          [
+            4.87724,
+            52.399925
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-doris",
+    "name": "Houseboat Doris",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-doris",
+    "modelUrl": "./models/houseboat-doris.glb",
+    "suppressOsmIds": [
+      "w268508334"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.877391,
+        52.3996435
+      ],
+      "headingDegrees": 164.8,
+      "lengthMetres": 24.86,
+      "widthMetres": 6.37
+    },
+    "surveyed": {
+      "anchor": [
+        4.877391,
+        52.3996435
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w268508334; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Houseboat Doris",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.openstreetmap.org/way/268508334",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w268508334 outline: Converted cargo barge in Westerkanaal with bottle-green hull, cream cabin and planted foredeck."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.877323,
+            52.399715
+          ],
+          [
+            4.877321,
+            52.39972
+          ],
+          [
+            4.877321,
+            52.399724
+          ],
+          [
+            4.877322,
+            52.399728
+          ],
+          [
+            4.877323,
+            52.399732
+          ],
+          [
+            4.877325,
+            52.399736
+          ],
+          [
+            4.877329,
+            52.39974
+          ],
+          [
+            4.877333,
+            52.399744
+          ],
+          [
+            4.877337,
+            52.399747
+          ],
+          [
+            4.877343,
+            52.399749
+          ],
+          [
+            4.877349,
+            52.399752
+          ],
+          [
+            4.877356,
+            52.399752
+          ],
+          [
+            4.877363,
+            52.399751
+          ],
+          [
+            4.87737,
+            52.39975
+          ],
+          [
+            4.877376,
+            52.399748
+          ],
+          [
+            4.877382,
+            52.399746
+          ],
+          [
+            4.877388,
+            52.399743
+          ],
+          [
+            4.877393,
+            52.39974
+          ],
+          [
+            4.877397,
+            52.399737
+          ],
+          [
+            4.877401,
+            52.399733
+          ],
+          [
+            4.877403,
+            52.399729
+          ],
+          [
+            4.877413,
+            52.399712
+          ],
+          [
+            4.877422,
+            52.399696
+          ],
+          [
+            4.877431,
+            52.399679
+          ],
+          [
+            4.877438,
+            52.399663
+          ],
+          [
+            4.877445,
+            52.399646
+          ],
+          [
+            4.87745,
+            52.399629
+          ],
+          [
+            4.877455,
+            52.399611
+          ],
+          [
+            4.87746,
+            52.399594
+          ],
+          [
+            4.877461,
+            52.399587
+          ],
+          [
+            4.877461,
+            52.399579
+          ],
+          [
+            4.877461,
+            52.399571
+          ],
+          [
+            4.87746,
+            52.399564
+          ],
+          [
+            4.877457,
+            52.399556
+          ],
+          [
+            4.877454,
+            52.399549
+          ],
+          [
+            4.87745,
+            52.399542
+          ],
+          [
+            4.877445,
+            52.399535
+          ],
+          [
+            4.877435,
+            52.399541
+          ],
+          [
+            4.877424,
+            52.399547
+          ],
+          [
+            4.877415,
+            52.399554
+          ],
+          [
+            4.877406,
+            52.399561
+          ],
+          [
+            4.877399,
+            52.399568
+          ],
+          [
+            4.877392,
+            52.399576
+          ],
+          [
+            4.877386,
+            52.399584
+          ],
+          [
+            4.877375,
+            52.3996
+          ],
+          [
+            4.877365,
+            52.399616
+          ],
+          [
+            4.877356,
+            52.399632
+          ],
+          [
+            4.877348,
+            52.399649
+          ],
+          [
+            4.87734,
+            52.399665
+          ],
+          [
+            4.877334,
+            52.399682
+          ],
+          [
+            4.877328,
+            52.399699
+          ],
+          [
+            4.877323,
+            52.399715
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-najade",
+    "name": "Najade Eco Houseboat",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-najade",
+    "modelUrl": "./models/houseboat-najade.glb",
+    "suppressOsmIds": [
+      "w274024196"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.888692,
+        52.3905465
+      ],
+      "headingDegrees": 7,
+      "lengthMetres": 28.85,
+      "widthMetres": 5.47
+    },
+    "surveyed": {
+      "anchor": [
+        4.888692,
+        52.3905465
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w274024196; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Najade Eco Houseboat",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.openstreetmap.org/way/274024196",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w274024196 outline: Sleek timber-and-glass eco-barge moored in the Noordhollandschkanaal."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.888708,
+            52.390429
+          ],
+          [
+            4.888704,
+            52.390426
+          ],
+          [
+            4.8887,
+            52.390423
+          ],
+          [
+            4.888694,
+            52.39042
+          ],
+          [
+            4.888688,
+            52.390419
+          ],
+          [
+            4.888682,
+            52.390417
+          ],
+          [
+            4.888676,
+            52.390417
+          ],
+          [
+            4.888669,
+            52.390417
+          ],
+          [
+            4.888663,
+            52.390417
+          ],
+          [
+            4.888657,
+            52.390418
+          ],
+          [
+            4.888651,
+            52.39042
+          ],
+          [
+            4.888646,
+            52.390423
+          ],
+          [
+            4.888641,
+            52.390425
+          ],
+          [
+            4.888637,
+            52.390428
+          ],
+          [
+            4.888671,
+            52.390649
+          ],
+          [
+            4.888715,
+            52.390676
+          ],
+          [
+            4.888747,
+            52.390643
+          ],
+          [
+            4.888708,
+            52.390429
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-ark-van-amstel",
+    "name": "Houseboat Ark van Amstel",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-ark-van-amstel",
+    "modelUrl": "./models/houseboat-ark-van-amstel.glb",
+    "suppressOsmIds": [
+      "w278085464"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9069415,
+        52.355859
+      ],
+      "headingDegrees": 178.9,
+      "lengthMetres": 20.34,
+      "widthMetres": 9.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.9069415,
+        52.355859
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w278085464; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Houseboat Ark van Amstel",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.openstreetmap.org/way/278085464",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w278085464 outline: Two-level modern floating home on the Amstel River with panoramic glazing and roof terrace."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.906869,
+            52.355941
+          ],
+          [
+            4.906937,
+            52.355951
+          ],
+          [
+            4.907014,
+            52.355781
+          ],
+          [
+            4.906943,
+            52.355767
+          ],
+          [
+            4.906869,
+            52.355941
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-haddock",
+    "name": "Houseboat Haddock",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-haddock",
+    "modelUrl": "./models/houseboat-haddock.glb",
+    "suppressOsmIds": [
+      "w268998678"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9025495,
+        52.3644145
+      ],
+      "headingDegrees": 342.7,
+      "lengthMetres": 26.74,
+      "widthMetres": 4.39
+    },
+    "surveyed": {
+      "anchor": [
+        4.9025495,
+        52.3644145
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w268998678; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Houseboat Haddock",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.openstreetmap.org/way/268998678",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w268998678 outline: Classic oxblood-and-cream converted barge moored on the Binnen-Amstel."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.90254,
+            52.364499
+          ],
+          [
+            4.902619,
+            52.364336
+          ],
+          [
+            4.90262,
+            52.36433
+          ],
+          [
+            4.902621,
+            52.364325
+          ],
+          [
+            4.90262,
+            52.36432
+          ],
+          [
+            4.902619,
+            52.364314
+          ],
+          [
+            4.902616,
+            52.364309
+          ],
+          [
+            4.902613,
+            52.364304
+          ],
+          [
+            4.902609,
+            52.364299
+          ],
+          [
+            4.902601,
+            52.364302
+          ],
+          [
+            4.902593,
+            52.364305
+          ],
+          [
+            4.902585,
+            52.364308
+          ],
+          [
+            4.902578,
+            52.364312
+          ],
+          [
+            4.902571,
+            52.364317
+          ],
+          [
+            4.902566,
+            52.364322
+          ],
+          [
+            4.902561,
+            52.364327
+          ],
+          [
+            4.902557,
+            52.364332
+          ],
+          [
+            4.902479,
+            52.364488
+          ],
+          [
+            4.902478,
+            52.364495
+          ],
+          [
+            4.902478,
+            52.364501
+          ],
+          [
+            4.902479,
+            52.364507
+          ],
+          [
+            4.902481,
+            52.364513
+          ],
+          [
+            4.902483,
+            52.364519
+          ],
+          [
+            4.902487,
+            52.364525
+          ],
+          [
+            4.902492,
+            52.36453
+          ],
+          [
+            4.902501,
+            52.364526
+          ],
+          [
+            4.90251,
+            52.364521
+          ],
+          [
+            4.902518,
+            52.364516
+          ],
+          [
+            4.902526,
+            52.364511
+          ],
+          [
+            4.902533,
+            52.364505
+          ],
+          [
+            4.90254,
+            52.364499
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-clubschip",
+    "name": "Clubschip ZV het Y",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-clubschip",
+    "modelUrl": "./models/houseboat-clubschip.glb",
+    "suppressOsmIds": [
+      "w280852259"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.992098,
+        52.3779175
+      ],
+      "headingDegrees": 315.9,
+      "lengthMetres": 21.87,
+      "widthMetres": 10.75
+    },
+    "surveyed": {
+      "anchor": [
+        4.992098,
+        52.3779175
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w280852259; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Clubschip ZV het Y",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.openstreetmap.org/way/280852259",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w280852259 outline: Floating yacht-clubhouse in Buiten-IJ with navy-and-white maritime clubhouse and tall signal mast."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.99221,
+            52.377847
+          ],
+          [
+            4.992138,
+            52.377822
+          ],
+          [
+            4.991986,
+            52.377989
+          ],
+          [
+            4.992057,
+            52.378013
+          ],
+          [
+            4.99221,
+            52.377847
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-nessy",
+    "name": "Nessy, The Boat (Amstelveld)",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-nessy",
+    "modelUrl": "./models/houseboat-nessy.glb",
+    "suppressOsmIds": [
+      "w268452907"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8965595,
+        52.3617575
+      ],
+      "headingDegrees": 72.1,
+      "lengthMetres": 15.08,
+      "widthMetres": 3.16
+    },
+    "surveyed": {
+      "anchor": [
+        4.8965595,
+        52.3617575
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w268452907; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Nessy, The Boat (Amstelveld)",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.tijmenploegarchitecten.nl/projects/124-nessy-the-boat",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w268452907 outline: Two-level peanut-shaped Corten steel houseboat at Amstelveld 32 designed by Tijmen Ploeg Architecten, with roof windows for daylight."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.896471,
+            52.361728
+          ],
+          [
+            4.896466,
+            52.361729
+          ],
+          [
+            4.896462,
+            52.361731
+          ],
+          [
+            4.896459,
+            52.361732
+          ],
+          [
+            4.896456,
+            52.361735
+          ],
+          [
+            4.896454,
+            52.361737
+          ],
+          [
+            4.896453,
+            52.36174
+          ],
+          [
+            4.896453,
+            52.361743
+          ],
+          [
+            4.896454,
+            52.361746
+          ],
+          [
+            4.896455,
+            52.361748
+          ],
+          [
+            4.896458,
+            52.361751
+          ],
+          [
+            4.896461,
+            52.361753
+          ],
+          [
+            4.896465,
+            52.361754
+          ],
+          [
+            4.896639,
+            52.361786
+          ],
+          [
+            4.896643,
+            52.361787
+          ],
+          [
+            4.896648,
+            52.361786
+          ],
+          [
+            4.896652,
+            52.361786
+          ],
+          [
+            4.896656,
+            52.361785
+          ],
+          [
+            4.896659,
+            52.361783
+          ],
+          [
+            4.896663,
+            52.361782
+          ],
+          [
+            4.896665,
+            52.361779
+          ],
+          [
+            4.896666,
+            52.361777
+          ],
+          [
+            4.896666,
+            52.361774
+          ],
+          [
+            4.896665,
+            52.361771
+          ],
+          [
+            4.896664,
+            52.361768
+          ],
+          [
+            4.896661,
+            52.361766
+          ],
+          [
+            4.896658,
+            52.361764
+          ],
+          [
+            4.896655,
+            52.361762
+          ],
+          [
+            4.896651,
+            52.361761
+          ],
+          [
+            4.896471,
+            52.361728
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "houseboat-waternet-office",
+    "name": "Waternet Floating Office",
+    "category": "houseboat",
+    "landmarkId": "iconic_houseboat-waternet-office",
+    "modelUrl": "./models/houseboat-waternet-office.glb",
+    "suppressOsmIds": [
+      "w280614828"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9000345,
+        52.4018745
+      ],
+      "headingDegrees": 22.5,
+      "lengthMetres": 24.52,
+      "widthMetres": 11.01
+    },
+    "surveyed": {
+      "anchor": [
+        4.9000345,
+        52.4018745
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM building=houseboat w280614828; native east/south metres, scale 1."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "dark": "#1d2226",
+      "white": "#f2efe6",
+      "concrete": "#969894",
+      "glass": "#4b6578",
+      "slate": "#43484d",
+      "frame": "#eae6dc",
+      "brick": "#9e533e",
+      "red": "#b83227",
+      "blue": "#264d7a",
+      "gold": "#f2c629",
+      "green": "#4b7a4c",
+      "ochre": "#b88446",
+      "copper": "#8f4627"
+    },
+    "attribution": {
+      "title": "Waternet Floating Office",
+      "author": "Map Recall",
+      "sourceUrl": "https://archello.com/project/waternet-floating-office",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free houseboat model on OSM w280614828 outline: Floating Waternet workspace in Buiksloterham designed by Attika Architekten, with pre-rusted Corten steel cladding, thatched facade and concrete caissons."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.899965,
+            52.401772
+          ],
+          [
+            4.899898,
+            52.401802
+          ],
+          [
+            4.900103,
+            52.401977
+          ],
+          [
+            4.900171,
+            52.401947
+          ],
+          [
+            4.899965,
+            52.401772
+          ]
+        ]
+      ]
+    }
   }
 ]

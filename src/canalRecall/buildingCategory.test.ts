@@ -80,7 +80,9 @@ test('street furniture is its own category: drawn and catalogued, never a landma
   const {BUILDING_CATEGORIES, CATEGORY_LABEL, countsAsLandmark} = await import('./buildingCategory.ts');
   assert.ok((BUILDING_CATEGORIES as readonly string[]).includes('street-furniture'));
   assert.equal(CATEGORY_LABEL['street-furniture'], 'Street furniture');
+  assert.equal(CATEGORY_LABEL['houseboat'], 'Houseboat');
   assert.equal(countsAsLandmark({buildingCategory: 'street-furniture'}), false);
+  assert.equal(countsAsLandmark({buildingCategory: 'houseboat'}), false);
   assert.throws(() => ordinaryEntryCategory({id: 'x', category: 'street-furniture'}), 'never an ordinary-buildings catalogue entry');
   const furniture = JSON.parse(fs.readFileSync('public/canal-drive/street-furniture/catalogue.json', 'utf8'));
   assert.equal(furniture.category, 'street-furniture');

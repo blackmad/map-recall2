@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-poezenboot",
+  "pand": "w266620719",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 49.7,
+      "lengthM": 16.8,
+      "centre": [
+        4.893109,
+        52.3781325
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "World-famous floating cat sanctuary moored on the Singel, with a fenced outdoor cat veranda and green timber cabin.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            16.8,
+            2.9
+          ],
+          "plan": "modelled",
+          "seenIn": "https://depoezenboot.nl/"
+        }
+      ]
+    }
+  ]
+}

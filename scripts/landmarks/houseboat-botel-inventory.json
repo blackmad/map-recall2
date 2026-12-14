@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-botel",
+  "pand": "w171606064",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 43.6,
+      "lengthM": 110.5,
+      "centre": [
+        4.889531,
+        52.4007435
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Giant four-deck floating hotel ship moored at NDSM-pier in Amsterdam-Noord.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            110.5,
+            11.8
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.amsterdam.info/hotels/botel/"
+        }
+      ]
+    }
+  ]
+}

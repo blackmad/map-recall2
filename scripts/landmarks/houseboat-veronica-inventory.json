@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-veronica",
+  "pand": "w183590838",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 216.8,
+      "lengthM": 47.6,
+      "centre": [
+        4.8902185,
+        52.4013785
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Legendary former offshore pirate radio broadcast ship moored at NDSM-pier with red/white/blue livery and tall radio mast.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            47.6,
+            4.2
+          ],
+          "plan": "modelled",
+          "seenIn": "https://en.wikipedia.org/wiki/Radio_Veronica"
+        }
+      ]
+    }
+  ]
+}
