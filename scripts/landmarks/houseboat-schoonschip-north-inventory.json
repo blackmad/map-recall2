@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-schoonschip-north",
+  "pand": "w280645658",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 60.6,
+      "lengthM": 14.4,
+      "centre": [
+        4.9065335,
+        52.39109
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Two-storey sustainable floating home in the Schoonschip community (Johan van Hasseltkanaal) with solar panels and sedum roof.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            14.4,
+            5.5
+          ],
+          "plan": "modelled",
+          "seenIn": "https://schoonschipamsterdam.org/"
+        }
+      ]
+    }
+  ]
+}

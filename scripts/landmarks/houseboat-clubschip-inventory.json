@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-clubschip",
+  "pand": "w280852259",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 315.9,
+      "lengthM": 21.9,
+      "centre": [
+        4.992098,
+        52.3779175
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Floating yacht-clubhouse in Buiten-IJ with navy-and-white maritime clubhouse and tall signal mast.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            21.9,
+            4
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.openstreetmap.org/way/280852259"
+        }
+      ]
+    }
+  ]
+}

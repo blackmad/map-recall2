@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-martini",
+  "pand": "w266659809",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 186,
+      "lengthM": 18.9,
+      "centre": [
+        4.882691,
+        52.371184
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Historic Prinsengracht houseboat (formerly Pantheos, painted in Mondrian colours in 1988) in deep navy and cream.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            18.9,
+            2.6
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.martini-houseboat.nl/"
+        }
+      ]
+    }
+  ]
+}

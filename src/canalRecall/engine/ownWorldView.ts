@@ -929,6 +929,9 @@ export class OwnWorldView implements WorldViewOracles {
         for (const list of Object.values<string[]>(data.buildings || {})) for (const id of list) this.decoration.landmarks.add(String(id));
         this.decorateCity();
       }),
+      json('houseboats.json').then(data => {
+        if (data?.boats && this._threeBuildings?.setHouseboats) this._threeBuildings.setHouseboats(data.boats);
+      }),
     ]);
   }
 

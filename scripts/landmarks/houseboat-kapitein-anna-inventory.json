@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-kapitein-anna",
+  "pand": "w171606950",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 37.2,
+      "lengthM": 65.4,
+      "centre": [
+        4.8885325,
+        52.4000735
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Historic 1911 steam paddle vessel (formerly Kapitein Kok) moored at NDSM-pier with side paddle boxes and tall funnel.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            65.4,
+            6.3
+          ],
+          "plan": "modelled",
+          "seenIn": "https://kapiteinanna.nl/"
+        }
+      ]
+    }
+  ]
+}

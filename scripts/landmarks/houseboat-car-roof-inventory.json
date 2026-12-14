@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-car-roof",
+  "pand": "w279859427",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 138.7,
+      "lengthM": 24.4,
+      "centre": [
+        4.9167215,
+        52.333054
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Famous Amstel River houseboat along Korte Ouderkerkerdijk with a vintage black 1959 Buick Electra 225 mounted on its roof.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            24.4,
+            3.1
+          ],
+          "plan": "modelled",
+          "seenIn": "https://commons.wikimedia.org/wiki/File:Houseboat_with_car_atop.jpg"
+        }
+      ]
+    }
+  ]
+}

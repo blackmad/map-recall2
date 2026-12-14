@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-schoonschip-south",
+  "pand": "w294351816",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 15.6,
+      "lengthM": 17.4,
+      "centre": [
+        4.9109115,
+        52.393511
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Contemporary floating eco-villa in Schoonschip with white stucco, timber accents, solar roof and roof garden.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            17.4,
+            5.7
+          ],
+          "plan": "modelled",
+          "seenIn": "https://schoonschipamsterdam.org/"
+        }
+      ]
+    }
+  ]
+}

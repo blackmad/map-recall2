@@ -318765,6 +318765,194 @@
       "triangles": 17036,
       "bytes": 238660,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "houseboat-mondrian-bilderdijk": {
+      "id": "houseboat-mondrian-bilderdijk",
+      "name": "Mondrian Houseboat (Bilderdijkgracht)",
+      "category": "houseboat",
+      "landmarkId": "iconic_houseboat-mondrian-bilderdijk",
+      "modelUrl": "./models/houseboat-mondrian-bilderdijk.glb",
+      "suppressOsmIds": [
+        "w276372361"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.871597,
+          52.365484
+        ],
+        "headingDegrees": 152.3,
+        "lengthMetres": 19.6,
+        "widthMetres": 5.66
+      },
+      "surveyed": {
+        "anchor": [
+          4.871597,
+          52.365484
+        ],
+        "northOffsetDegrees": 0,
+        "source": "OSM building=houseboat w276372361; native east/south metres, scale 1."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "materialOverrides": {
+        "dark": "#1d2226",
+        "white": "#f2efe6",
+        "concrete": "#969894",
+        "glass": "#4b6578",
+        "slate": "#43484d",
+        "frame": "#eae6dc",
+        "brick": "#9e533e",
+        "red": "#d42b23",
+        "blue": "#1f4fa3",
+        "gold": "#f2c629",
+        "green": "#4b7a4c",
+        "ochre": "#b88446",
+        "copper": "#8f4627"
+      },
+      "attribution": {
+        "title": "Mondrian Houseboat (Bilderdijkgracht)",
+        "author": "Map Recall",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Houseboats_in_Amsterdam",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free houseboat model on OSM w276372361 outline: Bilderdijkgracht ark painted in Piet Mondrian De Stijl primary-colour grid blocks (red, yellow, blue, white and black)."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.871609,
+              52.365413
+            ],
+            [
+              4.871523,
+              52.365527
+            ],
+            [
+              4.87152,
+              52.36556
+            ],
+            [
+              4.87155,
+              52.365567
+            ],
+            [
+              4.871593,
+              52.365542
+            ],
+            [
+              4.871671,
+              52.36543
+            ],
+            [
+              4.871673,
+              52.365427
+            ],
+            [
+              4.871674,
+              52.365423
+            ],
+            [
+              4.871674,
+              52.36542
+            ],
+            [
+              4.871673,
+              52.365416
+            ],
+            [
+              4.871671,
+              52.365413
+            ],
+            [
+              4.871668,
+              52.36541
+            ],
+            [
+              4.871664,
+              52.365407
+            ],
+            [
+              4.871659,
+              52.365405
+            ],
+            [
+              4.871654,
+              52.365403
+            ],
+            [
+              4.871649,
+              52.365402
+            ],
+            [
+              4.871643,
+              52.365401
+            ],
+            [
+              4.871637,
+              52.365401
+            ],
+            [
+              4.871631,
+              52.365402
+            ],
+            [
+              4.871626,
+              52.365403
+            ],
+            [
+              4.871621,
+              52.365405
+            ],
+            [
+              4.871616,
+              52.365407
+            ],
+            [
+              4.871612,
+              52.36541
+            ],
+            [
+              4.871609,
+              52.365413
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "houseboat",
+      "bounds": {
+        "min": [
+          -7.741298198699951,
+          -0.5,
+          -9.716988563537598
+        ],
+        "max": [
+          6.382297992706299,
+          3.1500000953674316,
+          10.269988059997559
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.871597,
+          52.365484
+        ],
+        "altitudeMetres": -0.5,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 152.29999999999995,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 19.986976623535156,
+        "heightMetres": 3.6500000953674316,
+        "depthMetres": 14.12359619140625,
+        "depthCoverage": 2.495335016149514
+      },
+      "triangles": 396,
+      "bytes": 15596,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

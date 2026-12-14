@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-svalbard",
+  "pand": "w276686511",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 94.9,
+      "lengthM": 27,
+      "centre": [
+        4.939877,
+        52.3776495
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Twin-masted expedition schooner moored along Zeeburgerkade in the Eastern Docklands.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            27,
+            2.5
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.openstreetmap.org/way/276686511"
+        }
+      ]
+    }
+  ]
+}

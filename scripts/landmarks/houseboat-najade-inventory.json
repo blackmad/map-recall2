@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-najade",
+  "pand": "w274024196",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 7,
+      "lengthM": 28.8,
+      "centre": [
+        4.888692,
+        52.3905465
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Sleek timber-and-glass eco-barge moored in the Noordhollandschkanaal.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            28.8,
+            3
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.openstreetmap.org/way/274024196"
+        }
+      ]
+    }
+  ]
+}

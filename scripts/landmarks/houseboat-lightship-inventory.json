@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-lightship",
+  "pand": "w490965417",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 121.2,
+      "lengthM": 41.6,
+      "centre": [
+        4.9070185,
+        52.3936125
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Restored bright-red former British lightship LV12 moored in Johan van Hasseltkanaal with central steel lantern tower.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            41.6,
+            3.8
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.lightship-amsterdam.com/"
+        }
+      ]
+    }
+  ]
+}

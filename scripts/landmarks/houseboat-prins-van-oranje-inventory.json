@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "houseboat-prins-van-oranje",
+  "pand": "w847470320",
+  "signature": [
+    "hull-1"
+  ],
+  "walls": [
+    {
+      "tag": "hull",
+      "bearing": 342.6,
+      "lengthM": 48.8,
+      "centre": [
+        4.877126,
+        52.400124
+      ],
+      "evidence": "inferred",
+      "checked": true,
+      "items": [
+        {
+          "id": "hull-1",
+          "kind": "other",
+          "description": "Long converted Dutch cargo barge in Westerkanaal with dark steel hull, ochre gunwale stripe and aft wheelhouse.",
+          "where": "hull, cabin and signature superstructure",
+          "approxSizeM": [
+            48.8,
+            2.6
+          ],
+          "plan": "modelled",
+          "seenIn": "https://www.openstreetmap.org/way/847470320"
+        }
+      ]
+    }
+  ]
+}

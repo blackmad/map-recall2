@@ -16,13 +16,15 @@
  *                   lamp posts, abris, reclamezuilen, bike hoops: streetFurniture/, lane #170). Instanced in the
  *                   ride and listed in public/canal-drive/street-furniture/catalogue.json; never a landmark, POI,
  *                   card, quiz item or route candidate, and never a building in the census headline.
+ *   houseboat     — bespoke houseboat models on OSM `building=houseboat` outlines (replacing the generic
+ *                   houseboat box via `suppressOsmIds`). Rendered in the game; never a landmark, POI or route candidate.
  *
  * The category is recorded in the source data: `category` on every
  * ordinary-buildings-data/catalogue.json entry and chunks.json entry, and on
  * manualCatalogue.json entries that are not landmarks (absent = landmark).
  */
 
-export const BUILDING_CATEGORIES = ['landmark', 'ordinary', 'street-survey', 'street-furniture'] as const;
+export const BUILDING_CATEGORIES = ['landmark', 'ordinary', 'street-survey', 'street-furniture', 'houseboat'] as const;
 export type BuildingCategory = typeof BUILDING_CATEGORIES[number];
 
 export const isBuildingCategory = (value: unknown): value is BuildingCategory =>
@@ -50,4 +52,5 @@ export const CATEGORY_LABEL: Readonly<Record<BuildingCategory, string>> = {
   ordinary: 'Ordinary building',
   'street-survey': 'Street survey',
   'street-furniture': 'Street furniture',
+  houseboat: 'Houseboat',
 };
