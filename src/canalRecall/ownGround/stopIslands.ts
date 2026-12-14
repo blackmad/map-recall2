@@ -25,6 +25,7 @@ import { drapeTriangles, edgeWall, emptyMesh, ribbon, type MeshArrays } from './
 import type { HeightFn, Vec2 } from './surface.js';
 import { KERB_FACE_BOTTOM, type RoadIndex } from './roadSurfaces.js';
 import { LIFT } from './streets.js';
+import { linesThroughRing } from './zonePlateaus.js';
 
 /** Platform top over the carriageway plane, metres (an Amsterdam tram platform: 0.25–0.30 m). */
 export const STOP_TOP_M = 0.26;
@@ -93,6 +94,9 @@ export function findStopIslands(index: RoadIndex, trams: readonly (readonly Vec2
     for (let i = 0; i < ring.length; i++) { const a = ring[i], b = ring[(i + 1) % ring.length]; perim += Math.hypot(b[0] - a[0], b[1] - a[1]); }
     if ((2 * area) / perim > STOP_MAX_WIDTH_M) continue;
     if (!ring.some(nearTram)) continue;
+    // A tram platform or refuge sits beside the rails, never on top of them: reject any polygon an embedded tram
+    // track passes straight through (e.g. BGT voetpad crossing slabs over tram carriageways, Marnixstraat 2cf12154).
+    if (linesThroughRing(ring, trams, 0)) continue;
     // Road on most of its edge: probe outward at each edge's midpoint.
     let low = 0;
     const ccw = ringArea(ring) > 0;

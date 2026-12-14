@@ -373,6 +373,8 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
 
   /** Classes the runtime overrides (parkingIslands): polygon id → class drawn. */
   private readonly classOver = new Map<number, RoadClass>();
+  /** True when parkingIslands, crossingStrips or zonePlateaus overrode at least one polygon's class. */
+  get hasClassOverrides(): boolean { return this.classOver.size > 0; }
   /** The class polygon `k` is drawn and probed as (the extract's, unless overridden). */
   drawClass(k: number): RoadClass { return this.classOver.get(k) ?? this.records[k].c; }
   /** zonePlateaus.ts (GROUND_TRIALS `zonePlateaus`): road-level polygons drawn as plateaus of their pedestrian zone → the layer they keep. */
@@ -974,12 +976,39 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   traceMark(kerb, 'bgtKerb');
   const kerbRuns = (e: readonly number[]): Vec2[][] => {
     const run = decodeKerb(e, touch ? KERB_SIMPLIFY_M * TOUCH_KERB_SIMPLIFY_SCALE : KERB_SIMPLIFY_M);
-    if (!lowDecks.length || run.length < 2) return [run];
-    // bridgeCarry: a ground-level kerb inside a low deck polygon is not drawn (the ground it divides was cut away). A
-    // kerb on a deck polygon's own edge (the deck's kerbs, or a ground kerb meeting the deck) lies on its ring: kept.
-    const parts = runsOutside(run, insideLowDeck);
-    if (parts.length !== 1 || parts[0].length !== run.length) stats.kerbCut = (stats.kerbCut ?? 0) + 1;
-    return parts;
+    let parts: Vec2[][];
+    if (!lowDecks.length || run.length < 2) parts = [run];
+    else {
+      // bridgeCarry: a ground-level kerb inside a low deck polygon is not drawn (the ground it divides was cut away). A
+      // kerb on a deck polygon's own edge (the deck's kerbs, or a ground kerb meeting the deck) lies on its ring: kept.
+      parts = runsOutside(run, insideLowDeck);
+      if (parts.length !== 1 || parts[0].length !== run.length) stats.kerbCut = (stats.kerbCut ?? 0) + 1;
+    }
+    if (!index.hasClassOverrides) return parts;
+    // Where crossingStrips or parkingIslands turned a footway strip into carriageway/parking, a merged kerb run can
+    // still contain segments that now have road-level polygons on both sides (Marnixstraat 2cf12154: kerb walls right
+    // across the zebra crossing). Split out any segment whose two sides are both low at ground level.
+    const out: Vec2[][] = [];
+    for (const p of parts) {
+      if (p.length < 2) continue;
+      let cur: Vec2[] = [];
+      for (let i = 0; i + 1 < p.length; i++) {
+        const a = p[i], b = p[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy);
+        let drop = false;
+        if (l > 1e-4) {
+          const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, nx = -dy / l, ny = dx / l;
+          if ((index.heightAt(mx, my) ?? 0) === 0) {
+            const lc = index.classAt(mx + nx * KERB_PROBE_M, my + ny * KERB_PROBE_M, false);
+            const rc = index.classAt(mx - nx * KERB_PROBE_M, my - ny * KERB_PROBE_M, false);
+            if (isLow(lc) && isLow(rc)) drop = true;
+          }
+        }
+        if (drop) { if (cur.length >= 2) out.push(cur); cur = []; }
+        else { if (!cur.length) cur.push(a); cur.push(b); }
+      }
+      if (cur.length >= 2) out.push(cur);
+    }
+    return out;
   };
   const drawKerb = (run: Vec2[]): void => {
     if (run.length < 2) return;
