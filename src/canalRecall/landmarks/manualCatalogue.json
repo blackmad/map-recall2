@@ -278782,7 +278782,7 @@
   },
   {
     "id": "sportcity-haarlemmer-houttuinen",
-    "name": "SportCity Haarlemmer Houttuinen",
+    "name": "Haarlemmer Houttuinen 39-43 (SportCity)",
     "modelUrl": "./models/sportcity-haarlemmer-houttuinen.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012167534"
@@ -278811,7 +278811,8 @@
     },
     "materialOverrides": {
       "brick": "#6f5649",
-      "white": "#e6e7e2",
+      "stone": "#e4e5df",
+      "white": "#f3f4ef",
       "slate": "#3c434a",
       "concrete": "#8f928e",
       "glass": "#395260",
@@ -281918,6 +281919,56 @@
           ]
         ]
       ]
+    }
+  },
+  {
+    "id": "squash-city",
+    "name": "Squash City",
+    "modelUrl": "./models/squash-city.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012175054"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88960281,
+        52.38330961
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 64,
+      "widthMetres": 40
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 19.16,
+    "bagYear": 1998,
+    "surveyed": {
+      "anchor": [
+        4.88960281,
+        52.38330961
+      ],
+      "northOffsetDegrees": 0,
+      "source": "PDOK BAG 0363100012175054 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/squash-city-footprints.json; elevations, conservatory, boilerhouse gable, and 3D SquashCity rooftop & south signage measured from Gemeente Amsterdam panoramas recording_2025-06-17_10-48-55_01016, recording_2025-06-17_10-48-55_01013, recording_2025-06-17_11-17-15_00108, and TMX7316010203-002938_pano_0011_000151 (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "white": "#f5f6f2",
+      "concrete": "#e7e9e4",
+      "greyBrick": "#9ba1a5",
+      "slate": "#434a52",
+      "dark": "#262b30",
+      "brick": "#7a5a4b",
+      "stone": "#d8ceb8",
+      "frame": "#b9c1c6",
+      "glass": "#3d5a6c",
+      "red": "#c83733"
+    },
+    "attribution": {
+      "title": "Squash City (SportCity Ketelmakerstraat 6 & historic Ketelhuis Ketelmakerstraat 4, by Prinseneiland)",
+      "author": "Map Recall",
+      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012175054",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original flat-colour 3D geometry on exact 25-vertex BAG footprint (CC0) and 159-surface 3DBAG LoD2.2 shell (CC BY 4.0) with Gemeente Amsterdam panorama facade proportions, profiled corrugated cladding, hipped café conservatory, crenellated 19th-century brick boilerhouse west gable, and 3D vector SquashCity rooftop channel-letter and squash-player logo (CC BY 4.0)."
     }
   }
 ]

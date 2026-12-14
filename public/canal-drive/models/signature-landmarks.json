@@ -318618,7 +318618,7 @@
     },
     "sportcity-haarlemmer-houttuinen": {
       "id": "sportcity-haarlemmer-houttuinen",
-      "name": "SportCity Haarlemmer Houttuinen",
+      "name": "Haarlemmer Houttuinen 39-43 (SportCity)",
       "modelUrl": "./models/sportcity-haarlemmer-houttuinen.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012167534"
@@ -318647,7 +318647,8 @@
       },
       "materialOverrides": {
         "brick": "#6f5649",
-        "white": "#e6e7e2",
+        "stone": "#e4e5df",
+        "white": "#f3f4ef",
         "slate": "#3c434a",
         "concrete": "#8f928e",
         "glass": "#395260",
@@ -318666,10 +318667,10 @@
         "min": [
           -15.831000328063965,
           -9.536743306171047e-8,
-          -24.303462982177734
+          -24.328838348388672
         ],
         "max": [
-          20.393407821655273,
+          20.410438537597656,
           17.399999618530273,
           17.666000366210938
         ]
@@ -318685,14 +318686,20 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 41.96946334838867,
+        "widthMetres": 41.99483871459961,
         "heightMetres": 17.399999713897706,
-        "depthMetres": 36.22440814971924,
-        "depthCoverage": 0.8624859083266485
+        "depthMetres": 36.24143886566162,
+        "depthCoverage": 0.862891401563372
       },
-      "triangles": 1242,
-      "bytes": 46700,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 4422,
+      "bytes": 95880,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7b45e5ceb1e6338c",
+        "buildVersion": 2,
+        "bytes": 43172,
+        "triangles": 1020
+      }
     },
     "da-costakade-49": {
       "id": "da-costakade-49",
@@ -322503,6 +322510,94 @@
       "triangles": 456,
       "bytes": 13984,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "squash-city": {
+      "id": "squash-city",
+      "name": "Squash City",
+      "modelUrl": "./models/squash-city.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012175054"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88960281,
+          52.38330961
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 64,
+        "widthMetres": 40
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.16,
+      "bagYear": 1998,
+      "surveyed": {
+        "anchor": [
+          4.88960281,
+          52.38330961
+        ],
+        "northOffsetDegrees": 0,
+        "source": "PDOK BAG 0363100012175054 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/squash-city-footprints.json; elevations, conservatory, boilerhouse gable, and 3D SquashCity rooftop & south signage measured from Gemeente Amsterdam panoramas recording_2025-06-17_10-48-55_01016, recording_2025-06-17_10-48-55_01013, recording_2025-06-17_11-17-15_00108, and TMX7316010203-002938_pano_0011_000151 (CC BY 4.0)."
+      },
+      "materialOverrides": {
+        "white": "#f5f6f2",
+        "concrete": "#e7e9e4",
+        "greyBrick": "#9ba1a5",
+        "slate": "#434a52",
+        "dark": "#262b30",
+        "brick": "#7a5a4b",
+        "stone": "#d8ceb8",
+        "frame": "#b9c1c6",
+        "glass": "#3d5a6c",
+        "red": "#c83733"
+      },
+      "attribution": {
+        "title": "Squash City (SportCity Ketelmakerstraat 6 & historic Ketelhuis Ketelmakerstraat 4, by Prinseneiland)",
+        "author": "Map Recall",
+        "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012175054",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original flat-colour 3D geometry on exact 25-vertex BAG footprint (CC0) and 159-surface 3DBAG LoD2.2 shell (CC BY 4.0) with Gemeente Amsterdam panorama facade proportions, profiled corrugated cladding, hipped café conservatory, crenellated 19th-century brick boilerhouse west gable, and 3D vector SquashCity rooftop channel-letter and squash-player logo (CC BY 4.0)."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -44.64931106567383,
+          0,
+          -20.038999557495117
+        ],
+        "max": [
+          18.73468589782715,
+          19.43899917602539,
+          20.10708999633789
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88960281,
+          52.38330961
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 63.38399696350098,
+        "heightMetres": 19.43899917602539,
+        "depthMetres": 40.14608955383301,
+        "depthCoverage": 1.003652238845825
+      },
+      "triangles": 16242,
+      "bytes": 227388,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "844dec06637bd7fb",
+        "buildVersion": 2,
+        "bytes": 72284,
+        "triangles": 2572
+      }
     }
   }
 }

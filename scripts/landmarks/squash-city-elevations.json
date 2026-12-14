@@ -1,0 +1,30 @@
+{
+  "id": "squash-city",
+  "countedBy": "counted from rectified Gemeente Amsterdam panoramas w06-94 (recording_2025-06-17_10-48-55_01016) and w05-281 (recording_2025-06-17_11-17-15_00108)",
+  "facades": [
+    {
+      "name": "Squash City east conservatory front (95 deg)",
+      "bearing": 95,
+      "photo": "artifacts/landmark-briefs/squash-city/w06-94.jpg",
+      "alongM": [4.45, 16.55],
+      "heightM": [0.2, 3.3],
+      "rows": [6],
+      "columns": 6,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Six glazed conservatory café bays beneath hipped lean-to roof on Ketelmakerstraat forecourt, topped by stepped SquashCity mansard crown above."
+    },
+    {
+      "name": "Historic Ketelhuis west brick gable (281 deg)",
+      "bearing": 281,
+      "photo": "artifacts/landmark-briefs/squash-city/w05-281.jpg",
+      "alongM": [1.0, 15.6],
+      "heightM": [0.2, 11.0],
+      "rows": [3, 3],
+      "columns": 3,
+      "symmetric": true,
+      "gables": 0,
+      "note": "Three-bay historic brick boilerhouse front along Bickersgracht: central double portal flanked by two 3x4 industrial windows below, three segmental-arched multi-pane steel windows above under crenellated stepped turret crown."
+    }
+  ]
+}
