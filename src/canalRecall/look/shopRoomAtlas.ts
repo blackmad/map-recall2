@@ -119,7 +119,9 @@ export const SHOP_ROOM_WARMTH: Readonly<Record<ShopRoomFamily, number>> = {
 export function roomFamily2(template: string, goods?: string): ShopRoomFamily | null {
   switch (template) {
     case 'laundry': return 'laundromat';
-    case 'eatery': case 'restaurant': case 'famHoreca': case 'hotel': return 'diningRoom';
+    case 'eatery': case 'restaurant': case 'famHoreca': case 'hotel':
+    case 'pizzeria': case 'japanese': case 'asian': case 'indian': case 'steakhouse': case 'mexican':
+      return 'diningRoom';
     // Lane shop-tenant-data-20261211 (shopTrades.ts): travel and copy shops are counters and desks too.
     case 'famServices': case 'estateAgent': case 'travelAgency': case 'copyShop': case 'office': return 'officeDesks';
     case 'lighting': return 'lightingShop';

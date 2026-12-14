@@ -609,7 +609,33 @@ export function bistroBooth(w: number, seed: string): PropTri[] {
   return m.tris;
 }
 
+/** Classic Amsterdam wall-hugging wooden slat café bench (gevelbankje): 1.15 m wide, 0.36 m deep, 0.78 m tall. 32 tris. */
+export function cafeBench(woodHex = '#6e4c2e', ironHex = '#222426'): PropTri[] {
+  const m = new Mesh();
+  // Cast-iron side legs/armrest frames
+  for (const x of [-0.52, 0.52]) {
+    m.box(x - 0.03, x + 0.03, -0.16, 0.16, 0, 0.44, ironHex);
+    m.box(x - 0.025, x + 0.025, -0.16, -0.1, 0.44, 0.78, ironHex);
+  }
+  // Wooden seat slab and backrest slat
+  m.box(-0.56, 0.56, -0.15, 0.17, 0.41, 0.46, woodHex);
+  m.box(-0.56, 0.56, -0.15, -0.1, 0.58, 0.76, shade(woodHex, 0.92));
+  return m.tris;
+}
+
+/** Doorway planter box with layered evergreen shrub (olive/boxwood): 0.38 m wide, 0.78 m tall. 24 tris. */
+export function planterBox(potHex = '#383432', leafHex = '#3d6636'): PropTri[] {
+  const m = new Mesh();
+  // Tapered-look architectural planter box + rim
+  m.box(-0.18, 0.18, -0.18, 0.18, 0, 0.36, potHex);
+  m.box(-0.2, 0.2, -0.2, 0.2, 0.34, 0.4, shade(potHex, 1.12));
+  // Layered evergreen foliage crown
+  m.bump(-0.2, 0.2, -0.2, 0.2, 0.38, 0.24, leafHex, shade(leafHex, 1.18));
+  m.bump(-0.14, 0.14, -0.14, 0.14, 0.56, 0.22, shade(leafHex, 1.14), shade(leafHex, 0.88));
+  return m.tris;
+}
+
 /** Cost of each fixed-size prop (tested against its builder). */
-export const PROP_COST = { omafietsPerp: OMAFIETS_PERP_TRIS, bikeRackPerp: BIKE_RACK_PERP_TRIS, omafiets: OMAFIETS_LOW_TRIS, omafietsWindow: OMAFIETS_WINDOW_TRIS, bikeRack: BIKE_RACK_TRIS, bike: 54, bakfiets: 58, rail: 6, crate: 34, crateNoCard: 32, plant: 6, plantTall: 8, barberStation: 56, washBasin: 24, counter: 14, postcardSpinner: POSTCARD_SPINNER_TRIS, stylingStation: 78, plantFull: 30, plantFullTall: 32 } as const;
+export const PROP_COST = { omafietsPerp: OMAFIETS_PERP_TRIS, bikeRackPerp: BIKE_RACK_PERP_TRIS, omafiets: OMAFIETS_LOW_TRIS, omafietsWindow: OMAFIETS_WINDOW_TRIS, bikeRack: BIKE_RACK_TRIS, bike: 54, bakfiets: 58, rail: 6, crate: 34, crateNoCard: 32, plant: 6, plantTall: 8, barberStation: 56, washBasin: 24, counter: 14, postcardSpinner: POSTCARD_SPINNER_TRIS, stylingStation: 78, plantFull: 30, plantFullTall: 32, cafeBench: 48, planterBox: 24 } as const;
 /** A bucket tier's cost for `w`. */
 export const bucketTierCost = (w: number) => 3 * (4 + Math.max(1, Math.floor(w / 0.27)) * 8);

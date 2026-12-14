@@ -12,7 +12,9 @@
 //
 // Pure: the build script (scripts/retail-ground/build-shop-refine.ts) and the browser both import it.
 
-export type RefinedTemplate = 'lighting' | 'appliance' | 'queerBar';
+export const CUISINE_TEMPLATES = ['pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican'] as const;
+export type CuisineTemplate = (typeof CUISINE_TEMPLATES)[number];
+export type RefinedTemplate = 'lighting' | 'appliance' | 'queerBar' | CuisineTemplate;
 
 let cached: boolean | undefined;
 /** The flag for this page, worker (engine/workerPool.ts forwards it) or process; a test sets `__canalRecallShopKinds2`. */
@@ -35,6 +37,30 @@ export const TYPE_FIXES: ReadonlyArray<{ name: RegExp; street: string; refine: R
   { name: /^electro[- ]?walst$/i, street: 'Jan Pieter Heijestraat', refine: 'lighting', source: 'https://www.electrowalst.nl/ ; feedback 34fc9d56 (2026-12-11)' },
 ];
 
+const hasCuisine = (list: string | undefined, re: RegExp) =>
+  !!list && list.toLowerCase().split(/[;,]/).some(v => re.test(v.trim()));
+
+/**
+ * Cuisine-specific storefront refinement for independent restaurants (and select fast-food cuisines):
+ * leaves doner, toko, frites, and pancake to their own dedicated templates in retailTemplates.ts.
+ */
+export function cuisineTemplateForTags(tags: Readonly<Record<string, string>>): CuisineTemplate | null {
+  const { amenity, cuisine } = tags;
+  if (amenity !== 'restaurant' && amenity !== 'fast_food') return null;
+  const name = (tags.name ?? '').toLowerCase();
+  // Dedicated templates already cover kebab/doner, toko/Indonesian/Surinamese, frites, and pancakes.
+  if (hasCuisine(cuisine, /^(kebab|doner|döner|shawarma|indonesian|surinamese|chinese_indonesian|friture|fries|chips|pancakes?)$/)) return null;
+  if (/\b(d[oö]ner|kebab|shoarma|shawarma|toko|roti)\b/.test(name)) return null;
+  if (hasCuisine(cuisine, /^(pizza|italian|pasta)$/) || (amenity === 'restaurant' && /\b(pizzeria|trattoria|osteria|ristorante)\b/.test(name))) return 'pizzeria';
+  if (hasCuisine(cuisine, /^(japanese|sushi|ramen|izakaya|yakitori|udon|soba|teppanyaki)$/) || /\b(sushi|ramen|izakaya)\b/.test(name)) return 'japanese';
+  if (hasCuisine(cuisine, /^(chinese|thai|korean|vietnamese|asian|noodle|dim_sum|cantonese|sichuan|malaysian|nepalese_tibetan|oriental)$/)
+    || (amenity === 'restaurant' && /\b(dim ?sum|pho\b|bibimbap|hot ?pot|noodle)\b/.test(name))) return 'asian';
+  if (hasCuisine(cuisine, /^(indian|nepalese|pakistani|sri_lankan|bangladeshi|curry)$/) || (amenity === 'restaurant' && /\b(tandoori|masala|maharaja|taj mahal|namaste|bollywood)\b/.test(name))) return 'indian';
+  if (amenity === 'restaurant' && (hasCuisine(cuisine, /^(steak_house|argentinian|grill|barbecue|steak|burger)$/) || /\b(steak ?house|grill ?room|argentijns|gaucho|el rancho)\b/.test(name))) return 'steakhouse';
+  if (hasCuisine(cuisine, /^(mexican|tacos|burrito|tex-mex|colombian|peruvian|latin_american|spanish|tapas)$/) || /\b(taqueria|cantina|tapas)\b/.test(name)) return 'mexican';
+  return null;
+}
+
 /** The refined template an OSM POI's tags ask for, or null (the row keeps its published template). */
 export function refinedTemplateForTags(tags: Readonly<Record<string, string>>): RefinedTemplate | null {
   const name = (tags.name ?? '').trim();
@@ -45,7 +71,7 @@ export function refinedTemplateForTags(tags: Readonly<Record<string, string>>): 
   if (shop === 'lighting' || shop === 'electrical') return 'lighting';
   if (shop === 'appliance') return 'appliance';
   if (shop === 'electronics' && (APPLIANCE_BRANDS[tags['brand:wikidata'] ?? ''] || APPLIANCE_NAMES.test(tags.brand ?? name) || tags.appliance)) return 'appliance';
-  return null;
+  return cuisineTemplateForTags(tags);
 }
 
 /** The template a row draws: its refinement with the flag on, else the published one. */

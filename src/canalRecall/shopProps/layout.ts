@@ -2,13 +2,13 @@
 // wall) and behind its glass (`inside`, 0.3-2.5 m deep), as data; and the deterministic placement per run and per bay,
 // seeded by the pand and the bay index, so no two windows repeat and the world compile stays stable.
 import { hash01, Mesh, posed, type PropTri } from './kit.js';
-import { flagClothOn, queerFlagsOn, shop3dInteriorsOn, shopPassOn } from './flags.js';
+import { flagClothOn, queerFlagsOn, shop3dInteriorsOn, shopPassOn, shopUpgradesOn } from './flags.js';
 import { facadeFlagTris } from '../flags/flagCloth.js';
 import { nearRoomsOn } from '../nearRooms.js';
 import { K } from './kit.js';
-import { bakfiets, bakeryVitrine, barberStation, bistroBooth, bookcase, cafeTable, cheeseRack, donerSpit, duckDisplay, fastFoodKiosks, feboAutomatiek, garmentRack, gondolaAisle, hardwareRack, hemaVitrine, pharmacyCross, pizzaOven, plantFull, ritualsSanctuary, stylingStation, bikeHex, bikeRack, BLOOMS, bucketTier, counter, crate, omafiets, OMAFIETS_SIZE, plant, postcardSpinner, PRODUCE, rail, shelfUnit, washBasin, wokBar, type Produce } from './props.js';
+import { bakfiets, bakeryVitrine, barberStation, bistroBooth, bookcase, cafeBench, cafeTable, cheeseRack, donerSpit, duckDisplay, fastFoodKiosks, feboAutomatiek, garmentRack, gondolaAisle, hardwareRack, hemaVitrine, pharmacyCross, pizzaOven, plantFull, planterBox, ritualsSanctuary, stylingStation, bikeHex, bikeRack, BLOOMS, bucketTier, counter, crate, omafiets, OMAFIETS_SIZE, plant, postcardSpinner, PRODUCE, rail, shelfUnit, washBasin, wokBar, type Produce } from './props.js';
 
-export type PropKind = 'stylingStation' | 'bike' | 'perpBike' | 'windowBike' | 'bakfiets' | 'crate' | 'bucketTier' | 'plant' | 'barberStation' | 'washBasin' | 'counter' | 'shelfUnit' | 'postcardSpinner' | 'duckDisplay' | 'cheeseRack' | 'donerSpit' | 'bakeryVitrine' | 'bookcase' | 'gondolaAisle' | 'gondolaAH' | 'gondolaJumbo' | 'gondolaRed' | 'cafeTable' | 'garmentRack' | 'hemaVitrine' | 'feboAutomatiek' | 'wokBar' | 'ritualsSanctuary' | 'pizzaOven' | 'fastFoodKiosks' | 'pharmacyCross' | 'hardwareRack' | 'bistroBooth' | 'prideFlag';
+export type PropKind = 'stylingStation' | 'bike' | 'perpBike' | 'windowBike' | 'bakfiets' | 'crate' | 'bucketTier' | 'plant' | 'barberStation' | 'washBasin' | 'counter' | 'shelfUnit' | 'postcardSpinner' | 'duckDisplay' | 'cheeseRack' | 'donerSpit' | 'bakeryVitrine' | 'bookcase' | 'gondolaAisle' | 'gondolaAH' | 'gondolaJumbo' | 'gondolaRed' | 'cafeTable' | 'garmentRack' | 'hemaVitrine' | 'feboAutomatiek' | 'wokBar' | 'ritualsSanctuary' | 'pizzaOven' | 'fastFoodKiosks' | 'pharmacyCross' | 'hardwareRack' | 'bistroBooth' | 'prideFlag' | 'cafeBench' | 'planterBox';
 
 /** A pavement row: props chosen by weight, laid along each run at about `pitchM`, `y` out from the wall (alternating by
  *  `yAlt`), turned up to `yawJitter`; `tilt` tips them towards the street; `stand` draws under or behind the row. */
@@ -91,6 +91,11 @@ export const SHOP_PROPS_3D: Readonly<Record<string, ShopPropsSpec>> = {
   turkishBakery: { inside: [{ prop: 'bakeryVitrine', count: [1, 1], depth: [0.9, 1.2], widthM: 1.7 }] },
   gelato: { inside: [{ prop: 'bakeryVitrine', count: [1, 1], depth: [0.9, 1.2], widthM: 1.6 }] },
   pizzeria: { inside: [{ prop: 'pizzaOven', count: [1, 1], depth: [1.0, 1.3], widthM: 1.7 }] },
+  japanese: { inside: [{ prop: 'wokBar', count: [1, 1], depth: [0.9, 1.2], widthM: 1.7 }] },
+  asian: { inside: [{ prop: 'wokBar', count: [1, 1], depth: [0.9, 1.2], widthM: 1.7 }] },
+  indian: { inside: [{ prop: 'bistroBooth', count: [1, 1], depth: [1.0, 1.3], widthM: 1.7 }] },
+  steakhouse: { inside: [{ prop: 'bistroBooth', count: [1, 1], depth: [1.0, 1.3], widthM: 1.7 }] },
+  mexican: { inside: [{ prop: 'cafeTable', count: [1, 2], depth: [0.7, 1.1], yawJitter: 0.25 }, { prop: 'plant', count: [1, 1], depth: [0.4, 0.7], k: 1.2 }] },
   dominos: { inside: [{ prop: 'pizzaOven', count: [1, 1], depth: [1.0, 1.3], widthM: 1.7 }] },
   nyp: { inside: [{ prop: 'pizzaOven', count: [1, 1], depth: [1.0, 1.3], widthM: 1.7 }] },
   books: { inside: [{ prop: 'bookcase', count: [1, 1], depth: [1.3, 1.6], widthM: 1.8 }] },
@@ -176,14 +181,37 @@ export const SHOP_PROPS_PASS: Readonly<Record<string, ShopPropsSpec>> = {
     inside: [{ prop: 'stylingStation', count: [3, 4], depth: [1.2, 1.5], yawJitter: 0.18 }, { prop: 'washBasin', count: [0, 1], depth: [2.0, 2.2], yaw: 0.6 }],
   },
 };
+/** Generic storefront pavement props (`?shopUpgrades=0` off): Amsterdam wall-hugging gevelbankjes (café benches)
+ *  and doorway planter boxes, kept within 0.45 m of the wall and requiring at least 1.1 m of pavement. */
+const HORECA_UPGRADE_OUTSIDE: ShopPropsSpec = {
+  outside: [
+    { props: [{ prop: 'cafeBench', weight: 1 }], pitchM: 2.8, y: 0.24, max: 1, minDepthM: 1.1 },
+    { props: [{ prop: 'planterBox', weight: 1 }], pitchM: 1.2, y: 0.26, max: 2, beside: true, minDepthM: 1.0 },
+  ],
+};
+const PLANTER_UPGRADE_OUTSIDE: ShopPropsSpec = {
+  outside: [{ props: [{ prop: 'planterBox', weight: 1 }], pitchM: 1.2, y: 0.26, max: 2, beside: true, minDepthM: 1.0 }],
+};
+const SHOP_PROPS_UPGRADES: Readonly<Record<string, ShopPropsSpec>> = {
+  eatery: HORECA_UPGRADE_OUTSIDE, restaurant: HORECA_UPGRADE_OUTSIDE, cafe: HORECA_UPGRADE_OUTSIDE, coffeeBar: HORECA_UPGRADE_OUTSIDE,
+  brownBar: HORECA_UPGRADE_OUTSIDE, pizzeria: HORECA_UPGRADE_OUTSIDE, japanese: PLANTER_UPGRADE_OUTSIDE, asian: PLANTER_UPGRADE_OUTSIDE,
+  indian: PLANTER_UPGRADE_OUTSIDE, steakhouse: PLANTER_UPGRADE_OUTSIDE, mexican: HORECA_UPGRADE_OUTSIDE, pancake: HORECA_UPGRADE_OUTSIDE,
+  bakery: HORECA_UPGRADE_OUTSIDE, wineShop: PLANTER_UPGRADE_OUTSIDE, hotel: PLANTER_UPGRADE_OUTSIDE, boutique: PLANTER_UPGRADE_OUTSIDE,
+};
+
 /** The template's props: round 1's under `?shopPass=1`, Storefronts 2.0 3D interiors under `?shop3dInteriors=1`, else SHOP_PROPS. */
-export const shopPropsFor = (template: string): ShopPropsSpec | undefined =>
-  (shopPassOn() ? SHOP_PROPS_PASS[template] : undefined)
-  ?? SHOP_PROPS[template]
-  // Lane shop-interiors-20261211: under the near-room tier (nearRooms.ts, default) the rooms chunk draws the room, so the
-  // Storefronts 2.0 relief props are not drawn in every detailed walls chunk (+744k resident vertices at Kalverstraat).
-  ?? (shop3dInteriorsOn() && !nearRoomsOn() ? SHOP_PROPS_3D[template] : undefined)
-  ?? (template === 'queerBar' && queerFlagsOn() ? QUEER_BAR_PROPS : undefined);
+export const shopPropsFor = (template: string): ShopPropsSpec | undefined => {
+  const base = (shopPassOn() ? SHOP_PROPS_PASS[template] : undefined)
+    ?? SHOP_PROPS[template]
+    // Lane shop-interiors-20261211: under the near-room tier (nearRooms.ts, default) the rooms chunk draws the room, so the
+    // Storefronts 2.0 relief props are not drawn in every detailed walls chunk (+744k resident vertices at Kalverstraat).
+    ?? (shop3dInteriorsOn() && !nearRoomsOn() ? SHOP_PROPS_3D[template] : undefined)
+    ?? (template === 'queerBar' && queerFlagsOn() ? QUEER_BAR_PROPS : undefined);
+  const up = shopUpgradesOn() ? SHOP_PROPS_UPGRADES[template] : undefined;
+  if (!up) return base;
+  if (!base) return up;
+  return { ...base, outside: base.outside ?? up.outside };
+};
 
 /** Lane shop-interiors-20261211 (`?queerFlags=1`; David 12-11, 14c72c27: "rainbow flags hanging outside explicit queer
  *  bars"): one rainbow flag on a pole out of the wall over the door side of an explicit queer bar (the queerBar
@@ -206,7 +234,7 @@ function prideFlag(): PropTri[] {
 }
 
 /** What a prop takes along the wall (m). */
-const WIDTH: Record<PropKind, number> = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4, duckDisplay: 1.8, cheeseRack: 1.8, donerSpit: 1.3, bakeryVitrine: 1.7, bookcase: 1.8, gondolaAisle: 1.8, gondolaAH: 1.9, gondolaJumbo: 1.9, gondolaRed: 1.8, cafeTable: 1.2, garmentRack: 1.6, hemaVitrine: 1.8, feboAutomatiek: 1.8, wokBar: 1.7, ritualsSanctuary: 1.8, pizzaOven: 1.7, fastFoodKiosks: 1.7, pharmacyCross: 1.7, hardwareRack: 1.8, bistroBooth: 1.7, prideFlag: 0.3 };
+const WIDTH: Record<PropKind, number> = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4, duckDisplay: 1.8, cheeseRack: 1.8, donerSpit: 1.3, bakeryVitrine: 1.7, bookcase: 1.8, gondolaAisle: 1.8, gondolaAH: 1.9, gondolaJumbo: 1.9, gondolaRed: 1.8, cafeTable: 1.2, garmentRack: 1.6, hemaVitrine: 1.8, feboAutomatiek: 1.8, wokBar: 1.7, ritualsSanctuary: 1.8, pizzaOven: 1.7, fastFoodKiosks: 1.7, pharmacyCross: 1.7, hardwareRack: 1.8, bistroBooth: 1.7, prideFlag: 0.3, cafeBench: 1.15, planterBox: 0.42 };
 const PRODUCE_ORDER = Object.keys(PRODUCE) as Produce[];
 const HAIR = ['#1d1d1b', '#7a1f2b', '#2b2b2b', '#3a2a22'] as const, PALETTE = ['#d8452f', '#f2b92e', '#3f8f4a', '#ee7f2c', '#7cb342', '#c0392b'] as const;
 
@@ -257,6 +285,8 @@ function build(kind: PropKind, r: (k: string) => number, seed: string, i: number
     case 'gondolaJumbo': return gondolaAisle(widthM ?? WIDTH.gondolaJumbo, '#f5b800', `${seed}:gjb${i}`);
     case 'gondolaRed': return gondolaAisle(widthM ?? WIDTH.gondolaRed, '#c8262d', `${seed}:grd${i}`);
     case 'cafeTable': return cafeTable(`${seed}:ct${i}`);
+    case 'cafeBench': return cafeBench(['#6e4c2e', '#5a3e26', '#7c5a38', '#3c4a3c'][Math.floor(r(`${i}:wood`) * 4)]);
+    case 'planterBox': return planterBox(['#383432', '#9e5436', '#2c3c34', '#4a4642'][Math.floor(r(`${i}:pot`) * 4)], ['#3d6636', '#4a743e', '#2f562e', '#527a44'][Math.floor(r(`${i}:leaf`) * 4)]);
     case 'garmentRack': return garmentRack(widthM ?? WIDTH.garmentRack, `${seed}:gr${i}`);
     case 'hemaVitrine': return hemaVitrine(widthM ?? WIDTH.hemaVitrine);
     case 'feboAutomatiek': return feboAutomatiek(widthM ?? WIDTH.feboAutomatiek);

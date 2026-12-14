@@ -76,3 +76,8 @@ export const noHouseFlagDiceOn = flagDefaultOn('__canalRecallNoHouseFlagDice', /
  *  template fronts in the audit. The later part of each pair moves 4 mm out (shopProps/coplanar.ts), as in the rooms.
  *  Default on; `?frontCoplanar=0` (FRONT_COPLANAR=0, the global false) leaves the fronts as before. */
 export const frontCoplanarOn = flagDefaultOn('__canalRecallFrontCoplanar', /[?&]frontCoplanar=0\b/, 'FRONT_COPLANAR');
+
+/** Generic storefront upgrades (wall-mounted menukast menu boxes, fascia gooseneck sconce lamps, window café curtains /
+ *  noren / frosted privacy bands, glazed-tile stall risers, doorway planters and gevelbankje café benches).
+ *  Default on; `?shopUpgrades=0` (SHOP_UPGRADES=0, the global false) turns them off. */
+export const shopUpgradesOn = flagDefaultOn('__canalRecallShopUpgrades', /[?&]shopUpgrades=0\b/, 'SHOP_UPGRADES');

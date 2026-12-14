@@ -58,6 +58,8 @@ import { buurtFinishBlurb, finishBlurb } from './finishBlurb';
 import { fitFinishTitle, type FinishTitleLayout } from './finishTitle';
 import { commitShownFact } from '../facts/factStore';
 import { StreetLabelCandidates } from './streetLabelCandidates';
+import { bikeDockBeacons, waterDockBeacons, type HorizonBeacon, type OffscreenDockHint } from '../ferry/horizonBeacons';
+import { ferryLinksOf, ferryPiersOf, type FerryTrack } from '../ferry/travel';
 import { occlusionWanted, StreetLabelOcclusion } from '../labels/streetLabelOcclusion';
 import { StreetLabelPlacement } from '../labels/labelFade';
 import { steepLineCapFromQuery } from '../labels/labelSteep';
@@ -710,7 +712,7 @@ export class GamePresentationRuntime {
    * The aboard notice: departure pier and allowed destination(s). On a phone it
    * sits below the plaque and minimap; on desktop between the top cards.
    */
-  _renderFerryNotice(player: Pick<Vehicle, 'ferryOrigin' | 'ferryDestinations' | 'ferryNearest'>, showMiniMap: boolean): void {
+  _renderFerryNotice(player: Pick<Vehicle, 'ferryOrigin' | 'ferryVessel' | 'ferryDestinations' | 'ferryNearest'>, showMiniMap: boolean): void {
     // Free Ride: the vessel is free on the water and lands at any street-side
     // quay (ferry/travel.ts freeLanding), so there is no pier to steer for
     // (user 2026-11-09, "not force me along an invisible path").
@@ -720,18 +722,156 @@ export class GamePresentationRuntime {
     const top = layout.mode === 'compact'
       ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10
       : 72;
-    const title = `Ferry from ${player.ferryOrigin.name}`;
-    // The vessel docks at any pier (ferry/travel.ts): near one, say how.
+    const isCanalBoat = player.ferryVessel === 'boat';
+    const title = isCanalBoat
+      ? `Canalboat from ${player.ferryOrigin.name}`
+      : `Ferry from ${player.ferryOrigin.name}`;
+    // The vessel docks at any pier or canal dock (ferry/travel.ts): near one, say how.
     const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
     const destination = near
-      ? `${near.name} pier ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer onto it to dock`
-      : `Dock at ${player.ferryDestinations || 'the connected terminal'} or any ferry pier`;
+      ? `${near.name} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike`
+      : isCanalBoat
+        ? 'Steer to any canal dock or ferry pier to return to your bike'
+        : `Dock at ${player.ferryDestinations || 'the connected terminal'} or any ferry pier`;
     ctx.save();
     ctx.font = '600 15px sans-serif';
     const width = Math.min(CANVAS_W - 24, Math.max(ctx.measureText(title).width, ctx.measureText(destination).width) + 28);
     ctx.fillStyle = '#f3ecdd'; ctx.fillRect((CANVAS_W - width) / 2, top, width, 50);
     ctx.fillStyle = '#243a47'; ctx.textAlign = 'center'; ctx.fillText(title, CANVAS_W / 2, top + 20, width - 16);
     ctx.font = '13px sans-serif'; ctx.fillText(destination, CANVAS_W / 2, top + 39, width - 16);
+    ctx.restore();
+  }
+
+  /**
+   * Horizon & shoreline docking beacons:
+   * - Aboard a ferry or canalboat (both routed and Free Ride): clear shoreline
+   *   markers on the horizon showing where you can dock and turn back into a bike,
+   *   plus an edge chevron when the landing pier is off-axis.
+   * - On a bike: nearby canalboat dock markers within ~260 m so riders can spot
+   *   where to switch into a canalboat.
+   */
+  _renderWaterDockBeacons(player: Vehicle, showMiniMap: boolean): void {
+    const track = this.track as unknown as FerryTrack | null;
+    if (!track || !Array.isArray(track.segments)) return;
+    const piers = ferryPiersOf(track);
+    if (!piers.length) return;
+
+    const layout = this._hudRects();
+    const hudBottom = layout.mode === 'compact'
+      ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 14
+      : 78;
+    const topMargin = (player.ferryOrigin && !this.freeRide) ? hudBottom + 60 : hudBottom + 12;
+    const viewport = {
+      width: CANVAS_W,
+      height: CANVAS_H,
+      topMargin,
+      sideMargin: 54,
+      horizonBandY: Math.round(CANVAS_H * 0.34),
+    };
+    const project = (x: number, y: number) => this.camera.worldToScreen(x, y) as { x: number; y: number; offView?: boolean };
+
+    let beacons: HorizonBeacon[] = [];
+    let edgeHint: OffscreenDockHint | null = null;
+    if (player.ferryOrigin) {
+      const result = waterDockBeacons(player, piers, ferryLinksOf(track), project, viewport);
+      beacons = result.beacons;
+      edgeHint = result.edgeHint;
+    } else if (isCar(this.travelMode)) {
+      beacons = bikeDockBeacons(player, piers, project, viewport);
+    } else {
+      return;
+    }
+    if (!beacons.length && !edgeHint) return;
+
+    const formatDist = (m: number) => (m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${m} m`);
+    const drawPill = (x: number, y: number, w: number, h: number, r: number) => {
+      const ctx = this.ctx;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    };
+
+    const ctx = this.ctx;
+    ctx.save();
+    for (const b of beacons) {
+      const strong = b.primary || b.close;
+      const isBoard = b.action === 'board-boat';
+      const icon = isBoard ? '⛵' : '🚲';
+      const label = `${icon} ${b.name} · ${formatDist(b.distanceM)}`;
+      ctx.font = strong ? '700 13px sans-serif' : '600 12px sans-serif';
+      const textW = ctx.measureText(label).width;
+      const padX = 11;
+      const pillW = Math.min(240, textW + padX * 2);
+      const pillH = strong ? 26 : 24;
+      const pillX = Math.max(12, Math.min(CANVAS_W - pillW - 12, b.anchorX - pillW / 2));
+      const pillY = b.badgeY - pillH / 2;
+
+      const fill = isBoard
+        ? (b.close ? '#185b73' : 'rgba(24, 72, 92, 0.90)')
+        : (strong ? '#1d4f60' : 'rgba(243, 236, 221, 0.94)');
+      const border = isBoard
+        ? '#f3ecdd'
+        : (strong ? '#f3ecdd' : '#243a47');
+      const textColor = (isBoard || strong) ? '#fffaf0' : '#1d3240';
+
+      // Vertical stem down to the shoreline anchor
+      ctx.strokeStyle = strong || isBoard ? 'rgba(255, 250, 240, 0.92)' : 'rgba(36, 58, 71, 0.72)';
+      ctx.lineWidth = strong ? 2.5 : 1.75;
+      ctx.beginPath();
+      ctx.moveTo(b.anchorX, pillY + pillH);
+      ctx.lineTo(b.anchorX, b.anchorY);
+      ctx.stroke();
+
+      // Shoreline anchor dot / ring
+      ctx.beginPath();
+      ctx.arc(b.anchorX, b.anchorY, b.close ? 6 : 4, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = border;
+      ctx.stroke();
+
+      // Badge pill
+      ctx.shadowColor = 'rgba(12, 24, 34, 0.28)';
+      ctx.shadowBlur = 6;
+      ctx.shadowOffsetY = 2;
+      drawPill(pillX, pillY, pillW, pillH, pillH / 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = strong ? 2 : 1.25;
+      ctx.strokeStyle = border;
+      ctx.stroke();
+
+      ctx.fillStyle = textColor;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+    }
+
+    if (edgeHint) {
+      const arrow = edgeHint.side === 'left' ? '◀ ' : ' ▶';
+      const core = `🚲 ${edgeHint.name} · ${formatDist(edgeHint.distanceM)}`;
+      const label = edgeHint.side === 'left' ? `${arrow}${core}` : `${core}${arrow}`;
+      ctx.font = '700 13px sans-serif';
+      const pillW = Math.min(250, ctx.measureText(label).width + 22);
+      const pillH = 28;
+      const pillX = edgeHint.side === 'left' ? 14 : CANVAS_W - pillW - 14;
+      const pillY = Math.max(topMargin + 12, Math.min(CANVAS_H * 0.42, CANVAS_H - 120));
+      ctx.shadowColor = 'rgba(12, 24, 34, 0.32)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+      drawPill(pillX, pillY, pillW, pillH, pillH / 2);
+      ctx.fillStyle = '#1d4f60';
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#f3ecdd';
+      ctx.stroke();
+      ctx.fillStyle = '#fffaf0';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+    }
     ctx.restore();
   }
 
@@ -875,8 +1015,11 @@ export class GamePresentationRuntime {
     // Both travel modes have a real model now; the canvas glyph stays only as
     // the loading fallback, and is not painted over a mesh that is ready.
     const pitched = isPitchedView(this.viewMode);
-    const byFerry = !!player.ferryOrigin;
-    const byBoat = isBoat(this.travelMode);
+    const byWaterCraft = !!player.ferryOrigin;
+    const byCanalBoat = byWaterCraft && player.ferryVessel === 'boat';
+    const byFerry = byWaterCraft && !byCanalBoat;
+    const boatMode = isBoat(this.travelMode);
+    const byBoat = boatMode || byCanalBoat;
     const byTransit = isTransit(this.travelMode);
     const showBike = !byBoat && !byTransit && !byFerry;
     this.vectorMap.setPlayerBike(player, this.osmLoader, pitched && showBike,
@@ -905,19 +1048,19 @@ export class GamePresentationRuntime {
     const litPoint = this.quizPromptName ? this.quizPromptPointIndex : (reveal?.pointIndex ?? 0);
     // Under own ground the highlight is one draped band in every travel mode, and the boat's flat canvas copy stays off.
     const draped = !!this.vectorMap.ownGroundDrapesOverlays?.();
-    if (!free && (!byBoat || draped)) {
+    if (!free && (!boatMode || draped)) {
       this.vectorMap.setStreetHighlights(
         this.track, this.osmLoader, this.learnedNames,
         litName, litSegment,
         this.routeOptions.line ? (this._liveRoutePath || this.routePath) : null);
     }
-    if (!byBoat) {
+    if (!boatMode) {
       const stamp = this._answerStamp && this.raceTime < this._answerStamp.until ? this._answerStamp : null;
       this.vectorMap.setAnsweredStreetName?.(this.track, this.osmLoader, stamp, player);
     }
 
     if (!free) this.renderer.drawTrack(this.camera, this.track);
-    if (byBoat && !draped) {
+    if (boatMode && !draped) {
       this.renderer.drawQuestionFeature(
         this.camera, this.track, litName,
         litSegment, litPoint, this.raceTime);
@@ -1015,7 +1158,8 @@ export class GamePresentationRuntime {
     this._syncHudLayout();
     const teaching = this._teachingGate();
     const showMiniMap = canShowMiniMap(this.showMiniMap, teaching);
-    if (byFerry) this._renderFerryNotice(player, showMiniMap);
+    if (byWaterCraft) this._renderFerryNotice(player, showMiniMap);
+    this._renderWaterDockBeacons(player, showMiniMap);
     // Hide a new route name from the first candidate frame, not only after the
     // delayed question opens. Otherwise the HUD reveals the answer during the
     // turn-confirmation window. Transit keeps a sticky line plaque after the
