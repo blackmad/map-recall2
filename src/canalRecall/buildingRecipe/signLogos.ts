@@ -7,9 +7,9 @@
  * packs the chunk's used logos onto ONE embedded transparent PNG atlas (zero WebGL2 array layers consumed; `cityLook`
  * preserves `material.map` / `transparent` materials untouched).
  */
-import type * as FsMod from 'node:fs';
-import type * as PathMod from 'node:path';
-import type sharpType from 'sharp';
+const isNode = typeof process !== 'undefined' && !!process.versions?.node;
+const nodeFs = isNode ? process.getBuiltinModule('node:fs') : undefined;
+const nodePath = isNode ? process.getBuiltinModule('node:path') : undefined;
 
 export interface SignLogoEntry {
   /** Relative path to the source PNG (from repo root). */
@@ -37,15 +37,9 @@ export function clearSignLogoCache(): void { cache.clear(); }
 export function loadSignLogoIndex(dir = SIGN_LOGO_DIR): Record<string, SignLogoEntry> {
   const hit = cache.get(dir);
   if (hit) return hit;
-  const getBuiltin = (globalThis as { process?: { getBuiltinModule?: (id: string) => unknown } }).process?.getBuiltinModule;
-  if (!getBuiltin) {
-    cache.set(dir, {});
-    return {};
-  }
-  const fs = getBuiltin('node:fs') as typeof FsMod;
-  const path = getBuiltin('node:path') as typeof PathMod;
-  const idxPath = path.join(dir, 'index.json');
-  const data = fs.existsSync(idxPath) ? JSON.parse(fs.readFileSync(idxPath, 'utf8')) as Record<string, SignLogoEntry> : {};
+  if (!nodeFs || !nodePath) { cache.set(dir, {}); return {}; }
+  const idxPath = nodePath.join(dir, 'index.json');
+  const data = nodeFs.existsSync(idxPath) ? JSON.parse(nodeFs.readFileSync(idxPath, 'utf8')) as Record<string, SignLogoEntry> : {};
   cache.set(dir, data);
   return data;
 }
@@ -75,6 +69,9 @@ export async function buildSignLogoAtlas(
   items: readonly SignLogoSpec[],
   opts: { width?: number; pad?: number; targetArea?: number; maxHeight?: number; minHeight?: number } = {},
 ): Promise<{ png: Uint8Array; width: number; height: number; rects: Map<string, [number, number, number, number]> }> {
+  const nodeMod = isNode ? process.getBuiltinModule('node:module') : undefined;
+  if (!nodeMod) throw new Error('buildSignLogoAtlas requires Node');
+  const sharp = nodeMod.createRequire(import.meta.url)('sharp') as typeof import('sharp').default;
   const W = opts.width ?? 512, PAD = opts.pad ?? 4, AREA = opts.targetArea ?? 16000;
   const MAX_H = opts.maxHeight ?? 128, MIN_H = opts.minHeight ?? 36;
   const uniq = new Map<string, SignLogoSpec>();
@@ -83,8 +80,6 @@ export async function buildSignLogoAtlas(
     if (!uniq.has(k)) uniq.set(k, it);
   }
 
-  const sharpName = 'sharp';
-  const sharp = ((await import(/* @vite-ignore */ sharpName)) as { default: typeof sharpType }).default;
   const prepared: Array<{ key: string; buf: Buffer; dw: number; dh: number }> = [];
   for (const [key, it] of uniq) {
     // Trim transparent margins, then tint alpha mask to `colour` unless `keepColor` is set.
