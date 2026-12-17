@@ -1379,6 +1379,8 @@ export class GameRecallRuntime {
       rememberKnownPlace: (name: string, center: LatLon) => this._rememberKnownPlace(name, center),
     });
     const correct = result.wasCorrect;
+    // A right answer screws the street's sign onto the plaque (enamelSign.ts).
+    if (correct) this._signReveal = { name: correctName, at: performance.now() };
     window.CanalRecallAnalytics?.answer(this, correct, noIdea);
     this.quizAttempts = result.attempts;
     this.quizCorrect = result.correct;
