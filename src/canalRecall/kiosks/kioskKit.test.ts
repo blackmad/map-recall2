@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {Box3, Vector3} from 'three';
-import {buildKiosk, glyphRects, minimumRectangle, panelLayout, placedKiosk, placement, textPixels, triangleCount, type KioskPart, type KioskSpec, type Pt} from './kioskKit';
+import {buildKiosk, fishOutline, glyphRects, minimumRectangle, panelLayout, placedKiosk, placement, textPixels, triangleCount, type KioskPart, type KioskSpec, type Pt} from './kioskKit';
 
 const glass: KioskSpec = {
   variant: 'glass', width: 4.6, depth: 2.6, wallHeight: 2.75, plinth: 0.08, post: 0.12, mullion: 0.08, frameDepth: 0.1,
@@ -260,4 +260,37 @@ test('kit additions leave the existing variants byte-identical (digests pinned b
     return h.digest('hex').slice(0, 16);
   };
   assert.deepEqual(Object.fromEntries(Object.entries(SPECS).map(([n, s]) => [n, digest(s)])), PINNED);
+});
+
+test('closed-stall details: window light in a solid panel, shutter seams, awning cassettes and fish finials', () => {
+  const s: KioskSpec = {
+    ...herring, faces: {
+      ...herring.faces,
+      left: {panels: [{kind: 'solid', width: 1, window: {sill: 1.2, head: 2.1, inset: 0.1, box: 0.15}}, {kind: 'solid', width: 1, seams: [1.2]}]},
+    },
+    cassettes: [{face: 'back', along: 0, width: 2.4, top: 2.4, height: 0.17, proud: 0.2}],
+    signs: [{face: 'front', along: 0, bottom: 3, width: 1.6, height: 0.4, proud: 0.06, mount: 'ridge',
+      finials: {role: 'awning', width: 0.3, height: 0.55, leanDeg: 25, shape: 'fish', eyeRole: 'sign'}}],
+  };
+  const parts = buildKiosk(s), W = s.width;
+  // the light: one glass part on the left face, from the sill to the head, recessed behind the infill
+  const glassL = parts.filter(p => {p.geometry.computeBoundingBox(); return p.role === 'glass' && p.geometry.boundingBox!.max.x < -W / 2 + 0.2;});
+  assert.equal(glassL.length, 1);
+  const g = bounds(glassL);
+  assert.ok(Math.abs(g.min.y - 1.2) < 1e-6 && Math.abs(g.max.y - 2.1) < 1e-6, `glass ${g.min.y}..${g.max.y}`);
+  assert.ok(g.max.x < -W / 2 + 0.12 && g.min.x > -W / 2 + 0.06, `glass recessed behind the infill: ${g.min.x}..${g.max.x}`);
+  // the roller box above the head stands 8 cm proud of the infill; the seam is a frame strip at 1.2 m on the other panel
+  const box = bounds(parts.filter(p => {p.geometry.computeBoundingBox(); return p.role === 'trim' && p.geometry.boundingBox!.max.x < 0;}));
+  assert.ok(Math.abs(box.min.y - 2.15) < 1e-6 && box.min.x < -W / 2, `box ${box.min.y} ${box.min.x}`);
+  assert.ok(parts.some(p => {p.geometry.computeBoundingBox(); const b = p.geometry.boundingBox!; return p.role === 'frame' && Math.abs(b.min.y - 1.185) < 1e-6 && Math.abs(b.max.y - 1.215) < 1e-6 && b.max.x < -W / 2 + 0.1;}));
+  // the cassette on the back face: 20 cm proud, top at 2.4
+  const cas = bounds(parts.filter(p => {p.geometry.computeBoundingBox(); return p.role === 'trim' && p.geometry.boundingBox!.min.z < -s.depth / 2 - 0.1;}));
+  assert.ok(Math.abs(cas.min.z - (-s.depth / 2 - 0.2)) < 1e-6 && Math.abs(cas.max.y - 2.4) < 1e-6, `cassette ${cas.min.z} ${cas.max.y}`);
+  // two fish and two eyes; the fish outline is a closed 12-gon inside its box with a forked tail at the foot
+  assert.equal(parts.filter(p => p.role === 'awning').length, 2);
+  assert.equal(parts.filter(p => p.role === 'sign').length, 3);
+  const o = fishOutline(0.3, 0.55);
+  assert.equal(o.length, 12);
+  assert.ok(o.every(([x, y]) => Math.abs(x) <= 0.15 + 1e-9 && y >= 0 && y <= 0.55 + 1e-9));
+  assert.equal(o.filter(([, y]) => y === 0).length, 2);
 });

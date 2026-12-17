@@ -51195,7 +51195,8 @@
       "bronze": "#6b5137",
       "slate": "#8e9396",
       "gold": "#2a2a2a",
-      "blue": "#3c6fa8"
+      "blue": "#3c6fa8",
+      "glass": "#3d4549"
     },
     "attribution": {
       "title": "Stubbe's Haring, Haarlemmersluis",
@@ -51203,7 +51204,7 @@
       "sourceUrl": "https://www.openstreetmap.org/node/5203239222",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original low-poly reconstruction from the typed kiosk kit, drawn shut as in the panoramas: white shutter box with a roller-shuttered end under a grey zinc hip roof, the STUBBE HARING ridge board with two blue leaping fish. Graffiti not drawn. Footprint from the BAG standplaats (CC0); proportions and tints from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      "modifications": "Original low-poly reconstruction from the typed kiosk kit, drawn shut as in the panoramas: white shutter box with a roller-shuttered end under a grey zinc hip roof, the serving side's counter panel, roller shutters and rolled-in awning cassettes, the north-west end's window with its roller box and seamed lift-up shutter, the STUBBE HARING ridge board with two blue leaping fish cut-outs. Graffiti not drawn. Footprint from the BAG standplaats (CC0); proportions and tints from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
     }
   },
   {
