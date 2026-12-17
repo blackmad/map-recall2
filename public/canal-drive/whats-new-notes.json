@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "Loading jokes all the way through",
+      "text": "The SimCity-style loading lines (\"Dredging the canals…\", \"Fishing bikes out of the canal…\") now start the moment a ride begins loading and change every two seconds, on their own line under the bar. Before, they only appeared in the last stretch of the load and then raced past; the title above the bar now keeps saying what is really happening.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-loading-quips-before.jpg",
+          "alt": "Loading screen with the joke as the title, late in the load",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-loading-quips-after.jpg",
+          "alt": "Loading screen with 'Building the city' as the title and a joke under the bar",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Windows sit in the wall",
       "text": "Ordinary windows across the city now read as openings set into the wall rather than printed on it: the head casts a soft shadow down the top of the glass, the sides of the reveal darken, the sash bars shade the pane below them, sills catch the light and throw a shadow onto the wall, and ground floors meet the pavement with a capped plinth and a contact shadow.",
       "where": [

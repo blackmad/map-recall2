@@ -2376,6 +2376,44 @@
     return flight && Number.isFinite(flight.playZoom) && flight.playZoom > 0 ? flight.playZoom : cameraZoom;
   }
 
+  // src/canalRecall/game/loadQuips.ts
+  var LOAD_QUIP_KEYS = [
+    "ride.load.line.dredging",
+    "ride.load.line.polders",
+    "ride.load.line.narrowing",
+    "ride.load.line.piles",
+    "ride.load.line.gables",
+    "ride.load.line.hoists",
+    "ride.load.line.pumping",
+    "ride.load.line.bridges",
+    "ride.load.line.bikes",
+    "ride.load.line.fishing",
+    "ride.load.line.houseboats",
+    "ride.load.line.shutters",
+    "ride.load.line.trams",
+    "ride.load.line.windowBoxes"
+  ];
+  var LOAD_QUIP_MS = 2e3;
+  var LOAD_QUIP_FADE_MS = 180;
+  function loadQuipKey(elapsedMs, offset = 0) {
+    const n = LOAD_QUIP_KEYS.length;
+    const t2 = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0;
+    const step = Math.floor(t2 / LOAD_QUIP_MS);
+    const o = Number.isFinite(offset) ? Math.floor(offset) : 0;
+    return LOAD_QUIP_KEYS[((o + step) % n + n) % n];
+  }
+  function loadQuipAlpha(elapsedMs) {
+    const t2 = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0;
+    const inSlot = t2 % LOAD_QUIP_MS;
+    const fadeIn = t2 < LOAD_QUIP_MS ? 1 : Math.min(1, inSlot / LOAD_QUIP_FADE_MS);
+    const fadeOut = Math.min(1, (LOAD_QUIP_MS - inSlot) / LOAD_QUIP_FADE_MS);
+    return Math.max(0, Math.min(fadeIn, fadeOut));
+  }
+  function loadQuipOffset(random) {
+    const r = Number.isFinite(random) ? Math.min(Math.max(random, 0), 0.999999) : 0;
+    return Math.floor(r * LOAD_QUIP_KEYS.length);
+  }
+
   // src/canalRecall/engine/startHold.ts
   var START_HOLD_CAP_MS = 1e4;
   var START_HOLD_INTRO_MIN_MS = 1800;
@@ -2399,30 +2437,8 @@
   function introHoldCapMs(spentMs, capMs = START_HOLD_CAP_MS) {
     return Math.max(START_HOLD_INTRO_MIN_MS, Math.round(capMs - Math.max(0, spentMs)));
   }
-  var START_HOLD_BUILDING_LINES = [
-    "ride.load.buildingCity",
-    "ride.load.line.dredging",
-    "ride.load.line.polders",
-    "ride.load.line.narrowing",
-    "ride.load.line.piles",
-    "ride.load.line.gables",
-    "ride.load.line.hoists",
-    "ride.load.line.pumping",
-    "ride.load.line.bridges",
-    "ride.load.line.bikes",
-    "ride.load.line.fishing",
-    "ride.load.line.houseboats",
-    "ride.load.line.shutters",
-    "ride.load.line.trams",
-    "ride.load.line.windowBoxes"
-  ];
-  var START_HOLD_LINE_MS = 1600;
-  function startHoldMessageKey(elapsedMs, base = "ride.load.settling", offset = 0) {
-    if (!(elapsedMs >= START_HOLD_MESSAGE_AFTER_MS)) return base;
-    const n = START_HOLD_BUILDING_LINES.length;
-    const step = Math.floor((elapsedMs - START_HOLD_MESSAGE_AFTER_MS) / START_HOLD_LINE_MS);
-    const i = ((Math.floor(offset) + step) % n + n) % n;
-    return START_HOLD_BUILDING_LINES[i];
+  function startHoldMessageKey(elapsedMs, base = "ride.load.settling") {
+    return elapsedMs >= START_HOLD_MESSAGE_AFTER_MS ? "ride.load.buildingCity" : base;
   }
   function revealDissolveAlpha(sinceRevealMs, capped, durationMs = REVEAL_DISSOLVE_MS) {
     if (!capped || !(durationMs > 0) || sinceRevealMs >= durationMs) return 0;
@@ -11492,8 +11508,6 @@
       const capMs = kind === "ride" ? cap : introHoldCapMs(hold.spentMs, cap);
       const base = kind === "ride" ? "ride.load.settling" : "ride.load.findingWay";
       const started = performance.now();
-      const offset = hold.lineOffset ?? 0;
-      let shown = 0;
       const token = this._loadToken;
       const mine = () => this._loadToken === token;
       if (this.state === GameState.LOADING) this.loadingProgress = Math.max(this.loadingProgress ?? 0, holdProgress(kind, 0));
@@ -11501,11 +11515,8 @@
         if (this.state !== GameState.LOADING) return;
         const elapsed = performance.now() - started;
         if (mine()) this.loadingProgress = Math.max(this.loadingProgress ?? 0, holdProgress(kind, elapsed));
-        const key = startHoldMessageKey(elapsed, base, offset);
-        if (key !== base) {
-          this.loadingMessage = t(key);
-          shown = Math.floor((elapsed - START_HOLD_MESSAGE_AFTER_MS) / START_HOLD_LINE_MS) + 1;
-        }
+        const key = startHoldMessageKey(elapsed, base);
+        if (key !== base) this.loadingMessage = t(key);
       }, 250);
       this._startHoldTicking = true;
       try {
@@ -11517,7 +11528,6 @@
       const out = this._lastMapSettle;
       const ms = out?.ms ?? Math.round(performance.now() - started);
       hold.spentMs += ms;
-      hold.lineOffset = offset + shown;
       hold.capped = !!out?.timedOut;
       hold.holds.push({ kind, ms, capMs, timedOut: !!out?.timedOut, pending: out?.pending ?? [] });
       this._revealDissolve = hold.capped ? { at: -1, capped: true } : null;
@@ -11527,6 +11537,19 @@
      * baked tiers at the held camera) at 10 Hz desktop / 4 Hz touch. The game never synced the world while loading, so
      * the baked cells the aim planned stayed undrawn and far prisms stood in for them until the reveal.
      */
+    /**
+     * The quip under the loading bar (loadQuips.ts): its clock starts with each load (_loadToken), so the lines change
+     * at a steady pace from the first frame instead of arriving in a rush during the start hold.
+     */
+    _loadQuipNow() {
+      const token = this._loadToken;
+      const now = performance.now();
+      if (!this._loadQuip || this._loadQuip.token !== token) this._loadQuip = { token, startedAt: now, offset: loadQuipOffset(Math.random()) };
+      const elapsed = now - this._loadQuip.startedAt;
+      const text = t(loadQuipKey(elapsed, this._loadQuip.offset));
+      this._loadingQuipText = text;
+      return { text, alpha: loadQuipAlpha(elapsed) };
+    }
     _tickHeldWorld() {
       if (!this._startHoldTicking) return;
       const view = this.vectorMap;
@@ -12151,7 +12174,8 @@
         return;
       }
       if (this.state === GameState.LOADING) {
-        this.loadingScreen.draw(ctx, this.loadingMessage, this.loadingProgress);
+        const quip = this._loadQuipNow();
+        this.loadingScreen.draw(ctx, this.loadingMessage, this.loadingProgress, quip);
         this._tickHeldWorld();
         return;
       }
