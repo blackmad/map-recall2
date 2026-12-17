@@ -824,7 +824,11 @@ const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
  // orthophoto (#939696 to #747b82) and of its underside in panorama recording_2025-06-17_09-10-34_02640 (#5e6c69). Used by no other model.
- canopyGlass:'#86908f'};
+ canopyGlass:'#86908f',
+ // Builder-tagged tenant glass (lane retail-bays-d, 2026-12-17): drawn exactly as `glass` (its hex, or the spec's glass override) and
+ // slotted `glass`, plus `canalhouseSurface: 'shop'` so scripts/retail-fit/extract-glb-apertures.ts takes it for aperture mode. Named
+ // glass* so the opening audits (geometryAudit OPENING_MATERIAL, /^glass/) read it as glazing. Unused, every export is unchanged.
+ glassShop:'#527787'};
 type Colour=keyof typeof palette;
 let parts: {g:T.BufferGeometry,c:Colour,hex?:string,unlit?:boolean,label?:boolean}[]=[];
 /** Native decal geometry is already transformed by its builder; do not translate it again. */
@@ -996,7 +1000,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  doc.getRoot().setDefaultScene(scene);
  const groups=new Map<string,{colour:Colour;hex:string;unlit:boolean;precise:boolean;label:boolean;geometries:T.BufferGeometry[]}>();
  for(const part of parts){
-  const hex=part.hex??spec.materialOverrides?.[part.c]??(id==='keith-haring-mural'&&part.c==='brick'?'#564840':palette[part.c]),unlit=!!part.unlit,label=!!part.label;
+  const hex=part.hex??spec.materialOverrides?.[part.c]??(part.c==='glassShop'?spec.materialOverrides?.glass:undefined)??(id==='keith-haring-mural'&&part.c==='brick'?'#564840':palette[part.c]),unlit=!!part.unlit,label=!!part.label;
   const materialName=label?`sign-label-${part.c}`:part.hex?`decal-${hex.slice(1)}-${unlit?'unlit':'lit'}`:part.c;
   const split=spec.preservePositionPrecision?(unlit?{precise:part.g}:splitGraphicSupportGeometry(part.g,protection)):{ordinary:part.g};
   for(const [precision,g]of Object.entries(split)){
@@ -1022,7 +1026,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   // `measuredOverrides` specs only: a stated wall colour is drawn as stated (material-slot-tags.ts statedOverrideExtras). Without the flag: unchanged.
   else if(!group.label){const tag=slotTagFor(id,name),base=tag?tagExtras(inferredSlotExtras(name,group.hex),tag):inferredSlotExtras(name,group.hex);
    // Reflective glass (glass-finish-tags.ts, `?glassReflect=1`): an extra on tagged materials only.
-   material.setExtras(glassFinishExtras(statedOverrideExtras(base,spec.measuredOverrides&&!name.startsWith('decal-')?spec.materialOverrides?.[name]:undefined,group.hex),glassFinishTagFor(id,name)));}
+   material.setExtras({...glassFinishExtras(statedOverrideExtras(base,spec.measuredOverrides&&!name.startsWith('decal-')?spec.materialOverrides?.[name]:undefined,group.hex),glassFinishTagFor(id,name)),...(name==='glassShop'?{canalhouseSurface:'shop'}:{})});}
   if(id==='conservatorium'&&!name.startsWith('decal-')&&!group.label&&group.colour==='glass')material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,.28]).setAlphaMode('BLEND');
   const opacity=(spec as {materialOpacity?:Record<string,number>}).materialOpacity?.[group.colour];
   if(opacity!==undefined&&id!=='conservatorium'&&!name.startsWith('decal-')&&!group.label)material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,opacity]).setAlphaMode('BLEND');

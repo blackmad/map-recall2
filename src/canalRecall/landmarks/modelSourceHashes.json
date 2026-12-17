@@ -1,5 +1,5 @@
 {
-  "toolchain": "55d716c3db1e75e61f2c681a1ffd8d9520948a451aa607b2d2055a48d52e7d90",
+  "toolchain": "0b812c780557304059e678befeec507e9fd6cd8e7eb0e3562c66d296b968a5ce",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -445,8 +445,8 @@
     "kinkerstraat-49-63": "a896ac50381c45a3fa1123603c09b2cdb7d0edf1cdb21e5d071ce112dae2017a",
     "kinkerstraat-56-84": "05030919bd046ddd028251bf352dce4b5000a5410f789da9d23af85a7a1463a8",
     "kinkerstraat-65-87": "6c385d4ca4340a83e956836352f4fe9d182c9ef9a15101fe88458ad74dcb709c",
-    "kinkerstraat-86-110": "3870d0edfa4cd7aa93072dc39f268c21fdeae34d9c206d995690c63d200ca258",
-    "kinkerstraat-89": "9bf521d0941d5e74b5f5a31c8de42abd47b8be939132c35d2c69debad5a933d2",
+    "kinkerstraat-86-110": "a7300157ea108c0cf96bbe134ccd9ce51e81d25d00f3009db90ea0925713a4c1",
+    "kinkerstraat-89": "721a0e9a0e7ca8bc4b1896edcf7a429c773b1c80ae6586c94ab956bc6eca56bc",
     "kiosk-dr-falafel": "f227bf2413dd2cd61efa4e7d9cd2da76aabf62bda5c534ab90997c67fee7ef14",
     "kiosk-dumplings-nassauplein": "6c0a0d4c5663495d2534dcd006b8f8e4d6f498d0e7b26862a4219761fdf3dc36",
     "kiosk-frens-haringhandel": "dfe78339be0e95eb8a7455c6770fec0260a7e4fe4547f9d652eed888985e9550",

@@ -277,7 +277,8 @@ export function measureFacade(soup: MaterialSoup, f: FacadeInventory, cell = 0.1
   const r = renderElevation(soup, f, cell);
   const {W, H, mat, shade} = r;
   const openingNames = new Set((f.openings ?? ['glass', 'dark']).map(s => s.toLowerCase()));
-  const isOpening = soup.materials.map(m => openingNames.has(m.name.toLowerCase()));
+  // `glassShop` (builder-tagged tenant glass, build-manual-landmarks.ts) is glass to every opening count.
+  const isOpening = soup.materials.map(m => openingNames.has(m.name.toLowerCase()) || (openingNames.has('glass') && m.name === 'glassShop'));
   // Silhouette: any rendered pixel (whole face), then the optional photo-span crop.
   let sx0 = W, sx1 = -1;
   for (let i = 0; i < W * H; i++) if (mat[i] >= 0) { const x = i % W; sx0 = Math.min(sx0, x); sx1 = Math.max(sx1, x); }

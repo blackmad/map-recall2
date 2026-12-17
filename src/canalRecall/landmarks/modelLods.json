@@ -5581,14 +5581,14 @@
   }
  },
  "kinkerstraat-89": {
-  "sourceHash": "814a26b22f7e11bf",
+  "sourceHash": "06a6adeeef34f1b6",
   "buildVersion": 2,
-  "bytes": 102016,
+  "bytes": 103272,
   "triangles": 6222,
   "lod2": {
-   "sourceHash": "814a26b22f7e11bf",
+   "sourceHash": "06a6adeeef34f1b6",
    "buildVersion": 6,
-   "bytes": 30932,
+   "bytes": 31320,
    "triangles": 1500
   }
  },
