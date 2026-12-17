@@ -349,10 +349,10 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   } },
   { id: 'gallery-walkway', styles: ['postwar'], p: 0.18, group: 'balcony', build: (c, s) => {
     for (let k = 0; k < Math.min(8, c.layout.storeys); k++) { const z = storeyZ(c, k) + 0.02; s.box(c.f, 0, c.f.len, 0, 1.5, z, z + 0.18, CONCRETE, true); s.box(c.f, 0, c.f.len, 1.45, 1.5, z + 0.18, z + 1.05, '#e6e2d8'); } } },
-  { id: 'satellite-dishes', styles: ['postwar'], p: 0.3, build: (c, s) => {
-    if (c.layout.storeys < 1) return;
-    for (let k = 0; k < 3; k++) { const x = hash01(`${c.wallKey}:sd${k}`) * c.f.len, z = storeyZ(c, Math.floor(hash01(`${c.wallKey}:sz${k}`) * Math.max(1, c.layout.storeys))) + 1.3;
-      s.box(c.f, x - 0.3, x + 0.3, 0.9, 0.95, z - 0.3, z + 0.3, '#e9e7e2'); } } },
+  // No satellite-dishes extra (removed 2026-12-17, feedback "what's this white artifact?", Pieter Calandlaan, pand
+  // 0363100012124357 above Broodjeszaak Polat): it diced three in ten postwar walls and drew each "dish" as a flat
+  // 0.6 m white square standing 0.9 m off the wall. Its three keys (`sd0..2`) hash to nearly the same x, so the three
+  // squares stacked into one 1.5 m white plate across a first-floor window. Nothing read says a house has dishes.
   { id: 'entrance-slab', styles: ['postwar', 'modern', 'tower'], p: 0.4, build: (c, s) => {
     const x = doorX(c); if (x == null) return;
     if (doorHeadFitOn()) { const z = doorHeadZ(c, 0.15); if (z != null) s.box(c.f, x - 1.3, x + 1.3, 0, 1.0, z, z + 0.15, CONCRETE, true); return; }
