@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { auditCell } from '../../src/canalRecall/ownGround/groundAudit.ts';
-import { GROUND_SPOTS, GROUND_SPOT_RADIUS_M } from '../../src/canalRecall/ownGround/groundRegressions.ts';
+import { FEEDBACK_GROUND_SPOTS, GROUND_SPOTS, GROUND_SPOT_RADIUS_M } from '../../src/canalRecall/ownGround/groundRegressions.ts';
 import { R2_GROUND_PROBES, R2_GROUND_SPOTS, R2_ROAD_PROBES, R2_ZFIGHT_M2 } from '../../src/canalRecall/ownGround/r2GroundRegressions.ts';
 import { OPEN_GROUND_LAYER } from '../../src/canalRecall/ownGround/groundSurface.ts';
 import { layersAt } from '../../src/canalRecall/ownGround/groundCell.ts';
@@ -28,7 +28,11 @@ Pins (ceilings are G1's measured values + 5 %, m2 within ${GROUND_SPOT_RADIUS_M}
   shard area per named place; Kranenbergpad float and > 5 cm poke; Overschiestraat one slot over its three tunnel ways;
   no closed mouth without a tunnel-tagged way within 25 m in cells 2_3 and -4_-4; the named building fronts (lane F4,
   frontRegressions.ts) not buried by the street under the base rule; the bridge feedback pins of
-  bridge-feedback-pins.ts (Muntplein railings, survey caps, Lelylaan). Exit 1 on a failure.`;
+  bridge-feedback-pins.ts (Muntplein railings, survey caps, Lelylaan); the feedback ground places (groundRegressions.ts
+  FEEDBACK_GROUND_SPOTS, open defects of the 2026-12-17 queue): each place's shard area no more than its reading + 5 %
+  (an open place is reported "open", never failed for being broken; it fails only when it gets worse). Exit 1 on a failure.
+
+  --feedback-only   only the feedback ground places (their readings, for FEEDBACK_GROUND_SPOTS.shardM2)`;
 if (process.argv.includes('--help')) { console.log(HELP); process.exit(0); }
 
 const ROOT = 'public/data/extracts/amsterdam';
@@ -56,9 +60,32 @@ const QUAY_CORNER = { lng: 4.8683, lat: 52.3706, end: [[-17.1, -5.0], [4.8, 3.1]
 let failed = 0;
 const check = (ok: boolean, what: string) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}`); if (!ok) failed++; };
 
+/**
+ * Feedback ground places (lane 0-A ground-census 2026-12-17): open defects from the feedback queue. Each is reported
+ * with its reading and fails only when its shard area grows past the recorded reading + 5 % (a ratchet: a fix lowers
+ * `shardM2` in groundRegressions.ts in the same commit). The defect itself stays visible as an `open` line.
+ */
+async function feedbackPlaces(store: GroundStore): Promise<void> {
+  const byCell = new Map<string, typeof FEEDBACK_GROUND_SPOTS[number][]>();
+  for (const s of FEEDBACK_GROUND_SPOTS) { const [x, y] = toLocal(s.lng, s.lat), k = store.cellAt(x, y); (byCell.get(k) ?? byCell.set(k, []).get(k)!).push(s); }
+  for (const [key, spots] of [...byCell].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const input = await store.cellInput(key, 0), cell = buildCell(input);
+    const audit = auditCell({ cell, dtm: store.surface.relief, windows: spots.map(s => { const [x, y] = toLocal(s.lng, s.lat); return { id: s.id, x, y, r: s.r }; }), noTJunctions: true });
+    for (const s of spots) {
+      const d = audit.windows[s.id].d, cap = s.shardM2 * SLACK;
+      const line = `${s.id} [${s.notes.join(' ')}]: shard ${d.shardM2.toFixed(0)} m2 within ${s.r} m (poke ${d.pokeM2.toFixed(0)}, > 5 cm ${d.pokeSevereM2.toFixed(0)}, z-fight ${d.zfightM2.toFixed(0)}, crack ${d.crackM2.toFixed(0)}, float ${d.floatM2.toFixed(0)}, thin ${d.thinM2.toFixed(0)})`;
+      if (s.shardM2 <= 0) { console.log(`open ${line} (no reading recorded)`); continue; }
+      if (d.shardM2 > cap) check(false, `${line} <= ${cap.toFixed(0)} (the open defect grew)`);
+      else console.log(`open ${line}, reading ${s.shardM2}${d.shardM2 < s.shardM2 * 0.8 ? ' (20 % better: lower shardM2)' : ''}`);
+    }
+    store.forgetCells(new Set(GroundStore.neighbours(key)));
+  }
+}
+
 async function main(): Promise<void> {
   const store = new GroundStore(read, { parks: true, roads: true, rails: true });
   await store.init();
+  if (process.argv.includes('--feedback-only')) { await feedbackPlaces(store); console.log(failed ? `${failed} ground spot pin(s) failed` : 'ground spot pins passed'); if (failed) process.exitCode = 1; return; }
   const byCell = new Map<string, typeof GROUND_SPOTS[number][]>();
   for (const s of GROUND_SPOTS) { const [x, y] = toLocal(s.lng, s.lat), k = store.cellAt(x, y); (byCell.get(k) ?? byCell.set(k, []).get(k)!).push(s); }
   for (const [key, spots] of byCell) {
@@ -139,6 +166,7 @@ async function main(): Promise<void> {
   }
   // Bridge feedback pins (2026-11-13: Muntplein rails, Rijckerbrug/Machineslootbrug slabs, Lelylaan), here so they gate check:canal.
   await bridgeFeedbackRegressions(read, check);
+  await feedbackPlaces(store);
   console.log(failed ? `${failed} ground spot pin(s) failed` : 'ground spot pins passed');
   if (failed) process.exitCode = 1;
 }
