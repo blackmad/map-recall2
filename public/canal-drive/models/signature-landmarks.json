@@ -311730,14 +311730,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -37.54106521606445,
-          -3.814697322468419e-7,
-          -47.604759216308594
+          -37.56446075439453,
+          0,
+          -44.49943161010742
         ],
         "max": [
-          54.2780647277832,
-          14.9399995803833,
-          56.253868103027344
+          53.682098388671875,
+          15.359999656677246,
+          56.24782180786133
         ]
       },
       "placement": {
@@ -311751,13 +311751,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 103.85862731933594,
-        "heightMetres": 14.939999961853033,
-        "depthMetres": 91.81912994384766,
-        "depthCoverage": 1.9960680422575579
+        "widthMetres": 100.74725341796875,
+        "heightMetres": 15.359999656677246,
+        "depthMetres": 91.2465591430664,
+        "depthCoverage": 1.9836208509362263
       },
-      "triangles": 2384,
-      "bytes": 60024,
+      "triangles": 10638,
+      "bytes": 144864,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
         "sourceHash": "3c208b5cb39576f5",
