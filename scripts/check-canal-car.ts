@@ -968,6 +968,79 @@ let deadEndSummary = '';
 }
 
 {
+  // Feedback triage 2026-12-17 (docs/handoffs/feedback-triage-20261217.md, lane 5). Rider positions are the notes'
+  // context.player through the camera centre (scripts/feedback/note-pose-shots.mjs). Each pin measures the place as it
+  // is today; the ones that stay blocked say why, and flip when the data that would open them lands.
+  const motor = (index: number) => isMotorOnlyHighway(routing[index].highway) || routingMotorNames.has(routing[index].name ?? '');
+  const north = (at: [number, number], metres: number, bearingDeg: number): [number, number] => [
+    at[0] + Math.cos(bearingDeg * Math.PI / 180) * metres / 111_320,
+    at[1] + Math.sin(bearingDeg * Math.PI / 180) * metres / (111_320 * Math.cos(at[0] * Math.PI / 180)),
+  ];
+  const lines: string[] = [];
+  // 3364e549 (2026-11-30, build 0fa834e4, "can't drive here, should I be able to?"): the rider faces north up what
+  // looks like a wide straight road. It is the A10 (Ringweg-West, motorway, bridge=yes layer 1) over the
+  // Heemstedestraat, drawn at grade; the rider stands on the parking aisle under it (w144335094). Motorways are closed
+  // to bikes by law (bikeAccess.ts MOTOR_ONLY_HIGHWAYS), so this stays blocked BY DESIGN; the misleading part is the
+  // viaduct drawn on the ground (lane 0, viaducts from reviewed records).
+  {
+    const report: [number, number] = [52.351889, 4.842700];
+    const near = routing.filter((street, index) => (street.paths ?? (street.path ? [street.path] : [])).some(path => path.some(q => metersBetween(q, report) < 20)) && motor(index));
+    assert.ok(near.some(street => street.name === 'Ringweg-West' && street.highway === 'motorway'), '3364e549: the A10 (Ringweg-West motorway) passes over the report position');
+    const world = plazaWorld(report, 400, motor);
+    const at = world.toWorld(...report);
+    assert.equal(world.blocked(at.x, at.y, world.bgt), false, '3364e549: the report position (the parking aisle under the A10) rides');
+    const up = world.ride(report, north(report, 60, 4), world.bgt);
+    assert.ok(up.stops > 20, `3364e549: north along the A10 deck is off every corridor, by design (${up.stops}/${up.steps} m blocked)`);
+    lines.push(`A10 over Heemstedestraat (3364e549): motorway, ${up.stops}/${up.steps} m north blocked by design`);
+  }
+  // 48c3a4fe (2026-11-30, build 26769027, "need to not get stuck here"): the Oosterdok quay by the Prins Hendrikkade.
+  // The rider stands on BGT voetpad G0363.23b993bb (3,603 m2); heading 215 the bike meets a 3-5 m strip that is in no
+  // BGT plaza piece and on no corridor before the next voetpad piece (G0363.7deb41c7). KNOWN GAP: the strip is not in
+  // bgt-plazas-v1 (most likely the quay's parkeervlak or planting, which the plaza rule rejects). Opening it needs the
+  // BGT strip's class (PDOK, not reachable from this lane); the pin flips when a plaza or paved link covers it.
+  {
+    const report: [number, number] = [52.372276, 4.910159];
+    const world = plazaWorld(report, 400, undefined, true, true, true);
+    const at = world.toWorld(...report);
+    assert.equal(world.blocked(at.x, at.y, world.bgt), false, '48c3a4fe: the report position rides (BGT voetpad)');
+    const ahead = world.ride(report, north(report, 12, 215), world.bgt);
+    assert.ok(ahead.stops > 0 && ahead.stops <= 6, `48c3a4fe: KNOWN GAP, a narrow strip south-west of the report is off-road (${ahead.stops}/${ahead.steps} m blocked)`);
+    const back = world.ride(report, north(report, 15, 90), world.bgt);
+    assert.equal(back.stops, 0, '48c3a4fe: the rider can ride out east along the quay');
+    lines.push(`Oosterdok quay (48c3a4fe): known ${ahead.stops} m strip SW`);
+  }
+  // 218082f3 (2026-12-14, build 5418636e, "also I should be able to bike here"): the Desideriusbrug (w35928211,
+  // highway=footway bicycle=no bridge 396) into the Erasmuspark, behind bollards. OSM bans bikes on the bridge and on
+  // the park path it lands on (w24980063, footway bicycle=no); park paths (parkPaths.ts) keep hard bans out, and a walk
+  // link (#405 q3) needs a rideable way on both sides, so there is none. Closed BY THE DATA: opening it means walking
+  // the bike on bicycle=no park paths, which is David's call (the dismount rule, 02297507, stops short of it).
+  {
+    const deck: [number, number] = [52.3736285, 4.852299];
+    assert.ok(!walkBridges.links.some(link => link.bridges.includes('w35928211')), '218082f3: no walk link over the Desideriusbrug');
+    const world = plazaWorld(deck, 500, undefined, true, true, true);
+    const d = world.toWorld(...deck);
+    assert.ok(world.blocked(d.x, d.y, world.bgt), '218082f3: the Desideriusbrug deck (bicycle=no, into bicycle=no park paths) is off every corridor');
+    lines.push('Desideriusbrug (218082f3): bicycle=no both sides, closed by the data');
+  }
+  // 36bb3f52 (2026-12-14, build 5418636e, "why can't I cross this bridge?"): the Trapjesbrug over the Lijnbaansgracht
+  // north of the Tuinstraat (w38300074, footway bridge 130), with steps at both ends (w4361822, w38300076; the name
+  // means "little steps bridge"). Walk links exclude a bridge whose only ways on are steps (walkBridgeLinks.ts
+  // 'stairs-only'), so it stays closed BY RULE. Carrying the bike over a stepped bridge is David's call.
+  {
+    const deck: [number, number] = [52.3762665, 4.878264];
+    assert.ok(!walkBridges.links.some(link => link.bridges.includes('w38300074')), '36bb3f52: the Trapjesbrug (steps both ends) is not a walk link');
+    const world = plazaWorld(deck, 500, undefined, true, true, true);
+    const d = world.toWorld(...deck);
+    assert.ok(world.blocked(d.x, d.y, world.bgt), '36bb3f52: the Trapjesbrug deck stays off-road (steps at both ends)');
+    const report: [number, number] = [52.376251, 4.878320];
+    const r = world.toWorld(...report);
+    assert.equal(world.blocked(r.x, r.y, world.bgt), false, '36bb3f52: the report position, at the foot of the steps, is on the Lijnbaansgracht corridor');
+    lines.push('Trapjesbrug (36bb3f52): steps, closed by rule');
+  }
+  deadEndSummary += `; triage 2026-12-17: ${lines.join(', ')}`;
+}
+
+{
   // Named walk links (walkBridges.ts, #405 q3): foot-only bridges that join two parts of the cycling graph. With the
   // links the deck rides and the far landing is reached; without them the deck is off every corridor.
   //  - Zebrabrug (OSM 27687894), Plantage/Artis side of the Nieuwe Vaart: saves ~416 m.
