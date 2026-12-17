@@ -223,11 +223,17 @@ function viewportPx(): [number, number] {
   return g.innerWidth && g.innerHeight ? [g.innerWidth, g.innerHeight] : [1180, 734];
 }
 
-/** bridgeGaps step 3, dry way decks over land (issue #178): off by default; `?dryWayDecks=1` or `window.__canalRecallDryWayDecks = true` turns it on. */
-function dryWayDecksFlag(): boolean {
-  const g = globalThis as { __canalRecallDryWayDecks?: boolean; location?: { search?: string } };
-  if (typeof g.__canalRecallDryWayDecks === 'boolean') return g.__canalRecallDryWayDecks;
-  return /[?&]dryWayDecks=(1|true|on)\b/.test(g.location?.search ?? '');
+/**
+ * bridgeGaps step 3, dry way decks over land (issue #178): off by default; `?dryWayDecks=1` or
+ * `window.__canalRecallDryWayDecks = true` turns it on. `?dryWayDecks=registered` (or the window value 'registered',
+ * lane viaduct-decks-20261217): only the bridge ways inside a reviewed crossing record's road deck, at its levels, with
+ * the register's floor caps in the relief (registeredDecks.ts); David rides the named places before any default changes.
+ */
+export function dryWayDecksFlag(): boolean | 'registered' {
+  const g = globalThis as { __canalRecallDryWayDecks?: boolean | 'registered'; location?: { search?: string } };
+  if (typeof g.__canalRecallDryWayDecks === 'boolean' || g.__canalRecallDryWayDecks === 'registered') return g.__canalRecallDryWayDecks;
+  const q = g.location?.search ?? '';
+  return /[?&]dryWayDecks=registered\b/.test(q) ? 'registered' : /[?&]dryWayDecks=(1|true|on)\b/.test(q);
 }
 /** Deck spans where a street passes under a track off the bridges (railSpans.ts, lane rails-classb): on by default; `?railSpans=0` or `window.__canalRecallRailSpans = false` builds without them (the A/B at the Piet Kranenbergpad). */
 export function railSpansFlag(): boolean {
@@ -623,7 +629,7 @@ export class OwnGround {
   async load(root: string): Promise<void> {
     this.dispose(false);
     this.startup.loadAt ??= performance.now();
-    const storeOptions = { ...(groundParallelInitFlag() ? {} : { parallelInit: false }), parks: this.opts.parks, rails: this.opts.rails, roads: this.opts.roads, reliefTile: this.reliefLoader(root), prepareOnly: true, ...(groundPlanShareFlag() ? {} : { planShare: false }), ...(groundDeterministicFlag() ? {} : { deterministic: false }), ...(this.railRetryOn ? {} : { railRetry: false }), ...(bridgeGapsFlag() ? {} : { bridgeGaps: false }), ...(dryWayDecksFlag() ? { dryWayDecks: true } : {}), ...(railDecksFlag() ? {} : { railDecks: false }), ...(railSpansFlag() ? {} : { railSpans: false }), ...(roadSliversFlag() ? {} : { roadSlivers: false }), ...(portalEndsFlag() ? {} : { portalEnds: false }), ...(rampGapsFlag() ? {} : { rampGaps: false }), ...groundFixOptions(groundFixFlags()), ...groundTrialOptions(groundTrialFlags()), ...(crossingsFlag() ? {} : { crossings: false }) };
+    const storeOptions = { ...(groundParallelInitFlag() ? {} : { parallelInit: false }), parks: this.opts.parks, rails: this.opts.rails, roads: this.opts.roads, reliefTile: this.reliefLoader(root), prepareOnly: true, ...(groundPlanShareFlag() ? {} : { planShare: false }), ...(groundDeterministicFlag() ? {} : { deterministic: false }), ...(this.railRetryOn ? {} : { railRetry: false }), ...(bridgeGapsFlag() ? {} : { bridgeGaps: false }), ...(dryWayDecksFlag() ? { dryWayDecks: dryWayDecksFlag() } : {}), ...(groundV2Flag() ? { floorCaps: true } : {}), ...(railDecksFlag() ? {} : { railDecks: false }), ...(railSpansFlag() ? {} : { railSpans: false }), ...(roadSliversFlag() ? {} : { roadSlivers: false }), ...(portalEndsFlag() ? {} : { portalEnds: false }), ...(rampGapsFlag() ? {} : { rampGaps: false }), ...groundFixOptions(groundFixFlags()), ...groundTrialOptions(groundTrialFlags()), ...(crossingsFlag() ? {} : { crossings: false }) };
     this.ready = false;
     if (!/\/amsterdam\/?$/.test(root)) { this.store = new GroundStore(httpFetchBytes(root), storeOptions); return; }
     // The workers start with the ground (groundEarlyWorkersFlag, lane LS): their own init runs alongside the page's

@@ -8243,7 +8243,18 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float wk = weight * smoothstep(fade.x, fade.y, sizePx);
     if (wk <= 0.0) continue;
     float outer = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
-    if (outer <= 0.0) continue;
+    if (outer <= 0.0) continue;${recess ? `
+    // Window recess (look/windowRecess.ts): the frame sits back in the opening; the masonry reveal shows between, the
+    // soffit in shadow and the two jambs lit differently. The frame and glass below are drawn in the inset opening.
+    float rvx = min(10.0, 0.10 * (r.y - r.x)), rvy = min(14.0, 0.10 * (r.w - r.z));
+    r = vec4(r.x + rvx, r.y - rvx, r.z, r.w - rvy);
+    float inner = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
+    float reveal = max(outer - inner, 0.0);
+    float soffit = smoothstep(r.w - fw.y, r.w + fw.y, p.y);
+    float revealShade = mix(p.x < 0.5 * (r.x + r.y) ? 0.58 : 0.82, 0.40, soffit);
+    c = mix(c, vec3(revealShade * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)}), reveal * wk); m = mix(m, vec2(1.0, 0.0), reveal * wk);
+    outer = inner;
+    if (outer <= 0.0) continue;` : ""}
     // Band mode: the frame ring at least frameMinPx wide on screen (widened into the glass, the outline stays), drawn
     // at the contrast k that keeps its integrated tone: true ring area over the drawn ring's.
     float k = 1.0, ixd = ix, iyd = iy;
@@ -8296,13 +8307,13 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float pr = 0.5 * wp, pcy = py1 - pr, pdx = clamp(p.x - xm, -pr, pr);
     float ps = clamp((p.x - px0) / wp, 0.0, 1.0);
     float paneTop = shape > 1.5 ? (p.y > pcy ? pcy + sqrt(max(pr * pr - pdx * pdx, 0.0)) : py1) : (shape > 0.5 ? py1 - paneRise + 4.0 * paneRise * ps * (1.0 - ps) : py1);
-    float recessH = clamp(0.20 * hp, 12.0, 28.0);
-    float headShade = 1.0 - 0.30 * exp(-max(paneTop - p.y, 0.0) / max(0.42 * recessH, fpx.y));
+    float recessH = clamp(0.30 * hp, 18.0, 45.0);
+    float headShade = 1.0 - 0.50 * exp(-max(paneTop - p.y, 0.0) / max(0.42 * recessH, fpx.y));
     float jambed = muntin < 4.5 || muntin > 5.5 ? 1.0 : 0.0;
-    float jambShade = 1.0 - 0.14 * jambed * exp(-min(max(p.x - px0, 0.0), max(px1 - p.x, 0.0)) / max(6.0, fpx.x));
+    float jambShade = 1.0 - 0.30 * jambed * exp(-min(max(p.x - px0, 0.0), max(px1 - p.x, 0.0)) / max(10.0, fpx.x));
     float barDropY = muntin < 1.5 ? top - 0.29 * h - 2.0 : muntin < 2.5 ? top - 0.27 * h - 2.0 : muntin < 3.5 ? top - 0.42 * h - 8.0 : muntin < 4.5 ? top - 0.5 * h - 3.0 : top - 0.27 * h - 2.0;
     float barShown = muntin > 3.5 && muntin < 4.5 ? (band ? wsBarFade(3.0, fpx.y) : 1.0) : bh;
-    float barShade = (muntin > 0.5 && muntin < 4.5) || muntin > 5.5 ? 1.0 - 0.14 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
+    float barShade = (muntin > 0.5 && muntin < 4.5) || muntin > 5.5 ? 1.0 - 0.22 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
     float recessShade = headShade * jambShade * barShade;
     float fTop = smoothstep(0.0, max(1.6 * iyd, 1.0), r.w - p.y);
     float fBot = 1.0 - smoothstep(0.0, max(1.3 * iyd, 1.0), p.y - r.z);

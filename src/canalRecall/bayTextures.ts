@@ -261,6 +261,12 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   p.fill('ink', 'rgba(20,14,10,0.55)');
   if (shape === 'segmental') { segmentalPath(ctx,x-4,y-4,w+8,h+8,headRise+2); ctx.fill(); }
   else ctx.fillRect(x - 4, y - 4, w + 8, h + 8);
+  // Window recess (look/windowRecess.ts): the masonry reveal round the frame, the soffit darkest.
+  if (WINDOW_RECESS && shape !== 'segmental' && shape !== 'arch') p.shade(() => {
+    ctx.fillStyle = 'rgba(20,14,10,0.62)'; ctx.fillRect(x - 10, y - 15, w + 20, 11);
+    ctx.fillStyle = 'rgba(20,14,10,0.50)'; ctx.fillRect(x - 10, y - 4, 6, h + 4);
+    ctx.fillStyle = 'rgba(20,14,10,0.30)'; ctx.fillRect(x + w + 4, y - 4, 6, h + 4);
+  });
   const restrained = v.trimDensity === 'restrained';
   const stone = '#cfc8b8';
   if (v.head) c19Head(p, x, y, w, h, v);
@@ -272,12 +278,12 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     const sx = x - (restrained ? 4 : 10), sy = y + h + 2, sw = w + (restrained ? 8 : 20), sh = restrained ? 5 : 12;
     p.fill('ink', stone); p.rr(sx, sy, sw, sh, 1); ctx.fill();
     // Window recess (look/windowRecess.ts): the sill's lit top edge and its drop shadow on the wall below.
-    if (WINDOW_RECESS) sillShade(p, sx, sy, sw, sh, restrained ? 7 : 11, 0.36);
+    if (WINDOW_RECESS) sillShade(p, sx, sy, sw, sh, restrained ? 12 : 18, 0.55);
   } else if (WINDOW_RECESS && v.sill !== 'board' && v.family !== 'ribbon' && v.family !== 'curtain' && !v.facadeAssembly && !v.groundAssembly && !v.entranceAssembly) {
     // A punched opening with no lintel, sill board or assembly: a slim precast sill.
     const sx = x - 3, sy = y + h + 1, sw = w + 6, sh = 4;
     p.fill('ink', '#c4bfb5'); p.rr(sx, sy, sw, sh, 1); ctx.fill();
-    sillShade(p, sx, sy, sw, sh, 8, 0.32);
+    sillShade(p, sx, sy, sw, sh, 14, 0.5);
   }
   // Alternating pale masonry blocks sit outside the rectangular glazing, not in it.
   if (v.paleAccents && !v.entranceAssembly) {
@@ -312,17 +318,17 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     // clipped to the glass path just filled.
     if (WINDOW_RECESS) {
       ctx.save(); ctx.clip();
-      const headH = Math.min(28, (h - 2 * m) * 0.24);
+      const headH = Math.min(45, (h - 2 * m) * 0.34);
       const hg = ctx.createLinearGradient(0, y + m, 0, y + m + headH);
-      hg.addColorStop(0, 'rgba(0,0,0,0.28)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+      hg.addColorStop(0, 'rgba(0,0,0,0.48)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = hg; ctx.fillRect(x + m, y + m, w - 2 * m, headH);
       if (v.family !== 'ribbon' && v.family !== 'curtain') {
-        const lg = ctx.createLinearGradient(x + m, 0, x + m + 7, 0);
-        lg.addColorStop(0, 'rgba(0,0,0,0.12)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = lg; ctx.fillRect(x + m, y + m, 7, h - 2 * m);
-        const rg = ctx.createLinearGradient(x + w - m - 7, 0, x + w - m, 0);
-        rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,0.12)');
-        ctx.fillStyle = rg; ctx.fillRect(x + w - m - 7, y + m, 7, h - 2 * m);
+        const lg = ctx.createLinearGradient(x + m, 0, x + m + 12, 0);
+        lg.addColorStop(0, 'rgba(0,0,0,0.28)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = lg; ctx.fillRect(x + m, y + m, 12, h - 2 * m);
+        const rg = ctx.createLinearGradient(x + w - m - 12, 0, x + w - m, 0);
+        rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,0.28)');
+        ctx.fillStyle = rg; ctx.fillRect(x + w - m - 12, y + m, 12, h - 2 * m);
       }
       ctx.restore();
     }

@@ -74,6 +74,14 @@ export const ABUTMENT_M = 12;
 /** A run off the bridges between bridges is levelled as a deck when its nodes span at most this many metres (islands). */
 export const ISLAND_M = 150;
 
+/**
+ * Registered grades (lane viaduct-decks-20261217, `?dryWayDecks=registered`): a crossing record's `heights.gradeSides`
+ * (crossings.ts, the rail level just past each end of its deck, AHN on the bed) hold the track off the bridges within
+ * RAIL_GRADE_REACH_M of one at least at that level, so the deck between them is anchored on the measured beds, not on
+ * the relief the fill dipped at the abutment. Only lifts; absent: byte-identical.
+ */
+export const RAIL_GRADE_REACH_M = 6;
+
 /** A way's level along it: bed floor `z` (scene metres) at distances `s` from its first point. */
 export interface WayLevel { s: number[]; z: number[]; /** A bridge way the data cannot place: drawn on the relief without its slab. */ plain?: boolean; /** A way off the bridges levelled with them (islands): a street far under it passes under (railTracks.ts UNDER_STREET_M). */ island?: boolean }
 export interface RailProfileStats { nodes: number; /** Approaches held level up to their deck's end (ABUTMENT_M). */ abutments?: number; /** Runs off the bridges levelled with the bridges at their ends (ISLAND_M). */ islands?: number; /** Bridge dead ends joined to a nearby track (SNAP_M). */ snapped?: number; /** Components no track meets, spanned between the relief at their dead ends. */ endAnchored?: number; /** Of the plain ones, those riding a measured road deck. */ onDeck?: number; /** Graph points beside a platform, levelled from the track past its ends. */ platformNodes?: number; /** Largest lift of such a point off the bridges over its relief, metres. */ platformLift?: number; /** Where (game frame). */ platformLiftAt?: Vec2; components: number; anchored: number; plain: number; /** Largest lift of the bed over the relief by the envelope, metres. */ maxLift: number }
@@ -115,7 +123,7 @@ class Heap {
  * Levels for `ways` (the cell's own tracks), solved on the graph of `graph` (the 3×3 neighbourhood's tracks; the
  * cell's own are added when missing). `height`: the riding surface (relief and decks).
  */
-export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], height: HeightFn, box?: readonly [number, number, number, number], measured?: (x: number, y: number) => boolean, onDeck?: (x: number, y: number) => boolean, platforms: readonly RailPlatform[] = [], opts: { /** Level short runs between bridges with them (ISLAND_M); default on. */ islands?: boolean; /** Hold approaches level up to their deck's end (ABUTMENT_M); default on. */ abutments?: boolean } = {}): { levels: Map<RailWay, WayLevel>; stats: RailProfileStats } {
+export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], height: HeightFn, box?: readonly [number, number, number, number], measured?: (x: number, y: number) => boolean, onDeck?: (x: number, y: number) => boolean, platforms: readonly RailPlatform[] = [], opts: { /** Level short runs between bridges with them (ISLAND_M); default on. */ islands?: boolean; /** Hold approaches level up to their deck's end (ABUTMENT_M); default on. */ abutments?: boolean; /** Registered grades (RAIL_GRADE_REACH_M), scene z. */ grades?: readonly { at: Vec2; z: number }[] } = {}): { levels: Map<RailWay, WayLevel>; stats: RailProfileStats } {
   const atPlatform = platformTest(stationHulls(platforms), PLATFORM_REACH_M), onPlatform = platformTest(platforms, PLATFORM_EDGE_M);
   // Only the graph inside `box` (the cell and PROFILE_PAD_M around it, where the relief is loaded whatever else is).
   const inBox = (p: Vec2) => !box || (p[0] >= box[0] && p[0] <= box[2] && p[1] >= box[1] && p[1] <= box[3]);
@@ -176,6 +184,10 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
   // Elsewhere a point's relief is the highest land across the bed (in a trench the land beside it is not under it).
   // Beside a platform the land across the bed is the platform's top (where AHN has it): the centre's relief only.
   for (let i = 0; i < N; i++) if (!fixed[i] && !(under[i] && !onBridge[i])) h0[i] = Math.max(h0[i], hc[i]);
+  if (opts.grades?.length) for (let i = 0; i < N; i++) {
+    if (fixed[i] || !onGround[i]) continue;
+    for (const g of opts.grades) if (Math.hypot(pos[i][0] - g.at[0], pos[i][1] - g.at[1]) <= RAIL_GRADE_REACH_M) h0[i] = Math.max(h0[i], g.z);
+  }
   const env = new Float64Array(N).fill(-Infinity), heap = new Heap();
   for (let i = 0; i < N; i++) if (onGround[i]) {
     const v = onBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? Math.max(h0[i], MASONRY_VIADUCT_MIN_Z) : h0[i];
