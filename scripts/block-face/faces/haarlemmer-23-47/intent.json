@@ -100,19 +100,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8ce",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#dcd8ce",
-       "sign": {
-        "text": "IT'S A PRESENT",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#dcd8ce"
       }
      }
     ],
@@ -199,19 +188,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#5c342e",
-       "fascia": true,
-       "fasciaColour": "#5c342e",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#3a2824",
-       "sign": {
-        "text": "DASKAS",
-        "textColour": "#f0ece2"
-       }
+      "retailSlot": {
+       "paint": "#5c342e"
       }
      }
     ],
@@ -314,19 +292,8 @@
       ],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#3b3a3c",
-       "fascia": true,
-       "fasciaColour": "#3b3a3c",
-       "entrance": "left",
-       "glazing": "split",
-       "displayWindows": 4,
-       "stallriser": "low",
-       "stallriserColour": "#3b3a3c",
-       "sign": {
-        "text": "RUMORS",
-        "textColour": "#e8e4dc"
-       }
+      "retailSlot": {
+       "paint": "#3b3a3c"
       }
      }
     ],
@@ -407,18 +374,8 @@
       "atticWindows": 0,
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e2d2e",
-       "fascia": true,
-       "fasciaColour": "#2e2d2e",
-       "entrance": "centre",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#2e2d2e",
-       "sign": {
-        "text": "VINTAGE ISLAND",
-        "textColour": "#e8e4dc"
-       }
+      "retailSlot": {
+       "paint": "#2e2d2e"
       }
      }
     ],
@@ -500,19 +457,8 @@
       "atticWindows": 1,
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#d8d6ce",
-       "fascia": true,
-       "fasciaColour": "#d8d6ce",
-       "entrance": "right",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#dcd8ce",
-       "sign": {
-        "text": "HAARLEMMER",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#d8d6ce"
       }
      }
     ],
@@ -599,19 +545,8 @@
       "dormerStyle": "arched",
       "dormerBody": "stone",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8ce",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "right",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#dcd8ce",
-       "sign": {
-        "text": "NAMASKAR",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#dcd8ce"
       }
      }
     ],

@@ -28,13 +28,8 @@
    "type": {
     "type": "indisch-1912-java-mansard-arches",
     "ground": {
-     "shopfront": {
-      "colour": "#5c4f48",
-      "fascia": true,
-      "name": "Asgül Kledingreparatie & Stomerij",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#5c4f48",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -78,13 +73,8 @@
    "type": {
     "type": "indisch-1912-java-mansard-arches",
     "ground": {
-     "shopfront": {
-      "colour": "#5f4b40",
-      "fascia": true,
-      "name": "La Fucina",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#5f4b40",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"
@@ -128,12 +118,8 @@
    "type": {
     "type": "indisch-1912-java-mansard-arches",
     "ground": {
-     "shopfront": {
-      "colour": "#6d5c51",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#6d5c51",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -167,12 +153,8 @@
    "type": {
     "type": "indisch-1912-java-mansard-arches",
     "ground": {
-     "shopfront": {
-      "colour": "#6d5e52",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#6d5e52",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -205,12 +187,8 @@
    "type": {
     "type": "indisch-1912-java-mansard-arches",
     "ground": {
-     "shopfront": {
-      "colour": "#5f4e43",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#5f4e43",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -244,12 +222,8 @@
    "type": {
     "type": "indisch-1912-java-mansard-arches",
     "ground": {
-     "shopfront": {
-      "colour": "#635246",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#635246",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -282,13 +256,8 @@
    "type": {
     "type": "indisch-1912-java-mansard-arches",
     "ground": {
-     "shopfront": {
-      "colour": "#68594e",
-      "fascia": true,
-      "name": "Nour",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#68594e",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

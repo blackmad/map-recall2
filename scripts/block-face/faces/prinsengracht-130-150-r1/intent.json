@@ -29,12 +29,8 @@
     "type": "jordaan-1750-neck-gable",
     "storeys": 4,
     "ground": {
-     "shopfront": {
-      "colour": "#beab88",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#beab88",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

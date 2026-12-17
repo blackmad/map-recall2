@@ -124,13 +124,8 @@
    "type": {
     "type": "bellamy-1937-flat-row",
     "ground": {
-     "shopfront": {
-      "colour": "#82857e",
-      "fascia": true,
-      "name": "Ad Straathof Marktbakkerij",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#82857e",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

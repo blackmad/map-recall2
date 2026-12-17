@@ -48,11 +48,8 @@
       "storeyHeights": [3.6, 3.4, 3.2],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242222",
-       "fascia": true,
-       "fasciaColour": "#242222",
-       "displayWindows": 3
+      "retailSlot": {
+       "paint": "#242222"
       }
      }
     ],
@@ -118,19 +115,8 @@
       "bands": "storey",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#4c3c35",
-       "fascia": true,
-       "fasciaColour": "#4c3c35",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#7a2626"
-       },
-       "sign": {
-        "text": "WONDER BAR",
-        "textColour": "#d8b464",
-        "mount": "awning"
-       }
+      "retailSlot": {
+       "paint": "#4c3c35"
       }
      }
     ],
@@ -193,10 +179,8 @@
       "bands": "storey",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e2c2c",
-       "fascia": true,
-       "fasciaColour": "#2e2c2c"
+      "retailSlot": {
+       "paint": "#2e2c2c"
       }
      }
     ],
@@ -263,11 +247,8 @@
       "storeyHeights": [3.1, 2.8, 2.5],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#4a443e",
-       "fascia": true,
-       "fasciaColour": "#4a443e",
-       "entrance": "left"
+      "retailSlot": {
+       "paint": "#4a443e"
       }
      }
     ],
@@ -325,15 +306,8 @@
       "storeyHeights": [3.9, 3.7, 3.5, 3.4],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#5e5854",
-       "fascia": true,
-       "fasciaColour": "#c8c2b8",
-       "entrance": "left",
-       "sign": {
-        "text": "ORVIETO",
-        "textColour": "#2a4028"
-       }
+      "retailSlot": {
+       "paint": "#5e5854"
       }
      }
     ],
@@ -402,19 +376,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#6b373b",
-       "fascia": true,
-       "fasciaColour": "#6b373b",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#8a2228"
-       },
-       "sign": {
-        "text": "WONDER LOUNGE",
-        "textColour": "#4070b8",
-        "mount": "awning"
-       }
+      "retailSlot": {
+       "paint": "#6b373b"
       }
      }
     ],
@@ -476,14 +439,8 @@
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#383229",
-       "fascia": true,
-       "fasciaColour": "#48483e",
-       "sign": {
-        "text": "POKE PERFECT",
-        "textColour": "#d8dcd0"
-       }
+      "retailSlot": {
+       "paint": "#383229"
       }
      }
     ],
@@ -619,11 +576,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#4d4b49",
-       "fascia": true,
-       "fasciaColour": "#4d4b49",
-       "displayWindows": 3
+      "retailSlot": {
+       "paint": "#4d4b49"
       }
      }
     ],
@@ -695,14 +649,8 @@
       "bands": "storey",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242020",
-       "fascia": true,
-       "fasciaColour": "#242020",
-       "sign": {
-        "text": "LOST IN AMSTERDAM",
-        "textColour": "#d83028"
-       }
+      "retailSlot": {
+       "paint": "#242020"
       }
      }
     ],

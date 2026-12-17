@@ -71,20 +71,13 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "#3b3a36",
-      "fascia": true,
-      "name": "Xenos",
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#3b3a36",
       "residentialDoor": {
        "side": "right",
        "colour": "#2f3433"
       },
       "shopShare": 0.7,
-      "glazing": "split",
-      "displayWindows": 4,
-      "stallriser": "low",
-      "fasciaColour": "#e6e6dc",
       "evidence": "strip.jpg 2024-11-29 + pand-reference 152566 front.jpg: brick piers, a white fascia panel over each display window, sale posters (-30%, ALLES MOET WEG) in the glass; no name lettered; OSM node 11381128459 shop=houseware; a small shop and a dark garage door at 80-84 on the right"
      }
     }
@@ -137,23 +130,12 @@
      "bays": 2
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "name": "oliver green",
-      "sign": {
-       "text": "oliver green",
-       "textColour": "white",
-       "mount": "glazing"
-      },
-      "entrance": "centre",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "left",
        "colour": "black"
       },
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
       "evidence": "pand-reference 158903 front.jpg (2024-11-29): white timber pui, black doors both sides, glazed centre door, \"oliver green\" in white on the transom glass; no OSM node"
      }
     }
@@ -201,16 +183,12 @@
      {
       "crown": "step-gable",
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": false,
-        "entrance": "left",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "right",
          "colour": "black"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 3 left module (70): white pui behind the tram shelter, a \"C\" logo in each transom; name not legible"
        }
       }
@@ -218,16 +196,12 @@
      {
       "crown": "point-gable",
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": false,
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "left",
          "colour": "black"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 3 right module (68): white pui, same \"C\" transom logos"
        }
       }
@@ -362,20 +336,11 @@
       "share": 0.205,
       "crown": "wall-dormer",
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": false,
-        "name": "GO NKD",
-        "entrance": "left",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "left",
          "colour": "black"
-        },
-        "glazing": "split",
-        "stallriser": "low",
-        "awning": {
-         "style": "fabric-straight",
-         "colour": "#3a3b3a"
         },
         "evidence": "pand-reference 236441 front.jpg: dark awning lettered \"Wax - Brow - Face Bar\" with GO NKD logos (62); OSM node 13200728924 shop=beauty"
        }
@@ -385,19 +350,11 @@
       "share": 0.21,
       "crown": "wall-dormer",
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": false,
-        "entrance": "none",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "right",
          "colour": "black"
-        },
-        "glazing": "split",
-        "stallriser": "low",
-        "awning": {
-         "style": "fabric-straight",
-         "colour": "#3a3b3a"
         },
         "evidence": "60: second window of the waxing bar under the same awning, black house door right"
        }
@@ -407,22 +364,12 @@
       "share": 0.235,
       "crown": "step-gable",
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": false,
-        "name": "Teahouse",
-        "sign": {
-         "text": "Teahouse",
-         "textColour": "#3cbf3c",
-         "mount": "glazing"
-        },
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "left",
          "colour": "black"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "58: green \"Teahouse\" and \"Tea to go\" lettering on the glass; OSM node 11030461568 shop=tea"
        }
       }
@@ -431,23 +378,12 @@
       "share": 0.35,
       "crown": "point-gable",
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": true,
-        "name": "OTEMBA - ramen",
-        "sign": {
-         "text": "OTEMBA RAMEN",
-         "textColour": "#e0d8b8",
-         "mount": "fascia",
-         "background": "#2f302e"
-        },
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "left",
          "colour": "black"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "56: dark fascia lettered \"OTEMBA RAMEN\" twice, GYOZA poster; OSM node 4149464500 amenity=restaurant"
        }
       }

@@ -29,13 +29,8 @@
    "type": {
     "type": "pijp-1892-plain-anchor",
     "ground": {
-     "shopfront": {
-      "colour": "#38302c",
-      "fascia": true,
-      "name": "BRUHN Barbershop",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#38302c",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"
@@ -76,13 +71,8 @@
    "type": {
     "type": "pijp-1892-plain-anchor",
     "ground": {
-     "shopfront": {
-      "colour": "#4f4b42",
-      "fascia": true,
-      "name": "Studio Chicas",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#4f4b42",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -122,13 +112,8 @@
    "type": {
     "type": "pijp-1892-plain-anchor",
     "ground": {
-     "shopfront": {
-      "colour": "#393430",
-      "fascia": true,
-      "name": "Viareggio",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#393430",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -168,13 +153,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#575530",
-      "fascia": true,
-      "name": "De Peperbol",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#575530",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -215,12 +195,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#847b6b",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#847b6b",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -255,13 +231,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#615a54",
-      "fascia": true,
-      "name": "N&N Stoffen",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#615a54",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -305,13 +276,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#7f7762",
-      "fascia": true,
-      "name": "Byoux For You",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#7f7762",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -355,13 +321,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#9f9586",
-      "fascia": true,
-      "name": "Çan's Buns",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#9f9586",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

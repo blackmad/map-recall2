@@ -64,19 +64,8 @@
      "windowShare": 0.62
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2c4f8f",
-      "fascia": true,
-      "name": "Primera",
-      "sign": {
-       "text": "Primera",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#23458a"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2c4f8f",
       "awning": {
        "style": "rigid",
        "colour": "#5d605b",
@@ -156,12 +145,8 @@
      "windowShare": 0.62
     },
     "ground": {
-     "shopfront": {
-      "colour": "#24211f",
-      "fascia": true,
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#24211f",
       "awning": {
        "style": "rigid",
        "colour": "#5d605b",
@@ -233,13 +218,8 @@
      "windowShare": 0.62
     },
     "ground": {
-     "shopfront": {
-      "colour": "#3a3833",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#e4e2da",
+     "retailSlot": {
+      "paint": "#3a3833",
       "awning": {
        "style": "rigid",
        "colour": "#5d605b",
@@ -309,22 +289,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#3a2c26",
-      "fascia": false,
-      "name": "FEBO",
-      "sign": {
-       "text": "FEBO",
-       "textColour": "#ff6a2a",
-       "mount": "wall"
-      },
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#3a2c26",
       "residentialDoor": {
        "side": "right",
        "colour": "#44403b"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 4: orange neon \"FEBO\" over a dark glazed front; OSM amenity=fast_food FEBO"
      }
     }
@@ -402,18 +372,12 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#3a2c26",
-        "fascia": true,
-        "name": "Angel's Beauty Style",
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "#3a2c26",
         "residentialDoor": {
          "side": "left",
          "colour": "#44403b"
         },
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#2a2420",
         "evidence": "strip.jpg pand 5 left module: dark fascia lettered \"Angel's Beauty Style\", lit display window; OSM shop=beauty Angels beauty style"
        }
       }
@@ -445,16 +409,12 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#3a2c26",
-        "fascia": false,
-        "entrance": "left",
+       "retailSlot": {
+        "paint": "#3a2c26",
         "residentialDoor": {
          "side": "right",
          "colour": "#44403b"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 5 right module: second window and a grey house door"
        }
       }
@@ -532,16 +492,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2e2c2a",
-      "fascia": false,
-      "entrance": "right",
+     "retailSlot": {
+      "paint": "#2e2c2a",
       "residentialDoor": {
        "side": "right",
        "colour": "#44403b"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 6: dark pui with food photographs in the window; no lettering legible"
      }
     }
@@ -606,21 +562,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "#6e6f6c",
-      "fascia": true,
-      "name": "SNS Bank",
-      "sign": {
-       "text": "SNS",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#4b2a83",
-       "span": 0.3
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#4b2a83",
+     "retailSlot": {
+      "paint": "#6e6f6c",
       "evidence": "strip.jpg pand 7: purple fascia with the SNS logo over a glazed bank front; OSM amenity=bank SNS Bank"
      }
     }
@@ -671,16 +614,12 @@
      "evidence": "palette-from-strip.ts --face=kinker-142-178: wall median #806854 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#4a2b20",
-      "fascia": false,
-      "entrance": "right",
+     "retailSlot": {
+      "paint": "#4a2b20",
       "residentialDoor": {
        "side": "right",
        "colour": "black"
       },
-      "glazing": "single",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 8: dark red-brown timber pui with leaded transom, white lettering painted on the glass (not legible)"
      }
     }
@@ -723,13 +662,8 @@
      "evidence": "palette-from-strip.ts --face=kinker-142-178: wall median #8a6850 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#1f1e1d",
-      "fascia": true,
-      "name": "Vaperoutlet",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#1f1e1d",
       "evidence": "strip.jpg pand 9: black pui and fascia with small gold lettering (not legible); OSM shop=e-cigarette Vaperoutlet"
      }
     }
@@ -778,23 +712,12 @@
      "evidence": "palette-from-strip.ts --face=kinker-142-178: wall median #967b65 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Ice Laser Nederland",
-      "sign": {
-       "text": "Ice Laser Nederland",
-       "textColour": "#3ad46a",
-       "mount": "fascia",
-       "background": "#e9ece4"
-      },
-      "entrance": "right",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 10: white pui, green \"ICE LASER NEDERLAND\" letters on the fascia, frosted glass"
      }
     }
@@ -838,14 +761,8 @@
      "evidence": "palette-from-strip.ts --face=kinker-142-178: wall median #7f7465 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Hawawshi",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#f2efe6",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 11: white fascia \"HAWAWSHI - Egyptian streetfood\", glazed front; the lettering is left off (with it the front is 3,011 triangles, over the 3,000 budget)"
      }
     }

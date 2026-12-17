@@ -78,12 +78,8 @@
    "type": {
     "type": "pijp-1879-five-low",
     "ground": {
-     "shopfront": {
-      "colour": "#857862",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#857862",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

@@ -36,17 +36,12 @@
      "bays": 2
     },
     "ground": {
-     "shopfront": {
-      "colour": "cream",
-      "fascia": false,
-      "name": "The Genius Worstenbrood",
-      "entrance": "none",
+     "retailSlot": {
+      "paint": "cream",
       "residentialDoor": {
        "side": "right",
        "colour": "black"
       },
-      "glazing": "single",
-      "stallriser": "medium",
       "evidence": "strip.jpg 2024-12-11 pand 1: cream pui, shop glass left with 'THE GENIUS' on the glass, black house door right; OSM node 2809222376 shop=bakery"
      }
     }
@@ -97,17 +92,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "name": "Casa Brasil Portugal",
-      "entrance": "centre",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "left",
        "colour": "black"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg 2024-12-11 pand 2: white pui, shop glass in the middle under a yellow board (lettering illegible), black house door left, white door right; OSM node 2809219278 shop=grocery"
      }
     }
@@ -227,17 +217,12 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "name": "The Greasy Spoon",
-      "entrance": "none",
+     "retailSlot": {
+      "paint": "black",
       "residentialDoor": {
        "side": "right",
        "colour": "#3a2a22"
       },
-      "glazing": "single",
-      "stallriser": "medium",
       "evidence": "strip.jpg 2024-12-11 pand 4: dark shop glass, a pointed (Gothic) brick-arched house door right; OSM node 4508436591 amenity=restaurant"
      }
     }
@@ -300,16 +285,12 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "dark-blue",
-      "fascia": false,
-      "entrance": "none",
+     "retailSlot": {
+      "paint": "dark-blue",
       "residentialDoor": {
        "side": "right",
        "colour": "#3a2a22"
       },
-      "glazing": "single",
-      "stallriser": "medium",
       "evidence": "strip.jpg 2024-12-11 pand 5: dark shop glass, a pointed (Gothic) brick-arched house door right"
      }
     }
@@ -347,31 +328,16 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "dark-green",
-        "fascia": false,
-        "entrance": "left",
-        "glazing": "split",
-        "awning": {
-         "style": "fabric-straight",
-         "colour": "#b3473a"
-        },
+       "retailSlot": {
+        "paint": "dark-green",
         "evidence": "strip.jpg 2024-12-11 pand 6 left module (18): red/white striped straight awning, a bench; no lettering"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "dark-green",
-        "fascia": false,
-        "name": "Beyrouth",
-        "entrance": "left",
-        "glazing": "split",
-        "awning": {
-         "style": "fabric-straight",
-         "colour": "#b3473a"
-        },
+       "retailSlot": {
+        "paint": "dark-green",
         "evidence": "strip.jpg 2024-12-11 pand 6 right module (20): striped awning, 'BEYROUTH' painted on the glass; OSM node 8950380560 amenity=restaurant"
        }
       }
@@ -416,12 +382,8 @@
     "crown": "pediment-dormer",
     "palette": "kinker-2-30",
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "black",
       "evidence": "strip.jpg 2024-12-11 pand 7: black shop, lettering on the fascia illegible"
      }
     }
@@ -456,12 +418,8 @@
     "crown": "pediment-dormer",
     "palette": "kinker-2-30",
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "black",
       "evidence": "strip.jpg 2024-12-11 pand 8: black shop, door left, display window right"
      }
     }
@@ -496,12 +454,8 @@
     "crown": "pediment-dormer",
     "palette": "kinker-2-30",
     "ground": {
-     "shopfront": {
-      "colour": "natural-wood",
-      "fascia": false,
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "natural-wood",
       "evidence": "strip.jpg 2024-12-11 pand 9: varnished timber pui with pilasters, continuous over 12C-12A"
      }
     }
@@ -536,13 +490,8 @@
     "crown": "pediment-dormer",
     "palette": "kinker-2-30",
     "ground": {
-     "shopfront": {
-      "colour": "natural-wood",
-      "fascia": false,
-      "name": "Mozzico",
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "natural-wood",
       "evidence": "strip.jpg 2024-12-11 pand 10: varnished timber pui with pilasters (12C-12A); no legible sign"
      }
     }
@@ -583,12 +532,8 @@
     "crown": "pediment-dormer",
     "palette": "kinker-2-30",
     "ground": {
-     "shopfront": {
-      "colour": "natural-wood",
-      "fascia": false,
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "natural-wood",
       "evidence": "strip.jpg 2024-12-11 pand 11: varnished timber pui with pilasters (12C-12A)"
      }
     }
@@ -623,12 +568,8 @@
     "crown": "pediment-dormer",
     "palette": "kinker-2-30",
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "black",
       "evidence": "strip.jpg 2024-12-11 pand 12: black shop, roller shutter down on the left"
      }
     }
@@ -663,19 +604,8 @@
     "crown": "pediment-dormer",
     "palette": "kinker-2-30",
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "name": "TeleWorld",
-      "sign": {
-       "text": "TeleWorld",
-       "textColour": "#d42a2a",
-       "mount": "wall",
-       "align": "right"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "black",
       "evidence": "strip.jpg 2024-12-11 pand 13: black shop, red 'TeleWorld' letters on the band over the glass (running on into 4-6); OSM node 2606068014 shop=mobile_phone (mapped inside 4-6)"
      }
     }
@@ -719,24 +649,16 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "black",
-        "fascia": false,
-        "entrance": "right",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "black",
         "evidence": "strip.jpg 2024-12-11 pand 14 left module (6): black shop, posters in the glass (TeleWorld's second window)"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "dark-red",
-        "fascia": false,
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "dark-red",
         "evidence": "strip.jpg 2024-12-11 pand 14 right module (4): dark red shopfront, no lettering"
        }
       }
@@ -781,16 +703,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "entrance": "none",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "left",
        "colour": "black"
       },
-      "glazing": "single",
-      "stallriser": "high",
       "evidence": "strip.jpg 2024-12-11 pand 15: white timber pui with one large pane, black house door left"
      }
     }
@@ -832,17 +750,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "name": "Cafecito",
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "medium",
-      "awning": {
-       "style": "fabric-straight",
-       "colour": "white"
-      },
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg 2024-12-11 pand 16: white-painted ground storey, gold sign board, white awning; OSM node 2809226867 amenity=cafe"
      }
     }

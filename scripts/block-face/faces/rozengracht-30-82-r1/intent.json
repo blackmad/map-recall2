@@ -29,13 +29,8 @@
     "type": "jordaan-1750-neck-gable",
     "storeys": 4,
     "ground": {
-     "shopfront": {
-      "colour": "#433c2e",
-      "fascia": true,
-      "name": "Velvet Music",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#433c2e",
       "evidence": "auto-place: osm-only (winkelfunctie, woonfunctie, shop=music); fascia colour measured on the strip 2025-01-20 span 3046-3230"
      }
     },
@@ -73,12 +68,8 @@
    "type": {
     "type": "jordaan-1750-neck-gable",
     "ground": {
-     "shopfront": {
-      "colour": "#352f20",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#352f20",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"

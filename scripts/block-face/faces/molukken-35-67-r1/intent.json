@@ -28,13 +28,8 @@
    "type": {
     "type": "indisch-1925-stair-pair",
     "ground": {
-     "shopfront": {
-      "colour": "#7c7a79",
-      "fascia": true,
-      "name": "Kapsalon TND",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#7c7a79",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"
@@ -74,13 +69,8 @@
    "type": {
     "type": "indisch-1925-stair-pair",
     "ground": {
-     "shopfront": {
-      "colour": "#473c37",
-      "fascia": true,
-      "name": "Fysiotherapie Molukkenstraat",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#473c37",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -121,13 +111,8 @@
    "type": {
     "type": "indisch-1925-stair-pair",
     "ground": {
-     "shopfront": {
-      "colour": "#443a36",
-      "fascia": true,
-      "name": "Ramazan",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#443a36",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -167,13 +152,8 @@
    "type": {
     "type": "indisch-1925-stair-pair",
     "ground": {
-     "shopfront": {
-      "colour": "#373733",
-      "fascia": true,
-      "name": "Stomerij SuperNette",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#373733",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -214,13 +194,8 @@
    "type": {
     "type": "indisch-1925-stair-pair",
     "ground": {
-     "shopfront": {
-      "colour": "#4a3f38",
-      "fascia": true,
-      "name": "Kapsalon The Friends",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#4a3f38",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"
@@ -260,13 +235,8 @@
    "type": {
     "type": "indisch-1925-stair-pair",
     "ground": {
-     "shopfront": {
-      "colour": "#473e3a",
-      "fascia": true,
-      "name": "Pampering Myself",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#473e3a",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"
@@ -307,13 +277,8 @@
    "type": {
     "type": "indisch-1925-stair-pair",
     "ground": {
-     "shopfront": {
-      "colour": "#483c37",
-      "fascia": true,
-      "name": "Sala Thai Wellness",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#483c37",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -353,13 +318,8 @@
    "type": {
     "type": "indisch-1925-stair-pair",
     "ground": {
-     "shopfront": {
-      "colour": "#4a403a",
-      "fascia": true,
-      "name": "Kleine Wasjes Grote Wasjes",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#4a403a",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -400,13 +360,8 @@
    "type": {
     "type": "indisch-1925-stair-pair",
     "ground": {
-     "shopfront": {
-      "colour": "#443a35",
-      "fascia": true,
-      "name": "Super Toko Nawied",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#443a35",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -446,13 +401,8 @@
    "type": {
     "type": "indisch-1925-stair-pair",
     "ground": {
-     "shopfront": {
-      "colour": "#443934",
-      "fascia": true,
-      "name": "Chantilly",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#443934",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

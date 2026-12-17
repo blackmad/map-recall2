@@ -22,7 +22,8 @@ import {resolvePlacement} from './houseType.ts';
 import {defaultTypeLoader} from './typeLibrary.ts';
 
 const DIR = 'scripts/block-face/faces/evertsen-7-41';
-const raw = JSON.parse(fs.readFileSync(`${DIR}/intent.json`, 'utf8'));
+// The intent as it stood before the retail-slot migration (fixtures/shopfront-intents): this test exercises the baked shopfront.
+const raw = JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/shopfront-intents/evertsen-7-41.json', 'utf8'));
 const members: string[] = JSON.parse(fs.readFileSync(`${DIR}/discovery.json`, 'utf8')).members;
 const face: BlockFaceIntent = validateBlockFace(raw, members);
 const intents = houseIntents(face);

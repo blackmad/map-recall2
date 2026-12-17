@@ -71,7 +71,8 @@ test('Kinkerstraat proof faces (named regressions): 109-161 places the infill ty
   assert.equal(infill.length, 13);
   const vanHaren = infill.find(i => i.pandId.endsWith('141675'))!;
   assert.equal(vanHaren.fronts[0].dormerStyle, 'box');
-  assert.equal(vanHaren.fronts[0].shopfront!.storeys, 2, 'arcade + gallery as one double-height shop');
+  // Since the retail-slot migration (2026-12-17) the shop is an open retail slot; the double height stays in its layout.
+  assert.equal((vanHaren.fronts[0].retailSlot as {storeys?: number}).storeys, 2, 'arcade + gallery as one double-height shop');
   assert.equal(infill.find(i => i.pandId.endsWith('072076'))!.fronts.length, 4, '25 m pand = four ~6 m modules');
   const row = houseIntents(load('kinker-2-30'));
   const k8 = row.find(i => i.pandId.endsWith('162482'))!.fronts[0];

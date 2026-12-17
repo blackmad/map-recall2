@@ -128,6 +128,22 @@ function membersOf(o: string): Map<string, string> {
   }
 }
 
+/** [start, end) of the value of top-level member `key` in the object text `t`, or undefined. */
+function topLevelValue(t: string, key: string): [number, number] | undefined {
+  let i = t.indexOf('{');
+  if (i < 0) return undefined;
+  for (i++;;) {
+    while (/[\s,]/.test(t[i])) i++;
+    if (i >= t.length || t[i] === '}') return undefined;
+    const k1 = valueEnd(t, i), k = JSON.parse(t.slice(i, k1));
+    i = t.indexOf(':', k1) + 1;
+    while (/\s/.test(t[i])) i++;
+    const v1 = valueEnd(t, i);
+    if (k === key) return [i, v1];
+    i = v1;
+  }
+}
+
 const canon = (v: unknown): string => JSON.stringify(v, (_k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => a.localeCompare(b))) : x);
 
 /**
@@ -139,8 +155,12 @@ const canon = (v: unknown): string => JSON.stringify(v, (_k, x) => x && typeof x
 export function rewriteShopfrontText(raw: string, pairs: MigrateResult['pairs']): string {
   const left = pairs.map(p => ({key: canon(p.shopfront), slot: p.retailSlot, used: false}));
   let out = '', from = 0;
+  // Only the houses hold migrated shopfronts: a face's own `types` library can carry an identical shopfront text,
+  // which stays (schuyt-18-34), so the scan starts and ends at the top-level `houses` value.
+  const houses = topLevelValue(raw, 'houses');
   const re = /"shopfront"\s*:\s*/g;
-  for (let m: RegExpExecArray | null; (m = re.exec(raw));) {
+  re.lastIndex = houses?.[0] ?? 0;
+  for (let m: RegExpExecArray | null; (m = re.exec(raw)) && (!houses || m.index < houses[1]);) {
     const v0 = m.index + m[0].length;
     if (raw[v0] !== '{') continue;
     const v1 = valueEnd(raw, v0), text = raw.slice(v0, v1);

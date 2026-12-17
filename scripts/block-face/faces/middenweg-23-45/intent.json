@@ -43,11 +43,8 @@
       "dormerStyle": "pediment",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222420",
-       "fascia": true,
-       "fasciaColour": "#222420",
-       "sign": {"text": "PIZZA BEPPE", "textColour": "#f2efe8"}
+      "retailSlot": {
+       "paint": "#222420"
       }
      }
     ],
@@ -94,7 +91,7 @@
       "balconies": {"storeys": [1, 2, 3], "bays": [1], "style": "guard"},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {"colour": "#4a4d48", "fascia": true, "fasciaColour": "#4a4d48"}
+      "retailSlot": {"paint": "#4a4d48"}
      }
     ],
     "palette": {"brick": "#765440", "frame": "#efefe9", "door": "#3a3c38", "stone": "#e5e1d7", "cornice": "#e1ddd3"},
@@ -141,7 +138,7 @@
       "dormerStyle": "plain",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {"colour": "#454844", "fascia": true, "fasciaColour": "#454844"}
+      "retailSlot": {"paint": "#454844"}
      }
     ],
     "palette": {"brick": "#846044", "frame": "#eeeeea", "door": "#3a3c38", "stone": "#e4e0d6", "cornice": "#e0dcd2"},
@@ -185,11 +182,8 @@
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#8a362a",
-       "fascia": true,
-       "fasciaColour": "#8a362a",
-       "sign": {"text": "LINNAEUS BOEKHANDEL", "textColour": "#f2efe8"}
+      "retailSlot": {
+       "paint": "#8a362a"
       }
      }
     ],
@@ -235,11 +229,8 @@
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd6ca",
-       "fascia": true,
-       "fasciaColour": "#dcd6ca",
-       "sign": {"text": "CREAM BEAUTY", "textColour": "#262420"}
+      "retailSlot": {
+       "paint": "#dcd6ca"
       }
      }
     ],

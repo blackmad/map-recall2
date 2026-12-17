@@ -129,4 +129,9 @@ test('migration: an ordinary shopfront becomes its slot; landmarks and logos sta
   assert.ok(out.includes('      "retailSlot": {\n       "paint": "#242628",\n       "awning": {"style": "rigid", "colour": "#4a4a3c"},\n       "residentialDoor": "left",\n       "bays": [1, 1]\n      }'));
   assert.ok(out.endsWith(raw.slice(raw.indexOf('  {"pandId": "b"'))), 'the bespoke house is untouched');
   assert.throws(() => rewriteShopfrontText('{}', r.pairs), /not found/);
+  // A face's own types library with the same shopfront text stays: only the houses' shopfronts are rewritten.
+  const typed = raw.replace('{\n "sources"', '{\n "types": [{"grounds": {"main": {"shopfront": {"colour": "#242628", "bays": [1, 1], "fascia": true, "sign": {"text": "TOURS & TICKETS", "textColour": "#e0483e", "mount": "fascia"}, "residentialDoor": "left", "awning": {"style": "rigid", "colour": "#4a4a3c"}}}}}],\n "sources"');
+  const typedOut = rewriteShopfrontText(typed, r.pairs);
+  assert.deepEqual(JSON.parse(typedOut).houses, JSON.parse(JSON.stringify(r.intent)).houses);
+  assert.ok(JSON.parse(typedOut).types[0].grounds.main.shopfront, 'the types library is untouched');
 });

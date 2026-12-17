@@ -50,11 +50,8 @@
        "rise": 1.1,
        "cap": "flat"
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "displayWindows": 2,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "black",
        "evidence": "pano 2023-01-12: one black Intertoys fascia over the three houses"
       }
      },
@@ -89,11 +86,8 @@
        "rise": 1.1,
        "cap": "flat"
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "displayWindows": 2,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "black",
        "evidence": "pano 2023-01-12: one black Intertoys fascia over the three houses"
       }
      },
@@ -131,19 +125,8 @@
        "rise": 0.9,
        "cap": "pyramid"
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "name": "Intertoys",
-       "sign": {
-        "text": "INTERTOYS",
-        "textColour": "#f2c200",
-        "mount": "fascia",
-        "align": "centre",
-        "span": 0.7
-       },
-       "displayWindows": 2,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "black",
        "evidence": "pano 2023-01-12 + OSM node 9437347215"
       }
      }
@@ -231,12 +214,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "dark-green",
-       "fascia": true,
-       "name": "SOIL Vegan Cafe",
-       "displayWindows": 1,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "dark-green",
        "bays": [
         1,
         2
@@ -324,12 +303,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "name": "Smart Beauty Lab",
-       "displayWindows": 1,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "black",
        "bays": [
         1,
         2
@@ -422,24 +397,12 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "name": "Charlton Hair Salon",
-       "displayWindows": 1,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "black",
        "bays": [
         1,
         2
        ],
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#e4dcc4",
-        "extent": {
-         "from": 0.4,
-         "to": 1
-        }
-       },
        "evidence": "pano 2023-01-12 + OSM node 11381148205"
       },
       "crownBays": {
@@ -530,20 +493,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "white",
-       "fascia": true,
-       "fasciaColour": "#8d8d8d",
-       "name": "Tutti Frutti",
-       "sign": {
-        "text": "TUTTI FRUTTI",
-        "textColour": "white",
-        "mount": "fascia",
-        "align": "centre",
-        "span": 0.7
-       },
-       "displayWindows": 1,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "white",
        "bays": [
         0,
         1
@@ -648,20 +599,8 @@
         2
        ]
       },
-      "shopfront": {
-       "colour": "dark-brown",
-       "fascia": true,
-       "fasciaColour": "#8d8d8d",
-       "name": "Rafael Hairstudio",
-       "sign": {
-        "text": "RAFAEL HAIRSTUDIO",
-        "textColour": "white",
-        "mount": "fascia",
-        "align": "left",
-        "span": 0.5
-       },
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "dark-brown",
        "evidence": "pano 2024-11-29 + OSM node 11381148206"
       }
      },
@@ -706,20 +645,8 @@
        "brick": "#6a3a2e",
        "frame": "white"
       },
-      "shopfront": {
-       "colour": "dark-brown",
-       "fascia": true,
-       "name": "Cafe Duzz Dat",
-       "sign": {
-        "text": "CAFE DUZZ DAT",
-        "textColour": "#4a3426",
-        "background": "#c8b07a",
-        "mount": "fascia",
-        "align": "centre",
-        "span": 0.5
-       },
-       "displayWindows": 3,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "dark-brown",
        "evidence": "pano 2024-11-29: gold sign board on a dark-brown cafe front"
       }
      }
@@ -807,20 +734,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "dark-green",
-       "fascia": true,
-       "name": "Wijn & Delicatessen",
-       "sign": {
-        "text": "WIJN & DELICATESSEN",
-        "textColour": "#d9772b",
-        "mount": "fascia",
-        "align": "centre",
-        "span": 0.9
-       },
-       "displayWindows": 2,
-       "stallriser": "low",
-       "entrance": "centre",
+      "retailSlot": {
+       "paint": "dark-green",
        "evidence": "pano 2023-01-12"
       },
       "crownBays": {

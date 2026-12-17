@@ -55,15 +55,8 @@
        ]
       },
       "bands": "storey",
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "sign": {
-        "text": "PLTS",
-        "textColour": "white",
-        "mount": "fascia"
-       },
-       "displayWindows": 3
+      "retailSlot": {
+       "paint": "black"
       },
       "crownAt": {
        "from": 0.4,
@@ -154,19 +147,8 @@
        ]
       },
       "bands": "storey",
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "name": "Thai Thara - Thaise massage, spa & wellness",
-       "sign": {
-        "text": "Thai Thara",
-        "textColour": "#c8a24a",
-        "span": 0.7,
-        "mount": "fascia"
-       },
-       "entrance": "centre-recessed",
-       "stallriser": "low",
-       "glazing": "split",
+      "retailSlot": {
+       "paint": "black",
        "residentialDoor": {
         "side": "right"
        },
@@ -257,16 +239,8 @@
       "windows": "cross",
       "hoist": false,
       "bands": "storey",
-      "shopfront": {
-       "colour": "white",
-       "fascia": true,
-       "sign": {
-        "text": "AMSTERDAM BIKE STORE",
-        "textColour": "#b0302a",
-        "mount": "fascia"
-       },
-       "displayWindows": 3,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "white",
        "bays": [
         1,
         1
@@ -362,15 +336,8 @@
        ]
       },
       "bands": "both",
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "sign": {
-        "text": "DANSWINKEL",
-        "textColour": "white",
-        "mount": "fascia"
-       },
-       "displayWindows": 2
+      "retailSlot": {
+       "paint": "black"
       },
       "windowSurround": "stone-lintel",
       "surroundStoreys": [
@@ -459,16 +426,8 @@
        "projecting": true
       },
       "bands": "lintel",
-      "shopfront": {
-       "colour": "#a8322b",
-       "fascia": false,
-       "sign": {
-        "text": "DIRK VAN DEN BROEK",
-        "textColour": "#e8352b",
-        "mount": "wall"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#a8322b"
       },
       "axisGrid": 3,
       "bayWidths": [
@@ -537,11 +496,8 @@
     "fronts": [
      {
       "doorBay": 0,
-      "shopfront": {
-       "colour": "black",
-       "fascia": false,
-       "sign": null,
-       "displayWindows": 2
+      "retailSlot": {
+       "paint": "black"
       }
      }
     ]
@@ -605,15 +561,8 @@
        ]
       },
       "bands": "lintel",
-      "shopfront": {
-       "colour": "white",
-       "fascia": false,
-       "sign": {
-        "text": "ONLY DIVA'S",
-        "textColour": "#3a2f2a",
-        "mount": "glazing"
-       },
-       "displayWindows": 1
+      "retailSlot": {
+       "paint": "white"
       }
      }
     ],
