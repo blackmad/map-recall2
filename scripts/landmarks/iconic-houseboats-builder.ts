@@ -29,6 +29,7 @@ import {
   type Colour,
   type V3,
 } from './houseboat-kit';
+import { buildNessy } from './nessy-builder';
 
 type BoatFeature =
   | 'mondrian'
@@ -1261,138 +1262,9 @@ function buildMondrianHouseboat(f: BoatFrame, spec: IconicHouseboatSpec, b: Buil
   addTwinBollard(f, b, -f.L * 0.44, hull.deckAt(-f.L * 0.44, 0), 0);
 }
 
-/** 7. Nessy, The Boat (Amstelveld 32): Tijmen Ploeg Architecten organic peanut-waisted Corten-steel monocoque houseboat */
-function buildNessyPeanutCorten(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingTools): void {
-  // Smooth the 29-vertex OSM ring and accentuate its famous pinched "peanut" waist & rounded ends
-  const base = smoothHullOutline(f.localRing, 88).map(([s, t]): [number, number] => {
-    const u = s / (f.L / 2); // -1 .. 1
-    // Gentle organic peanut pinch near u = 0.05 (preserving footprint bounds)
-    const pinch = 1 - 0.14 * Math.exp(-(u * u) / 0.14);
-    return [s, t * pinch];
-  });
-  const N = base.length;
-  const totalH = spec.hullHeight + spec.cabinHeight; // ~4.2 m two-level Corten volume (lower hull + sculpted upper shell)
-
-  // Loft organic curved Corten steel body with rounded tumblehome shoulder at roof edge!
-  const levels: [number, number, number][] = [
-    // [y, xyScale, verticalHint]
-    [0.0, 0.88, -0.3],
-    [0.25, 0.95, -0.1],
-    [1.05, 1.00, 0.0],
-    [2.65, 1.00, 0.0],
-    [3.55, 0.96, 0.2],
-    [3.95, 0.88, 0.5],
-    [4.12, 0.76, 0.8],
-  ];
-
-  const rings: V3[][] = levels.map(([y, sc]) =>
-    base.map(([s, t]) => f.pt(s * (0.94 + 0.06 * sc), y, t * sc)),
-  );
-
-  const shell = new BoatSoup();
-  // Bottom cap
-  const cBot = f.pt(0, 0, 0);
-  for (let i = 0; i < N; i++) {
-    shell.tri(cBot, rings[0][(i + 1) % N], rings[0][i], [0, -1, 0]);
-  }
-  // Curved Corten sides
-  for (let lv = 0; lv < rings.length - 1; lv++) {
-    const r0 = rings[lv], r1 = rings[lv + 1];
-    const vy = levels[lv][2];
-    for (let i = 0; i < N; i++) {
-      const j = (i + 1) % N;
-      const [hx, hz] = f.at((base[i][0] + base[j][0]) * 1.5, (base[i][1] + base[j][1]) * 3);
-      shell.quad(r0[i], r0[j], r1[j], r1[i], [hx - f.cx, vy, hz - f.cz]);
-    }
-  }
-  // Gently crowned Corten roof cap
-  const cTop = f.pt(0, 4.22, 0);
-  const topRing = rings[rings.length - 1];
-  for (let i = 0; i < N; i++) {
-    shell.tri(cTop, topRing[i], topRing[(i + 1) % N], [0, 1, 0]);
-  }
-  b.add(shell.geometry(true), 'copper');
-
-  // Vertical Corten standing-seam cladding ribs aligned to local perimeter tangent, plus recessed bow/stern Corten cockpit terraces!
-  for (let i = 0; i < N; i += 2) {
-    const prev = base[(i - 1 + N) % N];
-    const curr = base[i];
-    const next = base[(i + 1) % N];
-    const ts = next[0] - prev[0];
-    const tt = next[1] - prev[1];
-    const len = Math.hypot(ts, tt) || 1;
-    // Outward normal in (s, t) for CCW polygon is (tt / len, -ts / len) or (-tt / len, ts / len)
-    let ns = tt / len, nt = -ts / len;
-    if (ns * curr[0] + nt * curr[1] < 0) {
-      ns = -ns;
-      nt = -nt;
-    }
-    const [rx, rz] = f.at(curr[0] + ns * 0.025, curr[1] + nt * 0.025);
-    const localYaw = f.ang - Math.atan2(tt, ts);
-    b.box(rx, 0.32, rz, 0.04, 3.18, 0.04, 'brick', localYaw);
-  }
-
-  // Sculpted bow & stern Corten cockpit benches & bollards + potted grasses
-  for (const end of [-1, 1] as const) {
-    addTwinBollard(f, b, end * (f.L * 0.43), 4.02, 0);
-    addDeckPlanter(f, b, end * (f.L * 0.36), 4.08, 0, 0.68, 'brick', 'gold');
-  }
-
-  // Deeply framed architectural Corten & dark-anodized window boxes set tangent to the peanut waist & lobes!
-  for (const side of [-1, 1] as const) {
-    for (const [sBox, yBox, lenBox, hBox] of [
-      [-3.5, 2.05, 1.85, 1.10],
-      [-1.05, 1.90, 1.35, 1.25],
-      [1.05, 1.90, 1.35, 1.25],
-      [3.5, 2.05, 1.85, 1.10],
-      [-2.2, 0.65, 1.25, 0.52],
-      [2.2, 0.65, 1.25, 0.52],
-    ] as const) {
-      let minHw = Infinity;
-      let slope = 0;
-      for (let i = 0; i < N; i++) {
-        const a = base[i], c = base[(i + 1) % N];
-        if (a[1] * side > 0 && Math.abs(a[0] - sBox) < lenBox * 0.55) {
-          if (Math.abs(a[1]) < minHw) {
-            minHw = Math.abs(a[1]);
-            const ds = c[0] - a[0];
-            if (Math.abs(ds) > 1e-4) slope = (c[1] - a[1]) / ds;
-          }
-        }
-      }
-      const hw = Number.isFinite(minHw) ? minHw : f.W * 0.36;
-      const yaw = f.ang;
-      // Hollow 4-bar projecting frame surround + recessed `canopyGlass` pane (>= 6.5 cm clear of curved Corten hull!)
-      const frameT = side * (hw + 0.09);
-      const [tx1, tz1] = f.at(sBox, frameT);
-      b.box(tx1, yBox, tz1, 0.18, 0.07, lenBox, 'bronze', yaw);
-      b.box(tx1, yBox + hBox - 0.07, tz1, 0.18, 0.07, lenBox, 'bronze', yaw);
-      for (const ks of [-1, 1] as const) {
-        const [jx, jz] = f.at(sBox + ks * (lenBox / 2 - 0.035), frameT);
-        b.box(jx, yBox + 0.07, jz, 0.18, hBox - 0.14, 0.07, 'bronze', yaw);
-      }
-      const [gx, gz] = f.at(sBox, side * (hw + 0.095));
-      b.box(gx, yBox + 0.07, gz, 0.06, hBox - 0.14, lenBox - 0.14, 'canopyGlass', yaw);
-      for (const dm of [-lenBox * 0.18, lenBox * 0.18]) {
-        const [mx, mz] = f.at(sBox + dm, side * (hw + 0.145));
-        b.box(mx, yBox + 0.07, mz, 0.035, hBox - 0.14, 0.04, 'bronze', yaw);
-      }
-    }
-  }
-
-  // Architectural roof daylight skylights (non-overlapping 4-bar frame coaming + raised `canopyGlass` glazing -> 0.0 m2 z-fight!)
-  for (const sSky of [-3.1, 0.1, 3.2]) {
-    const [sx, sz] = f.at(sSky, 0);
-    for (const kt of [-0.54, 0.54]) {
-      const [fx, fz] = f.at(sSky, kt);
-      b.box(fx, 4.12, fz, 0.10, 0.22, 1.84, 'greyBrick', f.ang);
-    }
-    for (const ks of [-0.87, 0.87]) {
-      const [fx, fz] = f.at(sSky + ks, 0);
-      b.box(fx, 4.12, fz, 0.96, 0.22, 0.10, 'greyBrick', f.ang);
-    }
-    b.box(sx, 4.35, sz, 0.96, 0.06, 1.62, 'canopyGlass', f.ang);
-  }
+/** 7. Nessy, The Boat (Amstelveld, Tijmen Ploeg Architecten): one sculpted Corten shell, see nessy-builder.ts for what was read from the panoramas. */
+function buildNessyPeanutCorten(f: BoatFrame, _spec: IconicHouseboatSpec, b: BuildingTools): void {
+  buildNessy(f, b);
 }
 
 /** 8. Waternet Floating Office (Buiksloterham, Attika Architekten): Corten lower storey + sculpted golden reed-thatched upper volume with protruding box-dormers */
