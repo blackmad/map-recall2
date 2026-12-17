@@ -91,8 +91,15 @@ export interface CrossingRecord {
   };
   /** NAP metres; absent: not measured (AHN has no data there or it is not meaningful for the kind). */
   heights: {
-    /** The street or path level under the deck (AHN DTM just outside the open sides). */
+    /** The street or path level under the deck (AHN DTM just outside the open sides). With `streetsUnder`, the
+     *  fallback and minimum for consumers that take one level. */
     streetUnder?: number;
+    /** Every ground surface under the deck at its own level (2026-12-17, agreed with the deck lane): one entry per BGT
+     *  ground polygon at hoogteligging 0 (wegdeel, ondersteunendWegdeel, begroeidTerreindeel, onbegroeidTerreindeel)
+     *  that the deck covers, `ring` its part under the deck, `nap` the AHN DTM median read where AHN does not
+     *  interpolate (outside the deck shadow), `source` the BGT id and how it was read. Approaches that rise to the
+     *  deck at its ends are not streets under it. */
+    streetsUnder?: { ring: LngLat[]; nap: number; source: string }[];
     /** The underside of the deck: estimated as deckTop − deckDepth where no measurement exists (`soffitEstimated`). */
     soffit?: number;
     soffitEstimated?: boolean;
@@ -172,6 +179,13 @@ export function validateRecord(r: CrossingRecord): string[] {
   for (const [k, v] of Object.entries(h)) if (typeof v === 'number' && !(v > -20 && v < 40)) e.push(`${r.id}: heights.${k} ${v} is not a NAP level here`);
   if (h.soffit !== undefined && h.deckTop !== undefined && !(h.soffit < h.deckTop)) e.push(`${r.id}: soffit above the deck top`);
   if (h.soffit !== undefined && h.streetUnder !== undefined && !(h.soffit > h.streetUnder)) e.push(`${r.id}: soffit under the street`);
+  for (const [i, su] of (h.streetsUnder ?? []).entries()) {
+    if (!ring(su.ring)) e.push(`${r.id}: streetsUnder[${i}] ring is not a polygon`);
+    if (!(typeof su.nap === 'number' && su.nap > -20 && su.nap < 40)) e.push(`${r.id}: streetsUnder[${i}].nap ${su.nap} is not a NAP level here`);
+    else if (h.soffit !== undefined && !(su.nap < h.soffit)) e.push(`${r.id}: streetsUnder[${i}] at ${su.nap} is not under the soffit ${h.soffit}`);
+    if (!su.source) e.push(`${r.id}: streetsUnder[${i}] needs its source`);
+  }
+  if (h.streetsUnder && !h.streetsUnder.length) e.push(`${r.id}: streetsUnder empty (leave it out)`);
   if (!r.evidence?.sources?.length) e.push(`${r.id}: no evidence sources`);
   if (r.reviewed && (!r.evidence.ortho.length || !r.evidence.panoramas.length)) e.push(`${r.id}: reviewed without an orthophoto and a panorama`);
   if (r.reviewed && !/^\d{4}-\d{2}-\d{2}$/.test(r.reviewed.on)) e.push(`${r.id}: reviewed.on must be YYYY-MM-DD`);
@@ -235,6 +249,7 @@ export function runtimeOf(records: readonly CrossingRecord[]): CrossingRuntimeFi
       const h = r.heights, pl = r.plan;
       const heights: CrossingRecord['heights'] = {
         ...(h.streetUnder !== undefined ? { streetUnder: rh(h.streetUnder) } : {}),
+        ...(h.streetsUnder?.length ? { streetsUnder: h.streetsUnder.map(su => ({ ring: rr(su.ring), nap: rh(su.nap), source: su.source })) } : {}),
         ...(h.soffit !== undefined ? { soffit: rh(h.soffit) } : {}),
         ...(h.soffitEstimated ? { soffitEstimated: true } : {}),
         ...(h.deckTop !== undefined ? { deckTop: rh(h.deckTop) } : {}),
