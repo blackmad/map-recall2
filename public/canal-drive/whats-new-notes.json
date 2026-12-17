@@ -8,6 +8,10 @@
       "images": [
         {
           "src": "whats-new/2026-12-17-loading-quips-before.jpg",
+          "guard": {
+            "target": [0.2, 0.3, 0.6, 0.4],
+            "reason": "the loading text and bar sit in the middle of a mostly blank paper screen"
+          },
           "alt": "Loading screen with the joke as the title, late in the load",
           "caption": "Before"
         },
