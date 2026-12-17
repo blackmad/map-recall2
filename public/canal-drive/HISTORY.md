@@ -28,6 +28,20 @@
 - **Repairs**: an area postcard said "ENTERING SUBURB · CENTRUM"; a stadsdeel is now a DISTRICT (STADSDEEL), every
   other area kind a NEIGHBOURHOOD (BUURT), and the English card spells neighbourhood one way.
 
+## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
+
+- David's decisions (Lane 0 of the reported-issues plan): ship ground v2 at the round-2 budgets, viaducts record by
+  record, the 24 hitch-key notes of 2026-11-30 go to the performance log (`docs/perf/hitch-notes-20261130.md`; closed
+  in the queue as resolved).
+- `lane/ground-g2a-bake-20261110` (b5caab818, a month behind) was not merged: its new files were brought onto a fresh
+  branch and the hooks re-applied by hand. Its `surface.ts` deck index was left out: main's `LOCATE_BLOCK` index
+  (732d2b8331) already fixed the slow deck lookup, and leaving it keeps the default byte-identical. Re-bake matches
+  round 2 (LOD 0 p50/p95 0.90/1.12 MB, LOD 1 0.29/0.36 MB, pose 2.69/3.28 MB, 79 seam pairs bit-identical, float
+  > 5 cm 0 m² at the ten places). G2b in Node: worker time per cell p50 4.9 → 2.7 s, bytes to the page 49 → 30 MB.
+- New deps declared (the old branch used them undeclared): `@kninnug/constrainautor`, `delaunator`.
+- Census and queue places: see TODO "Lane 0". The audit measures layers fighting in plan, not decks at the wrong
+  height, which is why the viaduct notes rank low in it and a separate census was needed.
+
 ## Antigravity leftovers finished: window recess, Centrum groupings (2026-12-17)
 
 - Plan (David approved "okay go for it"): https://claude.ai/artifact/KNKCx2CQrzC8bg7uaRYTrx. Six remote branches held
@@ -43,6 +57,12 @@
   exactly (tested). Frames: `tests/e2e/window-recess-frames.spec.ts`; desktop shows the shader part, the three phone
   poses were pixel-identical (their near fronts are not drawn from the generic cells). Screenshots
   `whats-new/2026-12-17-window-recess-*`. The opt-in `look-atlas-v1` extract predates it and needs a rebuild.
+- **Window recess v2 (same day):** David: the What's New before/after looked identical, and it was (the shade was
+  under 30 % over a few cm). Now the analytic window draws a 10 cm masonry reveal inside the opening (soffit at 0.40,
+  jambs 0.58 / 0.82 of the wall) with the frame inset behind it, head shade 0.50 over 30 % of the pane, jambs 0.30;
+  the painted cells get the same reveal band and heavier sill shadows. Frames: 15-27 % of pixels change at
+  Bloemgracht and Pieter Calandlaan (was 3-5 %); the white-cased c19 windows on Helmersstraat still change little
+  (open). Screenshots `whats-new/2026-12-17-window-recess-v2-*`.
 - **Centrum groupings kept as raw material:** `artifacts/ensembles/antigravity-centrum-groupings.json` (generator
   `scripts/landmarks/export-antigravity-groupings.ts`, read with `git show` from the archive refs, commit ids inside):
   346 ensembles, 2,868 pands, 301 with monument pands; 266 fit the 6-12 pand lane size, 20 need splitting, 60 are
