@@ -12,7 +12,9 @@
   front corners stood 0.15 m (Najade), 0.24 m (Doris) and 0.47 m (Angeline) past the bulwark. `fitCabinInsideHull`
   shortens the cabin from the overhanging end (18 cm clearance, stops aft of the windlass); boats that already fit are
   unchanged (tested in `iconic-houseboats-builder.test.ts`). Same pattern, not fixed: Mondrian (~0.14 m), and the kit's
-  straight anchor boxes on curved bows (`addBowWindlassAndAnchors`).
+  straight anchor boxes on curved bows (`addBowWindlassAndAnchors`). Later the same day, after David asked about the
+  Mondrian bow: `buildMondrianHouseboat` now runs the same fit; and on boats with both a solar array and skylights
+  (Najade, Bonte Zwaan) the skylights sat on the panels, so `skylightStations` moves them clear of the array or drops them.
 
 ## Low-poly Antigravity landmarks upgraded: 12 rebuilt, 14 facade-passed (2026-12-17)
 

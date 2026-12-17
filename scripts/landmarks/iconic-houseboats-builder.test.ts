@@ -92,3 +92,11 @@ test('Nessy is one smooth shell inside its footprint and under budget', () => {
   }
   assert.ok(smooth > 0.8 * (n.count / 3), `smooth triangles ${smooth} of ${n.count / 3}`);
 });
+
+test('skylightStations: unchanged without solar, kept clear of the array or dropped with it', async () => {
+  const {skylightStations} = await import('./iconic-houseboats-builder');
+  assert.deepEqual(skylightStations(0, 10, 1.45, null), [-2.4, 2]);
+  const span: [number, number] = [-2, 2];
+  for (const s of skylightStations(0, 10, 1.45, span)) assert.ok(s + 0.725 <= span[0] || s - 0.725 >= span[1], `skylight at ${s} overlaps`);
+  assert.deepEqual(skylightStations(0, 6, 1.45, [-2.8, 2.8]), []);
+});

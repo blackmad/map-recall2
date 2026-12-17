@@ -1166,9 +1166,10 @@ function buildMondrianHouseboat(f: BoatFrame, spec: IconicHouseboatSpec, b: Buil
 
   const deckY = spec.hullHeight + 0.04;
   const cw = f.W * spec.cabinWidthShare;
-  const cl = f.L * spec.cabinLengthShare;
+  // Same fit as the shared builder: the straight cabin box stood ~0.14 m past the narrowing bow (David, 2026-12-17:
+  // "the rectangle breaking the bow"). Shortened from the overhanging end; unchanged where it already fits.
+  const {cl, cabinShift: sCab} = fitCabinInsideHull(hull.halfWidthAt, cw, f.L * spec.cabinLengthShare, 0.3);
   const ch = spec.cabinHeight;
-  const sCab = 0.3;
 
   // Base white architectural cabin volume
   place(sCab, deckY, 0, cw, ch, cl, 'white');
@@ -1802,16 +1803,20 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
     place(vStart + 0.48, deckY + 0.52, 0, 0.65, 0.55, 0.65, 'ochre');
   }
 
+  // The solar array's span along the boat, so skylights can keep clear of it (David, 2026-12-17: Najade's skylights sat on its panels).
+  let solarSpan: [number, number] | null = null;
   if (has('solar')) {
     const sSolar = storeys === 2 ? cabinShift - cl * 0.16 : cabinShift;
     const nRows = Math.max(2, Math.min(5, Math.floor((cl * 0.45) / 1.7)));
     const nCols = Math.max(1, Math.min(3, Math.floor((cw * 0.72) / 1.1)));
     addSolarArray(f, b, sSolar, roofTopY + 0.02, 0, nRows, nCols, 0.98, 1.58, 0.18);
+    const half = (nRows * 1.58 + (nRows - 1) * 0.18) / 2;
+    solarSpan = [sSolar - half, sSolar + half];
   }
 
   if (has('skylights') && spec.roofStyle !== 'gable') {
-    for (const k of [-0.24, 0.20]) {
-      addDutchSkylight(f, b, cabinShift + k * cl, roofTopY - 0.02, 0, Math.min(1.15, cw * 0.34), 1.45, 'ochre');
+    for (const s of skylightStations(cabinShift, cl, 1.45, solarSpan)) {
+      addDutchSkylight(f, b, s, roofTopY - 0.02, 0, Math.min(1.15, cw * 0.34), 1.45, 'ochre');
     }
   }
 
@@ -1863,4 +1868,23 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
       addDeckPlanter(f, b, cabinShift + cl * 0.08, roofTopY + 0.04, cw * 0.20, 0.72, 'brick', 'gold');
     }
   }
+}
+
+/**
+ * Stations (along the boat) of the generic builder's two roof skylights: at -0.24 and +0.20 of the cabin length. With a solar
+ * array on the roof, a skylight that would overlap the array's span moves just clear of it (0.25 m gap), or is dropped when
+ * that would put it past the roof's end (0.3 m margin). Without an array the stations are unchanged.
+ */
+export function skylightStations(cabinShift: number, cl: number, len: number, solarSpan: [number, number] | null): number[] {
+  const out: number[] = [];
+  const roof0 = cabinShift - cl / 2 + 0.3 + len / 2, roof1 = cabinShift + cl / 2 - 0.3 - len / 2;
+  for (const k of [-0.24, 0.20]) {
+    let s = cabinShift + k * cl;
+    if (solarSpan && s + len / 2 > solarSpan[0] && s - len / 2 < solarSpan[1]) {
+      s = k < 0 ? solarSpan[0] - 0.25 - len / 2 : solarSpan[1] + 0.25 + len / 2;
+      if (s < roof0 || s > roof1) continue;
+    }
+    out.push(s);
+  }
+  return out;
 }

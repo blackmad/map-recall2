@@ -11283,15 +11283,15 @@
   "far": true
  },
  "houseboat-mondrian-bilderdijk": {
-  "sourceHash": "d1afbac8f3704f7d",
+  "sourceHash": "925bf63e12895b7e",
   "buildVersion": 2,
-  "bytes": 40344,
-  "triangles": 1200,
+  "bytes": 40184,
+  "triangles": 1202,
   "lod2": {
-   "sourceHash": "d1afbac8f3704f7d",
+   "sourceHash": "925bf63e12895b7e",
    "buildVersion": 6,
-   "bytes": 7956,
-   "triangles": 146
+   "bytes": 8132,
+   "triangles": 152
   }
  },
  "kinkerstraat-265": {
@@ -11689,12 +11689,12 @@
   }
  },
  "houseboat-bonte-zwaan": {
-  "sourceHash": "45fa83bb3ce184ad",
+  "sourceHash": "ac03c2c6c024696f",
   "buildVersion": 2,
   "bytes": 58020,
   "triangles": 2774,
   "lod2": {
-   "sourceHash": "45fa83bb3ce184ad",
+   "sourceHash": "ac03c2c6c024696f",
    "buildVersion": 6,
    "bytes": 10148,
    "triangles": 346
@@ -11810,12 +11810,12 @@
   }
  },
  "houseboat-najade": {
-  "sourceHash": "419ca39136be43a3",
+  "sourceHash": "ab4671a747796264",
   "buildVersion": 2,
-  "bytes": 55220,
+  "bytes": 55252,
   "triangles": 2234,
   "lod2": {
-   "sourceHash": "419ca39136be43a3",
+   "sourceHash": "ab4671a747796264",
    "buildVersion": 6,
    "bytes": 8576,
    "triangles": 311

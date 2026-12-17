@@ -46,8 +46,7 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   share after the upgrade. The set-in pass can't reach them (danzigerkade ribbons "noWall", spinoza20first panes "edge",
   bags' panes shaped or blocked): either the builders' own reveals need to read as set-in to `windowGridAudit`, or
   the panes need moving; lower the entries as they come down.
-- **Houseboats** (P3): Mondrian's cabin overhangs its bow by ~0.14 m (same pattern `fitCabinInsideHull` fixed on
-  Najade, Doris, Angeline); `houseboat-kit.ts` `addBowWindlassAndAnchors` hangs straight anchor boxes into curved bows.
+- **Houseboats** (P3): `houseboat-kit.ts` `addBowWindlassAndAnchors` hangs straight anchor boxes into curved bows.
   Nessy's skylight triangulates ~6 m ENE of OSM w268452907's centre: check whether that way is the neighbour boat.
 - **Pre-existing gate failures seen on origin/main** (not from this work): check:manual-landmarks stops on
   muziekgebouw-bimhuis's stale byte count (91,236 vs 77,680, from 54d696a7c) and then on textured GLBs
