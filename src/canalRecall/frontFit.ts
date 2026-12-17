@@ -211,7 +211,28 @@ export function jogsInCuts(parts: ReadonlyArray<{ t0: number; t1: number; backM:
 }
 
 /** A run piece set back further than this (m) at the front's end is not under the front (lane storefront-20261217). */
+/** Lane storefront-20261217 (feedback triage 2026-12-17, lane 1, classes a and e; scripts/storefronts/front-fit-audit.ts):
+ *  the fit fixes (room and door jogs cut, a post at a span join, a set-back front on its own line, chamfer pieces on their own edge, set-back end pieces trimmed, a front clipped
+ *  to its run). `?frontFit=0` (FRONT_FIT=0) draws as before. */
+export function frontFitOn(): boolean {
+  const g = globalThis as { __canalRecallFrontFit?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallFrontFit === 'boolean') return g.__canalRecallFrontFit;
+  return !/[?&]frontFit=0\b/.test(g.location?.search ?? '') && g.process?.env?.FRONT_FIT !== '0';
+}
 export const FRONT_END_BACK_MAX_M = 0.3;
+/**
+ * How far behind its run's outermost line a front's own wall stands (m): the least set-back of the run's pieces under
+ * [s0, s1] (each overlapping by more than COVER_TOL_M), 0 within COVER_TOL_M. A front whose whole stretch is set back
+ * (Tailor on the Dam 0.23 m, Club 204 Overtoom 0.32 m: notes 12562a0a, e0ecf6b0) stood that far proud of its wall, in
+ * front of its neighbour's at the seam; it stands on its own wall's line instead.
+ */
+export function frontLineBack(parts: ReadonlyArray<{ t0: number; t1: number; backM: number }>, s0: number, s1: number): number {
+  const ps = parts.filter(p => Math.min(p.t1, s1) - Math.max(p.t0, s0) > COVER_TOL_M);
+  if (!ps.length) return 0;
+  const back = Math.min(...ps.map(p => p.backM));
+  return back > COVER_TOL_M ? back : 0;
+}
+
 /**
  * The front's stretch [s0, s1] of a stepped run without the pieces at its ends set back more than `maxBackM` behind the
  * front line (class e, note a9bb728f: a front over a recessed end piece stood out on the pavement past the building's

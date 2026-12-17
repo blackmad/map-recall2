@@ -1,7 +1,7 @@
 // Lane storefront-20261217: the front-fit measures (frontFit.ts) and the fixes at the fit they drive.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clipTrisAlong, frontCover, frontLeaves, frontOverlaps, jogsInCuts, trimSetBackEnds, wallShown, type FitFrame, type FitFront, type P3 } from './frontFit.ts';
+import { clipTrisAlong, frontCover, frontLineBack, frontLeaves, frontOverlaps, jogsInCuts, trimSetBackEnds, wallShown, type FitFrame, type FitFront, type P3 } from './frontFit.ts';
 import { jogEdges, roomPieces } from './threeBuildingMesh.ts';
 
 const E: FitFrame = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
@@ -64,6 +64,20 @@ test('trimSetBackEnds: an end piece set back behind the front line leaves the fr
   assert.equal(trimSetBackEnds([{ t0: 0, t1: 9, backM: 0 }], 0.3, 8.7), null);
 });
 
+test('frontLineBack: a front wholly on set-back pieces stands on the nearest of them (Tailor Dam 0.23 m, Club 204 Overtoom 0.32 m)', () => {
+  // Club 204 (0363100012153778): its 9 m front lies on the piece 0.32 m behind the run's outer line.
+  const club = [{ t0: 0, t1: 8.49, backM: 0 }, { t0: 8.51, t1: 19.83, backM: 0.32 }];
+  assert.equal(frontLineBack(club, 8.51, 17.51), 0.32);
+  // Tailor (0363100012165293): 20.19..24.01 over a 0.23 m piece and the edge of a 0.11 m one; the nearer one wins.
+  const tailor = [{ t0: 19.25, t1: 20.15, backM: 0.18 }, { t0: 20.19, t1: 24.01, backM: 0.234 }, { t0: 23.96, t1: 24.52, backM: 0.112 }, { t0: 24.48, t1: 44.6, backM: 0 }];
+  assert.equal(frontLineBack(tailor, 20.19, 24.01), 0.112);
+  // A front touching the outer piece, or within the seam tolerance, stays on the run's line.
+  assert.equal(frontLineBack(club, 6, 12), 0);
+  assert.equal(frontLineBack([{ t0: 0, t1: 5, backM: 0.015 }], 0, 5), 0);
+  // A sliver under 2 cm does not count.
+  assert.equal(frontLineBack(club, 8.5, 17.51), 0.32);
+});
+
 test('clipTrisAlong: a front is cut at its run ends, its uv kept in step', () => {
   const tris = [{ p: [[-0.5, 0, 0], [1, 0, 0], [1, 0, 1]] as Array<[number, number, number]>, uv: [[0, 0], [1, 0], [1, 1]] as [number, number][] }];
   const out = clipTrisAlong(tris, E, 0, 10);
@@ -86,5 +100,36 @@ test('jogEdges and roomPieces: a stepped bay is cut over each piece in full and 
   assert.deepEqual(roomPieces(parts, 2.6, 10.4)!.map(([, s, z]) => [s, z]), [[2.6, 7.45], [7.4, 10.4]]);
   g.__canalRecallFrontFit = false;
   assert.deepEqual(roomPieces(parts, 2.6, 10.4)!.map(([, s, z]) => [s, z]), [[2.6, 7.45], [7.45, 10.4]]);
+  // A door over two pieces 11 cm apart (0363100012158391: 7.23 | 7.34): held by both with the fit, none before (no cut).
+  const gap = [{ t0: 0, t1: 7.23, backM: 0.01 }, { t0: 7.34, t1: 8.35, backM: 0 }];
+  assert.equal(roomPieces(gap, 7.13, 8.13), null);
+  g.__canalRecallFrontFit = true;
+  assert.deepEqual(roomPieces(gap, 7.13, 8.13)!.map(([, s, z]) => [s, z]), [[7.13, 7.23], [7.34, 8.13]]);
+  // A wider gap is not a jog: no pieces.
+  assert.equal(roomPieces([{ t0: 0, t1: 7, backM: 0 }, { t0: 7.5, t1: 9, backM: 0 }], 6, 8), null);
   delete g.__canalRecallFrontFit;
+});
+
+test('frontTone: unmeasured fronts draw the panorama-measured mix of pui paints, stable per pand; off draws the old timber', async () => {
+  const { frontToneClass, measuredDefaultFrame, MEASURED_FRAME, lightnessL, DEFAULT_FRAME_HEX } = await import('./frontTone.ts');
+  const n = 4000, got = { pale: 0, colour: 0, dark: 0 };
+  for (let i = 0; i < n; i++) got[frontToneClass(measuredDefaultFrame(`NL.IMBAG.Pand.${0x363100012000000 + i * 7919}`))]++;
+  assert.ok(Math.abs(got.pale / n - MEASURED_FRAME.pale.share) < 0.03, JSON.stringify(got));
+  assert.ok(Math.abs(got.dark / n - (1 - MEASURED_FRAME.pale.share - MEASURED_FRAME.colour.share)) < 0.03);
+  assert.equal(measuredDefaultFrame('NL.IMBAG.Pand.0363100012251815'), measuredDefaultFrame('NL.IMBAG.Pand.0363100012251815'));
+  // The dark mix is the measured dark paint floor (retailPuiPaint.ts DARK_PAINT_L), lighter than the old default.
+  assert.ok(lightnessL(MEASURED_FRAME.dark.hex) > lightnessL(DEFAULT_FRAME_HEX) + 0.05);
+});
+
+test('paneGlass: a room bay in the walls tier shows glass (no flat goods or parallax picture) and keeps a dark back', async () => {
+  const { retailFrontTris } = await import('./retailFront.ts');
+  const g = globalThis as { __canalRecallShop3dInteriors?: boolean; __canalRecallPaneGlass?: boolean };
+  g.__canalRecallShop3dInteriors = true;
+  const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  const walls = (on: boolean) => { g.__canalRecallPaneGlass = on; return retailFrontTris({ template: 'fastFood', seed: 'NL.IMBAG.Pand.0363100012153173', word: 'PIZZA', rooms: [0, 1], roomTier: 'walls', goods: 40, shopRoom: 60 } as never, e, 0.3, 6.3, 0, 3.6); };
+  const on = walls(true), off = walls(false);
+  assert.ok(off.some(t => t.tag === 'pane' && t.layer !== undefined), 'before: a flat picture on the pane');
+  assert.ok(!on.some(t => t.tag === 'pane' && t.layer !== undefined), 'after: glass only');
+  assert.ok(on.some(t => !t.tag && t.hex === '#1c1a18' && t.p.every(q => q[1] > 2)), 'the dark back behind the room space');
+  delete g.__canalRecallShop3dInteriors; delete g.__canalRecallPaneGlass;
 });
