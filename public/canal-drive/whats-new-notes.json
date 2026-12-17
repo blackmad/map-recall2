@@ -3,6 +3,42 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "Windows sit in the wall",
+      "text": "Ordinary windows across the city now read as openings set into the wall rather than printed on it: the head casts a soft shadow down the top of the glass, the sides of the reveal darken, the sash bars shade the pane below them, sills catch the light and throw a shadow onto the wall, and ground floors meet the pavement with a capped plinth and a contact shadow.",
+      "where": [
+        4.8664679,
+        52.3612299
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-window-recess-helmers-before.jpg",
+          "alt": "Helmersstraat windows as flat glass",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-window-recess-helmers-after.jpg",
+          "alt": "Helmersstraat windows with head and jamb shadow on the glass",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-window-recess-bloemgracht-before.jpg",
+          "alt": "Bloemgracht before",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-window-recess-bloemgracht-after.jpg",
+          "alt": "Bloemgracht after",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-window-recess-cells.jpg",
+          "alt": "Painted wall cells before and after: sills, glass shadow and plinth",
+          "caption": "The painted cells, before and after"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "First-person handlebars in one piece",
       "text": "The bike you see in first person had handlebars that looked like loose tubes with gaps at every bend: every tube and end cap was drawn inside out, and each straight piece ended on its own ring. The bars are now one smooth swept-back tube from grip to grip, through a stem clamp, with grips, fork crown and head tube closed off.",
       "images": [
