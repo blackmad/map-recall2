@@ -5,6 +5,7 @@
 (globalThis as { __canalRecallRetailIndie3?: boolean }).__canalRecallRetailIndie3 = false;
 // signFlush is default on since 2026-12-11; these pin the pre-flush lettering and atlas paths (signFlush*.test.ts pin the flush).
 (globalThis as { __canalRecallSignFlush?: boolean }).__canalRecallSignFlush = false;
+import { chainFrontKey, chainFrontStyle } from './retailChainFront.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { isIndieTemplate } from './retailIndependents.js';
@@ -365,7 +366,12 @@ test('retail look: every template front has a cornice cap, end posts, a recessed
     const tris = retailFrontTris({ template: t, word: 'WINKEL', seed: 'x' }, e, 0, 9, 0, 3.6);
     // Lane retail-categories: the independents' templates are budgeted apart (each no dearer than the dearest before).
     if (isIndieTemplate(t)) indieMost = Math.max(indieMost, tris.length); else { total += tris.length; most = Math.max(most, tris.length); }
-    assert.ok(tris.some(tri => tri.p.every(p => p[2] >= top - 1e-6) && tri.p.some(p => out(p) >= FRONT.capOutM - 1e-6)), `${t}: cornice cap`);
+    // Lane retail-bays-e: a chain read off its own fronts (retailChainFront.ts) has its board's head flush with the end
+    // posts, in the pier line, with nothing standing out over it.
+    if (chainFrontStyle(chainFrontKey({ template: t }))?.fascia.mount === 'flush') {
+      assert.ok(tris.some(tri => tri.p.every(p => p[2] >= top - 1e-6) && tri.p.some(p => out(p) >= FRONT.frameOutM - 1e-6)), `${t}: flush head`);
+      assert.ok(!tris.some(tri => tri.p.every(p => p[2] >= top - 1e-6 && p[2] <= top + FRONT.capM + 1e-6) && tri.p.some(p => out(p) > FRONT.frameOutM + 0.05)), `${t}: no cap out of the pier line`);
+    } else assert.ok(tris.some(tri => tri.p.every(p => p[2] >= top - 1e-6) && tri.p.some(p => out(p) >= FRONT.capOutM - 1e-6)), `${t}: cornice cap`);
     if (TEMPLATE_LOOKS[t].content === 'redGlow') continue;
     assert.ok(tris.some(tri => tri.p.every(p => p[0] <= FRONT.postM + 1e-6) && tri.p.some(p => out(p) >= FRONT.frameOutM - 1e-6)), `${t}: end post`);
     assert.ok(tris.some(tri => tri.p.some(p => out(p) <= -FRONT.recessM + 1e-6)), `${t}: recessed door`);
@@ -401,7 +407,8 @@ test('round 3c cost: panes are one interior quad of the shop cell; every templat
     const racks = ['racks', 'promo'].includes(TEMPLATE_LOOKS[t].pavement ?? '');
     // Lane postcard-spinner: racks fronts carry up to two 3D spinners (PROP_COST.postcardSpinner each) on a 160-tri front.
     if (TEMPLATE_LOOKS[t].pavement === 'racks') assert.ok(tris.length <= 160 + 2 * PROP_COST.postcardSpinner, `${t}: ${tris.length} tris`);
-    else if (racks) assert.ok(tris.length <= (shopPropsFor(t) ? 360 : 220), `${t}: ${tris.length} tris`);
+    // Lane retail-bays-e: a chain front's window vinyl (retailChainFront.ts) is one quad a piece, on top.
+    else if (racks) assert.ok(tris.length <= (shopPropsFor(t) ? 360 : 220) + 2 * (chainFrontStyle(chainFrontKey({ template: t }))?.vinyl.length ?? 0), `${t}: ${tris.length} tris`);
     else if (!props) assert.ok(tris.length <= 160, `${t}: ${tris.length} tris`);
     else if (!['bike', 'greengrocer', 'florist', 'hairdresser', 'tobacco', 'febo', 'smartshop', 'brownBar', 'redLight'].includes(t)) assert.ok(tris.length <= 420, `${t}: ${tris.length} tris`);
     // Lane shop-goods: two stepped stands of zinc buckets (3D blooms) and potted plants behind the glass: within 420.

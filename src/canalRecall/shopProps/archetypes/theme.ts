@@ -476,7 +476,8 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
   if (arch === 'ah') return { wall: 0xf6f8fa, wainscot: 0xdce4ec, floor: 0xd2cec6, floorStyle: 'tile', light: 0xf8fcff, intensity: 3.2, frame: 0x1e2c3c, blade: { hex: 0x1c2026, glyph: 'ah' } };
   if (arch === 'jumbo') return { wall: 0xf2eee4, wainscot: 0x262628, floor: 0xc2beb6, floorStyle: 'tile', light: 0xfff6dc, intensity: 2.9, frame: 0x222224, blade: { hex: 0xf4c818, glyph: 'jumbo' } };
   if (arch === 'dirk') return { wall: 0xf4f0e8, wainscot: 0xd62026, floor: 0xc8c2b8, floorStyle: 'tile', light: 0xfff4de, intensity: 2.9, frame: 0x26282c, blade: { hex: 0xd62026, glyph: 'dirk' } };
-  if (arch === 'gallgall') return { wall: 0xe8dcc8, wainscot: 0x5c3c24, floor: 0x6e5038, floorStyle: 'wood', light: 0xffe2a8, intensity: 2.9, frame: 0x1e1e20, awning: ['#3a3c40', '#34363a'], blade: { hex: 0x1e1e20, glyph: 'gall' } };
+  // Lane retail-bays-e: a modern Gall & Gall (Haarlemmerdijk, Utrechtsestraat): pale walls, black racks, grey tile.
+  if (arch === 'gallgall') return { wall: 0xe6e2dc, wainscot: 0x1e1e20, floor: 0x8c877f, floorStyle: 'tile', light: 0xffe8c4, intensity: 2.9, frame: 0x1e1e20, awning: ['#3a3c40', '#34363a'], blade: { hex: 0x1e1e20, glyph: 'gall' } };
   if (arch === 'febo') return { wall: 0xf4ece0, wainscot: 0xd8bc90, floor: 0xc8b490, floorStyle: 'tile', light: 0xffe4a8, intensity: 3.1, frame: 0x1c1c1e, blade: { hex: 0xf2f2f2, glyph: 'febo' } };
   // Batch 2 photo-calibrated Amsterdam chains:
   if (arch === 'zeeman') return { wall: 0xf6f4ee, wainscot: 0x164ca8, floor: 0xc8c4bc, floorStyle: 'tile', light: 0xfff8e4, intensity: 3.0, frame: 0xf0c218, blade: { hex: 0xf0c218, glyph: 'zeeman' } };
