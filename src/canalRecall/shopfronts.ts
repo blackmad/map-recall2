@@ -109,6 +109,7 @@ import { retailBaysOn } from './retailBays/flag.js';
 import { chainFrontOnceOn, chainUnitsOn, legacyChainFate, type ChainFate } from './chainFrontOnce.js';
 import { CHAIN_TEMPLATES, RETAIL_TEMPLATES } from './retailTemplates.js';
 import { RETAIL_CHAINS } from './retailChains.js';
+import { paintedShopRow, paintedShopsOn } from './paintedShops.js';
 import { specBeside, specFitOn, type FrontSpecStamp, type UnitRow } from './storefrontSpecFit.js';
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
@@ -254,7 +255,17 @@ export function setShopfronts(data: ShopfrontExtract | null): void {
  * holds a café or food shop, the shop window in its fascia colour.
  */
 export function decorateShopfront<T extends GeoFeature>(feature: T): T {
-  return withShopAnchors(decorateShopfrontOnly(feature));
+  return withShopAnchors(withPaintedShop(decorateShopfrontOnly(feature)));
+}
+/**
+ * Lane 2d-f (`?paintedShops=0` off, paintedShops.ts): a shop pand with a painted kind and no template row takes the
+ * template its kind stands for, so it draws a 3D front, not the painted cell. Needs the template extract (the flag's
+ * loader of retailGround); otherwise, or off, the same feature.
+ */
+function withPaintedShop<T extends GeoFeature>(feature: T): T {
+  if (!templates || !paintedShopsOn()) return feature;
+  const p = feature.properties, row = paintedShopRow(p, feature.geometry, !!extract?.chains?.[String(p.id ?? '')]);
+  return row ? { ...feature, properties: { ...p, shopTemplate: row, shopPainted: p.shopKind } } : feature;
 }
 /**
  * Lane shop-band-ground (`?shopRun=1`, shopRun.ts): a pand's ground-floor business points as `shopAnchors`, so the

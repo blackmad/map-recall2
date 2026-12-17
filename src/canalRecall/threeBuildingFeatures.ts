@@ -1,5 +1,6 @@
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { hotelPlainSkips } from './hotelFront.js';
+import { paintedShopsOn } from './paintedShops.js';
 import { specFitOn } from './storefrontSpecFit.js';
 import { groundFloorOf, groundFloorOn } from './groundFloor/extract.js';
 import { paintedFrontWall } from './look/paintedFrontsWall.ts';
@@ -418,7 +419,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // Lane chain-fronts-specs-20261212 (storefrontSpecFit.ts, `?specFit=0` off): a storefront spec's pand draws its other
   // businesses' template over their own stretches (the decorator stamps `shopBesideSpec` only with the flag on).
   const besideSpec = p.shopBesideSpec === 1 && specFitOn();
-  const template = Array.isArray(p.shopTemplate) ? p.shopTemplate as [string, number, number, string?, (0 | 1)?, RedLightRow?] : null;
+  // Lane 2d-f (paintedShops.ts, `?paintedShops=0` off): a painted-only shop's template row draws only with the flag on and
+  // while the pand is a shop (a HouseSpec's quiet ground storey keeps it quiet).
+  const template = Array.isArray(p.shopTemplate) && !(p.shopPainted !== undefined && (!paintedShopsOn() || !building.shopfront)) ? p.shopTemplate as [string, number, number, string?, (0 | 1)?, RedLightRow?] : null;
   // Lane r25-d (shopSpan.ts, `?shopSpan=0` off: the decorator stamps nothing): the whole run of a business over several buildings.
   const isSpan = (v: unknown): v is [number, number, number, number] => Array.isArray(v) && v.length === 4 && v.every(Number.isFinite);
   // Lane retail-real: lane R's De Wallen audit on a red-light row (shopfronts.ts RedLightRow): closed or not a window
