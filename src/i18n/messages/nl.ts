@@ -819,5 +819,28 @@ export const nl: Record<MessageKey, string> = {
   'kind.bridge': 'BRUG',
   'kind.church': 'KERK',
   'kind.neighborhood': 'BUURT',
+  'kind.neighbourhood': 'BUURT',
+  'kind.quarter': 'BUURT',
+  'kind.cityBlock': 'BUURT',
+  'kind.locality': 'BUURT',
+  'kind.suburb': 'STADSDEEL',
+
+  // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
+  'arrival.signsEarned': 'VERDIENDE BORDJES',
+  'arrival.noSigns': 'Noem onderweg een straat en het bordje komt hier te hangen.',
+  'arrival.inkedRoute': 'Je route, ingekleurd op de kaart',
+  'arrival.stamp': 'Paspoortstempel: {name}',
+  'arrival.details': 'Meer details',
+  'arrival.hideDetails': 'Details verbergen',
+
+  // --- Bordjesmuur op het kennisscherm (2026-12-17) --------------------------------
+  'signWall.title': 'Jouw straatnaambordjes',
+  'signWall.count.one': '{count} bordje verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.',
+  'signWall.count.other': '{count} bordjes verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.',
+  'signWall.elsewhere': 'Elders',
+  'signWall.gap': 'Nog niet verdiend',
+  'signWall.more': '+{count} meer',
+  'signWall.all': 'Alle {count} buurten tonen',
+  'signWall.fewer': 'Minder tonen',
 
 };

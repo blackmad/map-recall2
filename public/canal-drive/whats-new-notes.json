@@ -43,6 +43,110 @@
     },
     {
       "date": "2026-12-17",
+      "title": "A covered cycle passage under the Jan van Galenstraat",
+      "text": "The cycle path that runs under the Jan van Galenstraat embankment east of the A10 no longer cuts an open trench across the street. It now passes through a short covered passage with a portal at each end, and the street, verges and cycle lanes run on unbroken above it. Road bridges over the railway at Ringweg-West and the IJburglaan also no longer dip onto the tracks at their ends.",
+      "where": [
+        4.8423,
+        52.3729
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-jvg-cycle-passage-before.jpg",
+          "alt": "Jan van Galenstraat cycle path cut as an open trench across the street",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-jvg-cycle-passage-after.jpg",
+          "alt": "The same cycle path entering a covered passage under the street",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "A new arrival card",
+      "text": "Arriving now shows a shorter card: the destination on a blue enamel street plaque, the street signs you earned this ride, a little inked map of the way you came, one line of numbers and a copper Next stop. The ribbon, run tally, city knowledge and settings fold under Details. On a phone, End run sits beside Next stop.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-arrival-card-desktop-before.jpg",
+          "alt": "The old arrival card with big stats and a ribbon",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-arrival-card-desktop-after.jpg",
+          "alt": "The new arrival card with an enamel plaque, earned signs and an inked route",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-arrival-card-phone-before.jpg",
+          "alt": "The old arrival card on a phone",
+          "caption": "Phone, before"
+        },
+        {
+          "src": "whats-new/2026-12-17-arrival-card-phone-after.jpg",
+          "alt": "The new arrival card on a phone",
+          "caption": "Phone, after"
+        },
+        {
+          "src": "whats-new/2026-12-17-arrival-card-dutch.jpg",
+          "alt": "The arrival card in Dutch",
+          "caption": "In Dutch",
+          "guard": {
+            "kind": "single",
+            "reason": "the same new card in Dutch; the English pair above shows the change"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Right answers screw on an enamel sign",
+      "text": "When you name a street, its name appears on a blue enamel street sign that drops onto the card and is screwed in place, instead of plain text. Areas are called neighbourhoods and districts now, never suburbs.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-enamel-sign.jpg",
+          "alt": "A blue enamel Zandstraat sign on the question card",
+          "guard": {
+            "kind": "single",
+            "reason": "a new element; there was no sign before, only plain text"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "The camera leans in on slow streets",
+      "text": "Riding a bike in chase view, the camera now eases in closer and lower when you slow down or a turn is coming, and pulls back out on long straight stretches. The start of a ride stays zoomed out. Add ?chaseClose=0 to turn it off.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-closer-camera-before.jpg",
+          "alt": "The chase camera far above the rider",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-closer-camera-after.jpg",
+          "alt": "The chase camera closer to the rider before a turn",
+          "caption": "After, slowing for a turn"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Your street signs on the knowledge map",
+      "text": "The knowledge map now has a wall of the street signs you have earned, grouped by neighbourhood. Grey signs beside them are streets of that neighbourhood you have not learned yet.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-sign-wall.jpg",
+          "alt": "A wall of blue enamel street signs grouped by neighbourhood, with grey signs for streets still to learn",
+          "guard": {
+            "kind": "single",
+            "reason": "a new section of the knowledge map with nothing before it"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Far walls keep their storeys",
       "text": "Looking down a long street, the far walls no longer turn into flat pale slabs beside buildings that still show windows. Where a wall is too far or too edge-on to draw its windows cleanly, it now keeps its rows instead: window bands, brick between the storeys, sills and the ground floor, receding down the street.",
       "where": [

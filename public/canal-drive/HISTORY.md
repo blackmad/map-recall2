@@ -35,6 +35,55 @@
   0.5 fill in `building-look.spec.ts`; at the default the brick sits between sky-only and the 0.5 fill. Walls facing
   away from the sun are untouched (no direct sun to remove).
 
+## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
+
+- A tunnel slot can carry a lid (`Cut.cover`, tunnels.ts `coverSlot`), turned on by a reviewed crossing record with
+  `game.covered: true`. First case `jan-van-galenstraat-cycle-underpass` (cycleway 168978409; AHN DSM 4.6–5.0 over the
+  path, BGT overbruggingsdeel G0363.9cbf746c, floor 0.45–0.66, soffit ~3.5): the land and street stay over it, the
+  ride follows the heading (`passageFloor`). Pinned in tunnelRegressions.ts `expect.covered`.
+- Road decks over the tracks whose end lies over a void in the DTM (survey raised, no ground) took the relief's
+  interpolated 0.3–1.2 m and dipped onto the ballast; the end now takes the other end's level (`voidEnds`). Pins
+  `ringweg-west-rail-deck-ends`, `a10-ijburglaan-tram-deck-end`; rail-joins new failures 13 → 7, allow list 709 → 706.
+
+## Enamel signs, a closer camera and the arrival card in the overlay (2026-12-17)
+
+- From the design rethink David said go on (https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz): the four pieces the
+  polished classic ride and the delivery round share, built first. The doc's rule "blue enamel means a place name,
+  and only that" drives the look.
+- **The sign goes up** (`enamelSign.ts`, drawn by `hud.js` `_drawNameSign`): the plaque's street name is a blue enamel
+  sign whenever it may be shown; while it is the question the slot stays paper ("? ? ?"). A right answer
+  (`recallRuntime` sets `_signReveal`) screws it on: it drops in at 1.18x, settles and the two screws turn home in
+  one second; reduced motion shows it at rest.
+- **Arrival card in the overlay** (`game/arrivalCard.ts` model, `overlay/ArrivalCard.tsx`, `css/arrival-card.css`):
+  one headline (the place on an enamel plaque), one reward (the street signs named this ride, from
+  `_rideNamedNames`), the ridden trail inked on a small paper map, one line of numbers and one copper action. Ribbon,
+  run line, chain, visit tally, city-knowledge totals, personal best and the settings line moved behind "Details".
+  The game still owns the keys (ENTER, M, C, E) and keeps `_finishButtonBounds` / `_finishCardBounds` in canvas
+  units, read back from the DOM, so the specs and hit tests read the same ids. `?arrivalCard=canvas` keeps the
+  canvas card.
+- **A closer chase camera** (`drive/chaseCloseness.ts`, applied in `engine/gameCamera.ts`): on the bike in chase,
+  the camera moves in (+0.9 map zoom, +4° pitch) while you ride a street and pulls back at a standstill and as a
+  bend on the route comes within 65 m (fully back by 18 m). The start of a ride stays as zoomed out as David asked on
+  2026-10-24. Rider ~12 px → ~30 px tall at 1440x900. The V key's close chase and first person are untouched.
+  `?chaseClose=0` turns it off.
+- **Sign wall** (`signWall.ts`, `overlay/SignWall.tsx`): above the review queue on the knowledge screen, the names
+  you know as signs, grouped by buurt, with greyed gaps for that buurt's streets you have not earned. The gaps come
+  from `sign-wall-streets.json` (83 of 90 outline shapes, 4,881 names; `scripts/sign-wall/build-sign-wall-streets.ts`,
+  signed highways only). The list below stays, since its review actions live there.
+- **Repairs**: an area postcard said "ENTERING SUBURB · CENTRUM"; a stadsdeel is now a DISTRICT (STADSDEEL), every
+  other area kind a NEIGHBOURHOOD (BUURT), and the English card spells neighbourhood one way.
+
+## Viaduct edges, three red checks, ground v2 abutments (2026-12-17)
+
+- Registered decks (`?dryWayDecks=registered`, default unchanged): bridge-tag-independent decks, tapered floor caps,
+  ramps only onto approaches, several street levels under one record (`streetsUnder`). The 16 Jan van Galenstraat edge
+  places all have fewer faults; Overschiestraat now passes. check:viaducts ratchets edge faults per record.
+- `check:ground-spots` (Korte Prinsengracht 434f9ae2), `check:rail-street` (Frans de Wollant tram) and the Centraal part
+  of `check:rail-joins` are green again; 13 rail joins remain (Haarlemmer Houttuinen floor vs ramp, two road-over-track
+  deck ends).
+- Ground v2 (`?groundV2=1`, default off): no baked triangles near decks, cuts, caps or the cell edge; the flag no longer
+  turns floor caps on. The five abutment regressions in the frames are gone.
+
 ## Far walls keep their storeys instead of going flat (2026-12-17)
 
 - David's screenshot: down a long street some far buildings were flat pale slabs and others still had windows. Cause:
