@@ -27,8 +27,9 @@ export const STUBBES: KioskSpec = {
     back: {panels: [{kind: 'solid', width: 1}, {kind: 'solid', width: 1}, {kind: 'solid', width: 1}]},
     right: {panels: [{kind: 'louvre', width: 1, louvreFrom: 0}]},
     // the north-west end: a framed window with its roller box above (north-east half), a two-leaf lift-up shutter
-    // with its seam at 1.2 m (b_20241121_1354_Track01_Sphere_00409, 2024)
-    left: {panels: [{kind: 'solid', width: 0.45, window: {sill: 1.24, head: 2.22, inset: 0.1, box: 0.16}}, {kind: 'solid', width: 0.55, seams: [1.2]}]},
+    // with its seam at 1.2 m (b_20241121_1354_Track01_Sphere_00409, 2024); the glass stands 8 cm behind the panel face in a
+    // lined reveal (window-sticker ratchet, lane stickers 2026-12-17)
+    left: {panels: [{kind: 'solid', width: 0.45, window: {sill: 1.24, head: 2.22, inset: 0.1, box: 0.16, reveal: 0.08}}, {kind: 'solid', width: 0.55, seams: [1.2]}]},
   },
   cassettes: [-1.4, 1.4].map(along => ({face: 'front' as const, along, width: 2.6, top: 2.5, height: 0.17, proud: 0.2})),
   roof: {kind: 'hip', rise: 0.32, overhang: 0.12, eaveThickness: 0.08, ridge: 'width'},

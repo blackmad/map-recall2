@@ -628,16 +628,16 @@
   "triangles": 915
  },
  "olvg-west": {
-  "sourceHash": "ad9b3f5cddf4e54f",
+  "sourceHash": "f25854c3c0cab108",
   "buildVersion": 3,
-  "bytes": 173416,
-  "triangles": 12440,
+  "bytes": 137448,
+  "triangles": 10281,
   "far": true,
   "lod2": {
-   "sourceHash": "ad9b3f5cddf4e54f",
+   "sourceHash": "f25854c3c0cab108",
    "buildVersion": 6,
-   "bytes": 29668,
-   "triangles": 1391
+   "bytes": 30816,
+   "triangles": 1500
   }
  },
  "olvg-oost": {
@@ -4879,7 +4879,7 @@
  },
  "kiosk-stubbes-haring": {
   "lod2": {
-   "sourceHash": "0beaebb46552953a",
+   "sourceHash": "f7641ba65c951e28",
    "buildVersion": 6,
    "bytes": 3292,
    "triangles": 30
@@ -6841,15 +6841,15 @@
   }
  },
  "condomerie": {
-  "sourceHash": "fe3656368fec0d47",
+  "sourceHash": "e60fc8a72ad27c9a",
   "buildVersion": 2,
-  "bytes": 51216,
-  "triangles": 1830,
+  "bytes": 54396,
+  "triangles": 2046,
   "lod2": {
-   "sourceHash": "fe3656368fec0d47",
+   "sourceHash": "e60fc8a72ad27c9a",
    "buildVersion": 6,
-   "bytes": 9344,
-   "triangles": 208
+   "bytes": 8988,
+   "triangles": 207
   }
  },
  "red-light-secrets": {
@@ -11878,9 +11878,9 @@
   }
  },
  "nieuwe-waalse-kerk": {
-  "sourceHash": "d50018acd6a9c02c",
+  "sourceHash": "9aabd93f40281ca5",
   "buildVersion": 2,
-  "bytes": 44268,
-  "triangles": 1001
+  "bytes": 45620,
+  "triangles": 1037
  }
 }

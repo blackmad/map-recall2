@@ -3,6 +3,7 @@ import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
 import {getSink, put, ringFrame, setSink, slab, type Frame} from './nearbar-kit';
 import {shellRows, shellWalls, wallLetters} from './houthavens-shell';
+import {cutShellOpenings, rectOutline, revealLining, type Outline} from './shell-openings';
 import source from './olvg-west-footprints.json';
 
 /**
@@ -68,38 +69,49 @@ export function buildOlvgWest(_w: number, _d: number, b: BuildingTools) {
   // 1966 block beside the entrance (edge 59, measured); everything else pale panel (no photo in this pass)
   const isBrick = (s: Surface) => s.rings[0].every(p => depth(p[0], p[2]) < 23 && p[1] <= 17.45);
   const isWhite = (s: Surface) => s.rings[0].every(p => p[0] < -84 && p[2] > -29.5 && p[2] < -13);
-  addShell(b, src as never, {
+  const nf = northFrame(), sf = southFrame();
+  // north slab t 0-58.5 (13.8 m), entrance block t 58.5-87.2 (17.2 m) with the hall over its last 18 m; south slab four storeys
+  // over t 0-40.4, the first bay of the first floor left out (its frames reached the 3DBAG lean-to roof behind the front)
+  const north: [number, number, number][] = [], south: [number, number, number][] = [];
+  for (const [t0, t1, top] of [[0, 58.5, 13.8], [58.5, 87.2, 17.2]] as const) {
+    const storeys = Math.round((top - SOFFIT) / STOREY);
+    // the hall takes the entrance block's ground and first floor east of t 69
+    for (let k = 0; k < storeys; k++) north.push([t0, k === 0 && t1 > 80 ? 69.0 : t1, SOFFIT + k * STOREY]);
+  }
+  for (let k = 0; k < 4; k++) south.push([k === 1 ? 7.2 : 0, 40.4, SOFFIT + k * STOREY]);
+  // the ribbon windows stand in openings cut through the walls (lane stickers 2026-12-17, check:window-stickers): on the
+  // north slab and entrance block the 3DBAG wall itself; on the south slab the redrawn brick front (to 16.1 m, a solid
+  // parapet above) and the 3DBAG walls standing in its plane, the leaning lean-to wall 0-0.31 m behind it included
+  const holes = (rows: [number, number, number][]) => rows.flatMap(([t0, t1, y]) => bays(t0, t1).map(t => ribbonOutline(t, y)));
+  const front: Surface & {redrawn: true} = {type: 'WallSurface', redrawn: true, rings: [[[0, 0], [28.8, 0], [28.8, 16.1], [0, 16.1]].map(([t, y]) => at3(sf, t, y))]};
+  const surfaces = cutShellOpenings(cutShellOpenings([...src.surfaces, front], nf, holes(north), 0.1), sf, [...holes(south), ...towerOutlines(40.4, 44.5)], 0.35);
+  addShell(b, {...src, surfaces} as never, {
     wall: 'concrete', roof: 'slate',
     skip: (_s, i) => SKIP.has(i),
-    wallFor: s => (isWhite(s) ? 'white' : isBrick(s) ? 'brick' : 'concrete'),
+    wallFor: s => ('redrawn' in s ? 'brick' : isWhite(s) ? 'white' : isBrick(s) ? 'brick' : 'concrete'),
   });
+  for (const o of holes(north)) revealLining(b, nf, o, 0, -RIBBON_BACK, 'brick');
+  for (const o of holes(south)) revealLining(b, sf, o, 0, -RIBBON_BACK, 'brick');
   const sink0 = getSink();
   // every trim box sinks 0.1 m (+ a 4.5 cm stagger) behind its wall plane, so it touches the wall without coplanar back faces
   setSink(0.1, true);
-  const nf = northFrame(), sf = southFrame();
-  // north slab t 0-58.5 (13.8 m), entrance block t 58.5-87.2 (17.2 m) with the hall over its last 18 m
   undercroft(b, nf, 0, 69.0);
-  for (const [t0, t1, top] of [[0, 58.5, 13.8], [58.5, 87.2, 17.2]] as const) {
-    bands(b, nf, t0, t1, top);
-    const storeys = Math.round((top - SOFFIT) / STOREY);
-    for (let k = 0; k < storeys; k++) {
-      const y = SOFFIT + k * STOREY;
-      // the hall takes the entrance block's ground and first floor east of t 69
-      ribbon(b, nf, t0, k === 0 && t1 > 80 ? 69.0 : t1, y);
-    }
-  }
+  for (const [t0, t1, top] of [[0, 58.5, 13.8], [58.5, 87.2, 17.2]] as const) bands(b, nf, t0, t1, top);
+  for (const [t0, t1, y] of north) ribbon(b, nf, t0, t1, y);
   entrance(b, nf);
-  // south slab: its redrawn brick front, undercroft, four storeys, the white stair tower at the south end
-  slab(b, sf, 14.4, 0, 28.8, 17.1, 0.4, 'brick', -0.4);
+  // south slab: the solid parapet over its holed front, undercroft, four storeys, the white stair tower at the south end
+  slab(b, sf, 14.4, 16.1, 28.8, 1.0, 0.4, 'brick', -0.4);
   undercroft(b, sf, 0, 40.4);
   bands(b, sf, 0, 40.4, 17.2);
-  // the first bay of the first floor is left out: its sunk frames reached the 3DBAG lean-to roof behind the front (openings gate)
-  for (let k = 0; k < 4; k++) ribbon(b, sf, k === 1 ? 7.2 : 0, 40.4, SOFFIT + k * STOREY);
+  for (const [t0, t1, y] of south) ribbon(b, sf, t0, t1, y);
   stairTower(b, sf, 40.4, 44.5);
   whiteBlock(b);
   setSink(sink0);
   inferredWindows(b, (s: Surface) => !isWhite(s) && !isBrick(s));
 }
+
+/** Model point of frame-local (t, y) on the frame's line. */
+const at3 = (f: Frame, t: number, y: number) => [f.origin[0] + f.tangent[0] * t, y, f.origin[1] + f.tangent[1] * t];
 
 /**
  * Walls with no photo in this pass (the courtyard fingers, ward towers and east side): plain window rows on a 3.6 m x 3.5 m
@@ -139,24 +151,39 @@ function bands(b: BuildingTools, f: Frame, t0: number, t1: number, top: number) 
   slab(b, f, c, top - 0.6, w + 0.05, 0.3, 0.16, 'stone', 0);
 }
 
+/** Ribbon window: 5.0 m x 1.7 m, 0.8 m over the floor. Its frame's back stands RIBBON_BACK behind the wall face. */
+const RIB_W = 5.0, RIB_H = 1.7, RIBBON_BACK = 0.25;
+/** Bay centres of a ribbon row t0..t1: 7.2 m bays, the first 3.6 m in. */
+function bays(t0: number, t1: number): number[] {
+  const out: number[] = [];
+  for (let t = t0 + 3.6; t + RIB_W / 2 < t1 + 0.01; t += 7.2) out.push(t);
+  return out;
+}
+const ribbonOutline = (t: number, y: number): Outline => rectOutline(t - RIB_W / 2, t + RIB_W / 2, y + 0.8, y + 0.8 + RIB_H);
+
 /**
  * One storey of ribbon windows from `y` (floor): 7.2 m bays, a 5.0 m window 0.8-2.5 m over the floor in a dark frame with
- * four lights, the two outer lights white opening sashes, a dark sill.
+ * four lights, the two outer lights white opening sashes, a dark sill. The window stands at the back of a brick reveal
+ * (lane stickers 2026-12-17): frame front 11 cm, glass front 15 cm, sash fronts 5 cm behind the wall face; the sill stays on the face.
  */
 function ribbon(b: BuildingTools, f: Frame, t0: number, t1: number, y: number) {
-  const W = 5.0, H = 1.7, y0 = y + 0.8;
-  for (let t = t0 + 3.6; t + W / 2 < t1 + 0.01; t += 7.2) {
-    slab(b, f, t, y0 + 0.04, W - 0.16, H - 0.12, 0.1, 'glass', 0);
-    // frame: head, sill, jambs and three mullions, proud of the glass
-    slab(b, f, t, y0 + H - 0.08, W, 0.08, 0.14, 'frame', 0);
-    slab(b, f, t, y0 - 0.1, W + 0.1, 0.1, 0.18, 'frame', 0);
-    for (const u of [-W / 2 + 0.04, -1.25, 0, 1.25, W / 2 - 0.04]) slab(b, f, t + u, y0 + 0.01, 0.08, H - 0.1, 0.14, 'frame', 0);
+  const W = RIB_W, H = RIB_H, y0 = y + 0.8, R = -RIBBON_BACK;
+  for (const t of bays(t0, t1)) slab(b, f, t, y0 - 0.1, W + 0.1, 0.1, 0.18, 'frame', 0);
+  const s0 = getSink();
+  setSink(0);
+  for (const t of bays(t0, t1)) {
+    slab(b, f, t, y0 + 0.04, W - 0.16, H - 0.12, 0.1, 'glass', R);
+    // frame: head, bottom rail, jambs and three mullions, proud of the glass
+    slab(b, f, t, y0 + H - 0.08, W, 0.08, 0.14, 'frame', R);
+    slab(b, f, t, y0, W, 0.05, 0.14, 'frame', R);
+    for (const u of [-W / 2 + 0.04, -1.25, 0, 1.25, W / 2 - 0.04]) slab(b, f, t + u, y0 + 0.01, 0.08, H - 0.1, 0.14, 'frame', R);
     for (const u of [-W / 2 + 0.55, W / 2 - 0.55]) {
-      slab(b, f, t + u, y0 + 0.08, 0.5, 0.06, 0.2, 'white', 0);
-      slab(b, f, t + u, y0 + H - 0.16, 0.5, 0.06, 0.2, 'white', 0);
-      for (const s of [-0.22, 0.22]) slab(b, f, t + u + s, y0 + 0.15, 0.06, H - 0.32, 0.2, 'white', 0);
+      slab(b, f, t + u, y0 + 0.08, 0.5, 0.06, 0.2, 'white', R);
+      slab(b, f, t + u, y0 + H - 0.16, 0.5, 0.06, 0.2, 'white', R);
+      for (const s of [-0.22, 0.22]) slab(b, f, t + u + s, y0 + 0.15, 0.06, H - 0.32, 0.2, 'white', R);
     }
   }
+  setSink(s0, true);
 }
 
 /**
@@ -180,15 +207,29 @@ function entrance(b: BuildingTools, f: Frame) {
   wallLetters(b, f, '164', 66.0, 3.9, 1.0, 2.4, 'blue', 0.06, 0.06);
 }
 
-/** The white stair tower closing the south slab (n5): white panels to the full height with a stack of dark windows. */
+/**
+ * The white stair tower closing the south slab (n5): white panels to the full height (18 cm proud) with a stack of dark windows.
+ * The panels are cladding drawn round the windows; each window is cut through the 3DBAG wall behind (TOWER_WINDOWS, in the
+ * south front's openings) and stands in the panels' white reveal, its glass front 6 cm behind the wall, 24 cm behind the panel
+ * face (lane stickers 2026-12-17).
+ */
+const TOWER_G = 2.2, TOWER_YS = [1.2, 4.7, 8.2, 11.7];
+const towerOutlines = (t0: number, t1: number): Outline[] => TOWER_YS.map(y => rectOutline((t0 + t1) / 2 - TOWER_G / 2, (t0 + t1) / 2 + TOWER_G / 2, y, y + TOWER_G));
 function stairTower(b: BuildingTools, f: Frame, t0: number, t1: number) {
-  const c = (t0 + t1) / 2, w = t1 - t0;
-  slab(b, f, c, 0, w, 17.3, 0.18, 'white', 0);
-  for (let y = 1.2; y < 14; y += STOREY) {
-    slab(b, f, c, y, 2.2, 2.2, 0.22, 'glass', 0);
-    slab(b, f, c, y + 1.05, 2.16, 0.08, 0.28, 'frame', 0);
-    slab(b, f, c, y + 0.02, 0.08, 2.16, 0.28, 'frame', 0);
+  const c = (t0 + t1) / 2, G = TOWER_G, gl = c - G / 2, gr = c + G / 2, TOP = 17.3, ys = TOWER_YS;
+  slab(b, f, (t0 + gl) / 2, 0, gl - t0, TOP, 0.18, 'white', 0);
+  slab(b, f, (gr + t1) / 2, 0, t1 - gr, TOP, 0.18, 'white', 0);
+  let yb = 0;
+  for (const y of ys) { slab(b, f, c, yb, G, y - yb, 0.18, 'white', 0); yb = y + G; }
+  slab(b, f, c, yb, G, TOP - yb, 0.18, 'white', 0);
+  const s0 = getSink();
+  setSink(0);
+  for (const y of ys) {
+    slab(b, f, c, y, G, G, 0.03, 'glass', -0.09);
+    slab(b, f, c, y + 1.05, 2.16, 0.08, 0.04, 'frame', -0.06);
+    slab(b, f, c, y + 0.02, 0.08, 2.16, 0.04, 'frame', -0.06);
   }
+  setSink(s0, true);
 }
 
 /**

@@ -1747,18 +1747,18 @@
       "dateSource": "asset-update"
     },
     "condomerie": {
-      "updatedAt": "2026-12-17T19:16:59.629Z",
-      "version": "fe3656368fec0d47",
+      "updatedAt": "2026-12-17T22:52:24.338Z",
+      "version": "e60fc8a72ad27c9a",
       "dateSource": "asset-update"
     },
     "condomerie.lod1": {
-      "updatedAt": "2026-12-17T20:27:44.609Z",
-      "version": "f579a2b6395e7f25",
+      "updatedAt": "2026-12-17T23:02:53.434Z",
+      "version": "c4a7fa5c6f4370d9",
       "dateSource": "asset-update"
     },
     "condomerie.lod2": {
-      "updatedAt": "2026-12-17T20:27:44.609Z",
-      "version": "11e25fe0e6180a5c",
+      "updatedAt": "2026-12-17T23:02:53.434Z",
+      "version": "d1e84f5d10af1ffd",
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam": {
@@ -6652,8 +6652,8 @@
       "dateSource": "asset-update"
     },
     "kiosk-stubbes-haring": {
-      "updatedAt": "2026-12-17T19:22:56.093Z",
-      "version": "0beaebb46552953a",
+      "updatedAt": "2026-12-17T22:53:42.890Z",
+      "version": "f7641ba65c951e28",
       "dateSource": "asset-update"
     },
     "kiosk-stubbes-haring.lod2": {
@@ -8602,13 +8602,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-waalse-kerk": {
-      "updatedAt": "2026-12-17T21:41:44.629Z",
-      "version": "d50018acd6a9c02c",
+      "updatedAt": "2026-12-17T23:05:42.054Z",
+      "version": "9aabd93f40281ca5",
       "dateSource": "asset-update"
     },
     "nieuwe-waalse-kerk.lod1": {
-      "updatedAt": "2026-12-17T22:32:37.106Z",
-      "version": "3cb1dff2bcb2e3a9",
+      "updatedAt": "2026-12-17T23:02:53.438Z",
+      "version": "1b1fb2f285ae0343",
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-churchill-oost": {
@@ -9072,18 +9072,18 @@
       "dateSource": "asset-update"
     },
     "olvg-west": {
-      "updatedAt": "2026-12-17T22:34:31.978Z",
-      "version": "ad9b3f5cddf4e54f",
+      "updatedAt": "2026-12-17T22:59:32.194Z",
+      "version": "f25854c3c0cab108",
       "dateSource": "asset-update"
     },
     "olvg-west.lod1": {
-      "updatedAt": "2026-12-17T22:32:37.146Z",
-      "version": "908a427e4db8282d",
+      "updatedAt": "2026-12-17T23:02:53.438Z",
+      "version": "af073d0ed8eda30d",
       "dateSource": "asset-update"
     },
     "olvg-west.lod2": {
-      "updatedAt": "2026-12-17T22:32:37.146Z",
-      "version": "1d4e0015f4495ebc",
+      "updatedAt": "2026-12-17T23:02:53.438Z",
+      "version": "9694f6775f4905d0",
       "dateSource": "asset-update"
     },
     "olympisch-stadion": {

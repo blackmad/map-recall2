@@ -295,6 +295,19 @@ test('closed-stall details: window light in a solid panel, shutter seams, awning
   assert.equal(o.filter(([, y]) => y === 0).length, 2);
 });
 
+test('window reveal: the light glass set back behind the infill, its sides lined from the infill back to the glass', () => {
+  const left = (reveal?: number): KioskSpec => ({...herring, faces: {...herring.faces,
+    left: {panels: [{kind: 'solid', width: 1, window: {sill: 1.2, head: 2.1, inset: 0.1, ...(reveal === undefined ? {} : {reveal})}}]}}});
+  const W = herring.width;
+  const glassOf = (s: KioskSpec) => bounds(buildKiosk(s).filter(p => {p.geometry.computeBoundingBox(); return p.role === 'glass' && p.geometry.boundingBox!.max.x < -W / 2 + 0.3;}));
+  const flat = glassOf(left()), deep = glassOf(left(0.08));
+  // the left face looks down -x: deeper is larger x; 6 cm further in than the old 2 cm recess
+  assert.ok(Math.abs((deep.max.x - flat.max.x) - 0.06) < 1e-6, `glass front ${flat.max.x} -> ${deep.max.x}`);
+  const solids = (s: KioskSpec) => buildKiosk(s).filter(p => p.role === 'solid').length;
+  assert.equal(solids(left(0.08)), solids(left()) + 1);
+  assert.throws(() => buildKiosk(left(0.01)), /shallower than the infill/);
+});
+
 test('see-through interior: clear panes are left out, the room is drawn inside the frame, linings only behind closed panels', () => {
   const s: KioskSpec = {
     ...glass,

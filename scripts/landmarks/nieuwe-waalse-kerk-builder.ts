@@ -2,6 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
 import {archBand, archSlab, getSink, letters, poly, ringFrame, ringSlab, setSink, slab, type Frame} from './nearbar-kit';
 import {tube} from './wallen-more-kit';
+import {archOutline, cutShellOpenings} from './shell-openings';
 import source from './nieuwe-waalse-kerk-footprints.json';
 
 /**
@@ -26,10 +27,23 @@ const FRONT = 1;
 const LEN = 15;
 /** Ground storey / sill course / dentil course / frieze / cornice heights over the pavement. */
 const SILL = 5.3, DENTIL = 10.0, FRIEZE = 12.4, CORNICE = 13.4;
+/**
+ * The arched lattice windows (t, sill, width, height to the crown, stone ring) stand in openings cut through the shell (lane
+ * stickers 2026-12-17, check:window-stickers): the stone ring and sill run back to REVEAL behind the wall face and line the
+ * reveal; the glass, lattice, mullion and oculus stand at its back, the glass front GLASS behind the face.
+ */
+const LATTICE: [number, number, number, number, number][] = [[7.7, 5.55, 2.5, 5.65, 0.28], [2.33, 5.45, 1.26, 3.0, 0.2], [13.13, 5.45, 1.26, 3.0, 0.2], [7.7, 14.8, 1.2, 2.8, 0.18]];
+const REVEAL = 0.22, GLASS = 0.14;
+/** The paired small lights over the side windows' dentil course: t offsets from the bay centre, their sill (the shared sill's top). */
+const PAIRS = [2.33, 13.13].flatMap(t => [t - 0.27, t + 0.27]), PAIR_SILL = 10.32;
 
 export function buildNieuweWaalseKerk(_w: number, _d: number, b: BuildingTools) {
   const {f} = ringFrame(src.facadeRing, FRONT);
-  addShell(b, src as never, {wall: 'brick', roof: 'slate'});
+  // each opening is cut 2 cm wider than the light (and 2 cm below its sill), so the shell's edge lies inside the stone ring
+  // and the sill that line it
+  const holes = [...LATTICE.map(([t, y, w, h]) => archOutline(t, y - 0.02, w + 0.04, h + 0.04, 10)),
+    ...PAIRS.map(t => archOutline(t, PAIR_SILL - 0.02, 0.3, 1.19, 6))];
+  addShell(b, {...src, surfaces: cutShellOpenings(src.surfaces, f, holes)} as never, {wall: 'brick', roof: 'slate'});
   const sink0 = getSink();
   setSink(0.06, true);
   groundStorey(b, f);
@@ -38,7 +52,7 @@ export function buildNieuweWaalseKerk(_w: number, _d: number, b: BuildingTools) 
   setSink(sink0);
 }
 
-/** Diagonal lattice bars (both directions, `step` apart) clipped to the rectangle t0..t1 x y0..y1. */
+/** Diagonal lattice bars (both directions, `step` apart) clipped to the rectangle t0..t1 x y0..y1; 4 cm deep, so their fronts stand clear of the glass front (3 cm read as a z-fight once set in). */
 function lattice(b: BuildingTools, f: Frame, t0: number, t1: number, y0: number, y1: number, step: number, out: number) {
   const clip = (a: [number, number], d: [number, number]): [number, number][] | null => {
     let lo = -1e9, hi = 1e9;
@@ -54,22 +68,23 @@ function lattice(b: BuildingTools, f: Frame, t0: number, t1: number, y0: number,
   for (let k = -Math.ceil(span / step); k <= Math.ceil(span / step); k++) {
     for (const dir of [1, -1]) {
       const seg = clip([tc + k * step, y0], [dir, 1]);
-      if (seg) tube(b, f, seg, 0.035, 0.03, 'bronze', out);
+      if (seg) tube(b, f, seg, 0.035, 0.04, 'bronze', out);
     }
   }
 }
 
 /** An arched lattice window: stone arch ring, dark glass, diamond lattice below the springing, a sill. */
 function latticeWindow(b: BuildingTools, f: Frame, t: number, y: number, w: number, h: number, ring = 0.2) {
-  archBand(b, f, t, y, w + 2 * ring, h + ring, ring, 0.1, 'concrete', 0, 10);
   const s0 = getSink();
   setSink(0);
-  archSlab(b, f, t, y, w, h, 0.02, 'glass', 0.04, 10);
-  lattice(b, f, t - w / 2 + 0.04, t + w / 2 - 0.04, y + 0.05, y + h - w / 2, 0.42, 0.06);
+  // stone ring and sill from the back of the reveal (fronts 0.1 and 0.16 m proud, as drawn on the wall before)
+  archBand(b, f, t, y, w + 2 * ring, h + ring, ring, 0.1 + REVEAL, 'concrete', -REVEAL, 10);
+  slab(b, f, t, y - 0.12, w + 0.5, 0.12, 0.16 + REVEAL, 'concrete', -REVEAL);
+  archSlab(b, f, t, y, w, h, 0.02, 'glass', -GLASS - 0.02, 10);
+  lattice(b, f, t - w / 2 + 0.04, t + w / 2 - 0.04, y + 0.05, y + h - w / 2, 0.42, -GLASS);
   // the head: a frame band along the arch and one cross bar at the springing
-  slab(b, f, t, y + h - w / 2, w, 0.05, 0.04, 'bronze', 0.06);
+  slab(b, f, t, y + h - w / 2, w, 0.05, 0.04, 'bronze', -GLASS);
   setSink(s0, true);
-  slab(b, f, t, y - 0.12, w + 0.5, 0.12, 0.16, 'concrete');
 }
 
 /**
@@ -131,27 +146,31 @@ function lantern(b: BuildingTools, f: Frame, t: number, y: number) {
 function mainStorey(b: BuildingTools, f: Frame) {
   for (const t of [0.35, 3.8, 11.2, 14.65]) slab(b, f, t, SILL + 0.18, 0.6, CORNICE - SILL - 0.18, 0.1, 'concrete');
   // central window and its colonnettes
-  latticeWindow(b, f, 7.7, 5.55, 2.5, 5.65, 0.28);
+  latticeWindow(b, f, ...LATTICE[0]);
   for (const s of [-1, 1]) {
     slab(b, f, 7.7 + s * 1.62, 5.55, 0.22, 4.4, 0.18, 'concrete');
     slab(b, f, 7.7 + s * 1.62, 9.95, 0.34, 0.22, 0.24, 'concrete');
   }
   const s0 = getSink();
   setSink(0);
-  slab(b, f, 7.7, 5.6, 0.07, 4.35, 0.04, 'bronze', 0.06);
-  ringSlab(b, f, 7.7, 10.15, 0.3, 0.38, 0.04, 'bronze', 0.06, 16);
+  slab(b, f, 7.7, 5.6, 0.07, 4.35, 0.04, 'bronze', -GLASS);
+  ringSlab(b, f, 7.7, 10.15, 0.3, 0.38, 0.04, 'bronze', -GLASS, 16);
   setSink(s0, true);
-  for (const t of [2.33, 13.13]) {
-    latticeWindow(b, f, t, 5.45, 1.26, 3.0);
+  for (const [k, t] of [[1, 2.33], [2, 13.13]] as const) {
+    latticeWindow(b, f, ...LATTICE[k]);
     // dentil course of the side bay
     slab(b, f, t, DENTIL - 0.1, 3.0, 0.12, 0.14, 'concrete');
     for (let u = t - 1.4; u <= t + 1.41; u += 0.2) slab(b, f, u, DENTIL - 0.22, 0.1, 0.12, 0.12, 'concrete');
-    // paired small arched lights over a shared sill
+    // paired small arched lights over a shared sill, set in like the big ones: ring and sill from the back of the reveal, the
+    // glass filling the ring's inner outline at its back
+    const s1 = getSink();
+    setSink(0);
     for (const s of [-1, 1]) {
-      archBand(b, f, t + s * 0.27, 10.3, 0.42, 1.25, 0.08, 0.08, 'concrete', 0, 6);
-      archSlab(b, f, t + s * 0.27, 10.35, 0.28, 1.12, 0.03, 'glass', 0.03, 6);
+      archBand(b, f, t + s * 0.27, 10.3, 0.42, 1.25, 0.08, 0.08 + REVEAL, 'concrete', -REVEAL, 6);
+      archSlab(b, f, t + s * 0.27, PAIR_SILL, 0.26, 1.15, 0.02, 'glass', -GLASS - 0.02, 6);
     }
-    slab(b, f, t, 10.22, 1.05, 0.1, 0.14, 'concrete');
+    slab(b, f, t, 10.22, 1.05, 0.1, 0.14 + REVEAL, 'concrete', -REVEAL);
+    setSink(s1, true);
   }
   // the panelled frieze 12.4-13.0 m: a band with sunk panels (light frames, darker ground)
   run(b, f, FRIEZE, 0.6, 0.06, 'greyBrick');
@@ -183,7 +202,7 @@ function crown(b: BuildingTools, f: Frame) {
   tube(b, f, [[3.8, 19.5], [7.5, 21.35], [11.2, 19.45]], 0.3, 0.22, 'concrete', 0);
   setSink(s0, true);
   slab(b, f, 7.5, 13.45, 7.4, 0.12, 0.14, 'concrete');
-  latticeWindow(b, f, 7.7, 14.8, 1.2, 2.8, 0.18);
+  latticeWindow(b, f, ...LATTICE[3]);
   // corner piers with pinnacles
   for (const t of [0.4, 14.6]) {
     slab(b, f, t, 13.4, 0.7, 3.9, 0.25, 'concrete');

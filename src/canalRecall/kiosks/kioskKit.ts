@@ -69,7 +69,10 @@ export interface KioskPanel {
   /** solid: a glazed light in the closed panel from `sill` to `head` (metres above ground), `inset` in from the panel's
    *  sides (default 0.08), ringed by a 5 cm frame 3 cm proud; with `box` a closed roller-shutter box `box` tall (role trim)
    *  standing 8 cm proud above the head (a stall's end window with its shutter rolled up) */
-  window?: {sill: number; head: number; inset?: number; box?: number};
+  window?: {sill: number; head: number; inset?: number; box?: number;
+    /** glass front this far (m) behind the infill's face, the light's sides lined in the panel's role from the infill's back
+     *  to the glass (a real reveal; lane stickers 2026-12-17); absent: the glass 2 cm behind the face, inside the infill */
+    reveal?: number};
   /** solid: horizontal seams (heights above ground) between the leaves of a lift-up or two-part shutter, drawn as 3 cm
    *  strips (role frame) 2 cm proud of the panel */
   seams?: number[];
@@ -613,12 +616,36 @@ function solidWindow(s: KioskSpec, f: FaceName, p: KioskPanel, c: number, w: num
   add(role, faceBox(s, f, c, w, y0, sill, back, front));
   add(role, faceBox(s, f, c, w, head, y1, back, front));
   for (const side of [-1, 1]) add(role, faceBox(s, f, c + side * (w - inset) / 2, inset, sill, head, back, front));
-  add('glass', faceBox(s, f, c, gw, sill, head, back - 0.02, front - 0.02));
+  if (win.reveal === undefined) add('glass', faceBox(s, f, c, gw, sill, head, back - 0.02, front - 0.02));
+  else {
+    const gFront = front - win.reveal, gBack = gFront - (front - back);
+    if (gFront > back) throw Error('window reveal shallower than the infill: the glass would stand inside it');
+    add('glass', faceBox(s, f, c, gw, sill, head, gBack, gFront));
+    // the lining: four quads facing into the light, from the infill's back to the glass front (the infill's own sides line
+    // the light from its face to its back)
+    const a0 = c - gw / 2, a1 = c + gw / 2;
+    add(role, faceSolid(s, f, liningQuads([[a0, sill], [a1, sill], [a1, head], [a0, head]], back, gFront)));
+  }
   const fw = 0.05;
   add('frame', faceBox(s, f, c, gw + 2 * fw, sill - fw, sill, front, front + 0.03));
   add('frame', faceBox(s, f, c, gw + 2 * fw, head, head + fw, front, front + 0.03));
   for (const side of [-1, 1]) add('frame', faceBox(s, f, c + side * (gw + fw) / 2, fw, sill, head, front, front + 0.03));
   if (win.box) add('trim', faceBox(s, f, c, gw + 2 * fw, head + fw, Math.min(y1, head + fw + win.box), front, front + 0.08));
+}
+
+/** Quads lining a counter-clockwise (along, y) outline from depth o0 back to o1, each facing into the outline. */
+export function liningQuads(outline: Pt[], o0: number, o1: number): [number, number, number][] {
+  const out: [number, number, number][] = [];
+  for (let k = 0; k < outline.length; k++) {
+    const [a, y] = outline[k], [a2, y2] = outline[(k + 1) % outline.length];
+    // inward normal (-dy, da); the triangle (p, q, r) faces where (q - p) x (r - p) points
+    const P: [number, number, number] = [a, y, o0], Q: [number, number, number] = [a2, y2, o0], R: [number, number, number] = [a2, y2, o1], S: [number, number, number] = [a, y, o1];
+    const u = [Q[0] - P[0], Q[1] - P[1], 0], v = [R[0] - P[0], R[1] - P[1], R[2] - P[2]];
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2]];
+    const inward = n[0] * -(y2 - y) + n[1] * (a2 - a) > 0;
+    out.push(...(inward ? [P, Q, R, P, R, S] : [P, R, Q, P, S, R]));
+  }
+  return out;
 }
 
 /** A flat convex vinyl shape facing out of face `f` at `out` metres off the wall plane (a triangle fan). */
