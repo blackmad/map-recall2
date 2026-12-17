@@ -16,7 +16,9 @@ import { GroundStore, fromLocal, toLocal, waterTest } from '../../src/canalRecal
 import type { Vec2 } from '../../src/canalRecall/ownGround/surface.ts';
 import { insideRing, validateFile, type Carries, type CrossingFile, type CrossingKind, type CrossingRecord, type LngLat } from '../../src/canalRecall/ownGround/crossings.ts';
 import { AUTHORED } from '../../src/canalRecall/ownGround/crossingFiles.ts';
+import { RAIL_VIADUCTS } from '../../src/canalRecall/ownGround/railViaducts.ts';
 import { ahn, ahnMedian, bgt, RAW, type AhnSampler, type BgtFeature } from './sources.ts';
+import { VIADUCT_LIMITS } from '../../src/canalRecall/ownGround/viaductCheck.ts';
 
 export const HELP = `crossings:auto — draft, check and (with --write) register a crossing record for every census viaduct.
 
@@ -49,12 +51,15 @@ const TODAY = '2026-12-17';
 export const MIN_BGT_COVER = 0.7;
 /** Share of the dry stations on the deck whose AHN dsm is within ON_DECK_M of the deck top: the way runs on it. */
 export const MIN_ON_DECK = 0.8, ON_DECK_M = 1.0;
-/** check:viaducts: clearance under a deck where a street passes (deck top − depth − street), metres. */
-export const MIN_CLEARANCE_M = 2.5;
-/** check:viaducts: saddle after the floor cap: every street under within this of the record's one street level. */
-export const MAX_SADDLE_M = 0.15;
 /**
- * check:viaducts' end step is 0.05 m on the drawn ground; measured on AHN dsm (5 cm noise, a ramp's grade over the
+ * check:viaducts' limits (viaductCheck.ts VIADUCT_LIMITS), applied here to the sources before a record exists: the
+ * clearance under the deck where a street passes (deck top − depth − street), and the saddle after the floor cap
+ * (every street under within saddleM of the record's one street level). check:viaducts itself then measures the built
+ * cells of every registered record (npm run check:viaducts).
+ */
+export const MIN_CLEARANCE_M = VIADUCT_LIMITS.clearanceM, MAX_SADDLE_M = VIADUCT_LIMITS.saddleM;
+/**
+ * check:viaducts' end step (VIADUCT_LIMITS.endStepM) is 0.05 m on the drawn ground; measured on AHN dsm (5 cm noise, a ramp's grade over the
  * 4 m between the samples) the same step cannot be told from noise below 0.25 m.
  */
 export const MAX_END_STEP_M = 0.25;
@@ -248,7 +253,7 @@ async function loadCluster(box: [number, number, number, number]): Promise<Clust
 // --- one viaduct --------------------------------------------------------------------------------------------------
 export interface Checked {
   census: string; name: string; ride: boolean; rank?: number; censusClass: string;
-  kind: CrossingKind | null; verdict: 'auto' | 'reader' | 'canal' | 'water' | 'agrees' | 'covered' | 'skip' | 'registered' | 'rejected' | 'held'; damKm?: number; readerVerdict?: string; readerNotes?: string; spot?: boolean; /** The verdict before the reader's decision. */ before?: Checked['verdict'];
+  kind: CrossingKind | null; verdict: 'auto' | 'reader' | 'canal' | 'water' | 'agrees' | 'covered' | 'skip' | 'registered' | 'rejected' | 'held' | 'drawfail'; drawFailures?: string[]; damKm?: number; readerVerdict?: string; readerNotes?: string; spot?: boolean; /** The verdict before the reader's decision. */ before?: Checked['verdict'];
   checks: { name: string; pass: boolean; value: number | string | null; limit: string }[];
   reasons: string[]; measures: Record<string, unknown>; records?: CrossingRecord[];
 }
@@ -518,7 +523,9 @@ async function main(): Promise<void> {
   const missing = rows.filter(r => !byId.has(r.id));
   console.log(`${viaducts.length} viaducts rebuilt; ${rows.length} rows to draft, ${missing.length} without geometry`);
   // The register the auto records must stay apart from (every authored area but the auto file itself).
-  const register = AUTHORED.filter(r => r.area !== 'viaducts-auto').map(r => ({ id: r.id, zone: r.zone.map(p => toLocal(p[0], p[1]) as P), decks: r.plan.decks.map(d => d.ring.map(p => toLocal(p[0], p[1]) as P)) }));
+  // …and the hand-made rail viaducts (railViaducts.ts: the Centraal decks with their own floor caps).
+  const register = AUTHORED.filter(r => r.area !== 'viaducts-auto').map(r => ({ id: r.id, zone: r.zone.map(p => toLocal(p[0], p[1]) as P), decks: r.plan.decks.map(d => d.ring.map(p => toLocal(p[0], p[1]) as P)) }))
+    .concat(RAIL_VIADUCTS.map(v => { const ring = v.ring.map(p => toLocal(p[0], p[1]) as P); return { id: `railViaducts.ts ${v.id}`, zone: ring, decks: [ring] }; }));
   const todo = rows.filter(r => byId.has(r.id));
   const boxes = todo.map(r => ringBox(byId.get(r.id)!.members.flatMap(m => m.c.points)));
   const cls = clusters(boxes);
@@ -551,7 +558,7 @@ async function main(): Promise<void> {
   const decisions = existsSync(DECISIONS) ? (JSON.parse(readFileSync(DECISIONS, 'utf8')) as Decisions) : { reviewer: '', on: TODAY, decisions: [] };
   const decided = new Map(decisions.decisions.map(d => [d.census, d]));
   for (const r of results) {
-    const d = decided.get(r.census); if (!d) continue;
+    const d = decided.get(r.census); if (!d || r.verdict === 'covered') continue;
     r.readerVerdict = d.verdict; r.spot = r.verdict !== 'reader'; r.before = r.verdict;
     r.readerNotes = d.notes;
     // A spot-check that agrees with an auto "not a viaduct" (water, canal): no record either way.
@@ -569,6 +576,24 @@ async function main(): Promise<void> {
       return rec;
     });
     r.verdict = 'registered';
+  }
+  // check:viaducts (npm run check:viaducts … --json=artifacts/crossings/auto/check-viaducts.json) on the drawn ground:
+  // a record it fails stays out of the runtime (an auto one is not registered; a read one is written unreviewed, the
+  // reasons in its notes) until the runtime draws it or the record is listed in check-viaducts.known.json.
+  const checkFile = argOf('--viaduct-check') ?? 'artifacts/crossings/auto/check-viaducts.json';
+  const drawn = new Map<string, string[]>(existsSync(checkFile) ? (JSON.parse(readFileSync(checkFile, 'utf8')) as { registered: { id: string; failures: string[] }[] }).registered.map(e => [e.id, e.failures]) : []);
+  for (const r of results) {
+    if ((r.verdict !== 'auto' && r.verdict !== 'registered') || !r.records) continue;
+    const fails = r.records.filter(q => drawn.get(q.id)?.length);
+    if (!fails.length) continue;
+    r.drawFailures = fails.map(q => `${q.id}: ${drawn.get(q.id)!.join('; ')}`);
+    if (r.verdict === 'auto') {
+      r.records = r.records.filter(q => !fails.includes(q));
+      if (!r.records.length) { r.verdict = 'drawfail'; r.reasons.push(...r.drawFailures); }
+    } else {
+      for (const q of fails) { q.reviewed = null; q.evidence = { ...q.evidence, notes: `Out of the runtime: check:viaducts fails on the drawn ground (${drawn.get(q.id)!.join('; ')}). ${q.evidence.notes}` }; }
+      if (r.records.every(q => !q.reviewed)) r.verdict = 'drawfail';
+    }
   }
   const rings2 = RINGS_KM.map(km => ({ km, ...summary(r => (r.damKm ?? 99) <= km) }));
   const failBy: Record<string, number> = {};
@@ -599,7 +624,7 @@ async function main(): Promise<void> {
   console.log(`spot: ${JSON.stringify({ ...spotSummary, disagreements: spotSummary.disagreements.map(d => d.census) })}`);
   console.log(JSON.stringify({ fetched, clusters: cls.length, rings: rings2, failBy }));
   if (args.includes('--write')) {
-    const passes = results.filter(r => (r.verdict === 'auto' || r.verdict === 'registered') && r.records).flatMap(r => r.records!);
+    const passes = results.filter(r => (r.verdict === 'auto' || r.verdict === 'registered' || (r.verdict === 'drawfail' && r.before !== undefined)) && r.records).flatMap(r => r.records!);
     const file: CrossingFile = { version: 1, area: 'viaducts-auto', description: 'The viaduct census drafted in bulk (scripts/crossings/auto.ts, lane 0-B2 2026-12-17), nearest the Dam first. `review.by` auto: every source and check:viaducts check passed (the checks listed), not read by eye; `reviewed`: read on the orthophoto and a panorama (a failed row, or the seeded spot-check sample).', records: passes };
     const errors = validateFile(file);
     for (const e of errors.slice(0, 20)) console.log(`  INVALID ${e}`);

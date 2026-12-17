@@ -7,7 +7,7 @@
  "records": [
   {
    "id": "westerdokskade-under-haarlemmer-houttuinen",
-   "label": "Westerdokskade under the Haarlemmer Houttuinen road deck and the Amsterdam–Haarlem rail viaduct",
+   "label": "Westerdokskade under the Haarlemmer Houttuinen road deck and the Amsterdam\u2013Haarlem rail viaduct",
    "kind": "rail-over-road",
    "drafts": [],
    "at": [
@@ -445,12 +445,12 @@
     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=121145%2C488336%2C121225%2C488459&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=121145%2C488336%2C121225%2C488459&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
    ],
-   "verdict": "corrected",
-   "notes": "Census #1 (road:w445997919, Haarlemmer Houttuinen busway/cycleway layer 2, 'street under lifted or missing' 4.4 m) and the east end of #11. Ortho: the Haarlemmer Houttuinen carriageway, bus lane and cycle track run on their own deck (BGT G0363.4a2e5c, h 1) beside the rail viaduct (L0004.aa685ce66b28, h 1) and both cross the Westerdokskade, which dives under them from the Haarlemmer Houttuinen to the Westerdok quay; west of the street the decks are over the Korte Prinsengracht–Westerdok channel (clipped off). Panorama recording_2025-06-16_03-46-32_00350 (heading 31, from the Haarlemmer Houttuinen side) shows the underpass mouth: the road deck's fascia, the rail viaduct's girders behind, a 3.4 m height sign, cycle and car lanes on the street level under. b_20241211_1256_Track14_Sphere_00119 (heading 171) is under the decks looking back south: soffit, the blue mural wall, houses of the Haarlemmer Houttuinen beyond; recording_2025-06-16_03-46-32_02316 is on the road deck above, the rail viaduct's parapet beside it. Street level from AHN dtm along the Westerdokskade: 1.7 at the Haarlemmer Houttuinen, 0.58 in the gap between the decks, -0.29 at the Westerdok exit: streetUnder set to 0.15 (the mean under the decks; the street slopes ~0.9 m through the underpass). Deck tops 5.6 (rail) to 6.0 (road deck). The census draws only the deck here (nothing under it): the record gives the floor."
+   "verdict": "draft",
+   "notes": "Read and right on the photos, but out of the runtime: check:viaducts fails on the drawn ground (clearance 0.03, 0.03, 0.03, 0.03, 0.04, 0.04, 0.00 m < 2.5 at 7 of 24 crossings; deck-end step 4.64 m > 0.05). Census #1 (road:w445997919, Haarlemmer Houttuinen busway/cycleway layer 2, 'street under lifted or missing' 4.4 m) and the east end of #11. Ortho: the Haarlemmer Houttuinen carriageway, bus lane and cycle track run on their own deck (BGT G0363.4a2e5c, h 1) beside the rail viaduct (L0004.aa685ce66b28, h 1) and both cross the Westerdokskade, which dives under them from the Haarlemmer Houttuinen to the Westerdok quay; west of the street the decks are over the Korte Prinsengracht\u2013Westerdok channel (clipped off). Panorama recording_2025-06-16_03-46-32_00350 (heading 31, from the Haarlemmer Houttuinen side) shows the underpass mouth: the road deck's fascia, the rail viaduct's girders behind, a 3.4 m height sign, cycle and car lanes on the street level under. b_20241211_1256_Track14_Sphere_00119 (heading 171) is under the decks looking back south: soffit, the blue mural wall, houses of the Haarlemmer Houttuinen beyond; recording_2025-06-16_03-46-32_02316 is on the road deck above, the rail viaduct's parapet beside it. Street level from AHN dtm along the Westerdokskade: 1.7 at the Haarlemmer Houttuinen, 0.58 in the gap between the decks, -0.29 at the Westerdok exit: streetUnder set to 0.15 (the mean under the decks; the street slopes ~0.9 m through the underpass). Deck tops 5.6 (rail) to 6.0 (road deck). The census draws only the deck here (nothing under it): the record gives the floor."
   },
   {
    "id": "bickers-passage-under-rail-viaduct",
-   "label": "The Tussen de Bogen passage to the Grote Bickersstraat under the Amsterdam–Haarlem rail viaduct",
+   "label": "The Tussen de Bogen passage to the Grote Bickersstraat under the Amsterdam\u2013Haarlem rail viaduct",
    "kind": "rail-over-road",
    "drafts": [],
    "at": [
@@ -611,7 +611,7 @@
   },
   {
    "id": "tussen-de-bogen-under-rail-viaduct",
-   "label": "Tussen de Bogen under the Amsterdam–Haarlem rail viaduct (the arches and the passage to the Nieuwe Teertuinen)",
+   "label": "Tussen de Bogen under the Amsterdam\u2013Haarlem rail viaduct (the arches and the passage to the Nieuwe Teertuinen)",
    "kind": "rail-over-road",
    "drafts": [],
    "at": [
@@ -847,11 +847,11 @@
     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=120788%2C488600%2C120933%2C488745&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
    ],
    "verdict": "confirmed",
-   "notes": "Census #11 (the rail viaduct's chain, feedback place tussen-de-bogen-viaduct: 'water drawn under the arches and the deck overhead in strips with gaps'). Ortho: the four-track viaduct (BGT L0004.94e58b74, dek h 1) runs NW–SE between the Haarlemmer Houttuinen and the Westerdok; the Tussen de Bogen passage crosses under it at 52.3850 and the Tussen de Bogen walkway runs lengthwise under the arches. Panorama recording_2025-07-03_04-36-25_01840 (heading 50) is in the passage under the deck: a continuous concrete soffit, the arch units with the '(tussen) de bogen' sign, parked cars on the quay beyond. TMX7316010203-001973_pano_0000_000229 (2021, heading 288, from the water) shows the viaduct's columns standing on the quay with glazed units and the walkway under the deck at quay level, the water outside the deck's edge, not under it. Street level: AHN dtm 2.1 on the Haarlemmer Houttuinen side, dsm 1.3-1.7 on the quay (dtm has no data there): streetUnder 1.8. Deck top 6.5 (AHN dsm on the tracks). The deck is clipped to 150 m around the passage (52.3840-52.3858)."
+   "notes": "Census #11 (the rail viaduct's chain, feedback place tussen-de-bogen-viaduct: 'water drawn under the arches and the deck overhead in strips with gaps'). Ortho: the four-track viaduct (BGT L0004.94e58b74, dek h 1) runs NW\u2013SE between the Haarlemmer Houttuinen and the Westerdok; the Tussen de Bogen passage crosses under it at 52.3850 and the Tussen de Bogen walkway runs lengthwise under the arches. Panorama recording_2025-07-03_04-36-25_01840 (heading 50) is in the passage under the deck: a continuous concrete soffit, the arch units with the '(tussen) de bogen' sign, parked cars on the quay beyond. TMX7316010203-001973_pano_0000_000229 (2021, heading 288, from the water) shows the viaduct's columns standing on the quay with glazed units and the walkway under the deck at quay level, the water outside the deck's edge, not under it. Street level: AHN dtm 2.1 on the Haarlemmer Houttuinen side, dsm 1.3-1.7 on the quay (dtm has no data there): streetUnder 1.8. Deck top 6.5 (AHN dsm on the tracks). The deck is clipped to 150 m around the passage (52.3840-52.3858)."
   },
   {
    "id": "planciusstraat-under-rail-viaduct",
-   "label": "Planciusstraat under the west end of the Amsterdam–Haarlem rail viaduct",
+   "label": "Planciusstraat under the west end of the Amsterdam\u2013Haarlem rail viaduct",
    "kind": "rail-over-road",
    "drafts": [],
    "at": [
@@ -1090,7 +1090,7 @@
   },
   {
    "id": "houtmankade-under-rail",
-   "label": "Houtmankade under the Amsterdam–Haarlem railway bridge by the Spaarndammerbuurt",
+   "label": "Houtmankade under the Amsterdam\u2013Haarlem railway bridge by the Spaarndammerbuurt",
    "kind": "rail-over-road",
    "drafts": [],
    "at": [
@@ -1460,8 +1460,8 @@
     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=117445%2C489059%2C117493%2C489271&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=117445%2C489059%2C117493%2C489271&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
    ],
-   "verdict": "confirmed",
-   "notes": "Census #3 (road:w306838421, Radarweg cycleway, 'street under lifted or missing' 5.0 m; feedback note bd03c59a). Ortho: the Radarweg crosses the Sloterdijk yard on two parallel decks; this is the west one (BGT G0363.1f96a6, cycle track and footway), beside the registered carriageway deck (ring-rail sloterdijk-radarweg-orlyplein-over-rail). The draft called it road-over-road because platform footways run under it; the photos show tracks and platforms under, no street. Panorama recording_2025-07-01_10-32-54_00757 (heading 281) is on the deck: railing, the yard and the Sloterdijk viaducts below; recording_2025-07-01_07-45-37_02078 (heading 2) is on the south approach: the cycle track and footway rising onto their own deck with railings, the carriageway deck to the right. Levels: the tracks either side at AHN dtm -0.27 to -0.31 (platforms +0.7 to +1.3): streetUnder -0.3 (the rail bed, not the draft's 2.2, which sampled the platforms); deck top 6.9; the approaches on embankment at 6.3 (south) and 6.1 (north)."
+   "verdict": "draft",
+   "notes": "Read and right on the photos, but out of the runtime: check:viaducts fails on the drawn ground (clearance 0.81 m < 2.5 at 1 of 1 crossings; deck-end step 3.02, 0.50 m > 0.05). Census #3 (road:w306838421, Radarweg cycleway, 'street under lifted or missing' 5.0 m; feedback note bd03c59a). Ortho: the Radarweg crosses the Sloterdijk yard on two parallel decks; this is the west one (BGT G0363.1f96a6, cycle track and footway), beside the registered carriageway deck (ring-rail sloterdijk-radarweg-orlyplein-over-rail). The draft called it road-over-road because platform footways run under it; the photos show tracks and platforms under, no street. Panorama recording_2025-07-01_10-32-54_00757 (heading 281) is on the deck: railing, the yard and the Sloterdijk viaducts below; recording_2025-07-01_07-45-37_02078 (heading 2) is on the south approach: the cycle track and footway rising onto their own deck with railings, the carriageway deck to the right. Levels: the tracks either side at AHN dtm -0.27 to -0.31 (platforms +0.7 to +1.3): streetUnder -0.3 (the rail bed, not the draft's 2.2, which sampled the platforms); deck top 6.9; the approaches on embankment at 6.3 (south) and 6.1 (north)."
   },
   {
    "id": "piet-heinkade-dees-postmabrug-over-square",
@@ -2932,8 +2932,8 @@
     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=122593%2C487771%2C122738%2C487876&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=122593%2C487771%2C122738%2C487876&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
    ],
-   "verdict": "confirmed",
-   "notes": "Census #8 (road:w148483003, the Piet Heinkade footways and steps tagged bridge layer 1; 'not a deck', saddle 4.0 m by the lateral estimate: nothing mapped passes under). Ortho: the Piet Heinkade carriageways, cycle track and footways cross on one deck (BGT G0363.c4d76b, h 2) from the Oosterdok water (west of 4.9112, clipped off) to the embankment east of 4.9128; under the dry part is a paved square. Panorama recording_2025-06-19_08-46-57_00443 (heading 37) stands on the square: the deck's lit soffit overhead, open to the water on the left, a steel stair and a glass lift up to the deck. Street (square) level AHN dtm 0.93; deck top 5.84 (dsm); the east approach at 5.15. No street way is mapped under the deck (under: none); the record gives the square's floor under it."
+   "verdict": "draft",
+   "notes": "Read and right on the photos, but out of the runtime: check:viaducts fails on the drawn ground (clearance 0.00, 0.00, 0.00, 0.00, 0.14, 0.00, 0.00 m < 2.5 at 7 of 7 crossings; deck-end step 0.12, 0.10, 0.16, 0.41, 0.05 m > 0.05; road drawn on the deck at 480 of 608 stations (< 90 %); 498 deck-level road samples drawn at ground level). Census #8 (road:w148483003, the Piet Heinkade footways and steps tagged bridge layer 1; 'not a deck', saddle 4.0 m by the lateral estimate: nothing mapped passes under). Ortho: the Piet Heinkade carriageways, cycle track and footways cross on one deck (BGT G0363.c4d76b, h 2) from the Oosterdok water (west of 4.9112, clipped off) to the embankment east of 4.9128; under the dry part is a paved square. Panorama recording_2025-06-19_08-46-57_00443 (heading 37) stands on the square: the deck's lit soffit overhead, open to the water on the left, a steel stair and a glass lift up to the deck. Street (square) level AHN dtm 0.93; deck top 5.84 (dsm); the east approach at 5.15. No street way is mapped under the deck (under: none); the record gives the square's floor under it."
   },
   {
    "id": "brettenpad-under-ringweg-west",
@@ -3265,8 +3265,8 @@
     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=117984%2C488710%2C118112%2C488954&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=117984%2C488710%2C118112%2C488954&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
    ],
-   "verdict": "confirmed",
-   "notes": "Census #9 (road:w27244085, Ringweg-West, 'street under lifted or missing' 6.6 m: the Brettenpad drawn at 6.3 m, the relief at the deck). Ortho: the A10 crosses the Brettenpad cycle track, the tram and a path on a deck (BGT L0002.4e8d4f and its strips, h 0/1) between embankments. Panorama recording_2025-07-01_09-03-48_00648 (heading 88) is on the Brettenpad west of the deck: the deck on rows of columns, the cycle track and footway running under it at grade, the tram tracks under the next spans, the embankments either side. AHN dtm 1.13-1.20 on the street both sides: streetUnder 1.16; deck top 7.7; the A10 on its embankment at 7.7 (north) and 7.3 (south)."
+   "verdict": "draft",
+   "notes": "Read and right on the photos, but out of the runtime: check:viaducts fails on the drawn ground (clearance 0.03, 0.03 m < 2.5 at 2 of 4 crossings; deck-end step 0.43 m > 0.05; 5 deck-level road samples drawn at ground level). Census #9 (road:w27244085, Ringweg-West, 'street under lifted or missing' 6.6 m: the Brettenpad drawn at 6.3 m, the relief at the deck). Ortho: the A10 crosses the Brettenpad cycle track, the tram and a path on a deck (BGT L0002.4e8d4f and its strips, h 0/1) between embankments. Panorama recording_2025-07-01_09-03-48_00648 (heading 88) is on the Brettenpad west of the deck: the deck on rows of columns, the cycle track and footway running under it at grade, the tram tracks under the next spans, the embankments either side. AHN dtm 1.13-1.20 on the street both sides: streetUnder 1.16; deck top 7.7; the A10 on its embankment at 7.7 (north) and 7.3 (south)."
   }
  ]
 }
