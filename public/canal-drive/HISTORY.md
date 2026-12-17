@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Ride links that start at a place: `?at=lat,lng[,heading]` (2026-12-17)
+
+- For ride lists (Lane 0 viaducts): `/ride?at=52.37313,4.83281,90` starts a bike ride at the point with a finish
+  ~300 m ahead along the heading; checked before tour/landing links and run resume; other flags pass through.
+- Why `#race` links "lost their place": `travel=bike` was not a recognised value (street mode is `car` internally), so
+  a fresh profile stayed on boat and the street points were swapped for a boat route. `travel=bike` now means street.
+  The hash clearing itself after one play is intended (`race-hash-not-sticky.spec.ts`).
+
 ## Houseboats: ships on rectangles, oversize pontoons, VOC ship, Pollux, De Ceuvel, Slurink (2026-12-17)
 
 - Plan (David approved "yes"): https://claude.ai/artifact/7vb53QBZxP4NYnmUVDMRH8. Done here: G10, G1, G2, G9 and
@@ -27,6 +35,7 @@
   `bunkerstation-slurink` (on w280034281). New `scripts/landmarks/tall-ship-kit.ts` (square rig, furled yards,
   shrouds, stays, bowsprit; tested). Kit limits: no running rigging or set sails, simplified carving, boxed stern
   galleries, no lettering.
+
 
 ## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
 
