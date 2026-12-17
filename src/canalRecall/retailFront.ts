@@ -1161,6 +1161,14 @@ export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boole
   return look.word === 'name' && !input.word?.trim() && !input.logo && !input.chain && !input.board && !input.span && look.board !== 'frame' && look.mount !== 'wall';
 }
 
+/** Lane storefront-20261217 (front-fit audit): the top of the face a front must cover on its wall, the fascia's top
+ *  (template fronts), the historic pui's top, or none for a board alone over a model. */
+export function frontFaceTop(input: Pick<RetailFrontInput, 'host' | 'signOnly'>, base: number, groundM: number): number {
+  if (input.signOnly) return base;
+  if (input.host) return base + Math.min(Math.max(2.8, groundM), 4.6);
+  const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), 4.6);
+  return base + effGroundM - FRONT.fasciaGapM;
+}
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
   const out0 = frontTris(input, e, s0, s1, base, groundM);
   // Feedback dbe03a9d: parts of the front in one plane with another colour z-fought; the later one moves 4 mm out.
