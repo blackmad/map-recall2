@@ -39,7 +39,7 @@
  },
  {
   "slug": "buitenveldert",
-  "buildings": 4,
+  "buildings": 5,
   "kits": 0,
   "facts": 49,
   "origins": 174,
@@ -50,7 +50,7 @@
  },
  {
   "slug": "buitenveldert-west",
-  "buildings": 2,
+  "buildings": 3,
   "kits": 0,
   "facts": 32,
   "origins": 119,
@@ -85,7 +85,7 @@
  },
  {
   "slug": "da-costabuurt",
-  "buildings": 27,
+  "buildings": 29,
   "kits": 0,
   "facts": 15,
   "origins": 22,
@@ -107,7 +107,7 @@
  },
  {
   "slug": "de-pijp",
-  "buildings": 75,
+  "buildings": 77,
   "kits": 0,
   "facts": 38,
   "origins": 94,
@@ -180,7 +180,7 @@
  },
  {
   "slug": "gelderlandpleinbuurt",
-  "buildings": 0,
+  "buildings": 1,
   "kits": 0,
   "facts": 13,
   "origins": 27,
@@ -188,13 +188,12 @@
   "shots": 3,
   "plan": 3,
   "lacks": [
-   "photo borrowed from Buitenveldert",
-   "buildings"
+   "photo borrowed from Buitenveldert"
   ]
  },
  {
   "slug": "grachtengordel",
-  "buildings": 143,
+  "buildings": 149,
   "kits": 0,
   "facts": 151,
   "origins": 91,
@@ -205,7 +204,7 @@
  },
  {
   "slug": "helmersbuurt",
-  "buildings": 21,
+  "buildings": 26,
   "kits": 0,
   "facts": 12,
   "origins": 26,
@@ -242,7 +241,7 @@
  },
  {
   "slug": "houthaven",
-  "buildings": 25,
+  "buildings": 26,
   "kits": 0,
   "facts": 8,
   "origins": 45,
@@ -253,7 +252,7 @@
  },
  {
   "slug": "ijburg",
-  "buildings": 1,
+  "buildings": 2,
   "kits": 0,
   "facts": 17,
   "origins": 163,
@@ -289,7 +288,7 @@
  },
  {
   "slug": "jordaan",
-  "buildings": 37,
+  "buildings": 40,
   "kits": 0,
   "facts": 96,
   "origins": 140,
@@ -337,7 +336,7 @@
  },
  {
   "slug": "kinkerbuurt",
-  "buildings": 20,
+  "buildings": 36,
   "kits": 0,
   "facts": 22,
   "origins": 30,
@@ -348,7 +347,7 @@
  },
  {
   "slug": "knsm-eiland",
-  "buildings": 1,
+  "buildings": 2,
   "kits": 0,
   "facts": 21,
   "origins": 14,
@@ -389,7 +388,7 @@
  },
  {
   "slug": "marineterrein",
-  "buildings": 8,
+  "buildings": 9,
   "kits": 0,
   "facts": 40,
   "origins": 14,
@@ -413,15 +412,14 @@
  },
  {
   "slug": "molenwijkpark",
-  "buildings": 0,
+  "buildings": 1,
   "kits": 0,
   "facts": 3,
   "origins": 4,
   "bridges": 0,
   "shots": 2,
-  "plan": 2,
+  "plan": 3,
   "lacks": [
-   "buildings",
    "bridges"
   ]
  },
@@ -465,7 +463,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 99,
+  "buildings": 100,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -487,7 +485,7 @@
  },
  {
   "slug": "oostelijk-havengebied",
-  "buildings": 25,
+  "buildings": 26,
   "kits": 29,
   "facts": 69,
   "origins": 117,
@@ -500,7 +498,7 @@
  },
  {
   "slug": "oostelijke-eilanden",
-  "buildings": 24,
+  "buildings": 25,
   "kits": 0,
   "facts": 67,
   "origins": 98,
@@ -544,7 +542,7 @@
  },
  {
   "slug": "oude-pijp",
-  "buildings": 37,
+  "buildings": 39,
   "kits": 0,
   "facts": 26,
   "origins": 33,
@@ -601,7 +599,7 @@
  },
  {
   "slug": "rapenburg",
-  "buildings": 12,
+  "buildings": 13,
   "kits": 0,
   "facts": 36,
   "origins": 22,
@@ -828,7 +826,7 @@
  },
  {
   "slug": "van-lennepbuurt",
-  "buildings": 10,
+  "buildings": 23,
   "kits": 0,
   "facts": 22,
   "origins": 32,
@@ -854,7 +852,7 @@
  },
  {
   "slug": "vondelparkbuurt",
-  "buildings": 15,
+  "buildings": 17,
   "kits": 0,
   "facts": 21,
   "origins": 14,
@@ -880,7 +878,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 28,
+  "buildings": 29,
   "kits": 0,
   "facts": 63,
   "origins": 42,
