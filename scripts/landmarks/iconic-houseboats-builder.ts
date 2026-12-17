@@ -1554,6 +1554,45 @@ function buildBonteZwaan(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingToo
 // Main Dispatcher for All 22 Iconic Houseboats
 // ============================================================================
 
+/** Clearance from the hull's outline to a cabin side: the 12 cm bulwark inset plus the ~6 cm corner pilasters standing proud of the cabin. */
+const CABIN_HULL_CLEARANCE = 0.18;
+
+/**
+ * Shorten a straight-sided cabin (width `cw`, length `cl`, centred at `shift` along the boat) from whichever end until
+ * its full width, plus CABIN_HULL_CLEARANCE, stays inside the traced hull half-width everywhere along it. Returns the
+ * input unchanged when it already fits (or when there is no traced hull), so boats without the overhang are untouched.
+ * A trimmed bow end also stops at `fwdLimit` (aft of the bow windlass, which the over-long cabin used to swallow).
+ */
+export function fitCabinInsideHull(
+  halfWidthAt: ((s: number) => number) | null,
+  cw: number,
+  cl: number,
+  shift: number,
+  fwdLimit = -Infinity,
+): { cl: number; cabinShift: number } {
+  if (!halfWidthAt) return { cl, cabinShift: shift };
+  const fits = (s: number) => halfWidthAt(s) - CABIN_HULL_CLEARANCE >= cw / 2;
+  const step = 0.05;
+  let fwd = shift - cl / 2;
+  let aft = shift + cl / 2;
+  // The corner pilasters stand 5.5 cm past the cabin ends, so the ends are tested a little beyond the box.
+  const allFit = () => {
+    for (let k = 0; k <= 40; k++) if (!fits(fwd - 0.08 + ((aft - fwd + 0.16) * k) / 40)) return false;
+    return true;
+  };
+  if (allFit()) return { cl, cabinShift: shift };
+  const minL = cl * 0.5;
+  while (aft - fwd > minL && !allFit()) {
+    const fwdOk = fits(fwd - 0.08) && fits(fwd + 0.5);
+    const aftOk = fits(aft + 0.08) && fits(aft - 0.5);
+    if (!fwdOk) fwd += step;
+    if (!aftOk) aft -= step;
+    if (fwdOk && aftOk) break; // narrow waist mid-cabin: nothing an end trim can fix
+  }
+  if (fwd > shift - cl / 2) fwd = Math.max(fwd, fwdLimit);
+  return { cl: aft - fwd, cabinShift: (fwd + aft) / 2 };
+}
+
 export function buildIconicHouseboat(id: string, _w: number, _d: number, b: BuildingTools): void {
   const spec = BY_ID.get(id);
   if (!spec) throw new Error(`Unknown iconic houseboat: ${id}`);
@@ -1632,13 +1671,21 @@ export function buildIconicHouseboat(id: string, _w: number, _d: number, b: Buil
 
   // 2. Cabin Massing & Cladding Relief
   const cw = f.W * spec.cabinWidthShare;
-  const cl = f.L * spec.cabinLengthShare;
   const ch = spec.cabinHeight;
-  const cabinShift = spec.wheelhouse
-    ? -f.L * 0.055
-    : has('cat-veranda')
-      ? f.L * 0.075 // shift Poezenboot cabin aft to make room for the Singel outdoor cat veranda forward!
-      : 0;
+  // The cabin is a straight-sided box; on a traced hull it must end where the hull narrows below its width, or its
+  // corners (and the trim, windows and fins hung on them) cut out through the bulwark and hull sides (feedback:
+  // "Najade and Doris both have rectangles cutting through the hull"). Unchanged where the box already fits.
+  const { cl, cabinShift } = fitCabinInsideHull(
+    hullInfo?.halfWidthAt ?? null,
+    cw,
+    f.L * spec.cabinLengthShare,
+    spec.wheelhouse
+      ? -f.L * 0.055
+      : has('cat-veranda')
+        ? f.L * 0.075 // shift Poezenboot cabin aft to make room for the Singel outdoor cat veranda forward!
+        : 0,
+    -f.L * 0.38 + 0.33 + 0.4, // bow windlass (placed at -0.38 L below, 0.65 m long) plus 40 cm to walk past it
+  );
   const storeys = has('two-storey') ? 2 : 1;
 
   if (storeys === 2) {
