@@ -3,16 +3,25 @@
   "countedBy": "counted from rectified panorama w03-323 (recording_2025-07-01_12-40-51_00509, 2025-07-01)",
   "facades": [
     {
-      "name": "Houtveemloods NW port hall roller-door facade (323°)",
+      "name": "Houtveemloods NW port hall roller-door facade (323\u00b0)",
       "bearing": 323,
       "photo": "artifacts/landmark-briefs/houtveemloods/w03-323.jpg",
-      "alongM": [0.0, 101.1],
-      "heightM": [0.0, 6.0],
-      "rows": [4],
+      "alongM": [
+        0.0,
+        101.1
+      ],
+      "heightM": [
+        0.0,
+        5.65
+      ],
+      "rows": [
+        2,
+        2
+      ],
       "columns": 4,
       "symmetric": false,
       "gables": 0,
-      "note": "Four symmetrical giant pale-grey industrial roller doors set along the dark charcoal-green base plinth of the 101 m sage-green corrugated-steel warehouse hall."
+      "note": "Two grey roller doors (9.6 x 5.45 m at 33.5-43.2 m and 58.3-67.9 m from the SW corner) in the dark charcoal-green 5.65 m plinth; above it plain sage-green vertical corrugated cladding to the soffit at 18.8 m, under a ~3 m roof overhang with a 19.5-23.3 m dark fascia. Two louvred vent grilles (19.4-21.9 and 79.2-81.6 m, 3.3-4.55 m up) and two small service hatches near the NE end are in the plinth; the vents are the second row (3.3-4.55 m); the hatches are under the counting size."
     }
   ]
 }

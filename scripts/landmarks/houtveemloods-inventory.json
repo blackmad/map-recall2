@@ -4,8 +4,9 @@
   "pand": "0363100012204406",
   "brief": "scripts/landmarks/houtveemloods-brief.md",
   "signature": [
-    "w03-323-other-1",
-    "w03-323-canopy-2"
+    "w03-323-canopy-2",
+    "w03-323-other-3",
+    "w03-323-other-1"
   ],
   "walls": [
     {
@@ -24,14 +25,15 @@
         {
           "id": "w01-233-other-1",
           "kind": "other",
-          "description": "sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
-          "where": "w01-233: sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
+          "description": "inferred from the NW wall's system: SW long wall facing the truck road (PDOK 2025 aerial): three roller doors on the NW wall's 24.8 m door pitch, vents between, two personnel doors, lamps over the doors",
+          "where": "whole wall",
           "approxSizeM": [
-            120,
-            26
+            152,
+            23.3
           ],
           "plan": "modelled",
-          "seenIn": "w01-233"
+          "seenIn": "w01-233",
+          "how": "buildHoutveemloods inferredPlan(): plinth, corrugated cladding, overhang, vents, hatches and roller doors on the NW door module"
         }
       ]
     },
@@ -51,14 +53,15 @@
         {
           "id": "w02-53-other-1",
           "kind": "other",
-          "description": "sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
-          "where": "w02-53: sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
+          "description": "inferred from the NW wall's system: NE long wall on a ~6 m alley (aerial): one roller door at mid-length, vents, two personnel doors",
+          "where": "whole wall",
           "approxSizeM": [
-            120,
-            26
+            152,
+            23.3
           ],
           "plan": "modelled",
-          "seenIn": "w02-53"
+          "seenIn": "w02-53",
+          "how": "buildHoutveemloods inferredPlan(): plinth, corrugated cladding, overhang, vents, hatches and roller doors on the NW door module"
         }
       ]
     },
@@ -78,28 +81,134 @@
         {
           "id": "w03-323-other-1",
           "kind": "other",
-          "description": "sage-green corrugated-steel port warehouse hall with deep dark forest-green overhanging roof fascia and dark base plinth",
-          "where": "w03-323: sage-green corrugated-steel port warehouse hall with deep dark forest-green overhanging roof fascia and dark base plinth",
+          "description": "sage-green vertical corrugated cladding over a dark charcoal-green corrugated plinth (to 5.65 m), soffit at 18.8 m",
+          "where": "whole wall",
           "approxSizeM": [
-            100,
-            26
+            101,
+            18.8
           ],
           "plan": "modelled",
           "seenIn": "w03-323",
-          "crop": "w03-323.jpg"
+          "crop": "w03-323.jpg",
+          "how": "buildHoutveemloods: plinth and upper wall cut by cutWall, vertical ribs every 0.9 m (9 cm proud), plinth flashing, concrete kerb, corner angles"
         },
         {
           "id": "w03-323-canopy-2",
           "kind": "canopy",
-          "description": "giant pale-grey industrial roller loading doors along the dark base band",
-          "where": "w03-323: giant pale-grey industrial roller loading doors along the dark base band",
+          "description": "deep dark roof overhang: soffit rising 18.8 to 19.5 m about 3 m out, dark corrugated fascia 19.5-23.3 m with a gutter lip",
+          "where": "full width at the top",
           "approxSizeM": [
-            10,
-            5.5
+            101,
+            4.5
           ],
           "plan": "modelled",
           "seenIn": "w03-323",
-          "crop": "w03-323.jpg"
+          "crop": "w03-323.jpg",
+          "how": "per-wall overhang: sloped soffit, fascia with ribs every 1.2 m, gutter lip, upstand and cap; ends square at the corners (corners not in any crop)"
+        },
+        {
+          "id": "w03-323-other-3",
+          "kind": "other",
+          "description": "two grey roller doors in the plinth",
+          "where": "33.5-43.2 m and 58.3-67.9 m from the SW (left) corner, 0-5.45 m",
+          "approxSizeM": [
+            9.6,
+            5.45
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-323",
+          "crop": "w03-323.jpg",
+          "how": "0.35 m deep cut openings, stone curtain with slats, dark guide rails"
+        },
+        {
+          "id": "w03-323-other-4",
+          "kind": "other",
+          "description": "two louvred vent grilles in the plinth",
+          "where": "19.4-21.9 m and 79.2-81.6 m, 3.3-4.55 m up",
+          "approxSizeM": [
+            2.5,
+            1.25
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-323",
+          "crop": "w03-323.jpg",
+          "how": "0.3 m deep cut openings with frame louvres every 0.2 m"
+        },
+        {
+          "id": "w03-323-other-5",
+          "kind": "other",
+          "description": "two small service hatches near the NE end",
+          "where": "89.2-90.3 m and 96.0-97.0 m, 0.75-2.0 m up",
+          "approxSizeM": [
+            1.1,
+            1.25
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-323",
+          "crop": "w03-323.jpg",
+          "how": "0.1 m deep dark cut openings"
+        },
+        {
+          "id": "w03-323-lamp-6",
+          "kind": "lamp",
+          "description": "two wall lamps over the roller doors",
+          "where": "37.9 m and 63.3 m, 9.4 m up (2025; the 2024 alt shows taller floodlight arms)",
+          "approxSizeM": [
+            0.45,
+            0.3
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-323",
+          "crop": "w03-323.jpg",
+          "how": "bracket and lamp head boxes"
+        },
+        {
+          "id": "w03-323-lettering-7",
+          "kind": "lettering",
+          "description": "'loods AMSTERDAM' in small dark letters",
+          "where": "centred 93.4 m from the left, 7.2-7.85 m up",
+          "approxSizeM": [
+            7,
+            0.65
+          ],
+          "plan": "simplified",
+          "seenIn": "w03-323",
+          "crop": "w03-323.jpg",
+          "how": "tier-kit blockLetters 'LOODS AMSTERDAM' (the pixel font has no lowercase d or s, so 'loods' is in capitals)"
+        },
+        {
+          "id": "w03-323-sign-8",
+          "kind": "sign",
+          "description": "small white notice plate beside the NE hatches",
+          "where": "92-93.5 m, 1.9-3.3 m up",
+          "approxSizeM": [
+            0.6,
+            0.7
+          ],
+          "plan": "skipped",
+          "seenIn": "w03-323",
+          "crop": "w03-323.jpg",
+          "skip": {
+            "reason": "too-small",
+            "note": "a 0.6 m notice plate, unreadable from the street"
+          }
+        },
+        {
+          "id": "w03-323-other-9",
+          "kind": "other",
+          "description": "a paler rectangle in the cladding (a painted-over sign)",
+          "where": "36.7-64 m, 12.6-16 m up",
+          "approxSizeM": [
+            27,
+            3.5
+          ],
+          "plan": "skipped",
+          "seenIn": "w03-323",
+          "crop": "w03-323.jpg",
+          "skip": {
+            "reason": "gone",
+            "note": "a ghost of a removed sign, the same colour within a few percent in both 2024 and 2025 crops"
+          }
         }
       ]
     },
@@ -119,14 +228,56 @@
         {
           "id": "w04-143-other-1",
           "kind": "other",
-          "description": "sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
-          "where": "w04-143: sage-green corrugated-steel warehouse hall with dark overhanging fascia and base plinth inferred from NW front",
+          "description": "inferred from the NW wall's system: SE end wall: the NW wall's two roller doors, vents and lamps mirrored, one personnel door; no lettering",
+          "where": "whole wall",
           "approxSizeM": [
-            120,
-            26
+            101,
+            23.3
           ],
           "plan": "modelled",
-          "seenIn": "w04-143"
+          "seenIn": "w04-143",
+          "how": "buildHoutveemloods inferredPlan(): plinth, corrugated cladding, overhang, vents, hatches and roller doors on the NW door module"
+        }
+      ]
+    },
+    {
+      "tag": "roof",
+      "bearing": 0,
+      "lengthM": 152.2,
+      "centre": [
+        4.8643995,
+        52.395983
+      ],
+      "evidence": "photo",
+      "panoId": "PDOK Actueel_orthoHR 2025 aerial",
+      "capturedAt": "2025",
+      "checked": true,
+      "items": [
+        {
+          "id": "roof-other-1",
+          "kind": "other",
+          "description": "two 75 m pitched ridge monitors (eaves 22.8 m, ridge 26.3 m) with pale translucent slopes",
+          "where": "roof centre, parallel to the long walls",
+          "approxSizeM": [
+            75,
+            9
+          ],
+          "plan": "modelled",
+          "seenIn": "3DBAG + PDOK aerial",
+          "how": "slopes from 3DBAG LoD2.2 RoofSurfaces, white panels between dark glazing bars every ~6 m, gable ends and ridge cap"
+        },
+        {
+          "id": "roof-other-2",
+          "kind": "other",
+          "description": "rows of small square roof hatches on the grey deck",
+          "where": "whole deck",
+          "approxSizeM": [
+            1.5,
+            0.5
+          ],
+          "plan": "simplified",
+          "seenIn": "PDOK aerial",
+          "how": "a regular 16 x 10 grid of 1.5 m hatch boxes, those within 3 m of a monitor dropped (the aerial's rows are less regular)"
         }
       ]
     }
@@ -135,6 +286,16 @@
     {
       "name": "Gemeente Amsterdam panoramas",
       "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "3DBAG LoD2.2",
+      "url": "https://api.3dbag.nl/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "PDOK Luchtfoto RGB (Actueel_orthoHR)",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
       "licence": "CC BY 4.0"
     }
   ]
