@@ -11500,15 +11500,15 @@
   }
  },
  "kinkerstraat-2-30": {
-  "sourceHash": "c15f6887d8326d65",
+  "sourceHash": "bfa6d6b84f043929",
   "buildVersion": 2,
-  "bytes": 76960,
-  "triangles": 4712,
+  "bytes": 75988,
+  "triangles": 4639,
   "lod2": {
-   "sourceHash": "c15f6887d8326d65",
+   "sourceHash": "bfa6d6b84f043929",
    "buildVersion": 6,
-   "bytes": 11736,
-   "triangles": 400,
+   "bytes": 11920,
+   "triangles": 399,
    "cap": 400
   }
  },
@@ -11526,15 +11526,15 @@
   }
  },
  "kinkerstraat-86-110": {
-  "sourceHash": "65f8b359d7e66b50",
+  "sourceHash": "078a375e95ba7c65",
   "buildVersion": 2,
-  "bytes": 71428,
-  "triangles": 4327,
+  "bytes": 70028,
+  "triangles": 4303,
   "lod2": {
-   "sourceHash": "65f8b359d7e66b50",
+   "sourceHash": "078a375e95ba7c65",
    "buildVersion": 6,
-   "bytes": 10984,
-   "triangles": 395,
+   "bytes": 10176,
+   "triangles": 396,
    "cap": 400
   }
  },

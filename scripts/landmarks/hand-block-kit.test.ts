@@ -1340,10 +1340,10 @@ const build = (deep: number, win: ReturnType<typeof shop>) => {
   return {parts: t.parts, bays: takeRetailBays()};
 };
 
-test('retailBay is shop()\'s cut with no glass, frame or bars: a void lined matt dark, 4 m deep by default', () => {
+test('retailBay is shop()\'s cut with no glass, frame or bars: a void lined matt slate (not the gate glazing colour), 4 m deep by default', () => {
   const w = retailBay(5, 4, [0.1, 3.35]);
   assert.deepEqual({s: w.s, w: w.w, y: w.y}, {s: 5, w: 4, y: [0.1, 3.35]});
-  assert.deepEqual(w.o, {depth: 4, cols: 1, edge: 0, back: 'dark', reveal: 'dark', sill: false});
+  assert.deepEqual(w.o, {depth: 4, cols: 1, edge: 0, back: 'slate', reveal: 'slate', sill: false});
   assert.deepEqual(w.bay, {});
   assert.equal(w.across, true);
   assert.equal(retailBay(5, 4, undefined, {depth: 1.8, lining: 'bronze'}).o!.depth, 1.8);
@@ -1357,7 +1357,7 @@ test('a shop() build registers no bay and draws glass; a retailBay() build regis
   assert.ok(glazed.parts.some(p => p.c === 'glass'));
   const open = build(8, retailBay(5, 4, [0.1, 3.35]));
   assert.equal(open.parts.some(p => p.c === 'glass'), false);
-  assert.ok(open.parts.some(p => p.c === 'dark'));
+  assert.ok(open.parts.some(p => p.c === 'slate'));
   assert.equal(open.bays.length, 1);
   const [bay] = open.bays;
   assert.equal(bay.front, 'f');

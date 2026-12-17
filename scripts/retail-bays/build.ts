@@ -58,7 +58,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const covers = read('public/canal-drive/models/covers.json').models as Record<string, { p?: string[] }>;
   for (const model of Object.keys(extract.models)) {
     const pands = Object.entries(extract.bays).filter(([, bs]) => bs.some(b => b.model === model)).map(([p]) => p);
-    const under = (covers[model]?.p ?? []).filter(p => live.has(p));
+    const face = model.startsWith('chunk-face-') ? path.join(ROOT, 'scripts/block-face/faces', model.slice('chunk-face-'.length), 'install.json') : '';
+    const suppressed = face && fs.existsSync(face) ? (JSON.parse(fs.readFileSync(face, 'utf8')).chunks as Array<{ entry: { suppress?: string[] } }>).flatMap(c => (c.entry.suppress ?? []).map(id => id.split('.').pop()!)) : [];
+    const under = [...new Set([...(covers[model]?.p ?? []), ...suppressed])].filter(p => live.has(p));
     const without = under.filter(p => !pands.includes(p));
     perModel[model] = { bays: pands.reduce((n, p) => n + extract.bays[p].filter(b => b.model === model).length, 0), pands: pands.length, liveShops: under.length, ...(without.length ? { shopsWithoutBay: without } : {}) };
   }

@@ -1,11 +1,41 @@
 {
   "about": "The reviewed list for live retail in custom buildings (plan 2026-12-17, ?retailBays=1). A model takes part only when named here; scripts/retail-bays/build.ts refuses every other model, protected buildings (churches, museums, venues, hotels, stations, civic buildings, monuments) even if listed, and open mode where no builder cut the void. Landmarks take aperture mode: the tenant shows inside builder-tagged shop glass only. `approved` is the date David (first of each kind) or an independent reader passed the frame pair; models without it are pilot-only and never publish by default.",
   "models": {
-    "chunk-face-ceintuurbaan-93-101": { "mode": "open", "kind": "shop-row", "why": "Pilot: chain (Subway), three units in pand 95-99, an independent (Toverschaar)." },
-    "chunk-face-damrak-21-27": { "mode": "open", "kind": "shop-row", "why": "Pilot: chain (Jamin), tourist-street density." },
-    "kinkerstraat-2-30": { "mode": "open", "kind": "shop-row", "why": "Pilot: hand-built Kinkerstraat row; Cafecito wraps the corner." },
-    "kinkerstraat-86-110": { "mode": "open", "kind": "shop-row", "why": "Pilot: hand-built row David signed off on 2026-11-15." },
-    "kinkerstraat-89": { "mode": "aperture", "kind": "supermarket", "why": "Pilot aperture model: Albert Heijn inside the model's own designed bays." },
-    "hirschgebouw": { "mode": "aperture", "kind": "arcade", "why": "Named tenants (David 2026-12-17): Albert Heijn and the Apple Store, curated per opening in retailFit/retail-fits.json (published 2026-11-20).", "approved": "2026-11-20" }
+    "chunk-face-ceintuurbaan-93-101": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Pilot: chain (Subway), three units in pand 95-99, an independent (Toverschaar)."
+    },
+    "chunk-face-damrak-21-27": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Pilot: chain (Jamin), tourist-street density."
+    },
+    "kinkerstraat-2-30": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Pilot: hand-built Kinkerstraat row; Cafecito wraps the corner."
+    },
+    "kinkerstraat-86-110": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Pilot: hand-built row David signed off on 2026-11-15."
+    },
+    "kinkerstraat-89": {
+      "mode": "aperture",
+      "kind": "supermarket",
+      "why": "Pilot aperture model: Albert Heijn inside the model's own designed bays."
+    },
+    "hirschgebouw": {
+      "mode": "aperture",
+      "kind": "arcade",
+      "why": "Named tenants (David 2026-12-17): Albert Heijn and the Apple Store, curated per opening in retailFit/retail-fits.json (published 2026-11-20).",
+      "approved": "2026-11-20"
+    },
+    "chunk-face-evertsen-43-57": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Pilot: rigid canopies with glass blocks (canopy soffit clearance). Jan Evertsenstraat 43 and 53 have no live shop: their bays draw the neutral vacant front."
+    }
   }
 }
