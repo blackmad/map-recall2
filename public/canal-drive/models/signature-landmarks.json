@@ -67496,10 +67496,10 @@
       "bytes": 32140,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "17f2e42d4e64d442",
+        "sourceHash": "be4f96c135fc10f7",
         "buildVersion": 6,
-        "bytes": 4620,
-        "triangles": 40
+        "bytes": 5436,
+        "triangles": 39
       }
     },
     "kiosk-mr-blou": {
