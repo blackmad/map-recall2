@@ -54,6 +54,7 @@ import { withheldNames } from '../ownMap/labelPolicy';
 import { zoomBadgeShouldFlash, zoomBadgeText } from '../hudCopy';
 import { travelProfile } from './travelProfile';
 import { routePlaqueName } from './recallRules';
+import { freeRidePlaqueName, HOLD_METRES, namedWayBeside, PlaqueNameHold, unnamedWayKey } from './freeRidePlaque';
 import { bridgeDisplayNamesOf, displayBridgeName } from '../bridgeDisplayNames';
 import { buurtFinishBlurb, finishBlurb } from './finishBlurb';
 import { fitFinishTitle, type FinishTitleLayout } from './finishTitle';
@@ -1192,8 +1193,25 @@ export class GamePresentationRuntime {
       visibleRouteName = plaque.routeName;
       routeAnswerHidden = plaque.answerHidden;
     } else if (free) {
-      // Nothing is asked, so the street is simply named.
-      visibleRouteName = roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : '';
+      // Nothing is asked, so the street is simply named: a transparent deck by its own (bridge) name, an unnamed cycle
+      // track by the named way it runs beside, a short unnamed stretch by the last name (freeRidePlaque.ts).
+      const track = this.track;
+      const named = freeRidePlaqueName({
+        questionName: roadName || '',
+        rawName: track.getRoadName(player.x, player.y, player.angle) || '',
+        besideName: () => {
+          const under = track.getNearestRoad(player.x, player.y, player.angle);
+          return under && track.roadIndex ? namedWayBeside(track.roadIndex, player.x, player.y, under.angle, PIXELS_PER_METER) : '';
+        },
+        wayKind: () => {
+          const under = track.getNearestRoad(player.x, player.y, player.angle);
+          const key = under ? unnamedWayKey(track.segments[under.segIdx] as { type?: string; walkBike?: boolean }) : null;
+          return key ? tr(key) : '';
+        },
+      });
+      const self = this as unknown as { _freeRidePlaqueHold?: PlaqueNameHold };
+      const held = (self._freeRidePlaqueHold ||= new PlaqueNameHold(HOLD_METRES * PIXELS_PER_METER)).update(named, player.x, player.y);
+      visibleRouteName = held ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), held) : '';
     } else {
       const plaque = routePlaqueName({
         roadName: roadName || '',
