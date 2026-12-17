@@ -65,5 +65,18 @@
    "label": "five-storey Plan West block (eaves 13.6-16.6 m)"
   }
  ],
- "notDrawn": []
+ "notDrawn": [
+  {
+   "component": "measured-wall",
+   "what": "the wall hex is the Hoofddorpplein/Rivierenbuurt brown-brick baseline, not measured on De Baarsjes panoramas; per-block brick colours (red, yellow and brown Plan West blocks) are not read yet (CI 2026-12-17: library landed without notes)"
+  },
+  {
+   "component": "amsterdam-school-detail",
+   "what": "Plan West's Amsterdam School perimeter-block detail (corner towers and raised corners, brick ornament bands, stepped and rounded block ends) is not stated per row; rows draw the plain family"
+  },
+  {
+   "component": "erkers-and-balconies",
+   "what": "erkers, balcony bands and recessed porches vary by block and are not in the district design; stated per row only once a row is read"
+  }
+ ]
 }

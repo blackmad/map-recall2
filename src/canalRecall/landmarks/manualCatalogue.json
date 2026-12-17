@@ -414,7 +414,8 @@
       "w266597659",
       "NL.IMBAG.Pand.0363100012172836",
       "NL.IMBAG.Pand.0363100012171348",
-      "NL.IMBAG.Pand.0363100012172951"
+      "NL.IMBAG.Pand.0363100012172951",
+      "NL.IMBAG.Pand.0363100012172950"
     ],
     "footprint": {
       "centre": [
@@ -278561,7 +278562,12 @@
     "landmarkId": "hospital-antoni-van-leeuwenhoek",
     "modelUrl": "./models/antoni-van-leeuwenhoek.glb",
     "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012149452"
+      "NL.IMBAG.Pand.0363100012149452",
+      "w518348796",
+      "w1427988149",
+      "w1427988151",
+      "w1427988153",
+      "w1427988150"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -278653,7 +278659,61 @@
     "landmarkId": "library-oba-ganzenhoef",
     "modelUrl": "./models/oba-ganzenhoef.glb",
     "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012131914"
+      "NL.IMBAG.Pand.0363100012131914",
+      "w1475077615",
+      "w1475077616",
+      "w1475077617",
+      "w1475093149",
+      "w1475093150",
+      "w1475093151",
+      "w1475093152",
+      "w1475093153",
+      "w1475093155",
+      "w1475093156",
+      "w1475093157",
+      "w1475093158",
+      "w1475093159",
+      "w1475093161",
+      "w1475093163",
+      "w1475093165",
+      "w1475093167",
+      "w1475093168",
+      "w1475093169",
+      "w1475093170",
+      "w1475093171",
+      "w1475093172",
+      "w1475105280",
+      "w1475105281",
+      "w1475105282",
+      "w1475105285",
+      "w1475105286",
+      "w1475105287",
+      "w1475105288",
+      "w1475105289",
+      "w1475105290",
+      "w1475105291",
+      "w1475105292",
+      "w1475105293",
+      "w1475105294",
+      "w1475105300",
+      "w1475105301",
+      "w1475105302",
+      "w1475105303",
+      "w1475113510",
+      "w1475113511",
+      "w1475113512",
+      "w1475113515",
+      "w1475113516",
+      "w1475113517",
+      "w1475113518",
+      "w1475113519",
+      "w1475113520",
+      "w1475113521",
+      "w1475113522",
+      "w1475113523",
+      "w1475113535",
+      "r20188120",
+      "w1475113538"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -278746,7 +278806,13 @@
     "landmarkId": "library-oba-bijlmerplein",
     "modelUrl": "./models/oba-bijlmerplein.glb",
     "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012079410"
+      "NL.IMBAG.Pand.0363100012079410",
+      "w1487988886",
+      "w1487988888",
+      "w1487988889",
+      "w1487988890",
+      "w1487988891",
+      "w1487988887"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -280379,7 +280445,8 @@
     "landmarkId": "iconic_houseboat-schoonschip-south",
     "modelUrl": "./models/houseboat-schoonschip-south.glb",
     "suppressOsmIds": [
-      "w294351816"
+      "w294351816",
+      "NL.IMBAG.Pand.0363100012242985"
     ],
     "spatialSuppression": false,
     "footprint": {

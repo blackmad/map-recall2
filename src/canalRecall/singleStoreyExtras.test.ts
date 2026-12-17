@@ -72,7 +72,7 @@ test('window-sills still draws ground-floor sills on a single-storey wall, witho
   assert.ok(maxZ < 3.0, `only ground-floor sills should draw, got maxZ=${maxZ.toFixed(2)}`);
 });
 
-test('multi-storey walls still draw stucco-hoods, white-lintels, gable-stone, satellite-dishes, and house-flag', () => {
+test('multi-storey walls still draw stucco-hoods, white-lintels, gable-stone and house-flag', () => {
   const check = (id: string, style: FacadeStyle) => {
     const comp = [...WALL_COMPONENTS, ...ORNAMENT_COMPONENTS].find(x => x.id === id)!;
     const len = 12, h = 11.5;
@@ -91,8 +91,26 @@ test('multi-storey walls still draw stucco-hoods, white-lintels, gable-stone, sa
   check('stucco-hoods', 'canal');
   check('white-lintels', 'canal');
   check('gable-stone', 'canal');
-  check('satellite-dishes', 'postwar');
   check('house-flag', 'canal');
+});
+
+test('feedback 2026-12-17 (Pieter Calandlaan, white plate above Broodjeszaak Polat): no postwar wall dices satellite dishes', () => {
+  const all = [...WALL_COMPONENTS, ...ORNAMENT_COMPONENTS];
+  assert.ok(!all.some(x => x.id === 'satellite-dishes'), 'the satellite-dishes extra is retired');
+  // No postwar extra draws a free-standing white plate well off the wall (the dish stood 0.9..0.95 m out).
+  for (const comp of all.filter(x => x.styles.includes('postwar'))) {
+    const len = 12, h = 11.5, layout = layoutRun('postwar', [len], h, 42, true)!;
+    const c: ExtraContext = {
+      id: 'NL.IMBAG.Pand.0363100012124357', style: 'postwar', wallKey: 'w0',
+      f: { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: 1, len },
+      base: 0, top: h, layout, wallHex: '#8c5b4d', accentHex: '#efece4',
+      groundLevel: true, streetSide: true, shopfront: true, roofKind: 'flat',
+    };
+    const sink = new ExtraSink(4000);
+    comp.build(c, sink, 0.3);
+    const floating = sink.tris.filter(t => t.hex === '#e9e7e2' && t.p.every(p => p[1] > 0.5));
+    assert.equal(floating.length, 0, `${comp.id} draws a white plate off the wall`);
+  }
 });
 
 test('regression 5fe14920: NL.IMBAG.Pand.0363100012169866 emits no floating extras above its 5.14 m eaves', () => {
