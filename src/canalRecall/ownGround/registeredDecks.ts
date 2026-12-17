@@ -128,8 +128,9 @@ export function registeredDeckProfile(w: WayDeckInput, decks: readonly Registere
     return out;
   };
   const lead = extend(0).reverse(), all = [...lead, ...pts, ...extend(1)], n = all.length;
-  // Only the way's own stations count (the straight approaches past its ends are the next way's business).
-  const at = all.map((p, k) => (k >= lead.length && k < lead.length + pts.length ? registeredDeckAt(decks, p[0], p[1]) : null));
+  // The approaches past the way's ends count too: a bridge way that stops at the ring's edge where the next way takes
+  // the deck on keeps its deck to the ring (the Piet Kranenbergpad ring decks' clearance needs them).
+  const at = all.map(p => registeredDeckAt(decks, p[0], p[1]));
   // The stretch: the first to the last station inside any record's road deck (a ring deck's motorway runs on from the
   // south abutment's record into the ring decks' record: one deck). Its record (for the id and deckTop): the one most
   // stations lie in; its grade sides: every touched record's.

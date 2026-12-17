@@ -97,7 +97,7 @@ test('registeredDeckProfile: the stretch inside the ring, at the grade sides, a 
   // Outside every ring, claimed, or a corner graze: no deck.
   assert.equal(registeredDeckProfile({ ...w, points: [[0, 40], [80, 40]] }, [deck()], ground, () => false), null);
   assert.equal(registeredDeckProfile(w, [deck()], ground, (x) => x > 30 && x < 31), null);
-  assert.equal(registeredDeckProfile({ ...w, points: [[0, 0], [21, 0]] }, [deck()], ground, () => false), null);
+  assert.equal(registeredDeckProfile({ ...w, points: [[0, 0], [12, 0]] }, [deck()], ground, () => false), null);
 });
 
 test('registeredDeckProfile: deckTop when no grade side reaches the way; a long chain lies on the AHN relief at its ends', () => {
