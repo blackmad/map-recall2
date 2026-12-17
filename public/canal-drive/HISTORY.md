@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## First-person handlebars in one piece (2026-12-17)
+
+- David: the first-person bike's handlebars were "disconnected tubes with gaps at the joints". Two causes in
+  `engine/bikeHud.ts`: `tube()` gave every segment its own ring frame, so bends opened a wedge, and every tube,
+  disc and the mudguard strip were wound clockwise (inside out), so the front-face material showed the far inner
+  walls. Only the bell dome was right.
+- `tube()` now builds one ring per path point, mitred into the bend plane and carried along by parallel transport;
+  winding is fixed everywhere. The bars are one Catmull-Rom tube grip to grip (`smoothPath`), with a stem clamp
+  collar, closed grip ends, a fork crown bridge and a capped head tube. 656 triangles (was 434), 2 draws unchanged.
+- Tests: faces wind outward, and consecutive segments share their joint ring (`bikeHud.test.ts`). Before/after in
+  the screenshots repo, `whats-new/2026-12-17-bike-handlebars-joints-*.jpg` (full frames without `-joints`) (rendered from the layer alone).
+
 ## TODO board trimmed (2026-12-17)
 
 - `TODO.md` had grown to 5,100 lines, most of it boards from October and mid-November that later plans
