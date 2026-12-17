@@ -92,10 +92,14 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   swaps, 276 missing tenants seated, 48 FSQ kinds, 413 joined sign words, 11,469 → 11,743 rows). Review the swaps,
   publish, recompile the world cells. Terraces: the per-polygon layout is in code; a rebuild from today's permits goes
   1,996 → 3,471 sets and already differs on 317 permits before the change — review before publishing.
-- **Decisions for David:** `shopHost` on by default (HEMA, Maracuya, Odin, Reshare, Johnny at the Spot are hidden units on
-  multi-tenant pands); a "no shopfront" rule (SWEETS on the Nassauplein sluice house); trademark logo licence policy (Wolf,
-  AH on Westerstraat is the legacy `shopfronts.json` chain fascia); bike walking on bicycle=no paths (218082f3
-  Desideriusbrug) and carrying over stepped bridges (36bb3f52 Trapjesbrug); P.C. Hooftstraat chunk bytes (~2×).
+- **Decisions for David:** a "no shopfront" rule (SWEETS on the Nassauplein sluice house); trademark logo licence policy
+  (Wolf, AH on Westerstraat is the legacy `shopfronts.json` chain fascia). Decided 2026-12-17 and landed: one front per
+  business (`shopHost` default), walk/carry the bike, P.C. Hooftstraat chunk bytes (~2×).
+- **One front per business (landed 2026-12-17).** Left: Johnny at the Spot sits in a block-face chunk (retail-bays
+  thread); long blocks with many units read busy (clutter); bad unit rows in `shop-templates.json` show as wrong fronts
+  (fix with the shop-data publish). Kinkerstraat frames shot before meshing look blank (HOUSE_FRAMES_SETTLE_MS).
+- **Walk/carry the bike (landed 2026-12-17).** The v2 walk-link extract opens 25 bike-free parks (23.7 km of path); ways
+  with no access tag at all are treated as walkable and need a review pass (`public/data/extracts/amsterdam/staging/walk-bridges-v1/report.json`).
 - **Storefronts.** Brick still showing at the Dirk van den Broek head (e8e48f37, 0.54 m, ratcheted); fit fixes for
   a9bb728f, df2059f4, 68427cca, dd242781 made but not confirmed by the audit; flat goods on 10 room-less templates per
   tile (famGoods, brownBar, famServices, coffeeBar, beautySalon, supermarket); interior fade is time-based, not by

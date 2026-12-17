@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "Every shop in a building gets its own front",
+      "text": "A building with several businesses on the ground floor used to show one shop front stretched over all of them, or none at all. Now each business has its own front over its own stretch of the street wall, with its own name, as on Jan Pieter Heijestraat, Kalverstraat and Haarlemmerstraat.",
+      "where": [
+        4.86356,
+        52.36396
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-one-front-per-business-jph-before.jpg",
+          "alt": "One dark front stretched over several shops on Jan Pieter Heijestraat",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-one-front-per-business-jph-after.jpg",
+          "alt": "Dolores del Dia and Maracuya each with their own front",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-one-front-per-business-haarlemmerplein-before.jpg",
+          "alt": "The Albert Heijn building on Haarlemmerplein with a bare brick ground floor",
+          "caption": "Before",
+          "guard": {
+            "target": [0.18, 0.12, 0.55, 0.42]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-17-one-front-per-business-haarlemmerplein-after.jpg",
+          "alt": "The Albert Heijn front on its own stretch of the building",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Walk your bike into parks and carry it over stepped bridges",
+      "text": "The Desideriusbrug into the Erasmuspark and the stepped Trapjesbrug over the Lijnbaansgracht were dead ends. You can now walk your bike over the first and carry it over the second; the plaque says which, and routes use them only as short connectors.",
+      "where": [
+        4.85232,
+        52.37368
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-walk-bike-desideriusbrug-before.jpg",
+          "alt": "The Desideriusbrug into the park, closed to the bike",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-walk-bike-desideriusbrug-after.jpg",
+          "alt": "Walking the bike into the Erasmuspark, with a walk-your-bike note",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-carry-bike-trapjesbrug-before.jpg",
+          "alt": "Stuck before the Trapjesbrug steps",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-carry-bike-trapjesbrug-after.jpg",
+          "alt": "On the far side of the Trapjesbrug, with a carry-your-bike note",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "P.C. Hooftstraat shops have real rooms behind the glass",
       "text": "Cartier, Dolce & Gabbana, Isabel Marant, IRO and their neighbours on the P.C. Hooftstraat showed flat beige panes and brick over their doors. Their windows now open onto 3D shop rooms, the doors get a proper head panel, and the long side of Balenciaga facing Van Baerlestraat has windows.",
       "where": [

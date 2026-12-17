@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## One front per business; walk and carry the bike (2026-12-17)
+
+- **One front per business** (David 2026-12-17, "we should have multiple fronts on a building"). `shopHost` is on by
+  default (`groundFloor/synth.ts`; `?shopHost=0` off). A pand with several ground-floor units draws one front per business
+  over its own unit (`chainUnitsBeside(..., every)`), and `groundFloor/unitClear.ts` drops a second front for a unit that
+  is listed twice or that the next pand holds as its own row (Mesut on Odin's pand, Kashmir Lounge on 092757). The old
+  "stamp every pand" behaviour moved to `?hostPui=1`. Pins: `npm run test:unit-fronts-pins` (HEMA on the AH pand,
+  Maracuya and Dolores del Dia, Odin, Reshare, Johnny at the Spot).
+- **Walk the bike v2** (David 2026-12-17, yes to both). Stepped bridges are carried (36bb3f52 Trapjesbrug), and bike-free
+  park paths are walked (218082f3 Desideriusbrug into the Erasmuspark); the plaque says "walk your bike" or "carry your
+  bike". The walk-link extract was regenerated (`scripts/routing/stage-walk-links-v2.ts`) and published to
+  `walk-bridges-v1.json`; routes take a walk link only as a short connector. Pins in `scripts/check-canal-car.ts`.
+- `check:bundles-fresh` now checks each part of an `esbuild && esbuild` script: it had skipped
+  `build:canal-three-buildings`, so a stale mesh worker passed the gate.
+
 ## Reported issues round 1: storefront fit, shop data staging, faces, riding/search, P.C. Hooftstraat (2026-12-17)
 
 - Triage: all 191 open notes read at their clicked anchor (`docs/handoffs/feedback-triage-20261217.md`): lane 0 42,
