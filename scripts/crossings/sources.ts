@@ -43,7 +43,7 @@ async function cached(kind: string, url: string, init?: RequestInit, binary = fa
 
 // ------------------------------------------------------------------ BGT
 export const BGT_API = 'https://api.pdok.nl/lv/bgt/ogc/v1/collections';
-export type BgtCollection = 'overbruggingsdeel' | 'tunneldeel' | 'kunstwerkdeel_vlak' | 'kunstwerkdeel_lijn' | 'spoor' | 'wegdeel' | 'scheiding_lijn' | 'waterdeel' | 'overigbouwwerk';
+export type BgtCollection = 'ondersteunendwegdeel' | 'begroeidterreindeel' | 'onbegroeidterreindeel' | 'overbruggingsdeel' | 'tunneldeel' | 'kunstwerkdeel_vlak' | 'kunstwerkdeel_lijn' | 'spoor' | 'wegdeel' | 'scheiding_lijn' | 'waterdeel' | 'overigbouwwerk';
 export interface BgtFeature { id: string; collection: BgtCollection; props: Record<string, unknown>; type: string; coords: LngLat[][] /* rings or one line */ }
 
 /** Current BGT features of `collection` in a bbox [w, s, e, n] (lng/lat), every page. */

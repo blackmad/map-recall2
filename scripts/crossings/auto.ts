@@ -18,6 +18,7 @@ import { insideRing, validateFile, type Carries, type CrossingFile, type Crossin
 import { AUTHORED } from '../../src/canalRecall/ownGround/crossingFiles.ts';
 import { RAIL_VIADUCTS } from '../../src/canalRecall/ownGround/railViaducts.ts';
 import { ahn, ahnMedian, bgt, RAW, type AhnSampler, type BgtFeature } from './sources.ts';
+import { APPROACH_M, featurePolys, groundAt, streetsUnder, type StreetsUnderResult } from './streetsUnder.ts';
 import { VIADUCT_LIMITS } from '../../src/canalRecall/ownGround/viaductCheck.ts';
 
 export const HELP = `crossings:auto — draft, check and (with --write) register a crossing record for every census viaduct.
@@ -42,6 +43,7 @@ data/crossings/viaducts-auto.json (the passes; then compose --runtime). Fetches 
 
 const args = process.argv.slice(2);
 const argOf = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
+const NO_SU = args.includes('--no-streets-under');
 const ROOT = 'public/data/extracts/amsterdam';
 const read = async (p: string) => { const b = readFileSync(join(ROOT, p)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 const TODAY = '2026-12-17';
@@ -235,7 +237,7 @@ export async function censusGeometry(store: GroundStore, ring?: { at: P; km: num
 }
 
 // --- sources per cluster ------------------------------------------------------------------------------------------
-interface Cluster { box: [number, number, number, number]; decks: { f: BgtFeature; ring: P[] }[]; water: { f: BgtFeature; rings: P[][]; bb: [number, number, number, number] }[]; dtm: AhnSampler; dsm: AhnSampler }
+interface Cluster { box: [number, number, number, number]; ground: { id: string; collection: string; polys: P[][][]; bb: [number, number, number, number] }[]; decks: { f: BgtFeature; ring: P[] }[]; water: { f: BgtFeature; rings: P[][]; bb: [number, number, number, number] }[]; dtm: AhnSampler; dsm: AhnSampler }
 const PAD_M = 45, MAX_CLUSTER_M = 450;
 /** Viaducts grouped into clusters whose padded boxes overlap (at most MAX_CLUSTER_M a side): one fetch per cluster. */
 export function clusters(boxes: [number, number, number, number][]): { box: [number, number, number, number]; items: number[] }[] {
@@ -257,7 +259,9 @@ async function loadCluster(box: [number, number, number, number]): Promise<Clust
   // A MultiPolygon's coords are its parts' outer rings; a Polygon's are its outer ring and holes.
   const water = (await bgt('waterdeel', bb)).filter(f => f.coords[0]?.length >= 3).flatMap(f => { const rings = f.coords.map(r => r.map(p => toLocal(p[0], p[1]) as P)); return (f.type === 'MultiPolygon' ? rings.map(r => [r]) : [rings]).map(rs => ({ f, rings: rs, bb: ringBox(rs[0]) })); });
   const [dtm, dsm] = await Promise.all([ahn('dtm_05m', bb), ahn('dsm_05m', bb)]);
-  return { box, decks, water, dtm, dsm };
+  // BGT ground at hoogteligging 0 (heights.streetsUnder), unless --no-streets-under (the single-level drafts of before).
+  const ground = NO_SU ? [] : (await groundAt(bb)).map(f => { const polys = featurePolys(f, (x, y) => toLocal(x, y) as P); return { id: f.id, collection: f.collection, polys, bb: ringBox(polys.flatMap(pp => pp[0])) }; });
+  return { box, ground, decks, water, dtm, dsm };
 }
 
 // --- one viaduct --------------------------------------------------------------------------------------------------
@@ -358,7 +362,7 @@ function measure(v: Viaduct, row: Row, cl: Cluster, under: Under[], wet: (x: num
   out.measures.coveredBy = [...new Set(covered)];
   if (!pieces.length) { out.verdict = 'covered'; out.reasons = [`covered by ${[...new Set(covered)].join(', ')}`]; return out; }
   const rowChecks = out.checks;
-  let canal = false;
+  let canal = false, canalPieces = 0;
   out.records = []; const pieceChecks: Checked['checks'][] = [];
   for (const [pi, rings] of pieces.entries()) {
   const checks: Checked['checks'] = []; pieceChecks.push(checks);
@@ -398,9 +402,21 @@ function measure(v: Viaduct, row: Row, cl: Cluster, under: Under[], wet: (x: num
   const soffit = deckTop - DEPTH(carries);
   check('street-level', Number.isFinite(streetUnder), Number.isFinite(streetUnder) ? streetUnder : 'none', 'a street or ground level under the deck (AHN dtm clear of it)');
   // check:viaducts: saddle after the cap (one floor level for every street under), clearance.
-  const saddle = crossings.length ? Math.max(...(roadsUnder.length ? roadsUnder : railsUnder).map(c => Math.abs(c.level - streetUnder))) : 0;
-  check('saddle-after-cap', saddle <= MAX_SADDLE_M, saddle, `every street under within ${MAX_SADDLE_M} m of the record's street level`);
-  check('clearance', soffit - streetUnder >= MIN_CLEARANCE_M, soffit - streetUnder, `deck top − ${DEPTH(carries)} m − street >= ${MIN_CLEARANCE_M} m${crossings.length ? '' : ' (nothing mapped under: the ground beside)'}`);
+  // heights.streetsUnder (2026-12-17): each BGT ground polygon under the deck at its own level (streetsUnder.ts). A
+  // street under is then measured against the level of the polygon it runs in (the record's level where none), and a
+  // cycle path or footway at the deck's level at its end is an approach, not a street under.
+  const cb2 = ringBox(rings.flat());
+  const su: StreetsUnderResult = streetsUnder(rings, cl.ground.filter(g => !(g.bb[2] < cb2[0] - 20 || g.bb[0] > cb2[2] + 20 || g.bb[3] < cb2[1] - 20 || g.bb[1] > cb2[3] + 20)), p => cl.dtm.at(p), deckTop, (x, y) => fromLocal(x, y) as LngLat);
+  const suAt = (p: P) => su.polys.find(e => e.parts.some(pt => insideRing(pt[0], p[0], p[1]) && !pt.slice(1).some(h => insideRing(h, p[0], p[1]))))?.entry;
+  const measured = (roadsUnder.length ? roadsUnder : railsUnder).filter(c => c.level < deckTop - APPROACH_M);
+  const approaches = (roadsUnder.length ? roadsUnder : railsUnder).filter(c => c.level >= deckTop - APPROACH_M);
+  const saddleOne = crossings.length ? Math.max(...(roadsUnder.length ? roadsUnder : railsUnder).map(c => Math.abs(c.level - streetUnder))) : 0;
+  const saddle = su.entries.length ? (measured.length ? Math.max(...measured.map(c => Math.abs(c.level - (suAt(c.at)?.nap ?? streetUnder)))) : 0) : saddleOne;
+  (out.measures.streetsUnder ??= [] as unknown[]) as unknown[];
+  (out.measures.streetsUnder as unknown[]).push({ entries: su.entries.map(e => ({ nap: e.nap, source: e.source.split(' (')[0] })), dropped: su.dropped, saddleOne: r2(saddleOne), approaches: approaches.map(c => c.what) });
+  check('saddle-after-cap', saddle <= MAX_SADDLE_M, saddle, su.entries.length ? `every street under within ${MAX_SADDLE_M} m of its own streetsUnder level (the record's level outside them; approaches at the deck's level left out)` : `every street under within ${MAX_SADDLE_M} m of the record's street level`);
+  const highest = Math.max(...(su.entries.length ? [...su.entries.map(e => e.nap), ...measured.map(c => c.level)] : [streetUnder]));
+  check('clearance', soffit - highest >= MIN_CLEARANCE_M, soffit - highest, `deck top − ${DEPTH(carries)} m − the highest street under >= ${MIN_CLEARANCE_M} m${crossings.length || su.entries.length ? '' : ' (nothing mapped under: the ground beside)'}`);
   // End steps and grade sides: at each dry end (not at water) of each member, the deck 1 m inside against the
   // approach 3 m outside, extrapolated on the approach's own grade (3 → 8 m).
   const steps: number[] = [], gradeSides: { at: LngLat; z: number }[] = [];
@@ -474,8 +490,10 @@ function measure(v: Viaduct, row: Row, cl: Cluster, under: Under[], wet: (x: num
   }
   const pass = rowChecks.every(c => c.pass) && checks.every(c => c.pass);
   // A canal bridge: under CANAL_CLEAR_M of clearance and water within CANAL_WATER_M of the deck. No viaduct record.
-  if (!pass && soffit - streetUnder < CANAL_CLEAR_M && rings.some(r => grow(r, CANAL_WATER_M).some(p => wet(p[0], p[1])) || r.some(p => [0, 1, 2, 3, 4, 5, 6, 7].some(k => wet(p[0] + Math.cos(k * Math.PI / 4) * CANAL_WATER_M, p[1] + Math.sin(k * Math.PI / 4) * CANAL_WATER_M))))) {
-    canal = true; out.reasons.unshift(`${tag}canal bridge: ${r2(soffit - streetUnder)} m under the deck and water within ${CANAL_WATER_M} m`);
+  // Read on the single level (the streets beside), pass or not: streetsUnder has no water polygons, so a canal bridge
+  // could pass on its quays alone.
+  if (soffit - streetUnder < CANAL_CLEAR_M && rings.some(r => grow(r, CANAL_WATER_M).some(p => wet(p[0], p[1])) || r.some(p => [0, 1, 2, 3, 4, 5, 6, 7].some(k => wet(p[0] + Math.cos(k * Math.PI / 4) * CANAL_WATER_M, p[1] + Math.sin(k * Math.PI / 4) * CANAL_WATER_M))))) {
+    canal = true; canalPieces++; check('not-a-canal-bridge', false, soffit - streetUnder, `over ${CANAL_CLEAR_M} m under the deck where water lies within ${CANAL_WATER_M} m`); out.reasons.unshift(`${tag}canal bridge: ${r2(soffit - streetUnder)} m under the deck and water within ${CANAL_WATER_M} m`);
   }
   // The record (written for the passes; the reader's drafts start from it).
   const zone = hull(rings.flatMap(r => grow(r, 6)));
@@ -486,7 +504,7 @@ function measure(v: Viaduct, row: Row, cl: Cluster, under: Under[], wet: (x: num
     id: recordId(row, centre), label: `${crossings.length ? [...new Set(crossings.map(c => c.what))].slice(0, 2).join(' / ') : 'the ground'} under ${row.name || row.tag}`,
     area: 'viaducts-auto', kind, at: at(centre), zone: zone.map(at),
     plan: { decks: rings.map(r => ({ ring: r.map(at), carries, ...(axisDeg !== undefined ? { axisDeg } : {}), bgt: hits.filter(d => meet(d.ring, r)).map(d => d.f.id) })) },
-    heights: { ...(Number.isFinite(streetUnder) ? { streetUnder: r2(streetUnder) } : {}), deckTop: r2(deckTop), soffit: r2(soffit), soffitEstimated: true, ...(gradeSides.length ? { gradeSides } : {}) },
+    heights: { ...(su.entries.length ? { streetUnder: Math.min(...su.entries.map(e => e.nap)) } : Number.isFinite(streetUnder) ? { streetUnder: r2(streetUnder) } : {}), deckTop: r2(deckTop), soffit: r2(soffit), soffitEstimated: true, ...(gradeSides.length ? { gradeSides } : {}), ...(su.entries.length ? { streetsUnder: su.entries } : {}) },
     binds: { over: overIds, under: underIds, bgt: hits.map(d => d.f.id) },
     evidence: {
       sources: [
@@ -503,7 +521,7 @@ function measure(v: Viaduct, row: Row, cl: Cluster, under: Under[], wet: (x: num
   });
   }
   out.checks = [...rowChecks, ...pieceChecks.flatMap((cs, i) => cs.map(c => ({ ...c, name: pieces.length > 1 ? `${c.name}#${i + 1}` : c.name })))];
-  out.verdict = out.checks.every(c => c.pass) ? 'auto' : canal ? 'canal' : 'reader';
+  out.verdict = out.checks.every(c => c.pass) ? 'auto' : canal && canalPieces === pieces.length ? 'canal' : 'reader';
   // Record ids unique within the row (two pieces at one rounded point).
   out.records.forEach((r, i) => { if (out.records!.findIndex(q => q.id === r.id) < i) r.id = `${r.id}-${i + 1}`; });
   return out;
@@ -626,6 +644,7 @@ async function main(): Promise<void> {
       const seenOn = JSON.parse(readFileSync(join(SHEETS, `${q.id}.json`), 'utf8')) as { ortho: string; panoramas: string[] };
       const rec: CrossingRecord = { ...q, ...(d.set ?? {}), heights: { ...q.heights, ...(d.set?.heights ?? {}) }, evidence: { ...q.evidence, ortho: [seenOn.ortho], panoramas: seenOn.panoramas, notes: `Reader: ${d.notes} ${q.evidence.notes}`.trim() }, reviewed: { by: decisions.reviewer, on: decisions.on, verdict: d.verdict as 'confirmed' | 'corrected' } };
       delete rec.review;
+      if (rec.heights.streetsUnder && rec.heights.soffit !== undefined) { const keep = rec.heights.streetsUnder.filter(e => e.nap < rec.heights.soffit!); if (keep.length) rec.heights.streetsUnder = keep; else delete rec.heights.streetsUnder; }
       if (rec.kind === 'none') rec.plan = { ...rec.plan, decks: [] };
       return rec;
     });
@@ -644,8 +663,10 @@ async function main(): Promise<void> {
     if (!fails.length) continue;
     r.drawFailures = fails.map(q => `${q.id}: ${drawn.get(q.id)!.join('; ')}`);
     if (r.verdict === 'auto') {
-      r.records = r.records.filter(q => !fails.includes(q));
-      if (!r.records.length) { r.verdict = 'drawfail'; r.reasons.push(...r.drawFailures); }
+      // Kept as drafts (out of the runtime, the automatic checks it passed in the notes), so a runtime that draws them
+      // can re-admit them by re-running the checks.
+      for (const q of fails) { q.evidence = { ...q.evidence, notes: `Out of the runtime: check:viaducts fails on the drawn ground (${drawn.get(q.id)!.join('; ')}); the automatic checks passed (${q.review?.checks.join(', ')}). ${q.evidence.notes}` }; delete q.review; }
+      if (r.records.every(q => !q.review)) { r.verdict = 'drawfail'; r.reasons.push(...r.drawFailures); }
     } else {
       for (const q of fails) { q.reviewed = null; q.evidence = { ...q.evidence, notes: `Out of the runtime: check:viaducts fails on the drawn ground (${drawn.get(q.id)!.join('; ')}). ${q.evidence.notes}` }; }
       if (r.records.every(q => !q.reviewed)) r.verdict = 'drawfail';
@@ -686,7 +707,7 @@ async function main(): Promise<void> {
   console.log(`spot: ${JSON.stringify({ ...spotSummary, disagreements: spotSummary.disagreements.map(d => d.census) })}`);
   console.log(JSON.stringify({ fetched, clusters: cls.length, rings: rings2, failBy, layerChecks }));
   if (args.includes('--write')) {
-    const passes = results.filter(r => (r.verdict === 'auto' || r.verdict === 'registered' || (r.verdict === 'drawfail' && r.before !== undefined)) && r.records).flatMap(r => r.records!);
+    const passes = results.filter(r => (r.verdict === 'auto' || r.verdict === 'registered' || r.verdict === 'drawfail') && r.records).flatMap(r => r.records!);
     const file: CrossingFile = { version: 1, area: 'viaducts-auto', description: 'The viaduct census drafted in bulk (scripts/crossings/auto.ts, lane 0-B2 2026-12-17), nearest the Dam first. `review.by` auto: every source and check:viaducts check passed (the checks listed), not read by eye; `reviewed`: read on the orthophoto and a panorama (a failed row, or the seeded spot-check sample).', records: passes };
     const errors = validateFile(file);
     for (const e of errors.slice(0, 20)) console.log(`  INVALID ${e}`);

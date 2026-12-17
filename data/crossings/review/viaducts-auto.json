@@ -292,8 +292,8 @@
   },
   {
    "census": "road:w802596040",
-   "verdict": "held",
-   "notes": "Hederabrug carries a path over the sunken A10/metro cutting: the streets under it lie at different levels (6.7 m apart: the cutting), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap."
+   "verdict": "confirmed",
+   "notes": "Hederabrug carries a path over the sunken A10/metro cutting: the streets under it lie at different levels (6.7 m apart: the cutting), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap. 2026-12-17, with heights.streetsUnder: resolved. The cutting floor is read per BGT polygon (-3.3..-2.9 NAP), and the Noorderpark path at the deck's level is an approach. The automatic checks pass, so the record is confirmed."
   },
   {
    "census": "road:w11543930",
@@ -327,8 +327,8 @@
   },
   {
    "census": "rail:2_-2@2083,-1051",
-   "verdict": "held",
-   "notes": "Oosterspoorplein: the passage under Muiderpoort station's tracks (panorama: bicycle parking under the deck); the street level read 6.5 (a track on the deck), so the record's heights are wrong. Held for a hand street level."
+   "verdict": "corrected",
+   "notes": "Oosterspoorplein: the passage under Muiderpoort station's tracks (panorama: bicycle parking under the deck); the street level read 6.5 (a track on the deck), so the record's heights are wrong. Held for a hand street level. 2026-12-17, with heights.streetsUnder: the ground under the deck is read per BGT polygon outside the deck shadow (0.35-0.48 NAP), and the 6.5 crossing reading falls out as level with the deck. streetUnder becomes the lowest of them (0.35). The automatic checks pass."
   },
   {
    "census": "rail:2_-1@2173,-970",
@@ -611,6 +611,16 @@
     }
    },
    "notes": "Jan van Galenstraat east of the A10 junction: the street on its embankment (AHN 4.75-5.0) bridges the cycle underpass, way 168978409 (tunnel=yes, layer -1), BGT deck G0363.9cbf746c (677 m2). The underpass floor at 0.41-0.54 either side; dsm on the deck 4.88. Panorama 01484 looks west along the deck: flush carriageway, no visible bridge, as an embankment culvert-type underpass is. The tunnel regression cycleway-168978409 labels it 'under the rail embankment by the Postjesweg'; it is under the Jan van Galenstraat embankment."
+  },
+  {
+   "census": "road:w741640648",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Cornelis Lelylaan over the A10 West at the S106 oval, the northern deck (the same layout as the Jan van Galenstraat: the street on embankment around an oval, the A10 below at about 0.1). Panorama 00639 is on the deck. streetsUnder: the A10 carriageways at 0-0.15, plus verge strips at 2.1-2.2 under the deck's edges."
+  },
+  {
+   "census": "road:w25913429",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Cornelis Lelylaan over the A10 West at the S106 oval, the southern deck carrying the tram and the carriageway. Panorama 00356 on it shows the railing and the far deck across the opening, with the motorway below. streetsUnder: the A10 at 0-0.15, plus verge strips at 1.4-1.9 under the edges."
   }
  ]
 }
