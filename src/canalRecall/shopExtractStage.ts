@@ -230,7 +230,8 @@ export function primaryByArea(ext: ShopTemplateExtract, fsq: FsqIndex, bag: BagI
     }
     if (!best || best.m2 < AREA_MIN_M2 || best.m2 < own * AREA_RATIO) continue;
     const u = best.u;
-    ext.buildings[p] = [u[0], +((u[1] + u[3]) / 2).toFixed(7), +((u[2] + u[4]) / 2).toFixed(7), u[5], ...(r[4] === 1 ? [1 as const] : [])] as Row;
+    ext.buildings[p] = [u[0], +((u[1] + u[3]) / 2).toFixed(7), +((u[2] + u[4]) / 2).toFixed(7), u[5]] as Row;
+    if (r[4] === 1) ext.buildings[p][4] = 1;
     for (const k of ['trade', 'names', 'refine'] as const) if (ext[k]?.[p]) delete ext[k]![p];
     if (ext.stale?.[p]) { delete ext.stale[p]; ext.staleSure = ext.staleSure?.filter(x => x !== p); ext.gapSure = ext.gapSure?.filter(x => x !== p); }
     n++;
