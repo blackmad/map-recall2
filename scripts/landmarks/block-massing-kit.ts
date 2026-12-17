@@ -166,7 +166,38 @@ export type RoofLevelOptions = {
    * levels whose 3DBAG outlines run a few cm to dm apart share their edge (no sliver block standing in front of a taller wall).
    */
   snap?: number;
+  /**
+   * Shave (m): cut off thin spikes of an outer ring, lobes whose mouth is narrower than this and whose mean width is under
+   * half of it (3DBAG sometimes leaves a wedge a few dm wide along a lower neighbour's wall: its face would carry windows
+   * whose backs run into the neighbour). Default 0: off.
+   */
+  shave?: number;
 };
+/** Cut thin outward lobes off a ring (see RoofLevelOptions.shave). Each lobe spans 2..4 edges between two close vertices. */
+export function shaveSpikes(r: PlanPoint[], w: number): PlanPoint[] {
+  if (!(w > 0)) return r;
+  let ring = r.slice();
+  const sign = Math.sign(ringArea(ring));
+  for (let changed = true; changed && ring.length > 3;) {
+    changed = false;
+    const n = ring.length;
+    search: for (let s = 2; s <= Math.min(4, n - 3); s++) for (let i = 0; i < n; i++) {
+      const j = (i + s) % n, a = ring[i], b = ring[j];
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) >= w) continue;
+      const lobe: PlanPoint[] = [];
+      for (let k = 0; k <= s; k++) lobe.push(ring[(i + k) % n]);
+      const la = ringArea(lobe);
+      if (Math.sign(la) !== sign) continue;
+      let per = 0;
+      for (let k = 0; k < lobe.length; k++) { const p = lobe[k], q = lobe[(k + 1) % lobe.length]; per += Math.hypot(q[0] - p[0], q[1] - p[1]); }
+      if (2 * Math.abs(la) / per >= w / 2) continue;
+      ring = ring.filter((_, k) => !(((k - i + n) % n) > 0 && ((k - i + n) % n) < s));
+      changed = true;
+      break search;
+    }
+  }
+  return ring;
+}
 const ringArea = (r: PlanPoint[]) => { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
 function simplifyRing(r: PlanPoint[], tol: number): PlanPoint[] {
   let out = r.filter((p, i) => i === 0 || Math.hypot(p[0] - r[i - 1][0], p[1] - r[i - 1][1]) >= tol);
@@ -203,7 +234,7 @@ export function roofLevelBlocks(surfaces: ShellSurface[], o: RoofLevelOptions = 
   }).filter(r => r.area > 1e-3).sort((a, b) => a.h - b.h);
   const levels: (typeof roofs)[] = [];
   for (const r of roofs) { const cur = levels.at(-1); if (cur && r.h - cur[0].h <= span) cur.push(r); else levels.push([r]); }
-  const out: Block[] = [], snap = o.snap ?? 0, masters: PlanPoint[] = [];
+  const out: Block[] = [], snap = o.snap ?? 0, shave = o.shave ?? 0, masters: PlanPoint[] = [];
   const snapRing = (r: PlanPoint[]) => snap > 0 ? r.map(p => {
     let best: PlanPoint | null = null, bd = snap;
     for (const m of masters) { const d = Math.hypot(m[0] - p[0], m[1] - p[1]); if (d < bd) { bd = d; best = m; } }
@@ -219,6 +250,7 @@ export function roofLevelBlocks(surfaces: ShellSurface[], o: RoofLevelOptions = 
     let k = 0;
     for (const poly of merged) {
       const rings = poly.map(r => simplifyRing(snapRing(r.slice(0, -1).map(p => [p[0], p[1]] as PlanPoint)), tol)).filter(r => r.length >= 3);
+      if (shave > 0 && rings.length) rings[0] = shaveSpikes(rings[0], shave);
       if (!rings.length || Math.abs(ringArea(rings[0])) < minArea) continue;
       const holes = rings.slice(1).filter(h => Math.abs(ringArea(h)) >= minArea);
       mine.push({id: `L${li}-${k++}`, ring: rings[0], base: 0, top, ...(holes.length ? {holes} : {})});

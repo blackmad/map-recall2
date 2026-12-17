@@ -5,7 +5,8 @@
   "generated": "2026-12-13",
   "signature": [
     "s-cream-civic-french-balcony-facade",
-    "s-stepped-brown-brick-residential-wing"
+    "s-stepped-brown-brick-residential-wing",
+    "w04-342-window-shape-1"
   ],
   "budget": {
     "target": 3200,
@@ -20,7 +21,21 @@
       "evidence": "photo",
       "panoId": "TMX7316010203-002529_pano_0000_000374",
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "w01-72-window-shape-1",
+          "kind": "window-shape",
+          "description": "2022 photo shows the wing under scaffolding; the wall takes its block's system as seen on the photographed walls (civic window bays over glazed ground bays, tower window + loggia bays)",
+          "where": "w01-72: 2022 photo shows the wing under scaffolding; the wall takes its block's system as seen on the photographed walls (civic window bays over glazed ground bays, tower window + loggia bays)",
+          "approxSizeM": [
+            83.3,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-72",
+          "crop": "w01-72.jpg"
+        }
+      ]
     },
     {
       "tag": "w02-162",
@@ -34,9 +49,12 @@
         {
           "id": "s-cream-civic-french-balcony-facade",
           "kind": "window-shape",
-          "description": "Three-storey pale-cream brick civic wing with dark glazed ground floor and two upper tiers of twelve regular vertical French-balcony window axes framed in warm bronze",
-          "where": "S civic facade (w02-162)",
-          "approxSizeM": [54, 12.4],
+          "description": "White-rendered south civic wing over a dark glazed ground storey (glass bays under a dark fascia): two upper storeys of eleven regular window axes with a bronze rail across each window and a thin band at every storey",
+          "where": "S civic facade (w02-162), white wall between the buff-brick block (left) and the brown-brick tower (right)",
+          "approxSizeM": [
+            54,
+            12.4
+          ],
           "plan": "modelled",
           "seenIn": "w02-162",
           "crop": "w02-162.jpg"
@@ -44,9 +62,12 @@
         {
           "id": "s-stepped-brown-brick-residential-wing",
           "kind": "other",
-          "description": "Six-storey warm brown-brick residential wing rising above the east end of the civic podium with regular square glazed bays and recessed corner loggias",
+          "description": "Brown-brick residential tower east of the civic wing: per 5 m bay one tall framed window and one recessed loggia with a rail, a thin brick band at every floor, glazed shop bays on the ground storey",
           "where": "E/SE stepped residential wing (w02-162)",
-          "approxSizeM": [22, 23.4],
+          "approxSizeM": [
+            22,
+            23.4
+          ],
           "plan": "modelled",
           "seenIn": "w02-162",
           "crop": "w02-162.jpg"
@@ -61,7 +82,286 @@
       "evidence": "photo",
       "panoId": "TMX7316010203-002397_pano_0005_000158",
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "w03-252-window-shape-1",
+          "kind": "window-shape",
+          "description": "2022 photo shows the wing under scaffolding; the wall takes its block's system as seen on the photographed walls (civic window bays over glazed ground bays, tower window + loggia bays)",
+          "where": "w03-252: 2022 photo shows the wing under scaffolding; the wall takes its block's system as seen on the photographed walls (civic window bays over glazed ground bays, tower window + loggia bays)",
+          "approxSizeM": [
+            53.3,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-252",
+          "crop": "w03-252.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w04-342",
+      "facing": "N",
+      "bearing": 342,
+      "lengthM": 42.5,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002529_pano_0000_000621",
+      "checked": true,
+      "items": [
+        {
+          "id": "w04-342-window-shape-1",
+          "kind": "window-shape",
+          "description": "Buff-brick civic north front (Osdorpplein): tall brick pilasters between window bays, two storeys of tall French windows with Juliet rails, a stone band over each storey, the ground storey glazed between brick piers under a dark fascia",
+          "where": "w04-342: Buff-brick civic north front (Osdorpplein): tall brick pilasters between window bays, two storeys of tall French windows with Juliet rails, a stone band over each storey, the ground storey glazed between brick piers under a dark fascia",
+          "approxSizeM": [
+            42,
+            12.2
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-342",
+          "crop": "w04-342.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w05-342",
+      "facing": "N",
+      "bearing": 342,
+      "lengthM": 32.4,
+      "evidence": "photo",
+      "panoId": "2025_09_24_07_59_10_00797",
+      "checked": true,
+      "items": [
+        {
+          "id": "w05-342-other-1",
+          "kind": "other",
+          "description": "Pale stone-panel wall with large windows and a shop front on the ground storey (2025 photo); modelled with the civic system's window bays and glazed ground bays, the curve kept straight as the 3DBAG outline gives it",
+          "where": "w05-342: Pale stone-panel wall with large windows and a shop front on the ground storey (2025 photo); modelled with the civic system's window bays and glazed ground bays, the curve kept straight as the 3DBAG outline gives it",
+          "approxSizeM": [
+            32,
+            12
+          ],
+          "plan": "simplified",
+          "seenIn": "w05-342",
+          "crop": "w05-342.jpg",
+          "how": "civic window bays (French windows over glazed ground bays) on the straight 3DBAG outline; the curve and the stone panel joints are not drawn"
+        }
+      ]
+    },
+    {
+      "tag": "w06-72",
+      "facing": "E",
+      "bearing": 72,
+      "lengthM": 25.4,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000050_pano_0000_006015",
+      "checked": true,
+      "items": [
+        {
+          "id": "w06-72-window-shape-1",
+          "kind": "window-shape",
+          "description": "photo is 2016/2017, before the rebuild; the wall takes its block's system as seen on the 2022/2025 photographed walls",
+          "where": "w06-72: photo is 2016/2017, before the rebuild; the wall takes its block's system as seen on the 2022/2025 photographed walls",
+          "approxSizeM": [
+            25.4,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w06-72",
+          "crop": "w06-72.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w07-162",
+      "facing": "S",
+      "bearing": 162,
+      "lengthM": 20.5,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002397_pano_0005_000145",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-162-window-shape-1",
+          "kind": "window-shape",
+          "description": "2022 photo shows the wing under scaffolding; the wall takes its block's system as seen on the photographed walls (civic window bays over glazed ground bays, tower window + loggia bays)",
+          "where": "w07-162: 2022 photo shows the wing under scaffolding; the wall takes its block's system as seen on the photographed walls (civic window bays over glazed ground bays, tower window + loggia bays)",
+          "approxSizeM": [
+            20.5,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-162",
+          "crop": "w07-162.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w08-254",
+      "facing": "W",
+      "bearing": 254,
+      "lengthM": 20.0,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002397_pano_0005_000159",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-254-window-shape-1",
+          "kind": "window-shape",
+          "description": "2022 photo shows the wing under scaffolding; the wall takes its block's system as seen on the photographed walls (civic window bays over glazed ground bays, tower window + loggia bays)",
+          "where": "w08-254: 2022 photo shows the wing under scaffolding; the wall takes its block's system as seen on the photographed walls (civic window bays over glazed ground bays, tower window + loggia bays)",
+          "approxSizeM": [
+            20.0,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w08-254",
+          "crop": "w08-254.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w09-342",
+      "facing": "N",
+      "bearing": 342,
+      "lengthM": 17.4,
+      "evidence": "inferred",
+      "panoId": null,
+      "checked": true,
+      "items": [
+        {
+          "id": "w09-342-window-shape-1",
+          "kind": "window-shape",
+          "description": "inferred (no panorama): the wall takes its block's system as seen on the photographed walls of the same block",
+          "where": "w09-342: inferred (no panorama): the wall takes its block's system as seen on the photographed walls of the same block",
+          "approxSizeM": [
+            17.4,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w09-342",
+          "crop": "w09-342.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w10-252",
+      "facing": "W",
+      "bearing": 252,
+      "lengthM": 16.9,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000050_pano_0000_006018",
+      "checked": true,
+      "items": [
+        {
+          "id": "w10-252-window-shape-1",
+          "kind": "window-shape",
+          "description": "photo is 2016/2017, before the rebuild; the wall takes its block's system as seen on the 2022/2025 photographed walls",
+          "where": "w10-252: photo is 2016/2017, before the rebuild; the wall takes its block's system as seen on the 2022/2025 photographed walls",
+          "approxSizeM": [
+            16.9,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w10-252",
+          "crop": "w10-252.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w11-252",
+      "facing": "W",
+      "bearing": 252,
+      "lengthM": 11.0,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002397_pano_0005_000144",
+      "checked": true,
+      "items": [
+        {
+          "id": "w11-252-window-shape-1",
+          "kind": "window-shape",
+          "description": "2022 photo shows the wing under scaffolding; the wall takes its block's system as seen on the photographed walls (civic window bays over glazed ground bays, tower window + loggia bays)",
+          "where": "w11-252: 2022 photo shows the wing under scaffolding; the wall takes its block's system as seen on the photographed walls (civic window bays over glazed ground bays, tower window + loggia bays)",
+          "approxSizeM": [
+            11.0,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w11-252",
+          "crop": "w11-252.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w12-342",
+      "facing": "N",
+      "bearing": 342,
+      "lengthM": 7.0,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000283_pano_0000_001996",
+      "checked": true,
+      "items": [
+        {
+          "id": "w12-342-window-shape-1",
+          "kind": "window-shape",
+          "description": "photo is 2016/2017, before the rebuild; the wall takes its block's system as seen on the 2022/2025 photographed walls",
+          "where": "w12-342: photo is 2016/2017, before the rebuild; the wall takes its block's system as seen on the 2022/2025 photographed walls",
+          "approxSizeM": [
+            7.0,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w12-342",
+          "crop": "w12-342.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w13-163",
+      "facing": "S",
+      "bearing": 163,
+      "lengthM": 5.1,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000050_pano_0000_006021",
+      "checked": true,
+      "items": [
+        {
+          "id": "w13-163-window-shape-1",
+          "kind": "window-shape",
+          "description": "photo is 2016/2017, before the rebuild; the wall takes its block's system as seen on the 2022/2025 photographed walls",
+          "where": "w13-163: photo is 2016/2017, before the rebuild; the wall takes its block's system as seen on the 2022/2025 photographed walls",
+          "approxSizeM": [
+            5.1,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w13-163",
+          "crop": "w13-163.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w14-341",
+      "facing": "N",
+      "bearing": 341,
+      "lengthM": 4.7,
+      "evidence": "photo",
+      "panoId": "2025_09_24_07_59_10_00786",
+      "checked": true,
+      "items": [
+        {
+          "id": "w14-341-other-1",
+          "kind": "other",
+          "description": "Brown-brick tower return: per bay a tall window and a recessed loggia, glazed shop front on the ground storey (2025)",
+          "where": "w14-341: Brown-brick tower return: per bay a tall window and a recessed loggia, glazed shop front on the ground storey (2025)",
+          "approxSizeM": [
+            5,
+            23
+          ],
+          "plan": "modelled",
+          "seenIn": "w14-341",
+          "crop": "w14-341.jpg"
+        }
+      ]
     }
   ]
 }

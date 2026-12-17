@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {blockFaces, coveredBy, faceBuried, faceOf, gridOpenings, roofLevelBlocks, type Block, type ShellSurface} from './block-massing-kit';
+import {blockFaces, coveredBy, faceBuried, faceOf, gridOpenings, roofLevelBlocks, shaveSpikes, type Block, type ShellSurface} from './block-massing-kit';
 
 const rect = (x0: number, x1: number, z0: number, z1: number): [number, number][] => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
 
@@ -74,4 +74,24 @@ test('roofLevelBlocks: one block per roof level, same-level surfaces unioned, co
   assert.ok(Math.max(...lowS.ring.map(p => p[0])) === 10, 'the low block ends on the tower wall');
   const [lowN] = roofLevelBlocks(gapped);
   assert.ok(Math.abs(Math.max(...lowN.ring.map(p => p[0])) - 10.2) < 1e-9, 'no snap by default');
+});
+
+test('shaveSpikes cuts a thin wedge off a ring and keeps real bays; roofLevelBlocks shave is off by default', () => {
+  // a 20 x 10 block with a 25 m wedge, 0.9 m wide at its mouth, running out of its east side (stadsloket L9-0)
+  const wedge: [number, number][] = [[0, 0], [20, 0], [20, 4], [45, 4.4], [45.05, 4.5], [20, 4.9], [20, 10], [0, 10]];
+  const shaved = shaveSpikes(wedge, 1);
+  assert.equal(shaved.length, 6);
+  assert.ok(Math.max(...shaved.map(p => p[0])) === 20, 'the wedge is gone');
+  // a 1 m deep, 3 m wide bay window is not a spike: its mouth is wider than the shave width
+  const bay: [number, number][] = [[0, 0], [20, 0], [20, 4], [21, 4], [21, 7], [20, 7], [20, 10], [0, 10]];
+  assert.deepEqual(shaveSpikes(bay, 1), bay);
+  // a notch (inward lobe) is never cut
+  const notch: [number, number][] = [[0, 0], [20, 0], [20, 4], [5, 4.3], [20, 4.6], [20, 10], [0, 10]];
+  assert.deepEqual(shaveSpikes(notch, 1), notch);
+  assert.deepEqual(shaveSpikes(wedge, 0), wedge);
+  const roofAt = (ring: [number, number][], h: number): ShellSurface => ({type: 'RoofSurface', rings: [ring.map(([x, z]) => [x, h, z])]});
+  const [plain] = roofLevelBlocks([roofAt(wedge, 12)]);
+  assert.ok(Math.max(...plain.ring.map(p => p[0])) > 44, 'shave is off by default');
+  const [cut] = roofLevelBlocks([roofAt(wedge, 12)], {shave: 1});
+  assert.ok(Math.max(...cut.ring.map(p => p[0])) === 20);
 });
