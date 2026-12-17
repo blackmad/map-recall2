@@ -59,7 +59,10 @@ async function cell(v: string, key: string): Promise<BuiltCell> {
   const s = v === 'caps' ? capsStore! : store, input = await s.cellInput(key, 0, touch.has(key) ? 'touch' : 'full'), rect = s.cellRect(key);
   const bytes = index[key]?.lod0 && !touch.has(key) && v !== 'main' && v !== 'caps' ? new Uint8Array(gunzipSync(readFileSync(join(dir, `${key}.lod0.bin.gz`)))) : null;
   let c: BuiltCell;
-  if (!bytes) c = buildCell(input);
+  // The runtime: a cell the worker builds next to a baked one draws its neighbours' fills (groundWorker bakedNeighbour).
+  const [kx, ky] = key.split('_').map(Number);
+  const nextToBaked = v === 'v2' && [-1, 0, 1].some(dx => [-1, 0, 1].some(dy => (dx || dy) && !touch.has(`${kx + dx}_${ky + dy}`) && !!index[`${kx + dx}_${ky + dy}`]?.lod0));
+  if (!bytes) c = buildCell(nextToBaked ? { ...input, neighbourFills: true } : input);
   else {
     const r = readGroundV2(bytes, MeshoptDecoder, frame, rect);
     if ('reason' in r) throw new Error(`${key}: ${r.reason}`);

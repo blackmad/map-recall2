@@ -25,6 +25,13 @@ export const V2_SURFACE_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(
 export const V2_OWNED_SOURCES: ReadonlySet<GroundSource> = new Set<GroundSource>(['land', 'osmArea', 'park', 'bgtCarriage', 'bgtParking', 'bgtFoot', 'bgtPedestrian', 'bgtCycle', 'bgtDriveway', 'bgtIsland', 'bgtBerm', 'bgtVerge', 'bgtSquare', 'fietsstraat', 'bgtKerb', 'pocket']);
 /** A worker surface triangle within this height of the baked surface under it is replaced by it (decks stand higher). */
 export const V2_REPLACE_DZ_M = 0.6;
+/**
+ * The worker's fills past the cell's edge (and the outer parts of dropped triangles) are lowered this much: they are
+ * the overhang a worker-built neighbour relies on, and a baked neighbour's surface must win over them (the Piet
+ * Kranenbergpad bank, OSM park over the bake's BGT pond, drew as a grass wedge at 2 cm below it).
+ */
+export const V2_OVERHANG_SINK_M = 0.1;
+const OVERHANG_SOURCES: ReadonlySet<GroundSource> = new Set<GroundSource>(['land', 'osmArea', 'park', 'pocket']);
 const RES_M = 1;
 
 export interface GroundV2Result { cell: BuiltCell; used: boolean; reason?: string; dropped?: number; /** Baked triangles not drawn: they touch the worker's own zone (groundV2Keep.ts). */ bakedDropped?: number; /** Covered worker triangles kept in that zone. */ own?: number; /** Covered worker triangles kept for their source (bands, fills, paint). */ kept?: number; triangles?: number; /** The decoded file (G2b: the worker builds the pose index from it). */ decoded?: Grd2Decoded }
@@ -98,7 +105,7 @@ export function applyGroundV2(built: BuiltCell, bytes: Uint8Array | Grd2Decoded,
   for (const [name, m] of Object.entries(built.layers) as [GroundLayer, PackedMesh][]) {
     if (!m) continue;
     if (!V2_SURFACE_LAYERS.has(name)) { layers[name] = m; continue; }
-    const p = m.positions, keep: number[] = [], extra: Barycentric[] = [], n0 = p.length / 3;
+    const p = m.positions, keep: number[] = [], extra: Barycentric[] = [], n0 = p.length / 3, sink: number[] = [];
     // Traced sources, when they line up with the packed mesh (tunnel clipping can re-split triangles after tracing).
     const src = built.sources?.[name], traced = !!src && src.length === m.indices.length / 3;
     for (let t = 0; t < m.indices.length; t += 3) {
@@ -115,10 +122,15 @@ export function applyGroundV2(built: BuiltCell, bytes: Uint8Array | Grd2Decoded,
           continue;
         }
         kept++;
+      } else if (traced && (mx < rect[0] || mx >= rect[2] || my < rect[1] || my >= rect[3]) && OVERHANG_SOURCES.has(sourceOfCode(src![t / 3]) as GroundSource)) {
+        // A fill past the edge: drawn as its own sunk copy.
+        for (let k = 0; k < 3; k++) { const v = m.indices[t + k]; sink.push(n0 + extra.length); extra.push([v, v, v, 1, 0, 0]); }
+        keep.push(sink[sink.length - 3], sink[sink.length - 2], sink[sink.length - 1]);
+        continue;
       }
       keep.push(m.indices[t], m.indices[t + 1], m.indices[t + 2]);
     }
-    if (keep.length) layers[name] = extra.length ? withVertices(m, extra, Uint32Array.from(keep)) : { ...m, indices: Uint32Array.from(keep) };
+    if (keep.length) layers[name] = extra.length ? withVertices(m, extra, Uint32Array.from(keep), V2_OVERHANG_SINK_M) : { ...m, indices: Uint32Array.from(keep) };
   }
   // Append the baked layers: one packed mesh per layer over the vertices it uses (float normals, uv = x, y).
   let triangles = 0;
@@ -176,12 +188,12 @@ export function outsideRect(p: ArrayLike<number>, a: number, b: number, c: numbe
   return out;
 }
 
-/** The mesh with `extra` vertices appended (attributes interpolated from their corners) and `indices`. */
-function withVertices(m: PackedMesh, extra: readonly Barycentric[], indices: Uint32Array): PackedMesh {
-  const grow = (arr: Float32Array, k: number) => {
+/** The mesh with `extra` vertices appended (attributes interpolated from their corners, z lowered by `sinkM`) and `indices`. */
+function withVertices(m: PackedMesh, extra: readonly Barycentric[], indices: Uint32Array, sinkM: number): PackedMesh {
+  const grow = (arr: Float32Array, k: number, dz = 0) => {
     const o = new Float32Array(arr.length + extra.length * k); o.set(arr);
-    extra.forEach(([a, b, c, wa, wb, wc], i) => { for (let j = 0; j < k; j++) o[arr.length + i * k + j] = wa * arr[a * k + j] + wb * arr[b * k + j] + wc * arr[c * k + j]; });
+    extra.forEach(([a, b, c, wa, wb, wc], i) => { for (let j = 0; j < k; j++) o[arr.length + i * k + j] = wa * arr[a * k + j] + wb * arr[b * k + j] + wc * arr[c * k + j] - (j === 2 ? dz : 0); });
     return o;
   };
-  return { positions: grow(m.positions, 3), normals: grow(m.normals, 3), uvs: grow(m.uvs, 2), indices, ...(m.colors ? { colors: grow(m.colors, 3) } : {}) };
+  return { positions: grow(m.positions, 3, sinkM), normals: grow(m.normals, 3), uvs: grow(m.uvs, 2), indices, ...(m.colors ? { colors: grow(m.colors, 3) } : {}) };
 }

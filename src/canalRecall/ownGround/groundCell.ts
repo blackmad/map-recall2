@@ -194,6 +194,13 @@ export interface CellInput {
    * surface is dropped), so those passes are built only where the raster reaches.
    */
   bakedSurface?: boolean | V2Raster;
+  /**
+   * Ground v2, a cell the worker builds next to a baked one (touch detail, LOD 1, no file): the neighbours' OSM fills,
+   * courtyards and open ground that reach into this cell are drawn here too, cut to its rectangle. A baked neighbour no
+   * longer draws its fills' overhang, which the full build relied on (the phone's white teeth along the Overschiestraat
+   * cell edge). Absent (the default): the build is byte-identical.
+   */
+  neighbourFills?: boolean;
   /** Ground triangles across a tunnel wall line clipped there, each piece at its side's level (tunnels.ts clipMeshAtCuts, R5-C2 #263); default on, false: `?portalClip=0`. */
   portalClip?: boolean;
   /** The portal clip also across a tunnel mouth's end line and along the walls up to it (tunnels.ts PortalClipOptions.ends, #269); default on, false: `?portalEnds=0`. */
@@ -554,35 +561,23 @@ export function buildCell(input: CellInput): BuiltCell {
   // Ground v2 (groundV2Keep.ts): only the quads near where the worker keeps its own surface.
   const v2Keep = typeof input.bakedSurface === 'object' ? input.bakedSurface : null;
   /**
-   * Ground v2: the boxes a fill is drawn in (null: whole, no baked surface). The box of the worker's own zone it reaches,
-   * and for the cell's own fills the parts past the cell's edge (with `step` inside it), the overhang a worker-built
-   * neighbour leaves to this cell (the loader keeps those parts: groundV2Loader outsideRect).
+   * Ground v2: the boxes a fill is drawn in (null: whole). With a baked surface, the box of the worker's own zone it
+   * reaches (a whole Oosterdok square cost 0.8 s); with `neighbourFills`, a neighbour's fill is cut to this cell.
    */
-  const v2Boxes = (pts: readonly Vec2[], own: boolean): [number, number, number, number][] | null => {
-    if (!input.bakedSurface) return null;
+  const v2Boxes = (pts: readonly Vec2[], neighbour: boolean): [number, number, number, number][] | null => {
+    if (!input.bakedSurface) return neighbour ? [rect] : null;
     let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
     for (const q of pts) { if (q[0] < a) a = q[0]; if (q[1] < b) b = q[1]; if (q[0] > c) c = q[0]; if (q[1] > d) d = q[1]; }
-    const out: [number, number, number, number][] = [];
     const k = v2Keep ? rasterBoxIn(v2Keep, a, b, c, d) : null;
-    if (k) out.push([k[0] - step, k[1] - step, k[2] + step, k[3] + step]);
-    if (own) {
-      if (a < rect[0]) out.push([a, b, rect[0] + step, d]);
-      if (c > rect[2]) out.push([rect[2] - step, b, c, d]);
-      if (b < rect[1]) out.push([Math.max(a, rect[0]), b, Math.min(c, rect[2]), rect[1] + step]);
-      if (d > rect[3]) out.push([Math.max(a, rect[0]), rect[3] - step, Math.min(c, rect[2]), d]);
-    }
-    return out;
+    return k ? [[k[0] - step, k[1] - step, k[2] + step, k[3] + step]] : [];
   };
   /** Rings (outer first) cut to a box; null when the outer ring leaves nothing. */
   const clipRings = (rings: readonly (readonly Vec2[])[], box: readonly [number, number, number, number]): Vec2[][] | null => {
     const outer = clipRingToBox(rings[0], box);
     return outer.length < 3 ? null : [outer, ...rings.slice(1).map(h => clipRingToBox(h, box)).filter(h => h.length >= 3)];
   };
-  // The quads along the cell's edge are built too: their halves past the edge are the overhang a worker-built neighbour
-  // (touch detail, LOD 1, an unbaked cell) relies on, as it did on the full build; the loader drops the halves inside.
-  const nearEdge = (x: number, y: number) => x - rect[0] < step || rect[2] - x < step || y - rect[1] < step || rect[3] - y < step;
-  const landKeep = input.bakedSurface ? (x: number, y: number) => (nearEdge(x, y) || (!!v2Keep && rasterAny(v2Keep, x - step, y - step, x + step, y + step))) && keepLand(x, y) : keepLand;
-  let landMesh = bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, landKeep) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, landKeep);
+  const landKeep = v2Keep ? (x: number, y: number) => rasterAny(v2Keep, x - step, y - step, x + step, y + step) && keepLand(x, y) : keepLand;
+  let landMesh = input.bakedSurface === true ? emptyMesh() : bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, landKeep) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, landKeep);
   if ((greenRings.length || (cover && surveyed) || (roadCover && roadDrawn)) && landMesh.indices.length) {
     const p = landMesh.positions, idx = landMesh.indices, keep: number[] = [];
     const ownPark = surveyed ? (k: number) => k < surveyed.own : null;
@@ -666,9 +661,12 @@ export function buildCell(input: CellInput): BuiltCell {
   };
   // In the worker's own zone (ground v2) its neighbours' fills are drawn too: the land grid is culled under them, and a
   // neighbour with a baked surface draws them only in its own zone (the Overschiestraat cap's corners, a garden of -5_-4).
-  const around = <T,>(own: T[], more: T[]): T[] => v2Keep ? [...new Set([...own, ...more])] : own;
-  const ownFills = new Set<unknown>(input.bakedSurface ? [...areas, ...(input.courtyards?.areas ?? []), ...(input.openGround?.areas ?? [])] : []);
-  for (const a of input.bakedSurface ? around(areas, (input.osmAround ?? []).flatMap(o => o.areas)) : areas) {
+  // So does a worker-built cell next to a baked one (`neighbourFills`), cut to its rectangle.
+  const aroundOn = !!v2Keep || (!input.bakedSurface && input.neighbourFills === true);
+  const around = <T,>(own: T[], more: T[]): T[] => aroundOn ? [...new Set([...own, ...more])] : own;
+  const ownFills = new Set<unknown>(aroundOn ? [...areas, ...(input.courtyards?.areas ?? []), ...(input.openGround?.areas ?? [])] : []);
+  const isNeighbour = (a: unknown) => aroundOn && !ownFills.has(a);
+  for (const a of input.bakedSurface === true ? [] : around(areas, (input.osmAround ?? []).flatMap(o => o.areas))) {
     let layer = a.kind === 'paved' ? pavedAreaSurface(a) : areaLayer[a.kind];
     if (!layer) continue;
     if ((layer === 'park' || layer === 'wood') && isCourtyard(a)) { layer = 'garden'; courtyardGreens++; }
@@ -679,9 +677,8 @@ export function buildCell(input: CellInput): BuiltCell {
       const pts0 = r.slice(0, -1).map(input.project);
       if (pts0.length < 3) continue;
       const holes0 = holesIn(layer, pts0);
-      // Ground v2: only the parts in the worker's own zone and past the cell's edge, cut to their boxes (a whole
-      // Oosterdok square cost 0.8 s).
-      const boxes = v2Boxes(pts0, ownFills.has(a));
+      // Ground v2: a baked cell's fills only in its own zone, a neighbour's cut to this cell (v2Boxes).
+      const boxes = v2Boxes(pts0, isNeighbour(a));
       for (const [pts, ...holes] of boxes ? boxes.map(b => clipRings([pts0, ...holes0], b)).filter((q): q is Vec2[][] => !!q) : [[pts0, ...holes0]]) {
       const holeAt: number[] = [];
       for (let h = 0, at = pts.length; h < holes.length; h++) { holeAt.push(at); at += holes[h].length; }
@@ -709,9 +706,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // Courtyards (courtyards-v1, courtyards.ts): BGT terrain of block interiors in the park surface layers, at their lifts,
   // holes kept (a hole is a shed or a neighbour's yard of another class); the land under them went with underGreen.
   let courtyards = 0;
-  for (const a of input.bakedSurface ? around(input.courtyards?.areas ?? [], (input.courtyardsAround ?? []).flatMap(c => c?.areas ?? [])) : input.courtyards?.areas ?? []) {
+  for (const a of input.bakedSurface === true ? [] : around(input.courtyards?.areas ?? [], (input.courtyardsAround ?? []).flatMap(c => c?.areas ?? []))) {
     if (!COURTYARD_SURFACES.includes(a.k)) continue;
-    const rings = a.r.map(decodeLine), boxes = v2Boxes(rings[0], ownFills.has(a));
+    const rings = a.r.map(decodeLine), boxes = v2Boxes(rings[0], isNeighbour(a));
     let drawn = false;
     for (const rs of boxes ? boxes.map(b => clipRings(rings, b)).filter((q): q is Vec2[][] => !!q) : [rings]) {
       const { flat, holes } = flatten(rs);
@@ -729,9 +726,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // bare earth and sand no other extract draws, which drew as the paving-grey land. The extract cut them free of the
   // OSM fills, and BGT's partition keeps them off the road polygons, so they lie on the land alone.
   let openGround = 0;
-  for (const a of input.bakedSurface ? around(input.openGround?.areas ?? [], (input.openGroundAround ?? []).flatMap(c => c?.areas ?? [])) : input.openGround?.areas ?? []) {
+  for (const a of input.bakedSurface === true ? [] : around(input.openGround?.areas ?? [], (input.openGroundAround ?? []).flatMap(c => c?.areas ?? []))) {
     if (!OPEN_GROUND_COVERS.includes(a.k)) continue;
-    const rings = a.r.map(decodeLine), boxes = v2Boxes(rings[0], ownFills.has(a));
+    const rings = a.r.map(decodeLine), boxes = v2Boxes(rings[0], isNeighbour(a));
     let drawn = false;
     for (const rs of boxes ? boxes.map(b => clipRings(rings, b)).filter((q): q is Vec2[][] => !!q) : [rings]) {
       const { flat, holes } = flatten(rs);

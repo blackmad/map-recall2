@@ -85,6 +85,12 @@ const pageNow = (): number => performance.now() + clockOffset;
 /** Lane R5-A #260 step 4: the store's data-in phases since the last job ended (GroundStore.phaseHook), drained per job. */
 const phaseEvents: PhaseEvent[] = [];
 /** Ground v2 (`?groundV2=1`, lane G2a #372): the baked files listed in ground-v2/index.json (`<key>.lod<L>`), and the fetch to read them. */
+/** Whether a cell next to `key` (the eight around it) has a baked LOD 0 file: the runtime draws it baked at LOD 0, full detail. */
+function bakedNeighbour(key: string): boolean {
+  const [x, y] = key.split('_').map(Number);
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) if ((dx || dy) && v2Keys?.has(`${x + dx}_${y + dy}.lod0`)) return true;
+  return false;
+}
 let v2Keys: Set<string> | null = null, v2Fetch: FetchBytes | null = null;
 const poseTransferables = (p: PoseIndex): ArrayBuffer[] => [p.u, p.v, p.z, p.start, p.base, p.tri, ...p.wide.values()].map(a => a.buffer as ArrayBuffer);
 const v2Frame = frameOf(GAME_ORIGIN, GAME_FRAME_SCALE);
@@ -211,7 +217,9 @@ async function pump(s: GroundStore): Promise<void> {
           }
           if (v2Bytes) setSourceTracing(true);
           let built: BuiltCell;
-          try { built = buildCell(v2Bytes ? { ...input, bakedSurface: v2Keep ? v2Keep.keep : true } : input); } finally { if (v2Bytes) setSourceTracing(false); }
+          // A cell built here next to a baked one draws the neighbours' fills that reach into it (CellInput.neighbourFills).
+          const nextToBaked = !v2Bytes && !!v2Fetch && bakedNeighbour(job.key);
+          try { built = buildCell(v2Bytes ? { ...input, bakedSurface: v2Keep ? v2Keep.keep : true } : nextToBaked ? { ...input, neighbourFills: true } : input); } finally { if (v2Bytes) setSourceTracing(false); }
           if (v2Bytes && v2Read && 'decoded' in v2Read) {
             try {
               const r = applyGroundV2(built, v2Read.decoded, MeshoptDecoder, v2Frame, s.cellRect(job.key), v2Keep);
