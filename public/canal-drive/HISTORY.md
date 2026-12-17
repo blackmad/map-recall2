@@ -79,6 +79,16 @@ retail fit could not reach it: the kit gained clear panels with an interior, gla
   question choices); drive-by skips a landmark whose title says one, and the card and expanded panel mask it
   (`maskSpoiledName`). Regression in `cardSpoilers.test.ts` (in `test:hud`).
 
+## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
+
+- A tunnel slot can carry a lid (`Cut.cover`, tunnels.ts `coverSlot`), turned on by a reviewed crossing record with
+  `game.covered: true`. First case `jan-van-galenstraat-cycle-underpass` (cycleway 168978409; AHN DSM 4.6–5.0 over the
+  path, BGT overbruggingsdeel G0363.9cbf746c, floor 0.45–0.66, soffit ~3.5): the land and street stay over it, the
+  ride follows the heading (`passageFloor`). Pinned in tunnelRegressions.ts `expect.covered`.
+- Road decks over the tracks whose end lies over a void in the DTM (survey raised, no ground) took the relief's
+  interpolated 0.3–1.2 m and dipped onto the ballast; the end now takes the other end's level (`voidEnds`). Pins
+  `ringweg-west-rail-deck-ends`, `a10-ijburglaan-tram-deck-end`; rail-joins new failures 13 → 7, allow list 709 → 706.
+
 ## Enamel signs, a closer camera and the arrival card in the overlay (2026-12-17)
 
 - From the design rethink David said go on (https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz): the four pieces the

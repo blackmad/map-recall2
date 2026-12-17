@@ -390,6 +390,27 @@
     },
     {
       "date": "2026-12-17",
+      "title": "A covered cycle passage under the Jan van Galenstraat",
+      "text": "The cycle path that runs under the Jan van Galenstraat embankment east of the A10 no longer cuts an open trench across the street. It now passes through a short covered passage with a portal at each end, and the street, verges and cycle lanes run on unbroken above it. Road bridges over the railway at Ringweg-West and the IJburglaan also no longer dip onto the tracks at their ends.",
+      "where": [
+        4.8423,
+        52.3729
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-jvg-cycle-passage-before.jpg",
+          "alt": "Jan van Galenstraat cycle path cut as an open trench across the street",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-jvg-cycle-passage-after.jpg",
+          "alt": "The same cycle path entering a covered passage under the street",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "A new arrival card",
       "text": "Arriving now shows a shorter card: the destination on a blue enamel street plaque, the street signs you earned this ride, a little inked map of the way you came, one line of numbers and a copper Next stop. The ribbon, run tally, city knowledge and settings fold under Details. On a phone, End run sits beside Next stop.",
       "images": [

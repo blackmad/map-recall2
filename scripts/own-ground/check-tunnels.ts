@@ -35,7 +35,8 @@ for (const site of TUNNEL_SITES) {
   for (const c of cuts) console.log(`  ${describeCut(c)}`);
   const e = site.expect;
   // The strip and its floor at the probe point.
-  const floor = s.cutFloor(x, y), relief = s.relief(x, y);
+  // The floor under a cover too (Cut.cover): the passage's own.
+  const floor = s.cutFloor(x, y, true), relief = s.relief(x, y);
   console.log(`  at probe: cut floor ${floor === floor ? floor.toFixed(2) : '-'}, relief ${relief.toFixed(2)}, riding height ${s.height(x, y).toFixed(2)}`);
   if (e.kind) {
     const c = cuts.find(q => q.kind === e.kind && (() => { const h = locateCut(q, x, y); return !!h && insideCut(q, h); })());
@@ -101,13 +102,37 @@ for (const site of TUNNEL_SITES) {
     if (w.walled < w.samples) fail(site, `no ${e.wallBand.side} wall at ${w.open.length} of ${w.samples} samples along the band`);
     if (b.n) fail(site, `${b.n} steep sheet triangles (${b.m2.toFixed(1)} m²) in the band, expected 0`);
   }
+  if (e.covered) {
+    // Directions are [east, north] in the local frame (x east, y north).
+    const unit = (v: [number, number]): [number, number] => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
+    const along = unit(e.covered.along), across = unit(e.covered.across);
+    const pts = e.covered.at.map(q => toLocal(q[0], q[1]));
+    // The street on the embankment: the highest relief along the passage's line through the points.
+    let street = -Infinity;
+    for (let t = -40; t <= 40; t += 1) for (const [px, py] of pts) street = Math.max(street, s.relief(px + along[0] * t, py + along[1] * t));
+    for (const [i, [px, py]] of pts.entries()) {
+      const open = s.cutFloor(px, py), g = s.ground(px, py), over = s.heightForHeading(px, py, across), under = s.heightForHeading(px, py, along);
+      console.log(`  covered at ${e.covered.at[i].join(',')}: open floor ${open === open ? open.toFixed(2) : '-'}, ground ${g.toFixed(2)} (street ${street.toFixed(2)}), across ${over.toFixed(2)}, along ${under.toFixed(2)}`);
+      if (open === open) fail(site, `an open cut strip holds ${e.covered.at[i].join(',')} (floor ${open.toFixed(2)}): the embankment over the passage is cut away`);
+      if (Math.abs(g - street) > 0.5) fail(site, `ground over the passage at ${e.covered.at[i].join(',')} ${g.toFixed(2)}, expected the street ${street.toFixed(2)}`);
+      if (Math.abs(over - street) > 0.5) fail(site, `a rider crossing over at ${e.covered.at[i].join(',')} is at ${over.toFixed(2)}, expected the street ${street.toFixed(2)}`);
+      if (!(under <= street - 2)) fail(site, `a rider along the passage at ${e.covered.at[i].join(',')} is at ${under.toFixed(2)}, expected the floor 2 m under the street`);
+    }
+    for (const q of e.covered.portals) {
+      const [px, py] = toLocal(q[0], q[1]);
+      const d = Math.min(Infinity, ...s.cuts.filter(c => c.cover).flatMap(c => c.portals.filter(p => p.at === c.cover!.from || p.at === c.cover!.to).map(p => Math.hypot(c.x[p.at] - px, c.y[p.at] - py))));
+      console.log(`  covered portal ${d.toFixed(1)} m from ${q.join(',')}`);
+      if (!(d <= 10)) fail(site, `no covered-passage portal within 10 m of ${q.join(',')}`);
+    }
+  }
   if (e.rideMaxClimbM !== undefined && e.ride) {
     // The riding height along the routed way through the passage: the climb above the lower portal level.
     const pts = e.ride.map(p => toLocal(p[0], p[1]));
     const ext = (a: [number, number], b: [number, number]): [number, number] => { const l = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; return [a[0] + (a[0] - b[0]) / l * 10, a[1] + (a[1] - b[1]) / l * 10]; };
     pts.unshift(ext(pts[0], pts[1])); pts.push(ext(pts[pts.length - 1], pts[pts.length - 2]));
+    // Heading along the way (riderPose: surface.heightForHeading), so a covered passage's floor counts.
     const zs: number[] = [];
-    for (let i = 0; i + 1 < pts.length; i++) { const L = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); for (let t = 0; t < L; t += 1) zs.push(s.height(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t / L, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t / L)); }
+    for (let i = 0; i + 1 < pts.length; i++) { const L = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]), dir: [number, number] = [(pts[i + 1][0] - pts[i][0]) / (L || 1), (pts[i + 1][1] - pts[i][1]) / (L || 1)]; for (let t = 0; t < L; t += 1) zs.push(s.heightForHeading(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t / L, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t / L, dir)); }
     const ends = Math.max(zs[0], zs[zs.length - 1]), climb = Math.max(...zs) - ends;
     if (process.env.DEBUG_RIDE) console.log("  ride profile", zs.map(z => z.toFixed(1)).join(" "));
     console.log(`  ride: ends ${zs[0].toFixed(2)} / ${zs[zs.length - 1].toFixed(2)}, highest ${Math.max(...zs).toFixed(2)} (climb ${climb.toFixed(2)} m over the higher end)`);
