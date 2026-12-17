@@ -68,3 +68,17 @@ test('party-wall audit: the slit is a gap before the strip and closed after it',
   assert.ok(after.every(g => g.gapM < 0.01), `closed (${after.map(g => g.gapM.toFixed(3))})`);
   assert.equal(gapNear([], [[0, 0, 1, 0]], [0, 0]), Infinity, 'nothing drawn there is not judged');
 });
+
+// Named regression (coplanar-surfaces gate, tiles 8412/5382 pand 0363100012084140 and 8413/5383 pand 0363100012099406):
+// neighbours stacked on one footprint each pushed the same strip, and two neighbours in a row along one slit pushed a
+// back-to-back pair where one hands over to the next; coplanar copies z-fought.
+test('stacked neighbours share one strip per mouth; a hand-over between two neighbours along the slit draws none', () => {
+  const a = owner('A', rect(0, 0, 6, 10));
+  const stacked = [owner('B1', rect(6.2, 0, 12, 10), 9), owner('B2', rect(6.2, 0, 12, 10), 15)];
+  const s1 = sliverSeams(a, new SeamIndex([a, ...stacked]));
+  assert.equal(s1.length, 2, 'one strip at each mouth');
+  assert.ok(s1.every(s => s.z1 === 12), 'over the union of the heights, capped at the lower top');
+  const row = [owner('C1', rect(6.2, 0, 12, 5)), owner('C2', rect(6.2, 5, 12, 10))];
+  const s2 = sliverSeams(a, new SeamIndex([a, ...row]));
+  assert.deepEqual(s2.map(s => s.e.y0).sort((p, q) => p - q), [0, 10], 'only the two mouths, nothing at y = 5');
+});

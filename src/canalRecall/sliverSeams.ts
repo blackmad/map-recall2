@@ -56,6 +56,27 @@ export class SeamIndex {
 }
 
 /**
+ * One strip per mouth (coplanar-surfaces gate, tiles 8412/5382, 8415/5383, 8413/5383). A slit can face several
+ * neighbours stacked on one footprint (BAG pands and an OSM relation over the same ground) or several collinear edges
+ * of one, and each would push the same strip; coplanar copies z-fight, so strips on the same line (to the centimetre)
+ * merge into one over the union of their heights. Two strips back to back on one line (opposite facings) stand where
+ * one neighbour's run hands over to the next along the slit: that is no mouth, the slit goes on, and both are dropped.
+ */
+function mergeStrips(strips: SeamStrip[]): SeamStrip[] {
+  const r = (v: number) => Math.round(v * 100);
+  const lineKey = (e: SeamEdge) => { const a = `${r(e.x0)},${r(e.y0)}`, b = `${r(e.x1)},${r(e.y1)}`; return a < b ? `${a}|${b}` : `${b}|${a}`; };
+  const byKey = new Map<string, SeamStrip[]>();
+  for (const s of strips) { const k = lineKey(s.e); (byKey.get(k) ?? byKey.set(k, []).get(k)!).push(s); }
+  const out: SeamStrip[] = [];
+  for (const group of byKey.values()) {
+    const first = group[0];
+    if (group.some(s => s.e.nx * first.e.nx + s.e.ny * first.e.ny < 0)) continue;
+    out.push(group.length === 1 ? first : { ...first, z0: Math.min(...group.map(s => s.z0)), z1: Math.max(...group.map(s => s.z1)) });
+  }
+  return out;
+}
+
+/**
  * The strips `own` draws: for each of its outer edges and each neighbour edge (another id: a higher one, or a lower one that cannot draw) running back
  * along it SLIVER_MIN_M..SLIVER_MAX_M outside, a strip at each end of their shared run, from the higher base to the
  * lower top. Each strip faces away from the run (the street or the yard the slit opens on).
@@ -93,5 +114,5 @@ export function sliverSeams(own: SeamOwner, index: SeamIndex): SeamStrip[] {
       }
     }
   }
-  return out;
+  return mergeStrips(out);
 }
