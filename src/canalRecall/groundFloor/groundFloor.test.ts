@@ -231,5 +231,8 @@ test('fix round 2: a record goes on the wall of its read span, not a nearer cham
   // The template (no record) keeps today's nearest-wall rule: on the chamfer; the record's front stands on the 7.6 m wall.
   assert.ok(meanX(added()) > 7.6, 'template on the chamfer (unchanged)');
   const gfPts = added(gf);
-  assert.ok(meanX(gfPts) < 6 && gfPts.every(p => p[0] <= 7.65 && p[1] <= 0.35), 'record on the front');
+  // paneGlass (frontFit lane): the walls tier backs the glass with a dark panel at the room's depth, inside the plot.
+  const onFront = gfPts.filter(p => p[1] <= 0.35), backing = gfPts.filter(p => p[1] > 0.35);
+  assert.ok(backing.every(p => p[1] >= 1 && p[1] < 8 && p[0] >= 0 && p[0] <= 7.65), 'the glass backing stands inside, behind the 7.6 m front');
+  assert.ok(meanX(onFront) < 6 && onFront.every(p => p[0] <= 7.65), 'record on the front');
 });

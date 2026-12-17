@@ -81,3 +81,12 @@ export const frontCoplanarOn = flagDefaultOn('__canalRecallFrontCoplanar', /[?&]
  *  noren / frosted privacy bands, glazed-tile stall risers, doorway planters and gevelbankje café benches).
  *  Default on; `?shopUpgrades=0` (SHOP_UPGRADES=0, the global false) turns them off. */
 export const shopUpgradesOn = flagDefaultOn('__canalRecallShopUpgrades', /[?&]shopUpgrades=0\b/, 'SHOP_UPGRADES');
+
+/** Lane storefront-20261217 (feedback 417ac6d7, 0a3a94fa, 26ad24b2, ccd27292; David: "can we get rid of these flat blurry
+ *  ones entirely?"): a window bay with a 3D room shows glass in the walls chunk until its room arrives, not a flat goods or
+ *  parallax picture. Default on; `?paneGlass=0` (PANE_GLASS=0, the global false) draws the flat pane as before. */
+export const paneGlassOn = flagDefaultOn('__canalRecallPaneGlass', /[?&]paneGlass=0\b/, 'PANE_GLASS');
+/** Lane storefront-20261217 (feedback 0187b03e, Huidenstraat: "would like store interior pop-in to be less visible"): a
+ *  rooms chunk dissolves in (and out) as other chunks do, over ROOM_FADE_MS, in front of the walls chunk's dark back.
+ *  Default on; `?roomFade=0` (ROOM_FADE=0) switches as before. */
+export const roomFadeOn = flagDefaultOn('__canalRecallRoomFade', /[?&]roomFade=0\b/, 'ROOM_FADE');
