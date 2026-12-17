@@ -1,0 +1,14 @@
+{
+  "piet-kranenbergpad-a10-south-abutment": "deck-end step 2.27 m at 4.853489,52.338494: the Ringweg-Zuid deck ends where OSM's bridge way ends, 2 m under the ring decks' level beside it (lane viaduct-decks-20261217)",
+  "overschiestraat-underpass": "no OSM bridge way on the record's deck: the motorway over the passage is not tagged bridge, so no registered deck; its road lies on the capped relief (needs a record-driven way list)",
+  "vlaardingenlaan-a10-underpass": "saddle 0.19 m and 5 crossings at 0.03 m: the slip decks beside the underpass are not registered (they end at the record edge)",
+  "sloterdijk-carrascoplein": "13 of 87 crossings at 0.00 m and deck-end step 0.10 m: ways under the square's decks that the record does not draw as passing under",
+  "sloterdijk-radarweg-orlyplein-over-rail": "deck-end steps to 2.03 m and 574 deck-level road samples at ground: the Radarweg deck ends at its chain's end on the ground, the Orlyplein deck polygons are not carried",
+  "ringweg-west-fly-over": "road drawn on the deck at 58 of 127 stations: the fly-over's way chain is longer than GRADE_CHAIN_MAX_M and lies on the AHN surface, which the survey road polygons do not follow",
+  "europaboulevard-ring-decks": "saddle 1.69 m at 4.892011,52.336926: ground over the capped relief there comes from another deck's lift, not the relief",
+  "henk-sneevlietweg-a10-junction": "5 crossings under 2.5 m, deck-end steps to 1.83 m, road 140 of 156: the junction's slips are separate bridge chains with their own grades",
+  "vlaardingenlaan-a10-west-slip": "saddle 1.15 m at 4.840575,52.346850 and a crossing at 0.03 m: as vlaardingenlaan-a10-underpass",
+  "a10-coen-junction-over-rail": "no heights.streetUnder in the record: the saddle cannot be measured (record needs a street level)",
+  "a10-changiweg-over-rail": "3 crossings at 0.03 m, deck-end step 0.18 m, 203 deck-level road samples at ground: the Changiweg ramps are not bridge ways",
+  "solitudolaan-rail": "no heights.streetUnder in the record: the saddle cannot be measured (record needs a street level)"
+}

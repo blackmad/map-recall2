@@ -61,8 +61,10 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   surface passes; the rider stands on the pose index). Off is byte-identical (30 cell builds hashed). 49 ride-priority
   cells are baked and **staged only** (`artifacts/ground-v2/staging/`, not in the extract tree): publishing them is
   David's call and is what the `GROUND_V2_FRAMES` ride frames need first. `docs/ground-v2.md` "Re-landed 2026-12-17".
-- **Open in ground v2:** LOD 1 bakes have 25–80 m² of crack per cell and ~1/5 of each cell floats > 5 cm (G2b keeps
-  LOD 1 on the worker build); raised fills 1–3 m above the bake around Oosterdok / Prins Hendrikkade (cell 0_0) need a
+- **P1, after 0-B lands and before G2d: LOD 1 refinement pass.** The baked LOD 1 cells have 25–80 m² of crack per
+  cell (2,182 m² over the 49) and about a fifth of each cell floats > 5 cm (p99.9 0.25–4.9 m); far cells keep today's
+  worker build until then (G2b uses the bake at LOD 0 only).
+- **Open in ground v2:** raised fills 1–3 m above the bake around Oosterdok / Prins Hendrikkade (cell 0_0) need a
   ride look; G2c (decks, caps, cuts, portals as partition constraints, retire `clipMeshAtCuts` and lids) waits on the
   crossing records; G2d (default on) waits on David's ride, keep `?groundV2=0` a week after.
 - **Census (0-A):** `docs/reports/ground-viaduct-baseline-20261217.md`, `npm run ground:viaducts`. 2,100 dry viaducts:
@@ -73,8 +75,19 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   check gets a pin. Today's city audit: `artifacts/ground-audit/baseline-20261217.json`; the `--named` gate still reads
   the 2026-11-10 baseline and no longer finds the named places in the top 50 (earlier fixes removed them): retire it
   or move the gate to the census.
-- **In flight:** 0-B1 (floor caps in build-ground-height, `?dryWayDecks=registered`, `check:viaducts`) and 0-B2
-  (crossing records in census order, each read against orthophoto and panorama).
+- **Registered decks (0-B1, on main behind `?dryWayDecks=registered`, default byte-identical):** a bridge way over
+  land inside a reviewed record's deck becomes a deck with its road, paint and railings, heights from the record's
+  gradeSides (AHN surface for chains over `GRADE_CHAIN_MAX_M` 150 m). `npm run check:viaducts` (in the gate) measures
+  every record: default 0/28 pass, registered 16/28; the 12 failing are in `check-viaducts.known.json` with reasons
+  (Kranenbergpad south abutment step 2.27 m, Overschiestraat and Changiweg ramps not bridge-tagged in OSM, Vlaardingenlaan
+  saddle/clearance, Carrascoplein, Orlyplein deck-end steps, Ringweg-West fly-over road at 58/127 stations, Europaboulevard
+  saddle 1.69 m, Henk Sneevlietweg slips, two records without `streetUnder`). Floor caps lower the relief only
+  (`capRecordFloors`); the capped extract is **staged** (`artifacts/own-ground/staging/ground-height-v1-caps`, 14 tiles,
+  32,397 samples lowered, max 7.73 m Europaboulevard). Publishing it changes the default (roads drawn on the relief over
+  a deck drop into the passage unless registered decks are on): ship it together with the registered default, after
+  David's ride. Open questions for David: ways without OSM bridge tags (a way list in the record?), multi-record roads.
+- **In flight:** 0-B2 crossing records in bulk (auto-drafted from BGT/AHN/OSM, auto-checked, provenance `auto`, failures
+  and a 5 % spot sample read against orthophoto and panorama).
 - **Pre-existing red on main (not Lane 0):** `check:ground-spots` 434f9ae2 Korte Prinsengracht "pin is live";
   `check:rail-street` frans-de-wollant-tram; `check:rail-joins`; `check:whats-new-images` window-recess before frames.
 
