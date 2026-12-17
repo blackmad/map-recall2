@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Viaduct edges, three red checks, ground v2 abutments (2026-12-17)
+
+- Registered decks (`?dryWayDecks=registered`, default unchanged): bridge-tag-independent decks, tapered floor caps,
+  ramps only onto approaches, several street levels under one record (`streetsUnder`). The 16 Jan van Galenstraat edge
+  places all have fewer faults; Overschiestraat now passes. check:viaducts ratchets edge faults per record.
+- `check:ground-spots` (Korte Prinsengracht 434f9ae2), `check:rail-street` (Frans de Wollant tram) and the Centraal part
+  of `check:rail-joins` are green again; 13 rail joins remain (Haarlemmer Houttuinen floor vs ramp, two road-over-track
+  deck ends).
+- Ground v2 (`?groundV2=1`, default off): no baked triangles near decks, cuts, caps or the cell edge; the flag no longer
+  turns floor caps on. The five abutment regressions in the frames are gone.
+
 ## CI on main: stale bundles and a freshness check (2026-12-17)
 
 - 15 committed bundles no longer matched their sources, among them building-tiles and own-ground game/worker, whose
