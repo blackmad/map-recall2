@@ -42,6 +42,7 @@ import { memberRow, sameNameNeighbours, shopSpanNameOn } from '../../src/canalRe
 import { routingWaySegments, type RoutingWay } from '../../src/canalRecall/routingWayParts.ts';
 import { CACHE, nodes, LAT0, KX, KY, local, grid, streets, walls, facing, open, near, bagUses, bagKey, namedSegs, lngLatOf, type Building, type Node } from './city.ts';
 import { foldBoards } from './fold-boards.ts';
+import { restoreStaleness } from '../../src/canalRecall/shopExtractStage.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const STAGING = 'data/retail-ground/shop-templates.json', PUBLISHED = 'public/data/extracts/amsterdam/shop-templates.json';
@@ -572,6 +573,15 @@ const fsqOther = fsqHeld.filter(f => f.other);
 console.log(`fsq on a held pand: ${fsqHeld.length} (${fsqOther.length} at another BAG address unit, offered to template-units.ts; ${fsqHeld.length - fsqOther.length} the same unit, dropped)`);
 fs.writeFileSync('data/retail-ground/fsq-held.json', JSON.stringify({ note: 'build-templates.ts: FSQ adds whose pand another business holds; other = their address names another BAG unit (retailFsqUnits.ts otherAddressUnit), seated by template-units.ts', rows: fsqHeld }, null, 1));
 if (process.env.TEMPLATE_UNITS_BUILD !== '0') (await import('./template-units.ts')).patchUnits({ fsq: fsqOther.map(f => ({ id: f.id, name: f.name, at: f.at, t: f.t, pand: `NL.IMBAG.Pand.${f.pand}`, fsq: true as const })) });
+// Lane shopdata-20261217: the staleness maps (staleness.ts --stage) ride along. This build writes the stage from scratch,
+// so without this a rebuild dropped `stale` / `staleSure` / `gapSure` and the published extract drew no swap at all
+// (notes 2d5109da, 9d0e94b4, ed8e0628, 4c8f913e). Re-run staleness.ts after a build whose rows moved.
+if (fs.existsSync('data/retail-ground/staleness.json')) {
+  const staged = JSON.parse(fs.readFileSync(STAGING, 'utf8'));
+  const carried = restoreStaleness(staged, JSON.parse(fs.readFileSync('data/retail-ground/staleness.json', 'utf8')));
+  fs.writeFileSync(STAGING, JSON.stringify(staged));
+  console.log(`staleness maps carried forward: ${JSON.stringify(carried)}`);
+}
 if (process.argv.includes('--publish')) { fs.copyFileSync(STAGING, PUBLISHED); console.log(`published -> ${PUBLISHED}`); }
 
 function edgeDistM(ring: [number, number][], x: number, y: number): number {
