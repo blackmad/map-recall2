@@ -129,6 +129,13 @@ export interface CrossingRecord {
      * stays open over its whole length, as inferred.
      */
     covered?: boolean;
+    /**
+     * The record's heights.streetsUnder levels stay in the record but are left out of the runtime (runtimeOf): the
+     * reason, who holds it and since when (e.g. `david-2026-12-17 level steps`). The street level is then streetUnder
+     * alone (none without it). Lane viaduct-draw 2026-12-17: four hand records whose levels drew kerb-height steps
+     * under the deck that tore the draped ground into slivers, held until David decides drawn or smoothed.
+     */
+    levelsHeld?: string;
   };
   evidence: {
     /** Source descriptions with ids (BGT, OSM, AHN requests). */
@@ -210,6 +217,7 @@ export function validateRecord(r: CrossingRecord): string[] {
     else if ((cw.add ?? []).some(n => (cw.drop ?? []).includes(n))) e.push(`${r.id}: game.carriedWays lists a way in both add and drop`);
     if (!r.plan.decks.some(d => d.carries === 'road' || d.carries === 'motorway' || d.carries === 'cycle' || d.carries === 'foot')) e.push(`${r.id}: game.carriedWays on a record without a road deck`);
   }
+  if (r.game?.levelsHeld !== undefined && (typeof r.game.levelsHeld !== 'string' || !r.game.levelsHeld.trim() || !r.heights.streetsUnder?.length)) e.push(`${r.id}: game.levelsHeld needs a reason and heights.streetsUnder to hold`);
   if (r.game?.covered && (r.kind !== 'road-under' || (r.plan.portals?.length ?? 0) < 2)) e.push(`${r.id}: game.covered needs a road-under record with two portals`);
   if (r.review && (r.review.by !== 'auto' || !r.review.checks?.length || !/^\d{4}-\d{2}-\d{2}$/.test(r.review.at))) e.push(`${r.id}: review must be { by: 'auto', checks: [...], at: YYYY-MM-DD }`);
   if (r.review && r.reviewed) e.push(`${r.id}: reviewed by eye and auto at once (drop review)`);
@@ -296,7 +304,7 @@ export function runtimeOf(records: readonly CrossingRecord[]): CrossingRuntimeFi
       const h = r.heights, pl = r.plan;
       const heights: CrossingRuntime['heights'] = {
         ...(h.streetUnder !== undefined ? { streetUnder: rh(h.streetUnder) } : {}),
-        ...(h.streetsUnder?.length ? { streetsUnder: mergeStreetsUnder(h.streetsUnder).map(su => ({ ring: rr(su.ring), nap: rh(su.nap) || 0 })) } : {}),
+        ...(h.streetsUnder?.length && !r.game?.levelsHeld ? { streetsUnder: mergeStreetsUnder(h.streetsUnder).map(su => ({ ring: rr(su.ring), nap: rh(su.nap) || 0 })) } : {}),
         ...(h.soffit !== undefined ? { soffit: rh(h.soffit) } : {}),
         ...(h.soffitEstimated ? { soffitEstimated: true } : {}),
         ...(h.deckTop !== undefined ? { deckTop: rh(h.deckTop) } : {}),

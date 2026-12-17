@@ -6,7 +6,7 @@ import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { capRecordFloors, capViaductFloor, RAIL_VIADUCTS } from './railViaducts';
-import { allFloorCaps, CAP_ACROSS_M, CAP_GAP_M, CAP_GRADE, capGroups, cappedRelief, floorCapsNear, reliefCapIndex, taperedCapIndex, underFloorCap } from './groundV2Caps';
+import { allFloorCaps, CAP_ACROSS_DEPTH_M, CAP_GAP_M, CAP_GRADE, capGroups, cappedRelief, floorCapsNear, reliefCapIndex, taperedCapIndex, underFloorCap } from './groundV2Caps';
 import { CROSSINGS, floorCaps, insideRing, type LngLat } from './crossings';
 import { CARRIED_DECK_TOL_M, CARRIED_GAP_M, CARRIED_LIFT_M, carriedStretches, claimSpan, cutWaterDeckAt, GRADE_CHAIN_MAX_M, gradeTarget, registeredDeckAt, registeredDeckProfile, registeredRoadDecks, RING_REACH_MAX_M, slicePolyline, type CarriedCandidate, type RegisteredDeck, waterDeckUnder } from './registeredDecks';
 import { sealTJunctions } from './tjSeal';
@@ -334,16 +334,16 @@ test('GroundStore: the untagged A10 over the Overschiestraat is carried (levels)
   assert.ok(on.surface.relief(ax, ay) <= streetZ + 1e-9);
 });
 
-test('capGroups across: records whose rings touch taper as one region, records CAP_GAP_M apart stay apart', () => {
-  // Two records, x 0..20 (z −1) and 20..40 (z 0.5), and a third 6 m off (inside CAP_GAP_M, outside CAP_ACROSS_M).
+test('capGroups across: records whose rings overlap taper as one region; rings that only touch, or lie CAP_GAP_M apart, stay apart', () => {
+  // a x 0..20 (z −1) and b 19..40 (z 0.5) overlap by 1 m; c 40..60 shares b's side; d 66..80 lies 6 m off.
   const box = (r: Vec2[]) => [Math.min(...r.map(p => p[0])), Math.min(...r.map(p => p[1])), Math.max(...r.map(p => p[0])), Math.max(...r.map(p => p[1]))] as [number, number, number, number];
-  const a = square(0, 0, 20, 60), b = square(20, 0, 40, 60), c = square(46, 0, 60, 60);
-  const caps = [{ id: 'a', ring: a, box: box(a), z: -1 }, { id: 'b', ring: b, box: box(b), z: 0.5 }, { id: 'c', ring: c, box: box(c), z: 0 }];
-  assert.equal(capGroups(caps).length, 3, 'per record by default');
+  const a = square(0, 0, 20, 60), b = square(19, 0, 40, 60), c = square(40, 0, 60, 60), d = square(66, 0, 80, 60);
+  const caps = [{ id: 'a', ring: a, box: box(a), z: -1 }, { id: 'b', ring: b, box: box(b), z: 0.5 }, { id: 'c', ring: c, box: box(c), z: 0 }, { id: 'd', ring: d, box: box(d), z: 0 }];
+  assert.equal(capGroups(caps).length, 4, 'per record by default');
   const g = capGroups(caps, CAP_GAP_M, true);
-  assert.equal(g.length, 2, `a and b meet (${CAP_ACROSS_M} m), c does not`);
-  assert.ok(CAP_ACROSS_M < 6 && 6 < CAP_GAP_M);
-  // The shared side x 20 is no edge: a's relief beside b is not tapered up towards b's embankment.
+  assert.equal(g.length, 3, `a and b overlap (>= ${CAP_ACROSS_DEPTH_M} m); c only touches b; d is apart`);
+  assert.ok(CAP_ACROSS_DEPTH_M < 1 && 6 < CAP_GAP_M);
+  // The overlap is no edge: a's relief beside b is not tapered up towards b's embankment.
   const ab = g.find(q => q.rings.length === 2)!;
   assert.ok(ab.edges.every(e => !(Math.abs(e.ax - 20) < 1e-9 && Math.abs(e.bx - 20) < 1e-9)));
   // Each ring keeps its own level.

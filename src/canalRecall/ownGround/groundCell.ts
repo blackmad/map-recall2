@@ -1104,7 +1104,10 @@ export const PARK_RANK: Partial<Record<GroundLayer, number>> = { lawn: 1.2, gard
 /** An OSM green fill with no road polygon within this of its outline is a courtyard (drawn as `garden`). */
 export const COURTYARD_ROAD_M = 3;
 /** The layers tjSeal seals: the ground surfaces (groundAudit.ts SURFACE_RANK) less the land grid, the rail bed and the deck top. */
-const SEALED_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['bare', 'sand', 'garden', 'shrub', 'bark', 'bed', 'lawn', 'park', 'wood', 'parkGravel', 'parkPath', 'square', 'parking', 'gravel', 'paving', 'klinker', 'brick', 'asphalt', 'cycle', 'turf', 'clay']);
+// The ground layers the T-junction seal runs on: the green and bare ground and the cycle paths, where the pale scratch
+// lines along deck sides showed (Jan van Galenstraat: park, garden, cycle). The paved layers stay as built: sealing them
+// made coincident faces (Carrascoplein +12 m2 z-fight) for no visible crack.
+const SEALED_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['bare', 'sand', 'garden', 'shrub', 'bark', 'bed', 'lawn', 'park', 'wood', 'turf', 'clay', 'cycle']);
 
 export const DRAW_RANK: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, paint: 4, tram: 5, ballast: 3, track: 3, turf: 3.5, clay: 3.5 };
 /** Mask channel that cuts a layer (gameGround.ts CUT): 0 = R (water), 1 = G (water minus decks). */

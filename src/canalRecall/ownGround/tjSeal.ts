@@ -15,6 +15,12 @@ import type { MeshArrays } from './drape.js';
 
 /** A vertex this close to a boundary edge's line lies on it, metres (groundAudit.ts AUDIT.tJoinM). */
 export const SEAL_ON_EDGE_M = 0.03;
+/**
+ * A T-vertex moves at most this to its edge, metres: the cracks are centimetres (Jan van Galenstraat band, worst 0.12);
+ * a larger gap is a step the drape meant (a kerb, a deck wall), and snapping it poked one layer through another
+ * (Carrascoplein +8 m2 poke).
+ */
+export const SEAL_MAX_DZ_M = 0.15;
 /** Points this close to an edge's ends (as a share of its length) are its ends. */
 const END_T = 0.01;
 
@@ -39,7 +45,11 @@ export function sealTJunctions(m: MeshArrays, stats?: SealStats, fan = false): M
     const pts = onEdge(a, b);
     if (!pts.length) continue;
     if (stats) { stats.edges++; stats.points += pts.length; }
-    for (const p of pts) if (!z.has(p.r)) z.set(p.r, P[u * 3 + 2] + (P[v * 3 + 2] - P[u * 3 + 2]) * p.t);
+    for (const p of pts) {
+      if (z.has(p.r)) continue;
+      const q = P[u * 3 + 2] + (P[v * 3 + 2] - P[u * 3 + 2]) * p.t;
+      if (Math.abs(q - P[rep[p.r] * 3 + 2]) <= SEAL_MAX_DZ_M) z.set(p.r, q);
+    }
   }
   if (!z.size) return m;
   const positions = P.slice();

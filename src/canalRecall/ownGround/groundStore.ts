@@ -1262,7 +1262,10 @@ export class GroundStore {
           // cap's level. Hole windows around the streets crossing alone left the ground polygons between them lifted onto
           // the deck: the street under drawn at the deck's level (clearance 0), a ground polygon 0.1 m over the deck-level
           // one (end steps). holeCarry below keeps the deck's own approach road lifted where the survey carries it on.
-          if (profile.overFlat || profile.registered) profile.under = [...(profile.under ?? []), ...profile.wayEnds].sort((a, b) => a[0] - b[0]);
+          // Only with a measured street level (heights.streetUnder): without one there is no cap to lay that ground at,
+          // and the whole-stretch hole only doubled the carried road on its deck top (A10 Coen junction, its levels held:
+          // asphalt/deckTop z-fight 36 m2, edge faults 381 → 423); the windows stay.
+          if (profile.overFlat || (profile.registered && this.registeredDecks.some(d => d.id === profile.registered && d.streetZ !== undefined))) profile.under = [...(profile.under ?? []), ...profile.wayEnds].sort((a, b) => a[0] - b[0]);
           else { const w = wayEndWindows(profile.wayEnds, holeCrossStations(profile, crossersIn(profile.bbox))); if (w.length) profile.under = [...(profile.under ?? []), ...w].sort((a, b) => a[0] - b[0]); }
         }
         if (stepSurvey) await pace('waydecks-survey-ends');

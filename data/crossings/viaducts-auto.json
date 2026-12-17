@@ -2677,13 +2677,9 @@
     "panoramas": [
      "recording_2025-06-17_09-10-34_00538 (2025-06-17, heading 211)"
     ],
-    "notes": "Reader: Rail deck over Oosterdokskade and the footway east of Centraal (panorama: under the deck by the glass office). Kept piece 1 only; piece 2 lies over the Oosterdok water. The end step (3.3 m) is AHN at the deck's water end. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.98, over-land 0.07, road-on-deck 0.9, street-level 0.52, saddle-after-cap 0.14, clearance 3.71, end-step 3.28, grade-sides 0.12, rail-axis 83.1."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 242 m2 > 228.3 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 (claude-opus-5-5) on 2026-12-17 (verdict corrected); re-admit once the reading is under its ceiling. Reader: Rail deck over Oosterdokskade and the footway east of Centraal (panorama: under the deck by the glass office). Kept piece 1 only; piece 2 lies over the Oosterdok water. The end step (3.3 m) is AHN at the deck's water end. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.98, over-land 0.07, road-on-deck 0.9, street-level 0.52, saddle-after-cap 0.14, clearance 3.71, end-step 3.28, grade-sides 0.12, rail-axis 83.1."
    },
-   "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
-    "on": "2026-12-17",
-    "verdict": "corrected"
-   }
+   "reviewed": null
   },
   {
    "id": "auto-oosterdoksdraaibrug-724-660",
@@ -5282,13 +5278,9 @@
     "panoramas": [
      "recording_2025-06-16_09-52-43_01946 (2025-06-16, heading 117)"
     ],
-    "notes": "Reader: Tram on the De Ruijterkade/Piet Heinkade viaduct over De Ruijterkade and a footway (panorama: under the concrete deck on round columns). Kept piece 1; piece 2 is over the Oosterdok inlet. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.04, road-on-deck 0.8, street-level 1.12, saddle-after-cap 0.03, clearance 3.81, end-step 0.08, grade-sides 1.88, layer-agrees w1492255106 layer=1 at 1.25 beside a 6.06 deck, not rising (1.15 15 m off), rail-axis 99.1."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 431.4 m2 > 390.5 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 (claude-opus-5-5) on 2026-12-17 (verdict corrected); re-admit once the reading is under its ceiling. Reader: Tram on the De Ruijterkade/Piet Heinkade viaduct over De Ruijterkade and a footway (panorama: under the concrete deck on round columns). Kept piece 1; piece 2 is over the Oosterdok inlet. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.04, road-on-deck 0.8, street-level 1.12, saddle-after-cap 0.03, clearance 3.81, end-step 0.08, grade-sides 1.88, layer-agrees w1492255106 layer=1 at 1.25 beside a 6.06 deck, not rising (1.15 15 m off), rail-axis 99.1."
    },
-   "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
-    "on": "2026-12-17",
-    "verdict": "corrected"
-   }
+   "reviewed": null
   },
   {
    "id": "auto-rail-1258-1837",
@@ -10417,13 +10409,9 @@
     "panoramas": [
      "recording_2025-06-20_09-22-37_00791 (2025-06-20, heading 249)"
     ],
-    "notes": "Reader: Rail viaduct over Beukenweg (panorama: under the concrete deck). The 0.55 m end step is the abutment on AHN. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.95, over-land 0, road-on-deck 1, street-level 0.54, saddle-after-cap 0.15, clearance 3.89, end-step 0.55, grade-sides 0.08, rail-axis 65.1."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 146.1 m2 > 133.4 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 (claude-opus-5-5) on 2026-12-17 (verdict confirmed); re-admit once the reading is under its ceiling. Reader: Rail viaduct over Beukenweg (panorama: under the concrete deck). The 0.55 m end step is the abutment on AHN. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.95, over-land 0, road-on-deck 1, street-level 0.54, saddle-after-cap 0.15, clearance 3.89, end-step 0.55, grade-sides 0.08, rail-axis 65.1."
    },
-   "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
-    "on": "2026-12-17",
-    "verdict": "confirmed"
-   }
+   "reviewed": null
   },
   {
    "id": "auto-rail-2197-222",
@@ -37976,13 +37964,9 @@
     "panoramas": [
      "recording_2025-09-02_13-14-23_00119 (2025-09-02, heading 215)"
     ],
-    "notes": "Reader: SPOT agrees: the rail viaduct over Haarlemmerweg (panorama: the tall columns). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.16, saddle-after-cap 0.04, clearance 6.63, end-step 0.02, grade-sides 0.31, rail-axis 172.3."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 203.5 m2 > 180 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 (claude-opus-5-5) on 2026-12-17 (verdict confirmed); re-admit once the reading is under its ceiling. Reader: SPOT agrees: the rail viaduct over Haarlemmerweg (panorama: the tall columns). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.16, saddle-after-cap 0.04, clearance 6.63, end-step 0.02, grade-sides 0.31, rail-axis 172.3."
    },
-   "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
-    "on": "2026-12-17",
-    "verdict": "confirmed"
-   }
+   "reviewed": null
   },
   {
    "id": "auto-motorway-link-layer-1-3877-1517",

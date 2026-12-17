@@ -131,7 +131,13 @@ export const CAP_GAP_M = 8;
  * capGroups `across`: two records' rings this close are one region, metres. Overlap or touch only: merging records 8 m
  * apart (CAP_GAP_M) let one's embankment taper into the other's ring (the Vlaardingenlaan slip's relief 0.57 m up).
  */
-export const CAP_ACROSS_M = 0.5;
+/**
+ * capGroups `across`: a vertex of one record's ring at least this deep inside another's merges the two, metres. An
+ * overlap (paired carriageway drafts drawn over each other), not a shared side or a near miss: merging rings that only
+ * touch let one record's taper reach into the other (Planciusstraat +8 m2 edge faults at 0.5 m touch); 0.3 m keeps the
+ * Ringweg-West and Nieuwe Leeuwarderweg pairs' saddles closed.
+ */
+export const CAP_ACROSS_DEPTH_M = 0.3;
 /** The highest rise an edge's taper reaches in from, metres (reach = this / CAP_GRADE). */
 export const CAP_TAPER_MAX_M = 10;
 
@@ -144,11 +150,14 @@ function zAt(g: CapGroup, x: number, y: number): number {
   return g.z;
 }
 
-/** Do two caps' rings overlap or come within `gapM` of each other? */
-function capsMeet(a: FloorCap, b: FloorCap, gapM: number): boolean {
-  if (a.box[0] > b.box[2] + gapM || b.box[0] > a.box[2] + gapM || a.box[1] > b.box[3] + gapM || b.box[1] > a.box[3] + gapM) return false;
-  for (const [x, y] of a.ring) if (pointInRingCap(b.ring, x, y) || nearestOnRing(b.ring, x, y).d <= gapM) return true;
-  for (const [x, y] of b.ring) if (pointInRingCap(a.ring, x, y) || nearestOnRing(a.ring, x, y).d <= gapM) return true;
+/** Does a point of either ring (its vertices and every metre along its sides) lie at least `depth` inside the other (an overlap, not a shared side)? */
+function capsOverlap(a: FloorCap, b: FloorCap, depth: number): boolean {
+  if (a.box[0] > b.box[2] || b.box[0] > a.box[2] || a.box[1] > b.box[3] || b.box[1] > a.box[3]) return false;
+  const deep = (q: FloorCap, x: number, y: number) => x >= q.box[0] && x <= q.box[2] && y >= q.box[1] && y <= q.box[3] && pointInRingCap(q.ring, x, y) && nearestOnRing(q.ring, x, y).d >= depth;
+  for (const [p, q] of [[a, b], [b, a]] as const) for (let i = 0, j = p.ring.length - 1; i < p.ring.length; j = i++) {
+    const [ax, ay] = p.ring[j], [bx, by] = p.ring[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay)));
+    for (let k = 0; k < n; k++) if (deep(q, ax + (bx - ax) * k / n, ay + (by - ay) * k / n)) return true;
+  }
   return false;
 }
 
@@ -164,7 +173,7 @@ function nearestOnRing(ring: readonly Vec2[], x: number, y: number): { d: number
 
 /**
  * The caps grouped per record, with the region's boundary edges (CAP_GAP_M; pieces of 0.5 m merged into runs).
- * `across` (lane viaduct-draw 2026-12-17): records whose rings overlap or touch (CAP_ACROSS_M) form one group
+ * `across` (lane viaduct-draw 2026-12-17): records whose rings overlap (CAP_ACROSS_DEPTH_M) form one group
  * (the two carriageways of a ring road drafted as two records): an edge of one record's ring inside or facing the other's
  * is no edge, so the taper never reads the raw relief under the other's deck (the AHN saddle, up to 5 m: every saddle
  * failure of the drafts held out of the runtime sat where two records' rings overlap), and the gap between them is capped.
@@ -178,7 +187,7 @@ export function capGroups(caps: readonly FloorCap[], gapM = CAP_GAP_M, across = 
     const ids = [...byId.keys()], root = ids.map((_, i) => i), find = (i: number): number => (root[i] === i ? i : (root[i] = find(root[i])));
     for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
       if (find(i) === find(j)) continue;
-      if (byId.get(ids[i])!.some(a => byId.get(ids[j])!.some(b => capsMeet(a, b, CAP_ACROSS_M)))) root[find(j)] = find(i);
+      if (byId.get(ids[i])!.some(a => byId.get(ids[j])!.some(b => capsOverlap(a, b, CAP_ACROSS_DEPTH_M)))) root[find(j)] = find(i);
     }
     const merged = new Map<string, FloorCap[]>();
     for (let i = 0; i < ids.length; i++) { const r = ids[find(i)]; (merged.get(r) ?? merged.set(r, []).get(r)!).push(...byId.get(ids[i])!); if (r !== ids[i]) (levelsOf.get(r) ?? levelsOf.set(r, []).get(r)!).push(...(levelsOf.get(ids[i]) ?? [])); }

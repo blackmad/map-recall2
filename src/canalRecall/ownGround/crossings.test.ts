@@ -105,6 +105,27 @@ test('heights.streetsUnder: one level per ground polygon under the deck, validat
   assert.ok(!('streetsUnder' in runtimeOf([base]).records[0].heights));
 });
 
+test('game.levelsHeld: the streetsUnder levels stay in the record, out of the runtime; validated (lane viaduct-draw 2026-12-17)', () => {
+  const base = record();
+  const sq: LngLat[] = [[4.9, 52.37], [4.9001, 52.37], [4.9001, 52.3701], [4.9, 52.3701]];
+  const su = { ring: sq, nap: -0.3, source: 'BGT wegdeel G0363.x' };
+  const held = record({ heights: { ...base.heights, streetsUnder: [su] }, game: { levelsHeld: 'david-2026-12-17 level steps' } });
+  assert.deepEqual(validateRecord(held), []);
+  const rt = runtimeOf([held]).records[0];
+  assert.ok(!('streetsUnder' in rt.heights), 'held: no levels in the runtime');
+  assert.equal(rt.heights.streetUnder, base.heights.streetUnder, 'streetUnder stays');
+  assert.equal(held.heights.streetsUnder?.length, 1, 'the record keeps its data');
+  assert.match(validateRecord(record({ game: { levelsHeld: 'x' } })).join(), /levelsHeld/, 'nothing to hold');
+  assert.match(validateRecord(record({ heights: { ...base.heights, streetsUnder: [su] }, game: { levelsHeld: ' ' } })).join(), /levelsHeld/, 'no reason');
+  // The four held hand records: the runtime has no levels for them, their files keep them.
+  const ids = ['jan-van-galenstraat-ring-rail', 'robert-fruinlaan-ring-rail', 'a10-coen-junction-over-rail', 'solitudolaan-rail'];
+  for (const id of ids) {
+    const a = AUTHORED.find(r => r.id === id)!, c = CROSSINGS.find(r => r.id === id)!;
+    assert.ok(a.game?.levelsHeld && a.heights.streetsUnder?.length, `${id}: held in the register`);
+    assert.ok(!c.heights.streetsUnder, `${id}: no levels in the runtime`);
+  }
+});
+
 test('mergeStreetsUnder: touching entries within 0.1 m merge (area-weighted); apart, higher or holed ones stay', () => {
   const sq = (x: number, y: number, w = 1e-4): LngLat[] => [[x, y], [x + w, y], [x + w, y + w], [x, y + w]];
   const a = { ring: sq(4.9, 52.37), nap: 0 }, b = { ring: sq(4.9001, 52.37), nap: 0.08 }, c = { ring: sq(4.9002, 52.37), nap: 0.5 }, far = { ring: sq(4.91, 52.37), nap: 0.02 };
