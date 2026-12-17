@@ -54,12 +54,8 @@
        1,
        1
       ],
-      "shopfront": {
-       "colour": "black",
-       "fascia": false,
-       "entrance": "none",
-       "stallriser": "low",
-       "glazing": "single",
+      "retailSlot": {
+       "paint": "black",
        "awning": {
         "style": "rigid",
         "colour": "#4a4a3c",
@@ -127,12 +123,8 @@
      "windows": "casement-small-panes"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "none",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#4a4a3c",
@@ -188,12 +180,8 @@
      "windows": "casement-small-panes"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "none",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#4a4a3c",
@@ -241,12 +229,8 @@
      "windows": "casement-small-panes"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "none",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#4a4a3c",
@@ -301,12 +285,8 @@
      "windows": "casement-small-panes"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "none",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#4a4a3c",
@@ -354,12 +334,8 @@
      "windows": "casement-small-panes"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "none",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#4a4a3c",
@@ -480,12 +456,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": false,
-       "entrance": "none",
-       "stallriser": "low",
-       "glazing": "single",
+      "retailSlot": {
+       "paint": "black",
        "awning": {
         "style": "rigid",
         "colour": "#4a4a3c",
