@@ -26,6 +26,7 @@
 //
 // Heights are NAP metres (scene z = NAP − the relief's sceneDatumNAP). Coordinates are WGS84 [lng, lat].
 
+import polygonClipping, { type Polygon } from 'polygon-clipping';
 import type { Vec2 } from './surface.js';
 import { cutBox, type Cut } from './tunnels.js';
 import type { RailSpan } from './railSpans.js';
@@ -235,7 +236,8 @@ export interface CrossingRuntime {
     abutments?: { line?: LngLat[]; ring?: LngLat[] }[];
     portals?: CrossingPortal[];
   };
-  heights: CrossingRecord['heights'];
+  /** The record's heights; streetsUnder without its sources and with touching entries merged (`mergeStreetsUnder`). */
+  heights: Omit<CrossingRecord['heights'], 'streetsUnder'> & { streetsUnder?: RuntimeStreetUnder[] };
   game?: CrossingRecord['game'];
   reviewed: CrossingRecord['reviewed'] | true;
   /** An auto-checked record (CrossingRecord.review), not read by eye. */
@@ -252,14 +254,41 @@ const rr = (ring: readonly LngLat[]): LngLat[] => {
   return out;
 };
 /** The compact runtime extract of the authored records: reviewed and auto-checked ones only, the fields the game reads, rounded. */
+export interface RuntimeStreetUnder { ring: LngLat[]; nap: number }
+/** Entries whose levels lie within this of each other and whose rings touch merge into one in the runtime. */
+export const STREETS_MERGE_M = 0.1;
+const ringArea = (r: readonly LngLat[]) => { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a / 2); };
+/**
+ * The runtime's streetsUnder for one record: touching entries (their union one polygon without holes) whose levels
+ * all lie within STREETS_MERGE_M merge into one, at the area-weighted mean level. Greedy, largest first; an entry
+ * that would widen a group past the limit or open a hole in it stays apart. Sources are left to the register.
+ */
+export function mergeStreetsUnder(entries: readonly { ring: readonly LngLat[]; nap: number }[]): RuntimeStreetUnder[] {
+  const items = entries.map(e => ({ ring: e.ring.map(p => [p[0], p[1]] as LngLat), nap: e.nap, area: ringArea(e.ring) })).sort((a, b) => b.area - a.area);
+  const groups: { ring: LngLat[]; lo: number; hi: number; sum: number; area: number }[] = [];
+  for (const it of items) {
+    let merged = false;
+    for (const g of groups) {
+      const lo = Math.min(g.lo, it.nap), hi = Math.max(g.hi, it.nap);
+      if (hi - lo > STREETS_MERGE_M + 1e-9) continue;
+      let u: ReturnType<typeof polygonClipping.union>;
+      try { u = polygonClipping.union([[...g.ring, g.ring[0]]] as Polygon, [[...it.ring, it.ring[0]]] as Polygon); } catch { continue; }
+      if (u.length !== 1 || u[0].length !== 1) continue;
+      g.ring = u[0][0].slice(0, -1) as LngLat[]; g.lo = lo; g.hi = hi; g.sum += it.nap * it.area; g.area += it.area; merged = true; break;
+    }
+    if (!merged) groups.push({ ring: it.ring, lo: it.nap, hi: it.nap, sum: it.nap * it.area, area: it.area });
+  }
+  return groups.map(g => ({ ring: g.ring, nap: g.area > 0 ? g.sum / g.area : g.lo }));
+}
+
 export function runtimeOf(records: readonly CrossingRecord[]): CrossingRuntimeFile {
   return {
     version: 1,
     records: records.filter(r => r.reviewed || r.review?.by === 'auto').map(r => {
       const h = r.heights, pl = r.plan;
-      const heights: CrossingRecord['heights'] = {
+      const heights: CrossingRuntime['heights'] = {
         ...(h.streetUnder !== undefined ? { streetUnder: rh(h.streetUnder) } : {}),
-        ...(h.streetsUnder?.length ? { streetsUnder: h.streetsUnder.map(su => ({ ring: rr(su.ring), nap: rh(su.nap), source: su.source })) } : {}),
+        ...(h.streetsUnder?.length ? { streetsUnder: mergeStreetsUnder(h.streetsUnder).map(su => ({ ring: rr(su.ring), nap: rh(su.nap) || 0 })) } : {}),
         ...(h.soffit !== undefined ? { soffit: rh(h.soffit) } : {}),
         ...(h.soffitEstimated ? { soffitEstimated: true } : {}),
         ...(h.deckTop !== undefined ? { deckTop: rh(h.deckTop) } : {}),

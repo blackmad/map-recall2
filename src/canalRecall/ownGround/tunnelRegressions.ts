@@ -147,7 +147,7 @@ export const TUNNEL_SITES: readonly TunnelSite[] = [
   },
   {
     id: 'cycleway-168978409',
-    label: 'Cycle tunnel under the rail embankment by the Postjesweg (way 168978409)',
+    label: 'Cycle tunnel under the Jan van Galenstraat embankment, east of the A10 West junction (way 168978409)',
     at: [4.84316, 52.37219],
     expect: { kind: 'slot', floorBelowReliefM: 2, rideMaxClimbM: 0.5, ride: [[4.843142, 52.371923], [4.843171, 52.372459]] },
   },

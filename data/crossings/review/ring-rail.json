@@ -163,8 +163,11 @@
     "rail-under-radarweg-4327-2114",
     "rail-under-orlyplein-4256-2129"
    ],
-   "verdict": "confirmed",
-   "notes": "Ortho: the Radarweg and Orlyplein road decks cross the station tracks west of Sloterdijk; panorama 02888 shows the station hall and the deck edge. Kind road-over-rail."
+   "verdict": "corrected",
+   "notes": "Ortho: the Radarweg and Orlyplein road decks cross the station tracks west of Sloterdijk; panorama 02888 shows the station hall and the deck edge. Kind road-over-rail. Corrected 2026-12-17 (lane 0-B2): streetUnder 2.17 was the platforms; the record's passage is the railway, whose bed reads -0.2..-0.4 in AHN dtm west of the deck (52.3891-52.3893, 4.8340-4.8350), so streetUnder -0.3.",
+   "heights": {
+    "streetUnder": -0.3
+   }
   },
   {
    "id": "dirk-deutekompad-ring-rail",
