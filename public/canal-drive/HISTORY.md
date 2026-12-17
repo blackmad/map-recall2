@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## TODO board trimmed (2026-12-17)
+
+- `TODO.md` had grown to 5,100 lines, most of it boards from October and mid-November that later plans
+  overtook. Every section older than 2026-11-27 moved verbatim to `TODO-archive-20261217.md` (not re-verified
+  item by item; `TODO.md` ends with an index of what moved). The board is now about 900 lines.
+- Decided the same day: return-wall fallback gain is anchor-only (round 54's 16 unanchored reads stay held), the
+  health-practices layer is BAG health-care units joined with OSM/FSQ by address, and
+  `lane/heije-high-streets-20261214` was already on main as cherry-picks.
+
 ## High-detail 3D overhaul of bespoke houseboats & Woonbootmuseum (2026-12-14)
 
 - **Shared maritime geometry kit (`scripts/landmarks/houseboat-kit.ts`).** Added `fitBoatFrame` using `fitRect(closed, 720)` + `houseboatHullProfile` bow-taper detection to eliminate 13°–30° diagonal-axis skew on rectangular arks and wide barges; added watertight `buildLoftedShipHull` (Chaikin + arc-length resampled 84–96 station hulls and synthetic cruiser-stern ship plans at `y = 0` waterline, closed boot-topping/sheer sleeves, rubbing strakes, weather deck, bulwarks and cap rail) and `buildPontoonArkBase` (ribbed concrete caisson pontoon, corner fenders, cantilevered timber planked `omloop`, twin bollards and railed gangplank), plus 3D framed windows/doors/portholes, pitched & cambered roofs, Dutch skylights (`koekoeken`), stanchion railings, wheelhouses, windlasses, 3D block signage, open steel lattice towers, and a sculpted 1959 Buick Electra 225.
