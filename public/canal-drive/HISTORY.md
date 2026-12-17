@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Satellite-dish extra retired (2026-12-17)
+
+- David: "what's this white artifact?" A flat white plate stood in front of a first-floor window above Broodjeszaak
+  Polat, Pieter Calandlaan (pand 0363100012124357, 1961 postwar block; pose eye 4.829245,52.356264 facing east). It was
+  in the before and after frames of the window-recess note, so not that change.
+- Found by hiding the near chunks one at a time, then the pand's vertex range in `extras:33647/21541`, then replaying
+  that pand's extras in Node with the sink wrapped: `satellite-dishes` (`facadeExtras.ts`, postwar, p 0.3) drew three
+  0.6 m white squares 0.9 m off the wall; keys `sd0..2` hash to nearly the same x (61.94, 62.37, 62.80 m), so they
+  stacked into one 1.5 m plate at z 4.6-5.2 m. Removed outright (house rows: no dice on a described house; nothing
+  read says a flat has dishes), as stair-glass and downpipes were before it.
+- Regression: `singleStoreyExtras.test.ts` asserts the extra is gone and no postwar extra draws a white plate more than
+  0.5 m off the wall. Ground-v2 baked detail cells (`?groundV2=1`, flag off) were baked with the old extras and still
+  hold dishes until their next bake.
+
 ## Loading quips on a steady clock (2026-12-17)
 
 - David: "can we make the opening progress bar have more consistent funny simcity wordings, rather than bunching up at
