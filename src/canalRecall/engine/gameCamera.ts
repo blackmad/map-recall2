@@ -5,10 +5,14 @@
 // back up slowly. Used by the own world view; vector-map.js keeps its copy
 // until P5 (freeze rule: fixes there must land here too).
 
+import { CHASE_CLOSE_PITCH, CHASE_CLOSE_ZOOM } from '../drive/chaseCloseness';
+
 export interface GameCamera {
   x: number; y: number; zoom: number; rotation: number;
   viewMode?: string; introOverview?: number; detached?: boolean; reducedMotion?: boolean;
   targetX?: number; targetY?: number;
+  /** Chase only: 0 (the usual framing) .. 1 (moved in while riding a street), set by the ride (drive/chaseCloseness.ts). */
+  closeness?: number;
 }
 export interface LoaderFrame { _lastCenterLng: number; _lastCenterLat: number; _lastOffsetX: number; _lastOffsetY: number }
 
@@ -63,14 +67,15 @@ export class GameCameraSolver {
     const bearing = camera.rotation * 180 / Math.PI;
     const introFlat = Math.max(0, Math.min(1, camera.introOverview || 0));
     const sight = viewMode === 'chase' && !camera.detached ? deps.landmarkView : null;
-    const target = Math.min(85, deps.pitchForViewMode(viewMode) + (sight ? sight.pitchDeg : 0)) * (1 - introFlat);
+    const close = viewMode === 'chase' && !camera.detached ? Math.max(0, Math.min(1, camera.closeness ?? 0)) * (1 - introFlat) : 0;
+    const target = Math.min(85, deps.pitchForViewMode(viewMode) + (sight ? sight.pitchDeg : 0) + close * CHASE_CLOSE_PITCH) * (1 - introFlat);
     if (this.pitchSmoothed == null || camera.reducedMotion || introFlat > 0) this.pitchSmoothed = target;
     else {
       this.pitchSmoothed += (target - this.pitchSmoothed) * 0.12;
       if (Math.abs(target - this.pitchSmoothed) < 0.15) this.pitchSmoothed = target;
     }
     const pitch = this.pitchSmoothed;
-    const mapZoom = zoom + deps.zoomOffsetForViewMode(viewMode) * (1 - introFlat);
+    const mapZoom = zoom + deps.zoomOffsetForViewMode(viewMode) * (1 - introFlat) + close * CHASE_CLOSE_ZOOM;
     const prev = this.lastCheck;
     const moved = prev ? Math.hypot((lon - prev.center[0]) * mLng, (lat - prev.center[1]) * mLat) : Infinity;
     const turned = prev ? Math.abs(Math.atan2(Math.sin((bearing - prev.bearing) * Math.PI / 180), Math.cos((bearing - prev.bearing) * Math.PI / 180)) * 180 / Math.PI) : Infinity;

@@ -1,6 +1,6 @@
 /**
  * The uppercase kind chip on a landmark card, the arrival card and the
- * neighbourhood postcard ("MUSEUM", "BRIDGE", "NEIGHBORHOOD"), in the
+ * neighbourhood postcard ("MUSEUM", "BRIDGE", "NEIGHBOURHOOD"), in the
  * interface language. A kind the catalog has no word for keeps its raw
  * (English, data-given) spelling in capitals rather than printing a key.
  */

@@ -66,6 +66,8 @@ class GameRouteRuntime {
     this._overlay.callbacks.onLiveChange = () => this._readLiveSettings();
     this._overlay.callbacks.onCloseSettings = () => this._closeUtilityPanels();
     this._overlay.callbacks.onNewRoute = () => this._openRouteSetup();
+    // The arrival card is the overlay's (overlay/ArrivalCard.tsx); its taps run the same actions as ENTER / M / C / E.
+    this._overlay.callbacks.onArrivalAction = (id) => { if (this.state === GameState.FINISHED) this._runFinishTap(id); };
     this._routeFrom = document.getElementById('route-from');
     this._routeTo = document.getElementById('route-to');
     this._settingsPanel = 'settings';

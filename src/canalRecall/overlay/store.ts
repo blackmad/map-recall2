@@ -9,6 +9,7 @@ import {
   type ZoomClamp,
 } from '../game/preferences.ts';
 import type { RoutePoi } from '../game/routeSelection';
+import type { ArrivalCardModel } from '../game/arrivalCard.ts';
 
 export interface AccountState {
   visible: boolean;
@@ -48,6 +49,10 @@ export interface OverlayState {
   /** The tour chosen in setup; '' rides a single route. */
   tourId: string;
   account: AccountState;
+  /** The arrival card while a ride is finished (game/arrivalCard.ts); null otherwise. */
+  arrival: ArrivalCardModel | null;
+  /** Phone layout for the arrival card (44 px targets, no keycaps). */
+  arrivalCompact: boolean;
 }
 
 /**
@@ -83,6 +88,8 @@ export function createOverlayStore(initial: CanalPreferences) {
     tours: [],
     tourId: '',
     account: { ...GUEST_ACCOUNT },
+    arrival: null,
+    arrivalCompact: false,
   };
   const listeners = new Set<() => void>();
   const emit = (): void => {
@@ -137,6 +144,11 @@ export function createOverlayStore(initial: CanalPreferences) {
     },
     setTourId(tourId: string): void {
       state = { ...state, tourId, destinationId: tourId ? '' : state.destinationId };
+      emit();
+    },
+    setArrival(arrival: ArrivalCardModel | null, arrivalCompact = false): void {
+      if (state.arrival === arrival && state.arrivalCompact === arrivalCompact) return;
+      state = { ...state, arrival, arrivalCompact };
       emit();
     },
     setAccount(account: Partial<AccountState>): void {

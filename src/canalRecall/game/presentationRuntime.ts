@@ -83,6 +83,8 @@ import { fitFooterItems, type FooterItem } from './footerFit';
 import { drawKeycapAction } from './keycapAction';
 import { formatRideDistance } from './rideDistance';
 import { remainingRouteDistance } from './routeRemaining';
+import { bendAhead, chaseCloseEnabled, closenessTarget, stepCloseness } from '../drive/chaseCloseness';
+import { arrivalActions, domToCanvasBounds, inkMap, numbersLine, signStrip, type ArrivalCardModel } from './arrivalCard';
 import { drawPauseCard, pauseCardLayout, pauseStatsText, type PauseAction } from './pauseCard';
 
 let steepCapCache: { cap: number | null } | null = null;
@@ -124,6 +126,13 @@ const STEERING_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'
 export interface GamePresentationRuntime extends PresentationHost {}
 
 /** `?fpsZoom=0`: zoom inside the first-person view moves the game zoom (and a plain wheel pans), as before. */
+let chaseCloseOn: boolean | undefined;
+
+/** `?arrivalCard=canvas` keeps the old canvas-drawn arrival card (design rethink 2026-12-17 moved it to the overlay). */
+function arrivalCardOnCanvas(): boolean {
+  try { return new URLSearchParams(globalThis.location?.search ?? '').get('arrivalCard') === 'canvas'; } catch { return false; }
+}
+
 function fpsZoomOn(): boolean {
   try { return new URLSearchParams(globalThis.location?.search ?? '').get('fpsZoom') !== '0'; } catch { return true; }
 }
@@ -915,6 +924,7 @@ export class GamePresentationRuntime {
   }
 
   _renderFrame(): void {
+    if (this.state !== GameState.FINISHED && this._arrivalKey) this._clearArrivalCard();
     this._syncViewportSize();
     const ctx = this.ctx;
     const backingScale = this.viewport?.backingScale || 1;
@@ -993,6 +1003,7 @@ export class GamePresentationRuntime {
     const player = this.player;
     // The ridden path for the share card (G6, src/canalRecall/shareCard.ts).
     if (this.state === GameState.RACING) this._shareTrail = extendShareTrail(this._shareTrail, player, player, this._playerDistancePx());
+    this._updateChaseCloseness(player);
 
     this.hud.setTime(this.raceTime);
     // Only the player's own zoom flashes the badge. The intro flight and the
@@ -1234,6 +1245,9 @@ export class GamePresentationRuntime {
       feedback: free ? '' : feedback,
       restrictionNote,
       tally: free ? this._freeRideTally() : null,
+      // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
+      signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName)
+        ? performance.now() - this._signReveal.at : null,
       destination: merged && !free ? {
         // "to your destination" says nothing; only a real name earns room.
         name: destinationLabel && destinationLabel !== 'your destination' ? destinationLabel : '',
@@ -1810,7 +1824,170 @@ export class GamePresentationRuntime {
   _renderFinish(): void {
     // Chained stops: the arrival joins the run once; an ended run shows its card instead.
     this._recordRunStop();
-    if (this._runCard) { this._renderRunCard(this._runCard); return; }
+    if (this._runCard) { this._clearArrivalCard(); this._renderRunCard(this._runCard); return; }
+    const store = this._overlay?.store;
+    if (!store?.setArrival || arrivalCardOnCanvas()) { this._renderFinishCanvas(); return; }
+    // The card itself is the overlay's (overlay/ArrivalCard.tsx); the canvas only dims the city under it.
+    const ctx = this.ctx;
+    ctx.fillStyle = 'rgba(28,24,18,.34)';
+    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    const compact = this.viewport.mode === 'compact';
+    const model = this._arrivalCardModel(compact);
+    const key = JSON.stringify(model) + (compact ? '|c' : '');
+    if (key !== this._arrivalKey) {
+      this._arrivalKey = key;
+      store.setArrival(model, compact);
+    }
+    this._syncArrivalBounds();
+  }
+
+  /** The chase camera moves in along a street and pulls back at rest and before a bend (drive/chaseCloseness.ts). */
+  _updateChaseCloseness(player: Vehicle): void {
+    const now = performance.now();
+    const dt = this._closenessAt ? (now - this._closenessAt) / 1000 : 0;
+    this._closenessAt = now;
+    let target = 0;
+    const camView = (this.vectorMap as { camViewNow?: () => string }).camViewNow?.() ?? 'chase';
+    if (this.state === GameState.RACING && this.camera.viewMode === 'chase' && camView === 'chase' && isCar(this.travelMode)
+      && !this.camera.detached && (chaseCloseOn ??= chaseCloseEnabled(globalThis.location?.search ?? ''))) {
+      const maxSpeed = (player as Vehicle & { maxSpeed?: number }).maxSpeed || 1;
+      const bend = bendAhead(this._liveRoutePath || this.routePath, player, PIXELS_PER_METER, this._closenessHint ?? 0);
+      this._closenessHint = bend.index;
+      target = closenessTarget(Math.abs(player.speed) / maxSpeed, bend.distanceM);
+    }
+    this.camera.closeness = stepCloseness(this.camera.closeness ?? 0, target, dt, !!this.camera.reducedMotion);
+  }
+
+  /** Takes the overlay's arrival card down (a new ride, the run card, route setup). */
+  _clearArrivalCard(): void {
+    if (!this._arrivalKey) return;
+    this._arrivalKey = null;
+    this._overlay?.store.setArrival?.(null);
+  }
+
+  /** The overlay card's buttons and box in canvas units, where the specs and the canvas hit tests read them. */
+  _syncArrivalBounds(): void {
+    const card = typeof document === 'undefined' ? null : document.getElementById('arrival-card');
+    if (!card || !this.canvas) return;
+    const canvasRect = this.canvas.getBoundingClientRect();
+    const toCanvas = (rect: DOMRect) => domToCanvasBounds(rect, canvasRect, CANVAS_W, CANVAS_H);
+    this._finishCardBounds = toCanvas(card.getBoundingClientRect());
+    const buttons: NonNullable<typeof this._finishButtonBounds> = [];
+    card.querySelectorAll<HTMLElement>('[data-arrival-action]').forEach(button => {
+      const id = button.dataset.arrivalAction as 'again' | 'route' | 'copy' | 'end';
+      buttons.push({ ...toCanvas(button.getBoundingClientRect()), id });
+    });
+    this._finishButtonBounds = buttons;
+  }
+
+  /** What the overlay's arrival card shows (arrivalCard.ts), gathered from this ride. */
+  _arrivalCardModel(compact: boolean): ArrivalCardModel {
+    const gamey = this.gameyFeatures;
+    const tour = this._tourArrival || null;
+    const buurt = buurtFinishBlurb(this.routeTo as { name?: string; buurtPlace?: boolean } | null, (this as unknown as { neighborhoods?: Array<{ name: string; wikipediaExtract?: string }> }).neighborhoods);
+    const landmark = buurt ? null : this._finishLandmark();
+    const image = landmark ? this._landmarkImages?.get(landmark.id) : undefined;
+    const photoUrl = image && image.complete && image.naturalWidth > 0 ? image.src : null;
+    let story: ArrivalCardModel['story'] = null;
+    if (tour) {
+      const where = tr('ride.arrival.tourStop', { title: tour.title.toUpperCase(), stop: tour.stopIndex + 1, count: tour.stopCount });
+      story = { kicker: where, text: tour.why, photoUrl: null };
+    } else if (buurt?.text) {
+      story = { kicker: tr('ride.arrival.neighborhoodWiki'), text: buurt.text, photoUrl: null };
+    } else if (landmark) {
+      const kind = kindLabel(String(landmark.type || 'landmark'));
+      story = { kicker: landmark.wikipediaUrl ? `${kind}  ·  ${tr('card.wikipedia')}` : kind, text: this._finishBlurbText(landmark), photoUrl };
+    }
+
+    // The signs: every street named right this ride, by its shown spelling.
+    const shown = (name: string) => displayBridgeName(bridgeDisplayNamesOf(this.bridges), name) || name;
+    const strip = signStrip((this._rideNamedNames || []).map(shown), compact ? 4 : 6);
+
+    const profile = travelProfile(this.travelMode);
+    const stats = [];
+    if (this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
+    if (gamey && this.quizAttempts > 0) stats.push({ label: tr('ride.stat.points').toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
+    stats.push({ label: '', value: this.hud.formatTime(this.raceTime).slice(0, -2) });
+    stats.push({ label: '', value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1000).toFixed(2)} km` });
+
+    const trail = this._shareTrail?.points && this._shareTrail.points.length >= 2 ? this._shareTrail.points : this.routePath;
+    const runText = this._runArrivalLine();
+    const actions = arrivalActions({
+      compact,
+      nextStop: !!(tour && !tour.completed),
+      inRun: !!runText,
+      canShare: !!this._shareUrl,
+      copied: this._copiedTimer > 0,
+      say: {
+        nextStop: tr('ride.nextStop'), nextRoute: tr('ride.nextRoute'), routeSetup: tr('ride.routeSetup'),
+        share: tr('ride.shareRoute'), copied: tr('ride.linkCopied'), endRun: tr('ride.endRun'),
+      },
+    });
+
+    // Details: what the old card spread over seven blocks.
+    const ribbon = gamey && this._ribbon ? {
+      label: tr(`ribbon.${this._ribbon.id}` as MessageKey),
+      score: this._ribbon.score,
+      color: this._ribbon.color,
+      axes: this._ribbon.axes.map(axis => ({ label: tr(`ribbon.axis.${axis.id}` as MessageKey), value: axis.score })),
+    } : null;
+    const stamp = this._finishStamp || null;
+    const visit = stamp
+      ? `${stamp.kind === 'tour' ? tr(stamp.isNew ? 'ride.arrival.tourDone' : 'ride.arrival.tourAgain') : tr(stamp.isNew ? 'ride.arrival.placeNew' : 'ride.arrival.placeAgain')}  ·  ${placeName(stamp.name)}${stamp.kind === 'poi' && stamp.total > 0 ? `  ·  ${tr('ride.arrival.placeTally', { earned: stamp.earned, total: stamp.total })}` : ''}`
+      : null;
+    const knowledge: string[] = [];
+    const exploration = this._explorationSnapshot && this._explorationSnapshot.totalRoutes > 0 ? this._explorationSnapshot : null;
+    if (exploration) {
+      const count = (key: 'count.names' | 'count.neighborhoods' | 'count.landmarks', n: number): string => tr(`${key}.${n === 1 ? 'one' : 'other'}`, { count: n });
+      const known = exploration.learnedWaterways.length + exploration.learnedStreets.length
+        + exploration.learnedTransitLines.length + exploration.learnedTransitStops.length;
+      const totals: string[] = [];
+      if (known > 0) totals.push(count('count.names', known));
+      if (exploration.visitedNeighborhoods.length > 0) totals.push(count('count.neighborhoods', exploration.visitedNeighborhoods.length));
+      if (exploration.seenLandmarks.length > 0) totals.push(count('count.landmarks', exploration.seenLandmarks.length));
+      if (totals.length) knowledge.push(`${tr('ride.arrival.cityKnowledge')}  ·  ${totals.join('  ·  ')}`);
+      const gain = this._explorationRouteGain;
+      const fresh: string[] = [];
+      if (gain && gain.newNames > 0) fresh.push(count('count.names', gain.newNames));
+      if (gain && gain.newNeighborhoods > 0) fresh.push(count('count.neighborhoods', gain.newNeighborhoods));
+      if (gain && gain.newLandmarks > 0) fresh.push(count('count.landmarks', gain.newLandmarks));
+      if (fresh.length) knowledge.push(tr('ride.arrival.firstTime', { bits: fresh.join(', +') }));
+      if (this._finishPlaceStreakLabel) knowledge.push(this._finishPlaceStreakLabel);
+    }
+    let best: string | null = null;
+    if (this._raceKey) {
+      const stored = getBestTime(localStorage, this._raceKey);
+      if (stored && (this._bestJustSet || this.raceTime <= stored.time)) best = tr('ride.personalBest.new');
+      else if (stored) best = tr('ride.personalBest.old', { time: this.hud.formatTime(stored.time) });
+    }
+    const difficultyKey = `setup.difficulty.${this.routeDifficulty}`;
+    const viewKey = `setup.view.${String(this.viewMode).replace(/-up$/, '')}`;
+    const known = (key: string): key is MessageKey => key in CATALOGS.en;
+    const settings = [
+      known(difficultyKey) ? tr(difficultyKey) : String(this.routeDifficulty || ''),
+      profile.label,
+      known(viewKey) ? tr(viewKey) : String(this.viewMode || ''),
+      gamey && this.quizBestStreak >= 2 ? tr('ride.bestStreak', { count: this.quizBestStreak }) : '',
+    ].filter(Boolean).join('  ·  ');
+    const passportFresh = this._finishPassportFresh || [];
+
+    return {
+      header: tour?.completed ? tr('ride.arrival.tourDone') : tr('ride.arrival.header'),
+      place: placeName(this.routeTo?.name || ''),
+      fromTo: `${placeName(this.routeFrom?.name || '')}  →  ${placeName(this.routeTo?.name || '')}`,
+      story,
+      signs: strip.signs,
+      moreSigns: strip.more,
+      ink: inkMap(trail),
+      numbers: numbersLine(stats),
+      actions,
+      details: { ribbon, run: runText, visit, knowledge, best, settings },
+      stamp: passportFresh.length ? { name: passportFresh[0], more: passportFresh.length - 1 } : null,
+    };
+  }
+
+  /** The arrival card as the canvas drew it until 2026-12-17; `?arrivalCard=canvas`, and pages with no overlay. */
+  _renderFinishCanvas(): void {
     const runText = this._runArrivalLine();
     const ctx = this.ctx;
     ctx.fillStyle = 'rgba(28,24,18,.34)';

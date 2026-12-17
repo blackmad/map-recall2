@@ -36,6 +36,8 @@ export interface Camera {
   /** 1 while the start-of-ride overview is up, easing to 0 as it lands; the
    *  map flattens its tilt by this much. */
   introOverview?: number;
+  /** Chase only: how far the camera has moved in while riding (drive/chaseCloseness.ts), 0..1. */
+  closeness?: number;
 }
 
 /** What the street-follow pad draws (hud.js drawStreetPad). */
@@ -217,6 +219,8 @@ export interface Hud {
     destination?: { name: string; distancePx: number; arrowAngle: number | null } | null;
     /** Replaces the score line (Free Ride has no score). */
     tally?: string | null;
+    /** Ms since a right answer screwed this street's sign on (enamelSign.ts), or null at rest. */
+    signRevealMs?: number | null;
   }): void;
   /** km → text for the destination readout (rideDistance.ts formatRideDistance, set by the presentation runtime). */
   formatKm?: (km: number) => string;

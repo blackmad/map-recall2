@@ -1012,7 +1012,7 @@
     "card.source": "W  SOURCE",
     "card.more": "MORE \u203A",
     "postcard.stamp": "PASSPORT STAMP",
-    "postcard.enteringNeighborhood": "ENTERING NEIGHBORHOOD",
+    "postcard.enteringNeighborhood": "ENTERING NEIGHBOURHOOD",
     "postcard.entering": "ENTERING {kind}",
     "postcard.photo": "Photo: {area} \xB7 {city}",
     "kind.landmark": "LANDMARK",
@@ -1023,7 +1023,30 @@
     "kind.musicVenue": "MUSIC VENUE",
     "kind.bridge": "BRIDGE",
     "kind.church": "CHURCH",
-    "kind.neighborhood": "NEIGHBORHOOD"
+    // One word per thing (design rethink 2026-12-17): neighbourhood in English, buurt in Dutch, never suburb.
+    // OSM's area kinds all read as a neighbourhood except a stadsdeel (suburb), which is a district.
+    "kind.neighborhood": "NEIGHBOURHOOD",
+    "kind.neighbourhood": "NEIGHBOURHOOD",
+    "kind.quarter": "NEIGHBOURHOOD",
+    "kind.cityBlock": "NEIGHBOURHOOD",
+    "kind.locality": "NEIGHBOURHOOD",
+    "kind.suburb": "DISTRICT",
+    // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
+    "arrival.signsEarned": "SIGNS YOU EARNED",
+    "arrival.noSigns": "Name a street on the way and its sign goes up here.",
+    "arrival.inkedRoute": "Your route, inked on the map",
+    "arrival.stamp": "Passport stamp: {name}",
+    "arrival.details": "Details",
+    "arrival.hideDetails": "Hide details",
+    // --- Sign wall on the knowledge screen (design rethink 2026-12-17) ------------
+    "signWall.title": "Your street signs",
+    "signWall.count.one": "{count} sign earned. Grey signs are the streets of that neighbourhood still to learn.",
+    "signWall.count.other": "{count} signs earned. Grey signs are the streets of that neighbourhood still to learn.",
+    "signWall.elsewhere": "Elsewhere",
+    "signWall.gap": "Not earned yet",
+    "signWall.more": "+{count} more",
+    "signWall.all": "Show all {count} neighbourhoods",
+    "signWall.fewer": "Show fewer"
   };
 
   // src/i18n/messages/nl.ts
@@ -1809,7 +1832,28 @@
     "kind.musicVenue": "MUZIEKPODIUM",
     "kind.bridge": "BRUG",
     "kind.church": "KERK",
-    "kind.neighborhood": "BUURT"
+    "kind.neighborhood": "BUURT",
+    "kind.neighbourhood": "BUURT",
+    "kind.quarter": "BUURT",
+    "kind.cityBlock": "BUURT",
+    "kind.locality": "BUURT",
+    "kind.suburb": "STADSDEEL",
+    // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
+    "arrival.signsEarned": "VERDIENDE BORDJES",
+    "arrival.noSigns": "Noem onderweg een straat en het bordje komt hier te hangen.",
+    "arrival.inkedRoute": "Je route, ingekleurd op de kaart",
+    "arrival.stamp": "Paspoortstempel: {name}",
+    "arrival.details": "Details",
+    "arrival.hideDetails": "Details verbergen",
+    // --- Bordjesmuur op het kennisscherm (2026-12-17) --------------------------------
+    "signWall.title": "Jouw straatnaambordjes",
+    "signWall.count.one": "{count} bordje verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.",
+    "signWall.count.other": "{count} bordjes verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.",
+    "signWall.elsewhere": "Elders",
+    "signWall.gap": "Nog niet verdiend",
+    "signWall.more": "+{count} meer",
+    "signWall.all": "Alle {count} buurten tonen",
+    "signWall.fewer": "Minder tonen"
   };
 
   // src/i18n/language.ts
