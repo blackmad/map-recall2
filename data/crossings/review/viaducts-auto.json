@@ -629,8 +629,8 @@
   },
   {
    "census": "rail:1_-3@1070,-2265",
-   "verdict": "confirmed",
-   "notes": "The same underpass under the second track bundle (panorama 00872 inside the passage)."
+   "verdict": "held",
+   "notes": "Rail deck at the station beside rail:1_-3@1036,-2272 (confirmed). Held: the drafted record has no rail axis (the tracks curve across it), so it fails validation. Needs a hand axis."
   },
   {
    "census": "road:w584320377",
