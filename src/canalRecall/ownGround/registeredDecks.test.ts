@@ -267,7 +267,8 @@ test('GroundStore: registered decks and caps at the A10 Basisweg; the default st
   const rec = CROSSINGS.find(r => r.id === 'a10-basisweg')!;
   const ring = rec.plan.decks[0].ring.map(p => toLocal(p[0], p[1])) as Vec2[];
   const [ax, ay] = toLocal(rec.at[0], rec.at[1]);
-  const off = new GroundStore(read, { parks: true, roads: true, rails: true }), on = new GroundStore(read, { parks: true, roads: true, rails: true, dryWayDecks: 'registered' });
+  const off = new GroundStore(read, { parks: true, roads: true, rails: true }), on = new GroundStore(read, { parks: true, roads: true, rails: true, dryWayDecks: 'registered', capTaper: false });
+  // The plain caps here (capTaper: false); the taper over them is taperedCapIndex's test above.
   await off.init(); await on.init();
   const key = on.cellAt(ax, ay);
   await off.cellInput(key, 0); await on.cellInput(key, 0);
