@@ -2,7 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './oba-bijlmerplein-footprints.json';
 import {Acc} from './tier-kit';
-import {bar, buildBlocks, quad, type Block, type Face, type Op} from './block-massing-kit';
+import {bar, buildBlocks, cleanRing, mergeShortEdges, simplifyRing, solidBar, type Block, type Face, type Op} from './block-massing-kit';
 import {raisedLettering} from './ornament-kit';
 import type {PlanPoint} from '../../src/canalRecall/landmarks/roofTiers';
 
@@ -30,54 +30,6 @@ import type {PlanPoint} from '../../src/canalRecall/landmarks/roofTiers';
 type V = PlanPoint;
 const PLINTH = 4.4, MEZZ = 7.4, BRICK_TOP = 22.9, SLAB_TOP = 34.1, CREAM_TOP = 15.3, WING_TOP = 8.6;
 const hash = (...k: number[]) => { let h = 2166136261; for (const v of k) { h ^= Math.round(v * 17) & 0xffff; h = Math.imul(h, 16777619); h ^= h >>> 13; } return ((h >>> 0) % 10007) / 10007; };
-const clean = (raw: number[][], tol = 0.35): V[] => {
-  const r: V[] = [];
-  for (const p of raw) { const q = r[r.length - 1]; if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) >= tol) r.push([p[0], p[1]]); }
-  while (r.length > 2 && Math.hypot(r[0][0] - r.at(-1)![0], r[0][1] - r.at(-1)![1]) < tol) r.pop();
-  return r;
-};
-/** Douglas-Peucker on a closed ring (keeps the two farthest-apart vertices). */
-const simplify = (r: V[], tol: number): V[] => {
-  if (r.length < 4) return r;
-  const dp = (pts: V[]): V[] => {
-    if (pts.length < 3) return pts;
-    const [a, c] = [pts[0], pts.at(-1)!], L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1e-9;
-    let best = -1, bi = 0;
-    for (let i = 1; i < pts.length - 1; i++) { const d = Math.abs((c[0] - a[0]) * (a[1] - pts[i][1]) - (a[0] - pts[i][0]) * (c[1] - a[1])) / L; if (d > best) { best = d; bi = i; } }
-    return best > tol ? [...dp(pts.slice(0, bi + 1)).slice(0, -1), ...dp(pts.slice(bi))] : [a, c];
-  };
-  let i0 = 0, i1 = 0, far = -1;
-  for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) { const d = Math.hypot(r[i][0] - r[j][0], r[i][1] - r[j][1]); if (d > far) { far = d; i0 = i; i1 = j; } }
-  const A = dp(r.slice(i0, i1 + 1)), B = dp([...r.slice(i1), ...r.slice(0, i0 + 1)]);
-  return [...A.slice(0, -1), ...B.slice(0, -1)];
-};
-/** Drop vertices where the ring turns less than 5 degrees: two faces 3 degrees apart read as one wall plane to the audits. */
-const straighten = (r: V[]): V[] => {
-  const q = [...r];
-  for (let i = 0; i < q.length && q.length > 4;) {
-    const a = q[(i + q.length - 1) % q.length], p = q[i], c = q[(i + 1) % q.length];
-    const turn = Math.abs(Math.atan2((p[0] - a[0]) * (c[1] - p[1]) - (p[1] - a[1]) * (c[0] - p[0]), (p[0] - a[0]) * (c[0] - p[0]) + (p[1] - a[1]) * (c[1] - p[1])));
-    if (turn < 5 * Math.PI / 180) q.splice(i, 1); else i++;
-  }
-  return q;
-};
-/** Collapse edges shorter than `min` to their midpoints: 3DBAG steps of a metre would stand as blank slivers 30 m tall. */
-const mergeShort = (r: V[], min: number): V[] => {
-  const q = r.map(p => [p[0], p[1]] as V);
-  for (;;) {
-    let bi = -1, bl = min;
-    for (let i = 0; i < q.length; i++) { const a = q[i], c = q[(i + 1) % q.length], l = Math.hypot(c[0] - a[0], c[1] - a[1]); if (l < bl) { bl = l; bi = i; } }
-    if (bi < 0 || q.length <= 4) return straighten(q);
-    const a = q[bi], c = q[(bi + 1) % q.length];
-    q[bi] = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2];
-    q.splice((bi + 1) % q.length, 1);
-  }
-};
-/** A free-standing bar (a mullion or rail in a reveal): the kit bar closed at its back too. */
-const solidBar = (a: Acc, c: Parameters<typeof bar>[1], f: Face, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number) => {
-  bar(a, c, f, t0, t1, y0, y1, o0, o1);
-  quad(a, c, f.P(t1, y0, o0), f.P(t0, y0, o0), f.P(t0, y1, o0), f.P(t1, y1, o0));
-};
 const bearing = (f: Face) => (Math.atan2(f.n[0], -f.n[1]) * 180 / Math.PI + 360) % 360;
 const roofPart = (height: number, minArea: number) => {
   const s = (source.surfaces as {type: string; rings: number[][][]}[]).find(x => {
@@ -86,12 +38,12 @@ const roofPart = (height: number, minArea: number) => {
     for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[2] - q[0] * p[2]; }
     return Math.abs(a) / 2 > minArea && Math.abs(Math.max(...r.map(p => p[1])) - height) < 0.3;
   })!;
-  const rings = s.rings.map(r => mergeShort(simplify(clean(r.map(p => [p[0], p[2]])), 0.5), 1.4));
+  const rings = s.rings.map(r => mergeShortEdges(simplifyRing(cleanRing(r.map(p => [p[0], p[2]])), 0.5), 1.4));
   return {ring: rings[0], holes: rings.slice(1).filter(h => h.length >= 3)};
 };
 
 export function buildObaBijlmerplein(_w: number, _d: number, b: BuildingTools) {
-  const plinth = simplify(clean(source.nativeRing as number[][]), 0.5);
+  const plinth = simplifyRing(cleanRing(source.nativeRing as number[][]), 0.5);
   const slab = roofPart(34.1, 2000), cream = roofPart(15.35, 1500), wing = roofPart(8.5, 600);
   const blocks: Block[] = [
     {id: 'plinth', ring: plinth, base: 0, top: PLINTH, roof: 'concrete'},

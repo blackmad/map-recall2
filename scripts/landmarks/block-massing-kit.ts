@@ -147,3 +147,57 @@ export function buildBlocks(b: BuildingTools, acc: Acc, blocks: Block[], design:
   }
   return culled;
 }
+
+// ---- ring tidying for 3DBAG roof-part rings (lane lowpoly-libs-b, OBA Bijlmerplein / Waterlandplein, 2026-12-17) ----
+// 3DBAG LoD2.2 roof parts carry 20 cm jogs, 1 m steps and faces a degree or two apart; drawn as walls they stand as blank
+// 30 m slivers and as clusters the audits cannot place. These turn such a ring into the faces a facade can be designed on.
+
+/** Drop consecutive vertices closer than `tol` (and a closing duplicate). Accepts [x, z] or longer tuples (first two used). */
+export function cleanRing(raw: number[][], tol = 0.35): PlanPoint[] {
+  const r: PlanPoint[] = [];
+  for (const p of raw) { const q = r[r.length - 1]; if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) >= tol) r.push([p[0], p[1]]); }
+  while (r.length > 2 && Math.hypot(r[0][0] - r.at(-1)![0], r[0][1] - r.at(-1)![1]) < tol) r.pop();
+  return r;
+}
+/** Douglas-Peucker on a closed ring, split at its two farthest-apart vertices (both kept). */
+export function simplifyRing(r: PlanPoint[], tol: number): PlanPoint[] {
+  if (r.length < 4) return r;
+  const dp = (pts: PlanPoint[]): PlanPoint[] => {
+    if (pts.length < 3) return pts;
+    const [a, c] = [pts[0], pts.at(-1)!], L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1e-9;
+    let best = -1, bi = 0;
+    for (let i = 1; i < pts.length - 1; i++) { const d = Math.abs((c[0] - a[0]) * (a[1] - pts[i][1]) - (a[0] - pts[i][0]) * (c[1] - a[1])) / L; if (d > best) { best = d; bi = i; } }
+    return best > tol ? [...dp(pts.slice(0, bi + 1)).slice(0, -1), ...dp(pts.slice(bi))] : [a, c];
+  };
+  let i0 = 0, i1 = 0, far = -1;
+  for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) { const d = Math.hypot(r[i][0] - r[j][0], r[i][1] - r[j][1]); if (d > far) { far = d; i0 = i; i1 = j; } }
+  const A = dp(r.slice(i0, i1 + 1)), B = dp([...r.slice(i1), ...r.slice(0, i0 + 1)]);
+  return [...A.slice(0, -1), ...B.slice(0, -1)];
+}
+/** Drop vertices where the ring turns less than `minTurnDeg`: two faces 3 degrees apart read as one wall plane to the audits. */
+export function straightenRing(r: PlanPoint[], minTurnDeg = 5): PlanPoint[] {
+  const q = [...r];
+  for (let i = 0; i < q.length && q.length > 4;) {
+    const a = q[(i + q.length - 1) % q.length], p = q[i], c = q[(i + 1) % q.length];
+    const turn = Math.abs(Math.atan2((p[0] - a[0]) * (c[1] - p[1]) - (p[1] - a[1]) * (c[0] - p[0]), (p[0] - a[0]) * (c[0] - p[0]) + (p[1] - a[1]) * (c[1] - p[1])));
+    if (turn < minTurnDeg * Math.PI / 180) q.splice(i, 1); else i++;
+  }
+  return q;
+}
+/** Collapse edges shorter than `min` to their midpoints (never below four vertices), then `straightenRing`. */
+export function mergeShortEdges(r: PlanPoint[], min: number): PlanPoint[] {
+  const q = r.map(p => [p[0], p[1]] as PlanPoint);
+  for (;;) {
+    let bi = -1, bl = min;
+    for (let i = 0; i < q.length; i++) { const a = q[i], c = q[(i + 1) % q.length], l = Math.hypot(c[0] - a[0], c[1] - a[1]); if (l < bl) { bl = l; bi = i; } }
+    if (bi < 0 || q.length <= 4) return straightenRing(q);
+    const a = q[bi], c = q[(bi + 1) % q.length];
+    q[bi] = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2];
+    q.splice((bi + 1) % q.length, 1);
+  }
+}
+/** A free-standing bar (a mullion, rail or panel inside a reveal): `bar` closed at its back too, so it leaves no open loop. */
+export function solidBar(acc: Acc, c: C, f: Face, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number) {
+  bar(acc, c, f, t0, t1, y0, y1, o0, o1);
+  quad(acc, c, f.P(t1, y0, o0), f.P(t0, y0, o0), f.P(t0, y1, o0), f.P(t1, y1, o0));
+}
