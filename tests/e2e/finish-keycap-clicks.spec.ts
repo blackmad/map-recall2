@@ -39,7 +39,19 @@ async function clickKeycap(page: Page, id: string, hoverShot?: string) {
   await page.mouse.move(at!.x - 30, at!.y);
   await page.mouse.move(at!.x, at!.y, { steps: 3 });
   await page.waitForTimeout(150);
-  expect(await page.evaluate(() => (window as any).canalRecallGame.canvas.style.cursor), `${id}: pointer cursor`).toBe('pointer');
+  // The arrival card is a DOM card in the overlay now: the element under the mouse is the action's button,
+  // and it shows a pointer. (The canvas fallback, ?arrivalCard=canvas, still sets the canvas cursor.)
+  const hit = await page.evaluate(({ x, y }) => {
+    const el = document.elementFromPoint(x, y) as HTMLElement | null;
+    const button = el?.closest('[data-arrival-action]') as HTMLElement | null;
+    const g = (window as any).canalRecallGame;
+    return {
+      action: button?.dataset.arrivalAction ?? null,
+      cursor: button ? getComputedStyle(button).cursor : g.canvas.style.cursor,
+    };
+  }, at!);
+  if (hit.action !== null) expect(hit.action, `${id}: the mouse is over its button`).toBe(id);
+  expect(hit.cursor, `${id}: pointer cursor`).toBe('pointer');
   if (hoverShot) await page.screenshot({ path: shot(hoverShot) });
   await page.mouse.down();
   await page.mouse.up();

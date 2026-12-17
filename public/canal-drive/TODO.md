@@ -80,8 +80,30 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
     records' automatic checks (disagreement → reader, never auto-pass).
   - Not worth it: man_made=bridge (BGT overbruggingsdeel is better), embankment/cutting/incline/maxheight (0–2 ways on
     Amsterdam highways; AHN is the source), bridge:structure (25), level= (stations/indoor).
-- **Pre-existing red on main (not Lane 0):** `check:ground-spots` 434f9ae2 Korte Prinsengracht "pin is live";
-  `check:rail-street` frans-de-wollant-tram; `check:rail-joins`; `check:whats-new-images` window-recess before frames.
+- **Round 2 of registered decks (on main, still behind `?dryWayDecks=registered`):** decks no longer need the OSM bridge
+  tag (level-match rule plus `game.carriedWays {add,drop}` per record), caps taper 1:1.5 into the relief and close the
+  gaps between a record's decks (`capTaper`), a deck only ramps out onto an approach (embankment cycle paths at deck
+  ends count), `heights.streetsUnder` takes several street levels per record. check:viaducts measures edge faults per
+  record against `check-viaducts.edges.json` (fails above 1.05×, asks for a lower ceiling below 0.8×); registered 20/28
+  on the named places, all 16 Jan van Galenstraat edge places reduced (585 → 503 faults). Still open: pale scratch
+  lines along deck sides (T-junction cracks between deck and relief triangles); the A10 West northern deck
+  (auto-jan-van-galenstraat-3937-281) and the cycle underpass (3867-254) are held; `auto-rail-2133-438` clearance 2.35 m
+  once the taper is on (known.json, re-check with streetsUnder).
+- **Cycle tunnel 168978409 at A10 West (named place):** its open slot cuts the Jan van Galenstraat embankment; it needs a
+  covered-passage feature (a deck over the slot), not a cut. Not done.
+- **check:rail-joins, 13 left (not Lane 0, from 7ac640f1f4 and the 6.5 m rail floor):** Haarlemmer Houttuinen 7 joins:
+  the heavy-rail masonry floor of 6.5 m (railProfile.ts, 1df572fb99) against the level-crossing ramp. **Needs David's
+  decision** (floor wins, or the ramp wins there). Six road-over-track deck ends: A10/IJburglaan (4.9722, 52.3673) and
+  Ringweg-West (4.855, 52.406). Centraal 2531,8608 and 2509,8572 are worse after the records merge and are back on the
+  allow list. Fixed and green: check:ground-spots 434f9ae2 (`deckLevelReach`, 0725b9c62b), check:rail-street
+  frans-de-wollant (only non-bridge rails to the slot planner, 7a473c5d8d), the Centraal joins (insideCut/locateCut,
+  80a6d45966).
+- **Ground v2 frames fix (1fd60d78c1):** baked triangles are not swapped in around decks, cuts and caps (the worker's own
+  zone, groundV2Keep.ts) or over the cell edge; `?groundV2=1` alone no longer turns the floor caps on. 12/12 places same
+  or better, 36/36 cells byte-identical with the flag off. Next: bake with the neighbours' overhangs so the own-zone
+  shrinks; G2c constraints; then the LOD 1 pass; then G2d after David's ride.
+- **Still red on main, not Lane 0:** `check:whats-new-images` window-recess before frames, and the shop/buurt/landmark
+  units listed in the gate.
 
 ## Far rows follow-ups (P2, 2026-12-17) — HISTORY "Far walls keep their storeys"
 
@@ -89,6 +111,27 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   fetches per far facade pixel. If the phone pays too much, try 4 taps on touch (`FAR_ROWS_TAPS`).
 - Far prisms (SHL1, `farShells.ts`) still draw one flat tint per building; giving them a v coordinate (eaves height
   rows) would let them take the same row sample.
+
+## Gameplay and UI rethink (P1, David said go 2026-12-17)
+
+Design: "Rethinking gameplay, UI and building consistency", https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz
+(memory note design-rethink). The shared polish pieces are done (HISTORY "Enamel signs, a closer camera and the
+arrival card in the overlay"). Left, in order:
+
+- **Delivery round v0 behind `?delivery=1`** (in progress, thread "Build delivery round and ride polish"): no clock,
+  warmth by detour (hot to 1.3x the shortest route, warm to 2x, cold beyond), a ticket of four addresses, on-screen
+  corner signs at junctions, three help steps (buurt, ask the way, show me), reusing the chained run. David plays it
+  for a week before 3D corner signs.
+- **Classic changes 1, 3, 7**: teach then test (first meeting shows the sign and counts as exposure), a second chance
+  on the same ride, "Start a ride" straight into a bike ride with settings behind the key.
+- **Closer camera, second step**: the rider reads ~30 px at closeness 1 on a 1440x900 window (was ~12 px), short of
+  the doc's 40 px. More zoom crowds the corridor at junctions; judge on David's own ride before going further.
+  `?chaseClose=0` gives the old framing.
+- **Remaining canvas cards into the overlay** (run card, pause, notices, question), one lane each, copying the
+  arrival card. `?arrivalCard=canvas` keeps the old arrival card until the canvas path is deleted.
+- **Sign wall gaps**: `sign-wall-streets.json` places a street by its way centres in the knowledge-map outline (90
+  shapes; Centrum, Noord, Nieuw-West and others are whole stadsdelen there), so a few buurten list hundreds of gaps.
+  A finer outline would make the wall's counts meaningful outside the centre.
 
 ## Model and shop follow-ups after round 50 (P1, 2026-12-12)
 

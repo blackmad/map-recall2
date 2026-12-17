@@ -14,7 +14,8 @@ The spec is `docs/handoffs/ground-v2-design-20261110.md`, and the plan is `groun
 | Typed check: seam pin plus regression pairs, frame header, cracks | `npx tsx scripts/own-ground/check-ground-v2.ts [--bake] [--determinism]` |
 | Decode and pose-index cost | `npx tsx scripts/own-ground/bench-ground-v2.ts` |
 | G2b worker cost and look parity (today / G2a swap / G2b skip, per baked cell) | `npx tsx scripts/own-ground/bench-ground-v2-g2b.ts [--lod=0] [--cells=a,b] [--json=out]` |
-| Before/after frames at the 10 places (`GROUND_V2_STRIPS=<audit json>` adds the thin strips' on-screen width) | `GROUND_V2_FRAMES=1 [GROUND_V2_BEFORE=1] BUNDLES_DIR=… PW_PORT=… bash /tmp/canal-pw.sh npx playwright test tests/e2e/ground-v2-frames.spec.ts --project=desktop --workers=1`, then `npx tsx scripts/own-ground/ground-v2-strip.ts` |
+| Top-down cover at the 12 places, main against g2a / g2b / the runtime (holes, tops moved, layer changes) | `npx tsx scripts/own-ground/ground-v2-cover.ts [--places=a,b] [--variants=main,g2a,g2b,v2] [--ppm=dir]` |
+| Before/after frames at the 12 places (`GROUND_V2_STRIPS=<audit json>` adds the thin strips' on-screen width) | `GROUND_V2_FRAMES=1 [GROUND_V2_BEFORE=1] BUNDLES_DIR=… PW_PORT=… bash /tmp/canal-pw.sh npx playwright test tests/e2e/ground-v2-frames.spec.ts --project=desktop --workers=1`, then `npx tsx scripts/own-ground/ground-v2-strip.ts` |
 
 Every script prints its options with `--help` (a `HELP` constant). The bake writes to `artifacts/ground-v2/staging/`. The integrator publishes reviewed files to `public/data/extracts/amsterdam/ground-v2/`; the bake never writes the extract tree.
 
@@ -31,6 +32,7 @@ Every script prints its options with `--help` (a `HELP` constant). The bake writ
   6. Duplicate vertices per level and add step strips.
   7. Set heights and analytic normals.
 - `groundV2Format.ts`: GRD2. Its header records the frame origin, transform, scale and format version, and the cell rect. `frameMismatch` is the loader's refusal test. The pinned RD round trip lives in `groundV2Format.test.ts`.
+- `groundV2Keep.ts`: the worker's own zone (decks, ramps, cuts, rail viaducts, floor caps), where the baked surface is dropped and the worker's stays (see "The worker's own zone").
 - `groundV2Loader.ts`: the phase-1 runtime. It swaps the worker's surface triangles for the baked ones where the baked surface covers them within 0.6 m (so deck tops stay), and refuses any file baked in another frame, rect or version.
 - `groundV2Pose.ts`: the compact pose index, 16 m buckets (G2b wires it into `riderPose`).
 - `groundV2Caps.ts`: floor caps from G3's crossing register (`crossings.ts floorCaps`): under a reviewed deck the relief is min(street level, relief).
@@ -41,12 +43,12 @@ Every script prints its options with `--help` (a `HELP` constant). The bake writ
 
 `gameGround.ts` passes the flag to the ground worker (only when on: the init message is unchanged when off). The worker reads `ground-v2/index.json`. For each cell listed at LOD 0 and built at full detail (G2b, 2026-12-17):
 
-1. It fetches `ground-v2/<key>.lod0.bin.gz` first. If the fetch fails, the cell is built as today.
-2. It builds the cell with `CellInput.bakedSurface` (source-traced). `buildCell` then skips the surface-only passes: the land grid, the OSM area fills, courtyards, open ground and the land pockets. Roads and parks still run, because their kerb faces, paint, hedges and furniture are overlays. Every non-surface layer is byte-identical to the full build (`groundV2Runtime.test.ts`, cell `-1_1`).
-3. `applyGroundV2` drops the covered surface triangles the bake owns and appends the baked layers. A refused file (another frame, rect or version) rebuilds the cell in full; ground is never offset.
+1. It fetches `ground-v2/<key>.lod0.bin.gz` first. If the fetch fails or the file is refused, the cell is built as today.
+2. It works out the cell's own zone (`groundV2Keep.ts`) and the baked triangles it drops, then builds the cell with `CellInput.bakedSurface` set to the `keep` raster (source-traced). `buildCell` then skips the surface-only passes: the land grid, the OSM area fills, courtyards, open ground and the land pockets. Roads and parks still run, because their kerb faces, paint, hedges and furniture are overlays. Every non-surface layer is byte-identical to the full build (`groundV2Runtime.test.ts`, cell `-1_1`).
+3. `applyGroundV2` drops the covered surface triangles the bake owns, except in `keep`, and appends the baked layers less the dropped ones. A refused file (another frame, rect or version) rebuilds the cell in full; ground is never offset.
 4. It builds the pose index (`groundV2Pose.ts`) from the decoded file and transfers it with the cell. `gameGround.riderPose` stands the rider on it off every deck, tunnel cut and pier. Elsewhere it uses the surface's own height, and so does any point no index covers.
 
-`cellStats(key)` reports `groundV2: 'v2:<baked triangles>/<dropped>/<kept>'` or `'fallback:<why>'`, plus `v2Pose`. LOD 1 cells keep the worker build; see "Re-landed 2026-12-17" for why. Without the flag, `bakedSurface` is never set and the build is byte-identical to main.
+`cellStats(key)` reports `groundV2: 'v2:<baked triangles>/<dropped>/<kept>[/own:<baked dropped>/<worker kept in the zone>]'` or `'fallback:<why>'`, plus `v2Pose`. LOD 1 cells keep the worker build; see "Re-landed 2026-12-17" for why. Without the flag, `bakedSurface` is never set and the build is byte-identical to main.
 
 ## Seams
 
@@ -259,3 +261,72 @@ G2b adds one download per baked cell: the file, at 0.90 MB p50 gzipped. Every ex
 
 - The Playwright frames run (`ground-v2-frames.spec.ts`). It needs the baked files served at `data/extracts/amsterdam/ground-v2/` and rebuilt worker bundles, and lanes neither write the extract tree nor commit bundles. The integrator copies `artifacts/ground-v2/staging/*.lod0.bin.gz` and `index.json` there, rebuilds the bundles, and runs `GROUND_V2_FRAMES=1` with and without `GROUND_V2_BEFORE=1` at the ten places plus the raised-fill spots above.
 - The browser time-to-first-ride-cell, measured from `cellStats(key).groundV2` and the arrival timing in the frames run.
+
+## The worker's own zone (2026-12-17b, lane ground-v2-reland-20261217)
+
+The first frames run of G2b (`artifacts/ground-v2/frames-20261217/`) found seven regressions, all at bridge and viaduct abutments, deck edges, ramps and one tunnel trench. They were measured in Node with `ground-v2-cover.ts` before anything was fixed: each place's cells rasterised from above at 0.25 m, 120 m windows, every variant against the default build.
+
+**Cause.** The bake knows the relief (with the register's floor caps) but not the decks, their ends and bank climbs, the cuts or the rail viaducts; that is G2c. The worker's surface stands on `surface.height`, `streetHeight` and `ground`, which lift it onto the decks and sink it into the cuts. Where they leave the relief, the loader's rule (drop a worker triangle within 0.6 m of the baked surface under it) fails:
+
+- On a ramp or a deck end the road band lies 0–0.6 m over the relief. The loader dropped it and the baked ground showed, so the road stepped from the bake to the kept band along the 1 m coverage texels. That gave the grey sawtooth across the road (Amstelveenseweg, Radarweg), the spikes along the Haarlemmer Houttuinen wall foot, and the pale band where its ramp ends. That band is the worker's own deck top, which had lain under the dropped road band (`asphalt > deckTop` 109 m², `cycle > deckTop` 74 m²).
+- Over the Oosterdok trench the baked surface lies at the relief over the cut, 1–3 m over the floor: 369 m² of tops moved up.
+- Holes (white or sky through the ground) were baked triangles the swap counted as cover where the baked surface does not reach the worker's edge: 20 m² at the Amstelveenseweg deck's north edge.
+
+G2a (the swap) causes nearly all of it. G2b (skipping the surface passes) adds a few holes: the land grid used to fill in under what the swap missed.
+
+| Place (120 m window) | G2a hole / up / down m² | G2b hole / up / down m² | Fixed hole / up / down m² |
+|---|---|---|---|
+| amstelveenseweg-viaduct | 20.3 / 0 / 1.0 | 22.8 / 0 / 1.0 | 0.3 / 0 / 0 |
+| overschiestraat | 0 / 30.1 / 85.8 | 0 / 30.1 / 170.2 | 0 / 0.1 / 0 |
+| anthony-fokkerweg | 0 / 10.8 / 47.6 | 0 / 10.8 / 90.8 | 0 / 10.6 / 0 |
+| radarweg-south-abutment | 1.8 / 0 / 5.4 | 2.6 / 0 / 5.6 | 1.7 / 0 / 3.1 |
+| kranenbergpad-a10-abutment | 0 / 42.4 / 49.8 | 0 / 42.4 / 69.0 | 0 / 18.4 / 0 |
+| oosterdok-raised-fill | 2.2 / 369.3 / 197.1 | 2.2 / 369.3 / 423.7 | 0 / 0 / 0 |
+| haarlemmer-houttuinen-viaduct | 7.6 / 23.6 / 17.3 | 11.9 / 23.6 / 17.3 | 1.1 / 0 / 0.6 |
+| piet-kranenbergpad | 0.3 / 0 / 11.9 | 0.6 / 0 / 12.1 | 0.3 / 0 / 0 |
+
+The other four places move by under 1 m² in every column. "Up" left after the fix is the bake's surface standing over the worker's coarse land grid on embankment sides, where the bake follows the relief more closely (Kranenbergpad: relief 4.95, grid 4.54, bake 4.98). Layer changes elsewhere are the bake's BGT classes against the worker's OSM ones, such as `klinker > parking` at Sportparklaan, and are unchanged by the fix.
+
+**The fix (`groundV2Keep.ts`).** Per cell:
+
+- `v2OwnZone` builds a 1 m raster. It marks every texel where the worker's `height`, `streetHeight` or `ground` differs from the relief the bake used by more than 2 cm, or where a cut's floor holds. The test runs only near deck stations, in cut and cap boxes, and in each rail viaduct's block, which is always the worker's. It is sampled every 2 m and grown 2 m.
+- `groundV2Keep` drops every baked triangle that touches the zone. `keep` is the zone plus what those dropped triangles covered, grown 1 m.
+- The loader keeps every worker triangle that touches `keep`. `buildCell` builds its skipped passes only there: the land grid near `keep`, and the OSM, courtyard and open-ground fills that reach it, clipped to its box. The neighbours' fills count too, because the land grid is culled under them and a baked neighbour draws them only in its own zone.
+- The pose index is built from the baked file without the dropped triangles, so the rider stands on the worker's surface in the zone.
+- **The cell edge.** The full build draws each cell's fills whole, past its edge, and the neighbour relies on that overhang. That holds for a neighbour the worker builds (touch detail on the phone, LOD 1, a cell without a file), and for a baked one too: its file was baked from its own build, so it has no surface where a neighbour's fill reaches in. With the fills skipped, the gaps show. The Piet Kranenbergpad park south of the rail drew as water, with 3065 m² of holes in a 500 m window; the old G2b runtime had the same holes. The phone's touch-detail Overschiestraat cell showed white teeth along its edge: 36.7 m² of holes, the phone half of regression 2 (`--touch=-5_-3,-5_-2` in `ground-v2-cover.ts`). So a baked cell builds its own OSM fills, courtyards and open ground past its edge, plus one grid step inside it. The loader drops the inside strip under the bake. It keeps the part past the edge, and the outer part of a dropped triangle across the edge (`outsideRect`), lowered 5 cm (`V2_OVERHANG_SINK_M`) so that a baked neighbour's own surface wins where it has one. Holes after: 7.3 m² at Piet Kranenbergpad (500 m window), 0 at Overschiestraat and Lelylaan against touch neighbours. The land grid's overhang is not needed (measured: holes and tops the same without it). One trace of the bake's classification stays: in the bank north of the rail, the bake has BGT water where OSM has park, and the overhang's grass covers it only in part. A first try drew the neighbours' fills from the worker-built side instead. It closed the phone's teeth but left the park hole between two baked cells.
+
+**Floor caps in the worker's relief.** Main's registered-decks lane (`872d87f416`) also turned on the register's floor caps in the worker's relief whenever `?groundV2=1` was set. Without the register's decks (`?dryWayDecks=registered` off), that sank the roads and rails drawn on the relief into each cap ring. For example, the A10 carriageway over the Overschiestraat dropped from 3.3 to −0.9 m, and the Piet Kranenbergpad A10 deck's track bed dropped 2.5 m. `?groundV2=1` no longer sets `floorCaps`; only `dryWayDecks: 'registered'` does. The bake's caps reach the worker as part of its own zone instead: `v2OwnZone` takes the cell's caps, `floorCapsNear` as the bake read them, and compares against the capped relief.
+
+**Byte-identical with the flag off.** Twelve cells (`-1_-1`, `-1_1`, `-2_-2`, `-3_0`, `-4_-3`, `-4_-4`, `-5_1`, `0_-3`, `1_0`, `2_-1`, `0_0`, `-3_-4`) were each built at LOD 0 full, LOD 1 full and LOD 0 touch, and hashed both raw and compacted. The 36 hashes from `origin/main` `99c3f24b7e` and from this branch are equal.
+
+**Frames 2026-12-17b** (`artifacts/ground-v2/frames-20261217b/`: `pairs/<project>-<place>.jpg` before and after, ride and air; `sheet-desktop-before-after.jpg`, `sheet-iphone-before-after.jpg`; `crops/` for the close reads; `node/` for the measurements). "Before" is `?groundV2` off. "After" is the fix with `?groundV2=1`. The two extra places are framed at 300° and 60°, as in the first run.
+
+| Place | Desktop | Phone |
+|---|---|---|
+| piet-kranenbergpad | Same. The park south of the rail is grass again; the old runtime drew it as water. In the bank north of the rail, a wedge of the bake's BGT water stays. | Same |
+| amstelveenseweg-viaduct | Same; no sawtooth and no gaps (regression 1) | Same |
+| schinkel-jachthavenweg | Same | Same |
+| overschiestraat | Same; no cracks at the A10 deck and no white line (regression 2) | Same; the old runtime's cracks, teeth and sunk caps are gone |
+| sportparklaan | Same | Same (the ride frame is framed differently: a flake of the ride view) |
+| anthony-fokkerweg | Same surface, with no holes (regression 3). The bake draws the parking rows' end islands as paving with kerb lines; that is G2a classification and unchanged from the old runtime | Same |
+| vlaardingenlaan-naaldwijkstraat | Same | Same |
+| lelylaan-delflandlaan | Same | Same |
+| radarweg-south-abutment | Same; no jagged seam at the abutments (regression 4) | Same |
+| kranenbergpad-a10-abutment | Same; no holes or specks of the old runtime (regression 5). The light-blue speck at the abutment top is main's own, also in the "before" frame | Same surface. Main's abutment speck shows in this "after" frame and not in "before" |
+| oosterdok-raised-fill | Same; the trench floor is dark (regression 6) | Same |
+| haarlemmer-houttuinen-viaduct | Same; no sawtooth at the wall foot and no pale band at the ramp end (regression 7) | Same |
+
+The ride frame at Piet Kranenbergpad is unreliable. In 4 of 10 runs the camera settled on another pose, the Jan Wilsbrug looking north along the Stadiongracht, in "before" and "after" runs alike. Its air frame is the one to judge. A "before" frame once caught the Oosterdok trench half-loaded, with pale slabs; a fresh run with this branch, or with `origin/main`, draws it dark (`before-main/`, `before-branch/`: 13 pixels differ).
+
+**Timing** (boot samples on a quiet machine: two runs each, the Sportparklaan place, `timing/`). "Old" is `origin/main`'s G2b runtime.
+
+| | `?groundV2` off | old G2b | fixed |
+|---|---|---|---|
+| Desktop: boot to ready | 12.1–14.6 s | 11.3–12.5 s | 12.5–12.6 s |
+| Desktop: first install | 10.1–13.7 s | 8.7–10.7 s | 9.2–10.9 s |
+| Desktop: the place cell's build (`-5_-3`) | 2.5–2.8 s | 1.0–1.1 s | 1.3–1.5 s |
+| Phone: boot to ready | 11.7–12.1 s | 11.7–12.2 s | 11.7–11.9 s |
+| Phone: first install | 8.2–9.7 s | 7.7–9.6 s | 8.0–9.0 s |
+| Phone: the place cell's build | 2.4–2.6 s | 0.9–1.0 s | 1.2–1.4 s |
+
+The per-cell build in Node covers the 49 baked cells (`artifacts/ground-v2/scratch/time.mts`, a loaded machine). The full build takes p50 4.3 s. The old G2b takes p50 2.3 s. The fix takes p50 2.8 s and p95 4.2 s. Of that, the zone takes p50 0.2 s and p95 0.5 s, and the keep raster 0.03 s.

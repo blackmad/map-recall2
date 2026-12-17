@@ -1,0 +1,224 @@
+/*
+ * The arrival card (overlay/ArrivalCard.tsx), "enamel and paper":
+ * paper card, the place on a blue enamel plaque, earned street signs in blue
+ * enamel, one copper action, quiet paper buttons for the rest.
+ */
+.arrival-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  pointer-events: none;
+}
+.arrival-scrim.compact { align-items: flex-end; padding: 12px 12px 76px; }
+.arrival-card {
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 24px 28px 22px;
+  border-radius: 16px;
+  background: var(--day-paper-raised, #fbf8f2);
+  color: var(--day-ink, #1f1c17);
+  box-shadow: 0 18px 48px rgba(31, 28, 23, 0.28), 0 0 0 1px var(--day-line, rgba(31,28,23,.14));
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.compact .arrival-card { padding: 18px 16px 16px; }
+.arrival-kicker,
+.arrival-label {
+  font: 700 11px/1.2 "JetBrains Mono", Menlo, Consolas, monospace;
+  letter-spacing: .06em;
+  color: var(--day-ink-muted, #5f584d);
+  text-transform: uppercase;
+}
+.arrival-label.inline { margin-right: 6px; }
+.arrival-place.enamel-plaque {
+  margin: 8px 0 6px;
+  padding: 12px 22px 11px;
+  font: 700 30px/1.05 var(--font-plaque);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #fff;
+  display: block;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.compact .arrival-place.enamel-plaque { font-size: 24px; padding: 10px 16px 9px; }
+.arrival-from-to { color: var(--day-ink-muted, #5f584d); font-size: 13px; margin-bottom: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.compact .arrival-from-to { margin-bottom: 10px; }
+
+.arrival-reward {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  padding: 14px 0;
+  border-top: 1px solid var(--day-line, rgba(31,28,23,.14));
+}
+.arrival-signs { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.arrival-sign-strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.arrival-more { font: 700 13px/1 var(--font-plaque); color: var(--day-ink-muted, #5f584d); }
+.arrival-none { margin: 0; color: var(--day-ink-muted, #5f584d); font-size: 13px; }
+.arrival-ink {
+  flex: none;
+  border-radius: 8px;
+  background: var(--day-paper-sunk, #ebe4d6);
+  box-shadow: inset 0 0 0 1px var(--day-line, rgba(31,28,23,.14));
+}
+.compact .arrival-ink { width: 112px; height: 77px; }
+.arrival-ink-line { fill: none; stroke: var(--day-ink, #1f1c17); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.arrival-ink-start { fill: var(--day-paper-raised, #fbf8f2); stroke: var(--day-ink, #1f1c17); stroke-width: 1.6; }
+.arrival-ink-end { fill: #0b3a8c; stroke: #fff; stroke-width: 1.6; }
+
+/* A street sign: blue enamel, white rim, two screws. */
+.enamel-sign {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #1450b8, #0b3a8c);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(7, 20, 48, .3);
+  font: 700 16px/1 var(--font-plaque);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.enamel-sign::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.enamel-sign.small { font-size: 14px; padding: 4px 7px; gap: 6px; }
+.enamel-sign-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.enamel-sign-screw {
+  flex: none;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #d9dde6;
+  box-shadow: inset 0 0 0 1px rgba(7, 20, 48, .45);
+}
+
+.arrival-story { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--day-line, rgba(31,28,23,.14)); }
+.arrival-story p { margin: 4px 0 0; font-size: 13px; color: #2e2a23; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.arrival-photo { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; flex: none; }
+
+.arrival-stamp { display: flex; gap: 8px; align-items: center; padding: 0 0 12px; font-weight: 600; font-size: 13px; }
+.arrival-stamp-seal { color: var(--day-accent-ink, #8a4a18); }
+
+.arrival-numbers {
+  padding: 12px 0;
+  border-top: 1px solid var(--day-line, rgba(31,28,23,.14));
+  font: 600 13px/1.4 "JetBrains Mono", Menlo, Consolas, monospace;
+  text-align: center;
+}
+
+.arrival-details { border-top: 1px solid var(--day-line, rgba(31,28,23,.14)); padding: 6px 0; }
+.arrival-details-toggle {
+  border: 0; background: none; cursor: pointer; padding: 6px 0;
+  font: 600 12px/1 system-ui, sans-serif; color: var(--day-ink-muted, #5f584d);
+}
+.arrival-details-toggle::before { content: '▸ '; }
+.arrival-details.open .arrival-details-toggle::before { content: '▾ '; }
+.arrival-details-body p { margin: 4px 0; font-size: 12px; color: #2e2a23; }
+.arrival-ribbon { border: 1px solid; border-radius: 8px; padding: 6px 10px; margin: 4px 0 8px; font-size: 12px; }
+.arrival-ribbon strong { font: 700 13px/1.2 "JetBrains Mono", Menlo, monospace; }
+.arrival-axes { display: block; color: var(--day-ink-muted, #5f584d); margin-top: 2px; }
+.arrival-best { color: var(--day-accent-ink, #8a4a18); font-weight: 600; }
+.arrival-settings { color: var(--day-ink-muted, #5f584d); }
+
+.arrival-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--day-line, rgba(31,28,23,.14)); }
+.arrival-action {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font: 700 14px/1 system-ui, sans-serif;
+}
+.arrival-action.primary.enamel-start {
+  flex: 1 1 100%;
+  width: auto;
+  min-height: 48px;
+  color: var(--day-ink, #1f1c17);
+  font: 750 18px/1 var(--font-plaque);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  border: 0;
+}
+.arrival-action.quiet {
+  flex: 1 1 0;
+  border: 1px solid var(--day-line, rgba(31,28,23,.14));
+  background: rgba(31, 28, 23, .045);
+  color: var(--day-ink, #1f1c17);
+  white-space: nowrap;
+}
+.arrival-action.quiet:hover { background: rgba(31, 28, 23, .085); }
+.arrival-action kbd {
+  font: 700 11px/1 "JetBrains Mono", Menlo, monospace;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: rgba(31, 28, 23, .08);
+  color: var(--day-ink-muted, #5f584d);
+}
+.arrival-action.primary kbd { background: rgba(31, 28, 23, .14); color: var(--day-ink, #1f1c17); }
+.arrival-numbers .arrival-number { white-space: nowrap; }
+/* A phone: every target 44 px; End run shares the copper row, the rest pair up below. */
+.compact .arrival-action { min-height: 44px; }
+.compact .arrival-action.primary.enamel-start { flex: 1 1 50%; order: 0; }
+.compact .arrival-action.quiet { flex: 1 1 calc(50% - 4px); order: 2; }
+.compact .arrival-action.quiet[data-arrival-action="end"] { flex: 0 0 36%; order: 1; }
+.compact .arrival-reward, .compact .arrival-story { padding: 10px 0; }
+.compact .arrival-story p { -webkit-line-clamp: 2; }
+.compact .arrival-numbers { padding: 10px 0; font-size: 12px; }
+
+/* The sign wall on the knowledge screen (overlay/SignWall.tsx). */
+.sign-wall {
+  flex: none;
+  box-sizing: border-box;
+  width: min(100% - clamp(44px, 6vw, 88px), 1500px - clamp(44px, 6vw, 88px));
+  margin: clamp(16px, 2vw, 28px) auto 0;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--day-paper-raised, #fbf8f2);
+  box-shadow: 0 0 0 1px var(--day-line, rgba(31,28,23,.14));
+  color: var(--day-ink, #1f1c17);
+}
+.sign-wall-head h2 { margin: 0; font: 700 20px/1.1 var(--font-plaque); letter-spacing: .05em; text-transform: uppercase; }
+.sign-wall-head p { margin: 4px 0 12px; color: var(--day-ink-muted, #5f584d); font-size: 13px; }
+.sign-wall-groups { display: grid; gap: 14px; }
+.sign-wall-group h3 {
+  margin: 0 0 6px;
+  font: 700 11px/1.2 "JetBrains Mono", Menlo, Consolas, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--day-ink-muted, #5f584d);
+}
+.sign-wall-group h3 span { font-weight: 500; margin-left: 6px; }
+.sign-wall-signs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.enamel-sign.gap {
+  background: var(--day-paper-sunk, #ebe4d6);
+  color: rgba(31, 28, 23, .38);
+  box-shadow: none;
+}
+.enamel-sign.gap::before { border-color: rgba(31, 28, 23, .16); }
+.enamel-sign.gap .enamel-sign-screw { background: rgba(31, 28, 23, .12); box-shadow: none; }
+.sign-wall-more { font: 600 12px/1 system-ui, sans-serif; color: var(--day-ink-muted, #5f584d); }
+.sign-wall-all {
+  margin-top: 12px;
+  border: 1px solid var(--day-line, rgba(31,28,23,.14));
+  background: rgba(31, 28, 23, .045);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font: 600 13px/1 system-ui, sans-serif;
+  color: var(--day-ink, #1f1c17);
+}

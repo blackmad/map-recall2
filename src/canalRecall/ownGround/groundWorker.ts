@@ -29,7 +29,10 @@
 import { groundFixOptions, groundTrialOptions, type GroundFixFlags, type GroundTrialFlags } from './groundFixes.js';
 import { GAME_FRAME_SCALE, GAME_ORIGIN, GroundStore, maybeGunzip, type FetchBytes } from './groundStore.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { applyGroundV2 } from './groundV2Loader.js';
+import { applyGroundV2, readGroundV2 } from './groundV2Loader.js';
+import { groundV2Keep, v2OwnZone, type V2Keep } from './groundV2Keep.js';
+import { floorCapsNear } from './groundV2Caps.js';
+import { CROSSINGS } from './crossings.js';
 import { buildPoseIndex, type PoseIndex } from './groundV2Pose.js';
 import { frameOf } from './groundV2Format.js';
 import { setSourceTracing } from './sourceTrace.js';
@@ -195,14 +198,25 @@ async function pump(s: GroundStore): Promise<void> {
           if (v2Cell && v2Fetch) {
             try { v2Bytes = await v2Fetch(`ground-v2/${job.key}.lod${job.lod}.bin.gz`); await MeshoptDecoder.ready; } catch (error) { v2 = `fallback:${String((error as Error)?.message ?? error)}`; }
           }
-          if (v2Bytes) setSourceTracing(true);
-          let built: BuiltCell;
-          try { built = buildCell(v2Bytes ? { ...input, bakedSurface: true } : input); } finally { if (v2Bytes) setSourceTracing(false); }
+          // The worker keeps its own surface on the decks, ramps and cuts the bake does not know yet (groundV2Keep.ts): the
+          // baked triangles there are dropped, and the skipped passes are built only there.
+          let v2Read: ReturnType<typeof readGroundV2> | null = null, v2Keep: V2Keep | null = null;
           if (v2Bytes) {
             try {
-              const r = applyGroundV2(built, v2Bytes, MeshoptDecoder, v2Frame, s.cellRect(job.key));
+              v2Read = readGroundV2(v2Bytes, MeshoptDecoder, v2Frame, s.cellRect(job.key));
+              const zone = 'decoded' in v2Read ? v2OwnZone(input, floorCapsNear(CROSSINGS, input.project, input.surface.datumNAP, input.rect, 2)) : null;
+              if (zone && 'decoded' in v2Read) v2Keep = groundV2Keep(v2Read.decoded, s.cellRect(job.key), zone);
+            } catch (error) { v2 = `fallback:${String((error as Error)?.message ?? error)}`; v2Bytes = null; v2Read = null; }
+            if (v2Read && 'reason' in v2Read) { v2 = `fallback:${v2Read.reason}`; v2Bytes = null; }
+          }
+          if (v2Bytes) setSourceTracing(true);
+          let built: BuiltCell;
+          try { built = buildCell(v2Bytes ? { ...input, bakedSurface: v2Keep ? v2Keep.keep : true } : input); } finally { if (v2Bytes) setSourceTracing(false); }
+          if (v2Bytes && v2Read && 'decoded' in v2Read) {
+            try {
+              const r = applyGroundV2(built, v2Read.decoded, MeshoptDecoder, v2Frame, s.cellRect(job.key), v2Keep);
               if (r.used) {
-                built = r.cell; v2 = `v2:${r.triangles}/${r.dropped}/${r.kept ?? 0}`;
+                built = r.cell; v2 = `v2:${r.triangles}/${r.dropped}/${r.kept ?? 0}${v2Keep ? `/own:${r.bakedDropped}/${r.own}` : ''}`;
                 if (job.lod === 0 && r.decoded) pose = buildPoseIndex(r.decoded);
               } else {
                 // Refused (another frame, rect or version): the full build, never offset ground.
@@ -262,7 +276,7 @@ ctx.onmessage = event => {
     trace = new WorkerTrace(initAt + clockOffset);
     const fetchBytes = msg.sharePort ? sharedFetchBytes(msg.sharePort as unknown as SharePort) : tracedFetchBytes(msg.root);
     v2Keys = null; v2Fetch = msg.groundV2 === true ? fetchBytes : null;
-    store = new GroundStore(fetchBytes, { parks: msg.parks !== false, roads: msg.roads === true, rails: msg.rails !== false, ...(msg.railRetry === false ? { railRetry: false } : {}), ...(msg.parallelInit === false ? { parallelInit: false } : {}), ...(Array.isArray(msg.railManifest) ? { railManifest: msg.railManifest } : msg.railManifestFollows === true ? { railManifest: new Promise<string[] | null>(resolve => { handManifest = resolve; }) } : {}), ...(msg.farRails === false ? { farRails: false } : {}), ...(msg.farRailDrape === false ? { farRailDrape: false } : {}), ...(msg.bridgeGaps === false ? { bridgeGaps: false } : {}), ...(msg.dryWayDecks === true ? { dryWayDecks: true } : msg.dryWayDecks === 'registered' ? { dryWayDecks: 'registered' as const } : {}), ...(msg.groundV2 === true ? { floorCaps: true } : {}), ...(msg.bridgeCarry === false ? { bridgeCarry: false } : {}), ...(msg.redDedupe === false ? { redDedupe: false } : {}), ...(msg.portalClip === false ? { portalClip: false } : {}), ...(msg.portalEnds === false ? { portalEnds: false } : {}), ...(msg.rampGaps === false ? { rampGaps: false } : {}), ...(msg.crossings === false ? { crossings: false } : {}), ...(msg.roadSlivers === false ? { roadSlivers: false } : {}), ...(msg.planShare === false ? { planShare: false } : {}), ...(msg.deterministic === false ? { deterministic: false } : {}), ...(msg.openGround === false ? { openGround: false } : {}), ...(msg.groundExtras === false ? { groundExtras: false } : {}), ...(msg.motorSigns === false ? { motorSigns: false } : {}), ...(msg.laneAlign === false ? { laneAlign: false } : {}), ...(msg.berthReach === false ? { berthReach: false } : {}), ...(msg.railSpans === false ? { railSpans: false } : {}), ...(msg.railDecks === false ? { railDecks: false } : {}), ...groundFixOptions(msg.groundFixes), ...groundTrialOptions(msg.groundTrials) });
+    store = new GroundStore(fetchBytes, { parks: msg.parks !== false, roads: msg.roads === true, rails: msg.rails !== false, ...(msg.railRetry === false ? { railRetry: false } : {}), ...(msg.parallelInit === false ? { parallelInit: false } : {}), ...(Array.isArray(msg.railManifest) ? { railManifest: msg.railManifest } : msg.railManifestFollows === true ? { railManifest: new Promise<string[] | null>(resolve => { handManifest = resolve; }) } : {}), ...(msg.farRails === false ? { farRails: false } : {}), ...(msg.farRailDrape === false ? { farRailDrape: false } : {}), ...(msg.bridgeGaps === false ? { bridgeGaps: false } : {}), ...(msg.dryWayDecks === true ? { dryWayDecks: true } : msg.dryWayDecks === 'registered' ? { dryWayDecks: 'registered' as const } : {}), ...(msg.bridgeCarry === false ? { bridgeCarry: false } : {}), ...(msg.redDedupe === false ? { redDedupe: false } : {}), ...(msg.portalClip === false ? { portalClip: false } : {}), ...(msg.portalEnds === false ? { portalEnds: false } : {}), ...(msg.rampGaps === false ? { rampGaps: false } : {}), ...(msg.crossings === false ? { crossings: false } : {}), ...(msg.roadSlivers === false ? { roadSlivers: false } : {}), ...(msg.planShare === false ? { planShare: false } : {}), ...(msg.deterministic === false ? { deterministic: false } : {}), ...(msg.openGround === false ? { openGround: false } : {}), ...(msg.groundExtras === false ? { groundExtras: false } : {}), ...(msg.motorSigns === false ? { motorSigns: false } : {}), ...(msg.laneAlign === false ? { laneAlign: false } : {}), ...(msg.berthReach === false ? { berthReach: false } : {}), ...(msg.railSpans === false ? { railSpans: false } : {}), ...(msg.railDecks === false ? { railDecks: false } : {}), ...groundFixOptions(msg.groundFixes), ...groundTrialOptions(msg.groundTrials) });
     store.phaseHook = (phase, key, ms) => { phaseEvents.push([phase, key, ms]); };
     compact = msg.compact === true;
     detail = msg.detail === 'touch' ? 'touch' : 'full';

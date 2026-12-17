@@ -32,6 +32,9 @@ import {
 import { useT, type Translate } from '../../i18n/useT.ts';
 import { LanguageSwitch } from '../../components/LanguageSwitch.tsx';
 import { KnowledgeAtlas, useKnowledgeAtlasFilter } from './KnowledgeAtlas.tsx';
+import { ArrivalCard } from './ArrivalCard.tsx';
+import { SignWall } from './SignWall.tsx';
+import type { ArrivalActionId } from '../game/arrivalCard.ts';
 
 /** The ride's own links to the landing page and Map Quest, by where this page is served. */
 const siteLinksHere = canalPageLinks(typeof location === 'undefined' ? '/' : location.pathname);
@@ -50,6 +53,8 @@ export interface OverlayCallbacks {
   onCloseSettings: () => void;
   /** Leave the current ride and reopen route setup. */
   onNewRoute: () => void;
+  /** An arrival-card action (the same ids as the game's ENTER / M / C / E). */
+  onArrivalAction: (id: ArrivalActionId) => void;
 }
 
 /** An on/off setting drawn as the same paper tile as a choice. A real
@@ -540,6 +545,8 @@ function KnowledgeReviewScreen({
           <button type="button" className="enamel-plaque enamel-framed knowledge-plan" onClick={onClose}>{t('knowledge.firstRoute')}</button>
         </div>
       ) : (
+        <>
+        <SignWall items={review.items} />
         <div className="knowledge-layout">
           <aside className="knowledge-summary" aria-label={t('knowledge.summary')}>
             <div className="knowledge-due-block">
@@ -676,6 +683,7 @@ function KnowledgeReviewScreen({
             <p className="knowledge-explainer">{t('knowledge.explainer')}</p>
           </aside>
         </div>
+        </>
       )}
     </section>
   );
@@ -1058,6 +1066,9 @@ export function OverlayApp({
         </div>
         <div className="enamel-setup-vista" aria-hidden="true" />
       </div>
+      {state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
+        <ArrivalCard model={state.arrival} compact={state.arrivalCompact} onAction={id => callbacks.onArrivalAction(id)} />
+      ) : null}
       {state.knowledgeOpen ? (
         <KnowledgeReviewScreen
           review={knowledgeReview}

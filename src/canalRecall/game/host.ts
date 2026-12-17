@@ -306,6 +306,8 @@ export interface RecallHost extends GameCoreHost {
   _answerReveal?: { name: string; segmentIndex: number; pointIndex: number } | null;
   /** The answered street, painted on the road for a few seconds (see answeredStreetNameLayer). */
   _answerStamp?: { name: string; label?: string; segmentIndex: number; correct: boolean; until: number } | null;
+  /** The street sign a right answer just screwed onto the plaque (enamelSign.ts); `at` is performance.now(). */
+  _signReveal?: { name: string; at: number } | null;
   /** Bumped by each answer hold and each new question; a stale hold timer does nothing. */
   _answerHoldToken?: number;
   quizCorrect: number;
@@ -502,6 +504,17 @@ export interface PresentationHost extends GameCoreHost {
   _answerReveal?: { name: string; segmentIndex: number; pointIndex: number } | null;
   /** The answered street, painted on the road for a few seconds (see answeredStreetNameLayer). */
   _answerStamp?: { name: string; label?: string; segmentIndex: number; correct: boolean; until: number } | null;
+  /** The street sign a right answer just screwed onto the plaque (enamelSign.ts); `at` is performance.now(). */
+  _signReveal?: { name: string; at: number } | null;
+  /** The overlay arrival card last pushed (presentationRuntime `_renderFinish`), as a change key; null when none is up. */
+  _arrivalKey?: string | null;
+  /** Chase closeness bookkeeping (presentationRuntime `_updateChaseCloseness`): last frame time and route index. */
+  _closenessAt?: number;
+  _closenessHint?: number;
+  /** The overlay (overlay/mount.tsx): setup, settings, knowledge and the arrival card. */
+  _overlay?: import('../overlay/mount.ts').CanalOverlayHandle;
+  /** Names answered right this ride (recallRuntime markLearned); the arrival card's signs. */
+  _rideNamedNames?: string[];
   /** Bumped by each answer hold and each new question; a stale hold timer does nothing. */
   _answerHoldToken?: number;
   /** Window size the HUD was last laid out for; see `_syncViewportSize`. */
