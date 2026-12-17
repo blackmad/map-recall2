@@ -283,6 +283,9 @@
     "freeRide.badge": "Free ride",
     "freeRide.exit": "Exit",
     "freeRide.exitLabel": "Leave free ride and go back to setup",
+    "freeRide.wayCyclePath": "Cycle path",
+    "freeRide.wayFootbridge": "Footbridge",
+    "freeRide.wayPath": "Path",
     "freeRide.tallyNone": "Tap a marker or a building",
     "freeRide.tallyOne": "1 place opened",
     "freeRide.tallyMany": "{count} places opened",
@@ -1069,6 +1072,9 @@
     "freeRide.badge": "Vrij rijden",
     "freeRide.exit": "Stoppen",
     "freeRide.exitLabel": "Stop met vrij rijden en ga terug naar het startscherm",
+    "freeRide.wayCyclePath": "Fietspad",
+    "freeRide.wayFootbridge": "Voetbrug",
+    "freeRide.wayPath": "Pad",
     "freeRide.tallyNone": "Tik op een markering of een gebouw",
     "freeRide.tallyOne": "1 plek geopend",
     "freeRide.tallyMany": "{count} plekken geopend",
@@ -3344,6 +3350,10 @@ ${register}` : article.e,
         n++;
       }
       this.size = n;
+    }
+    /** Every point, once (Cmd-K search, placeSearch.ts). */
+    all() {
+      return [...this.cells.values()].flat();
     }
     /** The record for one OSM or Wikidata id: how a mapped artwork node finds its text. */
     byId(id) {
