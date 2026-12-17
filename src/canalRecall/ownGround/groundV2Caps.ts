@@ -93,3 +93,142 @@ function pointInRingCap(ring: readonly Vec2[], x: number, y: number): boolean {
   }
   return inside;
 }
+
+/**
+ * The floor caps' taper (lane viaduct-decks-20261217 round 2, David's ride 2026-12-17 at the Jan van Galenstraat: "still
+ * lots of weirdness at the edges"). reliefCapIndex drops the relief to the record's street level at the ring's edge in
+ * one relief sample: under the ring rail's abutments the embankment stood as a 4.3 m cliff (3.53 to −0.79 scene in 1 m),
+ * the grass and the paving draped up it in torn interleaved triangles; and the strips of AHN ground between two parallel
+ * decks of one record (1 to 7 m wide) stood as ridges up to the deck soffit, so a deck seemed to sit on a wall.
+ *
+ * Here, per record:
+ *   region   the record's rings and the gaps between them: a point outside every ring whose two nearest rings are within
+ *            CAP_GAP_M together and lie on opposite sides of it (the gaps between parallel decks: 1 to 7 m; the next
+ *            spacing in the register is 9 m and more, open sky between separate structures, measured over the register's
+ *            ring edges 2026-12-17).
+ *   edges    the region's boundary: the ring edges that do not face another ring of the record within CAP_GAP_M.
+ *   ceiling  inside the region the relief never stands above max(street, max over the edges of relief(p) − CAP_GRADE·|x − p|):
+ *            the ground outside each edge carries on down into the region at CAP_GRADE until it reaches the street level.
+ *            At an edge the ceiling is the relief itself (no step); at a street's exit the relief is the street's own.
+ * CAP_GRADE 2/3 (1 : 1.5): the relief rising out of the register's ring edges where the ground outside stands over 2 m
+ * above the cap rises at p50 0.31, p75 0.48, p90 0.59 per metre at its steepest metre within 8 m (2,403 edge samples,
+ * 2026-12-17; scratch grade.mts), AHN's 0.5 m cells smoothing the real talud's toe; so the taper is the steep end of
+ * that. The Dutch 1 : 2 (0.5) was tried first: at the Jan van Galenstraat its slope ran over the end piers and buried
+ * them (the cycle path lies 11 m inside the abutment's edge, 4.3 m below it); at 1 : 1.5 the slope stops behind them.
+ * Same z per record (one street level). Outside every region the relief is untouched.
+ */
+export const CAP_GRADE = 2 / 3;
+export const CAP_GAP_M = 8;
+/** The highest rise an edge's taper reaches in from, metres (reach = this / CAP_GRADE). */
+export const CAP_TAPER_MAX_M = 10;
+
+interface CapGroup { id: string; z: number; rings: Vec2[][]; boxes: Rect[]; box: Rect; edges: { ax: number; ay: number; bx: number; by: number; box: Rect }[] }
+
+function nearestOnRing(ring: readonly Vec2[], x: number, y: number): { d: number; px: number; py: number } {
+  let d = Infinity, px = x, py = y;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = ring[j], [bx, by] = ring[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1e-12;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)), qx = ax + dx * t, qy = ay + dy * t, e = Math.hypot(qx - x, qy - y);
+    if (e < d) { d = e; px = qx; py = qy; }
+  }
+  return { d, px, py };
+}
+
+/** The caps grouped per record, with the region's boundary edges (CAP_GAP_M; pieces of 0.5 m merged into runs). */
+export function capGroups(caps: readonly FloorCap[], gapM = CAP_GAP_M): CapGroup[] {
+  const byId = new Map<string, FloorCap[]>();
+  for (const c of caps) (byId.get(c.id) ?? byId.set(c.id, []).get(c.id)!).push(c);
+  const out: CapGroup[] = [];
+  for (const [id, cs] of byId) {
+    const rings = cs.map(c => c.ring), boxes = cs.map(c => c.box), edges: CapGroup['edges'] = [];
+    const inOther = (k: number, x: number, y: number) => cs.some((o, j) => j !== k && x >= o.box[0] && x <= o.box[2] && y >= o.box[1] && y <= o.box[3] && pointInRingCap(o.ring, x, y));
+    cs.forEach((c, k) => {
+      const r = c.ring;
+      for (let i = 0; i < r.length; i++) {
+        const [ax, ay] = r[i], [bx, by] = r[(i + 1) % r.length], L = Math.hypot(bx - ax, by - ay);
+        if (L < 1e-6) continue;
+        let nx = (by - ay) / L, ny = -(bx - ax) / L;
+        const mx = (ax + bx) / 2, my = (ay + by) / 2;
+        if (pointInRingCap(r, mx + nx * 0.05, my + ny * 0.05)) { nx = -nx; ny = -ny; }
+        const n = Math.max(1, Math.round(L / 0.5));
+        let run = -1;
+        const flush = (end: number) => { if (run < 0) return; const t0 = run / n, t1 = end / n, x0 = ax + (bx - ax) * t0, y0 = ay + (by - ay) * t0, x1 = ax + (bx - ax) * t1, y1 = ay + (by - ay) * t1; edges.push({ ax: x0, ay: y0, bx: x1, by: y1, box: [Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1)] }); run = -1; };
+        for (let q = 0; q < n; q++) {
+          const t = (q + 0.5) / n, x = ax + (bx - ax) * t, y = ay + (by - ay) * t;
+          let facing = false;
+          for (let d = 0.25; d <= gapM && !facing; d += 0.25) facing = inOther(k, x + nx * d, y + ny * d);
+          if (facing) flush(q); else if (run < 0) run = q;
+        }
+        flush(n);
+      }
+    });
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const b of boxes) { x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
+    out.push({ id, z: cs[0].z, rings, boxes, box: [x0 - gapM, y0 - gapM, x1 + gapM, y1 + gapM], edges });
+  }
+  return out;
+}
+
+/** Is (x, y) in the group's region: a ring, or a gap between two of its rings (CAP_GAP_M)? */
+function inCapRegion(g: CapGroup, x: number, y: number, gapM: number): boolean {
+  for (let i = 0; i < g.rings.length; i++) { const b = g.boxes[i]; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && pointInRingCap(g.rings[i], x, y)) return true; }
+  if (g.rings.length < 2) return false;
+  let a = { d: Infinity, px: 0, py: 0 }, b = a;
+  for (let i = 0; i < g.rings.length; i++) {
+    const bx = g.boxes[i];
+    if (x < bx[0] - gapM || x > bx[2] + gapM || y < bx[1] - gapM || y > bx[3] + gapM) continue;
+    const n = nearestOnRing(g.rings[i], x, y);
+    if (n.d < a.d) { b = a; a = n; } else if (n.d < b.d) b = n;
+  }
+  return a.d + b.d <= gapM && (a.px - x) * (b.px - x) + (a.py - y) * (b.py - y) < 0;
+}
+
+/**
+ * The relief with the register's caps tapered (see CAP_GRADE above): `relief` is the uncapped relief. Byte-identical
+ * outside every record's region; inside it, never above the record's street level except where an edge's taper holds it
+ * up. Used with `?dryWayDecks=registered` (groundStore.ts); the ground v2 bake keeps cappedRelief.
+ */
+export function taperedCapIndex(relief: (x: number, y: number) => number, caps: readonly FloorCap[], grade = CAP_GRADE, gapM = CAP_GAP_M): (x: number, y: number) => number {
+  if (!caps.length) return relief;
+  const groups = capGroups(caps, gapM), reach = CAP_TAPER_MAX_M / grade;
+  const buckets = new Map<number, CapGroup[]>(), key = (bx: number, by: number) => bx * 65536 + by;
+  for (const g of groups) for (let bx = Math.floor(g.box[0] / CAP_BUCKET_M); bx <= Math.floor(g.box[2] / CAP_BUCKET_M); bx++)
+    for (let by = Math.floor(g.box[1] / CAP_BUCKET_M); by <= Math.floor(g.box[3] / CAP_BUCKET_M); by++) (buckets.get(key(bx, by)) ?? buckets.set(key(bx, by), []).get(key(bx, by))!).push(g);
+  return (x, y) => {
+    const list = buckets.get(key(Math.floor(x / CAP_BUCKET_M), Math.floor(y / CAP_BUCKET_M)));
+    const r = relief(x, y);
+    if (list) for (const g of list) {
+      if (x < g.box[0] || x > g.box[2] || y < g.box[1] || y > g.box[3] || !inCapRegion(g, x, y, gapM)) continue;
+      if (r <= g.z) return r;
+      return Math.min(r, ceilingIn(g, relief, x, y, grade, reach, r));
+    }
+    return r;
+  };
+}
+
+/** The region's ceiling at (x, y): the street level, or an edge's taper over it (stops early once it reaches `stop`). */
+function ceilingIn(g: CapGroup, relief: (x: number, y: number) => number, x: number, y: number, grade: number, reach: number, stop = Infinity): number {
+  let c = g.z;
+  for (const e of g.edges) {
+    if (x < e.box[0] - reach || x > e.box[2] + reach || y < e.box[1] - reach || y > e.box[3] + reach) continue;
+    const dx = e.bx - e.ax, dy = e.by - e.ay, l2 = dx * dx + dy * dy || 1e-12;
+    const t = Math.max(0, Math.min(1, ((x - e.ax) * dx + (y - e.ay) * dy) / l2)), px = e.ax + dx * t, py = e.ay + dy * t, d = Math.hypot(px - x, py - y);
+    if (d > reach) continue;
+    const v = relief(px, py) - grade * d;
+    if (v > c) { c = v; if (c >= stop) return c; }
+  }
+  return c;
+}
+
+/**
+ * What the taper allows at (x, y) inside one record's region (check:viaducts' saddle: the relief over the street level
+ * less this allowance), from `relief` at the region's edges (the same in either state: the taper leaves an edge's
+ * relief as it is); undefined outside the region.
+ */
+export function capAllowance(caps: readonly FloorCap[], relief: (x: number, y: number) => number, grade = CAP_GRADE, gapM = CAP_GAP_M): (x: number, y: number) => number | undefined {
+  const groups = capGroups(caps, gapM), reach = CAP_TAPER_MAX_M / grade;
+  return (x, y) => {
+    for (const g of groups) if (x >= g.box[0] && x <= g.box[2] && y >= g.box[1] && y <= g.box[3] && inCapRegion(g, x, y, gapM)) return ceilingIn(g, relief, x, y, grade, reach) - g.z;
+    return undefined;
+  };
+}

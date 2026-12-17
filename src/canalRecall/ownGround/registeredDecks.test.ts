@@ -6,7 +6,7 @@ import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { capRecordFloors, capViaductFloor, RAIL_VIADUCTS } from './railViaducts';
-import { allFloorCaps, cappedRelief, floorCapsNear, reliefCapIndex, underFloorCap } from './groundV2Caps';
+import { allFloorCaps, CAP_GAP_M, CAP_GRADE, capGroups, cappedRelief, floorCapsNear, reliefCapIndex, taperedCapIndex, underFloorCap } from './groundV2Caps';
 import { CROSSINGS, floorCaps, insideRing, type LngLat } from './crossings';
 import { CARRIED_DECK_TOL_M, CARRIED_GAP_M, CARRIED_LIFT_M, carriedStretches, claimSpan, GRADE_CHAIN_MAX_M, gradeTarget, registeredDeckAt, registeredDeckProfile, registeredRoadDecks, RING_REACH_MAX_M, slicePolyline, type CarriedCandidate, type RegisteredDeck } from './registeredDecks';
 import { DRY_WAY_DECK } from './wayDecks';
@@ -171,6 +171,38 @@ test('carriedStretches: tags, levels and the record overrides, one verdict per s
   assert.deepEqual(vs.map(v => [v.record, v.carried]), [['rec', true], ['far', false]]);
   assert.ok(CARRIED_GAP_M < 200);
   assert.deepEqual(carriedStretches(way({ points: [[0, 100], [80, 100]] }), [d], embank), []);
+});
+
+test('taperedCapIndex: the embankment runs down into the ring at CAP_GRADE, the gap between two decks is capped, outside untouched', () => {
+  // Two decks of one record, x 0..20 and 24..44 (a 4 m gap), y 0..60; street z −1. The relief: the embankment at 5 south
+  // of the rings (the abutment), AHN's wedge under the decks falling from it at 0.1 per metre to y 30, the street (−0.8)
+  // beyond, the gap's AHN ridge at 3.
+  const ring = (x0: number, x1: number) => ({ id: 'r', ring: square(x0, 0, x1, 60), box: [x0, 0, x1, 60] as [number, number, number, number], z: -1 });
+  const caps = [ring(0, 20), ring(24, 44)];
+  const relief = (x: number, y: number) => (y <= 0 ? 5 : x > 20 && x < 24 ? 3 : y < 30 ? 5 - 0.1 * y : -0.8);
+  const t = taperedCapIndex(relief, caps), plain = reliefCapIndex(relief, caps);
+  // Outside every region: untouched.
+  for (const [x, y] of [[-5, 30], [50, 30], [10, -3], [10, 70]]) assert.equal(t(x, y), relief(x, y));
+  // At the abutment edge (y 0+): the relief outside carries on down at CAP_GRADE (no cliff), to the street at 6/CAP_GRADE.
+  assert.ok(Math.abs(t(10, 0.01) - (5 - CAP_GRADE * 0.01)) < 1e-6, `edge ${t(10, 0.01)}`);
+  assert.ok(Math.abs(t(10, 3) - (5 - CAP_GRADE * 3)) < 1e-6);
+  assert.ok(Math.abs(t(10, 6 / CAP_GRADE - 0.01) - (-1 + CAP_GRADE * 0.01)) < 1e-6);
+  assert.equal(t(10, 20), -1);
+  assert.equal(plain(10, 0.01), -1, 'the plain cap is a cliff');
+  // Never above the relief.
+  for (let y = 0.5; y < 60; y += 0.5) assert.ok(t(10, y) <= relief(10, y) + 1e-12);
+  // The gap between the two decks (4 m < CAP_GAP_M) is the record's too: its ridge comes down to the street; the plain cap left it.
+  assert.equal(t(22, 40), -1);
+  assert.equal(plain(22, 40), 3);
+  // The gap's sides are no edges: the ring beside the ridge is not lifted towards it.
+  assert.equal(t(19.5, 40), -1);
+  // Two rings further apart than CAP_GAP_M: the ground between them is untouched.
+  const far = [ring(0, 20), ring(20 + CAP_GAP_M + 2, 40 + CAP_GAP_M)], tf = taperedCapIndex(relief, far);
+  assert.equal(tf(20 + CAP_GAP_M / 2 + 1, 40), relief(20 + CAP_GAP_M / 2 + 1, 40));
+  // The region's edges: the gap-facing sides are left out.
+  const g = capGroups(caps)[0];
+  assert.ok(g.edges.every(e => !(Math.abs(e.ax - 20) < 1e-9 && Math.abs(e.bx - 20) < 1e-9)), 'x 20 faces the other deck');
+  assert.ok(g.edges.some(e => Math.abs(e.ay) < 1e-9 && Math.abs(e.by) < 1e-9), 'y 0 is an edge');
 });
 
 test('slicePolyline and underFloorCap', () => {

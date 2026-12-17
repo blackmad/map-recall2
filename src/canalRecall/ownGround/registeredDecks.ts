@@ -26,7 +26,11 @@
 //           level (carriedStretches; the record's `game.carriedWays` overrides it). Overschiestraat and the Changiweg
 //           ramps have no bridge tag in OSM.
 //   ends    a way end inside a ring runs on to the ring's edge (RING_REACH_MAX_M) and the deck ramps out over the approach
-//           past it to the relief at the line's end, so its ease lies on the embankment, not on the floor cap.
+//           past it to the relief at the line's end, so its ease lies on the embankment, not on the floor cap; only onto
+//           an approach (the line past the end stands within CARRIED_DECK_TOL_M of the deck's level): a ramp-out into the
+//           gap between two decks fell 7 m in 5 m (Schinkel 491212932).
+//   taper   the floor caps run down from the ground outside each ring at CAP_GRADE (groundV2Caps.ts taperedCapIndex,
+//           `capTaper`), David's ride 2026-12-17 at the Jan van Galenstraat.
 //   claims  registered decks do not keep each other off (they share the record's level); a claimed end trims (`trim`).
 //   fills   streetDips fills under or reaching a floor cap's ring are not placed (groundStore.ts, underFloorCap).
 
@@ -300,13 +304,18 @@ export function registeredDeckProfile(w: WayDeckInput, decks: readonly Registere
   const out = ramps.out ?? true;
   // A trimmed end stops at its run (the deck already there carries the rest, and its hole windows, not ours, open the
   // streets under it).
-  const outStart = out && first === first0, outEnd = out && last === last0;
-  const deck: [number, number] = [outStart ? 0 : Math.max(0, run[0] - ABUTMENT_M), outEnd ? s[n - 1] : Math.min(s[n - 1], run[1] + ABUTMENT_M)];
   const rec = decks.find(d => d.id === id)!, grades: RegisteredDeck['grades'] = [];
   for (const rid of [...count.keys()].sort()) { const r = decks.find(d => d.id === rid)!; grades.push(...r.grades); }
   const target = gradeTarget(x, y, s, run, { grades, ...(rec.deckTopZ !== undefined ? { deckTopZ: rec.deckTopZ } : {}) });
+  const z0 = ground(x[0], y[0]), z1 = ground(x[n - 1], y[n - 1]);
+  // Only onto an approach: the line's end within CARRIED_DECK_TOL_M of the deck's level there (the carried approaches
+  // measured −0.74..+2.15 m from the deck top). Far below it the way ends where another deck of the record takes the
+  // road on over the street (Schinkel 491212932: the ramp fell 7 m in 5 m into the gap between two decks): no ramp.
+  const onApproach = (i: number, v: number) => !!at[i] || !target || Math.abs(target(v) - ground(x[i], y[i])) <= CARRIED_DECK_TOL_M;
+  const outStart = out && first === first0 && onApproach(0, run[0]), outEnd = out && last === last0 && onApproach(n - 1, run[1]);
+  const deck: [number, number] = [outStart ? 0 : Math.max(0, run[0] - ABUTMENT_M), outEnd ? s[n - 1] : Math.min(s[n - 1], run[1] + ABUTMENT_M)];
   if (target) {
-    const z0 = ground(x[0], y[0]), z1 = ground(x[n - 1], y[n - 1]), len = s[n - 1] || 1;
+    const len = s[n - 1] || 1;
     // A line end inside a ring (the next way takes the deck on there) stays at the deck's level: its relief is the cap.
     const t0 = target(run[0]), t1 = target(run[1]), g0 = at[0] ? t0 : z0, g1 = at[n - 1] ? t1 : z1;
     const top = (v: number) => (v >= run[0] && v <= run[1]) || (v < run[0] && !outStart) || (v > run[1] && !outEnd) ? target(v)
