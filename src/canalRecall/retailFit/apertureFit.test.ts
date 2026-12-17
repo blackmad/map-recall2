@@ -165,3 +165,14 @@ test('Storefronts 2.0: bespoke GLBs are default-OFF unless opted in or tagged is
   );
   installRetailApertures({ models: {} });
 });
+
+test('Landmark safeguard (plan 2026-12-17): exact tenant or nothing; no nearest-shop fill across pands', () => {
+  const table: ApertureShopTemplateTable = { source: 't', templates: ['cafe'], buildings: { 'NL.IMBAG.Pand.0363100012000001': [0, 2, 0] } };
+  const near = baseOp('flat', { id: 'n', base: [3, 0.15, 0], widthM: 3 });
+  // The cafe's point is 1 m from the opening, but the opening carries no pand of its own: the glass stays as built.
+  assert.deepEqual(matchLiveTenants([near], ['NL.IMBAG.Pand.0363100012000001'], (x, z) => [x, z], table), []);
+  // The opening of another pand (index 1) does not take pand 0's cafe either.
+  assert.deepEqual(matchLiveTenants([{ ...near, pand: 1 }], ['NL.IMBAG.Pand.0363100012000001', 'NL.IMBAG.Pand.0363100012000002'], (x, z) => [x, z], table), []);
+  // Its own pand's opening does.
+  assert.equal(matchLiveTenants([{ ...near, pand: 0 }], ['NL.IMBAG.Pand.0363100012000001'], (x, z) => [x, z], table)[0]?.template, 'cafe');
+});

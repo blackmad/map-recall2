@@ -69,10 +69,6 @@ export function resizePerStorey<F extends {storeyHeights?: number[]; windowHeigh
     const storeyBays = b.storeyBays && Object.fromEntries(Array.from({length: to}, (_, n) => n).filter(n => b.storeyBays![String(src(n))]).map(n => [String(n), b.storeyBays![String(src(n))]]));
     out.balconies = {...b, storeys: keep(b.storeys), ...(b.styleStoreys ? {styleStoreys: keep(b.styleStoreys)} : {}), ...(storeyBays ? {storeyBays} : {})};
   }
-  if (f.retailSlot && typeof f.retailSlot === 'object') {
-    const rs = f.retailSlot;
-    if (rs.residentialDoor || rs.bays || rs.awning?.extent) throw Error(`${f.id}: a type ground with a side-specific retailSlot cannot be mirrored; give the retailSlot per house`);
-  }
   return out;
 }
 

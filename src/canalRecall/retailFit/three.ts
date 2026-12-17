@@ -152,7 +152,7 @@ export function matchLiveTenants(
   }
   if (!unitTenants.length && !pointTenants.length) return [];
 
-  // Assign each opening to its matching unit span (within 6.5 m) or pand shop (exact pand index or nearest within 8 m).
+  // Assign each opening to its matching unit span (within 6.5 m, same pand when known) or its own pand's shop.
   const assignments: Array<{ op: ShopAperture; tenant: TenantMatch }> = [];
   for (const op of eligibleOps) {
     let hit: TenantMatch | undefined;
@@ -164,14 +164,9 @@ export function matchLiveTenants(
         if (d < bestD) { bestD = d; hit = u; }
       }
     }
+    // Landmark safeguard (plan 2026-12-17): exact tenant or nothing. The opening's own pand's shop, never the nearest
+    // shop within 8 m of some other pand; an opening with no pand of its own shows the model's glass as built.
     if (!hit && op.pand !== undefined) hit = byPandIdx.get(op.pand);
-    if (!hit && pointTenants.length) {
-      let bestD = 8.0;
-      for (const s of pointTenants) {
-        const d = Math.hypot(s.mid[0] - op.base[0], s.mid[1] - op.base[2]);
-        if (d < bestD) { bestD = d; hit = s; }
-      }
-    }
     if (hit) assignments.push({ op, tenant: hit });
   }
   if (!assignments.length) return [];
