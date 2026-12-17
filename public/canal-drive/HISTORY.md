@@ -41,6 +41,12 @@
   exactly (tested). Frames: `tests/e2e/window-recess-frames.spec.ts`; desktop shows the shader part, the three phone
   poses were pixel-identical (their near fronts are not drawn from the generic cells). Screenshots
   `whats-new/2026-12-17-window-recess-*`. The opt-in `look-atlas-v1` extract predates it and needs a rebuild.
+- **Window recess v2 (same day):** David: the What's New before/after looked identical, and it was (the shade was
+  under 30 % over a few cm). Now the analytic window draws a 10 cm masonry reveal inside the opening (soffit at 0.40,
+  jambs 0.58 / 0.82 of the wall) with the frame inset behind it, head shade 0.50 over 30 % of the pane, jambs 0.30;
+  the painted cells get the same reveal band and heavier sill shadows. Frames: 15-27 % of pixels change at
+  Bloemgracht and Pieter Calandlaan (was 3-5 %); the white-cased c19 windows on Helmersstraat still change little
+  (open). Screenshots `whats-new/2026-12-17-window-recess-v2-*`.
 - **Centrum groupings kept as raw material:** `artifacts/ensembles/antigravity-centrum-groupings.json` (generator
   `scripts/landmarks/export-antigravity-groupings.ts`, read with `git show` from the archive refs, commit ids inside):
   346 ensembles, 2,868 pands, 301 with monument pands; 266 fit the 6-12 pand lane size, 20 need splitting, 60 are

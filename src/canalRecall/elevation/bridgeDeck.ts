@@ -101,6 +101,11 @@ export interface DeckProfile {
    * end nodes over a sag. Lifted whole; hole windows (`under`) open only where a street crosses under them.
    */
   wayEnds?: [number, number][];
+  /**
+   * Registered dry decks only (ownGround/registeredDecks.ts, `?dryWayDecks=registered`, lane viaduct-decks-20261217): the
+   * crossing record (crossings.ts id) whose road deck the way crosses. Its kit is drawn (parapets over the streets under it).
+   */
+  registered?: string;
 }
 
 /** An outline this much wider than the road deck on a side widens the deck there (DeckProfile.sides), at most OUTLINE_REACH_MAX_M. */
