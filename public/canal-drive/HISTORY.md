@@ -1,6 +1,6 @@
 # Canal Recall — what is built
 
-## Door reveal on, shadow depth 0.85 on, roof depth behind a flag (2026-12-17)
+## Door reveal, shadow depth 0.85 and roof depth, all on (2026-12-17)
 
 - David liked the window recess ("windows are much better, wonder where else"); the plan "Cheap depth and shadow:
   where to paint next" ranked roofs, doors, ground shadows. David 2026-12-17: a darker shaded side is fine if the
@@ -12,7 +12,8 @@
   test keeps every changed pixel within `DOOR_REVEAL_PX` 8 of the case, under `DOOR_CLEAR_PX` 35. Stored atlases
   painted off are keyed `~doorRecess0`. It reaches generic painted doors only (far side of the street, ride
   distance); near doors at the four frame poses are geometry, and the phone shows no change.
-- **Roof depth, `?roofDepth` (look/roofDepth.ts), off.** Each pitched slope vertex carries its height on its own
+- **Roof depth, `?roofDepth` (look/roofDepth.ts), on** (David, asked whether to turn it on: "up to you!"; turned on
+  the same evening; `?roofDepth=0` turns it off). Each pitched slope vertex carries its height on its own
   plane in accent.a (0 eaves to 250 ridge; 255 before), so no triangles; the fragment gets slope length from screen
   derivatives, giving widths in metres: gutter 0.3 m ×0.70, ridge cap 0.15 m ×1.15 (×1.20 read as a seam), slope gain
   ×0.94 → ×1.07. Lines full to 110 m, gone by 190 m (far roof tier), anti-aliased and dropped under 1–2 px as

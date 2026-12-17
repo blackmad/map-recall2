@@ -324,9 +324,9 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on David's approval).
 - **Cheap depth pass (2026-12-17, plan https://claude.ai/artifact/XqnPtkhPpgpnT9gu36khvy; HISTORY "Door reveal on,
   shadow depth 0.85 on")**, what is left:
-  - **Waiting on David: flip `?roofDepth` on.** Built, off by default. Close-camera crop pairs read (anthonisz 3.19 %,
-    helmers 2.30 % mean difference); from the chase camera roofs sit 150–300 m away, past the 190 m line fade, so
-    only the faint slope gain shows there. Lengthening the fade is the lever if he wants form from the chase view.
+  - Roof depth is on by default (2026-12-17). Its fragment cost on real hardware is unmeasured: the derivative maths
+    runs on every fragment of a lit facade chunk. Measure on the M4 Pro at a chase pose; `?roofDepth=0` is the off
+    switch. From the chase camera roofs sit past the 190 m line fade, so only the faint gain shows there.
   - Roof depth not reached: flat roofs and lids (an inset rim costs +4.6–5.2 % triangles a tile), dormer roofs, hip
     ridges, baked coarse shells (SHEL forces accent.a 255: a format bump), block-face / landmark / kit roofs, which
     now read flatter beside generic roofs. Fragment cost of the derivative maths on real hardware unmeasured.

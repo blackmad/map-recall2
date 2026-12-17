@@ -32,8 +32,8 @@ const flatBlock: Feature = { type: 'Feature', geometry: { type: 'Polygon', coord
 const houses = [house('bag:a', 0, 6), house('bag:b', 6, 7, { roofShapeTag: 'mansard' }), house('bag:c', 13, 9, { roofShapeTag: 'hipped' }), flatBlock];
 const streets = new Float32Array([-10, 0, 90, 0]);
 
-test('flag: off unless asked; the building worker gets it', () => {
-  assert.equal(roofDepthOn(''), false);
+test('flag: on unless asked off; the building worker gets it', () => {
+  assert.equal(roofDepthOn(''), true);
   assert.equal(roofDepthOn('?roofDepth=1'), true);
   assert.equal(roofDepthOn('?roofDepth=0'), false);
   assert.equal(withWorkerFlags('w.js', '?roofDepth=1'), 'w.js?roofDepth=1');
@@ -41,10 +41,10 @@ test('flag: off unless asked; the building worker gets it', () => {
 
 test('off: chunks are byte-identical (default and asked off); on changes accent.a of roof-layer slope vertices only', () => {
   for (const mode of ['walls', 'coarse'] as const) {
-    const base = withFlags(undefined, undefined, () => buildFeatureChunk(houses, 'photo', mode, streets));
-    const off = withFlags(false, undefined, () => buildFeatureChunk(houses, 'photo', mode, streets));
-    assert.deepEqual(off, base, `${mode}: off`);
+    // Off (asked) is the pre-2026-12-17 chunk; the default is on.
+    const base = withFlags(false, undefined, () => buildFeatureChunk(houses, 'photo', mode, streets));
     const on = withFlags(true, undefined, () => buildFeatureChunk(houses, 'photo', mode, streets));
+    assert.deepEqual(withFlags(undefined, undefined, () => buildFeatureChunk(houses, 'photo', mode, streets)), on, `${mode}: default on`);
     for (const k of ['positions', 'uvs', 'layers', 'tints', 'indices', 'thin'] as const) assert.deepEqual((on as any)[k], (base as any)[k], `${mode}: ${k}`);
     let coded = 0;
     for (let v = 0; v < on.vertexCount; v++) {
@@ -102,12 +102,10 @@ test('roofDepthAt: gutter dark, ridge light, the gain between; lines gone by the
 });
 
 test('shader: off is the old text exactly; on declares after the chunk varyings and decodes ahead of the contact shade', () => {
-  const base = withFlags(undefined, undefined, compiled), off = withFlags(false, undefined, compiled);
-  assert.equal(off.vertexShader, base.vertexShader);
-  assert.equal(off.fragmentShader, base.fragmentShader);
-  assert.deepEqual(off.defines, base.defines);
+  const base = withFlags(false, undefined, compiled);
   assert.ok(!base.fragmentShader.includes('cityRoofDepth') && !('CITY_ROOF_DEPTH' in base.defines));
   const on = withFlags(true, undefined, compiled);
+  assert.equal(withFlags(undefined, undefined, compiled).fragmentShader, on.fragmentShader, 'default on');
   assert.ok('CITY_ROOF_DEPTH' in on.defines);
   const fs = on.fragmentShader;
   const fn = fs.indexOf('float cityRoofDepth()');

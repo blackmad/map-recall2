@@ -1,5 +1,5 @@
 /**
- * Painted roof depth (depth-shadow plan, lane C; `?roofDepth=1`, default off).
+ * Painted roof depth (depth-shadow plan, lane C; `?roofDepth=0|1`, default on since 2026-12-17).
  *
  * A pitched roof was one flat tone from ridge to gutter, so a block of them read as a grey slab from the street cameras.
  * Three painted cues, at no triangle cost, give each slope its form:
@@ -30,15 +30,18 @@ import { ROOF_TIER_FAR_M } from '../roofTier.ts';
 
 export const ROOF_DEPTH_PARAM = 'roofDepth';
 
-/** `?roofDepth=1`, `globalThis.__canalRecallRoofDepth = true` or ROOF_DEPTH=1 turns it on; off by default. */
+/** On by default since 2026-12-17 (David: "up to you!"; the coordinator turned it on).
+ *  `?roofDepth=0`, `globalThis.__canalRecallRoofDepth = false` or ROOF_DEPTH=0 turns it off. */
+export const ROOF_DEPTH_DEFAULT = true;
 export function roofDepthOn(search?: string): boolean {
   try {
     const g = globalThis as any;
     if (search === undefined && typeof g.__canalRecallRoofDepth === 'boolean') return g.__canalRecallRoofDepth;
     const q = search ?? g.location?.search;
-    if (q !== undefined) return new URLSearchParams(q).get(ROOF_DEPTH_PARAM) === '1';
-    return g.process?.env?.ROOF_DEPTH === '1';
-  } catch { return false; }
+    if (q) { const v = new URLSearchParams(q).get(ROOF_DEPTH_PARAM); if (v !== null && v !== '') return v !== '0' && v !== 'false' && v !== 'off'; }
+    const e = search === undefined ? g.process?.env?.ROOF_DEPTH : undefined;
+    return e === undefined || e === '' ? ROOF_DEPTH_DEFAULT : e !== '0';
+  } catch { return ROOF_DEPTH_DEFAULT; }
 }
 
 export const ROOF_DEPTH = {
