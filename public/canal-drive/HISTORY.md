@@ -10,6 +10,11 @@
   2 s with a 180 ms fade, from a random place in the list, on a line of their own under the bar
   (`loading-screen.js`). The title keeps the real status: route steps, "Settling the map…", then "Building the city…"
   for the rest of the hold. `START_HOLD_BUILDING_LINES`, `START_HOLD_LINE_MS` and `_startHold.lineOffset` are gone.
+- The lines themselves (David, same day): he kept the ones that build the city (dredging, polders, narrowing, piles,
+  gables, pumping, bridges, fishing bikes, houseboats) and dropped the chores (hoist beams, parking, painting, tram
+  bells, window boxes). Seven new ones in that style, his picks and wording from a drafted batch: damming the Amstel,
+  laying out the canal ring, raising the dikes, reclaiming the IJ, settling the foundations, opening the sluices,
+  building windmills. A first batch of tourist-cliché lines (herring, stroopwafels, bitterballen) was rejected.
 - Measured (dev server, SwiftShader): before, the first quip arrived ~4 s into a ~11 s load; after, one shows from the
   first frame and a 10 s load shows five. Timeline: `whats-new/2026-12-17-loading-quips-timeline.jpg` in the
   screenshots repository.

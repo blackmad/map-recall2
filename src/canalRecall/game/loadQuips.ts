@@ -6,26 +6,31 @@
 //
 // Pure policy: presentationRuntime.ts keeps the clock per load (_loadToken) and loading-screen.js draws the line.
 
-/** The lines, as message keys (src/i18n/messages). */
+/**
+ * The lines, as message keys (src/i18n/messages). David's picks (2026-12-17): building and engineering steps done to
+ * the city itself; the chores (parking, painting, tuning, watering, hoist beams) were dropped.
+ */
 export const LOAD_QUIP_KEYS = [
   'ride.load.line.dredging',
+  'ride.load.line.damming',
   'ride.load.line.polders',
+  'ride.load.line.canalRing',
   'ride.load.line.narrowing',
+  'ride.load.line.dikes',
   'ride.load.line.piles',
+  'ride.load.line.reclaiming',
   'ride.load.line.gables',
-  'ride.load.line.hoists',
+  'ride.load.line.foundations',
   'ride.load.line.pumping',
+  'ride.load.line.sluices',
   'ride.load.line.bridges',
-  'ride.load.line.bikes',
+  'ride.load.line.windmills',
   'ride.load.line.fishing',
   'ride.load.line.houseboats',
-  'ride.load.line.shutters',
-  'ride.load.line.trams',
-  'ride.load.line.windowBoxes',
 ] as const;
 export type LoadQuipKey = (typeof LOAD_QUIP_KEYS)[number];
 
-/** How long each line stays up, ms: long enough to read a short joke, short enough that a 10 s load shows five. */
+/** How long each line stays up, ms: long enough to read a short joke, short enough that a 10 s load shows five of the sixteen. */
 export const LOAD_QUIP_MS = 2000;
 /** Each line fades in and out over this long, ms. */
 export const LOAD_QUIP_FADE_MS = 180;
