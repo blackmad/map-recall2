@@ -96,10 +96,10 @@ export const CUT_REACH_M = 600;
 const CLOSING_PHASES: ReadonlySet<string> = new Set(['parse:osm', 'parse:parks', 'parse:roads', 'parse:marks', 'parse:rail', 'parse:courtyards', 'parse:openGround', 'parse:water', 'relief:insert', 'relief:synth', 'cuts:ways', 'decks:place']);
 import { deckReach, flatDeckAprons, footprintAxis, movableApproaches, pointInRing } from './decks.js';
 import { prepareWays, isBridgeWay } from './streets.js';
-import { DIP_FOOT_REACH_M, DIP_MAX_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
-import { allFloorCaps, reliefCapIndex } from './groundV2Caps.js';
-import { nearRegistered, registeredDeckProfile, registeredRoadDecks, type RegisteredDeck } from './registeredDecks.js';
-import { OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
+import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
+import { allFloorCaps, reliefCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
+import { CARRIED_PROBE_M, carriedStretches, claimSpan, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
+import { APPROACH_M, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
 import { landedPlatformRings } from './landedPlatforms.js';
@@ -146,6 +146,47 @@ export function bridgeWayInputs(osms: readonly (OsmGroundExtract | null)[], skip
     const xs = w.points.map(p => p[0]), ys = w.points.map(p => p[1]);
     if (Math.min(...xs) < box[0] || Math.max(...xs) > box[2] || Math.min(...ys) < box[1] || Math.max(...ys) > box[3]) continue;
     ways.push({ id: w.id, name: w.tags.name ?? '', points: w.points, halfWidth: w.section.halfWidth });
+  }
+  return ways;
+}
+
+/** A road way without the bridge tag that may lie on a registered deck (registeredDecks.ts carriedVerdict reads it). */
+/**
+ * A stretch of an OSM road way without the bridge tag that may lie on a registered deck (registeredDecks.ts
+ * carriedStretches reads it): the way cut to one stretch inside the rings plus CARRIED_SLICE_M each side (its
+ * approaches). `id` is synthetic (-(osmId * 64 + k + 1)), unique per stretch, so a long way through several records
+ * (the A10's ways run for 400 m and more) links only the bridge pieces around each stretch into a planning component.
+ */
+export type CarriedWayInput = WayDeckInput & { osmId: number; k: number; tunnel: boolean; layer: number };
+/** A carried stretch's cut reaches this past the stretch: the approach probes (CARRIED_PROBE_M) and a metre. */
+export const CARRIED_SLICE_M = CARRIED_PROBE_M[1] + 1;
+
+/**
+ * `dryWayDecks: 'registered'`: the stretches (CarriedWayInput) of the OSM road ways of these cells without the bridge
+ * tag (bridgeWayInputs has those) inside a registered deck's ring, once each, inside `box`, skipping `skip` ids. Not
+ * yet judged: carriedStretches needs the relief at their approaches, loaded after the component is known.
+ */
+export function carriedWayInputs(osms: readonly (OsmGroundExtract | null)[], decks: readonly RegisteredDeck[], skip: (id: number) => boolean, box: readonly [number, number, number, number]): CarriedWayInput[] {
+  const ways: CarriedWayInput[] = [];
+  if (!decks.length) return ways;
+  const seen = new Set<number>();
+  for (const osm of osms) {
+    const raw = osm ? osm.ways.filter(q => wayDeckHighway(q.tags.highway) && !(q.tags.bridge && q.tags.bridge !== 'no') && !seen.has(q.id) && nearRegistered(decks, q.g.map(g => toLocal(g[0], g[1])))) : [];
+    for (const w of prepareWays(raw, p => toLocal(p[0], p[1]))) {
+      if (seen.has(w.id) || w.points.length < 2) continue;
+      seen.add(w.id);
+      const layer = Number.parseFloat(w.tags.layer ?? '0'), tunnel = !!w.tags.tunnel && w.tags.tunnel !== 'no';
+      const runs = carriedStretches({ id: w.id, points: w.points, bridge: false, tunnel, layer: 0 }, decks, () => 0);
+      runs.forEach((v, k) => {
+        const id = -(w.id * 64 + k + 1);
+        if (!v.run || skip(id)) return;
+        const points = slicePolyline(w.points, v.run[0] - CARRIED_SLICE_M, v.run[1] + CARRIED_SLICE_M);
+        if (points.length < 2) return;
+        const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+        if (Math.min(...xs) < box[0] || Math.max(...xs) > box[2] || Math.min(...ys) < box[1] || Math.max(...ys) > box[3]) return;
+        ways.push({ id, osmId: w.id, k, name: w.tags.name ?? '', points, halfWidth: w.section.halfWidth, tunnel, layer: Number.isFinite(layer) ? layer : 0 });
+      });
+    }
   }
   return ways;
 }
@@ -391,6 +432,8 @@ export class GroundStore {
   private get registeredOn(): boolean { return this.options.dryWayDecks === 'registered'; }
   /** The register's floor caps in the relief (the `floorCaps` option, or `dryWayDecks: 'registered'`). */
   private get floorCapsOn(): boolean { return this.options.floorCaps === true || this.registeredOn; }
+  /** The floor caps placed in the relief (empty unless floorCapsOn). */
+  private floorCapList: FloorCap[] = [];
   private registeredList: RegisteredDeck[] | undefined;
   /** The reviewed records' road decks in the local frame (registeredDecks.ts); empty unless `dryWayDecks: 'registered'`. */
   get registeredDecks(): readonly RegisteredDeck[] {
@@ -494,7 +537,7 @@ export class GroundStore {
     this.surface = new GroundSurface(this.field, map, relief.sceneDatumNAP);
     // The register's floor caps (lane viaduct-decks-20261217): the relief itself, so every reader (decks, streets, rails,
     // the land grid) stands on the capped field. Off by default: the relief is the published extract's, untouched.
-    if (this.floorCapsOn && this.options.crossings !== false) this.surface.relief = reliefCapIndex(this.surface.relief, allFloorCaps(CROSSINGS, p => toLocal(p[0], p[1]), relief.sceneDatumNAP));
+    if (this.floorCapsOn && this.options.crossings !== false) { this.floorCapList = allFloorCaps(CROSSINGS, p => toLocal(p[0], p[1]), relief.sceneDatumNAP); this.surface.relief = reliefCapIndex(this.surface.relief, this.floorCapList); }
     if (trialOn(this.options.trials, 'deckBisect')) this.surface.bisectStations = true;
     const quant = elevation.quantization.xy, size = elevation.cellSizeM;
     const cellOf = (x: number, y: number) => cellKey(Math.floor(x * quant / size), Math.floor(y * quant / size));
@@ -826,6 +869,8 @@ export class GroundStore {
           fills = planned.fills;
           for (const k of Object.keys(planned.stats.skipped) as (keyof typeof planned.stats.skipped)[]) this.dipStats.skipped[k] += planned.stats.skipped[k];
         }
+        // Floor caps on: no street dip fill under a reviewed deck (groundV2Caps.ts underFloorCap).
+        if (this.floorCapList.length) fills = fills.filter(f => !underFloorCap(f.pts, this.floorCapList, f.half + DIP_PAD_M + DIP_BLEND_M));
         for (const f of fills) { this.surface.addFill(f); if (f.of) { if (!f.id.endsWith(':verge')) this.dipStats.footways++; continue; } this.dipStats.dips++; this.dipStats.metres += (f.pts.length - 1) * DIP_STEP_M; if (f.culvert) this.dipStats.culverts++; for (const id of f.ways) this.dipWays.add(id); }
         this.dipStats.ways = this.dipWays.size;
       })();
@@ -928,8 +973,8 @@ export class GroundStore {
    * with (a chain end or a group within WAY_DECK_LINK_M, transitively, over the 3×3's bridge ways), less components an
    * earlier plan did, in id order. A component's decks then come out the same whichever cell plans it.
    */
-  private wayDeckComponents(osms: readonly (OsmGroundExtract | null)[], box: Rect, cell: Rect): WayDeckInput[] {
-    const all = bridgeWayInputs(osms, () => false, [-Infinity, -Infinity, Infinity, Infinity]).sort((a, b) => a.id - b.id);
+  private wayDeckComponents(osms: readonly (OsmGroundExtract | null)[], box: Rect, cell: Rect, extra: readonly WayDeckInput[] = []): WayDeckInput[] {
+    const all = [...bridgeWayInputs(osms, () => false, [-Infinity, -Infinity, Infinity, Infinity]), ...extra].sort((a, b) => a.id - b.id);
     const boxes = all.map(w => [Math.min(...w.points.map(q => q[0])), Math.min(...w.points.map(q => q[1])), Math.max(...w.points.map(q => q[0])), Math.max(...w.points.map(q => q[1]))] as Rect);
     const L = WAY_DECK_LINK_M, linked = (i: number, j: number) => boxes[i][0] - L <= boxes[j][2] && boxes[j][0] - L <= boxes[i][2] && boxes[i][1] - L <= boxes[j][3] && boxes[j][1] - L <= boxes[i][3];
     const comp = all.map((_, i) => i), root = (i: number): number => comp[i] === i ? i : (comp[i] = root(comp[i]));
@@ -964,13 +1009,24 @@ export class GroundStore {
     const wet = waterTest(waters.flatMap(w => w?.polygons ?? []), this.options.planShare !== false);
     const claimed = this.claimedBy(around);
     const wayEnds = this.options.wayEnds !== false;
-    const rawWays = this.det ? this.wayDeckComponents(osms, [x0 - pad, y0 - pad, x1 + pad, y1 + pad], [x0, y0, x1, y1]) : bridgeWayInputs(osms, id => this.wayDeckIds.has(id), [x0 - pad, y0 - pad, x1 + pad, y1 + pad]);
+    // `dryWayDecks: 'registered'`: the untagged road ways that may lie on a registered deck join the components (planned
+    // with the bridge pieces they run on from) but not the bridge ways' passes; carriedVerdict judges them below.
+    const carryIn = this.bridgeGapsOn && this.registeredOn && this.registeredDecks.length ? carriedWayInputs(osms, this.registeredDecks, id => !this.det && this.wayDeckIds.has(id), this.det ? [-Infinity, -Infinity, Infinity, Infinity] : [x0 - pad, y0 - pad, x1 + pad, y1 + pad]) : [];
+    const carryIds = new Set(carryIn.map(w => w.id));
+    const planned = this.det ? this.wayDeckComponents(osms, [x0 - pad, y0 - pad, x1 + pad, y1 + pad], [x0, y0, x1, y1], carryIn) : [...bridgeWayInputs(osms, id => this.wayDeckIds.has(id), [x0 - pad, y0 - pad, x1 + pad, y1 + pad]), ...carryIn];
+    const carryWays = carryIds.size ? planned.filter(w => carryIds.has(w.id)) as CarriedWayInput[] : [];
+    const rawWays = carryIds.size ? planned.filter(w => !carryIds.has(w.id)) : planned;
     const ways = wayEnds ? rawWays.filter(w => !isDryOverpassReplaced(`OSM${w.id}`)) : rawWays;
     pageFrameBudget()?.close('waydecks-setup');
     // A component may reach past this cell's relief pad: its relief too, so the answer does not depend on what else is loaded.
     if (this.det && ways.length) {
       const r = WAY_DECK_LINK_M + ROAD_EDGE_REACH_MAX_M + 10;
       await this.waited(this.ensureRelief([Math.min(...ways.flatMap(w => w.points.map(q => q[0]))) - r, Math.min(...ways.flatMap(w => w.points.map(q => q[1]))) - r, Math.max(...ways.flatMap(w => w.points.map(q => q[0]))) + r, Math.max(...ways.flatMap(w => w.points.map(q => q[1]))) + r]), wait);
+    }
+    // The carried candidates' approaches (CARRIED_PROBE_M past the rings) and their decks' ends read the relief too.
+    if (carryWays.length) {
+      const r = CARRIED_PROBE_M[1] + APPROACH_M + 10, b = carryWays.flatMap(w => w.points);
+      await this.waited(this.ensureRelief([Math.min(...b.map(q => q[0])) - r, Math.min(...b.map(q => q[1])) - r, Math.max(...b.map(q => q[0])) + r, Math.max(...b.map(q => q[1])) + r]), wait);
     }
     // Consecutive pieces of one bridge join first (wayDecks.ts joinChains).
     const joined = this.options.wayDeckChains === false ? { ways, members: new Map(ways.map(w => [w.id, [w.id]])) } : joinChains(ways, loadSliceOn('ground')), chained = joined.ways, ground = this.options.wayDeckHoles === false ? undefined : this.deckGround;
@@ -1002,7 +1058,8 @@ export class GroundStore {
       const near = (p: DeckProfile, x: number, y: number) => {
         const [a0, b0, a1, b1] = p.bbox;
         if (x < a0 || x > a1 || y < b0 || y > b1) return false;
-        for (let i = 0; i < p.x.length; i++) if (p.s[i] >= p.deck[0] && p.s[i] <= p.deck[1] && Math.hypot(p.x[i] - x, p.y[i] - y) <= p.halfWidth[i]) return true;
+        const span = claimSpan(p);
+        for (let i = 0; i < p.x.length; i++) if (p.s[i] >= span[0] && p.s[i] <= span[1] && Math.hypot(p.x[i] - x, p.y[i] - y) <= p.halfWidth[i]) return true;
         return false;
       };
       const wetRegistered = (x: number, y: number) => wet(x, y);
@@ -1010,9 +1067,22 @@ export class GroundStore {
         const w = chained[i];
         if (crossings[i].p || done.has(w.id) || !nearRegistered(decks, w.points)) continue;
         // Another deck's carriageway (a measured deck, a flat footprint, a deck planned above) keeps the way off.
-        const taken = (x: number, y: number) => claimed(x, y) || wetRegistered(x, y) || profiles.some(q => near(q, x, y));
-        const p = registeredDeckProfile(w, decks, this.deckGround, taken);
+        const taken = (x: number, y: number) => claimed(x, y) || wetRegistered(x, y) || profiles.some(q => !q.registered && near(q, x, y));
+        const p = registeredDeckProfile(w, decks, this.deckGround, taken, { trim: true });
         if (p) { profiles.push(p); dry.add(p); for (const id of joined.members.get(w.id) ?? [w.id]) registeredIds.add(id); }
+        await pace('waydecks-registered');
+      }
+      // Then the ways the deck carries without the bridge tag (registeredDecks.ts carriedVerdict), each cut to its
+      // stretch inside the rings, in id order; a tagged deck already there trims its ends.
+      for (const w of carryWays) {
+        // The slice holds one stretch (the next is more than CARRIED_GAP_M away, past the slice's margin).
+        const v = carriedStretches({ id: w.osmId, points: w.points, bridge: false, tunnel: w.tunnel, layer: w.layer }, decks, this.deckGround)[0];
+        const points = v?.carried && v.run ? slicePolyline(w.points, v.run[0], v.run[1]) : [];
+        if (points.length >= 2) {
+          const taken = (x: number, y: number) => claimed(x, y) || wetRegistered(x, y) || profiles.some(q => !q.registered && near(q, x, y));
+          const p = registeredDeckProfile({ id: w.osmId, name: w.name, points, halfWidth: w.halfWidth }, decks, this.deckGround, taken, { trim: true, ...(w.k ? { idSuffix: `-${w.k}` } : {}) });
+          if (p) { profiles.push(p); dry.add(p); registeredIds.add(w.id); }
+        }
         await pace('waydecks-registered');
       }
     }
@@ -1037,7 +1107,8 @@ export class GroundStore {
         const near = (p: DeckProfile, x: number, y: number) => {
           const [a0, b0, a1, b1] = p.bbox;
           if (x < a0 || x > a1 || y < b0 || y > b1) return false;
-          for (let i = 0; i < p.x.length; i++) if (p.s[i] >= p.deck[0] && p.s[i] <= p.deck[1] && Math.hypot(p.x[i] - x, p.y[i] - y) <= p.halfWidth[i]) return true;
+          const span = claimSpan(p);
+        for (let i = 0; i < p.x.length; i++) if (p.s[i] >= span[0] && p.s[i] <= span[1] && Math.hypot(p.x[i] - x, p.y[i] - y) <= p.halfWidth[i]) return true;
           return false;
         };
         for (const w of rest) {
@@ -1052,6 +1123,7 @@ export class GroundStore {
       }
     }
     for (const w of ways) { this.wayDeckIds.add(w.id); this.planTrace?.('wayDeck', String(w.id), key); }
+    for (const w of carryWays) this.wayDeckIds.add(w.id);
     // roads-v1: the parapets stand at the road surfaces' outer edges (carriageway, cycle path, footway), not the way's drawn half-width (wayDecks.ts roadEdgeSides).
     if (profiles.length && this.options.roads === true && this.options.wayDeckCarriage !== false) {
       const cells = await this.waited(Promise.all(around.map(k => this.roadCell(k))), wait);

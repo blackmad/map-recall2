@@ -66,3 +66,30 @@ export function reliefCapIndex(relief: (x: number, y: number) => number, caps: r
 export function allFloorCaps(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2, datumNAP: number): FloorCap[] {
   return floorCapsNear(records, project, datumNAP, [-Infinity, -Infinity, Infinity, Infinity]);
 }
+
+/**
+ * Does any of the points lie in a cap's ring? (lane viaduct-decks-20261217: with the floor caps on, a street dip fill
+ * (streetDips.ts) under a reviewed deck is the cap's dip, not a culvert's: the fill lifted the Europaboulevard 1.7 m
+ * over the record's street level under the A10 deck. The record's level holds there.) `reach`: or within this of a
+ * ring (a fill's footprint: its half-width, pad and blend).
+ */
+export function underFloorCap(points: readonly Vec2[], caps: readonly FloorCap[], reach = 0): boolean {
+  for (const c of caps) for (const [x, y] of points) {
+    if (x < c.box[0] - reach || x > c.box[2] + reach || y < c.box[1] - reach || y > c.box[3] + reach) continue;
+    if (pointInRingCap(c.ring, x, y)) return true;
+    if (reach > 0) for (let i = 0, j = c.ring.length - 1; i < c.ring.length; j = i++) {
+      const [ax, ay] = c.ring[j], [bx, by] = c.ring[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1e-9;
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2));
+      if (Math.hypot(ax + dx * t - x, ay + dy * t - y) <= reach) return true;
+    }
+  }
+  return false;
+}
+function pointInRingCap(ring: readonly Vec2[], x: number, y: number): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}

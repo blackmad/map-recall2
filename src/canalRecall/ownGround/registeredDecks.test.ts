@@ -6,9 +6,9 @@ import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { capRecordFloors, capViaductFloor, RAIL_VIADUCTS } from './railViaducts';
-import { allFloorCaps, cappedRelief, floorCapsNear, reliefCapIndex } from './groundV2Caps';
+import { allFloorCaps, cappedRelief, floorCapsNear, reliefCapIndex, underFloorCap } from './groundV2Caps';
 import { CROSSINGS, floorCaps, insideRing, type LngLat } from './crossings';
-import { GRADE_CHAIN_MAX_M, gradeTarget, registeredDeckAt, registeredDeckProfile, registeredRoadDecks, type RegisteredDeck } from './registeredDecks';
+import { CARRIED_DECK_TOL_M, CARRIED_GAP_M, CARRIED_LIFT_M, carriedStretches, claimSpan, GRADE_CHAIN_MAX_M, gradeTarget, registeredDeckAt, registeredDeckProfile, registeredRoadDecks, RING_REACH_MAX_M, slicePolyline, type CarriedCandidate, type RegisteredDeck } from './registeredDecks';
 import { DRY_WAY_DECK } from './wayDecks';
 import { railLevels, levelAt } from './railProfile';
 import type { RailWay } from './railTracks';
@@ -86,14 +86,16 @@ test('registeredDeckProfile: the stretch inside the ring, at the grade sides, a 
   assert.equal(p.water, null);
   const sOf = (x: number) => x + 6; // the line starts APPROACH_M before the way
   assert.ok(Math.abs(p.wayEnds![0][0] - sOf(20.5)) <= 0.5 && Math.abs(p.wayEnds![0][1] - sOf(59.5)) <= 0.5, JSON.stringify(p.wayEnds));
-  assert.ok(Math.abs(p.deck[0] - (p.wayEnds![0][0] - 1)) < 1e-9);
-  // Deck top = chord between the line's ends (6, 6) + h: the grade sides' line (6 at x 18, 6.4 at x 62).
+  // The deck runs over the whole line (RAMP_OUT): past the run it falls to the relief at the line's ends.
+  assert.deepEqual(p.deck, [0, p.s[p.s.length - 1]]);
+  // Deck top = chord between the line's ends (6, 6) + h: the grade sides' line (6 at x 18, 6.4 at x 62) on the run.
   const n = p.s.length, chord = (i: number) => ground(p.x[0]) + (ground(p.x[n - 1]) - ground(p.x[0])) * p.s[i] / p.s[n - 1];
+  const top = (x: number) => 6 + 0.4 * (Math.min(62, Math.max(18, x)) - 18) / 44, [r0, r1] = p.wayEnds![0];
   for (let i = 0; i < n; i++) {
-    if (p.s[i] < p.deck[0] || p.s[i] > p.deck[1]) { assert.equal(p.h[i], 0); continue; }
-    const want = 6 + 0.4 * (Math.min(62, Math.max(18, p.x[i])) - 18) / 44;
-    assert.ok(Math.abs(chord(i) + p.h[i] - want) < 1e-6, `top at x ${p.x[i]}`);
+    const s = p.s[i], want = s < r0 ? 6 + (top(r0 - 6) - 6) * s / r0 : s > r1 ? top(r1 - 6) + (6 - top(r1 - 6)) * (s - r1) / (p.s[n - 1] - r1) : top(p.x[i]);
+    assert.ok(Math.abs(chord(i) + p.h[i] - want) < 1e-6, `top at x ${p.x[i]}: ${chord(i) + p.h[i]} vs ${want}`);
   }
+  assert.equal(p.h[0], 0); assert.equal(p.h[n - 1], 0);
   // Outside every ring, claimed, or a corner graze: no deck.
   assert.equal(registeredDeckProfile({ ...w, points: [[0, 40], [80, 40]] }, [deck()], ground, () => false), null);
   assert.equal(registeredDeckProfile(w, [deck()], ground, (x) => x > 30 && x < 31), null);
@@ -113,6 +115,72 @@ test('registeredDeckProfile: deckTop when no grade side reaches the way; a long 
   assert.equal(t(0), 3); assert.equal(t(10), 4); assert.equal(t(30), 5);
   assert.equal(gradeTarget([0], [0], [0], [0, 1], { grades: [{ at: [0, 0], z: 1.5 }] })!(7), 1.5);
   assert.equal(gradeTarget([0], [0], [0], [0, 1], { grades: [] }), null);
+});
+
+test('registeredDeckProfile: a way end inside the ring runs on to its edge; claimed ends trim; claimSpan', () => {
+  const ground = (x: number) => (x > 20 && x < 60 ? -1 : 4);
+  // The way stops at x 40, inside the ring (the next way takes the deck on): the approach reaches the ring's edge (60)
+  // and APPROACH_M past it, the deck stays level to the edge and falls to the relief only outside it.
+  const p = registeredDeckProfile({ id: 3, name: '', points: [[0, 0], [40, 0]], halfWidth: 3 }, [deck({ deckTopZ: 5 })], ground, () => false)!;
+  const n = p.s.length, end = p.x[n - 1];
+  assert.ok(end >= 60 + 6 - 0.5 && end <= 60 + 6 + 1, `line end ${end}`);
+  const z = (i: number) => ground(p.x[0]) + (ground(p.x[n - 1]) - ground(p.x[0])) * p.s[i] / p.s[n - 1] + p.h[i];
+  for (let i = 0; i < n; i++) if (p.x[i] > 21 && p.x[i] < 59.5) assert.ok(Math.abs(z(i) - 5) < 1e-6, `level at x ${p.x[i]}`);
+  assert.ok(p.wayEnds![0][1] >= p.s[n - 1] - 7, 'the stations inside the ring are the run');
+  // A way end inside the ring with no edge within RING_REACH_MAX_M: the approach stops there.
+  const big = deck({ ring: square(20, -15, 200, 15), box: [20, -15, 200, 15], deckTopZ: 5 });
+  const q = registeredDeckProfile({ id: 4, name: '', points: [[0, 0], [40, 0]], halfWidth: 3 }, [big], () => 0, () => false)!;
+  assert.ok(Math.abs(q.x[q.s.length - 1] - (40 + RING_REACH_MAX_M + 6)) <= 0.6);
+  // trim: claimed stations at the ends come off (the deck keeps to its run there); a claim inside the run still refuses.
+  const claim = (x: number) => x < 30;
+  assert.equal(registeredDeckProfile({ id: 5, name: '', points: [[0, 0], [80, 0]], halfWidth: 3 }, [deck({ deckTopZ: 5 })], ground, claim), null);
+  const t = registeredDeckProfile({ id: 5, name: '', points: [[0, 0], [80, 0]], halfWidth: 3 }, [deck({ deckTopZ: 5 })], ground, claim, { trim: true })!;
+  assert.ok(t.x[t.s.findIndex(v => v >= t.wayEnds![0][0])] >= 30 - 0.5);
+  assert.ok(Math.abs(t.deck[0] - (t.wayEnds![0][0] - 1)) < 1e-9, 'a trimmed end stops at its run');
+  assert.equal(t.deck[1], t.s[t.s.length - 1]);
+  assert.equal(registeredDeckProfile({ id: 5, name: '', points: [[0, 0], [80, 0]], halfWidth: 3 }, [deck({ deckTopZ: 5 })], ground, x => x > 39 && x < 41, { trim: true }), null);
+  assert.equal(registeredDeckProfile({ id: 5, name: '', points: [[0, 0], [80, 0]], halfWidth: 3 }, [deck({ deckTopZ: 5 })], ground, () => false, { idSuffix: '-1' })!.id, 'OSM5-1');
+  assert.deepEqual(claimSpan({ deck: [0, 90], registered: 'rec', wayEnds: [[10, 50]] }), [9, 51]);
+  assert.deepEqual(claimSpan({ deck: [3, 40] }), [3, 40]);
+});
+
+test('carriedStretches: tags, levels and the record overrides, one verdict per stretch', () => {
+  // Deck top 5, street -1 (scene z). Approaches: on the embankment (4.4) carried, at the street (-0.8) passing under.
+  const d = deck({ deckTopZ: 5 }), way = (o: Partial<CarriedCandidate> = {}): CarriedCandidate => ({ id: 9, points: [[0, 0], [80, 0]], bridge: false, tunnel: false, layer: 0, ...o });
+  const embank = (x: number) => (x > 20 && x < 60 ? -1 : 4.4), street = (x: number) => (x > 20 && x < 60 ? -1 : -0.8);
+  const one = (w: CarriedCandidate, g: (x: number, y: number) => number, decks = [d]) => { const v = carriedStretches(w, decks, g); assert.equal(v.length, 1); return v[0]; };
+  const lv = one(way(), embank);
+  assert.equal(lv.carried, true); assert.equal(lv.why, 'levels'); assert.equal(lv.record, 'rec');
+  assert.ok(Math.abs(lv.approachZ! - 4.4) < 1e-9 && Math.abs(lv.run![0] - 21) <= 1 && Math.abs(lv.run![1] - 59) <= 1);
+  assert.deepEqual([one(way(), street).carried, one(way(), street).why], [false, 'under']);
+  // The deck top too far over the approach (another level): not carried.
+  assert.equal(one(way(), (x: number) => (x > 20 && x < 60 ? -1 : 5 + CARRIED_DECK_TOL_M + 0.1)).why, 'under');
+  // Within the deck tolerance but not CARRIED_LIFT_M over the street: not carried.
+  assert.equal(one(way(), embank, [deck({ deckTopZ: 5, streetZ: 4.4 - CARRIED_LIFT_M + 0.1 })]).why, 'under');
+  assert.deepEqual([one(way({ bridge: true }), street).why, one(way({ layer: 1 }), street).why], ['bridge', 'layer']);
+  assert.deepEqual([one(way({ tunnel: true }), embank).why, one(way({ layer: -1, bridge: true }), embank).why], ['tunnel', 'tunnel']);
+  // Ends inside the ring: no approach to read.
+  assert.equal(one(way({ points: [[25, 0], [55, 0]] }), embank).why, 'no-approach');
+  // The record's overrides win over everything.
+  assert.deepEqual([one(way(), street, [deck({ deckTopZ: 5, add: [9] })]).why, one(way({ bridge: true }), embank, [deck({ deckTopZ: 5, drop: [9] })]).why], ['add', 'drop']);
+  assert.equal(one(way(), street, [deck({ deckTopZ: 5, add: [9] })]).carried, true);
+  // Two records far apart along one way: a verdict each (over the first, under the second).
+  const far = deck({ id: 'far', ring: square(220, -15, 260, 15), box: [220, -15, 260, 15], deckTopZ: 5 });
+  const g2 = (x: number) => (x > 20 && x < 60) || (x > 220 && x < 260) ? -1 : x < 140 ? 4.4 : -0.8;
+  const vs = carriedStretches(way({ points: [[0, 0], [300, 0]] }), [d, far], g2);
+  assert.deepEqual(vs.map(v => [v.record, v.carried]), [['rec', true], ['far', false]]);
+  assert.ok(CARRIED_GAP_M < 200);
+  assert.deepEqual(carriedStretches(way({ points: [[0, 100], [80, 100]] }), [d], embank), []);
+});
+
+test('slicePolyline and underFloorCap', () => {
+  assert.deepEqual(slicePolyline([[0, 0], [10, 0], [10, 10]], 5, 15), [[5, 0], [10, 0], [10, 5]]);
+  assert.deepEqual(slicePolyline([[0, 0], [10, 0]], -3, 4), [[0, 0], [4, 0]]);
+  const cap = { id: 'c', ring: square(0, 0, 10, 10), box: [0, 0, 10, 10] as [number, number, number, number], z: 0 };
+  assert.equal(underFloorCap([[5, 5]], [cap]), true);
+  assert.equal(underFloorCap([[13, 5]], [cap]), false);
+  assert.equal(underFloorCap([[13, 5]], [cap], 3.5), true);
+  assert.equal(underFloorCap([[13, 5]], []), false);
 });
 
 test('registeredRoadDecks: reviewed road decks of the register only, scene levels', () => {
@@ -190,4 +258,19 @@ test('GroundStore: registered decks and caps at the A10 Basisweg; the default st
     const mid = d.profile.s.length >> 1;
     assert.ok(on.surface.height(d.profile.x[mid], d.profile.y[mid]) - streetZ > 5, 'the deck stands over the street');
   }
+});
+
+test('GroundStore: the untagged A10 over the Overschiestraat is carried (levels), the street under it stays at its level', { skip: !haveCells, timeout: 300_000 }, async () => {
+  const { GroundStore, toLocal } = await import('./groundStore');
+  const rec = CROSSINGS.find(r => r.id === 'overschiestraat-underpass')!;
+  const [ax, ay] = toLocal(rec.at[0], rec.at[1]);
+  const on = new GroundStore(read, { parks: true, roads: true, rails: true, dryWayDecks: 'registered' });
+  await on.init();
+  await on.cellInput(on.cellAt(ax, ay), 0);
+  const streetZ = rec.heights.streetUnder! - on.relief.sceneDatumNAP, deckZ = rec.heights.deckTop! - on.relief.sceneDatumNAP;
+  const decks = on.surface.decks.filter(d => d.profile.registered === 'overschiestraat-underpass');
+  // OSM 7381785 / 7381798 (the carriageways) and the slips: none is bridge-tagged.
+  assert.ok(decks.some(d => d.profile.id === 'OSM7381785') && decks.some(d => d.profile.id === 'OSM7381798'), decks.map(d => d.profile.id).join());
+  assert.ok(Math.abs(on.surface.height(ax, ay) - deckZ) < 0.1, `deck at ${on.surface.height(ax, ay)}`);
+  assert.ok(on.surface.relief(ax, ay) <= streetZ + 1e-9);
 });

@@ -20,6 +20,15 @@
 //           takes neither: it lies on the chord between the AHN relief at its two ends (the embankments' tops).
 //   under   the stretch is the deck's way-end range (DeckProfile.wayEnds): the streets crossing under it open hole windows
 //           (groundStore.ts wayEndWindows) where they drape on the capped relief, the deck's own road stays on the deck.
+//
+// Round 2 (2026-12-17, decided: registered decks do not depend on the OSM bridge tag):
+//   carried the ways a deck carries are the bridge-tagged ones and the untagged ones whose approaches stand at the deck's
+//           level (carriedStretches; the record's `game.carriedWays` overrides it). Overschiestraat and the Changiweg
+//           ramps have no bridge tag in OSM.
+//   ends    a way end inside a ring runs on to the ring's edge (RING_REACH_MAX_M) and the deck ramps out over the approach
+//           past it to the relief at the line's end, so its ease lies on the embankment, not on the floor cap.
+//   claims  registered decks do not keep each other off (they share the record's level); a claimed end trims (`trim`).
+//   fills   streetDips fills under or reaching a floor cap's ring are not placed (groundStore.ts, underFloorCap).
 
 import type { DeckProfile } from '../elevation/bridgeDeck.js';
 import { insideRing, type Carries, type CrossingRuntime, type LngLat } from './crossings.js';
@@ -32,6 +41,8 @@ export const ROAD_CARRIES: ReadonlySet<Carries> = new Set<Carries>(['road', 'mot
 export const REGISTERED_MIN_RUN_M = 4;
 /** A grade side farther than this from the way's line is another carriageway's (or the rail's), metres. */
 export const GRADE_REACH_M = 30;
+/** A registered deck's approach past a way end inside a ring runs on to the ring's edge, at most this far, metres. */
+export const RING_REACH_MAX_M = 40;
 /** A stretch inside one record longer than this lies on the AHN relief at its ends, not on the record's levels, metres. */
 export const GRADE_CHAIN_MAX_M = 150;
 
@@ -47,6 +58,9 @@ export interface RegisteredDeck {
   deckTopZ?: number;
   /** heights.gradeSides (scene z). */
   grades: { at: Vec2; z: number }[];
+  /** The record's `game.carriedWays` (carriedVerdict's overrides). */
+  add?: readonly number[];
+  drop?: readonly number[];
 }
 
 /** The road decks of the reviewed records (not `level` or `none`), placed with `project`. */
@@ -61,10 +75,20 @@ export function registeredRoadDecks(records: readonly CrossingRuntime[], project
       out.push({
         id: r.id, ring, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], carries: d.carries, grades,
         ...(h.streetUnder !== undefined ? { streetZ: h.streetUnder - datumNAP } : {}), ...(h.deckTop !== undefined ? { deckTopZ: h.deckTop - datumNAP } : {}),
+        ...(r.game?.carriedWays?.add?.length ? { add: r.game.carriedWays.add } : {}), ...(r.game?.carriedWays?.drop?.length ? { drop: r.game.carriedWays.drop } : {}),
       });
     }
   }
   return out;
+}
+
+/**
+ * The stations of a deck that carry its road for another way's claim test: a registered deck's run inside the rings
+ * plus ABUTMENT_M (its ramps out onto the approaches lift the surface but carry no other way), else its deck span.
+ */
+export function claimSpan(p: Pick<DeckProfile, 'deck' | 'registered' | 'wayEnds'>): readonly [number, number] {
+  const r = p.registered ? p.wayEnds?.[0] : undefined;
+  return r ? [r[0] - ABUTMENT_M, r[1] + ABUTMENT_M] : p.deck;
 }
 
 /** The first registered deck whose ring holds (x, y). */
@@ -78,6 +102,111 @@ export function nearRegistered(decks: readonly RegisteredDeck[], points: readonl
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const [x, y] of points) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
   return decks.some(d => d.box[0] <= x1 && x0 <= d.box[2] && d.box[1] <= y1 && y0 <= d.box[3]);
+}
+
+/**
+ * Carried ways (Lane 0, decided 2026-12-17: registered decks do not depend on the OSM bridge tag). A road way with a
+ * REGISTERED_MIN_RUN_M stretch inside a record's road deck is carried by the deck when
+ *   - the record lists it in `game.carriedWays.add` (and not when it lists it in `drop`, whatever else holds);
+ *   - it is tagged bridge, or layer >= 1 (tunnel or layer < 0: never);
+ *   - else by levels: the bare relief on the way itself just past its stretch (CARRIED_PROBE_M, outside every
+ *     registered ring: the embankment or the ramp it comes in on) stands within CARRIED_DECK_TOL_M of the record's deck
+ *     top and at least CARRIED_LIFT_M over its street level. No approach sample (the way ends inside the ring): not
+ *     carried (the record's `add` says otherwise).
+ * Measured 2026-12-17 over the 27 reviewed records with a road deck (211 ways with >= 4 m inside a ring, labelled by
+ * the records' binds.over / binds.under): the untagged carried ways' approaches stand -0.74..+2.15 m from the deck top
+ * and >= 3.36 m over the street; the ways passing under, <= 1.79 m over the street and >= 3.57 m under the deck top.
+ * Both limits sit in those gaps; every labelled way with an approach sample is classified as its binds say.
+ */
+export const CARRIED_DECK_TOL_M = 2.5, CARRIED_LIFT_M = 2.5;
+/** Approach samples: this far past each end of a way's stretch inside the rings, every metre (outside every ring). */
+export const CARRIED_PROBE_M: readonly [number, number] = [2, 12];
+
+/** An OSM road way as carriedVerdict reads it (`points` in the local frame). */
+export interface CarriedCandidate { id: number; points: readonly Vec2[]; bridge: boolean; tunnel: boolean; layer: number }
+export type CarriedWhy = 'add' | 'drop' | 'outside' | 'tunnel' | 'bridge' | 'layer' | 'levels' | 'no-approach' | 'no-level' | 'under';
+export interface CarriedVerdict {
+  carried: boolean;
+  why: CarriedWhy;
+  /** The record most of the stretch lies in. */
+  record?: string;
+  /** The stretch inside the rings, metres along the way. */
+  run?: [number, number];
+  /** The approach samples' median (scene z), when read. */
+  approachZ?: number;
+}
+
+/** Stations every `step` metres along a polyline (the last point included), with their distance along it. */
+function stationsOf(points: readonly Vec2[], step: number): { p: Vec2; s: number }[] {
+  const out: { p: Vec2; s: number }[] = [];
+  let s0 = 0;
+  for (let i = 0; i + 1 < points.length; i++) {
+    const [ax, ay] = points[i], [bx, by] = points[i + 1], l = Math.hypot(bx - ax, by - ay);
+    const n = Math.max(1, Math.ceil(l / step));
+    for (let j = i === 0 ? 0 : 1; j <= n; j++) out.push({ p: [ax + (bx - ax) * j / n, ay + (by - ay) * j / n], s: s0 + l * j / n });
+    s0 += l;
+  }
+  return out;
+}
+
+/** Stretches of one way inside the rings separated by more than this outside them are judged apart (one way through two records), metres. */
+export const CARRIED_GAP_M = 2 * CARRIED_PROBE_M[1];
+
+/**
+ * Is the way carried by a registered deck? One verdict per stretch inside the rings (stretches more than CARRIED_GAP_M
+ * apart are separate: the A10's way 7381798 runs over the Overschiestraat and under the Henk Sneevlietweg), each by the
+ * rule above. Pure: `ground` is the bare relief. No stretch: [].
+ */
+export function carriedStretches(w: CarriedCandidate, decks: readonly RegisteredDeck[], ground: (x: number, y: number) => number): CarriedVerdict[] {
+  if (w.points.length < 2 || !nearRegistered(decks, w.points)) return [];
+  const st = stationsOf(w.points, 1), at = st.map(q => registeredDeckAt(decks, q.p[0], q.p[1]));
+  const runs: [number, number][] = [];
+  for (let i = 0; i < st.length; i++) {
+    if (!at[i]) continue;
+    const l = runs[runs.length - 1];
+    if (l && st[i].s - st[l[1]].s <= CARRIED_GAP_M) l[1] = i; else runs.push([i, i]);
+  }
+  return runs.map(([first, last]) => {
+    const count = new Map<string, number>();
+    for (let i = first; i <= last; i++) { const d = at[i]; if (d) count.set(d.id, (count.get(d.id) ?? 0) + 1); }
+    const record = [...count].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0];
+    const run: [number, number] = [st[first].s, st[last].s], base = { record, run };
+    const touched = decks.filter(d => count.has(d.id));
+    if (touched.some(d => d.drop?.includes(w.id))) return { carried: false, why: 'drop', ...base };
+    if (touched.some(d => d.add?.includes(w.id))) return { carried: true, why: 'add', ...base };
+    if (run[1] - run[0] < REGISTERED_MIN_RUN_M) return { carried: false, why: 'outside', ...base };
+    if (w.tunnel || w.layer < 0) return { carried: false, why: 'tunnel', ...base };
+    if (w.bridge) return { carried: true, why: 'bridge', ...base };
+    if (w.layer >= 1) return { carried: true, why: 'layer', ...base };
+    const zs: number[] = [];
+    for (const q of st) {
+      const past = q.s < run[0] ? run[0] - q.s : q.s > run[1] ? q.s - run[1] : 0;
+      if (past >= CARRIED_PROBE_M[0] && past <= CARRIED_PROBE_M[1] && !registeredDeckAt(decks, q.p[0], q.p[1])) zs.push(ground(q.p[0], q.p[1]));
+    }
+    if (!zs.length) return { carried: false, why: 'no-approach', ...base };
+    zs.sort((a, b) => a - b);
+    const z = zs[zs.length >> 1], rec = decks.find(d => d.id === record)!;
+    const deckZ = rec.deckTopZ ?? (rec.grades.length ? Math.max(...rec.grades.map(g => g.z)) : undefined);
+    if (deckZ === undefined) return { carried: false, why: 'no-level', ...base, approachZ: z };
+    const carried = Math.abs(z - deckZ) <= CARRIED_DECK_TOL_M && (rec.streetZ === undefined || z - rec.streetZ >= CARRIED_LIFT_M);
+    return { carried, why: carried ? 'levels' : 'under', ...base, approachZ: z };
+  });
+}
+
+/** The part of a polyline between `s0` and `s1` metres along it. */
+export function slicePolyline(points: readonly Vec2[], s0: number, s1: number): Vec2[] {
+  const out: Vec2[] = [];
+  let s = 0;
+  const lerp = (a: Vec2, b: Vec2, t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  for (let i = 0; i + 1 < points.length; i++) {
+    const a = points[i], b = points[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), e = s + l;
+    if (e >= s0 && s <= s1 && l > 0) {
+      if (!out.length) out.push(lerp(a, b, Math.max(0, (s0 - s) / l)));
+      out.push(lerp(a, b, Math.min(1, (s1 - s) / l)));
+    }
+    s = e;
+  }
+  return out;
 }
 
 /**
@@ -113,7 +242,8 @@ export function gradeTarget(x: ArrayLike<number>, y: ArrayLike<number>, s: Array
  * Stations every WAY_DECK_STEP_M, APPROACH_M past the way's ends straight; the deck span the stretch plus ABUTMENT_M at
  * each end; `h` the target top (gradeTarget) over the chord between `ground` at the line's ends, never under it.
  */
-export function registeredDeckProfile(w: WayDeckInput, decks: readonly RegisteredDeck[], ground: (x: number, y: number) => number, claimed: (x: number, y: number) => boolean): DeckProfile | null {
+export function registeredDeckProfile(w: WayDeckInput, decks: readonly RegisteredDeck[], ground: (x: number, y: number) => number, claimed: (x: number, y: number) => boolean, opts: { trim?: boolean; out?: boolean; idSuffix?: string } = {}): DeckProfile | null {
+  const ramps = opts;
   if (w.points.length < 2 || !nearRegistered(decks, w.points)) return null;
   const pts: Vec2[] = [];
   for (let i = 0; i + 1 < w.points.length; i++) {
@@ -124,7 +254,16 @@ export function registeredDeckProfile(w: WayDeckInput, decks: readonly Registere
   const extend = (end: 0 | 1): Vec2[] => {
     const a = end === 0 ? pts[1] : pts[pts.length - 2], b = end === 0 ? pts[0] : pts[pts.length - 1];
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u: Vec2 = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], out: Vec2[] = [];
-    for (let d = WAY_DECK_STEP_M; d <= APPROACH_M + 1e-6; d += WAY_DECK_STEP_M) out.push([b[0] + u[0] * d, b[1] + u[1] * d]);
+    // A way end inside a ring (the next way takes the deck on there, a slip merging): the approach runs on to the ring's
+    // edge (at most RING_REACH_MAX_M) and APPROACH_M past it, so the deck's ends ease onto the relief outside the ring,
+    // not onto the floor cap inside it (Overschiestraat's slips 7381788 and 1539427988: the deck fell 4.5 m there).
+    let reach = APPROACH_M;
+    if (registeredDeckAt(decks, b[0], b[1])) {
+      let d = 0;
+      while (d < RING_REACH_MAX_M && registeredDeckAt(decks, b[0] + u[0] * d, b[1] + u[1] * d)) d += WAY_DECK_STEP_M;
+      reach = d + APPROACH_M;
+    }
+    for (let d = WAY_DECK_STEP_M; d <= reach + 1e-6; d += WAY_DECK_STEP_M) out.push([b[0] + u[0] * d, b[1] + u[1] * d]);
     return out;
   };
   const lead = extend(0).reverse(), all = [...lead, ...pts, ...extend(1)], n = all.length;
@@ -138,7 +277,14 @@ export function registeredDeckProfile(w: WayDeckInput, decks: readonly Registere
   for (const d of at) if (d) count.set(d.id, (count.get(d.id) ?? 0) + 1);
   if (!count.size) return null;
   const id = [...count].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0];
-  const first = at.findIndex(d => !!d), last = n - 1 - [...at].reverse().findIndex(d => !!d);
+  let first = at.findIndex(d => !!d), last = n - 1 - [...at].reverse().findIndex(d => !!d);
+  // `trim` (a carried way without the bridge tag, planned after the tagged ones): the stations another deck already
+  // carries at either end come off (the untagged piece of a motorway that runs on from a bridge piece's deck).
+  const first0 = first, last0 = last;
+  if (opts.trim) {
+    while (first <= last && claimed(all[first][0], all[first][1])) first++;
+    while (last >= first && claimed(all[last][0], all[last][1])) last--;
+  }
   if ((last - first) * WAY_DECK_STEP_M < REGISTERED_MIN_RUN_M) return null;
   for (let k = first; k <= last; k++) if (claimed(all[k][0], all[k][1])) return null;
   const x = new Float64Array(n), y = new Float64Array(n), s = new Float64Array(n), h = new Float64Array(n), hw = new Float64Array(n).fill(w.halfWidth);
@@ -147,16 +293,28 @@ export function registeredDeckProfile(w: WayDeckInput, decks: readonly Registere
     x[i] = all[i][0]; y[i] = all[i][1]; s[i] = i === 0 ? 0 : s[i - 1] + Math.hypot(x[i] - x[i - 1], y[i] - y[i - 1]);
     bx0 = Math.min(bx0, x[i] - w.halfWidth); by0 = Math.min(by0, y[i] - w.halfWidth); bx1 = Math.max(bx1, x[i] + w.halfWidth); by1 = Math.max(by1, y[i] + w.halfWidth);
   }
-  const run: [number, number] = [s[first], s[last]], deck: [number, number] = [Math.max(0, run[0] - ABUTMENT_M), Math.min(s[n - 1], run[1] + ABUTMENT_M)];
+  const run: [number, number] = [s[first], s[last]];
+  // The deck runs past the ring onto the approaches, down to the relief at the line's ends (RAMP_OUT): the ease from the
+  // deck to the relief then lies on the embankment outside the ring, not inside it, where the floor cap holds the relief
+  // at the street under (the deck fell to the street over its last metres: Overschiestraat's slips, 0.7 m end steps).
+  const out = ramps.out ?? true;
+  // A trimmed end stops at its run (the deck already there carries the rest, and its hole windows, not ours, open the
+  // streets under it).
+  const outStart = out && first === first0, outEnd = out && last === last0;
+  const deck: [number, number] = [outStart ? 0 : Math.max(0, run[0] - ABUTMENT_M), outEnd ? s[n - 1] : Math.min(s[n - 1], run[1] + ABUTMENT_M)];
   const rec = decks.find(d => d.id === id)!, grades: RegisteredDeck['grades'] = [];
   for (const rid of [...count.keys()].sort()) { const r = decks.find(d => d.id === rid)!; grades.push(...r.grades); }
   const target = gradeTarget(x, y, s, run, { grades, ...(rec.deckTopZ !== undefined ? { deckTopZ: rec.deckTopZ } : {}) });
   if (target) {
     const z0 = ground(x[0], y[0]), z1 = ground(x[n - 1], y[n - 1]), len = s[n - 1] || 1;
-    for (let i = 0; i < n; i++) if (s[i] >= deck[0] && s[i] <= deck[1]) h[i] = Math.max(0, target(s[i]) - (z0 + (z1 - z0) * s[i] / len));
+    // A line end inside a ring (the next way takes the deck on there) stays at the deck's level: its relief is the cap.
+    const t0 = target(run[0]), t1 = target(run[1]), g0 = at[0] ? t0 : z0, g1 = at[n - 1] ? t1 : z1;
+    const top = (v: number) => (v >= run[0] && v <= run[1]) || (v < run[0] && !outStart) || (v > run[1] && !outEnd) ? target(v)
+      : v < run[0] ? g0 + (t0 - g0) * v / (run[0] || 1) : t1 + (g1 - t1) * (v - run[1]) / ((len - run[1]) || 1);
+    for (let i = 0; i < n; i++) if (s[i] >= deck[0] && s[i] <= deck[1]) h[i] = Math.max(0, top(s[i]) - (z0 + (z1 - z0) * s[i] / len));
   }
   return {
-    id: `OSM${w.id}`, name: w.name, family: DRY_WAY_DECK, x, y, s, h, halfWidth: hw, water: null, deck, bbox: [bx0, by0, bx1, by1],
+    id: `OSM${w.id}${opts.idSuffix ?? ''}`, name: w.name, family: DRY_WAY_DECK, x, y, s, h, halfWidth: hw, water: null, deck, bbox: [bx0, by0, bx1, by1],
     wayEnds: [run], registered: id,
   };
 }
