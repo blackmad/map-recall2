@@ -1,5 +1,47 @@
 # Canal Recall — what is built
 
+## Low-poly Antigravity landmarks upgraded: 12 rebuilt, 14 facade-passed (2026-12-17)
+
+- Why: the 65 bespoke models Antigravity added on 13-14 December (commits with no Claude trailer, an inference) had a
+  median of 5.8k triangles and 1.1 per m2 of bounding-box wall against 16.3k and 3.4 for the Claude lanes of 7-12
+  December: one modelled front and a bare box behind, flat glass quads on the wall plane, or massing only. Plan (Fable):
+  https://claude.ai/artifact/KwNRpe9YBS65MNguHwFehm. Five Opus lanes (libraries A/B, halls and Houthavens, historic
+  fronts, modern complexes) worked from rectified panoramas wall by wall; every opening is now cut into its wall with a
+  reveal (block-massing-kit `cutWall` / holedWall, archOpeningWall, street-front-kit).
+- Triangles before → after: houtveemloods 2,032 → 21,274; oba-molenwijk 492 → 2,192; oba-banne 840 → 3,324;
+  spinoza-lyceum 1,711 → 5,967; apollohal 2,384 → 10,638; oba-buitenveldert 1,802 → 7,674;
+  netherlands-media-art-institute 1,380 → 2,836; oba-reigersbos 2,500 → 12,867; moermanskkade-241 3,068 → 6,863;
+  oba-ganzenhoef 3,956 → 22,608; spinoza20first 4,124 → 22,378; onze-lieve-vrouwekerk 3,540 → 14,863;
+  museum-geelvinck-hinlopen 2,537 → 3,384; museum-of-bags-and-purses 3,072 → 5,320; antoni-van-leeuwenhoek
+  11,596 → 39,015; danzigerkade-165 9,372 → 10,345; stadsloket-nieuw-west 9,400 → 18,902; oba-bijlmerplein
+  7,664 → 33,136; hva-wibauthuis 11,416 → 30,268; oba-waterlandplein 8,356 → 35,794 (its 65 m tower was missing;
+  catalogue height 48 → 65.4 m); stadsbank-van-lening 5,828 → 7,299; astoria 9,785 → 10,040; huis-met-de-kabouters
+  4,848 → 8,502; moermanskkade-241b 4,728 → 7,682; koivistokade-24 6,640 → 17,794; oba-postjesweg 5,004 → 19,184.
+  All pass audit:glb, check-glb-openings, the inventory gate and compare:facades; all under 40k triangles and 500 KB.
+- Party walls declared with evidence (`<id>-spec.json` partyWallBearings, BAG neighbour ids): onze-lieve-vrouwekerk,
+  netherlands-media-art-institute, museum-geelvinck-hinlopen, museum-of-bags-and-purses, huis-met-de-kabouters,
+  stadsbank-van-lening, astoria, oba-banne (the mall), spinoza-lyceum (the older school). Walls with no panorama are
+  modelled from the visible walls' system and labelled inferred in each inventory.
+- Found on the way: **Huis met de Kabouters had its whole front on the garden (333°) side**; the 2025 panorama and the
+  BAG ring's three 1.22 m bays put the erkers, gables and arched doors on the 153° street side, where it now stands.
+  museum-of-bags-and-purses' "carved-out void" was the whole BAG ring extruded to the cornice; it is now main house,
+  6.15 m garden wing and garden room per 3DBAG. moermanskkade-241 and -241b are not duplicates (different panden,
+  0 m² overlap). Houtveemloods has two roller doors on its photographed front, not four.
+- Kit: block-massing-kit gains ring tidying for 3DBAG roof parts (`cleanRing`, `simplifyRing`, `straightenRing`,
+  `mergeShortEdges`), a closed `solidBar`, `roofLevelBlocks` (one block per 3DBAG roof level, `shave`/`shaveSpikes`)
+  and `FaceDesign.skip`; `roof-level-facades.ts` shares the roof-level facade helpers (AVL, Stadsloket, Wibauthuis).
+  Tested in block-massing-kit.test.ts; existing GLBs byte-identical.
+- Catalogue: OSM ways fully inside the new AVL, Ganzenhoef and Bijlmerplein models suppressed (check:osm-under-models
+  7 → 4 models, the four left pre-date this work).
+- LODs: twelve of the new models get per-id lod2 caps of 450-500 and four skip the silhouette guard's uncapped re-bake;
+  AVL floors at 1,820 triangles (37 KB) under the cap bound. The lod2 set average budget moves 14 → 14.1 KB.
+- Gate (audit:glb): flat-facade now warns under 1.5 tris/m2 (0.5 caught 1 of the 26), and a GLB first committed from
+  2026-12-18 fails on an undeclared blank wall over 100 m2 (blank walls failed only from 600 m2). Older models warn.
+- What the kit still cannot say (reported by the lanes): curved or wavy walls, slabs and roof edges; non-rectangular
+  openings in holedWall (pointed-arch doors, segmental heads, round vents, glazed tracery bays); lowercase and diagonal
+  lettering in `blockLetters`; glazing that wraps faceted curved corners (blocked by the opening-outside check); a deep
+  open canopy without a see-through declaration.
+
 ## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
 
 - David's decisions (Lane 0 of the reported-issues plan): ship ground v2 at the round-2 budgets, viaducts record by
