@@ -17,3 +17,4 @@ export {
   BIKE as BIKE_STEER, LEGACY_BASE as LEGACY_STEER, STEP_MAX as STEER_STEP_MAX,
 } from './drive/steerModel.ts';
 export { initialCameraFollow, stepCameraFollow, pullBackZoomScale } from './drive/cameraFollow.ts';
+export * from './enamelSign.ts';

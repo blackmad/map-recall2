@@ -33,7 +33,8 @@ permissions:
 
 concurrency:
   group: frame-counts-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Always: on main only the newest commit's counts matter, and 31 superseded jobs held runners for hours (2026-12-17).
+  cancel-in-progress: true
 
 jobs:
   # One job per (profile, pose): on the runner's software GL a desktop pose takes ~10 s a frame, so 13 poses in one

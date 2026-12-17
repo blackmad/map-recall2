@@ -293,7 +293,11 @@ export function viaductMesh(v: RailViaduct, project: (p: LngLat) => Vec2, ground
 }
 
 /** A floor cap for the ground-height build: rings in the grid's planar frame, inside which the field never stands above `z` (NAP). */
-export interface GridFloorCap { id: string; rings: Vec2[][]; z: number }
+export interface GridFloorCap {
+  id: string; rings: Vec2[][]; z: number;
+  /** The record's ground polygons under its decks at their own levels (crossings.ts floorCaps `levels`, NAP): a sample in one is capped to its level, not `z`. */
+  levels?: { ring: Vec2[]; z: number }[];
+}
 /** What one record's cap did to the grid: samples lowered, and the largest and median drop (metres). */
 export interface GridCapResult { id: string; lowered: number; maxDropM: number; medianDropM: number }
 
@@ -320,8 +324,8 @@ export function capRecordFloors(grid: Grid, origin: Vec2, stepM: number, caps: r
         const x = origin[0] + (i + 0.5) * stepM, y = origin[1] + (j + 0.5) * stepM;
         if (!insideRing(ring, x, y)) continue;
         done[k] = 1;
-        const v = grid.data[k];
-        if (v === v && v > c.z) { drops.push(v - c.z); grid.data[k] = c.z; }
+        const v = grid.data[k], z = c.levels?.find(l => insideRing(l.ring, x, y))?.z ?? c.z;
+        if (v === v && v > z) { drops.push(v - z); grid.data[k] = z; }
       }
     }
     if (!drops.length) continue;

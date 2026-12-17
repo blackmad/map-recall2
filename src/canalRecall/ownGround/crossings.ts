@@ -91,8 +91,15 @@ export interface CrossingRecord {
   };
   /** NAP metres; absent: not measured (AHN has no data there or it is not meaningful for the kind). */
   heights: {
-    /** The street or path level under the deck (AHN DTM just outside the open sides). */
+    /** The street or path level under the deck (AHN DTM just outside the open sides). With `streetsUnder`, the
+     *  fallback and minimum for consumers that take one level. */
     streetUnder?: number;
+    /** Every ground surface under the deck at its own level (2026-12-17, agreed with the deck lane): one entry per BGT
+     *  ground polygon at hoogteligging 0 (wegdeel, ondersteunendWegdeel, begroeidTerreindeel, onbegroeidTerreindeel)
+     *  that the deck covers, `ring` its part under the deck, `nap` the AHN DTM median read where AHN does not
+     *  interpolate (outside the deck shadow), `source` the BGT id and how it was read. Approaches that rise to the
+     *  deck at its ends are not streets under it. */
+    streetsUnder?: { ring: LngLat[]; nap: number; source: string }[];
     /** The underside of the deck: estimated as deckTop − deckDepth where no measurement exists (`soffitEstimated`). */
     soffit?: number;
     soffitEstimated?: boolean;
@@ -104,7 +111,17 @@ export interface CrossingRecord {
   /** OSM way ids over and under the crossing, and every BGT id the record rests on. */
   binds: { over: number[]; under: number[]; bgt: string[] };
   /** How the game treats inference in the zone (defaults by kind: `gameDefaults`). */
-  game?: { cuts?: 'keep' | 'none'; portals?: 'keep' | 'listed' | 'none' };
+  game?: {
+    cuts?: 'keep' | 'none';
+    portals?: 'keep' | 'listed' | 'none';
+    /**
+     * Registered decks (`?dryWayDecks=registered`, registeredDecks.ts carriedVerdict): which OSM ways the record's road
+     * decks carry where the rule (a road way inside the deck ring whose approaches stand at the deck's level, or tagged
+     * bridge / layer >= 1) gets it wrong. `add`: carried whatever the tags and levels say; `drop`: never carried, even a
+     * bridge-tagged way. OSM way ids; a way in both is invalid.
+     */
+    carriedWays?: { add?: number[]; drop?: number[] };
+  };
   evidence: {
     /** Source descriptions with ids (BGT, OSM, AHN requests). */
     sources: string[];
@@ -168,9 +185,23 @@ export function validateRecord(r: CrossingRecord): string[] {
   for (const [k, v] of Object.entries(h)) if (typeof v === 'number' && !(v > -20 && v < 40)) e.push(`${r.id}: heights.${k} ${v} is not a NAP level here`);
   if (h.soffit !== undefined && h.deckTop !== undefined && !(h.soffit < h.deckTop)) e.push(`${r.id}: soffit above the deck top`);
   if (h.soffit !== undefined && h.streetUnder !== undefined && !(h.soffit > h.streetUnder)) e.push(`${r.id}: soffit under the street`);
+  for (const [i, su] of (h.streetsUnder ?? []).entries()) {
+    if (!ring(su.ring)) e.push(`${r.id}: streetsUnder[${i}] ring is not a polygon`);
+    if (!(typeof su.nap === 'number' && su.nap > -20 && su.nap < 40)) e.push(`${r.id}: streetsUnder[${i}].nap ${su.nap} is not a NAP level here`);
+    else if (h.soffit !== undefined && !(su.nap < h.soffit)) e.push(`${r.id}: streetsUnder[${i}] at ${su.nap} is not under the soffit ${h.soffit}`);
+    if (!su.source) e.push(`${r.id}: streetsUnder[${i}] needs its source`);
+  }
+  if (h.streetsUnder && !h.streetsUnder.length) e.push(`${r.id}: streetsUnder empty (leave it out)`);
   if (!r.evidence?.sources?.length) e.push(`${r.id}: no evidence sources`);
   if (r.reviewed && (!r.evidence.ortho.length || !r.evidence.panoramas.length)) e.push(`${r.id}: reviewed without an orthophoto and a panorama`);
   if (r.reviewed && !/^\d{4}-\d{2}-\d{2}$/.test(r.reviewed.on)) e.push(`${r.id}: reviewed.on must be YYYY-MM-DD`);
+  const cw = r.game?.carriedWays;
+  if (cw) {
+    const ids = (v: unknown) => v === undefined || (Array.isArray(v) && v.every(n => Number.isInteger(n) && n > 0));
+    if (!ids(cw.add) || !ids(cw.drop)) e.push(`${r.id}: game.carriedWays add/drop must be lists of OSM way ids`);
+    else if ((cw.add ?? []).some(n => (cw.drop ?? []).includes(n))) e.push(`${r.id}: game.carriedWays lists a way in both add and drop`);
+    if (!r.plan.decks.some(d => d.carries === 'road' || d.carries === 'motorway' || d.carries === 'cycle' || d.carries === 'foot')) e.push(`${r.id}: game.carriedWays on a record without a road deck`);
+  }
   if (r.review && (r.review.by !== 'auto' || !r.review.checks?.length || !/^\d{4}-\d{2}-\d{2}$/.test(r.review.at))) e.push(`${r.id}: review must be { by: 'auto', checks: [...], at: YYYY-MM-DD }`);
   if (r.review && r.reviewed) e.push(`${r.id}: reviewed by eye and auto at once (drop review)`);
   return e;
@@ -228,6 +259,7 @@ export function runtimeOf(records: readonly CrossingRecord[]): CrossingRuntimeFi
       const h = r.heights, pl = r.plan;
       const heights: CrossingRecord['heights'] = {
         ...(h.streetUnder !== undefined ? { streetUnder: rh(h.streetUnder) } : {}),
+        ...(h.streetsUnder?.length ? { streetsUnder: h.streetsUnder.map(su => ({ ring: rr(su.ring), nap: rh(su.nap), source: su.source })) } : {}),
         ...(h.soffit !== undefined ? { soffit: rh(h.soffit) } : {}),
         ...(h.soffitEstimated ? { soffitEstimated: true } : {}),
         ...(h.deckTop !== undefined ? { deckTop: rh(h.deckTop) } : {}),
@@ -406,9 +438,17 @@ function slice(c: Cut, i: number, j: number): Cut {
 
 /**
  * The floor caps a record implies (G1 item 1 reads these): each deck polygon over land with the street level under it.
- * Planar rings in `project`'s frame, NAP levels. Records without a measured street level give none.
+ * Planar rings in `project`'s frame, NAP levels. Records without a measured street level give none. `levels`: the
+ * record's `heights.streetsUnder` (each ground polygon under the deck at its own level; absent without them): inside
+ * one the cap is its level, elsewhere in the rings `streetNAP` (streetUnder, else the lowest of the levels).
  */
-export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2): { id: string; rings: Vec2[][]; streetNAP: number }[] {
-  return records.filter(r => r.reviewed && r.heights.streetUnder !== undefined && r.plan.decks.length && r.kind !== 'level' && r.kind !== 'none')
-    .map(r => ({ id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: r.heights.streetUnder! }));
+export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2): { id: string; rings: Vec2[][]; streetNAP: number; levels?: { ring: Vec2[]; nap: number }[] }[] {
+  return records.filter(r => r.reviewed && (r.heights.streetUnder !== undefined || r.heights.streetsUnder?.length) && r.plan.decks.length && r.kind !== 'level' && r.kind !== 'none')
+    .map(r => {
+      const su = r.heights.streetsUnder;
+      return {
+        id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: r.heights.streetUnder ?? Math.min(...su!.map(s => s.nap)),
+        ...(su?.length ? { levels: su.map(s => ({ ring: s.ring.map(project), nap: s.nap })) } : {}),
+      };
+    });
 }
