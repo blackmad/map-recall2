@@ -830,7 +830,7 @@ export const nl: Record<MessageKey, string> = {
   'arrival.noSigns': 'Noem onderweg een straat en het bordje komt hier te hangen.',
   'arrival.inkedRoute': 'Je route, ingekleurd op de kaart',
   'arrival.stamp': 'Paspoortstempel: {name}',
-  'arrival.details': 'Details',
+  'arrival.details': 'Meer details',
   'arrival.hideDetails': 'Details verbergen',
 
   // --- Bordjesmuur op het kennisscherm (2026-12-17) --------------------------------
