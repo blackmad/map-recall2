@@ -93,14 +93,20 @@ test('floor caps: the Piet Kranenbergpad A10 deck lowers the relief to the recor
   const project = (p: [number, number]) => toLocal(p[0], p[1]);
   const [x, y] = project([4.85333, 52.33849]);
   const rect: Rect = [x - 50, y - 50, x + 50, y + 50];
-  const caps = floorCapsNear(CROSSINGS, project, 1.37, rect, 2).filter(c => c.id === 'piet-kranenbergpad-a10-south-abutment' && !c.level); // the deck rings (its streetsUnder polygons come first, at their own levels)
-  assert.ok(caps.length >= 1);
+  const caps = floorCapsNear(CROSSINGS, project, 1.37, rect, 2).filter(c => c.id === 'piet-kranenbergpad-a10-south-abutment');
+  const rings = caps.filter(c => !c.level), levels = caps.filter(c => c.level);
+  assert.ok(rings.length >= 1);
+  // The deck rings stand at the record's streetUnder; each streetsUnder polygon at its own level, lowest first.
   const z = 0.62 - 1.37;
-  assert.ok(Math.abs(caps[0].z - z) < 1e-9);
+  for (const c of rings) assert.ok(Math.abs(c.z - z) < 1e-9);
+  for (let i = 1; i < levels.length; i++) assert.ok(levels[i - 1].z <= levels[i].z);
   const high = cappedRelief(() => 3, caps), low = cappedRelief(() => -2, caps);
-  // The deck's centre lies in its ring: lowered to the street; a lower relief stays; outside the ring untouched.
+  // The deck's centre lies in its ring: lowered to the street level there (the streetsUnder polygon holding it, else
+  // streetUnder); a lower relief stays; outside the ring untouched.
   const [cx, cy] = project([4.8533, 52.33849]);
-  assert.equal(high(cx, cy), z);
+  const { insideRing } = await import('./crossings');
+  const want = levels.find(l => insideRing(l.ring, cx, cy))?.z ?? z;
+  assert.equal(high(cx, cy), want);
   assert.equal(low(cx, cy), -2);
   assert.equal(high(x + 49, y + 49), 3);
   // No caps: the relief itself (byte-identical bakes where none lies).
