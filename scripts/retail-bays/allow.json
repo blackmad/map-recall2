@@ -4,27 +4,32 @@
     "chunk-face-ceintuurbaan-93-101": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Pilot: chain (Subway), three units in pand 95-99, an independent (Toverschaar)."
+      "why": "Pilot: chain (Subway), three units in pand 95-99, an independent (Toverschaar).",
+      "approved": "2026-12-17"
     },
     "chunk-face-damrak-21-27": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Pilot: chain (Jamin), tourist-street density."
+      "why": "Pilot: chain (Jamin), tourist-street density.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-2-30": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Pilot: hand-built Kinkerstraat row; Cafecito wraps the corner."
+      "why": "Pilot: hand-built Kinkerstraat row; Cafecito wraps the corner.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-86-110": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Pilot: hand-built row David signed off on 2026-11-15."
+      "why": "Pilot: hand-built row David signed off on 2026-11-15.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-89": {
-      "mode": "aperture",
+      "mode": "open",
       "kind": "supermarket",
-      "why": "Pilot aperture model: Albert Heijn inside the model's own designed bays."
+      "why": "Pilot: the Albert Heijn's arcade span is one open retail bay (kinkerstraat-89-builder.ts AH_SPAN, faceRetailBay) so the live AH chain front fills it as one shop behind the columns (David 2026-12-17: not the flat aperture AH).",
+      "approved": "2026-12-17"
     },
     "hirschgebouw": {
       "mode": "aperture",
@@ -35,122 +40,686 @@
     "chunk-face-evertsen-43-57": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Pilot: rigid canopies with glass blocks (canopy soffit clearance). Jan Evertsenstraat 43 and 53 have no live shop: their bays draw the neutral vacant front."
+      "why": "Pilot: rigid canopies with glass blocks (canopy soffit clearance). Jan Evertsenstraat 43 and 53 have no live shop: their bays draw the neutral vacant front.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-1-29": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-109": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-112-116": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-120-138": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-140": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-142-178": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-173": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-182-184": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-186-202": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-206-242": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-227": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-244-286": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-265": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-288-332": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-31-49": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-315-359": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-334-374": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-363-371": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-376-380": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-386-392": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-49-63": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-56-84": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
     },
     "kinkerstraat-65-87": {
       "mode": "open",
       "kind": "shop-row",
-      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept."
+      "why": "Hand-built Kinkerstraat row converted to open retail bays (lane flip-c, 2026-12-17): ordinary shopfronts only; arcades, piers, lintels and residential ground floors kept.",
+      "approved": "2026-12-17"
+    },
+    "chunk-face-bellamydwars-4-12": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bellamyplein-18-38-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-080336-090492": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-081118-155417": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-133467-159649": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-153622-156732": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-157757-164549": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-159426-165632": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-161259-236206": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-161281-157756": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-164451-156126": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-166802-235892": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-233580-162444": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-233645-236975": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-236022-167243": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bilder-236189-166159": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bloemgracht-138-300-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bol-12-22-r2": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-bol-24-38-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-campen-2-34-r2": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-campen-27-59-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-ceintuurbaan-105-153": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-clercq-236681": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-cuyp-102-130-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-cuyp-130-168-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-cuyp-130-168-r2": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-cuyp-184-232-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-cuyp-80-88-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-damrak-31-32": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-dou-128-174-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-dou-222-254-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-evertsen-145-155": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-evertsen-59-89": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-evertsen-68-92": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-evertsen-91-135": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-haarlemmer-1-17": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-haarlemmer-23-47": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-hasebroek-1-41-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-hasebroek-2-46-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-heije-115-119": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-heije-123-131": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-heije-133-143": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-heije-143-151": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-heije-153-155": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-heije-40-56": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-heije-76-94": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-heije-94-106": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-heije-97-107": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-helmers-23-57-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-helst-39-49-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-helst-51-67-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-helst-56-62-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-helst-66-82-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-java-93-149-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-java-93-149-r2": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-kalver-101-125": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-kalver-15-43": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-kate-25-31": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-kate-5-21-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-kate-8-16": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-leidse-2-24": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-leidse-5-23": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-linnaeus-23-35": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-marnix-124-138": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-middenweg-23-45": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-middenweg-32-38": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-molukken-35-67-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-molukken-7-29-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-molukken-7-29-r2": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-nassau-162289": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-nias-1-13-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-nieuwendijk-1-21": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-nieuwendijk-161-179": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-overtoom-73-87": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-overtoom-93-101": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-pretorius-72-120-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-rokin-118-122": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-rozengracht-2-26": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-rozengracht-30-82": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-ruysch-64-124-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-saenredam-62-66-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-schuyt-18-34": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-swinden-383-581-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-utrechtse-4-18": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-utrechtse-48-76": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-wou-32-52-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-wou-32-52-r2": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-wou-54-72-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-wou-54-72-r2": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "chunk-face-wou-74-92-r1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "approved": "2026-12-17",
+      "note": "citywide flip (David approved the pilot 2026-12-17)"
     }
   }
 }

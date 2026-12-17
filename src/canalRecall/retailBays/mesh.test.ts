@@ -42,6 +42,7 @@ test('no live tenant: the neutral vacant front in the bay paint, never a void', 
   const on = walls(true, false);
   const r = rangeOf(on);
   assert.ok(r && r.count > 0);
+  g.__canalRecallRetailBays = false;
   const p = bayFronts([bay], undefined, origin);
   assert.equal(p.length, 0, 'flag off in this call');
   g.__canalRecallRetailBays = true;

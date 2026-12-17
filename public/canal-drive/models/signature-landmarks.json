@@ -88908,7 +88908,7 @@
           4.87015755,
           52.36639922
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -4.7683716530855236e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -88919,20 +88919,20 @@
         "depthMetres": 55.94475555419922,
         "depthCoverage": 1.0025941855591258
       },
-      "triangles": 19214,
-      "bytes": 267264,
+      "triangles": 19082,
+      "bytes": 265552,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "06a6adeeef34f1b6",
+        "sourceHash": "7ced5c86e6fe8390",
         "buildVersion": 2,
-        "bytes": 103272,
-        "triangles": 6222
+        "bytes": 102916,
+        "triangles": 6204
       },
       "lod2": {
-        "sourceHash": "06a6adeeef34f1b6",
+        "sourceHash": "7ced5c86e6fe8390",
         "buildVersion": 6,
-        "bytes": 31320,
-        "triangles": 1500
+        "bytes": 31284,
+        "triangles": 1499
       }
     },
     "politiebureau-postjesweg": {

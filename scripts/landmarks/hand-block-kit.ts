@@ -158,6 +158,26 @@ export type CutRetailBay = {
 let RETAIL_BAYS: CutRetailBay[] = [];
 /** The bays cut since the last call, in cut order; clears the collector (one model per build). */
 export function takeRetailBays(): CutRetailBay[] { const out = RETAIL_BAYS; RETAIL_BAYS = []; return out; }
+/**
+ * An open retail bay cut straight into a modern-front-kit `Face` (a builder that draws its fronts with that kit rather than
+ * `buildHandBlock`, e.g. kinkerstraat-89-builder.ts): `retailBay()`'s cut (no glass, frame or bars; lined `voidLining`,
+ * `RETAIL_BAY_DEPTH_M` deep unless asked) from t0 to t1 along the face, registered for the `<id>-retail-bays.json` sidecar like
+ * a hand-block bay. No shell here to clamp against: `obstacles` (plan segments the void must stop short of) are the caller's.
+ */
+export function faceRetailBay(b: BuildingTools, F: Face, t0: number, t1: number, y: [number, number] = [0.15, 2.95],
+  opts: RetailBayOpts & {front?: string | null; obstacles?: {p: P2; q: P2; y0: number; y1: number}[]} = {}): CutRetailBay {
+  const w = t1 - t0, t = (t0 + t1) / 2, asked = opts.depth ?? RETAIL_BAY_DEPTH_M, lining = opts.lining ?? 'voidLining';
+  const a = at(F, t0, 0, 0), c = at(F, t1, 0, 0), A: P2 = [a[0], a[2]], B: P2 = [c[0], c[2]], n: P2 = [F.f.n[0], F.f.n[1]];
+  const depth = opts.obstacles?.length ? clampBayDepth(A, B, n, y[0], y[1], asked, opts.obstacles) : asked;
+  opening(b, F, t, y[0], w, y[1] - y[0], {depth, cols: 1, edge: 0, back: lining, reveal: lining, sill: false});
+  const bay: CutRetailBay = {
+    front: opts.front ?? null, s: [t0, t1], a: A, b: B, n, y0: y[0], y1: y[1], depthM: +depth.toFixed(3), askedDepthM: asked, wallCol: F.c,
+    ...(opts.paint ? {paint: opts.paint} : {}), ...(opts.storeys ? {storeys: opts.storeys} : {}),
+    ...(opts.canopySoffitM !== undefined ? {canopySoffitM: opts.canopySoffitM} : {}),
+  };
+  RETAIL_BAYS.push(bay);
+  return bay;
+}
 /** Plan segments (x, z) a bay's void must not cross: the shell's walls, with their height span, and voids already cut. */
 type Obstacle = {p: P2; q: P2; y0: number; y1: number;
   /** The bay whose void this is: the other parts of the same bay (split by a wall piece's end) are not obstacles to it. */

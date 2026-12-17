@@ -32,10 +32,11 @@ test('the table: ids with or without the BAG prefix; open bays only for the mesh
   assert.equal(baysOf(bay.pandId), undefined);
 });
 
-test('the flag is off by default', () => {
+test('the flag is on by default (citywide flip 2026-12-17); RETAIL_BAYS=0 or the test global turns it off', () => {
   const g = globalThis as { __canalRecallRetailBays?: boolean };
-  assert.equal(retailBaysOn(), false);
-  g.__canalRecallRetailBays = true; assert.equal(retailBaysOn(), true); delete g.__canalRecallRetailBays;
+  assert.equal(retailBaysOn(), true);
+  g.__canalRecallRetailBays = false; assert.equal(retailBaysOn(), false); delete g.__canalRecallRetailBays;
+  process.env.RETAIL_BAYS = '0'; assert.equal(retailBaysOn(), false); delete process.env.RETAIL_BAYS;
 });
 
 test('safeguard: allow list only, protected names refused, open mode only where a builder cut the void', () => {

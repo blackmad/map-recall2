@@ -6527,8 +6527,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-89": {
-      "updatedAt": "2026-12-17T13:18:38.815Z",
-      "version": "06a6adeeef34f1b6",
+      "updatedAt": "2026-12-17T19:00:07.273Z",
+      "version": "7ced5c86e6fe8390",
       "dateSource": "asset-update"
     },
     "kinkerstraat-89.lod1": {
@@ -13744,6 +13744,11 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-13T22:09:29.724Z",
       "version": "016a9da222c69144",
+      "dateSource": "asset-update"
+    },
+    "hash-marihuana-hemp-museum.lod1": {
+      "updatedAt": "2026-12-17T18:57:48.529Z",
+      "version": "897c5632a71b3c7f",
       "dateSource": "asset-update"
     }
   }
