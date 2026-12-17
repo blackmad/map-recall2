@@ -1,0 +1,21 @@
+{
+ "schema": "retail-bays-sidecar-v1",
+ "model": "chunk-face-bellamydwars-4-12",
+ "bays": [
+  {
+   "pandId": "0363100012086668",
+   "a": [
+    4.864314,
+    52.3674987
+   ],
+   "b": [
+    4.8642938,
+    52.3675301
+   ],
+   "y0": 0,
+   "y1": 3.41,
+   "depthM": 4,
+   "paint": "#31281c"
+  }
+ ]
+}
