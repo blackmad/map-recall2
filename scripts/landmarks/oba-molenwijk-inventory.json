@@ -4,8 +4,10 @@
   "pand": "0363100012098534",
   "brief": "scripts/landmarks/oba-molenwijk-brief.md",
   "signature": [
+    "w01-358-other-2",
     "w01-358-window-shape-1",
-    "w04-268-window-shape-1"
+    "w04-268-window-shape-1",
+    "w01-358-window-shape-5"
   ],
   "walls": [
     {
@@ -24,14 +26,63 @@
         {
           "id": "w01-358-window-shape-1",
           "kind": "window-shape",
-          "description": "Single-storey beige-brick community library hall with bold deep dark-charcoal upper fascia band and 4 regular multi-pane windows",
-          "where": "north entrance front",
+          "description": "Four 2 x 2 m white-framed multi-pane hall windows (three lights, transom at two thirds), each in a reveal with a sill; the east one reaches the ground as the glazed entrance with a door rail and slim canopy lip",
+          "where": "main hall, 0.45-2.4 m",
           "approxSizeM": [
-            27,
-            4.5
+            2,
+            2
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "recording_2025-09-02_11-20-56_00192"
+        },
+        {
+          "id": "w01-358-other-2",
+          "kind": "other",
+          "description": "Dark charcoal standing-seam cladding band over the beige brick, 2.55-4.45 m, with a dark coping; it wraps the whole hall",
+          "where": "main hall upper wall",
+          "approxSizeM": [
+            19.7,
+            1.9
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-09-02_11-20-56_00192"
+        },
+        {
+          "id": "w01-358-sign-3",
+          "kind": "sign",
+          "description": "Library information / map board on the wall between the entrance and the second window",
+          "where": "hall, east end",
+          "approxSizeM": [
+            1.9,
+            1.1
+          ],
+          "plan": "simplified",
+          "seenIn": "recording_2025-09-02_11-20-56_00192",
+          "how": "white board with a blue face; map print not drawn"
+        },
+        {
+          "id": "w01-358-other-4",
+          "kind": "other",
+          "description": "West wing: white rendered pier at the hall junction, grey steel service door, small name plate, one small window at the west end, pale metal coping",
+          "where": "wing, right of the hall",
+          "approxSizeM": [
+            7.3,
+            3.45
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-09-02_11-20-56_00192"
+        },
+        {
+          "id": "w01-358-window-shape-5",
+          "kind": "window-shape",
+          "description": "Glazed pitched roof lantern rising to 6.3 m behind the hall/wing junction, dark rafters",
+          "where": "roof, behind the junction",
+          "approxSizeM": [
+            3.5,
+            1.9
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-09-02_11-20-56_00192"
         }
       ]
     },
@@ -51,14 +102,14 @@
         {
           "id": "w02-88-window-shape-1",
           "kind": "window-shape",
-          "description": "Single-storey pale beige-brick pavilion facade with dark upper fascia or horizontal window strip",
-          "where": "wall w02-88 (undefined)",
+          "description": "The hall's east wall: the same dark standing-seam band and four 2 m white-framed windows (two seen through the trees, the rest inferred at the north front's pitch)",
+          "where": "east hall wall",
           "approxSizeM": [
-            25,
-            4
+            19,
+            4.45
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "recording_2024-09-30_09-22-08_00307"
         }
       ]
     },
@@ -70,7 +121,7 @@
         4.89306,
         52.417702
       ],
-      "evidence": "photo",
+      "evidence": "inferred",
       "panoId": "recording_2024-09-30_09-22-08_00313",
       "capturedAt": "2024-09-30",
       "checked": true,
@@ -78,14 +129,14 @@
         {
           "id": "w03-178-window-shape-1",
           "kind": "window-shape",
-          "description": "Single-storey pale beige-brick pavilion facade with dark upper fascia or horizontal window strip",
-          "where": "wall w03-178 (undefined)",
+          "description": "Low-wing band: dark-brown recessed panels alternating with dark-framed three-light windows between 0.9 and 2.4 m, pale metal coping at 3.45 m",
+          "where": "south wing, south wall",
           "approxSizeM": [
-            16,
-            4
+            16.2,
+            1.5
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "inferred: w03-178 panorama is blocked by a parked van; follows the wing system seen in w04-268"
         }
       ]
     },
@@ -105,14 +156,14 @@
         {
           "id": "w04-268-window-shape-1",
           "kind": "window-shape",
-          "description": "Lower 3.4 m pale-brick library wing with recessed horizontal dark-spandrel window strips and thin roof coping",
-          "where": "west park front",
+          "description": "Low-wing band: dark-brown recessed panels alternating with dark-framed three-light windows between 0.9 and 2.4 m, pale metal coping at 3.45 m",
+          "where": "west wing, west park front",
           "approxSizeM": [
-            16,
-            3.4
+            16.1,
+            1.5
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "TMX7316010203-001763_pano_0000_001865"
         }
       ]
     },
@@ -132,14 +183,14 @@
         {
           "id": "w05-179-window-shape-1",
           "kind": "window-shape",
-          "description": "Single-storey pale beige-brick pavilion facade with dark upper fascia or horizontal window strip",
-          "where": "wall w05-179 (undefined)",
+          "description": "Low-wing band: dark-brown recessed panels alternating with dark-framed three-light windows between 0.9 and 2.4 m, pale metal coping at 3.45 m",
+          "where": "west wing, south wall",
           "approxSizeM": [
-            7,
-            4
+            7.3,
+            1.5
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "inferred: no panorama; follows the wing system seen in w04-268"
         }
       ]
     },
@@ -159,14 +210,14 @@
         {
           "id": "w06-268-window-shape-1",
           "kind": "window-shape",
-          "description": "Single-storey pale beige-brick pavilion facade with dark upper fascia or horizontal window strip",
-          "where": "wall w06-268 (undefined)",
+          "description": "Low-wing band: dark-brown recessed panels alternating with dark-framed three-light windows between 0.9 and 2.4 m, pale metal coping at 3.45 m",
+          "where": "south wing, west wall",
           "approxSizeM": [
-            5,
-            4
+            4.9,
+            1.5
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "TMX7316010203-001763_pano_0000_001866"
         }
       ]
     }

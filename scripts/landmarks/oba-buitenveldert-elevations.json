@@ -3,16 +3,24 @@
   "countedBy": "counted from rectified panorama w02-270 (recording_2025-07-29_08-47-49_01179, 2025-07-29)",
   "facades": [
     {
-      "name": "OBA Buitenveldert W vertical slit windows (270°)",
+      "name": "OBA Buitenveldert W vertical slit windows (270\u00b0)",
       "bearing": 270,
       "photo": "artifacts/landmark-briefs/oba-buitenveldert/w02-270.jpg",
-      "alongM": [4.24, 25.00],
-      "heightM": [3.5, 6.3],
-      "rows": [8],
+      "alongM": [
+        3.0,
+        23.8
+      ],
+      "heightM": [
+        3.5,
+        6.3
+      ],
+      "rows": [
+        8
+      ],
       "columns": 8,
-      "symmetric": true,
+      "symmetric": false,
       "gables": 0,
-      "note": "Eight symmetrical narrow vertical slit windows across the 20.7 m smooth light-grey stucco west facade above the OBA red-base storefront."
+      "note": "Eight narrow slit windows at about 2.35 m (photo 50 px/m: 4.0-20.4 m in the crop) across the grey render over the glazed storefront; a three-light high ribbon at the south end above the last slit. Not symmetric: the ribbon sits at one end. alongM starts where the west wall begins behind the stair in the model's 270 silhouette."
     }
   ]
 }
