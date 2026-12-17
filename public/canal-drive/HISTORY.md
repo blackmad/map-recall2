@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## CI on main: covers, OSM under models, sticker baseline, De Liefde picture (2026-12-17)
+
+- `covers.json` rebuilt and published (39 new models: Heije and other high-street chunks, Squash City; De Liefde keeps
+  its two OSM ids).
+- OSM buildings drawn through models are now suppressed: Antoni van Leeuwenhoek (5), OBA Ganzenhoef (54),
+  OBA Bijlmerplein (6), The Movies, Schoonschip south (manualCatalogue.json); Ceintuurbaan 93-101's 10 m2 shed and
+  Overtoom 73-87's `tower:` feature of pand 164792 (chunks.json and each face's install.json).
+  `signature-placement.bundle.js` rebuilt.
+- Window-sticker ratchet: 47 new models over 0.2 recorded at today's share (`--write --seed`), and eight raised to today's
+  share after the 12-13/14 rebuilds took their glass out of the wall (Allard Pierson 0.338 -> 0.962, Dominicuskerk
+  0 -> 0.973, Woonbootmuseum 0 -> 1, Scheltema, Muntplein 1, Park Centraal, Rokin 102, The Other Side). These are the
+  models to set back in (`set-in-parts.ts`); the ratchet only moves down from here.
+- The De Liefde note linked a picture never pushed to the screenshots repo; added two Node-rendered model views under
+  the same path (screenshots PR 3) and corrected the alt text.
+
 ## CI on main: unit tests after the 12-13/14 storefront and buurt merges (2026-12-17)
 
 - Expectations re-taken after changes already on main (no product code changed): the shopfront template golden
