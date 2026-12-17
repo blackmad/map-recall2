@@ -2072,6 +2072,314 @@
     1,
     2
    ]
+  },
+  {
+   "census": "road:w507866271",
+   "verdict": "rejected",
+   "notes": "A farm track over the canal to a yard (panorama 00529: the water). A water crossing."
+  },
+  {
+   "census": "road:w430799566",
+   "verdict": "rejected",
+   "notes": "A woodland footbridge over a ditch (panorama 939620: the white railings in the wood). The deck level of 8.73 is a canopy misread. A water crossing."
+  },
+  {
+   "census": "road:w267983003",
+   "verdict": "rejected",
+   "notes": "A footway over a pond between housing (ortho). A water crossing."
+  },
+  {
+   "census": "road:w35949850",
+   "verdict": "confirmed",
+   "notes": "Nieuwe Haagseweg on a deck over the cycle and foot passage that runs on under the rail and the other carriageway (panorama 00322 inside: the lit passage). Both pieces kept; piece 1's saddle is 0.33."
+  },
+  {
+   "census": "rail:-6_-4@-5329,-3477",
+   "verdict": "confirmed",
+   "notes": "Rail deck over the same cycle and foot passage as road:w35949850 (panorama 00327 inside the passage under the tracks). The end-step of 3.56 is checked under the drawn ground by check:viaducts."
+  },
+  {
+   "census": "road:w1362386559",
+   "verdict": "rejected",
+   "notes": "Durgerdampad: a path bridge over the polder water (ortho). A water crossing."
+  },
+  {
+   "census": "road:w878202625",
+   "verdict": "rejected",
+   "notes": "Professor E.M. Meijerslaan: a car park deck on a building (ortho; panoramas 004066 and 004053 across the canal). Part of the building."
+  },
+  {
+   "census": "road:w330341383",
+   "verdict": "rejected",
+   "notes": "Drogebrug: a park bridge over a ditch in the wood (ortho). A water crossing."
+  },
+  {
+   "census": "rail:2_-6@2503,-5098",
+   "verdict": "held",
+   "notes": "Rail at Duivendrecht station, in five deck pieces over the station's paths and water (panorama 04265 under the deck at a column). Station class, held for a hand record."
+  },
+  {
+   "census": "road:w135864466",
+   "verdict": "held",
+   "notes": "A footbridge at Duivendrecht station over the tracks (panorama 000513 by the station). Road-over-rail at a station: station class, held."
+  },
+  {
+   "census": "rail:2_-5@2881,-4911",
+   "verdict": "held",
+   "notes": "Rail over the water and the paths east of Duivendrecht, in three pieces (panorama 004256 in the bushes). Pieces 1 and 2 are water spans; piece 3 over the path is unclear from the sheet. Held for a hand pass."
+  },
+  {
+   "census": "road:w189228789",
+   "verdict": "rejected",
+   "notes": "A footway between buildings (panorama 00014). No deck."
+  },
+  {
+   "census": "rail:2_-6@2522,-5126",
+   "verdict": "held",
+   "notes": "Rail at Duivendrecht station, the other line's decks over the station's paths and water (panorama 04275 under the deck). Station class, held."
+  },
+  {
+   "census": "road:w790958758",
+   "verdict": "rejected",
+   "notes": "A footway on a platform at Duivendrecht station (ortho). Part of the station."
+  },
+  {
+   "census": "road:w1558602131",
+   "verdict": "rejected",
+   "notes": "A boardwalk in a building's inner courtyard garden (ortho; panoramas 00749 and 00147 in the street). Part of the building."
+  },
+  {
+   "census": "rail:2_-6@2492,-5140",
+   "verdict": "held",
+   "notes": "Rail through the upper level of Duivendrecht station (panorama 04309 under it: the station hall). Station class, held."
+  },
+  {
+   "census": "rail:2_-5@2903,-4946",
+   "verdict": "held",
+   "notes": "Metro decks on columns over the path and water east of Duivendrecht (panoramas 02137 and 02064 under them). Piece 1 has no rail axis and fails validation. Held for a hand axis."
+  },
+  {
+   "census": "rail:2_-6@2760,-5045",
+   "verdict": "confirmed",
+   "notes": "Rail deck over the path beside the tracks (panorama 02092 below it, the railing above). End-step 0.27 is checked under the drawn ground by check:viaducts."
+  },
+  {
+   "census": "road:w1107099495",
+   "verdict": "held",
+   "notes": "Boven Rijkersloot over a sunken path by the pond (panorama 003151 on the road). Clearance 1.9. Sunken-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w37746974",
+   "verdict": "confirmed",
+   "notes": "A footway deck beside the rail over the motorway (panorama 02183 under the decks). The clearance of 1.38 comes from a slope polygon at the deck's end; the motorway has over 4 m."
+  },
+  {
+   "census": "rail:3_-5@3565,-4536",
+   "verdict": "confirmed",
+   "notes": "Metro deck over the motorway and the paths beside it (panorama 02182 under the deck). Both pieces kept; piece 1's saddle of 0.66 comes from the motorway and the path at different levels."
+  },
+  {
+   "census": "road:w1266291090",
+   "verdict": "rejected",
+   "notes": "A cycleway over the ditch by the roundabout (panoramas 003147 and 003162). Piece 2 is the water span; piece 1 is its bank. A water crossing."
+  },
+  {
+   "census": "road:w178853726",
+   "verdict": "held",
+   "notes": "Dalsteindreef raised over a path in the wood (ortho only). Deck 4.55 over the path at -0.23. No panorama within reach, and a reviewed record needs one. Held, like the spot row road:w485948761."
+  },
+  {
+   "census": "rail:2_-6@2707,-5163",
+   "verdict": "confirmed",
+   "notes": "Rail deck over the street (panorama 04347 beside a column). Kept piece 1; piece 2 is the span over the water.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "road:w1013180421",
+   "verdict": "held",
+   "notes": "A footway at a metro station on the rail and metro embankment (ortho, no panorama). Station class, held."
+  },
+  {
+   "census": "rail:3_-5@3901,-4365",
+   "verdict": "held",
+   "notes": "A metro station on columns over the street and car park, in four deck pieces (panoramas 003170 and 003173 under it: columns). Station class, held for a hand record."
+  },
+  {
+   "census": "road:w761280153",
+   "verdict": "held",
+   "notes": "A service deck between Bijlmer blocks over the footpaths (ortho, no panorama). Saddle 2.48. It is unclear whether this is a parking-garage access deck or a street crossing. Held for a hand look."
+  },
+  {
+   "census": "road:w730038904",
+   "verdict": "confirmed",
+   "notes": "A cycleway on the roundabout deck over the road and tram in a cutting below (panoramas 005710 and 001134 by the works). Deck -2.78 over the cut at -8.84. Saddle 0.45 from the cutting's slopes under the deck's edges."
+  },
+  {
+   "census": "rail:4_-5@4178,-4163",
+   "verdict": "held",
+   "notes": "Service tracks on a deck over the cycle path (ortho, no panorama within reach). Saddle 0.55. A reviewed record needs a panorama. Held."
+  },
+  {
+   "census": "road:w1375424712",
+   "verdict": "held",
+   "notes": "Gooiseweg over a cycle path through its embankment (panorama 00785 on the road). Clearance 2.19. Embankment-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "rail:-6_-4@-5889,-3525",
+   "verdict": "confirmed",
+   "notes": "Rail deck over the cycle paths at the motorway junction (panorama 01789 under it: columns, the passage). The clearance of 2.08 comes from a slope polygon at the deck's edge."
+  },
+  {
+   "census": "road:w7385166",
+   "verdict": "confirmed",
+   "notes": "Nieuwe Haagseweg on a deck over the cycle path at the same junction (panorama 01795 under it). Both pieces kept; piece 2's clearance of 2.41 comes from a slope polygon."
+  },
+  {
+   "census": "road:w1151369384",
+   "verdict": "rejected",
+   "notes": "A service way over the ditch to a yard (panorama 01015 at the gate). A water crossing."
+  },
+  {
+   "census": "road:w436206868",
+   "verdict": "rejected",
+   "notes": "A cycleway over the polder water (panorama 03455: white railing over the water). A water crossing."
+  },
+  {
+   "census": "road:w1151369382",
+   "verdict": "rejected",
+   "notes": "A service way over the ditch to a yard (panorama 01028 at the gate). A water crossing."
+  },
+  {
+   "census": "road:w6595423",
+   "verdict": "held",
+   "notes": "Coentunnelweg carriageway on columns over the slip road (panorama 01076 under the deck). The street level read 6.31 is the parallel ramp on its embankment, hence the clearance of -1.47; the road under the deck has over 4 m. check:viaducts measures it on the drawn ground. Held: the record fails validation (soffit under the street) because the street level is read from the ramp beside it; it needs a hand street level."
+  },
+  {
+   "census": "rail:4_-5@4346,-4367",
+   "verdict": "held",
+   "notes": "A metro track on a short deck at the edge of the rail yard (ortho, no panorama within reach). What it crosses is unclear. Held."
+  },
+  {
+   "census": "rail:2_-6@2755,-5602",
+   "verdict": "held",
+   "notes": "Rail at a station, in four deck pieces over the path to the platforms (panorama 00237 in the bushes). Station class, held."
+  },
+  {
+   "census": "road:w1151369367",
+   "verdict": "rejected",
+   "notes": "A drive over the ditch to a house (panorama 01054 at the gate). A water crossing."
+  },
+  {
+   "census": "road:w1151369365",
+   "verdict": "rejected",
+   "notes": "A drive over the ditch to a house (panorama 01060). A water crossing."
+  },
+  {
+   "census": "road:w28770897",
+   "verdict": "rejected",
+   "notes": "Kanaaldijk on the bridge over the canal (panorama 00519 on the bridge). Piece 1 is the water span; piece 2 is its abutment over the bank path, at grade with the road. A canal bridge."
+  },
+  {
+   "census": "road:w222387682",
+   "verdict": "held",
+   "notes": "A footway on the platform deck of an elevated station (panorama 00201 under the station). Station class, held."
+  },
+  {
+   "census": "rail:2_-6@2795,-5707",
+   "verdict": "confirmed",
+   "notes": "Rail deck on columns over the path beside the station (panorama 00205 under it). End-step 0.31 is checked under the drawn ground by check:viaducts."
+  },
+  {
+   "census": "road:w436150688",
+   "verdict": "held",
+   "notes": "Daalwijkdreef over a cycle path in a cutting (panorama 00191 on the road). Deck 1.62 over the path at -2.29. Sunken-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w153408278",
+   "verdict": "held",
+   "notes": "Volmerpad: a footbridge over the rail yard (ortho, no panorama within reach). Road-over-rail, but a reviewed record needs a panorama. Held."
+  },
+  {
+   "census": "rail:2_-6@2795,-5836",
+   "verdict": "confirmed",
+   "notes": "Rail deck over the access road by the sports field (panorama 00299 under the decks: columns, the road). Saddle 0.2, in the 0.15-0.25 band."
+  },
+  {
+   "census": "road:w1485097480",
+   "verdict": "held",
+   "notes": "SPOT DISAGREES (canal): the Ringweg-Oost (A10) deck spans the bank path beside the water, not only the water (panorama 00450 inside the passage under the deck, with graffiti; panorama 05510 on the motorway). A road-over-road crossing over a path. Held for a hand record."
+  },
+  {
+   "census": "road:w508850491",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a farm track over the polder ditch (ortho)."
+  },
+  {
+   "census": "road:w144115539",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a park cycle bridge over the pond (panorama 00781: the blue railing over the water)."
+  },
+  {
+   "census": "road:w482288018",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a drive over the roadside ditch (panorama 00787)."
+  },
+  {
+   "census": "road:w1450393879",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footbridge over the ditch to a house (panorama 00073: the small bridge to the door)."
+  },
+  {
+   "census": "road:w195365026",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a path over the polder ditch (ortho)."
+  },
+  {
+   "census": "rail:-3_-6@-2104,-5226",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): the tram on the road bridge over the water between the ponds (panorama 00010 by the track)."
+  },
+  {
+   "census": "road:w443374620",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footbridge over the ditch by the houses (panorama 00140: the water)."
+  },
+  {
+   "census": "road:w27311040",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (canal): a park footbridge over the pond (panorama 00124: the water by the path)."
+  },
+  {
+   "census": "road:w451636778",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footbridge over the ditch by the sports hall (panorama 02128: the small bridge)."
+  },
+  {
+   "census": "road:w377000285",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a drive over the roadside ditch to a yard (panorama 02127)."
+  },
+  {
+   "census": "road:w875463418",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a farm track over the polder ditch (ortho)."
+  },
+  {
+   "census": "road:w377000288",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a drive over the roadside ditch to the yard (panorama 02130 at the gate)."
+  },
+  {
+   "census": "road:w93226417",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Kortrijk, a footbridge over the ditch to the houses (panorama 00148: the small bridge)."
+  },
+  {
+   "census": "road:w875173286",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a farm track over the polder ditch (ortho)."
   }
  ]
 }
