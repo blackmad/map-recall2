@@ -28,7 +28,7 @@ for (const size of [{ width: 1440, height: 700 }, { width: 1280, height: 600 }])
   test(`a full arrival card fits a ${size.width}x${size.height} window`, async ({ page }) => {
     await page.setViewportSize(size);
     await openRoute(page);
-    const result = await page.evaluate(() => {
+    await page.evaluate(() => {
       const game = window.canalRecallGame;
       window.localStorage.setItem('satb_bestTimes', JSON.stringify({ 'fit-check': { time: 9999 } }));
       Object.assign(game, {
@@ -48,6 +48,12 @@ for (const size of [{ width: 1440, height: 700 }, { width: 1280, height: 600 }])
       });
       game.state = 5; // FINISHED
       game._render();
+    });
+    // The card is the overlay's DOM card: its bounds are read back after React has laid it out.
+    await page.waitForFunction(() => !!window.canalRecallGame._finishCardBounds, null, { timeout: 10_000 });
+    await page.waitForTimeout(300);
+    const result = await page.evaluate(() => {
+      const game = window.canalRecallGame;
       return { card: game._finishCardBounds, viewport: game.viewport };
     });
     expect(result.card, 'the arrival card was drawn').toBeTruthy();
