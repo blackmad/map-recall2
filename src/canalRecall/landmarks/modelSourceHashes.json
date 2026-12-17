@@ -1,5 +1,5 @@
 {
-  "toolchain": "2c5520bf6d513bac6be4e5a12d233da5787e681c63cdf752a59a00a6f566d87c",
+  "toolchain": "40d6560acb2b7c06ef04eb72865ebaf3b20650257e962541bceeb8fe917066ab",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -453,7 +453,7 @@
     "kiosk-dumplings-nassauplein": "6c0a0d4c5663495d2534dcd006b8f8e4d6f498d0e7b26862a4219761fdf3dc36",
     "kiosk-frens-haringhandel": "dfe78339be0e95eb8a7455c6770fec0260a7e4fe4547f9d652eed888985e9550",
     "kiosk-haringhandel-jonk": "93e93765949fabb301fccd395d3d1030c3b70cfba81969c5c2517d2626b694fa",
-    "kiosk-mr-blou": "49c1451fa7d05ce1f93886d8be2dc7212403e14ba87dd14e26e5d2be65ef07c5",
+    "kiosk-mr-blou": "bbdaa7f79f79e4207e20a741a6ebe23f6a41fd955bca51fd966f454933b2a2c4",
     "kiosk-museumplein": "f8eb47ffc2b9a9406a31074f145e6b2f7ffd79ec69e31939923749344ac39985",
     "kiosk-park-bea": "f919c7535956417d86f2d4d2b14a0163d7ad0de36f3be95b443681979eeabc13",
     "kiosk-ramons-coffee": "34020558136541b9025866bbe54f114503c2eebf6d82022b3a5e0c3c168eed89",

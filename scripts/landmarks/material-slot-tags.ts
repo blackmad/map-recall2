@@ -1403,6 +1403,16 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     red: {slot: 'paint', measured: '#7a4b33', why: 'palette name only: the brown apron of the abstract mascot stand-in on the glass'},
     blue: {slot: 'paint', measured: '#8aa8bf', why: 'palette name only: the light-blue trousers of the abstract mascot stand-in on the glass'},
   },
+  // Lane landmarks5 2026-12-17 (feedback 69c6abf6): the Mr Blou kiosk's lettered fascia, chalkboard battens and corrugated
+  // counter base. Only the palette names the new parts added are tagged; the shell's names keep their inferred slots. Tints
+  // read off recording_2025-07-03_10-31-52_00262 (deep tree shade; scaled to the cream board, as the shell's tints were).
+  'kiosk-mr-blou': {
+    frame: {slot: 'paint', measured: '#c3c7c2', why: 'palette name only: the light grey fascia frame behind the boards and the wooden chalkboard battens'},
+    white: {slot: 'paint', measured: '#e6e9e4', why: 'palette name only: the white end panels with the eye mascot, the bowls and the cup stack'},
+    red: {slot: 'paint', measured: '#b5503d', why: 'palette name only: the red side-board lettering (BREAKFAST ... / SALAD BAR ...)'},
+    blue: {slot: 'paint', measured: '#2f67a8', why: 'palette name only: the blue disc of the abstract eye-mascot stand-in'},
+    bronze: {slot: 'paint', measured: '#a38a3c', why: 'palette name only: the darker ribs of the yellow corrugated counter base'},
+  },
   condomerie: {
     brick: {slot: 'brick', measured: '#84706d', why: 'the purple-brown brick of Warmoesstraat 141 (artifacts/landmark-r6/fronts2/condomerie-w0, BAG 0363100012171794 facing 314°). White: the white window jamb beside the pier, 60th percentile of a 3-5 px strip (the glass beside it is brighter than the frames in these frames, so a whole-window percentile is not used). Piers between the second-floor windows and the wall left of them: 2021-12-27 TMX…002357_pano_0004_000064 #7c6f6a / #7c6f68 (0.49 of the white), 2021-03-08 TMX…002031_pano_0003_000156 #8b7570 / #8b736d (0.52-0.54). Mean #84706d at 0.51. The 2025 frames clip the white. Was the builder colour #9a6553'},
     sandstone: {slot: 'stucco', why: 'cream painted timber shopfront'},

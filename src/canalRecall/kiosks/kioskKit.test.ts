@@ -371,3 +371,33 @@ test('outline lettering: flat font outlines scaled to the line box, 5 cm off the
   assert.ok(Math.abs(b.min.z - (-s.depth / 2 + 0.06 - 0.05)) < 1e-6, `5 cm off the solid infill: ${b.min.z}`);
   for (const n of [...(parts[0].geometry.getAttribute('normal').array as Float32Array)].filter((_, i) => i % 3 === 2)) assert.ok(n < -0.99);
 });
+
+test('serving-front details: sign role and decals (stars), vitrine span, corrugation ribs, counter goods, condensed outlines', () => {
+  const box = [{type: 'M', x: 0, y: 0}, {type: 'L', x: 100, y: 0}, {type: 'L', x: 100, y: -100}, {type: 'L', x: 0, y: -100}, {type: 'Z'}];
+  const s: KioskSpec = {...herring,
+    faces: {...herring.faces, front: {panels: [{kind: 'hatch', width: 1}]}},
+    hatch: {...herring.hatch!, vitrine: {height: 0.4, depth: 0.4, along: -0.5, width: 1.2}, ribs: {pitch: 0.1, width: 0.03, role: 'deck'},
+      items: [{along: 0.8, width: 0.2, y0: 1.06, y1: 1.4, out0: -0.2, out1: -0.05, role: 'worktop'}]},
+    signs: [{face: 'front', along: 0, bottom: 2.2, width: 2.4, height: 0.28, proud: 0.1, role: 'poster',
+      lettering: {text: 'X', outline: {font: 'test', commands: box}, height: 0.2, bottom: 2.24, stretch: 0.5},
+      decals: [{role: 'vinylDark', shape: 'star', along: 1, bottom: 2.25, width: 0.1, height: 0.1},
+        {role: 'void', shape: 'ellipse', along: -1, bottom: 2.25, width: 0.1, height: 0.1, layer: 1}]}],
+  };
+  const parts = buildKiosk(s);
+  assert.equal(parts.filter(p => p.role === 'sign').length, 0, 'the board takes its role');
+  const star = parts.find(p => p.role === 'vinylDark')!, dot = parts.find(p => p.role === 'void' && bounds([p]).max.z > s.depth / 2 + 0.1)!;
+  assert.equal(triangleCount([star]), 10);
+  const sb = bounds([star]), db = bounds([dot]);
+  assert.ok(Math.abs(sb.max.z - (s.depth / 2 + 0.15)) < 1e-6 && Math.abs(db.max.z - (s.depth / 2 + 0.2)) < 1e-6, 'layer 0 in the lettering plane, layer 1 5 cm further');
+  assert.ok(Math.abs(sb.max.y - 2.35) < 1e-6 && (star.geometry.getAttribute('normal').array as Float32Array)[2] > 0.99, 'point up, facing out');
+  const vit = bounds(parts.filter(p => p.role === 'glass'));
+  assert.ok(Math.abs(vit.min.x + 1.1) < 1e-6 && Math.abs(vit.max.x - 0.1) < 1e-6);
+  const ribs = parts.filter(p => p.role === 'deck');
+  const [, w] = panelLayout(s, 'front').panels[0];
+  assert.equal(ribs.length, Math.floor(w / 0.1));
+  assert.ok(ribs.every(r => triangleCount([r]) === 2 && Math.abs(bounds([r]).max.z - (s.depth / 2 - 0.06 + 0.05)) < 1e-6 && bounds([r]).max.y <= s.hatch!.sill - 0.05 + 1e-6));
+  const item = bounds(parts.filter(p => p.role === 'worktop'));
+  assert.ok(Math.abs(item.min.x - 0.7) < 1e-6 && Math.abs(item.max.z - (s.depth / 2 - 0.05)) < 1e-6);
+  const x = bounds(parts.filter(p => p.role === 'lettering'));
+  assert.ok(Math.abs(x.max.x - x.min.x - 0.1) < 1e-4 && Math.abs(x.max.y - x.min.y - 0.2) < 1e-4, 'stretch 0.5 halves the width only');
+});

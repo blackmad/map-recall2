@@ -81,12 +81,14 @@ export interface KioskPanel {
 }
 /**
  * A flat vinyl shape stuck on a panel's glass (a shop's decal), facing out: a rectangle (turned `angleDeg` about its
- * centre) or an ellipse, centred `along` from the panel centre (viewer's right +), `bottom`..`bottom + height` metres above
- * ground before turning. `layer` 0 lies on the glass plane (only on a clear panel, where no pane shares it), 1 stands 5 cm
- * proud of it (the default on an opaque pane); overlapping shapes go on different layers.
+ * centre), an ellipse or a five-pointed star (inner radius 0.45 of the outer, one point up before turning), centred
+ * `along` from the panel centre (viewer's right +), `bottom`..`bottom + height` metres above ground before turning.
+ * `layer` 0 lies on the glass plane (only on a clear panel, where no pane shares it), 1 stands 5 cm proud of it (the
+ * default on an opaque pane), 2 another 5 cm; overlapping shapes go on different layers. On a sign board
+ * (`KioskSign.decals`) layer 0 lies 5 cm off the board, in the plane of its lettering, and each layer adds 5 cm.
  */
 export interface KioskDecal {
-  role: KioskRole; shape: 'rect' | 'ellipse'; along: number; bottom: number; width: number; height: number;
+  role: KioskRole; shape: 'rect' | 'ellipse' | 'star'; along: number; bottom: number; width: number; height: number;
   angleDeg?: number; layer?: 0 | 1;
 }
 /** Glyph outlines of one line of text at any scale, in opentype path commands (y down), so the kit needs no font file. */
@@ -119,8 +121,16 @@ export interface KioskHatch {
   flapAngleDeg?: number; awningDepth?: number; awningDrop?: number; valance?: number;
   /** canvas stripes across the awning (alternating awning/awningStripe); 0 or undefined = plain */
   stripes?: number;
-  /** a glass display case standing on the counter, `height` tall and `depth` deep (centred on the wall plane) */
-  vitrine?: {height: number; depth: number};
+  /** a glass display case standing on the counter, `height` tall and `depth` deep (centred on the wall plane); across the
+   *  opening less 10 cm, or `width` wide centred `along` from the panel centre */
+  vitrine?: {height: number; depth: number; along?: number; width?: number};
+  /** corrugated or ribbed cladding on the board below the counter: flat vertical strips (`role`) `width` wide every
+   *  `pitch` metres, 5 cm proud of the board */
+  ribs?: {pitch: number; width: number; role: KioskRole};
+  /** goods in the opening (plants, bowls, a cup stack, a coffee machine): boxes centred `along` from the panel centre,
+   *  `width` wide, `y0`..`y1` above ground, `out0`..`out1` metres along the outward normal from the wall plane (negative
+   *  is inside; the dark back of the opening is at -0.25) */
+  items?: {along: number; width: number; y0: number; y1: number; out0: number; out1: number; role: KioskRole}[];
   /** role of the panel part above the hatch head (default 'board'; menu chalkboards are 'void') */
   aboveRole?: KioskRole;
 }
@@ -149,7 +159,10 @@ export interface KioskLettering { text: string; height: number; maxWidth?: numbe
   flat?: boolean;
   /** draw `text` from these font outlines instead of the 5x7 face: flat, 5 cm off the surface, the outline's box scaled
    *  uniformly to `height` (or `maxWidth` when tighter), its bottom at `bottom`, centred on `along` */
-  outline?: KioskOutline }
+  outline?: KioskOutline;
+  /** outline lettering only: the glyphs' width against their height (0.6 draws a condensed face from a normal one; `maxWidth`
+   *  applies to the stretched line); default 1 */
+  stretch?: number }
 export interface KioskSign {
   face: FaceName; along: number; bottom: number; width: number; height: number;
   /** how far the board's front stands proud of the wall plane (>= 0.05) */
@@ -158,6 +171,10 @@ export interface KioskSign {
   /** 'wall' fixed to the face; 'roof' standing on the roof edge above the face (a top board); 'ridge' standing on the
    *  plan centre line (a board on the roof ridge), 6 cm thick and lettered on both sides */
   mount?: 'wall' | 'roof' | 'ridge';
+  /** the board's role (default 'sign'): a white end panel beside cream boards */
+  role?: KioskRole;
+  /** painted shapes on a wall or roof board's face (stars, a logo's discs), `along` from the board centre (see `KioskDecal`) */
+  decals?: KioskDecal[];
   /** a flat ornament at each end of the board (leaping fish, emblems): a lozenge `width` x `height`, 6 cm thick, leaning
    *  outward by `leanDeg` */
   finials?: {role: KioskRole; width: number; height: number; leanDeg: number;
@@ -512,7 +529,15 @@ export function buildKiosk(s: KioskSpec): KioskPart[] {
         add('void', faceBox(s, f, c, w, h.sill, h.head, -0.35, -0.25));
         for (const side of [-1, 1]) add('frame', faceBox(s, f, c + side * (w / 2 - 0.02), 0.04, h.sill, h.head, -0.25, 0));
         add('counter', faceBox(s, f, c, w + 0.1, h.sill - 0.05, h.sill, -0.25, h.counterDepth));
-        if (h.vitrine) add('glass', faceBox(s, f, c, w - 0.1, h.sill, h.sill + h.vitrine.height, -Math.min(0.2, h.vitrine.depth / 2), h.vitrine.depth / 2));
+        if (h.vitrine) add('glass', faceBox(s, f, c + (h.vitrine.along ?? 0), h.vitrine.width ?? w - 0.1, h.sill, h.sill + h.vitrine.height, -Math.min(0.2, h.vitrine.depth / 2), h.vitrine.depth / 2));
+        if (h.ribs) {
+          const n = Math.floor(w / h.ribs.pitch), a0 = c - (n - 1) * h.ribs.pitch / 2;
+          for (let k = 0; k < n; k++) {
+            const a = a0 + k * h.ribs.pitch;
+            add(h.ribs.role, faceQuad(s, f, a - h.ribs.width / 2, a + h.ribs.width / 2, y0, h.sill - 0.05, front + 0.05));
+          }
+        }
+        for (const it of h.items ?? []) add(it.role, faceBox(s, f, c + it.along, it.width, it.y0, it.y1, it.out0, it.out1));
         hatchCover(s, f, c, w, h, add);
       }
       for (const l of lines(p.lettering)) for (const g of letteringParts(s, f, {...l, along: c + (l.along ?? 0)}, front)) add(l.role ?? 'lettering', g);
@@ -570,8 +595,9 @@ export function buildKiosk(s: KioskSpec): KioskPart[] {
       continue;
     }
     const front = sign.mount === 'roof' ? overhangOf(s) : sign.proud;
-    add('sign', faceBox(s, f, sign.along, sign.width, sign.bottom, top, front - 0.04, front));
+    add(sign.role ?? 'sign', faceBox(s, f, sign.along, sign.width, sign.bottom, top, front - 0.04, front));
     for (const l of lines(sign.lettering)) for (const g of letteringParts(s, f, {...l, along: sign.along + (l.along ?? 0)}, front)) add(l.role ?? 'lettering', g);
+    for (const d of sign.decals ?? []) add(d.role, decal(s, f, {...d, along: sign.along + d.along}, front + 0.05 * (1 + (d.layer ?? 0))));
   }
   return parts;
 }
@@ -600,10 +626,14 @@ function decal(s: KioskSpec, f: FaceName, d: KioskDecal, out: number): BufferGeo
   const cx = d.along, cy = d.bottom + d.height / 2, a = (d.angleDeg ?? 0) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
   const ring: Pt[] = d.shape === 'ellipse'
     ? Array.from({length: 16}, (_, k) => [Math.cos(2 * Math.PI * k / 16) * d.width / 2, Math.sin(2 * Math.PI * k / 16) * d.height / 2] as Pt)
-    : [[-d.width / 2, -d.height / 2], [d.width / 2, -d.height / 2], [d.width / 2, d.height / 2], [-d.width / 2, d.height / 2]];
+    : d.shape === 'star'
+      ? Array.from({length: 10}, (_, k) => {const r = k % 2 ? 0.45 : 1, t = Math.PI / 2 + Math.PI * k / 5; return [Math.cos(t) * r * d.width / 2, Math.sin(t) * r * d.height / 2] as Pt;})
+      : [[-d.width / 2, -d.height / 2], [d.width / 2, -d.height / 2], [d.width / 2, d.height / 2], [-d.width / 2, d.height / 2]];
   const pts = ring.map(([x, y]) => [cx + x * ca - y * sa, cy + x * sa + y * ca] as Pt);
   const tris: [number, number, number][] = [];
-  for (let k = 1; k + 1 < pts.length; k++) tris.push([...pts[0], out], [...pts[k], out], [...pts[k + 1], out]);
+  // a star is concave: fan it from its centre (one triangle per edge); convex shapes fan from their first corner
+  if (d.shape === 'star') for (let k = 0; k < pts.length; k++) tris.push([cx, cy, out], [...pts[k], out], [...pts[(k + 1) % pts.length], out]);
+  else for (let k = 1; k + 1 < pts.length; k++) tris.push([...pts[0], out], [...pts[k], out], [...pts[k + 1], out]);
   return faceSolid(s, f, tris);
 }
 
@@ -622,10 +652,10 @@ function outlineLettering(s: KioskSpec, f: FaceName, l: KioskLettering, out: num
   const g = new ShapeGeometry(shapes, 3).toNonIndexed();
   g.computeBoundingBox();
   const bb = g.boundingBox!, w = bb.max.x - bb.min.x, h = bb.max.y - bb.min.y;
-  const k = Math.min(l.height / h, l.maxWidth ? l.maxWidth / w : Infinity), cx = (bb.min.x + bb.max.x) / 2;
+  const sx = l.stretch ?? 1, k = Math.min(l.height / h, l.maxWidth ? l.maxWidth / (w * sx) : Infinity), cx = (bb.min.x + bb.max.x) / 2;
   const p = g.getAttribute('position').array as Float32Array, tris: [number, number, number][] = [];
   for (let i = 0; i < p.length; i += 9) {
-    const t = [0, 3, 6].map(j => [(l.along ?? 0) + (p[i + j] - cx) * k, l.bottom + (p[i + j + 1] - bb.min.y) * k, out] as [number, number, number]);
+    const t = [0, 3, 6].map(j => [(l.along ?? 0) + (p[i + j] - cx) * k * sx, l.bottom + (p[i + j + 1] - bb.min.y) * k, out] as [number, number, number]);
     // drop slivers the triangulator leaves on collinear outline points (zero area after scaling)
     // (and those that collapse on the exporter's 1 mm grid)
     const m = t.map(([a, y]) => [Math.round(a * 1000), Math.round(y * 1000)]);

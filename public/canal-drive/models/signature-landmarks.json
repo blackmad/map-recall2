@@ -67533,15 +67533,20 @@
       "heightMetres": 2.94,
       "assetKind": "building",
       "materialOverrides": {
-        "copper": "#7d8380",
+        "copper": "#9fa6a4",
         "concrete": "#8d918c",
         "ochre": "#c9b26a",
         "dark": "#26292a",
-        "glass": "#5d6b6c",
+        "glass": "#869491",
         "stone": "#e3dcc0",
         "gold": "#23272a",
         "green": "#3f6b4a",
-        "slate": "#2e332e"
+        "slate": "#2e332e",
+        "frame": "#c3c7c2",
+        "white": "#e6e9e4",
+        "red": "#b5503d",
+        "blue": "#2f67a8",
+        "bronze": "#a38a3c"
       },
       "attribution": {
         "title": "Mr Blou I Love You, Elandsgracht 150",
@@ -67549,7 +67554,7 @@
         "sourceUrl": "https://www.openstreetmap.org/node/9039944077",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original low-poly reconstruction from the typed kiosk kit: grey louvred box with an open serving front, glass vitrine, yellow boarded counter base, menu chalkboard band and three cream fascia boards, the name board lettered MR BLOU I LOVE YOU / VEGAN in raised pixel capitals. Outline from OpenStreetMap (ODbL); proportions and tints read from Gemeente Amsterdam panoramas (CC BY 4.0); tints scaled out of tree shade. No photo pixels or imported meshes."
+        "modifications": "Original low-poly reconstruction from the typed kiosk kit: grey louvred box with an open serving front, glass vitrine with plants and bowls, yellow corrugated counter base, black menu chalkboards between light battens, and a light grey fascia frame carrying three cream boards and two white end panels: the name board lettered MR BLOU I LOVE YOU on an arch (black) with two stars and VEGAN (green), the side boards BREAKFAST / LUNCH / DINNER / COFFEE and SALAD BAR / TAKE AWAY / CATERING / SANDWICH (red), as flat font outlines (DejaVu Sans, an approximation), and an abstract stand-in (a blue disc and a pupil) for the shop's eye mascot on the end panels (not its artwork). Outline from OpenStreetMap (ODbL); proportions and tints read from Gemeente Amsterdam panoramas (CC BY 4.0); tints scaled out of tree shade. No photo pixels or imported meshes."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -67583,7 +67588,7 @@
         "min": [
           -2.5992510318756104,
           6.705522803684971e-10,
-          -2.0044493675231934
+          -2.006061553955078
         ],
         "max": [
           2.615251064300537,
@@ -67604,11 +67609,11 @@
       "extent": {
         "widthMetres": 5.2145020961761475,
         "heightMetres": 2.9400000565499065,
-        "depthMetres": 4.00272011756897,
-        "depthCoverage": 1.8285610404609272
+        "depthMetres": 4.0043323040008545,
+        "depthCoverage": 1.8292975349478549
       },
-      "triangles": 1740,
-      "bytes": 36640,
+      "triangles": 2771,
+      "bytes": 42032,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
         "sourceHash": "0ea91558d1c12314",
