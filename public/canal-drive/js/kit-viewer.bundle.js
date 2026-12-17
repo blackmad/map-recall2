@@ -14830,8 +14830,7 @@ void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
   );
   var FAR_ROWS_PRE_GLSL = (
     /* glsl */
-    `  float frTexels = float(textureSize(cells, 0).x);
-  float frLod = max(log2(frTexels / ${FAR_ROWS_TAPS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
+    `  float frV = max(abs(dFdx(p.y)), abs(dFdy(p.y)));
 `
   );
   var FAR_ROWS_GLSL = (
@@ -14840,7 +14839,7 @@ void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
   vec4 fc = vec4(0.0); vec2 fm = vec2(0.0);
   for (int k = 0; k < ${FAR_ROWS_TAPS}; k++) {
     vec3 q = vec3(p.x + float(k) * ${(1 / FAR_ROWS_TAPS).toFixed(4)}, p.y, p.z);
-    fc += textureLod(cells, q, frLod); fm += textureLod(masks, q, frLod).rg;
+    fc += textureGrad(cells, q, vec2(${(1 / FAR_ROWS_TAPS).toFixed(4)}, 0.0), vec2(0.0, frV)); fm += textureGrad(masks, q, vec2(${(1 / FAR_ROWS_TAPS).toFixed(4)}, 0.0), vec2(0.0, frV)).rg;
   }
   fc *= ${(1 / FAR_ROWS_TAPS).toFixed(4)}; fm *= ${(1 / FAR_ROWS_TAPS).toFixed(4)};`
   );

@@ -234,8 +234,10 @@ export function cellTapsUniform(options: CellTapsOptions = CELL_TAPS, tierScale 
  * level is a long thin strip whose footprint along the wall is huge, so from ~80-100 m down Brederodestraat every
  * wall became one flat pale slab (brick, white frames and pale glass averaged), beside walls that face the eye and keep
  * their windows: David's "some far buildings are flat grey and some have windows" (2026-12-17). The far sample is now
- * the cell averaged across its width only: eight taps one eighth of a repeat apart along u, read at the mip where one
- * texel is an eighth of the cell, or coarser where the pixel's own vertical footprint is. The window pitch along the wall
+ * the cell averaged across its width only: eight taps one eighth of a repeat apart along u, each a textureGrad over an
+ * eighth of the cell across u and the pixel's own height along v, so the anisotropic filter keeps the rows as sharp as
+ * the pixel rows (round 1 read every tap at mip 5 of a 256 px cell, a storey four texels tall: "why is it quite so
+ * blurry", David, 2026-12-17). The window pitch along the wall
  * (the frequency that aliased, R3-D #233) is gone exactly as before; the storeys stay: window bands, brick spandrels,
  * sills and the plinth read as rows receding down the street. Taps only where `far > 0`; the near field is unchanged.
  */
@@ -252,21 +254,31 @@ export function farRowsEnabled(): boolean {
   return FAR_ROWS_DEFAULT;
 }
 
-/** The weights of the far rows on the CPU: the mip level the taps read (texels of the cell per tap or per pixel row). */
-export function farRowsLod(cellPx: number, vTexelsPerPx: number, taps = FAR_ROWS_TAPS): number {
-  return Math.max(Math.log2(cellPx / taps), Math.log2(Math.max(vTexelsPerPx, 1)));
+/**
+ * The footprint each far-rows tap asks the sampler for, in texels (the shader's textureGrad): an eighth of the cell
+ * across u, the pixel's own height along v. The anisotropic filter reads that ellipse at about
+ * log2(max(u / aniso, v)), so the rows stay as sharp as the pixel rows (round 2, David 2026-12-17 "why is it quite so
+ * blurry"); round 1 read every tap at log2(u), mip 5 of a 256 px cell, a storey four texels tall.
+ */
+export function farRowsFootprint(cellPx: number, vTexelsPerPx: number, taps = FAR_ROWS_TAPS): { u: number; v: number } {
+  return { u: cellPx / taps, v: vTexelsPerPx };
+}
+/** The mip level the far rows read with anisotropy `aniso` (the hardware's footprint rule, EXT_texture_filter_anisotropic). */
+export function farRowsLod(cellPx: number, vTexelsPerPx: number, aniso = 16, taps = FAR_ROWS_TAPS): number {
+  const { u, v } = farRowsFootprint(cellPx, vTexelsPerPx, taps);
+  const major = Math.max(u, v), minor = Math.min(u, v);
+  return Math.max(0, Math.log2(Math.max(minor, major / Math.max(1, aniso))));
 }
 
 const FAR_MEAN_GLSL = /* glsl */ `  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;`;
-// Derivatives before the early return (uniform control flow): the taps' mip level.
-const FAR_ROWS_PRE_GLSL = /* glsl */ `  float frTexels = float(textureSize(cells, 0).x);
-  float frLod = max(log2(frTexels / ${FAR_ROWS_TAPS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
+// Derivatives before the early return (uniform control flow): the pixel's own height on the cell (v per pixel).
+const FAR_ROWS_PRE_GLSL = /* glsl */ `  float frV = max(abs(dFdx(p.y)), abs(dFdy(p.y)));
 `;
 const FAR_ROWS_GLSL = /* glsl */ `  // Far rows (roofTier.ts farRowsEnabled): the cell averaged across u only, rows kept at the pixel's vertical footprint.
   vec4 fc = vec4(0.0); vec2 fm = vec2(0.0);
   for (int k = 0; k < ${FAR_ROWS_TAPS}; k++) {
     vec3 q = vec3(p.x + float(k) * ${(1 / FAR_ROWS_TAPS).toFixed(4)}, p.y, p.z);
-    fc += textureLod(cells, q, frLod); fm += textureLod(masks, q, frLod).rg;
+    fc += textureGrad(cells, q, vec2(${(1 / FAR_ROWS_TAPS).toFixed(4)}, 0.0), vec2(0.0, frV)); fm += textureGrad(masks, q, vec2(${(1 / FAR_ROWS_TAPS).toFixed(4)}, 0.0), vec2(0.0, frV)).rg;
   }
   fc *= ${(1 / FAR_ROWS_TAPS).toFixed(4)}; fm *= ${(1 / FAR_ROWS_TAPS).toFixed(4)};`;
 

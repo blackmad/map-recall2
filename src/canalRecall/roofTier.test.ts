@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ROOF_CELL_SD_MAX, paintRoofCell } from './roofCells.ts';
-import { CELL_TAPS, CELL_TAPS_DESKTOP_DEFAULT, CELL_TAPS_TOUCH_DEFAULT, cellTapPattern, cellTapsDefault, cellTapsEnabled, cellTapsOptions, cellTapsUniform, cellTapsWeight, FACADE_TIER_FROM_TEXELS, FACADE_TIER_GLSL, FACADE_TIER_OFF, FACADE_TIER_TO_TEXELS, FACADE_TIER_UNDER_BAND, facadeTierAnisoEnabled, facadeTierAnisoUniform, facadeTierUniform, facadeTierWeights, footprintAxes, FAR_ROWS_DEFAULT, FAR_ROWS_TAPS, facadeTierGlsl, farRowsEnabled, farRowsLod, ROOF_LAYERS_OFF, ROOF_TIER_FAR_M, ROOF_TIER_GLSL, ROOF_TIER_MID_M, roofTierUniform, roofTierWeights } from './roofTier.ts';
+import { CELL_TAPS, CELL_TAPS_DESKTOP_DEFAULT, CELL_TAPS_TOUCH_DEFAULT, cellTapPattern, cellTapsDefault, cellTapsEnabled, cellTapsOptions, cellTapsUniform, cellTapsWeight, FACADE_TIER_FROM_TEXELS, FACADE_TIER_GLSL, FACADE_TIER_OFF, FACADE_TIER_TO_TEXELS, FACADE_TIER_UNDER_BAND, facadeTierAnisoEnabled, facadeTierAnisoUniform, facadeTierUniform, facadeTierWeights, footprintAxes, FAR_ROWS_DEFAULT, FAR_ROWS_TAPS, facadeTierGlsl, farRowsEnabled, farRowsFootprint, farRowsLod, ROOF_LAYERS_OFF, ROOF_TIER_FAR_M, ROOF_TIER_GLSL, ROOF_TIER_MID_M, roofTierUniform, roofTierWeights } from './roofTier.ts';
 
 const stats = (data: Uint8ClampedArray) => {
   let n = 0, s = 0, s2 = 0;
@@ -191,7 +191,7 @@ test('cell taps: desktop on, touch off by default (#247); the shader carries the
   assert.equal(cellTapsWeight(16, CELL_TAPS.threshold, CELL_TAPS.taps), 0);
   // Drop the CELL_TAPS blocks (nested #if aware), as the preprocessor does without the define.
   const off = (() => { const out: string[] = []; let skip = 0; for (const line of FACADE_TIER_GLSL.split('\n')) { const t = line.trim(); if (skip) { if (/^#if/.test(t)) skip++; else if (t === '#endif') skip--; continue; } if (t === '#ifdef CELL_TAPS') { skip = 1; continue; } out.push(line); } return out.join('\n'); })();
-  assert.ok(!/cellTaps|textureGrad/.test(off), 'without the define the program has no taps');
+  assert.ok(!/cellTaps|textureGrad\(cells, q, gx/.test(off), 'without the define the program has no taps');
   assert.equal((FACADE_TIER_GLSL.match(/#ifdef CELL_TAPS/g) ?? []).length, 2);
   assert.match(FACADE_TIER_GLSL, /textureGrad\(cells, q, gx, gy\)/);
 });
@@ -206,21 +206,24 @@ test('far rows: on by default; the far sample averages the cell across u only, o
   } finally { if (had === undefined) delete g.location; else g.location = had; }
   const off = facadeTierGlsl(false), on = facadeTierGlsl(true);
   assert.match(off, /vec4 fc = textureLod\(cells, p, 12\.0\); vec2 fm = textureLod\(masks, p, 12\.0\)\.rg;\n  c = mix\(c, fc\.rgb, far\);/);
-  assert.ok(!/frLod/.test(off), 'off: no trace of the rows');
+  assert.ok(!/frV/.test(off), 'off: no trace of the rows');
   assert.equal(FACADE_TIER_GLSL, on);
   assert.ok(!/textureLod\(cells, p, 12\.0\)/.test(on), 'on: no single mean sample');
   assert.match(on, new RegExp(`for \\(int k = 0; k < ${FAR_ROWS_TAPS}; k\\+\\+\\)`));
   // The tap level is read from derivatives before the early return (uniform control flow).
-  assert.ok(on.indexOf('float frLod') < on.indexOf('if (far <= 0.0) return;'));
-  assert.ok(on.indexOf('if (far <= 0.0) return;') < on.indexOf('textureLod(cells, q, frLod)'));
+  assert.ok(on.indexOf('float frV') < on.indexOf('if (far <= 0.0) return;'));
+  assert.ok(on.indexOf('if (far <= 0.0) return;') < on.indexOf('textureGrad(cells, q, vec2('));
   // Off and on differ only in the far sample (and the tap level): the near field is the same text.
-  assert.equal(on.slice(0, on.indexOf('  float frTexels')), off.slice(0, off.indexOf('  if (far <= 0.0) return;')));
+  assert.equal(on.slice(0, on.indexOf('  float frV')), off.slice(0, off.indexOf('  if (far <= 0.0) return;')));
 });
 
-test('far rows: the taps read one eighth of a 256 px cell per texel, coarser where the pixel spans more rows', () => {
-  assert.equal(farRowsLod(256, 0.5), 5);
-  assert.equal(farRowsLod(256, 32), 5);
-  assert.equal(farRowsLod(256, 128), 7);
-  assert.equal(farRowsLod(512, 1), 6);
-  assert.equal(farRowsLod(128, 1), 4);
+test('far rows: each tap asks for an eighth of the cell across u and the pixel row along v; anisotropy keeps the rows sharp', () => {
+  assert.deepEqual(farRowsFootprint(256, 2), { u: 32, v: 2 });
+  assert.equal(farRowsLod(256, 2, 16), 1);   // 32 / 16 = 2 texels: mip 1, the rows nearly at full height
+  assert.equal(farRowsLod(256, 0.5, 16), 1); // u / aniso bounds it
+  assert.equal(farRowsLod(256, 2, 4), 3);    // a 4x filter: 8 texels
+  assert.equal(farRowsLod(256, 64, 16), 5);  // a pixel taller than the u footprint: the u eighth is the minor axis
+  assert.equal(farRowsLod(256, 1, 1), 5);    // no anisotropy: round 1's mip 5
+  const on = facadeTierGlsl(true);
+  assert.match(on, /textureGrad\(cells, q, vec2\(0\.1250, 0\.0\), vec2\(0\.0, frV\)\)/);
 });

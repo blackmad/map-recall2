@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Far rows round 2: sharp rows (2026-12-17)
+
+- David on the round-1 picture: "why is it quite so blurry ... it's not that far away". Round 1 read every far-rows tap
+  at a fixed mip (log2(cell / 8): mip 5 of a 256 px cell, a storey ~4 texels tall), whatever the pixel's height. Each
+  tap is now a `textureGrad` over an eighth of the cell across u and the pixel's own height along v, so the
+  anisotropic filter samples at about log2(max(u / aniso, v)): mip 1 at 16x desktop, mip 3 at 4x. Same taps, same
+  cost class; the along-wall average is unchanged. Frames: `street-depth.spec.ts` `brederode-25-wsw`, tier high
+  DPR 2 and tier low. Part of the softness in the round-1 picture was the picture itself: tier low draws at pixel
+  ratio 0.75 and the crop was enlarged 2x.
+
 ## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
 
 - A tunnel slot can carry a lid (`Cut.cover`, tunnels.ts `coverSlot`), turned on by a reviewed crossing record with
