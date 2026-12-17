@@ -59,8 +59,27 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   32,397 samples lowered, max 7.73 m Europaboulevard). Publishing it changes the default (roads drawn on the relief over
   a deck drop into the passage unless registered decks are on): ship it together with the registered default, after
   David's ride. Open questions for David: ways without OSM bridge tags (a way list in the record?), multi-record roads.
-- **In flight:** 0-B2 crossing records in bulk (auto-drafted from BGT/AHN/OSM, auto-checked, provenance `auto`, failures
-  and a 5 % spot sample read against orthophoto and panorama).
+- **Crossing records (0-B2, bulk, outward from the Dam):** `scripts/crossings/auto.ts` drafts from BGT/AHN/OSM, checks
+  source agreement + check:viaducts + OSM layer cross-checks (steps-anchor, layer-agrees), and writes
+  `data/crossings/viaducts-auto.json` (`review.by: 'auto'`, pull-back-able) and reader-read `viaducts.json`. Runtime has
+  69 records. Within 3 km of the Dam every census row is decided: 18 reader-registered records, most rows are bridges
+  over water or not decks (water 83, rejected 18, held 16); within 5 km 25 reader + 1 auto registered, **161 rows still
+  in the reader queue** (`artifacts/crossings/auto/queue.json`), then the 8 km ring. City-wide dry run: 88 auto passes,
+  597 for the reader. Spot check 57/58 agree. 21 records fail check:viaducts on the drawn ground and stay out of the
+  runtime (re-admit via known.json, or after the edge/ramp work). Open: Sloterdijk Orlyplein `streetUnder` 2.17 is the
+  platforms (rail bed ~−0.3); one street level per record cannot express several streets under one deck (saddle is the
+  largest failure class); station ground fallback (RAI); Centraal bus-station ramps need hand records; tunnel
+  `cycleway-168978409` is under the Jan van Galenstraat embankment, not the Postjesweg rail embankment, and its slot
+  cuts the embankment (street 0.54 vs ~4.9).
+- **OSM tags to take in (David 2026-12-17, ranked by faults near the centre):**
+  - AHN ramp relief for untagged slip roads and ramps (no bridge/layer/embankment tags in OSM), first case A10 West /
+    Jan van Galenstraat (~52.3731, 4.8423, notes beb400ef 4b0c676d): only the street is a viaduct there; the A10 is at
+    grade under it and the ramps rise to the deck ends.
+  - Steps with `layer` (409 ways, 106 within 3 km of the Dam) as deck-end height anchors in the bulk records.
+  - `layer=` on non-bridge, non-tunnel ways (1,221, 194 within 3 km) as a source-agreement cross-check in the bulk
+    records' automatic checks (disagreement → reader, never auto-pass).
+  - Not worth it: man_made=bridge (BGT overbruggingsdeel is better), embankment/cutting/incline/maxheight (0–2 ways on
+    Amsterdam highways; AHN is the source), bridge:structure (25), level= (stations/indoor).
 - **Pre-existing red on main (not Lane 0):** `check:ground-spots` 434f9ae2 Korte Prinsengracht "pin is live";
   `check:rail-street` frans-de-wollant-tram; `check:rail-joins`; `check:whats-new-images` window-recess before frames.
 
