@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Signature shopfronts, group 1 (2026-12-17)
+
+David's custom-model order (2026-12-17) starts with signature shopfronts. Dijkman Muziek (Rozengracht, notes d9cd87e3,
+c16f5a91) is a new bespoke GLB over pand 0363100012175000 (3,099 tris, 49 KB; poster board, DIJKMAN fascia, blade sign,
+guitars). The Condomerie (Warmoesstraat 141, 0f8e790d) model got its real front: sandstone piers with roundels, lit
+displays of packets, the shop door. Stubbe's Haring (Haarlemmersluis, 2203c245) gained closed-stall parts in the typed
+kiosk kit (`kiosks/kioskKit.ts`: shutter seams, window with roller box, awning cassettes, fish finial), byte-identical for
+kiosks that do not use them. Constantijn (b1f7563f) was already modelled on 12-13; its gaps are on the TODO board.
+
 ## One front per business; walk and carry the bike (2026-12-17)
 
 - **One front per business** (David 2026-12-17, "we should have multiple fronts on a building"). `shopHost` is on by

@@ -4878,10 +4878,10 @@
  },
  "kiosk-stubbes-haring": {
   "lod2": {
-   "sourceHash": "cc9757ac107752de",
+   "sourceHash": "0beaebb46552953a",
    "buildVersion": 6,
-   "bytes": 3012,
-   "triangles": 18
+   "bytes": 3292,
+   "triangles": 30
   }
  },
  "kiosk-haringhandel-jonk": {
@@ -6840,15 +6840,15 @@
   }
  },
  "condomerie": {
-  "sourceHash": "c82617f1be24eaed",
+  "sourceHash": "fe3656368fec0d47",
   "buildVersion": 2,
-  "bytes": 40544,
-  "triangles": 1328,
+  "bytes": 51216,
+  "triangles": 1830,
   "lod2": {
-   "sourceHash": "c82617f1be24eaed",
+   "sourceHash": "fe3656368fec0d47",
    "buildVersion": 6,
-   "bytes": 6312,
-   "triangles": 98
+   "bytes": 9344,
+   "triangles": 208
   }
  },
  "red-light-secrets": {
@@ -11838,6 +11838,18 @@
    "buildVersion": 6,
    "bytes": 6956,
    "triangles": 154
+  }
+ },
+ "dijkman-muziek": {
+  "sourceHash": "707f16c8fe3f702a",
+  "buildVersion": 2,
+  "bytes": 32216,
+  "triangles": 885,
+  "lod2": {
+   "sourceHash": "707f16c8fe3f702a",
+   "buildVersion": 6,
+   "bytes": 5888,
+   "triangles": 62
   }
  }
 }

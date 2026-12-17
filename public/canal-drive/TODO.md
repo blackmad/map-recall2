@@ -114,7 +114,13 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   Hand-offs: db01db2e slit inside `kinkerstraat-206-242`; c16f5a91 / 3b911726 gap beside `boom-chicago.glb`.
 - **Riding.** 48c3a4fe needs the BGT class of a 4 m strip (PDOK); 3364e549 waits on lane 0 (A10 over Heemstedestraat);
   Cmd-K street rows say only "street".
-- **Custom models.** `poi-work-queue.json` holds every open and deferred request, "awaiting David's order".
+- **Custom models.** David's order is in `poi-work-queue.json` (`order`: 1 signature shopfronts, 2 Hirschgebouw, 3 neighbourhood
+  landmarks, 4 institutional, 5 odd areas, 6 violin-case statue). Done 2026-12-17: Dijkman Muziek (new GLB), Condomerie
+  front, Stubbe's Haring stall detail. Left in group 1: Dr. Falafel (curated retail fit, `retailFit/retail-fits.json`, per
+  the retail thread); Dijkman has no POI/info card yet; Constantijn's gaps (Art-Deco lettering, the patterned roller
+  shutter that is always down in photos, crude cartouches); Stubbe's graffiti and serif ridge lettering not drawn, and its
+  orientation is uncertain between the 2023 and 2024 panoramas. `geometryAudit.ts` openings audit can pick the inward back
+  face of a thick front rotated ~21° (bounding-box corner tie; hit by Dijkman).
 - **Queue hygiene.** Close the 24 hitch notes (approved); frame and resolve or reopen the 74 in-progress notes; close
   fixed notes with a frame on the merged build (`queue.mjs status`).
 

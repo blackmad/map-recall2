@@ -67873,10 +67873,10 @@
       "bytes": 29636,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "cc9757ac107752de",
+        "sourceHash": "0beaebb46552953a",
         "buildVersion": 6,
-        "bytes": 3012,
-        "triangles": 18
+        "bytes": 3292,
+        "triangles": 30
       }
     },
     "kiosk-haringhandel-jonk": {
@@ -126427,16 +126427,16 @@
       "bytes": 145148,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c82617f1be24eaed",
+        "sourceHash": "fe3656368fec0d47",
         "buildVersion": 2,
-        "bytes": 40544,
-        "triangles": 1328
+        "bytes": 51216,
+        "triangles": 1830
       },
       "lod2": {
-        "sourceHash": "c82617f1be24eaed",
+        "sourceHash": "fe3656368fec0d47",
         "buildVersion": 6,
-        "bytes": 6312,
-        "triangles": 98
+        "bytes": 9344,
+        "triangles": 208
       }
     },
     "red-light-secrets": {
@@ -335294,7 +335294,19 @@
       },
       "triangles": 3102,
       "bytes": 50784,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "707f16c8fe3f702a",
+        "buildVersion": 2,
+        "bytes": 32216,
+        "triangles": 885
+      },
+      "lod2": {
+        "sourceHash": "707f16c8fe3f702a",
+        "buildVersion": 6,
+        "bytes": 5888,
+        "triangles": 62
+      }
     }
   }
 }
