@@ -1718,6 +1718,10 @@
    "reason": "baseline 4.92633,52.33371: ballast 1.19 m over the road"
   },
   {
+   "id": "crossing:rail:rail:2531,8608",
+   "reason": "baseline 4.90372,52.37779: ballast 1.20 m over the road"
+  },
+  {
    "id": "crossing:rail:rail:99013,-64959",
    "reason": "baseline 5.04568,52.31123: ballast 1.20 m over the road"
   },
@@ -1796,6 +1800,10 @@
   {
    "id": "crossing:road:rail:-34192,34603",
    "reason": "baseline 4.84969,52.40130: road deck 1.32 m over the ballast"
+  },
+  {
+   "id": "crossing:rail:rail:2509,8572",
+   "reason": "baseline 4.90369,52.37775: ballast 1.32 m over the road"
   },
   {
    "id": "crossing:rail:tram:-21148,-45296",
