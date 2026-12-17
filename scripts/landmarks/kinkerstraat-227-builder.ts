@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {band, ledgeStrip, slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
 import source from './kinkerstraat-227-footprints.json';
 
 /**
@@ -46,8 +46,8 @@ function recessedBayFront(tag: string, a: P2, b: P2, n: P2, len: number): Front 
   const half = len / 2, w = Math.min(2.75, half - 0.55);
   const wins: Win[] = [
     // Ground floor: two dark shopfront bays flanking the central concrete arcade pier
-    shop(half / 2, half - 0.5, [0.1, 3.25], C.dark),
-    shop(len - half / 2, half - 0.5, [0.1, 3.25], C.dark),
+    retailBay(half / 2, half - 0.5, [0.1, 3.25]),
+    retailBay(len - half / 2, half - 0.5, [0.1, 3.25]),
     // Floor 1: cream spandrel panel + mint-blue-framed glass above
     {s: half / 2, w, y: [3.85, 4.75], o: MINT_PANEL},
     {s: len - half / 2, w, y: [3.85, 4.75], o: MINT_PANEL},
@@ -77,8 +77,8 @@ function prowFront(tag: string, a: P2, b: P2, n: P2, len: number): Front {
   const sL = half - spine / 2 - sideW / 2 - 0.08, sR = half + spine / 2 + sideW / 2 + 0.08;
   const wins: Win[] = [
     // Ground floor: dark arcade opening flanking the central concrete column
-    {...shop(len * 0.25, 1.45, [0.1, 3.25], C.dark), across: true},
-    {...shop(len * 0.75, 1.45, [0.1, 3.25], C.dark), across: true},
+    retailBay(len * 0.25, 1.45, [0.1, 3.25]),
+    retailBay(len * 0.75, 1.45, [0.1, 3.25]),
   ];
   for (const [y0, yMid, y1] of [[3.85, 4.75, 6.2], [6.8, 7.7, 9.1], [9.7, 10.6, 12.0]] as [number, number, number][]) {
     for (const s of [sL, sR]) {
@@ -125,7 +125,7 @@ const W02: Front = {
 
 // ---- NE corner wing (w05-69, 12.9 m) -------------------------------------------------------------------------------
 const W05_WINS: Win[] = [
-  shop(6.45, 11.4, [0.15, 3.2], C.dark),
+  retailBay(6.45, 11.4, [0.15, 3.2]),
   ...[3.2, 6.45, 9.7].flatMap(s => [[4.6, 6.2], [7.5, 9.1], [10.4, 12.0]].map(y => ({s, w: 1.65, y: y as [number, number], o: WHITE_WIN}))),
 ];
 const W05: Front = {
@@ -147,11 +147,13 @@ const REC_SPANS: [number, number][] = [
   [recS([-25.41, -7.16]), recS([-31.62, -4.87])],
   [recS([-35.52, -3.34]), recS([-41.73, -0.94])],
 ];
+// the shop openings either side of each arcade pier (bays and prows) are open retail bays the live shop layer fills
+// (plan 2026-12-17); the piers, prows and arcade stay
 const REC_WINS: Win[] = REC_SPANS.flatMap(([s0, s1]) => {
   const len = s1 - s0, half = len / 2, w = Math.min(2.75, half - 0.55);
   return [
-    {...shop(s0 + half / 2, half - 0.5, [0.1, 3.25], C.dark), across: true},
-    {...shop(s0 + len - half / 2, half - 0.5, [0.1, 3.25], C.dark), across: true},
+    retailBay(s0 + half / 2, half - 0.5, [0.1, 3.25]),
+    retailBay(s0 + len - half / 2, half - 0.5, [0.1, 3.25]),
     {s: s0 + half / 2, w, y: [3.85, 4.75], o: MINT_PANEL, across: true},
     {s: s0 + len - half / 2, w, y: [3.85, 4.75], o: MINT_PANEL, across: true},
     {s: s0 + half / 2, w, y: [4.8, 6.2], o: MINT_WIN, across: true},
@@ -192,8 +194,8 @@ const PRW_WINS: Win[] = PRW_SPANS.flatMap(([s0, s1]) => {
   const len = s1 - s0, half = len / 2, spine = 0.85, sideW = 1.15;
   const sL = s0 + half - spine / 2 - sideW / 2 - 0.06, sR = s0 + half + spine / 2 + sideW / 2 + 0.06;
   const out: Win[] = [
-    {...shop(s0 + len * 0.25, 1.4, [0.1, 3.25], C.dark), across: true},
-    {...shop(s0 + len * 0.75, 1.4, [0.1, 3.25], C.dark), across: true},
+    retailBay(s0 + len * 0.25, 1.4, [0.1, 3.25]),
+    retailBay(s0 + len * 0.75, 1.4, [0.1, 3.25]),
   ];
   for (const [y0, yMid, y1] of [[3.85, 4.75, 6.2], [6.8, 7.7, 9.1], [9.7, 10.6, 12.0]] as [number, number, number][]) {
     for (const s of [sL, sR]) {
@@ -231,8 +233,8 @@ function zone(g: {n: P2; cx: number; cz: number; len: number; yb: number; yt: nu
     const half = g.len / 2, spine = 0.8, sideW = Math.min(1.15, (g.len - spine) / 2 - 0.15);
     const sL = half - spine / 2 - sideW / 2 - 0.06, sR = half + spine / 2 + sideW / 2 + 0.06;
     const wins: Win[] = [
-      {...shop(g.len * 0.26, g.len * 0.36, [0.1, 3.25], C.dark), across: true},
-      {...shop(g.len * 0.74, g.len * 0.36, [0.1, 3.25], C.dark), across: true},
+      retailBay(g.len * 0.26, g.len * 0.36, [0.1, 3.25]),
+      retailBay(g.len * 0.74, g.len * 0.36, [0.1, 3.25]),
     ];
     for (const [y0, yMid, y1] of [[3.85, 4.75, 6.2], [6.8, 7.7, 9.1], [9.7, 10.6, 12.0]] as [number, number, number][]) {
       if (y1 < g.yt - 0.3) {

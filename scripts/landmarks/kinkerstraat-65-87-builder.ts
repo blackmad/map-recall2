@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
 import source from './kinkerstraat-65-87-footprints.json';
 
 /**
@@ -27,7 +27,7 @@ const src: Src = {
 };
 const C = {
   brick: 'brick', redBrick: 'ochre', darkBrick: 'greyBrick', white: 'stone',
-  frame: 'frame', red: 'red', dark: 'dark', roof: 'slate',
+  frame: 'frame', dark: 'dark', roof: 'slate',
 } as const satisfies Record<string, Col>;
 
 const TWIN: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.05, frame: C.frame, cols: 2, bars: [1.35]};
@@ -68,11 +68,13 @@ const UPPER_2_MEZZ: [number, number][] = [[6.3, 8.4], [9.4, 11.5]];
 
 const W01_WINS: Win[] = [
   // Ground shopfronts (kept inside each pand's own wall piece)
-  shop(3.2, 4.8, [0.1, 3.35], C.dark),
-  shop(9.5, 4.4, [0.1, 3.35], C.dark),
-  shop(16.8, 7.2, [0.1, 3.35], C.dark),
-  shop(25.6, 7.6, [0.1, 3.35], C.dark),
-  ...MEZZ_PANDS.map((c, i) => shop(c, 3.2, [0.1, 3.25], i === 0 || i === 6 ? C.red : C.dark)),
+  retailBay(3.2, 4.8, [0.1, 3.35]),
+  retailBay(9.5, 4.4, [0.1, 3.35]),
+  retailBay(16.8, 7.2, [0.1, 3.35]),
+  retailBay(25.6, 7.6, [0.1, 3.35]),
+  // the shopfronts are open retail bays the live shop layer fills (plan 2026-12-17); 75's and 87's red frames were the
+  // tenants'. The mezzanine windows above are architecture and stay
+  ...MEZZ_PANDS.map(c => retailBay(c, 3.2, [0.1, 3.25])),
   // Mezzanine windows on 75-87 (y 3.8..5.2 m)
   ...MEZZ_PANDS.flatMap(c => [
     {s: c - 0.9, w: 1.35, y: [3.85, 5.2] as [number, number], o: MEZZ, across: true},

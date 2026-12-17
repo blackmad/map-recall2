@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {balconette, boxDormer, defaultRowZone, gableCrown, groundSnapSrc} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-363-371-footprints.json';
 
@@ -25,12 +25,13 @@ const U: P2 = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: P2 = [-U[1], U[0]];
 
 const W01_WINS: Win[] = [
-  // Ground shops per pand piece (staying strictly inside each 3DBAG wall piece)
-  shop(2.2, 3.1, [0.1, 3.3], C.dark),
-  shop(7.2, 4.3, [0.1, 3.3], C.dark),
-  shop(12.6, 3.8, [0.1, 3.3], C.dark),
-  shop(19.25, 6.4, [0.1, 3.45], C.dark),
-  shop(27.55, 6.4, [0.1, 3.45], C.dark),
+  // Ground shops per pand piece (staying strictly inside each 3DBAG wall piece): open retail bays the live shop layer
+  // fills (plan 2026-12-17); the white pui band on 363-365 is architecture and stays
+  retailBay(2.2, 3.1, [0.1, 3.3]),
+  retailBay(7.2, 4.3, [0.1, 3.3]),
+  shop(12.6, 3.8, [0.1, 3.3], C.dark), // 367: a ground-storey dwelling (BAG 367H woonfunctie, no live shop) keeps its glass
+  retailBay(19.25, 6.4, [0.1, 3.45]),
+  retailBay(27.55, 6.4, [0.1, 3.45]),
 ];
 
 const AXES = [

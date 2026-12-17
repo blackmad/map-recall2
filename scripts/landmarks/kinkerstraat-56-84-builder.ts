@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, boxDormer, defaultRowZone, gableCrown} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-56-84-footprints.json';
 
@@ -26,14 +26,15 @@ const U: P2 = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: P2 = [-U[1], U[0]];
 
 const W01_WINS: Win[] = [
+  // the shopfronts are open retail bays the live shop layer fills (plan 2026-12-17)
   // 76-84 Xenos (0..15.78)
-  shop(7.8, 12.6, [0.1, 3.45], C.dark),
+  retailBay(7.8, 12.6, [0.1, 3.45]),
   // 72-74 (15.78..23.79), 68-70 (23.79..32.36), 64-66 (32.36..40.0), 56-62 (40.0..57.14)
-  shop(19.8, 6.0, [0.1, 3.45], C.dark),
-  shop(28.05, 6.6, [0.1, 3.45], C.dark),
-  shop(36.2, 6.0, [0.1, 3.45], C.dark),
-  shop(44.3, 6.6, [0.1, 3.55], C.dark),
-  shop(52.8, 6.6, [0.1, 3.55], C.dark),
+  retailBay(19.8, 6.0, [0.1, 3.45]),
+  retailBay(28.05, 6.6, [0.1, 3.45]),
+  retailBay(36.2, 6.0, [0.1, 3.45]),
+  retailBay(44.3, 6.6, [0.1, 3.55]),
+  retailBay(52.8, 6.6, [0.1, 3.55]),
 ];
 
 // 76-84 Xenos: 9 narrow vertical windows per floor
@@ -61,7 +62,7 @@ const W01: Front = {
     {s: [40.0, LEN], bands: [[4.0, C.roof], [14.0, C.brick], [99, C.brick]], wins: W01_WINS},
   ],
   extra: (b, F) => {
-    // Xenos white fascia, concrete lintel bands, roof parapet & twin rooftop pavilions
+    // Xenos block's white ground lintel (the first of its concrete lintel bands: architecture, kept), lintel bands, roof parapet & twin rooftop pavilions
     slab(b, F.f, 7.89, 3.82, 15.6, 0.28, 0.14, C.white, 0);
     for (const y of [6.18, 8.88, 11.58]) slab(b, F.f, 7.89, y, 15.5, 0.14, 0.09, C.white, 0);
     slab(b, F.f, 7.89, 13.55, 15.6, 0.24, 0.28, C.white, 0);

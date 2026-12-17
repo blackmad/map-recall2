@@ -117,8 +117,9 @@ export type RetailBayOpts = {
   depth?: number;
   /** Measured pui paint (#rrggbb) for the sidecar; absent: the hex of the wall band the bay is cut in. */
   paint?: string;
-  /** The lining's colour (default `slate`, matt dark grey: the void's sides, ceiling, floor and back). Not `dark`: the openings gate
-   *  classes `dark` as glazing, and a 4 m deep lining then reads as an opening past its wall's silhouette. */
+  /** The lining's colour (default `voidLining`: slate's matt dark grey, tagged `canalhouseSurface: 'void'` by build-manual-landmarks;
+   *  the void's sides, ceiling, floor and back). Not `dark`: the openings gate classes `dark` as glazing, and a 4 m deep lining then
+   *  reads as an opening past its wall's silhouette. */
   lining?: Col;
   storeys?: 1 | 2;
   /** Underside of a rigid canopy over the bay (m above ground). */
@@ -134,7 +135,7 @@ export const RETAIL_BAY_DEPTH_M = RETAIL_BAY_DEFAULT_DEPTH_M;
  * run on to the piece end (`across`), each registered; the sidecar joins them.
  */
 export const retailBay = (s: number, w: number, y: [number, number] = [0.15, 2.95], opts: RetailBayOpts = {}): Win => {
-  const lining = opts.lining ?? 'slate';
+  const lining = opts.lining ?? 'voidLining';
   // `across`: a shopfront the 3DBAG cuts over two wall pieces stays one void (no pier at the piece end); the sidecar joins
   // the parts back into one bay (retail-bay-sidecar.ts joinBayParts)
   return {s, w, y, o: {depth: opts.depth ?? RETAIL_BAY_DEPTH_M, cols: 1, edge: 0, back: lining, reveal: lining, sill: false}, across: true, bay: opts};

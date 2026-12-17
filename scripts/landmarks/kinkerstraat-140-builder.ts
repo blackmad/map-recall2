@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {boxDormer, defaultRowZone, groundSnapSrc} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-140-footprints.json';
 
@@ -22,7 +22,8 @@ const A1: P2 = [-4.56, 5.09], B1: P2 = [1.90, 2.34];
 const L1 = Math.hypot(B1[0] - A1[0], B1[1] - A1[1]);
 const U1: P2 = [(B1[0] - A1[0]) / L1, (B1[1] - A1[1]) / L1];
 const N1: P2 = [-U1[1], U1[0]];
-const W01_WINS: Win[] = [shop(L1 / 2, 5.4, [0.1, 3.45], C.dark)];
+// the corner shop: an open retail bay on each street inside the white classical pui frame, which stays (plan 2026-12-17)
+const W01_WINS: Win[] = [retailBay(L1 / 2, 5.4, [0.1, 3.45])];
 for (const s of [1.35, 3.5, 5.65]) {
   for (const y of UPPER) W01_WINS.push({s, w: 1.05, y, o: TWIN});
 }
@@ -32,7 +33,7 @@ const A2: P2 = [2.50, 0.96], B2: P2 = [-2.19, -10.20];
 const L2 = Math.hypot(B2[0] - A2[0], B2[1] - A2[1]);
 const U2: P2 = [(B2[0] - A2[0]) / L2, (B2[1] - A2[1]) / L2];
 const N2: P2 = [-U2[1], U2[0]];
-const W02_WINS: Win[] = [shop(3.8, 5.8, [0.1, 3.45], C.dark)];
+const W02_WINS: Win[] = [retailBay(3.8, 5.8, [0.1, 3.45])];
 for (const s of [1.6, 3.8, 6.0, 9.8, 11.1]) {
   for (const y of UPPER) W02_WINS.push({s, w: 1.0, y, o: TWIN});
 }

@@ -58,12 +58,17 @@ const segDist = (p: P2, a: number[], b: number[]) => {
   return Math.hypot(p[0] - a[0] - dx * k, p[1] - a[1] - dz * k);
 };
 
-export type Footprints = {bagId: string; extraBagIds?: string[]; nativeRings: number[][][]; attributes?: Record<string, unknown>};
+/** A model's `<id>-footprints.json`: several panden carry `nativeRings`; a single-pand model may carry only `nativeRing`. */
+export type Footprints = {bagId: string; extraBagIds?: string[]; nativeRings?: number[][][]; nativeRing?: number[][]; attributes?: Record<string, unknown>};
+
+/** The footprint rings in pand order (`nativeRings`, else the single pand's `nativeRing`). */
+export const footprintRings = (fp: Footprints): number[][][] => fp.nativeRings ?? (fp.nativeRing ? [fp.nativeRing] : []);
 
 /** The pand ids in `nativeRings` order: [bagId, ...extraBagIds] (checked against the attributes' order when present). */
 export function pandOrder(fp: Footprints): string[] {
   const ids = [fp.bagId, ...(fp.extraBagIds ?? [])];
-  if (ids.length !== fp.nativeRings.length) throw new Error(`footprints: ${ids.length} pand ids for ${fp.nativeRings.length} rings`);
+  const rings = footprintRings(fp);
+  if (ids.length !== rings.length) throw new Error(`footprints: ${ids.length} pand ids for ${rings.length} rings`);
   const keys = fp.attributes ? Object.keys(fp.attributes) : null;
   if (keys && keys.length === ids.length && keys.some((k, i) => k !== ids[i])) throw new Error('footprints: attributes order differs from [bagId, ...extraBagIds]');
   return ids;
@@ -74,15 +79,15 @@ export function pandOrder(fp: Footprints): string[] {
  * quarter points); else the ring nearest that point, with `near` set to its distance.
  */
 export function pandOfBay(fp: Footprints, bay: Pick<CutRetailBay, 'a' | 'b' | 'n'>): {pandId: string; near?: number} {
-  const ids = pandOrder(fp);
+  const ids = pandOrder(fp), rings = footprintRings(fp);
   const behind = (f: number): P2 => [bay.a[0] + (bay.b[0] - bay.a[0]) * f - bay.n[0] * 0.5, bay.a[1] + (bay.b[1] - bay.a[1]) * f - bay.n[1] * 0.5];
   for (const f of [0.5, 0.25, 0.75]) {
-    const p = behind(f), i = fp.nativeRings.findIndex(r => pointInRing(p, r));
+    const p = behind(f), i = rings.findIndex(r => pointInRing(p, r));
     if (i >= 0) return {pandId: ids[i]};
   }
   const p = behind(0.5);
   let best = Infinity, bi = 0;
-  fp.nativeRings.forEach((r, i) => r.forEach((q, k) => { const d = segDist(p, q, r[(k + 1) % r.length]); if (d < best) { best = d; bi = i; } }));
+  rings.forEach((r, i) => r.forEach((q, k) => { const d = segDist(p, q, r[(k + 1) % r.length]); if (d < best) { best = d; bi = i; } }));
   return {pandId: ids[bi], near: +best.toFixed(2)};
 }
 
@@ -98,15 +103,20 @@ export function leftToRight(a: [number, number], b: [number, number], n: [number
 /**
  * Joins the parts of one bay that a wall piece's end split (hand-block-kit cuts a `retailBay` across the end, part by part):
  * consecutive parts of one pand and one front whose ends meet within 15 cm (3DBAG pieces can leave 11 cm between them) and whose normals agree within 3 degrees become
- * one bay from the first part's `a` to the last part's `b`, at the shallowest part's depth.
+ * one bay from the first part's `a` to the last part's `b`, at the shallowest part's depth. A part under `SLIVER_M` long
+ * that meets its neighbour so joins it whatever pand it falls in, taking the longer side's pand: a bay whose end crosses a
+ * party wall by a few centimetres is not a second bay (Kinkerstraat 265-313: an 8 cm part behind 285-291).
  */
+export const SLIVER_M = 0.5;
 export function joinBayParts(bays: (CutRetailBay & {pandId: string})[]): (CutRetailBay & {pandId: string})[] {
   const out: (CutRetailBay & {pandId: string})[] = [];
+  const len = (p: {a: P2; b: P2}) => Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]);
   for (const bay of bays) {
     const prev = out[out.length - 1];
-    if (prev && prev.pandId === bay.pandId && prev.front === bay.front && prev.y0 === bay.y0 && prev.y1 === bay.y1
+    if (prev && (prev.pandId === bay.pandId || Math.min(len(prev), len(bay)) < SLIVER_M) && prev.front === bay.front && prev.y0 === bay.y0 && prev.y1 === bay.y1
       && Math.hypot(prev.b[0] - bay.a[0], prev.b[1] - bay.a[1]) < 0.15 && prev.n[0] * bay.n[0] + prev.n[1] * bay.n[1] > Math.cos(3 * Math.PI / 180)) {
-      out[out.length - 1] = {...prev, b: bay.b, s: [prev.s[0], bay.s[1]], depthM: Math.min(prev.depthM, bay.depthM), askedDepthM: Math.min(prev.askedDepthM, bay.askedDepthM)};
+      const pandId = len(bay) > len(prev) ? bay.pandId : prev.pandId;
+      out[out.length - 1] = {...prev, pandId, b: bay.b, s: [prev.s[0], bay.s[1]], depthM: Math.min(prev.depthM, bay.depthM), askedDepthM: Math.min(prev.askedDepthM, bay.askedDepthM)};
     } else out.push(bay);
   }
   return out;
@@ -119,8 +129,12 @@ export function retailBaySidecar(spec: SurveyedSpec, fp: Footprints, bays: CutRe
   const order = bays.map((bay, i) => ({bay, i})).sort((p, q) => (p.bay.front === null ? 0 : 1) - (q.bay.front === null ? 0 : 1)
     || (p.bay.front ?? '').localeCompare(q.bay.front ?? '') || (p.bay.front === null ? p.i - q.i : p.bay.s[0] - q.bay.s[0]));
   const attributed = order.map(({bay}) => { const {pandId, near} = pandOfBay(fp, bay); return {...bay, pandId, near}; });
-  const joined = joinBayParts(attributed);
-  if (joined.length < bays.length) notes.push(`${bays.length} cut parts joined into ${joined.length} bays (shopfronts split by a wall piece's end)`);
+  const parts = joinBayParts(attributed);
+  if (parts.length < bays.length) notes.push(`${bays.length} cut parts joined into ${parts.length} bays (shopfronts split by a wall piece's end)`);
+  // a part under SLIVER_M that meets no neighbour (a 3DBAG jog between wall pieces) is no shopfront: its void stays lined
+  // and empty, and the sidecar does not declare it
+  const joined = parts.filter(p => Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]) >= SLIVER_M);
+  if (joined.length < parts.length) notes.push(`${parts.length - joined.length} part(s) under ${SLIVER_M} m not declared (a wall jog's sliver)`);
   const out: RetailBaySidecar['bays'] = joined.map((bay, i) => {
     const A = nativeToEastNorth(spec, bay.a), B = nativeToEastNorth(spec, bay.b), O = nativeToEastNorth(spec, [0, 0]);
     const N = nativeToEastNorth(spec, bay.n);

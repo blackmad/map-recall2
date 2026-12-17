@@ -828,7 +828,11 @@ const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525
  // Builder-tagged tenant glass (lane retail-bays-d, 2026-12-17): drawn exactly as `glass` (its hex, or the spec's glass override) and
  // slotted `glass`, plus `canalhouseSurface: 'shop'` so scripts/retail-fit/extract-glb-apertures.ts takes it for aperture mode. Named
  // glass* so the opening audits (geometryAudit OPENING_MATERIAL, /^glass/) read it as glazing. Unused, every export is unchanged.
- glassShop:'#527787'};
+ glassShop:'#527787',
+ // An open retail bay's lining (hand-block-kit retailBay(), live retail plan 2026-12-17): drawn exactly as `slate` (matt dark grey) and
+ // tagged `canalhouseSurface: 'void'` like a block-face retail slot's lining, so audit:glb reads a street ray into the bay as
+ // closed (glbQuality retailBay) and the LOD and kit-dress passes know the void. Not `dark`: the openings gate reads that as glazing.
+ voidLining:'#4a525d'};
 type Colour=keyof typeof palette;
 let parts: {g:T.BufferGeometry,c:Colour,hex?:string,unlit?:boolean,label?:boolean}[]=[];
 /** Native decal geometry is already transformed by its builder; do not translate it again. */
@@ -1026,7 +1030,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   // `measuredOverrides` specs only: a stated wall colour is drawn as stated (material-slot-tags.ts statedOverrideExtras). Without the flag: unchanged.
   else if(!group.label){const tag=slotTagFor(id,name),base=tag?tagExtras(inferredSlotExtras(name,group.hex),tag):inferredSlotExtras(name,group.hex);
    // Reflective glass (glass-finish-tags.ts, `?glassReflect=1`): an extra on tagged materials only.
-   material.setExtras({...glassFinishExtras(statedOverrideExtras(base,spec.measuredOverrides&&!name.startsWith('decal-')?spec.materialOverrides?.[name]:undefined,group.hex),glassFinishTagFor(id,name)),...(name==='glassShop'?{canalhouseSurface:'shop'}:{})});}
+   material.setExtras({...glassFinishExtras(statedOverrideExtras(base,spec.measuredOverrides&&!name.startsWith('decal-')?spec.materialOverrides?.[name]:undefined,group.hex),glassFinishTagFor(id,name)),...(name==='glassShop'?{canalhouseSurface:'shop'}:name==='voidLining'?{canalhouseSurface:'void'}:{})});}
   if(id==='conservatorium'&&!name.startsWith('decal-')&&!group.label&&group.colour==='glass')material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,.28]).setAlphaMode('BLEND');
   const opacity=(spec as {materialOpacity?:Record<string,number>}).materialOpacity?.[group.colour];
   if(opacity!==undefined&&id!=='conservatorium'&&!name.startsWith('decal-')&&!group.label)material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,opacity]).setAlphaMode('BLEND');
