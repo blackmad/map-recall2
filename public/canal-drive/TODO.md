@@ -83,6 +83,13 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - **Pre-existing red on main (not Lane 0):** `check:ground-spots` 434f9ae2 Korte Prinsengracht "pin is live";
   `check:rail-street` frans-de-wollant-tram; `check:rail-joins`; `check:whats-new-images` window-recess before frames.
 
+## Far rows follow-ups (P2, 2026-12-17) — HISTORY "Far walls keep their storeys"
+
+- Measure the far rows' GPU cost on a real GPU (M-series desktop and an iPhone) at `brederode-25-wsw`: 16 extra
+  fetches per far facade pixel. If the phone pays too much, try 4 taps on touch (`FAR_ROWS_TAPS`).
+- Far prisms (SHL1, `farShells.ts`) still draw one flat tint per building; giving them a v coordinate (eaves height
+  rows) would let them take the same row sample.
+
 ## Model and shop follow-ups after round 50 (P1, 2026-12-12)
 
 - **Returns and fronts, next gaps.** 16 held return colour reads wait on David's fallback-gain call (HISTORY round

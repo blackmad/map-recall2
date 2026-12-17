@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { arrayTextureBytes, legacyTextureParams, pageTextureParams, texturePolicy, texturePolicyFlag, BASE_CELL_PX, HIGH_CELL_PX, HIGH_FACADE_ANISOTROPY, MAX_CELL_PX, type TextureKind } from './texturePolicy.ts';
-import { CELL_MEAN_LOD, facadeTierUniform, FACADE_TIER_FROM_TEXELS, FACADE_TIER_TO_TEXELS, FACADE_TIER_GLSL, ROOF_TIER_GLSL } from '../roofTier.ts';
+import { CELL_MEAN_LOD, facadeTierUniform, FACADE_TIER_FROM_TEXELS, FACADE_TIER_TO_TEXELS, FACADE_TIER_GLSL, facadeTierGlsl, ROOF_TIER_GLSL } from '../roofTier.ts';
 
 const kinds: TextureKind[] = ['facadeCells', 'slotCells', 'ground'];
 
@@ -64,7 +64,10 @@ test('the facade tier flattens at the same screen size with 512 px cells; legacy
 test('the mean-colour sample reaches the 1x1 mip of a 512 px cell (GL clamps the level to the last mip)', () => {
   assert.ok(CELL_MEAN_LOD >= Math.log2(MAX_CELL_PX));
   assert.ok(!/textureLod\([^)]*8\.0\)/.test(FACADE_TIER_GLSL + ROOF_TIER_GLSL), 'no fixed 8.0 level left');
-  assert.equal((FACADE_TIER_GLSL + ROOF_TIER_GLSL).match(/textureLod\([^;]*12\.0\)/g)?.length, 3);
+  // The facade's mean-colour pair (with far rows off, `?farRows=0`) and the roof's flat mean.
+  assert.equal((facadeTierGlsl(false) + ROOF_TIER_GLSL).match(/textureLod\([^;]*12\.0\)/g)?.length, 3);
+  // Far rows on (the default): the facade reads its rows at a level from the cell size instead; only the roof's mean is left.
+  assert.equal((facadeTierGlsl(true) + ROOF_TIER_GLSL).match(/textureLod\([^;]*12\.0\)/g)?.length, 1);
 });
 
 test('texture bytes: the 512 px array is 4x the 256 px one (budget row desktopTextureMB)', () => {

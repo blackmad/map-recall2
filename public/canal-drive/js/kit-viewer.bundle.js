@@ -14808,9 +14808,46 @@ void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
   }
 }`
   );
-  var FACADE_TIER_GLSL = (
+  var FAR_ROWS_DEFAULT = true;
+  var FAR_ROWS_TAPS = 8;
+  function farRowsEnabled() {
+    const g3 = globalThis;
+    let asked = g3.__canalRecallFarRows;
+    if (asked == null) {
+      try {
+        asked = typeof URLSearchParams === "function" ? new URLSearchParams(g3.location?.search ?? "").get("farRows") : null;
+      } catch {
+        asked = null;
+      }
+    }
+    if (asked === false || asked === "0" || asked === "false" || asked === "off") return false;
+    if (asked === true || asked === "1" || asked === "true" || asked === "on") return true;
+    return FAR_ROWS_DEFAULT;
+  }
+  var FAR_MEAN_GLSL = (
     /* glsl */
-    `${DEPTH_FADE_DETAIL_PARS}
+    `  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;`
+  );
+  var FAR_ROWS_PRE_GLSL = (
+    /* glsl */
+    `  float frTexels = float(textureSize(cells, 0).x);
+  float frLod = max(log2(frTexels / ${FAR_ROWS_TAPS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
+`
+  );
+  var FAR_ROWS_GLSL = (
+    /* glsl */
+    `  // Far rows (roofTier.ts farRowsEnabled): the cell averaged across u only, rows kept at the pixel's vertical footprint.
+  vec4 fc = vec4(0.0); vec2 fm = vec2(0.0);
+  for (int k = 0; k < ${FAR_ROWS_TAPS}; k++) {
+    vec3 q = vec3(p.x + float(k) * ${(1 / FAR_ROWS_TAPS).toFixed(4)}, p.y, p.z);
+    fc += textureLod(cells, q, frLod); fm += textureLod(masks, q, frLod).rg;
+  }
+  fc *= ${(1 / FAR_ROWS_TAPS).toFixed(4)}; fm *= ${(1 / FAR_ROWS_TAPS).toFixed(4)};`
+  );
+  function facadeTierGlsl(farRows = farRowsEnabled()) {
+    return (
+      /* glsl */
+      `${DEPTH_FADE_DETAIL_PARS}
 uniform vec2 cellTier;
 #ifdef CELL_TIER_PROBE
 // What the last cellTierSample saw (look/windowSdf.ts reads them: the ?cellDebug=rho view, the analytic windows' fade).
@@ -14925,11 +14962,13 @@ void cellTierSample(vec3 p, float dist, out vec3 c, out vec2 m) {
     }
   }
 #endif
-  if (far <= 0.0) return;
-  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;
+${farRows ? FAR_ROWS_PRE_GLSL : ""}  if (far <= 0.0) return;
+${farRows ? FAR_ROWS_GLSL : FAR_MEAN_GLSL}
   c = mix(c, fc.rgb, far); m = mix(m, vec2(fm.r, ${accentGlsl("fm", "fc")}), far);
 }`
-  );
+    );
+  }
+  var FACADE_TIER_GLSL = facadeTierGlsl();
 
   // src/canalRecall/look/facadeShader.ts
   var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);

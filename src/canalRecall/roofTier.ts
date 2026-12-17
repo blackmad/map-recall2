@@ -228,7 +228,50 @@ export function cellTapsUniform(options: CellTapsOptions = CELL_TAPS, tierScale 
  * (USE_FOG, look/depthFade.ts). Within the near tier it is
  * exactly the filtered `texture` call.
  */
-export const FACADE_TIER_GLSL = /* glsl */ `${DEPTH_FADE_DETAIL_PARS}
+/**
+ * Far rows (`?farRows=0` off; desktop and touch on, 2026-12-17). Where the tier (or the depth fade's detail blend) gives
+ * up on a cell it used to draw the cell's one mean colour (its last mip). A street wall seen along the street at street
+ * level is a long thin strip whose footprint along the wall is huge, so from ~80-100 m down Brederodestraat every
+ * wall became one flat pale slab (brick, white frames and pale glass averaged), beside walls that face the eye and keep
+ * their windows: David's "some far buildings are flat grey and some have windows" (2026-12-17). The far sample is now
+ * the cell averaged across its width only: eight taps one eighth of a repeat apart along u, read at the mip where one
+ * texel is an eighth of the cell, or coarser where the pixel's own vertical footprint is. The window pitch along the wall
+ * (the frequency that aliased, R3-D #233) is gone exactly as before; the storeys stay: window bands, brick spandrels,
+ * sills and the plinth read as rows receding down the street. Taps only where `far > 0`; the near field is unchanged.
+ */
+export const FAR_ROWS_DEFAULT = true;
+export const FAR_ROWS_TAPS = 8;
+export function farRowsEnabled(): boolean {
+  const g = globalThis as Record<string, unknown>;
+  let asked = g.__canalRecallFarRows;
+  if (asked == null) {
+    try { asked = typeof URLSearchParams === 'function' ? new URLSearchParams((g.location as { search?: string } | undefined)?.search ?? '').get('farRows') : null; } catch { asked = null; }
+  }
+  if (asked === false || asked === '0' || asked === 'false' || asked === 'off') return false;
+  if (asked === true || asked === '1' || asked === 'true' || asked === 'on') return true;
+  return FAR_ROWS_DEFAULT;
+}
+
+/** The weights of the far rows on the CPU: the mip level the taps read (texels of the cell per tap or per pixel row). */
+export function farRowsLod(cellPx: number, vTexelsPerPx: number, taps = FAR_ROWS_TAPS): number {
+  return Math.max(Math.log2(cellPx / taps), Math.log2(Math.max(vTexelsPerPx, 1)));
+}
+
+const FAR_MEAN_GLSL = /* glsl */ `  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;`;
+// Derivatives before the early return (uniform control flow): the taps' mip level.
+const FAR_ROWS_PRE_GLSL = /* glsl */ `  float frTexels = float(textureSize(cells, 0).x);
+  float frLod = max(log2(frTexels / ${FAR_ROWS_TAPS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
+`;
+const FAR_ROWS_GLSL = /* glsl */ `  // Far rows (roofTier.ts farRowsEnabled): the cell averaged across u only, rows kept at the pixel's vertical footprint.
+  vec4 fc = vec4(0.0); vec2 fm = vec2(0.0);
+  for (int k = 0; k < ${FAR_ROWS_TAPS}; k++) {
+    vec3 q = vec3(p.x + float(k) * ${(1 / FAR_ROWS_TAPS).toFixed(4)}, p.y, p.z);
+    fc += textureLod(cells, q, frLod); fm += textureLod(masks, q, frLod).rg;
+  }
+  fc *= ${(1 / FAR_ROWS_TAPS).toFixed(4)}; fm *= ${(1 / FAR_ROWS_TAPS).toFixed(4)};`;
+
+/** FACADE_TIER_GLSL for a given far sample: the far rows (default) or the cell's one mean colour (`?farRows=0`, the text as before). */
+export function facadeTierGlsl(farRows: boolean = farRowsEnabled()): string { return /* glsl */ `${DEPTH_FADE_DETAIL_PARS}
 uniform vec2 cellTier;
 #ifdef CELL_TIER_PROBE
 // What the last cellTierSample saw (look/windowSdf.ts reads them: the ?cellDebug=rho view, the analytic windows' fade).
@@ -343,10 +386,11 @@ void cellTierSample(vec3 p, float dist, out vec3 c, out vec2 m) {
     }
   }
 #endif
-  if (far <= 0.0) return;
-  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;
+${farRows ? FAR_ROWS_PRE_GLSL : ''}  if (far <= 0.0) return;
+${farRows ? FAR_ROWS_GLSL : FAR_MEAN_GLSL}
   c = mix(c, fc.rgb, far); m = mix(m, vec2(fm.r, ${accentGlsl('fm', 'fc')}), far);
-}`;
+}`; }
+export const FACADE_TIER_GLSL = facadeTierGlsl();
 
 /**
  * The anisotropy-aware facade tier (lane R3-D #233). At the user's S3 pose (`s3-slab-user`, the 1962 slab on
