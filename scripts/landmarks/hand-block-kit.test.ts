@@ -1442,3 +1442,18 @@ test('faceRetailBay: retailBay()\'s lined void cut into a modern-front-kit face,
   assert.deepEqual(footprintRings({bagId: '1', rings: [outer, hole]}), [outer]);
   assert.equal(pandOfBay({bagId: '1', rings: [outer, hole]}, {a: [9.5, 0.2], b: [2.5, 0.2], n: [0, -1]}).pandId, '1');
 });
+
+test('declareRetailBay registers a bay a bespoke builder cut itself; a bespoke footprint\'s `pands`/`pandNative` attribute it', async () => {
+  const {declareRetailBay} = await import('./hand-block-kit');
+  const {footprintRings, pandOrder} = await import('./retail-bay-sidecar');
+  takeRetailBays();
+  const cut = {front: 'galerij', s: [0, 4] as [number, number], a: [0, 0] as P2, b: [4, 0] as P2, n: [0, 1] as P2, y0: 0.1, y1: 4.1, depthM: 4, askedDepthM: 4, wallCol: 'bronze' as const};
+  assert.equal(declareRetailBay(cut), cut);
+  assert.deepEqual(takeRetailBays(), [cut]);
+  assert.deepEqual(takeRetailBays(), [], 'the collector clears');
+  const A = [[0, -10], [2, -10], [2, 0], [0, 0]], B = [[2, -10], [4, -10], [4, 0], [2, 0]];
+  const fp = {pands: ['a', 'b'], pandNative: {a: A, b: B}, nativeRing: [[0, -10], [4, -10], [4, 0], [0, 0]]};
+  assert.deepEqual(pandOrder(fp), ['a', 'b']);
+  assert.deepEqual(footprintRings(fp), [A, B]);
+  assert.equal(pandOfBay(fp, {a: [2.2, 0], b: [3.8, 0], n: [0, 1]}).pandId, 'b');
+});

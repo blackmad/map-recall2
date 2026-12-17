@@ -762,6 +762,42 @@
       "kind": "shop-row",
       "approved": "2026-12-17",
       "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "raadhuisstraat-galerij": {
+      "mode": "open",
+      "kind": "arcade",
+      "why": "2D sweep: each house's shopfront behind the gallery (and corners 21 and 55, and the front behind the centre gate) is one open bay; the gallery piers, iron arches, glass roof, deck, gate and end walls are kept, with stone thresholds and bronze lintels.",
+      "approved": "2026-12-17"
+    },
+    "geldersekade-3-55": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the hand-built monument row's ordinary shopfronts become open bays, one per shop (its lights and the pui piers between them in one void); pui cornices, pilasters, piers and house doors kept. Geldersekade 39's register-listed wooden shop front stays glazed (aperture candidate).",
+      "approved": "2026-12-17"
+    },
+    "prinsengracht-791-807": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the hand-built monument row's ordinary shopfronts become open bays, one per shop (its lights and the pui piers between them in one void); pui cornices, pilasters, piers and house doors kept. 805's corner shop keeps its piers and clerestory (a bay between each pair).",
+      "approved": "2026-12-17"
+    },
+    "westermarkt-1-17": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the hand-built monument row's ordinary shopfronts become open bays, one per shop (its lights and the pui piers between them in one void); pui cornices, pilasters, piers and house doors kept. Westermarkt 1's arched Vleeschhouwerij pui and 11-15's Cafe Centraal granite pui with its bowed shop arches stay glazed (aperture candidates).",
+      "approved": "2026-12-17"
+    },
+    "spiegelgracht-6-20": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the hand-built monument row's ordinary shopfronts become open bays, one per shop (its lights and the pui piers between them in one void); pui cornices, pilasters, piers and house doors kept.",
+      "approved": "2026-12-17"
+    },
+    "prins-hendrikkade-96-107": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the hand-built monument row's ordinary shopfronts become open bays, one per shop (its lights and the pui piers between them in one void); pui cornices, pilasters, piers and house doors kept. 106 (Geisha) draws a house door and sashes: no shop opening, left.",
+      "approved": "2026-12-17"
     }
   }
 }

@@ -5806,18 +5806,11 @@
   }
  },
  "raadhuisstraat-galerij": {
-  "sourceHash": "69b36927192603a5",
+  "sourceHash": "7b7ab39b8fbd84c2",
   "buildVersion": 3,
-  "bytes": 243032,
-  "triangles": 14803,
-  "far": true,
-  "lod2": {
-   "sourceHash": "69b36927192603a5",
-   "buildVersion": 6,
-   "bytes": 16360,
-   "triangles": 592,
-   "cap": 600
-  }
+  "bytes": 227928,
+  "triangles": 13661,
+  "far": true
  },
  "nieuw-engeland": {
   "sourceHash": "99f4007b7bd0d0f5",
@@ -9659,15 +9652,15 @@
   }
  },
  "spiegelgracht-6-20": {
-  "sourceHash": "01de59d53f79bc97",
+  "sourceHash": "eda7afb163c8f553",
   "buildVersion": 2,
-  "bytes": 40628,
-  "triangles": 1815,
+  "bytes": 40968,
+  "triangles": 1739,
   "lod2": {
-   "sourceHash": "01de59d53f79bc97",
+   "sourceHash": "eda7afb163c8f553",
    "buildVersion": 6,
-   "bytes": 17156,
-   "triangles": 600,
+   "bytes": 17472,
+   "triangles": 599,
    "cap": 600
   }
  },
@@ -10478,14 +10471,14 @@
   }
  },
  "westermarkt-1-17": {
-  "sourceHash": "079ef95dd140c83d",
+  "sourceHash": "adb54d26f1b7b65f",
   "buildVersion": 2,
-  "bytes": 59636,
-  "triangles": 2709,
+  "bytes": 61044,
+  "triangles": 2705,
   "lod2": {
-   "sourceHash": "079ef95dd140c83d",
+   "sourceHash": "adb54d26f1b7b65f",
    "buildVersion": 6,
-   "bytes": 14628,
+   "bytes": 15004,
    "triangles": 353,
    "cap": 360
   }
@@ -10609,15 +10602,15 @@
   }
  },
  "prinsengracht-791-807": {
-  "sourceHash": "fdf858e10b10e2b2",
+  "sourceHash": "a8973d570bfa82ea",
   "buildVersion": 2,
-  "bytes": 59400,
-  "triangles": 2788,
+  "bytes": 60344,
+  "triangles": 2739,
   "lod2": {
-   "sourceHash": "fdf858e10b10e2b2",
+   "sourceHash": "a8973d570bfa82ea",
    "buildVersion": 6,
-   "bytes": 13632,
-   "triangles": 394,
+   "bytes": 33420,
+   "triangles": 1509,
    "cap": 400
   }
  },
@@ -10755,29 +10748,29 @@
   }
  },
  "prins-hendrikkade-96-107": {
-  "sourceHash": "8a04922747c20c82",
+  "sourceHash": "6610b9333496cf8d",
   "buildVersion": 2,
-  "bytes": 77524,
-  "triangles": 3940,
+  "bytes": 78716,
+  "triangles": 3922,
   "lod2": {
-   "sourceHash": "8a04922747c20c82",
+   "sourceHash": "6610b9333496cf8d",
    "buildVersion": 6,
-   "bytes": 18892,
-   "triangles": 598,
+   "bytes": 19272,
+   "triangles": 597,
    "cap": 600
   }
  },
  "geldersekade-3-55": {
-  "sourceHash": "610f86fed4815740",
+  "sourceHash": "06745fb9779f8cab",
   "buildVersion": 3,
-  "bytes": 97132,
-  "triangles": 5512,
+  "bytes": 97492,
+  "triangles": 5404,
   "far": true,
   "lod2": {
-   "sourceHash": "610f86fed4815740",
+   "sourceHash": "06745fb9779f8cab",
    "buildVersion": 6,
-   "bytes": 18540,
-   "triangles": 599,
+   "bytes": 18676,
+   "triangles": 600,
    "cap": 600
   }
  },

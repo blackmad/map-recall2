@@ -159,6 +159,12 @@ let RETAIL_BAYS: CutRetailBay[] = [];
 /** The bays cut since the last call, in cut order; clears the collector (one model per build). */
 export function takeRetailBays(): CutRetailBay[] { const out = RETAIL_BAYS; RETAIL_BAYS = []; return out; }
 /**
+ * Registers a bay a builder cut itself (a bespoke builder that neither uses `buildHandBlock` nor a modern-front-kit `Face`,
+ * e.g. raadhuisstraat-galerij-builder.ts, whose front is one swept curve): the caller has left the void open and lined it
+ * `voidLining`; this only adds the record the `<id>-retail-bays.json` sidecar is written from (takeRetailBays).
+ */
+export function declareRetailBay(bay: CutRetailBay): CutRetailBay { RETAIL_BAYS.push(bay); return bay; }
+/**
  * An open retail bay cut straight into a modern-front-kit `Face` (a builder that draws its fronts with that kit rather than
  * `buildHandBlock`, e.g. kinkerstraat-89-builder.ts): `retailBay()`'s cut (no glass, frame or bars; lined `voidLining`,
  * `RETAIL_BAY_DEPTH_M` deep unless asked) from t0 to t1 along the face, registered for the `<id>-retail-bays.json` sidecar like
