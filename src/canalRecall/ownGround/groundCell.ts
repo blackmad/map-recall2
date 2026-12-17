@@ -184,6 +184,13 @@ export interface CellInput {
   reachDeckWidth?: boolean;
   /** Lane G1 item D: the land grid split to half steps where it floats over the relief (drape.ts floatBoundGrid); default on, false: `?floatBound=0`. */
   floatBound?: boolean;
+  /**
+   * Ground v2 G2b (`?groundV2=1`, groundWorker.ts): a baked surface (groundV2Loader.ts) replaces this cell's own, so the
+   * surface-only passes are not built: the land grid, the OSM area fills, courtyards, open ground and the land pockets.
+   * Roads and parks still run (their kerb faces, paint, hedges and furniture are overlays; the loader drops their
+   * covered surface triangles). Absent (the default): the build is byte-identical.
+   */
+  bakedSurface?: boolean;
   /** Ground triangles across a tunnel wall line clipped there, each piece at its side's level (tunnels.ts clipMeshAtCuts, R5-C2 #263); default on, false: `?portalClip=0`. */
   portalClip?: boolean;
   /** The portal clip also across a tunnel mouth's end line and along the walls up to it (tunnels.ts PortalClipOptions.ends, #269); default on, false: `?portalEnds=0`. */
@@ -216,6 +223,8 @@ export interface CellInput {
   railIslands?: boolean;
   /** Approaches held level up to their deck's end (railProfile.ts ABUTMENT_M, lane R2-A); default on, false: the before (for measuring). */
   railAbutments?: boolean;
+  /** Registered grades (railProfile.ts RAIL_GRADE_REACH_M, `?dryWayDecks=registered`): the rail records' gradeSides, scene z. */
+  railGrades?: { at: [number, number]; z: number }[];
   /** Deck spans where a street passes under a track off the bridges (railSpans.ts; default on, false: the build before lane rails-classb, for measuring). */
   /** Level crossings ramp the bed at the track's grade (railTracks.ts `ramps`, lane rails-uncover); default on, false: the before. */
   railRamps?: boolean;
@@ -467,7 +476,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // drape on the relief (holeStreets) and a finer split there sampled the deck's lateral blend (Lelylaan 07ec0473).
   const holeDeckBoxes = surface.decks.filter(d => d.profile.under?.length).map(d => d.profile.bbox);
   if (roadIndex && input.roads) {
-    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), deckHeight: deckLevelHeight(surface, rect), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
+    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && input.decks.some(d => d.profile.registered) ? { carryLand: onStreet } : {}), deckHeight: deckLevelHeight(surface, rect), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
     for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'bgtCarriage');
     // stopIslands: tram-stop platforms raised over the survey's pavement with kerb faces and a track-side line (stopIslands.ts).
     if (lod === 0 && trialOn(input.trials, 'stopIslands')) {
@@ -539,7 +548,7 @@ export function buildCell(input: CellInput): BuiltCell {
     return false;
   };
   const keepLand = (x: number, y: number) => inCell(x, y) && (!mask || maskDistance(mask, x, y) > -(step * 0.71 + 0.2)) && !underOwnSurface(x, y) && !underGreen(x, y);
-  let landMesh = bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, keepLand) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, keepLand);
+  let landMesh = input.bakedSurface ? emptyMesh() : bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, keepLand) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, keepLand);
   if ((greenRings.length || (cover && surveyed) || (roadCover && roadDrawn)) && landMesh.indices.length) {
     const p = landMesh.positions, idx = landMesh.indices, keep: number[] = [];
     const ownPark = surveyed ? (k: number) => k < surveyed.own : null;
@@ -621,7 +630,7 @@ export function buildCell(input: CellInput): BuiltCell {
     }
     return true;
   };
-  for (const a of areas) {
+  for (const a of input.bakedSurface ? [] : areas) {
     let layer = a.kind === 'paved' ? pavedAreaSurface(a) : areaLayer[a.kind];
     if (!layer) continue;
     if ((layer === 'park' || layer === 'wood') && isCourtyard(a)) { layer = 'garden'; courtyardGreens++; }
@@ -656,7 +665,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // Courtyards (courtyards-v1, courtyards.ts): BGT terrain of block interiors in the park surface layers, at their lifts,
   // holes kept (a hole is a shed or a neighbour's yard of another class); the land under them went with underGreen.
   let courtyards = 0;
-  for (const a of input.courtyards?.areas ?? []) {
+  for (const a of input.bakedSurface ? [] : input.courtyards?.areas ?? []) {
     if (!COURTYARD_SURFACES.includes(a.k)) continue;
     const { flat, holes } = flatten(a.r.map(decodeLine));
     if (flat.length < 6) continue;
@@ -671,7 +680,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // bare earth and sand no other extract draws, which drew as the paving-grey land. The extract cut them free of the
   // OSM fills, and BGT's partition keeps them off the road polygons, so they lie on the land alone.
   let openGround = 0;
-  for (const a of input.openGround?.areas ?? []) {
+  for (const a of input.bakedSurface ? [] : input.openGround?.areas ?? []) {
     if (!OPEN_GROUND_COVERS.includes(a.k)) continue;
     const { flat, holes } = flatten(a.r.map(decodeLine));
     if (flat.length < 6) continue;
@@ -757,7 +766,7 @@ export function buildCell(input: CellInput): BuiltCell {
       if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return f; }
       return landZ(x, y);
     };
-    const profile = input.railLevels === false || input.railLegacy ? null : railLevels(input.rails, input.railsAround ?? [], railLand, [x0 - PROFILE_PAD_M, y0 - PROFILE_PAD_M, x1 + PROFILE_PAD_M, y1 + PROFILE_PAD_M], measured, (x, y) => surface.deckWeight(x, y) > 0.5 && railLand(x, y) === onLand(x, y), input.railPlatforms, { ...(input.railIslands === false ? { islands: false } : {}), ...(input.railAbutments === false ? { abutments: false } : {}) });
+    const profile = input.railLevels === false || input.railLegacy ? null : railLevels(input.rails, input.railsAround ?? [], railLand, [x0 - PROFILE_PAD_M, y0 - PROFILE_PAD_M, x1 + PROFILE_PAD_M, y1 + PROFILE_PAD_M], measured, (x, y) => surface.deckWeight(x, y) > 0.5 && railLand(x, y) === onLand(x, y), input.railPlatforms, { ...(input.railIslands === false ? { islands: false } : {}), ...(input.railAbutments === false ? { abutments: false } : {}), ...(input.railGrades?.length ? { grades: input.railGrades } : {}) });
     // Under the bridge decks (railBridge.ts): water, the streets and the tracks at grade, where no pier may stand.
     const streetsUnder = ways.filter(w => w.tags.highway && !isBridgeWay(w) && !(w.tags.tunnel && w.tags.tunnel !== 'no')).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands) }));
     const under = input.railBridges === false ? undefined : underTest(overWater, streetsUnder, (input.railsAround ?? input.rails).filter(w => !w.bridge).map(w => w.points));
@@ -889,7 +898,8 @@ export function buildCell(input: CellInput): BuiltCell {
     const bespoke = !!bespokeBridge(deck.profile.id);
     if (bespoke) (bridges.bespoke ??= []).push(deck.profile.id);
     // A dry way deck (bridgeGaps step 3) has no kit: the survey draws its surface, the structure under it is not modelled.
-    else if (deck.profile.family !== 'dry-way-deck') add('deckBody', measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, xs[mid], ys[mid], CANAL_WATER_Z), surface.height, bridges.decks, lod === 0, reach, clip ? deckWidths(deck, overWater) : undefined, crossing, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) }), 'deck');
+    // A registered one (registeredDecks.ts, `?dryWayDecks=registered`) has: its parapets stand over the streets under it.
+    else if (deck.profile.family !== 'dry-way-deck' || deck.profile.registered) add('deckBody', measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, xs[mid], ys[mid], CANAL_WATER_Z), surface.height, bridges.decks, lod === 0, reach, clip ? deckWidths(deck, overWater) : undefined, crossing, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) }), 'deck');
     // A bespoke model (bespokeBridges.ts) carries its own deck slab to its parapets: the top keeps to the road's half-width,
     // so the register outline's sides (BRU0236: 4 m north of the OSM/BGT bridge) never overhang the model's face.
     const covered = roadsOnDeck(deck);
@@ -951,7 +961,7 @@ export function buildCell(input: CellInput): BuiltCell {
   phase('waterDecks');
   // Land pockets near junctions (pockets.ts): bare land every layer around encloses, paved under the bands. Near ring only.
   let pockets: PocketStats | null = null;
-  if (lod === 0 && input.pockets !== false) {
+  if (lod === 0 && input.pockets !== false && !input.bakedSurface) {
     const cover: PocketCover<PocketSurface>[] = (Object.keys(parts) as GroundLayer[]).filter(l => !NOT_COVER.has(l)).map(l => ({ meshes: parts[l]!, as: POCKET_VOTE[l] ?? null }));
     // roads-v1: a junction on the survey seeds no pocket (the polygons tile it; a pocket fill there was a pavement
     // wedge). A gap in the survey near the node shows the land the survey leaves there (a berm, a tree pit).

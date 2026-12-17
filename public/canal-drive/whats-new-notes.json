@@ -3,6 +3,54 @@
   "notes": [
     {"date": "2026-12-17", "title": "Chain shops get their own shopfronts", "text": "Thirteen of the most common chains in town no longer share one black box frame with a board floating over it. Each front is now read off its own branches in the city's street panoramas, and its board sits flush in the building's own piers. Albert Heijn and Jumbo get anthracite and black frames with glass nearly to the pavement and sliding doors. Kruidvat gets deep red frames and its red ring posters on the glass, Etos dark frames and its script on the window, Dirk a red-framed entrance. Gall & Gall is black pier to pier with price posters and a warmly lit modern shop behind tall panes, where before it looked like a fairground stall. McDonald's gets its dark green cladding, HEMA and Primera their sign behind the upper glass, Bagels & Beans a dark timber pui with letters on the wall, and Het Zwarte Fietsenplan a white pui with arched transoms. The bike that stuck out through the bike shop's window is now a whole bike parked on the pavement, and bikes and flower buckets outside shops stand clear of the shopfront."},
     {
+      "date": "2026-12-17",
+      "title": "Windows sit in the wall",
+      "text": "Ordinary windows across the city now sit back in the wall: a band of masonry reveal shows round each frame, darkest under the head, and the head and jambs throw a clear shadow onto the glass. Sills cast a shadow onto the wall below, and ground floors meet the pavement with a capped plinth. Strongest on post-war and canal-side fronts; first shipped too faint to see from the bike, now redrawn.",
+      "where": [
+        4.8664679,
+        52.3612299
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-window-recess-v3-bloemgracht-before.jpg",
+          "alt": "Bloemgracht windows flush with the wall",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-window-recess-v3-bloemgracht-after.jpg",
+          "alt": "Bloemgracht windows set back behind a shadowed reveal",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-window-recess-v3-calandlaan-before.jpg",
+          "alt": "Pieter Calandlaan before",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-window-recess-v3-calandlaan-after.jpg",
+          "alt": "Pieter Calandlaan windows with dark reveals",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "First-person handlebars in one piece",
+      "text": "The bike you see in first person had handlebars that looked like loose tubes with gaps at every bend: every tube and end cap was drawn inside out, and each straight piece ended on its own ring. The bars are now one smooth swept-back tube from grip to grip, through a stem clamp, with grips, fork crown and head tube closed off.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-bike-handlebars-joints-before.jpg",
+          "alt": "Left half of the first-person handlebars: separate grey tubes with gaps at the joints",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-bike-handlebars-joints-after.jpg",
+          "alt": "Left half of the first-person handlebars: one smooth curved bar into the stem clamp",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "title": "High-detail 3D overhaul of Amsterdam's iconic houseboats and Woonbootmuseum",
       "text": "Rebuilt Amsterdam's bespoke houseboat fleet and the Prinsengracht Woonbootmuseum (1914 klipperaak Hendrika Maria) from 240–960-triangle block meshes into 4,300–39,592-triangle maritime models aligned to minimum-area hull frames without diagonal skew. Ship-hulled vessels now have smooth lofted hulls with sheer, flare, rubbing strakes, bulwarks, anchor windlasses, bollards, portholes and pitched Dutch skylights, while pontoon arks carry ribbed concrete caissons, cantilevered timber walkways, railings and gangplanks — alongside hero details including Botel's four stepped promenade decks, lifeboats and rooftop BOTEL sign, Kapitein Anna's curved paddlewheel sponsons and 12-float red paddle wheels, Radio Veronica and Lightship LV12's open steel lattice broadcast and lantern towers, Svalbard's twin schooner masts and standing rigging, traditional oak Dutch leeboards, De Poezenboot's fenced cat veranda, a sculpted finned 1959 Buick Electra 225 on the Amstel car-on-roof ark, Nessy's organic peanut-waisted Corten shell, Waternet's thatched upper volume, and the panorama-measured De Bonte Zwaan moved into the Houseboats gallery without duplicate harbour geometry.",

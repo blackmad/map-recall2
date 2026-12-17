@@ -195,20 +195,54 @@ function tri(m: MeshArrays, a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3, col: V3
   m.colors.push(...col, ...col, ...col);
 }
 
-/** A capped-off tube along a polyline (smooth sides, no caps: the ends sit in other parts or off screen). */
+/**
+ * A tube along a polyline, one continuous skin (smooth sides, no caps: the ends sit in other parts or off screen).
+ * Each path point gets one ring, shared by the segments on either side and mitred into the plane that halves the
+ * bend, and the ring frame is carried along the path (parallel transport), so a bend has no gap or twist at its joint.
+ */
 export function tube(m: MeshArrays, path: V3[], r: number, col: V3, sides = 6): void {
-  for (let i = 0; i + 1 < path.length; i++) {
-    const a = path[i], b = path[i + 1], dir = norm(sub(b, a));
-    const ref: V3 = Math.abs(dir[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
-    const u = norm(cross(dir, ref)), v = cross(dir, u);
-    const ring = (k: number): V3 => { const t = (k / sides) * Math.PI * 2; return add(mul(u, Math.cos(t)), mul(v, Math.sin(t))); };
+  if (path.length < 2) return;
+  const dirs: V3[] = [];
+  for (let i = 0; i + 1 < path.length; i++) dirs.push(norm(sub(path[i + 1], path[i])));
+  const d0 = dirs[0], ref: V3 = Math.abs(d0[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+  let u = norm(cross(d0, ref));
+  const rings: Array<{ p: V3[]; n: V3[] }> = [];
+  for (let i = 0; i < path.length; i++) {
+    const din = dirs[Math.max(0, i - 1)], dout = dirs[Math.min(dirs.length - 1, i)];
+    u = norm(sub(u, mul(din, u[0] * din[0] + u[1] * din[1] + u[2] * din[2]))); // carried onto the incoming segment
+    const v = cross(din, u);
+    const t = norm(add(din, dout)), dt = din[0] * t[0] + din[1] * t[1] + din[2] * t[2];
+    const p: V3[] = [], n: V3[] = [];
+    for (let k = 0; k <= sides; k++) {
+      const a = ((k % sides) / sides) * Math.PI * 2, o = add(mul(u, Math.cos(a) * r), mul(v, Math.sin(a) * r));
+      // Slide the ring point along the incoming segment onto the mitre plane (normal t).
+      const ot = o[0] * t[0] + o[1] * t[1] + o[2] * t[2], q = sub(o, mul(din, ot / dt));
+      p.push(add(path[i], q));
+      n.push(norm(q));
+    }
+    rings.push({ p, n });
+  }
+  for (let i = 0; i + 1 < rings.length; i++) {
+    const A = rings[i], B = rings[i + 1];
     for (let k = 0; k < sides; k++) {
-      const n0 = ring(k), n1 = ring(k + 1);
-      const a0 = add(a, mul(n0, r)), a1 = add(a, mul(n1, r)), b0 = add(b, mul(n0, r)), b1 = add(b, mul(n1, r));
-      tri(m, a0, b0, b1, n0, n0, n1, col);
-      tri(m, a0, b1, a1, n0, n1, n1, col);
+      // Counter-clockwise seen from outside (the layer draws front faces only).
+      tri(m, A.p[k], B.p[k + 1], B.p[k], A.n[k], B.n[k + 1], B.n[k], col);
+      tri(m, A.p[k], A.p[k + 1], B.p[k + 1], A.n[k], A.n[k + 1], B.n[k + 1], col);
     }
   }
+}
+
+/** A Catmull-Rom curve through `pts`, `per` steps per span (the ends kept), for bent tubes. */
+export function smoothPath(pts: V3[], per: number): V3[] {
+  const out: V3[] = [pts[0]];
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let j = 1; j <= per; j++) {
+      const t = j / per, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1, 2].map(k => 0.5 * (2 * p1[k] + (p2[k] - p0[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t3)) as V3);
+    }
+  }
+  return out;
 }
 
 /** A closed tube end (a disc), facing `n`. */
@@ -219,7 +253,7 @@ export function disc(m: MeshArrays, c: V3, n: V3, r: number, col: V3, sides = 8)
     const t0 = (k / sides) * Math.PI * 2, t1 = ((k + 1) / sides) * Math.PI * 2;
     const p0 = add(c, add(mul(u, Math.cos(t0) * r), mul(v, Math.sin(t0) * r)));
     const p1 = add(c, add(mul(u, Math.cos(t1) * r), mul(v, Math.sin(t1) * r)));
-    tri(m, c, p1, p0, dir, dir, dir, col);
+    tri(m, c, p0, p1, dir, dir, dir, col);
   }
 }
 
@@ -257,8 +291,8 @@ export function strip(m: MeshArrays, centre: V3, r: number, fromDeg: number, toD
     const na = norm(sub(a, centre)), nb = norm(sub(b, centre));
     const h = width / 2;
     const a0: V3 = [-h, a[1], a[2]], a1: V3 = [h, a[1], a[2]], b0: V3 = [-h, b[1], b[2]], b1: V3 = [h, b[1], b[2]];
-    tri(m, a0, b1, b0, na, nb, nb, col);
-    tri(m, a0, a1, b1, na, na, nb, col);
+    tri(m, a0, b0, b1, na, nb, nb, col);
+    tri(m, a0, b1, a1, na, nb, na, col);
   }
 }
 
@@ -271,22 +305,35 @@ export function bikeHudGeometry(): { steer: MeshArrays; frame: MeshArrays } {
   const C = BIKE_HUD_COLOURS, steer = newArrays(), frame = newArrays();
   const axis = BIKE_HUD_STEER_AXIS;
   const down = (k: number): V3 => mul(axis, -k);
-  // Swept-back omafiets bars: a short straight across the clamp, then forward-out and back to the grips.
+  // Swept-back omafiets bars: one bent tube from grip to grip through the clamp (a short straight across it, then
+  // forward-out and back to the grips), so there is no seam at the centre or the bends.
+  const half: V3[] = [[0.1, 0.004, -0.01], [0.2, 0.02, 0.03], [0.26, 0.035, 0.08], [0.28, 0.04, 0.11], [0.29, 0.041, 0.15]];
+  tube(steer, smoothPath([...half.map(([x, y, z]): V3 => [-x, y, z]).reverse(), [0, 0, -0.012], ...half], 3), 0.011, C.chrome, 8);
   for (const s of [-1, 1]) {
-    tube(steer, [[0, 0, 0], [s * 0.1, 0.004, -0.01], [s * 0.2, 0.02, 0.03], [s * 0.26, 0.035, 0.08], [s * 0.28, 0.04, 0.11]], 0.011, C.chrome);
-    tube(steer, [[s * 0.28, 0.04, 0.1], [s * 0.3, 0.042, 0.19]], 0.019, C.black, 7);
-    disc(steer, [s * 0.3, 0.042, 0.19], [s * 0.16, 0.02, 1], 0.019, C.black, 7);
+    // Grips over the bar ends, with a ferrule where the bar goes in.
+    tube(steer, [[s * 0.28, 0.04, 0.1], [s * 0.3, 0.042, 0.19]], 0.019, C.black, 8);
+    disc(steer, [s * 0.28, 0.04, 0.1], [s * -0.2, -0.04, -1], 0.019, C.black, 8);
+    disc(steer, [s * 0.3, 0.042, 0.19], [s * 0.16, 0.02, 1], 0.019, C.black, 8);
   }
+  // Stem clamp: a collar round the bar centre, closed at both ends.
+  tube(steer, [[-0.028, 0.0005, -0.0115], [0.028, 0.0005, -0.0115]], 0.017, C.chrome, 8);
+  disc(steer, [-0.028, 0.0005, -0.0115], [-1, 0, 0], 0.017, C.chrome, 8);
+  disc(steer, [0.028, 0.0005, -0.0115], [1, 0, 0], 0.017, C.chrome, 8);
   // Bell on the left bar, near the grip.
   tube(steer, [[-0.2, 0.024, 0.035], [-0.2, 0.04, 0.035]], 0.006, C.chrome, 4);
   dome(steer, [-0.2, 0.038, 0.035], 0.027, C.chrome);
   disc(steer, [-0.2, 0.038, 0.035], [0, -1, 0], 0.027, C.chrome);
   // Stem: from the clamp down the steering axis into the head tube.
-  tube(steer, [[0, 0.01, 0.0], down(0.17)], 0.014, C.chrome);
+  tube(steer, [[0, 0, -0.012], down(0.17)], 0.014, C.chrome, 8);
   // Fork crown and legs (below the head tube), down to the front wheel.
   const crown = down(0.42);
   const wheelCentre: V3 = add(crown, [0, -0.44, -0.2]);
-  for (const s of [-1, 1]) tube(steer, [add(crown, [s * 0.035, 0, 0]), add(wheelCentre, [s * 0.04, 0, 0])], 0.012, C.frame, 5);
+  // The crown bridges the legs under the head tube, so they do not hang loose.
+  tube(steer, [add(crown, [-0.047, 0, 0]), add(crown, [0.047, 0, 0])], 0.016, C.frame, 6);
+  for (const s of [-1, 1]) {
+    disc(steer, add(crown, [s * 0.047, 0, 0]), [s, 0, 0], 0.016, C.frame, 6);
+    tube(steer, [add(crown, [s * 0.035, 0.008, 0]), add(wheelCentre, [s * 0.04, 0, 0])], 0.012, C.frame, 6);
+  }
   // Headlamp on the fork crown, facing forward (no front carrier: it hid the road ahead).
   const lamp: V3 = add(crown, [0, 0.01, -0.09]);
   tube(steer, [add(crown, [0, 0.01, -0.02]), add(lamp, [0, 0, 0.03])], 0.008, C.black, 4);
@@ -299,6 +346,7 @@ export function bikeHudGeometry(): { steer: MeshArrays; frame: MeshArrays } {
   // Frame: head tube around the stem, and the twin tubes toward the rider.
   tube(frame, [down(0.15), down(0.44)], 0.022, C.frame, 8);
   disc(frame, down(0.15), axis, 0.022, C.frame, 8);
+  disc(frame, down(0.44), mul(axis, -1), 0.022, C.frame, 8);
   tube(frame, [down(0.2), [0, -0.42, 0.62]], 0.017, C.frame, 6);
   tube(frame, [down(0.38), [0, -0.78, 0.5]], 0.02, C.frame, 6);
   return { steer, frame };

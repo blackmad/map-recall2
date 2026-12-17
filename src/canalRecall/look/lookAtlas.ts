@@ -12,6 +12,7 @@ import { flushStamp } from '../signFlush.js';
 import { paneFillOn } from '../shopCellRooms.js';
 import { signFlushOn } from '../shopFixFlags.js';
 import { stoneAccentsOn } from './stoneAccents.js';
+import { windowRecessOn } from './windowRecess.js';
 
 export const LOOK_ATLAS_DIR = 'look-atlas-v1';
 /** Bumped when the file layout changes (not when the pixels do: the manifest's sha256 and source hash track those). */
@@ -111,7 +112,8 @@ export function lookAtlasStamp(bundleSrc: string, search?: string): string | nul
     // inks differently (bayTextures.ts STONE_CELLS): each keeps its own stored atlas.
     const stamp = flushStamp(url.searchParams.get('v'));
     if (!stamp) return stamp;
-    return `${stamp}${paneFillOn() ? '' : '~paneFill0'}${stoneAccentsOn(search) ? '~stoneAccents' : ''}`;
+    // `?windowRecess=0` (windowRecess.ts) paints the cells without the recess, sills and plinth contact: its own too.
+    return `${stamp}${paneFillOn() ? '' : '~paneFill0'}${stoneAccentsOn(search) ? '~stoneAccents' : ''}${windowRecessOn(search) ? '' : '~windowRecess0'}`;
   } catch { return null; }
 }
 
