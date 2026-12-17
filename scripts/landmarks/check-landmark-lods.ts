@@ -29,7 +29,10 @@ import {
 // Casino) and took the set to 6.56 MB.
 // 7 MB since round 20261120g: Magna Plaza's open belfries, lanterns and needles survive the silhouette guard (2.4k tris,
 // 46 KB) and Nieuwe Achtergracht 129 is new; the set reached 6.77 MB.
-const LOD2_MAX_AVG_BYTES = 14e3;
+// 14.1 KB since 2026-12-17 (low-poly upgrade): 26 Antigravity landmarks rebuilt from 0.5-12k to 2-39k triangles took the
+// set from ~13.9 to 14.06 KB even after per-id caps of 450-500 on twelve of them (landmarkLod.ts LOD2_MAX_TRIANGLES_BY_ID);
+// Antoni van Leeuwenhoek alone is 37 KB at the cap bound's floor.
+const LOD2_MAX_AVG_BYTES = 14.1e3;
 /** Lane R4-H (#252): the ordinary installs' lod1 + lod2 together (27 models; lod1 at 1024 px). */
 const ORDINARY_LOD_MAX_TOTAL_BYTES = 8e6;
 /**
