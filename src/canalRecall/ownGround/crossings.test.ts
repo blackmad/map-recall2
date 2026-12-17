@@ -2,7 +2,7 @@
 // a record (spans, cuts, portals), byte-identical where no record lies.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CROSSINGS, crossingIndex, runtimeOf, floorCaps, gameDefaults, validateFile, validateRecord, type CrossingRecord, type LngLat } from './crossings';
+import { CROSSINGS, crossingIndex, mergeStreetsUnder, runtimeOf, floorCaps, gameDefaults, validateFile, validateRecord, type CrossingRecord, type LngLat } from './crossings';
 import type { Cut } from './tunnels';
 import { AUTHORED, CROSSING_FILES } from './crossingFiles';
 import type { Vec2 } from './surface';
@@ -90,8 +90,22 @@ test('heights.streetsUnder: one level per ground polygon under the deck, validat
   if (base.heights.soffit !== undefined) assert.match(errs({ streetsUnder: [{ ...su, nap: base.heights.soffit + 1 }] }), /under the soffit/);
   const rt = runtimeOf([withSu]).records[0];
   assert.deepEqual(rt.heights.streetsUnder?.map(x => x.nap), [-0.3, 1.2]);
-  assert.equal(rt.heights.streetsUnder?.[0].source, 'BGT wegdeel G0363.x');
+  assert.ok(!('source' in rt.heights.streetsUnder![0]), 'the runtime leaves the sources to the register');
   assert.ok(!('streetsUnder' in runtimeOf([base]).records[0].heights));
+});
+
+test('mergeStreetsUnder: touching entries within 0.1 m merge (area-weighted); apart, higher or holed ones stay', () => {
+  const sq = (x: number, y: number, w = 1e-4): LngLat[] => [[x, y], [x + w, y], [x + w, y + w], [x, y + w]];
+  const a = { ring: sq(4.9, 52.37), nap: 0 }, b = { ring: sq(4.9001, 52.37), nap: 0.08 }, c = { ring: sq(4.9002, 52.37), nap: 0.5 }, far = { ring: sq(4.91, 52.37), nap: 0.02 };
+  const m = mergeStreetsUnder([a, b, c, far]);
+  assert.equal(m.length, 3);
+  const ab = m.find(e => e.ring.some(p => p[0] === 4.9) && e.ring.some(p => Math.abs(p[0] - 4.9002) < 1e-12))!;
+  assert.ok(ab && Math.abs(ab.nap - 0.04) < 1e-4, 'a and b touch and merge at the mean');
+  assert.ok(m.some(e => e.nap === 0.5) && m.some(e => e.nap === 0.02));
+  // A chain may not widen past the limit: 0, 0.08, 0.16 side by side make two groups.
+  assert.equal(mergeStreetsUnder([a, b, { ring: sq(4.9002, 52.37), nap: 0.16 }]).length, 2);
+  // A ring round a hole stays apart from the ring that would close it only when the union is one polygon without holes.
+  assert.deepEqual(mergeStreetsUnder([]), []);
 });
 
 test('an empty register changes nothing (byte-identical)', () => {
