@@ -81,6 +81,8 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   De Ceuvel ensemble.
 - Later one-offs: rest of Schoonschip as one ensemble; Pannenkoekenboot (berth unconfirmed: departs Ms. van
   Riemsdijkweg 33 beside the ferry, so not w896817704); Watervilla De Omval and the Museumhaven fleet unverified.
+- Window set-in: pollux and bunkerstation-slurink go through set-in-parts (slurink 14 of 42 panes refused by the gate guard,
+  baselined at 0.333); de-ceuvel's pass is abandoned by the gate guard (cabin windows on thin boat walls), baselined at 1.
 - Pollux: the model follows the 2026 photo berth and her current dark green paint (the 2022 panorama shows ochre).
 
 ## Model and shop follow-ups after round 50 (P1, 2026-12-12)

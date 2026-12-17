@@ -11853,15 +11853,15 @@
   }
  },
  "pollux": {
-  "sourceHash": "e8ba57cfcfab6ef2",
+  "sourceHash": "8f9e209ea788b179",
   "buildVersion": 2,
-  "bytes": 45044,
-  "triangles": 1689,
+  "bytes": 48688,
+  "triangles": 1966,
   "lod2": {
-   "sourceHash": "e8ba57cfcfab6ef2",
+   "sourceHash": "8f9e209ea788b179",
    "buildVersion": 6,
-   "bytes": 9280,
-   "triangles": 253
+   "bytes": 11416,
+   "triangles": 389
   }
  },
  "de-ceuvel": {
@@ -11879,10 +11879,10 @@
  },
  "bunkerstation-slurink": {
   "lod2": {
-   "sourceHash": "83e1d299d4b06bf9",
+   "sourceHash": "eea9efcd56e6c6c3",
    "buildVersion": 6,
-   "bytes": 4872,
-   "triangles": 100
+   "bytes": 7320,
+   "triangles": 247
   }
  }
 }

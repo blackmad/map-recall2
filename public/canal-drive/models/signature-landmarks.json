@@ -335404,7 +335404,7 @@
       "attribution": {
         "title": "Pollux (three-masted bark, 1940)",
         "author": "Map Recall",
-        "sourceUrl": "https://nl.wikipedia.org/wiki/Pollux_(schip,_1940)",
+        "sourceUrl": "https://warshipsresearch.blogspot.com/2015/11/dutch-3-mast-bark-pollux-1940.html",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
         "modifications": "Original texture-free model of the 1940 training bark, placed where the PDOK 2026 aerial photo (CC BY 4.0) shows her, at the west end of the NDSM wharf; hull plan, stem and bowsprit traced from that photo. Paint (dark green hull, yellow sheer stripe, red boot topping, gilded trailboards), deckhouses, yellow lower masts and lower yards, brown upper spars and the gaff mizzen from Gemeente Amsterdam panorama 2025-09-16 (CC BY 4.0). Rigging simplified (shrouds, ratlines, stays, lifts; no running rigging, sails furled). No imported mesh or photo pixels."
@@ -335513,20 +335513,20 @@
         "depthMetres": 23.390932083129883,
         "depthCoverage": 2.1130019948626813
       },
-      "triangles": 10730,
-      "bytes": 161900,
+      "triangles": 11058,
+      "bytes": 166728,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e8ba57cfcfab6ef2",
+        "sourceHash": "8f9e209ea788b179",
         "buildVersion": 2,
-        "bytes": 45044,
-        "triangles": 1689
+        "bytes": 48688,
+        "triangles": 1966
       },
       "lod2": {
-        "sourceHash": "e8ba57cfcfab6ef2",
+        "sourceHash": "8f9e209ea788b179",
         "buildVersion": 6,
-        "bytes": 9280,
-        "triangles": 253
+        "bytes": 11416,
+        "triangles": 389
       }
     },
     "de-ceuvel": {
@@ -335549,7 +335549,9 @@
         "NL.IMBAG.Pand.0363100012242982",
         "NL.IMBAG.Pand.0363100012242983",
         "NL.IMBAG.Pand.0363100012242984",
-        "NL.IMBAG.Pand.0363100012242986"
+        "NL.IMBAG.Pand.0363100012242986",
+        "w294351817",
+        "w294351818"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -336923,14 +336925,14 @@
         "depthMetres": 22.509270668029785,
         "depthCoverage": 2.082263706570748
       },
-      "triangles": 1728,
-      "bytes": 29756,
+      "triangles": 2148,
+      "bytes": 35948,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "83e1d299d4b06bf9",
+        "sourceHash": "eea9efcd56e6c6c3",
         "buildVersion": 6,
-        "bytes": 4872,
-        "triangles": 100
+        "bytes": 7320,
+        "triangles": 247
       }
     }
   }
