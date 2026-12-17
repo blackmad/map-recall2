@@ -6,6 +6,7 @@
 // Now there is one sky, one sun and one shadow map in an east/north/up world.
 
 import { lightHierarchyFlag, withLightHierarchy } from './lightHierarchy';
+import { shadowDepthFlag, withShadowDepth } from './shadowDepth';
 import type { Vec3 } from './frameMath.js';
 import { fitShadowCamera, shadowHalfSizeForZoom, type ShadowFit } from './shadowFit.js';
 import { SUNNY_LIGHT, sceneLookFrom, type SceneLook } from '../look/sunny.js';
@@ -67,10 +68,12 @@ export const SUNNY_LIGHT_RIG: Required<LightRigOptions> = { ...DEFAULT_LIGHT_RIG
 /** The rig of a scene look. */
 export const lightRigFor = (look: SceneLook): Required<LightRigOptions> => (look === 'sunny' ? SUNNY_LIGHT_RIG : LEGACY_LIGHT_RIG);
 
-/** The rig the page draws with (`?look=`, default sunny). */
+/** The rig the page draws with (`?look=`, default sunny; `?lightHier=1`; `?shadowDepth=`, which wins on shadow depth). */
 export const activeLightRig = (search?: string): Required<LightRigOptions> => {
-  const rig = lightRigFor(sceneLookFrom(search));
-  return lightHierarchyFlag(search) ? withLightHierarchy(rig) : rig;
+  const look = lightRigFor(sceneLookFrom(search));
+  const rig = lightHierarchyFlag(search) ? withLightHierarchy(look) : look;
+  const depth = shadowDepthFlag(search);
+  return depth === null ? rig : withShadowDepth(rig, depth);
 };
 
 /** Unit vector toward the sun in ENU. */
