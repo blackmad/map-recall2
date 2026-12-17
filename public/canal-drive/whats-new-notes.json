@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "The Nieuwe Waalse Kerk gets its sandstone front",
+      "text": "The church at Keizersgracht 676, two doors from Museum Van Loon, was a plain red gable. It now has its pale sandstone Romanesque front from 1856: the rusticated ground floor with three doors under KERK, the tall arched lattice window between colonnettes, the dwarf arcades, the cornices and the corner pinnacles.",
+      "where": [
+        4.89391,
+        52.36362
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-nieuwe-waalse-kerk-before.jpg",
+          "alt": "A plain red brick gable with three dark windows",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-nieuwe-waalse-kerk-after.jpg",
+          "alt": "The sandstone Romanesque front with its arched lattice windows",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "OLVG West has its main entrance",
       "text": "OLVG West on the Jan Tooropstraat was a white box with blue windows and no way in. It is now the dark brick hospital blocks on white columns, with ribbon windows, the white 1966 block, and the two-storey glass entrance hall with its timber fins and the big blue 164.",
       "where": [

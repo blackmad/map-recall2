@@ -12,7 +12,8 @@ shell without the template's invented gold sign, and the Food Center Amsterdam g
 2025 panoramas over the gatehouse pand. The Dominicuskerk (f49a64fc, sent from build 0d4b6ec, before the 12-14 refresh)
 got its Spuistraat side re-read: seven bays on the BAG buttress stubs, the portal gablet, the openwork balustrade and the
 south transept. Mr. Blou (69c6abf6) got its boards, chalkboards, vitrine and corrugated base through new kiosk kit
-parts (star decals, sign decals, hatch ribs and items, condensed lettering), other kiosks byte-identical. OLVG West (36515e24) left the old generic `hospital()` path for a bespoke model on its 3DBAG shell with the
+parts (star decals, sign decals, hatch ribs and items, condensed lettering), other kiosks byte-identical. The "too plain" church by Museum Van Loon (4c23ea86) is the Nieuwe Waalse Kerk, Keizersgracht 676 (Godefroy
+1854–56): a bespoke sandstone front on its 3DBAG shell. OLVG West (36515e24) left the old generic `hospital()` path for a bespoke model on its 3DBAG shell with the
 entrance hall; only OLVG Oost still goes through `hospital()`. Dr. Falafel (Nassaukade 900, 984f6672, ec46089f, 54beaaad) is a kiosk-kit landmark, so a
 retail fit could not reach it: the kit gained clear panels with an interior, glass decals and font-outline lettering
 (DejaVu Serif Bold, `scripts/landmarks/kiosk-lettering.json`); the cartoon mascot is an abstract stand-in. Constantijn (b1f7563f) was already modelled on 12-13; its gaps are on the TODO board.

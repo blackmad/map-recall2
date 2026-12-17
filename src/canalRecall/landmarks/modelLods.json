@@ -11876,5 +11876,11 @@
    "bytes": 6516,
    "triangles": 116
   }
+ },
+ "nieuwe-waalse-kerk": {
+  "sourceHash": "d50018acd6a9c02c",
+  "buildVersion": 2,
+  "bytes": 44268,
+  "triangles": 1001
  }
 }

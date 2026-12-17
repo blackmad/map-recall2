@@ -151,13 +151,14 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   orientation is uncertain between the 2023 and 2024 panoramas. Group 3 (2026-12-17): Soundgarden and the Food Center gate done. Soundgarden has no street
   sign in any photo, so the model draws none (the gold SOUNDGARDEN fascia was the template's invention; ask David if he
   wants lettering anyway); the gate's canopy depth and column grid are inferred. Left: Ten Katemarkt (round 1 stall kit
-  already merged, 3a87079f02: decide what a custom model adds), Dominicuskerk NW/NE walls not re-read (Spuistraat side and transept
+  already merged, 3a87079f02; plan: add a typed `--markets` layer to the Node frame scene, render two Ten Katestraat
+  poses against the 2025-07-31 market-day panorama, then give the De Hallen end its entrance cue), Dominicuskerk NW/NE walls not re-read (Spuistraat side and transept
   done 2026-12-17; brick banding, trefoil heads, clerestory openwork still beyond the kit), Mr. Blou done 2026-12-17 (words stay level on the arch; hand-painted face, mascot eye white and
   chalk menu text not drawn). The Hirschgebouw Apple/AH fit was checked in a game frame: it draws. Group 4: OLVG West entrance
   done 2026-12-17 (courtyard wings and towers inferred, no photo; open bike-parking floor drawn as a dark band); the
   2012 hospital, Jan Swammerdam/Hotel Mosaic and the 1982 Manege building were already modelled 12-12 (7a030ec92c;
-  compare the Manege model to its panorama). Left in group 4: the Keizersgracht church near Museum Van Loon (4c23ea86),
-  Centraal IJ side (deferred), LAB111/WG-terrein and the WG school. `geometryAudit.ts` openings audit can pick the inward back
+  compare the Manege model to its panorama). The church by Museum Van Loon is the Nieuwe Waalse Kerk (Keizersgracht 676),
+  done 2026-12-17 (rear and party walls plain shell, no photo). Left in group 4: Centraal IJ side (deferred), LAB111/WG-terrein and the WG school. `geometryAudit.ts` openings audit can pick the inward back
   face of a thick front rotated ~21° (bounding-box corner tie; hit by Dijkman).
 - **Queue hygiene.** Close the 24 hitch notes (approved); frame and resolve or reopen the 74 in-progress notes; close
   fixed notes with a frame on the merged build (`queue.mjs status`).
