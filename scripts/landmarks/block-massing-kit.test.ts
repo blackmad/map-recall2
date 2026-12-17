@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {blockFaces, coveredBy, faceBuried, faceOf, gridOpenings, type Block} from './block-massing-kit';
+import {blockFaces, coveredBy, faceBuried, faceOf, gridOpenings, roofLevelBlocks, type Block, type ShellSurface} from './block-massing-kit';
 
 const rect = (x0: number, x1: number, z0: number, z1: number): [number, number][] => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
 
@@ -39,4 +39,39 @@ test('openings in front of a neighbouring block are covered; a wall fully inside
   const west = blockFaces(low).map(f => f.face).find(f => f.n[0] < -0.9)!;
   assert.equal(faceBuried([tall, low], low, west), true);
   assert.ok(Math.abs(faceOf([0, 0], [3, 4]).L - 5) < 1e-12);
+});
+
+test('roofLevelBlocks: one block per roof level, same-level surfaces unioned, courtyards kept, neighbours share edges', () => {
+  const roofAt = (x0: number, x1: number, z0: number, z1: number, y: number | [number, number]): ShellSurface => {
+    const [ya, yb] = typeof y === 'number' ? [y, y] : y;
+    return {type: 'RoofSurface', rings: [[[x0, ya, z0], [x1, ya, z0], [x1, yb, z1], [x0, yb, z1]]]};
+  };
+  const surfaces: ShellSurface[] = [
+    {type: 'WallSurface', rings: [[[0, 0, 0], [10, 0, 0], [10, 12, 0], [0, 12, 0]]]},
+    // a 12 m ring of four strips round a 4 x 4 courtyard (one strip slightly sloped: 11.8 .. 12.2 m)
+    roofAt(0, 10, 0, 3, 12), roofAt(0, 10, 7, 10, [11.8, 12.2]), roofAt(0, 3, 3, 7, 12.1), roofAt(7, 10, 3, 7, 12),
+    // a 30 m tower beside it, sharing the x = 10 edge
+    roofAt(10, 16, 0, 10, 30),
+  ];
+  const blocks = roofLevelBlocks(surfaces);
+  assert.equal(blocks.length, 2);
+  const [low, tower] = blocks;
+  assert.ok(Math.abs(low.top - 12) < 0.11 && tower.top === 30);
+  assert.equal(low.holes?.length, 1, 'the courtyard is a hole');
+  const area = (r: [number, number][]) => Math.abs(r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2);
+  assert.ok(Math.abs(area(low.ring) - 100) < 1e-6 && Math.abs(area(low.holes![0]) - 16) < 1e-6);
+  assert.equal(low.ring.length, 4, 'collinear vertices of the unioned strips are dropped');
+  // the low block's east wall stands inside the tower: buried; the tower's west wall is not
+  const lowEast = blockFaces(low).map(f => f.face).find(f => f.n[0] > 0.9)!;
+  assert.equal(faceBuried(blocks, low, lowEast), true);
+  const towerWest = blockFaces(tower).map(f => f.face).find(f => f.n[0] < -0.9)!;
+  assert.equal(faceBuried(blocks, tower, towerWest), false);
+  assert.equal(coveredBy(blocks, tower, towerWest, {t0: 2, t1: 4, y0: 1, y1: 3}), true);
+  assert.deepEqual(roofLevelBlocks([]), []);
+  // snap: a lower level whose outline runs 0.2 m into a taller one's wall is moved onto it (no sliver in front of the wall)
+  const gapped = [roofAt(0, 10.2, 0, 10, 12), roofAt(10, 16, 0, 10, 30)];
+  const [lowS] = roofLevelBlocks(gapped, {snap: 0.3});
+  assert.ok(Math.max(...lowS.ring.map(p => p[0])) === 10, 'the low block ends on the tower wall');
+  const [lowN] = roofLevelBlocks(gapped);
+  assert.ok(Math.abs(Math.max(...lowN.ring.map(p => p[0])) - 10.2) < 1e-9, 'no snap by default');
 });
