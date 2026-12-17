@@ -2,7 +2,7 @@
 // geometry stays inside a sane budget, sits on the water, and faces outward/up.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { houseboatGeometry, houseboatsByTile } from '../src/canalRecall/houseboats.ts';
+import { houseboatGeometry, houseboatsByTile, type Houseboat } from '../src/canalRecall/houseboats.ts';
 
 const { boats } = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/houseboats.json', 'utf8'));
 assert.ok(boats.length > 2500, `extract carries the city's houseboats (${boats.length})`);
@@ -40,4 +40,48 @@ console.log(`houseboats: ok (${boats.length} boats, ${failed} without geometry, 
   const kraan = (lm.landmarks ?? lm).find((l: { name: string }) => l.name === 'Kraan 2868');
   if (kraan) assert.equal(boatForLandmark(boats, [kraan.center[1], kraan.center[0]], 'museum'), null, 'a crane 4 m from a boat is on the quay');
   console.log('houseboats: Houseboat Museum lights its boat');
+}
+
+// Named regression sites (houseboat plan G10, 2026-12-17). Review sheets: orthophoto beside
+// Node renders of the generator, `npx tsx scripts/houseboat-kinds/sites.ts <tag>`.
+{
+  const { houseboatFrame, houseboatReceipt, OVERSIZE_ARK_M2 } = await import('../src/canalRecall/houseboats.ts');
+  const byId = new Map<string, Houseboat>(boats.map((b: Houseboat) => [b.id, b]));
+  const draw = (id: string) => houseboatReceipt(byId.get(id)!);
+  const maxZ = (id: string) => { const b = byId.get(id)!; return Math.max(...houseboatGeometry(b, { lng: b.ring[0][0], lat: b.ring[0][1] })!.tris.flatMap(t => t.p.map(p => p[2]))); };
+  // Waterline plan of the drawn hull: its width within 0.3 m of each tip over the beam.
+  const endNarrowing = (id: string) => {
+    const b = byId.get(id)!, f = houseboatFrame(b, { lng: b.ring[0][0], lat: b.ring[0][1] })!;
+    const wl = houseboatGeometry(b, { lng: b.ring[0][0], lat: b.ring[0][1] })!.tris.flatMap(t => t.p).filter(p => Math.abs(p[2] + 0.1) < 1e-6)
+      .map(p => [(p[0] - f.cx) * f.ux + (p[1] - f.cy) * f.uy, (p[0] - f.cx) * f.vx + (p[1] - f.cy) * f.vy]);
+    const span = (lo: number, hi: number) => { const vs = wl.filter(([a]) => a >= lo && a <= hi).map(([, v]) => v); return vs.length ? Math.max(...vs) - Math.min(...vs) : 0; };
+    const lo = Math.min(...wl.map(([a]) => a)), hi = Math.max(...wl.map(([a]) => a)), beam = span(-Infinity, Infinity);
+    return [span(lo, lo + 0.3), span(hi - 0.3, hi)].map(w => w / beam);
+  };
+
+  // IJburg ship harbour (~52.3607, 4.9890): about thirty ~40 m ships moored bow-on to the
+  // quay, mapped as 40.7 x 6.6 m rectangles and drawn as a row of single-storey box arks
+  // until the rectangle photo pass. Each is a ship with a pointed bow now.
+  const harbour = boats.filter((b: Houseboat) => { const f = houseboatFrame(b); return f && Math.abs(b.ring[0][0] - 4.9897) < 0.0025 && Math.abs(b.ring[0][1] - 52.3608) < 0.0012 && f.length > 37 && f.length < 42 && f.width < 8.5; });
+  assert.ok(harbour.length >= 28, `IJburg harbour outlines (${harbour.length})`);
+  const ships = harbour.filter((b: Houseboat) => { const r = houseboatReceipt(b); return r.draw === 'barge' || r.draw === 'hullbox'; });
+  assert.ok(ships.length >= harbour.length - 1, `IJburg harbour: ${ships.length}/${harbour.length} drawn as ships`);
+  for (const [id, kind] of Object.entries({ w399278733: 'hullbox', w399278750: 'hullbox', w399278736: 'barge', w399278726: 'barge', w895705274: 'barge', w399278741: 'hullbox' })) {
+    const r = draw(id);
+    assert.equal(r.draw, kind, `IJburg harbour ${id} is a ${kind}`);
+    assert.equal(r.hull, 'synthetic', `IJburg harbour ${id}: rectangle outline gets a ship hull plan`);
+    const ends = endNarrowing(id);
+    assert.ok(Math.min(...ends) < 0.4 && Math.max(...ends) < 0.8, `IJburg harbour ${id}: hull narrows at bow and stern (tip widths / beam (${ends.map(e => e.toFixed(2))})`);
+  }
+  // Oversize outlines: one cabin box over 800 m² reads as a warehouse on the water. Over
+  // OVERSIZE_ARK_M2 an ark draws as a bare pontoon until it has a bespoke model.
+  for (const id of ['w280034281', 'w844373451']) {
+    assert.equal(draw(id).draw, 'pontoon', `${id}: oversize outline is a bare pontoon, not one cabin box`);
+    assert.ok(maxZ(id) <= 0.5 + 1e-9, `${id}: nothing stands on the pontoon (${maxZ(id).toFixed(2)} m)`);
+  }
+  const area = (b: Houseboat) => { const f = houseboatFrame(b)!; return Math.abs(f.local.reduce((a, p, i) => { const q = f.local[(i + 1) % f.local.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2; };
+  for (const b of boats as Houseboat[]) if (!b.stale && houseboatFrame(b) && area(b) > OVERSIZE_ARK_M2) assert.notEqual(houseboatReceipt(b).draw, 'ark', `${b.id}: ${area(b).toFixed(0)} m² drawn as one ark cabin`);
+  // A mooring of six ships mapped as one outline, and a pier, are not houseboats.
+  for (const id of ['w490964570', 'w976907379']) assert.equal(draw(id).draw, 'hidden', `${id}: not a houseboat on the photo`);
+  console.log(`houseboats: pinned sites ok (IJburg harbour ${ships.length}/${harbour.length} ships, Slurink and w844373451 bare pontoons)`);
 }

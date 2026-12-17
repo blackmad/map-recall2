@@ -96,3 +96,63 @@ test('barge cabins stay inside tapered hulls and wheelhouses have forward and af
   }
   assert.ok(bargeCount > 300, `checked ${bargeCount} barges across Amsterdam`);
 });
+
+// Houseboat plan G1: a ship mapped as a rectangle draws a ship hull plan, not a box.
+test('syntheticShipPlan: a ship hull inside the rectangle that the hull classifier reads as a ship', async () => {
+  const { syntheticShipPlan, ringArea, SHIP_STEM, SHIP_TRANSOM } = await import('./houseboatShipPlan.ts');
+  const { classifyHouseboatHull } = await import('./houseboats.ts');
+  for (const [L, W] of [[40.7, 6.6], [20, 4.5], [31.7, 7], [25, 3.9]] as const) {
+    for (const bow of [-1, 1] as const) {
+      const ring = syntheticShipPlan(L, W, bow);
+      assert.equal(ring.length, 14, 'thin enough for the per-boat triangle budget');
+      assert.ok(ringArea(ring) > 0, 'counter-clockwise');
+      assert.ok(ring.every(([u, v]) => Math.abs(u) <= L / 2 + 1e-9 && Math.abs(v) <= W / 2 + 1e-9), 'inside the mapped rectangle');
+      assert.ok(ringArea(ring) > 0.85 * L * W && ringArea(ring) < L * W, `fills most of it (${(ringArea(ring) / (L * W)).toFixed(2)})`);
+      assert.equal(classifyHouseboatHull(ring, L, W), 'ship');
+      const tip = (s: number) => { const vs = ring.filter(([u]) => Math.abs(u - s * L / 2) < 1e-9).map(([, v]) => v); return (Math.max(...vs) - Math.min(...vs)) / W; };
+      assert.ok(Math.abs(tip(bow) - SHIP_STEM) < 1e-9 && Math.abs(tip(-bow) - SHIP_TRANSOM) < 1e-9, 'bluff bow at `bowAt`, transom at the other end');
+    }
+  }
+});
+
+test('houseboatGeometry: a rectangle labelled a ship gets the synthetic plan; unlabelled it stays an ark', async () => {
+  const { houseboatReceipt } = await import('./houseboats.ts');
+  const rect: Houseboat = { id: 'wtest-rect', ring: [[4.9, 52.37], [4.9006, 52.37], [4.9006, 52.37006], [4.9, 52.37006], [4.9, 52.37]] };
+  assert.equal(houseboatReceipt(rect).hull, 'traced', 'an unlabelled rectangle is an ark');
+  assert.equal(houseboatReceipt({ ...rect, form: 'hullbox' }).hull, 'synthetic');
+  const origin = { lng: 4.9, lat: 52.37 };
+  const box = houseboatGeometry({ ...rect, form: 'hullbox', cabinShare: 0.8 }, origin)!;
+  const frame = houseboatFrame(rect, origin)!;
+  const waterline = box.tris.flatMap((t) => t.p).filter((p) => Math.abs(p[2] + 0.1) < 1e-9);
+  const us = waterline.map((p) => (p[0] - frame.cx) * frame.ux + (p[1] - frame.cy) * frame.uy);
+  const atTip = waterline.filter((_, i) => Math.abs(us[i] - Math.min(...us)) < 1e-6 || Math.abs(us[i] - Math.max(...us)) < 1e-6);
+  const across = atTip.map((p) => Math.abs((p[0] - frame.cx) * frame.vx + (p[1] - frame.cy) * frame.vy));
+  assert.ok(Math.max(...across) < 0.66 * frame.width / 2 + 1e-6, 'the hull narrows to the bow and transom');
+});
+
+// Houseboat plan G9: an ark's roof is flat unless OSM or the photo says otherwise (the
+// hash drew 45 % pitched or barrel roofs; the rectangle photo pass read 12 of 112 pitched).
+test('ark roofs: flat by default, gabled where read, OSM tag first', async () => {
+  const { houseboatReceipt } = await import('./houseboats.ts');
+  const origin = { lng: 4.9, lat: 52.37 };
+  const ark: Houseboat = { id: 'wtest-ark', ring: [[4.9, 52.37], [4.90025, 52.37], [4.90025, 52.37006], [4.9, 52.37006], [4.9, 52.37]] };
+  const sloped = (b: Houseboat) => houseboatGeometry(b, origin)!.tris.filter((t) => t.p.every((p) => p[2] > 2.5) && Math.abs(t.n[2]) > 0.2 && Math.abs(t.n[2]) < 0.98).length;
+  for (let k = 0; k < 40; k++) assert.equal(sloped({ ...ark, id: `wtest-ark-${k}` }), 0, 'no hashed pitched or barrel roof');
+  assert.equal(houseboatReceipt(ark).roof, 'default');
+  assert.ok(sloped({ ...ark, roofShape: 'gable' }) > 0, 'a gable read off the photo draws');
+  assert.equal(houseboatReceipt({ ...ark, roofShape: 'gable' }).roof, 'photo');
+  assert.equal(sloped({ ...ark, roofShape: 'gable', roof: 'flat' }), 0, "OSM's roof tag wins");
+  assert.ok(sloped({ ...ark, roof: 'round' }) > 0, 'roof=round keeps the barrel');
+});
+
+// Houseboat plan G2: an outline too big for one cabin box is a bare pontoon.
+test('oversize arks draw a bare pontoon', async () => {
+  const { houseboatReceipt, OVERSIZE_ARK_M2 } = await import('./houseboats.ts');
+  const origin = { lng: 4.9, lat: 52.37 };
+  const big: Houseboat = { id: 'wtest-big', ring: [[4.9, 52.37], [4.9005, 52.37], [4.9005, 52.37018], [4.9, 52.37018], [4.9, 52.37]] };
+  const f = houseboatFrame(big)!;
+  assert.ok(f.length * f.width > OVERSIZE_ARK_M2, `${(f.length * f.width).toFixed(0)} m²`);
+  assert.equal(houseboatReceipt(big).draw, 'pontoon');
+  assert.ok(houseboatGeometry(big, origin)!.tris.every((t) => t.p.every((p) => p[2] <= 0.5)), 'nothing stands on it');
+  assert.equal(houseboatReceipt({ ...big, form: 'barge' }).draw, 'barge', 'a big ship stays a ship');
+});
