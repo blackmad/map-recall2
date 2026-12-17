@@ -14,6 +14,7 @@
  *   SD_FRAMES=1 SD_QS='lightHier=1' SD_OUT=artifacts/shadow-depth/hier SD_OFF=1 PW_PORT=4392 \
  *     PW_CHROME=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome \
  *     npx playwright test tests/e2e/shadow-depth-frames.spec.ts --project=desktop --workers=1 --trace off
+ *   SD_INPAGE=0.7,0.85              also on-0.7.png, on-0.85.png: the rig's shadow depth changed in this load (pixel-exact)
  *   SD_PLACES=helmers SD_CAMS=fps   fewer frames (first check: do tier high and shadows draw here at all)
  *
  * The page asks for `tier=high&governor=0`: sun shadows only exist on the high and mid tiers, and a governor that
@@ -71,10 +72,27 @@ async function engineState(page: Page) {
   });
 }
 
-async function shot(page: Page, file: string): Promise<void> {
+type Cam = { pitch: number; bearing: number; zoom: number };
+const camNow = (page: Page): Promise<Cam> => page.evaluate(() => { const c = (window as any).canalRecallGame.vectorMap.camera; return { pitch: c.pitch(), bearing: c.bearing(), zoom: c.zoom() }; });
+const sameCam = (a: Cam, b: Cam) => Math.abs(a.pitch - b.pitch) < 0.05 && Math.abs(a.bearing - b.bearing) < 0.05 && Math.abs(a.zoom - b.zoom) < 0.005;
+
+/**
+ * Settle, then shoot. With `ref`, wait (up to 12 ticks) until the camera is back at that pose: a parked close chase
+ * camera swings between two pitches from one tick to the next (seen 2026-12-17 at every close pose), so the frames of
+ * one shot would otherwise not line up pixel for pixel. Returns the camera the frame was taken at.
+ */
+async function shot(page: Page, file: string, ref?: Cam): Promise<Cam> {
   await page.evaluate(() => { const vm = (window as any).canalRecallGame.vectorMap; for (let k = 0; k < 3; k++) (vm.settleTick ? vm.settleTick() : vm.host?.triggerRepaint?.()); });
   await page.waitForTimeout(1200);
+  let cam = await camNow(page);
+  for (let k = 0; ref && !sameCam(cam, ref) && k < 12; k++) {
+    await page.evaluate(() => { const vm = (window as any).canalRecallGame.vectorMap; vm.settleTick ? vm.settleTick() : vm.host?.triggerRepaint?.(); });
+    await page.waitForTimeout(400);
+    cam = await camNow(page);
+  }
+  if (ref && !sameCam(cam, ref)) console.warn(`${file}: camera did not return to the reference pose`, JSON.stringify({ cam, ref }));
   await page.screenshot({ path: file, type: 'png' });
+  return cam;
 }
 
 test('shadow depth: places x cameras under one light variant', async ({ page }, info) => {
@@ -100,11 +118,20 @@ test('shadow depth: places x cameras under one light variant', async ({ page }, 
       const settle = await settleForShot(page, `${place.id}-${cam}`, 240_000);
       await page.waitForTimeout(2000);
       const state = await engineState(page);
-      await shot(page, join(dir, 'on.png'));
+      const ref = await shot(page, join(dir, 'on.png'));
+      const cams: Record<string, Cam> = { on: ref };
+      // In-page shadow depths (SD_INPAGE=0.7,0.85): the same load, pose and world with the rig's shadow depth changed
+      // at run time (the shared frame copies rig.options.shadowIntensity into sun.shadow.intensity every main pass,
+      // which is why writing sun.shadow.intensity alone never showed). Pixel-exact against on.png.
+      for (const depth of (process.env.SD_INPAGE || '').split(',').filter(Boolean).map(Number)) {
+        const was = await page.evaluate(d => { const o = (window as any).canalRecallGame.vectorMap._sharedFrame.rig.options, w = o.shadowIntensity; o.shadowIntensity = d; return w; }, depth);
+        cams[`on-${depth}`] = await shot(page, join(dir, `on-${depth}.png`), ref);
+        await page.evaluate(w => { (window as any).canalRecallGame.vectorMap._sharedFrame.rig.options.shadowIntensity = w; }, was);
+      }
       if (process.env.SD_OFF || process.env.SD_BARE) {
         await page.evaluate(() => (window as any).canalRecallGame.vectorMap._sharedFrame.setShadows(false));
         await page.waitForTimeout(800);
-        await shot(page, join(dir, 'off.png'));
+        cams.off = await shot(page, join(dir, 'off.png'), ref);
         if (process.env.SD_BARE) {
           await page.evaluate(() => {
             const vm = (window as any).canalRecallGame.vectorMap;
@@ -112,7 +139,7 @@ test('shadow depth: places x cameras under one light variant', async ({ page }, 
             if (vm._signatureLandmarks) vm._signatureLandmarks.enabled = false;
           });
           await page.waitForTimeout(800);
-          await shot(page, join(dir, 'bare.png'));
+          cams.bare = await shot(page, join(dir, 'bare.png'), ref);
           await page.evaluate(() => {
             const vm = (window as any).canalRecallGame.vectorMap;
             vm._threeBuildings?.setVisible(true);
@@ -121,7 +148,7 @@ test('shadow depth: places x cameras under one light variant', async ({ page }, 
         }
         await page.evaluate(() => (window as any).canalRecallGame.vectorMap._sharedFrame.setShadows(true));
       }
-      writeFileSync(join(dir, 'engine.json'), JSON.stringify({ place, cam, flags: QS, settle, state }, null, 1));
+      writeFileSync(join(dir, 'engine.json'), JSON.stringify({ place, cam, flags: QS, settle, state, cams }, null, 1));
       console.log(place.id, cam, JSON.stringify({ tier: state.tier, shadows: state.shadows, settled: settle.settled, buildings: settle.buildings }));
     }
   }
