@@ -142,6 +142,7 @@ import {buildGerardDouSynagogue} from './gerard-dou-synagogue-builder';
 import {buildKeizersgrachtkerk} from './keizersgrachtkerk-builder';
 import {buildHouseboatMuseum} from './houseboat-museum-builder';
 import {isIconicHouseboat,buildIconicHouseboat} from './iconic-houseboats-builder';
+import {buildVocAmsterdam} from './voc-amsterdam-builder';
 import {buildPatheDeMunt} from './pathe-de-munt-builder';
 import {buildTheoThijssenMuseum} from './theo-thijssen-museum-builder';
 import {buildTortureMuseum} from './torture-museum-builder';
@@ -1923,6 +1924,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='squash-city')buildSquashCity(w,d,helpers);
     else if(id==='da-costakade-49')buildDaCostakade49(w,d,helpers);
     else if(isIconicHouseboat(id))buildIconicHouseboat(id,w,d,helpers);
+    else if(id==='voc-amsterdam')buildVocAmsterdam(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

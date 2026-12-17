@@ -1,5 +1,5 @@
 {
-  "toolchain": "b64454680941e69edfd5c1fd87b82bef712c47edf2e6d0dfcb0bbc8c5943d1cc",
+  "toolchain": "32bf54130053a4d0f1b54022723dbd5b8756894707dd486e40b9df0238dd4a42",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -864,6 +864,7 @@
     "victoriabad": "5dd3fb35c34ba314c5bcd8d54fd195707839f62c457cabb3cf76ef7c4080f2ee",
     "vijzelbank": "70914b769f7bbcc1d855499c00db19b062208fb0d4ce3d9a39659ec66c0334fb",
     "vinoly": "95ec3be87cbbc2dbfd98a3c44ec172f43c708d0f7b6a699e164ce0931e3d95d1",
+    "voc-amsterdam": "871c4e52e043274d3ca8b3f0f88f8b8eb86c33f989e18af3d96bdb4b8cd93145",
     "voc-kade-600": "96db1cdfdeffbd96e9d5ce1c2b28b1036bbcb208e1f5eb818717804377f0910e",
     "volewijkshof": "cb669d934f8c1cc8b7fecafb1ed33258124ea4c703b42b5f901f4765b6525572",
     "volkshotel": "4643324c1910c84ac46f5e0eb51ecebcc5e0cbd11e77b9de65d9b1fa73cd617b",

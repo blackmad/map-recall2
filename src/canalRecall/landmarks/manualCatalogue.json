@@ -292295,5 +292295,162 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original flat-colour 3D geometry on exact 25-vertex BAG footprint (CC0) and 159-surface 3DBAG LoD2.2 shell (CC BY 4.0) with Gemeente Amsterdam panorama facade proportions, profiled corrugated cladding, hipped café conservatory, crenellated 19th-century brick boilerhouse west gable, and 3D vector SquashCity rooftop channel-letter and squash-player logo (CC BY 4.0)."
     }
+  },
+  {
+    "id": "voc-amsterdam",
+    "name": "Amsterdam (VOC ship replica)",
+    "category": "landmark",
+    "landmarkId": "extract_landmarks_549496794",
+    "modelUrl": "./models/voc-amsterdam.glb",
+    "suppressOsmIds": [
+      "w324827054"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9142294,
+        52.372353
+      ],
+      "headingDegrees": 181.8,
+      "lengthMetres": 45.62,
+      "widthMetres": 11.46
+    },
+    "surveyed": {
+      "anchor": [
+        4.9142294,
+        52.372353
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Traced by eye from PDOK Luchtfoto 2026_orthoHR (WMS https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0, CC BY 4.0), 0.1 m/px crop centred 52.3724, 4.9142: hull outline at the main wale (widest), stem head and transom. Native east/south metres from centre."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "galleryView": {
+      "theta": 2.3,
+      "phi": 1.25
+    },
+    "materialOverrides": {
+      "copper": "#6e4632",
+      "blue": "#3f4954",
+      "gold": "#d6a940",
+      "red": "#a9352c",
+      "dark": "#26221f",
+      "concrete": "#8f8471",
+      "ochre": "#7d5a3a",
+      "slate": "#2e2a26",
+      "stone": "#e2d8c0",
+      "green": "#3f6058",
+      "glass": "#3d4c57",
+      "frame": "#ece6d6",
+      "brick": "#7a3a2c",
+      "greyBrick": "#221d1a"
+    },
+    "attribution": {
+      "title": "Amsterdam (VOC ship replica)",
+      "author": "Map Recall",
+      "sourceUrl": "https://nl.wikipedia.org/wiki/Amsterdam_(schip,_1990)",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free model of the 1990 replica East Indiaman at the Scheepvaartmuseum jetty: hull plan, stem, transom and mast stations traced from the PDOK 2026 aerial photo (CC BY 4.0); heights, paint bands, red-lidded gunports, stern windows, quarter galleries, lion figurehead, lateen mizzen and the crossed yards from Gemeente Amsterdam panoramas 2017-2025 (CC BY 4.0). Rigging simplified (shrouds, ratlines, stays, lifts; no running rigging). No imported mesh or photo pixels."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.9142397,
+            52.3725592
+          ],
+          [
+            4.9142662,
+            52.3725565
+          ],
+          [
+            4.9142956,
+            52.3725475
+          ],
+          [
+            4.9143133,
+            52.3725312
+          ],
+          [
+            4.9143207,
+            52.3725086
+          ],
+          [
+            4.9143207,
+            52.3724633
+          ],
+          [
+            4.9143192,
+            52.3723729
+          ],
+          [
+            4.9143118,
+            52.3722824
+          ],
+          [
+            4.9143059,
+            52.3722145
+          ],
+          [
+            4.9142956,
+            52.3721784
+          ],
+          [
+            4.9142839,
+            52.3721557
+          ],
+          [
+            4.9142441,
+            52.3721467
+          ],
+          [
+            4.9142,
+            52.3721467
+          ],
+          [
+            4.9141559,
+            52.3721521
+          ],
+          [
+            4.9141441,
+            52.3721693
+          ],
+          [
+            4.9141426,
+            52.3722145
+          ],
+          [
+            4.914147,
+            52.3722824
+          ],
+          [
+            4.9141559,
+            52.3723729
+          ],
+          [
+            4.9141632,
+            52.3724633
+          ],
+          [
+            4.9141735,
+            52.3725086
+          ],
+          [
+            4.9141838,
+            52.3725312
+          ],
+          [
+            4.9142074,
+            52.3725484
+          ],
+          [
+            4.9142397,
+            52.3725592
+          ]
+        ]
+      ]
+    }
   }
 ]
