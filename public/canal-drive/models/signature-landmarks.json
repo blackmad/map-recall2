@@ -333459,7 +333459,7 @@
         "max": [
           17.220422744750977,
           6.369999885559082,
-          10.407469749450684
+          10.173036575317383
         ]
       },
       "placement": {
@@ -333475,23 +333475,23 @@
       "extent": {
         "widthMetres": 34.473222732543945,
         "heightMetres": 6.369999885559082,
-        "depthMetres": 20.43435764312744,
-        "depthCoverage": 3.259068204645525
+        "depthMetres": 20.19992446899414,
+        "depthCoverage": 3.221678543699225
       },
-      "triangles": 15316,
-      "bytes": 237100,
+      "triangles": 15220,
+      "bytes": 237576,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d6632eeeb48629af",
+        "sourceHash": "6f82968a4cdfa9ba",
         "buildVersion": 2,
-        "bytes": 59860,
-        "triangles": 2416
+        "bytes": 59728,
+        "triangles": 2405
       },
       "lod2": {
-        "sourceHash": "d6632eeeb48629af",
+        "sourceHash": "6f82968a4cdfa9ba",
         "buildVersion": 6,
-        "bytes": 10096,
-        "triangles": 302
+        "bytes": 10000,
+        "triangles": 304
       }
     },
     "houseboat-svalbard": {
@@ -334213,7 +334213,7 @@
           -12.069293975830078
         ],
         "max": [
-          5.352365493774414,
+          4.9769368171691895,
           5.505000114440918,
           12.007864952087402
         ]
@@ -334231,23 +334231,23 @@
       "extent": {
         "widthMetres": 24.07715892791748,
         "heightMetres": 5.505000114440918,
-        "depthMetres": 10.177009105682373,
-        "depthCoverage": 1.597646641394407
+        "depthMetres": 9.801580429077148,
+        "depthCoverage": 1.5387096434971976
       },
-      "triangles": 15760,
-      "bytes": 239644,
+      "triangles": 14860,
+      "bytes": 230988,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4957fa3052df00a3",
+        "sourceHash": "219e35d7b2aa0425",
         "buildVersion": 2,
-        "bytes": 61312,
-        "triangles": 2377
+        "bytes": 58864,
+        "triangles": 2248
       },
       "lod2": {
-        "sourceHash": "4957fa3052df00a3",
+        "sourceHash": "219e35d7b2aa0425",
         "buildVersion": 6,
-        "bytes": 10376,
-        "triangles": 312
+        "bytes": 9932,
+        "triangles": 292
       }
     },
     "houseboat-najade": {
@@ -334393,7 +334393,7 @@
           -14.249344825744629
         ],
         "max": [
-          3.4996607303619385,
+          3.316166877746582,
           4.873511791229248,
           14.382217407226562
         ]
@@ -334411,23 +334411,23 @@
       "extent": {
         "widthMetres": 28.63156223297119,
         "heightMetres": 4.873511791229248,
-        "depthMetres": 7.1923534870147705,
-        "depthCoverage": 1.3831449013489943
+        "depthMetres": 7.008859634399414,
+        "depthCoverage": 1.3478576219998872
       },
-      "triangles": 14000,
-      "bytes": 222464,
+      "triangles": 13808,
+      "bytes": 219712,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "686e082a2f2ce68b",
+        "sourceHash": "a664e9f94fc37181",
         "buildVersion": 2,
-        "bytes": 54384,
-        "triangles": 2123
+        "bytes": 53680,
+        "triangles": 2084
       },
       "lod2": {
-        "sourceHash": "686e082a2f2ce68b",
+        "sourceHash": "a664e9f94fc37181",
         "buildVersion": 6,
-        "bytes": 10648,
-        "triangles": 274
+        "bytes": 11076,
+        "triangles": 276
       }
     },
     "houseboat-ark-van-amstel": {
@@ -334964,7 +334964,7 @@
         "gold": "#dfb13b",
         "green": "#53824b",
         "ochre": "#ad783e",
-        "copper": "#964a28"
+        "copper": "#84502f"
       },
       "attribution": {
         "title": "Nessy, The Boat (Amstelveld)",
@@ -335104,14 +335104,14 @@
       "buildingCategory": "houseboat",
       "bounds": {
         "min": [
-          -7.272158622741699,
+          -7.613673210144043,
           0,
-          -3.2319834232330322
+          -3.1410655975341797
         ],
         "max": [
-          7.246326446533203,
-          4.787199974060059,
-          3.2536656856536865
+          7.266449451446533,
+          3.799999952316284,
+          3.43705677986145
         ]
       },
       "placement": {
@@ -335125,25 +335125,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 14.518485069274902,
-        "heightMetres": 4.787199974060059,
-        "depthMetres": 6.485649108886719,
-        "depthCoverage": 2.2287453982428587
+        "widthMetres": 14.880122661590576,
+        "heightMetres": 3.799999952316284,
+        "depthMetres": 6.57812237739563,
+        "depthCoverage": 2.2605231537442028
       },
-      "triangles": 4300,
-      "bytes": 70464,
+      "triangles": 16110,
+      "bytes": 116344,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a1304bb3705a50ec",
+        "sourceHash": "f5fe0f8eb12c8e5d",
         "buildVersion": 2,
-        "bytes": 22216,
-        "triangles": 738
+        "bytes": 55284,
+        "triangles": 2530
       },
       "lod2": {
-        "sourceHash": "a1304bb3705a50ec",
+        "sourceHash": "f5fe0f8eb12c8e5d",
         "buildVersion": 6,
-        "bytes": 4528,
-        "triangles": 86
+        "bytes": 10380,
+        "triangles": 314
       }
     },
     "houseboat-waternet-office": {

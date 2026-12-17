@@ -11757,15 +11757,15 @@
   }
  },
  "houseboat-angeline": {
-  "sourceHash": "d6632eeeb48629af",
+  "sourceHash": "6f82968a4cdfa9ba",
   "buildVersion": 2,
-  "bytes": 59860,
-  "triangles": 2416,
+  "bytes": 59728,
+  "triangles": 2405,
   "lod2": {
-   "sourceHash": "d6632eeeb48629af",
+   "sourceHash": "6f82968a4cdfa9ba",
    "buildVersion": 6,
-   "bytes": 10096,
-   "triangles": 302
+   "bytes": 10000,
+   "triangles": 304
   }
  },
  "houseboat-svalbard": {
@@ -11793,27 +11793,27 @@
   }
  },
  "houseboat-doris": {
-  "sourceHash": "4957fa3052df00a3",
+  "sourceHash": "219e35d7b2aa0425",
   "buildVersion": 2,
-  "bytes": 61312,
-  "triangles": 2377,
+  "bytes": 58864,
+  "triangles": 2248,
   "lod2": {
-   "sourceHash": "4957fa3052df00a3",
+   "sourceHash": "219e35d7b2aa0425",
    "buildVersion": 6,
-   "bytes": 10376,
-   "triangles": 312
+   "bytes": 9932,
+   "triangles": 292
   }
  },
  "houseboat-najade": {
-  "sourceHash": "686e082a2f2ce68b",
+  "sourceHash": "a664e9f94fc37181",
   "buildVersion": 2,
-  "bytes": 54384,
-  "triangles": 2123,
+  "bytes": 53680,
+  "triangles": 2084,
   "lod2": {
-   "sourceHash": "686e082a2f2ce68b",
+   "sourceHash": "a664e9f94fc37181",
    "buildVersion": 6,
-   "bytes": 10648,
-   "triangles": 274
+   "bytes": 11076,
+   "triangles": 276
   }
  },
  "houseboat-ark-van-amstel": {
@@ -11853,15 +11853,15 @@
   }
  },
  "houseboat-nessy": {
-  "sourceHash": "a1304bb3705a50ec",
+  "sourceHash": "f5fe0f8eb12c8e5d",
   "buildVersion": 2,
-  "bytes": 22216,
-  "triangles": 738,
+  "bytes": 55284,
+  "triangles": 2530,
   "lod2": {
-   "sourceHash": "a1304bb3705a50ec",
+   "sourceHash": "f5fe0f8eb12c8e5d",
    "buildVersion": 6,
-   "bytes": 4528,
-   "triangles": 86
+   "bytes": 10380,
+   "triangles": 314
   }
  },
  "houseboat-waternet-office": {

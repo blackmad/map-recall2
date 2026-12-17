@@ -42,6 +42,9 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   dark (photo white), wavy south balcony bands drawn straight; koivistokade-24 pavilion roof edge not curved;
   stadsloket-nieuw-west curved stone wall (w05) and AVL curved w29 wall drawn straight; astoria upper side walls in front
   stone, probably brick; oba-bijlmerplein plinth stands forward of the slab.
+- **Houseboats** (P3): Mondrian's cabin overhangs its bow by ~0.14 m (same pattern `fitCabinInsideHull` fixed on
+  Najade, Doris, Angeline); `houseboat-kit.ts` `addBowWindlassAndAnchors` hangs straight anchor boxes into curved bows.
+  Nessy's skylight triangulates ~6 m ENE of OSM w268452907's centre: check whether that way is the neighbour boat.
 - **Pre-existing gate failures seen on origin/main** (not from this work): check:manual-landmarks stops on
   muziekgebouw-bimhuis's stale byte count (91,236 vs 77,680, from 54d696a7c) and then on textured GLBs
   (sportcity-haarlemmer-houttuinen, da-costakade-49, squash-city, olvg-west, olvg-oost, the astoria sign);

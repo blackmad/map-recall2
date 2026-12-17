@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Nessy rebuilt; iconic houseboat cabins kept inside the hull (2026-12-17)
+
+- David: "antigravity's modeling of Nessy was AWFUL" and "Najade and Doris both have rectangles cutting through the
+  hull". Nessy (`scripts/landmarks/nessy-builder.ts`) is now one 150 x 44 lofted Corten shell (hump ~3.8 m, pinched
+  waist, east lobe, glazed west hood, quay-side door seams, two portholes, two brushed panels, elliptical skylight) read
+  from 2023 and 2025 Amstelveld panoramas; the invented ribs, window boxes and roof clutter are gone. 4,300 → 16,110 tris.
+  Copper override browned to #84502f to match the photos. The canal side has no panorama after 2021 and is plain shell.
+  Open question: the skylight triangulates ~6 m ENE of OSM w268452907's centre; that way may be the neighbouring boat.
+- The rectangles: `buildIconicHouseboat` placed a straight cabin box on a hull that narrows to the bow, so the cabin's
+  front corners stood 0.15 m (Najade), 0.24 m (Doris) and 0.47 m (Angeline) past the bulwark. `fitCabinInsideHull`
+  shortens the cabin from the overhanging end (18 cm clearance, stops aft of the windlass); boats that already fit are
+  unchanged (tested in `iconic-houseboats-builder.test.ts`). Same pattern, not fixed: Mondrian (~0.14 m), and the kit's
+  straight anchor boxes on curved bows (`addBowWindlassAndAnchors`).
+
 ## Low-poly Antigravity landmarks upgraded: 12 rebuilt, 14 facade-passed (2026-12-17)
 
 - Why: the 65 bespoke models Antigravity added on 13-14 December (commits with no Claude trailer, an inference) had a
