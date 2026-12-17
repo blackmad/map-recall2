@@ -3329,12 +3329,12 @@
    "sourceUrl": "https://dominicusamsterdam.nl/gebouw-en-historie/",
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-   "modifications": "Refreshed bespoke Neo-Gothic Cuypers church on exact 114-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0): 6-bay Spuistraat and Korte Korsjespoortsteeg side aisles with stepped brick buttresses, stone pinnacles, pointed-arch tracery windows, central triangular-gablet Gothic portal, clerestory, steep pitched slate nave roof, twin NE chapels, and unfinished 28.6 m SW octagonal tower."
+   "modifications": "Refreshed bespoke Neo-Gothic Cuypers church on exact 114-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0): Spuistraat aisle of seven bays on the BAG buttress grid with an openwork balustrade, a gableted portal and the south transept face (tall tracery window, crenellated top, corner pinnacles), six-bay Korte Korsjespoortsteeg aisle, stepped brick buttresses, stone pinnacles, pointed-arch windows, clerestory, steep pitched slate nave roof, twin NE chapels, and unfinished 28.6 m SW octagonal tower."
   },
   "heightMetres": 31.35,
   "bagYear": 1886,
   "materialOverrides": {
-   "brick": "#7d6d60",
+   "brick": "#867c74",
    "stone": "#c9c0ad",
    "slate": "#3c434a",
    "concrete": "#8f908b",
