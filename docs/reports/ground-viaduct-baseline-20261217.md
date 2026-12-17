@@ -9,8 +9,10 @@ Files:
 
 - `docs/reports/ground-audit-baseline-20261217.json`: the compact audit summary (city and ride-priority totals, causes,
   the ranked cells, every cell in one line, where each named place ranks). Full output:
-  `artifacts/ground-audit/baseline.json` (tracked since G0, replaced here: it was the 2026-11-10 baseline; the
-  `--named` gate reads it) and the gitignored `part0-3.json` (`audit-ground.ts --city --shard=i/4`, then `--merge`).
+  `artifacts/ground-audit/baseline-20261217.json` (force-added; `--merge` writes `baseline.json`, renamed afterwards)
+  and the gitignored `part0-3.json` (`audit-ground.ts --city --shard=i/4`, then `--merge`). The tracked
+  `artifacts/ground-audit/baseline.json` stays the 2026-11-10 G0 baseline (34e809901), which `audit-ground.ts --named`
+  reads; the "previous" totals below are from it.
 - `docs/reports/viaduct-census-top100-20261217.json`: the top 100 viaducts with their worst crossings, counts per class.
   Every row (2,100): `artifacts/ground-audit/viaduct-census.json` (gitignored).
 - `scripts/own-ground/viaduct-census.ts` (the census), `scripts/own-ground/audit-summary.ts` (the summary).
@@ -20,8 +22,8 @@ Files:
 Reproduce:
 
     node --import tsx scripts/own-ground/audit-ground.ts --city --shard=0/4 --out artifacts/ground-audit   # … 1/4, 2/4, 3/4 in parallel (~25 min)
-    node --import tsx scripts/own-ground/audit-ground.ts --merge --out artifacts/ground-audit
-    node --import tsx scripts/own-ground/audit-summary.ts --prev <2026-11-10 baseline.json> --out docs/reports/ground-audit-baseline-20261217.json
+    node --import tsx scripts/own-ground/audit-ground.ts --merge --out <dir>                            # then rename <dir>/baseline.json to baseline-20261217.json
+    node --import tsx scripts/own-ground/audit-summary.ts --baseline artifacts/ground-audit/baseline-20261217.json --prev artifacts/ground-audit/baseline.json --out docs/reports/ground-audit-baseline-20261217.json
     node --import tsx scripts/own-ground/viaduct-census.ts --shard=0/4 --queue <queue-all.json>          # … 1/4 .. 3/4 in parallel (~25 min)
     node --import tsx scripts/own-ground/viaduct-census.ts --merge
     node --import tsx scripts/own-ground/check-ground-spots.ts --feedback-only                         # the queue's places alone (~3 min)
@@ -261,7 +263,9 @@ the feedback place's note ids within reach):
 
 Queue pulled 2026-12-17 (679 notes: 191 open, 98 in progress, 24 deferred, 366 resolved; no status changed). Every
 open, in-progress or deferred note was read with its screenshot; the ground, pavement and viaduct ones are 42 notes in
-27 places, `FEEDBACK_GROUND_SPOTS` in `src/canalRecall/ownGround/groundRegressions.ts`. Position: the note's view centre
+27 places, `FEEDBACK_GROUND_SPOTS` in `src/canalRecall/ownGround/groundRegressions.ts`. A follow-up from the screenshot
+triage lane added 13 more notes (bridges over water, rails, a plinth, a shadow) as 12 more places, at the triage's
+coordinates: 39 places, 55 notes (below, "Owned elsewhere"). Position: the note's view centre
 (`context.mapCenter`, about 20 m ahead of the rider), except c57c04bc (an aerial view whose centre is over the IJ: the
 rider's position, Houthavens).
 
@@ -302,13 +306,25 @@ best viaduct row naming the place.
 | rembrandtplein-green-patches | ground | 53b04137 | 1,550 | 36 | 1101 | 1950 | – |
 | de-ruijterkade-west | ground | f6a26c49 | 4,934 | 661 | 189 | 51 | 6 |
 | ijdok-texture-fighting | ground | fc427560 | 289 | 5011 | 8535 | 5202 | – |
+| jacob-van-lennepkade-bridge | bridge | fd835ca9 | owned | 4581 | 3010 | 448 | – |
+| trapjesbrug-lijnbaansgracht | bridge | 3522b91a 70271a7e | owned | 4981 | 2250 | 757 | – |
+| bullebakssluis-bloemgracht | bridge | d569ddf6 | owned | 244 | 1769 | 335 | – |
+| rosa-overbeekbrug | bridge | f13db3ca | owned | 3804 | 4502 | 1422 | – |
+| wiborgeiland-truss-bridge | bridge | e9b18f19 | owned | 983 | 8109 | 475 | – |
+| blauwbrug-amstel-lattice | bridge | 38c3e49c | owned | 873 | 1154 | 283 | – |
+| hogesluis-amstel-pier | bridge | 55185e2d | owned | 1655 | 702 | 158 | – |
+| van-diemenstraat-plinth | ground | 707193ab | owned | 13631 | 5054 | 3415 | – |
+| frederik-hendrikplantsoen-rails | rails | e60afc55 | owned | 507 | 906 | 456 | – |
+| kinkerstraat-bridge-rails | rails | df3df7f5 | owned | 192 | 2506 | 1930 | – |
+| brederodestraat-klinker | road | 3802ecd9 | owned | 7736 | 4040 | 7831 | – |
+| nieuwe-hoogstraat-shadow | render | 4d29f506 | owned | 1810 | 2665 | 1471 | – |
 
 What the screenshots show, by place group:
 
-- **Haarlemmer Houttuinen rail viaduct** (10 notes, 2026-12-12/14): the pavement crumples up into the deck end under
-  the viaduct (ceee65cd, eae7797a, d78b9d53), the deck overhead in strips with gaps and a floating grey strip
-  (895cd86f, b5131096, 2726e964), a wall where the cycle path runs into the deck (8dcca1ef, 76b10d46), and blue water
-  drawn under the viaduct where the street is (1ac67000, 9a94f2dd "why can I see through?"). Census rank 1: the
+- **Haarlemmer Houttuinen rail viaduct** (10 notes, 2026-12-12/14). The place entry's `parts` name the groups:
+  **the Eenhoornsluis deck** (1ac67000, 8dcca1ef, 9a94f2dd, 76b10d46): renders as water, a wall across the approach,
+  see-through; **viaduct deck gaps** (2726e964, 895cd86f): gaps between the deck's strips overhead; a floating grey
+  strip (b5131096); and the pavement crumpled up into the deck end (ceee65cd, eae7797a, d78b9d53). Census rank 1: the
   Haarlemmer Houttuinen bridge way (cycle, inferred deck, OSM w445997919 +4) has the street under lifted or missing by
   4.4 m and a 1.8 m end step; the rail viaduct itself (rank 11) a 1.5 m step at its west end.
 - **Tussen de Bogen** (96773f34): the same viaduct further west; water under the arches, gaps in the deck.
@@ -328,19 +344,43 @@ What the screenshots show, by place group:
   (Rembrandtplein green patches), f6a26c49 (De Ruijterkade west: census rank 6, a footway on a 3.8 m saddle), fc427560
   (IJdok texture fighting), 9749f3b9 + 7f9ec75c + d3d4d950 (Buiten Oranjestraat junction flashing and overlap).
 
+**Owned elsewhere** (the triage follow-up; table rows marked `owned`). Their defects are a floating structure, a
+railing, rails, a plinth or a shadow, which the shard reading does not express, so no measure is invented: each place
+has `shardM2: 0` and an `owner` naming the check that should pin it, and `check-ground-spots.ts` prints it `open` with
+its reading and the owner, never failing on it.
+
+| place | notes | what | owner |
+|---|---|---|---|
+| jacob-van-lennepkade-bridge | fd835ca9 | grey deck floats above and overhangs the red arch, stubs into the quay walls | bridge kit: `bridge-census.ts` floating ends, `bridge-feedback-pins.ts` |
+| trapjesbrug-lijnbaansgracht | 3522b91a, 70271a7e | water gap between quay wall and ramp; grey diagonal seam across the brick deck | quay faces at the bridge opening (`wetFaces`), deck top material (`coveredTop`) |
+| bullebakssluis-bloemgracht | d569ddf6 | dark slot between parapet and quay | bridge kit parapet against the quay (`bridge-feedback-pins.ts`) |
+| rosa-overbeekbrug | f13db3ca | railing runs diagonally out over the water, gap at the stone end | `npm run check:bridge-railings` (`audit-bridge-railings.ts`) |
+| wiborgeiland-truss-bridge | e9b18f19 | steel truss deck floats high over the far bank | deck ends: `bridge-census.ts` floating ends, `probe-deck-ends.ts` |
+| blauwbrug-amstel-lattice | 38c3e49c | white beam lattice floats over the cycle path | bridge structure placement (bridge kit, movable-frame and bespoke-bridge pins) |
+| hogesluis-amstel-pier | 55185e2d | grey outline and a lone plank in the river: a pier footprint without its deck | `piers.ts` / `piers.test.ts` |
+| van-diemenstraat-plinth | 707193ab | pavement above the plinth, basement windows half buried | `reliefRegressions.ts` `PENDING_BASE_SPOTS`, `check-ground-cells.ts` |
+| frederik-hendrikplantsoen-rails | e60afc55 | tram rails stop dead in the asphalt | `npm run check:rail-joins`, `railRegressions.ts` |
+| kinkerstraat-bridge-rails | df3df7f5 | dozens of tram rails criss-cross the deck | `npm run check:rail-street`, `railCentre.ts` |
+| brederodestraat-klinker | 3802ecd9 | multicoloured herringbone klinker (style question, low) | road surface material (`roadSurfaces.ts`) |
+| nieuwe-hoogstraat-shadow | 4d29f506 | shadow acne on the kerb crawls as the rider moves | renderer shadow bias (a browser frame check, not the ground mesh) |
+
+Census: none of these carries a census row. The census counts dry decks only (>= 6 m dry, at least half dry); these
+bridges span water (the Wiborgeiland truss reaches the bank but is not half dry), and no dry chain lies within any
+place's radius + 50 m (the nearest worst-defect points are 137-345 m away). The census was re-run with the places in
+(4 shards, `--merge`): the top 100 and every rank are unchanged, and `feedbackRanks` in the top-100 JSON now lists the
+bridge places with `best: null`.
+
 Read and left out (not ground; for their own lanes): 35876a31 "random white box", 68427cca, efe909ed, df2059f4, fee44c49
 (fronts and buildings around the Haarlemmer Houttuinen, part of the 18 notes there), 9a61e03a and c75f2445 (flicker on a
-facade, Oudezijds Voorburgwal), 977fdcbd (lines on the Radarweg: road paint), df3df7f5 and e60afc55 (tram rails on the
-Kinkerstraat and Frederik Hendrikplantsoen), fd835ca9 (a canal bridge's kit at the Jacob van Lennepkade), 3802ecd9 (the
-paving type), d569ddf6, 3522b91a, f13db3ca (gaps in bridge railings), 218082f3 and 36bb3f52 (routing), be2293bc (the
-Kinkerstraat fronts).
+facade, Oudezijds Voorburgwal), 977fdcbd (lines on the Radarweg: road paint), 218082f3 and 36bb3f52 (routing), be2293bc
+(the Kinkerstraat fronts).
 
 ## 5. Checks
 
 - `npm run lint`: green.
 - `npm run test:own-ground`: 503 tests, 502 pass, 1 skipped, 0 fail.
-- `npm run check:ground-spots`: every G0, R2, front, quay and new feedback pin passes, and all 27 feedback places report
-  `open` at their reading. **One failure, not from this lane**: `Korte Prinsengracht east quay at the Haarlemmer
+- `npm run check:ground-spots`: every G0, R2, front, quay and new feedback pin passes, and all 39 feedback places report
+  `open` (27 at their reading, 12 owned elsewhere). **One failure, not from this lane**: `Korte Prinsengracht east quay at the Haarlemmer
   Houttuinen (434f9ae2): without kerbLevels 1.03 m (>= 3, the pin is live)` in `bridge-feedback-pins.ts`: with the fix
   on, the kerb is fine (1.05 m <= 1.3); the "pin is live" half no longer reproduces the bug with `kerbLevels: false`,
   so something else on main now keeps the kerb down. The code path is untouched by this branch.
@@ -358,5 +398,5 @@ Kinkerstraat fronts).
 4. **"Street under lifted or missing"** merges two cases the mesh cannot tell apart from a point query (the street
    drawn on the deck's level, or nothing but the deck drawn there): 102 viaducts. The top ones (Amsterdamse Baan,
    Westrandweg, Gaasperdammerweg, Gooiseweg, A10 West motorway decks) want a look in the game before work is planned.
-5. **Notes**: no status changed. The 42 notes could be marked in progress against this lane's places, the integrator's
+5. **Notes**: no status changed. The 55 notes could be marked in progress against this lane's places, the integrator's
    call.

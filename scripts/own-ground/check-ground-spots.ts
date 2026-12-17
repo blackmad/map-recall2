@@ -74,6 +74,7 @@ async function feedbackPlaces(store: GroundStore): Promise<void> {
     for (const s of spots) {
       const d = audit.windows[s.id].d, cap = s.shardM2 * SLACK;
       const line = `${s.id} [${s.notes.join(' ')}]: shard ${d.shardM2.toFixed(0)} m2 within ${s.r} m (poke ${d.pokeM2.toFixed(0)}, > 5 cm ${d.pokeSevereM2.toFixed(0)}, z-fight ${d.zfightM2.toFixed(0)}, crack ${d.crackM2.toFixed(0)}, float ${d.floatM2.toFixed(0)}, thin ${d.thinM2.toFixed(0)})`;
+      if (s.owner) { console.log(`open ${line} (the shard reading is not this defect's measure; owner: ${s.owner})`); continue; }
       if (s.shardM2 <= 0) { console.log(`open ${line} (no reading recorded)`); continue; }
       if (d.shardM2 > cap) check(false, `${line} <= ${cap.toFixed(0)} (the open defect grew)`);
       else console.log(`open ${line}, reading ${s.shardM2}${d.shardM2 < s.shardM2 * 0.8 ? ' (20 % better: lower shardM2)' : ''}`);
