@@ -3,7 +3,7 @@ import { hotelPlainSkips } from './hotelFront.js';
 import { specFitOn } from './storefrontSpecFit.js';
 import { groundFloorOf, groundFloorOn } from './groundFloor/extract.js';
 import { paintedFrontWall } from './look/paintedFrontsWall.ts';
-import { BLOCK_RUN_ACCENT, shopHostOn } from './groundFloor/synth.js';
+import { BLOCK_RUN_ACCENT, hostPuiOn, shopHostOn } from './groundFloor/synth.js';
 import { logoFor, retailLogoLayer } from './retailLogos.js';
 import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, goods2Base, retailBrandOn, retailRealOn, shopRoomBase } from './retailPages.js';
 import { retailIndie2On } from './retailIndie2.js';
@@ -446,11 +446,11 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // Lane r25-h (spanDoors.ts; the decorator stamps these only with `?spanDoors` / `?spanEven` on).
       ...(isSpan(p.shopSpan) && Array.isArray(p.shopSpanDoor) && isSpan(p.shopSpanDoor.slice(0, 4)) ? { spanDoor: { at: p.shopSpanDoor.slice(0, 4) as [number, number, number, number], ...(typeof p.shopSpanDoor[4] === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopSpanDoor[4]) ? { hex: p.shopSpanDoor[4] } : {}) } } : {}),
       ...(isSpan(p.shopSpan) && typeof p.shopSpanGround === 'number' && p.shopSpanGround > 0 ? { spanGround: p.shopSpanGround } : {}),
-      // Lane shop-host-fit (`?shopHost=1`): the pand's measured pui paint for its host front even when it reads dark or the
+      // Lane shop-host-fit (`?hostPui=1`): the pand's measured pui paint for its host front even when it reads dark or the
       // shop is a chain (the template path keeps neither: a chain draws its brand, a dark read the dark default).
-      ...(puiPaint && shopHostOn() ? { measuredPaint: puiPaint } : {}),
-      // Lane shop-host-fit (`?shopHost=1`, shopfronts.ts stamps nothing without it): one unit per business on the pand.
-      ...(Array.isArray(p.shopUnits) && !isSpan(p.shopSpan) ? { units: (p.shopUnits as unknown[]).flatMap(u => Array.isArray(u) && typeof u[0] === 'string' && isSpan(u.slice(1, 5)) ? [{ template: u[0] as RetailTemplate, s: u.slice(1, 5) as [number, number, number, number], ...(typeof u[5] === 'string' && u[5] ? { word: u[5] } : {}), ...(u[6] === 1 ? { beside: true } : {}), ...(chainUnitsOn() && !shopHostOn() ? unitChainLogo(u[0] as string, id) : {}) }] : []) } : {}),
+      ...(puiPaint && hostPuiOn() ? { measuredPaint: puiPaint } : {}),
+      // Lane shop-host-fit (shopfronts.ts stamps them on a multi-unit pand; `?hostPui=1` on every pand): one unit per business.
+      ...(Array.isArray(p.shopUnits) && !isSpan(p.shopSpan) ? { units: (p.shopUnits as unknown[]).flatMap(u => Array.isArray(u) && typeof u[0] === 'string' && isSpan(u.slice(1, 5)) ? [{ template: u[0] as RetailTemplate, s: u.slice(1, 5) as [number, number, number, number], ...(typeof u[5] === 'string' && u[5] ? { word: u[5] } : {}), ...(u[6] === 1 ? { beside: true } : {}), ...((chainUnitsOn() || shopHostOn()) && !hostPuiOn() ? unitChainLogo(u[0] as string, id) : {}) }] : []) } : {}),
       ...(isSpan(p.shopSpan) && !retailChain?.frame && typeof p.shopSpanFrame === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopSpanFrame) ? { frameHex: p.shopSpanFrame } : {}) };
     // Lane ground-floor (`?groundFloor=1`): the building's own ground floor, the shop in its openings.
     const gf = groundFloorOn() ? groundFloorOf(p.groundFloor) : undefined;
