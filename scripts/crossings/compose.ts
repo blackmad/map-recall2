@@ -23,6 +23,7 @@ export const HELP = `crossings:compose — build data/crossings/<area>.json from
 Input:  data/crossings/review/<area>.json  { area, description, reviewer, on, records: Decision[] }
         Decision: { id, label, kind, drafts: [draft ids], decks? (replace the drafts' decks), abutments?, at?, zone? (replaces the merged zone), zoneExtra? (polygon added),
                     portals?, game?, heights? (overrides), carries? ({draftId: carries}), verdict, notes, disagreements? }
+        verdict 'draft': written to the register unreviewed (out of the runtime), the notes saying what is unconfirmed.
 Output: data/crossings/<area>.json (validated; exit 1 on an invalid record), then data/crossings/runtime.json: the
         compact extract the game reads (crossings.ts runtimeOf over every area in crossingFiles.ts RUNTIME_AREAS).`;
 
@@ -47,7 +48,8 @@ interface Decision {
   carries?: Record<string, CrossingRecord['plan']['decks'][number]['carries']>;
   /** Replace the drafts' deck polygons (a draft's cluster can include its abutment bodies), and the abutments. */
   decks?: CrossingRecord['plan']['decks']; abutments?: NonNullable<CrossingRecord['plan']['abutments']>;
-  verdict: 'confirmed' | 'corrected'; notes: string; disagreements?: string[]; binds?: Partial<CrossingRecord['binds']>; sources?: string[];
+  /** 'draft': checked but not confirmed (the notes say why); the record stays unreviewed and out of the runtime. */
+  verdict: 'confirmed' | 'corrected' | 'draft'; notes: string; disagreements?: string[]; binds?: Partial<CrossingRecord['binds']>; sources?: string[];
 }
 interface ReviewFile { area: string; description: string; reviewer: string; on: string; records: Decision[] }
 
@@ -131,7 +133,7 @@ async function main(): Promise<void> {
         notes: d.notes,
       },
       ...((d.disagreements ?? from.flatMap(r => r.disagreements ?? [])).length ? { disagreements: d.disagreements ?? from.flatMap(r => r.disagreements ?? []) } : {}),
-      reviewed: seen ? { by: review.reviewer, on: review.on, verdict: d.verdict } : null,
+      reviewed: seen && d.verdict !== 'draft' ? { by: review.reviewer, on: review.on, verdict: d.verdict } : null,
     };
     out.push(rec);
   }
