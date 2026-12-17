@@ -83,7 +83,9 @@ for (const debug of [true, false]) test(`world-v1 resident set equals the defaul
       // The drawn footprint is the same; a row wall slab (houseLine/rowFront.ts) is the one feature whose FOOT is its
       // styled slab rather than the tile's footprint (scripts/world/pipeline.ts loadTile).
       assert.ok(sameValue(y.styled[i].geometry, x.styled[i].geometry), `${key}#${i} drawn geometry`);
-      assert.ok(sameValue(y.raw[i].geometry, isRowWallSlab(x.styled[i]) ? x.styled[i].geometry : f.geometry), `${key}#${i} geometry`);
+      // So is a buurt-kit front (`rowFront`, frontKit.ts straightenFeature): the runtime draws its straightened ring (De Baarsjes kit, 2026-12-13).
+      const footIsStyled = isRowWallSlab(x.styled[i]) || !!x.styled[i].properties?.rowFront;
+      assert.ok(sameValue(y.raw[i].geometry, footIsStyled ? x.styled[i].geometry : f.geometry), `${key}#${i} geometry`);
       if (debug) assert.ok(sameValue(y.raw[i].properties, f.properties), `${key}#${i} raw ${f.properties.id}`);
       else assert.equal(y.styled[i], y.raw[i], `${key}#${i}: a runtime cell's feature is its own styled copy`);
       assert.ok(sameValue(y.styled[i].properties, x.styled[i].properties), `${key}#${i} styled ${f.properties.id}`);
