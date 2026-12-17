@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Far walls keep their storeys instead of going flat (2026-12-17)
+
+- David's screenshot: down a long street some far buildings were flat pale slabs and others still had windows. Cause:
+  the facade far tier (`roofTier.ts` FACADE_TIER_GLSL) swaps a cell for its one mean colour (last mip) once its pixel
+  footprint passes `cellTier` texels per pixel on the major axis. A street wall seen along the street is a thin strip
+  whose footprint along the wall is huge, so it flattened from ~80-100 m (sooner when the tier or governor lowers the
+  pixel ratio: the rates scale with it), while walls facing the eye at the same distance kept their windows. The mean
+  of a window-heavy bay (brick, white frames, pale glass) is a pale pink-grey, hence "flat grey".
+  `?cellDebug=rho` at `brederode-25-wsw` shows the magenta band exactly where the frame went flat.
+- Fix (`?farRows=0` off, on by default everywhere): the far sample averages the cell across u only, eight taps an
+  eighth of a repeat apart at the mip where a texel is an eighth of the cell (or coarser where the pixel's vertical
+  footprint is). The along-the-wall window pitch that aliased (R3-D #233) is removed exactly as before; window bands,
+  brick spandrels, sills and plinths stay as rows. Only far pixels pay the taps (16 extra fetches); the near field
+  and the off program text are unchanged (tested in `roofTier.test.ts`). Frames: `street-depth.spec.ts` at
+  `brederode-25-wsw` and `kinkerstraat-1903`, tier low and tier high at DPR 2, `farRows=0` against default.
+- Not changed: far prisms (SHL1, no UVs) beyond the baked cells still draw one flat tint per building; GPU cost not
+  measured on real hardware (headless is software GL).
+
 ## CI on main: stale bundles and a freshness check (2026-12-17)
 
 - 15 committed bundles no longer matched their sources, among them building-tiles and own-ground game/worker, whose
