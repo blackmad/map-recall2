@@ -2,9 +2,9 @@
   "vlaardingenlaan-a10-underpass": "clearance 0.03 m at 5 of 15 crossings: under the slip 7381743 (hole window s 8.9-45.8 is there) the survey has only the deck's polygon, no ground-level Vlaardingenlaan, so nothing is drawn under the deck at the crossing (the ground under decks is G2c's) (lane viaduct-decks-20261217 round 2)",
   "sloterdijk-carrascoplein": "clearance 0.00 m at 11 of 87 crossings: the rail decks over the bus station's busways (ballast at the busway's level, railSpans) and deck-end step 4.31 m at 4.837782,52.387773: the step line runs straight past the bend at the west end of 353497752 and crosses a deck's side (drawn by the next cell)",
   "sloterdijk-radarweg-orlyplein-over-rail": "clearance 0.14 m at 16 of 23 crossings, deck-end steps to 0.13 m, 18 deck-level road samples at ground: the footways under the Orlyplein (station passage) have no ground-level survey under the square's deck polygons, nothing is drawn under it; the steps are where the square's footway decks meet the Radarweg's",
-  "henk-sneevlietweg-a10-junction": "clearance 0.03 m (the A10 7381798 under 200183552: the survey has only the deck polygon there) and 1.42 m (slip 1270857684 under 32011116)",
   "vlaardingenlaan-a10-west-slip": "clearance 0.03 m at 1 of 5 crossings: footway 1423103848 under 7381747, as vlaardingenlaan-a10-underpass (no ground-level survey under the deck)",
   "a10-coen-junction-over-rail": "no heights.streetUnder in the record: the saddle cannot be measured (record needs a street level)",
   "a10-changiweg-over-rail": "3 deck-level road samples at ground (4.844694,52.389115-52.389151): a 3 m strip of deck-level asphalt in the gore east of 491592281, past its survey edge walk and nearer the ramp 807800750's deck, whose walk stops at the ground-level gore first",
-  "solitudolaan-rail": "no heights.streetUnder in the record: the saddle cannot be measured (record needs a street level)"
+  "solitudolaan-rail": "no heights.streetUnder in the record: the saddle cannot be measured (record needs a street level)",
+  "auto-rail-2133-438": "clearance 2.35, 2.24 m < 2.5 at 2 of 25 crossings once the round-2 cap taper is on (it passed the records lane check before the taper landed); the records lane re-checks it with streetsUnder (integrator 2026-12-17)"
 }
