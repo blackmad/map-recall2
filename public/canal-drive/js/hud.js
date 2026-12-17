@@ -178,9 +178,9 @@ class HUD {
 
   /** Where you are going: arrow, name, distance, one row. The arrow used to
    *  have a card of its own beside this one, showing the same distance twice. */
-  drawDestination(ctx, name, distancePx, expectedNovelty = null, arrowAngle = null) {
+  drawDestination(ctx, name, distancePx, expectedNovelty = null, arrowAngle = null, distanceText = null) {
     const surface = window.CanalRecallUi.hudSurface;
-    const distance = this._destinationDistance(distancePx);
+    const distance = distanceText || this._destinationDistance(distancePx);
     const rect = this._rect('destination', { x: CANVAS_W - 350, y: 15, width: 335, height: 48 });
     this.paperCard(ctx, rect);
     const compact = rect.height < 44;
@@ -400,7 +400,7 @@ class HUD {
     let y = rect.y + pad + 15;
     let headlineRight = right;
     if (destination) {
-      const distance = this._destinationDistance(destination.distancePx);
+      const distance = destination.distanceText || this._destinationDistance(destination.distancePx);
       ctx.font = this._font(700, 13, surface.fontMono);
       ctx.fillStyle = surface.accent;
       ctx.textAlign = 'right';

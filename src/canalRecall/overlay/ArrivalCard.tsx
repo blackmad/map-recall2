@@ -32,12 +32,12 @@ export function ArrivalCard({
   const hasDetails = !!(details.ribbon || details.run || details.visit || details.knowledge.length || details.best || details.settings);
   return (
     <div className={`arrival-scrim${compact ? ' compact' : ''}`}>
-      <section id="arrival-card" className="arrival-card" aria-live="polite" aria-label={model.header}>
+      <section id="arrival-card" className={`arrival-card${model.variant ? ` ${model.variant}` : ''}`} aria-live="polite" aria-label={model.header}>
         <div className="arrival-kicker">{model.header}</div>
         <h2 className="arrival-place enamel-plaque enamel-framed">{model.place}</h2>
-        <div className="arrival-from-to">{model.fromTo}</div>
+        {model.fromTo ? <div className="arrival-from-to">{model.fromTo}</div> : null}
 
-        <div className="arrival-reward">
+        {model.variant === 'delivery' && !model.signs.length && !model.ink ? null : <div className="arrival-reward">
           <div className="arrival-signs">
             <div className="arrival-label">{t('arrival.signsEarned')}</div>
             {model.signs.length ? (
@@ -46,7 +46,7 @@ export function ArrivalCard({
                 {model.moreSigns > 0 ? <span className="arrival-more">+{model.moreSigns}</span> : null}
               </div>
             ) : (
-              <p className="arrival-none">{t('arrival.noSigns')}</p>
+              <p className="arrival-none">{t(model.variant === 'delivery' ? 'delivery.noSigns' : 'arrival.noSigns')}</p>
             )}
           </div>
           {model.ink ? (
@@ -63,7 +63,7 @@ export function ArrivalCard({
               <circle cx={model.ink.end.x} cy={model.ink.end.y} r={5} className="arrival-ink-end" />
             </svg>
           ) : null}
-        </div>
+        </div>}
 
         {model.story ? (
           <div className="arrival-story">
@@ -82,11 +82,13 @@ export function ArrivalCard({
           </div>
         ) : null}
 
-        <div className="arrival-numbers">
-          {model.numbers.split('  ·  ').map((part, index) => (
-            <span key={index}>{index ? '  ·  ' : ''}<span className="arrival-number">{part}</span></span>
-          ))}
-        </div>
+        {model.numbers ? (
+          <div className="arrival-numbers">
+            {model.numbers.split('  ·  ').map((part, index) => (
+              <span key={index}>{index ? '  ·  ' : ''}<span className="arrival-number">{part}</span></span>
+            ))}
+          </div>
+        ) : null}
 
         {hasDetails ? (
           <div className={`arrival-details${open ? ' open' : ''}`}>

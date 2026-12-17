@@ -222,3 +222,68 @@
   font: 600 13px/1 system-ui, sans-serif;
   color: var(--day-ink, #1f1c17);
 }
+
+/* The delivery round (game/deliveryRuntime.ts): the ticket's orders are a list of addresses, the nearest in copper. */
+.arrival-scrim:has(.arrival-card.delivery) { background: rgba(28, 24, 18, .34); }
+.arrival-card.delivery .arrival-actions { flex-direction: column; align-items: stretch; }
+.arrival-card.delivery .arrival-action {
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  min-height: 44px;
+  padding: 8px 14px;
+  font: 650 15px/1.25 system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.arrival-card.delivery .arrival-action.primary.enamel-start { font: 700 16px/1.25 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.arrival-card.delivery .arrival-action[data-arrival-action="delivery:end"] {
+  align-self: flex-end; justify-content: center; min-height: 36px; padding: 0 12px; font-size: 13px; order: 9;
+}
+.compact .arrival-card.delivery .arrival-action { flex: 0 0 auto; }
+
+/* The help strip while an order is ridden: under the destination readout on a desktop, under the plaque on a phone. */
+.delivery-help {
+  position: fixed;
+  top: 84px;
+  right: 18px;
+  z-index: 30;
+  width: min(320px, calc(100vw - 36px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+  font: 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--day-ink, #1f1c17);
+}
+.delivery-help.compact { top: auto; bottom: 168px; left: 12px; right: 12px; width: auto; align-items: flex-start; }
+.delivery-help-button {
+  pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--day-line, rgba(31,28,23,.14));
+  background: var(--day-paper-raised, #fbf8f2);
+  box-shadow: 0 4px 14px rgba(31, 28, 23, .18);
+  color: inherit;
+  cursor: pointer;
+  font: 700 14px/1 system-ui, sans-serif;
+}
+.delivery-help.compact .delivery-help-button { min-height: 44px; }
+.delivery-help-button kbd {
+  font: 700 11px/1 "JetBrains Mono", Menlo, monospace;
+  padding: 4px 6px; border-radius: 5px;
+  background: rgba(31, 28, 23, .08); color: var(--day-ink-muted, #5f584d);
+}
+.delivery-help-cost { font-weight: 500; color: var(--day-ink-muted, #5f584d); }
+.delivery-help-said {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--day-paper-raised, #fbf8f2);
+  box-shadow: 0 4px 14px rgba(31, 28, 23, .18);
+}
+/* The ticket's one paragraph says there is no clock: never clamp it. */
+.compact .arrival-card.delivery .arrival-story p { -webkit-line-clamp: unset; line-clamp: unset; display: block; overflow: visible; }

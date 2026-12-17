@@ -49,6 +49,7 @@ import { isCar, isBoat, isTransit, isPitchedView } from './modes';
 // Free Ride's methods ride in this bundle (they draw over this frame).
 import { installFreeRide } from './freeRideRuntime';
 import { installChainedRun } from './chainedRunRuntime';
+import { installDelivery, type DeliveryRound } from './deliveryRuntime';
 import { installPlaceJump } from './placeJump';
 import { readSightings, sightingCredit } from './landmarkQuestion';
 import { withheldNames } from '../ownMap/labelPolicy';
@@ -924,6 +925,13 @@ export class GamePresentationRuntime {
 
   _sightline?: SightlineView;
   _sightlineAt?: number;
+  // deliveryRuntime.ts (installDelivery)
+  _delivery?: DeliveryRound | null;
+  declare _deliveryTick: () => void;
+  declare _deliveryDistanceText: () => string | null;
+  declare _deliveryHidesDoor: () => boolean;
+  declare _renderDeliveryCornerSigns: () => void;
+  declare _renderDeliveryFinish: () => void;
   _sightlineEngaged?: boolean;
 
   // ---- The frame ----
@@ -935,7 +943,9 @@ export class GamePresentationRuntime {
   }
 
   _renderFrame(): void {
-    if (this.state !== GameState.FINISHED && this._arrivalKey) this._clearArrivalCard();
+    // A delivery round's ticket is an arrival card shown before any ride.
+    if (this.state !== GameState.FINISHED && this._arrivalKey && this._delivery?.phase !== 'ticket') this._clearArrivalCard();
+    if (this._delivery) this._deliveryTick();
     this._syncViewportSize();
     const ctx = this.ctx;
     const backingScale = this.viewport?.backingScale || 1;
@@ -1075,18 +1085,22 @@ export class GamePresentationRuntime {
     const litPoint = this.quizPromptName ? this.quizPromptPointIndex : (reveal?.pointIndex ?? 0);
     // Under own ground the highlight is one draped band in every travel mode, and the boat's flat canvas copy stays off.
     const draped = !!this.vectorMap.ownGroundDrapesOverlays?.();
+    // A delivery round marks the door only from 40 m (deliveryRuntime.ts).
+    const doorHidden = !!this._delivery && this._deliveryHidesDoor();
     if (!free && (!boatMode || draped)) {
       this.vectorMap.setStreetHighlights(
         this.track, this.osmLoader, this.learnedNames,
         litName, litSegment,
-        this.routeOptions.line ? (this._liveRoutePath || this.routePath) : null);
+        this.routeOptions.line ? (this._liveRoutePath || this.routePath) : null,
+        !doorHidden);
     }
     if (!boatMode) {
       const stamp = this._answerStamp && this.raceTime < this._answerStamp.until ? this._answerStamp : null;
       this.vectorMap.setAnsweredStreetName?.(this.track, this.osmLoader, stamp, player);
     }
 
-    if (!free) this.renderer.drawTrack(this.camera, this.track);
+    if (!free && !doorHidden) this.renderer.drawTrack(this.camera, this.track);
+    if (this._delivery) this._renderDeliveryCornerSigns();
     if (boatMode && !draped) {
       this.renderer.drawQuestionFeature(
         this.camera, this.track, litName,
@@ -1214,8 +1228,8 @@ export class GamePresentationRuntime {
       });
       visibleRouteName = plaque.routeName;
       routeAnswerHidden = plaque.answerHidden;
-    } else if (free) {
-      // Nothing is asked, so the street is simply named.
+    } else if (free || this._delivery) {
+      // Nothing is asked (Free Ride, a delivery round: the question is where, not what), so the street is simply named.
       visibleRouteName = roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : '';
     } else {
       const plaque = routePlaqueName({
@@ -1243,6 +1257,8 @@ export class GamePresentationRuntime {
       : null;
     const destinationLabel = this._destinationLabel();
     const distanceToFinish = this._hudDistanceToFinishPx();
+    // In a delivery round the readout is the bag's warmth, not the distance: no beacon across the city.
+    const deliveryText = this._delivery ? this._deliveryDistanceText() : null;
     const merged = this._hudRects().destinationInRecall;
     this.hud.drawPlaque(ctx, {
       routeName: visibleRouteName,
@@ -1264,12 +1280,13 @@ export class GamePresentationRuntime {
         // "to your destination" says nothing; only a real name earns room.
         name: destinationLabel && destinationLabel !== 'your destination' ? destinationLabel : '',
         distancePx: distanceToFinish,
+        distanceText: deliveryText,
         arrowAngle: finishAngle,
       } : null,
     });
     if (!merged && !free) {
       this.hud.drawDestination(ctx, destinationLabel, distanceToFinish,
-        this._routeLearningPlan?.expectedNovelty ?? null, finishAngle);
+        deliveryText ? null : this._routeLearningPlan?.expectedNovelty ?? null, finishAngle, deliveryText);
     }
 
     this.hud.drawCompass(ctx, this.camera);
@@ -1834,6 +1851,11 @@ export class GamePresentationRuntime {
    * a 38 px stopwatch said it did.
    */
   _renderFinish(): void {
+    if (this._delivery && this._overlay?.store?.setArrival) {
+      // The card's own scrim dims the city (arrival-card.css, .delivery).
+      this._renderDeliveryFinish();
+      return;
+    }
     // Chained stops: the arrival joins the run once; an ended run shows its card instead.
     this._recordRunStop();
     if (this._runCard) { this._clearArrivalCard(); this._renderRunCard(this._runCard); return; }
@@ -2778,6 +2800,8 @@ export class GamePresentationRuntime {
 
 installFreeRide(GamePresentationRuntime);
 installChainedRun(GamePresentationRuntime);
+// The delivery round behind ?delivery=1 (deliveryRuntime.ts, design rethink 2026-12-17).
+installDelivery(GamePresentationRuntime);
 // Cmd/Ctrl-K jump to a place (placeJump.ts); starts a Free Ride there through game-route.js `_jumpToPlace`.
 installPlaceJump();
 window.CanalRecallGameModules = window.CanalRecallGameModules || [];
