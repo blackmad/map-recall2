@@ -16,43 +16,166 @@
       "tag": "w01-272",
       "bearing": 272,
       "lengthM": 19.8,
-      "centre": [4.884003, 52.3731315],
+      "centre": [
+        4.884003,
+        52.3731315
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
-      "note": "Enclosed rear west end of basilica (built-in on 3 sides inside the Keizersgracht/Prinsengracht block, no street panorama); plain brick rear elevation inferred under 3DBAG nave roof.",
-      "items": []
+      "note": "West end facing the courtyard behind the Keizersgracht houses (no panorama; brief w01-272). Inferred from the type (Molkenboer cross basilica, nl.wikipedia) and the front's system: the choir's flat west wall with a tall three-light pointed window and angle buttresses with pinnacles under the 3DBAG hip; the north aisle's west end with a two-light lancet under its lean-to; the sacristy wing's west return with a door and a window.",
+      "items": [
+        {
+          "id": "w-choir-window",
+          "kind": "window-shape",
+          "where": "choir west wall, centred, y 7.2-18.6 m",
+          "approxSizeM": [
+            3.3,
+            11.4
+          ],
+          "plan": "simplified",
+          "how": "pointed three-light window cut 0.38 m into the brick (stone reveals, glass at the back), two stone mullions and a roundel in the head, stone hood mould and sill; inferred",
+          "seenIn": "inferred: no panorama (courtyard side, church 'aan drie kanten ingebouwd'); system of the photographed front (recording_2025-06-16_04-42-37_00691)"
+        },
+        {
+          "id": "w-angle-buttresses",
+          "kind": "tower",
+          "where": "choir west corners, to 19.8 m",
+          "approxSizeM": [
+            0.8,
+            19.8
+          ],
+          "plan": "simplified",
+          "how": "two-stage brick buttresses with sloped stone weatherings and octagonal stone pinnacles; inferred",
+          "seenIn": "inferred: no panorama (courtyard side, church 'aan drie kanten ingebouwd'); system of the photographed front (recording_2025-06-16_04-42-37_00691)"
+        },
+        {
+          "id": "w-aisle-lancet",
+          "kind": "window-shape",
+          "where": "north aisle west end, y 3.2-9.4 m",
+          "approxSizeM": [
+            1.5,
+            6.2
+          ],
+          "plan": "simplified",
+          "how": "two-light pointed window cut into the wall; inferred",
+          "seenIn": "inferred: no panorama (courtyard side, church 'aan drie kanten ingebouwd'); system of the photographed front (recording_2025-06-16_04-42-37_00691)"
+        }
+      ]
     },
     {
       "tag": "w02-183",
       "bearing": 183,
       "lengthM": 11.1,
-      "centre": [4.8840775, 52.3730355],
+      "centre": [
+        4.8840775,
+        52.3730355
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
-      "note": "Enclosed south courtyard flank (no street panorama); plain brick wall inferred.",
-      "items": []
+      "note": "South wall of the 5.9 m flat-roofed sacristy wing in the south-west angle (3DBAG roof plane at 5.8 m; no panorama). Inferred: three single pointed windows under a stone coping, a stone plinth; above it the choir's south wall carries three tall two-light windows between buttresses.",
+      "items": [
+        {
+          "id": "s-sacristy-windows",
+          "kind": "window-shape",
+          "where": "sacristy wing south wall, y 1.6-4.9 m",
+          "approxSizeM": [
+            1.3,
+            3.3
+          ],
+          "plan": "simplified",
+          "how": "three single-light pointed windows cut into the brick with stone hood moulds and sills; inferred",
+          "seenIn": "inferred: no panorama (courtyard side, church 'aan drie kanten ingebouwd'); system of the photographed front (recording_2025-06-16_04-42-37_00691)"
+        },
+        {
+          "id": "s-choir-windows",
+          "kind": "window-shape",
+          "where": "choir south wall above the sacristy wing, y 8.6-19.6 m",
+          "approxSizeM": [
+            2.1,
+            11.0
+          ],
+          "plan": "simplified",
+          "how": "three tall two-light pointed windows with mullion and roundel, buttresses between them; inferred",
+          "seenIn": "inferred: no panorama (courtyard side, church 'aan drie kanten ingebouwd'); system of the photographed front (recording_2025-06-16_04-42-37_00691)"
+        }
+      ]
     },
     {
       "tag": "w03-184",
       "bearing": 184,
       "lengthM": 7.8,
-      "centre": [4.884245, 52.373046],
+      "centre": [
+        4.884245,
+        52.373046
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
-      "note": "Enclosed south transept/aisle flank (no street panorama); plain brick wall inferred.",
-      "items": []
+      "note": "South end of the transept arm on the courtyard (the ring's 7.8 m notch; transept ridge 26.9 m across the axis in 3DBAG; no panorama). Inferred: a big three-light pointed window over a pointed door, a parapet gable with a round window, angle buttresses with pinnacles, a stone cross on the apex. The north arm's gable (above the 14.2 m neighbour) repeats the window and the round window.",
+      "items": [
+        {
+          "id": "t-transept-window",
+          "kind": "window-shape",
+          "where": "transept south end, y 6.6-18.4 m",
+          "approxSizeM": [
+            3.7,
+            11.8
+          ],
+          "plan": "simplified",
+          "how": "three-light pointed window cut 0.38 m into the wall, two mullions, roundel, hood mould and sill; inferred",
+          "seenIn": "inferred: no panorama (courtyard side, church 'aan drie kanten ingebouwd'); system of the photographed front (recording_2025-06-16_04-42-37_00691)"
+        },
+        {
+          "id": "t-gable-rose",
+          "kind": "window-shape",
+          "where": "transept gables north and south, centre ~23.1 m",
+          "approxSizeM": [
+            1.9,
+            1.9
+          ],
+          "plan": "simplified",
+          "how": "round window cut through the 0.6 m parapet gable, glass at the back, four-spoke wheel and ring, stone hood ring; inferred",
+          "seenIn": "inferred: no panorama (courtyard side, church 'aan drie kanten ingebouwd'); system of the photographed front (recording_2025-06-16_04-42-37_00691)"
+        },
+        {
+          "id": "t-courtyard-door",
+          "kind": "window-shape",
+          "where": "transept south end, ground",
+          "approxSizeM": [
+            1.6,
+            3.45
+          ],
+          "plan": "simplified",
+          "how": "pointed door opening 0.45 m deep with a timber leaf; inferred",
+          "seenIn": "inferred: no panorama (courtyard side, church 'aan drie kanten ingebouwd'); system of the photographed front (recording_2025-06-16_04-42-37_00691)"
+        },
+        {
+          "id": "t-gable-cross",
+          "kind": "crest",
+          "where": "transept gable apexes",
+          "approxSizeM": [
+            0.75,
+            1.5
+          ],
+          "plan": "simplified",
+          "how": "stone cross on an apex block; inferred",
+          "seenIn": "inferred: no panorama (courtyard side, church 'aan drie kanten ingebouwd'); system of the photographed front (recording_2025-06-16_04-42-37_00691)"
+        }
+      ]
     },
     {
       "tag": "w04-90",
       "bearing": 90,
       "lengthM": 7.7,
-      "centre": [4.884592, 52.373103],
+      "centre": [
+        4.884592,
+        52.373103
+      ],
       "evidence": "photo",
       "panoId": "recording_2025-06-16_04-42-37_00691",
       "capturedAt": "2025-06-16",
@@ -63,7 +186,10 @@
           "id": "e-gothic-portal",
           "kind": "window-shape",
           "where": "lower centre (y 0-8.9 m), projecting pale-stone pointed-arch portal with twin dark-brown Gothic doors, rose tympanum and crocket gablet",
-          "approxSizeM": [5.8, 8.9],
+          "approxSizeM": [
+            5.8,
+            8.9
+          ],
           "plan": "modelled",
           "how": "Pointed-arch pale stone portal surround, twin dark-brown arched doors with central trumeau, circular rose tracery tympanum, steep pointed gablet with trefoil relief and flanking blind arcade",
           "seenIn": "recording_2025-06-16_04-42-37_00691"
@@ -72,7 +198,10 @@
           "id": "e-great-lancet-window",
           "kind": "window-shape",
           "where": "middle centre (y 8.6-19.8 m), monumental 4-light Gothic pointed-arch traceried window with rose head",
-          "approxSizeM": [4.8, 11.2],
+          "approxSizeM": [
+            4.8,
+            11.2
+          ],
           "plan": "modelled",
           "how": "Deeply moulded pale-stone pointed arch surround, 4-light leaded glazing with stone mullions and transoms, and circular stone rose tracery in the pointed head",
           "seenIn": "Wikimedia:Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg"
@@ -81,7 +210,10 @@
           "id": "e-gable-rose-window",
           "kind": "window-shape",
           "where": "upper central gable (y 21.6-25.2 m), large circular stone rose window in pointed gable recess flanked by blind trefoil panels",
-          "approxSizeM": [3.4, 3.6],
+          "approxSizeM": [
+            3.4,
+            3.6
+          ],
           "plan": "modelled",
           "how": "Circular stone wheel-tracery rose window with radial spokes set in the steep pointed brick-and-stone gable",
           "seenIn": "Wikimedia:Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg"
@@ -90,7 +222,10 @@
           "id": "e-buttresses-pinnacles",
           "kind": "tower",
           "where": "four stepped brick buttresses flanking central bay (to 28.8 m) and outer side aisles (to 17.8 m), capped with pale-stone Gothic pinnacles",
-          "approxSizeM": [18.5, 28.8],
+          "approxSizeM": [
+            18.5,
+            28.8
+          ],
           "plan": "modelled",
           "how": "Four stepped brick buttresses aligned to the exact BAG projections, pale-stone weatherings, and four octagonal pale-stone pinnacles with spirelets and finials",
           "seenIn": "Wikimedia:Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg"
@@ -99,7 +234,10 @@
           "id": "e-gable-cross",
           "kind": "crest",
           "where": "apex of central brick gable (y 29.3-31.4 m), Gothic finial cross",
-          "approxSizeM": [1.0, 2.1],
+          "approxSizeM": [
+            1.0,
+            2.1
+          ],
           "plan": "modelled",
           "how": "Dark metal/stone Gothic cross on a moulded stone apex pedestal",
           "seenIn": "Wikimedia:Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg"
@@ -108,7 +246,10 @@
           "id": "e-aisle-blind-tracery",
           "kind": "relief",
           "where": "both side-aisle bays (y 5.5-12.2 m), large pale-stone blind pointed-arch traceried panels under raking aisle gables",
-          "approxSizeM": [2.4, 6.5],
+          "approxSizeM": [
+            2.4,
+            6.5
+          ],
           "plan": "modelled",
           "how": "Pointed-arch pale-stone blind panels with moulded surrounds and stone raking gable copings on both side aisles",
           "seenIn": "Wikimedia:Amsterdam_de_Onze-Lieve-Vrouwekerk_RM2535_IMG_0972_2026-04-06_11.21.jpg"
@@ -117,7 +258,10 @@
           "id": "e-iron-fence",
           "kind": "balcony-ironwork",
           "where": "street boundary in front of facade (y 0-1.35 m), wrought-iron Gothic-arch picket fence",
-          "approxSizeM": [18.0, 1.35],
+          "approxSizeM": [
+            18.0,
+            1.35
+          ],
           "plan": "simplified",
           "how": "Dark wrought-iron horizontal rails, posts and regular vertical pickets along the Keizersgracht frontage",
           "seenIn": "recording_2025-06-16_04-42-37_00691"
