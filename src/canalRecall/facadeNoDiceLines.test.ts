@@ -60,18 +60,14 @@ const WHITE_BOX = {
 const GREY_PANEL = { '08920521': ['NL.IMBAG.Pand.0363100012118761'] };
 
 test('satellite dishes are never dice: no floating white squares on the reported post-war walls', () => {
-  assert.equal(WALL_COMPONENTS.find(c => c.id === 'satellite-dishes')?.p, 0);
+  // main retired the part outright on 2026-12-17 (Pieter Calandlaan note); either way it must never be rolled.
+  assert.ok((WALL_COMPONENTS.find(c => c.id === 'satellite-dishes')?.p ?? 0) === 0);
   for (const [note, ids] of Object.entries({ ...WHITE_BOX, ...GREY_PANEL })) for (const id of ids) {
     const contexts = [0, 1, 2].map(k => wall(id, `${id}:w${k}`, 'postwar'));
     const u = used(contexts);
     assert.ok(!u.includes('satellite-dishes'), `${note} ${id}: satellite-dishes`);
     assert.ok(!u.includes('garage-door'), `${note} ${id}: garage-door`);
   }
-});
-
-test('a register can still state satellite dishes', () => {
-  const u = used([wall(WHITE_BOX['35876a31'][0], 'front', 'postwar', { registerForce: ['satellite-dishes'] })]);
-  assert.ok(u.includes('satellite-dishes'));
 });
 
 // Named regression, lane faces-20261217: note d3d4d950 (Buiten Oranjestraat, "ugly overlap"): the dice 'warehouse-shutters'

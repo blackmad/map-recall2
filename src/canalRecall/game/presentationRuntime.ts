@@ -40,7 +40,8 @@ import { stampCount } from '../stampAlbum';
 import { finishStory } from './finishStory';
 import { missionBrief } from './missionBrief';
 import { introFrame, introOverview, introPlan, playerZoom } from './introFlight';
-import { introHoldCapMs, revealDissolveAlpha, START_HOLD_LINE_MS, START_HOLD_MESSAGE_AFTER_MS, startHoldCapMs, startHoldEnabled, startHoldMessageKey, startHoldTickDue, startHoldTicks } from '../engine/startHold';
+import { loadQuipAlpha, loadQuipKey, loadQuipOffset } from './loadQuips';
+import { introHoldCapMs, revealDissolveAlpha, startHoldCapMs, startHoldEnabled, startHoldMessageKey, startHoldTickDue, startHoldTicks } from '../engine/startHold';
 import { boatZoomScale, ferryZoomScale, transitZoomScale, vehicleZoomScale } from './vehicleZoomScale';
 import { glyphBox, StartTagLatch, startTagCentreY, type ScreenBox } from './vehicleScreenBox';
 import { COLD_OPEN_ENABLED } from './coldOpenReview';
@@ -260,9 +261,6 @@ export class GamePresentationRuntime {
     const capMs = kind === 'ride' ? cap : introHoldCapMs(hold.spentMs, cap);
     const base = kind === 'ride' ? 'ride.load.settling' : 'ride.load.findingWay';
     const started = performance.now();
-    // The rotating "building" lines continue across the ride and intro holds (startHoldMessageKey's offset).
-    const offset = hold.lineOffset ?? 0;
-    let shown = 0;
     // The bar moves through the hold on an eased clock (loadProgress.ts): the hold is most of a load.
     // Only this load's hold writes the bar: a restarted load takes a new _loadToken (the progress-bar regression).
     const token = (this as unknown as { _loadToken?: unknown })._loadToken;
@@ -272,8 +270,8 @@ export class GamePresentationRuntime {
       if (this.state !== GameState.LOADING) return;
       const elapsed = performance.now() - started;
       if (mine()) this.loadingProgress = Math.max(this.loadingProgress ?? 0, holdProgress(kind, elapsed));
-      const key = startHoldMessageKey(elapsed, base, offset);
-      if (key !== base) { this.loadingMessage = tr(key as MessageKey); shown = Math.floor((elapsed - START_HOLD_MESSAGE_AFTER_MS) / START_HOLD_LINE_MS) + 1; }
+      const key = startHoldMessageKey(elapsed, base);
+      if (key !== base) this.loadingMessage = tr(key as MessageKey);
     }, 250);
     // While this hold waits, the loading frame ticks the world (_tickHeldWorld): the hold ends when the city is built.
     this._startHoldTicking = true;
@@ -281,7 +279,6 @@ export class GamePresentationRuntime {
     const out = this._lastMapSettle;
     const ms = out?.ms ?? Math.round(performance.now() - started);
     hold.spentMs += ms;
-    hold.lineOffset = offset + shown;
     hold.capped = !!out?.timedOut;
     hold.holds.push({ kind, ms, capMs, timedOut: !!out?.timedOut, pending: out?.pending ?? [] });
     // The dissolve follows the last hold before racing: armed when it ended on its cap.
@@ -293,6 +290,20 @@ export class GamePresentationRuntime {
    * baked tiers at the held camera) at 10 Hz desktop / 4 Hz touch. The game never synced the world while loading, so
    * the baked cells the aim planned stayed undrawn and far prisms stood in for them until the reveal.
    */
+  /**
+   * The quip under the loading bar (loadQuips.ts): its clock starts with each load (_loadToken), so the lines change
+   * at a steady pace from the first frame instead of arriving in a rush during the start hold.
+   */
+  _loadQuipNow(): { text: string; alpha: number } | null {
+    const token = (this as unknown as { _loadToken?: unknown })._loadToken;
+    const now = performance.now();
+    if (!this._loadQuip || this._loadQuip.token !== token) this._loadQuip = { token, startedAt: now, offset: loadQuipOffset(Math.random()) };
+    const elapsed = now - this._loadQuip.startedAt;
+    const text = tr(loadQuipKey(elapsed, this._loadQuip.offset) as MessageKey);
+    this._loadingQuipText = text;
+    return { text, alpha: loadQuipAlpha(elapsed) };
+  }
+
   _tickHeldWorld(): void {
     if (!this._startHoldTicking) return;
     const view = this.vectorMap as unknown as { settleTick?(): void } | null;
@@ -986,7 +997,8 @@ export class GamePresentationRuntime {
       return;
     }
     if (this.state === GameState.LOADING) {
-      this.loadingScreen.draw(ctx, this.loadingMessage, this.loadingProgress);
+      const quip = this._loadQuipNow();
+      this.loadingScreen.draw(ctx, this.loadingMessage, this.loadingProgress, quip);
       this._tickHeldWorld();
       return;
     }

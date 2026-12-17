@@ -33,9 +33,9 @@ const FORCED_ONLY = new Set(['vertical-fins', 'scaffolding', 'climbing-ivy', 'ea
   // Post-war colour kit (2026-11-20): placed only by a pand's read in postwarKit/kit.ts, never by generic probability.
   'postwar-balcony-band', 'postwar-round-balconies', 'postwar-projecting-balconies', 'postwar-arcade', 'postwar-dark-erkers',
   'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing',
-  // Lane faces-20261217: notes 35876a31 / a4a48f0e / c3ea920d (floating white squares) and d3d4d950 (loading doors over
-  // windows); a register, a series or the belt look's pakhuis states them (facadeNoDiceLines.test.ts).
-  'satellite-dishes', 'warehouse-shutters']);
+  // Lane faces-20261217: note d3d4d950 (loading doors over windows); a register, a series or the belt look's pakhuis
+  // states them (facadeNoDiceLines.test.ts). satellite-dishes was retired outright on main the same day.
+  'warehouse-shutters']);
 // Feedback fixes that took a dice part off the dice (default on since 12-11; each flag =0 rolls it again). The checks
 // below then pin them as forced-only: chance 0 on every style, never in the 3000-wall sample, still built and in frame.
 // extrasGrid (shopFixFlags.ts, notes 2d036e59, fc012d2b): the basement light well and the window grilles stand only

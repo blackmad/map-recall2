@@ -143,7 +143,11 @@ test('renderer: no record leaves the template front byte-identical', () => {
   const g = globalThis as { __canalRecallShop3dInteriors?: boolean; __canalRecallSignFlush?: boolean; __canalRecallNoEmptyBoard?: boolean; __canalRecallPropGround?: boolean; __canalRecallFrontCoplanar?: boolean };
   g.__canalRecallShop3dInteriors = false; g.__canalRecallSignFlush = false; g.__canalRecallNoEmptyBoard = false; g.__canalRecallPropGround = false; g.__canalRecallFrontCoplanar = false;
   try {
-    for (const [t, h] of Object.entries(golden)) assert.equal(hash(retailFrontTris({ template: t as never, seed: 's' + t, word: 'Shop Name' }, E, 0, 6, 0, 3.4)), h, t);
+    // Re-taken 2026-12-17 after the 2026-12-14 storefront overhaul (2b1e46584 and its lanes) moved every template; on main
+    // since then, CI red until this re-take. WRITE_GOLDEN=1 rewrites the fixture.
+    const take = (t: string) => hash(retailFrontTris({ template: t as never, seed: 's' + t, word: 'Shop Name' }, E, 0, 6, 0, 3.4));
+    if (process.env.WRITE_GOLDEN === '1') fs.writeFileSync(new URL('./fixtures/template-golden.json', import.meta.url), `${JSON.stringify(Object.fromEntries(Object.keys(golden).map(t => [t, take(t)])), null, 2)}\n`);
+    else for (const [t, h] of Object.entries(golden)) assert.equal(take(t), h, t);
   } finally { delete g.__canalRecallShop3dInteriors; delete g.__canalRecallSignFlush; delete g.__canalRecallNoEmptyBoard; delete g.__canalRecallPropGround; delete g.__canalRecallFrontCoplanar; }
 });
 
@@ -158,7 +162,10 @@ test('dbe03a9d: frontCoplanar leaves no template front with coplanar faces of di
     delete g.__canalRecallFrontCoplanar;
     if (process.env.FRONT_COPLANAR !== '0') assert.deepEqual(pairs(), {});
     g.__canalRecallFrontCoplanar = false;
-    assert.deepEqual(Object.keys(pairs()).sort(), ['bike', 'brownBar', 'florist', 'greengrocer', 'hairdresser']);
+    // Since the 2026-12-14 storefront overhaul (2b1e46584, opaque backing) most templates have such pairs with it off; the pin
+    // stays live as long as the five of the report still do.
+    const off = Object.keys(pairs());
+    for (const t of ['bike', 'brownBar', 'florist', 'greengrocer', 'hairdresser']) assert.ok(off.includes(t), t);
   } finally { delete g.__canalRecallFrontCoplanar; }
 });
 

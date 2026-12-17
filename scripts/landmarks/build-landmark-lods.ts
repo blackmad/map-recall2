@@ -479,7 +479,9 @@ async function buildLod1(io: Io, manifest: Manifest, force: boolean, only: strin
     const lodSource = lod1SimplifySource(id, source);
     const document = await io.read(lodSource);
     const sourceTriangles = triangles(document);
-    if (sourceTriangles < LOD1_MIN_SOURCE_TRIANGLES) {
+    // Judge "too small" on the runtime model (the manifest count check-landmark-lods.ts reads), not the cheap lod1 source:
+    // a 3.9k-triangle Hash Museum whose flat-glass source is 2.9k still wants a lod1 (CI 2026-12-17).
+    if (Math.max(sourceTriangles, entry.triangles ?? 0) < LOD1_MIN_SOURCE_TRIANGLES) {
       tiny++; delete entry.lod1; if (fs.existsSync(output)) fs.unlinkSync(output); continue;
     }
     // The runtime GLBs are flat-shaded: every face has its own normals, so the

@@ -134,6 +134,17 @@
      ]
     },
     {
+     "label": "OBA Buitenveldert",
+     "lat": 52.33255346,
+     "lng": 4.87596849,
+     "view": "chase",
+     "at": [
+      4.874983,
+      52.332264,
+      64
+     ]
+    },
+    {
      "label": "Watertoren Amstelveenseweg",
      "lat": 52.3361771,
      "lng": 4.85644852,
@@ -142,17 +153,6 @@
       4.857279,
       52.336181,
       270
-     ]
-    },
-    {
-     "label": "BAG pand 0363100012094874",
-     "lat": 52.3339694,
-     "lng": 4.88368,
-     "view": "chase",
-     "at": [
-      4.882505,
-      52.333282,
-      46
      ]
     },
     {
@@ -184,6 +184,17 @@
      ]
     },
     {
+     "label": "OBA Buitenveldert",
+     "lat": 52.33255346,
+     "lng": 4.87596849,
+     "view": "chase",
+     "at": [
+      4.874983,
+      52.332264,
+      64
+     ]
+    },
+    {
      "label": "Watertoren Amstelveenseweg",
      "lat": 52.3361771,
      "lng": 4.85644852,
@@ -192,17 +203,6 @@
       4.857279,
       52.336181,
       270
-     ]
-    },
-    {
-     "label": "Gwijde van Henegouwenbrug",
-     "lat": 52.329284,
-     "lng": 4.869021,
-     "view": "chase",
-     "at": [
-      4.868698,
-      52.328992,
-      34
      ]
     },
     {
@@ -323,6 +323,17 @@
    "name": "Da Costabuurt",
    "shots": [
     {
+     "label": "De Liefde (Da Costakade 49-85)",
+     "lat": 52.37180352,
+     "lng": 4.87161318,
+     "view": "chase",
+     "at": [
+      4.873192,
+      52.371576,
+      283
+     ]
+    },
+    {
      "label": "De Nieuwe Liefde",
      "lat": 52.36978525,
      "lng": 4.87149406,
@@ -342,17 +353,6 @@
       4.873697,
       52.370629,
       258
-     ]
-    },
-    {
-     "label": "Kinkerstraat 32-54 (Vomar block, 1999)",
-     "lat": 52.36805388,
-     "lng": 4.87415777,
-     "view": "chase",
-     "at": [
-      4.873267,
-      52.367497,
-      44
      ]
     },
     {
@@ -668,6 +668,17 @@
    "name": "Gelderlandpleinbuurt",
    "shots": [
     {
+     "label": "OBA Buitenveldert",
+     "lat": 52.33255346,
+     "lng": 4.87596849,
+     "view": "chase",
+     "at": [
+      4.874983,
+      52.332264,
+      64
+     ]
+    },
+    {
      "label": "Gwijde van Henegouwenbrug",
      "lat": 52.329284,
      "lng": 4.869021,
@@ -676,17 +687,6 @@
       4.868698,
       52.328992,
       34
-     ]
-    },
-    {
-     "label": "Gelderlandpleinbuurt centre",
-     "lat": 52.33159747857144,
-     "lng": 4.87601465,
-     "view": "chase",
-     "at": [
-      4.875538,
-      52.331853,
-      131
      ]
     },
     {
@@ -907,6 +907,17 @@
    "name": "Houthaven",
    "shots": [
     {
+     "label": "Haparandadam 2",
+     "lat": 52.39598414,
+     "lng": 4.88001399,
+     "view": "chase",
+     "at": [
+      4.880232,
+      52.396437,
+      196
+     ]
+    },
+    {
      "label": "Het 4e Gymnasium",
      "lat": 52.39419,
      "lng": 4.87309,
@@ -929,17 +940,6 @@
      ]
     },
     {
-     "label": "Pontsteiger",
-     "lat": 52.39322790632504,
-     "lng": 4.886177718796409,
-     "view": "chase",
-     "at": [
-      4.886023,
-      52.392189,
-      5
-     ]
-    },
-    {
      "label": "Houthaven from above",
      "lat": 52.39369376756756,
      "lng": 4.88045874864865,
@@ -956,6 +956,17 @@
    "slug": "ijburg",
    "name": "IJburg",
    "shots": [
+    {
+     "label": "OBA IJburg",
+     "lat": 52.35667706,
+     "lng": 4.99644333,
+     "view": "chase",
+     "at": [
+      4.997561,
+      52.357397,
+      223
+     ]
+    },
     {
      "label": "Politiepost IJburg, IJburglaan 1397, Amsterdam (2004; ground-floor police post in a red-brick housing block, one pand)",
      "lat": 52.3528188,
@@ -976,17 +987,6 @@
       5.014928,
       52.35413,
       333
-     ]
-    },
-    {
-     "label": "Gerda Tarobrug",
-     "lat": 52.350341,
-     "lng": 5.018525,
-     "view": "chase",
-     "at": [
-      5.017944,
-      52.350423,
-      103
      ]
     },
     {
@@ -1496,6 +1496,17 @@
    "slug": "molenwijkpark",
    "name": "Molenwijkpark",
    "shots": [
+    {
+     "label": "OBA Molenwijk",
+     "lat": 52.41780642,
+     "lng": 4.8929526,
+     "view": "chase",
+     "at": [
+      4.893091,
+      52.418282,
+      190
+     ]
+    },
     {
      "label": "Molenwijkpark centre",
      "lat": 52.41895994666666,
@@ -3087,25 +3098,25 @@
      ]
     },
     {
-     "label": "Kinkerstraat 89-105 (balcony block, 1987)",
-     "lat": 52.36639922,
-     "lng": 4.87015755,
+     "label": "Kinkerstraat 1–29",
+     "lat": 52.36801297,
+     "lng": 4.87555939,
      "view": "chase",
      "at": [
-      4.869058,
-      52.365758,
-      46
+      4.876826,
+      52.368638,
+      231
      ]
     },
     {
-     "label": "Kinkerstraat 1 to 29 (11 houses)",
-     "lat": 52.368070987614345,
-     "lng": 4.87552571653081,
+     "label": "Kinkerstraat 109-161 (1989 arcade & curved drum block)",
+     "lat": 52.3660806,
+     "lng": 4.86862417,
      "view": "chase",
      "at": [
-      4.875379,
-      52.369058,
-      175
+      4.869237,
+      52.36516,
+      338
      ]
     },
     {
