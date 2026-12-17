@@ -14,7 +14,10 @@
       "tag": "w01-13",
       "bearing": 13,
       "lengthM": 14.8,
-      "centre": [4.8946135, 52.3647095],
+      "centre": [
+        4.8946135,
+        52.3647095
+      ],
       "evidence": "photo",
       "panoId": "TMX7316010203-002970_pano_0009_000100",
       "capturedAt": "2023-02-13",
@@ -25,7 +28,10 @@
           "id": "nne-double-bordestrap",
           "kind": "other",
           "where": "lower centre (u 4.0-10.8 m, y 0-2.4 m), symmetrical double-flight bluestone stoop with wrought-iron railings",
-          "approxSizeM": [6.8, 2.4],
+          "approxSizeM": [
+            6.8,
+            2.4
+          ],
           "plan": "modelled",
           "how": "Central raised bluestone landing with symmetrical left and right stair flights and wrought-iron handrails",
           "seenIn": "TMX7316010203-002970_pano_0009_000100"
@@ -34,7 +40,10 @@
           "id": "nne-classical-portal-cartouche",
           "kind": "crest",
           "where": "centre bay bel-etage (u 7.4 m, y 2.2-7.1 m), cream sandstone classical portal with twin dark-green panelled doors, semicircular fanlight, flanking lanterns and sculpted coat-of-arms cartouche above cornice",
-          "approxSizeM": [3.2, 5.0],
+          "approxSizeM": [
+            3.2,
+            5.0
+          ],
           "plan": "modelled",
           "how": "Cream sandstone pilasters and bracketed entablature, twin dark-green doors, arched fanlight, flanking lanterns and gold/cream sculpted cartouche",
           "seenIn": "TMX7316010203-002970_pano_0009_000100"
@@ -43,7 +52,10 @@
           "id": "nne-sculpted-console-cornice",
           "kind": "relief",
           "where": "eaves crown (y 14.1-15.5 m), deep projecting cream classical cornice supported by four large carved scroll consoles",
-          "approxSizeM": [14.8, 1.5],
+          "approxSizeM": [
+            14.8,
+            1.5
+          ],
           "plan": "modelled",
           "how": "Multi-stepped projecting cream classical cornice and frieze punctuated by four deep projecting carved consoles",
           "seenIn": "TMX7316010203-002970_pano_0009_000100"
@@ -52,7 +64,10 @@
           "id": "nne-five-bay-mansion",
           "kind": "window-shape",
           "where": "five symmetric bays across 3 diminishing storeys above bluestone plinth",
-          "approxSizeM": [14.0, 11.5],
+          "approxSizeM": [
+            14.0,
+            11.5
+          ],
           "plan": "modelled",
           "how": "Five regular axes of cream-framed tall windows with dark-green cross-mullion sashes diminishing upward",
           "seenIn": "TMX7316010203-002970_pano_0009_000100"
@@ -63,25 +78,68 @@
       "tag": "w02-284",
       "bearing": 284,
       "lengthM": 9.5,
-      "centre": [4.894476, 52.364631],
+      "centre": [
+        4.894476,
+        52.364631
+      ],
       "evidence": "inferred",
       "panoId": "recording_2025-06-16_06-42-40_01133",
       "capturedAt": "2025-06-16",
       "checked": true,
-      "note": "West party wall abutting Herengracht 516 (panorama captures neighbouring no. 516); plain party wall inferred.",
+      "note": "West party wall abutting Herengracht 516 (panorama captures neighbouring no. 516); plain party wall inferred. Party wall with Herengracht 516 (BAG 0363100012179331) from the front to 16.5 m deep: the panorama shows Herengracht 516's own front (door, number 516) built against this house; declared in museum-geelvinck-hinlopen-spec.json.",
       "items": []
     },
     {
       "tag": "w03-193",
       "bearing": 193,
       "lengthM": 4.6,
-      "centre": [4.894616, 52.364551],
+      "centre": [
+        4.894616,
+        52.364551
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
-      "note": "Private south canal-garden rear elevation (no street panorama); plain garden-facing brick elevation inferred.",
-      "items": []
+      "note": "Garden front at 17.0 m depth (3DBAG: the main roofs stop 13-17.5 m behind the front) over garden-level annexes: a 6.6 m centre projection (u 4.6-9.2) and 2.6 m garden terraces with the BAG ring's rounded corners. No panorama: inferred five bays of white sash windows like the canal front (bel-etage over the terrace, first and second floor), a garden door in the projection.",
+      "items": [
+        {
+          "id": "g-garden-sashes",
+          "kind": "window-shape",
+          "where": "garden front, five bays x three storeys",
+          "approxSizeM": [
+            1.62,
+            3.2
+          ],
+          "plan": "simplified",
+          "how": "white sash windows (frame ring and glazing bars inside the reveal) cut 0.16 m into the brick, white stone sills; inferred",
+          "seenIn": "inferred: no panorama of the garden; canal front's system (TMX7316010203-002970_pano_0009_000100)"
+        },
+        {
+          "id": "g-garden-door",
+          "kind": "window-shape",
+          "where": "centre projection's garden face, terrace level",
+          "approxSizeM": [
+            1.5,
+            3.1
+          ],
+          "plan": "simplified",
+          "how": "glazed garden door cut into the projection; inferred",
+          "seenIn": "inferred: no panorama of the garden; canal front's system (TMX7316010203-002970_pano_0009_000100)"
+        },
+        {
+          "id": "g-terraces",
+          "kind": "other",
+          "where": "garden level behind the house, 2.6 m",
+          "approxSizeM": [
+            14.0,
+            2.6
+          ],
+          "plan": "simplified",
+          "how": "bluestone-grey terrace walls on the BAG ring's rounded corners under a paved top; inferred",
+          "seenIn": "inferred: no panorama of the garden; canal front's system (TMX7316010203-002970_pano_0009_000100)"
+        }
+      ]
     }
   ],
   "sources": [
