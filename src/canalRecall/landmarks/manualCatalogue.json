@@ -278636,7 +278636,9 @@
       "dark": "#31373c",
       "concrete": "#8f928e",
       "glass": "#425b68",
-      "white": "#eae8e1"
+      "white": "#eae8e1",
+      "bronze": "#5a4c42",
+      "slate": "#363c42"
     },
     "attribution": {
       "title": "OBA Molenwijk (Molenwijk 21, Amsterdam Noord)",
