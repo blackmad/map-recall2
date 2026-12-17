@@ -112,6 +112,26 @@ export const ONE_OFF_BOATS: OneOffBoat[] = [
     },
     galleryView: { theta: 2.3, phi: 1.0 },
   },
+  {
+    id: 'bunkerstation-slurink',
+    name: 'Bunkerstation Slurink',
+    // The pontoon's own OSM houseboat way, drawn today as a generic 3.2 m houseboat box.
+    suppressOsmIds: ['w280034281'],
+    sourceUrl: 'https://www.openstreetmap.org/way/280034281',
+    modifications:
+      'Original texture-free model of the fuel bunker pontoon at Zeeburg on its OSM outline: plan, deckhouse, white block, roof gear, pump island and terrace from the PDOK 2026 aerial photo (CC BY 4.0); heights and windows from Gemeente Amsterdam panorama 2025-09-25 (CC BY 4.0). No lettering. No imported mesh or photo pixels.',
+    materialOverrides: {
+      slate: '#3b3f42',
+      concrete: '#bfc0bb',
+      stone: '#eceae4',
+      glass: '#33404a',
+      frame: '#e8e8e4',
+      red: '#d4572a',
+      ochre: '#8a6a48',
+      greyBrick: '#4a4e52',
+    },
+    galleryView: { theta: 2.3, phi: 1.2 },
+  },
 ];
 
 type Entry = Record<string, unknown>;

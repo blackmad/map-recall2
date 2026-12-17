@@ -336769,6 +336769,119 @@
       "triangles": 9292,
       "bytes": 143708,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "bunkerstation-slurink": {
+      "id": "bunkerstation-slurink",
+      "name": "Bunkerstation Slurink",
+      "modelUrl": "./models/bunkerstation-slurink.glb",
+      "suppressOsmIds": [
+        "w280034281"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.956368,
+          52.374023
+        ],
+        "headingDegrees": 171,
+        "lengthMetres": 74.97,
+        "widthMetres": 10.81
+      },
+      "surveyed": {
+        "anchor": [
+          4.956368,
+          52.374023
+        ],
+        "northOffsetDegrees": 0,
+        "source": "OSM houseboat way w280034281 (the bunker pontoon outline, 74 x 10.7 m), checked against PDOK Luchtfoto 2026_orthoHR (CC BY 4.0) at 0.1 m/px: long single-storey deckhouse whose light roof carries the pumps and gear, a taller white block 10-29 m from the south end, open terrace deck at the south end, steel gangway to the east bank. \"bow\" is the north end. Native east/south metres about centre."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "galleryView": {
+        "theta": 2.3,
+        "phi": 1.2
+      },
+      "materialOverrides": {
+        "slate": "#3b3f42",
+        "concrete": "#bfc0bb",
+        "stone": "#eceae4",
+        "glass": "#33404a",
+        "frame": "#e8e8e4",
+        "red": "#d4572a",
+        "ochre": "#8a6a48",
+        "greyBrick": "#4a4e52"
+      },
+      "attribution": {
+        "title": "Bunkerstation Slurink",
+        "author": "Map Recall",
+        "sourceUrl": "https://www.openstreetmap.org/way/280034281",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free model of the fuel bunker pontoon at Zeeburg on its OSM outline: plan, deckhouse, white block, roof gear, pump island and terrace from the PDOK 2026 aerial photo (CC BY 4.0); heights and windows from Gemeente Amsterdam panorama 2025-09-25 (CC BY 4.0). No lettering. No imported mesh or photo pixels."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.956216,
+              52.374301
+            ],
+            [
+              4.956373,
+              52.374316
+            ],
+            [
+              4.956469,
+              52.373941
+            ],
+            [
+              4.956545,
+              52.373646
+            ],
+            [
+              4.956388,
+              52.373631
+            ],
+            [
+              4.956216,
+              52.374301
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.404635429382324,
+          1.19209286886246e-9,
+          -32.393516540527344
+        ],
+        "max": [
+          12.104635238647461,
+          10.899999618530273,
+          43.34351348876953
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.956368,
+          52.374023
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 171,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 75.73703002929688,
+        "heightMetres": 10.89999961733818,
+        "depthMetres": 22.509270668029785,
+        "depthCoverage": 2.082263706570748
+      },
+      "triangles": 1728,
+      "bytes": 29756,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

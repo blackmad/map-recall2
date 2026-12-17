@@ -1,0 +1,63 @@
+{
+ "centre": [
+  4.956368,
+  52.374023
+ ],
+ "bow": [
+  -5.0,
+  -31.55
+ ],
+ "stern": [
+  6.7,
+  42.5
+ ],
+ "ring": [
+  [
+   -10.33,
+   -30.73
+  ],
+  [
+   0.34,
+   -32.39
+  ],
+  [
+   6.86,
+   9.06
+  ],
+  [
+   12.03,
+   41.67
+  ],
+  [
+   1.36,
+   43.33
+  ]
+ ],
+ "lngLatRing": [
+  [
+   4.956216,
+   52.374301
+  ],
+  [
+   4.956373,
+   52.374316
+  ],
+  [
+   4.956469,
+   52.373941
+  ],
+  [
+   4.956545,
+   52.373646
+  ],
+  [
+   4.956388,
+   52.373631
+  ],
+  [
+   4.956216,
+   52.374301
+  ]
+ ],
+ "source": "OSM houseboat way w280034281 (the bunker pontoon outline, 74 x 10.7 m), checked against PDOK Luchtfoto 2026_orthoHR (CC BY 4.0) at 0.1 m/px: long single-storey deckhouse whose light roof carries the pumps and gear, a taller white block 10-29 m from the south end, open terrace deck at the south end, steel gangway to the east bank. \"bow\" is the north end. Native east/south metres about centre."
+}

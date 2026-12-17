@@ -1,5 +1,5 @@
 {
-  "toolchain": "055bb78632027cf7d9756b8d5c513fce52098a51303cec03211c8bd065534457",
+  "toolchain": "ff4b1d40487bb9d3c07294c8294885e87132c73b5c548b2244c0cb1bae9b7265",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -100,6 +100,7 @@
     "buiksloterkerk": "18d33fd9770f2bb16c4258109ba3e7b561e222d7011e9c3ce17aaf8cafc8cdd1",
     "bulldog-first": "f58aa40181c72a88d7dcadf3b50c908cce222285e0bcb10f904bc41e9a183888",
     "bungehuis": "a8fa9507e7a43acb396187a04023f7232b809e5a93e03d2d9e5b617481ee1231",
+    "bunkerstation-slurink": "54e8a46ad6165831611e94cc6e5d22790112344691be617fe4c8afa2154a88ba",
     "burgerweeshuis-van-eyck": "6d37f26a8227475071d7dcb081ee8c7d065176df11fd3e9bc699d27a07590668",
     "burgerziekenhuis": "66bf14f15966f480eb0dddbc0f6c3d40051b061f7530ce86e21504ba757a99c9",
     "byzantium": "7ce4aad26d6b8d34b17b459d6fd07de59191e98742d41b61a0f071b52d39a2e1",

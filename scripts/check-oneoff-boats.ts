@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import * as T from 'three';
 import type { BuildingTools } from './landmarks/cultural-builders';
+import { buildBunkerstationSlurink } from './landmarks/bunkerstation-slurink-builder';
 import { buildDeCeuvel } from './landmarks/de-ceuvel-builder';
 import { buildPollux } from './landmarks/pollux-builder';
 import { buildVocAmsterdam } from './landmarks/voc-amsterdam-builder';
@@ -76,6 +77,17 @@ export const PINS: Pin[] = [
     suppressIn: 'both',
     overhang: 3,
     build: buildDeCeuvel,
+  },
+  {
+    id: 'bunkerstation-slurink',
+    place: 'Bunkerstation Slurink, Zeeburg: the fuel pontoon on OSM houseboat way w280034281, footbridge to the east bank',
+    at: [4.956368, 52.374023],
+    headingDegrees: 171,
+    lengthMetres: 74.97,
+    suppress: ['w280034281'],
+    suppressIn: 'houseboats',
+    overhang: 2,
+    build: buildBunkerstationSlurink,
   },
 ];
 

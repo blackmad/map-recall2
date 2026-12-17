@@ -145,6 +145,7 @@ import {isIconicHouseboat,buildIconicHouseboat} from './iconic-houseboats-builde
 import {buildVocAmsterdam} from './voc-amsterdam-builder';
 import {buildPollux} from './pollux-builder';
 import {buildDeCeuvel} from './de-ceuvel-builder';
+import {buildBunkerstationSlurink} from './bunkerstation-slurink-builder';
 import {buildPatheDeMunt} from './pathe-de-munt-builder';
 import {buildTheoThijssenMuseum} from './theo-thijssen-museum-builder';
 import {buildTortureMuseum} from './torture-museum-builder';
@@ -1929,6 +1930,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='voc-amsterdam')buildVocAmsterdam(w,d,helpers);
     else if(id==='pollux')buildPollux(w,d,helpers);
     else if(id==='de-ceuvel')buildDeCeuvel(w,d,helpers);
+    else if(id==='bunkerstation-slurink')buildBunkerstationSlurink(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){
