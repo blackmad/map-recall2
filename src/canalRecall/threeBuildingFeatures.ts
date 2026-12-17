@@ -431,6 +431,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // name lettered, no chain colours or logo.
   // Lane shops-onesource-20261211: decided in retailChainLook.ts chainFrontParts, which the Shopfronts gallery reads too.
   const parts = template ? chainFrontParts(chainKey, template[0], { pand: id }) : undefined, retailChain = parts?.retailChain, chainWord = parts?.chainWord;
+  // Live retail in custom buildings (`?retailBays=1`, shopfronts.ts stamps it only then): the covering model's open bays.
+  if (Array.isArray(p.retailBays) && p.retailBays.length) building.retailBays = p.retailBays as NonNullable<typeof building.retailBays>;
   if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && (!p.frontCarrier || besideSpec) && !hotelPlainSkips(template[0])
     // Lane chain-logos2: an own-front chain (CHAINS_OWN_FRONT) draws its real-only type template whether or not it won.
     && (!(REAL_ONLY_TEMPLATES as readonly string[]).includes(template[0]) || (retailRealOn() && (realAccepted(template[0]) || !!(retailChain && chainOwnFront(chainKey!)))))) {
