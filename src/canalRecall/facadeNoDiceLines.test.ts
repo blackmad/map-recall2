@@ -73,3 +73,14 @@ test('a register can still state satellite dishes', () => {
   const u = used([wall(WHITE_BOX['35876a31'][0], 'front', 'postwar', { registerForce: ['satellite-dishes'] })]);
   assert.ok(u.includes('satellite-dishes'));
 });
+
+// Named regression, lane faces-20261217: note d3d4d950 (Buiten Oranjestraat, "ugly overlap"): the dice 'warehouse-shutters'
+// stacked dark-red loading doors up the middle of pand 0363100012253730's canal front, over its upper windows
+// (scripts/feedback/extras-of.ts --with=warehouse-shutters --near=4.88736,52.38242,60 found it alone). A warehouse states them.
+test('warehouse shutters are never dice; a stated warehouse keeps them', () => {
+  assert.equal(WALL_COMPONENTS.find(c => c.id === 'warehouse-shutters')?.p, 0);
+  const id = 'NL.IMBAG.Pand.0363100012253730';
+  const canal = (over: Partial<ExtraContext> = {}) => wall(id, `${id}:front`, 'canal', { top: 13, layout: { bays: 3, bayWidthM: 2, groundM: 3.2, storeys: 3, storeyM: 3, doorBays: [1] }, ...over });
+  assert.ok(!used([canal()]).includes('warehouse-shutters'));
+  assert.ok(used([canal({ registerForce: ['warehouse-shutters'] })]).includes('warehouse-shutters'));
+});
