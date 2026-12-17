@@ -162,3 +162,22 @@ test('band twin: the tent is a partition of unity at the pixel pitch (a thin bar
   }
   assert.equal(coverTent(0, -100, 100, 1), 1);
 });
+
+test('window recess (look/windowRecess.ts): head, jamb and bar shade and a frame bevel when on; the old text when off', async () => {
+  const { windowSdfGlsl } = await import('./windowSdf.ts');
+  const { windowRecessOn, WINDOW_RECESS_DEFAULT } = await import('./windowRecess.ts');
+  assert.equal(WINDOW_RECESS_DEFAULT, true);
+  assert.equal(windowRecessOn('?windowRecess=0'), false);
+  assert.equal(windowRecessOn('?windowRecess=1'), true);
+  for (const view of [false, true]) {
+    const on = windowSdfGlsl(view, true), off = windowSdfGlsl(view, false);
+    for (const sym of ['headShade', 'jambShade', 'barShade', 'recessShade', 'fTop', 'fBot', 'vec3 fc']) {
+      assert.ok(on.includes(sym), `on: ${sym}`);
+      assert.ok(!off.includes(sym), `off: no ${sym}`);
+    }
+    for (const kw of ['half', 'input', 'output', 'filter', 'sample', 'active']) assert.ok(!new RegExp(`\\b${kw}\\b`).test(on), `GLSL reserved word ${kw}`);
+    // Off: the frame is drawn in frame.rgb as before.
+    assert.ok(off.includes('c = mix(c, frame.rgb, outer * wk);'));
+  }
+  assert.ok(windowSdfGlsl(true, true).includes('cityGlassK = mix(cityGlassK, recessShade, glass * wk);'), 'the view is shaded too');
+});

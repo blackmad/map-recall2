@@ -1,9 +1,10 @@
 // Compact summary of a city ground audit (lane 0-A ground-census, 2026-12-17), for committing beside a report: the
 // city and ride-priority totals, the causes, the ranked cells and every cell's defects in one line, and where each named
 // place (GROUND_SPOTS and FEEDBACK_GROUND_SPOTS) ranks among the 125 m tiles. Reads <dir>/baseline.json and the shard
-// parts beside it (audit-ground.ts --city --shard=i/n, then --merge).
+// parts beside it (audit-ground.ts --city --shard=i/n, then --merge); --baseline names another file (a dated copy:
+// the tracked baseline.json stays the 2026-11-10 G0 baseline that --named reads).
 //
-//   node --import tsx scripts/own-ground/audit-summary.ts [--dir artifacts/ground-audit] [--prev old-baseline.json] --out docs/reports/x.json
+//   node --import tsx scripts/own-ground/audit-summary.ts [--dir artifacts/ground-audit] [--baseline file.json] [--prev old-baseline.json] --out docs/reports/x.json
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
@@ -11,8 +12,9 @@ import { FEEDBACK_GROUND_SPOTS, GROUND_SPOTS, GROUND_SPOT_RADIUS_M } from '../..
 
 const arg = (n: string) => { const a = process.argv.find(x => x.startsWith(`--${n}=`)); if (a) return a.slice(n.length + 3); const i = process.argv.indexOf(`--${n}`); return i >= 0 ? process.argv[i + 1] : undefined; };
 const DIR = arg('dir') ?? 'artifacts/ground-audit', OUT = arg('out');
-if (!OUT) { console.log('usage: audit-summary.ts [--dir artifacts/ground-audit] [--prev old.json] --out <file.json>'); process.exit(1); }
-const base = JSON.parse(readFileSync(join(DIR, 'baseline.json'), 'utf8'));
+if (!OUT) { console.log('usage: audit-summary.ts [--dir artifacts/ground-audit] [--baseline file.json] [--prev old.json] --out <file.json>'); process.exit(1); }
+const BASELINE = arg('baseline') ?? join(DIR, 'baseline.json');
+const base = JSON.parse(readFileSync(BASELINE, 'utf8'));
 const KEYS = ['shardM2', 'sliverM2', 'sliverN', 'thinM2', 'pokeM2', 'pokeSevereM2', 'zfightM2', 'crackM2', 'voidM2', 'floatM2', 'floatSevereM2', 'tjN', 'tjSevereN', 'openGroundShardM2'] as const;
 type Cell = Record<(typeof KEYS)[number], number> & { key: string; priorityShare: number; triangles: number };
 const cells = base.cells as Cell[];
@@ -35,7 +37,7 @@ const placeRank = (lng: number, lat: number, r: number) => {
 const prio = cells.filter(c => c.priorityShare >= 0.5);
 const prev = arg('prev') && existsSync(arg('prev')!) ? JSON.parse(readFileSync(arg('prev')!, 'utf8')) : null;
 const summary = {
-  generated: base.generated, source: `${DIR}/baseline.json (audit-ground.ts --city, 4 shards merged)`, resM: base.resM, lod: base.lod, thresholds: base.thresholds,
+  generated: base.generated, source: `${BASELINE} (audit-ground.ts --city, 4 shards merged)`, resM: base.resM, lod: base.lod, thresholds: base.thresholds,
   tilesRanked: tiles.length,
   city: { cells: cells.length, ...sum(cells) },
   ridePriority: {

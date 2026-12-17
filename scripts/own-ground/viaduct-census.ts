@@ -383,13 +383,13 @@ function finish(rows: Row[], cells: number, ridePoints: number): void {
   for (const r of rows) { const t = (counts[r.class] ??= { n: 0, m: 0, defective: 0 }); t.n++; t.m += r.dryM; if (r.defectM >= 1) t.defective++; }
   const byCarries: Record<string, Record<string, number>> = {};
   for (const r of rows) (byCarries[r.carries] ??= {})[r.class] = ((byCarries[r.carries] ??= {})[r.class] ?? 0) + 1;
-  const fbRanks = FEEDBACK_GROUND_SPOTS.filter(s => s.kind === 'viaduct').map(s => ({ id: s.id, notes: s.notes, best: rows.find(r => r.feedback.includes(s.id))?.rank ?? null, bestNoFeedback: Math.min(...rows.filter(r => r.feedback.includes(s.id)).map(r => r.rankNoFeedback ?? Infinity)) }));
+  const fbRanks = FEEDBACK_GROUND_SPOTS.filter(s => s.kind === 'viaduct' || s.kind === 'bridge' || rows.some(r => r.feedback.includes(s.id))).map(s => ({ id: s.id, notes: s.notes, best: rows.find(r => r.feedback.includes(s.id))?.rank ?? null, bestNoFeedback: rows.some(r => r.feedback.includes(s.id)) ? Math.min(...rows.filter(r => r.feedback.includes(s.id)).map(r => r.rankNoFeedback ?? Infinity)) : null }));
   const g0 = GROUND_SPOTS.map(s => { const p = toLocal(s.lng, s.lat); return { id: s.id, best: rows.find(r => Math.hypot(toLocal(r.lng, r.lat)[0] - p[0], toLocal(r.lng, r.lat)[1] - p[1]) <= 200)?.rank ?? null }; });
   const file = join(OUT, 'viaduct-census.json');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify({ generated: new Date().toISOString().slice(0, 10), cells, ridePoints, method: HELP, counts, byCarries, feedbackRanks: fbRanks, g0Ranks: g0, top: rows.slice(0, TOP).map(r => r.id), rows }, null, 1) + '\n');
   console.log(`wrote ${file}: ${rows.length} viaducts`, JSON.stringify(counts));
-  console.log('feedback viaduct places:', JSON.stringify(fbRanks));
+  console.log('feedback places near a census row (viaduct and bridge places always listed; null: no dry deck within reach):', JSON.stringify(fbRanks));
   for (const r of rows.slice(0, 30)) console.log(`${String(r.rank).padStart(3)} ${r.score.toFixed(1).padStart(6)} ${r.class.padEnd(13)} ${r.carries.padEnd(8)} ${(r.name || r.tag).slice(0, 28).padEnd(28)} ${r.lat},${r.lng} dry ${r.dryM} m saddle ${r.saddleM} (${r.saddleBy}) steps ${r.endStepsM.join('/')} clear ${r.clearanceM} defect ${r.defectM} (${r.defectBy}) p ${r.priority}${r.notes.length ? ` notes ${r.notes.join(',')}` : ''}`);
 }
 if (process.argv.includes('--merge')) {

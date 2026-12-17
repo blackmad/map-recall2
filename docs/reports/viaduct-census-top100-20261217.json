@@ -93,12 +93,118 @@
    "bestNoFeedback": 86
   },
   {
+   "id": "jan-tooropstraat-a10",
+   "notes": [
+    "3eaa1d60",
+    "da42e691"
+   ],
+   "best": 550,
+   "bestNoFeedback": 748
+  },
+  {
+   "id": "van-galenbuurt-footbridge",
+   "notes": [
+    "c972cefb"
+   ],
+   "best": 200,
+   "bestNoFeedback": 452
+  },
+  {
+   "id": "houthavens-wiborgeiland",
+   "notes": [
+    "c57c04bc"
+   ],
+   "best": 532,
+   "bestNoFeedback": 640
+  },
+  {
+   "id": "sloterdijk-radarweg-rails",
+   "notes": [
+    "bd03c59a"
+   ],
+   "best": 2,
+   "bestNoFeedback": 16
+  },
+  {
    "id": "spaarndammerbuurt-rail-bridge",
    "notes": [
     "3ddc4cbf"
    ],
    "best": 92,
    "bestNoFeedback": 293
+  },
+  {
+   "id": "spaarndammerstraat-mound",
+   "notes": [
+    "1bf42726"
+   ],
+   "best": 83,
+   "bestNoFeedback": 199
+  },
+  {
+   "id": "de-ruijterkade-west",
+   "notes": [
+    "f6a26c49"
+   ],
+   "best": 6,
+   "bestNoFeedback": 11
+  },
+  {
+   "id": "jacob-van-lennepkade-bridge",
+   "notes": [
+    "fd835ca9"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "trapjesbrug-lijnbaansgracht",
+   "notes": [
+    "3522b91a",
+    "70271a7e"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "bullebakssluis-bloemgracht",
+   "notes": [
+    "d569ddf6"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "rosa-overbeekbrug",
+   "notes": [
+    "f13db3ca"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "wiborgeiland-truss-bridge",
+   "notes": [
+    "e9b18f19"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "blauwbrug-amstel-lattice",
+   "notes": [
+    "38c3e49c"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "hogesluis-amstel-pier",
+   "notes": [
+    "55185e2d"
+   ],
+   "best": null,
+   "bestNoFeedback": null
   }
  ],
  "g0Ranks": [

@@ -1,9 +1,10 @@
 import './testing/newbuildFamilyOff.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { createCanvas } from '@napi-rs/canvas';
 import { BAY_LAYER_COUNT, bayLookFor, bayVariant, BAY_ENTRIES } from './bayLook.js';
 import { bayVariantOpenings, recipeBayOpenings, bayLookOpenings } from './facadeOpenings.js';
-import { archetypeFor, bayTextures, variantKey, type BayVariant } from './bayTextures.js';
+import { archetypeFor, bayTextures, bayWindowGeometry, releaseBayTextures, variantKey, type BayVariant } from './bayTextures.js';
 import type { ArchitecturalRecipe } from './streetAppearance.js';
 
 const recipe = (over: Partial<ArchitecturalRecipe> = {}): ArchitecturalRecipe => ({ family: 'masonry', period: 'c19', confidence: .8, ...over });
@@ -200,4 +201,22 @@ test('segmental glazing, casing and mask share shallow curves, while flat heads 
   calls.length=0;bayTextures({...v,shape:'rect'},{} as CanvasImageSource,'photo');
   assert.ok(!calls.some(c=>c.method==='quadraticCurveTo'),'flat head remains an independent choice');
  } finally {globalThis.document=previous;}
+});
+
+test('window recess (look/windowRecess.ts): a punched window without a lintel gets a slim sill that shades the wall under it', () => {
+  const previous = globalThis.document;
+  globalThis.document = { createElement: () => createCanvas(1, 1) } as unknown as Document;
+  try {
+    const upper: BayVariant = { archetype: 'modern', kind: 'upper', windows: 2, shape: 'rect', shutters: false, paintedFrames: false, family: 'punched', wallMaterial: 'smooth' };
+    const g = bayWindowGeometry(upper, 62, 188, 'photo');
+    const colour = bayTextures(upper, createCanvas(1, 1) as never, 'photo').colour;
+    const ctx = (colour as unknown as { getContext(k: '2d'): { getImageData(x: number, y: number, w: number, h: number): { data: Uint8ClampedArray } } }).getContext('2d');
+    const cx = Math.round(colour.width * 0.25);
+    const lum = (y: number) => { const d = ctx.getImageData(cx, Math.round(y), 1, 1).data; return (d[0] + d[1] + d[2]) / 3; };
+    const sill = lum(g.y + g.height + 3), wall = lum(g.y + g.height + 18);
+    assert.ok(sill < wall - 25, `sill (${sill.toFixed(1)}) against wall (${wall.toFixed(1)})`);
+  } finally {
+    releaseBayTextures();
+    globalThis.document = previous;
+  }
 });
