@@ -16,7 +16,9 @@ type Unit = { template: string; s: [number, number, number, number]; word?: stri
 /** The part of a pand's live front the bay pieces use (threeBuildingMesh MeshBuilding['retailFront']). */
 export type BayFrontIn = { template: string; at: [number, number]; word?: string; units?: Unit[]; paint?: string; [k: string]: unknown };
 
-/** Fields that place a front on the pand's own footprint; on a bay the piece is the whole wall. */
+/** Fields that place a front on the pand's own footprint; on a bay the piece is the whole wall. Every piece then takes
+ *  `meet: 'both'`, so it fills the bay end to end (the model's piers frame it) instead of keeping 0.3 m off each end,
+ *  and a bay under 2.5 m still gets its front (Ceintuurbaan 99: TOVERSCHAAR lost its board in a 3.4 m bay). */
 const FOOTPRINT_KEYS = ['groundFloor', 'span', 'spanDoor', 'spanGround', 'redLight', 'units', 'meet', 'modelFront', 'signOnly', 'nearest', 'besideSpec', 'far'] as const;
 const strip = (f: BayFrontIn): BayFrontIn => { const o: BayFrontIn = { ...f }; for (const k of FOOTPRINT_KEYS) delete o[k]; return o; };
 
@@ -51,13 +53,13 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
       for (const { u, s0, s1 } of units) {
         const own = u.template === front.template && (u.word ?? '') === (front.word ?? '');
         const f: BayFrontIn = own ? { ...strip(front), at: mid(s0, s1) } : { template: u.template, at: mid(s0, s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint };
-        out.push({ edge: piece(bay, s0, s1, origin), front: f, y0: bay.y0, groundM, pandBay: k });
+        out.push({ edge: piece(bay, s0, s1, origin), front: { ...f, meet: 'both' }, y0: bay.y0, groundM, pandBay: k });
       }
       return;
     }
     const quiet = signBay && signBay !== bay ? { word: undefined, logo: undefined, ownWord: undefined, ...(front?.chain ? { chain: { ...(front.chain as object), word: '' } } : {}) } : {};
     const f: BayFrontIn = front ? { ...strip(front), at: mid(0, L), ...(front.paint || front.chain ? {} : paint), ...quiet } : { template: VACANT_BAY_TEMPLATE, at: mid(0, L), neutral: true, ...paint };
-    out.push({ edge: piece(bay, 0, L, origin), front: f, y0: bay.y0, groundM, pandBay: k });
+    out.push({ edge: piece(bay, 0, L, origin), front: { ...f, meet: 'both' }, y0: bay.y0, groundM, pandBay: k });
   });
   return out;
 }

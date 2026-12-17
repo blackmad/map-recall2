@@ -65,3 +65,18 @@ test('Ceintuurbaan 95-99 pattern: three units on one pand split across its bays;
     assert.deepEqual(one.map(p => p.front.word), [undefined, 'TOVERSCHAAR']);
   } finally { delete g.__canalRecallRetailBays; }
 });
+
+test('Ceintuurbaan 99 (Toverschaar): an 11-letter name fits a 3.4 m bay, since a bay front fills its bay end to end', () => {
+  const narrow: RetailBay = { ...bay, a: ll(1, 0), b: ll(4.4, 0), y0: 0, y1: 3.32 };
+  const tailor = { ...pand(false), retailBays: [narrow], retailFront: { template: 'tailor', at: ll(2.7, -0.3), word: 'TOVERSCHAAR', letters: 200 } } as unknown as Parameters<typeof buildChunk>[0][number];
+  g.__canalRecallRetailBays = true;
+  try {
+    const c = buildChunk([tailor], origin, 'walls', streets);
+    const r = c.ranges.find(x => x.id.endsWith(RETAIL_BAY_SUFFIX))!;
+    let lettered = 0;
+    for (let i = r.start; i < r.start + r.count; i++) if (c.layers[i] === 200) lettered++;
+    assert.ok(lettered > 0, 'TOVERSCHAAR is lettered');
+    const [p] = bayFronts([narrow], { template: 'tailor', at: ll(2.7, -0.3), word: 'TOVERSCHAAR' }, origin);
+    assert.equal(p.front.meet, 'both');
+  } finally { delete g.__canalRecallRetailBays; }
+});
