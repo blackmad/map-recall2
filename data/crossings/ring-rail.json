@@ -243430,7 +243430,7 @@
     ]
    },
    "heights": {
-    "streetUnder": 2.17,
+    "streetUnder": -0.3,
     "deckTop": 6.47,
     "soffit": 5.57,
     "soffitEstimated": true
@@ -243509,7 +243509,7 @@
     "panoramas": [
      "recording_2025-07-01_09-03-48_02888 (2025-07-01, heading 115)"
     ],
-    "notes": "Ortho: the Radarweg and Orlyplein road decks cross the station tracks west of Sloterdijk; panorama 02888 shows the station hall and the deck edge. Kind road-over-rail."
+    "notes": "Ortho: the Radarweg and Orlyplein road decks cross the station tracks west of Sloterdijk; panorama 02888 shows the station hall and the deck edge. Kind road-over-rail. Corrected 2026-12-17 (lane 0-B2): streetUnder 2.17 was the platforms; the record's passage is the railway, whose bed reads -0.2..-0.4 in AHN dtm west of the deck (52.3891-52.3893, 4.8340-4.8350), so streetUnder -0.3."
    },
    "disagreements": [
     "untagged: OSM way 164078422 (footway) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)",
@@ -243522,7 +243522,7 @@
    "reviewed": {
     "by": "lane G3 (claude-opus-5-5)",
     "on": "2026-11-10",
-    "verdict": "confirmed"
+    "verdict": "corrected"
    }
   },
   {
