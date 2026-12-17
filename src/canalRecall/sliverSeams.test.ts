@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { SLIVER_MAX_M, SeamIndex, sliverSeams, type SeamEdge, type SeamOwner } from './sliverSeams.js';
+import { gapNear, partyWallGaps, sharedRuns, sliceAt, type XY } from './partyWallGaps.js';
+
+// Edges of a CCW rectangle (outward normal on the right of travel, as threeBuildingMesh.ts ringEdges lays them out).
+const rect = (x0: number, y0: number, x1: number, y1: number): SeamEdge[] => {
+  const p: XY[] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  return p.map((a, i) => {
+    const b = p[(i + 1) % 4], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+    return { x0: a[0], y0: a[1], x1: b[0], y1: b[1], len, nx: dy / len, ny: -dx / len, hole: false };
+  });
+};
+const owner = (id: string, edges: SeamEdge[], top = 12, draws?: boolean): SeamOwner => ({ id, edges, base: 0, top, ...(draws === undefined ? {} : { draws }) });
+
+test('a 22 cm slit between two row houses gets a strip at each mouth, drawn by one of the pair', () => {
+  // db01db2e-like: house A 0..6 m, house B from 6.22 m, both 10 m deep; the street is y = 0.
+  const a = owner('NL.IMBAG.Pand.0363100012160871', rect(0, 0, 6, 10)), b = owner('NL.IMBAG.Pand.0363100012233589', rect(6.22, 0, 12, 10), 15);
+  const index = new SeamIndex([a, b]);
+  const fromA = sliverSeams(a, index), fromB = sliverSeams(b, index);
+  assert.equal(fromA.length + fromB.length, 2, 'one strip per mouth, once');
+  const strips = fromA.length ? fromA : fromB;
+  for (const s of strips) {
+    assert.ok(Math.abs(s.e.len - 0.22) < 1e-6, `spans the slit (${s.e.len})`);
+    assert.equal(s.z0, 0); assert.equal(s.z1, 12, 'up to the lower top');
+    // flush with the two fronts or backs, facing out of the slit
+    const y = s.e.y0;
+    assert.ok(Math.abs(y) < 1e-6 || Math.abs(y - 10) < 1e-6, `at a mouth (${y})`);
+    assert.equal(s.e.ny, y < 5 ? -1 : 1, 'faces the street at the front, the yard at the back');
+    // right of travel is outward
+    assert.ok(Math.abs((s.e.y1 - s.e.y0) / s.e.len - s.e.nx) < 1e-9 && Math.abs(-(s.e.x1 - s.e.x0) / s.e.len - s.e.ny) < 1e-9);
+  }
+});
+
+test('the other house draws when the lower id cannot (no plain wall)', () => {
+  const a = owner('A', rect(0, 0, 6, 10), 12, false), b = owner('B', rect(6.2, 0, 12, 10));
+  const index = new SeamIndex([a, b]);
+  assert.equal(sliverSeams(b, index).length, 2);
+});
+
+test('touching houses, a real alley, and a corner touch draw nothing', () => {
+  for (const gap of [0, 0.01, SLIVER_MAX_M + 0.05, 1.2]) {
+    const a = owner('A', rect(0, 0, 6, 10)), b = owner('B', rect(6 + gap, 0, 12, 10));
+    assert.equal(sliverSeams(a, new SeamIndex([a, b])).length, 0, `gap ${gap}`);
+  }
+  const a = owner('A', rect(0, 0, 6, 10)), c = owner('C', rect(6.2, 9, 12, 20));
+  assert.equal(sliverSeams(a, new SeamIndex([a, c])).length, 0, 'a 1 m overlap is not a party wall');
+});
+
+test('party-wall audit: the slit is a gap before the strip and closed after it', () => {
+  // Two boxes as triangle soups (walls only), 0.22 m apart.
+  const box = (x0: number, x1: number, h: number) => {
+    const P: number[] = [], T: number[] = [];
+    for (const e of rect(x0, 0, x1, 10)) { const v = P.length / 3; P.push(e.x0, e.y0, 0, e.x1, e.y1, 0, e.x1, e.y1, h, e.x0, e.y0, h); T.push(v, v + 1, v + 2, v, v + 2, v + 3); }
+    return { P, T };
+  };
+  const A = box(0, 6, 12), B = box(6.22, 12, 15);
+  const rings: XY[][] = [[[0, 0], [6, 0], [6, 10], [0, 10], [0, 0]], [[6.22, 0], [12, 0], [12, 10], [6.22, 10], [6.22, 0]]];
+  const runs = sharedRuns(rings);
+  assert.equal(runs.length, 1);
+  assert.ok(Math.abs(runs[0].sep - 0.22) < 1e-9);
+  const before = partyWallGaps(runs, (i, z) => sliceAt(i ? B.P : A.P, i ? B.T : A.T, z), () => [1.5, 5]);
+  assert.ok(before.every(g => Math.abs(g.gapM - 0.22) < 1e-6), 'the slit is 22 cm');
+  // add A's strips (as quads) and measure again
+  const strips = sliverSeams(owner('A', rect(0, 0, 6, 10)), new SeamIndex([owner('A', rect(0, 0, 6, 10)), owner('B', rect(6.22, 0, 12, 10), 15)]));
+  for (const s of strips) { const v = A.P.length / 3; A.P.push(s.e.x0, s.e.y0, s.z0, s.e.x1, s.e.y1, s.z0, s.e.x1, s.e.y1, s.z1, s.e.x0, s.e.y0, s.z1); A.T.push(v, v + 1, v + 2, v, v + 2, v + 3); }
+  const after = partyWallGaps(runs, (i, z) => sliceAt(i ? B.P : A.P, i ? B.T : A.T, z), () => [1.5, 5]);
+  assert.ok(after.every(g => g.gapM < 0.01), `closed (${after.map(g => g.gapM.toFixed(3))})`);
+  assert.equal(gapNear([], [[0, 0, 1, 0]], [0, 0]), Infinity, 'nothing drawn there is not judged');
+});

@@ -42,7 +42,7 @@ for (const spec of all('free')) {
 fs.mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch({
   ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}),
-  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--js-flags=--max-old-space-size=6144'],
 });
 const context = await browser.newContext({ viewport: { width: 1326, height: 761 }, deviceScaleFactor: 1 });
 await context.route(/ingest\.(us\.)?sentry\.io/, r => r.fulfill({ status: 200, body: '{}' }));
@@ -52,7 +52,7 @@ const page = await context.newPage();
 page.on('pageerror', e => console.log('pageerror', String(e).slice(0, 200)));
 const qs = [poses[0].fps ? 'cam=fps' : 'cam=chase', poses[0].eye ? `fpsEye=${poses[0].eye}` : '', opt('qs', '')].filter(Boolean).join('&');
 await page.goto(`http://127.0.0.1:${port}/canal-drive/?engine=own&ride=free&${qs}`);
-await page.waitForFunction(() => window.canalRecallGame?.state === 4 && window.canalRecallGame.camera?.introOverview === 0 && window.canalRecallGame.freeRide, null, { timeout: 240_000 });
+await page.waitForFunction(() => window.canalRecallGame?.state === 4 && window.canalRecallGame.camera?.introOverview === 0 && window.canalRecallGame.freeRide, null, { timeout: 600_000 });
 await page.evaluate(() => { const g = canalRecallGame; g.camera.viewMode = 'chase'; g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; }; });
 await page.evaluate(() => {
   const car = window.CanalRecallCar, g = canalRecallGame;
@@ -87,7 +87,7 @@ for (let r = 0; r < 4; r++) {
 await page.waitForFunction(() => { const s = canalRecallGame.vectorMap.worldSettled?.(); return !s || s.settled !== false; }, null, { timeout: 90_000, polling: 250 }).catch(() => console.log('not settled'));
 await page.waitForTimeout(settle);
 await page.screenshot({ path: path.join(outDir, `${pose.name}-probe.jpg`), type: 'jpeg', quality: 85 });
-const hits = await page.evaluate(async pxs => {
+  const hits = await page.evaluate(async pxs => {
   const THREE = await import('/node_modules/three/build/three.module.js');
   const f = canalRecallGame.vectorMap._sharedFrame, scene = f.scene;
   const P = new THREE.Matrix4().fromArray(f.camera.projectionMatrix.elements), Pi = P.clone().invert();
@@ -97,14 +97,17 @@ const hits = await page.evaluate(async pxs => {
   const tb = canalRecallGame.vectorMap._threeBuildings;
   const chunkOf = new Map();
   for (const [key, e] of tb?.chunks ?? []) if (e.mesh) chunkOf.set(e.mesh, { key, e });
+  for (const e of tb?.bakedEntries?.values() ?? []) if (e.mesh) chunkOf.set(e.mesh, { key: `baked:${e.key}`, e });
   const facadeInfo = h => {
     const c = chunkOf.get(h.object) ?? chunkOf.get(h.object.parent);
     if (!c) return null;
     const g = c.e.mesh.geometry, vi = g.index ? g.index.getX(h.faceIndex * 3) : h.faceIndex * 3;
     let id = null;
     for (const [rid, r] of c.e.ranges ?? []) if (vi >= r.start && vi < r.start + r.count) { id = rid; break; }
+    // `hidden` (per vertex, 1 = not drawn: a landmark's suppression, a swap) and `swapSlot`: whether the hit really draws.
+    const hidden = g.getAttribute('hidden')?.array ? g.getAttribute('hidden').getX(vi) : null, slot = g.getAttribute('swapSlot')?.array ? g.getAttribute('swapSlot').getX(vi) : null;
     const layer = g.getAttribute('layer')?.getX(vi), tint = g.getAttribute('tint'), accent = g.getAttribute('accent');
-    return { chunk: c.key, id, vi, layer, tint: tint && [0, 1, 2, 3].map(k => tint.getComponent(vi, k)), accent: accent && [0, 1, 2, 3].map(k => accent.getComponent(vi, k)), uv: g.getAttribute('uv')?.array ? [g.getAttribute('uv').getX(vi), g.getAttribute('uv').getY(vi)] : null };
+    return { chunk: c.key, id, vi, hidden, slot, layer, tint: tint && [0, 1, 2, 3].map(k => tint.getComponent(vi, k)), accent: accent && [0, 1, 2, 3].map(k => accent.getComponent(vi, k)), uv: g.getAttribute('uv')?.array ? [g.getAttribute('uv').getX(vi), g.getAttribute('uv').getY(vi)] : null };
   };
   const out = [];
   for (let [x, y] of pxs) {
@@ -138,6 +141,12 @@ const hits = await page.evaluate(async pxs => {
   }
   return out;
 }, pose.pixels);
-for (const h of hits) { console.log('px', h.px.join(',')); for (const x of h.hits) console.log('  ', JSON.stringify(x)); }
+  const brief = x => `d ${x.d} ${x.facade ? `${x.facade.chunk} ${x.facade.id} layer ${x.facade.layer}${x.facade.hidden ? ' HIDDEN' : ''}${x.facade.slot ? ` slot ${x.facade.slot}` : ''}` : x.path.split(' / ').slice(-3).join('/')}`;
+  for (const h of hits) {
+    // Two surfaces within 5 cm along the ray, from different meshes or buildings: a coplanar pair (z-fight candidate).
+    const [a, b] = h.hits, pair = a && b && Math.abs(b.d - a.d) < 0.05 && (a.path !== b.path || a.facade?.id !== b.facade?.id || a.facade?.chunk !== b.facade?.chunk);
+    if (process.argv.includes('--brief')) { console.log(`${pose.name} px ${h.px.join(',')}${pair ? ' COPLANAR' : ''}: ${h.hits.slice(0, 3).map(brief).join(' | ')}`); continue; }
+    console.log('px', h.px.join(','), pair ? 'COPLANAR' : ''); for (const x of h.hits) console.log('  ', JSON.stringify(x));
+  }
 }
 await browser.close();
