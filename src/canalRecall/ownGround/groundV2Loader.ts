@@ -27,10 +27,10 @@ export const V2_OWNED_SOURCES: ReadonlySet<GroundSource> = new Set<GroundSource>
 export const V2_REPLACE_DZ_M = 0.6;
 /**
  * The worker's fills past the cell's edge (and the outer parts of dropped triangles) are lowered this much: they are
- * the overhang a worker-built neighbour relies on, and a baked neighbour's surface must win over them (the Piet
- * Kranenbergpad bank, OSM park over the bake's BGT pond, drew as a grass wedge at 2 cm below it).
+ * the overhang a neighbour relies on where it has no surface of its own, and where a baked neighbour has one, that
+ * one wins instead of tying with it (overhang over the neighbour's bake: p10-p90 within ±4 cm, Piet Kranenbergpad).
  */
-export const V2_OVERHANG_SINK_M = 0.1;
+export const V2_OVERHANG_SINK_M = 0.05;
 const OVERHANG_SOURCES: ReadonlySet<GroundSource> = new Set<GroundSource>(['land', 'osmArea', 'park', 'pocket']);
 const RES_M = 1;
 

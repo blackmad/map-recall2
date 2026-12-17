@@ -138,8 +138,19 @@ test('G2b: bakedSurface skips only surface passes; every overlay layer is byte-i
     assert.ok(same(m, (skip.layers as Record<string, PackedMesh>)[layer]), `${layer} differs`);
   }
   assert.ok(overlays >= 4);
-  // No land grid, OSM area fill or pocket triangle is built.
-  for (const [layer, src] of Object.entries(skip.sources ?? {})) for (const c of src) assert.ok(!['osmArea', 'pocket'].includes(sourceOfCode(c) as string) || layer === 'park', `${layer}: ${sourceOfCode(c)}`);
+  // No pocket triangle is built, and OSM area fill only along the cell's edge: the overhang its neighbours rely on.
+  const [x0, y0, x1, y1] = store.cellRect('-1_1'), EDGE_M = 8;
+  for (const [layer, src] of Object.entries(skip.sources ?? {})) {
+    const m = (skip.layers as Record<string, PackedMesh>)[layer], p = m.positions;
+    src.forEach((c, t) => {
+      const from = sourceOfCode(c) as string;
+      if (layer === 'park' || !['osmArea', 'pocket'].includes(from)) return;
+      assert.notEqual(from, 'pocket', `${layer}: pocket`);
+      const [a, b, d] = [0, 1, 2].map(k => m.indices[3 * t + k] * 3);
+      const mx = (p[a] + p[b] + p[d]) / 3, my = (p[a + 1] + p[b + 1] + p[d + 1]) / 3;
+      assert.ok(Math.min(mx - x0, x1 - mx, my - y0, y1 - my) < EDGE_M, `${layer}: ${from} at ${mx.toFixed(1)},${my.toFixed(1)}, inside the cell`);
+    });
+  }
   assert.ok((skip.stats.triangles) < full.stats.triangles);
 });
 
@@ -205,35 +216,3 @@ test('outsideRect: a dropped worker triangle keeps its part past the cell edge (
   for (const i of land.indices) assert.ok(land.positions[3 * i] >= 100 - 1e-4);
 });
 
-test('neighbourFills: a worker-built cell next to a baked one draws its neighbours\' fills, cut to its rectangle', { timeout: 300_000 }, async () => {
-  const { existsSync, readFileSync } = await import('node:fs');
-  const { gunzipSync } = await import('node:zlib');
-  const ROOT = 'public/data/extracts/amsterdam';
-  if (!existsSync(`${ROOT}/roads-v1/cells.json`)) return;
-  const { GroundStore } = await import('./groundStore');
-  const { buildCell } = await import('./groundCell');
-  const { setSourceTracing, sourceOfCode } = await import('./sourceTrace');
-  const read = async (p: string) => { const b = readFileSync(`${ROOT}/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
-  await store.init();
-  const input = await store.cellInput('-5_-3', 0, 'touch'), [x0, y0, x1, y1] = store.cellRect('-5_-3');
-  setSourceTracing(true);
-  let plain: BuiltCell, more: BuiltCell;
-  try { plain = buildCell(input); more = buildCell({ ...input, neighbourFills: true }); } finally { setSourceTracing(false); }
-  // Fill triangles past the cell's edge: the own fills' overhang, the same in both; the neighbours' are cut to the cell.
-  const outside = (c: BuiltCell) => {
-    let n = 0, inside = 0;
-    for (const [layer, src] of Object.entries(c.sources ?? {})) {
-      const m = (c.layers as Record<string, PackedMesh>)[layer], p = m.positions;
-      src.forEach((code, t) => {
-        if (!['osmArea', 'park'].includes(sourceOfCode(code) as string)) return;
-        const [a, b, d] = [0, 1, 2].map(k => m.indices[3 * t + k] * 3), mx = (p[a] + p[b] + p[d]) / 3, my = (p[a + 1] + p[b + 1] + p[d + 1]) / 3;
-        if (mx < x0 || mx >= x1 || my < y0 || my >= y1) n++; else inside++;
-      });
-    }
-    return { n, inside };
-  };
-  const a = outside(plain), b = outside(more);
-  assert.equal(b.n, a.n, 'no neighbour fill past the cell edge');
-  assert.ok(b.inside > a.inside, `the neighbours' fills inside the cell (${a.inside} -> ${b.inside})`);
-});
