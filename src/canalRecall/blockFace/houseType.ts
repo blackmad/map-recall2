@@ -14,7 +14,7 @@
  * byte-identically. Stage 2 (content-hash instancing of the resolved slots) is a re-encoding after compile and is not
  * part of this module.
  */
-import type {CanalHouseIntent, FrontIntent, GroundFrontIntent, PaletteIntent, ShopfrontIntent} from '../buildingRecipe/intent.ts';
+import type {CanalHouseIntent, FrontIntent, GroundFrontIntent, PaletteIntent, RetailSlotIntent, ShopfrontIntent} from '../buildingRecipe/intent.ts';
 import {frontGrid} from '../buildingRecipe/intent.ts';
 import {mirrorStripeZone} from '../buildingRecipe/brickStripes.ts';
 import type {HouseDesign, RhythmSpec} from './intent.ts';
@@ -29,7 +29,7 @@ export const CROWN_KEYS = ['gable', 'crownCap', 'crownCapSpan', 'crownCapRise', 
  */
 export const CROWN_BODY_KEYS = ['cornice', 'windowHead', 'windowSurround'] as const;
 /** The ground storey (with souterrain/stoop): a ground variant or a per-house shop sets these. */
-export const GROUND_KEYS = ['doorBay', 'doorArch', 'basement', 'souterrain', 'tallGround', 'shopfront', 'groundFront', 'shutters', 'groundCanopy', 'doorReveal', 'extraDoorBays', 'doorPairs', 'doorRow', 'stoop', 'basementDoor', 'doorSurround', 'stoopRails', 'pairTransom', 'wideGround'] as const;
+export const GROUND_KEYS = ['doorBay', 'doorArch', 'basement', 'souterrain', 'tallGround', 'shopfront', 'retailSlot', 'groundFront', 'shutters', 'groundCanopy', 'doorReveal', 'extraDoorBays', 'doorPairs', 'doorRow', 'stoop', 'basementDoor', 'doorSurround', 'stoopRails', 'pairTransom', 'wideGround'] as const;
 /** Keys a type never sets: identity and frontage split come from the face/placement. */
 const PLACEMENT_KEYS = ['id', 'street', 'share'] as const;
 type CrownKey = typeof CROWN_KEYS[number];
@@ -69,6 +69,10 @@ export function resizePerStorey<F extends {storeyHeights?: number[]; windowHeigh
     const storeyBays = b.storeyBays && Object.fromEntries(Array.from({length: to}, (_, n) => n).filter(n => b.storeyBays![String(src(n))]).map(n => [String(n), b.storeyBays![String(src(n))]]));
     out.balconies = {...b, storeys: keep(b.storeys), ...(b.styleStoreys ? {styleStoreys: keep(b.styleStoreys)} : {}), ...(storeyBays ? {storeyBays} : {})};
   }
+  if (f.retailSlot && typeof f.retailSlot === 'object') {
+    const rs = f.retailSlot;
+    if (rs.residentialDoor || rs.bays || rs.awning?.extent) throw Error(`${f.id}: a type ground with a side-specific retailSlot cannot be mirrored; give the retailSlot per house`);
+  }
   return out;
 }
 
@@ -107,7 +111,7 @@ export interface HouseTypeIntent {
 /** One module of a placement (several house modules in one BAG pand: one front per module, left to right). */
 export interface ModulePlacement {
   crown?: string;
-  ground?: string | {shopfront: ShopfrontIntent} | {groundFront: GroundFrontIntent};
+  ground?: string | {shopfront: ShopfrontIntent} | {retailSlot: RetailSlotIntent | true} | {groundFront: GroundFrontIntent};
   mirror?: boolean;
   doorBay?: number | null;
   /** Share of the pand's frontage (default: equal shares). */
@@ -179,7 +183,7 @@ export function mirrorFront(f: FrontIntent): FrontIntent {
   // An alternating row (`repeat.mirrorAlternate`) is mirrored as a whole by laying its modules in the other order
   // (fit.ts `repeat.mirrored`): the module stays as authored, only the side-specific front-wide fields cannot follow.
   if (f.repeat?.mirrorAlternate) {
-    const sided = (['lisenes', 'brickStripes', 'shopfront', 'groundFront', 'gridAt', 'crownAt', 'crownBays', 'crownGroups', 'tower', 'dormerAt', 'bayWindows', 'stairLight', 'loggia'] as const).filter(k => f[k] !== undefined);
+    const sided = (['lisenes', 'brickStripes', 'shopfront', 'retailSlot', 'groundFront', 'gridAt', 'crownAt', 'crownBays', 'crownGroups', 'tower', 'dormerAt', 'bayWindows', 'stairLight', 'loggia'] as const).filter(k => f[k] !== undefined);
     if (sided.length) throw Error(`${f.id}: repeat.mirrorAlternate with ${sided.join(', ')} inside a mirrored type`);
     const {mirrored, ...repeat} = f.repeat;
     return {...f, repeat: mirrored ? repeat : {...repeat, mirrored: true}};
@@ -236,6 +240,10 @@ export function mirrorFront(f: FrontIntent): FrontIntent {
   if (f.shopfront) {
     const sf = f.shopfront;
     if (sf.sign || sf.residentialDoor || sf.bays || sf.awning?.extent || (sf.entrance && /left|right/.test(sf.entrance))) throw Error(`${f.id}: a type ground with lettering or a side-specific shop cannot be mirrored; give the shop per house`);
+  }
+  if (f.retailSlot && typeof f.retailSlot === 'object') {
+    const rs = f.retailSlot;
+    if (rs.residentialDoor || rs.bays || rs.awning?.extent) throw Error(`${f.id}: a type ground with a side-specific retailSlot cannot be mirrored; give the retailSlot per house`);
   }
   return out;
 }
@@ -314,7 +322,7 @@ export function resolvePlacement(t: HouseTypeIntent, place: HousePlacement, stre
     // The visual module is read off the strip as seen, so it is applied after mirroring.
     if (place.visualSpan) f.gridAt = {from: place.visualSpan.from, to: place.visualSpan.to};
     // As-seen fields (never mirrored): the house's own shop/ground front and an explicit door bay.
-    if (perHouse && Object.keys(perHouse).length) { if ('shopfront' in perHouse) delete f.groundFront; if ('groundFront' in perHouse) { delete f.shopfront; f.basement = 'none'; } f = {...f, ...perHouse}; }
+    if (perHouse && Object.keys(perHouse).length) { if ('shopfront' in perHouse) { delete f.groundFront; delete f.retailSlot; } if ('retailSlot' in perHouse) { delete f.groundFront; delete f.shopfront; } if ('groundFront' in perHouse) { delete f.shopfront; delete f.retailSlot; f.basement = 'none'; } f = {...f, ...perHouse}; }
     const door = m.doorBay !== undefined ? m.doorBay : place.doorBay;
     if (door !== undefined) f.doorBay = door;
     // A house's own ground (a shop with a residential door) keeps the type's measured door reveal (its default ground's
@@ -322,7 +330,7 @@ export function resolvePlacement(t: HouseTypeIntent, place: HousePlacement, stre
     if (perHouse && Object.keys(perHouse).length) {
       const typeReveal = t.grounds && Object.keys(t.grounds).length ? Object.values(t.grounds)[0].doorReveal : undefined;
       if ((f as {doorReveal?: unknown}).doorReveal === null) delete f.doorReveal;
-      else if (typeReveal && !('doorReveal' in perHouse) && !f.groundFront && !f.doorArch && (f.shopfront ? !!f.shopfront.residentialDoor : f.doorBay !== null)) f.doorReveal = typeReveal;
+      else if (typeReveal && !('doorReveal' in perHouse) && !f.groundFront && !f.doorArch && (f.shopfront ? !!f.shopfront.residentialDoor : f.retailSlot ? !!(typeof f.retailSlot === 'object' && f.retailSlot.residentialDoor) : f.doorBay !== null)) f.doorReveal = typeReveal;
     }
     return f;
   });

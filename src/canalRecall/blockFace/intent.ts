@@ -361,7 +361,7 @@ export function houseIntents(face: BlockFaceIntent, load: TypeLoader = defaultTy
 }
 
 /** The street front of a face house that carries a rigid canopy, if any. */
-export const rigidCanopyFront = (intent: CanalHouseIntent, street: string) => intent.fronts.find(f => f.street === street && f.shopfront?.awning?.style === 'rigid');
+export const rigidCanopyFront = (intent: CanalHouseIntent, street: string) => intent.fronts.find(f => f.street === street && (f.shopfront?.awning ?? (typeof f.retailSlot === 'object' ? f.retailSlot.awning : undefined))?.style === 'rigid');
 
 /** Problems with `continuity.canopy`: adjacent members in street order, each with a rigid canopy on the face street, evidence. */
 function canopyProblems(face: BlockFaceIntent, intents: CanalHouseIntent[]): string[] {
@@ -429,8 +429,8 @@ export function validateBlockFace(input: unknown, order?: string[], load: TypeLo
     const front = intents[i]?.fronts[0];
     if (front && g) {
       const trading = !['residential', 'office', 'vacant'].includes(g.use);
-      if (g.use === 'residential' && front.shopfront) problems.push(`${at}: residential ground floor must not have a shopfront`);
-      if (trading && !front.shopfront && !front.groundFront) problems.push(`${at}: ${g.use} ground floor needs a shopfront (or a historic groundFront)`);
+      if (g.use === 'residential' && (front.shopfront || front.retailSlot)) problems.push(`${at}: residential ground floor must not have a shopfront`);
+      if (trading && !front.shopfront && !front.retailSlot && !front.groundFront) problems.push(`${at}: ${g.use} ground floor needs a retailSlot, shopfront or historic groundFront`);
       if (front.shopfront?.sign && g.name && !g.name.toUpperCase().replace(/[^A-Z0-9]/g, '').includes(front.shopfront.sign.text.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4))) problems.push(`${at}: sign "${front.shopfront.sign.text}" does not match the use name "${g.name}"`);
     }
     problems.push(...returnsProblems(h.returns, at));

@@ -60,7 +60,7 @@ export const DOOR_REVEAL = {riser: 0.17, sideDoorM: 0.9, sideDoorH: 2.3, doorTri
   shade: [1, 0.8, 0.78] as readonly number[]} as const;
 
 /** Problems with `doorReveal` on one front (`door`: the front has a door it can recess). */
-export function doorRevealProblems(d: unknown, front: {doorBay: number | null; doorArch?: unknown; groundFront?: unknown; shopfront?: {residentialDoor?: unknown}}, at: string): string[] {
+export function doorRevealProblems(d: unknown, front: {doorBay: number | null; doorArch?: unknown; groundFront?: unknown; shopfront?: {residentialDoor?: unknown}; retailSlot?: true | {residentialDoor?: unknown}}, at: string): string[] {
   const a = `${at}.doorReveal`;
   if (!d || typeof d !== 'object' || Array.isArray(d) || Object.keys(d).some(k => !KEYS.includes(k))) return [`${a}: {form, deep, steps?, riser?, jamb?, span?, sideDoors?, leaf?, edge?}`];
   const o = d as Record<string, unknown>, p: string[] = [];
@@ -75,7 +75,8 @@ export function doorRevealProblems(d: unknown, front: {doorBay: number | null; d
   if (o.leaf !== undefined && o.leaf !== 'door' && o.leaf !== 'glazed') p.push(`${a}.leaf: door | glazed`);
   if (o.edge !== undefined && o.edge !== true) p.push(`${a}.edge: true or absent`);
   if (front.groundFront !== undefined) p.push(`${a}: a groundFront draws its own doors`);
-  if (front.doorBay === null && !front.shopfront?.residentialDoor) p.push(`${a}: needs a door (doorBay or a shop's residentialDoor)`);
+  const slotRd = typeof front.retailSlot === 'object' ? front.retailSlot?.residentialDoor : undefined;
+  if (front.doorBay === null && !front.shopfront?.residentialDoor && !slotRd) p.push(`${a}: needs a door (doorBay or a shop's residentialDoor)`);
   return p;
 }
 
