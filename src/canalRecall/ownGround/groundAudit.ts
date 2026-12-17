@@ -51,7 +51,8 @@ const RAISED: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['deckTop', 'deckB
 export const RAIL_ON_DECK: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['ballast', 'track']);
 export const railOnDeck = (lo: GroundLayer, hi: GroundLayer): boolean => hi === 'deckTop' && RAIL_ON_DECK.has(lo);
 
-export interface Window { id: string; x: number; y: number; r: number }
+/** A circle; `test`: and only where it holds (a band along a deck's cap ring: check-viaducts.ts edge faults). */
+export interface Window { id: string; x: number; y: number; r: number; test?: (x: number, y: number) => boolean }
 export interface OpenRing { pts: Vec2[]; holes: Vec2[][]; bb: [number, number, number, number] }
 
 export interface Defects { sliverN: number; sliverM2: number; thinM2: number; pokeM2: number; zfightM2: number; crackM2: number; floatM2: number; voidM2: number; /** Subsets: poke more than 5 cm, float more than 30 cm (visible, not offset-resolved). */ pokeSevereM2: number; floatSevereM2: number; /** T-junction cracks (same-layer vertex on a boundary edge, 5 mm or more off it) and those 5 cm or more: counts, not areas. */ tjN: number; tjSevereN: number; shardM2: number }
@@ -143,7 +144,7 @@ export function auditCell(input: AuditInput): CellAudit {
     const k = tileAt(x, y);
     let t = tiles.get(k); if (!t) tiles.set(k, t = emptyTally());
     const out = [total, t];
-    for (const w of windows) if ((x - w.x) ** 2 + (y - w.y) ** 2 <= w.r * w.r) out.push(win[w.id]);
+    for (const w of windows) if ((x - w.x) ** 2 + (y - w.y) ** 2 <= w.r * w.r && (!w.test || w.test(x, y))) out.push(win[w.id]);
     return out;
   };
   const record = (kind: Defect, layer: string, x: number, y: number, m2: number) => {

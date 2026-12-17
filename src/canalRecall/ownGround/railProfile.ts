@@ -143,6 +143,9 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
     return i;
   };
   const wayNodes = new Map<string, { nodes: number[]; s: number[]; p: Vec2[] }>(), onBridge: number[] = [];
+  // On a heavy-rail bridge way: only these take the brick-arch viaduct floor (MASONRY_VIADUCT_MIN_Z), as only they are
+  // drawn masonry (railTracks.ts `style`); a tram deck inside a viaduct's box stood 6.3 m over its join at Centraal.
+  const onRailBridge: number[] = [];
   for (const [k, w] of all) {
     const st = stations(w.points, PROFILE_STEP_M), g = RAIL_GRADE[w.kind];
     const nodes = st.p.map((p, j) => {
@@ -155,7 +158,7 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
       if (a === b || a < 0 || b < 0) continue;
       // A deck edge: on a bridge, or beside a platform (levelled from the track past it).
       const deck = w.bridge || (under[a] && under[b]);
-      if (w.bridge) { onBridge[a] = 1; onBridge[b] = 1; }
+      if (w.bridge) { onBridge[a] = 1; onBridge[b] = 1; if (w.kind === 'rail') { onRailBridge[a] = 1; onRailBridge[b] = 1; } }
       adj[a].push({ to: b, len, bridge: deck, grade: g }); adj[b].push({ to: a, len, bridge: deck, grade: g });
     }
     wayNodes.set(k, { nodes, s: st.s, p: st.p });
@@ -190,7 +193,7 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
   }
   const env = new Float64Array(N).fill(-Infinity), heap = new Heap();
   for (let i = 0; i < N; i++) if (onGround[i]) {
-    const v = onBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? Math.max(h0[i], MASONRY_VIADUCT_MIN_Z) : h0[i];
+    const v = onRailBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? Math.max(h0[i], MASONRY_VIADUCT_MIN_Z) : h0[i];
     env[i] = v; heap.push(v, i);
   }
   let maxLift = 0;
@@ -231,7 +234,7 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
       }
       for (let j = 0; j < members.length; j++) if (d[j] < Infinity) { const w = 1 / Math.max(d[j], 1e-3); wsum[j] += w; zsum[j] += w * z[a]; }
     }
-    const floorZ = (i: number) => (onBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? Math.max(h0[i], MASONRY_VIADUCT_MIN_Z) : h0[i]);
+    const floorZ = (i: number) => (onRailBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? Math.max(h0[i], MASONRY_VIADUCT_MIN_Z) : h0[i]);
     const free = members.filter(i => !isAnchor.has(i));
     for (const i of free) { const j = local.get(i)!; z[i] = Math.max(floorZ(i), wsum[j] > 0 ? zsum[j] / wsum[j] : h0[i]); }
     for (let it = 0; it < HARMONIC_ITERATIONS; it++) {
