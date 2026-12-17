@@ -291,3 +291,42 @@ export function viaductMesh(v: RailViaduct, project: (p: LngLat) => Vec2, ground
   }
   return { body, top, deckTop, info: { id: v.id, deckZ: +deckZ.toFixed(2), soffitZ: +soffitZ.toFixed(2), floorZ: +ground(cx, cy).toFixed(2), wallFaceM: +wallFaceM.toFixed(2), piers, columns } };
 }
+
+/** A floor cap for the ground-height build: rings in the grid's planar frame, inside which the field never stands above `z` (NAP). */
+export interface GridFloorCap { id: string; rings: Vec2[][]; z: number }
+/** What one record's cap did to the grid: samples lowered, and the largest and median drop (metres). */
+export interface GridCapResult { id: string; lowered: number; maxDropM: number; medianDropM: number }
+
+/**
+ * capViaductFloor generalised to the crossing register (lane viaduct-decks-20261217): every reviewed record's deck rings
+ * at its measured street level (crossings.ts floorCaps, `heights.streetUnder`). A sample whose centre lies in a ring is
+ * lowered to the record's level; one under it is kept. A cap never lifts: under the Radarweg / Orlyplein deck the
+ * record's street (2.17 NAP, the track bed at the trench's rim) lies over the relief, and a lift would bury the rails
+ * and building bases (docs/ground-v2.md "Floor caps", groundV2Caps.ts cappedRelief: the same rule, the same rings).
+ * The first cap whose ring holds a sample sets it (the runtime's order: groundV2Caps.ts). Grid as capViaductFloor.
+ */
+export function capRecordFloors(grid: Grid, origin: Vec2, stepM: number, caps: readonly GridFloorCap[]): GridCapResult[] {
+  const out: GridCapResult[] = [];
+  const done = new Uint8Array(grid.data.length);
+  for (const c of caps) {
+    const drops: number[] = [];
+    for (const ring of c.rings) {
+      const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
+      const i0 = Math.max(0, Math.floor((Math.min(...xs) - origin[0]) / stepM) - 1), i1 = Math.min(grid.width - 1, Math.ceil((Math.max(...xs) - origin[0]) / stepM));
+      const j0 = Math.max(0, Math.floor((Math.min(...ys) - origin[1]) / stepM) - 1), j1 = Math.min(grid.height - 1, Math.ceil((Math.max(...ys) - origin[1]) / stepM));
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+        const k = j * grid.width + i;
+        if (done[k]) continue;
+        const x = origin[0] + (i + 0.5) * stepM, y = origin[1] + (j + 0.5) * stepM;
+        if (!insideRing(ring, x, y)) continue;
+        done[k] = 1;
+        const v = grid.data[k];
+        if (v === v && v > c.z) { drops.push(v - c.z); grid.data[k] = c.z; }
+      }
+    }
+    if (!drops.length) continue;
+    drops.sort((a, b) => a - b);
+    out.push({ id: c.id, lowered: drops.length, maxDropM: +drops[drops.length - 1].toFixed(2), medianDropM: +drops[drops.length >> 1].toFixed(2) });
+  }
+  return out;
+}
