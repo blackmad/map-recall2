@@ -65,7 +65,9 @@ jobs:
   gate:
     name: frame budget gate (${{ matrix.profile }})
     needs: counts
-    if: always()
+    # !cancelled(), not always(): a run superseded by a newer push cancels its counts, and the gate then failed on
+    # "no artifacts" (CI 2026-12-17, PR 417). A failed count still reaches the gate.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
