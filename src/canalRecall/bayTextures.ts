@@ -15,6 +15,7 @@ import { PALETTES, periodForYear, type Period, type TexturedLook } from './look/
 import { GLASS_STOPS } from './look/windowSdf.js';
 import { paintSurface, wallSurfaceOn, wallSurfaceStrength, type CellPart } from './look/wallSurface.js';
 import { stoneAccentsOn, stoneCellHex } from './look/stoneAccents.js';
+import { windowRecessOn } from './look/windowRecess.js';
 
 export const PX_PER_M = 100;
 export const BAY_PX = 520;
@@ -80,6 +81,8 @@ export interface BayVariant {
 /** The cell's wall is the smooth (painted, render) wall, not brick (wall() below). */
 export const isSmoothCell = (v: Pick<BayVariant, 'archetype' | 'wallMaterial'>): boolean => v.wallMaterial === 'smooth' || (v.archetype === 'modern' && v.wallMaterial !== 'brick');
 /** Lane E (`?wallSurface=1`, look/wallSurface.ts): a smooth cell paints a plaster or render surface. Read once, as the cells are. */
+/** Window recess, sills and plinth contact (look/windowRecess.ts). Read once, as the cells are. */
+const WINDOW_RECESS = windowRecessOn();
 const WALL_SURFACE = wallSurfaceOn(), WALL_SURFACE_K = WALL_SURFACE ? wallSurfaceStrength() : 1;
 /** `?stoneAccents=1` (look/stoneAccents.ts CELL_STONE): the cells' warm stone and stucco inks in the measured neutral family. Read once. */
 const STONE_CELLS = stoneAccentsOn();
@@ -231,6 +234,17 @@ function c19Head(p: Painter, x: number, y: number, w: number, h: number, v: BayV
 
 /** `door` (px across the cell): the door painted in this cell; with shutterDoorClear (shutterDoorClear.ts) a window whose
  *  leaves would come within DOOR_CLEAR_PX of it is painted without them. */
+/** Window recess (look/windowRecess.ts): a sill's lit top edge and the shadow it drops `drop` px down the wall. */
+function sillShade(p: Painter, sx: number, sy: number, sw: number, sh: number, drop: number, alpha: number): void {
+  const { ctx } = p;
+  p.shade(() => {
+    ctx.fillStyle = 'rgba(255,252,244,0.32)'; ctx.fillRect(sx + 1, sy, sw - 2, 1.5);
+    const sg = ctx.createLinearGradient(0, sy + sh, 0, sy + sh + drop);
+    sg.addColorStop(0, `rgba(18,14,12,${alpha})`); sg.addColorStop(1, 'rgba(18,14,12,0)');
+    ctx.fillStyle = sg; ctx.fillRect(sx + 1, sy + sh, sw - 2, drop);
+  });
+}
+
 function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: BayVariant, door?: readonly [number, number]): void {
   const { ctx } = p;
   const shape = v.shape, headRise = Math.min(w * .10, h * .07);
@@ -255,7 +269,15 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     if (v.lintel === 'arch' || (v.lintel === undefined && shape === 'arch')) { ctx.beginPath(); ctx.ellipse(x + w / 2, y + 2, w / 2 + (restrained ? 5 : 12), restrained ? 12 : 30, 0, Math.PI, 0); ctx.fill(); }
     else { p.rr(x - (restrained ? 4 : 12), y - (restrained ? 12 : 32), w + (restrained ? 8 : 24), restrained ? 8 : 26, 1); ctx.fill();
       p.shade(() => { if (!restrained) { ctx.strokeStyle = 'rgba(80,58,44,0.7)'; ctx.lineWidth = 2; for (let bx = x - 10; bx < x + w + 12; bx += 10) { ctx.beginPath(); ctx.moveTo(bx, y - 32); ctx.lineTo(bx, y - 6); ctx.stroke(); } } }); }
-    p.fill('ink', stone); p.rr(x - (restrained ? 4 : 10), y + h + 2, w + (restrained ? 8 : 20), restrained ? 5 : 12, 1); ctx.fill();
+    const sx = x - (restrained ? 4 : 10), sy = y + h + 2, sw = w + (restrained ? 8 : 20), sh = restrained ? 5 : 12;
+    p.fill('ink', stone); p.rr(sx, sy, sw, sh, 1); ctx.fill();
+    // Window recess (look/windowRecess.ts): the sill's lit top edge and its drop shadow on the wall below.
+    if (WINDOW_RECESS) sillShade(p, sx, sy, sw, sh, restrained ? 7 : 11, 0.36);
+  } else if (WINDOW_RECESS && v.sill !== 'board' && v.family !== 'ribbon' && v.family !== 'curtain' && !v.facadeAssembly && !v.groundAssembly && !v.entranceAssembly) {
+    // A punched opening with no lintel, sill board or assembly: a slim precast sill.
+    const sx = x - 3, sy = y + h + 1, sw = w + 6, sh = 4;
+    p.fill('ink', '#c4bfb5'); p.rr(sx, sy, sw, sh, 1); ctx.fill();
+    sillShade(p, sx, sy, sw, sh, 8, 0.32);
   }
   // Alternating pale masonry blocks sit outside the rectangular glazing, not in it.
   if (v.paleAccents && !v.entranceAssembly) {
@@ -286,6 +308,24 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     if (shape === 'segmental') { segmentalPath(ctx,x+m,y+m,w-2*m,h-2*m,headRise); ctx.fill(); }
     else if (shape === 'arch') { ctx.beginPath(); ctx.moveTo(x + m, y + h - m); ctx.lineTo(x + m, y + w / 2); ctx.arc(x + w / 2, y + w / 2, w / 2 - m, Math.PI, 0); ctx.lineTo(x + w - m, y + h - m); ctx.closePath(); ctx.fill(); }
     else { p.rr(x + m, y + m, w - 2 * m, h - 2 * m, 5); ctx.fill(); }
+    // Window recess (look/windowRecess.ts): the head's shadow down the top of the glass and the jambs' at its sides,
+    // clipped to the glass path just filled.
+    if (WINDOW_RECESS) {
+      ctx.save(); ctx.clip();
+      const headH = Math.min(28, (h - 2 * m) * 0.24);
+      const hg = ctx.createLinearGradient(0, y + m, 0, y + m + headH);
+      hg.addColorStop(0, 'rgba(0,0,0,0.28)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = hg; ctx.fillRect(x + m, y + m, w - 2 * m, headH);
+      if (v.family !== 'ribbon' && v.family !== 'curtain') {
+        const lg = ctx.createLinearGradient(x + m, 0, x + m + 7, 0);
+        lg.addColorStop(0, 'rgba(0,0,0,0.12)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = lg; ctx.fillRect(x + m, y + m, 7, h - 2 * m);
+        const rg = ctx.createLinearGradient(x + w - m - 7, 0, x + w - m, 0);
+        rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, 'rgba(0,0,0,0.12)');
+        ctx.fillStyle = rg; ctx.fillRect(x + w - m - 7, y + m, 7, h - 2 * m);
+      }
+      ctx.restore();
+    }
   });
   if (p.pass === 'mask') { ctx.fillStyle = '#000'; if (shape === 'segmental') { segmentalPath(ctx,x+m,y+m,w-2*m,h-2*m,headRise);ctx.fill(); } else ctx.fillRect(x + m, y + m, w - 2 * m, h - 2 * m); }
   // Muntins: six-over-six sashes, a cross in a punched opening.
@@ -797,7 +837,26 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
     }
   }
   // A dark plinth under a house's ground floor; a shop's paint runs to the pavement instead.
-  if (ground && !isShop && v.entranceAssembly !== 'raised-plain') { p.shade(() => { ctx.fillStyle = 'rgba(40,36,34,0.78)'; ctx.fillRect(0, h - 24, w, 24); }); }
+  if (ground && !isShop && v.entranceAssembly !== 'raised-plain') {
+    if (!WINDOW_RECESS) p.shade(() => { ctx.fillStyle = 'rgba(40,36,34,0.78)'; ctx.fillRect(0, h - 24, w, 24); });
+    else p.shade(() => {
+      // Window recess (look/windowRecess.ts): a capped stone plinth with joints, and its contact with the pavement.
+      ctx.fillStyle = 'rgba(34,31,29,0.72)'; ctx.fillRect(0, h - 24, w, 24);
+      ctx.fillStyle = 'rgba(255,250,242,0.16)'; ctx.fillRect(0, h - 24, w, 1.5);
+      ctx.fillStyle = 'rgba(18,16,14,0.28)'; ctx.fillRect(0, h - 22.5, w, 1.5);
+      ctx.strokeStyle = 'rgba(18,16,14,0.20)'; ctx.lineWidth = 1.5;
+      for (let jx = 130; jx < w; jx += 130) { ctx.beginPath(); ctx.moveTo(jx, h - 22); ctx.lineTo(jx, h); ctx.stroke(); }
+      const pg = ctx.createLinearGradient(0, h - 9, 0, h);
+      pg.addColorStop(0, 'rgba(12,10,9,0)'); pg.addColorStop(1, 'rgba(12,10,9,0.34)');
+      ctx.fillStyle = pg; ctx.fillRect(0, h - 9, w, 9);
+    });
+  } else if (WINDOW_RECESS && ground && isShop) {
+    p.shade(() => {
+      const pg = ctx.createLinearGradient(0, h - 8, 0, h);
+      pg.addColorStop(0, 'rgba(14,12,10,0)'); pg.addColorStop(1, 'rgba(14,12,10,0.26)');
+      ctx.fillStyle = pg; ctx.fillRect(0, h - 8, w, 8);
+    });
+  }
 }
 
 /** One tileable bay in colour plus its tint mask, drawn once per variant and cached. */
