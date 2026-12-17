@@ -104,6 +104,7 @@ import type { FurnitureItem } from './roofs/roofSlots.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
 import { bentFrontFacet, curvedFacets, curvedFrontsOn, facetSpan, facetU, mergeSteppedRuns, narrowFacetFit, narrowFacetWindowsOn, steppedFrontsOn, windowlessFacet, windowsOn, type FacetSpan, type NarrowFacetFit } from './bentFrontFacets.js';
 import { narrowerUpperCells } from './narrowFacetCells.js';
+import { SeamIndex, sliverSeams, sliverSeamsOn } from './sliverSeams.js';
 /** Door walls this much further from the street than the nearest still count as on the nearest road (stoop wall choice). */
 const STOOP_ROAD_SLACK_M = 4;
 
@@ -1140,6 +1141,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   const ownIds=new Set(prepared.map(p=>p.b.id));
   const contextPrepared = context.filter(input=>!ownIds.has(input.id)).map(input=>{const b=validatedSourceBuilding(input,origin);return {b,edges:b.polygons.flatMap(p=>p.flatMap((ring,i)=>ringEdges(ring,origin,i>0)))};});
   const cutters=[...prepared,...contextPrepared].flatMap(({b,edges})=>sourceWallCutGroups(b,edges));
+  // Sliver seams (sliverSeams.ts, lane faces-20261217): the mouths of a few-decimetre slit between two neighbours' footprints.
+  const seamIndex = mode === 'walls' && !recordMode && sliverSeamsOn()
+    ? new SeamIndex([...prepared.map(p => ({ id: p.b.id, edges: p.edges, base: p.b.minHeightM, top: p.top, draws: p.b.plainLayer !== undefined && !p.b.surveyedEnvelope })), ...contextPrepared.map(p => ({ id: p.b.id, edges: p.edges, base: p.b.minHeightM, top: p.b.lid ? p.b.heightM : facadeTopM(p.b.heightM), draws: p.b.plainLayer !== undefined && !p.b.surveyedEnvelope }))])
+    : null;
+  let sliverSeamQuads = 0;
   const wallCuts=sharedWallCuts(cutters);
   // Preserve original edge keys for source walls while using per-segment
   // source heights when this parent clips an ordinary/context neighbor.
@@ -1772,6 +1778,12 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const own = [...(retail?.cut?.e === e ? [retail.cut.cut] : []), ...(retail?.cuts?.filter(c => c.e === e).map(c => c.cut) ?? []), ...cellCuts.filter(c => c.e === e).map(c => c.cut)];
       return own.length ? [...(wallCuts.get(e) ?? []), ...own] : wallCuts.get(e) ?? [];
     };
+    // Sliver seams: plain wall across each mouth of a slit to a neighbour (none: nothing pushed, the buffers as before).
+    if (seamIndex && b.plainLayer !== undefined && !b.surveyedEnvelope) for (const strip of sliverSeams({ id: b.id, edges, base, top: buildingTop }, seamIndex)) {
+      const tint: [number, number, number, number] = [Math.min(255, wallRGB[0] * jitter), Math.min(255, wallRGB[1] * jitter), Math.min(255, wallRGB[2] * jitter), wallShade(strip.e.nx, strip.e.ny) * 255];
+      quads.push({ kind: 'wall-plain', e: strip.e, u0: 0, u1: Math.max(0.01, strip.e.len / 5), v0: strip.z0 / 3, v1: strip.z1 / 3, layer: b.plainLayer, accent: wallAccent, z0: strip.z0, z1: strip.z1, tint, along0: 0, along1: 1 });
+      sliverSeamQuads++;
+    }
     // Clip conflicting wall rectangles while retaining their original UV grid.
     // A window row cut part-way by a lower neighbour's box keeps only whole rows (partyWallStoreys.ts, feedback 18a9d3).
     const visibleQuads = quads.flatMap(q => wholeCellPieces(q, subtractWallCuts(q, cutsFor(q.e), (p, r) => {
@@ -2091,6 +2103,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   /** Triangles per content kind (diagnostics only; not a rendering input). */
   const kinds: Record<string, number> = {};
   const addKind = (kind: string, tris: number) => { if (tris) kinds[kind] = (kinds[kind] ?? 0) + tris; };
+  addKind('sliver-seam', sliverSeamQuads);
   let v = 0, q = 0, ti = wallIndices, wi = 0;
   for (const [bi, { b, quads, roof, lid, sign, extraTris, recInput, shade }] of quadsByBuilding.entries()) {
     // Contact shade: every wall vertex of the building carries its foot (tint.a) and crown/ao (accent.a) codes.

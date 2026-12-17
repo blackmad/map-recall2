@@ -349,7 +349,11 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   } },
   { id: 'gallery-walkway', styles: ['postwar'], p: 0.18, group: 'balcony', build: (c, s) => {
     for (let k = 0; k < Math.min(8, c.layout.storeys); k++) { const z = storeyZ(c, k) + 0.02; s.box(c.f, 0, c.f.len, 0, 1.5, z, z + 0.18, CONCRETE, true); s.box(c.f, 0, c.f.len, 1.45, 1.5, z + 0.18, z + 1.05, '#e6e2d8'); } } },
-  { id: 'satellite-dishes', styles: ['postwar'], p: 0.3, build: (c, s) => {
+  // Never dice (lane faces-20261217, notes 35876a31 Haarlemmer Houttuinen, a4a48f0e Dam, c3ea920d Herenmarkt: "random
+  // white box"): three 0.6 m light squares per wall at hashed spots, 0.9 m off the brick with nothing holding them, read as
+  // white boxes floating beside the windows of one post-war wall in three (on 188 of 4,455 dressed buildings in tile
+  // 8414/5383 alone, scripts/feedback/extras-of.ts). Nothing read says a house has a dish; a register can still state it.
+  { id: 'satellite-dishes', styles: ['postwar'], p: 0, build: (c, s) => {
     if (c.layout.storeys < 1) return;
     for (let k = 0; k < 3; k++) { const x = hash01(`${c.wallKey}:sd${k}`) * c.f.len, z = storeyZ(c, Math.floor(hash01(`${c.wallKey}:sz${k}`) * Math.max(1, c.layout.storeys))) + 1.3;
       s.box(c.f, x - 0.3, x + 0.3, 0.9, 0.95, z - 0.3, z + 0.3, '#e9e7e2'); } } },

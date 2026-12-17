@@ -1545,7 +1545,11 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     for (const [a0, a1] of aroundDoor(c, 0, c.f.len, 0.02)) { s.strip(c.f, a0, a1, 0.05, c.base, c.base + 0.85, hex); s.strip(c.f, a0, a1, 0.08, c.base + 0.85, c.base + 0.95, CREAM); }
   } },
   // --- Canal-house specials -----------------------------------------------------------------
-  { id: 'warehouse-shutters', styles: ['canal'], p: 0.1, wide: true, street: true, group: 'axis', build: (c, s, r) => {
+  // Never dice (lane faces-20261217, note d3d4d950 Buiten Oranjestraat "ugly overlap", pand 0363100012253730): stacked
+  // on the wall's middle whatever its windows, the dark-red loading doors half covered the upper windows of one canal
+  // front in ten. A warehouse states them: the belt look's pakhuis type (beltLook WAREHOUSE_EXTRAS), a series' extras or a
+  // register, all forced (registerForce), so they still draw there.
+  { id: 'warehouse-shutters', styles: ['canal'], p: 0, wide: true, street: true, group: 'axis', build: (c, s, r) => {
     // A pakhuis front: the loading doors stacked up the middle axis, shutters in a white frame.
     if (c.layout.storeys < 2 || c.f.len < 4.5) return;
     const x = c.f.len / 2, hex = pickOf(LUIKEN, r), hw = Math.min(0.62, c.layout.bayWidthM * 0.13);
