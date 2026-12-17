@@ -3,6 +3,24 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "Front doors sit back in their openings",
+      "text": "Painted front doors now have the same depth as the windows beside them: the head and side of the doorway fall into shade, the top of the door darkens under the lintel, and the doorstep catches the light. It shows on the painted houses along streets like Eerste Helmersstraat, mostly on the far side of the street; switch it off with ?doorRecess=0.",
+      "where": [4.86618, 52.36105],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-door-reveal-before.jpg",
+          "alt": "A painted front door on Eerste Helmersstraat, flat with the wall",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-door-reveal-after.jpg",
+          "alt": "The same door with a shaded head and a shadow down the top of the leaf",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Loading jokes all the way through",
       "text": "The SimCity-style loading lines (\"Dredging the canals…\", \"Damming the Amstel…\") now start the moment a ride begins loading and change every two seconds, on their own line under the bar. Before, they only appeared in the last stretch of the load and then raced past; the title above the bar now keeps saying what is really happening. Seven new lines join them, from laying out the canal ring to building windmills.",
       "images": [
