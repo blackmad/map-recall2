@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Frame counts on PRs only when rendering inputs change (2026-12-17)
+
+- Every PR push queued 31 frame-count jobs and starved Canal CI of runners (main's run waited hours). Pull requests now
+  run the workflow only when src/, public/, the perf harness, bundle scripts, dependencies or the workflow change; tests,
+  docs and whats-new-notes.json alone skip it. Main still runs the full matrix on every push. main has no required checks,
+  so a skipped workflow blocks nothing.
+
 ## CI on main: stale bundles and a freshness check (2026-12-17)
 
 - 15 committed bundles no longer matched their sources, among them building-tiles and own-ground game/worker, whose
