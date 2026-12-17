@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## CI on main: unit tests after the 12-13/14 storefront and buurt merges (2026-12-17)
+
+- Expectations re-taken after changes already on main (no product code changed): the shopfront template golden
+  (`WRITE_GOLDEN=1` now rewrites it) and Club 204's walls digest after the storefront overhaul (2b1e46584 and lanes);
+  FEBO plate glass may be the unlit glass over the room backing since `?cellPaneGoods` went on; daycare shows no goods;
+  the dbe03a9d pin now asserts its five templates still pair with frontCoplanar off; street-appearance admission
+  hashes re-recorded (frontages byte-identical).
+- Test harness fixes: the bay painter mock gained `createRadialGradient`; the world streamer test treats a buurt-kit
+  `rowFront` footprint as the cell's FOOT, as `scripts/world/pipeline.ts` already did.
+- De Baarsjes district library landed without `notDrawn`; three notes added (borrowed wall hex, Amsterdam School detail,
+  erkers and balconies).
+
 ## CI on main: stale generated files and landmark records (2026-12-17)
 
 - Main's CI had been red since 2026-12-13. Antigravity's lettering switch to sign-label quads (c425afaec, 54d696a7c) and

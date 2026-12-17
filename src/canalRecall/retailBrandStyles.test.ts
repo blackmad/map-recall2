@@ -85,7 +85,9 @@ test('FEBO on: red letters on the white board, a blade glyph on both faces, plat
     assert.equal(Math.sign(far[1][0] - near[1][0]), s);
   }
   assert.equal(on.filter(t => t.layer !== undefined && t.layer >= 20).length, 0);
-  assert.ok(on.some(t => t.hex === '#20272c'));
+  // Plate glass: the dark #20272c pane, or since ?cellPaneGoods went on by default (46d2984fb, 2026-12-12) the unlit glass
+  // over the opaque room backing #1c1a18 (afbe03178). Either way no goods.
+  assert.ok(on.some(t => t.hex === '#20272c' || t.hex === '#1c1a18'));
 });
 
 test('racks are postcard stands and boards chalkboards, with no slab face', () => {
