@@ -27,7 +27,9 @@ export type MaterialSoup = {
     /** KHR_materials_unlit (decals, printed signs): exempt from slot coverage. */
     unlit?: boolean;
     /** glTF doubleSided: both sides are drawn, so a face can z-fight from behind (geometryAudit auditZFight). */
-    doubleSided?: boolean}[];
+    doubleSided?: boolean;
+    /** glTF extras `canalhouseSurface: "void"`: the lining of an open retail bay (buildingRecipe/retailSlot.ts), never a host wall. */
+    retailBay?: true}[];
 };
 
 export type FacadeInventory = {

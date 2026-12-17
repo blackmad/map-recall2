@@ -1666,14 +1666,8 @@
        ],
        "style": "guard"
       },
-      "shopfront": {
-       "colour": "#1d2820",
-       "fascia": true,
-       "fasciaColour": "#1d2820",
-       "entrance": "centre-recessed",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "#1d2820",
        "evidence": "strip 2024-12-11 x 3935-4171: black-green pui with a small centred mark (no legible name), glass front"
       }
      }

@@ -31,7 +31,7 @@ import {BELT_FRONT, basementDoorOpening, doorSurroundSlabs, earedFrame, earedSto
 import type {CanalhouseOrnament} from '../canalhouseRecipes.ts';
 import {rosetteOrnaments, rosettesInPlaceOfWindows} from './rosettes.ts';
 import {planStoop, stoopBlocks, type StoopPlan} from './stoop.ts';
-import {RETAIL_VOID, retailSlotShop, retailVoidDepth, type RetailVoid} from './retailSlot.ts';
+import {RETAIL_VOID, retailSlotShop, retailVoidFit, type RetailVoid} from './retailSlot.ts';
 
 /** Projection of a stone-faced tower's facing (`towers[].finish: 'stone'`): two of the kit's 4.5 cm relief steps (window sheets
  *  stand 4.5 / 9 / 13.5 cm proud, geometryAudit floatTol), past the audit's 2-8 cm near-z-fight band and its 3 cm zfight-tight. */
@@ -997,14 +997,21 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     if (front.retailSlot) for (const o of layout.openings) if (o.void) {
       const poly = polygons[polygonIndex], inside = (p: number[]) => pointInRing(p, poly.outer) && !poly.holes.some(h => pointInRing(p, h));
       const from = maxIn + 0.05;
-      o.recessM = retailVoidDepth(front.retailSlot, d => Array.from({length: count}, (_, k) => k).every(k => {
-        const x0 = flipXOf(mirrored, width, place(k, o.leftM, o.widthM), o.widthM), steps = Math.max(2, Math.ceil(o.widthM / 0.1));
+      // A notch behind a jamb narrows the void instead (retailVoidFit); a void whose whole span fits is unchanged.
+      const fitV = retailVoidFit(front.retailSlot, o.widthM, (d, tl, tr) => Array.from({length: count}, (_, k) => k).every(k => {
+        const left = o.leftM + tl, w = o.widthM - tl - tr;
+        const x0 = flipXOf(mirrored, width, place(k, left, w), w), steps = Math.max(2, Math.ceil(w / 0.1));
         for (let i = 0; i <= steps; i++) {
-          const x = x0 - 0.02 + (o.widthM + 0.04) * i / steps;
+          const x = x0 - 0.02 + (w + 0.04) * i / steps;
           for (let dd = from; ; dd = Math.min(dd + 0.1, d + 0.1 - maxOut)) { if (!inside([a[0] + ux * x - nx * dd, a[1] + uz * x - nz * dd])) return false; if (dd >= d + 0.1 - maxOut) break; }
         }
         return true;
       }));
+      o.recessM = fitV.depthM;
+      if (fitV.trimLeftM || fitV.trimRightM) {
+        o.leftM = round(o.leftM + fitV.trimLeftM); o.widthM = round(o.widthM - fitV.trimLeftM - fitV.trimRightM);
+        warnings.push(`${front.id}: retail ${o.id} narrowed ${fitV.trimLeftM}/${fitV.trimRightM} m (left/right) to fit the footprint at ${fitV.depthM} m`);
+      }
     }
     // Wall rosettes on blind axes (rosettes.ts): their windows leave the layout before anything is derived from it.
     const rosetteCut = front.rosettes ? rosettesInPlaceOfWindows(layout.openings, front.rosettes) : null;

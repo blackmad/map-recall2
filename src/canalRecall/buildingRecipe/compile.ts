@@ -200,7 +200,7 @@ export function backJogs(group: T.Group, recipe: CanalHouseRecipe, fit: FitRepor
       if (o.recessM === undefined || (rr?.sillSurface === undefined && rr?.omit === undefined && !o.void)) continue;
       const recess = canalhouseOpeningRecess(o)!;
       group.updateMatrixWorld(true);
-      const cut = cutNativeFacadeAperture(mesh.geometry, facade!.matrixWorld.clone().invert().multiply(mesh.matrixWorld), {leftM: o.leftM, bottomM: o.bottomM, widthM: o.widthM, heightM: recess.arch ? recess.arch.cutTopM - o.bottomM : o.heightM, depthM: o.void ? Math.min(2, recess.cutDepthM) : recess.cutDepthM}, true, true);
+      const cut = cutNativeFacadeAperture(mesh.geometry, facade!.matrixWorld.clone().invert().multiply(mesh.matrixWorld), {leftM: o.leftM, bottomM: o.bottomM, widthM: o.widthM, heightM: recess.arch ? recess.arch.cutTopM - o.bottomM : o.heightM, depthM: o.void ? Math.min(2, recess.cutDepthM) : recess.cutDepthM}, true, true, o.void === true);
       if (cut.geometry !== mesh.geometry) { mesh.geometry.dispose(); mesh.geometry = cut.geometry; }
     }
   }

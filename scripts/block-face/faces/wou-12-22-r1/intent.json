@@ -29,13 +29,8 @@
    "type": {
     "type": "pijp-1884-bracketed-hood",
     "ground": {
-     "shopfront": {
-      "colour": "#242427",
-      "fascia": true,
-      "name": "Broodje Popov",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#242427",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -93,13 +88,8 @@
    "type": {
     "type": "pijp-1884-bracketed-hood",
     "ground": {
-     "shopfront": {
-      "colour": "#70706f",
-      "fascia": true,
-      "name": "Tabak- & Vapeshop Van Wou",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#70706f",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -160,13 +150,8 @@
    "type": {
     "type": "pijp-1885-segmental-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#3f3230",
-      "fascia": true,
-      "name": "Me Gorgeous!",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#3f3230",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

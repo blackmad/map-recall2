@@ -1227,7 +1227,7 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
         if(!native&&!crown)return;
         // Door reveals (tidy): native step faces of a jogged front inside the cavity are cut too (#239, the slivers).
         const tidy=o.recessReturns?.sillSurface!==undefined||o.recessReturns?.omit!==undefined||o.void===true;
-        const cut=cutNativeFacadeAperture(child.geometry,inverse.clone().multiply(child.matrixWorld),{leftM:o.leftM,bottomM:o.bottomM,widthM:o.widthM,heightM:heightM??o.heightM,depthM},tidy,tidy&&native);
+        const cut=cutNativeFacadeAperture(child.geometry,inverse.clone().multiply(child.matrixWorld),{leftM:o.leftM,bottomM:o.bottomM,widthM:o.widthM,heightM:heightM??o.heightM,depthM},tidy,tidy&&native,o.void===true);
         if(cut.geometry!==child.geometry){child.geometry.dispose();child.geometry=cut.geometry;}removed+=cut.removedAreaM2;
       });
       if(removed<.001)throw Error('Declared opening recess has no matching native host wall');
