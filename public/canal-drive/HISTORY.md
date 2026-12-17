@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## CI on main: stale bundles and a freshness check (2026-12-17)
+
+- 15 committed bundles no longer matched their sources, among them building-tiles and own-ground game/worker, whose
+  copy of workerPool.ts's flag list lacked `windowRecess` and `retailBays` (`?windowRecess=0` never reached the mesher).
+  All rebuilt.
+- New gate step `check:bundles-fresh` (scripts/check-bundles-fresh.ts): rebuilds every single-command esbuild script and
+  the 3D bundles into a temp dir and fails on any byte difference, naming the npm script to run. In NO_CACHE: the tracer
+  cannot see what esbuild reads.
+- Frame counts: the budget gate runs on `!cancelled()` instead of `always()`, so a run superseded by a newer push no longer
+  fails on an empty artifact download.
+
 ## CI on main: covers, OSM under models, sticker baseline, De Liefde picture (2026-12-17)
 
 - `covers.json` rebuilt and published (39 new models: Heije and other high-street chunks, Squash City; De Liefde keeps
