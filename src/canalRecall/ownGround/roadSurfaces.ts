@@ -679,6 +679,12 @@ export interface RoadBuildInput {
   height: HeightFn;
   /** Ground polygons (h 0) and their kerbs drape on this when given (groundCell onStreet: no lift under a way deck's hole ranges, lane F1b); absent: `height`. */
   streetHeight?: HeightFn;
+  /**
+   * The land bridgeCarry measures a deck polygon's rise over (deckCarry.ts CarryInput.land); absent: `height`. A cell with
+   * a registered dry deck (registeredDecks.ts, `?dryWayDecks=registered`) passes `streetHeight`: under the deck's hole
+   * windows the street is at its own level, so a deck polygon 6 m over it is no low deck and the street under it stays.
+   */
+  carryLand?: HeightFn;
   /** The riding surface with the decks (GroundSurface.height), for h ≥ 1 polygons; see `deckLevelHeight`. */
   deckHeight: HeightFn;
   /** 1 on a measured deck, 0 off every deck (GroundSurface.deckWeight). */
@@ -827,7 +833,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const carry = input.bridgeCarry === true && !far;
   /** redDedupe: the fietspad's bounded float, the pavement cut under it. */
   const redOwn = input.redDedupe === true;
-  const carryIn: CarryInput = { land: landHeight, deck: deckHeight, overWater: input.overWater, carried: (x, y) => !!deckSurface([x, y]) };
+  const carryIn: CarryInput = { land: input.carryLand ?? landHeight, deck: deckHeight, overWater: input.overWater, carried: (x, y) => !!deckSurface([x, y]) };
   const decisions = new Map<number, { d: DeckDecision; before: readonly number[] | null }>();
   const decide = (k: number) => {
     let e = decisions.get(k);
