@@ -3,6 +3,7 @@ import {
   balcony, band, face, flushFaces, ledgeStrip, opening, pipe, planFrame, resetFaces, slab, sub, wall,
   type Col, type Face, type FR, type P2,
 } from './modern-front-kit';
+import {faceRetailBay} from './hand-block-kit';
 
 /**
  * Kinkerstraat 89-105 / Tollensstraat 101-191 / Bilderdijkkade 542-574: BAG pand 0363100012092013, bouwjaar 1987,
@@ -83,11 +84,14 @@ const TOP_GROUPS = [[2.8, 7.9, 13.0], [19.6, 24.5, 29.5], [35.7, 40.6, 45.5], [5
 const JOINTS: [number, number][] = [[16.0, 17.0], [32.4, 33.3], [48.7, 49.6]];
 const ARCADE_SPANS: [number, number][] = [[0.8, 16.0], [17.0, 32.4], [33.3, 48.7], [49.6, 64.8]];
 /**
- * The Albert Heijn's own arcade span (Kinkerstraat 89, the Tollensstraat corner up to the first BAG joint): its glass is tenant
- * glass (`shopGlass`, aperture mode, scripts/retail-bays/allow.json). The live unit span in shop-templates.json runs u 0.2-21.1
- * (address-interpolated); the joint at u 16 is the measured party line, so the next span's first bay stays the model's glass.
+ * The Albert Heijn's own arcade span (Kinkerstraat 89, the Tollensstraat corner up to the first BAG joint): an open retail bay
+ * (hand-block-kit faceRetailBay, open mode in scripts/retail-bays/allow.json) across its whole shop face, one void with no
+ * piers, so the live layer draws the AH chain front (retailChainFront.ts `ah`) into it as one shop. Its sill and head are the
+ * other spans' glass (0.15-3.05); 4 m deep, inside the Kinkerstraat bar (v 2.5-6.5 of 9.4). The live unit span in
+ * shop-templates.json runs u 0.2-21.1 (address-interpolated); the joint at u 16 is the measured party line, so the next
+ * span's first bay stays the model's glass.
  */
-const AH_SPAN = 0;
+const AH_SPAN = 0, AH_BAY_Y: [number, number] = [0.15, 3.05];
 const COLUMNS = [5.6, 11.2, 22.3, 27.6, 2 * MID - 27.6, 2 * MID - 22.3, 2 * MID - 11.2, 2 * MID - 5.6];
 
 function kinkerstraat(b: BuildingTools) {
@@ -98,7 +102,8 @@ function kinkerstraat(b: BuildingTools) {
   ARCADE_SPANS.forEach(([a, c], i) => {
     const shop = face(sub(S, a, c - a, -2.5), 0, ARCADE, 'frame');
     const seg = (c - a - 0.6) / 4;
-    for (let k = 0; k < 4; k++) opening(b, shop, 0.3 + (k + 0.5) * seg, 0.15, seg - 0.25, 2.9, {depth: 0.08, cols: 2, bars: [2.3], edge: 0.04, ...(i === AH_SPAN ? {shopGlass: true} : {})});
+    if (i === AH_SPAN) faceRetailBay(b, shop, 0.3 + 0.125, c - a - 0.3 - 0.125, AH_BAY_Y, {front: 'kinkerstraat'});
+    else for (let k = 0; k < 4; k++) opening(b, shop, 0.3 + (k + 0.5) * seg, 0.15, seg - 0.25, 2.9, {depth: 0.08, cols: 2, bars: [2.3], edge: 0.04});
   });
   for (const t of COLUMNS) slab(b, S.f, t, 0, 0.6, ARCADE, 0.6, 'concrete', -0.9);
   band(b, S, 0, S.len, BEAM[0], BEAM[1], 0.12, 'concrete');

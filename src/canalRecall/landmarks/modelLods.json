@@ -5586,15 +5586,15 @@
   }
  },
  "kinkerstraat-89": {
-  "sourceHash": "06a6adeeef34f1b6",
+  "sourceHash": "7ced5c86e6fe8390",
   "buildVersion": 2,
-  "bytes": 103272,
-  "triangles": 6222,
+  "bytes": 102916,
+  "triangles": 6204,
   "lod2": {
-   "sourceHash": "06a6adeeef34f1b6",
+   "sourceHash": "7ced5c86e6fe8390",
    "buildVersion": 6,
-   "bytes": 31320,
-   "triangles": 1500
+   "bytes": 31284,
+   "triangles": 1499
   }
  },
  "politiebureau-postjesweg": {

@@ -1421,3 +1421,24 @@ test('joinBayParts: a sliver of a bay past a party wall joins the bay in the lon
   // a bay split evenly over two panden stays two bays, one per pand
   assert.equal(joinBayParts([part('1', [0, 0], [2, 0]), part('2', [2, 0], [4, 0])]).length, 2);
 });
+
+test('faceRetailBay: retailBay()\'s lined void cut into a modern-front-kit face, registered with its plan ends; a landmark footprint\'s `rings` attribute it', async () => {
+  const {faceRetailBay} = await import('./hand-block-kit');
+  const {face, resetFaces} = await import('./modern-front-kit');
+  const {footprintRings} = await import('./retail-bay-sidecar');
+  takeRetailBays(); resetFaces();
+  const F = face({f: {origin: [10, 0], tangent: [-1, 0], n: [0, -1]}, len: 8}, 0, 3.6, 'frame');
+  const added: string[] = [];
+  const b = {add: (_g: unknown, c: string) => added.push(c)} as unknown as BuildingTools;
+  const bay = faceRetailBay(b, F, 0.5, 7.5, [0.15, 3.05], {front: 'k'});
+  assert.deepEqual(F.holes, [{t0: 0.5, t1: 7.5, y0: 0.15, y1: 3.05, depth: 4, back: 'voidLining', reveal: 'voidLining'}]);
+  assert.equal(added.length, 0, 'no frame, bars or sill');
+  assert.deepEqual({a: bay.a, b: bay.b, n: bay.n, depthM: bay.depthM, wallCol: bay.wallCol, front: bay.front}, {a: [9.5, 0], b: [2.5, 0], n: [0, -1], depthM: 4, wallCol: 'frame', front: 'k'});
+  assert.ok(leftToRight([bay.a[0], -bay.a[1]], [bay.b[0], -bay.b[1]], [bay.n[0], -bay.n[1]]), 'viewer\'s left to right in (east, north)');
+  assert.deepEqual(takeRetailBays(), [bay]);
+  resetFaces();
+  // a single-pand landmark footprint: the outer of its `rings` (holes ignored), and nothing for a multi-pand one
+  const outer = [[0, 0], [10, 0], [10, 10], [0, 10]], hole = [[4, 4], [6, 4], [6, 6], [4, 6]];
+  assert.deepEqual(footprintRings({bagId: '1', rings: [outer, hole]}), [outer]);
+  assert.equal(pandOfBay({bagId: '1', rings: [outer, hole]}, {a: [9.5, 0.2], b: [2.5, 0.2], n: [0, -1]}).pandId, '1');
+});

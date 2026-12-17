@@ -58,11 +58,13 @@ const segDist = (p: P2, a: number[], b: number[]) => {
   return Math.hypot(p[0] - a[0] - dx * k, p[1] - a[1] - dz * k);
 };
 
-/** A model's `<id>-footprints.json`: several panden carry `nativeRings`; a single-pand model may carry only `nativeRing`. */
-export type Footprints = {bagId: string; extraBagIds?: string[]; nativeRings?: number[][][]; nativeRing?: number[][]; attributes?: Record<string, unknown>};
+/** A model's `<id>-footprints.json`: several panden carry `nativeRings`; a single-pand model may carry only `nativeRing`, or
+ *  (a landmark footprint, kinkerstraat-89) `rings`: its one pand's outer ring and any courtyard holes, in the native frame. */
+export type Footprints = {bagId: string; extraBagIds?: string[]; nativeRings?: number[][][]; nativeRing?: number[][]; rings?: number[][][]; attributes?: Record<string, unknown>};
 
-/** The footprint rings in pand order (`nativeRings`, else the single pand's `nativeRing`). */
-export const footprintRings = (fp: Footprints): number[][][] => fp.nativeRings ?? (fp.nativeRing ? [fp.nativeRing] : []);
+/** The footprint rings in pand order (`nativeRings`, else the single pand's `nativeRing`, else the outer of its `rings`). */
+export const footprintRings = (fp: Footprints): number[][][] =>
+  fp.nativeRings ?? (fp.nativeRing ? [fp.nativeRing] : !fp.extraBagIds?.length && fp.rings?.length ? [fp.rings[0]] : []);
 
 /** The pand ids in `nativeRings` order: [bagId, ...extraBagIds] (checked against the attributes' order when present). */
 export function pandOrder(fp: Footprints): string[] {

@@ -22,9 +22,9 @@
       "why": "Pilot: hand-built row David signed off on 2026-11-15."
     },
     "kinkerstraat-89": {
-      "mode": "aperture",
+      "mode": "open",
       "kind": "supermarket",
-      "why": "Pilot aperture model: Albert Heijn inside the model's own designed bays."
+      "why": "Pilot: the Albert Heijn's arcade span is one open retail bay (kinkerstraat-89-builder.ts AH_SPAN, faceRetailBay) so the live AH chain front fills it as one shop behind the columns (David 2026-12-17: not the flat aperture AH)."
     },
     "hirschgebouw": {
       "mode": "aperture",

@@ -19,6 +19,10 @@
    "alongM": [
     0,
     65.7
+   ],
+   "mixedRows": [
+    {"row": 0, "rowSizes": "mixed", "evidence": "kinkerstraat-89-builder.ts ARCADE_SPANS (the w01-337 arcade is hidden by parked cars and bicycles): seen past the square columns 2.5 m in front, each span's four shop panes read whole or cut into parts; the Albert Heijn span (u 0.8-16) is one open retail bay for the live chain front (live retail 2026-12-17), read in three parts between its two columns",
+     "openings": [{"kind": "ah-bay", "w": 4.0}, {"kind": "ah-bay", "w": 5.0}, {"kind": "ah-bay", "w": 4.1}, {"kind": "pane", "w": 3.4}, {"kind": "pane-part", "w": 0.8}, {"kind": "pane", "w": 2.0}, {"kind": "pane", "w": 2.4}, {"kind": "pane-part", "w": 0.4}, {"kind": "pane", "w": 3.4}, {"kind": "pane", "w": 3.3}, {"kind": "pane", "w": 3.2}, {"kind": "pane-part", "w": 1.2}, {"kind": "pane", "w": 1.6}, {"kind": "pane", "w": 3.4}, {"kind": "pane", "w": 3.3}, {"kind": "pane", "w": 3.0}, {"kind": "pane", "w": 1.6}, {"kind": "pane-part", "w": 1.0}, {"kind": "pane", "w": 3.4}]}
    ]
   },
   {
