@@ -25,6 +25,32 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
+## Lane 0: ground and viaducts (P0, David approved 2026-12-17) — plan https://claude.ai/artifact/9ouPojrmWRUbDZqzp3fv3a
+
+Decisions: ground v2 budgets accepted as measured (LOD 1 p95 0.36 MB, pose index ~2.7 MB/cell); viaducts turn on
+record by record (`dryWayDecks` gets a `registered` state); David rides the named places before any default flips.
+
+- **On main, default off:** ground v2 G2a (bake, GRD2, audit, `?groundV2=1`) and G2b (a baked LOD 0 cell skips its own
+  surface passes; the rider stands on the pose index). Off is byte-identical (30 cell builds hashed). 49 ride-priority
+  cells are baked and **staged only** (`artifacts/ground-v2/staging/`, not in the extract tree): publishing them is
+  David's call and is what the `GROUND_V2_FRAMES` ride frames need first. `docs/ground-v2.md` "Re-landed 2026-12-17".
+- **Open in ground v2:** LOD 1 bakes have 25–80 m² of crack per cell and ~1/5 of each cell floats > 5 cm (G2b keeps
+  LOD 1 on the worker build); raised fills 1–3 m above the bake around Oosterdok / Prins Hendrikkade (cell 0_0) need a
+  ride look; G2c (decks, caps, cuts, portals as partition constraints, retire `clipMeshAtCuts` and lids) waits on the
+  crossing records; G2d (default on) waits on David's ride, keep `?groundV2=0` a week after.
+- **Census (0-A):** `docs/reports/ground-viaduct-baseline-20261217.md`, `npm run ground:viaducts`. 2,100 dry viaducts:
+  55 registered (34 still ≥ 1 m defect: `floorCaps` has no caller, `deckCaps` unimplemented), 818 inferred decks, 1,227
+  not drawn as decks. Its priority uses feedback note positions as a ride-route proxy (no ride-route layer yet).
+- **Queue places:** 55 ground/viaduct notes as 39 places in `FEEDBACK_GROUND_SPOTS` (`npm run check:feedback-ground`,
+  +5 % ratchet; 12 owned by other checks print `open (owner: …)`). Owned places move into their owners' checks as each
+  check gets a pin. Today's city audit: `artifacts/ground-audit/baseline-20261217.json`; the `--named` gate still reads
+  the 2026-11-10 baseline and no longer finds the named places in the top 50 (earlier fixes removed them): retire it
+  or move the gate to the census.
+- **In flight:** 0-B1 (floor caps in build-ground-height, `?dryWayDecks=registered`, `check:viaducts`) and 0-B2
+  (crossing records in census order, each read against orthophoto and panorama).
+- **Pre-existing red on main (not Lane 0):** `check:ground-spots` 434f9ae2 Korte Prinsengracht "pin is live";
+  `check:rail-street` frans-de-wollant-tram; `check:rail-joins`; `check:whats-new-images` window-recess before frames.
+
 ## Model and shop follow-ups after round 50 (P1, 2026-12-12)
 
 - **Returns and fronts, next gaps.** 16 held return colour reads wait on David's fallback-gain call (HISTORY round
