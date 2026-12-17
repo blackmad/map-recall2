@@ -335312,6 +335312,125 @@
         "bytes": 5888,
         "triangles": 62
       }
+    },
+    "soundgarden": {
+      "id": "soundgarden",
+      "name": "Soundgarden, Marnixstraat 164",
+      "modelUrl": "./models/soundgarden.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012168436"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87575634,
+          52.37295133
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 7.7,
+        "widthMetres": 13
+      },
+      "surveyed": {
+        "anchor": [
+          4.87575634,
+          52.37295133
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012168436 (3DBAG CC BY 4.0, BAG CC0; Marnixstraat 164, the bar in verblijfsobject 0363200000198360) in native east/south metres (scripts/landmarks/soundgarden-footprints.json, bag-shell-prepare.ts); the Marnixstraat front (facade ring edge 3, 5.64 m, faces 101 deg) read from the rectified Gemeente Amsterdam panorama recording_2025-07-03_08-35-58_00970 (2025-07-03) and its 2022 view TMX7316010203-002552_pano_0002_001732, the canal side (edge 1) from TMX7316010203-001968_pano_0000_000000 (2021-01-18), CC BY 4.0. Per wall in scripts/landmarks/soundgarden-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "theta": 1.85,
+        "phi": 1.2
+      },
+      "bagYear": 1885,
+      "materialOverrides": {
+        "brick": "#9a7d70",
+        "greyBrick": "#4a403d",
+        "frame": "#f1f1ec",
+        "stone": "#f1f1ec",
+        "concrete": "#d2d6d2",
+        "dark": "#2f3b3e",
+        "bronze": "#2c2a28",
+        "blue": "#8a979c",
+        "white": "#5c5f5a",
+        "copper": "#4f3a33",
+        "glass": "#56605a",
+        "slate": "#4d4c4a",
+        "red": "#c8443c",
+        "gold": "#e2b93b",
+        "green": "#3a8a5a",
+        "pink": "#d06a9a"
+      },
+      "attribution": {
+        "title": "Soundgarden, Marnixstraat 164, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_08-35-58_00970/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012168436 (CC0): the bar's street front as photographed (no fascia sign): the black double door under arched transom lights with its steel post, the sticker-covered poster box, the two curtained windows under brick arches, the dog-tooth band, three storeys of white windows with fall bars and iron anchors, the pale cornice and pedimented dormer, and the dark-brick canal side with its ledges, roller shutter and door, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8758514,
+              52.3729668
+            ],
+            [
+              4.8756762,
+              52.3729858
+            ],
+            [
+              4.8756613,
+              52.3729359
+            ],
+            [
+              4.8758365,
+              52.3729169
+            ],
+            [
+              4.8758514,
+              52.3729668
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.602893829345703,
+          -4.7683716530855236e-8,
+          -3.890383005142212
+        ],
+        "max": [
+          6.906960964202881,
+          15.984999656677246,
+          3.9765329360961914
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87575634,
+          52.37295133
+        ],
+        "altitudeMetres": -4.7683716530855236e-8,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 13.509854793548584,
+        "heightMetres": 15.984999704360963,
+        "depthMetres": 7.866915941238403,
+        "depthCoverage": 0.6051473800952618
+      },
+      "triangles": 4211,
+      "bytes": 76740,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
