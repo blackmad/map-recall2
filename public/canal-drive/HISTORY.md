@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Ride links that start at a place: `?at=lat,lng[,heading]` (2026-12-17)
+
+- For ride lists (Lane 0 viaducts): `/ride?at=52.37313,4.83281,90` starts a bike ride at the point with a finish
+  ~300 m ahead along the heading; checked before tour/landing links and run resume; other flags pass through.
+- Why `#race` links "lost their place": `travel=bike` was not a recognised value (street mode is `car` internally), so
+  a fresh profile stayed on boat and the street points were swapped for a boat route. `travel=bike` now means street.
+  The hash clearing itself after one play is intended (`race-hash-not-sticky.spec.ts`).
+
 ## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
 
 - David's decisions (Lane 0 of the reported-issues plan): ship ground v2 at the round-2 budgets, viaducts record by
@@ -29,6 +37,12 @@
   exactly (tested). Frames: `tests/e2e/window-recess-frames.spec.ts`; desktop shows the shader part, the three phone
   poses were pixel-identical (their near fronts are not drawn from the generic cells). Screenshots
   `whats-new/2026-12-17-window-recess-*`. The opt-in `look-atlas-v1` extract predates it and needs a rebuild.
+- **Window recess v2 (same day):** David: the What's New before/after looked identical, and it was (the shade was
+  under 30 % over a few cm). Now the analytic window draws a 10 cm masonry reveal inside the opening (soffit at 0.40,
+  jambs 0.58 / 0.82 of the wall) with the frame inset behind it, head shade 0.50 over 30 % of the pane, jambs 0.30;
+  the painted cells get the same reveal band and heavier sill shadows. Frames: 15-27 % of pixels change at
+  Bloemgracht and Pieter Calandlaan (was 3-5 %); the white-cased c19 windows on Helmersstraat still change little
+  (open). Screenshots `whats-new/2026-12-17-window-recess-v3-*` (tight crops; the v2 frames failed the 3 % pair guard at 1.5 %).
 - **Centrum groupings kept as raw material:** `artifacts/ensembles/antigravity-centrum-groupings.json` (generator
   `scripts/landmarks/export-antigravity-groupings.ts`, read with `git show` from the archive refs, commit ids inside):
   346 ensembles, 2,868 pands, 301 with monument pands; 266 fit the 6-12 pand lane size, 20 need splitting, 60 are
