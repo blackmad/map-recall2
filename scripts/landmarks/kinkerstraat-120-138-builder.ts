@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {boxDormer, defaultRowZone, gableCrown, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-120-138-footprints.json';
 
@@ -24,14 +24,16 @@ const U: P2 = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: P2 = [-U[1], U[0]];
 
 const W01_WINS: Win[] = [
+  // the shopfronts are open retail bays the live shop layer fills (plan 2026-12-17)
   // 134-138 Legerdump (0..3.19, 4.6..14.76)
-  shop(1.6, 2.2, [0.1, 3.35], C.dark),
-  shop(9.65, 8.4, [0.1, 3.35], C.dark),
+  retailBay(1.6, 2.2, [0.1, 3.35]),
+  retailBay(9.65, 8.4, [0.1, 3.35]),
   // 126-132 Pets Place (16.97..31.31)
-  shop(24.15, 12.4, [0.1, 3.4], C.dark),
-  // 124 (35.25..37.74) & 120-122 (37.74..42.68)
-  shop(36.5, 1.8, [0.1, 3.25], C.dark),
-  shop(38.7, 1.4, [0.1, 3.25], C.dark),
+  retailBay(24.15, 12.4, [0.1, 3.4]),
+  // 124 (35.25..37.74) & 120-122 (37.74..42.68): the twin shop windows open; the 1.2 m pane at the east end is door-width
+  // (the upper floors' entrance, by its size) and keeps its glass
+  retailBay(36.5, 1.8, [0.1, 3.25]),
+  retailBay(38.7, 1.4, [0.1, 3.25]),
   shop(41.8, 1.2, [0.1, 3.25], C.dark),
 ];
 
@@ -58,13 +60,11 @@ const W01: Front = {
     {s: [37.74, LEN], bands: [[3.7, C.roof], [12.8, C.brick], [99, C.roof]], wins: W01_WINS},
   ],
   extra: (b, F) => {
-    // 134-138 Legerdump fascia + heavy cornice + 2 box dormers
-    slab(b, F.f, 7.4, 3.82, 14.6, 0.34, 0.14, C.white, 0);
+    // 134-138 heavy cornice + 2 box dormers (the Legerdump fascia is the tenant's: the live shop layer draws it)
     slab(b, F.f, 7.4, 13.25, 14.6, 0.28, 0.34, C.white, 0);
     boxDormer(b, F, 3.75, 13.9, 2.1, C.white, C.roof);
     boxDormer(b, F, 10.75, 13.9, 2.1, C.white, C.roof);
-    // 126-132 Pets Place ochre fascia + cornice + twin pointed brick end gables + 2 pediment dormers
-    slab(b, F.f, 23.85, 3.85, 17.5, 0.24, 0.14, C.lightBrick, 0);
+    // 126-132 cornice + twin pointed brick end gables + 2 pediment dormers (the Pets Place ochre fascia is the tenant's)
     slab(b, F.f, 23.85, 13.25, 17.5, 0.24, 0.3, C.white, 0);
     gableCrown(b, F, 17.25, 3.9, 13.5, 3.1, C.brick, C.white, C.roof, false, 0.18);
     gableCrown(b, F, 30.45, 3.9, 13.5, 3.1, C.brick, C.white, C.roof, false, 0.18);
