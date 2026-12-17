@@ -5,7 +5,8 @@
 // signage into the shared `ApertureBatch` (<= 2 draw calls city-wide).
 import { retailFitOn } from './flag.js';
 import { hasRetailFit, retailFitMesh, storedOpenings } from './overlay.js';
-import { buildApertureGeometry, type ApertureItem } from './apertureFit.js';
+import { buildApertureGeometry, tenantRuns, type ApertureItem } from './apertureFit.js';
+import { chainFrontKey, chainFrontStyle } from '../retailChainFront.js';
 import type { ApertureBatch } from './apertureBatch.js';
 import type { ShopAperture } from './types.js';
 import { retailLogoLayer } from '../retailLogos.js';
@@ -182,8 +183,14 @@ export function matchLiveTenants(
     if (!prev || score < prev.score) primaryForTenant.set(tenant.key, { op, score });
   }
 
-  return assignments.map(({ op, tenant }) => {
+  const runs = tenantRuns(assignments, a => a.tenant.key);
+  return assignments.map((a) => {
+    const { op, tenant } = a;
     const chain = tenant.chainKey ? RETAIL_CHAINS[tenant.chainKey] : undefined;
+    const run = runs.get(a);
+    // The chain's own front (retailChainFront.ts, `?chainFronts=0` off): its board colour and height in the top of the pane.
+    const front = chainFrontStyle(chainFrontKey({ template: tenant.template, ...(tenant.chainKey ? { brand: tenant.chainKey } : {}) }));
+    const chainBand = front && front.fascia.mount !== 'letters' ? { hex: front.fascia.bandHex ?? chain?.fascia ?? TEMPLATE_LOOKS[tenant.template as RetailTemplate]?.fascia ?? front.frame.hex, heightM: front.fascia.heightM } : undefined;
     const look = TEMPLATE_LOOKS[tenant.template as RetailTemplate];
     const isPrimary = primaryForTenant.get(tenant.key)?.op === op;
     const signName = tenant.word ?? (look?.word && look.word !== 'name' ? look.word : undefined);
@@ -192,7 +199,9 @@ export function matchLiveTenants(
     return {
       op,
       template: tenant.template,
-      ...(isPrimary && signName ? { sign: { name: signName, ink, bg, isPrimary: true } } : {}),
+      ...(isPrimary && signName ? { sign: { name: signName, ink, bg: chainBand?.hex ?? bg, isPrimary: true } } : {}),
+      ...(run ? { run } : {}),
+      ...(chainBand ? { chainBand } : {}),
     };
   });
 }
