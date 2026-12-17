@@ -9,7 +9,9 @@ displays of packets, the shop door. Stubbe's Haring (Haarlemmersluis, 2203c245) 
 kiosk kit (`kiosks/kioskKit.ts`: shutter seams, window with roller box, awning cassettes, fish finial), byte-identical for
 kiosks that do not use them. Group 3 started the same day: Soundgarden (Marnixstraat 164, f3dabdd5) on its 3DBAG
 shell without the template's invented gold sign, and the Food Center Amsterdam gate (c2836fde), triangulated from two
-2025 panoramas over the gatehouse pand. Dr. Falafel (Nassaukade 900, 984f6672, ec46089f, 54beaaad) is a kiosk-kit landmark, so a
+2025 panoramas over the gatehouse pand. The Dominicuskerk (f49a64fc, sent from build 0d4b6ec, before the 12-14 refresh)
+got its Spuistraat side re-read: seven bays on the BAG buttress stubs, the portal gablet, the openwork balustrade and the
+south transept. Dr. Falafel (Nassaukade 900, 984f6672, ec46089f, 54beaaad) is a kiosk-kit landmark, so a
 retail fit could not reach it: the kit gained clear panels with an interior, glass decals and font-outline lettering
 (DejaVu Serif Bold, `scripts/landmarks/kiosk-lettering.json`); the cartoon mascot is an abstract stand-in. Constantijn (b1f7563f) was already modelled on 12-13; its gaps are on the TODO board.
 

@@ -8285,16 +8285,16 @@
       "bytes": 89592,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2cd849d7135c2a0e",
+        "sourceHash": "a44a0af0e09bc9ac",
         "buildVersion": 2,
-        "bytes": 26908,
-        "triangles": 960
+        "bytes": 29668,
+        "triangles": 1147
       },
       "lod2": {
-        "sourceHash": "2cd849d7135c2a0e",
+        "sourceHash": "a44a0af0e09bc9ac",
         "buildVersion": 6,
-        "bytes": 7072,
-        "triangles": 212
+        "bytes": 6864,
+        "triangles": 200
       }
     },
     "vredeskerk": {
