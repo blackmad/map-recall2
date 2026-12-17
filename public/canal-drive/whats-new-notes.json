@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "Far walls keep their storeys",
+      "text": "Looking down a long street, the far walls no longer turn into flat pale slabs beside buildings that still show windows. Where a wall is too far or too edge-on to draw its windows cleanly, it now keeps its rows instead: window bands, brick between the storeys, sills and the ground floor, receding down the street.",
+      "where": [
+        4.86645,
+        52.3618
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-far-walls-rows-brederode-zoom-before.jpg",
+          "alt": "Brederodestraat far walls as flat pale slabs",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-far-walls-rows-brederode-zoom-after.jpg",
+          "alt": "Brederodestraat far walls with storey rows and brick",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-far-walls-rows-brederode-before.jpg",
+          "alt": "Brederodestraat whole frame before",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-far-walls-rows-brederode-after.jpg",
+          "alt": "Brederodestraat whole frame after",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Windows sit in the wall",
       "text": "Ordinary windows across the city now read as openings set into the wall rather than printed on it: the head casts a soft shadow down the top of the glass, the sides of the reveal darken, the sash bars shade the pane below them, sills catch the light and throw a shadow onto the wall, and ground floors meet the pavement with a capped plinth and a contact shadow.",
       "where": [
