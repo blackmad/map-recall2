@@ -106,6 +106,13 @@ export interface DeckProfile {
    * crossing record (crossings.ts id) whose road deck the way crosses. Its kit is drawn (parapets over the streets under it).
    */
   registered?: string;
+  /**
+   * Dry rail decks only (ownGround/groundStore.ts, wayDecks.ts deckEndsInVoid; lane ground-tunnel-joins 2026-12-17): the
+   * first / last station lies on the road survey's deck polygon (hoogteligging >= 1), mid-structure, where AHN's DTM has
+   * no ground and the relief extract interpolates the void down to the ground beside (Ringweg-West at 4.8551,52.4063:
+   * relief 0.5 m under a carriageway at DSM 7.5 NAP). surface.ts addDeck lays such an end at the other end's level.
+   */
+  voidEnds?: [boolean, boolean];
 }
 
 /** An outline this much wider than the road deck on a side widens the deck there (DeckProfile.sides), at most OUTLINE_REACH_MAX_M. */

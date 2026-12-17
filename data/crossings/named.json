@@ -11597,6 +11597,141 @@
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
+  },
+  {
+   "id": "jan-van-galenstraat-cycle-underpass",
+   "label": "Cycle tunnel under the Jan van Galenstraat embankment east of the A10 West junction (a covered passage, way 168978409)",
+   "area": "named",
+   "kind": "road-under",
+   "at": [
+    4.84316,
+    52.37219
+   ],
+   "zone": [
+    [
+     4.84296,
+     52.37183
+    ],
+    [
+     4.84336,
+     52.37183
+    ],
+    [
+     4.84338,
+     52.37256
+    ],
+    [
+     4.84298,
+     52.37256
+    ]
+   ],
+   "plan": {
+    "decks": [],
+    "tunnels": [
+     {
+      "ring": [
+       [
+        4.843042,
+        52.372516
+       ],
+       [
+        4.843022,
+        52.371909
+       ],
+       [
+        4.843185,
+        52.371957
+       ],
+       [
+        4.843199,
+        52.372398
+       ],
+       [
+        4.843248,
+        52.37243
+       ],
+       [
+        4.843042,
+        52.372516
+       ]
+      ],
+      "bgt": "G0363.9cbf746c892c4de0a78423b279d854cf"
+     }
+    ],
+    "portals": [
+     {
+      "at": [
+       4.8431435,
+       52.371941
+      ],
+      "headingDeg": 2
+     },
+     {
+      "at": [
+       4.843171,
+       52.372462
+      ],
+      "headingDeg": 182
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": 0.45,
+    "soffit": 3.5,
+    "soffitEstimated": true,
+    "deckTop": 4.85,
+    "gradeSides": [
+     {
+      "at": [
+       4.843141,
+       52.371905
+      ],
+      "z": 0.44
+     },
+     {
+      "at": [
+       4.843172,
+       52.372495
+      ],
+      "z": 0.66
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     36962353
+    ],
+    "under": [
+     168978409
+    ],
+    "bgt": [
+     "G0363.9cbf746c892c4de0a78423b279d854cf"
+    ]
+   },
+   "game": {
+    "covered": true
+   },
+   "evidence": {
+    "sources": [
+     "BGT overbruggingsdeel G0363.9cbf746c892c4de0a78423b279d854cf (relatieve hoogteligging 1), the roof over the tunnel way",
+     "OSM over: 36962353 secondary \"Jan van Galenstraat\" bridge=viaduct layer 1; under: 168978409 cycleway tunnel=yes layer -1",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=117807%2C487211%2C118002%2C487369&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=117807%2C487211%2C118002%2C487369&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.8431015,52.3722938 (scripts/crossings/review-sheet.ts auto-jan-van-galenstraat-3867-254.jpg)"
+    ],
+    "panoramas": [
+     "2025_09_25_08_37_35_00267 (2025-09-25, heading 355)",
+     "2025_09_25_08_03_55_00199 (2025-09-25, heading 167)"
+    ],
+    "notes": "Jan van Galenstraat east of the A10 West junction: the cycleway (way 168978409, tunnel=yes, layer -1, 6 m) and its footway pass under the street's embankment in a covered passage 55 m long. AHN dsm_05m along the path stands at 4.6-5.0 NAP from 9 m to 64 m along the way and dtm_05m has no ground there (the structure); the floor is 0.43-0.45 NAP at the south portal and 0.66-0.67 at the north. BGT overbruggingsdeel G0363.9cbf746c (relatieve hoogteligging 1) is the roof, the tunnel's whole length. Panoramas 2025_09_25_08_37_35_00267 (heading 355, the south portal: a pale textured headwall with a railing on top, lit soffit, grass bank to the east, steps to the west) and 2025_09_25_08_03_55_00199 (heading 167, the north portal) show a closed roof, about 3 m clear. The inference opened a 71 m slot with no lintels (the relief's interpolated void rises gradually, so neither end stood 3 m over the floor), which cut the embankment and the Jan van Galenstraat over it: game.covered keeps the embankment over the passage between the two portals (tunnels.ts coverSlot). No deck here: the street over it is ground, so no floor cap; auto-jan-van-galenstraat-3867-254 (road-over-road, held out of the runtime) is the same place and must not be admitted beside this record."
+   },
+   "reviewed": {
+    "by": "lane 0 ground-tunnel-joins",
+    "on": "2026-12-17",
+    "verdict": "corrected"
+   }
   }
  ]
 }
