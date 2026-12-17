@@ -1,5 +1,5 @@
 {
-  "toolchain": "b64454680941e69edfd5c1fd87b82bef712c47edf2e6d0dfcb0bbc8c5943d1cc",
+  "toolchain": "dfdd12f822874b4b9e09a75b7cec03294c92923fbf86f4141ac000525a822479",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -187,6 +187,7 @@
     "diamantbuurt-granaatstraat": "cdfe2c5a64657a6cf3161ff9b1b21a2e56ec7a6d5bc04659dd4c1a51e2615e53",
     "diamantbuurt-israelskade": "0cfb1c6e5be3b4722238c60bf829d5be15be7cb295d8339ecaaec037edb0571f",
     "diamantbuurt-smaragdstraat": "327ce7431177c9ce06507d8f0faadbdcb29390bd3bd2f885ce0e74f3cfe63ce0",
+    "dijkman-muziek": "c88b54086e201fea13c084ae0410dd9daac7d981d012469e9d89363e98b39312",
     "dikker-thijs-leidsestraat": "0d75b1812943c3f95117887b9cb9c098a70a7cafb44d60b6ae1bcafaf2fcec1e",
     "doelen-hotel": "efd7eb72338c27bd83c8367de27a2e6834f4860af1d7a4745af72d6a70b9a21a",
     "dominicus-savius-school": "62e73153a26c303bf29447ef73d513812c9d7ba5c70eb154127924b7ebc5b6ca",

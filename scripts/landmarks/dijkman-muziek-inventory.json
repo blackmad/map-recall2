@@ -1,0 +1,204 @@
+{
+ "schemaVersion": 1,
+ "id": "dijkman-muziek",
+ "pand": "0363100012175000",
+ "brief": "scripts/landmarks/dijkman-muziek-brief.md",
+ "signature": [
+  "s-fascia",
+  "s-billboard",
+  "s-blade",
+  "s-gable",
+  "s-windows-2",
+  "s-pui"
+ ],
+ "walls": [
+  {
+   "tag": "w01-64",
+   "bearing": 64,
+   "lengthM": 31.5,
+   "centre": [
+    4.879254,
+    52.3727545
+   ],
+   "evidence": "inferred",
+   "panoId": "recording_2025-07-03_08-35-58_01408",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [],
+   "note": "The east flank along the deep BAG ring (party wall to Rozengracht 115/117 below their eaves). The brief's crop from recording_2025-07-03_08-35-58_01408 shows the neighbours on Rozengracht, not this wall: drawn as the plain 3DBAG brick shell, no openings."
+  },
+  {
+   "tag": "w02-338",
+   "bearing": 338,
+   "lengthM": 4.6,
+   "centre": [
+    4.8791185,
+    52.372873
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_01403",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-fascia",
+     "kind": "lettering",
+     "where": "white light-box fascia across the shopfront 2.9-3.5 m, DIJKMAN in navy sans capitals, a small blue logo tile at its left end",
+     "approxSizeM": [
+      4.6,
+      0.6
+     ],
+     "plan": "modelled",
+     "how": "projecting white box with navy relief capitals (Archivo Black, SIL OFL 1.1, as an approximate match for the geometric sans) and a navy tile for the logo (the guitar artwork not copied)",
+     "seenIn": "recording_2025-07-03_08-35-58_01403"
+    },
+    {
+     "id": "s-billboard",
+     "kind": "sign",
+     "where": "big framed poster panel over the whole first floor, t 0.75-4.35, 3.5-5.9 m, in a navy frame (a changing guitar-maker advert)",
+     "approxSizeM": [
+      3.6,
+      2.4
+     ],
+     "plan": "simplified",
+     "how": "navy frame round a pale poster panel; the advert artwork is temporary third-party art and is not drawn",
+     "seenIn": "recording_2025-07-03_08-35-58_01403"
+    },
+    {
+     "id": "s-blade",
+     "kind": "sign",
+     "where": "blue projecting box sign at the right edge, about 4.0-5.1 m, DIJKMAN reading upward on a white face",
+     "approxSizeM": [
+      0.45,
+      1.1
+     ],
+     "plan": "modelled",
+     "how": "navy box on the wall edge with white faces and navy capitals turned upright on both faces",
+     "seenIn": "recording_2025-07-03_08-35-58_01403"
+    },
+    {
+     "id": "s-gable",
+     "kind": "window-shape",
+     "where": "spout-like gable: straight sloping shoulders from 12.9 m to a narrow neck (t 1.85-3.2) topped at about 14.6 m by a pointed hoist-beam hood",
+     "approxSizeM": [
+      4.6,
+      2.0
+     ],
+     "plan": "modelled",
+     "how": "own front wall with the gable outline (ownFront), dark coping, hood box on the neck",
+     "seenIn": "recording_2025-07-03_08-35-58_01403"
+    },
+    {
+     "id": "s-gable-window",
+     "kind": "window-shape",
+     "where": "hoist window in the neck, t 2.06-3.16, 11.9-13.3 m: white two-light frame with a transom and a blue board over it",
+     "approxSizeM": [
+      1.1,
+      1.4
+     ],
+     "plan": "modelled",
+     "how": "timberWindow plus blue board",
+     "seenIn": "recording_2025-07-03_08-35-58_01403"
+    },
+    {
+     "id": "s-windows-3",
+     "kind": "window-shape",
+     "where": "second floor: two white-framed windows t 0.8-2.24 and 2.9-4.3, 9.66-11.38 m, white sills",
+     "approxSizeM": [
+      1.44,
+      1.72
+     ],
+     "plan": "modelled",
+     "how": "timberWindow, white frames",
+     "seenIn": "recording_2025-07-03_08-35-58_01403"
+    },
+    {
+     "id": "s-windows-2",
+     "kind": "window-shape",
+     "where": "first floor above the poster: two large navy-framed single-pane windows t 0.8-2.24 and 2.9-4.3, 6.72-8.82 m, under shallow segmental brick arches, white sills",
+     "approxSizeM": [
+      1.44,
+      2.1
+     ],
+     "plan": "modelled",
+     "how": "timberWindow in navy with a segmental brick arch band",
+     "seenIn": "recording_2025-07-03_08-35-58_01403"
+    },
+    {
+     "id": "s-band",
+     "kind": "other",
+     "where": "dark plastered cornice band 5.9-6.7 m across the whole front between the poster and the first-floor windows",
+     "approxSizeM": [
+      4.6,
+      0.8
+     ],
+     "plan": "modelled",
+     "how": "projecting slab with a ledge",
+     "seenIn": "recording_2025-07-03_08-35-58_01403"
+    },
+    {
+     "id": "s-pui",
+     "kind": "other",
+     "where": "shopfront: dark blue-black tiled pilasters (t 0-0.75, 2.36-2.42, 4.35-4.6), the display window t 0.8-2.35 with an aluminium frame and a transom, the recessed open entrance t 2.42-4.35 with a grey aluminium surround",
+     "approxSizeM": [
+      4.6,
+      2.9
+     ],
+     "plan": "modelled",
+     "how": "tile pilaster slabs, alu frames, a recessed dark entrance",
+     "seenIn": "recording_2025-07-03_08-35-58_01403"
+    },
+    {
+     "id": "s-display",
+     "kind": "other",
+     "where": "guitars on stands inside the display window",
+     "approxSizeM": [
+      1.4,
+      1.2
+     ],
+     "plan": "simplified",
+     "how": "three flat guitar silhouettes (disc bodies, necks) behind the glass",
+     "seenIn": "recording_2025-07-03_08-35-58_01403"
+    },
+    {
+     "id": "i-cartons",
+     "kind": "other",
+     "where": "cartons and a pallet in the entrance",
+     "approxSizeM": [
+      1.5,
+      1.6
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-03_08-35-58_01403",
+     "skip": {
+      "reason": "temporary",
+      "note": "stock deliveries in the doorway on the capture day"
+     }
+    },
+    {
+     "id": "i-flare",
+     "kind": "other",
+     "where": "lens flare across the left of the front",
+     "approxSizeM": [
+      2,
+      8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-03_08-35-58_01403",
+     "skip": {
+      "reason": "not-visible",
+      "note": "camera artefact, not on the building"
+     }
+    }
+   ],
+   "note": "The Rozengracht front, 4.6 m, read from the rectified crop (50 px/m, crop bottom = pavement) of recording_2025-07-03_08-35-58_01403 (2025-07-03, sunny with lens flare) and the 2024 overcast alt view; colours white-balanced against the white window frames."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

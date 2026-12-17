@@ -292362,5 +292362,110 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original flat-colour 3D geometry on exact 25-vertex BAG footprint (CC0) and 159-surface 3DBAG LoD2.2 shell (CC BY 4.0) with Gemeente Amsterdam panorama facade proportions, profiled corrugated cladding, hipped café conservatory, crenellated 19th-century brick boilerhouse west gable, and 3D vector SquashCity rooftop channel-letter and squash-player logo (CC BY 4.0)."
     }
+  },
+ {
+  "id": "dijkman-muziek",
+  "name": "Dijkman Muziek, Rozengracht",
+  "modelUrl": "./models/dijkman-muziek.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012175000"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87921059,
+    52.37276144
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 30.6,
+   "widthMetres": 18.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.87921059,
+    52.37276144
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012175000 (3DBAG CC BY 4.0, BAG CC0; Rozengracht, Dijkman Muziek) in native east/south metres (scripts/landmarks/dijkman-muziek-footprints.json, bag-shell-prepare.ts); the Rozengracht front (facade ring edge 1, 4.62 m, faces 338 deg) read from the Gemeente Amsterdam panoramas recording_2025-07-03_08-35-58_01403 (2025-07-03) and its 2024 alt view, CC BY 4.0. Per wall in scripts/landmarks/dijkman-muziek-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.9,
+  "galleryView": {
+   "theta": 4,
+   "phi": 1.2
+  },
+  "bagYear": 1879,
+  "materialOverrides": {
+   "brick": "#675d59",
+   "greyBrick": "#363b43",
+   "bronze": "#4a4948",
+   "dark": "#2a2825",
+   "blue": "#2c3f6e",
+   "stone": "#f1f1ec",
+   "frame": "#f1f1ec",
+   "concrete": "#a9aeb0",
+   "pink": "#dde0e2",
+   "glass": "#2e3a44",
+   "slate": "#4d4c4a",
+   "red": "#c8382e",
+   "gold": "#e3c35a",
+   "copper": "#6fb0d0"
+  },
+  "attribution": {
+   "title": "Dijkman Muziek, Rozengracht, Amsterdam",
+   "author": "Map Recall",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_08-35-58_01403/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012175000 (CC0): the near-black brick front with its spout-like gable, hoist window and hood, the navy- and white-framed windows, the dark plaster band, the navy-framed poster panel (drawn plain), the white light-box fascia with DIJKMAN in navy capitals (Archivo Black, SIL OFL 1.1, an approximate match), the blue blade sign, the tiled shopfront with guitars in the window, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8792262,
+      52.3727828
+     ],
+     [
+      4.8791474,
+      52.3728783
+     ],
+     [
+      4.879147,
+      52.3728787
+     ],
+     [
+      4.879084,
+      52.3728634
+     ],
+     [
+      4.8790842,
+      52.3728628
+     ],
+     [
+      4.8792722,
+      52.3726038
+     ],
+     [
+      4.8793181,
+      52.3726162
+     ],
+     [
+      4.8793555,
+      52.3726261
+     ],
+     [
+      4.8792607,
+      52.3727409
+     ],
+     [
+      4.8792262,
+      52.3727828
+     ]
+    ]
+   ]
   }
+ }
 ]

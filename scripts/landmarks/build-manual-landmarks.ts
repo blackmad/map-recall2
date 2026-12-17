@@ -452,6 +452,7 @@ import {buildMoulinRougeAmsterdam} from './moulin-rouge-amsterdam-builder';
 import {buildBelle} from './belle-builder';
 import {buildEroticMuseum} from './erotic-museum-builder';
 import {buildCondomerie} from './condomerie-builder';
+import {buildDijkmanMuziek} from './dijkman-muziek-builder';
 import {buildRedLightSecrets} from './red-light-secrets-builder';
 import {buildBananaBar} from './banana-bar-builder';
 import {buildBulldogFirst} from './bulldog-first-builder';
@@ -1639,6 +1640,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='belle')buildBelle(w,d,helpers);
     else if(id==='erotic-museum')buildEroticMuseum(w,d,helpers);
     else if(id==='condomerie')buildCondomerie(w,d,helpers);
+    else if(id==='dijkman-muziek')buildDijkmanMuziek(w,d,helpers);
     else if(id==='red-light-secrets')buildRedLightSecrets(w,d,helpers);
     else if(id==='banana-bar')buildBananaBar(w,d,helpers);
     else if(id==='bulldog-first')buildBulldogFirst(w,d,helpers);
