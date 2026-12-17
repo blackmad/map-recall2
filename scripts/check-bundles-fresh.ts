@@ -1,0 +1,49 @@
+/**
+ * Fails when a committed browser bundle no longer matches its sources (coordinator note 2026-12-17: building-tiles and
+ * own-ground bundles carried a stale workerPool.ts flag list, so `?windowRecess=0` never reached the mesher).
+ *
+ * Rebuilds, into a temp dir, every package.json script that is a single `esbuild … --outfile=<path>` command plus the
+ * 3D bundles (scripts/build-3d-bundles.mjs --outdir), and compares the .js bytes with the committed files.
+ *
+ *   node --import tsx scripts/check-bundles-fresh.ts            exit 1 and list the stale bundles with their npm script
+ *   node --import tsx scripts/check-bundles-fresh.ts --list     the bundles it covers
+ */
+import {execFileSync} from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {scripts: Record<string, string>};
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bundles-fresh-'));
+const esbuild = path.join(ROOT, 'node_modules/.bin/esbuild');
+
+type Job = {script: string; out: string; args: string[]};
+const jobs: Job[] = [];
+for (const [script, cmd] of Object.entries(pkg.scripts)) {
+  if (!/^esbuild\s/.test(cmd) || /[;&|]/.test(cmd)) continue;
+  const args = cmd.split(/\s+/).slice(1);
+  const at = args.findIndex(a => a.startsWith('--outfile='));
+  if (at < 0) continue;
+  const out = args[at].slice('--outfile='.length);
+  if (!out.endsWith('.js') || !fs.existsSync(path.join(ROOT, out))) continue;
+  args[at] = `--outfile=${path.join(tmp, script.replace(/[^a-z0-9-]/gi, '_'), path.basename(out))}`;
+  jobs.push({script, out, args});
+}
+if (process.argv.includes('--list')) { for (const j of jobs) console.log(`${j.script}\t${j.out}`); console.log('build-3d-bundles.mjs (all targets)'); process.exit(0); }
+
+const stale: string[] = [];
+for (const j of jobs) {
+  execFileSync(esbuild, j.args.map(a => a.replace(/^'(.*)'$/, '$1')), {cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe']});
+  const built = j.args.find(a => a.startsWith('--outfile='))!.slice('--outfile='.length);
+  if (!fs.readFileSync(built).equals(fs.readFileSync(path.join(ROOT, j.out)))) stale.push(`${j.out} (npm run ${j.script})`);
+}
+const dir3d = path.join(tmp, '3d');
+execFileSync(process.execPath, ['scripts/build-3d-bundles.mjs', `--outdir=${dir3d}`], {cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe']});
+for (const f of fs.readdirSync(dir3d).filter(f => f.endsWith('.js'))) {
+  const committed = path.join(ROOT, 'public/canal-drive/js', f);
+  if (fs.existsSync(committed) && !fs.readFileSync(path.join(dir3d, f)).equals(fs.readFileSync(committed))) stale.push(`public/canal-drive/js/${f} (node scripts/build-3d-bundles.mjs --only=${f.replace(/\.(bundle|worker)\.js$/, '')})`);
+}
+fs.rmSync(tmp, {recursive: true, force: true});
+if (stale.length) { console.log(`bundles stale against their sources (${stale.length}):\n  ${stale.join('\n  ')}`); process.exit(1); }
+console.log(`bundles fresh: ${jobs.length} esbuild scripts and the 3D bundles match their sources`);
