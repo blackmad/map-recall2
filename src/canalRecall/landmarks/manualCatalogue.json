@@ -278731,7 +278731,9 @@
       "dark": "#2b3238",
       "slate": "#5e656a",
       "concrete": "#9c9e9a",
-      "glass": "#466575"
+      "glass": "#466575",
+      "bronze": "#2b3238",
+      "sandstone": "#e4e3dc"
     },
     "attribution": {
       "title": "OBA Reigersbos (Rossumplein 1, Amsterdam Zuidoost, 1984)",
