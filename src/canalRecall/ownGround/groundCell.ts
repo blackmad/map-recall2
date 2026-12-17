@@ -65,6 +65,7 @@ import type { DeckSurface, GroundSurface, Vec2 } from './surface.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
 import type { Rect } from './groundStore.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
+import { clipRingToBox, rasterAny, rasterBoxIn, type V2Raster } from './groundV2Keep.js';
 import { clipMeshAtCuts, cutMedianQuads, cutMeshes, cutRing, insideCut, locateCut, type Cut, type PortalClipStats } from './tunnels.js';
 import { bespokeBridge } from './bespokeBridges.js';
 
@@ -191,8 +192,10 @@ export interface CellInput {
    * surface-only passes are not built: the land grid, the OSM area fills, courtyards, open ground and the land pockets.
    * Roads and parks still run (their kerb faces, paint, hedges and furniture are overlays; the loader drops their
    * covered surface triangles). Absent (the default): the build is byte-identical.
+   * A raster (groundV2Keep.ts `keep`): the worker keeps its own surface there (decks, ramps, cuts, where the baked
+   * surface is dropped), so those passes are built only where the raster reaches.
    */
-  bakedSurface?: boolean;
+  bakedSurface?: boolean | V2Raster;
   /** Ground triangles across a tunnel wall line clipped there, each piece at its side's level (tunnels.ts clipMeshAtCuts, R5-C2 #263); default on, false: `?portalClip=0`. */
   portalClip?: boolean;
   /** The portal clip also across a tunnel mouth's end line and along the walls up to it (tunnels.ts PortalClipOptions.ends, #269); default on, false: `?portalEnds=0`. */
@@ -550,7 +553,37 @@ export function buildCell(input: CellInput): BuiltCell {
     return false;
   };
   const keepLand = (x: number, y: number) => inCell(x, y) && (!mask || maskDistance(mask, x, y) > -(step * 0.71 + 0.2)) && !underOwnSurface(x, y) && !underGreen(x, y);
-  let landMesh = input.bakedSurface ? emptyMesh() : bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, keepLand) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, keepLand);
+  // Ground v2 (groundV2Keep.ts): only the quads near where the worker keeps its own surface.
+  const v2Keep = typeof input.bakedSurface === 'object' ? input.bakedSurface : null;
+  /**
+   * Ground v2: the boxes a fill is drawn in (null: whole, no baked surface). The box of the worker's own zone it reaches,
+   * and for the cell's own fills the parts past the cell's edge (with `step` inside it). The full build draws a fill
+   * whole, and its neighbours rely on that overhang: a neighbour the worker builds (touch detail, LOD 1, no file), and a
+   * baked one too, whose file was baked from its own build and has no surface there (the Piet Kranenbergpad park,
+   * 3065 m² of holes without it). The loader drops the strip inside under the bake and sinks the part past the edge.
+   */
+  const v2Boxes = (pts: readonly Vec2[], own: boolean): [number, number, number, number][] | null => {
+    if (!input.bakedSurface) return null;
+    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+    for (const q of pts) { if (q[0] < a) a = q[0]; if (q[1] < b) b = q[1]; if (q[0] > c) c = q[0]; if (q[1] > d) d = q[1]; }
+    const out: [number, number, number, number][] = [];
+    const k = v2Keep ? rasterBoxIn(v2Keep, a, b, c, d) : null;
+    if (k) out.push([k[0] - step, k[1] - step, k[2] + step, k[3] + step]);
+    if (own) {
+      if (a < rect[0]) out.push([a, b, rect[0] + step, d]);
+      if (c > rect[2]) out.push([rect[2] - step, b, c, d]);
+      if (b < rect[1]) out.push([Math.max(a, rect[0]), b, Math.min(c, rect[2]), rect[1] + step]);
+      if (d > rect[3]) out.push([Math.max(a, rect[0]), rect[3] - step, Math.min(c, rect[2]), d]);
+    }
+    return out;
+  };
+  /** Rings (outer first) cut to a box; null when the outer ring leaves nothing. */
+  const clipRings = (rings: readonly (readonly Vec2[])[], box: readonly [number, number, number, number]): Vec2[][] | null => {
+    const outer = clipRingToBox(rings[0], box);
+    return outer.length < 3 ? null : [outer, ...rings.slice(1).map(h => clipRingToBox(h, box)).filter(h => h.length >= 3)];
+  };
+  const landKeep = v2Keep ? (x: number, y: number) => rasterAny(v2Keep, x - step, y - step, x + step, y + step) && keepLand(x, y) : keepLand;
+  let landMesh = input.bakedSurface === true ? emptyMesh() : bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, landKeep) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, landKeep);
   if ((greenRings.length || (cover && surveyed) || (roadCover && roadDrawn)) && landMesh.indices.length) {
     const p = landMesh.positions, idx = landMesh.indices, keep: number[] = [];
     const ownPark = surveyed ? (k: number) => k < surveyed.own : null;
@@ -632,7 +665,11 @@ export function buildCell(input: CellInput): BuiltCell {
     }
     return true;
   };
-  for (const a of input.bakedSurface ? [] : areas) {
+  // In the worker's own zone (ground v2) its neighbours' fills are drawn too: the land grid is culled under them, and a
+  // neighbour with a baked surface draws them only in its own zone (the Overschiestraat cap's corners, a garden of -5_-4).
+  const around = <T,>(own: T[], more: T[]): T[] => v2Keep ? [...new Set([...own, ...more])] : own;
+  const ownFills = new Set<unknown>(input.bakedSurface ? [...areas, ...(input.courtyards?.areas ?? []), ...(input.openGround?.areas ?? [])] : []);
+  for (const a of input.bakedSurface ? around(areas, (input.osmAround ?? []).flatMap(o => o.areas)) : areas) {
     let layer = a.kind === 'paved' ? pavedAreaSurface(a) : areaLayer[a.kind];
     if (!layer) continue;
     if ((layer === 'park' || layer === 'wood') && isCourtyard(a)) { layer = 'garden'; courtyardGreens++; }
@@ -640,14 +677,20 @@ export function buildCell(input: CellInput): BuiltCell {
     const clearance = fine ? -0.006 : CLEARANCE_FAR_M;
     let m = emptyMesh();
     for (const r of a.rings) {
-      const pts = r.slice(0, -1).map(input.project);
-      if (pts.length < 3) continue;
-      const holes = holesIn(layer, pts), holeAt: number[] = [];
+      const pts0 = r.slice(0, -1).map(input.project);
+      if (pts0.length < 3) continue;
+      const holes0 = holesIn(layer, pts0);
+      // Ground v2: only the parts in the worker's own zone and past the cell's edge, cut to their boxes (a whole
+      // Oosterdok square cost 0.8 s).
+      const boxes = v2Boxes(pts0, ownFills.has(a));
+      for (const [pts, ...holes] of boxes ? boxes.map(b => clipRings([pts0, ...holes0], b)).filter((q): q is Vec2[][] => !!q) : [[pts0, ...holes0]]) {
+      const holeAt: number[] = [];
       for (let h = 0, at = pts.length; h < holes.length; h++) { holeAt.push(at); at += holes[h].length; }
       const flat = pts.concat(...holes).flatMap(p => [p[0], p[1]]);
       greenCut += holes.length;
       // Longest-edge bisection (parks.ts): the n² split cost Westerpark's cell 159k triangles of park fill on earcut slivers.
       drapeBisect(m, flat, earcut(flat, holeAt), onStreet, LIFT.area + (layer === 'square' ? 0.004 : 0), fine ? 8 : 16, clearance, fine ? 1 : 2, step, drapeBound);
+      }
     }
     if (cover && (layer === 'park' || layer === 'garden')) { const r = cullCovered(m, cover); m = r.mesh; parkFillCulled += r.dropped; }
     m = cullUnderRoads(m);
@@ -667,29 +710,39 @@ export function buildCell(input: CellInput): BuiltCell {
   // Courtyards (courtyards-v1, courtyards.ts): BGT terrain of block interiors in the park surface layers, at their lifts,
   // holes kept (a hole is a shed or a neighbour's yard of another class); the land under them went with underGreen.
   let courtyards = 0;
-  for (const a of input.bakedSurface ? [] : input.courtyards?.areas ?? []) {
+  for (const a of input.bakedSurface ? around(input.courtyards?.areas ?? [], (input.courtyardsAround ?? []).flatMap(c => c?.areas ?? [])) : input.courtyards?.areas ?? []) {
     if (!COURTYARD_SURFACES.includes(a.k)) continue;
-    const { flat, holes } = flatten(a.r.map(decodeLine));
-    if (flat.length < 6) continue;
-    const m = emptyMesh();
-    drapeBisect(m, flat, earcut(flat, holes), onStreet, PARK_LIFT[a.k], fine ? 8 : 16, fine ? CLEARANCE_M : CLEARANCE_FAR_M, fine ? 1 : 2, step, drapeBound);
-    // Their grass is courtyard green too (lane road-look-continuity 2026-10-29): the muted garden, not the park's lawn.
-    add(SURFACE_LAYER[a.k] === 'lawn' ? 'garden' : SURFACE_LAYER[a.k], m, 'park');
-    courtyards++;
+    const rings = a.r.map(decodeLine), boxes = v2Boxes(rings[0], ownFills.has(a));
+    let drawn = false;
+    for (const rs of boxes ? boxes.map(b => clipRings(rings, b)).filter((q): q is Vec2[][] => !!q) : [rings]) {
+      const { flat, holes } = flatten(rs);
+      if (flat.length < 6) continue;
+      const m = emptyMesh();
+      drapeBisect(m, flat, earcut(flat, holes), onStreet, PARK_LIFT[a.k], fine ? 8 : 16, fine ? CLEARANCE_M : CLEARANCE_FAR_M, fine ? 1 : 2, step, drapeBound);
+      // Their grass is courtyard green too (lane road-look-continuity 2026-10-29): the muted garden, not the park's lawn.
+      add(SURFACE_LAYER[a.k] === 'lawn' ? 'garden' : SURFACE_LAYER[a.k], m, 'park');
+      drawn = true;
+    }
+    if (drawn) courtyards++;
   }
 
   // Open ground (open-ground-v1, groundSurface.ts; lane open-ground-look 2026-11-10): the BGT lawns, rough lots, shrubs,
   // bare earth and sand no other extract draws, which drew as the paving-grey land. The extract cut them free of the
   // OSM fills, and BGT's partition keeps them off the road polygons, so they lie on the land alone.
   let openGround = 0;
-  for (const a of input.bakedSurface ? [] : input.openGround?.areas ?? []) {
+  for (const a of input.bakedSurface ? around(input.openGround?.areas ?? [], (input.openGroundAround ?? []).flatMap(c => c?.areas ?? [])) : input.openGround?.areas ?? []) {
     if (!OPEN_GROUND_COVERS.includes(a.k)) continue;
-    const { flat, holes } = flatten(a.r.map(decodeLine));
-    if (flat.length < 6) continue;
-    const m = emptyMesh();
-    drapeBisect(m, flat, earcut(flat, holes), onStreet, OPEN_GROUND_LIFT[a.k], fine ? OPEN_GROUND_DRAPE.near.edge : OPEN_GROUND_DRAPE.far.edge, fine ? OPEN_GROUND_DRAPE.near.clearance : OPEN_GROUND_DRAPE.far.clearance, fine ? OPEN_GROUND_DRAPE.near.minEdge : OPEN_GROUND_DRAPE.far.minEdge, step, drapeBound);
-    add(OPEN_GROUND_LAYER[a.k], m, 'park');
-    openGround++;
+    const rings = a.r.map(decodeLine), boxes = v2Boxes(rings[0], ownFills.has(a));
+    let drawn = false;
+    for (const rs of boxes ? boxes.map(b => clipRings(rings, b)).filter((q): q is Vec2[][] => !!q) : [rings]) {
+      const { flat, holes } = flatten(rs);
+      if (flat.length < 6) continue;
+      const m = emptyMesh();
+      drapeBisect(m, flat, earcut(flat, holes), onStreet, OPEN_GROUND_LIFT[a.k], fine ? OPEN_GROUND_DRAPE.near.edge : OPEN_GROUND_DRAPE.far.edge, fine ? OPEN_GROUND_DRAPE.near.clearance : OPEN_GROUND_DRAPE.far.clearance, fine ? OPEN_GROUND_DRAPE.near.minEdge : OPEN_GROUND_DRAPE.far.minEdge, step, drapeBound);
+      add(OPEN_GROUND_LAYER[a.k], m, 'park');
+      drawn = true;
+    }
+    if (drawn) openGround++;
   }
 
   // Ground extras (ground-extras-v1, groundExtras.ts; lane feedback-older-20261211): pitches over the paving they lie on,
