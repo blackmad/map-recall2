@@ -621,6 +621,390 @@
    "census": "road:w25913429",
    "verdict": "confirmed",
    "notes": "SPOT agrees: Cornelis Lelylaan over the A10 West at the S106 oval, the southern deck carrying the tram and the carriageway. Panorama 00356 on it shows the railing and the far deck across the opening, with the motorway below. streetsUnder: the A10 at 0-0.15, plus verge strips at 1.4-1.9 under the edges."
+  },
+  {
+   "census": "rail:1_-3@1036,-2272",
+   "verdict": "confirmed",
+   "notes": "Rail over a cycle and foot underpass under the embankment, east side (panoramas 00877 and 00882: the passage under the tracks). bgt-deck failed only because the bridge tag runs longer than the deck."
+  },
+  {
+   "census": "rail:1_-3@1070,-2265",
+   "verdict": "confirmed",
+   "notes": "The same underpass under the second track bundle (panorama 00872 inside the passage)."
+  },
+  {
+   "census": "road:w584320377",
+   "verdict": "rejected",
+   "notes": "Nobelweg: a canal bridge, with water on both sides in the ortho. The street level read -3.46 is the canal."
+  },
+  {
+   "census": "road:w1481318658",
+   "verdict": "rejected",
+   "notes": "Eksterlaan: a path in an allotment garden complex. No deck in the ortho and nothing under it: an OSM layer tag, not a viaduct."
+  },
+  {
+   "census": "road:w37519697",
+   "verdict": "rejected",
+   "notes": "Rembrandtpark: a footbridge over the park pond (ortho: water on both sides; panorama 00888 on the path). Not a viaduct."
+  },
+  {
+   "census": "road:w15514048",
+   "verdict": "rejected",
+   "notes": "Rembrandtpark: a footbridge over the pond arm (panoramas 00908 and 00905 show the bridge railing over water)."
+  },
+  {
+   "census": "road:w128386561",
+   "verdict": "held",
+   "notes": "Postjesweg over a Rembrandtpark footpath (way 164205011, layer -1) beside the pond. A real pedestrian underpass, but the deck at 1.56 over the path at -1.72 leaves about 2.3 m: below the 2.5 m clearance limit. Held for the limit, or for a tunnel-style record."
+  },
+  {
+   "census": "rail:1_-3@1134,-2436",
+   "verdict": "confirmed",
+   "notes": "Rail and metro deck over the street and tram by the station (panorama 01989 under the deck: columns and a tiled wall). Kept piece 1; piece 2 is the station-side end, where the road is off the deck and the ends step.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "road:w1154069813",
+   "verdict": "rejected",
+   "notes": "A woodland footpath (panoramas 00475 and 00478 show an unpaved path in trees). No deck in the ortho and nothing under it: a layer tag on a small footbridge or a ditch crossing, not a viaduct."
+  },
+  {
+   "census": "road:w27093361",
+   "verdict": "held",
+   "notes": "Kamperfoelieweg over a cycle underpass through its embankment (panorama 00756 is inside the lit passage). A real crossing, but tunnel-shaped: deck 3.7 over the path at 0.49 leaves about 2.2 m with a 0.9 m deck. Held as the embankment-underpass class: a road-under or tunnel record suits it better than a deck."
+  },
+  {
+   "census": "road:w27093358",
+   "verdict": "held",
+   "notes": "Kamperfoelieweg, the other carriageway over the same cycle underpass (panorama 00751 inside it). Held as the embankment-underpass class."
+  },
+  {
+   "census": "road:w7379502",
+   "verdict": "held",
+   "notes": "A10 slip road over a pedestrian and cycle tunnel (panorama Track29 inside, under the green mural). Clearance 2.5 at the limit and bgt-deck 0.69. Held as the embankment-underpass class."
+  },
+  {
+   "census": "road:w1436926201",
+   "verdict": "rejected",
+   "notes": "A footway at a canal bridge's abutment (panorama 000039: the bridge parapet and the canal). No deck over dry ground."
+  },
+  {
+   "census": "road:w217164330",
+   "verdict": "held",
+   "notes": "Ringweg-West: the A10 deck over the path along it. The street level read 3.15 under a 3.61 deck gives clearance -1.03, so the street reading is wrong (the path climbs beside the motorway). Needs a hand level."
+  },
+  {
+   "census": "road:w35957936",
+   "verdict": "rejected",
+   "notes": "A footway along the A10 over the Erasmusgracht: a canal bridge. Panorama 01270 is under the deck on the quay path. Piece 2 is the same structure's land end."
+  },
+  {
+   "census": "road:w38249620",
+   "verdict": "held",
+   "notes": "A10 slip road over the cycle path crossing under it (the green way). Clearance 2.44 at the limit, bgt-deck 0.53. Held with the embankment-underpass class."
+  },
+  {
+   "census": "rail:-4_2@-3361,2109",
+   "verdict": "confirmed",
+   "notes": "Rail deck over the street and cycle path (panorama 00902 under the deck: cobbled floor, soffit overhead). Fails only saddle, at 0.2: inside the 0.15-0.25 band waiting on the tolerance decision."
+  },
+  {
+   "census": "road:w1302354772",
+   "verdict": "held",
+   "notes": "Gooiseweg: a curved cycle deck with a parapet (panorama 00978 shows the graffiti wall). Heights are inconsistent: deck 0.64 over a street read at -4.82, end step 8.9. Needs a hand reading."
+  },
+  {
+   "census": "road:w45276551",
+   "verdict": "rejected",
+   "notes": "A wooden cycle and foot bridge over a ditch (panoramas 01065 and 01615). A water crossing."
+  },
+  {
+   "census": "road:w762535210",
+   "verdict": "rejected",
+   "notes": "Kamperfoelieweg over a ditch (panorama 00046: the blue bridge railing over water). A canal bridge."
+  },
+  {
+   "census": "road:w37009942",
+   "verdict": "rejected",
+   "notes": "Kamperfoelieweg over the same ditch (panorama 00054 on the bridge with the blue railing). A canal bridge, with a path along the bank under its end."
+  },
+  {
+   "census": "road:w1270110115",
+   "verdict": "confirmed",
+   "notes": "A10 West slip road south of the S104. Piece 2 is a deck over the Jan Tooropstraat and its path (panorama 00084 under it: concrete beams, soffit). Piece 1 is the link's bridge over the A10-side ditch: water, dropped. Kept piece 2; its end step of 1.13 is a drawn-ground issue for check:viaducts.",
+   "keep": [
+    2
+   ]
+  },
+  {
+   "census": "road:w378320480",
+   "verdict": "rejected",
+   "notes": "A residential street at a canal bridge (panorama 01016: railing over water). No dry deck."
+  },
+  {
+   "census": "road:w7382638",
+   "verdict": "rejected",
+   "notes": "Ringweg-West (A10) over the Erasmusgracht, 300 m north of the S104 (read on the Jan van Galenstraat ortho). A canal bridge. Piece 2 is its land span over the quay road: part of the canal crossing, left to the canal-bridge handling."
+  },
+  {
+   "census": "road:w168588073",
+   "verdict": "rejected",
+   "notes": "The A10 slip road beside it over the Erasmusgracht. A canal bridge (same ortho)."
+  },
+  {
+   "census": "road:w38245938",
+   "verdict": "rejected",
+   "notes": "Ringweg-West over the Erasmusgracht, the other carriageway. A canal bridge (same ortho)."
+  },
+  {
+   "census": "road:w111323085",
+   "verdict": "rejected",
+   "notes": "A park footpath over a pond inlet (ortho: water under it). No viaduct."
+  },
+  {
+   "census": "road:w1551488550",
+   "verdict": "rejected",
+   "notes": "A park footbridge over water (panorama 00091: a timber fence over the pond)."
+  },
+  {
+   "census": "road:w7379517",
+   "verdict": "confirmed",
+   "notes": "Ringweg-West (A10) on columns over a street and its cycle paths (panorama 00849 under the deck: round columns, the soffit). Piece 2 fails only saddle, at 0.16: inside the 0.15-0.25 band."
+  },
+  {
+   "census": "road:w12886104",
+   "verdict": "rejected",
+   "notes": "Brug 2178: a park bridge over the pond. Water."
+  },
+  {
+   "census": "rail:-4_2@-3041,2816",
+   "verdict": "confirmed",
+   "notes": "Rail deck over a street and its cycle path (panorama 01318 under the deck). Kept piece 1; piece 2 is the span over the ditch beside it (water).",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "road:w35582928",
+   "verdict": "rejected",
+   "notes": "Nieuwe Purmerweg over a ditch, with a path along the bank under the end (panorama 00403: blue bridge railing over water). A canal-type bridge with about 1.9 m over the path, not a viaduct."
+  },
+  {
+   "census": "road:w35582930",
+   "verdict": "rejected",
+   "notes": "Nieuwe Purmerweg, the twin bridge over the same ditch and bank path (panorama 00154). A canal-type bridge."
+  },
+  {
+   "census": "road:w1223043293",
+   "verdict": "held",
+   "notes": "Nieuwe Purmerweg over a sunken cycle underpass (Noord). The road is at grade (-0.2), the path dips to -3.4 (panorama 00571 at the junction). Sunken-underpass class: a road-under (tunnel) record suits it, not a deck. Clearance 1.7 with a 0.9 m deck."
+  },
+  {
+   "census": "road:w1233828601",
+   "verdict": "held",
+   "notes": "Waddenweg over a sunken cycle underpass (panorama 00369 at grade on the road). Sunken-underpass class; end step 14 m, from a misread."
+  },
+  {
+   "census": "road:w693526970",
+   "verdict": "held",
+   "notes": "Het Breed over a sunken cycle underpass (panorama 01767 inside the lit passage). Sunken-underpass class: a road-under (tunnel) record."
+  },
+  {
+   "census": "road:w379223591",
+   "verdict": "held",
+   "notes": "Nieuwe Purmerweg over a sunken cycle underpass (panorama 01781 inside it). Sunken-underpass class."
+  },
+  {
+   "census": "road:w243643085",
+   "verdict": "rejected",
+   "notes": "A footbridge over a ditch between housing blocks (ortho and panorama 00366). A water crossing."
+  },
+  {
+   "census": "rail:1_-3@1309,-2968",
+   "verdict": "confirmed",
+   "notes": "Metro and rail viaduct over a street and parking (panorama 01535 under the deck: columns, a tiled wall). Kept piece 1 (saddle 0.22: inside the 0.15-0.25 band). Piece 2 is the bridge over the water (panoramas taken from a boat): dropped.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "road:w1239504114",
+   "verdict": "rejected",
+   "notes": "A service ramp at a building's edge (panorama 00814: railings along a raised driveway). Part of the building, not a crossing; no BGT deck."
+  },
+  {
+   "census": "road:w37844700",
+   "verdict": "rejected",
+   "notes": "A park path by the pond. No deck in the ortho, nothing under it."
+  },
+  {
+   "census": "rail:-4_3@-3031,3059",
+   "verdict": "held",
+   "notes": "Service tracks over the sunken Nieuwe Hemweg ramp (panorama 00922 under the deck). The street level read 0.2 is the top of the ramp, not the sunken floor, so clearance comes out -0.68. Needs a hand level for the ramp floor (or streetsUnder for the ramp's own BGT polygon)."
+  },
+  {
+   "census": "road:w1013308419",
+   "verdict": "held",
+   "notes": "Nieuwe Hemweg's deck over its own sunken ramp (panorama 04805 on the deck, the graffiti wall below). Same misread street level: clearance -0.85. Held with rail:-4_3@-3031,3059."
+  },
+  {
+   "census": "road:w7382985",
+   "verdict": "confirmed",
+   "notes": "Ringweg-West (A10) on a deck over a street (panorama 00220 under the beams: cars under a 4 m soffit). Deck 2.77 over the street at -1.47. The clearance failure (2.34) comes from the highest polygon under the deck's edge (a verge); the street itself has about 2.7 m by the 1.5 m depth estimate."
+  },
+  {
+   "census": "road:w139155948",
+   "verdict": "rejected",
+   "notes": "Gooiseweg over a canal (ortho: water on both sides; panorama 02020: blue bridge railing over water). A canal bridge."
+  },
+  {
+   "census": "road:w379223606",
+   "verdict": "rejected",
+   "notes": "Nieuwe Purmerweg over a ditch with bank paths (ortho: water east-west under the road; panorama 00667 on the road). A canal-type bridge."
+  },
+  {
+   "census": "road:w493631778",
+   "verdict": "rejected",
+   "notes": "An enclosed skybridge between buildings over a footpath (panoramas 00469 and 01159 under it). The path below is at grade and the bridge does not touch the ground: nothing for the floor caps, not a viaduct record."
+  },
+  {
+   "census": "road:w1098779019",
+   "verdict": "rejected",
+   "notes": "A service ramp at a building (panorama 00702: the ramp wall beside the road). No BGT deck; part of the building access."
+  },
+  {
+   "census": "road:w7382998",
+   "verdict": "confirmed",
+   "notes": "An A10 slip road on a deck over a street (panorama 00227 under the deck: columns, cars passing under). Saddle 0.26, just past the 0.15-0.25 band. Clearance 2.37 comes from a polygon at the deck's edge; the street under has about 3 m."
+  },
+  {
+   "census": "rail:-4_2@-3358,2775",
+   "verdict": "held",
+   "notes": "Service and metro tracks over the station passage (panoramas 02718 and 02721 under the deck: bicycle parking, a second deck beyond). Station class: the passage and the platforms lie at several levels (saddle 1.71), and the station ground fallback misreads. Needs a hand record."
+  },
+  {
+   "census": "road:w1239435577",
+   "verdict": "held",
+   "notes": "A building's service deck over a cycle path by the roundabout (panorama 000396 at grade on the road). Unclear whether the path passes under a deck or a building overhang. Held for a closer look."
+  },
+  {
+   "census": "rail:-4_-2@-3909,-1307",
+   "verdict": "rejected",
+   "notes": "The tram on the Cornelis Lelylaan deck over the A10 at the S106. Duplicates auto-cornelis-lelylaan-3915-1359 (confirmed; it carries the tram and the carriageway). Panorama 003147 under the deck agrees."
+  },
+  {
+   "census": "road:w189542682",
+   "verdict": "rejected",
+   "notes": "An entrance bridge to an office building over its sunken forecourt (panorama 00199 at the ramp). Building access, not a crossing."
+  },
+  {
+   "census": "road:w1446489222",
+   "verdict": "rejected",
+   "notes": "A footway on a Zuidas building podium (panorama 00261 at the entrance). Part of the building; no BGT deck."
+  },
+  {
+   "census": "road:w118869707",
+   "verdict": "rejected",
+   "notes": "A service way under a building's overhang and walkway columns (panoramas 01834 and 000250). Building structure, not a viaduct."
+  },
+  {
+   "census": "rail:-2_-4@-1821,-3226",
+   "verdict": "held",
+   "notes": "The tram on the Strawinskylaan deck at the Zuid station (panoramas 00251 and 000539). Station class: streets and passages at several levels under it (saddle 0.32, clearance 2.01). Held with the Strawinskylaan row."
+  },
+  {
+   "census": "road:w185356811",
+   "verdict": "held",
+   "notes": "Strawinskylaan over the Zuid station passage, the same structure as the tram row. Station class, held."
+  },
+  {
+   "census": "road:w1242619220",
+   "verdict": "rejected",
+   "notes": "A footway at a building entrance (panorama 00294). No deck; a layer tag on a building walkway."
+  },
+  {
+   "census": "road:w378320495",
+   "verdict": "held",
+   "notes": "Waddenweg over a sunken cycle underpass (panorama 01094: the graffiti parapet beside the road). Sunken-underpass class."
+  },
+  {
+   "census": "road:w172500933",
+   "verdict": "corrected",
+   "notes": "Kramatwegbrug: a light cycle and foot bridge with a blue railing over a path (panoramas 00589 and 00964 below it). The 0.9 m deck-depth estimate is too deep for a footbridge: soffit set to 1.8 (deck top 2.3 less 0.5), giving about 2.6 m over the path at -0.81.",
+   "set": {
+    "heights": {
+     "soffit": 1.8,
+     "soffitEstimated": true
+    }
+   }
+  },
+  {
+   "census": "road:w7382983",
+   "verdict": "confirmed",
+   "notes": "A10 slip road on columns over the path along the park (panorama 00072 under the deck). Kept piece 2; piece 1 is the span over the water beside it.",
+   "keep": [
+    2
+   ]
+  },
+  {
+   "census": "road:w440427524",
+   "verdict": "rejected",
+   "notes": "A footway over a reed-filled ditch (panorama 02074: reeds). A water crossing."
+  },
+  {
+   "census": "road:w7382981",
+   "verdict": "confirmed",
+   "notes": "Ringweg-West (A10) on columns over the park path (panorama 00065 under the deck). Kept piece 1; piece 2 is the span over the water.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "road:w440427518",
+   "verdict": "rejected",
+   "notes": "Abebe Bikilalaan over a ditch (panorama 00140: railing over the water). A canal-type bridge."
+  },
+  {
+   "census": "road:w7377181",
+   "verdict": "held",
+   "notes": "Cornelis Douwesweg over a cycle path in a cutting, with the canal nearby (panorama 00312 at grade on the road). Sunken-underpass class; clearance 2.45, at the limit."
+  },
+  {
+   "census": "road:w685726549",
+   "verdict": "rejected",
+   "notes": "Gaasterlandpad: a footbridge at the canal's edge (panorama 00273: a gated bridge over water). A water crossing."
+  },
+  {
+   "census": "road:w1246288109",
+   "verdict": "rejected",
+   "notes": "A footway on a building forecourt (panorama 00245). No deck."
+  },
+  {
+   "census": "road:w1240855535",
+   "verdict": "held",
+   "notes": "Europaboulevard over a cycle path by the RAI junction (panorama 00803 at grade on the road). The path's level varies under the deck (saddle 0.37) and clearance is 2.15. Underpass class: needs a hand reading."
+  },
+  {
+   "census": "road:w26982268",
+   "verdict": "held",
+   "notes": "Parnassusweg over a cycle passage (panorama 02332 at grade on the road). Clearance 2.07 with a 0.9 m deck. Underpass class, held."
+  },
+  {
+   "census": "road:w1489499491",
+   "verdict": "held",
+   "notes": "A10 Zuid slip road over the path to the station (panorama 02241 on the road, by the parapet). Clearance 2.11 with a 1.5 m deck depth. Embankment-underpass class, held."
+  },
+  {
+   "census": "road:w30670737",
+   "verdict": "rejected",
+   "notes": "Kotteraarstraat: a white footbridge over a ditch (panorama 00007). A water crossing."
+  },
+  {
+   "census": "road:w130227729",
+   "verdict": "held",
+   "notes": "A10 Zuid slip road over the same path, which runs through a short tunnel (panorama 00134 inside: graffiti walls). Embankment-underpass class, held."
   }
  ]
 }
