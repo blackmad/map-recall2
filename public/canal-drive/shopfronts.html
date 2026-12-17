@@ -904,6 +904,138 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
     return B.shopInteriorToThree(THREE, B.shopBuildInteriorRecord(arch, hw, z0, z1, active, v), (ref) => makers[ref.fn](THREE, ...ref.args));
   }
 
+  /** Window vinyl as a canvas texture: a poster with the chain's ring mark, a price poster, a band or strip lettered
+   *  with its word, a sticker tile (retailChainFront.ts ChainVinyl). */
+  function makeVinylTex(THREE, v, wM, hM) {
+    const cw = 512, ch = Math.max(32, Math.min(1024, Math.round(512 * hM / Math.max(0.05, wM))));
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const g = c.getContext('2d');
+    g.fillStyle = v.hex; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = v.ink; g.strokeStyle = v.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    const fit = (text, maxW, size, weight = 900, family = 'system-ui, sans-serif') => {
+      let fs = size; g.font = `${weight} ${fs}px ${family}`;
+      while (fs > 10 && g.measureText(text).width > maxW) { fs -= 2; g.font = `${weight} ${fs}px ${family}`; }
+    };
+    if (v.mark === 'ring') {
+      const r = Math.min(cw, ch) * 0.26, cx = cw / 2, cy = ch * 0.42;
+      g.lineWidth = r * 0.16; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+      for (const [dx, dy] of [[-0.35, -0.3], [0.32, -0.05], [-0.35, 0.32], [0.02, 0.05]]) { g.beginPath(); g.arc(cx + dx * r, cy + dy * r, r * 0.14, 0, Math.PI * 2); g.fill(); }
+      if (v.text) { fit(v.text, cw * 0.8, Math.round(ch * 0.12), 800); g.fillText(v.text, cx, ch * 0.8); }
+    } else if (v.mark === 'photo') {
+      // A product photo poster: a pale face/product disc on the chain's colour, a price burst.
+      g.fillStyle = '#f2d6c4'; g.beginPath(); g.arc(cw * 0.5, ch * 0.4, Math.min(cw, ch) * 0.28, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#ffffff'; g.fillRect(cw * 0.1, ch * 0.74, cw * 0.8, ch * 0.12);
+      g.fillStyle = v.hex; fit('1+1 GRATIS', cw * 0.7, Math.round(ch * 0.09)); g.fillText('1+1 GRATIS', cw / 2, ch * 0.8);
+    } else if (v.mark === 'price') {
+      fit(v.text || 'ACTIE', cw * 0.86, Math.round(ch * 0.3)); g.fillText(v.text || 'ACTIE', cw / 2, ch * 0.36);
+      g.fillRect(cw * 0.12, ch * 0.6, cw * 0.76, ch * 0.05);
+      fit('€ 9,99', cw * 0.6, Math.round(ch * 0.22)); g.fillText('€ 9,99', cw / 2, ch * 0.8);
+    } else if (v.mark === 'word') {
+      const script = v.kind === 'script';
+      if (script) { g.clearRect(0, 0, cw, ch); g.fillStyle = v.ink; }
+      fit(v.text || '', cw * 0.92, Math.round(ch * 0.72), script ? 700 : 800, script ? 'Georgia, "Times New Roman", serif' : 'system-ui, sans-serif');
+      if (script) g.font = 'italic ' + g.font;
+      g.fillText(v.text || '', cw / 2, ch * 0.54);
+    } else if (v.mark === 'tile') {
+      g.fillStyle = v.ink; fit(v.text || 'ah', cw * 0.8, Math.round(ch * 0.5)); g.fillText(v.text || 'ah', cw / 2, ch * 0.52);
+    } else if (v.text) {
+      fit(v.text, cw * 0.8, Math.round(ch * 0.4)); g.fillText(v.text, cw / 2, ch * 0.52);
+    }
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    return tex;
+  }
+
+  /** Lane retail-bays-e: a chain's own pui (retailChainFront.ts chainPuiParts via the buildings bundle's chain look): the
+   *  wall cut to the pier opening, the room and its interior behind the glass, then every part of the pui as a box, the
+   *  board's wordmark on its sign. Nothing stands proud of the piers. */
+  function buildChainPui(THREE, chainLook, span, brickMat, fasciaTex, fasciaMat, theme, arch) {
+    const front = chainLook.front, L = front.parts(span, { pierM: 0.24, topM: 3.2 }), style = front.style;
+    const { hw, top } = L, z0 = L.sill, z1 = L.head, roomD = 1.85;
+    const wallShape = new THREE.Shape();
+    wallShape.moveTo(-5, 0); wallShape.lineTo(5, 0); wallShape.lineTo(5, 5.4); wallShape.lineTo(-5, 5.4); wallShape.closePath();
+    const hole = new THREE.Path();
+    const holeTop = style.fascia.mount === 'letters' ? top - style.fascia.heightM : top;
+    hole.moveTo(-hw, 0); hole.lineTo(hw, 0); hole.lineTo(hw, holeTop); hole.lineTo(-hw, holeTop); hole.closePath();
+    wallShape.holes.push(hole);
+    const wallMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(wallShape, { depth: 0.22, bevelEnabled: false }), brickMat);
+    wallMesh.position.z = -0.22; group.add(wallMesh);
+    // A cornice line over the ground storey, on the wall (not a cap on the board).
+    const cornice = new THREE.Mesh(new THREE.BoxGeometry(10, 0.12, 0.06), new THREE.MeshLambertMaterial({ color: 0x5a524a }));
+    cornice.position.set(0, top + 0.2, 0.03); group.add(cornice);
+
+    // The room: walls, floor, its light (the chain's: bright cool, warm or dim), the interior behind the glass.
+    const roomWall = new THREE.MeshStandardMaterial({ map: makeWallTexture(THREE, theme.wall, 'plaster'), roughness: 0.85, metalness: 0.02, side: THREE.BackSide });
+    const roomBox = new THREE.Mesh(new THREE.BoxGeometry(hw * 2.15, z1 - z0 + 0.6, roomD), roomWall);
+    roomBox.position.set(0, z0 + (z1 - z0) / 2 + 0.2, -roomD / 2 - 0.06); group.add(roomBox);
+    const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(hw * 2.15, roomD), new THREE.MeshStandardMaterial({ map: makeFloorTexture(THREE, theme.floor, theme.floorStyle), roughness: 0.68, metalness: 0.05 }));
+    floorMesh.rotation.x = -Math.PI / 2; floorMesh.position.set(0, z0 + 0.005, -roomD / 2 - 0.06); group.add(floorMesh);
+    const lk = front.light.k, lhex = front.light.hex;
+    const l1 = new THREE.PointLight(lhex, theme.intensity * 1.1 * lk, 5.5); l1.position.set(-hw * 0.25, z1 - 0.22, -0.45); group.add(l1);
+    const l2 = new THREE.PointLight(lhex, theme.intensity * 0.55 * lk, 5.0); l2.position.set(hw * 0.35, z1 - 0.35, -1.35); group.add(l2);
+    const interior = build3DInteriorModels(THREE, arch, hw, z0, z1, active, variant);
+    interior.position.z = -0.03; // the recipes stop at z -0.02; the glass is at CHAIN_GLASS_Z (-0.03)
+    group.add(interior);
+
+    const mats = new Map();
+    const matFor = (hex) => {
+      if (!mats.has(hex)) mats.set(hex, new THREE.MeshLambertMaterial({ color: hex }));
+      return mats.get(hex);
+    };
+    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xc8dce8, transparent: true, opacity: 0.14, roughness: 0.08, metalness: 0.1 });
+    for (const p of L.parts) {
+      const w = p.x1 - p.x0, h = p.y1 - p.y0, d = Math.max(0.002, p.z1 - p.z0), cx = (p.x0 + p.x1) / 2, cy = (p.y0 + p.y1) / 2, cz = (p.z0 + p.z1) / 2;
+      if (p.kind === 'glass' || p.kind === 'doorGlass') {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glassMat); m.position.set(cx, cy, p.z1); group.add(m);
+      } else if (p.kind === 'sign') {
+        if (p.hex === 'wall') {
+          // Letters on the wall: the board's wordmark with no board (its ground keyed out by the transparent texture).
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: fasciaTex, transparent: true, opacity: 0.96 }));
+          m.position.set(cx, cy, p.z1); group.add(m);
+        } else {
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: fasciaTex, transparent: true })); m.position.set(cx, cy, p.z1); group.add(m);
+        }
+      } else if (p.kind === 'fascia') {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), fasciaMat); m.position.set(cx, cy, cz); group.add(m);
+      } else if (p.kind === 'vinyl') {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: makeVinylTex(THREE, p.vinyl, w, h), transparent: true }));
+        m.position.set(cx, cy, p.z1); group.add(m);
+      } else if (p.kind === 'arch') {
+        // An arched transom light: the frame fills the corners over a half-ellipse of glass.
+        const sh = new THREE.Shape(), rx = w / 2, ry = Math.min(h * 0.7, rx * 0.9);
+        sh.moveTo(-rx, -h / 2); sh.lineTo(-rx, h / 2); sh.lineTo(rx, h / 2); sh.lineTo(rx, -h / 2);
+        for (let i = 0; i <= 16; i++) { const a = (i / 16) * Math.PI; sh.lineTo(Math.cos(a) * rx, -h / 2 + Math.sin(a) * ry); }
+        sh.closePath();
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }), matFor(p.hex)); m.position.set(cx, cy, p.z0); group.add(m);
+      } else {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), matFor(p.hex)); m.position.set(cx, cy, cz); group.add(m);
+      }
+    }
+    // A bike shop's pavement: one whole omafiets parked side-on against the pier beside the door, clear of the glass.
+    if (style.interior.goods === 'bikes') addPavementBike(THREE, L.door[0] < 0 ? hw - 0.9 : -hw + 0.9, 0.55);
+  }
+
+  /** A parked omafiets side-on to the front at (x, z): two wheels, the frame triangle, fork, bars and saddle. */
+  function addPavementBike(THREE, x, z) {
+    const tire = new THREE.MeshLambertMaterial({ color: 0x18181a }), frameM = new THREE.MeshLambertMaterial({ color: 0x1c1d1f }), chrome = new THREE.MeshLambertMaterial({ color: 0xb8bec4 }), sad = new THREE.MeshLambertMaterial({ color: 0x5a3a22 });
+    const R = 0.33, wb = 0.56, g = new THREE.Group();
+    for (const wx of [-wb, wb]) {
+      const w = new THREE.Mesh(new THREE.TorusGeometry(R, 0.025, 8, 24), tire); w.position.set(wx, R, 0); g.add(w);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.08, 8), chrome); hub.rotation.x = Math.PI / 2; hub.position.set(wx, R, 0); g.add(hub);
+    }
+    const tube = (ax, ay, bx, by, r = 0.016, m = frameM) => {
+      const len = Math.hypot(bx - ax, by - ay), t = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 6), m);
+      t.position.set((ax + bx) / 2, (ay + by) / 2, 0); t.rotation.z = Math.atan2(by - ay, bx - ax) - Math.PI / 2; g.add(t);
+    };
+    const bb = [-0.08, R], seat = [-0.2, R + 0.52], head = [0.4, R + 0.5];
+    tube(bb[0], bb[1], seat[0], seat[1]); tube(bb[0], bb[1], head[0], head[1] - 0.06); tube(seat[0], seat[1] - 0.05, head[0], head[1] - 0.02);
+    tube(-wb, R, bb[0], bb[1]); tube(-wb, R, seat[0], seat[1] - 0.04); tube(head[0], head[1], wb, R, 0.014);
+    tube(head[0] - 0.02, head[1], head[0] - 0.06, head[1] + 0.14, 0.014, chrome);
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.5, 6), chrome); bar.rotation.x = Math.PI / 2; bar.position.set(head[0] - 0.1, head[1] + 0.15, 0); g.add(bar);
+    const saddle = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.05, 0.13), sad); saddle.position.set(seat[0] - 0.02, seat[1] + 0.06, 0); g.add(saddle);
+    const guard = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.1, 0.03), frameM); guard.position.set(-wb / 2 - 0.05, R + 0.02, 0.05); g.add(guard);
+    g.position.set(x, 0, z); group.add(g);
+  }
+
   function buildScene() {
     if (!ensureWebGL() || !active) return;
     const THREE = window.CanalRecallThree?.THREE || window.THREE;
@@ -957,6 +1089,15 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
       // Dark Belgian bluestone (hardsteen) ground plinth along stuccoed facade!
       const plinth = new THREE.Mesh(new THREE.BoxGeometry(10, 0.38, 0.24), new THREE.MeshLambertMaterial({ color: 0x3b4046 }));
       plinth.position.set(0, 0.19, -0.11); group.add(plinth);
+    }
+
+    // Lane retail-bays-e: a chain with its own front (retailChainFront.ts, read off its panoramas) draws that pui in
+    // the pier opening, its board flush with the wall, in place of the one template front below.
+    if (chainLook?.front && (shape === 'pui' || shape === 'narrow')) {
+      buildChainPui(THREE, chainLook, span, brickMat, fasciaTex, fasciaMat, theme, arch);
+      group.rotation.y = 0;
+      render3D();
+      return;
     }
 
     // Brick facade with a REAL 3D cutout opening (FEBO uses a wide-open walk-in alcove; generic stores vary door side, center portal, dado height!)
@@ -1468,15 +1609,9 @@ fetch('./shopfronts-data/index.json').then(r => { if (!r.ok) throw new Error(r.s
         const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 12), new THREE.MeshLambertMaterial({ color: 0xf2c230 }));
         wheel.position.set(-hw + 0.42, 0.78, 0.46); group.add(wheel);
       } else if (arch === 'bike') {
-        const tM = new THREE.MeshLambertMaterial({ color: 0x181818 }), sM = new THREE.MeshLambertMaterial({ color: 0x7c4824 });
-        for (const wx of [-0.36, 0.36]) {
-          const w = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.03, 8, 16), tM);
-          w.position.set(-hw + 0.72 + wx, 0.3, 0.54); group.add(w);
-        }
-        const fr = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.04, 0.04), tM);
-        fr.position.set(-hw + 0.72, 0.5, 0.54); group.add(fr);
-        const sd = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.05, 0.12), sM);
-        sd.position.set(-hw + 0.54, 0.8, 0.54); group.add(sd);
+        // Lane retail-bays-e (David: "a wheel-only bike sticking out through the front glass"): a whole omafiets parked
+        // side-on 0.6 m out, clear of the riser and glass, where two bare wheels and a bar stood 0.54 m out.
+        addPavementBike(THREE, -hw + 0.85, 0.6);
       } else if (arch === 'kruidvat') {
         // REAL KRUIDVAT SIDEWALK SIGNATURE (from user's real Kruidvat photo!):
         // TWO tall 3-tier red wire sidewalk dump-bin racks overflowing with colourful bargain bags + bright yellow ACTIE! price bursts!
