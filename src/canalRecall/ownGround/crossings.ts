@@ -104,7 +104,17 @@ export interface CrossingRecord {
   /** OSM way ids over and under the crossing, and every BGT id the record rests on. */
   binds: { over: number[]; under: number[]; bgt: string[] };
   /** How the game treats inference in the zone (defaults by kind: `gameDefaults`). */
-  game?: { cuts?: 'keep' | 'none'; portals?: 'keep' | 'listed' | 'none' };
+  game?: {
+    cuts?: 'keep' | 'none';
+    portals?: 'keep' | 'listed' | 'none';
+    /**
+     * Registered decks (`?dryWayDecks=registered`, registeredDecks.ts carriedVerdict): which OSM ways the record's road
+     * decks carry where the rule (a road way inside the deck ring whose approaches stand at the deck's level, or tagged
+     * bridge / layer >= 1) gets it wrong. `add`: carried whatever the tags and levels say; `drop`: never carried, even a
+     * bridge-tagged way. OSM way ids; a way in both is invalid.
+     */
+    carriedWays?: { add?: number[]; drop?: number[] };
+  };
   evidence: {
     /** Source descriptions with ids (BGT, OSM, AHN requests). */
     sources: string[];
@@ -165,6 +175,13 @@ export function validateRecord(r: CrossingRecord): string[] {
   if (!r.evidence?.sources?.length) e.push(`${r.id}: no evidence sources`);
   if (r.reviewed && (!r.evidence.ortho.length || !r.evidence.panoramas.length)) e.push(`${r.id}: reviewed without an orthophoto and a panorama`);
   if (r.reviewed && !/^\d{4}-\d{2}-\d{2}$/.test(r.reviewed.on)) e.push(`${r.id}: reviewed.on must be YYYY-MM-DD`);
+  const cw = r.game?.carriedWays;
+  if (cw) {
+    const ids = (v: unknown) => v === undefined || (Array.isArray(v) && v.every(n => Number.isInteger(n) && n > 0));
+    if (!ids(cw.add) || !ids(cw.drop)) e.push(`${r.id}: game.carriedWays add/drop must be lists of OSM way ids`);
+    else if ((cw.add ?? []).some(n => (cw.drop ?? []).includes(n))) e.push(`${r.id}: game.carriedWays lists a way in both add and drop`);
+    if (!r.plan.decks.some(d => d.carries === 'road' || d.carries === 'motorway' || d.carries === 'cycle' || d.carries === 'foot')) e.push(`${r.id}: game.carriedWays on a record without a road deck`);
+  }
   return e;
 }
 

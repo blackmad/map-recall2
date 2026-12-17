@@ -63,6 +63,17 @@ test('validateRecord catches what a hand edit breaks', () => {
   assert.match(validateRecord(record({ kind: 'bogus' as never })).join(), /unknown kind/);
 });
 
+test('game.carriedWays: validated, and carried into the runtime extract', () => {
+  const road = { plan: { decks: [{ ring: box(-15, -6, 15, 6), carries: 'motorway' as const }] }, kind: 'road-over-road' as const };
+  assert.deepEqual(validateRecord(record({ ...road, game: { carriedWays: { add: [7381785], drop: [26956988] } } })), []);
+  assert.match(validateRecord(record({ ...road, game: { carriedWays: { add: [5], drop: [5] } } })).join(), /both add and drop/);
+  assert.match(validateRecord(record({ ...road, game: { carriedWays: { add: [-1] } } })).join(), /lists of OSM way ids/);
+  assert.match(validateRecord(record({ ...road, game: { carriedWays: { add: ['7' as never] } } })).join(), /lists of OSM way ids/);
+  assert.match(validateRecord(record({ game: { carriedWays: { add: [5] } } })).join(), /without a road deck/);
+  const rt = runtimeOf([record({ ...road, game: { cuts: 'none', carriedWays: { add: [7381785] } } })]).records[0];
+  assert.deepEqual(rt.game, { cuts: 'none', carriedWays: { add: [7381785] } });
+});
+
 test('an empty register changes nothing (byte-identical)', () => {
   const idx = crossingIndex([], project);
   assert.equal(idx.size, 0);
