@@ -1,0 +1,9219 @@
+{
+ "generated": "2026-12-17",
+ "source": "scripts/own-ground/viaduct-census.ts (4 shards, --merge), full rows in artifacts/ground-audit/viaduct-census.json",
+ "cells": 294,
+ "ridePoints": 541,
+ "counts": {
+  "inferred deck": {
+   "n": 818,
+   "m": 27672,
+   "defective": 166
+  },
+  "registered": {
+   "n": 55,
+   "m": 3678,
+   "defective": 34
+  },
+  "not a deck": {
+   "n": 1227,
+   "m": 41646,
+   "defective": 352
+  }
+ },
+ "byCarries": {
+  "cycle": {
+   "inferred deck": 106,
+   "not a deck": 104,
+   "registered": 1
+  },
+  "road": {
+   "registered": 8,
+   "not a deck": 485,
+   "inferred deck": 247
+  },
+  "motorway": {
+   "inferred deck": 45,
+   "not a deck": 153,
+   "registered": 20
+  },
+  "rail": {
+   "inferred deck": 78,
+   "not a deck": 11,
+   "registered": 13
+  },
+  "foot": {
+   "not a deck": 465,
+   "inferred deck": 289,
+   "registered": 4
+  },
+  "metro": {
+   "inferred deck": 42,
+   "not a deck": 2,
+   "registered": 8
+  },
+  "tram": {
+   "inferred deck": 11,
+   "registered": 1,
+   "not a deck": 7
+  }
+ },
+ "feedbackRanks": [
+  {
+   "id": "haarlemmer-houttuinen-rail-viaduct",
+   "notes": [
+    "ceee65cd",
+    "895cd86f",
+    "8dcca1ef",
+    "eae7797a",
+    "d78b9d53",
+    "b5131096",
+    "9a94f2dd",
+    "76b10d46",
+    "1ac67000",
+    "2726e964"
+   ],
+   "best": 1,
+   "bestNoFeedback": 1
+  },
+  {
+   "id": "tussen-de-bogen-viaduct",
+   "notes": [
+    "96773f34"
+   ],
+   "best": 11,
+   "bestNoFeedback": 23
+  },
+  {
+   "id": "a10-west-jan-van-galenstraat",
+   "notes": [
+    "4b0c676d",
+    "beb400ef"
+   ],
+   "best": 14,
+   "bestNoFeedback": 86
+  },
+  {
+   "id": "jan-tooropstraat-a10",
+   "notes": [
+    "3eaa1d60",
+    "da42e691"
+   ],
+   "best": 550,
+   "bestNoFeedback": 748
+  },
+  {
+   "id": "van-galenbuurt-footbridge",
+   "notes": [
+    "c972cefb"
+   ],
+   "best": 200,
+   "bestNoFeedback": 452
+  },
+  {
+   "id": "houthavens-wiborgeiland",
+   "notes": [
+    "c57c04bc"
+   ],
+   "best": 532,
+   "bestNoFeedback": 640
+  },
+  {
+   "id": "sloterdijk-radarweg-rails",
+   "notes": [
+    "bd03c59a"
+   ],
+   "best": 2,
+   "bestNoFeedback": 16
+  },
+  {
+   "id": "spaarndammerbuurt-rail-bridge",
+   "notes": [
+    "3ddc4cbf"
+   ],
+   "best": 92,
+   "bestNoFeedback": 293
+  },
+  {
+   "id": "spaarndammerstraat-mound",
+   "notes": [
+    "1bf42726"
+   ],
+   "best": 83,
+   "bestNoFeedback": 199
+  },
+  {
+   "id": "de-ruijterkade-west",
+   "notes": [
+    "f6a26c49"
+   ],
+   "best": 6,
+   "bestNoFeedback": 11
+  },
+  {
+   "id": "jacob-van-lennepkade-bridge",
+   "notes": [
+    "fd835ca9"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "trapjesbrug-lijnbaansgracht",
+   "notes": [
+    "3522b91a",
+    "70271a7e"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "bullebakssluis-bloemgracht",
+   "notes": [
+    "d569ddf6"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "rosa-overbeekbrug",
+   "notes": [
+    "f13db3ca"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "wiborgeiland-truss-bridge",
+   "notes": [
+    "e9b18f19"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "blauwbrug-amstel-lattice",
+   "notes": [
+    "38c3e49c"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  },
+  {
+   "id": "hogesluis-amstel-pier",
+   "notes": [
+    "55185e2d"
+   ],
+   "best": null,
+   "bestNoFeedback": null
+  }
+ ],
+ "g0Ranks": [
+  {
+   "id": "piet-kranenbergpad",
+   "best": 1864
+  },
+  {
+   "id": "amstelveenseweg-viaduct",
+   "best": 356
+  },
+  {
+   "id": "schinkel-jachthavenweg",
+   "best": 69
+  },
+  {
+   "id": "overschiestraat",
+   "best": null
+  },
+  {
+   "id": "sportparklaan",
+   "best": 134
+  },
+  {
+   "id": "anthony-fokkerweg",
+   "best": 64
+  },
+  {
+   "id": "vlaardingenlaan-naaldwijkstraat",
+   "best": 476
+  },
+  {
+   "id": "lelylaan-delflandlaan",
+   "best": 19
+  },
+  {
+   "id": "radarweg-south-abutment",
+   "best": null
+  }
+ ],
+ "rows": [
+  {
+   "at": [
+    4.89033,
+    52.38222
+   ],
+   "underMissing": 0,
+   "name": "Haarlemmer Houttuinen",
+   "tag": "highway=cycleway layer=2",
+   "carries": "cycle",
+   "lengthM": 97.6,
+   "dryM": 78,
+   "class": "inferred deck",
+   "saddleM": 0.38,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    1.76
+   ],
+   "endLiftM": [
+    -0.08,
+    1.71
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.890403,
+      52.382183
+     ],
+     "s": 7.2,
+     "what": "Westerdokskade (unclassified)",
+     "reliefAt": 0.61,
+     "underLevel": 0.44,
+     "saddleM": 0.17,
+     "drawnTop": 4.17,
+     "drawnLow": 4.17,
+     "clearanceM": 0,
+     "intendedClearanceM": 3.83,
+     "streetLiftM": 3.73
+    },
+    {
+     "at": [
+      4.889897,
+      52.38242
+     ],
+     "s": 50.4,
+     "what": "(cycleway)",
+     "reliefAt": 0.29,
+     "underLevel": -0.09,
+     "saddleM": 0.38,
+     "drawnTop": 3.93,
+     "drawnLow": 3.93,
+     "clearanceM": 0,
+     "intendedClearanceM": 3.71,
+     "streetLiftM": 4.02
+    },
+    {
+     "at": [
+      4.890328,
+      52.382219
+     ],
+     "s": 13.7,
+     "what": "Westerdokskade (cycleway)",
+     "reliefAt": -0.56,
+     "underLevel": -0.22,
+     "saddleM": -0.34,
+     "drawnTop": 4.14,
+     "drawnLow": 4.14,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.4,
+     "streetLiftM": 4.36
+    }
+   ],
+   "defectM": 4.36,
+   "defectBy": "street under lifted or missing",
+   "members": 5,
+   "id": "road:w445997919",
+   "osm": [
+    "w7376114",
+    "w7376117",
+    "w445997919",
+    "w526583459",
+    "w616189699"
+   ],
+   "lat": 52.38222,
+   "lng": 4.89033,
+   "cell": "-1_1",
+   "gebiedShare": 1,
+   "rideNotes": 32,
+   "feedback": [
+    "haarlemmer-houttuinen-rail-viaduct"
+   ],
+   "notes": [
+    "ceee65cd",
+    "895cd86f",
+    "8dcca1ef",
+    "eae7797a",
+    "d78b9d53",
+    "b5131096",
+    "9a94f2dd",
+    "76b10d46",
+    "1ac67000",
+    "2726e964"
+   ],
+   "priority": 4.5,
+   "score": 38.15,
+   "rankNoFeedback": 1,
+   "rank": 1,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.83634,
+    52.38874
+   ],
+   "underMissing": 0,
+   "name": "Radarweg",
+   "tag": "highway=service layer=1",
+   "carries": "road",
+   "lengthM": 92.1,
+   "dryM": 96,
+   "class": "registered",
+   "registeredBy": "sloterdijk-radarweg-orlyplein-over-rail",
+   "saddleM": 5.25,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0.1
+   ],
+   "endLiftM": [
+    -0.05,
+    1.52
+   ],
+   "clearanceM": 1.15,
+   "crossings": [
+    {
+     "at": [
+      4.836344,
+      52.388741
+     ],
+     "s": 4.6,
+     "what": "(rail)",
+     "reliefAt": 4.24,
+     "underLevel": -1.01,
+     "saddleM": 5.25,
+     "drawnTop": 5.16,
+     "drawnLow": 4.01,
+     "clearanceM": 1.15,
+     "intendedClearanceM": 6.11,
+     "streetLiftM": 5.01
+    },
+    {
+     "at": [
+      4.836342,
+      52.388881
+     ],
+     "s": 20.2,
+     "what": "(rail)",
+     "reliefAt": 0.41,
+     "underLevel": -1.46,
+     "saddleM": 1.86,
+     "drawnTop": 5.09,
+     "drawnLow": 0.98,
+     "clearanceM": 4.11,
+     "intendedClearanceM": 6.37,
+     "streetLiftM": 2.44
+    },
+    {
+     "at": [
+      4.836341,
+      52.388947
+     ],
+     "s": 27.4,
+     "what": "(rail)",
+     "reliefAt": -0.56,
+     "underLevel": -1.43,
+     "saddleM": 0.87,
+     "drawnTop": 5.05,
+     "drawnLow": -0.08,
+     "clearanceM": 5.13,
+     "intendedClearanceM": 6.26,
+     "streetLiftM": 1.35
+    },
+    {
+     "at": [
+      4.836336,
+      52.389297
+     ],
+     "s": 66.1,
+     "what": "(rail)",
+     "reliefAt": -0.6,
+     "underLevel": -1.33,
+     "saddleM": 0.73,
+     "drawnTop": 4.87,
+     "drawnLow": -0.22,
+     "clearanceM": 5.08,
+     "intendedClearanceM": 5.7,
+     "streetLiftM": 1.11
+    }
+   ],
+   "defectM": 5.25,
+   "defectBy": "saddle",
+   "members": 3,
+   "id": "road:w1494002849",
+   "osm": [
+    "w444752996",
+    "w489140283",
+    "w1494002849"
+   ],
+   "lat": 52.38874,
+   "lng": 4.83634,
+   "cell": "-5_2",
+   "gebiedShare": 0,
+   "rideNotes": 3,
+   "feedback": [
+    "sloterdijk-radarweg-rails"
+   ],
+   "notes": [
+    "bd03c59a"
+   ],
+   "priority": 2.8,
+   "score": 29.77,
+   "rankNoFeedback": 16,
+   "rank": 2,
+   "crossingsN": 6
+  },
+  {
+   "at": [
+    4.83589,
+    52.38874
+   ],
+   "underMissing": 0,
+   "name": "Radarweg",
+   "tag": "highway=cycleway layer=1",
+   "carries": "cycle",
+   "lengthM": 92.2,
+   "dryM": 96,
+   "class": "inferred deck",
+   "saddleM": 3.82,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0.69
+   ],
+   "endLiftM": [
+    0.17,
+    2.06
+   ],
+   "clearanceM": 1.17,
+   "crossings": [
+    {
+     "at": [
+      4.835891,
+      52.388742
+     ],
+     "s": 5.4,
+     "what": "(rail)",
+     "reliefAt": 2.45,
+     "underLevel": -1.36,
+     "saddleM": 3.82,
+     "drawnTop": 4.79,
+     "drawnLow": 3.62,
+     "clearanceM": 1.17,
+     "intendedClearanceM": 6.23,
+     "streetLiftM": 4.98
+    },
+    {
+     "at": [
+      4.835887,
+      52.388877
+     ],
+     "s": 20.4,
+     "what": "(rail)",
+     "reliefAt": -1,
+     "underLevel": -1.46,
+     "saddleM": 0.46,
+     "drawnTop": 4.71,
+     "drawnLow": 0.02,
+     "clearanceM": 4.69,
+     "intendedClearanceM": 6.08,
+     "streetLiftM": 1.48
+    },
+    {
+     "at": [
+      4.835881,
+      52.389085
+     ],
+     "s": 43.4,
+     "what": "(rail)",
+     "reliefAt": -1.13,
+     "underLevel": -1.41,
+     "saddleM": 0.27,
+     "drawnTop": 4.59,
+     "drawnLow": -0.77,
+     "clearanceM": 5.37,
+     "intendedClearanceM": 5.61,
+     "streetLiftM": 0.64
+    },
+    {
+     "at": [
+      4.835879,
+      52.389149
+     ],
+     "s": 50.4,
+     "what": "(rail)",
+     "reliefAt": -1.12,
+     "underLevel": -1.39,
+     "saddleM": 0.26,
+     "drawnTop": 4.56,
+     "drawnLow": -0.77,
+     "clearanceM": 5.33,
+     "intendedClearanceM": 5.47,
+     "streetLiftM": 0.62
+    }
+   ],
+   "defectM": 4.98,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w306838421",
+   "osm": [
+    "w306838421",
+    "w495017059"
+   ],
+   "lat": 52.38874,
+   "lng": 4.83589,
+   "cell": "-5_2",
+   "gebiedShare": 0,
+   "rideNotes": 3,
+   "feedback": [
+    "sloterdijk-radarweg-rails"
+   ],
+   "notes": [
+    "bd03c59a"
+   ],
+   "priority": 2.8,
+   "score": 28.24,
+   "rankNoFeedback": 18,
+   "rank": 3,
+   "crossingsN": 6
+  },
+  {
+   "at": [
+    4.75666,
+    52.34355
+   ],
+   "underMissing": 0,
+   "name": "Amsterdamse Baan",
+   "tag": "highway=motorway_link layer=2",
+   "carries": "motorway",
+   "lengthM": 151.7,
+   "dryM": 146,
+   "class": "inferred deck",
+   "saddleM": 0.43,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    null
+   ],
+   "endLiftM": [
+    1.44,
+    null
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.756732,
+      52.343598
+     ],
+     "s": 15.1,
+     "what": "Schipholweg (cycleway)",
+     "reliefAt": -5.76,
+     "underLevel": -5.85,
+     "saddleM": 0.09,
+     "drawnTop": 4.46,
+     "drawnLow": 4.46,
+     "clearanceM": 0,
+     "intendedClearanceM": 10.08,
+     "streetLiftM": 10.3
+    },
+    {
+     "at": [
+      4.755926,
+      52.343047
+     ],
+     "s": 97,
+     "what": "(motorway)",
+     "reliefAt": -3.21,
+     "underLevel": -3.08,
+     "saddleM": -0.13,
+     "drawnTop": null,
+     "drawnLow": null,
+     "clearanceM": null,
+     "intendedClearanceM": 6.01,
+     "streetLiftM": null
+    },
+    {
+     "at": [
+      4.756661,
+      52.34355
+     ],
+     "s": 22.3,
+     "what": "Schipholweg (secondary)",
+     "reliefAt": -6.3,
+     "underLevel": -6.73,
+     "saddleM": 0.43,
+     "drawnTop": 4.34,
+     "drawnLow": 4.34,
+     "clearanceM": 0,
+     "intendedClearanceM": 10.84,
+     "streetLiftM": 11.07
+    }
+   ],
+   "defectM": 11.07,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w424283770",
+   "osm": [
+    "w424283770",
+    "w424283771"
+   ],
+   "lat": 52.34355,
+   "lng": 4.75666,
+   "cell": "-10_-3",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 24.28,
+   "rankNoFeedback": 2,
+   "rank": 4,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.83772,
+    52.379
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 60.6,
+   "dryM": 1714,
+   "class": "inferred deck",
+   "saddleM": 0.23,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    1.43,
+    3
+   ],
+   "clearanceM": 0.06,
+   "crossings": [
+    {
+     "at": [
+      4.837721,
+      52.379002
+     ],
+     "s": 47.2,
+     "what": "(cycleway)",
+     "reliefAt": -0.49,
+     "underLevel": -0.72,
+     "saddleM": 0.23,
+     "drawnTop": -0.46,
+     "drawnLow": -0.52,
+     "clearanceM": 0.06,
+     "intendedClearanceM": 5.1,
+     "streetLiftM": 0.2
+    },
+    {
+     "at": [
+      4.837613,
+      52.378743
+     ],
+     "s": 17.6,
+     "what": "(cycleway)",
+     "reliefAt": -0.57,
+     "underLevel": -0.73,
+     "saddleM": 0.16,
+     "drawnTop": 5.6,
+     "drawnLow": -0.58,
+     "clearanceM": 6.18,
+     "intendedClearanceM": 5.59,
+     "streetLiftM": 0.14
+    },
+    {
+     "at": [
+      4.837636,
+      52.3788
+     ],
+     "s": 24.1,
+     "what": "Bos en Lommerweg (secondary)",
+     "reliefAt": -0.77,
+     "underLevel": -0.87,
+     "saddleM": 0.1,
+     "drawnTop": 5.6,
+     "drawnLow": -0.75,
+     "clearanceM": 6.35,
+     "intendedClearanceM": 5.63,
+     "streetLiftM": 0.12
+    },
+    {
+     "at": [
+      4.837694,
+      52.378938
+     ],
+     "s": 39.9,
+     "what": "Bos en Lommerweg (secondary)",
+     "reliefAt": -0.83,
+     "underLevel": -0.88,
+     "saddleM": 0.05,
+     "drawnTop": 5.6,
+     "drawnLow": -0.79,
+     "clearanceM": 6.39,
+     "intendedClearanceM": 5.37,
+     "streetLiftM": 0.08
+    }
+   ],
+   "defectM": 2.44,
+   "defectBy": "clearance",
+   "members": 10,
+   "id": "rail:-5_0@-4228,975",
+   "osm": [],
+   "lat": 52.379,
+   "lng": 4.83772,
+   "cell": "-5_1",
+   "gebiedShare": 0,
+   "rideNotes": 4,
+   "feedback": [
+    "sloterdijk-radarweg-rails"
+   ],
+   "notes": [
+    "bd03c59a"
+   ],
+   "priority": 2.9,
+   "score": 22.9,
+   "rankNoFeedback": 44,
+   "rank": 5,
+   "crossingsN": 5
+  },
+  {
+   "at": [
+    4.89577,
+    52.38095
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=footway layer=1",
+   "carries": "foot",
+   "lengthM": 11.1,
+   "dryM": 14,
+   "class": "not a deck",
+   "saddleM": 3.77,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    4.93,
+    0.3
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 3.77,
+   "defectBy": "saddle",
+   "members": 1,
+   "id": "road:w547532246",
+   "osm": [
+    "w547532246"
+   ],
+   "lat": 52.38095,
+   "lng": 4.89577,
+   "cell": "-1_1",
+   "gebiedShare": 1,
+   "rideNotes": 9,
+   "feedback": [
+    "de-ruijterkade-west"
+   ],
+   "notes": [
+    "f6a26c49"
+   ],
+   "priority": 4.4,
+   "score": 22.89,
+   "rankNoFeedback": 11,
+   "rank": 6,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.76772,
+    52.3837
+   ],
+   "underMissing": 0,
+   "name": "Westrandweg",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 135.6,
+   "dryM": 116,
+   "class": "inferred deck",
+   "saddleM": 2.75,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.38,
+    1.1
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.767735,
+      52.384668
+     ],
+     "s": 13.9,
+     "what": "(path)",
+     "reliefAt": 1.25,
+     "underLevel": -1.5,
+     "saddleM": 2.75,
+     "drawnTop": 7.36,
+     "drawnLow": 7.36,
+     "clearanceM": 0,
+     "intendedClearanceM": 8.9,
+     "streetLiftM": 8.86
+    },
+    {
+     "at": [
+      4.767722,
+      52.383848
+     ],
+     "s": 104.6,
+     "what": "Haarlemmerweg (cycleway)",
+     "reliefAt": -2.12,
+     "underLevel": -1.89,
+     "saddleM": -0.22,
+     "drawnTop": 7.09,
+     "drawnLow": 7.09,
+     "clearanceM": 0,
+     "intendedClearanceM": 8.81,
+     "streetLiftM": 8.99
+    },
+    {
+     "at": [
+      4.767719,
+      52.383702
+     ],
+     "s": 120.7,
+     "what": "Binnenpolderringdijk Noord (cycleway)",
+     "reliefAt": -1.09,
+     "underLevel": -3.09,
+     "saddleM": 2,
+     "drawnTop": 7.05,
+     "drawnLow": 7.05,
+     "clearanceM": 0,
+     "intendedClearanceM": 9.91,
+     "streetLiftM": 10.14
+    },
+    {
+     "at": [
+      4.767723,
+      52.383914
+     ],
+     "s": 97.3,
+     "what": "Haarlemmerweg (primary)",
+     "reliefAt": -1.69,
+     "underLevel": -1.69,
+     "saddleM": -0.01,
+     "drawnTop": 7.12,
+     "drawnLow": 7.12,
+     "clearanceM": 0,
+     "intendedClearanceM": 8.64,
+     "streetLiftM": 8.8
+    }
+   ],
+   "defectM": 10.14,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w139713338",
+   "osm": [
+    "w139713338",
+    "w139713339"
+   ],
+   "lat": 52.3837,
+   "lng": 4.76772,
+   "cell": "-9_1",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 21.3,
+   "rankNoFeedback": 3,
+   "rank": 7,
+   "crossingsN": 7
+  },
+  {
+   "at": [
+    4.9122,
+    52.37729
+   ],
+   "underMissing": 0,
+   "name": "Piet Heinkade",
+   "tag": "highway=footway",
+   "carries": "foot",
+   "lengthM": 2.5,
+   "dryM": 242,
+   "class": "not a deck",
+   "saddleM": 4.01,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    null,
+    null
+   ],
+   "endLiftM": [
+    null,
+    null
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 4.01,
+   "defectBy": "saddle",
+   "members": 11,
+   "id": "road:w148483003",
+   "osm": [
+    "w7370980",
+    "w148483003",
+    "w1512763970",
+    "w148483004",
+    "w1512763971",
+    "w194902945",
+    "w259179435",
+    "w1503547613",
+    "w865440223",
+    "w270760758",
+    "w352240500",
+    "w836187027",
+    "w836187029",
+    "w837371708",
+    "w837371709",
+    "w1512886152",
+    "w925773295",
+    "w1503547612",
+    "w1512886172"
+   ],
+   "lat": 52.37729,
+   "lng": 4.9122,
+   "cell": "0_0",
+   "gebiedShare": 0.66,
+   "rideNotes": 5,
+   "feedback": [],
+   "notes": [],
+   "priority": 2.16,
+   "score": 20.77,
+   "rankNoFeedback": 4,
+   "rank": 8,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.84442,
+    52.3862
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-West",
+   "tag": "highway=motorway bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 40.7,
+   "dryM": 44,
+   "class": "inferred deck",
+   "saddleM": 4.07,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0.17
+   ],
+   "endLiftM": [
+    0.22,
+    1.72
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.844416,
+      52.386204
+     ],
+     "s": 10.2,
+     "what": "Brettenpad (cycleway)",
+     "reliefAt": 3.83,
+     "underLevel": -0.24,
+     "saddleM": 4.07,
+     "drawnTop": 6.35,
+     "drawnLow": 6.33,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 6.31,
+     "streetLiftM": 6.56
+    },
+    {
+     "at": [
+      4.844419,
+      52.386133
+     ],
+     "s": 18,
+     "what": "(tram)",
+     "reliefAt": 2.55,
+     "underLevel": -0.25,
+     "saddleM": 2.79,
+     "drawnTop": 6.28,
+     "drawnLow": 3.47,
+     "clearanceM": 2.81,
+     "intendedClearanceM": 6.15,
+     "streetLiftM": 3.72
+    },
+    {
+     "at": [
+      4.844425,
+      52.386026
+     ],
+     "s": 29.9,
+     "what": "(path)",
+     "reliefAt": 2.39,
+     "underLevel": 0.03,
+     "saddleM": 2.35,
+     "drawnTop": 6.21,
+     "drawnLow": 6.21,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.6,
+     "streetLiftM": 6.17
+    },
+    {
+     "at": [
+      4.844421,
+      52.386099
+     ],
+     "s": 21.7,
+     "what": "(tram)",
+     "reliefAt": 2.27,
+     "underLevel": -0.23,
+     "saddleM": 2.5,
+     "drawnTop": 6.26,
+     "drawnLow": 3.05,
+     "clearanceM": 3.21,
+     "intendedClearanceM": 6.05,
+     "streetLiftM": 3.28
+    }
+   ],
+   "defectM": 6.56,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w27244085",
+   "osm": [
+    "w27244085",
+    "w27244089"
+   ],
+   "lat": 52.3862,
+   "lng": 4.84442,
+   "cell": "-4_1",
+   "gebiedShare": 0.41,
+   "rideNotes": 3,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.71,
+   "score": 19.45,
+   "rankNoFeedback": 5,
+   "rank": 9,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.99774,
+    52.3177
+   ],
+   "underMissing": 0,
+   "name": "Gaasperdammerweg",
+   "tag": "highway=motorway bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 175.4,
+   "dryM": 174,
+   "class": "not a deck",
+   "saddleM": 3.57,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    null,
+    0
+   ],
+   "endLiftM": [
+    null,
+    0
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.997744,
+      52.317697
+     ],
+     "s": 157.7,
+     "what": "(track)",
+     "reliefAt": 0.6,
+     "underLevel": -2.97,
+     "saddleM": 3.57,
+     "drawnTop": 5.55,
+     "drawnLow": 5.55,
+     "clearanceM": 0,
+     "intendedClearanceM": 9.23,
+     "streetLiftM": 8.53
+    },
+    {
+     "at": [
+      4.997174,
+      52.317395
+     ],
+     "s": 106.5,
+     "what": "Lange Stammerdijk (unclassified)",
+     "reliefAt": -1.32,
+     "underLevel": -1.27,
+     "saddleM": -0.05,
+     "drawnTop": 2.06,
+     "drawnLow": 2.06,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.19,
+     "streetLiftM": 3.33
+    }
+   ],
+   "defectM": 8.53,
+   "defectBy": "street under lifted or missing",
+   "members": 4,
+   "id": "road:w455563529",
+   "osm": [
+    "w455563529",
+    "w499557559",
+    "w499557560",
+    "w499557561"
+   ],
+   "lat": 52.3177,
+   "lng": 4.99774,
+   "cell": "6_-6",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 19.32,
+   "rankNoFeedback": 6,
+   "rank": 10,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.89057,
+    52.38224
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 688.5,
+   "dryM": 596,
+   "class": "inferred deck",
+   "saddleM": -0.01,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    1.47,
+    0
+   ],
+   "endLiftM": [
+    4.34,
+    5.44
+   ],
+   "clearanceM": 5.55,
+   "crossings": [
+    {
+     "at": [
+      4.890498,
+      52.382272
+     ],
+     "s": 5.9,
+     "what": "Westerdokskade (unclassified)",
+     "reliefAt": -0.41,
+     "underLevel": 1.52,
+     "saddleM": -1.92,
+     "drawnTop": 6.82,
+     "drawnLow": -0.32,
+     "clearanceM": 7.14,
+     "intendedClearanceM": 2.41,
+     "streetLiftM": -1.84
+    },
+    {
+     "at": [
+      4.883929,
+      52.385531
+     ],
+     "s": 580.7,
+     "what": "Planciusstraat (unclassified)",
+     "reliefAt": -0.1,
+     "underLevel": -0.09,
+     "saddleM": -0.01,
+     "drawnTop": 6.73,
+     "drawnLow": -0.1,
+     "clearanceM": 6.83,
+     "intendedClearanceM": 0.55,
+     "streetLiftM": -0.01
+    },
+    {
+     "at": [
+      4.884061,
+      52.385481
+     ],
+     "s": 570.1,
+     "what": "Planciusstraat (unclassified)",
+     "reliefAt": -0.08,
+     "underLevel": -0.06,
+     "saddleM": -0.02,
+     "drawnTop": 6.82,
+     "drawnLow": -0.08,
+     "clearanceM": 6.9,
+     "intendedClearanceM": 0.59,
+     "streetLiftM": -0.02
+    },
+    {
+     "at": [
+      4.882681,
+      52.385972
+     ],
+     "s": 678.5,
+     "what": "Houtmankade (primary)",
+     "reliefAt": -0.49,
+     "underLevel": -0.38,
+     "saddleM": -0.11,
+     "drawnTop": 5.27,
+     "drawnLow": -0.47,
+     "clearanceM": 5.73,
+     "intendedClearanceM": 0.25,
+     "streetLiftM": -0.08
+    }
+   ],
+   "defectM": 1.47,
+   "defectBy": "end step",
+   "members": 7,
+   "id": "rail:-1_1@-635,1362",
+   "osm": [],
+   "lat": 52.38224,
+   "lng": 4.89057,
+   "cell": "-1_1",
+   "gebiedShare": 1,
+   "rideNotes": 45,
+   "feedback": [
+    "haarlemmer-houttuinen-rail-viaduct",
+    "tussen-de-bogen-viaduct"
+   ],
+   "notes": [
+    "ceee65cd",
+    "895cd86f",
+    "8dcca1ef",
+    "eae7797a",
+    "d78b9d53",
+    "b5131096",
+    "9a94f2dd",
+    "76b10d46",
+    "1ac67000",
+    "2726e964",
+    "96773f34"
+   ],
+   "priority": 4.5,
+   "score": 18.41,
+   "rankNoFeedback": 23,
+   "rank": 11,
+   "crossingsN": 7
+  },
+  {
+   "at": [
+    4.99743,
+    52.31792
+   ],
+   "underMissing": 0,
+   "name": "Gaasperdammerweg",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 189.4,
+   "dryM": 154,
+   "class": "not a deck",
+   "saddleM": 1.14,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.06,
+    0
+   ],
+   "endLiftM": [
+    -0.2,
+    -0.15
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.995898,
+      52.317096
+     ],
+     "s": 155.9,
+     "what": "(cycleway)",
+     "reliefAt": -1.28,
+     "underLevel": -1.64,
+     "saddleM": 0.36,
+     "drawnTop": -1.25,
+     "drawnLow": -1.25,
+     "clearanceM": 0,
+     "intendedClearanceM": 7.65,
+     "streetLiftM": 0.39
+    },
+    {
+     "at": [
+      4.996954,
+      52.317658
+     ],
+     "s": 61,
+     "what": "Lange Stammerdijk (unclassified)",
+     "reliefAt": -1.31,
+     "underLevel": -1.2,
+     "saddleM": -0.11,
+     "drawnTop": 1.92,
+     "drawnLow": 1.92,
+     "clearanceM": 0,
+     "intendedClearanceM": 7.5,
+     "streetLiftM": 3.12
+    },
+    {
+     "at": [
+      4.996054,
+      52.317177
+     ],
+     "s": 142.1,
+     "what": "Provincialeweg (tertiary)",
+     "reliefAt": -1.44,
+     "underLevel": -1.41,
+     "saddleM": -0.03,
+     "drawnTop": -1.42,
+     "drawnLow": -1.42,
+     "clearanceM": 0,
+     "intendedClearanceM": 7.46,
+     "streetLiftM": -0.01
+    },
+    {
+     "at": [
+      4.997426,
+      52.317921
+     ],
+     "s": 17.8,
+     "what": "(track)",
+     "reliefAt": -2.09,
+     "underLevel": -3.23,
+     "saddleM": 1.14,
+     "drawnTop": 4.9,
+     "drawnLow": 4.9,
+     "clearanceM": 0,
+     "intendedClearanceM": 9.65,
+     "streetLiftM": 8.12
+    }
+   ],
+   "defectM": 8.12,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w409282361",
+   "osm": [
+    "w409282361"
+   ],
+   "lat": 52.31792,
+   "lng": 4.99743,
+   "cell": "6_-6",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 17.98,
+   "rankNoFeedback": 7,
+   "rank": 12,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.76753,
+    52.37766
+   ],
+   "underMissing": 0,
+   "name": "Westrandweg",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 204.4,
+   "dryM": 114,
+   "class": "inferred deck",
+   "saddleM": 2.25,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    null
+   ],
+   "endLiftM": [
+    0.97,
+    null
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.767185,
+      52.376657
+     ],
+     "s": 40,
+     "what": "(footway)",
+     "reliefAt": -2.33,
+     "underLevel": -2.36,
+     "saddleM": 0.03,
+     "drawnTop": 4.23,
+     "drawnLow": 4.23,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.17,
+     "streetLiftM": 6.59
+    },
+    {
+     "at": [
+      4.7672,
+      52.376695
+     ],
+     "s": 44.3,
+     "what": "Osdorperweg (unclassified)",
+     "reliefAt": -2.41,
+     "underLevel": -2.16,
+     "saddleM": -0.25,
+     "drawnTop": 4.22,
+     "drawnLow": 4.22,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.96,
+     "streetLiftM": 6.38
+    },
+    {
+     "at": [
+      4.767102,
+      52.37647
+     ],
+     "s": 18.6,
+     "what": "(path)",
+     "reliefAt": -1.22,
+     "underLevel": -2.67,
+     "saddleM": 1.45,
+     "drawnTop": 4.29,
+     "drawnLow": 4.29,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.49,
+     "streetLiftM": 6.96
+    },
+    {
+     "at": [
+      4.767621,
+      52.377974
+     ],
+     "s": 188.6,
+     "what": "Maurice Peeterspad (cycleway)",
+     "reliefAt": -2.21,
+     "underLevel": -4.47,
+     "saddleM": 2.25,
+     "drawnTop": 3.87,
+     "drawnLow": 3.87,
+     "clearanceM": 0,
+     "intendedClearanceM": 8.16,
+     "streetLiftM": 8.33
+    }
+   ],
+   "defectM": 8.52,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w196697762",
+   "osm": [
+    "w196697762",
+    "w196697780"
+   ],
+   "lat": 52.37766,
+   "lng": 4.76753,
+   "cell": "-10_0",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 17.84,
+   "rankNoFeedback": 8,
+   "rank": 13,
+   "crossingsN": 6
+  },
+  {
+   "at": [
+    4.84313,
+    52.37229
+   ],
+   "underMissing": 0,
+   "name": "Jan van Galenstraat",
+   "tag": "highway=secondary bridge=viaduct layer=1",
+   "carries": "road",
+   "lengthM": 15.1,
+   "dryM": 18,
+   "class": "not a deck",
+   "saddleM": 3.73,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.02,
+    0.06
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 3.73,
+   "defectBy": "saddle",
+   "members": 1,
+   "id": "road:w36962353",
+   "osm": [
+    "w36962353"
+   ],
+   "lat": 52.37229,
+   "lng": 4.84313,
+   "cell": "-4_0",
+   "gebiedShare": 0.24,
+   "rideNotes": 2,
+   "feedback": [
+    "a10-west-jan-van-galenstraat"
+   ],
+   "notes": [
+    "4b0c676d",
+    "beb400ef"
+   ],
+   "priority": 2.94,
+   "score": 15.88,
+   "rankNoFeedback": 86,
+   "rank": 14,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.93145,
+    52.36615
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 23.2,
+   "dryM": 26,
+   "class": "not a deck",
+   "saddleM": 4.79,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    6.26
+   ],
+   "endLiftM": [
+    -5.78,
+    -6.11
+   ],
+   "clearanceM": 0.31,
+   "crossings": [
+    {
+     "at": [
+      4.931345,
+      52.36597
+     ],
+     "s": 2.2,
+     "what": "Zeeburgerdijk (cycleway)",
+     "reliefAt": 3.14,
+     "underLevel": -1.65,
+     "saddleM": 4.79,
+     "drawnTop": -1.9,
+     "drawnLow": -2.22,
+     "clearanceM": 0.31,
+     "intendedClearanceM": 5.92,
+     "streetLiftM": -0.57
+    },
+    {
+     "at": [
+      4.931429,
+      52.36611
+     ],
+     "s": 18.8,
+     "what": "Zeeburgerdijk (cycleway)",
+     "reliefAt": 2.56,
+     "underLevel": -2.04,
+     "saddleM": 4.6,
+     "drawnTop": -1.87,
+     "drawnLow": -2.26,
+     "clearanceM": 0.39,
+     "intendedClearanceM": 6.39,
+     "streetLiftM": -0.22
+    },
+    {
+     "at": [
+      4.931359,
+      52.365993
+     ],
+     "s": 5,
+     "what": "Zeeburgerdijk (primary)",
+     "reliefAt": 1.83,
+     "underLevel": -2.3,
+     "saddleM": 4.13,
+     "drawnTop": -1.9,
+     "drawnLow": -2.22,
+     "clearanceM": 0.32,
+     "intendedClearanceM": 6.58,
+     "streetLiftM": 0.08
+    },
+    {
+     "at": [
+      4.931413,
+      52.366083
+     ],
+     "s": 15.5,
+     "what": "Zeeburgerdijk (primary)",
+     "reliefAt": 0.69,
+     "underLevel": -2.32,
+     "saddleM": 3.02,
+     "drawnTop": -1.88,
+     "drawnLow": -2.26,
+     "clearanceM": 0.38,
+     "intendedClearanceM": 6.65,
+     "streetLiftM": 0.06
+    }
+   ],
+   "defectM": 6.26,
+   "defectBy": "end step",
+   "members": 5,
+   "id": "rail:2_-1@2134,-436",
+   "osm": [],
+   "lat": 52.36615,
+   "lng": 4.93145,
+   "cell": "2_-1",
+   "gebiedShare": 0.57,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.57,
+   "score": 15.31,
+   "rankNoFeedback": 9,
+   "rank": 15,
+   "crossingsN": 5
+  },
+  {
+   "at": [
+    4.84399,
+    52.39522
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-West",
+   "tag": "highway=motorway bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 34.3,
+   "dryM": 38,
+   "class": "registered",
+   "registeredBy": "a10-coen-junction-over-rail",
+   "saddleM": 6.1,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.12,
+    0.95
+   ],
+   "clearanceM": 0.41,
+   "crossings": [
+    {
+     "at": [
+      4.843993,
+      52.395219
+     ],
+     "s": 8.5,
+     "what": "(rail)",
+     "reliefAt": 6.09,
+     "underLevel": -0.01,
+     "saddleM": 6.1,
+     "drawnTop": 7.38,
+     "drawnLow": 6.98,
+     "clearanceM": 0.41,
+     "intendedClearanceM": 7.28,
+     "streetLiftM": 6.99
+    },
+    {
+     "at": [
+      4.843986,
+      52.395179
+     ],
+     "s": 13,
+     "what": "(rail)",
+     "reliefAt": 5.32,
+     "underLevel": -0.04,
+     "saddleM": 5.36,
+     "drawnTop": 7.38,
+     "drawnLow": 6.71,
+     "clearanceM": 0.68,
+     "intendedClearanceM": 7.29,
+     "streetLiftM": 6.75
+    },
+    {
+     "at": [
+      4.843966,
+      52.395064
+     ],
+     "s": 25.8,
+     "what": "(subway)",
+     "reliefAt": 4.88,
+     "underLevel": -0.08,
+     "saddleM": 4.96,
+     "drawnTop": 7.37,
+     "drawnLow": 6.09,
+     "clearanceM": 1.28,
+     "intendedClearanceM": 7.24,
+     "streetLiftM": 6.17
+    },
+    {
+     "at": [
+      4.843975,
+      52.395114
+     ],
+     "s": 20.2,
+     "what": "(subway)",
+     "reliefAt": 4.65,
+     "underLevel": -0.22,
+     "saddleM": 4.87,
+     "drawnTop": 7.38,
+     "drawnLow": 6.04,
+     "clearanceM": 1.34,
+     "intendedClearanceM": 7.41,
+     "streetLiftM": 6.26
+    }
+   ],
+   "defectM": 6.99,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w1194755867",
+   "osm": [
+    "w1194755867",
+    "w1194755868"
+   ],
+   "lat": 52.39522,
+   "lng": 4.84399,
+   "cell": "-4_2",
+   "gebiedShare": 0.29,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.29,
+   "score": 15.21,
+   "rankNoFeedback": 10,
+   "rank": 16,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.95917,
+    52.32133
+   ],
+   "underMissing": 0,
+   "name": "Gooiseweg",
+   "tag": "highway=trunk bridge=viaduct layer=2",
+   "carries": "motorway",
+   "lengthM": 58.3,
+   "dryM": 46,
+   "class": "inferred deck",
+   "saddleM": 1.81,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.26,
+    0
+   ],
+   "endLiftM": [
+    1.71,
+    2.12
+   ],
+   "clearanceM": 0.03,
+   "crossings": [
+    {
+     "at": [
+      4.959172,
+      52.321331
+     ],
+     "s": 13,
+     "what": "Strandvlietpad (cycleway)",
+     "reliefAt": -2.28,
+     "underLevel": -4.08,
+     "saddleM": 1.81,
+     "drawnTop": 4.51,
+     "drawnLow": 4.48,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 7.96,
+     "streetLiftM": 8.57
+    }
+   ],
+   "defectM": 8.57,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w1387874392",
+   "osm": [
+    "w80957801",
+    "w80957811",
+    "w1387874392"
+   ],
+   "lat": 52.32133,
+   "lng": 4.95917,
+   "cell": "4_-6",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 14.98,
+   "rankNoFeedback": 12,
+   "rank": 17,
+   "crossingsN": 1
+  },
+  {
+   "at": [
+    4.9693,
+    52.31024
+   ],
+   "underMissing": 0,
+   "name": "Gooiseweg",
+   "tag": "highway=trunk layer=1",
+   "carries": "motorway",
+   "lengthM": 50.9,
+   "dryM": 44,
+   "class": "inferred deck",
+   "saddleM": 2.9,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    1.35,
+    1.24
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.969469,
+      52.310057
+     ],
+     "s": 41.2,
+     "what": "(footway)",
+     "reliefAt": -0.2,
+     "underLevel": -3.1,
+     "saddleM": 2.9,
+     "drawnTop": 4.99,
+     "drawnLow": 4.99,
+     "clearanceM": 0,
+     "intendedClearanceM": 7.69,
+     "streetLiftM": 8.1
+    },
+    {
+     "at": [
+      4.96926,
+      52.31029
+     ],
+     "s": 11.8,
+     "what": "(service)",
+     "reliefAt": -2.09,
+     "underLevel": -3.49,
+     "saddleM": 1.41,
+     "drawnTop": 4.85,
+     "drawnLow": 4.85,
+     "clearanceM": 0,
+     "intendedClearanceM": 7.92,
+     "streetLiftM": 8.35
+    },
+    {
+     "at": [
+      4.969304,
+      52.310241
+     ],
+     "s": 17.9,
+     "what": "Bullewijkpad (cycleway)",
+     "reliefAt": -2.85,
+     "underLevel": -3.55,
+     "saddleM": 0.7,
+     "drawnTop": 4.88,
+     "drawnLow": 4.88,
+     "clearanceM": 0,
+     "intendedClearanceM": 8.01,
+     "streetLiftM": 8.43
+    }
+   ],
+   "defectM": 8.43,
+   "defectBy": "street under lifted or missing",
+   "members": 4,
+   "id": "road:w1460881442",
+   "osm": [
+    "w7049606",
+    "w7049607",
+    "w80864040",
+    "w1460881442"
+   ],
+   "lat": 52.31024,
+   "lng": 4.9693,
+   "cell": "4_-7",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 14.6,
+   "rankNoFeedback": 13,
+   "rank": 18,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.84297,
+    52.35632
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=motorway_link layer=1",
+   "carries": "motorway",
+   "lengthM": 75.3,
+   "dryM": 66,
+   "class": "inferred deck",
+   "saddleM": 0.18,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.02,
+    0.78
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.842962,
+      52.356274
+     ],
+     "s": 52.4,
+     "what": "(cycleway)",
+     "reliefAt": -2.44,
+     "underLevel": -2.38,
+     "saddleM": -0.06,
+     "drawnTop": 3.46,
+     "drawnLow": 3.46,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.74,
+     "streetLiftM": 5.84
+    },
+    {
+     "at": [
+      4.842973,
+      52.356368
+     ],
+     "s": 62.8,
+     "what": "(cycleway)",
+     "reliefAt": -2.12,
+     "underLevel": -2.3,
+     "saddleM": 0.18,
+     "drawnTop": 3.48,
+     "drawnLow": 3.48,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.67,
+     "streetLiftM": 5.78
+    },
+    {
+     "at": [
+      4.842967,
+      52.356318
+     ],
+     "s": 57.3,
+     "what": "Saskia van Uijlenburgkade (unclassified)",
+     "reliefAt": -2.44,
+     "underLevel": -2.42,
+     "saddleM": -0.02,
+     "drawnTop": 3.47,
+     "drawnLow": 3.47,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.78,
+     "streetLiftM": 5.89
+    }
+   ],
+   "defectM": 5.89,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7382983",
+   "osm": [
+    "w7382983"
+   ],
+   "lat": 52.35632,
+   "lng": 4.84297,
+   "cell": "-4_-2",
+   "gebiedShare": 0,
+   "rideNotes": 3,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.3,
+   "score": 14.4,
+   "rankNoFeedback": 14,
+   "rank": 19,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.84203,
+    52.37201
+   ],
+   "underMissing": 0,
+   "name": "Jan van Galenstraat",
+   "tag": "highway=secondary bridge=viaduct layer=1",
+   "carries": "road",
+   "lengthM": 51.9,
+   "dryM": 54,
+   "class": "not a deck",
+   "saddleM": 0.97,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    -0.03,
+    -0.1
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.842026,
+      52.372006
+     ],
+     "s": 19.3,
+     "what": "Ringweg-West (motorway)",
+     "reliefAt": -0.8,
+     "underLevel": -1.39,
+     "saddleM": 0.59,
+     "drawnTop": -0.8,
+     "drawnLow": -0.8,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.36,
+     "streetLiftM": 0.58
+    },
+    {
+     "at": [
+      4.842223,
+      52.371991
+     ],
+     "s": 32.8,
+     "what": "Ringweg-West (motorway)",
+     "reliefAt": -0.35,
+     "underLevel": -1.31,
+     "saddleM": 0.97,
+     "drawnTop": -0.39,
+     "drawnLow": -0.39,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.29,
+     "streetLiftM": 0.93
+    }
+   ],
+   "defectM": 2.5,
+   "defectBy": "clearance",
+   "members": 2,
+   "id": "road:w35217026",
+   "osm": [
+    "w35217026",
+    "w39952967"
+   ],
+   "lat": 52.37201,
+   "lng": 4.84203,
+   "cell": "-4_0",
+   "gebiedShare": 0.21,
+   "rideNotes": 4,
+   "feedback": [
+    "a10-west-jan-van-galenstraat"
+   ],
+   "notes": [
+    "4b0c676d",
+    "beb400ef"
+   ],
+   "priority": 3.11,
+   "score": 14.02,
+   "rankNoFeedback": 96,
+   "rank": 20,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.84469,
+    52.3952
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-West",
+   "tag": "highway=motorway bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 37.6,
+   "dryM": 40,
+   "class": "registered",
+   "registeredBy": "a10-coen-junction-over-rail",
+   "saddleM": 5.42,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.03,
+    0.13
+   ],
+   "clearanceM": 0.28,
+   "crossings": [
+    {
+     "at": [
+      4.84469,
+      52.395202
+     ],
+     "s": 14.1,
+     "what": "(subway)",
+     "reliefAt": 5.93,
+     "underLevel": 0.51,
+     "saddleM": 5.42,
+     "drawnTop": 7.61,
+     "drawnLow": 6.69,
+     "clearanceM": 0.92,
+     "intendedClearanceM": 7.06,
+     "streetLiftM": 6.18
+    },
+    {
+     "at": [
+      4.844673,
+      52.395151
+     ],
+     "s": 8.3,
+     "what": "(subway)",
+     "reliefAt": 6.81,
+     "underLevel": 2.03,
+     "saddleM": 4.79,
+     "drawnTop": 7.61,
+     "drawnLow": 7.33,
+     "clearanceM": 0.28,
+     "intendedClearanceM": 5.55,
+     "streetLiftM": 5.31
+    },
+    {
+     "at": [
+      4.844735,
+      52.395326
+     ],
+     "s": 28.2,
+     "what": "(rail)",
+     "reliefAt": 5.79,
+     "underLevel": 1.11,
+     "saddleM": 4.68,
+     "drawnTop": 7.6,
+     "drawnLow": 6.6,
+     "clearanceM": 1,
+     "intendedClearanceM": 6.43,
+     "streetLiftM": 5.49
+    },
+    {
+     "at": [
+      4.844721,
+      52.395289
+     ],
+     "s": 23.9,
+     "what": "(rail)",
+     "reliefAt": 5.25,
+     "underLevel": 1.06,
+     "saddleM": 4.19,
+     "drawnTop": 7.6,
+     "drawnLow": 6.43,
+     "clearanceM": 1.18,
+     "intendedClearanceM": 6.49,
+     "streetLiftM": 5.36
+    }
+   ],
+   "defectM": 6.18,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w293658307",
+   "osm": [
+    "w293658307"
+   ],
+   "lat": 52.3952,
+   "lng": 4.84469,
+   "cell": "-4_2",
+   "gebiedShare": 0.33,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.33,
+   "score": 14,
+   "rankNoFeedback": 15,
+   "rank": 21,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.84207,
+    52.37254
+   ],
+   "underMissing": 0,
+   "name": "Jan van Galenstraat",
+   "tag": "highway=cycleway layer=1",
+   "carries": "cycle",
+   "lengthM": 51,
+   "dryM": 54,
+   "class": "not a deck",
+   "saddleM": 0.14,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.23,
+    0.39
+   ],
+   "endLiftM": [
+    -0.16,
+    -0.45
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.842068,
+      52.37254
+     ],
+     "s": 32,
+     "what": "Ringweg-West (motorway)",
+     "reliefAt": -1.05,
+     "underLevel": -1.19,
+     "saddleM": 0.14,
+     "drawnTop": -1,
+     "drawnLow": -1,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.06,
+     "streetLiftM": 0.19
+    },
+    {
+     "at": [
+      4.842276,
+      52.372531
+     ],
+     "s": 17.8,
+     "what": "Ringweg-West (motorway)",
+     "reliefAt": -1.06,
+     "underLevel": -1.17,
+     "saddleM": 0.11,
+     "drawnTop": -1.03,
+     "drawnLow": -1.06,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 5.08,
+     "streetLiftM": 0.11
+    }
+   ],
+   "defectM": 2.5,
+   "defectBy": "clearance",
+   "members": 2,
+   "id": "road:w119440847",
+   "osm": [
+    "w119440847",
+    "w741646135"
+   ],
+   "lat": 52.37254,
+   "lng": 4.84207,
+   "cell": "-4_0",
+   "gebiedShare": 0.11,
+   "rideNotes": 4,
+   "feedback": [
+    "a10-west-jan-van-galenstraat"
+   ],
+   "notes": [
+    "4b0c676d",
+    "beb400ef"
+   ],
+   "priority": 3.01,
+   "score": 13.61,
+   "rankNoFeedback": 107,
+   "rank": 22,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.80161,
+    52.38597
+   ],
+   "underMissing": 0,
+   "name": "Australiëhavenweg",
+   "tag": "highway=cycleway layer=1",
+   "carries": "cycle",
+   "lengthM": 59.6,
+   "dryM": 62,
+   "class": "inferred deck",
+   "saddleM": 0.45,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.54,
+    -0.15
+   ],
+   "clearanceM": 0.02,
+   "crossings": [
+    {
+     "at": [
+      4.801607,
+      52.385969
+     ],
+     "s": 41,
+     "what": "(cycleway)",
+     "reliefAt": -0.83,
+     "underLevel": -1.29,
+     "saddleM": 0.45,
+     "drawnTop": 5.79,
+     "drawnLow": 5.78,
+     "clearanceM": 0.02,
+     "intendedClearanceM": 7.12,
+     "streetLiftM": 7.07
+    },
+    {
+     "at": [
+      4.801735,
+      52.385853
+     ],
+     "s": 25.5,
+     "what": "(rail)",
+     "reliefAt": -1.06,
+     "underLevel": -1.04,
+     "saddleM": -0.02,
+     "drawnTop": 5.95,
+     "drawnLow": -0.68,
+     "clearanceM": 6.64,
+     "intendedClearanceM": 7.02,
+     "streetLiftM": 0.36
+    },
+    {
+     "at": [
+      4.801707,
+      52.385884
+     ],
+     "s": 29.4,
+     "what": "(rail)",
+     "reliefAt": -1.14,
+     "underLevel": -1.07,
+     "saddleM": -0.07,
+     "drawnTop": 5.91,
+     "drawnLow": -1.14,
+     "clearanceM": 7.05,
+     "intendedClearanceM": 7.02,
+     "streetLiftM": -0.07
+    }
+   ],
+   "defectM": 7.07,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w43388857",
+   "osm": [
+    "w7388908",
+    "w43388857"
+   ],
+   "lat": 52.38597,
+   "lng": 4.80161,
+   "cell": "-7_1",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 13.13,
+   "rankNoFeedback": 17,
+   "rank": 23,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.84264,
+    52.35627
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-West",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 75.1,
+   "dryM": 66,
+   "class": "inferred deck",
+   "saddleM": 2.38,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.02,
+    0.08
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.842642,
+      52.35627
+     ],
+     "s": 52.3,
+     "what": "(cycleway)",
+     "reliefAt": -1.47,
+     "underLevel": -2.42,
+     "saddleM": 0.95,
+     "drawnTop": 2.73,
+     "drawnLow": 2.73,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.16,
+     "streetLiftM": 5.14
+    },
+    {
+     "at": [
+      4.842641,
+      52.356314
+     ],
+     "s": 57.2,
+     "what": "Saskia van Uijlenburgkade (unclassified)",
+     "reliefAt": -0.89,
+     "underLevel": -2.45,
+     "saddleM": 1.56,
+     "drawnTop": 2.65,
+     "drawnLow": 2.65,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.12,
+     "streetLiftM": 5.1
+    },
+    {
+     "at": [
+      4.842639,
+      52.356363
+     ],
+     "s": 62.6,
+     "what": "(cycleway)",
+     "reliefAt": 0.13,
+     "underLevel": -2.25,
+     "saddleM": 2.38,
+     "drawnTop": 2.59,
+     "drawnLow": 2.57,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 4.83,
+     "streetLiftM": 4.82
+    }
+   ],
+   "defectM": 5.14,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w7382981",
+   "osm": [
+    "w7382981",
+    "w7382982"
+   ],
+   "lat": 52.35627,
+   "lng": 4.84264,
+   "cell": "-4_-2",
+   "gebiedShare": 0,
+   "rideNotes": 3,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.3,
+   "score": 12.57,
+   "rankNoFeedback": 19,
+   "rank": 24,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.85072,
+    52.39531
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=subway service",
+   "carries": "metro",
+   "lengthM": 14.6,
+   "dryM": 26,
+   "class": "inferred deck",
+   "saddleM": -0.37,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    1.36,
+    4.74
+   ],
+   "endLiftM": [
+    0.27,
+    -3.24
+   ],
+   "clearanceM": 1.04,
+   "crossings": [
+    {
+     "at": [
+      4.850641,
+      52.395309
+     ],
+     "s": 9.2,
+     "what": "(cycleway)",
+     "reliefAt": 0.5,
+     "underLevel": 0.87,
+     "saddleM": -0.37,
+     "drawnTop": 0.43,
+     "drawnLow": -0.6,
+     "clearanceM": 1.04,
+     "intendedClearanceM": 3.35,
+     "streetLiftM": -1.47
+    }
+   ],
+   "defectM": 4.74,
+   "defectBy": "end step",
+   "members": 10,
+   "id": "rail:-4_2@-3358,2775",
+   "osm": [],
+   "lat": 52.39531,
+   "lng": 4.85072,
+   "cell": "-4_2",
+   "gebiedShare": 0.69,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.69,
+   "score": 12.5,
+   "rankNoFeedback": 20,
+   "rank": 25,
+   "crossingsN": 1
+  },
+  {
+   "at": [
+    4.84211,
+    52.35631
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=motorway_link layer=1",
+   "carries": "motorway",
+   "lengthM": 75.4,
+   "dryM": 66,
+   "class": "inferred deck",
+   "saddleM": 0.77,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.53,
+    0
+   ],
+   "endLiftM": [
+    -0.26,
+    -0.01
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.842117,
+      52.356263
+     ],
+     "s": 22.7,
+     "what": "(cycleway)",
+     "reliefAt": -2.4,
+     "underLevel": -2.35,
+     "saddleM": -0.06,
+     "drawnTop": 2.73,
+     "drawnLow": 2.73,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.71,
+     "streetLiftM": 5.08
+    },
+    {
+     "at": [
+      4.842109,
+      52.356311
+     ],
+     "s": 17.4,
+     "what": "Schipluidenlaan (unclassified)",
+     "reliefAt": -2.31,
+     "underLevel": -2.45,
+     "saddleM": 0.14,
+     "drawnTop": 2.64,
+     "drawnLow": 2.64,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.81,
+     "streetLiftM": 5.09
+    },
+    {
+     "at": [
+      4.842102,
+      52.356355
+     ],
+     "s": 12.5,
+     "what": "(cycleway)",
+     "reliefAt": -1.61,
+     "underLevel": -2.38,
+     "saddleM": 0.77,
+     "drawnTop": 2.6,
+     "drawnLow": 2.57,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 5.75,
+     "streetLiftM": 4.95
+    }
+   ],
+   "defectM": 5.09,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7382994",
+   "osm": [
+    "w7382994"
+   ],
+   "lat": 52.35631,
+   "lng": 4.84211,
+   "cell": "-4_-2",
+   "gebiedShare": 0,
+   "rideNotes": 3,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.3,
+   "score": 12.45,
+   "rankNoFeedback": 21,
+   "rank": 26,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.89028,
+    52.33645
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Zuid",
+   "tag": "highway=motorway bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 108.3,
+   "dryM": 112,
+   "class": "registered",
+   "registeredBy": "europaboulevard-ring-decks",
+   "saddleM": 2.03,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0.36
+   ],
+   "endLiftM": [
+    0.8,
+    2.62
+   ],
+   "clearanceM": 0.03,
+   "crossings": [
+    {
+     "at": [
+      4.890507,
+      52.33634
+     ],
+     "s": 64.7,
+     "what": "Europaboulevard (secondary)",
+     "reliefAt": -1.96,
+     "underLevel": -2,
+     "saddleM": 0.04,
+     "drawnTop": 2.43,
+     "drawnLow": 2.4,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 3.33,
+     "streetLiftM": 4.4
+    },
+    {
+     "at": [
+      4.889931,
+      52.336623
+     ],
+     "s": 14.6,
+     "what": "(footway)",
+     "reliefAt": -0.23,
+     "underLevel": -1.13,
+     "saddleM": 0.9,
+     "drawnTop": 3.17,
+     "drawnLow": 3.14,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 3.7,
+     "streetLiftM": 4.27
+    },
+    {
+     "at": [
+      4.89009,
+      52.336544
+     ],
+     "s": 28.5,
+     "what": "Europaboulevard (busway)",
+     "reliefAt": -1.38,
+     "underLevel": -1.51,
+     "saddleM": 0.13,
+     "drawnTop": 2.97,
+     "drawnLow": 2.94,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 3.74,
+     "streetLiftM": 4.44
+    },
+    {
+     "at": [
+      4.889797,
+      52.336688
+     ],
+     "s": 3,
+     "what": "(footway)",
+     "reliefAt": 2.36,
+     "underLevel": 0.32,
+     "saddleM": 2.03,
+     "drawnTop": 3.34,
+     "drawnLow": 3.31,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 2.54,
+     "streetLiftM": 2.99
+    }
+   ],
+   "defectM": 4.5,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7370137",
+   "osm": [
+    "w7370137"
+   ],
+   "lat": 52.33645,
+   "lng": 4.89028,
+   "cell": "-1_-4",
+   "gebiedShare": 0.32,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.32,
+   "score": 12.35,
+   "rankNoFeedback": 22,
+   "rank": 27,
+   "crossingsN": 11
+  },
+  {
+   "at": [
+    4.94789,
+    52.31074
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 337.3,
+   "dryM": 340,
+   "class": "inferred deck",
+   "saddleM": 4.81,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    6.12,
+    1.21
+   ],
+   "clearanceM": 7.74,
+   "crossings": [
+    {
+     "at": [
+      4.947895,
+      52.310743
+     ],
+     "s": 336.2,
+     "what": "(footway)",
+     "reliefAt": 2.59,
+     "underLevel": -2.22,
+     "saddleM": 4.81,
+     "drawnTop": 4.33,
+     "drawnLow": -3.41,
+     "clearanceM": 7.74,
+     "intendedClearanceM": 6.15,
+     "streetLiftM": -1.19
+    },
+    {
+     "at": [
+      4.947865,
+      52.310775
+     ],
+     "s": 332.2,
+     "what": "Gulden Kruispad (cycleway)",
+     "reliefAt": 0.18,
+     "underLevel": -3.39,
+     "saddleM": 3.57,
+     "drawnTop": 4.33,
+     "drawnLow": -3.41,
+     "clearanceM": 7.74,
+     "intendedClearanceM": 7.27,
+     "streetLiftM": -0.02
+    },
+    {
+     "at": [
+      4.94552,
+      52.313298
+     ],
+     "s": 10.9,
+     "what": "(pedestrian)",
+     "reliefAt": -3.53,
+     "underLevel": -4.25,
+     "saddleM": 0.73,
+     "drawnTop": 4.42,
+     "drawnLow": -3.36,
+     "clearanceM": 7.78,
+     "intendedClearanceM": 3.99,
+     "streetLiftM": 0.89
+    },
+    {
+     "at": [
+      4.947782,
+      52.310862
+     ],
+     "s": 321,
+     "what": "Hoogoorddreef (busway)",
+     "reliefAt": -3.83,
+     "underLevel": -4.23,
+     "saddleM": 0.4,
+     "drawnTop": 4.33,
+     "drawnLow": -3.72,
+     "clearanceM": 8.05,
+     "intendedClearanceM": 7.96,
+     "streetLiftM": 0.51
+    }
+   ],
+   "defectM": 4.81,
+   "defectBy": "saddle",
+   "members": 2,
+   "id": "rail:3_-7@3177,-6406",
+   "osm": [],
+   "lat": 52.31074,
+   "lng": 4.94789,
+   "cell": "3_-7",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 12.24,
+   "rankNoFeedback": 24,
+   "rank": 28,
+   "crossingsN": 23
+  },
+  {
+   "at": [
+    4.85328,
+    52.33848
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Zuid",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 19.2,
+   "dryM": 22,
+   "class": "registered",
+   "registeredBy": "piet-kranenbergpad-a10-south-abutment",
+   "saddleM": 2.55,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.05,
+    0
+   ],
+   "endLiftM": [
+    1.63,
+    1.83
+   ],
+   "clearanceM": 0.03,
+   "crossings": [
+    {
+     "at": [
+      4.853402,
+      52.338489
+     ],
+     "s": 4.9,
+     "what": "(footway)",
+     "reliefAt": 2.35,
+     "underLevel": -0.2,
+     "saddleM": 2.55,
+     "drawnTop": 5.45,
+     "drawnLow": 5.42,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 4.96,
+     "streetLiftM": 5.62
+    },
+    {
+     "at": [
+      4.853279,
+      52.338482
+     ],
+     "s": 13.3,
+     "what": "(cycleway)",
+     "reliefAt": 1.98,
+     "underLevel": -0.37,
+     "saddleM": 2.36,
+     "drawnTop": 5.51,
+     "drawnLow": 5.45,
+     "clearanceM": 0.06,
+     "intendedClearanceM": 5.18,
+     "streetLiftM": 5.83
+    },
+    {
+     "at": [
+      4.853334,
+      52.338485
+     ],
+     "s": 9.6,
+     "what": "(rail)",
+     "reliefAt": 1.7,
+     "underLevel": -0.69,
+     "saddleM": 2.39,
+     "drawnTop": 5.47,
+     "drawnLow": 1.53,
+     "clearanceM": 3.94,
+     "intendedClearanceM": 5.48,
+     "streetLiftM": 2.22
+    }
+   ],
+   "defectM": 5.83,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w30985195",
+   "osm": [
+    "w30985195"
+   ],
+   "lat": 52.33848,
+   "lng": 4.85328,
+   "cell": "-4_-4",
+   "gebiedShare": 0.39,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.39,
+   "score": 12.17,
+   "rankNoFeedback": 25,
+   "rank": 29,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.9335,
+    52.40263
+   ],
+   "underMissing": 0,
+   "name": "Nieuwe Leeuwarderweg",
+   "tag": "highway=primary layer=2",
+   "carries": "road",
+   "lengthM": 229.5,
+   "dryM": 232,
+   "class": "not a deck",
+   "saddleM": 3.17,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    1.85,
+    5.1
+   ],
+   "endLiftM": [
+    -0.94,
+    -3.74
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.933459,
+      52.402597
+     ],
+     "s": 225.5,
+     "what": "(service)",
+     "reliefAt": -1.28,
+     "underLevel": -4.45,
+     "saddleM": 3.17,
+     "drawnTop": -1.25,
+     "drawnLow": -1.51,
+     "clearanceM": 0.26,
+     "intendedClearanceM": 8.41,
+     "streetLiftM": 2.94
+    },
+    {
+     "at": [
+      4.931703,
+      52.401221
+     ],
+     "s": 32.1,
+     "what": "(footway)",
+     "reliefAt": -4.82,
+     "underLevel": -4.88,
+     "saddleM": 0.06,
+     "drawnTop": -4.81,
+     "drawnLow": -4.81,
+     "clearanceM": 0,
+     "intendedClearanceM": 8.93,
+     "streetLiftM": 0.06
+    },
+    {
+     "at": [
+      4.931778,
+      52.401281
+     ],
+     "s": 40.5,
+     "what": "(footway)",
+     "reliefAt": -4.86,
+     "underLevel": -4.9,
+     "saddleM": 0.05,
+     "drawnTop": -4.82,
+     "drawnLow": -4.82,
+     "clearanceM": 0,
+     "intendedClearanceM": 8.95,
+     "streetLiftM": 0.08
+    },
+    {
+     "at": [
+      4.933304,
+      52.402478
+     ],
+     "s": 208.6,
+     "what": "IJdoornlaan (secondary)",
+     "reliefAt": -1.44,
+     "underLevel": -1.3,
+     "saddleM": -0.15,
+     "drawnTop": -1.42,
+     "drawnLow": -1.44,
+     "clearanceM": 0.02,
+     "intendedClearanceM": 5.26,
+     "streetLiftM": -0.15
+    }
+   ],
+   "defectM": 5.1,
+   "defectBy": "end step",
+   "members": 1,
+   "id": "road:w1221605945",
+   "osm": [
+    "w7042879",
+    "w1221605945"
+   ],
+   "lat": 52.40263,
+   "lng": 4.9335,
+   "cell": "2_3",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 12.16,
+   "rankNoFeedback": 26,
+   "rank": 30,
+   "crossingsN": 7
+  },
+  {
+   "at": [
+    4.93243,
+    52.37179
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 23,
+   "dryM": 26,
+   "class": "not a deck",
+   "saddleM": 0.29,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    1.36,
+    5.25
+   ],
+   "endLiftM": [
+    0.12,
+    -4.84
+   ],
+   "clearanceM": 1.33,
+   "crossings": [
+    {
+     "at": [
+      4.932395,
+      52.371839
+     ],
+     "s": 17.1,
+     "what": "Czaar Peterstraat (cycleway)",
+     "reliefAt": 1.87,
+     "underLevel": 1.89,
+     "saddleM": -0.02,
+     "drawnTop": 1.17,
+     "drawnLow": -0.16,
+     "clearanceM": 1.33,
+     "intendedClearanceM": 3.7,
+     "streetLiftM": -2.05
+    },
+    {
+     "at": [
+      4.932339,
+      52.371909
+     ],
+     "s": 8.6,
+     "what": "(tram)",
+     "reliefAt": 1.02,
+     "underLevel": 1.02,
+     "saddleM": 0.01,
+     "drawnTop": 2.66,
+     "drawnLow": 1.14,
+     "clearanceM": 1.52,
+     "intendedClearanceM": 4.53,
+     "streetLiftM": 0.13
+    },
+    {
+     "at": [
+      4.932317,
+      52.371935
+     ],
+     "s": 5.3,
+     "what": "Czaar Peterstraat (cycleway)",
+     "reliefAt": 1.42,
+     "underLevel": 1.13,
+     "saddleM": 0.29,
+     "drawnTop": 3.24,
+     "drawnLow": 1.48,
+     "clearanceM": 1.76,
+     "intendedClearanceM": 4.41,
+     "streetLiftM": 0.35
+    }
+   ],
+   "defectM": 5.25,
+   "defectBy": "end step",
+   "members": 2,
+   "id": "rail:2_0@2200,208",
+   "osm": [],
+   "lat": 52.37179,
+   "lng": 4.93243,
+   "cell": "2_0",
+   "gebiedShare": 0.39,
+   "rideNotes": 1,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.49,
+   "score": 12.15,
+   "rankNoFeedback": 27,
+   "rank": 31,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.93304,
+    52.40279
+   ],
+   "underMissing": 0,
+   "name": "Nieuwe Leeuwarderweg",
+   "tag": "highway=primary layer=2",
+   "carries": "road",
+   "lengthM": 231,
+   "dryM": 234,
+   "class": "not a deck",
+   "saddleM": 5.04,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    3.14,
+    0.43
+   ],
+   "endLiftM": [
+    -2.77,
+    -0.6
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.933045,
+      52.402794
+     ],
+     "s": 3.9,
+     "what": "(service)",
+     "reliefAt": 0.72,
+     "underLevel": -4.32,
+     "saddleM": 5.04,
+     "drawnTop": 0.69,
+     "drawnLow": 0.46,
+     "clearanceM": 0.23,
+     "intendedClearanceM": 8.38,
+     "streetLiftM": 4.78
+    },
+    {
+     "at": [
+      4.931974,
+      52.401957
+     ],
+     "s": 121.6,
+     "what": "Termini (residential)",
+     "reliefAt": -4.59,
+     "underLevel": -4.94,
+     "saddleM": 0.35,
+     "drawnTop": -4.56,
+     "drawnLow": -4.56,
+     "clearanceM": 0,
+     "intendedClearanceM": 9.07,
+     "streetLiftM": 0.38
+    },
+    {
+     "at": [
+      4.932567,
+      52.402422
+     ],
+     "s": 56.3,
+     "what": "(steps)",
+     "reliefAt": -1.2,
+     "underLevel": -1.2,
+     "saddleM": 0,
+     "drawnTop": -1.21,
+     "drawnLow": -1.21,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.29,
+     "streetLiftM": -0.01
+    },
+    {
+     "at": [
+      4.931285,
+      52.401416
+     ],
+     "s": 197.7,
+     "what": "(footway)",
+     "reliefAt": -4.68,
+     "underLevel": -4.9,
+     "saddleM": 0.22,
+     "drawnTop": -4.68,
+     "drawnLow": -4.68,
+     "clearanceM": 0,
+     "intendedClearanceM": 9.09,
+     "streetLiftM": 0.23
+    }
+   ],
+   "defectM": 5.04,
+   "defectBy": "saddle",
+   "members": 1,
+   "id": "road:w1275368974",
+   "osm": [
+    "w7042880",
+    "w1275368974"
+   ],
+   "lat": 52.40279,
+   "lng": 4.93304,
+   "cell": "2_3",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 12.03,
+   "rankNoFeedback": 28,
+   "rank": 32,
+   "crossingsN": 8
+  },
+  {
+   "at": [
+    4.93331,
+    52.37064
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 42.1,
+   "dryM": 56,
+   "class": "inferred deck",
+   "saddleM": -0.52,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    5.15
+   ],
+   "endLiftM": [
+    0.26,
+    -5.36
+   ],
+   "clearanceM": 1.26,
+   "crossings": [
+    {
+     "at": [
+      4.933287,
+      52.370794
+     ],
+     "s": 25.5,
+     "what": "Frans de Wollantstraat (unclassified)",
+     "reliefAt": 0.32,
+     "underLevel": 0.84,
+     "saddleM": -0.52,
+     "drawnTop": 2.64,
+     "drawnLow": 0.46,
+     "clearanceM": 2.19,
+     "intendedClearanceM": 5.11,
+     "streetLiftM": -0.39
+    },
+    {
+     "at": [
+      4.9333,
+      52.370704
+     ],
+     "s": 35.5,
+     "what": "(cycleway)",
+     "reliefAt": 1.45,
+     "underLevel": 3.48,
+     "saddleM": -2.02,
+     "drawnTop": 1.2,
+     "drawnLow": -0.06,
+     "clearanceM": 1.26,
+     "intendedClearanceM": 2.46,
+     "streetLiftM": -3.54
+    },
+    {
+     "at": [
+      4.933269,
+      52.370913
+     ],
+     "s": 12.2,
+     "what": "Frans de Wollantstraat (unclassified)",
+     "reliefAt": 1.81,
+     "underLevel": 3.25,
+     "saddleM": -1.43,
+     "drawnTop": 4.57,
+     "drawnLow": 1.86,
+     "clearanceM": 2.71,
+     "intendedClearanceM": 2.72,
+     "streetLiftM": -1.39
+    }
+   ],
+   "defectM": 5.15,
+   "defectBy": "end step",
+   "members": 3,
+   "id": "rail:2_0@2262,91",
+   "osm": [],
+   "lat": 52.37064,
+   "lng": 4.93331,
+   "cell": "2_0",
+   "gebiedShare": 0.28,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.28,
+   "score": 11.97,
+   "rankNoFeedback": 29,
+   "rank": 33,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.93084,
+    52.36112
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 29.5,
+   "dryM": 34,
+   "class": "inferred deck",
+   "saddleM": 3.99,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.4,
+    0.56
+   ],
+   "clearanceM": 1.45,
+   "crossings": [
+    {
+     "at": [
+      4.93084,
+      52.361118
+     ],
+     "s": 3.5,
+     "what": "Wijttenbachstraat (cycleway)",
+     "reliefAt": 3.21,
+     "underLevel": -0.78,
+     "saddleM": 3.99,
+     "drawnTop": 4.59,
+     "drawnLow": 3.14,
+     "clearanceM": 1.45,
+     "intendedClearanceM": 5.05,
+     "streetLiftM": 3.92
+    },
+    {
+     "at": [
+      4.930871,
+      52.361313
+     ],
+     "s": 25.2,
+     "what": "Wijttenbachstraat (cycleway)",
+     "reliefAt": 2.89,
+     "underLevel": -0.98,
+     "saddleM": 3.87,
+     "drawnTop": 4.54,
+     "drawnLow": 2.88,
+     "clearanceM": 1.66,
+     "intendedClearanceM": 5.23,
+     "streetLiftM": 3.86
+    },
+    {
+     "at": [
+      4.930867,
+      52.361278
+     ],
+     "s": 21.3,
+     "what": "Wijttenbachstraat (secondary)",
+     "reliefAt": 2.13,
+     "underLevel": -1.14,
+     "saddleM": 3.27,
+     "drawnTop": 4.55,
+     "drawnLow": 2.15,
+     "clearanceM": 2.4,
+     "intendedClearanceM": 5.4,
+     "streetLiftM": 3.28
+    },
+    {
+     "at": [
+      4.930862,
+      52.361247
+     ],
+     "s": 17.8,
+     "what": "Wijttenbachstraat (busway)",
+     "reliefAt": 1.64,
+     "underLevel": -1.13,
+     "saddleM": 2.77,
+     "drawnTop": 4.56,
+     "drawnLow": 1.59,
+     "clearanceM": 2.96,
+     "intendedClearanceM": 5.39,
+     "streetLiftM": 2.73
+    }
+   ],
+   "defectM": 3.99,
+   "defectBy": "saddle",
+   "members": 2,
+   "id": "rail:2_-1@2089,-971",
+   "osm": [],
+   "lat": 52.36112,
+   "lng": 4.93084,
+   "cell": "2_-1",
+   "gebiedShare": 0.82,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.82,
+   "score": 11.96,
+   "rankNoFeedback": 30,
+   "rank": 34,
+   "crossingsN": 6
+  },
+  {
+   "at": [
+    4.90268,
+    52.37884
+   ],
+   "underMissing": 0,
+   "name": "De Ruijterkade",
+   "tag": "highway=busway layer=1",
+   "carries": "road",
+   "lengthM": 55.7,
+   "dryM": 344,
+   "class": "not a deck",
+   "saddleM": 1.04,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    null
+   ],
+   "endLiftM": [
+    0.04,
+    null
+   ],
+   "clearanceM": 0.04,
+   "crossings": [
+    {
+     "at": [
+      4.902678,
+      52.378844
+     ],
+     "s": 52.3,
+     "what": "(service)",
+     "reliefAt": 0.55,
+     "underLevel": -0.49,
+     "saddleM": 1.04,
+     "drawnTop": 0.94,
+     "drawnLow": 0.9,
+     "clearanceM": 0.04,
+     "intendedClearanceM": -0.79,
+     "streetLiftM": 1.39
+    }
+   ],
+   "defectM": 1.04,
+   "defectBy": "saddle",
+   "members": 6,
+   "id": "road:w143163511",
+   "osm": [
+    "w46104269",
+    "w328331727",
+    "w143163511",
+    "w328331728",
+    "w328208279",
+    "w326971935",
+    "w327419085",
+    "w312969437",
+    "w312969436",
+    "w326971930",
+    "w328208284",
+    "w326971933",
+    "w326971932",
+    "w143163524",
+    "w143163520",
+    "w589499136",
+    "w46104268",
+    "w738357506",
+    "w738357508"
+   ],
+   "lat": 52.37884,
+   "lng": 4.90268,
+   "cell": "0_0",
+   "gebiedShare": 1,
+   "rideNotes": 10,
+   "feedback": [
+    "de-ruijterkade-west"
+   ],
+   "notes": [
+    "f6a26c49"
+   ],
+   "priority": 4.5,
+   "score": 11.93,
+   "rankNoFeedback": 82,
+   "rank": 35,
+   "crossingsN": 1
+  },
+  {
+   "at": [
+    4.91527,
+    52.34941
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 73.5,
+   "dryM": 66,
+   "class": "inferred deck",
+   "saddleM": 4.11,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.32,
+    0.26
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 4.11,
+   "defectBy": "saddle",
+   "members": 1,
+   "id": "rail:1_-3@1036,-2272",
+   "osm": [],
+   "lat": 52.34941,
+   "lng": 4.91527,
+   "cell": "1_-3",
+   "gebiedShare": 0.54,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.54,
+   "score": 11.93,
+   "rankNoFeedback": 31,
+   "rank": 36,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.86857,
+    52.3383
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Zuid",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 70.3,
+   "dryM": 74,
+   "class": "registered",
+   "registeredBy": "parnassusweg-ring-decks",
+   "saddleM": 1.9,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    null
+   ],
+   "endLiftM": [
+    0.21,
+    null
+   ],
+   "clearanceM": 0.03,
+   "crossings": [
+    {
+     "at": [
+      4.86898,
+      52.338318
+     ],
+     "s": 55.7,
+     "what": "Parnassusweg (footway)",
+     "reliefAt": -0.36,
+     "underLevel": -1.18,
+     "saddleM": 0.82,
+     "drawnTop": 4.63,
+     "drawnLow": 4.6,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 5.66,
+     "streetLiftM": 5.78
+    },
+    {
+     "at": [
+      4.868573,
+      52.338304
+     ],
+     "s": 28,
+     "what": "Parnassusweg (secondary)",
+     "reliefAt": -0.63,
+     "underLevel": -1.56,
+     "saddleM": 0.93,
+     "drawnTop": 4.64,
+     "drawnLow": 4.61,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 6.07,
+     "streetLiftM": 6.17
+    },
+    {
+     "at": [
+      4.868796,
+      52.338313
+     ],
+     "s": 43.1,
+     "what": "Parnassusweg (secondary)",
+     "reliefAt": -1.14,
+     "underLevel": -1.5,
+     "saddleM": 0.36,
+     "drawnTop": 4.64,
+     "drawnLow": 4.61,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 5.99,
+     "streetLiftM": 6.11
+    },
+    {
+     "at": [
+      4.868621,
+      52.338306
+     ],
+     "s": 31.3,
+     "what": "(footway)",
+     "reliefAt": -0.8,
+     "underLevel": -1.56,
+     "saddleM": 0.76,
+     "drawnTop": 4.64,
+     "drawnLow": 4.61,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 6.06,
+     "streetLiftM": 6.17
+    }
+   ],
+   "defectM": 6.17,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7375163",
+   "osm": [
+    "w7375163"
+   ],
+   "lat": 52.3383,
+   "lng": 4.86857,
+   "cell": "-3_-4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.87,
+   "rankNoFeedback": 32,
+   "rank": 37,
+   "crossingsN": 6
+  },
+  {
+   "at": [
+    4.91577,
+    52.34948
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 75.6,
+   "dryM": 68,
+   "class": "inferred deck",
+   "saddleM": 4.23,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.21,
+    0.3
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 4.23,
+   "defectBy": "saddle",
+   "members": 1,
+   "id": "rail:1_-3@1070,-2265",
+   "osm": [],
+   "lat": 52.34948,
+   "lng": 4.91577,
+   "cell": "1_-3",
+   "gebiedShare": 0.46,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.46,
+   "score": 11.66,
+   "rankNoFeedback": 33,
+   "rank": 38,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.9265,
+    52.33408
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=subway",
+   "carries": "metro",
+   "lengthM": 2.2,
+   "dryM": 652,
+   "class": "inferred deck",
+   "saddleM": 4.1,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    null,
+    0.27
+   ],
+   "endLiftM": [
+    null,
+    0.25
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 4.1,
+   "defectBy": "saddle",
+   "members": 31,
+   "id": "rail:1_-4@1801,-3970",
+   "osm": [],
+   "lat": 52.33408,
+   "lng": 4.9265,
+   "cell": "1_-4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.57,
+   "rankNoFeedback": 34,
+   "rank": 39,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.92396,
+    52.39426
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=cycleway layer=2",
+   "carries": "cycle",
+   "lengthM": 73.1,
+   "dryM": 76,
+   "class": "inferred deck",
+   "saddleM": 0.13,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    null
+   ],
+   "endLiftM": [
+    2.36,
+    null
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.923844,
+      52.39467
+     ],
+     "s": 13,
+     "what": "Nieuwe Leeuwarderweg (primary)",
+     "reliefAt": -4.21,
+     "underLevel": -4.33,
+     "saddleM": 0.13,
+     "drawnTop": 1.46,
+     "drawnLow": 1.46,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.81,
+     "streetLiftM": 5.79
+    },
+    {
+     "at": [
+      4.923962,
+      52.394259
+     ],
+     "s": 59.1,
+     "what": "Nieuwe Leeuwarderweg (primary)",
+     "reliefAt": -4.61,
+     "underLevel": -4.6,
+     "saddleM": 0,
+     "drawnTop": 1.37,
+     "drawnLow": 1.37,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.64,
+     "streetLiftM": 5.98
+    },
+    {
+     "at": [
+      4.923892,
+      52.394503
+     ],
+     "s": 31.8,
+     "what": "(subway)",
+     "reliefAt": -4.31,
+     "underLevel": -4.39,
+     "saddleM": 0.09,
+     "drawnTop": 1.42,
+     "drawnLow": -3.97,
+     "clearanceM": 5.39,
+     "intendedClearanceM": 4.69,
+     "streetLiftM": 0.43
+    },
+    {
+     "at": [
+      4.923911,
+      52.394435
+     ],
+     "s": 39.4,
+     "what": "(subway)",
+     "reliefAt": -4.4,
+     "underLevel": -4.43,
+     "saddleM": 0.02,
+     "drawnTop": 1.41,
+     "drawnLow": -4.4,
+     "clearanceM": 5.81,
+     "intendedClearanceM": 4.65,
+     "streetLiftM": 0.03
+    }
+   ],
+   "defectM": 5.98,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w459171058",
+   "osm": [
+    "w459171058"
+   ],
+   "lat": 52.39426,
+   "lng": 4.92396,
+   "cell": "1_2",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.57,
+   "rankNoFeedback": 35,
+   "rank": 40,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.92185,
+    52.39168
+   ],
+   "underMissing": 0,
+   "name": "Hederabrug",
+   "tag": "highway=pedestrian layer=2",
+   "carries": "foot",
+   "lengthM": 41.6,
+   "dryM": 44,
+   "class": "inferred deck",
+   "saddleM": 1.63,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.03,
+    0.08
+   ],
+   "endLiftM": [
+    2.17,
+    3.37
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.921855,
+      52.39168
+     ],
+     "s": 7.3,
+     "what": "Nieuwe Leeuwarderweg (primary)",
+     "reliefAt": -2.91,
+     "underLevel": -4.54,
+     "saddleM": 1.63,
+     "drawnTop": 2.06,
+     "drawnLow": 2.06,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.81,
+     "streetLiftM": 6.61
+    },
+    {
+     "at": [
+      4.922232,
+      52.391625
+     ],
+     "s": 33.6,
+     "what": "Nieuwe Leeuwarderweg (primary)",
+     "reliefAt": -4.51,
+     "underLevel": -4.58,
+     "saddleM": 0.06,
+     "drawnTop": 1.97,
+     "drawnLow": 1.97,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.48,
+     "streetLiftM": 6.55
+    },
+    {
+     "at": [
+      4.922012,
+      52.391657
+     ],
+     "s": 18.3,
+     "what": "(subway)",
+     "reliefAt": -4.33,
+     "underLevel": -4.47,
+     "saddleM": 0.14,
+     "drawnTop": 2.03,
+     "drawnLow": -3.91,
+     "clearanceM": 5.94,
+     "intendedClearanceM": 5.58,
+     "streetLiftM": 0.55
+    },
+    {
+     "at": [
+      4.922075,
+      52.391648
+     ],
+     "s": 22.6,
+     "what": "(subway)",
+     "reliefAt": -4.44,
+     "underLevel": -4.48,
+     "saddleM": 0.04,
+     "drawnTop": 2.01,
+     "drawnLow": -4.11,
+     "clearanceM": 6.12,
+     "intendedClearanceM": 5.54,
+     "streetLiftM": 0.37
+    }
+   ],
+   "defectM": 6.61,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w802596040",
+   "osm": [
+    "w802596040"
+   ],
+   "lat": 52.39168,
+   "lng": 4.92185,
+   "cell": "1_2",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.45,
+   "rankNoFeedback": 36,
+   "rank": 41,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.92925,
+    52.41111
+   ],
+   "underMissing": 1,
+   "name": "Ringweg-Noord",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 112.6,
+   "dryM": 76,
+   "class": "inferred deck",
+   "saddleM": 0.62,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.15,
+    0.22
+   ],
+   "endLiftM": [
+    0.44,
+    -0.26
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.92925,
+      52.411114
+     ],
+     "s": 26.2,
+     "what": "Noordhollandschkanaaldijk (unclassified)",
+     "reliefAt": -1.82,
+     "underLevel": -2.05,
+     "saddleM": 0.22,
+     "drawnTop": 3.87,
+     "drawnLow": 3.87,
+     "clearanceM": 0,
+     "intendedClearanceM": 8.3,
+     "streetLiftM": 5.92
+    },
+    {
+     "at": [
+      4.929943,
+      52.410762
+     ],
+     "s": 87.4,
+     "what": "Buikslotermeerdijk (unclassified)",
+     "reliefAt": -0.12,
+     "underLevel": -0.75,
+     "saddleM": 0.62,
+     "drawnTop": null,
+     "drawnLow": null,
+     "clearanceM": null,
+     "intendedClearanceM": 7.18,
+     "streetLiftM": null,
+     "underMissing": true
+    }
+   ],
+   "defectM": 5.92,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7042485",
+   "osm": [
+    "w7042485"
+   ],
+   "lat": 52.41111,
+   "lng": 4.92925,
+   "cell": "1_4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.45,
+   "rankNoFeedback": 37,
+   "rank": 42,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.83632,
+    52.39236
+   ],
+   "underMissing": 0,
+   "name": "Westrandweg",
+   "tag": "highway=motorway layer=2",
+   "carries": "motorway",
+   "lengthM": 3151.8,
+   "dryM": 3148,
+   "class": "not a deck",
+   "saddleM": 1.25,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    null,
+    0.42
+   ],
+   "endLiftM": [
+    null,
+    -0.25
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.836323,
+      52.392363
+     ],
+     "s": 809.2,
+     "what": "Radarweg (tertiary)",
+     "reliefAt": -0.99,
+     "underLevel": -0.94,
+     "saddleM": -0.05,
+     "drawnTop": -0.96,
+     "drawnLow": -0.96,
+     "clearanceM": 0,
+     "intendedClearanceM": 7.33,
+     "streetLiftM": -0.02
+    },
+    {
+     "at": [
+      4.835672,
+      52.392211
+     ],
+     "s": 856.6,
+     "what": "Radarweg (tertiary)",
+     "reliefAt": -0.45,
+     "underLevel": -0.46,
+     "saddleM": 0.01,
+     "drawnTop": -0.42,
+     "drawnLow": -0.42,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.88,
+     "streetLiftM": 0.04
+    },
+    {
+     "at": [
+      4.814872,
+      52.392005
+     ],
+     "s": 2273.5,
+     "what": "Basisweg (secondary)",
+     "reliefAt": -0.55,
+     "underLevel": -0.53,
+     "saddleM": -0.02,
+     "drawnTop": -0.51,
+     "drawnLow": -0.51,
+     "clearanceM": 0,
+     "intendedClearanceM": 7.87,
+     "streetLiftM": 0.01
+    },
+    {
+     "at": [
+      4.813732,
+      52.392062
+     ],
+     "s": 2351.3,
+     "what": "Basisweg (secondary)",
+     "reliefAt": -0.28,
+     "underLevel": -0.25,
+     "saddleM": -0.03,
+     "drawnTop": -0.25,
+     "drawnLow": -0.25,
+     "clearanceM": 0,
+     "intendedClearanceM": 7.65,
+     "streetLiftM": 0
+    }
+   ],
+   "defectM": 2.5,
+   "defectBy": "clearance",
+   "members": 2,
+   "id": "road:w1093974657",
+   "osm": [
+    "w130106320",
+    "w140826821",
+    "w140826822",
+    "w1093974657"
+   ],
+   "lat": 52.39236,
+   "lng": 4.83632,
+   "cell": "-5_2",
+   "gebiedShare": 0,
+   "rideNotes": 3,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.3,
+   "score": 11.4,
+   "rankNoFeedback": 38,
+   "rank": 43,
+   "crossingsN": 31
+  },
+  {
+   "at": [
+    4.87041,
+    52.33837
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Zuid",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 73.1,
+   "dryM": 76,
+   "class": "not a deck",
+   "saddleM": 5.87,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    null,
+    null
+   ],
+   "endLiftM": [
+    null,
+    null
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 5.87,
+   "defectBy": "saddle",
+   "members": 1,
+   "id": "road:w1549883470",
+   "osm": [
+    "w1549883470"
+   ],
+   "lat": 52.33837,
+   "lng": 4.87041,
+   "cell": "-3_-4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.36,
+   "rankNoFeedback": 39,
+   "rank": 44,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.93124,
+    52.36134
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 30.3,
+   "dryM": 34,
+   "class": "inferred deck",
+   "saddleM": -0.07,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    4,
+    2.01
+   ],
+   "endLiftM": [
+    -4.17,
+    -4.09
+   ],
+   "clearanceM": 0.45,
+   "crossings": [
+    {
+     "at": [
+      4.931286,
+      52.361243
+     ],
+     "s": 11.7,
+     "what": "Wijttenbachstraat (busway)",
+     "reliefAt": -0.42,
+     "underLevel": 0.98,
+     "saddleM": -1.39,
+     "drawnTop": -0.76,
+     "drawnLow": -1.22,
+     "clearanceM": 0.46,
+     "intendedClearanceM": 3.12,
+     "streetLiftM": -2.2
+    },
+    {
+     "at": [
+      4.931313,
+      52.361187
+     ],
+     "s": 18.1,
+     "what": "Wijttenbachstraat (busway)",
+     "reliefAt": -0.67,
+     "underLevel": 0.4,
+     "saddleM": -1.07,
+     "drawnTop": -0.76,
+     "drawnLow": -1.23,
+     "clearanceM": 0.47,
+     "intendedClearanceM": 3.71,
+     "streetLiftM": -1.63
+    },
+    {
+     "at": [
+      4.931329,
+      52.361155
+     ],
+     "s": 21.7,
+     "what": "Wijttenbachstraat (secondary)",
+     "reliefAt": -0.17,
+     "underLevel": 0.49,
+     "saddleM": -0.66,
+     "drawnTop": -0.75,
+     "drawnLow": -1.23,
+     "clearanceM": 0.48,
+     "intendedClearanceM": 3.63,
+     "streetLiftM": -1.72
+    },
+    {
+     "at": [
+      4.931352,
+      52.361113
+     ],
+     "s": 26.7,
+     "what": "Wijttenbachstraat (cycleway)",
+     "reliefAt": 1.01,
+     "underLevel": 1.08,
+     "saddleM": -0.07,
+     "drawnTop": -0.75,
+     "drawnLow": -1.22,
+     "clearanceM": 0.48,
+     "intendedClearanceM": 3.05,
+     "streetLiftM": -2.31
+    }
+   ],
+   "defectM": 4,
+   "defectBy": "end step",
+   "members": 2,
+   "id": "rail:2_-1@2132,-972",
+   "osm": [],
+   "lat": 52.36134,
+   "lng": 4.93124,
+   "cell": "2_-1",
+   "gebiedShare": 0.71,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.71,
+   "score": 11.24,
+   "rankNoFeedback": 40,
+   "rank": 45,
+   "crossingsN": 6
+  },
+  {
+   "at": [
+    4.90407,
+    52.37726
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=path layer=1",
+   "carries": "foot",
+   "lengthM": 59.6,
+   "dryM": 36,
+   "class": "not a deck",
+   "saddleM": -0.07,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    null,
+    0
+   ],
+   "endLiftM": [
+    null,
+    0.02
+   ],
+   "clearanceM": 0.01,
+   "crossings": [
+    {
+     "at": [
+      4.904074,
+      52.377259
+     ],
+     "s": 41,
+     "what": "Oostertoegang (cycleway)",
+     "reliefAt": -0.53,
+     "underLevel": -0.42,
+     "saddleM": -0.11,
+     "drawnTop": -0.45,
+     "drawnLow": -0.46,
+     "clearanceM": 0.01,
+     "intendedClearanceM": 2.85,
+     "streetLiftM": -0.04
+    },
+    {
+     "at": [
+      4.903993,
+      52.377288
+     ],
+     "s": 34.7,
+     "what": "Oostertoegang (secondary)",
+     "reliefAt": -0.71,
+     "underLevel": -0.64,
+     "saddleM": -0.07,
+     "drawnTop": -0.66,
+     "drawnLow": -0.69,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 2.64,
+     "streetLiftM": -0.05
+    }
+   ],
+   "defectM": 2.49,
+   "defectBy": "clearance",
+   "members": 1,
+   "id": "road:w1156115624",
+   "osm": [
+    "w1156115624"
+   ],
+   "lat": 52.37726,
+   "lng": 4.90407,
+   "cell": "0_0",
+   "gebiedShare": 1,
+   "rideNotes": 7,
+   "feedback": [],
+   "notes": [],
+   "priority": 2.7,
+   "score": 11.18,
+   "rankNoFeedback": 41,
+   "rank": 46,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.94645,
+    52.33436
+   ],
+   "underMissing": 0,
+   "name": "Gooiseweg",
+   "tag": "highway=trunk layer=1",
+   "carries": "motorway",
+   "lengthM": 57.7,
+   "dryM": 46,
+   "class": "inferred deck",
+   "saddleM": 1,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.84,
+    0.99
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.946365,
+      52.334409
+     ],
+     "s": 11.3,
+     "what": "Rozenburglaan (cycleway)",
+     "reliefAt": -1.41,
+     "underLevel": -2.41,
+     "saddleM": 1,
+     "drawnTop": 3.88,
+     "drawnLow": 3.88,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.06,
+     "streetLiftM": 6.28
+    },
+    {
+     "at": [
+      4.946447,
+      52.334363
+     ],
+     "s": 18.9,
+     "what": "Rozenburglaan (tertiary)",
+     "reliefAt": -2.37,
+     "underLevel": -2.49,
+     "saddleM": 0.13,
+     "drawnTop": 3.88,
+     "drawnLow": 3.88,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.14,
+     "streetLiftM": 6.37
+    }
+   ],
+   "defectM": 6.37,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7044743",
+   "osm": [
+    "w7044743"
+   ],
+   "lat": 52.33436,
+   "lng": 4.94645,
+   "cell": "3_-4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.14,
+   "rankNoFeedback": 42,
+   "rank": 47,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.94661,
+    52.33447
+   ],
+   "underMissing": 0,
+   "name": "Gooiseweg",
+   "tag": "highway=trunk layer=1",
+   "carries": "motorway",
+   "lengthM": 57.8,
+   "dryM": 46,
+   "class": "inferred deck",
+   "saddleM": 1.08,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    1.04,
+    1.17
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.946526,
+      52.334517
+     ],
+     "s": 46.6,
+     "what": "Rozenburglaan (cycleway)",
+     "reliefAt": -1.32,
+     "underLevel": -2.41,
+     "saddleM": 1.08,
+     "drawnTop": 3.88,
+     "drawnLow": 3.88,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.9,
+     "streetLiftM": 6.28
+    },
+    {
+     "at": [
+      4.946611,
+      52.334468
+     ],
+     "s": 38.7,
+     "what": "Rozenburglaan (tertiary)",
+     "reliefAt": -2.3,
+     "underLevel": -2.45,
+     "saddleM": 0.15,
+     "drawnTop": 3.88,
+     "drawnLow": 3.88,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.95,
+     "streetLiftM": 6.33
+    }
+   ],
+   "defectM": 6.33,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7044742",
+   "osm": [
+    "w7044742"
+   ],
+   "lat": 52.33447,
+   "lng": 4.94661,
+   "cell": "3_-4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.07,
+   "rankNoFeedback": 43,
+   "rank": 48,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.75356,
+    52.34826
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 64.7,
+   "dryM": 38,
+   "class": "inferred deck",
+   "saddleM": 3.91,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.03,
+    0.28
+   ],
+   "endLiftM": [
+    0.5,
+    -0.19
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.753562,
+      52.34826
+     ],
+     "s": 11.6,
+     "what": "Hoofdweg (tertiary)",
+     "reliefAt": -0.99,
+     "underLevel": -4.9,
+     "saddleM": 3.91,
+     "drawnTop": 1.67,
+     "drawnLow": 1.67,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.25,
+     "streetLiftM": 6.57
+    },
+    {
+     "at": [
+      4.753842,
+      52.347896
+     ],
+     "s": 56,
+     "what": "Hoofdweg (unclassified)",
+     "reliefAt": -1.53,
+     "underLevel": -4.81,
+     "saddleM": 3.28,
+     "drawnTop": 1.65,
+     "drawnLow": 1.65,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.13,
+     "streetLiftM": 6.46
+    }
+   ],
+   "defectM": 6.57,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w315917103",
+   "osm": [
+    "w315917103"
+   ],
+   "lat": 52.34826,
+   "lng": 4.75356,
+   "cell": "-10_-3",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.05,
+   "rankNoFeedback": 45,
+   "rank": 49,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.94874,
+    52.31104
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 300.8,
+   "dryM": 304,
+   "class": "inferred deck",
+   "saddleM": 4.42,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    1.66,
+    5.84
+   ],
+   "clearanceM": 2.85,
+   "crossings": [
+    {
+     "at": [
+      4.948738,
+      52.311044
+     ],
+     "s": 1.8,
+     "what": "(footway)",
+     "reliefAt": 1.81,
+     "underLevel": -2.61,
+     "saddleM": 4.42,
+     "drawnTop": 4.31,
+     "drawnLow": 1.46,
+     "clearanceM": 2.85,
+     "intendedClearanceM": 6.18,
+     "streetLiftM": 4.06
+    },
+    {
+     "at": [
+      4.948719,
+      52.311066
+     ],
+     "s": 4.6,
+     "what": "Gulden Kruispad (cycleway)",
+     "reliefAt": 0.41,
+     "underLevel": -3.19,
+     "saddleM": 3.6,
+     "drawnTop": 4.31,
+     "drawnLow": -0.02,
+     "clearanceM": 4.33,
+     "intendedClearanceM": 6.73,
+     "streetLiftM": 3.16
+    },
+    {
+     "at": [
+      4.948672,
+      52.311119
+     ],
+     "s": 11.3,
+     "what": "Hoogoorddreef (tertiary)",
+     "reliefAt": -2.2,
+     "underLevel": -3.5,
+     "saddleM": 1.3,
+     "drawnTop": 4.32,
+     "drawnLow": -2.29,
+     "clearanceM": 6.6,
+     "intendedClearanceM": 6.97,
+     "streetLiftM": 1.22
+    },
+    {
+     "at": [
+      4.948639,
+      52.311156
+     ],
+     "s": 15.9,
+     "what": "Hoogoorddreef (busway)",
+     "reliefAt": -3.14,
+     "underLevel": -3.49,
+     "saddleM": 0.35,
+     "drawnTop": 4.32,
+     "drawnLow": -3.1,
+     "clearanceM": 7.42,
+     "intendedClearanceM": 6.91,
+     "streetLiftM": 0.39
+    }
+   ],
+   "defectM": 4.42,
+   "defectBy": "saddle",
+   "members": 2,
+   "id": "rail:3_-7@3240,-6386",
+   "osm": [],
+   "lat": 52.31104,
+   "lng": 4.94874,
+   "cell": "3_-7",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.04,
+   "rankNoFeedback": 46,
+   "rank": 50,
+   "crossingsN": 12
+  },
+  {
+   "at": [
+    4.75378,
+    52.34841
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 64,
+   "dryM": 36,
+   "class": "inferred deck",
+   "saddleM": 4.79,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    null
+   ],
+   "endLiftM": [
+    -0.04,
+    null
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.754059,
+      52.348048
+     ],
+     "s": 8.8,
+     "what": "Hoofdweg (unclassified)",
+     "reliefAt": -0.15,
+     "underLevel": -4.95,
+     "saddleM": 4.79,
+     "drawnTop": 1.65,
+     "drawnLow": 1.65,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.82,
+     "streetLiftM": 6.6
+    },
+    {
+     "at": [
+      4.753779,
+      52.348411
+     ],
+     "s": 53.2,
+     "what": "Hoofdweg (tertiary)",
+     "reliefAt": -0.92,
+     "underLevel": -4.94,
+     "saddleM": 4.02,
+     "drawnTop": 1.67,
+     "drawnLow": 1.67,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.75,
+     "streetLiftM": 6.62
+    }
+   ],
+   "defectM": 6.62,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w315917100",
+   "osm": [
+    "w315917100"
+   ],
+   "lat": 52.34841,
+   "lng": 4.75378,
+   "cell": "-10_-3",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 11.01,
+   "rankNoFeedback": 47,
+   "rank": 51,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.89904,
+    52.42403
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Noord",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 75.4,
+   "dryM": 50,
+   "class": "inferred deck",
+   "saddleM": 1.73,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.2,
+    0
+   ],
+   "endLiftM": [
+    1.03,
+    1.83
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.899037,
+      52.424028
+     ],
+     "s": 18.1,
+     "what": "(footway)",
+     "reliefAt": -1.28,
+     "underLevel": -2.22,
+     "saddleM": 0.94,
+     "drawnTop": 3.96,
+     "drawnLow": 3.96,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.62,
+     "streetLiftM": 6.18
+    },
+    {
+     "at": [
+      4.898404,
+      52.424178
+     ],
+     "s": 64.2,
+     "what": "(track)",
+     "reliefAt": -0.01,
+     "underLevel": -1.6,
+     "saddleM": 1.59,
+     "drawnTop": 4,
+     "drawnLow": 4,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.75,
+     "streetLiftM": 5.6
+    },
+    {
+     "at": [
+      4.89911,
+      52.42401
+     ],
+     "s": 12.8,
+     "what": "Luyendijkje (cycleway)",
+     "reliefAt": -0.42,
+     "underLevel": -2.15,
+     "saddleM": 1.73,
+     "drawnTop": 3.98,
+     "drawnLow": 3.95,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 5.58,
+     "streetLiftM": 6.1
+    }
+   ],
+   "defectM": 6.18,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7376770",
+   "osm": [
+    "w7376770"
+   ],
+   "lat": 52.42403,
+   "lng": 4.89904,
+   "cell": "-1_6",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.99,
+   "rankNoFeedback": 48,
+   "rank": 52,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.93302,
+    52.37044
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 31,
+   "dryM": 36,
+   "class": "not a deck",
+   "saddleM": 0.24,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.29,
+    4.73
+   ],
+   "endLiftM": [
+    -0.16,
+    -4.84
+   ],
+   "clearanceM": 1.38,
+   "crossings": [
+    {
+     "at": [
+      4.933002,
+      52.370502
+     ],
+     "s": 24.4,
+     "what": "(cycleway)",
+     "reliefAt": 2.05,
+     "underLevel": 1.81,
+     "saddleM": 0.24,
+     "drawnTop": 1.22,
+     "drawnLow": -0.16,
+     "clearanceM": 1.38,
+     "intendedClearanceM": 3.94,
+     "streetLiftM": -1.97
+    },
+    {
+     "at": [
+      4.932986,
+      52.370566
+     ],
+     "s": 17.2,
+     "what": "Frans de Wollantstraat (unclassified)",
+     "reliefAt": 0.82,
+     "underLevel": 0.86,
+     "saddleM": -0.04,
+     "drawnTop": 2.42,
+     "drawnLow": -0.14,
+     "clearanceM": 2.56,
+     "intendedClearanceM": 4.9,
+     "streetLiftM": -1
+    },
+    {
+     "at": [
+      4.932961,
+      52.370659
+     ],
+     "s": 6.9,
+     "what": "Frans de Wollantstraat (unclassified)",
+     "reliefAt": 0.73,
+     "underLevel": 1.83,
+     "saddleM": -1.1,
+     "drawnTop": 4.13,
+     "drawnLow": 0.87,
+     "clearanceM": 3.26,
+     "intendedClearanceM": 3.93,
+     "streetLiftM": -0.96
+    }
+   ],
+   "defectM": 4.73,
+   "defectBy": "end step",
+   "members": 2,
+   "id": "rail:2_0@2246,67",
+   "osm": [],
+   "lat": 52.37044,
+   "lng": 4.93302,
+   "cell": "2_0",
+   "gebiedShare": 0.39,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.39,
+   "score": 10.91,
+   "rankNoFeedback": 49,
+   "rank": 53,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.9231,
+    52.39294
+   ],
+   "underMissing": 0,
+   "name": "Klimopbrug",
+   "tag": "highway=pedestrian layer=1",
+   "carries": "foot",
+   "lengthM": 51.8,
+   "dryM": 54,
+   "class": "inferred deck",
+   "saddleM": 0.03,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    null
+   ],
+   "endLiftM": [
+    3.8,
+    null
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.922858,
+      52.3932
+     ],
+     "s": 42.5,
+     "what": "Nieuwe Leeuwarderweg (primary)",
+     "reliefAt": -4.52,
+     "underLevel": -4.53,
+     "saddleM": 0.01,
+     "drawnTop": 1.2,
+     "drawnLow": 1.2,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.26,
+     "streetLiftM": 5.73
+    },
+    {
+     "at": [
+      4.923102,
+      52.392938
+     ],
+     "s": 9.1,
+     "what": "Nieuwe Leeuwarderweg (primary)",
+     "reliefAt": -4.58,
+     "underLevel": -4.59,
+     "saddleM": 0.01,
+     "drawnTop": 1.44,
+     "drawnLow": 1.44,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.71,
+     "streetLiftM": 6.03
+    },
+    {
+     "at": [
+      4.922956,
+      52.393094
+     ],
+     "s": 29.1,
+     "what": "(subway)",
+     "reliefAt": -4.44,
+     "underLevel": -4.47,
+     "saddleM": 0.03,
+     "drawnTop": 1.29,
+     "drawnLow": -4.09,
+     "clearanceM": 5.38,
+     "intendedClearanceM": 4.36,
+     "streetLiftM": 0.38
+    },
+    {
+     "at": [
+      4.922997,
+      52.393051
+     ],
+     "s": 23.6,
+     "what": "(subway)",
+     "reliefAt": -4.46,
+     "underLevel": -4.48,
+     "saddleM": 0.01,
+     "drawnTop": 1.33,
+     "drawnLow": -4.1,
+     "clearanceM": 5.43,
+     "intendedClearanceM": 4.44,
+     "streetLiftM": 0.38
+    }
+   ],
+   "defectM": 6.03,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w459171056",
+   "osm": [
+    "w459171056"
+   ],
+   "lat": 52.39294,
+   "lng": 4.9231,
+   "cell": "1_2",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.89,
+   "rankNoFeedback": 50,
+   "rank": 54,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.97218,
+    52.36766
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Oost",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 62.3,
+   "dryM": 66,
+   "class": "inferred deck",
+   "saddleM": 0.92,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.97,
+    2.5
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.972098,
+      52.36749
+     ],
+     "s": 43.2,
+     "what": "IJburglaan (primary)",
+     "reliefAt": -1.34,
+     "underLevel": -1.56,
+     "saddleM": 0.22,
+     "drawnTop": 4.19,
+     "drawnLow": 4.19,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.8,
+     "streetLiftM": 5.75
+    },
+    {
+     "at": [
+      4.972185,
+      52.367658
+     ],
+     "s": 23.8,
+     "what": "IJburglaan (primary)",
+     "reliefAt": -0.95,
+     "underLevel": -1.54,
+     "saddleM": 0.59,
+     "drawnTop": 4.23,
+     "drawnLow": 4.23,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.12,
+     "streetLiftM": 5.77
+    },
+    {
+     "at": [
+      4.972234,
+      52.367751
+     ],
+     "s": 13,
+     "what": "IJburglaan (cycleway)",
+     "reliefAt": -0.39,
+     "underLevel": -1.16,
+     "saddleM": 0.77,
+     "drawnTop": 4.27,
+     "drawnLow": 4.25,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 4.93,
+     "streetLiftM": 5.41
+    },
+    {
+     "at": [
+      4.972047,
+      52.367394
+     ],
+     "s": 54.4,
+     "what": "(tram)",
+     "reliefAt": -0.24,
+     "underLevel": -1.15,
+     "saddleM": 0.92,
+     "drawnTop": 4.17,
+     "drawnLow": 0.44,
+     "clearanceM": 3.73,
+     "intendedClearanceM": 4.21,
+     "streetLiftM": 1.59
+    }
+   ],
+   "defectM": 5.77,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7039967",
+   "osm": [
+    "w7039967"
+   ],
+   "lat": 52.36766,
+   "lng": 4.97218,
+   "cell": "4_-1",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.85,
+   "rankNoFeedback": 51,
+   "rank": 55,
+   "crossingsN": 5
+  },
+  {
+   "at": [
+    4.95495,
+    52.40116
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Noord",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 50.6,
+   "dryM": 46,
+   "class": "inferred deck",
+   "saddleM": 0.81,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.17,
+    0.35
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.954999,
+      52.401128
+     ],
+     "s": 30.4,
+     "what": "(cycleway)",
+     "reliefAt": -1.93,
+     "underLevel": -2.22,
+     "saddleM": 0.29,
+     "drawnTop": 3.88,
+     "drawnLow": 3.88,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.95,
+     "streetLiftM": 6.09
+    },
+    {
+     "at": [
+      4.954909,
+      52.401184
+     ],
+     "s": 39.1,
+     "what": "(cycleway)",
+     "reliefAt": -1.12,
+     "underLevel": -1.93,
+     "saddleM": 0.81,
+     "drawnTop": 3.89,
+     "drawnLow": 3.89,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.66,
+     "streetLiftM": 5.82
+    },
+    {
+     "at": [
+      4.954955,
+      52.401156
+     ],
+     "s": 34.6,
+     "what": "(tertiary)",
+     "reliefAt": -1.74,
+     "underLevel": -2.29,
+     "saddleM": 0.55,
+     "drawnTop": 3.88,
+     "drawnLow": 3.88,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.02,
+     "streetLiftM": 6.17
+    }
+   ],
+   "defectM": 6.17,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w7041280",
+   "osm": [
+    "w7041280",
+    "w7041285"
+   ],
+   "lat": 52.40116,
+   "lng": 4.95495,
+   "cell": "3_3",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.79,
+   "rankNoFeedback": 52,
+   "rank": 56,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.90769,
+    52.42052
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Noord",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 33.9,
+   "dryM": 34,
+   "class": "inferred deck",
+   "saddleM": 1.13,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    1.59,
+    1.14
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.907694,
+      52.420519
+     ],
+     "s": 15.4,
+     "what": "(residential)",
+     "reliefAt": -1.24,
+     "underLevel": -2.37,
+     "saddleM": 1.13,
+     "drawnTop": 4.18,
+     "drawnLow": 4.18,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.98,
+     "streetLiftM": 6.55
+    }
+   ],
+   "defectM": 6.55,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7376548",
+   "osm": [
+    "w7376548"
+   ],
+   "lat": 52.42052,
+   "lng": 4.90769,
+   "cell": "0_5",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.76,
+   "rankNoFeedback": 53,
+   "rank": 57,
+   "crossingsN": 1
+  },
+  {
+   "at": [
+    4.8557,
+    52.40621
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-West",
+   "tag": "highway=motorway bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 69.9,
+   "dryM": 72,
+   "class": "inferred deck",
+   "saddleM": 1.3,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0.69
+   ],
+   "endLiftM": [
+    0.69,
+    -0.47
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.855696,
+      52.406209
+     ],
+     "s": 49.9,
+     "what": "Petroleumhavenweg (secondary)",
+     "reliefAt": 0.69,
+     "underLevel": 0.56,
+     "saddleM": 0.13,
+     "drawnTop": 6.07,
+     "drawnLow": 6.07,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.34,
+     "streetLiftM": 5.51
+    },
+    {
+     "at": [
+      4.855798,
+      52.406289
+     ],
+     "s": 61.2,
+     "what": "(cycleway)",
+     "reliefAt": 2.3,
+     "underLevel": 1,
+     "saddleM": 1.3,
+     "drawnTop": 6.1,
+     "drawnLow": 6.07,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 4.92,
+     "streetLiftM": 5.08
+    },
+    {
+     "at": [
+      4.855526,
+      52.406076
+     ],
+     "s": 31.2,
+     "what": "(rail)",
+     "reliefAt": 0.08,
+     "underLevel": null,
+     "saddleM": null,
+     "drawnTop": 6.05,
+     "drawnLow": 0.52,
+     "clearanceM": 5.53,
+     "intendedClearanceM": null,
+     "streetLiftM": null
+    }
+   ],
+   "defectM": 5.51,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w221205617",
+   "osm": [
+    "w221205617"
+   ],
+   "lat": 52.40621,
+   "lng": 4.8557,
+   "cell": "-4_4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.55,
+   "rankNoFeedback": 54,
+   "rank": 58,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.90779,
+    52.42069
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Noord",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 32.8,
+   "dryM": 32,
+   "class": "inferred deck",
+   "saddleM": 0.78,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0.07
+   ],
+   "endLiftM": [
+    1.58,
+    1.02
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.907786,
+      52.420686
+     ],
+     "s": 18.5,
+     "what": "(residential)",
+     "reliefAt": -1.53,
+     "underLevel": -2.31,
+     "saddleM": 0.78,
+     "drawnTop": 4.17,
+     "drawnLow": 4.17,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.92,
+     "streetLiftM": 6.49
+    }
+   ],
+   "defectM": 6.49,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7376551",
+   "osm": [
+    "w7376551"
+   ],
+   "lat": 52.42069,
+   "lng": 4.90779,
+   "cell": "0_5",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.53,
+   "rankNoFeedback": 55,
+   "rank": 59,
+   "crossingsN": 1
+  },
+  {
+   "at": [
+    4.95448,
+    52.27844
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 68.7,
+   "dryM": 46,
+   "class": "inferred deck",
+   "saddleM": 5.02,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.08,
+    0.04
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.954447,
+      52.278474
+     ],
+     "s": 63.1,
+     "what": "(bridleway)",
+     "reliefAt": 3.13,
+     "underLevel": -1.89,
+     "saddleM": 5.02,
+     "drawnTop": 3.85,
+     "drawnLow": 3.85,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.7,
+     "streetLiftM": 5.74
+    },
+    {
+     "at": [
+      4.954477,
+      52.278437
+     ],
+     "s": 58.4,
+     "what": "Holendrechterweg (unclassified)",
+     "reliefAt": 2.36,
+     "underLevel": -2.17,
+     "saddleM": 4.53,
+     "drawnTop": 3.85,
+     "drawnLow": 3.85,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.98,
+     "streetLiftM": 6.02
+    },
+    {
+     "at": [
+      4.954806,
+      52.278019
+     ],
+     "s": 7.2,
+     "what": "Voetangelweg (unclassified)",
+     "reliefAt": 2.96,
+     "underLevel": -1.05,
+     "saddleM": 4.01,
+     "drawnTop": 3.84,
+     "drawnLow": 3.84,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.86,
+     "streetLiftM": 4.89
+    }
+   ],
+   "defectM": 6.02,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w68353212",
+   "osm": [
+    "w68353212"
+   ],
+   "lat": 52.27844,
+   "lng": 4.95448,
+   "cell": "3_-11",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.52,
+   "rankNoFeedback": 56,
+   "rank": 60,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.8984,
+    52.42402
+   ],
+   "underMissing": 2,
+   "name": "Ringweg-Noord",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 75.4,
+   "dryM": 48,
+   "class": "inferred deck",
+   "saddleM": 2.17,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    1.46,
+    0.38
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.899022,
+      52.423868
+     ],
+     "s": 57.2,
+     "what": "(footway)",
+     "reliefAt": -0.92,
+     "underLevel": -2.42,
+     "saddleM": 1.5,
+     "drawnTop": 3.92,
+     "drawnLow": null,
+     "clearanceM": null,
+     "intendedClearanceM": 5.75,
+     "streetLiftM": null,
+     "underMissing": true
+    },
+    {
+     "at": [
+      4.898402,
+      52.424016
+     ],
+     "s": 12,
+     "what": "(track)",
+     "reliefAt": 0.26,
+     "underLevel": -1.91,
+     "saddleM": 2.17,
+     "drawnTop": 3.99,
+     "drawnLow": 3.99,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.16,
+     "streetLiftM": 5.91
+    },
+    {
+     "at": [
+      4.899095,
+      52.42385
+     ],
+     "s": 62.6,
+     "what": "Luyendijkje (cycleway)",
+     "reliefAt": -0.11,
+     "underLevel": -2.29,
+     "saddleM": 2.17,
+     "drawnTop": 3.92,
+     "drawnLow": null,
+     "clearanceM": null,
+     "intendedClearanceM": 5.63,
+     "streetLiftM": null,
+     "underMissing": true
+    }
+   ],
+   "defectM": 5.91,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7376771",
+   "osm": [
+    "w7376771"
+   ],
+   "lat": 52.42402,
+   "lng": 4.8984,
+   "cell": "-1_6",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.42,
+   "rankNoFeedback": 57,
+   "rank": 61,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.95383,
+    52.27833
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 69,
+   "dryM": 46,
+   "class": "inferred deck",
+   "saddleM": 3.77,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.27,
+    0.14
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.953798,
+      52.278374
+     ],
+     "s": 5.9,
+     "what": "(bridleway)",
+     "reliefAt": 2.08,
+     "underLevel": -1.69,
+     "saddleM": 3.77,
+     "drawnTop": 3.83,
+     "drawnLow": 3.83,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.52,
+     "streetLiftM": 5.52
+    },
+    {
+     "at": [
+      4.954158,
+      52.27792
+     ],
+     "s": 61.8,
+     "what": "Voetangelweg (unclassified)",
+     "reliefAt": 2.52,
+     "underLevel": -1,
+     "saddleM": 3.52,
+     "drawnTop": 3.83,
+     "drawnLow": 3.83,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.84,
+     "streetLiftM": 4.83
+    },
+    {
+     "at": [
+      4.95383,
+      52.278334
+     ],
+     "s": 10.8,
+     "what": "Holendrechterweg (unclassified)",
+     "reliefAt": 0.82,
+     "underLevel": -2.12,
+     "saddleM": 2.94,
+     "drawnTop": 3.83,
+     "drawnLow": 3.83,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.95,
+     "streetLiftM": 5.95
+    }
+   ],
+   "defectM": 5.95,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7050532",
+   "osm": [
+    "w7050532"
+   ],
+   "lat": 52.27833,
+   "lng": 4.95383,
+   "cell": "3_-11",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.4,
+   "rankNoFeedback": 58,
+   "rank": 62,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.95387,
+    52.27788
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=cycleway layer=1",
+   "carries": "cycle",
+   "lengthM": 68.2,
+   "dryM": 46,
+   "class": "inferred deck",
+   "saddleM": 1.43,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    1.12,
+    0
+   ],
+   "endLiftM": [
+    -0.22,
+    1.14
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.953872,
+      52.277879
+     ],
+     "s": 60.8,
+     "what": "Voetangelweg (unclassified)",
+     "reliefAt": -0.55,
+     "underLevel": -1.98,
+     "saddleM": 1.43,
+     "drawnTop": 3.84,
+     "drawnLow": 3.84,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.16,
+     "streetLiftM": 5.82
+    },
+    {
+     "at": [
+      4.953542,
+      52.278289
+     ],
+     "s": 10.3,
+     "what": "Holendrechterweg (unclassified)",
+     "reliefAt": -1.49,
+     "underLevel": -1.44,
+     "saddleM": -0.05,
+     "drawnTop": 3.84,
+     "drawnLow": 3.84,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.39,
+     "streetLiftM": 5.28
+    },
+    {
+     "at": [
+      4.953508,
+      52.27833
+     ],
+     "s": 5.1,
+     "what": "(bridleway)",
+     "reliefAt": -0.77,
+     "underLevel": -1.23,
+     "saddleM": 0.46,
+     "drawnTop": 3.84,
+     "drawnLow": -0.7,
+     "clearanceM": 4.53,
+     "intendedClearanceM": 4.15,
+     "streetLiftM": 0.53
+    }
+   ],
+   "defectM": 5.82,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w9533423",
+   "osm": [
+    "w9533423"
+   ],
+   "lat": 52.27788,
+   "lng": 4.95387,
+   "cell": "3_-11",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 10.17,
+   "rankNoFeedback": 59,
+   "rank": 63,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.84217,
+    52.34591
+   ],
+   "underMissing": 0,
+   "name": "Henk Sneevlietweg",
+   "tag": "highway=secondary layer=1",
+   "carries": "road",
+   "lengthM": 33.4,
+   "dryM": 36,
+   "class": "not a deck",
+   "saddleM": 4.5,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    -0.04,
+    -0.06
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.842174,
+      52.345908
+     ],
+     "s": 9.1,
+     "what": "(footway)",
+     "reliefAt": 3.72,
+     "underLevel": -0.78,
+     "saddleM": 4.5,
+     "drawnTop": 3.53,
+     "drawnLow": 3.53,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.36,
+     "streetLiftM": 4.32
+    },
+    {
+     "at": [
+      4.84197,
+      52.345922
+     ],
+     "s": 23,
+     "what": "(footway)",
+     "reliefAt": 2.97,
+     "underLevel": -0.72,
+     "saddleM": 3.69,
+     "drawnTop": 2.7,
+     "drawnLow": 2.7,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.66,
+     "streetLiftM": 3.42
+    },
+    {
+     "at": [
+      4.842091,
+      52.345914
+     ],
+     "s": 14.7,
+     "what": "Naaldwijkstraat (unclassified)",
+     "reliefAt": -0.05,
+     "underLevel": -0.97,
+     "saddleM": 0.92,
+     "drawnTop": 0.14,
+     "drawnLow": 0.14,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.69,
+     "streetLiftM": 1.11
+    }
+   ],
+   "defectM": 4.5,
+   "defectBy": "saddle",
+   "members": 1,
+   "id": "road:w32011117",
+   "osm": [
+    "w32011117"
+   ],
+   "lat": 52.34591,
+   "lng": 4.84217,
+   "cell": "-4_-3",
+   "gebiedShare": 0.34,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.34,
+   "score": 10.06,
+   "rankNoFeedback": 60,
+   "rank": 64,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.9366,
+    52.40557
+   ],
+   "underMissing": 0,
+   "name": "Nieuwe Leeuwarderweg",
+   "tag": "highway=primary bridge=viaduct layer=1",
+   "carries": "road",
+   "lengthM": 41.8,
+   "dryM": 36,
+   "class": "inferred deck",
+   "saddleM": 0.54,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.77,
+    0.41
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.936429,
+      52.405457
+     ],
+     "s": 31.5,
+     "what": "(path)",
+     "reliefAt": -2.9,
+     "underLevel": -3.44,
+     "saddleM": 0.54,
+     "drawnTop": 1.9,
+     "drawnLow": 1.9,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.24,
+     "streetLiftM": 5.34
+    },
+    {
+     "at": [
+      4.936598,
+      52.405575
+     ],
+     "s": 14.1,
+     "what": "(cycleway)",
+     "reliefAt": -3.61,
+     "underLevel": -4.01,
+     "saddleM": 0.4,
+     "drawnTop": 1.92,
+     "drawnLow": 1.9,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 5.78,
+     "streetLiftM": 5.91
+    }
+   ],
+   "defectM": 5.91,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w476962237",
+   "osm": [
+    "w476962237"
+   ],
+   "lat": 52.40557,
+   "lng": 4.9366,
+   "cell": "2_3",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 9.83,
+   "rankNoFeedback": 61,
+   "rank": 65,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.93063,
+    52.36045
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 21.3,
+   "dryM": 24,
+   "class": "inferred deck",
+   "saddleM": 3.28,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.47,
+    0.49
+   ],
+   "clearanceM": 5.74,
+   "crossings": [
+    {
+     "at": [
+      4.930626,
+      52.360447
+     ],
+     "s": 7.2,
+     "what": "Oosterspoorplein (residential)",
+     "reliefAt": 3.41,
+     "underLevel": 0.13,
+     "saddleM": 3.28,
+     "drawnTop": 4.72,
+     "drawnLow": -1.02,
+     "clearanceM": 5.74,
+     "intendedClearanceM": 4.24,
+     "streetLiftM": -1.15
+    }
+   ],
+   "defectM": 3.28,
+   "defectBy": "saddle",
+   "members": 1,
+   "id": "rail:2_-2@2083,-1051",
+   "osm": [],
+   "lat": 52.36045,
+   "lng": 4.93063,
+   "cell": "2_-2",
+   "gebiedShare": 0.94,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.94,
+   "score": 9.73,
+   "rankNoFeedback": 62,
+   "rank": 66,
+   "crossingsN": 1
+  },
+  {
+   "at": [
+    4.92144,
+    52.37578
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 18,
+   "dryM": 22,
+   "class": "not a deck",
+   "saddleM": 3.75,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    3.72,
+    3.67
+   ],
+   "endLiftM": [
+    -4.83,
+    -4.8
+   ],
+   "clearanceM": 0.31,
+   "crossings": [
+    {
+     "at": [
+      4.921439,
+      52.37578
+     ],
+     "s": 6,
+     "what": "Kattenburgerstraat (secondary)",
+     "reliefAt": 4.13,
+     "underLevel": 0.38,
+     "saddleM": 3.75,
+     "drawnTop": -0.08,
+     "drawnLow": -0.39,
+     "clearanceM": 0.31,
+     "intendedClearanceM": 4.45,
+     "streetLiftM": -0.77
+    },
+    {
+     "at": [
+      4.921503,
+      52.37577
+     ],
+     "s": 10.5,
+     "what": "Kattenburgerstraat (secondary)",
+     "reliefAt": 4.04,
+     "underLevel": 0.7,
+     "saddleM": 3.33,
+     "drawnTop": -0.07,
+     "drawnLow": -0.39,
+     "clearanceM": 0.32,
+     "intendedClearanceM": 4.12,
+     "streetLiftM": -1.09
+    }
+   ],
+   "defectM": 3.75,
+   "defectBy": "saddle",
+   "members": 4,
+   "id": "rail:1_0@1457,626",
+   "osm": [],
+   "lat": 52.37578,
+   "lng": 4.92144,
+   "cell": "1_0",
+   "gebiedShare": 0.42,
+   "rideNotes": 3,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.72,
+   "score": 9.7,
+   "rankNoFeedback": 63,
+   "rank": 67,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.86831,
+    52.3392
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Zuid",
+   "tag": "highway=motorway bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 68,
+   "dryM": 72,
+   "class": "registered",
+   "registeredBy": "parnassusweg-ring-decks",
+   "saddleM": 0.8,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    null,
+    0.04
+   ],
+   "endLiftM": [
+    null,
+    1.46
+   ],
+   "clearanceM": 0.03,
+   "crossings": [
+    {
+     "at": [
+      4.86894,
+      52.33923
+     ],
+     "s": 10.1,
+     "what": "Parnassusweg (footway)",
+     "reliefAt": -0.41,
+     "underLevel": -0.87,
+     "saddleM": 0.45,
+     "drawnTop": 2.22,
+     "drawnLow": 2.19,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 2.6,
+     "streetLiftM": 3.06
+    },
+    {
+     "at": [
+      4.868474,
+      52.339209
+     ],
+     "s": 41.9,
+     "what": "Parnassusweg (secondary)",
+     "reliefAt": -1.13,
+     "underLevel": -1.27,
+     "saddleM": 0.14,
+     "drawnTop": 3.42,
+     "drawnLow": 3.39,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 4.31,
+     "streetLiftM": 4.66
+    },
+    {
+     "at": [
+      4.868703,
+      52.33922
+     ],
+     "s": 26.3,
+     "what": "Parnassusweg (secondary)",
+     "reliefAt": -1.19,
+     "underLevel": -1.26,
+     "saddleM": 0.08,
+     "drawnTop": 2.83,
+     "drawnLow": 2.8,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 3.66,
+     "streetLiftM": 4.07
+    },
+    {
+     "at": [
+      4.868829,
+      52.339225
+     ],
+     "s": 17.8,
+     "what": "(service)",
+     "reliefAt": -0.98,
+     "underLevel": -1.07,
+     "saddleM": 0.09,
+     "drawnTop": 2.51,
+     "drawnLow": 2.48,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 3.11,
+     "streetLiftM": 3.55
+    }
+   ],
+   "defectM": 5.02,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7374867",
+   "osm": [
+    "w7374867"
+   ],
+   "lat": 52.3392,
+   "lng": 4.86831,
+   "cell": "-3_-4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 9.61,
+   "rankNoFeedback": 64,
+   "rank": 68,
+   "crossingsN": 7
+  },
+  {
+   "at": [
+    4.85364,
+    52.33745
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Zuid",
+   "tag": "highway=busway layer=1",
+   "carries": "road",
+   "lengthM": 20.5,
+   "dryM": 24,
+   "class": "registered",
+   "registeredBy": "piet-kranenbergpad-ring-decks",
+   "saddleM": 0.89,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.06,
+    0
+   ],
+   "endLiftM": [
+    2.09,
+    2.22
+   ],
+   "clearanceM": 0.03,
+   "crossings": [
+    {
+     "at": [
+      4.85376,
+      52.337454
+     ],
+     "s": 15,
+     "what": "(footway)",
+     "reliefAt": 0.42,
+     "underLevel": -0.46,
+     "saddleM": 0.89,
+     "drawnTop": 5.15,
+     "drawnLow": 5.12,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 4.8,
+     "streetLiftM": 5.58
+    },
+    {
+     "at": [
+      4.853638,
+      52.337446
+     ],
+     "s": 6.7,
+     "what": "(cycleway)",
+     "reliefAt": -0.14,
+     "underLevel": -0.66,
+     "saddleM": 0.53,
+     "drawnTop": 5.2,
+     "drawnLow": 5.14,
+     "clearanceM": 0.06,
+     "intendedClearanceM": 5.15,
+     "streetLiftM": 5.81
+    },
+    {
+     "at": [
+      4.853692,
+      52.33745
+     ],
+     "s": 10.4,
+     "what": "(rail)",
+     "reliefAt": -0.45,
+     "underLevel": -0.69,
+     "saddleM": 0.25,
+     "drawnTop": 5.16,
+     "drawnLow": 0.03,
+     "clearanceM": 5.13,
+     "intendedClearanceM": 5.11,
+     "streetLiftM": 0.72
+    }
+   ],
+   "defectM": 5.81,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w1523586522",
+   "osm": [
+    "w30985188",
+    "w1523586522"
+   ],
+   "lat": 52.33745,
+   "lng": 4.85364,
+   "cell": "-4_-4",
+   "gebiedShare": 0.06,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.06,
+   "score": 9.47,
+   "rankNoFeedback": 65,
+   "rank": 69,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.87048,
+    52.3393
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Zuid",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 96.8,
+   "dryM": 100,
+   "class": "not a deck",
+   "saddleM": 4.55,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    null,
+    null
+   ],
+   "endLiftM": [
+    null,
+    null
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 4.55,
+   "defectBy": "saddle",
+   "members": 1,
+   "id": "road:w1549883472",
+   "osm": [
+    "w1549883472"
+   ],
+   "lat": 52.3393,
+   "lng": 4.87048,
+   "cell": "-3_-4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 9.29,
+   "rankNoFeedback": 66,
+   "rank": 70,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.88936,
+    52.38146
+   ],
+   "underMissing": 0,
+   "name": "Eenhoornsluis",
+   "tag": "highway=unclassified layer=1",
+   "carries": "road",
+   "lengthM": 16.6,
+   "dryM": 14,
+   "class": "not a deck",
+   "saddleM": 1.48,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.07,
+    0.01
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 1.48,
+   "defectBy": "saddle",
+   "members": 1,
+   "id": "road:w38300141",
+   "osm": [
+    "w38300141"
+   ],
+   "lat": 52.38146,
+   "lng": 4.88936,
+   "cell": "-1_1",
+   "gebiedShare": 1,
+   "rideNotes": 30,
+   "feedback": [
+    "haarlemmer-houttuinen-rail-viaduct"
+   ],
+   "notes": [
+    "ceee65cd",
+    "895cd86f",
+    "8dcca1ef",
+    "eae7797a",
+    "d78b9d53",
+    "b5131096",
+    "9a94f2dd",
+    "76b10d46",
+    "1ac67000",
+    "2726e964"
+   ],
+   "priority": 4.5,
+   "score": 9.19,
+   "rankNoFeedback": 136,
+   "rank": 71,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.87682,
+    52.36059
+   ],
+   "underMissing": 0,
+   "name": "Vondelbrug",
+   "tag": "highway=busway bridge=viaduct layer=1",
+   "carries": "road",
+   "lengthM": 25.2,
+   "dryM": 28,
+   "class": "inferred deck",
+   "saddleM": 1.94,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.9,
+    2.08
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.876816,
+      52.36059
+     ],
+     "s": 3.5,
+     "what": "(footway)",
+     "reliefAt": -1.3,
+     "underLevel": -3.23,
+     "saddleM": 1.94,
+     "drawnTop": 0.23,
+     "drawnLow": -3.28,
+     "clearanceM": 3.51,
+     "intendedClearanceM": 2.95,
+     "streetLiftM": -0.04
+    },
+    {
+     "at": [
+      4.876869,
+      52.360513
+     ],
+     "s": 12.8,
+     "what": "Vondelpark (pedestrian)",
+     "reliefAt": -2.01,
+     "underLevel": -3.31,
+     "saddleM": 1.3,
+     "drawnTop": 0.22,
+     "drawnLow": -3.28,
+     "clearanceM": 3.5,
+     "intendedClearanceM": 2.44,
+     "streetLiftM": 0.03
+    },
+    {
+     "at": [
+      4.876925,
+      52.360431
+     ],
+     "s": 22.6,
+     "what": "(footway)",
+     "reliefAt": -2.06,
+     "underLevel": -3.25,
+     "saddleM": 1.18,
+     "drawnTop": 0.17,
+     "drawnLow": 0.17,
+     "clearanceM": 0,
+     "intendedClearanceM": 1.74,
+     "streetLiftM": 3.41
+    }
+   ],
+   "defectM": 1.94,
+   "defectBy": "saddle",
+   "members": 3,
+   "id": "road:w58301764",
+   "osm": [
+    "w58301764",
+    "w58301783",
+    "w742226136"
+   ],
+   "lat": 52.36059,
+   "lng": 4.87682,
+   "cell": "-2_-2",
+   "gebiedShare": 1,
+   "rideNotes": 11,
+   "feedback": [],
+   "notes": [],
+   "priority": 3,
+   "score": 9.19,
+   "rankNoFeedback": 67,
+   "rank": 72,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.94535,
+    52.32679
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 26,
+   "dryM": 30,
+   "class": "inferred deck",
+   "saddleM": 2.74,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    5.7,
+    1.07
+   ],
+   "endLiftM": [
+    -5.36,
+    0.01
+   ],
+   "clearanceM": 1.27,
+   "crossings": [
+    {
+     "at": [
+      4.945416,
+      52.326817
+     ],
+     "s": 5.4,
+     "what": "(cycleway)",
+     "reliefAt": 1.1,
+     "underLevel": -1.63,
+     "saddleM": 2.74,
+     "drawnTop": -0.33,
+     "drawnLow": -1.6,
+     "clearanceM": 1.27,
+     "intendedClearanceM": 6.39,
+     "streetLiftM": 0.03
+    }
+   ],
+   "defectM": 5.7,
+   "defectBy": "end step",
+   "members": 7,
+   "id": "rail:3_-5@3106,-4794",
+   "osm": [],
+   "lat": 52.32679,
+   "lng": 4.94535,
+   "cell": "3_-5",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 9.13,
+   "rankNoFeedback": 68,
+   "rank": 73,
+   "crossingsN": 1
+  },
+  {
+   "at": [
+    4.87052,
+    52.31609
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=cycleway layer=1",
+   "carries": "cycle",
+   "lengthM": 21,
+   "dryM": 40,
+   "class": "not a deck",
+   "saddleM": 2.61,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    null,
+    0
+   ],
+   "endLiftM": [
+    null,
+    0.95
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.870576,
+      52.316095
+     ],
+     "s": 6.3,
+     "what": "(tram)",
+     "reliefAt": -7.27,
+     "underLevel": -9.87,
+     "saddleM": 2.61,
+     "drawnTop": null,
+     "drawnLow": null,
+     "clearanceM": null,
+     "intendedClearanceM": 5.41,
+     "streetLiftM": null
+    },
+    {
+     "at": [
+      4.870517,
+      52.316085
+     ],
+     "s": 10.5,
+     "what": "(footway)",
+     "reliefAt": -8.38,
+     "underLevel": -9.78,
+     "saddleM": 1.4,
+     "drawnTop": -4.43,
+     "drawnLow": -4.43,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.28,
+     "streetLiftM": 5.35
+    },
+    {
+     "at": [
+      4.870452,
+      52.316073
+     ],
+     "s": 15.1,
+     "what": "(tram)",
+     "reliefAt": -8.22,
+     "underLevel": -9.91,
+     "saddleM": 1.69,
+     "drawnTop": -4.48,
+     "drawnLow": -8.15,
+     "clearanceM": 3.67,
+     "intendedClearanceM": 5.36,
+     "streetLiftM": 1.76
+    }
+   ],
+   "defectM": 5.35,
+   "defectBy": "street under lifted or missing",
+   "members": 4,
+   "id": "road:w730038904",
+   "osm": [
+    "w779716247",
+    "w817862521",
+    "w730038904",
+    "w730038905"
+   ],
+   "lat": 52.31609,
+   "lng": 4.87052,
+   "cell": "-3_-7",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 9.09,
+   "rankNoFeedback": 69,
+   "rank": 74,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.75609,
+    52.34386
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 53.7,
+   "dryM": 44,
+   "class": "inferred deck",
+   "saddleM": 1.3,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    null,
+    0
+   ],
+   "endLiftM": [
+    null,
+    0.79
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.756068,
+      52.343953
+     ],
+     "s": 43.6,
+     "what": "Schipholweg (cycleway)",
+     "reliefAt": -4.8,
+     "underLevel": -6.1,
+     "saddleM": 1.3,
+     "drawnTop": -2.09,
+     "drawnLow": -2.09,
+     "clearanceM": 0,
+     "intendedClearanceM": 3.63,
+     "streetLiftM": 4.01
+    },
+    {
+     "at": [
+      4.756087,
+      52.343858
+     ],
+     "s": 33.1,
+     "what": "Schipholweg (secondary)",
+     "reliefAt": -6.16,
+     "underLevel": -7.39,
+     "saddleM": 1.22,
+     "drawnTop": -2.17,
+     "drawnLow": -2.17,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.76,
+     "streetLiftM": 5.22
+    }
+   ],
+   "defectM": 5.22,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w424265004",
+   "osm": [
+    "w424265004"
+   ],
+   "lat": 52.34386,
+   "lng": 4.75609,
+   "cell": "-10_-3",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 9.04,
+   "rankNoFeedback": 70,
+   "rank": 75,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.91976,
+    52.3893
+   ],
+   "underMissing": 0,
+   "name": "Johan van Hasseltweg",
+   "tag": "highway=secondary layer=1",
+   "carries": "road",
+   "lengthM": 60.5,
+   "dryM": 94,
+   "class": "inferred deck",
+   "saddleM": 3.07,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.05,
+    0.82
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.919776,
+      52.389289
+     ],
+     "s": 54,
+     "what": "(trunk_link)",
+     "reliefAt": -1.41,
+     "underLevel": -4.48,
+     "saddleM": 3.07,
+     "drawnTop": -0.03,
+     "drawnLow": -0.03,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.05,
+     "streetLiftM": 4.46
+    },
+    {
+     "at": [
+      4.919757,
+      52.389299
+     ],
+     "s": 52.4,
+     "what": "Nieuwe Leeuwarderweg (trunk)",
+     "reliefAt": -1.52,
+     "underLevel": -4.52,
+     "saddleM": 3,
+     "drawnTop": -0.04,
+     "drawnLow": -0.04,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.08,
+     "streetLiftM": 4.48
+    },
+    {
+     "at": [
+      4.919402,
+      52.389435
+     ],
+     "s": 23.8,
+     "what": "(subway)",
+     "reliefAt": -1.82,
+     "underLevel": -4.36,
+     "saddleM": 2.54,
+     "drawnTop": -0.21,
+     "drawnLow": -1.36,
+     "clearanceM": 1.15,
+     "intendedClearanceM": 3.94,
+     "streetLiftM": 3
+    },
+    {
+     "at": [
+      4.919609,
+      52.389366
+     ],
+     "s": 39.8,
+     "what": "(subway)",
+     "reliefAt": -2.04,
+     "underLevel": -3.99,
+     "saddleM": 1.95,
+     "drawnTop": -0.11,
+     "drawnLow": -1.65,
+     "clearanceM": 1.53,
+     "intendedClearanceM": 3.56,
+     "streetLiftM": 2.34
+    }
+   ],
+   "defectM": 4.48,
+   "defectBy": "street under lifted or missing",
+   "members": 13,
+   "id": "road:w1217522733",
+   "osm": [
+    "w474659913",
+    "w474659915",
+    "w604753315",
+    "w604753341",
+    "w604753320",
+    "w891804675",
+    "w604753323",
+    "w1217522740",
+    "w891804674",
+    "w604753332",
+    "w1217522737",
+    "w1217522736",
+    "w604753342",
+    "w604753343",
+    "w604753345",
+    "w1217522733",
+    "w1217522734",
+    "w1217522738",
+    "w1320806632",
+    "w1224533060"
+   ],
+   "lat": 52.3893,
+   "lng": 4.91976,
+   "cell": "1_2",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 9.04,
+   "rankNoFeedback": 71,
+   "rank": 76,
+   "crossingsN": 5
+  },
+  {
+   "at": [
+    4.93087,
+    52.32931
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=subway",
+   "carries": "metro",
+   "lengthM": 61.9,
+   "dryM": 66,
+   "class": "inferred deck",
+   "saddleM": 2.43,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    4.69
+   ],
+   "endLiftM": [
+    2.89,
+    -5.9
+   ],
+   "clearanceM": 0.82,
+   "crossings": [
+    {
+     "at": [
+      4.9309,
+      52.329276
+     ],
+     "s": 57.2,
+     "what": "Van der Madeweg (cycleway)",
+     "reliefAt": 2.27,
+     "underLevel": -0.16,
+     "saddleM": 2.43,
+     "drawnTop": -0.59,
+     "drawnLow": -1.41,
+     "clearanceM": 0.82,
+     "intendedClearanceM": 5.37,
+     "streetLiftM": -1.24
+    },
+    {
+     "at": [
+      4.931044,
+      52.329119
+     ],
+     "s": 37.2,
+     "what": "Van der Madeweg (secondary)",
+     "reliefAt": -0.63,
+     "underLevel": -0.67,
+     "saddleM": 0.04,
+     "drawnTop": 1.57,
+     "drawnLow": -0.63,
+     "clearanceM": 2.2,
+     "intendedClearanceM": 5.49,
+     "streetLiftM": 0.04
+    },
+    {
+     "at": [
+      4.931242,
+      52.328901
+     ],
+     "s": 9.7,
+     "what": "Van der Madeweg (cycleway)",
+     "reliefAt": -1.11,
+     "underLevel": -1.27,
+     "saddleM": 0.16,
+     "drawnTop": 4.54,
+     "drawnLow": -1.1,
+     "clearanceM": 5.64,
+     "intendedClearanceM": 5.57,
+     "streetLiftM": 0.17
+    },
+    {
+     "at": [
+      4.931199,
+      52.328948
+     ],
+     "s": 15.6,
+     "what": "(footway)",
+     "reliefAt": -1.27,
+     "underLevel": -1.23,
+     "saddleM": -0.04,
+     "drawnTop": 3.9,
+     "drawnLow": -1.27,
+     "clearanceM": 5.17,
+     "intendedClearanceM": 5.65,
+     "streetLiftM": -0.04
+    }
+   ],
+   "defectM": 4.69,
+   "defectBy": "end step",
+   "members": 8,
+   "id": "rail:2_-5@2102,-4530",
+   "osm": [],
+   "lat": 52.32931,
+   "lng": 4.93087,
+   "cell": "2_-5",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 8.82,
+   "rankNoFeedback": 72,
+   "rank": 77,
+   "crossingsN": 5
+  },
+  {
+   "at": [
+    5.02708,
+    52.30261
+   ],
+   "underMissing": 0,
+   "name": "Gooilandseweg",
+   "tag": "highway=primary layer=2",
+   "carries": "road",
+   "lengthM": 17.3,
+   "dryM": 20,
+   "class": "not a deck",
+   "saddleM": 5.8,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    -0.02,
+    0.03
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 5.8,
+   "defectBy": "saddle",
+   "members": 3,
+   "id": "road:w32039310",
+   "osm": [
+    "w7038521",
+    "w32039310",
+    "w689337751"
+   ],
+   "lat": 52.30261,
+   "lng": 5.02708,
+   "cell": "8_-8",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 8.57,
+   "rankNoFeedback": 73,
+   "rank": 78,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    5.00688,
+    52.32471
+   ],
+   "underMissing": 0,
+   "name": "Gaasperdammerweg",
+   "tag": "highway=motorway_link bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 40.7,
+   "dryM": 30,
+   "class": "inferred deck",
+   "saddleM": 0.16,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0.47
+   ],
+   "endLiftM": [
+    2.23,
+    1.92
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      5.006868,
+      52.324682
+     ],
+     "s": 20,
+     "what": "(bridleway)",
+     "reliefAt": -3.18,
+     "underLevel": -3.32,
+     "saddleM": 0.14,
+     "drawnTop": 1.97,
+     "drawnLow": 1.97,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.38,
+     "streetLiftM": 5.28
+    },
+    {
+     "at": [
+      5.006879,
+      52.324705
+     ],
+     "s": 22.7,
+     "what": "Driemondtunnel (cycleway)",
+     "reliefAt": -3.15,
+     "underLevel": -3.31,
+     "saddleM": 0.16,
+     "drawnTop": 2.03,
+     "drawnLow": 2.03,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.49,
+     "streetLiftM": 5.34
+    }
+   ],
+   "defectM": 5.34,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w422941563",
+   "osm": [
+    "w422941563"
+   ],
+   "lat": 52.32471,
+   "lng": 5.00688,
+   "cell": "7_-6",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 8.56,
+   "rankNoFeedback": 74,
+   "rank": 79,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.9042,
+    52.37731
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 63.1,
+   "dryM": 40,
+   "class": "inferred deck",
+   "saddleM": 0.57,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    1.84
+   ],
+   "endLiftM": [
+    2.47,
+    4.69
+   ],
+   "clearanceM": 7.05,
+   "crossings": [
+    {
+     "at": [
+      4.903574,
+      52.377531
+     ],
+     "s": 13.8,
+     "what": "(tram)",
+     "reliefAt": 1.7,
+     "underLevel": 1.13,
+     "saddleM": 0.57,
+     "drawnTop": 6.82,
+     "drawnLow": -0.89,
+     "clearanceM": 7.71,
+     "intendedClearanceM": 3.47,
+     "streetLiftM": -2.02
+    },
+    {
+     "at": [
+      4.903501,
+      52.377558
+     ],
+     "s": 8,
+     "what": "(busway)",
+     "reliefAt": 2.18,
+     "underLevel": 1.63,
+     "saddleM": 0.55,
+     "drawnTop": 6.82,
+     "drawnLow": -0.89,
+     "clearanceM": 7.71,
+     "intendedClearanceM": 3.03,
+     "streetLiftM": -2.52
+    },
+    {
+     "at": [
+      4.904138,
+      52.377327
+     ],
+     "s": 58.2,
+     "what": "Oostertoegang (cycleway)",
+     "reliefAt": -0.28,
+     "underLevel": -0.51,
+     "saddleM": 0.23,
+     "drawnTop": 6.82,
+     "drawnLow": -0.23,
+     "clearanceM": 7.05,
+     "intendedClearanceM": 4.66,
+     "streetLiftM": 0.27
+    },
+    {
+     "at": [
+      4.904057,
+      52.377355
+     ],
+     "s": 51.9,
+     "what": "Oostertoegang (secondary)",
+     "reliefAt": -0.68,
+     "underLevel": -0.69,
+     "saddleM": 0.02,
+     "drawnTop": 6.82,
+     "drawnLow": -0.64,
+     "clearanceM": 7.46,
+     "intendedClearanceM": 4.91,
+     "streetLiftM": 0.05
+    }
+   ],
+   "defectM": 1.84,
+   "defectBy": "end step",
+   "members": 10,
+   "id": "rail:0_0@255,860",
+   "osm": [],
+   "lat": 52.37731,
+   "lng": 4.9042,
+   "cell": "0_0",
+   "gebiedShare": 1,
+   "rideNotes": 7,
+   "feedback": [],
+   "notes": [],
+   "priority": 2.7,
+   "score": 8.44,
+   "rankNoFeedback": 75,
+   "rank": 80,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.84461,
+    52.38922
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-West",
+   "tag": "highway=motorway_link bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 90.9,
+   "dryM": 96,
+   "class": "registered",
+   "registeredBy": "a10-changiweg-over-rail",
+   "saddleM": 1.36,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    null,
+    0.03
+   ],
+   "endLiftM": [
+    null,
+    0.1
+   ],
+   "clearanceM": 0.03,
+   "crossings": [
+    {
+     "at": [
+      4.84461,
+      52.389217
+     ],
+     "s": 51.5,
+     "what": "(rail)",
+     "reliefAt": 0.12,
+     "underLevel": -0.54,
+     "saddleM": 0.66,
+     "drawnTop": 0.56,
+     "drawnLow": 0.5,
+     "clearanceM": 0.06,
+     "intendedClearanceM": 3.26,
+     "streetLiftM": 1.03
+    },
+    {
+     "at": [
+      4.844595,
+      52.38917
+     ],
+     "s": 46.3,
+     "what": "(rail)",
+     "reliefAt": 0.08,
+     "underLevel": -0.53,
+     "saddleM": 0.61,
+     "drawnTop": 0.74,
+     "drawnLow": 0.42,
+     "clearanceM": 0.32,
+     "intendedClearanceM": 3.19,
+     "streetLiftM": 0.95
+    },
+    {
+     "at": [
+      4.844574,
+      52.389102
+     ],
+     "s": 38.5,
+     "what": "(rail)",
+     "reliefAt": 0.11,
+     "underLevel": -0.6,
+     "saddleM": 0.72,
+     "drawnTop": 1,
+     "drawnLow": 0.44,
+     "clearanceM": 0.56,
+     "intendedClearanceM": 3.18,
+     "streetLiftM": 1.04
+    },
+    {
+     "at": [
+      4.844559,
+      52.389052
+     ],
+     "s": 33,
+     "what": "(rail)",
+     "reliefAt": 0.19,
+     "underLevel": -0.62,
+     "saddleM": 0.82,
+     "drawnTop": 1.19,
+     "drawnLow": 0.54,
+     "clearanceM": 0.65,
+     "intendedClearanceM": 3.14,
+     "streetLiftM": 1.16
+    }
+   ],
+   "defectM": 2.44,
+   "defectBy": "clearance",
+   "members": 6,
+   "id": "road:w1333532314",
+   "osm": [
+    "w38249624",
+    "w75919456",
+    "w491592278",
+    "w75919461",
+    "w75919468",
+    "w1333532314",
+    "w75919470",
+    "w491592281"
+   ],
+   "lat": 52.38922,
+   "lng": 4.84461,
+   "cell": "-4_2",
+   "gebiedShare": 0.5,
+   "rideNotes": 2,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.7,
+   "score": 8.4,
+   "rankNoFeedback": 76,
+   "rank": 81,
+   "crossingsN": 10
+  },
+  {
+   "at": [
+    4.97057,
+    52.34855
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 81.6,
+   "dryM": 56,
+   "class": "inferred deck",
+   "saddleM": 2.93,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.04,
+    0.04
+   ],
+   "endLiftM": [
+    -0.1,
+    -0.07
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.970569,
+      52.348549
+     ],
+     "s": 71.4,
+     "what": "(footway)",
+     "reliefAt": 0.68,
+     "underLevel": -2.26,
+     "saddleM": 2.93,
+     "drawnTop": 2.31,
+     "drawnLow": 2.31,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.37,
+     "streetLiftM": 4.57
+    },
+    {
+     "at": [
+      4.971,
+      52.348387
+     ],
+     "s": 37.1,
+     "what": "Ouddiemerlaan (secondary)",
+     "reliefAt": -2.4,
+     "underLevel": -2.29,
+     "saddleM": -0.11,
+     "drawnTop": 0.6,
+     "drawnLow": 0.6,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.4,
+     "streetLiftM": 2.89
+    },
+    {
+     "at": [
+      4.970917,
+      52.348418
+     ],
+     "s": 43.7,
+     "what": "Ouddiemerlaan (secondary)",
+     "reliefAt": -2.45,
+     "underLevel": -2.15,
+     "saddleM": -0.3,
+     "drawnTop": 0.93,
+     "drawnLow": 0.93,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.26,
+     "streetLiftM": 3.08
+    },
+    {
+     "at": [
+      4.970865,
+      52.348438
+     ],
+     "s": 47.8,
+     "what": "Ouddiemerlaan (cycleway)",
+     "reliefAt": -2.32,
+     "underLevel": -2.19,
+     "saddleM": -0.13,
+     "drawnTop": 1.16,
+     "drawnLow": 1.14,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 5.3,
+     "streetLiftM": 3.32
+    }
+   ],
+   "defectM": 4.57,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7040586",
+   "osm": [
+    "w7040586"
+   ],
+   "lat": 52.34855,
+   "lng": 4.97057,
+   "cell": "4_-3",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 8.32,
+   "rankNoFeedback": 77,
+   "rank": 82,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.88164,
+    52.38657
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 46,
+   "dryM": 50,
+   "class": "inferred deck",
+   "saddleM": 1.11,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    3.47,
+    3.4
+   ],
+   "clearanceM": 3.62,
+   "crossings": [
+    {
+     "at": [
+      4.881643,
+      52.38657
+     ],
+     "s": 42.8,
+     "what": "Westerpark (cycleway)",
+     "reliefAt": 1.4,
+     "underLevel": 0.29,
+     "saddleM": 1.11,
+     "drawnTop": 5.16,
+     "drawnLow": 1.53,
+     "clearanceM": 3.62,
+     "intendedClearanceM": 1.94,
+     "streetLiftM": 1.24
+    },
+    {
+     "at": [
+      4.881648,
+      52.38656
+     ],
+     "s": 3.3,
+     "what": "Westerpark (cycleway)",
+     "reliefAt": 1.38,
+     "underLevel": 0.4,
+     "saddleM": 0.99,
+     "drawnTop": 5.16,
+     "drawnLow": 1.42,
+     "clearanceM": 3.75,
+     "intendedClearanceM": 1.69,
+     "streetLiftM": 1.02
+    },
+    {
+     "at": [
+      4.881588,
+      52.38658
+     ],
+     "s": 7.9,
+     "what": "Westerpark (busway)",
+     "reliefAt": 0.9,
+     "underLevel": 0.21,
+     "saddleM": 0.69,
+     "drawnTop": 5.2,
+     "drawnLow": 0.96,
+     "clearanceM": 4.25,
+     "intendedClearanceM": 1.9,
+     "streetLiftM": 0.75
+    },
+    {
+     "at": [
+      4.881586,
+      52.386588
+     ],
+     "s": 38.5,
+     "what": "Westerpark (busway)",
+     "reliefAt": 0.79,
+     "underLevel": 0.25,
+     "saddleM": 0.54,
+     "drawnTop": 5.18,
+     "drawnLow": 0.84,
+     "clearanceM": 4.34,
+     "intendedClearanceM": 1.96,
+     "streetLiftM": 0.6
+    }
+   ],
+   "defectM": 1.11,
+   "defectBy": "saddle",
+   "members": 8,
+   "id": "rail:-2_1@-1265,1840",
+   "osm": [],
+   "lat": 52.38657,
+   "lng": 4.88164,
+   "cell": "-2_1",
+   "gebiedShare": 1,
+   "rideNotes": 7,
+   "feedback": [
+    "spaarndammerstraat-mound"
+   ],
+   "notes": [
+    "1bf42726"
+   ],
+   "priority": 4.2,
+   "score": 8.29,
+   "rankNoFeedback": 199,
+   "rank": 83,
+   "crossingsN": 11
+  },
+  {
+   "at": [
+    4.84431,
+    52.3916
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-West",
+   "tag": "highway=motorway bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 84.2,
+   "dryM": 88,
+   "class": "registered",
+   "registeredBy": "a10-basisweg",
+   "saddleM": 2.12,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.62,
+    0.52
+   ],
+   "endLiftM": [
+    -0.3,
+    -0.31
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.844315,
+      52.391599
+     ],
+     "s": 18.8,
+     "what": "Basisweg (primary)",
+     "reliefAt": 0.55,
+     "underLevel": -0.11,
+     "saddleM": 0.66,
+     "drawnTop": 0.56,
+     "drawnLow": 0.56,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.35,
+     "streetLiftM": 0.67
+    },
+    {
+     "at": [
+      4.844294,
+      52.392001
+     ],
+     "s": 63.3,
+     "what": "Basisweg (primary)",
+     "reliefAt": 1.24,
+     "underLevel": 0.05,
+     "saddleM": 1.19,
+     "drawnTop": 1.25,
+     "drawnLow": 1.25,
+     "clearanceM": 0,
+     "intendedClearanceM": 6.14,
+     "streetLiftM": 1.19
+    },
+    {
+     "at": [
+      4.844289,
+      52.392097
+     ],
+     "s": 73.9,
+     "what": "(cycleway)",
+     "reliefAt": 2.72,
+     "underLevel": 0.6,
+     "saddleM": 2.12,
+     "drawnTop": 2.77,
+     "drawnLow": 2.71,
+     "clearanceM": 0.06,
+     "intendedClearanceM": 5.57,
+     "streetLiftM": 2.11
+    },
+    {
+     "at": [
+      4.844319,
+      52.391518
+     ],
+     "s": 9.8,
+     "what": "(cycleway)",
+     "reliefAt": 1.97,
+     "underLevel": 0.4,
+     "saddleM": 1.57,
+     "drawnTop": 2.05,
+     "drawnLow": 1.95,
+     "clearanceM": 0.1,
+     "intendedClearanceM": 5.85,
+     "streetLiftM": 1.56
+    }
+   ],
+   "defectM": 2.5,
+   "defectBy": "clearance",
+   "members": 1,
+   "id": "road:w1332839356",
+   "osm": [
+    "w7379202",
+    "w1332839356"
+   ],
+   "lat": 52.3916,
+   "lng": 4.84431,
+   "cell": "-4_2",
+   "gebiedShare": 0.63,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.63,
+   "score": 8.11,
+   "rankNoFeedback": 78,
+   "rank": 84,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.85603,
+    52.40618
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-West",
+   "tag": "highway=motorway bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 51.5,
+   "dryM": 54,
+   "class": "inferred deck",
+   "saddleM": 1.66,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    null,
+    0
+   ],
+   "endLiftM": [
+    null,
+    0.37
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.855932,
+      52.406104
+     ],
+     "s": 31.3,
+     "what": "Petroleumhavenweg (secondary)",
+     "reliefAt": 0.16,
+     "underLevel": -0.06,
+     "saddleM": 0.22,
+     "drawnTop": 3.95,
+     "drawnLow": 3.95,
+     "clearanceM": 0,
+     "intendedClearanceM": 3.74,
+     "streetLiftM": 4.01
+    },
+    {
+     "at": [
+      4.856026,
+      52.406184
+     ],
+     "s": 42.2,
+     "what": "(cycleway)",
+     "reliefAt": 1.92,
+     "underLevel": 0.26,
+     "saddleM": 1.66,
+     "drawnTop": 4.76,
+     "drawnLow": 4.74,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 4.39,
+     "streetLiftM": 4.48
+    },
+    {
+     "at": [
+      4.855771,
+      52.405967
+     ],
+     "s": 12.6,
+     "what": "(rail)",
+     "reliefAt": -0.14,
+     "underLevel": -0.24,
+     "saddleM": 0.09,
+     "drawnTop": 0.25,
+     "drawnLow": 0.25,
+     "clearanceM": 0,
+     "intendedClearanceM": 2.26,
+     "streetLiftM": 0.49
+    }
+   ],
+   "defectM": 4.48,
+   "defectBy": "street under lifted or missing",
+   "members": 3,
+   "id": "road:w221205615",
+   "osm": [
+    "w221205615",
+    "w702297422",
+    "w702297423"
+   ],
+   "lat": 52.40618,
+   "lng": 4.85603,
+   "cell": "-3_4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 8.09,
+   "rankNoFeedback": 79,
+   "rank": 85,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.84645,
+    52.33801
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Zuid",
+   "tag": "highway=motorway layer=2",
+   "carries": "motorway",
+   "lengthM": 149.2,
+   "dryM": 86,
+   "class": "registered",
+   "registeredBy": "schinkel-jaagpad-ring-decks",
+   "saddleM": 0.82,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    1.32,
+    1.04
+   ],
+   "endLiftM": [
+    -0.34,
+    -0.26
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.846445,
+      52.338006
+     ],
+     "s": 126,
+     "what": "(footway)",
+     "reliefAt": -0.69,
+     "underLevel": -0.69,
+     "saddleM": 0,
+     "drawnTop": -0.66,
+     "drawnLow": -0.66,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.09,
+     "streetLiftM": 0.03
+    },
+    {
+     "at": [
+      4.846304,
+      52.337996
+     ],
+     "s": 135.7,
+     "what": "Jaagpad (unclassified)",
+     "reliefAt": -0.09,
+     "underLevel": -0.91,
+     "saddleM": 0.82,
+     "drawnTop": -0.07,
+     "drawnLow": -0.07,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.27,
+     "streetLiftM": 0.84
+    },
+    {
+     "at": [
+      4.846401,
+      52.338003
+     ],
+     "s": 129.1,
+     "what": "Jaagpad (cycleway)",
+     "reliefAt": -0.62,
+     "underLevel": -0.77,
+     "saddleM": 0.15,
+     "drawnTop": -0.56,
+     "drawnLow": -0.59,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 5.15,
+     "streetLiftM": 0.18
+    }
+   ],
+   "defectM": 2.5,
+   "defectBy": "clearance",
+   "members": 1,
+   "id": "road:w1462604723",
+   "osm": [
+    "w7381760",
+    "w1462604724",
+    "w1462604723"
+   ],
+   "lat": 52.33801,
+   "lng": 4.84645,
+   "cell": "-4_-4",
+   "gebiedShare": 0.41,
+   "rideNotes": 2,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.61,
+   "score": 7.99,
+   "rankNoFeedback": 80,
+   "rank": 86,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.9704,
+    52.34838
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 81.8,
+   "dryM": 56,
+   "class": "inferred deck",
+   "saddleM": 1.1,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.08,
+    0.56
+   ],
+   "endLiftM": [
+    0.05,
+    -0.3
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.970403,
+      52.348377
+     ],
+     "s": 10.7,
+     "what": "(footway)",
+     "reliefAt": -0.99,
+     "underLevel": -2.09,
+     "saddleM": 1.1,
+     "drawnTop": 2.3,
+     "drawnLow": 2.3,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.21,
+     "streetLiftM": 4.39
+    },
+    {
+     "at": [
+      4.97083,
+      52.348217
+     ],
+     "s": 44.6,
+     "what": "Ouddiemerlaan (secondary)",
+     "reliefAt": -2.46,
+     "underLevel": -2.62,
+     "saddleM": 0.17,
+     "drawnTop": 0.61,
+     "drawnLow": 0.61,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.67,
+     "streetLiftM": 3.23
+    },
+    {
+     "at": [
+      4.970749,
+      52.348248
+     ],
+     "s": 38.2,
+     "what": "Ouddiemerlaan (secondary)",
+     "reliefAt": -2.47,
+     "underLevel": -2.57,
+     "saddleM": 0.1,
+     "drawnTop": 0.93,
+     "drawnLow": 0.93,
+     "clearanceM": 0,
+     "intendedClearanceM": 5.63,
+     "streetLiftM": 3.5
+    },
+    {
+     "at": [
+      4.970693,
+      52.348269
+     ],
+     "s": 33.7,
+     "what": "Ouddiemerlaan (cycleway)",
+     "reliefAt": -2.43,
+     "underLevel": -2.51,
+     "saddleM": 0.08,
+     "drawnTop": 1.18,
+     "drawnLow": 1.15,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 5.58,
+     "streetLiftM": 3.66
+    }
+   ],
+   "defectM": 4.39,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w7040584",
+   "osm": [
+    "w7040584"
+   ],
+   "lat": 52.34838,
+   "lng": 4.9704,
+   "cell": "4_-3",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 7.99,
+   "rankNoFeedback": 81,
+   "rank": 87,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.9038,
+    52.378
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 58.2,
+   "dryM": 36,
+   "class": "inferred deck",
+   "saddleM": 0.59,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    1.76,
+    null
+   ],
+   "endLiftM": [
+    2.41,
+    null
+   ],
+   "clearanceM": 7.39,
+   "crossings": [
+    {
+     "at": [
+      4.903897,
+      52.377967
+     ],
+     "s": 7.9,
+     "what": "(busway)",
+     "reliefAt": 1.64,
+     "underLevel": 1.04,
+     "saddleM": 0.59,
+     "drawnTop": 6.82,
+     "drawnLow": -0.96,
+     "clearanceM": 7.78,
+     "intendedClearanceM": 3.21,
+     "streetLiftM": -2
+    },
+    {
+     "at": [
+      4.903973,
+      52.37794
+     ],
+     "s": 13.8,
+     "what": "(tram)",
+     "reliefAt": 0.88,
+     "underLevel": 0.63,
+     "saddleM": 0.24,
+     "drawnTop": 6.82,
+     "drawnLow": -0.96,
+     "clearanceM": 7.78,
+     "intendedClearanceM": 3.35,
+     "streetLiftM": -1.59
+    },
+    {
+     "at": [
+      4.904448,
+      52.377767
+     ],
+     "s": 51.3,
+     "what": "Oostertoegang (secondary)",
+     "reliefAt": -0.53,
+     "underLevel": -0.69,
+     "saddleM": 0.16,
+     "drawnTop": 6.89,
+     "drawnLow": -0.5,
+     "clearanceM": 7.39,
+     "intendedClearanceM": 2.95,
+     "streetLiftM": 0.19
+    }
+   ],
+   "defectM": 1.76,
+   "defectBy": "end step",
+   "members": 3,
+   "id": "rail:0_0@267,885",
+   "osm": [],
+   "lat": 52.378,
+   "lng": 4.9038,
+   "cell": "0_0",
+   "gebiedShare": 1,
+   "rideNotes": 7,
+   "feedback": [],
+   "notes": [],
+   "priority": 2.7,
+   "score": 7.9,
+   "rankNoFeedback": 83,
+   "rank": 88,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.84104,
+    52.34056
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-West",
+   "tag": "highway=motorway_link layer=1",
+   "carries": "motorway",
+   "lengthM": 126.5,
+   "dryM": 130,
+   "class": "registered",
+   "registeredBy": "ringweg-west-fly-over",
+   "saddleM": 0.05,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.39,
+    0.69
+   ],
+   "endLiftM": [
+    -0.27,
+    -0.42
+   ],
+   "clearanceM": 0.02,
+   "crossings": [
+    {
+     "at": [
+      4.841038,
+      52.340557
+     ],
+     "s": 82.5,
+     "what": "Ringweg-West (motorway)",
+     "reliefAt": -2.34,
+     "underLevel": -2.39,
+     "saddleM": 0.05,
+     "drawnTop": -2.31,
+     "drawnLow": -2.34,
+     "clearanceM": 0.02,
+     "intendedClearanceM": 6.2,
+     "streetLiftM": 0.05
+    }
+   ],
+   "defectM": 2.48,
+   "defectBy": "clearance",
+   "members": 1,
+   "id": "road:w26956988",
+   "osm": [
+    "w26956988"
+   ],
+   "lat": 52.34056,
+   "lng": 4.84104,
+   "cell": "-5_-4",
+   "gebiedShare": 0.27,
+   "rideNotes": 2,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.47,
+   "score": 7.84,
+   "rankNoFeedback": 84,
+   "rank": 89,
+   "crossingsN": 1
+  },
+  {
+   "at": [
+    4.89195,
+    52.33688
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Zuid",
+   "tag": "highway=motorway bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 108.3,
+   "dryM": 112,
+   "class": "registered",
+   "registeredBy": "europaboulevard-ring-decks",
+   "saddleM": 1.4,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    1.04,
+    0.79
+   ],
+   "endLiftM": [
+    -0.76,
+    -0.19
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.891947,
+      52.336876
+     ],
+     "s": 6.3,
+     "what": "(footway)",
+     "reliefAt": 0.55,
+     "underLevel": -0.85,
+     "saddleM": 1.4,
+     "drawnTop": 0.76,
+     "drawnLow": 0.76,
+     "clearanceM": 0,
+     "intendedClearanceM": 7.23,
+     "streetLiftM": 1.6
+    },
+    {
+     "at": [
+      4.891538,
+      52.337093
+     ],
+     "s": 43,
+     "what": "Europaboulevard (secondary)",
+     "reliefAt": 0.47,
+     "underLevel": 0.5,
+     "saddleM": -0.03,
+     "drawnTop": 0.51,
+     "drawnLow": 0.51,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.08,
+     "streetLiftM": 0.01
+    },
+    {
+     "at": [
+      4.890894,
+      52.337435
+     ],
+     "s": 100.8,
+     "what": "(footway)",
+     "reliefAt": -1.18,
+     "underLevel": -1.48,
+     "saddleM": 0.3,
+     "drawnTop": -1.08,
+     "drawnLow": -1.08,
+     "clearanceM": 0,
+     "intendedClearanceM": 3.22,
+     "streetLiftM": 0.4
+    },
+    {
+     "at": [
+      4.891318,
+      52.33721
+     ],
+     "s": 62.8,
+     "what": "Europaboulevard (secondary)",
+     "reliefAt": 0.62,
+     "underLevel": 0.63,
+     "saddleM": -0.01,
+     "drawnTop": 0.66,
+     "drawnLow": 0.66,
+     "clearanceM": 0,
+     "intendedClearanceM": 2.98,
+     "streetLiftM": 0.03
+    }
+   ],
+   "defectM": 2.5,
+   "defectBy": "clearance",
+   "members": 1,
+   "id": "road:w7370134",
+   "osm": [
+    "w7370134"
+   ],
+   "lat": 52.33688,
+   "lng": 4.89195,
+   "cell": "-1_-4",
+   "gebiedShare": 0.5,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.5,
+   "score": 7.82,
+   "rankNoFeedback": 85,
+   "rank": 90,
+   "crossingsN": 7
+  },
+  {
+   "at": [
+    4.95112,
+    52.31634
+   ],
+   "underMissing": 0,
+   "name": "Dolingadreef",
+   "tag": "highway=secondary layer=1",
+   "carries": "road",
+   "lengthM": 54.5,
+   "dryM": 40,
+   "class": "inferred deck",
+   "saddleM": 0.61,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.59,
+    -0.01
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.951142,
+      52.316323
+     ],
+     "s": 41.4,
+     "what": "Frankemaheerdpad (cycleway)",
+     "reliefAt": -3.67,
+     "underLevel": -4.29,
+     "saddleM": 0.61,
+     "drawnTop": 0.25,
+     "drawnLow": 0.25,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.43,
+     "streetLiftM": 4.54
+    },
+    {
+     "at": [
+      4.951123,
+      52.316343
+     ],
+     "s": 38.9,
+     "what": "(footway)",
+     "reliefAt": -3.9,
+     "underLevel": -4.32,
+     "saddleM": 0.42,
+     "drawnTop": 0.25,
+     "drawnLow": 0.25,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.47,
+     "streetLiftM": 4.57
+    }
+   ],
+   "defectM": 4.57,
+   "defectBy": "street under lifted or missing",
+   "members": 2,
+   "id": "road:w176510421",
+   "osm": [
+    "w7051256",
+    "w176510421"
+   ],
+   "lat": 52.31634,
+   "lng": 4.95112,
+   "cell": "3_-6",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 7.76,
+   "rankNoFeedback": 87,
+   "rank": 91,
+   "crossingsN": 2
+  },
+  {
+   "at": [
+    4.85033,
+    52.38904
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail",
+   "carries": "rail",
+   "lengthM": 49.9,
+   "dryM": 54,
+   "class": "inferred deck",
+   "saddleM": 1.17,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    1.94,
+    2.69
+   ],
+   "clearanceM": 4.46,
+   "crossings": [
+    {
+     "at": [
+      4.850334,
+      52.389039
+     ],
+     "s": 12.1,
+     "what": "Sloterdijkerweg (tertiary)",
+     "reliefAt": -1.25,
+     "underLevel": -2.41,
+     "saddleM": 1.17,
+     "drawnTop": 3.23,
+     "drawnLow": -1.22,
+     "clearanceM": 4.46,
+     "intendedClearanceM": 4.38,
+     "streetLiftM": 1.19
+    },
+    {
+     "at": [
+      4.850724,
+      52.389039
+     ],
+     "s": 38.7,
+     "what": "(footway)",
+     "reliefAt": -1.49,
+     "underLevel": -2.21,
+     "saddleM": 0.72,
+     "drawnTop": 3.39,
+     "drawnLow": -1.52,
+     "clearanceM": 4.91,
+     "intendedClearanceM": 4.04,
+     "streetLiftM": 0.69
+    },
+    {
+     "at": [
+      4.850678,
+      52.389039
+     ],
+     "s": 35.5,
+     "what": "(cycleway)",
+     "reliefAt": -1.77,
+     "underLevel": -2.35,
+     "saddleM": 0.58,
+     "drawnTop": 3.37,
+     "drawnLow": -1.77,
+     "clearanceM": 5.14,
+     "intendedClearanceM": 4.2,
+     "streetLiftM": 0.59
+    },
+    {
+     "at": [
+      4.850603,
+      52.389039
+     ],
+     "s": 30.4,
+     "what": "Sloterdijkerweg (tertiary)",
+     "reliefAt": -2.08,
+     "underLevel": -2.44,
+     "saddleM": 0.36,
+     "drawnTop": 3.34,
+     "drawnLow": -2.1,
+     "clearanceM": 5.44,
+     "intendedClearanceM": 4.31,
+     "streetLiftM": 0.34
+    }
+   ],
+   "defectM": 1.19,
+   "defectBy": "street under lifted or missing",
+   "members": 4,
+   "id": "rail:-4_2@-3361,2109",
+   "osm": [],
+   "lat": 52.38904,
+   "lng": 4.85033,
+   "cell": "-4_2",
+   "gebiedShare": 1,
+   "rideNotes": 1,
+   "feedback": [
+    "spaarndammerbuurt-rail-bridge"
+   ],
+   "notes": [
+    "3ddc4cbf"
+   ],
+   "priority": 3.6,
+   "score": 7.74,
+   "rankNoFeedback": 293,
+   "rank": 92,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.80642,
+    52.39415
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "railway=rail service",
+   "carries": "rail",
+   "lengthM": 6.3,
+   "dryM": 72,
+   "class": "inferred deck",
+   "saddleM": 4.04,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    null,
+    0
+   ],
+   "endLiftM": [
+    null,
+    0.59
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 4.04,
+   "defectBy": "saddle",
+   "members": 9,
+   "id": "rail:-7_2@-6361,2670",
+   "osm": [],
+   "lat": 52.39415,
+   "lng": 4.80642,
+   "cell": "-7_2",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 7.73,
+   "rankNoFeedback": 88,
+   "rank": 93,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.83872,
+    52.38761
+   ],
+   "underMissing": 0,
+   "name": "",
+   "tag": "highway=cycleway layer=1",
+   "carries": "cycle",
+   "lengthM": 132.2,
+   "dryM": 136,
+   "class": "registered",
+   "registeredBy": "sloterdijk-carrascoplein",
+   "saddleM": 1.53,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    1.94,
+    0.03
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.839138,
+      52.387605
+     ],
+     "s": 97.5,
+     "what": "Carrascoplein (busway)",
+     "reliefAt": -0.03,
+     "underLevel": -0.51,
+     "saddleM": 0.48,
+     "drawnTop": 1.96,
+     "drawnLow": 1.96,
+     "clearanceM": 0,
+     "intendedClearanceM": 3.11,
+     "streetLiftM": 2.46
+    },
+    {
+     "at": [
+      4.838722,
+      52.387607
+     ],
+     "s": 69.2,
+     "what": "Carrascoplein (busway)",
+     "reliefAt": -0.5,
+     "underLevel": -0.5,
+     "saddleM": 0,
+     "drawnTop": 2.05,
+     "drawnLow": 2.05,
+     "clearanceM": 0,
+     "intendedClearanceM": 2.68,
+     "streetLiftM": 2.54
+    },
+    {
+     "at": [
+      4.838968,
+      52.387606
+     ],
+     "s": 86,
+     "what": "Carrascoplein (busway)",
+     "reliefAt": -0.37,
+     "underLevel": -0.44,
+     "saddleM": 0.07,
+     "drawnTop": 2.09,
+     "drawnLow": 1.99,
+     "clearanceM": 0.1,
+     "intendedClearanceM": 2.87,
+     "streetLiftM": 2.43
+    },
+    {
+     "at": [
+      4.839212,
+      52.387605
+     ],
+     "s": 102.5,
+     "what": "(tram)",
+     "reliefAt": 1.08,
+     "underLevel": -0.45,
+     "saddleM": 1.53,
+     "drawnTop": 1.94,
+     "drawnLow": 0.73,
+     "clearanceM": 1.21,
+     "intendedClearanceM": 3.12,
+     "streetLiftM": 1.18
+    }
+   ],
+   "defectM": 2.54,
+   "defectBy": "street under lifted or missing",
+   "members": 3,
+   "id": "road:w138353847",
+   "osm": [
+    "w138353847",
+    "w390669161",
+    "w282727041",
+    "w444753000"
+   ],
+   "lat": 52.38761,
+   "lng": 4.83872,
+   "cell": "-5_1",
+   "gebiedShare": 0,
+   "rideNotes": 4,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.4,
+   "score": 7.7,
+   "rankNoFeedback": 89,
+   "rank": 94,
+   "crossingsN": 8
+  },
+  {
+   "at": [
+    4.97243,
+    52.36765
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-Oost",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 51.6,
+   "dryM": 54,
+   "class": "inferred deck",
+   "saddleM": 0.44,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    null,
+    0
+   ],
+   "endLiftM": [
+    null,
+    0.44
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.972382,
+      52.367556
+     ],
+     "s": 27.7,
+     "what": "IJburglaan (primary)",
+     "reliefAt": -1.64,
+     "underLevel": -1.63,
+     "saddleM": -0.02,
+     "drawnTop": 2.38,
+     "drawnLow": 2.38,
+     "clearanceM": 0,
+     "intendedClearanceM": 3.6,
+     "streetLiftM": 4.01
+    },
+    {
+     "at": [
+      4.972428,
+      52.367647
+     ],
+     "s": 38.2,
+     "what": "IJburglaan (cycleway)",
+     "reliefAt": -0.77,
+     "underLevel": -1.21,
+     "saddleM": 0.44,
+     "drawnTop": 3.06,
+     "drawnLow": 3.04,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 4.06,
+     "streetLiftM": 4.25
+    },
+    {
+     "at": [
+      4.972266,
+      52.367326
+     ],
+     "s": 1,
+     "what": "(tram)",
+     "reliefAt": -0.87,
+     "underLevel": -1.06,
+     "saddleM": 0.19,
+     "drawnTop": 0.74,
+     "drawnLow": -0.38,
+     "clearanceM": 1.12,
+     "intendedClearanceM": 0.83,
+     "streetLiftM": 0.68
+    },
+    {
+     "at": [
+      4.972296,
+      52.367386
+     ],
+     "s": 8,
+     "what": "IJburglaan (primary)",
+     "reliefAt": -1.38,
+     "underLevel": -1.42,
+     "saddleM": 0.04,
+     "drawnTop": 1.17,
+     "drawnLow": 1.17,
+     "clearanceM": 0,
+     "intendedClearanceM": 1.77,
+     "streetLiftM": 2.58
+    }
+   ],
+   "defectM": 4.25,
+   "defectBy": "street under lifted or missing",
+   "members": 3,
+   "id": "road:w7039970",
+   "osm": [
+    "w7039970",
+    "w866749025",
+    "w866749026"
+   ],
+   "lat": 52.36765,
+   "lng": 4.97243,
+   "cell": "4_-1",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 7.68,
+   "rankNoFeedback": 90,
+   "rank": 95,
+   "crossingsN": 4
+  },
+  {
+   "at": [
+    4.89804,
+    52.33363
+   ],
+   "underMissing": 1,
+   "name": "Ringweg-Zuid",
+   "tag": "highway=motorway layer=1",
+   "carries": "motorway",
+   "lengthM": 241.1,
+   "dryM": 130,
+   "class": "not a deck",
+   "saddleM": 0.08,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0.73,
+    1.13
+   ],
+   "endLiftM": [
+    -0.42,
+    -0.4
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.898038,
+      52.333634
+     ],
+     "s": 208.5,
+     "what": "(cycleway)",
+     "reliefAt": -1.3,
+     "underLevel": -1.26,
+     "saddleM": -0.04,
+     "drawnTop": -1.27,
+     "drawnLow": -1.27,
+     "clearanceM": 0,
+     "intendedClearanceM": 7.82,
+     "streetLiftM": -0.01
+    },
+    {
+     "at": [
+      4.899925,
+      52.332629
+     ],
+     "s": 38.8,
+     "what": "Ouderkerkerdijk (unclassified)",
+     "reliefAt": -1.24,
+     "underLevel": -1.29,
+     "saddleM": 0.05,
+     "drawnTop": -1.21,
+     "drawnLow": -1.21,
+     "clearanceM": 0,
+     "intendedClearanceM": 8.46,
+     "streetLiftM": 0.08
+    },
+    {
+     "at": [
+      4.900033,
+      52.332571
+     ],
+     "s": 29,
+     "what": "(track)",
+     "reliefAt": -1.01,
+     "underLevel": -1.09,
+     "saddleM": 0.08,
+     "drawnTop": null,
+     "drawnLow": null,
+     "clearanceM": null,
+     "intendedClearanceM": 8.3,
+     "streetLiftM": null,
+     "underMissing": true
+    },
+    {
+     "at": [
+      4.898599,
+      52.333335
+     ],
+     "s": 158,
+     "what": "Amsteldijk (footway)",
+     "reliefAt": -1.17,
+     "underLevel": -1.19,
+     "saddleM": 0.02,
+     "drawnTop": -1.14,
+     "drawnLow": -1.17,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 7.93,
+     "streetLiftM": 0.02
+    }
+   ],
+   "defectM": 2.5,
+   "defectBy": "clearance",
+   "members": 1,
+   "id": "road:w7370159",
+   "osm": [
+    "w7370159"
+   ],
+   "lat": 52.33363,
+   "lng": 4.89804,
+   "cell": "-1_-5",
+   "gebiedShare": 0.41,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1.41,
+   "score": 7.56,
+   "rankNoFeedback": 91,
+   "rank": 96,
+   "crossingsN": 5
+  },
+  {
+   "at": [
+    4.95208,
+    52.42336
+   ],
+   "underMissing": 0,
+   "name": "Kanaaldijk",
+   "tag": "highway=cycleway layer=1",
+   "carries": "cycle",
+   "lengthM": 35.5,
+   "dryM": 26,
+   "class": "inferred deck",
+   "saddleM": 0.95,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.87,
+    0.73
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.952077,
+      52.423364
+     ],
+     "s": 24.9,
+     "what": "Broekermeerdijk (unclassified)",
+     "reliefAt": -1.83,
+     "underLevel": -2.78,
+     "saddleM": 0.95,
+     "drawnTop": 2.08,
+     "drawnLow": 2.08,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.53,
+     "streetLiftM": 4.85
+    }
+   ],
+   "defectM": 4.85,
+   "defectBy": "street under lifted or missing",
+   "members": 4,
+   "id": "road:w28770897",
+   "osm": [
+    "w7041874",
+    "w7041875",
+    "w28770897",
+    "w534972785"
+   ],
+   "lat": 52.42336,
+   "lng": 4.95208,
+   "cell": "3_5",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 7.55,
+   "rankNoFeedback": 92,
+   "rank": 97,
+   "crossingsN": 1
+  },
+  {
+   "at": [
+    4.85535,
+    52.40649
+   ],
+   "underMissing": 0,
+   "name": "Ringweg-West",
+   "tag": "highway=motorway_link bridge=viaduct layer=1",
+   "carries": "motorway",
+   "lengthM": 52.6,
+   "dryM": 56,
+   "class": "inferred deck",
+   "saddleM": 0.96,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    null
+   ],
+   "endLiftM": [
+    1.21,
+    null
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.855254,
+      52.406416
+     ],
+     "s": 19.5,
+     "what": "Petroleumhavenweg (secondary)",
+     "reliefAt": 0.15,
+     "underLevel": 0.01,
+     "saddleM": 0.14,
+     "drawnTop": 3.64,
+     "drawnLow": 3.64,
+     "clearanceM": 0,
+     "intendedClearanceM": 3.23,
+     "streetLiftM": 3.63
+    },
+    {
+     "at": [
+      4.855353,
+      52.406494
+     ],
+     "s": 8.6,
+     "what": "(cycleway)",
+     "reliefAt": 1.26,
+     "underLevel": 0.3,
+     "saddleM": 0.96,
+     "drawnTop": 4.47,
+     "drawnLow": 4.44,
+     "clearanceM": 0.03,
+     "intendedClearanceM": 3.87,
+     "streetLiftM": 4.14
+    },
+    {
+     "at": [
+      4.855121,
+      52.406313
+     ],
+     "s": 34.1,
+     "what": "(rail)",
+     "reliefAt": -0.02,
+     "underLevel": -0.17,
+     "saddleM": 0.15,
+     "drawnTop": 2.56,
+     "drawnLow": 0.32,
+     "clearanceM": 2.24,
+     "intendedClearanceM": 2.17,
+     "streetLiftM": 0.49
+    }
+   ],
+   "defectM": 4.14,
+   "defectBy": "street under lifted or missing",
+   "members": 3,
+   "id": "road:w440995083",
+   "osm": [
+    "w7379868",
+    "w75922269",
+    "w440995083"
+   ],
+   "lat": 52.40649,
+   "lng": 4.85535,
+   "cell": "-4_4",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 7.53,
+   "rankNoFeedback": 93,
+   "rank": 98,
+   "crossingsN": 3
+  },
+  {
+   "at": [
+    4.93818,
+    52.3138
+   ],
+   "underMissing": 0,
+   "name": "Burgemeester Stramanweg",
+   "tag": "highway=secondary layer=1",
+   "carries": "road",
+   "lengthM": 62.7,
+   "dryM": 66,
+   "class": "not a deck",
+   "saddleM": 3.88,
+   "saddleBy": "lateral",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.04,
+    0.02
+   ],
+   "clearanceM": null,
+   "crossings": [],
+   "defectM": 3.88,
+   "defectBy": "saddle",
+   "members": 4,
+   "id": "road:w384968862",
+   "osm": [
+    "w384968862",
+    "w384968863",
+    "w552521611",
+    "w552521613",
+    "w810886744"
+   ],
+   "lat": 52.3138,
+   "lng": 4.93818,
+   "cell": "2_-7",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 7.3,
+   "rankNoFeedback": 94,
+   "rank": 99,
+   "crossingsN": 0
+  },
+  {
+   "at": [
+    4.93744,
+    52.32953
+   ],
+   "underMissing": 0,
+   "name": "Van der Madeweg",
+   "tag": "highway=secondary layer=1",
+   "carries": "road",
+   "lengthM": 52.8,
+   "dryM": 42,
+   "class": "inferred deck",
+   "saddleM": 1.21,
+   "saddleBy": "crossing",
+   "endStepsM": [
+    0,
+    0
+   ],
+   "endLiftM": [
+    0.02,
+    0.03
+   ],
+   "clearanceM": 0,
+   "crossings": [
+    {
+     "at": [
+      4.9371,
+      52.329571
+     ],
+     "s": 13.9,
+     "what": "Kruidenpoort (footway)",
+     "reliefAt": -1.81,
+     "underLevel": -2.28,
+     "saddleM": 0.47,
+     "drawnTop": 1.86,
+     "drawnLow": 1.86,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.11,
+     "streetLiftM": 4.14
+    },
+    {
+     "at": [
+      4.937441,
+      52.329533
+     ],
+     "s": 37.4,
+     "what": "Basilicumhof (footway)",
+     "reliefAt": -1.14,
+     "underLevel": -2.35,
+     "saddleM": 1.21,
+     "drawnTop": 1.9,
+     "drawnLow": 1.9,
+     "clearanceM": 0,
+     "intendedClearanceM": 4.22,
+     "streetLiftM": 4.25
+    }
+   ],
+   "defectM": 4.25,
+   "defectBy": "street under lifted or missing",
+   "members": 1,
+   "id": "road:w1251743255",
+   "osm": [
+    "w1251743255",
+    "w1339616201"
+   ],
+   "lat": 52.32953,
+   "lng": 4.93744,
+   "cell": "2_-5",
+   "gebiedShare": 0,
+   "rideNotes": 0,
+   "feedback": [],
+   "notes": [],
+   "priority": 1,
+   "score": 7.29,
+   "rankNoFeedback": 95,
+   "rank": 100,
+   "crossingsN": 2
+  }
+ ]
+}

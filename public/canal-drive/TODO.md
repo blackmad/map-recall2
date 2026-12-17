@@ -25,6 +25,45 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
+## Lane 0: ground and viaducts (P0, David approved 2026-12-17) — plan https://claude.ai/artifact/9ouPojrmWRUbDZqzp3fv3a
+
+Decisions: ground v2 budgets accepted as measured (LOD 1 p95 0.36 MB, pose index ~2.7 MB/cell); viaducts turn on
+record by record (`dryWayDecks` gets a `registered` state); David rides the named places before any default flips.
+
+- **On main, default off:** ground v2 G2a (bake, GRD2, audit, `?groundV2=1`) and G2b (a baked LOD 0 cell skips its own
+  surface passes; the rider stands on the pose index). Off is byte-identical (30 cell builds hashed). 49 ride-priority
+  cells are baked and **staged only** (`artifacts/ground-v2/staging/`, not in the extract tree): publishing them is
+  David's call and is what the `GROUND_V2_FRAMES` ride frames need first. `docs/ground-v2.md` "Re-landed 2026-12-17".
+- **P1, after 0-B lands and before G2d: LOD 1 refinement pass.** The baked LOD 1 cells have 25–80 m² of crack per
+  cell (2,182 m² over the 49) and about a fifth of each cell floats > 5 cm (p99.9 0.25–4.9 m); far cells keep today's
+  worker build until then (G2b uses the bake at LOD 0 only).
+- **Open in ground v2:** raised fills 1–3 m above the bake around Oosterdok / Prins Hendrikkade (cell 0_0) need a
+  ride look; G2c (decks, caps, cuts, portals as partition constraints, retire `clipMeshAtCuts` and lids) waits on the
+  crossing records; G2d (default on) waits on David's ride, keep `?groundV2=0` a week after.
+- **Census (0-A):** `docs/reports/ground-viaduct-baseline-20261217.md`, `npm run ground:viaducts`. 2,100 dry viaducts:
+  55 registered (34 still ≥ 1 m defect: `floorCaps` has no caller, `deckCaps` unimplemented), 818 inferred decks, 1,227
+  not drawn as decks. Its priority uses feedback note positions as a ride-route proxy (no ride-route layer yet).
+- **Queue places:** 55 ground/viaduct notes as 39 places in `FEEDBACK_GROUND_SPOTS` (`npm run check:feedback-ground`,
+  +5 % ratchet; 12 owned by other checks print `open (owner: …)`). Owned places move into their owners' checks as each
+  check gets a pin. Today's city audit: `artifacts/ground-audit/baseline-20261217.json`; the `--named` gate still reads
+  the 2026-11-10 baseline and no longer finds the named places in the top 50 (earlier fixes removed them): retire it
+  or move the gate to the census.
+- **Registered decks (0-B1, on main behind `?dryWayDecks=registered`, default byte-identical):** a bridge way over
+  land inside a reviewed record's deck becomes a deck with its road, paint and railings, heights from the record's
+  gradeSides (AHN surface for chains over `GRADE_CHAIN_MAX_M` 150 m). `npm run check:viaducts` (in the gate) measures
+  every record: default 0/28 pass, registered 16/28; the 12 failing are in `check-viaducts.known.json` with reasons
+  (Kranenbergpad south abutment step 2.27 m, Overschiestraat and Changiweg ramps not bridge-tagged in OSM, Vlaardingenlaan
+  saddle/clearance, Carrascoplein, Orlyplein deck-end steps, Ringweg-West fly-over road at 58/127 stations, Europaboulevard
+  saddle 1.69 m, Henk Sneevlietweg slips, two records without `streetUnder`). Floor caps lower the relief only
+  (`capRecordFloors`); the capped extract is **staged** (`artifacts/own-ground/staging/ground-height-v1-caps`, 14 tiles,
+  32,397 samples lowered, max 7.73 m Europaboulevard). Publishing it changes the default (roads drawn on the relief over
+  a deck drop into the passage unless registered decks are on): ship it together with the registered default, after
+  David's ride. Open questions for David: ways without OSM bridge tags (a way list in the record?), multi-record roads.
+- **In flight:** 0-B2 crossing records in bulk (auto-drafted from BGT/AHN/OSM, auto-checked, provenance `auto`, failures
+  and a 5 % spot sample read against orthophoto and panorama).
+- **Pre-existing red on main (not Lane 0):** `check:ground-spots` 434f9ae2 Korte Prinsengracht "pin is live";
+  `check:rail-street` frans-de-wollant-tram; `check:rail-joins`; `check:whats-new-images` window-recess before frames.
+
 ## Model and shop follow-ups after round 50 (P1, 2026-12-12)
 
 - **Returns and fronts, next gaps.** 16 held return colour reads wait on David's fallback-gain call (HISTORY round
@@ -691,6 +730,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - prins-hendrikkade-162-175: the ship group on 171, 167's neck-gable carving and 166's crest scrollwork as blocks; 172's baluster stoop railing; gable lights above the eaves are proud slabs (cannot be cut into a `houseShells` gable); side, party and courtyard walls inferred (no panorama); a segmental head on a door with a transom bar floats in the openings gate (167 uses a stone ring instead).
   - herengracht-174-184 / keizersgracht-181-183 / raadhuisstraat-38-50: `houseShells` cannot hip, tower or cross-gable (H184 keeps 3DBAG's roof; 38–40's east end gables where the photo hips); no curved or triangular erker (R42, R44, R38–40 as boxes); H184's Herengracht face behind a tree (bays approximate); H176's dormer balustrade and K181's fanlight ring unconfirmed. Kit bugs to fix with a rebuild of the users: `segmentalArc` flips when the rise is exactly half the width (−0 from atan2); `houseShells` rounds corners to 3 decimals and the 1e-4 m front clip can then nick a front. The openings gate treats `white` walls as openings (painted fronts need another slot).
   - kloveniersburgwal-39-55: Onkelboerensteeg sides of K45/K47 and K55's Zandstraat side inferred (no usable panorama); K41/K43/K51 saddles parallel to the street (3DBAG ridges run back; needs a neck-gable-aware roof); K39's hipped mansard drawn as a vertical slate band on the Nieuwe Hoogstraat; K53 oculus reliefs, K49 crest and neck-gable carving as outlines. Left on the tiles from the cluster: Zanddwarsstraat 6B/6C/10/12, Zandstraat 11/15, Nieuwe Hoogstraat 8 (1895 shopfront). review-sheet.ts wants an option for panoramas >35 m away (canal fronts are seen from across 40 m of water).
+  - **Antigravity Centrum waves retired (2026-12-17):** the wave branches are not merged; their pand groupings are in `artifacts/ensembles/antigravity-centrum-groupings.json` (346 ensembles; HISTORY 2026-12-17). Uncovered top-50 clusters with groupings that fit a lane: #13 Leidsegracht / Keizersgracht 439, #16 Nieuwe Spiegelstraat 55, #17 Keizersgracht 503, #20 Keizersgracht 584, #28 Eerste Weteringdwarsstraat, #38 Groenburgwal, #47 Beulingstraat. Deleting the six remote branches waits on David.
   - **Centrum ensembles re-reviewed (user 2026-12-09):** all 11 held ensembles redrawn from rectified panoramas and back in the game (one roof per house via `houseShells`, with `across` for ridges running back). Still not to be merged until reviewed the same way: the 5 on lane/centrum-ensembles-20261208 (cb1288c84d): brouwersgracht-48-56, keizersgracht-208-216, keizersgracht-557-565, oudezijds-achterburgwal-74-82, singel-20-34. Left on the re-reviewed ones: herengracht-411-435's Leidsegracht side and rear inferred (only close-up crops); spiegelgracht shop lettering and the bay railing (solid parapet); groenburgwal #49 gevelsteen relief, #51 claw carving, stoop steps; OZV H1 neck crown above the crop, H4/H5 gable lights not set in; NH 181-235 neck-gable carving outlines only; geldersekade the corner star ornament, the Pancakes terrace, stickered gable lights, the cornice house's front hip as a parallel saddle; NZV neck-gable houses roofed parallel to the street (3DBAG and the orthophoto show ridges running back; needs a neck-gable-aware roof), lions as plain claws, attic reliefs reduced, inscription unlettered, north-lane and Spuistraat walls unverified. nieuwe-herengracht-93-143 rebuilds differently from its committed GLB with the current kit (drift seen by the ens-b lane): check after the next full build.
   - Rounds since 2026-12-08 stay on integrate/20261206 for the periodic integration to main (another session integrates). Rounds 33 (Roodenburgh, Zaanhof), 34 (gap fixes) and 35 (Van der Mey, Gratama) done; 36 (Staal-Kropholler Orteliusstraat, Kramer Gibraltarstraat) done and integrated to main; next the storefronts lane onto main (user 2026-12-09), round 37 (gap fixes) done; rounds 38 (Roodenburgh Vespuccistraat), 39 (Loogman Amstelkade, Eldering Da Costaplein) 40 (Lammers Amsteldijk, Van Looy Frederik Hendrikbuurt; on main at 91348181c1) and 41 (Roodenburgh Surinameplein, De Jong De Lairessestraat) done; the Centrum ensemble re-review running; no Noord complexes (user 2026-12-09); next integration carries them. The periodic integration must run a full build-manual-landmarks (source hashes are stale after round 34's kit change).
   - roodenburgh-surinameplein/-surinamestraat: pavement arches as 1.2 m recesses, not a passage; knee stacks without corbelling; corner bays wrap two floors in the photo (one-floor oriel); the Surinamestraat top-floor setback drawn flush; shop signs; court sides inferred.
