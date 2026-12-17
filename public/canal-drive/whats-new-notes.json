@@ -270,6 +270,26 @@
     },
     {
       "date": "2026-12-17",
+      "title": "Far walls keep their storeys",
+      "text": "Looking down a long street, the far walls no longer turn into flat pale slabs beside buildings that still show windows. Where a wall is too far or too edge-on to draw its windows cleanly, it now keeps its rows instead: window bands, brick between the storeys, sills and the ground floor, receding down the street.",
+      "where": [
+        4.86645,
+        52.3618
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-far-walls-rows-brederode-zoom.jpg",
+          "alt": "Brederodestraat far walls: flat pale slab before (left), storey rows and brick after (right)",
+          "caption": "Before | after",
+          "guard": {
+            "kind": "single",
+            "reason": "Before|after composite of the far walls. The pair guard's mean difference stays under 3 % by design: the rows average to the same mean colour the flat wall had, only spread into bands."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "No more white plates floating off flats",
       "text": "Some post-war blocks had a flat white plate hanging in the air in front of an upstairs window, like the one over the Broodjeszaak on Pieter Calandlaan. It was meant to be three satellite dishes, picked at random for three in ten post-war walls, but each was drawn as a flat square and they landed on top of each other. Nothing we read says which flats have dishes, so they are gone.",
       "images": [
@@ -293,7 +313,12 @@
         {
           "src": "whats-new/2026-12-17-loading-quips-before.jpg",
           "guard": {
-            "target": [0.2, 0.3, 0.6, 0.4],
+            "target": [
+              0.2,
+              0.3,
+              0.6,
+              0.4
+            ],
             "reason": "the loading text and bar sit in the middle of a mostly blank paper screen"
           },
           "alt": "Loading screen with the joke as the title, late in the load",

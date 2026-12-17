@@ -543,8 +543,11 @@ export const DECLERCQ_SEAM = { label: 'De Clercqstraat, the seam across the road
  * bridge kerb at its middle probe, the whole run was drawn on the deck's level, its Amsterdammertjes with it, a dotted
  * fence 4 m over the street (roadSurfaces.ts kerbLevels). The pin: the highest kerb or bollard vertex over the riding
  * surface within `half` m of the place stays under `maxM`; `kerbLevels: false` puts the fence back.
+ * Since 0725b9c62b (2026-12-13, deckLevelHeight's lateral bound: no deck level more than 15 m off a deck's half-width)
+ * the quay kerb lies past that bound too, so `kerbLevels: false` alone measures 1.03 m: two fixes now hold the place.
+ * The pin's before turns both off (`deckLevelReach: false`, measured 4.83 m), and kerbLevels alone must still hold it.
  */
-export const FLYING_KERB = { label: 'Korte Prinsengracht east quay at the Haarlemmer Houttuinen (434f9ae2)', at: [4.88990, 52.38185] as [number, number], half: 14, maxM: 1.3, pinMinM: 3 }; // measured 2026-11-30: 1.05 / 4.88 (a bollard's 0.86 m on the 0.15 m kerb)
+export const FLYING_KERB = { label: 'Korte Prinsengracht east quay at the Haarlemmer Houttuinen (434f9ae2)', at: [4.88990, 52.38185] as [number, number], half: 14, maxM: 1.3, pinMinM: 3 }; // measured 2026-11-30: 1.05 / 4.88 (a bollard's 0.86 m on the 0.15 m kerb); 2026-12-17: 1.05, kerbLevels alone 1.05, both off 4.83
 export async function kerbFloat(readExtract: Read, opts: Record<string, boolean>, at: [number, number], half: number): Promise<number> {
   const st = new GroundStore(readExtract, { roads: true, ...opts });
   await st.init();
@@ -576,9 +579,11 @@ export async function floatingDeckEnds(readExtract: Read, opts: Record<string, b
   return buildCell(await st.cellInput(st.cellAt(cx, cy), 0)).stats.bridges.floating.filter(f => f.startsWith(`${id}:`));
 }
 export async function fbNight20261130Regressions(readExtract: Read, check: Check): Promise<void> {
-  const k = FLYING_KERB, now = await kerbFloat(readExtract, {}, k.at, k.half), was = await kerbFloat(readExtract, { kerbLevels: false }, k.at, k.half);
+  const k = FLYING_KERB, now = await kerbFloat(readExtract, {}, k.at, k.half), was = await kerbFloat(readExtract, { kerbLevels: false, deckLevelReach: false }, k.at, k.half);
+  const kerbOnly = await kerbFloat(readExtract, { deckLevelReach: false }, k.at, k.half);
   check(now <= k.maxM, `${k.label}: highest kerb/bollard vertex ${now.toFixed(2)} m over the riding surface (<= ${k.maxM})`);
-  check(was >= k.pinMinM, `${k.label}: without kerbLevels ${was.toFixed(2)} m (>= ${k.pinMinM}, the pin is live)`);
+  check(kerbOnly <= k.maxM, `${k.label}: kerbLevels alone (no deckLevelHeight reach bound) ${kerbOnly.toFixed(2)} m (<= ${k.maxM})`);
+  check(was >= k.pinMinM, `${k.label}: without kerbLevels and the deckLevelHeight reach bound ${was.toFixed(2)} m (>= ${k.pinMinM}, the pin is live)`);
   const b = LAMONG_BRIDGE, ends = await floatingDeckEnds(readExtract, {}, b.at, b.id), before = await floatingDeckEnds(readExtract, { reachDeckWidth: false }, b.at, b.id);
   check(ends.length === 0, `${b.id} (${b.label}): floating ends [${ends.join('; ')}] (none)`);
   check(before.length > 0, `${b.id}: without reachDeckWidth ${before.length} floating end(s) (>= 1, the pin is live)`);

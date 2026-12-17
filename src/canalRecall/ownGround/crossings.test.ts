@@ -63,6 +63,35 @@ test('validateRecord catches what a hand edit breaks', () => {
   assert.match(validateRecord(record({ kind: 'bogus' as never })).join(), /unknown kind/);
 });
 
+test('game.carriedWays: validated, and carried into the runtime extract', () => {
+  const road = { plan: { decks: [{ ring: box(-15, -6, 15, 6), carries: 'motorway' as const }] }, kind: 'road-over-road' as const };
+  assert.deepEqual(validateRecord(record({ ...road, game: { carriedWays: { add: [7381785], drop: [26956988] } } })), []);
+  assert.match(validateRecord(record({ ...road, game: { carriedWays: { add: [5], drop: [5] } } })).join(), /both add and drop/);
+  assert.match(validateRecord(record({ ...road, game: { carriedWays: { add: [-1] } } })).join(), /lists of OSM way ids/);
+  assert.match(validateRecord(record({ ...road, game: { carriedWays: { add: ['7' as never] } } })).join(), /lists of OSM way ids/);
+  assert.match(validateRecord(record({ game: { carriedWays: { add: [5] } } })).join(), /without a road deck/);
+  const rt = runtimeOf([record({ ...road, game: { cuts: 'none', carriedWays: { add: [7381785] } } })]).records[0];
+  assert.deepEqual(rt.game, { cuts: 'none', carriedWays: { add: [7381785] } });
+});
+
+test('heights.streetsUnder: one level per ground polygon under the deck, validated, kept in the runtime; absent = as before', () => {
+  const base = record();
+  const sq: LngLat[] = [[4.9, 52.37], [4.9001, 52.37], [4.9001, 52.3701], [4.9, 52.3701]];
+  const su = { ring: sq, nap: -0.3, source: 'BGT wegdeel G0363.x' };
+  const withSu = record({ heights: { ...base.heights, streetsUnder: [su, { ...su, nap: 1.2, source: 'BGT begroeidTerreindeel G0363.y' }] } });
+  assert.deepEqual(validateRecord(withSu), []);
+  const errs = (h: object) => validateRecord(record({ heights: { ...base.heights, ...h } })).join();
+  assert.match(errs({ streetsUnder: [] }), /empty/);
+  assert.match(errs({ streetsUnder: [{ ...su, ring: sq.slice(0, 2) }] }), /not a polygon/);
+  assert.match(errs({ streetsUnder: [{ ...su, nap: 99 }] }), /not a NAP level/);
+  assert.match(errs({ streetsUnder: [{ ...su, source: '' }] }), /source/);
+  if (base.heights.soffit !== undefined) assert.match(errs({ streetsUnder: [{ ...su, nap: base.heights.soffit + 1 }] }), /under the soffit/);
+  const rt = runtimeOf([withSu]).records[0];
+  assert.deepEqual(rt.heights.streetsUnder?.map(x => x.nap), [-0.3, 1.2]);
+  assert.equal(rt.heights.streetsUnder?.[0].source, 'BGT wegdeel G0363.x');
+  assert.ok(!('streetsUnder' in runtimeOf([base]).records[0].heights));
+});
+
 test('auto-checked records (review.by auto): validated, in the runtime marked auto, acting like reviewed ones', () => {
   const auto = record({ id: 'test-auto', reviewed: null, evidence: { sources: ['BGT x'], ortho: [], panoramas: [], notes: '' }, review: { by: 'auto', checks: ['bgt-deck', 'clearance'], at: '2026-12-17' } });
   assert.deepEqual(validateRecord(auto), []);
