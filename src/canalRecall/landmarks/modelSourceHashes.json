@@ -1,5 +1,5 @@
 {
-  "toolchain": "7dbdf4944598f874ed9db5f2052c7ec482748f1c2429c2e517d97bdfb72b3e78",
+  "toolchain": "2c5520bf6d513bac6be4e5a12d233da5787e681c63cdf752a59a00a6f566d87c",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -250,6 +250,7 @@
     "fire-station-zebra": "b74f0fc6c00bfc2cf6dc3639478e438417641868fbf34364a42aa38a2694ac06",
     "flevoparkbad": "35cf9100ba340527569a0b2b842254d4f74df83a857f0e2a119aa18698b0c703",
     "foam": "1f9aa2e9be53a2ddebb29d8cc1aaf50e10839ede3931389450e5b3f2805b4972",
+    "food-center-gate": "14433b44b909af9cd8585c5fd1d86371c8c7679e5ccc44ca011c70f9668de413",
     "forum-office": "1b7de73cd71fa95bfddc62e782561cb6783971272532fbde86c44180955b73ed",
     "frascati": "7091c53b69d3a885c45af18f239bf3ccbd99b9d0a1454f447224a430973edf34",
     "gandhi-churchill-laan": "8182164f18636be3efcfffb5b7cbcfab03abbf5f2af403cba49d74d0b3c98439",

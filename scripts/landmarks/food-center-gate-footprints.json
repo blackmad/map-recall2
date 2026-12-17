@@ -1,0 +1,71 @@
+{
+ "id": "food-center-gate",
+ "anchor": [
+  4.8674976,
+  52.3762314
+ ],
+ "coordinateConvention": "native metres: x east, z south, y up from the gate ground; origin on the triangulated beam line under the sign's centre",
+ "sources": [
+  "Beam line triangulated from Gemeente Amsterdam panoramas recording_2025-06-18_10-57-50_00970 (4.867640412, 52.375832553) and recording_2025-06-17_11-17-15_01601 (4.867273556, 52.375816050), CC BY 4.0: sign centre bearings 347.7 / 17.2 deg, west end 327.7 / 357.0, middle piers 340.2 / 355.7 and east end 14.0 from the first; line bearing 80.2 deg, moved 2.0 m south onto the gatehouse's south face (BAG).",
+  "Gatehouse ring: BAG pand 0363100012083882 (CC0) from the building-tiles extract."
+ ],
+ "frame": {
+  "origin": [
+   0,
+   0
+  ],
+  "tangent": [
+   0.9854,
+   -0.1702
+  ],
+  "n": [
+   0.1702,
+   0.9854
+  ]
+ },
+ "boothPand": "NL.IMBAG.Pand.0363100012083882",
+ "boothRing": [
+  [
+   0.571,
+   -8.246
+  ],
+  [
+   -3.643,
+   -7.362
+  ],
+  [
+   -2.215,
+   -1.172
+  ],
+  [
+   -0.72,
+   -0.177
+  ],
+  [
+   1.047,
+   -0.619
+  ],
+  [
+   1.998,
+   -2.167
+  ]
+ ],
+ "footprintRing": [
+  [
+   4.8672465,
+   52.3762002
+  ],
+  [
+   4.8678295,
+   52.376262
+  ],
+  [
+   4.8677981,
+   52.3763735
+  ],
+  [
+   4.8672152,
+   52.3763116
+  ]
+ ]
+}

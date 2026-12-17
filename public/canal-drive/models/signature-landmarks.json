@@ -335431,6 +335431,117 @@
       "triangles": 4211,
       "bytes": 76740,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "food-center-gate": {
+      "id": "food-center-gate",
+      "name": "Food Center Amsterdam entrance gate, Jan van Galenstraat",
+      "modelUrl": "./models/food-center-gate.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012083882"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8674976,
+          52.3762314
+        ],
+        "headingDegrees": 80.2,
+        "lengthMetres": 40.2,
+        "widthMetres": 12.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.8674976,
+          52.3762314
+        ],
+        "northOffsetDegrees": 0,
+        "source": "No BAG pand for the portal: beam line triangulated from the world-aligned Gemeente Amsterdam panoramas recording_2025-06-18_10-57-50_00970 and recording_2025-06-17_11-17-15_01601 (CC BY 4.0), depth fixed on the gatehouse's BAG ring (pand 0363100012083882, CC0, drawn by this model and suppressed); heights scaled on the beam; detail from TMX7316010203-002552_pano_0002_000973 and _000000 (2022). Canopy depth and column grid inferred. See scripts/landmarks/food-center-gate-footprints.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 13.2,
+      "assetKind": "building",
+      "galleryView": {
+        "theta": 3,
+        "phi": 1.25
+      },
+      "materialOverrides": {
+        "brick": "#917b76",
+        "stone": "#f4f4f0",
+        "concrete": "#b9b9b4",
+        "blue": "#2c3b5e",
+        "slate": "#6c6a66",
+        "dark": "#4a4a47",
+        "ochre": "#c9c4a6",
+        "glass": "#4c5a62"
+      },
+      "attribution": {
+        "title": "Food Center Amsterdam entrance gate, Jan van Galenstraat, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-18_10-57-50_00970/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry: the brick portal beam on its piers, the white band lettered GROOTHANDELSMARKT IN VERS EN DIVERS, the white half-disc sign lettered FOOD CENTER AMSTERDAM (plain lettering in an approximate typeface; the triangle logo not drawn), the canopy on navy columns and the cream gatehouse on its BAG ring (CC0), read and triangulated from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8672465,
+              52.3762002
+            ],
+            [
+              4.8678295,
+              52.376262
+            ],
+            [
+              4.8677981,
+              52.3763735
+            ],
+            [
+              4.8672152,
+              52.3763116
+            ],
+            [
+              4.8672465,
+              52.3762002
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -18.16748046875,
+          -4.7683716530855236e-8,
+          -15.605512619018555
+        ],
+        "max": [
+          22.773487091064453,
+          13.34999942779541,
+          4.73521089553833
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8674976,
+          52.3762314
+        ],
+        "altitudeMetres": -4.7683716530855236e-8,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 80.19999999999999,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 40.94096755981445,
+        "heightMetres": 13.349999475479127,
+        "depthMetres": 20.340723514556885,
+        "depthCoverage": 1.6272578811645508
+      },
+      "triangles": 5964,
+      "bytes": 75472,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
