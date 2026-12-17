@@ -1317,7 +1317,7 @@ test('dateTabletLayout: a pointed banner, the figures centred inside it; swallow
 
 // ---- open retail bays (retailBay(), live retail plan 2026-12-17) ----
 import {buildHandBlock, clampBayDepth, retailBay, shop, takeRetailBays, type Front} from './hand-block-kit';
-import {leftToRight, nativeToEastNorth, nativeToLngLat, pandOfBay, retailBaySidecar} from './retail-bay-sidecar';
+import {joinBayParts, leftToRight, nativeToEastNorth, nativeToLngLat, pandOfBay, retailBaySidecar} from './retail-bay-sidecar';
 import {bayEdge} from '../../src/canalRecall/retailBays/frame';
 import {bayProblems} from '../../src/canalRecall/retailBays/safeguard';
 import type {BuildingTools} from './cultural-builders';
@@ -1340,10 +1340,10 @@ const build = (deep: number, win: ReturnType<typeof shop>) => {
   return {parts: t.parts, bays: takeRetailBays()};
 };
 
-test('retailBay is shop()\'s cut with no glass, frame or bars: a void lined matt slate (not the gate glazing colour), 4 m deep by default', () => {
+test('retailBay is shop()\'s cut with no glass, frame or bars: a void lined matt slate, tagged as a void (not the gate glazing colour), 4 m deep by default', () => {
   const w = retailBay(5, 4, [0.1, 3.35]);
   assert.deepEqual({s: w.s, w: w.w, y: w.y}, {s: 5, w: 4, y: [0.1, 3.35]});
-  assert.deepEqual(w.o, {depth: 4, cols: 1, edge: 0, back: 'slate', reveal: 'slate', sill: false});
+  assert.deepEqual(w.o, {depth: 4, cols: 1, edge: 0, back: 'voidLining', reveal: 'voidLining', sill: false});
   assert.deepEqual(w.bay, {});
   assert.equal(w.across, true);
   assert.equal(retailBay(5, 4, undefined, {depth: 1.8, lining: 'bronze'}).o!.depth, 1.8);
@@ -1389,6 +1389,8 @@ test('the sidecar: surveyed placement to lng/lat, viewer\'s left to right, pand 
   // the bay's middle is on the party line x = 0: its quarter points settle it on the first ring holding one
   assert.equal(pandOfBay(fp, bays[0]).pandId, '0363100000000002');
   assert.equal(pandOfBay(fp, {...bays[0], a: [-4, 4], b: [-1, 4]}).pandId, '0363100000000001');
+  // a single-pand model's footprints carry only `nativeRing` (Kinkerstraat 227-263)
+  assert.equal(pandOfBay({bagId: '0363100000000003', nativeRing: fp.nativeRings[1]}, bays[0]).pandId, '0363100000000003');
   for (const northOffsetDegrees of [0, 37, -120]) {
     const sp = {...spec, surveyed: {...spec.surveyed, northOffsetDegrees}};
     const {sidecar} = retailBaySidecar(sp, fp, bays, c => ({slate: '#4A525D'} as Record<string, string>)[c]);
@@ -1405,4 +1407,17 @@ test('the sidecar: surveyed placement to lng/lat, viewer\'s left to right, pand 
   const painted = build(8, retailBay(5, 4, [0.1, 3.35], {paint: '#ece6da'})).bays;
   assert.equal(retailBaySidecar(spec, fp, painted, () => '#000000').sidecar.bays[0].paint, '#ece6da');
   assert.deepEqual(nativeToLngLat(spec, [0, 0]), [4.9, 52.37]);
+});
+
+test('joinBayParts: a sliver of a bay past a party wall joins the bay in the longer part\'s pand; two real parts stay apart', () => {
+  const part = (pandId: string, a: P2, b: P2) => ({front: 'w', s: [a[0], b[0]] as [number, number], a, b, n: [0, -1] as P2, y0: 0.1, y1: 3.4, depthM: 4, askedDepthM: 4, wallCol: 'slate' as const, pandId});
+  const j = joinBayParts([part('1', [0, 0], [4.7, 0]), part('2', [4.7, 0], [4.78, 0])]);
+  assert.equal(j.length, 1);
+  assert.equal(j[0].pandId, '1');
+  assert.deepEqual(j[0].b, [4.78, 0]);
+  const k = joinBayParts([part('1', [0, 0], [0.3, 0]), part('2', [0.3, 0], [4, 0])]);
+  assert.equal(k.length, 1);
+  assert.equal(k[0].pandId, '2');
+  // a bay split evenly over two panden stays two bays, one per pand
+  assert.equal(joinBayParts([part('1', [0, 0], [2, 0]), part('2', [2, 0], [4, 0])]).length, 2);
 });
