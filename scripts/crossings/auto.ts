@@ -580,8 +580,10 @@ async function main(): Promise<void> {
   // check:viaducts (npm run check:viaducts … --json=artifacts/crossings/auto/check-viaducts.json) on the drawn ground:
   // a record it fails stays out of the runtime (an auto one is not registered; a read one is written unreviewed, the
   // reasons in its notes) until the runtime draws it or the record is listed in check-viaducts.known.json.
-  const checkFile = argOf('--viaduct-check') ?? 'artifacts/crossings/auto/check-viaducts.json';
-  const drawn = new Map<string, string[]>(existsSync(checkFile) ? (JSON.parse(readFileSync(checkFile, 'utf8')) as { registered: { id: string; failures: string[] }[] }).registered.map(e => [e.id, e.failures]) : []);
+  // Several runs, comma-separated, later ones winning for the records they measured: a run sees only the records then
+  // in the runtime, so a record demoted by an earlier run keeps that run's verdict.
+  const checkFiles = (argOf('--viaduct-check') ?? 'artifacts/crossings/auto/check-viaducts.json').split(',');
+  const drawn = new Map<string, string[]>(checkFiles.filter(f => existsSync(f)).flatMap(f => (JSON.parse(readFileSync(f, 'utf8')) as { registered: { id: string; failures: string[] }[] }).registered.map(e => [e.id, e.failures] as [string, string[]])));
   for (const r of results) {
     if ((r.verdict !== 'auto' && r.verdict !== 'registered') || !r.records) continue;
     const fails = r.records.filter(q => drawn.get(q.id)?.length);

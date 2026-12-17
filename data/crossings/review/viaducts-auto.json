@@ -529,6 +529,88 @@
    "census": "road:w376302757",
    "verdict": "confirmed",
    "notes": "SPOT agrees (water): a footbridge over the ditch among the houses."
+  },
+  {
+   "census": "road:w35217026",
+   "verdict": "corrected",
+   "set": {
+    "binds": {
+     "over": [
+      35217026,
+      39952967
+     ],
+     "under": [
+      7382664,
+      1269104014
+     ],
+     "bgt": [
+      "G0363.a7e04117fd314181b72b84524a5dadb2",
+      "L0002.0e3caac76af241f1b06cbbb12348c477",
+      "L0002.61b0f7f7d6274c569b9101ba4a97fb78",
+      "L0002.9562243cc29044b0a5a5ac1c17f65756"
+     ]
+    },
+    "heights": {
+     "streetUnder": -0.1,
+     "deckTop": 5.45,
+     "soffit": 4.55,
+     "soffitEstimated": true
+    }
+   },
+   "notes": "A10 West / Jan van Galenstraat (S104), David's 'no viaduct here?' (beb400ef, 4b0c676d). Ortho: the junction is an oval at the Jan van Galenstraat's level with the A10 West in a cutting through it; this is the southern of the two decks over the cutting (BGT G0363.a7e04117, 1176 m2), carrying the westbound carriageway and its cycle path. Panorama 00056 stands on it: railing at the deck edge, the motorway below. AHN: the street on embankment at 5.1-5.45 on both sides, crest 5.45 on the deck; the A10 under it at -0.17..0.11 (dtm through the oval's opening). Under: the two A10 carriageways only (the ramps and paths the auto draft listed only touch the ring's 4 m margin). Deck top from the crest, not the draft's dsm (cars)."
+  },
+  {
+   "census": "road:w119440847",
+   "verdict": "corrected",
+   "set": {
+    "binds": {
+     "over": [
+      119440847,
+      741646135
+     ],
+     "under": [
+      7382664,
+      1269104014
+     ],
+     "bgt": [
+      "G0363.8e8596772c7f4e2d813f0460d04e5a4d",
+      "L0002.11a2c28b3afa49aebc97532fe8317e78",
+      "L0002.8c317791cdb14c88864a31688b9cabdd",
+      "L0002.ee9b1079cb3f46fa855ccbcf96002ebb"
+     ]
+    },
+    "heights": {
+     "streetUnder": -0.1,
+     "deckTop": 5.4,
+     "soffit": 4.5,
+     "soffitEstimated": true
+    }
+   },
+   "notes": "A10 West / Jan van Galenstraat (S104), the northern deck over the cutting (BGT G0363.8e859677, 1177 m2): the eastbound carriageway (way 741646135) and its cycle path. Panorama 00192 on it looking south: the railing, the far deck across the oval's opening. AHN: approaches 5.14-5.36, deck crest about 5.4; the A10 under at -0.19..0.11. Under: the A10 carriageways only (cycleway 1389367258 and 118449744 meet the margin at grade on the embankment). check:viaducts on the drawn ground: the cycle paths on the embankment at the ring's ends (1389367258, 118449744) are measured as streets under it (clearance 2.32, 1.02) and the east end steps 0.23 m; a ring trimmed 2 m at both ends steps 0.32-0.50 m instead (the drawn embankment at the ends lies 1.5-3 m under AHN), so the BGT ring is kept."
+  },
+  {
+   "census": "road:w36962353",
+   "verdict": "corrected",
+   "set": {
+    "binds": {
+     "over": [
+      36962353
+     ],
+     "under": [
+      168978409
+     ],
+     "bgt": [
+      "G0363.9cbf746c892c4de0a78423b279d854cf"
+     ]
+    },
+    "heights": {
+     "streetUnder": 0.45,
+     "deckTop": 4.9,
+     "soffit": 4.0,
+     "soffitEstimated": true
+    }
+   },
+   "notes": "Jan van Galenstraat east of the A10 junction: the street on its embankment (AHN 4.75-5.0) bridges the cycle underpass, way 168978409 (tunnel=yes, layer -1), BGT deck G0363.9cbf746c (677 m2). The underpass floor at 0.41-0.54 either side; dsm on the deck 4.88. Panorama 01484 looks west along the deck: flush carriageway, no visible bridge, as an embankment culvert-type underpass is. The tunnel regression cycleway-168978409 labels it 'under the rail embankment by the Postjesweg'; it is under the Jan van Galenstraat embankment."
   }
  ]
 }
