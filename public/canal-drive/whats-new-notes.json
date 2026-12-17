@@ -11,24 +11,13 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-17-far-walls-rows-brederode-zoom-before.jpg",
-          "alt": "Brederodestraat far walls as flat pale slabs",
-          "caption": "Before"
-        },
-        {
-          "src": "whats-new/2026-12-17-far-walls-rows-brederode-zoom-after.jpg",
-          "alt": "Brederodestraat far walls with storey rows and brick",
-          "caption": "After"
-        },
-        {
-          "src": "whats-new/2026-12-17-far-walls-rows-brederode-before.jpg",
-          "alt": "Brederodestraat whole frame before",
-          "caption": "Before"
-        },
-        {
-          "src": "whats-new/2026-12-17-far-walls-rows-brederode-after.jpg",
-          "alt": "Brederodestraat whole frame after",
-          "caption": "After"
+          "src": "whats-new/2026-12-17-far-walls-rows-brederode-zoom.jpg",
+          "alt": "Brederodestraat far walls: flat pale slab before (left), storey rows and brick after (right)",
+          "caption": "Before | after",
+          "guard": {
+            "kind": "single",
+            "reason": "Before|after composite of the far walls. The pair guard's mean difference stays under 3 % by design: the rows average to the same mean colour the flat wall had, only spread into bands."
+          }
         }
       ]
     },
