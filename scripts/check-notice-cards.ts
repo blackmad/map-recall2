@@ -165,8 +165,10 @@ const stub = (text: string, font: string) => {
   assert.equal(short.nameFontSize, 24, 'a short name keeps the full size');
   assert.ok(long.nameFontSize < short.nameFontSize, 'a long name shrinks');
   assert.ok(long.nameFontSize >= 16, 'but never below the readable floor');
-  assert.equal(short.heading, 'ENTERING NEIGHBORHOOD');
-  assert.equal(measurePostcard({ name: 'De Pijp', kind: 'quarter' }, stub).heading, 'ENTERING QUARTER');
+  assert.equal(short.heading, 'ENTERING NEIGHBOURHOOD');
+  // OSM's place kinds read as a rider says them (2026-12-17): a quarter is a neighbourhood, a suburb a district.
+  assert.equal(measurePostcard({ name: 'De Pijp', kind: 'quarter' }, stub).heading, 'ENTERING NEIGHBOURHOOD');
+  assert.equal(measurePostcard({ name: 'Oud-Zuid', kind: 'suburb' }, stub).heading, 'ENTERING DISTRICT');
   assert.ok(short.textLeft >= short.photoWidth,
     'the name starts at or past the photo edge, never under it');
 }
@@ -175,7 +177,7 @@ const stub = (text: string, font: string) => {
 {
   const card = measurePostcard({ name: 'Marineterrein', imageArea: 'Centrum', checklist: '3 of 9 places' }, stub);
   assert.equal(card.caption, '3 of 9 places · Amsterdam');
-  assert.equal(card.heading, 'ENTERING NEIGHBORHOOD');
+  assert.equal(card.heading, 'ENTERING NEIGHBOURHOOD');
   assert.equal(measurePostcard({ name: 'Marineterrein', checklist: 'all 9 places', stamped: true }, stub).heading, 'PASSPORT STAMP');
   assert.equal(measurePostcard({ name: 'Marineterrein', checklist: '' }, stub).caption, 'Amsterdam', 'no list, no change');
 }
