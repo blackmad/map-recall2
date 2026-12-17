@@ -1,0 +1,8 @@
+{
+  "id": "oba-banne",
+  "partyWallBearings": [
+    307,
+    37
+  ],
+  "partyWallNote": "307 and 37: the pavilion's north-west and north-east walls stand inside the Banne Centrum shopping mall (OSM way w280657737, 9 m, wraps the pavilion on those two sides; scripts/pand-reference exposedWalls finds only the 127 and 217 walls exposed, landmark-brief 2026-12-17). The glass front (w01-127) shows the mall interior behind it."
+}
