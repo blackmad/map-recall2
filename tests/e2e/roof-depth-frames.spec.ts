@@ -71,6 +71,9 @@ test('roof depth: close and chase frames', async ({ page }, info) => {
     const settle = await settleForShot(page, p.id, 240_000);
     await setPose(page, lat, lng, h);
     await page.waitForTimeout(2500);
+    // A/B pairs: hold the clearance pitch where it is (engine/gameCamera.ts applyClearance eases it for many seconds
+    // under tall fronts, so two shots a second apart differ by a degree of pitch).
+    if (process.env.RD_AB) await page.evaluate(() => { const s = (window as any).canalRecallGame.vectorMap.solver; if (!s || s.__held) return; const held = s.clearancePitch; s.__held = true; s.applyClearance = (view: { pitch: number }) => Math.min(view.pitch, held ?? view.pitch); });
     await shot(page, `${out}/${p.id}.png`);
     const cam = await page.evaluate(() => { const vm = (window as any).canalRecallGame.vectorMap; const mats: Record<string, number> = {};
       vm._sharedFrame?.scene?.traverse?.((o: any) => { const m = o.isMesh ? o.material : null; if (!m || !String(m.name ?? '').startsWith('city-look/')) return; const k = `${m.name}${m.defines && 'CITY_ROOF_DEPTH' in m.defines ? ' +roofDepth' : ''}`; mats[k] = (mats[k] ?? 0) + 1; });
@@ -78,9 +81,15 @@ test('roof depth: close and chase frames', async ({ page }, info) => {
     writeFileSync(`${out}/${p.id}.json`, JSON.stringify({ pose: p, settle, cam, errors }, null, 1));
     if (process.env.RD_AB) {
       // The same frame with the roof depth's A/B knob at 0 (look/roofDepth.ts roofDepthMix): an aligned "before".
-      await page.evaluate(() => { const m = (globalThis as any).__canalRecallRoofDepthMix; if (m) m.value = 0; });
-      await shot(page, `${out}/${p.id}-mix0.png`);
-      await page.evaluate(() => { const m = (globalThis as any).__canalRecallRoofDepthMix; if (m) m.value = 1; });
+      // Straight after the "on" shot (the camera drifts over seconds), then "on" again: the drift between the two "on"
+      // shots is the pair's noise floor.
+      const quick = async (mix: number, path: string) => {
+        await page.evaluate((mix) => { const m = (globalThis as any).__canalRecallRoofDepthMix; if (m) m.value = mix; const vm = (window as any).canalRecallGame.vectorMap; for (let k = 0; k < 2; k++) (vm.settleTick ? vm.settleTick() : vm.host?.triggerRepaint?.()); }, mix);
+        await page.waitForTimeout(150);
+        await page.screenshot({ path, type: 'png' });
+      };
+      await quick(0, `${out}/${p.id}-mix0.png`);
+      await quick(1, `${out}/${p.id}-mix1.png`);
     }
     if (process.env.RD_MOVE) {
       // The rider advances 1.5 m a frame along the heading: the camera follows, the roofs slide through the frame.
