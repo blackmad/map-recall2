@@ -183,7 +183,7 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'test:markets', 'test:terraces', 'check:tunnels', 'check:ground-spots', 'test:map-guard',
+  'check:pilaster-tone', 'test:markets', 'test:terraces', 'check:tunnels', 'check:ground-spots', 'check:viaducts', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'test:bag-tiles',
@@ -214,7 +214,7 @@ export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric']);
 
 /** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run.
  *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
-export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:rail-joins', 'check:ground-spots', 'check:tunnels', 'test:own-ground']);
+export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:rail-joins', 'check:ground-spots', 'check:tunnels', 'check:viaducts', 'test:own-ground']);
 
 /**
  * Scripts the result cache (scripts/gate/results.ts) must never answer for, whatever their trace says. The tracer

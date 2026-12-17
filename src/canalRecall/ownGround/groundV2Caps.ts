@@ -39,3 +39,30 @@ export function cappedRelief(relief: (x: number, y: number) => number, caps: rea
     return relief(x, y);
   };
 }
+
+/** Bucket size of `reliefCapIndex`, scene metres. */
+export const CAP_BUCKET_M = 64;
+
+/**
+ * cappedRelief over many caps (the whole register, for the worker's relief: lane viaduct-decks-20261217,
+ * `?dryWayDecks=registered`): the same answer point for point (the first cap in `caps`' order whose ring holds the
+ * point, min of its z and the relief), with each point testing only the caps whose box meets its CAP_BUCKET_M bucket.
+ * A bucket keeps its caps in `caps`' order, and every cap holding a point is in that point's bucket, so the first found
+ * is the first overall.
+ */
+export function reliefCapIndex(relief: (x: number, y: number) => number, caps: readonly FloorCap[]): (x: number, y: number) => number {
+  if (!caps.length) return relief;
+  const buckets = new Map<number, FloorCap[]>(), key = (bx: number, by: number) => bx * 65536 + by;
+  for (const c of caps) for (let bx = Math.floor(c.box[0] / CAP_BUCKET_M); bx <= Math.floor(c.box[2] / CAP_BUCKET_M); bx++)
+    for (let by = Math.floor(c.box[1] / CAP_BUCKET_M); by <= Math.floor(c.box[3] / CAP_BUCKET_M); by++) (buckets.get(key(bx, by)) ?? buckets.set(key(bx, by), []).get(key(bx, by))!).push(c);
+  return (x, y) => {
+    const list = buckets.get(key(Math.floor(x / CAP_BUCKET_M), Math.floor(y / CAP_BUCKET_M)));
+    if (list) for (const c of list) if (x >= c.box[0] && x <= c.box[2] && y >= c.box[1] && y <= c.box[3] && insideRing(c.ring, x, y)) return Math.min(c.z, relief(x, y));
+    return relief(x, y);
+  };
+}
+
+/** Every cap of the register (floorCapsNear over the whole plane), in the bake's order. */
+export function allFloorCaps(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2, datumNAP: number): FloorCap[] {
+  return floorCapsNear(records, project, datumNAP, [-Infinity, -Infinity, Infinity, Infinity]);
+}

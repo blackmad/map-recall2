@@ -25,7 +25,8 @@ import { lngLatToRd } from '../../src/canalRecall/facade/rdNew.ts';
 import { cellKey, localToLngLat, type ElevationIndex, type WaterCell } from '../../src/canalRecall/elevation/elevationData.ts';
 import { OWN_GROUND_BOXES, areaById } from '../../src/canalRecall/ownGround/boxes.ts';
 import { STALE_RELIEF } from '../../src/canalRecall/ownGround/staleRelief.ts';
-import { RAIL_VIADUCTS, capViaductFloor } from '../../src/canalRecall/ownGround/railViaducts.ts';
+import { RAIL_VIADUCTS, capViaductFloor, capRecordFloors, type GridFloorCap, type GridCapResult } from '../../src/canalRecall/ownGround/railViaducts.ts';
+import { CROSSINGS, floorCaps } from '../../src/canalRecall/ownGround/crossings.ts';
 
 const args = process.argv.slice(2);
 const opt = (k: string, d: string) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
@@ -42,6 +43,12 @@ const CORE_KM = Number(opt('core-km', 'Infinity'));
 const OUTER_STEP = Number(opt('outer-step', String(STEP)));
 const PREDICTOR = opt('predictor', 'dx') as Predictor;
 const ORIGIN_RD = lngLatToRd([GAME_ORIGIN.lng, GAME_ORIGIN.lat]);
+/**
+ * Floor caps from the reviewed crossing records (data/crossings runtime.json, crossings.ts floorCaps): each deck ring at
+ * the record's street level under it, lowering only (capRecordFloors). `--no-record-caps`: the build before them.
+ */
+const RECORD_CAPS: GridFloorCap[] = args.includes('--no-record-caps') ? [] : floorCaps(CROSSINGS, ll => { const p = lngLatToRd(ll); return [p.x, p.y]; })
+  .map(c => ({ id: c.id, rings: c.rings, z: c.streetNAP })).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 const tileStep = (tx: number, ty: number) => Math.hypot((tx + 0.5) * TILE - ORIGIN_RD.x, (ty + 0.5) * TILE - ORIGIN_RD.y) <= CORE_KM * 1000 ? STEP : OUTER_STEP;
 
 function wantedTiles(): Set<string> {
@@ -194,12 +201,13 @@ async function main(): Promise<void> {
   const index: GroundIndex = {
     version: 1, crs: 'EPSG:28992', vertical: 'NAP', stepM: STEP, tileSizeM: TILE, samples: n, heightUnitM: 0.01, tiles: [], ...(PREDICTOR !== 'dx' ? { predictor: PREDICTOR } : {}),
     sceneDatumNAP: +(WATER_LEVEL_NAP + FREEBOARD).toFixed(2), waterLevelNAP: WATER_LEVEL_NAP,
-    sources: { dtm: { service: 'https://service.pdok.nl/rws/ahn/wcs/v1_0', coverage: 'dtm_05m', licence: 'CC0 (AHN via PDOK)', fetched: new Date().toISOString().slice(0, 10) }, method: `water (elevation-v1 polygons, +0.5 m, and canal-level returns within 2 m of them) blanked; staleRelief.ts rings blanked (or set to their levelNAP); mean of measured 0.5 m pixels per ${STEP} m cell (≥ 1/4 measured); pits (findPits: ${PIT_DEFAULTS.radiusM} m closing, > ${PIT_DEFAULTS.minDepthM} m deep, ≤ ${PIT_DEFAULTS.maxAreaM2} m², level rim) and enclosed measured specks ≤ ${SPECK_MAX_M2} m² blanked; holes (buildings, water, bridges, pits) pull-push filled over the tile plus ${MARGIN} m margin, holes ≥ ${LARGE_HOLE_M2} m² capped at their rim's median; one 3×3 binomial smoothing pass; rail viaduct passages (railViaducts.ts) capped at their open sides' street level` },
+    sources: { dtm: { service: 'https://service.pdok.nl/rws/ahn/wcs/v1_0', coverage: 'dtm_05m', licence: 'CC0 (AHN via PDOK)', fetched: new Date().toISOString().slice(0, 10) }, method: `water (elevation-v1 polygons, +0.5 m, and canal-level returns within 2 m of them) blanked; staleRelief.ts rings blanked (or set to their levelNAP); mean of measured 0.5 m pixels per ${STEP} m cell (≥ 1/4 measured); pits (findPits: ${PIT_DEFAULTS.radiusM} m closing, > ${PIT_DEFAULTS.minDepthM} m deep, ≤ ${PIT_DEFAULTS.maxAreaM2} m², level rim) and enclosed measured specks ≤ ${SPECK_MAX_M2} m² blanked; holes (buildings, water, bridges, pits) pull-push filled over the tile plus ${MARGIN} m margin, holes ≥ ${LARGE_HOLE_M2} m² capped at their rim's median; one 3×3 binomial smoothing pass; rail viaduct passages (railViaducts.ts) capped at their open sides' street level${RECORD_CAPS.length ? '; reviewed crossing records\' deck rings (data/crossings, crossings.ts floorCaps) capped at their street level, lowering only' : ''}` },
     attribution: 'Heights: AHN (Rijkswaterstaat / PDOK), CC0',
   };
   const report: Record<string, unknown>[] = [];
   const sourceHashes: Record<string, string> = {};
   const viaductCaps: { id: string; levelsNAP: number[]; capped: number; mouthSamples: number }[] = [];
+  const recordCaps: (GridCapResult & { band: number })[] = [];
   let rawBytes = 0, gzBytes = 0, waterBlanked = 0, pitsBlanked = 0, staleBlanked = 0, specksDropped = 0, holesCapped = 0, coreTiles = 0, coreGz = 0, outerTiles = 0, outerGz = 0;
   for (const [ty, txs] of bands) {
     const minTx = Math.min(...txs), maxTx = Math.max(...txs);
@@ -253,6 +261,8 @@ async function main(): Promise<void> {
       const r = capViaductFloor(grid, [x0, y0], STEP, v, ll => { const p = lngLatToRd(ll); return [p.x, p.y]; }, measured);
       if (r.capped) viaductCaps.push({ id: v.id, levelsNAP: r.levels, capped: r.capped, mouthSamples: r.mouthSamples });
     }
+    // The crossing register's floor caps (lane viaduct-decks-20261217): after the Droogbak, never lifting.
+    if (RECORD_CAPS.length) for (const r of capRecordFloors(grid, [x0, y0], STEP, RECORD_CAPS)) recordCaps.push({ ...r, band: ty });
     for (const tx of txs) {
       const heights = new Float32Array(n * n);
       let meas = 0, min = Infinity, max = -Infinity, sum = 0;
@@ -280,7 +290,7 @@ async function main(): Promise<void> {
   const summary = {
     tiles: index.tiles.length, stepM: STEP, samplesPerTile: n * n,
     measuredFraction: +(index.tiles.reduce((s, t) => s + t[2], 0) / index.tiles.length).toFixed(3),
-    waterPixelsBlanked: waterBlanked, pitsBlanked, staleBlanked, specksDropped, holesCapped, viaductCaps, rawBytes, gzBytes, predictor: PREDICTOR,
+    waterPixelsBlanked: waterBlanked, pitsBlanked, staleBlanked, specksDropped, holesCapped, viaductCaps, recordCaps, rawBytes, gzBytes, predictor: PREDICTOR,
     core: { km: CORE_KM, stepM: STEP, tiles: coreTiles, gzBytes: coreGz }, outer: { stepM: OUTER_STEP, tiles: outerTiles, gzBytes: outerGz }, gzBytesPerKm2: Math.round(gzBytes / index.tiles.length), buildMs: Math.round(performance.now() - t0),
     note: 'gzBytes is what the browser downloads (tiles are served as gzip; DecompressionStream inflates them).',
   };

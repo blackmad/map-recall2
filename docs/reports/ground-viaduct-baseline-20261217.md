@@ -389,7 +389,8 @@ facade, Oudezijds Voorburgwal), 977fdcbd (lines on the Radarweg: road paint), 21
 
 1. **The ranking uses the queue.** Priority adds ride nearness from note positions and a 1.5 boost for a feedback
    place; without them A10 West ranks ~86-107. Keep it, or replace the note density with a real ride-route layer when
-   one exists (the repo has none: `ridePriority.ts` is gebieden only).
+   one exists (the repo has none: `ridePriority.ts` is gebieden only). **Settled 2026-12-17: feedback note positions
+   stand in for ride routes for now**, until a ride-route layer exists.
 2. **The G0 gate is stale.** `audit-ground.ts --named` requires every G0 place in the top 50 tiles; they are now
    498-6,519. Either retire the gate or move it to the census (the feedback viaduct places all rank in its top 100).
 3. **Registered records do not cap the relief.** 34 of 55 registered viaducts keep >= 1 m defects because

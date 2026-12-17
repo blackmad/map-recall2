@@ -1,0 +1,230 @@
+// check:viaducts (lane viaduct-decks-20261217): every reviewed crossing record with a dry deck, built as the worker
+// builds it (GroundStore.cellInput + buildCell) with `dryWayDecks: 'registered'` (the after) and with today's defaults
+// (the before), measured against viaductCheck.ts VIADUCT_LIMITS:
+//
+//   saddle      the relief (what streets and land drape on) inside the record's deck rings over heights.streetUnder
+//   clearance   where a street (OSM, not a bridge) crosses a carried way inside the rings and the record's headroom
+//               (deckTop - streetUnder) is >= 2.5 m: the carried surface drawn there over the lowest surface drawn there
+//   end step    along each carried way, 6 m either side of where it leaves the rings: the largest jump in its drawn
+//               surface every 0.1 m, less a 20 % grade
+//   road        road decks: the carried way's stations inside the rings with a road surface drawn at the deck's level
+//   grounded    road decks: survey deck-level road (h >= 1) inside the rings drawn within 0.5 m of the relief where the
+//               record's deck stands >= 2.5 m over its street
+//
+// The registered state is the gate: a record that fails and is not in KNOWN_FAILING (with its reason) fails the check,
+// and so does one in KNOWN_FAILING that now passes (take it off the list). Thresholds are not loosened to pass a record.
+//
+//   node --import tsx scripts/own-ground/check-viaducts.ts                 # both states, the gate on the registered one
+//   … --records=a10-basisweg,overschiestraat-underpass   --json=out.json   --registered-only
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { dirname, join } from 'node:path';
+import { GroundStore, fromLocal, toLocal, waterTest } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { buildCell, GROUND_LAYERS, type BuiltCell, type GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
+import { CROSSINGS, insideRing, type CrossingRuntime } from '../../src/canalRecall/ownGround/crossings.ts';
+import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
+import { ROAD_CARRIES } from '../../src/canalRecall/ownGround/registeredDecks.ts';
+import { wayDeckHighway } from '../../src/canalRecall/ownGround/wayDecks.ts';
+import { clearance, endStep, END_STEP_SPACING_M, GROUNDED_M, saddle, VIADUCT_LIMITS, viaductFailures, type ViaductMeasures } from '../../src/canalRecall/ownGround/viaductCheck.ts';
+import type { Vec2 } from '../../src/canalRecall/ownGround/surface.ts';
+
+const ROOT = 'public/data/extracts/amsterdam';
+const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
+const read = async (p: string) => { const f = join(ROOT, p); if (!existsSync(f)) throw new Error(`${p}: missing`); const b = readFileSync(f); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
+
+/**
+ * Records that fail with the registered state on today, and why (measured 2026-12-17; see the hand-back). A record
+ * here that passes, or one failing that is not here, fails the check.
+ */
+export const KNOWN_FAILING: Readonly<Record<string, string>> = JSON.parse(readFileSync(new URL('./check-viaducts.known.json', import.meta.url), 'utf8')) as Record<string, string>;
+
+const NOT_SURFACE = new Set<GroundLayer>(['deckBody', 'paint', 'kerb', 'bollard', 'furniture', 'hedge', 'water', 'quay', 'track']);
+const SURFACE = GROUND_LAYERS.filter(l => !NOT_SURFACE.has(l));
+const RAIL_LAYERS = new Set<GroundLayer>(['ballast', 'track', 'deckTop']);
+const ROAD_LAYERS = new Set<GroundLayer>(['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'tram', 'deckTop', 'parking', 'square']);
+const RAIL_KINDS = new Set(['rail', 'metro', 'tram']);
+
+class MeshIndex {
+  private readonly b = new Map<number, { layer: GroundLayer; a: number; c: number; d: number; pos: Float32Array }[]>();
+  constructor(cell: BuiltCell) {
+    for (const layer of SURFACE.concat(['track'] as GroundLayer[])) {
+      const m = cell.layers[layer]; if (!m) continue;
+      const pos = m.positions, idx = m.indices;
+      for (let t = 0; t < idx.length; t += 3) {
+        const a = idx[t] * 3, c = idx[t + 1] * 3, d = idx[t + 2] * 3;
+        const bx0 = Math.floor(Math.min(pos[a], pos[c], pos[d]) / 4), bx1 = Math.floor(Math.max(pos[a], pos[c], pos[d]) / 4);
+        const by0 = Math.floor(Math.min(pos[a + 1], pos[c + 1], pos[d + 1]) / 4), by1 = Math.floor(Math.max(pos[a + 1], pos[c + 1], pos[d + 1]) / 4);
+        if ((bx1 - bx0 + 1) * (by1 - by0 + 1) > 400) continue;
+        for (let bx = bx0; bx <= bx1; bx++) for (let by = by0; by <= by1; by++) { const k = bx * 100003 + by; (this.b.get(k) ?? this.b.set(k, []).get(k)!).push({ layer, a, c, d, pos }); }
+      }
+    }
+  }
+  at(x: number, y: number): { layer: GroundLayer; z: number }[] {
+    const out: { layer: GroundLayer; z: number }[] = [];
+    for (const { layer, a, c: b, d: c, pos } of this.b.get(Math.floor(x / 4) * 100003 + Math.floor(y / 4)) ?? []) {
+      const det = (pos[b + 1] - pos[c + 1]) * (pos[a] - pos[c]) + (pos[c] - pos[b]) * (pos[a + 1] - pos[c + 1]); if (Math.abs(det) < 1e-12) continue;
+      const u = ((pos[b + 1] - pos[c + 1]) * (x - pos[c]) + (pos[c] - pos[b]) * (y - pos[c + 1])) / det, v = ((pos[c + 1] - pos[a + 1]) * (x - pos[c]) + (pos[a] - pos[c]) * (y - pos[c + 1])) / det;
+      if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) continue;
+      out.push({ layer, z: u * pos[a + 2] + v * pos[b + 2] + (1 - u - v) * pos[c + 2] });
+    }
+    return out;
+  }
+}
+
+const segX = (a: Vec2, b: Vec2, c: Vec2, d: Vec2): Vec2 | null => {
+  const r = [b[0] - a[0], b[1] - a[1]], s = [d[0] - c[0], d[1] - c[1]], den = r[0] * s[1] - r[1] * s[0];
+  if (Math.abs(den) < 1e-9) return null;
+  const t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / den, u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den;
+  return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? [a[0] + r[0] * t, a[1] + r[1] * t] : null;
+};
+/** Points every `step` metres along a polyline, with the unit heading. */
+function stations(pts: readonly Vec2[], step: number): { p: Vec2; u: Vec2 }[] {
+  const out: { p: Vec2; u: Vec2 }[] = [];
+  let carry = 0;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [ax, ay] = pts[i], [bx, by] = pts[i + 1], l = Math.hypot(bx - ax, by - ay); if (l < 1e-6) continue;
+    const u: Vec2 = [(bx - ax) / l, (by - ay) / l];
+    for (let d = carry; d < l; d += step) out.push({ p: [ax + u[0] * d, ay + u[1] * d], u });
+    carry = (carry - l) % step; if (carry < 0) carry += step;
+  }
+  return out;
+}
+
+interface Carried { pts: Vec2[]; rail: boolean; name?: string }
+interface Result { id: string; kind: string; at: [number, number]; roadDeck: boolean; measures: ViaductMeasures; failures: string[]; crossings: { what: string; at: [number, number]; top: number | null; low: number | null; ground: number; layers: string }[]; ends: { at: [number, number]; stepM: number | null; from: number; to: number; rail: boolean }[] }
+
+async function measureState(registered: boolean, records: readonly CrossingRuntime[]): Promise<Result[]> {
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const } : {}) });
+  await store.init();
+  const S = store.surface, datum = store.relief.sceneDatumNAP;
+  const built = new Map<string, MeshIndex>();
+  const meshOf = async (key: string) => {
+    let m = built.get(key);
+    if (!m) { m = new MeshIndex(buildCell(await store.cellInput(key, 0))); built.set(key, m); if (built.size > 6) built.delete(built.keys().next().value!); }
+    return m;
+  };
+  const hitsAt = async (x: number, y: number) => { const k = store.cellAt(x, y); return store.covers(k) ? (await meshOf(k)).at(x, y) : []; };
+  const topOf = (hits: { layer: GroundLayer; z: number }[], rail: boolean) => { const zs = hits.filter(h => (rail ? RAIL_LAYERS.has(h.layer) : ROAD_LAYERS.has(h.layer))).map(h => h.z); return zs.length ? Math.max(...zs) : null; };
+  const lowOf = (hits: { layer: GroundLayer; z: number }[]) => { const zs = hits.filter(h => h.layer !== 'track').map(h => h.z); return zs.length ? Math.min(...zs) : null; };
+  const out: Result[] = [];
+  for (const r of records) {
+    const decks = r.plan.decks.map(d => ({ ring: d.ring.map(p => toLocal(p[0], p[1])) as Vec2[], rail: RAIL_KINDS.has(d.carries), road: ROAD_CARRIES.has(d.carries) }));
+    const pts = decks.flatMap(d => d.ring), keys = [...new Set(pts.map(p => store.cellAt(p[0], p[1])))].filter(k => store.covers(k));
+    const around = [...new Set(keys.flatMap(k => GroundStore.neighbours(k)))].filter(k => store.covers(k));
+    const inRings = (x: number, y: number, which?: 'rail' | 'road') => decks.some(d => (!which || d[which]) && insideRing(d.ring, x, y));
+    // Prepare the record's cells (decks, way decks and caps placed) before reading the surface.
+    for (const k of keys) await meshOf(k);
+    const streetZ = r.heights.streetUnder !== undefined ? r.heights.streetUnder - datum : undefined;
+    const headroom = r.heights.deckTop !== undefined && r.heights.streetUnder !== undefined ? r.heights.deckTop - r.heights.streetUnder : 0;
+    // Saddle: the relief every 2 m inside the rings.
+    const relief: number[] = [];
+    for (const d of decks) {
+      const xs = d.ring.map(p => p[0]), ys = d.ring.map(p => p[1]);
+      for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x += 2) for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y += 2) if (insideRing(d.ring, x + 1, y + 1)) relief.push(S.ground(x + 1, y + 1));
+    }
+    // Carried ways and the ways that may pass under.
+    const carried: Carried[] = [], under: { pts: Vec2[]; what: string; name?: string }[] = [];
+    for (const k of around) {
+      for (const w of (await store.osmCell(k))?.ways ?? []) {
+        if (!w.tags.highway) continue;
+        const p = w.g.map(g => toLocal(g[0], g[1])) as Vec2[];
+        if (p.length < 2) continue;
+        const bridge = !!w.tags.bridge && w.tags.bridge !== 'no', tunnel = !!w.tags.tunnel && w.tags.tunnel !== 'no';
+        // A way the decks are built for (wayDecks.ts wayDeckHighway: not steps, a platform or one under construction).
+        if (bridge) { if (wayDeckHighway(w.tags.highway) && (p.some(q => inRings(q[0], q[1], 'road')) || stations(p, 2).some(s => inRings(s.p[0], s.p[1], 'road')))) carried.push({ pts: p, rail: false, ...(w.tags.name ? { name: w.tags.name } : {}) }); }
+        else if (!tunnel && w.tags.highway !== 'steps') under.push({ pts: p, ...(w.tags.name ? { name: w.tags.name } : {}), what: `w${w.id} ${w.tags.highway}${w.tags.name ? ` ${w.tags.name}` : ''}${w.tags.layer ? ` layer=${w.tags.layer}` : ''}` });
+      }
+      for (const t of await store.railCell(k).catch(() => [])) {
+        if (t.bridge && stations(t.points, 2).some(s => inRings(s.p[0], s.p[1], 'rail'))) carried.push({ pts: t.points.slice(), rail: true });
+      }
+    }
+    // De-duplicate (a way in two cells).
+    const seen = new Set<string>(), ways = carried.filter(c => { const k = `${c.rail}|${c.pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(';')}`; if (seen.has(k)) return false; seen.add(k); return true; });
+    const roadDeck = decks.some(d => d.road), clearancesM: (number | null)[] = [], endStepsM: (number | null)[] = [], crossings: Result['crossings'] = [], ends: Result['ends'] = [];
+    let drawn = 0, of = 0;
+    for (const c of ways) {
+      const which = c.rail ? 'rail' : 'road';
+      // Clearance at the streets crossing under it inside the rings.
+      if (headroom >= VIADUCT_LIMITS.clearanceM) for (let i = 0; i + 1 < c.pts.length; i++) for (const u of under) for (let j = 0; j + 1 < u.pts.length; j++) {
+        const x = segX(c.pts[i], c.pts[i + 1], u.pts[j], u.pts[j + 1]);
+        // The carried road's own pieces off the bridge (a motorway merging at the deck's end) do not pass under it.
+        if (!x || !inRings(x[0], x[1], which) || (u.name && u.name === c.name)) continue;
+        const hits = await hitsAt(x[0], x[1]), top = topOf(hits, c.rail), low = lowOf(hits);
+        clearancesM.push(clearance(top, low));
+        crossings.push({ what: u.what, at: fromLocal(x[0], x[1]).map(v => +v.toFixed(6)) as [number, number], top, low, ground: +S.ground(x[0], x[1]).toFixed(2), layers: [...new Set(hits.map(h => h.layer))].join(',') });
+      }
+      // The stretch inside the rings: road drawn, and its ends' steps.
+      const st = stations(c.pts, 1), inside = st.map(s => inRings(s.p[0], s.p[1], which));
+      for (let i = 0; i < st.length; i++) {
+        if (!inside[i] || c.rail) continue;
+        of++;
+        const z = topOf(await hitsAt(...st[i].p), false);
+        if (z !== null && Math.abs(z - S.height(...st[i].p)) <= 0.3) drawn++;
+      }
+      for (let i = 0; i < st.length; i++) {
+        const edge = (i > 0 && inside[i] !== inside[i - 1]);
+        if (!edge) continue;
+        const { p, u } = st[i], zs: number[] = [];
+        for (let d = -6; d <= 6 + 1e-9; d += END_STEP_SPACING_M) { const q: Vec2 = [p[0] + u[0] * d, p[1] + u[1] * d]; zs.push(topOf(await hitsAt(...q), c.rail) ?? NaN); }
+        const step = endStep(zs);
+        endStepsM.push(step);
+        let k = 1; for (let j = 2; j < zs.length; j++) if (Math.abs(zs[j] - zs[j - 1]) > Math.abs(zs[k] - zs[k - 1]) || zs[k] !== zs[k] || zs[k - 1] !== zs[k - 1]) k = j;
+        const q: Vec2 = [p[0] + u[0] * (-6 + k * END_STEP_SPACING_M), p[1] + u[1] * (-6 + k * END_STEP_SPACING_M)];
+        ends.push({ at: fromLocal(q[0], q[1]).map(v => +v.toFixed(6)) as [number, number], stepM: step === null ? null : +step.toFixed(2), from: +zs[k - 1].toFixed(2), to: +zs[k].toFixed(2), rail: c.rail });
+      }
+    }
+    // Deck-level survey road left at ground level inside road deck rings.
+    let groundedDeckRoad = 0;
+    if (roadDeck && headroom >= VIADUCT_LIMITS.clearanceM) {
+      const cells = await Promise.all(around.map(k => store.roadCell(k)));
+      const idx = new RoadIndex([null, ...cells]);
+      for (const d of decks.filter(q => q.road)) {
+        const xs = d.ring.map(p => p[0]), ys = d.ring.map(p => p[1]);
+        for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x += 2) for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y += 2) {
+          const px = x + 1, py = y + 1;
+          if (!insideRing(d.ring, px, py) || !idx.onDeck(px, py)) continue;
+          const z = topOf(await hitsAt(px, py), false);
+          if (z !== null && z - S.ground(px, py) < GROUNDED_M) groundedDeckRoad++;
+        }
+      }
+    }
+    const measures: ViaductMeasures = { saddleM: saddle(relief, streetZ), clearancesM, endStepsM, road: roadDeck ? { drawn, of } : null, groundedDeckRoad };
+    out.push({ id: r.id, kind: r.kind, at: r.at, roadDeck, measures, crossings, ends, failures: viaductFailures(measures, { streetUnder: streetZ !== undefined, roadDeck }) });
+    console.log(`${registered ? 'registered' : 'off       '} ${r.id}: ${out[out.length - 1].failures.length ? out[out.length - 1].failures.join('; ') : 'pass'}`);
+    store.forgetCells(new Set(around));
+    built.clear();
+  }
+  return out;
+}
+
+async function main(): Promise<void> {
+  const only = arg('records')?.split(',');
+  // Every reviewed record with a dry deck: a deck ring whose centre is not over water (the store's water cells).
+  const probe = new GroundStore(read, { parks: false, roads: false, rails: false });
+  await probe.init();
+  const records: CrossingRuntime[] = [];
+  for (const r of CROSSINGS) {
+    if (!r.reviewed || r.kind === 'level' || r.kind === 'none' || !r.plan.decks.length || (only && !only.includes(r.id))) continue;
+    const centres = r.plan.decks.map(d => { const p = d.ring.map(q => toLocal(q[0], q[1])); return [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length] as Vec2; });
+    const polys = (await Promise.all([...new Set(centres.map(c => probe.cellAt(c[0], c[1])))].map(k => probe.waterCell(k)))).flatMap(w => w?.polygons ?? []);
+    const wet = waterTest(polys as Vec2[][][]);
+    if (centres.some(c => !wet(c[0], c[1]))) records.push(r);
+  }
+  console.log(`${records.length} reviewed records with a dry deck`);
+  const after = await measureState(true, records), before = process.argv.includes('--registered-only') ? [] : await measureState(false, records);
+  const problems: string[] = [];
+  for (const r of after) {
+    const known = KNOWN_FAILING[r.id];
+    if (r.failures.length && !known) problems.push(`${r.id}: fails (${r.failures.join('; ')}) and is not in check-viaducts.known.json`);
+    if (!r.failures.length && known && !only) problems.push(`${r.id}: passes now: take it off check-viaducts.known.json`);
+  }
+  if (!only) for (const id of Object.keys(KNOWN_FAILING)) if (!after.some(r => r.id === id)) problems.push(`${id}: in check-viaducts.known.json but not checked (no such reviewed dry record)`);
+  const json = arg('json') ?? 'artifacts/viaducts/check-viaducts.json';
+  mkdirSync(dirname(json), { recursive: true });
+  writeFileSync(json, JSON.stringify({ limits: VIADUCT_LIMITS, registered: after, off: before }, null, 1) + '\n');
+  console.log(`\n${after.filter(r => !r.failures.length).length} of ${after.length} records pass with dryWayDecks=registered${before.length ? `, ${before.filter(r => !r.failures.length).length} with today's default` : ''}; ${json}`);
+  if (problems.length) { console.error(problems.map(p => `FAIL ${p}`).join('\n')); process.exit(1); }
+  console.log('check:viaducts: ok');
+}
+
+main().catch(e => { console.error(e); process.exit(1); });
