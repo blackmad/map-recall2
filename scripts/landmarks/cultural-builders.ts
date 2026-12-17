@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {type Aabb,type GridBox,type Pane,boxAabb,planWallGrids} from '../../src/canalRecall/landmarks/wallGrid';
-type Colour='brick'|'stone'|'slate'|'white'|'gold'|'glass'|'dark'|'frame'|'red'|'blue'|'pink'|'bronze'|'copper'|'green'|'ochre'|'concrete'|'greyBrick'|'canopyGlass'|'glassShop';
+type Colour='brick'|'stone'|'slate'|'white'|'gold'|'glass'|'dark'|'frame'|'red'|'blue'|'pink'|'bronze'|'copper'|'green'|'ochre'|'concrete'|'greyBrick'|'canopyGlass'|'glassShop'|'voidLining';
 export interface BuildingTools {
  add(g:T.BufferGeometry,c:Colour,x?:number,y?:number,z?:number,angle?:number):void;
  box(x:number,y:number,z:number,w:number,h:number,d:number,c:Colour,angle?:number):void;
