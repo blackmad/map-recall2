@@ -12,18 +12,26 @@ import { floorCaps, insideRing, type CrossingRuntime, type LngLat } from './cros
 import type { Rect } from './groundStore.js';
 import type { Vec2 } from './surface.js';
 
-export interface FloorCap { id: string; ring: Vec2[]; box: Rect; z: number }
+/**
+ * `level`: one of the record's ground polygons under its decks at its own level (heights.streetsUnder): ahead of the
+ * record's deck rings in the caps' order, so the first cap holding a point is its level where one lies, else the ring's.
+ */
+export interface FloorCap { id: string; ring: Vec2[]; box: Rect; z: number; level?: true }
 
 /** Caps whose deck ring's box meets `rect` grown by `padM` (scene z = street NAP − datumNAP). */
 export function floorCapsNear(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2, datumNAP: number, rect: Rect, padM = 0): FloorCap[] {
   const out: FloorCap[] = [];
-  for (const c of floorCaps(records, project)) for (const ring of c.rings) {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const [x, y] of ring) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
-    if (x1 < rect[0] - padM || x0 > rect[2] + padM || y1 < rect[1] - padM || y0 > rect[3] + padM) continue;
-    out.push({ id: c.id, ring, box: [x0, y0, x1, y1], z: c.streetNAP - datumNAP });
+  for (const c of floorCaps(records, project)) {
+    const add = (ring: Vec2[], nap: number, level: boolean) => {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const [x, y] of ring) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+      if (x1 < rect[0] - padM || x0 > rect[2] + padM || y1 < rect[1] - padM || y0 > rect[3] + padM) return;
+      out.push({ id: c.id, ring, box: [x0, y0, x1, y1], z: nap - datumNAP, ...(level ? { level: true as const } : {}) });
+    };
+    for (const l of c.levels ?? []) add(l.ring, l.nap, true);
+    for (const ring of c.rings) add(ring, c.streetNAP, false);
   }
-  return out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : a.box[0] - b.box[0] || a.box[1] - b.box[1]));
+  return out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : +!!b.level - +!!a.level || a.box[0] - b.box[0] || a.box[1] - b.box[1]));
 }
 
 /**
@@ -122,7 +130,13 @@ export const CAP_GAP_M = 8;
 /** The highest rise an edge's taper reaches in from, metres (reach = this / CAP_GRADE). */
 export const CAP_TAPER_MAX_M = 10;
 
-interface CapGroup { id: string; z: number; rings: Vec2[][]; boxes: Rect[]; box: Rect; edges: { ax: number; ay: number; bx: number; by: number; box: Rect }[] }
+interface CapGroup { id: string; z: number; rings: Vec2[][]; boxes: Rect[]; box: Rect; edges: { ax: number; ay: number; bx: number; by: number; box: Rect }[]; levels: FloorCap[] }
+
+/** The group's street level at (x, y): the level polygon holding it (heights.streetsUnder), else the record's. */
+function zAt(g: CapGroup, x: number, y: number): number {
+  for (const l of g.levels) if (x >= l.box[0] && x <= l.box[2] && y >= l.box[1] && y <= l.box[3] && pointInRingCap(l.ring, x, y)) return l.z;
+  return g.z;
+}
 
 function nearestOnRing(ring: readonly Vec2[], x: number, y: number): { d: number; px: number; py: number } {
   let d = Infinity, px = x, py = y;
@@ -137,7 +151,9 @@ function nearestOnRing(ring: readonly Vec2[], x: number, y: number): { d: number
 /** The caps grouped per record, with the region's boundary edges (CAP_GAP_M; pieces of 0.5 m merged into runs). */
 export function capGroups(caps: readonly FloorCap[], gapM = CAP_GAP_M): CapGroup[] {
   const byId = new Map<string, FloorCap[]>();
-  for (const c of caps) (byId.get(c.id) ?? byId.set(c.id, []).get(c.id)!).push(c);
+  const levelsOf = new Map<string, FloorCap[]>();
+  // The level polygons lie inside the rings: they set the level, not the region or its edges.
+  for (const c of caps) if (c.level) (levelsOf.get(c.id) ?? levelsOf.set(c.id, []).get(c.id)!).push(c); else (byId.get(c.id) ?? byId.set(c.id, []).get(c.id)!).push(c);
   const out: CapGroup[] = [];
   for (const [id, cs] of byId) {
     const rings = cs.map(c => c.ring), boxes = cs.map(c => c.box), edges: CapGroup['edges'] = [];
@@ -164,7 +180,7 @@ export function capGroups(caps: readonly FloorCap[], gapM = CAP_GAP_M): CapGroup
     });
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const b of boxes) { x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
-    out.push({ id, z: cs[0].z, rings, boxes, box: [x0 - gapM, y0 - gapM, x1 + gapM, y1 + gapM], edges });
+    out.push({ id, z: cs[0].z, rings, boxes, box: [x0 - gapM, y0 - gapM, x1 + gapM, y1 + gapM], edges, levels: levelsOf.get(id) ?? [] });
   }
   return out;
 }
@@ -199,16 +215,17 @@ export function taperedCapIndex(relief: (x: number, y: number) => number, caps: 
     const r = relief(x, y);
     if (list) for (const g of list) {
       if (x < g.box[0] || x > g.box[2] || y < g.box[1] || y > g.box[3] || !inCapRegion(g, x, y, gapM)) continue;
-      if (r <= g.z) return r;
-      return Math.min(r, ceilingIn(g, relief, x, y, grade, reach, r));
+      const z = zAt(g, x, y);
+      if (r <= z) return r;
+      return Math.min(r, ceilingIn(g, relief, x, y, grade, reach, r, z));
     }
     return r;
   };
 }
 
 /** The region's ceiling at (x, y): the street level, or an edge's taper over it (stops early once it reaches `stop`). */
-function ceilingIn(g: CapGroup, relief: (x: number, y: number) => number, x: number, y: number, grade: number, reach: number, stop = Infinity): number {
-  let c = g.z;
+function ceilingIn(g: CapGroup, relief: (x: number, y: number) => number, x: number, y: number, grade: number, reach: number, stop = Infinity, z = zAt(g, x, y)): number {
+  let c = z;
   for (const e of g.edges) {
     if (x < e.box[0] - reach || x > e.box[2] + reach || y < e.box[1] - reach || y > e.box[3] + reach) continue;
     const dx = e.bx - e.ax, dy = e.by - e.ay, l2 = dx * dx + dy * dy || 1e-12;
@@ -228,7 +245,7 @@ function ceilingIn(g: CapGroup, relief: (x: number, y: number) => number, x: num
 export function capAllowance(caps: readonly FloorCap[], relief: (x: number, y: number) => number, grade = CAP_GRADE, gapM = CAP_GAP_M): (x: number, y: number) => number | undefined {
   const groups = capGroups(caps, gapM), reach = CAP_TAPER_MAX_M / grade;
   return (x, y) => {
-    for (const g of groups) if (x >= g.box[0] && x <= g.box[2] && y >= g.box[1] && y <= g.box[3] && inCapRegion(g, x, y, gapM)) return ceilingIn(g, relief, x, y, grade, reach) - g.z;
+    for (const g of groups) if (x >= g.box[0] && x <= g.box[2] && y >= g.box[1] && y <= g.box[3] && inCapRegion(g, x, y, gapM)) { const z = zAt(g, x, y); return ceilingIn(g, relief, x, y, grade, reach, Infinity, z) - z; }
     return undefined;
   };
 }

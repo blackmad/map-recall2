@@ -62,6 +62,8 @@ export const NAMED_PLACES: readonly { record: string; name: string; at: [number,
 
 /** The edge-fault ceilings per record (m2; viaductCheck.ts edgeFaults total), measured on the registered state. */
 export const EDGE_CEILINGS: Readonly<Record<string, number>> = JSON.parse(readFileSync(new URL('./check-viaducts.edges.json', import.meta.url), 'utf8')) as Record<string, number>;
+/** How far along a way from its crossing with a carried way approachAt looks for its relief outside the rings, metres. */
+const APPROACH_REACH_M = 15;
 const EDGE_SLACK = 1.05;
 
 const NOT_SURFACE = new Set<GroundLayer>(['deckBody', 'paint', 'kerb', 'bollard', 'furniture', 'hedge', 'water', 'quay', 'track']);
@@ -151,15 +153,21 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
     const inRings = (x: number, y: number, which?: 'rail' | 'road') => decks.some(d => (!which || d[which]) && insideRing(d.ring, x, y));
     // Prepare the record's cells (decks, way decks and caps placed) before reading the surface.
     for (const k of keys) await meshOf(k);
-    const streetZ = r.heights.streetUnder !== undefined ? r.heights.streetUnder - datum : undefined;
-    const headroom = r.heights.deckTop !== undefined && r.heights.streetUnder !== undefined ? r.heights.deckTop - r.heights.streetUnder : 0;
+    // The street levels under the decks: each heights.streetsUnder polygon at its own, elsewhere streetUnder (else the
+    // lowest of them, as the caps take it: crossings.ts floorCaps).
+    const levels = (r.heights.streetsUnder ?? []).map(s => ({ ring: s.ring.map(p => toLocal(p[0], p[1])) as Vec2[], z: s.nap - datum }));
+    const streetNAP = r.heights.streetUnder ?? (levels.length ? Math.min(...r.heights.streetsUnder!.map(s => s.nap)) : undefined);
+    const streetZ = streetNAP !== undefined ? streetNAP - datum : undefined;
+    const levelAt = (x: number, y: number): number | undefined => levels.find(l => insideRing(l.ring, x, y))?.z ?? streetZ;
+    const headroomAt = (x: number, y: number) => { const z = levelAt(x, y); return r.heights.deckTop !== undefined && z !== undefined ? r.heights.deckTop - datum - z : 0; };
+    const headroom = r.heights.deckTop !== undefined && streetNAP !== undefined ? r.heights.deckTop - Math.min(streetNAP, ...levels.map(l => l.z + datum)) : 0;
     // Saddle: the relief every 2 m inside the rings, less the taper's allowance from the ground outside the abutments.
     const relief: number[] = [];
     const allow = capAllowance(floorCapsNear([r], p => toLocal(p[0], p[1]), datum, [-Infinity, -Infinity, Infinity, Infinity]), S.relief);
     let saddleAt: [number, number] | null = null, saddleZ = -Infinity;
     for (const d of decks) {
       const xs = d.ring.map(p => p[0]), ys = d.ring.map(p => p[1]);
-      for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x += 2) for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y += 2) if (insideRing(d.ring, x + 1, y + 1)) { const z = S.ground(x + 1, y + 1) - Math.max(0, allow(x + 1, y + 1) ?? 0); relief.push(z); if (z > saddleZ) { saddleZ = z; saddleAt = fromLocal(x + 1, y + 1).map(v => +v.toFixed(6)) as [number, number]; } }
+      for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x += 2) for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y += 2) if (insideRing(d.ring, x + 1, y + 1)) { const z = S.ground(x + 1, y + 1) - Math.max(0, allow(x + 1, y + 1) ?? 0) - (levelAt(x + 1, y + 1) ?? 0) + (streetZ ?? 0); relief.push(z); if (z > saddleZ) { saddleZ = z; saddleAt = fromLocal(x + 1, y + 1).map(v => +v.toFixed(6)) as [number, number]; } }
     }
     // Carried ways and the ways that may pass under.
     const carried: Carried[] = [], under: { pts: Vec2[]; what: string; name?: string }[] = [];
@@ -184,6 +192,15 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
     }
     // De-duplicate (a way in two cells).
     const seen = new Set<string>(), ways = carried.filter(c => { const k = `${c.rail}|${c.pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(';')}`; if (seen.has(k)) return false; seen.add(k); return true; });
+    // An approach, not a street under the deck: the way, within APPROACH_REACH_M of the crossing outside the rings, stands
+    // on relief at the deck's underside or higher (Jan van Galenstraat over the A10 West: the embankment cycle paths
+    // 1389367258 and 118449744 at the deck's ends). A street under the deck leaves the rings at the street level.
+    const soffitZ = (r.heights.soffit ?? (r.heights.deckTop !== undefined ? r.heights.deckTop - 1 : Infinity)) - datum;
+    const approachAt = (pts: readonly Vec2[], x: Vec2): boolean => {
+      let top = -Infinity;
+      for (const s of stations(pts, 1)) if (Math.hypot(s.p[0] - x[0], s.p[1] - x[1]) <= APPROACH_REACH_M && !inRings(s.p[0], s.p[1])) top = Math.max(top, S.relief(s.p[0], s.p[1]));
+      return top >= soffitZ;
+    };
     const roadDeck = decks.some(d => d.road), clearancesM: (number | null)[] = [], endStepsM: (number | null)[] = [], crossings: Result['crossings'] = [], ends: Result['ends'] = [];
     let drawn = 0, of = 0;
     for (const c of ways) {
@@ -191,8 +208,9 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
       // Clearance at the streets crossing under it inside the rings.
       if (headroom >= VIADUCT_LIMITS.clearanceM) for (let i = 0; i + 1 < c.pts.length; i++) for (const u of under) for (let j = 0; j + 1 < u.pts.length; j++) {
         const x = segX(c.pts[i], c.pts[i + 1], u.pts[j], u.pts[j + 1]);
-        // The carried road's own pieces off the bridge (a motorway merging at the deck's end) do not pass under it.
-        if (!x || !inRings(x[0], x[1], which) || (u.name && u.name === c.name)) continue;
+        // The carried road's own pieces off the bridge (a motorway merging at the deck's end) do not pass under it; nor
+        // does a path on the embankment at the deck's end that rises to the deck (an approach: approachAt).
+        if (!x || !inRings(x[0], x[1], which) || (u.name && u.name === c.name) || headroomAt(x[0], x[1]) < VIADUCT_LIMITS.clearanceM || approachAt(u.pts, x)) continue;
         const hits = await hitsAt(x[0], x[1]), top = topOf(hits, c.rail), low = lowOf(hits);
         clearancesM.push(clearance(top, low));
         crossings.push({ what: u.what, ...(c.what ? { by: c.what } : {}), at: fromLocal(x[0], x[1]).map(v => +v.toFixed(6)) as [number, number], top, low, ground: +S.ground(x[0], x[1]).toFixed(2), layers: [...new Set(hits.map(h => h.layer))].join(',') });
@@ -229,7 +247,7 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
           const px = x + 1, py = y + 1;
           if (!insideRing(d.ring, px, py) || !idx.onDeck(px, py)) continue;
           const z = topOf(await hitsAt(px, py), false);
-          if (z !== null && z - Math.min(S.ground(px, py), streetZ ?? Infinity) < GROUNDED_M) { groundedDeckRoad++; if (grounded.length < 40) grounded.push([...fromLocal(px, py).map(v => +v.toFixed(6)), +z.toFixed(2)] as [number, number, number]); }
+          if (z !== null && z - Math.min(S.ground(px, py), levelAt(px, py) ?? Infinity) < GROUNDED_M) { groundedDeckRoad++; if (grounded.length < 40) grounded.push([...fromLocal(px, py).map(v => +v.toFixed(6)), +z.toFixed(2)] as [number, number, number]); }
         }
       }
     }

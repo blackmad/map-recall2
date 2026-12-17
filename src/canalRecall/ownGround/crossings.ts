@@ -428,9 +428,17 @@ function slice(c: Cut, i: number, j: number): Cut {
 
 /**
  * The floor caps a record implies (G1 item 1 reads these): each deck polygon over land with the street level under it.
- * Planar rings in `project`'s frame, NAP levels. Records without a measured street level give none.
+ * Planar rings in `project`'s frame, NAP levels. Records without a measured street level give none. `levels`: the
+ * record's `heights.streetsUnder` (each ground polygon under the deck at its own level; absent without them): inside
+ * one the cap is its level, elsewhere in the rings `streetNAP` (streetUnder, else the lowest of the levels).
  */
-export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2): { id: string; rings: Vec2[][]; streetNAP: number }[] {
-  return records.filter(r => r.reviewed && r.heights.streetUnder !== undefined && r.plan.decks.length && r.kind !== 'level' && r.kind !== 'none')
-    .map(r => ({ id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: r.heights.streetUnder! }));
+export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2): { id: string; rings: Vec2[][]; streetNAP: number; levels?: { ring: Vec2[]; nap: number }[] }[] {
+  return records.filter(r => r.reviewed && (r.heights.streetUnder !== undefined || r.heights.streetsUnder?.length) && r.plan.decks.length && r.kind !== 'level' && r.kind !== 'none')
+    .map(r => {
+      const su = r.heights.streetsUnder;
+      return {
+        id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: r.heights.streetUnder ?? Math.min(...su!.map(s => s.nap)),
+        ...(su?.length ? { levels: su.map(s => ({ ring: s.ring.map(project), nap: s.nap })) } : {}),
+      };
+    });
 }

@@ -205,6 +205,28 @@ test('taperedCapIndex: the embankment runs down into the ring at CAP_GRADE, the 
   assert.ok(g.edges.some(e => Math.abs(e.ay) < 1e-9 && Math.abs(e.by) < 1e-9), 'y 0 is an edge');
 });
 
+test('streetsUnder levels: each ground polygon capped to its own level, the rings elsewhere to the record\'s, the taper over both', () => {
+  // One deck x 0..40, y 0..60, street −1; a level polygon x 20..40 at 0.5 (a higher street beside it). Relief 2 flat.
+  const box = (r: Vec2[]) => [Math.min(...r.map(p => p[0])), Math.min(...r.map(p => p[1])), Math.max(...r.map(p => p[0])), Math.max(...r.map(p => p[1]))] as [number, number, number, number];
+  const deck = square(0, 0, 40, 60), lv = square(20, 0, 40, 60);
+  const caps = [{ id: 'r', ring: lv, box: box(lv), z: 0.5, level: true as const }, { id: 'r', ring: deck, box: box(deck), z: -1 }];
+  const relief = () => 2;
+  const plain = reliefCapIndex(relief, caps), t = taperedCapIndex(relief, caps);
+  assert.equal(plain(10, 30), -1); assert.equal(plain(30, 30), 0.5);
+  assert.equal(t(10, 30), -1); assert.equal(t(30, 30), 0.5);
+  // The level polygon is no edge of the region: x 20 inside the deck is not lifted towards it.
+  assert.equal(t(19, 30), -1);
+  assert.equal(capGroups(caps)[0].rings.length, 1);
+  // Lowering only: a level over the relief keeps the relief.
+  assert.equal(reliefCapIndex(() => 0, caps)(30, 30), 0);
+  // The bake's grid caps: the same levels.
+  const grid = { width: 40, height: 60, data: new Float32Array(40 * 60).fill(2) };
+  capRecordFloors(grid, [0, 0], 1, [{ id: 'r', rings: [deck], z: -1, levels: [{ ring: lv, z: 0.5 }] }]);
+  assert.equal(grid.data[30 * 40 + 10], -1); assert.equal(grid.data[30 * 40 + 30], 0.5);
+  // floorCapsNear: a record without streetsUnder gives no level caps (byte-identical caps for the register today).
+  assert.ok(allFloorCaps(CROSSINGS.filter(r => !r.heights.streetsUnder), p => p as unknown as Vec2, 0).every(c => !c.level));
+});
+
 test('slicePolyline and underFloorCap', () => {
   assert.deepEqual(slicePolyline([[0, 0], [10, 0], [10, 10]], 5, 15), [[5, 0], [10, 0], [10, 5]]);
   assert.deepEqual(slicePolyline([[0, 0], [10, 0]], -3, 4), [[0, 0], [4, 0]]);
