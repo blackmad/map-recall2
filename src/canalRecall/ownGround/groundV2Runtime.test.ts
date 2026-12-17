@@ -107,3 +107,38 @@ test('floor caps: the Piet Kranenbergpad A10 deck lowers the relief to the recor
   const r = (_x: number, _y: number) => 1;
   assert.equal(cappedRelief(r, []), r);
 });
+
+test('G2b: the loader hands back the decoded file (the worker builds the pose index from it)', async () => {
+  await MeshoptDecoder.ready;
+  const r = applyGroundV2(built(), encodeGrd2(baked(), MeshoptEncoder), MeshoptDecoder, frame, rect);
+  assert.ok(r.decoded); assert.equal(buildPoseIndex(r.decoded!).u.length, 4);
+});
+
+test('G2b: bakedSurface skips only surface passes; every overlay layer is byte-identical to the full build', { timeout: 300_000 }, async () => {
+  const { existsSync, readFileSync } = await import('node:fs');
+  const { gunzipSync } = await import('node:zlib');
+  const ROOT = 'public/data/extracts/amsterdam';
+  if (!existsSync(`${ROOT}/roads-v1/cells.json`)) return;
+  const { GroundStore } = await import('./groundStore');
+  const { buildCell } = await import('./groundCell');
+  const { V2_SURFACE_LAYERS } = await import('./groundV2Loader');
+  const { setSourceTracing, sourceOfCode } = await import('./sourceTrace');
+  const read = async (p: string) => { const b = readFileSync(`${ROOT}/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const input = await store.cellInput('-1_1', 0, 'full');
+  setSourceTracing(true);
+  let full: BuiltCell, skip: BuiltCell;
+  try { full = buildCell(input); skip = buildCell({ ...input, bakedSurface: true }); } finally { setSourceTracing(false); }
+  const same = (a?: PackedMesh, b?: PackedMesh) => !!a && !!b && Buffer.from(a.positions.buffer, a.positions.byteOffset, a.positions.byteLength).equals(Buffer.from(b.positions.buffer, b.positions.byteOffset, b.positions.byteLength)) && Buffer.from(a.indices.buffer, a.indices.byteOffset, a.indices.byteLength).equals(Buffer.from(b.indices.buffer, b.indices.byteOffset, b.indices.byteLength));
+  let overlays = 0;
+  for (const [layer, m] of Object.entries(full.layers) as [string, PackedMesh][]) {
+    if (V2_SURFACE_LAYERS.has(layer as never)) continue;
+    overlays++;
+    assert.ok(same(m, (skip.layers as Record<string, PackedMesh>)[layer]), `${layer} differs`);
+  }
+  assert.ok(overlays >= 4);
+  // No land grid, OSM area fill or pocket triangle is built.
+  for (const [layer, src] of Object.entries(skip.sources ?? {})) for (const c of src) assert.ok(!['osmArea', 'pocket'].includes(sourceOfCode(c) as string) || layer === 'park', `${layer}: ${sourceOfCode(c)}`);
+  assert.ok((skip.stats.triangles) < full.stats.triangles);
+});

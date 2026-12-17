@@ -12,7 +12,7 @@
 import type { BuiltCell, GroundLayer, PackedMesh } from './groundCell.js';
 import type { Rect } from './groundStore.js';
 import { sourceOfCode, type GroundSource } from './sourceTrace.js';
-import { decodeGrd2, frameMismatch, grd2Layers, readGrd2Header, unitX, unitY, type GroundFrame, type MeshoptDecoderLike } from './groundV2Format.js';
+import { decodeGrd2, frameMismatch, grd2Layers, readGrd2Header, unitX, unitY, type GroundFrame, type Grd2Decoded, type MeshoptDecoderLike } from './groundV2Format.js';
 
 /** Layers the baked surface owns in phase 1 (the partition's materials plus the kerb band and faces). */
 export const V2_SURFACE_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['land', 'park', 'wood', 'square', 'parking', 'lawn', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'pond', 'asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'garden', 'bare', 'kerb']);
@@ -26,7 +26,7 @@ export const V2_OWNED_SOURCES: ReadonlySet<GroundSource> = new Set<GroundSource>
 export const V2_REPLACE_DZ_M = 0.6;
 const RES_M = 1;
 
-export interface GroundV2Result { cell: BuiltCell; used: boolean; reason?: string; dropped?: number; /** Covered worker triangles kept for their source (bands, fills, paint). */ kept?: number; triangles?: number }
+export interface GroundV2Result { cell: BuiltCell; used: boolean; reason?: string; dropped?: number; /** Covered worker triangles kept for their source (bands, fills, paint). */ kept?: number; triangles?: number; /** The decoded file (G2b: the worker builds the pose index from it). */ decoded?: Grd2Decoded }
 
 /** Swap a worker-built cell's surface for the baked one; `bytes` gunzipped. */
 export function applyGroundV2(built: BuiltCell, bytes: Uint8Array, decoder: MeshoptDecoderLike, frame: GroundFrame, rect: Rect): GroundV2Result {
@@ -107,5 +107,5 @@ export function applyGroundV2(built: BuiltCell, bytes: Uint8Array, decoder: Mesh
     } else layers[name] = name === 'kerb' ? { ...mesh, colors: new Float32Array(pos.length).fill(1) } : mesh;
   }
   const { sources: _sources, ...rest } = built;
-  return { cell: { ...rest, layers }, used: true, dropped, kept, triangles };
+  return { cell: { ...rest, layers }, used: true, dropped, kept, triangles, decoded: dec };
 }

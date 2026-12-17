@@ -63,6 +63,7 @@ import { farBlockCells, farBlocksWithin, farRadiusM, horizonReachM, FAR_KEEP_M, 
 import { LIFT, routeRibbon } from './streets.js';
 import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
 import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surface.js';
+import { poseHeight, type PoseIndex } from './groundV2Pose.js';
 import { gardenTone, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
 import { paintNoise } from './groundNoise.js';
@@ -558,6 +559,8 @@ export class OwnGround {
   private readonly requestedAt = new Map<string, number>();
   /** The last build's stats per cell key (cost per park cell: triangles per layer, build ms). */
   private readonly cellBuilds = new Map<string, BuiltCell['stats'] & { lod: 0 | 1; detail: CellDetail; railFetch?: string; groundV2?: string }>();
+  /** Ground v2 G2b (`?groundV2=1`): the pose index of each LOD 0 cell drawn from its baked file (groundV2Pose.ts); empty with the flag off. */
+  private readonly v2Poses = new Map<string, PoseIndex>();
   /** The worker store's rail manifest size (its `ready` message): main and worker each load cells.json. */
   private workerRailCells: number | null = null;
   /** Builds the main thread asked for and then threw away (install no longer wanted, a stale reply), by reason (#232). */
@@ -1224,6 +1227,7 @@ export class OwnGround {
     this.stats.buildMs.push(cell.stats.buildMs);
     this.stats.lastBuild = { key: cell.key, lod: cell.lod, detail: cell.detail, ...cell.stats };
     this.cellBuilds.set(cell.key, { ...cell.stats, lod: cell.lod, detail: cell.detail, ...(typeof msg.railFetch === 'string' ? { railFetch: msg.railFetch } : {}), ...(typeof msg.groundV2 === 'string' ? { groundV2: msg.groundV2 } : {}) });
+    if (msg.pose) this.v2Poses.set(cell.key, msg.pose as PoseIndex); else if (this.v2Poses.size) this.v2Poses.delete(cell.key);
     (cell as BuiltCell & { arrival?: unknown }).arrival = { at: performance.now(), ...(msg.timing && typeof msg.timing === 'object' ? msg.timing as object : {}) };
     this.installQueue.push(cell);
     this.host.repaint();
@@ -1657,6 +1661,7 @@ export class OwnGround {
     for (const m of r.materials) m.dispose();
     for (const t of r.textures) t.dispose();
     this.resident.delete(key);
+    this.v2Poses.delete(key);
     this.syncFar();
   }
 
@@ -1858,7 +1863,22 @@ export class OwnGround {
     const dir: Vec2 = [Math.cos(angle), -Math.sin(angle)];
     const wheelbase = contacts ? Math.abs(contacts[1] - contacts[0]) : 1.2;
     const mid = contacts ? (contacts[0] + contacts[1]) / 2 : 0;
-    const pose = surfaceRiderPose((px, py) => this.store.surface.heightForHeading(px, py, dir), x + dir[0] * mid, y + dir[1] * mid, dir, wheelbase || 1.2);
+    const surface = this.store.surface;
+    let height: HeightFn = (px, py) => surface.heightForHeading(px, py, dir);
+    // Ground v2 G2b: off every deck, cut and pier the rider stands on the drawn baked surface (its pose index); the
+    // surface's own height where no index covers the point (water, a cell not baked or not resident at LOD 0).
+    if (this.v2Poses.size) {
+      const own = height;
+      height = (px, py) => {
+        const p = this.v2Poses.get(this.store.cellAt(px, py));
+        if (!p || surface.deckWeight(px, py) > 0) return own(px, py);
+        const cut = surface.cutFloor(px, py); if (cut === cut) return own(px, py);
+        if (this.store.pierTopAt(px, py) !== undefined) return own(px, py);
+        const z = poseHeight(p, px, py);
+        return z === z ? z : own(px, py);
+      };
+    }
+    const pose = surfaceRiderPose(height, x + dir[0] * mid, y + dir[1] * mid, dir, wheelbase || 1.2);
     return { heightM: pose.z, pitch: pose.pitch };
   }
 
@@ -2013,7 +2033,7 @@ export class OwnGround {
   cellStats(key: string): Record<string, unknown> | null {
     const b = this.cellBuilds.get(key);
     if (!b) return null;
-    return { lod: b.lod, detail: b.detail, triangles: b.triangles, byLayer: b.byLayer, buildMs: b.buildMs, bytes: b.bytes, parks: b.parks, hasParks: this.store.parkCells.has(key), roads: b.roads ?? null, hasRoads: this.store.roadCells.has(key), flatBridges: b.bridges.flat, hasRails: this.store.railCells.has(key), railFetch: b.railFetch ?? null, rails: b.rails ?? null, groundV2: b.groundV2 ?? null };
+    return { lod: b.lod, detail: b.detail, triangles: b.triangles, byLayer: b.byLayer, buildMs: b.buildMs, bytes: b.bytes, parks: b.parks, hasParks: this.store.parkCells.has(key), roads: b.roads ?? null, hasRoads: this.store.roadCells.has(key), flatBridges: b.bridges.flat, hasRails: this.store.railCells.has(key), railFetch: b.railFetch ?? null, rails: b.rails ?? null, groundV2: b.groundV2 ?? null, v2Pose: this.v2Poses.has(key) };
   }
 
   status(): Record<string, unknown> {

@@ -184,6 +184,13 @@ export interface CellInput {
   reachDeckWidth?: boolean;
   /** Lane G1 item D: the land grid split to half steps where it floats over the relief (drape.ts floatBoundGrid); default on, false: `?floatBound=0`. */
   floatBound?: boolean;
+  /**
+   * Ground v2 G2b (`?groundV2=1`, groundWorker.ts): a baked surface (groundV2Loader.ts) replaces this cell's own, so the
+   * surface-only passes are not built: the land grid, the OSM area fills, courtyards, open ground and the land pockets.
+   * Roads and parks still run (their kerb faces, paint, hedges and furniture are overlays; the loader drops their
+   * covered surface triangles). Absent (the default): the build is byte-identical.
+   */
+  bakedSurface?: boolean;
   /** Ground triangles across a tunnel wall line clipped there, each piece at its side's level (tunnels.ts clipMeshAtCuts, R5-C2 #263); default on, false: `?portalClip=0`. */
   portalClip?: boolean;
   /** The portal clip also across a tunnel mouth's end line and along the walls up to it (tunnels.ts PortalClipOptions.ends, #269); default on, false: `?portalEnds=0`. */
@@ -539,7 +546,7 @@ export function buildCell(input: CellInput): BuiltCell {
     return false;
   };
   const keepLand = (x: number, y: number) => inCell(x, y) && (!mask || maskDistance(mask, x, y) > -(step * 0.71 + 0.2)) && !underOwnSurface(x, y) && !underGreen(x, y);
-  let landMesh = bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, keepLand) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, keepLand);
+  let landMesh = input.bakedSurface ? emptyMesh() : bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, keepLand) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, keepLand);
   if ((greenRings.length || (cover && surveyed) || (roadCover && roadDrawn)) && landMesh.indices.length) {
     const p = landMesh.positions, idx = landMesh.indices, keep: number[] = [];
     const ownPark = surveyed ? (k: number) => k < surveyed.own : null;
@@ -621,7 +628,7 @@ export function buildCell(input: CellInput): BuiltCell {
     }
     return true;
   };
-  for (const a of areas) {
+  for (const a of input.bakedSurface ? [] : areas) {
     let layer = a.kind === 'paved' ? pavedAreaSurface(a) : areaLayer[a.kind];
     if (!layer) continue;
     if ((layer === 'park' || layer === 'wood') && isCourtyard(a)) { layer = 'garden'; courtyardGreens++; }
@@ -656,7 +663,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // Courtyards (courtyards-v1, courtyards.ts): BGT terrain of block interiors in the park surface layers, at their lifts,
   // holes kept (a hole is a shed or a neighbour's yard of another class); the land under them went with underGreen.
   let courtyards = 0;
-  for (const a of input.courtyards?.areas ?? []) {
+  for (const a of input.bakedSurface ? [] : input.courtyards?.areas ?? []) {
     if (!COURTYARD_SURFACES.includes(a.k)) continue;
     const { flat, holes } = flatten(a.r.map(decodeLine));
     if (flat.length < 6) continue;
@@ -671,7 +678,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // bare earth and sand no other extract draws, which drew as the paving-grey land. The extract cut them free of the
   // OSM fills, and BGT's partition keeps them off the road polygons, so they lie on the land alone.
   let openGround = 0;
-  for (const a of input.openGround?.areas ?? []) {
+  for (const a of input.bakedSurface ? [] : input.openGround?.areas ?? []) {
     if (!OPEN_GROUND_COVERS.includes(a.k)) continue;
     const { flat, holes } = flatten(a.r.map(decodeLine));
     if (flat.length < 6) continue;
@@ -951,7 +958,7 @@ export function buildCell(input: CellInput): BuiltCell {
   phase('waterDecks');
   // Land pockets near junctions (pockets.ts): bare land every layer around encloses, paved under the bands. Near ring only.
   let pockets: PocketStats | null = null;
-  if (lod === 0 && input.pockets !== false) {
+  if (lod === 0 && input.pockets !== false && !input.bakedSurface) {
     const cover: PocketCover<PocketSurface>[] = (Object.keys(parts) as GroundLayer[]).filter(l => !NOT_COVER.has(l)).map(l => ({ meshes: parts[l]!, as: POCKET_VOTE[l] ?? null }));
     // roads-v1: a junction on the survey seeds no pocket (the polygons tile it; a pocket fill there was a pavement
     // wedge). A gap in the survey near the node shows the land the survey leaves there (a berm, a tree pit).

@@ -20,7 +20,8 @@
 // Relief tiles for the game's main-thread store decode in the page's worker pool (reliefDecode.ts), not here.
 // Messages out: { type: 'ready', cells: string[], railCells: number }   (railCells: the worker's rail manifest size)
 //               { type: 'cell', gen, cell: BuiltCell, railFetch, groundV2? }   (arrays transferred; railFetch: GroundStore.railOutcomes of the key;
-//                                                  groundV2: 'v2:<baked triangles>/<worker triangles dropped>/<kept>' or 'fallback:<why>' under ?groundV2=1)
+//                                                  groundV2: 'v2:<baked triangles>/<worker triangles dropped>/<kept>' or 'fallback:<why>' under ?groundV2=1;
+//                                                  pose: a LOD 0 baked cell's pose index (groundV2Pose.ts), arrays transferred)
 //               { type: 'far', gen, key, far: BuiltFar | null }   (arrays transferred; null: nothing there)
 //               { type: 'roads', gen, key, far: BuiltFar | null, inputMs, buildMs }   (a stand-in; arrays transferred)
 //               { type: 'error', key?, gen?, message }
@@ -29,6 +30,7 @@ import { groundFixOptions, groundTrialOptions, type GroundFixFlags, type GroundT
 import { GAME_FRAME_SCALE, GAME_ORIGIN, GroundStore, maybeGunzip, type FetchBytes } from './groundStore.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { applyGroundV2 } from './groundV2Loader.js';
+import { buildPoseIndex, type PoseIndex } from './groundV2Pose.js';
 import { frameOf } from './groundV2Format.js';
 import { setSourceTracing } from './sourceTrace.js';
 import { WorkerTrace, phaseSplit, type PhaseEvent } from './workerTrace.js';
@@ -79,8 +81,9 @@ let trace = new WorkerTrace();
 const pageNow = (): number => performance.now() + clockOffset;
 /** Lane R5-A #260 step 4: the store's data-in phases since the last job ended (GroundStore.phaseHook), drained per job. */
 const phaseEvents: PhaseEvent[] = [];
-/** Ground v2 (`?groundV2=1`, lane G2a #372): the baked cells listed in ground-v2/index.json, and the fetch to read them. */
+/** Ground v2 (`?groundV2=1`, lane G2a #372): the baked files listed in ground-v2/index.json (`<key>.lod<L>`), and the fetch to read them. */
 let v2Keys: Set<string> | null = null, v2Fetch: FetchBytes | null = null;
+const poseTransferables = (p: PoseIndex): ArrayBuffer[] => [p.u, p.v, p.z, p.start, p.base, p.tri, ...p.wide.values()].map(a => a.buffer as ArrayBuffer);
 const v2Frame = frameOf(GAME_ORIGIN, GAME_FRAME_SCALE);
 
 /** httpFetchBytes, logged: each file's request → body → gunzipped, and its wait for a connection (resource timing). */
@@ -182,17 +185,30 @@ async function pump(s: GroundStore): Promise<void> {
           // Ground v2 A/B: the baked surface replaces the worker's where a file is listed and its frame matches. The cell
           // is built with source tracing so the loader keeps what the bake does not own (OSM street bands, junction
           // fills, ribbons, paint): the first frames lost the OSM-only park paths at Piet Kranenbergpad.
-          const v2Cell = !!(v2Keys?.has(job.key) && v2Fetch && job.lod === 0 && (job.detail ?? detail) === 'full');
-          if (v2Cell) setSourceTracing(true);
-          let built: BuiltCell;
-          try { built = buildCell(input); } finally { if (v2Cell) setSourceTracing(false); }
-          let v2: string | undefined;
+          // G2b: the file is fetched first; a listed cell whose file reads is built without its own surface passes
+          // (CellInput.bakedSurface), a file that fails keeps the full build.
+          // LOD 0 only: the LOD 1 files (0.25 m tolerance, no step strips) float over the relief by more than 5 cm on about a
+          // fifth of each cell and leave 25-80 m² of cracks per cell (re-land audit 2026-12-17, docs/ground-v2.md), so a far
+          // cell keeps the worker build until that is judged.
+          const v2Cell = !!(job.lod === 0 && v2Keys?.has(`${job.key}.lod0`) && v2Fetch && (job.detail ?? detail) === 'full');
+          let v2: string | undefined, v2Bytes: Uint8Array | null = null, pose: PoseIndex | undefined;
           if (v2Cell && v2Fetch) {
+            try { v2Bytes = await v2Fetch(`ground-v2/${job.key}.lod${job.lod}.bin.gz`); await MeshoptDecoder.ready; } catch (error) { v2 = `fallback:${String((error as Error)?.message ?? error)}`; }
+          }
+          if (v2Bytes) setSourceTracing(true);
+          let built: BuiltCell;
+          try { built = buildCell(v2Bytes ? { ...input, bakedSurface: true } : input); } finally { if (v2Bytes) setSourceTracing(false); }
+          if (v2Bytes) {
             try {
-              await MeshoptDecoder.ready;
-              const r = applyGroundV2(built, await v2Fetch(`ground-v2/${job.key}.lod0.bin.gz`), MeshoptDecoder, v2Frame, s.cellRect(job.key));
-              built = r.cell; v2 = r.used ? `v2:${r.triangles}/${r.dropped}/${r.kept ?? 0}` : `fallback:${r.reason}`;
-            } catch (error) { v2 = `fallback:${String((error as Error)?.message ?? error)}`; }
+              const r = applyGroundV2(built, v2Bytes, MeshoptDecoder, v2Frame, s.cellRect(job.key));
+              if (r.used) {
+                built = r.cell; v2 = `v2:${r.triangles}/${r.dropped}/${r.kept ?? 0}`;
+                if (job.lod === 0 && r.decoded) pose = buildPoseIndex(r.decoded);
+              } else {
+                // Refused (another frame, rect or version): the full build, never offset ground.
+                v2 = `fallback:${r.reason}`; built = buildCell(input);
+              }
+            } catch (error) { v2 = `fallback:${String((error as Error)?.message ?? error)}`; built = buildCell(input); }
           }
           const cell = compact ? compactCell(built) : built;
           const t2 = performance.now();
@@ -205,7 +221,7 @@ async function pump(s: GroundStore): Promise<void> {
           const timing = { phases: phaseSplit(phaseEvents.splice(0), built.stats?.phases), waitMs: asked == null ? null : Math.round(t0 - asked), inputMs: Math.round(t1 - t0), buildMs: Math.round(t2 - t1), tileMs: Math.round(t3 - t2),
             worker: index, queuedBehind: queued, askedAt: asked == null ? null : Math.round(asked + clockOffset), startAt: Math.round(t0 + clockOffset),
             ahead: asked == null ? null : trace.ahead(asked + clockOffset, t0 + clockOffset), fetch: trace.fetchSplit(t0 + clockOffset, t1 + clockOffset) };
-          ctx.postMessage({ type: 'cell', gen: job.gen, cell, railFetch: s.railOutcomes.get(job.key) ?? 'unasked', timing, ...(v2 ? { groundV2: v2 } : {}) }, [...(compact ? cellGpuTransferables(cell) : cellTransferables(cell)), ...tileTransferables(cell.tiles)]);
+          ctx.postMessage({ type: 'cell', gen: job.gen, cell, railFetch: s.railOutcomes.get(job.key) ?? 'unasked', timing, ...(v2 ? { groundV2: v2 } : {}), ...(pose ? { pose } : {}) }, [...(compact ? cellGpuTransferables(cell) : cellTransferables(cell)), ...tileTransferables(cell.tiles), ...(pose ? poseTransferables(pose) : [])]);
         } catch (error) {
           ctx.postMessage({ type: 'error', key: job.key, gen: job.gen, message: String((error as Error)?.stack ?? error) });
         }
@@ -255,7 +271,7 @@ ctx.onmessage = event => {
     setKerbShadowRoadLook(look);
     colours = farColours(groundPalette(msg.groundLook || 'default'), look);
     // The v2 manifest: a cell not listed (or no manifest) keeps the worker build.
-    const v2Ready = v2Fetch ? v2Fetch('ground-v2/index.json').then(b => { const m = JSON.parse(new TextDecoder().decode(b)) as { cells?: Record<string, unknown> }; v2Keys = new Set(Object.keys(m.cells ?? {})); }).catch(() => { v2Keys = null; }) : Promise.resolve();
+    const v2Ready = v2Fetch ? v2Fetch('ground-v2/index.json').then(b => { const m = JSON.parse(new TextDecoder().decode(b)) as { cells?: Record<string, Record<string, unknown> | null> }; v2Keys = new Set(Object.entries(m.cells ?? {}).flatMap(([k, c]) => Object.keys(c ?? {}).map(l => `${k}.${l}`))); }).catch(() => { v2Keys = null; }) : Promise.resolve();
     ready = Promise.all([store.init(), v2Ready]).then(() => { trace.readyAt = pageNow(); }).then(() => ctx.postMessage({ type: 'ready', index, cells: [...store!.osmCells], railCells: store!.railCells.size, initMs: Math.round(performance.now() - initAt) }))
       .catch(error => ctx.postMessage({ type: 'error', message: `init: ${String(error?.message ?? error)}` }));
     return;
