@@ -1688,10 +1688,10 @@
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "58f23a5d78d2ac8d",
+     "sourceHash": "83c672cb3284ac71",
      "buildVersion": 4,
-     "bytes": 51540,
-     "triangles": 1436
+     "bytes": 65392,
+     "triangles": 1494
     }
    }
   }
