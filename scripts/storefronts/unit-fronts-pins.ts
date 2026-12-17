@@ -12,12 +12,14 @@ import { frontProbe, type FrontProbeRec } from '../../src/canalRecall/threeBuild
 import { COVER_TOL_M, frontOverlaps } from '../../src/canalRecall/frontFit.js';
 import { UNIT } from '../../src/canalRecall/groundFloor/units.js';
 
-const PINS: Array<{ note: string; pand: string; tile: string; template: string; word: string; chain?: boolean }> = [
+const PINS: Array<{ note: string; pand: string; tile: string; template: string; word: string; chain?: boolean; /** One front per business: this unit is another pand's row, so it draws no front here. */ absent?: true }> = [
   { note: '1fcd668d HEMA on the AH pand, Haarlemmerplein', pand: '0363100012237434', tile: '8414/5383', template: 'hema', word: '', chain: true },
   { note: 'e5e8bbab Maracuya, Jan Pieter Heijestraat', pand: '0363100012092757', tile: '8413/5384', template: 'coffeeBar', word: 'MARACUYA' },
   { note: 'e5e8bbab Dolores del Dia beside Maracuya', pand: '0363100012092757', tile: '8413/5384', template: 'secondHand', word: 'DOLORES DEL' },
   { note: '31beeab4 Odin, Bilderdijkstraat (the pand\'s own row)', pand: '0363100012143235', tile: '8413/5384', template: 'supermarket', word: '@odin', chain: true },
   { note: '31beeab4 Pakkend beside Odin', pand: '0363100012143235', tile: '8413/5384', template: 'tailor', word: 'PAKKEND' },
+  { note: '31beeab4 Mesut is the next pand\'s row, not a second front on Odin\'s', pand: '0363100012143235', tile: '8413/5384', template: 'doner', word: 'MESUT', absent: true },
+  { note: 'e5e8bbab Kashmir Lounge is 154391\'s row, not a second front on 092757', pand: '0363100012092757', tile: '8413/5384', template: 'cocktailBar', word: 'KASHMIR LOUNGE', absent: true },
   { note: '75b74aca Reshare, Kinkerstraat', pand: '0363100012164390', tile: '8413/5384', template: 'boutique', word: 'RESHARE STORE' },
   { note: '8d5fcc65 Johnny at the Spot, Jan Pieter Heijestraat', pand: '0363100012154391', tile: '8413/5384', template: 'boutique', word: 'JOHNNY AT SPOT' },
 ];
@@ -67,7 +69,7 @@ for (const p of PINS) {
   const overl = frontOverlaps(recs.map((r, i) => ({ key: `${i}`, f: r }))).filter(o => o.overlapM > COVER_TOL_M);
   const offUnits = ((off as unknown as { units: Map<string, unknown[]> }).units.get(id) ?? []) as Array<[string, number, number, number, number, string]>;
   const offF = frontOf(off.get(id) ?? [], offUnits.find(x => x[0] === p.template && x[5] === p.word)?.slice(1, 5) as [number, number, number, number] | undefined, p.template);
-  const why = [
+  const why = p.absent ? [!u && 'no unit in the template extract', f && 'drawn twice: a front here and its own pand\'s row', ...overl.map(o => `two fronts of the pand share ${o.overlapM.toFixed(2)} m`)].filter(Boolean) : [
     !u && 'no unit in the template extract',
     u && !f && 'no front over its unit',
     f && f.s1 - f.s0 < UNIT.minM - 1e-6 && `front ${(f.s1 - f.s0).toFixed(2)} m < ${UNIT.minM} m`,

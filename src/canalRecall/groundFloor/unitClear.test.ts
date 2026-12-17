@@ -35,3 +35,23 @@ test('snapToSteps: a unit end just past a jog goes to the jog (081240 Panache)',
   assert.deepEqual(snapToSteps(parts, 0.3, 7.12), [0.3, 7.08]);
   assert.deepEqual(snapToSteps(parts, 2, 10), [2, 10], 'ends far from a step stay');
 });
+
+test('distinctUnits: one front per business (STING twice, H M beside @h-and-m, UNIQLO beside @uniqlo, two unnamed tobacco)', async () => {
+  const { distinctUnits } = await import('./unitClear.js');
+  const u = (template: string, word?: string) => ({ template, ...(word !== undefined ? { word } : {}) });
+  assert.deepEqual(distinctUnits(u('hema', ''), [u('boutique', 'STING'), u('boutique', 'KOSIUKO'), u('boutique', 'STING')]).map(x => x.word), ['STING', 'KOSIUKO']);
+  assert.deepEqual(distinctUnits(u('clothes', '@h-and-m'), [u('boutique', 'H M'), u('boutique', 'RALPH LAUREN')]).map(x => x.word), ['RALPH LAUREN']);
+  assert.deepEqual(distinctUnits(u('clothes', '@uniqlo'), [u('boutique', 'UNIQLO'), u('boutique', 'PULL BEAR')]).map(x => x.word), ['PULL BEAR']);
+  assert.deepEqual(distinctUnits(u('tobacco', ''), [u('tobacco', '')]), []);
+  assert.deepEqual(distinctUnits(u('ah', ''), [u('cheese', '')]).length, 1, 'two unnamed units of different trades are two businesses');
+  assert.deepEqual(distinctUnits(u('boutique', 'G STAR RAW'), [u('boutique', 'G STAR')]), [], 'one name starting the other');
+  assert.deepEqual(distinctUnits(u('coffeeBar', 'ROSTI'), [u('coffeeBar', 'ROSTIC')]).length, 1, 'a short shared start is not enough');
+});
+
+test('unitsNotRowedElsewhere: a unit another pand near holds as its row goes (Mesut beside Odin, 143235)', async () => {
+  const { unitsNotRowedElsewhere, unitNameKey } = await import('./unitClear.js');
+  const s = (lng: number, lat: number) => [lng, lat, lng + 0.00005, lat] as const;
+  const units = [{ template: 'supermarket', word: '@odin', s: s(4.87018, 52.37072) }, { template: 'doner', word: 'MESUT', s: s(4.8699, 52.37073) }, { template: 'tailor', word: 'PAKKEND', s: s(4.87018, 52.3707) }, { template: 'souvenir', word: '', s: s(4.8701, 52.3707) }];
+  const rows = [{ id: 'B', key: 'w:MESUT', lng: 4.8696, lat: 52.37075 }, { id: 'A', key: 'w:ODIN', lng: 4.87018, lat: 52.37072 }, { id: 'C', key: 'w:PAKKEND', lng: 4.880, lat: 52.37 }];
+  assert.deepEqual(unitsNotRowedElsewhere('A', units, rows, unitNameKey(units[0])).map(u => u.word), ['@odin', 'PAKKEND', ''], 'Pakkend\'s other row is 650 m off');
+});

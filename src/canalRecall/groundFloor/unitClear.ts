@@ -66,3 +66,46 @@ export function snapToSteps(parts: ReadonlyArray<{ t0: number; t1: number }>, s0
   }
   return z - a >= (s1 - s0) / 2 ? [a, z] : [s0, s1];
 }
+
+/** A unit's business as a comparable key: its word's letters and digits (a chain key without its '@' and dashes, '-and-' as
+ *  nothing: '@h-and-m' and 'H M' are one), or its template when it has no word. */
+export function unitNameKey(u: { template: string; word?: string }): string {
+  const w = (u.word ?? '').toUpperCase().replace(/^@/, '').replace(/-AND-/g, '').replace(/[^A-Z0-9]/g, '');
+  return w ? `w:${w}` : `t:${u.template}`;
+}
+/**
+ * The units beside the pand's own, without a second front for one business: the extract lists some twice (STING twice on
+ * Kalverstraat 165086, 'H M' beside the pand's '@h-and-m' row on 175222, 'UNIQLO' beside '@uniqlo', two unnamed tobacco
+ * units), and one front per business is the rule. A name whose words start the other's (G STAR, G STAR RAW; at least
+ * 4 letters) is the same business.
+ */
+export function distinctUnits<U extends { template: string; word?: string }>(own: U, beside: readonly U[]): U[] {
+  const toks = (x: U) => (x.word ?? '').toUpperCase().replace(/^@/, '').split(/[^A-Z0-9]+/).filter(Boolean);
+  const seen = [{ k: unitNameKey(own), t: toks(own) }], out: U[] = [];
+  const prefix = (a: string[], b: string[]) => a.length <= b.length && a.join('').length >= 4 && a.every((x, i) => x === b[i]);
+  for (const u of beside) {
+    const k = unitNameKey(u), t = toks(u);
+    if (seen.some(s => s.k === k || (t.length && s.t.length && (prefix(s.t, t) || prefix(t, s.t))))) continue;
+    seen.push({ k, t }); out.push(u);
+  }
+  return out;
+}
+
+/** A pand's own business (its template row) for the cross-pand check: its key and point. */
+export type RowAt = { id: string; key: string; lng: number; lat: number };
+/** A unit naming a business another pand within this (m) holds as its row is that pand's business. */
+export const ROWED_ELSEWHERE_M = 80;
+/**
+ * The pand's units without the businesses another pand nearby draws as its own row: the extract seats some twice, as a
+ * unit here and as the next pand's row (Mesut beside Odin on Bilderdijkstraat 143235, ~130 of 2,912 named units within
+ * 80 m), and one front per business is the rule. Units without a word, and the pand's own row, always stay.
+ */
+export function unitsNotRowedElsewhere<U extends { template: string; word?: string; s: readonly [number, number, number, number] }>(id: string, units: readonly U[], rows: readonly RowAt[], ownKey: string, maxM = ROWED_ELSEWHERE_M): U[] {
+  const kx = 111_320 * Math.cos((units[0]?.s[1] ?? 52.37) * Math.PI / 180), ky = 110_540;
+  return units.filter(u => {
+    const k = unitNameKey(u);
+    if (!k.startsWith('w:') || k === ownKey) return true;
+    const mx = (u.s[0] + u.s[2]) / 2, my = (u.s[1] + u.s[3]) / 2;
+    return !rows.some(r => r.id !== id && r.key === k && Math.hypot((r.lng - mx) * kx, (r.lat - my) * ky) <= maxM);
+  });
+}

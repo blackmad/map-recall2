@@ -73,7 +73,7 @@ import { MODEL_FRONT_SUFFIX, modelFrontsOn } from './modelFronts.js';
 import { CHAMFER_FRONT_MIN_M, cornerEnd, cornerMeetOn } from './cornerMeet.js';
 import { CHAIN_UNIT_MIN_M, chainFrontOnceOn, chainUnitsBeside, chainUnitsOn } from './chainFrontOnce.js';
 import { UNIT } from './groundFloor/units.js';
-import { freeStretch, snapToSteps, stretchHitsUnits, type UnitSeg, type WallLine } from './groundFloor/unitClear.js';
+import { distinctUnits, freeStretch, snapToSteps, stretchHitsUnits, type UnitSeg, type WallLine } from './groundFloor/unitClear.js';
 /** `shopHost`: the pand's own front's stretch when it could not keep off the units beside it (retailFrontOn sets it). */
 let ownPlaced: { line: WallLine; s0: number; s1: number } | null = null;
 import { beforeFront, CORNER_SNAP_M, frontGroundOn, spansOnRun, splitGroundQuad, type FrontSpan } from './frontGround.js';
@@ -682,13 +682,14 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // beside the pand's own business draws its own template front, board and logo over exactly its stretch, and the
   // pand's own front keeps to its own unit.
   // David 2026-12-17 (`shopHost`, default on; groundFloor/synth.ts): every business on the pand, not only a chain, draws
-  // its own front over exactly its own unit (`unitOwn`), and none narrower than UNIT.minM. The pand's own front stands at
+  // its own front over exactly its own unit (`unitOwn`), and none narrower than UNIT.minM; one front per business
+  // (distinctUnits: the extract lists some twice). The pand's own front stands at
   // its own unit too: the row's point can be nearer another wall, where it ran over a neighbour's unit (178060 Pancakes).
   const everyUnit = shopHostOn();
   if (wrapOk && front.units?.length && !front.besideSpec && (chainUnitsOn() || everyUnit) && !hostPuiOn() && !front.groundFloor && !front.redLight && !front.span && !front.signOnly) {
     const kxu = mPerDegLng(origin.lat), lenOf = (u: { s: [number, number, number, number] }) => Math.hypot((u.s[2] - u.s[0]) * kxu, (u.s[3] - u.s[1]) * M_PER_DEG_LAT);
     const { own, beside } = chainUnitsBeside(front.units, front, CHAIN_TEMPLATES, everyUnit);
-    const members = own ? beside.filter(u => lenOf(u) >= (everyUnit ? UNIT.minM : CHAIN_UNIT_MIN_M)) : [];
+    const members = own ? (everyUnit ? distinctUnits(own, beside) : beside).filter(u => lenOf(u) >= (everyUnit ? UNIT.minM : CHAIN_UNIT_MIN_M)) : [];
     if (members.length) {
       ownPlaced = null;
       const main = retailFrontOn({ ...front, besideSpec: true, ...(everyUnit && own ? { at: [(own.s[0] + own.s[2]) / 2, (own.s[1] + own.s[3]) / 2] as [number, number], unitsBeside: members.map(u => u.s) } : {}) }, b, candidates, ring, base, groundM, origin, streetM, roomTier, wrapOk);
