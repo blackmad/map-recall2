@@ -67,7 +67,7 @@ import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace
 import type { Rect } from './groundStore.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
 import { clipRingToBox, rasterAny, rasterBoxIn, type V2Raster } from './groundV2Keep.js';
-import { clipMeshAtCuts, cutMedianQuads, cutMeshes, cutRing, insideCut, locateCut, type Cut, type PortalClipStats } from './tunnels.js';
+import { clipMeshAtCuts, cutMedianQuads, cutMeshes, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
 import { bespokeBridge } from './bespokeBridges.js';
 
 export type GroundLayer =
@@ -404,7 +404,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // Tunnel cuts (tunnels.ts): their strips join the land's cut (the mask's R channel) as the water does at a quay; the
   // street bands (G) and the water tests (overWater) stay as they are.
   const cuts = (input.cuts ?? []).filter(c => c.bbox[2] >= mx0 && c.bbox[0] <= mx1 && c.bbox[3] >= my0 && c.bbox[1] <= my1);
-  const cutRings = cuts.map(cutRing);
+  const cutRings = cuts.flatMap(cutOpenRings);
   const cutMask = cutRings.length ? buildWaterMask({ polygons: cutRings.map(r => [r]), shores: cutRings.map(r => [...r, r[0]]) }, mx0, my0, mx1, my1, res, MASK_RANGE_M) : null;
   const overWater = (x: number, y: number) => !!mask && maskDistance(mask, x, y) < 0;
   const step = fine ? 5 : 10;
@@ -813,7 +813,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // A tunnel cut's strip keeps its measured floor (tunnels.ts): no envelope lift, no floor raise from the trench's sides.
     // The strip, not its box: a track crossing over a slot's box (the Oostertoegang busway underpass, 80a6d45966) was held
     // on the embankment's relief 2.3 m under the viaduct deck it joins at Centraal.
-    const allCuts = input.cuts ?? [], measured = allCuts.length ? (x: number, y: number) => allCuts.some(c => { if (x < c.bbox[0] || x > c.bbox[2] || y < c.bbox[1] || y > c.bbox[3]) return false; const h = locateCut(c, x, y); return !!h && insideCut(c, h); }) : undefined;
+    const allCuts = input.cuts ?? [], measured = allCuts.length ? (x: number, y: number) => allCuts.some(c => { if (x < c.bbox[0] || x > c.bbox[2] || y < c.bbox[1] || y > c.bbox[3]) return false; const h = locateCut(c, x, y); return !!h && openInCut(c, h); }) : undefined;
     // A track off the bridges runs on the ground beneath a road deck over land, not on it (lane rails-uncover): under a
     // dry way deck (wayDecks.ts: the Radarweg over the Sloterdijk rail trench), and under any deck standing more than
     // RAIL_UNDER_DECK_M over the ground off the water (the A10 Ringweg-Zuid over the Piet Kranenbergpad track: the profile

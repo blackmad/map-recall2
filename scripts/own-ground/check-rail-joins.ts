@@ -41,6 +41,11 @@ export const RAIL_JOIN_PINS: readonly RailJoinPin[] = [
   { id: 'lelylaan-tram-decks', note: 'bc28e25e "rails don\'t connect to bridges" (build 4bbff45, 2026-11-13): the tram decks on the Cornelis Lelylaan viaduct over the Ringweg-West', at: [4.8425, 52.35798], radiusM: 60, liveBefore: 3, maxAfter: 0 },
   { id: 'zaanstraat-rail-yard-viaduct', note: '3997ffb6 "I thought we fixed rails & overpasses everywhere?" (build 4bbff45, 2026-11-13): the Haarlem line viaduct over the Zaanstraat', at: [4.88147, 52.38644], radiusM: 60, liveBefore: 57, maxAfter: 1 },
   // maxAfter 1 at the Zaanstraat: the footway under the viaduct's west end measures 2.96 m of the 3 m clearance (allow-listed).
+  // Lane 0 ground-tunnel-joins (2026-12-17, main 69651034fe): a dry road deck over the tracks with one end mid-structure
+  // (BGT h1 there, DTM void under it) took that end's level from the relief's void and tilted down onto the ballast.
+  // surface.ts addDeck voidEnds holds the void end at the other end's level.
+  { id: 'ringweg-west-rail-deck-ends', note: 'Ringweg-West (A10) over the Hemboog / Sloterdijk tracks: OSM 293658313, 75922269, 221205615 deck ends in the void, 1.6-2.2 m over the ballast', at: [4.85525, 52.40625], radiusM: 25, liveBefore: 3, maxAfter: 0 },
+  { id: 'a10-ijburglaan-tram-deck-end', note: 'A10 Oost / IJburglaan over the IJburg tram: OSM 866749025 deck end in the void, 0.65-1.12 m over the ballast', at: [4.97226, 52.3673], radiusM: 20, liveBefore: 3, maxAfter: 0 },
 ];
 
 const BED = new Set<GroundLayer>(['ballast']);
