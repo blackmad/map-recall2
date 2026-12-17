@@ -69,3 +69,32 @@ export function viaductFailures(m: ViaductMeasures, o: { streetUnder: boolean; r
   if (m.groundedDeckRoad > VIADUCT_LIMITS.groundedDeckRoad) out.push(`${m.groundedDeckRoad} deck-level road samples drawn at ground level`);
   return out;
 }
+
+/**
+ * Edge faults (lane viaduct-decks-20261217 round 2, David's ride 2026-12-17 at the Jan van Galenstraat: "still lots of
+ * weirdness at the edges"): groundAudit.ts auditCell over a band of EDGE_BAND_M either side of every deck ring edge of
+ * the record (its abutments and the cap's edges), m2 at the audit's 0.5 m raster:
+ *   poke, zfight  by layer pair (auditCell `pairs`), leaving out a road carried on its deck (a road layer over deckTop:
+ *                 deckCarry draws it there, as auditCell's railOnDeck leaves out a rail bed on its deck) and the rail
+ *                 bed (ballast / track: railProfile's own level beside the street, not ground)
+ *   crack         no surface at all in a hole at most 6 m wide
+ *   floatS        natural ground more than 0.3 m over the relief
+ *   thin          torn slivers (aspect > 20, under 0.5 m high)
+ * `total` is their sum; check:viaducts holds each record's under its recorded reading (check-viaducts.edges.json) + 5 %.
+ */
+export const EDGE_BAND_M = 10;
+const EDGE_ROAD = new Set(['asphalt', 'paving', 'cycle', 'klinker', 'brick', 'gravel']);
+const EDGE_RAIL = new Set(['ballast', 'track']);
+/** Does a `kind:lower<higher` pair count as an edge fault? */
+export function edgePair(key: string): boolean {
+  const [kind, pair] = key.split(':'), [lo, hi] = (pair ?? '').split('<');
+  if (EDGE_RAIL.has(lo) || EDGE_RAIL.has(hi)) return false;
+  return !(kind === 'poke' && hi === 'deckTop' && EDGE_ROAD.has(lo));
+}
+export interface EdgeFaults { poke: number; zfight: number; crack: number; floatS: number; thin: number; total: number }
+export function edgeFaults(pairs: Readonly<Record<string, number>>, d: { crackM2: number; floatSevereM2: number; thinM2: number }): EdgeFaults {
+  let poke = 0, zfight = 0;
+  for (const [k, v] of Object.entries(pairs)) if (edgePair(k)) { if (k.startsWith('poke:')) poke += v; else if (k.startsWith('zfight:')) zfight += v; }
+  const r = (v: number) => Math.round(v * 10) / 10;
+  return { poke: r(poke), zfight: r(zfight), crack: r(d.crackM2), floatS: r(d.floatSevereM2), thin: r(d.thinM2), total: r(poke + zfight + d.crackM2 + d.floatSevereM2 + d.thinM2) };
+}

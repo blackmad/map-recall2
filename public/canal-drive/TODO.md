@@ -59,10 +59,80 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   32,397 samples lowered, max 7.73 m Europaboulevard). Publishing it changes the default (roads drawn on the relief over
   a deck drop into the passage unless registered decks are on): ship it together with the registered default, after
   David's ride. Open questions for David: ways without OSM bridge tags (a way list in the record?), multi-record roads.
-- **In flight:** 0-B2 crossing records in bulk (auto-drafted from BGT/AHN/OSM, auto-checked, provenance `auto`, failures
-  and a 5 % spot sample read against orthophoto and panorama).
-- **Pre-existing red on main (not Lane 0):** `check:ground-spots` 434f9ae2 Korte Prinsengracht "pin is live";
-  `check:rail-street` frans-de-wollant-tram; `check:rail-joins`; `check:whats-new-images` window-recess before frames.
+- **Crossing records (0-B2, bulk, outward from the Dam):** `scripts/crossings/auto.ts` drafts from BGT/AHN/OSM, checks
+  source agreement + check:viaducts + OSM layer cross-checks (steps-anchor, layer-agrees), and writes
+  `data/crossings/viaducts-auto.json` (`review.by: 'auto'`, pull-back-able) and reader-read `viaducts.json`. Runtime has
+  69 records. Within 3 km of the Dam every census row is decided: 18 reader-registered records, most rows are bridges
+  over water or not decks (water 83, rejected 18, held 16); within 5 km 25 reader + 1 auto registered, **161 rows still
+  in the reader queue** (`artifacts/crossings/auto/queue.json`), then the 8 km ring. City-wide dry run: 88 auto passes,
+  597 for the reader. Spot check 57/58 agree. 21 records fail check:viaducts on the drawn ground and stay out of the
+  runtime (re-admit via known.json, or after the edge/ramp work). Open: Sloterdijk Orlyplein `streetUnder` 2.17 is the
+  platforms (rail bed ~−0.3); one street level per record cannot express several streets under one deck (saddle is the
+  largest failure class); station ground fallback (RAI); Centraal bus-station ramps need hand records; tunnel
+  `cycleway-168978409` is under the Jan van Galenstraat embankment, not the Postjesweg rail embankment, and its slot
+  cuts the embankment (street 0.54 vs ~4.9).
+- **OSM tags to take in (David 2026-12-17, ranked by faults near the centre):**
+  - AHN ramp relief for untagged slip roads and ramps (no bridge/layer/embankment tags in OSM), first case A10 West /
+    Jan van Galenstraat (~52.3731, 4.8423, notes beb400ef 4b0c676d): only the street is a viaduct there; the A10 is at
+    grade under it and the ramps rise to the deck ends.
+  - Steps with `layer` (409 ways, 106 within 3 km of the Dam) as deck-end height anchors in the bulk records.
+  - `layer=` on non-bridge, non-tunnel ways (1,221, 194 within 3 km) as a source-agreement cross-check in the bulk
+    records' automatic checks (disagreement → reader, never auto-pass).
+  - Not worth it: man_made=bridge (BGT overbruggingsdeel is better), embankment/cutting/incline/maxheight (0–2 ways on
+    Amsterdam highways; AHN is the source), bridge:structure (25), level= (stations/indoor).
+- **Round 2 of registered decks (on main, still behind `?dryWayDecks=registered`):** decks no longer need the OSM bridge
+  tag (level-match rule plus `game.carriedWays {add,drop}` per record), caps taper 1:1.5 into the relief and close the
+  gaps between a record's decks (`capTaper`), a deck only ramps out onto an approach (embankment cycle paths at deck
+  ends count), `heights.streetsUnder` takes several street levels per record. check:viaducts measures edge faults per
+  record against `check-viaducts.edges.json` (fails above 1.05×, asks for a lower ceiling below 0.8×); registered 20/28
+  on the named places, all 16 Jan van Galenstraat edge places reduced (585 → 503 faults). Still open: pale scratch
+  lines along deck sides (T-junction cracks between deck and relief triangles); the A10 West northern deck
+  (auto-jan-van-galenstraat-3937-281) and the cycle underpass (3867-254) are held; `auto-rail-2133-438` clearance 2.35 m
+  once the taper is on (known.json, re-check with streetsUnder).
+- **check:rail-joins, 7 left (Haarlemmer Houttuinen only):** the heavy-rail 6.5 m masonry floor (railProfile.ts,
+  1df572fb99) meets the measured embankment east of the De Bogen box (x = −630 m, ~4.8907) with 1.65–1.70 m steps and
+  0.11–0.32 slopes. **Needs David's decision:** (1) the floor wins and the embankment track is regraded down at 0.03
+  over ~67 m (tracks ~2 m above the measured dike for ~60 m), or (2) the embankment wins and the floor tapers from
+  ~57 m inside the box edge (every DE_BOGEN_PIER_HINTS bay keeps 6.5 m; BRU0095 pin keeps ~4.8 m clearance). Lean: 2.
+  The road-over-track deck ends (Ringweg-West, A10/IJburglaan) are fixed by `voidEnds` (64fd62f3ce); it moves 17
+  decks city-wide, so look at the Noord decks (~4.919, 52.389) and the ones near 4.84, 52.389 in frames.
+- **Covered passages, next:** the Overschiestraat underpass is the same kind (a cycle path under an embankment) and is
+  still an open slot; give it a reviewed record with `game.covered: true` (as `jan-van-galenstraat-cycle-underpass`).
+  Keep `auto-jan-van-galenstraat-3867-254` out of the runtime next to that record.
+- **Ground v2 frames fix (1fd60d78c1):** baked triangles are not swapped in around decks, cuts and caps (the worker's own
+  zone, groundV2Keep.ts) or over the cell edge; `?groundV2=1` alone no longer turns the floor caps on. 12/12 places same
+  or better, 36/36 cells byte-identical with the flag off. Next: bake with the neighbours' overhangs so the own-zone
+  shrinks; G2c constraints; then the LOD 1 pass; then G2d after David's ride.
+- **Still red on main, not Lane 0:** `check:whats-new-images` window-recess before frames, and the shop/buurt/landmark
+  units listed in the gate.
+
+## Far rows follow-ups (P2, 2026-12-17) — HISTORY "Far walls keep their storeys"
+
+- Measure the far rows' GPU cost on a real GPU (M-series desktop and an iPhone) at `brederode-25-wsw`: 16 extra
+  fetches per far facade pixel. If the phone pays too much, try 4 taps on touch (`FAR_ROWS_TAPS`).
+- Far prisms (SHL1, `farShells.ts`) still draw one flat tint per building; giving them a v coordinate (eaves height
+  rows) would let them take the same row sample.
+
+## Gameplay and UI rethink (P1, David said go 2026-12-17)
+
+Design: "Rethinking gameplay, UI and building consistency", https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz
+(memory note design-rethink). The shared polish pieces are done (HISTORY "Enamel signs, a closer camera and the
+arrival card in the overlay"). Left, in order:
+
+- **Delivery round v0 behind `?delivery=1`** (in progress, thread "Build delivery round and ride polish"): no clock,
+  warmth by detour (hot to 1.3x the shortest route, warm to 2x, cold beyond), a ticket of four addresses, on-screen
+  corner signs at junctions, three help steps (buurt, ask the way, show me), reusing the chained run. David plays it
+  for a week before 3D corner signs.
+- **Classic changes 1, 3, 7**: teach then test (first meeting shows the sign and counts as exposure), a second chance
+  on the same ride, "Start a ride" straight into a bike ride with settings behind the key.
+- **Closer camera, second step**: the rider reads ~30 px at closeness 1 on a 1440x900 window (was ~12 px), short of
+  the doc's 40 px. More zoom crowds the corridor at junctions; judge on David's own ride before going further.
+  `?chaseClose=0` gives the old framing.
+- **Remaining canvas cards into the overlay** (run card, pause, notices, question), one lane each, copying the
+  arrival card. `?arrivalCard=canvas` keeps the old arrival card until the canvas path is deleted.
+- **Sign wall gaps**: `sign-wall-streets.json` places a street by its way centres in the knowledge-map outline (90
+  shapes; Centrum, Noord, Nieuw-West and others are whole stadsdelen there), so a few buurten list hundreds of gaps.
+  A finer outline would make the wall's counts meaningful outside the centre.
 
 ## Houseboats after 2026-12-17 (P2) — plan https://claude.ai/artifact/7vb53QBZxP4NYnmUVDMRH8, HISTORY "Houseboats: ships on rectangles"
 

@@ -60,21 +60,25 @@ test('the utility cluster stays off the question card, even when revealed', asyn
 test('the arrival card keeps the whole destination name and nothing covers its actions', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await openRoute(page, { travelMode: 'car' });
-  const result = await page.evaluate(name => {
+  await page.evaluate(name => {
     const game = (window as any).canalRecallGame;
     game.routeTo = { ...game.routeTo, name };
     Object.assign(game, { _shareUrl: 'https://example.test/route', quizCorrect: 2, quizAttempts: 4, quizPoints: 158 });
     game.state = 5; // FINISHED
     game._render();
-    return { card: game._finishCardBounds, title: game._finishTitleLayout ?? null };
   }, LONG_NAME);
+  // The arrival card is the overlay's DOM card (2026-12-17): its name is an enamel plaque that wraps, never clips.
+  const place = page.locator('#arrival-card .arrival-place');
+  await expect(place).toBeVisible({ timeout: 10_000 });
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => (window as any).canalRecallGame.state), 'still on the arrival card').toBe(5);
-  expect(result.card, 'the arrival card was drawn').toBeTruthy();
-  expect(result.title, 'the title layout is reported').toBeTruthy();
-  expect(result.title.lines.join(' ')).toBe(LONG_NAME);
-  const card = result.card as { x: number; y: number; w: number; h: number };
-  const cardBox = { left: card.x, top: card.y, right: card.x + card.w, bottom: card.y + card.h };
+  expect((await place.innerText()).replace(/\s+/g, ' ').trim().toLowerCase()).toBe(LONG_NAME.toLowerCase());
+  const clipped = await place.evaluate(el => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1);
+  expect(clipped, 'the whole destination name is shown').toBe(false);
+  const rect = await page.locator('#arrival-card').boundingBox();
+  expect(rect, 'the arrival card was drawn').toBeTruthy();
+  const cardBox = { left: rect!.x, top: rect!.y, right: rect!.x + rect!.width, bottom: rect!.y + rect!.height };
+  expect(cardBox.bottom, 'the actions end above the bottom edge').toBeLessThanOrEqual(PHONE.height);
   for (const button of await visibleUtilities(page)) expect(overlaps(button, cardBox), `utility button ${JSON.stringify(button)} on the arrival card`).toBe(false);
   await page.screenshot({ path: `artifacts/g7/phone-finish.png` });
 });
