@@ -336248,6 +336248,153 @@
         "bytes": 6516,
         "triangles": 116
       }
+    },
+    "nieuwe-waalse-kerk": {
+      "id": "nieuwe-waalse-kerk",
+      "name": "Nieuwe Waalse Kerk, Keizersgracht 676",
+      "modelUrl": "./models/nieuwe-waalse-kerk.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012179330"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89377376,
+          52.36327627
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 30.8,
+        "widthMetres": 20.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.89377376,
+          52.36327627
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012179330 (3DBAG CC BY 4.0, BAG CC0; Keizersgracht 676, rijksmonument 518336) in native east/south metres (scripts/landmarks/nieuwe-waalse-kerk-footprints.json, bag-shell-prepare.ts); the Keizersgracht front (facade ring edge 1, 15.0 m, faces 13 deg) read from the rectified Gemeente Amsterdam panorama TMX7316010203-001975_pano_0000_000068 (2021-01-22) and TMX7316010203-001900_pano_0005_000127 (2020), CC BY 4.0. Per wall in scripts/landmarks/nieuwe-waalse-kerk-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 21.5,
+      "galleryView": {
+        "theta": 1.75,
+        "phi": 1.2
+      },
+      "bagYear": 1856,
+      "materialOverrides": {
+        "brick": "#c8b89c",
+        "concrete": "#d9cdb5",
+        "greyBrick": "#8f8574",
+        "frame": "#3e3a34",
+        "dark": "#3b3029",
+        "bronze": "#2e3032",
+        "glass": "#56606a",
+        "slate": "#5a5c5e"
+      },
+      "attribution": {
+        "title": "Nieuwe Waalse Kerk, Keizersgracht 676, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001975_pano_0000_000068/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012179330 (CC0): the pale sandstone Romanesque-revival front as photographed: rusticated ground storey with three doors, the word KERK and two wall lanterns, the tall central round-arched lattice window with mullion and oculus between colonnettes, the side lattice windows with paired lights above a dentil course, the panelled frieze and cornice, the dwarf arcades, raking cornices, the gable window and pinnacled corner piers, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8938828,
+              52.3633105
+            ],
+            [
+              4.8939207,
+              52.3634163
+            ],
+            [
+              4.8937955,
+              52.3634333
+            ],
+            [
+              4.8937058,
+              52.3634455
+            ],
+            [
+              4.8937051,
+              52.3634435
+            ],
+            [
+              4.893617,
+              52.3631976
+            ],
+            [
+              4.8937029,
+              52.3631861
+            ],
+            [
+              4.8936991,
+              52.3631755
+            ],
+            [
+              4.8937424,
+              52.3631697
+            ],
+            [
+              4.8937462,
+              52.3631803
+            ],
+            [
+              4.893832,
+              52.3631688
+            ],
+            [
+              4.8938399,
+              52.3631908
+            ],
+            [
+              4.8938696,
+              52.3632736
+            ],
+            [
+              4.8938828,
+              52.3633105
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.736000061035156,
+          -4.2915345943583816e-8,
+          -19.217206954956055
+        ],
+        "max": [
+          10.358622550964355,
+          21.551956176757812,
+          11.97599983215332
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89377376,
+          52.36327627
+        ],
+        "altitudeMetres": -4.2915345943583816e-8,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 31.193206787109375,
+        "heightMetres": 21.55195621967316,
+        "depthMetres": 21.09462261199951,
+        "depthCoverage": 1.0141645486538227
+      },
+      "triangles": 5748,
+      "bytes": 104932,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
