@@ -83,10 +83,36 @@
       "bearing": 343,
       "lengthM": 11.8,
       "inferred": true,
-      "items": [],
+      "items": [
+        {
+          "id": "g-wing-windows",
+          "kind": "window-shape",
+          "where": "rear wing, garden and east faces, two storeys",
+          "approxSizeM": [
+            1.4,
+            2.1
+          ],
+          "plan": "simplified",
+          "how": "white-framed sash windows cut 0.16 m into the wall with white sills; inferred",
+          "seenIn": "inferred: no panorama of the gardens; canal front's system (TMX7316010203-002975_pano_0001_000200)"
+        },
+        {
+          "id": "g-wing-garden-door",
+          "kind": "window-shape",
+          "where": "rear wing garden front, centre, garden level",
+          "approxSizeM": [
+            1.3,
+            2.6
+          ],
+          "plan": "simplified",
+          "how": "dark double door in a white frame cut 0.18 m into the stone souterrain; inferred",
+          "seenIn": "inferred: no panorama of the gardens; canal front's system (TMX7316010203-002975_pano_0001_000200)"
+        }
+      ],
       "evidence": "inferred",
       "checked": true,
-      "panoId": null
+      "panoId": null,
+      "note": "Garden front of the 6.1 m rear wing behind Herengracht 571 (ring 1..10; 3DBAG flat roof at 6.1 m). Stone souterrain and one brick storey under a stone coping; the main house's garden front rises behind it above the wing roof. Inferred: no panorama reaches the gardens."
     },
     {
       "tag": "w03-343",
@@ -94,10 +120,36 @@
       "bearing": 343,
       "lengthM": 8.9,
       "inferred": true,
-      "items": [],
+      "items": [
+        {
+          "id": "g-garden-front-sashes",
+          "kind": "window-shape",
+          "where": "main house garden front, three storeys on the canal-front axes",
+          "approxSizeM": [
+            1.5,
+            3.7
+          ],
+          "plan": "simplified",
+          "how": "white-framed sash windows cut 0.16 m into the wall with white sills; only the upper storey above the wing roof; inferred",
+          "seenIn": "inferred: no panorama of the gardens; canal front's system (TMX7316010203-002975_pano_0001_000200)"
+        },
+        {
+          "id": "g-garden-room",
+          "kind": "other",
+          "where": "west end of the garden, 3.0 m",
+          "approxSizeM": [
+            8.1,
+            3.0
+          ],
+          "plan": "simplified",
+          "how": "stone-walled garden room under a stone coping with windows on its 8 m west side; inferred (BAG ring has the appendix, 3DBAG has no roof for it)",
+          "seenIn": "inferred: no panorama of the gardens; canal front's system (TMX7316010203-002975_pano_0001_000200)"
+        }
+      ],
       "evidence": "inferred",
       "checked": true,
-      "panoId": null
+      "panoId": null,
+      "note": "Garden front of the main house (18.5 m deep, BAG ring 10->11 and 0->1, and above the wing roof between them) on the canal front's ten axes: souterrain windows, tall bel-etage windows and the upper storey; a low garden room (ring 11..18, no 3DBAG roof) stands at its west end. These rear parts were previously extruded to the cornice as one block, which read as a carved-out void. Inferred: no panorama reaches the gardens."
     },
     {
       "tag": "w04-73",
@@ -108,7 +160,8 @@
       "items": [],
       "evidence": "photo",
       "checked": true,
-      "panoId": "TMX7316010203-002958_pano_0001_000085"
+      "panoId": "TMX7316010203-002958_pano_0001_000085",
+      "note": "The 73 deg panoramas (32-35 m, 53-55 deg oblique) show the canal fronts of the neighbours, not a free side wall: the east side of the main house is the party wall with Herengracht 575 (BAG 0363100012178847, coincident over its full 18.5 m). Declared in museum-of-bags-and-purses-spec.json."
     }
   ],
   "schemaVersion": 1
