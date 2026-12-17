@@ -734,6 +734,8 @@ export const nl: Record<MessageKey, string> = {
   'ride.startExploring': 'Begin met verkennen',
   'ride.noCycling': 'Geen fietsen in het echt',
   'ride.walkBike': 'Voetbrug: fiets aan de hand',
+  'ride.carryBike': 'Trappen: fiets dragen',
+  'ride.walkBikePark': 'Fietsen verboden: fiets aan de hand',
   'ride.wikipediaLink': 'Wikipedia ↗',
   'ride.landmarkQuestion.heading': 'Welk gebouw is dit?',
   'ride.landmarkQuestion.ahead': 'Recht vooruit',

@@ -21,12 +21,13 @@ if (!SURFACE || !GRAPH) {
   throw new Error('road-network.js needs road-surface.bundle.js and road-graph.bundle.js');
 }
 
-// A walk-the-bike footbridge (walkBridges.ts) costs the planner WALK_LINK_COST_SCALE x its length.
+// A walk-the-bike link (walkBridges.ts) costs the planner walkLinkCostScale x its length: 3 for a level footbridge,
+// 6 for steps the bike is carried up or a park's bicycle=no paths (stale bundle: 3 for all).
 const routingSegmentsOf = segments => segments.map((segment, segmentIndex) => ({
   points: segment.points,
   width: segment.width || 0,
   metadata: { segmentIndex, name: segment.name || '', wayId: segment.wayId || '' },
-  ...(segment.walkBike ? { costScale: SURFACE.WALK_LINK_COST_SCALE || 3 } : {}),
+  ...(segment.walkBike ? { costScale: SURFACE.walkLinkCostScale ? SURFACE.walkLinkCostScale(segment) : (SURFACE.WALK_LINK_COST_SCALE || 3) } : {}),
 }));
 
 // Ferry crossings are not street surface and must not be stitched to streets

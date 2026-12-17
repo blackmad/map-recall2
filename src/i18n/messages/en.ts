@@ -732,6 +732,8 @@ export const en = {
   'ride.startExploring': 'Start exploring',
   'ride.noCycling': 'No cycling in real life',
   'ride.walkBike': 'Footbridge: walk your bike',
+  'ride.carryBike': 'Steps: carry your bike',
+  'ride.walkBikePark': 'No cycling here: walk your bike',
   'ride.wikipediaLink': 'Wikipedia ↗',
   'ride.landmarkQuestion.heading': 'Which building is this?',
   'ride.landmarkQuestion.ahead': 'Ahead',

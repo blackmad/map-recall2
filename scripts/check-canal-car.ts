@@ -9,8 +9,10 @@ import { buildRoadSpatialIndex, classifySurface, contactsAt, pickGuardContact, r
 import { buildPlazaIndex, plazaAt, plazaGuardContact, plazaSurface, type PlazaFeature, type PlazaIndex } from '../src/canalRecall/routing/pedestrianAreas';
 import { BGT_PLAZAS_EXTRACT, type BgtPlazaExtract } from '../src/canalRecall/routing/bgtPlazas';
 import {
-  capToWalkingPace, initialWalkState, updateWalkState, walkLinkUnderfoot, walkLinkWays, walkSpeedCap, WALK_BRIDGES_EXTRACT, type WalkBridgeExtract,
+  capToWalkingPace, initialWalkState, updateWalkState, walkLinkCostScale, walkLinkUnderfoot, walkLinkWays, walkSpeedCap, WALK_BRIDGES_EXTRACT,
+  type WalkBridgeExtract, type WalkKind,
 } from '../src/canalRecall/routing/walkBridges';
+import { buildRoadGraph, findRoadRoute } from '../src/canalRecall/routing/roadGraph';
 import { buildRoadSegments, projectToWorld, PIXELS_PER_METER, type OsmWay } from '../src/canalRecall/osm/roadProjection';
 import { bridgeWayNetwork, carriedStreetName, isBridgeWayName, routeQuestionRoadName } from '../src/canalRecall/game/bridgeStreetName';
 import { afterFerryMove, beginFerryFrame, leadingEdge, nearestWater, type FerryGame } from '../src/canalRecall/ferry/travel';
@@ -350,8 +352,11 @@ const PLAZA_ROAD_WIDTHS: Record<string, number> = {
 const squares = JSON.parse(await readFile('public/data/extracts/amsterdam/squares.json', 'utf8')) as PlazaFeature[];
 // BGT paved plazas (bgtPlazas.ts, `?bgtPlazas=1`): the published extract, ridden on top of the squares.
 const bgtPlazas = (JSON.parse(await readFile(`public/data/extracts/amsterdam/${BGT_PLAZAS_EXTRACT}`, 'utf8')) as BgtPlazaExtract).features;
-// Walk-the-bike footbridges (walkBridges.ts, #405 q3): the published links, appended after the streets as osm-loader.js does.
-const walkBridges = JSON.parse(await readFile(`public/data/extracts/amsterdam/${WALK_BRIDGES_EXTRACT}`, 'utf8')) as WalkBridgeExtract;
+// Walk-the-bike footbridges (walkBridges.ts, #405 q3): the links, appended after the streets as osm-loader.js does. The
+// staged v2 extract (stage-walk-links-v2.ts: stepped bridges carried, bike-free parks walked; David 2026-12-17) is read
+// while it waits to be published, as the park paths are; it holds every published link unchanged.
+const walkBridgesFile = [`public/data/extracts/amsterdam/staging/walk-bridges-v1/${WALK_BRIDGES_EXTRACT}`, `public/data/extracts/amsterdam/${WALK_BRIDGES_EXTRACT}`].find(f => existsSync(f))!;
+const walkBridges = JSON.parse(await readFile(walkBridgesFile, 'utf8')) as WalkBridgeExtract;
 // Roundabout rings the loader keeps (roundaboutRings.ts, feedback 607c81d9); `rings = false` is `?roundabouts=0`.
 const routingMotorNames = motorOnlyNames(routing as Parameters<typeof motorOnlyNames>[0]);
 const roundaboutKeys = roundaboutRingKeys(routing, index => isMotorOnlyHighway(routing[index].highway) || routingMotorNames.has(routing[index].name ?? ''));
@@ -439,7 +444,29 @@ const plazaWorld = (centre: [number, number], radiusMetres = 700, skipStreet?: (
   };
   /** On a walk link this frame (player.js: walkLinkUnderfoot over the 5x5 ring of corridors). */
   const walkUnderfoot = (x: number, y: number) => walkLinkUnderfoot(contactsAt(roadsNear(index, x, y, 2), x, y), built.segments);
-  return { plazas, bgt, toWorld, blocked, ride, reachable, surface, guard, walkUnderfoot, segments: built.segments };
+  /** The walk kind underfoot (the plaque's note: presentationRuntime reads the nearest segment's walkKind). */
+  const walkKindAt = (x: number, y: number): WalkKind | null => {
+    if (!walkUnderfoot(x, y)) return null;
+    let nearest: { dist: number; segIdx: number } | null = null;
+    for (const c of contactsAt(roadsNear(index, x, y, 2), x, y)) if (!nearest || c.dist < nearest.dist) nearest = c;
+    const segment = nearest ? built.segments[nearest.segIdx] : null;
+    return segment?.walkBike ? segment.walkKind ?? 'bridge' : null;
+  };
+  /** The planner's route (road-network.js: 18 px merge, 10 px stitch, walk links at walkLinkCostScale), with the
+   *  metres of it on a walk link. */
+  const route = (from: [number, number], to: [number, number]) => {
+    const graph = buildRoadGraph(built.segments.map(segment => ({ points: segment.points, width: segment.width, ...(segment.walkBike ? { costScale: walkLinkCostScale(segment) } : {}) })),
+      { mergeSize: 18, junctionStitchRadius: 10 });
+    const points = findRoadRoute(graph, toWorld(...from), toWorld(...to));
+    let metres = 0, walkMetres = 0;
+    for (let i = 1; i < points.length; i++) {
+      const step = Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y) / PIXELS_PER_METER;
+      metres += step;
+      if (walkUnderfoot((points[i].x + points[i - 1].x) / 2, (points[i].y + points[i - 1].y) / 2)) walkMetres += step;
+    }
+    return { points, metres, walkMetres };
+  };
+  return { plazas, bgt, toWorld, blocked, ride, reachable, surface, guard, walkUnderfoot, walkKindAt, route, segments: built.segments };
 };
 let plazaSummary = '';
 let bgtSummary = '';
@@ -938,7 +965,9 @@ let deadEndSummary = '';
     assert.ok(r.metres > 50, `Jan Wilsbrug (bdbf1bf2): ${label} still rides at full speed (${r.metres.toFixed(1)} m in 4 s)`);
     assert.equal(r.walkFrames, 0, `Jan Wilsbrug (bdbf1bf2): ${label} is not a walk`);
   }
-  // The Stammenbrug (steps at both ends) is not linked: its deck stays off every corridor.
+  // The Stammenbrug (steps at both ends) is not linked: its deck stays off every corridor. Walk-the-bike v2 carries
+  // stepped bridges, but this one lands on the island loop of walk_27302446, which the builder does not count as the
+  // cycling graph ('dead-end-island'), so it would only be the island's second exit.
   const stammen = open.toWorld(52.343511, 4.8509681);
   assert.ok(open.blocked(stammen.x, stammen.y, open.bgt), 'the Stammenbrug (steps, no ramp) stays closed');
   deadEndSummary += `; Kleine Jan Wilsbrug (bdbf1bf2): walked over in ${crossSeconds.toFixed(1)} s at <= ${cap.toFixed(0)} px/s (?walkBridges=0: stops at ${stuck.metres.toFixed(1)} m), Stammenbrug closed`;
@@ -1011,31 +1040,58 @@ let deadEndSummary = '';
   }
   // 218082f3 (2026-12-14, build 5418636e, "also I should be able to bike here"): the Desideriusbrug (w35928211,
   // highway=footway bicycle=no bridge 396) into the Erasmuspark, behind bollards. OSM bans bikes on the bridge and on
-  // the park path it lands on (w24980063, footway bicycle=no); park paths (parkPaths.ts) keep hard bans out, and a walk
-  // link (#405 q3) needs a rideable way on both sides, so there is none. Closed BY THE DATA: opening it means walking
-  // the bike on bicycle=no park paths, which is David's call (the dismount rule, 02297507, stops short of it).
+  // the park path it lands on (w24980063, footway bicycle=no), and on every Erasmuspark path. David (2026-12-17): walk
+  // the bike there. Walk-the-bike v2 (walkBridgeLinks.ts) makes it the park link walk_35928211: the bridge and its
+  // landing at walking pace with "No cycling here: walk your bike" in the park; the park's loop came with the Wil de
+  // Graaffbrug's link (walk_24980060), so a park is carried once. Routes keep to the Jan van Galenstraat (below).
   {
     const deck: [number, number] = [52.3736285, 4.852299];
-    assert.ok(!walkBridges.links.some(link => link.bridges.includes('w35928211')), '218082f3: no walk link over the Desideriusbrug');
-    const world = plazaWorld(deck, 500, undefined, true, true, true);
+    const link = walkBridges.links.find(l => l.bridges.includes('w35928211'));
+    assert.ok(link && link.kind === 'park', `218082f3: the Desideriusbrug is a park walk link (${link?.kind})`);
+    const parkLinks = walkBridges.links.filter(l => l.kind === 'park' && (l.paths.some(p => p.some(q => metersBetween(q, deck) < 400))));
+    assert.ok(parkLinks.reduce((n, l) => n + l.paths.length - 1, 0) >= 10, '218082f3: the Erasmuspark paths are walk paths');
+    const world = plazaWorld(deck, 600, undefined, true, true, true);
     const d = world.toWorld(...deck);
-    assert.ok(world.blocked(d.x, d.y, world.bgt), '218082f3: the Desideriusbrug deck (bicycle=no, into bicycle=no park paths) is off every corridor');
-    lines.push('Desideriusbrug (218082f3): bicycle=no both sides, closed by the data');
+    assert.equal(world.blocked(d.x, d.y, world.bgt), false, '218082f3: the Desideriusbrug deck is on a walk corridor');
+    assert.equal(world.walkKindAt(d.x, d.y), 'bridge', '218082f3: on the deck the bike is walked ("Footbridge: walk your bike")');
+    // From the report position north over the bridge, along w24980063 into the park (52.37448, 4.85192).
+    const report: [number, number] = [52.37368, 4.85232], inPark: [number, number] = [52.374479, 4.851919];
+    const steps = world.reachable(report, inPark, world.bgt);
+    assert.ok(steps !== null && steps < 140, `218082f3: the park junction beyond the bridge is reached on foot (${steps} m)`);
+    const p = world.toWorld(52.37425, 4.85203);
+    assert.equal(world.walkKindAt(p.x, p.y), 'park', '218082f3: on the park path the plaque says no cycling: walk');
+    // Routing: along the Jan van Galenstraat past the park the planner keeps to the cycle track, no walk metre.
+    const along = world.route([52.372892, 4.849019], [52.374242, 4.855244]);
+    assert.ok(along.points.length > 1 && along.walkMetres === 0, `218082f3: the Jan van Galenstraat route does not detour through the Erasmuspark (${along.walkMetres.toFixed(0)}/${along.metres.toFixed(0)} m walked)`);
+    lines.push(`Desideriusbrug (218082f3): park walk link, junction ${steps} m, Jan van Galenstraat route ${along.walkMetres.toFixed(0)} m walked`);
   }
   // 36bb3f52 (2026-12-14, build 5418636e, "why can't I cross this bridge?"): the Trapjesbrug over the Lijnbaansgracht
-  // north of the Tuinstraat (w38300074, footway bridge 130), with steps at both ends (w4361822, w38300076; the name
-  // means "little steps bridge"). Walk links exclude a bridge whose only ways on are steps (walkBridgeLinks.ts
-  // 'stairs-only'), so it stays closed BY RULE. Carrying the bike over a stepped bridge is David's call.
+  // north of the Tuinstraat (w38300074, footway bridge 130), with steps at both ends (w4361822, w38300076, 6 m each;
+  // the name means "little steps bridge"). David (2026-12-17): carry the bike over. Walk-the-bike v2 carries a short
+  // flight at a deck's end (walkBridgeLinks.ts): the join link walk_38300074, `carry`, saves ~380 m of riding round.
   {
     const deck: [number, number] = [52.3762665, 4.878264];
-    assert.ok(!walkBridges.links.some(link => link.bridges.includes('w38300074')), '36bb3f52: the Trapjesbrug (steps both ends) is not a walk link');
+    const link = walkBridges.links.find(l => l.bridges.includes('w38300074'));
+    assert.ok(link && link.kind === 'join' && link.carry, '36bb3f52: the Trapjesbrug is a carried join link');
+    assert.deepEqual([...link!.approaches].sort(), ['w38300076', 'w4361822'], '36bb3f52: through its two flights of steps');
     const world = plazaWorld(deck, 500, undefined, true, true, true);
     const d = world.toWorld(...deck);
-    assert.ok(world.blocked(d.x, d.y, world.bgt), '36bb3f52: the Trapjesbrug deck stays off-road (steps at both ends)');
+    assert.equal(world.blocked(d.x, d.y, world.bgt), false, '36bb3f52: the Trapjesbrug deck is on a walk corridor');
+    assert.equal(world.walkKindAt(d.x, d.y), 'carry', '36bb3f52: on the deck the bike is carried ("Steps: carry your bike")');
     const report: [number, number] = [52.376251, 4.878320];
     const r = world.toWorld(...report);
     assert.equal(world.blocked(r.x, r.y, world.bgt), false, '36bb3f52: the report position, at the foot of the steps, is on the Lijnbaansgracht corridor');
-    lines.push('Trapjesbrug (36bb3f52): steps, closed by rule');
+    const farBank: [number, number] = [52.37630, 4.87805];
+    const across = world.reachable(report, farBank, world.bgt);
+    assert.ok(across !== null && across < 40, `36bb3f52: the Westerkade side is reached over the bridge (${across} m)`);
+    // Routing: along the Lijnbaansgracht the planner never takes the steps; across it they are the short connector.
+    const along = world.route([52.375707, 4.878070], [52.376799, 4.878758]);
+    assert.ok(along.points.length > 1 && along.walkMetres === 0, `36bb3f52: a Lijnbaansgracht route does not detour over the Trapjesbrug (${along.walkMetres.toFixed(0)}/${along.metres.toFixed(0)} m walked)`);
+    const westerkade = world.route([52.376799, 4.878758], [52.377452, 4.878838]);
+    assert.equal(westerkade.walkMetres, 0, '36bb3f52: Lijnbaansgracht to the Westerkade north end rides round by the Marnixstraat');
+    const over = world.route(report, [52.376298, 4.878125]);
+    assert.ok(over.walkMetres > 10, `36bb3f52: straight across, the carried bridge is the connector (${over.walkMetres.toFixed(0)}/${over.metres.toFixed(0)} m)`);
+    lines.push(`Trapjesbrug (36bb3f52): carried, far bank ${across} m, Lijnbaansgracht route ${along.walkMetres.toFixed(0)} m walked`);
   }
   deadEndSummary += `; triage 2026-12-17: ${lines.join(', ')}`;
 }

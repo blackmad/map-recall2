@@ -56,6 +56,7 @@ import { zoomBadgeShouldFlash, zoomBadgeText } from '../hudCopy';
 import { travelProfile } from './travelProfile';
 import { routePlaqueName } from './recallRules';
 import { freeRidePlaqueName, HOLD_METRES, namedWayBeside, PlaqueNameHold, unnamedWayKey } from './freeRidePlaque';
+import { walkNoticeKey, type WalkKind } from '../routing/walkBridges';
 import { bridgeDisplayNamesOf, displayBridgeName } from '../bridgeDisplayNames';
 import { buurtFinishBlurb, finishBlurb } from './finishBlurb';
 import { fitFinishTitle, type FinishTitleLayout } from './finishTitle';
@@ -1217,7 +1218,7 @@ export class GamePresentationRuntime {
         },
         wayKind: () => {
           const under = track.getNearestRoad(player.x, player.y, player.angle);
-          const key = under ? unnamedWayKey(track.segments[under.segIdx] as { type?: string; walkBike?: boolean }) : null;
+          const key = under ? unnamedWayKey(track.segments[under.segIdx] as { type?: string; walkBike?: boolean; walkKind?: string }) : null;
           return key ? tr(key) : '';
         },
       });
@@ -1340,8 +1341,11 @@ export class GamePresentationRuntime {
     let restrictionNote = '';
     const player = this.player;
     if (isCar(this.travelMode) && player && (player as unknown as { walkingBike?: boolean }).walkingBike) {
-      // On a walk-the-bike footbridge (walkBridges.ts): the bike is at walking pace, and the plaque says why.
-      restrictionNote = tr('ride.walkBike');
+      // On a walk-the-bike link (walkBridges.ts): the bike is at walking pace, and the plaque says why: a footbridge,
+      // steps it is carried up, or a park path that bans bikes.
+      const road = this.track.getNearestRoad(player.x, player.y, player.angle);
+      const segment = road && this.track.segments?.[road.segIdx] as { walkBike?: boolean; walkKind?: WalkKind } | undefined;
+      restrictionNote = tr(walkNoticeKey(segment?.walkBike ? segment.walkKind : null));
     } else if (isCar(this.travelMode) && player) {
       const road = this.track.getNearestRoad(player.x, player.y, player.angle);
       const segment = road && this.track.segments?.[road.segIdx];

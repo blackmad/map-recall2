@@ -5,6 +5,8 @@ import { buildRoadSpatialIndex, contactsAt, roadsNear } from '../routing/roadSur
 import { bridgeWayNetwork, carriedStreetName, routeQuestionRoadName } from './bridgeStreetName.ts';
 import { freeRidePlaqueName, namedWayBeside, PlaqueNameHold, unnamedWayKey } from './freeRidePlaque.ts';
 import { t } from '../../i18n/index.ts';
+import { en } from '../../i18n/messages/en.ts';
+import { nl } from '../../i18n/messages/nl.ts';
 
 const PPM = 3;
 
@@ -14,6 +16,11 @@ test('the question name wins; a transparent deck shows its own name; an unnamed 
   assert.equal(freeRidePlaqueName({ questionName: '', rawName: '', besideName: () => 'Nassaukade' }), 'Nassaukade');
   assert.equal(freeRidePlaqueName({ questionName: '', rawName: '', besideName: () => '', wayKind: () => 'Cycle path' }), 'Cycle path');
   assert.equal(unnamedWayKey({ type: 'cycleway' }), 'freeRide.wayCyclePath');
+  assert.equal(unnamedWayKey({ type: 'footway', walkBike: true }), 'freeRide.wayFootbridge');
+  assert.equal(unnamedWayKey({ type: 'footway', walkBike: true, walkKind: 'carry' }), 'freeRide.wayFootbridge', 'a stepped bridge (36bb3f52)');
+  assert.equal(unnamedWayKey({ type: 'footway', walkBike: true, walkKind: 'park' }), 'freeRide.wayPath', 'a bike-free park path (218082f3)');
+  for (const catalog of [en, nl]) for (const key of ['ride.walkBike', 'ride.carryBike', 'ride.walkBikePark'] as const) assert.ok(catalog[key], key);
+  assert.equal(nl['ride.carryBike'], 'Trappen: fiets dragen');
   assert.equal(unnamedWayKey({ type: 'service' }), null, 'an unnamed service road is not named by kind');
 });
 

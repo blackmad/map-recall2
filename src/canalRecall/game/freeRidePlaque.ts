@@ -40,9 +40,10 @@ export function freeRidePlaqueName(input: PlaqueNameInput): string {
 }
 
 /** The message key naming an unnamed way by its kind (a cycle bridge under the Haarlemmer Houttuinen, 76b10d46). */
-export function unnamedWayKey(segment: { type?: string; walkBike?: boolean } | null | undefined): 'freeRide.wayCyclePath' | 'freeRide.wayFootbridge' | 'freeRide.wayPath' | null {
+export function unnamedWayKey(segment: { type?: string; walkBike?: boolean; walkKind?: string } | null | undefined): 'freeRide.wayCyclePath' | 'freeRide.wayFootbridge' | 'freeRide.wayPath' | null {
   if (!segment) return null;
-  if (segment.walkBike) return 'freeRide.wayFootbridge';
+  // A park link's own paths are paths (the Erasmuspark); its bridge and every other walk link are footbridges.
+  if (segment.walkBike) return segment.walkKind === 'park' ? 'freeRide.wayPath' : 'freeRide.wayFootbridge';
   if (segment.type === 'cycleway') return 'freeRide.wayCyclePath';
   if (segment.type === 'footway' || segment.type === 'path' || segment.type === 'pedestrian') return 'freeRide.wayPath';
   return null;
