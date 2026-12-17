@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "The ride loads again, and trivia cards keep the answer to themselves",
+      "text": "A merge left conflict markers inside the 3D landmarks script, so the browser refused it and the ride stopped at \"Building the city\". The script is rebuilt and a check now fails on any bundle with conflict markers. Separately, a landmark card could open while its street was the withheld quiz answer and name it in its title (a Spuistraat building while the Spuistraat was being asked). Cards now skip landmarks named for the street under question, and any card already open masks that name.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-ride-loads-again-before.jpg",
+          "alt": "Free Ride stuck on the Building the city loading screen",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-ride-loads-again-after.jpg",
+          "alt": "Free Ride at Centraal with the 3D station and hotels drawn",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "First-person handlebars in one piece",
       "text": "The bike you see in first person had handlebars that looked like loose tubes with gaps at every bend: every tube and end cap was drawn inside out, and each straight piece ended on its own ring. The bars are now one smooth swept-back tube from grip to grip, through a stem clamp, with grips, fork crown and head tube closed off.",
       "images": [

@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Ride loads again; trivia cards keep the withheld street (2026-12-17)
+
+- `signature-landmarks.bundle.js` on main held 44 merge-conflict blocks from an integrate merge (last touched by
+  473117a72), so `CanalRecallSignature3D` never defined and the ride hung on "Building the city". Rebuilt from
+  source with `scripts/build-3d-bundles.mjs` (every other 3D bundle byte-identical). `check:signature-bundle` (in
+  the gate) now also fails on conflict markers in any `public/canal-drive/js/*.js`: rebuild generated bundles on
+  a conflict, never hand-merge them.
+- Design review: a drive-by landmark card named the Spuistraat while it was the withheld answer. Cards were never
+  screened: during a silent pass and while a street settles as the next question, `canShowTeachingCard` lets a
+  card open. `game/cardSpoilers.ts` names what a card may not say (asked, candidate, silent-pass street, landmark
+  question choices); drive-by skips a landmark whose title says one, and the card and expanded panel mask it
+  (`maskSpoiledName`). Regression in `cardSpoilers.test.ts` (in `test:hud`).
+
 ## First-person handlebars in one piece (2026-12-17)
 
 - David: the first-person bike's handlebars were "disconnected tubes with gaps at the joints". Two causes in
