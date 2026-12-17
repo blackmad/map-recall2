@@ -76,6 +76,24 @@ test('auto-checked records (review.by auto): validated, in the runtime marked au
   assert.equal(runtimeOf([record({ reviewed: null })]).records.length, 0);
 });
 
+test('heights.streetsUnder: one level per ground polygon under the deck, validated, kept in the runtime; absent = as before', () => {
+  const base = record();
+  const sq: LngLat[] = [[4.9, 52.37], [4.9001, 52.37], [4.9001, 52.3701], [4.9, 52.3701]];
+  const su = { ring: sq, nap: -0.3, source: 'BGT wegdeel G0363.x' };
+  const withSu = record({ heights: { ...base.heights, streetsUnder: [su, { ...su, nap: 1.2, source: 'BGT begroeidTerreindeel G0363.y' }] } });
+  assert.deepEqual(validateRecord(withSu), []);
+  const errs = (h: object) => validateRecord(record({ heights: { ...base.heights, ...h } })).join();
+  assert.match(errs({ streetsUnder: [] }), /empty/);
+  assert.match(errs({ streetsUnder: [{ ...su, ring: sq.slice(0, 2) }] }), /not a polygon/);
+  assert.match(errs({ streetsUnder: [{ ...su, nap: 99 }] }), /not a NAP level/);
+  assert.match(errs({ streetsUnder: [{ ...su, source: '' }] }), /source/);
+  if (base.heights.soffit !== undefined) assert.match(errs({ streetsUnder: [{ ...su, nap: base.heights.soffit + 1 }] }), /under the soffit/);
+  const rt = runtimeOf([withSu]).records[0];
+  assert.deepEqual(rt.heights.streetsUnder?.map(x => x.nap), [-0.3, 1.2]);
+  assert.equal(rt.heights.streetsUnder?.[0].source, 'BGT wegdeel G0363.x');
+  assert.ok(!('streetsUnder' in runtimeOf([base]).records[0].heights));
+});
+
 test('an empty register changes nothing (byte-identical)', () => {
   const idx = crossingIndex([], project);
   assert.equal(idx.size, 0);
