@@ -1,18 +1,23 @@
 {
   "id": "oba-bijlmerplein",
-  "countedBy": "counted from rectified panorama w01-331 (recording_2025-09-01_06-33-45_08095, 2025-09-01)",
+  "countedBy": "counted from rectified panorama w01-331 (recording_2025-09-01_06-33-45_08095, 2025-09-01); recounted 2026-12-17 (lane lowpoly-libs-b)",
   "facades": [
     {
       "name": "OBA Bijlmerplein NW dark-brick crescent (331 deg)",
       "bearing": 331,
       "photo": "artifacts/landmark-briefs/oba-bijlmerplein/w01-331.jpg",
-      "alongM": [60.0, 164.0],
-      "heightM": [8.6, 27.2],
-      "rows": [18, 18, 18, 18, 18],
-      "columns": 18,
-      "symmetric": true,
-      "gables": 1,
-      "note": "Five upper dark-brown brick residential storeys with horizontal concrete sill bands along the curved NW crescent."
+      "heightM": [
+        10.3,
+        22.5
+      ],
+      "rows": [
+        24,
+        24,
+        24,
+        24
+      ],
+      "columns": 24,
+      "note": "Counted on w01-331: the dark-brown brick crescent from its left corner to the right-hand brick tower carries a continuous ribbon of windows per storey, broken by a grey panel every ~91 px (about 5 m) into 24 cells, +/-1 (two glazed stair slots, at about 30% and 60% along, count as cells). Rows are the upper four brick storeys; the lowest brick storey sits behind the plinth fascia line in the photo."
     }
   ]
 }

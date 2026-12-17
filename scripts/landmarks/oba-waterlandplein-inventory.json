@@ -4,12 +4,14 @@
   "pand": "0363100012239985",
   "generated": "2026-12-13",
   "signature": [
-    "nnw-brown-brick-commercial-podium",
-    "nnw-stepped-residential-tower-and-white-bands"
+    "w01-336-podium-first-floor",
+    "w01-336-striped-slab",
+    "w02-206-balcony-stacks",
+    "w03-66-tower"
   ],
   "budget": {
-    "target": 3600,
-    "notes": "Exact 5-vertex BAG footprint for OBA Waterlandplein (Waterlandplein 302, 2013): 2-storey dark-brown brick commercial & library podium (9.8 m) with 12-bay glazed ground & 1st-floor bands, stepped 26.5 m residential slab with horizontal white-and-ochre brick banding, and corner residential tower."
+    "target": 36000,
+    "notes": "Rebuilt 2026-12-17 (lane lowpoly-libs-b) on the 3DBAG LoD2.2 roof parts: plinth, 8.4 m podium, 26.4 m west block, 32.4 m slab, 65.4 m tower, small parts snapped to the 3 m storey grid; ~35.8k tris."
   },
   "walls": [
     {
@@ -22,24 +24,41 @@
       "checked": true,
       "items": [
         {
-          "id": "nnw-brown-brick-commercial-podium",
+          "id": "w01-336-shopfronts",
           "kind": "window-shape",
-          "description": "Two-storey dark-brown brick commercial, health-centre and OBA library podium with 12 regular glazed ground-floor shopfronts and continuous 1st-floor library windows",
-          "where": "NNW Waterlandplein front (w01-336)",
-          "approxSizeM": [78, 9.8],
+          "description": "Ground-floor shopfronts (apotheek, Gezondheidscentrum Waterlandplein) between brick piers under a thin dark canopy",
+          "where": "ground floor, whole front",
+          "approxSizeM": [
+            80,
+            3.5
+          ],
           "plan": "modelled",
-          "seenIn": "w01-336",
-          "crop": "w01-336.jpg"
+          "seenIn": "w01-336: glazed bays with a centre mullion between brick piers, slab canopy at 3.45-3.6 m; retail bay, handled by the live-retail plan"
         },
         {
-          "id": "nnw-stepped-residential-tower-and-white-bands",
-          "kind": "tower",
-          "description": "Stepped dark-brown and warm-ochre brick residential block (26.5 m) and high corner tower rising above the podium with crisp horizontal white brick window-sill bands",
-          "where": "NNW upper residential massing (w01-336)",
-          "approxSizeM": [48, 26.5],
+          "id": "w01-336-podium-first-floor",
+          "kind": "window-shape",
+          "description": "First floor: 11 groups of four framed lights between brick piers, brick parapet to about 8.4 m",
+          "where": "4.2-8.4 m, whole front",
+          "approxSizeM": [
+            80,
+            4.2
+          ],
           "plan": "modelled",
+          "seenIn": "w01-336: recessed glazed groups with three mullions (elevations spec 11 per row)"
+        },
+        {
+          "id": "w01-336-striped-slab",
+          "kind": "window-shape",
+          "description": "Slab of eight storeys in dark brown brick with ochre/cream stripes at every floor and paired windows with blue frames",
+          "where": "above the podium, 32.5 m",
+          "approxSizeM": [
+            46,
+            24
+          ],
+          "plan": "simplified",
           "seenIn": "w01-336",
-          "crop": "w01-336.jpg"
+          "how": "storey bands in two colours (ochre stripe 0.9 m, brown window band), punched windows with blue reveals; the thin white sill lines are one stripe, not two"
         }
       ]
     },
@@ -51,7 +70,46 @@
       "evidence": "photo",
       "panoId": "recording_2025-09-24_12-05-52_00897",
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "w02-206-oba-sign",
+          "kind": "sign",
+          "description": "Red 'oba' fascia board over the library entrance, beside Huis van de Wijk",
+          "where": "ground floor, ~42% from the NW corner",
+          "approxSizeM": [
+            3.4,
+            0.4
+          ],
+          "plan": "simplified",
+          "seenIn": "w02-206",
+          "how": "red board with raised OBA letters (upper case; the real sign is lower-case 'oba')"
+        },
+        {
+          "id": "w02-206-balcony-stacks",
+          "kind": "balcony-ironwork",
+          "description": "Deep brick-fronted balconies stacked on every storey of the red/pink striped west block",
+          "where": "west block SW face, storeys 1-6",
+          "approxSizeM": [
+            3.6,
+            18
+          ],
+          "plan": "simplified",
+          "seenIn": "w02-206",
+          "how": "closed brick boxes 3.6 x 1.65-1.8 m in three stacks; the glass side screens are not modelled"
+        },
+        {
+          "id": "w02-206-striped-west-block",
+          "kind": "window-shape",
+          "description": "West block in red-brown brick with pink stripes, punched windows",
+          "where": "26.5 m west block",
+          "approxSizeM": [
+            30,
+            18
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-206"
+        }
+      ]
     },
     {
       "tag": "w03-66",
@@ -61,7 +119,46 @@
       "evidence": "photo",
       "panoId": "recording_2025-09-24_12-05-52_00818",
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "w03-66-tower",
+          "kind": "tower",
+          "description": "65 m residential tower, dark brown brick with ochre bands, windows in a regular grid",
+          "where": "east of the podium",
+          "approxSizeM": [
+            20,
+            57
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-66"
+        },
+        {
+          "id": "w03-66-roller-doors",
+          "kind": "other",
+          "description": "Roller doors and the car-park entrance under the canopy",
+          "where": "ground floor NE",
+          "approxSizeM": [
+            69,
+            3.5
+          ],
+          "plan": "simplified",
+          "seenIn": "w03-66",
+          "how": "recessed bays with slate backs, every third bay glazed"
+        },
+        {
+          "id": "w03-66-corner-bays",
+          "kind": "window-shape",
+          "description": "Glazed corner bay windows on the block left of the gap",
+          "where": "block corner, storeys 1-6",
+          "approxSizeM": [
+            3,
+            18
+          ],
+          "plan": "simplified",
+          "seenIn": "w03-66",
+          "how": "drawn as the ordinary punched windows of each face; the glass does not turn the corner (the block kit cuts openings per face)"
+        }
+      ]
     },
     {
       "tag": "w04-156",
@@ -71,7 +168,21 @@
       "evidence": "photo",
       "panoId": "TMX7316060226-000501_pano_0001_002083",
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "w04-156-low-corner",
+          "kind": "window-shape",
+          "description": "Low SE podium corner with a large first-floor loggia opening and the tower rising behind",
+          "where": "SE corner",
+          "approxSizeM": [
+            20,
+            8
+          ],
+          "plan": "simplified",
+          "seenIn": "w04-156",
+          "how": "podium windows; the loggia is drawn as a window"
+        }
+      ]
     },
     {
       "tag": "w05-296",
@@ -81,7 +192,21 @@
       "evidence": "photo",
       "panoId": "recording_2025-09-24_12-05-52_00789",
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "w05-296-west-end",
+          "kind": "window-shape",
+          "description": "West block end in striped brick with balconies and a shop ground floor",
+          "where": "NW end",
+          "approxSizeM": [
+            20,
+            26
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-296"
+        }
+      ]
     }
-  ]
+  ],
+  "notes": "All five walls photographed; no party walls. Kit limits: lower-case lettering, corner-wrapping windows, glass balcony screens, double white sill lines."
 }
