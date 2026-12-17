@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "Mr. Blou's kiosk wears its own boards",
+      "text": "The Mr. Blou kiosk now has its cream name board with MR BLOU I LOVE YOU and VEGAN, the red-lettered side boards for breakfast to sandwiches, the eye panels at both ends, the chalkboard menus, a counter with its vitrine and the yellow corrugated base.",
+      "where": [
+        4.87745,
+        52.369
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-mr-blou-before.jpg",
+          "alt": "The Mr. Blou kiosk with plain grey and ochre panels",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-mr-blou-after.jpg",
+          "alt": "The kiosk with its lettered boards, chalkboards and yellow base",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "The Dominicuskerk's Spuistraat side matches the church",
       "text": "The Dominicuskerk on the Spuistraat now has seven aisle bays on its real buttresses, the small portal with its pointed gablet, the openwork balustrade along the aisle roof, taller pinnacles and the south transept with its big tracery window.",
       "where": [

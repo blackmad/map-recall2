@@ -2924,7 +2924,7 @@
       "id": "mr-blou",
       "task": "Mr. Blou — custom landmark model",
       "priority": "normal",
-      "status": "queued",
+      "status": "done",
       "requested": true,
       "requestedOn": "2026-12-13",
       "coords": [52.36900, 4.87745],

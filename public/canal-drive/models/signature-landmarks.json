@@ -67616,10 +67616,10 @@
       "bytes": 42032,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "0ea91558d1c12314",
+        "sourceHash": "b7d51bf9edf9af34",
         "buildVersion": 6,
-        "bytes": 4204,
-        "triangles": 34
+        "bytes": 4384,
+        "triangles": 89
       }
     },
     "kiosk-dumplings-nassauplein": {
