@@ -1726,6 +1726,11 @@
   }
  },
  "hash-marihuana-hemp-museum": {
+  "sourceHash": "9a78d7e0e7bf9cca",
+  "buildVersion": 2,
+  "bytes": 39384,
+  "triangles": 813,
+  "lod1SourceHash": "7b01f050efc44c91",
   "lod2": {
    "sourceHash": "9a78d7e0e7bf9cca",
    "buildVersion": 6,

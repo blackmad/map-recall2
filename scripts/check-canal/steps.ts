@@ -69,6 +69,7 @@ export const BUILDS = [
 export const CORE_CHECKS = [
   'check:facade-rebuild',
   'check:enamel-css',
+  'check:bundles-fresh',
   'test:orientation-pois',
   'test:cycle-tracks',
   'test:own-pois',
@@ -222,7 +223,8 @@ export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:r
  * already refuses a unit that starts git or a browser, uses the network, or reads file times, and binds one that asks
  * for today's date to the day; this list is for a check found to depend on something it cannot see.
  */
-export const NO_CACHE = new Set<string>([]);
+// check:bundles-fresh: esbuild is a native binary, so the tracer cannot see which sources it read.
+export const NO_CACHE = new Set<string>(['check:bundles-fresh']);
 
 export interface StepOptions {
   /** Runner slots: shard counts never exceed it. */

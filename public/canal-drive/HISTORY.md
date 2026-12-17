@@ -1,5 +1,69 @@
 # Canal Recall — what is built
 
+## CI on main: stale bundles and a freshness check (2026-12-17)
+
+- 15 committed bundles no longer matched their sources, among them building-tiles and own-ground game/worker, whose
+  copy of workerPool.ts's flag list lacked `windowRecess` and `retailBays` (`?windowRecess=0` never reached the mesher).
+  All rebuilt.
+- New gate step `check:bundles-fresh` (scripts/check-bundles-fresh.ts): rebuilds every single-command esbuild script and
+  the 3D bundles into a temp dir and fails on any byte difference, naming the npm script to run. In NO_CACHE: the tracer
+  cannot see what esbuild reads.
+- Frame counts: the budget gate runs on `!cancelled()` instead of `always()`, so a run superseded by a newer push no longer
+  fails on an empty artifact download.
+
+## CI on main: covers, OSM under models, sticker baseline, De Liefde picture (2026-12-17)
+
+- `covers.json` rebuilt and published (39 new models: Heije and other high-street chunks, Squash City; De Liefde keeps
+  its two OSM ids).
+- OSM buildings drawn through models are now suppressed: Antoni van Leeuwenhoek (5), OBA Ganzenhoef (54),
+  OBA Bijlmerplein (6), The Movies, Schoonschip south (manualCatalogue.json); Ceintuurbaan 93-101's 10 m2 shed and
+  Overtoom 73-87's `tower:` feature of pand 164792 (chunks.json and each face's install.json).
+  `signature-placement.bundle.js` rebuilt.
+- Window-sticker ratchet: 47 new models over 0.2 recorded at today's share (`--write --seed`), and eight raised to today's
+  share after the 12-13/14 rebuilds took their glass out of the wall (Allard Pierson 0.338 -> 0.962, Dominicuskerk
+  0 -> 0.973, Woonbootmuseum 0 -> 1, Scheltema, Muntplein 1, Park Centraal, Rokin 102, The Other Side). These are the
+  models to set back in (`set-in-parts.ts`); the ratchet only moves down from here.
+- The De Liefde note linked a picture never pushed to the screenshots repo; added two Node-rendered model views under
+  the same path (screenshots PR 3) and corrected the alt text.
+
+## CI on main: unit tests after the 12-13/14 storefront and buurt merges (2026-12-17)
+
+- Expectations re-taken after changes already on main (no product code changed): the shopfront template golden
+  (`WRITE_GOLDEN=1` now rewrites it) and Club 204's walls digest after the storefront overhaul (2b1e46584 and lanes);
+  FEBO plate glass may be the unlit glass over the room backing since `?cellPaneGoods` went on; daycare shows no goods;
+  the dbe03a9d pin now asserts its five templates still pair with frontCoplanar off; street-appearance admission
+  hashes re-recorded (frontages byte-identical).
+- Test harness fixes: the bay painter mock gained `createRadialGradient`; the world streamer test treats a buurt-kit
+  `rowFront` footprint as the cell's FOOT, as `scripts/world/pipeline.ts` already did.
+- De Baarsjes district library landed without `notDrawn`; three notes added (borrowed wall hex, Amsterdam School detail,
+  erkers and balconies).
+
+## CI on main: stale generated files and landmark records (2026-12-17)
+
+- Main's CI had been red since 2026-12-13. Antigravity's lettering switch to sign-label quads (c425afaec, 54d696a7c) and
+  its 12-14 model upgrades rewrote 31 landmark GLBs without updating `signature-landmarks.json` (bytes, triangles) or four
+  lod2 files. Records now match the GLBs; lods rebuilt; buurt pages, explorer index/looks and the lean kit digest
+  regenerated.
+- `build-landmark-lods.ts` judged "too small for a lod1" on the cheap lod1 source while `check-landmark-lods.ts` reads the
+  runtime model; both now use the runtime count (Hash Marihuana & Hemp Museum got its lod1).
+- `check-manual-landmarks.ts`: the shared `sign-font-atlas` is the one texture allowed; models without manifest bounds
+  (the Houthavens imports) are placed from the GLB's own bounds, as the game does; De Liefde (Da Costakade 49) and the
+  Raadhuisstraat gallery got recorded budgets, Kinkerstraat 382 a lower triangle floor.
+
+## Satellite-dish extra retired (2026-12-17)
+
+- David: "what's this white artifact?" A flat white plate stood in front of a first-floor window above Broodjeszaak
+  Polat, Pieter Calandlaan (pand 0363100012124357, 1961 postwar block; pose eye 4.829245,52.356264 facing east). It was
+  in the before and after frames of the window-recess note, so not that change.
+- Found by hiding the near chunks one at a time, then the pand's vertex range in `extras:33647/21541`, then replaying
+  that pand's extras in Node with the sink wrapped: `satellite-dishes` (`facadeExtras.ts`, postwar, p 0.3) drew three
+  0.6 m white squares 0.9 m off the wall; keys `sd0..2` hash to nearly the same x (61.94, 62.37, 62.80 m), so they
+  stacked into one 1.5 m plate at z 4.6-5.2 m. Removed outright (house rows: no dice on a described house; nothing
+  read says a flat has dishes), as stair-glass and downpipes were before it.
+- Regression: `singleStoreyExtras.test.ts` asserts the extra is gone and no postwar extra draws a white plate more than
+  0.5 m off the wall. Ground-v2 baked detail cells (`?groundV2=1`, flag off) were baked with the old extras and still
+  hold dishes until their next bake.
+
 ## Loading quips on a steady clock (2026-12-17)
 
 - David: "can we make the opening progress bar have more consistent funny simcity wordings, rather than bunching up at

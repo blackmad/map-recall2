@@ -574,6 +574,7 @@
     "crossings:review": "node --import tsx scripts/crossings/review-sheet.ts",
     "crossings:compose": "node --import tsx scripts/crossings/compose.ts",
     "check:bridge-railings": "node --import tsx scripts/own-ground/audit-bridge-railings.ts",
+    "check:bundles-fresh": "node --import tsx scripts/check-bundles-fresh.ts",
     "check:signature-bundle": "npm run -s build:canal-signature-landmarks && node --import tsx scripts/landmarks/check-signature-bundle.ts",
     "check:bag-gaps": "node --import tsx scripts/check-bag-gaps.ts",
     "check:underground-buildings": "tsx scripts/drop-underground-buildings.ts --check",
