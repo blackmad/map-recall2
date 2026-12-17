@@ -31,6 +31,7 @@ import {BELT_FRONT, basementDoorOpening, doorSurroundSlabs, earedFrame, earedSto
 import type {CanalhouseOrnament} from '../canalhouseRecipes.ts';
 import {rosetteOrnaments, rosettesInPlaceOfWindows} from './rosettes.ts';
 import {planStoop, stoopBlocks, type StoopPlan} from './stoop.ts';
+import {RETAIL_VOID, retailSlotShop, retailVoidDepth, type RetailVoid} from './retailSlot.ts';
 
 /** Projection of a stone-faced tower's facing (`towers[].finish: 'stone'`): two of the kit's 4.5 cm relief steps (window sheets
  *  stand 4.5 / 9 / 13.5 cm proud, geometryAudit floatTol), past the audit's 2-8 cm near-z-fight band and its 3 cm zfight-tight. */
@@ -232,7 +233,9 @@ export interface FitReport {
     timberBalconies?: {id: string; leftM: number; widthM: number; floorM: number; projectM: number; slabM: number; guardM: number; rail: 'turned' | 'iron'; /** stone slab on consoles, or iron plate on iron brackets (absent: timber on brackets) */ kind?: 'stone-console' | 'iron-bracketed'}[];
     /** `stoop` (stoop.ts): one plan per module in its viewer frame, placed on the facade at x -> scale * x + offset. */
     stoops?: {plan: StoopPlan; scale: 1 | -1; offset: number}[];
-    /** Eaves from a photo measurement (block-face strip) instead of the 3DBAG profile. */ measuredEaves?: boolean}[];
+    /** Eaves from a photo measurement (block-face strip) instead of the 3DBAG profile. */ measuredEaves?: boolean;
+    /** Open retail bays (`retailSlot`, retailSlot.ts): the lined voids, facade x viewer-independent (leftM, widthM), heights over the facade's ground. */
+    retailVoids?: RetailVoid[]}[];
   warnings: string[];
   /** Height the model may exceed the LoD2.2 roof max by: 3DBAG LoD2.2 has no dormers, so declared dormers stand above it. */
   roofAllowanceM?: number;
@@ -326,6 +329,8 @@ export const PREWAR_DOOR = {deep: 0.25} as const;
 /** Round A 7: the baked shadow band under a cornice (fit.ts, the bands). */
 export const CORNICE_SHADOW_BAND = {minDepthM: 0.15, share: 1, minM: 0.15, maxM: 0.35, depthM: 0.05, shadow: 0.6} as const;
 export const isPreWar = (builtYear: number | null | undefined) => typeof builtYear === 'number' && builtYear > 0 && builtYear < PREWAR_JOINERY.beforeYear;
+/** Facade x of a module-local span on a front laid out from the viewer's right (`mirrored`). */
+const flipXOf = (mirrored: boolean, width: number, x: number, w: number) => mirrored ? width - x - w : x;
 function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {preWar: boolean; doorRecess?: boolean} = {preWar: false}): Layout {
   const kitFrame = era.preWar && f.windowFrames?.frame === undefined, frameM = f.windowFrames?.frame ?? (kitFrame ? PREWAR_JOINERY.frameM : 0.07);
   // A souterrain (half-sunk storey under a bel-etage) is a full storey, not a 0.7-1.2 m plinth: one more storey unit.
@@ -668,10 +673,12 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
       openings.push({id: 'shop-door', kind: 'door', leftM: pos, bottomM: basement + 0.02, widthM: ew, heightM: doorH, trimWidthM: 0.07, verticalBars: [], paneSurface: 'glass', frameSurface: 'shop', barSurface: 'shop', ...(recessed ? {recessM: 0.5, frameDepthM: 0.1} : {})} as CanalhouseOpening);
       door = [pos - 0.08, pos + ew + 0.08];
     }
-    const riserH = {none: 0.12, low: 0.3, medium: SHOP.glassBottomM, high: 0.9}[sf.stallriser ?? 'medium'];
+    // A retail slot's void runs from the storey floor to its lintel: the live front draws its own riser and fascia in it.
+    const slot = f.retailSlot !== undefined;
+    const riserH = slot ? 0 : {none: 0.12, low: 0.3, medium: SHOP.glassBottomM, high: 0.9}[sf.stallriser ?? 'medium'];
     riserTopM = riserH;
     // A sign on the wall above the glass (no fascia board) needs a band of wall: lower the glass head.
-    let top = basement + shopH - (sf.fascia ? SHOP.fasciaM + SHOP.fasciaGapM + 0.04 : sf.sign?.mount === 'wall' ? 0.75 : 0.3);
+    let top = basement + shopH - (slot ? RETAIL_VOID.lintelM : sf.fascia ? SHOP.fasciaM + SHOP.fasciaGapM + 0.04 : sf.sign?.mount === 'wall' ? 0.75 : 0.3);
     const bottom = basement + riserH;
     // A measured wall band (`awning.wallCourses`) and/or a counted glass-block band over a rigid canopy: the canopy and the
     // shop-glass head drop so the band(s) end at the first-storey sills (De Baarsjes).
@@ -694,10 +701,15 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
     }
     if (!door) shopSpans.push([left, right]);
     else { if (door[0] - left > 0.6) shopSpans.push([left, door[0]]); if (right - door[1] > 0.6) shopSpans.push([door[1], right]); }
+    if (slot) {
+      // Open retail bays (retailSlot.ts): one lined void per span, no pui, glass or bars; a span too narrow for a unit stays wall.
+      shopSpans.filter(([a, b]) => b - a >= RETAIL_VOID.minWidthM).forEach(([a, b], i) => openings.push({id: `retail-void-${i}`, kind: 'window', leftM: round(a), bottomM: round(bottom), widthM: round(b - a), heightM: round(top - bottom), trimWidthM: RETAIL_VOID.trimM, recessM: RETAIL_VOID.depthM, void: true}));
+      shopSpans.length = 0;
+    }
     const glazing = sf.glazing ?? 'split';
     // `displayWindows` fixes the pane count across the shop glass (shared between spans by width); else split by width.
     const totalGlass = shopSpans.reduce((t, [a, b]) => t + b - a, 0);
-    shopSpans.forEach(([a, b], i) => {
+    if (!slot) shopSpans.forEach(([a, b], i) => {
       const w = b - a, panes = sf.displayWindows ? Math.max(1, Math.round(sf.displayWindows * w / totalGlass)) : glazing === 'split' ? Math.round(w / 1.6) : 1;
       const mullions = Math.max(0, panes - 1), glassH = top - bottom;
       openings.push({id: `shop-${i}`, kind: 'window', leftM: a, bottomM: bottom, widthM: w, heightM: glassH, trimWidthM: 0.08,
@@ -878,7 +890,8 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
 
   // Group fronts by street so several fronts can share one discovered frontage.
   const byStreet = new Map<string, FrontIntent[]>();
-  for (const f of intent.fronts) byStreet.set(f.street, [...(byStreet.get(f.street) ?? []), f]);
+  // A `retailSlot` front lays out as the shopfront it replaces (retailSlot.ts retailSlotShop); only its ground differs.
+  for (const f0 of intent.fronts) { const f = f0.retailSlot ? retailSlotShop(f0) : f0; byStreet.set(f.street, [...(byStreet.get(f.street) ?? []), f]); }
   const pieces: {front: FrontIntent; facts: FrontFacts; endpoints: [number[], number[]]}[] = [];
   for (const [street, fronts] of byStreet) {
     const ff = facts.fronts.find(x => x.street === street);
@@ -979,6 +992,20 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     // A tall plain parapet (`parapet`, De Baarsjes): the full storeys end `courses` brick courses under the eaves.
     const parapetM = front.parapet && !gabled ? round(front.parapet.courses * COURSE_M) : null;
     const layout = layoutFront(front, mw, eaves - (gabled ? 0.2 : parapetM ?? corniceH + 0.15), {preWar: isPreWar(facts.heights.builtYear), doorRecess: deviation <= .3 && maxOut + 0.1 <= PREWAR_DOOR.deep && isPreWar(facts.heights.builtYear) && behindFrontInside(polygons[polygonIndex].outer, a, ux, uz, nx, nz, width, PREWAR_DOOR.deep + 0.3)});
+    // Open retail bays (retailSlot.ts): each void as deep as the footprint allows behind it, up to the contract's 4 m, sampled
+    // over its own span (in every module) from behind the frontage's jogs to its back, as the library's recess check reads it.
+    if (front.retailSlot) for (const o of layout.openings) if (o.void) {
+      const poly = polygons[polygonIndex], inside = (p: number[]) => pointInRing(p, poly.outer) && !poly.holes.some(h => pointInRing(p, h));
+      const from = maxIn + 0.05;
+      o.recessM = retailVoidDepth(front.retailSlot, d => Array.from({length: count}, (_, k) => k).every(k => {
+        const x0 = flipXOf(mirrored, width, place(k, o.leftM, o.widthM), o.widthM), steps = Math.max(2, Math.ceil(o.widthM / 0.1));
+        for (let i = 0; i <= steps; i++) {
+          const x = x0 - 0.02 + (o.widthM + 0.04) * i / steps;
+          for (let dd = from; ; dd = Math.min(dd + 0.1, d + 0.1 - maxOut)) { if (!inside([a[0] + ux * x - nx * dd, a[1] + uz * x - nz * dd])) return false; if (dd >= d + 0.1 - maxOut) break; }
+        }
+        return true;
+      }));
+    }
     // Wall rosettes on blind axes (rosettes.ts): their windows leave the layout before anything is derived from it.
     const rosetteCut = front.rosettes ? rosettesInPlaceOfWindows(layout.openings, front.rosettes) : null;
     if (rosetteCut) { layout.openings = rosetteCut.openings; warnings.push(...rosetteCut.missing.map(m => `${front.id}: rosette ${m}`)); }
@@ -1398,7 +1425,19 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     // The brick corbel table on the cornice foot (`corbelTable`, corbelTable.ts): under an entablature, on its cap's foot.
     if (front.corbelTable && elevation.cornice) elevation.bands.value.push(...corbelTableBlocks(front.corbelTable, width, front.entablature ? round(eaves - front.entablature.cap) : elevation.cornice.value.bottomM));
     if (layout.groundBlocks?.length) elevation.blocks = seen([...(elevation.blocks?.value ?? []), ...Array.from({length: count}, (_, k) => layout.groundBlocks!.map(b => ({...b, id: idFor(k, b.id), leftM: round(flipX(place(k, b.leftM, b.widthM), b.widthM))}))).flat()]);
-    if (front.shopfront && layout.shopGlass && layout.shopZone) {
+    let retailVoids: RetailVoid[] | undefined;
+    if (front.retailSlot && layout.shopGlass && layout.shopZone) {
+      // Open retail bay (retailSlot.ts): piers and a lintel in the wall's own masonry round each lined void; the pui,
+      // fascia, sign and riser are the live layer's. A rigid canopy (below) stands on the void head instead of a lintel.
+      const at = (x: number, w: number) => round(flipX(place(0, x, w), w)), rigid = front.shopfront?.awning?.style === 'rigid';
+      const voids = layout.openings.filter(o => o.void);
+      const blocks = voids.flatMap(o => RETAIL_VOID.pierM > 0 ? [
+        {id: `shop-pier-left-${o.id}`, leftM: at(o.leftM - RETAIL_VOID.pierM, RETAIL_VOID.pierM), bottomM: round(plinth), widthM: RETAIL_VOID.pierM, heightM: round(o.bottomM + o.heightM - plinth), depthM: RETAIL_VOID.pierDepthM, surface: 'wall' as const},
+        {id: `shop-pier-right-${o.id}`, leftM: at(o.leftM + o.widthM, RETAIL_VOID.pierM), bottomM: round(plinth), widthM: RETAIL_VOID.pierM, heightM: round(o.bottomM + o.heightM - plinth), depthM: RETAIL_VOID.pierDepthM, surface: 'wall' as const}] : []);
+      elevation.blocks = seen([...(elevation.blocks?.value ?? []), ...blocks]);
+      if (!rigid) for (const o of voids) elevation.bands.value.push({id: `retail-lintel-${o.id}`, leftM: at(o.leftM - RETAIL_VOID.pierM, o.widthM + 2 * RETAIL_VOID.pierM), bottomM: round(o.bottomM + o.heightM), widthM: round(o.widthM + 2 * RETAIL_VOID.pierM), heightM: RETAIL_VOID.lintelBandM, depthM: RETAIL_VOID.lintelDepthM, surface: 'stone'});
+      retailVoids = Array.from({length: count}, (_, k) => voids.map(o => ({id: count > 1 ? `${o.id}-m${k}` : o.id, leftM: round(flipX(place(k, o.leftM, o.widthM), o.widthM)), widthM: o.widthM, bottomM: o.bottomM, heightM: o.heightM, depthM: o.recessM!, storeys: layout.shopStoreys}))).flat();
+    } else if (front.shopfront && layout.shopGlass && layout.shopZone) {
       const g0 = layout.groundBase > 0 ? 1 : 0, floor = layout.groundBase + layout.storeyHeights[g0];
       const top = floor + (layout.shopStoreys === 2 ? layout.storeyHeights[g0 + 1] : 0), full = Math.floor(width * 1000) / 1000;
       // The shop band spans the whole front, or only the shop zone when a residential door or wall bays stand beside it.
@@ -1621,6 +1660,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         ...(cornerEnd ? {corner: {role: cornerEnd.role, ...(cornerEnd.role === 'owner' ? {plan: corner!.plan, walls: corner!.walls} : {})}} : {})}))} : {}),
       ...(extraTowers.length ? {towers: [...(towerSpan ? Array.from({length: count}, (_, m) => ({leftM: round(flipX(place(m, towerSpan![0], towerSpan![1] - towerSpan![0]), towerSpan![1] - towerSpan![0])), widthM: round(towerSpan![1] - towerSpan![0]), bottomM: round(bodyEaves), topM: towerTop, cap: cornerEnd ? corner!.cap : front.tower!.cap, ...(cornerEnd ? {corner: {role: cornerEnd.role, ...(cornerEnd.role === 'owner' ? {plan: corner!.plan, walls: corner!.walls} : {})}} : {})})) : []), ...extraTowers.flatMap(x => Array.from({length: count}, (_, m) => ({leftM: round(flipX(place(m, x.span[0], x.span[1] - x.span[0]), x.span[1] - x.span[0])), widthM: round(x.span[1] - x.span[0]), bottomM: round(bodyEaves), topM: x.top, cap: x.t.cap, ...(x.t.finish === 'stone' ? {finish: 'stone' as const} : {})})))]} : {}), ...(measuredEaves !== undefined ? {measuredEaves: true} : {}),
       ...(canopy ? {canopy} : {}),
+      ...(retailVoids ? {retailVoids: canopy ? retailVoids.map(v => ({...v, canopySoffitM: canopy.bottomM})) : retailVoids} : {}),
       ...(lisenes ? {lisenes} : {}),
       ...(erker?.oriel ? {erker: {leftM: round(flipX(erker.leftM, erker.widthM)), widthM: erker.widthM, frontWidthM: erker.oriel.frontWidthM, depthM: erker.oriel.depthM, topM: erker.topM, cap: 'none' as const,
         oriel: {paintedStoreys: erker.oriel.paintedStoreys, ...(erker.oriel.paintFrom !== undefined ? {paintFrom: erker.oriel.paintFrom} : {}), console: erker.oriel.console, footM: erker.oriel.footM, storeys: erker.storeys, ...(erker.oriel.consoleCorbel ? {consoleCorbel: erker.oriel.consoleCorbel} : {}), ...(erker.oriel.twinLeftM !== undefined ? {twinLeftM: round(flipX(erker.oriel.twinLeftM, erker.widthM))} : {})}}}

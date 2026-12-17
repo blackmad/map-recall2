@@ -13,12 +13,13 @@ import type {Bucket, BucketMap} from './types.ts';
 export function recipeSlotFor(intent: CanalHouseIntent) {
   const roofSlot = ['slate', 'zinc', 'bitumen', 'copper'].includes(intent.roof.material) ? 'slate' : 'roofTile';
   const wallSlot = intent.palette.wallMaterial === 'stucco' ? 'stucco' : 'brick';
+  // `void`: the matt dark lining of an open retail bay (buildingRecipe/retailSlot.ts), a flat authored colour.
   return (mesh: T.Mesh): string => {
     const surface = mesh.userData.surface as string;
     // A block-face return's stated render (blockFace/returnGrid.ts) names its own slot.
     if (typeof mesh.userData.returnSlot === 'string') return mesh.userData.returnSlot;
     if (surface === 'roof') return (mesh.material as T.MeshStandardMaterial).color.getHSL({h: 0, s: 0, l: 0}).l > 0.36 ? 'bitumen' : roofSlot;
-    return ({wall: wallSlot, accent: 'accent', stone: 'stone', trim: 'frame', joinery: 'frame', paint: 'paint', door: 'door', shop: 'door', awning: 'door', sign: 'door', signLogo: 'signLogo', glass: 'glass'} as Record<string, string>)[surface] ?? 'brick';
+    return ({wall: wallSlot, accent: 'accent', stone: 'stone', trim: 'frame', joinery: 'frame', paint: 'paint', door: 'door', shop: 'door', awning: 'door', sign: 'door', signLogo: 'signLogo', glass: 'glass', void: 'paint'} as Record<string, string>)[surface] ?? 'brick';
   };
 }
 

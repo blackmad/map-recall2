@@ -9,6 +9,9 @@ export function soupFromDocument(doc: import('@gltf-transform/core').Document): 
   const pos: number[] = [];
   const idx: number[] = [];
   const ds: number[] = [];
+  // Linings of declared open retail bays (TriSoup.retailBay): only when a material says so.
+  const bay: number[] = [];
+  let bays = false;
   for (const node of doc.getRoot().listNodes()) {
     const mesh = node.getMesh();
     if (!mesh) continue;
@@ -31,13 +34,16 @@ export function soupFromDocument(doc: import('@gltf-transform/core').Document): 
       const n = index ? index.getCount() : position.getCount();
       // Mirrored transforms flip winding.
       const doubleSided = prim.getMaterial()?.getDoubleSided() ? 1 : 0;
+      const isBay = (prim.getMaterial()?.getExtras() as {canalhouseSurface?: string} | undefined)?.canalhouseSurface === 'void' ? 1 : 0;
+      if (isBay) bays = true;
       const det = m[0] * (m[5] * m[10] - m[6] * m[9]) - m[4] * (m[1] * m[10] - m[2] * m[9]) + m[8] * (m[1] * m[6] - m[2] * m[5]);
       for (let i = 0; i + 2 < n; i += 3) {
         const a = index ? index.getScalar(i) : i, b = index ? index.getScalar(i + 1) : i + 1, c = index ? index.getScalar(i + 2) : i + 2;
         if (det < 0) idx.push(base + a, base + c, base + b); else idx.push(base + a, base + b, base + c);
         ds.push(doubleSided);
+        bay.push(isBay);
       }
     }
   }
-  return {positions: new Float32Array(pos), indices: new Uint32Array(idx), doubleSided: new Uint8Array(ds)};
+  return {positions: new Float32Array(pos), indices: new Uint32Array(idx), doubleSided: new Uint8Array(ds), ...(bays ? {retailBay: new Uint8Array(bay)} : {})};
 }

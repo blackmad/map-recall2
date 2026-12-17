@@ -197,10 +197,10 @@ export function backJogs(group: T.Group, recipe: CanalHouseRecipe, fit: FitRepor
     const facade = group.getObjectByName(`elevation/${f.id}`), openings = recipe.elevations.find(e => e.id === f.id)?.openings.value ?? [];
     for (const o of facade ? openings : []) {
       const rr = o.recessReturns;
-      if (o.recessM === undefined || (rr?.sillSurface === undefined && rr?.omit === undefined)) continue;
+      if (o.recessM === undefined || (rr?.sillSurface === undefined && rr?.omit === undefined && !o.void)) continue;
       const recess = canalhouseOpeningRecess(o)!;
       group.updateMatrixWorld(true);
-      const cut = cutNativeFacadeAperture(mesh.geometry, facade!.matrixWorld.clone().invert().multiply(mesh.matrixWorld), {leftM: o.leftM, bottomM: o.bottomM, widthM: o.widthM, heightM: recess.arch ? recess.arch.cutTopM - o.bottomM : o.heightM, depthM: recess.cutDepthM}, true, true);
+      const cut = cutNativeFacadeAperture(mesh.geometry, facade!.matrixWorld.clone().invert().multiply(mesh.matrixWorld), {leftM: o.leftM, bottomM: o.bottomM, widthM: o.widthM, heightM: recess.arch ? recess.arch.cutTopM - o.bottomM : o.heightM, depthM: o.void ? Math.min(2, recess.cutDepthM) : recess.cutDepthM}, true, true);
       if (cut.geometry !== mesh.geometry) { mesh.geometry.dispose(); mesh.geometry = cut.geometry; }
     }
   }
@@ -266,6 +266,9 @@ export function dressShopfronts(group: T.Group, intent: CanalHouseIntent, fit: F
   });
   for (const f of fit.fronts) {
     const front = intent.fronts.find(x => x.id === f.id), sf = front?.shopfront, elevation = group.getObjectByName(`elevation/${f.id}`);
+    // A retail slot (retailSlot.ts) keeps only its residential door's paint; the rest of its front is the live layer's.
+    const slotDoor = typeof front?.retailSlot === 'object' ? front.retailSlot.residentialDoor : undefined;
+    if (slotDoor?.colour && elevation) paint(/opening\/(\S*-)?door\/pane$/, swatch(slotDoor.colour), elevation);
     if (!sf || !elevation) continue;
     const fasciaPaint = sf.fasciaColour ?? sf.sign?.background;
     if (fasciaPaint) paint(/bands\/fascia\/piece-\d+$/, swatch(fasciaPaint), elevation);

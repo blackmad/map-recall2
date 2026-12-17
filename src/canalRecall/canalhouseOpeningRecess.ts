@@ -1,6 +1,6 @@
 import type {CanalhouseOpening} from './canalhouseRecipes';
 
-type ReturnSurface='wall'|'glass'|'door'|'trim'|'stone';
+type ReturnSurface='wall'|'glass'|'door'|'trim'|'stone'|'void';
 /** One lining piece of the cavity, facade-relative; `z`/`d` (centre and depth along the normal) default to the full cavity. */
 export interface RecessReturn{id:string;x:number;y:number;w:number;h:number;surface:ReturnSurface;z?:number;d?:number;
  /** `shade`: this band of a lining drawn at that fraction of its colour (sRGB), mouth to back (#239). */
@@ -24,9 +24,12 @@ export interface RecessReturn{id:string;x:number;y:number;w:number;h:number;surf
  * curved ring and restores the wall between the arch and the cut's rectangle on the wall face, so an arch ring dressing
  * stays on the wall). Both absent = the rectangular cavity, byte-identical.
  */
-export function canalhouseOpeningRecess(o:CanalhouseOpening){
+/** A recessed opening's cavity: its depth, wall cut, linings and (arched) the spandrel to restore. */
+export interface OpeningRecess{depthM:number;cutDepthM:number;returns:RecessReturn[];arch?:{rise:number;cutTopM:number}}
+export function canalhouseOpeningRecess(o:CanalhouseOpening):OpeningRecess|null{
  const depth=o.recessM;
  if(depth===undefined){if(o.recessReturns)throw Error('Recess returns require an opening recess');return null;}
+ if(o.void)return retailVoidRecess(o,depth);
  const frameDepth=o.frameDepthM??.12;
  const arched=o.head==='segmental'&&o.headRiseM!==undefined&&o.headRiseM>0&&o.headRiseM<=o.widthM/2+1e-9&&o.headRiseM<o.heightM;
  if(!Number.isFinite(depth)||depth<=frameDepth+.015||depth>1.5||(o.head!==undefined&&!arched)||(o.headRiseM!==undefined&&!arched)||(o.projectionM??0)!==0)throw Error('Unsupported rectangular opening recess');
@@ -70,4 +73,25 @@ export function canalhouseOpeningRecess(o:CanalhouseOpening){
  }
  // An arched cavity's cut stands 3 cm over the apex: the wall between the cut's rectangle and the arch is restored on the face.
  return {depthM:depth,cutDepthM:depth+.04,returns,...(arched?{arch:{rise,cutTopM:y+h+.03}}:{})};
+}
+
+/** Lining thickness of an open retail bay (`CanalhouseOpening.void`), m. */
+export const RETAIL_VOID_LINING_M=.02;
+/**
+ * The cavity of an open retail bay (buildingRecipe `retailSlot`): `depth` (0.5..12 m) behind the facade, lined matt dark
+ * on both jambs, the soffit, the floor and the back. The soffit, floor and back stand between the jambs and the back
+ * between the soffit and the floor, so no two linings share a face (the GLB audit's coplanar check).
+ */
+function retailVoidRecess(o:CanalhouseOpening,depth:number):OpeningRecess{
+ if(!Number.isFinite(depth)||depth<.5||depth>12||o.head!==undefined||o.headRiseM!==undefined||(o.projectionM??0)!==0||o.recessReturns!==undefined||o.kind!=='window')throw Error('Unsupported retail void');
+ const t=RETAIL_VOID_LINING_M,x=o.leftM,y=o.bottomM,w=o.widthM,h=o.heightM;
+ if(w<4*t||h<4*t)throw Error('Unsupported retail void');
+ const returns:RecessReturn[]=[
+  {id:'left-jamb',x,y,w:t,h,surface:'void'},
+  {id:'right-jamb',x:x+w-t,y,w:t,h,surface:'void'},
+  {id:'soffit',x:x+t,y:y+h-t,w:w-2*t,h:t,surface:'void'},
+  {id:'floor',x:x+t,y,w:w-2*t,h:t,surface:'void'},
+  {id:'back',x:x+t,y:y+t,w:w-2*t,h:h-2*t,surface:'void',z:-depth+t/2,d:t},
+ ];
+ return {depthM:depth,cutDepthM:depth+.04,returns};
 }

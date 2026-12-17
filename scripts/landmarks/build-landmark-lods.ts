@@ -35,6 +35,7 @@ import sharp from 'sharp';
 
 import catalogue from '../../public/canal-drive/ordinary-buildings-data/catalogue.json';
 import { SHADOWED_BY_LANDMARK } from '../../src/canalRecall/landmarks/ordinaryModels';
+import { closeRetailVoids } from '../../src/canalRecall/blockFace/retailSlotLod';
 import {
   ORDINARY_LOD1_BUILD_VERSION, ORDINARY_LOD1_MAX_TEXTURE_SIZE, ORDINARY_LOD1_MIN_ATLAS_PX, ORDINARY_LOD2_BUILD_VERSION, ORDINARY_LOD2_MAX_COLOURS,
   CHUNK_LOD2_BUILD_VERSION, CHUNK_LOD2_MAX_ERROR_M, CHUNK_LOD2_TRIANGLE_RATIO, chunkLod2IsCurrent, LOD1_BUILD_VERSION, FAR_LOD1_BUILD_VERSION, LOD1_MAX_TEXTURE_SIZE, LOD1_MIN_SOURCE_TRIANGLES, LOD2_BUILD_VERSION, LOD2_CAP_ERROR_M, LOD2_GUARD_M, LOD2_GUARD_SHARE, LOD2_MAX_ERROR_M, LOD2_MAX_ERROR_M_BY_ID, LOD2_MAX_TRIANGLES, LOD2_MAX_TRIANGLES_BY_ID, LOD2_MIN_ALPHA, LOD2_TOWER_ERROR_M,
@@ -604,10 +605,16 @@ export function groupTrianglesByPand(document: Document, pandOf: (primitive: num
  * land on, and the pand of the source face it took), then flat normals, meshopt, one vertex stream, and the faces
  * grouped by pand per primitive. Returns null when the chunk has no faces.
  */
+/** A retail slot's void lining (buildingRecipe/retailSlot.ts): material extras `canalhouseSurface: 'void'`. */
+const isVoidMaterial = (m: Material | null): boolean => (m?.getExtras() as { canalhouseSurface?: unknown } | undefined)?.canalhouseSurface === 'void';
+
 export async function bakeChunkLod2(io: Io, id: string, source: string, output: string, errorM = CHUNK_LOD2_MAX_ERROR_M, capTriangles = LOD2_MAX_TRIANGLES, ratio = CHUNK_LOD2_TRIANGLE_RATIO, withUv = false): Promise<{ sourceTriangles: number; triangles: number; bytes: number; primitives: number; pands: number } | null> {
   const document = await io.read(source);
   const sourceTriangles = triangles(document);
-  const faces = collectFaces(document);
+  // A retail slot's void (canalhouseSurface 'void') closes to one dark quad in its mouth (blockFace/retailSlotLod.ts).
+  const collected = collectFaces(document);
+  const closed = closeRetailVoids(collected, f => isVoidMaterial(collected.faceMaterials[f])), faces = closed.faces;
+  if (closed.mouths) console.log(`${id}: ${closed.mouths} retail-slot voids closed to one quad each (${closed.removed} void faces)`);
   if (!faces.indices.length) return null;
   const work = new Document();
   const wbuf = work.createBuffer();
