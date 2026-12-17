@@ -143,6 +143,8 @@ export const TUNNEL_COLOURS = {
   /** The shade band: darkest at the wall's foot, its outer edge still darker than the carriageway. */
   shadeFoot: [0.07, 0.07, 0.08] as RGB, shadeEdge: [0.2, 0.2, 0.21] as RGB,
   mouth: [0.04, 0.045, 0.05] as RGB, headwall: [0.52, 0.515, 0.495] as RGB,
+  /** A covered passage's roof from below (Cut.cover): pale concrete in the shade (panoramas 00199 / 00267, Jan van Galenstraat). */
+  soffit: [0.36, 0.355, 0.34] as RGB,
 };
 
 /** Highways that are no way through a tunnel's portal for this purpose (indoor, vertical, or not built). */
@@ -236,8 +238,17 @@ export interface Cut {
    */
   medL?: number[]; medR?: number[];
   portals: CutPortal[];
+  /**
+   * A covered passage (coverSlot: a crossing record's `game.covered`, the Jan van Galenstraat cycle tunnel at A10 West):
+   * between stations `from` and `to` (its two portals) the embankment and the street on it stay over the slot at `top`
+   * (scene z), and the slot runs on under a roof `clear` metres over its floor. The rider follows the floor there only
+   * heading along the passage (surface.ts passageFloor); everything draped on the land lies on the top.
+   */
+  cover?: CutCover;
   bbox: [number, number, number, number];
 }
+
+export interface CutCover { from: number; to: number; top: number; clear: number }
 
 const median = (v: number[]): number => { const s = v.filter(x => x === x).sort((a, b) => a - b); return s.length ? s[s.length >> 1] : NaN; };
 
@@ -1054,6 +1065,47 @@ export function locateCut(c: Cut, x: number, y: number): CutHit | null {
 /** Is a hit inside the strip (between its edges, within its stations)? */
 export const insideCut = (c: Cut, h: CutHit): boolean => h.s >= 0 && h.s <= c.s[c.s.length - 1] && h.lateral <= h.left && h.lateral >= -h.right;
 
+/** Does a hit's station lie under the cut's cover (Cut.cover), `pad` metres either way? */
+export const coveredAt = (c: Cut, h: CutHit, pad = 0): boolean => !!c.cover && h.s >= c.s[c.cover.from] - pad && h.s <= c.s[c.cover.to] + pad;
+
+/** Inside the strip where it is open to the sky (insideCut, off the cover): what the land's drape and the mask treat as the cut. */
+export const openInCut = (c: Cut, h: CutHit): boolean => insideCut(c, h) && !coveredAt(c, h);
+
+/** The unit direction along the cut at hit `h` (increasing s). */
+export function cutDirAt(c: Cut, h: CutHit): Vec2 {
+  const dx = c.x[h.i + 1] - c.x[h.i], dy = c.y[h.i + 1] - c.y[h.i], l = Math.hypot(dx, dy) || 1;
+  return [dx / l, dy / l];
+}
+
+/**
+ * Cover a slot between two portal points (crossings.ts, a record's `game.covered`): the stations nearest `ends` are
+ * its portals, the top is the highest relief along the centreline between them (the DTM has no ground under the
+ * deck and interpolates the void down to the portals' floors, so the highest sample is the street over it), the roof
+ * the open lintel's clear height (SLOT_CLEAR_M, at most the top less 0.6 m of deck over the highest floor). Open
+ * lintels at both ends face out of the passage; any other portal of the slot inside the cover goes. Null when the
+ * ends fall on one station or leave under 1.5 m of headroom.
+ */
+export function coverSlot(c: Cut, ends: readonly [Vec2, Vec2], relief: HeightFn): Cut | null {
+  if (c.kind !== 'slot' || c.x.length < 3) return null;
+  const nearest = (p: Vec2) => { let k = 0; for (let i = 1; i < c.x.length; i++) if (Math.hypot(c.x[i] - p[0], c.y[i] - p[1]) < Math.hypot(c.x[k] - p[0], c.y[k] - p[1])) k = i; return k; };
+  const a = Math.min(nearest(ends[0]), nearest(ends[1])), b = Math.max(nearest(ends[0]), nearest(ends[1]));
+  if (b - a < 2) return null;
+  let top = -Infinity, floorHi = -Infinity;
+  for (let i = a; i <= b; i++) { top = Math.max(top, relief(c.x[i], c.y[i])); floorHi = Math.max(floorHi, c.floor[i]); }
+  const clear = Math.min(SLOT_CLEAR_M, top - floorHi - 0.6);
+  if (!(clear >= 1.5)) return null;
+  const dirAt = (i: number): Vec2 => { const [nx, ny] = normalAt(c, i); return [ny, -nx]; };
+  const da = dirAt(a), db = dirAt(b);
+  const portals: CutPortal[] = [
+    ...c.portals.filter(p => p.at < a || p.at > b),
+    { at: a, dir: da, top, open: true },
+    { at: b, dir: [-db[0], -db[1]] as Vec2, top, open: true },
+  ].sort((p, q) => p.at - q.at);
+  const out: Cut = { ...c, portals, cover: { from: a, to: b, top, clear } };
+  out.bbox = cutBox(out);
+  return out;
+}
+
 /** The offset across a cut's line of a point `past` metres beyond its end whose locateCut lateral (the distance to the end point, signed) is `lateral`. */
 export const acrossPast = (lateral: number, past: number): number => (past > 0 ? Math.sign(lateral) * Math.sqrt(Math.max(0, lateral * lateral - past * past)) : lateral);
 
@@ -1073,6 +1125,8 @@ export function cutRelief(c: Cut, h: CutHit, raw: number): number {
     if (past >= 0 && past <= (p.lid ?? LID_M) && lat <= h.left + DIP_M && lat >= -h.right - DIP_M) return Math.max(raw, p.top);
   }
   if (h.s < 0 || h.s > end) return NaN;
+  // Over a covered passage the embankment stays: the strip and DIP_M beside it at least the top.
+  if (c.cover && coveredAt(c, h) && h.lateral <= h.left + DIP_M && h.lateral >= -h.right - DIP_M) return Math.max(raw, c.cover.top);
   // A merged side: the strip's half and the gap to the neighbour lie on the floors (the neighbour's own cut answers
   // the same across the gap, so the median meets both).
   if (c.gapL && c.gapR && c.nfL && c.nfR) {
@@ -1095,14 +1149,23 @@ export function cutRelief(c: Cut, h: CutHit, raw: number): number {
 // ------------------------------------------------------------------ meshes
 
 /** The strip's outline (left edge out, right edge back), for the cell's land mask. */
-export function cutRing(c: Cut): Vec2[] {
+export function cutRing(c: Cut, i0 = 0, i1 = c.x.length - 1): Vec2[] {
   const left: Vec2[] = [], right: Vec2[] = [];
-  for (let i = 0; i < c.x.length; i++) {
+  for (let i = i0; i <= i1; i++) {
     const [nx, ny] = normalAt(c, i);
     left.push([c.x[i] + nx * c.left[i], c.y[i] + ny * c.left[i]]);
     right.push([c.x[i] - nx * c.right[i], c.y[i] - ny * c.right[i]]);
   }
   return [...left, ...right.reverse()];
+}
+
+/** The strip's outlines where it is open to the sky (cutRing, less a cover's stations): the land's mask and the portal clip. */
+export function cutOpenRings(c: Cut): Vec2[][] {
+  if (!c.cover) return [cutRing(c)];
+  const out: Vec2[][] = [];
+  if (c.cover.from >= 1) out.push(cutRing(c, 0, c.cover.from));
+  if (c.cover.to <= c.x.length - 2) out.push(cutRing(c, c.cover.to, c.x.length - 1));
+  return out;
 }
 
 /** Unit left normal at station i (mean of the adjacent segments' directions). */
@@ -1175,6 +1238,22 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
     const k = fl.map((p, q) => vertex(floor, p[0], p[1], zf[q]));
     // Up-facing: left edge (a, b) then right edge (b', a'): a, b, b', a' runs clockwise from above when the left normal is left.
     floor.indices.push(k[0], k[2], k[1], k[0], k[3], k[2]);
+    // Under a cover (Cut.cover): the side walls up to the roof and the roof's soffit, edge to edge; the land is the top.
+    if (c.cover && i >= c.cover.from && i + 1 <= c.cover.to) {
+      const cl = c.cover.clear, ra = c.floor[i] + cl, rb = c.floor[i + 1] + cl;
+      for (const sg of [1, -1] as const) {
+        const a = edge(i, sg), b = edge(i + 1, sg), into: [number, number, number] = [-(normalAt(c, i)[0]) * sg, -(normalAt(c, i)[1]) * sg, 0];
+        const fa = c.floor[i] - 0.3, fb = c.floor[i + 1] - 0.3;
+        quad(walls, [[a[0], a[1], fa], [b[0], b[1], fb], [b[0], b[1], rb], [a[0], a[1], ra]], into,
+          [wallTint(fa, c.floor[i], ra), wallTint(fb, c.floor[i + 1], rb), wallTint(rb, c.floor[i + 1], rb), wallTint(ra, c.floor[i], ra)]);
+        const wa = Math.max(SHADE_MIN_M, Math.min(SHADE_MAX_M, SHADE_PER_M * cl)), ag = edge(i, sg, -wa), bg = edge(i + 1, sg, -wa), za = c.floor[i] + SHADE_LIFT_M, zb = c.floor[i + 1] + SHADE_LIFT_M;
+        quad(walls, [[ag[0], ag[1], za], [bg[0], bg[1], zb], [b[0], b[1], zb], [a[0], a[1], za]], [0, 0, 1], [C.shadeEdge, C.shadeEdge, C.shadeFoot, C.shadeFoot]);
+        walled++;
+      }
+      const l0 = edge(i, 1, 0.05), l1 = edge(i + 1, 1, 0.05), r1 = edge(i + 1, -1, 0.05), r0 = edge(i, -1, 0.05);
+      quad(walls, [[l0[0], l0[1], ra], [l1[0], l1[1], rb], [r1[0], r1[1], rb], [r0[0], r0[1], ra]], [0, 0, -1], C.soffit);
+      continue;
+    }
     for (const sg of [1, -1] as const) {
       const w = sg > 0 ? c.wallL : c.wallR, rim = sg > 0 ? c.rimL : c.rimR;
       if (!w[i] || !w[i + 1]) continue;
@@ -1212,7 +1291,8 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
     const reachIn = (sg: 1 | -1) => (gapAt(i, sg) > 0 ? gapAt(i, sg) / 2 + 0.05 : walledAt(sg) ? 0 : -reachAt(sg) / 2 + 0.05);
     const l = edge(i, 1, reachOut(1)), r = edge(i, -1, reachOut(-1)), out: [number, number, number] = [-p.dir[0], -p.dir[1], 0];
     const f = c.floor[i];
-    const clear = p.open ? Math.min(SLOT_CLEAR_M, p.top - f - 0.6) : Math.min(PORTAL_CLEAR_M, p.top - f - 0.6);
+    const atCover = !!c.cover && (i === c.cover.from || i === c.cover.to);
+    const clear = atCover ? c.cover!.clear : p.open ? Math.min(SLOT_CLEAR_M, p.top - f - 0.6) : Math.min(PORTAL_CLEAR_M, p.top - f - 0.6);
     const top = Math.max(p.top, c.rimL[i], c.rimR[i]) + (p.open ? 0.4 : parapet);
     if (clear < 1.5) continue;
     const back = (q: Vec2, d: number): Vec2 => [q[0] + p.dir[0] * d, q[1] + p.dir[1] * d];
@@ -1271,11 +1351,13 @@ const mouthAt = (c: Cut, at: number): boolean => c.portals.some(p => p.at === at
 export function mouthLid(cuts: readonly Cut[], x: number, y: number, on = PORTAL_CLIP_EPS_M): number {
   let top = NaN;
   for (const c of cuts) {
-    if (!c.portals.some(p => !p.open)) continue;
+    if (!c.cover && !c.portals.some(p => !p.open)) continue;
     const [x0, y0, x1, y1] = c.bbox;
     if (x < x0 - COVER_LID_MAX_M - 30 || x > x1 + COVER_LID_MAX_M + 30 || y < y0 - COVER_LID_MAX_M - 30 || y > y1 + COVER_LID_MAX_M + 30) continue;
     const h = locateCut(c, x, y);
     if (!h) continue;
+    // Over a covered passage (Cut.cover) the land lies at its top, as over a mouth's lid.
+    if (c.cover && coveredAt(c, h, on) && h.lateral <= h.left + 0.05 && h.lateral >= -h.right - 0.05 && !(c.cover.top <= top)) top = c.cover.top;
     const len = c.s[c.s.length - 1];
     for (const p of c.portals) {
       if (p.open) continue;
@@ -1298,8 +1380,15 @@ export function cutMargin(cuts: readonly Cut[], x: number, y: number, opts?: Por
     const len = c.s[c.s.length - 1];
     if (!h || h.s < 0 || h.s > len) continue;
     const mL = h.left - h.lateral, mR = h.lateral + h.right;
-    // A mouth end bounds the strip like a wall (#269): its distance counts toward the margin.
-    const m0 = ends && mouthAt(c, 0) ? h.s : Infinity, m1 = ends && mouthAt(c, c.x.length - 1) ? len - h.s : Infinity;
+    // A mouth end bounds the strip like a wall (#269): its distance counts toward the margin. A cover's portals
+    // (Cut.cover) bound the open strip the same way, headwall over lintel; under the cover the point is outside it.
+    let m0 = ends && mouthAt(c, 0) ? h.s : Infinity, m1 = ends && mouthAt(c, c.x.length - 1) ? len - h.s : Infinity;
+    if (c.cover) {
+      const sa = c.s[c.cover.from], sb = c.s[c.cover.to];
+      if (h.s <= sa) m1 = Math.min(m1, sa - h.s);
+      else if (h.s >= sb) m0 = Math.min(m0, h.s - sb);
+      else m0 = -Math.min(h.s - sa, sb - h.s);
+    }
     const m = Math.min(mL, mR, m0, m1);
     if (m > best) {
       best = m; floor = h.floor;
@@ -1328,7 +1417,7 @@ export interface PortalClipStats { split: number; pieces: number; dropped: numbe
 export function clipMeshAtCuts(m: MeshArrays, cuts: readonly Cut[], outside: (x: number, y: number) => number, keepInside: boolean, stats?: PortalClipStats, opts?: PortalClipOptions): MeshArrays {
   if (!cuts.length || !m.indices.length) return m;
   // The ring's own box (a cut's bbox may be its centreline's: the strip reaches past it).
-  const rings = cuts.map(c => { const r = cutRing(c); return { ring: [r.map(q => [q[0], q[1]] as [number, number])] as Polygon, bbox: [Math.min(...r.map(q => q[0])), Math.min(...r.map(q => q[1])), Math.max(...r.map(q => q[0])), Math.max(...r.map(q => q[1]))] }; });
+  const rings = cuts.flatMap(cutOpenRings).map(r => { return { ring: [r.map(q => [q[0], q[1]] as [number, number])] as Polygon, bbox: [Math.min(...r.map(q => q[0])), Math.min(...r.map(q => q[1])), Math.max(...r.map(q => q[0])), Math.max(...r.map(q => q[1]))] }; });
   const p = m.positions, keep: number[] = [], added: number[] = [];
   let out: MeshArrays | null = null;
   const st = stats ?? { split: 0, pieces: 0, dropped: 0, failed: 0 };

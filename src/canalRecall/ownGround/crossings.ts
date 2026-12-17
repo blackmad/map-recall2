@@ -27,7 +27,7 @@
 // Heights are NAP metres (scene z = NAP − the relief's sceneDatumNAP). Coordinates are WGS84 [lng, lat].
 
 import type { Vec2 } from './surface.js';
-import { cutBox, type Cut } from './tunnels.js';
+import { coverSlot, cutBox, type Cut } from './tunnels.js';
 import type { RailSpan } from './railSpans.js';
 // The runtime reads only the compact extract (`runtimeOf`, written by `scripts/crossings/compose.ts --runtime`): the
 // authored files carry piers, evidence and binds (6.5 MB for the ring railway) the game never reads. The authored
@@ -121,6 +121,13 @@ export interface CrossingRecord {
      * bridge-tagged way. OSM way ids; a way in both is invalid.
      */
     carriedWays?: { add?: number[]; drop?: number[] };
+    /**
+     * A `road-under` record's slot is a covered passage between its first two listed portals (tunnels.ts coverSlot):
+     * the embankment and the street on it stay over the slot, which runs on under a roof with open lintels at the
+     * portals (lane ground-tunnel-joins 2026-12-17, the Jan van Galenstraat cycle tunnel at A10 West). Absent: the slot
+     * stays open over its whole length, as inferred.
+     */
+    covered?: boolean;
   };
   evidence: {
     /** Source descriptions with ids (BGT, OSM, AHN requests). */
@@ -202,6 +209,7 @@ export function validateRecord(r: CrossingRecord): string[] {
     else if ((cw.add ?? []).some(n => (cw.drop ?? []).includes(n))) e.push(`${r.id}: game.carriedWays lists a way in both add and drop`);
     if (!r.plan.decks.some(d => d.carries === 'road' || d.carries === 'motorway' || d.carries === 'cycle' || d.carries === 'foot')) e.push(`${r.id}: game.carriedWays on a record without a road deck`);
   }
+  if (r.game?.covered && (r.kind !== 'road-under' || (r.plan.portals?.length ?? 0) < 2)) e.push(`${r.id}: game.covered needs a road-under record with two portals`);
   if (r.review && (r.review.by !== 'auto' || !r.review.checks?.length || !/^\d{4}-\d{2}-\d{2}$/.test(r.review.at))) e.push(`${r.id}: review must be { by: 'auto', checks: [...], at: YYYY-MM-DD }`);
   if (r.review && r.reviewed) e.push(`${r.id}: reviewed by eye and auto at once (drop review)`);
   return e;
@@ -313,8 +321,11 @@ export interface CrossingIndex {
    * viaduct, user report #13).
    */
   spans(points: readonly Vec2[], inferred: readonly RailSpan[], bridge: boolean, levelAt?: (s: number) => number): RailSpan[];
-  /** The cuts with the records applied (zones with `cuts: 'none'` cut out, portals filtered). Stats in `stats`. */
-  cuts(cuts: readonly Cut[], stats?: CrossingCutStats): Cut[];
+  /**
+   * The cuts with the records applied (zones with `cuts: 'none'` cut out, portals filtered). Stats in `stats`. With
+   * `relief` (the bare relief), a slot in a `game.covered` zone is covered between the record's portals (coverSlot).
+   */
+  cuts(cuts: readonly Cut[], stats?: CrossingCutStats, relief?: (x: number, y: number) => number): Cut[];
 }
 export interface CrossingCutStats { dropped: number; sliced: number; portalsDropped: number }
 
@@ -381,7 +392,7 @@ export function crossingIndex(records: readonly CrossingRuntime[], project: (p: 
       }
       return [...kept, ...made].sort((a, b) => a.s0 - b.s0);
     },
-    cuts(cuts, stats) {
+    cuts(cuts, stats, relief) {
       if (!placed.length) return cuts.slice();
       const out: Cut[] = [];
       for (const c of cuts) {
@@ -414,7 +425,11 @@ export function crossingIndex(records: readonly CrossingRuntime[], project: (p: 
           };
           const portals = piece.portals.filter(keepPortal);
           if (stats) stats.portalsDropped += piece.portals.length - portals.length;
-          out.push(portals.length === piece.portals.length ? piece : { ...piece, portals });
+          const kept = portals.length === piece.portals.length ? piece : { ...piece, portals };
+          // A covered passage (game.covered): the slot's stations nearest the record's first two portals bound its roof.
+          const mid = kept.x.length >> 1, zone = relief && kept.kind === 'slot' ? near.find(p => p.r.game?.covered && p.portals.length >= 2 && insideRing(p.zone, kept.x[mid], kept.y[mid])) : undefined;
+          const covered = zone ? coverSlot(kept, [zone.portals[0], zone.portals[1]], relief!) : null;
+          out.push(covered ?? kept);
         }
       }
       return out;

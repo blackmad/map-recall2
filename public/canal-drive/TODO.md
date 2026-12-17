@@ -89,15 +89,16 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   lines along deck sides (T-junction cracks between deck and relief triangles); the A10 West northern deck
   (auto-jan-van-galenstraat-3937-281) and the cycle underpass (3867-254) are held; `auto-rail-2133-438` clearance 2.35 m
   once the taper is on (known.json, re-check with streetsUnder).
-- **Cycle tunnel 168978409 at A10 West (named place):** its open slot cuts the Jan van Galenstraat embankment; it needs a
-  covered-passage feature (a deck over the slot), not a cut. Not done.
-- **check:rail-joins, 13 left (not Lane 0, from 7ac640f1f4 and the 6.5 m rail floor):** Haarlemmer Houttuinen 7 joins:
-  the heavy-rail masonry floor of 6.5 m (railProfile.ts, 1df572fb99) against the level-crossing ramp. **Needs David's
-  decision** (floor wins, or the ramp wins there). Six road-over-track deck ends: A10/IJburglaan (4.9722, 52.3673) and
-  Ringweg-West (4.855, 52.406). Centraal 2531,8608 and 2509,8572 are worse after the records merge and are back on the
-  allow list. Fixed and green: check:ground-spots 434f9ae2 (`deckLevelReach`, 0725b9c62b), check:rail-street
-  frans-de-wollant (only non-bridge rails to the slot planner, 7a473c5d8d), the Centraal joins (insideCut/locateCut,
-  80a6d45966).
+- **check:rail-joins, 7 left (Haarlemmer Houttuinen only):** the heavy-rail 6.5 m masonry floor (railProfile.ts,
+  1df572fb99) meets the measured embankment east of the De Bogen box (x = −630 m, ~4.8907) with 1.65–1.70 m steps and
+  0.11–0.32 slopes. **Needs David's decision:** (1) the floor wins and the embankment track is regraded down at 0.03
+  over ~67 m (tracks ~2 m above the measured dike for ~60 m), or (2) the embankment wins and the floor tapers from
+  ~57 m inside the box edge (every DE_BOGEN_PIER_HINTS bay keeps 6.5 m; BRU0095 pin keeps ~4.8 m clearance). Lean: 2.
+  The road-over-track deck ends (Ringweg-West, A10/IJburglaan) are fixed by `voidEnds` (64fd62f3ce); it moves 17
+  decks city-wide, so look at the Noord decks (~4.919, 52.389) and the ones near 4.84, 52.389 in frames.
+- **Covered passages, next:** the Overschiestraat underpass is the same kind (a cycle path under an embankment) and is
+  still an open slot; give it a reviewed record with `game.covered: true` (as `jan-van-galenstraat-cycle-underpass`).
+  Keep `auto-jan-van-galenstraat-3867-254` out of the runtime next to that record.
 - **Ground v2 frames fix (1fd60d78c1):** baked triangles are not swapped in around decks, cuts and caps (the worker's own
   zone, groundV2Keep.ts) or over the cell edge; `?groundV2=1` alone no longer turns the floor caps on. 12/12 places same
   or better, 36/36 cells byte-identical with the flag off. Next: bake with the neighbours' overhangs so the own-zone
