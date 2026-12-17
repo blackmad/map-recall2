@@ -2,14 +2,19 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import f1 from './huis-met-de-kabouters-footprints.json';
 import f2 from './huis-met-de-kabouters-251-footprints.json';
-import {openTopPrism, upwardRoofPlane} from './house-geometry';
+import {upwardRoofPlane} from './house-geometry';
+import {makeFrontKit, type Sec} from './street-front-kit';
+import {slab as slabK} from './nearbar-kit';
 
 type Colour = Parameters<BuildingTools['add']>[1];
 
 /**
  * Huis met de Kabouters (Ceintuurbaan 251–255, A.C. Boerma, 1884–1885).
  * Unites BAG pand 0363100012236309 (253–255) and BAG pand 0363100012233516 (251) into one
- * symmetric 21.27 m wide ensemble in native east/south metres anchored on 0363100012236309.
+ * 21.27 m wide ensemble in native east/south metres anchored on 0363100012236309. The street front faces SSE (153 deg):
+ * the 2025 street panorama at 19 m (review sheet, wall 153) shows the erkers, gables and arched doors on that side, and
+ * the BAG ring carries the three bays there (2.6, 3.85 and 2.6 m wide, 1.22 m deep). Before 2026-12-17 the front was
+ * dressed on the 333 deg (garden) side.
  */
 export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools) {
   const {add, box} = b;
@@ -28,18 +33,18 @@ export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools
     ...r1.slice(6),
   ];
 
-  // Street front runs NE (left in photo) L = (8.213, -16.761) -> SW (right in photo) R = (-10.720, -7.062)
-  const L: [number, number] = [8.213, -16.761];
-  const R: [number, number] = [-10.720, -7.062];
+
+  // Street front (SSE 153 deg) along the BAG ring's recessed line, viewer-left L = west end (253-255) -> R = east end (251)
+  const L: [number, number] = r1[10];
+  const R: [number, number] = r2[4];
   const dx = R[0] - L[0], dz = R[1] - L[1], W = Math.hypot(dx, dz); // 21.27 m
-  const ux = dx / W, uz = dz / W; // along front NE -> SW
-  const nx = uz, nz = -ux;        // outward normal NNW (bearing 332.9 deg): (-0.456, -0.890)
-  // Wait: check sign! uz = +0.456 -> (+uz, -ux) = (+0.456, +0.890) = SSE (inward)!
-  // So outward NNW is (-uz, +ux) = (-0.456, -0.890)!
-  const outX = -uz, outZ = ux;
+  const ux = dx / W, uz = dz / W;  // along the front, west -> east
+  const outX = -uz, outZ = ux;     // outward SSE
   const angF = Math.atan2(outX, outZ);
 
   const ptF = (u: number, out = 0): [number, number] => [L[0] + ux * u + outX * out, L[1] + uz * u + outZ * out];
+  const uOf = (p: [number, number]) => (p[0] - L[0]) * ux + (p[1] - L[1]) * uz;
+  const outOf = (p: [number, number]) => (p[0] - L[0]) * outX + (p[1] - L[1]) * outZ;
 
   function makeShape(pts: [number, number][]) {
     return new T.Shape(pts.map(p => new T.Vector2(p[0], p[1])));
@@ -52,13 +57,73 @@ export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools
     box(x, y, z, w, h, depth, c, angF);
   }
 
-  // ---- 1. Exact Combined BAG Union Shell (y = 0 .. 15.8 m) ----
-  const unionShape = makeShape(unionRing);
-  add(openTopPrism(unionShape, 0, 0.85), 'concrete'); // pale bluestone plinth
-  add(openTopPrism(unionShape, 0.85, 15.8), 'brick');
+  // ---- 1. Massing: the BAG union without its three street bays; the bays are the erkers and the balcony stack ----
+  // BAG draws the outline seen from above, so the three 1.22 m bays of the ring are the cantilevered erkers (west
+  // r1[11..13, 0], east r2[0..3]) and the central balcony stack (r1[1..4]); the 2025 panorama shows the ground storey
+  // running straight behind them, with the erkers on corbels from the first floor.
+  type Bay = {P: [number, number][]; u: number; w: number; d: number; top: number};
+  const bayOf = (P: [number, number][], top: number): Bay => {
+    const u0 = uOf(P[0]), u1 = uOf(P[P.length - 1]);
+    return {P, u: (u0 + u1) / 2, w: Math.abs(u1 - u0), d: Math.max(...P.map(outOf)), top};
+  };
+  const ERK_BOT = 3.95, ERK_TOP = 11.6, CEN_TOP = 3.92;
+  const erkW = bayOf([r1[11], r1[12], r1[13], r1[0]], ERK_TOP);
+  const cen = bayOf([r1[1], r1[2], r1[3], r1[4]], CEN_TOP);
+  const erkE = bayOf([r2[0], r2[1], r2[2], r2[3]], ERK_TOP);
+  const bays = [erkW, cen, erkE];
+  const proudPts = new Set(bays.flatMap(B => B.P.slice(1, 3)));
+  const main = unionRing.filter(p => !proudPts.has(p));
+  const unionShape = makeShape(main);
+  // Walls as kit sections so every exposed face can carry real openings. Party walls (declared in
+  // huis-met-de-kabouters-spec.json): the east side of 251 on BAG 0363100012167153 and the west side of 255 on BAG
+  // 0363100012163780. The garden front (333 deg) and the 5.5 m east return of 251 beside the set-back garden of 249
+  // carry sash windows (inferred: no panorama reaches the gardens).
+  {
+    const K = makeFrontKit(b, 0);
+    const area = (r: [number, number][]) => r.reduce((acc, p, i) => { const q = r[(i + 1) % r.length]; return acc + p[0] * q[1] - q[0] * p[1]; }, 0);
+    const party = new Set([r2[4], r1[9]]);
+    const win = (S: Sec, s: number, y: number, w: number, h: number, rows: number, cols = 2) => {
+      K.opening(S, s, y, w, h, {depth: 0.16, cols, rows, frame: 'white', sash: 'white', barW: 0.05});
+      slabK(b, K.faceFrame(S), s, y - 0.14, w + 0.2, 0.14, 0.08, 'white');
+    };
+    const chord = (P: [number, number][], p: [number, number], q: [number, number]) => (area(P) > 0 ? {a: q, b: p} : {a: p, b: q});
+    // main house
+    for (let i = 0; i < main.length; i++) {
+      const p = main[i], q = main[(i + 1) % main.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (l < 0.03) continue;
+      const ch = chord(main, p, q);
+      K.sec(ch, 0, l, 0, 0.85, 'concrete');
+      const hi = K.sec(ch, 0, l, 0.85, 15.8, 'brick');
+      const onFront = Math.abs(outOf(p)) < 0.05 && Math.abs(outOf(q)) < 0.05;   // dressed below
+      if (onFront || party.has(p) || l < 3) continue;
+      const n = Math.max(1, Math.floor(l / 2.3)), pitch = l / n;
+      for (let k = 0; k < n; k++) {
+        const s = pitch * (k + 0.5);
+        win(hi, s, 1.05, 1.2, 2.3, 3);
+        win(hi, s, 4.3, 1.2, 2.7, 3);
+        win(hi, s, 8.2, 1.2, 2.7, 3);
+        win(hi, s, 12.0, 1.2, 2.4, 3);
+      }
+    }
+    // erkers: ochre timber walls on two storeys with three-light windows (one light on each side), closed by a soffit
+    for (const B of [erkW, erkE]) {
+      for (let i = 0; i < B.P.length - 1; i++) {
+        const p = B.P[i], q = B.P[i + 1], l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        const hi = K.sec(chord(B.P, p, q), 0, l, ERK_BOT, B.top, 'ochre');
+        for (const fy of [4.35, 8.15]) {
+          if (i === 1) K.opening(hi, l / 2, fy, Math.min(2.2, l - 0.4), 2.85, {depth: 0.14, cols: 3, rows: 3, frame: 'white', sash: 'white', barW: 0.05});
+          else K.opening(hi, l / 2, fy, 0.6, 2.6, {depth: 0.14, cols: 1, rows: 3, frame: 'white', sash: 'white', barW: 0.05});
+        }
+      }
+      add(upwardRoofPlane(makeShape(B.P), B.top), 'slate');
+      const soffit = new T.ShapeGeometry(makeShape(B.P)); soffit.rotateX(Math.PI / 2); soffit.translate(0, ERK_BOT, 0);
+      add(soffit, 'ochre');
+    }
+    K.flush();
+  }
   add(upwardRoofPlane(unionShape, 15.8), 'slate');
 
-  // Watertight main pitched slate roof (y = 15.8 .. 20.2 m, spanning u in [0.1, W-0.1], depth 0.5..14.0 m)
+  // Watertight main pitched slate roof (y = 15.8 .. 20.1 m, spanning u in [0.1, W-0.1], depth 0.6..14.2 m)
   {
     const rs = new T.Shape();
     rs.moveTo(-6.8, 15.8);
@@ -66,17 +131,25 @@ export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools
     rs.lineTo(1.8, 20.1);
     rs.lineTo(-1.8, 20.1);
     rs.closePath();
-    // Extrude along front axis u (angle = Math.atan2(ux, uz))
     const rg = new T.ExtrudeGeometry(rs, {depth: W - 0.2, bevelEnabled: false});
     const angU = Math.atan2(ux, uz);
     const [rx, rz] = ptF(0.1, -7.4);
     add(rg, 'slate', rx, 0, rz, angU);
   }
 
-  // ---- 2. Horizontal Pale Stone Speklagen (bands) & Eaves Cornice ----
-  for (const y of [3.70, 7.55, 11.45, 15.45]) {
-    wallBox(W / 2, y, W - 0.08, 0.22, 0.12, 'white', 0.08);
-  }
+  // ---- 2. Horizontal pale stone speklagen (bands), broken by the bays they meet ----
+  const bandAt = (y: number, skip: Bay[]) => {
+    const cuts = skip.map(B => [B.u - B.w / 2, B.u + B.w / 2]).sort((p, q) => p[0] - q[0]);
+    let u0 = 0.04;
+    for (const [c0, c1] of [...cuts, [W - 0.04, W]]) {
+      if (c0 - u0 > 0.1) wallBox((u0 + c0) / 2, y, c0 - u0, 0.22, 0.12, 'white', 0.08);
+      u0 = c1;
+    }
+  };
+  bandAt(3.70, []);
+  bandAt(7.55, [erkW, erkE]);
+  bandAt(11.45, [erkW, erkE]);
+  bandAt(15.45, []);
 
   // ---- 3. Crisp Multi-Pane Windows (zero z-fight!) ----
   function dutchWindow(u: number, y: number, w: number, h: number, lights = 2) {
@@ -101,59 +174,44 @@ export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools
     wallBox(u, y + h, w + 0.24, 0.20, 0.22, 'white', 0.06);
   }
 
-  // Ground floor windows & 3 pointed Gothic dark recessed doors
-  for (const wu of [1.90, 3.85, 8.6, 12.6, 17.4, 19.35]) {
-    dutchWindow(wu, 1.05, 1.55, 2.35, 2);
+  // Ground floor (2025 panorama): windows under and beside the erkers, a three-light window under the balcony stack, and
+  // three arched doors (left of the balconies, right of them, and right of the east erker). Outer columns 1.2 m wide at
+  // 1.6 m from the party walls.
+  const OUT_U = 1.6;
+  const midW = (erkW.u + erkW.w / 2 + cen.u - cen.w / 2) / 2, midE = (cen.u + cen.w / 2 + erkE.u - erkE.w / 2) / 2;
+  for (const [wu, w] of [[OUT_U, 1.2], [erkW.u - 0.65, 1.0], [erkW.u + 0.65, 1.0], [midE - 1.1, 1.2], [erkE.u - 0.65, 1.0], [erkE.u + 0.65, 1.0]] as [number, number][]) {
+    dutchWindow(wu, 1.05, w, 2.35, 2);
   }
-  for (const du of [6.25, 10.63, 15.0]) {
+  dutchWindow(cen.u, 1.05, Math.min(3.0, cen.w - 0.6), 2.35, 3);
+  for (const du of [midW, midE + 0.9, W - 1.72]) {
     wallBox(du, 0.05, 1.45, 3.30, 0.10, 'dark', 0.08);
     wallBox(du, 3.35, 1.80, 0.26, 0.22, 'white', 0.06);
   }
 
-  // Flanking outer windows on 1st & 2nd floors (beside the twin erkers and central balcony)
+  // Flanking windows on 1st & 2nd floors (beside the twin erkers and central balcony)
   for (const fy of [4.20, 8.10]) {
-    for (const wu of [1.40, 6.25, 15.0, 19.85]) {
-      dutchWindow(wu, fy, 1.55, 2.85, 2);
-    }
+    for (const wu of [OUT_U, W - OUT_U]) dutchWindow(wu, fy, 1.2, 2.85, 2);
+    dutchWindow(midW, fy, 1.55, 2.85, 2);
+    for (const sd of [-1, 1]) dutchWindow(midE + sd * 1.1, fy, 1.55, 2.85, 2);
   }
 
-  // Top full storey (3rd floor, y = 12.0 .. 14.9 m): 7 symmetric bays across the whole 21.3 m front!
-  const topBays = [1.45, 3.85, 6.45, 10.63, 14.81, 17.41, 19.81];
+  // Top full storey (3rd floor, y = 12.05 .. 14.8 m), across the whole front above the bays
+  const topBays = [1.82, erkW.u, midW, cen.u, midE, erkE.u, W - 1.82];
   for (const wu of topBays) {
-    dutchWindow(wu, 12.05, 1.65, 2.75, 2);
+    dutchWindow(wu, 12.05, wu === 1.82 || wu === W - 1.82 ? 1.65 : 1.45, 2.75, 2);
   }
 
-  // ---- 4. Twin Two-Storey Golden-Ochre Timber Bay Windows (Erkers) + Sculpted White Gnomes (Kabouters) ----
-  for (const eu of [3.85, 17.41]) {
-    const ew = 3.25, ed = 1.05;
-    // Main golden-ochre bay window body (y = 3.90 .. 11.70 m, embedded -0.15 into wall, front at out = +1.05)
-    const [ex, ez] = ptF(eu, (ed - 0.15) / 2);
-    box(ex, 3.90, ez, ew, 7.80, ed + 0.15, 'ochre', angF);
-    // Carved corbel brackets below erker
-    for (const du of [-1.25, 0, 1.25]) {
-      const [cx, cz] = ptF(eu + du, 0.42);
-      box(cx, 3.25, cz, 0.28, 0.65, 0.84, 'ochre', angF);
-    }
-    // Mid-level & top projecting cornice moldings on erker
-    for (const cy of [3.88, 7.65, 11.65]) {
+  // ---- 4. Twin golden-ochre timber erkers (the bays above the ground storey) + sculpted white gnomes (kabouters) ----
+  for (const B of [erkW, erkE]) {
+    const eu = B.u, ew = B.w, ed = B.d;
+    // storey and crowning cornices round the bay (the top one caps its walls and roof)
+    for (const cy of [ERK_BOT - 0.05, 7.62, B.top - 0.1]) {
       const [mx, mz] = ptF(eu, ed / 2 + 0.04);
       box(mx, cy, mz, ew + 0.30, 0.26, ed + 0.22, 'ochre', angF);
     }
-    // Glazed 3-light bay windows on both erker storeys (front at out = +1.13 -> 8 cm proud of erker!)
-    for (const fy of [4.35, 8.15]) {
-      const [gx, gz] = ptF(eu, ed + 0.02);
-      box(gx, fy, gz, ew - 0.45, 2.85, 0.20, 'glass', angF);
-      for (const mu of [-0.48, 0.48]) {
-        const [mx, mz] = ptF(eu + mu, ed + 0.12);
-        box(mx, fy, mz, 0.12, 2.85, 0.10, 'ochre', angF);
-      }
-      const [tx, tz] = ptF(eu, ed + 0.12);
-      box(tx, fy + 1.95, tz, ew - 0.45, 0.12, 0.10, 'ochre', angF);
-    }
-    // Sculpted white gnomes (kabouters!) perched on the 2nd-floor corners of each erker (y = 7.90 .. 8.85 m)
+    // Sculpted white gnomes (kabouters!) perched on the front corners of the first-floor cornice (y = 7.90 .. 9.0 m)
     for (const side of [-1, 1]) {
-      const [kx, kz] = ptF(eu + side * (ew / 2 + 0.16), ed - 0.12);
-      // Rounded body + pointed hat in crisp white
+      const [kx, kz] = ptF(eu + side * (ew / 2 - 0.2), ed + 0.05);   // on the first-floor cornice, at its front corners
       const body = new T.CylinderGeometry(0.16, 0.22, 0.58, 10);
       add(body, 'white', kx, 8.19, kz, angF);
       const head = new T.SphereGeometry(0.15, 10, 8);
@@ -161,23 +219,29 @@ export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools
       const hat = new T.ConeGeometry(0.16, 0.36, 10);
       add(hat, 'white', kx, 8.85, kz, angF);
     }
+    // carved corbels carrying the erker over the ground storey
+    for (const du of [-ew / 2 + 0.25, 0, ew / 2 - 0.25]) {
+      const [cx, cz] = ptF(eu + du, 0.5);
+      box(cx, ERK_BOT - 0.75, cz, 0.28, 0.75, 1.0, 'ochre', angF);
+    }
   }
 
-  // ---- 5. Central Two-Storey Golden-Ochre Timber Balcony Loggia (u = 10.63 m, y = 3.85 .. 11.75 m) ----
+  // ---- 5. Central two-storey golden-ochre timber balcony loggia over the central bay ----
   {
-    const bu = 10.63, bw = 4.30, bd = 1.05;
-    // Recessed 3-light balcony doors/windows on 1st & 2nd floors
-    for (const fy of [4.20, 8.10]) {
-      dutchWindow(bu, fy, 3.20, 2.95, 3);
-    }
-    // Two projecting balcony decks + roof cornice + corner posts + open timber balustrades
-    for (const dy of [3.90, 7.75, 11.55]) {
+    const bu = cen.u, bw = cen.w + 0.1, bd = cen.d;
+    for (const fy of [4.20, 8.10]) dutchWindow(bu, fy, Math.min(3.2, bw - 0.5), 2.95, 3);
+    // decks on corbels over the ground storey + roof cornice + corner posts + open timber balustrades
+    for (const dy of [CEN_TOP, 7.75, 11.55]) {
       const [dx, dz] = ptF(bu, bd / 2);
       box(dx, dy, dz, bw, 0.26, bd + 0.15, 'ochre', angF);
     }
     for (const du of [-bw / 2 + 0.12, -bw / 6, bw / 6, bw / 2 - 0.12]) {
       const [px, pz] = ptF(bu + du, bd - 0.08);
-      box(px, 3.90, pz, 0.18, 7.80, 0.18, 'ochre', angF);
+      box(px, CEN_TOP, pz, 0.18, 7.80, 0.18, 'ochre', angF);
+    }
+    for (const du of [-bw / 2 + 0.3, bw / 2 - 0.3]) {
+      const [cx, cz] = ptF(bu + du, bd / 2);
+      box(cx, CEN_TOP - 0.6, cz, 0.28, 0.6, bd, 'ochre', angF);
     }
     for (const ry of [4.16, 8.01]) {
       const [rx, rz] = ptF(bu, bd - 0.08);
@@ -188,9 +252,8 @@ export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools
       }
     }
   }
-
   // ---- 6. Twin Towering Chalet Gables, Steep Slate Turret Roofs, Chimneys & Copper Dragons ----
-  for (const gu of [3.85, 17.41]) {
+  for (const gu of [erkW.u, erkE.u]) {
     // Triangular brick gable rising y = 15.6 .. 21.8 m
     const gs = new T.Shape();
     gs.moveTo(-3.35, 0);
@@ -231,7 +294,7 @@ export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools
     box(tx, 23.45, tz, 0.95, 0.08, 0.08, 'dark', angF);
   }
 
-  // Central smaller pointed chalet gable (u = 10.63, y = 15.6 .. 19.6 m)
+  // Central smaller pointed chalet gable (over the central bay, y = 15.6 .. 19.6 m)
   {
     const gs = new T.Shape();
     gs.moveTo(-2.35, 0);
@@ -239,7 +302,7 @@ export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools
     gs.lineTo(0, 4.0);
     gs.closePath();
     const gg = new T.ExtrudeGeometry(gs, {depth: 1.2, bevelEnabled: false});
-    const [gx, gz] = ptF(10.63, -1.15);
+    const [gx, gz] = ptF(cen.u, -1.15);
     add(gg, 'brick', gx, 15.6, gz, angF);
 
     const bs = new T.Shape();
@@ -251,12 +314,12 @@ export function buildHuisMetDeKabouters(_w: number, _d: number, b: BuildingTools
     bs.lineTo(-2.15, -0.2);
     bs.closePath();
     const bg = new T.ExtrudeGeometry(bs, {depth: 0.36, bevelEnabled: false});
-    const [bx, bz] = ptF(10.63, -0.04);
+    const [bx, bz] = ptF(cen.u, -0.04);
     add(bg, 'ochre', bx, 15.6, bz, angF);
   }
 
   // Oxidized-green copper winged dragons perched on the outer gable shoulders (u = 0.45 and u = 20.82)
-  for (const [du, side] of [[0.45, -1], [20.82, 1]] as [number, number][]) {
+  for (const [du, side] of [[0.45, -1], [W - 0.45, 1]] as [number, number][]) {
     const [dx, dz] = ptF(du, 0.15);
     box(dx, 15.8, dz, 0.65, 0.95, 0.65, 'copper', angF);
     // Swept copper wing

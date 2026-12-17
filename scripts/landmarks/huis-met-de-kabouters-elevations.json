@@ -3,16 +3,16 @@
   "countedBy": "counted from Wikimedia Commons Huis_met_de_kabouters_amsterdam.jpg (Ceintuurbaan 251-255)",
   "facades": [
     {
-      "name": "Ceintuurbaan 251-255 front (NNW)",
-      "bearing": 333,
+      "name": "Ceintuurbaan 251-255 front (SSE)",
+      "bearing": 153,
       "photo": "artifacts/landmark-briefs/huis-met-de-kabouters/wiki-ref.jpg",
       "alongM": [0, 21.3],
       "heightM": [11.8, 22.8],
       "rows": [7],
       "columns": 7,
-      "symmetric": true,
+      "symmetric": false,
       "gables": 2,
-      "note": "Top full storey (3rd floor) across the unified symmetric 3-house ensemble under the twin tall chalet gables and central gablet (3 peaks)."
+      "note": "Top full storey (3rd floor) across the unified 3-house ensemble under the twin tall chalet gables and central gablet (3 peaks). Not mirror-symmetric (2026-12-17): the BAG ring puts the balcony stack at 9.5 m of 21.3, between erkers at 3.6 and 17.4 m, and the 2025 street panorama (recording_2025-07-14_08-27-06_00361) shows the third arched door right of the east erker with none at the west end."
     }
   ]
 }
