@@ -1226,6 +1226,8 @@ export class GamePresentationRuntime {
       visibleRouteName = plaque.routeName;
       routeAnswerHidden = plaque.answerHidden;
     }
+    // What the plaque prints this frame (specs read it: riding-feedback-20261217.spec.ts).
+    (this as unknown as { _lastPlaqueName?: string })._lastPlaqueName = routeAnswerHidden ? '' : visibleRouteName;
     // One plaque: street, neighbourhood + trip, score. Speed and odometer live
     // here on every viewport; there is no separate trip pill any more.
     const { feedback, restrictionNote } = this._plaqueNotes();

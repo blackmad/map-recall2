@@ -82,7 +82,7 @@ import { groundEye, LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { clearBackM, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewRequested, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
+import { clearBackM, clearTowardRoad, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewRequested, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
@@ -1911,8 +1911,20 @@ export class OwnWorldView implements WorldViewOracles {
       const probe = fpsPose({ ...base });
       const aspect = vp.width / Math.max(1, vp.height);
       const reach = 0.2 + nearPlaneReachM(probe.distanceM / FPS_NEAR_DIVISOR, probe.fovDeg, aspect);
-      const blockerAt = (back: number) => { const p = fpsPose({ ...base, backM: back }); return eyeInsideBuilding({ lngLat: p.eye.lngLat, altitude: elevation + p.eye.heightM }, resident, reach); };
-      const wanted = clearBackM(back => !!blockerAt(back));
+      let blockerAt = (back: number) => { const p = fpsPose({ ...base, backM: back }); return eyeInsideBuilding({ lngLat: p.eye.lngLat, altitude: elevation + p.eye.heightM }, resident, reach); };
+      let wanted = clearBackM(back => !!blockerAt(back));
+      if (wanted == null) {
+        // The rider is inside a footprint. Off a covered passage (the road's centreline outside it), stand the eye at
+        // the first clear point towards the centreline instead of ghosting the building (feedback cd7407dc).
+        const road = this.riderRoadCentre();
+        const out = road ? clearTowardRoad(view.subject, road, at => !!eyeInsideBuilding({ lngLat: fpsPose({ ...base, rider: at }).eye.lngLat, altitude: elevation + base.eyeHeightM }, resident, reach)) : null;
+        if (out) {
+          base.rider = out;
+          blockerAt = (back: number) => { const p = fpsPose({ ...base, backM: back }); return eyeInsideBuilding({ lngLat: p.eye.lngLat, altitude: elevation + p.eye.heightM }, resident, reach); };
+          wanted = clearBackM(back => !!blockerAt(back)) ?? 0;
+          this.fpsBack = null;
+        }
+      }
       let next = wanted ?? (this.fpsBack ?? 0);
       // In at once, out eased and held where the eased eye would be in a wall.
       if (wanted != null && this.fpsBack != null && wanted < this.fpsBack) { next = Math.max(wanted, this.fpsBack - 0.04); if (blockerAt(next)) next = this.fpsBack; }
@@ -1929,6 +1941,18 @@ export class OwnWorldView implements WorldViewOracles {
     this._lastFps = { pose, backM, stuckId, elevation };
     this.stepBikeHud(dt, speed, bobM, pose.fovDeg, vp);
     return pose;
+  }
+  /** The closest point of the road the rider rides (lng/lat), from the game's track; null without one. */
+  private riderRoadCentre(): [number, number] | null {
+    const g = W().canalRecallGame, track = g?.track, player = g?.player, loader = this.loader;
+    if (!track?.getNearestRoad || !player || !loader) return null;
+    const road = track.getNearestRoad(player.x, player.y, player.angle);
+    const points = road && track.segments?.[road.segIdx]?.points;
+    const a = points?.[road.ptIdx], b = points?.[road.ptIdx + 1] ?? a;
+    if (!a || !b) return null;
+    const vx = b.x - a.x, vy = b.y - a.y, l2 = vx * vx + vy * vy;
+    const t = l2 ? Math.max(0, Math.min(1, ((player.x - a.x) * vx + (player.y - a.y) * vy) / l2)) : 0;
+    return worldToLngLat(a.x + vx * t, a.y + vy * t, loader);
   }
   /** The drawn pull-in fraction and pitch cap (null: none), and the building ghosted while the eye cannot get out. */
   private eyeFraction: number | null = null;

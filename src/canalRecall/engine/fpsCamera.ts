@@ -122,6 +122,27 @@ export function clearBackM(inside: (backM: number) => boolean, maxBackM = 3, ste
   return null;
 }
 
+/**
+ * Where the eye stands when the rider is inside a building footprint (feedback cd7407dc, Prinseneiland: riding fast
+ * at a facade, the bike's corridor, a few metres wider than the street, carried it 2.5 m into pand 0363100012177052;
+ * the eye could not back out along the heading, so the whole building was ghosted and only a lintel and a pier stayed
+ * solid). Walk from the rider towards the road centreline it rides (`toward`) in `stepM` steps and return the first
+ * point whose eye is clear, or null when none is before the centreline (a covered passage: the street itself runs
+ * under the building, which is then ghosted as before).
+ */
+export function clearTowardRoad(
+  rider: readonly [number, number], toward: readonly [number, number], inside: (at: [number, number]) => boolean, stepM = 0.25,
+): [number, number] | null {
+  const kx = mLng(rider[1]);
+  const dx = (toward[0] - rider[0]) * kx, dy = (toward[1] - rider[1]) * M_LAT, length = Math.hypot(dx, dy);
+  if (!(length > 0)) return null;
+  for (let m = stepM; m <= length + 1e-9; m += stepM) {
+    const at: [number, number] = [rider[0] + dx * (m / length) / kx, rider[1] + dy * (m / length) / M_LAT];
+    if (!inside(at)) return at;
+  }
+  return null;
+}
+
 /** Whether the first-person view is requested: `?cam=fps` (else the stored/keyed choice, `stored`). */
 export function fpsRequested(search: string, stored: string | null): boolean {
   return camViewRequested(search, stored) === 'fps';
