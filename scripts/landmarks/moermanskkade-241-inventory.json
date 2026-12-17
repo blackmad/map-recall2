@@ -32,7 +32,8 @@
             2.8
           ],
           "plan": "modelled",
-          "seenIn": "w01-161"
+          "seenIn": "w01-161",
+          "how": "inferred: the west front's system (undercroft with piers and dock doors, recessed first-floor ribbon with rail, flush second-floor ribbon, bands) as cut openings"
         }
       ]
     },
@@ -59,7 +60,8 @@
             2.8
           ],
           "plan": "modelled",
-          "seenIn": "w02-341"
+          "seenIn": "w02-341",
+          "how": "inferred: the west front's system, as on the south side"
         }
       ]
     },
@@ -87,7 +89,8 @@
           ],
           "plan": "modelled",
           "seenIn": "w03-251",
-          "crop": "w03-251.jpg"
+          "crop": "w03-251.jpg",
+          "how": "undercroft cut 2.5 m deep to 4.2 m with four piers at 1.9/14.2/22.8/32.7 m, four raised dock doors and the glazed entrance on its back wall"
         },
         {
           "id": "w03-251-window-shape-2",
@@ -100,7 +103,21 @@
           ],
           "plan": "modelled",
           "seenIn": "w03-251",
-          "crop": "w03-251.jpg"
+          "crop": "w03-251.jpg",
+          "how": "recessed first-floor ribbon (1.5 m deep, rail) and flush second-floor ribbon (1.82 m mullions) as full-width cut openings with frame grids"
+        },
+        {
+          "id": "w03-251-other-3",
+          "kind": "other",
+          "description": "set-back glazed penthouse (two storeys) with a full-height glass stair tower in the middle, under a thin white roof wing",
+          "where": "above the 13.6 m top band, set back",
+          "approxSizeM": [
+            30,
+            10
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-251",
+          "how": "penthouse block with cut glazed bands either side of a 5.2 m glass tower opening; wing slab top at 3DBAG's roof max (25.2 m), 34 m wide"
         }
       ]
     },
@@ -128,7 +145,8 @@
           ],
           "plan": "modelled",
           "seenIn": "w04-71",
-          "crop": "w04-71.jpg"
+          "crop": "w04-71.jpg",
+          "how": "oak diagrid struts in front of a curtain wall with slate mullions and the mezzanine slab edge, white portal frame"
         },
         {
           "id": "w04-71-window-shape-2",
@@ -141,7 +159,8 @@
           ],
           "plan": "modelled",
           "seenIn": "w04-71",
-          "crop": "w04-71.jpg"
+          "crop": "w04-71.jpg",
+          "how": "curtain wall (the glass is the wall here) with mullions every ~3.3 m and transoms"
         }
       ]
     },
@@ -169,7 +188,8 @@
           ],
           "plan": "modelled",
           "seenIn": "w05-73",
-          "crop": "w05-73.jpg"
+          "crop": "w05-73.jpg",
+          "how": "oak diagrid struts and white portal frame on the 11.8 m front"
         },
         {
           "id": "w05-73-canopy-2",
@@ -182,7 +202,8 @@
           ],
           "plan": "modelled",
           "seenIn": "w05-73",
-          "crop": "w05-73.jpg"
+          "crop": "w05-73.jpg",
+          "how": "timber-framed entrance frame with a dark door leaf"
         }
       ]
     }

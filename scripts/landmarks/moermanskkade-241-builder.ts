@@ -1,173 +1,154 @@
+/**
+ * BARTS HQ, Moermanskkade 101 (BAG 0363100012240446, 2012), Houthavens. Native east/south metres
+ * (moermanskkade-241-footprints.json). From the rectified panoramas:
+ *  - west front (w03-251, 45.2 px/m): an open undercroft to 4.2 m between round-cornered concrete piers with four raised
+ *    loading-dock doors and a glazed entrance set 2.5 m back; a 1.2 m concrete slab band; a recessed first-floor
+ *    ribbon behind a balcony rail (5.4-7.5 m); a band; a flush second-floor ribbon (8.8-12.3 m) on a 1.82 m mullion
+ *    pitch with three door units; a top band to 13.6 m and a roof-terrace rail;
+ *  - two set-back glazed penthouse storeys with a full-height glass stair tower in the middle of the west side, under a
+ *    thin white roof wing that oversails them (wing top at 3DBAG's roof max, about 25.2 m);
+ *  - the east waterfront ends (w04-71, w05-73): full-height glazing behind a weathered-oak diagrid in a white concrete
+ *    portal frame, the BARTS entrance in a timber frame.
+ * The 77.5 m north and south sides have no panorama: they carry the west front's band-and-ribbon system (inferred).
+ *
+ * Frame: x east, z south, y up from the 3DBAG ground (-0.87 m NAP), origin = the catalogue's surveyed anchor.
+ */
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './moermanskkade-241-footprints.json';
-import {openTopPrism, upwardRoofPlane} from './house-geometry';
+import {Acc, type C} from './tier-kit';
+import {bar, buildBlocks, rect, type Block, type Face, type FaceDesign, type Op} from './block-massing-kit';
+import type {PlanPoint} from '../../src/canalRecall/landmarks/roofTiers';
 
-/**
- * Moermanskkade 241 (BARTS HQ — Iconic Timber-Diagrid Waterfront Office, Houthavens).
- * Native east/south metres from BAG pand 0363100012240446 (moermanskkade-241-footprints.json).
- */
+/** Levels measured on w03-251 (m above ground). */
+export const BARTS = {under: 4.2, f1: [5.4, 7.5] as [number, number], f2: [8.8, 12.3] as [number, number], top: 13.6, pent: [13.6, 24.4] as [number, number], wing: 0.5};
+const bearingOf = (f: Face) => ((Math.atan2(f.n[0], -f.n[1]) * 180 / Math.PI) + 360) % 360;
+const near = (a: number, b: number, tol = 25) => Math.abs(((a - b + 540) % 360) - 180) < tol;
+
+type G = Op & {grid?: [number, number]};
+const glass = (t0: number, t1: number, y0: number, y1: number, depth: number, grid?: [number, number]): G => ({t0, t1, y0, y1, depth, back: 'glass', rev: 'concrete', grid});
+
+/** A bar closed at its back too (for bars that do not stand on a surface). */
+function shut(acc: Acc, c: C, f: Face, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number) {
+  bar(acc, c, f, t0, t1, y0, y1, o0, o1);
+  rect(acc, c, f, t1, t0, y0, y1, o0);
+}
+
+function grids(acc: Acc, f: Face, kept: Op[]) {
+  for (const o of kept as G[]) {
+    if (!o.grid || o.back !== 'glass') continue;
+    const [pt, py] = o.grid, back = -o.depth, front = back + 0.1;
+    const nt = Math.max(1, Math.round((o.t1 - o.t0) / pt)), ny = Math.max(1, Math.round((o.y1 - o.y0) / py));
+    for (let k = 1; k < nt; k++) { const t = o.t0 + (o.t1 - o.t0) * k / nt; bar(acc, 'frame', f, t - 0.05, t + 0.05, o.y0, o.y1, back, front); }
+    for (let k = 1; k < ny; k++) { const y = o.y0 + (o.y1 - o.y0) * k / ny; bar(acc, 'frame', f, o.t0, o.t1, y - 0.05, y + 0.05, back, front); }
+  }
+}
+
 export function buildMoermanskkade241(_w: number, _d: number, b: BuildingTools) {
-  const {add, box} = b;
-  const ring = source.facadeRing as [number, number][];
+  const acc = new Acc(b);
+  const ring = (source.facadeRing as PlanPoint[]);
 
-  function makeShape(pts: [number, number][]) {
-    return new T.Shape(pts.map(p => new T.Vector2(p[0], p[1])));
-  }
+  // penthouse: the old builder's inset rectangle on the long axis (e1, bearing 341)
+  const e0 = ring[1], e1 = ring[2], L1 = Math.hypot(e1[0] - e0[0], e1[1] - e0[1]);
+  const U: PlanPoint = [(e1[0] - e0[0]) / L1, (e1[1] - e0[1]) / L1], N: PlanPoint = [-U[1], U[0]];
+  const cx = -18.2, cz = 0.6, pw = 62.0, pd = 22.0;
+  const P = (u: number, v: number): PlanPoint => [cx + U[0] * u + N[0] * v, cz + U[1] * u + N[1] * v];
+  const pent: PlanPoint[] = [P(-pw / 2, -pd / 2), P(pw / 2, -pd / 2), P(pw / 2, pd / 2), P(-pw / 2, pd / 2)];
 
-  // ---- 1. Main 3-Storey Pale Architectural Concrete Volume on Exact 9-Vertex BAG Ring (0..15.20 m) ----
-  const baseShape = makeShape(ring);
-  add(openTopPrism(baseShape, 0, 15.20), 'stone');
-  add(upwardRoofPlane(baseShape, 15.20), 'concrete');
+  const blocks: Block[] = [
+    {id: 'main', ring, base: 0, top: BARTS.top},
+    {id: 'pent', ring: pent, base: BARTS.top, top: BARTS.pent[1]},
+  ];
 
-  // Helper to place a true smooth rotated 3D weathered-oak timber beam along an edge (zero stair-stepping, zero z-fight!)
-  function addTimberStrut(
-    pt: (u: number, out?: number) => [number, number],
-    u0: number,
-    y0: number,
-    u1: number,
-    y1: number,
-    out: number,
-    _ang: number,
-  ) {
-    const [x0, z0] = pt(u0, out);
-    const [x1, z1] = pt(u1, out);
-    const p0 = new T.Vector3(x0, y0, z0);
-    const p1 = new T.Vector3(x1, y1, z1);
-    const dir = new T.Vector3().subVectors(p1, p0);
-    const beamLen = dir.length();
-    dir.normalize();
-    // Outward normal of the wall edge (difference between out+1 and out)
-    const [nx0, nz0] = pt(u0, out + 1);
-    const normal = new T.Vector3(nx0 - x0, 0, nz0 - z0).normalize();
-    const side = new T.Vector3().crossVectors(dir, normal).normalize();
-    const geom = new T.BoxGeometry(0.46, beamLen, 0.16);
-    const m = new T.Matrix4().makeBasis(side, dir, normal);
-    geom.applyMatrix4(m);
-    geom.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
-    add(geom, 'ochre');
-  }
-
-  // ---- 2. Facades: Iconic Timber-Diagrid East Waterfront, Colonnaded West Front & Long Ribbon Sides ----
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i];
-    const c = ring[(i + 1) % ring.length];
-    const dx = c[0] - a[0], dz = c[1] - a[1];
-    const len = Math.hypot(dx, dz);
-    if (len < 6.0) continue;
-
-    const ux = dx / len, uz = dz / len;
-    const nx = -uz, nz = ux;
-    const ang = Math.atan2(nx, nz);
-    const pt = (u: number, out = 0): [number, number] => [a[0] + ux * u + nx * out, a[1] + uz * u + nz * out];
-
-    // East waterfront fronts (e4: 11.76 m, e8: 18.53 m -> w05-73 & w04-71): crisp white frame + timber diagrid!
-    if (i === 4 || i === 8) {
-      const margin = 1.0;
-      const span = len - 2 * margin;
-      // Full-height double-storey glazing behind the diagonal timber exoskeleton
-      const [gx, gz] = pt(len / 2, 0.0);
-      box(gx, 0.25, gz, span, 13.45, 0.20, 'glass', ang);
-      // Crisp projecting white architectural concrete outer portal frame (top beam & flanking piers)
-      const [tx, tz] = pt(len / 2, 0.34);
-      box(tx, 13.90, tz, len - 0.10, 1.25, 0.68, 'stone', ang);
-      for (const uSide of [0.48, len - 0.48]) {
-        const [px, pz] = pt(uSide, 0.34);
-        box(px, 0.0, pz, 0.90, 13.85, 0.68, 'stone', ang);
+  const design = (bl: Block, f: Face): FaceDesign | null => {
+    const br = bearingOf(f), L = f.L;
+    if (L < 1.5) return {wall: 'stone', ops: []};
+    if (bl.id === 'pent') {
+      // two glazed storeys; on the west side a full-height glass stair tower in the middle (w03-251)
+      const ops: Op[] = [];
+      const west = near(br, 251);
+      const mid = L / 2, tw = west ? 2.6 : 0;
+      for (const [y0, y1] of [[BARTS.top + 0.5, 18.0], [18.6, BARTS.pent[1] - 0.4]] as [number, number][]) {
+        if (west) { ops.push(glass(0.6, mid - tw - 0.3, y0, y1, 0.25, [1.8, 9])); ops.push(glass(mid + tw + 0.3, L - 0.6, y0, y1, 0.25, [1.8, 9])); }
+        else ops.push(glass(0.6, L - 0.6, y0, y1, 0.25, [1.8, 9]));
       }
-      // Subtle mezzanine floor slab behind timber diagrid
-      const [mx, mz] = pt(len / 2, 0.20);
-      box(mx, 9.20, mz, span, 0.36, 0.16, 'concrete', ang);
-
-      // Iconic criss-crossing diagonal weathered-oak timber exoskeleton!
-      // Forward-leaning (/) struts at +0.34, backward-leaning (\) struts at +0.52 -> 18 cm clear, 0 z-fight!
-      const nDiag = i === 8 ? 3 : 2;
-      const stepU = span / nDiag;
-      for (let d = 0; d < nDiag; d++) {
-        const uL = margin + d * stepU + 0.3;
-        const uR = margin + (d + 1) * stepU - 0.3;
-        addTimberStrut(pt, uL, 0.50, uR, 13.50, 0.34, ang);
-        addTimberStrut(pt, uR, 0.50, uL, 13.50, 0.52, ang);
-      }
-
-      // Warm timber-framed entrance portal on e4 (w05-73 BARTS entry; glass front +0.52 -> 10 cm clear of frame +0.42!)
-      if (i === 4) {
-        const [ex, ez] = pt(len * 0.42, 0.28);
-        box(ex, 0.05, ez, 2.90, 3.60, 0.28, 'ochre', ang);
-        const [egx, egz] = pt(len * 0.42, 0.47);
-        box(egx, 0.10, egz, 2.20, 3.15, 0.10, 'glass', ang);
-      }
-      continue;
+      if (west) ops.push(glass(mid - tw, mid + tw, BARTS.top + 0.2, BARTS.pent[1] - 0.2, 0.25, [1.3, 1.6]));
+      return {wall: 'concrete', ops, extra: (a, ff, kept) => { grids(a, ff, kept); }};
     }
-
-    // West street front (e2: 34.47 m -> w03-251) & long N/S office walls (e1, e3: 77.5 m)
-    const margin = 1.2;
-    const span = len - 2 * margin;
-    const isWest = i === 2;
-
-    // Ground floor: recessed colonnade & piers on west front, glazing bays on long sides
-    const gBays = isWest ? 5 : 12;
-    const gBayW = span / gBays;
-    for (let k = 0; k < gBays; k++) {
-      const u = margin + (k + 0.5) * gBayW;
-      const [gx, gz] = pt(u, 0.0);
-      box(gx, 0.15, gz, gBayW - 0.70, 4.25, 0.20, 'glass', ang);
+    if (near(br, 72) && L <= 6) return {wall: 'stone', ops: [glass(0.5, L - 0.5, 0.25, 12.5, 0.3, [1.1, 1.4])], extra: grids};
+    if (near(br, 72) && L > 6) {
+      // east waterfront ends: full-height glazing behind the oak diagrid (w04-71, w05-73)
+      // a curtain wall: the glass is the wall here, mullions on a 3.27 m pitch, transoms, the mezzanine slab edge at 9.0-9.4 m
+      return {wall: 'glass', ops: [], extra: (a, ff) => {
+        const n = Math.max(1, Math.round(ff.L / 3.27));
+        for (let k = 0; k <= n; k++) { const t = Math.min(ff.L - 0.35, Math.max(0.35, k * ff.L / n)); bar(a, 'slate', ff, t - 0.06, t + 0.06, 0, BARTS.top, 0, 0.12); }
+        for (const y of [0.25, 4.6, 13.0]) bar(a, 'slate', ff, 0, ff.L, y - 0.05, y + 0.05, 0, 0.1);
+        bar(a, 'concrete', ff, 0, ff.L, 9.0, 9.4, 0, 0.14);
+      }};
     }
-    for (let k = 0; k <= gBays; k++) {
-      const u = margin + k * gBayW;
-      const [px, pz] = pt(u, 0.30);
-      box(px, 0.0, pz, 0.58, 4.65, 0.40, 'stone', ang);
-    }
+    if (L < 6) return {wall: 'stone', ops: []};
+    // west front (measured) and the long sides (inferred): undercroft, two ribbons, bands
+    const west = near(br, 251);
+    const ops: Op[] = [
+      {t0: 0.9, t1: L - 0.9, y0: 0, y1: BARTS.under, depth: 2.5, back: 'concrete', rev: 'stone'},
+      glass(0.9, L - 0.9, BARTS.f1[0], BARTS.f1[1], 1.5, [1.82, 3]),
+      glass(0.9, L - 0.9, BARTS.f2[0], BARTS.f2[1], 0.25, [1.82, 3.5]),
+    ];
+    return {wall: 'stone', ops, extra: (a, ff) => {
+      grids(a, ff, ops.filter(o => o.back === 'glass'));
+      // undercroft piers at the face, about every 11 m (w03-251: at 1.9, 14.2, 22.8 and 32.7 m on the west front)
+      const np = Math.max(2, Math.round((ff.L - 1.8) / 11) + 1);
+      const piers = west ? [1.9, 14.2, 22.8, 32.7] : Array.from({length: np}, (_, k) => 1.5 + k * (ff.L - 3) / (np - 1));
+      for (const t of piers) bar(a, 'stone', ff, t - 0.45, t + 0.45, 0, BARTS.under, -2.5, -0.3);
+      // dock doors and the glazed entrance on the undercroft's back wall
+      const docks = west ? [8.3, 10.8, 23.5, 25.9] : piers.slice(0, -1).map((p, k) => (p + piers[k + 1]) / 2);
+      for (const t of docks) { rect(a, 'dark', ff, t - 1.05, t + 1.05, 1.3, 3.4, -2.38); bar(a, 'frame', ff, t - 1.25, t + 1.25, 0, 1.3, -2.5, -2.2); bar(a, 'frame', ff, t - 1.15, t - 1.05, 1.3, 3.4, -2.5, -2.28); bar(a, 'frame', ff, t + 1.05, t + 1.15, 1.3, 3.4, -2.5, -2.28); }
+      if (west) { rect(a, 'glass', ff, 17.8, 22.0, 0.05, 3.9, -2.38); for (let t = 17.85; t < 22.1; t += 0.7) bar(a, 'frame', ff, t - 0.05, t + 0.05, 0.05, 3.9, -2.5, -2.28); bar(a, 'frame', ff, 17.8, 22.0, 3.9, 4.0, -2.5, -2.28); }
+      // first-floor balcony rail (handrail and a bottom rail) and the roof-terrace rail
+      // (posts stand on the balcony floor, the handrail spans the recess from reveal to reveal)
+      shut(a, 'frame', ff, 0.9, ff.L - 0.9, BARTS.f1[0] + 1.0, BARTS.f1[0] + 1.06, -0.15, -0.05);
+      for (let t = 1.5; t < ff.L - 1; t += 1.82) shut(a, 'frame', ff, t - 0.03, t + 0.03, BARTS.f1[0], BARTS.f1[0] + 1.0, -0.13, -0.07);
+      // the slab bands' drip joints
+      for (const y of [BARTS.f1[0] - 0.05, BARTS.f2[0] - 0.05, BARTS.f2[1] + 0.6]) bar(a, 'concrete', ff, 0, ff.L, y - 0.03, y + 0.03, 0, 0.1);
+    }};
+  };
+  buildBlocks(b, acc, blocks, design, 'concrete', 'stone');
 
-    // Two upper pale-concrete horizontal ribbon office storeys (e2 has 7 symmetrical bays matching elevations.json)
-    const bays = isWest ? 7 : 15;
-    const bayW = span / bays;
-    for (let fl = 0; fl < 2; fl++) {
-      const y0 = 5.55 + fl * 4.60;
-      const winH = 3.15;
-      for (let k = 0; k < bays; k++) {
-        const u = margin + (k + 0.5) * bayW;
-        const [gx, gz] = pt(u, 0.0);
-        box(gx, y0, gz, bayW - 0.46, winH, 0.20, 'glass', ang);
-      }
-      // Slim dark vertical mullions (+0.22, clear of glass +0.10)
-      for (let m = 0; m <= bays; m++) {
-        const u = margin + m * bayW;
-        const [mx, mz] = pt(u, 0.22);
-        box(mx, y0, mz, 0.10, winH, 0.10, 'frame', ang);
-      }
-      // Crisp projecting pale-concrete floor-slab ledge (+0.42 proud)
-      const [lx, lz] = pt(len / 2, 0.24);
-      box(lx, y0 - 0.72, lz, len - 0.15, 0.56, 0.46, 'stone', ang);
-    }
-    // Main roof fascia ledge (y = 14.35..15.10)
-    const [rx, rz] = pt(len / 2, 0.26);
-    box(rx, 14.35, rz, len - 0.10, 0.72, 0.52, 'stone', ang);
-  }
-
-  // ---- 3. Set-Back Glazed Penthouse (15.20..21.40 m) & Soaring Cantilevered White Roof Wing (21.40..22.25 m) ----
+  // roof wing over the penthouse (top at 3DBAG's roof max, 25.2 m), oversailing it 5.5 m on the long sides and 4 m at the ends (w03-251: the wing spans nearly the whole west front)
   {
-    const a = ring[1], c = ring[2]; // e1 (77.53 m, 341.4 deg)
-    const dx = c[0] - a[0], dz = c[1] - a[1], len = Math.hypot(dx, dz);
-    const ux = dx / len, uz = dz / len;
-    const nx = -uz, nz = ux;
-    const ang = Math.atan2(nx, nz);
-
-    // Center of main rectangular footprint
-    const cx = -18.2, cz = 0.6;
-    const pw = 62.0, pd = 22.0;
-    box(cx, 15.20, cz, pw, 6.20, pd, 'concrete', ang);
-    // Wraparound penthouse glazing on all 4 sides
-    const off = (u: number, v: number): [number, number] => [cx + ux * u + nx * v, cz + uz * u + nz * v];
-    for (const s of [-1, 1]) {
-      const [gx, gz] = off(0, s * (pd / 2));
-      box(gx, 16.00, gz, pw - 2.4, 4.40, 0.20, 'glass', ang);
-      const [gx2, gz2] = off(s * (pw / 2), 0);
-      box(gx2, 16.00, gz2, pd - 2.4, 4.40, 0.20, 'glass', ang + Math.PI / 2);
-    }
-    // Iconic thin cantilevered white roof wing overhanging the penthouse terrace on all 4 sides
-    box(cx, 21.40, cz, pw + 6.4, 0.85, pd + 6.2, 'stone', ang);
-    // Low rooftop mechanical core
-    box(cx, 22.25, cz, 14.0, 1.85, 8.5, 'slate', ang);
+    const ang = Math.atan2(N[0], N[1]);
+    b.box(cx, BARTS.pent[1], cz, pw + 8.0, BARTS.wing, pd + 11.0, 'stone', ang);
   }
+
+  // oak diagrid and white portal frames on the east waterfront ends (edges 4 and 8 of the BAG ring)
+  for (const i of [4, 8]) {
+    const a = ring[i], c = ring[(i + 1) % ring.length];
+    const dx = c[0] - a[0], dz = c[1] - a[1], len = Math.hypot(dx, dz);
+    const ux = dx / len, uz = dz / len, nx = -uz, nz = ux, ang = Math.atan2(nx, nz);
+    const pt = (u: number, out = 0): [number, number] => [a[0] + ux * u + nx * out, a[1] + uz * u + nz * out];
+    const [tx, tz] = pt(len / 2, 0.34);
+    b.box(tx, BARTS.top - 1.15, tz, len - 0.1, 1.15, 0.68, 'stone', ang);
+    for (const s of [0.48, len - 0.48]) { const [px, pz] = pt(s, 0.34); b.box(px, 0, pz, 0.9, BARTS.top - 1.15, 0.68, 'stone', ang); }
+    const strut = (u0: number, y0: number, u1: number, y1: number, out: number) => {
+      const [x0, z0] = pt(u0, out), [x1, z1] = pt(u1, out);
+      const p0 = new T.Vector3(x0, y0, z0), p1 = new T.Vector3(x1, y1, z1), dir = new T.Vector3().subVectors(p1, p0), bl = dir.length();
+      dir.normalize();
+      const normal = new T.Vector3(nx, 0, nz), side = new T.Vector3().crossVectors(dir, normal).normalize();
+      const g = new T.BoxGeometry(0.46, bl, 0.16).applyMatrix4(new T.Matrix4().makeBasis(side, dir, normal)).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+      b.add(g, 'ochre');
+    };
+    const margin = 1.0, span = len - 2 * margin, nDiag = i === 8 ? 4 : 3, step = span / nDiag;
+    for (let d = 0; d < nDiag; d++) {
+      const uL = margin + d * step + 0.3, uR = margin + (d + 1) * step - 0.3;
+      strut(uL, 0.5, uR, BARTS.top - 1.2, 0.34);
+      strut(uR, 0.5, uL, BARTS.top - 1.2, 0.52);
+    }
+    if (i === 4) {
+      const [ex, ez] = pt(4.68, 0.28);
+      b.box(ex, 0.05, ez, 2.2, 3.6, 0.28, 'ochre', ang);
+      const [egx, egz] = pt(4.68, 0.47);
+      b.box(egx, 0.1, egz, 1.6, 3.15, 0.1, 'frame', ang);
+    }
+  }
+  acc.flush();
 }
