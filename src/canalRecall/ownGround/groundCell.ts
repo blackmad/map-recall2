@@ -59,6 +59,7 @@ import { levelAt as railLevelAt, PLATFORM_EDGE_M, platformTest, PROFILE_PAD_M, r
 import { streetHalfWidth, underTest } from './railBridge.js';
 import { underpassSpans, type RailSpan } from './railSpans.js';
 import { CROSSINGS, crossingIndex } from './crossings.js';
+import { sealTJunctions } from './tjSeal.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
 import type { DeckSurface, GroundSurface, Vec2 } from './surface.js';
@@ -148,6 +149,8 @@ export interface CellInput {
   coveredTopTone?: boolean;
   /** Streets under a way deck's hole ranges drape on the relief (surface.ts streetHeight, lane F1b 2026-11-14, Lelylaan 07ec0473); default on, off: `?holeStreets=0`. */
   holeStreets?: boolean;
+  /** `?dryWayDecks=registered` (lane viaduct-draw 2026-12-17): each ground surface layer's T-junctions sealed after the build (tjSeal.ts); absent: as before. */
+  tjSeal?: boolean;
   flatDecks: readonly Vec2[][];
   /** The flat footprints of the cell and its neighbours (bridgeGaps: deck polygons are drawn on them). */
   flatDecksAround?: readonly Vec2[][];
@@ -1056,6 +1059,9 @@ export function buildCell(input: CellInput): BuiltCell {
     if (clipCuts.length && !NO_PORTAL_CLIP.has(layer)) m = clipMeshAtCuts(m, clipCuts, landZ, CUT_CHANNEL[layer] !== 0, portalClip, clipOpts);
     // The kerb material is vertex-coloured (roadSurfaces KERB_SHADOW_M): a kerb mesh without colours (OSM bands only) is white.
     if (VERTEX_TINTED.has(layer) && !m.colors) m = { ...m, colors: new Array(m.positions.length).fill(1) };
+    // tjSeal (registered decks): the polygons' drapes share their borders' split points (not with tracing: the per-triangle
+    // sources follow the unsealed lists).
+    if (input.tjSeal && !tracing && SEALED_LAYERS.has(layer)) m = sealTJunctions(m);
     const p = packMesh(m);
     packed[layer] = p;
     if (tracing) sources[layer] = triangleSources(list, from[layer] ?? []);
@@ -1097,6 +1103,9 @@ export const PARK_RANK: Partial<Record<GroundLayer, number>> = { lawn: 1.2, gard
 /** Polygon-offset rank of coplanar layers (gameGround.ts OFFSET): later wins a tie. */
 /** An OSM green fill with no road polygon within this of its outline is a courtyard (drawn as `garden`). */
 export const COURTYARD_ROAD_M = 3;
+/** The layers tjSeal seals: the ground surfaces (groundAudit.ts SURFACE_RANK) less the land grid, the rail bed and the deck top. */
+const SEALED_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['bare', 'sand', 'garden', 'shrub', 'bark', 'bed', 'lawn', 'park', 'wood', 'parkGravel', 'parkPath', 'square', 'parking', 'gravel', 'paving', 'klinker', 'brick', 'asphalt', 'cycle', 'turf', 'clay']);
+
 export const DRAW_RANK: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, paint: 4, tram: 5, ballast: 3, track: 3, turf: 3.5, clay: 3.5 };
 /** Mask channel that cuts a layer (gameGround.ts CUT): 0 = R (water), 1 = G (water minus decks). */
 export const CUT_CHANNEL: Partial<Record<GroundLayer, 0 | 1>> = { land: 0, park: 0, garden: 0, wood: 0, square: 0, parking: 0, lawn: 0, bed: 0, shrub: 0, bark: 0, sand: 0, parkGravel: 0, parkPath: 0, pond: 0, bare: 0, turf: 1, clay: 1, asphalt: 1, klinker: 1, brick: 1, cycle: 1, paving: 1, gravel: 1, kerb: 1, paint: 1, tram: 1, bollard: 1 };

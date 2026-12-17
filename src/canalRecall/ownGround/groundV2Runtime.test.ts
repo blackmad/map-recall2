@@ -93,7 +93,7 @@ test('floor caps: the Piet Kranenbergpad A10 deck lowers the relief to the recor
   const project = (p: [number, number]) => toLocal(p[0], p[1]);
   const [x, y] = project([4.85333, 52.33849]);
   const rect: Rect = [x - 50, y - 50, x + 50, y + 50];
-  const caps = floorCapsNear(CROSSINGS, project, 1.37, rect, 2).filter(c => c.id === 'piet-kranenbergpad-a10-south-abutment');
+  const caps = floorCapsNear(CROSSINGS, project, 1.37, rect, 2).filter(c => c.id === 'piet-kranenbergpad-a10-south-abutment' && !c.level); // the deck rings (its streetsUnder polygons come first, at their own levels)
   assert.ok(caps.length >= 1);
   const z = 0.62 - 1.37;
   assert.ok(Math.abs(caps[0].z - z) < 1e-9);

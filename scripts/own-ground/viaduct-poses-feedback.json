@@ -1,0 +1,37 @@
+{
+ "haarlemmer-houttuinen-rail-viaduct": [
+  52.38255,
+  4.8895,
+  90
+ ],
+ "tussen-de-bogen-viaduct": [
+  52.38487,
+  4.88572,
+  90
+ ],
+ "a10-west-jan-van-galenstraat": [
+  52.37237,
+  4.84251,
+  0
+ ],
+ "jan-van-galenstraat-ring-rail-edges": [
+  52.37313,
+  4.83341,
+  90
+ ],
+ "spaarndammerbuurt-rail-bridge": [
+  52.38874,
+  4.85012,
+  90
+ ],
+ "overschiestraat-underpass": [
+  52.34334,
+  4.84109,
+  0
+ ],
+ "a10-changiweg-over-rail": [
+  52.38927,
+  4.84428,
+  0
+ ]
+}
