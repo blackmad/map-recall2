@@ -25,6 +25,16 @@ export const GROUND_V2_PLACES: readonly GroundV2Place[] = [
   { id: 'kranenbergpad-a10-abutment', label: 'Piet Kranenbergpad under the A10 north carriageway: deck and abutments (G3 register)', at: [4.8533, 52.33825], cell: '-4_-4', bearing: 0 },
 ];
 
+/**
+ * Two more places from the 2026-12-17 frames (lane ground-v2-reland-20261217), framed and measured beside the ten but
+ * not audit places: the Oosterdok tunnel trench by the Prins Hendrikkade (G2b's raised OSM square fills in 0_0) and the
+ * Haarlemmer Houttuinen viaduct ramp (-1_1).
+ */
+export const GROUND_V2_EXTRA_PLACES: readonly GroundV2Place[] = [
+  { id: 'oosterdok-raised-fill', label: 'Oosterdok / Prins Hendrikkade: the tunnel trench and the raised square fills', at: [4.91055, 52.3714], cell: '0_0', bearing: 300 },
+  { id: 'haarlemmer-houttuinen-viaduct', label: 'Haarlemmer Houttuinen: the viaduct ramp and its wall foot', at: [4.889, 52.3825], cell: '-1_1', bearing: 60 },
+];
+
 /** The seam pin (typed check): a G0 cell and its east neighbour. */
 export const GROUND_V2_SEAM_PIN = { a: '-4_-3', b: '-3_-3' } as const;
 

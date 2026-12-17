@@ -138,7 +138,81 @@ test('G2b: bakedSurface skips only surface passes; every overlay layer is byte-i
     assert.ok(same(m, (skip.layers as Record<string, PackedMesh>)[layer]), `${layer} differs`);
   }
   assert.ok(overlays >= 4);
-  // No land grid, OSM area fill or pocket triangle is built.
-  for (const [layer, src] of Object.entries(skip.sources ?? {})) for (const c of src) assert.ok(!['osmArea', 'pocket'].includes(sourceOfCode(c) as string) || layer === 'park', `${layer}: ${sourceOfCode(c)}`);
+  // No pocket triangle is built, and OSM area fill only along the cell's edge: the overhang a worker-built
+  // neighbour leaves to this cell (the loader keeps only its part past the edge).
+  const [x0, y0, x1, y1] = store.cellRect('-1_1'), EDGE_M = 8;
+  for (const [layer, src] of Object.entries(skip.sources ?? {})) {
+    const m = (skip.layers as Record<string, PackedMesh>)[layer], p = m.positions;
+    src.forEach((c, t) => {
+      const from = sourceOfCode(c) as string;
+      if (layer === 'park' || !['osmArea', 'pocket'].includes(from)) return;
+      assert.notEqual(from, 'pocket', `${layer}: pocket`);
+      const [a, b, d] = [0, 1, 2].map(k => m.indices[3 * t + k] * 3);
+      const mx = (p[a] + p[b] + p[d]) / 3, my = (p[a + 1] + p[b + 1] + p[d + 1]) / 3;
+      assert.ok(Math.min(mx - x0, x1 - mx, my - y0, y1 - my) < EDGE_M, `${layer}: ${from} at ${mx.toFixed(1)},${my.toFixed(1)}, inside the cell`);
+    });
+  }
   assert.ok((skip.stats.triangles) < full.stats.triangles);
+});
+
+test('own zone: the worker keeps its surface where its heights leave the relief the bake stood on (frames 2026-12-17)', async () => {
+  const { v2OwnZone, groundV2Keep, rasterAt } = await import('./groundV2Keep');
+  // A flat relief at 3 m and a floor cap (the register's street level, 0 m) over 40..60 × 40..60: the bake is capped
+  // there, the worker (no registered decks) is not, so the cap ring is the worker's own.
+  const surface = { relief: () => 3, height: () => 3, streetHeight: () => 3, ground: () => 3, cutFloor: () => NaN } as unknown as Parameters<typeof v2OwnZone>[0]['surface'];
+  const input = { rect, surface, decks: [], cuts: [], project: (p: [number, number]) => [p[0] * 1e6, p[1] * 1e6] as [number, number] };
+  assert.equal(v2OwnZone(input), null, 'no deck, cut or cap: nothing is the worker\'s own');
+  const cap = { id: 'c', ring: [[40, 40], [60, 40], [60, 60], [40, 60]] as [number, number][], box: [40, 40, 60, 60] as Rect, z: 0 };
+  const zone = v2OwnZone(input, [cap])!;
+  assert.ok(zone && rasterAt(zone, 50, 50) && rasterAt(zone, 39, 50), 'the ring, grown');
+  assert.ok(!rasterAt(zone, 10, 10) && !rasterAt(zone, 70, 50));
+  // The baked square's two triangles both reach the ring: neither is drawn, and every worker triangle they covered stays.
+  await MeshoptDecoder.ready;
+  const dec = decodeGrd2(encodeGrd2(baked(), MeshoptEncoder), MeshoptDecoder), keep = groundV2Keep(dec, rect, zone);
+  assert.equal(keep.dropped, 2);
+  const r = applyGroundV2(built(), dec, MeshoptDecoder, frame, rect, keep);
+  assert.equal(r.used, true); assert.equal(r.bakedDropped, 2); assert.equal(r.triangles, 0);
+  assert.equal(r.cell.layers.land!.indices.length, 6, 'the worker land stays where the baked triangles were dropped');
+  assert.equal(r.own, 0, 'nothing baked is left over it: it stays uncovered');
+});
+
+test('own zone: a baked triangle clear of the zone is drawn, the worker triangle under it dropped', async () => {
+  const { groundV2Keep } = await import('./groundV2Keep');
+  await MeshoptDecoder.ready;
+  // Four baked triangles (the square cut at its centre); a zone in the lower-left corner only.
+  const c = baked();
+  c.u = Uint16Array.from([0, GRID_Q, GRID_Q, 0, GRID_Q / 2]); c.v = Uint16Array.from([0, 0, GRID_Q, GRID_Q, GRID_Q / 2]); c.zMm = Int32Array.from([1000, 1000, 1000, 1000, 1000]);
+  c.oct = Int8Array.from([...c.oct, c.oct[0], c.oct[1]]);
+  c.indices = Uint32Array.from([0, 1, 4, 1, 2, 4, 2, 3, 4, 3, 0, 4]); c.groups = [{ layer: 'asphalt', kind: 0, tile: 0, first: 0, count: 4 }];
+  const dec = decodeGrd2(encodeGrd2(c, MeshoptEncoder), MeshoptDecoder);
+  const zone = { x0: 0, y0: 0, res: 1, nx: 100, ny: 100, bits: new Uint8Array(100 * 100) };
+  for (let j = 0; j < 4; j++) for (let i = 45; i < 55; i++) zone.bits[j * 100 + i] = 1; // along the south edge's middle: the south triangle only
+  const keep = groundV2Keep(dec, rect, zone);
+  assert.equal(keep.dropped, 1);
+  const cell = built();
+  cell.layers.land = quad(70, 40, 80, 60, 1); // under the east baked triangle, clear of the zone
+  const r = applyGroundV2(cell, dec, MeshoptDecoder, frame, rect, keep);
+  assert.equal(r.triangles, 3); assert.equal(r.cell.layers.land, undefined);
+});
+
+test('outsideRect: a dropped worker triangle keeps its part past the cell edge (the phone Overschiestraat teeth)', async () => {
+  const { outsideRect } = await import('./groundV2Loader');
+  const area = (p: number[], pieces: ReturnType<typeof outsideRect>) => pieces.reduce((s, t) => {
+    const pt = (w: (typeof t)[number]) => [0, 1].map(k => w[3] * p[3 * w[0] + k] + w[4] * p[3 * w[1] + k] + w[5] * p[3 * w[2] + k]);
+    const [a, b, c] = t.map(pt);
+    return s + Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2;
+  }, 0);
+  const p = [90, 10, 0, 110, 10, 0, 90, 30, 0]; // a right triangle of 200 m² across the east edge (x = 100)
+  assert.equal(outsideRect([10, 10, 0, 20, 10, 0, 10, 20, 0], 0, 1, 2, [0, 0, 100, 100]).length, 0, 'inside: nothing');
+  assert.ok(Math.abs(area(p, outsideRect(p, 0, 1, 2, [0, 0, 100, 100])) - 50) < 1e-9, 'the 50 m² past x = 100');
+  const q = [95, 95, 0, 105, 95, 0, 95, 105, 0]; // over the north-east corner: 50 m², the 25 m² square 95..100 inside
+  assert.ok(Math.abs(area(q, outsideRect(q, 0, 1, 2, [0, 0, 100, 100])) - 25) < 1e-9, 'east, and north between: no overlap');
+  // The loader appends them: a land triangle across the edge under a baked cover keeps only its outer part.
+  await MeshoptDecoder.ready;
+  const cell = built();
+  cell.layers.land = { positions: Float32Array.from(p.map((v, i) => i % 3 === 2 ? 1 : v)), normals: new Float32Array(9), uvs: new Float32Array(6), indices: Uint32Array.from([0, 1, 2]) };
+  const r = applyGroundV2(cell, encodeGrd2(baked(), MeshoptEncoder), MeshoptDecoder, frame, rect);
+  const land = r.cell.layers.land!;
+  assert.ok(land.indices.length >= 3 && [...land.indices].every(i => i >= 3), 'only the new vertices past the edge are drawn');
+  for (const i of land.indices) assert.ok(land.positions[3 * i] >= 100 - 1e-4);
 });
