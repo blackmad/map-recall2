@@ -1471,6 +1471,607 @@
    "census": "road:w722734399",
    "verdict": "confirmed",
    "notes": "SPOT agrees: Nieuwe Haagseweg (A10 West) on a deck over the quay path beside the water (panoramas 000113 and 000116 on the deck)."
+  },
+  {
+   "census": "road:w7368925",
+   "verdict": "confirmed",
+   "notes": "A slip road on a deck over the motorway at the interchange (panorama 01302 under the deck: columns, the motorway beneath). The clearance of 1.47 comes from a ramp polygon under the deck's edge; the carriageway under it has about 5 m."
+  },
+  {
+   "census": "road:w1093655879",
+   "verdict": "rejected",
+   "notes": "Science Park: an upper walkway along the student container housing (panoramas 000733 and 000730). Part of the building."
+  },
+  {
+   "census": "road:w1093649134",
+   "verdict": "rejected",
+   "notes": "Science Park: the outside stairs and walkway of the container housing (panoramas 000754 and 000751). Part of the building."
+  },
+  {
+   "census": "road:w1013196983",
+   "verdict": "rejected",
+   "notes": "A footway on a building's ramp and gallery (panoramas Track04 and Track45 under the gallery). Part of the building."
+  },
+  {
+   "census": "road:w1359663067",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Zuid (A10) on a deck over the street beside the rail yard and the quay road (panorama 00072 under the deck: beams, a graffiti wall). Kept pieces 1 and 2 over land; piece 3 is the span over the water.",
+   "keep": [
+    1,
+    2
+   ]
+  },
+  {
+   "census": "road:w1152292383",
+   "verdict": "rejected",
+   "notes": "Jachthavenweg: a bridge over the marina's entrance (panorama 01206 on the path beside it). A water crossing."
+  },
+  {
+   "census": "road:w7368927",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Zuid (A10) on a deck over the slip road and cycle path at the interchange (panorama 07516 on the deck). The saddle of 0.59 comes from the slip road climbing under the deck's edge; check:viaducts measures it on the drawn ground."
+  },
+  {
+   "census": "road:w1375575557",
+   "verdict": "held",
+   "notes": "Ringweg-Oost slip roads curving over the canal and the motorway at the interchange (panorama 19849 on the deck). Piece 1's saddle of 7.64 and road-on-deck of 0.57 come from the stacked ramps. Held for a hand pass."
+  },
+  {
+   "census": "road:w32264748",
+   "verdict": "held",
+   "notes": "Stellingweg over a footpath through its embankment beside the pond (panorama 00386 on the road, railing on the deck). Deck 3.05 over the path at -0.62. Embankment-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w1093642675",
+   "verdict": "rejected",
+   "notes": "Science Park: the gallery of the student container housing (panoramas 000769 and 000772). Part of the building."
+  },
+  {
+   "census": "road:w45976554",
+   "verdict": "rejected",
+   "notes": "Buitenveldertselaan over a ditch with a bank path (panorama 00488 on the road). A canal-type bridge."
+  },
+  {
+   "census": "road:w863745097",
+   "verdict": "rejected",
+   "notes": "A service way at the harbour tank farm's jetty (panoramas 001263 and 001301 from the water). No public crossing."
+  },
+  {
+   "census": "rail:-3_-5@-2119,-4519",
+   "verdict": "rejected",
+   "notes": "The tram on Buitenveldertselaan over a ditch (panorama 01096: railing over the water). A canal-type bridge."
+  },
+  {
+   "census": "road:w1475587752",
+   "verdict": "rejected",
+   "notes": "A footway along a sports hall's raised gallery (panorama 00031 under it). Part of the building."
+  },
+  {
+   "census": "road:w37521042",
+   "verdict": "confirmed",
+   "notes": "Cornelis Lelylaan on a deck over a cross street (panorama 00160 under the beams: the lit passage). The end-step of 3.79 is a misread approach; check:viaducts measures the drawn ends."
+  },
+  {
+   "census": "road:w46274796",
+   "verdict": "rejected",
+   "notes": "Buitenveldertselaan, the other carriageway over the same ditch (panorama 00138). A canal-type bridge."
+  },
+  {
+   "census": "road:w28389849",
+   "verdict": "held",
+   "notes": "Stellingweg over a footpath through its embankment (panorama 01027 on the road: blue railing on the deck). Embankment-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w864097389",
+   "verdict": "rejected",
+   "notes": "A service way in the harbour tank farm. No public crossing."
+  },
+  {
+   "census": "road:w397367734",
+   "verdict": "confirmed",
+   "notes": "Nieuwe Haagseweg slip road on a deck over the motorway and the path below (panorama 000238 on the deck). The twin of auto-nieuwe-haagseweg-3972-3471. The saddle of 2.56 comes from the motorway and the path lying at different levels under the deck; check:viaducts measures it."
+  },
+  {
+   "census": "road:w864107211",
+   "verdict": "rejected",
+   "notes": "A service way in the same tank farm. No public crossing."
+  },
+  {
+   "census": "road:w474659925",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Noord (A10) on a deck over the road and cycle path between the ponds (panorama 00584 under the deck: columns, rocks on the slope). The clearance of 2.27 comes from a polygon on the embankment slope under the deck's edge; the road has over 4 m."
+  },
+  {
+   "census": "road:w7047734",
+   "verdict": "confirmed",
+   "notes": "A10 carriageway on a deck over the slip road and cycle path (panorama 05180 on the deck). The clearance of 2.46 comes from a slope polygon at the deck's edge."
+  },
+  {
+   "census": "road:w7047732",
+   "verdict": "confirmed",
+   "notes": "A10 carriageway on columns over the path (panorama 05668 under the deck). The clearance of 0.2 comes from a ramp polygon under the deck's edge; the path has over 5 m."
+  },
+  {
+   "census": "road:w7376541",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Noord (A10), the other carriageway over the same road and path (panorama 00037 on the deck). The clearance failures come from slope polygons at the edges."
+  },
+  {
+   "census": "road:w139347139",
+   "verdict": "confirmed",
+   "notes": "A10 carriageway on columns over the path at the interchange (panorama 05671 under the deck). The clearance of 1.08 comes from a slope polygon under the deck's edge."
+  },
+  {
+   "census": "road:w626899357",
+   "verdict": "rejected",
+   "notes": "A footway at the hockey stadium's stand (panorama 004073). Part of the stadium, no BGT deck."
+  },
+  {
+   "census": "rail:-4_-4@-3996,-3519",
+   "verdict": "confirmed",
+   "notes": "Metro deck over the slip road (panoramas 001449 and 000672 under and beside it). Saddle 0.18: inside the 0.15-0.25 band."
+  },
+  {
+   "census": "road:w7044784",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Oost (A10) on columns over the canal-side path (panorama 00596 under the deck, the water beyond). Both pieces kept; piece 2's saddle is 0.27."
+  },
+  {
+   "census": "rail:-5_-4@-4030,-3557",
+   "verdict": "confirmed",
+   "notes": "Rail deck over the motorway slip road (panoramas 000603 and 000656 beside and under it). Both pieces kept; their saddles of 0.4 and 0.52 come from the road's embankment slopes under the deck."
+  },
+  {
+   "census": "road:w7044782",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Oost (A10) on a high deck over the street, the cycle path and the water (panorama 02490 under the deck: columns, a fence). The saddle of 0.53 comes from the street and the bank lying at different levels."
+  },
+  {
+   "census": "road:w216288567",
+   "verdict": "rejected",
+   "notes": "A footway at a small bridge over a ditch by the river (panorama 02451: red railing over the water). A water crossing."
+  },
+  {
+   "census": "road:w7041280",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Noord (A10) on a deck over the road and cycle paths (panorama 00412 under the deck). Both pieces kept; piece 1's saddle is 0.26."
+  },
+  {
+   "census": "road:w1102167083",
+   "verdict": "held",
+   "notes": "Cornelis Lelylaan over a park path through its embankment (panorama 00018 on the road: blue railing on the deck). Clearance 2.44. Embankment-underpass class: a game.covered candidate, with the tram and the other carriageway."
+  },
+  {
+   "census": "rail:-6_-2@-5526,-1360",
+   "verdict": "held",
+   "notes": "The tram on Cornelis Lelylaan over the same park path (panorama 00305 by the track). Piece 1 has no rail axis; piece 2 is the water span. Embankment-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w1102167077",
+   "verdict": "held",
+   "notes": "Cornelis Lelylaan, the other carriageway over the same park path (panorama 00699: blue railing). Embankment-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w37745689",
+   "verdict": "rejected",
+   "notes": "A cycleway over a ditch (panorama 01969: white railing over the water). A water crossing."
+  },
+  {
+   "census": "road:w1376740187",
+   "verdict": "confirmed",
+   "notes": "A motorway slip road on a deck over the roundabout road and cycle paths (panorama 05586 on the deck). The clearance of 2.1 comes from a slope polygon at the deck's edge."
+  },
+  {
+   "census": "road:w139156018",
+   "verdict": "confirmed",
+   "notes": "Gooiseweg slip road on a deck over the cycle path under the interchange (panorama 00764 under it: the cobbled slope). Kept piece 1; piece 2 is the water span.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "rail:-5_-4@-4218,-3455",
+   "verdict": "confirmed",
+   "notes": "Metro on a long skew deck over the motorway (panorama 000290 beside it). The saddle of 0.31 comes from the motorway's verges under the deck."
+  },
+  {
+   "census": "road:w7381724",
+   "verdict": "confirmed",
+   "notes": "Nieuwe Haagseweg on a deck over the cycle path beside the rail (panoramas 000606 and 000609 on the deck). The clearance of 0.32 comes from the embankment polygon under the deck's edge; check:viaducts measures it."
+  },
+  {
+   "census": "road:w863278640",
+   "verdict": "rejected",
+   "notes": "A service way in the sewage works. No public crossing."
+  },
+  {
+   "census": "road:w37553321",
+   "verdict": "held",
+   "notes": "Christoffel Plantijngracht: a small deck in the park woods (panorama 00490 on the park path). The deck reads 7 m above the ground under it, and the end-step of 7.87 points to a misread; what passes under is not clear from the sheet. Held for a hand look."
+  },
+  {
+   "census": "road:w863278649",
+   "verdict": "rejected",
+   "notes": "A service way in the same sewage works. No public crossing."
+  },
+  {
+   "census": "road:w1080012518",
+   "verdict": "confirmed",
+   "notes": "Radioweg: a cycle bridge over the A10 Oost (panorama 00241 on the bridge). Saddle 0.25 (the top of the 0.15-0.25 band); grade-sides 1.77 from the long ramps."
+  },
+  {
+   "census": "rail:-6_2@-5520,2167",
+   "verdict": "confirmed",
+   "notes": "A wide rail deck over the street and cycle path (panorama 03767 under it: the graffiti wall, the cobbled slope). The end-step of 2.64 is checked under the drawn ground by check:viaducts."
+  },
+  {
+   "census": "road:w845068193",
+   "verdict": "rejected",
+   "notes": "A car park's spiral ramp. Part of the building."
+  },
+  {
+   "census": "road:w813702627",
+   "verdict": "held",
+   "notes": "Molenaarsweg over a cycle path through its embankment (panorama 00910 on the road). Embankment-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w32264623",
+   "verdict": "held",
+   "notes": "Molenaarsweg over a footpath through its embankment (panorama 02029 inside the underpass). Embankment-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w863736056",
+   "verdict": "rejected",
+   "notes": "A service way on the tank farm's jetty (panoramas 001379 and 001325 from the water). No public crossing."
+  },
+  {
+   "census": "road:w111344592",
+   "verdict": "rejected",
+   "notes": "A path over a ditch by the allotments (panorama 02993). A water crossing."
+  },
+  {
+   "census": "road:w27090236",
+   "verdict": "rejected",
+   "notes": "Zuiderzeeweg over a ditch with a bank path (panorama 00233). A canal-type bridge."
+  },
+  {
+   "census": "road:w7044079",
+   "verdict": "confirmed",
+   "notes": "A curved slip road on columns over the motorway and its slip roads at the interchange (panoramas 010656 and 010653 under it). Road-on-deck of 0.75 and grade-sides of 2 come from the curve and the ramps."
+  },
+  {
+   "census": "road:w427598613",
+   "verdict": "rejected",
+   "notes": "A footway on a station platform on the rail embankment (ortho: under the platform roofs). Part of the station, not a crossing."
+  },
+  {
+   "census": "road:w867731407",
+   "verdict": "rejected",
+   "notes": "A service way in the tank farm. No public crossing."
+  },
+  {
+   "census": "road:w166045922",
+   "verdict": "rejected",
+   "notes": "A path over a ditch by the allotments (ortho). A water crossing."
+  },
+  {
+   "census": "road:w31738632",
+   "verdict": "confirmed",
+   "notes": "A long foot and cycle bridge over the dual carriageway and its paths (panorama 00290 on the bridge). The end-step of 1.88 and grade-sides of 5.52 come from the ramps rising to the deck; check:viaducts measures the drawn ends."
+  },
+  {
+   "census": "road:w681834224",
+   "verdict": "rejected",
+   "notes": "A path on a golf course (panorama 00770). No deck."
+  },
+  {
+   "census": "road:w7044400",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Oost (A10) on a deck over a street with tram and cycle paths (panorama 00041 under the deck: columns). Saddle 0.16: inside the 0.15-0.25 band."
+  },
+  {
+   "census": "road:w7040875",
+   "verdict": "held",
+   "notes": "The A10 Oost over a canal and the bank path that passes under it in a lit passage (panorama 18549 on the deck). Over-land 0.33. The passage is the covered-passage kind: a game.covered candidate."
+  },
+  {
+   "census": "road:w7040873",
+   "verdict": "held",
+   "notes": "The A10 Oost, the other carriageway over the same canal and bank passage (panorama 04331 inside the graffiti passage). A game.covered candidate."
+  },
+  {
+   "census": "road:w867731410",
+   "verdict": "rejected",
+   "notes": "A service way in the tank farm. No public crossing."
+  },
+  {
+   "census": "road:w7039970",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Oost (A10) on a deck over the rail and the street beside it (panorama 00061 under the deck: the tracks, a graffiti wall). Saddle 0.18: inside the 0.15-0.25 band. End-step 0.4 is checked under the drawn ground by check:viaducts."
+  },
+  {
+   "census": "road:w37828026",
+   "verdict": "rejected",
+   "notes": "Mary Wollstonecraftbrug: a footbridge over the river (panorama 00523 nearby on the street). A water crossing."
+  },
+  {
+   "census": "road:w1251943398",
+   "verdict": "rejected",
+   "notes": "A footway through a passage under a building block's wing (ortho). Part of the building, no BGT deck."
+  },
+  {
+   "census": "road:w278718376",
+   "verdict": "rejected",
+   "notes": "A service driveway looping at a building's entrance (ortho). Part of the building, no BGT deck."
+  },
+  {
+   "census": "road:w1436405353",
+   "verdict": "rejected",
+   "notes": "A park footbridge over a ditch (panorama 002749 in the trees). A water crossing."
+  },
+  {
+   "census": "road:w981959097",
+   "verdict": "confirmed",
+   "notes": "Nesciobrug: the cycle bridge's land span over the riverside cycle path (panoramas 01894 and 01897 under and beside it, with the stairs). The end-step of 2.25 comes from the ramp continuing upward; check:viaducts measures the drawn ends."
+  },
+  {
+   "census": "road:w868370037",
+   "verdict": "rejected",
+   "notes": "A footway across an empty lot by the rail (panorama 04444). No deck."
+  },
+  {
+   "census": "road:w7377811",
+   "verdict": "held",
+   "notes": "Ringweg-Noord (A10) over a cycle path that passes through its embankment in a tunnel (panorama 00477 on the deck). Clearance 2.21. Embankment-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "rail:2_-5@2102,-4530",
+   "verdict": "confirmed",
+   "notes": "Metro deck over the street and square at Van der Madeweg station (panorama 03488 under the deck). Both pieces kept; their saddles of 0.23 and 0.3 come from the square's steps and kerbs."
+  },
+  {
+   "census": "road:w46590552",
+   "verdict": "held",
+   "notes": "Ringweg-Noord (A10), the other carriageway over the same cycle tunnel (panorama 01671 inside it). Clearance 2.18. Embankment-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w853937787",
+   "verdict": "rejected",
+   "notes": "A path to a house on an island in the river (panorama 00911). A water crossing."
+  },
+  {
+   "census": "road:w7040882",
+   "verdict": "confirmed",
+   "notes": "The A10 Oost on a deck over the street to the roundabout (panorama 01120 under the deck: parked cars, the cobbled abutment). End-step 0.42 is checked under the drawn ground by check:viaducts."
+  },
+  {
+   "census": "road:w37828027",
+   "verdict": "rejected",
+   "notes": "Michel Foucaultbrug: a white footbridge over the park water (panoramas 000000 and 000004). A water crossing."
+  },
+  {
+   "census": "road:w220625988",
+   "verdict": "rejected",
+   "notes": "In de Houtzaagmolen: a footbridge over a ditch (ortho). A water crossing."
+  },
+  {
+   "census": "road:w922838347",
+   "verdict": "rejected",
+   "notes": "A footway in a works yard beside the rail yard (ortho). No deck."
+  },
+  {
+   "census": "road:w115021650",
+   "verdict": "confirmed",
+   "notes": "Coentunnelweg on a long deck over the interchange's slip roads and paths (panorama 002121 on the deck). Road-on-deck of 0.45 comes from the curve leaving the drafted deck."
+  },
+  {
+   "census": "road:w981956929",
+   "verdict": "confirmed",
+   "notes": "Nesciobrug: the north landing over the quay road by the boatyard (panorama 02585 under it: a column and stairs). The end-step of 7.26 comes from the ramp continuing up to the main span."
+  },
+  {
+   "census": "road:w61687985",
+   "verdict": "rejected",
+   "notes": "A park cycleway with no heights read (at-grade NaN; panorama 02264 in the park). No deck."
+  },
+  {
+   "census": "road:w221364027",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Noord (A10) on a deck over the path beside the water (panorama 01654 under the deck: the cobbled slope). The saddle of 0.81 comes from the path and the slope lying at different levels under the deck."
+  },
+  {
+   "census": "road:w9541248",
+   "verdict": "confirmed",
+   "notes": "Dijkzicht: a cycle and foot bridge over the motorway (panorama 00103 on the bridge). The clearance of 1.81 comes from a slope polygon at the deck's edge; the motorway below has over 5 m."
+  },
+  {
+   "census": "road:w69184378",
+   "verdict": "rejected",
+   "notes": "Bessie Smithbrug: a footbridge over the park water (panorama 00044). A water crossing."
+  },
+  {
+   "census": "road:w261303477",
+   "verdict": "rejected",
+   "notes": "Qunubrug: a footbridge over the park water (ortho). A water crossing."
+  },
+  {
+   "census": "road:w46590550",
+   "verdict": "confirmed",
+   "notes": "Coentunnelweg on a deck over the path at the interchange (panorama 01648 under it: a column, the cobbled slope). The saddle of 0.45 comes from the slope under the deck's edge."
+  },
+  {
+   "census": "road:w1251746881",
+   "verdict": "rejected",
+   "notes": "Satellietbaan: a street at grade by the canal (panoramas 001593 and 001590). No deck."
+  },
+  {
+   "census": "road:w7044743",
+   "verdict": "confirmed",
+   "notes": "Gooiseweg on a deck over the cycle path at the slip-road junction (panorama 02040 on the deck). Kept piece 1; piece 2 is the span over the water.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "road:w91428590",
+   "verdict": "rejected",
+   "notes": "A footbridge over a ditch between housing blocks (panorama 01514). A water crossing."
+  },
+  {
+   "census": "road:w7376770",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Noord (A10), the other carriageway over the same path as road:w7376771 (spot-confirmed; panorama 001786 on the deck). Both pieces kept; piece 2's clearance of 1.64 comes from a slope polygon."
+  },
+  {
+   "census": "road:w7377783",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Noord slip road curving on a high deck over the motorway and its slip roads (panorama 002065 under it). The saddle of 4.9 and clearance of 0.42 come from the stacked roads at several levels under the long curved deck; check:viaducts measures it on the drawn ground."
+  },
+  {
+   "census": "road:w1207817602",
+   "verdict": "rejected",
+   "notes": "A golf course path over a ditch (panorama 01742). A water crossing."
+  },
+  {
+   "census": "road:w806451844",
+   "verdict": "rejected",
+   "notes": "A footway on a bascule bridge's approach over a canal (panorama 01544). A canal bridge."
+  },
+  {
+   "census": "road:w338557205",
+   "verdict": "rejected",
+   "notes": "A footway over a polder ditch (panorama 00184: a small bridge in the meadow). A water crossing."
+  },
+  {
+   "census": "road:w31738550",
+   "verdict": "confirmed",
+   "notes": "A footbridge over the dual carriageway and its cycle path (panorama 02693 beside the abutment). The clearance of 0.92 comes from the embankment polygon under the deck's end; the road has over 4 m."
+  },
+  {
+   "census": "road:w7377861",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Noord (A10) on a deck over the street to the north (panorama 00200 under the deck: the rocky slope). The clearance of 2.03 comes from the slope polygon at the deck's edge."
+  },
+  {
+   "census": "road:w922098252",
+   "verdict": "rejected",
+   "notes": "A footway in the allotments beside the rail (ortho). No deck."
+  },
+  {
+   "census": "road:w75925534",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Noord (A10), the other carriageway over the same street (panorama 00205 under the deck: the lit passage with cars). The clearance of 2.2 comes from a slope polygon."
+  },
+  {
+   "census": "road:w1327092272",
+   "verdict": "rejected",
+   "notes": "A park footway over a ditch on an office square (panorama 00157: the path in the grass). A water crossing."
+  },
+  {
+   "census": "road:w1133470382",
+   "verdict": "rejected",
+   "notes": "The same park's footway over its edge ditch (panorama 00087). A water crossing."
+  },
+  {
+   "census": "road:w1133470377",
+   "verdict": "rejected",
+   "notes": "The same park's footway over its edge ditch (panorama 00150). A water crossing."
+  },
+  {
+   "census": "road:w31738574",
+   "verdict": "rejected",
+   "notes": "A footbridge over the canal (panorama 00008: railing over the water). A water crossing."
+  },
+  {
+   "census": "road:w1483479264",
+   "verdict": "rejected",
+   "notes": "A footway bridge over the ditch beside the rail (ortho). A water crossing."
+  },
+  {
+   "census": "road:w7046866",
+   "verdict": "confirmed",
+   "notes": "Van der Madeweg on a deck over the cycle and foot path (panorama 001545 on the road by the parapet). Deck 3.82 over the path at -1.4. Saddle 0.26, just past the 0.15-0.25 band."
+  },
+  {
+   "census": "rail:-5_-4@-4900,-3455",
+   "verdict": "held",
+   "notes": "A curving rail flyover at the junction over the motorway and the cycle path (panorama Track75 under it). The drafted piece 1 follows the curve off the deck (road-on-deck 0.35, saddle 3.1). Held for a hand pass of the deck outline."
+  },
+  {
+   "census": "road:w174515538",
+   "verdict": "confirmed",
+   "notes": "Nesciobrug: the long approach on columns over the boatyard road and path (panorama 02645 under it). Kept piece 1; piece 2 is the span over the water.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "road:w24344777",
+   "verdict": "rejected",
+   "notes": "Omgang: a street at grade (panorama 001470). No deck."
+  },
+  {
+   "census": "road:w1483479254",
+   "verdict": "rejected",
+   "notes": "A park path over a pond (ortho). A water crossing."
+  },
+  {
+   "census": "road:w31489005",
+   "verdict": "rejected",
+   "notes": "A footbridge over the canal (panorama 00426: the timber bridge over the water). A water crossing."
+  },
+  {
+   "census": "rail:-7_2@-6164,1994",
+   "verdict": "held",
+   "notes": "Rail on its embankment over a park path through a short underpass (panorama 01513 inside it, dark). Embankment-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "rail:2_-5@2293,-4861",
+   "verdict": "confirmed",
+   "notes": "Rail deck over the road and cycle path (panoramas 002813 and 002816 under it: graffiti walls, the passage under several decks). The end-step of 1.04 and road-on-deck of 0.64 are checked under the drawn ground by check:viaducts."
+  },
+  {
+   "census": "rail:2_-5@2311,-4851",
+   "verdict": "confirmed",
+   "notes": "Metro deck over the same road and cycle path (panoramas 002809 and 002812 under it). The end-step of 0.77 is checked by check:viaducts."
+  },
+  {
+   "census": "road:w173176072",
+   "verdict": "confirmed",
+   "notes": "Ringweg-Noord slip road on a long deck over the motorway (panorama 003025 under it). The saddle of 0.94 comes from the motorway's carriageways at different levels under the deck."
+  },
+  {
+   "census": "road:w422448058",
+   "verdict": "rejected",
+   "notes": "A path over a ditch by the pond (ortho). A water crossing."
+  },
+  {
+   "census": "road:w1389459276",
+   "verdict": "confirmed",
+   "notes": "Gooiseweg on a wide deck over the cycle path and the slip road (panorama 02112 on the deck). The saddle of 0.72 comes from the path and the slip road at different levels under the deck."
+  },
+  {
+   "census": "road:w422659011",
+   "verdict": "rejected",
+   "notes": "Bombraakpad: a park footbridge over a ditch (ortho). A water crossing."
+  },
+  {
+   "census": "road:w7040584",
+   "verdict": "confirmed",
+   "notes": "The A10 Oost carriageway on a deck over the path beside it (panoramas 001438 and 001441 on the deck). Kept pieces 1 and 2; piece 3 is the span over the water.",
+   "keep": [
+    1,
+    2
+   ]
+  },
+  {
+   "census": "road:w7040586",
+   "verdict": "confirmed",
+   "notes": "The A10 Oost, the other carriageway over the same path (panoramas 001438 and 001435 on the deck). Kept pieces 1 and 2; piece 3 is the water span. Piece 2's saddle is 0.29.",
+   "keep": [
+    1,
+    2
+   ]
   }
  ]
 }
