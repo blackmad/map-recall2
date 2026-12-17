@@ -513,15 +513,17 @@
     "ride.load.line.narrowing": "Narrowing the canal houses\u2026",
     "ride.load.line.piles": "Driving piles into the mud\u2026",
     "ride.load.line.gables": "Tilting the gables forward\u2026",
-    "ride.load.line.hoists": "Fitting the hoist beams\u2026",
     "ride.load.line.pumping": "Pumping out the polder\u2026",
     "ride.load.line.bridges": "Raising the bridges\u2026",
-    "ride.load.line.bikes": "Parking the bicycles\u2026",
     "ride.load.line.fishing": "Fishing bikes out of the canal\u2026",
     "ride.load.line.houseboats": "Mooring the houseboats\u2026",
-    "ride.load.line.shutters": "Painting the shutters\u2026",
-    "ride.load.line.trams": "Tuning the tram bells\u2026",
-    "ride.load.line.windowBoxes": "Watering the window boxes\u2026",
+    "ride.load.line.damming": "Damming the Amstel\u2026",
+    "ride.load.line.canalRing": "Laying out the canal ring\u2026",
+    "ride.load.line.dikes": "Raising the dikes\u2026",
+    "ride.load.line.reclaiming": "Reclaiming the IJ\u2026",
+    "ride.load.line.foundations": "Settling the foundations\u2026",
+    "ride.load.line.sluices": "Opening the sluices\u2026",
+    "ride.load.line.windmills": "Building windmills\u2026",
     "ride.load.ready": "Ready!",
     "ride.load.findingWay": "Finding your way\u2026",
     "ride.error.noStartPoint": "No reachable starting point is available for this destination.",
@@ -1322,15 +1324,17 @@
     "ride.load.line.narrowing": "Grachtenpanden versmallen\u2026",
     "ride.load.line.piles": "Palen in de modder heien\u2026",
     "ride.load.line.gables": "Gevels voorover kantelen\u2026",
-    "ride.load.line.hoists": "Hijsbalken monteren\u2026",
     "ride.load.line.pumping": "De polder droogmalen\u2026",
     "ride.load.line.bridges": "Bruggen ophalen\u2026",
-    "ride.load.line.bikes": "Fietsen parkeren\u2026",
     "ride.load.line.fishing": "Fietsen uit de gracht vissen\u2026",
     "ride.load.line.houseboats": "Woonboten aanmeren\u2026",
-    "ride.load.line.shutters": "Luiken schilderen\u2026",
-    "ride.load.line.trams": "Trambellen stemmen\u2026",
-    "ride.load.line.windowBoxes": "Bloembakken water geven\u2026",
+    "ride.load.line.damming": "De Amstel afdammen\u2026",
+    "ride.load.line.canalRing": "De grachtengordel uitzetten\u2026",
+    "ride.load.line.dikes": "De dijken ophogen\u2026",
+    "ride.load.line.reclaiming": "Het IJ inpolderen\u2026",
+    "ride.load.line.foundations": "De funderingen laten zetten\u2026",
+    "ride.load.line.sluices": "De sluizen openen\u2026",
+    "ride.load.line.windmills": "Molens bouwen\u2026",
     "ride.load.ready": "Klaar!",
     "ride.load.findingWay": "Je route wordt gezocht\u2026",
     "ride.error.noStartPoint": "Er is geen bereikbaar startpunt voor deze bestemming.",
@@ -2420,6 +2424,46 @@
     return flight && Number.isFinite(flight.playZoom) && flight.playZoom > 0 ? flight.playZoom : cameraZoom;
   }
 
+  // src/canalRecall/game/loadQuips.ts
+  var LOAD_QUIP_KEYS = [
+    "ride.load.line.dredging",
+    "ride.load.line.damming",
+    "ride.load.line.polders",
+    "ride.load.line.canalRing",
+    "ride.load.line.narrowing",
+    "ride.load.line.dikes",
+    "ride.load.line.piles",
+    "ride.load.line.reclaiming",
+    "ride.load.line.gables",
+    "ride.load.line.foundations",
+    "ride.load.line.pumping",
+    "ride.load.line.sluices",
+    "ride.load.line.bridges",
+    "ride.load.line.windmills",
+    "ride.load.line.fishing",
+    "ride.load.line.houseboats"
+  ];
+  var LOAD_QUIP_MS = 2e3;
+  var LOAD_QUIP_FADE_MS = 180;
+  function loadQuipKey(elapsedMs, offset = 0) {
+    const n = LOAD_QUIP_KEYS.length;
+    const t2 = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0;
+    const step = Math.floor(t2 / LOAD_QUIP_MS);
+    const o = Number.isFinite(offset) ? Math.floor(offset) : 0;
+    return LOAD_QUIP_KEYS[((o + step) % n + n) % n];
+  }
+  function loadQuipAlpha(elapsedMs) {
+    const t2 = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0;
+    const inSlot = t2 % LOAD_QUIP_MS;
+    const fadeIn = t2 < LOAD_QUIP_MS ? 1 : Math.min(1, inSlot / LOAD_QUIP_FADE_MS);
+    const fadeOut = Math.min(1, (LOAD_QUIP_MS - inSlot) / LOAD_QUIP_FADE_MS);
+    return Math.max(0, Math.min(fadeIn, fadeOut));
+  }
+  function loadQuipOffset(random) {
+    const r = Number.isFinite(random) ? Math.min(Math.max(random, 0), 0.999999) : 0;
+    return Math.floor(r * LOAD_QUIP_KEYS.length);
+  }
+
   // src/canalRecall/engine/startHold.ts
   var START_HOLD_CAP_MS = 1e4;
   var START_HOLD_INTRO_MIN_MS = 1800;
@@ -2443,30 +2487,8 @@
   function introHoldCapMs(spentMs, capMs = START_HOLD_CAP_MS) {
     return Math.max(START_HOLD_INTRO_MIN_MS, Math.round(capMs - Math.max(0, spentMs)));
   }
-  var START_HOLD_BUILDING_LINES = [
-    "ride.load.buildingCity",
-    "ride.load.line.dredging",
-    "ride.load.line.polders",
-    "ride.load.line.narrowing",
-    "ride.load.line.piles",
-    "ride.load.line.gables",
-    "ride.load.line.hoists",
-    "ride.load.line.pumping",
-    "ride.load.line.bridges",
-    "ride.load.line.bikes",
-    "ride.load.line.fishing",
-    "ride.load.line.houseboats",
-    "ride.load.line.shutters",
-    "ride.load.line.trams",
-    "ride.load.line.windowBoxes"
-  ];
-  var START_HOLD_LINE_MS = 1600;
-  function startHoldMessageKey(elapsedMs, base = "ride.load.settling", offset = 0) {
-    if (!(elapsedMs >= START_HOLD_MESSAGE_AFTER_MS)) return base;
-    const n = START_HOLD_BUILDING_LINES.length;
-    const step = Math.floor((elapsedMs - START_HOLD_MESSAGE_AFTER_MS) / START_HOLD_LINE_MS);
-    const i = ((Math.floor(offset) + step) % n + n) % n;
-    return START_HOLD_BUILDING_LINES[i];
+  function startHoldMessageKey(elapsedMs, base = "ride.load.settling") {
+    return elapsedMs >= START_HOLD_MESSAGE_AFTER_MS ? "ride.load.buildingCity" : base;
   }
   function revealDissolveAlpha(sinceRevealMs, capped, durationMs = REVEAL_DISSOLVE_MS) {
     if (!capped || !(durationMs > 0) || sinceRevealMs >= durationMs) return 0;
@@ -11685,8 +11707,6 @@
       const capMs = kind === "ride" ? cap : introHoldCapMs(hold.spentMs, cap);
       const base = kind === "ride" ? "ride.load.settling" : "ride.load.findingWay";
       const started = performance.now();
-      const offset = hold.lineOffset ?? 0;
-      let shown = 0;
       const token = this._loadToken;
       const mine = () => this._loadToken === token;
       if (this.state === GameState.LOADING) this.loadingProgress = Math.max(this.loadingProgress ?? 0, holdProgress(kind, 0));
@@ -11694,11 +11714,8 @@
         if (this.state !== GameState.LOADING) return;
         const elapsed = performance.now() - started;
         if (mine()) this.loadingProgress = Math.max(this.loadingProgress ?? 0, holdProgress(kind, elapsed));
-        const key = startHoldMessageKey(elapsed, base, offset);
-        if (key !== base) {
-          this.loadingMessage = t(key);
-          shown = Math.floor((elapsed - START_HOLD_MESSAGE_AFTER_MS) / START_HOLD_LINE_MS) + 1;
-        }
+        const key = startHoldMessageKey(elapsed, base);
+        if (key !== base) this.loadingMessage = t(key);
       }, 250);
       this._startHoldTicking = true;
       try {
@@ -11710,7 +11727,6 @@
       const out = this._lastMapSettle;
       const ms = out?.ms ?? Math.round(performance.now() - started);
       hold.spentMs += ms;
-      hold.lineOffset = offset + shown;
       hold.capped = !!out?.timedOut;
       hold.holds.push({ kind, ms, capMs, timedOut: !!out?.timedOut, pending: out?.pending ?? [] });
       this._revealDissolve = hold.capped ? { at: -1, capped: true } : null;
@@ -11720,6 +11736,19 @@
      * baked tiers at the held camera) at 10 Hz desktop / 4 Hz touch. The game never synced the world while loading, so
      * the baked cells the aim planned stayed undrawn and far prisms stood in for them until the reveal.
      */
+    /**
+     * The quip under the loading bar (loadQuips.ts): its clock starts with each load (_loadToken), so the lines change
+     * at a steady pace from the first frame instead of arriving in a rush during the start hold.
+     */
+    _loadQuipNow() {
+      const token = this._loadToken;
+      const now = performance.now();
+      if (!this._loadQuip || this._loadQuip.token !== token) this._loadQuip = { token, startedAt: now, offset: loadQuipOffset(Math.random()) };
+      const elapsed = now - this._loadQuip.startedAt;
+      const text = t(loadQuipKey(elapsed, this._loadQuip.offset));
+      this._loadingQuipText = text;
+      return { text, alpha: loadQuipAlpha(elapsed) };
+    }
     _tickHeldWorld() {
       if (!this._startHoldTicking) return;
       const view = this.vectorMap;
@@ -12345,7 +12374,8 @@
         return;
       }
       if (this.state === GameState.LOADING) {
-        this.loadingScreen.draw(ctx, this.loadingMessage, this.loadingProgress);
+        const quip = this._loadQuipNow();
+        this.loadingScreen.draw(ctx, this.loadingMessage, this.loadingProgress, quip);
         this._tickHeldWorld();
         return;
       }

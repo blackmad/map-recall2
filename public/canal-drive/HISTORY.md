@@ -28,6 +28,33 @@
 - **Repairs**: an area postcard said "ENTERING SUBURB · CENTRUM"; a stadsdeel is now a DISTRICT (STADSDEEL), every
   other area kind a NEIGHBOURHOOD (BUURT), and the English card spells neighbourhood one way.
 
+## Loading quips on a steady clock (2026-12-17)
+
+- David: "can we make the opening progress bar have more consistent funny simcity wordings, rather than bunching up at
+  the end?" The quips (2026-11-27) replaced the loading title only after the start hold had run 1.5 s
+  (`startHoldMessageKey`), and the hold owns the bar from 50 % on (`loadProgress.ts`), so a free ride at Westermarkt
+  showed plain status for the first half and then three or four quips while the bar crawled from 80 % to 93 %.
+- `game/loadQuips.ts`: the quips run on their own clock from the start of each load (keyed on `_loadToken`), one every
+  2 s with a 180 ms fade, from a random place in the list, on a line of their own under the bar
+  (`loading-screen.js`). The title keeps the real status: route steps, "Settling the map…", then "Building the city…"
+  for the rest of the hold. `START_HOLD_BUILDING_LINES`, `START_HOLD_LINE_MS` and `_startHold.lineOffset` are gone.
+- The lines themselves (David, same day): he kept the ones that build the city (dredging, polders, narrowing, piles,
+  gables, pumping, bridges, fishing bikes, houseboats) and dropped the chores (hoist beams, parking, painting, tram
+  bells, window boxes). Seven new ones in that style, his picks and wording from a drafted batch: damming the Amstel,
+  laying out the canal ring, raising the dikes, reclaiming the IJ, settling the foundations, opening the sluices,
+  building windmills. A first batch of tourist-cliché lines (herring, stroopwafels, bitterballen) was rejected.
+- Measured (dev server, SwiftShader): before, the first quip arrived ~4 s into a ~11 s load; after, one shows from the
+  first frame and a 10 s load shows five. Timeline: `whats-new/2026-12-17-loading-quips-timeline.jpg` in the
+  screenshots repository.
+
+## Ride links that start at a place: `?at=lat,lng[,heading]` (2026-12-17)
+
+- For ride lists (Lane 0 viaducts): `/ride?at=52.37313,4.83281,90` starts a bike ride at the point with a finish
+  ~300 m ahead along the heading; checked before tour/landing links and run resume; other flags pass through.
+- Why `#race` links "lost their place": `travel=bike` was not a recognised value (street mode is `car` internally), so
+  a fresh profile stayed on boat and the street points were swapped for a boat route. `travel=bike` now means street.
+  The hash clearing itself after one play is intended (`race-hash-not-sticky.spec.ts`).
+
 ## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
 
 - David's decisions (Lane 0 of the reported-issues plan): ship ground v2 at the round-2 budgets, viaducts record by
@@ -62,7 +89,7 @@
   jambs 0.58 / 0.82 of the wall) with the frame inset behind it, head shade 0.50 over 30 % of the pane, jambs 0.30;
   the painted cells get the same reveal band and heavier sill shadows. Frames: 15-27 % of pixels change at
   Bloemgracht and Pieter Calandlaan (was 3-5 %); the white-cased c19 windows on Helmersstraat still change little
-  (open). Screenshots `whats-new/2026-12-17-window-recess-v2-*`.
+  (open). Screenshots `whats-new/2026-12-17-window-recess-v3-*` (tight crops; the v2 frames failed the 3 % pair guard at 1.5 %).
 - **Centrum groupings kept as raw material:** `artifacts/ensembles/antigravity-centrum-groupings.json` (generator
   `scripts/landmarks/export-antigravity-groupings.ts`, read with `git show` from the archive refs, commit ids inside):
   346 ensembles, 2,868 pands, 301 with monument pands; 266 fit the 6-12 pand lane size, 20 need splitting, 60 are

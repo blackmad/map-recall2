@@ -189,7 +189,8 @@ export interface ParticleSystem {
 }
 
 export interface LoadingScreen {
-  draw(ctx: CanvasRenderingContext2D, message: string, progress: number): void;
+  /** `quip`: the SimCity-style line under the bar (loadQuips.ts), with its fade. */
+  draw(ctx: CanvasRenderingContext2D, message: string, progress: number, quip?: { text: string; alpha: number } | null): void;
 }
 
 /** The canvas HUD. Everything here draws; nothing here decides. */

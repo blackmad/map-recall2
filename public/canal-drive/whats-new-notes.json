@@ -86,6 +86,32 @@
     },
     {
       "date": "2026-12-17",
+      "title": "Loading jokes all the way through",
+      "text": "The SimCity-style loading lines (\"Dredging the canals…\", \"Damming the Amstel…\") now start the moment a ride begins loading and change every two seconds, on their own line under the bar. Before, they only appeared in the last stretch of the load and then raced past; the title above the bar now keeps saying what is really happening. Seven new lines join them, from laying out the canal ring to building windmills.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-loading-quips-before.jpg",
+          "guard": {
+            "target": [
+              0.2,
+              0.3,
+              0.6,
+              0.4
+            ],
+            "reason": "the loading text and bar sit in the middle of a mostly blank paper screen"
+          },
+          "alt": "Loading screen with the joke as the title, late in the load",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-loading-quips-after.jpg",
+          "alt": "Loading screen with 'Building the city' as the title and a joke under the bar",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Windows sit in the wall",
       "text": "Ordinary windows across the city now sit back in the wall: a band of masonry reveal shows round each frame, darkest under the head, and the head and jambs throw a clear shadow onto the glass. Sills cast a shadow onto the wall below, and ground floors meet the pavement with a capped plinth. Strongest on post-war and canal-side fronts; first shipped too faint to see from the bike, now redrawn.",
       "where": [
@@ -94,22 +120,22 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-17-window-recess-v2-bloemgracht-before.jpg",
+          "src": "whats-new/2026-12-17-window-recess-v3-bloemgracht-before.jpg",
           "alt": "Bloemgracht windows flush with the wall",
           "caption": "Before"
         },
         {
-          "src": "whats-new/2026-12-17-window-recess-v2-bloemgracht-after.jpg",
+          "src": "whats-new/2026-12-17-window-recess-v3-bloemgracht-after.jpg",
           "alt": "Bloemgracht windows set back behind a shadowed reveal",
           "caption": "After"
         },
         {
-          "src": "whats-new/2026-12-17-window-recess-v2-calandlaan-before.jpg",
+          "src": "whats-new/2026-12-17-window-recess-v3-calandlaan-before.jpg",
           "alt": "Pieter Calandlaan before",
           "caption": "Before"
         },
         {
-          "src": "whats-new/2026-12-17-window-recess-v2-calandlaan-after.jpg",
+          "src": "whats-new/2026-12-17-window-recess-v3-calandlaan-after.jpg",
           "alt": "Pieter Calandlaan windows with dark reveals",
           "caption": "After"
         }

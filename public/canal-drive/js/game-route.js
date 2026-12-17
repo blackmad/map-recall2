@@ -1363,7 +1363,34 @@ class GameRouteRuntime {
     this._launchPoiRoute(vetted.from, vetted.to, { explicitDestination: true, userPicked: !!vetted.userPicked });
   }
 
+  /**
+   * `?at=lat,lng[,headingDeg]`: a testing aid so ride lists can link straight to a place. A street (bike)
+   * ride starts at the point with a finish ~300 m ahead along the heading (degrees clockwise from north,
+   * default 0); the bike faces down the route, so along the street it stands on (CanalRecallRoute.startHeading).
+   * It is read before the landing cards and a run resume, so the link lands where it says on a fresh or a
+   * mid-run profile, and it stays in the address (a reload replays it; route setup drops the query).
+   * Returns false when the value does not parse, so the page boots as if it were absent.
+   */
+  _startAtLink(value) {
+    const parts = String(value).split(',').map(s => Number(s.trim()));
+    if (parts.length < 2 || parts.length > 3 || parts.some(n => !Number.isFinite(n))) return false;
+    const [lat, lng, headingDeg = 0] = parts;
+    if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return false;
+    const AHEAD_M = 300, h = headingDeg * Math.PI / 180;
+    const finishLat = lat + AHEAD_M * Math.cos(h) / 111132;
+    const finishLng = lng + AHEAD_M * Math.sin(h) / (111320 * Math.cos(lat * Math.PI / 180));
+    this._overlay.store.patchPrefs({ cityId: 'amsterdam', travelMode: 'car' }, this._overlayZoom());
+    this._applyPrefsToRuntime(this._prefs());
+    this.routeFrom = { id: 'shared-start', name: 'Shared start', lat, lng, sharedEndpoint: true, unresolved: true };
+    this.routeTo = { id: 'shared-finish', name: 'Shared finish', lat: finishLat, lng: finishLng, sharedEndpoint: true, unresolved: true };
+    this._overlay.store.setSetupOpen(false);
+    this._onLocationSelected((lat + finishLat) / 2, (lng + finishLng) / 2, { lat, lng }, { lat: finishLat, lng: finishLng });
+    return true;
+  }
+
   _checkShareLink() {
+    const atParam = new URLSearchParams(window.location.search).get('at');
+    if (atParam && this._startAtLink(atParam)) return;
     // `?tour=<id>` (the landing page's tour links) picks the tour and starts it.
     const tourParam = new URLSearchParams(window.location.search).get('tour');
     if (tourParam && !window.location.hash.startsWith('#race=')) {
@@ -1426,7 +1453,10 @@ class GameRouteRuntime {
     // `?travel=car|boat|transit` picks the mode (the gallery's "See it in the game" asks for the street ride,
     // since a boat cannot reach most buildings; My progress's "Ride again" replays any mode); otherwise the
     // saved preference stands.
-    const travel = new URLSearchParams(window.location.search).get('travel');
+    // `travel=bike` is the street ride's name in the presentation (internally `car`); unrecognised, it left a
+    // fresh profile on the default boat, and a street point then snapped to no waterway (2026-12-17).
+    const travelParam = new URLSearchParams(window.location.search).get('travel');
+    const travel = travelParam === 'bike' ? 'car' : travelParam;
     if (travel === 'car' || travel === 'boat' || travel === 'transit') {
       this._overlay.store.patchPrefs({ cityId: 'amsterdam', travelMode: travel }, this._overlayZoom());
       this._applyPrefsToRuntime(this._prefs());
