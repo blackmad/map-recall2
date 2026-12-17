@@ -1,0 +1,616 @@
+{
+ "area": "viaducts-auto",
+ "description": "The reader's decisions on the auto drafts of the viaduct census (scripts/crossings/auto.ts): rows whose checks failed, canal bridges, and the seeded spot-check sample of the auto passes. Each read on its sheet (artifacts/crossings/review-auto/<record id>.jpg: the orthophoto and a panorama).",
+ "reviewer": "lane 0-B2 (claude-opus-5-5)",
+ "on": "2026-12-17",
+ "decisions": [
+  {
+   "census": "road:w589499181",
+   "verdict": "rejected",
+   "notes": "Inside Centraal's train shed: a platform-level walkway under the roof (sheet: the dashed zone on the shed roof; AHN dsm 13-28 m reads the roof), no BGT deck. Not a ground viaduct; left for a hand record if the station interior is ever modelled."
+  },
+  {
+   "census": "road:w589499182",
+   "verdict": "rejected",
+   "notes": "Inside Centraal's train shed: a platform-level walkway under the roof (sheet: the dashed zone on the shed roof; AHN dsm 13-28 m reads the roof), no BGT deck. Not a ground viaduct; left for a hand record if the station interior is ever modelled."
+  },
+  {
+   "census": "road:w589499166",
+   "verdict": "rejected",
+   "notes": "Inside Centraal's train shed: a platform-level walkway under the roof (sheet: the dashed zone on the shed roof; AHN dsm 13-28 m reads the roof), no BGT deck. Not a ground viaduct; left for a hand record if the station interior is ever modelled."
+  },
+  {
+   "census": "road:w589499165",
+   "verdict": "rejected",
+   "notes": "Inside Centraal's train shed: a platform-level walkway under the roof (sheet: the dashed zone on the shed roof; AHN dsm 13-28 m reads the roof), no BGT deck. Not a ground viaduct; left for a hand record if the station interior is ever modelled."
+  },
+  {
+   "census": "road:w589499177",
+   "verdict": "rejected",
+   "notes": "Inside Centraal's train shed: a platform-level stair under the roof (sheet: the dashed zone on the shed roof; AHN dsm 13-28 m reads the roof), no BGT deck. Not a ground viaduct; left for a hand record if the station interior is ever modelled."
+  },
+  {
+   "census": "road:w547532246",
+   "verdict": "rejected",
+   "notes": "Footway at grade beside the Droogbak embankment wall (panorama: brick wall, bicycles at street level); OSM bridge=yes layer=1 is a tag error. No record: a none zone here would cut the Droogbak tunnel portal."
+  },
+  {
+   "census": "road:w1156115624",
+   "verdict": "rejected",
+   "notes": "Oostertoegang cycle path climbing onto the IJ-side bus station: a ramp, not a flat deck (end steps 2.5 m; panorama: under the station's east canopy). Needs a hand record together with the bus station."
+  },
+  {
+   "census": "road:w67498391",
+   "verdict": "rejected",
+   "notes": "De Ruijterkade's ramp up to the IJ-side bus station (the grade sides read 4.6 and 22.8: the bus station's roof). A ramp, not a flat deck; hand record with the bus station."
+  },
+  {
+   "census": "road:w143163511",
+   "verdict": "rejected",
+   "notes": "The deck AHN reads here is the IJ-side bus station's glass roof (19.8 NAP), over the Michiel de Ruijtertunnel; the road deck under it cannot be measured from AHN. Hand record."
+  },
+  {
+   "census": "rail:0_-1@277,-213",
+   "verdict": "rejected",
+   "notes": "SPOT DISAGREES: auto called the tram at grade (no BGT deck, AHN level with the square), but the tram crosses the sunken Mr. Visserplein road (the Wibautas tunnel ramp) on a deck (ortho: the pit under the tracks; panorama: the parapet). Not a none record; auto.ts now refuses at-grade where a tunnel or track crosses under."
+  },
+  {
+   "census": "rail:-1_1@-244,1186",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: two rail deck pieces west of Centraal, Droogbak's road tunnel (panorama: the lit tunnel under the tracks) and Westertoegang (bicycle parking under the deck); each its own street level."
+  },
+  {
+   "census": "rail:0_0@255,860",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the rail deck over the busway/tram (panorama: under the steel girders) and over Oostertoegang's cycle path and road east of Centraal."
+  },
+  {
+   "census": "rail:0_0@267,885",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the parallel track deck over the same busway and Oostertoegang (panorama: the deck edge over the bus lane)."
+  },
+  {
+   "census": "road:w1141524247",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footway at the Open Havenfront quay edge; panorama shows the water right under it."
+  },
+  {
+   "census": "road:w1565512981",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Haarlemmersluis, the lock bridge over the Singel's mouth."
+  },
+  {
+   "census": "road:w1141524244",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): footbridge over the Open Havenfront water by Centraal."
+  },
+  {
+   "census": "road:w38316271",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Armeensebrug, over the Oudezijds Kolk under the trees."
+  },
+  {
+   "census": "road:w38316273",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Schottenburchsbrug, over the canal under the trees."
+  },
+  {
+   "census": "road:w1020011229",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Prins Hendrikkade bridge over the Oosterdok mouth."
+  },
+  {
+   "census": "road:w130751451",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Prins Hendrikkade bridge over the Geldersekade/Oosterdok."
+  },
+  {
+   "census": "road:w862565697",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Vijzelstraat bridge over the Herengracht."
+  },
+  {
+   "census": "road:w315381463",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footbridge over the canal (panorama: the water beside it)."
+  },
+  {
+   "census": "road:w1322139541",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Utrechtsestraat bridge over the Keizersgracht."
+  },
+  {
+   "census": "rail:0_0@695,739",
+   "verdict": "corrected",
+   "notes": "Rail deck over Oosterdokskade and the footway east of Centraal (panorama: under the deck by the glass office). Kept piece 1 only; piece 2 lies over the Oosterdok water. The end step (3.3 m) is AHN at the deck's water end.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "rail:0_0@735,819",
+   "verdict": "corrected",
+   "notes": "Tram on the De Ruijterkade/Piet Heinkade viaduct over De Ruijterkade and a footway (panorama: under the concrete deck on round columns). Kept piece 1; piece 2 is over the Oosterdok inlet.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "road:w148483003",
+   "verdict": "held",
+   "notes": "Piet Heinkade's deck east of Centraal (panorama: the raised road with its parapet): the streets under it lie at levels 3 m apart (De Ruijterkade at grade, the ramp), so one floor cap cannot carry them; piece 2 is over water. Needs a hand record split along the ramp."
+  },
+  {
+   "census": "road:w755504270",
+   "verdict": "rejected",
+   "notes": "Zouthavenbrug is a footbridge over the Zouthaven water to the Muziekgebouw (panorama: the timber deck over the water); only its quay ends are dry. Not a viaduct."
+  },
+  {
+   "census": "road:w1207014160",
+   "verdict": "rejected",
+   "notes": "A walkway on the EYE film museum's building (its terrace ramp; AHN 7.6 m over the ground), not a ground deck."
+  },
+  {
+   "census": "road:w362102228",
+   "verdict": "rejected",
+   "notes": "Steps onto the roof of the IJtunnel portal building (AHN 16 m over the ground); not a ground deck."
+  },
+  {
+   "census": "road:w1212526094",
+   "verdict": "rejected",
+   "notes": "Sixhavenweg crossing the Sixhaven harbour mouth: a bridge over water (panorama: the path by the water's edge), not a viaduct."
+  },
+  {
+   "census": "road:w1213055260",
+   "verdict": "held",
+   "notes": "A short footway by the Sixhaven moorings behind a fence: the sheet cannot tell whether it spans water or a ditch; no record."
+  },
+  {
+   "census": "rail:-2_1@-1265,1840",
+   "verdict": "confirmed",
+   "notes": "Rail viaduct over the Westerpark street by Westerpark station (panorama: under the deck's beams and colonnade). Saddle 0.19 is within AHN noise of the 0.15 limit; the 2.2 m end step is the embankment's retaining wall."
+  },
+  {
+   "census": "road:w155835698",
+   "verdict": "held",
+   "notes": "A cycleway crossing over the road tunnel approach north of the IJ (AHN 6 m over the ground, no BGT deck): a deck over a tunnel mouth, not at grade; needs a hand record with the tunnel register."
+  },
+  {
+   "census": "road:w1226743261",
+   "verdict": "rejected",
+   "notes": "Inside Artis zoo under the trees (panorama: the Aquarium entrance): a footbridge in the zoo grounds, not readable from the orthophoto and off every ride route."
+  },
+  {
+   "census": "road:w26613842",
+   "verdict": "rejected",
+   "notes": "Inside Artis zoo under the trees: a service track bridge in the zoo grounds, not readable from the orthophoto and off every ride route."
+  },
+  {
+   "census": "rail:1_0@1457,626",
+   "verdict": "held",
+   "notes": "Rail viaduct over Kattenburgerstraat (panorama: under the steel deck on its columns); right as a viaduct, but the streets under it differ by 0.84 m (Kattenburgerstraat sloping to its bridge) and one flat floor cap cannot carry them: the record cannot say a sloped floor (schema limit)."
+  },
+  {
+   "census": "road:w58301764",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Vondelbrug carries Van Baerlestraat over the Vondelpark paths (panorama: the street on the deck; ortho: the paths under it)."
+  },
+  {
+   "census": "road:w520269716",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Leidsestraat bridge over the Prinsengracht."
+  },
+  {
+   "census": "road:w1421556942",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): cycle bridge over the Oosterdok mouth by NEMO."
+  },
+  {
+   "census": "road:w980481887",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Vijzelstraat bridge over the canal."
+  },
+  {
+   "census": "road:w1512307808",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (canal): Oosterdoksdraaibrug, a swing bridge over the Oosterdok (panorama: on the bridge over the water)."
+  },
+  {
+   "census": "road:w127729944",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Nieuwe Vijzelstraat bridge over the canal."
+  },
+  {
+   "census": "road:w27790738",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Van Hallbrug over the canal (panorama: the water from the bridge)."
+  },
+  {
+   "census": "road:w38349501",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): the Scheepvaartmuseum's footbridge over the Oosterdok."
+  },
+  {
+   "census": "road:w1442860130",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (canal): footbridge over the inlet by the Moevenpick hotel (panorama: the deck over the water)."
+  },
+  {
+   "census": "road:w188781871",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): park footbridge over a pond."
+  },
+  {
+   "census": "road:w28658878",
+   "verdict": "held",
+   "notes": "Mosplein over a cycleway: the BGT deck covers only half the way (0.56) and the clearance reads 2.48; the panorama (at the junction above) cannot confirm an underpass. Held."
+  },
+  {
+   "census": "rail:1_0@1964,406",
+   "verdict": "held",
+   "notes": "Rail over a service road at Oostenburg: BGT covers a quarter of the way and the street level reads at deck height (a construction site, panorama: the hoarding). Held."
+  },
+  {
+   "census": "road:w7043151",
+   "verdict": "held",
+   "notes": "Johan van Hasseltweg over Wingerdweg and a footway (panorama: the underpass): the streets under it lie at different levels (1.0 m apart), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap."
+  },
+  {
+   "census": "road:w1217522733",
+   "verdict": "held",
+   "notes": "Johan van Hasseltweg's junction deck over the sunken Nieuwe Leeuwarderweg and the metro: the streets under it lie at different levels (1.3 m apart, end step 4.9 m), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap."
+  },
+  {
+   "census": "road:w404737835",
+   "verdict": "held",
+   "notes": "Johan van Hasseltweg over Adelaarsweg and a cycleway: the streets under it lie at different levels (3.3 m apart), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap."
+  },
+  {
+   "census": "rail:1_-2@1302,-1584",
+   "verdict": "confirmed",
+   "notes": "Rail viaduct over Beukenweg (panorama: under the concrete deck). The 0.55 m end step is the abutment on AHN."
+  },
+  {
+   "census": "rail:2_0@2200,208",
+   "verdict": "confirmed",
+   "notes": "Rail over Czaar Peterstraat and its cycle tunnel (panoramas: the tiled underpasses). End step 0.29, within AHN noise of the limit."
+  },
+  {
+   "census": "rail:2_-1@2202,-276",
+   "verdict": "held",
+   "notes": "Rail over Cruquiuskade and the waterside cycleway: the streets under it lie at different levels (0.84 m apart), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap."
+  },
+  {
+   "census": "rail:2_0@2262,91",
+   "verdict": "held",
+   "notes": "Rail over Frans de Wollantstraat and a cycleway on a ramp (panorama: under the deck): the streets under it lie at different levels (2.4 m apart), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap."
+  },
+  {
+   "census": "rail:2_-1@2096,-736",
+   "verdict": "confirmed",
+   "notes": "Rail viaduct over Eerste Van Swindenstraat (panorama: the long dark underpass). Saddle 0.17, end step 0.39: AHN noise and the abutment."
+  },
+  {
+   "census": "road:w802596040",
+   "verdict": "held",
+   "notes": "Hederabrug carries a path over the sunken A10/metro cutting: the streets under it lie at different levels (6.7 m apart: the cutting), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap."
+  },
+  {
+   "census": "road:w11543930",
+   "verdict": "held",
+   "notes": "Nieuwe Hemweg over the Westhaven tracks and Transformatorweg: the streets under it lie at different levels (4.0 m apart), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap."
+  },
+  {
+   "census": "road:w11543937",
+   "verdict": "held",
+   "notes": "Cycle bridge over the tracks and Transformatorweg: the streets under it lie at different levels (3.1 m apart), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap."
+  },
+  {
+   "census": "rail:-3_2@-2398,2522",
+   "verdict": "held",
+   "notes": "Rail over Transformatorweg (panorama: the concrete underpass): the streets under it lie at different levels (1.7 m apart), so one flat floor cap cannot carry them (the record has one street level: schema limit); needs a hand split or a sloped cap."
+  },
+  {
+   "census": "road:w848824154",
+   "verdict": "rejected",
+   "notes": "A skybridge between two office buildings (layer 2, AHN 3.5 m over the ground, no BGT deck): not a ground deck."
+  },
+  {
+   "census": "rail:2_-1@2089,-971",
+   "verdict": "confirmed",
+   "notes": "Rail viaduct over Wijttenbachstraat by Muiderpoort station (panorama: the colonnaded underpass). End step 1.7 m is the platform edge."
+  },
+  {
+   "census": "rail:2_-1@2132,-972",
+   "verdict": "confirmed",
+   "notes": "Rail viaduct over Wijttenbachstraat (panorama: under the deck on its columns). The 5.3 m end step is the station canopy on AHN."
+  },
+  {
+   "census": "rail:2_-2@2083,-1051",
+   "verdict": "held",
+   "notes": "Oosterspoorplein: the passage under Muiderpoort station's tracks (panorama: bicycle parking under the deck); the street level read 6.5 (a track on the deck), so the record's heights are wrong. Held for a hand street level."
+  },
+  {
+   "census": "rail:2_-1@2173,-970",
+   "verdict": "confirmed",
+   "notes": "Rail over Wijttenbachstraat, both deck pieces (panoramas: under the steel deck, the tiled walls). End steps 1.1-1.7 m are the platform edges."
+  },
+  {
+   "census": "rail:1_0@1465,659",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: rail viaduct over Kattenburgerstraat (panorama: under the steel deck on columns)."
+  },
+  {
+   "census": "road:w604698474",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Johan van Hasseltweg over a cycleway (panorama: the underpass under the deck)."
+  },
+  {
+   "census": "rail:2_-1@2134,-436",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: rail viaduct over Zeeburgerdijk (panorama: under the deck on its black columns)."
+  },
+  {
+   "census": "rail:2_0@2246,67",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: rail viaduct over a cycleway (panorama: under the deck, graffiti on the abutment)."
+  },
+  {
+   "census": "rail:2_-2@2066,-1049",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: rail deck over Oosterspoorplein's passage at Muiderpoort station (panorama: the station entrance under the deck)."
+  },
+  {
+   "census": "road:w10528031",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Klaartje de Zwarte-Walvischbrug, a park footbridge over the pond (panorama: the deck)."
+  },
+  {
+   "census": "road:w847117028",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a gangway to a floating building (panorama: the ramp)."
+  },
+  {
+   "census": "road:w847136227",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a jetty gangway at the moorings."
+  },
+  {
+   "census": "road:w1350030856",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footbridge over a pond in the wooded park."
+  },
+  {
+   "census": "road:w1215276330",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footbridge over a ditch in the allotment gardens."
+  },
+  {
+   "census": "road:w799426479",
+   "verdict": "rejected",
+   "notes": "A path bridge over a ditch in the park (panorama: the open park; ortho: the ditch under it): a bridge over water, not a viaduct."
+  },
+  {
+   "census": "road:w1014438411",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the land span of Kraaienplein's bridge over the Buiksloterweg quay cycleway (ortho: the cycleway under the deck's south end; the water span itself is outside the record)."
+  },
+  {
+   "census": "rail:2_0@2227,236",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: rail deck over the Czaar Peterstraat cycle tunnel (panorama: the tiled underpass)."
+  },
+  {
+   "census": "rail:2_-1@2190,-346",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: rail viaduct over Zeeburgerpad between the canal arms (panorama: the graffiti underpass)."
+  },
+  {
+   "census": "rail:1_-2@1811,-1341",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: rail viaduct over Linnaeusstraat (panorama: under the deck by the poster wall)."
+  },
+  {
+   "census": "road:w118446441",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Jan Evertsenstraat's deck over the Rembrandtpark path along the water's edge (ortho: the path under the deck)."
+  },
+  {
+   "census": "rail:1_-3@1172,-2609",
+   "verdict": "held",
+   "notes": "SPOT DISAGREES on heights: the rail deck at RAI station is real (panoramas: the station under the tracks), but nothing is mapped under it and the street level (2.3, the ground beside) is not the station hall's floor, which AHN cannot see. Held: the lateral-ground fallback is not good enough under a station."
+  },
+  {
+   "census": "rail:1_-3@1207,-2594",
+   "verdict": "held",
+   "notes": "SPOT DISAGREES on heights: the same RAI station deck; its street level reads 5.33 from the raised forecourt beside it (AHN dtm 4.5-6.7 around), not the hall under the tracks. Held."
+  },
+  {
+   "census": "rail:1_3@1806,3026",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the metro viaduct over the roundabout's footway (ortho: the path under the deck; panorama: beside the viaduct's parapet)."
+  },
+  {
+   "census": "road:w37009946",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Schepenlaan over a cycleway (panorama: the tiled underpass)."
+  },
+  {
+   "census": "road:w7382949",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Cornelis Lelylaan over the cycle underpass (panorama: in the underpass)."
+  },
+  {
+   "census": "rail:-5_2@-4213,2023",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the rail viaduct over Haarlemmerweg (panorama: the tall columns)."
+  },
+  {
+   "census": "road:w7382994",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the A10 link over Schipluidenlaan and the cycleway (panorama: the underpass), both pieces."
+  },
+  {
+   "census": "rail:-5_2@-4147,2021",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the metro viaduct over Haarlemmerweg (panorama: beside the deck)."
+  },
+  {
+   "census": "road:w377049654",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: IJdoornlaan over a cycleway (ortho: the path under the short deck)."
+  },
+  {
+   "census": "road:w139155961",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Gooiseweg over Rozenburglaan in its dip (panorama: the parapet; street -3.8)."
+  },
+  {
+   "census": "rail:-5_-3@-4460,-2548",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the metro viaduct over Aletta Jacobslaan (panoramas: under the deck on its columns), both pieces."
+  },
+  {
+   "census": "road:w7042476",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Nieuwe Leeuwarderweg over the sunken A10 (ortho: the motorway under the deck); the label says 'the ground' because the A10 was not matched as a way under, but the level (-3.6) is the cutting's."
+  },
+  {
+   "census": "road:w37574494",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Admiraal Helfrichstraat over the canal."
+  },
+  {
+   "census": "road:w530338017",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a residential bridge over the canal by the houseboats."
+  },
+  {
+   "census": "road:w37833014",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Burgemeester Vening Meineszlaan over the pond (panorama: the water by the bridge)."
+  },
+  {
+   "census": "road:w52391699",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Burgemeester Fockstraat over the canal (panorama: the canal from the bridge)."
+  },
+  {
+   "census": "road:w477208627",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footbridge over a pond in the woods."
+  },
+  {
+   "census": "road:w1285365974",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footbridge over the ditch by the allotments."
+  },
+  {
+   "census": "road:w292968059",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a path bridge over the ditch in the woods."
+  },
+  {
+   "census": "road:w356521721",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footbridge over the pond in the park."
+  },
+  {
+   "census": "road:w408640598",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a cycle bridge at the water's corner by the A10."
+  },
+  {
+   "census": "road:w45171106",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): IJdoornlaan over the water (panorama: the guard rail and the water)."
+  },
+  {
+   "census": "road:w376302757",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footbridge over the ditch among the houses."
+  },
+  {
+   "census": "road:w35217026",
+   "verdict": "corrected",
+   "set": {
+    "binds": {
+     "over": [
+      35217026,
+      39952967
+     ],
+     "under": [
+      7382664,
+      1269104014
+     ],
+     "bgt": [
+      "G0363.a7e04117fd314181b72b84524a5dadb2",
+      "L0002.0e3caac76af241f1b06cbbb12348c477",
+      "L0002.61b0f7f7d6274c569b9101ba4a97fb78",
+      "L0002.9562243cc29044b0a5a5ac1c17f65756"
+     ]
+    },
+    "heights": {
+     "streetUnder": -0.1,
+     "deckTop": 5.45,
+     "soffit": 4.55,
+     "soffitEstimated": true
+    }
+   },
+   "notes": "A10 West / Jan van Galenstraat (S104), David's 'no viaduct here?' (beb400ef, 4b0c676d). Ortho: the junction is an oval at the Jan van Galenstraat's level with the A10 West in a cutting through it; this is the southern of the two decks over the cutting (BGT G0363.a7e04117, 1176 m2), carrying the westbound carriageway and its cycle path. Panorama 00056 stands on it: railing at the deck edge, the motorway below. AHN: the street on embankment at 5.1-5.45 on both sides, crest 5.45 on the deck; the A10 under it at -0.17..0.11 (dtm through the oval's opening). Under: the two A10 carriageways only (the ramps and paths the auto draft listed only touch the ring's 4 m margin). Deck top from the crest, not the draft's dsm (cars)."
+  },
+  {
+   "census": "road:w119440847",
+   "verdict": "corrected",
+   "set": {
+    "binds": {
+     "over": [
+      119440847,
+      741646135
+     ],
+     "under": [
+      7382664,
+      1269104014
+     ],
+     "bgt": [
+      "G0363.8e8596772c7f4e2d813f0460d04e5a4d",
+      "L0002.11a2c28b3afa49aebc97532fe8317e78",
+      "L0002.8c317791cdb14c88864a31688b9cabdd",
+      "L0002.ee9b1079cb3f46fa855ccbcf96002ebb"
+     ]
+    },
+    "heights": {
+     "streetUnder": -0.1,
+     "deckTop": 5.4,
+     "soffit": 4.5,
+     "soffitEstimated": true
+    }
+   },
+   "notes": "A10 West / Jan van Galenstraat (S104), the northern deck over the cutting (BGT G0363.8e859677, 1177 m2): the eastbound carriageway (way 741646135) and its cycle path. Panorama 00192 on it looking south: the railing, the far deck across the oval's opening. AHN: approaches 5.14-5.36, deck crest about 5.4; the A10 under at -0.19..0.11. Under: the A10 carriageways only (cycleway 1389367258 and 118449744 meet the margin at grade on the embankment). check:viaducts on the drawn ground: the cycle paths on the embankment at the ring's ends (1389367258, 118449744) are measured as streets under it (clearance 2.32, 1.02) and the east end steps 0.23 m; a ring trimmed 2 m at both ends steps 0.32-0.50 m instead (the drawn embankment at the ends lies 1.5-3 m under AHN), so the BGT ring is kept."
+  },
+  {
+   "census": "road:w36962353",
+   "verdict": "corrected",
+   "set": {
+    "binds": {
+     "over": [
+      36962353
+     ],
+     "under": [
+      168978409
+     ],
+     "bgt": [
+      "G0363.9cbf746c892c4de0a78423b279d854cf"
+     ]
+    },
+    "heights": {
+     "streetUnder": 0.45,
+     "deckTop": 4.9,
+     "soffit": 4.0,
+     "soffitEstimated": true
+    }
+   },
+   "notes": "Jan van Galenstraat east of the A10 junction: the street on its embankment (AHN 4.75-5.0) bridges the cycle underpass, way 168978409 (tunnel=yes, layer -1), BGT deck G0363.9cbf746c (677 m2). The underpass floor at 0.41-0.54 either side; dsm on the deck 4.88. Panorama 01484 looks west along the deck: flush carriageway, no visible bridge, as an embankment culvert-type underpass is. The tunnel regression cycleway-168978409 labels it 'under the rail embankment by the Postjesweg'; it is under the Jan van Galenstraat embankment."
+  }
+ ]
+}

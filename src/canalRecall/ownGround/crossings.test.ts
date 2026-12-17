@@ -92,6 +92,19 @@ test('heights.streetsUnder: one level per ground polygon under the deck, validat
   assert.ok(!('streetsUnder' in runtimeOf([base]).records[0].heights));
 });
 
+test('auto-checked records (review.by auto): validated, in the runtime marked auto, acting like reviewed ones', () => {
+  const auto = record({ id: 'test-auto', reviewed: null, evidence: { sources: ['BGT x'], ortho: [], panoramas: [], notes: '' }, review: { by: 'auto', checks: ['bgt-deck', 'clearance'], at: '2026-12-17' } });
+  assert.deepEqual(validateRecord(auto), []);
+  assert.match(validateRecord({ ...auto, review: { by: 'auto', checks: [], at: '2026-12-17' } }).join(), /review must be/);
+  assert.match(validateRecord({ ...auto, reviewed: { by: 'x', on: '2026-12-17', verdict: 'confirmed' }, evidence: { ...auto.evidence, ortho: ['c'], panoramas: ['p'] } }).join(), /at once/);
+  const rt = runtimeOf([auto, record()]).records;
+  assert.equal(rt.length, 2);
+  assert.equal(rt[0].auto, true);
+  assert.ok(!('auto' in rt[1]));
+  assert.equal(crossingIndex(rt, project).size, 2);
+  assert.equal(runtimeOf([record({ reviewed: null })]).records.length, 0);
+});
+
 test('an empty register changes nothing (byte-identical)', () => {
   const idx = crossingIndex([], project);
   assert.equal(idx.size, 0);

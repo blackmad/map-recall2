@@ -135,6 +135,12 @@ export interface CrossingRecord {
   /** Where tags, the survey and the terrain disagree (from the draft), and how the review settled it. */
   disagreements?: string[];
   reviewed: { by: string; on: string; verdict: 'confirmed' | 'corrected' } | null;
+  /**
+   * Machine provenance (lane 0-B2, 2026-12-17): drafted and checked by scripts/crossings/auto.ts with no eye on the
+   * photos; `checks` names every check it passed. Such a record acts like a reviewed one and carries `auto` in the
+   * runtime extract, so auto records can be told apart, filtered or pulled back.
+   */
+  review?: { by: 'auto'; checks: string[]; at: string };
 }
 
 export interface CrossingFile { version: 1; area: string; description: string; records: CrossingRecord[] }
@@ -196,6 +202,8 @@ export function validateRecord(r: CrossingRecord): string[] {
     else if ((cw.add ?? []).some(n => (cw.drop ?? []).includes(n))) e.push(`${r.id}: game.carriedWays lists a way in both add and drop`);
     if (!r.plan.decks.some(d => d.carries === 'road' || d.carries === 'motorway' || d.carries === 'cycle' || d.carries === 'foot')) e.push(`${r.id}: game.carriedWays on a record without a road deck`);
   }
+  if (r.review && (r.review.by !== 'auto' || !r.review.checks?.length || !/^\d{4}-\d{2}-\d{2}$/.test(r.review.at))) e.push(`${r.id}: review must be { by: 'auto', checks: [...], at: YYYY-MM-DD }`);
+  if (r.review && r.reviewed) e.push(`${r.id}: reviewed by eye and auto at once (drop review)`);
   return e;
 }
 
@@ -230,6 +238,8 @@ export interface CrossingRuntime {
   heights: CrossingRecord['heights'];
   game?: CrossingRecord['game'];
   reviewed: CrossingRecord['reviewed'] | true;
+  /** An auto-checked record (CrossingRecord.review), not read by eye. */
+  auto?: true;
 }
 export interface CrossingRuntimeFile { version: 1; records: CrossingRuntime[] }
 
@@ -241,11 +251,11 @@ const rr = (ring: readonly LngLat[]): LngLat[] => {
   for (const p of ring) { const q = rp(p), l = out[out.length - 1]; if (!l || l[0] !== q[0] || l[1] !== q[1]) out.push(q); }
   return out;
 };
-/** The compact runtime extract of the authored records: reviewed ones only, the fields the game reads, rounded. */
+/** The compact runtime extract of the authored records: reviewed and auto-checked ones only, the fields the game reads, rounded. */
 export function runtimeOf(records: readonly CrossingRecord[]): CrossingRuntimeFile {
   return {
     version: 1,
-    records: records.filter(r => r.reviewed).map(r => {
+    records: records.filter(r => r.reviewed || r.review?.by === 'auto').map(r => {
       const h = r.heights, pl = r.plan;
       const heights: CrossingRecord['heights'] = {
         ...(h.streetUnder !== undefined ? { streetUnder: rh(h.streetUnder) } : {}),
@@ -262,7 +272,7 @@ export function runtimeOf(records: readonly CrossingRecord[]): CrossingRuntimeFi
           ...(pl.abutments?.length ? { abutments: pl.abutments.map(a => ({ ...(a.line ? { line: rr(a.line) } : {}), ...(a.ring ? { ring: rr(a.ring) } : {}) })) } : {}),
           ...(pl.portals?.length ? { portals: pl.portals.map(p => ({ at: rp(p.at), headingDeg: p.headingDeg, ...(p.open ? { open: true } : {}) })) } : {}),
         },
-        heights, ...(r.game ? { game: r.game } : {}), reviewed: true as const,
+        heights, ...(r.game ? { game: r.game } : {}), reviewed: true as const, ...(!r.reviewed ? { auto: true as const } : {}),
       };
     }),
   };

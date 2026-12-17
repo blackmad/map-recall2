@@ -236,7 +236,6 @@ var CanalRecallRoadProjection = (() => {
     for (const [name, length] of motor) if (length > share * (total.get(name) ?? 0)) names.add(name);
     return names;
   }
-  var PARK_BICYCLE_DENIED = /* @__PURE__ */ new Set([...BICYCLE_DENIED, "use_sidepath"]);
 
   // src/canalRecall/routing/roadExtract.ts
   var ROAD_EXTRACT_MAGIC = "CRRX";
