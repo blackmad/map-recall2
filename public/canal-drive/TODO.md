@@ -34,8 +34,7 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   2-30), elevations from the October street survey, then re-export against the retired `chunk-face-kinker-*` chunks.
   Upper storeys only: the shop zone belongs to the live-retail thread (`retailBay()`), whose pilot (2-30, 86-110) lands
   first; re-export those two after it.
-- **Still unlike the photo** (P3, per the lane hand-backs): oba-banne SW wall drawn as curtain wall where the 2025
-  panorama shows a set-back brick front (Elmo's); hva-wibauthuis reads red brick under 2024-25 scaffolding (2016 views
+- **Still unlike the photo** (P3, per the lane hand-backs): hva-wibauthuis reads red brick under 2024-25 scaffolding (2016 views
   used) and keeps four ~115 m2 blank-wall warnings on corner facets (an audit clustering artefact, would fail as a new
   export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; kabouters doors are flat
   boxes (photo: pointed arches) and its gallery card still looks at the garden side; danzigerkade-165 blade undersides
