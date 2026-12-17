@@ -33,3 +33,12 @@ export const NOTE_PINS: readonly NotePin[] = [
   // The pand's largest BAG unit (450 m2) is Blokker's: the row goes to it; Ram's Roti stays a unit, its word joined.
   { note: 'fd4b1574', place: "Ram's Roti West, Jan van Galenstraat 107", pand: P('0363100012064954'), expect: { word: 'BLOKKER', unitWord: 'RAMS ROTI' } },
 ];
+
+/** The staleness rank's pins (shopStaleRank.ts): `top` true must rank within the review list's first 200, false must not
+ *  (Foursquare refreshed WorkCycles at Lijnbaansgracht 32-B on 2026-09-05: note 596f6b58's doubt is answered "open"). */
+export const STALE_NOTE_PINS: ReadonlyArray<{ note: string; place: string; pand: string; top: boolean }> = [
+  { note: '2d5109da', place: 'Flowers & Powers, De Clercqstraat 24-H', pand: P('0363100012156758'), top: true },
+  { note: '9d0e94b4', place: 'IJscuypje, De Clercqstraat 30-H', pand: P('0363100012156077'), top: true },
+  { note: 'ed8e0628', place: 'Bilder & de Clercq, De Clercqstraat 44', pand: P('0363100012237236'), top: true },
+  { note: '596f6b58', place: 'WorkCycles, Lijnbaansgracht 32-B', pand: P('0363100012168623'), top: false },
+];
