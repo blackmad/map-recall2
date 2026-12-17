@@ -414,7 +414,8 @@
       "w266597659",
       "NL.IMBAG.Pand.0363100012172836",
       "NL.IMBAG.Pand.0363100012171348",
-      "NL.IMBAG.Pand.0363100012172951"
+      "NL.IMBAG.Pand.0363100012172951",
+      "NL.IMBAG.Pand.0363100012172950"
     ],
     "footprint": {
       "centre": [
@@ -280448,7 +280449,8 @@
     "landmarkId": "iconic_houseboat-schoonschip-south",
     "modelUrl": "./models/houseboat-schoonschip-south.glb",
     "suppressOsmIds": [
-      "w294351816"
+      "w294351816",
+      "NL.IMBAG.Pand.0363100012242985"
     ],
     "spatialSuppression": false,
     "footprint": {
