@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "OLVG West has its main entrance",
+      "text": "OLVG West on the Jan Tooropstraat was a white box with blue windows and no way in. It is now the dark brick hospital blocks on white columns, with ribbon windows, the white 1966 block, and the two-storey glass entrance hall with its timber fins and the big blue 164.",
+      "where": [
+        4.83852,
+        52.37207
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-olvg-west-before.jpg",
+          "alt": "OLVG West as a plain white box with blue windows",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-olvg-west-after.jpg",
+          "alt": "The OLVG West entrance hall with timber fins beside the dark brick block",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Mr. Blou's kiosk wears its own boards",
       "text": "The Mr. Blou kiosk now has its cream name board with MR BLOU I LOVE YOU and VEGAN, the red-lettered side boards for breakfast to sandwiches, the eye panels at both ends, the chalkboard menus, a counter with its vitrine and the yellow corrugated base.",
       "where": [

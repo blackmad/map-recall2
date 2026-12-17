@@ -628,15 +628,16 @@
   "triangles": 915
  },
  "olvg-west": {
-  "sourceHash": "206c5afdefa09cf2",
-  "buildVersion": 2,
-  "bytes": 64064,
-  "triangles": 2563,
+  "sourceHash": "f1c366307ddd1005",
+  "buildVersion": 3,
+  "bytes": 164940,
+  "triangles": 11751,
+  "far": true,
   "lod2": {
-   "sourceHash": "206c5afdefa09cf2",
+   "sourceHash": "f1c366307ddd1005",
    "buildVersion": 6,
-   "bytes": 8988,
-   "triangles": 475
+   "bytes": 23888,
+   "triangles": 955
   }
  },
  "olvg-oost": {
