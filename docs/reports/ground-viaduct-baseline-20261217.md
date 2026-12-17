@@ -8,8 +8,9 @@ way over land (dry decks, viaducts), and the feedback queue's ground and viaduct
 Files:
 
 - `docs/reports/ground-audit-baseline-20261217.json`: the compact audit summary (city and ride-priority totals, causes,
-  the ranked cells, every cell in one line, where each named place ranks). Full output, gitignored:
-  `artifacts/ground-audit/baseline.json` and `part0-3.json` (`audit-ground.ts --city --shard=i/4`, then `--merge`).
+  the ranked cells, every cell in one line, where each named place ranks). Full output:
+  `artifacts/ground-audit/baseline.json` (tracked since G0, replaced here: it was the 2026-11-10 baseline; the
+  `--named` gate reads it) and the gitignored `part0-3.json` (`audit-ground.ts --city --shard=i/4`, then `--merge`).
 - `docs/reports/viaduct-census-top100-20261217.json`: the top 100 viaducts with their worst crossings, counts per class.
   Every row (2,100): `artifacts/ground-audit/viaduct-census.json` (gitignored).
 - `scripts/own-ground/viaduct-census.ts` (the census), `scripts/own-ground/audit-summary.ts` (the summary).
