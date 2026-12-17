@@ -704,6 +704,8 @@ import {buildKinkerstraat382} from './kinkerstraat-382-builder';
 import {buildKinkerstraat386_392} from './kinkerstraat-386-392-builder';
 import {buildKinkerstraat1_29} from './kinkerstraat-1-29-builder';
 import {buildKinkerstraat2_30} from './kinkerstraat-2-30-builder';
+import {takeRetailBays} from './hand-block-kit';
+import {writeRetailBaySidecar} from './retail-bay-sidecar';
 import {buildKinkerstraat56_84} from './kinkerstraat-56-84-builder';
 import {buildKinkerstraat86_110} from './kinkerstraat-86-110-builder';
 import {buildKinkerstraat112_116} from './kinkerstraat-112-116-builder';
@@ -1090,6 +1092,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   if(skipReady(id)){skipped.push(id);continue;}
   built.push(id);
   parts=[];
+  // Open retail bays (hand-block-kit retailBay(), live retail plan 2026-12-17): the collector starts empty for each model.
+  takeRetailBays();
   // nearbar-kit's sink is module state: a builder that sets it and returns without setSink(0) (artis-aquarium, american-hotel)
   // sank every later model's slabs in a one-process build (Z1, 2026-10-20: Lloyd Hotel buried 9 -> 34, Vondelkerk overhang 0 -> 6).
   setSink(0);
@@ -1930,6 +1934,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     external=true;
   }
   if(external){built.pop();externals.push(id);console.log(id,'no in-driver builder; GLB kept from its own pipeline');continue;}
+  // A builder that cut open retail bays declares them beside its model (scripts/landmarks/<id>-retail-bays.json, read by scripts/retail-bays/build.ts).
+  {const bays=takeRetailBays();if(bays.length)writeRetailBaySidecar(process.cwd(),spec as never,bays,c=>(spec as {materialOverrides?:Record<string,string>}).materialOverrides?.[c]??palette[c as Colour]);}
   // Installed statue reconstructions (installed-figures.ts): the kit figure is swapped for the user-picked TRELLIS.2/TripoSR mesh.
   {const swap=await applyInstalledFigures(id,parts);if(swap)console.log(id,'installed figures',JSON.stringify(swap));}
   // Keep the lod1 and lod2 records (lod2 was dropped here until 2026-11-22: a full rebuild erased 537 lod2 entries);

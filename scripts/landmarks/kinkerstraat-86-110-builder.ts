@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, defaultRowZone, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-86-110-footprints.json';
 
@@ -33,7 +33,8 @@ const W01_WINS: Win[] = [];
 const ALL_AXES: number[] = [];
 PANDS.forEach(([s0, s1]) => {
   const w = s1 - s0, c = (s0 + s1) / 2;
-  W01_WINS.push(shop(c, Math.max(2.6, w - 1.1), [0.1, 3.4], C.dark));
+  // every ground storey here is an ordinary shopfront: an open retail bay the live shop layer fills (plan 2026-12-17)
+  W01_WINS.push(retailBay(c, Math.max(2.6, w - 1.1), [0.1, 3.4]));
   const n = w > 7.5 ? 5 : w > 5.8 ? 4 : 3;
   const pitch = (w - 0.8) / n;
   for (let k = 0; k < n; k++) {
