@@ -1314,3 +1314,95 @@ test('dateTabletLayout: a pointed banner, the figures centred inside it; swallow
   assert.throws(() => dateTabletLayout({text: '17.45', width: 1, height: 0.4}));
   assert.throws(() => dateTabletLayout({text: '1745', width: 0.2, height: 0.4}));
 });
+
+// ---- open retail bays (retailBay(), live retail plan 2026-12-17) ----
+import {buildHandBlock, clampBayDepth, retailBay, shop, takeRetailBays, type Front} from './hand-block-kit';
+import {leftToRight, nativeToEastNorth, nativeToLngLat, pandOfBay, retailBaySidecar} from './retail-bay-sidecar';
+import {bayEdge} from '../../src/canalRecall/retailBays/frame';
+import {bayProblems} from '../../src/canalRecall/retailBays/safeguard';
+import type {BuildingTools} from './cultural-builders';
+
+/** A 10 m wide, `deep` m deep, 10 m tall box (native x east, z south), its street front the south wall at z = deep / 2. */
+function box(deep: number) {
+  const h = deep / 2, c: [number, number][] = [[-5, -h], [5, -h], [5, h], [-5, h]];
+  const walls = c.map((p, i) => { const q = c[(i + 1) % 4]; return {type: 'WallSurface', rings: [[[p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], 10, q[1]], [p[0], 10, p[1]]]]}; });
+  return {surfaces: [...walls, {type: 'RoofSurface', rings: [c.map(p => [p[0], 10, p[1]])]}], nativeRing: c};
+}
+const tools = () => {
+  const parts: {c: string; n: number}[] = [];
+  return {parts, b: {add: (g: {getAttribute: (n: string) => {count: number}}, c: string) => parts.push({c, n: g.getAttribute('position').count})} as unknown as BuildingTools};
+};
+const front = (deep: number, win: ReturnType<typeof shop>): Front => ({tag: 'f', a: [-5, deep / 2], b: [5, deep / 2], n: [0, 1], segs: [{s: [0, 10], bands: [[3.8, 'slate'], [99, 'brick']], wins: [win]}]});
+const build = (deep: number, win: ReturnType<typeof shop>) => {
+  const t = tools();
+  takeRetailBays();
+  buildHandBlock(t.b, {src: box(deep), fronts: [front(deep, win)], wall: 'brick', roof: 'slate', ledge: 'stone', setbackAbove: 20, plain: () => true});
+  return {parts: t.parts, bays: takeRetailBays()};
+};
+
+test('retailBay is shop()\'s cut with no glass, frame or bars: a void lined matt dark, 4 m deep by default', () => {
+  const w = retailBay(5, 4, [0.1, 3.35]);
+  assert.deepEqual({s: w.s, w: w.w, y: w.y}, {s: 5, w: 4, y: [0.1, 3.35]});
+  assert.deepEqual(w.o, {depth: 4, cols: 1, edge: 0, back: 'dark', reveal: 'dark', sill: false});
+  assert.deepEqual(w.bay, {});
+  assert.equal(w.across, true);
+  assert.equal(retailBay(5, 4, undefined, {depth: 1.8, lining: 'bronze'}).o!.depth, 1.8);
+  assert.equal(retailBay(5, 4, undefined, {lining: 'bronze'}).o!.reveal, 'bronze');
+  assert.equal(shop(5, 4).bay, undefined);
+});
+
+test('a shop() build registers no bay and draws glass; a retailBay() build registers one bay and draws no glass', () => {
+  const glazed = build(8, shop(5, 4, [0.1, 3.35]));
+  assert.equal(glazed.bays.length, 0);
+  assert.ok(glazed.parts.some(p => p.c === 'glass'));
+  const open = build(8, retailBay(5, 4, [0.1, 3.35]));
+  assert.equal(open.parts.some(p => p.c === 'glass'), false);
+  assert.ok(open.parts.some(p => p.c === 'dark'));
+  assert.equal(open.bays.length, 1);
+  const [bay] = open.bays;
+  assert.equal(bay.front, 'f');
+  assert.deepEqual(bay.s, [3, 7]);
+  assert.deepEqual(bay.a.map(v => +v.toFixed(6)), [-2, 4]);
+  assert.deepEqual(bay.b.map(v => +v.toFixed(6)), [2, 4]);
+  assert.deepEqual(bay.n.map(v => +v.toFixed(6)), [0, 1]);
+  assert.deepEqual([bay.y0, bay.y1, bay.depthM, bay.wallCol], [0.1, 3.35, 4, 'slate']);
+});
+
+test('the void is clamped 30 cm short of the back wall, never under 30 cm', () => {
+  assert.equal(build(3, retailBay(5, 4, [0.1, 3.35])).bays[0].depthM, 2.7);
+  assert.equal(clampBayDepth([-2, 0], [2, 0], [0, 1], 0, 3, 4, [{p: [-5, -0.4], q: [5, -0.4], y0: 0, y1: 10}]), 0.3);
+  // an obstacle above the bay (a wall standing on the roof) does not clamp it
+  assert.equal(clampBayDepth([-2, 0], [2, 0], [0, 1], 0, 3, 4, [{p: [-5, -1], q: [5, -1], y0: 10, y1: 12}]), 4);
+});
+
+test('the sidecar: surveyed placement to lng/lat, viewer\'s left to right, pand by footprint, band paint', () => {
+  const spec = {id: 'm', surveyed: {anchor: [4.9, 52.37] as [number, number], northOffsetDegrees: 0}};
+  // x east, z south at rotation 0
+  assert.deepEqual(nativeToEastNorth(spec, [3, 4]).map(v => +v.toFixed(9)), [3, -4]);
+  // northOffset 90: mesh +X on bearing 180 (south), +Z on bearing 270 (west)
+  const r = nativeToEastNorth({...spec, surveyed: {...spec.surveyed, northOffsetDegrees: 90}}, [1, 2]);
+  assert.deepEqual(r.map(v => +v.toFixed(9)), [-2, -1]);
+  assert.equal(leftToRight([0, 0], [1, 0], [0, -1]), true);
+  assert.equal(leftToRight([1, 0], [0, 0], [0, -1]), false);
+  const {bays} = build(8, retailBay(5, 4, [0.1, 3.35]));
+  const fp = {bagId: '0363100000000001', extraBagIds: ['0363100000000002'], nativeRings: [[[-5, -4], [0, -4], [0, 4], [-5, 4]], [[0, -4], [5, -4], [5, 4], [0, 4]]]};
+  // the bay's middle is on the party line x = 0: its quarter points settle it on the first ring holding one
+  assert.equal(pandOfBay(fp, bays[0]).pandId, '0363100000000002');
+  assert.equal(pandOfBay(fp, {...bays[0], a: [-4, 4], b: [-1, 4]}).pandId, '0363100000000001');
+  for (const northOffsetDegrees of [0, 37, -120]) {
+    const sp = {...spec, surveyed: {...spec.surveyed, northOffsetDegrees}};
+    const {sidecar} = retailBaySidecar(sp, fp, bays, c => ({slate: '#4A525D'} as Record<string, string>)[c]);
+    assert.equal(sidecar.schema, 'retail-bays-sidecar-v1');
+    const b = sidecar.bays[0];
+    assert.equal(b.paint, '#4a525d');
+    assert.deepEqual(bayProblems({...b, model: 'm', mode: 'open'}), []);
+    // the live layer's edge: 4 m long, its right-hand normal the street side (the native normal, rotated)
+    const e = bayEdge(b, {lng: 4.9, lat: 52.37}), N = nativeToEastNorth(sp, [0, 1]);
+    assert.ok(Math.abs(e.len - 4) < 0.01, `len ${e.len}`);
+    assert.ok(e.nx * N[0] + e.ny * N[1] > 0.999);
+  }
+  // a measured paint wins over the band
+  const painted = build(8, retailBay(5, 4, [0.1, 3.35], {paint: '#ece6da'})).bays;
+  assert.equal(retailBaySidecar(spec, fp, painted, () => '#000000').sidecar.bays[0].paint, '#ece6da');
+  assert.deepEqual(nativeToLngLat(spec, [0, 0]), [4.9, 52.37]);
+});
