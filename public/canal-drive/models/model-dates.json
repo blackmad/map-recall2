@@ -3551,6 +3551,11 @@
       "version": "9c794a78b5cfe637",
       "dateSource": "asset-update"
     },
+    "food-center-gate": {
+      "updatedAt": "2026-12-17T20:20:45.897Z",
+      "version": "208e9e2fee174a54",
+      "dateSource": "asset-update"
+    },
     "forum-office": {
       "updatedAt": "2026-11-07T01:35:18.484Z",
       "version": "18aa1e44fd636fda",
@@ -11149,6 +11154,11 @@
     "sofitel-the-grand-1926.lod2": {
       "updatedAt": "2026-11-23T04:02:49.804Z",
       "version": "348ffdd483515b70",
+      "dateSource": "asset-update"
+    },
+    "soundgarden": {
+      "updatedAt": "2026-12-17T20:10:19.449Z",
+      "version": "a95121e535adf19f",
       "dateSource": "asset-update"
     },
     "spaarbank-singel-548": {

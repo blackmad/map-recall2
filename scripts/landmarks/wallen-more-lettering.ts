@@ -50,6 +50,9 @@ const LINES: [string, keyof typeof fonts][] = [
   ['GULPENER', 'archivo'],
   // lane sigfronts-20261217: the Dijkman Muziek fascia and blade sign (a geometric sans; Archivo Black is the nearest open font here)
   ['DIJKMAN', 'archivo'],
+  // lane landmarks3-20261217: the Food Center Amsterdam gate's half-disc and band (a bold sans; Archivo Black approximates it)
+  ['FOOD CENTER AMSTERDAM', 'archivo'],
+  ['GROOTHANDELSMARKT IN VERS EN DIVERS', 'archivo'],
 ];
 const lines = Object.fromEntries(LINES.map(([t, f]) => {
   const font = fonts[f];
