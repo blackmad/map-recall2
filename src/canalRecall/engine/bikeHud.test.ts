@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   BIKE_HUD_BAR_NDC_Y, BIKE_HUD_GRIP_END, BIKE_HUD_MAX_GRIP_NDC_X, projectBike, BIKE_HUD_MAX_STEER, BIKE_HUD_REST, bikeHudFromQuery, bikeHudGeometry, bikeHudLayout, bikeHudMoving,
-  enuToBody, stepBikeHudMotion, triangleCount, type V3,
+  enuToBody, stepBikeHudMotion, triangleCount, tube, type V3,
 } from './bikeHud';
 
 const close = (a: number, b: number, tol: number, msg = '') => assert.ok(Math.abs(a - b) <= tol, `${msg} ${a} vs ${b}`);
@@ -117,4 +117,33 @@ test('geometry: a few hundred triangles in two parts, finite, unit normals', () 
     for (let i = 0; i < part.normals.length; i += 3) close(Math.hypot(part.normals[i], part.normals[i + 1], part.normals[i + 2]), 1, 1e-6);
   }
   assert.equal(JSON.stringify(bikeHudGeometry()), JSON.stringify(g), 'deterministic');
+});
+
+test('geometry: every face winds counter-clockwise seen from outside (the layer draws front faces only)', () => {
+  // Before 2026-12-17 the tubes and discs were wound inside out, so the bars showed their far inner walls and read
+  // as loose tubes with gaps at the joints.
+  const g = bikeHudGeometry();
+  for (const part of [g.steer, g.frame]) {
+    const p = part.positions, n = part.normals;
+    for (let i = 0; i < p.length; i += 9) {
+      const u = [p[i + 3] - p[i], p[i + 4] - p[i + 1], p[i + 5] - p[i + 2]], v = [p[i + 6] - p[i], p[i + 7] - p[i + 1], p[i + 8] - p[i + 2]];
+      const f = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      const d = f[0] * (n[i] + n[i + 3] + n[i + 6]) + f[1] * (n[i + 1] + n[i + 4] + n[i + 7]) + f[2] * (n[i + 2] + n[i + 5] + n[i + 8]);
+      assert.ok(d >= 0, `triangle ${i / 9} faces inward`);
+    }
+  }
+});
+
+test('tube: one shared ring per path point, so consecutive segments meet with no gap', () => {
+  const m = { positions: [] as number[], normals: [] as number[], colors: [] as number[] };
+  tube(m, [[0, 0, 0], [0.1, 0, 0], [0.15, 0, 0.08]], 0.01, [1, 1, 1], 6);
+  // Collect the corner points of each segment's triangles; the joint ring must be the same points for both.
+  const ptsOf = (seg: number) => {
+    const s = new Set<string>();
+    for (let t = seg * 12; t < (seg + 1) * 12; t++) for (let c = 0; c < 3; c++) s.add(m.positions.slice(t * 9 + c * 3, t * 9 + c * 3 + 3).map(x => x.toFixed(9)).join(','));
+    return s;
+  };
+  const a = ptsOf(0), b = ptsOf(1);
+  const shared = [...a].filter(k => b.has(k));
+  assert.equal(shared.length, 6, 'six ring points shared at the bend');
 });
