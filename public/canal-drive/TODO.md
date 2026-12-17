@@ -59,10 +59,58 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   32,397 samples lowered, max 7.73 m Europaboulevard). Publishing it changes the default (roads drawn on the relief over
   a deck drop into the passage unless registered decks are on): ship it together with the registered default, after
   David's ride. Open questions for David: ways without OSM bridge tags (a way list in the record?), multi-record roads.
-- **In flight:** 0-B2 crossing records in bulk (auto-drafted from BGT/AHN/OSM, auto-checked, provenance `auto`, failures
-  and a 5 % spot sample read against orthophoto and panorama).
-- **Pre-existing red on main (not Lane 0):** `check:ground-spots` 434f9ae2 Korte Prinsengracht "pin is live";
-  `check:rail-street` frans-de-wollant-tram; `check:rail-joins`; `check:whats-new-images` window-recess before frames.
+- **Crossing records (0-B2, bulk, outward from the Dam):** `scripts/crossings/auto.ts` drafts from BGT/AHN/OSM, checks
+  source agreement + check:viaducts + OSM layer cross-checks (steps-anchor, layer-agrees), and writes
+  `data/crossings/viaducts-auto.json` (`review.by: 'auto'`, pull-back-able) and reader-read `viaducts.json`. Runtime has
+  69 records. Within 3 km of the Dam every census row is decided: 18 reader-registered records, most rows are bridges
+  over water or not decks (water 83, rejected 18, held 16); within 5 km 25 reader + 1 auto registered, **161 rows still
+  in the reader queue** (`artifacts/crossings/auto/queue.json`), then the 8 km ring. City-wide dry run: 88 auto passes,
+  597 for the reader. Spot check 57/58 agree. 21 records fail check:viaducts on the drawn ground and stay out of the
+  runtime (re-admit via known.json, or after the edge/ramp work). Open: Sloterdijk Orlyplein `streetUnder` 2.17 is the
+  platforms (rail bed ~−0.3); one street level per record cannot express several streets under one deck (saddle is the
+  largest failure class); station ground fallback (RAI); Centraal bus-station ramps need hand records; tunnel
+  `cycleway-168978409` is under the Jan van Galenstraat embankment, not the Postjesweg rail embankment, and its slot
+  cuts the embankment (street 0.54 vs ~4.9).
+- **OSM tags to take in (David 2026-12-17, ranked by faults near the centre):**
+  - AHN ramp relief for untagged slip roads and ramps (no bridge/layer/embankment tags in OSM), first case A10 West /
+    Jan van Galenstraat (~52.3731, 4.8423, notes beb400ef 4b0c676d): only the street is a viaduct there; the A10 is at
+    grade under it and the ramps rise to the deck ends.
+  - Steps with `layer` (409 ways, 106 within 3 km of the Dam) as deck-end height anchors in the bulk records.
+  - `layer=` on non-bridge, non-tunnel ways (1,221, 194 within 3 km) as a source-agreement cross-check in the bulk
+    records' automatic checks (disagreement → reader, never auto-pass).
+  - Not worth it: man_made=bridge (BGT overbruggingsdeel is better), embankment/cutting/incline/maxheight (0–2 ways on
+    Amsterdam highways; AHN is the source), bridge:structure (25), level= (stations/indoor).
+- **Round 2 of registered decks (on main, still behind `?dryWayDecks=registered`):** decks no longer need the OSM bridge
+  tag (level-match rule plus `game.carriedWays {add,drop}` per record), caps taper 1:1.5 into the relief and close the
+  gaps between a record's decks (`capTaper`), a deck only ramps out onto an approach (embankment cycle paths at deck
+  ends count), `heights.streetsUnder` takes several street levels per record. check:viaducts measures edge faults per
+  record against `check-viaducts.edges.json` (fails above 1.05×, asks for a lower ceiling below 0.8×); registered 20/28
+  on the named places, all 16 Jan van Galenstraat edge places reduced (585 → 503 faults). Still open: pale scratch
+  lines along deck sides (T-junction cracks between deck and relief triangles); the A10 West northern deck
+  (auto-jan-van-galenstraat-3937-281) and the cycle underpass (3867-254) are held; `auto-rail-2133-438` clearance 2.35 m
+  once the taper is on (known.json, re-check with streetsUnder).
+- **Cycle tunnel 168978409 at A10 West (named place):** its open slot cuts the Jan van Galenstraat embankment; it needs a
+  covered-passage feature (a deck over the slot), not a cut. Not done.
+- **check:rail-joins, 13 left (not Lane 0, from 7ac640f1f4 and the 6.5 m rail floor):** Haarlemmer Houttuinen 7 joins:
+  the heavy-rail masonry floor of 6.5 m (railProfile.ts, 1df572fb99) against the level-crossing ramp. **Needs David's
+  decision** (floor wins, or the ramp wins there). Six road-over-track deck ends: A10/IJburglaan (4.9722, 52.3673) and
+  Ringweg-West (4.855, 52.406). Centraal 2531,8608 and 2509,8572 are worse after the records merge and are back on the
+  allow list. Fixed and green: check:ground-spots 434f9ae2 (`deckLevelReach`, 0725b9c62b), check:rail-street
+  frans-de-wollant (only non-bridge rails to the slot planner, 7a473c5d8d), the Centraal joins (insideCut/locateCut,
+  80a6d45966).
+- **Ground v2 frames fix (1fd60d78c1):** baked triangles are not swapped in around decks, cuts and caps (the worker's own
+  zone, groundV2Keep.ts) or over the cell edge; `?groundV2=1` alone no longer turns the floor caps on. 12/12 places same
+  or better, 36/36 cells byte-identical with the flag off. Next: bake with the neighbours' overhangs so the own-zone
+  shrinks; G2c constraints; then the LOD 1 pass; then G2d after David's ride.
+- **Still red on main, not Lane 0:** `check:whats-new-images` window-recess before frames, and the shop/buurt/landmark
+  units listed in the gate.
+
+## Far rows follow-ups (P2, 2026-12-17) — HISTORY "Far walls keep their storeys"
+
+- Measure the far rows' GPU cost on a real GPU (M-series desktop and an iPhone) at `brederode-25-wsw`: 16 extra
+  fetches per far facade pixel. If the phone pays too much, try 4 taps on touch (`FAR_ROWS_TAPS`).
+- Far prisms (SHL1, `farShells.ts`) still draw one flat tint per building; giving them a v coordinate (eaves height
+  rows) would let them take the same row sample.
 
 ## Gameplay and UI rethink (P1, David said go 2026-12-17)
 

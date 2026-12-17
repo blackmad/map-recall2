@@ -25,7 +25,7 @@ const OUT = opt('out', 'artifacts/own-ground/staging/ground-height-v1-caps');
 
 const index = JSON.parse(readFileSync(join(SRC, 'index.json'), 'utf8')) as GroundIndex;
 const caps: GridFloorCap[] = floorCaps(CROSSINGS, ll => { const p = lngLatToRd(ll); return [p.x, p.y]; })
-  .map(c => ({ id: c.id, rings: c.rings, z: c.streetNAP })).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  .map(c => ({ id: c.id, rings: c.rings, z: c.streetNAP, ...(c.levels ? { levels: c.levels.map(l => ({ ring: l.ring, z: l.nap })) } : {}) })).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 mkdirSync(OUT, { recursive: true });
 cpSync(SRC, OUT, { recursive: true });
 const T = index.tileSizeM, predictor = index.predictor ?? 'dx';

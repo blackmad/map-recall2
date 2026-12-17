@@ -748,7 +748,7 @@ export interface RoadBuildInput {
  * the road's half-width GroundSurface.height falls back to the relief, which under a bridge is the canal; a
  * voetpad polygon at the parapet would drape into the water). The decks whose box meets `rect` ± `pad`.
  */
-export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60): HeightFn {
+export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true): HeightFn {
   const decks = surface.decks.filter(d => { const [x0, y0, x1, y1] = d.profile.bbox; return !(x1 < rect[0] - pad || x0 > rect[2] + pad || y1 < rect[1] - pad || y0 > rect[3] + pad); });
   const P = 15;
   return (x, y) => {
@@ -757,7 +757,7 @@ export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, 
       const [x0, y0, x1, y1] = d.profile.bbox;
       if (x < x0 - P || x > x1 + P || y < y0 - P || y > y1 + P) continue;
       const at = GroundSurface.locate(d, x, y);
-      if (at.d === Infinity || at.lateral > at.halfWidth + P) continue;
+      if (at.d === Infinity || (reachBound && at.lateral > at.halfWidth + P)) continue;
       if (at.lateral <= at.halfWidth) inside = true;
       // Apply the same longitudinal end-ease as GroundSurface.height so h >= 1 deck polygons meet h === 0 approach
       // polygons seamlessly at abutments instead of holding full un-eased deck height into a vertical cliff.
