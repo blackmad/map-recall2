@@ -258,6 +258,20 @@ class HUD {
     ctx.fillText(name, x, y + 1);
   }
 
+  /** The plaque's street name as a blue enamel sign (enamelSign.ts): blue
+   *  enamel is a place name, and a name you may see is a sign. While the name
+   *  is the question the slot stays paper ("? ? ?"), and a right answer screws
+   *  the sign on (`signRevealMs`, ms since the answer). Returns false when it
+   *  drew nothing, so the caller draws the paper text. */
+  _drawNameSign(ctx, { answerHidden, routeName, left, top, height, maxWidth, signRevealMs }) {
+    const ui = window.CanalRecallUi;
+    if (answerHidden || !routeName || !ui?.drawEnamelSign) return false;
+    const layout = ui.enamelSignLayout((text, font) => { ctx.font = font; return ctx.measureText(text).width; },
+      { x: left, top, height, maxWidth, text: routeName });
+    ui.drawEnamelSign(ctx, layout, ui.signRevealPose(signRevealMs, !!this.reducedMotion));
+    return true;
+  }
+
   /** The one plaque on the left: where you are, then how you are doing.
    *
    *  This replaces two cards ("RECALL" score + "STREET" name) that sat in a
@@ -270,12 +284,12 @@ class HUD {
     routeName = '', neighborhood = '', answerHidden = false,
     correct = 0, attempts = 0, points = 0, streak = 0, gamey = true,
     trip = '', feedback = '', restrictionNote = '', destination = null,
-    tally = null,
+    tally = null, signRevealMs = null,
   } = {}) {
     if (this.layout?.destinationInRecall) {
       this._drawMergedPlaque(ctx, {
         routeName, neighborhood, answerHidden, correct, attempts, points, streak, gamey,
-        feedback, restrictionNote, destination, tally,
+        feedback, restrictionNote, destination, tally, signRevealMs,
       });
       return;
     }
@@ -302,10 +316,12 @@ class HUD {
     // The name is withheld while it is the question; the HUD must never answer
     // it. Ellipsised, so a long street cannot run off a phone screen.
     let y = rect.y + pad + nameSize - 4;
-    ctx.font = this._font(800, nameSize, surface.fontPlaque);
-    ctx.fillStyle = surface.ink;
-    const headline = answerHidden ? '? ? ?' : (routeName || '—');
-    ctx.fillText(this._fit(ctx, headline.toUpperCase(), inner), left, y);
+    if (!this._drawNameSign(ctx, { answerHidden, routeName, left: left - 1, top: rect.y + pad - 4, height: nameSize + 6, maxWidth: inner + 2, signRevealMs })) {
+      ctx.font = this._font(800, nameSize, surface.fontPlaque);
+      ctx.fillStyle = surface.ink;
+      const headline = answerHidden ? '? ? ?' : (routeName || '—');
+      ctx.fillText(this._fit(ctx, headline.toUpperCase(), inner), left, y);
+    }
 
     // Where and how fast, on one line. The neighbourhood yields to the trip
     // readout rather than the other way round: the numbers never move.
@@ -368,7 +384,7 @@ class HUD {
    *  odometer and novelty stay on the roomier layouts. */
   _drawMergedPlaque(ctx, {
     routeName, neighborhood, answerHidden, correct, attempts, points, streak, gamey,
-    feedback, restrictionNote, destination, tally: tallyOverride = null,
+    feedback, restrictionNote, destination, tally: tallyOverride = null, signRevealMs = null,
   }) {
     const surface = window.CanalRecallUi.hudSurface;
     const rect = this._rect('recall', { x: 12, y: 12, width: CANVAS_W - 24, height: 56 });
@@ -397,10 +413,13 @@ class HUD {
       headlineRight -= 10;
     }
     ctx.textAlign = 'left';
-    ctx.font = this._font(800, 19, surface.fontPlaque);
-    ctx.fillStyle = surface.ink;
-    const headline = answerHidden ? '? ? ?' : (routeName || '—');
-    ctx.fillText(this._fit(ctx, headline.toUpperCase(), headlineRight - left), left, y + 2);
+    if (!this._drawNameSign(ctx, { answerHidden, routeName, left: left - 1, top: y - 15, height: 22, maxWidth: headlineRight - left + 2, signRevealMs })) {
+      ctx.font = this._font(800, 19, surface.fontPlaque);
+      ctx.fillStyle = surface.ink;
+      const headline = answerHidden ? '? ? ?' : (routeName || '—');
+      ctx.fillText(this._fit(ctx, headline.toUpperCase(), headlineRight - left), left, y + 2);
+    }
+    ctx.textAlign = 'left';
 
     // Row 2: where and how well on the left; where to on the right. The score
     // never moves; the neighbourhood and destination name trim to fit.

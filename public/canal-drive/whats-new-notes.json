@@ -35,8 +35,127 @@
     },
     {
       "date": "2026-12-17",
-      "title": "Chain shops get their own shopfronts",
-      "text": "Thirteen of the most common chains in town no longer share one black box frame with a board floating over it. Each front is now read off its own branches in the city's street panoramas, and its board sits flush in the building's own piers. Albert Heijn and Jumbo get anthracite and black frames with glass nearly to the pavement and sliding doors. Kruidvat gets deep red frames and its red ring posters on the glass, Etos dark frames and its script on the window, Dirk a red-framed entrance. Gall & Gall is black pier to pier with price posters and a warmly lit modern shop behind tall panes, where before it looked like a fairground stall. McDonald's gets its dark green cladding, HEMA and Primera their sign behind the upper glass, Bagels & Beans a dark timber pui with letters on the wall, and Het Zwarte Fietsenplan a white pui with arched transoms. The bike that stuck out through the bike shop's window is now a whole bike parked on the pavement, and bikes and flower buckets outside shops stand clear of the shopfront."
+      "title": "A covered cycle passage under the Jan van Galenstraat",
+      "text": "The cycle path that runs under the Jan van Galenstraat embankment east of the A10 no longer cuts an open trench across the street. It now passes through a short covered passage with a portal at each end, and the street, verges and cycle lanes run on unbroken above it. Road bridges over the railway at Ringweg-West and the IJburglaan also no longer dip onto the tracks at their ends.",
+      "where": [
+        4.8423,
+        52.3729
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-jvg-cycle-passage-before.jpg",
+          "alt": "Jan van Galenstraat cycle path cut as an open trench across the street",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-jvg-cycle-passage-after.jpg",
+          "alt": "The same cycle path entering a covered passage under the street",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "A new arrival card",
+      "text": "Arriving now shows a shorter card: the destination on a blue enamel street plaque, the street signs you earned this ride, a little inked map of the way you came, one line of numbers and a copper Next stop. The ribbon, run tally, city knowledge and settings fold under Details. On a phone, End run sits beside Next stop.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-arrival-card-desktop-before.jpg",
+          "alt": "The old arrival card with big stats and a ribbon",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-arrival-card-desktop-after.jpg",
+          "alt": "The new arrival card with an enamel plaque, earned signs and an inked route",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-arrival-card-phone-before.jpg",
+          "alt": "The old arrival card on a phone",
+          "caption": "Phone, before"
+        },
+        {
+          "src": "whats-new/2026-12-17-arrival-card-phone-after.jpg",
+          "alt": "The new arrival card on a phone",
+          "caption": "Phone, after"
+        },
+        {
+          "src": "whats-new/2026-12-17-arrival-card-dutch.jpg",
+          "alt": "The arrival card in Dutch",
+          "caption": "In Dutch",
+          "guard": {
+            "kind": "single",
+            "reason": "the same new card in Dutch; the English pair above shows the change"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Right answers screw on an enamel sign",
+      "text": "When you name a street, its name appears on a blue enamel street sign that drops onto the card and is screwed in place, instead of plain text. Areas are called neighbourhoods and districts now, never suburbs.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-enamel-sign.jpg",
+          "alt": "A blue enamel Zandstraat sign on the question card",
+          "guard": {
+            "kind": "single",
+            "reason": "a new element; there was no sign before, only plain text"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "The camera leans in on slow streets",
+      "text": "Riding a bike in chase view, the camera now eases in closer and lower when you slow down or a turn is coming, and pulls back out on long straight stretches. The start of a ride stays zoomed out. Add ?chaseClose=0 to turn it off.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-closer-camera-before.jpg",
+          "alt": "The chase camera far above the rider",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-closer-camera-after.jpg",
+          "alt": "The chase camera closer to the rider before a turn",
+          "caption": "After, slowing for a turn"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Your street signs on the knowledge map",
+      "text": "The knowledge map now has a wall of the street signs you have earned, grouped by neighbourhood. Grey signs beside them are streets of that neighbourhood you have not learned yet.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-sign-wall.jpg",
+          "alt": "A wall of blue enamel street signs grouped by neighbourhood, with grey signs for streets still to learn",
+          "guard": {
+            "kind": "single",
+            "reason": "a new section of the knowledge map with nothing before it"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Far walls keep their storeys",
+      "text": "Looking down a long street, the far walls no longer turn into flat pale slabs beside buildings that still show windows. Where a wall is too far or too edge-on to draw its windows cleanly, it now keeps its rows instead: window bands, brick between the storeys, sills and the ground floor, receding down the street.",
+      "where": [
+        4.86645,
+        52.3618
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-far-walls-rows-brederode-zoom.jpg",
+          "alt": "Brederodestraat far walls: flat pale slab before (left), storey rows and brick after (right)",
+          "caption": "Before | after",
+          "guard": {
+            "kind": "single",
+            "reason": "Before|after composite of the far walls. The pair guard's mean difference stays under 3 % by design: the rows average to the same mean colour the flat wall had, only spread into bands."
+          }
+        }
+      ]
     },
     {
       "date": "2026-12-17",

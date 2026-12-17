@@ -805,7 +805,7 @@ export const en = {
   'card.source': 'W  SOURCE',
   'card.more': 'MORE ›',
   'postcard.stamp': 'PASSPORT STAMP',
-  'postcard.enteringNeighborhood': 'ENTERING NEIGHBORHOOD',
+  'postcard.enteringNeighborhood': 'ENTERING NEIGHBOURHOOD',
   'postcard.entering': 'ENTERING {kind}',
   'postcard.photo': 'Photo: {area} · {city}',
   'kind.landmark': 'LANDMARK',
@@ -816,7 +816,32 @@ export const en = {
   'kind.musicVenue': 'MUSIC VENUE',
   'kind.bridge': 'BRIDGE',
   'kind.church': 'CHURCH',
-  'kind.neighborhood': 'NEIGHBORHOOD',
+  // One word per thing (design rethink 2026-12-17): neighbourhood in English, buurt in Dutch, never suburb.
+  // OSM's area kinds all read as a neighbourhood except a stadsdeel (suburb), which is a district.
+  'kind.neighborhood': 'NEIGHBOURHOOD',
+  'kind.neighbourhood': 'NEIGHBOURHOOD',
+  'kind.quarter': 'NEIGHBOURHOOD',
+  'kind.cityBlock': 'NEIGHBOURHOOD',
+  'kind.locality': 'NEIGHBOURHOOD',
+  'kind.suburb': 'DISTRICT',
+
+  // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
+  'arrival.signsEarned': 'SIGNS YOU EARNED',
+  'arrival.noSigns': 'Name a street on the way and its sign goes up here.',
+  'arrival.inkedRoute': 'Your route, inked on the map',
+  'arrival.stamp': 'Passport stamp: {name}',
+  'arrival.details': 'Details',
+  'arrival.hideDetails': 'Hide details',
+
+  // --- Sign wall on the knowledge screen (design rethink 2026-12-17) ------------
+  'signWall.title': 'Your street signs',
+  'signWall.count.one': '{count} sign earned. Grey signs are the streets of that neighbourhood still to learn.',
+  'signWall.count.other': '{count} signs earned. Grey signs are the streets of that neighbourhood still to learn.',
+  'signWall.elsewhere': 'Elsewhere',
+  'signWall.gap': 'Not earned yet',
+  'signWall.more': '+{count} more',
+  'signWall.all': 'Show all {count} neighbourhoods',
+  'signWall.fewer': 'Show fewer',
 
 } as const;
 

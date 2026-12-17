@@ -48,7 +48,7 @@ const ORIGIN_RD = lngLatToRd([GAME_ORIGIN.lng, GAME_ORIGIN.lat]);
  * the record's street level under it, lowering only (capRecordFloors). `--no-record-caps`: the build before them.
  */
 const RECORD_CAPS: GridFloorCap[] = args.includes('--no-record-caps') ? [] : floorCaps(CROSSINGS, ll => { const p = lngLatToRd(ll); return [p.x, p.y]; })
-  .map(c => ({ id: c.id, rings: c.rings, z: c.streetNAP })).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  .map(c => ({ id: c.id, rings: c.rings, z: c.streetNAP, ...(c.levels ? { levels: c.levels.map(l => ({ ring: l.ring, z: l.nap })) } : {}) })).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 const tileStep = (tx: number, ty: number) => Math.hypot((tx + 0.5) * TILE - ORIGIN_RD.x, (ty + 0.5) * TILE - ORIGIN_RD.y) <= CORE_KM * 1000 ? STEP : OUTER_STEP;
 
 function wantedTiles(): Set<string> {

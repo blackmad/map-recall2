@@ -1,8 +1,8 @@
 // Ground v2 G2b on desktop Node: what a baked cell costs the ground worker, and what it draws, three ways.
 //   today  buildCell(input)                                          (no ?groundV2)
 //   g2a    source-traced buildCell(input), then applyGroundV2         (round 1/2's A/B: the full build plus the swap)
-//   g2b    source-traced buildCell({ ...input, bakedSurface: true }),  (this lane: the surface passes skipped)
-//          then applyGroundV2 and, at LOD 0, the pose index
+//   g2b    source-traced buildCell({ ...input, bakedSurface: keep }),  (the surface passes skipped except in the
+//          then applyGroundV2 and, at LOD 0, the pose index           worker's own zone, groundV2Keep.ts, as groundWorker.ts)
 // Per cell: input ms (shared), build ms, apply ms, pose ms, triangles and packed bytes sent, and the look parity of g2b
 // against g2a: the triangles g2a draws that g2b does not (by layer, with their plan area), and the reverse. g2b skips
 // only surface-owned passes, and g2a drops whatever of those the baked surface covers, so a g2a-only triangle is one the
@@ -17,7 +17,10 @@ import { join } from 'node:path';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { GroundStore, GAME_FRAME_SCALE, GAME_ORIGIN, waterTest } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell, type BuiltCell, type PackedMesh } from '../../src/canalRecall/ownGround/groundCell.ts';
-import { applyGroundV2 } from '../../src/canalRecall/ownGround/groundV2Loader.ts';
+import { applyGroundV2, readGroundV2 } from '../../src/canalRecall/ownGround/groundV2Loader.ts';
+import { groundV2Keep, v2OwnZone } from '../../src/canalRecall/ownGround/groundV2Keep.ts';
+import { floorCapsNear } from '../../src/canalRecall/ownGround/groundV2Caps.ts';
+import { CROSSINGS } from '../../src/canalRecall/ownGround/crossings.ts';
 import { decodeGrd2, frameOf } from '../../src/canalRecall/ownGround/groundV2Format.ts';
 import { buildPoseIndex, poseHeight, poseIndexBytes } from '../../src/canalRecall/ownGround/groundV2Pose.ts';
 import { setSourceTracing } from '../../src/canalRecall/ownGround/sourceTrace.ts';
@@ -73,8 +76,13 @@ for (const key of keys) {
   setSourceTracing(true);
   const a0 = performance.now(); const fullTraced = buildCell(input); const a1 = performance.now();
   const g2a = applyGroundV2(fullTraced, bytes, MeshoptDecoder, frame, store.cellRect(key)); const a2 = performance.now();
-  const b0 = performance.now(); const skipTraced = buildCell({ ...input, bakedSurface: true }); const b1 = performance.now();
-  const g2b = applyGroundV2(skipTraced, bytes, MeshoptDecoder, frame, store.cellRect(key)); const b2 = performance.now();
+  const b0 = performance.now();
+  const read = readGroundV2(bytes, MeshoptDecoder, frame, store.cellRect(key));
+  const zone = 'decoded' in read ? v2OwnZone(input, floorCapsNear(CROSSINGS, input.project, input.surface.datumNAP, input.rect, 2)) : null;
+  const keep = zone && 'decoded' in read ? groundV2Keep(read.decoded, store.cellRect(key), zone) : null;
+  const bz = performance.now();
+  const skipTraced = buildCell({ ...input, bakedSurface: keep ? keep.keep : true }); const b1 = performance.now();
+  const g2b = applyGroundV2(skipTraced, 'decoded' in read ? read.decoded : bytes, MeshoptDecoder, frame, store.cellRect(key), keep); const b2 = performance.now();
   setSourceTracing(false);
   const pose = lod === 0 && g2b.decoded ? buildPoseIndex(g2b.decoded) : null; const b3 = performance.now();
   if (!g2a.used || !g2b.used) { console.error(`${key}: refused (${g2a.reason ?? g2b.reason})`); continue; }
@@ -99,14 +107,14 @@ for (const key of keys) {
     }
   }
   const m2 = (d: Record<string, { m2: number }>) => Math.round(Object.values(d).reduce((s, e) => s + e.m2, 0) * 10) / 10;
-  const row = { key, lod, inputMs: Math.round(inputMs), todayMs: Math.round(todayMs), g2aBuildMs: Math.round(a1 - a0), g2aApplyMs: Math.round(a2 - a1), g2bBuildMs: Math.round(b1 - b0), g2bApplyMs: Math.round(b2 - b1), poseMs: Math.round(b3 - b2),
+  const row = { key, lod, inputMs: Math.round(inputMs), todayMs: Math.round(todayMs), g2aBuildMs: Math.round(a1 - a0), g2aApplyMs: Math.round(a2 - a1), g2bZoneMs: Math.round(bz - b0), g2bBuildMs: Math.round(b1 - bz), g2bApplyMs: Math.round(b2 - b1), poseMs: Math.round(b3 - b2),
     poseMB: pose ? +(poseIndexBytes(pose) / 1048576).toFixed(2) : null, today: sent(today), g2a: sent(g2a.cell), g2b: sent(g2b.cell),
     g2aDropped: g2a.dropped, g2bDropped: g2b.dropped, onlyG2aM2: m2(onlyA), onlyG2bM2: m2(onlyB), lost, onlyG2a: onlyA, onlyG2b: onlyB };
   rows.push(row);
   console.log(JSON.stringify(row));
 }
 const pct = (f: (r: any) => number, q: number) => { const a = rows.map(f).sort((x, y) => x - y); return a[Math.min(a.length - 1, Math.floor(a.length * q))]; };
-const sum = (q: number) => ({ todayMs: pct(r => r.inputMs + r.todayMs, q), g2aMs: pct(r => r.inputMs + r.g2aBuildMs + r.g2aApplyMs, q), g2bMs: pct(r => r.inputMs + r.g2bBuildMs + r.g2bApplyMs + r.poseMs, q),
+const sum = (q: number) => ({ todayMs: pct(r => r.inputMs + r.todayMs, q), g2aMs: pct(r => r.inputMs + r.g2aBuildMs + r.g2aApplyMs, q), g2bMs: pct(r => r.inputMs + r.g2bZoneMs + r.g2bBuildMs + r.g2bApplyMs + r.poseMs, q), zoneMs: pct(r => r.g2bZoneMs, q),
   buildToday: pct(r => r.todayMs, q), buildG2b: pct(r => r.g2bBuildMs, q), todayMB: +(pct(r => r.today.bytes, q) / 1048576).toFixed(2), g2bMB: +(pct(r => r.g2b.bytes, q) / 1048576).toFixed(2), onlyG2aM2: pct(r => r.onlyG2aM2, q), holeM2: pct(r => r.lost.holeM2, q), raisedM2: pct(r => r.lost.raisedM2, q) });
 const summary = { lod, cells: rows.length, p50: sum(0.5), p95: sum(0.95), max: sum(1) };
 console.log(JSON.stringify(summary));

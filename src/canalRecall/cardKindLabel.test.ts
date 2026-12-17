@@ -38,3 +38,15 @@ test('kindLabel follows the language and keeps an unknown kind in capitals', () 
   assert.equal(t('ride.paused'), 'PAUZE');
   resetLanguageForTests();
 });
+
+test('an area card never says suburb: a stadsdeel is a district, the rest a neighbourhood (design rethink 2026-12-17)', () => {
+  resetLanguageForTests();
+  setLanguage('en', { persist: false });
+  assert.equal(kindLabel('suburb'), 'DISTRICT');
+  for (const kind of ['neighbourhood', 'neighborhood', 'quarter', 'city_block', 'locality']) assert.equal(kindLabel(kind), 'NEIGHBOURHOOD', kind);
+  assert.equal(t('postcard.entering', { kind: kindLabel('suburb') }), 'ENTERING DISTRICT');
+  setLanguage('nl', { persist: false });
+  assert.equal(kindLabel('suburb'), 'STADSDEEL');
+  assert.equal(kindLabel('quarter'), 'BUURT');
+  resetLanguageForTests();
+});

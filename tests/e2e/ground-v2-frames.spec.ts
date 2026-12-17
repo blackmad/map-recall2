@@ -1,7 +1,7 @@
 import { test, type Page } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { settleWorld, useBundlesDir } from './helpers';
-import { GROUND_V2_PLACES } from '../../src/canalRecall/ownGround/groundV2Places';
+import { GROUND_V2_EXTRA_PLACES, GROUND_V2_PLACES, type GroundV2Place } from '../../src/canalRecall/ownGround/groundV2Places';
 
 // Lane G2a #372: before/after frames at the ground v2 named places (groundV2Places.ts), own engine, the rider stood at
 // each place with the chase camera, then a low aerial over it. GROUND_V2_BEFORE=1 shoots without `?groundV2=1` (the
@@ -10,6 +10,9 @@ import { GROUND_V2_PLACES } from '../../src/canalRecall/ownGround/groundV2Places
 // outcome: 'v2:<baked tris>/<dropped>' or 'fallback:<why>'). Opt-in:
 //   GROUND_V2_FRAMES=1 [GROUND_V2_BEFORE=1] [BUNDLES_DIR=dir] GROUND_V2_SHOTS_OUT=dir PW_PORT=4470 \
 //     bash /tmp/canal-pw.sh npx playwright test tests/e2e/ground-v2-frames.spec.ts --project=desktop --workers=1
+// The two extra places of the 2026-12-17 frames (GROUND_V2_EXTRA_PLACES) are framed after the ten.
+// Each run also writes <project>-timing.json: boot to ready, the ground's startup trace (first install, the first
+// cells' latency and build phases) and each place cell's stats (build ms, the loader's outcome).
 // GROUND_V2_STRIPS=<audit --places --json file>: each place's thin strip slivers (stripAt: x, y, layer, height mm)
 // projected in the ride frame, their on-screen width in px (the larger of the height laid east and north), so the
 // hand-back can say whether a remaining strip can be seen at ride height.
@@ -20,6 +23,7 @@ const BEFORE = process.env.GROUND_V2_BEFORE === '1';
 const KX = 111_320 * Math.cos(52.37 * Math.PI / 180), KY = 110_540;
 const fromLocal = (x: number, y: number): [number, number] => [4.9 + x / KX, 52.37 + y / KY];
 const STRIPS: { id: string; stripAt?: [number, number, string, number][] }[] = process.env.GROUND_V2_STRIPS ? JSON.parse(readFileSync(process.env.GROUND_V2_STRIPS, 'utf8')) : [];
+const PLACES: readonly GroundV2Place[] = [...GROUND_V2_PLACES, ...GROUND_V2_EXTRA_PLACES];
 const OUT = process.env.GROUND_V2_SHOTS_OUT || `artifacts/ground-v2/frames/${BEFORE ? 'before' : 'after'}`;
 
 /** Why the ground has not settled: its pending cells (key → state), the install queue, the resident count. */
@@ -50,12 +54,15 @@ test('ground v2: frames at the named places', async ({ page }, info) => {
     const s = await settleWorld(page, where) as { settled?: boolean } | null;
     if (s && s.settled === false) console.warn(`${where}: ground pending ${JSON.stringify(await groundPending(page))}; console ${JSON.stringify(consoleLines.slice(-8))}`);
   };
+  const t0 = Date.now();
   await page.goto(`/canal-drive/?ride=free&engine=own${BEFORE ? '' : '&groundV2=1'}`);
   await page.waitForFunction(() => { const g = (window as any).canalRecallGame; return g?.state === 4 && g.camera?.introOverview === 0 && g.vectorMap?._ownGround?.ready; }, null, { timeout: 180_000 });
+  const timing: Record<string, unknown> = { bootReadyMs: Date.now() - t0 };
+  timing.startup = await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; return g?.startup ? JSON.parse(JSON.stringify(g.startup)) : null; });
   await page.evaluate(() => { const g = (window as any).canalRecallGame; g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; }; });
   const only = process.env.GROUND_V2_ONLY?.split(',');
   const outcome: Record<string, unknown> = {};
-  for (const p of GROUND_V2_PLACES) {
+  for (const p of PLACES) {
     if (only && !only.includes(p.id)) continue;
     await place(page, p.at[0], p.at[1], p.bearing);
     await settle(`${p.id} ride`);
@@ -64,6 +71,7 @@ test('ground v2: frames at the named places', async ({ page }, info) => {
     await page.waitForTimeout(1500);
     await page.screenshot({ path: `${OUT}/${info.project.name}-${p.id}-ride.png` });
     outcome[p.id] = await page.evaluate((at) => { const g = (window as any).canalRecallGame.vectorMap._ownGround; const key = g.cellKeyAt(at); const s = key ? g.cellStats(key) : null; return { key, lod: s?.lod ?? null, detail: s?.detail ?? null, groundV2: s?.groundV2 ?? null }; }, p.at);
+    timing[p.id] = await page.evaluate((at) => { const g = (window as any).canalRecallGame.vectorMap._ownGround; const key = g.cellKeyAt(at); const s = key ? g.cellStats(key) : null; return { key, lod: s?.lod ?? null, detail: s?.detail ?? null, buildMs: s?.buildMs ?? null, triangles: s?.triangles ?? null, groundV2: s?.groundV2 ?? null }; }, p.at);
     const strips = STRIPS.find(q => q.id === p.id)?.stripAt ?? [];
     if (strips.length) {
       const probes = strips.map(([x, y, layer, hMm]) => ({ layer, hMm, at: fromLocal(x, y), east: fromLocal(x + hMm / 1000, y), north: fromLocal(x, y + hMm / 1000) }));
@@ -74,7 +82,7 @@ test('ground v2: frames at the named places', async ({ page }, info) => {
       }, probes);
     }
   }
-  for (const p of GROUND_V2_PLACES) {
+  for (const p of PLACES) {
     if (only && !only.includes(p.id)) continue;
     await place(page, p.at[0], p.at[1], p.bearing);
     const pose = { center: p.at, zoom: 18.6, pitch: 45, bearing: p.bearing };
@@ -93,4 +101,5 @@ test('ground v2: frames at the named places', async ({ page }, info) => {
     await page.evaluate(() => { const vm = (window as any).canalRecallGame.vectorMap; if (vm.__held) { vm.sync = vm.__held.sync; vm.aimAtWorld = vm.__held.aimAtWorld; vm.__held = null; } });
   }
   writeFileSync(`${OUT}/${info.project.name}-groundV2.json`, JSON.stringify(outcome, null, 1));
+  writeFileSync(`${OUT}/${info.project.name}-timing.json`, JSON.stringify(timing, null, 1));
 });
