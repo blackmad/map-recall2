@@ -51,6 +51,31 @@ export const ONE_OFF_BOATS: OneOffBoat[] = [
     },
     galleryView: { theta: 2.3, phi: 1.25 },
   },
+  {
+    id: 'pollux',
+    name: 'Pollux (three-masted bark, 1940)',
+    // No POI and nothing drawn at the 2026 berth (west end of the NDSM wharf): nothing to suppress.
+    suppressOsmIds: [],
+    sourceUrl: 'https://warshipsresearch.blogspot.com/2015/11/dutch-3-mast-bark-pollux-1940.html',
+    modifications:
+      'Original texture-free model of the 1940 training bark, placed where the PDOK 2026 aerial photo (CC BY 4.0) shows her, at the west end of the NDSM wharf; hull plan, stem and bowsprit traced from that photo. Paint (dark green hull, yellow sheer stripe, red boot topping, gilded trailboards), deckhouses, yellow lower masts and lower yards, brown upper spars and the gaff mizzen from Gemeente Amsterdam panorama 2025-09-16 (CC BY 4.0). Rigging simplified (shrouds, ratlines, stays, lifts; no running rigging, sails furled). No imported mesh or photo pixels.',
+    materialOverrides: {
+      green: '#1f3f31',
+      gold: '#d9b43a',
+      red: '#9c3a2e',
+      stone: '#ebe7dd',
+      dark: '#2f261f',
+      brick: '#74382c',
+      concrete: '#b3a990',
+      slate: '#2b2925',
+      glass: '#33404a',
+      frame: '#efece4',
+      greyBrick: '#1f1c1a',
+      ochre: '#8a6a3c',
+      bronze: '#c9a23a',
+    },
+    galleryView: { theta: 2.3, phi: 1.25 },
+  },
 ];
 
 type Entry = Record<string, unknown>;

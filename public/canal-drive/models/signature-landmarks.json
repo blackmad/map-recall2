@@ -335337,6 +335337,166 @@
       "triangles": 13100,
       "bytes": 210208,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "pollux": {
+      "id": "pollux",
+      "name": "Pollux (three-masted bark, 1940)",
+      "modelUrl": "./models/pollux.glb",
+      "suppressOsmIds": [],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8907507,
+          52.3987487
+        ],
+        "headingDegrees": 282.9,
+        "lengthMetres": 64.94,
+        "widthMetres": 11.07
+      },
+      "surveyed": {
+        "anchor": [
+          4.8907507,
+          52.3987487
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Traced by eye from PDOK Luchtfoto 2026_orthoHR (WMS https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0, CC BY 4.0), 0.1 m/px crop centred 52.39876, 4.89075: hull outline (the white deckhouse roofs and rail fill the plan), stem and counter stern; bowsprit not in the ring. Native east/south metres from centre. The 2022 ortho showed her at the long NDSM pier (52.4013, 4.8896); she lies at the west end of the NDSM wharf in 2026."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "galleryView": {
+        "theta": 2.3,
+        "phi": 1.25
+      },
+      "materialOverrides": {
+        "green": "#1f3f31",
+        "gold": "#d9b43a",
+        "red": "#9c3a2e",
+        "stone": "#ebe7dd",
+        "dark": "#2f261f",
+        "brick": "#74382c",
+        "concrete": "#b3a990",
+        "slate": "#2b2925",
+        "glass": "#33404a",
+        "frame": "#efece4",
+        "greyBrick": "#1f1c1a",
+        "ochre": "#8a6a3c",
+        "bronze": "#c9a23a"
+      },
+      "attribution": {
+        "title": "Pollux (three-masted bark, 1940)",
+        "author": "Map Recall",
+        "sourceUrl": "https://nl.wikipedia.org/wiki/Pollux_(schip,_1940)",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free model of the 1940 training bark, placed where the PDOK 2026 aerial photo (CC BY 4.0) shows her, at the west end of the NDSM wharf; hull plan, stem and bowsprit traced from that photo. Paint (dark green hull, yellow sheer stripe, red boot topping, gilded trailboards), deckhouses, yellow lower masts and lower yards, brown upper spars and the gaff mizzen from Gemeente Amsterdam panorama 2025-09-16 (CC BY 4.0). Rigging simplified (shrouds, ratlines, stays, lifts; no running rigging, sails furled). No imported mesh or photo pixels."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8902848,
+              52.3988143
+            ],
+            [
+              4.8902936,
+              52.3988324
+            ],
+            [
+              4.8903672,
+              52.3988459
+            ],
+            [
+              4.8905512,
+              52.3988306
+            ],
+            [
+              4.89075,
+              52.3988007
+            ],
+            [
+              4.8909561,
+              52.3987736
+            ],
+            [
+              4.8911033,
+              52.3987537
+            ],
+            [
+              4.8911843,
+              52.3987148
+            ],
+            [
+              4.8912167,
+              52.3986831
+            ],
+            [
+              4.8911549,
+              52.398665
+            ],
+            [
+              4.8910665,
+              52.3986587
+            ],
+            [
+              4.8909708,
+              52.3986695
+            ],
+            [
+              4.89075,
+              52.3987012
+            ],
+            [
+              4.8905292,
+              52.3987356
+            ],
+            [
+              4.890323,
+              52.398769
+            ],
+            [
+              4.8902936,
+              52.3987917
+            ],
+            [
+              4.8902848,
+              52.3988143
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -32.043277740478516,
+          0,
+          -11.120640754699707
+        ],
+        "max": [
+          44.92615509033203,
+          37.355812072753906,
+          12.270291328430176
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8907507,
+          52.3987487
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 282.9,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 76.96943283081055,
+        "heightMetres": 37.355812072753906,
+        "depthMetres": 23.390932083129883,
+        "depthCoverage": 2.1130019948626813
+      },
+      "triangles": 10730,
+      "bytes": 161900,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

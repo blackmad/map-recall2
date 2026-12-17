@@ -1,5 +1,5 @@
 {
-  "toolchain": "32bf54130053a4d0f1b54022723dbd5b8756894707dd486e40b9df0238dd4a42",
+  "toolchain": "610e9ec1aeed3eb43e9b7e5034b0103b28214702d0e7d49136cd287423592093",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -679,6 +679,7 @@
     "politie-oost-watergraafsmeer": "42c6875cbfef0456329d1ffe732ef8ebf5c557245536c52ca834ebed5b474768",
     "politiebureau-postjesweg": "c153e62151a615f9e6978c9772c94ce705e9b5cbcbff65b8c07453196326c0b0",
     "politiebureau-raampoort": "6430996c3a6b5a42779f07d390f1aa75a84cc5fe0a0fa38e6ad96a65ee694d09",
+    "pollux": "624f0e2e0ea1ddfde5ef365600c5f96d0d43c76b8dada64af9d56278715f0fc9",
     "pont-13": "92c28eb4975cb2845fa1218ed0c1d85783cfb18a0d94bcc78f7315cb6b368f37",
     "pontsteiger": "7ab25e3f9255314df9d5ac67caf237843dd757a48a3591a5624adc44982acd17",
     "port-van-cleve": "53d777f221e97bf39ae25d1ec314c13272e58f57b8343fca4921b70deb07020d",
