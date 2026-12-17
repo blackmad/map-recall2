@@ -2919,21 +2919,21 @@
         "depthMetres": 181.86376190185547,
         "depthCoverage": 0.9496802188086447
       },
-      "triangles": 25510,
-      "bytes": 345980,
+      "triangles": 25843,
+      "bytes": 351608,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f1c366307ddd1005",
+        "sourceHash": "ad9b3f5cddf4e54f",
         "buildVersion": 3,
-        "bytes": 164940,
-        "triangles": 11751,
+        "bytes": 173416,
+        "triangles": 12440,
         "far": true
       },
       "lod2": {
-        "sourceHash": "f1c366307ddd1005",
+        "sourceHash": "ad9b3f5cddf4e54f",
         "buildVersion": 6,
-        "bytes": 23888,
-        "triangles": 955
+        "bytes": 29668,
+        "triangles": 1391
       }
     },
     "olvg-oost": {
@@ -8958,20 +8958,20 @@
         "depthMetres": 44.07292938232422,
         "depthCoverage": 1.017850563102176
       },
-      "triangles": 5940,
-      "bytes": 89592,
+      "triangles": 6252,
+      "bytes": 94140,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a44a0af0e09bc9ac",
+        "sourceHash": "8f84434ecf693cf8",
         "buildVersion": 2,
-        "bytes": 29668,
-        "triangles": 1147
+        "bytes": 32852,
+        "triangles": 1398
       },
       "lod2": {
-        "sourceHash": "a44a0af0e09bc9ac",
+        "sourceHash": "8f84434ecf693cf8",
         "buildVersion": 6,
-        "bytes": 6864,
-        "triangles": 200
+        "bytes": 9072,
+        "triangles": 359
       }
     },
     "vredeskerk": {
@@ -335979,20 +335979,20 @@
         "depthMetres": 18.500883102416992,
         "depthCoverage": 1.010977218711311
       },
-      "triangles": 3102,
-      "bytes": 50784,
+      "triangles": 3290,
+      "bytes": 53936,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "707f16c8fe3f702a",
+        "sourceHash": "fed0f5c2b2272fbe",
         "buildVersion": 2,
-        "bytes": 32216,
-        "triangles": 885
+        "bytes": 33448,
+        "triangles": 980
       },
       "lod2": {
-        "sourceHash": "707f16c8fe3f702a",
+        "sourceHash": "fed0f5c2b2272fbe",
         "buildVersion": 6,
-        "bytes": 5888,
-        "triangles": 62
+        "bytes": 4804,
+        "triangles": 81
       }
     },
     "soundgarden": {
@@ -336110,20 +336110,20 @@
         "depthMetres": 7.866915941238403,
         "depthCoverage": 0.6051473800952618
       },
-      "triangles": 4211,
-      "bytes": 76740,
+      "triangles": 4650,
+      "bytes": 83212,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a95121e535adf19f",
+        "sourceHash": "1971124c3e049cd2",
         "buildVersion": 2,
-        "bytes": 40368,
-        "triangles": 1264
+        "bytes": 41196,
+        "triangles": 1367
       },
       "lod2": {
-        "sourceHash": "a95121e535adf19f",
+        "sourceHash": "1971124c3e049cd2",
         "buildVersion": 6,
-        "bytes": 6704,
-        "triangles": 82
+        "bytes": 7544,
+        "triangles": 203
       }
     },
     "food-center-gate": {

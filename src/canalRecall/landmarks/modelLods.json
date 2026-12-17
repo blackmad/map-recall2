@@ -628,16 +628,16 @@
   "triangles": 915
  },
  "olvg-west": {
-  "sourceHash": "f1c366307ddd1005",
+  "sourceHash": "ad9b3f5cddf4e54f",
   "buildVersion": 3,
-  "bytes": 164940,
-  "triangles": 11751,
+  "bytes": 173416,
+  "triangles": 12440,
   "far": true,
   "lod2": {
-   "sourceHash": "f1c366307ddd1005",
+   "sourceHash": "ad9b3f5cddf4e54f",
    "buildVersion": 6,
-   "bytes": 23888,
-   "triangles": 955
+   "bytes": 29668,
+   "triangles": 1391
   }
  },
  "olvg-oost": {
@@ -1351,15 +1351,15 @@
   }
  },
  "dominicuskerk": {
-  "sourceHash": "a44a0af0e09bc9ac",
+  "sourceHash": "8f84434ecf693cf8",
   "buildVersion": 2,
-  "bytes": 29668,
-  "triangles": 1147,
+  "bytes": 32852,
+  "triangles": 1398,
   "lod2": {
-   "sourceHash": "a44a0af0e09bc9ac",
+   "sourceHash": "8f84434ecf693cf8",
    "buildVersion": 6,
-   "bytes": 6864,
-   "triangles": 200
+   "bytes": 9072,
+   "triangles": 359
   }
  },
  "vredeskerk": {
@@ -11842,27 +11842,27 @@
   }
  },
  "dijkman-muziek": {
-  "sourceHash": "707f16c8fe3f702a",
+  "sourceHash": "fed0f5c2b2272fbe",
   "buildVersion": 2,
-  "bytes": 32216,
-  "triangles": 885,
+  "bytes": 33448,
+  "triangles": 980,
   "lod2": {
-   "sourceHash": "707f16c8fe3f702a",
+   "sourceHash": "fed0f5c2b2272fbe",
    "buildVersion": 6,
-   "bytes": 5888,
-   "triangles": 62
+   "bytes": 4804,
+   "triangles": 81
   }
  },
  "soundgarden": {
-  "sourceHash": "a95121e535adf19f",
+  "sourceHash": "1971124c3e049cd2",
   "buildVersion": 2,
-  "bytes": 40368,
-  "triangles": 1264,
+  "bytes": 41196,
+  "triangles": 1367,
   "lod2": {
-   "sourceHash": "a95121e535adf19f",
+   "sourceHash": "1971124c3e049cd2",
    "buildVersion": 6,
-   "bytes": 6704,
-   "triangles": 82
+   "bytes": 7544,
+   "triangles": 203
   }
  },
  "food-center-gate": {

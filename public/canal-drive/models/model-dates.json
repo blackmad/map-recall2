@@ -1752,13 +1752,13 @@
       "dateSource": "asset-update"
     },
     "condomerie.lod1": {
-      "updatedAt": "2026-12-02T05:15:55.757Z",
-      "version": "4ba308ac1178be4c",
+      "updatedAt": "2026-12-17T20:27:44.609Z",
+      "version": "f579a2b6395e7f25",
       "dateSource": "asset-update"
     },
     "condomerie.lod2": {
-      "updatedAt": "2026-12-02T05:15:55.757Z",
-      "version": "29ae01d5d88a18f4",
+      "updatedAt": "2026-12-17T20:27:44.609Z",
+      "version": "11e25fe0e6180a5c",
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam": {
@@ -2657,8 +2657,18 @@
       "dateSource": "asset-update"
     },
     "dijkman-muziek": {
-      "updatedAt": "2026-12-17T19:10:25.425Z",
-      "version": "707f16c8fe3f702a",
+      "updatedAt": "2026-12-17T22:33:10.454Z",
+      "version": "fed0f5c2b2272fbe",
+      "dateSource": "asset-update"
+    },
+    "dijkman-muziek.lod1": {
+      "updatedAt": "2026-12-17T20:27:44.613Z",
+      "version": "bf45f52d38e41490",
+      "dateSource": "asset-update"
+    },
+    "dijkman-muziek.lod2": {
+      "updatedAt": "2026-12-17T20:27:44.613Z",
+      "version": "932880b51e4b4de2",
       "dateSource": "asset-update"
     },
     "dikker-thijs-leidsestraat": {
@@ -2702,18 +2712,18 @@
       "dateSource": "asset-update"
     },
     "dominicuskerk": {
-      "updatedAt": "2026-12-17T20:41:12.605Z",
-      "version": "a44a0af0e09bc9ac",
+      "updatedAt": "2026-12-17T22:33:05.842Z",
+      "version": "8f84434ecf693cf8",
       "dateSource": "asset-update"
     },
     "dominicuskerk.lod1": {
-      "updatedAt": "2026-12-14T11:48:55.720Z",
-      "version": "5d64f9758e7db67c",
+      "updatedAt": "2026-12-17T20:45:02.857Z",
+      "version": "179622de47bec3ca",
       "dateSource": "asset-update"
     },
     "dominicuskerk.lod2": {
-      "updatedAt": "2026-12-14T11:48:58.948Z",
-      "version": "a05df2fe53147ac3",
+      "updatedAt": "2026-12-17T20:45:03.133Z",
+      "version": "56622e8be53c0b7b",
       "dateSource": "asset-update"
     },
     "dorus-theus-brug": {
@@ -3554,6 +3564,16 @@
     "food-center-gate": {
       "updatedAt": "2026-12-17T20:20:45.897Z",
       "version": "208e9e2fee174a54",
+      "dateSource": "asset-update"
+    },
+    "food-center-gate.lod1": {
+      "updatedAt": "2026-12-17T20:27:55.141Z",
+      "version": "d415c12571c09d69",
+      "dateSource": "asset-update"
+    },
+    "food-center-gate.lod2": {
+      "updatedAt": "2026-12-17T20:27:55.489Z",
+      "version": "1e4df63d25e84b04",
       "dateSource": "asset-update"
     },
     "forum-office": {
@@ -6557,8 +6577,8 @@
       "dateSource": "asset-update"
     },
     "kiosk-dr-falafel.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.164Z",
-      "version": "5cf41092f51b80af",
+      "updatedAt": "2026-12-17T20:27:44.613Z",
+      "version": "3a53d1c7a508d8ad",
       "dateSource": "asset-update"
     },
     "kiosk-dumplings-nassauplein": {
@@ -6597,8 +6617,8 @@
       "dateSource": "asset-update"
     },
     "kiosk-mr-blou.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.164Z",
-      "version": "32a5fad3119bc4a1",
+      "updatedAt": "2026-12-17T21:03:57.777Z",
+      "version": "7f706eb474ba7994",
       "dateSource": "asset-update"
     },
     "kiosk-museumplein": {
@@ -6637,8 +6657,8 @@
       "dateSource": "asset-update"
     },
     "kiosk-stubbes-haring.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.165Z",
-      "version": "73402c7b1e88e71b",
+      "updatedAt": "2026-12-17T20:27:44.613Z",
+      "version": "1948216f134026cc",
       "dateSource": "asset-update"
     },
     "klapmutsenveem-30": {
@@ -8581,6 +8601,16 @@
       "version": "01ebb04748f72fc1",
       "dateSource": "asset-update"
     },
+    "nieuwe-waalse-kerk": {
+      "updatedAt": "2026-12-17T21:41:44.629Z",
+      "version": "d50018acd6a9c02c",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-waalse-kerk.lod1": {
+      "updatedAt": "2026-12-17T22:32:37.106Z",
+      "version": "3cb1dff2bcb2e3a9",
+      "dateSource": "asset-update"
+    },
     "nieuwen-amstel-churchill-oost": {
       "updatedAt": "2026-12-08T20:12:14.349Z",
       "version": "14a0bbe2f1311c94",
@@ -9042,18 +9072,18 @@
       "dateSource": "asset-update"
     },
     "olvg-west": {
-      "updatedAt": "2026-12-17T21:24:25.745Z",
-      "version": "f1c366307ddd1005",
+      "updatedAt": "2026-12-17T22:34:31.978Z",
+      "version": "ad9b3f5cddf4e54f",
       "dateSource": "asset-update"
     },
     "olvg-west.lod1": {
-      "updatedAt": "2026-12-13T22:08:43.380Z",
-      "version": "dfd88b8e6d73ddba",
+      "updatedAt": "2026-12-17T22:32:37.146Z",
+      "version": "908a427e4db8282d",
       "dateSource": "asset-update"
     },
     "olvg-west.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.175Z",
-      "version": "c2e1a7afdeebec5c",
+      "updatedAt": "2026-12-17T22:32:37.146Z",
+      "version": "1d4e0015f4495ebc",
       "dateSource": "asset-update"
     },
     "olympisch-stadion": {
@@ -11157,8 +11187,18 @@
       "dateSource": "asset-update"
     },
     "soundgarden": {
-      "updatedAt": "2026-12-17T20:10:19.449Z",
-      "version": "a95121e535adf19f",
+      "updatedAt": "2026-12-17T22:33:12.498Z",
+      "version": "1971124c3e049cd2",
+      "dateSource": "asset-update"
+    },
+    "soundgarden.lod1": {
+      "updatedAt": "2026-12-17T20:27:55.069Z",
+      "version": "cd725c0e3d0e3f7b",
+      "dateSource": "asset-update"
+    },
+    "soundgarden.lod2": {
+      "updatedAt": "2026-12-17T20:27:55.313Z",
+      "version": "602358965ff863f2",
       "dateSource": "asset-update"
     },
     "spaarbank-singel-548": {
@@ -13759,11 +13799,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-13T22:09:29.724Z",
       "version": "016a9da222c69144",
-      "dateSource": "asset-update"
-    },
-    "nieuwe-waalse-kerk": {
-      "updatedAt": "2026-12-17T21:41:44.629Z",
-      "version": "d50018acd6a9c02c",
       "dateSource": "asset-update"
     }
   }
