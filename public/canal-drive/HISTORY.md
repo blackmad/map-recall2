@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Ride links that start at a place: `?at=lat,lng[,heading]` (2026-12-17)
+
+- For ride lists (Lane 0 viaducts): `/ride?at=52.37313,4.83281,90` starts a bike ride at the point with a finish
+  ~300 m ahead along the heading; checked before tour/landing links and run resume; other flags pass through.
+- Why `#race` links "lost their place": `travel=bike` was not a recognised value (street mode is `car` internally), so
+  a fresh profile stayed on boat and the street points were swapped for a boat route. `travel=bike` now means street.
+  The hash clearing itself after one play is intended (`race-hash-not-sticky.spec.ts`).
+
 ## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
 
 - David's decisions (Lane 0 of the reported-issues plan): ship ground v2 at the round-2 budgets, viaducts record by
