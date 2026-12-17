@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import * as T from 'three';
 import type { BuildingTools } from './landmarks/cultural-builders';
+import { buildDeCeuvel } from './landmarks/de-ceuvel-builder';
 import { buildPollux } from './landmarks/pollux-builder';
 import { buildVocAmsterdam } from './landmarks/voc-amsterdam-builder';
 
@@ -32,7 +33,7 @@ interface Pin {
   lengthMetres: number;
   suppress: string[];
   /** Where the suppressed identities live: building tiles (OSM building ways) or the houseboat extract. */
-  suppressIn: 'tiles' | 'houseboats';
+  suppressIn: 'tiles' | 'houseboats' | 'both';
   /** Extra reach (m) beyond the footprint for rig, bowsprit and flags. */
   overhang: number;
   build: Builder;
@@ -60,6 +61,21 @@ export const PINS: Pin[] = [
     suppressIn: 'tiles',
     overhang: 15,
     build: buildPollux,
+  },
+  {
+    id: 'de-ceuvel',
+    place: 'De Ceuvel, Korte Papaverweg 4, Buiksloterham: sixteen boats on land (BAG panden 0363100012242970-86 less 2242985)',
+    at: [4.9106, 52.39315],
+    headingDegrees: 0,
+    lengthMetres: 100.47,
+    suppress: [
+      ...[70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86].map(n => `NL.IMBAG.Pand.03631000122429${n}`),
+      'w294351817',
+      'w294351818',
+    ],
+    suppressIn: 'both',
+    overhang: 3,
+    build: buildDeCeuvel,
   },
 ];
 
@@ -138,10 +154,18 @@ for (const pin of PINS.filter(p => !only.length || only.includes(p.id))) {
     assert(Math.abs(e.footprint.lengthMetres - pin.lengthMetres) < 2, `${pin.id}: length ${e.footprint.lengthMetres} vs traced ${pin.lengthMetres}`);
     assert.deepEqual([...e.suppressOsmIds].sort(), [...pin.suppress].sort(), `${pin.id}: suppressOsmIds`);
     assert.equal(e.spatialSuppression, false, `${pin.id}: suppression is by identity, never spatial`);
-    const near = pin.suppressIn === 'tiles' ? tileIdsNear(anchor, pin.lengthMetres) : houseboatIdsNear(anchor, pin.lengthMetres);
+    const near = new Set([
+      ...(pin.suppressIn !== 'houseboats' ? tileIdsNear(anchor, pin.lengthMetres) : []),
+      ...(pin.suppressIn !== 'tiles' ? houseboatIdsNear(anchor, pin.lengthMetres) : []),
+    ]);
     for (const id of pin.suppress) assert(near.has(id), `${pin.id}: suppressed ${id} no longer stands within ${pin.lengthMetres} m of ${pin.place}`);
 
-    const fp = JSON.parse(fs.readFileSync(`scripts/landmarks/${pin.id}-footprints.json`, 'utf8')) as { ring: [number, number][]; lngLatRing: [number, number][] };
+    const raw = JSON.parse(fs.readFileSync(`scripts/landmarks/${pin.id}-footprints.json`, 'utf8')) as {
+      ring?: [number, number][];
+      lngLatRing?: [number, number][];
+      boats?: { ring: [number, number][] }[];
+    };
+    const fp = { ...raw, ring: raw.ring ?? (raw.boats ?? []).flatMap(b => b.ring), lngLatRing: raw.lngLatRing ?? [] };
     if (!pin.suppress.length) {
       const under = idsInside(fp.lngLatRing, anchor, pin.lengthMetres);
       assert.deepEqual(under, [], `${pin.id}: suppresses nothing, but ${under.join(', ')} now stand(s) inside its footprint`);

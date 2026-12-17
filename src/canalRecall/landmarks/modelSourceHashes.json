@@ -1,5 +1,5 @@
 {
-  "toolchain": "610e9ec1aeed3eb43e9b7e5034b0103b28214702d0e7d49136cd287423592093",
+  "toolchain": "055bb78632027cf7d9756b8d5c513fce52098a51303cec03211c8bd065534457",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -152,6 +152,7 @@
     "de-bloem": "1ea34478b37d1a8c46bac15bc11bfe1b78fa5110be15142b578ef0efc249d198",
     "de-bonte-zwaan": "a78d483e3c3bb1a6d32455d017867fab22be72ec67930f10cedd09dc7d122680",
     "de-burcht": "b775a7d71cdcfe873521cd5f5dcd88ecbce0b352633c985743d6cef29efe50f5",
+    "de-ceuvel": "b24b6fc1dec2af8b2b7788b8daa5c4d5ce71d38408e51eba5b6e89d2b4e90426",
     "de-coenen-coenenstraat": "3b19a9be269ca505c7a17afcf5cfb7f7288505f2f85058928d9ff33fc6a769bc",
     "de-dokwerker": "87e442900e18d7092a21fb8d96174226b6adb35c16db5384153b3443837cfb41",
     "de-dolphijn": "cc260bb42bb470fd9b908d0b19e679e30b643ad641a2608a7964d2311a8683c1",

@@ -76,19 +76,59 @@ export const ONE_OFF_BOATS: OneOffBoat[] = [
     },
     galleryView: { theta: 2.3, phi: 1.25 },
   },
+  {
+    id: 'de-ceuvel',
+    name: 'De Ceuvel',
+    // Sixteen boats' own BAG pand boxes. Left alone: the small pavilion NL.IMBAG.Pand.0363100012251791 (not a boat) and boat
+    // NL.IMBAG.Pand.0363100012242985 on the east edge, which the houseboat line already draws (houseboat-schoonschip-south).
+    suppressOsmIds: [
+      'NL.IMBAG.Pand.0363100012242970', 'NL.IMBAG.Pand.0363100012242971', 'NL.IMBAG.Pand.0363100012242972',
+      'NL.IMBAG.Pand.0363100012242973', 'NL.IMBAG.Pand.0363100012242974', 'NL.IMBAG.Pand.0363100012242975',
+      'NL.IMBAG.Pand.0363100012242976', 'NL.IMBAG.Pand.0363100012242977', 'NL.IMBAG.Pand.0363100012242978',
+      'NL.IMBAG.Pand.0363100012242979', 'NL.IMBAG.Pand.0363100012242980', 'NL.IMBAG.Pand.0363100012242981',
+      'NL.IMBAG.Pand.0363100012242982', 'NL.IMBAG.Pand.0363100012242983', 'NL.IMBAG.Pand.0363100012242984',
+      'NL.IMBAG.Pand.0363100012242986',
+      // The houseboat extract also draws two of them as floating boats (OSM houseboat ways on the same ground).
+      'w294351817', 'w294351818',
+    ],
+    sourceUrl: 'https://deceuvel.nl/',
+    modifications:
+      'Original texture-free ensemble of sixteen of the seventeen houseboats on land at De Ceuvel: each boat on its BAG pand outline (Kadaster BAG, CC0) with its BAG height, roof kind (solar panels, plain, planted, glass) read from the PDOK 2026 aerial photo (CC BY 4.0). Walls follow the common type (black steel hull, timber-clad cabin, window band) because willows hide the boats from every street panorama. No imported mesh or photo pixels.',
+    materialOverrides: {
+      slate: '#2a2b2c',
+      red: '#6d2f26',
+      blue: '#2f3d4a',
+      concrete: '#8b8579',
+      ochre: '#8a6440',
+      copper: '#6b4a33',
+      green: '#4f6347',
+      stone: '#d9d3c4',
+      brick: '#7d3b2e',
+      dark: '#3a352f',
+      glass: '#2f3a42',
+      canopyGlass: '#a9c3c9',
+      frame: '#e9e6dc',
+      bronze: '#27344a',
+    },
+    galleryView: { theta: 2.3, phi: 1.0 },
+  },
 ];
 
 type Entry = Record<string, unknown>;
 
 export function catalogueEntry(boat: OneOffBoat): Entry {
-  const fp = JSON.parse(fs.readFileSync(`scripts/landmarks/${boat.id}-footprints.json`, 'utf8')) as {
+  const raw = JSON.parse(fs.readFileSync(`scripts/landmarks/${boat.id}-footprints.json`, 'utf8')) as {
     centre: [number, number];
-    ring: [number, number][];
+    ring?: [number, number][];
     bow?: [number, number];
     stern?: [number, number];
-    lngLatRing: [number, number][];
+    lngLatRing?: [number, number][];
+    /** Ensembles: one outline per member, native and lng/lat. */
+    boats?: { ring: [number, number][] }[];
+    lngLatRings?: [number, number][][];
     source: string;
   };
+  const fp = { ...raw, ring: raw.ring ?? (raw.boats ?? []).flatMap(b => b.ring) };
   // Length and heading from the bow -> stern axis when there is one, else from the ring's extent.
   let heading = 0;
   let length = 0;
@@ -135,7 +175,9 @@ export function catalogueEntry(boat: OneOffBoat): Entry {
       licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
       modifications: boat.modifications,
     },
-    buildingFootprint: { type: 'Polygon', coordinates: [fp.lngLatRing] },
+    buildingFootprint: fp.lngLatRings
+      ? { type: 'MultiPolygon', coordinates: fp.lngLatRings.map(r => [r]) }
+      : { type: 'Polygon', coordinates: [fp.lngLatRing] },
   };
 }
 
