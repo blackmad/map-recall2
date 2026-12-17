@@ -15,10 +15,7 @@
       "tag": "w01-3",
       "bearing": 3,
       "lengthM": 56.4,
-      "centre": [
-        4.894047,
-        52.370773
-      ],
+      "centre": [4.894047, 52.370773],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
@@ -29,10 +26,7 @@
           "id": "w01-3-window-shape-1",
           "kind": "window-shape",
           "where": "w01-3: inferred (no panorama): the Lombardsteeg flank of the long north wing takes the canal wing's three upper window rows (white-framed windows in reveals with white sills, ~3.4 m bay); the ground storey is left blind",
-          "approxSizeM": [
-            56,
-            13
-          ],
+          "approxSizeM": [56, 13],
           "plan": "modelled",
           "seenIn": "w01-3"
         }
@@ -42,10 +36,7 @@
       "tag": "w02-102",
       "bearing": 102,
       "lengthM": 42.1,
-      "centre": [
-        4.8944015,
-        52.37057
-      ],
+      "centre": [4.8944015, 52.37057],
       "evidence": "photo",
       "panoId": "recording_2025-06-16_06-42-40_02213",
       "capturedAt": "2025-06-16",
@@ -56,10 +47,7 @@
           "id": "ese-renaissance-portal",
           "kind": "relief",
           "where": "centre bay of left 7-bay brown-brick wing (u 12.2 m, y 0-6.2 m), white sandstone Dutch Renaissance entrance portal with scrolled pediment and dark inscription tablet",
-          "approxSizeM": [
-            3.2,
-            6.2
-          ],
+          "approxSizeM": [3.2, 6.2],
           "plan": "modelled",
           "how": "White sandstone rusticated pilasters, arched dark doorway, dark inscription plaque and classical pediment",
           "seenIn": "Wikimedia:StadsbankvanLening.jpg"
@@ -68,10 +56,7 @@
           "id": "ese-shuttered-brick-wing",
           "kind": "window-shape",
           "where": "left 24.4 m brown-brick wing, 7 bays across 3 storeys with white multi-pane windows and flanking dark-green wooden shutters",
-          "approxSizeM": [
-            24.4,
-            13.4
-          ],
+          "approxSizeM": [24.4, 13.4],
           "plan": "modelled",
           "how": "Seven regular axes of white-framed multi-pane windows flanked by dark-green wooden shutters under a white classical eaves cornice",
           "seenIn": "recording_2025-06-16_06-42-40_02213"
@@ -80,10 +65,7 @@
           "id": "ese-hipped-roof-dormers",
           "kind": "other",
           "where": "atop left brown-brick wing (y 13.4-19.2 m), steep grey-slate hipped roof with arched white-framed dormers",
-          "approxSizeM": [
-            24.4,
-            5.8
-          ],
+          "approxSizeM": [24.4, 5.8],
           "plan": "modelled",
           "how": "Watertight steep grey-slate hipped roof with 3 arched white-framed roof dormers",
           "seenIn": "recording_2025-06-16_06-42-40_02213"
@@ -92,10 +74,7 @@
           "id": "ese-twin-black-gables",
           "kind": "other",
           "where": "right 17.7 m of canal front (u 24.4-42.1 m), twin steep triangular black-painted brick 1669 warehouse gables with bold white horizontal speklagen, white-arched centre windows and white coping",
-          "approxSizeM": [
-            17.7,
-            19.2
-          ],
+          "approxSizeM": [17.7, 19.2],
           "plan": "modelled",
           "how": "Twin steep charcoal-black brick gables with white horizontal speklagen, white coping, tall arched multi-pane centre warehouse windows and white-trimmed side windows",
           "seenIn": "recording_2025-06-16_06-42-40_02213"
@@ -106,10 +85,7 @@
       "tag": "w03-281",
       "bearing": 281,
       "lengthM": 18.7,
-      "centre": [
-        4.8936135,
-        52.370623
-      ],
+      "centre": [4.8936135, 52.370623],
       "evidence": "photo",
       "panoId": "b_20250114_1026_Track17_Sphere_00003",
       "capturedAt": "2025-01-14",
@@ -120,10 +96,7 @@
           "id": "w-nes-sandstone-wing",
           "kind": "window-shape",
           "where": "west Nes facade (y 0-13.4 m), pale sandstone ashlar facade with bluestone plinth and tall rectangular windows with iron grilles",
-          "approxSizeM": [
-            18.7,
-            13.4
-          ],
+          "approxSizeM": [18.7, 13.4],
           "plan": "modelled",
           "how": "Pale stone shell face with a dark bluestone plinth; 5 bays x 3 storeys of windows cut with 0.35 m reveals, a white sash bar and stone sills, iron bars before the ground windows",
           "seenIn": "b_20250114_1026_Track17_Sphere_00003"
@@ -134,10 +107,7 @@
       "tag": "w04-279",
       "bearing": 279,
       "lengthM": 14.1,
-      "centre": [
-        4.8941425,
-        52.370468
-      ],
+      "centre": [4.8941425, 52.370468],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
@@ -148,10 +118,7 @@
           "id": "w04-279-window-shape-1",
           "kind": "window-shape",
           "where": "w04-279: inferred (no panorama): courtyard wall with the canal wing's window rows, ground storey included",
-          "approxSizeM": [
-            14,
-            13
-          ],
+          "approxSizeM": [14, 13],
           "plan": "modelled",
           "seenIn": "w04-279"
         }
@@ -161,10 +128,7 @@
       "tag": "w05-269",
       "bearing": 269,
       "lengthM": 8.3,
-      "centre": [
-        4.893637,
-        52.3707495
-      ],
+      "centre": [4.893637, 52.3707495],
       "evidence": "photo",
       "panoId": "b_20250114_1026_Track17_Sphere_00004",
       "capturedAt": "2025-01-14",
@@ -175,10 +139,7 @@
           "id": "w05-269-window-shape-1",
           "kind": "window-shape",
           "where": "w05-269: north return of the Nes front (2025, seen down the alley): pale stone with tall windows in deep reveals, iron bars before the ground windows",
-          "approxSizeM": [
-            8.3,
-            13
-          ],
+          "approxSizeM": [8.3, 13],
           "plan": "modelled",
           "seenIn": "w05-269"
         }
@@ -188,10 +149,7 @@
       "tag": "w06-178",
       "bearing": 178,
       "lengthM": 7.7,
-      "centre": [
-        4.894104,
-        52.3705285
-      ],
+      "centre": [4.894104, 52.3705285],
       "evidence": "inferred",
       "panoId": "recording_2025-06-16_06-42-40_02161",
       "capturedAt": "2025-06-16",
@@ -202,10 +160,7 @@
           "id": "w06-178-window-shape-1",
           "kind": "window-shape",
           "where": "w06-178: inferred (the 2025 view aims at the neighbour, Oudezijds Voorburgwal 302): the 7.7 m south courtyard return takes the wing's window rows",
-          "approxSizeM": [
-            7.7,
-            13
-          ],
+          "approxSizeM": [7.7, 13],
           "plan": "modelled",
           "seenIn": "w06-178"
         }
