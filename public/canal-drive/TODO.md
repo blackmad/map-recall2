@@ -25,6 +25,22 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
+## Live retail in custom buildings: leftovers (P1, flip merged 2026-12-17)
+
+- **16 block faces still bake their shops**: the slot compile made them worse. Haarlemmerdijk 93-113 (opening recess escapes
+  the footprint on pand 176702), Rokin 22-28 and Wou 12-22-r1 (new open loops), Vijzel 83-103, Evertsen 94-142 (openings
+  past the wall), and Haarlemmerdijk 67-91, Hooft 80-112, Vijzel 39-59, which pass staged but gain one upper-storey
+  opening past the wall after compression. Also the uninstalled kinker-* face drafts. Looks like one slot-compile bug.
+  Haarlemmerdijk is the one David named; fix it first.
+- **Multi-bay shops on hand-built Kinkerstraat blocks** (109's arcade grid, 227, 142-178, 1-29): each pier bay is its own
+  void with lined sides, so one store still shows walls between bays. Decide whether those piers are real architecture;
+  where they are only pane divisions, cut one void per business.
+- **Kinkerstraat 32 (Vomar)** is not a hand-block-kit model and keeps its glass; **Kinkerstraat 392** has a live shop and no bay.
+- **Shops in a model's own glass** (aperture mode) now share one room per run and get the chain board, but they can't draw
+  the 3D chain storefront; prefer an open bay (faceRetailBay, hand-block-kit.ts) wherever a model can take one.
+- **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
+- 167 fronts stay bespoke on purpose (PC Hooftstraat displays, brand logos, historic grounds, arched heads): artifacts/retail-bays/migrate-report.json.
+
 ## Lane 0: ground and viaducts (P0, David approved 2026-12-17) — plan https://claude.ai/artifact/9ouPojrmWRUbDZqzp3fv3a
 
 Decisions: ground v2 budgets accepted as measured (LOD 1 p95 0.36 MB, pose index ~2.7 MB/cell); viaducts turn on

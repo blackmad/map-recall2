@@ -1,7 +1,43 @@
 {
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
-    {"date": "2026-12-17", "title": "Chain shops get their own shopfronts", "text": "Thirteen of the most common chains in town no longer share one black box frame with a board floating over it. Each front is now read off its own branches in the city's street panoramas, and its board sits flush in the building's own piers. Albert Heijn and Jumbo get anthracite and black frames with glass nearly to the pavement and sliding doors. Kruidvat gets deep red frames and its red ring posters on the glass, Etos dark frames and its script on the window, Dirk a red-framed entrance. Gall & Gall is black pier to pier with price posters and a warmly lit modern shop behind tall panes, where before it looked like a fairground stall. McDonald's gets its dark green cladding, HEMA and Primera their sign behind the upper glass, Bagels & Beans a dark timber pui with letters on the wall, and Het Zwarte Fietsenplan a white pui with arched transoms. The bike that stuck out through the bike shop's window is now a whole bike parked on the pavement, and bikes and flower buckets outside shops stand clear of the shopfront."},
+    {
+      "date": "2026-12-17",
+      "title": "Shops move into the custom buildings",
+      "text": "The hand-built blocks and street rows used to have their shops painted into the model: a frozen sign in stick letters, often for a business that has since closed. Those painted shopfronts are gone from about 120 buildings, including 25 Kinkerstraat blocks and high streets such as Ceintuurbaan, Damrak, Jan Evertsenstraat and the De Baarsjes rows. Each building now leaves an open bay, and the live shop of today moves in: its own front, sign, window display and lit interior, one front per business, with chains like Albert Heijn in their own storefronts. Landmarks keep their architecture: churches, museums, hotels and stations never get a shop pushed into them. Turn it off with ?retailBays=0.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-live-retail-kinkerstraat-86-110-before.jpg",
+          "alt": "Kinkerstraat 86-110 with blank grey shop windows",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-live-retail-kinkerstraat-86-110-after.jpg",
+          "alt": "The same row with each shop in its own bay, signs and lit interiors",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-live-retail-kinkerstraat-30-before.jpg",
+          "alt": "Kinkerstraat 30 corner with empty shopfronts",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-live-retail-kinkerstraat-30-after.jpg",
+          "alt": "Cafecito, La Chona and a phone shop in their own bays",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-live-retail-kinkerstraat-89-ah.jpg",
+          "alt": "Kinkerstraat 89: the Albert Heijn storefront behind the arcade columns",
+          "caption": "Albert Heijn, Kinkerstraat 89"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Chain shops get their own shopfronts",
+      "text": "Thirteen of the most common chains in town no longer share one black box frame with a board floating over it. Each front is now read off its own branches in the city's street panoramas, and its board sits flush in the building's own piers. Albert Heijn and Jumbo get anthracite and black frames with glass nearly to the pavement and sliding doors. Kruidvat gets deep red frames and its red ring posters on the glass, Etos dark frames and its script on the window, Dirk a red-framed entrance. Gall & Gall is black pier to pier with price posters and a warmly lit modern shop behind tall panes, where before it looked like a fairground stall. McDonald's gets its dark green cladding, HEMA and Primera their sign behind the upper glass, Bagels & Beans a dark timber pui with letters on the wall, and Het Zwarte Fietsenplan a white pui with arched transoms. The bike that stuck out through the bike shop's window is now a whole bike parked on the pavement, and bikes and flower buckets outside shops stand clear of the shopfront."
+    },
     {
       "date": "2026-12-17",
       "title": "No more white plates floating off flats",
@@ -27,7 +63,12 @@
         {
           "src": "whats-new/2026-12-17-loading-quips-before.jpg",
           "guard": {
-            "target": [0.2, 0.3, 0.6, 0.4],
+            "target": [
+              0.2,
+              0.3,
+              0.6,
+              0.4
+            ],
             "reason": "the loading text and bar sit in the middle of a mostly blank paper screen"
           },
           "alt": "Loading screen with the joke as the title, late in the load",

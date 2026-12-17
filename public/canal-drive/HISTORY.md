@@ -1,5 +1,27 @@
 # Canal Recall — what is built
 
+## Live retail in custom buildings: the citywide flip (2026-12-17)
+
+Plan https://claude.ai/artifact/UPa46Kwy2gZSnFyjmo81Go; David approved the pilot frames and the flip.
+- Custom models (block-face chunks, hand-built Kinkerstraat blocks) used to bake each shop: pui, fascia and a stick-font
+  sign, frozen at the photo date. A shop now becomes an open retail bay: piers and lintel kept, a lined void 4 m deep
+  (`retailSlot` in block-face intents, `retailBay()`/`faceRetailBay()` in the hand-block kit), and a sidecar
+  `retail-bays.json`. The live retailFront fills each bay at runtime (src/canalRecall/retailBays/, `<id>:bay` range,
+  drawn only while the model hides the pand), one front per business from shop-templates units, chain storefronts
+  included. On by default; `?retailBays=0` off.
+- Safeguard: scripts/retail-bays/allow.json is the only way in; protected names (churches, museums, hotels, stations,
+  civic buildings, monuments) are refused even when listed; exact tenant or nothing (the 8 m nearest-shop fallback in
+  matchLiveTenants is gone).
+- Scale: 93 block faces (426 bays on the 90 reinstalled faces plus the 3 pilots), 25 Kinkerstraat blocks (329 bays, 191 of
+  192 live shops) and Kinkerstraat 89: 119 models, 773 bays. 16 faces stay baked where the slot compile got worse
+  (TODO), 167 bespoke fronts on purpose.
+- Kinkerstraat 89's Albert Heijn moved from aperture mode (a parallax picture behind the model's glass, one room per
+  pane) to one open bay, so the AH chain storefront draws there. Aperture mode still exists for models that must keep their
+  glass; a tenant's neighbouring panes now share one room (tenantRuns) and a chain gets its board.
+- A bay front meets both ends of its bay (`meet: 'both'`): retailFrontOn kept 0.3 m off each end and skipped walls under
+  2.5 m, which lost TOVERSCHAAR at Ceintuurbaan 99.
+- Frames: `HOUSE_FRAMES_SETTLE_MS` raises house:frames' 60 s settle cap; in the cloud, Kinkerstraat shot before meshing.
+
 ## CI on main: stale bundles and a freshness check (2026-12-17)
 
 - 15 committed bundles no longer matched their sources, among them building-tiles and own-ground game/worker, whose
