@@ -1,18 +1,26 @@
 {
   "id": "antoni-van-leeuwenhoek",
-  "countedBy": "counted from rectified panorama w02-179 (recording_2025-07-16_13-18-33_00081, 2025-07-16)",
+  "countedBy": "recounted from rectified panorama w02-179 (recording_2025-07-16_13-18-33_00081, 2025-07-16) by lane lowpoly-modern-20261217",
   "facades": [
     {
-      "name": "Antoni van Leeuwenhoek south Plesmanlaan podium (179°)",
+      "name": "Antoni van Leeuwenhoek south Plesmanlaan podium (179\u00b0)",
       "bearing": 179,
       "photo": "artifacts/landmark-briefs/antoni-van-leeuwenhoek/w02-179.jpg",
-      "alongM": [0.0, 78.6],
-      "heightM": [4.0, 11.8],
-      "rows": [4, 4],
-      "columns": 4,
+      "alongM": [
+        0.0,
+        78.6
+      ],
+      "heightM": [
+        6.0,
+        12.0
+      ],
+      "rows": [
+        1
+      ],
+      "columns": 1,
       "symmetric": false,
       "gables": 0,
-      "note": "Two horizontal clinical ribbon glazing bands along the pale cream limestone Plesmanlaan hospital podium."
+      "note": "Recounted 2026-12-17 (lane lowpoly-modern) from w02-179: between 6 and 12 m the cream stone box shows one long dark ribbon window (one opening by the ribbon convention, its panes divided by mullions under 0.3 m) over 72 % of the front from 6 % in; the earlier 4 x 4 count read the ribbon's panes and the recessed ground storey's columns as separate windows. Below 5.4 m the ground storey is a fully glazed recess behind dark round columns."
     }
   ]
 }
