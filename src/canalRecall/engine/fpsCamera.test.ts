@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cameraFrame, metresPerPixel } from '../ownMap/mapCamera';
-import { easeSpeedToCap, fpsSpeedScaleFromQuery, FPS_SPEED_SCALE, camViewRequested, clearBackM, fpsPose, fpsRequested, nextCamView, FPS_EYE_HEIGHT_M, headBobM, stepFpsYaw, wrapDeg, zoomForMetresPerPixel } from './fpsCamera';
+import { easeSpeedToCap, fpsSpeedScaleFromQuery, FPS_SPEED_SCALE, camViewRequested, clearBackM, clearTowardRoad, fpsPose, fpsRequested, nextCamView, FPS_EYE_HEIGHT_M, headBobM, stepFpsYaw, wrapDeg, zoomForMetresPerPixel } from './fpsCamera';
 
 const LAT = 52.3702;
 const kx = 111_320 * Math.cos(LAT * Math.PI / 180);
@@ -179,4 +179,18 @@ test('first-person top speed: the scale from the query, and an eased cap', () =>
   let v = 350; for (let i = 0; i < 120; i++) v = easeSpeedToCap(v, 190, 1 / 60);
   assert.ok(Math.abs(v - 190) < 4);
   assert.ok(easeSpeedToCap(-350, 190, 0.1) < -190);
+});
+
+// cd7407dc (Prinseneiland): the rider 2.5 m inside pand 0363100012177052, the street's centreline 6.7 m away outside it.
+test('inside a footprint off a covered passage, the eye stands at the first clear point towards the road', () => {
+  const rider: [number, number] = [4.886695, 52.385699];
+  const road: [number, number] = [4.886695 - 6.7 / kx, 52.385699];
+  // A wall 2.5 m west of the rider: everything east of it is inside.
+  const inside = (at: [number, number]) => (at[0] - rider[0]) * kx > -2.5;
+  const out = clearTowardRoad(rider, road, inside)!;
+  const west = (out[0] - rider[0]) * kx;
+  assert.ok(west <= -2.5 && west >= -2.76, `the first 0.25 m step past the wall (${west.toFixed(3)} m)`);
+  // A covered passage: the road runs under the building too, nothing clears before the centreline.
+  assert.equal(clearTowardRoad(rider, road, () => true), null);
+  assert.equal(clearTowardRoad(rider, rider, () => true), null, 'on the centreline');
 });
