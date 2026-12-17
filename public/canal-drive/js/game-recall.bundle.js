@@ -6648,9 +6648,10 @@ Learned names, exploration collection, personal bests, route settings and the ho
       for (let i = from; i < path.length - 1 && names.length < 600; i++) {
         const a = path[i], b = path[i + 1];
         const len = Math.hypot(b.x - a.x, b.y - a.y);
+        const heading = Math.atan2(b.y - a.y, b.x - a.x);
         for (let d = 0; d < len; d += stepPx) {
           const x = a.x + (b.x - a.x) * (d / len), y = a.y + (b.y - a.y) * (d / len);
-          const road = this.track.getNearestRoad(x, y, Math.atan2(b.y - a.y, b.x - a.x));
+          const road = this.track.getNearestRoad(x, y, heading);
           names.push(road && this.track.segments?.[road.segIdx]?.name || "");
           at.push(i);
         }
