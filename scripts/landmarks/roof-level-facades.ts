@@ -125,16 +125,19 @@ export function liftClear(blocks: Block[], bl: Block, f: Face, ops: Op[]): Op[] 
  * the block behind it. As its own block it stands in front of that block's wall and culls its windows, so it takes the
  * level of its closest neighbour and becomes part of that block.
  */
-export function mergeSlivers(blocks: Block[]): Block[] {
-  return blocks.map(bl => {
+export function mergeSlivers(blocks: Block[], drop = 0): Block[] {
+  return blocks.flatMap(bl => {
     const edges = bl.ring.map((p, i) => faceOf(p, bl.ring[(i + 1) % bl.ring.length]));
     const longest = Math.max(...edges.map(e => e.L));
-    if (area(bl.ring) / longest > 1.2 || longest < 4) return bl;
+    if (area(bl.ring) / longest > 1.2 || longest < 4) return [bl];
+    // `drop`: a sliver thinner than this (area / longest edge, m) is left out: a 30 cm wedge along a wall cannot carry
+    // a facade of its own, and its near-parallel faces are skipped as shadowed, which leaves its sides open (HvA L0-0)
+    if (area(bl.ring) / longest <= drop) return [];
     const tops = new Set<number>();
     for (const e of edges) { const p = e.P(e.L / 2, 0, 0.3); for (const o of blocks) if (o !== bl && inBlock(o, [p[0], p[2]])) tops.add(o.top); }
-    if (!tops.size) return bl;
+    if (!tops.size) return [bl];
     const top = [...tops].sort((a, c) => Math.abs(a - bl.top) - Math.abs(c - bl.top))[0];
-    return {...bl, top};
+    return [{...bl, top}];
   });
 }
 /** A closed post (box) standing in front of or inside a face: t along it, o out of it (negative = into a recess). */
