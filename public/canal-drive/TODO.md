@@ -64,6 +64,37 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - **Pre-existing red on main (not Lane 0):** `check:ground-spots` 434f9ae2 Korte Prinsengracht "pin is live";
   `check:rail-street` frans-de-wollant-tram; `check:rail-joins`; `check:whats-new-images` window-recess before frames.
 
+## Reported issues, lanes 1–5 and P.C. Hooftstraat: what is left (P1, 2026-12-17) — triage `docs/handoffs/feedback-triage-20261217.md`
+
+All 191 open notes are triaged by screenshot (lane per note, what is visible, lat/lng). Round 1 landed (HISTORY
+"Reported issues round 1"); left, by lane:
+- **Shop data (publish, integrator).** `node --import tsx scripts/retail-ground/stage-shop-fixes.ts` writes the staged
+  `shop-templates.json` and `docs/reports/shop-extract-stage-20261217.md` (staleness maps restored, 23 primary-by-area
+  swaps, 276 missing tenants seated, 48 FSQ kinds, 413 joined sign words, 11,469 → 11,743 rows). Review the swaps,
+  publish, recompile the world cells. Terraces: the per-polygon layout is in code; a rebuild from today's permits goes
+  1,996 → 3,471 sets and already differs on 317 permits before the change — review before publishing.
+- **Decisions for David:** `shopHost` on by default (HEMA, Maracuya, Odin, Reshare, Johnny at the Spot are hidden units on
+  multi-tenant pands); a "no shopfront" rule (SWEETS on the Nassauplein sluice house); trademark logo licence policy (Wolf,
+  AH on Westerstraat is the legacy `shopfronts.json` chain fascia); bike walking on bicycle=no paths (218082f3
+  Desideriusbrug) and carrying over stepped bridges (36bb3f52 Trapjesbrug); P.C. Hooftstraat chunk bytes (~2×).
+- **Storefronts.** Brick still showing at the Dirk van den Broek head (e8e48f37, 0.54 m, ratcheted); fit fixes for
+  a9bb728f, df2059f4, 68427cca, dd242781 made but not confirmed by the audit; flat goods on 10 room-less templates per
+  tile (famGoods, brownBar, famServices, coffeeBar, beautySalon, supermarket); interior fade is time-based, not by
+  distance; per-pand frame tone from panorama reads (ddb99b55 & co. use the measured mix only). Model-drawn fronts
+  (029bcfd1, 0f9921f7, dbe03a9d, 3c966152, 26ad24b2, 340ca81f, 56d184b2, 886ea946, 7c6d4726) need their owners. Not
+  started: 596f6b58 bikes, 9749f3b9 / c75f2445 / 06bc9b79 z-fight, ebb742c7 Foam door. No in-game frames were taken for
+  this lane (memory pressure): ride the reported poses before closing those notes.
+- **Building faces.** Distant flicker class (7f9ec75c, aabfa8b4, 9a61e03a, 244c11dc, 4f960194) not reproduced: no faces
+  within 5 mm, so likely window aliasing or the far swap. Party-wall audit: 5,800 gaps over 5 cm left city-wide (4,025 in
+  the data, 1,775 drawn, mostly 2 m porch openings). Blank-wall census over 40366714, a31904f5, 652f792d, e98014f0,
+  49e18083 not run; 7c214fe8 (brown block before the Nieuwe Kerk) and adbec659 (pand 0363100012218491 as a box) open.
+  Hand-offs: db01db2e slit inside `kinkerstraat-206-242`; c16f5a91 / 3b911726 gap beside `boom-chicago.glb`.
+- **Riding.** 48c3a4fe needs the BGT class of a 4 m strip (PDOK); 3364e549 waits on lane 0 (A10 over Heemstedestraat);
+  Cmd-K street rows say only "street".
+- **Custom models.** `poi-work-queue.json` holds every open and deferred request, "awaiting David's order".
+- **Queue hygiene.** Close the 24 hitch notes (approved); frame and resolve or reopen the 74 in-progress notes; close
+  fixed notes with a frame on the merged build (`queue.mjs status`).
+
 ## Model and shop follow-ups after round 50 (P1, 2026-12-12)
 
 - **Returns and fronts, next gaps.** 16 held return colour reads wait on David's fallback-gain call (HISTORY round

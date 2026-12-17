@@ -3,6 +3,151 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "P.C. Hooftstraat shops have real rooms behind the glass",
+      "text": "Cartier, Dolce & Gabbana, Isabel Marant, IRO and their neighbours on the P.C. Hooftstraat showed flat beige panes and brick over their doors. Their windows now open onto 3D shop rooms, the doors get a proper head panel, and the long side of Balenciaga facing Van Baerlestraat has windows.",
+      "where": [
+        4.8785,
+        52.3597
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-pc-hooftstraat-cartier-142-before.jpg",
+          "alt": "Cartier P.C. Hooftstraat 142 as a flat beige pane",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-pc-hooftstraat-cartier-142-after.jpg",
+          "alt": "Cartier 142 with a jeweller room behind the glass",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-pc-hooftstraat-isabel-marant-iro-before.jpg",
+          "alt": "IRO and Isabel Marant fronts with a beige pane and brick between the bays",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-pc-hooftstraat-isabel-marant-iro-after.jpg",
+          "alt": "IRO and Isabel Marant with rooms and no brick showing",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "No more random white squares or red loading doors on walls",
+      "text": "Small white squares floating beside windows were satellite dishes placed at random on one post-war wall in three, and red loading doors sometimes covered warehouse windows. Both now appear only where a building's description says so.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-no-random-satellite-dishes-houttuinen-before.jpg",
+          "alt": "White squares on an upper-floor window",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.7891,
+              0.2537,
+              0.0227,
+              0.03
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-17-no-random-satellite-dishes-houttuinen-after.jpg",
+          "alt": "The same wall without them",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-no-random-loading-doors-crop-before.jpg",
+          "alt": "Red loading doors over the windows of a corner warehouse",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-no-random-loading-doors-crop-after.jpg",
+          "alt": "The same warehouse with its windows clear",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Search finds every street, canal and artwork",
+      "text": "Cmd-K could not find Vijzelgracht and most streets. It now finds every named street, canal and artwork (by title or artist) while you are not being quizzed on them.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-cmdk-finds-streets-before.jpg",
+          "alt": "Search for Vijzelgracht: no place by that name",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-cmdk-finds-streets-after.jpg",
+          "alt": "Search for Vijzelgracht lists the street",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-cmdk-finds-artworks-before.jpg",
+          "alt": "Search for Erwin de Vries finds nothing",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-cmdk-finds-artworks-after.jpg",
+          "alt": "Search lists his artworks, among them Erotica",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "The Free Ride plaque always names where you are",
+      "text": "On bridges, cycle paths and some junctions the plaque showed a dash. It now names the bridge, the street running alongside, or says Cycle path or Footbridge.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-plaque-names-bridges-before.jpg",
+          "alt": "Plaque shows a dash on a bridge",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.0188,
+              0.0312,
+              0.0547,
+              0.0288
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-17-plaque-names-bridges-after.jpg",
+          "alt": "Plaque shows Brug 69",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "First person on the canal boat looks out over the water",
+      "text": "In first person the camera sat inside the boat's hull. The hull is now hidden in first person, so you see the canal ahead.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-boat-first-person-before.jpg",
+          "alt": "First-person view filled by the inside of the hull",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-boat-first-person-after.jpg",
+          "alt": "First-person view over the Prinsengracht",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "No purple boundary line along the street",
+      "text": "A neighbourhood boundary was drawn as a purple line along Jan van Galenstraat when riding. Boundaries are now hidden at street level."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Shop fronts sit on their own wall and are lighter",
+      "text": "Shop fronts on stepped walls stood forward over their neighbours, and joins between two halves of a front showed a strip of brick. Fronts now stand on their own wall line with a post at the join, distant windows show glass instead of a blurry picture, interiors fade in instead of popping, and fronts without a measured colour follow the mix measured from street photos instead of being almost always black."
+    },
+    {
+      "date": "2026-12-17",
       "title": "Trivia cards no longer give away the street you're being asked",
       "text": "A landmark card could open while its street was the withheld quiz answer and name it in its title (a Spuistraat building while the Spuistraat was being asked). Cards now skip landmarks named for the street under question, and a card already open masks that name."
     },

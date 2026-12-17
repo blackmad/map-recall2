@@ -1,5 +1,38 @@
 # Canal Recall — what is built
 
+## Reported issues round 1: storefront fit, shop data staging, faces, riding/search, P.C. Hooftstraat (2026-12-17)
+
+- Triage: all 191 open notes read at their clicked anchor (`docs/handoffs/feedback-triage-20261217.md`): lane 0 42,
+  storefronts 43, shop data 33, faces 43, custom models 14, riding 11, block-face retail 3, other 2.
+- **P.C. Hooftstraat** (39a05e65, 3bf229b3, 64515296, 12e1715a, 428d7b28): the baked chunks drew opaque beige or flat
+  "room" panes and left the face's brick over and beside the doors. `blockFace/shopRooms.ts` bakes 3D shop rooms behind
+  open glass (`continuity.shopRooms`, own `_room` materials, own budget gate), `shopfront.doorPui` draws a head panel and
+  jambs over the door, and `returns.partSpan` lets the Balenciaga return (pand 158770) paint windows. All opt-in; the
+  8 hooft intents opt in; every other recipe byte-identical (fit-golden). Installed: bytes ~2×, triangles +25–85 %.
+  Pins in `shopRooms.test.ts`. c83a5f30 is a template shop (LEONARDO), 9b6ab131 did not reproduce, f002473c are terrace
+  windbreaks (intended).
+- **Storefront fit** (`frontFit.ts`, flags `frontFit`, `paneGlass`, `frontTone`, `roomFade`): a city audit
+  (`scripts/storefronts/front-fit-audit.ts`) counted 221 fronts with a brick step in the glass, 521 with wall in front,
+  865 leaving cut wall uncovered, 125 overlapping pairs. Fronts now stand on their own set-back wall line (Tailor, Club
+  204), span joins get a frame-colour post (Apotheek), wall steps are cut from the glass (Dirk), far room bays show glass
+  over a dark back instead of the flat picture, rooms fade in over 900 ms, and unmeasured fronts take the panorama-measured
+  paint mix (73 % dark #403c3a, 24 % pale, 3 % colour) instead of 99 % near-black. Pins: `test:front-fit-pins`.
+- **Shop data** (staging only): `shopExtractStage.ts` restores the staleness maps `build-templates` dropped (why closed
+  shops still drew), drops chain duplicates, takes the largest BAG unit as a multi-tenant pand's row, seats missing
+  tenants, refines kinds from fresh FSQ, joins split sign words; new kinds yoga, bags, carpet, kidsClothes, turkishBakery
+  with rooms; `shopStaleRank.ts` answers "how can we detect that in advance?" (top 200 in docs/reports). Terraces lay out
+  per polygon of a permit.
+- **Faces:** the white squares were `satellite-dishes` rolled at p 0.3 and the red doors over windows `warehouse-shutters`
+  at p 0.1; both are never dice now (a series, register or belt look can still state them). `sliverSeams.ts` closes slits
+  of 2–40 cm between data footprints (party-wall audit 11,189 → 5,800 gaps over 5 cm city-wide, `check:party-wall-gaps`).
+- **Riding/search:** Cmd-K resolves every street, water and artwork (16,060 names, `placeSearchCity.test.ts`), only when
+  it cannot spoil a question; the Free Ride plaque falls back to the bridge name, a parallel named way, then a kind label
+  (no more "—"); the boat hull is hidden in first person; neighbourhood boundaries are off above zoom 19 (the purple line);
+  the eye steps out of a building it ends up inside. Stuck notes pinned in `check-canal-car.ts`.
+- Integrator: lanes built in parallel worktrees on one 4-core container; leaf lanes never touched bundles, every bundle
+  was rebuilt once after the merges. Pre-existing failures seen on the base too: 4 in `test:shopfront-gate`, the
+  Haparandaweg rebuild in `test:block-kit-installed`, a heap-sampling test in `test:engine` under load.
+
 ## Trivia cards keep the withheld street; no conflict markers in bundles (2026-12-17)
 
 - `signature-landmarks.bundle.js` on main held 44 merge-conflict blocks from an integrate merge (last touched by
