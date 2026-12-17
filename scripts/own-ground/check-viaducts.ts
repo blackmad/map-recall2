@@ -2,14 +2,20 @@
 // builds it (GroundStore.cellInput + buildCell) with `dryWayDecks: 'registered'` (the after) and with today's defaults
 // (the before), measured against viaductCheck.ts VIADUCT_LIMITS:
 //
-//   saddle      the relief (what streets and land drape on) inside the record's deck rings over heights.streetUnder
+//   saddle      the relief (what streets and land drape on) inside the record's deck rings over heights.streetUnder, less
+//               what the abutments' taper allows there (groundV2Caps.ts capAllowance: CAP_GRADE down from the ground
+//               outside a ring's edge, in either state)
 //   clearance   where a street (OSM, not a bridge) crosses a carried way inside the rings and the record's headroom
 //               (deckTop - streetUnder) is >= 2.5 m: the carried surface drawn there over the lowest surface drawn there
 //   end step    along each carried way, 6 m either side of where it leaves the rings: the largest jump in its drawn
 //               surface every 0.1 m, less a 20 % grade
 //   road        road decks: the carried way's stations inside the rings with a road surface drawn at the deck's level
-//   grounded    road decks: survey deck-level road (h >= 1) inside the rings drawn within 0.5 m of the relief where the
-//               record's deck stands >= 2.5 m over its street
+//   grounded    road decks: survey deck-level road (h >= 1) inside the rings drawn within 0.5 m of the relief (or of the
+//               street level, where the abutments' taper lifts the relief) where the record's deck stands >= 2.5 m over
+//               its street
+//   edges       (registered state) viaductCheck.ts edgeFaults in a band of EDGE_BAND_M either side of the rings' edges:
+//               poke, z-fight, crack, severe float and torn slivers where the capped floor meets the ground around it.
+//               Held under check-viaducts.edges.json (the reading + 5 %, a ratchet: lower it when a record gets better)
 //
 // The registered state is the gate: a record that fails and is not in KNOWN_FAILING (with its reason) fails the check,
 // and so does one in KNOWN_FAILING that now passes (take it off the list). Thresholds are not loosened to pass a record.
@@ -25,7 +31,9 @@ import { CROSSINGS, insideRing, type CrossingRuntime } from '../../src/canalReca
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { carriedStretches, ROAD_CARRIES, registeredRoadDecks } from '../../src/canalRecall/ownGround/registeredDecks.ts';
 import { wayDeckHighway } from '../../src/canalRecall/ownGround/wayDecks.ts';
-import { clearance, endStep, END_STEP_SPACING_M, GROUNDED_M, saddle, VIADUCT_LIMITS, viaductFailures, type ViaductMeasures } from '../../src/canalRecall/ownGround/viaductCheck.ts';
+import { clearance, EDGE_BAND_M, edgeFaults, endStep, END_STEP_SPACING_M, GROUNDED_M, saddle, VIADUCT_LIMITS, viaductFailures, type EdgeFaults, type ViaductMeasures } from '../../src/canalRecall/ownGround/viaductCheck.ts';
+import { auditCell } from '../../src/canalRecall/ownGround/groundAudit.ts';
+import { capAllowance, floorCapsNear } from '../../src/canalRecall/ownGround/groundV2Caps.ts';
 import type { Vec2 } from '../../src/canalRecall/ownGround/surface.ts';
 
 const ROOT = 'public/data/extracts/amsterdam';
@@ -43,10 +51,18 @@ export const KNOWN_FAILING: Readonly<Record<string, string>> = JSON.parse(readFi
  * Overschiestraat: the A10 over the Overschiestraat underpass (feedback 2026-12-17); Changiweg: the A10's ramps over the
  * rail at the Changiweg. Neither carriageway is bridge-tagged in OSM: registered decks carry them by levels.
  */
-export const NAMED_PLACES: readonly { record: string; name: string; at: [number, number] }[] = [
+export const NAMED_PLACES: readonly { record: string; name: string; at: [number, number]; note?: string }[] = [
   { record: 'overschiestraat-underpass', name: 'Overschiestraat under the A10', at: [4.84109, 52.34334] },
   { record: 'a10-changiweg-over-rail', name: 'Changiweg ramps over the rail', at: [4.84428, 52.38927] },
+  // David's ride 2026-12-17 (build 4167d0c, ?dryWayDecks=registered&at=52.37313,4.83341,90, looking east along the cycle
+  // path under the ring decks): torn paving and grass up the abutment slope, grass through the paving between the
+  // piers, the far deck on a sliver of wall. Its edge faults are pinned (check-viaducts.edges.json) like every record's.
+  { record: 'jan-van-galenstraat-ring-rail', name: 'Jan van Galenstraat edges', at: [4.83341, 52.37313], note: 'David ride 2026-12-17 Jan van Galenstraat edges' },
 ];
+
+/** The edge-fault ceilings per record (m2; viaductCheck.ts edgeFaults total), measured on the registered state. */
+export const EDGE_CEILINGS: Readonly<Record<string, number>> = JSON.parse(readFileSync(new URL('./check-viaducts.edges.json', import.meta.url), 'utf8')) as Record<string, number>;
+const EDGE_SLACK = 1.05;
 
 const NOT_SURFACE = new Set<GroundLayer>(['deckBody', 'paint', 'kerb', 'bollard', 'furniture', 'hedge', 'water', 'quay', 'track']);
 const SURFACE = GROUND_LAYERS.filter(l => !NOT_SURFACE.has(l));
@@ -101,7 +117,7 @@ function stations(pts: readonly Vec2[], step: number): { p: Vec2; u: Vec2 }[] {
 }
 
 interface Carried { pts: Vec2[]; rail: boolean; name?: string; what?: string }
-interface Result { id: string; kind: string; at: [number, number]; roadDeck: boolean; measures: ViaductMeasures; saddleAt: [number, number] | null; failures: string[]; crossings: { what: string; by?: string; at: [number, number]; top: number | null; low: number | null; ground: number; layers: string }[]; ends: { at: [number, number]; stepM: number | null; from: number; to: number; rail: boolean; what?: string }[]; grounded: [number, number, number][] }
+interface Result { id: string; kind: string; at: [number, number]; roadDeck: boolean; measures: ViaductMeasures; edges: EdgeFaults | null; saddleAt: [number, number] | null; failures: string[]; crossings: { what: string; by?: string; at: [number, number]; top: number | null; low: number | null; ground: number; layers: string }[]; ends: { at: [number, number]; stepM: number | null; from: number; to: number; rail: boolean; what?: string }[]; grounded: [number, number, number][] }
 
 async function measureState(registered: boolean, records: readonly CrossingRuntime[]): Promise<Result[]> {
   const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const } : {}) });
@@ -109,12 +125,13 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
   const S = store.surface, datum = store.relief.sceneDatumNAP;
   // The carried ways by the registered rule (registeredDecks.ts carriedVerdict), in both states: what a deck should carry.
   const regDecks = registeredRoadDecks(CROSSINGS, p => toLocal(p[0], p[1]), datum);
-  const built = new Map<string, MeshIndex>();
-  const meshOf = async (key: string) => {
+  const built = new Map<string, { index: MeshIndex; cell: BuiltCell }>();
+  const builtOf = async (key: string) => {
     let m = built.get(key);
-    if (!m) { m = new MeshIndex(buildCell(await store.cellInput(key, 0))); built.set(key, m); if (built.size > 12) built.delete(built.keys().next().value!); }
+    if (!m) { const cell = buildCell(await store.cellInput(key, 0)); m = { index: new MeshIndex(cell), cell }; built.set(key, m); if (built.size > 12) built.delete(built.keys().next().value!); }
     return m;
   };
+  const meshOf = async (key: string) => (await builtOf(key)).index;
   // The cell at the point and the owners of the decks over it: a deck is drawn whole by the cell its first station lies
   // in (groundStore decksByCell), so its top overhangs into the next cell's area (the Ringweg-West fly-over's second half).
   const hitsAt = async (x: number, y: number) => {
@@ -136,12 +153,13 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
     for (const k of keys) await meshOf(k);
     const streetZ = r.heights.streetUnder !== undefined ? r.heights.streetUnder - datum : undefined;
     const headroom = r.heights.deckTop !== undefined && r.heights.streetUnder !== undefined ? r.heights.deckTop - r.heights.streetUnder : 0;
-    // Saddle: the relief every 2 m inside the rings.
+    // Saddle: the relief every 2 m inside the rings, less the taper's allowance from the ground outside the abutments.
     const relief: number[] = [];
+    const allow = capAllowance(floorCapsNear([r], p => toLocal(p[0], p[1]), datum, [-Infinity, -Infinity, Infinity, Infinity]), S.relief);
     let saddleAt: [number, number] | null = null, saddleZ = -Infinity;
     for (const d of decks) {
       const xs = d.ring.map(p => p[0]), ys = d.ring.map(p => p[1]);
-      for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x += 2) for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y += 2) if (insideRing(d.ring, x + 1, y + 1)) { const z = S.ground(x + 1, y + 1); relief.push(z); if (z > saddleZ) { saddleZ = z; saddleAt = fromLocal(x + 1, y + 1).map(v => +v.toFixed(6)) as [number, number]; } }
+      for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x += 2) for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y += 2) if (insideRing(d.ring, x + 1, y + 1)) { const z = S.ground(x + 1, y + 1) - Math.max(0, allow(x + 1, y + 1) ?? 0); relief.push(z); if (z > saddleZ) { saddleZ = z; saddleAt = fromLocal(x + 1, y + 1).map(v => +v.toFixed(6)) as [number, number]; } }
     }
     // Carried ways and the ways that may pass under.
     const carried: Carried[] = [], under: { pts: Vec2[]; what: string; name?: string }[] = [];
@@ -211,13 +229,38 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
           const px = x + 1, py = y + 1;
           if (!insideRing(d.ring, px, py) || !idx.onDeck(px, py)) continue;
           const z = topOf(await hitsAt(px, py), false);
-          if (z !== null && z - S.ground(px, py) < GROUNDED_M) { groundedDeckRoad++; if (grounded.length < 40) grounded.push([...fromLocal(px, py).map(v => +v.toFixed(6)), +z.toFixed(2)] as [number, number, number]); }
+          if (z !== null && z - Math.min(S.ground(px, py), streetZ ?? Infinity) < GROUNDED_M) { groundedDeckRoad++; if (grounded.length < 40) grounded.push([...fromLocal(px, py).map(v => +v.toFixed(6)), +z.toFixed(2)] as [number, number, number]); }
         }
       }
     }
+    // Edge faults: the audit over the band along the rings' edges, in every cell the band touches (registered state).
+    let edges: EdgeFaults | null = null;
+    if (registered) {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+      const B = EDGE_BAND_M, near = (x: number, y: number) => {
+        if (x < x0 - B || x > x1 + B || y < y0 - B || y > y1 + B) return false;
+        for (const d of decks) for (let i = 0, j = d.ring.length - 1; i < d.ring.length; j = i++) {
+          const [ax, ay] = d.ring[j], [bx, by] = d.ring[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1e-12, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2));
+          if (Math.hypot(ax + dx * t - x, ay + dy * t - y) <= B) return true;
+        }
+        return false;
+      };
+      const band = new Set<string>();
+      for (let x = x0 - B; x <= x1 + B + 20; x += 20) for (let y = y0 - B; y <= y1 + B + 20; y += 20) band.add(store.cellAt(Math.min(x, x1 + B), Math.min(y, y1 + B)));
+      const pairs: Record<string, number> = {}, d = { crackM2: 0, floatSevereM2: 0, thinM2: 0 };
+      for (const k of [...band].sort()) {
+        if (!store.covers(k)) continue;
+        const w = auditCell({ cell: (await builtOf(k)).cell, dtm: S.relief, windows: [{ id: 'band', x: (x0 + x1) / 2, y: (y0 + y1) / 2, r: Math.hypot(x1 - x0, y1 - y0) / 2 + B, test: near }], pairs: true, noTJunctions: true }).windows.band;
+        for (const [pk, v] of Object.entries(w.pairs ?? {})) pairs[pk] = (pairs[pk] ?? 0) + v;
+        d.crackM2 += w.d.crackM2; d.floatSevereM2 += w.d.floatSevereM2; d.thinM2 += w.d.thinM2;
+      }
+      edges = edgeFaults(pairs, d);
+    }
     const measures: ViaductMeasures = { saddleM: saddle(relief, streetZ), clearancesM, endStepsM, road: roadDeck ? { drawn, of } : null, groundedDeckRoad };
-    out.push({ id: r.id, kind: r.kind, at: r.at, roadDeck, measures, saddleAt, crossings, ends, grounded, failures: viaductFailures(measures, { streetUnder: streetZ !== undefined, roadDeck }) });
-    console.log(`${registered ? 'registered' : 'off       '} ${r.id}: ${out[out.length - 1].failures.length ? out[out.length - 1].failures.join('; ') : 'pass'}`);
+    out.push({ id: r.id, kind: r.kind, at: r.at, roadDeck, measures, edges, saddleAt, crossings, ends, grounded, failures: viaductFailures(measures, { streetUnder: streetZ !== undefined, roadDeck }) });
+    const e = out[out.length - 1].edges;
+    console.log(`${registered ? 'registered' : 'off       '} ${r.id}: ${out[out.length - 1].failures.length ? out[out.length - 1].failures.join('; ') : 'pass'}${e ? ` | edges ${e.total} m2 (poke ${e.poke}, z-fight ${e.zfight}, crack ${e.crack}, float > 0.3 m ${e.floatS}, thin ${e.thin})` : ''}`);
     store.forgetCells(new Set(around));
     built.clear();
   }
@@ -245,11 +288,19 @@ async function main(): Promise<void> {
     if (r.failures.length && !known) problems.push(`${r.id}: fails (${r.failures.join('; ')}) and is not in check-viaducts.known.json`);
     if (!r.failures.length && known && !only) problems.push(`${r.id}: passes now: take it off check-viaducts.known.json`);
   }
+  // Edge faults: a ratchet on every measured record's reading (check-viaducts.edges.json).
+  for (const r of after) {
+    if (!r.edges) continue;
+    const cap = EDGE_CEILINGS[r.id];
+    if (cap === undefined) { problems.push(`${r.id}: edge faults ${r.edges.total} m2 and no ceiling in check-viaducts.edges.json (add its reading)`); continue; }
+    if (r.edges.total > cap * EDGE_SLACK) problems.push(`${r.id}: edge faults ${r.edges.total} m2 > ${cap} + 5 % (check-viaducts.edges.json): the ground at its deck edges got worse`);
+    else if (r.edges.total < cap * 0.8) console.log(`edges ${r.id}: ${r.edges.total} m2, 20 % under its ceiling ${cap}: lower it in check-viaducts.edges.json`);
+  }
   if (!only) for (const id of Object.keys(KNOWN_FAILING)) if (!after.some(r => r.id === id)) problems.push(`${id}: in check-viaducts.known.json but not checked (no such reviewed dry record)`);
   for (const n of NAMED_PLACES) {
     const r = after.find(q => q.id === n.record);
     if (!r) { if (!only || only.includes(n.record)) problems.push(`${n.record} (${n.name}): named place not measured (no reviewed dry record)`); continue; }
-    console.log(`named ${n.name} (${n.at.join(',')}): ${r.failures.length ? `fails, ${KNOWN_FAILING[n.record] ? 'known' : 'NOT known'}: ${r.failures.join('; ')}` : 'pass'}`);
+    console.log(`named ${n.name} (${n.at.join(',')}${n.note ? `; ${n.note}` : ''}): ${r.failures.length ? `fails, ${KNOWN_FAILING[n.record] ? 'known' : 'NOT known'}: ${r.failures.join('; ')}` : 'pass'}${r.edges ? `; edges ${r.edges.total} m2 (ceiling ${EDGE_CEILINGS[n.record] ?? 'none'})` : ''}`);
   }
   const json = arg('json') ?? 'artifacts/viaducts/check-viaducts.json';
   mkdirSync(dirname(json), { recursive: true });
