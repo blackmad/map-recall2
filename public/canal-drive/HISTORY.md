@@ -62,7 +62,7 @@
   jambs 0.58 / 0.82 of the wall) with the frame inset behind it, head shade 0.50 over 30 % of the pane, jambs 0.30;
   the painted cells get the same reveal band and heavier sill shadows. Frames: 15-27 % of pixels change at
   Bloemgracht and Pieter Calandlaan (was 3-5 %); the white-cased c19 windows on Helmersstraat still change little
-  (open). Screenshots `whats-new/2026-12-17-window-recess-v2-*`.
+  (open). Screenshots `whats-new/2026-12-17-window-recess-v3-*` (tight crops; the v2 frames failed the 3 % pair guard at 1.5 %).
 - **Centrum groupings kept as raw material:** `artifacts/ensembles/antigravity-centrum-groupings.json` (generator
   `scripts/landmarks/export-antigravity-groupings.ts`, read with `git show` from the archive refs, commit ids inside):
   346 ensembles, 2,868 pands, 301 with monument pands; 266 fit the 6-12 pand lane size, 20 need splitting, 60 are
