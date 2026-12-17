@@ -1386,6 +1386,91 @@
    "census": "road:w1093655892",
    "verdict": "rejected",
    "notes": "Science Park: an upper walkway along student container housing (panoramas 00548 and 000750). Part of the building."
+  },
+  {
+   "census": "road:w7046863",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Johannes Blookerweg on a deck over the A10 and its slip roads (panorama 00191 on the deck, the motorway below)."
+  },
+  {
+   "census": "rail:-6_-2@-5342,-1356",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the tram on a deck over a street (panorama 00158 under it: the soffit and abutment; 00348 beside the track)."
+  },
+  {
+   "census": "road:w7047885",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the motorway on a deck over the street and cycle paths (panorama 05338 on the deck)."
+  },
+  {
+   "census": "rail:-6_2@-5523,2082",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: rail deck over a street and cycle path (panorama 03783 under the deck)."
+  },
+  {
+   "census": "road:w7376551",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the A10 Noord on a deck over a street (panorama 00728 under it: the lit passage)."
+  },
+  {
+   "census": "road:w1235069468",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Zuiderzeeweg on a deck over the motorway (panorama 00083 on the approach)."
+  },
+  {
+   "census": "road:w7040881",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the A10 Oost on a deck over a street (panorama 01117 under it: parked cars, the abutment wall)."
+  },
+  {
+   "census": "road:w7040884",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the A10 Oost on a deck over the waterside path (panorama 01496 under it: the cobbled slope)."
+  },
+  {
+   "census": "road:w7376771",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the A10 Noord over the path between the ditches (panorama 002317 on the deck)."
+  },
+  {
+   "census": "road:w7377800",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the A10 Noord on columns over the junction road (panorama 00125 under the deck)."
+  },
+  {
+   "census": "road:w7376561",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the A10 Noord over the path (panorama 02174 under the deck: the cobbled abutment slope)."
+  },
+  {
+   "census": "rail:3_-5@3106,-4794",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: rail deck over the station passage and cycle path (panoramas 004372 and 004375 under it)."
+  },
+  {
+   "census": "road:w485948761",
+   "verdict": "held",
+   "notes": "SPOT: the ortho agrees (Dalsteindreef raised over the path by the station), but there is no panorama within reach, and a reviewed record needs one. Held until a panorama is found."
+  },
+  {
+   "census": "road:w31105860",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: the Coentunnelweg carriageway on a deck over a slip road (panorama 01071 under it: columns)."
+  },
+  {
+   "census": "road:w436150692",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Daalwijkdreef over a sunken cycle path, the Bijlmer layout (panorama 00285 on the road)."
+  },
+  {
+   "census": "road:w436150686",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Daalwijkdreef over a sunken cycle path (panorama 00070 on the road)."
+  },
+  {
+   "census": "road:w722734399",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees: Nieuwe Haagseweg (A10 West) on a deck over the quay path beside the water (panoramas 000113 and 000116 on the deck)."
   }
  ]
 }
