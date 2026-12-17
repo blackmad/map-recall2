@@ -113,7 +113,7 @@ test('profile shops use a separate quiet atlas set without painted terrace props
   const v = bayVariant(BAY_ENTRIES[quiet.layers.ground]);
   assert.equal(v.trimDensity, 'restrained');
   const calls: string[] = [];
-  const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }) }, { get(target, key) {
+  const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }), createRadialGradient: () => ({ addColorStop() {} }) }, { get(target, key) {
     if (key in target) return target[key as keyof typeof target];
     return () => calls.push(String(key));
   }, set: () => true });

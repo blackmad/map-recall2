@@ -96,6 +96,8 @@ async function waysFor(r: CrossingRecord): Promise<{ id: number; tags: Record<st
     if (!osmCells.has(k)) { try { osmCells.set(k, JSON.parse(gunzipSync(readFileSync(join(OSM_ROOT, 'cells', `${k}.json.gz`))).toString()).ways); } catch { osmCells.set(k, []); } }
     for (const w of osmCells.get(k)!) if (want.has(w.id)) out.set(w.id, w);
   }
+  // Overpass (slow, often 502) only for what the local extract lacks: railways keep no ids there.
+  if (out.size === want.size) return [...out.values()];
   const KX = 111320 * Math.cos((52.37 * Math.PI) / 180), KY = 110540, d = 200;
   for (const w of await overpassWays([r.at[0] - d / KX, r.at[1] - d / KY, r.at[0] + d / KX, r.at[1] + d / KY])) if (want.has(w.id)) out.set(w.id, w);
   return [...out.values()];

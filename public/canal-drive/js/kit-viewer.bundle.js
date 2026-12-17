@@ -15,8 +15,8 @@
   var RIB_PITCH = { min: 0.15, max: CLADDING.ribs.max };
 
   // src/canalRecall/facade/materials.ts
-  function wallFamily(rgb) {
-    const [r, g3, b] = rgb;
+  function wallFamily(rgb2) {
+    const [r, g3, b] = rgb2;
     const max = Math.max(r, g3, b), min = Math.min(r, g3, b);
     const chroma = max - min;
     const light2 = (r + g3 + b) / 3;
@@ -43,8 +43,8 @@
   function rgbToLab(c) {
     const [r, g3, b] = c.map(lin);
     const x = (0.4124 * r + 0.3576 * g3 + 0.1805 * b) / 0.95047, y = 0.2126 * r + 0.7152 * g3 + 0.0722 * b, z = (0.0193 * r + 0.1192 * g3 + 0.9505 * b) / 1.08883;
-    const f4 = (t) => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116;
-    return [116 * f4(y) - 16, 500 * (f4(x) - f4(y)), 200 * (f4(y) - f4(z))];
+    const f7 = (t) => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116;
+    return [116 * f7(y) - 16, 500 * (f7(x) - f7(y)), 200 * (f7(y) - f7(z))];
   }
   function labToRgb([L, a, b]) {
     const fy = (L + 16) / 116, fx = fy + a / 500, fz = fy - b / 200;
@@ -376,7 +376,14 @@
   var rgbHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
   var Y = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   var linY = (hex) => Y(hexRgb(hex).map(srgbToLinear));
-  var SKY = { zenith: "#9ec3ed", horizon: "#a1c6e5" };
+  var SKY = { zenith: "#9ec3ed", horizon: "#a1c6e5", haze: "#d8e5f0" };
+  function hazeV2Flag() {
+    const g3 = globalThis;
+    const m = /[?&]hazeV2=([^&]*)/.exec(g3.location?.search ?? "");
+    const asked = g3.__canalRecallHazeV2 ?? (m ? decodeURIComponent(m[1]) : null);
+    if (asked === false || asked === "0" || asked === "false" || asked === "off") return false;
+    return true;
+  }
   function rigIrradiance(rig) {
     const el2 = rig.sunElevationDeg * Math.PI / 180, sun = linY(rig.sunColour) * rig.sunIntensity / Math.PI;
     const sky = linY(rig.skyColour) * rig.skyIntensity / Math.PI, ground = linY(rig.groundColour) * rig.skyIntensity / Math.PI;
@@ -519,15 +526,15 @@
     /** An axis-aligned box in local coordinates, all six faces unless `open` names some (e.g. 'bottom'). */
     box(u0, u1, v0, v1, z0, z1, part, hex, open = []) {
       const P2 = (u, v, z) => [u, v, z];
-      const f4 = (name, a, b, c, d, hint) => {
+      const f7 = (name, a, b, c, d, hint) => {
         if (!open.includes(name)) this.quad(a, b, c, d, [0, 0], [1, 0], [1, 1], [0, 1], part, hint, hex);
       };
-      f4("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
-      f4("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
-      f4("u0", P2(u0, v0, z0), P2(u0, v1, z0), P2(u0, v1, z1), P2(u0, v0, z1), [-1, 0, 0]);
-      f4("u1", P2(u1, v0, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u1, v0, z1), [1, 0, 0]);
-      f4("v0", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v0, z1), P2(u0, v0, z1), [0, -1, 0]);
-      f4("v1", P2(u0, v1, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u0, v1, z1), [0, 1, 0]);
+      f7("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
+      f7("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
+      f7("u0", P2(u0, v0, z0), P2(u0, v1, z0), P2(u0, v1, z1), P2(u0, v0, z1), [-1, 0, 0]);
+      f7("u1", P2(u1, v0, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u1, v0, z1), [1, 0, 0]);
+      f7("v0", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v0, z1), P2(u0, v0, z1), [0, -1, 0]);
+      f7("v1", P2(u0, v1, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u0, v1, z1), [0, 1, 0]);
     }
   };
 
@@ -554,17 +561,17 @@
     /** A gathered curtain covers this share of its door. */
     gatheredShare: 0.3
   };
-  function redLightDoors(a0, a1, f4 = {}) {
+  function redLightDoors(a0, a1, f7 = {}) {
     const L = RED_LIGHT_LOOK, w = a1 - a0;
     if (!(w > L.postM * 2 + 0.4)) return [];
-    const n = f4.doors ?? Math.max(1, Math.round((w - L.postM) / L.doorM)), cell = (w - L.postM) / n;
+    const n = f7.doors ?? Math.max(1, Math.round((w - L.postM) / L.doorM)), cell = (w - L.postM) / n;
     return Array.from({ length: n }, (_, k) => [+(a0 + L.postM + k * cell).toFixed(4), +(a0 + (k + 1) * cell).toFixed(4)]);
   }
-  function drawRedLightFront(b, a0, a1, z0, o, f4 = {}) {
-    const L = RED_LIGHT_LOOK, doors = redLightDoors(a0, a1, f4);
+  function drawRedLightFront(b, a0, a1, z0, o, f7 = {}) {
+    const L = RED_LIGHT_LOOK, doors = redLightDoors(a0, a1, f7);
     if (!doors.length) return;
-    const head = z0 + (f4.headM ?? L.headM), bar = z0 + (head - z0) * L.transomShare, kick = z0 + L.kickM;
-    const frame = f4.frameHex ?? L.frameHex, curtain = f4.curtainHex ?? L.curtainHex, gathered = f4.curtains === "gathered";
+    const head = z0 + (f7.headM ?? L.headM), bar = z0 + (head - z0) * L.transomShare, kick = z0 + L.kickM;
+    const frame = f7.frameHex ?? L.frameHex, curtain = f7.curtainHex ?? L.curtainHex, gathered = f7.curtains === "gathered";
     const of = o + L.frameOutM;
     doors.forEach(([d0, d1], k) => {
       b.panel(d0, d1, o, z0, kick, L.kickHex);
@@ -582,8 +589,8 @@
     b.box(a0, end, o, of, head, head + L.barM, frame);
     b.box(a0, end, o, of + 0.02, z0, z0 + 0.06, frame);
     const tz0 = head + L.barM + L.tubeGapM, tz1 = tz0 + L.tubeM, to = o + L.tubeOutM;
-    if (f4.tube === "none") return;
-    if (f4.tube === "doors") for (const [d0, d1] of doors) b.box(d0 + L.tubeInsetM, d1 - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
+    if (f7.tube === "none") return;
+    if (f7.tube === "doors") for (const [d0, d1] of doors) b.box(d0 + L.tubeInsetM, d1 - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
     else b.box(a0 + L.tubeInsetM, end - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
   }
   function curtainPanel(b, c0, c1, o, z0, z1, hex) {
@@ -696,7 +703,7 @@
         const [pc, po] = plan[i], [qc, qo] = plan[i + 1], sl = Math.hypot(qc - pc, qo - po);
         if (sl < 0.05) continue;
         const nc = -(qo - po), no = qc - pc, nl = Math.hypot(nc, no), hint = H2(nc / nl, no / nl, 0);
-        const at = (f4, out2, z) => P2(pc + (qc - pc) * f4 + nc / nl * out2, po + (qo - po) * f4 + no / nl * out2, z);
+        const at = (f7, out2, z) => P2(pc + (qc - pc) * f7 + nc / nl * out2, po + (qo - po) * f7 + no / nl * out2, z);
         s.quad(at(0, 0, z0), at(1, 0, z0), at(1, 0, z1), at(0, 0, z1), s.wallUv(0, z0), s.wallUv(sl, z0), s.wallUv(sl, z1), s.wallUv(0, z1), "plate", hint);
         if (timber) {
           timberFace(s, at, hint, sl, kit.storeyM, z0, z1, rows, !!k.apron, i === 0 || i === 1 && openL, i === 2 || i === 1 && openR);
@@ -716,8 +723,8 @@
           strip(m, 1 - m, zt - Lk.frameM / 2, zt + Lk.frameM / 2);
           const nl2 = Math.max(1, Math.round(sl * (1 - 2 * m) / 0.9));
           if (nl2 > 1) for (let i2 = 1; i2 < nl2; i2++) {
-            const f4 = m + (1 - 2 * m) * i2 / nl2;
-            strip(f4 - fr / 2, f4 + fr / 2, za, zb);
+            const f7 = m + (1 - 2 * m) * i2 / nl2;
+            strip(f7 - fr / 2, f7 + fr / 2, za, zb);
           }
           else if (sl > 1.1) strip(0.5 - fr / 2, 0.5 + fr / 2, za, zt);
         }
@@ -761,14 +768,14 @@
       strip(0, 1, zt - T.transomM / 2, zt + T.transomM / 2);
       const nc = Math.max(1, Math.round(sl / T.casementM));
       for (let i = 1; i < nc; i++) {
-        const f4 = i / nc;
-        strip(f4 - mw / 2, f4 + mw / 2, za, zb);
+        const f7 = i / nc;
+        strip(f7 - mw / 2, f7 + mw / 2, za, zb);
       }
       const np = Math.max(2, Math.round(sl / T.toplightM));
       for (let i = 1; i < np; i++) {
-        const f4 = i / np;
-        if (nc > 1 && Array.from({ length: nc - 1 }, (_, j) => (j + 1) / nc).some((g3) => Math.abs(g3 - f4) < mw)) continue;
-        strip(f4 - bw / 2, f4 + bw / 2, zt, zb - T.railM);
+        const f7 = i / np;
+        if (nc > 1 && Array.from({ length: nc - 1 }, (_, j) => (j + 1) / nc).some((g3) => Math.abs(g3 - f7) < mw)) continue;
+        strip(f7 - bw / 2, f7 + bw / 2, zt, zb - T.railM);
       }
     }
   }
@@ -943,8 +950,8 @@
         const P2 = (cc, z) => [e * (L / 2 + o + 0.04), e * cc, z], d = E.diamondM / 2, zm = E.gableH * 0.55;
         s.quad(P2(c, zm - d), P2(c + d, zm), P2(c, zm + d), P2(c - d, zm), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], E.dark);
       } else q2(c - half, c + half, gz, gz + E.doorH + 0.35, PLATE_O + o, "plate");
-      const qd = frontQuadAt(s, L, e, o), dw = E.doorW / 2, f4 = E.frameM;
-      qd(c - dw - f4, c + dw + f4, gz, gz + E.doorH + f4, PLATE_O + 5e-3, "trim", wh);
+      const qd = frontQuadAt(s, L, e, o), dw = E.doorW / 2, f7 = E.frameM;
+      qd(c - dw - f7, c + dw + f7, gz, gz + E.doorH + f7, PLATE_O + 5e-3, "trim", wh);
       qd(c - dw, c + dw, gz, gz + E.doorH, GLASS_O + 5e-3, "trim", E.red);
       if (en.kind !== "door") {
         const cw = Math.min((bay ? E.bayCanopyW : E.canopyW) / 2, W2 / 2);
@@ -1057,7 +1064,7 @@
   }
   var PANES_LOOK = { footM: 0.9, headM: 0.3, rows: 2, paneM: 0.3, share: 0.42, widthShare: 0.62, barM: 0.035, mullionM: 0.08, overO: 0.045 };
   function drawPanes(s, kit, L, W2, e) {
-    const Pn = PANES_LOOK, p = kit.panes, wh = ERKER_LOOK.white, f4 = ERKER_LOOK.frameM, q2 = frontQuadAt(s, L, e, Pn.overO), rows = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
+    const Pn = PANES_LOOK, p = kit.panes, wh = ERKER_LOOK.white, f7 = ERKER_LOOK.frameM, q2 = frontQuadAt(s, L, e, Pn.overO), rows = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
     if (rows < 1) return;
     q2(-W2 / 2, W2 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
     const cw = W2 / p.cells, ww = cw * (p.widthShare ?? Pn.widthShare), share = p.share ?? Pn.share, pr = p.rows ?? Pn.rows, pane = p.paneM ?? Pn.paneM;
@@ -1069,11 +1076,11 @@
         const c0 = -W2 / 2 + i * cw + (cw - ww) / 2, c1 = c0 + ww;
         if (spans.some((k) => r < k.rows && c1 > k.c0 - 0.05 && c0 < k.c1 + 0.05)) continue;
         q2(c0, c1, za, zb, GLASS_O, "trim", ERKER_LOOK.glass);
-        q2(c0, c0 + f4, za, zb, FRAME_O, "trim", wh);
-        q2(c1 - f4, c1, za, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, zb - f4, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, za, za + f4, FRAME_O, "trim", wh);
-        q2(c0, c1, zt - f4 / 2, zt + f4 / 2, FRAME_O, "trim", wh);
+        q2(c0, c0 + f7, za, zb, FRAME_O, "trim", wh);
+        q2(c1 - f7, c1, za, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, zb - f7, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
+        q2(c0, c1, zt - f7 / 2, zt + f7 / 2, FRAME_O, "trim", wh);
         q2((c0 + c1) / 2 - Pn.mullionM / 2, (c0 + c1) / 2 + Pn.mullionM / 2, za, zt, FRAME_O, "trim", wh);
         const n = Math.max(2, Math.round((c1 - c0) / pane));
         for (let j = 1; j < n; j++) {
@@ -1096,14 +1103,14 @@
     return (c0, c1, z0, z1, o, part, hex, hint = [e, 0, 0]) => s.quad(P2(c0, o, z0), P2(c1, o, z0), P2(c1, o, z1), P2(c0, o, z1), part === "plate" ? s.wallUv(c0, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z1) : [0, 0], part === "plate" ? s.wallUv(c0, z1) : [0, 0], part, hint, hex);
   }
   function light(q2, c0, c1, za, zb, bar) {
-    const f4 = ERKER_LOOK.frameM, wh = ERKER_LOOK.white, zt = zb - (zb - za) * RHYTHM_LOOK.transom;
+    const f7 = ERKER_LOOK.frameM, wh = ERKER_LOOK.white, zt = zb - (zb - za) * RHYTHM_LOOK.transom;
     q2(c0, c1, za, zb, GLASS_O, "trim", ERKER_LOOK.glass);
-    q2(c0, c0 + f4, za, zb, FRAME_O, "trim", wh);
-    q2(c1 - f4, c1, za, zb, FRAME_O, "trim", wh);
-    q2(c0, c1, zb - f4, zb, FRAME_O, "trim", wh);
-    q2(c0, c1, za, za + f4, FRAME_O, "trim", wh);
-    q2(c0, c1, zt - f4 / 2, zt + f4 / 2, FRAME_O, "trim", wh);
-    if (bar) q2((c0 + c1) / 2 - f4 / 2, (c0 + c1) / 2 + f4 / 2, za, zt, FRAME_O, "trim", wh);
+    q2(c0, c0 + f7, za, zb, FRAME_O, "trim", wh);
+    q2(c1 - f7, c1, za, zb, FRAME_O, "trim", wh);
+    q2(c0, c1, zb - f7, zb, FRAME_O, "trim", wh);
+    q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
+    q2(c0, c1, zt - f7 / 2, zt + f7 / 2, FRAME_O, "trim", wh);
+    if (bar) q2((c0 + c1) / 2 - f7 / 2, (c0 + c1) / 2 + f7 / 2, za, zt, FRAME_O, "trim", wh);
   }
   function drawRhythm(s, kit, L, W2, e) {
     const R = RHYTHM_LOOK, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
@@ -1230,15 +1237,15 @@
     const lt = C.lights;
     if (lt) {
       const fit = Math.max(0, Math.floor((W2 - 2 * ATTIC_LOOK.endM - lt.widthM) / lt.pitchM) + 1), n = lt.group ? Math.min(lt.group, fit) : fit;
-      const za = lt.footM ?? (h - lt.heightM) / 2, zb = za + lt.heightM, f4 = K2.frameM;
+      const za = lt.footM ?? (h - lt.heightM) / 2, zb = za + lt.heightM, f7 = K2.frameM;
       for (let i = 0; i < n; i++) {
         const c = (i - (n - 1) / 2) * lt.pitchM, c0 = c - lt.widthM / 2, c1 = c + lt.widthM / 2;
         spans.push([c0 - K2.clearM, c1 + K2.clearM]);
         q2(c0, c1, za, zb, GLASS_O + 0.01, "trim", ATTIC_LOOK.glass);
-        q2(c0, c0 + f4, za, zb, FRAME_O, "trim", wh);
-        q2(c1 - f4, c1, za, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, zb - f4, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, za, za + f4, FRAME_O, "trim", wh);
+        q2(c0, c0 + f7, za, zb, FRAME_O, "trim", wh);
+        q2(c1 - f7, c1, za, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, zb - f7, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
         frontBox(s, L, e, c0 - 0.04, c1 + 0.04, PLATE_O, PLATE_O + K2.sillOutM, za - K2.sillM, za, "trim", wh);
       }
     }
@@ -1277,11 +1284,11 @@
     for (let i = 0; i < n; i++) {
       const c = (i - (n - 1) / 2) * pitch, c0 = c - pw / 2, c1 = c + pw / 2;
       q2(c0, c1, za, za + lh, GLASS_O + 0.01, "trim", A.glass);
-      const f4 = A.frameM;
-      q2(c0, c0 + f4, za, za + lh, FRAME_O, "trim", wh);
-      q2(c1 - f4, c1, za, za + lh, FRAME_O, "trim", wh);
-      q2(c0, c1, za, za + f4, FRAME_O, "trim", wh);
-      q2(c0, c1, za + lh - f4, za + lh, FRAME_O, "trim", wh);
+      const f7 = A.frameM;
+      q2(c0, c0 + f7, za, za + lh, FRAME_O, "trim", wh);
+      q2(c1 - f7, c1, za, za + lh, FRAME_O, "trim", wh);
+      q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
+      q2(c0, c1, za + lh - f7, za + lh, FRAME_O, "trim", wh);
       q2(c - A.mullionM / 2, c + A.mullionM / 2, za, za + lh, FRAME_O, "trim", wh);
     }
   }
@@ -1295,14 +1302,14 @@
     q2(-W2 / 2, W2 / 2, z0 + 0.05, -0.02, 0.09, "plate");
     if (cR - cL < 0.8) return;
     q2(cL, cR, za, zb, 0.1, "trim", ERKER_LOOK.glass);
-    const f4 = Rl.frameM, n = Math.max(1, Math.round((cR - cL) / Rl.lightM));
-    q2(cL, cR, za - f4, za, 0.115, "trim", wh);
-    q2(cL, cR, zb, zb + f4, 0.115, "trim", wh);
-    q2(cL, cR, za + (zb - za) * 0.62 - f4 / 2, za + (zb - za) * 0.62 + f4 / 2, 0.115, "trim", wh);
+    const f7 = Rl.frameM, n = Math.max(1, Math.round((cR - cL) / Rl.lightM));
+    q2(cL, cR, za - f7, za, 0.115, "trim", wh);
+    q2(cL, cR, zb, zb + f7, 0.115, "trim", wh);
+    q2(cL, cR, za + (zb - za) * 0.62 - f7 / 2, za + (zb - za) * 0.62 + f7 / 2, 0.115, "trim", wh);
     for (let i = 0; i <= n; i++) {
       const c = cL + (cR - cL) * i / n;
       if (i === 0 && openL || i === n && openR) continue;
-      q2(Math.max(cL, c - f4 / 2), Math.min(cR, c + f4 / 2), za, zb, 0.115, "trim", wh);
+      q2(Math.max(cL, c - f7 / 2), Math.min(cR, c + f7 / 2), za, zb, 0.115, "trim", wh);
     }
   }
 
@@ -1363,12 +1370,12 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function rectDecal(s, f4, e, v0, v1, z0, z1, hex, proud = PROUD) {
-    const u = f4 + e * proud;
+  function rectDecal(s, f7, e, v0, v1, z0, z1, hex, proud = PROUD) {
+    const u = f7 + e * proud;
     s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function outlineBand(s, prof, f4, e, bw, hex, from = 0, to = Infinity) {
-    const u = f4 + e * PROUD;
+  function outlineBand(s, prof, f7, e, bw, hex, from = 0, to = Infinity) {
+    const u = f7 + e * PROUD;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (Math.max(y0, y1) < from || Math.min(y0, y1) > to) continue;
@@ -1380,15 +1387,15 @@
       s.quad(a, b, c, d, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
-  function fanDecal(s, f4, e, centre, rim, hex, proud = PROUD_HI) {
-    const u = f4 + e * proud;
+  function fanDecal(s, f7, e, centre, rim, hex, proud = PROUD_HI) {
+    const u = f7 + e * proud;
     for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
   function gableAccents(s, g3) {
-    const { shape, prof, f: f4, e, W: W2, trimHex } = g3, half = W2 / 2;
+    const { shape, prof, f: f7, e, W: W2, trimHex } = g3, half = W2 / 2;
     const top = Math.max(...prof.map((p) => p[1]));
     if (shape === "plain") {
-      outlineBand(s, prof, f4, e, 0.2, trimHex);
+      outlineBand(s, prof, f7, e, 0.2, trimHex);
       return;
     }
     if (shape === "cornice") {
@@ -1402,66 +1409,69 @@
         const hi = Math.max(y0, y1), lo = Math.min(y0, y1), inward = x0 < 0 ? 1 : -1;
         for (let k = 0, z = hi - 0.02; z - 0.24 > lo + 0.02 && k < 2; k++, z -= 0.27) {
           const w = k % 2 === 0 ? 0.36 : 0.22;
-          rectDecal(s, f4, e, inward > 0 ? x0 : x0 - w, inward > 0 ? x0 + w : x0, z - 0.24, z, trimHex);
+          rectDecal(s, f7, e, inward > 0 ? x0 : x0 - w, inward > 0 ? x0 + w : x0, z - 0.24, z, trimHex);
         }
       }
-      speklagen(s, prof, f4, e, top, trimHex, [0.3, 0.62]);
+      speklagen(s, prof, f7, e, top, trimHex, [0.3, 0.62]);
       return;
     }
-    if (shape === "raisedNeck" || shape === "clock" || shape === "neck" || shape === "bell") outlineBand(s, prof, f4, e, shape === "clock" ? 0.22 : 0.16, trimHex);
-    if (shape === "neck") speklagen(s, prof, f4, e, top, trimHex, [0.45]);
+    if (shape === "raisedNeck" || shape === "clock" || shape === "neck" || shape === "bell") outlineBand(s, prof, f7, e, shape === "clock" ? 0.22 : 0.16, trimHex);
+    if (shape === "neck") speklagen(s, prof, f7, e, top, trimHex, [0.45]);
     if (shape === "raisedNeck") {
       for (const side of [-1, 1]) {
         const arc = g3.claws?.[side < 0 ? 0 : 1];
         if (!arc || arc.length < 2) continue;
         const cx = side * Math.min(...arc.map((p) => Math.abs(p[0]))), cy = Math.min(...arc.map((p) => p[1]));
-        fanDecal(s, f4, e, [cx, cy], arc, trimHex);
+        fanDecal(s, f7, e, [cx, cy], arc, trimHex);
       }
-      crown(s, prof, f4, e, top, trimHex, g3.crownBase ?? top - 0.6);
-      speklagen(s, prof, f4, e, top, trimHex, [0.62]);
+      crown(s, prof, f7, e, top, trimHex, g3.crownBase ?? top - 0.6);
+      speklagen(s, prof, f7, e, top, trimHex, [0.62]);
     }
-    if (shape === "clock") crown(s, prof, f4, e, top, trimHex, g3.crownBase ?? top - 0.6);
+    if (shape === "clock") crown(s, prof, f7, e, top, trimHex, g3.crownBase ?? top - 0.6);
     if (shape === "bell") {
       const span = profileSpan(prof, top - 0.5);
-      if (span) rectDecal(s, f4, e, span[0] + 0.05, span[1] - 0.05, top - 0.5, top - 0.34, trimHex);
+      if (span) rectDecal(s, f7, e, span[0] + 0.05, span[1] - 0.05, top - 0.5, top - 0.34, trimHex);
     }
-    if (shape === "spout" && g3.shutters) spoutShutters(s, prof, f4, e, half, top, trimHex, g3.shutterHex);
+    if (shape === "spout" && g3.shutters) spoutShutters(s, prof, f7, e, half, top, trimHex, g3.shutterHex);
   }
-  function crown(s, prof, f4, e, top, hex, base) {
+  function crown(s, prof, f7, e, top, hex, base) {
     const rim = prof.filter((p) => p[1] >= base - 1e-6);
     if (rim.length < 3 || top - base < 0.15) return;
-    fanDecal(s, f4, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex);
+    fanDecal(s, f7, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex);
   }
-  function speklagen(s, prof, f4, e, top, hex, at) {
+  function speklagen(s, prof, f7, e, top, hex, at) {
     for (const t of at) {
       const y = top * t, a = profileSpan(prof, y), b = profileSpan(prof, y + 0.15);
       if (!a || !b) continue;
       const v0 = Math.max(a[0], b[0]) + 0.02, v1 = Math.min(a[1], b[1]) - 0.02;
-      if (v1 - v0 > 0.5) rectDecal(s, f4, e, v0, v1, y, y + 0.15, hex);
+      if (v1 - v0 > 0.5) rectDecal(s, f7, e, v0, v1, y, y + 0.15, hex);
     }
   }
-  function spoutShutters(s, prof, f4, e, half, top, trimHex, shutterHex) {
+  function spoutShutters(s, prof, f7, e, half, top, trimHex, shutterHex) {
     const y0 = 0.3, h = Math.min(1.5, top * 0.45), span = profileSpan(prof, y0 + h + 0.1);
     if (!span) return;
     const w = Math.min(1, half * 0.4, span[1] - span[0] - 0.35);
     if (w < 0.5 || h < 0.8) return;
-    rectDecal(s, f4, e, -w / 2 - 0.08, w / 2 + 0.08, y0 - 0.08, y0 + h + 0.08, trimHex);
-    rectDecal(s, f4, e, -w / 2, -0.025, y0, y0 + h, shutterHex, PROUD_HI);
-    rectDecal(s, f4, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
+    rectDecal(s, f7, e, -w / 2 - 0.08, w / 2 + 0.08, y0 - 0.08, y0 + h + 0.08, trimHex);
+    rectDecal(s, f7, e, -w / 2, -0.025, y0, y0 + h, shutterHex, PROUD_HI);
+    rectDecal(s, f7, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
   }
   function corniceFront(s, g3, top) {
-    const { f: f4, e, W: W2, trimHex } = g3, depth = 0.42, h = 0.48, over = 0.08;
-    const u0 = Math.min(f4, f4 + e * depth), u1 = Math.max(f4, f4 + e * depth);
+    const { f: f7, e, W: W2, trimHex } = g3, depth = 0.42, h = 0.48, over = 0.08;
+    const u0 = Math.min(f7, f7 + e * depth), u1 = Math.max(f7, f7 + e * depth);
     s.box(u0, u1, -W2 / 2 - over, W2 / 2 + over, top - h, top + 0.05, "trim", trimHex);
-    rectDecal(s, f4, e, -W2 / 2, W2 / 2, top - h - 0.34, top - h - 0.06, trimHex);
-    for (const side of [-1, 1]) rectDecal(s, f4, e, side < 0 ? -W2 / 2 : W2 / 2 - 0.3, side < 0 ? -W2 / 2 + 0.3 : W2 / 2, -1.6, top - h - 0.06, trimHex);
+    rectDecal(s, f7, e, -W2 / 2, W2 / 2, top - h - 0.34, top - h - 0.06, trimHex);
+    for (const side of [-1, 1]) rectDecal(s, f7, e, side < 0 ? -W2 / 2 : W2 / 2 - 0.3, side < 0 ? -W2 / 2 + 0.3 : W2 / 2, -1.6, top - h - 0.06, trimHex);
   }
-  function vergeBoards(s, f4, e, edges, hex, bw = 0.22) {
-    for (const [a, b] of edges) outlineBand(s, [a, b], f4, e, bw, hex);
+  function vergeBoards(s, f7, e, edges, hex, bw = 0.22) {
+    for (const [a, b] of edges) outlineBand(s, [a, b], f7, e, bw, hex);
   }
 
   // src/canalRecall/terraceRows.ts
   var KX = 111320 * Math.cos(52.37 * Math.PI / 180);
+
+  // src/canalRecall/look/runDesign.ts
+  var KX2 = 111320 * Math.cos(52.37 * Math.PI / 180);
 
   // src/canalRecall/crownOutline.ts
   var EPS = 1e-5;
@@ -1533,35 +1543,35 @@
     if (type === "lijst") return compact([[0, eavesM], [left, eavesM], ...capPoints, [right, eavesM], [widthM, eavesM]]);
     if ((type === "klok" || type === "hals") && options.shoulder) {
       const curve = crownShoulderCurve(options.shoulder), out = [];
-      for (const [f4, h] of curve) out.push([left * f4, eavesM + (shoulderM - eavesM) * h]);
+      for (const [f7, h] of curve) out.push([left * f7, eavesM + (shoulderM - eavesM) * h]);
       out.push(...capPoints);
-      for (const [f4, h] of [...curve].reverse()) out.push([widthM - left * f4, eavesM + (shoulderM - eavesM) * h]);
+      for (const [f7, h] of [...curve].reverse()) out.push([widthM - left * f7, eavesM + (shoulderM - eavesM) * h]);
       return compact(out);
     }
     if (type === "klok") {
       const out = [];
-      const shoulder = (f4) => options.shoulderCurve === void 0 ? Math.sin(f4 * Math.PI / 2) : f4 ** options.shoulderCurve;
+      const shoulder = (f7) => options.shoulderCurve === void 0 ? Math.sin(f7 * Math.PI / 2) : f7 ** options.shoulderCurve;
       for (let i = 0; i <= 8; i++) {
-        const f4 = i / 8;
-        out.push([left * f4, eavesM + (shoulderM - eavesM) * shoulder(f4)]);
+        const f7 = i / 8;
+        out.push([left * f7, eavesM + (shoulderM - eavesM) * shoulder(f7)]);
       }
       out.push(...Object.keys(options).length ? capPoints : [[left, topM], [right, topM]]);
       for (let i = 8; i >= 0; i--) {
-        const f4 = i / 8;
-        out.push([widthM - left * f4, eavesM + (shoulderM - eavesM) * shoulder(f4)]);
+        const f7 = i / 8;
+        out.push([widthM - left * f7, eavesM + (shoulderM - eavesM) * shoulder(f7)]);
       }
       return Object.keys(options).length ? compact(out) : out;
     }
     if (type === "hals" && options.shoulderCurve !== void 0) {
       const out = [];
       for (let i = 0; i <= 8; i++) {
-        const f4 = i / 8;
-        out.push([left * f4, eavesM + (shoulderM - eavesM) * f4 ** options.shoulderCurve]);
+        const f7 = i / 8;
+        out.push([left * f7, eavesM + (shoulderM - eavesM) * f7 ** options.shoulderCurve]);
       }
       out.push(...capPoints);
       for (let i = 8; i >= 0; i--) {
-        const f4 = i / 8;
-        out.push([widthM - left * f4, eavesM + (shoulderM - eavesM) * f4 ** options.shoulderCurve]);
+        const f7 = i / 8;
+        out.push([widthM - left * f7, eavesM + (shoulderM - eavesM) * f7 ** options.shoulderCurve]);
       }
       return compact(out);
     }
@@ -1580,19 +1590,25 @@
     const lefts = out.slice(1);
     return [...out, [round(width / 2, 4), round(top, 4)], ...lefts.reverse().map(([x, y]) => [round(width - x, 4), y]), [width, eaves]];
   }
-  var neckShare = (f4) => f4.crownNeckWidth ?? (f4.gable === "bell" ? 0.46 : 0.5);
-  var capRiseOf = (f4, rise, width) => f4.crownCap === "flat" ? 0 : f4.crownCapRatio !== void 0 ? Math.min(f4.crownCapRatio * width * neckShare(f4), rise * 0.4) : f4.gable === "bell" ? Math.min(0.6, rise * 0.15) : Math.min(0.45, rise * 0.1);
-  var capWidthOf = (f4, neck) => f4.crownCapWidth === void 0 ? neck : neck * f4.crownCapWidth;
+  var neckShare = (f7) => f7.crownNeckWidth ?? (f7.gable === "bell" ? 0.46 : 0.5);
+  var capRiseOf = (f7, rise, width) => f7.crownCap === "flat" ? 0 : f7.crownCapRatio !== void 0 ? Math.min(f7.crownCapRatio * width * neckShare(f7), rise * 0.4) : f7.gable === "bell" ? Math.min(0.6, rise * 0.15) : Math.min(0.45, rise * 0.1);
+  var capWidthOf = (f7, neck) => f7.crownCapWidth === void 0 ? neck : neck * f7.crownCapWidth;
   function shoulderedProfile(width, eaves, s) {
     const sy = eaves + s.shoulder, top = sy + s.rise, tw = Math.min(s.flatTop ?? 0, width * 0.8), mid = width / 2;
     if (s.curve === "convex") {
-      const x1 = tw > 0.01 ? mid - tw / 2 : mid, N = 8;
-      const left = Array.from({ length: N }, (_, k) => {
-        const t = (k + 1) / N * Math.PI / 2;
+      const x1 = tw > 0.01 ? mid - tw / 2 : mid, N2 = 8;
+      const left = Array.from({ length: N2 }, (_, k) => {
+        const t = (k + 1) / N2 * Math.PI / 2;
         return [x1 * (1 - Math.cos(t)), sy + s.rise * Math.sin(t)];
       });
       const right = left.map(([x, y]) => [width - x, y]).reverse();
       return [[0, eaves], [0, sy], ...left, ...tw > 0.01 ? right : right.slice(1), [width, sy], [width, eaves]];
+    }
+    if (s.steps !== void 0) {
+      const x1 = tw > 0.01 ? mid - tw / 2 : mid, run = x1 / (s.steps + 1), step = s.rise / (s.steps + 1), left = [];
+      for (let i = 1; i <= s.steps; i++) left.push([round(run * i, 4), round(sy + step * (i - 1), 4)], [round(run * i, 4), round(sy + step * i, 4)]);
+      const right = left.map(([x, y]) => [round(width - x, 4), y]).reverse();
+      return [[0, eaves], [0, sy], ...left, ...tw > 0.01 ? [[round(x1, 4), top], [round(width - x1, 4), top]] : [[mid, top]], ...right, [width, sy], [width, eaves]];
     }
     return [[0, eaves], [0, sy], ...tw > 0.01 ? [[mid - tw / 2, top], [mid + tw / 2, top]] : [[mid, top]], [width, sy], [width, eaves]];
   }
@@ -1610,25 +1626,25 @@
     const dedup = out.filter((p, i) => i === 0 || Math.abs(p[0] - out[i - 1][0]) > 1e-9 || Math.abs(p[1] - out[i - 1][1]) > 1e-9);
     return half === "left" ? dedup : dedup.map(([x, y]) => [round(x - c, 4), y]);
   }
-  function crownProfile(f4, width, eaves, top, fill = false) {
-    if (f4.crownHalf) {
-      const full = crownProfile({ ...f4, crownHalf: void 0 }, width * 2, eaves, top, fill);
-      return full && halfCrown(full, f4.crownHalf);
+  function crownProfile(f7, width, eaves, top, fill = false) {
+    if (f7.crownHalf) {
+      const full = crownProfile({ ...f7, crownHalf: void 0 }, width * 2, eaves, top, fill);
+      return full && halfCrown(full, f7.crownHalf);
     }
     const rise = top - eaves;
-    if (f4.gable === "flat" || rise < 0.3) return null;
-    switch (f4.gable) {
+    if (f7.gable === "flat" || rise < 0.3) return null;
+    switch (f7.gable) {
       case "shouldered":
-        return f4.shouldered ? shoulderedProfile(width, eaves, f4.shouldered) : null;
+        return f7.shouldered ? shoulderedProfile(width, eaves, f7.shouldered) : null;
       case "point":
         return canalhouseCrownProfile("punt", width, eaves, top, 0, eaves, 0);
       case "spout":
         return canalhouseCrownProfile("tuit", width, eaves, top, width * 0.34, top - Math.min(0.7, rise * 0.15), 0);
       case "step": {
-        const steps = f4.crownSteps ?? clamp2(Math.round(rise / 1.4), 2, 5);
-        if (f4.crownStepCap !== "point" && f4.crownStepNeck === void 0) return canalhouseCrownProfile("trap", width, eaves, top, width * 0.3, eaves, steps);
-        const left = f4.crownStepNeck === void 0 ? width * 0.3 : width * (1 - f4.crownStepNeck) / 2;
-        return f4.crownStepCap === "point" ? steppedPointProfile(width, eaves, top, left, steps, f4.crownStepPointRise ?? 0.35) : canalhouseCrownProfile("trap", width, eaves, top, left, eaves, steps);
+        const steps = f7.crownSteps ?? clamp2(Math.round(rise / 1.4), 2, 5);
+        if (f7.crownStepCap !== "point" && f7.crownStepNeck === void 0) return canalhouseCrownProfile("trap", width, eaves, top, width * 0.3, eaves, steps);
+        const left = f7.crownStepNeck === void 0 ? width * 0.3 : width * (1 - f7.crownStepNeck) / 2;
+        return f7.crownStepCap === "point" ? steppedPointProfile(width, eaves, top, left, steps, f7.crownStepPointRise ?? 0.35) : canalhouseCrownProfile("trap", width, eaves, top, left, eaves, steps);
       }
       // Flanks: `crownShoulder` (measured off the strip, gableFromStrip `flankCurvature`), default concave. The kit drew
       // every neck (power 0.6) and bell (quarter sine) flank convex, the inverse of the claw pieces and bell flares on the
@@ -1636,18 +1652,18 @@
       // `crownNeckWidth` / `crownCapRiseM`: measured on the photo; absent, the stock shares (byte-identical).
       case "neck":
       case "raised-neck": {
-        const n = width * neckShare(f4);
-        return canalhouseCrownProfile("hals", width, eaves, top, n, eaves + rise * (f4.crownShoulderRise ?? (f4.gable === "neck" ? 0.45 : 0.25)), 0, { cap: f4.crownCap ?? "pediment", capRiseM: capRiseOf(f4, rise, width), crestWidthM: capWidthOf(f4, n), shoulder: f4.crownShoulder ?? "concave" });
+        const n = width * neckShare(f7);
+        return canalhouseCrownProfile("hals", width, eaves, top, n, eaves + rise * (f7.crownShoulderRise ?? (f7.gable === "neck" ? 0.45 : 0.25)), 0, { cap: f7.crownCap ?? "pediment", capRiseM: capRiseOf(f7, rise, width), crestWidthM: capWidthOf(f7, n), shoulder: f7.crownShoulder ?? "concave" });
       }
       case "bell": {
-        const n = width * neckShare(f4);
-        return canalhouseCrownProfile("klok", width, eaves, top, n, eaves + rise * (f4.crownShoulderRise ?? 0.55), 0, { cap: f4.crownCap ?? "rounded", capRiseM: capRiseOf(f4, rise, width), crestWidthM: capWidthOf(f4, n), shoulder: f4.crownShoulder ?? "concave" });
+        const n = width * neckShare(f7);
+        return canalhouseCrownProfile("klok", width, eaves, top, n, eaves + rise * (f7.crownShoulderRise ?? 0.55), 0, { cap: f7.crownCap ?? "rounded", capRiseM: capRiseOf(f7, rise, width), crestWidthM: capWidthOf(f7, n), shoulder: f7.crownShoulder ?? "concave" });
       }
       case "cornice": {
-        if (f4.crownCap && f4.crownCap !== "flat") {
-          const spanK = { narrow: [0.3, 0.3], medium: [0.62, 0.56], wide: [0.94, 0.86] }[f4.crownCapSpan ?? (fill ? "wide" : "narrow")];
-          const capRise = f4.crownCapRise === "low" ? 0.38 : f4.crownCapSpan === "wide" ? 0.8 : 0.7;
-          return canalhouseCrownProfile("lijst", width, eaves, top, width * spanK[0], eaves, 0, { cap: f4.crownCap, capRiseM: Math.min(capRise, rise), crestWidthM: width * spanK[1] });
+        if (f7.crownCap && f7.crownCap !== "flat") {
+          const spanK = { narrow: [0.3, 0.3], medium: [0.62, 0.56], wide: [0.94, 0.86] }[f7.crownCapSpan ?? (fill ? "wide" : "narrow")];
+          const capRise = f7.crownCapRise === "low" ? 0.38 : f7.crownCapSpan === "wide" ? 0.8 : 0.7;
+          return canalhouseCrownProfile("lijst", width, eaves, top, width * spanK[0], eaves, 0, { cap: f7.crownCap, capRiseM: Math.min(capRise, rise), crestWidthM: width * spanK[1] });
         }
         return null;
       }
@@ -1660,8 +1676,8 @@
   var ROW_GABLE_SHAPES = [...ROW_CROWN_SHAPES, "spout"];
   var CHIMNEY_HEX = "#6a4034";
   var CHIMNEY_CAP_HEX = "#d9d3c7";
-  function chimneyStack(s, ch, f4, e, T, cap) {
-    const hw = Math.max(0.2, ch.widthM / 2), uf = f4 - e * 0.12, ub = f4 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap - 0.4), z1 = ch.topM;
+  function chimneyStack(s, ch, f7, e, T, cap) {
+    const hw = Math.max(0.2, ch.widthM / 2), uf = f7 - e * 0.12, ub = f7 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap - 0.4), z1 = ch.topM;
     const box = (zb, zt, grow, hex) => {
       const a = uf + e * grow, b = ub - e * grow, w = hw + grow;
       s.quad([a, -w, zb], [a, w, zb], [a, w, zt], [a, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex);
@@ -1673,7 +1689,7 @@
     box(z0, z1 - 0.12, 0, CHIMNEY_HEX);
     box(z1 - 0.12, z1, 0.06, CHIMNEY_CAP_HEX);
   }
-  function tracedLights(s, lights, prof, f4, e, trimHex) {
+  function tracedLights(s, lights, prof, f7, e, trimHex) {
     const fr = 0.07;
     for (const [x0, x1, z0, top] of lights) {
       let z1 = top, sp = spanAt(prof, z1 + fr);
@@ -1685,10 +1701,10 @@
       const [v0, v1] = e > 0 ? [x0, x1] : [-x1, -x0];
       const a = Math.max(v0, sp[0] + 0.12), b = Math.min(v1, sp[1] - 0.12);
       if (b - a < 0.2) continue;
-      rect(s, f4, e, a - fr, b + fr, z0 - fr, z1 + fr, trimHex);
-      rect(s, f4, e, a, b, z0, z1, GLASS, PROUD_HI2);
-      rect(s, f4, e, a - fr - 0.05, b + fr + 0.05, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
-      rect(s, f4, e, a, b, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
+      rect(s, f7, e, a - fr, b + fr, z0 - fr, z1 + fr, trimHex);
+      rect(s, f7, e, a, b, z0, z1, GLASS, PROUD_HI2);
+      rect(s, f7, e, a - fr - 0.05, b + fr + 0.05, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+      rect(s, f7, e, a, b, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
     }
   }
   var BELT_GABLE = { tread: 0.6, steps: [3, 7], neckShoulder: 0.22, neckCap: [0.16, 0.7], bellCrest: 0.72, bellCap: [0.2, 0.9], spoutTop: [0.2, 0.5, 0.9] };
@@ -1770,16 +1786,16 @@
   var PROUD2 = 0.014;
   var PROUD_HI2 = 0.026;
   var GLASS = "#272c33";
-  function rect(s, f4, e, v0, v1, z0, z1, hex, proud = PROUD2) {
-    const u = f4 + e * proud;
+  function rect(s, f7, e, v0, v1, z0, z1, hex, proud = PROUD2) {
+    const u = f7 + e * proud;
     s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function fan(s, f4, e, centre, rim, hex) {
-    const u = f4 + e * PROUD_HI2;
+  function fan(s, f7, e, centre, rim, hex) {
+    const u = f7 + e * PROUD_HI2;
     for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function edgeBand(s, prof, f4, e, bw, foot, hex) {
-    const u = f4 + e * PROUD2;
+  function edgeBand(s, prof, f7, e, bw, foot, hex) {
+    const u = f7 + e * PROUD2;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (y0 < 0.02 && y1 < 0.02 || Math.max(Math.abs(x0), Math.abs(x1)) > foot + 0.01 && Math.min(Math.abs(x0), Math.abs(x1)) >= foot - 0.01) continue;
@@ -1807,15 +1823,15 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function arch(s, f4, e, hw, rise, z, hex, proud) {
-    const u = f4 + e * proud, n = 12;
+  function arch(s, f7, e, hw, rise, z, hex, proud) {
+    const u = f7 + e * proud, n = 12;
     for (let i = 0; i < n; i++) {
       const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
       s.tri([u, 0, z], [u, hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
   var ROW_FINIAL = { w: 0.16, h: 0.38, capW: 0.26, capH: 0.16 };
-  function finials(s, c, prof, f4, e, foot, neck, trimHex) {
+  function finials(s, c, prof, f7, e, foot, neck, trimHex) {
     const F = ROW_FINIAL, at = [];
     if (c.shape === "step") {
       for (let i = 1; i < prof.length - 1; i++) {
@@ -1831,8 +1847,8 @@
       at.push([top[0] + sg * F.w / 2, top[1]]);
     }
     for (const [x, y] of at) {
-      rect(s, f4, e, x - F.w / 2, x + F.w / 2, y, y + F.h, trimHex, PROUD_HI2);
-      rect(s, f4, e, x - F.capW / 2, x + F.capW / 2, y + F.h, y + F.h + F.capH, trimHex, PROUD_HI2);
+      rect(s, f7, e, x - F.w / 2, x + F.w / 2, y, y + F.h, trimHex, PROUD_HI2);
+      rect(s, f7, e, x - F.capW / 2, x + F.capW / 2, y + F.h, y + F.h + F.capH, trimHex, PROUD_HI2);
     }
   }
   var ROW_STONE = {
@@ -1880,9 +1896,9 @@
     const ch = (sh) => Math.min(255, Math.round((n >> sh & 255) * k)).toString(16).padStart(2, "0");
     return `#${ch(16)}${ch(8)}${ch(0)}`;
   }
-  function prism(s, pts, f4, e, proud, back, hex) {
+  function prism(s, pts, f7, e, proud, back, hex) {
     if (pts.length < 3) return;
-    const uF = f4 + e * proud, uB = f4 - e * back;
+    const uF = f7 + e * proud, uB = f7 - e * back;
     let cx = 0, cy = 0;
     for (const [x, y] of pts) {
       cx += x;
@@ -1906,10 +1922,10 @@
   var ROW_STONE_HOOD = "#3f4a44";
   var STONE_SEG = 16;
   var disc = (cx, cy, r, n = STONE_SEG) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(i / n * 2 * Math.PI), cy + r * Math.sin(i / n * 2 * Math.PI)]);
-  function volute(s, f4, e, cx, cy, r, hex, proud = ROW_STONE.volute) {
-    prism(s, disc(cx, cy, r), f4, e, proud, 0.02, hex);
-    prism(s, disc(cx + r * 0.12, cy + r * 0.08, r * 0.58), f4, e, proud + 0.012, 0, shade(hex, 0.8));
-    prism(s, disc(cx + r * 0.2, cy + r * 0.12, r * 0.24, 10), f4, e, proud + 0.024, 0, hex);
+  function volute(s, f7, e, cx, cy, r, hex, proud = ROW_STONE.volute) {
+    prism(s, disc(cx, cy, r), f7, e, proud, 0.02, hex);
+    prism(s, disc(cx + r * 0.12, cy + r * 0.08, r * 0.58), f7, e, proud + 0.012, 0, shade(hex, 0.8));
+    prism(s, disc(cx + r * 0.2, cy + r * 0.12, r * 0.24, 10), f7, e, proud + 0.024, 0, hex);
   }
   function copingRuns(prof, foot) {
     const runs = [];
@@ -1943,9 +1959,9 @@
       return [p[0] + m[0] * k, Math.max(0, p[1] + m[1] * k)];
     });
   }
-  function stoneBand(s, run, f4, e, out, bw, proud, back, hex) {
+  function stoneBand(s, run, f7, e, out, bw, proud, back, hex) {
     const a = offsetRun(run, -out), b = offsetRun(run, bw);
-    for (let i = 0; i < run.length - 1; i++) prism(s, [a[i], a[i + 1], b[i + 1], b[i]], f4, e, proud, back, hex);
+    for (let i = 0; i < run.length - 1; i++) prism(s, [a[i], a[i + 1], b[i + 1], b[i]], f7, e, proud, back, hex);
   }
   function edgeAt(prof, x) {
     let best = -Infinity;
@@ -1956,12 +1972,12 @@
     }
     return best;
   }
-  function stoneCrown(s, c, st, prof, f4, e, d, y0, trimHex, clear) {
+  function stoneCrown(s, c, st, prof, f7, e, d, y0, trimHex, clear) {
     const S = ROW_STONE, { T, foot, neck } = d, bw = clamp3(st.copingM ?? S.copingW, 0.1, 0.4);
     const base = mixHex(trimHex, ROW_STONE_WEATHER.hex, ROW_STONE_WEATHER.mix);
     let k = 0;
     const tone2 = () => shade(base, ROW_STONE_WEATHER.values[k++ % ROW_STONE_WEATHER.values.length]);
-    for (const run of copingRuns(prof, foot)) stoneBand(s, run, f4, e, S.overhang, bw, S.coping, S.back, tone2());
+    for (const run of copingRuns(prof, foot)) stoneBand(s, run, f7, e, S.overhang, bw, S.coping, S.back, tone2());
     const necked = c.shape === "neck" || c.shape === "bell";
     const upright = prof.filter(([x, y]) => Math.abs(Math.abs(x) - neck) < 0.02 && y > y0 + 0.05).map(([, y]) => y);
     const neckFoot = upright.length ? Math.min(...upright) : NaN;
@@ -1969,7 +1985,7 @@
     if (necked && st.claws !== false && Number.isFinite(neckFoot) && neckFoot < tN - 0.4) {
       for (const sg of [-1, 1]) {
         const claw = prof.filter(([x, y]) => sg * x >= neck - 1e-3 && sg * x <= foot + 1e-6 && y <= neckFoot + 1e-3 && y > -1e-3);
-        if (claw.length >= 2) stoneBand(s, claw, f4, e, 0, c.shape === "bell" ? S.bellClaw : S.claw, S.clawProud, S.back * 0.5, tone2());
+        if (claw.length >= 2) stoneBand(s, claw, f7, e, 0, c.shape === "bell" ? S.bellClaw : S.claw, S.clawProud, S.back * 0.5, tone2());
         const carved = st.claws === "carved", w = carved ? clamp3((foot - neck) * 0.5, 0.45, 1.05) : clamp3((foot - neck) * 0.35, 0.3, 0.75), ht = clamp3((tN - neckFoot) * 0.3, 0.4, 0.9);
         const xs = sg * (neck + w), ys = edgeAt(prof, xs);
         if (c.shape === "neck" && Number.isFinite(ys)) {
@@ -1981,23 +1997,23 @@
               const t = i / 12;
               arc.push([sg * (neck + w * Math.cos(t * Math.PI / 2) * (1 - 0.3 * Math.sin(t * Math.PI))), base2 + hc * Math.sin(t * Math.PI / 2)]);
             }
-            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f4, e, S.piece, S.back * 0.5, tone2());
+            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f7, e, S.piece, S.back * 0.5, tone2());
             const rt = clamp3(w * 0.24, 0.12, 0.26);
-            volute(s, f4, e, sg * (neck + rt + 0.02), base2 + hc - rt * 0.4, rt, tone2(), S.piece + 0.03);
-            prism(s, [[sg * (neck + w * 0.35), base2 + hc * 0.25], [sg * (neck + w * 0.6), base2 + hc * 0.3], [sg * (neck + w * 0.45), base2 + hc * 0.62], [sg * (neck + w * 0.3), base2 + hc * 0.5]], f4, e, S.piece + 0.02, 0, shade(tone2(), 0.8));
+            volute(s, f7, e, sg * (neck + rt + 0.02), base2 + hc - rt * 0.4, rt, tone2(), S.piece + 0.03);
+            prism(s, [[sg * (neck + w * 0.35), base2 + hc * 0.25], [sg * (neck + w * 0.6), base2 + hc * 0.3], [sg * (neck + w * 0.45), base2 + hc * 0.62], [sg * (neck + w * 0.3), base2 + hc * 0.5]], f7, e, S.piece + 0.02, 0, shade(tone2(), 0.8));
             const rv = clamp3(w * 0.28, 0.12, 0.22) * S.voluteK;
-            volute(s, f4, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
+            volute(s, f7, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
           } else {
-            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f4, e, S.piece, S.back * 0.5, tone2());
+            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f7, e, S.piece, S.back * 0.5, tone2());
             const rv = clamp3(w * 0.28, 0.12, 0.22) * S.voluteK;
-            volute(s, f4, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
+            volute(s, f7, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
           }
         }
         const r = (c.shape === "bell" ? clamp3((foot - neck) * 0.16, 0.16, 0.3) : clamp3((foot - neck) * 0.2, 0.2, 0.42)) * S.voluteK;
-        volute(s, f4, e, sg * (foot - r - 0.02), y0 + r + 0.03, r, tone2());
+        volute(s, f7, e, sg * (foot - r - 0.02), y0 + r + 0.03, r, tone2());
       }
       const o = clear;
-      if (!o || neckFoot + S.band < o[0] - 0.1 || neckFoot > o[1] + 0.1) prism(s, [[-neck, neckFoot], [neck, neckFoot], [neck, neckFoot + S.band], [-neck, neckFoot + S.band]], f4, e, S.clawProud, 0.02, tone2());
+      if (!o || neckFoot + S.band < o[0] - 0.1 || neckFoot > o[1] + 0.1) prism(s, [[-neck, neckFoot], [neck, neckFoot], [neck, neckFoot + S.band], [-neck, neckFoot + S.band]], f7, e, S.clawProud, 0.02, tone2());
     }
     if (necked && d.cap > 0) {
       const capRim = prof.filter(([x, y]) => y >= tN - 1e-3 && Math.abs(x) <= neck + 1e-6);
@@ -2005,11 +2021,11 @@
       if (st.hood) {
         const hex = st.hood === "dark" ? ROW_STONE_HOOD : st.hood;
         const rim = offsetRun(capRim, -(S.overhang + 0.02));
-        if (rim.length >= 2) prism(s, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f4, e, S.ledge + 0.02, S.back, hex);
-        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f4, e, S.ledge + 0.04, S.back, tone2());
-        prism(s, [[-lw + 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH], [-lw + 0.05, tN - S.ledgeH]], f4, e, S.ledge - 0.03, 0.02, tone2());
+        if (rim.length >= 2) prism(s, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f7, e, S.ledge + 0.02, S.back, hex);
+        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f7, e, S.ledge + 0.04, S.back, tone2());
+        prism(s, [[-lw + 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH], [-lw + 0.05, tN - S.ledgeH]], f7, e, S.ledge - 0.03, 0.02, tone2());
       } else {
-        if (capRim.length >= 2) stoneBand(s, capRim, f4, e, S.overhang + 0.02, S.capBand, S.ledge, S.back, tone2());
+        if (capRim.length >= 2) stoneBand(s, capRim, f7, e, S.overhang + 0.02, S.capBand, S.ledge, S.back, tone2());
         if (st.cap && capRim.length >= 3) {
           const inner = offsetRun(capRim, S.capBand * 0.9).map(([x, y]) => [clamp3(x, -neck + 0.04, neck - 0.04), Math.max(y, tN)]);
           const rise = Math.max(...inner.map(([, y]) => y)) - tN;
@@ -2021,28 +2037,28 @@
                 return [inner[i][0] + (inner[i + 1][0] - inner[i][0]) * k2, inner[i][1] + (inner[i + 1][1] - inner[i][1]) * k2];
               };
               const base2 = tone2();
-              for (let i = 0; i < n; i++) prism(s, [hinge, at(i / n), at((i + 1) / n)], f4, e, S.ledge * 0.7, 0.02, shade(base2, i % 2 ? 0.7 : 0.98));
+              for (let i = 0; i < n; i++) prism(s, [hinge, at(i / n), at((i + 1) / n)], f7, e, S.ledge * 0.7, 0.02, shade(base2, i % 2 ? 0.7 : 0.98));
               for (let i = 1; i < n; i++) {
                 const p = at(i / n), dx = p[0] - hinge[0], dy = p[1] - hinge[1], l = Math.hypot(dx, dy) || 1, w = 0.015;
-                prism(s, [[hinge[0] - dy / l * w, hinge[1] + dx / l * w], [p[0] - dy / l * w, p[1] + dx / l * w], [p[0] + dy / l * w, p[1] - dx / l * w], [hinge[0] + dy / l * w, hinge[1] - dx / l * w]], f4, e, S.ledge * 0.7 + 0.015, 0, shade(base2, 1.04));
+                prism(s, [[hinge[0] - dy / l * w, hinge[1] + dx / l * w], [p[0] - dy / l * w, p[1] + dx / l * w], [p[0] + dy / l * w, p[1] - dx / l * w], [hinge[0] + dy / l * w, hinge[1] - dx / l * w]], f7, e, S.ledge * 0.7 + 0.015, 0, shade(base2, 1.04));
               }
-              prism(s, disc(0, tN + 0.02, Math.min(0.2, rise * 0.3)).filter(([, y]) => y >= tN), f4, e, S.ledge * 0.8, 0, shade(base2, 0.85));
+              prism(s, disc(0, tN + 0.02, Math.min(0.2, rise * 0.3)).filter(([, y]) => y >= tN), f7, e, S.ledge * 0.8, 0, shade(base2, 0.85));
             } else {
-              prism(s, [[inner[0][0], tN], ...inner, [inner[inner.length - 1][0], tN]], f4, e, S.ledge * 0.6, 0.02, tone2());
+              prism(s, [[inner[0][0], tN], ...inner, [inner[inner.length - 1][0], tN]], f7, e, S.ledge * 0.6, 0.02, tone2());
               const cy = tN + rise * 0.45, ry = Math.min(rise * 0.42, 0.5), rx = Math.min(ry * 1.9, (neck - S.capBand) * 0.5);
               const oval3 = (a, b) => Array.from({ length: 18 }, (_, i) => [a * Math.cos(2 * Math.PI * i / 18), cy + b * Math.sin(2 * Math.PI * i / 18)]);
-              prism(s, oval3(rx * 1.12, ry * 1.12), f4, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.66));
-              prism(s, oval3(rx, ry), f4, e, S.ledge * 0.6 + 0.045, 0, tone2());
-              prism(s, oval3(rx * 0.62, ry * 0.62), f4, e, S.ledge * 0.6 + 0.06, 0, shade(tone2(), 0.78));
+              prism(s, oval3(rx * 1.12, ry * 1.12), f7, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.66));
+              prism(s, oval3(rx, ry), f7, e, S.ledge * 0.6 + 0.045, 0, tone2());
+              prism(s, oval3(rx * 0.62, ry * 0.62), f7, e, S.ledge * 0.6 + 0.06, 0, shade(tone2(), 0.78));
               const reach = Math.max(0.2, neck - S.capBand - rx - 0.05);
               for (const sg of [-1, 1]) {
-                prism(s, [[sg * rx * 1.05, cy - ry * 0.1], [sg * (rx + reach), tN + 0.06], [sg * (rx + reach * 0.6), tN + 0.06], [sg * rx * 1.02, cy - ry * 0.6]], f4, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.7));
-                volute(s, f4, e, sg * (rx + reach * 0.55), tN + 0.06 + Math.min(0.14, rise * 0.15), Math.min(0.14, rise * 0.15), tone2(), S.ledge * 0.6 + 0.05);
+                prism(s, [[sg * rx * 1.05, cy - ry * 0.1], [sg * (rx + reach), tN + 0.06], [sg * (rx + reach * 0.6), tN + 0.06], [sg * rx * 1.02, cy - ry * 0.6]], f7, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.7));
+                volute(s, f7, e, sg * (rx + reach * 0.55), tN + 0.06 + Math.min(0.14, rise * 0.15), Math.min(0.14, rise * 0.15), tone2(), S.ledge * 0.6 + 0.05);
               }
             }
           }
         }
-        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f4, e, S.ledge, S.back, tone2());
+        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f7, e, S.ledge, S.back, tone2());
       }
     }
     if (necked && st.shoulders === "oval" && Number.isFinite(neckFoot)) for (const sg of [-1, 1]) {
@@ -2051,11 +2067,11 @@
       if (ry < 0.14 || rx < 0.1) continue;
       const cy = base2 + room3 / 2, ring = (a, b, n = 20) => Array.from({ length: n }, (_, i) => [xc + a * Math.cos(2 * Math.PI * i / n), cy + b * Math.sin(2 * Math.PI * i / n)]);
       const lit = tone2();
-      prism(s, ring(rx * 1.18, ry * 1.12), f4, e, S.oval.out, 0.02, shade(lit, 0.82));
-      prism(s, ring(rx, ry), f4, e, S.oval.out + 0.015, 0, lit);
-      prism(s, ring(rx * 0.6, ry * 0.66), f4, e, S.oval.out + 0.025, 0, shade(lit, 0.42));
-      for (const dy of [1, -1]) prism(s, [[xc - rx * 0.45, cy + dy * ry * 0.95], [xc + rx * 0.45, cy + dy * ry * 0.95], [xc, cy + dy * (ry * 1.12 + 0.1)]], f4, e, S.oval.out + 0.02, 0, lit);
-      for (const sx of [-1, 1]) volute(s, f4, e, xc + sx * rx * 1.12, cy, Math.min(0.08, rx * 0.3), lit, S.oval.out + 0.02);
+      prism(s, ring(rx * 1.18, ry * 1.12), f7, e, S.oval.out, 0.02, shade(lit, 0.82));
+      prism(s, ring(rx, ry), f7, e, S.oval.out + 0.015, 0, lit);
+      prism(s, ring(rx * 0.6, ry * 0.66), f7, e, S.oval.out + 0.025, 0, shade(lit, 0.42));
+      for (const dy of [1, -1]) prism(s, [[xc - rx * 0.45, cy + dy * ry * 0.95], [xc + rx * 0.45, cy + dy * ry * 0.95], [xc, cy + dy * (ry * 1.12 + 0.1)]], f7, e, S.oval.out + 0.02, 0, lit);
+      for (const sx of [-1, 1]) volute(s, f7, e, xc + sx * rx * 1.12, cy, Math.min(0.08, rx * 0.3), lit, S.oval.out + 0.02);
     }
     let festooned = false;
     if (c.shape === "neck" && st.festoon && Number.isFinite(neckFoot)) {
@@ -2066,15 +2082,15 @@
         const lit = tone2(), dark = shade(lit, 0.78), n = Math.max(7, Math.round(2 * xe / (F.r * 1.3)));
         for (let i = 0; i <= n; i++) {
           const u = i / n, x = -xe + 2 * xe * u, y = zt - F.r - sag * Math.sin(Math.PI * u), r = F.r * (0.65 + 0.35 * Math.sin(Math.PI * u));
-          prism(s, disc(x, y, r, 10), f4, e, F.out + i % 2 * 8e-3, 0.02, i % 2 ? dark : lit);
+          prism(s, disc(x, y, r, 10), f7, e, F.out + i % 2 * 8e-3, 0.02, i % 2 ? dark : lit);
         }
         const dropLo = Math.max(neckFoot + 0.15, zt - F.drop);
         for (const sg of [-1, 1]) {
-          prism(s, disc(sg * xe, zt - F.r * 0.6, F.r * 0.9, 10), f4, e, F.out + 0.015, 0.02, lit);
-          for (let k2 = 0, y = zt - F.r * 1.8; y > dropLo; k2++, y -= F.r * 1.25) prism(s, disc(sg * xe, y, F.r * Math.max(0.5, 0.9 - k2 * 0.07), 8), f4, e, F.out + k2 % 2 * 8e-3, 0.02, k2 % 2 ? dark : lit);
+          prism(s, disc(sg * xe, zt - F.r * 0.6, F.r * 0.9, 10), f7, e, F.out + 0.015, 0.02, lit);
+          for (let k2 = 0, y = zt - F.r * 1.8; y > dropLo; k2++, y -= F.r * 1.25) prism(s, disc(sg * xe, y, F.r * Math.max(0.5, 0.9 - k2 * 0.07), 8), f7, e, F.out + k2 % 2 * 8e-3, 0.02, k2 % 2 ? dark : lit);
         }
         const py = zt - F.r - sag - F.r * 0.6;
-        if (py - F.pend > lo) prism(s, [[-F.r * 0.5, py], [F.r * 0.5, py], [F.r * 0.9, py - F.pend * 0.8], [0, py - F.pend], [-F.r * 0.9, py - F.pend * 0.8]], f4, e, F.out + 0.012, 0.02, lit);
+        if (py - F.pend > lo) prism(s, [[-F.r * 0.5, py], [F.r * 0.5, py], [F.r * 0.9, py - F.pend * 0.8], [0, py - F.pend], [-F.r * 0.9, py - F.pend * 0.8]], f7, e, F.out + 0.012, 0.02, lit);
       }
     }
     if (necked && st.neck && !festooned && Number.isFinite(neckFoot)) {
@@ -2082,17 +2098,17 @@
         const oval3 = (a, b, n = 18) => Array.from({ length: n }, (_, i) => [a * Math.cos(2 * Math.PI * i / n), cy + b * Math.sin(2 * Math.PI * i / n)]);
         if (st.neck === "panel") {
           const pw = rx2, ph = ry, b = 0.06;
-          for (const pts of [[[-pw, cy - ph], [pw, cy - ph], [pw, cy - ph + b], [-pw, cy - ph + b]], [[-pw, cy + ph - b], [pw, cy + ph - b], [pw, cy + ph], [-pw, cy + ph]], [[-pw, cy - ph], [-pw + b, cy - ph], [-pw + b, cy + ph], [-pw, cy + ph]], [[pw - b, cy - ph], [pw, cy - ph], [pw, cy + ph], [pw - b, cy + ph]]]) prism(s, pts, f4, e, 0.05, 0.02, tone2());
-          prism(s, [[-pw + b, cy - ph + b], [pw - b, cy - ph + b], [pw - b, cy + ph - b], [-pw + b, cy + ph - b]], f4, e, 0.025, 0, shade(tone2(), 0.86));
+          for (const pts of [[[-pw, cy - ph], [pw, cy - ph], [pw, cy - ph + b], [-pw, cy - ph + b]], [[-pw, cy + ph - b], [pw, cy + ph - b], [pw, cy + ph], [-pw, cy + ph]], [[-pw, cy - ph], [-pw + b, cy - ph], [-pw + b, cy + ph], [-pw, cy + ph]], [[pw - b, cy - ph], [pw, cy - ph], [pw, cy + ph], [pw - b, cy + ph]]]) prism(s, pts, f7, e, 0.05, 0.02, tone2());
+          prism(s, [[-pw + b, cy - ph + b], [pw - b, cy - ph + b], [pw - b, cy + ph - b], [-pw + b, cy + ph - b]], f7, e, 0.025, 0, shade(tone2(), 0.86));
         } else if (st.neck === "cartouche") {
-          prism(s, oval3(rx2 * 0.8, ry), f4, e, 0.06, 0.02, tone2());
-          prism(s, oval3(rx2 * 0.52, ry * 0.66), f4, e, 0.075, 0, shade(tone2(), 0.8));
-          for (const sg of [-1, 1]) volute(s, f4, e, sg * rx2 * 0.9, cy + ry * 0.35, Math.min(0.1, ry * 0.4), tone2(), 0.07);
+          prism(s, oval3(rx2 * 0.8, ry), f7, e, 0.06, 0.02, tone2());
+          prism(s, oval3(rx2 * 0.52, ry * 0.66), f7, e, 0.075, 0, shade(tone2(), 0.8));
+          for (const sg of [-1, 1]) volute(s, f7, e, sg * rx2 * 0.9, cy + ry * 0.35, Math.min(0.1, ry * 0.4), tone2(), 0.07);
         } else {
-          prism(s, oval3(rx2 * 0.85, ry), f4, e, 0.06, 0.02, tone2());
-          prism(s, oval3(rx2 * 0.62, ry * 0.72), f4, e, 0.065, 0, GLASS);
-          prism(s, [[-0.02, cy - ry * 0.72], [0.02, cy - ry * 0.72], [0.02, cy + ry * 0.72], [-0.02, cy + ry * 0.72]], f4, e, 0.07, 0, tone2());
-          prism(s, [[-rx2 * 0.62, cy - 0.02], [rx2 * 0.62, cy - 0.02], [rx2 * 0.62, cy + 0.02], [-rx2 * 0.62, cy + 0.02]], f4, e, 0.07, 0, tone2());
+          prism(s, oval3(rx2 * 0.85, ry), f7, e, 0.06, 0.02, tone2());
+          prism(s, oval3(rx2 * 0.62, ry * 0.72), f7, e, 0.065, 0, GLASS);
+          prism(s, [[-0.02, cy - ry * 0.72], [0.02, cy - ry * 0.72], [0.02, cy + ry * 0.72], [-0.02, cy + ry * 0.72]], f7, e, 0.07, 0, tone2());
+          prism(s, [[-rx2 * 0.62, cy - 0.02], [rx2 * 0.62, cy - 0.02], [rx2 * 0.62, cy + 0.02], [-rx2 * 0.62, cy + 0.02]], f7, e, 0.07, 0, tone2());
         }
       };
       const zl = clear ? clear[1] + 0.2 : neckFoot + 0.3, zh = tN - S.ledgeH - (st.hood ? 0.22 : 0.06) - 0.08, hh = zh - zl;
@@ -2107,7 +2123,7 @@
     let top = Math.max(...prof.map(([, y]) => y)) + S.overhang;
     if (c.shape === "spout") {
       const hw = neck + S.overhang - 0.01;
-      prism(s, [[-hw, top], [hw, top], [hw, top + 0.08], [-hw, top + 0.08]], f4, e, S.coping + 0.02, S.back, tone2());
+      prism(s, [[-hw, top], [hw, top], [hw, top + 0.08], [-hw, top + 0.08]], f7, e, S.coping + 0.02, S.back, tone2());
       top += 0.08;
     }
     if ((c.shape === "step" || c.shape === "spout") && (st.crest === "pediment" || st.crest === "segmental")) {
@@ -2118,14 +2134,14 @@
         pts.push([hw * Math.cos(a), top + rise * Math.sin(a)]);
       }
       pts.push([hw, top]);
-      prism(s, pts, f4, e, S.cap, S.back, tone2());
+      prism(s, pts, f7, e, S.cap, S.back, tone2());
       top += rise;
     }
     if (st.crest === "crest") {
       const hw = c.shape === "step" ? 0.15 : 0.18;
-      prism(s, [[-hw, top - 0.02], [hw, top - 0.02], [hw * 0.8, top + 0.22], [-hw * 0.8, top + 0.22]], f4, e, S.piece, 0.18, tone2());
-      prism(s, disc(0, top + 0.22 + 0.14, 0.14), f4, e, S.piece, 0.1, tone2());
-      if (c.shape === "bell") for (const sg of [-1, 1]) volute(s, f4, e, sg * (hw + 0.12), top + 0.1, 0.11, tone2(), S.piece);
+      prism(s, [[-hw, top - 0.02], [hw, top - 0.02], [hw * 0.8, top + 0.22], [-hw * 0.8, top + 0.22]], f7, e, S.piece, 0.18, tone2());
+      prism(s, disc(0, top + 0.22 + 0.14, 0.14), f7, e, S.piece, 0.1, tone2());
+      if (c.shape === "bell") for (const sg of [-1, 1]) volute(s, f7, e, sg * (hw + 0.12), top + 0.1, 0.11, tone2(), S.piece);
     }
   }
   function openingZ(c, d, y0) {
@@ -2141,41 +2157,41 @@
     }
     return z1 - z0 < 0.55 ? null : [z0, z1];
   }
-  function rowCrownAccents(s, c, prof, f4, e, W2, R, trimHex) {
+  function rowCrownAccents(s, c, prof, f7, e, W2, R, trimHex) {
     const d = crownDims(c, W2), { T, foot, neck } = d;
     const slope = (x) => R * (1 - Math.abs(x) / d.half);
     const y0 = foot < d.half - 0.01 ? slope(-foot) + 0.04 : 0;
     const stone = rowCrownStone(c);
-    if (stone) stoneCrown(s, c, stone, prof, f4, e, d, y0, trimHex, openingZ(c, d, y0));
-    else edgeBand(s, prof, f4, e, c.shape === "point" ? 0.2 : 0.15, foot, trimHex);
+    if (stone) stoneCrown(s, c, stone, prof, f7, e, d, y0, trimHex, openingZ(c, d, y0));
+    else edgeBand(s, prof, f7, e, c.shape === "point" ? 0.2 : 0.15, foot, trimHex);
     if (c.shape === "neck" && !stone) {
       const tN = T - d.cap;
       for (const side of [-1, 1]) {
         const claw = prof.filter(([x, y]) => side * x >= neck - 1e-6 && side * x <= foot + 1e-6 && y <= tN - 0.3 && y > 1e-3);
-        if (claw.length >= 2) edgeBand(s, claw, f4, e, 0.3, foot, trimHex);
+        if (claw.length >= 2) edgeBand(s, claw, f7, e, 0.3, foot, trimHex);
         const r = clamp3((foot - neck) * 0.16, 0.14, 0.26), cx = side * (foot - r - 0.04), cy = y0 + r + 0.04, rim = [];
         for (let i = 0; i <= 10; i++) {
           const a = i / 10 * Math.PI * 2;
           rim.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
         }
-        fan(s, f4, e, [cx, cy], rim, trimHex);
+        fan(s, f7, e, [cx, cy], rim, trimHex);
       }
       const capRim = prof.filter(([, y]) => y >= tN - 1e-6);
-      if (capRim.length >= 3) fan(s, f4, e, [0, tN], capRim, trimHex);
-      rect(s, f4, e, -neck, neck, tN - 0.12, tN, trimHex, PROUD_HI2);
+      if (capRim.length >= 3) fan(s, f7, e, [0, tN], capRim, trimHex);
+      rect(s, f7, e, -neck, neck, tN - 0.12, tN, trimHex, PROUD_HI2);
     }
     if (c.shape === "raised") {
       const b = c.bandM ?? 0.5, tN = T - d.cap;
-      rect(s, f4, e, -d.half, d.half, Math.max(0, b - 0.3), b, trimHex, PROUD_HI2);
+      rect(s, f7, e, -d.half, d.half, Math.max(0, b - 0.3), b, trimHex, PROUD_HI2);
       const capRim = prof.filter(([x, y]) => y >= tN - 1e-6 && Math.abs(x) <= neck + 1e-6);
-      if (capRim.length >= 3) fan(s, f4, e, [0, tN], capRim, trimHex);
-      else rect(s, f4, e, -neck, neck, tN, T, trimHex, PROUD_HI2);
+      if (capRim.length >= 3) fan(s, f7, e, [0, tN], capRim, trimHex);
+      else rect(s, f7, e, -neck, neck, tN, T, trimHex, PROUD_HI2);
     }
-    if (c.shape === "bell" && !stone) for (const side of [-1, 1]) rect(s, f4, e, side < 0 ? -foot : foot - 0.4, side < 0 ? -foot + 0.4 : foot, y0, y0 + 0.32, trimHex, PROUD_HI2);
-    if (c.finials) finials(s, c, prof, f4, e, foot, neck, trimHex);
-    if (c.chimney && c.chimney.topM > T + 0.2) chimneyStack(s, c.chimney, f4, e, T, d.cap);
+    if (c.shape === "bell" && !stone) for (const side of [-1, 1]) rect(s, f7, e, side < 0 ? -foot : foot - 0.4, side < 0 ? -foot + 0.4 : foot, y0, y0 + 0.32, trimHex, PROUD_HI2);
+    if (c.finials) finials(s, c, prof, f7, e, foot, neck, trimHex);
+    if (c.chimney && c.chimney.topM > T + 0.2) chimneyStack(s, c.chimney, f7, e, T, d.cap);
     if (c.lights?.length) {
-      tracedLights(s, c.lights, prof, f4, e, trimHex);
+      tracedLights(s, c.lights, prof, f7, e, trimHex);
       return;
     }
     const oz = openingZ(c, d, y0);
@@ -2190,29 +2206,29 @@
       const u0 = z1 + fr + 0.3, uw = Math.min(0.24, hw * 0.6), u1 = Math.min(capTop - 0.2, u0 + uw * 2.6);
       const usp = spanAt(prof, u1), uin = usp ? Math.min(-usp[0], usp[1]) - 0.15 : 0;
       if (u1 - u0 >= uw * 2 && uin >= uw + fr) {
-        rect(s, f4, e, -uw - fr, uw + fr, u0 - fr, u1 - uw, trimHex);
-        arch(s, f4, e, uw + fr, uw + fr * 0.6, u1 - uw, trimHex, PROUD2);
-        rect(s, f4, e, -uw, uw, u0, u1 - uw, GLASS, PROUD_HI2);
-        arch(s, f4, e, uw, uw, u1 - uw, GLASS, PROUD_HI2);
+        rect(s, f7, e, -uw - fr, uw + fr, u0 - fr, u1 - uw, trimHex);
+        arch(s, f7, e, uw + fr, uw + fr * 0.6, u1 - uw, trimHex, PROUD2);
+        rect(s, f7, e, -uw, uw, u0, u1 - uw, GLASS, PROUD_HI2);
+        arch(s, f7, e, uw, uw, u1 - uw, GLASS, PROUD_HI2);
       }
     }
     if (c.atticHead && !c.hoist) {
       const rise = c.atticHead === "round" ? hw : Math.max(0.12, hw / 3), zs = z1 - rise;
       if (zs - z0 >= 0.25) {
-        rect(s, f4, e, -hw - fr, hw + fr, z0 - fr, zs, trimHex);
-        arch(s, f4, e, hw + fr, rise + fr * 0.6, zs, trimHex, PROUD2);
-        rect(s, f4, e, -hw, hw, z0, zs, GLASS, PROUD_HI2);
-        arch(s, f4, e, hw, rise, zs, GLASS, PROUD_HI2);
-        rect(s, f4, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
-        rect(s, f4, e, -0.025, 0.025, z0, zs, trimHex, PROUD_HI2 + 4e-3);
+        rect(s, f7, e, -hw - fr, hw + fr, z0 - fr, zs, trimHex);
+        arch(s, f7, e, hw + fr, rise + fr * 0.6, zs, trimHex, PROUD2);
+        rect(s, f7, e, -hw, hw, z0, zs, GLASS, PROUD_HI2);
+        arch(s, f7, e, hw, rise, zs, GLASS, PROUD_HI2);
+        rect(s, f7, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+        rect(s, f7, e, -0.025, 0.025, z0, zs, trimHex, PROUD_HI2 + 4e-3);
         return;
       }
     }
-    rect(s, f4, e, -hw - fr, hw + fr, z0 - fr, z1 + fr, trimHex);
-    rect(s, f4, e, -hw, hw, z0, z1, GLASS, PROUD_HI2);
-    rect(s, f4, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
-    if (c.hoist) rect(s, f4, e, -0.025, 0.025, z0, z1, trimHex, PROUD_HI2 + 4e-3);
-    else rect(s, f4, e, -hw, hw, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
+    rect(s, f7, e, -hw - fr, hw + fr, z0 - fr, z1 + fr, trimHex);
+    rect(s, f7, e, -hw, hw, z0, z1, GLASS, PROUD_HI2);
+    rect(s, f7, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+    if (c.hoist) rect(s, f7, e, -0.025, 0.025, z0, z1, trimHex, PROUD_HI2 + 4e-3);
+    else rect(s, f7, e, -hw, hw, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
   }
 
   // src/canalRecall/roofMesh.ts
@@ -2305,7 +2321,7 @@
       all[all.length - 1] = [all[all.length - 1][0], 0];
       return dedupe(all);
     };
-    const N = 10;
+    const N2 = 10;
     if (shape === "plain") {
       add2(-half, 0);
       add2(0, roofRiseM);
@@ -2377,15 +2393,15 @@
       return mirror(pts);
     }
     const bell = shape === "bell", top = roofRiseM * (bell ? 1.3 : 1.55) + (bell ? 0.6 : 0.9);
-    for (let i = 0; i <= N; i++) {
-      const x = -half + widthM * i / N, t = Math.abs(x) / half;
-      let f4;
-      if (bell) f4 = t < 0.18 ? 1 : 0.12 + 0.88 * (0.5 + 0.5 * Math.cos(Math.PI * Math.pow((t - 0.18) / 0.82, 0.85)));
+    for (let i = 0; i <= N2; i++) {
+      const x = -half + widthM * i / N2, t = Math.abs(x) / half;
+      let f7;
+      if (bell) f7 = t < 0.18 ? 1 : 0.12 + 0.88 * (0.5 + 0.5 * Math.cos(Math.PI * Math.pow((t - 0.18) / 0.82, 0.85)));
       else {
         const tt = t < 0.26 ? 0 : (t - 0.26) / 0.74;
-        f4 = t < 0.26 ? 1 : 0.1 + 0.9 * (1 - Math.pow(tt, 0.6));
+        f7 = t < 0.26 ? 1 : 0.1 + 0.9 * (1 - Math.pow(tt, 0.6));
       }
-      add2(x, top * f4);
+      add2(x, top * f7);
     }
     pts[0][1] = 0;
     pts[pts.length - 1][1] = 0;
@@ -2393,16 +2409,16 @@
   }
   var dedupe = (pts) => pts.filter((p, i) => i === 0 || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1]);
   function gableSlab(s, prof, e, L, topPart, topHex, t = 0.32) {
-    const f4 = e * L / 2, b = e * (L / 2 - t), st = s.dims.storeyM;
+    const f7 = e * L / 2, b = e * (L / 2 - t), st = s.dims.storeyM;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (Math.abs(x1 - x0) > 1e-4) {
-        s.quad([f4, x0, 0], [f4, x1, 0], [f4, x1, y1], [f4, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [e, 0, 0]);
+        s.quad([f7, x0, 0], [f7, x1, 0], [f7, x1, y1], [f7, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [e, 0, 0]);
         s.quad([b, x0, 0], [b, x1, 0], [b, x1, y1], [b, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [-e, 0, 0]);
-        s.quad([f4, x0, y0], [f4, x1, y1], [b, x1, y1], [b, x0, y0], [0, 0], [1, 0], [1, 1], [0, 1], topPart, [0, 0, 1], topPart === "trim" ? topHex : void 0);
+        s.quad([f7, x0, y0], [f7, x1, y1], [b, x1, y1], [b, x0, y0], [0, 0], [1, 0], [1, 1], [0, 1], topPart, [0, 0, 1], topPart === "trim" ? topHex : void 0);
       } else {
         const hi = Math.max(y0, y1), lo = Math.min(y0, y1), faceV = y1 > y0 ? -1 : 1;
-        s.quad([f4, x0, lo], [b, x0, lo], [b, x0, hi], [f4, x0, hi], [0, lo / st], [0.1, lo / st], [0.1, hi / st], [0, hi / st], "plate", [0, faceV, 0]);
+        s.quad([f7, x0, lo], [b, x0, lo], [b, x0, hi], [f7, x0, hi], [0, lo / st], [0.1, lo / st], [0.1, hi / st], [0, hi / st], "plate", [0, faceV, 0]);
       }
     }
   }
@@ -2454,54 +2470,54 @@
   var ORNATE_STONE = "#e6e0d2";
   var HOIST_HEX = "#3b2f27";
   function rowDormerDress(s, d, P2, n, b0, b1, zb, zt, ph, trim) {
-    const f4 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex = trim) => {
+    const f7 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex = trim) => {
       s.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex);
       s.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
       for (const [c2, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(a0, c2, z0), P2(a1, c2, z0), P2(a1, c2, z1), P2(a0, c2, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex);
     };
     if (d.kind === "plain") {
-      box(d.pf - 0.1, f4 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
+      box(d.pf - 0.1, f7 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
       if (d.hoist && d.kitHoist) {
-        box(d.pf - 0.2, f4 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
-        box(f4 + 0.72, f4 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
+        box(d.pf - 0.2, f7 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
+        box(f7 + 0.72, f7 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
       }
       return;
     }
     if (d.kind !== "pediment" && d.kind !== "ornate-pinnacle") return;
     if (d.kind === "ornate-pinnacle") {
       const S = ORNATE_STONE, c2 = d.c, half = (b1 - b0) / 2 + 0.16;
-      box(d.pf - 0.1, f4 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
-      box(d.pf - 0.1, f4 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
-      box(d.pf - 0.1, f4 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
+      box(d.pf - 0.1, f7 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
+      box(d.pf - 0.1, f7 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
+      box(d.pf - 0.1, f7 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
       let z = zt + 0.12;
       for (const [k, hh] of [[1, 0.24], [0.72, 0.22], [0.46, 0.2]]) {
-        box(d.pf - 0.1, f4 + 0.08, c2 - half * k, c2 + half * k, z, z + hh, S);
+        box(d.pf - 0.1, f7 + 0.08, c2 - half * k, c2 + half * k, z, z + hh, S);
         z += hh;
       }
-      box(d.pf - 0.1, f4 + o, c2 - half * 0.56, c2 + half * 0.56, z, z + 0.08, S);
-      box(d.pf - 0.06, f4 + 0.06, c2 - 0.08, c2 + 0.08, z + 0.08, z + 0.32, S);
-      box(d.pf - 0.06, f4 + 0.07, c2 - 0.12, c2 + 0.12, z + 0.32, z + 0.38, S);
+      box(d.pf - 0.1, f7 + o, c2 - half * 0.56, c2 + half * 0.56, z, z + 0.08, S);
+      box(d.pf - 0.06, f7 + 0.06, c2 - 0.08, c2 + 0.08, z + 0.08, z + 0.32, S);
+      box(d.pf - 0.06, f7 + 0.07, c2 - 0.12, c2 + 0.12, z + 0.32, z + 0.38, S);
       return;
     }
-    box(d.pf - 0.1, f4 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
-    box(d.pf - 0.1, f4 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
-    box(d.pf - 0.1, f4 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
+    box(d.pf - 0.1, f7 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
+    box(d.pf - 0.1, f7 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
+    box(d.pf - 0.1, f7 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
     const apex = zt + 0.1 + ph + 0.08, c = d.c;
     for (const [c0, c1] of [[b0 - 0.14, c], [c, b1 + 0.14]]) {
       const z0 = c0 < c ? zt + 0.1 : apex, z1 = c0 < c ? apex : zt + 0.1;
-      s.quad(P2(f4 + o, c0, z0), P2(f4 + o, c1, z1), P2(f4 + o, c1, z1 + 0.12), P2(f4 + o, c0, z0 + 0.12), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, trim);
+      s.quad(P2(f7 + o, c0, z0), P2(f7 + o, c1, z1), P2(f7 + o, c1, z1 + 0.12), P2(f7 + o, c0, z0 + 0.12), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, trim);
     }
-    s.tri(P2(f4 + o - 0.02, b0 - 0.1, zt + 0.1), P2(f4 + o - 0.02, b1 + 0.1, zt + 0.1), P2(f4 + o - 0.02, c, apex - 0.02), [0, 0], [0, 0], [0, 0], "trim", n, trim);
+    s.tri(P2(f7 + o - 0.02, b0 - 0.1, zt + 0.1), P2(f7 + o - 0.02, b1 + 0.1, zt + 0.1), P2(f7 + o - 0.02, c, apex - 0.02), [0, 0], [0, 0], [0, 0], "trim", n, trim);
     if (d.hoist) {
       const beam = (a0, a1, c0, c1, z0, z1) => {
         s.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, HOIST_HEX);
         s.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], HOIST_HEX);
         for (const [cc, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(a0, cc, z0), P2(a1, cc, z0), P2(a1, cc, z1), P2(a0, cc, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], HOIST_HEX);
       };
-      beam(d.pf - 0.2, f4 + 0.9, c - 0.11, c + 0.11, apex - 0.5, apex - 0.28);
-      beam(f4 + 0.72, f4 + 0.86, c - 0.05, c + 0.05, apex - 0.85, apex - 0.5);
+      beam(d.pf - 0.2, f7 + 0.9, c - 0.11, c + 0.11, apex - 0.5, apex - 0.28);
+      beam(f7 + 0.72, f7 + 0.86, c - 0.05, c + 0.05, apex - 0.85, apex - 0.5);
     }
-    box(d.pf - 0.05, f4 + o, c - 0.05, c + 0.05, apex + 0.08, apex + 0.38);
+    box(d.pf - 0.05, f7 + o, c - 0.05, c + 0.05, apex + 0.08, apex + 0.38);
   }
   function chimney(s, plan, L, W2, R, surf) {
     if (plan.chimney === false || hash01(`${plan.seed}:chim`) >= 0.62) return;
@@ -2624,8 +2640,8 @@
       if (rc > 0) for (const sv of [-1, 1]) {
         const cu = su * (Ue - rc), cv = sv * (E - rc), arc = [];
         for (let i = 0; i <= 3; i++) {
-          const f4 = i / 3 * Math.PI / 2;
-          arc.push([cu + su * rc * Math.sin(f4), cv + sv * rc * Math.cos(f4), -drop]);
+          const f7 = i / 3 * Math.PI / 2;
+          arc.push([cu + su * rc * Math.sin(f7), cv + sv * rc * Math.cos(f7), -drop]);
         }
         for (let i = 0; i < 3; i++) s.slopeTri(arc[i], arc[i + 1], apex(su), [su, sv, 1.4]);
       }
@@ -2700,14 +2716,14 @@
       const zc = cornice ? corniceHeight(R) : R * 0.55, vc = W2 / 2 * (1 - zc / R);
       halfHipSlopes(s, L, W2, R, zc, ov);
       for (const e of [-1, 1]) {
-        const f4 = e * L / 2;
+        const f7 = e * L / 2;
         if (cornice && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) {
           const prof = gableProfile("cornice", W2, R);
           gableSlab(s, prof, e, L, accents ? "trim" : "plate", trim);
-          if (accents) gableAccents(s, { shape: "cornice", prof, f: f4, e, W: W2, R, trimHex: trim, shutterHex: "", shutters: false });
+          if (accents) gableAccents(s, { shape: "cornice", prof, f: f7, e, W: W2, R, trimHex: trim, shutterHex: "", shutters: false });
         } else {
-          s.quad([f4, -W2 / 2, 0], [f4, W2 / 2, 0], [f4, vc, zc], [f4, -vc, zc], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(vc, zc), s.wallUv(-vc, zc), "plate", [e, 0, 0]);
-          if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s, f4, e, [[[-W2 / 2, 0], [-vc, zc]], [[vc, zc], [W2 / 2, 0]]], trim);
+          s.quad([f7, -W2 / 2, 0], [f7, W2 / 2, 0], [f7, vc, zc], [f7, -vc, zc], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(vc, zc), s.wallUv(-vc, zc), "plate", [e, 0, 0]);
+          if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s, f7, e, [[[-W2 / 2, 0], [-vc, zc]], [[vc, zc], [W2 / 2, 0]]], trim);
         }
       }
       const d = vc;
@@ -2720,24 +2736,24 @@
     if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W2 / 2 + ov), -drop], [L / 2, sv * (W2 / 2 + ov), -drop], [0, sv, 0], trim);
     chimney(s, plan, L, W2, R, (_u, v) => surfV(v));
     for (const e of [-1, 1]) {
-      const f4 = e * L / 2;
+      const f7 = e * L / 2;
       const exterior = plan.gableEnds?.[e < 0 ? 0 : 1] !== false;
       const rear = plan.kind === "gable" && plan.streetEnds?.[e < 0 ? 0 : 1] === false;
       if (plan.kind === "pitched" || !exterior || rear) {
-        s.tri([f4, -W2 / 2, 0], [f4, W2 / 2, 0], [f4, 0, R], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(0, R), "plate", [e, 0, 0]);
-        if (accents && exterior && !rear) vergeBoards(s, f4, e, [[[-W2 / 2, 0], [0, R]], [[0, R], [W2 / 2, 0]]], trim);
+        s.tri([f7, -W2 / 2, 0], [f7, W2 / 2, 0], [f7, 0, R], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(0, R), "plate", [e, 0, 0]);
+        if (accents && exterior && !rear) vergeBoards(s, f7, e, [[[-W2 / 2, 0], [0, R]], [[0, R], [W2 / 2, 0]]], trim);
         continue;
       }
       if (plan.rowCrown) {
         const prof2 = rowCrownProfile(plan.rowCrown, W2, R);
         const stoneCrown2 = accents && !!rowCrownStone(plan.rowCrown);
         gableSlab(s, prof2, e, L, accents && !stoneCrown2 ? "trim" : "plate", trim, stoneCrown2 ? ROW_STONE.plate : 0.32);
-        if (accents) rowCrownAccents(s, plan.rowCrown, prof2, f4, e, W2, R, trim);
+        if (accents) rowCrownAccents(s, plan.rowCrown, prof2, f7, e, W2, R, trim);
         continue;
       }
       const prof = gableProfile(plan.gable, W2, R);
       gableSlab(s, prof, e, L, accents && plan.gable !== "plain" ? "trim" : "plate", trim);
-      if (accents) gableAccents(s, { shape: plan.gable, prof, f: f4, e, W: W2, R, trimHex: trim, shutterHex: plan.shutterHex ?? "#2f4a3a", shutters: !!plan.shutters, claws: plan.gable === "raisedNeck" ? clawArcs(W2, R) : void 0, crownBase: crownBaseOf(plan.gable, W2, R) });
+      if (accents) gableAccents(s, { shape: plan.gable, prof, f: f7, e, W: W2, R, trimHex: trim, shutterHex: plan.shutterHex ?? "#2f4a3a", shutters: !!plan.shutters, claws: plan.gable === "raisedNeck" ? clawArcs(W2, R) : void 0, crownBase: crownBaseOf(plan.gable, W2, R) });
     }
     if (plan.dormers) {
       const n = Math.min(3, Math.floor((L - 2) / 3.4));
@@ -5824,11 +5840,11 @@
       }]
     }
   ];
-  var kitIds = (k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f4) => f4.on), ...k.body ?? []];
+  var kitIds = (k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f7) => f7.on), ...k.body ?? []];
   var HAND_KIT_IDS = new Set(HAND_KITS.flatMap(kitIds));
   var HAND_IDS = HAND_KIT_IDS;
   var KITS = [...HAND_KITS, ...[...GENERIC_WORSHIP_KITS, ...GENERIC_PUBLIC_KITS].filter((k) => kitIds(k).every((id) => !HAND_IDS.has(id)))];
-  var KIT_PART_IDS = new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f4) => f4.on)]));
+  var KIT_PART_IDS = new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f7) => f7.on)]));
   var KIT_HIDE_IDS = [...new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.hides ?? []]))];
   var KIT_HIDE_SET = new Set(KIT_HIDE_IDS);
   var KIT_MODELLED_IDS = /* @__PURE__ */ new Set([...KIT_PART_IDS, ...KITS.flatMap((k) => k.body ?? [])]);
@@ -6021,8 +6037,8 @@
     wallPolygon(sink, o, t, n, OFF.tracery, disc2(r * 0.26, 8), stone);
   }
   function ribbon(sink, e, row, glass, frame) {
-    const inset = Math.min(0.6, e.len * 0.1), s0 = inset, s1 = e.len - inset, f4 = 0.1;
-    wallPolygon(sink, e.o, e.t, e.n, OFF.frame, [[s0 - f4, row.z0 - f4], [s1 + f4, row.z0 - f4], [s1 + f4, row.z1 + f4], [s0 - f4, row.z1 + f4]], frame);
+    const inset = Math.min(0.6, e.len * 0.1), s0 = inset, s1 = e.len - inset, f7 = 0.1;
+    wallPolygon(sink, e.o, e.t, e.n, OFF.frame, [[s0 - f7, row.z0 - f7], [s1 + f7, row.z0 - f7], [s1 + f7, row.z1 + f7], [s0 - f7, row.z1 + f7]], frame);
     wallPolygon(sink, e.o, e.t, e.n, OFF.glass, [[s0, row.z0], [s1, row.z0], [s1, row.z1], [s0, row.z1]], glass);
     const n = Math.max(1, Math.round((s1 - s0) / row.bayM));
     for (let k = 1; k < n; k++) {
@@ -6176,8 +6192,8 @@
     for (const t of spec.towers ?? []) {
       if ((t.shape ?? "square") !== "square" || t.lenM !== void 0 || t.capShape === "slant") continue;
       const [cx, cy] = toLocal(t.at), a = towerAng(t), half = t.widthM / 2;
-      for (let f4 = 0; f4 < 4; f4++) {
-        const na = a + f4 * Math.PI / 2, n = [Math.cos(na), Math.sin(na)], tt = [-n[1], n[0]];
+      for (let f7 = 0; f7 < 4; f7++) {
+        const na = a + f7 * Math.PI / 2, n = [Math.cos(na), Math.sin(na)], tt = [-n[1], n[0]];
         const o = [cx + n[0] * half - tt[0] * half, cy + n[1] * half - tt[1] * half];
         for (const row of win.towerRows ?? []) {
           if (row.z1 > t.z1 - 0.6 || row.z0 < (t.z0 ?? 0)) continue;
@@ -6491,7 +6507,7 @@
     const pitch = opts.stream ? Math.max(R.streamPitchM, R.pitch[style]) : R.pitch[style];
     const count = Math.max(1, Math.round(run / pitch)), bw = style === "plain" ? R.railM : R.barM;
     for (let k = 1; k < count; k++) {
-      const f4 = k / count, at = [foot0[0] + (foot1[0] - foot0[0]) * f4, foot0[1] + (foot1[1] - foot0[1]) * f4, foot0[2] + (foot1[2] - foot0[2]) * f4];
+      const f7 = k / count, at = [foot0[0] + (foot1[0] - foot0[0]) * f7, foot0[1] + (foot1[1] - foot0[1]) * f7, foot0[2] + (foot1[2] - foot0[2]) * f7];
       const y0 = at[1] + (style === "plain" ? 0 : R.footRailAboveM), y1 = at[1] + H2 - R.railM;
       if (opts.stream) {
         const d = bw / 2, n = along === "x" ? [0, 0, 1] : [1, 0, 0];
@@ -6635,6 +6651,14 @@
     }
     if (plan.rail === "none") return count;
     for (const r of plan.rails) {
+      if (r.kind === "post") {
+        if (plan.rail !== "stone") {
+          const n = STAIR_RAIL.newelM / 2;
+          sinks.iron.box(r.at[0] - n, r.at[0] + n, r.at[1], r.at[1] + STAIR_RAIL.heightM + 0.02, r.at[2] - n, r.at[2] + n, ["bottom"]);
+          count.iron++;
+        }
+        continue;
+      }
       if (plan.rail === "stone") {
         const C = STOOP.cheek, s = sinks.body;
         if (r.kind === "level") {
@@ -6731,6 +6755,11 @@
   // src/canalRecall/canalhouseRecipes.ts
   var CANALHOUSE_COMPONENT_VERSIONS = Object.freeze({ shell: "3", roof: "11", frontage: "4", opening: "20", glazedBay: "1", facadeDetail: "11", ornament: "2", dormer: "8", nativeAperture: "1", cornice: "6", crown: "5", entrance: "9", hoist: "1" });
 
+  // src/canalRecall/buildingRecipe/signLogos.ts
+  var isNode = typeof process !== "undefined" && !!process.versions?.node;
+  var nodeFs = isNode ? process.getBuiltinModule("node:fs") : void 0;
+  var nodePath = isNode ? process.getBuiltinModule("node:path") : void 0;
+
   // src/canalRecall/blockBuilding/components.ts
   var PORTAL = { jamb: 0.32, out: 2 * SHEET_PITCH, entH: 0.42, maxTympanumH: 1.4 };
   var LETTER_STANDOFF = 0.012;
@@ -6754,6 +6783,10 @@
     postOut: 2 * SHEET_PITCH,
     slabOut: 4 * SHEET_PITCH
   };
+
+  // src/canalRecall/buildingRecipe/gates.ts
+  var BUDGET_TRIANGLES = 3e3;
+  var FRONT_BUDGET = { perMetre: BUDGET_TRIANGLES / 8, floor: BUDGET_TRIANGLES, ceiling: 6e3 };
 
   // src/canalRecall/buildingRecipe/fit.ts
   var SASH_RAILS = { horizontalBars: [0.25, 0.5, 0.75], horizontalBarWidthsM: [0.03, 0.06, 0.03], mullionWidthM: 0.03 };
@@ -6800,6 +6833,81 @@
   // src/canalRecall/buildingRecipe/intent.ts
   var GABLES = ["spout", "neck", "raised-neck", "bell", "step", "point", "cornice", "flat", "shouldered"];
   var ROOF_MATERIALS = ["slate", "black-tile", "red-tile", "bitumen", "zinc", "copper"];
+
+  // src/canalRecall/rendererShared/lightRig.ts
+  var SHADOW_FILL = 0.5;
+  var DEFAULT_LIGHT_RIG = {
+    // South-south-west afternoon sun: shadows fall north-north-east, so the
+    // canal-side facades that face the street on the main belt stay mostly lit.
+    sunAzimuthDeg: 215,
+    sunElevationDeg: 40,
+    // Mood pass (2026-10-13): a warmer afternoon sun (was #fff1dc), a less blue
+    // sky and a lighter, warmer street bounce (were #dbe8ff over #8d8270), so
+    // shade sides read as daylight rather than dusk. Bands: docs/LOOK.md §Parity.
+    sunColour: "#ffe9cc",
+    sunIntensity: 2.15,
+    skyColour: "#e3ebf6",
+    groundColour: "#998a72",
+    skyIntensity: 1.75,
+    shadows: true,
+    shadowMapSize: 2048,
+    shadowIntensity: 1 - SHADOW_FILL
+  };
+  var SUNNY_LIGHT_RIG = { ...DEFAULT_LIGHT_RIG, ...SUNNY_LIGHT };
+  function sunDirection(azimuthDeg, elevationDeg) {
+    const az2 = azimuthDeg * Math.PI / 180, el2 = elevationDeg * Math.PI / 180;
+    return [Math.sin(az2) * Math.cos(el2), Math.cos(az2) * Math.cos(el2), Math.sin(el2)];
+  }
+  var SUN_DIRECTION = sunDirection(DEFAULT_LIGHT_RIG.sunAzimuthDeg, DEFAULT_LIGHT_RIG.sunElevationDeg);
+  var SUN_HORIZONTAL = (() => {
+    const a = DEFAULT_LIGHT_RIG.sunAzimuthDeg * Math.PI / 180;
+    return [Math.sin(a), Math.cos(a)];
+  })();
+  var BAKED_FACE_LIGHT = [SUN_HORIZONTAL[0] * 0.6, SUN_HORIZONTAL[1] * 0.6, 0.8];
+  var BAKED_WALL_MIN = 0.84;
+  function bakedFaceShade(n) {
+    const d = n[0] * BAKED_FACE_LIGHT[0] + n[1] * BAKED_FACE_LIGHT[1] + n[2] * BAKED_FACE_LIGHT[2];
+    return Math.max(0.5, Math.min(1, 0.58 + 0.42 * Math.max(0, d)));
+  }
+  var BAKED_LID_SHADE = bakedFaceShade([0, 0, 1]);
+  var glslFloat = (v) => Number.isInteger(v) ? v.toFixed(1) : String(+v.toFixed(6));
+  var BAKED_SHADE_GLSL = `
+  float shade;
+  if (abs(n.z) < 0.5) { vec2 h = normalize(n.xy + vec2(1e-6, 0.0)); shade = ${glslFloat(BAKED_WALL_MIN)} + ${glslFloat(1 - BAKED_WALL_MIN)} * (0.5 + 0.5 * dot(h, vec2(${glslFloat(SUN_HORIZONTAL[0])}, ${glslFloat(SUN_HORIZONTAL[1])}))); }
+  else if (n.z < 0.0) shade = 0.5;
+  else shade = clamp(0.58 + 0.42 * max(0.0, dot(n, vec3(${BAKED_FACE_LIGHT.map(glslFloat).join(", ")}))), 0.5, 1.0);`;
+
+  // src/canalRecall/wallShadeGrid.ts
+  var CONTACT_SHADE = {
+    /** Crown, wall side-on to or facing away from the sun: shade at the crown's underside, rising to 1 over reachM. */
+    crown: { edge: 0.66, reachM: 0.45 },
+    /** Crown, sun-facing wall: shade down to the cast line, then to 1 over featherM; the cast line is capped at capM. */
+    crownSun: { edge: 0.62, featherM: 0.08, capM: 1.2 },
+    /** Base: shade at the wall's foot, 1 at reachM up. */
+    base: { edge: 0.86, reachM: 1 },
+    /** Under a projection: shade at its underside, 1 at min(reachMaxM, reachPerOut x out) below; sideM soft sides. */
+    under: { edge: 0.66, reachMaxM: 0.9, reachPerOut: 1.2, sideM: 0.05 },
+    /** Pass 3: an under term's darkening scales with its projection, `minWeight` at register.projectM (a flower box, a
+     *  window head) to 1 at fullOutM (a balcony slab, a canopy): at the strengths that make slabs read (k 2-2.5), the
+     *  small parts' full-strength patches read drawn-on in the Node frames (Brederodestraat 25's flower boxes). */
+    underOut: { minWeight: 0.35, fullOutM: 0.8 },
+    /** The sun's cast line: cos of the wall's angle to the sun's azimuth floored at minCos; a wall is sun-facing above sunFacingCos. */
+    sun: { elevationDeg: DEFAULT_LIGHT_RIG.sunElevationDeg, minCos: 0.25, sunFacingCos: 0.25 },
+    /** A part registers a shade term when it stands within attachM of the wall, projects projectM (a crown part crownProjectM)
+     *  or more, is minWidthM wide or more, and its underside is liftM over the wall's base. */
+    register: { attachM: 0.02, projectM: 0.3, crownProjectM: 0.1, minWidthM: 0.3, liftM: 0.05 },
+    /** Undersides: a registering box whose underside is aboveM over the wall's base gets a bottom face at `soffit` of its
+     *  colour (one it already draws takes the same factor); its sides and top, which meet the wall, `reentrant`. At most
+     *  `cap` added triangles a building, outside the extras budget. */
+    faces: { soffit: 0.68, reentrant: 0.85, aboveM: 2.2, cap: 120 },
+    /** Above a projection's underside the term ends over lipM (behind the part), so the grid needs no doubled vertices. */
+    lipM: 0.02,
+    /** Breakpoints closer than mergeM are one line. */
+    mergeM: 5e-3,
+    /** The strength knob's range. */
+    kMax: 3
+  };
+  var TAN_EL = Math.tan(CONTACT_SHADE.sun.elevationDeg * Math.PI / 180);
 
   // src/canalRecall/facadeExtraCore.ts
   function hash012(text) {
@@ -6971,19 +7079,98 @@
     if (d.z1 > top + F + 0.02) s.strip(c.f, l - F, r + F, RAISED_DOOR.out, top + F, d.z1 + 0.05, c.wallHex);
     return s.commit();
   }
-
-  // src/canalRecall/shopProps/flags.ts
-  function flag(global, query, env) {
-    let cached8;
-    return () => {
-      const g3 = globalThis;
-      if (typeof g3[global] === "boolean") return g3[global];
-      return cached8 ??= query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "1";
-    };
+  var RAISED_DOOR_DESIGN = {
+    /** The painted door in px (bayTextures doorAt): leaf, fanlight band, panels, surround; the quiet door's light. */
+    w: 118,
+    h: 226,
+    fan: 66,
+    fanCentre: 52,
+    fanR: 38,
+    panels: [[86, 142], [152, 208]],
+    panelInset: 16,
+    surround: 14,
+    surroundTop: 40,
+    quietSurround: 5,
+    quietLight: [9, 45],
+    quietPanel: [66, 16],
+    /** The fanlight shrinks to `fanKeep` of its painted height before it goes; the leaf under it keeps `leafKeep` of the
+     *  painted leaf (or RAISED_DOOR.minLeafM). */
+    fanKeep: 0.6,
+    leafKeep: 0.9,
+    panelShade: 0.7,
+    surroundHex: "#d9d4c7",
+    quietSurroundHex: "#c9c7be",
+    glass: "#4a5a62",
+    bar: "#1c2328",
+    barM: 0.022,
+    knob: "#ffd166",
+    /** Triangles it can take (a fanlit door ~70), granted on top of the stoop's allowance. */
+    tris: 96
+  };
+  function raisedDoorSpan(c, landingZ) {
+    const d = doorSpan({ ...c, doorAt: void 0 });
+    if (!d) return null;
+    const top = Math.min(landingZ + d.z1 - d.z0, c.base + c.layout.groundM - RAISED_DOOR.headroomM);
+    const H2 = top - landingZ, K2 = RAISED_DOOR_DESIGN;
+    return H2 < RAISED_DOOR.minLeafM ? null : { z0: landingZ, z1: top, hw: Math.min(d.hw, H2 * K2.w / K2.h / 2) };
   }
-  var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
-  var shopInteriorsOn = flag("__canalRecallShopInteriors", /[?&]shopInteriors=(1|all)\b/, "SHOP_INTERIORS");
-  var shopInteriorsAllOn = flag("__canalRecallShopInteriorsAll", /[?&]shopInteriors=all\b/, "SHOP_INTERIORS_ALL");
+  function raisedDoorDesigned(c, s, landingZ) {
+    const d = doorSpan({ ...c, doorAt: void 0 }), span = raisedDoorSpan(c, landingZ);
+    if (!d || !span) return false;
+    const K2 = RAISED_DOOR_DESIGN, doorH = d.z1 - d.z0, W2 = 2 * span.hw, l = d.x - span.hw, r = d.x + span.hw;
+    const top = span.z1, H2 = top - landingZ;
+    const fanlit = openingsOf(c).door.fanlight;
+    const psz = doorH / K2.h, paintedFan = K2.fan * psz, leafMin = Math.min(RAISED_DOOR.minLeafM, K2.leafKeep * (doorH - paintedFan));
+    const fanH = Math.min(paintedFan, H2 - leafMin), fan2 = fanlit && fanH >= K2.fanKeep * paintedFan - 1e-9;
+    const sx = W2 / K2.w, x = (px) => l + px * sx;
+    const p0 = fanlit ? K2.fan : 0, leafTop = fan2 ? top - fanH : top;
+    const lz = (px) => leafTop - (px - p0) / (K2.h - p0) * (leafTop - landingZ);
+    const leaf = c.accentHex || "#ffffff", panel = shadeHex2(leaf, K2.panelShade);
+    const sur = (fanlit ? K2.surround : K2.quietSurround) * sx, surTop = (fanlit ? K2.surroundTop : K2.quietSurround) * psz;
+    s.begin();
+    const rTop = top + (fanlit ? K2.surroundTop : K2.quietSurround) * sx, psur = (fanlit ? K2.surround : K2.quietSurround) * (2 * d.hw / K2.w);
+    s.strip(c.f, d.x - d.hw - psur, d.x + d.hw + psur, 0.03, landingZ, Math.max(rTop, d.z1 + surTop) + 0.02, c.wallHex);
+    s.strip(c.f, l - sur, r + sur, 0.07, landingZ, rTop, fanlit ? K2.surroundHex : K2.quietSurroundHex);
+    s.strip(c.f, l, r, 0.08, landingZ, top, leaf);
+    if (fan2) {
+      const fz = fanH / K2.fan, cx = (l + r) / 2, cz = top - K2.fanCentre * fz, R = K2.fanR * sx, Rz = K2.fanR * fz, n = 8, zb = top - fanH;
+      for (let i = 0; i < n; i++) {
+        const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
+        s.wallQuad(c.f, [[cx, cz], [cx + R * Math.cos(a0), cz + Rz * Math.sin(a0)], [cx + R * Math.cos(a1), cz + Rz * Math.sin(a1)], [cx, cz]], 0.09, K2.glass);
+      }
+      s.strip(c.f, cx - R, cx + R, 0.09, zb, cz, K2.glass);
+      for (let i = 1; i < 4; i++) {
+        const ang = Math.PI * i / 4, tx = cx + 0.9 * R * Math.cos(ang), tz = zb + 0.9 * (cz + Rz * Math.sin(ang) - zb), dx = tx - cx, dz = tz - zb, L = Math.hypot(dx, dz) || 1, w = K2.barM / 2;
+        s.wallQuad(c.f, [[cx - dz / L * w, zb + dx / L * w], [tx - dz / L * w, tz + dx / L * w], [tx + dz / L * w, tz - dx / L * w], [cx + dz / L * w, zb - dx / L * w]], 0.095, K2.bar);
+      }
+    }
+    const panels = fanlit ? K2.panels : [[K2.quietPanel[0], K2.h - K2.quietPanel[1]]];
+    const k = (leafTop - landingZ) / (K2.h - p0);
+    for (const [q0, q1] of panels) {
+      s.strip(c.f, x(K2.panelInset), x(K2.w - K2.panelInset), 0.085, lz(q1), lz(q0), panel);
+      s.strip(c.f, x(K2.panelInset + 4), x(K2.w - K2.panelInset - 4), 0.09, lz(q1) + 4 * k, lz(q0) - 4 * k, leaf);
+    }
+    if (!fanlit) s.strip(c.f, x(8), x(K2.w - 8), 0.09, lz(K2.quietLight[1]), lz(K2.quietLight[0]), K2.glass);
+    s.strip(c.f, x(K2.w - 26), x(K2.w - 18), 0.1, lz(K2.h * 0.55) - 0.04, lz(K2.h * 0.55) + 0.04, K2.knob);
+    return s.commit();
+  }
+
+  // src/canalRecall/shutterDoorClear.ts
+  var DOOR_SURROUND_M = 0.27;
+  var DOOR_CLEAR_MARGIN_M = 0.08;
+  var DOOR_CLEAR_M = DOOR_SURROUND_M + DOOR_CLEAR_MARGIN_M;
+  var SHUTTER_DOOR_CLEAR_DEFAULT = true;
+  function shutterDoorClearEnabled(search, env) {
+    const q2 = search ? /[?&]shutterDoorClear=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? SHUTTER_DOOR_CLEAR_DEFAULT : v === "1";
+  }
+  var cached2;
+  function shutterDoorClearOn() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallShutterDoorClear === "boolean") return g3.__canalRecallShutterDoorClear;
+    return cached2 ??= shutterDoorClearEnabled(g3.location?.search ?? null, g3.process?.env?.SHUTTER_DOOR_CLEAR ?? null);
+  }
 
   // src/canalRecall/wallBays.ts
   function hashSeed(value) {
@@ -7005,10 +7192,38 @@
     dark: ["lounge", "lamps", "counterTill", "promoPoster", "plinthDisplay"]
   };
 
+  // src/canalRecall/shopProps/flags.ts
+  function flag(global, query, env) {
+    let cached10;
+    return () => {
+      const g3 = globalThis;
+      if (typeof g3[global] === "boolean") return g3[global];
+      return cached10 ??= query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "1";
+    };
+  }
+  function flagDefaultOn(global, off, env) {
+    let cached10;
+    return () => {
+      const g3 = globalThis;
+      if (typeof g3[global] === "boolean") return g3[global];
+      return cached10 ??= !off.test(g3.location?.search ?? "") && g3.process?.env?.[env] !== "0";
+    };
+  }
+  var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
+  var shopInteriorsOn = flag("__canalRecallShopInteriors", /[?&]shopInteriors=(1|all)\b/, "SHOP_INTERIORS");
+  var shopInteriorsAllOn = flag("__canalRecallShopInteriorsAll", /[?&]shopInteriors=all\b/, "SHOP_INTERIORS_ALL");
+  var shop3dInteriorsOn = flagDefaultOn("__canalRecallShop3dInteriors", /[?&]shop3dInteriors=0\b/, "SHOP_3D_INTERIORS");
+  var queerFlagsOn = flagDefaultOn("__canalRecallQueerFlags", /[?&]queerFlags=0\b/, "QUEER_FLAGS");
+  var roomCoplanarOn = flagDefaultOn("__canalRecallRoomCoplanar", /[?&]roomCoplanar=0\b/, "ROOM_COPLANAR");
+  var flagClothOn = flagDefaultOn("__canalRecallFlagCloth", /[?&]flagCloth=0\b/, "FLAG_CLOTH");
+  var noHouseFlagDiceOn = flagDefaultOn("__canalRecallNoHouseFlagDice", /[?&]houseFlagDice=1\b/, "NO_HOUSE_FLAG_DICE");
+  var frontCoplanarOn = flagDefaultOn("__canalRecallFrontCoplanar", /[?&]frontCoplanar=0\b/, "FRONT_COPLANAR");
+  var shopUpgradesOn = flagDefaultOn("__canalRecallShopUpgrades", /[?&]shopUpgrades=0\b/, "SHOP_UPGRADES");
+
   // src/canalRecall/retailR3.ts
   function flag2(param2, envName, global) {
     const re = new RegExp(`[?&]${param2}=([01])\\b`);
-    let cached8;
+    let cached10;
     const enabled = (search, env) => {
       const q2 = search ? re.exec(search)?.[1] : void 0;
       const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
@@ -7019,7 +7234,7 @@
       on() {
         const g3 = globalThis;
         if (typeof g3[global] === "boolean") return g3[global];
-        return cached8 ??= enabled(g3.location?.search ?? null, g3.process?.env?.[envName] ?? null);
+        return cached10 ??= enabled(g3.location?.search ?? null, g3.process?.env?.[envName] ?? null);
       }
     };
   }
@@ -7027,6 +7242,7 @@
   var SHOP_BOARD = flag2("shopBoard", "SHOP_BOARD", "__canalRecallShopBoard");
   var TPL_BLADE = flag2("tplBlade", "TPL_BLADE", "__canalRecallTplBlade");
   var HB_MARK = flag2("hbMark", "HB_MARK", "__canalRecallHbMark");
+  var BLADE_CLEAR = flag2("bladeClear", "BLADE_CLEAR", "__canalRecallBladeClear");
 
   // src/canalRecall/retailIndie3.ts
   var RETAIL_INDIE3_DEFAULT = true;
@@ -7035,11 +7251,11 @@
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_INDIE3_DEFAULT : v === "1";
   }
-  var cached2;
+  var cached3;
   function retailIndie3On() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailIndie3 === "boolean") return g3.__canalRecallRetailIndie3;
-    return cached2 ??= retailIndie3Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE3 ?? null);
+    return cached3 ??= retailIndie3Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE3 ?? null);
   }
 
   // src/canalRecall/retailIndie2.ts
@@ -7049,11 +7265,11 @@
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_INDIE2_DEFAULT : v === "1";
   }
-  var cached3;
+  var cached4;
   function retailIndie2On() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailIndie2 === "boolean") return g3.__canalRecallRetailIndie2;
-    return cached3 ??= retailIndie2Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE2 ?? null);
+    return cached4 ??= retailIndie2Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE2 ?? null);
   }
 
   // src/canalRecall/retailIndependents.ts
@@ -7083,25 +7299,98 @@
     "homeShop",
     "secondHand"
   ];
+  var INDIE_BREAKOUT_TEMPLATES = [
+    "chocolatier",
+    "deli",
+    "recordShop",
+    "toyShop",
+    "petShop",
+    "hardware",
+    "stationery",
+    "tailor",
+    "fitness",
+    "hotel",
+    "cocktailBar",
+    "dentalClinic",
+    "veterinary",
+    // Lane shop-interiors-20261211 (shopKinds2.ts, `?shopKinds2=1`): refinements a row takes only through the extract's
+    // `refine` map with the flag on; appended last so every index above is unchanged.
+    "lighting",
+    "appliance",
+    "queerBar",
+    // Lane shop-tenant-data-20261211 (shopTrades.ts, `?shopTrades=0` off): trades a row takes only through the extract's
+    // `trade` map; appended last so every index above is unchanged.
+    "locksmith",
+    "estateAgent",
+    "travelAgency",
+    "garage",
+    "copyShop",
+    "erotic",
+    "office",
+    "practice",
+    // Cuisine-specific restaurant storefronts (shopKinds2.ts, `?shopKinds2=0` off): refined from `eatery` / `takeaway`
+    // via OSM `cuisine=*`; appended last so every existing template index stays unchanged.
+    "pizzeria",
+    "japanese",
+    "asian",
+    "indian",
+    "steakhouse",
+    "mexican",
+    // Pass 2 Lane F (feedback 92265097 vape shop, a1a86844 piano/music instrument store): appended last so indices stay unchanged.
+    "vape",
+    "musicStore",
+    // Pass 3 Lane K (feedback 49443449 Partou / Dutch kinderopvang chains): appended last so indices stay unchanged.
+    "daycare"
+  ];
   var RETAIL_INDIE_DEFAULT = true;
   function retailIndieEnabled(search, env) {
     const q2 = search ? /[?&]retailIndie=([01])\b/.exec(search)?.[1] : void 0;
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_INDIE_DEFAULT : v === "1";
   }
-  var cached4;
+  var cached5;
   function retailIndieOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailIndie === "boolean") return g3.__canalRecallRetailIndie;
-    return cached4 ??= retailIndieEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE ?? null);
+    return cached5 ??= retailIndieEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE ?? null);
   }
   var INDIE_ACCEPTED = /* @__PURE__ */ new Set(["takeaway", "boutique", "minimarket", "coffeeBar"]);
   var INDIE_R2 = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
   var INDIE_R2_ACCEPTED = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
-  var isIndieTemplate = (t) => INDIE_TEMPLATES.includes(t);
+  var isIndieTemplate = (t) => INDIE_TEMPLATES.includes(t) || INDIE_BREAKOUT_TEMPLATES.includes(t);
   var indieDrawn = (t) => isIndieTemplate(t) && retailIndieOn() && (INDIE_R4.has(t) ? retailIndie2On() && retailIndie3On() && INDIE_R4_ACCEPTED.has(t) : t === "beautySalon" && retailIndie2On() && retailIndie3On() && SALON4_ACCEPTED ? true : t === "beautySalon" && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
-  var INDIE_R4 = /* @__PURE__ */ new Set(["sportsShop", "drugstore", "opticien", "electronics", "wineShop", "gallery", "famFood", "famGoods", "famServices", "famHealth", "famHoreca", "homeShop", "secondHand"]);
-  var INDIE_R4_ACCEPTED = /* @__PURE__ */ new Set(["sportsShop", "opticien", "electronics", "famFood", "famGoods", "famServices", "famHoreca", "homeShop", "secondHand", "drugstore", "wineShop", "gallery", "famHealth"]);
+  var INDIE_R4 = /* @__PURE__ */ new Set([
+    "sportsShop",
+    "drugstore",
+    "opticien",
+    "electronics",
+    "wineShop",
+    "gallery",
+    "famFood",
+    "famGoods",
+    "famServices",
+    "famHealth",
+    "famHoreca",
+    "homeShop",
+    "secondHand",
+    ...INDIE_BREAKOUT_TEMPLATES
+  ]);
+  var INDIE_R4_ACCEPTED = /* @__PURE__ */ new Set([
+    "sportsShop",
+    "opticien",
+    "electronics",
+    "famFood",
+    "famGoods",
+    "famServices",
+    "famHoreca",
+    "homeShop",
+    "secondHand",
+    "drugstore",
+    "wineShop",
+    "gallery",
+    "famHealth",
+    ...INDIE_BREAKOUT_TEMPLATES
+  ]);
   var SALON4_ACCEPTED = true;
   var SALON3_ACCEPTED = false;
   var INDIE_LOOKS = {
@@ -7147,7 +7436,54 @@
     famHealth: { fascia: "#eef1f1", letters: "#3a5a6e", word: "name", content: "shelves", lit: false, face: "condensed" },
     famHoreca: { fascia: "#2b2724", letters: "#e9d9b0", word: "name", content: "counter", lit: false, goods: "dining", face: "serif" },
     homeShop: { fascia: "#2a2724", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif" },
-    secondHand: { fascia: "#e9e6e0", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "clothing", face: "serif" }
+    secondHand: { fascia: "#e9e6e0", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "clothing", face: "serif" },
+    chocolatier: { fascia: "#2a1812", letters: "#e8c268", word: "name", content: "counter", lit: true, goods: "deli", face: "serif" },
+    deli: { fascia: "#2e3b2e", letters: "#f4ede0", word: "name", content: "counter", lit: true, goods: "deli", face: "serif" },
+    recordShop: { fascia: "#241c20", letters: "#f4ede0", word: "name", content: "shelves", lit: true, goods: "books", face: "condensed" },
+    toyShop: { fascia: "#c8382c", letters: "#fff8ec", word: "name", content: "shelves", lit: true, goods: "ducks", face: "script" },
+    petShop: { fascia: "#264844", letters: "#f4f0e8", word: "name", content: "shelves", lit: true, goods: "goodsMixed", face: "condensed" },
+    hardware: { fascia: "#262b30", letters: "#f4c828", word: "name", content: "shelves", lit: true, goods: "goodsMixed", face: "condensed" },
+    stationery: { fascia: "#223048", letters: "#e8c468", word: "name", content: "shelves", lit: true, goods: "books", face: "serif" },
+    tailor: { fascia: "#202834", letters: "#f2ece0", word: "name", content: "shelves", lit: false, face: "serif" },
+    fitness: { fascia: "#1c1e22", letters: "#ffffff", word: "name", content: "shelves", lit: true, face: "condensed" },
+    hotel: { fascia: "#22201e", letters: "#e6c268", word: "name", content: "counter", lit: true, goods: "dining", face: "serif" },
+    cocktailBar: { fascia: "#181822", letters: "#ff9838", word: "name", content: "counter", lit: false, goods: "dining", face: "serif" },
+    dentalClinic: { fascia: "#eef3f2", letters: "#2a585c", word: "name", content: "shelves", lit: true, face: "condensed" },
+    veterinary: { fascia: "#2c4e42", letters: "#f4f2ec", word: "name", content: "shelves", lit: true, face: "condensed" },
+    // Lane shop-interiors-20261211: no goods tiles; the glass shows the trade's room (look/shopRoomAtlas.ts, `?shopRooms2=1`).
+    lighting: { fascia: "#26231f", letters: "#f4e2b8", word: "name", content: "shelves", lit: true, face: "serif" },
+    // Lane shop-interiors: refined kinds keep the goods of the template they replace (electronics, brownBar) so a front
+    // with no room cut (Coolblue, Bilderdijkstraat) is never emptier than before; a cut room still draws instead.
+    appliance: { fascia: "#f4f5f6", letters: "#1d5fb4", word: "name", content: "shelves", lit: true, goods: "phones", face: "condensed" },
+    queerBar: { fascia: "#1e1824", letters: "#ffd2ec", word: "name", content: "counter", lit: true, goods: "brownBar", face: "serif" },
+    // Lane shop-tenant-data-20261211 (shopTrades.ts): the trades David's notes and the family census name.
+    //   locksmith     Sleutelkluis and Sleutelkoning: a yellow board, black condensed letters, a lit counter (10bafcd5).
+    //   estateAgent   a makelaar: a white board, navy serif letters, house placards in the window.
+    //   travelAgency  a travel or ticket agent: a blue board, white letters, placards.
+    //   garage        a car repair or dealer: a dark grey board, white letters, an unlit workshop.
+    //   copyShop      a copy or photo shop: a white board, red condensed letters, placards.
+    //   erotic        a black board, pink letters, frosted (blacked-out) glass.
+    locksmith: { fascia: "#f2c419", letters: "#1a1a1a", word: "name", content: "counter", lit: true, goods: "goodsMixed", face: "condensed" },
+    estateAgent: { fascia: "#f4f3ef", letters: "#1f2f52", word: "name", content: "placards", lit: true, face: "serif" },
+    travelAgency: { fascia: "#1f5fa8", letters: "#ffffff", word: "name", content: "placards", lit: true, face: "condensed" },
+    garage: { fascia: "#3a3d40", letters: "#ffffff", word: "name", content: "shelves", lit: false, face: "condensed" },
+    copyShop: { fascia: "#f4f4f2", letters: "#c8202a", word: "name", content: "placards", lit: true, face: "condensed" },
+    erotic: { fascia: "#141214", letters: "#ff6fae", word: "name", content: "frosted", lit: false, face: "script" },
+    //   office        a street-level office: a pale grey board, dark small letters, frosted lower glass, no goods.
+    //   practice      a physio or therapy practice: a white board, teal letters, frosted lower glass.
+    office: { fascia: "#e6e6e2", letters: "#2a2c30", word: "name", content: "frosted", lit: true, face: "condensed", letterM: 0.32 },
+    practice: { fascia: "#f4f6f5", letters: "#1f6e6a", word: "name", content: "frosted", lit: true, face: "condensed" },
+    // Cuisine-specific restaurant storefronts: all keep `goods: 'dining'` so a front without a room cut is never emptier
+    // than `eatery`, while differentiating fascia palette, lettering face, and frame tone by cuisine.
+    pizzeria: { fascia: "#7d2f22", letters: "#f6efe2", word: "name", content: "counter", lit: false, goods: "dining", face: "serif", frame: "#2c231f" },
+    japanese: { fascia: "#232426", letters: "#f2eadc", word: "name", content: "counter", lit: false, goods: "dining", face: "condensed", frame: "#2a2622" },
+    asian: { fascia: "#5c1c1a", letters: "#f0cc78", word: "name", content: "counter", lit: false, goods: "dining", face: "serif", frame: "#261e1c" },
+    indian: { fascia: "#4e1d26", letters: "#ecc874", word: "name", content: "counter", lit: false, goods: "dining", face: "serif", frame: "#2a1f22" },
+    steakhouse: { fascia: "#1f1d1c", letters: "#e8c488", word: "name", content: "counter", lit: false, goods: "dining", face: "condensed", frame: "#1e1b19" },
+    mexican: { fascia: "#9e3e24", letters: "#f7f0e2", word: "name", content: "counter", lit: false, goods: "dining", face: "condensed", frame: "#264246" },
+    vape: { fascia: "#1a1c26", letters: "#4ce0f5", word: "name", content: "shelves", lit: true, goods: "tobacco", face: "condensed", frame: "#181a22" },
+    musicStore: { fascia: "#261c16", letters: "#e8c468", word: "name", content: "shelves", lit: true, goods: "books", face: "serif", frame: "#2a1e16" },
+    daycare: { fascia: "#f5f2ea", letters: "#1f6e5c", word: "name", content: "shelves", lit: true, face: "condensed", frame: "#e8e4da" }
   };
   var INDIE_R2_LOOKS = {
     // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
@@ -7163,6 +7499,17 @@
   var INDIE_R4_LOOKS = {
     beautySalon: { fascia: "#3a3234", letters: "#f1e6dc", goods: "beautyDim", face: "serif", lit: false, frame: void 0, board: void 0, glassWord: void 0, letterM: SALON4_LETTER_M }
   };
+
+  // src/canalRecall/shopCellRooms.ts
+  function laneFlag(name, env, fallback) {
+    const g3 = globalThis, key = `__canalRecall${name[0].toUpperCase()}${name.slice(1)}`;
+    if (typeof g3[key] === "boolean") return g3[key];
+    const m = new RegExp(`[?&]${name}=(0|1)\\b`).exec(g3.location?.search ?? "");
+    if (m) return m[1] === "1";
+    const v = g3.process?.env?.[env];
+    return v === "1" ? true : v === "0" ? false : fallback;
+  }
+  var paneFillOn = () => laneFlag("paneFill", "PANE_FILL", true);
 
   // src/canalRecall/retailGoods.ts
   var GOODS_W = 150;
@@ -7271,10 +7618,10 @@
     p.c.fillStyle = g3;
     p.c.fillRect(x, y, w, h);
   }
-  function glow(p, x, y, rad, rgb, a) {
+  function glow(p, x, y, rad, rgb2, a) {
     const g3 = p.c.createRadialGradient(x, y, 0, x, y, rad);
-    g3.addColorStop(0, `rgba(${rgb},${a})`);
-    g3.addColorStop(1, `rgba(${rgb},0)`);
+    g3.addColorStop(0, `rgba(${rgb2},${a})`);
+    g3.addColorStop(1, `rgba(${rgb2},0)`);
     p.c.fillStyle = g3;
     p.c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
   }
@@ -7373,7 +7720,8 @@
     const c = p.c;
     c.fillStyle = `rgba(22,18,14,${(0.5 - 0.3 * lit).toFixed(3)})`;
     c.fillRect(0, 0, W, H);
-    vgrad(p, 0, 0, W, H * 0.4, [[0, "rgba(150,164,174,0.55)"], [0.5, "rgba(140,154,164,0.25)"], [1, "rgba(150,164,174,0)"]]);
+    if (paneFillOn()) vgrad(p, 0, 0, W, H * 0.2, [[0, "rgba(150,164,174,0.2)"], [1, "rgba(150,164,174,0)"]]);
+    else vgrad(p, 0, 0, W, H * 0.4, [[0, "rgba(150,164,174,0.55)"], [0.5, "rgba(140,154,164,0.25)"], [1, "rgba(150,164,174,0)"]]);
     poly(p, [[W * 0.58, 0], [W * 0.78, 0], [W * 0.38, H], [W * 0.18, H]], "rgba(214,222,228,0.08)");
     vgrad(p, 0, 0, W, 10, [[0, "rgba(0,0,0,0.45)"], [1, "rgba(0,0,0,0)"]]);
   }
@@ -7383,7 +7731,7 @@
   var TYPE_FACES = ["serif", "condensed", "script"];
 
   // src/canalRecall/retailChainLogos.gen.ts
-  var CHAIN_LOGO_PACK = { "size": 512, "pages": 19, "logos": { "leen-bakker": [0, 3, 3, 99, 140], "keurslager": [0, 309, 3, 105, 133], "da": [0, 251, 279, 118, 118], "kik": [0, 375, 279, 118, 118], "karwei": [1, 263, 3, 135, 104], "leonidas": [1, 146, 124, 137, 102], "loetje": [1, 313, 338, 152, 92], "america-today": [2, 3, 3, 152, 92], "wok-to-go": [2, 161, 3, 160, 87], "c-and-a": [2, 327, 3, 164, 85], "lidl": [14, 3, 3, 167, 84], "the-body-shop": [2, 3, 101, 168, 83], "levi-s": [2, 177, 101, 168, 83], "we": [2, 3, 190, 171, 82], "vomar": [2, 180, 190, 173, 81], "eye-wish": [2, 3, 278, 173, 81], "wibra": [2, 182, 278, 175, 80], "jysk": [2, 3, 365, 178, 78], "dekamarkt": [2, 187, 365, 179, 78], "lush": [3, 3, 3, 179, 78], "kpn": [3, 188, 3, 183, 77], "zara": [3, 3, 87, 182, 77], "normal": [3, 3, 170, 184, 76], "brainwash": [3, 193, 170, 190, 74], "service-apotheek": [3, 200, 252, 191, 73], "trekpleister": [3, 3, 331, 192, 73], "episode": [3, 3, 410, 197, 71], "bloem": [4, 209, 3, 202, 69], "kiko-milano": [4, 3, 79, 202, 69], "eazie": [4, 211, 79, 204, 69], "jd-sports": [4, 3, 154, 207, 68], "jamin": [4, 216, 154, 210, 67], "cotton-club": [4, 3, 228, 210, 67], "amazing-oriental": [12, 219, 3, 215, 65], "lucardi": [4, 229, 372, 220, 64], "new-york-pizza": [14, 176, 3, 222, 63], "de-pizzabakkers": [14, 3, 93, 221, 63], "aldi": [14, 230, 93, 221, 63], "praxis": [4, 230, 442, 227, 62], "salsa-shop": [5, 3, 3, 226, 62], "bruna": [12, 3, 76, 226, 62], "wagamama": [5, 3, 71, 228, 61], "kiehl-s": [5, 3, 138, 229, 61], "odido": [14, 3, 162, 233, 60], "spar-express": [5, 3, 205, 235, 60], "pearle": [14, 242, 162, 236, 59], "benu": [5, 3, 271, 238, 59], "sissy-boy": [5, 3, 336, 243, 58], "xenos": [5, 252, 336, 248, 57], "kwalitaria": [5, 3, 400, 248, 57], "kwantum": [5, 257, 400, 244, 57], "smullers": [6, 3, 3, 245, 57], "decathlon": [6, 254, 3, 244, 57], "gallgall-wordmark": [12, 235, 76, 247, 57], "tk-maxx": [6, 3, 66, 251, 56], "bever": [6, 3, 128, 253, 55], "primera": [6, 3, 189, 259, 54], "domino-s": [14, 3, 228, 259, 54], "toolstation": [6, 3, 309, 260, 54], "pandora": [6, 3, 369, 259, 54], "ijscuypje": [7, 3, 3, 265, 53], "subway": [14, 3, 288, 265, 53], "wakuli": [12, 3, 144, 266, 53], "blokker": [7, 3, 121, 265, 53], "plus": [7, 3, 180, 265, 53], "jumbo-wordmark": [12, 3, 203, 264, 53], "cigo": [14, 3, 347, 269, 52], "douglas": [7, 3, 239, 274, 51], "bbrood": [7, 3, 296, 273, 51], "timberland": [7, 3, 353, 277, 51], "ah-wordmark": [12, 3, 262, 276, 51], "starbucks": [12, 3, 319, 278, 50], "nelson-schoenen": [7, 3, 410, 278, 50], "guess": [8, 3, 3, 281, 50], "hermes": [8, 3, 59, 282, 50], "coffee-company": [8, 3, 115, 284, 49], "the-bulldog": [14, 3, 405, 288, 49], "bagels-and-beans": [14, 3, 460, 381, 48], "zeeman": [8, 3, 170, 290, 48], "spar-city": [8, 3, 224, 292, 48], "grapedistrict": [15, 3, 3, 290, 48], "gamma": [15, 3, 57, 292, 48], "ace-and-tate": [8, 3, 332, 291, 48], "wok-to-walk": [8, 3, 386, 291, 48], "simon-meijssen": [15, 3, 111, 411, 48], "mango": [8, 3, 440, 289, 48], "vlaamsch-broodhuys": [12, 3, 375, 295, 48], "vlaamsch-broodhuis": [12, 3, 429, 295, 48], "birkenstock": [9, 3, 3, 294, 48], "dirk-wordmark": [13, 3, 3, 395, 48], "samsonite": [9, 3, 57, 299, 47], "grandoptical": [9, 3, 110, 302, 46], "g-star-raw": [9, 3, 162, 304, 46], "hunkemoller": [9, 3, 214, 312, 45], "foot-locker": [9, 3, 265, 312, 45], "beter-horen": [9, 3, 316, 316, 44], "swarovski": [9, 3, 366, 322, 44], "claudia-strater": [9, 3, 416, 316, 44], "vitaminstore": [9, 3, 466, 328, 43], "mediamarkt": [10, 3, 3, 323, 43], "burberry": [10, 3, 52, 323, 43], "ici-paris-xl": [10, 3, 101, 334, 42], "hugo-boss": [10, 3, 149, 341, 41], "de-lekkere-dingen-bakker": [10, 3, 196, 353, 40], "holland-and-barrett": [10, 3, 242, 355, 39], "mac-cosmetics": [10, 3, 287, 356, 39], "hans-anders": [10, 3, 376, 382, 37], "le-pain-quotidien": [13, 3, 104, 502, 35], "victoria-s-secret": [10, 3, 419, 412, 34], "cafecito": [10, 3, 459, 451, 31], "het-zwarte-fietsenplan": [11, 3, 3, 502, 26], "h-and-m": [16, 3, 3, 146, 96], "alexanderhoeve": [16, 155, 3, 175, 80], "pipoos": [16, 3, 105, 205, 68], "kfc": [16, 214, 105, 217, 64], "intertoys": [16, 3, 179, 234, 60], "papa-john-s": [16, 243, 179, 244, 57], "beter-bed": [16, 3, 245, 249, 56], "nespresso": [16, 258, 245, 248, 56], "simon-levelt": [16, 3, 307, 254, 55], "taco-mundo": [16, 3, 368, 263, 53], "anne-and-max": [16, 3, 427, 263, 53], "pets-place": [17, 3, 3, 271, 52], "uniqlo": [17, 3, 61, 269, 52], "praxis-city": [17, 3, 119, 272, 51], "rituals": [17, 3, 176, 282, 50], "dunkin": [17, 3, 232, 279, 50], "flying-tiger-copenhagen": [17, 3, 288, 280, 50], "burger-king": [17, 3, 344, 376, 48], "ekoplaza": [17, 3, 398, 294, 48], "specsavers": [17, 3, 452, 292, 48], "gwk-travelex": [18, 3, 3, 414, 48], "vodafone": [18, 3, 57, 302, 48], "ekoplaza-foodmarqt": [18, 3, 111, 476, 48], "dille-and-kamille": [18, 3, 165, 409, 48], "massimo-gelato": [18, 3, 219, 497, 48], "de-bakkerszonen": [18, 3, 273, 440, 48], "bakkerij-kara-firin": [18, 3, 327, 502, 28], "halal-fried-chicken": [18, 3, 361, 502, 23] } };
+  var CHAIN_LOGO_PACK = { "size": 512, "pages": 13, "logos": { "keurslager": [0, 3, 3, 105, 133], "da": [0, 114, 3, 118, 118], "kik": [0, 238, 3, 118, 118], "karwei": [0, 362, 3, 135, 104], "leonidas": [0, 3, 142, 137, 102], "h-and-m": [0, 146, 142, 146, 96], "loetje": [0, 298, 142, 152, 92], "america-today": [0, 3, 250, 152, 92], "wok-to-go": [0, 161, 250, 160, 87], "c-and-a": [0, 327, 250, 164, 85], "lidl": [0, 3, 348, 167, 84], "the-body-shop": [0, 176, 348, 168, 83], "levi-s": [1, 3, 3, 168, 83], "we": [1, 177, 3, 171, 82], "vomar": [1, 3, 92, 173, 81], "eye-wish": [1, 182, 92, 173, 81], "alexanderhoeve": [1, 3, 179, 175, 80], "wibra": [1, 184, 179, 175, 80], "dekamarkt": [1, 3, 265, 179, 78], "lush": [1, 188, 265, 179, 78], "kpn": [1, 3, 349, 183, 77], "zara": [1, 192, 349, 182, 77], "normal": [1, 3, 432, 184, 76], "brainwash": [1, 193, 432, 190, 74], "service-apotheek": [2, 3, 3, 191, 73], "trekpleister": [2, 200, 3, 192, 73], "episode": [2, 3, 82, 197, 71], "bloem": [2, 206, 82, 202, 69], "kiko-milano": [2, 3, 159, 202, 69], "eazie": [2, 211, 159, 204, 69], "jd-sports": [2, 3, 234, 207, 68], "pipoos": [2, 216, 234, 205, 68], "jamin": [2, 3, 308, 210, 67], "cotton-club": [2, 219, 308, 210, 67], "amazing-oriental": [2, 3, 381, 215, 65], "kfc": [2, 224, 381, 217, 64], "lucardi": [3, 3, 3, 220, 64], "new-york-pizza": [3, 229, 3, 222, 63], "de-pizzabakkers": [3, 3, 73, 221, 63], "aldi": [3, 230, 73, 221, 63], "praxis": [3, 3, 142, 227, 62], "salsa-shop": [3, 236, 142, 226, 62], "bruna": [3, 3, 210, 226, 62], "wagamama": [3, 235, 210, 228, 61], "kiehl-s": [3, 3, 278, 229, 61], "odido": [3, 238, 278, 233, 60], "intertoys": [3, 3, 345, 234, 60], "spar-express": [3, 243, 345, 235, 60], "pearle": [3, 3, 411, 236, 59], "benu": [3, 245, 411, 238, 59], "sissy-boy": [4, 3, 3, 243, 58], "xenos": [4, 252, 3, 248, 57], "kwalitaria": [4, 3, 67, 248, 57], "kwantum": [4, 257, 67, 244, 57], "smullers": [4, 3, 130, 245, 57], "papa-john-s": [4, 254, 130, 244, 57], "decathlon": [4, 3, 193, 244, 57], "gallgall-wordmark": [4, 253, 193, 247, 57], "beter-bed": [4, 3, 256, 249, 56], "tk-maxx": [4, 258, 256, 251, 56], "nespresso": [4, 3, 318, 248, 56], "simon-levelt": [4, 3, 380, 254, 55], "bever": [4, 3, 441, 253, 55], "primera": [5, 3, 3, 259, 54], "domino-s": [5, 3, 63, 259, 54], "toolstation": [5, 3, 123, 260, 54], "pandora": [5, 3, 183, 259, 54], "ijscuypje": [5, 3, 243, 265, 53], "subway": [5, 3, 302, 265, 53], "wakuli": [5, 3, 361, 266, 53], "taco-mundo": [5, 3, 420, 263, 53], "blokker": [6, 3, 3, 265, 53], "plus": [6, 3, 62, 265, 53], "anne-and-max": [6, 3, 121, 263, 53], "jumbo-wordmark": [6, 3, 180, 264, 53], "cigo": [6, 3, 239, 269, 52], "pets-place": [6, 3, 297, 271, 52], "uniqlo": [6, 3, 355, 269, 52], "douglas": [6, 3, 413, 274, 51], "bbrood": [7, 3, 3, 273, 51], "timberland": [7, 3, 60, 277, 51], "praxis-city": [7, 3, 117, 272, 51], "ah-wordmark": [7, 3, 174, 276, 51], "starbucks": [7, 3, 231, 278, 50], "rituals": [7, 3, 287, 282, 50], "nelson-schoenen": [7, 3, 343, 278, 50], "dunkin": [7, 3, 399, 279, 50], "guess": [7, 3, 455, 281, 50], "hermes": [8, 3, 3, 282, 50], "flying-tiger-copenhagen": [8, 3, 59, 280, 50], "coffee-company": [8, 3, 115, 284, 49], "the-bulldog": [8, 3, 170, 288, 49], "bagels-and-beans": [8, 3, 225, 381, 48], "zeeman": [8, 3, 279, 290, 48], "burger-king": [8, 3, 333, 376, 48], "ekoplaza": [8, 3, 387, 294, 48], "spar-city": [8, 3, 441, 292, 48], "specsavers": [9, 3, 3, 292, 48], "gwk-travelex": [9, 3, 57, 414, 48], "grapedistrict": [9, 3, 111, 290, 48], "gamma": [9, 3, 165, 292, 48], "vodafone": [9, 3, 219, 302, 48], "ekoplaza-foodmarqt": [9, 3, 273, 476, 48], "ace-and-tate": [9, 3, 327, 291, 48], "wok-to-walk": [9, 3, 381, 291, 48], "simon-meijssen": [9, 3, 435, 411, 48], "dille-and-kamille": [10, 3, 3, 409, 48], "mango": [10, 3, 57, 289, 48], "vlaamsch-broodhuys": [10, 3, 111, 295, 48], "vlaamsch-broodhuis": [10, 3, 165, 295, 48], "birkenstock": [10, 3, 219, 294, 48], "massimo-gelato": [10, 3, 273, 497, 48], "de-bakkerszonen": [10, 3, 327, 440, 48], "dirk-wordmark": [10, 3, 381, 395, 48], "samsonite": [10, 3, 435, 299, 47], "grandoptical": [11, 3, 3, 302, 46], "g-star-raw": [11, 3, 55, 304, 46], "hunkemoller": [11, 3, 107, 312, 45], "foot-locker": [11, 3, 158, 312, 45], "beter-horen": [11, 3, 209, 316, 44], "swarovski": [11, 3, 259, 322, 44], "claudia-strater": [11, 3, 309, 316, 44], "vitaminstore": [11, 3, 359, 328, 43], "mediamarkt": [11, 3, 408, 323, 43], "burberry": [11, 3, 457, 323, 43], "ici-paris-xl": [12, 3, 3, 334, 42], "hugo-boss": [12, 3, 51, 341, 41], "de-lekkere-dingen-bakker": [12, 3, 98, 353, 40], "holland-and-barrett": [12, 3, 144, 355, 39], "mac-cosmetics": [12, 3, 189, 356, 39], "hans-anders": [12, 3, 234, 382, 37], "le-pain-quotidien": [12, 3, 277, 502, 35], "victoria-s-secret": [12, 3, 318, 412, 34], "cafecito": [12, 3, 358, 451, 31], "bakkerij-kara-firin": [12, 3, 395, 502, 28], "het-zwarte-fietsenplan": [12, 3, 429, 502, 26], "halal-fried-chicken": [12, 3, 461, 502, 23] } };
 
   // src/canalRecall/retailChainLogos.ts
   var CHAIN_LOGO_PAGES = CHAIN_LOGO_PACK.pages;
@@ -7393,6 +7741,25 @@
   var FILLER_LAYERS = Math.ceil(FILLER_CELLS.length / GOODS_PER_LAYER);
   var { rect: rect3, round: round3, oval: oval2, poly: poly2, glow: glow2, room: room2, shelves: shelves2, packets: packets2, pick: pick2, PRODUCT: PRODUCT2 } = goodsPaint;
 
+  // src/canalRecall/look/shopRoomAtlas.ts
+  var SHOP_ROOM_FAMILIES = [
+    "warmBakery",
+    "supermarketAisle",
+    "brownCafeAmber",
+    "boutiqueMinimal",
+    "bookshopWood",
+    "pharmacyClean",
+    "floristBotanical",
+    "salonMirrors",
+    "takeawayCounter",
+    "bikeWorkshop",
+    "redlightVelvet",
+    "vacantPapered"
+  ];
+  var SHOP_ROOM_GRID = 2;
+  var SHOP_ROOM_PER_LAYER = SHOP_ROOM_GRID * SHOP_ROOM_GRID;
+  var SHOP_ROOM_LAYERS = Math.ceil(SHOP_ROOM_FAMILIES.length / SHOP_ROOM_PER_LAYER);
+
   // src/canalRecall/retailPages.ts
   var RETAIL_REAL_DEFAULT = true;
   function retailRealEnabled(search, env) {
@@ -7400,11 +7767,11 @@
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_REAL_DEFAULT : v === "1";
   }
-  var cached5;
+  var cached6;
   function retailRealOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailReal === "boolean") return g3.__canalRecallRetailReal;
-    return cached5 ??= retailRealEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_REAL ?? null);
+    return cached6 ??= retailRealEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_REAL ?? null);
   }
   var GOODS_BASE = 2;
   var TYPE_BASE = GOODS_BASE + GOODS_LAYERS;
@@ -7476,10 +7843,12 @@
     ...INDIE_TEMPLATES,
     // Lane r25-d-shop-hosting-20261129: an honestly vacant unit (OSM shop=vacant or disused:*): papered glass and a
     // TE HUUR board. Only rows the fill lists (`?shopFill=0` drops them, shopSpan.ts shopFillOn).
-    "vacant"
+    "vacant",
+    // Lane storefronts-3d-20261208: subcategories broken out from famFood/famGoods/famServices/famHoreca/famHealth.
+    ...INDIE_BREAKOUT_TEMPLATES
   ];
   var CHAIN_TYPE_TEMPLATES = ["supermarket", "chemist", "fastFood", "pizza", "restaurant", "cafe", "clothes", "shoes", "optician", "telecom", "cosmetics", "liquor", "variety"];
-  var REAL_ONLY_TEMPLATES = [...CHAIN_TYPE_TEMPLATES, "tattoo", "snackbar", ...INDIE_TEMPLATES];
+  var REAL_ONLY_TEMPLATES = [...CHAIN_TYPE_TEMPLATES, "tattoo", "snackbar", ...INDIE_TEMPLATES, ...INDIE_BREAKOUT_TEMPLATES];
   var LOOKS_N = {
     // Lane chain-logos-20261116 (David's note and Arnhem photo; round-7 readers on two Amsterdam fronts, retailBrandStyles.gen.ts):
     // light-blue 'Albert Heijn' with its mark on a dark grey band (was the AH blue board). Bruna: its red logo on a white
@@ -7490,7 +7859,9 @@
     etos: { fascia: "#f4f4f4", letters: "#0b4f9c", word: "ETOS", content: "shelves", lit: true },
     hema: { fascia: "#e2001a", letters: "#ffffff", word: "HEMA", content: "shelves", lit: true },
     action: { fascia: "#f4f4f4", letters: "#0a58a8", word: "ACTION", content: "shelves", lit: true },
-    febo: { fascia: "#f6d300", letters: "#d0101b", word: "FEBO", content: "automatiek", lit: true },
+    // David 2026-12-11 (lane shops-onesource): red FEBO letters on a white board, as at Leidsestraat, Nieuwendijk 220 and
+    // Schiphol (was the yellow board).
+    febo: { fascia: "#ffffff", letters: "#d62026", word: "FEBO", content: "automatiek", lit: true },
     stach: { fascia: "#f3efe6", letters: "#1d1d1b", word: "STACH", content: "deli", lit: true },
     sla: { fascia: "#ffffff", letters: "#2f7d32", word: "SLA", content: "bowls", lit: true },
     bruna: { fascia: "#ffffff", letters: "#f00000", word: "BRUNA", content: "magazines", lit: true },
@@ -7670,17 +8041,408 @@
     return (retailRealOn() && realAccepted(k) ? r4 ? LOOKS_REAL_R4 : r32 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL : r4 ? LOOKS_N_R4 : r32 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N)[k];
   } });
 
+  // src/canalRecall/look/cityGlass.ts
+  var CITY_GLASS_PARAM = "cityGlass";
+  function cityGlassEnabled(search) {
+    try {
+      const g3 = globalThis;
+      if (search === void 0 && typeof g3.__canalRecallCityGlass === "boolean") return g3.__canalRecallCityGlass;
+      const q2 = search ?? g3.location?.search;
+      if (q2 !== void 0) return new URLSearchParams(q2).get(CITY_GLASS_PARAM) !== "0";
+      return g3.process?.env?.CITY_GLASS !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var CITY_GLASS_RULE = { base: 43.7 / 255, slope: 0.8, min: 0.25, max: 0.62 };
+  var CITY_GLASS_MEDIAN_WALL = 88 / 255;
+  var DARK_GLASS_STOPS = ["#6f8796", "#2f4350", "#1d2a33"];
+  var CITY_GLASS_STOPS = ["#909ba2", "#626b71", "#4e575d"];
+  function glassStops(on = cityGlassEnabled()) {
+    return on ? CITY_GLASS_STOPS : DARK_GLASS_STOPS;
+  }
+  var rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  var luma = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  function glassAt(stops, t, lift) {
+    const [a, b, c] = stops.map(rgb);
+    const g3 = t < 0.55 ? a.map((v, k2) => v + (b[k2] - v) * (t / 0.55)) : b.map((v, k2) => v + (c[k2] - v) * ((t - 0.55) / 0.45));
+    const lum = (g3[0] + g3[1] + g3[2]) / 3;
+    if (lum >= 90) return g3;
+    const k = lift * (1 - lum / 90);
+    return g3.map((v) => v + (150 - v) * k);
+  }
+  function paneMeanLuma(stops, lift) {
+    const N2 = 256;
+    let sum = 0;
+    for (let i = 0; i < N2; i++) sum += luma(glassAt(stops, (i + 0.5) / N2, lift));
+    return sum / N2 / 255;
+  }
+  var PHOTO_GLASS_LIFT = 0.5;
+  var f2 = (v) => v.toFixed(5);
+  function cityGlassGlsl(on = cityGlassEnabled()) {
+    if (!on) return "float wsGlassGain(vec3 wall) { return 1.0; }";
+    const r = CITY_GLASS_RULE, mean = paneMeanLuma(CITY_GLASS_STOPS, PHOTO_GLASS_LIFT);
+    return `float wsGlassGain(vec3 wall) {
+  float wl = dot(wall, vec3(0.2126, 0.7152, 0.0722));
+  return clamp(${f2(r.base)} + ${f2(r.slope)} * wl, ${f2(r.min)}, ${f2(r.max)}) / ${f2(mean)};
+}`;
+  }
+
+  // src/canalRecall/look/windowRecess.ts
+  var WINDOW_RECESS_DEFAULT = true;
+  function windowRecessOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("windowRecess");
+        if (v !== null && v !== "") return v !== "0" && v !== "false" && v !== "off";
+      }
+      if (search === void 0 && typeof g3.__canalRecallWindowRecess === "boolean") return g3.__canalRecallWindowRecess;
+      const e = search === void 0 ? g3.process?.env?.WINDOW_RECESS : void 0;
+      return e === void 0 || e === "" ? WINDOW_RECESS_DEFAULT : e !== "0";
+    } catch {
+      return WINDOW_RECESS_DEFAULT;
+    }
+  }
+
+  // src/canalRecall/look/windowSdf.ts
+  var CELL_DEBUG_CLASSES = [
+    { name: "magnified (rho < 1)", rgb: [255, 0, 0] },
+    { name: "rho 1-2", rgb: [255, 255, 0] },
+    { name: "rho 2-4", rgb: [0, 255, 0] },
+    { name: "rho 4-8", rgb: [0, 255, 255] },
+    { name: "rho 8-16", rgb: [0, 0, 255] },
+    { name: "rho 16-tier", rgb: [255, 128, 0] },
+    { name: "tier far > 0", rgb: [255, 0, 255] },
+    { name: "depth-fade far > 0 (tier 0)", rgb: [255, 255, 255] },
+    // Lane R3-D (#233): with the anisotropy-aware tier, 'tier far' is the flatten on the effective footprint and this the
+    // fade where the filter undersamples along the wall.
+    { name: "under fade > 0", rgb: [128, 0, 255] },
+    { name: "roof layer", rgb: [128, 128, 128] }
+  ];
+  var CELL_DEBUG_FACADE_CLASSES = CELL_DEBUG_CLASSES.length - 1;
+  var WINDOW_TABLE_MAX = 3;
+  var SDF_BAY_PX = 520;
+  var BAY_PX_GLSL = SDF_BAY_PX.toFixed(1);
+  var WINDOW_MAX_GLSL = String(WINDOW_TABLE_MAX);
+  var v3 = (rgb2) => `vec3(${rgb2.map((c) => (c / 255).toFixed(4)).join(", ")})`;
+  var CELL_DEBUG_GLSL = (
+    /* glsl */
+    `
+#ifdef CELL_DEBUG_RHO
+vec3 cellDebugColour(float layer) {
+  if (roofLayers.x >= 0.0 && layer > roofLayers.x - 0.5 && layer < roofLayers.y - 0.5) return ${v3(CELL_DEBUG_CLASSES[9].rgb)};
+#if defined(CELL_TIER_ANISO) && defined(CELL_DEBUG_UNDER)
+  if (cellFarFlat > 0.001) return ${v3(CELL_DEBUG_CLASSES[6].rgb)};
+  if (cellFarTier <= 0.001 && cellFar > 0.001) return ${v3(CELL_DEBUG_CLASSES[7].rgb)};
+  if (cellUnder < 0.5) return ${v3(CELL_DEBUG_CLASSES[0].rgb)};
+  if (cellUnder < 0.75) return ${v3(CELL_DEBUG_CLASSES[1].rgb)};
+  if (cellUnder < 1.0) return ${v3(CELL_DEBUG_CLASSES[2].rgb)};
+  if (cellUnder < 1.5) return ${v3(CELL_DEBUG_CLASSES[3].rgb)};
+  if (cellUnder < 2.0) return ${v3(CELL_DEBUG_CLASSES[4].rgb)};
+  return ${v3(CELL_DEBUG_CLASSES[5].rgb)};
+#else
+#ifdef CELL_TIER_ANISO
+  if (cellFarFlat > 0.001) return ${v3(CELL_DEBUG_CLASSES[6].rgb)};
+  if (cellFarUnder > 0.001) return ${v3(CELL_DEBUG_CLASSES[8].rgb)};
+#else
+  if (cellFarTier > 0.001) return ${v3(CELL_DEBUG_CLASSES[6].rgb)};
+#endif
+  if (cellFar > 0.001) return ${v3(CELL_DEBUG_CLASSES[7].rgb)};
+  if (cellRho < 1.0) return ${v3(CELL_DEBUG_CLASSES[0].rgb)};
+  if (cellRho < 2.0) return ${v3(CELL_DEBUG_CLASSES[1].rgb)};
+  if (cellRho < 4.0) return ${v3(CELL_DEBUG_CLASSES[2].rgb)};
+  if (cellRho < 8.0) return ${v3(CELL_DEBUG_CLASSES[3].rgb)};
+  if (cellRho < 16.0) return ${v3(CELL_DEBUG_CLASSES[4].rgb)};
+  return ${v3(CELL_DEBUG_CLASSES[5].rgb)};
+#endif
+}
+#endif`
+  );
+  var WINDOW_SDF_FOOTPRINT = 1.25;
+  var WINDOW_SDF_FADE_PX = [2.5, 5];
+  var GLASS_STOPS = glassStops();
+  var hexV3 = (hex) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
+  var WINDOW_RECESS = windowRecessOn();
+  var WINDOW_SDF_GLSL = windowSdfGlsl(false);
+  function windowSdfGlsl(glassView, recess = WINDOW_RECESS) {
+    const fc = recess ? "fc" : "frame.rgb";
+    return (
+      /* glsl */
+      `
+#ifdef CITY_WINDOW_SDF
+uniform highp sampler2D windowTable;
+// 1 in the game; the A/B probes set 0 to draw the painted cell in the same page and pose (tests/e2e/crisp-textures).
+uniform float windowSdfMix;
+// Band-limited windows (lane R3-B #231): [on, footprint, fade from px, fade to px], [frame min px, bar fade from px, to px, tent].
+// x = 0 is round two's shader exactly (?windowSdfBand=0).
+uniform vec4 windowSdfBand;
+uniform vec4 windowSdfShape;
+// Coverage of [a, b] by a pixel of width fw centred at x (exact for a box pixel; thin bars give their area). Band mode
+// with windowSdfShape.w = 1: a tent reaching fw either side instead (a partition of unity at the pixel pitch, so a thin bar's
+// summed coverage and its peak stay the same at every sub-pixel phase).
+float wsTentCdf(float u) { u = clamp(u, -1.0, 1.0); return u < 0.0 ? 0.5 * (1.0 + u) * (1.0 + u) : 1.0 - 0.5 * (1.0 - u) * (1.0 - u); }
+float wsCover(float x, float a, float b, float fw) {
+  if (windowSdfBand.x > 0.5 && windowSdfShape.w > 0.5) return max(wsTentCdf((b - x) / fw) - wsTentCdf((a - x) / fw), 0.0);
+  return clamp((min(b, x + 0.5 * fw) - max(a, x - 0.5 * fw)) / fw, 0.0, 1.0);
+}
+// Coverage of the opening [x0, x1] x [y0, top(x)] in canvas px (y up); shape 1 segmental, 2 arch.
+float wsOpening(vec2 p, vec2 fw, float x0, float x1, float y0, float y1, float shape, float rise) {
+  float cx = wsCover(p.x, x0, x1, fw.x);
+  if (shape > 1.5) {
+    float r = 0.5 * (x1 - x0), cy = y1 - r;
+    float below = wsCover(p.y, y0, cy, fw.y);
+    float d = length(p - vec2(x0 + r, cy)) - r, fwr = max(0.5 * (fw.x + fw.y), 1e-4);
+    float above = p.y > cy ? clamp(0.5 - d / fwr, 0.0, 1.0) : 0.0;
+    return max(cx * below, above * wsCover(p.y, cy, y1, fw.y));
+  }
+  float top = y1;
+  if (shape > 0.5) { float s = clamp((p.x - x0) / max(x1 - x0, 1e-4), 0.0, 1.0); top = y1 - rise + 4.0 * rise * s * (1.0 - s); }
+  return cx * wsCover(p.y, y0, top, fw.y);
+}
+float wsBarH(vec2 p, vec2 fw, float x0, float x1, float yc, float hw) { return wsCover(p.x, x0, x1, fw.x) * wsCover(p.y, yc - hw, yc + hw, fw.y); }
+float wsBarV(vec2 p, vec2 fw, float y0, float y1, float xc, float hw) { return wsCover(p.y, y0, y1, fw.y) * wsCover(p.x, xc - hw, xc + hw, fw.x); }
+// Band mode: a bar's weight as its width on screen (2 hw / fw across it) falls through the bar fade, and its area share
+// of the span it crosses (what the glass takes over as it fades).
+float wsBarFade(float hw, float fwAcross) { return windowSdfShape.z <= 0.0 ? 1.0 : smoothstep(windowSdfShape.y, windowSdfShape.z, 2.0 * hw / max(fwAcross, 1e-4)); }
+${cityGlassGlsl()}
+// glassGain: the glass gradient's scale for this wall (the measured city-glass rule, wsGlassGain of the drawn wall albedo).
+void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c, inout vec2 m) {
+  weight *= windowSdfMix;
+  if (weight <= 0.0) return;
+  int row = int(layer + 0.5);
+  vec4 head = texelFetch(windowTable, ivec2(0, row), 0);
+  int count = int(head.x + 0.5);
+  if (count <= 0) return;
+  bool band = windowSdfBand.x > 0.5;
+  vec2 cell = vec2(${BAY_PX_GLSL}, head.y);
+  vec2 p = fract(uv) * cell;
+  // The pixel's footprint from the continuous uv (fract jumps at the cell seam), in canvas px per framebuffer px.
+  vec2 fpx = max(fwidth(uv * cell), vec2(1e-3));
+  vec2 fw = fpx * (band ? windowSdfBand.y : ${WINDOW_SDF_FOOTPRINT.toFixed(2)});
+#ifdef CELL_TAPS
+  // The footprint prefilter's taps (roofTier.ts, lane R4-D #246) widen the edge box with the wall under the windows.
+  fw *= mix(1.0, cellTapsSdf, cellTapW);
+#endif
+  vec2 fade = band ? windowSdfBand.zw : vec2(${WINDOW_SDF_FADE_PX[0].toFixed(1)}, ${WINDOW_SDF_FADE_PX[1].toFixed(1)});
+  for (int i = 0; i < ${WINDOW_MAX_GLSL}; i++) {
+    if (i >= count) break;
+    vec4 r = texelFetch(windowTable, ivec2(1 + 4 * i, row), 0) * vec4(cell.x, cell.x, cell.y, cell.y);
+    // Windows never overlap in x: skip any whose opening (plus a footprint) does not hold this pixel.
+    if (p.x < r.x - fw.x || p.x > r.y + fw.x || p.y < r.z - fw.y || p.y > r.w + fw.y) continue;
+    vec4 t1 = texelFetch(windowTable, ivec2(2 + 4 * i, row), 0);
+    vec4 frame = texelFetch(windowTable, ivec2(3 + 4 * i, row), 0);
+    vec4 t3 = texelFetch(windowTable, ivec2(4 + 4 * i, row), 0);
+    float shape = t1.x, muntin = t1.y, ix = t1.z * cell.x, iy = t1.w * cell.y, rise = t3.x * cell.y, lift = t3.y;
+    // Small windows go back to the painted (mip-filtered) cell: a box-filtered grid of 2-4 px openings beats against
+    // the pixel grid as the camera moves (S3 still pan, DPR 2 and the phone), where the trilinear texel does not.
+    // Band mode measures the opening in true pixels (the footprint widens the box, not the size test).
+    vec2 fs = band ? fpx : fw;
+    float sizePx = min((r.y - r.x) / fs.x, (r.w - r.z) / fs.y);
+    float wk = weight * smoothstep(fade.x, fade.y, sizePx);
+    if (wk <= 0.0) continue;
+    float outer = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
+    if (outer <= 0.0) continue;${recess ? `
+    // Window recess (look/windowRecess.ts): the frame sits back in the opening; the masonry reveal shows between, the
+    // soffit in shadow and the two jambs lit differently. The frame and glass below are drawn in the inset opening.
+    float rvx = min(10.0, 0.10 * (r.y - r.x)), rvy = min(14.0, 0.10 * (r.w - r.z));
+    r = vec4(r.x + rvx, r.y - rvx, r.z, r.w - rvy);
+    float inner = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
+    float reveal = max(outer - inner, 0.0);
+    float soffit = smoothstep(r.w - fw.y, r.w + fw.y, p.y);
+    float revealShade = mix(p.x < 0.5 * (r.x + r.y) ? 0.58 : 0.82, 0.40, soffit);
+    c = mix(c, vec3(revealShade * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)}), reveal * wk); m = mix(m, vec2(1.0, 0.0), reveal * wk);
+    outer = inner;
+    if (outer <= 0.0) continue;` : ""}
+    // Band mode: the frame ring at least frameMinPx wide on screen (widened into the glass, the outline stays), drawn
+    // at the contrast k that keeps its integrated tone: true ring area over the drawn ring's.
+    float k = 1.0, ixd = ix, iyd = iy;
+    if (band) {
+      ixd = min(max(ix, windowSdfShape.x * fpx.x), 0.35 * (r.y - r.x));
+      iyd = min(max(iy, windowSdfShape.x * fpx.y), 0.35 * (r.w - r.z));
+      float W = r.y - r.x, H = r.w - r.z;
+      float trueRing = W * H - max(W - 2.0 * ix, 0.0) * max(H - 2.0 * iy, 0.0);
+      float drawnRing = W * H - max(W - 2.0 * ixd, 0.0) * max(H - 2.0 * iyd, 0.0);
+      k = drawnRing > 0.0 ? clamp(trueRing / drawnRing, 0.0, 1.0) : 1.0;
+    }
+    float px0 = r.x + ixd, px1 = r.y - ixd, py0 = r.z + iyd, py1 = r.w - iyd;
+    float paneRise = shape > 0.5 && shape < 1.5 ? rise : 0.0;
+    float pane = wsOpening(p, fw, px0, px1, py0, py1, shape, paneRise);
+    // Muntins, the painter's bars (bayTextures.ts windowAt), positioned on the opening's height h from its top. In band
+    // mode each bar fades out by its width on screen and its lost area goes into the glass mean (barMean).
+    float h = r.w - r.z, top = r.w, xm = 0.5 * (r.x + r.y), bars = 0.0, barMean = 0.0;
+    float bh = 1.0, bv = 1.0;
+    float hp = max(py1 - py0, 1e-3), wp = max(px1 - px0, 1e-3);
+    if (muntin > 0.5 && muntin < 1.5) {
+      if (band) { bh = wsBarFade(2.0, fpx.y); barMean = (1.0 - bh) * 4.0 / hp; }
+      bars = bh * wsBarH(p, fw, px0, px1, top - 0.29 * h, 2.0);
+    } else if (muntin < 2.5 && muntin > 1.5) {
+      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 / wp; }
+      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.27 * h, 2.0), bv * wsBarV(p, fw, py0, py1, xm, 2.0));
+    } else if (muntin < 3.5 && muntin > 2.5) {
+      if (band) { bh = wsBarFade(4.0, fpx.y); bv = wsBarFade(4.0, fpx.x); barMean = (1.0 - bh) * 8.0 / hp + (1.0 - bv) * 8.0 / wp; }
+      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.42 * h - 4.0, 4.0), bv * wsBarV(p, fw, py0, py1, xm, 4.0));
+    } else if (muntin < 4.5 && muntin > 3.5) {
+      float bh3 = 1.0, bh15 = 1.0, bv15 = 1.0;
+      if (band) { bh3 = wsBarFade(3.0, fpx.y); bh15 = wsBarFade(1.5, fpx.y); bv15 = wsBarFade(1.5, fpx.x); barMean = ((1.0 - bh3) * 6.0 + (1.0 - bh15) * 6.0) / hp + (1.0 - bv15) * 6.0 / wp; }
+      bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, 3.0), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, 1.5), wsBarH(p, fw, px0, px1, top - 0.75 * h, 1.5)));
+      float third = (px1 - px0) / 3.0;
+      bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, 1.5), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, 1.5)));
+    } else if (muntin > 4.5 && muntin < 5.5) {
+      if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
+      float quarter = (px1 - px0) / 4.0;
+      bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 5.5) {
+      // Lane C pass 3b, the T-window (bayTextures windowAt 't-window'): an undivided toplight over two leaves, the
+      // mullion stopping at the toplight bar.
+      float tb = top - 0.27 * h;
+      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 * (tb - py0) / (hp * wp); }
+      bars = max(bh * wsBarH(p, fw, px0, px1, tb, 2.0), bv * wsBarV(p, fw, py0, tb, xm, 2.0));
+    }
+    float glass = pane * (1.0 - bars);${recess ? `
+    // Window recess (look/windowRecess.ts): the head's shadow down the top of the pane (following an arched or segmental
+    // head), the jambs' at its sides, and each sash bar's on the pane under it; the frame's top rail in the head's
+    // shadow and its bottom rail catching the sky.
+    float pr = 0.5 * wp, pcy = py1 - pr, pdx = clamp(p.x - xm, -pr, pr);
+    float ps = clamp((p.x - px0) / wp, 0.0, 1.0);
+    float paneTop = shape > 1.5 ? (p.y > pcy ? pcy + sqrt(max(pr * pr - pdx * pdx, 0.0)) : py1) : (shape > 0.5 ? py1 - paneRise + 4.0 * paneRise * ps * (1.0 - ps) : py1);
+    float recessH = clamp(0.30 * hp, 18.0, 45.0);
+    float headShade = 1.0 - 0.50 * exp(-max(paneTop - p.y, 0.0) / max(0.42 * recessH, fpx.y));
+    float jambed = muntin < 4.5 || muntin > 5.5 ? 1.0 : 0.0;
+    float jambShade = 1.0 - 0.30 * jambed * exp(-min(max(p.x - px0, 0.0), max(px1 - p.x, 0.0)) / max(10.0, fpx.x));
+    float barDropY = muntin < 1.5 ? top - 0.29 * h - 2.0 : muntin < 2.5 ? top - 0.27 * h - 2.0 : muntin < 3.5 ? top - 0.42 * h - 8.0 : muntin < 4.5 ? top - 0.5 * h - 3.0 : top - 0.27 * h - 2.0;
+    float barShown = muntin > 3.5 && muntin < 4.5 ? (band ? wsBarFade(3.0, fpx.y) : 1.0) : bh;
+    float barShade = (muntin > 0.5 && muntin < 4.5) || muntin > 5.5 ? 1.0 - 0.22 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
+    float recessShade = headShade * jambShade * barShade;
+    float fTop = smoothstep(0.0, max(1.6 * iyd, 1.0), r.w - p.y);
+    float fBot = 1.0 - smoothstep(0.0, max(1.3 * iyd, 1.0), p.y - r.z);
+    vec3 fc = min(frame.rgb * (mix(0.86, 1.0, fTop) + 0.04 * fBot), vec3(1.0));` : ""}
+    // The glazing gradient down the opening, then the atlas's calm lift of dark texels (paintLookAtlas.ts).
+${glassView ? `    // Glass with a view: the glass is black here; its share goes to cityGlassK, the offset to its window's centre to cityGlassOff.
+    vec3 gc = vec3(0.0);
+    if ((glass > 0.0 || (band && outer > 0.0)) && wk > 0.0) { cityGlassOff = vec4((vec2(0.5 * (px0 + px1), 0.5 * (py0 + py1)) - p) / cell, 0.5 * vec2(px1 - px0, py1 - py0) / cell); cityGlassPx = (px1 - px0) / fpx.x; cityGlassMuntin = muntin; cityGlassIdx = float(i); }` : `    float g = clamp((top - p.y) / max(h, 1e-3), 0.0, 1.0);
+    vec3 gc = g < 0.55 ? mix(${hexV3(GLASS_STOPS[0])}, ${hexV3(GLASS_STOPS[1])}, g / 0.55) : mix(${hexV3(GLASS_STOPS[1])}, ${hexV3(GLASS_STOPS[2])}, (g - 0.55) / 0.45);
+    float lum = (gc.r + gc.g + gc.b) / 3.0;
+    if (lum < ${(90 / 255).toFixed(5)}) gc += (vec3(${(150 / 255).toFixed(5)}) - gc) * lift * (1.0 - lum / ${(90 / 255).toFixed(5)});
+    gc = min(gc * glassGain, vec3(1.0))${recess ? " * recessShade" : ""};`}
+    if (band) {
+      // The glass takes the faded bars' mean; the drawn ring is frame over that glass at contrast k.
+      vec3 gm = mix(gc, ${fc}, clamp(barMean, 0.0, 1.0));
+      float mf = frame.a * clamp(barMean, 0.0, 1.0);
+      c = mix(c, mix(gm, ${fc}, k), outer * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, k)), outer * wk);${glassView ? `
+      cityGlassK = mix(cityGlassK, (1.0 - clamp(barMean, 0.0, 1.0)) * (1.0 - k), outer * wk);` : ""}
+      c = mix(c, mix(gm, ${fc}, bars), pane * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, bars)), pane * wk);${glassView ? `
+      cityGlassK = mix(cityGlassK, (1.0 - clamp(barMean, 0.0, 1.0)) * (1.0 - bars), pane * wk);` : ""}
+      continue;
+    }
+    c = mix(c, ${fc}, outer * wk); m = mix(m, vec2(0.0, frame.a), outer * wk);${glassView ? `
+    cityGlassK *= 1.0 - outer * wk;` : ""}
+    c = mix(c, gc, glass * wk); m = mix(m, vec2(0.0), glass * wk);${glassView ? `
+    cityGlassK = mix(cityGlassK, ${recess ? "recessShade" : "1.0"}, glass * wk);` : ""}
+  }
+}
+#endif`
+    );
+  }
+
+  // src/canalRecall/look/wallSurface.ts
+  var WALL_SURFACE_DEFAULT = true;
+  function wallSurfaceOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("wallSurface");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallWallSurface === "boolean") return g3.__canalRecallWallSurface;
+      const e = search === void 0 ? g3.process?.env?.WALL_SURFACE : void 0;
+      return e === void 0 || e === "" ? WALL_SURFACE_DEFAULT : e !== "0";
+    } catch {
+      return WALL_SURFACE_DEFAULT;
+    }
+  }
+  function wallSurfaceStrength(search) {
+    try {
+      const q2 = search ?? globalThis.location?.search;
+      const v = q2 ? Number(new URLSearchParams(q2).get("wallSurface")) : NaN;
+      return Number.isFinite(v) && v > 0 ? Math.min(8, v) : 1;
+    } catch {
+      return 1;
+    }
+  }
+
+  // src/canalRecall/look/stoneAccents.ts
+  var STONE_ACCENTS_DEFAULT = false;
+  function stoneAccentsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("stoneAccents");
+        if (v !== null && v !== "") return v !== "0" && v !== "false" && v !== "off";
+      }
+      if (search === void 0 && typeof g3.__canalRecallStoneAccents === "boolean") return g3.__canalRecallStoneAccents;
+      const e = search === void 0 ? g3.process?.env?.STONE_ACCENTS : void 0;
+      return e === void 0 || e === "" ? STONE_ACCENTS_DEFAULT : e !== "0";
+    } catch {
+      return STONE_ACCENTS_DEFAULT;
+    }
+  }
+  var STONE_ACCENT = { white: "#e8e7e3", grey: "#c2c2bd" };
+  var CELL_STONE = {
+    "#e6dbc3": STONE_ACCENT.white,
+    // Painter.stone: c19 string course and sill band, canal floor line, raised base, treads
+    "#eee9de": STONE_ACCENT.white,
+    // pale masonry blocks beside a window, raised-pilaster courses
+    "#e9e4d8": STONE_ACCENT.white,
+    // c19 white stone segmental / flat head
+    "#f1ede4": STONE_ACCENT.white,
+    // keystone
+    "#cfc8b8": STONE_ACCENT.grey,
+    // lintel and sill slabs (windowAt `stone`)
+    "#ddd6c6": STONE_ACCENT.grey,
+    // the thin stone sill under a c19 head
+    "#c9c1ae": STONE_ACCENT.grey
+    // school pale stone band at the floor line
+  };
+
+  // src/canalRecall/look/doorRecess.ts
+  var DOOR_RECESS_DEFAULT = true;
+  function doorRecessOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("doorRecess");
+        if (v !== null && v !== "") return v !== "0" && v !== "false" && v !== "off";
+      }
+      if (search === void 0 && typeof g3.__canalRecallDoorRecess === "boolean") return g3.__canalRecallDoorRecess;
+      const e = search === void 0 ? g3.process?.env?.DOOR_RECESS : void 0;
+      return e === void 0 || e === "" ? DOOR_RECESS_DEFAULT : e !== "0";
+    } catch {
+      return DOOR_RECESS_DEFAULT;
+    }
+  }
+
   // src/canalRecall/bayTextures.ts
   var BAY_PX = 520;
   var STOREY_PX = 310;
   var GROUND_PX = 340;
   var SHOP_KINDS = ["groundShop", "shopCafe", "shopWindow", "shopBar", "shopDeli", "shopFlorist", "shopBike"];
+  var WINDOW_RECESS2 = windowRecessOn();
+  var DOOR_RECESS = doorRecessOn();
+  var WALL_SURFACE = wallSurfaceOn();
+  var WALL_SURFACE_K = WALL_SURFACE ? wallSurfaceStrength() : 1;
+  var STONE_CELLS = stoneAccentsOn();
+  var C19_HEAD = { archRise: 0.12, archRing: 0.11, archOver: 0.5, brickFlatH: 16, brickFlatOver: 6, stoneFlatH: 18, stoneFlatOver: 8, sillH: 6, sillOver: 5, keyW: 0.09 };
   function canalGroundGeometry(v) {
     const axes2 = Array.from({ length: v.windows }, (_, i) => (i + 0.5) / v.windows);
     return { axes: axes2, width: 0.66 / v.windows, sill: v.groundAssembly === "tall-side-entry" ? 0.14 : 0.06, head: 0.91, doorAxis: axes2[axes2.length - 1] };
   }
   function bayDoorGeometry(v) {
-    const quiet = v.trimDensity === "restrained";
+    const quiet = v.trimDensity === "restrained" && !v.head;
     if (v.door === "portiek-pair") return { x: 30, width: 200, height: 236, bottom: 24, fanlight: false };
     if (v.groundAssembly) {
       const row = canalGroundGeometry(v);
@@ -7692,17 +8454,25 @@
     return { x: BAY_PX * 0.14, width: quiet ? 98 : 118, height: quiet ? 214 : 226, bottom: 24, fanlight: !quiet };
   }
   function bayDoorWindowGeometry(v, look = "photo") {
-    const quiet = v.trimDensity === "restrained";
+    const quiet = v.trimDensity === "restrained" && !v.head;
     if (v.groundAssembly) {
       const row = canalGroundGeometry(v);
       return { axis: row.axes[0], width: BAY_PX * row.width, y: GROUND_PX * (1 - row.head), height: GROUND_PX * (row.head - row.sill) };
     }
     if (v.entranceAssembly === "raised-plain") return { axis: 0.335, width: BAY_PX * 0.205, y: 78, height: 166 };
     if (v.entranceAssembly === "raised-pilaster") return { axis: 0.68, width: BAY_PX * 0.205, y: 78, height: 166 };
-    if (quiet) return { axis: 0.66, width: v.family === "punched" ? 160 : 170, y: 88, height: 166 };
+    if (quiet || v.head) return { axis: 0.66, width: v.family === "punched" ? 160 : 170, y: 88, height: 166 };
     const g3 = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look);
     return { axis: 0.64, ...g3 };
   }
+  var PAIR_WIDE = 0.62;
+  var PAIR_GAP = 0.12;
+  function pairLayout(w, ww) {
+    const wide = 2 * ww * PAIR_WIDE, narrow = 2 * ww - wide, gap = w * PAIR_GAP, x0 = (w - wide - gap - narrow) / 2;
+    return [{ x: x0, w: wide, sash: "transom" }, { x: x0 + wide + gap, w: narrow, sash: "plain" }];
+  }
+  var GROUND_WIDE = 0.8;
+  var groundWideOf = (w) => ({ x: w * (1 - GROUND_WIDE) / 2, w: w * GROUND_WIDE });
   function bayWindowGeometry(v, y, h, look) {
     const width = v.openingOccupancy !== void 0 ? BAY_PX * v.openingOccupancy / v.windows : (v.windows === 1 ? 150 : v.windows === 2 ? 112 : 82) * (v.proportions === "wide" ? 1.35 : v.proportions === "balanced" ? 1.12 : 1);
     const height = v.openingHeight !== void 0 ? Math.min((y === 70 || y === 76 ? GROUND_PX : STOREY_PX) * v.openingHeight, h * 1.18) : h * (v.proportions === "wide" ? 0.76 : v.proportions === "balanced" ? 0.88 : 1);
@@ -8648,6 +9418,33 @@
     return set;
   }
 
+  // src/canalRecall/look/postwar-run-finish.json
+  var postwar_run_finish_default = { "258074": "p908e8c", "550641": "b4f3e39", "101gs9d": "b482c28", "102cqz2": "b836b64", "103zas5": "b815e4f", "104ehpc": "b765745", "10510df": "b644a3b", "1065n8v": "b3b2f2b", "10731h0": "bac8976", "108ojfp": "p747474", "10b20y9": "pddd8d6", "10c4cve": "b8e6f5d", "10dwygd": "p757675", "10farg": "b372824", "10g58xu": "b8d6c59", "10hb62t": "b6a443f", "10hid1u": "p737476", "10ixar4": "b382b28", "10j5cjc": "b493935", "10ltyoy": "pb4b6b9", "10mof6": "b4e3526", "10nkj7u": "p6b6d6e", "10o9hmy": "bc6774e", "10okxlf": "p767776", "10q4umt": "pe3e0df", "10seva3": "b695b57", "10u4ebw": "b7d5d4b", "10v7i15": "b665854", "10v9nbh": "p868784", "10xtzju": "b5a3f33", "10ybjcr": "pe8e8e8", "10ykjae": "b3c2921", "10z9iof": "b5f524e", "110sqfd": "p6a6c6f", "1126ujs": "b563430", "112vgki": "pe6e8ec", "115xj41": "pe0ddd5", "116qchr": "b60514c", "116v1dt": "b896457", "1178ybi": "b5a3c2d", "117ux1x": "b53332e", "11a3wdy": "b9d7b68", "11e3lpu": "p878785", "11h0yx3": "b5c4842", "11hpywc": "pe2d8d3", "11ici67": "p90999b", "11ihqy3": "p938f8b", "11ixdpf": "b463632", "11khxzp": "b584a47", "11lh9mh": "b392c29", "11p9gm1": "p696c70", "11rvy4q": "b5a4a45", "11sgnfm": "p5e6264", "11tj7qf": "b67413c", "11vjb0z": "b4d403c", "11w5nmp": "b492f2a", "11xs6ew": "pe6dcd5", "122i0k3": "peae7ed", "123mibt": "b46312b", "12460ln": "b3c2f2c", "125gh0f": "b785947", "126ixr2": "bae8978", "126uwwy": "b31211c", "12a6s60": "b3c302c", "12cegr3": "b9f7d6a", "12e2gsn": "b584b47", "12ecm9x": "p818181", "12ejwkl": "p767675", "12etwe7": "p716f6a", "12f9bip": "b7f695f", "12isb": "pe6dbd0", "12jl89p": "pe2dfd3", "12jsonv": "b554541", "12lsxis": "b3b2b26", "12mdtdo": "pb2b2b2", "12nk140": "b644d48", "12oqcl7": "b5e4842", "12p6dka": "pdad8d8", "12r5bl3": "b523729", "12rcf8g": "b67594b", "12sktq0": "b5c3f2e", "12tb0vw": "b3d2f2b", "12u5gsv": "pd8d7d9", "12u5zjy": "p616264", "12ua60m": "b4f302c", "12vnxyk": "b714a44", "12weln8": "b735546", "12wysqn": "b3f332f", "12xffs": "pece8e0", "12zwjej": "b795947", "1302ueh": "b8d6f5e", "135mflj": "p66676b", "135qqk5": "pe1dad3", "13706ye": "b493c38", "13a6tlj": "p6f7073", "13auf1t": "b6b463f", "13c1oth": "pe9e8e6", "13fn5ci": "b7e5651", "13ilohz": "b6d5f5b", "13km6nc": "b866253", "13kzr5s": "b7c5c4a", "13o8z3j": "b482b28", "13okuhf": "p7b7d7f", "13p8eoc": "b644038", "13r6jts": "p939391", "13s6s9g": "b8a6459", "13vqg3u": "pe9e8e7", "13vxqpg": "b6b443f", "13wekja": "p878b8e", "13x4tfk": "b55352e", "140gmhd": "p76797c", "141j43i": "b5b4d49", "141tfep": "b8f6e5c", "141zxbo": "pc5b5a3", "1426dyf": "ba58270", "142m7sr": "b5a4642", "1432nc1": "b656667", "143otcb": "b755245", "148gq19": "b432f29", "148so7": "b805c4f", "14bw6ln": "b7d6963", "14cn2p4": "b4d3426", "14du7si": "p6a6b6a", "14ff2xv": "p8a8f91", "14gmgyb": "b493c38", "14gtc4z": "b997764", "14ntthh": "b422c20", "14on0b4": "b79554a", "14qark4": "b3e2a1f", "14uv0z8": "p818181", "14vlfrl": "b6e5f5c", "14vn5nq": "p979394", "14wdd38": "pa7998d", "14x2afw": "b543d37", "14zcea7": "b68423d", "1502gha": "p838488", "1526zke": "p7c7c7b", "1566uxc": "b3f332f", "157x14": "b967462", "157ycw7": "bad8976", "158qhs0": "b7a7e82", "15ail3j": "pd8ecef", "15bjfqr": "b886059", "15brrnp": "p5c6063", "15bt8si": "pa2a7ab", "15ciork": "b886059", "15e0816": "b81614e", "15gbalf": "b856253", "15ilctr": "b614636", "15kh68c": "b55413b", "15l3be4": "b7d5d4b", "15n6q3z": "b70513f", "15pf9dk": "p787978", "15pi8dg": "b946a65", "15r3ezu": "bb1877d", "15sf2cc": "b432e27", "15sqf8e": "b3f332f", "15t1et2": "pe7e8e8", "15t81v5": "b3c251f", "15u4f26": "b674c46", "15uznuw": "b493c39", "15wl77c": "b41322d", "15wtgmr": "p757578", "15xisod": "b5d3e3a", "15xuueg": "b82624f", "160bfdc": "b704d49", "162paux": "b503f39", "163aden": "pc6b7a3", "163cp3p": "b433633", "163q2y5": "b5b4a46", "1663dfa": "pe2d9d3", "1671shr": "p9b9d9b", "167nvay": "b594b47", "16brfnb": "b473733", "16c5cb0": "p8c8b8a", "16c6ctz": "b38251b", "16d7993": "b50312d", "16e0gy5": "b6f615d", "16f6y5f": "b50332b", "16fcpb6": "b3d302c", "16g2z49": "pe7e8eb", "16h5j6w": "b705448", "16mr72o": "b5b3e35", "16nf1zm": "b533829", "16nlnw0": "p898888", "16ty84k": "b69554f", "16uia7e": "b9a706a", "16v77ka": "b755146", "16xc3xt": "b4c3b34", "16xz2h5": "b4c3e3b", "16y1qki": "b73615c", "16yffos": "b452a26", "16zq8s9": "b78524a", "170mrh7": "b352925", "171t96c": "ba5aaad", "17304mf": "pe8e8e8", "1734xnf": "b4f3c37", "175v3cu": "p6a6f72", "176tqj5": "b776661", "179gnlk": "b6b4b3c", "17c1tjz": "b4a3d39", "17c90no": "b6b4642", "17d1duf": "b3f2a1e", "17dzeo7": "p97918e", "17frjwk": "b3b2b27", "17jg9aj": "b5d3934", "17jidne": "pd6d8db", "17jt36p": "b51433f", "17k9yxs": "pa3a09d", "17lyrk8": "b362720", "17o9l61": "b413430", "17qbujp": "pbdb5b0", "17r17q7": "p898a8b", "17rk2nw": "p9a9899", "17sqf0q": "b5c3834", "17szg8l": "pe9e8e2", "17t7ka2": "ba0877a", "17uwzhi": "b3b2c28", "17x237b": "b4a3b36", "1820r3z": "b4f423e", "182ldog": "b4e3d38", "183ick7": "b9c847e", "187oh0x": "b6b5447", "18ckzdf": "b563a2b", "18df2dg": "b8a6956", "18g244i": "pa6aaad", "18j6okk": "b68504a", "18lffce": "b734d46", "18lr4wc": "b4a3631", "18m6vtm": "pa4a4a3", "18nvxvm": "b846f69", "18ok836": "b7e5651", "18okdn1": "b72605b", "18rcwfo": "b69433e", "18vi6jc": "b453733", "18y7zen": "peee3df", "195bh8d": "peee5d5", "195emqc": "pdcded7", "195z5vv": "b694b47", "197q27": "b6b4d49", "198midg": "p7b7d80", "199ubbf": "p666667", "19ars4n": "b594b47", "19bsg9d": "b78625c", "19cc1az": "paeaaa6", "19cruzi": "b4f332f", "19cvr1e": "p777878", "19d6488": "p6a6b6b", "19dxmjh": "pbdb4a8", "19j1wn9": "b967262", "19jdun9": "p8e8d8d", "19ndq3q": "b9e7c69", "19ono5o": "p777879", "19pdu4a": "b6b5954", "19pyd9t": "b514440", "19qf2rl": "p777c7e", "19rwcdz": "pe8e8e4", "19sr1uc": "pdedbd6", "19uw58w": "b745c4f", "19vl3o0": "b442925", "19ywmh4": "pbdbfbe", "19ztjuy": "pe1ddd5", "1a0t6e2": "b926963", "1a2tt1a": "b37251b", "1a775z6": "b4c3e39", "1a77xyg": "b493c38", "1a7q8ho": "b6b493c", "1a7y23a": "pa7a7ad", "1abwcx6": "p66676a", "1acteq9": "p5e6266", "1ad24wa": "b7b544e", "1adbdtw": "b56362e", "1adndg0": "pe9e8e2", "1ae09xu": "b92736b", "1aeux39": "b312117", "1aevcmu": "b755644", "1ai4oc2": "b704c42", "1ajvxwg": "bac8976", "1ali6x6": "b453834", "1am8r2g": "b493c38", "1amhfxz": "b685650", "1amt0f8": "b5a3d2c", "1aouis8": "pdfdad6", "1ap93gi": "b3e2e26", "1ar9iv3": "p6d6f6e", "1ask1gp": "bb1877d", "1aw8crf": "p727275", "1awmcba": "peae5e3", "1axmkty": "b7f5751", "1ay1aa0": "b765345", "1ay3ur4": "b6c5750", "1aywdl7": "pe0e2e2", "1aywqgf": "pd4d0c9", "1b0mha": "b68423d", "1b6lq3i": "p79797a", "1b6s7t6": "pdfd8e2", "1b7pc0w": "b70534a", "1b98voz": "b584339", "1b9iftc": "bac8976", "1b9vs03": "b92715e", "1bb6cqc": "b523935", "1bcxm9i": "b776965", "1bg4ene": "pe0dad4", "1bg7k5d": "p7a7a7c", "1bhbxe9": "b9f7a6a", "1bhcy3r": "b594338", "1bi3252": "b372723", "1biw2rw": "b6e5951", "1bloceh": "b78615a", "1bmshxu": "pe4dcd2", "1bn0dgg": "b5c4944", "1bn8wor": "b583631", "1bnx6sc": "pecd7cc", "1bo5xz2": "p797979", "1bocm8": "b493833", "1bovlg3": "b957c74", "1bpe140": "b473a36", "1bq40cd": "p6f7375", "1bqabcb": "pd6d7db", "1brcjsq": "b72625e", "1bs2nu1": "b3b2823", "1bw7kk8": "b372b28", "1bwdsxd": "bb2867f", "1bwoy4u": "p7c8284", "1bzwk68": "b4a3224", "1c02rdx": "b40302c", "1c09x1a": "p787879", "1c2bpwy": "pb0a39d", "1c37orw": "b392d29", "1c6q6h": "p969594", "1cbfwd6": "pdad4d5", "1cctgde": "b7d5c4b", "1cf63n0": "b544643", "1cf80ej": "b413531", "1ci5f56": "b998073", "1clw7bo": "b9f7a6c", "1cngqsv": "b65504a", "1cnqmyz": "pe2e1df", "1cr3bh6": "b583531", "1crvlk8": "b63534f", "1cs4cqy": "pdddbd7", "1csfx3a": "b805a51", "1ct11ow": "paeaca8", "1ct6fqp": "b70615c", "1ctxkeo": "b735953", "1cwmcre": "b635551", "1cy6iie": "b725242", "1d05gcn": "p737373", "1d16x5m": "b5f4841", "1d1a2nl": "b54332f", "1d23yfx": "b6e4f3e", "1d2a8me": "p7b7a79", "1d5ac9": "b6e4f3e", "1d7gne9": "p9d9695", "1d8525e": "b825b52", "1d8cygf": "b765146", "1d8n191": "p707173", "1dbpfpe": "pe7e8eb", "1dct7lx": "b6d4641", "1dcv9jd": "b5b413e", "1ddhhpi": "b715d57", "1de6hrl": "p888886", "1de7xi5": "pe9e1d9", "1dfpb2n": "b38231c", "1dhekw5": "p7d7d7d", "1dhj3yz": "p96979d", "1dinkp6": "ba47973", "1djlk9a": "b6d5d58", "1dl9a1j": "b7a534c", "1dlcfji": "pa1a5a8", "1dmjmhw": "p868787", "1dmoafh": "b5f514d", "1dnqjrd": "p6f6f71", "1dpcjnx": "b3b2923", "1dr9fxw": "p656668", "1drt06s": "b5a3833", "1dshvlu": "b79615a", "1dsm8mz": "pb08981", "1dv225x": "pd8dada", "1dxgi4g": "bab9792", "1dxp42q": "pdbd9d7", "1dxridv": "b3d312d", "1dyc05h": "b7b6761", "1e4f9sd": "b6a5650", "1e5jmyj": "p8e8f8e", "1e77s1o": "b916d5d", "1e9wpo5": "pe8e8e5", "1eam7aw": "p858585", "1ebf265": "b625450", "1ebte9a": "pbab7b3", "1ebxb1i": "pe7e3d8", "1eclg0x": "b9c8071", "1ecojv7": "b765c57", "1ecwdth": "b875f59", "1edj44r": "ba78a84", "1edkdc7": "b6f5b56", "1edlg9a": "p878a8a", "1ef7b5x": "b342825", "1egadr5": "b513935", "1eha21q": "p72787a", "1eil44s": "b6c4a45", "1ejtyhl": "b7d5d4b", "1ek1u9q": "p656b6b", "1ekinhw": "b30201b", "1ekyujc": "b322521", "1elrt9p": "b563f3a", "1eml1pw": "b81614f", "1epwaaz": "b79514c", "1eqj52k": "p7c7d7e", "1eqzpd7": "b715e59", "1esefyw": "pe0ded5", "1esjxiv": "p616365", "1esk072": "b4c3f3b", "1esz4sw": "b3c302c", "1eudasy": "pe5d4d1", "1evd9tz": "b8b625c", "1ex6vfc": "pebdfcd", "1ezenhf": "b4a3d39", "1ezig1g": "pd3d4cf", "1f2zswe": "p707478", "1f4l0dt": "b856756", "1f5c71z": "p5d5f5e", "1f63ps6": "pe9e8e3", "1f7psfk": "b664f4a", "1f9i1qf": "pddded9", "1faf6yj": "b594b47", "1faxgxn": "p878887", "1fd7vko": "b6b5651", "1fdi5wb": "peae8dc", "1ffhu6w": "pe5dad1", "1fg4kk1": "pd0c4c8", "1fj8nvk": "baf8879", "1fjduvd": "b704f49", "1flhtc4": "b594b48", "1flym7t": "b75615a", "1fmcflu": "b4a3d39", "1fpljet": "b776864", "1fpszbr": "b79524c", "1fsxga4": "b413431", "1ft0ls3": "b493c38", "1fvgl1": "b967461", "1fvt747": "pe7e8eb", "1fx9wto": "b4e403b", "1fxzumm": "b3f2622", "1fyjevi": "bb28680", "1g1g8o8": "pe4e9ec", "1g2yvpp": "pe0e0d4", "1g4wa0k": "b6f7476", "1g6bq6f": "b604e48", "1g8fuo6": "pdad8d8", "1g93c85": "p8f8f8e", "1ga4wc1": "b765345", "1geh23v": "p5d5f5f", "1gf7r3f": "b815953", "1ggpek9": "b342824", "1ggt9dm": "pe5d9d1", "1gjtdb1": "pe6e8ec", "1gk4i10": "b694d42", "1gl0uly": "b634642", "1gpgvak": "b926c5f", "1gpk0sj": "b634736", "1gqaudq": "b3c302d", "1gqe32c": "bb0877c", "1gv29zs": "pe4e9ec", "1gxve0w": "pc8c9c5", "1h0fvzo": "p5d6263", "1h0iivh": "p6b6d6f", "1h2my99": "b79564c", "1h2yzt3": "pebe4dd", "1h31j2b": "b6f4944", "1h3jjvo": "pebe7eb", "1h43pey": "p787e80", "1h6iaxw": "bb0887b", "1hbfvff": "b5b4d49", "1hbxnok": "peed4c0", "1hc8ihb": "bafb4b7", "1hilh08": "b58372f", "1hjnj4x": "b52392b", "1hqxtmw": "b9d7b68", "1hr3yz0": "bab8a77", "1hsgjpj": "pd3e1df", "1hughyd": "b43332f", "1hwf7jm": "b533d30", "1hws2c4": "b7d6457", "1hwylig": "b644138", "1i05hgv": "p626367", "1i2kf0l": "pe6e8eb", "1i3e0cu": "p797a7b", "1i40593": "b6a524b", "1i4fgrc": "pe1eaec", "1i5dy13": "ba1796e", "1i5hcxf": "b453834", "1i5ltps": "pd8d9da", "1i8ygrs": "b6e524c", "1i9a3pc": "b372824", "1i9jrj8": "pb0a89f", "1i9lf29": "b5b3833", "1ia3uq6": "b926862", "1ia9i6u": "b5c473d", "1iax10u": "b6a463c", "1icej3d": "p707272", "1iefpcb": "p878b8e", "1ifs79z": "b442c21", "1ihvqyh": "b70625e", "1ins8wr": "b7c594a", "1inzcn1": "p808688", "1ipdn3c": "pa8a6a1", "1j1uycf": "pe9d6ce", "1j4d00s": "b856053", "1j5b28k": "b59433d", "1j8wu93": "p7d7d7c", "1j9q79": "p696868", "1jawijg": "b4a2f27", "1jctdvz": "b473b37", "1jd68dr": "p828282", "1jdl5n9": "b815c51", "1jdrh45": "pdfdbd5", "1je9q9i": "b766864", "1jevfsq": "p959699", "1jfgkec": "p7e8386", "1jgqr26": "b6c564f", "1jgs5v4": "b736561", "1jhg1q9": "b70584e", "1jieq70": "pe0d9d4", "1jifmlx": "b7b5f54", "1jizlg1": "b75584c", "1jkrhpb": "b4c3c37", "1jl13t1": "b80706c", "1jlqg0m": "b3d312d", "1jmlu23": "b90776a", "1jo623o": "p5d6266", "1joa5th": "b493c39", "1jquinv": "p64666a", "1jraz4g": "pe6e8eb", "1jrn24h": "b946b63", "1jtct7i": "b704e49", "1jv8oh4": "b695954", "1jvt77k": "pd4e6e8", "1jvtrfc": "b5c3833", "1jwb6b7": "b877066", "1jy9cx8": "pe6d8d0", "1jz6s3b": "b785349", "1k08zr8": "b412925", "1k15uhb": "peae9d9", "1k3zk7z": "pb8b2b3", "1k43wfn": "b6c483f", "1k52mty": "b806b65", "1k6v6ex": "peee5d9", "1k6xzh5": "b7f5e4d", "1k8506a": "b906f5c", "1k96ka6": "ba87e75", "1kac1fw": "b5a4c48", "1kawvjs": "b564945", "1kb66q7": "b503a30", "1kbazr7": "b513b35", "1kbg5ac": "b38261b", "1kei5e": "b372824", "1kepupj": "p777778", "1khf342": "b8d7a75", "1khpvw1": "b463834", "1khu8x6": "b7a5a4b", "1khyhn6": "bae8979", "1kk309c": "bac8976", "1kkbn4v": "bb1877d", "1kkho41": "p717275", "1kktakc": "pd8d9da", "1knauy5": "ba17670", "1korllu": "pdaeaed", "1kouj0b": "p727579", "1kp2sfq": "b66524d", "1kp98zj": "p686a6c", "1kqudsv": "b564642", "1krr90i": "p848485", "1krtum5": "b6b4e42", "1kt5ro4": "be98f60", "1ktxou1": "p666768", "1kuayc4": "pe9e8e4", "1kusxfr": "b9b7a66", "1kvgcai": "pdeded6", "1kvs7yi": "pe5d8d3", "1kxl05h": "b57382d", "1kxm6p9": "pd7d4d0", "1l028gq": "b332723", "1l1ysk0": "b56423d", "1l34wj1": "b544643", "1l35r33": "p74767a", "1l3xaj0": "p727272", "1l4c0ab": "pd1dee0", "1l5cyc3": "p979696", "1l7pmvy": "b6e4b3e", "1l911lu": "pdbdad8", "1leodia": "pdfd8d5", "1les4tp": "p646869", "1levabo": "b51403b", "1lfuj4p": "b4f302c", "1lhcl93": "p6c6c6d", "1lhw7k9": "b80675d", "1lj0nat": "pebd4cd", "1llk2kj": "b836859", "1lltm4l": "b54392f", "1lm9f9j": "ba98773", "1lp6m54": "b9e7969", "1lqf9fa": "b875f58", "1lr2pd6": "b493b38", "1ltjhp8": "b31221e", "1ltntpc": "b644c3f", "1lty7h8": "b2e221f", "1lv4xpz": "b483229", "1lv5t4h": "b63423d", "1lw6ks1": "b786a66", "1ly2vyo": "p696b6c", "1lz8lx1": "p82817f", "1m1atu1": "b342521", "1m3ehvp": "b503729", "1m4byaw": "pe9e9df", "1m55etg": "pe0eaed", "1m60ctv": "b392d29", "1m6asm6": "b786058", "1mc8p6a": "b331e1c", "1mcjaqr": "b674538", "1men1es": "p727474", "1mevl49": "p939393", "1mkwd5": "p74787a", "1mm5uv2": "b5d4d48", "1mnx0k5": "b432b22", "1momp1v": "b402a20", "1msgm9": "p6f7171", "1mwmbv": "b714a45", "1mwvubg": "b878b8c", "1mxvxs5": "b7b5e52", "1mym8sq": "b685a56", "1mzxhfn": "b473a36", "1n110eo": "p7d7d7e", "1n2ujti": "b5e3d36", "1n3cveh": "b44342f", "1n3vasi": "b856552", "1n6te1c": "pe6dcd1", "1n6wyuc": "b45322d", "1n8379k": "pbfc1c2", "1n8ad2s": "p969697", "1n91lwh": "p7c7c7b", "1naj0oj": "b3a2e2a", "1nb3emh": "b593632", "1nbz0sc": "pa29c98", "1ndkub2": "b6c4641", "1nh1yvf": "paba49e", "1ni9yrr": "pb2a8a2", "1nj6ksa": "b4c3f3b", "1nj6mqe": "pe3e9ec", "1nl65tf": "peee6dd", "1nmtr7g": "pa09b96", "1nmwwpf": "b845f52", "1nn6pr6": "b987664", "1nn9dku": "b4f423e", "1nofms2": "b695955", "1ntsogb": "b564642", "1ntvtya": "b3c302d", "1ntyzg9": "b3a2e2a", "1nx6bg5": "b886655", "1nx7rez": "b846c5f", "1nxtamm": "pece4e0", "1nzf3lz": "b614332", "1o33khd": "p797875", "1o3vw7j": "pf2e6ca", "1o58ul3": "p747373", "1o6w43d": "b916f5d", "1o70pvo": "b977065", "1o9husx": "b6e534f", "1oakpi9": "p7e7e7f", "1oblwjy": "p626364", "1obwt5m": "b927567", "1obxs7y": "b4a3630", "1ocbxcn": "pe9e8e2", "1ocvuf3": "p858688", "1oed3bz": "be5e8ec", "1of1ted": "b503c36", "1of8zws": "p8d8e89", "1ofmv83": "b9a756f", "1oh9igv": "pefe1cb", "1oha4aw": "b5d3834", "1oibad0": "b815d54", "1okzffh": "b5b4038", "1omitw8": "b998a85", "1op1csp": "p818080", "1op8llr": "b766560", "1opb7h0": "pe9d9ce", "1opzdji": "b4f3f3a", "1oqhf9y": "b7c564c", "1oqlfwa": "b534642", "1or8a11": "b573e33", "1ou6xfp": "ba18c86", "1ouw7o8": "b5d3b37", "1oxige6": "b8c7467", "1oxxe85": "b442e22", "1oy1xzj": "b5d4f4b", "1oy2orj": "b8e6d66", "1oyrv3d": "b5d4d48", "1oz1fav": "b73514a", "1ozwdmu": "pdfdbd5", "1p0h28l": "b61534f", "1p140lc": "b6b443f", "1p1jphj": "b866055", "1p1n8o1": "pdbdbd8", "1p1sf65": "b725341", "1p3crgo": "b6a4a3e", "1p3p97i": "b81675a", "1p4iro6": "b4c332b", "1p5g2gg": "pa59a96", "1p5yrqi": "b825a54", "1p6ljpz": "b4b342e", "1p77qax": "b754e49", "1p7sizt": "b3f322e", "1pboena": "p898a8a", "1phz58q": "pe6e8ea", "1pi15dh": "b77524c", "1pial3": "p626264", "1pk1c4e": "b534541", "1pkbydt": "bac8976", "1pkfwj7": "pbcbfc4", "1pluf8u": "b47342e", "1plx8r2": "p7e7f83", "1pmck6t": "b574945", "1pn8tcn": "b6a453e", "1pnhb9x": "p727479", "1pnj0rr": "b9e8273", "1pnz9vv": "b362926", "1pohz24": "b7e8285", "1pol4k3": "b4e413d", "1pp2t60": "b2f201c", "1ppxd1e": "baa8774", "1pqk2se": "p676d71", "1prrd4": "p727475", "1prrqdr": "b463936", "1ps8nxk": "peddacc", "1pvlo2f": "b70524e", "1pxwg5h": "pe1d7d3", "1q131z5": "pdfdfd6", "1q33m4i": "b564641", "1q621bv": "b6f5d57", "1q6axsw": "b453430", "1q8mx07": "b4b3630", "1qbqxrp": "b4e413d", "1qc33yd": "p7f8184", "1qd67rl": "b5c4c47", "1qf5w6v": "b766864", "1qf9vtn": "pefd8c9", "1qff23f": "b2d211e", "1qfkvgd": "b583731", "1qigs51": "pecd4cc", "1qjxr9p": "b2e211d", "1qnk4iw": "bac8976", "1qryufi": "b926863", "1qu4jy1": "pe1e0d4", "1qx1r48": "b4f423e", "1qybvf3": "b69433e", "1qyvasy": "b5b403c", "1qz937l": "b81614e", "1qzxdb6": "b4a3d39", "1r3aalq": "pe7e8eb", "1r6l20e": "p878a8d", "1r6v1t9": "pbfb9b4", "1r7m4fo": "b8c6b59", "1rd82xi": "b3f322f", "1rdc1df": "peddfdd", "1rfqyvd": "b7d6f6b", "1rhwrbi": "b554844", "1rkjm7p": "b3b281d", "1rllf12": "b9f766d", "1rmi1x6": "b52332b", "1rpqd5f": "b785349", "1rq3g62": "b392621", "1rqxep6": "b724b45", "1rr3a7": "b5c3934", "1rrijas": "b4a2e2a", "1rsojaa": "p8d989a", "1rt7wai": "b492c28", "1rtf8hh": "b5f433e", "1rtryrn": "b927463", "1rtxsb5": "b8a7670", "1rv3fe8": "p747678", "1rvlko": "b6f5852", "1rwbgij": "b55392a", "1rydhnc": "b89605b", "1rysjk": "p908c8c", "1rz3r8n": "b805752", "1s0x0e5": "b674843", "1s1yb9h": "b3d312d", "1s2x7cr": "baf8878", "1s4724t": "b9d7968", "1s53137": "p666767", "1s81464": "b68433b", "1sbbulo": "p737575", "1sbhaxp": "pe9d3ce", "1sbk20m": "b493c38", "1scs8d2": "b786965", "1scvlik": "pe7e8eb", "1sdo0nm": "b876654", "1sfwsxp": "b2d211e", "1sh05ts": "b614c46", "1shvkqx": "b4d3128", "1siwbpx": "b5f524e", "1skc8j": "b463a36", "1sko4jn": "p737374", "1skyy0a": "p6b6c6e", "1sm3sy6": "b7b5e4e", "1sna4d8": "b4b3f3b", "1snfv3s": "b707376", "1snmwdk": "b473a36", "1snprsg": "b493d39", "1so9f0q": "b684f48", "1sqfxbs": "b443834", "1srr7zz": "b613d37", "1svj9ek": "b3c2f2b", "1svursd": "b392c29", "1sw6xzk": "pe9d5ce", "1sxpdhf": "p818386", "1syag3z": "b5b3931", "1sybhhw": "b583933", "1sz0g3n": "pdee0d6", "1t6fo5b": "p6c6e6d", "1t6inkx": "pe6ddd1", "1t8kmi7": "b423632", "1t94ld2": "b714a45", "1tb6zl2": "b8f9699", "1tbje74": "pe2e2dc", "1tche7": "b5a453d", "1tdrq10": "b7d5e4c", "1texhd5": "pe6e8eb", "1tf0mv4": "b3c2f2c", "1tfa9dk": "pe9dfdc", "1thex8j": "b6a4d41", "1tjiijr": "pc4b2ab", "1tjj4hc": "b3d2b26", "1tl8fnf": "b766864", "1tmdpqr": "b4c3f3b", "1tn8i97": "pc0ada0", "1tneen6": "b715240", "1totxk5": "p908e8c", "1towmwk": "b3a2722", "1tpd0ki": "b423632", "1tq9fhs": "pe6e8e9", "1tqtebw": "p777777", "1trala9": "b4c3f3b", "1ts6buf": "b50423f", "1tukn3m": "b6e4842", "1tvcgqy": "pada5a1", "1twuc6s": "b402d28", "1tyxwa9": "b937971", "1tzyno9": "pddd8d6", "1u0bsyq": "b8c736b", "1u0jwcr": "baa8a7f", "1u0wjfm": "b8e655f", "1uapg7v": "b735551", "1uc00sj": "pe3e2d3", "1uexdol": "b312117", "1uhbu2c": "p757575", "1uix3o7": "b3d2e28", "1ukhcb9": "b4b3e3a", "1ukkht8": "p6e6e71", "1uks7et": "b4a3b36", "1ul81q1": "p656668", "1un2ltx": "ba97f77", "1uojj8v": "b866353", "1up79p3": "pe8e8ea", "1upseap": "b8d6c5a", "1ur2kyj": "pdfdcd5", "1us3hq2": "b5b4842", "1us61e0": "p838280", "1uudab5": "b856553", "1uvcxpe": "pebe8e3", "1uwojnz": "b82655a", "1uwxnyg": "b63514c", "1v199m2": "b543c36", "1v1cf41": "p848586", "1v4ib4n": "b44322d", "1v5ytvg": "pa2adae", "1v68lm1": "pebe9d5", "1v6kzuz": "b483934", "1v7pzjz": "pa9a9ac", "1v85pu1": "b44322c", "1v947fv": "p616568", "1va8ruc": "b896558", "1vc84bu": "pabb2b1", "1vcyi39": "b614332", "1vdrd5": "b443733", "1veejmb": "pe4e2db", "1vfgm0n": "p707070", "1vh7omt": "b493a3a", "1vhqljg": "p686a6c", "1vhuput": "pe2e9ec", "1vhvgv5": "b342723", "1vktwbf": "b9b7966", "1vkxp6q": "p818382", "1vqs6jp": "b4c2e2a", "1vr1dem": "pebe7ee", "1vu41sj": "pc2b3ad", "1vvgpjr": "b775e57", "1vx9u4a": "b372b27", "1vydr09": "b775b55", "1w3jfs6": "b453531", "1w3tk9j": "b755145", "1w43umt": "pc1bfbc", "1w6a2wq": "pe7e8e7", "1w8dcp8": "b865e58", "1wa9ui7": "b976f65", "1wb5te7": "b462f22", "1wb9n7p": "bc48266", "1wbd9l5": "pe8e8e5", "1wbwofp": "peed5c9", "1wbxyg8": "p82817f", "1wd4dx5": "b5c403c", "1wf7efk": "bab8984", "1wg6oyb": "b65493e", "1wglqeh": "b785947", "1wi4b9f": "b6b524d", "1wicye7": "b4d3d38", "1wj0yh0": "p939291", "1wjcjzv": "b483b37", "1wjn3i8": "b43332e", "1wjod25": "b988076", "1wjxmfn": "b3b2a25", "1wkpbbs": "b765c4e", "1wm9zd8": "ba27d6d", "1wmpzts": "b544641", "1wnsrnh": "b5d4943", "1wo0ffx": "pdfeaed", "1wothy7": "b4f3e39", "1wpi9vr": "b5b3833", "1wpy1k9": "p717273", "1wqwf49": "b836052", "1wtbkh2": "b84746f", "1wu7o0": "b73605a", "1ww78i6": "b3e322e", "1wx1tlp": "b6d5954", "1wxi8v3": "b564945", "1wya4qh": "p9a9b9e", "1wyt68t": "b6e605c", "1x467en": "p6f6f70", "1x4cp80": "b8f6d5b", "1x4d6vk": "b7e6861", "1x4ld7r": "pa7a19c", "1x53twv": "pcecbc4", "1x5ze0x": "b463935", "1x870u9": "b654735", "1xanozd": "b72625d", "1xb8tkz": "pe8e8ea", "1xc8900": "b442926", "1xdu8md": "b4e413d", "1xekywq": "b5c4d48", "1xgqrjs": "b66403b", "1xiwux4": "b7b5b49", "1xk53q7": "p636465", "1xkk56d": "b795c4c", "1xlctmn": "b463732", "1xlnfau": "b5e3a35", "1xloug8": "bac8976", "1xoer8g": "pa5acaf", "1xqt7mo": "b65423b", "1xsah92": "b6d5548", "1xsjjqw": "b60524e", "1xu4pf6": "b3a261e", "1xxg13j": "p6c6d6d", "1xxzu4w": "pe8e8e7", "1y0qxa1": "b4a3529", "1y128lk": "p78797a", "1y15rvd": "b7c7d7e", "1y1fp8k": "b705c57", "1y2a2y1": "paaa4a5", "1y2d8g0": "b62524e", "1y5pw4y": "b402c20", "1y8ndsc": "b4c2e2a", "1ybok1e": "b583f36", "1ydwv99": "b7a524d", "1ydzdvy": "pababaa", "1yfmcby": "b997068", "1yh2mlk": "b473a36", "1yj85do": "b674538", "1yjjlmh": "pb1b0b3", "1yjp7ia": "ba28881", "1yk41q2": "p787a7d", "1ykn05o": "b77625c", "1ymcfty": "pe2d5d3", "1yn47zc": "pe7e8e9", "1ynezwl": "b856452", "1ypdzba": "b4c372b", "1ypmi21": "p6d6f71", "1yqi53l": "b583f35", "1yryn7t": "b846963", "1ytwxcx": "b806d68", "1yurmek": "pe8e8e7", "1yv4kya": "b4a3a36", "1yvnrfc": "b473026", "1yw1wqa": "b73635f", "1yxa4o9": "b826a5d", "1zkhu8": "b412724", "20avbx": "b7d6e6a", "20vgk9": "p64686a", "238xl7": "b382c28", "23ll8h": "pe6e8ec", "24s2vj": "b81726e", "27cfkw": "p757474", "28xbhe": "p858787", "299haz": "b7a635c", "29wbux": "b3b2b26", "2a8aio": "b41322d", "2b64jx": "b3d312d", "2bdkq5": "b6b4e3d", "2bxzxi": "p696a6a", "2ey55f": "b4c362a", "2f45gs": "pb0b0b1", "2fc8k8": "p7c7d81", "2gtf1y": "p898987", "2jsj9t": "pe2ddd3", "2l3hfb": "b855d54", "2lxlmh": "p6e6f71", "2mcf85": "b877772", "2mr1co": "b987764", "2n2fca": "b524541", "2nefz3": "b7d574e", "2qkc5": "b6d5e5a", "2qslz4": "b563430", "2qv1lm": "b8b625c", "2smq8b": "b60514c", "2ts4ys": "b62493f", "2vc2f": "b816962", "2x2qq8": "b685a56", "2x3vm1": "b4b322c", "30anc9": "b8a6957", "30cyrw": "b764f49", "30pfzy": "b74605a", "34x0al": "p838384", "37vxs1": "b755544", "39opz0": "ba98673", "3anjtl": "b483b37", "3as84v": "pe8e8e6", "3bnk29": "b443733", "3fjwf1": "b3d302d", "3gzien": "b463632", "3hstpk": "b6e4c47", "3hvjh0": "p88888a", "3k5b5r": "b4b2e2a", "3naj6b": "pe2e1d4", "3qau01": "b5f3b36", "3t2m81": "b745443", "3ts5n2": "b392823", "3vppqx": "b675955", "3wtjd": "b483b38", "3x73gt": "b918b8a", "3y6b9t": "b3d312d", "3z1vsf": "b463834", "3z3sg0": "p848383", "40ypsl": "b5f514d", "45ja4v": "p686a6d", "476l2a": "ba5836f", "48goe4": "peae8e4", "4brmsh": "b40302b", "4dasd": "b675955", "4e448o": "b734c46", "4e8jdh": "pede2d0", "4etzhi": "b69463c", "4fvcp9": "b564c47", "4gxaj5": "b7b5b55", "4ict2s": "b3b2b26", "4ioma3": "ba68b7f", "4istpc": "pbbbbb4", "4jb57": "b684641", "4km298": "b81614f", "4l5qmt": "b5b4d49", "4mr6yh": "b7f615d", "4nxicd": "b705c56", "4o797g": "pe1cfdf", "4otl6h": "p949c9e", "4smbgf": "b5d3b35", "4wa2r6": "b85706a", "4wqsng": "b997764", "4xbx92": "b6a443f", "4y6uwf": "b80675b", "4ytt47": "b986e68", "4z65f6": "b6a554f", "4zebh2": "b7e584f", "4znu13": "b483b37", "517tvo": "b745d57", "518jn6": "p73797b", "52026m": "p868584", "53tllg": "b9e7c69", "53x4wa": "pe6e8eb", "5amhd5": "b54423d", "5c2esc": "b392d29", "5c4o8x": "b594b48", "5d361k": "b5d3c37", "5dpto0": "b7a584a", "5ejdva": "b403330", "5hud70": "pf5e9ad", "5jn1f1": "b926b5f", "5ktsyh": "b483428", "5neau0": "pe1d8d3", "5nt896": "b7b6c68", "5nybwq": "p8f8d8b", "5oyrny": "b3a2721", "5qplqd": "b3b2f2c", "5qy5sc": "b7f706c", "5r92sy": "b614a43", "5rfc4a": "b3d2c27", "5s5nzc": "b7c5c4a", "5s8fph": "pe5d7d1", "5s8thb": "b30201b", "5suydk": "p666866", "5tq33p": "b4a3a36", "5u982t": "pabaaa4", "5vxh72": "b805f4f", "5x10at": "b3a2e2a", "5yydcx": "b7b544e", "60dj1w": "b624f49", "62uk2j": "b685651", "636vu1": "p6f7375", "63ouxo": "b62473b", "685o7i": "p666869", "69obvq": "pe8e8ea", "6bd37w": "b402d27", "6cb6d8": "b523d38", "6d9mhg": "b665854", "6evrjd": "b402a24", "6ihsqb": "pe7e8ea", "6ij1nv": "b7b6964", "6jluug": "b875e58", "6jw2d2": "b694a39", "6ruie6": "b321f1a", "6thx9h": "b4b372c", "6xqjo3": "b6a6e71", "6zlmy6": "b624c46", "70um1p": "b6a4540", "71yw5y": "b5a3c33", "73kggl": "b3e322e", "73z1s9": "b2d211e", "748qk6": "b473a36", "74z6ct": "b82695b", "758qsu": "pe9e8e4", "75fo1j": "p8a8a87", "760hau": "b93725f", "77qf7j": "b684839", "78fj64": "pcdaaad", "78jqs3": "p71787a", "78qxvs": "b5a4843", "7997wz": "b67413c", "79b6me": "b40332f", "7a1snv": "b896756", "7c4gwc": "p6f7172", "7cdgb9": "b483934", "7dy0xy": "pb8c3c5", "7dynh8": "b3b2320", "7g3wkz": "p898a8a", "7i4j45": "b4d3934", "7i6m4c": "b70625e", "7id58l": "b744d47", "7ioppu": "b574540", "7iy0hr": "peae8e1", "7j4yvx": "b6e4742", "7jdmw0": "b4d3328", "7jy8uv": "b6f4a41", "7mgqc7": "b977562", "7mp76x": "pddebed", "7o7sur": "b7f6c60", "7p1j8q": "p6b6b6d", "7q61c4": "b593632", "7races": "pe7e9e7", "7rcdbs": "b6e5a54", "7sg1ze": "b6b4e48", "7shogp": "bac8976", "7sobet": "b765b52", "7tpp6i": "b3b2f2c", "7uy85m": "b645653", "7vk4py": "pe8e8ea", "7wosvw": "b3a2b27", "7wzpam": "pdddcd7", "7ycbo": "b765247", "7zn0s9": "b524541", "819y3r": "b6d5e5a", "81d3lq": "pebe5e2", "82b6r2": "p757675", "83xg8t": "b8e695b", "842gsj": "b5d4d49", "846e91": "b4e2f2b", "85vhtp": "b6a4d49", "86gntp": "b3d2a24", "87jh0a": "pebe6ef", "87toiw": "pc8d0d2", "88vt7s": "p8a8d90", "89uu88": "b46302a", "8c29pa": "b48332a", "8cosp1": "pdbdad8", "8dhwwr": "b413430", "8eghqp": "pede7e3", "8fgazq": "b5d4741", "8go09u": "b805951", "8hev2t": "b725a53", "8kb5ez": "pe7e8ea", "8kiq0s": "b3f332f", "8kj35g": "ba07e6b", "8ksyu": "b936c61", "8mae50": "b40312d", "8qrv8h": "b4a3d39", "8rztg2": "b2f201c", "8s1cyt": "b857169", "8vybl9": "p93908a", "8wme8j": "p7c7e81", "8wrcmx": "p7c7d7f", "8xbocj": "pe7e8e8", "8y57by": "b4d403c", "8z5dhn": "p7c7e81", "8zdnar": "p818386", "8zfido": "b744d47", "8zw1o6": "bb2877e", "90osp2": "b433531", "93xe97": "b453935", "94acsx": "b2d211e", "95bidm": "b6a443e", "95eyrq": "b745045", "96t9y7": "b4e413d", "97jvhn": "p7c7d7e", "99airj": "b443430", "99djly": "b483b37", "99f42n": "b68423c", "99kaqe": "p868686", "9cbl0a": "b8d665c", "9ch1iv": "p7c7c7e", "9dg9qw": "b7e6f6b", "9dwzy6": "b382b27", "9dxyxt": "b483b37", "9e3yff": "b2d211d", "9f79a6": "b423632", "9fb42l": "pe9dccf", "9jbxwx": "b9c7f76", "9jcuop": "p616365", "9jtkrx": "p949594", "9ld9up": "p6b6b6c", "9lgnfc": "b4e403d", "9lru0i": "pafb0b1", "9mjgid": "pe9e0d6", "9qey43": "b443530", "9rcldl": "b574742", "9spon7": "p65676a", "9sr2za": "b483b37", "9tcvng": "beee5dc", "9ti05k": "b654d48", "9tuur3": "b734f44", "9uwuly": "b796255", "9wte4t": "b513629", "9xdpd": "pb3ada6", "9xsge2": "p978d88", a1c72k: "b4c3f3c", a4qcyx: "p848381", a6qpld: "pece7e4", a717xk: "p6f7476", a7s231: "p767a7d", a88rkt: "p818a8c", a9vjpb: "b765644", aa3waq: "p787a79", aa51xy: "b312117", aa5sk1: "b665753", adc31e: "b50423e", af2fy8: "p686768", affgi9: "p76777b", aiqoak: "b2f2420", ak7t4w: "b403330", akh7m4: "p838382", alelfa: "b45332d", am2l5v: "b6d5650", amip7k: "p64686b", an3kvs: "b795947", an6qdr: "b8d655c", andpuo: "b91746f", apapwo: "p868787", aq2q69: "b3d2a24", arddv8: "p828385", atritq: "b7b584a", aupipk: "b6b5d59", aw26uu: "pe9e9e0", aw9s5s: "b9b716b", ax9hkp: "b726663", ay41g8: "p777879", ayyzb: "pe1d9d4", azoco4: "b513a2d", b02ndk: "pe6dbd0", b0shzt: "b302421", b4s9wi: "bac8976", b55x7: "p989695", b5gny7: "pefdbcb", b7939o: "pd1dee0", ba2mve: "b807c78", bajp48: "p828789", bfg9n6: "b4a3d39", bgzold: "b887165", bi28vs: "p969798", bj0uq4: "b7a635c", bj4tq4: "b5a3732", bkbu5n: "pdfdcd5", bkwuzs: "pb5b2ad", bkz8ef: "pafafab", bll5i7: "b684e40", bqgpe8: "b443530", bubfum: "p898a8c", bxb6ri: "b856452", bynxhg: "b614741", c067b6: "b453834", c0ekf4: "pe4e9ec", c0eq1x: "p828486", c0gpof: "pe0d9d4", c30242: "b776059", c5rjnt: "b6c5852", c6rfyd: "p646667", c78e0f: "p797d80", c85t3l: "b493c37", c8nj6f: "b3f2622", c8qjwc: "p626566", c933o: "b30231e", c9otpy: "pe3dfd2", cbxdx0: "b372b28", ce8jd1: "b423633", cean8k: "b362a26", cfuaur: "b4a3d39", cg8ngi: "p918f89", cgastl: "p757574", ch90qz: "pe8e8e9", cjeof2: "pe5dbd1", cjizoj: "p898a89", ckdrt2: "b372a26", ckk8ft: "b5d463d", cm1nm2: "b7f5e4c", cmh3r7: "b553e30", cpqr1r: "b433633", cpytcr: "ba4816e", cqf15c: "p808083", csauwd: "b563f38", cu2k7m: "b644139", cvtd9t: "pe7e8eb", cvtmvr: "b675853", cx5nxp: "b875e59", cxvmnh: "pe4e9ec", cykztz: "pd7d7db", cymeo8: "pdcc7da", czwnqo: "p646668", d0emub: "p7e7e81", d1aclb: "p878d90", d4byyc: "b704d40", d5mzxd: "b3b2e2b", d82oyv: "p868687", da8ba7: "b443530", daqeuk: "p808c8e", dbkpbr: "pe4e1d2", dc05gw: "bac8976", dhr9h: "pdedbd5", di34sn: "pe7e8e9", diycte: "b5d4c47", dj0p0: "p9b8c86", dj1jq0: "p808082", djpk4o: "b765645", djspmn: "b665854", djvv4m: "b78524a", dkpgf8: "ba47a71", dmmx8c: "b584843", doh2r0: "b926f5e", drehw0: "b70513f", dt2nj3: "b87625d", dt6inr: "b69493a", dtw32c: "b452d29", duhoby: "peae8e6", dxsece: "pa98e85", dxxthj: "b5d3d32", dyqz2p: "p6c6d6d", dyuggi: "pd4c0b2", e3v2ik: "p767676", e4geqe: "p696b6e", e6vbow: "b4c3c37", e9nvjy: "b644541", ea7epg: "b7b6660", ec872f: "b75524d", edq05t: "b70513f", ee66gd: "b8e655e", ef8d26: "pe6e8eb", ejio2z: "b433632", ejq11h: "paf8e81", em5sl0: "pecd9dc", enuw59: "b3c2421", ep40iu: "b55342f", epa3yh: "b675753", epa9pt: "b756763", erjwey: "p7e8080", es7fuv: "p646568", esjh5o: "b977562", etee51: "b66403b", etmhpf: "p606162", eu6m3e: "b433733", eucx3c: "b7c554e", eusrdw: "b765645", ev8tl0: "ba48b84", ew09o4: "b645551", ew1xyb: "b9b8b87", ewgmvn: "b5e4740", ewm57b: "b73797b", ey190x: "p828180", f09067: "b574945", f0u4rt: "b79524c", f0voe5: "pd2c5b6", f3c5c: "b67433b", f52cd3: "p727273", f660s2: "pe7ddd0", f7lxaq: "pe6e9ea", fbdrji: "pcee0e3", fbwpt7: "pe1dbd4", ffzh22: "b997067", fhab42: "b493b36", fi7syn: "pe6e8e9", fk83qn: "b53382f", fka2j3: "pe7e8e9", fkwn7l: "pbbbcbd", fm4qcj: "pded7d5", fmfv2i: "b755e57", fozad6: "b61483c", fp61e: "b583930", fq3wj7: "b7b574a", ftf1yc: "b69493d", fu3tse: "b4c3f3c", fwh1sr: "b594a46", fzf84l: "bac8976", g0mn7a: "pe8e8e8", g37z9f: "p747474", g3a41u: "p6e7072", g4z03i: "b9d726c", g555ek: "b3d2a1f", g5k4p4: "b4c3f3b", g5txqv: "p626262", g5viw4: "b704a44", g6h22y: "pe1ded4", g6hhmj: "bb28680", g6qg7z: "b4b3a35", g7slnc: "b554642", gc9v5z: "b412e23", gd8qey: "b715049", gdx323: "pdfded5", ge316c: "p676769", gfjqe3: "p848a8c", gggnrx: "b5d3834", gi091a: "b6d5954", gksb51: "p6b6d70", gl169v: "b45322c", gnahb9: "p6e6e70", gnpih8: "b573631", go26b1: "b2f201d", go8haz: "p89898a", gojpv7: "p7f8286", gosxk6: "b332219", gouq4m: "pe8d6cf", gqfuvo: "b4c3f3b", grc0av: "b49352e", grjapj: "pd6d8db", gttwbt: "b412c20", gufcuk: "peae9de", gwo9xr: "b493327", gwqy14: "b6d4641", gx07pf: "peee4e1", gy82zy: "p636566", h50355: "b74615b", h50dnt: "b574137", h5bitd: "pdeddd6", h60w45: "pece9d5", h87oox: "b45312b", h88k88: "b655551", h941ur: "b616263", hafwef: "b5b3832", hc28zc: "pb0a49b", hcwt26: "b533f39", hd0g43: "b55443f", hdhsym: "p898988", hf2uc3: "b4a3a36", hf50rq: "b584a46", hgq5f2: "p968f8b", hh063p: "bac8976", hikifx: "b584844", hiuva1: "b3d312d", hkhtgk: "b634f4a", hmsf00: "b433733", hnxyw1: "p787978", hopehl: "b6a493b", hq5u8z: "pe0eaed", hqx7cv: "b9f7c6a", hu7uw9: "b473a37", hwov70: "p939c9f", hx76i3: "b734c46", hxobyn: "b4b3d39", hyw18r: "b412c20", i0n3nk: "p98999c", i2ho8e: "pe7e8e8", i2wlt5: "b50433f", i3oxuq: "b674239", i4h0ui: "pe0e0d7", i51k69: "b57433d", i54cze: "pe1ddd4", i5hq13: "bac8976", i6eyqo: "bb0877b", i6s8mp: "pece6ef", i7rwso: "p9e9ca4", iayz6m: "b644d46", ib1nb8: "b735c55", ibu01f: "b6c4a3c", ieaiom: "pe7e8ea", ieoabx: "b4b3a35", ifamd5: "b7a6b67", ifqa15: "b977563", ig5mu7: "b80604d", igc5um: "p75777a", igyuvz: "b574a46", ihgcfo: "b8a615b", ihnjcl: "p696b69", ii5tvn: "b533e38", iinsza: "pe2dbd4", ikvfdm: "b573530", insad7: "pedd3c8", io2tam: "b362a26", ioon2t: "b643f38", ioqugt: "b6d6d6c", ipcx6e: "p919195", ipyuat: "bad8776", irftfh: "b38251f", irnyon: "b58443e", irr46m: "b856452", is1usv: "b6c4640", iurbdw: "b69453c", ivm6u4: "p888d90", iwgy07: "b8b6a57", iy1squ: "b583631", iy2ezl: "b5a4030", iy69o5: "b422f24", iz648z: "p6d6c6d", izuaa6: "p9fa1a2", j2s2wr: "b2d211e", j3adhs: "pe5e9ec", j4707t: "pe7e9e5", j5lsj3: "ba77c76", j6fiv7: "b4a3732", jc2uee: "b453027", jg1xnn: "p949088", ji45mr: "b66403b", jky3t5: "b39261b", jlly4h: "b493c39", jo6zrd: "pdcdbd7", jowznh: "pdeddd6", jppqv4: "ba47c70", jpv609: "b967562", jr0voq: "b655753", jsc4bn: "b5a4c49", ju6gof: "b8b6d5c", juse1r: "b3f332f", jv0v03: "b3d302c", jw6zuh: "p908f8c", jwltg5: "pdeeaee", jykbid: "b6b504b", jzc0mv: "b3d302d", k0151l: "b9b8073", k39y52: "b6e524e", k3ct4p: "b604c47", k4fc3g: "p6b6b6d", k6ltqc: "pe8e8e7", k6oz8b: "pdfdad5", kb38kn: "b4d403c", kbwnpq: "b53342b", kc7qjf: "b947061", kdisrn: "b3b281c", ke5s4b: "b53392b", ke8tkc: "p989491", kfpw3y: "b835a55", kg31qg: "b40312c", khqgyr: "pead7cd", kizf7n: "b8a6657", kj4ruy: "b665044", kjosjr: "pe5e9ec", kjwwxg: "b413431", kmp2hy: "b331e1c", kn54ha: "b402f2a", kn7new: "pefe6e3", koc4wd: "bd0dee0", kowil1: "pebe8dc", kqqxj0: "b5c4944", krssl2: "p98a6a8", ks6lan: "b885f59", kv2fyl: "b8f766b", kv9ihy: "b6a4e3d", kvfjjt: "pdfded5", kwesmu: "p717375", kx7vo8: "pe9e8e7", kxd74l: "p6d7073", kykhtp: "pe6d5d0", kykoa: "pe7e8ec", kzpbk: "b584a46", kzz3ax: "b423532", l0if2g: "b42322e", l0ndq0: "b877069", l1sea1: "b574a46", l3fi6c: "b8c6d62", l4gigq: "b473b37", l4t4pd: "b766763", l5m5f7: "b755e57", l6337x: "b3a2823", l6i7gk: "b5d3e2f", l6xk35: "p6d7074", l6xy77: "b603b36", l72s8w: "p898a8a", l74bv8: "pb6b4b2", l87mn9: "b50433f", l977ny: "b53443f", l9awkm: "b79625b", l9qq95: "b6a483b", lc1i4b: "b534642", lgbtl5: "b765f55", lglak0: "b46312a", lgxjw6: "p888889", lhdajj: "pa9aeb0", lhlwnu: "pe8d3cf", ljblyw: "b54332f", ljp9w: "pece6ef", ljt3wu: "bac8976", lmsdme: "pdfdad5", lpvd25: "b776965", lq2mqb: "b68524c", lrapsv: "b5c3932", lrdikm: "pe9e8e7", lsplwk: "b6e5f5b", ltqtuu: "p636569", lu127b: "b665752", luj19c: "b342825", lumle5: "b835f52", lvdj1u: "pe7dcd1", ly1ied: "b403330", ly4nwc: "b594944", m1bb01: "b362a27", m1chxh: "b825f5a", m43te9: "b655854", m706vg: "b936f5f", ma1u49: "b5f504b", magxo0: "b654f43", maogo2: "p76787a", mcjg7n: "b7f6150", me3f38: "pa0a19f", mele6v: "p888888", mewag0: "p777777", mfbwte: "b6a6c6f", mgr6pb: "b4d403c", mkmutv: "b382c28", mko2d1: "b785f58", ml9x: "b926862", mmpqsl: "b603b36", mnrioq: "p666867", mnsrcc: "b795a47", mo30s7: "pe7e8eb", mog18a: "b43302b", mogr3w: "b5b4843", mosqn0: "b734e43", mp1vpi: "p6b6b6d", mr6dqb: "p878888", mrr0rz: "p989392", msdidt: "b77655f", mt3cu4: "b33251e", mxzgo: "b6e4841", my2mh6: "b675854", myaa9m: "p626366", myhg18: "pe6e1d7", myol7l: "b623d38", n4gb6b: "b976d65", n4v72p: "b7b534e", n6b5i0: "p65666a", n6guqd: "b523e33", n6w3br: "b6b463e", n8gy0g: "b815f4f", n8o6wk: "pe8e8e7", nakgin: "b7b5e5a", ncea4h: "pa8a7a5", nhs96: "b41322e", ninslj: "pece7e9", nirjpx: "b342825", nl679a: "b6d5449", nmdid: "p79797c", nmgxey: "p898b8a", nnkimr: "pede7e1", noi3mu: "b3d312d", noz7hn: "p787879", np5hv0: "b3d2923", nsbwjg: "b60514c", nsmk5p: "p717573", nsoib: "b3a2722", nspkq5: "b382823", nsr5ew: "b75635e", nu67rw: "pcead9d", nujnwl: "b35241f", nvk9p: "b5e403b", nxi59n: "pe9e9dc", nz3rhh: "b5d3f2e", nzc23: "b826e68", o0gidc: "b826251", o0nr9g: "b573531", o2enqe: "b896357", o2icyh: "b322623", o57jp5: "p737373", o5lr1p: "pb0bbbd", o5n21: "pe7e8e9", o6mfsu: "peedfcb", oa6erx: "b997764", obbniy: "b8a6c5b", ocfnos: "b81726e", oe5f5u: "b413430", oe8knt: "p7c7c7f", oea0mn: "ba37e6e", ohwtiv: "b876554", oila7u: "b896557", ok4xu1: "pe8e8e5", ok80s: "b6f7172", ol08hk: "p6e7275", om5cfj: "b4d3530", on0dzd: "p7e7d7e", oo05yq: "b594b47", oowm47: "b643e39", oqfg3b: "b583631", oskvwt: "bb28680", ou8rnu: "p818486", owzzoc: "pa5a2a3", oxibr7: "p6a6c6f", ozhmtt: "b846655", p1uxmg: "pdddad0", p2idq9: "b7d5e54", p2iki4: "p858687", p3f5il: "p8f8d85", p4knvd: "pede7e1", p67pbg: "b6c5047", p6djzx: "b5a4944", p6mfao: "pede7de", p6vgvp: "pe6e6e0", p7xkoz: "b4c3934", p954m1: "b6f615d", p9tr0o: "p7b8080", pa31pz: "b785d58", pb910k: "b625450", pbs5vy: "p767a7d", pek9kc: "b745b54", pf62a4: "pdfdcd5", pgh7yn: "b675955", ph8sz4: "b53352a", pjmjd9: "b7a534c", plbv26: "p7a7c7e", plm3ip: "b705342", pm41j2: "b584b47", ppguk9: "pe6e8eb", ppw4q7: "b766763", pqih6n: "b5e3f39", pqjz5l: "p6c6d6e", prx8c: "b52413c", ptpak7: "b835d53", pymmg9: "p5c6164", pz4ljw: "p727376", pzv9uw: "b7c5a4f", q03ukp: "b4c3f3b", q0cteb: "b493327", q16cz7: "b6c5e5a", q1u84l: "peae8e5", q2chtl: "b7e5e4b", q2vx7q: "peee7de", q2wwz3: "p5e5f5e", q3736x: "b3d2e2a", q7i18a: "p8a8987", qa99lb: "b674538", qbjhq1: "p8c8c8e", qcdyki: "pe7e8ea", qezjr8: "ba2948c", qfkwlm: "b89605a", qh44y1: "b584b47", qifxg8: "b725e59", qjy3b3: "pe8e8e6", qkfbu3: "pf2e5d9", qkhxp7: "pe7e8e7", qkmlna: "p858684", qkwmuj: "pe7e8e8", qlpg89: "b5e5654", qm9zoe: "b2f221e", qsfj57: "b655753", qsh8c: "b5d463f", qt1s7w: "b362723", qt6k4s: "pe8d4cf", qugvyj: "b523e38", qvwzii: "ba0786d", r1s1pc: "b533829", r2x9ln: "b947e77", r365tr: "b473022", r48kcj: "p84878b", r6yh8y: "p606060", r7jluk: "bac8976", rcv9ui: "pacaaa8", rdqw4c: "b8d645e", remee: "b4b3e3a", rgv57r: "b816460", rihhrn: "ba78471", rkoj2k: "pece9cc", rma0yn: "pe8d5d0", rmdcpi: "pe5dfd1", ro1qom: "b5c3833", rp3wcr: "b4f3529", rqf4jc: "p747476", rqs332: "pebe2e2", rthfue: "b685a56", rwzr9z: "b916c5e", rxg7rz: "pe9e8e3", rxjpm: "b584945", rxowjj: "pece7e0", rya194: "b7c5f5b", ryunbe: "p727372", ryyrt0: "b81726d", s0uclp: "pa9abab", s0voet: "b403430", s11orn: "b543929", s1b466: "b6c4b3d", s2g9vt: "pe5e1e2", s4i0i7: "p898a87", s4pyrv: "bac8976", s5cbcj: "pe8d2cf", s5yr3d: "b79534b", s662um: "paeabae", s7suz4: "b452f22", s982q2: "b624333", s9t7bo: "b644335", sbv68y: "p686a69", sd08hf: "b82614f", seqsfw: "pe4ded2", sffde: "b87665b", sgyfkh: "b5e3935", shg5cs: "b4d403c", si98n2: "b54443f", siiiv6: "p75777a", sir7qp: "p6f7475", sjtubf: "p5d5f63", sjxcl3: "b4b2d29", sk8x2c: "b4f413d", skycet: "p9b9694", slurxx: "b533c32", smimrq: "b655753", smjfq1: "p63676a", sr7mfs: "b331e1c", ss66id: "bac8976", ssh2ll: "ba38c85", suk33n: "p75767a", sx58y3: "p7a7c7d", szkx3f: "pe6e8eb", t13dok: "pdad8d9", t2uqe4: "b523f3a", t3j517: "b482d2a", t5a4vk: "b7e594e", t7yv8g: "b6f4c40", tc0f8r: "p5f6165", tdjp2h: "b7c5f4f", tefw75: "b5d402f", tfb6nf: "b7b5b49", tg3kwb: "b453835", thxmsm: "b875f58", tjabte: "b8e7871", tjlbg4: "b9d7d78", tlnoku: "b342824", tm7ney: "p7b7a7d", tocfmr: "b402d28", top1io: "b724e43", tp4iej: "p737575", tp9c9i: "b845f53", trx8hl: "b655550", trytml: "p7e8082", tsirii: "b806556", ttfhog: "p7d7f82", tu2dq2: "pece8e0", tu6uif: "b4a2d29", tub9m9: "pe6dfd6", tvjlui: "p78787a", tvo6jc: "b483229", txk9re: "b342825", txp2se: "b6f514d", tyhzc7: "b4f423e", u1kyzc: "b745543", u1st7b: "b32231f", u3buub: "b573530", u3jbvb: "b6c554b", u3vqpp: "b55403a", u420to: "b443733", u4l6lt: "b3a271c", u7rjtr: "pe5e8ec", u8dmn7: "b886157", u8pgcy: "b3d2e2a", ubmwba: "b7f5a52", udg47s: "b40332f", udplcw: "b5a3831", ue425w: "b603b36", ue61wd: "pc9bbb3", ugo5o2: "b432c21", ugv7f: "b3e312e", uhoa6c: "ba5826f", uhrfob: "b655651", uib8po: "p7e8384", uj7kib: "p727476", ujv5ap: "b715c57", ukgrhs: "p9b9894", um73zp: "b5a3e2e", umwar8: "bae847a", un8qla: "b8a6857", uomct8: "b815c51", uq6jv5: "b4d403c", uqfdza: "b6a5853", us8qbc: "pe6e8ec", uscu15: "b3e2f2a", ut7f4o: "pe9e8e7", uun8g9: "pe9e8e3", uvr19h: "bae847a", uvzmw9: "pdfdbd5", uxdwgc: "b574540", uxfblq: "b382824", uy9oe5: "p9b8f8a", v0qk5i: "pe4dedc", v1049v: "b4b3e3a", v1qn29: "pdcdcd8", v2z7yi: "pa29e9a", v370tn: "pdfeaed", v457ue: "b3e322e", v4lg2r: "ba0786d", v51uy5: "b724d43", v61cuv: "b463936", v8ac48: "b80685d", vax2x7: "b4e3a35", ve8drl: "pe2dfda", vel1rq: "pe7e9e7", vfikuz: "b764f49", vg2rkn: "b503b32", vgbutx: "b4e3f3a", vgou27: "b734d48", vh1kex: "b876c5e", vh6fxg: "p7d7c7b", vic1a2: "bb0857d", vjljt: "p8e8c8b", vjlsp6: "p9a9895", vkb1k8: "pe1eaec", vkhck6: "p7e8082", vlsbtk: "b7b5651", vmaax7: "p7a7a7a", vnpiqk: "p767675", vo4tyl: "pe6dad0", vovgt3: "b8c6b58", vsneq: "b684d49", vu1985: "p65686b", vudsr6: "p8b8f92", vvfkud: "b7c6d69", vw996j: "b613f39", vx6msk: "pe2dad3", vy640z: "pe9e8e2", vz265f: "pe0dddd", w05yzv: "b3a2e2a", w6h4ov: "b5e4130", w6om9e: "p989493", w6x4z3: "b2d211e", w7p4e: "b413430", w91rue: "p727475", we20ny: "p636361", werq4c: "b412d28", wg9404: "pf3e2c8", wi2vig: "b643e39", wjmvd1: "b4a3d3a", wpqqlg: "b796b67", wq8pp3: "p817f7c", wr6hi9: "b3b2e2a", wra5p: "b2d211e", ws48mx: "b8d7060", wskgb2: "b423532", wttguf: "b53322e", ww5tyr: "bab8278", x2e97o: "bad8977", x2gc8i: "b765745", x4w12s: "bac8976", x7myta: "p858487", xb87ly: "b6d5f5b", xc0aiw: "b5e3e3a", xc8ce4: "b62403b", xcjnp0: "b6a5853", xhq4nk: "p838280", xid: "b987764", xp1jgo: "p848380", xp22vd: "ba98875", xpao7x: "b4a322e", xs1mkx: "p7b7a79", xtz5ae: "pdbd9d8", xv2stz: "p9d9e9b", xw5wj8: "p686a6d", xz9df7: "pf0ddca", xzaawa: "b4b3934", y0k8qe: "p65686a", y3vlhe: "p878888", y6lm9w: "p5e6265", yad9hc: "b6e605c", yavvse: "b5f524e", yboxqh: "b5f4231", yc0tyv: "b624239", yc74om: "b6c5549", yedz1q: "b473a36", yeqs6j: "b8f7871", yf3xep: "b9d7968", yfypas: "p8e8f8e", yg1usr: "b604d48", ygtmmn: "b745145", yif7xz: "b472b27", yjj0z: "b43302b", yjztmu: "b744d47", ykjhyp: "b613c37", yku80u: "b5d4f4b", ym9vvk: "b785a4b", yncehx: "bb28680", yni1fc: "b3b2b27", ynjgzz: "b6a443f", yo0tui: "bb1877d", yodkqp: "b352925", yogq8o: "bac8976", yoxc8s: "b432825", ypliwi: "pe7e2dd", yq24yp: "b6d4742", yq94a6: "b3f2623", yqdyec: "b795548", yqktnu: "pdfeaed", yqml3c: "b795c58", yqoa3: "b77544c", yssdls: "b6c5d59", yx40he: "b3a2b26", yxw0ha: "p797b7a", yxz5z9: "p707171", z08pz5: "b5e3d35", z0q1pg: "b30201b", z2gl7o: "pe6e8eb", z4h949: "b473833", z83szj: "b563c2c", z8cs4n: "b7a6b67", z8ebp0: "b594b48", z8fxmm: "b67554f", z8kq1s: "b584a46", z9nt5m: "b684d41", zagzdg: "b493c39", zb3xzm: "bab8a78", zd7zqn: "p81807f", zeuk6t: "b735043", zfncid: "p888989", zgexrr: "pe8e8e8", zgyuu7: "pdcdbd7", zih68s: "p797878", zjbbm5: "b937564", zk6o71: "pe8e8e8", zkle69: "baa7f79", zna7pp: "p6f6f70", znaqxl: "b7d5550", zo47g5: "b3b2e2b", zq5zk0: "p999291", zrh6ke: "b734b46", zrz5o1: "pc0b4a6", zs77fa: "b4d3e39", zug6re: "b402e29", zuhud9: "p9f9f9e", zukzv8: "b5f4540", zvgvee: "b543b2c", zvmwiw: "p979492", zvq8m9: "b644037", zw61jw: "b7f6251", zxge09: "b3d2a1f", zxz6v3: "b866553" };
+
+  // src/canalRecall/look/postwar-smooth-pools.json
+  var postwar_smooth_pools_default = {
+    _doc: "Reviewed post-war pools (lane E, 2026-12-12, coordinator ruling): the 12 buurt pools whose measured modern walls read over half painted. Five data.amsterdam.nl panorama crops per pool (CC BY 4.0) at sample positions 1,3,5,7,9 of ten post-war pands sorted by longitude (next one when unreadable), read by eye; crops in _pruned-sheets/depth-20261211/wall-finish/pools/. A pool draws smooth as its majority only with smooth >= 4 of 5 read; every other pool is brick. 'smooth' counts render, paint and flat metal or concrete panels; timber cladding and glass count as not smooth.",
+    pools: [
+      { pool: "FB05", name: "Van Tijenbuurt", read: 5, smooth: 1, pands: ["0363100012083952", "0363100012108840", "0363100012117469", "0363100012143926", "0363100012237916"], note: "brick, buff brick, render+panels (117469), brick, brick; outside the five, 098255, 110583, 122020, 146191 are pink or white render" },
+      { pool: "NC04", name: "De Bongerd", read: 5, smooth: 0, pands: ["0363100012074525", "0363100012106363", "0363100012240750", "0363100012245855", "0363100012250416"], note: "dark brick, brick, slate-tile cladding over brick, white brick, buff brick" },
+      { pool: "FA03", name: "Sloterdijk Poort-Zuid", read: 5, smooth: 4, pands: ["0363100012074736", "0363100012149872", "0363100012239035", "0363100012239066", "0363100100091361"], note: "timber cladding; then four metal sandwich-panel business units (not render)" },
+      { pool: "NN01", name: "Tuindorp Nieuwendam-West", read: 5, smooth: 0, pands: ["0363100012101653", "0363100012117994", "0363100012119875", "0363100012133654", "0363100012145426"], note: "brick, buff brick, brick, green timber over brick, brick; 119292 outside the five is render" },
+      { pool: "MN03", name: "Middenmeer-Zuid", read: 5, smooth: 0, pands: ["0363100012065188", "0363100012072506", "0363100012084840", "0363100012095248", "0363100012103216"], note: "1950s buff and brown brick blocks; Betondorp is pre-1945 and not in this post-war pool" },
+      { pool: "FK04", name: "Calandlaan/Lelylaan", read: 5, smooth: 0, pands: ["0363100012065714", "0363100012076576", "0363100012084517", "0363100012110464", "0363100012125546"], note: "grey brick, pale brick, grey brick, brick, pale brick" },
+      { pool: "NQ10", name: "Durgerdam", read: 5, smooth: 1, pands: ["0363100012109760", "0363100012184783", "0363100012227228", "0363100012240990", "w1507870795"], note: "dike village: brick with white timber gables; 240990 white painted" },
+      { pool: "NE05", name: "Buiksloterbreek", read: 5, smooth: 0, pands: ["0363100012079852", "0363100012092947", "0363100012098912", "0363100012109526", "0363100012135965"], note: "pale grey and white brick with dark panels" },
+      { pool: "NE01", name: "Banne-Noordwest", read: 5, smooth: 0, pands: ["0363100012063495", "0363100012074473", "0363100012118125", "0363100012129627", "0363100012136494"], note: "brick, cream timber cladding, buff brick blocks" },
+      { pool: "NB02", name: "Cornelis Douwesterrein-Oost", read: 5, smooth: 3, pands: ["0363100012063071", "0363100012102317", "0363100012137085", "0363100012154013", "0363100012250602"], note: "metal panels, dark grey brick office, metal panels, glass curtain wall, metal panels" },
+      { pool: "MD02", name: "Transvaalbuurt-Oost", read: 5, smooth: 0, pands: ["0363100012076335", "0363100012119456", "0363100012126613", "0363100012162490", "0363100012209658"], note: "brick infill blocks" },
+      { pool: "EE05", name: "Erasmusparkbuurt-Oost", read: 5, smooth: 0, pands: ["0363100012065661", "0363100012096169", "0363100012117588", "0363100012147018", "0363100012154705"], note: "brick" }
+    ]
+  };
+
+  // src/canalRecall/look/postwarFinish.ts
+  var RUNS = postwar_run_finish_default;
+  var SMOOTH_POOLS = new Set(postwar_smooth_pools_default.pools.filter((p) => p.read >= 5 && p.smooth >= 4).map((p) => p.pool));
+  var POSTWAR_RUN_COUNT = Object.keys(RUNS).length;
+
   // src/canalRecall/contemporary-walls.json
   var contemporary_walls_default = {
     schemaVersion: 1,
@@ -8918,7 +9715,7 @@
   var TALL = new Set(SET.tall ?? []);
   var SETBACK = new Set(SET.setback ?? []);
   var POOLED = Object.values(AREAS).flatMap((a) => a.walls);
-  var KX2 = 111320 * Math.cos(52.37 * Math.PI / 180);
+  var KX3 = 111320 * Math.cos(52.37 * Math.PI / 180);
 
   // src/canalRecall/buurtGenerator/kitFlag.ts
   function buurtKitEnabled() {
@@ -11270,14 +12067,14 @@
   var ID16 = /^\d{16}$/;
   function validateFeatures(set) {
     if (set?.schemaVersion !== 1) throw new Error("postwar feature reads: bad schema");
-    for (const [id, f4] of Object.entries(set.features)) {
-      if (!ID16.test(id) || f4.balcony && !["projecting", "round", "band"].includes(f4.balcony) || f4.stair && !["glazed-strip", "glazed-tower"].includes(f4.stair) || f4.erker && !["dark-glass", "white-glass", "brick"].includes(f4.erker) || f4.erkerPlan && !["box", "canted", "round"].includes(f4.erkerPlan)) throw new Error(`postwar feature reads: bad row ${id}`);
+    for (const [id, f7] of Object.entries(set.features)) {
+      if (!ID16.test(id) || f7.balcony && !["projecting", "round", "band"].includes(f7.balcony) || f7.stair && !["glazed-strip", "glazed-tower"].includes(f7.stair) || f7.erker && !["dark-glass", "white-glass", "brick"].includes(f7.erker) || f7.erkerPlan && !["box", "canted", "round"].includes(f7.erkerPlan)) throw new Error(`postwar feature reads: bad row ${id}`);
     }
     return set.features;
   }
   function validateSiblings(set) {
     if (set?.schemaVersion !== 1) throw new Error("postwar siblings: bad schema");
-    for (const [id, f4] of Object.entries(set.siblings)) if (!ID16.test(id) || !ID16.test(f4.from) || !["projecting", "round", "band"].includes(f4.balcony)) throw new Error(`postwar siblings: bad row ${id}`);
+    for (const [id, f7] of Object.entries(set.siblings)) if (!ID16.test(id) || !ID16.test(f7.from) || !["projecting", "round", "band"].includes(f7.balcony)) throw new Error(`postwar siblings: bad row ${id}`);
     return set.siblings;
   }
   var FEATURE_READS = validateFeatures(feature_reads_default);
@@ -11292,6 +12089,205 @@
   }
   var WALLS = validateWalls(corrected_walls_default).walls;
   var CORRECTED_WALL_COUNT = Object.keys(WALLS).length;
+
+  // src/canalRecall/look/c19Windows.ts
+  var C19_WINDOWS_DEFAULT = true;
+  function c19WindowsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("c19Windows");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallC19Windows === "boolean") return g3.__canalRecallC19Windows;
+      const e = search === void 0 ? g3.process?.env?.C19_WINDOWS : void 0;
+      return e === void 0 || e === "" ? C19_WINDOWS_DEFAULT : e !== "0";
+    } catch {
+      return C19_WINDOWS_DEFAULT;
+    }
+  }
+  var BASE = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", openingOccupancy: 0.66, openingHeight: 0.69, sash: "transom", trimDensity: "restrained", lintel: "none", frameCm: 9 };
+  var C19_CORRECTED = {
+    // was: arched lintel, six-over-six. Now: a segmental brick relieving arch over the square head (Brederodestraat 21-33).
+    5: { ...BASE, sash: "t-window", head: "brick-arch" },
+    // was: flat stone lintel, six-over-six. Now: a flat brick soldier course.
+    6: { ...BASE, head: "brick-flat" },
+    // was: stepped pale blocks under an arched lintel. Pass 1 drew a white stone segmental hood; pass 3: the brick arch with
+    // a white keystone (Brederodestraat 1-60, Kinkerstraat's arched side).
+    7: { ...BASE, sash: "t-window", head: "brick-arch", keystone: true },
+    // was: stepped pale blocks under a flat lintel, balanced. Now: a white flat lintel and light jamb blocks (Lennepkade 5-9).
+    8: { ...BASE, proportions: "balanced", openingHeight: 0.66, head: "stone-flat", paleAccents: true },
+    // was: dark frames, flat lintel, six-over-six. Now: dark sashes, a flat brick soldier course (Brederodestraat 25).
+    9: { ...BASE, sash: "t-window", frameTone: "dark", head: "brick-flat" }
+  };
+  var C19_KEYSTONE_OF_ARCH = 18 / 48;
+  var BRICK_TONE = {
+    "red-brick": { hueTarget: 49, chromaKeep: 0.42 },
+    "brown-brick": { hueTarget: 62, chromaKeep: 0.66 },
+    "dark-brick": { hueTarget: 60, chromaKeep: 0.8 },
+    "buff-brick": { hueTarget: 69, chromaKeep: 0.56 }
+  };
+  var BRICK_TONE_FAMILIES = Object.keys(BRICK_TONE);
+
+  // src/canalRecall/look/modern-frame-readings.json
+  var modern_frame_readings_default = {
+    v: 1,
+    source: "Lane C pass 2 (depth round 2026-12-11): frame tones read by hand from the city's panoramas (data.amsterdam.nl, CC BY 4.0); cut paths are under map-recall2-worktrees/_pruned-sheets/depth-20261211/. Only blocks read; only the pands each panorama shows.",
+    blocks: [
+      {
+        block: "jacob-van-lennepstraat-1981",
+        years: "1981-1983",
+        tone: "white",
+        note: "David's 2026-12-11 note ('these windows look really bad and flat'): red brick, white frames about 10 cm, a casement under a fixed light, light sills",
+        receipts: [
+          {
+            pano: "recording_2025-07-31_10-53-44_00368",
+            captured: "2025-07-31",
+            cut: "c19-windows/pass2/panos/note-225.png",
+            headingDeg: 225
+          },
+          {
+            pano: "b_20241211_0838_Track61_Sphere_00011",
+            captured: "2024-12-11",
+            cut: "c19-windows/pass2/panos/note-block-a.png",
+            headingDeg: 71.6
+          },
+          {
+            pano: "TMX7316010203-001877_pano_0004_000635",
+            captured: "2020-08-17",
+            cut: "c19-windows/pass2/panos/note-block-b.png",
+            headingDeg: 248.6
+          }
+        ],
+        pands: [
+          "w276372519",
+          "w276372592",
+          "w276372715",
+          "r3674868",
+          "r3674867"
+        ]
+      },
+      {
+        block: "dapperbuurt-1978",
+        years: "1978",
+        tone: "white",
+        note: "brown brick, white frames about 13 cm, sill board and a white strip over the head",
+        receipts: [
+          {
+            pano: "TMX7316010203-002417_pano_0026_000001",
+            captured: "2022-01-12",
+            cut: "c19-windows/pass2/panos/p1978.png",
+            headingDeg: 346.7
+          }
+        ],
+        pands: [
+          "0363100012122004"
+        ]
+      },
+      {
+        block: "dapperbuurt-1981",
+        years: "1981",
+        tone: "grey-blue",
+        hex: "#56626c",
+        note: "grey-brown brick, grey-blue frames about 13 cm, dark sill, a white floor band",
+        receipts: [
+          {
+            pano: "TMX7316010203-000248_pano_0000_000894",
+            captured: "2017-04-06",
+            cut: "c19-windows/pass2/panos/p1981-dapper.png",
+            headingDeg: 194.2
+          }
+        ],
+        pands: [
+          "0363100012089681"
+        ]
+      },
+      {
+        block: "red-brick-1982",
+        years: "1982",
+        tone: "white",
+        note: "red brick, white frames, sill",
+        receipts: [
+          {
+            pano: "TMX7316010203-002118_pano_0000_007595",
+            captured: "2021-04-26",
+            cut: "c19-windows/pass2/panos/p1982.png",
+            headingDeg: 340.5
+          }
+        ],
+        pands: [
+          "0363100012097110"
+        ]
+      },
+      {
+        block: "theodorus-dobbestraat-1953",
+        years: "1953",
+        tone: "white",
+        note: "brown brick portiek blocks, white frames, wide two- and three-light windows, cream balcony bands; the north side within 50 m of the pose, as the panorama shows it",
+        receipts: [
+          {
+            pano: "TMX7316010203-001891_pano_0000_000673",
+            captured: "2020-08-24",
+            cut: "poses2/postwar-row/pano.png",
+            headingDeg: 284
+          }
+        ],
+        pands: [
+          "0363100012202159",
+          "0363100012202158",
+          "0363100012202168",
+          "0363100012103311",
+          "0363100012202169",
+          "0363100012150319",
+          "0363100012202170",
+          "0363100012202171",
+          "0363100012202172",
+          "0363100012130925",
+          "0363100012202173",
+          "0363100012084657",
+          "0363100012202166",
+          "0363100012202167"
+        ]
+      }
+    ]
+  };
+
+  // src/canalRecall/look/modernWindows.ts
+  var MODERN_WINDOWS_DEFAULT = true;
+  function modernWindowsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("modernWindows");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallModernWindows === "boolean") return g3.__canalRecallModernWindows;
+      const e = search === void 0 ? g3.process?.env?.MODERN_WINDOWS : void 0;
+      return e === void 0 || e === "" ? MODERN_WINDOWS_DEFAULT : e !== "0";
+    } catch {
+      return MODERN_WINDOWS_DEFAULT;
+    }
+  }
+  var MODERN_DARK_FRAME = "#56626c";
+  var BASE2 = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.52, openingHeight: 0.6, trimDensity: "restrained", lintel: "none", frameCm: 11, sill: "board" };
+  var MODERN_CORRECTED = {
+    // brick, light frames: an opening casement under a toplight (1978 Dapperbuurt, 1981 Lennep block).
+    0: { ...BASE2, sash: "transom", wallMaterial: "brick" },
+    // brick, dark frames: the same window in the grey-blue frame.
+    1: { ...BASE2, sash: "transom", frameTone: "dark", frameHex: MODERN_DARK_FRAME, wallMaterial: "brick" },
+    // smooth, light frames: three lights, a toplight over two leaves (1950s portiek blocks).
+    2: { ...BASE2, sash: "paired-transom" },
+    // smooth, dark frames: three lights in grey-blue.
+    3: { ...BASE2, sash: "paired-transom", frameTone: "dark", frameHex: MODERN_DARK_FRAME }
+  };
+  var MODERN_DARK_STREETS = 0.2;
+  var MODERN_DARK_DRAWN = 0.4;
+  var MODERN_DARK_KEEP = MODERN_DARK_STREETS / MODERN_DARK_DRAWN;
+  var MODERN_FRAME_READINGS = new Map(
+    modern_frame_readings_default.blocks.flatMap((b) => b.pands.map((id) => [id, b.tone === "grey-blue" ? "grey-blue" : "white"]))
+  );
 
   // src/canalRecall/bayLook.ts
   var TALL_FRENCH_BALCONY = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.46, openingHeight: 0.8, sash: "plain", trimDensity: "restrained", lintel: "none", frameTone: "dark", wallMaterial: "brick", facadeAssembly: "french-balcony" };
@@ -11364,12 +12360,15 @@
     ]
   };
   var ARCHETYPES = Object.keys(BAY_STYLES);
+  var C19_FIX = c19WindowsOn();
+  var MODERN_FIX = modernWindowsOn();
+  var bayPreset = (archetype, style) => C19_FIX && archetype === "c19" && C19_CORRECTED[style] || MODERN_FIX && archetype === "modern" && MODERN_CORRECTED[style] || BAY_STYLES[archetype][style];
   var RESTRAINED_SHOP_CELL = { groundShop: "shopCafe", shopCafe: "shopCafe", shopBar: "shopBar", shopWindow: "shopWindow", shopDeli: "shopWindow", shopFlorist: "shopWindow", shopBike: "shopWindow" };
   var sharedRestrainedShops = newbuildFamilyEnabled() || buurtKitEnabled();
   var KIT_GROUND_SHARED = /* @__PURE__ */ new Set([PLAN_ZUID_CASEMENT, PLAN_ZUID_PAIRED]);
   function cellKey(archetype, style, kind, restrainedShop = false) {
     if ((kind === "ground" || kind === "groundDoor") && style !== 0 && KIT_GROUND_SHARED.has(BAY_STYLES[archetype][style])) return cellKey(archetype, 0, kind, restrainedShop);
-    const variant = { ...BAY_STYLES[archetype][style] };
+    const variant = { ...bayPreset(archetype, style) };
     if (kind === "plain") return `${archetype}|plain|${variant.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")}`;
     if (isShopKind(kind)) return `${archetype}|${restrainedShop && sharedRestrainedShops ? RESTRAINED_SHOP_CELL[kind] : kind}|${restrainedShop}`;
     if (kind === "upper") delete variant.groundAssembly;
@@ -11418,8 +12417,8 @@
     const sash = recipe.sash ?? (recipe.family === "punched" ? "plain" : "transom"), trim = recipe.trimDensity ?? "restrained";
     const material = recipe.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick");
     const key = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
-    const cached8 = recipeStyles.get(key);
-    if (cached8) return cached8[(h >>> 4) % cached8.length];
+    const cached10 = recipeStyles.get(key);
+    if (cached10) return cached10[(h >>> 4) % cached10.length];
     const scored = styles.map((v, i) => ({ i, score: (v.shape === "segmental" === (recipe.windowHead === "segmental") ? 8e3 : 0) + ((v.openingGroup ?? "none") === (recipe.openingGroup ?? "none") ? 4e3 : 0) + ((v.groundAssembly ?? "none") === (recipe.groundAssembly ?? "none") ? 2e3 : 0) + ((v.entranceAssembly ?? "none") === (recipe.entranceAssembly ?? "none") ? 1e3 : 0) + ((v.facadeAssembly ?? "none") === (recipe.facadeAssembly ?? "none") ? 1e3 : 0) + ((v.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")) === material ? 25 : 0) + ((v.sash ?? "six-over-six") === sash ? 50 : 0) + (v.trimDensity === trim ? 40 : 0) + ((v.family ?? "masonry") === recipe.family ? 100 : 0) + ((v.proportions ?? "tall") === proportion ? 8 : 0) + (!!v.paleAccents === pale ? 12 : 0) + (v.frameTone === "dark" === dark ? 10 : 0) + ((v.lintel ?? "flat") === lintel ? 6 : 0) }));
     const max = Math.max(...scored.map((v) => v.score)), ties = scored.filter((v) => v.score === max);
     const indices = ties.map((v) => v.i);
@@ -11450,9 +12449,17 @@
         ribbon: true
       };
     }
-    const row = (n, y, h, H2) => {
-      const g3 = bayWindowGeometry({ ...v, windows: n }, y, h, look);
-      return { ...rowPx(n, g3.y, g3.height, H2, g3.width), arch: v.shape === "arch" };
+    const row = (n, y, h, H2, ground = false) => {
+      const g3 = bayWindowGeometry({ ...v, windows: n }, y, h, look), base = { ...rowPx(n, g3.y, g3.height, H2, g3.width), arch: v.shape === "arch" };
+      if (ground && v.groundWide) {
+        const q2 = groundWideOf(BAY_W);
+        return { ...base, axes: [(q2.x + q2.w / 2) / BAY_W], width: q2.w / BAY_W };
+      }
+      if (v.pair === "wide-narrow" && n === 2) {
+        const q2 = pairLayout(BAY_W, g3.width);
+        return { ...base, axes: q2.map((o) => (o.x + o.w / 2) / BAY_W), width: q2[0].w / BAY_W, widths: q2.map((o) => o.w / BAY_W) };
+      }
+      return base;
     };
     const upper = v.archetype === "school" && !v.proportions ? { axes: [0.3, 0.7], width: 76 / BAY_W, sill: (STOREY_H - 248) / STOREY_H, head: (STOREY_H - 68) / STOREY_H } : row(v.windows, 62, 188, STOREY_H);
     const dw = bayDoorWindowGeometry(v, look), dg = bayDoorGeometry(v);
@@ -11475,11 +12482,11 @@
       const ground = { ...row(v.windows, 70, 240, GROUND_H), ...group };
       return { upper: { ...upper, ...group }, ground, doorWindow: { ...ground, axes: [0.17, 0.83], widths: [0.145, 0.145] }, door };
     }
-    return { upper, ground: row(v.windows, 70, 150, GROUND_H), doorWindow, door };
+    return { upper, ground: row(v.windows, 70, 150, GROUND_H, true), doorWindow, door };
   }
   function bayLookOpenings(id, style, look = "photo") {
     const archetype = style === "school" ? "school" : style === "c19" ? "c19" : style === "modern" || style === "postwar" || style === "tower" ? "modern" : "canal";
-    const v = BAY_STYLES[archetype][bayStyleForRecipe(id, archetype)];
+    const v = bayPreset(archetype, bayStyleForRecipe(id, archetype));
     return bayVariantOpenings({ archetype, kind: "upper", ...v }, look);
   }
   var PROCEDURAL = {
@@ -11535,11 +12542,11 @@
     const q2 = search ? /[?&]pilasterTone=(\w+)/.exec(search)?.[1] : void 0, v = q2 ?? env;
     return v === "0" || v === "off" || v === "false" ? false : v === "1" || v === "on" || v === "true" ? true : PILASTER_TONE_DEFAULT_ON;
   }
-  var cached6;
+  var cached7;
   function pilasterToneOn() {
-    if (cached6 !== void 0) return cached6;
+    if (cached7 !== void 0) return cached7;
     const g3 = globalThis;
-    return cached6 = pilasterToneEnabled(g3.location?.search ?? null, g3.process?.env?.PILASTER_TONE ?? null);
+    return cached7 = pilasterToneEnabled(g3.location?.search ?? null, g3.process?.env?.PILASTER_TONE ?? null);
   }
   var PILASTER_ID = "corner-pilasters";
   function pilasterStated(c) {
@@ -11553,6 +12560,24 @@
   function pilasterHex(c, pale, on = pilasterToneOn()) {
     if (!on || pilasterStated(c) || !c.wallHex) return pale;
     return darker(c.wallHex, PILASTER_SHADE);
+  }
+
+  // src/canalRecall/shopVerticals.ts
+  var PILASTER_RUN_ENDS_DEFAULT = true;
+  function pilasterRunEndsEnabled(search, env) {
+    const q2 = search ? /[?&]pilasterRunEnds=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? PILASTER_RUN_ENDS_DEFAULT : v === "1";
+  }
+  var runEndsCached;
+  function pilasterRunEndsOn() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallPilasterRunEnds === "boolean") return g3.__canalRecallPilasterRunEnds;
+    return runEndsCached ??= pilasterRunEndsEnabled(g3.location?.search ?? null, g3.process?.env?.PILASTER_RUN_ENDS ?? null);
+  }
+  function pilasterRunXs(xs, runStart, runEnd, on = pilasterRunEndsOn()) {
+    if (!on || xs.length === 0) return [...xs];
+    return xs.filter((_, i) => !(i === 0 && runStart === false) && !(i === xs.length - 1 && runEnd === false));
   }
 
   // src/canalRecall/projectionWindowFit.ts
@@ -11785,6 +12810,22 @@
     return out;
   }
 
+  // src/canalRecall/feedbackLateFlags.ts
+  function flag3(global, name, env) {
+    const off = new RegExp(`[?&]${name}=(0|false|off)\\b`);
+    let cached10;
+    return () => {
+      const g3 = globalThis;
+      if (typeof g3[global] === "boolean") return g3[global];
+      return cached10 ??= !(off.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "0");
+    };
+  }
+  var flowerFitOn = flag3("__canalRecallFlowerFit", "flowerFit", "FLOWER_FIT");
+  var doorHeadFitOn = flag3("__canalRecallDoorHeadFit", "doorHeadFit", "DOOR_HEAD_FIT");
+  var DOOR_HEAD_CLEAR_M = 0.35;
+  var cornerFitOn = flag3("__canalRecallCornerFit", "cornerFit", "CORNER_FIT");
+  var garageFitOn = flag3("__canalRecallGarageFit", "garageFit", "GARAGE_FIT");
+
   // src/canalRecall/facadeOrnaments.ts
   var WHITE = "#efece4";
   var CREAM = "#e4d9bf";
@@ -11807,14 +12848,14 @@
   };
   var storeyZ = (c, s) => c.base + c.layout.groundM + s * c.layout.storeyM;
   function windowSpans(c, s) {
-    const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, out = [];
+    const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, g3 = l.gridStartM ?? 0, out = [];
     const doors = new Set(l.doorBays);
     for (let i = 0; i < l.bays; i++) {
       const row = s >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c.shopfront ? null : o.ground;
       if (!row) continue;
       const z = s >= 0 ? storeyZ(c, s) : c.base, h = s >= 0 ? l.storeyM : l.groundM;
       const share = s >= 0 ? c.rowDress?.windowShare : void 0;
-      for (const [index, axis] of row.axes.entries()) out.push({ x: (i + axis) * bw, hw: share ? share * bw / row.axes.length / 2 - ROW_FRAME_M : (row.widths?.[index] ?? row.width) * bw / 2, z0: z + row.sill * h, z1: z + row.head * h });
+      for (const [index, axis] of row.axes.entries()) out.push({ x: g3 + (i + axis) * bw, hw: share ? share * bw / row.axes.length / 2 - ROW_FRAME_M : (row.widths?.[index] ?? row.width) * bw / 2, z0: z + row.sill * h, z1: z + row.head * h });
     }
     return out;
   }
@@ -11824,8 +12865,8 @@
   }
   function doorSpans(c) {
     if (!c.layout.doorBays.length || !c.groundLevel) return [];
-    const d = openingsOf(c).door, bw = c.layout.bayWidthM, g3 = c.layout.groundM;
-    return c.layout.doorBays.map((b) => ({ x: (b + d.axis) * bw, hw: d.width * bw / 2, z0: c.base + d.bottom * g3, z1: c.base + d.top * g3 }));
+    const d = openingsOf(c).door, bw = c.layout.bayWidthM, g3 = c.layout.groundM, g0 = c.layout.gridStartM ?? 0;
+    return c.layout.doorBays.map((b) => ({ x: g0 + (b + d.axis) * bw, hw: c.doorAt?.hw ?? d.width * bw / 2, z0: c.doorAt?.z0 ?? c.base + d.bottom * g3, z1: c.doorAt?.z1 ?? c.base + d.top * g3 }));
   }
   function pierXs(c) {
     const xs = windowSpans(c, 0).map((w) => w.x).sort((a, b) => a - b), out = [Math.min(0.2, c.f.len / 4)];
@@ -11842,6 +12883,7 @@
     return out;
   }
   function storeysThatFit(c, s, perWindow, max) {
+    if (c.layout.storeys < 1) return 0;
     const per = Math.max(1, windowSpans(c, 0).length) * perWindow;
     return Math.max(1, Math.min(max, c.layout.storeys, Math.floor(s.room() / per)));
   }
@@ -12054,23 +13096,23 @@
   function rowErker(c, s) {
     const p = erkerPlan(c), e = c.rowDress?.erker;
     if (!p || !e) return;
-    const E = ROW_ERKER, f4 = c.f, { xa, xb, fa, fb, d, zb, zt } = p;
-    const P2 = (x, o, z) => [f4.x0 + f4.ux * x + f4.nx * o, f4.y0 + f4.uy * x + f4.ny * o, z];
+    const E = ROW_ERKER, f7 = c.f, { xa, xb, fa, fb, d, zb, zt } = p;
+    const P2 = (x, o, z) => [f7.x0 + f7.ux * x + f7.nx * o, f7.y0 + f7.uy * x + f7.ny * o, z];
     const faces = [[[xa, 0], [fa, d]], [[fa, d], [fb, d]], [[fb, d], [xb, 0]]];
     const quadOn = (q2, u0, u1, out, z0, z1, hex) => {
       const [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
       const nx = -dy / l, no = dx / l;
       const X = (u) => a[0] + dx * u + nx * out, O = (u) => a[1] + dy * u + no * out;
-      const n = [f4.ux * nx + f4.nx * no, f4.uy * nx + f4.ny * no, 0];
+      const n = [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0];
       s.quad(P2(X(u0), O(u0), z0), P2(X(u1), O(u1), z0), P2(X(u1), O(u1), z1), P2(X(u0), O(u0), z1), n, hex);
     };
     for (const q2 of faces) if (Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]) > 0.05) quadOn(q2, 0, 1, 0, zb, zt, WHITE);
-    s.box(f4, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE, true);
-    s.box(f4, xa - E.capOut, xb + E.capOut, 0, d + E.capOut, zt, zt + E.cap, WHITE, true);
+    s.box(f7, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE, true);
+    s.box(f7, xa - E.capOut, xb + E.capOut, 0, d + E.capOut, zt, zt + E.cap, WHITE, true);
     for (const x of [xa + E.console.inset, xb - E.console.inset]) {
       const C = E.console, z = zb - E.slab;
-      s.box(f4, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.arm, z, WHITE, true);
-      s.slope(f4, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.drop, z - C.arm, WHITE);
+      s.box(f7, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.arm, z, WHITE, true);
+      s.slope(f7, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.drop, z - C.arm, WHITE);
     }
     for (const k of p.rows) {
       const zf = storeyZ(c, k - 1), za = zf + E.foot, zh = Math.min(zf + c.layout.storeyM - E.head, zt - 0.12);
@@ -12158,7 +13200,7 @@
     const P2 = STOOP_PARALLEL, plan = stoopFlights(c.f.len, d, n, form);
     if (!plan) return false;
     const { lx0, lx1, flights } = plan, steps = n - 1;
-    const ends = flights.map((f4) => f4.dir > 0 ? lx1 + steps * f4.tread : lx0 - steps * f4.tread);
+    const ends = flights.map((f7) => f7.dir > 0 ? lx1 + steps * f7.tread : lx0 - steps * f7.tread);
     let lo = Math.min(lx0, ...ends), hi = Math.max(lx1, ...ends);
     for (const w of windowSpans(c, -1)) if (w.x + w.hw + STOOP2.shutters > lo && w.x - w.hw - STOOP2.shutters < hi) {
       lo = Math.min(lo, w.x - w.hw);
@@ -12166,15 +13208,15 @@
     }
     for (const [a, b, z0, z1] of stoopHiddenWindows(c, lo, hi)) s.strip(c.f, a, b, 0.1, z0, z1, c.wallHex);
     s.box(c.f, lx0, lx1, 0, P2.PD, c.base, d.z0, STOOP2.hex);
-    for (const f4 of flights) for (let k = 0; k < steps; k++) {
-      const reach = (steps - k) * f4.tread, a = f4.dir > 0 ? lx1 : lx0 - reach, b = f4.dir > 0 ? lx1 + reach : lx0;
+    for (const f7 of flights) for (let k = 0; k < steps; k++) {
+      const reach = (steps - k) * f7.tread, a = f7.dir > 0 ? lx1 : lx0 - reach, b = f7.dir > 0 ? lx1 + reach : lx0;
       s.box(c.f, a, b, 0, P2.FW, c.base + k * rise, c.base + (k + 1) * rise, STOOP2.hex);
     }
     if (!rail3) return true;
     ironRail(c, s, P2.PD - 0.02, lx0, d.z0, lx1, d.z0);
-    for (const f4 of flights) {
-      const x0 = f4.dir > 0 ? lx1 : lx0, x1 = x0 + f4.dir * steps * f4.tread;
-      ironRail(c, s, P2.FW - 0.02, x0, d.z0, x1 - f4.dir * f4.tread * 0.5, c.base + rise);
+    for (const f7 of flights) {
+      const x0 = f7.dir > 0 ? lx1 : lx0, x1 = x0 + f7.dir * steps * f7.tread;
+      ironRail(c, s, P2.FW - 0.02, x0, d.z0, x1 - f7.dir * f7.tread * 0.5, c.base + rise);
     }
     return true;
   }
@@ -12340,11 +13382,11 @@
         s.wallQuad(c.f, [[x - W2 * 0.35, zb - 0.26], [x + W2 * 0.35, zb - 0.26], [x + 0.01, zb - h * 0.7], [x - 0.01, zb - h * 0.7]], K2.console.out * 0.6 + 0.01, shadeHex2(P2, 0.8));
       }
     } else if (dr.supports === "dentils") {
-      const D = ROW_DENTILS, n = Math.max(4, Math.round(L / D.pitch));
-      s.strip(c.f, 0, L, 0.035, zb - D.h, zb, shadeHex2(P2, K2.soffit));
+      const D2 = ROW_DENTILS, n = Math.max(4, Math.round(L / D2.pitch));
+      s.strip(c.f, 0, L, 0.035, zb - D2.h, zb, shadeHex2(P2, K2.soffit));
       for (let i = 0; i < n; i++) {
         const x = (i + 0.5) * L / n;
-        s.box(c.f, Math.max(0, x - D.w / 2), Math.min(L, x + D.w / 2), 0, K2.bedOut + 0.06, zb - D.h, zb, P2);
+        s.box(c.f, Math.max(0, x - D2.w / 2), Math.min(L, x + D2.w / 2), 0, K2.bedOut + 0.06, zb - D2.h, zb, P2);
       }
     }
     s.box(c.f, 0, L, 0, K2.bedOut, zb, zc, shadeHex2(P2, 0.84), true);
@@ -12477,6 +13519,48 @@
     for (const d of [doorSpan(c), stoopDoor(c)]) if (d) holes.push([d.x - d.hw - 0.3, d.x + d.hw + 0.3, d.z0 - m, d.z1 + 1]);
     return holes;
   }
+  var BAND_GLASS_CLEAR_M = 0.02;
+  function wallOpeningRects(c) {
+    const out = [];
+    if (c.rowDress?.windows?.length) {
+      for (const w of rowWindowsOf(c)) out.push({ a0: w.x0, a1: w.x1, z0: w.z0, z1: w.z1, storey: w.storey - 1 });
+    } else {
+      for (let k = 0; k < c.layout.storeys; k++) for (const w of windowSpans(c, k)) out.push({ a0: w.x - w.hw, a1: w.x + w.hw, z0: w.z0, z1: w.z1, storey: k });
+    }
+    for (const w of windowSpans(c, -1)) out.push({ a0: w.x - w.hw, a1: w.x + w.hw, z0: w.z0, z1: w.z1, storey: -1 });
+    for (const d of [...doorSpans(c), ...stoopDoor(c) ? [stoopDoor(c)] : []]) out.push({ a0: d.x - d.hw, a1: d.x + d.hw, z0: d.z0, z1: d.z1, storey: -1 });
+    return out;
+  }
+  function spandrelBounds(c, k, openings = wallOpeningRects(c)) {
+    let belowMax = c.base, aboveMin = c.top;
+    for (const o of openings) {
+      if (o.storey === k - 1 && o.z1 > belowMax) belowMax = o.z1;
+      if (o.storey === k && o.z0 < aboveMin) aboveMin = o.z0;
+    }
+    const lo = belowMax > c.base ? belowMax + BAND_GLASS_CLEAR_M : c.base;
+    const hi = aboveMin < c.top ? aboveMin - BAND_GLASS_CLEAR_M : c.top;
+    return [lo, hi];
+  }
+  function fitBandToSpandrel(c, k, z0, z1, minH = 0.035, openings) {
+    const [lo, hi] = spandrelBounds(c, k, openings);
+    if (hi - lo < minH) return null;
+    if (z0 >= lo && z1 <= hi) return [z0, z1];
+    const h = Math.min(z1 - z0, hi - lo);
+    const a0 = Math.max(lo, Math.min(z0, hi - h));
+    return [a0, a0 + h];
+  }
+  function drawClearBand(c, s, k, z0, z1, out, hex, minH = 0.035) {
+    const openings = wallOpeningRects(c);
+    const fit = fitBandToSpandrel(c, k, z0, z1, minH, openings);
+    if (!fit) return;
+    const [bz0, bz1] = fit, m = 0.02;
+    const cutHoles = [];
+    for (const o of openings) {
+      if (o.z0 < bz1 + 0.01 && o.z1 > bz0 - 0.01) cutHoles.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
+    }
+    if (!cutHoles.length) s.strip(c.f, 0, c.f.len, out, bz0, bz1, hex);
+    else rowBand(c, s, cutHoles, bz0, bz1, out, hex);
+  }
   function rowBand(c, s, holes, z0, z1, out, hex) {
     const cut = holes.filter((h) => h[2] < z1 && h[3] > z0).sort((a, b) => a[0] - b[0]);
     let x = 0;
@@ -12494,18 +13578,24 @@
       const med = (v) => v.sort((p, q2) => p - q2)[Math.floor(v.length / 2)];
       for (const ws of byStorey.values()) {
         const z0 = med(ws.map((w) => w.z0)), z1 = med(ws.map((w) => w.z1));
-        for (const f4 of ROW_BANDS.spekLines) {
-          const a = z0 + (z1 - z0) * f4 - ROW_BANDS.spek / 2;
+        for (const f7 of ROW_BANDS.spekLines) {
+          const a = z0 + (z1 - z0) * f7 - ROW_BANDS.spek / 2;
           if (a + ROW_BANDS.spek <= top) rowBand(c, s, holes, a, a + ROW_BANDS.spek, ROW_BANDS.spekOut, CREAM);
         }
       }
       return true;
     }
+    const openings = wallOpeningRects(c);
     for (let k = 0; k < Math.min(6, l.storeys); k++) {
-      const z = kind === "floor-cornices" ? storeyZ(c, k) - 0.06 : storeyZ(c, k) + o.upper.sill * l.storeyM - ROW_BANDS.course - 0.02;
-      if (z + ROW_BANDS.course > top) continue;
-      if (kind === "floor-cornices") rowBand(c, s, [], z, z + ROW_BANDS.floor, ROW_BANDS.floorOut, hex);
-      else rowBand(c, s, holes, z, z + ROW_BANDS.course, ROW_BANDS.courseOut, hex);
+      const rowSills = c.rowDress.windows?.length ? rowWindowsOf(c).filter((w) => w.storey === k + 1).map((w) => w.z0) : [];
+      const sillZ = rowSills.length ? Math.min(...rowSills) : storeyZ(c, k) + o.upper.sill * l.storeyM;
+      const rawZ = kind === "floor-cornices" ? storeyZ(c, k) - 0.06 : sillZ - ROW_BANDS.course - 0.02;
+      const bandH = kind === "floor-cornices" ? ROW_BANDS.floor : ROW_BANDS.course;
+      if (rawZ + bandH > top) continue;
+      const fit = fitBandToSpandrel(c, k, rawZ, rawZ + bandH, 0.04, openings);
+      if (!fit || fit[1] > top) continue;
+      if (kind === "floor-cornices") rowBand(c, s, holes, fit[0], fit[1], ROW_BANDS.floorOut, hex);
+      else rowBand(c, s, holes, fit[0], fit[1], ROW_BANDS.courseOut, hex);
     }
     return true;
   }
@@ -12585,8 +13675,8 @@
     { id: "row-floors", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-floors", build: (c, s) => {
       const fl = c.rowDress?.floorsM, top = c.top - (c.rowDress?.cornice ? 0.95 : 0.3);
       if (!fl) return;
-      for (const f4 of fl) {
-        const z = c.base + f4;
+      for (const f7 of fl) {
+        const z = c.base + f7;
         if (z > c.base + 0.5 && z + ROW_BANDS.floor < top) rowBand(c, s, [], z - ROW_BANDS.floor / 2, z + ROW_BANDS.floor / 2, ROW_BANDS.floorOut, ROW_BANDS.floorHex);
       }
     } },
@@ -12629,19 +13719,19 @@
         for (const [p, q2] of doors) {
           const w = q2 - p, m = (p + q2) / 2, rise = b.head === "round" ? w / 2 : Math.max(0.2, w / 5), zs = Math.min(zt - K2.ledge - 0.08 - rise - K2.ring, c.base + K2.doorH);
           if (zs - c.base < 1.2) continue;
-          const N = 12, arc = (r, t) => {
+          const N2 = 12, arc = (r, t) => {
             const R = (w * w / 4 + rise * rise) / (2 * rise), cz = zs + rise - R, half = Math.asin(Math.min(1, w / 2 / R)), a = -half + 2 * half * t;
             return [m + (R + r) * Math.sin(a), cz + (R + r) * Math.cos(a)];
           };
           s.wallQuad(c.f, [[p, c.base], [q2, c.base], [q2, zs], [p, zs]], K2.out + 6e-3, K2.recess);
-          for (let i = 0; i < N; i++) {
-            const a = arc(0, i / N), d = arc(0, (i + 1) / N);
+          for (let i = 0; i < N2; i++) {
+            const a = arc(0, i / N2), d = arc(0, (i + 1) / N2);
             s.wallQuad(c.f, [[a[0], zs], [d[0], zs], d, a], K2.out + 6e-3, K2.recess);
           }
           s.wallQuad(c.f, [[p + 0.08, c.base], [q2 - 0.08, c.base], [q2 - 0.08, zs - 0.05], [p + 0.08, zs - 0.05]], K2.out + 0.01, ROW_DOORCASE.black);
-          for (let i = 0; i < N; i++) {
-            const a0 = arc(0, i / N), a1 = arc(0, (i + 1) / N), b1 = arc(K2.ring, (i + 1) / N), b0 = arc(K2.ring, i / N);
-            s.wallQuad(c.f, [a0, a1, b1, b0], K2.out + 0.02 + i % 2 * 4e-3, shadeHex2(b.hex, i === N / 2 || i === N / 2 - 1 ? 1.16 : 1.06));
+          for (let i = 0; i < N2; i++) {
+            const a0 = arc(0, i / N2), a1 = arc(0, (i + 1) / N2), b1 = arc(K2.ring, (i + 1) / N2), b0 = arc(K2.ring, i / N2);
+            s.wallQuad(c.f, [a0, a1, b1, b0], K2.out + 0.02 + i % 2 * 4e-3, shadeHex2(b.hex, i === N2 / 2 || i === N2 / 2 - 1 ? 1.16 : 1.06));
           }
           for (const [a, d] of [[p - K2.ring * 0.7, p], [q2, q2 + K2.ring * 0.7]]) s.strip(c.f, a, d, K2.out + 0.02, c.base, zs, shadeHex2(b.hex, 1.06));
         }
@@ -12724,12 +13814,12 @@
       if (!kind || c.roofKind === "gable") return;
       const simple = kind === "simple";
       if (kind === "frieze") {
-        const D = ROW_DENTILS, z0 = t - 0.2 - D.bed;
+        const D2 = ROW_DENTILS, z0 = t - 0.2 - D2.bed;
         s.strip(c.f, 0, c.f.len, 0.02, z0, t - 0.2, shadeHex2(c.wallHex, 1.25));
-        const n = Math.max(4, Math.round(c.f.len / D.pitch));
+        const n = Math.max(4, Math.round(c.f.len / D2.pitch));
         for (let i = 0; i < n; i++) {
           const x = (i + 0.5) * c.f.len / n;
-          s.box(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.02, 0.12, t - 0.2 - D.h, t - 0.2, WHITE);
+          s.box(c.f, Math.max(0, x - D2.w / 2), Math.min(c.f.len, x + D2.w / 2), 0.02, 0.12, t - 0.2 - D2.h, t - 0.2, WHITE);
         }
         s.box(c.f, 0, c.f.len, 0, 0.22, t - 0.2, t, WHITE, true);
         return;
@@ -12744,10 +13834,10 @@
           s.box(c.f, Math.max(0, x - C.console / 2), Math.min(c.f.len, x + C.console / 2), 0.03, 0.3, c0, t - 0.4, WHITE);
         }
         if (kind === "bracketed") {
-          const D = ROW_DENTILS, m = Math.max(4, Math.round(c.f.len / D.pitch));
+          const D2 = ROW_DENTILS, m = Math.max(4, Math.round(c.f.len / D2.pitch));
           for (let i = 0; i < m; i++) {
             const x = (i + 0.5) * c.f.len / m;
-            s.strip(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.1, t - 0.4 - D.h, t - 0.4, WHITE);
+            s.strip(c.f, Math.max(0, x - D2.w / 2), Math.min(c.f.len, x + D2.w / 2), 0.1, t - 0.4 - D2.h, t - 0.4, WHITE);
           }
         }
       }
@@ -12814,6 +13904,7 @@
     } },
     // --- Doors ------------------------------------------------------------------------------------
     { id: "door-surround", styles: CANAL, p: { canal: 0.5, c19: 0.4 }, street: true, group: "door-frame", build: (c, s, r) => {
+      if (c.shopfront && c.groundLevel) return;
       if (c.recipe && c.recipe.trimDensity !== "ornate") {
         restrainedDoorSurround(c, s, r);
         return;
@@ -12832,6 +13923,7 @@
       }
     } },
     { id: "portiek", styles: CANAL, p: { c19: 0.35, canal: 0.06 }, street: true, group: "door-frame", build: (c, s) => {
+      if (c.shopfront && c.groundLevel) return;
       const d = doorSpan(c);
       if (!d || !c.groundLevel) return;
       const l = d.x - d.hw - 0.05, rr = d.x + d.hw + 0.05, top = d.z1 + 0.3;
@@ -12847,6 +13939,7 @@
       for (let k = 0; k < 4; k++) s.box(c.f, l + 0.02, rr - 0.02, 0, 0.75 - k * 0.18, c.base + k * 0.2, c.base + (k + 1) * 0.2, STONE);
     } },
     { id: "brick-door-arch", styles: ["school"], p: 0.4, street: true, group: "door-frame", build: (c, s) => {
+      if (c.shopfront && c.groundLevel) return;
       const d = doorSpan(c);
       if (!d) return;
       const l = d.x - d.hw, rr = d.x + d.hw, brick = shadeHex2(c.wallHex, 0.78), top = d.z1 + 0.05;
@@ -12877,11 +13970,20 @@
     // --- Windows ---------------------------------------------------------------------------------
     { id: "window-sills", styles: ["canal", "c19", "school"], p: { canal: 0.6, c19: 0.5, school: 0.35 }, wide: true, build: (c, s, r) => {
       const hex = c.style === "school" || r < 0.25 ? STONE : WHITE, n = storeysThatFit(c, s, 4, 6);
-      for (let k = -1; k < n; k++) for (const w of windowSpans(c, k)) s.strip(c.f, w.x - w.hw - 0.07, w.x + w.hw + 0.07, 0.11, w.z0 - 0.08, w.z0, hex);
+      for (let k = c.shopfront && c.groundLevel ? 0 : -1; k < n; k++) for (const w of windowSpans(c, k)) s.strip(c.f, w.x - w.hw - 0.07, w.x + w.hw + 0.07, 0.11, w.z0 - 0.08, w.z0, hex);
     } },
     { id: "white-lintels", styles: CANAL, p: { canal: 0.4, c19: 0.12 }, wide: true, group: "window-head", build: (c, s, r) => {
       const o = openingsOf(c);
       if (o.ribbon || c.recipe?.windowHead === "segmental") return;
+      if (o.c19Head) {
+        const n2 = storeysThatFit(c, s, 4, 5), H2 = C19_HEAD;
+        for (let k = 0; k < n2; k++) for (const w of windowSpans(c, k)) {
+          const ww = 2 * w.hw;
+          if (o.c19Head.head === "stone-flat") s.strip(c.f, w.x - w.hw - H2.stoneFlatOver / 100, w.x + w.hw + H2.stoneFlatOver / 100, 0.04, w.z1, w.z1 + H2.stoneFlatH / 100, WHITE);
+          else if (o.c19Head.keystone && o.c19Head.head.endsWith("arch")) s.strip(c.f, w.x - ww * H2.keyW / 2, w.x + ww * H2.keyW / 2, 0.05, w.z1 + ww * H2.archRise - 0.02, w.z1 + ww * (H2.archRise + H2.archRing) + 0.03, WHITE);
+        }
+        return;
+      }
       const restrained = !!c.recipe && c.recipe.trimDensity !== "ornate";
       const key = !restrained && r < 0.55, n = storeysThatFit(c, s, key ? 8 : 4, 5);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
@@ -12935,7 +14037,7 @@
       for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
         const zt = w.z1 - (w.z1 - w.z0) * 0.3;
         s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.04, zt - 0.03, zt + 0.03, hex);
-        for (const f4 of [-1 / 3, 1 / 3]) s.strip(c.f, w.x + f4 * w.hw * 2 - 0.025, w.x + f4 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex);
+        for (const f7 of [-1 / 3, 1 / 3]) s.strip(c.f, w.x + f7 * w.hw * 2 - 0.025, w.x + f7 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex);
       }
     } },
     // --- Bands and courses ---------------------------------------------------------------------
@@ -12944,7 +14046,7 @@
       if (rowBands(c, s, "floor-cornices", ROW_BANDS.floorHex)) return;
       for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
         const z = storeyZ(c, k);
-        s.strip(c.f, 0, c.f.len, 0.08, c.bandM ? z - c.bandM / 2 : z - 0.03, c.bandM ? z + c.bandM / 2 : z + 0.04, hex);
+        drawClearBand(c, s, k, c.bandM ? z - c.bandM / 2 : z - 0.03, c.bandM ? z + c.bandM / 2 : z + 0.04, 0.08, hex);
       }
     } },
     { id: "speklagen", styles: CANAL, p: 0, wide: true, build: (c, s) => {
@@ -12967,7 +14069,7 @@
       const o = openingsOf(c);
       for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
         const z = storeyZ(c, k) + o.upper.sill * c.layout.storeyM;
-        s.strip(c.f, 0, c.f.len, 0.06, c.bandM ? z - 0.04 - c.bandM : z - 0.1, z - 0.04, CREAM);
+        drawClearBand(c, s, k, c.bandM ? z - 0.04 - c.bandM : z - 0.1, z - 0.04, 0.06, CREAM);
       }
     } },
     { id: "ribbon-bands", styles: ["school"], p: 0.35, wide: true, build: (c, s, r) => {
@@ -12975,21 +14077,21 @@
       for (let k = 0; k < Math.min(5, c.layout.storeys); k++) {
         const w = windowSpans(c, k)[0];
         if (!w) continue;
-        s.strip(c.f, 0, c.f.len, 0.06, w.z0 - 0.14, w.z0 - 0.02, hex);
-        s.strip(c.f, 0, c.f.len, 0.06, w.z1 + 0.04, w.z1 + 0.14, hex);
+        drawClearBand(c, s, k, w.z0 - 0.14, w.z0 - 0.02, 0.06, hex);
+        drawClearBand(c, s, k + 1, w.z1 + 0.04, w.z1 + 0.14, 0.06, hex);
       }
     } },
     { id: "floor-slab-edges", styles: ["postwar", "modern", "tower"], p: { postwar: 0.4, modern: 0.25, tower: 0.3 }, wide: true, build: (c, s) => {
       for (let k = 0; k < Math.min(10, c.layout.storeys); k++) {
         const z = storeyZ(c, k);
-        s.strip(c.f, 0, c.f.len, 0.1, z - 0.12, z + 0.1, WHITE);
+        drawClearBand(c, s, k, z - 0.12, z + 0.1, 0.1, WHITE);
       }
     } },
     // --- Piers, pilasters, fins ------------------------------------------------------------------
     { id: "corner-pilasters", styles: CANAL, p: { canal: 0.22, c19: 0.3 }, wide: true, street: true, build: (c, s, r) => {
       if (c.layout.storeys < 1) return;
       const hex = pilasterHex(c, r < 0.6 ? WHITE : STONE), z0 = storeyZ(c, 0) - 0.15, z1 = c.top - 0.45;
-      const xs = c.f.len >= 9 && r < 0.3 ? pierXs(c) : [0, c.f.len];
+      const xs = pilasterRunXs(c.f.len >= 9 && r < 0.3 ? pierXs(c) : [0, c.f.len], c.runStart, c.runEnd);
       for (const x of xs.slice(0, 6)) {
         const a0 = Math.max(0, Math.min(c.f.len - 0.42, x - 0.21)), a1 = a0 + 0.42;
         s.box(c.f, a0, a1, 0, 0.1, z0, z1, hex, true);
@@ -13023,7 +14125,7 @@
       for (const [a0, a1] of aroundDoor(c, 0, c.f.len, 0.05)) s.strip(c.f, a0, a1, 0.08, top, top + 0.08, WHITE);
     } },
     { id: "stone-plinth-band", styles: ["school"], p: 0.45, wide: true, group: "plinth", build: (c, s, r) => {
-      if (!c.groundLevel) return;
+      if (!c.groundLevel || c.shopfront) return;
       const hex = r < 0.5 ? BLUESTONE : pickOf(GLAZED_TILE, r * 2);
       for (const [a0, a1] of aroundDoor(c, 0, c.f.len, 0.02)) {
         s.strip(c.f, a0, a1, 0.05, c.base, c.base + 0.85, hex);
@@ -13052,7 +14154,14 @@
     // --- Amsterdam School specials ------------------------------------------------------------
     { id: "corner-sculpture", styles: ["school"], p: 0.2, street: true, build: (c, s, r) => {
       if (c.layout.storeys < 1) return;
-      const right = r < 0.5, z = storeyZ(c, 0) - 0.2, L = c.f.len;
+      let right = r < 0.5, z = storeyZ(c, 0) - 0.2;
+      const L = c.f.len;
+      if (cornerFitOn()) {
+        const ends = c.streetCornerEnds;
+        if (!ends || !ends.start && !ends.end) return;
+        if (ends.start !== ends.end) right = ends.end;
+        if (c.shopfront) z = storeyZ(c, 0) + 0.4;
+      }
       const at = (a0, a1) => right ? [L - a1, L - a0] : [a0, a1];
       for (const [a0, a1, o, z0, z1] of [[0, 0.7, 0.3, z - 0.35, z], [0, 0.55, 0.48, z, z + 0.45], [0, 0.4, 0.58, z + 0.45, z + 0.95], [0.08, 0.32, 0.5, z + 0.95, z + 1.2]]) {
         const [p, q2] = at(a0, a1);
@@ -13061,12 +14170,45 @@
     } },
     { id: "school-tower", styles: ["school"], p: 0.1, wide: true, street: true, rise: 2.3, build: (c, s, r) => {
       if (c.f.len < 8 || c.layout.storeys < 2) return;
-      const L = c.f.len, w = 1.6, a0 = r < 0.5 ? 0 : L - w, brick = shadeHex2(c.wallHex, 0.86);
+      let right = r >= 0.5;
+      if (cornerFitOn()) {
+        const ends = c.streetCornerEnds;
+        if (!ends || !ends.start && !ends.end) return;
+        if (ends.start !== ends.end) right = ends.end;
+      }
+      const L = c.f.len, w = 1.6, a0 = right ? L - w : 0, brick = shadeHex2(c.wallHex, 0.86);
       s.box(c.f, a0, a0 + w, 0, 0.4, storeyZ(c, 0), c.top + 2, brick, true, true);
       s.box(c.f, a0 - 0.05, a0 + w + 0.05, -0.05, 0.48, c.top + 2, c.top + 2.15, CREAM, true, true);
       s.strip(c.f, a0 + w / 2 - 0.2, a0 + w / 2 + 0.2, 0.42, storeyZ(c, 1), c.top + 1.6, "#4d5f6b", 0.02);
     } }
   ];
+
+  // src/canalRecall/canalStoops.ts
+  var STOOPS_DEFAULT = false;
+  var STOOP_HARDSTONE = "#9a9fa3";
+  function stoopsEnabled(search, env) {
+    let q2 = null;
+    try {
+      q2 = search ? new URLSearchParams(search).get("stoops") : null;
+    } catch {
+    }
+    const v = q2 ?? env ?? null;
+    return v === null || v === "" ? STOOPS_DEFAULT : v === "1";
+  }
+  var cached8;
+  function stoopsOn() {
+    if (cached8 !== void 0) return cached8;
+    const g3 = globalThis;
+    const q2 = (() => {
+      try {
+        return g3.location?.search ? new URLSearchParams(g3.location.search).get("stoops") : null;
+      } catch {
+        return null;
+      }
+    })();
+    if (q2 === null && typeof g3.__canalRecallStoops === "boolean") return cached8 = g3.__canalRecallStoops;
+    return cached8 = stoopsEnabled(g3.location?.search ?? null, g3.process?.env?.STOOPS ?? null);
+  }
 
   // src/canalRecall/stoopExtra.ts
   var GENERIC_STOOP = {
@@ -13080,34 +14222,78 @@
     stone: "#cfc6b4",
     painted: "#efece4"
   };
+  var STOOP_MEETS_DOOR = { marginM: 0.1, sideMarginM: 0.25, sideDepthM: 1, minSillM: 0.36 };
   function genericStoopPlan(c) {
     const s = c.stoop, d = doorSpan(c);
     if (!s || !d || c.shopfront) return null;
-    const rise = s.riseM ?? STOOP.riseM;
-    const sill = Math.min(s.steps ? s.steps * rise : GENERIC_STOOP.sillM, GENERIC_STOOP.maxSillShare * c.layout.groundM);
-    const ctx = { doorLeftM: d.x - d.hw, doorWidthM: 2 * d.hw, sillM: sill, frontWidthM: c.f.len, zoneM: c.stoopReachM };
+    const rise = s.riseM ?? STOOP.riseM, meet = stoopsOn();
+    const wanted = Math.min(s.steps ? s.steps * rise : GENERIC_STOOP.sillM, GENERIC_STOOP.maxSillShare * c.layout.groundM);
+    const doorCap = c.layout.groundM - RAISED_DOOR.headroomM - RAISED_DOOR.minLeafM;
+    if (meet && (d.z1 - d.z0 < RAISED_DOOR.minLeafM || Math.min(wanted, doorCap) < STOOP_MEETS_DOOR.minSillM)) return null;
+    const capped = meet && doorCap < wanted, sill = capped ? doorCap : wanted;
+    const hw = meet ? raisedDoorSpan(c, c.base + sill)?.hw ?? d.hw : d.hw;
+    const ctx = { doorLeftM: d.x - hw, doorWidthM: 2 * hw, sillM: sill, frontWidthM: c.f.len, zoneM: c.stoopReachM };
     const under = s.under === "door" && sill < STOOP.underDoor.minSillM ? sill >= STOOP.underWindow.minSillM ? "window" : "closed" : s.under === "window" && sill < STOOP.underWindow.minSillM ? "closed" : s.under;
-    const want = { ...s, riseM: void 0, steps: s.steps ?? Math.max(2, Math.round(sill / rise)), ...under ? { under } : {} };
+    const want = { ...s, riseM: void 0, steps: (capped ? void 0 : s.steps) ?? Math.max(2, Math.round(sill / (capped ? STOOP.riseM : rise))), ...under ? { under } : {} };
+    const landingFor = (flight, stated) => !meet ? stated : {
+      width: stated?.width ?? ctx.doorWidthM + 2 * ((flight ?? "front") === "front" ? STOOP_MEETS_DOOR.marginM : STOOP_MEETS_DOOR.sideMarginM),
+      depth: stated?.depth ?? ((flight ?? "front") === "front" ? STOOP.frontLanding.depth : STOOP_MEETS_DOOR.sideDepthM)
+    };
     const leftRoom = d.x - d.hw, rightRoom = c.f.len - d.x - d.hw, toward = leftRoom >= rightRoom ? "side-left" : "side-right";
     const order = [want.flight ?? "front", "front", toward, toward === "side-left" ? "side-right" : "side-left"];
-    const tries = [want, ...[...new Set(order)].map((flight) => ({ ...want, flight, widthM: void 0, landing: void 0 }))];
+    const tries = [{ ...want, landing: landingFor(want.flight, want.landing) }, ...[...new Set(order)].map((flight) => ({ ...want, flight, widthM: void 0, landing: landingFor(flight, void 0) }))];
     for (const t of tries) {
       const p = planStoop(t, ctx);
-      if (p.plan) return { plan: p.plan, x0: 0 };
+      if (p.plan) return { plan: meet ? postedRails(p.plan, ctx.doorLeftM, ctx.doorLeftM + ctx.doorWidthM) : p.plan, x0: 0 };
     }
     return null;
   }
+  var STOOP_RAIL_MIN_M = 0.15;
+  function postedRails(plan, jambL, jambR) {
+    if (plan.rail === "none") return plan;
+    const side = plan.flight === "side-left" || plan.flight === "side-right", L = plan.landing, i = STOOP.railInsetM;
+    const rails = [];
+    for (const r of plan.rails) {
+      if (r.kind === "flight") {
+        rails.push(r);
+        continue;
+      }
+      if (r.kind !== "level" || side) continue;
+      if (r.run.along === "z") {
+        rails.push(r);
+        continue;
+      }
+      for (const [a, c] of [[r.run.a, Math.min(r.run.c, jambL)], [Math.max(r.run.a, jambR), r.run.c]]) if (c - a > STOOP_RAIL_MIN_M) rails.push({ ...r, run: { ...r.run, a, c } });
+    }
+    if (side) for (const r of plan.rails) {
+      if (r.kind !== "flight") continue;
+      const [x, , z] = r.foot1, out = L.depth - i;
+      if (out - z > STOOP_RAIL_MIN_M) rails.push({ kind: "level", run: { along: "z", a: z, c: out, at: x }, y: L.top });
+    }
+    const posts = [];
+    const post = (p) => {
+      if (p[2] > 0.05 && !posts.some((q2) => Math.hypot(q2[0] - p[0], q2[2] - p[2]) < 0.06)) posts.push(p);
+    };
+    for (const r of rails) {
+      if (r.kind === "flight") post(r.foot1);
+      else if (r.kind === "level") {
+        const { along, a, c, at } = r.run;
+        for (const u of [a, c]) post(along === "x" ? [u, r.y, at] : [at, r.y, u]);
+      }
+    }
+    return { ...plan, rails: [...rails, ...posts.map((at) => ({ kind: "post", at }))] };
+  }
   function wallSink(c, s, hex) {
-    const f4 = c.f, base = c.base;
-    const P2 = (p) => [f4.x0 + f4.ux * p[0] + f4.nx * p[2], f4.y0 + f4.uy * p[0] + f4.ny * p[2], base + p[1]];
-    const N = (n) => [f4.ux * n[0] + f4.nx * n[2], f4.uy * n[0] + f4.ny * n[2], n[1]];
+    const f7 = c.f, base = c.base;
+    const P2 = (p) => [f7.x0 + f7.ux * p[0] + f7.nx * p[2], f7.y0 + f7.uy * p[0] + f7.ny * p[2], base + p[1]];
+    const N2 = (n) => [f7.ux * n[0] + f7.nx * n[2], f7.uy * n[0] + f7.ny * n[2], n[1]];
     return {
       // ExtraSink boxes leave out the back (against the wall) and the bottom unless asked: a stoop never needs either.
       box: (x0, x1, y0, y1, z0, z1) => {
-        s.box(f4, x0, x1, z0, z1, base + y0, base + y1, hex);
+        s.box(f7, x0, x1, z0, z1, base + y0, base + y1, hex);
       },
       quad: (a, b, cc, d, n) => {
-        s.quad(P2(a), P2(b), P2(cc), P2(d), N(n), hex);
+        s.quad(P2(a), P2(b), P2(cc), P2(d), N2(n), hex);
       }
     };
   }
@@ -13123,67 +14309,53 @@
     return n;
   }
   var RAIL_LADDER = ["ornate", "bars", "plain"];
+  var LANDING_WINDOW = {
+    /** The frame round the glazing (m), and how far each stands proud of the landing face. */
+    frameM: 0.07,
+    frameOut: 0.02,
+    glassOut: 0.035,
+    /** Glazing bottom as a share of the landing height; head this far under the landing top (the slab). */
+    sillShare: 0.3,
+    headM: 0.22,
+    frame: "#ece9e0"
+  };
+  function landingFrontWindow(plan) {
+    if (plan.under !== "window") return null;
+    const L = plan.landing, eps = 1e-6;
+    const inLanding = (b) => b.z0 === 0 && Math.abs(b.z1 - L.depth) < eps && b.x0 >= L.x0 - eps && b.x1 <= L.x1 + eps;
+    const boxes = plan.boxes.filter((b) => b.part !== "under" && !(b.part === "body" && inLanding(b)));
+    boxes.unshift({ x0: L.x0, x1: L.x1, y0: 0, y1: L.top, z0: 0, z1: L.depth, part: "body" });
+    const w = Math.min(STOOP.underWindow.widthM, L.x1 - L.x0 - 2 * STOOP.pierM), dc = (L.x0 + L.x1) / 2;
+    const y0 = L.top * LANDING_WINDOW.sillShare, y1 = L.top - LANDING_WINDOW.headM;
+    if (!(w > 0.3) || !(y1 - y0 > 0.25)) return { plan: { ...plan, boxes, under: "closed" }, window: { x0: dc, x1: dc, y0, y1: y0, z: L.depth } };
+    return { plan: { ...plan, boxes, under: "closed" }, window: { x0: dc - w / 2, x1: dc + w / 2, y0, y1, z: L.depth } };
+  }
+  var windowTris = (w) => w && w.x1 > w.x0 ? 2 * BOX_TRIS : 0;
   function specStoopExtra(c, s) {
     const got = genericStoopPlan(c);
     if (!got) {
       stoopExtraStats.noRoom++;
       return false;
     }
-    const stated = got.plan, room3 = s.room();
+    const front = stoopsOn() ? landingFrontWindow(got.plan) : null;
+    const stated = front?.plan ?? got.plan, room3 = s.room() - windowTris(front?.window ?? null);
     const ladder = RAIL_LADDER.slice(Math.max(0, RAIL_LADDER.indexOf(stated.railStyle)));
     const plan = ladder.map((railStyle) => ({ ...stated, railStyle })).find((p) => streamStoopTris(p) <= room3) ?? stated;
     if (plan.railStyle !== stated.railStyle) stoopExtraStats.simplified++;
-    const body = plan.material === "brick" ? c.wallHex : plan.material === "painted" ? GENERIC_STOOP.painted : GENERIC_STOOP.stone;
+    const body = plan.material === "brick" ? c.wallHex : plan.material === "painted" ? GENERIC_STOOP.painted : stoopsOn() ? STOOP_HARDSTONE : GENERIC_STOOP.stone;
     s.begin();
     emitStoop(plan, { body: wallSink(c, s, body), iron: wallSink(c, s, STOOP.ironHex), under: wallSink(c, s, STOOP.underHex) }, { stream: true });
+    const w = front?.window;
+    if (w && w.x1 > w.x0) {
+      const F = LANDING_WINDOW.frameM;
+      wallSink(c, s, LANDING_WINDOW.frame).box(w.x0 - F, w.x1 + F, w.y0 - F, w.y1 + F, w.z, w.z + LANDING_WINDOW.frameOut);
+      wallSink(c, s, STOOP.underHex).box(w.x0, w.x1, w.y0, w.y1, w.z, w.z + LANDING_WINDOW.glassOut);
+    }
     const kept = s.commit();
     if (kept) stoopExtraStats.drawn++;
     else stoopExtraStats.noBudget++;
     return kept;
   }
-
-  // src/canalRecall/rendererShared/lightRig.ts
-  var SHADOW_FILL = 0.5;
-  var DEFAULT_LIGHT_RIG = {
-    // South-south-west afternoon sun: shadows fall north-north-east, so the
-    // canal-side facades that face the street on the main belt stay mostly lit.
-    sunAzimuthDeg: 215,
-    sunElevationDeg: 40,
-    // Mood pass (2026-10-13): a warmer afternoon sun (was #fff1dc), a less blue
-    // sky and a lighter, warmer street bounce (were #dbe8ff over #8d8270), so
-    // shade sides read as daylight rather than dusk. Bands: docs/LOOK.md §Parity.
-    sunColour: "#ffe9cc",
-    sunIntensity: 2.15,
-    skyColour: "#e3ebf6",
-    groundColour: "#998a72",
-    skyIntensity: 1.75,
-    shadows: true,
-    shadowMapSize: 2048,
-    shadowIntensity: 1 - SHADOW_FILL
-  };
-  var SUNNY_LIGHT_RIG = { ...DEFAULT_LIGHT_RIG, ...SUNNY_LIGHT };
-  function sunDirection(azimuthDeg, elevationDeg) {
-    const az2 = azimuthDeg * Math.PI / 180, el2 = elevationDeg * Math.PI / 180;
-    return [Math.sin(az2) * Math.cos(el2), Math.cos(az2) * Math.cos(el2), Math.sin(el2)];
-  }
-  var SUN_DIRECTION = sunDirection(DEFAULT_LIGHT_RIG.sunAzimuthDeg, DEFAULT_LIGHT_RIG.sunElevationDeg);
-  var SUN_HORIZONTAL = (() => {
-    const a = DEFAULT_LIGHT_RIG.sunAzimuthDeg * Math.PI / 180;
-    return [Math.sin(a), Math.cos(a)];
-  })();
-  var BAKED_FACE_LIGHT = [SUN_HORIZONTAL[0] * 0.6, SUN_HORIZONTAL[1] * 0.6, 0.8];
-  var BAKED_WALL_MIN = 0.84;
-  function bakedFaceShade(n) {
-    const d = n[0] * BAKED_FACE_LIGHT[0] + n[1] * BAKED_FACE_LIGHT[1] + n[2] * BAKED_FACE_LIGHT[2];
-    return Math.max(0.5, Math.min(1, 0.58 + 0.42 * Math.max(0, d)));
-  }
-  var BAKED_LID_SHADE = bakedFaceShade([0, 0, 1]);
-  var glslFloat = (v) => Number.isInteger(v) ? v.toFixed(1) : String(+v.toFixed(6));
-  var BAKED_SHADE_GLSL = `
-  float shade;
-  if (abs(n.z) < 0.5) { vec2 h = normalize(n.xy + vec2(1e-6, 0.0)); shade = ${glslFloat(BAKED_WALL_MIN)} + ${glslFloat(1 - BAKED_WALL_MIN)} * (0.5 + 0.5 * dot(h, vec2(${glslFloat(SUN_HORIZONTAL[0])}, ${glslFloat(SUN_HORIZONTAL[1])}))); }
-  else if (n.z < 0.0) shade = 0.5;
-  else shade = clamp(0.58 + 0.42 * max(0.0, dot(n, vec3(${BAKED_FACE_LIGHT.map(glslFloat).join(", ")}))), 0.5, 1.0);`;
 
   // src/canalRecall/streetFronts.ts
   var CELL_RANGE = 2 ** 20;
@@ -13195,7 +14367,7 @@
   var PROCEDURAL_RECIPE_LAYER_OFFSET = CELL_LAYER_COUNT + 4;
 
   // src/canalRecall/houseSpec/structurePrior.ts
-  var KX3 = 111320 * Math.cos(52.37 * Math.PI / 180);
+  var KX4 = 111320 * Math.cos(52.37 * Math.PI / 180);
 
   // src/canalRecall/retailLogos.ts
   var LOGOS = [
@@ -13213,6 +14385,75 @@
     { key: "kruidvat", aspect: 960 / 252 }
   ];
   var GLYPH_FONT = { size: 0.9 * 26 / 32, baseline: 0.5 + 0.9 * (26 / 32) * 0.36 };
+
+  // src/canalRecall/shopFixFlags.ts
+  function flagDefaultOn2(global, name, env) {
+    const query = new RegExp(`[?&]${name}=0\\b`);
+    let cached10;
+    return () => {
+      const g3 = globalThis;
+      if (typeof g3[global] === "boolean") return g3[global];
+      return cached10 ??= !(query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "0");
+    };
+  }
+  var extrasGridOn = flagDefaultOn2("__canalRecallExtrasGrid", "extrasGrid", "EXTRAS_GRID");
+  var signFlushOn = flagDefaultOn2("__canalRecallSignFlush", "signFlush", "SIGN_FLUSH");
+  var noEmptyBoardOn = flagDefaultOn2("__canalRecallNoEmptyBoard", "noEmptyBoard", "NO_EMPTY_BOARD");
+  var propGroundOn = flagDefaultOn2("__canalRecallPropGround", "propGround", "PROP_GROUND");
+
+  // src/canalRecall/look/contactShadeGlsl.ts
+  var CROWN_CODE = {
+    off: { lo: -0.3, hi: 0.6 },
+    sun: { lo: -1.6, hi: 0.2 },
+    levels: 64,
+    /** accent.a on a wall vertex with no crown and no ao. */
+    wall: 254,
+    /** accent.a off the contact walls: today's value everywhere. */
+    none: 255,
+    /** The top of the wall may stand at most this far above the crown line (behind the crown part). */
+    overM: 0.3
+  };
+  var BASE_REACH_M = 1;
+  var FOOT_STEP_M = 0.04;
+  var f3 = (v) => {
+    const s = String(+v.toFixed(6));
+    return s.includes(".") || s.includes("e") ? s : `${s}.0`;
+  };
+  var N = CROWN_CODE.levels - 1;
+  var DECLS = (
+    /* glsl */
+    `
+flat varying float vCsMode;
+flat varying float vCsLine;
+flat varying float vCsFoot;
+varying float vCsZ;
+varying float vCsAo;`
+  );
+  var CONTACT_SHADE_VERTEX_BODY = (
+    /* glsl */
+    `
+{
+  float csB = floor(accent.a * 255.0 + 0.5), csT = floor(tint.a * 255.0 + 0.5);
+  vCsZ = position.z;
+  vCsAo = csB > 127.5 && csB < 254.5 ? (csB - 128.0) / 126.0 : 1.0;
+  vCsFoot = csB < 254.5 && csT < 254.5 ? position.z - csT * ${f3(FOOT_STEP_M)} : -1.0e4;
+  vCsMode = csB > 127.5 ? 2.0 : (csB > ${f3(N + 0.5)} ? 1.0 : 0.0);
+  vCsLine = position.z + (csB > ${f3(N + 0.5)}
+    ? ${f3(CROWN_CODE.sun.lo)} + (csB - ${f3(CROWN_CODE.levels)}) * ${f3((CROWN_CODE.sun.hi - CROWN_CODE.sun.lo) / N)}
+    : ${f3(CROWN_CODE.off.lo)} + csB * ${f3((CROWN_CODE.off.hi - CROWN_CODE.off.lo) / N)});
+}`
+  );
+  var CONTACT_SHADE_FRAGMENT_DECLS = (
+    /* glsl */
+    `${DECLS}
+float cityContactShade() {
+  float c = 1.0;
+  if (vCsMode < 0.5) c = mix(CS_CROWN_EDGE, 1.0, clamp((vCsLine - vCsZ) / ${f3(CONTACT_SHADE.crown.reachM)}, 0.0, 1.0));
+  else if (vCsMode < 1.5) c = mix(CS_SUN_EDGE, 1.0, clamp((vCsLine - vCsZ) / ${f3(CONTACT_SHADE.crownSun.featherM)}, 0.0, 1.0));
+  float b = vCsFoot < -1.0e3 ? 1.0 : mix(CS_BASE_EDGE, 1.0, smoothstep(0.0, ${f3(BASE_REACH_M)}, vCsZ - vCsFoot));
+  return min(c, b) * vCsAo;
+}`
+  );
 
   // src/canalRecall/look/thinFade.ts
   var THIN_CLASS = {
@@ -13244,14 +14485,14 @@
   var THIN_FADE_FROM_PX = 1;
   var THIN_FADE_TO_PX = 2;
   var THIN_TRIM_DEPTH_BIAS = 4e-6;
-  var f2 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
-  var v3 = (rgb) => `vec3(${rgb.map((c) => (c / 255).toFixed(4)).join(", ")})`;
+  var f4 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
+  var v32 = (rgb2) => `vec3(${rgb2.map((c) => (c / 255).toFixed(4)).join(", ")})`;
   var VERTEX_BODY = (
     /* glsl */
     `
 vThinM = thin.x * 0.01; vThinClass = thin.y;
 #ifdef CITY_THIN_FADE
-if (thin.y > ${f2(THIN_CLASS.trim - 0.5)} && thin.y < ${f2(THIN_CLASS.trim + 0.5)}) gl_Position.z -= ${THIN_TRIM_DEPTH_BIAS.toExponential()} * gl_Position.w;
+if (thin.y > ${f4(THIN_CLASS.trim - 0.5)} && thin.y < ${f4(THIN_CLASS.trim + 0.5)}) gl_Position.z -= ${THIN_TRIM_DEPTH_BIAS.toExponential()} * gl_Position.w;
 #endif
 `
   );
@@ -13262,7 +14503,7 @@ uniform float thinFocalPx;
 varying float vThinM;
 flat varying float vThinClass;
 vec3 thinOwnerColour(float c) {
-${THIN_OWNER_CLASSES.map((k) => `  if (c < ${f2(k.id + 0.5)}) return ${v3(k.rgb)};`).join("\n")}
+${THIN_OWNER_CLASSES.map((k) => `  if (c < ${f4(k.id + 0.5)}) return ${v32(k.rgb)};`).join("\n")}
   return vec3(0.5);
 }
 `
@@ -13273,12 +14514,15 @@ ${THIN_OWNER_CLASSES.map((k) => `  if (c < ${f2(k.id + 0.5)}) return ${v3(k.rgb)
 #ifdef CITY_THIN_FADE
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
-  float thinCover = clamp((thinPx - ${f2(THIN_FADE_FROM_PX)}) / ${f2(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  float thinCover = clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
   if (thinCover < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= thinCover) discard;
 }
 #endif
 `
   );
+
+  // src/canalRecall/look/maskPacking.ts
+  var accentGlsl = (m, c) => `(${m}.g + 1.0 - ${c}.a)`;
 
   // src/canalRecall/engine/drawLimit.ts
   var DRAW_LIMIT_DEFAULT = true;
@@ -13299,10 +14543,14 @@ if (vThinM > 0.0) {
   var DRAW_LIMIT_GENTLE_FAR_GLSL = `(fogNear * (1.0 + fract(fogFar) * ${g(DRAW_LIMIT_RATIO_SPAN)}))`;
 
   // src/canalRecall/look/depthFade.ts
-  var DEPTH_FADE_DESATURATE = 0.5;
-  var DEPTH_FADE_HAZE = 0.38;
-  var DEPTH_FADE_DETAIL_FROM_M = 250;
-  var DEPTH_FADE_DETAIL_FULL_M = 600;
+  var DEPTH_FADE_DESATURATE = 0.12;
+  var DEPTH_FADE_HAZE = 0.14;
+  var LEGACY_DESATURATE = 0.5;
+  var LEGACY_HAZE = 0.38;
+  var depthFadeDesaturate = () => hazeV2Flag() ? DEPTH_FADE_DESATURATE : LEGACY_DESATURATE;
+  var depthFadeHaze = () => hazeV2Flag() ? DEPTH_FADE_HAZE : LEGACY_HAZE;
+  var DEPTH_FADE_DETAIL_FROM_M = 500;
+  var DEPTH_FADE_DETAIL_FULL_M = 1200;
   var DEPTH_FADE_DETAIL_SPAN = 0.4;
   function depthFadeStrength() {
     const g3 = globalThis;
@@ -13317,8 +14565,8 @@ if (vThinM > 0.0) {
     `#ifdef USE_FOG
 	float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
 	float fadeLuma = dot( gl_FragColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
-	gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( fadeLuma ), fogFactor * ${g2(DEPTH_FADE_DESATURATE * strength)} );
-	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor * ${g2(DEPTH_FADE_HAZE * strength)} );
+	gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( fadeLuma ), fogFactor * ${g2(depthFadeDesaturate() * strength)} );
+	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor * ${g2(depthFadeHaze() * strength)} );
 #endif`
   );
   var DEPTH_FADE_FOG_FRAGMENT = depthFadeFogFragment(1);
@@ -13350,6 +14598,293 @@ if (vThinM > 0.0) {
     const far = limit ? DRAW_LIMIT_GENTLE_FAR_GLSL : "fogFar";
     return `${g2(Math.min(1, strength))} * smoothstep(max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear), max(max(${g2(DEPTH_FADE_DETAIL_FULL_M)}, fogNear + (${far} - fogNear) * ${g2(DEPTH_FADE_DETAIL_SPAN)}), max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear) + 1.0), ${dist})`;
   };
+
+  // src/canalRecall/roofTier.ts
+  var ROOF_TIER_FAR_M = 190;
+  var ROOF_TIER_MID_FADE_M = 15;
+  var ROOF_TIER_FAR_FADE_M = 40;
+  var CELL_MEAN_LOD_GLSL = "12.0";
+  var CELL_FOOT_V = 1 / 64;
+  var glsl = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
+  var ROOF_TIER_GLSL = (
+    /* glsl */
+    `
+uniform vec2 roofLayers;
+uniform vec3 roofTier;
+vec3 roofTierColour(vec3 fine, vec2 uv, float layer, float dist) {
+  if (roofLayers.x < 0.0 || layer < roofLayers.x - 0.5 || layer > roofLayers.y - 0.5) return fine;
+  float mid = smoothstep(roofTier.x - ${glsl(ROOF_TIER_MID_FADE_M)}, roofTier.x + ${glsl(ROOF_TIER_MID_FADE_M)}, dist);
+  if (mid <= 0.0) return fine;
+  float far = smoothstep(roofTier.y - ${glsl(ROOF_TIER_FAR_FADE_M)}, roofTier.y + ${glsl(ROOF_TIER_FAR_FADE_M)}, dist);
+  vec3 coarse = texture(cells, vec3(uv * roofTier.z, layer)).rgb;
+  vec3 flatMean = textureLod(cells, vec3(uv, layer), ${CELL_MEAN_LOD_GLSL}).rgb;
+  return mix(mix(fine, coarse, mid), flatMean, far);
+}
+// Below a wall's foot (lane F, feedback 787e77e4): the own ground drapes a foot down and its v follows (placement.ts
+// drapeRange), so a facade cell is read under v 0, where the repeating array would show the cell's top. A cell layer
+// (below the roofs) holds its bottom row there instead. No undraped wall, roof or extra has v under 0 on a cell layer
+// (scripts/check-wall-mesh-defects.ts), so nothing else moves; the plain repeat brick is lifted clear at mesh time.
+vec2 cellFootUv(vec2 uv, float layer) {
+  if (roofLayers.x >= 0.0 && layer < roofLayers.x - 0.5) uv.y = max(uv.y, ${glsl(CELL_FOOT_V)});
+  return uv;
+}`
+  );
+  var CELL_TAPS_GLSL = (
+    /* glsl */
+    `
+uniform vec4 cellTaps;
+uniform float cellTapsSdf;
+float cellTapW = 0.0;
+float cellTapsWeight(float rho) { return cellTaps.y > 1.5 && cellTaps.x >= 0.0 ? smoothstep(cellTaps.x, max(1.25 * cellTaps.x, cellTaps.x + 1e-3), rho) : 0.0; }
+void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
+  cc = vec4(0.0); mm = vec2(0.0);
+  float s = cellTaps.z;
+  if (cellTaps.y > 6.5) {
+    // 3 x 3 at -s, 0, s on both screen axes, tent weights 1/4 1/2 1/4.
+    vec2 gx = dx * cellTaps.w, gy = dy * cellTaps.w;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+      float w = (i == 0 ? 0.5 : 0.25) * (j == 0 ? 0.5 : 0.25);
+      vec3 q = vec3(p.xy + (float(i) * s) * dx + (float(j) * s) * dy, p.z);
+      cc += w * textureGrad(cells, q, gx, gy); mm += w * textureGrad(masks, q, gx, gy).rg;
+    }
+  } else if (cellTaps.y > 3.5) {
+    // 2 x 2 at +-s/2 on both screen axes, equal weights (the tent of a two-tap row).
+    vec2 gx = dx * cellTaps.w, gy = dy * cellTaps.w;
+    for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) {
+      vec3 q = vec3(p.xy + ((float(i) - 0.5) * s) * dx + ((float(j) - 0.5) * s) * dy, p.z);
+      cc += 0.25 * textureGrad(cells, q, gx, gy); mm += 0.25 * textureGrad(masks, q, gx, gy).rg;
+    }
+  } else {
+    // 2 taps at +-s/2 along the longer screen derivative; only that axis's gradient is scaled.
+    bool alongX = dot(dx, dx) >= dot(dy, dy);
+    vec2 ax = alongX ? dx : dy;
+    vec2 gx = alongX ? dx * cellTaps.w : dx, gy = alongX ? dy : dy * cellTaps.w;
+    for (int i = 0; i < 2; i++) {
+      vec3 q = vec3(p.xy + ((float(i) - 0.5) * s) * ax, p.z);
+      cc += 0.5 * textureGrad(cells, q, gx, gy); mm += 0.5 * textureGrad(masks, q, gx, gy).rg;
+    }
+  }
+}`
+  );
+  var FAR_ROWS_DEFAULT = true;
+  var FAR_ROWS_TAPS = 8;
+  function farRowsEnabled() {
+    const g3 = globalThis;
+    let asked = g3.__canalRecallFarRows;
+    if (asked == null) {
+      try {
+        asked = typeof URLSearchParams === "function" ? new URLSearchParams(g3.location?.search ?? "").get("farRows") : null;
+      } catch {
+        asked = null;
+      }
+    }
+    if (asked === false || asked === "0" || asked === "false" || asked === "off") return false;
+    if (asked === true || asked === "1" || asked === "true" || asked === "on") return true;
+    return FAR_ROWS_DEFAULT;
+  }
+  var FAR_MEAN_GLSL = (
+    /* glsl */
+    `  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;`
+  );
+  var FAR_ROWS_PRE_GLSL = (
+    /* glsl */
+    `  float frTexels = float(textureSize(cells, 0).x);
+  float frLod = max(log2(frTexels / ${FAR_ROWS_TAPS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
+`
+  );
+  var FAR_ROWS_GLSL = (
+    /* glsl */
+    `  // Far rows (roofTier.ts farRowsEnabled): the cell averaged across u only, rows kept at the pixel's vertical footprint.
+  vec4 fc = vec4(0.0); vec2 fm = vec2(0.0);
+  for (int k = 0; k < ${FAR_ROWS_TAPS}; k++) {
+    vec3 q = vec3(p.x + float(k) * ${(1 / FAR_ROWS_TAPS).toFixed(4)}, p.y, p.z);
+    fc += textureLod(cells, q, frLod); fm += textureLod(masks, q, frLod).rg;
+  }
+  fc *= ${(1 / FAR_ROWS_TAPS).toFixed(4)}; fm *= ${(1 / FAR_ROWS_TAPS).toFixed(4)};`
+  );
+  function facadeTierGlsl(farRows = farRowsEnabled()) {
+    return (
+      /* glsl */
+      `${DEPTH_FADE_DETAIL_PARS}
+uniform vec2 cellTier;
+#ifdef CELL_TIER_PROBE
+// What the last cellTierSample saw (look/windowSdf.ts reads them: the ?cellDebug=rho view, the analytic windows' fade).
+float cellRho = 0.0; float cellFarTier = 0.0; float cellFar = 0.0;
+#endif
+#ifdef CELL_TIER_ANISO
+// The anisotropy-aware footprint (lane R3-D #233, off by default, ?cellTierAniso=1 adds the define): cellAniso is the anisotropy the
+// cells texture was given (look/texturePolicy.ts); <= 0 falls back to the major-axis rule in the same program (A/B).
+// cellAnisoRule = (flatten on the effective footprint 1/0, fade where the filter undersamples: 0 off, 1 on the |dFdx|/|dFdy|
+// axes, 2 on the footprint ellipse's axes; fade band from, to).
+uniform float cellAniso;
+uniform vec4 cellAnisoRule;
+#ifdef CELL_TIER_PROBE
+float cellRhoEff = 0.0; float cellUnder = 0.0; float cellFarFlat = 0.0; float cellFarUnder = 0.0;
+#endif
+#endif
+#ifdef CELL_LOD_BIAS
+// ?cellLodBias=<b> (lane R3-B #231, look/cellMips.ts): a mip bias on the facade cell sample, the cheap sharpness A/B.
+uniform float cellLodBias;
+#endif
+#ifdef CELL_TAPS
+${CELL_TAPS_GLSL}
+#endif
+#ifdef CRISP_LETTERS
+// ?crispLetters=1|2 (look/crispLetters.ts, note 8124834c): the lettering pages at their own 512 px; letterMap =
+// (logo layer, logo pages, type offset, type + chain pages). The layer is flat per triangle, so the branch is uniform.
+uniform sampler2DArray letterCells;
+uniform sampler2DArray letterMasks;
+uniform vec4 letterMap;
+#endif
+void cellTierSample(vec3 p, float dist, out vec3 c, out vec2 m) {
+#ifdef CELL_LOD_BIAS
+  vec4 cc = texture(cells, p, cellLodBias); vec2 mm = texture(masks, p, cellLodBias).rg;
+#else
+  vec4 cc = texture(cells, p); vec2 mm = texture(masks, p).rg;
+#endif
+#ifdef CRISP_LETTERS
+  {
+    float off = p.z - letterMap.x;
+    float page = off > -0.5 && off < letterMap.y - 0.5 ? off : (off > letterMap.z - 0.5 && off < letterMap.z + letterMap.w - 0.5 ? off - letterMap.z + letterMap.y : -1.0);
+    if (page > -0.5) { vec3 lq = vec3(p.xy, floor(page + 0.5)); cc = texture(letterCells, lq); mm = texture(letterMasks, lq).rg; }
+  }
+#endif
+  c = cc.rgb; m = vec2(mm.r, ${accentGlsl("mm", "cc")});
+  float far = 0.0;
+#ifdef CELL_TIER_PROBE
+  cellRho = max(length(dFdx(p.xy)), length(dFdy(p.xy))) * float(textureSize(cells, 0).x);
+#endif
+  if (cellTier.x >= 0.0) {
+#ifdef CELL_TIER_ANISO
+    // The footprint the anisotropic filter samples at (EXT_texture_filter_anisotropic: N = min(ceil(major / minor),
+    // aniso) probes at level log2(major / N)), i.e. max(minor, major / aniso): flatten on that, not on the major axis, so
+    // a grazing wall keeps the windows the filter can still draw. Where major / (aniso x max(minor, 1)) passes 1 the
+    // probes no longer cover the footprint along the wall (minification stops at level 0 across it) and the grid
+    // beats against the pixels: fade toward the mean there instead.
+    float texels = float(textureSize(cells, 0).x);
+    vec2 ja = dFdx(p.xy) * texels, jb = dFdy(p.xy) * texels;
+    float lx = length(ja), ly = length(jb);
+    float major = max(lx, ly), minor = min(lx, ly);
+    float rhoEff = cellAniso > 0.0 && cellAnisoRule.x > 0.5 ? max(minor, major / cellAniso) : major;
+    float under = 0.0;
+    if (cellAniso > 0.0) {
+      if (cellAnisoRule.y > 1.5) {
+        // The footprint ellipse's own axes (the singular values of the uv Jacobian): on a wall receding diagonally
+        // across the screen both derivatives are long and min(|dFdx|, |dFdy|) hides how thin the footprint is.
+        float tr = dot(ja, ja) + dot(jb, jb), det = abs(ja.x * jb.y - ja.y * jb.x);
+        float s1 = sqrt(0.5 * (tr + sqrt(max(tr * tr - 4.0 * det * det, 0.0))));
+        under = s1 / (cellAniso * max(det / max(s1, 1e-6), 1.0));
+      } else under = major / (cellAniso * max(minor, 1.0));
+    }
+    float farFlat = smoothstep(cellTier.x, cellTier.y, rhoEff);
+    float farUnder = cellAniso > 0.0 && cellAnisoRule.y > 0.5 ? smoothstep(cellAnisoRule.z, cellAnisoRule.w, under) : 0.0;
+    far = max(farFlat, farUnder);
+#ifdef CELL_TIER_PROBE
+    cellRhoEff = rhoEff; cellUnder = under; cellFarFlat = farFlat; cellFarUnder = farUnder;
+#endif
+#else
+    float rho = max(length(dFdx(p.xy)), length(dFdy(p.xy))) * float(textureSize(cells, 0).x);
+    far = smoothstep(cellTier.x, cellTier.y, rho);
+#endif
+  }
+#ifdef CELL_TIER_PROBE
+  cellFarTier = far;
+#endif
+#if defined( USE_FOG ) && ! defined( DEPTH_FADE_LIMIT_ONLY )
+#if defined( FAR_WINDOWS ) && ! defined( CITY_WINDOW_SDF )
+  // ?farWindows with painted windows only (?windowSdf=0): the cell keeps its windows until
+  // the screen-footprint tier flattens them; faces with no UV footprint (far prisms, UV 0) still take the depth fade.
+  float farWinUv = max(length(dFdx(p.xy)), length(dFdy(p.xy)));
+  if (farWinUv <= 0.0) far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
+#else
+  far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
+#endif
+#endif
+#ifdef CELL_TIER_PROBE
+  cellFar = far;
+#if defined( FAR_WINDOWS ) && defined( CITY_WINDOW_SDF )
+  // ?farWindows (look/windowSdf.ts farWindowsEnabled): the analytic windows, which read cellFar, leave with the screen
+  // footprint tier only, not with the depth fade's detail blend; faces with no UV footprint (far prisms) keep it.
+  if (cellRho > 0.0) cellFar = cellFarTier;
+#endif
+#endif
+#ifdef CELL_TAPS
+  // The footprint prefilter (lane R4-D #246): above the threshold the one sample becomes several over the pixel (skipped
+  // where the tier or the depth fade has made the texel wholly the mean colour).
+  if (far < 1.0) {
+    vec2 tdx = dFdx(p.xy), tdy = dFdy(p.xy);
+    cellTapW = cellTapsWeight(max(length(tdx), length(tdy)) * float(textureSize(cells, 0).x));
+    if (cellTapW > 0.0) {
+      vec4 tc; vec2 tm; cellTapsSample(p, tdx, tdy, tc, tm);
+      c = mix(c, tc.rgb, cellTapW); m = mix(m, vec2(tm.r, ${accentGlsl("tm", "tc")}), cellTapW);
+    }
+  }
+#endif
+${farRows ? FAR_ROWS_PRE_GLSL : ""}  if (far <= 0.0) return;
+${farRows ? FAR_ROWS_GLSL : FAR_MEAN_GLSL}
+  c = mix(c, fc.rgb, far); m = mix(m, vec2(fm.r, ${accentGlsl("fm", "fc")}), far);
+}`
+    );
+  }
+  var FACADE_TIER_GLSL = facadeTierGlsl();
+
+  // src/canalRecall/look/roofDepth.ts
+  var ROOF_DEPTH = {
+    /** The gutter line: the lowest this many metres of the slope, at this multiplier. */
+    gutterM: 0.3,
+    gutter: 0.7,
+    /** The ridge cap: the top this many metres, at this multiplier. */
+    ridgeM: 0.15,
+    ridge: 1.15,
+    /** The slope's tone from eaves to ridge. */
+    gainEaves: 0.94,
+    gainRidge: 1.07,
+    /** The lines: full to lineFullM, gone at lineGoneM (the far roof tier). */
+    lineFullM: 110,
+    lineGoneM: ROOF_TIER_FAR_M,
+    /** The gain: full to gainFullM, gone at gainGoneM. */
+    gainFullM: 190,
+    gainGoneM: 300
+  };
+  var SLOPE_LEVELS = 250;
+  var f5 = (v) => {
+    const s = String(+v.toFixed(6));
+    return s.includes(".") || s.includes("e") ? s : `${s}.0`;
+  };
+  var ROOF_DEPTH_VERTEX_BODY = (
+    /* glsl */
+    `
+{
+  float rdB = floor(accent.a * 255.0 + 0.5);
+  vRdT = rdB < ${f5(SLOPE_LEVELS + 0.5)} && roofLayers.x >= 0.0 && layer > roofLayers.x - 0.5 && layer < roofLayers.y - 0.5 ? rdB / ${f5(SLOPE_LEVELS)} : -1.0;
+}`
+  );
+  var D = ROOF_DEPTH;
+  var ROOF_DEPTH_FRAGMENT_DECLS = (
+    /* glsl */
+    `
+varying float vRdT;
+uniform float roofDepthMix;
+float cityRoofDepth() {
+  // Derivatives first, in uniform control flow. The surface gradient of t (camera-relative metres): 1 / slope length.
+  vec3 rdX = dFdx(vViewPosition), rdY = dFdy(vViewPosition);
+  float rdTx = dFdx(vRdT), rdTy = dFdy(vRdT);
+  vec3 rdN = cross(rdX, rdY);
+  float rdNN = dot(rdN, rdN);
+  vec3 rdG = (rdTx * cross(rdY, rdN) + rdTy * cross(rdN, rdX)) / max(rdNN, 1e-20);
+  float rdLen = 1.0 / max(length(rdG), 1e-4);
+  float rdE = vRdT * rdLen, rdFw = max(fwidth(rdE), 1e-4);
+  if (vRdT < -0.5) return 1.0;
+  float rdR = (1.0 - vRdT) * rdLen;
+  float rdLine = 1.0 - smoothstep(${f5(D.lineFullM)}, ${f5(D.lineGoneM)}, vFacDist);
+  float rdGain = 1.0 - smoothstep(${f5(D.gainFullM)}, ${f5(D.gainGoneM)}, vFacDist);
+  float rdGut = clamp((${f5(D.gutterM)} - rdE) / rdFw + 0.5, 0.0, 1.0) * clamp((${f5(D.gutterM)} / rdFw - ${f5(THIN_FADE_FROM_PX)}) / ${f5(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  float rdCap = clamp((${f5(D.ridgeM)} - rdR) / rdFw + 0.5, 0.0, 1.0) * clamp((${f5(D.ridgeM)} / rdFw - ${f5(THIN_FADE_FROM_PX)}) / ${f5(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  float rdK = (1.0 + (mix(${f5(D.gainEaves)}, ${f5(D.gainRidge)}, vRdT) - 1.0) * rdGain)
+    * (1.0 + ${f5(D.gutter - 1)} * rdGut * rdLine) * (1.0 + ${f5(D.ridge - 1)} * rdCap * rdLine);
+  return mix(1.0, pow(rdK, 2.2), roofDepthMix);
+}`
+  );
 
   // src/canalRecall/coveredPassage.ts
   var COVERED_BUILDING_OPACITY = 0.28;
@@ -13491,366 +15026,26 @@ void cityWindowGrid(vec2 m, inout vec3 c, inout vec2 mk) {
   mk.g *= 1.0 - k;
 }`
   );
-
-  // src/canalRecall/look/maskPacking.ts
-  var accentGlsl = (m, c) => `(${m}.g + 1.0 - ${c}.a)`;
-
-  // src/canalRecall/roofTier.ts
-  var ROOF_TIER_MID_FADE_M = 15;
-  var ROOF_TIER_FAR_FADE_M = 40;
-  var CELL_MEAN_LOD_GLSL = "12.0";
-  var glsl = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
-  var ROOF_TIER_GLSL = (
+  var WINDOW_GRID_BOX_GLSL = (
     /* glsl */
     `
-uniform vec2 roofLayers;
-uniform vec3 roofTier;
-vec3 roofTierColour(vec3 fine, vec2 uv, float layer, float dist) {
-  if (roofLayers.x < 0.0 || layer < roofLayers.x - 0.5 || layer > roofLayers.y - 0.5) return fine;
-  float mid = smoothstep(roofTier.x - ${glsl(ROOF_TIER_MID_FADE_M)}, roofTier.x + ${glsl(ROOF_TIER_MID_FADE_M)}, dist);
-  if (mid <= 0.0) return fine;
-  float far = smoothstep(roofTier.y - ${glsl(ROOF_TIER_FAR_FADE_M)}, roofTier.y + ${glsl(ROOF_TIER_FAR_FADE_M)}, dist);
-  vec3 coarse = texture(cells, vec3(uv * roofTier.z, layer)).rgb;
-  vec3 flatMean = textureLod(cells, vec3(uv, layer), ${CELL_MEAN_LOD_GLSL}).rgb;
-  return mix(mix(fine, coarse, mid), flatMean, far);
+uniform vec4 cityGridBox;
+uniform vec3 cityGridFrame;
+void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
+  vec2 cell = fract(m / vec2(${glslF(WINDOW_GRID_BAY_M)}, ${glslF(WINDOW_GRID_STOREY_M)}));
+  vec2 lo = cityGridBox.xy, hi = cityGridBox.zw;
+  vec2 aa = max(fwidth(cell), vec2(1e-4));
+  vec2 inO = smoothstep(lo - aa, lo + aa, cell) * (1.0 - smoothstep(hi - aa, hi + aa, cell));
+  vec2 lg = lo + ${glslF(WINDOW_GRID_BOX.frame)}, hg = hi - ${glslF(WINDOW_GRID_BOX.frame)};
+  vec2 inG = smoothstep(lg - aa, lg + aa, cell) * (1.0 - smoothstep(hg - aa, hg + aa, cell));
+  float outer = inO.x * inO.y, glass = inG.x * inG.y;
+  float fade = 1.0 - smoothstep(0.08, 0.2, max(aa.x, aa.y));
+  vec3 win = mix(cityGridFrame, mix(vec3(0.17, 0.21, 0.25), vec3(0.33, 0.39, 0.44), cell.y), glass);
+  float k = outer * fade;
+  c = mix(c, win, k);
+  mk.r *= 1.0 - k;
+  mk.g *= 1.0 - k;
 }`
-  );
-  var CELL_TAPS_GLSL = (
-    /* glsl */
-    `
-uniform vec4 cellTaps;
-uniform float cellTapsSdf;
-float cellTapW = 0.0;
-float cellTapsWeight(float rho) { return cellTaps.y > 1.5 && cellTaps.x >= 0.0 ? smoothstep(cellTaps.x, max(1.25 * cellTaps.x, cellTaps.x + 1e-3), rho) : 0.0; }
-void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
-  cc = vec4(0.0); mm = vec2(0.0);
-  float s = cellTaps.z;
-  if (cellTaps.y > 6.5) {
-    // 3 x 3 at -s, 0, s on both screen axes, tent weights 1/4 1/2 1/4.
-    vec2 gx = dx * cellTaps.w, gy = dy * cellTaps.w;
-    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-      float w = (i == 0 ? 0.5 : 0.25) * (j == 0 ? 0.5 : 0.25);
-      vec3 q = vec3(p.xy + (float(i) * s) * dx + (float(j) * s) * dy, p.z);
-      cc += w * textureGrad(cells, q, gx, gy); mm += w * textureGrad(masks, q, gx, gy).rg;
-    }
-  } else if (cellTaps.y > 3.5) {
-    // 2 x 2 at +-s/2 on both screen axes, equal weights (the tent of a two-tap row).
-    vec2 gx = dx * cellTaps.w, gy = dy * cellTaps.w;
-    for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) {
-      vec3 q = vec3(p.xy + ((float(i) - 0.5) * s) * dx + ((float(j) - 0.5) * s) * dy, p.z);
-      cc += 0.25 * textureGrad(cells, q, gx, gy); mm += 0.25 * textureGrad(masks, q, gx, gy).rg;
-    }
-  } else {
-    // 2 taps at +-s/2 along the longer screen derivative; only that axis's gradient is scaled.
-    bool alongX = dot(dx, dx) >= dot(dy, dy);
-    vec2 ax = alongX ? dx : dy;
-    vec2 gx = alongX ? dx * cellTaps.w : dx, gy = alongX ? dy : dy * cellTaps.w;
-    for (int i = 0; i < 2; i++) {
-      vec3 q = vec3(p.xy + ((float(i) - 0.5) * s) * ax, p.z);
-      cc += 0.5 * textureGrad(cells, q, gx, gy); mm += 0.5 * textureGrad(masks, q, gx, gy).rg;
-    }
-  }
-}`
-  );
-  var FACADE_TIER_GLSL = (
-    /* glsl */
-    `${DEPTH_FADE_DETAIL_PARS}
-uniform vec2 cellTier;
-#ifdef CELL_TIER_PROBE
-// What the last cellTierSample saw (look/windowSdf.ts reads them: the ?cellDebug=rho view, the analytic windows' fade).
-float cellRho = 0.0; float cellFarTier = 0.0; float cellFar = 0.0;
-#endif
-#ifdef CELL_TIER_ANISO
-// The anisotropy-aware footprint (lane R3-D #233, off by default, ?cellTierAniso=1 adds the define): cellAniso is the anisotropy the
-// cells texture was given (look/texturePolicy.ts); <= 0 falls back to the major-axis rule in the same program (A/B).
-// cellAnisoRule = (flatten on the effective footprint 1/0, fade where the filter undersamples: 0 off, 1 on the |dFdx|/|dFdy|
-// axes, 2 on the footprint ellipse's axes; fade band from, to).
-uniform float cellAniso;
-uniform vec4 cellAnisoRule;
-#ifdef CELL_TIER_PROBE
-float cellRhoEff = 0.0; float cellUnder = 0.0; float cellFarFlat = 0.0; float cellFarUnder = 0.0;
-#endif
-#endif
-#ifdef CELL_LOD_BIAS
-// ?cellLodBias=<b> (lane R3-B #231, look/cellMips.ts): a mip bias on the facade cell sample, the cheap sharpness A/B.
-uniform float cellLodBias;
-#endif
-#ifdef CELL_TAPS
-${CELL_TAPS_GLSL}
-#endif
-void cellTierSample(vec3 p, float dist, out vec3 c, out vec2 m) {
-#ifdef CELL_LOD_BIAS
-  vec4 cc = texture(cells, p, cellLodBias); vec2 mm = texture(masks, p, cellLodBias).rg;
-#else
-  vec4 cc = texture(cells, p); vec2 mm = texture(masks, p).rg;
-#endif
-  c = cc.rgb; m = vec2(mm.r, ${accentGlsl("mm", "cc")});
-  float far = 0.0;
-#ifdef CELL_TIER_PROBE
-  cellRho = max(length(dFdx(p.xy)), length(dFdy(p.xy))) * float(textureSize(cells, 0).x);
-#endif
-  if (cellTier.x >= 0.0) {
-#ifdef CELL_TIER_ANISO
-    // The footprint the anisotropic filter samples at (EXT_texture_filter_anisotropic: N = min(ceil(major / minor),
-    // aniso) probes at level log2(major / N)), i.e. max(minor, major / aniso): flatten on that, not on the major axis, so
-    // a grazing wall keeps the windows the filter can still draw. Where major / (aniso x max(minor, 1)) passes 1 the
-    // probes no longer cover the footprint along the wall (minification stops at level 0 across it) and the grid
-    // beats against the pixels: fade toward the mean there instead.
-    float texels = float(textureSize(cells, 0).x);
-    vec2 ja = dFdx(p.xy) * texels, jb = dFdy(p.xy) * texels;
-    float lx = length(ja), ly = length(jb);
-    float major = max(lx, ly), minor = min(lx, ly);
-    float rhoEff = cellAniso > 0.0 && cellAnisoRule.x > 0.5 ? max(minor, major / cellAniso) : major;
-    float under = 0.0;
-    if (cellAniso > 0.0) {
-      if (cellAnisoRule.y > 1.5) {
-        // The footprint ellipse's own axes (the singular values of the uv Jacobian): on a wall receding diagonally
-        // across the screen both derivatives are long and min(|dFdx|, |dFdy|) hides how thin the footprint is.
-        float tr = dot(ja, ja) + dot(jb, jb), det = abs(ja.x * jb.y - ja.y * jb.x);
-        float s1 = sqrt(0.5 * (tr + sqrt(max(tr * tr - 4.0 * det * det, 0.0))));
-        under = s1 / (cellAniso * max(det / max(s1, 1e-6), 1.0));
-      } else under = major / (cellAniso * max(minor, 1.0));
-    }
-    float farFlat = smoothstep(cellTier.x, cellTier.y, rhoEff);
-    float farUnder = cellAniso > 0.0 && cellAnisoRule.y > 0.5 ? smoothstep(cellAnisoRule.z, cellAnisoRule.w, under) : 0.0;
-    far = max(farFlat, farUnder);
-#ifdef CELL_TIER_PROBE
-    cellRhoEff = rhoEff; cellUnder = under; cellFarFlat = farFlat; cellFarUnder = farUnder;
-#endif
-#else
-    float rho = max(length(dFdx(p.xy)), length(dFdy(p.xy))) * float(textureSize(cells, 0).x);
-    far = smoothstep(cellTier.x, cellTier.y, rho);
-#endif
-  }
-#ifdef CELL_TIER_PROBE
-  cellFarTier = far;
-#endif
-#if defined( USE_FOG ) && ! defined( DEPTH_FADE_LIMIT_ONLY )
-#if defined( FAR_WINDOWS ) && ! defined( CITY_WINDOW_SDF )
-  // ?farWindows with painted windows only (?windowSdf=0): the cell keeps its windows until
-  // the screen-footprint tier flattens them; faces with no UV footprint (far prisms, UV 0) still take the depth fade.
-  float farWinUv = max(length(dFdx(p.xy)), length(dFdy(p.xy)));
-  if (farWinUv <= 0.0) far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
-#else
-  far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
-#endif
-#endif
-#ifdef CELL_TIER_PROBE
-  cellFar = far;
-#if defined( FAR_WINDOWS ) && defined( CITY_WINDOW_SDF )
-  // ?farWindows (look/windowSdf.ts farWindowsEnabled): the analytic windows, which read cellFar, leave with the screen
-  // footprint tier only, not with the depth fade's detail blend; faces with no UV footprint (far prisms) keep it.
-  if (cellRho > 0.0) cellFar = cellFarTier;
-#endif
-#endif
-#ifdef CELL_TAPS
-  // The footprint prefilter (lane R4-D #246): above the threshold the one sample becomes several over the pixel (skipped
-  // where the tier or the depth fade has made the texel wholly the mean colour).
-  if (far < 1.0) {
-    vec2 tdx = dFdx(p.xy), tdy = dFdy(p.xy);
-    cellTapW = cellTapsWeight(max(length(tdx), length(tdy)) * float(textureSize(cells, 0).x));
-    if (cellTapW > 0.0) {
-      vec4 tc; vec2 tm; cellTapsSample(p, tdx, tdy, tc, tm);
-      c = mix(c, tc.rgb, cellTapW); m = mix(m, vec2(tm.r, ${accentGlsl("tm", "tc")}), cellTapW);
-    }
-  }
-#endif
-  if (far <= 0.0) return;
-  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;
-  c = mix(c, fc.rgb, far); m = mix(m, vec2(fm.r, ${accentGlsl("fm", "fc")}), far);
-}`
-  );
-
-  // src/canalRecall/look/windowSdf.ts
-  var CELL_DEBUG_CLASSES = [
-    { name: "magnified (rho < 1)", rgb: [255, 0, 0] },
-    { name: "rho 1-2", rgb: [255, 255, 0] },
-    { name: "rho 2-4", rgb: [0, 255, 0] },
-    { name: "rho 4-8", rgb: [0, 255, 255] },
-    { name: "rho 8-16", rgb: [0, 0, 255] },
-    { name: "rho 16-tier", rgb: [255, 128, 0] },
-    { name: "tier far > 0", rgb: [255, 0, 255] },
-    { name: "depth-fade far > 0 (tier 0)", rgb: [255, 255, 255] },
-    // Lane R3-D (#233): with the anisotropy-aware tier, 'tier far' is the flatten on the effective footprint and this the
-    // fade where the filter undersamples along the wall.
-    { name: "under fade > 0", rgb: [128, 0, 255] },
-    { name: "roof layer", rgb: [128, 128, 128] }
-  ];
-  var CELL_DEBUG_FACADE_CLASSES = CELL_DEBUG_CLASSES.length - 1;
-  var WINDOW_TABLE_MAX = 3;
-  var SDF_BAY_PX = 520;
-  var BAY_PX_GLSL = SDF_BAY_PX.toFixed(1);
-  var WINDOW_MAX_GLSL = String(WINDOW_TABLE_MAX);
-  var v32 = (rgb) => `vec3(${rgb.map((c) => (c / 255).toFixed(4)).join(", ")})`;
-  var CELL_DEBUG_GLSL = (
-    /* glsl */
-    `
-#ifdef CELL_DEBUG_RHO
-vec3 cellDebugColour(float layer) {
-  if (roofLayers.x >= 0.0 && layer > roofLayers.x - 0.5 && layer < roofLayers.y - 0.5) return ${v32(CELL_DEBUG_CLASSES[9].rgb)};
-#if defined(CELL_TIER_ANISO) && defined(CELL_DEBUG_UNDER)
-  if (cellFarFlat > 0.001) return ${v32(CELL_DEBUG_CLASSES[6].rgb)};
-  if (cellFarTier <= 0.001 && cellFar > 0.001) return ${v32(CELL_DEBUG_CLASSES[7].rgb)};
-  if (cellUnder < 0.5) return ${v32(CELL_DEBUG_CLASSES[0].rgb)};
-  if (cellUnder < 0.75) return ${v32(CELL_DEBUG_CLASSES[1].rgb)};
-  if (cellUnder < 1.0) return ${v32(CELL_DEBUG_CLASSES[2].rgb)};
-  if (cellUnder < 1.5) return ${v32(CELL_DEBUG_CLASSES[3].rgb)};
-  if (cellUnder < 2.0) return ${v32(CELL_DEBUG_CLASSES[4].rgb)};
-  return ${v32(CELL_DEBUG_CLASSES[5].rgb)};
-#else
-#ifdef CELL_TIER_ANISO
-  if (cellFarFlat > 0.001) return ${v32(CELL_DEBUG_CLASSES[6].rgb)};
-  if (cellFarUnder > 0.001) return ${v32(CELL_DEBUG_CLASSES[8].rgb)};
-#else
-  if (cellFarTier > 0.001) return ${v32(CELL_DEBUG_CLASSES[6].rgb)};
-#endif
-  if (cellFar > 0.001) return ${v32(CELL_DEBUG_CLASSES[7].rgb)};
-  if (cellRho < 1.0) return ${v32(CELL_DEBUG_CLASSES[0].rgb)};
-  if (cellRho < 2.0) return ${v32(CELL_DEBUG_CLASSES[1].rgb)};
-  if (cellRho < 4.0) return ${v32(CELL_DEBUG_CLASSES[2].rgb)};
-  if (cellRho < 8.0) return ${v32(CELL_DEBUG_CLASSES[3].rgb)};
-  if (cellRho < 16.0) return ${v32(CELL_DEBUG_CLASSES[4].rgb)};
-  return ${v32(CELL_DEBUG_CLASSES[5].rgb)};
-#endif
-}
-#endif`
-  );
-  var WINDOW_SDF_FOOTPRINT = 1.25;
-  var WINDOW_SDF_FADE_PX = [2.5, 5];
-  var GLASS_STOPS = ["#6f8796", "#2f4350", "#1d2a33"];
-  var hexV3 = (hex) => v32([parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
-  var WINDOW_SDF_GLSL = (
-    /* glsl */
-    `
-#ifdef CITY_WINDOW_SDF
-uniform highp sampler2D windowTable;
-// 1 in the game; the A/B probes set 0 to draw the painted cell in the same page and pose (tests/e2e/crisp-textures).
-uniform float windowSdfMix;
-// Band-limited windows (lane R3-B #231): [on, footprint, fade from px, fade to px], [frame min px, bar fade from px, to px, tent].
-// x = 0 is round two's shader exactly (?windowSdfBand=0).
-uniform vec4 windowSdfBand;
-uniform vec4 windowSdfShape;
-// Coverage of [a, b] by a pixel of width fw centred at x (exact for a box pixel; thin bars give their area). Band mode
-// with windowSdfShape.w = 1: a tent reaching fw either side instead (a partition of unity at the pixel pitch, so a thin bar's
-// summed coverage and its peak stay the same at every sub-pixel phase).
-float wsTentCdf(float u) { u = clamp(u, -1.0, 1.0); return u < 0.0 ? 0.5 * (1.0 + u) * (1.0 + u) : 1.0 - 0.5 * (1.0 - u) * (1.0 - u); }
-float wsCover(float x, float a, float b, float fw) {
-  if (windowSdfBand.x > 0.5 && windowSdfShape.w > 0.5) return max(wsTentCdf((b - x) / fw) - wsTentCdf((a - x) / fw), 0.0);
-  return clamp((min(b, x + 0.5 * fw) - max(a, x - 0.5 * fw)) / fw, 0.0, 1.0);
-}
-// Coverage of the opening [x0, x1] x [y0, top(x)] in canvas px (y up); shape 1 segmental, 2 arch.
-float wsOpening(vec2 p, vec2 fw, float x0, float x1, float y0, float y1, float shape, float rise) {
-  float cx = wsCover(p.x, x0, x1, fw.x);
-  if (shape > 1.5) {
-    float r = 0.5 * (x1 - x0), cy = y1 - r;
-    float below = wsCover(p.y, y0, cy, fw.y);
-    float d = length(p - vec2(x0 + r, cy)) - r, fwr = max(0.5 * (fw.x + fw.y), 1e-4);
-    float above = p.y > cy ? clamp(0.5 - d / fwr, 0.0, 1.0) : 0.0;
-    return max(cx * below, above * wsCover(p.y, cy, y1, fw.y));
-  }
-  float top = y1;
-  if (shape > 0.5) { float s = clamp((p.x - x0) / max(x1 - x0, 1e-4), 0.0, 1.0); top = y1 - rise + 4.0 * rise * s * (1.0 - s); }
-  return cx * wsCover(p.y, y0, top, fw.y);
-}
-float wsBarH(vec2 p, vec2 fw, float x0, float x1, float yc, float hw) { return wsCover(p.x, x0, x1, fw.x) * wsCover(p.y, yc - hw, yc + hw, fw.y); }
-float wsBarV(vec2 p, vec2 fw, float y0, float y1, float xc, float hw) { return wsCover(p.y, y0, y1, fw.y) * wsCover(p.x, xc - hw, xc + hw, fw.x); }
-// Band mode: a bar's weight as its width on screen (2 hw / fw across it) falls through the bar fade, and its area share
-// of the span it crosses (what the glass takes over as it fades).
-float wsBarFade(float hw, float fwAcross) { return windowSdfShape.z <= 0.0 ? 1.0 : smoothstep(windowSdfShape.y, windowSdfShape.z, 2.0 * hw / max(fwAcross, 1e-4)); }
-void windowSdf(vec2 uv, float layer, float weight, inout vec3 c, inout vec2 m) {
-  weight *= windowSdfMix;
-  if (weight <= 0.0) return;
-  int row = int(layer + 0.5);
-  vec4 head = texelFetch(windowTable, ivec2(0, row), 0);
-  int count = int(head.x + 0.5);
-  if (count <= 0) return;
-  bool band = windowSdfBand.x > 0.5;
-  vec2 cell = vec2(${BAY_PX_GLSL}, head.y);
-  vec2 p = fract(uv) * cell;
-  // The pixel's footprint from the continuous uv (fract jumps at the cell seam), in canvas px per framebuffer px.
-  vec2 fpx = max(fwidth(uv * cell), vec2(1e-3));
-  vec2 fw = fpx * (band ? windowSdfBand.y : ${WINDOW_SDF_FOOTPRINT.toFixed(2)});
-#ifdef CELL_TAPS
-  // The footprint prefilter's taps (roofTier.ts, lane R4-D #246) widen the edge box with the wall under the windows.
-  fw *= mix(1.0, cellTapsSdf, cellTapW);
-#endif
-  vec2 fade = band ? windowSdfBand.zw : vec2(${WINDOW_SDF_FADE_PX[0].toFixed(1)}, ${WINDOW_SDF_FADE_PX[1].toFixed(1)});
-  for (int i = 0; i < ${WINDOW_MAX_GLSL}; i++) {
-    if (i >= count) break;
-    vec4 r = texelFetch(windowTable, ivec2(1 + 4 * i, row), 0) * vec4(cell.x, cell.x, cell.y, cell.y);
-    // Windows never overlap in x: skip any whose opening (plus a footprint) does not hold this pixel.
-    if (p.x < r.x - fw.x || p.x > r.y + fw.x || p.y < r.z - fw.y || p.y > r.w + fw.y) continue;
-    vec4 t1 = texelFetch(windowTable, ivec2(2 + 4 * i, row), 0);
-    vec4 frame = texelFetch(windowTable, ivec2(3 + 4 * i, row), 0);
-    vec4 t3 = texelFetch(windowTable, ivec2(4 + 4 * i, row), 0);
-    float shape = t1.x, muntin = t1.y, ix = t1.z * cell.x, iy = t1.w * cell.y, rise = t3.x * cell.y, lift = t3.y;
-    // Small windows go back to the painted (mip-filtered) cell: a box-filtered grid of 2-4 px openings beats against
-    // the pixel grid as the camera moves (S3 still pan, DPR 2 and the phone), where the trilinear texel does not.
-    // Band mode measures the opening in true pixels (the footprint widens the box, not the size test).
-    vec2 fs = band ? fpx : fw;
-    float sizePx = min((r.y - r.x) / fs.x, (r.w - r.z) / fs.y);
-    float wk = weight * smoothstep(fade.x, fade.y, sizePx);
-    if (wk <= 0.0) continue;
-    float outer = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
-    if (outer <= 0.0) continue;
-    // Band mode: the frame ring at least frameMinPx wide on screen (widened into the glass, the outline stays), drawn
-    // at the contrast k that keeps its integrated tone: true ring area over the drawn ring's.
-    float k = 1.0, ixd = ix, iyd = iy;
-    if (band) {
-      ixd = min(max(ix, windowSdfShape.x * fpx.x), 0.35 * (r.y - r.x));
-      iyd = min(max(iy, windowSdfShape.x * fpx.y), 0.35 * (r.w - r.z));
-      float W = r.y - r.x, H = r.w - r.z;
-      float trueRing = W * H - max(W - 2.0 * ix, 0.0) * max(H - 2.0 * iy, 0.0);
-      float drawnRing = W * H - max(W - 2.0 * ixd, 0.0) * max(H - 2.0 * iyd, 0.0);
-      k = drawnRing > 0.0 ? clamp(trueRing / drawnRing, 0.0, 1.0) : 1.0;
-    }
-    float px0 = r.x + ixd, px1 = r.y - ixd, py0 = r.z + iyd, py1 = r.w - iyd;
-    float paneRise = shape > 0.5 && shape < 1.5 ? rise : 0.0;
-    float pane = wsOpening(p, fw, px0, px1, py0, py1, shape, paneRise);
-    // Muntins, the painter's bars (bayTextures.ts windowAt), positioned on the opening's height h from its top. In band
-    // mode each bar fades out by its width on screen and its lost area goes into the glass mean (barMean).
-    float h = r.w - r.z, top = r.w, xm = 0.5 * (r.x + r.y), bars = 0.0, barMean = 0.0;
-    float bh = 1.0, bv = 1.0;
-    float hp = max(py1 - py0, 1e-3), wp = max(px1 - px0, 1e-3);
-    if (muntin > 0.5 && muntin < 1.5) {
-      if (band) { bh = wsBarFade(2.0, fpx.y); barMean = (1.0 - bh) * 4.0 / hp; }
-      bars = bh * wsBarH(p, fw, px0, px1, top - 0.29 * h, 2.0);
-    } else if (muntin < 2.5 && muntin > 1.5) {
-      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 / wp; }
-      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.27 * h, 2.0), bv * wsBarV(p, fw, py0, py1, xm, 2.0));
-    } else if (muntin < 3.5 && muntin > 2.5) {
-      if (band) { bh = wsBarFade(4.0, fpx.y); bv = wsBarFade(4.0, fpx.x); barMean = (1.0 - bh) * 8.0 / hp + (1.0 - bv) * 8.0 / wp; }
-      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.42 * h - 4.0, 4.0), bv * wsBarV(p, fw, py0, py1, xm, 4.0));
-    } else if (muntin < 4.5 && muntin > 3.5) {
-      float bh3 = 1.0, bh15 = 1.0, bv15 = 1.0;
-      if (band) { bh3 = wsBarFade(3.0, fpx.y); bh15 = wsBarFade(1.5, fpx.y); bv15 = wsBarFade(1.5, fpx.x); barMean = ((1.0 - bh3) * 6.0 + (1.0 - bh15) * 6.0) / hp + (1.0 - bv15) * 6.0 / wp; }
-      bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, 3.0), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, 1.5), wsBarH(p, fw, px0, px1, top - 0.75 * h, 1.5)));
-      float third = (px1 - px0) / 3.0;
-      bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, 1.5), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, 1.5)));
-    } else if (muntin > 4.5) {
-      if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
-      float quarter = (px1 - px0) / 4.0;
-      bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
-    }
-    float glass = pane * (1.0 - bars);
-    // The glazing gradient down the opening, then the atlas's calm lift of dark texels (paintLookAtlas.ts).
-    float g = clamp((top - p.y) / max(h, 1e-3), 0.0, 1.0);
-    vec3 gc = g < 0.55 ? mix(${hexV3(GLASS_STOPS[0])}, ${hexV3(GLASS_STOPS[1])}, g / 0.55) : mix(${hexV3(GLASS_STOPS[1])}, ${hexV3(GLASS_STOPS[2])}, (g - 0.55) / 0.45);
-    float lum = (gc.r + gc.g + gc.b) / 3.0;
-    if (lum < ${(90 / 255).toFixed(5)}) gc += (vec3(${(150 / 255).toFixed(5)}) - gc) * lift * (1.0 - lum / ${(90 / 255).toFixed(5)});
-    if (band) {
-      // The glass takes the faded bars' mean; the drawn ring is frame over that glass at contrast k.
-      vec3 gm = mix(gc, frame.rgb, clamp(barMean, 0.0, 1.0));
-      float mf = frame.a * clamp(barMean, 0.0, 1.0);
-      c = mix(c, mix(gm, frame.rgb, k), outer * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, k)), outer * wk);
-      c = mix(c, mix(gm, frame.rgb, bars), pane * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, bars)), pane * wk);
-      continue;
-    }
-    c = mix(c, frame.rgb, outer * wk); m = mix(m, vec2(0.0, frame.a), outer * wk);
-    c = mix(c, gc, glass * wk); m = mix(m, vec2(0.0), glass * wk);
-  }
-}
-#endif`
   );
 
   // src/canalRecall/look/facadeShader.ts
@@ -14190,32 +15385,432 @@ vec3 facadeRecordColour(out vec2 m) {
   };
   var bandWidth = (roughness) => 0.03 + 0.5 * roughness;
   var glintExponent = (roughness) => 2 / Math.max(roughness * roughness, 1e-3);
-  var f3 = (x) => Number.isInteger(x) ? x.toFixed(1) : String(+x.toFixed(6));
-  var v33 = (c) => `vec3(${c.map(f3).join(", ")})`;
-  var GLASS_REFLECT_GLSL = (
+  var f6 = (x) => Number.isInteger(x) ? x.toFixed(1) : String(+x.toFixed(6));
+  var v33 = (c) => `vec3(${c.map(f6).join(", ")})`;
+  var GLASS_ENV_GLSL = (
     /* glsl */
-    `
-vec3 cityGlassEnv(vec3 r) {
-  float w = ${f3(bandWidth(GLASS_REFLECT.roughness))};
-  float up = smoothstep(${f3(GLASS_REFLECT.skyline)}, 1.0, r.z);
-  float skyK = smoothstep(${f3(GLASS_REFLECT.skyline)} - w, ${f3(GLASS_REFLECT.skyline)} + w, r.z);
-  float lowK = smoothstep(${f3(GLASS_REFLECT.street)} - w, ${f3(GLASS_REFLECT.skyline)}, r.z);
+    `vec3 cityGlassEnv(vec3 r) {
+  float w = ${f6(bandWidth(GLASS_REFLECT.roughness))};
+  float up = smoothstep(${f6(GLASS_REFLECT.skyline)}, 1.0, r.z);
+  float skyK = smoothstep(${f6(GLASS_REFLECT.skyline)} - w, ${f6(GLASS_REFLECT.skyline)} + w, r.z);
+  float lowK = smoothstep(${f6(GLASS_REFLECT.street)} - w, ${f6(GLASS_REFLECT.skyline)}, r.z);
   float ck = 3.0 / (max(r.z, 0.0) + 0.3);
   vec2 cp = r.xy * ck;
   float cc = smoothstep(0.45, 0.85, 0.5 + 0.25 * (sin(cp.x * 1.7 + sin(cp.y * 2.3)) + sin(cp.y * 1.3 + sin(cp.x * 2.9 + 1.0))));
-  vec3 s = mix(mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, up), ${v33(GLASS_ENV_LINEAR.cloud)}, ${f3(GLASS_REFLECT.clouds)} * (skyK > 0.0 ? cc : 0.0));
+  vec3 s = mix(mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, up), ${v33(GLASS_ENV_LINEAR.cloud)}, ${f6(GLASS_REFLECT.clouds)} * (skyK > 0.0 ? cc : 0.0));
   vec3 b = mix(${v33(GLASS_ENV_LINEAR.street)}, ${v33(GLASS_ENV_LINEAR.facades)}, lowK);
   return mix(b, s, skyK);
-}
+}`
+  );
+  var GLASS_REFLECT_GLSL = (
+    /* glsl */
+    `
+${GLASS_ENV_GLSL}
 vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   float nv = clamp(dot(n, v), 0.0, 1.0);
   vec3 r = 2.0 * nv * n - v;
   vec3 sunDir = ${v33(SUN_DIRECTION)};
-  float glint = dot(n, sunDir) > 0.0 ? ${f3(GLASS_REFLECT.glintPeak)} * pow(max(dot(r, sunDir), 0.0), ${f3(glintExponent(GLASS_REFLECT.roughness))}) : 0.0;
-  vec3 f0 = mix(vec3(${f3(GLASS_REFLECT.f0)}), albedo, ${f3(GLASS_REFLECT.metalness)});
-  vec3 F = f0 + (max(vec3(${f3(1 - GLASS_REFLECT.roughness)}), f0) - f0) * pow(1.0 - nv, 5.0);
-  keep = (1.0 - F) * ${f3(1 - GLASS_REFLECT.metalness)};
+  float glint = dot(n, sunDir) > 0.0 ? ${f6(GLASS_REFLECT.glintPeak)} * pow(max(dot(r, sunDir), 0.0), ${f6(glintExponent(GLASS_REFLECT.roughness))}) : 0.0;
+  vec3 f0 = mix(vec3(${f6(GLASS_REFLECT.f0)}), albedo, ${f6(GLASS_REFLECT.metalness)});
+  vec3 F = f0 + (max(vec3(${f6(1 - GLASS_REFLECT.roughness)}), f0) - f0) * pow(1.0 - nv, 5.0);
+  keep = (1.0 - F) * ${f6(1 - GLASS_REFLECT.metalness)};
   return F * (cityGlassEnv(r) + glint * ${v33(GLASS_ENV_LINEAR.sun)});
+}`
+  );
+  var GLASS_DEBUG_CLASSES = [
+    { name: "analytic windows (windowSdf)", rgb: [255, 0, 0] },
+    { name: "painted cell glass (heuristic: untinted grey-blue texel)", rgb: [0, 255, 0] },
+    { name: "kit/recipe stock glass slot", rgb: [0, 0, 255] },
+    { name: "measured glass slot (glassTint)", rgb: [0, 255, 255] },
+    { name: "tagged reflective glass", rgb: [255, 0, 255] }
+  ];
+  var GLASS_VIEW = {
+    f0: 0.06,
+    gain: 3,
+    interior: "#1c1e21",
+    curtain: "#b2aea6",
+    roller: "#b3afa7",
+    net: "#c6c3bc",
+    netCover: 0.62,
+    spread: 0.2,
+    tilt: 0.026,
+    ramp: 0.25,
+    coveredGround: 0.4,
+    coveredUpper: 0.3,
+    dark: 0.1,
+    reflMin: 0.58,
+    reflVar: 0.15,
+    /** Covered kinds, cumulative [roller, net] (drawn curtain the rest), on a plain pane and on a pane with muntins. */
+    kindsPlain: [0.6, 0.85],
+    kindsMuntin: [0.25, 0.8],
+    foldPitch: [0.06, 0.2],
+    foldDepth: [0.05, 0.15],
+    head: 0.25,
+    hemBar: 0.4,
+    hemShadow: 0.3,
+    fadePx: [8, 16],
+    lift: 0.32,
+    liftJitter: 0.1,
+    skyBlend: 0.18,
+    rowFreq: 40,
+    rowLo: 1,
+    rowAmp: 0.5,
+    rowStorey: 30,
+    /** The row opposite's tone (sRGB): the env's facades. */
+    rowTone: GLASS_ENV_COLOURS.facades,
+    /** Coherent glass only (GLASS_VIEW_COHERENT): the share of windows that take their own state, not their house's. */
+    depart: 0,
+    /** Coherent glass only: a pane wider than this (m) never takes a covered state (a large glazed unit reflects). */
+    coverMaxM: Infinity,
+    /** Parallax recess (in half-pane units, 0 = flat) for coverings behind the glass. */
+    coverParallax: 0,
+    /** Virtual 3D room depth (in half-pane units, 0 = flat) for the dark room interior. */
+    roomDepth: 0,
+    /** Per-window virtual room box XY shift (0 = centered) so adjacent windows see different room angles. */
+    roomShift: 0,
+    /** Share of roller-blind windows that render as analytic Venetian horizontal slats (0 = none). */
+    venetianShare: 0,
+    /** Warm 2700K interior lamp glow strength in 3D dark rooms (0 = off). */
+    lampWarmth: 0
+  };
+  var GLASS_VIEW_COHERENT = {
+    ...GLASS_VIEW,
+    interior: "#2b2e34",
+    curtain: "#9a968f",
+    roller: "#9c9993",
+    net: "#aba8a2",
+    netCover: 0.5,
+    coveredGround: 0.345,
+    coveredUpper: 0.345,
+    dark: 0.12,
+    tilt: 8e-3,
+    spread: 0.06,
+    lift: 0.75,
+    liftJitter: 0.04,
+    skyBlend: 0.35,
+    rowAmp: 0.3,
+    rowTone: "#85868a",
+    reflMin: 0.64,
+    reflVar: 0.06,
+    kindsMuntin: [0.15, 0.85],
+    depart: 0.1,
+    coverMaxM: 1.8,
+    coverParallax: 0.09,
+    roomDepth: 1.35,
+    roomShift: 0.35,
+    venetianShare: 0.25,
+    lampWarmth: 0.35
+  };
+  var GLASS_HOUSE_GRID_M = 2;
+  var GLASS_VIEW_INTERIOR_LINEAR = linHex(GLASS_VIEW.interior);
+  var GLASS_VIEW_CURTAIN_LINEAR = linHex(GLASS_VIEW.curtain);
+  var GLASS_VIEW_ROLLER_LINEAR = linHex(GLASS_VIEW.roller);
+  var GLASS_VIEW_NET_LINEAR = linHex(GLASS_VIEW.net);
+  var SKY0 = GLASS_REFLECT.skyline + bandWidth(GLASS_REFLECT.roughness) + 0.01;
+  function glassViewGlsl(coherent) {
+    const P2 = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
+    const hasDepth = coherent && (P2.coverParallax > 0 || P2.roomDepth > 0);
+    return (
+      /* glsl */
+      `
+float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float paneM, " : ""}vec4 qa, float px, float ground, float muntin) {${coherent ? `
+  // Coherent glass: the pane's tilt and room from its own hash (cityW), everything else from its house's, or its own on a depart share.
+  float cityW = hash;
+  hash = fract(cityW * 41.7) < ${f6(P2.depart)} ? cityW : house;` : ""}
+  vec2 cityT = normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0));
+  n = normalize(n + vec3(${f6(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 13.7) - 1.0) * cityT, ${f6(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 29.3) - 1.0)));
+  float nv = clamp(dot(n, v), 0.0, 1.0);
+  float F = min((${f6(P2.f0)} + ${f6(1 - P2.f0)} * pow(1.0 - nv, 5.0)) * ${f6(P2.gain)}, 1.0);
+  vec3 r = 2.0 * nv * n - v - vec3(0.0, 0.0, ${f6(P2.lift)} + ${f6(P2.liftJitter)} * (2.0 * fract(hash * 11.3) - 1.0));
+  float bay = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(atan(r.y, r.x) * ${f6(P2.rowFreq)} + hash * 6.2831853));
+  vec3 rowC = ${v33(linHex(P2.rowTone))} * (${f6(P2.rowLo)} + ${f6(P2.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f6(P2.rowStorey)} + hash * 17.0));
+  vec3 env = mix(rowC, mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f6(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f6(SKY0)})), smoothstep(-${f6(P2.skyBlend)}, ${f6(P2.skyBlend)}, r.z)) * (1.0 + ${f6(P2.ramp)} * qa.y);
+  float s = fract(hash * 3.71), cs = mix(${f6(P2.coveredUpper)}, ${f6(P2.coveredGround)}, ground);
+  float darkFloor = ${hasDepth ? "0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))" : "0.0"};
+  float R = s >= cs && s < cs + ${f6(P2.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f6(P2.reflMin)} + ${f6(P2.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
+  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f6(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
+  vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
+  vec3 cityB3 = normalize(cross(n, cityT3));
+  float gvX = -dot(v, cityT3), gvY = -dot(v, cityB3), gvZ = max(nv, 0.08);
+  bool hasPane = paneM > 0.01;
+  if (hasPane) {
+    float rOx = ${f6(P2.roomShift)} * (2.0 * fract(cityW * 37.9) - 1.0);
+    float rOy = ${f6(0.6 * P2.roomShift)} * (2.0 * fract(cityW * 47.3) - 1.0);
+    vec2 cq = clamp((qa.xy + vec2(rOx, rOy)) / vec2(${f6(1 + P2.roomShift)}, ${f6(1 + 0.6 * P2.roomShift)}), vec2(-0.998), vec2(0.998));
+    float tz = ${f6(P2.roomDepth)} / gvZ;
+    float tx = gvX > 1e-4 ? (1.0 - cq.x) / gvX : (gvX < -1e-4 ? (-1.0 - cq.x) / gvX : 1e5);
+    float ty = gvY > 1e-4 ? (1.0 - cq.y) / gvY : (gvY < -1e-4 ? (-1.0 - cq.y) / gvY : 1e5);
+    float tHit = min(tz, min(tx, ty));
+    vec3 hp = vec3(cq.x + gvX * tHit, cq.y + gvY * tHit, gvZ * tHit);
+    float df = clamp(hp.z / ${f6(P2.roomDepth)}, 0.0, 1.0);
+    float rGain = 1.0;
+    vec3 rWarm = vec3(0.0);
+    bool hasLamp = ${f6(P2.lampWarmth)} > 0.0 && fract(cityW * 53.1) < 0.35;
+    float lampX = 0.28 * (2.0 * fract(cityW * 19.7) - 1.0);
+    if (tHit == tz) {
+      rGain = 0.70 + 0.28 * (1.0 - smoothstep(0.45, 1.0, max(abs(hp.x), abs(hp.y))));
+      if (hasLamp) rWarm = vec3(1.5, 1.12, 0.72) * (${f6(P2.lampWarmth * 0.75)} * (1.0 - smoothstep(0.05, 0.70, length(hp.xy - vec2(lampX, 0.12)))));
+    } else if (tHit == tx) {
+      rGain = 1.15 - 0.43 * df;
+    } else if (gvY > 0.0) {
+      rGain = 1.28 - 0.43 * df;
+      if (hasLamp) rWarm = vec3(1.6, 1.25, 0.80) * (${f6(P2.lampWarmth)} * (1.0 - smoothstep(0.04, 0.40, length(vec2(hp.x - lampX, df - 0.55)))));
+    } else {
+      rGain = 0.85 - 0.30 * df;
+    }
+    roomC = roomC * rGain + rWarm * 0.14;
+  }` : ""}
+  vec3 o = mix(roomC, env, R);
+  if (s < cs${coherent ? ` && paneM <= ${f6(P2.coverMaxM)}` : ""}) {
+    float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f6(P2.fadePx[0])}, ${f6(P2.fadePx[1])}, px);
+    float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
+    vec2 kinds = muntin > 0.5 ? vec2(${f6(P2.kindsMuntin[0])}, ${f6(P2.kindsMuntin[1])}) : vec2(${f6(P2.kindsPlain[0])}, ${f6(P2.kindsPlain[1])});${hasDepth ? `
+    bool isVenetian = k < kinds.x && ${f6(P2.venetianShare)} > 0.0 && fract(hash * 31.7) < ${f6(P2.venetianShare)};
+    float dScale = k >= kinds.x && k < kinds.y ? 0.7 : (isVenetian ? 0.9 : (k < kinds.x ? 1.0 : 1.25));
+    float covD = hasPane ? ${f6(P2.coverParallax)} * dScale : 0.0;
+    vec2 covQ = qa.xy + vec2(gvX, gvY) * (covD / gvZ);
+    float covXm = qa.z + (gvX / gvZ) * (covD * 0.5 * paneM);
+    float revealAo = hasPane ? (1.0 - 0.14 * smoothstep(0.84, 1.0, abs(covQ.x))) * (1.0 - 0.16 * smoothstep(0.84, 1.0, covQ.y)) : 1.0;
+    if (!hasPane || (abs(covQ.x) <= 1.0 && abs(covQ.y) <= 1.0)) {` : `
+    bool isVenetian = false;
+    vec2 covQ = qa.xy; float covXm = qa.z; float revealAo = 1.0;`}
+    if (k >= kinds.x && k < kinds.y) {
+      o = mix(o, ${v33(linHex(P2.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f6(P2.netCover)});
+    } else if (isVenetian) {
+      float hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
+      float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
+      float slatFreq = 18.0 + 10.0 * fract(hash * 23.7);
+      float slatPitch = 0.85 / slatFreq;
+      float aa = 1.0 - smoothstep(0.12, 0.24, qa.w / slatPitch);
+      float slatPhase = fract(covQ.y * slatFreq * 0.5 + hash * 7.1);
+      float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
+      float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);
+      float shadow = 1.0 - ${f6(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
+      o = mix(o * shadow, ${v33(linHex(P2.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
+    } else if (k < kinds.x) {
+      float hem = e < 0.2 ? -1.2 : -0.6 + 1.3 * e;
+      float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
+      float bar = 1.0 - ${f6(P2.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
+      float shadow = 1.0 - ${f6(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
+      o = mix(o * shadow, ${v33(linHex(P2.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
+    } else {
+      float cover = (fract(hash * 19.3) < 0.5 ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
+      float pitch = ${f6(P2.foldPitch[0])} + ${f6(P2.foldPitch[1] - P2.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
+      float fold = 1.0 + (${f6(P2.foldDepth[0])} + ${f6(P2.foldDepth[1] - P2.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
+      o = mix(o, ${v33(linHex(P2.curtain))} * fold * (1.0 - ${f6(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
+    }${hasDepth ? `
+    }` : ""}
+  }
+  return o;
+}`
+    );
+  }
+  var GLASS_VIEW_GLSL = glassViewGlsl(false);
+  var GLASS_VIEW_COHERENT_GLSL = glassViewGlsl(true);
+
+  // src/canalRecall/look/shopInteriorGlsl.ts
+  var SHOP_INTERIOR_VERTEX_DECLS = (
+    /* glsl */
+    `
+varying vec3 vShopViewPos;
+varying vec3 vShopUp;`
+  );
+  var SHOP_INTERIOR_VERTEX_BODY = (
+    /* glsl */
+    `
+vShopViewPos = (modelViewMatrix * vec4(position, 1.0)).xyz;
+#ifdef CITY_SLOT
+vShopUp = normalize((modelViewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+#else
+vShopUp = normalize((modelViewMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz);
+#endif`
+  );
+  var SHOP_INTERIOR_FRAGMENT_DECLS = (
+    /* glsl */
+    `
+uniform vec2 shopRoomRange;
+uniform vec4 shopGoodsRanges;
+varying vec3 vShopViewPos;
+varying vec3 vShopUp;
+
+bool isShopRoomLayer(float layer) {
+  return shopRoomRange.y > shopRoomRange.x && layer >= shopRoomRange.x - 0.5 && layer < shopRoomRange.y - 0.5;
+}
+
+bool isShopGoodsLayer(float layer) {
+  return (shopGoodsRanges.y > shopGoodsRanges.x && layer >= shopGoodsRanges.x - 0.5 && layer < shopGoodsRanges.y - 0.5)
+      || (shopGoodsRanges.w > shopGoodsRanges.z && layer >= shopGoodsRanges.z - 0.5 && layer < shopGoodsRanges.w - 0.5);
+}
+
+/** Storefronts 2.0: 3D Parallax Room + Fresnel Glass wrapping any shop-specific goods/variety cell (ducks, cheese, doner, etc.). */
+void shopGoodsParallaxSample(vec2 atlasUv, float layer, out vec3 outCol, out float outEmissive) {
+  // goods2 is the last layer of range 2 (3x3 grid); goods1 & variety are 2x2 grids
+  float grid = (layer >= shopGoodsRanges.w - 1.5 && shopGoodsRanges.w > shopGoodsRanges.z) ? 3.0 : 2.0;
+  vec2 cellOrg = floor(atlasUv * grid) / grid;
+  vec2 uv = clamp(fract(atlasUv * grid), vec2(0.01), vec2(0.99));
+
+  vec3 V = normalize(vShopViewPos);
+  vec3 N = normalize(cross(dFdx(vShopViewPos), dFdy(vShopViewPos)));
+  if (dot(N, -V) < 0.0) N = -N;
+  vec3 B = normalize(vShopUp - N * dot(vShopUp, N));
+  vec3 T = normalize(cross(B, N));
+
+#ifdef SHOP_PANE_FILL
+  float roomDepth = 0.35; // shopCellRooms.ts PANE_FILL_GOODS_DEPTH (?paneFill)
+#else
+  float roomDepth = 0.68;
+#endif
+  float dx = dot(V, T) / 0.85;
+  float dy = dot(V, B);
+  float dz = max(0.06, dot(V, -N));
+  float tz = roomDepth / dz;
+  float ty = dy > 0.0001 ? (1.0 - uv.y) / dy : (dy < -0.0001 ? -uv.y / dy : 1e5);
+  // Avoid artificial internal side-wall partition planes between tiled panes: only hit back wall, ceiling, or floor.
+  float tHit = min(tz, ty);
+  vec3 hp = vec3(fract(uv.x + dx * tHit), uv.y + dy * tHit, dz * tHit);
+  float df = clamp(hp.z / roomDepth, 0.0, 1.0);
+
+  vec3 col;
+  float em = 0.08;
+  if (tHit == tz) {
+    vec2 backUv = cellOrg + clamp(hp.xy, vec2(0.025), vec2(0.975)) / grid;
+    float cornerAo = smoothstep(0.0, 0.14, min(hp.y, 1.0 - hp.y));
+    col = texture(cells, vec3(backUv, layer)).rgb * 0.92 * mix(0.76, 1.0, cornerAo);
+  } else if (dy > 0.0) {
+    col = mix(vec3(0.46, 0.44, 0.40), vec3(0.32, 0.30, 0.27), df);
+    float strip = smoothstep(0.18, 0.02, abs(hp.x - 0.5)) * smoothstep(0.35, 0.08, abs(df - 0.5));
+    col += vec3(1.0, 0.94, 0.80) * strip * 0.55;
+    em += strip * 0.45;
+  } else {
+    float plank = mod(floor(hp.z * 6.0), 2.0);
+    col = mix(vec3(0.28, 0.23, 0.18), vec3(0.22, 0.18, 0.14), plank) * mix(1.0, 0.70, df);
+  }
+
+  // Mid-depth (z = 0.44 * roomDepth) hanging pendant lamp plane (no floating partition cut)
+  float tGoodsMid = (0.44 * roomDepth) / dz;
+  if (tGoodsMid < tHit) {
+    vec2 mp = uv + vec2(dx, dy) * tGoodsMid;
+    if (mp.y > 0.74 && mp.y < 0.98) {
+      float lx = min(abs(mp.x - 0.28), abs(mp.x - 0.72));
+      float cord = smoothstep(0.012, 0.004, lx) * step(0.82, mp.y);
+      float shade = smoothstep(0.065, 0.045, length(vec2(lx, (mp.y - 0.79) * 1.4)));
+      float bulb = smoothstep(0.045, 0.012, length(vec2(lx, (mp.y - 0.77) * 1.3)));
+      col = mix(col, vec3(0.14, 0.13, 0.12), max(cord, shade) * 0.55);
+      col += vec3(1.0, 0.90, 0.70) * bulb * 0.45;
+      em += bulb * 0.50;
+    }
+  }
+
+  col *= mix(0.72, 1.0, smoothstep(1.0, 0.84, uv.y));
+  col *= mix(0.86, 1.0, smoothstep(0.0, 0.04, min(uv.x, 1.0 - uv.x)));
+  float ndotv = clamp(dot(N, -V), 0.0, 1.0);
+  float fresnel = 0.04 + 0.34 * pow(1.0 - ndotv, 4.0);
+  vec3 skyRefl = mix(vec3(0.42, 0.41, 0.39), vec3(0.66, 0.74, 0.80), smoothstep(0.15, 0.92, uv.y));
+  outCol = mix(col, skyRefl, fresnel);
+  outEmissive = em * (1.0 - fresnel);
+}
+
+void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out vec3 outCol, out float outEmissive) {
+  // Decode 2x2 cell origin in the ShopRoomAtlas layer
+  float subIdx = floor(clamp(accentEnc.r * 4.0, 0.0, 3.99));
+  float colIdx = mod(subIdx, 2.0);
+  float rowIdx = floor(subIdx * 0.5);
+  // Canvas rows are flipped bottom-up in DataArrayTexture: row 0 -> v in [0.5, 1.0], row 1 -> v in [0.0, 0.5]
+  vec2 cellOrg = vec2(colIdx * 0.5, (1.0 - rowIdx) * 0.5);
+  float aspect = max(0.4, accentEnc.g * 4.0);
+  float warmth = clamp(accentEnc.b, 0.2, 1.0);
+
+  // Tangent basis (T = right, B = up, N = outward glass normal) in view space
+  vec3 V = normalize(vShopViewPos);
+  vec3 N = normalize(cross(dFdx(vShopViewPos), dFdy(vShopViewPos)));
+  if (dot(N, -V) < 0.0) N = -N;
+  vec3 B = normalize(vShopUp - N * dot(vShopUp, N));
+  vec3 T = normalize(cross(B, N));
+
+  // Analytical ray-box intersection against a virtual 3D room [0,1] x [0,1] x [0, roomDepth]
+#ifdef SHOP_PANE_FILL
+  float roomDepth = 0.5; // shopCellRooms.ts PANE_FILL_ROOM_DEPTH (?paneFill)
+#else
+  float roomDepth = 0.68;
+#endif
+  vec2 clampedUv = clamp(uv, vec2(0.002), vec2(0.998));
+  float dx = dot(V, T) / aspect;
+  float dy = dot(V, B);
+  float dz = max(0.05, dot(V, -N));
+
+  float tz = roomDepth / dz;
+  float tx = dx > 0.0001 ? (1.0 - clampedUv.x) / dx : (dx < -0.0001 ? -clampedUv.x / dx : 1e5);
+  float ty = dy > 0.0001 ? (1.0 - clampedUv.y) / dy : (dy < -0.0001 ? -clampedUv.y / dy : 1e5);
+  // Avoid stray internal partition planes on wide/multi-pane storefronts: omit virtual side-wall cuts when aspect > 1.2.
+  float tHit = aspect > 1.2 ? min(tz, ty) : min(tz, min(tx, ty));
+  vec3 hp = vec3(clampedUv.x + dx * tHit, clampedUv.y + dy * tHit, dz * tHit);
+  float depthFrac = clamp(hp.z / roomDepth, 0.0, 1.0);
+
+  // Tile wide fronts (aspect > 1.35) seamlessly with mirror-repeat so back-wall shelves stay sharp and proportional.
+  float hTiles = max(1.0, floor(aspect / 1.35 + 0.5));
+  float txU = hp.x * hTiles;
+  float txF = fract(txU);
+  float tiledHpX = hTiles > 1.0 ? (mod(floor(txU), 2.0) < 0.5 ? txF : 1.0 - txF) : fract(hp.x);
+
+  // Map hit surface to its sub-region inside the 256x256 room cell (0..0.5 in layer UV)
+  vec2 localUv;
+  if (tHit == tz) {
+    // Back wall: u in [0.01, 0.49], v in [0.01, 0.99]
+    localUv = vec2(0.01 + tiledHpX * 0.48, 0.01 + clamp(hp.y, 0.0, 1.0) * 0.98);
+  } else if (tHit == tx) {
+    // Side wall: u in [0.51, 0.99], v in [0.51, 0.99]
+    localUv = vec2(0.51 + depthFrac * 0.48, 0.51 + clamp(hp.y, 0.0, 1.0) * 0.48);
+  } else if (dy > 0.0) {
+    // Ceiling: u in [0.51, 0.99], v in [0.26, 0.49]
+    localUv = vec2(0.51 + tiledHpX * 0.48, 0.26 + depthFrac * 0.23);
+  } else {
+    // Floor: u in [0.51, 0.99], v in [0.01, 0.24]
+    localUv = vec2(0.51 + tiledHpX * 0.48, 0.01 + depthFrac * 0.23);
+  }
+
+  vec3 sampleCoord = vec3(cellOrg + localUv * 0.5, layer);
+  vec3 roomCol = texture(cells, sampleCoord).rgb;
+  float emMask = texture(masks, sampleCoord).g;
+  if (tHit == tz) {
+    float xEdge = aspect > 1.2 ? min(clampedUv.x, 1.0 - clampedUv.x) : min(hp.x, 1.0 - hp.x);
+    float cornerAo = smoothstep(0.0, 0.14, min(xEdge, min(hp.y, 1.0 - hp.y)));
+    roomCol *= mix(0.74, 1.0, cornerAo);
+  }
+
+  // Mid-depth (z = 0.42 * roomDepth) hanging pendant lamps only (no floating mid-room partition planes)
+  float midEm = 0.0;
+  float tMid = (0.42 * roomDepth) / dz;
+  if (tMid < tHit) {
+    vec2 mp = clampedUv + vec2(dx, dy) * tMid;
+    if (mp.y > 0.72 && mp.y < 0.98) {
+      float lampCount = max(2.0, floor(aspect * 0.9 + 0.5));
+      float lx = abs(fract(mp.x * lampCount) - 0.5) / lampCount * aspect;
+      float cord = smoothstep(0.012, 0.004, lx) * step(0.81, mp.y);
+      float shade = smoothstep(0.068, 0.045, length(vec2(lx, (mp.y - 0.78) * 1.4)));
+      float bulb = smoothstep(0.048, 0.012, length(vec2(lx, (mp.y - 0.76) * 1.3))) * warmth;
+      roomCol = mix(roomCol, vec3(0.14, 0.13, 0.12), max(cord, shade) * 0.50);
+      roomCol += vec3(1.0, 0.90, 0.70) * bulb * 0.42;
+      midEm = bulb * 0.45;
+    }
+  }
+
+  // Depth falloff + subtle brand/room tint + warm interior lighting
+  float depthShade = mix(1.0, 0.64, depthFrac);
+  vec3 interior = roomCol * depthShade * mix(vec3(1.0), tintCol, 0.22) * (0.65 + 0.55 * warmth);
+  // Soft architectural lintel / awning shadow & side frame AO along the glass perimeter
+  float lintelAo = mix(0.68, 1.0, smoothstep(1.0, 0.80, clampedUv.y)) * mix(0.86, 1.0, smoothstep(0.0, 0.04, min(clampedUv.x, 1.0 - clampedUv.x)));
+  interior *= lintelAo;
+
+  // Physical daytime Schlick Fresnel glass reflection (F0 = 0.04 -> 0.38 at grazing angles)
+  float ndotv = clamp(dot(N, -V), 0.0, 1.0);
+  float fresnel = 0.04 + 0.34 * pow(1.0 - ndotv, 4.0);
+  vec3 skyRefl = mix(vec3(0.42, 0.41, 0.39), vec3(0.66, 0.74, 0.80), smoothstep(0.15, 0.92, clampedUv.y));
+  // Subtle diagonal daylight sheen across glazing
+  float sheen = 0.04 * smoothstep(0.3, 0.9, clampedUv.y + 0.2 * clampedUv.x);
+
+  outCol = mix(interior, skyRefl, fresnel) + vec3(sheen);
+  outEmissive = ((emMask + midEm) * (0.35 + 0.55 * warmth) + 0.06 * warmth) * (1.0 - fresnel);
 }`
   );
 
@@ -14249,6 +15844,59 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   var WINDOW_GRID_LAYER_FLAG = 64;
   var BRICK20_FROM = PERIOD_FROM.school;
   var HIGHLIGHT_SRGB = "vec3(1.0, 0.824, 0.122)";
+  var GLASS_VIEW_SLOT_SHARE = (
+    /* glsl */
+    `
+cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : 0.0;`
+  );
+  var glassViewEmissive = (coherent) => (
+    /* glsl */
+    `
+#ifndef CITY_SLOT
+vec3 cityLP = vFacPos, cityVP = -vViewPosition;
+vec3 cityLX = (vec4(dFdx(cityVP), 0.0) * viewMatrix).xyz, cityLY = (vec4(dFdy(cityVP), 0.0) * viewMatrix).xyz;
+vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
+#endif
+if (cityGlassK > 0.0) {
+  float cityGlassId = 0.5, cityGround = 0.0;${coherent ? " float cityGlassHouse = 0.5, cityGlassPaneM = 0.0;" : ""}
+  vec4 cityQa = vec4(0.0);
+#ifndef CITY_SLOT
+  float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
+  if (abs(cityDet) > 1e-12) {
+    vec3 cityPU = (cityLX * cityUY.y - cityLY * cityUX.y) / cityDet, cityPV = (cityLY * cityUX.x - cityLX * cityUY.x) / cityDet;
+    vec3 cityW0 = cityLP + cityPU * cityGlassOff.x + cityPV * cityGlassOff.y;
+    cityGround = cityW0.z < 3.6 ? 1.0 : 0.0;
+    // The front's house: the local point of facade uv (0, 0) (its wall run's start), in plan, on a ${GLASS_HOUSE_GRID_M} m grid with an irrational offset to avoid integer-metre seams.
+    vec3 cityO = cityLP - cityPU * vFacUv.x - cityPV * vFacUv.y;
+    vec2 cityWallCell = floor(cityO.xy / ${GLASS_HOUSE_GRID_M.toFixed(2)} + vec2(0.317, 0.713));
+    // Exact UV-cell window identity: invariant across every pixel of the pane (zero 0.7 m boundary snow).
+    cityGlassId = cityGlassHash(vec3(floor(cityUv) + mod(cityWallCell, 256.0) * 19.0, cityGlassIdx + 1.0 + cityGround * 5.0));${coherent ? `
+    cityGlassHouse = cityGlassHash(vec3(cityWallCell, 7.0));` : ""}
+    float cityMu = length(cityPU);${coherent ? `
+    cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;` : ""}
+    cityQa = vec4(-cityGlassOff.xy / max(cityGlassOff.zw, vec2(1e-5)), -cityGlassOff.x * cityMu, max(cityMu * length(vec2(cityUX.x, cityUY.x)), length(cityPV) * length(vec2(cityUX.y, cityUY.y))));
+  }
+#endif
+  totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId, ${coherent ? "cityGlassHouse, cityGlassPaneM, " : ""}cityQa, cityGlassPx, cityGround, cityGlassMuntin) * cityGlassK;
+}`
+  );
+  var GLASS_VIEW_EMISSIVE = glassViewEmissive(false);
+  var GLASS_VIEW_COHERENT_EMISSIVE = glassViewEmissive(true);
+  var dbg = (i) => `vec4(${GLASS_DEBUG_CLASSES[i].rgb.map((c) => (c / 255).toFixed(1)).join(", ")}, 1.0)`;
+  var GLASS_DEBUG_PAINT = (
+    /* glsl */
+    `
+#ifdef CITY_GLASS_DEBUG
+#if defined(CITY_GLASS_REFLECT)
+if (vSlot.w > 0.5) gl_FragColor = ${dbg(4)};
+#elif defined(CITY_SLOT)
+if (cityGlassK > 0.5) gl_FragColor = ${dbg(2)}; else if (vSlot.w > 0.5) gl_FragColor = ${dbg(3)};
+#else
+if (cityGlassK > 0.5) gl_FragColor = ${dbg(0)};
+else if (cityM.r < 0.3 && shopRoomEmissive <= 0.001 && cityC.g >= cityC.r - 0.02 && cityC.g <= cityC.b + 0.02 && cityC.b >= cityC.r - 0.01 && cityC.b - cityC.r < 0.14 && cityLuma > 0.12 && cityLuma < 0.68) gl_FragColor = ${dbg(1)};
+#endif
+#endif`
+  );
   var HIGHLIGHT_GRAIN = 0.75;
   var HIGHLIGHT_SHADE_GAIN = 1.8;
   var glslFloat2 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
@@ -14298,12 +15946,16 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
 #endif
 ${SWAP_VERTEX_DECLS}
-${HIGHLIGHT_GLSL}`
+${HIGHLIGHT_GLSL}
+${SHOP_INTERIOR_VERTEX_DECLS}`
   );
   var VERTEX_BODY2 = (
     /* glsl */
@@ -14322,6 +15974,13 @@ vHighlight = 2.0;
 #endif
 vGrid = 0.0;
 #ifdef CITY_SLOT
+  if (layer >= 128.0) {
+    // Storefronts 2.0: direct atlas layer (ShopRoomAtlas / lettering) inside the shared slot program (0 extra programs).
+    vGrid = 0.0;
+    vSlot = vec4(1.0, 0.0, 1.0, 0.0);
+    vLayer = layer;
+    vFacUv = uv;
+  } else {
   // WINDOW_GRID_LAYER_FLAG on the slot ordinal: a blank wall painted with the shader window grid (cityWindowGrid).
   vGrid = step(${WINDOW_GRID_LAYER_FLAG - 0.5}, layer);
   int cityS = int(clamp(layer - ${WINDOW_GRID_LAYER_FLAG}.0 * vGrid + 0.5, 0.0, float(CITY_SLOT_COUNT - 1)));
@@ -14332,8 +15991,6 @@ vGrid = 0.0;
     vec3 cityN = abs(normal);
     vec3 cityQ = position * length(modelMatrix[0].xyz);
     vec2 cityUv = cityN.y > max(cityN.x, cityN.z) ? cityQ.xz : (cityN.x > cityN.z ? cityQ.zy : cityQ.xy);
-    // A pane cell (glass: 0..1 per pane) has no pane to span on box-projected UVs: one flat mid-pane sample, not a
-    // gradient repeating every metre inside each modelled window (BOX_PANE_UV).
     vFacUv = vSlot.y > 0.5 ? BOX_PANE_UV : cityUv * vSlot.x;
     vSlot.y = 0.0;
   } else {
@@ -14343,18 +16000,19 @@ vGrid = 0.0;
     vec3 cityN = abs(normal);
     vec3 cityQ = position * length(modelMatrix[0].xyz);
     vec2 cityUv = cityN.y > max(cityN.x, cityN.z) ? cityQ.xz : (cityN.x > cityN.z ? cityQ.zy : cityQ.xy);
-    // A pane cell (glass: 0..1 per pane) has no pane to span on box-projected UVs: one flat mid-pane sample, not a
-    // gradient repeating every metre inside each modelled window (BOX_PANE_UV).
     vFacUv = vSlot.y > 0.5 ? BOX_PANE_UV : cityUv * vSlot.x;
     vSlot.y = 0.0;
   #else
     vFacUv = vSlot.y > 0.5 ? uv : uv * vSlot.x;
   #endif
+  }
 #else
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
-#endif`
+  vFacPos = position;
+#endif
+${SHOP_INTERIOR_VERTEX_BODY}`
   );
   var VERTEX_HIDE = (
     /* glsl */
@@ -14362,7 +16020,7 @@ vGrid = 0.0;
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`
   );
-  var FRAGMENT_DECLS2 = (
+  var fragmentDecls = (windowSdf) => (
     /* glsl */
     `
 precision highp sampler2DArray;
@@ -14373,8 +16031,9 @@ uniform float wallGain;
 ${ROOF_TIER_GLSL}
 ${FACADE_TIER_GLSL}
 ${CELL_DEBUG_GLSL}
-${WINDOW_SDF_GLSL}
+${windowSdf}
 ${WINDOW_GRID_GLSL}
+${WINDOW_GRID_BOX_GLSL}
 varying vec2 vFacUv;
 flat varying float vLayer;
 flat varying vec4 vSlot;
@@ -14383,12 +16042,31 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_SWAP
 flat varying float vCityUnder;
 #endif
 ${HIGHLIGHT_GRAIN_GLSL}
-${HIGHLIGHT_GLSL}`
+${HIGHLIGHT_GLSL}
+${SHOP_INTERIOR_FRAGMENT_DECLS}`
   );
+  var FRAGMENT_DECLS2 = fragmentDecls(WINDOW_SDF_GLSL);
+  var glassViewFragmentDecls = (view) => (
+    /* glsl */
+    `
+uniform highp float slotBase;
+float cityGlassK = 0.0;
+vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
+float cityGlassPx = 1e3;
+float cityGlassMuntin = 0.0;
+float cityGlassIdx = 0.0;
+${view}
+${fragmentDecls(windowSdfGlsl(true))}`
+  );
+  var GLASS_VIEW_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_GLSL);
+  var GLASS_VIEW_COHERENT_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_COHERENT_GLSL);
   var FRAGMENT_FADE2 = (
     /* glsl */
     `
@@ -14405,22 +16083,38 @@ if (cityFade < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.5698
   var FRAGMENT_CELL = (
     /* glsl */
     `
+#ifdef CITY_SLOT
 vec2 cityUv = vSlot.y > 0.5 ? clamp(vFacUv, 0.0, 1.0) : vFacUv;
+#else
+vec2 cityUv = cellFootUv(vFacUv, vLayer);
+#endif
 vec3 cityP = vec3(cityUv, vLayer);
 vec3 cityC; vec2 cityM;
+float shopRoomEmissive = 0.0;
+float cityG = 1.0;
+if (isShopRoomLayer(vLayer)) {
+  shopInteriorSample(vFacUv, vLayer, vTint, vAccent, cityC, shopRoomEmissive);
+  cityM = vec2(0.0, 0.0);
+  cityG = cityGrain(cityC);
+} else if (isShopGoodsLayer(vLayer)) {
+  shopGoodsParallaxSample(vFacUv, vLayer, cityC, shopRoomEmissive);
+  cityM = vec2(0.0, 0.0);
+  cityG = cityGrain(cityC);
+} else {
 #ifdef CITY_SLOT
 vec4 cityCC = texture(cells, cityP); vec2 cityMM = texture(masks, cityP).rg;
 cityC = cityCC.rgb; cityM = vec2(cityMM.r, ${accentGlsl("cityMM", "cityCC")});
-if (vGrid > 0.5) cityWindowGrid(vFacUv / vSlot.x, cityC, cityM);
+if (vGrid > 0.5) cityWindowGridBox(vFacUv / vSlot.x, cityC, cityM);
 #else
 cellTierSample(cityP, vFacDist, cityC, cityM);
 #ifdef CITY_WINDOW_SDF
-windowSdf(cityUv, vLayer, 1.0 - cellFar, cityC, cityM);
+windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslFloat2(CITY_LIT_LEVEL * PHOTO_WALL_CELL_MEAN / 255)})), cityC, cityM);
 #endif
 cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
 #endif
-float cityG = cityGrain(cityC);
-cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);`
+cityG = cityGrain(cityC);
+cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
+}`
   );
   var UNLIT_VERTEX = (
     /* glsl */
@@ -14463,7 +16157,7 @@ ${FRAGMENT_CELL}
     return;
   }
   cityC = hlDesat(cityC, vHighlight);
-  gl_FragColor = vec4(cityC * vShade, 1.0);
+  gl_FragColor = vec4(cityC * vShade + cityC * shopRoomEmissive * 0.45, 1.0);
 #ifdef CELL_DEBUG_RHO
   gl_FragColor = vec4(cellDebugColour(vLayer), 1.0);
 #endif
@@ -14475,6 +16169,9 @@ ${FRAGMENT_CELL}
 attribute float hidden;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -14501,6 +16198,9 @@ uniform float wallGain;
 ${FACADE_RECORD_GLSL}
 flat varying float vHighlight;
 varying float vFacDist;
+#ifndef CITY_SLOT
+varying vec3 vFacPos;
+#endif
 #ifdef CITY_SWAP
 flat varying float vCityUnder;
 #endif
@@ -14510,6 +16210,44 @@ ${HIGHLIGHT_GLSL}`
 
   // src/canalRecall/houseLine/boxCells.ts
   var SHOP_GLASS_UV = { u0: 0.08, u1: 0.92, v0: 1 - 321 / GROUND_PX, v1: 1 - 86 / GROUND_PX };
+
+  // src/canalRecall/retailBrandStyles.gen.ts
+  var BRAND_STYLES_GEN = {
+    "action": { "seenIn": 0, "mount": "band", "fascia": null, "fasciaMaterial": null, "letterStyle": "flat", "letters": "#ffffff", "logoMark": null, "blade": null, "window": "plate", "windowFrame": null, "notes": "Neither crop shows an Action front: crop 1 is blocked by a tram (a white-banded shop with blue base behind it, no name), crop 2 is a row of shuttered/poster-covered units with no Action sign; fields are placeholders.", "conf": 0.05, "panoramas": [{ "pano": "recording_2025-06-30_05-16-46_00382", "date": "2025-06-30" }, { "pano": "2025_09_26_07_01_39_00290", "date": "2025-09-26" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Action_Nederland_Logo_2020.svg", "fetched": "2026-11-16" } },
+    "ah": { "seenIn": 2, "mount": "band", "fascia": "#3e434a", "fasciaMaterial": "metal", "letterStyle": "channel", "letters": "#3aa0e0", "logoMark": "round light-blue disc with white 'ah' to the right of the word", "blade": null, "window": "lit", "windowFrame": "#3a3d42", "notes": "Light-blue 'Albert Heijn' lit letters on a dark grey fascia over a dark grey/anthracite pui; one shop has a roller shutter, the other a stone-clad canopy with full-height glazing showing bright shelves.", "conf": 0.75, "panoramas": [{ "pano": "recording_2025-07-03_03-29-47_02573", "date": "2025-07-03" }, { "pano": "b_20250120_0926_Track02_Sphere_00017", "date": "2025-01-20" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Albert_Heijn_Logo.svg", "fetched": "2026-11-16" } },
+    "bagels-and-beans": { "seenIn": 2, "mount": "wall", "fascia": null, "fasciaMaterial": null, "letterStyle": "flat", "letters": "#efe6cf", "logoMark": "white circular B&B mark on the glass and a round white blade (crop 1)", "blade": { "box": "#f2f2f2", "glyph": "B&B roundel", "ink": "#3a3a3a", "shape": "round" }, "window": "goods", "windowFrame": "#f2f2f2", "notes": "Cream 'BAGELS & BEANS' capitals fixed on a dark grey painted facade above the windows (crop 2) plus a white panel with brown lettering over the basement stairs; crop 1 is a white-painted pui with white branch graphics on the glass and wooden terrace chairs; crop 3 (green awning strip, cream frame) shows no legible name.", "conf": 0.45, "panoramas": [{ "pano": "recording_2025-06-16_03-46-32_00727", "date": "2025-06-16" }, { "pano": "recording_2025-06-16_06-21-55_00164", "date": "2025-06-16" }, { "pano": "recording_2025-07-03_08-35-58_00414", "date": "2025-07-03" }], "source": { "url": "https://www.wikidata.org/wiki/Q13433690", "fetched": "2026-11-16" } },
+    "benu": { "seenIn": 3, "mount": "lightbox", "fascia": "#f2f2ee", "fasciaMaterial": "plastic", "letterStyle": "printed", "letters": "#3a3f44", "logoMark": "small green cross after the word", "blade": { "box": "#4cb848", "glyph": "green pharmacy cross", "ink": "#ffffff", "shape": "square" }, "window": "plate", "windowFrame": "#5a3a30", "notes": "Small white rounded-lozenge lightbox centred over the door with dark 'BENU' and green cross, green cross blade beside; windows largely frosted/covered (white film), pui colour follows the building (brown, anthracite, white).", "conf": 0.7, "panoramas": [{ "pano": "recording_2025-07-03_08-35-58_01433", "date": "2025-07-03" }, { "pano": "recording_2025-07-31_08-46-40_01996", "date": "2025-07-31" }, { "pano": "recording_2025-07-03_10-58-37_01216", "date": "2025-07-03" }], "source": { "url": "https://www.wikidata.org/wiki/Q62562792", "fetched": "2026-11-16" } },
+    "bruna": { "seenIn": 2, "mount": "band", "fascia": "#f4f2ee", "fasciaMaterial": "painted", "letterStyle": "channel", "letters": "#d8302e", "logoMark": "small orange-red square post/parcel mark at the right end of the band (crop 1)", "blade": null, "window": "goods", "windowFrame": "#f0f0f0", "notes": "Lowercase red 'bruna' letters on a white fascia (crop 2 letters sit directly on a white-framed bay, no board); white-framed windows full of magazines/posters, black plinth and black side pilasters, red 'bruna' beach flag at the kerb.", "conf": 0.75, "panoramas": [{ "pano": "recording_2025-07-14_07-34-51_01556", "date": "2025-07-14" }, { "pano": "recording_2025-07-29_12-06-07_00325", "date": "2025-07-29" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Bruna_logo.png", "fetched": "2026-11-16" } },
+    "cigo": { "seenIn": 2, "mount": "lightbox", "fascia": "#f4f4f2", "fasciaMaterial": "plastic", "letterStyle": "printed", "letters": "#3a3a3a", "logoMark": "red rectangle with white 'CIGO'", "blade": { "box": "#ffffff", "glyph": "CIGO", "ink": "#d8322f", "shape": "square" }, "window": "goods", "windowFrame": "#3a3a3a", "notes": "White lit fascia boxes carrying the red CIGO logo and 'Kansspelclub' text over dark grey awnings, posters and lottery ads in the glass; one crop shows a shuttered tabak shop with a small beige name panel and yellow ATM instead.", "conf": 0.45, "panoramas": [{ "pano": "recording_2025-06-16_03-46-32_02204", "date": "2025-06-16" }, { "pano": "2025_10_02_08_06_04_00810", "date": "2025-10-02" }, { "pano": "recording_2025-06-30_10-32-24_00126", "date": "2025-06-30" }], "source": { "url": "https://www.wikidata.org/wiki/Q62391977", "fetched": "2026-11-16" } },
+    "coffee-company": { "seenIn": 2, "mount": "wall", "fascia": null, "fasciaMaterial": null, "letterStyle": "flat", "letters": "#f4f4f4", "logoMark": null, "blade": { "box": "#f4f4f4", "glyph": "swirl", "ink": "#2a2a2a", "shape": "square" }, "window": "plate", "windowFrame": "#f0f0f0", "notes": "Lowercase one-word 'coffeecompany' letters straight on the facade (white on beige stone in crop 1, dark on a dark painted front in crop 3, so letter colour contrasts with the wall), white square blade with a dark swirl; crop 1 has a yellow awning; crop 2 shows no Coffee Company front.", "conf": 0.6, "panoramas": [{ "pano": "recording_2025-06-30_05-16-46_01630", "date": "2025-06-30" }, { "pano": "recording_2025-06-16_04-42-37_01353", "date": "2025-06-16" }, { "pano": "b_20250109_1300_Track06_Sphere_00058", "date": "2025-01-09" }], "source": { "url": "https://www.wikidata.org/wiki/Q108927063", "fetched": "2026-11-16" } },
+    "dirk": { "seenIn": 2, "mount": "band", "fascia": "#d93a30", "fasciaMaterial": "plastic", "letterStyle": "channel", "letters": "#ffffff", "logoMark": null, "blade": { "box": "#d93a30", "glyph": "DIRK", "ink": "#ffffff", "shape": "tall" }, "window": "goods", "windowFrame": "#d93a30", "notes": "Crops split: one red band with white 'Dirk van den Broek' over a dark blue-grey pui with a red DIRK flag, the other red channel letters directly on the wall over a red-framed glass entrance; red door/pui frame in both.", "conf": 0.6, "panoramas": [{ "pano": "recording_2025-06-18_07-44-47_01675", "date": "2025-06-18" }, { "pano": "recording_2025-07-31_08-46-40_01984", "date": "2025-07-31" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Logo_of_Dirk.svg", "fetched": "2026-11-16" } },
+    "domino-s": { "seenIn": 3, "mount": "band", "fascia": "#1d2a3a", "fasciaMaterial": "metal", "letterStyle": "channel", "letters": "#f4f4f4", "logoMark": "red-and-blue domino tile left of the word", "blade": { "box": "#1d2a3a", "glyph": "domino tile", "ink": "#d8262e", "shape": "square" }, "window": "plate", "windowFrame": "#2a2a2a", "notes": "Dark navy fascia with white 'Domino's' channel letters and the red/blue tile (crop 3 letters sit on a white canopy edge instead), dark plate glass, navy 'Domino's' feather flag at the kerb in crop 3.", "conf": 0.75, "panoramas": [{ "pano": "recording_2025-07-31_06-59-14_01714", "date": "2025-07-31" }, { "pano": "recording_2025-07-15_09-44-59_01913", "date": "2025-07-15" }, { "pano": "recording_2025-06-30_06-27-54_00832", "date": "2025-06-30" }], "source": { "url": "https://www.wikidata.org/wiki/Q839466", "fetched": "2026-11-16" } },
+    "etos": { "seenIn": 1, "mount": "panel", "fascia": "#2a2a2a", "fasciaMaterial": "painted", "letterStyle": "flat", "letters": "#f2f2f2", "logoMark": null, "blade": { "box": "#2a2a2a", "glyph": "Etos", "ink": "#f2f2f2", "shape": "square" }, "window": "lit", "windowFrame": "#f2f2f2", "notes": "Only crop 3 clearly shows Etos: a small dark panel with white script 'Etos' under a balcony over a recessed open entrance, matching dark blade, white surround with green tile edging, lit shelves inside; crop 2 shows a white sign strip over a lit arcade shop with no legible name, crop 1 no Etos front.", "conf": 0.4, "panoramas": [{ "pano": "recording_2025-06-16_04-42-37_01226", "date": "2025-06-16" }, { "pano": "b_20250120_0926_Track01_Sphere_00017", "date": "2025-01-20" }, { "pano": "recording_2025-07-03_10-31-52_00143", "date": "2025-07-03" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Etos_logo.svg", "fetched": "2026-11-16" } },
+    "febo": { "seenIn": 3, "mount": "wall", "fascia": null, "fasciaMaterial": null, "letterStyle": "channel", "letters": "#e0262b", "logoMark": null, "blade": { "box": "#f2f2f2", "glyph": "F", "ink": "#e02a2a", "shape": "square" }, "window": "plate", "windowFrame": "#d8d4c8", "notes": "Lit channel letters FEBO fixed straight on stone/plaster above the glass (red in 2 of 3 crops; the Damrak-side corner crop reads warm yellow-orange letters behind the transom glass); white square blade with a red F (Korte Niezel); pui of light stone pillars with large plate windows, the corner shop shows the lit wall-of-hatches interior.", "conf": 0.6, "panoramas": [{ "pano": "recording_2025-06-16_06-42-40_02004", "date": "2025-06-16" }, { "pano": "recording_2025-07-03_03-29-47_02440", "date": "2025-07-03" }, { "pano": "febo-korte-niezel-2020-04-21", "date": "2020-04-21" }], "source": { "url": "https://www.wikidata.org/wiki/Q582245", "fetched": "2026-11-16" } },
+    "gallgall": { "seenIn": 3, "mount": "band", "fascia": "#1f1f22", "fasciaMaterial": "painted", "letterStyle": "flat", "letters": "#ffffff", "logoMark": "small orange ampersand between Gall and Gall; 'SINDS 1884' under it", "blade": { "box": "#1f1f22", "glyph": "Gall&Gall", "ink": "#ffffff", "shape": "square" }, "window": "goods", "windowFrame": "#1f1f22", "notes": "Black painted fascia with white wordmark; one shop keeps an old varnished wooden pui with a small black name board; red/white price posters on the glass.", "conf": 0.65, "panoramas": [{ "pano": "recording_2025-07-03_10-31-52_00142", "date": "2025-07-03" }, { "pano": "recording_2025-07-03_06-23-16_01948", "date": "2025-07-03" }, { "pano": "recording_2025-06-19_03-28-47_02314", "date": "2025-06-19" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Logo_Gall_&_Gall.png", "fetched": "2026-11-16" } },
+    "hema": { "seenIn": 2, "mount": "wall", "fascia": null, "fasciaMaterial": null, "letterStyle": "channel", "letters": "#e5232a", "logoMark": null, "blade": null, "window": "lit", "windowFrame": "#3a3a3a", "notes": "Very large red HEMA letters on/behind the upper glazing of a full-glass front (Kalverstraat) and small red letters on a light grey panel above each door at the second store; bright lit sales floor behind dark-framed glass, red-white goods visible.", "conf": 0.65, "panoramas": [{ "pano": "TMX7316010203-002858_pano_0000_000234", "date": "2022-12-15" }, { "pano": "recording_2025-09-29_09-14-27_00457", "date": "2025-09-29" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:HEMA_Logo.svg", "fetched": "2026-11-16" } },
+    "het-zwarte-fietsenplan": { "seenIn": 2, "mount": "band", "fascia": "#f2f2ee", "fasciaMaterial": "painted", "letterStyle": "flat", "letters": "#2a2a2a", "logoMark": "small dark square badge left of the name", "blade": { "box": "#7a2a2a", "glyph": "round logo", "ink": "#ffffff", "shape": "round" }, "window": "goods", "windowFrame": "#f2f2ee", "notes": "White-painted traditional pui with arched transoms, dark capitals on the white fascia or on a strip across the glass, a round blade sign, bikes displayed in the window and parked out front.", "conf": 0.55, "panoramas": [{ "pano": "recording_2025-06-16_06-42-40_02609", "date": "2025-06-16" }, { "pano": "recording_2025-06-19_03-28-47_01615", "date": "2025-06-19" }, { "pano": "recording_2025-07-31_08-46-40_00157", "date": "2025-07-31" }], "source": { "url": "https://www.hetzwartefietsenplan.nl/", "fetched": "2026-11-16" } },
+    "ijscuypje": { "seenIn": 2, "mount": "band", "fascia": "#4a5058", "fasciaMaterial": "painted", "letterStyle": "flat", "letters": "#3c6cc4", "logoMark": "red ice-cream scoop balls at both ends of the word", "blade": null, "window": "plate", "windowFrame": "#4a5058", "notes": "Blue script 'IJscuypje' with red scoop dots on a grey fascia over a grey pui; another branch has a white facade, white awning and a cone logo decal on the glass; third crop unclear.", "conf": 0.4, "panoramas": [{ "pano": "TMX7316010203-002628_pano_0000_000160", "date": "2022-06-27" }, { "pano": "recording_2025-06-16_04-42-37_02303", "date": "2025-06-16" }, { "pano": "recording_2025-06-19_06-21-49_01103", "date": "2025-06-19" }], "source": { "url": "https://www.wikidata.org/wiki/Q121742244", "fetched": "2026-11-16" } },
+    "jumbo": { "seenIn": 2, "mount": "lightbox", "fascia": "#1e1e1e", "fasciaMaterial": "plastic", "letterStyle": "channel", "letters": "#f7d117", "logoMark": null, "blade": null, "window": "goods", "windowFrame": "#6a4a32", "notes": "Crop 1: yellow 'JUMBO' letters on a small dark lit box at the corner of a monumental dark stone front, a yellow band with 'SUPERMARKET' across the windows and yellow Jumbo flags on poles; crop 3 is a yellow fascia 'Bloemen & Planten' with dark letters (possibly a Jumbo-adjacent unit, unclear); crop 2 shows only a yellow balloon and a small yellow sign, no front.", "conf": 0.4, "panoramas": [{ "pano": "recording_2025-07-03_03-29-47_02508", "date": "2025-07-03" }, { "pano": "recording_2025-06-16_04-42-37_00912", "date": "2025-06-16" }, { "pano": "recording_2025-07-03_06-23-16_01917", "date": "2025-07-03" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Logo_of_Jumbo_Supermarkten_(2010).svg", "fetched": "2026-11-16" } },
+    "kruidvat": { "seenIn": 3, "mount": "band", "fascia": "#d8412f", "fasciaMaterial": "plastic", "letterStyle": "flat", "letters": "#ffffff", "logoMark": "white ring with three dots (the K-dot mark) left of the word", "blade": { "box": "#d8412f", "glyph": "white ring with dots", "ink": "#ffffff", "shape": "square" }, "window": "goods", "windowFrame": "#d8412f", "notes": "Red is everywhere: red fascia/door surrounds and large red posters with the white ring mark covering upper glazing; one crop instead has a white strip with red letters over the door, and one has the windows fully covered by red panels with baby-face posters.", "conf": 0.65, "panoramas": [{ "pano": "recording_2025-06-30_05-16-46_01259", "date": "2025-06-30" }, { "pano": "recording_2025-06-17_08-04-10_03553", "date": "2025-06-17" }, { "pano": "recording_2025-07-31_10-53-44_00544", "date": "2025-07-31" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Kruidvat_logo.svg", "fetched": "2026-11-16" } },
+    "lidl": { "seenIn": 1, "mount": "lightbox", "fascia": "#1d4fa0", "fasciaMaterial": "plastic", "letterStyle": "printed", "letters": "#1d4fa0", "logoMark": "square blue box with yellow disc, red ring and blue LIDL letters", "blade": null, "window": "goods", "windowFrame": "#3a3d42", "notes": "Square logo lightboxes at the ends of a pale grey canopy fascia; glazing covered with large fruit-and-vegetable photo posters; other crop shows an unbranded grey canopy store front with lit interior.", "conf": 0.55, "panoramas": [{ "pano": "recording_2025-07-14_08-27-06_00103", "date": "2025-07-14" }, { "pano": "recording_2025-09-26_12-26-58_00325", "date": "2025-09-26" }], "source": { "url": "https://www.wikidata.org/wiki/Q151954", "fetched": "2026-11-16" } },
+    "mcdonalds": { "seenIn": 3, "mount": "band", "fascia": "#1f2a26", "fasciaMaterial": "metal", "letterStyle": "channel", "letters": "#f4f4f4", "logoMark": "slender golden arches on the dark pilaster (crop 2)", "blade": { "box": "#1f2a26", "glyph": "M", "ink": "#f2c21b", "shape": "tall" }, "window": "lit", "windowFrame": "#1f2a26", "notes": "Deep dark-green/near-black cladding across the whole ground floor with white 'McDonald's' channel letters, dark-framed glazing showing warm lit seating; crop 3 puts the letters on a dark canopy edge with Christmas garland.", "conf": 0.85, "panoramas": [{ "pano": "recording_2025-07-03_03-29-47_02576", "date": "2025-07-03" }, { "pano": "b_20250120_0926_Track02_Sphere_00042", "date": "2025-01-20" }, { "pano": "TMX7316010203-002360_pano_0000_000042", "date": "2021-12-29" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:McDonald's_Golden_Arches.svg", "fetched": "2026-11-16" } },
+    "new-york-pizza": { "seenIn": 1, "mount": "band", "fascia": "#2e2a4a", "fasciaMaterial": "painted", "letterStyle": "flat", "letters": "#ffffff", "logoMark": "red triangle (pizza slice) before the word", "blade": { "box": "#ffffff", "glyph": "red slice", "ink": "#d8322f", "shape": "square" }, "window": "plate", "windowFrame": "#b89a50", "notes": "Only one crop shows it: dark aubergine/navy band with white letters, plus large green 'NEW YORK PIZZA' letters with red triangle on the glass, brass/gold window frames; other two crops show neighbouring shops.", "conf": 0.4, "panoramas": [{ "pano": "recording_2025-07-03_03-29-47_02533", "date": "2025-07-03" }, { "pano": "b_20250114_1026_Track09_Sphere_00024", "date": "2025-01-14" }, { "pano": "recording_2025-06-30_05-16-46_01310", "date": "2025-06-30" }], "source": { "url": "https://www.wikidata.org/wiki/Q2639128", "fetched": "2026-11-16" } },
+    "pearle": { "seenIn": 3, "mount": "wall", "fascia": null, "fasciaMaterial": null, "letterStyle": "channel", "letters": "#1f9a74", "logoMark": "gold/yellow sunburst eye disc right of the word", "blade": { "box": "#1f9a74", "glyph": "Pearle", "ink": "#ffffff", "shape": "tall" }, "window": "goods", "windowFrame": "#2e2e30", "notes": "Two of three show green channel letters with the gold disc straight on the facade/canopy (one hidden by scaffolding); the third uses a teal (#1e9a7a) band with white letters over a dark pui; round display decals on the glass.", "conf": 0.55, "panoramas": [{ "pano": "recording_2025-06-30_05-16-46_01270", "date": "2025-06-30" }, { "pano": "recording_2025-07-30_11-08-35_00343", "date": "2025-07-30" }, { "pano": "recording_2025-06-30_05-16-46_00378", "date": "2025-06-30" }], "source": { "url": "https://www.wikidata.org/wiki/Q2231148", "fetched": "2026-11-16" } },
+    "primera": { "seenIn": 3, "mount": "band", "fascia": "#1e3c96", "fasciaMaterial": "plastic", "letterStyle": "printed", "letters": "#ffffff", "logoMark": "yellow oval with 'VP' left of the word", "blade": { "box": "#1e3c96", "glyph": "VP / Primera", "ink": "#ffffff", "shape": "round" }, "window": "goods", "windowFrame": "#ffffff", "notes": "Royal-blue sign boards with white 'Primera' and the yellow VP oval, sometimes on a pale stone panel with blue letters and a blue strip naming the location; white pui, yellow ATM and PostNL signs, window stacked with cards and posters.", "conf": 0.7, "panoramas": [{ "pano": "recording_2025-06-19_03-28-47_04227", "date": "2025-06-19" }, { "pano": "recording_2025-07-03_06-23-16_00286", "date": "2025-07-03" }, { "pano": "recording_2025-07-31_08-46-40_00159", "date": "2025-07-31" }], "source": { "url": "https://www.wikidata.org/wiki/Q2176149", "fetched": "2026-11-16" } },
+    "stach": { "seenIn": 2, "mount": "panel", "fascia": "#1a1a1a", "fasciaMaterial": "painted", "letterStyle": "flat", "letters": "#f2f2f2", "logoMark": null, "blade": { "box": "#1a1a1a", "glyph": "STACH", "ink": "#f2f2f2", "shape": "square" }, "window": "lit", "windowFrame": "#e8e8e8", "notes": "No fascia: identity is a black blade with white 'STACH' and small white 'STACH' lettering on the glass; light-framed full-height glazing with lit deli counter/shelves, dark pillars at the corner; crop 2 shows a black blade edge-on over a lit white-painted front, crop 3 no legible Stach sign.", "conf": 0.5, "panoramas": [{ "pano": "recording_2025-07-03_03-29-47_03159", "date": "2025-07-03" }, { "pano": "b_20250120_0926_Track02_Sphere_00205", "date": "2025-01-20" }, { "pano": "recording_2025-06-16_03-46-32_02136", "date": "2025-06-16" }], "source": { "url": "https://www.stach-food.nl/", "fetched": "2026-11-16" } },
+    "starbucks": { "seenIn": 3, "mount": "wall", "fascia": null, "fasciaMaterial": null, "letterStyle": "flat", "letters": "#e8dcb0", "logoMark": "green round siren disc (seen on the glass in one crop)", "blade": null, "window": "plate", "windowFrame": "#3a3a36", "notes": "Low-key: small cream/gold 'STARBUCKS (COFFEE)' letters on the historic stone facade or gate in two crops, a dark grey band with white letters in the third; white awnings, terrace tables, green siren disc decal on glass.", "conf": 0.55, "panoramas": [{ "pano": "recording_2025-07-03_03-29-47_02563", "date": "2025-07-03" }, { "pano": "recording_2025-06-19_03-28-47_01398", "date": "2025-06-19" }, { "pano": "b_20250120_0926_Track02_Sphere_00218", "date": "2025-01-20" }], "source": { "url": "https://www.wikidata.org/wiki/Q37158", "fetched": "2026-11-16" } },
+    "subway": { "seenIn": 2, "mount": "wall", "fascia": null, "fasciaMaterial": null, "letterStyle": "channel", "letters": "#f2d31a", "logoMark": "'SUB' white, 'WAY' yellow with arrow tails", "blade": { "box": "#1f7a3a", "glyph": "arrows", "ink": "#f2d31a", "shape": "round" }, "window": "goods", "windowFrame": "#2a2a2a", "notes": "Crop 3: white+yellow channel letters mounted in the dark-framed upper glazing of a dark granite front, green menu posters on the lower glass, round green blade with yellow arrows; crop 2 shows a small green-awning front far down the street; crop 1 shows no Subway (it frames a FEBO and a frites shop).", "conf": 0.55, "panoramas": [{ "pano": "b_20250120_0926_Track02_Sphere_00049", "date": "2025-01-20" }, { "pano": "recording_2025-06-19_03-28-47_01365", "date": "2025-06-19" }, { "pano": "recording_2025-06-19_03-28-47_01611", "date": "2025-06-19" }], "source": { "url": "https://www.wikidata.org/wiki/Q244457", "fetched": "2026-11-16" } },
+    "vomar": { "seenIn": 3, "mount": "band", "fascia": "#d9262e", "fasciaMaterial": "metal", "letterStyle": "flat", "letters": "#ffffff", "logoMark": "white script 'Vomar' with 'VOORDEELMARKT' beneath", "blade": { "box": "#d9262e", "glyph": "Vomar", "ink": "#ffffff", "shape": "square" }, "window": "goods", "windowFrame": "#d9262e", "notes": "Whole ground floor clad in red with red-framed windows and doors, white script logo on the red band and repeated on red window panels/posters ('DE LAAGSTE PRIJS'); crop 2 is a brick front with only a small red square panel sign and red posters in dark-framed windows.", "conf": 0.8, "panoramas": [{ "pano": "recording_2025-07-03_10-58-37_00911", "date": "2025-07-03" }, { "pano": "recording_2025-10-01_08-17-37_00051", "date": "2025-10-01" }, { "pano": "2025_09_25_11_23_59_00077", "date": "2025-09-25" }], "source": { "url": "https://www.wikidata.org/wiki/Q3202837", "fetched": "2026-11-16" } }
+  };
+
+  // src/canalRecall/retailBrandStyles.ts
+  var BRAND_RULINGS = {
+    febo: { mount: "band", fascia: "#ffffff", letters: "#d62026", notes: "David 2026-12-11: red FEBO letters on a white board (Leidsestraat, Nieuwendijk 220, Schiphol); the readers saw letters straight on stone at Korte Niezel." }
+  };
+  var BRAND_STYLES = Object.fromEntries(
+    Object.entries(BRAND_STYLES_GEN).map(([k, s]) => [k, { ...s, ...BRAND_RULINGS[k] }])
+  );
 
   // src/canalRecall/shopProps/bikeMeshes.generated.ts
   var OMAFIETS_LOW = {
@@ -14550,23 +16288,29 @@ ${HIGHLIGHT_GLSL}`
   var POSTCARD_SPINNER_TRIS = 24 + 5 * 32;
 
   // src/canalRecall/shopProps/layout.ts
-  var WIDTH = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4 };
+  var WIDTH = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4, duckDisplay: 1.8, cheeseRack: 1.8, donerSpit: 1.3, bakeryVitrine: 1.7, bookcase: 1.8, gondolaAisle: 1.8, gondolaAH: 1.9, gondolaJumbo: 1.9, gondolaRed: 1.8, cafeTable: 1.2, garmentRack: 1.6, hemaVitrine: 1.8, feboAutomatiek: 1.8, wokBar: 1.7, ritualsSanctuary: 1.8, pizzaOven: 1.7, fastFoodKiosks: 1.7, pharmacyCross: 1.7, hardwareRack: 1.8, bistroBooth: 1.7, prideFlag: 0.3, cafeBench: 1.15, planterBox: 0.42 };
   var PRODUCE_ORDER = Object.keys(PRODUCE);
+
+  // src/canalRecall/shopProps/archetypes/ir.ts
+  var TAU = Math.PI * 2;
+
+  // src/canalRecall/shopProps/archetypes/toTris.ts
+  var TAU2 = Math.PI * 2;
 
   // src/canalRecall/retailFront.ts
   var FRONT = {
     /** Board under the ground storey's top (m), its height and how far it stands out. */
     fasciaGapM: 0.12,
     fasciaM: 0.6,
-    fasciaOutM: 0.12,
+    fasciaOutM: 0.16,
     // Round 3b: letters and logos stand 3 cm proud of the board (raised letters). At 5 mm they z-fought the board at ride
     // distance and read as dotted glyphs (Utrechtsestraat 61 zoom).
     letterOutM: 0.03,
     /** The window content's zone: from the stall riser to a little under the fascia. */
     riserM: 0.5,
     headGapM: 0.18,
-    /** Window content stands this far proud of the wall (the glass plane in the texture). */
-    contentOutM: 0.02,
+    /** Storefronts 2.0: glazing sits recessed behind projecting piers/cornices/mullions (+0.14..0.24 m). */
+    contentOutM: 0.01,
     /** At most this much of a long wall carries one template front (m): round 2's Kinkerstraat sheet showed 14 m fronts
      *  over what the photo has as two or three shops; the Haarlemmerdijk traces' shopfronts are 4-8 m. */
     maxSpanM: 9,
@@ -14574,20 +16318,18 @@ ${HIGHLIGHT_GLSL}`
      *  this high, the frame's depth proud of the wall, and a traced door's recess when the trace gives none. */
     doorM: 1,
     doorHeadM: 2.4,
-    frameOutM: 0.09,
+    frameOutM: 0.1,
     recessM: 0.5,
-    /** Round 3 (lane retail-look-20261114): the fascia's cornice cap (height, how far out) and the bead under the board;
-     *  the end posts, mullions (at most paneMaxM apart) and the transom bar at the door head; the sill over the riser;
-     *  the share of the glass's height that reflects the street. */
-    capM: 0.08,
-    capOutM: 0.2,
+    /** Storefronts 2.0: architectural cornice cap (+0.24 m), end piers (0.22 m wide, +0.14 m deep), 3D mullions, sill. */
+    capM: 0.09,
+    capOutM: 0.24,
     beadM: 0.04,
-    postM: 0.14,
+    postM: 0.22,
     mullionM: 0.06,
     paneMaxM: 1.9,
     transomM: 0.08,
-    sillOutM: 0.06,
-    reflectShare: 0.34
+    sillOutM: 0.07,
+    reflectShare: 0.2
   };
   var INSIDE = { o0: FRONT.contentOutM + 2e-3, o1: FRONT.contentOutM + 0.022, deepM: 2.5, squash: 0.012, riserOutM: FRONT.contentOutM + 0.03 };
 
@@ -15210,6 +16952,10 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/retailFit/historicPui.ts
   var STAGED_PUIS = historic_puis_default.puis ?? {};
 
+  // src/canalRecall/retailHosting.ts
+  var FRONT_SNAP_M = 6;
+  var NEAREST_STREET_M = FRONT_SNAP_M + 2;
+
   // src/canalRecall/wallDressFit.ts
   var DRESS_FIT_DEFAULT = true;
   function dressFitEnabled(search, env) {
@@ -15217,11 +16963,11 @@ ${HIGHLIGHT_GLSL}`
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? DRESS_FIT_DEFAULT : v === "1";
   }
-  var cached7;
+  var cached9;
   function dressFitOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallDressFit === "boolean") return g3.__canalRecallDressFit;
-    return cached7 ??= dressFitEnabled(g3.location?.search ?? null, g3.process?.env?.DRESS_FIT ?? null);
+    return cached9 ??= dressFitEnabled(g3.location?.search ?? null, g3.process?.env?.DRESS_FIT ?? null);
   }
   function anchorXs(c) {
     return [c.runStart !== false ? 0.5 : null, c.runEnd !== false ? c.f.len - 0.5 : null].filter((x) => x !== null);
@@ -15240,7 +16986,8 @@ ${HIGHLIGHT_GLSL}`
     if (!c.groundLevel || c.shopfront) return false;
     const doors = doorSpans(c);
     const spans = windowSpans(c, -1).filter((w) => !doors.some((d) => Math.abs(w.x - d.x) <= 1e-6 && Math.abs(w.hw - d.hw) <= 1e-6));
-    const blockers = [...spans, ...doors];
+    const clear = shutterDoorClearOn() ? DOOR_CLEAR_M : 0;
+    const blockers = [...spans, ...doors.map((d) => clear ? { ...d, hw: d.hw + clear } : d)];
     const free = (a, b, own) => a >= 0 && b <= c.f.len && blockers.every((o) => o === own || b <= o.x - o.hw || a >= o.x + o.hw);
     let drawn = 0;
     for (const w of spans) {
@@ -15366,12 +17113,12 @@ ${HIGHLIGHT_GLSL}`
     return [[[xa, 0], [xa + inset, depth]], [[xa + inset, depth], [xb - inset, depth]], [[xb - inset, depth], [xb, 0]]];
   }
   function bayQuad(c, s, q2, u0, u1, out, z0, z1, hex) {
-    const f4 = c.f, [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, no = dx / l;
+    const f7 = c.f, [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, no = dx / l;
     const P2 = (u, z) => {
       const X = a[0] + dx * u + nx * out, O = a[1] + dy * u + no * out;
-      return [f4.x0 + f4.ux * X + f4.nx * O, f4.y0 + f4.uy * X + f4.ny * O, z];
+      return [f7.x0 + f7.ux * X + f7.nx * O, f7.y0 + f7.uy * X + f7.ny * O, z];
     };
-    s.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f4.ux * nx + f4.nx * no, f4.uy * nx + f4.ny * no, 0], hex);
+    s.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0], hex);
   }
   function bayStack(c, s, x, body, frame, glass) {
     const n = upperStoreys(c, ERKER.maxStoreys), z0 = storeyZ(c, 0) - 0.1, z1 = Math.min(c.top - 0.3, storeyZ(c, n));
@@ -15462,13 +17209,15 @@ ${HIGHLIGHT_GLSL}`
         candidates = candidates.filter((w) => Math.abs(w.hw - widest) < 1e-3);
       } else {
         const row = openingsOf(c), axis = row.upper.axes.reduce((best, value) => Math.abs(value - row.door.axis) < Math.abs(best - row.door.axis) ? value : best, row.upper.axes[0]);
-        candidates = candidates.filter((w) => Math.abs(w.x / c.layout.bayWidthM - Math.floor(w.x / c.layout.bayWidthM) - axis) < 1e-3);
+        const u = (w) => (w.x - (c.layout.gridStartM ?? 0)) / c.layout.bayWidthM;
+        candidates = candidates.filter((w) => Math.abs(u(w) - Math.floor(u(w)) - axis) < 1e-3);
       }
       if (!candidates.length) return;
-      const doorBay = c.layout.doorBays.find((i) => candidates.some((w) => Math.floor(w.x / c.layout.bayWidthM) === i));
+      const bayOf = (w) => Math.floor((w.x - (c.layout.gridStartM ?? 0)) / c.layout.bayWidthM);
+      const doorBay = c.layout.doorBays.find((i) => candidates.some((w) => bayOf(w) === i));
       if (doorBay !== void 0) {
-        candidates = candidates.filter((w) => Math.floor(w.x / c.layout.bayWidthM) === doorBay);
-        preferred = (doorBay + openingsOf(c).door.axis) * c.layout.bayWidthM;
+        candidates = candidates.filter((w) => bayOf(w) === doorBay);
+        preferred = (c.layout.gridStartM ?? 0) + (doorBay + openingsOf(c).door.axis) * c.layout.bayWidthM;
       }
     }
     candidates.sort((a, b) => Math.abs(a.x - preferred) - Math.abs(b.x - preferred) || a.x - b.x);
@@ -15523,13 +17272,65 @@ ${HIGHLIGHT_GLSL}`
   var FLOWERS = ["#e84a7f", "#f2b92e", "#ffffff", "#c04fd0", "#ff7a45", "#e8573d"];
   var SHUTTERS = ["#2c4f33", "#1f3550", "#7a1f2b", "#2a2a2a", "#3f6f5a"];
   var pickOf2 = (list, r) => list[Math.floor(r * list.length) % list.length];
-  var bayCentre = (l, i) => (i + 0.5) * l.bayWidthM;
+  var bayCentre = (l, i) => (l.gridStartM ?? 0) + (i + 0.5) * l.bayWidthM;
+  function julietAt(c, s, x, hw, z, bars) {
+    s.box(c.f, x - hw, x + hw, 0, 0.35, z, z + 0.06, STONE2, true);
+    s.strip(c.f, x - hw, x + hw, 0.34, z + 0.88, z + 0.94, IRON2, 0.04);
+    s.strip(c.f, x - hw, x + hw, 0.34, z + 0.14, z + 0.18, IRON2, 0.03);
+    for (const dx of bars) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON2, 0.03);
+  }
   function windowXs(c) {
     const xs = windowSpans(c, 0).map((w) => w.x);
     return xs.length ? xs : Array.from({ length: c.layout.bays }, (_, i) => bayCentre(c.layout, i));
   }
-  var doorX = (c) => c.layout.doorBays.length ? (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null;
+  function julietSpans(c) {
+    const row = rowWindowsOf(c).filter((w) => w.storey === 2);
+    const spans = row.length ? row.map((w) => ({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2 })) : windowSpans(c, 1).map((w) => ({ x: w.x, hw: w.hw }));
+    return spans.slice(0, 4).map((w) => ({ x: w.x, hw: w.hw + JULIET_SIDE_M }));
+  }
+  var JULIET_SIDE_M = 0.08;
+  var GRILLE_PITCH_M = 0.14;
+  function railBars(hw, pitch = 0.33, count) {
+    const span = Math.max(0, 2 * hw - 0.12), n = count ?? Math.max(2, Math.round(span / pitch) + 1);
+    return Array.from({ length: n }, (_, i) => -span / 2 + span * i / (n - 1));
+  }
+  function grilleSpans(c) {
+    const floor = storeyZ2(c, 0), rows = rowWindowsOf(c).filter((w) => w.z1 <= floor + 0.2);
+    if (c.rowDress) return rows.map((w) => ({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2, z0: w.z0, z1: w.z1 }));
+    return windowSpans(c, -1).map((w) => ({ x: w.x, hw: w.hw, z0: w.z0, z1: w.z1 }));
+  }
+  function basementWellSpan(c) {
+    const doors = doorSpans(c);
+    const clear = windowSpans(c, -1).map((w) => ({ x: w.x, hw: w.hw + 0.1 })).filter((w) => w.x - w.hw >= 0.04 && w.x + w.hw <= c.f.len - 0.04 && !doors.some((d) => w.x + w.hw > d.x - d.hw - 0.3 && w.x - w.hw < d.x + d.hw + 0.3));
+    return clear.length ? clear[clear.length - 1] : null;
+  }
+  function upperFlowerBoxes(c, s, r) {
+    const floor = storeyZ2(c, 0);
+    for (const [i, w] of windowSpans(c, 0).slice(0, 4).entries()) {
+      if (w.z0 < floor + 0.35 || w.hw < 0.25) continue;
+      const z = w.z0, hw = w.hw + 0.04;
+      s.box(c.f, w.x - hw, w.x + hw, 0, 0.3, z - 0.25, z, WOOD, true);
+      s.box(c.f, w.x - hw + 0.02, w.x + hw - 0.02, 0.05, 0.32, z, z + 0.2, pickOf2(FLOWERS, r + i * 0.17));
+    }
+  }
+  var doorX = (c) => c.layout.doorBays.length ? (c.layout.gridStartM ?? 0) + (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null;
   var storeyZ2 = (c, s) => c.base + c.layout.groundM + s * c.layout.storeyM;
+  function doorHeadZ(c, thick) {
+    const d = doorSpans(c)[0];
+    if (!d) return null;
+    const z = d.z1 + DOOR_HEAD_CLEAR_M;
+    return z + thick > c.base + c.layout.groundM - 0.02 ? null : z;
+  }
+  function groundFlowerBoxesFit(c, s, r, z) {
+    if (c.shopfront || !c.groundLevel) return;
+    const doors = doorSpans(c);
+    for (const [i, w] of windowSpans(c, -1).slice(0, 3).entries()) {
+      const x = w.x;
+      if (w.z0 < z - 0.05 || doors.some((d) => Math.abs(x - d.x) < d.hw + 0.55)) continue;
+      s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, "#3a3f45", true);
+      s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf2(FLOWERS, r * 3 + i * 0.29));
+    }
+  }
   var ALL = ["canal", "c19", "school", "postwar", "modern", "tower"];
   function roofBox(c, s, u0, u1, v0, v1, z0, z1, hex) {
     const { cx, cy, ux, uy } = c.rect, vx = -uy, vy = ux;
@@ -15548,10 +17349,11 @@ ${HIGHLIGHT_GLSL}`
       s.slope(c.f, x - 0.35, x + 0.35, 0, 1.1, c.top - 0.05, c.top - 0.4, WOOD);
     } },
     { id: "stoop", group: "stoop", styles: ["canal"], p: 0.5, build: (c, s) => {
+      if (c.shopfront && c.groundLevel) return;
       if (c.stoop && specStoopExtra(c, s)) {
         if (stoopDoorOn()) {
           const g3 = genericStoopPlan(c);
-          if (g3) raisedDoor(c, s, c.base + g3.plan.landing.top);
+          if (g3) (stoopsOn() ? raisedDoorDesigned : raisedDoor)(c, s, c.base + g3.plan.landing.top);
         }
         return;
       }
@@ -15561,6 +17363,7 @@ ${HIGHLIGHT_GLSL}`
         doorStep(c, s);
         return;
       }
+      if (c.noStoop) return;
       for (let k = 0; k < 3; k++) s.box(c.f, x - 0.75, x + 0.75, 0, 1.2 - k * 0.35, c.base + k * 0.18, c.base + (k + 1) * 0.18, STONE2);
       if (hash012(`${c.id}:rail`) < 0.6) for (const dx of [-0.75, 0.72]) {
         s.box(c.f, x + dx, x + dx + 0.03, 0.1, 1.2, c.base + 0.75, c.base + 0.79, IRON2);
@@ -15568,21 +17371,31 @@ ${HIGHLIGHT_GLSL}`
       }
     } },
     { id: "double-stoop", group: "stoop", styles: ["canal"], p: 0.08, build: (c, s) => {
+      if (c.shopfront && c.groundLevel) return;
       const x = doorX(c);
       if (x == null || !c.groundLevel) return;
       if (stoopDoorOn()) {
         doorStep(c, s);
         return;
       }
+      if (c.noStoop) return;
       s.box(c.f, x - 0.7, x + 0.7, 0, 1, c.base, c.base + 0.75, STONE2);
       for (const side of [-1, 1]) for (let k = 0; k < 3; k++) s.box(c.f, x + side * (0.7 + k * 0.3) - (side > 0 ? 0 : 0.3), x + side * (0.7 + k * 0.3) + (side > 0 ? 0.3 : 0), 0.1, 0.95, c.base, c.base + 0.75 - k * 0.25, STONE2);
     } },
-    { id: "basement-well", styles: ["canal", "c19"], p: 0.25, build: (c, s) => {
+    // extrasGrid: never dice (cause 8 of the 12-11 triage: nothing read says a house has a light well; an unstated railing
+    // read as a gate, note 2d036e59); a register can still state it.
+    { id: "basement-well", styles: ["canal", "c19"], get p() {
+      return extrasGridOn() ? 0 : 0.25;
+    }, build: (c, s) => {
       if (!c.groundLevel || c.shopfront) return;
-      const xs = windowXs(c);
-      const x = xs[xs.length - 1];
-      s.strip(c.f, x - 0.6, x + 0.6, 0.62, c.base + 0.72, c.base + 0.76, IRON2, 0.03);
-      for (const dx of [-0.6, -0.3, 0, 0.3, 0.6]) s.strip(c.f, x + dx - 0.015, x + dx + 0.015, 0.62, c.base, c.base + 0.74, IRON2, 0.03);
+      const well = extrasGridOn() ? basementWellSpan(c) : (() => {
+        const xs = windowXs(c);
+        return { x: xs[xs.length - 1], hw: 0.6 };
+      })();
+      if (!well) return;
+      const { x, hw } = well;
+      s.strip(c.f, x - hw, x + hw, 0.62, c.base + 0.72, c.base + 0.76, IRON2, 0.03);
+      for (const dx of hw === 0.6 ? [-0.6, -0.3, 0, 0.3, 0.6] : railBars(hw + 0.06)) s.strip(c.f, x + dx - 0.015, x + dx + 0.015, 0.62, c.base, c.base + 0.74, IRON2, 0.03);
     } },
     { id: "wall-anchors", styles: ["canal"], p: 0.5, build: (c, s) => {
       for (let k = 0; k < Math.min(3, c.layout.storeys); k++) for (const x of dressFitOn() ? anchorXs(c) : [0.5, c.f.len - 0.5]) {
@@ -15592,6 +17405,7 @@ ${HIGHLIGHT_GLSL}`
       }
     } },
     { id: "gable-stone", styles: ["canal"], p: 0.15, build: (c, s) => {
+      if (c.layout.storeys < 1) return;
       const x = doorX(c);
       if (x == null) return;
       const z = c.base + c.layout.groundM + 0.25;
@@ -15599,13 +17413,20 @@ ${HIGHLIGHT_GLSL}`
       s.box(c.f, x - 0.25, x + 0.25, 0.06, 0.08, z + 0.08, z + 0.42, pickOf2(["#3f6f8a", "#a8442c", "#c9a227"], hash012(c.id)));
     } },
     { id: "door-pediment", group: "door-frame", styles: ["canal"], p: 0.3, build: (c, s) => {
+      if (c.shopfront && c.groundLevel) return;
       const x = doorX(c);
       if (x == null) return;
-      const z = c.base + Math.min(2.7, c.layout.groundM - 0.2);
+      let z = c.base + Math.min(2.7, c.layout.groundM - 0.2);
+      if (doorHeadFitOn()) {
+        const h = doorHeadZ(c, 0.45);
+        if (h == null) return;
+        z = h;
+      }
       s.box(c.f, x - 0.65, x + 0.65, 0, 0.18, z, z + 0.14, STONE2, true);
       s.slope(c.f, x - 0.6, x + 0.6, 0, 0.16, z + 0.45, z + 0.14, STONE2);
     } },
     { id: "shutters-3d", styles: ["canal"], p: 0.3, build: (c, s, r) => {
+      if (c.shopfront && c.groundLevel) return;
       const hex = pickOf2(SHUTTERS, r);
       if (dressFitOn()) {
         groundShutters(c, s, hex);
@@ -15618,13 +17439,40 @@ ${HIGHLIGHT_GLSL}`
     { id: "flower-boxes", styles: ALL, p: 0.25, build: (c, s, r) => {
       const z = c.base + c.layout.groundM + 0.85;
       if (!c.layout.storeys) return;
+      if (c.windowFit) {
+        for (const [i, q2] of windowPartPlan("flower-boxes", c, 0).parts.entries()) {
+          const t = q2.z0 + 0.25;
+          s.box(c.f, q2.a0, q2.a1, 0, 0.3, t - 0.25, t, WOOD, true);
+          s.box(c.f, q2.a0 + 0.02, q2.a1 - 0.02, 0.05, 0.32, t, t + 0.2, pickOf2(FLOWERS, r + i * 0.17));
+        }
+        return;
+      }
+      if (extrasGridOn()) {
+        upperFlowerBoxes(c, s, r);
+        return;
+      }
+      const fit = flowerFitOn() ? windowSpans(c, 0) : null;
       for (const [i, x] of windowXs(c).slice(0, 4).entries()) {
+        if (fit && fit.some((w) => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue;
         s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true);
         s.box(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf2(FLOWERS, r + i * 0.17));
       }
     } },
     { id: "ground-flower-boxes", styles: ["canal", "c19"], p: 0.2, build: (c, s, r) => {
+      if (c.shopfront && c.groundLevel) return;
       const z = c.base + 0.95;
+      if (c.windowFit) {
+        for (const [i, q2] of windowPartPlan("ground-flower-boxes", c, 0).parts.entries()) {
+          const t = q2.z0 + 0.22;
+          s.box(c.f, q2.a0, q2.a1, 0, 0.28, t - 0.22, t, "#3a3f45", true);
+          s.box(c.f, q2.a0 + 0.02, q2.a1 - 0.02, 0.04, 0.3, t, t + 0.22, pickOf2(FLOWERS, r * 3 + i * 0.29));
+        }
+        return;
+      }
+      if (flowerFitOn()) {
+        groundFlowerBoxesFit(c, s, r, z);
+        return;
+      }
       for (const [i, x] of windowXs(c).slice(0, 3).entries()) {
         if (doorX(c) != null && Math.abs(x - doorX(c)) < 0.8) continue;
         s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, "#3a3f45", true);
@@ -15656,11 +17504,13 @@ ${HIGHLIGHT_GLSL}`
     { id: "juliet-balcony", group: "balcony", styles: ["c19", "school"], p: 0.3, build: (c, s) => {
       if (c.layout.storeys < 2) return;
       const z = storeyZ2(c, 1) + 0.05;
-      for (const x of windowXs(c).slice(0, 4)) {
-        s.box(c.f, x - 0.6, x + 0.6, 0, 0.35, z, z + 0.06, STONE2, true);
-        s.strip(c.f, x - 0.6, x + 0.6, 0.34, z + 0.88, z + 0.94, IRON2, 0.04);
-        s.strip(c.f, x - 0.6, x + 0.6, 0.34, z + 0.14, z + 0.18, IRON2, 0.03);
-        for (const dx of [-0.5, -0.17, 0.17, 0.5]) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON2, 0.03);
+      if (c.windowFit) {
+        for (const q2 of windowPartPlan("juliet-balcony", c, 0).parts) julietAt(c, s, q2.x, (q2.a1 - q2.a0) / 2, z, railBars((q2.a1 - q2.a0) / 2, 0.33, extrasGridOn() ? railBars(q2.zerosW / 2).length : 4));
+        return;
+      }
+      const spans = extrasGridOn() ? julietSpans(c) : windowXs(c).slice(0, 4).map((x) => ({ x, hw: 0.6 }));
+      for (const { x, hw } of spans) {
+        julietAt(c, s, x, hw, z, hw === 0.6 ? [-0.5, -0.17, 0.17, 0.5] : railBars(hw));
       }
     } },
     { id: "bay-window", group: "oriel", styles: ["c19", "school"], p: 0.2, build: (c, s) => {
@@ -15680,9 +17530,15 @@ ${HIGHLIGHT_GLSL}`
       for (let x = 0.4; x < c.f.len - 0.2; x += 1.1) s.box(c.f, x - 0.06, x + 0.06, 0, 0.24, z - 0.42, z - 0.1, STONE2);
     } },
     { id: "door-canopy", group: "door-frame", styles: ["c19", "school", "postwar"], p: 0.25, build: (c, s) => {
+      if (c.shopfront && c.groundLevel) return;
       const x = doorX(c);
       if (x == null) return;
-      const z = c.base + Math.min(2.6, c.layout.groundM - 0.25);
+      let z = c.base + Math.min(2.6, c.layout.groundM - 0.25);
+      if (doorHeadFitOn()) {
+        const h = doorHeadZ(c, 0.06);
+        if (h == null) return;
+        z = h;
+      }
       s.box(c.f, x - 0.65, x + 0.65, 0, 0.5, z, z + 0.06, c.style === "c19" ? "#3a3f45" : CONCRETE, true);
     } },
     // No downpipe extra (removed 2026-11-13, feedback "what's with these vertical lines", user decision): a random 40 % of every wall drew a dark stripe street to eaves.
@@ -15698,13 +17554,29 @@ ${HIGHLIGHT_GLSL}`
       }
     } },
     { id: "brick-bands", styles: ["school"], p: 0.35, build: (c, s) => {
-      for (let k = 0; k < c.layout.storeys; k++) s.box(c.f, 0, c.f.len, 0, 0.05, storeyZ2(c, k) - 0.15, storeyZ2(c, k), "#6b3a2c");
+      for (let k = 0; k < c.layout.storeys; k++) {
+        const fit = fitBandToSpandrel(c, k, storeyZ2(c, k) - 0.15, storeyZ2(c, k));
+        if (fit) s.box(c.f, 0, c.f.len, 0, 0.05, fit[0], fit[1], "#6b3a2c");
+      }
     } },
     // No generic stair-glass (removed 2026-10-29, #94). Drawn at random on three in ten
     // school/postwar/modern walls, it put a full-height 1 m grey glass strip on fronts that
     // have none: Dam 2 (pand 0363100012253910) and the 1991 stone corner beside the Bijenkorf
     // (0363100012179183), feedback 59b67ef0. A real stair window comes from a building type.
-    { id: "window-grilles", styles: ["school", "c19"], p: 0.15, build: (c, s) => {
+    // `?extrasGrid=1` (feedback fc012d2b, Brederodestraat: "grates not lining up"): never dice (house rows: no dice on a
+    // described house; nothing read says a house has grilles), a register can still state them; drawn over the ground
+    // storey's own windows, the bars spread over each window's width and height (grilleSpans).
+    { id: "window-grilles", styles: ["school", "c19"], get p() {
+      return extrasGridOn() ? 0 : 0.15;
+    }, build: (c, s) => {
+      if (c.windowFit) {
+        for (const q2 of windowPartPlan("window-grilles", c, 0).parts) for (const x of railBars((q2.a1 - q2.a0) / 2 - 0.04, GRILLE_PITCH_M, extrasGridOn() ? railBars(q2.zerosW / 2 - 0.04, GRILLE_PITCH_M).length : 5)) s.box(c.f, q2.x + x - 0.02, q2.x + x + 0.02, 0.04, 0.08, q2.z0, q2.z1, IRON2);
+        return;
+      }
+      if (extrasGridOn()) {
+        for (const w of grilleSpans(c)) for (const x of railBars(w.hw - 0.04, GRILLE_PITCH_M)) s.box(c.f, w.x + x - 0.02, w.x + x + 0.02, 0.04, 0.08, w.z0, w.z1, IRON2);
+        return;
+      }
       const d = doorX(c);
       for (const x of windowXs(c).slice(0, 4)) {
         if (d != null && Math.abs(x - d) < 0.8) continue;
@@ -15722,15 +17594,18 @@ ${HIGHLIGHT_GLSL}`
         s.box(c.f, 0, c.f.len, 1.45, 1.5, z + 0.18, z + 1.05, "#e6e2d8");
       }
     } },
-    { id: "satellite-dishes", styles: ["postwar"], p: 0.3, build: (c, s) => {
-      for (let k = 0; k < 3; k++) {
-        const x = hash012(`${c.wallKey}:sd${k}`) * c.f.len, z = storeyZ2(c, Math.floor(hash012(`${c.wallKey}:sz${k}`) * Math.max(1, c.layout.storeys))) + 1.3;
-        s.box(c.f, x - 0.3, x + 0.3, 0.9, 0.95, z - 0.3, z + 0.3, "#e9e7e2");
-      }
-    } },
+    // No satellite-dishes extra (removed 2026-12-17, feedback "what's this white artifact?", Pieter Calandlaan, pand
+    // 0363100012124357 above Broodjeszaak Polat): it diced three in ten postwar walls and drew each "dish" as a flat
+    // 0.6 m white square standing 0.9 m off the wall. Its three keys (`sd0..2`) hash to nearly the same x, so the three
+    // squares stacked into one 1.5 m white plate across a first-floor window. Nothing read says a house has dishes.
     { id: "entrance-slab", styles: ["postwar", "modern", "tower"], p: 0.4, build: (c, s) => {
       const x = doorX(c);
       if (x == null) return;
+      if (doorHeadFitOn()) {
+        const z = doorHeadZ(c, 0.15);
+        if (z != null) s.box(c.f, x - 1.3, x + 1.3, 0, 1, z, z + 0.15, CONCRETE, true);
+        return;
+      }
       s.box(c.f, x - 1.3, x + 1.3, 0, 1, c.base + 2.6, c.base + 2.75, CONCRETE, true);
     } },
     { id: "historic-balcony-stack", styles: ["c19", "canal"], p: 0, street: true, group: "balcony", build: (c, s) => {
@@ -15744,7 +17619,9 @@ ${HIGHLIGHT_GLSL}`
     { id: "vertical-fins", styles: ["modern", "tower"], p: 0, build: (c, s) => {
       for (let x = 0.6; x < c.f.len - 0.3; x += 1.5) s.box(c.f, x - 0.05, x + 0.05, 0, 0.22, c.base + c.layout.groundM, c.top - 0.3, "#d6d2c8");
     } },
-    { id: "garage-door", styles: ["postwar"], p: 0.12, build: (c, s) => {
+    { id: "garage-door", styles: ["postwar"], get p() {
+      return garageFitOn() ? 0 : 0.12;
+    }, build: (c, s) => {
       if (!c.groundLevel || c.f.len < 4) return;
       const x = c.f.len - 2;
       s.box(c.f, x - 1.25, x + 1.25, 0, 0.04, c.base, c.base + 2.3, "#9aa0a6");
@@ -15770,6 +17647,7 @@ ${HIGHLIGHT_GLSL}`
       s.box(c.f, x + 0.575, x + 0.655, 0.13, 0.26, z + 0.04, z + 0.2, "#e8c878");
     } },
     { id: "house-flag", styles: ["canal", "c19"], p: 0.06, build: (c, s, r) => {
+      if (c.layout.storeys < 1) return;
       const z = storeyZ2(c, 0) + 0.5;
       s.box(c.f, 0.5, 0.54, 0, 1.6, z, z + 0.04, "#d9d4c7");
       const colours = r < 0.4 ? ["#ae1c28", "#ffffff", "#21468b"] : r < 0.7 ? ["#ec0000", "#000000", "#ec0000"] : ["#e40303", "#ff8c00", "#008026"];
@@ -15840,6 +17718,7 @@ ${HIGHLIGHT_GLSL}`
       for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) roofBox(c, s, u - 0.06, u + 0.06, v - 0.06, v + 0.06, c.z, c.z + 1.6, IRON2);
     } }
   ];
+  var EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, rowWall: 1600, rowGlazing: 1600 };
   var FIRST = [
     "kroonlijst",
     "console-cornice",
@@ -15862,6 +17741,117 @@ ${HIGHLIGHT_GLSL}`
   var DEFINING_TRIM = /* @__PURE__ */ new Set(["white-window-frames", "white-lintels", "string-courses"]);
   var PROFILE_COMPONENTS = [...WALL_COMPONENTS.filter((comp) => comp.id === "door-surround"), ...WALL_COMPONENTS.filter((comp) => DEFINING_TRIM.has(comp.id)), ...WALL_COMPONENTS.filter((comp) => comp.id !== "door-surround" && !DEFINING_TRIM.has(comp.id))];
   var ATOMIC = new Set(ORNAMENT_COMPONENTS.map((c) => c.id));
+  var WINDOW_TRIM_COMPONENTS = /* @__PURE__ */ new Set(["window-sills", "white-lintels", "stucco-hoods", "white-window-frames", "eared-surrounds"]);
+  var WINDOW_PARTS = /* @__PURE__ */ new Set(["juliet-balcony", "flower-boxes", "ground-flower-boxes", "window-grilles", "iron-balconies"]);
+  var WINDOW_PART_GAP_M = 0.02;
+  function windowPartPlan(id, c, r) {
+    if (!WINDOW_PARTS.has(id)) return null;
+    const zc = zerosContext(c), drawn = (k) => windowSpans(c, k);
+    const at = (k, x) => drawn(k).reduce((b, w) => !b || Math.abs(w.x - x) < Math.abs(b.x - x) ? w : b, null);
+    const parts = [];
+    let missing = 0;
+    const push = (k, x, margin, zerosW, z) => {
+      const w = at(k, x);
+      if (!w || Math.abs(w.x - x) > c.layout.bayWidthM / 4) {
+        missing++;
+        return;
+      }
+      const [z0, z1] = z(w);
+      parts.push({ x: w.x, a0: w.x - w.hw - margin, a1: w.x + w.hw + margin, z0, z1, storey: k, zerosW, drawnW: 2 * w.hw });
+    };
+    if (id === "juliet-balcony") {
+      if (c.layout.storeys < 2) return { parts, fits: true, missing };
+      const z = storeyZ2(c, 1) + 0.05, zs = extrasGridOn() ? julietSpans(zc) : windowXs(zc).slice(0, 4).map((x) => ({ x, hw: 0.6 }));
+      for (const s of zs) push(1, s.x, JULIET_SIDE_M, 2 * s.hw, () => [z, z + 0.94]);
+    } else if (id === "flower-boxes") {
+      const z = c.base + c.layout.groundM + 0.85;
+      if (!c.layout.storeys) return { parts, fits: true, missing };
+      const fit = flowerFitOn() ? windowSpans(zc, 0) : null;
+      for (const x of windowXs(zc).slice(0, 4)) {
+        if (fit && fit.some((w) => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue;
+        push(0, x, 0.05, 1, (w) => [w.z0 - 0.25, w.z0 + 0.2]);
+      }
+    } else if (id === "ground-flower-boxes") {
+      const z = c.base + 0.95;
+      if (flowerFitOn()) {
+        if (zc.shopfront || !zc.groundLevel) return { parts, fits: true, missing };
+        const doors = doorSpans(zc);
+        for (const w of windowSpans(zc, -1).slice(0, 3)) {
+          if (w.z0 < z - 0.05 || doors.some((d) => Math.abs(w.x - d.x) < d.hw + 0.55)) continue;
+          push(-1, w.x, 0.05, 1, (d) => [d.z0 - 0.22, d.z0 + 0.22]);
+        }
+      } else for (const x of windowXs(zc).slice(0, 3)) {
+        if (doorX(zc) != null && Math.abs(x - doorX(zc)) < 0.8) continue;
+        push(-1, x, 0.05, 1, (d) => [d.z0 - 0.22, d.z0 + 0.22]);
+      }
+    } else if (id === "window-grilles") {
+      if (extrasGridOn()) for (const w of grilleSpans(zc)) push(-1, w.x, 0, 2 * w.hw, (d) => [d.z0, d.z1]);
+      else {
+        const d = doorX(zc);
+        for (const x of windowXs(zc).slice(0, 4)) {
+          if (d != null && Math.abs(x - d) < 0.8) continue;
+          push(-1, x, 0, 0.92, (g3) => [g3.z0, g3.z1]);
+        }
+      }
+    } else if (id === "iron-balconies") {
+      if (c.layout.storeys < 1) return { parts, fits: true, missing };
+      const per = openingsOf(zc).upper.axes.length, all = r < 0.25, pick3 = per === 3 ? 1 : Math.floor(r * 7) % per;
+      for (let k = 0; k < Math.min(3, c.layout.storeys); k++) windowSpans(zc, k).forEach((w, i) => {
+        if (all || i % per === pick3) push(k, w.x, 0.12, 2 * w.hw + 0.24, (d) => [d.z0 - 0.42, d.z0 + 0.92]);
+      });
+    }
+    const byRow = /* @__PURE__ */ new Map();
+    for (const q2 of parts) byRow.set(q2.storey, [...byRow.get(q2.storey) ?? [], q2]);
+    let fits = true;
+    for (const row of byRow.values()) {
+      row.sort((a, b) => a.a0 - b.a0);
+      if (row[0].a0 < WINDOW_PART_GAP_M || row[row.length - 1].a1 > c.f.len - WINDOW_PART_GAP_M) fits = false;
+      for (let i = 1; i < row.length; i++) if (row[i].a0 - row[i - 1].a1 < WINDOW_PART_GAP_M) fits = false;
+    }
+    return { parts, fits, missing };
+  }
+  var FRONT_OF_WINDOW = /* @__PURE__ */ new Set([
+    ...WINDOW_PARTS,
+    ...WINDOW_TRIM_COMPONENTS,
+    "school-window-bars",
+    "warehouse-shutters",
+    "bay-window",
+    "oriel",
+    "glass-balconies",
+    "historic-balcony-stack",
+    "scaffolding",
+    "climbing-ivy",
+    "row-glazing",
+    "row-sash",
+    "row-erker",
+    "row-balcony",
+    "postwar-dark-erkers",
+    "postwar-white-erkers",
+    "postwar-brick-erkers",
+    "postwar-stair-glazing",
+    // Integrator, 2026-12-12: parts that stand out from the wall along a floor line or at its foot and may pass in front of a
+    // taller window (a balcony slab at a French window, a facade garden, a bench, a gallery, an entrance slab), and the crown,
+    // which a top-storey head may run under (121 console cornices already did on four census tiles with the flags at 0).
+    // Dropping them where the corrected windows reach them cost 202 balcony slabs and 148 crowns on those tiles.
+    "balcony-slabs",
+    "geveltuin",
+    "bench",
+    "gallery-walkway",
+    "entrance-slab",
+    "console-cornice",
+    "kroonlijst",
+    "white-fascia",
+    "cornice-brackets",
+    "corbel-roofline"
+  ]);
+  var flaggedWall = (c) => !!(c.openings?.zeros || c.openings?.c19Head);
+  function zerosContext(c) {
+    if (!flaggedWall(c)) return c;
+    const { zeros, c19Head: _head, ...own } = c.openings;
+    void _head;
+    return { ...c, openings: zeros ?? own };
+  }
+  var STATED_STOOP_ALLOWANCE = EXTRA_BUDGET.wall + EXTRA_BUDGET.stoopWall;
   var COMPONENT_COUNT = WALL_COMPONENTS.length + ROOF_COMPONENTS.length;
 
   // src/canalRecall/roofs/roofFurniture.ts
@@ -15965,11 +17955,11 @@ ${HIGHLIGHT_GLSL}`
     const kit = KITS.find((k) => k.name === kitName);
     const mine = /* @__PURE__ */ new Set([...kit.tiers.map((t) => t.id), ...kit.stacks.map((s) => s.onId), ...kit.roofs.map((r) => r.id)]);
     const parts = /* @__PURE__ */ new Map(), context = [];
-    for (const f4 of features) {
-      const g3 = f4.geometry, ring = g3.type === "Polygon" ? g3.coordinates[0] : g3.coordinates[0][0], id = String(f4.properties.id);
+    for (const f7 of features) {
+      const g3 = f7.geometry, ring = g3.type === "Polygon" ? g3.coordinates[0] : g3.coordinates[0][0], id = String(f7.properties.id);
       const pts = local(ring);
-      if (mine.has(id)) parts.set(id, { id, ring: pts, minHeightM: Number(f4.properties.minHeight) || 0, heightM: Number(f4.properties.height) });
-      else if (Math.hypot(pts[0][0], pts[0][1]) < 70) context.push({ pts, h: Number(f4.properties.height) || 8, min: Number(f4.properties.minHeight) || 0 });
+      if (mine.has(id)) parts.set(id, { id, ring: pts, minHeightM: Number(f7.properties.minHeight) || 0, heightM: Number(f7.properties.height) });
+      else if (Math.hypot(pts[0][0], pts[0][1]) < 70) context.push({ pts, h: Number(f7.properties.height) || 8, min: Number(f7.properties.minHeight) || 0 });
     }
     const chunk = buildKitChunk(kitGeometry(kit, parts), { plain: 0, flat: 0, slope: 0 });
     const scene = new THREE.Scene();
