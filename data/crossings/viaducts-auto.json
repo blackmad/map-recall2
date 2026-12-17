@@ -3683,7 +3683,7 @@
     "panoramas": [
      "recording_2025-06-16_09-52-43_01946 (2025-06-16, heading 117)"
     ],
-    "notes": "Reader: Tram on the De Ruijterkade/Piet Heinkade viaduct over De Ruijterkade and a footway (panorama: under the concrete deck on round columns). Kept piece 1; piece 2 is over the Oosterdok inlet. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.04, road-on-deck 0.8, street-level 1.12, saddle-after-cap 0.15, clearance 3.84, end-step 0.08, grade-sides 1.88, rail-axis 99.1."
+    "notes": "Reader: Tram on the De Ruijterkade/Piet Heinkade viaduct over De Ruijterkade and a footway (panorama: under the concrete deck on round columns). Kept piece 1; piece 2 is over the Oosterdok inlet. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.04, road-on-deck 0.8, street-level 1.12, saddle-after-cap 0.15, clearance 3.84, end-step 0.08, grade-sides 1.88, layer-agrees w1492255106 layer=1 at 1.25 beside a 6.06 deck, not rising (1.15 15 m off), rail-axis 99.1."
    },
    "reviewed": {
     "by": "lane 0-B2 (claude-opus-5-5)",
@@ -5364,7 +5364,7 @@
     "panoramas": [
      "recording_2025-06-30_10-32-24_00766 (2025-06-30, heading 87)"
     ],
-    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance 0.03, 0.02, 0.02 m < 2.5 at 3 of 3 crossings; deck-end step 1.19, 0.48, 0.36 m > 0.05; 67 deck-level road samples drawn at ground level). Reader: SPOT agrees: the land span of Kraaienplein's bridge over the Buiksloterweg quay cycleway (ortho: the cycleway under the deck's south end; the water span itself is outside the record). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.88, over-land 0.09, road-on-deck 1, street-level -0.12, saddle-after-cap 0.07, clearance 2.71, end-step 0.03, grade-sides 0.31."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance 0.03, 0.02, 0.02 m < 2.5 at 3 of 3 crossings; deck-end step 1.19, 0.48, 0.36 m > 0.05; 67 deck-level road samples drawn at ground level). Reader: SPOT agrees: the land span of Kraaienplein's bridge over the Buiksloterweg quay cycleway (ortho: the cycleway under the deck's south end; the water span itself is outside the record). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.88, over-land 0.09, road-on-deck 1, street-level -0.12, saddle-after-cap 0.07, clearance 2.71, end-step 0.03, grade-sides 0.31, layer-agrees w1216761779 layer=1 at 8.15 beside a 3.49 deck, not rising (8.23 15 m off)."
    },
    "reviewed": null
   },
@@ -7571,7 +7571,7 @@
     "panoramas": [
      "recording_2025-06-30_10-32-24_00045 (2025-06-30, heading 51)"
     ],
-    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (deck-end step 0.16, 0.17, 0.07, 0.46 m > 0.05; 3 deck-level road samples drawn at ground level). Reader: SPOT agrees: Johan van Hasseltweg over a cycleway (panorama: the underpass under the deck). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.91, over-land 0, road-on-deck 0.98, street-level 0.85, saddle-after-cap 0.04, clearance 3.04, end-step 0.02, grade-sides 0.23."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (deck-end step 0.16, 0.17, 0.07, 0.46 m > 0.05; 3 deck-level road samples drawn at ground level). Reader: SPOT agrees: Johan van Hasseltweg over a cycleway (panorama: the underpass under the deck). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.91, over-land 0, road-on-deck 0.98, street-level 0.85, saddle-after-cap 0.04, clearance 3.04, end-step 0.02, grade-sides 0.23, layer-agrees 0."
    },
    "reviewed": null
   },
@@ -10127,7 +10127,7 @@
     "panoramas": [
      "recording_2025-09-26_10-39-18_00400 (2025-09-26, heading 15)"
     ],
-    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (saddle 0.31 m > 0.15). Reader: SPOT agrees: rail deck over Oosterspoorplein's passage at Muiderpoort station (panorama: the station entrance under the deck). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.92, over-land 0, road-on-deck 1, street-level 0.44, saddle-after-cap 0, clearance 3.92, end-step 0.02, grade-sides 0.1, rail-axis 18.7."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (saddle 0.31 m > 0.15). Reader: SPOT agrees: rail deck over Oosterspoorplein's passage at Muiderpoort station (panorama: the station entrance under the deck). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.92, over-land 0, road-on-deck 1, street-level 0.44, saddle-after-cap 0, clearance 3.92, end-step 0.02, grade-sides 0.1, layer-agrees 0, rail-axis 18.7."
    },
    "reviewed": null
   },
@@ -18521,7 +18521,7 @@
   },
   {
    "id": "auto-ijdoornlaan-1504-3972",
-   "label": "(cycleway) under IJdoornlaan",
+   "label": "(cycleway layer=-1) under IJdoornlaan",
    "area": "viaducts-auto",
    "kind": "road-over-road",
    "at": [
@@ -18694,7 +18694,7 @@
     "sources": [
      "census road:w377049654 (not a deck; artifacts/ground-audit/viaduct-census.json)",
      "BGT overbruggingsdeel G0363.ea6b4b5cfb7a486bb0147e28a66e84ce (dek, h 1); clipped to the way's corridor (8.5 m)",
-     "OSM over: w377049654, w377049656, w408640575; under: w111324894 (cycleway); w111324894 (cycleway); w111324894 (cycleway)",
+     "OSM over: w377049654, w377049656, w408640575; under: w111324894 (cycleway layer=-1); w111324894 (cycleway layer=-1); w111324894 (cycleway layer=-1)",
      "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=123251%2C490947%2C123414%2C491164&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
      "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=123251%2C490947%2C123414%2C491164&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
     ],
@@ -18704,7 +18704,7 @@
     "panoramas": [
      "recording_2025-09-22_12-53-41_00357 (2025-09-22, heading 154)"
     ],
-    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance none drawn, 0.00 m < 2.5 at 2 of 3 crossings; deck-end step 1.37, 0.13, 1.17, 0.56, 0.22, 1.52 m > 0.05; road drawn on the deck at 39 of 48 stations (< 90 %); 1 deck-level road samples drawn at ground level). Reader: SPOT agrees: IJdoornlaan over a cycleway (ortho: the path under the short deck). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.73, over-land 0, road-on-deck 1, street-level -0.53, saddle-after-cap 0.03, clearance 2.83, end-step 0.02, grade-sides 0.01."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance none drawn, 0.00 m < 2.5 at 2 of 3 crossings; deck-end step 1.37, 0.13, 1.17, 0.56, 0.22, 1.52 m > 0.05; road drawn on the deck at 39 of 48 stations (< 90 %); 1 deck-level road samples drawn at ground level). Reader: SPOT agrees: IJdoornlaan over a cycleway (ortho: the path under the short deck). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.73, over-land 0, road-on-deck 1, street-level -0.53, saddle-after-cap 0.03, clearance 2.83, end-step 0.02, grade-sides 0.01, layer-agrees 0."
    },
    "reviewed": null
   },
@@ -19338,7 +19338,7 @@
     "panoramas": [
      "recording_2025-07-17_11-47-20_01247 (2025-07-17, heading 155)"
     ],
-    "notes": "Reader: SPOT agrees: the metro viaduct over Aletta Jacobslaan (panoramas: under the deck on its columns), both pieces. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.84, over-land 0, road-on-deck 1, street-level -0.31, saddle-after-cap 0.12, clearance 5.07, end-step 0, grade-sides 0, rail-axis 178.9."
+    "notes": "Reader: SPOT agrees: the metro viaduct over Aletta Jacobslaan (panoramas: under the deck on its columns), both pieces. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.84, over-land 0, road-on-deck 1, street-level -0.31, saddle-after-cap 0.12, clearance 5.07, end-step 0, grade-sides 0, layer-agrees 0, rail-axis 178.9."
    },
    "reviewed": {
     "by": "lane 0-B2 (claude-opus-5-5)",
@@ -19559,7 +19559,7 @@
     "panoramas": [
      "recording_2025-07-17_11-47-20_01245 (2025-07-17, heading 180)"
     ],
-    "notes": "Reader: SPOT agrees: the metro viaduct over Aletta Jacobslaan (panoramas: under the deck on its columns), both pieces. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.84, over-land 0, road-on-deck 1, street-level -0.27, saddle-after-cap 0.13, clearance 5.02, end-step 0, grade-sides 0, rail-axis 177.3."
+    "notes": "Reader: SPOT agrees: the metro viaduct over Aletta Jacobslaan (panoramas: under the deck on its columns), both pieces. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.84, over-land 0, road-on-deck 1, street-level -0.27, saddle-after-cap 0.13, clearance 5.02, end-step 0, grade-sides 0, layer-agrees 0, rail-axis 177.3."
    },
    "reviewed": {
     "by": "lane 0-B2 (claude-opus-5-5)",

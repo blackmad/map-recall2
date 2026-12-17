@@ -72,7 +72,11 @@ export const CANAL_CLEAR_M = 1.5, CANAL_WATER_M = 30;
 /** At least this share of the way's dry stretch over BGT waterdeel: a bridge over water, not a viaduct. */
 export const MIN_BGT_WATER = 0.3;
 /** No BGT deck and the way's dsm within this of the ground beside it: the way is at grade (a `none` record). */
-export const AT_GRADE_M = 0.6;
+export /** Layered steps: an end within this of a deck ring meets the deck; the top within STEPS_ANCHOR_M of the deck top
+ *  or a grade side. A layered way within LAYER_NEAR_M of a ring is cross-checked: on the deck within LAYER_LEVEL_M of
+ *  its top, else rising LAYER_RISE_M toward it. */
+const STEPS_NEAR_M = 4, STEPS_ANCHOR_M = 0.6, LAYER_NEAR_M = 15, LAYER_LEVEL_M = 1, LAYER_RISE_M = 0.3;
+const AT_GRADE_M = 0.6;
 
 const STEP_M = 2, MERGE_M = 15;
 type P = Vec2;
@@ -91,7 +95,9 @@ const DEPTH = (c: Carries) => (isRail(c) ? 1.1 : c === 'motorway' ? 1.5 : 0.9);
 interface Station { x: number; y: number; s: number; ux: number; uy: number }
 interface Piece { ids: string[]; name: string; tag: string; carries: Carries; half: number; points: P[] }
 interface Member { c: Piece; st: Station[]; wet: boolean[] }
-interface Under { pts: P[]; what: string; id: string; half: number; rail: boolean; tunnel?: boolean; bb: [number, number, number, number] }
+/** A way near the decks. `layer`: its OSM layer when not 0 on a non-bridge, non-tunnel way (the layer cross-check);
+ *  `steps`: highway=steps with a layer (the steps anchor); `extra`: only for those checks, never a street under. */
+interface Under { pts: P[]; what: string; id: string; half: number; rail: boolean; tunnel?: boolean; layer?: number; steps?: boolean; extra?: boolean; bb: [number, number, number, number] }
 export interface Viaduct { id: string; members: Member[] }
 
 function stations(pts: P[], step = STEP_M): Station[] {
@@ -155,7 +161,11 @@ export async function censusGeometry(store: GroundStore, ring?: { at: P; km: num
       const bridge = !!w.tags.bridge && w.tags.bridge !== 'no', tunnel = !!w.tags.tunnel && w.tags.tunnel !== 'no';
       if (bridge) pieces.push({ ids: [`w${w.id}`], name: w.tags.name ?? '', tag: `highway=${hw}${w.tags.bridge !== 'yes' ? ` bridge=${w.tags.bridge}` : ''}${w.tags.layer ? ` layer=${w.tags.layer}` : ''}`, carries: carriesOf(hw, undefined), half: HALF[hw] ?? 2, points: pts });
       else if (tunnel) under.push({ pts, what: `${w.tags.name ? `${w.tags.name} ` : ''}(${hw}, tunnel)`, id: `w${w.id}`, half: HALF[hw] ?? 2, rail: false, tunnel: true, bb: ringBox(pts) });
-      else if (Number(w.tags.layer ?? 0) <= 0 && hw !== 'steps') under.push({ pts, what: `${w.tags.name ? `${w.tags.name} ` : ''}(${hw})`, id: `w${w.id}`, half: HALF[hw] ?? 2, rail: false, bb: ringBox(pts) });
+      else {
+        const layer = Number(w.tags.layer ?? 0), what = `${w.tags.name ? `${w.tags.name} ` : ''}(${hw}${layer ? ` layer=${layer}` : ''})`;
+        if (layer <= 0 && hw !== 'steps') under.push({ pts, what, id: `w${w.id}`, half: HALF[hw] ?? 2, rail: false, ...(layer ? { layer } : {}), bb: ringBox(pts) });
+        else if (layer && Number.isFinite(layer)) under.push({ pts, what, id: `w${w.id}`, half: HALF[hw] ?? 2, rail: false, layer, extra: true, ...(hw === 'steps' ? { steps: true } : {}), bb: ringBox(pts) });
+      }
     }
     const rails = await store.railCell(key).catch(() => []);
     rails.forEach(r => {
@@ -363,7 +373,7 @@ function measure(v: Viaduct, row: Row, cl: Cluster, under: Under[], wet: (x: num
   const crossings: { at: P; what: string; id: string; rail: boolean; level: number }[] = [];
   const cb = ringBox(dryStations.map(s => [s.x, s.y] as P));
   for (const u of under) {
-    if (u.tunnel || u.bb[2] < cb[0] - 5 || u.bb[0] > cb[2] + 5 || u.bb[3] < cb[1] - 5 || u.bb[1] > cb[3] + 5) continue;
+    if (u.tunnel || u.extra || u.bb[2] < cb[0] - 5 || u.bb[0] > cb[2] + 5 || u.bb[3] < cb[1] - 5 || u.bb[1] > cb[3] + 5) continue;
     for (const run of runs) for (let i = 0; i + 1 < run.length; i++) for (let j = 0; j + 1 < u.pts.length; j++) {
       const x = segX([run[i].x, run[i].y], [run[i + 1].x, run[i + 1].y], u.pts[j], u.pts[j + 1]); if (!x || wet(x[0], x[1])) continue;
       if (!rings.some(r => insideRing(r, x[0], x[1]))) continue;
@@ -410,6 +420,50 @@ function measure(v: Viaduct, row: Row, cl: Cluster, under: Under[], wet: (x: num
   check('end-step', endStep <= MAX_END_STEP_M, endStep, `the deck meets its approaches within ${MAX_END_STEP_M} m (AHN dsm, grade extrapolated)`);
   const gradeOff = gradeSides.length ? Math.max(...gradeSides.map(g => Math.abs(g.z - deckTop))) : 0;
   check('grade-sides', gradeOff <= MAX_GRADE_SIDE_M, gradeOff, `the approaches 4 m past the deck ends within ${MAX_GRADE_SIDE_M} m of the deck top (the bridge tag ends where the deck does)`);
+  // OSM layer cross-checks (2026-12-17). Steps with a layer whose end meets the deck (within STEPS_NEAR_M of a ring):
+  // their top (AHN at the end, dsm where the deck hides the dtm) anchors the deck-end height, so the deck top and the
+  // grade sides must agree with it. A layered non-bridge, non-tunnel way near the deck: layer > 0 next to the deck
+  // rises toward it (or is at its level); layer < 0 crossing the ring passes under it with clearance.
+  const zAt = (p: P) => { const z = dtmAt(p); return Number.isFinite(z) ? z : dsmAt(p); };
+  const dense = (pts: P[]) => pts.flatMap((a, i) => { if (i + 1 >= pts.length) return [a]; const b = pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2)); return Array.from({ length: n }, (_, k) => [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n] as P); });
+  const grown = (m: number) => rings.map(r => grow(r, m));
+  const inAny = (rs: P[][], p: P) => rs.some(r => insideRing(r, p[0], p[1]));
+  const near4 = grown(STEPS_NEAR_M), near15 = grown(LAYER_NEAR_M);
+  const overSet = new Set(v.members.flatMap(m => m.c.ids));
+  const stepsSeen: string[] = [], layerSeen: string[] = [], layerBad: string[] = [];
+  let stepsOff = 0;
+  for (const u of under) {
+    if (u.layer === undefined || overSet.has(u.id) || u.bb[2] < cb[0] - 20 || u.bb[0] > cb[2] + 20 || u.bb[3] < cb[1] - 20 || u.bb[1] > cb[3] + 20) continue;
+    if (u.steps) {
+      const ends = [u.pts[0], u.pts[u.pts.length - 1]];
+      if (!ends.some(e => inAny(near4, e))) continue;
+      const zs = ends.map(zAt).filter(Number.isFinite); if (zs.length < 2) continue;
+      const top = Math.max(...zs), bottom = Math.min(...zs);
+      const off = Math.min(Math.abs(top - deckTop), ...gradeSides.map(g => Math.abs(g.z - top)));
+      stepsOff = Math.max(stepsOff, off);
+      stepsSeen.push(`${u.id} top ${r2(top)} bottom ${r2(bottom)}`);
+      continue;
+    }
+    const pts = dense(u.pts), inside = pts.filter(p => inAny(rings, p)), nearOut = pts.filter(p => !inAny(rings, p) && inAny(near15, p));
+    if (!inside.length && !nearOut.length) continue;
+    layerSeen.push(`${u.id} layer=${u.layer}`);
+    if (u.layer > 0) {
+      // At the deck's level on it, or rising toward it: the point nearest the ring against the farthest within 15 m.
+      const zIn = median(inside.map(p => dsmAt(p)));
+      if (Number.isFinite(zIn) && Math.abs(zIn - deckTop) <= LAYER_LEVEL_M) continue;
+      const dist = (p: P) => Math.min(...rings.flatMap(r => r.map(q => Math.hypot(q[0] - p[0], q[1] - p[1]))));
+      const sorted = nearOut.map(p => ({ p, d: dist(p) })).sort((a, b) => a.d - b.d);
+      if (sorted.length < 2) continue;
+      const zn = dsmAt(sorted[0].p), zf = dsmAt(sorted[sorted.length - 1].p);
+      if (!Number.isFinite(zn) || !Number.isFinite(zf)) continue;
+      if (Math.abs(zn - deckTop) > LAYER_LEVEL_M && zn - zf < LAYER_RISE_M) layerBad.push(`${u.id} layer=${u.layer} at ${r2(zn)} beside a ${r2(deckTop)} deck, not rising (${r2(zf)} 15 m off)`);
+    } else if (inside.length) {
+      const lv = median(nearOut.map(p => dtmAt(p)).filter(Number.isFinite));
+      if (Number.isFinite(lv) && soffit - lv < MIN_CLEARANCE_M) layerBad.push(`${u.id} layer=${u.layer} at ${r2(lv)} under a ${r2(soffit)} soffit`);
+    }
+  }
+  if (stepsSeen.length) { out.measures.steps = stepsSeen; check('steps-anchor', stepsOff <= STEPS_ANCHOR_M, stepsOff, `layered steps meeting the deck end: their top (AHN) within ${STEPS_ANCHOR_M} m of the deck top or a grade side`); }
+  if (layerSeen.length) { out.measures.layered = layerSeen; check('layer-agrees', !layerBad.length, layerBad.length ? layerBad.join('; ') : 0, `a layer>0 way beside the deck at its level or rising toward it (${LAYER_RISE_M} m over 15 m); a layer<0 way under it with ${MIN_CLEARANCE_M} m`); }
   // Rail decks need their axis.
   let axisDeg: number | undefined;
   if (rail) {
@@ -600,7 +654,13 @@ async function main(): Promise<void> {
   const rings2 = RINGS_KM.map(km => ({ km, ...summary(r => (r.damKm ?? 99) <= km) }));
   const failBy: Record<string, number> = {};
   for (const r of results) if (r.verdict === 'reader') for (const why of r.reasons) { const key = why.replace(/^#\d+ /, '').split(' ')[0]; failBy[key] = (failBy[key] ?? 0) + 1; }
-  const report = { generated: TODAY, thresholds: { MIN_BGT_COVER, MIN_ON_DECK, ON_DECK_M, MIN_CLEARANCE_M, MAX_SADDLE_M, MAX_END_STEP_M, MAX_GRADE_SIDE_M, MAX_WET, AT_GRADE_M, CANAL_CLEAR_M, CANAL_WATER_M, MIN_BGT_WATER }, fetched, clusters: cls.length, rings: rings2, ride: summary(r => r.ride), city: summary(() => true), failBy, results: results.map(({ records, ...r }) => ({ ...r, recordIds: records?.map(q => q.id) })) };
+  // How often the OSM layer cross-checks applied and failed, per ring.
+  const layerChecks = RINGS_KM.map(km => {
+    const c: Record<string, number> = { km };
+    for (const r of results) if ((r.damKm ?? 99) <= km) for (const ch of r.checks ?? []) for (const n of ['steps-anchor', 'layer-agrees']) if (ch.name.split('#')[0] === n) { c[`${n} applied`] = (c[`${n} applied`] ?? 0) + 1; if (!ch.pass) c[`${n} failed`] = (c[`${n} failed`] ?? 0) + 1; }
+    return c;
+  });
+  const report = { generated: TODAY, layerChecks, thresholds: { MIN_BGT_COVER, MIN_ON_DECK, ON_DECK_M, MIN_CLEARANCE_M, MAX_SADDLE_M, MAX_END_STEP_M, MAX_GRADE_SIDE_M, MAX_WET, AT_GRADE_M, CANAL_CLEAR_M, CANAL_WATER_M, MIN_BGT_WATER }, fetched, clusters: cls.length, rings: rings2, ride: summary(r => r.ride), city: summary(() => true), failBy, results: results.map(({ records, ...r }) => ({ ...r, recordIds: records?.map(q => q.id) })) };
   mkdirSync('artifacts/crossings/auto', { recursive: true });
   writeFileSync('artifacts/crossings/auto/report.json', JSON.stringify(report, null, 1));
   writeFileSync('artifacts/crossings/auto/records.json', JSON.stringify(results.filter(r => r.records?.length).map(r => ({ verdict: r.verdict, ride: r.ride, census: r.census, reasons: r.reasons, records: r.records })), null, 1));
@@ -624,7 +684,7 @@ async function main(): Promise<void> {
     disagreements: spotDecided.filter(r => r.readerVerdict !== 'confirmed').map(r => ({ census: r.census, name: r.name, auto: r.before, reader: r.readerVerdict, notes: r.readerNotes })) };
   writeFileSync('artifacts/crossings/auto/spot.json', JSON.stringify({ ids: spot.map(r => r.census), ...spotSummary }, null, 1));
   console.log(`spot: ${JSON.stringify({ ...spotSummary, disagreements: spotSummary.disagreements.map(d => d.census) })}`);
-  console.log(JSON.stringify({ fetched, clusters: cls.length, rings: rings2, failBy }));
+  console.log(JSON.stringify({ fetched, clusters: cls.length, rings: rings2, failBy, layerChecks }));
   if (args.includes('--write')) {
     const passes = results.filter(r => (r.verdict === 'auto' || r.verdict === 'registered' || (r.verdict === 'drawfail' && r.before !== undefined)) && r.records).flatMap(r => r.records!);
     const file: CrossingFile = { version: 1, area: 'viaducts-auto', description: 'The viaduct census drafted in bulk (scripts/crossings/auto.ts, lane 0-B2 2026-12-17), nearest the Dam first. `review.by` auto: every source and check:viaducts check passed (the checks listed), not read by eye; `reviewed`: read on the orthophoto and a panorama (a failed row, or the seeded spot-check sample).', records: passes };
