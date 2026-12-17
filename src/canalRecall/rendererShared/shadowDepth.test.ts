@@ -20,13 +20,15 @@ test('reads a share of the sun, clamped to [0, 1]', () => {
 });
 
 test('only the shadow moves: sun, sky and the sunlit ground exposure are untouched', () => {
-  const deep = activeLightRig('?shadowDepth=0.7');
-  assert.deepEqual(deep, { ...SUNNY_LIGHT_RIG, shadowIntensity: 0.7 });
-  assert.equal(flatGroundLuminance(deep, 1), flatGroundLuminance(SUNNY_LIGHT_RIG, 1));
-  assert.equal(flatGroundGain(deep), flatGroundGain(SUNNY_LIGHT_RIG));
-  // A cast shadow on level ground: half the sun today, 30 % of it at 0.7, so it reads darker.
-  const shade = (r: typeof deep) => flatGroundLuminance(r, 1 - r.shadowIntensity) / flatGroundLuminance(r, 1);
-  assert.ok(shade(deep) < shade(SUNNY_LIGHT_RIG) - 0.05);
+  // The rig removes 85 % of the sun since 2026-12-17; `?shadowDepth=0.5` draws the 2026-10-14 fill.
+  assert.equal(SUNNY_LIGHT_RIG.shadowIntensity, 0.85);
+  const old = activeLightRig('?shadowDepth=0.5');
+  assert.deepEqual(old, { ...SUNNY_LIGHT_RIG, shadowIntensity: 0.5 });
+  assert.equal(flatGroundLuminance(old, 1), flatGroundLuminance(SUNNY_LIGHT_RIG, 1));
+  assert.equal(flatGroundGain(old), flatGroundGain(SUNNY_LIGHT_RIG));
+  // A cast shadow on level ground: 15 % of the sun by default, half of it at 0.5, so the default reads darker.
+  const shade = (r: typeof old) => flatGroundLuminance(r, 1 - r.shadowIntensity) / flatGroundLuminance(r, 1);
+  assert.ok(shade(SUNNY_LIGHT_RIG) < shade(old) - 0.05);
 });
 
 test('wins over ?lightHier=1 on the shadow and keeps its quieter fill', () => {

@@ -1,6 +1,6 @@
 # Canal Recall — what is built
 
-## Door reveal on (default), roof depth and shadow depth behind flags (2026-12-17)
+## Door reveal on, shadow depth 0.85 on, roof depth behind a flag (2026-12-17)
 
 - David liked the window recess ("windows are much better, wonder where else"); the plan "Cheap depth and shadow:
   where to paint next" ranked roofs, doors, ground shadows. David 2026-12-17: a darker shaded side is fine if the
@@ -29,7 +29,11 @@
   SwiftShader (engine reported shadowsOn, 2048² map) at Eerste Helmersstraat, the square 190 m on, Bloemgracht and
   Pieter Calandlaan, chase/close/fps. First-person means against default: lightHier sunlit −3.3 (walls −5.6, 49 %
   of sunlit pixels move), 0.7 sunlit −0.00 / shadow −5.1, 0.85 sunlit −0.01 / shadow −9.1. Sky fill outweighs the sun
-  on level ground (3.03 vs 1.49), so even 1.0 only takes a shadow to sky light. Default not flipped (TODO).
+  on level ground (3.03 vs 1.49), so even 1.0 only takes a shadow to sky light.
+- **Shadow depth 0.85 is the default** (David picked it from the sheet, same day): `SHADOW_FILL` 0.5 → 0.15.
+  `?shadowDepth=0.5` draws the old fill. LOOK.md's "brick `#9a5240` in cast shadow ≥ 70" floor is now pinned at the
+  0.5 fill in `building-look.spec.ts`; at the default the brick sits between sky-only and the 0.5 fill. Walls facing
+  away from the sun are untouched (no direct sun to remove).
 
 ## Far walls keep their storeys instead of going flat (2026-12-17)
 

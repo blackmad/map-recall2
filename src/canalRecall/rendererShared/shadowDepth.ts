@@ -1,5 +1,5 @@
-// Shadow depth (`?shadowDepth=0.7`, default off): how much of the sun a cast shadow removes, with nothing else moved.
-// Today a shadow removes half the sun (1 - SHADOW_FILL) and the sky fill (intensity 3.03 against the sun's 2.32) is
+// Shadow depth (`?shadowDepth=0.5`, absent = the rig's 0.85 since 2026-12-17): how much of the sun a cast shadow removes,
+// with nothing else moved. `?shadowDepth=0.5` restores the 2026-10-14 look. Before 2026-12-17 a shadow removed half the sun (1 - SHADOW_FILL) and the sky fill (intensity 3.03 against the sun's 2.32) is
 // untouched by shadow, so a cast shadow on level paving keeps 83 % of the sunlit luminance (linear).
 // At 0.7 it keeps 76 %, the same contrast `?lightHier=1` gives (77 %), without its 10 % dimmer sunlit side.
 // `?lightHier=1` deepens it too, but by also quietening the fill, which dims the sunlit side; the owner's rule

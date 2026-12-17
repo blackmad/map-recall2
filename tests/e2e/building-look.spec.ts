@@ -171,12 +171,15 @@ test('shadow fill: brick in cast shadow stays readable, lit walls do not move', 
       expect(Math.abs(r.lit - r.noShadows), `${hex} ${pipeline}/${face} lit vs no shadows`).toBeLessThanOrEqual(1);
     }
     expect(Math.abs(rows[`#808080 ${pipeline}/south`].lit - SUN_SIDE_GREY[pipeline]), `${pipeline} sun side vs LOOK table`).toBeLessThanOrEqual(5);
-    // The city's reference brick in cast shadow stays readable on a sun-facing wall…
+    // At the 2026-10-14 fill (0.5) the city's reference brick in cast shadow stays readable on a sun-facing wall…
     const brick = rows[`#9a5240 ${pipeline}/south`];
-    expect(brick.shaded, `#9a5240 ${pipeline}/south in shadow`).toBeGreaterThanOrEqual(70);
-    // …and still reads as a shadow, darker than the same wall in sun, lighter than with sky-only fill.
+    expect(brick['intensity0.5'], `#9a5240 ${pipeline}/south in shadow at fill 0.5`).toBeGreaterThanOrEqual(70);
+    expect(brick['intensity0.5'], `#9a5240 ${pipeline}/south fill 0.5`).toBeGreaterThan(brick['intensity1'] + 8);
+    // …and the rig's shadow depth 0.85 (2026-12-17, docs/LOOK.md §Light) reads as a deeper shadow: darker than the
+    // same wall in sun and than the 0.5 fill, never darker than sky-only fill.
     expect(brick.shaded, `#9a5240 ${pipeline}/south shadow vs sun`).toBeLessThanOrEqual(brick.lit - 8);
-    expect(brick.shaded, `#9a5240 ${pipeline}/south fill`).toBeGreaterThan(brick['intensity1'] + 8);
+    expect(brick.shaded, `#9a5240 ${pipeline}/south deeper than fill 0.5`).toBeLessThan(brick['intensity0.5']);
+    expect(brick.shaded, `#9a5240 ${pipeline}/south above sky-only`).toBeGreaterThanOrEqual(brick['intensity1']);
   }
 });
 /**

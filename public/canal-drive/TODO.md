@@ -278,16 +278,11 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   `docs/handoffs/lane-depth-run-design-20261212.md`.
 - **Next:** the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
   (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on David's approval).
-- **Cheap depth pass (2026-12-17, plan https://claude.ai/artifact/XqnPtkhPpgpnT9gu36khvy; HISTORY "Door reveal,
-  roof depth and shadow depth")**, what is left:
+- **Cheap depth pass (2026-12-17, plan https://claude.ai/artifact/XqnPtkhPpgpnT9gu36khvy; HISTORY "Door reveal on,
+  shadow depth 0.85 on")**, what is left:
   - **Waiting on David: flip `?roofDepth` on.** Built, off by default. Close-camera crop pairs read (anthonisz 3.19 %,
     helmers 2.30 % mean difference); from the chase camera roofs sit 150–300 m away, past the 190 m line fade, so
     only the faint slope gain shows there. Lengthening the fade is the lever if he wants form from the chase view.
-  - **Waiting on David: a deeper shadow default.** Sheet `look/2026-12-17-depth/shadow-sheet.jpg` (screenshots
-    repo). `?shadowDepth=0.85` leaves every sunlit pixel as it is and roughly doubles the shaded step on the ground;
-    `?lightHier=1` dims the sunlit side 3–6 levels and breaks his rule. A flip collides with LOOK.md's "brick
-    `#9a5240` in cast shadow stays at luma ≥ 70" (it would land near 60) and with `rendererShared.test.ts` "shadow
-    fill"; update both with the flip (`SHADOW_FILL` 0.15 for 0.85).
   - Roof depth not reached: flat roofs and lids (an inset rim costs +4.6–5.2 % triangles a tile), dormer roofs, hip
     ridges, baked coarse shells (SHEL forces accent.a 255: a format bump), block-face / landmark / kit roofs, which
     now read flatter beside generic roofs. Fragment cost of the derivative maths on real hardware unmeasured.

@@ -34,8 +34,10 @@ export type LightRigOptions = {
  * in another surface's shadow (1 − `shadowIntensity`). Sun-side and shade-side
  * (facing away from the sun) walls are untouched: only pixels the shadow map
  * darkens are lifted. docs/LOOK.md §Light "Shadow fill".
+ * 0.5 from 2026-10-14; 0.15 from 2026-12-17 (David picked shadow depth 0.85 from the
+ * shadow sheet: cast shadows read on paving, every sunlit pixel unchanged).
  */
-export const SHADOW_FILL = 0.5;
+export const SHADOW_FILL = 0.15;
 
 export const DEFAULT_LIGHT_RIG: Required<LightRigOptions> = {
   // South-south-west afternoon sun: shadows fall north-north-east, so the

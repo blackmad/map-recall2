@@ -6835,7 +6835,7 @@
   var ROOF_MATERIALS = ["slate", "black-tile", "red-tile", "bitumen", "zinc", "copper"];
 
   // src/canalRecall/rendererShared/lightRig.ts
-  var SHADOW_FILL = 0.5;
+  var SHADOW_FILL = 0.15;
   var DEFAULT_LIGHT_RIG = {
     // South-south-west afternoon sun: shadows fall north-north-east, so the
     // canal-side facades that face the street on the main belt stay mostly lit.
