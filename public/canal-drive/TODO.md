@@ -148,7 +148,11 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   front, Stubbe's Haring stall detail. Dr. Falafel done the same day (kiosk kit: clear glass, room, outline
   lettering, abstract mascot stand-in; the real mascot needs David's licence call; glass has no reflection). Left in group 1: Dijkman has no POI/info card yet; Constantijn's gaps (Art-Deco lettering, the patterned roller
   shutter that is always down in photos, crude cartouches); Stubbe's graffiti and serif ridge lettering not drawn, and its
-  orientation is uncertain between the 2023 and 2024 panoramas. `geometryAudit.ts` openings audit can pick the inward back
+  orientation is uncertain between the 2023 and 2024 panoramas. Group 3 (2026-12-17): Soundgarden and the Food Center gate done. Soundgarden has no street
+  sign in any photo, so the model draws none (the gold SOUNDGARDEN fascia was the template's invention; ask David if he
+  wants lettering anyway); the gate's canopy depth and column grid are inferred. Left: Ten Katemarkt (round 1 stall kit
+  already merged, 3a87079f02: decide what a custom model adds), Dominicuskerk (bespoke builder refresh a5b8043182 on
+  12-14; check whether f49a64fc predates it), Mr. Blou (kiosk-mr-blou installed; compare to the photo). `geometryAudit.ts` openings audit can pick the inward back
   face of a thick front rotated ~21° (bounding-box corner tie; hit by Dijkman).
 - **Queue hygiene.** Close the 24 hitch notes (approved); frame and resolve or reopen the 74 in-progress notes; close
   fixed notes with a frame on the merged build (`queue.mjs status`).

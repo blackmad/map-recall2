@@ -11851,5 +11851,29 @@
    "bytes": 5888,
    "triangles": 62
   }
+ },
+ "soundgarden": {
+  "sourceHash": "a95121e535adf19f",
+  "buildVersion": 2,
+  "bytes": 40368,
+  "triangles": 1264,
+  "lod2": {
+   "sourceHash": "a95121e535adf19f",
+   "buildVersion": 6,
+   "bytes": 6704,
+   "triangles": 82
+  }
+ },
+ "food-center-gate": {
+  "sourceHash": "208e9e2fee174a54",
+  "buildVersion": 2,
+  "bytes": 26688,
+  "triangles": 950,
+  "lod2": {
+   "sourceHash": "208e9e2fee174a54",
+   "buildVersion": 6,
+   "bytes": 6516,
+   "triangles": 116
+  }
  }
 }
