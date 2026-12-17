@@ -64,6 +64,25 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - **Pre-existing red on main (not Lane 0):** `check:ground-spots` 434f9ae2 Korte Prinsengracht "pin is live";
   `check:rail-street` frans-de-wollant-tram; `check:rail-joins`; `check:whats-new-images` window-recess before frames.
 
+## Houseboats after 2026-12-17 (P2) — plan https://claude.ai/artifact/7vb53QBZxP4NYnmUVDMRH8, HISTORY "Houseboats: ships on rectangles"
+
+- One-off 5, floating office complex w844373451 (52.4112, 4.8774): not built, not identified. The 2026 photo shows at
+  least three linked pontoons (planted-roof barge, solar/glass pontoon, white walkways); the 2025-09-22 panorama
+  (`recording_2025-09-22_07-53-54_02075`) shows a black timber mono-pitch building. Draws as a bare pontoon (G2).
+- Generator G3 (shared typed kit, two tiers), G4 (lofted hulls, hold-roof barges, sailing barge for the Museumhaven),
+  G5 (gangway and lines to the quay from `ownGround/moorings.ts`), G6 (window vocabulary), G7 (storeys from AHN),
+  G8 (solar/sedum from the roof class, terraces, dinghies). G3 should start after the low-poly thread's
+  Nessy/Najade/Doris merge.
+- Synthetic ship hulls on rectangles hash their bow end; most IJburg bows face the water on the photo. Read the bow
+  end from the berth (the quay side is the stern) once G5 knows the land edges.
+- 21 long rectangles were unseen (trees, shadow) and stay arks; the remaining 1,192 boats without a photo form rely
+  on the shape classifier.
+- `houseboat-schoonschip-south` (on w294351816) is a De Ceuvel boat, not Schoonschip: rename or rebuild it with the
+  De Ceuvel ensemble.
+- Later one-offs: rest of Schoonschip as one ensemble; Pannenkoekenboot (berth unconfirmed: departs Ms. van
+  Riemsdijkweg 33 beside the ferry, so not w896817704); Watervilla De Omval and the Museumhaven fleet unverified.
+- Pollux: the model follows the 2026 photo berth and her current dark green paint (the 2022 panorama shows ochre).
+
 ## Model and shop follow-ups after round 50 (P1, 2026-12-12)
 
 - **Returns and fronts, next gaps.** 16 held return colour reads wait on David's fallback-gain call (HISTORY round

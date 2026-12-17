@@ -94,6 +94,7 @@ export const CORE_CHECKS = [
   'test:coplanar-surfaces',
   'test:landmark-fronts',
   'test:houseboats',
+  'check:oneoff-boats',
   'test:facade-extras',
   'test:shopfronts',
   'test:new-build-gaps',

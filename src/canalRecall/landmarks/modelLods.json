@@ -11834,5 +11834,50 @@
    "bytes": 6956,
    "triangles": 154
   }
+ },
+ "voc-amsterdam": {
+  "sourceHash": "f9412e68d61640bb",
+  "buildVersion": 2,
+  "bytes": 56072,
+  "triangles": 2188,
+  "lod2": {
+   "sourceHash": "f9412e68d61640bb",
+   "buildVersion": 6,
+   "bytes": 13460,
+   "triangles": 420
+  }
+ },
+ "pollux": {
+  "sourceHash": "e8ba57cfcfab6ef2",
+  "buildVersion": 2,
+  "bytes": 45044,
+  "triangles": 1689,
+  "lod2": {
+   "sourceHash": "e8ba57cfcfab6ef2",
+   "buildVersion": 6,
+   "bytes": 9280,
+   "triangles": 253
+  }
+ },
+ "de-ceuvel": {
+  "sourceHash": "94db22fbdeadaff6",
+  "buildVersion": 2,
+  "bytes": 45400,
+  "triangles": 1610,
+  "lod2": {
+   "sourceHash": "94db22fbdeadaff6",
+   "buildVersion": 6,
+   "bytes": 13108,
+   "triangles": 440,
+   "cap": 600
+  }
+ },
+ "bunkerstation-slurink": {
+  "lod2": {
+   "sourceHash": "83e1d299d4b06bf9",
+   "buildVersion": 6,
+   "bytes": 4872,
+   "triangles": 100
+  }
  }
 }
