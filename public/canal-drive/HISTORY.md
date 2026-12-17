@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Pull requests reuse main's gate results (2026-12-17)
+
+- David asked why CI did not use the gate's result cache. Main still runs every unit (`--no-cache`, traced, greens
+  stored) and saves `.cache/gate/results` per part; a pull request restores main's newest store and runs
+  `--cache=on`, so a unit whose recorded inputs are unchanged is skipped. A tracer miss can only pass a PR; main's full
+  run catches it on the merge commit. GITHUB_SHA joined the env noise: Actions sets it per commit, no gate unit reads
+  it, and it alone kept every CI cache id different.
+
 ## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
 
 - A tunnel slot can carry a lid (`Cut.cover`, tunnels.ts `coverSlot`), turned on by a reviewed crossing record with
