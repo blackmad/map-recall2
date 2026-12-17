@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "voc-amsterdam",
+  "pand": "w324827054",
+  "signature": ["rig-three-masts", "stern-windows-arms", "gunports-red-lids", "lion-figurehead", "quarter-galleries"],
+  "walls": [
+    {
+      "tag": "port-side-w",
+      "bearing": 268,
+      "lengthM": 45.6,
+      "centre": [4.9141, 52.37235],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000354_pano_0001_001692",
+      "capturedAt": "2017-07-06",
+      "checked": true,
+      "items": [
+        {"id": "gunports-red-lids", "kind": "other", "where": "lower blue-grey band, nine a side", "approxSizeM": [0.85, 0.85], "plan": "modelled", "how": "tall-ship-kit addHullPort: dark port, red lid hinged up 52 deg", "seenIn": "TMX7316010203-000354_pano_0001_001692"},
+        {"id": "light-ports", "kind": "window-shape", "where": "planking above the gunport band", "approxSizeM": [0.45, 0.45], "plan": "simplified", "how": "dark square ports, seven a side", "seenIn": "TMX7316010203-000354_pano_0001_001692"},
+        {"id": "paint-bands", "kind": "other", "where": "whole side: brown planking, blue-grey wales, yellow mouldings, red frieze on quarterdeck and poop", "approxSizeM": [45, 9], "plan": "modelled", "how": "hull skin bands (buildTallShipHull bands)", "seenIn": "TMX7316010203-001475_pano_0005_001172"},
+        {"id": "chainwales", "kind": "other", "where": "outboard at deck level by each mast", "approxSizeM": [5, 0.6], "plan": "modelled", "seenIn": "TMX7316010203-000354_pano_0001_001692"}
+      ]
+    },
+    {
+      "tag": "starboard-side-e",
+      "bearing": 88,
+      "lengthM": 45.6,
+      "centre": [4.91435, 52.37235],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001475_pano_0005_001172",
+      "capturedAt": "2019-11",
+      "checked": true,
+      "note": "Faces the museum jetty; the same bands and ports as the port side.",
+      "items": [
+        {"id": "anchors", "kind": "other", "where": "bow quarters, hanging from the catheads", "approxSizeM": [2.4, 3.2], "plan": "simplified", "how": "shank, arms and stock spars", "seenIn": "TMX7316010203-001475_pano_0005_001172"}
+      ]
+    },
+    {
+      "tag": "stern-s",
+      "bearing": 178,
+      "lengthM": 9,
+      "centre": [4.91421, 52.37215],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000354_pano_0001_001685",
+      "capturedAt": "2017-07-06",
+      "checked": true,
+      "items": [
+        {"id": "stern-windows-arms", "kind": "crest", "where": "flat upper transom: two rows of seven lights in yellow frames, arms of Amsterdam at the taffrail", "approxSizeM": [8, 5.5], "plan": "simplified", "how": "gold frame bands, glass lights with a frame bar, red panel, red shield with black pale and three saltires in a gold surround", "seenIn": "TMX7316010203-000354_pano_0001_001685"},
+        {"id": "quarter-galleries", "kind": "balcony-ironwork", "where": "both stern quarters", "approxSizeM": [3.7, 3.6], "plan": "simplified", "how": "yellow box, two rows of three lights, blue cap and drop", "seenIn": "TMX7316010203-001475_pano_0005_001172"},
+        {"id": "ensign", "kind": "other", "where": "stern staff", "approxSizeM": [4.6, 3], "plan": "modelled", "seenIn": "TMX7316010203-000354_pano_0001_001685"},
+        {"id": "stern-figures", "kind": "sculpture", "where": "carved figures at the transom corners", "approxSizeM": [0.8, 1.6], "plan": "skipped", "skip": {"reason": "too-small", "note": "about 1.5 m figures seen from 40 m; the gold side scrolls stand in their place"}, "seenIn": "TMX7316010203-000354_pano_0001_001685"}
+      ]
+    },
+    {
+      "tag": "bow-n",
+      "bearing": 358,
+      "lengthM": 8,
+      "centre": [4.91423, 52.37256],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001475_pano_0005_001172",
+      "capturedAt": "2019-11",
+      "checked": true,
+      "items": [
+        {"id": "lion-figurehead", "kind": "sculpture", "where": "head of the stem under the bowsprit", "approxSizeM": [1.2, 2.4], "plan": "simplified", "how": "gilded body block leaning forward, head sphere, red crown and mouth", "seenIn": "TMX7316010203-001475_pano_0005_001172"},
+        {"id": "head-rails", "kind": "other", "where": "beakhead, both sides", "approxSizeM": [4, 1.5], "plan": "simplified", "how": "two gold rails a side on a blue beak platform", "seenIn": "TMX7316010203-000354_pano_0001_001692"}
+      ]
+    },
+    {
+      "tag": "rig",
+      "bearing": 0,
+      "lengthM": 45.6,
+      "centre": [4.91423, 52.37235],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-001475_pano_0005_001172",
+      "capturedAt": "2019-11",
+      "checked": true,
+      "items": [
+        {"id": "rig-three-masts", "kind": "tower", "where": "fore, main and mizzen masts with round tops, crossed yards, lateen mizzen, bowsprit and sprit yard", "approxSizeM": [20, 41], "plan": "modelled", "how": "tall-ship-kit buildSquareMast / addShrouds / addLateenYard / addBowsprit; heights at 13.35 px/m on the 2019 broadside", "seenIn": "TMX7316010203-001475_pano_0005_001172"},
+        {"id": "running-rigging", "kind": "other", "where": "braces, sheets, buntlines", "approxSizeM": [1, 1], "plan": "skipped", "skip": {"reason": "too-small", "note": "ropes of 2-3 cm alias to nothing at riding distance"}, "seenIn": "TMX7316010203-001475_pano_0005_001172"}
+      ]
+    }
+  ],
+  "sources": [
+    {"name": "PDOK Luchtfoto RGB 2026_orthoHR", "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0", "licence": "CC BY 4.0"},
+    {"name": "Panoramabeelden Gemeente Amsterdam", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}
+  ]
+}

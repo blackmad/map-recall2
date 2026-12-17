@@ -1406,6 +1406,11 @@
       "version": "7372f717240f741c",
       "dateSource": "asset-update"
     },
+    "bunkerstation-slurink": {
+      "updatedAt": "2026-12-17T15:09:29.513Z",
+      "version": "83e1d299d4b06bf9",
+      "dateSource": "asset-update"
+    },
     "burgerweeshuis-van-eyck": {
       "updatedAt": "2026-11-02T02:30:22.250Z",
       "version": "5ca0f3c89e7623f3",
@@ -2164,6 +2169,11 @@
     "de-burcht.lod2": {
       "updatedAt": "2026-11-07T14:08:58.143Z",
       "version": "f819ef7d2f87b181",
+      "dateSource": "asset-update"
+    },
+    "de-ceuvel": {
+      "updatedAt": "2026-12-17T14:55:54.277Z",
+      "version": "94db22fbdeadaff6",
       "dateSource": "asset-update"
     },
     "de-coenen-coenenstraat": {
@@ -9851,6 +9861,11 @@
       "version": "e67e9cc72c827ca2",
       "dateSource": "asset-update"
     },
+    "pollux": {
+      "updatedAt": "2026-12-17T14:23:06.441Z",
+      "version": "e8ba57cfcfab6ef2",
+      "dateSource": "asset-update"
+    },
     "pont-13": {
       "updatedAt": "2026-11-14T04:15:56.421Z",
       "version": "fbc030e48082fc64",
@@ -12524,6 +12539,11 @@
     "vinoly.lod2": {
       "updatedAt": "2026-11-07T14:08:58.196Z",
       "version": "f2634e0c406f6bde",
+      "dateSource": "asset-update"
+    },
+    "voc-amsterdam": {
+      "updatedAt": "2026-12-17T13:59:21.193Z",
+      "version": "f9412e68d61640bb",
       "dateSource": "asset-update"
     },
     "voc-kade-600": {

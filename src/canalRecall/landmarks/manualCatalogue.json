@@ -292295,5 +292295,1616 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original flat-colour 3D geometry on exact 25-vertex BAG footprint (CC0) and 159-surface 3DBAG LoD2.2 shell (CC BY 4.0) with Gemeente Amsterdam panorama facade proportions, profiled corrugated cladding, hipped café conservatory, crenellated 19th-century brick boilerhouse west gable, and 3D vector SquashCity rooftop channel-letter and squash-player logo (CC BY 4.0)."
     }
+  },
+  {
+    "id": "voc-amsterdam",
+    "name": "Amsterdam (VOC ship replica)",
+    "category": "landmark",
+    "landmarkId": "extract_landmarks_549496794",
+    "modelUrl": "./models/voc-amsterdam.glb",
+    "suppressOsmIds": [
+      "w324827054"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9142294,
+        52.372353
+      ],
+      "headingDegrees": 181.8,
+      "lengthMetres": 45.62,
+      "widthMetres": 11.46
+    },
+    "surveyed": {
+      "anchor": [
+        4.9142294,
+        52.372353
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Traced by eye from PDOK Luchtfoto 2026_orthoHR (WMS https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0, CC BY 4.0), 0.1 m/px crop centred 52.3724, 4.9142: hull outline at the main wale (widest), stem head and transom. Native east/south metres from centre."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "galleryView": {
+      "theta": 2.3,
+      "phi": 1.25
+    },
+    "materialOverrides": {
+      "copper": "#6e4632",
+      "blue": "#3f4954",
+      "gold": "#d6a940",
+      "red": "#a9352c",
+      "dark": "#26221f",
+      "concrete": "#8f8471",
+      "ochre": "#7d5a3a",
+      "slate": "#2e2a26",
+      "stone": "#e2d8c0",
+      "green": "#3f6058",
+      "glass": "#3d4c57",
+      "frame": "#ece6d6",
+      "brick": "#7a3a2c",
+      "greyBrick": "#221d1a"
+    },
+    "attribution": {
+      "title": "Amsterdam (VOC ship replica)",
+      "author": "Map Recall",
+      "sourceUrl": "https://nl.wikipedia.org/wiki/Amsterdam_(schip,_1990)",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free model of the 1990 replica East Indiaman at the Scheepvaartmuseum jetty: hull plan, stem, transom and mast stations traced from the PDOK 2026 aerial photo (CC BY 4.0); heights, paint bands, red-lidded gunports, stern windows, quarter galleries, lion figurehead, lateen mizzen and the crossed yards from Gemeente Amsterdam panoramas 2017-2025 (CC BY 4.0). Rigging simplified (shrouds, ratlines, stays, lifts; no running rigging). No imported mesh or photo pixels."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.9142397,
+            52.3725592
+          ],
+          [
+            4.9142662,
+            52.3725565
+          ],
+          [
+            4.9142956,
+            52.3725475
+          ],
+          [
+            4.9143133,
+            52.3725312
+          ],
+          [
+            4.9143207,
+            52.3725086
+          ],
+          [
+            4.9143207,
+            52.3724633
+          ],
+          [
+            4.9143192,
+            52.3723729
+          ],
+          [
+            4.9143118,
+            52.3722824
+          ],
+          [
+            4.9143059,
+            52.3722145
+          ],
+          [
+            4.9142956,
+            52.3721784
+          ],
+          [
+            4.9142839,
+            52.3721557
+          ],
+          [
+            4.9142441,
+            52.3721467
+          ],
+          [
+            4.9142,
+            52.3721467
+          ],
+          [
+            4.9141559,
+            52.3721521
+          ],
+          [
+            4.9141441,
+            52.3721693
+          ],
+          [
+            4.9141426,
+            52.3722145
+          ],
+          [
+            4.914147,
+            52.3722824
+          ],
+          [
+            4.9141559,
+            52.3723729
+          ],
+          [
+            4.9141632,
+            52.3724633
+          ],
+          [
+            4.9141735,
+            52.3725086
+          ],
+          [
+            4.9141838,
+            52.3725312
+          ],
+          [
+            4.9142074,
+            52.3725484
+          ],
+          [
+            4.9142397,
+            52.3725592
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "pollux",
+    "name": "Pollux (three-masted bark, 1940)",
+    "category": "landmark",
+    "modelUrl": "./models/pollux.glb",
+    "suppressOsmIds": [],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.8907507,
+        52.3987487
+      ],
+      "headingDegrees": 282.9,
+      "lengthMetres": 64.94,
+      "widthMetres": 11.07
+    },
+    "surveyed": {
+      "anchor": [
+        4.8907507,
+        52.3987487
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Traced by eye from PDOK Luchtfoto 2026_orthoHR (WMS https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0, CC BY 4.0), 0.1 m/px crop centred 52.39876, 4.89075: hull outline (the white deckhouse roofs and rail fill the plan), stem and counter stern; bowsprit not in the ring. Native east/south metres from centre. The 2022 ortho showed her at the long NDSM pier (52.4013, 4.8896); she lies at the west end of the NDSM wharf in 2026."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "galleryView": {
+      "theta": 2.3,
+      "phi": 1.25
+    },
+    "materialOverrides": {
+      "green": "#1f3f31",
+      "gold": "#d9b43a",
+      "red": "#9c3a2e",
+      "stone": "#ebe7dd",
+      "dark": "#2f261f",
+      "brick": "#74382c",
+      "concrete": "#b3a990",
+      "slate": "#2b2925",
+      "glass": "#33404a",
+      "frame": "#efece4",
+      "greyBrick": "#1f1c1a",
+      "ochre": "#8a6a3c",
+      "bronze": "#c9a23a"
+    },
+    "attribution": {
+      "title": "Pollux (three-masted bark, 1940)",
+      "author": "Map Recall",
+      "sourceUrl": "https://warshipsresearch.blogspot.com/2015/11/dutch-3-mast-bark-pollux-1940.html",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free model of the 1940 training bark, placed where the PDOK 2026 aerial photo (CC BY 4.0) shows her, at the west end of the NDSM wharf; hull plan, stem and bowsprit traced from that photo. Paint (dark green hull, yellow sheer stripe, red boot topping, gilded trailboards), deckhouses, yellow lower masts and lower yards, brown upper spars and the gaff mizzen from Gemeente Amsterdam panorama 2025-09-16 (CC BY 4.0). Rigging simplified (shrouds, ratlines, stays, lifts; no running rigging, sails furled). No imported mesh or photo pixels."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8902848,
+            52.3988143
+          ],
+          [
+            4.8902936,
+            52.3988324
+          ],
+          [
+            4.8903672,
+            52.3988459
+          ],
+          [
+            4.8905512,
+            52.3988306
+          ],
+          [
+            4.89075,
+            52.3988007
+          ],
+          [
+            4.8909561,
+            52.3987736
+          ],
+          [
+            4.8911033,
+            52.3987537
+          ],
+          [
+            4.8911843,
+            52.3987148
+          ],
+          [
+            4.8912167,
+            52.3986831
+          ],
+          [
+            4.8911549,
+            52.398665
+          ],
+          [
+            4.8910665,
+            52.3986587
+          ],
+          [
+            4.8909708,
+            52.3986695
+          ],
+          [
+            4.89075,
+            52.3987012
+          ],
+          [
+            4.8905292,
+            52.3987356
+          ],
+          [
+            4.890323,
+            52.398769
+          ],
+          [
+            4.8902936,
+            52.3987917
+          ],
+          [
+            4.8902848,
+            52.3988143
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "de-ceuvel",
+    "name": "De Ceuvel",
+    "category": "landmark",
+    "modelUrl": "./models/de-ceuvel.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012242970",
+      "NL.IMBAG.Pand.0363100012242971",
+      "NL.IMBAG.Pand.0363100012242972",
+      "NL.IMBAG.Pand.0363100012242973",
+      "NL.IMBAG.Pand.0363100012242974",
+      "NL.IMBAG.Pand.0363100012242975",
+      "NL.IMBAG.Pand.0363100012242976",
+      "NL.IMBAG.Pand.0363100012242977",
+      "NL.IMBAG.Pand.0363100012242978",
+      "NL.IMBAG.Pand.0363100012242979",
+      "NL.IMBAG.Pand.0363100012242980",
+      "NL.IMBAG.Pand.0363100012242981",
+      "NL.IMBAG.Pand.0363100012242982",
+      "NL.IMBAG.Pand.0363100012242983",
+      "NL.IMBAG.Pand.0363100012242984",
+      "NL.IMBAG.Pand.0363100012242986",
+      "w294351817",
+      "w294351818"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9106,
+        52.39315
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 100.47,
+      "widthMetres": 73.73
+    },
+    "surveyed": {
+      "anchor": [
+        4.9106,
+        52.39315
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Boat outlines are the BAG pand outlines of the building tiles (NL.IMBAG.Pand.0363100012242970-2242986), checked against PDOK Luchtfoto 2026_orthoHR (CC BY 4.0) at 0.1 m/px: each outline matches one boat on land; heights are the BAG heights. Roof kind (solar panels, plain, planted, glass) read from the 2026 ortho. Native east/south metres about centre. Boat 0363100012242985 (east edge) is left out: the houseboat line already draws a bespoke model there (catalogue houseboat-schoonschip-south on OSM way w294351816)."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "galleryView": {
+      "theta": 2.3,
+      "phi": 1
+    },
+    "materialOverrides": {
+      "slate": "#2a2b2c",
+      "red": "#6d2f26",
+      "blue": "#2f3d4a",
+      "concrete": "#8b8579",
+      "ochre": "#8a6440",
+      "copper": "#6b4a33",
+      "green": "#4f6347",
+      "stone": "#d9d3c4",
+      "brick": "#7d3b2e",
+      "dark": "#3a352f",
+      "glass": "#2f3a42",
+      "canopyGlass": "#a9c3c9",
+      "frame": "#e9e6dc",
+      "bronze": "#27344a"
+    },
+    "attribution": {
+      "title": "De Ceuvel",
+      "author": "Map Recall",
+      "sourceUrl": "https://deceuvel.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free ensemble of sixteen of the seventeen houseboats on land at De Ceuvel: each boat on its BAG pand outline (Kadaster BAG, CC0) with its BAG height, roof kind (solar panels, plain, planted, glass) read from the PDOK 2026 aerial photo (CC BY 4.0). Walls follow the common type (black steel hull, timber-clad cabin, window band) because willows hide the boats from every street panorama. No imported mesh or photo pixels."
+    },
+    "buildingFootprint": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [
+              4.910131,
+              52.393712
+            ],
+            [
+              4.910005,
+              52.39376
+            ],
+            [
+              4.910004,
+              52.393759
+            ],
+            [
+              4.909973,
+              52.393729
+            ],
+            [
+              4.9101,
+              52.393681
+            ],
+            [
+              4.910131,
+              52.393712
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.909949,
+              52.393697
+            ],
+            [
+              4.909902,
+              52.393677
+            ],
+            [
+              4.910013,
+              52.393583
+            ],
+            [
+              4.910061,
+              52.393604
+            ],
+            [
+              4.909949,
+              52.393697
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.909861,
+              52.393614
+            ],
+            [
+              4.909832,
+              52.393588
+            ],
+            [
+              4.909902,
+              52.393557
+            ],
+            [
+              4.909911,
+              52.393554
+            ],
+            [
+              4.909985,
+              52.393523
+            ],
+            [
+              4.910014,
+              52.393549
+            ],
+            [
+              4.909861,
+              52.393614
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.909769,
+              52.393514
+            ],
+            [
+              4.909754,
+              52.393513
+            ],
+            [
+              4.909751,
+              52.393513
+            ],
+            [
+              4.909748,
+              52.393512
+            ],
+            [
+              4.909745,
+              52.393511
+            ],
+            [
+              4.909742,
+              52.39351
+            ],
+            [
+              4.909739,
+              52.393509
+            ],
+            [
+              4.909737,
+              52.393508
+            ],
+            [
+              4.909734,
+              52.393506
+            ],
+            [
+              4.909732,
+              52.393505
+            ],
+            [
+              4.909731,
+              52.393503
+            ],
+            [
+              4.909729,
+              52.393501
+            ],
+            [
+              4.90973,
+              52.393499
+            ],
+            [
+              4.909731,
+              52.393498
+            ],
+            [
+              4.909732,
+              52.393496
+            ],
+            [
+              4.909734,
+              52.393494
+            ],
+            [
+              4.909738,
+              52.393491
+            ],
+            [
+              4.90974,
+              52.39349
+            ],
+            [
+              4.909745,
+              52.393487
+            ],
+            [
+              4.909748,
+              52.393487
+            ],
+            [
+              4.909754,
+              52.393485
+            ],
+            [
+              4.909757,
+              52.393485
+            ],
+            [
+              4.909904,
+              52.393472
+            ],
+            [
+              4.909911,
+              52.393471
+            ],
+            [
+              4.909918,
+              52.393471
+            ],
+            [
+              4.909924,
+              52.393471
+            ],
+            [
+              4.909931,
+              52.393471
+            ],
+            [
+              4.909938,
+              52.393472
+            ],
+            [
+              4.909945,
+              52.393473
+            ],
+            [
+              4.909951,
+              52.393473
+            ],
+            [
+              4.909958,
+              52.393474
+            ],
+            [
+              4.909965,
+              52.393476
+            ],
+            [
+              4.909971,
+              52.393477
+            ],
+            [
+              4.909977,
+              52.393478
+            ],
+            [
+              4.909984,
+              52.39348
+            ],
+            [
+              4.90999,
+              52.393482
+            ],
+            [
+              4.909985,
+              52.393485
+            ],
+            [
+              4.909975,
+              52.39349
+            ],
+            [
+              4.909964,
+              52.393494
+            ],
+            [
+              4.909958,
+              52.393496
+            ],
+            [
+              4.909953,
+              52.393497
+            ],
+            [
+              4.909947,
+              52.393499
+            ],
+            [
+              4.909941,
+              52.3935
+            ],
+            [
+              4.909929,
+              52.393503
+            ],
+            [
+              4.909916,
+              52.393504
+            ],
+            [
+              4.909769,
+              52.393514
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.909851,
+              52.393387
+            ],
+            [
+              4.910035,
+              52.393404
+            ],
+            [
+              4.910027,
+              52.393437
+            ],
+            [
+              4.909843,
+              52.39342
+            ],
+            [
+              4.909851,
+              52.393387
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.910119,
+              52.393635
+            ],
+            [
+              4.910117,
+              52.393629
+            ],
+            [
+              4.910097,
+              52.39357
+            ],
+            [
+              4.910097,
+              52.393568
+            ],
+            [
+              4.910098,
+              52.393566
+            ],
+            [
+              4.910099,
+              52.393564
+            ],
+            [
+              4.9101,
+              52.393562
+            ],
+            [
+              4.910101,
+              52.393561
+            ],
+            [
+              4.910103,
+              52.393559
+            ],
+            [
+              4.910104,
+              52.393558
+            ],
+            [
+              4.910106,
+              52.393556
+            ],
+            [
+              4.910109,
+              52.393555
+            ],
+            [
+              4.910111,
+              52.393554
+            ],
+            [
+              4.910114,
+              52.393553
+            ],
+            [
+              4.910117,
+              52.393552
+            ],
+            [
+              4.910119,
+              52.393552
+            ],
+            [
+              4.910123,
+              52.393552
+            ],
+            [
+              4.910126,
+              52.393552
+            ],
+            [
+              4.910129,
+              52.393552
+            ],
+            [
+              4.910132,
+              52.393553
+            ],
+            [
+              4.910138,
+              52.393554
+            ],
+            [
+              4.910141,
+              52.393555
+            ],
+            [
+              4.910143,
+              52.393556
+            ],
+            [
+              4.910148,
+              52.393559
+            ],
+            [
+              4.910152,
+              52.393562
+            ],
+            [
+              4.910189,
+              52.393669
+            ],
+            [
+              4.910189,
+              52.393671
+            ],
+            [
+              4.910189,
+              52.393673
+            ],
+            [
+              4.910187,
+              52.393676
+            ],
+            [
+              4.910186,
+              52.393678
+            ],
+            [
+              4.910182,
+              52.393681
+            ],
+            [
+              4.91018,
+              52.393683
+            ],
+            [
+              4.910178,
+              52.393684
+            ],
+            [
+              4.910173,
+              52.393687
+            ],
+            [
+              4.91017,
+              52.393688
+            ],
+            [
+              4.910167,
+              52.393688
+            ],
+            [
+              4.910164,
+              52.393688
+            ],
+            [
+              4.91016,
+              52.393688
+            ],
+            [
+              4.910157,
+              52.393687
+            ],
+            [
+              4.910154,
+              52.393687
+            ],
+            [
+              4.910151,
+              52.393686
+            ],
+            [
+              4.910148,
+              52.393685
+            ],
+            [
+              4.910145,
+              52.393684
+            ],
+            [
+              4.910143,
+              52.393682
+            ],
+            [
+              4.91014,
+              52.393681
+            ],
+            [
+              4.910138,
+              52.393679
+            ],
+            [
+              4.910136,
+              52.393677
+            ],
+            [
+              4.910119,
+              52.393635
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.910171,
+              52.393532
+            ],
+            [
+              4.910162,
+              52.393527
+            ],
+            [
+              4.910068,
+              52.393472
+            ],
+            [
+              4.910067,
+              52.393471
+            ],
+            [
+              4.910065,
+              52.393469
+            ],
+            [
+              4.910064,
+              52.393467
+            ],
+            [
+              4.910063,
+              52.393465
+            ],
+            [
+              4.910063,
+              52.393464
+            ],
+            [
+              4.910063,
+              52.393462
+            ],
+            [
+              4.910063,
+              52.39346
+            ],
+            [
+              4.910063,
+              52.393458
+            ],
+            [
+              4.910064,
+              52.393456
+            ],
+            [
+              4.910065,
+              52.393454
+            ],
+            [
+              4.910066,
+              52.393453
+            ],
+            [
+              4.910068,
+              52.393451
+            ],
+            [
+              4.91007,
+              52.39345
+            ],
+            [
+              4.910072,
+              52.393448
+            ],
+            [
+              4.910076,
+              52.393446
+            ],
+            [
+              4.910082,
+              52.393444
+            ],
+            [
+              4.910085,
+              52.393443
+            ],
+            [
+              4.910091,
+              52.393442
+            ],
+            [
+              4.910097,
+              52.393442
+            ],
+            [
+              4.9101,
+              52.393442
+            ],
+            [
+              4.910103,
+              52.393443
+            ],
+            [
+              4.910108,
+              52.393444
+            ],
+            [
+              4.910114,
+              52.393446
+            ],
+            [
+              4.910116,
+              52.393447
+            ],
+            [
+              4.910287,
+              52.393549
+            ],
+            [
+              4.910288,
+              52.393551
+            ],
+            [
+              4.910289,
+              52.393552
+            ],
+            [
+              4.910289,
+              52.393554
+            ],
+            [
+              4.910289,
+              52.393556
+            ],
+            [
+              4.910288,
+              52.393557
+            ],
+            [
+              4.910288,
+              52.393559
+            ],
+            [
+              4.91028,
+              52.393568
+            ],
+            [
+              4.910266,
+              52.393574
+            ],
+            [
+              4.910263,
+              52.393574
+            ],
+            [
+              4.910261,
+              52.393575
+            ],
+            [
+              4.910258,
+              52.393575
+            ],
+            [
+              4.910255,
+              52.393575
+            ],
+            [
+              4.910253,
+              52.393574
+            ],
+            [
+              4.91025,
+              52.393574
+            ],
+            [
+              4.910248,
+              52.393573
+            ],
+            [
+              4.910225,
+              52.393563
+            ],
+            [
+              4.910171,
+              52.393532
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.910023,
+              52.393322
+            ],
+            [
+              4.910072,
+              52.393304
+            ],
+            [
+              4.910189,
+              52.393417
+            ],
+            [
+              4.91014,
+              52.393436
+            ],
+            [
+              4.910023,
+              52.393322
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.910256,
+              52.393662
+            ],
+            [
+              4.910255,
+              52.39366
+            ],
+            [
+              4.910233,
+              52.393667
+            ],
+            [
+              4.910208,
+              52.393639
+            ],
+            [
+              4.910224,
+              52.393634
+            ],
+            [
+              4.910227,
+              52.393631
+            ],
+            [
+              4.910419,
+              52.393563
+            ],
+            [
+              4.910448,
+              52.393594
+            ],
+            [
+              4.910256,
+              52.393662
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.910458,
+              52.393499
+            ],
+            [
+              4.910531,
+              52.393478
+            ],
+            [
+              4.910534,
+              52.393478
+            ],
+            [
+              4.910536,
+              52.393477
+            ],
+            [
+              4.910539,
+              52.393477
+            ],
+            [
+              4.910541,
+              52.393478
+            ],
+            [
+              4.910544,
+              52.393478
+            ],
+            [
+              4.910546,
+              52.393479
+            ],
+            [
+              4.910549,
+              52.393479
+            ],
+            [
+              4.910551,
+              52.39348
+            ],
+            [
+              4.910553,
+              52.393481
+            ],
+            [
+              4.910554,
+              52.393482
+            ],
+            [
+              4.910556,
+              52.393484
+            ],
+            [
+              4.910596,
+              52.393538
+            ],
+            [
+              4.910508,
+              52.393562
+            ],
+            [
+              4.910477,
+              52.393521
+            ],
+            [
+              4.910475,
+              52.393522
+            ],
+            [
+              4.910458,
+              52.393499
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.910282,
+              52.393506
+            ],
+            [
+              4.910254,
+              52.393474
+            ],
+            [
+              4.910488,
+              52.393399
+            ],
+            [
+              4.910501,
+              52.393404
+            ],
+            [
+              4.910515,
+              52.39342
+            ],
+            [
+              4.910516,
+              52.39343
+            ],
+            [
+              4.910282,
+              52.393506
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.910419,
+              52.393321
+            ],
+            [
+              4.910455,
+              52.393348
+            ],
+            [
+              4.910302,
+              52.393423
+            ],
+            [
+              4.910285,
+              52.393417
+            ],
+            [
+              4.910272,
+              52.393407
+            ],
+            [
+              4.910265,
+              52.393395
+            ],
+            [
+              4.910419,
+              52.393321
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.910362,
+              52.393307
+            ],
+            [
+              4.910333,
+              52.393306
+            ],
+            [
+              4.910303,
+              52.393305
+            ],
+            [
+              4.910303,
+              52.393337
+            ],
+            [
+              4.91024,
+              52.393336
+            ],
+            [
+              4.910242,
+              52.393305
+            ],
+            [
+              4.910236,
+              52.393305
+            ],
+            [
+              4.910182,
+              52.393304
+            ],
+            [
+              4.910183,
+              52.393267
+            ],
+            [
+              4.910242,
+              52.393267
+            ],
+            [
+              4.910243,
+              52.393233
+            ],
+            [
+              4.910304,
+              52.393234
+            ],
+            [
+              4.910303,
+              52.393256
+            ],
+            [
+              4.910302,
+              52.393268
+            ],
+            [
+              4.910363,
+              52.393267
+            ],
+            [
+              4.910362,
+              52.393307
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.910861,
+              52.393227
+            ],
+            [
+              4.910779,
+              52.393249
+            ],
+            [
+              4.910771,
+              52.393237
+            ],
+            [
+              4.910765,
+              52.393228
+            ],
+            [
+              4.910731,
+              52.393225
+            ],
+            [
+              4.910723,
+              52.393213
+            ],
+            [
+              4.910745,
+              52.393208
+            ],
+            [
+              4.910709,
+              52.393159
+            ],
+            [
+              4.910713,
+              52.393158
+            ],
+            [
+              4.910698,
+              52.393136
+            ],
+            [
+              4.91068,
+              52.393141
+            ],
+            [
+              4.910665,
+              52.39312
+            ],
+            [
+              4.910768,
+              52.393093
+            ],
+            [
+              4.910861,
+              52.393227
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.910909,
+              52.393368
+            ],
+            [
+              4.910908,
+              52.393371
+            ],
+            [
+              4.910908,
+              52.393373
+            ],
+            [
+              4.910907,
+              52.393376
+            ],
+            [
+              4.910906,
+              52.393379
+            ],
+            [
+              4.910905,
+              52.393381
+            ],
+            [
+              4.910903,
+              52.393384
+            ],
+            [
+              4.910901,
+              52.393386
+            ],
+            [
+              4.910899,
+              52.393388
+            ],
+            [
+              4.910896,
+              52.393391
+            ],
+            [
+              4.910894,
+              52.393393
+            ],
+            [
+              4.910891,
+              52.393395
+            ],
+            [
+              4.910888,
+              52.393397
+            ],
+            [
+              4.910884,
+              52.393398
+            ],
+            [
+              4.910881,
+              52.3934
+            ],
+            [
+              4.910873,
+              52.393403
+            ],
+            [
+              4.910865,
+              52.393405
+            ],
+            [
+              4.910785,
+              52.393369
+            ],
+            [
+              4.910767,
+              52.393378
+            ],
+            [
+              4.910724,
+              52.393348
+            ],
+            [
+              4.910732,
+              52.393345
+            ],
+            [
+              4.910676,
+              52.39332
+            ],
+            [
+              4.910721,
+              52.393283
+            ],
+            [
+              4.910789,
+              52.393314
+            ],
+            [
+              4.910843,
+              52.393285
+            ],
+            [
+              4.910831,
+              52.393271
+            ],
+            [
+              4.910886,
+              52.39325
+            ],
+            [
+              4.91094,
+              52.393298
+            ],
+            [
+              4.910879,
+              52.393322
+            ],
+            [
+              4.910876,
+              52.393319
+            ],
+            [
+              4.910842,
+              52.393338
+            ],
+            [
+              4.910909,
+              52.393368
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.911171,
+              52.393546
+            ],
+            [
+              4.911208,
+              52.393582
+            ],
+            [
+              4.911024,
+              52.393651
+            ],
+            [
+              4.910988,
+              52.393615
+            ],
+            [
+              4.911171,
+              52.393546
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "bunkerstation-slurink",
+    "name": "Bunkerstation Slurink",
+    "category": "landmark",
+    "modelUrl": "./models/bunkerstation-slurink.glb",
+    "suppressOsmIds": [
+      "w280034281"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.956368,
+        52.374023
+      ],
+      "headingDegrees": 171,
+      "lengthMetres": 74.97,
+      "widthMetres": 10.81
+    },
+    "surveyed": {
+      "anchor": [
+        4.956368,
+        52.374023
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM houseboat way w280034281 (the bunker pontoon outline, 74 x 10.7 m), checked against PDOK Luchtfoto 2026_orthoHR (CC BY 4.0) at 0.1 m/px: long single-storey deckhouse whose light roof carries the pumps and gear, a taller white block 10-29 m from the south end, open terrace deck at the south end, steel gangway to the east bank. \"bow\" is the north end. Native east/south metres about centre."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "galleryView": {
+      "theta": 2.3,
+      "phi": 1.2
+    },
+    "materialOverrides": {
+      "slate": "#3b3f42",
+      "concrete": "#bfc0bb",
+      "stone": "#eceae4",
+      "glass": "#33404a",
+      "frame": "#e8e8e4",
+      "red": "#d4572a",
+      "ochre": "#8a6a48",
+      "greyBrick": "#4a4e52"
+    },
+    "attribution": {
+      "title": "Bunkerstation Slurink",
+      "author": "Map Recall",
+      "sourceUrl": "https://www.openstreetmap.org/way/280034281",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free model of the fuel bunker pontoon at Zeeburg on its OSM outline: plan, deckhouse, white block, roof gear, pump island and terrace from the PDOK 2026 aerial photo (CC BY 4.0); heights and windows from Gemeente Amsterdam panorama 2025-09-25 (CC BY 4.0). No lettering. No imported mesh or photo pixels."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.956216,
+            52.374301
+          ],
+          [
+            4.956373,
+            52.374316
+          ],
+          [
+            4.956469,
+            52.373941
+          ],
+          [
+            4.956545,
+            52.373646
+          ],
+          [
+            4.956388,
+            52.373631
+          ],
+          [
+            4.956216,
+            52.374301
+          ]
+        ]
+      ]
+    }
   }
 ]
