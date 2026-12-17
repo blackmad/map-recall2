@@ -96,3 +96,12 @@ test('cutNativeFacadeAperture whole: a wall over a bay keeps its width; a triang
   side.setAttribute('position', new T.Float32BufferAttribute([4.5, 0, 0.5, 4.5, 0, -6, 3.5, 10, -6], 3));
   assert.equal(cutNativeFacadeAperture(side, new T.Matrix4(), box, true, true, true).geometry, side, 'untouched: same geometry');
 });
+
+test('Vijzelstraat 105-111A: a lintel on a measured brick facing stands its projection proud of the facing, not of the plane', () => {
+  const {recipe} = fitOf('vijzel-83-103', '0363100012165079');
+  for (const e of recipe.elevations) {
+    const bands = e.bands?.value ?? [], facing = bands.find(b => b.id === 'facing');
+    for (const l of bands.filter(b => b.id.startsWith('retail-lintel-'))) assert.equal(l.depthM, +(RETAIL_VOID.lintelDepthM + (facing ? facing.depthM! : 0)).toFixed(3), `${e.id}/${l.id}`);
+  }
+  assert.ok(recipe.elevations.some(e => e.bands?.value.some(b => b.id === 'facing')) && recipe.elevations.some(e => !e.bands?.value.some(b => b.id === 'facing')));
+});

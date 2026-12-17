@@ -1442,7 +1442,13 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         {id: `shop-pier-left-${o.id}`, leftM: at(o.leftM - RETAIL_VOID.pierM, RETAIL_VOID.pierM), bottomM: round(plinth), widthM: RETAIL_VOID.pierM, heightM: round(o.bottomM + o.heightM - plinth), depthM: RETAIL_VOID.pierDepthM, surface: 'wall' as const},
         {id: `shop-pier-right-${o.id}`, leftM: at(o.leftM + o.widthM, RETAIL_VOID.pierM), bottomM: round(plinth), widthM: RETAIL_VOID.pierM, heightM: round(o.bottomM + o.heightM - plinth), depthM: RETAIL_VOID.pierDepthM, surface: 'wall' as const}] : []);
       elevation.blocks = seen([...(elevation.blocks?.value ?? []), ...blocks]);
-      if (!rigid) for (const o of voids) elevation.bands.value.push({id: `retail-lintel-${o.id}`, leftM: at(o.leftM - RETAIL_VOID.pierM, o.widthM + 2 * RETAIL_VOID.pierM), bottomM: round(o.bottomM + o.heightM), widthM: round(o.widthM + 2 * RETAIL_VOID.pierM), heightM: RETAIL_VOID.lintelBandM, depthM: RETAIL_VOID.lintelDepthM, surface: 'stone'});
+      // The lintel stands its projection proud of whatever band it is laid on (a measured brick `facing`, 3 cm): on the bare
+      // plane it sat 3 cm in front of the facing, the GLB audit's tight z-fight band (Vijzelstraat 105-111A front c, 0.54 m2).
+      if (!rigid) for (const o of voids) {
+        const left = at(o.leftM - RETAIL_VOID.pierM, o.widthM + 2 * RETAIL_VOID.pierM), w = round(o.widthM + 2 * RETAIL_VOID.pierM), bottom = round(o.bottomM + o.heightM), top = bottom + RETAIL_VOID.lintelBandM;
+        const under = Math.max(0, ...elevation.bands.value.filter(b => b.leftM < left + w && b.leftM + b.widthM > left && b.bottomM < top && b.bottomM + b.heightM > bottom).map(b => b.depthM ?? 0));
+        elevation.bands.value.push({id: `retail-lintel-${o.id}`, leftM: left, bottomM: bottom, widthM: w, heightM: RETAIL_VOID.lintelBandM, depthM: round(RETAIL_VOID.lintelDepthM + under), surface: 'stone'});
+      }
       retailVoids = Array.from({length: count}, (_, k) => voids.map(o => ({id: count > 1 ? `${o.id}-m${k}` : o.id, leftM: round(flipX(place(k, o.leftM, o.widthM), o.widthM)), widthM: o.widthM, bottomM: o.bottomM, heightM: o.heightM, depthM: o.recessM!, storeys: layout.shopStoreys}))).flat();
     } else if (front.shopfront && layout.shopGlass && layout.shopZone) {
       const g0 = layout.groundBase > 0 ? 1 : 0, floor = layout.groundBase + layout.storeyHeights[g0];
