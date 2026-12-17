@@ -104,7 +104,8 @@ test('flagged variant pins: the chunk program draws black glass and keeps its sh
     const chunk = describe({ lit: true, kind: 'chunk', windows: true });
     assert.equal(chunk.key, 'city-look-v4|lit|chunk|wsdf2|gview');
     assert.match(chunk.fs, /vec3 gc = vec3\(0\.0\);/);
-    assert.match(chunk.fs, /cityGlassK = mix\(cityGlassK, 1\.0, glass \* wk\);/);
+    // The view's share of the glass; the window recess (look/windowRecess.ts) shades it at the head, jambs and bars.
+    assert.match(chunk.fs, /cityGlassK = mix\(cityGlassK, (1\.0|recessShade), glass \* wk\);/);
     assert.match(chunk.fs, /cityGlassK = mix\(cityGlassK, \(1\.0 - clamp\(barMean, 0\.0, 1\.0\)\) \* \(1\.0 - bars\), pane \* wk\);/);
     assert.match(chunk.fs, /cityC \/= max\(1\.0 - cityGlassK, 1e-4\);/);
     assert.match(chunk.fs, /cityGlassOff = vec4\(\(vec2\(0\.5 \* \(px0 \+ px1\), 0\.5 \* \(py0 \+ py1\)\) - p\) \/ cell, 0\.5 \* vec2\(px1 - px0, py1 - py0\) \/ cell\); cityGlassPx = \(px1 - px0\) \/ fpx\.x;/);

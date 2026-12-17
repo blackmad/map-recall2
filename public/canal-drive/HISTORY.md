@@ -1,5 +1,38 @@
 # Canal Recall — what is built
 
+## Antigravity leftovers finished: window recess, Centrum groupings (2026-12-17)
+
+- Plan (David approved "okay go for it"): https://claude.ai/artifact/KNKCx2CQrzC8bg7uaRYTrx. Six remote branches held
+  Antigravity work (commits authored as David with no Claude trailer): `lane/heije-high-streets-20261214` (already on
+  main as cherry-picks; every touched file matches e88c58eff2) and the Centrum ensemble waves held on 2026-12-09
+  (`lane-archive/lane/plan-centrum-generic-20261207`, `lane-archive/ah07|ah08-east|west-20261208`). Not merged.
+- **Window recess** (`look/windowRecess.ts`, `?windowRecess=0` off; David chose on by default after the frame pairs):
+  Antigravity's 0726c71205 re-applied by intent on the 14 December window code. In the analytic windows
+  (`windowSdf.ts`, with or without glass with a view): head, jamb and sash-bar shade on the glass and a frame rail bevel.
+  In the painted cells (`bayTextures.ts`): the same glass shade, lit edges and drop shadows on stone sills, a slim sill
+  under an unlintelled punched window, a capped plinth with pavement contact, a shopfront contact shadow. Its smooth
+  wall grain was dropped: `wallSurface` already paints smooth cells. Off restores the shader text and every cell pixel
+  exactly (tested). Frames: `tests/e2e/window-recess-frames.spec.ts`; desktop shows the shader part, the three phone
+  poses were pixel-identical (their near fronts are not drawn from the generic cells). Screenshots
+  `whats-new/2026-12-17-window-recess-*`. The opt-in `look-atlas-v1` extract predates it and needs a rebuild.
+- **Centrum groupings kept as raw material:** `artifacts/ensembles/antigravity-centrum-groupings.json` (generator
+  `scripts/landmarks/export-antigravity-groupings.ts`, read with `git show` from the archive refs, commit ids inside):
+  346 ensembles, 2,868 pands, 301 with monument pands; 266 fit the 6-12 pand lane size, 20 need splitting, 60 are
+  smaller. Against the 2026-12-09 exposure ranking they touch 13 of the top 50 clusters (none of the five "next"
+  targets); uncovered clusters #13, #16, #17, #20, #28, #38 and #47 have groupings that already fit a lane.
+
+## First-person handlebars in one piece (2026-12-17)
+
+- David: the first-person bike's handlebars were "disconnected tubes with gaps at the joints". Two causes in
+  `engine/bikeHud.ts`: `tube()` gave every segment its own ring frame, so bends opened a wedge, and every tube,
+  disc and the mudguard strip were wound clockwise (inside out), so the front-face material showed the far inner
+  walls. Only the bell dome was right.
+- `tube()` now builds one ring per path point, mitred into the bend plane and carried along by parallel transport;
+  winding is fixed everywhere. The bars are one Catmull-Rom tube grip to grip (`smoothPath`), with a stem clamp
+  collar, closed grip ends, a fork crown bridge and a capped head tube. 656 triangles (was 434), 2 draws unchanged.
+- Tests: faces wind outward, and consecutive segments share their joint ring (`bikeHud.test.ts`). Before/after in
+  the screenshots repo, `whats-new/2026-12-17-bike-handlebars-joints-*.jpg` (full frames without `-joints`) (rendered from the layer alone).
+
 ## TODO board trimmed (2026-12-17)
 
 - `TODO.md` had grown to 5,100 lines, most of it boards from October and mid-November that later plans

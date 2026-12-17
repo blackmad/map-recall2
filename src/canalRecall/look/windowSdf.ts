@@ -5,6 +5,7 @@
 // User shots (map-recall2-screenshots engine/2026-11-06-user-shots/): S2 Da Costakade "windows and trim look fuzzy",
 // S3 the 1962 Weesperstraat slab "moving stripes over its window grid while the camera moves".
 import { cityGlassGlsl, glassStops } from './cityGlass.ts';
+import { windowRecessOn } from './windowRecess.ts';
 
 /**
  * `?cellDebug=rho`: paint the facade tier's texels-per-pixel (and its far blend) as flat classes, for the histogram.
@@ -278,6 +279,8 @@ const hexV3 = (hex: string) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.s
  * brick, reveal, lintel, sill, shutters) stays the painted texel. Blended out with the tier's `cellFar` (needs
  * CELL_TIER_PROBE), so the mean-colour fallback and the depth fade are unchanged.
  */
+/** Window recess (look/windowRecess.ts): head, jamb and bar shade on the glass, a bevel on the frame. Read once. */
+const WINDOW_RECESS = windowRecessOn();
 export const WINDOW_SDF_GLSL = windowSdfGlsl(false);
 
 /**
@@ -285,9 +288,11 @@ export const WINDOW_SDF_GLSL = windowSdfGlsl(false);
  * is no longer an albedo. Its colour in `c` is black and its share of the pixel (after frames, bars and the size and far
  * fades) accumulates in `cityGlassK`, and `cityGlassOff` takes the uv offset from the pixel to its window's centre
  * (xy, uv units; zw the pane's half-extent), `cityGlassPx` the pane's width on screen and `cityGlassMuntin` its muntin code (globals the caller declares, as look/cityLook.ts does, which hashes the centre's world position), so the material draws the frame and wall in linear light over (1 - cityGlassK) and adds the
- * view as radiance. Off, the text is exactly WINDOW_SDF_GLSL's.
+ * view as radiance. Off, the text is exactly WINDOW_SDF_GLSL's. `recess` (default the `windowRecess` flag) adds the
+ * window recess shading; off, the text is exactly as before it.
  */
-export function windowSdfGlsl(glassView: boolean): string {
+export function windowSdfGlsl(glassView: boolean, recess: boolean = WINDOW_RECESS): string {
+  const fc = recess ? 'fc' : 'frame.rgb';
   return /* glsl */ `
 #ifdef CITY_WINDOW_SDF
 uniform highp sampler2D windowTable;
@@ -407,7 +412,24 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 * (tb - py0) / (hp * wp); }
       bars = max(bh * wsBarH(p, fw, px0, px1, tb, 2.0), bv * wsBarV(p, fw, py0, tb, xm, 2.0));
     }
-    float glass = pane * (1.0 - bars);
+    float glass = pane * (1.0 - bars);${recess ? `
+    // Window recess (look/windowRecess.ts): the head's shadow down the top of the pane (following an arched or segmental
+    // head), the jambs' at its sides, and each sash bar's on the pane under it; the frame's top rail in the head's
+    // shadow and its bottom rail catching the sky.
+    float pr = 0.5 * wp, pcy = py1 - pr, pdx = clamp(p.x - xm, -pr, pr);
+    float ps = clamp((p.x - px0) / wp, 0.0, 1.0);
+    float paneTop = shape > 1.5 ? (p.y > pcy ? pcy + sqrt(max(pr * pr - pdx * pdx, 0.0)) : py1) : (shape > 0.5 ? py1 - paneRise + 4.0 * paneRise * ps * (1.0 - ps) : py1);
+    float recessH = clamp(0.20 * hp, 12.0, 28.0);
+    float headShade = 1.0 - 0.30 * exp(-max(paneTop - p.y, 0.0) / max(0.42 * recessH, fpx.y));
+    float jambed = muntin < 4.5 || muntin > 5.5 ? 1.0 : 0.0;
+    float jambShade = 1.0 - 0.14 * jambed * exp(-min(max(p.x - px0, 0.0), max(px1 - p.x, 0.0)) / max(6.0, fpx.x));
+    float barDropY = muntin < 1.5 ? top - 0.29 * h - 2.0 : muntin < 2.5 ? top - 0.27 * h - 2.0 : muntin < 3.5 ? top - 0.42 * h - 8.0 : muntin < 4.5 ? top - 0.5 * h - 3.0 : top - 0.27 * h - 2.0;
+    float barShown = muntin > 3.5 && muntin < 4.5 ? (band ? wsBarFade(3.0, fpx.y) : 1.0) : bh;
+    float barShade = (muntin > 0.5 && muntin < 4.5) || muntin > 5.5 ? 1.0 - 0.14 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
+    float recessShade = headShade * jambShade * barShade;
+    float fTop = smoothstep(0.0, max(1.6 * iyd, 1.0), r.w - p.y);
+    float fBot = 1.0 - smoothstep(0.0, max(1.3 * iyd, 1.0), p.y - r.z);
+    vec3 fc = min(frame.rgb * (mix(0.86, 1.0, fTop) + 0.04 * fBot), vec3(1.0));` : ''}
     // The glazing gradient down the opening, then the atlas's calm lift of dark texels (paintLookAtlas.ts).
 ${glassView ? `    // Glass with a view: the glass is black here; its share goes to cityGlassK, the offset to its window's centre to cityGlassOff.
     vec3 gc = vec3(0.0);
@@ -415,21 +437,21 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     vec3 gc = g < 0.55 ? mix(${hexV3(GLASS_STOPS[0])}, ${hexV3(GLASS_STOPS[1])}, g / 0.55) : mix(${hexV3(GLASS_STOPS[1])}, ${hexV3(GLASS_STOPS[2])}, (g - 0.55) / 0.45);
     float lum = (gc.r + gc.g + gc.b) / 3.0;
     if (lum < ${(90 / 255).toFixed(5)}) gc += (vec3(${(150 / 255).toFixed(5)}) - gc) * lift * (1.0 - lum / ${(90 / 255).toFixed(5)});
-    gc = min(gc * glassGain, vec3(1.0));`}
+    gc = min(gc * glassGain, vec3(1.0))${recess ? ' * recessShade' : ''};`}
     if (band) {
       // The glass takes the faded bars' mean; the drawn ring is frame over that glass at contrast k.
-      vec3 gm = mix(gc, frame.rgb, clamp(barMean, 0.0, 1.0));
+      vec3 gm = mix(gc, ${fc}, clamp(barMean, 0.0, 1.0));
       float mf = frame.a * clamp(barMean, 0.0, 1.0);
-      c = mix(c, mix(gm, frame.rgb, k), outer * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, k)), outer * wk);${glassView ? `
+      c = mix(c, mix(gm, ${fc}, k), outer * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, k)), outer * wk);${glassView ? `
       cityGlassK = mix(cityGlassK, (1.0 - clamp(barMean, 0.0, 1.0)) * (1.0 - k), outer * wk);` : ''}
-      c = mix(c, mix(gm, frame.rgb, bars), pane * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, bars)), pane * wk);${glassView ? `
+      c = mix(c, mix(gm, ${fc}, bars), pane * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, bars)), pane * wk);${glassView ? `
       cityGlassK = mix(cityGlassK, (1.0 - clamp(barMean, 0.0, 1.0)) * (1.0 - bars), pane * wk);` : ''}
       continue;
     }
-    c = mix(c, frame.rgb, outer * wk); m = mix(m, vec2(0.0, frame.a), outer * wk);${glassView ? `
+    c = mix(c, ${fc}, outer * wk); m = mix(m, vec2(0.0, frame.a), outer * wk);${glassView ? `
     cityGlassK *= 1.0 - outer * wk;` : ''}
     c = mix(c, gc, glass * wk); m = mix(m, vec2(0.0), glass * wk);${glassView ? `
-    cityGlassK = mix(cityGlassK, 1.0, glass * wk);` : ''}
+    cityGlassK = mix(cityGlassK, ${recess ? 'recessShade' : '1.0'}, glass * wk);` : ''}
   }
 }
 #endif`;

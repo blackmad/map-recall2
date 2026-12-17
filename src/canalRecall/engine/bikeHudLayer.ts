@@ -1,6 +1,6 @@
 // The first-person bike (engine/bikeHud.ts) as three.js objects: its own scene, camera and the rig's sun and sky,
 // drawn after the world over a cleared depth buffer, so no wall or tram ever cuts into the bars. Two meshes, one
-// material: 2 draw calls, ~450 triangles. Created on the first first-person frame only; `?bikeHud=0` never makes it.
+// material: 2 draw calls, ~650 triangles. Created on the first first-person frame only; `?bikeHud=0` never makes it.
 
 import { BIKE_HUD_BAR_FROM_EYE, BIKE_HUD_PUSH, BIKE_HUD_STEER_AXIS, bikeHudGeometry, bikeHudLayout, enuToBody, type MeshArrays } from './bikeHud';
 
