@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## CI on main: stale generated files and landmark records (2026-12-17)
+
+- Main's CI had been red since 2026-12-13. Antigravity's lettering switch to sign-label quads (c425afaec, 54d696a7c) and
+  its 12-14 model upgrades rewrote 31 landmark GLBs without updating `signature-landmarks.json` (bytes, triangles) or four
+  lod2 files. Records now match the GLBs; lods rebuilt; buurt pages, explorer index/looks and the lean kit digest
+  regenerated.
+- `build-landmark-lods.ts` judged "too small for a lod1" on the cheap lod1 source while `check-landmark-lods.ts` reads the
+  runtime model; both now use the runtime count (Hash Marihuana & Hemp Museum got its lod1).
+- `check-manual-landmarks.ts`: the shared `sign-font-atlas` is the one texture allowed; models without manifest bounds
+  (the Houthavens imports) are placed from the GLB's own bounds, as the game does; De Liefde (Da Costakade 49) and the
+  Raadhuisstraat gallery got recorded budgets, Kinkerstraat 382 a lower triangle floor.
+
 ## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
 
 - David's decisions (Lane 0 of the reported-issues plan): ship ground v2 at the round-2 budgets, viaducts record by
