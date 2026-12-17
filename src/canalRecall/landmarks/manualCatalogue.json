@@ -50966,7 +50966,12 @@
       "dark": "#2e3236",
       "gold": "#f2f2ee",
       "frame": "#b9bdbb",
-      "green": "#6f7f4c"
+      "green": "#6f7f4c",
+      "white": "#e4e4de",
+      "bronze": "#8a6948",
+      "stone": "#a9bcc4",
+      "red": "#7a4b33",
+      "blue": "#8aa8bf"
     },
     "attribution": {
       "title": "Dr. Falafel kiosk, Nassaukade 900",
@@ -50974,7 +50979,7 @@
       "sourceUrl": "https://www.openstreetmap.org/node/6428422982",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original low-poly reconstruction from the typed kiosk kit (glass variant): white-framed glazed and grey panels with black corner posts, glazed door, steel bar gate, a dark overhanging roof slab with a metal edge band and a planted roof with grass tufts, and the Dr. Falafel lettering as raised pixel capitals. Footprint from BAG (CC0); proportions, panel order and tints read from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      "modifications": "Original low-poly reconstruction from the typed kiosk kit (glass variant): white-framed glazed and grey panels with black corner posts, glazed door, steel bar gate, a dark overhanging roof slab with a metal edge band and a planted roof with grass tufts, the Dr. Falafel window lettering as flat font outlines (DejaVu Serif Bold, an approximation), clear glazing onto a modelled room (wooden counter, worktop, display, poster, dark back wall) and an abstract stand-in for the shop's mascot decal (not its artwork). Footprint from BAG (CC0); proportions, panel order and tints read from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
     }
   },
   {

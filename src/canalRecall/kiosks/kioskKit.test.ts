@@ -294,3 +294,80 @@ test('closed-stall details: window light in a solid panel, shutter seams, awning
   assert.ok(o.every(([x, y]) => Math.abs(x) <= 0.15 + 1e-9 && y >= 0 && y <= 0.55 + 1e-9));
   assert.equal(o.filter(([, y]) => y === 0).length, 2);
 });
+
+test('see-through interior: clear panes are left out, the room is drawn inside the frame, linings only behind closed panels', () => {
+  const s: KioskSpec = {
+    ...glass,
+    faces: {...glass.faces, front: {panels: glass.faces.front.panels.map(p => (p.kind === 'glass' || p.kind === 'door' ? {...p, clear: true} : p))}},
+    interior: {floor: 'floor', ceiling: 'ceiling', lining: 'lining',
+      fittings: [{face: 'front', along: 0, width: 3, y0: 0.08, y1: 1, depth: 0.5, off: 0.2, role: 'counter'}]},
+  };
+  const parts = buildKiosk(s), opaque = buildKiosk(glass);
+  // the front's three glass panes and the door's pane are gone; the other faces keep theirs
+  const panes = (ps: KioskPart[]) => ps.filter(p => {p.geometry.computeBoundingBox(); return p.role === 'glass' && p.geometry.boundingBox!.min.z > 0;}).length;
+  assert.equal(panes(opaque), 4);
+  assert.equal(panes(parts), 0);
+  assert.equal(parts.filter(p => p.role === 'glass').length, opaque.filter(p => p.role === 'glass').length - 4);
+  // floor faces up, ceiling down; both inside the frame's inner planes
+  const normalY = (p: KioskPart) => (p.geometry.getAttribute('normal').array as Float32Array)[1];
+  const floor = parts.find(p => p.role === 'floor')!, ceiling = parts.find(p => p.role === 'ceiling')!;
+  assert.ok(normalY(floor) > 0.99 && normalY(ceiling) < -0.99);
+  const room = bounds([floor, ceiling]);
+  assert.ok(room.max.x <= s.width / 2 - s.frameDepth - 0.1 + 1e-6 && room.max.z <= s.depth / 2 - s.frameDepth - 0.1 + 1e-6);
+  assert.ok(Math.abs(room.min.y - (s.plinth + 0.1)) < 1e-6 && Math.abs(room.max.y - (s.wallHeight - 0.1)) < 1e-6);
+  // linings: none on the all-clear front, one per run of closed panels elsewhere, each facing into the room
+  const linings = parts.filter(p => p.role === 'lining');
+  assert.equal(linings.length, 3, 'back (two solids in one run), left (solid), right (solid)');
+  for (const l of linings) {
+    l.geometry.computeBoundingBox();
+    const c = l.geometry.boundingBox!.getCenter(new Vector3()), n = l.geometry.getAttribute('normal').array as Float32Array;
+    assert.ok(n[0] * c.x + n[2] * c.z < 0, 'lining faces inward');
+  }
+  // the counter stands inside the front glass, `off` inside the frame's inner plane
+  const counter = bounds(parts.filter(p => p.role === 'counter'));
+  assert.ok(Math.abs(counter.max.z - (s.depth / 2 - s.frameDepth - 0.2)) < 1e-6 && Math.abs(counter.min.z - (s.depth / 2 - s.frameDepth - 0.7)) < 1e-6);
+  // a clear panel needs an interior, and only glass or a door can be clear
+  assert.throws(() => buildKiosk({...s, interior: undefined}));
+  assert.throws(() => buildKiosk({...s, faces: {...s.faces, back: {panels: [{kind: 'solid', width: 1, clear: true}]}}}));
+});
+
+test('window decals: flat convex shapes on the panel, facing out, on the glass plane (clear) or 5 cm proud (pane)', () => {
+  const fig = [{role: 'vinyl' as const, shape: 'ellipse' as const, along: 0, bottom: 1.4, width: 0.2, height: 0.17},
+    {role: 'vinylAccent' as const, shape: 'rect' as const, along: 0.2, bottom: 0.8, width: 0.08, height: 0.3, angleDeg: -15, layer: 1 as const}];
+  const withDecals = (clear: boolean): KioskSpec => ({...glass, ...(clear ? {interior: {floor: 'floor', ceiling: 'ceiling', lining: 'lining'}} : {}),
+    faces: {...glass.faces, front: {panels: [{kind: 'glass', width: 1, clear, decals: fig}, ...glass.faces.front.panels.slice(1)]}}});
+  const [c0] = panelLayout(glass, 'front').panels;
+  for (const clear of [true, false]) {
+    const parts = buildKiosk(withDecals(clear));
+    const head = parts.find(p => p.role === 'vinyl')!, arm = parts.find(p => p.role === 'vinylAccent')!;
+    assert.equal(triangleCount([head]), 14);
+    assert.equal(triangleCount([arm]), 2);
+    const hb = bounds([head]), ab = bounds([arm]);
+    assert.ok(Math.abs(hb.min.x - (c0[0] - 0.1)) < 1e-6 && Math.abs(hb.max.y - 1.57) < 1e-6, `head ${hb.min.x} ${hb.max.y}`);
+    const plane = glass.depth / 2 - 0.06;
+    assert.ok(Math.abs(hb.min.z - (clear ? plane : plane + 0.05)) < 1e-6, `head plane ${hb.min.z}`);
+    assert.ok(Math.abs(ab.min.z - (plane + 0.05)) < 1e-6 && ab.max.x - ab.min.x > 0.08, 'the turned arm is wider than its strip');
+    for (const p of [head, arm]) for (const n of [...(p.geometry.getAttribute('normal').array as Float32Array)].filter((_, i) => i % 3 === 2)) assert.ok(n > 0.99);
+  }
+  // a decal on the glass plane needs the pane gone
+  assert.throws(() => buildKiosk({...glass, faces: {...glass.faces, front: {panels: [{kind: 'glass', width: 1, decals: [{...fig[0], layer: 0}]}]}}}));
+});
+
+test('outline lettering: flat font outlines scaled to the line box, 5 cm off the surface, facing out', () => {
+  // a square "O" with a square hole, 100 units, y down as opentype writes it
+  const sq = (a: number, b: number, cw: boolean) => {
+    const P = cw ? [[a, -a], [a, -b], [b, -b], [b, -a]] : [[a, -a], [b, -a], [b, -b], [a, -b]];
+    return [{type: 'M', x: P[0][0], y: P[0][1]}, ...P.slice(1).map(([x, y]) => ({type: 'L', x, y})), {type: 'Z'}];
+  };
+  const outline = {font: 'test', commands: [...sq(0, 100, false), ...sq(30, 70, true)]};
+  const s: KioskSpec = {...glass, faces: {...glass.faces, back: {panels: [{kind: 'solid', width: 1, lettering: {text: 'O', outline, height: 0.4, maxWidth: 0.2, bottom: 1.5, along: 0.3}}]}}};
+  const parts = buildKiosk(s).filter(p => p.role === 'lettering' && (p.geometry.computeBoundingBox(), p.geometry.boundingBox!.max.z < 0));
+  assert.equal(parts.length, 1);
+  assert.equal(triangleCount(parts), 8, 'a ring of 8 triangles (the hole kept)');
+  const b = bounds(parts);
+  // the back face's viewer's right is -X; maxWidth wins (0.2 x 0.2), centred 0.3 to the right, bottom 1.5
+  assert.ok(Math.abs(b.max.y - b.min.y - 0.2) < 1e-6 && Math.abs(b.min.y - 1.5) < 1e-6);
+  assert.ok(Math.abs((b.min.x + b.max.x) / 2 + 0.3) < 1e-6 && Math.abs(b.max.x - b.min.x - 0.2) < 1e-6);
+  assert.ok(Math.abs(b.min.z - (-s.depth / 2 + 0.06 - 0.05)) < 1e-6, `5 cm off the solid infill: ${b.min.z}`);
+  for (const n of [...(parts[0].geometry.getAttribute('normal').array as Float32Array)].filter((_, i) => i % 3 === 2)) assert.ok(n < -0.99);
+});
