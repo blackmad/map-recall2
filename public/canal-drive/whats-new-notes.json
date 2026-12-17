@@ -33,7 +33,14 @@
       "images": [
         {
           "src": "whats-new/2026-12-17-pollux-before.jpg",
-          "guard": { "target": [0.1, 0.0, 0.45, 0.35] },
+          "guard": {
+            "target": [
+              0.1,
+              0.0,
+              0.45,
+              0.35
+            ]
+          },
           "alt": "Empty water at the NDSM wharf",
           "caption": "Before"
         },
@@ -104,6 +111,27 @@
           "src": "whats-new/2026-12-17-houseboat-ships-ijburg-close-after.jpg",
           "alt": "IJburg ship harbour drawn as ships with hulls",
           "caption": "After (generator render)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Loading jokes all the way through",
+      "text": "The SimCity-style loading lines (\"Dredging the canals…\", \"Damming the Amstel…\") now start the moment a ride begins loading and change every two seconds, on their own line under the bar. Before, they only appeared in the last stretch of the load and then raced past; the title above the bar now keeps saying what is really happening. Seven new lines join them, from laying out the canal ring to building windmills.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-loading-quips-before.jpg",
+          "guard": {
+            "target": [0.2, 0.3, 0.6, 0.4],
+            "reason": "the loading text and bar sit in the middle of a mostly blank paper screen"
+          },
+          "alt": "Loading screen with the joke as the title, late in the load",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-loading-quips-after.jpg",
+          "alt": "Loading screen with 'Building the city' as the title and a joke under the bar",
+          "caption": "After"
         }
       ]
     },
