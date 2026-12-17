@@ -8,6 +8,8 @@
   so a skipped workflow blocks nothing.
 - Frame counts always cancel a superseded run (main too: only the newest commit's counts matter), and a new
   cancel-closed-pr-runs workflow cancels a PR branch's queued and running runs when the PR closes or merges.
+- iPhone frame counts only report (their gate is continue-on-error), so pushes and PRs count desktop alone; the full
+  matrix runs nightly (03:17 UTC) and on a manual dispatch. 26 count jobs per push became 13.
 
 ## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
 

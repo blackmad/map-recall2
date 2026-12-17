@@ -27,12 +27,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # iPhone counts only report (their gate is continue-on-error), so pushes and PRs count desktop alone and the full
+  # matrix, iPhone included, runs nightly and on a manual dispatch (2026-12-17: 26 count jobs per push became 13).
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read
 
 concurrency:
-  group: frame-counts-${{ github.ref }}
+  group: frame-counts-${{ github.event_name == 'schedule' && 'nightly' || github.ref }}
   # Always: on main only the newest commit's counts matter, and 31 superseded jobs held runners for hours (2026-12-17).
   cancel-in-progress: true
 
@@ -50,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [desktop, iphone]
+        profile: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["desktop","iphone"]' || '["desktop"]') }}
         pose: [westerkerk, nassaukade, bloemgracht-80, s1-hoftuin, s3-slab-user, ijburg-edge, belt-24s, belt-36s, belt-48s, aerial-marineterrein-user, aerial-singelgracht-user, aerial-science-park-user, aerial-nieuwmarkt-user]
     steps:
       - uses: actions/checkout@v4
@@ -91,7 +95,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [desktop, iphone]
+        profile: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["desktop","iphone"]' || '["desktop"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
