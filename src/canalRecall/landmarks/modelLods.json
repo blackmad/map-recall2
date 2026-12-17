@@ -10927,15 +10927,15 @@
   }
  },
  "museum-of-bags-and-purses": {
-  "sourceHash": "a4d76534285670e1",
+  "sourceHash": "64505ec183e03bf0",
   "buildVersion": 2,
-  "bytes": 30996,
-  "triangles": 1349,
+  "bytes": 31180,
+  "triangles": 1365,
   "lod2": {
-   "sourceHash": "a4d76534285670e1",
+   "sourceHash": "64505ec183e03bf0",
    "buildVersion": 6,
-   "bytes": 13384,
-   "triangles": 556
+   "bytes": 13716,
+   "triangles": 580
   }
  },
  "metis-montessori-lyceum": {
@@ -11757,15 +11757,15 @@
   }
  },
  "houseboat-angeline": {
-  "sourceHash": "6f82968a4cdfa9ba",
+  "sourceHash": "b004a664a538f384",
   "buildVersion": 2,
-  "bytes": 59728,
-  "triangles": 2405,
+  "bytes": 59924,
+  "triangles": 2430,
   "lod2": {
-   "sourceHash": "6f82968a4cdfa9ba",
+   "sourceHash": "b004a664a538f384",
    "buildVersion": 6,
-   "bytes": 10000,
-   "triangles": 304
+   "bytes": 9632,
+   "triangles": 307
   }
  },
  "houseboat-svalbard": {
@@ -11793,27 +11793,27 @@
   }
  },
  "houseboat-doris": {
-  "sourceHash": "219e35d7b2aa0425",
+  "sourceHash": "be279b0ec2400b6e",
   "buildVersion": 2,
-  "bytes": 58864,
-  "triangles": 2248,
+  "bytes": 58744,
+  "triangles": 2249,
   "lod2": {
-   "sourceHash": "219e35d7b2aa0425",
+   "sourceHash": "be279b0ec2400b6e",
    "buildVersion": 6,
-   "bytes": 9932,
-   "triangles": 292
+   "bytes": 10104,
+   "triangles": 299
   }
  },
  "houseboat-najade": {
-  "sourceHash": "a664e9f94fc37181",
+  "sourceHash": "419ca39136be43a3",
   "buildVersion": 2,
-  "bytes": 53680,
-  "triangles": 2084,
+  "bytes": 55220,
+  "triangles": 2234,
   "lod2": {
-   "sourceHash": "a664e9f94fc37181",
+   "sourceHash": "419ca39136be43a3",
    "buildVersion": 6,
-   "bytes": 11076,
-   "triangles": 276
+   "bytes": 8576,
+   "triangles": 311
   }
  },
  "houseboat-ark-van-amstel": {

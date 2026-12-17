@@ -41,6 +41,11 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   dark (photo white), wavy south balcony bands drawn straight; koivistokade-24 pavilion roof edge not curved;
   stadsloket-nieuw-west curved stone wall (w05) and AVL curved w29 wall drawn straight; astoria upper side walls in front
   stone, probably brick; oba-bijlmerplein plinth stands forward of the slab.
+- **Window stickers on four upgraded models** (P3): danzigerkade-165 (0.961), moermanskkade-241 (1, a single pane),
+  spinoza20first (1) and museum-of-bags-and-purses (0.305) were recorded in `window-sticker-baseline.json` at their
+  share after the upgrade. The set-in pass can't reach them (danzigerkade ribbons "noWall", spinoza20first panes "edge",
+  bags' panes shaped or blocked): either the builders' own reveals need to read as set-in to `windowGridAudit`, or
+  the panes need moving; lower the entries as they come down.
 - **Houseboats** (P3): Mondrian's cabin overhangs its bow by ~0.14 m (same pattern `fitCabinInsideHull` fixed on
   Najade, Doris, Angeline); `houseboat-kit.ts` `addBowWindlassAndAnchors` hangs straight anchor boxes into curved bows.
   Nessy's skylight triangulates ~6 m ENE of OSM w268452907's centre: check whether that way is the neighbour boat.
