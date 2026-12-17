@@ -4,7 +4,9 @@
 // Daylight paper, like the route setup it follows: the old black-and-gold
 // arcade screen flashed between two light surfaces on every route start.
 class LoadingScreen {
-  draw(ctx, message, progress) {
+  // quip: { text, alpha } — the SimCity-style line under the bar, on its own steady clock
+  // (src/canalRecall/game/loadQuips.ts); the title above the bar keeps the real status.
+  draw(ctx, message, progress, quip) {
     const surface = window.CanalRecallUi?.hudSurface;
     const ink = surface?.ink || '#1f1c17';
     const muted = surface?.inkMuted || '#5f584d';
@@ -32,8 +34,17 @@ class LoadingScreen {
       ctx.fill();
     }
 
+    if (quip && quip.text && quip.alpha > 0) {
+      ctx.save();
+      ctx.globalAlpha = clamp(quip.alpha, 0, 1);
+      ctx.fillStyle = muted;
+      ctx.font = `italic 500 18px ${ui}`;
+      ctx.fillText(quip.text, CANVAS_W / 2, CANVAS_H / 2 + 34);
+      ctx.restore();
+    }
+
     ctx.fillStyle = muted;
     ctx.font = `13px ${ui}`;
-    ctx.fillText('Map data © OpenStreetMap contributors', CANVAS_W / 2, CANVAS_H / 2 + 40);
+    ctx.fillText('Map data © OpenStreetMap contributors', CANVAS_W / 2, CANVAS_H / 2 + 72);
   }
 }

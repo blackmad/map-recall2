@@ -1,5 +1,38 @@
 # Canal Recall — what is built
 
+## Satellite-dish extra retired (2026-12-17)
+
+- David: "what's this white artifact?" A flat white plate stood in front of a first-floor window above Broodjeszaak
+  Polat, Pieter Calandlaan (pand 0363100012124357, 1961 postwar block; pose eye 4.829245,52.356264 facing east). It was
+  in the before and after frames of the window-recess note, so not that change.
+- Found by hiding the near chunks one at a time, then the pand's vertex range in `extras:33647/21541`, then replaying
+  that pand's extras in Node with the sink wrapped: `satellite-dishes` (`facadeExtras.ts`, postwar, p 0.3) drew three
+  0.6 m white squares 0.9 m off the wall; keys `sd0..2` hash to nearly the same x (61.94, 62.37, 62.80 m), so they
+  stacked into one 1.5 m plate at z 4.6-5.2 m. Removed outright (house rows: no dice on a described house; nothing
+  read says a flat has dishes), as stair-glass and downpipes were before it.
+- Regression: `singleStoreyExtras.test.ts` asserts the extra is gone and no postwar extra draws a white plate more than
+  0.5 m off the wall. Ground-v2 baked detail cells (`?groundV2=1`, flag off) were baked with the old extras and still
+  hold dishes until their next bake.
+
+## Loading quips on a steady clock (2026-12-17)
+
+- David: "can we make the opening progress bar have more consistent funny simcity wordings, rather than bunching up at
+  the end?" The quips (2026-11-27) replaced the loading title only after the start hold had run 1.5 s
+  (`startHoldMessageKey`), and the hold owns the bar from 50 % on (`loadProgress.ts`), so a free ride at Westermarkt
+  showed plain status for the first half and then three or four quips while the bar crawled from 80 % to 93 %.
+- `game/loadQuips.ts`: the quips run on their own clock from the start of each load (keyed on `_loadToken`), one every
+  2 s with a 180 ms fade, from a random place in the list, on a line of their own under the bar
+  (`loading-screen.js`). The title keeps the real status: route steps, "Settling the map…", then "Building the city…"
+  for the rest of the hold. `START_HOLD_BUILDING_LINES`, `START_HOLD_LINE_MS` and `_startHold.lineOffset` are gone.
+- The lines themselves (David, same day): he kept the ones that build the city (dredging, polders, narrowing, piles,
+  gables, pumping, bridges, fishing bikes, houseboats) and dropped the chores (hoist beams, parking, painting, tram
+  bells, window boxes). Seven new ones in that style, his picks and wording from a drafted batch: damming the Amstel,
+  laying out the canal ring, raising the dikes, reclaiming the IJ, settling the foundations, opening the sluices,
+  building windmills. A first batch of tourist-cliché lines (herring, stroopwafels, bitterballen) was rejected.
+- Measured (dev server, SwiftShader): before, the first quip arrived ~4 s into a ~11 s load; after, one shows from the
+  first frame and a 10 s load shows five. Timeline: `whats-new/2026-12-17-loading-quips-timeline.jpg` in the
+  screenshots repository.
+
 ## Ride links that start at a place: `?at=lat,lng[,heading]` (2026-12-17)
 
 - For ride lists (Lane 0 viaducts): `/ride?at=52.37313,4.83281,90` starts a bike ride at the point with a finish

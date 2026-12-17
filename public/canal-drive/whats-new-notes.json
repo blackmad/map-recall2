@@ -3,6 +3,44 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "No more white plates floating off flats",
+      "text": "Some post-war blocks had a flat white plate hanging in the air in front of an upstairs window, like the one over the Broodjeszaak on Pieter Calandlaan. It was meant to be three satellite dishes, picked at random for three in ten post-war walls, but each was drawn as a flat square and they landed on top of each other. Nothing we read says which flats have dishes, so they are gone.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-calandlaan-white-plate-before.jpg",
+          "alt": "Pieter Calandlaan: a white plate floats in front of a first-floor window above the Broodjeszaak",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-calandlaan-white-plate-after.jpg",
+          "alt": "The same front with the plate gone and the window clear",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Loading jokes all the way through",
+      "text": "The SimCity-style loading lines (\"Dredging the canals…\", \"Damming the Amstel…\") now start the moment a ride begins loading and change every two seconds, on their own line under the bar. Before, they only appeared in the last stretch of the load and then raced past; the title above the bar now keeps saying what is really happening. Seven new lines join them, from laying out the canal ring to building windmills.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-loading-quips-before.jpg",
+          "guard": {
+            "target": [0.2, 0.3, 0.6, 0.4],
+            "reason": "the loading text and bar sit in the middle of a mostly blank paper screen"
+          },
+          "alt": "Loading screen with the joke as the title, late in the load",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-loading-quips-after.jpg",
+          "alt": "Loading screen with 'Building the city' as the title and a joke under the bar",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "Windows sit in the wall",
       "text": "Ordinary windows across the city now sit back in the wall: a band of masonry reveal shows round each frame, darkest under the head, and the head and jambs throw a clear shadow onto the glass. Sills cast a shadow onto the wall below, and ground floors meet the pavement with a capped plinth. Strongest on post-war and canal-side fronts; first shipped too faint to see from the bike, now redrawn.",
       "where": [
