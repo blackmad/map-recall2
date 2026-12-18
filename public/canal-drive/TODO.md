@@ -44,6 +44,11 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
     growth of the lid code.
   - **Road markings:** phase 1 is a census plus carrying the existing paint unbroken over decks and junctions (for
     example the lane paint and medians that stop over the passage roofs). Lane and edge lines on big roads are phase 2.
+  - **Covered passages What's New note taken down** (David: the after frame looked worse than before). It comes back
+    with new frames only once a pair passes a blind before/after review.
+  - **Ground v2 may go on by default after a blind review sheet** too (the 12 places plus the baked cells' named
+    places, same rules as for decks), instead of David riding each place; David is still asked directly, with the
+    sheet, before any default flips or anything is published.
   - **Registered decks go on by default** after a blind review sheet passes (every registered record, default vs
     registered, path level and air, beside the ortho/panorama, shuffled, judged by a fresh reviewer; a loss demotes
     the record) and five rides of David's choice come back OK; then flip with the caps published and
