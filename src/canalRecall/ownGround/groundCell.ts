@@ -62,6 +62,7 @@ import { underpassSpans, type RailSpan } from './railSpans.js';
 import { CROSSINGS, crossingIndex } from './crossings.js';
 import { sealTJunctions } from './tjSeal.js';
 import { seamTears, skirtSeams, type SeamEdge } from './seamTears.js';
+import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
 import type { DeckSurface, GroundSurface, HeightFn, Vec2 } from './surface.js';
@@ -1097,8 +1098,10 @@ export function buildCell(input: CellInput): BuiltCell {
   // With tracing too (the traced build stays byte-identical): each skirt triangle takes its edge's triangle's source.
   let seamSkirts = 0;
   const skirtsBy = new Map<GroundLayer, SeamEdge[]>();
-  if (input.seamSkirts !== false) {
-    for (const e of seamTears(built).list) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
+  // A surface pass (the bake's layers only): skipped with a baked surface, and never on an overlay layer such as ballast,
+  // so every overlay stays byte-identical between the full and the baked-surface build (groundV2Runtime.test G2b).
+  if (input.seamSkirts !== false && !input.bakedSurface) {
+    for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
   }
   for (const layer of GROUND_LAYERS) {
