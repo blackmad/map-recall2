@@ -50,6 +50,7 @@ import { FRONT_LIST, FRONT_PART_IDS, decorateFront } from './landmarkFrontData.j
 import { frontKitGeometry } from './landmarkFronts.js';
 import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN } from './look/palette.js';
 import { litFacadeWallGain } from './look/sunny.js';
+import { specRoomsOn } from './specRooms.js';
 import { decorateShopfront, setShopfronts, setShopTemplates, withoutStaleLabels } from './shopfronts.js';
 import { shopStaleOn } from './retailStaleness.js';
 import { retailGroundOn } from './retailTemplates.js';
@@ -143,8 +144,10 @@ function withRoomGroups(groups: Map<string, Feature[]>, tiles: ReadonlySet<strin
   for (const [key, list] of groups) {
     if (!key.startsWith('near:')) continue;
     for (const f of list) {
-      if (!f.properties.shopTemplate) continue;
-      const rk = roomTileOfFeature(f);
+      // Lane 2d-f (specRooms.ts): a storefront spec's open windows have cell rooms only (no template room).
+      const specGlass = !!f.properties.frontGlass && specRoomsOn();
+      if (!f.properties.shopTemplate && !specGlass) continue;
+      const rk = f.properties.shopTemplate ? roomTileOfFeature(f) : null;
       if (rk && tiles.has(rk)) add(ROOMS_PREFIX + rk, f);
       // The cell-room tier (shopCellRooms.ts): the store's cell rooms, by its footprint centre's z20 tile; with
       // `?cellRoomCells` in every near z20 tile its rings touch (each chunk builds the cells whose glass is in its tile).

@@ -1,0 +1,103 @@
+// Lane 2d-f: rooms behind the storefront specs' glass (specRooms.ts). Example from the 2026-12-17 sweep: A-Fusion,
+// `a-fushion-42477`, pand 0363100012242477 (4.87742, 52.39488).
+//   node --import tsx --test src/canalRecall/specRooms.test.ts
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { boxMinusHoles, SPEC_ROOMS_SKIP, specGlassOnEdges, specGlassStamps, specRoomsOn, type SpecGlassRect } from './specRooms.js';
+import { compileStorefront } from './storefronts.js';
+import { STOREFRONT_SPECS } from './storefrontSpecs.js';
+import { STOREFRONT_WALLS } from './storefrontWalls.generated.js';
+import { STOREFRONT_BY_SLUG, decorateFront } from './landmarkFrontData.js';
+import { buildFeatureChunk, ORIGIN } from './threeBuildingFeatures.js';
+import { fitSpec, specFitOn } from './storefrontSpecFit.js';
+import { STOREFRONT_SPEC_FIT } from './storefrontSpecFit.generated.js';
+
+const g = globalThis as Record<string, unknown>;
+const withFlag = <T>(on: boolean, fn: () => T): T => {
+  const was = g.__canalRecallSpecRooms;
+  g.__canalRecallSpecRooms = on;
+  try { return fn(); } finally { if (was === undefined) delete g.__canalRecallSpecRooms; else g.__canalRecallSpecRooms = was; }
+};
+const area = (rs: readonly SpecGlassRect[]) => rs.reduce((m, [a, b, c, d]) => m + (b - a) * (d - c), 0);
+const SLUG = 'a-fushion-42477', PAND = 'NL.IMBAG.Pand.0363100012242477';
+const FUSION = { type: 'Feature' as const, properties: { id: PAND, tier: 3, minHeight: 0, height: 28.7, facadeStyle: 'postwar', facade: 'postwar-priorBrickRed', sideColour: '#8c5b4d', groundColour: '#8c5b4d', groundFloorHeightM: 4.2, constructionYear: 2012 } as Record<string, unknown>,
+  geometry: { type: 'Polygon', coordinates: [[[4.877589, 52.394761], [4.877421, 52.394883], [4.877332, 52.394836], [4.877239, 52.394788], [4.877405, 52.394669], [4.877533, 52.394576], [4.877629, 52.394507], [4.877673, 52.394531], [4.87781, 52.394602], [4.877589, 52.394761]]] } };
+
+test('flag on by default; the global wins', () => {
+  assert.equal(specRoomsOn(), process.env.SPEC_ROOMS !== '0');
+  assert.equal(withFlag(false, specRoomsOn), false);
+});
+
+test('a slab less its holes keeps exactly the rest', () => {
+  const holes: SpecGlassRect[] = [[1, 2, 0.5, 3], [3, 5, 0.5, 2.5]];
+  const parts = boxMinusHoles(0, 6, 0, 4, holes);
+  assert.ok(Math.abs(area(parts) - (24 - area(holes))) < 1e-9);
+  for (const [a, b, c, d] of parts) for (const [ha, hb, hc, hd] of holes) assert.ok(b <= ha + 1e-9 || a >= hb - 1e-9 || d <= hc + 1e-9 || c >= hd - 1e-9, 'no piece covers a hole');
+  assert.deepEqual(boxMinusHoles(0, 6, 0, 4, []), [[0, 6, 0, 4]]);
+});
+
+test('stamps land on the wall that carries them, in metres along it', () => {
+  const o = { lng: 4.9, lat: 52.37 }, kx = 111_320 * Math.cos(o.lat * Math.PI / 180);
+  // A 10 m wall due east from the origin; a pane from 2 to 4.5 m, 0.5 to 3 m up.
+  const start: [number, number] = [4.9, 52.37], end: [number, number] = [4.9 + 10 / kx, 52.37];
+  const [s] = specGlassStamps(start, end, [[2, 4.5, 0.5, 3]], o);
+  const edges = [{ x0: 0, y0: 0.4, x1: 10, y1: 0.4, len: 10 }, { x0: 10, y0: 0.4, x1: 10, y1: 8, len: 7.6 }];
+  const [p] = specGlassOnEdges([s], edges, o);
+  assert.equal(p.e, edges[0]);
+  assert.ok(Math.abs(p.a0 - 2) < 0.01 && Math.abs(p.a1 - 4.5) < 0.01, `${p.a0} ${p.a1}`);
+  assert.deepEqual([p.z0, p.z1], [0.5, 3]);
+  // No parallel wall within SPEC_WALL_M: no room.
+  assert.equal(specGlassOnEdges([s], [{ x0: 0, y0: 3, x1: 10, y1: 3, len: 10 }], o).length, 0);
+});
+
+test('compile: rooms open the shop windows and cut the slab; without, the front is as before', () => {
+  const spec = STOREFRONT_SPECS[SLUG]!, wall = STOREFRONT_WALLS[SLUG]!;
+  const before = compileStorefront(SLUG, spec, wall), rooms = compileStorefront(SLUG, spec, wall, { rooms: true });
+  assert.equal(before.roomGlass, undefined);
+  assert.equal(rooms.roomGlass?.length, 2, 'W D W: two shop windows');
+  const glassHex = '#3c4854';
+  const glassBoxes = (f: typeof before) => f.boxes.filter(b => b.hex === glassHex);
+  assert.ok(glassBoxes(rooms).length < glassBoxes(before).length, 'the shop windows lose their opaque glass');
+  const slabArea = (f: typeof before) => f.boxes.filter(b => b.hex === spec.wall && (b.out0 ?? 0) === 0 && b.out1 === 0.06).reduce((m, b) => m + (b.x1 - b.x0) * (b.z1 - b.z0), 0);
+  assert.ok(Math.abs(slabArea(before) - slabArea(rooms) - area(rooms.roomGlass!)) < 1e-6, 'the slab loses exactly the glass');
+});
+
+test('decorator and mesher: the pand carries its glass; walls draw glass panes and the cell-room tier rooms; off is as before', () => {
+  assert.ok(STOREFRONT_BY_SLUG.get(SLUG)?.roomGlass?.length, 'compiled with the flag at load');
+  const f = decorateFront(FUSION);
+  const glass = f.properties.frontGlass as number[][];
+  assert.equal(glass.length, 2); assert.equal(f.properties.frontCarrier, 'A-Fusion');
+  const bare = { ...f, properties: { ...f.properties, frontGlass: undefined } };
+  const on = withFlag(true, () => buildFeatureChunk([f], 'photo', 'walls'));
+  const off = withFlag(false, () => buildFeatureChunk([f], 'photo', 'walls'));
+  const none = withFlag(false, () => buildFeatureChunk([bare], 'photo', 'walls'));
+  for (const k of ['positions', 'uvs', 'layers', 'tints', 'accents', 'indices'] as const) assert.deepEqual([...off[k]], [...none[k]], `off: as before (${k})`);
+  assert.ok(on.ranges.some(r => r.id.startsWith(PAND) && r.id.includes('cellpane')), `glass panes: ${on.ranges.map(r => r.id).join(', ')}`);
+  const rooms = withFlag(true, () => buildFeatureChunk([f], 'photo', 'cellRooms'));
+  assert.ok(rooms.vertexCount > 100, `a room (${rooms.vertexCount} vertices)`);
+  assert.equal(ORIGIN.lat, 52.37, 'the kit fronts and the stamps share the frame');
+});
+
+test('SPEC_ROOMS_SKIP is exactly the specs whose panes do not all land on their pand (building tiles)', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs'), { join } = await import('node:path'), { gunzipSync } = await import('node:zlib');
+  const want = new Set(Object.values(STOREFRONT_WALLS).map(w => w.pand));
+  const geo = new Map<string, { type: string; coordinates: number[][][] | number[][][][] }>(), dir = 'public/data/extracts/amsterdam/building-tiles/14';
+  for (const x of readdirSync(dir)) for (const t of readdirSync(join(dir, x))) for (const ft of JSON.parse(gunzipSync(readFileSync(join(dir, x, t))).toString()).features ?? []) if (want.has(ft.properties.id) && !geo.has(ft.properties.id)) geo.set(ft.properties.id, ft.geometry);
+  const kx = 111_320 * Math.cos(ORIGIN.lat * Math.PI / 180), skip: string[] = [];
+  for (const [slug, front] of STOREFRONT_BY_SLUG) {
+    const spec = STOREFRONT_SPECS[slug], wall = STOREFRONT_WALLS[slug];
+    // Compiled as the game does (spec fit included), rooms forced for the skipped ones too.
+    const fit = STOREFRONT_SPEC_FIT[slug];
+    const glass = SPEC_ROOMS_SKIP.has(slug) && spec && wall ? compileStorefront(slug, specFitOn() && fit ? fitSpec(spec, fit) : spec, wall, { rooms: true }).roomGlass : front.roomGlass;
+    if (!glass?.length) continue;
+    const g0 = geo.get(front.ids[0]);
+    if (!g0) { skip.push(slug); continue; }
+    const ring = ((g0.type === 'Polygon' ? g0.coordinates[0] : (g0.coordinates as number[][][][])[0][0]) as number[][]).map(([a, b]) => [(a - ORIGIN.lng) * kx, (b - ORIGIN.lat) * 110_540]);
+    const edges = ring.slice(0, -1).map((p, i) => ({ x0: p[0], y0: p[1], x1: ring[i + 1][0], y1: ring[i + 1][1], len: Math.hypot(ring[i + 1][0] - p[0], ring[i + 1][1] - p[1]) }));
+    const st = specGlassStamps(front.start, front.end, glass, ORIGIN);
+    if (specGlassOnEdges(st, edges, ORIGIN).length < st.length) skip.push(slug);
+  }
+  assert.deepEqual(skip.sort(), [...SPEC_ROOMS_SKIP].sort());
+  const open = [...STOREFRONT_BY_SLUG.values()].filter(f => f.roomGlass?.length).length;
+  assert.ok(open >= 250, `${open} specs open their glass`);
+});

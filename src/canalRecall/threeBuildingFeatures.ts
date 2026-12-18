@@ -1,6 +1,7 @@
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { hotelPlainSkips } from './hotelFront.js';
-import { paintedShopsOn } from './paintedShops.js';
+import { PAINTED_TEMPLATE, paintedShopsOn } from './paintedShops.js';
+import { specRoomsOn, type SpecGlassStamp } from './specRooms.js';
 import { specFitOn } from './storefrontSpecFit.js';
 import { groundFloorOf, groundFloorOn } from './groundFloor/extract.js';
 import { paintedFrontWall } from './look/paintedFrontsWall.ts';
@@ -481,6 +482,13 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       building.retailFront = { template: template[0] as RetailTemplate, at: [template[1], template[2]], ...(chainRow ? { word: chainRow.word } : template[3] && !chainKey ? { word: template[3] } : {}), ...(template[4] === 1 ? { nearest: true } : {}), ...(letters !== null ? { letters } : {}), neutral: true, groundFloor: gf };
       delete building.signature;
     }
+  }
+  // Lane 2d-f (specRooms.ts, `?specRooms=0` off): a storefront spec's open shop windows, each a room in this pand, of the
+  // pand's own template (its business's row), else the template its painted kind stands for.
+  if (specRoomsOn() && typeof p.frontCarrier === 'string' && Array.isArray(p.frontGlass) && p.frontGlass.length) {
+    const own = Array.isArray(p.shopTemplate) && (RETAIL_TEMPLATES as readonly string[]).includes(String(p.shopTemplate[0])) ? String(p.shopTemplate[0]) : undefined;
+    const rects = (p.frontGlass as unknown[]).filter((r): r is SpecGlassStamp => Array.isArray(r) && r.length === 6 && r.every(Number.isFinite));
+    if (rects.length) building.specGlass = { rects, template: (own ?? PAINTED_TEMPLATE[p.shopKind as ShopKind] ?? 'famGoods') as RetailTemplate, word: p.frontCarrier };
   }
   if (p.largeTier && typeof p.facade === 'string') { const q = applyLargeTier(building, p, look, id); if (quietRun) quietRun = q; }
   if (typeof p.facade !== 'string' || !p.facadeStyle) {

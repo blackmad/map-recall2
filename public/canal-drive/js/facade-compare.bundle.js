@@ -16426,6 +16426,27 @@ ${HIGHLIGHT_GLSL}`
   };
   var INSIDE = { o0: FRONT.contentOutM + 2e-3, o1: FRONT.contentOutM + 0.022, deepM: 2.5, squash: 0.012, riserOutM: FRONT.contentOutM + 0.03 };
 
+  // src/canalRecall/specRooms.ts
+  function specRoomsOn() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallSpecRooms === "boolean") return g3.__canalRecallSpecRooms;
+    return !/[?&]specRooms=0\b/.test(g3.location?.search ?? "") && g3.process?.env?.SPEC_ROOMS !== "0";
+  }
+  var SPEC_ROOMS_SKIP = /* @__PURE__ */ new Set(["balraj-67821", "bistrot-des-alpes-82275", "brut-de-mer-57580", "de-aardige-pers-58278", "la-cacerola-71888", "mama-makan-43487", "merza-45331", "omg-burger-79311", "ristorante-papa-carlo-82585", "sababa-58581", "salento-latino-78584", "sham-87688"]);
+  function boxMinusHoles(x0, x1, z0, z1, holes) {
+    const hs = holes.map(([a, b, c, d]) => [Math.max(x0, a), Math.min(x1, b), Math.max(z0, c), Math.min(z1, d)]).filter(([a, b, c, d]) => b > a && d > c).sort((p, q2) => p[0] - q2[0]);
+    const out = [];
+    let x = x0;
+    for (const [a, b, c, d] of hs) {
+      if (a > x) out.push([x, a, z0, z1]);
+      if (c > z0) out.push([a, b, z0, c]);
+      if (z1 > d) out.push([a, b, d, z1]);
+      x = Math.max(x, b);
+    }
+    if (x1 > x) out.push([x, x1, z0, z1]);
+    return out;
+  }
+
   // src/canalRecall/retailFit/historic-puis.json
   var historic_puis_default = {
     version: 1,
@@ -18197,7 +18218,7 @@ ${HIGHLIGHT_GLSL}`
     });
   }
   var disc2 = (cx2, cz, r, out, hex, n = 14) => ({ points: Array.from({ length: n }, (_, i) => [cx2 + r * Math.cos(2 * Math.PI * i / n), cz + r * Math.sin(2 * Math.PI * i / n)]), out, hex });
-  function compileStorefront(_slug, spec, wall) {
+  function compileStorefront(_slug, spec, wall, opts = {}) {
     const GLASS4 = spec.glass ?? DARK_GLASS;
     const L = wall.lengthM, h = spec.heightM ?? 3.6;
     const half = Math.min(3.5, L / 2);
@@ -18248,7 +18269,12 @@ ${HIGHLIGHT_GLSL}`
     const doorHex = spec.doorHex ?? frame;
     const glazed = [];
     const REC = OUT - 0.045, SHEEN = mixHex2(GLASS4, "#c8d4de", 0.3);
-    const glassPane = (g0, g1, z0, z1, out) => {
+    const roomGlass = [];
+    const glassPane = (g0, g1, z0, z1, out, room3 = false) => {
+      if (room3 && opts.rooms && !spec.rollers && !spec.facade) {
+        roomGlass.push([g0, g1, z0, z1]);
+        return;
+      }
       boxes.push({ x0: g0, x1: g1, z0, z1, out0: WALL, out1: out, hex: GLASS4 });
       const w = g1 - g0, hh = z1 - z0;
       if (w > 0.4 && hh > 0.6) faces.push({ points: [[g0 + 0.55 * w, z1 - 0.04], [g0 + 0.8 * w, z1 - 0.04], [g0 + 0.38 * w, z0 + 0.3 * hh], [g0 + 0.13 * w, z0 + 0.3 * hh]], out: out + 2e-3, hex: SHEEN });
@@ -18279,10 +18305,10 @@ ${HIGHLIGHT_GLSL}`
           if (openTop - glassTop > 0.1) boxes.push({ x0: g0, x1: g1, z0: openTop - 0.08, z1: openTop, out0: WALL, out1: OUT, hex: frame });
           boxes.push({ x0: a + 0.08, x1: b - 0.08, z0: 0.06, z1: gBot - 0.06, out0: OUT, out1: OUT + 0.03, hex: plinth });
           if (style === "arched") {
-            glassPane(g0, g1, gBot, glassTop - 0.35, REC);
+            glassPane(g0, g1, gBot, glassTop - 0.35, REC, true);
             boxes.push({ x0: g0, x1: g1, z0: glassTop - 0.35, z1: glassTop, out0: WALL, out1: OUT, hex: frame });
             faces.push({ points: [[g0, glassTop - 0.35], ...arch2(g1, g0, glassTop - 0.35, 0.3, 6).map(([x, z]) => [x, z])], out: OUT + 5e-3, hex: GLASS4 });
-          } else glassPane(g0, g1, gBot, glassTop, REC);
+          } else glassPane(g0, g1, gBot, glassTop, REC, true);
           const [cols, rows] = spec.grid ?? (style === "big" || style === "arched" ? [1, 1] : style === "split" ? [Math.max(1, Math.round(w / 1.4)), 1] : [Math.max(2, Math.round(w / 0.7)), 2]);
           paneGrid(g0, g1, gBot, style === "arched" ? glassTop - 0.35 : glassTop, cols, rows, REC);
           if (spec.transom) {
@@ -18427,6 +18453,7 @@ ${HIGHLIGHT_GLSL}`
       for (const dx of [-0.5, 0.5]) boxes.push({ x0: x + dx - 0.16, x1: x + dx + 0.16, z0: 0.4, z1: 0.45, out0: 1.42, out1: 1.74, hex: CHAIR }, { x0: x + dx - 0.14, x1: x + dx - 0.1, z0: 0, z1: 0.4, out0: 1.5, out1: 1.66, hex: CHAIR }, { x0: x + dx + 0.1, x1: x + dx + 0.14, z0: 0, z1: 0.4, out0: 1.5, out1: 1.66, hex: CHAIR }, { x0: x + dx - 0.16, x1: x + dx + 0.16, z0: 0.45, z1: 0.8, out0: 1.7, out1: 1.74, hex: CHAIR });
     }
     if (spec.plants) for (let x = x0 + 0.3; x < x1 - 0.6; x += 2.2) boxes.push({ x0: x, x1: x + 0.5, z0: 0, z1: 0.5, out0: 0.25, out1: 0.75, hex: "#4a3b30" }, { x0: x - 0.05, x1: x + 0.55, z0: 0.5, z1: 1.05, out0: 0.2, out1: 0.8, hex: "#3f7a3a" });
+    if (roomGlass.length) boxes.splice(0, 1, ...boxMinusHoles(x0, x1, 0, h, roomGlass).map(([a, b, c, d]) => ({ ...boxes[0], x0: a, x1: b, z0: c, z1: d })));
     const kept = boxes.filter((b) => b.z1 - b.z0 > 0.02 && b.x1 - b.x0 > 0.02);
     const base = { name: spec.name, roofline: "unmeasured", ids: [wall.pand], start: wall.start, end: wall.end, depthM: 0.05 + (wall.outM ?? 0), extrusions, faces };
     if (spec.facade) {
@@ -18443,7 +18470,7 @@ ${HIGHLIGHT_GLSL}`
       const reg = (o) => o.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z]);
       return { ...base, hex: f6.hex, outline, bodyTopM: f6.topM, slabs: (f6.slabs ?? []).map((sl) => ({ ...sl, outline: reg(sl.outline) })), boxes: [...ribs, ...spec.bays === "none" ? kept.slice(1) : kept], windows: (f6.windows ?? []).map((w) => ({ ...w, xs: w.xs.map((x) => x + sh), hex: GLASS4 })) };
     }
-    return { ...base, storefront: true, carrierHex: spec.buildingHex, hex: wallHex, outline: [[x0, 0.01], [x1, 0.01]], boxes: kept, windows: [] };
+    return { ...base, storefront: true, carrierHex: spec.buildingHex, hex: wallHex, outline: [[x0, 0.01], [x1, 0.01]], boxes: kept, windows: [], ...roomGlass.length ? { roomGlass } : {} };
   }
 
   // src/canalRecall/storefrontSpecs.ts
@@ -19576,8 +19603,9 @@ ${HIGHLIGHT_GLSL}`
   var STOREFRONT_BY_SLUG = new Map(Object.entries(STOREFRONT_SPECS).flatMap(([slug, spec]) => {
     const wall = STOREFRONT_WALLS[slug];
     if (!spec || !wall) return [];
-    if (!specFitOn()) return [[slug, compileStorefront(slug, spec, wall)]];
-    const fit = STOREFRONT_SPEC_FIT[slug], front2 = compileStorefront(slug, fit ? fitSpec(spec, fit) : spec, wall);
+    const opts = specRoomsOn() && !SPEC_ROOMS_SKIP.has(slug) ? { rooms: true } : {};
+    if (!specFitOn()) return [[slug, compileStorefront(slug, spec, wall, opts)]];
+    const fit = STOREFRONT_SPEC_FIT[slug], front2 = compileStorefront(slug, fit ? fitSpec(spec, fit) : spec, wall, opts);
     if (front2.storefront) SPEC_STAMP.set(front2, [wall.start[0], wall.start[1], wall.end[0], wall.end[1], front2.outline[0][0] / wall.lengthM, front2.outline[front2.outline.length - 1][0] / wall.lengthM, slug]);
     return [[slug, front2]];
   }));
