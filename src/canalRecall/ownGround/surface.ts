@@ -336,9 +336,10 @@ export class GroundSurface {
   /**
    * The riding floor for a rider heading along unit `dir`: cutFloor, and under a cover (Cut.cover) the passage's floor
    * only for a rider heading along it (within 60° of its axis, as a deck's `under` span): one crossing over it stays on
-   * the street on the embankment.
+   * the street on the embankment. `coveredOnly`: only the floor of a covered passage's cut, its open ends too, heading
+   * along it (under a deck: the street over the passage drawn as a way deck reaches past the roof).
    */
-  passageFloor = (x: number, y: number, dir: Vec2): number => {
+  passageFloor = (x: number, y: number, dir: Vec2, coveredOnly = false): number => {
     if (!this.cutBuckets.size) return NaN;
     const list = this.cutBuckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     if (!list) return NaN;
@@ -348,7 +349,7 @@ export class GroundSurface {
       if (x < x0 || x > x1 || y < y0 || y > y1) continue;
       const h = locateCut(c, x, y);
       if (!h || !insideCut(c, h)) continue;
-      if (coveredAt(c, h)) { const t = cutDirAt(c, h); if (Math.abs(t[0] * dir[0] + t[1] * dir[1]) < 0.5) continue; }
+      if (coveredAt(c, h) || (coveredOnly && c.cover)) { const t = cutDirAt(c, h); if (Math.abs(t[0] * dir[0] + t[1] * dir[1]) < 0.5) continue; } else if (coveredOnly) continue;
       z = z === z ? Math.min(z, h.floor) : h.floor;
     }
     return z;
@@ -562,6 +563,9 @@ export class GroundSurface {
     const list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     // In a tunnel cut's strip the floor, unless a deck crosses over it (a street bridged over a ramp keeps its deck).
     if (this.cutBuckets.size && !(list && this.deckWeight(x, y) > 0)) { const floor = heading ? this.passageFloor(x, y, heading) : this.cutFloor(x, y); if (floor === floor) return floor; }
+    // Under a deck (the street over a covered passage drawn as a way deck: Cornelis Lelylaan, IJdoornlaan) a rider
+    // heading along a covered passage still rides its floor (lane covered-passages 2026-12-18); across, the deck.
+    else if (this.cutBuckets.size && heading) { const floor = this.passageFloor(x, y, heading, true); if (floor === floor) return floor; }
     if (!list) return g;
     let z = g;
     for (const deck of list) {

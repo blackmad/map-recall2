@@ -110,6 +110,9 @@ for (const site of TUNNEL_SITES) {
     // The street on the embankment: the highest relief along the passage's line through the points.
     let street = -Infinity;
     for (let t = -40; t <= 40; t += 1) for (const [px, py] of pts) street = Math.max(street, s.relief(px + along[0] * t, py + along[1] * t));
+    // A measured street over the passage (AHN DSM on the roof): the DTM's void under it sags far under the street
+    // (a sunken road's deck, a long roof), so the relief along the line does not reach it.
+    if (e.covered.streetNAP !== undefined) street = store.sceneZ(e.covered.streetNAP);
     for (const [i, [px, py]] of pts.entries()) {
       const open = s.cutFloor(px, py), g = s.ground(px, py), over = s.heightForHeading(px, py, across), under = s.heightForHeading(px, py, along);
       console.log(`  covered at ${e.covered.at[i].join(',')}: open floor ${open === open ? open.toFixed(2) : '-'}, ground ${g.toFixed(2)} (street ${street.toFixed(2)}), across ${over.toFixed(2)}, along ${under.toFixed(2)}`);

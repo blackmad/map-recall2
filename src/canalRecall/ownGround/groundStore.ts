@@ -809,7 +809,8 @@ export class GroundStore {
     if (!p) {
       p = (async () => {
         const osm = await this.osmCell(n);
-        if (!osm?.ways.some(w => isTunnelTags(w.tags) || w.tags.railway === 'rail')) return;
+        // A covered passage record (crossings.ts game.passage) plans its slot in its first portal's cell.
+        if (!osm?.ways.some(w => isTunnelTags(w.tags) || w.tags.railway === 'rail') && !this.crossings?.passageIn(this.cellRect(n))) return;
         const [x0, y0, x1, y1] = this.cellRect(n), box: Rect = [x0 - CUT_REACH_M, y0 - CUT_REACH_M, x1 + CUT_REACH_M, y1 + CUT_REACH_M];
         const [around, railCells] = await Promise.all([
           Promise.all(GroundStore.neighbours(n).map(k => this.cutWaysOf(k))),
@@ -835,7 +836,8 @@ export class GroundStore {
           const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
           for (let r = steps.next(); ; r = steps.next()) {
             if (r.done) {
-              const planned = this.crossings ? this.crossings.cuts(r.value, this.crossingCutStats, this.plannerRelief ?? this.surface.relief) : r.value;
+              const relief = this.plannerRelief ?? this.surface.relief;
+              const planned = this.crossings ? [...this.crossings.cuts(r.value, this.crossingCutStats, relief), ...this.crossings.passages(ways, inCell, relief, this.relief.sceneDatumNAP)] : r.value;
               // `?loadSlice` ground: the register's pass and the placing as two slices (one `cuts-end` of up to 13-19 ms).
               if (fine) await pace('cuts-register');
               if (this.det) this.placeCuts(n, planned); else for (const c of planned) { this.surface.addCut(c); this.planTrace?.('cut', c.id, n); }
