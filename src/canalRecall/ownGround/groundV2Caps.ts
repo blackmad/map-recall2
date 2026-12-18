@@ -21,7 +21,15 @@ import type { Vec2 } from './surface.js';
  * z + gx·(x − ox) + gy·(y − oy) (levels/levelHeights.ts: the lower section's own long profile straight across). Absent:
  * the flat `z`, as before.
  */
-export interface FloorCap { id: string; ring: Vec2[]; box: Rect; z: number; level?: true; grad?: readonly [number, number, number, number] }
+export interface FloorCap {
+  id: string; ring: Vec2[]; box: Rect; z: number; level?: true; grad?: readonly [number, number, number, number];
+  /**
+   * A level the taper leaves alone (plan section 9: the lower section on its own long profile straight across): the
+   * model envelopes' floors, and with `levelsHold` every sloped level. Held, 39 Muiderpoort's envelope went 61 -> 19 m2
+   * but deck edges got worse at ring-noord and Gooiseweg records (check:viaducts), so the records' hold is opt-in.
+   */
+  held?: true;
+}
 
 /** A cap's level at (x, y): `z`, or along its `grad`. */
 export const capZ = (c: Pick<FloorCap, 'z' | 'grad'>, x: number, y: number): number => (c.grad ? c.z + c.grad[2] * (x - c.grad[0]) + c.grad[3] * (y - c.grad[1]) : c.z);
@@ -158,6 +166,12 @@ function zAt(g: CapGroup, x: number, y: number): number {
   return g.z;
 }
 
+/** Inside a held level polygon (FloorCap.held), which the taper leaves alone. */
+function heldAt(g: CapGroup, x: number, y: number): boolean {
+  for (const l of g.levels) if (l.held && x >= l.box[0] && x <= l.box[2] && y >= l.box[1] && y <= l.box[3] && pointInRingCap(l.ring, x, y)) return true;
+  return false;
+}
+
 /** Does a point of either ring (its vertices and every metre along its sides) lie at least `depth` inside the other (an overlap, not a shared side)? */
 function capsOverlap(a: FloorCap, b: FloorCap, depth: number): boolean {
   if (a.box[0] > b.box[2] || b.box[0] > a.box[2] || a.box[1] > b.box[3] || b.box[1] > a.box[3]) return false;
@@ -264,6 +278,9 @@ export function taperedCapIndex(relief: (x: number, y: number) => number, caps: 
       if (x < g.box[0] || x > g.box[2] || y < g.box[1] || y > g.box[3] || !inCapRegion(g, x, y, gapM)) continue;
       const z = zAt(g, x, y);
       if (r <= z) return r;
+      // A sloped level (the level model's lower section, `grad`) is held on its own long profile: no taper over it.
+      // A held level (FloorCap.held) stays on its own long profile: no taper over it.
+      if (heldAt(g, x, y)) return z;
       return Math.min(r, ceilingIn(g, relief, x, y, grade, reach, r, z));
     }
     return r;

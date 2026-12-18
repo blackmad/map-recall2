@@ -144,3 +144,29 @@ export function bridgeChain(w: W, all: readonly W[], sameLevel: boolean): Vec2[]
   }
   return line;
 }
+
+/** Stations every metre along a line with their distance along it. */
+export function walk(line: readonly Vec2[]): { p: Vec2; s: number }[] {
+  const out: { p: Vec2; s: number }[] = [];
+  let s0 = 0;
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1], b = line[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l));
+    for (let k = i === 1 ? 0 : 1; k <= n; k++) out.push({ p: [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n], s: s0 + l * k / n });
+    s0 += l;
+  }
+  return out;
+}
+
+/** The distance along `line` of the station nearest `p`. */
+export const sAlong = (st: { p: Vec2; s: number }[], p: Vec2) => st.reduce((b, q) => (Math.hypot(q.p[0] - p[0], q.p[1] - p[1]) < Math.hypot(b.p[0] - p[0], b.p[1] - p[1]) ? q : b)).s;
+
+/** A band `w` either side of a polyline (offset left out, right back), as a polygon-clipping ring. */
+export function band(pts: readonly Vec2[], w: number): Vec2[] {
+  const left: Vec2[] = [], right: Vec2[] = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l;
+    left.push([pts[i][0] + nx * w, pts[i][1] + ny * w]); right.push([pts[i][0] - nx * w, pts[i][1] - ny * w]);
+  }
+  return [...left, ...right.reverse(), left[0]];
+}

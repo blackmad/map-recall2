@@ -29,7 +29,7 @@ export const framePath = (raw: string, id: string, side: string, device: Device,
 /** HUD off (whats-new-pair.spec.ts): only the 3D view; the first-person bars go with `bikeHud=0`. Facades are not waited for (the phone never finishes them). */
 const HIDE_HUD = 'body > *:not(#vector-map) { visibility: hidden !important; } .maplibregl-control-container { display: none !important; }';
 
-async function openPage(browser: Browser, side: Side, device: Device, first: { at: [number, number]; heading: number }, opts: ShotOptions): Promise<Page> {
+export async function openPage(browser: Browser, side: Side, device: Device, first: { at: [number, number]; heading: number }, opts: ShotOptions): Promise<Page> {
   const ctx = await browser.newContext(device === 'phone' ? { viewport: VIEWPORT.phone, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: VIEWPORT.desktop });
   const page = await ctx.newPage();
   await page.addInitScript(() => { let s = 0x5eed1234; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }; });
@@ -45,7 +45,7 @@ async function openPage(browser: Browser, side: Side, device: Device, first: { a
   return page;
 }
 
-async function teleport(page: Page, at: [number, number], heading: number): Promise<void> {
+export async function teleport(page: Page, at: [number, number], heading: number): Promise<void> {
   await page.evaluate(({ lng, lat, heading }) => {
     const g = (window as any).canalRecallGame, l = g.osmLoader, ppm = (0, eval)('PIXELS_PER_METER') as number, b = (heading * Math.PI) / 180;
     g.player.x = l._lastOffsetX + (lng - l._lastCenterLng) * 111320 * Math.cos((l._lastCenterLat * Math.PI) / 180) * ppm;
@@ -73,7 +73,7 @@ async function releaseAir(page: Page): Promise<void> {
 }
 
 /** Until the ground cells are in and the world says settled twice running, and at least minWaitMs since the pose. */
-async function settle(page: Page, since: number, minWaitMs: number, held: boolean): Promise<{ settled: boolean; waitedMs: number }> {
+export async function settle(page: Page, since: number, minWaitMs: number, held: boolean): Promise<{ settled: boolean; waitedMs: number }> {
   let prev = '', stable = 0, settled = false;
   while (Date.now() - since < 120_000) {
     const now = await page.evaluate(held => {

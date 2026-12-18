@@ -1,0 +1,18 @@
+{
+ "pair": "t5-random-edge-a",
+ "sheet": "artifacts/ground-sheet/tears-blind",
+ "n": 5,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "sidewalk kerbs and the green strip edge look the same",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "2210df33b7c15fad3060dfdabf313fc7bb784d9c",
+   "after": "34503fec3fb70e94c34e39ebd3a91e263a84edbd"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/tears-answer-1.txt"
+}
