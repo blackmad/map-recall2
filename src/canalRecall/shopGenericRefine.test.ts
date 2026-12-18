@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { goodsTailTemplate, tagsForOvertureCategory } from './shopGenericRefine.ts';
+import { routeTags } from './shopCategoryTable.ts';
+
+test('long-tail OSM shop values leave the generic goods front', () => {
+  assert.equal(goodsTailTemplate({ shop: 'trade', name: 'Gebr Eveleens' }), 'hardware');
+  assert.equal(goodsTailTemplate({ shop: 'kiosk' }), 'tobacco');
+  assert.equal(goodsTailTemplate({ shop: 'fabric', name: 'Pure Silk' }), 'tailor');
+  assert.equal(goodsTailTemplate({ shop: 'clothes;second_hand' }), 'secondHand');
+  assert.equal(goodsTailTemplate({ name: 'Sensi Seeds' }), 'smartshop');
+  assert.equal(goodsTailTemplate({ name: 'Tuincentrum' }), 'florist');
+  assert.equal(goodsTailTemplate({ shop: 'yes', name: 'Ziggo' }), null);
+});
+
+test('Overture categories route through the one rule table', () => {
+  const tpl = (cat: string, name = '') => { const t = tagsForOvertureCategory(cat, name); return t && routeTags(t, { trades: true, kinds2: true }).template; };
+  assert.equal(tpl('womens_clothing_store'), 'boutique');
+  assert.equal(tpl('hair_salon'), 'hairdresser');
+  assert.equal(tpl('nail_salon'), 'beautySalon');
+  assert.equal(tpl('jewelry_store'), 'jeweller');
+  assert.equal(tpl('real_estate_agent'), 'estateAgent');
+  assert.equal(tpl('ethiopian_restaurant'), 'eatery');
+  assert.equal(tagsForOvertureCategory('information_technology_company'), null);
+});

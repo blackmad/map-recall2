@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Fewer mystery furniture shops",
+      "text": "Shops whose trade the map did not know all drew the same furniture showroom, 940 of them. Business listings now give 461 of those their real trade: 53 clothing boutiques, 63 hair and beauty salons, 25 hardware stores, florists, jewellers, tattoo studios, restaurants and more. The roughly 480 that are still unknown show a plain neighbourhood shop with mixed goods instead of a sofa. Turkish bakeries now stack simit, the sesame bread rings, in their windows, and the sports shop window is full of kit: a rail of club shirts, two mannequins in running gear and a bench of trainers.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-generic-shops-before.jpg",
+          "alt": "Before: the unknown shop as a furniture showroom, a Turkish bakery with plain loaves, a sparse sports shop",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-generic-shops-after.jpg",
+          "alt": "After: a plain mixed-goods shop, simit in the Turkish bakery window, a sports shop with shirts and mannequins",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "No more flat painted shopfronts",
       "text": "Shops that were only painted onto a wall, flat glass with a printed sheen and a coloured awning, now get real 3D fronts with a door, a sign board and a room you can see into. About 400 ordinary buildings changed, and the hand-drawn storefronts such as Café Luxembourg on the Spui now show a lit room behind their windows instead of blue glass. Twenty more custom buildings, among them the Raadhuisstraat galerij, Geldersekade, Prins Hendrikkade and the Surinamestraat row, opened their dead shop windows so today's shops move in. Another 24 custom buildings followed overnight, from the Vomar on Kinkerstraat to the Headshop on the Kloveniersburgwal, and shop windows raised above the pavement now draw their shop too. On the P.C. Hooftstraat, 17 painted brand displays for shops that have since moved out now show today's tenant, such as Jimmy Choo where Fendi used to be; brands that are still there keep their own front. Monumental shopfronts keep their own architecture. Turn it off with ?paintedShops=0 and ?specRooms=0.",
       "images": [

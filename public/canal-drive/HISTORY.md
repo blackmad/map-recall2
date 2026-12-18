@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## The generic goods front broken down (2026-12-18)
+
+David (12-18): "we probably don't have 940 furniture stores in AMS". famGoods, drawn as a furniture showroom, stood on
+940 rows: 741 BAG winkel units with no OSM business (`shopSpan.ts fillTemplate`) and 199 OSM shops whose tag no
+template claimed (shop=trade, kiosk, fabric, growshop ...). `src/canalRecall/shopGenericRefine.ts` maps an Overture
+Places category to OSM-style tags (so `routeTags` stays the one rule table) and gives the OSM long tail existing
+templates; `scripts/retail-ground/build-generic-refine.ts` adds to the extract's `refine` map only for rows drawing
+famGoods (staged receipts: `data/retail-ground/generic-refine.json`). Fill rows take the Overture place within 6 m whose
+nearest row is that row (confidence >= 0.5, not closed). 461 rows refined (330 Overture, 97 OSM tags, 34 by name);
+the gallery's famGoods count 940 -> 483. The remaining unknowns get their own plain mixed-goods room (no sofa, no
+WONEN blade) and are labelled "Shop, trade unknown" in the gallery. Not done: no sign names from Overture (the fill
+rows still letter nothing; the names are stale often enough to want a second source), and world cells were not
+recompiled (a stamped feature only re-reads `refine` where a trade or full name exists, as with earlier refine rounds).
+Turkish bakeries draw simit (rings on shelves and pegs, börek on the counter); the sports room got a shirt rail,
+two mannequins, a trainer bench and a poster.
+
 ## No flat storefronts, round 2: raised sills, 24 more models, PC Hooftstraat (2026-12-18)
 
 - **Raised-sill bays**: two causes. `retailFront.frontTris` clamped short storeys but its door head assumed the full
