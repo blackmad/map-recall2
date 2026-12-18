@@ -117,13 +117,34 @@ test('game.levelsHeld: the streetsUnder levels stay in the record, out of the ru
   assert.equal(held.heights.streetsUnder?.length, 1, 'the record keeps its data');
   assert.match(validateRecord(record({ game: { levelsHeld: 'x' } })).join(), /levelsHeld/, 'nothing to hold');
   assert.match(validateRecord(record({ heights: { ...base.heights, streetsUnder: [su] }, game: { levelsHeld: ' ' } })).join(), /levelsHeld/, 'no reason');
-  // The four held hand records: the runtime has no levels for them, their files keep them.
-  const ids = ['jan-van-galenstraat-ring-rail', 'robert-fruinlaan-ring-rail', 'a10-coen-junction-over-rail', 'solitudolaan-rail'];
+  // The three held hand records (Jan van Galenstraat's levels are back, flat: the test below): the runtime has no
+  // levels for them, their files keep them.
+  const ids = ['robert-fruinlaan-ring-rail', 'a10-coen-junction-over-rail', 'solitudolaan-rail'];
   for (const id of ids) {
     const a = AUTHORED.find(r => r.id === id)!, c = CROSSINGS.find(r => r.id === id)!;
     assert.ok(a.game?.levelsHeld && a.heights.streetsUnder?.length, `${id}: held in the register`);
     assert.ok(!c.heights.streetsUnder, `${id}: no levels in the runtime`);
   }
+});
+
+test('game.levelsFlat: the floor caps lay the whole region at the lowest level, the levels stay in the runtime (lane viaduct-levels 2026-12-18)', () => {
+  const base = record();
+  const sq: LngLat[] = [[4.9, 52.37], [4.9001, 52.37], [4.9001, 52.3701], [4.9, 52.3701]];
+  const su = [{ ring: sq, nap: -0.3, source: 'BGT wegdeel G0363.x' }, { ring: sq, nap: 0.4, source: 'BGT wegdeel G0363.y' }];
+  const flat = record({ heights: { ...base.heights, streetsUnder: su }, game: { levelsFlat: 'david-2026-12-18 level steps smoothed' } });
+  assert.deepEqual(validateRecord(flat), []);
+  const rt = runtimeOf([flat]).records[0];
+  assert.deepEqual(rt.heights.streetsUnder?.map(x => x.nap), [-0.3, 0.4], 'the levels stay in the runtime');
+  const project = (p: LngLat): Vec2 => [p[0] * 1e5, p[1] * 1e5];
+  const [cap] = floorCaps([rt], project);
+  assert.equal(cap.levels, undefined, 'no level polygons: no steps');
+  assert.equal(cap.streetNAP, Math.min(base.heights.streetUnder ?? Infinity, -0.3), 'the lowest level');
+  const [plain] = floorCaps(runtimeOf([record({ heights: { ...base.heights, streetsUnder: su } })]).records, project);
+  assert.equal(plain.levels?.length, 2, 'without it each polygon at its own level');
+  assert.match(validateRecord(record({ game: { levelsFlat: 'x' } })).join(), /levelsFlat/, 'nothing to flatten');
+  assert.match(validateRecord(record({ heights: { ...base.heights, streetsUnder: su }, game: { levelsFlat: 'x', levelsHeld: 'y' } })).join(), /levelsFlat/, 'not both');
+  const jvg = CROSSINGS.find(r => r.id === 'jan-van-galenstraat-ring-rail')!;
+  assert.ok(jvg.game?.levelsFlat && jvg.heights.streetsUnder?.length && !jvg.game.levelsHeld, 'Jan van Galenstraat: levels back, flat');
 });
 
 test('mergeStreetsUnder: touching entries within 0.1 m merge (area-weighted); apart, higher or holed ones stay', () => {

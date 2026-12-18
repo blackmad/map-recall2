@@ -6,13 +6,21 @@
       "name": "OBA Waterlandplein NNW 1st-floor library band (336°)",
       "bearing": 336,
       "photo": "artifacts/landmark-briefs/oba-waterlandplein/w01-336.jpg",
-      "alongM": [0.0, 80.84],
-      "heightM": [4.0, 7.6],
-      "rows": [12],
-      "columns": 12,
+      "alongM": [
+        0.0,
+        80.84
+      ],
+      "heightM": [
+        4.0,
+        7.6
+      ],
+      "rows": [
+        11
+      ],
+      "columns": 11,
       "symmetric": true,
       "gables": 0,
-      "note": "Twelve symmetrical wide 1st-floor glazed library & health-centre bays along the 80.8 m NNW Waterlandplein podium facade."
+      "note": "Counted on w01-336 (2026-12-17, lane lowpoly-libs-b): the first floor of the 80.8 m Waterlandplein podium front runs as 11 groups of four framed lights between brick piers (the right-most group, behind the trees, has three visible)."
     }
   ]
 }

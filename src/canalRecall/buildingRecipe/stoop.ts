@@ -68,7 +68,7 @@ export const STOOP = {
 const num = (v: unknown, lo: number, hi: number) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi;
 
 /** Intent-level problems with `stoop` on one front (geometry against the fitted front is `planStoop`'s). */
-export function stoopProblems(s: unknown, front: {basement: string; doorBay: number | null; shopfront?: {residentialDoor?: unknown}; groundFront?: unknown}, at: string): string[] {
+export function stoopProblems(s: unknown, front: {basement: string; doorBay: number | null; shopfront?: {residentialDoor?: unknown}; retailSlot?: true | {residentialDoor?: unknown}; groundFront?: unknown}, at: string): string[] {
   const a = `${at}.stoop`;
   if (!s || typeof s !== 'object' || Array.isArray(s) || Object.keys(s).some(k => !KEYS.includes(k))) return [`${a}: {${KEYS.map(k => k + '?').join(', ')}}`];
   const o = s as Record<string, unknown>, p: string[] = [];
@@ -89,7 +89,8 @@ export function stoopProblems(s: unknown, front: {basement: string; doorBay: num
   if (o.zone !== undefined && !num(o.zone, 0.6, 8)) p.push(`${a}.zone: 0.6..8 m`);
   if (num(o.widthM, 0.6, 2.4) && o.landing && typeof o.landing === 'object' && o.flight !== undefined && o.flight !== 'front' && (o.widthM as number) > ((o.landing as {depth: number}).depth ?? 0) + 1e-6) p.push(`${a}.widthM: a side flight stands beside its landing, no wider than the landing is deep`);
   if (front.basement !== 'stoop' && front.basement !== 'stoop-and-windows') p.push(`${a}: needs basement "stoop" or "stoop-and-windows" (a raised door)`);
-  if (front.doorBay === null && !front.shopfront?.residentialDoor) p.push(`${a}: needs a door (doorBay or a shop's residentialDoor)`);
+  const slotRd = typeof front.retailSlot === 'object' ? front.retailSlot?.residentialDoor : undefined;
+  if (front.doorBay === null && !front.shopfront?.residentialDoor && !slotRd) p.push(`${a}: needs a door (doorBay or a shop's residentialDoor)`);
   if (front.groundFront !== undefined) p.push(`${a}: a groundFront draws its own doors`);
   return p;
 }

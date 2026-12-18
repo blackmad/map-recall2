@@ -1,5 +1,6 @@
 // Lane retail-real-20261115: the retail layers stay under the byte limit, the flag off is round n, goods tiles bound
 // the triangle cost, and chains resolve from tags. `node --import tsx --test src/canalRecall/retailPages.test.ts`
+import { chainFrontKey, chainFrontStyle } from './retailChainFront.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, retailPageCount, retailRealEnabled } from './retailPages.js';
@@ -49,7 +50,9 @@ test('goods tiles: about one per 1.15 m of pane, alternate tiles mirrored; a goo
       if (shopPropsFor(t) || ['bike', 'greengrocer', 'florist', 'hairdresser', 'tobacco', 'febo', 'smartshop', 'brownBar', 'redLight'].includes(t)) continue;
       const tris = retailFrontTris({ template: t, seed: 'x', word: 'VERHAGEN', letters: 99, interior: { layer: 7, rect }, goods: 300, goods2: 300 }, e, 0.3, 6.3, 0, 3.6);
       // Round t: postcard stands (racks) are props, default since their blind: within 220.
-      assert.ok(tris.length <= (TEMPLATE_LOOKS[t].pavement === 'racks' ? 160 + 2 * PROP_COST.postcardSpinner : TEMPLATE_LOOKS[t].pavement === 'promo' ? 220 : 160), `${t}: ${tris.length} tris`);
+      // Lane retail-bays-e: a chain front's window vinyl (retailChainFront.ts) is one quad a piece, on top.
+      const vinyl = 2 * (chainFrontStyle(chainFrontKey({ template: t }))?.vinyl.length ?? 0);
+      assert.ok(tris.length <= (TEMPLATE_LOOKS[t].pavement === 'racks' ? 160 + 2 * PROP_COST.postcardSpinner : TEMPLATE_LOOKS[t].pavement === 'promo' ? 220 : 160) + vinyl, `${t}: ${tris.length} tris`);
       if (TEMPLATE_LOOKS[t].goods) assert.ok(tris.some(tri => (tri.layer ?? 0) >= 300), `${t}: goods tiles drawn`);
     }
   } finally { delete g.__canalRecallRetailReal; }

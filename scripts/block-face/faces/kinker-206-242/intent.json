@@ -37,19 +37,8 @@
      "evidence": "strip 2024-12-11: wall-colour sampler on the review sheet: photo median #1c211e; palette-from-strip.ts classes the black paint as glass and reports #575f57"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#1f2021",
-      "fascia": true,
-      "name": "Sun City",
-      "sign": {
-       "text": "Sun City",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#1f2021"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#1f2021",
       "evidence": "strip.jpg pand 1: black pui, \"SUN CITY\" in white over the window; OSM shop=beauty Sun City"
      }
     }
@@ -94,16 +83,8 @@
      "evidence": "strip 2024-12-11: wall-colour sampler on the review sheet: photo median #2c322f; palette-from-strip.ts classes the black paint as glass and reports #585f5a"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2c30",
-      "fascia": false,
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
-      "awning": {
-       "style": "fabric-dutch",
-       "colour": "#d6d8d5"
-      },
+     "retailSlot": {
+      "paint": "#2a2c30",
       "evidence": "strip.jpg pand 2: under the curved white-and-blue canopy; a long curved white canopy with a blue stripe runs over 240-234 at the first-floor sills"
      }
     }
@@ -142,17 +123,8 @@
      "evidence": "strip 2024-12-11: painted dark brown (the brick slot clamps lightness at 0.30 and rendered #504535); wall-colour sampler on the review sheet: photo median #282218 (near-black brown); palette-from-strip.ts classes the dark wall as glass and reports #757a72"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2c30",
-      "fascia": false,
-      "name": "Asian King",
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
-      "awning": {
-       "style": "fabric-dutch",
-       "colour": "#d6d8d5"
-      },
+     "retailSlot": {
+      "paint": "#2a2c30",
       "evidence": "strip.jpg pand 3: under the shared canopy; OSM amenity=fast_food Asian King"
      }
     }
@@ -198,17 +170,8 @@
      "evidence": "palette-from-strip.ts --face=kinker-206-242: wall median #5a4e41 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2c30",
-      "fascia": false,
-      "name": "American Nails",
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
-      "awning": {
-       "style": "fabric-dutch",
-       "colour": "#d6d8d5"
-      },
+     "retailSlot": {
+      "paint": "#2a2c30",
       "evidence": "strip.jpg pand 4: under the shared canopy; OSM shop=beauty American Nails"
      }
     }
@@ -253,16 +216,8 @@
      "evidence": "palette-from-strip.ts --face=kinker-206-242: wall median #574333 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2c30",
-      "fascia": false,
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
-      "awning": {
-       "style": "fabric-dutch",
-       "colour": "#d6d8d5"
-      },
+     "retailSlot": {
+      "paint": "#2a2c30",
       "evidence": "strip.jpg pand 5: end of the shared canopy, \"FOOD DEALS\" posters in the window"
      }
     }
@@ -304,13 +259,8 @@
      "bays": 2
     },
     "ground": {
-     "shopfront": {
-      "colour": "#25467e",
-      "fascia": false,
-      "name": "Monopoly",
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#25467e",
       "awning": {
        "style": "rigid",
        "colour": "#c9cbc8"
@@ -362,13 +312,8 @@
      "bays": 2
     },
     "ground": {
-     "shopfront": {
-      "colour": "#25467e",
-      "fascia": false,
-      "name": "Cartagena",
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#25467e",
       "awning": {
        "style": "rigid",
        "colour": "#c9cbc8"
@@ -420,17 +365,12 @@
      "bays": 2
     },
     "ground": {
-     "shopfront": {
-      "colour": "#ece6d6",
-      "fascia": false,
-      "name": "\u00f4 mai caf\u00e9",
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#ece6d6",
       "residentialDoor": {
        "side": "right",
        "colour": "#ece6d6"
       },
-      "glazing": "transom",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 8: cream timber pui with a transom row; no legible name; OSM amenity=restaurant \"\u00f4 mai caf\u00e9\""
      }
     }
@@ -481,38 +421,24 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#4a2a20",
-        "fascia": false,
-        "name": "Fat Phill's",
-        "sign": {
-         "text": "Fat Phill's",
-         "textColour": "white",
-         "mount": "wall"
-        },
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "#4a2a20",
         "residentialDoor": {
          "side": "left",
          "colour": "#4a2a20"
         },
-        "glazing": "transom",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 9 left module: dark red-brown timber front with a transom row, white neon script \"Fat Phill's\"; no OSM node"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#4a2a20",
-        "fascia": false,
-        "entrance": "left",
+       "retailSlot": {
+        "paint": "#4a2a20",
         "residentialDoor": {
          "side": "right",
          "colour": "#4a2a20"
         },
-        "glazing": "transom",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 9 right module: the same timber front"
        }
       }
@@ -576,23 +502,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#ebe4d2",
-      "fascia": false,
-      "name": "Action",
-      "sign": {
-       "text": "Action",
-       "textColour": "#1d3b8c",
-       "mount": "wall",
-       "span": 0.5
-      },
-      "entrance": "none",
+     "retailSlot": {
+      "paint": "#ebe4d2",
       "residentialDoor": {
        "side": "right",
        "colour": "#8f9ea8"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 10: cream pui, small \"ACTION\" sign, graffiti shutter; OSM node 2452226921 (in 212-216) shop=variety_store; one cream-painted shop front with pilasters runs under 222-212 (Action, Etos)"
      }
     }
@@ -659,12 +574,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#ebe4d2",
-      "fascia": false,
-      "entrance": "none",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#ebe4d2",
       "evidence": "strip.jpg pand 11: cream pui of the Action store; one cream-painted shop front with pilasters runs under 222-212 (Action, Etos)"
      }
     }
@@ -724,12 +635,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#ebe4d2",
-      "fascia": false,
-      "entrance": "none",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#ebe4d2",
       "evidence": "strip.jpg pand 12: cream pui of the Action store; one cream-painted shop front with pilasters runs under 222-212 (Action, Etos)"
      }
     }
@@ -794,19 +701,8 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#ebe4d2",
-        "fascia": true,
-        "name": "Action",
-        "sign": {
-         "text": "Action",
-         "textColour": "#1d3b8c",
-         "mount": "fascia",
-         "background": "#f4f2ec"
-        },
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#ebe4d2",
         "evidence": "strip.jpg pand 13 left module (216): \"ACTION\" fascia over the store entrance"
        }
       }
@@ -824,16 +720,12 @@
        "windowSurround": "sill"
       },
       "ground": {
-       "shopfront": {
-        "colour": "#ebe4d2",
-        "fascia": false,
-        "entrance": "none",
+       "retailSlot": {
+        "paint": "#ebe4d2",
         "residentialDoor": {
          "side": "right",
          "colour": "#8f9ea8"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 13 middle module (214): cream pui, a grey house door"
        }
       }
@@ -851,12 +743,8 @@
        "windowSurround": "sill"
       },
       "ground": {
-       "shopfront": {
-        "colour": "#ebe4d2",
-        "fascia": false,
-        "entrance": "none",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#ebe4d2",
         "evidence": "strip.jpg pand 13 right module (212): cream pui display window"
        }
       }
@@ -924,35 +812,20 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#ebe4d2",
-        "fascia": false,
-        "name": "Etos",
-        "sign": {
-         "text": "Etos",
-         "textColour": "#1f1f1f",
-         "mount": "wall",
-         "span": 0.5
-        },
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#ebe4d2",
         "evidence": "strip.jpg pand 14 left module: script \"Etos\" over the cream pui; OSM node 2452226913 shop=chemist (mapped in 212-216)"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#ebe4d2",
-        "fascia": false,
-        "entrance": "none",
+       "retailSlot": {
+        "paint": "#ebe4d2",
         "residentialDoor": {
          "side": "left",
          "colour": "#8f9ea8"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 14 right module: cream pui, grey house door"
        }
       }
@@ -1008,23 +881,8 @@
      "bays": 3
     },
     "ground": {
-     "shopfront": {
-      "colour": "#1d1c1c",
-      "fascia": true,
-      "name": "Tex & Leder",
-      "sign": {
-       "text": "Tex & Leder",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#1d1c1c"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
-      "awning": {
-       "style": "fabric-straight",
-       "colour": "#3a3a38"
-      },
+     "retailSlot": {
+      "paint": "#1d1c1c",
       "evidence": "strip.jpg pand 15: black front and awning, \"Tex & Leder\" lettered; OSM shop=clothes Tex Leder"
      }
     }

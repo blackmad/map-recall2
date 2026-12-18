@@ -41,12 +41,8 @@
       "bandLines": ["sill", "head"],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#5c2020",
-       "fascia": true,
-       "fasciaColour": "#5c2020",
-       "awning": {"style": "fabric-straight", "colour": "#7a2424"},
-       "sign": {"text": "BROODJE MOKUM", "textColour": "#f0ece2", "mount": "awning"}
+      "retailSlot": {
+       "paint": "#5c2020"
       }
      }
     ],
@@ -107,12 +103,8 @@
       "dormerBody": "stone",
       "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 1.0},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd6c4",
-       "fascia": true,
-       "fasciaColour": "#dcd6c4",
-       "awning": {"style": "fabric-straight", "colour": "#243b68"},
-       "sign": {"text": "KESSENS", "textColour": "#262420"}
+      "retailSlot": {
+       "paint": "#dcd6c4"
       }
      }
     ],
@@ -171,11 +163,8 @@
       "balconies": {"storeys": [3, 4], "bays": [2, 3, 4], "style": "guard"},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2a2b28",
-       "fascia": true,
-       "fasciaColour": "#2a2b28",
-       "sign": {"text": "DONG SON", "textColour": "#e6e2d8", "align": "left"}
+      "retailSlot": {
+       "paint": "#2a2b28"
       }
      }
     ],
@@ -236,11 +225,8 @@
       "dormerBody": "brick",
       "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 1.0},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242624",
-       "fascia": true,
-       "fasciaColour": "#e4e0d4",
-       "awning": {"style": "fabric-straight", "colour": "#7a2020"}
+      "retailSlot": {
+       "paint": "#242624"
       }
      }
     ],
@@ -299,10 +285,8 @@
       "dormerBody": "stone",
       "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 1.0},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#202220",
-       "fascia": true,
-       "fasciaColour": "#202220"
+      "retailSlot": {
+       "paint": "#202220"
       }
      }
     ],
@@ -362,11 +346,8 @@
       "dormerAt": [{"from": 0.3, "to": 0.7}],
       "dormerWindow": {"light": 1.2, "apron": 0.2, "tall": 1.2},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#202226",
-       "fascia": true,
-       "fasciaColour": "#202226",
-       "sign": {"text": "BLOKKER", "textColour": "#e6e8ec"}
+      "retailSlot": {
+       "paint": "#202226"
       }
      }
     ],
@@ -427,10 +408,8 @@
       "dormerBody": "stone",
       "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 1.0},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8cc",
-       "fascia": true,
-       "fasciaColour": "#dcd8cc"
+      "retailSlot": {
+       "paint": "#dcd8cc"
       }
      }
     ],
@@ -488,12 +467,8 @@
       "dormerBody": "stone",
       "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 1.0},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242220",
-       "fascia": true,
-       "fasciaColour": "#242220",
-       "awning": {"style": "fabric-straight", "colour": "#942420"},
-       "sign": {"text": "OUDE WESTER", "textColour": "#f0ece2", "mount": "awning"},
+      "retailSlot": {
+       "paint": "#242220",
        "residentialDoor": {"side": "left", "colour": "#1c1e1c"}
       }
      }

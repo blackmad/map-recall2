@@ -142,6 +142,10 @@ import {buildGerardDouSynagogue} from './gerard-dou-synagogue-builder';
 import {buildKeizersgrachtkerk} from './keizersgrachtkerk-builder';
 import {buildHouseboatMuseum} from './houseboat-museum-builder';
 import {isIconicHouseboat,buildIconicHouseboat} from './iconic-houseboats-builder';
+import {buildVocAmsterdam} from './voc-amsterdam-builder';
+import {buildPollux} from './pollux-builder';
+import {buildDeCeuvel} from './de-ceuvel-builder';
+import {buildBunkerstationSlurink} from './bunkerstation-slurink-builder';
 import {buildPatheDeMunt} from './pathe-de-munt-builder';
 import {buildTheoThijssenMuseum} from './theo-thijssen-museum-builder';
 import {buildTortureMuseum} from './torture-museum-builder';
@@ -452,6 +456,11 @@ import {buildMoulinRougeAmsterdam} from './moulin-rouge-amsterdam-builder';
 import {buildBelle} from './belle-builder';
 import {buildEroticMuseum} from './erotic-museum-builder';
 import {buildCondomerie} from './condomerie-builder';
+import {buildDijkmanMuziek} from './dijkman-muziek-builder';
+import {buildSoundgarden} from './soundgarden-builder';
+import {buildNieuweWaalseKerk} from './nieuwe-waalse-kerk-builder';
+import {buildOlvgWest} from './olvg-west-builder';
+import {buildFoodCenterGate} from './food-center-gate-builder';
 import {buildRedLightSecrets} from './red-light-secrets-builder';
 import {buildBananaBar} from './banana-bar-builder';
 import {buildBulldogFirst} from './bulldog-first-builder';
@@ -704,6 +713,8 @@ import {buildKinkerstraat382} from './kinkerstraat-382-builder';
 import {buildKinkerstraat386_392} from './kinkerstraat-386-392-builder';
 import {buildKinkerstraat1_29} from './kinkerstraat-1-29-builder';
 import {buildKinkerstraat2_30} from './kinkerstraat-2-30-builder';
+import {takeRetailBays} from './hand-block-kit';
+import {writeRetailBaySidecar} from './retail-bay-sidecar';
 import {buildKinkerstraat56_84} from './kinkerstraat-56-84-builder';
 import {buildKinkerstraat86_110} from './kinkerstraat-86-110-builder';
 import {buildKinkerstraat112_116} from './kinkerstraat-112-116-builder';
@@ -822,7 +833,15 @@ const out=path.resolve('public/canal-drive/models');
 const palette={brick:'#9a5240',stone:'#cfc2a6',sandstone:'#a09580',slate:'#4a525d',white:'#efe9db',gold:'#d9b24c',glass:'#527787',dark:'#303b43',frame:'#9daaa8',red:'#ac624e',blue:'#3f5f9a',pink:'#be9295',bronze:'#3d5148',copper:'#43888b',green:'#718b58',ochre:'#9f825c',concrete:'#d4d5d0',greyBrick:'#7d7871',
  // Light frit glass of the IJ bus-station canopy (centraal-complex-builder.ts): median of its sunlit north half on the PDOK 2023
  // orthophoto (#939696 to #747b82) and of its underside in panorama recording_2025-06-17_09-10-34_02640 (#5e6c69). Used by no other model.
- canopyGlass:'#86908f'};
+ canopyGlass:'#86908f',
+ // Builder-tagged tenant glass (lane retail-bays-d, 2026-12-17): drawn exactly as `glass` (its hex, or the spec's glass override) and
+ // slotted `glass`, plus `canalhouseSurface: 'shop'` so scripts/retail-fit/extract-glb-apertures.ts takes it for aperture mode. Named
+ // glass* so the opening audits (geometryAudit OPENING_MATERIAL, /^glass/) read it as glazing. Unused, every export is unchanged.
+ glassShop:'#527787',
+ // An open retail bay's lining (hand-block-kit retailBay(), live retail plan 2026-12-17): drawn exactly as `slate` (matt dark grey) and
+ // tagged `canalhouseSurface: 'void'` like a block-face retail slot's lining, so audit:glb reads a street ray into the bay as
+ // closed (glbQuality retailBay) and the LOD and kit-dress passes know the void. Not `dark`: the openings gate reads that as glazing.
+ voidLining:'#4a525d'};
 type Colour=keyof typeof palette;
 let parts: {g:T.BufferGeometry,c:Colour,hex?:string,unlit?:boolean,label?:boolean}[]=[];
 /** Native decal geometry is already transformed by its builder; do not translate it again. */
@@ -994,7 +1013,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  doc.getRoot().setDefaultScene(scene);
  const groups=new Map<string,{colour:Colour;hex:string;unlit:boolean;precise:boolean;label:boolean;geometries:T.BufferGeometry[]}>();
  for(const part of parts){
-  const hex=part.hex??spec.materialOverrides?.[part.c]??(id==='keith-haring-mural'&&part.c==='brick'?'#564840':palette[part.c]),unlit=!!part.unlit,label=!!part.label;
+  const hex=part.hex??spec.materialOverrides?.[part.c]??(part.c==='glassShop'?spec.materialOverrides?.glass:undefined)??(id==='keith-haring-mural'&&part.c==='brick'?'#564840':palette[part.c]),unlit=!!part.unlit,label=!!part.label;
   const materialName=label?`sign-label-${part.c}`:part.hex?`decal-${hex.slice(1)}-${unlit?'unlit':'lit'}`:part.c;
   const split=spec.preservePositionPrecision?(unlit?{precise:part.g}:splitGraphicSupportGeometry(part.g,protection)):{ordinary:part.g};
   for(const [precision,g]of Object.entries(split)){
@@ -1020,7 +1039,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   // `measuredOverrides` specs only: a stated wall colour is drawn as stated (material-slot-tags.ts statedOverrideExtras). Without the flag: unchanged.
   else if(!group.label){const tag=slotTagFor(id,name),base=tag?tagExtras(inferredSlotExtras(name,group.hex),tag):inferredSlotExtras(name,group.hex);
    // Reflective glass (glass-finish-tags.ts, `?glassReflect=1`): an extra on tagged materials only.
-   material.setExtras(glassFinishExtras(statedOverrideExtras(base,spec.measuredOverrides&&!name.startsWith('decal-')?spec.materialOverrides?.[name]:undefined,group.hex),glassFinishTagFor(id,name)));}
+   material.setExtras({...glassFinishExtras(statedOverrideExtras(base,spec.measuredOverrides&&!name.startsWith('decal-')?spec.materialOverrides?.[name]:undefined,group.hex),glassFinishTagFor(id,name)),...(name==='glassShop'?{canalhouseSurface:'shop'}:name==='voidLining'?{canalhouseSurface:'void'}:{})});}
   if(id==='conservatorium'&&!name.startsWith('decal-')&&!group.label&&group.colour==='glass')material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,.28]).setAlphaMode('BLEND');
   const opacity=(spec as {materialOpacity?:Record<string,number>}).materialOpacity?.[group.colour];
   if(opacity!==undefined&&id!=='conservatorium'&&!name.startsWith('decal-')&&!group.label)material.setBaseColorFactor([rgb.r,rgb.g,rgb.b,opacity]).setAlphaMode('BLEND');
@@ -1090,6 +1109,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   if(skipReady(id)){skipped.push(id);continue;}
   built.push(id);
   parts=[];
+  // Open retail bays (hand-block-kit retailBay(), live retail plan 2026-12-17): the collector starts empty for each model.
+  takeRetailBays();
   // nearbar-kit's sink is module state: a builder that sets it and returns without setSink(0) (artis-aquarium, american-hotel)
   // sank every later model's slabs in a one-process build (Z1, 2026-10-20: Lloyd Hotel buried 9 -> 34, Vondelkerk overhang 0 -> 6).
   setSink(0);
@@ -1101,6 +1122,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   if(id==='centraal-station'){buildCentraalCuypers(helpers);buildCentraalComplex(helpers);}
   // Replaced 2026-11-14 (venues round 3): measured fronts and the cantilevered Bimhuis on the 3DBAG shell; music() is kept unused.
   else if(id==='muziekgebouw-bimhuis')buildMuziekgebouwBimhuis(0,0,helpers);
+  // OLVG West moved to its 3DBAG shell with the Jan Tooropstraat front and entrance (2026-12-17, feedback 36515e24); hospital() keeps OLVG Oost.
+  else if(id==='olvg-west')buildOlvgWest(0,0,helpers);
   else if(id.startsWith('olvg-'))hospital(id);
   else {
     const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;
@@ -1639,6 +1662,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='belle')buildBelle(w,d,helpers);
     else if(id==='erotic-museum')buildEroticMuseum(w,d,helpers);
     else if(id==='condomerie')buildCondomerie(w,d,helpers);
+    else if(id==='dijkman-muziek')buildDijkmanMuziek(w,d,helpers);
+    else if(id==='soundgarden')buildSoundgarden(w,d,helpers);
+    else if(id==='nieuwe-waalse-kerk')buildNieuweWaalseKerk(w,d,helpers);
+    else if(id==='food-center-gate')buildFoodCenterGate(w,d,helpers);
     else if(id==='red-light-secrets')buildRedLightSecrets(w,d,helpers);
     else if(id==='banana-bar')buildBananaBar(w,d,helpers);
     else if(id==='bulldog-first')buildBulldogFirst(w,d,helpers);
@@ -1923,6 +1950,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='squash-city')buildSquashCity(w,d,helpers);
     else if(id==='da-costakade-49')buildDaCostakade49(w,d,helpers);
     else if(isIconicHouseboat(id))buildIconicHouseboat(id,w,d,helpers);
+    else if(id==='voc-amsterdam')buildVocAmsterdam(w,d,helpers);
+    else if(id==='pollux')buildPollux(w,d,helpers);
+    else if(id==='de-ceuvel')buildDeCeuvel(w,d,helpers);
+    else if(id==='bunkerstation-slurink')buildBunkerstationSlurink(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){
@@ -1930,6 +1961,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     external=true;
   }
   if(external){built.pop();externals.push(id);console.log(id,'no in-driver builder; GLB kept from its own pipeline');continue;}
+  // A builder that cut open retail bays declares them beside its model (scripts/landmarks/<id>-retail-bays.json, read by scripts/retail-bays/build.ts).
+  {const bays=takeRetailBays();if(bays.length)writeRetailBaySidecar(process.cwd(),spec as never,bays,c=>(spec as {materialOverrides?:Record<string,string>}).materialOverrides?.[c]??palette[c as Colour]);}
   // Installed statue reconstructions (installed-figures.ts): the kit figure is swapped for the user-picked TRELLIS.2/TripoSR mesh.
   {const swap=await applyInstalledFigures(id,parts);if(swap)console.log(id,'installed figures',JSON.stringify(swap));}
   // Keep the lod1 and lod2 records (lod2 was dropped here until 2026-11-22: a full rebuild erased 537 lod2 entries);

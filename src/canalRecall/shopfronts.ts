@@ -100,13 +100,16 @@ import { retailFsqOn } from './retailFsq.js';
 import { retiredLabel, shopStaleAllows, shopStaleOn, sureTierOf } from './retailStaleness.js';
 import { shopFillOn, shopSpanOn } from './shopSpan.js';
 import { spanDoorsOn, spanEvenOn } from './spanDoors.js';
-import { shopHostOn } from './groundFloor/synth.js';
+import { hostPuiOn, shopHostOn } from './groundFloor/synth.js';
 import { refinedTemplate } from './shopKinds2.js';
 import { shopTradesOn, tradedTemplate } from './shopTrades.js';
 import { modelFrontOf, modelFrontsOn } from './modelFronts.js';
+import { openBaysOf } from './retailBays/table.js';
+import { retailBaysOn } from './retailBays/flag.js';
 import { chainFrontOnceOn, chainUnitsOn, legacyChainFate, type ChainFate } from './chainFrontOnce.js';
 import { CHAIN_TEMPLATES, RETAIL_TEMPLATES } from './retailTemplates.js';
 import { RETAIL_CHAINS } from './retailChains.js';
+import { paintedShopRow, paintedShopsOn } from './paintedShops.js';
 import { specBeside, specFitOn, type FrontSpecStamp, type UnitRow } from './storefrontSpecFit.js';
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
@@ -140,7 +143,7 @@ export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane re
    *  name (Uncommon a coffeeBar, Sleutelkluis a locksmith); a row's full sign word where the staged one was cut or the
    *  look's fixed word stood in (LUNCHROOM WILHELMINA, MIUZ), lettered on any look. */
   trade?: Record<string, string>; names?: Record<string, string>;
-  /** Lane shop-host-fit (scripts/retail-ground/template-units.ts, groundFloor/units.ts; drawn with `?shopHost=1` only): a pand
+  /** Lane shop-host-fit (scripts/retail-ground/template-units.ts, groundFloor/units.ts; drawn by `shopHost`, default on): a pand
    *  holding several businesses -> one unit each, [template index, lng0, lat0, lng1, lat1, word] on its street wall. */
   units?: Record<string, Array<[number, number, number, number, number, string]>>;
   /** Lane fsq-units-20261212 (template-units.ts): per pand, the indices into `units` an FSQ add at another BAG address unit holds; drawn beside the pand's own row, gone with `?retailFsq=0`. */
@@ -223,17 +226,22 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // Lane ground-floor (`?groundFloor=1`): the pand's ground-floor record, from the extract only the flag's loader installs.
   // Not keyed on `name`: a feature that arrives with its shopTemplate already stamped still takes its record.
   const gf = row && feature.properties.groundFloor === undefined ? groundFloorFor(id) : undefined;
-  // Lane shop-host-fit (`?shopHost=1`): the pand's ground-floor units, each business its own piece of the street wall.
+  // Lane shop-host-fit: the pand's ground-floor units, each business its own piece of the street wall (`shopHost`, default
+  // on: stamped on a pand of several units; `?hostPui=1` stamps every pand's).
   const named = (u: readonly [number, number, number, number, number, string?]) => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : [];
   // Batch 2 (chainFrontOnce.ts chainUnits, `?chainUnits=0` off) + lane fb-shop-extent-20261213 (note f3fd3d12, GSM West):
   // stamp `shopUnits` for any multi-unit pand when `chainUnitsOn()` so the mesher clamps the primary shop to its own unit
   // width instead of flooding the whole multi-bay block, while `chainUnitsBeside` still draws extra fronts only for chains/FSQ.
-  const multiUnit = !beside && name && !span && !shopHostOn() && chainUnitsOn() && row ? fsqOn || (pandUnits?.length ?? 0) > 1 : false;
-  const units = beside && name ? beside.units.flatMap(named) : name && !span && (shopHostOn() || multiUnit) ? pandUnits?.flatMap((u, i) => templates!.templates[u[0]] ? [fsqOn && fsqIdx!.includes(i) ? [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5], 1] as const : [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
+  const multiUnit = !beside && name && !span && !hostPuiOn() && (chainUnitsOn() || shopHostOn()) && row ? fsqOn || (pandUnits?.length ?? 0) > 1 : false;
+  const units = beside && name ? beside.units.flatMap(named) : name && !span && (hostPuiOn() || multiUnit) ? pandUnits?.flatMap((u, i) => templates!.templates[u[0]] ? [fsqOn && fsqIdx!.includes(i) ? [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5], 1] as const : [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
   if (!name && !stamp && !gf) return feature;
   // Lane shop-interiors-20261211 (`?modelFronts=1`, modelFronts.ts): the board's foot where a bespoke model covers the pand.
   const modelFront = name && modelFrontsOn() ? modelFrontOf(id) : undefined;
-  return { ...feature, properties: { ...feature.properties, ...(modelFront !== undefined ? { modelFront } : {}), ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(beside && name ? { shopBesideSpec: 1 } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...((succ || full) && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
+  // Live retail in custom buildings (`?retailBays=1`, retailBays/): the covering model's open bays, and the pand's live
+  // units so each business fills its own stretch of a bay. Stamped whether or not the row was stamped at compile time.
+  const bays = retailBaysOn() ? openBaysOf(id) : [];
+  const bayUnits = bays.length && !units?.length ? templates.units?.[id] : undefined;
+  return { ...feature, properties: { ...feature.properties, ...(bays.length ? { retailBays: bays, ...(bayUnits?.length ? { shopUnits: bayUnits.map(u => [templates!.templates[u[0]], u[1], u[2], u[3], u[4], ...(u[5] ? [u[5]] : [])]) } : {}) } : {}), ...(modelFront !== undefined ? { modelFront } : {}), ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(beside && name ? { shopBesideSpec: 1 } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...((succ || full) && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
 }
 
 /** Install the published extract; null removes it (every building falls back to the old random shops). */
@@ -248,7 +256,17 @@ export function setShopfronts(data: ShopfrontExtract | null): void {
  * holds a café or food shop, the shop window in its fascia colour.
  */
 export function decorateShopfront<T extends GeoFeature>(feature: T): T {
-  return withShopAnchors(decorateShopfrontOnly(feature));
+  return withShopAnchors(withPaintedShop(decorateShopfrontOnly(feature)));
+}
+/**
+ * Lane 2d-f (`?paintedShops=0` off, paintedShops.ts): a shop pand with a painted kind and no template row takes the
+ * template its kind stands for, so it draws a 3D front, not the painted cell. Needs the template extract (the flag's
+ * loader of retailGround); otherwise, or off, the same feature.
+ */
+function withPaintedShop<T extends GeoFeature>(feature: T): T {
+  if (!templates || !paintedShopsOn()) return feature;
+  const p = feature.properties, row = paintedShopRow(p, feature.geometry, !!extract?.chains?.[String(p.id ?? '')]);
+  return row ? { ...feature, properties: { ...p, shopTemplate: row, shopPainted: p.shopKind } } : feature;
 }
 /**
  * Lane shop-band-ground (`?shopRun=1`, shopRun.ts): a pand's ground-floor business points as `shopAnchors`, so the

@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [core, rail, rest, joins]
+        part: [core, rail, rest, joins, ground]
     steps:
       # The landmark-inventory gate dates each model by the commit that first added its GLB, so check:canal needs the
       # history (commits and trees only: blob:none keeps it small). A shallow clone dated every model "today".
@@ -39,7 +39,26 @@ jobs:
       - run: npm ci
       # check:canal includes focused Playwright specs (building-look), so the jobs need a browser too (2026-10-29).
       - run: npx playwright install --with-deps chromium
-      - run: npm run check:canal:${{ matrix.part }}
+      # The gate's result cache (scripts/gate/results.ts) on pull requests only (David, 2026-12-17). Main runs every unit
+      # (--no-cache = 'fresh': still traced, greens stored) and saves the store; a PR restores main's newest store and
+      # skips a unit whose recorded inputs are all unchanged. A tracer miss can only let a PR through: main stays a
+      # full, independent check and catches it on the merge commit.
+      - uses: actions/cache/restore@v4
+        if: github.event_name == 'pull_request'
+        with:
+          path: |
+            .cache/gate/results
+            .cache/check-canal-times.json
+          key: gate-results-${{ matrix.part }}-${{ github.event.pull_request.base.sha }}
+          restore-keys: gate-results-${{ matrix.part }}-
+      - run: npm run check:canal:${{ matrix.part }} -- ${{ github.event_name == 'pull_request' && '--cache=on' || '--no-cache' }}
+      - uses: actions/cache/save@v4
+        if: always() && github.event_name == 'push'
+        with:
+          path: |
+            .cache/gate/results
+            .cache/check-canal-times.json
+          key: gate-results-${{ matrix.part }}-${{ github.sha }}
       # A failed browser spec keeps its trace (trace: 'retain-on-failure'); without this upload it died with the runner,
       # and the photo-look stall (2026-12-12) had to be re-found locally. Open with `npx playwright show-trace`.
       - uses: actions/upload-artifact@v4

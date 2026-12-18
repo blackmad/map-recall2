@@ -63,12 +63,8 @@
       "doorBay": 3,
       "windows": "sash",
       "bands": "both",
-      "shopfront": {
-       "colour": "white",
-       "fascia": true,
-       "name": "Skina",
-       "displayWindows": 1,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "white",
        "bays": [
         0,
         1
@@ -152,12 +148,8 @@
       "doorBay": null,
       "windows": "sash",
       "bands": "both",
-      "shopfront": {
-       "colour": "dark-brown",
-       "fascia": true,
-       "name": "First Vintage Fashion",
-       "displayWindows": 1,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "dark-brown",
        "evidence": "pano 2023-01-12 + OSM node 11381139492"
       },
       "dormerStyle": "pediment"

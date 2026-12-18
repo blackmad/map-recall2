@@ -54,6 +54,8 @@ const DECK_EASE_MAX_M = 6;
  * crown by > 5 cm; lane bridges-elevation 2026-10-13).
  */
 export const DECK_MAX_GRADE = 0.12;
+/** A held deck (DeckProfile.voidHold) drops toward its void end at most this steeply past the tracks (DECK_MAX_GRADE). */
+export const VOID_DROP_GRADE = DECK_MAX_GRADE;
 const BUCKET_M = 25;
 const bucketKey = (bx: number, by: number) => (bx + 1_048_576) * 2_097_152 + (by + 1_048_576);
 
@@ -334,11 +336,33 @@ export class GroundSurface {
   };
 
   /**
+   * The floor of a covered passage (tunnels.ts Cut.cover) under its roof at (x, y), or NaN off every roof (its open
+   * ends and every other cut too). The passage's own surfaces drape on it (lane covered-passages-20261218: the cycle
+   * path through the Gooiseweg's embankment was painted across the roof's top). `reach`: metres past the strip's walls
+   * and the roof's ends that still count (a drape's vertices on the strip's edge).
+   */
+  coverFloor = (x: number, y: number, reach = 0): number => {
+    if (!this.cutBuckets.size) return NaN;
+    const list = this.cutBuckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
+    if (!list) return NaN;
+    let z = NaN;
+    for (const c of list) {
+      if (!c.cover) continue;
+      const [x0, y0, x1, y1] = c.bbox;
+      if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+      const h = locateCut(c, x, y);
+      if (h && h.lateral <= h.left + reach && h.lateral >= -h.right - reach && coveredAt(c, h, reach)) z = z === z ? Math.min(z, h.floor) : h.floor;
+    }
+    return z;
+  };
+
+  /**
    * The riding floor for a rider heading along unit `dir`: cutFloor, and under a cover (Cut.cover) the passage's floor
    * only for a rider heading along it (within 60° of its axis, as a deck's `under` span): one crossing over it stays on
-   * the street on the embankment.
+   * the street on the embankment. `coveredOnly`: only the floor of a covered passage's cut, its open ends too, heading
+   * along it (under a deck: the street over the passage drawn as a way deck reaches past the roof).
    */
-  passageFloor = (x: number, y: number, dir: Vec2): number => {
+  passageFloor = (x: number, y: number, dir: Vec2, coveredOnly = false): number => {
     if (!this.cutBuckets.size) return NaN;
     const list = this.cutBuckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     if (!list) return NaN;
@@ -348,7 +372,7 @@ export class GroundSurface {
       if (x < x0 || x > x1 || y < y0 || y > y1) continue;
       const h = locateCut(c, x, y);
       if (!h || !insideCut(c, h)) continue;
-      if (coveredAt(c, h)) { const t = cutDirAt(c, h); if (Math.abs(t[0] * dir[0] + t[1] * dir[1]) < 0.5) continue; }
+      if (coveredAt(c, h) || (coveredOnly && c.cover)) { const t = cutDirAt(c, h); if (Math.abs(t[0] * dir[0] + t[1] * dir[1]) < 0.5) continue; } else if (coveredOnly) continue;
       z = z === z ? Math.min(z, h.floor) : h.floor;
     }
     return z;
@@ -377,21 +401,38 @@ export class GroundSurface {
   addDeck(measured: DeckProfile, ground: (x: number, y: number) => number = this.ground): DeckSurface {
     const profile: DeckProfile = { ...measured, h: clampDeckGrade(measured.s, measured.h, measured.deck, DECK_MAX_GRADE) };
     const n = profile.x.length;
+    // A void end meeting another piece's (DeckProfile.voidJoinZ): the deck runs to the end station.
+    const joinV: 0 | 1 | null = profile.voidEnds && profile.voidEnds[0] !== profile.voidEnds[1] && profile.voidJoinZ !== undefined ? (profile.voidEnds[0] ? 0 : 1) : null;
+    if (joinV !== null) profile.deck = joinV === 0 ? [profile.s[0], profile.deck[1]] : [profile.deck[0], profile.s[n - 1]];
     const span: [number, number] = [Math.max(profile.s[0], profile.deck[0]), Math.min(profile.s[n - 1], profile.deck[1])];
     const ends: [number, number] = [ground(profile.x[0], profile.y[0]), ground(profile.x[n - 1], profile.y[n - 1])];
-    // An end in the DTM's void under the structure (DeckProfile.voidEnds) takes the other end's level, never lower.
-    const v = profile.voidEnds;
-    if (v && v[0] !== v[1]) { if (v[0]) ends[0] = Math.max(ends[0], ends[1]); else ends[1] = Math.max(ends[1], ends[0]); }
+    // An end in the DTM's void under the structure (DeckProfile.voidEnds) with tracks near it (voidHold): the deck stands
+    // at least at the other end's level up to the hold station, then may drop at VOID_DROP_GRADE toward the void end,
+    // which stays on its ground; the lift goes into the profile's measured heights, so every reader of deckZ sees it.
+    const v = profile.voidEnds, hold = v && v[0] !== v[1] ? profile.voidHold : undefined;
+    if (joinV !== null) ends[joinV] = Math.max(ends[joinV], profile.voidJoinZ!);
+    if (v && hold !== undefined) {
+      const top = v[0] ? ends[1] : ends[0], h = Float64Array.from(profile.h);
+      for (let i = 0; i < n; i++) {
+        const s = profile.s[i], past = v[0] ? hold - s : s - hold, want = top - VOID_DROP_GRADE * Math.max(0, past);
+        h[i] += Math.max(0, want - GroundSurface.deckZ(profile, ends, s));
+      }
+      profile.h = h;
+    }
     const z = new Float64Array(n);
     const easeAt = (s: number) => {
       const p = GroundSurface.at(profile, s), jump = Math.abs(GroundSurface.deckZ(profile, ends, s) - ground(p.x, p.y));
       if (profile.family === 'masonry-arch') return DECK_EASE_M;
       return Math.min(Math.max(DECK_EASE_M, 1.5 * jump / DECK_EASE_MAX_GRADE), DECK_EASE_MAX_M, Math.max(DECK_EASE_M, (span[1] - span[0]) / 2));
     };
-    // An end in the void meets the structure it runs on (another deck, the carriageway beyond), not the void: no long ease down to it.
-    const ease: [number, number] = [v?.[0] && !v[1] ? DECK_EASE_M : easeAt(span[0]), v?.[1] && !v[0] ? DECK_EASE_M : easeAt(span[1])];
+    // The void end's ease stays off the held stretch over the tracks.
+    const ease: [number, number] = [easeAt(span[0]), easeAt(span[1])];
+    if (v && hold !== undefined) { const k = v[0] ? 0 : 1; ease[k] = Math.max(DECK_EASE_M, Math.min(ease[k], Math.abs(hold - span[k]))); }
+    // No ease down to the ground at a joined end: the other piece carries on at the same level.
+    if (joinV !== null) ease[joinV] = 1e-6;
     for (let i = 0; i < n; i++) {
       const s = profile.s[i];
+      if ((joinV === 0 && i === 0) || (joinV === 1 && i === n - 1)) { z[i] = GroundSurface.deckZ(profile, ends, s); continue; }
       if (s <= span[0] || s >= span[1]) { z[i] = ground(profile.x[i], profile.y[i]); continue; }
       const w = GroundSurface.easeWeight(s, span, ease);
       const g = ground(profile.x[i], profile.y[i]);
@@ -562,6 +603,9 @@ export class GroundSurface {
     const list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     // In a tunnel cut's strip the floor, unless a deck crosses over it (a street bridged over a ramp keeps its deck).
     if (this.cutBuckets.size && !(list && this.deckWeight(x, y) > 0)) { const floor = heading ? this.passageFloor(x, y, heading) : this.cutFloor(x, y); if (floor === floor) return floor; }
+    // Under a deck (the street over a covered passage drawn as a way deck: Cornelis Lelylaan, IJdoornlaan) a rider
+    // heading along a covered passage still rides its floor (lane covered-passages 2026-12-18); across, the deck.
+    else if (this.cutBuckets.size && heading) { const floor = this.passageFloor(x, y, heading, true); if (floor === floor) return floor; }
     if (!list) return g;
     let z = g;
     for (const deck of list) {

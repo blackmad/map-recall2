@@ -76,7 +76,10 @@ export interface BlockFaceHouse {
   /** A photograph shows this pand's side return blank (blockFace/returnGrid.ts): `blank` is the citation (image and what it
    *  shows). Absent: a street-facing return takes the painted window grid on its upper storeys. `ground`: the return's
    *  ground storey as a panorama shows it (ReturnGroundStatement); a stated ground wins over the one copied from the front. */
-  returns?: {blank?: string; ground?: ReturnGroundStatement[]; upper?: ReturnUpperStatement[]; wall?: ReturnWallStatement[]};
+  returns?: {blank?: string; ground?: ReturnGroundStatement[]; upper?: ReturnUpperStatement[]; wall?: ReturnWallStatement[];
+    /** Citation: the return's main block reaches the upper storeys though a low wing stands on part of the same flank
+     *  (returnGrid.ts ReturnOptions.partSpan; P.C. Hooftstraat 99, feedback 428d7b28). Absent: such a return draws no grid. */
+    partSpan?: string};
 }
 
 /**
@@ -160,8 +163,9 @@ export function returnsProblems(r: BlockFaceHouse['returns'], at: string): strin
   const out: string[] = [];
   if (r === undefined) return out;
   if (r.blank !== undefined && (typeof r.blank !== 'string' || !r.blank.trim())) out.push(`${at}.returns.blank must be a citation string (the photograph that shows the return blank)`);
-  if (r.blank === undefined && r.ground === undefined && r.upper === undefined && r.wall === undefined) out.push(`${at}.returns needs blank, ground, upper or wall`);
-  if (r.blank !== undefined && (r.ground !== undefined || r.upper !== undefined || r.wall !== undefined)) out.push(`${at}.returns: a blank return has no ground, upper or wall statement`);
+  if (r.partSpan !== undefined && (typeof r.partSpan !== 'string' || !r.partSpan.trim())) out.push(`${at}.returns.partSpan must be a citation string (what shows the main block's flank above the low wing)`);
+  if (r.blank === undefined && r.ground === undefined && r.upper === undefined && r.wall === undefined && r.partSpan === undefined) out.push(`${at}.returns needs blank, ground, upper, wall or partSpan`);
+  if (r.blank !== undefined && (r.ground !== undefined || r.upper !== undefined || r.wall !== undefined || r.partSpan !== undefined)) out.push(`${at}.returns: a blank return has no ground, upper, wall or partSpan statement`);
   for (const [k, w] of (r.wall ?? []).entries()) {
     const wat = `${at}.returns.wall[${k}]`;
     if (w.finish !== 'brick' && w.finish !== 'render') out.push(`${wat}.finish must be brick|render`);
@@ -325,6 +329,12 @@ export interface BlockFaceIntent {
      * house; every other face needs two or more. Absent = byte-identical.
      */
     lonePand?: {evidence: string};
+    /**
+     * Baked shop rooms (blockFace/shopRooms.ts, lane pch-20261217): every shop display pane of the face gives way to a 3D
+     * room of the shop's archetype behind its frame, the wall cut behind it. `evidence`: what the strip shows through the
+     * glass. Absent = the opaque lit pane, byte-identical.
+     */
+    shopRooms?: {evidence: string};
     notes?: string[];
   };
   /** Per pand: a wall colour re-fitted on another capture than the strip (house:preview measures the wall against it; houseSpec/wallRefit.ts). Absent = the strip's. */
@@ -355,13 +365,15 @@ export function houseIntents(face: BlockFaceIntent, load: TypeLoader = defaultTy
     return merge(designOf(base, depth + 1), h.overrides ?? {});
   };
   // Face-wide party-wall clipping: every front opts in unless it says otherwise.
-  const withClip = (d: HouseDesign): HouseDesign => face.continuity?.partyClip ? {...d, fronts: d.fronts.map(f => ({partyClip: true, ...f}))} : d;
+  const withClip0 = (d: HouseDesign): HouseDesign => face.continuity?.partyClip ? {...d, fronts: d.fronts.map(f => ({partyClip: true, ...f}))} : d;
+  // Face-wide with shop rooms: every shopfront closes its pui round the shop door (ShopfrontIntent.doorPui), unless it says otherwise.
+  const withClip = (d: HouseDesign): HouseDesign => { const c = withClip0(d); return face.continuity?.shopRooms ? {...c, fronts: c.fronts.map(f => f.shopfront ? {...f, shopfront: {doorPui: true, ...f.shopfront}} : f)} : c; };
   return face.houses.map(h => validateIntent({schemaVersion: 1, kind: 'canal-house', id: h.slug, pandId: h.pandId, address: h.address, sources: face.sources, ...withClip(designOf(h)),
     notes: [...(designOf(h).notes ?? []), ...(h.sameAs ? [`sameAs ${h.sameAs} (block face ${face.id})`] : [])]}));
 }
 
 /** The street front of a face house that carries a rigid canopy, if any. */
-export const rigidCanopyFront = (intent: CanalHouseIntent, street: string) => intent.fronts.find(f => f.street === street && f.shopfront?.awning?.style === 'rigid');
+export const rigidCanopyFront = (intent: CanalHouseIntent, street: string) => intent.fronts.find(f => f.street === street && (f.shopfront?.awning ?? (typeof f.retailSlot === 'object' ? f.retailSlot.awning : undefined))?.style === 'rigid');
 
 /** Problems with `continuity.canopy`: adjacent members in street order, each with a rigid canopy on the face street, evidence. */
 function canopyProblems(face: BlockFaceIntent, intents: CanalHouseIntent[]): string[] {
@@ -402,6 +414,8 @@ export function validateBlockFace(input: unknown, order?: string[], load: TypeLo
   const face = input as BlockFaceIntent, problems: string[] = [];
   if (face?.kind !== 'block-face' || face.schemaVersion !== 1) problems.push('kind must be "block-face", schemaVersion 1');
   const lone = face?.continuity?.lonePand;
+  const rooms = face?.continuity?.shopRooms;
+  if (rooms !== undefined && (typeof rooms?.evidence !== 'string' || !rooms.evidence.trim())) problems.push('continuity.shopRooms: {evidence}');
   if (lone !== undefined && (!lone?.evidence || !Array.isArray(face?.houses) || face.houses.length !== 1)) problems.push('continuity.lonePand: one house and an evidence string');
   if (!Array.isArray(face?.houses) || face.houses.length < (lone ? 1 : 2)) problems.push('a block face needs at least two houses');
   const pands = new Set(face?.houses?.map(h => h.pandId) ?? []);
@@ -429,8 +443,8 @@ export function validateBlockFace(input: unknown, order?: string[], load: TypeLo
     const front = intents[i]?.fronts[0];
     if (front && g) {
       const trading = !['residential', 'office', 'vacant'].includes(g.use);
-      if (g.use === 'residential' && front.shopfront) problems.push(`${at}: residential ground floor must not have a shopfront`);
-      if (trading && !front.shopfront && !front.groundFront) problems.push(`${at}: ${g.use} ground floor needs a shopfront (or a historic groundFront)`);
+      if (g.use === 'residential' && (front.shopfront || front.retailSlot)) problems.push(`${at}: residential ground floor must not have a shopfront`);
+      if (trading && !front.shopfront && !front.retailSlot && !front.groundFront) problems.push(`${at}: ${g.use} ground floor needs a retailSlot, shopfront or historic groundFront`);
       if (front.shopfront?.sign && g.name && !g.name.toUpperCase().replace(/[^A-Z0-9]/g, '').includes(front.shopfront.sign.text.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4))) problems.push(`${at}: sign "${front.shopfront.sign.text}" does not match the use name "${g.name}"`);
     }
     problems.push(...returnsProblems(h.returns, at));

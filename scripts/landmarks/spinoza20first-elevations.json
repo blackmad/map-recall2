@@ -1,18 +1,18 @@
 {
   "id": "spinoza20first",
-  "countedBy": "counted from rectified panorama w01-62 (recording_2025-06-26_09-25-50_03443, 2025-06-26)",
+  "countedBy": "lane lowpoly-libs-b 2026-12-17 (opus), counted from rectified panorama w01-62 (recording_2025-06-26_09-25-50_03443, 2025-06-26) and its 2024 twin",
   "facades": [
     {
-      "name": "Spinoza20first ENE 2nd-floor modular bays (62°)",
+      "name": "Spinoza20first NE front, second-floor windows north of the set-back storey (62 deg)",
       "bearing": 62,
       "photo": "artifacts/landmark-briefs/spinoza20first/w01-62.jpg",
-      "alongM": [36.5, 113.5],
-      "heightM": [8.4, 12.6],
-      "rows": [18],
-      "columns": 18,
+      "alongM": [55.5, 112.9],
+      "heightM": [10.3, 13.0],
+      "rows": [16],
+      "columns": 16,
       "symmetric": false,
       "gables": 0,
-      "note": "Eighteen regular concrete-framed window bays along the continuous 2nd-floor band of the 76.9 m ENE facade."
+      "note": "alongM counts from the audit's left silhouette edge, the south end of the Sporthal 36 m south of the main front. Sixteen concrete-frame bays from the start of the dark set-back storey to the north end, one narrow window per bay beside a ribbed panel (the window stands left or right in its bay, so the axes alternate; the louvred spandrel under each window is below heightM). The five bays further south carry full-width dark grilles on this floor and are not counted."
     }
   ]
 }

@@ -44,6 +44,11 @@ and the look-consistency lane (2026-10-13). Code owners: `src/canalRecall/look/p
   half-size 160 m at z18 doubling per zoom step (100–640 m), texel-snapped,
   redrawn only when the box steps **16 m** or casters change. Off below z15.
   Cost at the flip: see §Mood, "Shadows".
+- **Shadow depth 0.85 (2026-12-17, David's pick from the shadow sheet):** `SHADOW_FILL` is now **0.15**, so a
+  cast shadow removes 85 % of the sun. Sun, sky fill and exposure are unchanged, so every sunlit pixel draws as
+  before; only what the shadow map darkens gets darker (first-person ground in shadow −9 levels against the 0.5
+  fill). His rule: the shaded side may get darker, the sunlit side stays as bright. This retires the "≥ 70" floor
+  below for brick in cast shadow; `?shadowDepth=0.5` draws the 2026-10-14 fill. The table below is the 0.5 history.
 - **Shadow fill: half the sun reaches into cast shadow** (`SHADOW_FILL` **0.5**
   in `lightRig.ts`, three's `shadow.intensity` 0.5; look/shadow-fill lane,
   2026-10-14). A surface in another surface's shadow keeps half its direct

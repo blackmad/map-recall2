@@ -1085,12 +1085,14 @@ export function cutDirAt(c: Cut, h: CutHit): Vec2 {
  * lintels at both ends face out of the passage; any other portal of the slot inside the cover goes. Null when the
  * ends fall on one station or leave under 1.5 m of headroom.
  */
-export function coverSlot(c: Cut, ends: readonly [Vec2, Vec2], relief: HeightFn): Cut | null {
+export function coverSlot(c: Cut, ends: readonly [Vec2, Vec2], relief: HeightFn, minTop = -Infinity): Cut | null {
   if (c.kind !== 'slot' || c.x.length < 3) return null;
   const nearest = (p: Vec2) => { let k = 0; for (let i = 1; i < c.x.length; i++) if (Math.hypot(c.x[i] - p[0], c.y[i] - p[1]) < Math.hypot(c.x[k] - p[0], c.y[k] - p[1])) k = i; return k; };
   const a = Math.min(nearest(ends[0]), nearest(ends[1])), b = Math.max(nearest(ends[0]), nearest(ends[1]));
   if (b - a < 2) return null;
-  let top = -Infinity, floorHi = -Infinity;
+  // `minTop` (a passage record's street over it, passageCut): the DTM's void under a sunken road's deck interpolates
+  // down toward the cutting's floor, so the highest relief along the centreline can lie under the street.
+  let top = minTop, floorHi = -Infinity;
   for (let i = a; i <= b; i++) { top = Math.max(top, relief(c.x[i], c.y[i])); floorHi = Math.max(floorHi, c.floor[i]); }
   const clear = Math.min(SLOT_CLEAR_M, top - floorHi - 0.6);
   if (!(clear >= 1.5)) return null;
@@ -1106,15 +1108,89 @@ export function coverSlot(c: Cut, ends: readonly [Vec2, Vec2], relief: HeightFn)
   return out;
 }
 
+/** A passage slot's half-width at most, metres (a path and its footway beside it; never a whole square). */
+export const PASSAGE_MAX_HALF_M = 8;
+/**
+ * A passage slot runs on this far past each portal, metres (SLOT_EXT_M for a tunnel-tagged slot): the street over a
+ * passage, drawn as a way deck where OSM tags it a bridge, reaches past the roof's edge (IJdoornlaan over the
+ * B. Merkelbachsingel: 7 m), and the floor eases to the relief over this run.
+ */
+export const PASSAGE_EXT_M = 10;
+
+/**
+ * A slot for a covered passage that no tunnel tag opens (crossings.ts `game.passage`, lane covered-passages
+ * 2026-12-18): cycle and foot paths through a road embankment or under a sunken road's deck, which OSM maps as plain
+ * ways (no tunnel=yes, so slotCut never sees them) and over which the rider climbed the DTM's smear of the street.
+ * The strip follows `axis` between its nearest points to the two portals `ends`, PASSAGE_EXT_M on past each; `others`
+ * (the parallel paths of the same passage) widen it to hold them. The floor is the line between the portal `levels`
+ * (scene z; absent: the lower median of the relief at the portal and 3, 6, 9 m outside, as slotCut) and past each
+ * portal it eases to the relief at the strip's end (a cutting's ramp or the embankment's smear), so the rider meets
+ * the drawn ground with no step. No portals: coverSlot lays the roof and the open lintels. Null when the portals
+ * lie under 4 m or over SLOT_MAX_M apart along the way.
+ */
+export function passageCut(axis: CutWay, others: readonly CutWay[], ends: readonly [Vec2, Vec2], ground: HeightFn, levels?: readonly [number, number]): Cut | null {
+  const g = axis.points, cum = [0];
+  for (let i = 1; i < g.length; i++) cum.push(cum[i - 1] + Math.hypot(g[i][0] - g[i - 1][0], g[i][1] - g[i - 1][1]));
+  const sOf = (p: Vec2) => {
+    let best = Infinity, s = 0;
+    for (let i = 0; i + 1 < g.length; i++) {
+      const [ax, ay] = g[i], dx = g[i + 1][0] - ax, dy = g[i + 1][1] - ay, l2 = dx * dx + dy * dy || 1e-9;
+      const t = Math.max(0, Math.min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / l2)), d = Math.hypot(ax + dx * t - p[0], ay + dy * t - p[1]);
+      if (d < best) { best = d; s = cum[i] + Math.sqrt(l2) * t; }
+    }
+    return s;
+  };
+  // A point at station s, run on straight past the way's ends.
+  const at = (s: number): Vec2 => {
+    let i = 0;
+    while (i + 2 < g.length && cum[i + 1] < s) i++;
+    const a = g[i], b = g[i + 1], l = cum[i + 1] - cum[i] || 1e-9, f = (s - cum[i]) / l;
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  };
+  let sa = sOf(ends[0]), sb = sOf(ends[1]), lv = levels;
+  if (sb < sa) { [sa, sb] = [sb, sa]; lv = levels && [levels[1], levels[0]]; }
+  const L = sb - sa;
+  if (L < 4 || L > SLOT_MAX_M) return null;
+  const s0 = sa - PASSAGE_EXT_M, s1 = sb + PASSAGE_EXT_M;
+  const pts: Vec2[] = [at(s0), ...g.filter((_, i) => cum[i] > s0 + 0.5 && cum[i] < s1 - 0.5), at(s1)];
+  const st = stationsAlong(pts, STATION_M), n = st.p.length;
+  // Stations on the axis way's own s (the polyline may start before the way's first vertex).
+  const ss = st.s.map(v => v + s0);
+  const outward = (s: number, sg: number) => { const p = at(s), q = at(s + sg); const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[0] - p[0]) / l, (q[1] - p[1]) / l] as Vec2; };
+  const level = (s: number, sg: number) => { const p = at(s), d = outward(s, sg); return lowerMedian([0, 3, 6, 9].map(m => ground(p[0] + d[0] * m, p[1] + d[1] * m))); };
+  const za = lv ? lv[0] : level(sa, -1), zb = lv ? lv[1] : level(sb, 1);
+  if (!(za === za) || !(zb === zb)) return null;
+  const g0 = Math.max(za, ground(st.p[0][0], st.p[0][1])), g1 = Math.max(zb, ground(st.p[n - 1][0], st.p[n - 1][1]));
+  const floor = ss.map(s => s < sa ? za + (g0 - za) * Math.min(1, (sa - s) / PASSAGE_EXT_M) : s > sb ? zb + (g1 - zb) * Math.min(1, (s - sb) / PASSAGE_EXT_M) : za + (zb - za) * (s - sa) / (L || 1));
+  // The other paths' points along the passage, off the axis, plus their own half-width.
+  const run = st.p;
+  let coverHalf = 0;
+  for (const o of others) for (const q of o.points) { const s = sOf(q); if (s >= s0 && s <= s1) coverHalf = Math.max(coverHalf, polylineDistance(run, q[0], q[1]) + o.half); }
+  const half = Math.min(PASSAGE_MAX_HALF_M, Math.max(SLOT_MIN_HALF_M, axis.half + SLOT_MARGIN_M, coverHalf + SLOT_MARGIN_M));
+  const sides: [SideScan | null, SideScan | null][] = st.p.map((p, i) => {
+    const nx = -st.t[i][1], ny = st.t[i][0];
+    const side = (sg: number): SideScan => {
+      const rim = median([1, 1.5, 2, 3].map(d => ground(p[0] + nx * sg * (half + d), p[1] + ny * sg * (half + d))));
+      return { reach: half, wall: true, rim: Math.max(rim, floor[i]), depth: Math.max(0, rim - floor[i]) };
+    };
+    return [side(1), side(-1)];
+  });
+  const cut = buildCut(`passage:${axis.id}`, 'slot', false, st.p, st.s, floor, sides, half);
+  cut.floor = floor; cut.left = cut.left.map(() => half); cut.right = cut.right.map(() => half);
+  cut.bbox = cutBox(cut);
+  return cut;
+}
+
 /** The offset across a cut's line of a point `past` metres beyond its end whose locateCut lateral (the distance to the end point, signed) is `lateral`. */
 export const acrossPast = (lateral: number, past: number): number => (past > 0 ? Math.sign(lateral) * Math.sqrt(Math.max(0, lateral * lateral - past * past)) : lateral);
 
 /**
  * The relief a cut implies at a point, or NaN where it says nothing: inside the strip the wall-top level of the
  * nearer side (the raw relief on a side without a wall); behind a wall, over DIP_M, at least its top; past a portal,
- * over LID_M, at least the headwall's top.
+ * over LID_M, at least the headwall's top. `pad` (ground v2 G2c, groundV2Height.ts; default 0, the worker's): every bound
+ * that much wider, so a baked vertex a few mm past the region's ring still reads the region's side.
  */
-export function cutRelief(c: Cut, h: CutHit, raw: number): number {
+export function cutRelief(c: Cut, h: CutHit, raw: number, pad = 0): number {
   const end = c.s[c.s.length - 1];
   for (const p of c.portals) {
     if (p.open) continue;
@@ -1122,17 +1198,17 @@ export function cutRelief(c: Cut, h: CutHit, raw: number): number {
     // Past the end locateCut's lateral is the distance to the end point; a measured lid (#269) runs on far enough for
     // that to matter, so it takes the offset across the line instead.
     const lat = p.lid !== undefined ? acrossPast(h.lateral, past) : h.lateral;
-    if (past >= 0 && past <= (p.lid ?? LID_M) && lat <= h.left + DIP_M && lat >= -h.right - DIP_M) return Math.max(raw, p.top);
+    if (past >= -pad && past <= (p.lid ?? LID_M) + pad && lat <= h.left + DIP_M + pad && lat >= -h.right - DIP_M - pad) return Math.max(raw, p.top);
   }
-  if (h.s < 0 || h.s > end) return NaN;
+  if (h.s < -pad || h.s > end + pad) return NaN;
   // Over a covered passage the embankment stays: the strip and DIP_M beside it at least the top.
-  if (c.cover && coveredAt(c, h) && h.lateral <= h.left + DIP_M && h.lateral >= -h.right - DIP_M) return Math.max(raw, c.cover.top);
+  if (c.cover && coveredAt(c, h, pad) && h.lateral <= h.left + DIP_M + pad && h.lateral >= -h.right - DIP_M - pad) return Math.max(raw, c.cover.top);
   // A merged side: the strip's half and the gap to the neighbour lie on the floors (the neighbour's own cut answers
   // the same across the gap, so the median meets both).
   if (c.gapL && c.gapR && c.nfL && c.nfR) {
     const gl = (a: number[]) => a[h.i] + (a[h.i + 1] - a[h.i]) * h.f;
     const sideGap = h.lateral >= 0 ? gl(c.gapL) : gl(c.gapR), edge = h.lateral >= 0 ? h.left : h.right, off = Math.abs(h.lateral);
-    if (sideGap > 0.005 && off <= edge + sideGap) {
+    if (sideGap > 0.005 && off <= edge + sideGap + pad) {
       if (off <= edge) return h.floor;
       const nf = h.lateral >= 0 ? gl(c.nfL) : gl(c.nfR);
       return h.floor + (nf - h.floor) * Math.min(1, (off - edge) / sideGap);
@@ -1140,10 +1216,10 @@ export function cutRelief(c: Cut, h: CutHit, raw: number): number {
   }
   if (h.lateral >= 0) {
     if (h.lateral <= h.left) return h.wallL >= 0.5 ? h.rimL : NaN;
-    return h.wallL >= 0.5 && h.lateral <= h.left + DIP_M ? Math.max(raw, h.rimL) : NaN;
+    return h.wallL >= 0.5 && h.lateral <= h.left + DIP_M + pad ? Math.max(raw, h.rimL) : NaN;
   }
   if (-h.lateral <= h.right) return h.wallR >= 0.5 ? h.rimR : NaN;
-  return h.wallR >= 0.5 && -h.lateral <= h.right + DIP_M ? Math.max(raw, h.rimR) : NaN;
+  return h.wallR >= 0.5 && -h.lateral <= h.right + DIP_M + pad ? Math.max(raw, h.rimR) : NaN;
 }
 
 // ------------------------------------------------------------------ meshes
@@ -1166,6 +1242,39 @@ export function cutOpenRings(c: Cut): Vec2[][] {
   if (c.cover.from >= 1) out.push(cutRing(c, 0, c.cover.from));
   if (c.cover.to <= c.x.length - 2) out.push(cutRing(c, c.cover.to, c.x.length - 1));
   return out;
+}
+
+/**
+ * Where cutRelief answers, as rings (ground v2 G2c, groundConstraints.ts cutConstraints): the stations' band out to the
+ * walls' DIP_M (the cover's too) or a merged side's gap (at least the strip), and past each closed portal its lid's
+ * rectangle (lid metres along the end segment, DIP_M either side of the strip). An unmeasured lid answers within a
+ * radius of the end point only; its rectangle's corners then read the raw relief, as outside.
+ */
+export function cutReliefRings(c: Cut): Vec2[][] {
+  const n = c.x.length, left: Vec2[] = [], right: Vec2[] = [];
+  const covered = (i: number) => !!c.cover && i >= c.cover.from && i <= c.cover.to;
+  for (let i = 0; i < n; i++) {
+    const [nx, ny] = normalAt(c, i);
+    const wl = Math.max(c.left[i], c.left[i] + Math.max(c.wallL[i] >= 0.5 || covered(i) ? DIP_M : 0, (c.gapL?.[i] ?? 0) > 0.005 ? c.gapL![i] : 0));
+    const wr = Math.max(c.right[i], c.right[i] + Math.max(c.wallR[i] >= 0.5 || covered(i) ? DIP_M : 0, (c.gapR?.[i] ?? 0) > 0.005 ? c.gapR![i] : 0));
+    left.push([c.x[i] + nx * wl, c.y[i] + ny * wl]); right.push([c.x[i] - nx * wr, c.y[i] - ny * wr]);
+  }
+  const out: Vec2[][] = [[...left, ...right.reverse()]];
+  for (const p of c.portals) {
+    if (p.open || n < 2) continue;
+    const i = p.at === 0 ? 0 : n - 1, j = p.at === 0 ? 1 : n - 2;
+    const dx = c.x[i] - c.x[j], dy = c.y[i] - c.y[j], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+    // The cut's left normal (increasing s) at the end, and the lid's reach out past it.
+    const [nx, ny] = normalAt(c, i), L = p.lid ?? LID_M, wl = c.left[i] + DIP_M, wr = c.right[i] + DIP_M;
+    const a: Vec2 = [c.x[i] + nx * wl, c.y[i] + ny * wl], b: Vec2 = [c.x[i] - nx * wr, c.y[i] - ny * wr];
+    out.push([a, [a[0] + ux * L, a[1] + uy * L], [b[0] + ux * L, b[1] + uy * L], b]);
+  }
+  return out;
+}
+
+/** The strip's outline under its cover (Cut.cover), or null: the roof's footprint over a covered passage. */
+export function cutCoverRing(c: Cut): Vec2[] | null {
+  return c.cover ? cutRing(c, c.cover.from, c.cover.to) : null;
 }
 
 /** Unit left normal at station i (mean of the adjacent segments' directions). */

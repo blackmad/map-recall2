@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1875-shop-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#4d3e3a",
-      "fascia": true,
-      "name": "Witbaard Feestartikelen",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#4d3e3a",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -74,12 +69,8 @@
    "type": {
     "type": "pijp-1875-shop-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#612423",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#612423",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

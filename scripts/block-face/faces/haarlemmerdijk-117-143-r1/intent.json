@@ -29,13 +29,8 @@
    "type": {
     "type": "haarlemmer-shop-cornice-wide",
     "ground": {
-     "shopfront": {
-      "colour": "#423d38",
-      "fascia": true,
-      "name": "Tutto Bene!",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#423d38",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -78,13 +73,8 @@
    "type": {
     "type": "haarlemmer-shop-gable-wide",
     "ground": {
-     "shopfront": {
-      "colour": "#2f2c29",
-      "fascia": true,
-      "name": "De Kookboekhandel",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f2c29",
       "evidence": "auto-place: osm-only (winkelfunctie, woonfunctie, shop=books); fascia colour measured on the strip 2022-12-15 span 1463-1640"
      }
     },

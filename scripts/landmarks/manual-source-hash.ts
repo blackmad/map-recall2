@@ -71,11 +71,12 @@ export function computeSourceHashes(root: string, specs: Array<{id: string}>): S
   const toolchain = digest(toolchainFiles.flatMap(file => [file, read(root, file)]));
 
   const models: Record<string, string> = {};
+  // `<id>-retail-bays.json` is the build's own output (hand-block-kit retailBay(), retail-bay-sidecar.ts), not a source.
   for (const spec of specs) {
     const id = spec.id;
     const files = new Set<string>();
     for (const name of sourceNames) if (name.startsWith(id) || mentions.get(id)?.has(name)) files.add(`${LANDMARK_DIR}/${name}`);
-    for (const name of landmarkNames) if (name.startsWith(`${id}-`) && name.endsWith('.json')) files.add(`${LANDMARK_DIR}/${name}`);
+    for (const name of landmarkNames) if (name.startsWith(`${id}-`) && name.endsWith('.json') && !name.endsWith('-retail-bays.json')) files.add(`${LANDMARK_DIR}/${name}`);
     for (const name of listDir(root, INSTALLED_DIR)) if (name.startsWith(`${id}.`)) files.add(`${INSTALLED_DIR}/${name}`);
     models[id] = digest([toolchain, JSON.stringify(spec), ...[...files].sort().flatMap(file => [file, read(root, file)])]);
   }

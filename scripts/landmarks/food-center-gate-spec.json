@@ -1,0 +1,77 @@
+{
+ "id": "food-center-gate",
+ "name": "Food Center Amsterdam entrance gate, Jan van Galenstraat",
+ "heightMetres": 13.2,
+ "galleryView": {
+  "theta": 3.0,
+  "phi": 1.25
+ },
+ "materialOverrides": {
+  "brick": "#917b76",
+  "stone": "#f4f4f0",
+  "concrete": "#b9b9b4",
+  "blue": "#2c3b5e",
+  "slate": "#6c6a66",
+  "dark": "#4a4a47",
+  "ochre": "#c9c4a6",
+  "glass": "#4c5a62",
+  "green": "#3f9a6e",
+  "red": "#d0874f",
+  "copper": "#8cc0dc"
+ },
+ "attribution": {
+  "title": "Food Center Amsterdam entrance gate, Jan van Galenstraat, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-18_10-57-50_00970/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry: the brick portal beam on its piers, the white band lettered GROOTHANDELSMARKT IN VERS EN DIVERS, the white half-disc sign lettered FOOD CENTER AMSTERDAM (plain lettering in an approximate typeface; the ring of coloured triangles as plain flat triangles placed by eye), the canopy on navy columns and the cream gatehouse on its BAG ring (CC0), read and triangulated from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ },
+ "surveyedSource": "No BAG pand for the portal: beam line triangulated from the world-aligned Gemeente Amsterdam panoramas recording_2025-06-18_10-57-50_00970 and recording_2025-06-17_11-17-15_01601 (CC BY 4.0), depth fixed on the gatehouse's BAG ring (pand 0363100012083882, CC0, drawn by this model and suppressed); heights scaled on the beam; detail from TMX7316010203-002552_pano_0002_000973 and _000000 (2022). Canopy depth and column grid inferred. See scripts/landmarks/food-center-gate-footprints.json.",
+ "throughPassages": [
+  {
+   "axisBearing": 350,
+   "corridor": [
+    [
+     -16.92,
+     4.85
+    ],
+    [
+     22.89,
+     -2.03
+    ],
+    [
+     20.51,
+     -15.82
+    ],
+    [
+     -19.3,
+     -8.94
+    ]
+   ],
+   "evidence": "Open gate (Gemeente Amsterdam panoramas recording_2025-06-18_10-57-50_00970, TMX7316010203-002552_pano_0002_000973 / _000000): the market's entrance lanes run under the portal beam and the canopy, which stands on columns with no walls; the canopy's ends are open too. The only enclosed volume is the gatehouse."
+  },
+  {
+   "axisBearing": 80,
+   "corridor": [
+    [
+     -16.92,
+     4.85
+    ],
+    [
+     22.89,
+     -2.03
+    ],
+    [
+     20.51,
+     -15.82
+    ],
+    [
+     -19.3,
+     -8.94
+    ]
+   ],
+   "evidence": "Open gate (Gemeente Amsterdam panoramas recording_2025-06-18_10-57-50_00970, TMX7316010203-002552_pano_0002_000973 / _000000): the market's entrance lanes run under the portal beam and the canopy, which stands on columns with no walls; the canopy's ends are open too. The only enclosed volume is the gatehouse."
+  }
+ ]
+}

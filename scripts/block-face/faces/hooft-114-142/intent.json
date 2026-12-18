@@ -18,6 +18,7 @@
   "note": "PC Hooftstraat 114-142 (even), Van Baerlestraat corner to Hermes block: watch and jewellery houses (TAG Heuer, Hublot, Cartier, Van Cleef & Arpels, IWC, Breitling, Panerai) and fashion (Boss, IRO, Isabel Marant). Signs read from the 2024-12-11 strip; where OSM disagrees the photo wins and the conflict is in groundFloor.note."
  },
  "continuity": {
+  "shopRooms": {"evidence": "strip 2024-12-11: lit, furnished shop rooms behind the display glass (feedback 39a05e65, 3bf229b3, 64515296, 12e1715a: the flat lit pane read as a beige panel)"},
   "streetLevel": "shared",
   "corniceGroups": [],
   "identical": [],
@@ -482,15 +483,7 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
-      "shopfront": {
-       "colour": "#7a4a36",
-       "fascia": false,
-       "name": "vacant",
-       "display": "#9aa6a2",
-       "entrance": "left",
-       "glazing": "split",
-       "displayWindows": 3,
-       "stallriser": "none",
+      "retailSlot": {
        "evidence": "strip 2024-12-11 x 1089-1350: the lower front is glass (curved glass panes in brick piers) to the first-floor sills; a to-let board in the right pane"
       },
       "windowHeights": [
@@ -586,21 +579,8 @@
       "windowHoods": {
        "colour": "stone"
       },
-      "shopfront": {
-       "colour": "#262b22",
-       "fascia": true,
-       "fasciaColour": "#1e2219",
-       "name": "Cybex",
-       "display": "#d8cfc0",
-       "sign": {
-        "text": "CYBEX",
-        "textColour": "#d8d6cc",
-        "span": 0.3
-       },
-       "entrance": "centre",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#262b22",
+      "retailSlot": {
+       "paint": "#262b22",
        "evidence": "strip 2024-12-11 x 1350-1593: dark green-black panelled pui, cybex in small white letters on the fascia, a gold emblem sign under it, bright display"
       },
       "windowHeights": [
@@ -690,21 +670,8 @@
       "windowHead": {
        "kind": "flat"
       },
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": false,
-       "name": "IWC Schaffhausen",
-       "display": "#c9a870",
-       "sign": {
-        "text": "IWC",
-        "textColour": "#e8e6de",
-        "mount": "glazing",
-        "span": 0.3
-       },
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 3,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "#1c1c1a",
        "evidence": "strip 2024-12-11 x 1593-2135: three tall black-framed openings between stone piers (wrapped in Christmas garland), IWC SCHAFFHAUSEN in white on the centre glass"
       },
       "windowHeights": [
@@ -937,21 +904,8 @@
        ],
        "style": "guard"
       },
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": true,
-       "fasciaColour": "#1c1c1a",
-       "name": "Panerai",
-       "display": "#8c7a52",
-       "sign": {
-        "text": "PANERAI",
-        "textColour": "#f2efe6",
-        "span": 0.6
-       },
-       "entrance": "right",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#1c1c1a",
+      "retailSlot": {
+       "paint": "#1c1c1a",
        "evidence": "strip 2024-12-11 x 2399-2655: black pui, PANERAI white on the fascia, one wide window, door at the right"
       },
       "windowHeights": [

@@ -30,12 +30,8 @@
    "type": {
     "type": "fh-1887-plain-anchor-pediment",
     "ground": {
-     "shopfront": {
-      "colour": "#4e443c",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#4e443c",
       "evidence": "auto-place: bag-only (winkelfunctie); fascia colour measured on the strip 2022-10-07 span 0-191"
      }
     },

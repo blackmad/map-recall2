@@ -25,6 +25,7 @@
   "note": "PC Hooftstraat 29-63 (odd): Canada Goose, Cavallaro Napoli, ba&sh, Stone Island, Emporio Armani (39-41, a pointed gable over the left house), two fronts under works (43, 45), Rimowa, Vacheron Constantin, Schaap en Citroen, Chopard (53, pointed gable), Montblanc, 59-61 (scaffolded in 2024; read from 2025-07-30, a PRADA hoarding), Prada (63). 59-61 is cut from the 2025-07-30 panoramas."
  },
  "continuity": {
+  "shopRooms": {"evidence": "strip 2024-12-11: lit, furnished shop rooms behind the display glass (feedback 39a05e65, 3bf229b3, 64515296, 12e1715a: the flat lit pane read as a beige panel)"},
   "streetLevel": "shared",
   "corniceGroups": [],
   "identical": [],
@@ -1231,21 +1232,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
-      "shopfront": {
-       "colour": "#d8d4ca",
-       "fascia": true,
-       "fasciaColour": "#c4c0b6",
-       "name": "Vacheron Constantin",
-       "display": "#e8b070",
-       "sign": {
-        "text": "VACHERON CONSTANTIN",
-        "textColour": "#f4f2ec",
-        "span": 0.75
-       },
-       "entrance": "right",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#d8d4ca",
+      "retailSlot": {
+       "paint": "#d8d4ca",
        "evidence": "strip 2024-12-11 x 2521-2774: pale stone pui, VACHERON CONSTANTIN white on the grey band, a garland, lit window"
       },
       "windowShare": 0.58,
@@ -1840,21 +1828,7 @@
       "dormers": 2,
       "dormerStyle": "arched",
       "dormerBody": "stone",
-      "shopfront": {
-       "colour": "#e8e6e0",
-       "fascia": true,
-       "fasciaColour": "#e8e6e0",
-       "name": "Prada",
-       "display": "#d8d6d0",
-       "sign": {
-        "text": "PRADA",
-        "textColour": "#8a8a84",
-        "span": 0.3
-       },
-       "entrance": "none",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#e8e6e0",
+      "retailSlot": {
        "evidence": "strip 2025-07-30 x 3799-4323: a white hoarding lettered PRADA over the whole ground floor"
       },
       "windowShare": 0.58,

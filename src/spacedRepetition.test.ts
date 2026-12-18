@@ -26,3 +26,10 @@ test('two or more hints rate at most hard; misses stay again', () => {
   assert.equal(rateRound({ ...bullseye, hintsUsed: 2 }), 'hard');
   assert.equal(rateRound({ ...bullseye, hintsUsed: 3, accuracyPercentage: 10 }), 'again');
 });
+
+test('a right answer reached with help rates hard (the ride delivery round)', () => {
+  const feature = { id: 'x', name: 'Elandsgracht', type: 'street', cityId: 'amsterdam', center: [52.37, 4.88] } as never;
+  const base = { roundNumber: 0, feature, gameMode: 'guess_name' as const, userSelectedName: 'Elandsgracht', isCorrect: true, pointsEarned: 1, timeSpentMs: 3000 };
+  assert.equal(rateRound(base), 'easy');
+  assert.equal(rateRound({ ...base, helpedRecall: true }), 'hard');
+});

@@ -28,12 +28,8 @@
    "type": {
     "type": "pijp-1876-hood-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#2b2928",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2b2928",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -89,12 +85,8 @@
    "type": {
     "type": "pijp-1876-hood-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#242221",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#242221",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"

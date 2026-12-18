@@ -13,24 +13,64 @@
  *  - All extracted apertures must pass `isShopApertureEligible` (1.5 m <= width <= 12 m, area <= 45 m2)
  *    so theatre foyers, curtain walls, and small sash windows are never treated as shop bays.
  *
+ *  - Landmark safeguard (plan 2026-12-17, lane retail-bays-d): a model takes part only when scripts/retail-bays/allow.json
+ *    names it in aperture mode and `modelVerdict` (retailBays/safeguard.ts) passes it; every other model is refused and
+ *    reported, whatever its glass says.
+ *  - Each aperture carries `pand`, the index into the model's `suppressOsmIds` of the pand it stands in (point in the
+ *    BAG ring of scripts/landmarks/<id>-footprints.json, 0.5 m behind the glass; a model without a footprints file and
+ *    one pand takes 0), so `matchLiveTenants` matches the opening's own pand: exact tenant or nothing.
+ *
+ * Writes to a staging path and reports models / apertures / matched tenants; `--publish` writes the public extract.
+ *
  * Usage:
- *   node --import tsx scripts/retail-fit/extract-glb-apertures.ts [--dir=public/canal-drive/models] [--out=public/canal-drive/retail-apertures.json] [--limit=50]
+ *   node --import tsx scripts/retail-fit/extract-glb-apertures.ts [--only=id,id] [--dir=public/canal-drive/models]
+ *     [--out=artifacts/retail-apertures/staging.json] [--publish (out = public/canal-drive/retail-apertures.json)] [--limit=50]
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadGlb } from '../../src/canalRecall/glbRaster/load.ts';
 import { glassOpenings, OPENING_FIND } from '../../src/canalRecall/retailFit/openings.ts';
-import { isShopApertureEligible } from '../../src/canalRecall/retailFit/three.ts';
+import { isShopApertureEligible, matchLiveTenants, type ApertureShopTemplateTable } from '../../src/canalRecall/retailFit/three.ts';
 import type { ShopAperture } from '../../src/canalRecall/retailFit/types.ts';
+import { modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
+import type { RetailBaysAllowList } from '../../src/canalRecall/retailBays/types.ts';
+import { apertureIndexOfPand, type PandRings } from '../../src/canalRecall/retailFit/aperturePand.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const MODELS_DIR = arg('dir') ?? 'public/canal-drive/models';
 const CATALOG_FILE = arg('catalog') ?? path.join(MODELS_DIR, 'signature-landmarks.json');
-const OUT_FILE = arg('out') ?? 'public/canal-drive/retail-apertures.json';
+const PUBLISH = process.argv.includes('--publish');
+const PUBLIC_FILE = 'public/canal-drive/retail-apertures.json';
+const OUT_FILE = arg('out') ?? (PUBLISH ? PUBLIC_FILE : 'artifacts/retail-apertures/staging.json');
 const LIMIT = arg('limit') ? Number(arg('limit')) : Infinity;
+const ONLY = arg('only')?.split(',').filter(Boolean);
+const ALLOW_FILE = arg('allow') ?? 'scripts/retail-bays/allow.json';
+const TEMPLATES_FILE = arg('templates') ?? 'public/data/extracts/amsterdam/shop-templates.json';
+
 const GLASS_RE = /glass|glaz/i;
 
 const r4 = (v: number) => Math.round(v * 1e4) / 1e4;
+
+type CatalogueModel = CatalogueEntry & { suppressOsmIds?: string[]; surveyed?: { anchor: [number, number] }; placement?: { anchor: [number, number]; modelRotationDegrees?: number; scale?: number } };
+
+/** The model's pands in native metres: its own BAG rings and its neighbours' (scripts/landmarks/<id>-footprints.json). */
+function pandRingsOf(id: string): PandRings[] | null {
+  const f = path.join('scripts/landmarks', `${id}-footprints.json`);
+  if (!fs.existsSync(f)) return null;
+  const fp = JSON.parse(fs.readFileSync(f, 'utf8')) as { bagId?: string; rings?: number[][][]; neighbours?: Array<{ id: string; ring: number[][] }> };
+  const out: PandRings[] = [];
+  if (fp.bagId && fp.rings?.length) out.push({ pand: fp.bagId, rings: fp.rings });
+  for (const n of fp.neighbours ?? []) if (n.ring?.length) out.push({ pand: n.id, rings: [n.ring] });
+  return out;
+}
+
+/** lng/lat -> the model's native metres (x east, z south from the surveyed anchor), for the tenant match report. */
+function nativeOf(spec: CatalogueModel): ((lng: number, lat: number) => [number, number]) | null {
+  const anchor = spec.surveyed?.anchor ?? spec.placement?.anchor;
+  if (!anchor || (spec.placement?.modelRotationDegrees ?? 90) !== 90 || (spec.placement?.scale ?? 1) !== 1) return null;
+  const R = 6371008.8, rad = Math.PI / 180, c = Math.cos(anchor[1] * rad);
+  return (lng, lat) => [(lng - anchor[0]) * rad * R * c, -(lat - anchor[1]) * rad * R];
+}
 
 function loadOptInModels(catalogPath: string): Set<string> {
   if (!fs.existsSync(catalogPath)) return new Set();
@@ -98,34 +138,56 @@ async function extractModelApertures(glbPath: string, allowAllGlass: boolean): P
 
 async function main() {
   const optInModels = loadOptInModels(CATALOG_FILE);
+  const catalogue = (fs.existsSync(CATALOG_FILE) ? JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf8')).models : {}) as Record<string, CatalogueModel>;
+  const allow = JSON.parse(fs.readFileSync(ALLOW_FILE, 'utf8')) as RetailBaysAllowList;
+  const table = fs.existsSync(TEMPLATES_FILE) ? JSON.parse(fs.readFileSync(TEMPLATES_FILE, 'utf8')) as ApertureShopTemplateTable : null;
   const sources: Array<{ id: string; glbPath: string }> = [];
   if (fs.existsSync(MODELS_DIR)) {
     for (const f of fs.readdirSync(MODELS_DIR).filter(f => f.endsWith('.glb') && !f.includes('.lod')).sort()) {
-      sources.push({ id: f.replace(/\.glb$/, ''), glbPath: path.join(MODELS_DIR, f) });
+      const id = f.replace(/\.glb$/, '');
+      if (!ONLY || ONLY.includes(id)) sources.push({ id, glbPath: path.join(MODELS_DIR, f) });
     }
   }
   const files = sources.slice(0, LIMIT);
 
   const models: Record<string, ShopAperture[]> = {};
-  let totalOpenings = 0;
+  const refused: Array<{ id: string; why: string; apertures: number }> = [];
+  const report: string[] = [];
+  let totalOpenings = 0, totalMatched = 0;
   let scanned = 0;
 
   for (const { id, glbPath } of files) {
+    let ops: ShopAperture[];
     try {
-      const ops = await extractModelApertures(glbPath, optInModels.has(id));
-      if (ops.length) {
-        models[id] = ops;
-        totalOpenings += ops.length;
-      }
+      ops = await extractModelApertures(glbPath, optInModels.has(id));
       scanned++;
     } catch {
-      // Skip malformed/non-standard GLBs
+      continue; // Skip malformed/non-standard GLBs
     }
+    if (!ops.length) continue;
+    const spec = catalogue[id] ?? { id };
+    // Landmark safeguard: allow-listed aperture models only, whatever the glass says.
+    const v = modelVerdict(id, allow, spec, false);
+    if (!v.ok || v.mode !== 'aperture') { refused.push({ id, why: v.ok ? `allow list says ${v.mode} mode` : v.why, apertures: ops.length }); continue; }
+    const ids = spec.suppressOsmIds ?? [];
+    const rings = pandRingsOf(id);
+    const placed = ops.map(o => { const pand = apertureIndexOfPand(o, ids, rings); return pand === undefined ? o : { ...o, pand }; });
+    models[id] = placed;
+    totalOpenings += placed.length;
+    const toNative = nativeOf(spec);
+    const items = table && toNative ? matchLiveTenants(placed, ids, toNative, table) : [];
+    totalMatched += items.length;
+    const tenants = new Map<string, number>();
+    for (const it of items) { const k = `${it.template}${it.sign?.name ? ` "${it.sign.name}"` : ''}`; tenants.set(k, (tenants.get(k) ?? 0) + 1); }
+    report.push(`  ${id}: ${placed.length} apertures (${placed.filter(o => o.pand !== undefined).length} in a pand of their own), ${items.length} matched${tenants.size ? `: ${[...tenants].map(([k, n]) => `${k} x${n}`).join(', ')}` : ''}${toNative ? '' : ' (no surveyed placement: match not checked)'}`);
   }
 
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
   fs.writeFileSync(OUT_FILE, JSON.stringify({ version: 1, models }, null, 1) + '\n');
-  console.log(`extract-glb-apertures: scanned ${scanned} bespoke GLBs (${optInModels.size} opted-in) -> ${Object.keys(models).length} models with ${totalOpenings} eligible shop apertures -> ${OUT_FILE}`);
+  console.log(`extract-glb-apertures: scanned ${scanned} bespoke GLBs (${optInModels.size} opted-in) -> ${Object.keys(models).length} models with ${totalOpenings} eligible shop apertures, ${totalMatched} matched to a live tenant -> ${OUT_FILE}`);
+  for (const l of report) console.log(l);
+  for (const r of refused) console.log(`  refused ${r.id} (${r.apertures} tagged apertures): ${r.why}`);
+  if (!PUBLISH && OUT_FILE !== PUBLIC_FILE) console.log(`staged; review, then re-run with --publish${ONLY ? ` --only=${ONLY.join(',')}` : ''} to write ${PUBLIC_FILE}`);
 }
 
-main();
+if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('extract-glb-apertures.ts')) main();

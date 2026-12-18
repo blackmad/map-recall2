@@ -22,3 +22,13 @@ for (const spec of MANUAL_LANDMARKS) {
 }
 assert.deepEqual(stale, [], `${BUNDLE} is older than manualModels.ts; run npm run build:canal-signature-landmarks:\n${stale.join('\n')}`);
 console.log(`${BUNDLE}: ${MANUAL_LANDMARKS.length} manual landmark specs present (suppression ids and override colours).`);
+
+// A merge that kept both sides of a generated bundle leaves git's markers in it, and the browser then fails to parse
+// the whole file (signature-landmarks.bundle.js on main, 2026-12-17: 44 conflict blocks from an integrate merge).
+// Generated bundles are rebuilt on a conflict, never hand-merged.
+const JS_DIR = 'public/canal-drive/js';
+const conflicted = fs.readdirSync(JS_DIR)
+  .filter(name => name.endsWith('.js'))
+  .filter(name => /^(<<<<<<< |>>>>>>> )/m.test(fs.readFileSync(`${JS_DIR}/${name}`, 'utf8')));
+assert.deepEqual(conflicted, [], `merge-conflict markers in generated bundles; rebuild them (npm run build:canal-3d etc.): ${conflicted.join(', ')}`);
+console.log(`${JS_DIR}: no merge-conflict markers in any bundle.`);

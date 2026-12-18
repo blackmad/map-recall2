@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "food-center-gate",
+ "pand": "0363100012083882",
+ "brief": "scripts/landmarks/food-center-gate-builder.ts (header)",
+ "signature": [
+  "s-beam",
+  "s-halfdisc",
+  "s-band",
+  "s-canopy",
+  "s-booth"
+ ],
+ "walls": [
+  {
+   "tag": "south-170",
+   "bearing": 170,
+   "lengthM": 40.2,
+   "centre": [
+    4.8674976,
+    52.3762314
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-57-50_00970",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "note": "Not drawn: the coloured triangle logo on the half-disc (logo artwork), the food photographs at the band ends (temporary advertising), flags, barriers, bollards.",
+   "items": [
+    {
+     "id": "s-beam",
+     "kind": "other",
+     "where": "brick portal beam 5.95-8.07 m across the entrance on four square brick piers",
+     "approxSizeM": [
+      40.2,
+      2.1
+     ],
+     "plan": "modelled",
+     "how": "brick boxes with a pale coping",
+     "seenIn": "recording_2025-06-18_10-57-50_00970"
+    },
+    {
+     "id": "s-halfdisc",
+     "kind": "sign",
+     "where": "white half-disc sign (radius 5.2 m) on the beam's centre with FOOD CENTER AMSTERDAM in navy capitals along its foot",
+     "approxSizeM": [
+      10.4,
+      5.2
+     ],
+     "plan": "simplified",
+     "how": "white half-disc plate with relief capitals (approximate typeface); the triangle logo is not drawn",
+     "seenIn": "recording_2025-06-18_10-57-50_00970"
+    },
+    {
+     "id": "s-band",
+     "kind": "lettering",
+     "where": "white band 6.43-7.72 m on the beam's street face lettered GROOTHANDELSMARKT IN VERS EN DIVERS",
+     "approxSizeM": [
+      18.6,
+      1.3
+     ],
+     "plan": "modelled",
+     "how": "white slab with navy relief capitals; the food photographs at its ends drawn plain white",
+     "seenIn": "recording_2025-06-18_10-57-50_00970"
+    },
+    {
+     "id": "s-canopy",
+     "kind": "canopy",
+     "where": "flat canopy 5.4-5.95 m under and behind the beam, white fascia, grey slatted soffit, navy steel columns with diagonal braces",
+     "approxSizeM": [
+      38,
+      12
+     ],
+     "plan": "simplified",
+     "how": "slab with fascia, soffit strips, columns and braces on an inferred grid; depth inferred",
+     "seenIn": "TMX7316010203-002552_pano_0002_000973"
+    },
+    {
+     "id": "s-booth",
+     "kind": "other",
+     "where": "cream prefab gatehouse under the canopy (BAG 0363100012083882) with a glazed band all round and an air-conditioning box on its roof",
+     "approxSizeM": [
+      4.5,
+      3.3
+     ],
+     "plan": "modelled",
+     "how": "BAG ring extruded, glazed band with mullions, dark roof edge, AC box",
+     "seenIn": "TMX7316010203-002552_pano_0002_000000"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG pand 0363100012083882",
+   "url": "https://bag.basisregistraties.overheid.nl/",
+   "licence": "CC0"
+  }
+ ]
+}

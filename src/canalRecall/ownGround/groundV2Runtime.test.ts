@@ -181,6 +181,27 @@ test('own zone: the worker keeps its surface where its heights leave the relief 
   assert.equal(r.own, 0, 'nothing baked is left over it: it stays uncovered');
 });
 
+test('own zone, G2c (a file baked on the worker\'s surface): a deck ramp and an open cut strip are the bake\'s; a cap ring, a deck\'s hole and a covered roof stay the worker\'s', async () => {
+  const { v2OwnZone, rasterAt } = await import('./groundV2Keep');
+  // A ramp (deck lift) over 10..30 × 10..30: height = streetHeight = ground + 2; a hole range over 70..90 × 10..30:
+  // height lifted, streetHeight on the ground; an open cut strip over 40..60 × 70..90 (height = the floor, ground the
+  // wall top); a covered roof over 10..30 × 70..90.
+  const inBox = (x: number, y: number, a: number, b: number, c: number, d: number) => x >= a && x <= c && y >= b && y <= d;
+  const ground = () => 3;
+  const height = (x: number, y: number) => (inBox(x, y, 10, 10, 30, 30) || inBox(x, y, 70, 10, 90, 30) ? 5 : inBox(x, y, 40, 70, 60, 90) ? -1 : 3);
+  const streetHeight = (x: number, y: number) => (inBox(x, y, 70, 10, 90, 30) ? 3 : height(x, y));
+  const surface = { relief: () => 3, ground, height, streetHeight, deckWeight: (x: number, y: number) => (inBox(x, y, 9, 9, 31, 31) || inBox(x, y, 69, 9, 91, 31) ? 1 : 0), cutFloor: (x: number, y: number) => (inBox(x, y, 40, 70, 60, 90) ? -1 : NaN), coverFloor: (x: number, y: number) => (inBox(x, y, 10, 70, 30, 90) ? 0 : NaN) } as unknown as Parameters<typeof v2OwnZone>[0]['surface'];
+  const deck = (b: [number, number, number, number]) => ({ profile: { bbox: b, x: [b[0], b[2]], y: [(b[1] + b[3]) / 2, (b[1] + b[3]) / 2], halfWidth: [10, 10] } });
+  const cut = (b: [number, number, number, number]) => ({ bbox: b, x: [b[0], b[2]], y: [(b[1] + b[3]) / 2, (b[1] + b[3]) / 2], s: [0, b[2] - b[0]], floor: [-1, -1], left: [10, 10], right: [10, 10], portals: [] });
+  const input = { rect, surface, decks: [deck([10, 10, 30, 30]), deck([70, 10, 90, 30])], cuts: [cut([40, 70, 60, 90]), cut([10, 70, 30, 90])], project: (p: [number, number]) => [p[0] * 1e6, p[1] * 1e6] as [number, number] } as unknown as Parameters<typeof v2OwnZone>[0];
+  const g2a = v2OwnZone(input)!, g2c = v2OwnZone(input, [], true)!;
+  for (const [x, y] of [[20, 20], [80, 20], [50, 80]]) assert.ok(rasterAt(g2a, x, y), `G2a: ${x},${y} the worker's`);
+  assert.ok(!rasterAt(g2c, 20, 20), 'G2c: the ramp is the bake\'s');
+  assert.ok(!rasterAt(g2c, 50, 80), 'G2c: the open cut strip is the bake\'s');
+  assert.ok(rasterAt(g2c, 80, 20), 'G2c: the hole range stays the worker\'s (streetHeight leaves the bake there)');
+  assert.ok(rasterAt(g2c, 20, 80), 'G2c: the covered roof stays the worker\'s (the passage floor under it)');
+});
+
 test('own zone: a baked triangle clear of the zone is drawn, the worker triangle under it dropped', async () => {
   const { groundV2Keep } = await import('./groundV2Keep');
   await MeshoptDecoder.ready;

@@ -68,7 +68,8 @@ working behavior, and leave it easier for the next session to continue.
   it read is unchanged. `--no-cache` forces a full run of either, and
   `npm run check:canal -- --plan` says what a gate on this tree would run and
   why, before it is paid; `-- --explain=<unit>` answers for one unit. CI runs
-  everything uncached. If a skip looks wrong, add the script to `NO_CACHE` in
+  everything uncached on main and saves the store; pull requests restore it
+  and run with the cache on. If a skip looks wrong, add the script to `NO_CACHE` in
   `scripts/check-canal/steps.ts` and say so in the hand-back.
 - An audit over every item of a collection can remember each item's verdict
   (`scripts/gate/derived.ts`; the landmark abutter and under-model audits do).

@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, mergeGableHalves, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, longBand, mergeGableHalves, retailBay, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
@@ -25,6 +25,7 @@ import source from './kloveniersburgwal-117-143-footprints.json';
  *    round-headed dormer); the red neck-gable house (two bays, glazed first-floor band over a shop, neck gable with a
  *    segmental cap drawn over 3DBAG's flat wall top); two charcoal bell-gable houses over shops (a bay pair and a gable light
  *    each, bell outline with white cornice and arched cap).
+ * Shop windows (Cafe de Doelen's four, the three Staalstraat shops) are open retail bays (live retail, 2D sweep 2026-12-17).
  * The rule-placed stone bars and boxes on the bell gables are gone. Roofs (second pass, after the gallery-card review): each
  * house redrawn whole from its BAG footprint (`houseShells`): a front house under its own saddle, ridge parallel to its street,
  * from its cornice or gable-foot line, the rest of the lot flat behind it, the cafe flat; no 3DBAG shards or lumps remain.
@@ -153,9 +154,9 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
         s: [16.8, 24.6],
         bands: [[5.1, C.plinth], [99, C.brick]],
         wins: [
-          {s: 18.1, w: 2.0, y: [0.45, 4.55], o: SHOP(3, C.dark)},
+          retailBay(18.1, 2.0, [0.45, 4.55]),
           {s: 20.35, w: 1.3, y: [0.20, 4.55], o: DOOR(C.dark, 2.6)},
-          {s: 22.6, w: 2.4, y: [0.45, 4.55], o: SHOP(3, C.dark)},
+          retailBay(22.6, 2.4, [0.45, 4.55]),
           ...cells([17.6, 19.4, 21.3, 23.1], 1.15, RCAFE, () => SASH(2, 2)),
         ],
       },
@@ -198,8 +199,8 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
       s: [0, 10.3],
       bands: [[5.1, C.plinth], [99, C.brick]],
       wins: [
-        {s: 2.9, w: 1.6, y: [0.45, 4.55], o: SHOP(2, C.dark)},
-        {s: 6.15, w: 1.3, y: [0.45, 4.55], o: SHOP(2, C.dark)},
+        retailBay(2.9, 1.6, [0.45, 4.55]),
+        retailBay(6.15, 1.3, [0.45, 4.55]),
         ...cells([0.9, 5.4, 9.3], 1.05, RCAFE, () => SASH(2, 2)),
       ],
     }],
@@ -247,7 +248,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
         bands: [[3.75, C.plinth], [99, C.brick]],
         wins: [
           {s: 1.0, w: 1.0, y: [0.15, 3.45], o: DOOR(C.dark, 2.4)},
-          {s: 2.8, w: 2.0, y: [0.35, 3.45], o: SHOP(2, C.dark)},
+          retailBay(2.8, 2.0, [0.35, 3.45]),
           {s: 2.05, w: 3.5, y: [3.95, 5.55], o: SASH(4, 1)},
           ...cells([1.2, 3.0], 1.15, [[9.3, 11.0], [6.7, 8.5]], () => SASH(2, 2)),
           {s: 2.25, w: 1.2, y: [11.8, 13.3], o: SASH(2, 2)},
@@ -257,7 +258,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
         s: [4.1, 8.4],
         bands: [[3.8, C.plinth], [99, C.charcoal]],
         wins: [
-          {s: 5.3, w: 1.9, y: [0.35, 3.45], o: SHOP(2, C.dark)},
+          retailBay(5.3, 1.9, [0.35, 3.45]),
           {s: 7.4, w: 1.0, y: [0.15, 3.45], o: DOOR(C.dark, 2.4)},
           ...cells([5.5, 7.5], 1.2, [[4.6, 6.6]], () => SASH(2, 2)),
           {s: 6.6, w: 1.0, y: [7.8, 9.0], o: SASH(2, 2)},
@@ -268,7 +269,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
         bands: [[3.8, C.plinth], [99, C.charcoal]],
         wins: [
           {s: 9.4, w: 1.0, y: [0.15, 3.45], o: DOOR(C.dark, 2.4)},
-          {s: 11.0, w: 1.3, y: [0.35, 3.45], o: SHOP(2)},
+          retailBay(11.0, 1.3, [0.35, 3.45]),
           ...cells([9.8, 11.3], 1.0, [[4.6, 6.6]], () => SASH(2, 2)),
           {s: 10.8, w: 0.9, y: [7.9, 8.9], o: SASH(2, 2)},
         ],

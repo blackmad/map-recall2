@@ -615,6 +615,8 @@ export interface FrontIntent {
   hoist: boolean;
   shutters?: 'none' | 'ground' | 'all';
   shopfront?: ShopfrontIntent;
+  /** Architectural ground-floor retail portal filled at runtime by the live Storefronts 2.0 layer (`retailFront.ts`), instead of baking generic kit signage/pui into the GLB. */
+  retailSlot?: RetailSlotIntent | true;
   /** Stone dressing around the upper windows (colour: the palette's `stone`): a lintel slab, lintel + sill + jambs, or a keystone block over each head. Default none. */
   windowSurround?: typeof WINDOW_SURROUNDS[number];
   /** 0-based storeys carrying the surround; default every window storey above the shopfront. */
@@ -1167,6 +1169,16 @@ export interface ShopfrontIntent {
    * the pane) or a `segmental` one (rise 0.18 x the span), the wall cut round it. Absent = square heads, byte-identical.
    */
   head?: typeof SHOP_HEADS[number];
+  /** Explicit opt-in for architectural/flagship shopfronts (e.g. P.C. Hooftstraat custom stone/canopy puien) that stay baked in the GLB. */
+  bespoke?: boolean;
+  /**
+   * The pui closes round the shop door (P.C. Hooftstraat 123 Dolce & Gabbana, 114 Isabel Marant; feedback 64515296,
+   * 12e1715a): the door stops at its head while the display glass beside it runs to the glass head, and its frame stands
+   * 8 cm inside the glass spans' frames, so brick showed over the door and in two strips beside it. `true`: a head panel
+   * over the door and a jamb strip either side in the shop paint. A block face with `continuity.shopRooms` sets it on every
+   * shopfront. Absent = as before, byte-identical.
+   */
+  doorPui?: boolean;
   evidence?: string;
 }
 export const SHOP_HEADS = ['round', 'segmental'] as const;
@@ -1190,7 +1202,24 @@ export interface ShopSign {
 export const SIGN_MOUNTS = ['fascia', 'wall', 'glazing', 'awning'] as const;
 /** Characters the sign lettering can draw (signage.ts GLYPHS, case-folded). */
 export const SIGN_TEXT = /^[A-Za-z0-9&'.\- ]{1,40}$/;
-const SHOPFRONT_KEYS = ['colour', 'fascia', 'awning', 'name', 'sign', 'entrance', 'glazing', 'displayWindows', 'stallriser', 'stallriserColour', 'fasciaColour', 'residentialDoor', 'shopShare', 'bays', 'storeys', 'display', 'head', 'evidence'];
+const SHOPFRONT_KEYS = ['colour', 'fascia', 'awning', 'name', 'sign', 'entrance', 'glazing', 'displayWindows', 'stallriser', 'stallriserColour', 'fasciaColour', 'residentialDoor', 'shopShare', 'bays', 'storeys', 'display', 'head', 'doorPui', 'bespoke', 'evidence'];
+const RETAIL_SLOT_KEYS = ['paint', 'awning', 'residentialDoor', 'shopShare', 'bays', 'storeys', 'evidence'];
+
+export interface RetailSlotIntent {
+  /** Measured ground-floor pui paint hint (#rrggbb or swatch) for the live storefront when the live extract carries none. */
+  paint?: string;
+  /** Structural rigid canopy (`style: "rigid"`, optional `glassBlocks` / `wallCourses`) compiled as permanent architecture over the slot. */
+  awning?: ShopAwningIntent;
+  /** Separate street entrance to the upper dwellings at one end; the retail slot takes the remaining frontage. */
+  residentialDoor?: {side: 'left' | 'right'; colour?: string};
+  /** Share of the front width clear of end piers the retail slot covers beside a residentialDoor (0.4..1). */
+  shopShare?: number;
+  /** 0-based bay axes `[first, last]` on the front's grid the retail slot covers; other bays keep their door/windows. */
+  bays?: [number, number];
+  /** 1 (default, ground storey) or 2 (double-height retail bay spanning storeys 0 and 1). */
+  storeys?: 1 | 2;
+  evidence?: string;
+}
 const SIGN_KEYS = ['text', 'textColour', 'mount', 'background', 'span', 'align'];
 
 /** Fabric awning over the shop glass: `extent` is the covered share of the front width, as fractions from the viewer's left (default the whole shop front). */
@@ -2099,7 +2128,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
     if (f.extraDoorBays !== undefined) {
       if (f.doorBay === null) problems.push(`${at}.extraDoorBays: needs a doorBay`);
       else if (!Array.isArray(f.extraDoorBays) || !f.extraDoorBays.length || f.extraDoorBays.some((b, i) => !Number.isInteger(b) || b < 0 || b > bays[0] - 1 || b === f.doorBay || f.extraDoorBays!.indexOf(b) !== i)) problems.push(`${at}.extraDoorBays: distinct ground bays 0..${bays[0] - 1}, not the doorBay`);
-      if (f.shopfront || f.groundFront || f.doorArch) problems.push(`${at}.extraDoorBays: not with a shopfront, ground front or doorArch`);
+      if (f.shopfront || f.retailSlot || f.groundFront || f.doorArch) problems.push(`${at}.extraDoorBays: not with a shopfront, ground front or doorArch`);
     }
     if (f.doorLeaf !== undefined) {
       const d = f.doorLeaf as unknown as Record<string, unknown>, n = (v: unknown, a: number, b: number) => typeof v === 'number' && v >= a && v <= b;
@@ -2113,18 +2142,19 @@ export function validateIntent(input: unknown): CanalHouseIntent {
     if (f.doorRow !== undefined) {
       const r = f.doorRow as unknown as Record<string, unknown>, n = (v: unknown, a: number, b: number) => typeof v === 'number' && v >= a && v <= b;
       if (!r || typeof r !== 'object' || Object.keys(r).some(k => !['from', 'to', 'count', 'leaf'].includes(k)) || !n(r.from, 0, 1) || !n(r.to, 0, 1) || (r.to as number) - (r.from as number) < 0.1 || !Number.isInteger(r.count) || !n(r.count, 2, 6) || !n(r.leaf, 0.6, 1.6)) problems.push(`${at}.doorRow: {from, to (fractions of the front, span >= 0.1), count 2..6, leaf 0.6..1.6 m}`);
-      if (f.doorBay === null || f.doorArch || f.shopfront || f.groundFront || f.extraDoorBays || f.doorPairs) problems.push(`${at}.doorRow: needs a doorBay and no doorArch, shopfront, groundFront, extraDoorBays or doorPairs`);
+      if (f.doorBay === null || f.doorArch || f.shopfront || f.retailSlot || f.groundFront || f.extraDoorBays || f.doorPairs) problems.push(`${at}.doorRow: needs a doorBay and no doorArch, shopfront, groundFront, extraDoorBays or doorPairs`);
     }
     if (f.pairTransom !== undefined && (typeof f.pairTransom !== 'boolean' || !f.doorPairs)) problems.push(`${at}.pairTransom: true, with doorPairs`);
     if (f.wideGround !== undefined) {
       const w = f.wideGround as {from?: number; to?: number};
-      if (!w || !Number.isInteger(w.from) || !Number.isInteger(w.to) || w.from! < 0 || w.to! <= w.from! || w.to! > 8 || f.doorBay === null || f.doorBay === undefined || (f.doorBay >= w.from! && f.doorBay <= w.to!) || f.groundFront || f.shopfront) problems.push(`${at}.wideGround: {from, to} integer axes (from < to) with a doorBay outside the span, no groundFront or shopfront`);
+      if (!w || !Number.isInteger(w.from) || !Number.isInteger(w.to) || w.from! < 0 || w.to! <= w.from! || w.to! > 8 || f.doorBay === null || f.doorBay === undefined || (f.doorBay >= w.from! && f.doorBay <= w.to!) || f.groundFront || f.shopfront || f.retailSlot) problems.push(`${at}.wideGround: {from, to} integer axes (from < to) with a doorBay outside the span, no groundFront or shopfront`);
     }
     if (f.doorPairs !== undefined && (typeof f.doorPairs !== 'boolean' || f.doorBay === null || f.doorArch)) problems.push(`${at}.doorPairs: true, with a doorBay and no doorArch`);
     if (f.doorArch !== undefined) {
       const d = f.doorArch as unknown as Record<string, unknown>, n = (v: unknown, a: number, b: number) => typeof v === 'number' && v >= a && v <= b;
       if (!d || typeof d !== 'object' || Object.keys(d).some(k => k !== 'span' && k !== 'apex') || !n(d.span, 0.8, 2.6) || !n(d.apex, 1.8, 4) || (d.apex as number) < (d.span as number) / 2 + 1.2) problems.push(`${at}.doorArch: {span 0.8..2.6 m, apex 1.8..4 m and at least span / 2 + 1.2}`);
-      if (f.doorBay === null || f.shopfront?.residentialDoor || f.groundFront) problems.push(`${at}.doorArch: needs a doorBay (not a shop's residential door or a ground front)`);
+      const slotRd = typeof f.retailSlot === 'object' ? f.retailSlot.residentialDoor : undefined;
+      if (f.doorBay === null || f.shopfront?.residentialDoor || slotRd || f.groundFront) problems.push(`${at}.doorArch: needs a doorBay (not a shop's residential door or a ground front)`);
     }
     if (f.doorReveal !== undefined) problems.push(...doorRevealProblems(f.doorReveal, f, at));
     if (f.stoop !== undefined) problems.push(...stoopProblems(f.stoop, f, at));
@@ -2153,7 +2183,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       if (f.bayWindows.finish !== undefined && (f.bayWindows.finish !== 'painted' || f.bayWindows.bays === undefined)) problems.push(`${at}.bayWindows.finish: "painted", on a multi-bay erker (bays)`);
       // A timber oriel may start on the ground storey (Boterdiepstraat 9-33: the canted bay runs down to the pavement under
       // the console) unless the ground is a shopfront or a historic ground front.
-      const groundOriel = !!f.bayWindows.oriel && f.bayWindows.bays !== undefined && !f.shopfront && !f.groundFront;
+      const groundOriel = !!f.bayWindows.oriel && f.bayWindows.bays !== undefined && !f.shopfront && !f.retailSlot && !f.groundFront;
       f.bayWindows.storeys.forEach(v => count(v, `${at}.bayWindows.storeys`, groundOriel ? 0 : 1, f.storeys - 1));
     }
     if (f.bands !== undefined) oneOf(f.bands, ['none', 'storey', 'lintel', 'both', 'courses', 'speklagen', 'painted'], `${at}.bands`);
@@ -2352,6 +2382,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       if (sf.display !== undefined) colour(sf.display, `${at}.shopfront.display`);
       if (sf.head !== undefined) oneOf(sf.head, SHOP_HEADS, `${at}.shopfront.head`);
       if (sf.residentialDoor) { oneOf(sf.residentialDoor.side, ['left', 'right'], `${at}.shopfront.residentialDoor.side`); if (sf.residentialDoor.colour) colour(sf.residentialDoor.colour, `${at}.shopfront.residentialDoor.colour`); }
+      if (sf.doorPui !== undefined && typeof sf.doorPui !== 'boolean') problems.push(`${at}.shopfront.doorPui: true or false`);
       if (sf.storeys !== undefined && sf.storeys !== 1 && sf.storeys !== 2) problems.push(`${at}.shopfront.storeys: 1 or 2`);
       if (sf.storeys === 2 && f.storeys < 3) problems.push(`${at}.shopfront.storeys: a two-storey shop needs at least 3 storeys on the front`);
       if (sf.bays !== undefined) {
@@ -2370,6 +2401,35 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       if (sf.shopShare !== undefined && !(sf.shopShare >= 0.4 && sf.shopShare <= 1)) problems.push(`${at}.shopfront.shopShare: 0.4..1`);
       // fit.ts reads shopShare only beside a residentialDoor; alone it was silently dropped (a Bilderdijkstraat face drew a full-width shop).
       if (sf.shopShare !== undefined && !sf.residentialDoor) problems.push(`${at}.shopfront.shopShare: only with residentialDoor (it is ignored alone); give the shop its bays instead`);
+      if (sf.bespoke !== undefined && typeof sf.bespoke !== 'boolean') problems.push(`${at}.shopfront.bespoke must be boolean`);
+      if (f.retailSlot) problems.push(`${at}.retailSlot: not together with shopfront`);
+    }
+    if (f.retailSlot !== undefined && f.retailSlot !== true) {
+      const rs = f.retailSlot;
+      if (!rs || typeof rs !== 'object' || Array.isArray(rs)) problems.push(`${at}.retailSlot must be true or an object`);
+      else {
+        for (const k of Object.keys(rs)) if (!RETAIL_SLOT_KEYS.includes(k)) problems.push(`${at}.retailSlot.${k}: unknown field (one of ${RETAIL_SLOT_KEYS.join(', ')})`);
+        if (rs.paint !== undefined) colour(rs.paint, `${at}.retailSlot.paint`);
+        if (rs.residentialDoor) { oneOf(rs.residentialDoor.side, ['left', 'right'], `${at}.retailSlot.residentialDoor.side`); if (rs.residentialDoor.colour) colour(rs.residentialDoor.colour, `${at}.retailSlot.residentialDoor.colour`); }
+        if (rs.storeys !== undefined && rs.storeys !== 1 && rs.storeys !== 2) problems.push(`${at}.retailSlot.storeys: 1 or 2`);
+        if (rs.storeys === 2 && f.storeys < 3) problems.push(`${at}.retailSlot.storeys: a two-storey retail slot needs at least 3 storeys on the front`);
+        if (rs.bays !== undefined) {
+          const grid = f.axisGrid ?? Math.max(...(Array.isArray(f.bays) ? f.bays.slice(f.storeys > 1 ? 1 : 0) : [f.bays])), [a, b] = Array.isArray(rs.bays) ? rs.bays : [NaN, NaN];
+          if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b >= grid || a > b) problems.push(`${at}.retailSlot.bays: [first, last] bay axes with 0 <= first <= last < ${grid}`);
+          else {
+            if (rs.residentialDoor || rs.shopShare !== undefined) problems.push(`${at}.retailSlot.bays: not together with residentialDoor/shopShare (the bays say where the shop is)`);
+            if (a === 0 && b === grid - 1 && f.doorBay !== null) problems.push(`${at}.retailSlot.bays: the slot covers every bay, so doorBay ${f.doorBay} has no wall of its own; narrow the slot span or drop bays`);
+            if (f.doorBay !== null) {
+              const axes = storeyAxesOf(f, 0), axis = axes ? axes[f.doorBay] : undefined;
+              if (axis === undefined) problems.push(`${at}.retailSlot.bays: doorBay ${f.doorBay} is not on the shared grid (give the ground storey storeyAxes) so its overlap with the slot cannot be checked`);
+              else if (axis >= a && axis <= b) problems.push(`${at}.retailSlot.bays: slot bays ${a}..${b} cover the entrance bay (doorBay ${f.doorBay} = axis ${axis}); the residential entrance keeps its own door and wall`);
+            }
+          }
+        }
+        if (rs.shopShare !== undefined && !(rs.shopShare >= 0.4 && rs.shopShare <= 1)) problems.push(`${at}.retailSlot.shopShare: 0.4..1`);
+        if (rs.shopShare !== undefined && !rs.residentialDoor) problems.push(`${at}.retailSlot.shopShare: only with residentialDoor`);
+        if (rs.awning && rs.awning.style !== 'rigid') problems.push(`${at}.retailSlot.awning: only structural rigid canopies belong on a retailSlot (fabric awnings come from the live storefront)`);
+      }
     }
     if (f.windowSurround !== undefined) oneOf(f.windowSurround, WINDOW_SURROUNDS, `${at}.windowSurround`);
     if (f.glassTone !== undefined) {
@@ -2382,7 +2442,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       if (!f.windowSurround || f.windowSurround === 'none') problems.push(`${at}.surroundBays: only with a windowSurround`);
     }
     if (f.quoins !== undefined) oneOf(f.quoins, QUOINS, `${at}.quoins`);
-    const aw = f.shopfront?.awning;
+    const aw = f.shopfront?.awning ?? (typeof f.retailSlot === 'object' ? f.retailSlot.awning : undefined);
     if (aw) {
       oneOf(aw.style, AWNING_STYLES, `${at}.shopfront.awning.style`);
       colour(aw.colour, `${at}.shopfront.awning.colour`);
@@ -2549,7 +2609,7 @@ function paintedProblems(f: FrontIntent, at: string, oneOf: (v: unknown, allowed
       const w = `${at}.bandImposts[${k}]`;
       if (!b || typeof b !== 'object' || Object.keys(b).some(x => !['storey', 'at', 'height'].includes(x))) { p.push(`${w}: {storey, at, height?}`); return; }
       if (!Number.isInteger(b.storey) || b.storey < 0 || b.storey >= f.storeys) p.push(`${w}.storey: a storey index within 0..${f.storeys - 1}`);
-      else if (f.bandStoreys ? !f.bandStoreys.includes(b.storey) : b.storey === 0 && !!(f.shopfront || f.groundFront)) p.push(`${w}.storey: not a band storey`);
+      else if (f.bandStoreys ? !f.bandStoreys.includes(b.storey) : b.storey === 0 && !!(f.shopfront || f.retailSlot || f.groundFront)) p.push(`${w}.storey: not a band storey`);
       if (!frac(b.at, 0.1, 0.95)) p.push(`${w}.at: share of the window height, 0.1..0.95`);
       if (b.height !== undefined && !frac(b.height, 0.04, 0.4)) p.push(`${w}.height: 0.04..0.4 m`);
     });
@@ -2600,7 +2660,7 @@ export function paintedStoreyProblems(f: FrontIntent, at: string): string[] {
   if (ps.from !== undefined && !(typeof ps.from === 'number' && ps.from >= 0.05 && ps.from <= 4)) p.push(`${at}.paintedStoreys.from: 0.05..4 m over the storey floor`);
   const l = ps.storeys as number[];
   if (!Array.isArray(l) || !l.length || l.some((s, i) => !Number.isInteger(s) || s < 0 || s >= f.storeys || (i > 0 && s <= l[i - 1]))) p.push(`${at}.paintedStoreys.storeys: ascending storey indices within 0..${f.storeys - 1}`);
-  else if (l.includes(0) && (f.shopfront || f.groundFront)) p.push(`${at}.paintedStoreys.storeys: the ground storey holds a shop/ground front; paint the upper storeys`);
+  else if (l.includes(0) && (f.shopfront || f.retailSlot || f.groundFront)) p.push(`${at}.paintedStoreys.storeys: the ground storey holds a shop/ground front; paint the upper storeys`);
   if (typeof ps.colour !== 'string' || !/^#[0-9a-f]{6}$/i.test(ps.colour)) p.push(`${at}.paintedStoreys.colour: a #rrggbb paint colour`);
   if (f.bands === 'courses' && (f.courseStoreys ?? []).some(s => (l ?? []).includes(s))) p.push(`${at}.paintedStoreys: a storey is either laid in band brick (courseStoreys) or painted`);
   return p;
@@ -2613,7 +2673,7 @@ function courseProblems(f: FrontIntent, palette: PaletteIntent | undefined, at: 
   if (!(f.palette?.band ?? palette?.band)) p.push(`${at}.bands: courses are laid in the band brick; give palette.band`);
   const list = f.courseStoreys;
   if (list !== undefined && (!Array.isArray(list) || list.some((s, i) => !Number.isInteger(s) || s < 0 || s >= f.storeys || (i > 0 && s <= list[i - 1])))) p.push(`${at}.courseStoreys: ascending storey indices within 0..${f.storeys - 1}`);
-  if (Array.isArray(list) && list.includes(0) && (f.shopfront || f.groundFront)) p.push(`${at}.courseStoreys: the ground storey holds a shop/ground front; band the upper storeys`);
+  if (Array.isArray(list) && list.includes(0) && (f.shopfront || f.retailSlot || f.groundFront)) p.push(`${at}.courseStoreys: the ground storey holds a shop/ground front; band the upper storeys`);
   return p;
 }
 
@@ -2716,7 +2776,7 @@ function historicProblems(f: FrontIntent, at: string, colour: (v: unknown, where
     if (g?.bayWeights !== undefined && !(Array.isArray(g.bayWeights) && Array.isArray(g.bays) && g.bayWeights.length === g.bays.length && g.bayWeights.every(w => typeof w === 'number' && w > 0 && w <= 20))) problems.push(`${at}.groundFront.bayWeights: one weight (0..20] per bay`);
     if (g?.transom !== undefined && !(typeof g.transom === 'number' && g.transom >= 0.8 && g.transom <= 4)) problems.push(`${at}.groundFront.transom: 0.8..4 m over the ground`);
     if (g?.lights !== undefined && !(Number.isInteger(g.lights) && g.lights >= 2 && g.lights <= 6)) problems.push(`${at}.groundFront.lights: 2..6 lights per window bay`);
-    if (f.shopfront) problems.push(`${at}.groundFront: not together with shopfront (one ground storey)`);
+    if (f.shopfront || f.retailSlot) problems.push(`${at}.groundFront: not together with shopfront/retailSlot (one ground storey)`);
     if (f.basement !== 'none') problems.push(`${at}.groundFront: a ground front stands on the street; use basement "none"`);
   }
   if (f.roofFront !== undefined && f.roofFront !== 'mansard') problems.push(`${at}.roofFront: "mansard"`);

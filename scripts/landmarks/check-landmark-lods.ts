@@ -29,7 +29,10 @@ import {
 // Casino) and took the set to 6.56 MB.
 // 7 MB since round 20261120g: Magna Plaza's open belfries, lanterns and needles survive the silhouette guard (2.4k tris,
 // 46 KB) and Nieuwe Achtergracht 129 is new; the set reached 6.77 MB.
-const LOD2_MAX_AVG_BYTES = 14e3;
+// 14.1 KB since 2026-12-17 (low-poly upgrade): 26 Antigravity landmarks rebuilt from 0.5-12k to 2-39k triangles took the
+// set from ~13.9 to 14.06 KB even after per-id caps of 450-500 on twelve of them (landmarkLod.ts LOD2_MAX_TRIANGLES_BY_ID);
+// Antoni van Leeuwenhoek alone is 37 KB at the cap bound's floor.
+const LOD2_MAX_AVG_BYTES = 14.1e3;
 /** Lane R4-H (#252): the ordinary installs' lod1 + lod2 together (27 models; lod1 at 1024 px). */
 const ORDINARY_LOD_MAX_TOTAL_BYTES = 8e6;
 /**
@@ -93,7 +96,9 @@ for (const [id, model] of Object.entries(manifest.models)) {
   // Held models are out of the game; their manifest counts may lag the GLB.
   if (model.held || !fs.existsSync(`public/canal-drive/models/${id}.glb`)) continue;
   const row = table[id] as LandmarkLodEntry | undefined;
-  if (model.triangles >= LOD1_MIN_SOURCE_TRIANGLES && !row?.sourceHash) problems.push(`${id}: ${model.triangles} triangles but no lod1`);
+  // A model with a cheap lod1 source (lod1-sources.ts) is judged by that source: build-landmark-lods skips lod1 when the
+  // source it simplifies is under the minimum, even if the full GLB is over it (hash museum, conservatorium, 2026-12-17).
+  if (model.triangles >= LOD1_MIN_SOURCE_TRIANGLES && !row?.sourceHash && !lod1SourceHash(id)) problems.push(`${id}: ${model.triangles} triangles but no lod1`);
   if (model.lod1 && row?.sourceHash && model.lod1.sourceHash !== row.sourceHash) problems.push(`${id}: manifest lod1 and modelLods.json disagree`);
   if (row?.sourceHash && !!row.far !== wantsFarLod1(model.triangles, lod1SourceHash(id) != null)) problems.push(`${id}: lod1 is ${row.far ? 'far-form' : 'plain'} but ${model.triangles} triangles want ${row.far ? 'plain' : 'far-form'} (FAR_LOD1_MIN_SOURCE_TRIANGLES ${FAR_LOD1_MIN_SOURCE_TRIANGLES}); rebuild it`);
   if ((model.lod2?.sourceHash ?? null) !== (row?.lod2?.sourceHash ?? null)) problems.push(`${id}: manifest lod2 and modelLods.json disagree`);

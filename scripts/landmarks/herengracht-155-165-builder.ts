@@ -1,7 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {disc, poly, ringSlab, slab, type Frame} from './nearbar-kit';
 import {fabricAwning, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, drawShutters, longBand, type Front, type P2, type Shutters, type Win} from './hand-block-kit';
+import {buildHandBlock, drawShutters, longBand, retailBay, type Front, type P2, type Shutters, type Win} from './hand-block-kit';
+/** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): one void per shop; pui piers, transoms, fascias
+ *  and house doors stay. */
+const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import {bellCrestOutline, gableWall, type BellCrestSpec, type GableOpening} from './shell-gable-fit';
@@ -325,7 +328,7 @@ export function buildHerengracht155165(_w: number, _d: number, b: BuildingTools)
   // ---- 12: the white pui with its mezzanine and awning, the bell top --------------------------------------------------------
   const g12: BellCrestSpec = {axis: 2.07, half: 1.45, neckHalf: 0.8, footY: 13.15, shoulderY: 14.9, neckTopY: 14.9, headRise: 1.1};
   const f12 = front('w04-204', L12, [[5.25, C.white], [99, C.olBrick]], [
-    {s: 0.9, w: 1.15, y: [0.8, 2.8], o: SHOP(2)},
+    bay(0.325, 1.475, 2.8),
     {s: 2.15, w: 0.62, y: [0.5, 2.7], o: DOOR()},
     {s: 3.1, w: 0.58, y: [0.5, 2.7], o: DOOR()},
     {s: 1.0, w: 1.15, y: [3.7, 4.75], o: SASH(3, 2)},
@@ -343,9 +346,7 @@ export function buildHerengracht155165(_w: number, _d: number, b: BuildingTools)
   // ---- 10: the dark green wooden shop, the pointed bell top -------------------------------------------------------------------
   const g10: BellCrestSpec = {axis: 1.97, half: 1.9, neckHalf: 0.85, footY: 12.6, shoulderY: 15.9, neckTopY: 15.9, headRise: 0.4};
   const f10 = front('w04-204', L10, [[5.1, C.green], [99, C.olBrick]], [
-    {s: 0.95, w: 1.45, y: [0.8, 3.75], o: SHOP(1, [], C.green)},
-    {s: 2.3, w: 0.8, y: [0.4, 3.6], o: DOOR()},
-    {s: 3.3, w: 0.75, y: [0.8, 3.75], o: SHOP(1, [], C.green)},
+    bay(0.225, 3.675, 3.75), // both lights and the shop door between them; the green posts, transom lights and fascia stay
     {s: 1.95, w: 3.6, y: [3.95, 4.65], o: SHOP(4, [], C.green)},
     ...cells([1.1, 2.78], 1.1, [pair(5.6, 7.9)], SASH(2, 3)),
     {s: 1.95, w: 2.0, y: [9.0, 10.6], o: SASH(3, 2)},
@@ -360,7 +361,7 @@ export function buildHerengracht155165(_w: number, _d: number, b: BuildingTools)
   const f8 = front('w04-204', L8, [[5.05, C.white], [99, C.ol8]], [
     {s: 0.78, w: 0.62, y: [0.6, 3.1], o: DOOR()},
     {s: 0.78, w: 0.62, y: [3.15, 3.45], o: SASH(1, 1)},
-    {s: 2.66, w: 1.45, y: [1.2, 3.6], o: SHOP(2)},
+    bay(1.935, 3.385, 3.6),
     {s: 1.21, w: 1.3, y: [3.7, 4.6], o: SASH(3, 1)},
     {s: 2.7, w: 1.35, y: [3.7, 4.6], o: SASH(3, 1)},
     ...cells([1.09, 2.84], 1.2, [pair(5.75, 7.6), pair(8.4, 10.05)], SASH(2, 3)),
@@ -373,7 +374,7 @@ export function buildHerengracht155165(_w: number, _d: number, b: BuildingTools)
 
   // ---- 6: the brown wooden shop, the cornice ---------------------------------------------------------------------------------
   const f6 = front('w04-204', L6, [[3.6, C.h157], [99, C.ol8]], [
-    {s: 1.48, w: 1.95, y: [0.5, 3.0], o: SHOP(2)},
+    bay(0.505, 2.455, 3.0),
     {s: 3.08, w: 0.78, y: [0.3, 3.0], o: DOOR()},
     ...cells([1.18, 3.06], 1.15, [pair(3.95, 5.6)], SASH(2, 3)),
     {s: 1.0, w: 0.8, y: [6.0, 7.6], o: SASH(1, 2)},

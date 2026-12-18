@@ -113,3 +113,62 @@ test('floor caps: the cap ring is a constraint, its triangles sit at min(cap, re
   assert.deepEqual([...none.zMm], [...plain.zMm]);
   assert.deepEqual([...none.tris], [...plain.tris]);
 });
+
+test('G2c level regions: a cut strip breaks the mesh at its walls, each side on its own surface, no strip drawn, seams agree; none: byte-identical', () => {
+  // A cut 6 m wide along y = 50 from x = 60 to 160, its floor 4 m under the land (which slopes gently); it crosses the seam.
+  const land = (x: number, y: number) => 0.01 * x + 0.002 * y;
+  const inStrip = (x: number, y: number) => x >= 60 && x <= 160 && y >= 47 && y <= 53;
+  const floor = (x: number) => land(x, 50) - 4;
+  const surf = (x: number, y: number) => (inStrip(x, y) ? floor(x) : land(x, y));
+  const ring: Vec2[] = box(60, 47, 160, 53);
+  const inp = (key: string, rect: Rect, regions: boolean): SurfaceBakeInput => ({ key, rect, groups, features: [], restGroup: 4, height: surf, levelZ: [0.03, 0.14], ...(regions ? { relief: land, regions: [{ ring, z: (x: number) => floor(x) }] } : {}) });
+  const a = bakeSurface(inp('0_0', A, true), LOD0_OPTIONS), b = bakeSurface(inp('1_0', B, true), LOD0_OPTIONS);
+  for (const s of [a, b]) {
+    assert.equal(s.stats.failedEdges.length, 0);
+    assert.ok(s.stats.capTris > 0, 'the strip has its own triangles');
+    assert.equal(s.stats.stepTriangles, 0, 'no strip: the worker draws the walls');
+    // Every vertex stands on its own side's surface: on the wall line one copy at the floor, one at the land.
+    const x0 = s.rect[0];
+    const onWall = new Map<string, number[]>();
+    for (let i = 0; i < s.u.length; i++) {
+      const x = x0 + (s.u[i] / GRID_Q) * 100, y = (s.v[i] / GRID_Q) * 100, z = s.zMm[i] / 1000 - 0.03;
+      const nearWall = ((Math.abs(y - 47) < 0.02 || Math.abs(y - 53) < 0.02) && x > 59.98 && x < 160.02) || ((Math.abs(x - 60) < 0.02 || Math.abs(x - 160) < 0.02) && y > 46.98 && y < 53.02);
+      if (nearWall) { const k = `${s.u[i]},${s.v[i]}`; onWall.set(k, [...(onWall.get(k) ?? []), z]); continue; }
+      const want = inStrip(x, y) ? floor(x) : land(x, y);
+      assert.ok(Math.abs(z - want) < 0.005, `vertex at ${x.toFixed(2)},${y.toFixed(2)}: ${z.toFixed(3)} want ${want.toFixed(3)}`);
+    }
+    assert.ok(onWall.size > 0 && [...onWall.values()].every(zs => zs.length === 2 && Math.abs(Math.abs(zs[0] - zs[1]) - 4) < 0.05), `two copies on each wall vertex, 4 m apart: ${JSON.stringify([...onWall.values()].find(zs => !(zs.length === 2 && Math.abs(Math.abs(zs[0] - zs[1]) - 4) < 0.05)))}`);
+    // The relief error: within the tolerance everywhere (the jump is on the constraint, not inside a triangle).
+    assert.ok(s.stats.errMax <= 45, `errMax ${s.stats.errMax}`);
+  }
+  const seam = (s: typeof a, u: number) => { const o: string[] = []; for (let i = 0; i < s.u.length; i++) if (s.u[i] === u) o.push(`${s.v[i]}:${s.zMm[i]}:${s.oct[2 * i]}:${s.oct[2 * i + 1]}`); return [...new Set(o)].sort(); };
+  assert.deepEqual(seam(a, GRID_Q), seam(b, 0));
+  // Without regions: as the bake before G2c.
+  const plain = bakeSurface(inp('1_0', B, false), LOD0_OPTIONS), none = bakeSurface({ ...inp('1_0', B, false), regions: [] }, LOD0_OPTIONS);
+  assert.deepEqual([...none.zMm], [...plain.zMm]);
+  assert.deepEqual([...none.tris], [...plain.tris]);
+});
+
+test('LOD 1 with a floor cap: the capped triangles stand at the cap (their own copies), the abutment wall stands', () => {
+  const bank = (x: number, y: number) => (x > 130 ? 3 : x > 120 ? (x - 120) * 0.3 : 0) + 0.002 * y;
+  const ring: Vec2[] = box(110, 30, 150, 60), z = -1;
+  const capped = (x: number, y: number) => (x > 110 && x < 150 && y > 30 && y < 60 ? Math.min(z, bank(x, y)) : bank(x, y));
+  const b = bakeSurface({ key: '1_0', rect: B, groups, features: [], restGroup: 4, height: capped, relief: bank, caps: [{ ring, z }], levelZ: [0.03] }, LOD1_OPTIONS);
+  let inside = 0;
+  for (let i = 0; i < b.u.length; i++) { const x = 100 + (b.u[i] / GRID_Q) * 100, y = (b.v[i] / GRID_Q) * 100; if (x > 111 && x < 149 && y > 31 && y < 59) { inside++; assert.equal(b.zMm[i], -970, `${x},${y}`); } }
+  assert.ok(inside > 0);
+  assert.ok(b.stats.stepTriangles > 0, 'the abutment wall');
+});
+
+test('LOD 1: open water keeps its exact outline (the simplification moved the shore and cracked the land beside it)', () => {
+  // A pond across the west side whose south shore zigzags 0.2 m (under simplifyM): every shore vertex stays a vertex
+  // (before, 20 of them were simplified away).
+  const shore: Vec2[] = [];
+  for (let x = 20; x <= 60; x += 2) shore.push([x, 30 + (x % 4 === 0 ? 0 : 0.2)]);
+  const pond: PartitionFeature = { group: 0, id: 'pond', rings: [[[-10, 30], ...shore, [60, 50], [-10, 50]]] };
+  const b = bakeSurface({ key: '0_0', rect: A, groups, features: [pond], restGroup: 4, height, levelZ: [0.03] }, LOD1_OPTIONS);
+  const at = new Set([...b.u.keys()].map(i => `${Math.round((b.u[i] / GRID_Q) * 100 * 100)},${Math.round((b.v[i] / GRID_Q) * 100 * 100)}`));
+  for (const [x, y] of shore) assert.ok(at.has(`${Math.round(x * 100)},${Math.round(y * 100)}`), `shore vertex ${x},${y}`);
+  assert.ok(Math.abs(b.stats.closureM2) < 0.01);
+  assert.equal(b.stats.simplifiedAway, 0);
+});

@@ -23,6 +23,13 @@ export const GRID_Q = 65535;
 /** Transform ids: 1 = equirectangular lng/lat → metres, x = (lng − lng0)·kx, y = (lat − lat0)·ky. */
 export const TRANSFORM_EQUIRECT = 1;
 export const FLAG_DEBUG = 1, FLAG_OVERLAYS = 2, FLAG_MESHOPT = 4;
+/**
+ * G2c (lane ground-v2-g2c-20261218): baked on the worker's own riding surface (groundV2Height.ts: decks' lift, cut
+ * relief and open cut floors, the floor caps) with the open cut strips as level regions, not on the relief alone. The
+ * runtime's own zone (groundV2Keep.ts) then compares the worker's surface with that surface; a file without it, with
+ * the relief.
+ */
+export const FLAG_WORKER_SURFACE = 8;
 /** Bytes per vertex in the vertex stream: x u16, y u16, z u16, normal oct i8×2. */
 export const VERTEX_BYTES = 8;
 const HEADER_BYTES = 168, GROUP_BYTES = 12;

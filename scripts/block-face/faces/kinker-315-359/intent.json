@@ -68,20 +68,8 @@
      }
     ],
     "ground": {
-     "shopfront": {
-      "colour": "#3a3a36",
-      "fascia": true,
-      "fasciaColour": "#6a6a60",
-      "name": "Bestseller",
-      "sign": {
-       "text": "BESTSELLER",
-       "textColour": "#e8e8f0",
-       "mount": "fascia"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "displayWindows": 3,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#3a3a36",
       "evidence": "strip.jpg 2024-12-11 pand 1: BESTSELLER on the grey band over a newsagent left, a restaurant with grey lettering right, under a brown balustrade gallery; OSM node 4711284145 shop=newsagent"
      }
     },
@@ -134,15 +122,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#1e1e1e",
-      "fascia": true,
-      "fasciaColour": "#1e1e1e",
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 2: black fascia with white neon LE PANAM.., brick piers",
-      "name": "Le Paname"
+     "retailSlot": {
+      "paint": "#1e1e1e",
+      "evidence": "strip.jpg 2024-12-11 pand 2: black fascia with white neon LE PANAM.., brick piers"
      }
     }
    },
@@ -189,15 +171,9 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#1e1e1e",
-      "fascia": true,
-      "fasciaColour": "#1e1e1e",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 3: black fascia lettered G\u00d6N\u00dcL coiffure",
-      "name": "G\u0151n\u0171l"
+     "retailSlot": {
+      "paint": "#1e1e1e",
+      "evidence": "strip.jpg 2024-12-11 pand 3: black fascia lettered G\u00d6N\u00dcL coiffure"
      }
     }
    },
@@ -240,15 +216,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 4: brown timber shopfront with a transom row, no sign",
-      "name": "Pior"
+     "retailSlot": {
+      "paint": "#5a2e1c",
+      "evidence": "strip.jpg 2024-12-11 pand 4: brown timber shopfront with a transom row, no sign"
      }
     }
    },
@@ -291,13 +261,8 @@
       "crown": "dormer",
       "share": 0.34,
       "ground": {
-       "shopfront": {
-        "colour": "#5a2e1c",
-        "fascia": true,
-        "fasciaColour": "#4a2a1c",
-        "entrance": "left",
-        "glazing": "transom",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#5a2e1c",
         "evidence": "strip.jpg 2024-12-11 pand 5 left (327): timber shop, a poster in the window"
        }
       }
@@ -306,15 +271,9 @@
       "crown": "dormer",
       "share": 0.37,
       "ground": {
-       "shopfront": {
-        "colour": "#5a2e1c",
-        "fascia": true,
-        "fasciaColour": "#4a2a1c",
-        "entrance": "left",
-        "glazing": "transom",
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 5 centre (329): DA drogist logo and a pharmacy sign; OSM node 4899464722 shop=chemist",
-        "name": "DA drogist"
+       "retailSlot": {
+        "paint": "#5a2e1c",
+        "evidence": "strip.jpg 2024-12-11 pand 5 centre (329): DA drogist logo and a pharmacy sign; OSM node 4899464722 shop=chemist"
        }
       }
      },
@@ -329,15 +288,9 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#5a2e1c",
-        "fascia": true,
-        "fasciaColour": "#4a2a1c",
-        "entrance": "left",
-        "glazing": "transom",
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 5 right (331): Kinker Apotheek (OSM 4899464723)",
-        "name": "Kinker Apotheek"
+       "retailSlot": {
+        "paint": "#5a2e1c",
+        "evidence": "strip.jpg 2024-12-11 pand 5 right (331): Kinker Apotheek (OSM 4899464723)"
        }
       }
      }
@@ -389,15 +342,9 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#e8e2cc",
-      "fascia": true,
-      "fasciaColour": "#f0eee6",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 6: white board with a script 't Saoto huisje under a yellow band",
-      "name": "'t Saotohuisje"
+     "retailSlot": {
+      "paint": "#e8e2cc",
+      "evidence": "strip.jpg 2024-12-11 pand 6: white board with a script 't Saoto huisje under a yellow band"
      }
     }
    },
@@ -441,21 +388,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 7: blue board KINKER STOMERIJ & WASSERIJ",
-      "name": "Kinker Stomerij & Wasserij",
-      "sign": {
-       "text": "KINKER STOMERIJ & WASSERIJ",
-       "textColour": "#ffffff",
-       "mount": "fascia",
-       "background": "#2a5aa0"
-      }
+     "retailSlot": {
+      "paint": "#5a2e1c",
+      "evidence": "strip.jpg 2024-12-11 pand 7: blue board KINKER STOMERIJ & WASSERIJ"
      }
     }
    },
@@ -495,15 +430,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 8: brown fascia lettered STOFFEERDER with an AYS badge",
-      "name": "Ays"
+     "retailSlot": {
+      "paint": "#5a2e1c",
+      "evidence": "strip.jpg 2024-12-11 pand 8: brown fascia lettered STOFFEERDER with an AYS badge"
      }
     }
    },
@@ -543,15 +472,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#1e1e1e",
-      "fascia": true,
-      "fasciaColour": "#1e1e1e",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 9: black board with script lettering",
-      "name": "Aleppo Top"
+     "retailSlot": {
+      "paint": "#1e1e1e",
+      "evidence": "strip.jpg 2024-12-11 pand 9: black board with script lettering"
      }
     }
    },
@@ -591,20 +514,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 10: BYLIMA in white letters on the brown fascia",
-      "name": "ByLima",
-      "sign": {
-       "text": "BYLIMA",
-       "textColour": "#f0eee6",
-       "mount": "fascia"
-      }
+     "retailSlot": {
+      "paint": "#5a2e1c",
+      "evidence": "strip.jpg 2024-12-11 pand 10: BYLIMA in white letters on the brown fascia"
      }
     }
    },
@@ -650,15 +562,9 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#1e1e1e",
-      "fascia": true,
-      "fasciaColour": "#1e1e1e",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 11: neon lettering over a phone-repair display",
-      "name": "Lenexo"
+     "retailSlot": {
+      "paint": "#1e1e1e",
+      "evidence": "strip.jpg 2024-12-11 pand 11: neon lettering over a phone-repair display"
      }
     }
    },
@@ -709,15 +615,9 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 12: hidden by a truck",
-      "name": "Snel Repair"
+     "retailSlot": {
+      "paint": "#5a2e1c",
+      "evidence": "strip.jpg 2024-12-11 pand 12: hidden by a truck"
      }
     }
    },
@@ -761,15 +661,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 13: hidden by a truck",
-      "name": "De Kinker"
+     "retailSlot": {
+      "paint": "#5a2e1c",
+      "evidence": "strip.jpg 2024-12-11 pand 13: hidden by a truck"
      }
     }
    },
@@ -809,20 +703,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 14: BOBOS CHICKEN in white letters on the brown fascia",
-      "name": "Bobos Chicken",
-      "sign": {
-       "text": "BOBOS CHICKEN",
-       "textColour": "#f0eee6",
-       "mount": "fascia"
-      }
+     "retailSlot": {
+      "paint": "#5a2e1c",
+      "evidence": "strip.jpg 2024-12-11 pand 14: BOBOS CHICKEN in white letters on the brown fascia"
      }
     }
    },
@@ -859,15 +742,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 15: PAKKETDIENST DE KINKER lettered on the fascia",
-      "name": "Pakketdienst de Kinker"
+     "retailSlot": {
+      "paint": "#5a2e1c",
+      "evidence": "strip.jpg 2024-12-11 pand 15: PAKKETDIENST DE KINKER lettered on the fascia"
      }
     }
    },
@@ -913,13 +790,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#5a2e1c",
       "evidence": "strip.jpg 2024-12-11 pand 16: a yellow and green painted display window"
      }
     }
@@ -956,15 +828,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 17: yellow and green painted display window",
-      "name": "Finalemente Brasil"
+     "retailSlot": {
+      "paint": "#5a2e1c",
+      "evidence": "strip.jpg 2024-12-11 pand 17: yellow and green painted display window"
      }
     }
    },
@@ -1004,13 +870,8 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#5a2e1c",
       "evidence": "strip.jpg 2024-12-11 pand 18: yellow and green painted display window"
      }
     }
@@ -1042,15 +903,9 @@
     "type": "kinker-1902-balcony-axis",
     "crown": "dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5a2e1c",
-      "fascia": true,
-      "fasciaColour": "#4a2a1c",
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 19: house listings in the window",
-      "name": "Fred Koot"
+     "retailSlot": {
+      "paint": "#5a2e1c",
+      "evidence": "strip.jpg 2024-12-11 pand 19: house listings in the window"
      }
     }
    },

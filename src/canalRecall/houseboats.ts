@@ -11,14 +11,19 @@
 //     amidships with plants on its roof, a wheelhouse aft and a Dutch flag at the stern.
 // Real Amsterdam houseboats are cheerful: cream, sky blue, sage, ochre and barn red
 // cabins, green roofs, bright doors. Dark hulls stay on the barges, where they are true.
-// Each boat's form, cabin length and roof colour come from the extract where a person
-// read them off the orthophoto (scripts/houseboat-kinds/enrich.ts); what nobody could see
-// is derived from the footprint and a hash of the id, so a boat keeps its look between
-// sessions. Outlines over open water (a berth the boat has left) are not drawn. Flat colours only, recoloured per Building look by the caller.
+// Each boat's form, cabin length, roof shape and roof colour come from the extract where a
+// person read them off the orthophoto (scripts/houseboat-kinds/enrich.ts); what nobody could
+// see is derived from the footprint (an ark's roof defaults to flat, as nearly every ark reads
+// on the photo) and a hash of the id, so a boat keeps its look between sessions;
+// `houseboatReceipt` says which. A ship mapped as a rectangle gets a synthetic hull plan
+// (houseboatShipPlan.ts); an ark outline over OVERSIZE_ARK_M2 is a bare pontoon. Outlines over open water (a berth the boat has left) are not drawn. Flat colours only, recoloured per Building look by the caller.
 
 import earcut from 'earcut';
 import { fitRect } from './roofMesh.js';
-import type { KitPartGeometry, KitTri } from './landmarkKits.js';
+import { ringArea, syntheticShipPlan } from './houseboatShipPlan.js';
+import type { KitPartGeometry } from './landmarkKits.js';
+import { bowEndFromBerth, quayFittings, quayPlan, type HouseboatQuay } from './houseboatQuay.js';
+import { TriSink, bike, bollard, box as partBox, camberedRoof, dinghy, drawOpening, loftedHull, planOpenings, prism, railing, rudder, sailingRig, sedum, solarPanels, windlass, PART_COLOURS, type BoatXY, type Opening, type Tier, type WallVocab } from './houseboatParts.js';
 
 export type HouseboatKind = 'ark' | 'barge' | 'hullbox';
 export type Houseboat = {
@@ -27,6 +32,12 @@ export type Houseboat = {
   kind?: string;
   /** Read off the orthophoto: the boat's form, an empty berth, the roofed share of the length, the roof colour. */
   form?: HouseboatKind; stale?: true; cabinShare?: number; roofHex?: string;
+  /** An ark's roof read off the orthophoto (scripts/houseboat-kinds/rect-labels.json); OSM `roof` wins. */
+  roofShape?: 'flat' | 'gable';
+  /** Storeys measured on the AHN4 surface model (scripts/houseboat-kinds/storeys.ts); OSM `building:levels` wins. */
+  levelsFrom?: 'ahn';
+  /** The berth read ahead of time from the own ground (scripts/houseboat-kinds/quays.ts, houseboatQuay.ts). */
+  quay?: HouseboatQuay;
 };
 type V3 = [number, number, number];
 
@@ -50,6 +61,8 @@ const DOORS = ['#c0392b', '#2f6e4f', '#2d5d8c', '#efc24a', '#3d3d3d', '#7b4a8c']
 const FLOWERS = ['#e0475a', '#f08a3c', '#e86fa8', '#f4d54a', '#ffffff'];
 const SKYLIGHT = '#b9c7cf', DECK = '#b08a5c', GLASS = '#4d687d', FRAME = '#f7f3ea', GUNWALE = '#f1ece0', LEAF = '#4f8a3c', POT = '#b8643c', PIPE = '#2f2f2f';
 const FLAG = ['#ae1c28', '#ffffff', '#21468b'];
+/** Bitumen under a solar array, and a sailing barge's tarred hatch covers. */
+const SOLAR_BED = '#55595d', HATCH_COVER = '#4a3b2c';
 /** Water level is the map's ground plane; the hull's waterline sits just below it. */
 const WATERLINE = -0.1;
 
@@ -60,18 +73,8 @@ function hash(text: string): number {
 }
 const pick = <T>(list: readonly T[], id: string, salt: string) => list[Math.floor(hash(`${id}:${salt}`) * list.length) % list.length];
 
-class Sink {
-  readonly tris: KitTri[] = [];
-  tri(a: V3, b: V3, c: V3, hex: string, hint: V3) {
-    const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-    let n: V3 = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
-    if (n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] < 0) { [b, c] = [c, b]; n = [-n[0], -n[1], -n[2]]; }
-    const l = Math.hypot(...n);
-    if (l < 1e-9) return;
-    this.tris.push({ p: [a, b, c], uv: [[0, 0], [1, 0], [1, 1]], layer: 'flat', hex, n: [n[0] / l, n[1] / l, n[2] / l] });
-  }
-  quad(a: V3, b: V3, c: V3, d: V3, hex: string, hint: V3) { this.tri(a, b, c, hex, hint); this.tri(a, c, d, hex, hint); }
-}
+/** The generator's triangle sink (houseboatParts.ts TriSink). */
+const Sink = TriSink;
 
 type P2 = readonly (readonly [number, number])[];
 /** Width of the outline across the boat at `a` along it (max − min crossing), and the
@@ -181,15 +184,149 @@ function clipPlan(poly: [number, number][], axis: 0 | 1, value: number, above: b
   return out;
 }
 
-/** One boat's triangles in local metres from `origin` (x east, y north, z up). */
-export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: number }): KitPartGeometry | null {
+/**
+ * m² — an ark outline larger than this is not one cabin box: the extract's arks run to
+ * 418 m² (a 60 m ark) and then jump to 703 m² and beyond (Bunkerstation Slurink, floating
+ * offices and pavilions up to 2,576 m²). Those draw as a bare pontoon until a bespoke
+ * model exists (`npx tsx scripts/houseboat-kinds/oversize.ts` lists them). The same figure
+ * as ownGround/moorings.ts's MOORING_MAX_AREA_M2.
+ */
+export const OVERSIZE_ARK_M2 = 600;
+
+type Frame = NonNullable<ReturnType<typeof houseboatFrame>>;
+export type HouseboatReceipt = {
+  /** What is drawn: nothing, a bare pontoon, or a kind. */
+  draw: 'hidden' | 'pontoon' | HouseboatKind;
+  /** Where the kind came from: pinned in code, read off the photo, the footprint shape, or the hash split. */
+  form: 'override' | 'photo' | 'footprint' | 'hash';
+  /** Hull plan: the mapped outline, or a synthetic ship plan for a ship mapped as a rectangle. */
+  hull: 'traced' | 'synthetic';
+  /** An ark's roof: OSM's roof tag, read off the photo, or the flat default. Ships carry a flat cabin roof. */
+  roof: 'osm' | 'photo' | 'default';
+  /** Roof colour: the photo's roof class, or the hash palette. */
+  roofColour: 'photo' | 'hash';
+  /** G6: which long side of an ark or hullbox cabin faces the water (sliding doors, picture windows). Nothing
+   *  in the extract says where the quay is yet, so a hash of the id picks the side ('none': barges, pontoons). */
+  waterSide: 'quay' | 'hash' | 'none';
+  /** Storeys: OSM's `building:levels`, measured on AHN (G7), or one. */
+  levels: 'osm' | 'ahn' | 'default';
+  /** G5: gangway, lines and fenders to the berth read from the own ground (near tier), or none. */
+  quay: 'read' | 'none';
+  /** G4: a sailing-barge rig (mast, boom, leeboards). No tag says a boat is rigged: an open barge moored in the
+   *  Museumhaven box (MUSEUMHAVEN) gets one by location. */
+  rig: 'location' | 'none';
+  /** G8: the photo's roof class drawn as solar panels or sedum; `read-not-drawn` where the class is read but the
+   *  roof cannot carry it (a gabled or barrel ark roof). */
+  roofCover: 'solar' | 'sedum' | 'read-not-drawn' | 'none';
+  /** G8: roof terrace, dinghy and bikes (near tier only) are not on the photo: a hash of the id draws them on a
+   *  few boats (DECK_LIFE shares), so they are 'hash' on every boat that can carry them. */
+  deckLife: 'hash' | 'none';
+};
+
+/** Museumhaven Amsterdam, Oosterdok between NEMO and the Scheepvaartmuseum: [west, south, east, north]. The
+ *  historic fleet (tjalken, klippers, aken) is moored along the east quay; OSM tags none of them. */
+export const MUSEUMHAVEN: readonly [number, number, number, number] = [4.9112, 52.3718, 4.9140, 52.3746];
+/** Share of eligible boats that carry each deck-life part (near tier), by hash: sparing on purpose. */
+export const DECK_LIFE = { terrace: 0.2, dinghy: 0.18, bikes: 0.3 } as const;
+/** Roof classes (scripts/houseboat-kinds/roofClass.ts ROOF_CLASS_HEX) the roof cover reads. */
+export const ROOF_CLASS = { solar: '#3b4a5e', sedum: '#7c9a5e', moss: '#5f7a4a' } as const;
+
+export type HouseboatGeometryOptions = {
+  /** `far` (default): the whole city's mesh. `near`: the richer mesh for boats near the rider (G3). */
+  tier?: Tier;
+  /** The G3-G8 parts (hold roofs, window vocabulary, roof cover, rig). Off: the pre-G3 mesh, byte-identical.
+   *  Default: `houseboatPartsOn()`. */
+  parts?: boolean;
+};
+
+let partsCached: boolean | undefined;
+/** Default on; `?houseboatParts=0` (HOUSEBOAT_PARTS=0, or the global `__canalRecallHouseboatParts` false) draws the pre-G3 boats. */
+export function houseboatPartsOn(): boolean {
+  const g = globalThis as { __canalRecallHouseboatParts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallHouseboatParts === 'boolean') return g.__canalRecallHouseboatParts;
+  return (partsCached ??= !/[?&]houseboatParts=0\b/.test(g.location?.search ?? '') && g.process?.env?.HOUSEBOAT_PARTS !== '0');
+}
+
+const inMuseumhaven = (boat: Pick<Houseboat, 'ring'>) => { const [lng, lat] = boat.ring[0]; return lng >= MUSEUMHAVEN[0] && lng <= MUSEUMHAVEN[2] && lat >= MUSEUMHAVEN[1] && lat <= MUSEUMHAVEN[3]; };
+
+/** Which of a boat's drawn fields were read (OSM, photo) and which were defaulted or hashed. */
+export function houseboatReceipt(boat: Houseboat, frame: Frame | null = houseboatFrame(boat)): HouseboatReceipt {
+  const override = HOUSEBOAT_KIND_OVERRIDES[boat.id];
+  const footprint = frame ? classifyHouseboatHull(frame.local, frame.length, frame.width) : 'ark';
+  const kind: HouseboatKind = override ?? boat.form ?? (frame ? houseboatKind(boat.id, frame.local, frame.length, frame.width) : 'ark');
+  const form = override ? 'override' : boat.form ? 'photo' : footprint === 'ark' ? 'footprint' : 'hash';
+  const oversize = kind === 'ark' && !!frame && Math.abs(ringArea(frame.local)) > OVERSIZE_ARK_M2;
+  const draw = boat.stale ? 'hidden' : oversize ? 'pontoon' : kind;
+  const roof = kind !== 'ark' ? 'default' : boat.roof ? 'osm' : boat.roofShape ? 'photo' : 'default';
+  const rig = draw === 'barge' && inMuseumhaven(boat) ? 'location' : 'none';
+  const cover = boat.roofHex === ROOF_CLASS.solar ? 'solar' : boat.roofHex === ROOF_CLASS.sedum || boat.roofHex === ROOF_CLASS.moss ? 'sedum' : null;
+  // Arks carry a cover on a flat roof only; a rigged barge's hatch covers carry none.
+  const coverable = draw === 'hullbox' || (draw === 'barge' && rig === 'none') || (draw === 'ark' && arkRoof(boat) === 'flat');
+  return {
+    draw,
+    form,
+    hull: kind !== 'ark' && footprint === 'ark' ? 'synthetic' : 'traced',
+    roof,
+    roofColour: boat.roofHex ? 'photo' : 'hash',
+    waterSide: draw === 'ark' || draw === 'hullbox' ? (quaySide(boat) ? 'quay' : 'hash') : 'none',
+    levels: boat.levelsFrom === 'ahn' ? 'ahn' : boat.levels ? 'osm' : 'default',
+    quay: draw !== 'hidden' && boat.quay && boat.quay.berth !== 'open' && boat.quay.berth !== 'onLand' ? 'read' : 'none',
+    rig,
+    roofCover: !cover || draw === 'hidden' || draw === 'pontoon' ? 'none' : coverable ? cover : 'read-not-drawn',
+    deckLife: draw === 'hidden' || draw === 'pontoon' ? 'none' : 'hash',
+  };
+}
+
+/** The water side (v sign) when the berth puts the quay along a long side. */
+function quaySide(boat: Houseboat, origin?: { lng: number; lat: number }): 1 | -1 | null {
+  if (!boat.quay) return null;
+  const frame = houseboatFrame(boat, origin);
+  const plan = frame ? quayPlan(frame, boat.quay, origin ?? { lng: boat.ring[0][0], lat: boat.ring[0][1] }) : null;
+  return plan && plan.axis === 'v' ? (-plan.sign as 1 | -1) : null;
+}
+
+/** An ark's roof: OSM's tag first, then the photo, else flat. */
+function arkRoof(boat: Houseboat): 'gable' | 'barrel' | 'flat' {
+  if (boat.roof === 'gabled' || boat.roof === 'hipped') return 'gable';
+  if (boat.roof === 'round') return 'barrel';
+  if (boat.roof) return 'flat';
+  return boat.roofShape === 'gable' ? 'gable' : 'flat';
+}
+
+/**
+ * One boat's triangles in local metres from `origin` (x east, y north, z up). `options.tier`
+ * `near` draws the richer mesh for boats close to the rider (lofted hulls, framed openings,
+ * deck hardware, deck life); `options.parts` false draws the pre-G3 mesh byte for byte.
+ */
+export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: number }, options: HouseboatGeometryOptions = {}): KitPartGeometry | null {
   if (boat.stale) return null;
   const frame = houseboatFrame(boat, origin);
   if (!frame) return null;
-  const { pts, ux, uy, vx, vy, cx, cy } = frame, L = frame.length, W = frame.width;
+  const { ux, uy, vx, vy, cx, cy } = frame, L = frame.length, W = frame.width;
   const at = (a: number, b: number, z: number): V3 => [cx + ux * a + vx * b, cy + uy * a + vy * b, z];
+  const receipt = houseboatReceipt(boat, frame);
+  // A ship mapped as a rectangle: draw its hull from a synthetic ship plan (bow end by hash;
+  // the rectangle cannot say which end it is).
+  const P = options.parts ?? houseboatPartsOn();
+  // G5: the berth read from the own ground. A ship moored end-on lies stern to the quay, so its bow end comes from the berth.
+  const quayP = P ? quayPlan(frame, boat.quay, origin) : null;
+  const bowAt = (P ? bowEndFromBerth(quayP) : null) ?? (hash(`${boat.id}:bow`) < 0.5 ? -1 : 1);
+  const local = receipt.hull === 'synthetic' ? syntheticShipPlan(L, W, bowAt) : frame.local;
+  const pts = receipt.hull === 'synthetic' ? local.map(([a, b]) => { const p = at(a, b, 0); return [p[0], p[1]] as [number, number]; }) : frame.pts;
   const dir = (a: number, b: number, z: number): V3 => [ux * a + vx * b, uy * a + vy * b, z];
   const sink = new Sink(), id = boat.id;
+  // G3-G8 parts: `P` turns them on (far and near); `near` adds the near tier's detail.
+  const tier: Tier = P && options.tier === 'near' ? 'near' : 'far', near = tier === 'near';
+  const fr: BoatXY = { at, dir }, rnd = (salt: string) => hash(`${id}:${salt}`);
+  const waterSide: 1 | -1 = (quayP && quayP.axis === 'v' ? (-quayP.sign as 1 | -1) : null) ?? (hash(`${id}:water`) < 0.5 ? -1 : 1);
+  /** G5 (near tier): gangway, mooring lines and fenders to the quay, added to the boat's own triangles. */
+  const moor = (deckZ: number, gangwayAt?: number) => { if (near && quayP) sink.tris.push(...quayFittings(frame, quayP, { deckZ, gangwayAt })); };
+  /** Openings planned along a side wall (G6) and drawn. */
+  const wall = (start: number, end: number, wallB: number, floor: number, vocab: WallVocab, salt: string): Opening[] => {
+    const plan = planOpenings(start, end, vocab, k => rnd(`${salt}:${k}`));
+    for (const o of plan) drawOpening(sink, fr, o, wallB, floor, tier);
+    return plan;
+  };
   /** An axis-aligned box in the boat frame; `hex` colours the lid (none when null), `side` the walls. */
   const box = (a0: number, a1: number, b0: number, b1: number, z0: number, z1: number, hex: string | null, bottom = false, side = hex ?? PIPE) => {
     if (hex) sink.quad(at(a0, b0, z1), at(a1, b0, z1), at(a1, b1, z1), at(a0, b1, z1), hex, [0, 0, 1]);
@@ -228,9 +365,15 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     for(let i=0;i<ring.length;i++){const p=ring[i],q=ring[(i+1)%ring.length];sink.quad([p[0],p[1],base],[q[0],q[1],base],[q[0],q[1],top],[p[0],p[1],top],side,area>0?[q[1]-p[1],p[0]-q[0],0]:[p[1]-q[1],q[0]-p[0],0]);}
   };
   const roofHex = boat.roofHex ?? pick(ROOFS, id, 'roof'), doorHex = pick(DOORS, id, 'door');
-  const form = HOUSEBOAT_KIND_OVERRIDES[id] ?? boat.form ?? houseboatKind(id, frame.local, L, W);
+  const form = receipt.draw;
   const share = boat.cabinShare;
 
+  if (form === 'pontoon') {
+    // Too big for one cabin box (OVERSIZE_ARK_M2): the mapped pontoon alone, decked.
+    pontoon(pts, WATERLINE, 0.5, pick(ARK_HULLS, id, 'hull'));
+    moor(0.5);
+    return { id, tris: sink.tris };
+  }
   if (form === 'ark') {
     // An ark: pontoon, cabin over most of it, an open deck at one end.
     const cabinHex = pick(ARK_CABINS, id, 'cabin'), hullHex = pick(ARK_HULLS, id, 'hull');
@@ -247,6 +390,14 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     if(deck.length>=3)pontoon(deck.map(([a,b])=>{const p=at(a,b,0);return [p[0],p[1]];}),hullTop,hullTop+.08,DECK);
     box(a0, a1, -half, half, hullTop, top, cabinHex);
     for (let level = 0; level < levels; level++) {
+      if (P) {
+        // G6: the water side opens up (a sliding door by the deck, picture windows); the quay side keeps
+        // small windows and a blank utility stretch at the far end. Planned from the deck end.
+        const from = deckAtStart ? a0 + 0.1 : a1 - 0.1, to = deckAtStart ? a1 - 0.1 : a0 + 0.1, floor = hullTop + level * 2.5;
+        wall(from, to, waterSide * half, floor, level === 0 ? 'ark-water' : 'hullbox-water', `ark-w${level}`);
+        wall(from, to, -waterSide * half, floor, 'ark-quay', `ark-q${level}`);
+        continue;
+      }
       const z0 = hullTop + level * 2.5 + 0.8, z1 = z0 + 1.2;
       sideWindows(a0 + 0.4, a1 - 0.4, -half, z0, z1, 2.3, 1.4);
       sideWindows(a0 + 0.4, a1 - 0.4, half, z0, z1, 2.3, 1.4);
@@ -258,10 +409,10 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     sink.quad(at(doorA, -0.45, hullTop + 0.05), at(doorA, 0.45, hullTop + 0.05), at(doorA, 0.45, hullTop + 2.05), at(doorA, -0.45, hullTop + 2.05), doorHex, endDir);
     if (half > 1.6) sink.quad(at(doorA, 0.8, hullTop + 0.9), at(doorA, Math.min(half - 0.3, 2.2), hullTop + 0.9), at(doorA, Math.min(half - 0.3, 2.2), hullTop + 1.9), at(doorA, 0.8, hullTop + 1.9), GLASS, endDir);
     const deckMid = deckAtStart ? -L / 2 + deckLen * 0.5 : L / 2 - deckLen * 0.5;
+    moor(deckZ, deckMid);
     if (W > 2.6) plant(deckMid, -W / 2 + 0.55, deckZ, 'p1');
     if (W > 4 && hash(`${id}:p2`) < 0.7) plant(deckMid, W / 2 - 0.55, deckZ, 'p2');
-    const roofKind = boat.roof === 'gabled' || boat.roof === 'hipped' ? 'gable' : boat.roof === 'round' ? 'barrel' : boat.roof === 'flat' ? 'flat'
-      : (r => r < 0.22 ? 'gable' : r < 0.45 ? 'barrel' : 'flat')(hash(`${id}:pitch`));
+    const roofKind = arkRoof(boat);
     // The stove pipe stands at the far end from the deck.
     const pipeA = deckAtStart ? a1 - 1.0 : a0 + 1.0, pipeB = half * 0.45;
     if (roofKind === 'gable') {
@@ -285,8 +436,46 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
       pipe(pipeA, pipeB, top + rise * Math.sqrt(Math.max(0, 1 - (pipeB / half) ** 2)) - 0.1);
     } else {
       // Flat roof: a thin slab with a white fascia, often green.
-      box(a0 - 0.15, a1 + 0.15, -half - 0.15, half + 0.15, top, top + 0.2, roofHex, true, FRAME);
+      // G8: a roof the photo reads as solar is bitumen under its panels.
+      box(a0 - 0.15, a1 + 0.15, -half - 0.15, half + 0.15, top, top + 0.2, P && receipt.roofCover === 'solar' ? SOLAR_BED : roofHex, true, FRAME);
       pipe(pipeA, pipeB, top + 0.2);
+      if (P) {
+        // A roof terrace (near, by hash) at the deck end: a railing round the last few metres, a pot or two.
+        const terrace = near && receipt.roofCover !== 'solar' && L > 8 && rnd('terrace') < DECK_LIFE.terrace;
+        const tLen = Math.min(4, (a1 - a0) * 0.4), t0 = deckAtStart ? a0 - 0.1 : a1 + 0.1 - tLen, t1 = t0 + tLen, zr = top + 0.2;
+        const free0 = terrace && deckAtStart ? t1 + 0.2 : a0 + 0.2, free1 = terrace && !deckAtStart ? t0 - 0.2 : a1 - 0.2;
+        // Keep the cover clear of the stove pipe's end.
+        const c0 = deckAtStart ? free0 : Math.max(free0, a0 + 1.6), c1 = deckAtStart ? Math.min(free1, a1 - 1.6) : free1;
+        if (receipt.roofCover === 'solar') solarPanels(sink, fr, c0, c1, -half, half, zr, tier);
+        else if (receipt.roofCover === 'sedum') sedum(sink, fr, c0, c1, -half, half, zr, tier, rnd);
+        if (terrace) {
+          const e = deckAtStart ? t0 : t1, inner = deckAtStart ? t1 : t0;
+          railing(sink, fr, e, -half, e, half, zr);
+          for (const sg of [-1, 1]) railing(sink, fr, e, sg * half, inner, sg * half, zr);
+          plant((t0 + t1) / 2, -waterSide * (half - 0.5), zr, 'tp1');
+        }
+      }
+    }
+    if (near) {
+      // Cabin trim: white corner boards, a window in the far end wall; fenders along the quay side.
+      for (const ea of [a0, a1]) for (const sg of [-1, 1]) partBox(sink, fr, ea - 0.07, ea + 0.07, sg * half - 0.07, sg * half + 0.07, hullTop, top, null, FRAME);
+      const farEnd = deckAtStart ? a1 + 0.04 : a0 - 0.04, farDir = dir(deckAtStart ? 1 : -1, 0, 0);
+      if (half > 1.3) for (let level = 0; level < levels; level++) {
+        const z0 = hullTop + level * 2.5 + 1.0, z1 = z0 + 1.0, bw = Math.min(0.7, half - 0.5);
+        sink.quad(at(farEnd, -bw - 0.1, z0 - 0.1), at(farEnd, bw + 0.1, z0 - 0.1), at(farEnd, bw + 0.1, z1 + 0.1), at(farEnd, -bw - 0.1, z1 + 0.1), FRAME, farDir);
+        const fa = farEnd + (deckAtStart ? 0.02 : -0.02);
+        sink.quad(at(fa, -bw, z0), at(fa, bw, z0), at(fa, bw, z1), at(fa, -bw, z1), GLASS, farDir);
+      }
+      const nF = Math.max(2, Math.min(5, Math.floor(L / 4)));
+      for (let k = 0; k < nF; k++) { const fa = -L / 2 + L * (k + 0.5) / nF, fb = -waterSide * (W / 2 + 0.12); partBox(sink, fr, fa - 0.25, fa + 0.25, fb - 0.12, fb + 0.12, 0.05, 0.4, PART_COLOURS.fender, PART_COLOURS.fender); }
+      // Deck hardware and life on the open deck: bollards at its corners, bikes, a dinghy on the water side.
+      const dEnd = deckAtStart ? -L / 2 + 0.45 : L / 2 - 0.45;
+      if (W > 2.8) for (const sg of [-1, 1]) bollard(sink, fr, dEnd, sg * (W / 2 - 0.35), deckZ);
+      if (deckLen >= 2 && W > 4 && rnd('bikes') < DECK_LIFE.bikes) {
+        const n = W > 5.5 && rnd('bike2') < 0.5 ? 2 : 1;
+        for (let k = 0; k < n; k++) bike(sink, fr, deckMid, -waterSide * (W / 2 - 0.9 - k * 0.6), deckZ, pick(PART_COLOURS.bikeFrame, id, `bike${k}`));
+      }
+      if (rnd('dinghy') < DECK_LIFE.dinghy) dinghy(sink, fr, (a0 + a1) / 2, waterSide * (W / 2 + 0.85), Math.min(3.4, L * 0.3), pick(PART_COLOURS.dinghy, id, 'dinghy'), WATERLINE);
     }
   } else {
     // A ship hull: the traced outline is the hull, with a dark side, a pale gunwale and a
@@ -303,18 +492,32 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
       return w;
     };
     const stern = widthAt(L * 0.42) >= widthAt(-L * 0.42) ? 1 : -1;
-    const sheer = (x: number, y: number) => {
+    let sheer = (x: number, y: number) => {
       const f = Math.max(0, Math.min(1, (-stern * ((x - cx) * ux + (y - cy) * uy) / (L / 2) - 0.55) / 0.45));
       return hullTop + rise * f * f;
     };
-    const flat = pts.flat(), index = earcut(flat);
+    // The bow and stern tips along a (where the outline ends), for the rudder, stem fittings and rig.
+    const aMin = Math.min(...local.map(p => p[0])), aMax = Math.max(...local.map(p => p[0]));
+    const sternTip = stern > 0 ? aMax : aMin, bowTip = stern > 0 ? aMin : aMax;
+    /** Half-beam of the drawn hull plan at a (widthAt samples only outline vertices, coarse on long straight sides). */
+    const halfAt = (a: number) => crossSection(local, a).width / 2;
+    if (near) {
+      // G4 near tier: a lofted hull (raked stem, bilge, sheer, rubbing strake) at a low station count.
+      const hull = loftedHull(sink, fr, local, stern as 1 | -1, L, W, WATERLINE, hullTop, { hull: hullHex, gunwale: GUNWALE, deck: DECK }, L > 30 ? 34 : 26);
+      sheer = (x: number, y: number) => hull.deckAt((x - cx) * ux + (y - cy) * uy, (x - cx) * vx + (y - cy) * vy);
+      rudder(sink, fr, sternTip - stern * 0.3, stern as 1 | -1, hullTop + 0.1, WATERLINE, hullHex);
+      for (const [d, sg] of [[1.0, 1], [1.0, -1]] as const) bollard(sink, fr, sternTip - stern * d, sg * Math.min(W / 2 - 0.45, 1.6), sheer(cx + ux * (sternTip - stern * d), cy + uy * (sternTip - stern * d)));
+      const fore = bowTip + stern * Math.min(2.2, L * 0.1), foreHalf = halfAt(fore);
+      if (foreHalf > 0.9) for (const sg of [-1, 1]) bollard(sink, fr, fore, sg * Math.min(foreHalf - 0.45, 1.4), sheer(cx + ux * fore, cy + uy * fore));
+    }
+    const flat = pts.flat(), index = near ? [] : earcut(flat);
     for (let i = 0; i < index.length; i += 3) {
       const [a, b, c] = [index[i], index[i + 1], index[i + 2]].map(k => [pts[k][0], pts[k][1], sheer(pts[k][0], pts[k][1])] as V3);
       sink.tri(a, b, c, DECK, [0, 0, 1]);
     }
     let area2 = 0;
     for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) area2 += pts[j][0] * pts[i][1] - pts[i][0] * pts[j][1];
-    for (let i = 0; i < pts.length; i++) {
+    for (let i = 0; i < (near ? 0 : pts.length); i++) {
       const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length], t0 = sheer(x0, y0), t1 = sheer(x1, y1);
       // Outward is right of travel on a counter-clockwise ring.
       const nx = area2 > 0 ? y1 - y0 : y0 - y1, ny = area2 > 0 ? x0 - x1 : x1 - x0;
@@ -331,17 +534,23 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
       // Scale the hull across about its centreline, so the walls stand 0.3 m inside the
       // gunwale amidships and follow a rounded end in, then cut at the two decks.
       const half = Math.max(0.8, W / 2 - 0.3), k = half / (W / 2);
-      const plan = clipPlan(clipPlan(frame.local.map(([a, b]) => [a, b * k] as [number, number]), 0, c0, true), 0, c1, false);
+      const plan = clipPlan(clipPlan(local.map(([a, b]) => [a, b * k] as [number, number]), 0, c0, true), 0, c1, false);
       if (plan.length >= 3) {
         const height = 2.1 + hash(`${id}:height`) * 0.35, top = hullTop + height;
         const world = plan.map(([a, b]) => { const p = at(a, b, 0); return [p[0], p[1]] as [number, number]; });
         pontoon(world, hullTop, top, null, cabinHex); // walls only: the roof slab caps it
-        pontoon(world, top, top + 0.14, roofHex, FRAME);
+        const cover = P ? receipt.roofCover : 'none';
+        pontoon(world, top, top + 0.14, cover === 'solar' ? SOLAR_BED : roofHex, FRAME);
         // Windows only where the cabin side runs straight (full width).
         let w0 = c0 + 0.6, w1 = c1 - 0.6;
         while (w0 < w1 && crossSection(plan, w0).width < 2 * half * 0.97) w0 += 0.25;
         while (w1 > w0 && crossSection(plan, w1).width < 2 * half * 0.97) w1 -= 0.25;
-        if (w1 - w0 > 1.6) {
+        if (w1 - w0 > 1.6 && P) {
+          // G6: mixed widths and one picture window on the water side, small windows and a blank stretch on the quay side.
+          const from = stern > 0 ? w0 + 0.1 : w1 - 0.1, to = stern > 0 ? w1 - 0.1 : w0 + 0.1;
+          wall(from, to, waterSide * half, hullTop - 0.15, 'hullbox-water', 'hb-w');
+          wall(from, to, -waterSide * half, hullTop - 0.15, 'hullbox-quay', 'hb-q');
+        } else if (w1 - w0 > 1.6) {
           sideWindows(w0 + 0.3, w1 - 0.3, -half, hullTop + 0.75, hullTop + 1.65, 1.9, 1.2);
           sideWindows(w0 + 0.3, w1 - 0.3, half, hullTop + 0.75, hullTop + 1.65, 1.9, 1.2);
         }
@@ -349,24 +558,83 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
         const bowEnd = stern > 0 ? c0 - 0.03 : c1 + 0.03, bowDir = dir(-stern, 0, 0);
         sink.quad(at(bowEnd, -0.45, hullTop + 0.05), at(bowEnd, 0.45, hullTop + 0.05), at(bowEnd, 0.45, hullTop + 1.95), at(bowEnd, -0.45, hullTop + 1.95), doorHex, bowDir);
         const roofZ = top + 0.14, lights = Math.min(4, Math.floor((c1 - c0) / 4));
-        for (let k = 0; k < lights; k++) {
+        if (cover !== 'none') {
+          // G8: the photo's roof class over the cabin roof, clear of the stove pipe's end.
+          const r0 = stern > 0 ? w0 : w0 + 1.3, r1 = stern > 0 ? w1 - 1.3 : w1;
+          if (cover === 'solar') solarPanels(sink, fr, r0, r1, -half + 0.1, half - 0.1, roofZ, tier);
+          else if (cover === 'sedum') sedum(sink, fr, r0, r1, -half + 0.2, half - 0.2, roofZ, tier, rnd);
+        }
+        for (let k = 0; k < (cover === 'solar' ? 0 : lights); k++) {
           const m = c0 + (c1 - c0) * (k + 0.5) / lights;
           if (hash(`${id}:sky${k}`) < 0.6) sink.quad(at(m - 0.45, -0.4, roofZ + 0.03), at(m + 0.45, -0.4, roofZ + 0.03), at(m + 0.45, 0.4, roofZ + 0.03), at(m - 0.45, 0.4, roofZ + 0.03), SKYLIGHT, [0, 0, 1]);
         }
         pipe(stern > 0 ? c1 - 0.7 : c0 + 0.7, half * 0.5, roofZ);
         const deckMid = stern > 0 ? -L / 2 + bowDeck * 0.55 : L / 2 - bowDeck * 0.55;
         if (hash(`${id}:bowpot`) < 0.6 && widthAt(deckMid) > 0.9) plant(deckMid, 0, sheer(cx + ux * deckMid, cy + uy * deckMid), 'bowpot');
+        if (near) {
+          // Deck life on the bow deck and alongside (by hash, DECK_LIFE).
+          const bikeA = stern > 0 ? c0 - 0.9 : c1 + 0.9;
+          if (bowDeck >= 2.2 && halfAt(bikeA) > 1.6 && rnd('bikes') < DECK_LIFE.bikes) bike(sink, fr, bikeA, -waterSide * Math.min(1.1, halfAt(bikeA) - 0.6), sheer(cx + ux * bikeA, cy + uy * bikeA), pick(PART_COLOURS.bikeFrame, id, 'bike0'));
+          if (rnd('dinghy') < DECK_LIFE.dinghy) dinghy(sink, fr, (c0 + c1) / 2, waterSide * (W / 2 + 0.85), Math.min(3.4, L * 0.25), pick(PART_COLOURS.dinghy, id, 'dinghy'), WATERLINE);
+        }
       }
+      moor(hullTop);
       return { id, tris: sink.tris };
     }
     const half = Math.max(0.8, W / 2 - 0.55), k = half / (W / 2);
     // The cabin ends 0.28 L aft of centre; a measured roofed share (cabins + 2.2 m wheelhouse) sets where it starts.
     // Clip the cabin to the inset hull plan so a long cabin on a pointed hull (e.g. w847470320) never overhangs water.
-    const fore = share ? Math.max(2, Math.min(0.72 * L, share * L - 2.2)) - 0.28 * L : 0.34 * L;
+    const rigged = P && receipt.rig === 'location';
+    // G4: with no measured share, a woonschip's hold roof runs the full hold (to 0.40 L forward of centre).
+    const fore = share ? Math.max(2, Math.min(0.72 * L, share * L - 2.2)) - 0.28 * L : P ? 0.40 * L : 0.34 * L;
     const c0 = Math.min(-fore * stern, 0.28 * L * stern), c1 = Math.max(-fore * stern, 0.28 * L * stern), cabinTop = hullTop + 1.85;
-    const cabinPlan = clipPlan(clipPlan(frame.local.map(([a, b]) => [a, b * k] as [number, number]), 0, c0, true), 0, c1, false);
+    const cabinPlan = clipPlan(clipPlan(local.map(([a, b]) => [a, b * k] as [number, number]), 0, c0, true), 0, c1, false);
     const roofZ = cabinTop + 0.12;
-    if (cabinPlan.length >= 3) {
+    // The sailing barge's mast, 0.28 L abaft the stem (Museumhaven tjalken and klippers).
+    const aMast = bowTip + stern * 0.28 * L;
+    if (cabinPlan.length >= 3 && P && !rigged) {
+      // G4: the woonschip lives under its old hold: a low cambered roof the hold's full length on 0.95 m
+      // walls, portholes along both sides, skylight hatches on the crown.
+      const cover = receipt.roofCover, wallH = 0.95, roofRise = Math.min(0.42, half * 0.2), zE = hullTop + wallH;
+      prism(sink, fr, cabinPlan, hullTop, zE, null, cabinHex);
+      const roofAt = camberedRoof(sink, fr, cabinPlan, half, zE, roofRise, cover === 'solar' ? SOLAR_BED : roofHex, near ? 4 : 2);
+      const crown = roofAt(0);
+      let sw0 = c0 + 0.4, sw1 = c1 - 0.4;
+      while (sw0 < sw1 && crossSection(cabinPlan, sw0).width < 2 * half * 0.96) sw0 += 0.25;
+      while (sw1 > sw0 && crossSection(cabinPlan, sw1).width < 2 * half * 0.96) sw1 -= 0.25;
+      if (sw1 - sw0 > 1.4) for (const sg of [-1, 1]) wall(stern > 0 ? sw0 : sw1, stern > 0 ? sw1 : sw0, sg * half, hullTop, 'hold', `hold${sg}`);
+      if (cover === 'solar') solarPanels(sink, fr, sw0 + (stern > 0 ? 0 : 1.3), sw1 - (stern > 0 ? 1.3 : 0), -half * 0.75, half * 0.75, crown - 0.05, tier);
+      else {
+        if (cover === 'sedum') sedum(sink, fr, sw0, sw1, -half * 0.5, half * 0.5, crown - 0.04, tier, rnd);
+        const hatches = Math.max(1, Math.floor((c1 - c0) / 4.5));
+        for (let kH = 0; kH < hatches; kH++) {
+          const m = c0 + (c1 - c0) * (kH + 0.5) / hatches;
+          if (crossSection(cabinPlan, m).width < 1.8) continue;
+          if (!near) { partBox(sink, fr, m - 0.5, m + 0.5, -0.42, 0.42, crown - 0.05, crown + 0.2, SKYLIGHT, cabinHex); continue; }
+          // A pitched skylight (koekoek): coaming, two glazed flaps to a ridge.
+          partBox(sink, fr, m - 0.55, m + 0.55, -0.45, 0.45, crown - 0.05, crown + 0.16, null, cabinHex);
+          for (const sg of [-1, 1]) sink.quad(at(m - 0.55, sg * 0.45, crown + 0.16), at(m + 0.55, sg * 0.45, crown + 0.16), at(m + 0.55, 0, crown + 0.36), at(m - 0.55, 0, crown + 0.36), SKYLIGHT, dir(0, sg, 2));
+          for (const e of [-1, 1]) sink.tri(at(m + e * 0.55, -0.45, crown + 0.16), at(m + e * 0.55, 0.45, crown + 0.16), at(m + e * 0.55, 0, crown + 0.36), cabinHex, dir(e, 0, 0));
+        }
+      }
+      const pots = Math.min(2, Math.floor((c1 - c0) / 5));
+      for (let kPot = 0; kPot < pots; kPot++) {
+        const pa = c0 + (c1 - c0) * (kPot + 0.5) / (pots + 0.5);
+        const cw = crossSection(cabinPlan, pa).width, pb = (kPot % 2 ? 1 : -1) * Math.min(half * 0.5, cw * 0.3);
+        if (cw > 1.4 && hash(`${id}:roofpot${kPot}`) < 0.75) plant(pa, pb, roofAt(pb) - 0.05, `roofpot${kPot}`);
+      }
+      const pipeA = stern > 0 ? c1 - 0.8 : c0 + 0.8;
+      const pipeW = crossSection(cabinPlan, pipeA).width, pipeB = Math.min(half * 0.5, pipeW * 0.3);
+      if (pipeW > 1.0) pipe(pipeA, pipeB, roofAt(pipeB) - 0.05);
+    } else if (cabinPlan.length >= 3 && rigged) {
+      // G4 sailing barge: the hold under tarred hatch covers, from abaft the mast to the roef.
+      const h0 = Math.min(aMast + stern * 1.2, stern * 0.27 * L), h1 = Math.max(aMast + stern * 1.2, stern * 0.27 * L);
+      const hold = clipPlan(clipPlan(cabinPlan, 0, h0, true), 0, h1, false);
+      if (hold.length >= 3) {
+        prism(sink, fr, hold, hullTop, hullTop + 0.35, null, HATCH_COVER);
+        camberedRoof(sink, fr, hold, half, hullTop + 0.35, 0.22, HATCH_COVER, near ? 3 : 2);
+      }
+    } else if (cabinPlan.length >= 3) {
       const world = cabinPlan.map(([a, b]) => { const p = at(a, b, 0); return [p[0], p[1]] as [number, number]; });
       pontoon(world, hullTop, cabinTop, null, cabinHex);
       pontoon(world, cabinTop, roofZ, roofHex, FRAME);
@@ -392,6 +660,24 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     const w0 = Math.min(whStart * stern, whEnd * stern), w1 = Math.max(whStart * stern, whEnd * stern);
     const sternBeam = Math.min(widthAt(w0), widthAt(w1));
     const wh = Math.max(0.65, Math.min(half, 1.2, sternBeam > 0.8 ? sternBeam - 0.3 : half)), whTop = hullTop + 2.4;
+    if (rigged) {
+      // The roef: a low aft cabin under a cambered roof, two portholes a side, and the rig.
+      const rw = Math.max(0.8, Math.min(half, sternBeam > 0.8 ? sternBeam - 0.25 : half));
+      const roef: [number, number][] = [[w0 - 0.6, -rw], [w1, -rw], [w1, rw], [w0 - 0.6, rw]];
+      prism(sink, fr, roef, hullTop, hullTop + 1.1, null, cabinHex);
+      camberedRoof(sink, fr, roef, rw, hullTop + 1.1, 0.25, roofHex, near ? 3 : 2);
+      for (const sg of [-1, 1]) for (const o of [0.3, 0.7]) drawOpening(sink, fr, { a: w0 - 0.6 + (w1 - w0 + 0.6) * o, w: 0.3, kind: 'porthole' }, sg * rw, hullTop, tier);
+      const deckAtMast = sheer(cx + ux * aMast, cy + uy * aMast);
+      sailingRig(sink, fr, aMast, bowTip + stern * 0.3, stern as 1 | -1, Math.max(0.8, halfAt(aMast), halfAt(aMast + stern * 2.2), halfAt(aMast + stern * 4.4)), deckAtMast, Math.min(16, 3 + 0.45 * L), tier);
+    }
+    if (near && !rigged) windlass(sink, fr, bowTip + stern * Math.min(1.4, L * 0.06), sheer(cx + ux * (bowTip + stern * Math.min(1.4, L * 0.06)), cy + uy * (bowTip + stern * Math.min(1.4, L * 0.06))));
+    if (near && !rigged) {
+      const bikeA = bowTip + stern * Math.min(3.4, L * 0.15);
+      // A bike on the foredeck, clear of the hold roof (by hash, DECK_LIFE).
+      if (halfAt(bikeA) > 1.6 && (stern > 0 ? bikeA < c0 - 0.8 : bikeA > c1 + 0.8) && rnd('bikes') < DECK_LIFE.bikes) bike(sink, fr, bikeA, -waterSide * Math.min(1.0, halfAt(bikeA) - 0.6), sheer(cx + ux * bikeA, cy + uy * bikeA), pick(PART_COLOURS.bikeFrame, id, 'bike0'));
+      if (rnd('dinghy') < DECK_LIFE.dinghy) dinghy(sink, fr, (c0 + c1) / 2, waterSide * (W / 2 + 0.85), Math.min(3.4, L * 0.2), pick(PART_COLOURS.dinghy, id, 'dinghy'), WATERLINE);
+    }
+    if (!rigged) {
     box(w0, w1, -wh, wh, hullTop, whTop, cabinHex);
     box(w0 - 0.15, w1 + 0.15, -wh - 0.15, wh + 0.15, whTop, whTop + 0.12, roofHex, true, FRAME);
     sideWindows(w0 + 0.2, w1 - 0.2, -wh, hullTop + 1.25, hullTop + 2.1, 2.2, 1.5);
@@ -403,6 +689,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
       sink.quad(at(fA, -ww - 0.08, hullTop + 1.18), at(fA, ww + 0.08, hullTop + 1.18), at(fA, ww + 0.08, hullTop + 2.18), at(fA, -ww - 0.08, hullTop + 2.18), FRAME, nDir);
       sink.quad(at(endA, -ww, hullTop + 1.26), at(endA, ww, hullTop + 1.26), at(endA, ww, hullTop + 2.1), at(endA, -ww, hullTop + 2.1), GLASS, nDir);
     }
+    }
     // A Dutch flag on a staff at the stern, flying aft.
     const staffA = stern * (L / 2 - 0.6);
     if (Math.abs(staffA) > Math.max(Math.abs(w0), Math.abs(w1)) + 0.4 && widthAt(staffA) > 0.4) {
@@ -413,16 +700,17 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
         for (const s of [-1, 1]) sink.quad(at(staffA, 0, zb), at(a1, 0, zb), at(a1, 0, zt), at(staffA, 0, zt), FLAG[kFlag], dir(0, s, 0));
       }
     }
+    moor(hullTop);
   }
   return { id, tris: sink.tris };
 }
 
-/** Group boats by the z14 tile of their first vertex, the building layer's chunk key. */
-export function houseboatsByTile(boats: readonly Houseboat[]): Map<string, Houseboat[]> {
+/** Group boats by the z14 tile of their first vertex, the building layer's chunk key (z18 for the near tier, houseboatTiers.ts). */
+export function houseboatsByTile(boats: readonly Houseboat[], zoom = 14): Map<string, Houseboat[]> {
   const out = new Map<string, Houseboat[]>();
   for (const boat of boats) {
     const [lng, lat] = boat.ring[0];
-    const n = 2 ** 14, rad = lat * Math.PI / 180;
+    const n = 2 ** zoom, rad = lat * Math.PI / 180;
     const key = `${Math.floor(((lng + 180) / 360) * n)}/${Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n)}`;
     let list = out.get(key);
     if (!list) out.set(key, list = []);

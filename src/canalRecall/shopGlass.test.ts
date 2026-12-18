@@ -22,9 +22,11 @@ const BASE: Record<string, string> = {
   // sign flush, fascia clearances) moved Club 204's walls; the other five digests did not move.
   'club:walls': 'fc80b600153b75fa', 'club:rooms': '4f53cda18c2baa0c', 'club:cellRooms': '607afcad07c764c9',
 };
+// Lane storefront-20261217's flags (frontFit, paneGlass, frontTone, roomFade; default on, pinned in frontFit.test.ts).
+const STOREFRONT_20261217_OFF = { frontFit: false, paneGlass: false, frontTone: false, roomFade: false } as const;
 test('every lane flag off is byte-identical to the base on HEMA and Club 204', () => {
   for (const [name, b, s] of [['hema', hema, hemaStreets], ['club', club, clubStreets]] as const)
-    for (const mode of ['walls', 'rooms', 'cellRooms'] as const) assert.equal(chunkDigest(build(b, s, mode, { ...LANE_OFF, chainFrontOnce: false, specFit: false, chainUnits: false, hotelPlain: false, cornerMeet: false })), BASE[`${name}:${mode}`], `${name} ${mode}`);
+    for (const mode of ['walls', 'rooms', 'cellRooms'] as const) assert.equal(chunkDigest(build(b, s, mode, { ...LANE_OFF, chainFrontOnce: false, specFit: false, chainUnits: false, hotelPlain: false, cornerMeet: false, ...STOREFRONT_20261217_OFF, chainFronts: false })), BASE[`${name}:${mode}`], `${name} ${mode}`);
 });
 
 test('cell pane range ids: per tile, and the building they belong to', () => {
@@ -68,7 +70,9 @@ function rangeLuma(c: Chunk, pick: (id: string) => boolean): { max: number; text
 }
 test('A1: the far cell pane is the store\'s goods, else a lit glass, not near-black', () => {
   const pick = (id: string) => cellPaneBase(id) === hema.id;
-  const off = rangeLuma(build(hema, hemaStreets, 'walls', { cellPaneGoods: false }), pick), on = rangeLuma(build(hema, hemaStreets, 'walls'), pick);
+  // Lane storefront-20261217: paneGlass (default on) draws lit glass in every room bay until its room arrives, so the
+  // legacy near-black pane only exists with it off too; `on` keeps the defaults.
+  const off = rangeLuma(build(hema, hemaStreets, 'walls', { cellPaneGoods: false, paneGlass: false }), pick), on = rangeLuma(build(hema, hemaStreets, 'walls'), pick);
   assert.ok(off.textured === 0 && off.max < 50, `off: ${JSON.stringify(off)}`);
   assert.ok(on.max > 80, `a store without goods: lit glass, ${JSON.stringify(on)}`);
   // A store with a goods layer paints them in its far panes (or lit glass where its look has none).

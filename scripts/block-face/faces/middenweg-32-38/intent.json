@@ -43,11 +43,8 @@
       "dormerStyle": "pediment",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2a2c2e",
-       "fascia": true,
-       "fasciaColour": "#8a2222",
-       "sign": {"text": "DAM FEESTARTIKELEN", "textColour": "#f2efe8"}
+      "retailSlot": {
+       "paint": "#2a2c2e"
       }
      }
     ],
@@ -96,7 +93,7 @@
       "dormerStyle": "pediment",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {"colour": "#5a5d5e", "fascia": true, "fasciaColour": "#5a5d5e"}
+      "retailSlot": {"paint": "#5a5d5e"}
      }
     ],
     "palette": {"brick": "#684c3c", "frame": "#efefe9", "door": "#3a2822", "stone": "#e5e1d7", "cornice": "#e1ddd3"},
@@ -142,11 +139,8 @@
       "balconies": {"storeys": [2], "bays": [1], "style": "guard"},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#cfc8b8",
-       "fascia": true,
-       "fasciaColour": "#cfc8b8",
-       "sign": {"text": "KLEINBERLIJN", "textColour": "#262420"}
+      "retailSlot": {
+       "paint": "#cfc8b8"
       }
      }
     ],
@@ -195,11 +189,8 @@
       "dormerStyle": "pediment",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#9e9484",
-       "fascia": true,
-       "fasciaColour": "#9e9484",
-       "sign": {"text": "CARLA", "textColour": "#f2efe8"}
+      "retailSlot": {
+       "paint": "#9e9484"
       }
      }
     ],
@@ -247,11 +238,8 @@
       "dormerStyle": "pediment",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222422",
-       "fascia": true,
-       "fasciaColour": "#222422",
-       "sign": {"text": "COFFEE COMPANY", "textColour": "#f2efe8"}
+      "retailSlot": {
+       "paint": "#222422"
       }
      }
     ],

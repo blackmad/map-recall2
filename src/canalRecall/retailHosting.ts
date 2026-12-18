@@ -195,7 +195,7 @@ export function retailPointDistM(at: readonly [number, number], e: { x0: number;
   return segDist(e.x0, e.y0, e.x1, e.y1, x, y);
 }
 
-/** Lane shop-host-fit (`?shopHost=1`): a corner shop's second street run must meet the first within joinM of its end
+/** Lane shop-host-fit (`?hostPui=1`): a corner shop's second street run must meet the first within joinM of its end
  *  (m; 2 m spans the chamfered corner of Jan Pieter Heijestraat 156137, 1.4 m), turn by at least minTurnDeg and be at
  *  least minM long. */
 export const CORNER = { joinM: 2, minTurnDeg: 45, minM: 2.5 } as const;

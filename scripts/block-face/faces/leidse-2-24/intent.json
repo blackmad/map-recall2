@@ -41,12 +41,8 @@
       "dormers": 3,
       "dormerStyle": "pediment",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2a2824",
-       "fascia": true,
-       "fasciaColour": "#2a2824",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#2a2824"
       }
      }
     ],
@@ -103,17 +99,8 @@
       "dormers": 1,
       "dormerStyle": "pointed",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1e1e20",
-       "fascia": true,
-       "fasciaColour": "#1e1e20",
-       "sign": {
-        "text": "NEW BALANCE",
-        "textColour": "#c83228",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#1e1e20"
       }
      }
     ],
@@ -170,12 +157,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#c8c6be",
-       "fascia": true,
-       "fasciaColour": "#c8c6be",
-       "displayWindows": 1,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#c8c6be"
       }
      }
     ],
@@ -231,12 +214,8 @@
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2a2622",
-       "fascia": true,
-       "fasciaColour": "#2a2622",
-       "displayWindows": 1,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#2a2622"
       }
      }
     ],
@@ -292,12 +271,8 @@
       "dormers": 1,
       "dormerStyle": "arched",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1e1e1c",
-       "fascia": true,
-       "fasciaColour": "#1e1e1c",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#1e1e1c"
       }
      }
     ],
@@ -354,17 +329,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#4a4c4e",
-       "fascia": true,
-       "fasciaColour": "#4a4c4e",
-       "sign": {
-        "text": "COS",
-        "textColour": "#d8d4c8",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#4a4c4e"
       }
      },
      {
@@ -383,12 +349,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#4a4c4e",
-       "fascia": true,
-       "fasciaColour": "#4a4c4e",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#4a4c4e"
       }
      }
     ],
@@ -445,17 +407,8 @@
       "dormers": 1,
       "dormerStyle": "arched",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#20201e",
-       "fascia": true,
-       "fasciaColour": "#20201e",
-       "sign": {
-        "text": "C'EST MAGNIFIQUE",
-        "textColour": "#d8d4c8",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#20201e"
       }
      }
     ],
@@ -513,12 +466,8 @@
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222226",
-       "fascia": true,
-       "fasciaColour": "#222226",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#222226"
       }
      }
     ],
@@ -576,17 +525,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1c1c1c",
-       "fascia": true,
-       "fasciaColour": "#1c1c1c",
-       "sign": {
-        "text": "LUSH",
-        "textColour": "#e8e4da",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#1c1c1c"
       }
      }
     ],
@@ -642,12 +582,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#767a80",
-       "fascia": true,
-       "fasciaColour": "#767a80",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#767a80"
       }
      }
     ],
@@ -704,12 +640,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#22201e",
-       "fascia": true,
-       "fasciaColour": "#22201e",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#22201e"
       }
      },
      {
@@ -728,17 +660,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#22201e",
-       "fascia": true,
-       "fasciaColour": "#22201e",
-       "sign": {
-        "text": "LEVI'S",
-        "textColour": "#d8d4c8",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#22201e"
       }
      }
     ],
@@ -794,12 +717,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2a2622",
-       "fascia": true,
-       "fasciaColour": "#2a2622",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#2a2622"
       }
      }
     ],
@@ -857,12 +776,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#8c826e",
-       "fascia": true,
-       "fasciaColour": "#8c826e",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#8c826e"
       }
      }
     ],
@@ -917,12 +832,8 @@
       "dormers": 1,
       "dormerStyle": "flat",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#22262a",
-       "fascia": true,
-       "fasciaColour": "#22262a",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#22262a"
       }
      }
     ],

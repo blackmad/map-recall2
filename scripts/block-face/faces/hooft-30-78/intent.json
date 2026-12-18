@@ -18,6 +18,7 @@
   "note": "PC Hooftstraat 30-78 (even), Hobbemastraat side to the Hermes block: Zadig & Voltaire, Zegna, Tod's, Omega, Alexander McQueen, Chanel (66-68), the glass-brick fronts of 62-64 (Fendi), Bottega Veneta, Burberry, Mulberry, Carolina Herrera, Woolrich, Profuomo. 52-54 were under works on 2024-12-11. Signs from the photo; OSM conflicts in groundFloor.note."
  },
  "continuity": {
+  "shopRooms": {"evidence": "strip 2024-12-11: lit, furnished shop rooms behind the display glass (feedback 39a05e65, 3bf229b3, 64515296, 12e1715a: the flat lit pane read as a beige panel)"},
   "streetLevel": "shared",
   "corniceGroups": [],
   "identical": [],
@@ -523,22 +524,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
-      "shopfront": {
-       "colour": "#e6e0d2",
-       "fascia": true,
-       "fasciaColour": "#ebe6da",
-       "name": "Omega",
-       "display": "#d86a3c",
-       "sign": {
-        "text": "OMEGA",
-        "textColour": "#c8461e",
-        "span": 0.55
-       },
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#e6e0d2",
+      "retailSlot": {
+       "paint": "#e6e0d2",
        "residentialDoor": {
         "side": "right",
         "colour": "#ece8de"
@@ -651,21 +638,8 @@
        ],
        "style": "guard"
       },
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": true,
-       "name": "Alexander McQueen",
-       "display": "#a88050",
-       "sign": {
-        "text": "ALEXANDER MCQUEEN",
-        "textColour": "#d8c48e",
-        "span": 0.6
-       },
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#1c1c1a",
+      "retailSlot": {
+       "paint": "#1c1c1a",
        "evidence": "strip 2024-12-11 x 1060-1340: black pui, Alexander McQUEEN in gold on the black fascia, dim lit display and a centre door"
       },
       "windowHeights": [
@@ -965,20 +939,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
-      "shopfront": {
-       "colour": "#8f949a",
-       "fascia": false,
-       "name": "Fendi",
-       "display": "#f0c060",
-       "sign": {
-        "text": "FENDI",
-        "textColour": "#f4f2ec",
-        "span": 0.4,
-        "mount": "wall"
-       },
-       "entrance": "none",
-       "glazing": "single",
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "#8f949a",
        "evidence": "strip 2024-12-11 x 2081-2320: silver glass-brick lower front up to the first-floor sills round one big lit window, FENDI in white on the glass brick"
       },
       "windowHeights": [
@@ -1386,15 +1348,7 @@
       "windowHoods": {
        "colour": "stone"
       },
-      "shopfront": {
-       "colour": "#2a2c2a",
-       "fascia": true,
-       "fasciaColour": "#2a2c2a",
-       "display": "#6a6a64",
-       "entrance": "right",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#2a2c2a",
+      "retailSlot": {
        "evidence": "strip 2024-12-11 x 3123-3387: dark brick front with white stucco hoods and bands; the ground floor behind black hoarding (works)"
       },
       "windowHeights": [
@@ -2488,14 +2442,7 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
-      "shopfront": {
-       "colour": "#a8a49c",
-       "fascia": false,
-       "display": "#8a8e8c",
-       "entrance": "left",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "none",
+      "retailSlot": {
        "evidence": "strip 2024-12-11 x 5939-6158: grey granite pui round two empty windows, a to-let board"
       },
       "windowHeights": [

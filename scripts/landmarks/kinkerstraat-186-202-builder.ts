@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, boxDormer, defaultRowZone, gableCrown, groundSnapSrc} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-186-202-footprints.json';
 
@@ -23,15 +23,16 @@ const LEN = Math.hypot(B[0] - A[0], B[1] - A[1]);
 const U: P2 = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: P2 = [-U[1], U[0]];
 
+// the shopfronts are open retail bays the live shop layer fills (plan 2026-12-17)
 const W01_WINS: Win[] = [
-  shop(2.05, 3.0, [0.1, 3.45], C.dark),
-  shop(6.05, 2.8, [0.1, 3.45], C.dark),
-  shop(10.3, 3.5, [0.1, 3.5], C.dark),
-  shop(16.0, 5.6, [0.1, 3.5], C.dark),
-  shop(23.6, 3.0, [0.1, 3.5], C.dark),
-  shop(29.55, 6.2, [0.1, 3.55], C.dark),
-  shop(36.9, 5.4, [0.1, 3.55], C.dark),
-  shop(42.1, 2.5, [0.1, 3.7], C.dark),
+  retailBay(2.05, 3.0, [0.1, 3.45]),
+  retailBay(6.05, 2.8, [0.1, 3.45]),
+  retailBay(10.3, 3.5, [0.1, 3.5]),
+  retailBay(16.0, 5.6, [0.1, 3.5]),
+  retailBay(23.6, 3.0, [0.1, 3.5]),
+  retailBay(29.55, 6.2, [0.1, 3.55]),
+  retailBay(36.9, 5.4, [0.1, 3.55]),
+  retailBay(42.1, 2.5, [0.1, 3.7]),
 ];
 
 const AXES = [

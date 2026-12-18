@@ -63,19 +63,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "#1f1f1f",
-      "fascia": true,
-      "name": "Knip je Knap",
-      "sign": {
-       "text": "Knip je Knap",
-       "textColour": "#c9a85a",
-       "mount": "fascia",
-       "background": "#1f1f1f"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#1f1f1f",
       "evidence": "strip.jpg pand 1 ground hidden by a bus; zoom crop: black fascia, gold \"KAPSALON KNIP je KNAP\"; OSM node 4942879221 shop=hairdresser"
      }
     },
@@ -196,17 +185,12 @@
        ]
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2a2826",
-        "fascia": true,
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "#2a2826",
         "residentialDoor": {
          "side": "left",
          "colour": "#2f5a3a"
         },
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#2a2826",
         "evidence": "strip.jpg pand 2 module 1: dark front with graffiti, a green-and-timber carved house door left"
        }
       }
@@ -242,13 +226,8 @@
        ]
       },
       "ground": {
-       "shopfront": {
-        "colour": "#1f1f1f",
-        "fascia": false,
-        "name": "LOT61 Coffee Roasters",
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#1f1f1f",
         "evidence": "module 2: dark cafe front with a gold round logo; OSM node 494157331 amenity=cafe"
        }
       }

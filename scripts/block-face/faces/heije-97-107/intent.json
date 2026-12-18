@@ -45,10 +45,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242624",
-       "fascia": true,
-       "fasciaColour": "#242624"
+      "retailSlot": {
+       "paint": "#242624"
       }
      },
      {
@@ -72,11 +70,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242624",
-       "fascia": true,
-       "fasciaColour": "#242624",
-       "sign": {"text": "DE STADSBOUWMARKT", "textColour": "#ece6d0"}
+      "retailSlot": {
+       "paint": "#242624"
       }
      },
      {
@@ -98,10 +93,8 @@
       "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242624",
-       "fascia": true,
-       "fasciaColour": "#242624",
+      "retailSlot": {
+       "paint": "#242624",
        "residentialDoor": {"side": "right", "colour": "#223426"},
        "shopShare": 0.72
       }
@@ -125,10 +118,8 @@
       "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.8, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#d4d0c6",
-       "fascia": true,
-       "fasciaColour": "#8e8c84",
+      "retailSlot": {
+       "paint": "#d4d0c6",
        "residentialDoor": {"side": "left", "colour": "#223426"},
        "shopShare": 0.72
       }
@@ -189,11 +180,8 @@
       "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e322e",
-       "fascia": true,
-       "fasciaColour": "#8e8c84",
-       "sign": {"text": "EKOPLAZA", "textColour": "#5ca244"}
+      "retailSlot": {
+       "paint": "#2e322e"
       }
      },
      {
@@ -217,10 +205,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#d4d0c6",
-       "fascia": true,
-       "fasciaColour": "#8e8c84"
+      "retailSlot": {
+       "paint": "#d4d0c6"
       }
      }
     ],
@@ -278,11 +264,8 @@
       "balconies": {"storeys": [1, 2, 3, 4], "bays": [0, 1, 2, 3], "style": "guard"},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#303230",
-       "fascia": true,
-       "fasciaColour": "#9e9c94",
-       "sign": {"text": "WELEDA CITY SPA", "textColour": "#262826"}
+      "retailSlot": {
+       "paint": "#303230"
       }
      }
     ],

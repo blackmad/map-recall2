@@ -20,8 +20,10 @@ const esbuild = path.join(ROOT, 'node_modules/.bin/esbuild');
 
 type Job = {script: string; out: string; args: string[]};
 const jobs: Job[] = [];
-for (const [script, cmd] of Object.entries(pkg.scripts)) {
-  if (!/^esbuild\s/.test(cmd) || /[;&|]/.test(cmd)) continue;
+// A script may chain esbuild commands with && (build:canal-three-buildings builds the page bundle and its mesh worker);
+// each part is checked. Anything else in a chain (;, |, a non-esbuild step) skips the script.
+for (const [script, whole] of Object.entries(pkg.scripts)) for (const cmd of whole.split(/\s*&&\s*/)) {
+  if (!/^esbuild\s/.test(whole) || /[;|]/.test(whole) || whole.split(/\s*&&\s*/).some(c => !/^esbuild\s/.test(c))) continue;
   const args = cmd.split(/\s+/).slice(1);
   const at = args.findIndex(a => a.startsWith('--outfile='));
   if (at < 0) continue;
@@ -32,17 +34,21 @@ for (const [script, cmd] of Object.entries(pkg.scripts)) {
 }
 if (process.argv.includes('--list')) { for (const j of jobs) console.log(`${j.script}\t${j.out}`); console.log('build-3d-bundles.mjs (all targets)'); process.exit(0); }
 
+/** esbuild's unminified `// path/to/module.ts` comments name node_modules by its real path, which in a lane worktree with a
+ *  linked node_modules (scripts/worktrees/new.sh) is `../../map-recall2/node_modules/…`: not a source difference. */
+const norm = (b: Buffer) => b.toString('utf8').replace(/^(\s*\/\/ )(?:\.\.\/)*(?:[^\s/]+\/)*?node_modules\//gm, '$1node_modules/');
+const same = (a: string, b: string) => norm(fs.readFileSync(a)) === norm(fs.readFileSync(b));
 const stale: string[] = [];
 for (const j of jobs) {
   execFileSync(esbuild, j.args.map(a => a.replace(/^'(.*)'$/, '$1')), {cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe']});
   const built = j.args.find(a => a.startsWith('--outfile='))!.slice('--outfile='.length);
-  if (!fs.readFileSync(built).equals(fs.readFileSync(path.join(ROOT, j.out)))) stale.push(`${j.out} (npm run ${j.script})`);
+  if (!same(built, path.join(ROOT, j.out))) stale.push(`${j.out} (npm run ${j.script})`);
 }
 const dir3d = path.join(tmp, '3d');
 execFileSync(process.execPath, ['scripts/build-3d-bundles.mjs', `--outdir=${dir3d}`], {cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe']});
 for (const f of fs.readdirSync(dir3d).filter(f => f.endsWith('.js'))) {
   const committed = path.join(ROOT, 'public/canal-drive/js', f);
-  if (fs.existsSync(committed) && !fs.readFileSync(path.join(dir3d, f)).equals(fs.readFileSync(committed))) stale.push(`public/canal-drive/js/${f} (node scripts/build-3d-bundles.mjs --only=${f.replace(/\.(bundle|worker)\.js$/, '')})`);
+  if (fs.existsSync(committed) && !same(path.join(dir3d, f), committed)) stale.push(`public/canal-drive/js/${f} (node scripts/build-3d-bundles.mjs --only=${f.replace(/\.(bundle|worker)\.js$/, '')})`);
 }
 fs.rmSync(tmp, {recursive: true, force: true});
 if (stale.length) { console.log(`bundles stale against their sources (${stale.length}):\n  ${stale.join('\n  ')}`); process.exit(1); }

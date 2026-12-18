@@ -13,6 +13,8 @@ import { auditHouse, type CanalHouse, type GableType } from './facade/houseRecor
 import { auditFields, type Measured, type Observation } from './facade/evidence.ts';
 
 export const CANALHOUSE_COMPONENT_VERSIONS = Object.freeze({ shell: '3', roof: '11', frontage: '4', opening: '20', glazedBay: '1', facadeDetail: '11', ornament: '2', dormer: '8', nativeAperture: '1', cornice: '6', crown: '5', entrance: '9', hoist: '1' });
+/** Matt dark lining of an open retail bay (`CanalhouseOpening.void`) when the palette names no `void`. */
+export const RETAIL_VOID_HEX = '#141416';
 export type CanalhousePoint = [number, number];
 export interface CanalhousePolygon { outer: CanalhousePoint[]; holes: CanalhousePoint[][] }
 export interface CanalhouseDoorPanel {
@@ -34,6 +36,12 @@ export interface CanalhouseOpening {
   frameSurface?: 'trim' | 'door' | 'joinery' | 'shop'; barSurface?: 'trim' | 'door' | 'joinery' | 'shop';
   /** Glazed or opaque leaf; trim selects pale painted panels. Omission preserves defaults. */
   paneSurface?: 'glass' | 'door' | 'trim';
+  /**
+   * Open retail bay (buildingRecipe `retailSlot`, live retail plan 2026-12-17): no frame, pane or bars; the wall is cut
+   * `recessM` deep (0.5..12 m) and the cavity is lined matt dark (`void` surface: jambs, soffit, floor and back), for
+   * the live shop layer to fill at runtime. Needs `recessM`, a rectangular head and no `recessReturns`. Absent = unchanged.
+   */
+  void?: true;
  /** Source-selected frosted/leaded glass tone, restricted to glazed panes. */
  paneTint?:string;
   /** Observed horizontal rail widths, in the same order as horizontalBars. */
@@ -197,7 +205,7 @@ export interface CanalHouseRecipe {
   shellTopM?: Measured<number>;
   /** Local east/south metres; Y is vertical in the compiled Three group. */
   footprint: Measured<CanalhousePolygon[]>;
-  palette: Measured<{ wall: string; roof: string; trim: string; glass: string; door: string; stone?: string; joinery?: string; accent?: string; shade?: string; shop?: string; awning?: string }>;
+  palette: Measured<{ wall: string; roof: string; trim: string; glass: string; door: string; stone?: string; joinery?: string; accent?: string; shade?: string; shop?: string; awning?: string; void?: string }>;
   /** Explicit surveyed roof partition. Planes are heightM + x*slopeX + z*slopeZ. */
   roof: Measured<{ polygon: CanalhousePolygon; plane: { heightM: number; slopeX: number; slopeZ: number }; generatedFragment?:'symmetric-roof'|'roof-envelope' }[]>;
   elevations: CanalhouseElevation[]; simplifications: string[];
@@ -293,7 +301,7 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
   if(!polygons.length) throw new Error('Missing surveyed footprint');
   if(Object.values(palette).some(c=>!/^#[\da-f]{6}$/i.test(c))) throw new Error('Invalid flat palette');
   const group=new T.Group(); group.name=recipe.id;
-  const materials=Object.fromEntries(Object.entries({...palette,stone:palette.stone??palette.trim,joinery:palette.joinery??palette.trim,accent:palette.accent??palette.wall,shade:palette.shade??palette.wall,shop:palette.shop??palette.door,awning:palette.awning??palette.shop??palette.door}).map(([k,c])=>[k,new T.MeshStandardMaterial({color:c,roughness:1})])) as Record<keyof typeof palette,T.MeshStandardMaterial>;
+  const materials=Object.fromEntries(Object.entries({...palette,stone:palette.stone??palette.trim,joinery:palette.joinery??palette.trim,accent:palette.accent??palette.wall,shade:palette.shade??palette.wall,shop:palette.shop??palette.door,awning:palette.awning??palette.shop??palette.door,void:palette.void??RETAIL_VOID_HEX}).map(([k,c])=>[k,new T.MeshStandardMaterial({color:c,roughness:1})])) as Record<keyof typeof palette,T.MeshStandardMaterial>;
   const facadeMaterials=new WeakMap<T.Group,typeof materials>();
   const add = (geometry:T.BufferGeometry,surface:keyof typeof palette,name:string,parent:T.Group=group) => {
     const mesh=new T.Mesh(geometry,(facadeMaterials.get(parent)??materials)[surface]); mesh.name=name; mesh.userData={component:name.split('/')[0],surface,pandId:recipe.house.pandId}; parent.add(mesh); return mesh;
@@ -444,7 +452,7 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
     if(elevation.palette){
       const colors=read(elevation.palette,`${elevation.id}/palette`);
       if(Object.values(colors).some(c=>!/^#[\da-f]{6}$/i.test(c)))throw new Error('Invalid frontage palette');
-      facadeMaterials.set(facade,Object.fromEntries(Object.entries({...colors,stone:colors.stone??colors.trim,joinery:colors.joinery??colors.trim,accent:colors.accent??colors.wall,shade:colors.shade??colors.wall,shop:colors.shop??colors.door,awning:colors.awning??colors.shop??colors.door}).map(([k,c])=>[k,new T.MeshStandardMaterial({color:c,roughness:1})])) as typeof materials);
+      facadeMaterials.set(facade,Object.fromEntries(Object.entries({...colors,stone:colors.stone??colors.trim,joinery:colors.joinery??colors.trim,accent:colors.accent??colors.wall,shade:colors.shade??colors.wall,shop:colors.shop??colors.door,awning:colors.awning??colors.shop??colors.door,void:colors.void??RETAIL_VOID_HEX}).map(([k,c])=>[k,new T.MeshStandardMaterial({color:c,roughness:1})])) as typeof materials);
     }
     facade.matrix.set(ux,0,nx,a[0]+nx*outward, 0,1,0,0, uz,0,nz,a[1]+nz*outward, 0,0,0,1);facade.matrixAutoUpdate=false;group.add(facade);
     const box=(x:number,y:number,w:number,h:number,d:number,depth:number,s:keyof typeof palette,name:string)=>{
@@ -518,6 +526,14 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
         }
       }
       const t=o.trimWidthM,name=`opening/${o.id}`;
+      if(o.void){
+        // Open retail bay: only the lined cavity (canalhouseOpeningRecess.ts), no joinery; the live shop layer fills it.
+        if(!recess)throw Error('Retail void requires a recess');
+        for(const r of recess.returns)box(r.x,r.y,r.w,r.h,r.d??recess.depthM,r.z??-recess.depthM/2,r.surface,`${name}/recess/${r.id}`);
+        // The wall cut stops 2 m in (cutNativeFacadeAperture's bound): it only has to open the front wall and its jogs.
+        recessed.push({facade,opening:o,depthM:Math.min(2,recess.cutDepthM)});
+        continue;
+      }
       for(const surface of [o.frameSurface,o.barSurface])if(surface!==undefined&&surface!=='trim'&&surface!=='door'&&surface!=='joinery'&&surface!=='shop')throw new Error('Unsupported opening joinery surface');
       const frameSurface=o.frameSurface??'trim',barSurface=o.barSurface??'trim';
       const paneSurface=o.paneSurface??(o.kind==='door'?'door':'glass');
@@ -1210,8 +1226,8 @@ export function compileCanalHouseRecipe(recipe: CanalHouseRecipe): CompiledCanal
         const crown=child.parent===facade&&child.name===`crown/${recipe.house.gable.value}`;
         if(!native&&!crown)return;
         // Door reveals (tidy): native step faces of a jogged front inside the cavity are cut too (#239, the slivers).
-        const tidy=o.recessReturns?.sillSurface!==undefined||o.recessReturns?.omit!==undefined;
-        const cut=cutNativeFacadeAperture(child.geometry,inverse.clone().multiply(child.matrixWorld),{leftM:o.leftM,bottomM:o.bottomM,widthM:o.widthM,heightM:heightM??o.heightM,depthM},tidy,tidy&&native);
+        const tidy=o.recessReturns?.sillSurface!==undefined||o.recessReturns?.omit!==undefined||o.void===true;
+        const cut=cutNativeFacadeAperture(child.geometry,inverse.clone().multiply(child.matrixWorld),{leftM:o.leftM,bottomM:o.bottomM,widthM:o.widthM,heightM:heightM??o.heightM,depthM},tidy,tidy&&native,o.void===true);
         if(cut.geometry!==child.geometry){child.geometry.dispose();child.geometry=cut.geometry;}removed+=cut.removedAreaM2;
       });
       if(removed<.001)throw Error('Declared opening recess has no matching native host wall');

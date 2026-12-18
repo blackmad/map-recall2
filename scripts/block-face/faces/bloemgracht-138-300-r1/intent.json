@@ -30,12 +30,8 @@
     "type": "jordaan-1750-neck-gable",
     "storeys": 4,
     "ground": {
-     "shopfront": {
-      "colour": "#2b2215",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2b2215",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"
@@ -141,12 +137,8 @@
    "type": {
     "type": "jordaan-1850-cornice-house",
     "ground": {
-     "shopfront": {
-      "colour": "#403323",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#403323",
       "evidence": "auto-place: osm-only (woonfunctie, amenity=charging_station); fascia colour measured on the strip 2024-12-17 span 1985-2178"
      }
     },

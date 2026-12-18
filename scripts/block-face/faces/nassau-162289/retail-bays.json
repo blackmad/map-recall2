@@ -1,0 +1,21 @@
+{
+ "schema": "retail-bays-sidecar-v1",
+ "model": "chunk-face-nassau-162289",
+ "bays": [
+  {
+   "pandId": "0363100012162530",
+   "a": [
+    4.8748013,
+    52.3697629
+   ],
+   "b": [
+    4.874792,
+    52.3697854
+   ],
+   "y0": 0,
+   "y1": 3.8,
+   "depthM": 4,
+   "paint": "#ece9e0"
+  }
+ ]
+}

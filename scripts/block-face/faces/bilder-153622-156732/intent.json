@@ -34,13 +34,8 @@
       "windows": "sash",
       "bands": "lintel",
       "windowSurround": "keystone",
-      "shopfront": {
-       "colour": "dark-blue",
-       "fascia": true,
-       "fasciaColour": "#8bbcd8",
-       "name": "RA travel",
-       "glazing": "single",
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "dark-blue",
        "bays": [
         1,
         2
@@ -122,13 +117,8 @@
       "doorBay": 2,
       "windows": "sash",
       "bands": "none",
-      "shopfront": {
-       "colour": "#e8b4b0",
-       "fascia": true,
-       "fasciaColour": "#e8c84a",
-       "glazing": "single",
-       "stallriser": "medium",
-       "stallriserColour": "white",
+      "retailSlot": {
+       "paint": "#e8b4b0",
        "bays": [
         0,
         1
@@ -204,18 +194,8 @@
       "dormerStyle": "pediment",
       "doorBay": 0,
       "windows": "sash",
-      "shopfront": {
-       "colour": "dark-blue",
-       "fascia": true,
-       "name": "De Japanner",
-       "sign": {
-        "text": "DE JAPANNER",
-        "textColour": "white",
-        "span": 0.6
-       },
-       "glazing": "split",
-       "stallriser": "high",
-       "stallriserColour": "white",
+      "retailSlot": {
+       "paint": "dark-blue",
        "bays": [
         1,
         2
@@ -314,18 +294,8 @@
       },
       "doorBay": null,
       "windows": "sash",
-      "shopfront": {
-       "colour": "dark-blue",
-       "fascia": true,
-       "name": "De Japanner",
-       "sign": {
-        "text": "DE JAPANNER",
-        "textColour": "white",
-        "span": 0.5
-       },
-       "glazing": "single",
-       "displayWindows": 2,
-       "stallriser": "medium",
+      "retailSlot": {
+       "paint": "dark-blue",
        "evidence": "strip 2024-11-29 rows 690-835: navy fascia DE JAPANNER over two large windows with round logos on white-painted walls"
       }
      }

@@ -30,13 +30,8 @@
     "type": "bellamy-1904-balcony-axis",
     "storeys": 5,
     "ground": {
-     "shopfront": {
-      "colour": "#40342f",
-      "fascia": true,
-      "name": "Dunya Firini",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#40342f",
       "evidence": "auto-place: osm-only (industriefunctie, winkelfunctie, shop=bakery); fascia colour measured on the strip 2022-01-04 span 0-190"
      }
     },

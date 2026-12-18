@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {disc, poly, ringSlab, slab} from './nearbar-kit';
 import {fabricAwning, type Col} from './modern-front-kit';
-import {buildHandBlock, drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import {stoop, stoopFront} from './canal-front-kit';
@@ -233,7 +233,9 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 180 (1905): the tower bay and the balconied bay ---------------------------------------------------------------------
   const f180 = front('w01-125', L180, [[4.07, C.hard], [99, C.s180]], [
-    {s: 2.9, w: 5.4, y: [0.2, 3.85], o: SHOP(4, [2.9])},
+    // the shop (Caffe Il): an open retail bay under its transom lights (live retail, 2D sweep 2026-12-18)
+    retailBay(2.9, 5.4, [0.2, 2.85]),
+    {s: 2.9, w: 5.4, y: [2.95, 3.85], o: SHOP(4)},
     ...cells([1.25], 1.15, [pair(4.73, 6.92), pair(7.97, 10.05), pair(11.1, 13.28)], SASH(2, 3), 0.3),
     ...cells([3.15, 5.28], 0.4, [pair(4.73, 6.92), pair(7.68, 10.05), pair(11.1, 13.28)], SASH(1, 3)),
     ...cells([4.2], 1.05, [pair(4.73, 6.92), pair(7.68, 10.05), pair(11.1, 13.28)], SASH(2, 3)),
@@ -255,7 +257,7 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
   // ---- 182: the shop and blue awning, the neck between white claws --------------------------------------------------------
   const b182 = [0.85, 2.58, 4.31];
   const f182 = front('w01-125', L182, [[3.69, C.hard], [4.07, C.white], [99, C.s182]], [
-    {s: 2.2, w: 2.8, y: [0.85, 3.5], o: SHOP(3)},
+    retailBay(2.2, 2.8, [0.85, 3.5]), // the shop under the blue awning: an open retail bay (live retail, 2D sweep 2026-12-18)
     {s: 4.5, w: 0.8, y: [0.1, 3.4], o: DOOR(2.7)},
     ...cells(b182, 1.15, [pair(4.73, 6.92), pair(7.49, 9.29)], SASH(2, 3)),
   ], (t, F) => {

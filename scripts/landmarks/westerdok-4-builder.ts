@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {strut, type Col, type FR} from './modern-front-kit';
-import {at, boxBand, buildHandBlock, grid, longBand, type Front, type Src, type Win} from './hand-block-kit';
+import {at, boxBand, buildHandBlock, grid, longBand, retailBay, type Front, type Src, type Win} from './hand-block-kit';
 import source from './westerdok-4-footprints.json';
 
 /**
@@ -104,7 +104,7 @@ const S2_ROWS = ROWS6(5.0, 2.66, 1.8);
 const S2: Front = {
   tag: 'w06-166', a: [-52, 53.16], b: [-15, 43.74], n: [0.2467, 0.9691],
   segs: [
-    {s: [0, 24.58], bands: [[3.75, BRICK], [4.05, WHITE], [99, BRICK]], wins: [...S2_WIN.flatMap(([s, w]) => S2_ROWS.map(y => ({s, w, y, o: {bars: [0.32], ...(w > 2 ? {cols: 3} : {})}}))), ...grid([4.5, 9.9, 15.3, 20.7], 4.6, [[0.4, 2.8]], {cols: 3, edge: 0.06, frame: DARK})]},
+    {s: [0, 24.58], bands: [[3.75, BRICK], [4.05, WHITE], [99, BRICK]], wins: [...S2_WIN.flatMap(([s, w]) => S2_ROWS.map(y => ({s, w, y, o: {bars: [0.32], ...(w > 2 ? {cols: 3} : {})}}))), ...[4.5, 9.9, 15.3].map(t => retailBay(t, 4.6, [0.4, 2.8])), ...grid([20.7], 4.6, [[0.4, 2.8]], {cols: 3, edge: 0.06, frame: DARK})]}, // the café's three windows under its awning: open retail bays (live retail, 2D sweep 2026-12-18)
     {s: [24.58, 31.21], bands: [[3.75, BRICK], [4.05, WHITE], [99, BRICK]], wins: [...grid([25.6, 27.2, 28.8, 30.4], 1.0, S2_ROWS.slice(0, 2), {bars: [0.32]}), ...grid([26.3, 29.6], 2.8, [[0.4, 2.8]], {cols: 2, edge: 0.06, frame: DARK})]},
     {s: [31.21, 38.17], bands: [[3.75, BRICK], [4.05, WHITE], [99, BRICK]], wins: [...grid([32.8, 34.4], 1.0, S2_ROWS, {bars: [0.32]}), ...grid([34.0], 4.6, [[0.4, 2.8]], {cols: 3, edge: 0.06, frame: DARK})]},
   ],

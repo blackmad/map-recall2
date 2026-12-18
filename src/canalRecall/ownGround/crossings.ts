@@ -28,7 +28,7 @@
 
 import polygonClipping, { type Polygon } from 'polygon-clipping';
 import type { Vec2 } from './surface.js';
-import { coverSlot, cutBox, type Cut } from './tunnels.js';
+import { coverSlot, cutBox, passageCut, type Cut, type CutWay } from './tunnels.js';
 import type { RailSpan } from './railSpans.js';
 // The runtime reads only the compact extract (`runtimeOf`, written by `scripts/crossings/compose.ts --runtime`): the
 // authored files carry piers, evidence and binds (6.5 MB for the ring railway) the game never reads. The authored
@@ -130,12 +130,33 @@ export interface CrossingRecord {
      */
     covered?: boolean;
     /**
+     * With `covered`: OSM way ids of the paths through the passage, the first its axis (lane covered-passages
+     * 2026-12-18). No tunnel tag opens a slot there, so the record makes one (tunnels.ts passageCut) along the axis
+     * between its first two portals, wide enough for the others, its floor at `heights.gradeSides` (the levels nearest
+     * each portal) and its roof under `heights.deckTop` at least (a sunken road's street over the passage).
+     */
+    passage?: number[];
+    /**
+     * Drawn only with the store's `coveredPassages` (CrossingIndexOptions; the page's `?coveredPassages=1`, default off;
+     * lane covered-passages-20261218 round 3): 'record', the whole record (one this lane added); 'covered', only its
+     * `covered` and `passage` (a record that stood before the lane). Off, the place draws as before the lane.
+     */
+    coveredPassages?: 'record' | 'covered';
+    /**
      * The record's heights.streetsUnder levels stay in the record but are left out of the runtime (runtimeOf): the
      * reason, who holds it and since when (e.g. `david-2026-12-17 level steps`). The street level is then streetUnder
      * alone (none without it). Lane viaduct-draw 2026-12-17: four hand records whose levels drew kerb-height steps
      * under the deck that tore the draped ground into slivers, held until David decides drawn or smoothed.
      */
     levelsHeld?: string;
+    /**
+     * The floor caps lay the record's whole region at its lowest level (heights.streetUnder or the lowest streetsUnder
+     * polygon), not each polygon at its own (floorCaps): the reason (e.g. `david-2026-12-18 level steps smoothed`). The
+     * levels stay in the runtime and in check:viaducts' saddle, which they can only lower. Lane viaduct-levels
+     * 2026-12-18: the 0.1–0.3 m steps between the polygons tore the ground draped across them into slivers; ramps
+     * between them tore it at their creases, so no general smoothing passed (see the lane's report), only this per record.
+     */
+    levelsFlat?: string;
   };
   evidence: {
     /** Source descriptions with ids (BGT, OSM, AHN requests). */
@@ -217,8 +238,11 @@ export function validateRecord(r: CrossingRecord): string[] {
     else if ((cw.add ?? []).some(n => (cw.drop ?? []).includes(n))) e.push(`${r.id}: game.carriedWays lists a way in both add and drop`);
     if (!r.plan.decks.some(d => d.carries === 'road' || d.carries === 'motorway' || d.carries === 'cycle' || d.carries === 'foot')) e.push(`${r.id}: game.carriedWays on a record without a road deck`);
   }
+  if (r.game?.levelsFlat !== undefined && (typeof r.game.levelsFlat !== 'string' || !r.game.levelsFlat.trim() || !r.heights.streetsUnder?.length || r.game.levelsHeld !== undefined)) e.push(`${r.id}: game.levelsFlat needs a reason and heights.streetsUnder, and not with levelsHeld`);
   if (r.game?.levelsHeld !== undefined && (typeof r.game.levelsHeld !== 'string' || !r.game.levelsHeld.trim() || !r.heights.streetsUnder?.length)) e.push(`${r.id}: game.levelsHeld needs a reason and heights.streetsUnder to hold`);
   if (r.game?.covered && (r.kind !== 'road-under' || (r.plan.portals?.length ?? 0) < 2)) e.push(`${r.id}: game.covered needs a road-under record with two portals`);
+  if (r.game?.passage && (!r.game.covered || !r.game.passage.length)) e.push(`${r.id}: game.passage needs game.covered and at least one way`);
+  if (r.game?.coveredPassages !== undefined && ((r.game.coveredPassages !== 'record' && r.game.coveredPassages !== 'covered') || !r.game.covered)) e.push(`${r.id}: game.coveredPassages is 'record' or 'covered', on a game.covered record`);
   if (r.review && (r.review.by !== 'auto' || !r.review.checks?.length || !/^\d{4}-\d{2}-\d{2}$/.test(r.review.at))) e.push(`${r.id}: review must be { by: 'auto', checks: [...], at: YYYY-MM-DD }`);
   if (r.review && r.reviewed) e.push(`${r.id}: reviewed by eye and auto at once (drop review)`);
   return e;
@@ -363,6 +387,14 @@ export interface CrossingIndex {
    * `relief` (the bare relief), a slot in a `game.covered` zone is covered between the record's portals (coverSlot).
    */
   cuts(cuts: readonly Cut[], stats?: CrossingCutStats, relief?: (x: number, y: number) => number): Cut[];
+  /**
+   * The covered passages (`game.passage`) whose first portal lies `within`: a slot along the record's axis way
+   * (tunnels.ts passageCut) covered between its portals (coverSlot), the roof at least the record's deckTop. `ways`
+   * are the planner's candidate roads (cutWays), `relief` the bare relief, `datum` the scene's NAP datum.
+   */
+  passages(ways: readonly CutWay[], within: (p: Vec2) => boolean, relief: (x: number, y: number) => number, datum: number): Cut[];
+  /** A covered passage's first portal lies in this box (local frame): its cell plans cuts even with no tunnel way. */
+  passageIn(box: readonly [number, number, number, number]): boolean;
 }
 export interface CrossingCutStats { dropped: number; sliced: number; portalsDropped: number }
 
@@ -370,8 +402,23 @@ export interface CrossingCutStats { dropped: number; sliced: number; portalsDrop
  * Place the records in the local frame (`project`). Only reviewed records act unless `drafts` (a draft is a guess like
  * the inference it would replace). An empty index changes nothing: `spans` and `cuts` return their input.
  */
-export function crossingIndex(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2, opts: { drafts?: boolean } = {}): CrossingIndex {
-  const placed: Placed[] = records.filter(r => opts.drafts || r.reviewed).map(r => {
+/**
+ * Options of the crossing index. `coveredPassages` (lane covered-passages-20261218 round 3; default off, the page's
+ * `?coveredPassages=1` on): the records marked `game.coveredPassages` (the lane's covered passages) count. Off, a
+ * 'record' one is left out of the index and a 'covered' one loses its covered and passage, so those places draw as
+ * before the lane.
+ */
+export interface CrossingIndexOptions { drafts?: boolean; coveredPassages?: boolean }
+
+export function crossingIndex(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2, opts: CrossingIndexOptions = {}): CrossingIndex {
+  const optIn = (r: CrossingRuntime): CrossingRuntime | null => {
+    const g = r.game?.coveredPassages;
+    if (!g || opts.coveredPassages) return r;
+    if (g === 'record') return null;
+    const { covered: _c, passage: _p, coveredPassages: _o, ...game } = r.game!;
+    return { ...r, game };
+  };
+  const placed: Placed[] = records.filter(r => opts.drafts || r.reviewed).map(optIn).filter((r): r is CrossingRuntime => !!r).map(r => {
     const zone = r.zone.map(project), xs = zone.map(p => p[0]), ys = zone.map(p => p[1]);
     return {
       r, zone, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
@@ -428,6 +475,29 @@ export function crossingIndex(records: readonly CrossingRuntime[], project: (p: 
         close();
       }
       return [...kept, ...made].sort((a, b) => a.s0 - b.s0);
+    },
+    passages(ways, within, relief, datum) {
+      const out: Cut[] = [];
+      for (const p of placed) {
+        const ids = p.r.game?.passage;
+        if (!ids?.length || !p.r.game?.covered || p.portals.length < 2 || !within(p.portals[0])) continue;
+        const axis = ways.find(w => w.id === ids[0]);
+        if (!axis) continue;
+        const others = ids.slice(1).map(id => ways.find(w => w.id === id)).filter((w): w is CutWay => !!w);
+        const ends: [Vec2, Vec2] = [p.portals[0], p.portals[1]], gs = p.r.heights.gradeSides ?? [];
+        // The floor level at each portal: the record's grade side nearest it (NAP), within 15 m.
+        const levelAt = (q: Vec2) => { let best: number | null = null, d = 15; for (const g of gs) { const [gx, gy] = project(g.at); const e = Math.hypot(gx - q[0], gy - q[1]); if (e < d) { d = e; best = g.z - datum; } } return best; };
+        const la = levelAt(ends[0]), lb = levelAt(ends[1]);
+        const slot = passageCut(axis, others, ends, relief, la !== null && lb !== null ? [la, lb] : undefined);
+        if (!slot) continue;
+        const top = p.r.heights.deckTop !== undefined ? p.r.heights.deckTop - datum : -Infinity;
+        const covered = coverSlot(slot, ends, relief, top);
+        if (covered) out.push(covered);
+      }
+      return out;
+    },
+    passageIn(box) {
+      return placed.some(p => !!p.r.game?.passage?.length && p.portals.length >= 2 && p.portals[0][0] >= box[0] && p.portals[0][0] < box[2] && p.portals[0][1] >= box[1] && p.portals[0][1] < box[3]);
     },
     cuts(cuts, stats, relief) {
       if (!placed.length) return cuts.slice();
@@ -500,6 +570,8 @@ export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngL
   return records.filter(r => r.reviewed && (r.heights.streetUnder !== undefined || r.heights.streetsUnder?.length) && r.plan.decks.length && r.kind !== 'level' && r.kind !== 'none')
     .map(r => {
       const su = r.heights.streetsUnder;
+      // game.levelsFlat: the whole region at the lowest level, no level polygons (no steps).
+      if (r.game?.levelsFlat && su?.length) return { id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: Math.min(r.heights.streetUnder ?? Infinity, ...su.map(s => s.nap)) };
       return {
         id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: r.heights.streetUnder ?? Math.min(...su!.map(s => s.nap)),
         ...(su?.length ? { levels: su.map(s => ({ ring: s.ring.map(project), nap: s.nap })).sort((a, b) => a.nap - b.nap) } : {}),

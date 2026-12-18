@@ -74,12 +74,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -131,12 +127,8 @@
      "glassBlock": "#4e4f3d"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -189,12 +181,8 @@
      "glassBlock": "#4e503c"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -246,12 +234,8 @@
      "glassBlock": "#424333"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -304,12 +288,8 @@
      "glassBlock": "#414231"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -361,12 +341,8 @@
      "glassBlock": "#474735"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -419,12 +395,8 @@
      "glassBlock": "#464734"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -476,12 +448,8 @@
      "glassBlock": "#464837"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -533,12 +501,8 @@
      "whitePoint": "#aaac9a"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -590,12 +554,8 @@
      "whitePoint": "#a7a997"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -648,12 +608,8 @@
      "whitePoint": "#a7aa98"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -705,12 +661,8 @@
      "whitePoint": "#adad9b"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -759,12 +711,8 @@
       "share": 0.5,
       "mirror": true,
       "ground": {
-       "shopfront": {
-        "colour": "black",
-        "fascia": false,
-        "entrance": "none",
-        "stallriser": "low",
-        "glazing": "split",
+       "retailSlot": {
+        "paint": "black",
         "awning": {
          "style": "rigid",
          "colour": "#3e3d2c",
@@ -782,12 +730,8 @@
      {
       "share": 0.5,
       "ground": {
-       "shopfront": {
-        "colour": "black",
-        "fascia": false,
-        "entrance": "none",
-        "stallriser": "low",
-        "glazing": "split",
+       "retailSlot": {
+        "paint": "black",
         "awning": {
          "style": "rigid",
          "colour": "#3e3d2c",
@@ -844,12 +788,8 @@
      "whitePoint": "#aaaa91"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",
@@ -942,12 +882,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "none",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#3e3d2c",

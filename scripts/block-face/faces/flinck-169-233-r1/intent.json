@@ -28,12 +28,8 @@
    "type": {
     "type": "pijp-1884-bracketed-hood",
     "ground": {
-     "shopfront": {
-      "colour": "#3d3a3b",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#3d3a3b",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"

@@ -1,0 +1,498 @@
+{
+ "decks": {
+  "a10-basisweg": {
+   "sky": 5613,
+   "plates": 22,
+   "shards": 1977
+  },
+  "a10-changiweg-over-rail": {
+   "sky": 4669,
+   "plates": 593,
+   "shards": 1908
+  },
+  "a10-coen-junction-over-rail": {
+   "sky": 988,
+   "plates": 0,
+   "shards": 1565
+  },
+  "amstelveenseweg-ring-decks": {
+   "sky": 2613,
+   "plates": 2492,
+   "shards": 2724
+  },
+  "auto-cornelis-lelylaan-3884-1301": {
+   "sky": 11933,
+   "plates": 0,
+   "shards": 2444
+  },
+  "auto-cornelis-lelylaan-3915-1359": {
+   "sky": 9297,
+   "plates": 0,
+   "shards": 2627
+  },
+  "auto-jan-van-galenstraat-3959-226": {
+   "sky": 3695,
+   "plates": 405,
+   "shards": 5553
+  },
+  "auto-rail-1116-2460": {
+   "sky": 24043,
+   "plates": 201,
+   "shards": 3825
+  },
+  "auto-rail-1803-1345": {
+   "sky": 11088,
+   "plates": 0,
+   "shards": 4368
+  },
+  "auto-rail-2088-977": {
+   "sky": 17460,
+   "plates": 1759,
+   "shards": 4634
+  },
+  "auto-rail-2096-734": {
+   "sky": 10371,
+   "plates": 263,
+   "shards": 4632
+  },
+  "auto-rail-2133-978": {
+   "sky": 25781,
+   "plates": 0,
+   "shards": 4072
+  },
+  "auto-rail-2158-978": {
+   "sky": 2773,
+   "plates": 0,
+   "shards": 4777
+  },
+  "auto-rail-2177-979": {
+   "sky": 4642,
+   "plates": 0,
+   "shards": 4722
+  },
+  "auto-rail-2190-346": {
+   "sky": 44245,
+   "plates": 730,
+   "shards": 3058
+  },
+  "auto-rail-2197-222": {
+   "sky": 13736,
+   "plates": 40,
+   "shards": 3711
+  },
+  "auto-rail-2236-260": {
+   "sky": 5092,
+   "plates": 560,
+   "shards": 3317
+  },
+  "auto-rail-2248-53": {
+   "sky": 29784,
+   "plates": 67,
+   "shards": 3005
+  },
+  "auto-rail-238-835": {
+   "sky": 475375,
+   "plates": 2394,
+   "shards": 3832
+  },
+  "auto-rail-267-885": {
+   "sky": 411641,
+   "plates": 2986,
+   "shards": 2890
+  },
+  "auto-rail-289-823": {
+   "sky": 259969,
+   "plates": 88,
+   "shards": 5319
+  },
+  "auto-rail-3046-2816": {
+   "sky": 7628,
+   "plates": 140,
+   "shards": 2096
+  },
+  "auto-rail-308-855": {
+   "sky": 68597,
+   "plates": 317,
+   "shards": 3299
+  },
+  "auto-rail-3344-2095": {
+   "sky": 26721,
+   "plates": 8,
+   "shards": 3034
+  },
+  "auto-subway-1136-2455": {
+   "sky": 8077,
+   "plates": 0,
+   "shards": 3320
+  },
+  "auto-subway-1294-2906": {
+   "sky": 15684,
+   "plates": 0,
+   "shards": 2507
+  },
+  "auto-subway-1787-3007": {
+   "sky": 40197,
+   "plates": 0,
+   "shards": 1901
+  },
+  "auto-subway-4106-1646": {
+   "sky": 78656,
+   "plates": 81,
+   "shards": 2733
+  },
+  "beethovenstraat-ring-decks": {
+   "sky": 3872,
+   "plates": 8872,
+   "shards": 3320
+  },
+  "bickers-passage-under-rail-viaduct": {
+   "sky": 27144,
+   "plates": 1043,
+   "shards": 8247
+  },
+  "bos-en-lommerweg-ring-rail": {
+   "sky": 10518,
+   "plates": 149,
+   "shards": 5195
+  },
+  "delflandlaan-under-cornelis-lelylaan": {
+   "sky": 17397,
+   "plates": 1802,
+   "shards": 2522
+  },
+  "europaboulevard-ring-decks": {
+   "sky": 7070,
+   "plates": 0,
+   "shards": 1812
+  },
+  "henk-sneevlietweg-a10-junction": {
+   "sky": 3153,
+   "plates": 0,
+   "shards": 3987
+  },
+  "houtmankade-under-rail": {
+   "sky": 20432,
+   "plates": 2919,
+   "shards": 3664
+  },
+  "jan-van-galenstraat-ring-rail": {
+   "sky": 4074,
+   "plates": 0,
+   "shards": 4731
+  },
+  "kabelweg-ring-rail": {
+   "sky": 7029,
+   "plates": 99,
+   "shards": 1485
+  },
+  "kruislaan-under-gooilijn": {
+   "sky": 4,
+   "plates": 0,
+   "shards": 3366
+  },
+  "overschiestraat-underpass": {
+   "sky": 6773,
+   "plates": 0,
+   "shards": 1955
+  },
+  "parnassusweg-ring-decks": {
+   "sky": 1485,
+   "plates": 1176,
+   "shards": 3958
+  },
+  "piet-kranenbergpad-a10-south-abutment": {
+   "sky": 83836,
+   "plates": 1542,
+   "shards": 1919
+  },
+  "piet-kranenbergpad-ring-decks": {
+   "sky": 17815,
+   "plates": 1321,
+   "shards": 2461
+  },
+  "planciusstraat-under-rail-viaduct": {
+   "sky": 1587,
+   "plates": 0,
+   "shards": 13061
+  },
+  "ringweg-west-fly-over": {
+   "sky": 2789,
+   "plates": 0,
+   "shards": 1098
+  },
+  "solitudolaan-rail": {
+   "sky": 43621,
+   "plates": 368,
+   "shards": 2539
+  },
+  "tussen-de-bogen-under-rail-viaduct": {
+   "sky": 68145,
+   "plates": 0,
+   "shards": 13492
+  },
+  "vlaardingenlaan-a10-underpass": {
+   "sky": 10735,
+   "plates": 0,
+   "shards": 3158
+  },
+  "vlaardingenlaan-a10-west-slip": {
+   "sky": 3337,
+   "plates": 1077,
+   "shards": 3672
+  },
+  "wiltzanghlaan-ring-rail": {
+   "sky": 1477,
+   "plates": 0,
+   "shards": 2162
+  }
+ },
+ "places": {
+  "a10-west-jan-van-galenstraat": {
+   "sky": 2776,
+   "plates": 41,
+   "shards": 6315
+  },
+  "de-groene-zoom-under-europaboulevard": {
+   "sky": 23136,
+   "plates": 209,
+   "shards": 2770
+  },
+  "de-ruijterkade-footbridge": {
+   "sky": 114247,
+   "plates": 40,
+   "shards": 2182
+  },
+  "haarlemmer-houttuinen-rail-viaduct": {
+   "sky": 34364,
+   "plates": 1323,
+   "shards": 5349
+  },
+  "herengracht-bridge-pavement": {
+   "sky": 144616,
+   "plates": 1213,
+   "shards": 5745
+  },
+  "houthavens-wiborgeiland": {
+   "sky": 455631,
+   "plates": 30,
+   "shards": 4695
+  },
+  "jan-tooropstraat-a10": {
+   "sky": 9231,
+   "plates": 58,
+   "shards": 4061
+  },
+  "jan-van-galenstraat-ring-rail-edges": {
+   "sky": 4216,
+   "plates": 0,
+   "shards": 22525
+  },
+  "koningsplein-pavement": {
+   "sky": 262088,
+   "plates": 2182,
+   "shards": 6339
+  },
+  "kruislaan-under-gooiseweg": {
+   "sky": 53487,
+   "plates": 113,
+   "shards": 887
+  },
+  "overschiestraat-a10": {
+   "sky": 6919,
+   "plates": 0,
+   "shards": 1942
+  },
+  "parnassusweg-cycle-underpass": {
+   "sky": 2833,
+   "plates": 663,
+   "shards": 4508
+  },
+  "piet-heinkade-footways": {
+   "sky": 19979,
+   "plates": 64,
+   "shards": 1829
+  },
+  "radarweg-sloterdijk-yard": {
+   "sky": 51756,
+   "plates": 54,
+   "shards": 19716
+  },
+  "rail-2_-1-muiderpoort": {
+   "sky": 22114,
+   "plates": 61,
+   "shards": 5715
+  },
+  "rail-2_0-oostelijke-eilanden": {
+   "sky": 89609,
+   "plates": 273,
+   "shards": 3998
+  },
+  "ringdijk-cycle-underpass-under-rail": {
+   "sky": 6063,
+   "plates": 209,
+   "shards": 4723
+  },
+  "ringweg-west-coenplein": {
+   "sky": 869,
+   "plates": 0,
+   "shards": 2602
+  },
+  "ringweg-west-lelylaan-slips": {
+   "sky": 1067,
+   "plates": 5956,
+   "shards": 3172
+  },
+  "rozengracht-road": {
+   "sky": 69803,
+   "plates": 12,
+   "shards": 11479
+  },
+  "sloterdijk-rail-deck-5_0": {
+   "sky": 36558,
+   "plates": 125,
+   "shards": 3996
+  },
+  "spaarndammerbuurt-rail-bridge": {
+   "sky": 31471,
+   "plates": 221,
+   "shards": 3121
+  },
+  "ten-katestraat-sunken-slab": {
+   "sky": 76197,
+   "plates": 450,
+   "shards": 8351
+  },
+  "tussen-de-bogen-viaduct": {
+   "sky": 113484,
+   "plates": 6429,
+   "shards": 4639
+  },
+  "westerpark-rail-uncovering": {
+   "sky": 85578,
+   "plates": 12,
+   "shards": 8738
+  }
+ },
+ "v2": {
+  "a10-west-jan-van-galenstraat": {
+   "sky": 2741,
+   "plates": 0,
+   "shards": 5806
+  },
+  "amstelveenseweg-viaduct": {
+   "sky": 6604,
+   "plates": 109,
+   "shards": 3568
+  },
+  "anthony-fokkerweg": {
+   "sky": 728,
+   "plates": 127,
+   "shards": 1412
+  },
+  "buiten-oranjestraat-junction": {
+   "sky": 110080,
+   "plates": 583,
+   "shards": 9656
+  },
+  "haarlemmer-houttuinen-viaduct": {
+   "sky": 119212,
+   "plates": 406,
+   "shards": 9264
+  },
+  "herengracht-bridge-pavement": {
+   "sky": 272026,
+   "plates": 1002,
+   "shards": 5820
+  },
+  "keizersgracht-bridge-pavement": {
+   "sky": 233578,
+   "plates": 1496,
+   "shards": 5879
+  },
+  "koningsplein-pavement": {
+   "sky": 182943,
+   "plates": 2146,
+   "shards": 11468
+  },
+  "kranenbergpad-a10-abutment": {
+   "sky": 19957,
+   "plates": 0,
+   "shards": 1826
+  },
+  "lelylaan-delflandlaan": {
+   "sky": 256323,
+   "plates": 217,
+   "shards": 1069
+  },
+  "museumstraat-ground": {
+   "sky": 216607,
+   "plates": 37,
+   "shards": 9942
+  },
+  "oost-indisch-huis-bridge": {
+   "sky": 374983,
+   "plates": 585,
+   "shards": 8181
+  },
+  "oosterdok-raised-fill": {
+   "sky": 53215,
+   "plates": 256,
+   "shards": 7378
+  },
+  "oudezijds-voorburgwal-pavement": {
+   "sky": 257630,
+   "plates": 646,
+   "shards": 7815
+  },
+  "overschiestraat": {
+   "sky": 168,
+   "plates": 28,
+   "shards": 2287
+  },
+  "piet-kranenbergpad": {
+   "sky": 411732,
+   "plates": 2360,
+   "shards": 1824
+  },
+  "prinsengracht-bridge-pavement": {
+   "sky": 121748,
+   "plates": 1247,
+   "shards": 15295
+  },
+  "rozengracht-road": {
+   "sky": 71230,
+   "plates": 27,
+   "shards": 11501
+  },
+  "schinkel-jachthavenweg": {
+   "sky": 109206,
+   "plates": 306,
+   "shards": 2157
+  },
+  "sportparklaan": {
+   "sky": 20687,
+   "plates": 112,
+   "shards": 2970
+  },
+  "tussen-de-bogen-viaduct": {
+   "sky": 113379,
+   "plates": 6392,
+   "shards": 4606
+  },
+  "van-galenbuurt-footbridge": {
+   "sky": 39296,
+   "plates": 219,
+   "shards": 4015
+  },
+  "vlaardingenlaan-naaldwijkstraat": {
+   "sky": 67845,
+   "plates": 590,
+   "shards": 3084
+  },
+  "warmoesstraat-road": {
+   "sky": 137563,
+   "plates": 490,
+   "shards": 7881
+  }
+ }
+}

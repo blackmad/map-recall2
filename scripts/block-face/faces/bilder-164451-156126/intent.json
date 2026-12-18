@@ -52,12 +52,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "#e8c22a",
-       "fascia": true,
-       "name": "The Champ",
-       "displayWindows": 1,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#e8c22a",
        "bays": [
         1,
         1
@@ -146,19 +142,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "white",
-       "fascia": false,
-       "name": "Beeldverhaal",
-       "sign": {
-        "text": "BEELDVERHAAL",
-        "textColour": "white",
-        "mount": "glazing",
-        "align": "centre",
-        "span": 0.5
-       },
-       "displayWindows": 1,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "white",
        "bays": [
         0,
         1
@@ -256,20 +241,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "#2f3a44",
-       "fascia": true,
-       "name": "Beter Horen",
-       "sign": {
-        "text": "BETER HOREN",
-        "textColour": "white",
-        "background": "#d9302a",
-        "mount": "fascia",
-        "align": "centre",
-        "span": 0.5
-       },
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#2f3a44",
        "evidence": "pano 2024-11-29 + OSM node 1328375472"
       }
      }
@@ -363,11 +336,8 @@
         0
        ]
       },
-      "shopfront": {
-       "colour": "#2f3a44",
-       "fascia": true,
-       "displayWindows": 1,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "#2f3a44",
        "bays": [
         1,
         1
@@ -446,20 +416,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "white",
-       "fascia": true,
-       "fasciaColour": "#f0e4c0",
-       "name": "Pagode",
-       "sign": {
-        "text": "PAGODE",
-        "textColour": "#c8321f",
-        "mount": "fascia",
-        "align": "centre",
-        "span": 0.7
-       },
-       "displayWindows": 1,
-       "stallriser": "medium",
+      "retailSlot": {
+       "paint": "white",
        "bays": [
         1,
         2
@@ -551,11 +509,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "white",
-       "fascia": true,
-       "displayWindows": 1,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "white",
        "bays": [
         0,
         1

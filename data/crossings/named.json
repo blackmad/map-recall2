@@ -12304,7 +12304,7 @@
     "panoramas": [
      "recording_2025-07-17_11-47-20_01030 (2025-07-17, heading 192)"
     ],
-    "notes": "Overschiestraat and cycleway pass under the A10 in a covered underpass: panorama 01030 is inside it (lit soffit, patterned wall). The inference made two slots (ways 7381205, 93467504) with no mouths; the record lists the west and east mouths at the A10 embankment edges."
+    "notes": "Overschiestraat and cycleway pass under the A10 in a covered underpass: panorama 01030 is inside it (lit soffit, patterned wall). The inference made two slots (ways 7381205, 93467504) with no mouths; the record lists the west and east mouths at the A10 embankment edges. Lane covered-passages 2026-12-18: a covered passage (game.covered). AHN dsm_05m stands at 4.7-5.7 NAP over 71 m of each of the three ways (7381205, 93467504, 224504154) with no dtm_05m under them, one BGT overbruggingsdeel (L0002.99071768930f4a679520fd5ead170405) over all three: a wide structure (the A10 Ringweg-West and the ring railway in its median), no light well. The inferred slot (slot:7381205, 85 m) cut the embankment open under the motorway decks; the cover keeps the embankment over the road between the record's portals, which match the roof's ends (4.84046 / 4.84149-4.84153)."
    },
    "disagreements": [
     "untagged: OSM way 76232190 (motorway_link Ringweg-West) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)",
@@ -12321,6 +12321,10 @@
     "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "corrected"
+   },
+   "game": {
+    "covered": true,
+    "coveredPassages": "covered"
    }
   },
   {

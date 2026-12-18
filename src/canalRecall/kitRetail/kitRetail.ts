@@ -407,9 +407,14 @@ export function decidePand<F extends {shopfront?: ShopfrontIntent}>(fronts: read
 }
 
 /** The intents with the live names in their slots; the same objects where nothing changes (byte-identical compile). */
-export function fillIntentSlots<I extends {pandId: string; fronts: {shopfront?: ShopfrontIntent}[]}>(intents: I[], dates: (pandId: string) => string | null | undefined, input: KitRetailInput, rejectedOsm?: (pandId: string) => string | undefined): {intents: I[]; decisions: Map<string, SlotDecision>} {
+/** True when any front of the pand carries a `retailSlot` (an architectural void the live retail-bay layer fills). */
+export const hasRetailSlot = (intent: {fronts: readonly {retailSlot?: unknown}[]}): boolean => intent.fronts.some(f => f.retailSlot !== undefined);
+
+export function fillIntentSlots<I extends {pandId: string; fronts: {shopfront?: ShopfrontIntent; retailSlot?: unknown}[]}>(intents: I[], dates: (pandId: string) => string | null | undefined, input: KitRetailInput, rejectedOsm?: (pandId: string) => string | undefined): {intents: I[]; decisions: Map<string, SlotDecision>} {
   const decisions = new Map<string, SlotDecision>();
   const out = intents.map(intent => {
+    // A pand carrying a retail slot (buildingRecipe/retailSlot.ts) is the live retail-bay layer's: no kit sign, dress or corner shop.
+    if (hasRetailSlot(intent)) return intent;
     const p = input.pands.get(intent.pandId);
     const live = p?.live ?? null;
     const picked = decidePand(intent.fronts, live, dates(intent.pandId), rejectedOsm?.(intent.pandId)), front = picked.front;

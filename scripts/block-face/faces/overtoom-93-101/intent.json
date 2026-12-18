@@ -46,10 +46,8 @@
       "dormerBody": "stone",
       "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 1.1},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222422",
-       "fascia": true,
-       "fasciaColour": "#dcd4c4"
+      "retailSlot": {
+       "paint": "#222422"
       }
      }
     ],
@@ -106,12 +104,8 @@
       "balconies": {"storeys": [1, 2, 3], "bays": [1, 2], "style": "guard"},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222624",
-       "fascia": true,
-       "fasciaColour": "#ddd5c4",
-       "displayWindows": 2,
-       "sign": {"text": "KOFFIE ACADEMIE", "textColour": "#2b251c"},
+      "retailSlot": {
+       "paint": "#222624",
        "residentialDoor": {"side": "left", "colour": "#1c1e1c"}
       }
      }
@@ -157,12 +151,8 @@
    "overrides": {
     "fronts": [
      {
-      "shopfront": {
-       "colour": "#222422",
-       "fascia": true,
-       "fasciaColour": "#222422",
-       "awning": {"style": "none", "colour": "#222422"},
-       "sign": {"text": "TAKE WOK", "textColour": "#e06428", "mount": "fascia", "align": "left"},
+      "retailSlot": {
+       "paint": "#222422",
        "residentialDoor": {"side": "left", "colour": "#1c1e1c"}
       }
      }
@@ -215,11 +205,8 @@
       "windowSurround": "stone-lintel",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222422",
-       "fascia": true,
-       "fasciaColour": "#e2ded2",
-       "sign": {"text": "BONSOIR", "textColour": "#8e2420"}
+      "retailSlot": {
+       "paint": "#222422"
       }
      }
     ],

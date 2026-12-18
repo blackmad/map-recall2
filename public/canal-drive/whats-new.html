@@ -82,6 +82,7 @@
   .changes time{color:var(--mut);font-variant-numeric:tabular-nums;font-size:.92em}
   .changes b{display:block;margin-bottom:2px}
   .changes p{margin:0;color:var(--mut)}
+  .changes-more{margin:-12px auto 28px}
   .changes a.where{margin-left:6px;white-space:nowrap}
   .changes .shots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
   .changes .shots li{display:block;padding:0;border:0;background:none}
@@ -181,6 +182,7 @@
     <h2 class="sec" id="changes-title">Changes you can see</h2>
     <p class="sec-note">Fixes and improvements to the ride itself, not single models: roads, roofs, the ferry, how the city is drawn. Newest first.</p>
     <ul class="changes" id="changes"></ul>
+    <button type="button" class="more changes-more" id="changes-more" hidden>Show older changes</button>
   </section>
   <div id="feed"></div>
   <button type="button" class="more" id="more" hidden>Show older</button>
@@ -527,11 +529,21 @@ function renderShots(images) {
   });
   return ul;
 }
+// Notes come newest first, a page at a time: the first page is what changed lately,
+// and "Show older changes" appends the next page so the whole history stays reachable.
+const NOTES_PAGE = 12;
+const changes = { list: [], shown: 0 };
 function renderChanges(notes) {
-  const list = (notes || []).filter(n => n && n.date && n.title).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
-  const sec = $('#changes-sec'); sec.dataset.notes = String(list.length); syncChanges(); if (!list.length) return;
-  const ul = $('#changes'); ul.replaceChildren();
-  for (const n of list) {
+  changes.list = (notes || []).filter(n => n && n.date && n.title).sort((a, b) => b.date.localeCompare(a.date));
+  changes.shown = 0;
+  const sec = $('#changes-sec'); sec.dataset.notes = String(changes.list.length); syncChanges();
+  $('#changes').replaceChildren();
+  showMoreChanges();
+}
+function showMoreChanges() {
+  const ul = $('#changes');
+  const next = changes.list.slice(changes.shown, changes.shown + NOTES_PAGE);
+  for (const n of next) {
     const li = document.createElement('li');
     const t = document.createElement('time'); t.dateTime = n.date; t.textContent = dayLabel(n.date).replace(/^(Today|Yesterday) · /, '$1, ');
     const body = document.createElement('div'); const b = document.createElement('b'); b.textContent = n.title; body.append(b);
@@ -541,6 +553,11 @@ function renderChanges(notes) {
     const shots = renderShots(n.images); if (shots) body.append(shots);
     li.append(t, body); ul.append(li);
   }
+  changes.shown += next.length;
+  const left = changes.list.length - changes.shown;
+  const more = $('#changes-more');
+  more.hidden = left <= 0;
+  more.textContent = `Show older changes (${fmt(left)} more)`;
 }
 async function init() {
   fetchJson('./whats-new-notes.json').then(j => renderChanges(j.notes)).catch(() => {});
@@ -648,6 +665,7 @@ if (location.hash === '#plan') {
 let qTimer = 0;
 $('#q').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value; state.shown = PAGE_CARDS; render(); }, 150); });
 $('#more').addEventListener('click', () => { state.shown += PAGE_CARDS; render(); });
+$('#changes-more').addEventListener('click', showMoreChanges);
 
 init().catch(err => { $('#feed').innerHTML = '<p class="empty"></p>'; $('#feed p').textContent = `Could not load model data: ${err.message}`; window.whatsNew.errors.push({ error: String(err) }); });
 })();

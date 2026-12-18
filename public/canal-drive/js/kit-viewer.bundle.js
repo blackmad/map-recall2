@@ -43,8 +43,8 @@
   function rgbToLab(c) {
     const [r, g3, b] = c.map(lin);
     const x = (0.4124 * r + 0.3576 * g3 + 0.1805 * b) / 0.95047, y = 0.2126 * r + 0.7152 * g3 + 0.0722 * b, z = (0.0193 * r + 0.1192 * g3 + 0.9505 * b) / 1.08883;
-    const f6 = (t) => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116;
-    return [116 * f6(y) - 16, 500 * (f6(x) - f6(y)), 200 * (f6(y) - f6(z))];
+    const f7 = (t) => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116;
+    return [116 * f7(y) - 16, 500 * (f7(x) - f7(y)), 200 * (f7(y) - f7(z))];
   }
   function labToRgb([L, a, b]) {
     const fy = (L + 16) / 116, fx = fy + a / 500, fz = fy - b / 200;
@@ -526,15 +526,15 @@
     /** An axis-aligned box in local coordinates, all six faces unless `open` names some (e.g. 'bottom'). */
     box(u0, u1, v0, v1, z0, z1, part, hex, open = []) {
       const P2 = (u, v, z) => [u, v, z];
-      const f6 = (name, a, b, c, d, hint) => {
+      const f7 = (name, a, b, c, d, hint) => {
         if (!open.includes(name)) this.quad(a, b, c, d, [0, 0], [1, 0], [1, 1], [0, 1], part, hint, hex);
       };
-      f6("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
-      f6("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
-      f6("u0", P2(u0, v0, z0), P2(u0, v1, z0), P2(u0, v1, z1), P2(u0, v0, z1), [-1, 0, 0]);
-      f6("u1", P2(u1, v0, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u1, v0, z1), [1, 0, 0]);
-      f6("v0", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v0, z1), P2(u0, v0, z1), [0, -1, 0]);
-      f6("v1", P2(u0, v1, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u0, v1, z1), [0, 1, 0]);
+      f7("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
+      f7("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
+      f7("u0", P2(u0, v0, z0), P2(u0, v1, z0), P2(u0, v1, z1), P2(u0, v0, z1), [-1, 0, 0]);
+      f7("u1", P2(u1, v0, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u1, v0, z1), [1, 0, 0]);
+      f7("v0", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v0, z1), P2(u0, v0, z1), [0, -1, 0]);
+      f7("v1", P2(u0, v1, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u0, v1, z1), [0, 1, 0]);
     }
   };
 
@@ -561,17 +561,17 @@
     /** A gathered curtain covers this share of its door. */
     gatheredShare: 0.3
   };
-  function redLightDoors(a0, a1, f6 = {}) {
+  function redLightDoors(a0, a1, f7 = {}) {
     const L = RED_LIGHT_LOOK, w = a1 - a0;
     if (!(w > L.postM * 2 + 0.4)) return [];
-    const n = f6.doors ?? Math.max(1, Math.round((w - L.postM) / L.doorM)), cell = (w - L.postM) / n;
+    const n = f7.doors ?? Math.max(1, Math.round((w - L.postM) / L.doorM)), cell = (w - L.postM) / n;
     return Array.from({ length: n }, (_, k) => [+(a0 + L.postM + k * cell).toFixed(4), +(a0 + (k + 1) * cell).toFixed(4)]);
   }
-  function drawRedLightFront(b, a0, a1, z0, o, f6 = {}) {
-    const L = RED_LIGHT_LOOK, doors = redLightDoors(a0, a1, f6);
+  function drawRedLightFront(b, a0, a1, z0, o, f7 = {}) {
+    const L = RED_LIGHT_LOOK, doors = redLightDoors(a0, a1, f7);
     if (!doors.length) return;
-    const head = z0 + (f6.headM ?? L.headM), bar = z0 + (head - z0) * L.transomShare, kick = z0 + L.kickM;
-    const frame = f6.frameHex ?? L.frameHex, curtain = f6.curtainHex ?? L.curtainHex, gathered = f6.curtains === "gathered";
+    const head = z0 + (f7.headM ?? L.headM), bar = z0 + (head - z0) * L.transomShare, kick = z0 + L.kickM;
+    const frame = f7.frameHex ?? L.frameHex, curtain = f7.curtainHex ?? L.curtainHex, gathered = f7.curtains === "gathered";
     const of = o + L.frameOutM;
     doors.forEach(([d0, d1], k) => {
       b.panel(d0, d1, o, z0, kick, L.kickHex);
@@ -589,8 +589,8 @@
     b.box(a0, end, o, of, head, head + L.barM, frame);
     b.box(a0, end, o, of + 0.02, z0, z0 + 0.06, frame);
     const tz0 = head + L.barM + L.tubeGapM, tz1 = tz0 + L.tubeM, to = o + L.tubeOutM;
-    if (f6.tube === "none") return;
-    if (f6.tube === "doors") for (const [d0, d1] of doors) b.box(d0 + L.tubeInsetM, d1 - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
+    if (f7.tube === "none") return;
+    if (f7.tube === "doors") for (const [d0, d1] of doors) b.box(d0 + L.tubeInsetM, d1 - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
     else b.box(a0 + L.tubeInsetM, end - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
   }
   function curtainPanel(b, c0, c1, o, z0, z1, hex) {
@@ -680,7 +680,7 @@
   function pitchBandM(riseM, depthM, pitchDeg) {
     return Math.max(0.3, Math.min(riseM / Math.tan(pitchDeg * Math.PI / 180), depthM / 2 - 0.4));
   }
-  function drawErkers(s, kit, L, W2, e) {
+  function drawErkers(s, kit, L, W3, e) {
     const Lk = ERKER_LOOK, T = TIMBER_LOOK, z0 = kit.z0, ev = kit.eaves;
     const zLine = kit.chequer ? 0 : !ev ? kit.capM : ev.lid ? eavesSlabOf(kit).z0 : friezeOf(kit);
     const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
@@ -688,10 +688,10 @@
     for (const k of kit.erkers) {
       const rows = erkerRowsOf(k, kit.attic && kit.rows > 1 && !k.storeys ? kit.rows - 1 : kit.rows), partial = rows < kit.rows, timber = k.front === "timber";
       const z1 = partial ? z0 + rows * kit.storeyM - T.partialCapGapM : zLine;
-      const c0 = (k.a0 - 0.5) * W2, c1 = (k.a1 - 0.5) * W2, cm = (c0 + c1) / 2, d = Math.min(k.depthM, 1.2);
+      const c0 = (k.a0 - 0.5) * W3, c1 = (k.a1 - 0.5) * W3, cm = (c0 + c1) / 2, d = Math.min(k.depthM, 1.2);
       if (k.plates) {
         const q2 = frontQuad(s, L, e);
-        for (const [p0, p1] of k.plates) if (p1 - p0 > 2e-3) q2((p0 - 0.5) * W2, (p1 - 0.5) * W2, z0, partial ? z1 : 0, PLATE_O, "plate");
+        for (const [p0, p1] of k.plates) if (p1 - p0 > 2e-3) q2((p0 - 0.5) * W3, (p1 - 0.5) * W3, z0, partial ? z1 : 0, PLATE_O, "plate");
       }
       const fw = Math.max(0.6, Math.min(c1 - c0, k.faceM || c1 - c0));
       const canted = fw < c1 - c0 - 0.15;
@@ -703,7 +703,7 @@
         const [pc, po] = plan[i], [qc, qo] = plan[i + 1], sl = Math.hypot(qc - pc, qo - po);
         if (sl < 0.05) continue;
         const nc = -(qo - po), no = qc - pc, nl = Math.hypot(nc, no), hint = H2(nc / nl, no / nl, 0);
-        const at = (f6, out2, z) => P2(pc + (qc - pc) * f6 + nc / nl * out2, po + (qo - po) * f6 + no / nl * out2, z);
+        const at = (f7, out2, z) => P2(pc + (qc - pc) * f7 + nc / nl * out2, po + (qo - po) * f7 + no / nl * out2, z);
         s.quad(at(0, 0, z0), at(1, 0, z0), at(1, 0, z1), at(0, 0, z1), s.wallUv(0, z0), s.wallUv(sl, z0), s.wallUv(sl, z1), s.wallUv(0, z1), "plate", hint);
         if (timber) {
           timberFace(s, at, hint, sl, kit.storeyM, z0, z1, rows, !!k.apron, i === 0 || i === 1 && openL, i === 2 || i === 1 && openR);
@@ -723,8 +723,8 @@
           strip(m, 1 - m, zt - Lk.frameM / 2, zt + Lk.frameM / 2);
           const nl2 = Math.max(1, Math.round(sl * (1 - 2 * m) / 0.9));
           if (nl2 > 1) for (let i2 = 1; i2 < nl2; i2++) {
-            const f6 = m + (1 - 2 * m) * i2 / nl2;
-            strip(f6 - fr / 2, f6 + fr / 2, za, zb);
+            const f7 = m + (1 - 2 * m) * i2 / nl2;
+            strip(f7 - fr / 2, f7 + fr / 2, za, zb);
           }
           else if (sl > 1.1) strip(0.5 - fr / 2, 0.5 + fr / 2, za, zt);
         }
@@ -768,54 +768,54 @@
       strip(0, 1, zt - T.transomM / 2, zt + T.transomM / 2);
       const nc = Math.max(1, Math.round(sl / T.casementM));
       for (let i = 1; i < nc; i++) {
-        const f6 = i / nc;
-        strip(f6 - mw / 2, f6 + mw / 2, za, zb);
+        const f7 = i / nc;
+        strip(f7 - mw / 2, f7 + mw / 2, za, zb);
       }
       const np = Math.max(2, Math.round(sl / T.toplightM));
       for (let i = 1; i < np; i++) {
-        const f6 = i / np;
-        if (nc > 1 && Array.from({ length: nc - 1 }, (_, j) => (j + 1) / nc).some((g3) => Math.abs(g3 - f6) < mw)) continue;
-        strip(f6 - bw / 2, f6 + bw / 2, zt, zb - T.railM);
+        const f7 = i / np;
+        if (nc > 1 && Array.from({ length: nc - 1 }, (_, j) => (j + 1) / nc).some((g3) => Math.abs(g3 - f7) < mw)) continue;
+        strip(f7 - bw / 2, f7 + bw / 2, zt, zb - T.railM);
       }
     }
   }
   var kitDrawsFront = (k) => !!(k.erkers.length || k.ribbon || k.attic || k.raised?.length || k.rhythm || k.stairAxis || k.counted || k.eaves || k.sides || k.loggias || k.entries?.length || k.balconies?.length || k.panes || k.cants?.length || k.windowFronts?.length || k.chequer);
-  function drawKitFront(s, kit, L, W2, e) {
-    if (kit.rhythm) drawRhythm(s, kit, L, W2, e);
-    else if (kit.stairAxis) drawStairAxis(s, kit, L, W2, e);
-    else if (kit.counted) drawCounted(s, kit, L, W2, e);
-    else if (kit.panes && !kit.loggias) drawPanes(s, kit, L, W2, e);
-    if (kit.attic) drawAttic(s, kit, L, W2, e);
-    else if (kit.ribbon) drawRibbon(s, kit, L, W2, e);
-    if (kit.sides) drawPiers(s, kit, L, W2, e);
-    if (kit.loggias) drawLoggias(s, kit, L, W2, e);
-    if (kit.chequer) drawChequer(s, kit, L, W2, e);
-    if (kit.eaves) drawEaves(s, kit, L, W2, e);
-    drawErkers(s, kit, L, W2, e);
-    if (kit.balconies?.length) drawBalconies(s, kit, L, W2, e);
-    if (kit.entries?.length) drawEntries(s, kit, L, W2, e);
-    if (kit.raised?.length) drawRaised(s, kit, L, W2, e);
-    if (kit.cants?.length) drawCants(s, kit, L, W2, e);
-    if (kit.windowFronts?.length) drawWindowFronts(s, kit, L, W2, e);
+  function drawKitFront(s, kit, L, W3, e) {
+    if (kit.rhythm) drawRhythm(s, kit, L, W3, e);
+    else if (kit.stairAxis) drawStairAxis(s, kit, L, W3, e);
+    else if (kit.counted) drawCounted(s, kit, L, W3, e);
+    else if (kit.panes && !kit.loggias) drawPanes(s, kit, L, W3, e);
+    if (kit.attic) drawAttic(s, kit, L, W3, e);
+    else if (kit.ribbon) drawRibbon(s, kit, L, W3, e);
+    if (kit.sides) drawPiers(s, kit, L, W3, e);
+    if (kit.loggias) drawLoggias(s, kit, L, W3, e);
+    if (kit.chequer) drawChequer(s, kit, L, W3, e);
+    if (kit.eaves) drawEaves(s, kit, L, W3, e);
+    drawErkers(s, kit, L, W3, e);
+    if (kit.balconies?.length) drawBalconies(s, kit, L, W3, e);
+    if (kit.entries?.length) drawEntries(s, kit, L, W3, e);
+    if (kit.raised?.length) drawRaised(s, kit, L, W3, e);
+    if (kit.cants?.length) drawCants(s, kit, L, W3, e);
+    if (kit.windowFronts?.length) drawWindowFronts(s, kit, L, W3, e);
   }
   var WINDOW_FRONT_O = 0.06;
-  function drawWindowFronts(s, kit, L, W2, e) {
+  function drawWindowFronts(s, kit, L, W3, e) {
     const q2 = frontQuad(s, L, e), z0 = kit.footZ ?? kit.z0 - 3, o = PLATE_O + WINDOW_FRONT_O;
     const sink = {
       panel: (a0, a1, oo, z1, z2, hex) => q2(a0, a1, z1, z2, oo, "trim", hex),
       box: (a0, a1, o0, o1, z1, z2, hex) => frontBox(s, L, e, a0, a1, o0, o1, z1, z2, "trim", hex)
     };
     for (const w of kit.windowFronts ?? []) {
-      const c0 = (w.a0 - 0.5) * W2, c1 = (w.a1 - 0.5) * W2;
+      const c0 = (w.a0 - 0.5) * W3, c1 = (w.a1 - 0.5) * W3;
       drawRedLightFront(sink, c0, c1, z0, o, w);
       const head = z0 + (w.headM ?? RED_LIGHT_LOOK.headM) + RED_LIGHT_LOOK.barM;
       if (kit.z0 - head > 0.02) q2(c0, c1, head, kit.z0, o - 2e-3, "plate");
     }
   }
-  function drawCants(s, kit, L, W2, e) {
+  function drawCants(s, kit, L, W3, e) {
     const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z], z0 = kit.footZ ?? kit.z0 - 3, z1 = -0.02;
     for (const k of kit.cants ?? []) {
-      const c0 = (k.a0 - 0.5) * W2, cp = (k.ap - 0.5) * W2, c1 = (k.a1 - 0.5) * W2, o = k.outM, b = PLATE_O - 0.02;
+      const c0 = (k.a0 - 0.5) * W3, cp = (k.ap - 0.5) * W3, c1 = (k.a1 - 0.5) * W3, o = k.outM, b = PLATE_O - 0.02;
       const face = (ca, oa, cb, ob) => {
         const l = Math.hypot(cb - ca, ob - oa);
         if (l < 0.02) return;
@@ -826,7 +826,7 @@
       face(cp, o, c1, b);
       if (k.plates) {
         const q2 = frontQuad(s, L, e);
-        for (const [p0, p1] of k.plates) if (p1 - p0 > 2e-3) q2((p0 - 0.5) * W2, (p1 - 0.5) * W2, z0, z1, PLATE_O, "plate");
+        for (const [p0, p1] of k.plates) if (p1 - p0 > 2e-3) q2((p0 - 0.5) * W3, (p1 - 0.5) * W3, z0, z1, PLATE_O, "plate");
       }
       const atL = k.ap <= 1e-4, atR = k.ap >= 0.9999;
       if (atL && !kit.joins?.left || atR && !kit.joins?.right) face(atR ? cp : cp, atR ? o : b, atR ? cp : cp, atR ? b : o);
@@ -834,10 +834,10 @@
     }
   }
   var RAISED_LOOK = { backM: 0.35, copingM: 0.08, copingOutM: 0.04 };
-  function drawRaised(s, kit, L, W2, e) {
+  function drawRaised(s, kit, L, W3, e) {
     const R = RAISED_LOOK;
     for (const r of kit.raised ?? []) {
-      const c0 = (r.a0 - 0.5) * W2, c1 = (r.a1 - 0.5) * W2, out = r.outM ?? r.faceM ?? 0.01, foot = r.outM ? kit.footZ ?? kit.z0 : -0.05;
+      const c0 = (r.a0 - 0.5) * W3, c1 = (r.a1 - 0.5) * W3, out = r.outM ?? r.faceM ?? 0.01, foot = r.outM ? kit.footZ ?? kit.z0 : -0.05;
       const back = r.depthM ?? R.backM;
       if (r.round) {
         drawRoundRaised(s, kit, L, e, r, c0, c1, out, foot);
@@ -901,35 +901,35 @@
     s.quad(P2(c0, o0, z0), P2(c1, o0, z0), P2(c1, o1, z0), P2(c0, o1, z0), uv(c0, o0), uv(c1, o0), uv(c1, o1), uv(c0, o1), part, [0, 0, -1], hex);
     for (const [c, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(c, o0, z0), P2(c, o1, z0), P2(c, o1, z1), P2(c, o0, z1), uv(o0, z0), uv(o1, z0), uv(o1, z1), uv(o0, z1), part, [0, e * sg, 0], hex);
   }
-  function drawEntries(s, kit, L, W2, e) {
+  function drawEntries(s, kit, L, W3, e) {
     const E = ENTRY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e), gz = kit.groundZ ?? kit.z0 - 3;
     const cells = kit.entries?.find((x) => x.cells)?.cells;
     if (cells) {
       const taken = (kit.entries ?? []).map((en) => {
-        const h = Math.min(entryHalfM(en), W2 / 2 - 0.1), c = Math.max(-W2 / 2 + h, Math.min(W2 / 2 - h, (en.a - 0.5) * W2));
+        const h = Math.min(entryHalfM(en), W3 / 2 - 0.1), c = Math.max(-W3 / 2 + h, Math.min(W3 / 2 - h, (en.a - 0.5) * W3));
         return [c - h, c + h];
       });
-      q2(-W2 / 2, W2 / 2, gz + 0.05, kit.z0 - 0.05, PLATE_O - 4e-3 + E.groundO, "plate");
-      const cw = W2 / cells, ww = cw * E.groundShare;
+      q2(-W3 / 2, W3 / 2, gz + 0.05, kit.z0 - 0.05, PLATE_O - 4e-3 + E.groundO, "plate");
+      const cw = W3 / cells, ww = cw * E.groundShare;
       for (let i = 0; i < cells; i++) {
-        const c0 = -W2 / 2 + i * cw + (cw - ww) / 2, c1 = c0 + ww;
+        const c0 = -W3 / 2 + i * cw + (cw - ww) / 2, c1 = c0 + ww;
         if (taken.some(([a, b]) => c1 > a + 0.05 && c0 < b - 0.05)) continue;
         light(frontQuadAt(s, L, e, E.groundO), c0, c1, gz + E.groundFootM, kit.z0 - E.groundHeadM, ww > 1.1);
       }
     }
     for (const en of kit.entries ?? []) {
       if (en.kind === "porch" || en.kind === "portiek" || en.kind === "arched") {
-        drawEntryKind(s, kit, L, W2, e, en, gz);
+        drawEntryKind(s, kit, L, W3, e, en, gz);
         continue;
       }
-      const bay = en.kind === "gable-bay", half = Math.min(bay ? E.bayW / 2 : E.plateW / 2, W2 / 2 - 0.1), c = Math.max(-W2 / 2 + half, Math.min(W2 / 2 - half, (en.a - 0.5) * W2));
+      const bay = en.kind === "gable-bay", half = Math.min(bay ? E.bayW / 2 : E.plateW / 2, W3 / 2 - 0.1), c = Math.max(-W3 / 2 + half, Math.min(W3 / 2 - half, (en.a - 0.5) * W3));
       const o = bay ? E.bayO : E.groundO;
       if (bay) {
         frontBox(s, L, e, c - half, c + half, 0, E.bayO, gz, 0, "plate");
         if (en.cells) {
-          const cw = W2 / en.cells, ww = cw * E.groundShare, b0 = c - half, b1 = c + half;
+          const cw = W3 / en.cells, ww = cw * E.groundShare, b0 = c - half, b1 = c + half;
           for (let i = 0; i < en.cells; i++) {
-            const w0 = -W2 / 2 + i * cw + (cw - ww) / 2, w1 = w0 + ww;
+            const w0 = -W3 / 2 + i * cw + (cw - ww) / 2, w1 = w0 + ww;
             if (!(w1 > b0 && w0 < b1)) continue;
             q2(w0 - 0.06, w1 + 0.06, kit.z0 + 0.05, -0.05, PLATE_O, "plate");
             for (const [f0, f12] of [[w0, b0 - E.bayGapM], [b1 + E.bayGapM, w1]]) if (f12 - f0 >= E.minLightM)
@@ -950,11 +950,11 @@
         const P2 = (cc, z) => [e * (L / 2 + o + 0.04), e * cc, z], d = E.diamondM / 2, zm = E.gableH * 0.55;
         s.quad(P2(c, zm - d), P2(c + d, zm), P2(c, zm + d), P2(c - d, zm), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], E.dark);
       } else q2(c - half, c + half, gz, gz + E.doorH + 0.35, PLATE_O + o, "plate");
-      const qd = frontQuadAt(s, L, e, o), dw = E.doorW / 2, f6 = E.frameM;
-      qd(c - dw - f6, c + dw + f6, gz, gz + E.doorH + f6, PLATE_O + 5e-3, "trim", wh);
+      const qd = frontQuadAt(s, L, e, o), dw = E.doorW / 2, f7 = E.frameM;
+      qd(c - dw - f7, c + dw + f7, gz, gz + E.doorH + f7, PLATE_O + 5e-3, "trim", wh);
       qd(c - dw, c + dw, gz, gz + E.doorH, GLASS_O + 5e-3, "trim", E.red);
       if (en.kind !== "door") {
-        const cw = Math.min((bay ? E.bayCanopyW : E.canopyW) / 2, W2 / 2);
+        const cw = Math.min((bay ? E.bayCanopyW : E.canopyW) / 2, W3 / 2);
         frontBox(s, L, e, c - cw, c + cw, o, o + E.canopyD, gz + E.canopyZ, gz + E.canopyZ + E.canopyT, "trim", wh);
       }
     }
@@ -977,8 +977,8 @@
     if (en.kind === "arched") return (en.widthM ?? K2.arched.widthM) / 2 + K2.arched.ringM;
     return en.kind === "gable-bay" ? ENTRY_LOOK.bayW / 2 : ENTRY_LOOK.plateW / 2;
   }
-  function drawEntryKind(s, kit, L, W2, e, en, gz) {
-    const K2 = ENTRY_KIND_LOOK, o = ENTRY_LOOK.groundO, half = Math.min(entryHalfM(en), W2 / 2 - 0.1), c = Math.max(-W2 / 2 + half, Math.min(W2 / 2 - half, (en.a - 0.5) * W2));
+  function drawEntryKind(s, kit, L, W3, e, en, gz) {
+    const K2 = ENTRY_KIND_LOOK, o = ENTRY_LOOK.groundO, half = Math.min(entryHalfM(en), W3 / 2 - 0.1), c = Math.max(-W3 / 2 + half, Math.min(W3 / 2 - half, (en.a - 0.5) * W3));
     const q2 = frontQuadAt(s, L, e, o), base = PLATE_O + o, door = en.doorHex ?? K2.timber;
     const top = Math.min(kit.z0 - 0.1, gz + (en.kind === "porch" ? K2.porch.heightM + K2.porch.canopyT : en.kind === "portiek" ? K2.portiek.heightM + K2.portiek.revealM : K2.arched.springM + (en.widthM ?? K2.arched.widthM) / 2 + K2.arched.ringM) + 0.15);
     q2(c - half, c + half, gz, top, PLATE_O, "plate");
@@ -1030,11 +1030,11 @@
     }
   }
   var BALCONY_LOOK = { depthM: 1, slabM: 0.2, railM: 1, barM: 0.025, barGapM: 0.11, railBarM: 0.05, slab: "#c9c4b8", dark: "#262828" };
-  function drawBalconies(s, kit, L, W2, e) {
+  function drawBalconies(s, kit, L, W3, e) {
     const B = BALCONY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e), top = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
     const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
     for (const b of kit.balconies ?? []) {
-      const c0 = (b.a0 - 0.5) * W2, c1 = (b.a1 - 0.5) * W2, d = PLATE_O + (b.depthM ?? B.depthM), hex = b.rail === "white" || b.rail === "solid" ? wh : B.dark;
+      const c0 = (b.a0 - 0.5) * W3, c1 = (b.a1 - 0.5) * W3, d = PLATE_O + (b.depthM ?? B.depthM), hex = b.rail === "white" || b.rail === "solid" ? wh : B.dark;
       const r0 = (b.from ?? 1) - 1, r1 = Math.min(kit.rows, b.storeys ? r0 + b.storeys : top);
       for (let r = r0; r < r1; r++) {
         const zf = kit.z0 + r * kit.storeyM, zr = zf + B.railM;
@@ -1063,24 +1063,24 @@
     }
   }
   var PANES_LOOK = { footM: 0.9, headM: 0.3, rows: 2, paneM: 0.3, share: 0.42, widthShare: 0.62, barM: 0.035, mullionM: 0.08, overO: 0.045 };
-  function drawPanes(s, kit, L, W2, e) {
-    const Pn = PANES_LOOK, p = kit.panes, wh = ERKER_LOOK.white, f6 = ERKER_LOOK.frameM, q2 = frontQuadAt(s, L, e, Pn.overO), rows = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
+  function drawPanes(s, kit, L, W3, e) {
+    const Pn = PANES_LOOK, p = kit.panes, wh = ERKER_LOOK.white, f7 = ERKER_LOOK.frameM, q2 = frontQuadAt(s, L, e, Pn.overO), rows = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
     if (rows < 1) return;
-    q2(-W2 / 2, W2 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
-    const cw = W2 / p.cells, ww = cw * (p.widthShare ?? Pn.widthShare), share = p.share ?? Pn.share, pr = p.rows ?? Pn.rows, pane = p.paneM ?? Pn.paneM;
-    const spans = kit.erkers.map((k) => ({ c0: (Math.min(k.a0, ...(k.plates ?? []).map((x) => x[0])) - 0.5) * W2, c1: (Math.max(k.a1, ...(k.plates ?? []).map((x) => x[1])) - 0.5) * W2, rows: erkerRowsOf(k, kit.rows) }));
+    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    const cw = W3 / p.cells, ww = cw * (p.widthShare ?? Pn.widthShare), share = p.share ?? Pn.share, pr = p.rows ?? Pn.rows, pane = p.paneM ?? Pn.paneM;
+    const spans = kit.erkers.map((k) => ({ c0: (Math.min(k.a0, ...(k.plates ?? []).map((x) => x[0])) - 0.5) * W3, c1: (Math.max(k.a1, ...(k.plates ?? []).map((x) => x[1])) - 0.5) * W3, rows: erkerRowsOf(k, kit.rows) }));
     for (let r = 0; r < rows; r++) {
       const za = kit.z0 + r * kit.storeyM + Pn.footM, zb = kit.z0 + (r + 1) * kit.storeyM - Pn.headM, zt = zb - (zb - za) * share;
       if (zb - za < 0.8) continue;
       for (let i = 0; i < p.cells; i++) {
-        const c0 = -W2 / 2 + i * cw + (cw - ww) / 2, c1 = c0 + ww;
+        const c0 = -W3 / 2 + i * cw + (cw - ww) / 2, c1 = c0 + ww;
         if (spans.some((k) => r < k.rows && c1 > k.c0 - 0.05 && c0 < k.c1 + 0.05)) continue;
         q2(c0, c1, za, zb, GLASS_O, "trim", ERKER_LOOK.glass);
-        q2(c0, c0 + f6, za, zb, FRAME_O, "trim", wh);
-        q2(c1 - f6, c1, za, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, zb - f6, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, za, za + f6, FRAME_O, "trim", wh);
-        q2(c0, c1, zt - f6 / 2, zt + f6 / 2, FRAME_O, "trim", wh);
+        q2(c0, c0 + f7, za, zb, FRAME_O, "trim", wh);
+        q2(c1 - f7, c1, za, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, zb - f7, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
+        q2(c0, c1, zt - f7 / 2, zt + f7 / 2, FRAME_O, "trim", wh);
         q2((c0 + c1) / 2 - Pn.mullionM / 2, (c0 + c1) / 2 + Pn.mullionM / 2, za, zt, FRAME_O, "trim", wh);
         const n = Math.max(2, Math.round((c1 - c0) / pane));
         for (let j = 1; j < n; j++) {
@@ -1103,21 +1103,21 @@
     return (c0, c1, z0, z1, o, part, hex, hint = [e, 0, 0]) => s.quad(P2(c0, o, z0), P2(c1, o, z0), P2(c1, o, z1), P2(c0, o, z1), part === "plate" ? s.wallUv(c0, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z1) : [0, 0], part === "plate" ? s.wallUv(c0, z1) : [0, 0], part, hint, hex);
   }
   function light(q2, c0, c1, za, zb, bar) {
-    const f6 = ERKER_LOOK.frameM, wh = ERKER_LOOK.white, zt = zb - (zb - za) * RHYTHM_LOOK.transom;
+    const f7 = ERKER_LOOK.frameM, wh = ERKER_LOOK.white, zt = zb - (zb - za) * RHYTHM_LOOK.transom;
     q2(c0, c1, za, zb, GLASS_O, "trim", ERKER_LOOK.glass);
-    q2(c0, c0 + f6, za, zb, FRAME_O, "trim", wh);
-    q2(c1 - f6, c1, za, zb, FRAME_O, "trim", wh);
-    q2(c0, c1, zb - f6, zb, FRAME_O, "trim", wh);
-    q2(c0, c1, za, za + f6, FRAME_O, "trim", wh);
-    q2(c0, c1, zt - f6 / 2, zt + f6 / 2, FRAME_O, "trim", wh);
-    if (bar) q2((c0 + c1) / 2 - f6 / 2, (c0 + c1) / 2 + f6 / 2, za, zt, FRAME_O, "trim", wh);
+    q2(c0, c0 + f7, za, zb, FRAME_O, "trim", wh);
+    q2(c1 - f7, c1, za, zb, FRAME_O, "trim", wh);
+    q2(c0, c1, zb - f7, zb, FRAME_O, "trim", wh);
+    q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
+    q2(c0, c1, zt - f7 / 2, zt + f7 / 2, FRAME_O, "trim", wh);
+    if (bar) q2((c0 + c1) / 2 - f7 / 2, (c0 + c1) / 2 + f7 / 2, za, zt, FRAME_O, "trim", wh);
   }
-  function drawRhythm(s, kit, L, W2, e) {
+  function drawRhythm(s, kit, L, W3, e) {
     const R = RHYTHM_LOOK, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
     if (rows < 1) return;
-    q2(-W2 / 2, W2 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
     const pairL = kit.sides?.left === "pair", pairR = kit.sides?.right === "pair", reach = R.pairPanelM + R.pairLightM;
-    const a = -W2 / 2 + (pairL ? reach : 0), b = W2 / 2 - (pairR ? reach : 0);
+    const a = -W3 / 2 + (pairL ? reach : 0), b = W3 / 2 - (pairR ? reach : 0);
     const n = b - a > 1.2 ? Math.max(1, Math.round((b - a) / (R.singleM + R.singleGapM * 2))) : 0, sw = n ? Math.min(R.singleM, (b - a) / n - R.singleGapM) : 0;
     for (let r = 0; r < rows; r++) {
       const za = kit.z0 + r * kit.storeyM + R.footM, zb = za + Math.min(R.maxHeightM, kit.storeyM - 1.2);
@@ -1126,34 +1126,34 @@
         light(q2, c - sw / 2, c + sw / 2, za, zb, true);
       }
       for (const [on, sg] of [[pairL, -1], [pairR, 1]]) if (on) {
-        const wall = sg * W2 / 2, inner = wall - sg * R.pairPanelM, far = wall - sg * reach;
+        const wall = sg * W3 / 2, inner = wall - sg * R.pairPanelM, far = wall - sg * reach;
         light(q2, Math.min(inner, far), Math.max(inner, far), za, zb, R.pairLightM > 1.1);
         q2(Math.min(wall, inner), Math.max(wall, inner), za, zb, GLASS_O + 5e-3, "trim", ERKER_LOOK.white);
       }
     }
   }
   var COUNTED_LOOK = { minGapM: 0.35 };
-  function drawCounted(s, kit, L, W2, e) {
+  function drawCounted(s, kit, L, W3, e) {
     const R = RHYTHM_LOOK, k = kit.counted, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
     if (rows < 1) return;
-    const cw = W2 / k.n, sw = Math.min(k.widthM, cw - COUNTED_LOOK.minGapM);
+    const cw = W3 / k.n, sw = Math.min(k.widthM, cw - COUNTED_LOOK.minGapM);
     if (sw < 0.4) return;
-    q2(-W2 / 2, W2 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
     for (let r = 0; r < rows; r++) {
       const za = kit.z0 + r * kit.storeyM + R.footM, zb = za + Math.min(R.maxHeightM, kit.storeyM - 1.2);
       for (let i = 0; i < k.n; i++) {
-        const m = -W2 / 2 + cw * (i + 0.5);
+        const m = -W3 / 2 + cw * (i + 0.5);
         light(q2, m - sw / 2, m + sw / 2, za, zb, sw > 1.1);
       }
     }
   }
   var STAIR_LOOK = { lightM: 0.6, heightM: 0.9, footM: 1.2, gapM: 0.5 };
-  function drawStairAxis(s, kit, L, W2, e) {
+  function drawStairAxis(s, kit, L, W3, e) {
     const R = RHYTHM_LOOK, S = STAIR_LOOK, st = kit.stairAxis, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
     if (rows < 1) return;
-    q2(-W2 / 2, W2 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
-    const c = Math.max(-W2 / 2 + S.lightM / 2 + 0.1, Math.min(W2 / 2 - S.lightM / 2 - 0.1, -W2 / 2 + st.a * W2));
-    const segs = [[-W2 / 2, c - S.lightM / 2 - S.gapM], [c + S.lightM / 2 + S.gapM, W2 / 2]].filter(([a, b]) => b - a > 1);
+    q2(-W3 / 2, W3 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    const c = Math.max(-W3 / 2 + S.lightM / 2 + 0.1, Math.min(W3 / 2 - S.lightM / 2 - 0.1, -W3 / 2 + st.a * W3));
+    const segs = [[-W3 / 2, c - S.lightM / 2 - S.gapM], [c + S.lightM / 2 + S.gapM, W3 / 2]].filter(([a, b]) => b - a > 1);
     const total = segs.reduce((n, [a, b]) => n + b - a, 0);
     const counts = segs.map(([a, b]) => Math.round(st.wide * (b - a) / (total || 1)));
     if (counts.length === 2 && counts[0] + counts[1] !== st.wide) counts[(segs[0][1] - segs[0][0]) / Math.max(1, counts[0]) > (segs[1][1] - segs[1][0]) / Math.max(1, counts[1]) ? 0 : 1] += st.wide - counts[0] - counts[1];
@@ -1171,11 +1171,11 @@
       if (sb - sa > 0.4) light(q2, c - S.lightM / 2, c + S.lightM / 2, sa, sb, false);
     }
   }
-  function drawPiers(s, kit, L, W2, e) {
+  function drawPiers(s, kit, L, W3, e) {
     const Pl = PIER_LOOK, q2 = frontQuad(s, L, e), o1 = PLATE_O + Pl.outM;
     for (const sg of [-1, 1]) {
       if ((sg < 0 ? kit.sides?.left : kit.sides?.right) !== "pier") continue;
-      const wall = sg * W2 / 2, inner = wall - sg * Pl.halfM, c0 = Math.min(wall, inner), c1 = Math.max(wall, inner);
+      const wall = sg * W3 / 2, inner = wall - sg * Pl.halfM, c0 = Math.min(wall, inner), c1 = Math.max(wall, inner);
       q2(c0, c1, kit.z0, Pl.stackM, o1, "plate");
       const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z], hint = [0, -e * sg, 0];
       s.quad(P2(inner, -Pl.stackBackM, 0), P2(inner, o1, 0), P2(inner, o1, Pl.stackM), P2(inner, -Pl.stackBackM, Pl.stackM), s.wallUv(0, 0), s.wallUv(o1 + Pl.stackBackM, 0), s.wallUv(o1 + Pl.stackBackM, Pl.stackM), s.wallUv(0, Pl.stackM), "plate", hint);
@@ -1184,16 +1184,16 @@
       s.quad(P2(c0, -Pl.stackBackM, Pl.stackM), P2(c1, -Pl.stackBackM, Pl.stackM), P2(c1, o1, Pl.stackM), P2(c0, o1, Pl.stackM), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], "#6b6560");
     }
   }
-  function drawLoggias(s, kit, L, W2, e) {
+  function drawLoggias(s, kit, L, W3, e) {
     const G = LOGGIA_LOOK, q2 = frontQuad(s, L, e);
-    const taken = kit.erkers.map((k) => [(Math.min(k.a0, ...(k.plates ?? []).map((p) => p[0])) - 0.5) * W2, (Math.max(k.a1, ...(k.plates ?? []).map((p) => p[1])) - 0.5) * W2]).sort((a, b) => a[0] - b[0]);
+    const taken = kit.erkers.map((k) => [(Math.min(k.a0, ...(k.plates ?? []).map((p) => p[0])) - 0.5) * W3, (Math.max(k.a1, ...(k.plates ?? []).map((p) => p[1])) - 0.5) * W3]).sort((a, b) => a[0] - b[0]);
     const runs = [];
-    let x = -W2 / 2;
+    let x = -W3 / 2;
     for (const [a, b] of taken) {
       if (a > x) runs.push([x, a]);
       x = Math.max(x, b);
     }
-    if (x < W2 / 2) runs.push([x, W2 / 2]);
+    if (x < W3 / 2) runs.push([x, W3 / 2]);
     for (const [a0, b0] of runs) {
       const a = a0 + G.sideM, b = b0 - G.sideM;
       if (b - a < G.minM) continue;
@@ -1207,45 +1207,45 @@
       }
     }
   }
-  function drawEaves(s, kit, L, W2, e) {
+  function drawEaves(s, kit, L, W3, e) {
     const E = EAVES_LOOK, ov = kit.eaves.overhangM, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e);
     const fz = friezeOf(kit), lattice = fz > 0 && !kit.chequer;
     if (lattice) {
-      q2(-W2 / 2, W2 / 2, 0, E.friezeM, PLATE_O, "trim", wh);
-      q2(-W2 / 2, W2 / 2, -E.sillM / 2, E.sillM, FRAME_O + 0.02, "trim", wh);
+      q2(-W3 / 2, W3 / 2, 0, E.friezeM, PLATE_O, "trim", wh);
+      q2(-W3 / 2, W3 / 2, -E.sillM / 2, E.sillM, FRAME_O + 0.02, "trim", wh);
     }
-    const n = lattice ? Math.max(1, Math.round(W2 / E.bayM)) : 0, bay = W2 / Math.max(1, n), za = E.sillM + 0.06, zb = E.friezeM - 0.06;
+    const n = lattice ? Math.max(1, Math.round(W3 / E.bayM)) : 0, bay = W3 / Math.max(1, n), za = E.sillM + 0.06, zb = E.friezeM - 0.06;
     for (let i = 0; i < n; i++) {
-      const c = -W2 / 2 + (i + 0.5) * bay, h = Math.min(E.openM, bay - 0.12) / 2;
+      const c = -W3 / 2 + (i + 0.5) * bay, h = Math.min(E.openM, bay - 0.12) / 2;
       q2(c - h, c + h, za, zb, GLASS_O, "trim", E.dark);
       const P3 = (cc, z) => [e * (L / 2 + FRAME_O), e * cc, z], t = E.strutM / 2;
       for (const sg of [-1, 1]) s.quad(P3(c - t, za), P3(c + t, za), P3(c + sg * h + t, zb), P3(c + sg * h - t, zb), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], wh);
     }
-    const cL = -W2 / 2 - (kit.joins?.left ? 0 : ov), cR = W2 / 2 + (kit.joins?.right ? 0 : ov), { z0: zb0, z1: zt } = eavesSlabOf(kit);
+    const cL = -W3 / 2 - (kit.joins?.left ? 0 : ov), cR = W3 / 2 + (kit.joins?.right ? 0 : ov), { z0: zb0, z1: zt } = eavesSlabOf(kit);
     const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
-    if (kit.eaves.lid && zb0 > fz) q2(-W2 / 2, W2 / 2, fz - 0.02, zb0, PLATE_O, "plate");
+    if (kit.eaves.lid && zb0 > fz) q2(-W3 / 2, W3 / 2, fz - 0.02, zb0, PLATE_O, "plate");
     s.quad(P2(cL, -E.backM, zb0), P2(cR, -E.backM, zb0), P2(cR, ov, zb0), P2(cL, ov, zb0), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, -1], wh);
     s.quad(P2(cL, ov, zb0), P2(cR, ov, zb0), P2(cR, ov, zt), P2(cL, ov, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], wh);
     s.quad(P2(cL, ov, zt), P2(cR, ov, zt), P2(cR, -E.backM, zt), P2(cL, -E.backM, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], wh);
     for (const [c, sg, open] of [[cL, -1, kit.joins?.left], [cR, 1, kit.joins?.right]]) if (!open)
       s.quad(P2(c, -E.backM, zb0), P2(c, ov, zb0), P2(c, ov, zt), P2(c, -E.backM, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, e * sg, 0], wh);
   }
-  function drawChequer(s, kit, L, W2, e) {
+  function drawChequer(s, kit, L, W3, e) {
     const C = kit.chequer, K2 = CHEQUER_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e), h = C.heightM;
-    q2(-W2 / 2, W2 / 2, 0, h, PLATE_O, "plate");
+    q2(-W3 / 2, W3 / 2, 0, h, PLATE_O, "plate");
     const spans = [];
     const lt = C.lights;
     if (lt) {
-      const fit = Math.max(0, Math.floor((W2 - 2 * ATTIC_LOOK.endM - lt.widthM) / lt.pitchM) + 1), n = lt.group ? Math.min(lt.group, fit) : fit;
-      const za = lt.footM ?? (h - lt.heightM) / 2, zb = za + lt.heightM, f6 = K2.frameM;
+      const fit = Math.max(0, Math.floor((W3 - 2 * ATTIC_LOOK.endM - lt.widthM) / lt.pitchM) + 1), n = lt.group ? Math.min(lt.group, fit) : fit;
+      const za = lt.footM ?? (h - lt.heightM) / 2, zb = za + lt.heightM, f7 = K2.frameM;
       for (let i = 0; i < n; i++) {
         const c = (i - (n - 1) / 2) * lt.pitchM, c0 = c - lt.widthM / 2, c1 = c + lt.widthM / 2;
         spans.push([c0 - K2.clearM, c1 + K2.clearM]);
         q2(c0, c1, za, zb, GLASS_O + 0.01, "trim", ATTIC_LOOK.glass);
-        q2(c0, c0 + f6, za, zb, FRAME_O, "trim", wh);
-        q2(c1 - f6, c1, za, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, zb - f6, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, za, za + f6, FRAME_O, "trim", wh);
+        q2(c0, c0 + f7, za, zb, FRAME_O, "trim", wh);
+        q2(c1 - f7, c1, za, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, zb - f7, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
         frontBox(s, L, e, c0 - 0.04, c1 + 0.04, PLATE_O, PLATE_O + K2.sillOutM, za - K2.sillM, za, "trim", wh);
       }
     }
@@ -1258,58 +1258,58 @@
     if (C.pattern === "stripes") {
       for (let r = 0, z1 = h; z1 - cm > -1e-6; r++, z1 -= cm) {
         if (r % 2 === 0) continue;
-        for (const [r0, r1] of free(-W2 / 2, W2 / 2)) q2(r0, r1, z1 - cm, z1, o, "trim", C.lightHex);
+        for (const [r0, r1] of free(-W3 / 2, W3 / 2)) q2(r0, r1, z1 - cm, z1, o, "trim", C.lightHex);
       }
     } else if (C.pattern === "chequer") {
-      const rows = Math.min(C.rows ?? Infinity, Math.floor(h / cm + 1e-6)), cols = Math.floor(W2 / cm + 1e-6);
+      const rows = Math.min(C.rows ?? Infinity, Math.floor(h / cm + 1e-6)), cols = Math.floor(W3 / cm + 1e-6);
       for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) {
         const hex = (i + r) % 2 === 0 ? C.lightHex : C.darkHex;
         if (!hex) continue;
-        const c0 = -W2 / 2 + i * cm, c1 = c0 + cm;
+        const c0 = -W3 / 2 + i * cm, c1 = c0 + cm;
         if (spans.some(([x0, x1]) => c1 > x0 + 1e-6 && c0 < x1 - 1e-6)) continue;
         q2(c0, c1, h - (r + 1) * cm, h - r * cm, o, "trim", hex);
       }
     }
-    if (!kit.eaves) frontBox(s, L, e, -W2 / 2, W2 / 2, 0, PLATE_O + 0.04, h, h + K2.capM, "trim", wh);
+    if (!kit.eaves) frontBox(s, L, e, -W3 / 2, W3 / 2, 0, PLATE_O + 0.04, h, h + K2.capM, "trim", wh);
   }
-  function drawAttic(s, kit, L, W2, e) {
+  function drawAttic(s, kit, L, W3, e) {
     const A = ATTIC_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e), pitch = kit.attic?.pitchM ?? A.pitchM;
     const h = Math.min(kit.attic?.heightM ?? A.heightM, kit.storeyM - 0.2), zb = -h;
-    q2(-W2 / 2, W2 / 2, -kit.storeyM + 0.05, -0.02, PLATE_O, "plate");
-    q2(-W2 / 2, W2 / 2, zb, 0, PLATE_O + 5e-3, "trim", wh);
-    q2(-W2 / 2, W2 / 2, zb - A.sillM, zb, FRAME_O + 0.02, "trim", wh);
+    q2(-W3 / 2, W3 / 2, -kit.storeyM + 0.05, -0.02, PLATE_O, "plate");
+    q2(-W3 / 2, W3 / 2, zb, 0, PLATE_O + 5e-3, "trim", wh);
+    q2(-W3 / 2, W3 / 2, zb - A.sillM, zb, FRAME_O + 0.02, "trim", wh);
     const lh = Math.min(A.lightH, h - 0.3), za = zb + (h - lh) / 2, pw = 2 * A.lightW + A.mullionM;
-    const n = Math.max(1, Math.floor((W2 - 2 * A.endM + pitch - pw) / pitch));
+    const n = Math.max(1, Math.floor((W3 - 2 * A.endM + pitch - pw) / pitch));
     if (lh < 0.25) return;
     for (let i = 0; i < n; i++) {
       const c = (i - (n - 1) / 2) * pitch, c0 = c - pw / 2, c1 = c + pw / 2;
       q2(c0, c1, za, za + lh, GLASS_O + 0.01, "trim", A.glass);
-      const f6 = A.frameM;
-      q2(c0, c0 + f6, za, za + lh, FRAME_O, "trim", wh);
-      q2(c1 - f6, c1, za, za + lh, FRAME_O, "trim", wh);
-      q2(c0, c1, za, za + f6, FRAME_O, "trim", wh);
-      q2(c0, c1, za + lh - f6, za + lh, FRAME_O, "trim", wh);
+      const f7 = A.frameM;
+      q2(c0, c0 + f7, za, za + lh, FRAME_O, "trim", wh);
+      q2(c1 - f7, c1, za, za + lh, FRAME_O, "trim", wh);
+      q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
+      q2(c0, c1, za + lh - f7, za + lh, FRAME_O, "trim", wh);
       q2(c - A.mullionM / 2, c + A.mullionM / 2, za, za + lh, FRAME_O, "trim", wh);
     }
   }
-  function drawRibbon(s, kit, L, W2, e) {
+  function drawRibbon(s, kit, L, W3, e) {
     const Rl = RIBBON_LOOK, wh = ERKER_LOOK.white, z0 = -kit.storeyM, za = z0 + Rl.footM, zb = za + Rl.heightM;
     const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
     const hint = [e, 0, 0];
     const endOf = (side) => kit.sides?.[side] === "pier" ? PIER_LOOK.ribbonInsetM : kit.joins?.[side] ? 0 : Rl.endM;
-    const cL = -W2 / 2 + endOf("left"), cR = W2 / 2 - endOf("right"), openL = endOf("left") === 0, openR = endOf("right") === 0;
+    const cL = -W3 / 2 + endOf("left"), cR = W3 / 2 - endOf("right"), openL = endOf("left") === 0, openR = endOf("right") === 0;
     const q2 = (c0, c1, z0q, z1q, o, part, hex) => s.quad(P2(c0, o, z0q), P2(c1, o, z0q), P2(c1, o, z1q), P2(c0, o, z1q), part === "plate" ? s.wallUv(c0, z0q) : [0, 0], part === "plate" ? s.wallUv(c1, z0q) : [0, 0], part === "plate" ? s.wallUv(c1, z1q) : [0, 0], part === "plate" ? s.wallUv(c0, z1q) : [0, 0], part, hint, hex);
-    q2(-W2 / 2, W2 / 2, z0 + 0.05, -0.02, 0.09, "plate");
+    q2(-W3 / 2, W3 / 2, z0 + 0.05, -0.02, 0.09, "plate");
     if (cR - cL < 0.8) return;
     q2(cL, cR, za, zb, 0.1, "trim", ERKER_LOOK.glass);
-    const f6 = Rl.frameM, n = Math.max(1, Math.round((cR - cL) / Rl.lightM));
-    q2(cL, cR, za - f6, za, 0.115, "trim", wh);
-    q2(cL, cR, zb, zb + f6, 0.115, "trim", wh);
-    q2(cL, cR, za + (zb - za) * 0.62 - f6 / 2, za + (zb - za) * 0.62 + f6 / 2, 0.115, "trim", wh);
+    const f7 = Rl.frameM, n = Math.max(1, Math.round((cR - cL) / Rl.lightM));
+    q2(cL, cR, za - f7, za, 0.115, "trim", wh);
+    q2(cL, cR, zb, zb + f7, 0.115, "trim", wh);
+    q2(cL, cR, za + (zb - za) * 0.62 - f7 / 2, za + (zb - za) * 0.62 + f7 / 2, 0.115, "trim", wh);
     for (let i = 0; i <= n; i++) {
       const c = cL + (cR - cL) * i / n;
       if (i === 0 && openL || i === n && openR) continue;
-      q2(Math.max(cL, c - f6 / 2), Math.min(cR, c + f6 / 2), za, zb, 0.115, "trim", wh);
+      q2(Math.max(cL, c - f7 / 2), Math.min(cR, c + f7 / 2), za, zb, 0.115, "trim", wh);
     }
   }
 
@@ -1370,12 +1370,12 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function rectDecal(s, f6, e, v0, v1, z0, z1, hex, proud = PROUD) {
-    const u = f6 + e * proud;
+  function rectDecal(s, f7, e, v0, v1, z0, z1, hex, proud = PROUD) {
+    const u = f7 + e * proud;
     s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function outlineBand(s, prof, f6, e, bw, hex, from = 0, to = Infinity) {
-    const u = f6 + e * PROUD;
+  function outlineBand(s, prof, f7, e, bw, hex, from = 0, to = Infinity) {
+    const u = f7 + e * PROUD;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (Math.max(y0, y1) < from || Math.min(y0, y1) > to) continue;
@@ -1387,15 +1387,15 @@
       s.quad(a, b, c, d, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
-  function fanDecal(s, f6, e, centre, rim, hex, proud = PROUD_HI) {
-    const u = f6 + e * proud;
+  function fanDecal(s, f7, e, centre, rim, hex, proud = PROUD_HI) {
+    const u = f7 + e * proud;
     for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
   function gableAccents(s, g3) {
-    const { shape, prof, f: f6, e, W: W2, trimHex } = g3, half = W2 / 2;
+    const { shape, prof, f: f7, e, W: W3, trimHex } = g3, half = W3 / 2;
     const top = Math.max(...prof.map((p) => p[1]));
     if (shape === "plain") {
-      outlineBand(s, prof, f6, e, 0.2, trimHex);
+      outlineBand(s, prof, f7, e, 0.2, trimHex);
       return;
     }
     if (shape === "cornice") {
@@ -1409,62 +1409,62 @@
         const hi = Math.max(y0, y1), lo = Math.min(y0, y1), inward = x0 < 0 ? 1 : -1;
         for (let k = 0, z = hi - 0.02; z - 0.24 > lo + 0.02 && k < 2; k++, z -= 0.27) {
           const w = k % 2 === 0 ? 0.36 : 0.22;
-          rectDecal(s, f6, e, inward > 0 ? x0 : x0 - w, inward > 0 ? x0 + w : x0, z - 0.24, z, trimHex);
+          rectDecal(s, f7, e, inward > 0 ? x0 : x0 - w, inward > 0 ? x0 + w : x0, z - 0.24, z, trimHex);
         }
       }
-      speklagen(s, prof, f6, e, top, trimHex, [0.3, 0.62]);
+      speklagen(s, prof, f7, e, top, trimHex, [0.3, 0.62]);
       return;
     }
-    if (shape === "raisedNeck" || shape === "clock" || shape === "neck" || shape === "bell") outlineBand(s, prof, f6, e, shape === "clock" ? 0.22 : 0.16, trimHex);
-    if (shape === "neck") speklagen(s, prof, f6, e, top, trimHex, [0.45]);
+    if (shape === "raisedNeck" || shape === "clock" || shape === "neck" || shape === "bell") outlineBand(s, prof, f7, e, shape === "clock" ? 0.22 : 0.16, trimHex);
+    if (shape === "neck") speklagen(s, prof, f7, e, top, trimHex, [0.45]);
     if (shape === "raisedNeck") {
       for (const side of [-1, 1]) {
         const arc = g3.claws?.[side < 0 ? 0 : 1];
         if (!arc || arc.length < 2) continue;
         const cx = side * Math.min(...arc.map((p) => Math.abs(p[0]))), cy = Math.min(...arc.map((p) => p[1]));
-        fanDecal(s, f6, e, [cx, cy], arc, trimHex);
+        fanDecal(s, f7, e, [cx, cy], arc, trimHex);
       }
-      crown(s, prof, f6, e, top, trimHex, g3.crownBase ?? top - 0.6);
-      speklagen(s, prof, f6, e, top, trimHex, [0.62]);
+      crown(s, prof, f7, e, top, trimHex, g3.crownBase ?? top - 0.6);
+      speklagen(s, prof, f7, e, top, trimHex, [0.62]);
     }
-    if (shape === "clock") crown(s, prof, f6, e, top, trimHex, g3.crownBase ?? top - 0.6);
+    if (shape === "clock") crown(s, prof, f7, e, top, trimHex, g3.crownBase ?? top - 0.6);
     if (shape === "bell") {
       const span = profileSpan(prof, top - 0.5);
-      if (span) rectDecal(s, f6, e, span[0] + 0.05, span[1] - 0.05, top - 0.5, top - 0.34, trimHex);
+      if (span) rectDecal(s, f7, e, span[0] + 0.05, span[1] - 0.05, top - 0.5, top - 0.34, trimHex);
     }
-    if (shape === "spout" && g3.shutters) spoutShutters(s, prof, f6, e, half, top, trimHex, g3.shutterHex);
+    if (shape === "spout" && g3.shutters) spoutShutters(s, prof, f7, e, half, top, trimHex, g3.shutterHex);
   }
-  function crown(s, prof, f6, e, top, hex, base) {
+  function crown(s, prof, f7, e, top, hex, base) {
     const rim = prof.filter((p) => p[1] >= base - 1e-6);
     if (rim.length < 3 || top - base < 0.15) return;
-    fanDecal(s, f6, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex);
+    fanDecal(s, f7, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex);
   }
-  function speklagen(s, prof, f6, e, top, hex, at) {
+  function speklagen(s, prof, f7, e, top, hex, at) {
     for (const t of at) {
       const y = top * t, a = profileSpan(prof, y), b = profileSpan(prof, y + 0.15);
       if (!a || !b) continue;
       const v0 = Math.max(a[0], b[0]) + 0.02, v1 = Math.min(a[1], b[1]) - 0.02;
-      if (v1 - v0 > 0.5) rectDecal(s, f6, e, v0, v1, y, y + 0.15, hex);
+      if (v1 - v0 > 0.5) rectDecal(s, f7, e, v0, v1, y, y + 0.15, hex);
     }
   }
-  function spoutShutters(s, prof, f6, e, half, top, trimHex, shutterHex) {
+  function spoutShutters(s, prof, f7, e, half, top, trimHex, shutterHex) {
     const y0 = 0.3, h = Math.min(1.5, top * 0.45), span = profileSpan(prof, y0 + h + 0.1);
     if (!span) return;
     const w = Math.min(1, half * 0.4, span[1] - span[0] - 0.35);
     if (w < 0.5 || h < 0.8) return;
-    rectDecal(s, f6, e, -w / 2 - 0.08, w / 2 + 0.08, y0 - 0.08, y0 + h + 0.08, trimHex);
-    rectDecal(s, f6, e, -w / 2, -0.025, y0, y0 + h, shutterHex, PROUD_HI);
-    rectDecal(s, f6, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
+    rectDecal(s, f7, e, -w / 2 - 0.08, w / 2 + 0.08, y0 - 0.08, y0 + h + 0.08, trimHex);
+    rectDecal(s, f7, e, -w / 2, -0.025, y0, y0 + h, shutterHex, PROUD_HI);
+    rectDecal(s, f7, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
   }
   function corniceFront(s, g3, top) {
-    const { f: f6, e, W: W2, trimHex } = g3, depth = 0.42, h = 0.48, over = 0.08;
-    const u0 = Math.min(f6, f6 + e * depth), u1 = Math.max(f6, f6 + e * depth);
-    s.box(u0, u1, -W2 / 2 - over, W2 / 2 + over, top - h, top + 0.05, "trim", trimHex);
-    rectDecal(s, f6, e, -W2 / 2, W2 / 2, top - h - 0.34, top - h - 0.06, trimHex);
-    for (const side of [-1, 1]) rectDecal(s, f6, e, side < 0 ? -W2 / 2 : W2 / 2 - 0.3, side < 0 ? -W2 / 2 + 0.3 : W2 / 2, -1.6, top - h - 0.06, trimHex);
+    const { f: f7, e, W: W3, trimHex } = g3, depth = 0.42, h = 0.48, over = 0.08;
+    const u0 = Math.min(f7, f7 + e * depth), u1 = Math.max(f7, f7 + e * depth);
+    s.box(u0, u1, -W3 / 2 - over, W3 / 2 + over, top - h, top + 0.05, "trim", trimHex);
+    rectDecal(s, f7, e, -W3 / 2, W3 / 2, top - h - 0.34, top - h - 0.06, trimHex);
+    for (const side of [-1, 1]) rectDecal(s, f7, e, side < 0 ? -W3 / 2 : W3 / 2 - 0.3, side < 0 ? -W3 / 2 + 0.3 : W3 / 2, -1.6, top - h - 0.06, trimHex);
   }
-  function vergeBoards(s, f6, e, edges, hex, bw = 0.22) {
-    for (const [a, b] of edges) outlineBand(s, [a, b], f6, e, bw, hex);
+  function vergeBoards(s, f7, e, edges, hex, bw = 0.22) {
+    for (const [a, b] of edges) outlineBand(s, [a, b], f7, e, bw, hex);
   }
 
   // src/canalRecall/terraceRows.ts
@@ -1543,35 +1543,35 @@
     if (type === "lijst") return compact([[0, eavesM], [left, eavesM], ...capPoints, [right, eavesM], [widthM, eavesM]]);
     if ((type === "klok" || type === "hals") && options.shoulder) {
       const curve = crownShoulderCurve(options.shoulder), out = [];
-      for (const [f6, h] of curve) out.push([left * f6, eavesM + (shoulderM - eavesM) * h]);
+      for (const [f7, h] of curve) out.push([left * f7, eavesM + (shoulderM - eavesM) * h]);
       out.push(...capPoints);
-      for (const [f6, h] of [...curve].reverse()) out.push([widthM - left * f6, eavesM + (shoulderM - eavesM) * h]);
+      for (const [f7, h] of [...curve].reverse()) out.push([widthM - left * f7, eavesM + (shoulderM - eavesM) * h]);
       return compact(out);
     }
     if (type === "klok") {
       const out = [];
-      const shoulder = (f6) => options.shoulderCurve === void 0 ? Math.sin(f6 * Math.PI / 2) : f6 ** options.shoulderCurve;
+      const shoulder = (f7) => options.shoulderCurve === void 0 ? Math.sin(f7 * Math.PI / 2) : f7 ** options.shoulderCurve;
       for (let i = 0; i <= 8; i++) {
-        const f6 = i / 8;
-        out.push([left * f6, eavesM + (shoulderM - eavesM) * shoulder(f6)]);
+        const f7 = i / 8;
+        out.push([left * f7, eavesM + (shoulderM - eavesM) * shoulder(f7)]);
       }
       out.push(...Object.keys(options).length ? capPoints : [[left, topM], [right, topM]]);
       for (let i = 8; i >= 0; i--) {
-        const f6 = i / 8;
-        out.push([widthM - left * f6, eavesM + (shoulderM - eavesM) * shoulder(f6)]);
+        const f7 = i / 8;
+        out.push([widthM - left * f7, eavesM + (shoulderM - eavesM) * shoulder(f7)]);
       }
       return Object.keys(options).length ? compact(out) : out;
     }
     if (type === "hals" && options.shoulderCurve !== void 0) {
       const out = [];
       for (let i = 0; i <= 8; i++) {
-        const f6 = i / 8;
-        out.push([left * f6, eavesM + (shoulderM - eavesM) * f6 ** options.shoulderCurve]);
+        const f7 = i / 8;
+        out.push([left * f7, eavesM + (shoulderM - eavesM) * f7 ** options.shoulderCurve]);
       }
       out.push(...capPoints);
       for (let i = 8; i >= 0; i--) {
-        const f6 = i / 8;
-        out.push([widthM - left * f6, eavesM + (shoulderM - eavesM) * f6 ** options.shoulderCurve]);
+        const f7 = i / 8;
+        out.push([widthM - left * f7, eavesM + (shoulderM - eavesM) * f7 ** options.shoulderCurve]);
       }
       return compact(out);
     }
@@ -1590,9 +1590,9 @@
     const lefts = out.slice(1);
     return [...out, [round(width / 2, 4), round(top, 4)], ...lefts.reverse().map(([x, y]) => [round(width - x, 4), y]), [width, eaves]];
   }
-  var neckShare = (f6) => f6.crownNeckWidth ?? (f6.gable === "bell" ? 0.46 : 0.5);
-  var capRiseOf = (f6, rise, width) => f6.crownCap === "flat" ? 0 : f6.crownCapRatio !== void 0 ? Math.min(f6.crownCapRatio * width * neckShare(f6), rise * 0.4) : f6.gable === "bell" ? Math.min(0.6, rise * 0.15) : Math.min(0.45, rise * 0.1);
-  var capWidthOf = (f6, neck) => f6.crownCapWidth === void 0 ? neck : neck * f6.crownCapWidth;
+  var neckShare = (f7) => f7.crownNeckWidth ?? (f7.gable === "bell" ? 0.46 : 0.5);
+  var capRiseOf = (f7, rise, width) => f7.crownCap === "flat" ? 0 : f7.crownCapRatio !== void 0 ? Math.min(f7.crownCapRatio * width * neckShare(f7), rise * 0.4) : f7.gable === "bell" ? Math.min(0.6, rise * 0.15) : Math.min(0.45, rise * 0.1);
+  var capWidthOf = (f7, neck) => f7.crownCapWidth === void 0 ? neck : neck * f7.crownCapWidth;
   function shoulderedProfile(width, eaves, s) {
     const sy = eaves + s.shoulder, top = sy + s.rise, tw = Math.min(s.flatTop ?? 0, width * 0.8), mid = width / 2;
     if (s.curve === "convex") {
@@ -1626,25 +1626,25 @@
     const dedup = out.filter((p, i) => i === 0 || Math.abs(p[0] - out[i - 1][0]) > 1e-9 || Math.abs(p[1] - out[i - 1][1]) > 1e-9);
     return half === "left" ? dedup : dedup.map(([x, y]) => [round(x - c, 4), y]);
   }
-  function crownProfile(f6, width, eaves, top, fill = false) {
-    if (f6.crownHalf) {
-      const full = crownProfile({ ...f6, crownHalf: void 0 }, width * 2, eaves, top, fill);
-      return full && halfCrown(full, f6.crownHalf);
+  function crownProfile(f7, width, eaves, top, fill = false) {
+    if (f7.crownHalf) {
+      const full = crownProfile({ ...f7, crownHalf: void 0 }, width * 2, eaves, top, fill);
+      return full && halfCrown(full, f7.crownHalf);
     }
     const rise = top - eaves;
-    if (f6.gable === "flat" || rise < 0.3) return null;
-    switch (f6.gable) {
+    if (f7.gable === "flat" || rise < 0.3) return null;
+    switch (f7.gable) {
       case "shouldered":
-        return f6.shouldered ? shoulderedProfile(width, eaves, f6.shouldered) : null;
+        return f7.shouldered ? shoulderedProfile(width, eaves, f7.shouldered) : null;
       case "point":
         return canalhouseCrownProfile("punt", width, eaves, top, 0, eaves, 0);
       case "spout":
         return canalhouseCrownProfile("tuit", width, eaves, top, width * 0.34, top - Math.min(0.7, rise * 0.15), 0);
       case "step": {
-        const steps = f6.crownSteps ?? clamp2(Math.round(rise / 1.4), 2, 5);
-        if (f6.crownStepCap !== "point" && f6.crownStepNeck === void 0) return canalhouseCrownProfile("trap", width, eaves, top, width * 0.3, eaves, steps);
-        const left = f6.crownStepNeck === void 0 ? width * 0.3 : width * (1 - f6.crownStepNeck) / 2;
-        return f6.crownStepCap === "point" ? steppedPointProfile(width, eaves, top, left, steps, f6.crownStepPointRise ?? 0.35) : canalhouseCrownProfile("trap", width, eaves, top, left, eaves, steps);
+        const steps = f7.crownSteps ?? clamp2(Math.round(rise / 1.4), 2, 5);
+        if (f7.crownStepCap !== "point" && f7.crownStepNeck === void 0) return canalhouseCrownProfile("trap", width, eaves, top, width * 0.3, eaves, steps);
+        const left = f7.crownStepNeck === void 0 ? width * 0.3 : width * (1 - f7.crownStepNeck) / 2;
+        return f7.crownStepCap === "point" ? steppedPointProfile(width, eaves, top, left, steps, f7.crownStepPointRise ?? 0.35) : canalhouseCrownProfile("trap", width, eaves, top, left, eaves, steps);
       }
       // Flanks: `crownShoulder` (measured off the strip, gableFromStrip `flankCurvature`), default concave. The kit drew
       // every neck (power 0.6) and bell (quarter sine) flank convex, the inverse of the claw pieces and bell flares on the
@@ -1652,18 +1652,18 @@
       // `crownNeckWidth` / `crownCapRiseM`: measured on the photo; absent, the stock shares (byte-identical).
       case "neck":
       case "raised-neck": {
-        const n = width * neckShare(f6);
-        return canalhouseCrownProfile("hals", width, eaves, top, n, eaves + rise * (f6.crownShoulderRise ?? (f6.gable === "neck" ? 0.45 : 0.25)), 0, { cap: f6.crownCap ?? "pediment", capRiseM: capRiseOf(f6, rise, width), crestWidthM: capWidthOf(f6, n), shoulder: f6.crownShoulder ?? "concave" });
+        const n = width * neckShare(f7);
+        return canalhouseCrownProfile("hals", width, eaves, top, n, eaves + rise * (f7.crownShoulderRise ?? (f7.gable === "neck" ? 0.45 : 0.25)), 0, { cap: f7.crownCap ?? "pediment", capRiseM: capRiseOf(f7, rise, width), crestWidthM: capWidthOf(f7, n), shoulder: f7.crownShoulder ?? "concave" });
       }
       case "bell": {
-        const n = width * neckShare(f6);
-        return canalhouseCrownProfile("klok", width, eaves, top, n, eaves + rise * (f6.crownShoulderRise ?? 0.55), 0, { cap: f6.crownCap ?? "rounded", capRiseM: capRiseOf(f6, rise, width), crestWidthM: capWidthOf(f6, n), shoulder: f6.crownShoulder ?? "concave" });
+        const n = width * neckShare(f7);
+        return canalhouseCrownProfile("klok", width, eaves, top, n, eaves + rise * (f7.crownShoulderRise ?? 0.55), 0, { cap: f7.crownCap ?? "rounded", capRiseM: capRiseOf(f7, rise, width), crestWidthM: capWidthOf(f7, n), shoulder: f7.crownShoulder ?? "concave" });
       }
       case "cornice": {
-        if (f6.crownCap && f6.crownCap !== "flat") {
-          const spanK = { narrow: [0.3, 0.3], medium: [0.62, 0.56], wide: [0.94, 0.86] }[f6.crownCapSpan ?? (fill ? "wide" : "narrow")];
-          const capRise = f6.crownCapRise === "low" ? 0.38 : f6.crownCapSpan === "wide" ? 0.8 : 0.7;
-          return canalhouseCrownProfile("lijst", width, eaves, top, width * spanK[0], eaves, 0, { cap: f6.crownCap, capRiseM: Math.min(capRise, rise), crestWidthM: width * spanK[1] });
+        if (f7.crownCap && f7.crownCap !== "flat") {
+          const spanK = { narrow: [0.3, 0.3], medium: [0.62, 0.56], wide: [0.94, 0.86] }[f7.crownCapSpan ?? (fill ? "wide" : "narrow")];
+          const capRise = f7.crownCapRise === "low" ? 0.38 : f7.crownCapSpan === "wide" ? 0.8 : 0.7;
+          return canalhouseCrownProfile("lijst", width, eaves, top, width * spanK[0], eaves, 0, { cap: f7.crownCap, capRiseM: Math.min(capRise, rise), crestWidthM: width * spanK[1] });
         }
         return null;
       }
@@ -1676,8 +1676,8 @@
   var ROW_GABLE_SHAPES = [...ROW_CROWN_SHAPES, "spout"];
   var CHIMNEY_HEX = "#6a4034";
   var CHIMNEY_CAP_HEX = "#d9d3c7";
-  function chimneyStack(s, ch, f6, e, T, cap) {
-    const hw = Math.max(0.2, ch.widthM / 2), uf = f6 - e * 0.12, ub = f6 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap - 0.4), z1 = ch.topM;
+  function chimneyStack(s, ch, f7, e, T, cap) {
+    const hw = Math.max(0.2, ch.widthM / 2), uf = f7 - e * 0.12, ub = f7 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap - 0.4), z1 = ch.topM;
     const box = (zb, zt, grow, hex) => {
       const a = uf + e * grow, b = ub - e * grow, w = hw + grow;
       s.quad([a, -w, zb], [a, w, zb], [a, w, zt], [a, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex);
@@ -1689,7 +1689,7 @@
     box(z0, z1 - 0.12, 0, CHIMNEY_HEX);
     box(z1 - 0.12, z1, 0.06, CHIMNEY_CAP_HEX);
   }
-  function tracedLights(s, lights, prof, f6, e, trimHex) {
+  function tracedLights(s, lights, prof, f7, e, trimHex) {
     const fr = 0.07;
     for (const [x0, x1, z0, top] of lights) {
       let z1 = top, sp = spanAt(prof, z1 + fr);
@@ -1701,18 +1701,18 @@
       const [v0, v1] = e > 0 ? [x0, x1] : [-x1, -x0];
       const a = Math.max(v0, sp[0] + 0.12), b = Math.min(v1, sp[1] - 0.12);
       if (b - a < 0.2) continue;
-      rect(s, f6, e, a - fr, b + fr, z0 - fr, z1 + fr, trimHex);
-      rect(s, f6, e, a, b, z0, z1, GLASS, PROUD_HI2);
-      rect(s, f6, e, a - fr - 0.05, b + fr + 0.05, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
-      rect(s, f6, e, a, b, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
+      rect(s, f7, e, a - fr, b + fr, z0 - fr, z1 + fr, trimHex);
+      rect(s, f7, e, a, b, z0, z1, GLASS, PROUD_HI2);
+      rect(s, f7, e, a - fr - 0.05, b + fr + 0.05, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+      rect(s, f7, e, a, b, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
     }
   }
   var BELT_GABLE = { tread: 0.6, steps: [3, 7], neckShoulder: 0.22, neckCap: [0.16, 0.7], bellCrest: 0.72, bellCap: [0.2, 0.9], spoutTop: [0.2, 0.5, 0.9] };
   var clamp3 = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  function crownDims(c, W2) {
-    const half = W2 / 2, T = c.riseM;
-    const foot = clamp3(c.footW ?? W2, Math.min(W2, 1.6), W2) / 2;
-    const defaultNeck = c.shape === "raised" ? clamp3(W2 * 0.32, 1.1, 2.4) : c.shape === "bell" ? foot * 0.46 : c.shape === "step" ? foot * 0.3 : c.shape === "spout" ? foot * 0.32 : foot * 0.5;
+  function crownDims(c, W3) {
+    const half = W3 / 2, T = c.riseM;
+    const foot = clamp3(c.footW ?? W3, Math.min(W3, 1.6), W3) / 2;
+    const defaultNeck = c.shape === "raised" ? clamp3(W3 * 0.32, 1.1, 2.4) : c.shape === "bell" ? foot * 0.46 : c.shape === "step" ? foot * 0.3 : c.shape === "spout" ? foot * 0.32 : foot * 0.5;
     const belt = c.dress === "belt" && (c.shape === "neck" || c.shape === "bell");
     const neck = clamp3((c.neckW ?? (belt ? 2 * foot * (c.shape === "bell" ? 0.46 : 0.5) : defaultNeck)) / 2, 0.45, foot * 0.8);
     const kitCap = c.shape === "neck" || c.shape === "bell" ? capRiseOf({ gable: c.shape, ...c.cap ? { crownCap: c.cap } : {} }, T, 2 * foot) : 0;
@@ -1722,8 +1722,8 @@
     return { half, T, foot, neck, cap, steps };
   }
   var KIT_Z = 10;
-  function rowCrownProfile(c, W2, R) {
-    const d = crownDims(c, W2), { half, T, foot, neck } = d;
+  function rowCrownProfile(c, W3, R) {
+    const d = crownDims(c, W3), { half, T, foot, neck } = d;
     const slope = (x) => R * (1 - Math.abs(x) / half);
     const y0 = foot < half - 0.01 ? slope(-foot) + 0.04 : 0;
     let kit, x0;
@@ -1786,16 +1786,16 @@
   var PROUD2 = 0.014;
   var PROUD_HI2 = 0.026;
   var GLASS = "#272c33";
-  function rect(s, f6, e, v0, v1, z0, z1, hex, proud = PROUD2) {
-    const u = f6 + e * proud;
+  function rect(s, f7, e, v0, v1, z0, z1, hex, proud = PROUD2) {
+    const u = f7 + e * proud;
     s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function fan(s, f6, e, centre, rim, hex) {
-    const u = f6 + e * PROUD_HI2;
+  function fan(s, f7, e, centre, rim, hex) {
+    const u = f7 + e * PROUD_HI2;
     for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function edgeBand(s, prof, f6, e, bw, foot, hex) {
-    const u = f6 + e * PROUD2;
+  function edgeBand(s, prof, f7, e, bw, foot, hex) {
+    const u = f7 + e * PROUD2;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (y0 < 0.02 && y1 < 0.02 || Math.max(Math.abs(x0), Math.abs(x1)) > foot + 0.01 && Math.min(Math.abs(x0), Math.abs(x1)) >= foot - 0.01) continue;
@@ -1823,15 +1823,15 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function arch(s, f6, e, hw, rise, z, hex, proud) {
-    const u = f6 + e * proud, n = 12;
+  function arch(s, f7, e, hw, rise, z, hex, proud) {
+    const u = f7 + e * proud, n = 12;
     for (let i = 0; i < n; i++) {
       const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
       s.tri([u, 0, z], [u, hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
   var ROW_FINIAL = { w: 0.16, h: 0.38, capW: 0.26, capH: 0.16 };
-  function finials(s, c, prof, f6, e, foot, neck, trimHex) {
+  function finials(s, c, prof, f7, e, foot, neck, trimHex) {
     const F = ROW_FINIAL, at = [];
     if (c.shape === "step") {
       for (let i = 1; i < prof.length - 1; i++) {
@@ -1847,8 +1847,8 @@
       at.push([top[0] + sg * F.w / 2, top[1]]);
     }
     for (const [x, y] of at) {
-      rect(s, f6, e, x - F.w / 2, x + F.w / 2, y, y + F.h, trimHex, PROUD_HI2);
-      rect(s, f6, e, x - F.capW / 2, x + F.capW / 2, y + F.h, y + F.h + F.capH, trimHex, PROUD_HI2);
+      rect(s, f7, e, x - F.w / 2, x + F.w / 2, y, y + F.h, trimHex, PROUD_HI2);
+      rect(s, f7, e, x - F.capW / 2, x + F.capW / 2, y + F.h, y + F.h + F.capH, trimHex, PROUD_HI2);
     }
   }
   var ROW_STONE = {
@@ -1896,9 +1896,9 @@
     const ch = (sh) => Math.min(255, Math.round((n >> sh & 255) * k)).toString(16).padStart(2, "0");
     return `#${ch(16)}${ch(8)}${ch(0)}`;
   }
-  function prism(s, pts, f6, e, proud, back, hex) {
+  function prism(s, pts, f7, e, proud, back, hex) {
     if (pts.length < 3) return;
-    const uF = f6 + e * proud, uB = f6 - e * back;
+    const uF = f7 + e * proud, uB = f7 - e * back;
     let cx = 0, cy = 0;
     for (const [x, y] of pts) {
       cx += x;
@@ -1922,10 +1922,10 @@
   var ROW_STONE_HOOD = "#3f4a44";
   var STONE_SEG = 16;
   var disc = (cx, cy, r, n = STONE_SEG) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(i / n * 2 * Math.PI), cy + r * Math.sin(i / n * 2 * Math.PI)]);
-  function volute(s, f6, e, cx, cy, r, hex, proud = ROW_STONE.volute) {
-    prism(s, disc(cx, cy, r), f6, e, proud, 0.02, hex);
-    prism(s, disc(cx + r * 0.12, cy + r * 0.08, r * 0.58), f6, e, proud + 0.012, 0, shade(hex, 0.8));
-    prism(s, disc(cx + r * 0.2, cy + r * 0.12, r * 0.24, 10), f6, e, proud + 0.024, 0, hex);
+  function volute(s, f7, e, cx, cy, r, hex, proud = ROW_STONE.volute) {
+    prism(s, disc(cx, cy, r), f7, e, proud, 0.02, hex);
+    prism(s, disc(cx + r * 0.12, cy + r * 0.08, r * 0.58), f7, e, proud + 0.012, 0, shade(hex, 0.8));
+    prism(s, disc(cx + r * 0.2, cy + r * 0.12, r * 0.24, 10), f7, e, proud + 0.024, 0, hex);
   }
   function copingRuns(prof, foot) {
     const runs = [];
@@ -1959,9 +1959,9 @@
       return [p[0] + m[0] * k, Math.max(0, p[1] + m[1] * k)];
     });
   }
-  function stoneBand(s, run, f6, e, out, bw, proud, back, hex) {
+  function stoneBand(s, run, f7, e, out, bw, proud, back, hex) {
     const a = offsetRun(run, -out), b = offsetRun(run, bw);
-    for (let i = 0; i < run.length - 1; i++) prism(s, [a[i], a[i + 1], b[i + 1], b[i]], f6, e, proud, back, hex);
+    for (let i = 0; i < run.length - 1; i++) prism(s, [a[i], a[i + 1], b[i + 1], b[i]], f7, e, proud, back, hex);
   }
   function edgeAt(prof, x) {
     let best = -Infinity;
@@ -1972,12 +1972,12 @@
     }
     return best;
   }
-  function stoneCrown(s, c, st, prof, f6, e, d, y0, trimHex, clear) {
+  function stoneCrown(s, c, st, prof, f7, e, d, y0, trimHex, clear) {
     const S = ROW_STONE, { T, foot, neck } = d, bw = clamp3(st.copingM ?? S.copingW, 0.1, 0.4);
     const base = mixHex(trimHex, ROW_STONE_WEATHER.hex, ROW_STONE_WEATHER.mix);
     let k = 0;
     const tone2 = () => shade(base, ROW_STONE_WEATHER.values[k++ % ROW_STONE_WEATHER.values.length]);
-    for (const run of copingRuns(prof, foot)) stoneBand(s, run, f6, e, S.overhang, bw, S.coping, S.back, tone2());
+    for (const run of copingRuns(prof, foot)) stoneBand(s, run, f7, e, S.overhang, bw, S.coping, S.back, tone2());
     const necked = c.shape === "neck" || c.shape === "bell";
     const upright = prof.filter(([x, y]) => Math.abs(Math.abs(x) - neck) < 0.02 && y > y0 + 0.05).map(([, y]) => y);
     const neckFoot = upright.length ? Math.min(...upright) : NaN;
@@ -1985,7 +1985,7 @@
     if (necked && st.claws !== false && Number.isFinite(neckFoot) && neckFoot < tN - 0.4) {
       for (const sg of [-1, 1]) {
         const claw = prof.filter(([x, y]) => sg * x >= neck - 1e-3 && sg * x <= foot + 1e-6 && y <= neckFoot + 1e-3 && y > -1e-3);
-        if (claw.length >= 2) stoneBand(s, claw, f6, e, 0, c.shape === "bell" ? S.bellClaw : S.claw, S.clawProud, S.back * 0.5, tone2());
+        if (claw.length >= 2) stoneBand(s, claw, f7, e, 0, c.shape === "bell" ? S.bellClaw : S.claw, S.clawProud, S.back * 0.5, tone2());
         const carved = st.claws === "carved", w = carved ? clamp3((foot - neck) * 0.5, 0.45, 1.05) : clamp3((foot - neck) * 0.35, 0.3, 0.75), ht = clamp3((tN - neckFoot) * 0.3, 0.4, 0.9);
         const xs = sg * (neck + w), ys = edgeAt(prof, xs);
         if (c.shape === "neck" && Number.isFinite(ys)) {
@@ -1997,23 +1997,23 @@
               const t = i / 12;
               arc.push([sg * (neck + w * Math.cos(t * Math.PI / 2) * (1 - 0.3 * Math.sin(t * Math.PI))), base2 + hc * Math.sin(t * Math.PI / 2)]);
             }
-            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f6, e, S.piece, S.back * 0.5, tone2());
+            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f7, e, S.piece, S.back * 0.5, tone2());
             const rt = clamp3(w * 0.24, 0.12, 0.26);
-            volute(s, f6, e, sg * (neck + rt + 0.02), base2 + hc - rt * 0.4, rt, tone2(), S.piece + 0.03);
-            prism(s, [[sg * (neck + w * 0.35), base2 + hc * 0.25], [sg * (neck + w * 0.6), base2 + hc * 0.3], [sg * (neck + w * 0.45), base2 + hc * 0.62], [sg * (neck + w * 0.3), base2 + hc * 0.5]], f6, e, S.piece + 0.02, 0, shade(tone2(), 0.8));
+            volute(s, f7, e, sg * (neck + rt + 0.02), base2 + hc - rt * 0.4, rt, tone2(), S.piece + 0.03);
+            prism(s, [[sg * (neck + w * 0.35), base2 + hc * 0.25], [sg * (neck + w * 0.6), base2 + hc * 0.3], [sg * (neck + w * 0.45), base2 + hc * 0.62], [sg * (neck + w * 0.3), base2 + hc * 0.5]], f7, e, S.piece + 0.02, 0, shade(tone2(), 0.8));
             const rv = clamp3(w * 0.28, 0.12, 0.22) * S.voluteK;
-            volute(s, f6, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
+            volute(s, f7, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
           } else {
-            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f6, e, S.piece, S.back * 0.5, tone2());
+            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f7, e, S.piece, S.back * 0.5, tone2());
             const rv = clamp3(w * 0.28, 0.12, 0.22) * S.voluteK;
-            volute(s, f6, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
+            volute(s, f7, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
           }
         }
         const r = (c.shape === "bell" ? clamp3((foot - neck) * 0.16, 0.16, 0.3) : clamp3((foot - neck) * 0.2, 0.2, 0.42)) * S.voluteK;
-        volute(s, f6, e, sg * (foot - r - 0.02), y0 + r + 0.03, r, tone2());
+        volute(s, f7, e, sg * (foot - r - 0.02), y0 + r + 0.03, r, tone2());
       }
       const o = clear;
-      if (!o || neckFoot + S.band < o[0] - 0.1 || neckFoot > o[1] + 0.1) prism(s, [[-neck, neckFoot], [neck, neckFoot], [neck, neckFoot + S.band], [-neck, neckFoot + S.band]], f6, e, S.clawProud, 0.02, tone2());
+      if (!o || neckFoot + S.band < o[0] - 0.1 || neckFoot > o[1] + 0.1) prism(s, [[-neck, neckFoot], [neck, neckFoot], [neck, neckFoot + S.band], [-neck, neckFoot + S.band]], f7, e, S.clawProud, 0.02, tone2());
     }
     if (necked && d.cap > 0) {
       const capRim = prof.filter(([x, y]) => y >= tN - 1e-3 && Math.abs(x) <= neck + 1e-6);
@@ -2021,11 +2021,11 @@
       if (st.hood) {
         const hex = st.hood === "dark" ? ROW_STONE_HOOD : st.hood;
         const rim = offsetRun(capRim, -(S.overhang + 0.02));
-        if (rim.length >= 2) prism(s, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f6, e, S.ledge + 0.02, S.back, hex);
-        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f6, e, S.ledge + 0.04, S.back, tone2());
-        prism(s, [[-lw + 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH], [-lw + 0.05, tN - S.ledgeH]], f6, e, S.ledge - 0.03, 0.02, tone2());
+        if (rim.length >= 2) prism(s, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f7, e, S.ledge + 0.02, S.back, hex);
+        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f7, e, S.ledge + 0.04, S.back, tone2());
+        prism(s, [[-lw + 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH], [-lw + 0.05, tN - S.ledgeH]], f7, e, S.ledge - 0.03, 0.02, tone2());
       } else {
-        if (capRim.length >= 2) stoneBand(s, capRim, f6, e, S.overhang + 0.02, S.capBand, S.ledge, S.back, tone2());
+        if (capRim.length >= 2) stoneBand(s, capRim, f7, e, S.overhang + 0.02, S.capBand, S.ledge, S.back, tone2());
         if (st.cap && capRim.length >= 3) {
           const inner = offsetRun(capRim, S.capBand * 0.9).map(([x, y]) => [clamp3(x, -neck + 0.04, neck - 0.04), Math.max(y, tN)]);
           const rise = Math.max(...inner.map(([, y]) => y)) - tN;
@@ -2037,28 +2037,28 @@
                 return [inner[i][0] + (inner[i + 1][0] - inner[i][0]) * k2, inner[i][1] + (inner[i + 1][1] - inner[i][1]) * k2];
               };
               const base2 = tone2();
-              for (let i = 0; i < n; i++) prism(s, [hinge, at(i / n), at((i + 1) / n)], f6, e, S.ledge * 0.7, 0.02, shade(base2, i % 2 ? 0.7 : 0.98));
+              for (let i = 0; i < n; i++) prism(s, [hinge, at(i / n), at((i + 1) / n)], f7, e, S.ledge * 0.7, 0.02, shade(base2, i % 2 ? 0.7 : 0.98));
               for (let i = 1; i < n; i++) {
                 const p = at(i / n), dx = p[0] - hinge[0], dy = p[1] - hinge[1], l = Math.hypot(dx, dy) || 1, w = 0.015;
-                prism(s, [[hinge[0] - dy / l * w, hinge[1] + dx / l * w], [p[0] - dy / l * w, p[1] + dx / l * w], [p[0] + dy / l * w, p[1] - dx / l * w], [hinge[0] + dy / l * w, hinge[1] - dx / l * w]], f6, e, S.ledge * 0.7 + 0.015, 0, shade(base2, 1.04));
+                prism(s, [[hinge[0] - dy / l * w, hinge[1] + dx / l * w], [p[0] - dy / l * w, p[1] + dx / l * w], [p[0] + dy / l * w, p[1] - dx / l * w], [hinge[0] + dy / l * w, hinge[1] - dx / l * w]], f7, e, S.ledge * 0.7 + 0.015, 0, shade(base2, 1.04));
               }
-              prism(s, disc(0, tN + 0.02, Math.min(0.2, rise * 0.3)).filter(([, y]) => y >= tN), f6, e, S.ledge * 0.8, 0, shade(base2, 0.85));
+              prism(s, disc(0, tN + 0.02, Math.min(0.2, rise * 0.3)).filter(([, y]) => y >= tN), f7, e, S.ledge * 0.8, 0, shade(base2, 0.85));
             } else {
-              prism(s, [[inner[0][0], tN], ...inner, [inner[inner.length - 1][0], tN]], f6, e, S.ledge * 0.6, 0.02, tone2());
+              prism(s, [[inner[0][0], tN], ...inner, [inner[inner.length - 1][0], tN]], f7, e, S.ledge * 0.6, 0.02, tone2());
               const cy = tN + rise * 0.45, ry = Math.min(rise * 0.42, 0.5), rx = Math.min(ry * 1.9, (neck - S.capBand) * 0.5);
               const oval3 = (a, b) => Array.from({ length: 18 }, (_, i) => [a * Math.cos(2 * Math.PI * i / 18), cy + b * Math.sin(2 * Math.PI * i / 18)]);
-              prism(s, oval3(rx * 1.12, ry * 1.12), f6, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.66));
-              prism(s, oval3(rx, ry), f6, e, S.ledge * 0.6 + 0.045, 0, tone2());
-              prism(s, oval3(rx * 0.62, ry * 0.62), f6, e, S.ledge * 0.6 + 0.06, 0, shade(tone2(), 0.78));
+              prism(s, oval3(rx * 1.12, ry * 1.12), f7, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.66));
+              prism(s, oval3(rx, ry), f7, e, S.ledge * 0.6 + 0.045, 0, tone2());
+              prism(s, oval3(rx * 0.62, ry * 0.62), f7, e, S.ledge * 0.6 + 0.06, 0, shade(tone2(), 0.78));
               const reach = Math.max(0.2, neck - S.capBand - rx - 0.05);
               for (const sg of [-1, 1]) {
-                prism(s, [[sg * rx * 1.05, cy - ry * 0.1], [sg * (rx + reach), tN + 0.06], [sg * (rx + reach * 0.6), tN + 0.06], [sg * rx * 1.02, cy - ry * 0.6]], f6, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.7));
-                volute(s, f6, e, sg * (rx + reach * 0.55), tN + 0.06 + Math.min(0.14, rise * 0.15), Math.min(0.14, rise * 0.15), tone2(), S.ledge * 0.6 + 0.05);
+                prism(s, [[sg * rx * 1.05, cy - ry * 0.1], [sg * (rx + reach), tN + 0.06], [sg * (rx + reach * 0.6), tN + 0.06], [sg * rx * 1.02, cy - ry * 0.6]], f7, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.7));
+                volute(s, f7, e, sg * (rx + reach * 0.55), tN + 0.06 + Math.min(0.14, rise * 0.15), Math.min(0.14, rise * 0.15), tone2(), S.ledge * 0.6 + 0.05);
               }
             }
           }
         }
-        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f6, e, S.ledge, S.back, tone2());
+        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f7, e, S.ledge, S.back, tone2());
       }
     }
     if (necked && st.shoulders === "oval" && Number.isFinite(neckFoot)) for (const sg of [-1, 1]) {
@@ -2067,11 +2067,11 @@
       if (ry < 0.14 || rx < 0.1) continue;
       const cy = base2 + room3 / 2, ring = (a, b, n = 20) => Array.from({ length: n }, (_, i) => [xc + a * Math.cos(2 * Math.PI * i / n), cy + b * Math.sin(2 * Math.PI * i / n)]);
       const lit = tone2();
-      prism(s, ring(rx * 1.18, ry * 1.12), f6, e, S.oval.out, 0.02, shade(lit, 0.82));
-      prism(s, ring(rx, ry), f6, e, S.oval.out + 0.015, 0, lit);
-      prism(s, ring(rx * 0.6, ry * 0.66), f6, e, S.oval.out + 0.025, 0, shade(lit, 0.42));
-      for (const dy of [1, -1]) prism(s, [[xc - rx * 0.45, cy + dy * ry * 0.95], [xc + rx * 0.45, cy + dy * ry * 0.95], [xc, cy + dy * (ry * 1.12 + 0.1)]], f6, e, S.oval.out + 0.02, 0, lit);
-      for (const sx of [-1, 1]) volute(s, f6, e, xc + sx * rx * 1.12, cy, Math.min(0.08, rx * 0.3), lit, S.oval.out + 0.02);
+      prism(s, ring(rx * 1.18, ry * 1.12), f7, e, S.oval.out, 0.02, shade(lit, 0.82));
+      prism(s, ring(rx, ry), f7, e, S.oval.out + 0.015, 0, lit);
+      prism(s, ring(rx * 0.6, ry * 0.66), f7, e, S.oval.out + 0.025, 0, shade(lit, 0.42));
+      for (const dy of [1, -1]) prism(s, [[xc - rx * 0.45, cy + dy * ry * 0.95], [xc + rx * 0.45, cy + dy * ry * 0.95], [xc, cy + dy * (ry * 1.12 + 0.1)]], f7, e, S.oval.out + 0.02, 0, lit);
+      for (const sx of [-1, 1]) volute(s, f7, e, xc + sx * rx * 1.12, cy, Math.min(0.08, rx * 0.3), lit, S.oval.out + 0.02);
     }
     let festooned = false;
     if (c.shape === "neck" && st.festoon && Number.isFinite(neckFoot)) {
@@ -2082,15 +2082,15 @@
         const lit = tone2(), dark = shade(lit, 0.78), n = Math.max(7, Math.round(2 * xe / (F.r * 1.3)));
         for (let i = 0; i <= n; i++) {
           const u = i / n, x = -xe + 2 * xe * u, y = zt - F.r - sag * Math.sin(Math.PI * u), r = F.r * (0.65 + 0.35 * Math.sin(Math.PI * u));
-          prism(s, disc(x, y, r, 10), f6, e, F.out + i % 2 * 8e-3, 0.02, i % 2 ? dark : lit);
+          prism(s, disc(x, y, r, 10), f7, e, F.out + i % 2 * 8e-3, 0.02, i % 2 ? dark : lit);
         }
         const dropLo = Math.max(neckFoot + 0.15, zt - F.drop);
         for (const sg of [-1, 1]) {
-          prism(s, disc(sg * xe, zt - F.r * 0.6, F.r * 0.9, 10), f6, e, F.out + 0.015, 0.02, lit);
-          for (let k2 = 0, y = zt - F.r * 1.8; y > dropLo; k2++, y -= F.r * 1.25) prism(s, disc(sg * xe, y, F.r * Math.max(0.5, 0.9 - k2 * 0.07), 8), f6, e, F.out + k2 % 2 * 8e-3, 0.02, k2 % 2 ? dark : lit);
+          prism(s, disc(sg * xe, zt - F.r * 0.6, F.r * 0.9, 10), f7, e, F.out + 0.015, 0.02, lit);
+          for (let k2 = 0, y = zt - F.r * 1.8; y > dropLo; k2++, y -= F.r * 1.25) prism(s, disc(sg * xe, y, F.r * Math.max(0.5, 0.9 - k2 * 0.07), 8), f7, e, F.out + k2 % 2 * 8e-3, 0.02, k2 % 2 ? dark : lit);
         }
         const py = zt - F.r - sag - F.r * 0.6;
-        if (py - F.pend > lo) prism(s, [[-F.r * 0.5, py], [F.r * 0.5, py], [F.r * 0.9, py - F.pend * 0.8], [0, py - F.pend], [-F.r * 0.9, py - F.pend * 0.8]], f6, e, F.out + 0.012, 0.02, lit);
+        if (py - F.pend > lo) prism(s, [[-F.r * 0.5, py], [F.r * 0.5, py], [F.r * 0.9, py - F.pend * 0.8], [0, py - F.pend], [-F.r * 0.9, py - F.pend * 0.8]], f7, e, F.out + 0.012, 0.02, lit);
       }
     }
     if (necked && st.neck && !festooned && Number.isFinite(neckFoot)) {
@@ -2098,17 +2098,17 @@
         const oval3 = (a, b, n = 18) => Array.from({ length: n }, (_, i) => [a * Math.cos(2 * Math.PI * i / n), cy + b * Math.sin(2 * Math.PI * i / n)]);
         if (st.neck === "panel") {
           const pw = rx2, ph = ry, b = 0.06;
-          for (const pts of [[[-pw, cy - ph], [pw, cy - ph], [pw, cy - ph + b], [-pw, cy - ph + b]], [[-pw, cy + ph - b], [pw, cy + ph - b], [pw, cy + ph], [-pw, cy + ph]], [[-pw, cy - ph], [-pw + b, cy - ph], [-pw + b, cy + ph], [-pw, cy + ph]], [[pw - b, cy - ph], [pw, cy - ph], [pw, cy + ph], [pw - b, cy + ph]]]) prism(s, pts, f6, e, 0.05, 0.02, tone2());
-          prism(s, [[-pw + b, cy - ph + b], [pw - b, cy - ph + b], [pw - b, cy + ph - b], [-pw + b, cy + ph - b]], f6, e, 0.025, 0, shade(tone2(), 0.86));
+          for (const pts of [[[-pw, cy - ph], [pw, cy - ph], [pw, cy - ph + b], [-pw, cy - ph + b]], [[-pw, cy + ph - b], [pw, cy + ph - b], [pw, cy + ph], [-pw, cy + ph]], [[-pw, cy - ph], [-pw + b, cy - ph], [-pw + b, cy + ph], [-pw, cy + ph]], [[pw - b, cy - ph], [pw, cy - ph], [pw, cy + ph], [pw - b, cy + ph]]]) prism(s, pts, f7, e, 0.05, 0.02, tone2());
+          prism(s, [[-pw + b, cy - ph + b], [pw - b, cy - ph + b], [pw - b, cy + ph - b], [-pw + b, cy + ph - b]], f7, e, 0.025, 0, shade(tone2(), 0.86));
         } else if (st.neck === "cartouche") {
-          prism(s, oval3(rx2 * 0.8, ry), f6, e, 0.06, 0.02, tone2());
-          prism(s, oval3(rx2 * 0.52, ry * 0.66), f6, e, 0.075, 0, shade(tone2(), 0.8));
-          for (const sg of [-1, 1]) volute(s, f6, e, sg * rx2 * 0.9, cy + ry * 0.35, Math.min(0.1, ry * 0.4), tone2(), 0.07);
+          prism(s, oval3(rx2 * 0.8, ry), f7, e, 0.06, 0.02, tone2());
+          prism(s, oval3(rx2 * 0.52, ry * 0.66), f7, e, 0.075, 0, shade(tone2(), 0.8));
+          for (const sg of [-1, 1]) volute(s, f7, e, sg * rx2 * 0.9, cy + ry * 0.35, Math.min(0.1, ry * 0.4), tone2(), 0.07);
         } else {
-          prism(s, oval3(rx2 * 0.85, ry), f6, e, 0.06, 0.02, tone2());
-          prism(s, oval3(rx2 * 0.62, ry * 0.72), f6, e, 0.065, 0, GLASS);
-          prism(s, [[-0.02, cy - ry * 0.72], [0.02, cy - ry * 0.72], [0.02, cy + ry * 0.72], [-0.02, cy + ry * 0.72]], f6, e, 0.07, 0, tone2());
-          prism(s, [[-rx2 * 0.62, cy - 0.02], [rx2 * 0.62, cy - 0.02], [rx2 * 0.62, cy + 0.02], [-rx2 * 0.62, cy + 0.02]], f6, e, 0.07, 0, tone2());
+          prism(s, oval3(rx2 * 0.85, ry), f7, e, 0.06, 0.02, tone2());
+          prism(s, oval3(rx2 * 0.62, ry * 0.72), f7, e, 0.065, 0, GLASS);
+          prism(s, [[-0.02, cy - ry * 0.72], [0.02, cy - ry * 0.72], [0.02, cy + ry * 0.72], [-0.02, cy + ry * 0.72]], f7, e, 0.07, 0, tone2());
+          prism(s, [[-rx2 * 0.62, cy - 0.02], [rx2 * 0.62, cy - 0.02], [rx2 * 0.62, cy + 0.02], [-rx2 * 0.62, cy + 0.02]], f7, e, 0.07, 0, tone2());
         }
       };
       const zl = clear ? clear[1] + 0.2 : neckFoot + 0.3, zh = tN - S.ledgeH - (st.hood ? 0.22 : 0.06) - 0.08, hh = zh - zl;
@@ -2123,7 +2123,7 @@
     let top = Math.max(...prof.map(([, y]) => y)) + S.overhang;
     if (c.shape === "spout") {
       const hw = neck + S.overhang - 0.01;
-      prism(s, [[-hw, top], [hw, top], [hw, top + 0.08], [-hw, top + 0.08]], f6, e, S.coping + 0.02, S.back, tone2());
+      prism(s, [[-hw, top], [hw, top], [hw, top + 0.08], [-hw, top + 0.08]], f7, e, S.coping + 0.02, S.back, tone2());
       top += 0.08;
     }
     if ((c.shape === "step" || c.shape === "spout") && (st.crest === "pediment" || st.crest === "segmental")) {
@@ -2134,14 +2134,14 @@
         pts.push([hw * Math.cos(a), top + rise * Math.sin(a)]);
       }
       pts.push([hw, top]);
-      prism(s, pts, f6, e, S.cap, S.back, tone2());
+      prism(s, pts, f7, e, S.cap, S.back, tone2());
       top += rise;
     }
     if (st.crest === "crest") {
       const hw = c.shape === "step" ? 0.15 : 0.18;
-      prism(s, [[-hw, top - 0.02], [hw, top - 0.02], [hw * 0.8, top + 0.22], [-hw * 0.8, top + 0.22]], f6, e, S.piece, 0.18, tone2());
-      prism(s, disc(0, top + 0.22 + 0.14, 0.14), f6, e, S.piece, 0.1, tone2());
-      if (c.shape === "bell") for (const sg of [-1, 1]) volute(s, f6, e, sg * (hw + 0.12), top + 0.1, 0.11, tone2(), S.piece);
+      prism(s, [[-hw, top - 0.02], [hw, top - 0.02], [hw * 0.8, top + 0.22], [-hw * 0.8, top + 0.22]], f7, e, S.piece, 0.18, tone2());
+      prism(s, disc(0, top + 0.22 + 0.14, 0.14), f7, e, S.piece, 0.1, tone2());
+      if (c.shape === "bell") for (const sg of [-1, 1]) volute(s, f7, e, sg * (hw + 0.12), top + 0.1, 0.11, tone2(), S.piece);
     }
   }
   function openingZ(c, d, y0) {
@@ -2157,41 +2157,41 @@
     }
     return z1 - z0 < 0.55 ? null : [z0, z1];
   }
-  function rowCrownAccents(s, c, prof, f6, e, W2, R, trimHex) {
-    const d = crownDims(c, W2), { T, foot, neck } = d;
+  function rowCrownAccents(s, c, prof, f7, e, W3, R, trimHex) {
+    const d = crownDims(c, W3), { T, foot, neck } = d;
     const slope = (x) => R * (1 - Math.abs(x) / d.half);
     const y0 = foot < d.half - 0.01 ? slope(-foot) + 0.04 : 0;
     const stone = rowCrownStone(c);
-    if (stone) stoneCrown(s, c, stone, prof, f6, e, d, y0, trimHex, openingZ(c, d, y0));
-    else edgeBand(s, prof, f6, e, c.shape === "point" ? 0.2 : 0.15, foot, trimHex);
+    if (stone) stoneCrown(s, c, stone, prof, f7, e, d, y0, trimHex, openingZ(c, d, y0));
+    else edgeBand(s, prof, f7, e, c.shape === "point" ? 0.2 : 0.15, foot, trimHex);
     if (c.shape === "neck" && !stone) {
       const tN = T - d.cap;
       for (const side of [-1, 1]) {
         const claw = prof.filter(([x, y]) => side * x >= neck - 1e-6 && side * x <= foot + 1e-6 && y <= tN - 0.3 && y > 1e-3);
-        if (claw.length >= 2) edgeBand(s, claw, f6, e, 0.3, foot, trimHex);
+        if (claw.length >= 2) edgeBand(s, claw, f7, e, 0.3, foot, trimHex);
         const r = clamp3((foot - neck) * 0.16, 0.14, 0.26), cx = side * (foot - r - 0.04), cy = y0 + r + 0.04, rim = [];
         for (let i = 0; i <= 10; i++) {
           const a = i / 10 * Math.PI * 2;
           rim.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
         }
-        fan(s, f6, e, [cx, cy], rim, trimHex);
+        fan(s, f7, e, [cx, cy], rim, trimHex);
       }
       const capRim = prof.filter(([, y]) => y >= tN - 1e-6);
-      if (capRim.length >= 3) fan(s, f6, e, [0, tN], capRim, trimHex);
-      rect(s, f6, e, -neck, neck, tN - 0.12, tN, trimHex, PROUD_HI2);
+      if (capRim.length >= 3) fan(s, f7, e, [0, tN], capRim, trimHex);
+      rect(s, f7, e, -neck, neck, tN - 0.12, tN, trimHex, PROUD_HI2);
     }
     if (c.shape === "raised") {
       const b = c.bandM ?? 0.5, tN = T - d.cap;
-      rect(s, f6, e, -d.half, d.half, Math.max(0, b - 0.3), b, trimHex, PROUD_HI2);
+      rect(s, f7, e, -d.half, d.half, Math.max(0, b - 0.3), b, trimHex, PROUD_HI2);
       const capRim = prof.filter(([x, y]) => y >= tN - 1e-6 && Math.abs(x) <= neck + 1e-6);
-      if (capRim.length >= 3) fan(s, f6, e, [0, tN], capRim, trimHex);
-      else rect(s, f6, e, -neck, neck, tN, T, trimHex, PROUD_HI2);
+      if (capRim.length >= 3) fan(s, f7, e, [0, tN], capRim, trimHex);
+      else rect(s, f7, e, -neck, neck, tN, T, trimHex, PROUD_HI2);
     }
-    if (c.shape === "bell" && !stone) for (const side of [-1, 1]) rect(s, f6, e, side < 0 ? -foot : foot - 0.4, side < 0 ? -foot + 0.4 : foot, y0, y0 + 0.32, trimHex, PROUD_HI2);
-    if (c.finials) finials(s, c, prof, f6, e, foot, neck, trimHex);
-    if (c.chimney && c.chimney.topM > T + 0.2) chimneyStack(s, c.chimney, f6, e, T, d.cap);
+    if (c.shape === "bell" && !stone) for (const side of [-1, 1]) rect(s, f7, e, side < 0 ? -foot : foot - 0.4, side < 0 ? -foot + 0.4 : foot, y0, y0 + 0.32, trimHex, PROUD_HI2);
+    if (c.finials) finials(s, c, prof, f7, e, foot, neck, trimHex);
+    if (c.chimney && c.chimney.topM > T + 0.2) chimneyStack(s, c.chimney, f7, e, T, d.cap);
     if (c.lights?.length) {
-      tracedLights(s, c.lights, prof, f6, e, trimHex);
+      tracedLights(s, c.lights, prof, f7, e, trimHex);
       return;
     }
     const oz = openingZ(c, d, y0);
@@ -2206,29 +2206,29 @@
       const u0 = z1 + fr + 0.3, uw = Math.min(0.24, hw * 0.6), u1 = Math.min(capTop - 0.2, u0 + uw * 2.6);
       const usp = spanAt(prof, u1), uin = usp ? Math.min(-usp[0], usp[1]) - 0.15 : 0;
       if (u1 - u0 >= uw * 2 && uin >= uw + fr) {
-        rect(s, f6, e, -uw - fr, uw + fr, u0 - fr, u1 - uw, trimHex);
-        arch(s, f6, e, uw + fr, uw + fr * 0.6, u1 - uw, trimHex, PROUD2);
-        rect(s, f6, e, -uw, uw, u0, u1 - uw, GLASS, PROUD_HI2);
-        arch(s, f6, e, uw, uw, u1 - uw, GLASS, PROUD_HI2);
+        rect(s, f7, e, -uw - fr, uw + fr, u0 - fr, u1 - uw, trimHex);
+        arch(s, f7, e, uw + fr, uw + fr * 0.6, u1 - uw, trimHex, PROUD2);
+        rect(s, f7, e, -uw, uw, u0, u1 - uw, GLASS, PROUD_HI2);
+        arch(s, f7, e, uw, uw, u1 - uw, GLASS, PROUD_HI2);
       }
     }
     if (c.atticHead && !c.hoist) {
       const rise = c.atticHead === "round" ? hw : Math.max(0.12, hw / 3), zs = z1 - rise;
       if (zs - z0 >= 0.25) {
-        rect(s, f6, e, -hw - fr, hw + fr, z0 - fr, zs, trimHex);
-        arch(s, f6, e, hw + fr, rise + fr * 0.6, zs, trimHex, PROUD2);
-        rect(s, f6, e, -hw, hw, z0, zs, GLASS, PROUD_HI2);
-        arch(s, f6, e, hw, rise, zs, GLASS, PROUD_HI2);
-        rect(s, f6, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
-        rect(s, f6, e, -0.025, 0.025, z0, zs, trimHex, PROUD_HI2 + 4e-3);
+        rect(s, f7, e, -hw - fr, hw + fr, z0 - fr, zs, trimHex);
+        arch(s, f7, e, hw + fr, rise + fr * 0.6, zs, trimHex, PROUD2);
+        rect(s, f7, e, -hw, hw, z0, zs, GLASS, PROUD_HI2);
+        arch(s, f7, e, hw, rise, zs, GLASS, PROUD_HI2);
+        rect(s, f7, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+        rect(s, f7, e, -0.025, 0.025, z0, zs, trimHex, PROUD_HI2 + 4e-3);
         return;
       }
     }
-    rect(s, f6, e, -hw - fr, hw + fr, z0 - fr, z1 + fr, trimHex);
-    rect(s, f6, e, -hw, hw, z0, z1, GLASS, PROUD_HI2);
-    rect(s, f6, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
-    if (c.hoist) rect(s, f6, e, -0.025, 0.025, z0, z1, trimHex, PROUD_HI2 + 4e-3);
-    else rect(s, f6, e, -hw, hw, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
+    rect(s, f7, e, -hw - fr, hw + fr, z0 - fr, z1 + fr, trimHex);
+    rect(s, f7, e, -hw, hw, z0, z1, GLASS, PROUD_HI2);
+    rect(s, f7, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+    if (c.hoist) rect(s, f7, e, -0.025, 0.025, z0, z1, trimHex, PROUD_HI2 + 4e-3);
+    else rect(s, f7, e, -hw, hw, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
   }
 
   // src/canalRecall/roofMesh.ts
@@ -2395,13 +2395,13 @@
     const bell = shape === "bell", top = roofRiseM * (bell ? 1.3 : 1.55) + (bell ? 0.6 : 0.9);
     for (let i = 0; i <= N2; i++) {
       const x = -half + widthM * i / N2, t = Math.abs(x) / half;
-      let f6;
-      if (bell) f6 = t < 0.18 ? 1 : 0.12 + 0.88 * (0.5 + 0.5 * Math.cos(Math.PI * Math.pow((t - 0.18) / 0.82, 0.85)));
+      let f7;
+      if (bell) f7 = t < 0.18 ? 1 : 0.12 + 0.88 * (0.5 + 0.5 * Math.cos(Math.PI * Math.pow((t - 0.18) / 0.82, 0.85)));
       else {
         const tt = t < 0.26 ? 0 : (t - 0.26) / 0.74;
-        f6 = t < 0.26 ? 1 : 0.1 + 0.9 * (1 - Math.pow(tt, 0.6));
+        f7 = t < 0.26 ? 1 : 0.1 + 0.9 * (1 - Math.pow(tt, 0.6));
       }
-      add2(x, top * f6);
+      add2(x, top * f7);
     }
     pts[0][1] = 0;
     pts[pts.length - 1][1] = 0;
@@ -2409,16 +2409,16 @@
   }
   var dedupe = (pts) => pts.filter((p, i) => i === 0 || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1]);
   function gableSlab(s, prof, e, L, topPart, topHex, t = 0.32) {
-    const f6 = e * L / 2, b = e * (L / 2 - t), st = s.dims.storeyM;
+    const f7 = e * L / 2, b = e * (L / 2 - t), st = s.dims.storeyM;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (Math.abs(x1 - x0) > 1e-4) {
-        s.quad([f6, x0, 0], [f6, x1, 0], [f6, x1, y1], [f6, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [e, 0, 0]);
+        s.quad([f7, x0, 0], [f7, x1, 0], [f7, x1, y1], [f7, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [e, 0, 0]);
         s.quad([b, x0, 0], [b, x1, 0], [b, x1, y1], [b, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [-e, 0, 0]);
-        s.quad([f6, x0, y0], [f6, x1, y1], [b, x1, y1], [b, x0, y0], [0, 0], [1, 0], [1, 1], [0, 1], topPart, [0, 0, 1], topPart === "trim" ? topHex : void 0);
+        s.quad([f7, x0, y0], [f7, x1, y1], [b, x1, y1], [b, x0, y0], [0, 0], [1, 0], [1, 1], [0, 1], topPart, [0, 0, 1], topPart === "trim" ? topHex : void 0);
       } else {
         const hi = Math.max(y0, y1), lo = Math.min(y0, y1), faceV = y1 > y0 ? -1 : 1;
-        s.quad([f6, x0, lo], [b, x0, lo], [b, x0, hi], [f6, x0, hi], [0, lo / st], [0.1, lo / st], [0.1, hi / st], [0, hi / st], "plate", [0, faceV, 0]);
+        s.quad([f7, x0, lo], [b, x0, lo], [b, x0, hi], [f7, x0, hi], [0, lo / st], [0.1, lo / st], [0.1, hi / st], [0, hi / st], "plate", [0, faceV, 0]);
       }
     }
   }
@@ -2470,58 +2470,58 @@
   var ORNATE_STONE = "#e6e0d2";
   var HOIST_HEX = "#3b2f27";
   function rowDormerDress(s, d, P2, n, b0, b1, zb, zt, ph, trim) {
-    const f6 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex = trim) => {
+    const f7 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex = trim) => {
       s.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex);
       s.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
       for (const [c2, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(a0, c2, z0), P2(a1, c2, z0), P2(a1, c2, z1), P2(a0, c2, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex);
     };
     if (d.kind === "plain") {
-      box(d.pf - 0.1, f6 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
+      box(d.pf - 0.1, f7 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
       if (d.hoist && d.kitHoist) {
-        box(d.pf - 0.2, f6 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
-        box(f6 + 0.72, f6 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
+        box(d.pf - 0.2, f7 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
+        box(f7 + 0.72, f7 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
       }
       return;
     }
     if (d.kind !== "pediment" && d.kind !== "ornate-pinnacle") return;
     if (d.kind === "ornate-pinnacle") {
       const S = ORNATE_STONE, c2 = d.c, half = (b1 - b0) / 2 + 0.16;
-      box(d.pf - 0.1, f6 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
-      box(d.pf - 0.1, f6 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
-      box(d.pf - 0.1, f6 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
+      box(d.pf - 0.1, f7 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
+      box(d.pf - 0.1, f7 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
+      box(d.pf - 0.1, f7 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
       let z = zt + 0.12;
       for (const [k, hh] of [[1, 0.24], [0.72, 0.22], [0.46, 0.2]]) {
-        box(d.pf - 0.1, f6 + 0.08, c2 - half * k, c2 + half * k, z, z + hh, S);
+        box(d.pf - 0.1, f7 + 0.08, c2 - half * k, c2 + half * k, z, z + hh, S);
         z += hh;
       }
-      box(d.pf - 0.1, f6 + o, c2 - half * 0.56, c2 + half * 0.56, z, z + 0.08, S);
-      box(d.pf - 0.06, f6 + 0.06, c2 - 0.08, c2 + 0.08, z + 0.08, z + 0.32, S);
-      box(d.pf - 0.06, f6 + 0.07, c2 - 0.12, c2 + 0.12, z + 0.32, z + 0.38, S);
+      box(d.pf - 0.1, f7 + o, c2 - half * 0.56, c2 + half * 0.56, z, z + 0.08, S);
+      box(d.pf - 0.06, f7 + 0.06, c2 - 0.08, c2 + 0.08, z + 0.08, z + 0.32, S);
+      box(d.pf - 0.06, f7 + 0.07, c2 - 0.12, c2 + 0.12, z + 0.32, z + 0.38, S);
       return;
     }
-    box(d.pf - 0.1, f6 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
-    box(d.pf - 0.1, f6 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
-    box(d.pf - 0.1, f6 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
+    box(d.pf - 0.1, f7 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
+    box(d.pf - 0.1, f7 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
+    box(d.pf - 0.1, f7 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
     const apex = zt + 0.1 + ph + 0.08, c = d.c;
     for (const [c0, c1] of [[b0 - 0.14, c], [c, b1 + 0.14]]) {
       const z0 = c0 < c ? zt + 0.1 : apex, z1 = c0 < c ? apex : zt + 0.1;
-      s.quad(P2(f6 + o, c0, z0), P2(f6 + o, c1, z1), P2(f6 + o, c1, z1 + 0.12), P2(f6 + o, c0, z0 + 0.12), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, trim);
+      s.quad(P2(f7 + o, c0, z0), P2(f7 + o, c1, z1), P2(f7 + o, c1, z1 + 0.12), P2(f7 + o, c0, z0 + 0.12), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, trim);
     }
-    s.tri(P2(f6 + o - 0.02, b0 - 0.1, zt + 0.1), P2(f6 + o - 0.02, b1 + 0.1, zt + 0.1), P2(f6 + o - 0.02, c, apex - 0.02), [0, 0], [0, 0], [0, 0], "trim", n, trim);
+    s.tri(P2(f7 + o - 0.02, b0 - 0.1, zt + 0.1), P2(f7 + o - 0.02, b1 + 0.1, zt + 0.1), P2(f7 + o - 0.02, c, apex - 0.02), [0, 0], [0, 0], [0, 0], "trim", n, trim);
     if (d.hoist) {
       const beam = (a0, a1, c0, c1, z0, z1) => {
         s.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, HOIST_HEX);
         s.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], HOIST_HEX);
         for (const [cc, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(a0, cc, z0), P2(a1, cc, z0), P2(a1, cc, z1), P2(a0, cc, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], HOIST_HEX);
       };
-      beam(d.pf - 0.2, f6 + 0.9, c - 0.11, c + 0.11, apex - 0.5, apex - 0.28);
-      beam(f6 + 0.72, f6 + 0.86, c - 0.05, c + 0.05, apex - 0.85, apex - 0.5);
+      beam(d.pf - 0.2, f7 + 0.9, c - 0.11, c + 0.11, apex - 0.5, apex - 0.28);
+      beam(f7 + 0.72, f7 + 0.86, c - 0.05, c + 0.05, apex - 0.85, apex - 0.5);
     }
-    box(d.pf - 0.05, f6 + o, c - 0.05, c + 0.05, apex + 0.08, apex + 0.38);
+    box(d.pf - 0.05, f7 + o, c - 0.05, c + 0.05, apex + 0.08, apex + 0.38);
   }
-  function chimney(s, plan, L, W2, R, surf) {
+  function chimney(s, plan, L, W3, R, surf) {
     if (plan.chimney === false || hash01(`${plan.seed}:chim`) >= 0.62) return;
-    const side = hash01(`${plan.seed}:chimside`) < 0.5 ? -1 : 1, cu = side * (L / 2 - 1.2), cv = (hash01(`${plan.seed}:chimv`) - 0.5) * W2 * 0.25;
+    const side = hash01(`${plan.seed}:chimside`) < 0.5 ? -1 : 1, cu = side * (L / 2 - 1.2), cv = (hash01(`${plan.seed}:chimv`) - 0.5) * W3 * 0.25;
     const cw = 0.42, top = R + 1.15 + hash01(`${plan.seed}:chimh`) * 0.5;
     const c = [[cu - cw, cv - cw], [cu + cw, cv - cw], [cu + cw, cv + cw], [cu - cw, cv + cw]];
     const base = Math.max(-0.3, Math.min(...c.map(([u, v]) => surf(u, v))) - 0.4), st = s.dims.storeyM;
@@ -2534,9 +2534,9 @@
   function fascia(s, a, b, out, hex, h = 0.16) {
     s.quad(a, b, [b[0], b[1], b[2] - h], [a[0], a[1], a[2] - h], [0, 0], [0, 0], [0, 0], [0, 0], "decal", out, hex);
   }
-  function buildMansard(s, plan, L, W2, R) {
-    const k = Math.min(1, W2 * 0.16), h1 = R * 0.88, trim = plan.trimHex ?? TRIM_WHITE;
-    const prof = [[-W2 / 2, 0], [-W2 / 2 + k, h1], [0, R], [W2 / 2 - k, h1], [W2 / 2, 0]];
+  function buildMansard(s, plan, L, W3, R) {
+    const k = Math.min(1, W3 * 0.16), h1 = R * 0.88, trim = plan.trimHex ?? TRIM_WHITE;
+    const prof = [[-W3 / 2, 0], [-W3 / 2 + k, h1], [0, R], [W3 / 2 - k, h1], [W3 / 2, 0]];
     for (let i = 0; i < prof.length - 1; i++) {
       const [v0, z0] = prof[i], [v1, z1] = prof[i + 1];
       s.slopePoly([[-L / 2, v0, z0], [L / 2, v0, z0], [L / 2, v1, z1], [-L / 2, v1, z1]], [0, (v0 + v1) / 2, (z0 + z1) / 2 - R * 0.4]);
@@ -2546,22 +2546,22 @@
       s.tri([e * L / 2, a[0], a[1]], [e * L / 2, b[0], b[1]], [e * L / 2, 0, R * 0.4], s.wallUv(a[0], a[1]), s.wallUv(b[0], b[1]), s.wallUv(0, R * 0.4), "plate", [e, 0, 0]);
     }
     for (const sg of [-1, 1]) {
-      s.quad([-L / 2, sg * W2 / 2, 0], [L / 2, sg * W2 / 2, 0], [L / 2, sg * (W2 / 2 + 0.28), -0.1], [-L / 2, sg * (W2 / 2 + 0.28), -0.1], [0, 0], [L / s.dims.cellM, 0], [L / s.dims.cellM, 0.25], [0, 0.25], plan.accents ? "trim" : "slope", [0, sg * 0.3, 1], plan.accents ? trim : void 0);
-      if (plan.accents) fascia(s, [-L / 2, sg * (W2 / 2 + 0.28), -0.1], [L / 2, sg * (W2 / 2 + 0.28), -0.1], [0, sg, 0], trim, 0.22);
+      s.quad([-L / 2, sg * W3 / 2, 0], [L / 2, sg * W3 / 2, 0], [L / 2, sg * (W3 / 2 + 0.28), -0.1], [-L / 2, sg * (W3 / 2 + 0.28), -0.1], [0, 0], [L / s.dims.cellM, 0], [L / s.dims.cellM, 0.25], [0, 0.25], plan.accents ? "trim" : "slope", [0, sg * 0.3, 1], plan.accents ? trim : void 0);
+      if (plan.accents) fascia(s, [-L / 2, sg * (W3 / 2 + 0.28), -0.1], [L / 2, sg * (W3 / 2 + 0.28), -0.1], [0, sg, 0], trim, 0.22);
     }
     if (plan.dormers) {
       const n = Math.min(3, Math.floor((L - 2) / 3.6));
-      const surf = (a) => a >= W2 / 2 - k ? h1 * (W2 / 2 - a) / k : h1 + (R - h1) * (1 - a / (W2 / 2 - k));
-      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -L / 2 + (i + 0.5) * L / n, pf: W2 / 2 - k * 0.5, dw: 1.05, hd: 1.25, surf }, plan);
+      const surf = (a) => a >= W3 / 2 - k ? h1 * (W3 / 2 - a) / k : h1 + (R - h1) * (1 - a / (W3 / 2 - k));
+      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -L / 2 + (i + 0.5) * L / n, pf: W3 / 2 - k * 0.5, dw: 1.05, hd: 1.25, surf }, plan);
     }
   }
-  function buildMansardHip(s, plan, L, W2, R) {
-    const k = plan.buurtKit?.pitchDeg ? pitchBandM(R, L, plan.buurtKit.pitchDeg) : plan.rowDormers ? Math.min(1.1, W2 * 0.17, R * 0.5) : Math.min(1.1, W2 * 0.17), trim = plan.trimHex ?? TRIM_WHITE, ov = 0.3, lip = -0.12;
+  function buildMansardHip(s, plan, L, W3, R) {
+    const k = plan.buurtKit?.pitchDeg ? pitchBandM(R, L, plan.buurtKit.pitchDeg) : plan.rowDormers ? Math.min(1.1, W3 * 0.17, R * 0.5) : Math.min(1.1, W3 * 0.17), trim = plan.trimHex ?? TRIM_WHITE, ov = 0.3, lip = -0.12;
     const e = plan.streetEnds?.[1] && !plan.streetEnds?.[0] ? 1 : -1;
     const open = (sv) => !!plan.rowJoins && (sv === e ? !!plan.rowJoins.right : !!plan.rowJoins.left);
     const kv = (sv) => open(sv) ? 0 : k, ovv = (sv) => open(sv) ? 0 : ov;
-    const o = [[-L / 2, -W2 / 2], [L / 2, -W2 / 2], [L / 2, W2 / 2], [-L / 2, W2 / 2]];
-    const inn = [[-L / 2 + k, -W2 / 2 + kv(-1)], [L / 2 - k, -W2 / 2 + kv(-1)], [L / 2 - k, W2 / 2 - kv(1)], [-L / 2 + k, W2 / 2 - kv(1)]];
+    const o = [[-L / 2, -W3 / 2], [L / 2, -W3 / 2], [L / 2, W3 / 2], [-L / 2, W3 / 2]];
+    const inn = [[-L / 2 + k, -W3 / 2 + kv(-1)], [L / 2 - k, -W3 / 2 + kv(-1)], [L / 2 - k, W3 / 2 - kv(1)], [-L / 2 + k, W3 / 2 - kv(1)]];
     const sideOf = (i) => i === 0 ? -1 : i === 2 ? 1 : 0;
     for (let i = 0; i < 4; i++) {
       if (sideOf(i) && open(sideOf(i))) continue;
@@ -2569,11 +2569,11 @@
       s.slopePoly([[o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [inn[j][0], inn[j][1], R], [inn[i][0], inn[i][1], R]], [mid[0], mid[1], 0.5]);
     }
     for (const sv of [-1, 1]) if (open(sv)) {
-      const v = sv * W2 / 2, pts = [[-L / 2, 0], [L / 2, 0], [L / 2 - k, R], [-L / 2 + k, R]];
+      const v = sv * W3 / 2, pts = [[-L / 2, 0], [L / 2, 0], [L / 2 - k, R], [-L / 2 + k, R]];
       for (let i = 1; i < 3; i++) s.tri([pts[0][0], v, pts[0][1]], [pts[i][0], v, pts[i][1]], [pts[i + 1][0], v, pts[i + 1][1]], s.wallUv(pts[0][0], pts[0][1]), s.wallUv(pts[i][0], pts[i][1]), s.wallUv(pts[i + 1][0], pts[i + 1][1]), "plate", [0, sv, 0]);
     }
     s.slopePoly(inn.map(([u, v]) => [u, v, R]), [0, 0, 1]);
-    const ex = [[-L / 2 - ov, -W2 / 2 - ovv(-1)], [L / 2 + ov, -W2 / 2 - ovv(-1)], [L / 2 + ov, W2 / 2 + ovv(1)], [-L / 2 - ov, W2 / 2 + ovv(1)]];
+    const ex = [[-L / 2 - ov, -W3 / 2 - ovv(-1)], [L / 2 + ov, -W3 / 2 - ovv(-1)], [L / 2 + ov, W3 / 2 + ovv(1)], [-L / 2 - ov, W3 / 2 + ovv(1)]];
     for (let i = 0; i < 4; i++) {
       if (sideOf(i) && open(sideOf(i))) continue;
       const j = (i + 1) % 4, out = [(ex[i][0] + ex[j][0]) / 2, (ex[i][1] + ex[j][1]) / 2, 0];
@@ -2583,55 +2583,55 @@
     }
     if (plan.buurtKit && kitDrawsFront(plan.buurtKit)) {
       const from = s.out.length;
-      drawKitFront(s, plan.buurtKit, L, W2, e);
+      drawKitFront(s, plan.buurtKit, L, W3, e);
       for (let i = from; i < s.out.length; i++) s.out[i].kit = true;
     }
     if (!plan.dormers) return;
     if (plan.rowDormers) {
-      rowDormersOnEnds(s, plan, L, W2, (a) => a >= L / 2 - k ? R * (L / 2 - a) / k : R, L / 2 - k * (plan.buurtKit?.dormer?.setback ?? 0.3));
+      rowDormersOnEnds(s, plan, L, W3, (a) => a >= L / 2 - k ? R * (L / 2 - a) / k : R, L / 2 - k * (plan.buurtKit?.dormer?.setback ?? 0.3));
       return;
     }
-    const nE = W2 >= 7.5 ? 2 : 1, dwE = Math.min(1.3, (W2 - 2 * k) / nE - 0.5);
+    const nE = W3 >= 7.5 ? 2 : 1, dwE = Math.min(1.3, (W3 - 2 * k) / nE - 0.5);
     const surfU = (a) => a >= L / 2 - k ? R * (L / 2 - a) / k : R;
-    if (dwE >= 0.7) for (const e2 of [-1, 1]) for (let i = 0; i < nE; i++) dormer(s, { axis: "u", side: e2, c: nE === 1 ? 0 : (i - 0.5) * (W2 / 2), pf: L / 2 - k * 0.35, dw: dwE, hd: 1.2, surf: surfU }, plan);
-    const narrow = W2 <= 8.5 && L >= 1.25 * W2;
+    if (dwE >= 0.7) for (const e2 of [-1, 1]) for (let i = 0; i < nE; i++) dormer(s, { axis: "u", side: e2, c: nE === 1 ? 0 : (i - 0.5) * (W3 / 2), pf: L / 2 - k * 0.35, dw: dwE, hd: 1.2, surf: surfU }, plan);
+    const narrow = W3 <= 8.5 && L >= 1.25 * W3;
     if (!narrow) {
       const n = Math.min(4, Math.floor((L - 2 * k - 1) / 3));
-      const surfV = (a) => a >= W2 / 2 - k ? R * (W2 / 2 - a) / k : R;
-      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -(L / 2 - k) + (i + 0.5) * (L - 2 * k) / n, pf: W2 / 2 - k * 0.35, dw: 1.2, hd: 1.2, surf: surfV }, plan);
+      const surfV = (a) => a >= W3 / 2 - k ? R * (W3 / 2 - a) / k : R;
+      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -(L / 2 - k) + (i + 0.5) * (L - 2 * k) / n, pf: W3 / 2 - k * 0.35, dw: 1.2, hd: 1.2, surf: surfV }, plan);
     }
   }
   var ROW_DORMER_TRIS = /* @__PURE__ */ new WeakSet();
-  function rowDormersOnEnds(s, plan, L, W2, surf, pf) {
+  function rowDormersOnEnds(s, plan, L, W3, surf, pf) {
     const ds = plan.rowDormers ?? [];
     if (!ds.length) return;
     const ends = plan.streetEnds ? [-1, 1].filter((_, i) => plan.streetEnds[i]) : [-1];
-    const dw = Math.max(0.7, Math.min(1, W2 / ds.length - 1.1));
+    const dw = Math.max(0.7, Math.min(1, W3 / ds.length - 1.1));
     for (const e of ends) for (const dm2 of ds) {
       const ornate = dm2.kind === "ornate-pinnacle", from = s.out.length;
       const kd = plan.buurtKit?.dormer;
-      dormer(s, { axis: "u", side: e, c: e * (dm2.a - 0.5) * W2, pf: pf - (plan.rowDormerBackM ?? 0), dw: kd ? Math.min(kd.widthM, W2 / ds.length - 0.6) : ornate ? Math.min(1.25, dw + 0.25) : dw, hd: kd ? kd.heightM : ornate ? 1.45 : 1.15, surf, kind: dm2.kind, hoist: dm2.hoist, standing: true, ...plan.buurtKit ? { kitHoist: true } : {} }, plan);
+      dormer(s, { axis: "u", side: e, c: e * (dm2.a - 0.5) * W3, pf: pf - (plan.rowDormerBackM ?? 0), dw: kd ? Math.min(kd.widthM, W3 / ds.length - 0.6) : ornate ? Math.min(1.25, dw + 0.25) : dw, hd: kd ? kd.heightM : ornate ? 1.45 : 1.15, surf, kind: dm2.kind, hoist: dm2.hoist, standing: true, ...plan.buurtKit ? { kitHoist: true } : {} }, plan);
       for (let i = from; i < s.out.length; i++) ROW_DORMER_TRIS.add(s.out[i]);
     }
   }
-  function buildRowPitched(s, plan, L, W2, R) {
+  function buildRowPitched(s, plan, L, W3, R) {
     const e = plan.streetEnds?.[1] && !plan.streetEnds?.[0] ? 1 : -1, trim = plan.trimHex ?? TRIM_WHITE;
     const open = (sv) => !!plan.rowJoins && (sv === e ? !!plan.rowJoins.right : !!plan.rowJoins.left);
     const d = Math.min(R, L * 0.45), uS = e * L / 2, uR = e * (L / 2 - d), uB = -e * L / 2;
-    const hv = (sv) => open(sv) ? W2 / 2 : Math.max(0, W2 / 2 - Math.min(R, W2 / 2));
+    const hv = (sv) => open(sv) ? W3 / 2 : Math.max(0, W3 / 2 - Math.min(R, W3 / 2));
     const top = (sv) => [uR, sv * hv(sv), R];
-    s.slopePoly([[uS, -W2 / 2, 0], [uS, W2 / 2, 0], top(1), top(-1)], [e, 0, 1]);
-    s.slopePoly([[uB, -W2 / 2, 0], [uB, W2 / 2, 0], top(1), top(-1)], [-e, 0, 1]);
+    s.slopePoly([[uS, -W3 / 2, 0], [uS, W3 / 2, 0], top(1), top(-1)], [e, 0, 1]);
+    s.slopePoly([[uB, -W3 / 2, 0], [uB, W3 / 2, 0], top(1), top(-1)], [-e, 0, 1]);
     for (const sv of [-1, 1]) {
-      const a = [uS, sv * W2 / 2, 0], b = [uB, sv * W2 / 2, 0], c = top(sv);
+      const a = [uS, sv * W3 / 2, 0], b = [uB, sv * W3 / 2, 0], c = top(sv);
       if (open(sv)) s.tri(a, b, c, s.wallUv(a[0], 0), s.wallUv(b[0], 0), s.wallUv(c[0], R), "plate", [0, sv, 0]);
       else s.slopeTri(a, b, c, [0, sv, 1]);
     }
-    if (plan.accents) fascia(s, [uS, -W2 / 2, 0], [uS, W2 / 2, 0], [e, 0, 0], trim);
-    if (plan.dormers) rowDormersOnEnds(s, plan, L, W2, (a) => a >= L / 2 - d ? R * (L / 2 - a) / d : R, L / 2 - d * 0.35);
+    if (plan.accents) fascia(s, [uS, -W3 / 2, 0], [uS, W3 / 2, 0], [e, 0, 0], trim);
+    if (plan.dormers) rowDormersOnEnds(s, plan, L, W3, (a) => a >= L / 2 - d ? R * (L / 2 - a) / d : R, L / 2 - d * 0.35);
   }
-  function buildHipped(s, plan, L, W2, R, ov, rc) {
-    const drop = ov * (R / (W2 / 2)), E = W2 / 2 + ov, Ue = L / 2 + ov, a = Math.max(0, L / 2 - W2 / 2);
+  function buildHipped(s, plan, L, W3, R, ov, rc) {
+    const drop = ov * (R / (W3 / 2)), E = W3 / 2 + ov, Ue = L / 2 + ov, a = Math.max(0, L / 2 - W3 / 2);
     const apex = (su) => [su * a, 0, R], trim = plan.trimHex ?? TRIM_WHITE;
     rc = Math.min(rc, ov * 2.2);
     for (const sv of [-1, 1]) s.slopePoly([[-Ue + rc, sv * E, -drop], [Ue - rc, sv * E, -drop], apex(1), apex(-1)], [0, sv, 1]);
@@ -2640,8 +2640,8 @@
       if (rc > 0) for (const sv of [-1, 1]) {
         const cu = su * (Ue - rc), cv = sv * (E - rc), arc = [];
         for (let i = 0; i <= 3; i++) {
-          const f6 = i / 3 * Math.PI / 2;
-          arc.push([cu + su * rc * Math.sin(f6), cv + sv * rc * Math.cos(f6), -drop]);
+          const f7 = i / 3 * Math.PI / 2;
+          arc.push([cu + su * rc * Math.sin(f7), cv + sv * rc * Math.cos(f7), -drop]);
         }
         for (let i = 0; i < 3; i++) s.slopeTri(arc[i], arc[i + 1], apex(su), [su, sv, 1.4]);
       }
@@ -2650,119 +2650,119 @@
       for (const sv of [-1, 1]) fascia(s, [-Ue + rc, sv * E, -drop], [Ue - rc, sv * E, -drop], [0, sv, 0], trim);
       for (const su of [-1, 1]) fascia(s, [su * Ue, -E + rc, -drop], [su * Ue, E - rc, -drop], [su, 0, 0], trim);
     }
-    const surfV = (v) => R * (1 - Math.abs(v) / (W2 / 2));
-    const surf = (u, v) => Math.min(surfV(v), Math.abs(u) > a ? R * (1 - (Math.abs(u) - a) / (W2 / 2)) : R);
+    const surfV = (v) => R * (1 - Math.abs(v) / (W3 / 2));
+    const surf = (u, v) => Math.min(surfV(v), Math.abs(u) > a ? R * (1 - (Math.abs(u) - a) / (W3 / 2)) : R);
     if (plan.kind === "school") {
-      const pf = W2 / 2 * 0.7, need = surfV(pf) - 0.15 + 1.3 + 0.06, reach = a + W2 / 2 * (1 - need / R) - 0.4;
+      const pf = W3 / 2 * 0.7, need = surfV(pf) - 0.15 + 1.3 + 0.06, reach = a + W3 / 2 * (1 - need / R) - 0.4;
       const dw = Math.min(L * 0.7, 2 * reach);
       if (dw >= 2) for (const sd of [-1, 1]) dormer(s, { axis: "v", side: sd, c: 0, pf, dw, hd: 1.3, surf: (q2) => surfV(q2), band: true }, plan);
     } else if (plan.rowDormers) {
-      if (plan.dormers) rowDormersOnEnds(s, plan, L, W2, (u) => u > a ? R * (1 - (u - a) / (W2 / 2)) : R, L / 2 - Math.min(0.9, W2 * 0.15));
+      if (plan.dormers) rowDormersOnEnds(s, plan, L, W3, (u) => u > a ? R * (1 - (u - a) / (W3 / 2)) : R, L / 2 - Math.min(0.9, W3 * 0.15));
     } else if (plan.dormers) {
       const n = Math.min(3, Math.floor((2 * a + 1) / 3.2));
-      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: n === 1 ? 0 : -a + (i + 0.5) * 2 * a / n, pf: W2 / 2 * 0.72, dw: 1.05, hd: 1.3, surf: (q2) => surfV(q2) }, plan);
+      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: n === 1 ? 0 : -a + (i + 0.5) * 2 * a / n, pf: W3 / 2 * 0.72, dw: 1.05, hd: 1.3, surf: (q2) => surfV(q2) }, plan);
     }
-    chimney(s, plan, L, W2, R, surf);
+    chimney(s, plan, L, W3, R, surf);
   }
-  function halfHipSlopes(s, L, W2, R, zc, ov) {
-    const drop = ov * (R / (W2 / 2)), E = W2 / 2 + ov, vc = W2 / 2 * (1 - zc / R), d = vc;
+  function halfHipSlopes(s, L, W3, R, zc, ov) {
+    const drop = ov * (R / (W3 / 2)), E = W3 / 2 + ov, vc = W3 / 2 * (1 - zc / R), d = vc;
     for (const sv of [-1, 1]) s.slopePoly([[-L / 2, sv * E, -drop], [L / 2, sv * E, -drop], [L / 2, sv * vc, zc], [L / 2 - d, 0, R], [-L / 2 + d, 0, R], [-L / 2, sv * vc, zc]], [0, sv, 1]);
     for (const su of [-1, 1]) s.slopeTri([su * L / 2, -vc, zc], [su * L / 2, vc, zc], [su * (L / 2 - d), 0, R], [su, 0, 1]);
   }
-  function buildSawtooth(s, plan, L, W2, R) {
+  function buildSawtooth(s, plan, L, W3, R) {
     const n = Math.max(2, Math.round(L / 7)), p = L / n;
     for (let k = 0; k < n; k++) {
       const u0 = -L / 2 + k * p, u1 = u0 + p;
-      s.slopePoly([[u0, -W2 / 2, 0], [u0, W2 / 2, 0], [u1, W2 / 2, R], [u1, -W2 / 2, R]], [-R, 0, p]);
-      const rep = Math.max(1, Math.round(W2 / 1.6));
-      s.quad([u1, -W2 / 2, 0], [u1, W2 / 2, 0], [u1, W2 / 2, R], [u1, -W2 / 2, R], [0, 0], [rep, 0], [rep, 1], [0, 1], "dormerFace", [1, 0, 0]);
-      for (const sv of [-1, 1]) s.tri([u0, sv * W2 / 2, 0], [u1, sv * W2 / 2, 0], [u1, sv * W2 / 2, R], s.wallUv(u0, 0), s.wallUv(u1, 0), s.wallUv(u1, R), "plate", [0, sv, 0]);
+      s.slopePoly([[u0, -W3 / 2, 0], [u0, W3 / 2, 0], [u1, W3 / 2, R], [u1, -W3 / 2, R]], [-R, 0, p]);
+      const rep = Math.max(1, Math.round(W3 / 1.6));
+      s.quad([u1, -W3 / 2, 0], [u1, W3 / 2, 0], [u1, W3 / 2, R], [u1, -W3 / 2, R], [0, 0], [rep, 0], [rep, 1], [0, 1], "dormerFace", [1, 0, 0]);
+      for (const sv of [-1, 1]) s.tri([u0, sv * W3 / 2, 0], [u1, sv * W3 / 2, 0], [u1, sv * W3 / 2, R], s.wallUv(u0, 0), s.wallUv(u1, 0), s.wallUv(u1, R), "plate", [0, sv, 0]);
     }
     void plan;
   }
   function buildRoofTriangles(rect4, plan, h0, dims) {
     const s = new RoofSink(rect4, h0, dims);
-    const { len: L, wid: W2 } = rect4, R = plan.riseM, trim = plan.trimHex ?? TRIM_WHITE, accents = !!plan.accents;
+    const { len: L, wid: W3 } = rect4, R = plan.riseM, trim = plan.trimHex ?? TRIM_WHITE, accents = !!plan.accents;
     if (plan.kind === "mansard") {
-      buildMansard(s, plan, L, W2, R);
+      buildMansard(s, plan, L, W3, R);
       return s.out;
     }
     if (plan.kind === "mansardHip") {
-      buildMansardHip(s, plan, L, W2, R);
-      chimney(s, plan, L, W2, R, () => R);
+      buildMansardHip(s, plan, L, W3, R);
+      chimney(s, plan, L, W3, R, () => R);
       return s.out;
     }
     if (plan.kind === "hipped" && plan.rowDormers) {
-      buildRowPitched(s, plan, L, W2, R);
+      buildRowPitched(s, plan, L, W3, R);
       return s.out;
     }
     if (plan.kind === "hipped") {
-      buildHipped(s, plan, L, W2, R, 0.3, 0);
+      buildHipped(s, plan, L, W3, R, 0.3, 0);
       return s.out;
     }
     if (plan.kind === "school") {
-      buildHipped(s, plan, L, W2, R, 0.45, Math.min(0.9, W2 * 0.12));
+      buildHipped(s, plan, L, W3, R, 0.45, Math.min(0.9, W3 * 0.12));
       return s.out;
     }
     if (plan.kind === "sawtooth") {
-      buildSawtooth(s, plan, L, W2, R);
+      buildSawtooth(s, plan, L, W3, R);
       return s.out;
     }
     if (plan.kind === "parapet") return s.out;
-    const ov = 0.3, drop = ov * (R / (W2 / 2));
-    const surfV = (v) => R * (1 - Math.abs(v) / (W2 / 2));
+    const ov = 0.3, drop = ov * (R / (W3 / 2));
+    const surfV = (v) => R * (1 - Math.abs(v) / (W3 / 2));
     const cornice = plan.kind === "gable" && plan.gable === "cornice" && !plan.rowCrown;
     if (plan.kind === "halfHipped" || cornice) {
-      const zc = cornice ? corniceHeight(R) : R * 0.55, vc = W2 / 2 * (1 - zc / R);
-      halfHipSlopes(s, L, W2, R, zc, ov);
+      const zc = cornice ? corniceHeight(R) : R * 0.55, vc = W3 / 2 * (1 - zc / R);
+      halfHipSlopes(s, L, W3, R, zc, ov);
       for (const e of [-1, 1]) {
-        const f6 = e * L / 2;
+        const f7 = e * L / 2;
         if (cornice && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) {
-          const prof = gableProfile("cornice", W2, R);
+          const prof = gableProfile("cornice", W3, R);
           gableSlab(s, prof, e, L, accents ? "trim" : "plate", trim);
-          if (accents) gableAccents(s, { shape: "cornice", prof, f: f6, e, W: W2, R, trimHex: trim, shutterHex: "", shutters: false });
+          if (accents) gableAccents(s, { shape: "cornice", prof, f: f7, e, W: W3, R, trimHex: trim, shutterHex: "", shutters: false });
         } else {
-          s.quad([f6, -W2 / 2, 0], [f6, W2 / 2, 0], [f6, vc, zc], [f6, -vc, zc], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(vc, zc), s.wallUv(-vc, zc), "plate", [e, 0, 0]);
-          if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s, f6, e, [[[-W2 / 2, 0], [-vc, zc]], [[vc, zc], [W2 / 2, 0]]], trim);
+          s.quad([f7, -W3 / 2, 0], [f7, W3 / 2, 0], [f7, vc, zc], [f7, -vc, zc], s.wallUv(-W3 / 2, 0), s.wallUv(W3 / 2, 0), s.wallUv(vc, zc), s.wallUv(-vc, zc), "plate", [e, 0, 0]);
+          if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s, f7, e, [[[-W3 / 2, 0], [-vc, zc]], [[vc, zc], [W3 / 2, 0]]], trim);
         }
       }
       const d = vc;
-      chimney(s, plan, L, W2, R, (u, v) => Math.min(surfV(v), Math.abs(u) > L / 2 - d ? zc + (R - zc) * (L / 2 - Math.abs(u)) / d : R));
-      if (plan.rowDormers && plan.dormers) rowDormersOnEnds(s, plan, L, W2, (a) => a >= L / 2 - d ? zc + (R - zc) * (L / 2 - a) / d : R, L / 2 - d * 0.6);
-      if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W2 / 2 + ov), -drop], [L / 2, sv * (W2 / 2 + ov), -drop], [0, sv, 0], trim);
+      chimney(s, plan, L, W3, R, (u, v) => Math.min(surfV(v), Math.abs(u) > L / 2 - d ? zc + (R - zc) * (L / 2 - Math.abs(u)) / d : R));
+      if (plan.rowDormers && plan.dormers) rowDormersOnEnds(s, plan, L, W3, (a) => a >= L / 2 - d ? zc + (R - zc) * (L / 2 - a) / d : R, L / 2 - d * 0.6);
+      if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, sv * (W3 / 2 + ov), -drop], [0, sv, 0], trim);
       return s.out;
     }
-    for (const sv of [-1, 1]) s.slopePoly([[-L / 2, sv * (W2 / 2 + ov), -drop], [L / 2, sv * (W2 / 2 + ov), -drop], [L / 2, 0, R], [-L / 2, 0, R]], [0, sv * R, W2 / 2]);
-    if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W2 / 2 + ov), -drop], [L / 2, sv * (W2 / 2 + ov), -drop], [0, sv, 0], trim);
-    chimney(s, plan, L, W2, R, (_u, v) => surfV(v));
+    for (const sv of [-1, 1]) s.slopePoly([[-L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, 0, R], [-L / 2, 0, R]], [0, sv * R, W3 / 2]);
+    if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, sv * (W3 / 2 + ov), -drop], [0, sv, 0], trim);
+    chimney(s, plan, L, W3, R, (_u, v) => surfV(v));
     for (const e of [-1, 1]) {
-      const f6 = e * L / 2;
+      const f7 = e * L / 2;
       const exterior = plan.gableEnds?.[e < 0 ? 0 : 1] !== false;
       const rear = plan.kind === "gable" && plan.streetEnds?.[e < 0 ? 0 : 1] === false;
       if (plan.kind === "pitched" || !exterior || rear) {
-        s.tri([f6, -W2 / 2, 0], [f6, W2 / 2, 0], [f6, 0, R], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(0, R), "plate", [e, 0, 0]);
-        if (accents && exterior && !rear) vergeBoards(s, f6, e, [[[-W2 / 2, 0], [0, R]], [[0, R], [W2 / 2, 0]]], trim);
+        s.tri([f7, -W3 / 2, 0], [f7, W3 / 2, 0], [f7, 0, R], s.wallUv(-W3 / 2, 0), s.wallUv(W3 / 2, 0), s.wallUv(0, R), "plate", [e, 0, 0]);
+        if (accents && exterior && !rear) vergeBoards(s, f7, e, [[[-W3 / 2, 0], [0, R]], [[0, R], [W3 / 2, 0]]], trim);
         continue;
       }
       if (plan.rowCrown) {
-        const prof2 = rowCrownProfile(plan.rowCrown, W2, R);
+        const prof2 = rowCrownProfile(plan.rowCrown, W3, R);
         const stoneCrown2 = accents && !!rowCrownStone(plan.rowCrown);
         gableSlab(s, prof2, e, L, accents && !stoneCrown2 ? "trim" : "plate", trim, stoneCrown2 ? ROW_STONE.plate : 0.32);
-        if (accents) rowCrownAccents(s, plan.rowCrown, prof2, f6, e, W2, R, trim);
+        if (accents) rowCrownAccents(s, plan.rowCrown, prof2, f7, e, W3, R, trim);
         continue;
       }
-      const prof = gableProfile(plan.gable, W2, R);
+      const prof = gableProfile(plan.gable, W3, R);
       gableSlab(s, prof, e, L, accents && plan.gable !== "plain" ? "trim" : "plate", trim);
-      if (accents) gableAccents(s, { shape: plan.gable, prof, f: f6, e, W: W2, R, trimHex: trim, shutterHex: plan.shutterHex ?? "#2f4a3a", shutters: !!plan.shutters, claws: plan.gable === "raisedNeck" ? clawArcs(W2, R) : void 0, crownBase: crownBaseOf(plan.gable, W2, R) });
+      if (accents) gableAccents(s, { shape: plan.gable, prof, f: f7, e, W: W3, R, trimHex: trim, shutterHex: plan.shutterHex ?? "#2f4a3a", shutters: !!plan.shutters, claws: plan.gable === "raisedNeck" ? clawArcs(W3, R) : void 0, crownBase: crownBaseOf(plan.gable, W3, R) });
     }
     if (plan.dormers) {
       const n = Math.min(3, Math.floor((L - 2) / 3.4));
-      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -L / 2 + (i + 0.5) * L / n, pf: W2 / 2 * 0.72, dw: 1.05, hd: 1.35, surf: surfV }, plan);
+      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -L / 2 + (i + 0.5) * L / n, pf: W3 / 2 * 0.72, dw: 1.05, hd: 1.35, surf: surfV }, plan);
     }
     const ke = plan.rowCrown && plan.buurtKit && plan.rowFrontN ? kitEndOf(rect4, plan.rowFrontN) : null;
     if (ke !== null && kitDrawsFront(plan.buurtKit)) {
       const from = s.out.length;
-      drawKitFront(s, plan.buurtKit, L, W2, ke);
+      drawKitFront(s, plan.buurtKit, L, W3, ke);
       for (let i = from; i < s.out.length; i++) s.out[i].kit = true;
     }
     return s.out;
@@ -5840,11 +5840,11 @@
       }]
     }
   ];
-  var kitIds = (k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f6) => f6.on), ...k.body ?? []];
+  var kitIds = (k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f7) => f7.on), ...k.body ?? []];
   var HAND_KIT_IDS = new Set(HAND_KITS.flatMap(kitIds));
   var HAND_IDS = HAND_KIT_IDS;
   var KITS = [...HAND_KITS, ...[...GENERIC_WORSHIP_KITS, ...GENERIC_PUBLIC_KITS].filter((k) => kitIds(k).every((id) => !HAND_IDS.has(id)))];
-  var KIT_PART_IDS = new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f6) => f6.on)]));
+  var KIT_PART_IDS = new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f7) => f7.on)]));
   var KIT_HIDE_IDS = [...new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.hides ?? []]))];
   var KIT_HIDE_SET = new Set(KIT_HIDE_IDS);
   var KIT_MODELLED_IDS = /* @__PURE__ */ new Set([...KIT_PART_IDS, ...KITS.flatMap((k) => k.body ?? [])]);
@@ -6037,8 +6037,8 @@
     wallPolygon(sink, o, t, n, OFF.tracery, disc2(r * 0.26, 8), stone);
   }
   function ribbon(sink, e, row, glass, frame) {
-    const inset = Math.min(0.6, e.len * 0.1), s0 = inset, s1 = e.len - inset, f6 = 0.1;
-    wallPolygon(sink, e.o, e.t, e.n, OFF.frame, [[s0 - f6, row.z0 - f6], [s1 + f6, row.z0 - f6], [s1 + f6, row.z1 + f6], [s0 - f6, row.z1 + f6]], frame);
+    const inset = Math.min(0.6, e.len * 0.1), s0 = inset, s1 = e.len - inset, f7 = 0.1;
+    wallPolygon(sink, e.o, e.t, e.n, OFF.frame, [[s0 - f7, row.z0 - f7], [s1 + f7, row.z0 - f7], [s1 + f7, row.z1 + f7], [s0 - f7, row.z1 + f7]], frame);
     wallPolygon(sink, e.o, e.t, e.n, OFF.glass, [[s0, row.z0], [s1, row.z0], [s1, row.z1], [s0, row.z1]], glass);
     const n = Math.max(1, Math.round((s1 - s0) / row.bayM));
     for (let k = 1; k < n; k++) {
@@ -6192,8 +6192,8 @@
     for (const t of spec.towers ?? []) {
       if ((t.shape ?? "square") !== "square" || t.lenM !== void 0 || t.capShape === "slant") continue;
       const [cx, cy] = toLocal(t.at), a = towerAng(t), half = t.widthM / 2;
-      for (let f6 = 0; f6 < 4; f6++) {
-        const na = a + f6 * Math.PI / 2, n = [Math.cos(na), Math.sin(na)], tt = [-n[1], n[0]];
+      for (let f7 = 0; f7 < 4; f7++) {
+        const na = a + f7 * Math.PI / 2, n = [Math.cos(na), Math.sin(na)], tt = [-n[1], n[0]];
         const o = [cx + n[0] * half - tt[0] * half, cy + n[1] * half - tt[1] * half];
         for (const row of win.towerRows ?? []) {
           if (row.z1 > t.z1 - 0.6 || row.z0 < (t.z0 ?? 0)) continue;
@@ -6507,7 +6507,7 @@
     const pitch = opts.stream ? Math.max(R.streamPitchM, R.pitch[style]) : R.pitch[style];
     const count = Math.max(1, Math.round(run / pitch)), bw = style === "plain" ? R.railM : R.barM;
     for (let k = 1; k < count; k++) {
-      const f6 = k / count, at = [foot0[0] + (foot1[0] - foot0[0]) * f6, foot0[1] + (foot1[1] - foot0[1]) * f6, foot0[2] + (foot1[2] - foot0[2]) * f6];
+      const f7 = k / count, at = [foot0[0] + (foot1[0] - foot0[0]) * f7, foot0[1] + (foot1[1] - foot0[1]) * f7, foot0[2] + (foot1[2] - foot0[2]) * f7];
       const y0 = at[1] + (style === "plain" ? 0 : R.footRailAboveM), y1 = at[1] + H2 - R.railM;
       if (opts.stream) {
         const d = bw / 2, n = along === "x" ? [0, 0, 1] : [1, 0, 0];
@@ -6835,7 +6835,7 @@
   var ROOF_MATERIALS = ["slate", "black-tile", "red-tile", "bitumen", "zinc", "copper"];
 
   // src/canalRecall/rendererShared/lightRig.ts
-  var SHADOW_FILL = 0.5;
+  var SHADOW_FILL = 0.15;
   var DEFAULT_LIGHT_RIG = {
     // South-south-west afternoon sun: shadows fall north-north-east, so the
     // canal-side facades that face the street on the main belt stay mostly lit.
@@ -7117,12 +7117,12 @@
   function raisedDoorDesigned(c, s, landingZ) {
     const d = doorSpan({ ...c, doorAt: void 0 }), span = raisedDoorSpan(c, landingZ);
     if (!d || !span) return false;
-    const K2 = RAISED_DOOR_DESIGN, doorH = d.z1 - d.z0, W2 = 2 * span.hw, l = d.x - span.hw, r = d.x + span.hw;
+    const K2 = RAISED_DOOR_DESIGN, doorH = d.z1 - d.z0, W3 = 2 * span.hw, l = d.x - span.hw, r = d.x + span.hw;
     const top = span.z1, H2 = top - landingZ;
     const fanlit = openingsOf(c).door.fanlight;
     const psz = doorH / K2.h, paintedFan = K2.fan * psz, leafMin = Math.min(RAISED_DOOR.minLeafM, K2.leafKeep * (doorH - paintedFan));
     const fanH = Math.min(paintedFan, H2 - leafMin), fan2 = fanlit && fanH >= K2.fanKeep * paintedFan - 1e-9;
-    const sx = W2 / K2.w, x = (px) => l + px * sx;
+    const sx = W3 / K2.w, x = (px) => l + px * sx;
     const p0 = fanlit ? K2.fan : 0, leafTop = fan2 ? top - fanH : top;
     const lz = (px) => leafTop - (px - p0) / (K2.h - p0) * (leafTop - landingZ);
     const leaf = c.accentHex || "#ffffff", panel = shadeHex2(leaf, K2.panelShade);
@@ -7219,6 +7219,8 @@
   var noHouseFlagDiceOn = flagDefaultOn("__canalRecallNoHouseFlagDice", /[?&]houseFlagDice=1\b/, "NO_HOUSE_FLAG_DICE");
   var frontCoplanarOn = flagDefaultOn("__canalRecallFrontCoplanar", /[?&]frontCoplanar=0\b/, "FRONT_COPLANAR");
   var shopUpgradesOn = flagDefaultOn("__canalRecallShopUpgrades", /[?&]shopUpgrades=0\b/, "SHOP_UPGRADES");
+  var paneGlassOn = flagDefaultOn("__canalRecallPaneGlass", /[?&]paneGlass=0\b/, "PANE_GLASS");
+  var roomFadeOn = flagDefaultOn("__canalRecallRoomFade", /[?&]roomFade=0\b/, "ROOM_FADE");
 
   // src/canalRecall/retailR3.ts
   function flag2(param2, envName, global) {
@@ -7340,7 +7342,13 @@
     "vape",
     "musicStore",
     // Pass 3 Lane K (feedback 49443449 Partou / Dutch kinderopvang chains): appended last so indices stay unchanged.
-    "daycare"
+    "daycare",
+    // Lane shopdata-20261217 (shopKinds2.ts STUDIO_TRADE_TEMPLATES; notes 62dfcbce, 78ec4674, 6bc0a2d5, 0cfdfeb7, fd4b1574):
+    // yoga/pilates studios, bag and luggage shops, carpet shops, children's clothing; appended last.
+    "yoga",
+    "bags",
+    "carpet",
+    "kidsClothes"
   ];
   var RETAIL_INDIE_DEFAULT = true;
   function retailIndieEnabled(search, env) {
@@ -7483,7 +7491,14 @@
     mexican: { fascia: "#9e3e24", letters: "#f7f0e2", word: "name", content: "counter", lit: false, goods: "dining", face: "condensed", frame: "#264246" },
     vape: { fascia: "#1a1c26", letters: "#4ce0f5", word: "name", content: "shelves", lit: true, goods: "tobacco", face: "condensed", frame: "#181a22" },
     musicStore: { fascia: "#261c16", letters: "#e8c468", word: "name", content: "shelves", lit: true, goods: "books", face: "serif", frame: "#2a1e16" },
-    daycare: { fascia: "#f5f2ea", letters: "#1f6e5c", word: "name", content: "shelves", lit: true, face: "condensed", frame: "#e8e4da" }
+    daycare: { fascia: "#f5f2ea", letters: "#1f6e5c", word: "name", content: "shelves", lit: true, face: "condensed", frame: "#e8e4da" },
+    // Lane shopdata-20261217. yoga: a calm pale board, a warm wood studio behind half-frosted glass (no machines, the gym's
+    // dumbbells were note 62dfcbce's complaint); bags: a dark board and a lit room of bags and cases (luggage goods);
+    // carpet: a deep red board, rugs hung and rolled; kidsClothes: a pale board, coloured letters, small racks.
+    yoga: { fascia: "#efe9de", letters: "#3c5a4a", word: "name", content: "frosted", lit: true, goods: "beauty", face: "condensed", frame: "#d8cfc0" },
+    bags: { fascia: "#202226", letters: "#f2efe8", word: "name", content: "shelves", lit: true, goods: "luggage", face: "condensed", frame: "#1c1e22" },
+    carpet: { fascia: "#6e1f22", letters: "#f2e2c4", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif", frame: "#2a1e1a" },
+    kidsClothes: { fascia: "#f6f1e6", letters: "#d0533e", word: "name", content: "shelves", lit: true, goods: "clothing", face: "condensed", frame: "#e6dccb" }
   };
   var INDIE_R2_LOOKS = {
     // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
@@ -8408,12 +8423,31 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     // school pale stone band at the floor line
   };
 
+  // src/canalRecall/look/doorRecess.ts
+  var DOOR_RECESS_DEFAULT = true;
+  function doorRecessOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("doorRecess");
+        if (v !== null && v !== "") return v !== "0" && v !== "false" && v !== "off";
+      }
+      if (search === void 0 && typeof g3.__canalRecallDoorRecess === "boolean") return g3.__canalRecallDoorRecess;
+      const e = search === void 0 ? g3.process?.env?.DOOR_RECESS : void 0;
+      return e === void 0 || e === "" ? DOOR_RECESS_DEFAULT : e !== "0";
+    } catch {
+      return DOOR_RECESS_DEFAULT;
+    }
+  }
+
   // src/canalRecall/bayTextures.ts
   var BAY_PX = 520;
   var STOREY_PX = 310;
   var GROUND_PX = 340;
   var SHOP_KINDS = ["groundShop", "shopCafe", "shopWindow", "shopBar", "shopDeli", "shopFlorist", "shopBike"];
   var WINDOW_RECESS2 = windowRecessOn();
+  var DOOR_RECESS = doorRecessOn();
   var WALL_SURFACE = wallSurfaceOn();
   var WALL_SURFACE_K = WALL_SURFACE ? wallSurfaceStrength() : 1;
   var STONE_CELLS = stoneAccentsOn();
@@ -12048,14 +12082,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var ID16 = /^\d{16}$/;
   function validateFeatures(set) {
     if (set?.schemaVersion !== 1) throw new Error("postwar feature reads: bad schema");
-    for (const [id, f6] of Object.entries(set.features)) {
-      if (!ID16.test(id) || f6.balcony && !["projecting", "round", "band"].includes(f6.balcony) || f6.stair && !["glazed-strip", "glazed-tower"].includes(f6.stair) || f6.erker && !["dark-glass", "white-glass", "brick"].includes(f6.erker) || f6.erkerPlan && !["box", "canted", "round"].includes(f6.erkerPlan)) throw new Error(`postwar feature reads: bad row ${id}`);
+    for (const [id, f7] of Object.entries(set.features)) {
+      if (!ID16.test(id) || f7.balcony && !["projecting", "round", "band"].includes(f7.balcony) || f7.stair && !["glazed-strip", "glazed-tower"].includes(f7.stair) || f7.erker && !["dark-glass", "white-glass", "brick"].includes(f7.erker) || f7.erkerPlan && !["box", "canted", "round"].includes(f7.erkerPlan)) throw new Error(`postwar feature reads: bad row ${id}`);
     }
     return set.features;
   }
   function validateSiblings(set) {
     if (set?.schemaVersion !== 1) throw new Error("postwar siblings: bad schema");
-    for (const [id, f6] of Object.entries(set.siblings)) if (!ID16.test(id) || !ID16.test(f6.from) || !["projecting", "round", "band"].includes(f6.balcony)) throw new Error(`postwar siblings: bad row ${id}`);
+    for (const [id, f7] of Object.entries(set.siblings)) if (!ID16.test(id) || !ID16.test(f7.from) || !["projecting", "round", "band"].includes(f7.balcony)) throw new Error(`postwar siblings: bad row ${id}`);
     return set.siblings;
   }
   var FEATURE_READS = validateFeatures(feature_reads_default);
@@ -13077,23 +13111,23 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   function rowErker(c, s) {
     const p = erkerPlan(c), e = c.rowDress?.erker;
     if (!p || !e) return;
-    const E = ROW_ERKER, f6 = c.f, { xa, xb, fa, fb, d, zb, zt } = p;
-    const P2 = (x, o, z) => [f6.x0 + f6.ux * x + f6.nx * o, f6.y0 + f6.uy * x + f6.ny * o, z];
+    const E = ROW_ERKER, f7 = c.f, { xa, xb, fa, fb, d, zb, zt } = p;
+    const P2 = (x, o, z) => [f7.x0 + f7.ux * x + f7.nx * o, f7.y0 + f7.uy * x + f7.ny * o, z];
     const faces = [[[xa, 0], [fa, d]], [[fa, d], [fb, d]], [[fb, d], [xb, 0]]];
     const quadOn = (q2, u0, u1, out, z0, z1, hex) => {
       const [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
       const nx = -dy / l, no = dx / l;
       const X = (u) => a[0] + dx * u + nx * out, O = (u) => a[1] + dy * u + no * out;
-      const n = [f6.ux * nx + f6.nx * no, f6.uy * nx + f6.ny * no, 0];
+      const n = [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0];
       s.quad(P2(X(u0), O(u0), z0), P2(X(u1), O(u1), z0), P2(X(u1), O(u1), z1), P2(X(u0), O(u0), z1), n, hex);
     };
     for (const q2 of faces) if (Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]) > 0.05) quadOn(q2, 0, 1, 0, zb, zt, WHITE);
-    s.box(f6, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE, true);
-    s.box(f6, xa - E.capOut, xb + E.capOut, 0, d + E.capOut, zt, zt + E.cap, WHITE, true);
+    s.box(f7, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE, true);
+    s.box(f7, xa - E.capOut, xb + E.capOut, 0, d + E.capOut, zt, zt + E.cap, WHITE, true);
     for (const x of [xa + E.console.inset, xb - E.console.inset]) {
       const C = E.console, z = zb - E.slab;
-      s.box(f6, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.arm, z, WHITE, true);
-      s.slope(f6, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.drop, z - C.arm, WHITE);
+      s.box(f7, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.arm, z, WHITE, true);
+      s.slope(f7, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.drop, z - C.arm, WHITE);
     }
     for (const k of p.rows) {
       const zf = storeyZ(c, k - 1), za = zf + E.foot, zh = Math.min(zf + c.layout.storeyM - E.head, zt - 0.12);
@@ -13181,7 +13215,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const P2 = STOOP_PARALLEL, plan = stoopFlights(c.f.len, d, n, form);
     if (!plan) return false;
     const { lx0, lx1, flights } = plan, steps = n - 1;
-    const ends = flights.map((f6) => f6.dir > 0 ? lx1 + steps * f6.tread : lx0 - steps * f6.tread);
+    const ends = flights.map((f7) => f7.dir > 0 ? lx1 + steps * f7.tread : lx0 - steps * f7.tread);
     let lo = Math.min(lx0, ...ends), hi = Math.max(lx1, ...ends);
     for (const w of windowSpans(c, -1)) if (w.x + w.hw + STOOP2.shutters > lo && w.x - w.hw - STOOP2.shutters < hi) {
       lo = Math.min(lo, w.x - w.hw);
@@ -13189,15 +13223,15 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     for (const [a, b, z0, z1] of stoopHiddenWindows(c, lo, hi)) s.strip(c.f, a, b, 0.1, z0, z1, c.wallHex);
     s.box(c.f, lx0, lx1, 0, P2.PD, c.base, d.z0, STOOP2.hex);
-    for (const f6 of flights) for (let k = 0; k < steps; k++) {
-      const reach = (steps - k) * f6.tread, a = f6.dir > 0 ? lx1 : lx0 - reach, b = f6.dir > 0 ? lx1 + reach : lx0;
+    for (const f7 of flights) for (let k = 0; k < steps; k++) {
+      const reach = (steps - k) * f7.tread, a = f7.dir > 0 ? lx1 : lx0 - reach, b = f7.dir > 0 ? lx1 + reach : lx0;
       s.box(c.f, a, b, 0, P2.FW, c.base + k * rise, c.base + (k + 1) * rise, STOOP2.hex);
     }
     if (!rail3) return true;
     ironRail(c, s, P2.PD - 0.02, lx0, d.z0, lx1, d.z0);
-    for (const f6 of flights) {
-      const x0 = f6.dir > 0 ? lx1 : lx0, x1 = x0 + f6.dir * steps * f6.tread;
-      ironRail(c, s, P2.FW - 0.02, x0, d.z0, x1 - f6.dir * f6.tread * 0.5, c.base + rise);
+    for (const f7 of flights) {
+      const x0 = f7.dir > 0 ? lx1 : lx0, x1 = x0 + f7.dir * steps * f7.tread;
+      ironRail(c, s, P2.FW - 0.02, x0, d.z0, x1 - f7.dir * f7.tread * 0.5, c.base + rise);
     }
     return true;
   }
@@ -13350,24 +13384,24 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         s.box(c.f, Math.max(0, x - K2.modillion.w / 2), Math.min(L, x + K2.modillion.w / 2), 0, K2.bedOut + 0.06, zb - K2.modillion.h, zb, P2);
       }
     } else if (dr.supports === "consoles") {
-      const h = Math.min(K2.console.h, Math.max(0.3, zb - fz0 + K2.bed)), W2 = K2.console.w / 2;
+      const h = Math.min(K2.console.h, Math.max(0.3, zb - fz0 + K2.bed)), W22 = K2.console.w / 2;
       for (const x of pierXs(c)) {
-        const a = Math.max(0, x - W2), b = Math.min(L, x + W2);
+        const a = Math.max(0, x - W22), b = Math.min(L, x + W22);
         s.strip(c.f, Math.max(0, a - 0.05), Math.min(L, b + 0.05), 0.035, zb - h - 0.04, zb, shadeHex2(P2, K2.soffit));
         s.box(c.f, a, b, 0, K2.bedOut + 0.04, zb - 0.22, zb, P2);
         s.box(c.f, a + 0.02, b - 0.02, 0, K2.console.out * 0.6, zb - h * 0.65, zb - 0.22, P2);
         s.box(c.f, a + 0.04, b - 0.04, 0, K2.console.out * 0.35, zb - h, zb - h * 0.65, P2);
-        wallDisc(c, s, x, zb - 0.13, W2 * 0.8, K2.console.out + 0.02, shadeHex2(P2, 0.72));
-        wallDisc(c, s, x, zb - 0.13, W2 * 0.4, K2.console.out + 0.03, P2);
-        wallDisc(c, s, x, zb - h + 0.08, W2 * 0.55, K2.console.out * 0.35 + 0.02, shadeHex2(P2, 0.72));
-        s.wallQuad(c.f, [[x - W2 * 0.35, zb - 0.26], [x + W2 * 0.35, zb - 0.26], [x + 0.01, zb - h * 0.7], [x - 0.01, zb - h * 0.7]], K2.console.out * 0.6 + 0.01, shadeHex2(P2, 0.8));
+        wallDisc(c, s, x, zb - 0.13, W22 * 0.8, K2.console.out + 0.02, shadeHex2(P2, 0.72));
+        wallDisc(c, s, x, zb - 0.13, W22 * 0.4, K2.console.out + 0.03, P2);
+        wallDisc(c, s, x, zb - h + 0.08, W22 * 0.55, K2.console.out * 0.35 + 0.02, shadeHex2(P2, 0.72));
+        s.wallQuad(c.f, [[x - W22 * 0.35, zb - 0.26], [x + W22 * 0.35, zb - 0.26], [x + 0.01, zb - h * 0.7], [x - 0.01, zb - h * 0.7]], K2.console.out * 0.6 + 0.01, shadeHex2(P2, 0.8));
       }
     } else if (dr.supports === "dentils") {
-      const D = ROW_DENTILS, n = Math.max(4, Math.round(L / D.pitch));
-      s.strip(c.f, 0, L, 0.035, zb - D.h, zb, shadeHex2(P2, K2.soffit));
+      const D2 = ROW_DENTILS, n = Math.max(4, Math.round(L / D2.pitch));
+      s.strip(c.f, 0, L, 0.035, zb - D2.h, zb, shadeHex2(P2, K2.soffit));
       for (let i = 0; i < n; i++) {
         const x = (i + 0.5) * L / n;
-        s.box(c.f, Math.max(0, x - D.w / 2), Math.min(L, x + D.w / 2), 0, K2.bedOut + 0.06, zb - D.h, zb, P2);
+        s.box(c.f, Math.max(0, x - D2.w / 2), Math.min(L, x + D2.w / 2), 0, K2.bedOut + 0.06, zb - D2.h, zb, P2);
       }
     }
     s.box(c.f, 0, L, 0, K2.bedOut, zb, zc, shadeHex2(P2, 0.84), true);
@@ -13559,8 +13593,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       const med = (v) => v.sort((p, q2) => p - q2)[Math.floor(v.length / 2)];
       for (const ws of byStorey.values()) {
         const z0 = med(ws.map((w) => w.z0)), z1 = med(ws.map((w) => w.z1));
-        for (const f6 of ROW_BANDS.spekLines) {
-          const a = z0 + (z1 - z0) * f6 - ROW_BANDS.spek / 2;
+        for (const f7 of ROW_BANDS.spekLines) {
+          const a = z0 + (z1 - z0) * f7 - ROW_BANDS.spek / 2;
           if (a + ROW_BANDS.spek <= top) rowBand(c, s, holes, a, a + ROW_BANDS.spek, ROW_BANDS.spekOut, CREAM);
         }
       }
@@ -13656,8 +13690,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     { id: "row-floors", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-floors", build: (c, s) => {
       const fl = c.rowDress?.floorsM, top = c.top - (c.rowDress?.cornice ? 0.95 : 0.3);
       if (!fl) return;
-      for (const f6 of fl) {
-        const z = c.base + f6;
+      for (const f7 of fl) {
+        const z = c.base + f7;
         if (z > c.base + 0.5 && z + ROW_BANDS.floor < top) rowBand(c, s, [], z - ROW_BANDS.floor / 2, z + ROW_BANDS.floor / 2, ROW_BANDS.floorOut, ROW_BANDS.floorHex);
       }
     } },
@@ -13795,12 +13829,12 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       if (!kind || c.roofKind === "gable") return;
       const simple = kind === "simple";
       if (kind === "frieze") {
-        const D = ROW_DENTILS, z0 = t - 0.2 - D.bed;
+        const D2 = ROW_DENTILS, z0 = t - 0.2 - D2.bed;
         s.strip(c.f, 0, c.f.len, 0.02, z0, t - 0.2, shadeHex2(c.wallHex, 1.25));
-        const n = Math.max(4, Math.round(c.f.len / D.pitch));
+        const n = Math.max(4, Math.round(c.f.len / D2.pitch));
         for (let i = 0; i < n; i++) {
           const x = (i + 0.5) * c.f.len / n;
-          s.box(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.02, 0.12, t - 0.2 - D.h, t - 0.2, WHITE);
+          s.box(c.f, Math.max(0, x - D2.w / 2), Math.min(c.f.len, x + D2.w / 2), 0.02, 0.12, t - 0.2 - D2.h, t - 0.2, WHITE);
         }
         s.box(c.f, 0, c.f.len, 0, 0.22, t - 0.2, t, WHITE, true);
         return;
@@ -13815,10 +13849,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           s.box(c.f, Math.max(0, x - C.console / 2), Math.min(c.f.len, x + C.console / 2), 0.03, 0.3, c0, t - 0.4, WHITE);
         }
         if (kind === "bracketed") {
-          const D = ROW_DENTILS, m = Math.max(4, Math.round(c.f.len / D.pitch));
+          const D2 = ROW_DENTILS, m = Math.max(4, Math.round(c.f.len / D2.pitch));
           for (let i = 0; i < m; i++) {
             const x = (i + 0.5) * c.f.len / m;
-            s.strip(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.1, t - 0.4 - D.h, t - 0.4, WHITE);
+            s.strip(c.f, Math.max(0, x - D2.w / 2), Math.min(c.f.len, x + D2.w / 2), 0.1, t - 0.4 - D2.h, t - 0.4, WHITE);
           }
         }
       }
@@ -14018,7 +14052,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
         const zt = w.z1 - (w.z1 - w.z0) * 0.3;
         s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.04, zt - 0.03, zt + 0.03, hex);
-        for (const f6 of [-1 / 3, 1 / 3]) s.strip(c.f, w.x + f6 * w.hw * 2 - 0.025, w.x + f6 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex);
+        for (const f7 of [-1 / 3, 1 / 3]) s.strip(c.f, w.x + f7 * w.hw * 2 - 0.025, w.x + f7 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex);
       }
     } },
     // --- Bands and courses ---------------------------------------------------------------------
@@ -14114,7 +14148,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     } },
     // --- Canal-house specials -----------------------------------------------------------------
-    { id: "warehouse-shutters", styles: ["canal"], p: 0.1, wide: true, street: true, group: "axis", build: (c, s, r) => {
+    // Never dice (lane faces-20261217, note d3d4d950 Buiten Oranjestraat "ugly overlap", pand 0363100012253730): stacked
+    // on the wall's middle whatever its windows, the dark-red loading doors half covered the upper windows of one canal
+    // front in ten. A warehouse states them: the belt look's pakhuis type (beltLook WAREHOUSE_EXTRAS), a series' extras or a
+    // register, all forced (registerForce), so they still draw there.
+    { id: "warehouse-shutters", styles: ["canal"], p: 0, wide: true, street: true, group: "axis", build: (c, s, r) => {
       if (c.layout.storeys < 2 || c.f.len < 4.5) return;
       const x = c.f.len / 2, hex = pickOf(LUIKEN, r), hw = Math.min(0.62, c.layout.bayWidthM * 0.13);
       for (let k = 0; k < Math.min(4, c.layout.storeys); k++) {
@@ -14265,13 +14303,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return { ...plan, rails: [...rails, ...posts.map((at) => ({ kind: "post", at }))] };
   }
   function wallSink(c, s, hex) {
-    const f6 = c.f, base = c.base;
-    const P2 = (p) => [f6.x0 + f6.ux * p[0] + f6.nx * p[2], f6.y0 + f6.uy * p[0] + f6.ny * p[2], base + p[1]];
-    const N2 = (n) => [f6.ux * n[0] + f6.nx * n[2], f6.uy * n[0] + f6.ny * n[2], n[1]];
+    const f7 = c.f, base = c.base;
+    const P2 = (p) => [f7.x0 + f7.ux * p[0] + f7.nx * p[2], f7.y0 + f7.uy * p[0] + f7.ny * p[2], base + p[1]];
+    const N2 = (n) => [f7.ux * n[0] + f7.nx * n[2], f7.uy * n[0] + f7.ny * n[2], n[1]];
     return {
       // ExtraSink boxes leave out the back (against the wall) and the bottom unless asked: a stoop never needs either.
       box: (x0, x1, y0, y1, z0, z1) => {
-        s.box(f6, x0, x1, z0, z1, base + y0, base + y1, hex);
+        s.box(f7, x0, x1, z0, z1, base + y0, base + y1, hex);
       },
       quad: (a, b, cc, d, n) => {
         s.quad(P2(a), P2(b), P2(cc), P2(d), N2(n), hex);
@@ -14502,6 +14540,9 @@ if (vThinM > 0.0) {
 `
   );
 
+  // src/canalRecall/look/maskPacking.ts
+  var accentGlsl = (m, c) => `(${m}.g + 1.0 - ${c}.a)`;
+
   // src/canalRecall/engine/drawLimit.ts
   var DRAW_LIMIT_DEFAULT = true;
   var DRAW_LIMIT_RATIO_SPAN = 8;
@@ -14576,6 +14617,294 @@ if (vThinM > 0.0) {
     const far = limit ? DRAW_LIMIT_GENTLE_FAR_GLSL : "fogFar";
     return `${g2(Math.min(1, strength))} * smoothstep(max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear), max(max(${g2(DEPTH_FADE_DETAIL_FULL_M)}, fogNear + (${far} - fogNear) * ${g2(DEPTH_FADE_DETAIL_SPAN)}), max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear) + 1.0), ${dist})`;
   };
+
+  // src/canalRecall/roofTier.ts
+  var ROOF_TIER_FAR_M = 190;
+  var ROOF_TIER_MID_FADE_M = 15;
+  var ROOF_TIER_FAR_FADE_M = 40;
+  var CELL_MEAN_LOD_GLSL = "12.0";
+  var CELL_FOOT_V = 1 / 64;
+  var glsl = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
+  var ROOF_TIER_GLSL = (
+    /* glsl */
+    `
+uniform vec2 roofLayers;
+uniform vec3 roofTier;
+vec3 roofTierColour(vec3 fine, vec2 uv, float layer, float dist) {
+  if (roofLayers.x < 0.0 || layer < roofLayers.x - 0.5 || layer > roofLayers.y - 0.5) return fine;
+  float mid = smoothstep(roofTier.x - ${glsl(ROOF_TIER_MID_FADE_M)}, roofTier.x + ${glsl(ROOF_TIER_MID_FADE_M)}, dist);
+  if (mid <= 0.0) return fine;
+  float far = smoothstep(roofTier.y - ${glsl(ROOF_TIER_FAR_FADE_M)}, roofTier.y + ${glsl(ROOF_TIER_FAR_FADE_M)}, dist);
+  vec3 coarse = texture(cells, vec3(uv * roofTier.z, layer)).rgb;
+  vec3 flatMean = textureLod(cells, vec3(uv, layer), ${CELL_MEAN_LOD_GLSL}).rgb;
+  return mix(mix(fine, coarse, mid), flatMean, far);
+}
+// Below a wall's foot (lane F, feedback 787e77e4): the own ground drapes a foot down and its v follows (placement.ts
+// drapeRange), so a facade cell is read under v 0, where the repeating array would show the cell's top. A cell layer
+// (below the roofs) holds its bottom row there instead. No undraped wall, roof or extra has v under 0 on a cell layer
+// (scripts/check-wall-mesh-defects.ts), so nothing else moves; the plain repeat brick is lifted clear at mesh time.
+vec2 cellFootUv(vec2 uv, float layer) {
+  if (roofLayers.x >= 0.0 && layer < roofLayers.x - 0.5) uv.y = max(uv.y, ${glsl(CELL_FOOT_V)});
+  return uv;
+}`
+  );
+  var CELL_TAPS_GLSL = (
+    /* glsl */
+    `
+uniform vec4 cellTaps;
+uniform float cellTapsSdf;
+float cellTapW = 0.0;
+float cellTapsWeight(float rho) { return cellTaps.y > 1.5 && cellTaps.x >= 0.0 ? smoothstep(cellTaps.x, max(1.25 * cellTaps.x, cellTaps.x + 1e-3), rho) : 0.0; }
+void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
+  cc = vec4(0.0); mm = vec2(0.0);
+  float s = cellTaps.z;
+  if (cellTaps.y > 6.5) {
+    // 3 x 3 at -s, 0, s on both screen axes, tent weights 1/4 1/2 1/4.
+    vec2 gx = dx * cellTaps.w, gy = dy * cellTaps.w;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+      float w = (i == 0 ? 0.5 : 0.25) * (j == 0 ? 0.5 : 0.25);
+      vec3 q = vec3(p.xy + (float(i) * s) * dx + (float(j) * s) * dy, p.z);
+      cc += w * textureGrad(cells, q, gx, gy); mm += w * textureGrad(masks, q, gx, gy).rg;
+    }
+  } else if (cellTaps.y > 3.5) {
+    // 2 x 2 at +-s/2 on both screen axes, equal weights (the tent of a two-tap row).
+    vec2 gx = dx * cellTaps.w, gy = dy * cellTaps.w;
+    for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) {
+      vec3 q = vec3(p.xy + ((float(i) - 0.5) * s) * dx + ((float(j) - 0.5) * s) * dy, p.z);
+      cc += 0.25 * textureGrad(cells, q, gx, gy); mm += 0.25 * textureGrad(masks, q, gx, gy).rg;
+    }
+  } else {
+    // 2 taps at +-s/2 along the longer screen derivative; only that axis's gradient is scaled.
+    bool alongX = dot(dx, dx) >= dot(dy, dy);
+    vec2 ax = alongX ? dx : dy;
+    vec2 gx = alongX ? dx * cellTaps.w : dx, gy = alongX ? dy : dy * cellTaps.w;
+    for (int i = 0; i < 2; i++) {
+      vec3 q = vec3(p.xy + ((float(i) - 0.5) * s) * ax, p.z);
+      cc += 0.5 * textureGrad(cells, q, gx, gy); mm += 0.5 * textureGrad(masks, q, gx, gy).rg;
+    }
+  }
+}`
+  );
+  var FAR_ROWS_DEFAULT = true;
+  var FAR_ROWS_TAPS = 8;
+  function farRowsEnabled() {
+    const g3 = globalThis;
+    let asked = g3.__canalRecallFarRows;
+    if (asked == null) {
+      try {
+        asked = typeof URLSearchParams === "function" ? new URLSearchParams(g3.location?.search ?? "").get("farRows") : null;
+      } catch {
+        asked = null;
+      }
+    }
+    if (asked === false || asked === "0" || asked === "false" || asked === "off") return false;
+    if (asked === true || asked === "1" || asked === "true" || asked === "on") return true;
+    return FAR_ROWS_DEFAULT;
+  }
+  var FAR_ROWS_MIN_TEXELS = 32;
+  var FAR_MEAN_GLSL = (
+    /* glsl */
+    `  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;`
+  );
+  var FAR_ROWS_PRE_GLSL = (
+    /* glsl */
+    `  float frTexels = float(textureSize(cells, 0).x);
+  float frLod = max(log2(frTexels / ${FAR_ROWS_MIN_TEXELS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
+`
+  );
+  var FAR_ROWS_GLSL = (
+    /* glsl */
+    `  // Far rows (roofTier.ts farRowsEnabled): the cell averaged across u only, rows kept at the pixel's vertical footprint.
+  vec4 fc = vec4(0.0); vec2 fm = vec2(0.0);
+  for (int k = 0; k < ${FAR_ROWS_TAPS}; k++) {
+    vec3 q = vec3(p.x + float(k) * ${(1 / FAR_ROWS_TAPS).toFixed(4)}, p.y, p.z);
+    fc += textureLod(cells, q, frLod); fm += textureLod(masks, q, frLod).rg;
+  }
+  fc *= ${(1 / FAR_ROWS_TAPS).toFixed(4)}; fm *= ${(1 / FAR_ROWS_TAPS).toFixed(4)};`
+  );
+  function facadeTierGlsl(farRows = farRowsEnabled()) {
+    return (
+      /* glsl */
+      `${DEPTH_FADE_DETAIL_PARS}
+uniform vec2 cellTier;
+#ifdef CELL_TIER_PROBE
+// What the last cellTierSample saw (look/windowSdf.ts reads them: the ?cellDebug=rho view, the analytic windows' fade).
+float cellRho = 0.0; float cellFarTier = 0.0; float cellFar = 0.0;
+#endif
+#ifdef CELL_TIER_ANISO
+// The anisotropy-aware footprint (lane R3-D #233, off by default, ?cellTierAniso=1 adds the define): cellAniso is the anisotropy the
+// cells texture was given (look/texturePolicy.ts); <= 0 falls back to the major-axis rule in the same program (A/B).
+// cellAnisoRule = (flatten on the effective footprint 1/0, fade where the filter undersamples: 0 off, 1 on the |dFdx|/|dFdy|
+// axes, 2 on the footprint ellipse's axes; fade band from, to).
+uniform float cellAniso;
+uniform vec4 cellAnisoRule;
+#ifdef CELL_TIER_PROBE
+float cellRhoEff = 0.0; float cellUnder = 0.0; float cellFarFlat = 0.0; float cellFarUnder = 0.0;
+#endif
+#endif
+#ifdef CELL_LOD_BIAS
+// ?cellLodBias=<b> (lane R3-B #231, look/cellMips.ts): a mip bias on the facade cell sample, the cheap sharpness A/B.
+uniform float cellLodBias;
+#endif
+#ifdef CELL_TAPS
+${CELL_TAPS_GLSL}
+#endif
+#ifdef CRISP_LETTERS
+// ?crispLetters=1|2 (look/crispLetters.ts, note 8124834c): the lettering pages at their own 512 px; letterMap =
+// (logo layer, logo pages, type offset, type + chain pages). The layer is flat per triangle, so the branch is uniform.
+uniform sampler2DArray letterCells;
+uniform sampler2DArray letterMasks;
+uniform vec4 letterMap;
+#endif
+void cellTierSample(vec3 p, float dist, out vec3 c, out vec2 m) {
+#ifdef CELL_LOD_BIAS
+  vec4 cc = texture(cells, p, cellLodBias); vec2 mm = texture(masks, p, cellLodBias).rg;
+#else
+  vec4 cc = texture(cells, p); vec2 mm = texture(masks, p).rg;
+#endif
+#ifdef CRISP_LETTERS
+  {
+    float off = p.z - letterMap.x;
+    float page = off > -0.5 && off < letterMap.y - 0.5 ? off : (off > letterMap.z - 0.5 && off < letterMap.z + letterMap.w - 0.5 ? off - letterMap.z + letterMap.y : -1.0);
+    if (page > -0.5) { vec3 lq = vec3(p.xy, floor(page + 0.5)); cc = texture(letterCells, lq); mm = texture(letterMasks, lq).rg; }
+  }
+#endif
+  c = cc.rgb; m = vec2(mm.r, ${accentGlsl("mm", "cc")});
+  float far = 0.0;
+#ifdef CELL_TIER_PROBE
+  cellRho = max(length(dFdx(p.xy)), length(dFdy(p.xy))) * float(textureSize(cells, 0).x);
+#endif
+  if (cellTier.x >= 0.0) {
+#ifdef CELL_TIER_ANISO
+    // The footprint the anisotropic filter samples at (EXT_texture_filter_anisotropic: N = min(ceil(major / minor),
+    // aniso) probes at level log2(major / N)), i.e. max(minor, major / aniso): flatten on that, not on the major axis, so
+    // a grazing wall keeps the windows the filter can still draw. Where major / (aniso x max(minor, 1)) passes 1 the
+    // probes no longer cover the footprint along the wall (minification stops at level 0 across it) and the grid
+    // beats against the pixels: fade toward the mean there instead.
+    float texels = float(textureSize(cells, 0).x);
+    vec2 ja = dFdx(p.xy) * texels, jb = dFdy(p.xy) * texels;
+    float lx = length(ja), ly = length(jb);
+    float major = max(lx, ly), minor = min(lx, ly);
+    float rhoEff = cellAniso > 0.0 && cellAnisoRule.x > 0.5 ? max(minor, major / cellAniso) : major;
+    float under = 0.0;
+    if (cellAniso > 0.0) {
+      if (cellAnisoRule.y > 1.5) {
+        // The footprint ellipse's own axes (the singular values of the uv Jacobian): on a wall receding diagonally
+        // across the screen both derivatives are long and min(|dFdx|, |dFdy|) hides how thin the footprint is.
+        float tr = dot(ja, ja) + dot(jb, jb), det = abs(ja.x * jb.y - ja.y * jb.x);
+        float s1 = sqrt(0.5 * (tr + sqrt(max(tr * tr - 4.0 * det * det, 0.0))));
+        under = s1 / (cellAniso * max(det / max(s1, 1e-6), 1.0));
+      } else under = major / (cellAniso * max(minor, 1.0));
+    }
+    float farFlat = smoothstep(cellTier.x, cellTier.y, rhoEff);
+    float farUnder = cellAniso > 0.0 && cellAnisoRule.y > 0.5 ? smoothstep(cellAnisoRule.z, cellAnisoRule.w, under) : 0.0;
+    far = max(farFlat, farUnder);
+#ifdef CELL_TIER_PROBE
+    cellRhoEff = rhoEff; cellUnder = under; cellFarFlat = farFlat; cellFarUnder = farUnder;
+#endif
+#else
+    float rho = max(length(dFdx(p.xy)), length(dFdy(p.xy))) * float(textureSize(cells, 0).x);
+    far = smoothstep(cellTier.x, cellTier.y, rho);
+#endif
+  }
+#ifdef CELL_TIER_PROBE
+  cellFarTier = far;
+#endif
+#if defined( USE_FOG ) && ! defined( DEPTH_FADE_LIMIT_ONLY )
+#if defined( FAR_WINDOWS ) && ! defined( CITY_WINDOW_SDF )
+  // ?farWindows with painted windows only (?windowSdf=0): the cell keeps its windows until
+  // the screen-footprint tier flattens them; faces with no UV footprint (far prisms, UV 0) still take the depth fade.
+  float farWinUv = max(length(dFdx(p.xy)), length(dFdy(p.xy)));
+  if (farWinUv <= 0.0) far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
+#else
+  far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
+#endif
+#endif
+#ifdef CELL_TIER_PROBE
+  cellFar = far;
+#if defined( FAR_WINDOWS ) && defined( CITY_WINDOW_SDF )
+  // ?farWindows (look/windowSdf.ts farWindowsEnabled): the analytic windows, which read cellFar, leave with the screen
+  // footprint tier only, not with the depth fade's detail blend; faces with no UV footprint (far prisms) keep it.
+  if (cellRho > 0.0) cellFar = cellFarTier;
+#endif
+#endif
+#ifdef CELL_TAPS
+  // The footprint prefilter (lane R4-D #246): above the threshold the one sample becomes several over the pixel (skipped
+  // where the tier or the depth fade has made the texel wholly the mean colour).
+  if (far < 1.0) {
+    vec2 tdx = dFdx(p.xy), tdy = dFdy(p.xy);
+    cellTapW = cellTapsWeight(max(length(tdx), length(tdy)) * float(textureSize(cells, 0).x));
+    if (cellTapW > 0.0) {
+      vec4 tc; vec2 tm; cellTapsSample(p, tdx, tdy, tc, tm);
+      c = mix(c, tc.rgb, cellTapW); m = mix(m, vec2(tm.r, ${accentGlsl("tm", "tc")}), cellTapW);
+    }
+  }
+#endif
+${farRows ? FAR_ROWS_PRE_GLSL : ""}  if (far <= 0.0) return;
+${farRows ? FAR_ROWS_GLSL : FAR_MEAN_GLSL}
+  c = mix(c, fc.rgb, far); m = mix(m, vec2(fm.r, ${accentGlsl("fm", "fc")}), far);
+}`
+    );
+  }
+  var FACADE_TIER_GLSL = facadeTierGlsl();
+
+  // src/canalRecall/look/roofDepth.ts
+  var ROOF_DEPTH = {
+    /** The gutter line: the lowest this many metres of the slope, at this multiplier. */
+    gutterM: 0.3,
+    gutter: 0.7,
+    /** The ridge cap: the top this many metres, at this multiplier. */
+    ridgeM: 0.15,
+    ridge: 1.15,
+    /** The slope's tone from eaves to ridge. */
+    gainEaves: 0.94,
+    gainRidge: 1.07,
+    /** The lines: full to lineFullM, gone at lineGoneM (the far roof tier). */
+    lineFullM: 110,
+    lineGoneM: ROOF_TIER_FAR_M,
+    /** The gain: full to gainFullM, gone at gainGoneM. */
+    gainFullM: 190,
+    gainGoneM: 300
+  };
+  var SLOPE_LEVELS = 250;
+  var f5 = (v) => {
+    const s = String(+v.toFixed(6));
+    return s.includes(".") || s.includes("e") ? s : `${s}.0`;
+  };
+  var ROOF_DEPTH_VERTEX_BODY = (
+    /* glsl */
+    `
+{
+  float rdB = floor(accent.a * 255.0 + 0.5);
+  vRdT = rdB < ${f5(SLOPE_LEVELS + 0.5)} && roofLayers.x >= 0.0 && layer > roofLayers.x - 0.5 && layer < roofLayers.y - 0.5 ? rdB / ${f5(SLOPE_LEVELS)} : -1.0;
+}`
+  );
+  var D = ROOF_DEPTH;
+  var ROOF_DEPTH_FRAGMENT_DECLS = (
+    /* glsl */
+    `
+varying float vRdT;
+uniform float roofDepthMix;
+float cityRoofDepth() {
+  // Derivatives first, in uniform control flow. The surface gradient of t (camera-relative metres): 1 / slope length.
+  vec3 rdX = dFdx(vViewPosition), rdY = dFdy(vViewPosition);
+  float rdTx = dFdx(vRdT), rdTy = dFdy(vRdT);
+  vec3 rdN = cross(rdX, rdY);
+  float rdNN = dot(rdN, rdN);
+  vec3 rdG = (rdTx * cross(rdY, rdN) + rdTy * cross(rdN, rdX)) / max(rdNN, 1e-20);
+  float rdLen = 1.0 / max(length(rdG), 1e-4);
+  float rdE = vRdT * rdLen, rdFw = max(fwidth(rdE), 1e-4);
+  if (vRdT < -0.5) return 1.0;
+  float rdR = (1.0 - vRdT) * rdLen;
+  float rdLine = 1.0 - smoothstep(${f5(D.lineFullM)}, ${f5(D.lineGoneM)}, vFacDist);
+  float rdGain = 1.0 - smoothstep(${f5(D.gainFullM)}, ${f5(D.gainGoneM)}, vFacDist);
+  float rdGut = clamp((${f5(D.gutterM)} - rdE) / rdFw + 0.5, 0.0, 1.0) * clamp((${f5(D.gutterM)} / rdFw - ${f5(THIN_FADE_FROM_PX)}) / ${f5(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  float rdCap = clamp((${f5(D.ridgeM)} - rdR) / rdFw + 0.5, 0.0, 1.0) * clamp((${f5(D.ridgeM)} / rdFw - ${f5(THIN_FADE_FROM_PX)}) / ${f5(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  float rdK = (1.0 + (mix(${f5(D.gainEaves)}, ${f5(D.gainRidge)}, vRdT) - 1.0) * rdGain)
+    * (1.0 + ${f5(D.gutter - 1)} * rdGut * rdLine) * (1.0 + ${f5(D.ridge - 1)} * rdCap * rdLine);
+  return mix(1.0, pow(rdK, 2.2), roofDepthMix);
+}`
+  );
 
   // src/canalRecall/coveredPassage.ts
   var COVERED_BUILDING_OPACITY = 0.28;
@@ -14738,237 +15067,6 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   mk.g *= 1.0 - k;
 }`
   );
-
-  // src/canalRecall/look/maskPacking.ts
-  var accentGlsl = (m, c) => `(${m}.g + 1.0 - ${c}.a)`;
-
-  // src/canalRecall/roofTier.ts
-  var ROOF_TIER_MID_FADE_M = 15;
-  var ROOF_TIER_FAR_FADE_M = 40;
-  var CELL_MEAN_LOD_GLSL = "12.0";
-  var CELL_FOOT_V = 1 / 64;
-  var glsl = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
-  var ROOF_TIER_GLSL = (
-    /* glsl */
-    `
-uniform vec2 roofLayers;
-uniform vec3 roofTier;
-vec3 roofTierColour(vec3 fine, vec2 uv, float layer, float dist) {
-  if (roofLayers.x < 0.0 || layer < roofLayers.x - 0.5 || layer > roofLayers.y - 0.5) return fine;
-  float mid = smoothstep(roofTier.x - ${glsl(ROOF_TIER_MID_FADE_M)}, roofTier.x + ${glsl(ROOF_TIER_MID_FADE_M)}, dist);
-  if (mid <= 0.0) return fine;
-  float far = smoothstep(roofTier.y - ${glsl(ROOF_TIER_FAR_FADE_M)}, roofTier.y + ${glsl(ROOF_TIER_FAR_FADE_M)}, dist);
-  vec3 coarse = texture(cells, vec3(uv * roofTier.z, layer)).rgb;
-  vec3 flatMean = textureLod(cells, vec3(uv, layer), ${CELL_MEAN_LOD_GLSL}).rgb;
-  return mix(mix(fine, coarse, mid), flatMean, far);
-}
-// Below a wall's foot (lane F, feedback 787e77e4): the own ground drapes a foot down and its v follows (placement.ts
-// drapeRange), so a facade cell is read under v 0, where the repeating array would show the cell's top. A cell layer
-// (below the roofs) holds its bottom row there instead. No undraped wall, roof or extra has v under 0 on a cell layer
-// (scripts/check-wall-mesh-defects.ts), so nothing else moves; the plain repeat brick is lifted clear at mesh time.
-vec2 cellFootUv(vec2 uv, float layer) {
-  if (roofLayers.x >= 0.0 && layer < roofLayers.x - 0.5) uv.y = max(uv.y, ${glsl(CELL_FOOT_V)});
-  return uv;
-}`
-  );
-  var CELL_TAPS_GLSL = (
-    /* glsl */
-    `
-uniform vec4 cellTaps;
-uniform float cellTapsSdf;
-float cellTapW = 0.0;
-float cellTapsWeight(float rho) { return cellTaps.y > 1.5 && cellTaps.x >= 0.0 ? smoothstep(cellTaps.x, max(1.25 * cellTaps.x, cellTaps.x + 1e-3), rho) : 0.0; }
-void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
-  cc = vec4(0.0); mm = vec2(0.0);
-  float s = cellTaps.z;
-  if (cellTaps.y > 6.5) {
-    // 3 x 3 at -s, 0, s on both screen axes, tent weights 1/4 1/2 1/4.
-    vec2 gx = dx * cellTaps.w, gy = dy * cellTaps.w;
-    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-      float w = (i == 0 ? 0.5 : 0.25) * (j == 0 ? 0.5 : 0.25);
-      vec3 q = vec3(p.xy + (float(i) * s) * dx + (float(j) * s) * dy, p.z);
-      cc += w * textureGrad(cells, q, gx, gy); mm += w * textureGrad(masks, q, gx, gy).rg;
-    }
-  } else if (cellTaps.y > 3.5) {
-    // 2 x 2 at +-s/2 on both screen axes, equal weights (the tent of a two-tap row).
-    vec2 gx = dx * cellTaps.w, gy = dy * cellTaps.w;
-    for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) {
-      vec3 q = vec3(p.xy + ((float(i) - 0.5) * s) * dx + ((float(j) - 0.5) * s) * dy, p.z);
-      cc += 0.25 * textureGrad(cells, q, gx, gy); mm += 0.25 * textureGrad(masks, q, gx, gy).rg;
-    }
-  } else {
-    // 2 taps at +-s/2 along the longer screen derivative; only that axis's gradient is scaled.
-    bool alongX = dot(dx, dx) >= dot(dy, dy);
-    vec2 ax = alongX ? dx : dy;
-    vec2 gx = alongX ? dx * cellTaps.w : dx, gy = alongX ? dy : dy * cellTaps.w;
-    for (int i = 0; i < 2; i++) {
-      vec3 q = vec3(p.xy + ((float(i) - 0.5) * s) * ax, p.z);
-      cc += 0.5 * textureGrad(cells, q, gx, gy); mm += 0.5 * textureGrad(masks, q, gx, gy).rg;
-    }
-  }
-}`
-  );
-  var FAR_ROWS_DEFAULT = true;
-  var FAR_ROWS_TAPS = 8;
-  function farRowsEnabled() {
-    const g3 = globalThis;
-    let asked = g3.__canalRecallFarRows;
-    if (asked == null) {
-      try {
-        asked = typeof URLSearchParams === "function" ? new URLSearchParams(g3.location?.search ?? "").get("farRows") : null;
-      } catch {
-        asked = null;
-      }
-    }
-    if (asked === false || asked === "0" || asked === "false" || asked === "off") return false;
-    if (asked === true || asked === "1" || asked === "true" || asked === "on") return true;
-    return FAR_ROWS_DEFAULT;
-  }
-  var FAR_MEAN_GLSL = (
-    /* glsl */
-    `  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;`
-  );
-  var FAR_ROWS_PRE_GLSL = (
-    /* glsl */
-    `  float frTexels = float(textureSize(cells, 0).x);
-  float frLod = max(log2(frTexels / ${FAR_ROWS_TAPS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
-`
-  );
-  var FAR_ROWS_GLSL = (
-    /* glsl */
-    `  // Far rows (roofTier.ts farRowsEnabled): the cell averaged across u only, rows kept at the pixel's vertical footprint.
-  vec4 fc = vec4(0.0); vec2 fm = vec2(0.0);
-  for (int k = 0; k < ${FAR_ROWS_TAPS}; k++) {
-    vec3 q = vec3(p.x + float(k) * ${(1 / FAR_ROWS_TAPS).toFixed(4)}, p.y, p.z);
-    fc += textureLod(cells, q, frLod); fm += textureLod(masks, q, frLod).rg;
-  }
-  fc *= ${(1 / FAR_ROWS_TAPS).toFixed(4)}; fm *= ${(1 / FAR_ROWS_TAPS).toFixed(4)};`
-  );
-  function facadeTierGlsl(farRows = farRowsEnabled()) {
-    return (
-      /* glsl */
-      `${DEPTH_FADE_DETAIL_PARS}
-uniform vec2 cellTier;
-#ifdef CELL_TIER_PROBE
-// What the last cellTierSample saw (look/windowSdf.ts reads them: the ?cellDebug=rho view, the analytic windows' fade).
-float cellRho = 0.0; float cellFarTier = 0.0; float cellFar = 0.0;
-#endif
-#ifdef CELL_TIER_ANISO
-// The anisotropy-aware footprint (lane R3-D #233, off by default, ?cellTierAniso=1 adds the define): cellAniso is the anisotropy the
-// cells texture was given (look/texturePolicy.ts); <= 0 falls back to the major-axis rule in the same program (A/B).
-// cellAnisoRule = (flatten on the effective footprint 1/0, fade where the filter undersamples: 0 off, 1 on the |dFdx|/|dFdy|
-// axes, 2 on the footprint ellipse's axes; fade band from, to).
-uniform float cellAniso;
-uniform vec4 cellAnisoRule;
-#ifdef CELL_TIER_PROBE
-float cellRhoEff = 0.0; float cellUnder = 0.0; float cellFarFlat = 0.0; float cellFarUnder = 0.0;
-#endif
-#endif
-#ifdef CELL_LOD_BIAS
-// ?cellLodBias=<b> (lane R3-B #231, look/cellMips.ts): a mip bias on the facade cell sample, the cheap sharpness A/B.
-uniform float cellLodBias;
-#endif
-#ifdef CELL_TAPS
-${CELL_TAPS_GLSL}
-#endif
-#ifdef CRISP_LETTERS
-// ?crispLetters=1|2 (look/crispLetters.ts, note 8124834c): the lettering pages at their own 512 px; letterMap =
-// (logo layer, logo pages, type offset, type + chain pages). The layer is flat per triangle, so the branch is uniform.
-uniform sampler2DArray letterCells;
-uniform sampler2DArray letterMasks;
-uniform vec4 letterMap;
-#endif
-void cellTierSample(vec3 p, float dist, out vec3 c, out vec2 m) {
-#ifdef CELL_LOD_BIAS
-  vec4 cc = texture(cells, p, cellLodBias); vec2 mm = texture(masks, p, cellLodBias).rg;
-#else
-  vec4 cc = texture(cells, p); vec2 mm = texture(masks, p).rg;
-#endif
-#ifdef CRISP_LETTERS
-  {
-    float off = p.z - letterMap.x;
-    float page = off > -0.5 && off < letterMap.y - 0.5 ? off : (off > letterMap.z - 0.5 && off < letterMap.z + letterMap.w - 0.5 ? off - letterMap.z + letterMap.y : -1.0);
-    if (page > -0.5) { vec3 lq = vec3(p.xy, floor(page + 0.5)); cc = texture(letterCells, lq); mm = texture(letterMasks, lq).rg; }
-  }
-#endif
-  c = cc.rgb; m = vec2(mm.r, ${accentGlsl("mm", "cc")});
-  float far = 0.0;
-#ifdef CELL_TIER_PROBE
-  cellRho = max(length(dFdx(p.xy)), length(dFdy(p.xy))) * float(textureSize(cells, 0).x);
-#endif
-  if (cellTier.x >= 0.0) {
-#ifdef CELL_TIER_ANISO
-    // The footprint the anisotropic filter samples at (EXT_texture_filter_anisotropic: N = min(ceil(major / minor),
-    // aniso) probes at level log2(major / N)), i.e. max(minor, major / aniso): flatten on that, not on the major axis, so
-    // a grazing wall keeps the windows the filter can still draw. Where major / (aniso x max(minor, 1)) passes 1 the
-    // probes no longer cover the footprint along the wall (minification stops at level 0 across it) and the grid
-    // beats against the pixels: fade toward the mean there instead.
-    float texels = float(textureSize(cells, 0).x);
-    vec2 ja = dFdx(p.xy) * texels, jb = dFdy(p.xy) * texels;
-    float lx = length(ja), ly = length(jb);
-    float major = max(lx, ly), minor = min(lx, ly);
-    float rhoEff = cellAniso > 0.0 && cellAnisoRule.x > 0.5 ? max(minor, major / cellAniso) : major;
-    float under = 0.0;
-    if (cellAniso > 0.0) {
-      if (cellAnisoRule.y > 1.5) {
-        // The footprint ellipse's own axes (the singular values of the uv Jacobian): on a wall receding diagonally
-        // across the screen both derivatives are long and min(|dFdx|, |dFdy|) hides how thin the footprint is.
-        float tr = dot(ja, ja) + dot(jb, jb), det = abs(ja.x * jb.y - ja.y * jb.x);
-        float s1 = sqrt(0.5 * (tr + sqrt(max(tr * tr - 4.0 * det * det, 0.0))));
-        under = s1 / (cellAniso * max(det / max(s1, 1e-6), 1.0));
-      } else under = major / (cellAniso * max(minor, 1.0));
-    }
-    float farFlat = smoothstep(cellTier.x, cellTier.y, rhoEff);
-    float farUnder = cellAniso > 0.0 && cellAnisoRule.y > 0.5 ? smoothstep(cellAnisoRule.z, cellAnisoRule.w, under) : 0.0;
-    far = max(farFlat, farUnder);
-#ifdef CELL_TIER_PROBE
-    cellRhoEff = rhoEff; cellUnder = under; cellFarFlat = farFlat; cellFarUnder = farUnder;
-#endif
-#else
-    float rho = max(length(dFdx(p.xy)), length(dFdy(p.xy))) * float(textureSize(cells, 0).x);
-    far = smoothstep(cellTier.x, cellTier.y, rho);
-#endif
-  }
-#ifdef CELL_TIER_PROBE
-  cellFarTier = far;
-#endif
-#if defined( USE_FOG ) && ! defined( DEPTH_FADE_LIMIT_ONLY )
-#if defined( FAR_WINDOWS ) && ! defined( CITY_WINDOW_SDF )
-  // ?farWindows with painted windows only (?windowSdf=0): the cell keeps its windows until
-  // the screen-footprint tier flattens them; faces with no UV footprint (far prisms, UV 0) still take the depth fade.
-  float farWinUv = max(length(dFdx(p.xy)), length(dFdy(p.xy)));
-  if (farWinUv <= 0.0) far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
-#else
-  far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
-#endif
-#endif
-#ifdef CELL_TIER_PROBE
-  cellFar = far;
-#if defined( FAR_WINDOWS ) && defined( CITY_WINDOW_SDF )
-  // ?farWindows (look/windowSdf.ts farWindowsEnabled): the analytic windows, which read cellFar, leave with the screen
-  // footprint tier only, not with the depth fade's detail blend; faces with no UV footprint (far prisms) keep it.
-  if (cellRho > 0.0) cellFar = cellFarTier;
-#endif
-#endif
-#ifdef CELL_TAPS
-  // The footprint prefilter (lane R4-D #246): above the threshold the one sample becomes several over the pixel (skipped
-  // where the tier or the depth fade has made the texel wholly the mean colour).
-  if (far < 1.0) {
-    vec2 tdx = dFdx(p.xy), tdy = dFdy(p.xy);
-    cellTapW = cellTapsWeight(max(length(tdx), length(tdy)) * float(textureSize(cells, 0).x));
-    if (cellTapW > 0.0) {
-      vec4 tc; vec2 tm; cellTapsSample(p, tdx, tdy, tc, tm);
-      c = mix(c, tc.rgb, cellTapW); m = mix(m, vec2(tm.r, ${accentGlsl("tm", "tc")}), cellTapW);
-    }
-  }
-#endif
-${farRows ? FAR_ROWS_PRE_GLSL : ""}  if (far <= 0.0) return;
-${farRows ? FAR_ROWS_GLSL : FAR_MEAN_GLSL}
-  c = mix(c, fc.rgb, far); m = mix(m, vec2(fm.r, ${accentGlsl("fm", "fc")}), far);
-}`
-    );
-  }
-  var FACADE_TIER_GLSL = facadeTierGlsl();
 
   // src/canalRecall/look/facadeShader.ts
   var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
@@ -15307,19 +15405,19 @@ vec3 facadeRecordColour(out vec2 m) {
   };
   var bandWidth = (roughness) => 0.03 + 0.5 * roughness;
   var glintExponent = (roughness) => 2 / Math.max(roughness * roughness, 1e-3);
-  var f5 = (x) => Number.isInteger(x) ? x.toFixed(1) : String(+x.toFixed(6));
-  var v33 = (c) => `vec3(${c.map(f5).join(", ")})`;
+  var f6 = (x) => Number.isInteger(x) ? x.toFixed(1) : String(+x.toFixed(6));
+  var v33 = (c) => `vec3(${c.map(f6).join(", ")})`;
   var GLASS_ENV_GLSL = (
     /* glsl */
     `vec3 cityGlassEnv(vec3 r) {
-  float w = ${f5(bandWidth(GLASS_REFLECT.roughness))};
-  float up = smoothstep(${f5(GLASS_REFLECT.skyline)}, 1.0, r.z);
-  float skyK = smoothstep(${f5(GLASS_REFLECT.skyline)} - w, ${f5(GLASS_REFLECT.skyline)} + w, r.z);
-  float lowK = smoothstep(${f5(GLASS_REFLECT.street)} - w, ${f5(GLASS_REFLECT.skyline)}, r.z);
+  float w = ${f6(bandWidth(GLASS_REFLECT.roughness))};
+  float up = smoothstep(${f6(GLASS_REFLECT.skyline)}, 1.0, r.z);
+  float skyK = smoothstep(${f6(GLASS_REFLECT.skyline)} - w, ${f6(GLASS_REFLECT.skyline)} + w, r.z);
+  float lowK = smoothstep(${f6(GLASS_REFLECT.street)} - w, ${f6(GLASS_REFLECT.skyline)}, r.z);
   float ck = 3.0 / (max(r.z, 0.0) + 0.3);
   vec2 cp = r.xy * ck;
   float cc = smoothstep(0.45, 0.85, 0.5 + 0.25 * (sin(cp.x * 1.7 + sin(cp.y * 2.3)) + sin(cp.y * 1.3 + sin(cp.x * 2.9 + 1.0))));
-  vec3 s = mix(mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, up), ${v33(GLASS_ENV_LINEAR.cloud)}, ${f5(GLASS_REFLECT.clouds)} * (skyK > 0.0 ? cc : 0.0));
+  vec3 s = mix(mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, up), ${v33(GLASS_ENV_LINEAR.cloud)}, ${f6(GLASS_REFLECT.clouds)} * (skyK > 0.0 ? cc : 0.0));
   vec3 b = mix(${v33(GLASS_ENV_LINEAR.street)}, ${v33(GLASS_ENV_LINEAR.facades)}, lowK);
   return mix(b, s, skyK);
 }`
@@ -15332,10 +15430,10 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   float nv = clamp(dot(n, v), 0.0, 1.0);
   vec3 r = 2.0 * nv * n - v;
   vec3 sunDir = ${v33(SUN_DIRECTION)};
-  float glint = dot(n, sunDir) > 0.0 ? ${f5(GLASS_REFLECT.glintPeak)} * pow(max(dot(r, sunDir), 0.0), ${f5(glintExponent(GLASS_REFLECT.roughness))}) : 0.0;
-  vec3 f0 = mix(vec3(${f5(GLASS_REFLECT.f0)}), albedo, ${f5(GLASS_REFLECT.metalness)});
-  vec3 F = f0 + (max(vec3(${f5(1 - GLASS_REFLECT.roughness)}), f0) - f0) * pow(1.0 - nv, 5.0);
-  keep = (1.0 - F) * ${f5(1 - GLASS_REFLECT.metalness)};
+  float glint = dot(n, sunDir) > 0.0 ? ${f6(GLASS_REFLECT.glintPeak)} * pow(max(dot(r, sunDir), 0.0), ${f6(glintExponent(GLASS_REFLECT.roughness))}) : 0.0;
+  vec3 f0 = mix(vec3(${f6(GLASS_REFLECT.f0)}), albedo, ${f6(GLASS_REFLECT.metalness)});
+  vec3 F = f0 + (max(vec3(${f6(1 - GLASS_REFLECT.roughness)}), f0) - f0) * pow(1.0 - nv, 5.0);
+  keep = (1.0 - F) * ${f6(1 - GLASS_REFLECT.metalness)};
   return F * (cityGlassEnv(r) + glint * ${v33(GLASS_ENV_LINEAR.sun)});
 }`
   );
@@ -15439,58 +15537,58 @@ float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.7
 vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float paneM, " : ""}vec4 qa, float px, float ground, float muntin) {${coherent ? `
   // Coherent glass: the pane's tilt and room from its own hash (cityW), everything else from its house's, or its own on a depart share.
   float cityW = hash;
-  hash = fract(cityW * 41.7) < ${f5(P2.depart)} ? cityW : house;` : ""}
+  hash = fract(cityW * 41.7) < ${f6(P2.depart)} ? cityW : house;` : ""}
   vec2 cityT = normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0));
-  n = normalize(n + vec3(${f5(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 13.7) - 1.0) * cityT, ${f5(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 29.3) - 1.0)));
+  n = normalize(n + vec3(${f6(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 13.7) - 1.0) * cityT, ${f6(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 29.3) - 1.0)));
   float nv = clamp(dot(n, v), 0.0, 1.0);
-  float F = min((${f5(P2.f0)} + ${f5(1 - P2.f0)} * pow(1.0 - nv, 5.0)) * ${f5(P2.gain)}, 1.0);
-  vec3 r = 2.0 * nv * n - v - vec3(0.0, 0.0, ${f5(P2.lift)} + ${f5(P2.liftJitter)} * (2.0 * fract(hash * 11.3) - 1.0));
-  float bay = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(atan(r.y, r.x) * ${f5(P2.rowFreq)} + hash * 6.2831853));
-  vec3 rowC = ${v33(linHex(P2.rowTone))} * (${f5(P2.rowLo)} + ${f5(P2.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f5(P2.rowStorey)} + hash * 17.0));
-  vec3 env = mix(rowC, mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f5(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f5(SKY0)})), smoothstep(-${f5(P2.skyBlend)}, ${f5(P2.skyBlend)}, r.z)) * (1.0 + ${f5(P2.ramp)} * qa.y);
-  float s = fract(hash * 3.71), cs = mix(${f5(P2.coveredUpper)}, ${f5(P2.coveredGround)}, ground);
+  float F = min((${f6(P2.f0)} + ${f6(1 - P2.f0)} * pow(1.0 - nv, 5.0)) * ${f6(P2.gain)}, 1.0);
+  vec3 r = 2.0 * nv * n - v - vec3(0.0, 0.0, ${f6(P2.lift)} + ${f6(P2.liftJitter)} * (2.0 * fract(hash * 11.3) - 1.0));
+  float bay = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(atan(r.y, r.x) * ${f6(P2.rowFreq)} + hash * 6.2831853));
+  vec3 rowC = ${v33(linHex(P2.rowTone))} * (${f6(P2.rowLo)} + ${f6(P2.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f6(P2.rowStorey)} + hash * 17.0));
+  vec3 env = mix(rowC, mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f6(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f6(SKY0)})), smoothstep(-${f6(P2.skyBlend)}, ${f6(P2.skyBlend)}, r.z)) * (1.0 + ${f6(P2.ramp)} * qa.y);
+  float s = fract(hash * 3.71), cs = mix(${f6(P2.coveredUpper)}, ${f6(P2.coveredGround)}, ground);
   float darkFloor = ${hasDepth ? "0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))" : "0.0"};
-  float R = s >= cs && s < cs + ${f5(P2.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f5(P2.reflMin)} + ${f5(P2.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
-  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f5(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
+  float R = s >= cs && s < cs + ${f6(P2.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f6(P2.reflMin)} + ${f6(P2.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
+  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f6(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
   vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
   vec3 cityB3 = normalize(cross(n, cityT3));
   float gvX = -dot(v, cityT3), gvY = -dot(v, cityB3), gvZ = max(nv, 0.08);
   bool hasPane = paneM > 0.01;
   if (hasPane) {
-    float rOx = ${f5(P2.roomShift)} * (2.0 * fract(cityW * 37.9) - 1.0);
-    float rOy = ${f5(0.6 * P2.roomShift)} * (2.0 * fract(cityW * 47.3) - 1.0);
-    vec2 cq = clamp((qa.xy + vec2(rOx, rOy)) / vec2(${f5(1 + P2.roomShift)}, ${f5(1 + 0.6 * P2.roomShift)}), vec2(-0.998), vec2(0.998));
-    float tz = ${f5(P2.roomDepth)} / gvZ;
+    float rOx = ${f6(P2.roomShift)} * (2.0 * fract(cityW * 37.9) - 1.0);
+    float rOy = ${f6(0.6 * P2.roomShift)} * (2.0 * fract(cityW * 47.3) - 1.0);
+    vec2 cq = clamp((qa.xy + vec2(rOx, rOy)) / vec2(${f6(1 + P2.roomShift)}, ${f6(1 + 0.6 * P2.roomShift)}), vec2(-0.998), vec2(0.998));
+    float tz = ${f6(P2.roomDepth)} / gvZ;
     float tx = gvX > 1e-4 ? (1.0 - cq.x) / gvX : (gvX < -1e-4 ? (-1.0 - cq.x) / gvX : 1e5);
     float ty = gvY > 1e-4 ? (1.0 - cq.y) / gvY : (gvY < -1e-4 ? (-1.0 - cq.y) / gvY : 1e5);
     float tHit = min(tz, min(tx, ty));
     vec3 hp = vec3(cq.x + gvX * tHit, cq.y + gvY * tHit, gvZ * tHit);
-    float df = clamp(hp.z / ${f5(P2.roomDepth)}, 0.0, 1.0);
+    float df = clamp(hp.z / ${f6(P2.roomDepth)}, 0.0, 1.0);
     float rGain = 1.0;
     vec3 rWarm = vec3(0.0);
-    bool hasLamp = ${f5(P2.lampWarmth)} > 0.0 && fract(cityW * 53.1) < 0.35;
+    bool hasLamp = ${f6(P2.lampWarmth)} > 0.0 && fract(cityW * 53.1) < 0.35;
     float lampX = 0.28 * (2.0 * fract(cityW * 19.7) - 1.0);
     if (tHit == tz) {
       rGain = 0.70 + 0.28 * (1.0 - smoothstep(0.45, 1.0, max(abs(hp.x), abs(hp.y))));
-      if (hasLamp) rWarm = vec3(1.5, 1.12, 0.72) * (${f5(P2.lampWarmth * 0.75)} * (1.0 - smoothstep(0.05, 0.70, length(hp.xy - vec2(lampX, 0.12)))));
+      if (hasLamp) rWarm = vec3(1.5, 1.12, 0.72) * (${f6(P2.lampWarmth * 0.75)} * (1.0 - smoothstep(0.05, 0.70, length(hp.xy - vec2(lampX, 0.12)))));
     } else if (tHit == tx) {
       rGain = 1.15 - 0.43 * df;
     } else if (gvY > 0.0) {
       rGain = 1.28 - 0.43 * df;
-      if (hasLamp) rWarm = vec3(1.6, 1.25, 0.80) * (${f5(P2.lampWarmth)} * (1.0 - smoothstep(0.04, 0.40, length(vec2(hp.x - lampX, df - 0.55)))));
+      if (hasLamp) rWarm = vec3(1.6, 1.25, 0.80) * (${f6(P2.lampWarmth)} * (1.0 - smoothstep(0.04, 0.40, length(vec2(hp.x - lampX, df - 0.55)))));
     } else {
       rGain = 0.85 - 0.30 * df;
     }
     roomC = roomC * rGain + rWarm * 0.14;
   }` : ""}
   vec3 o = mix(roomC, env, R);
-  if (s < cs${coherent ? ` && paneM <= ${f5(P2.coverMaxM)}` : ""}) {
-    float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f5(P2.fadePx[0])}, ${f5(P2.fadePx[1])}, px);
+  if (s < cs${coherent ? ` && paneM <= ${f6(P2.coverMaxM)}` : ""}) {
+    float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f6(P2.fadePx[0])}, ${f6(P2.fadePx[1])}, px);
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
-    vec2 kinds = muntin > 0.5 ? vec2(${f5(P2.kindsMuntin[0])}, ${f5(P2.kindsMuntin[1])}) : vec2(${f5(P2.kindsPlain[0])}, ${f5(P2.kindsPlain[1])});${hasDepth ? `
-    bool isVenetian = k < kinds.x && ${f5(P2.venetianShare)} > 0.0 && fract(hash * 31.7) < ${f5(P2.venetianShare)};
+    vec2 kinds = muntin > 0.5 ? vec2(${f6(P2.kindsMuntin[0])}, ${f6(P2.kindsMuntin[1])}) : vec2(${f6(P2.kindsPlain[0])}, ${f6(P2.kindsPlain[1])});${hasDepth ? `
+    bool isVenetian = k < kinds.x && ${f6(P2.venetianShare)} > 0.0 && fract(hash * 31.7) < ${f6(P2.venetianShare)};
     float dScale = k >= kinds.x && k < kinds.y ? 0.7 : (isVenetian ? 0.9 : (k < kinds.x ? 1.0 : 1.25));
-    float covD = hasPane ? ${f5(P2.coverParallax)} * dScale : 0.0;
+    float covD = hasPane ? ${f6(P2.coverParallax)} * dScale : 0.0;
     vec2 covQ = qa.xy + vec2(gvX, gvY) * (covD / gvZ);
     float covXm = qa.z + (gvX / gvZ) * (covD * 0.5 * paneM);
     float revealAo = hasPane ? (1.0 - 0.14 * smoothstep(0.84, 1.0, abs(covQ.x))) * (1.0 - 0.16 * smoothstep(0.84, 1.0, covQ.y)) : 1.0;
@@ -15498,7 +15596,7 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float 
     bool isVenetian = false;
     vec2 covQ = qa.xy; float covXm = qa.z; float revealAo = 1.0;`}
     if (k >= kinds.x && k < kinds.y) {
-      o = mix(o, ${v33(linHex(P2.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f5(P2.netCover)});
+      o = mix(o, ${v33(linHex(P2.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f6(P2.netCover)});
     } else if (isVenetian) {
       float hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
@@ -15508,19 +15606,19 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float 
       float slatPhase = fract(covQ.y * slatFreq * 0.5 + hash * 7.1);
       float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
       float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);
-      float shadow = 1.0 - ${f5(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
+      float shadow = 1.0 - ${f6(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
       o = mix(o * shadow, ${v33(linHex(P2.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
       float hem = e < 0.2 ? -1.2 : -0.6 + 1.3 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
-      float bar = 1.0 - ${f5(P2.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
-      float shadow = 1.0 - ${f5(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
+      float bar = 1.0 - ${f6(P2.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
+      float shadow = 1.0 - ${f6(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
       o = mix(o * shadow, ${v33(linHex(P2.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
     } else {
       float cover = (fract(hash * 19.3) < 0.5 ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
-      float pitch = ${f5(P2.foldPitch[0])} + ${f5(P2.foldPitch[1] - P2.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
-      float fold = 1.0 + (${f5(P2.foldDepth[0])} + ${f5(P2.foldDepth[1] - P2.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
-      o = mix(o, ${v33(linHex(P2.curtain))} * fold * (1.0 - ${f5(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
+      float pitch = ${f6(P2.foldPitch[0])} + ${f6(P2.foldPitch[1] - P2.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
+      float fold = 1.0 + (${f6(P2.foldDepth[0])} + ${f6(P2.foldDepth[1] - P2.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
+      o = mix(o, ${v33(linHex(P2.curtain))} * fold * (1.0 - ${f6(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
     }${hasDepth ? `
     }` : ""}
   }
@@ -16218,6 +16316,177 @@ ${HIGHLIGHT_GLSL}`
 
   // src/canalRecall/shopProps/archetypes/toTris.ts
   var TAU2 = Math.PI * 2;
+
+  // src/canalRecall/retailChains.gen.ts
+  var RETAIL_CHAINS_GEN = { "primera": { "name": "Primera", "word": "Primera", "wikidata": "Q2176149", "names": ["Primera"], "template": "tobacco", "fascia": "#1e3c96", "letters": "#ffffff", "pois": 31 }, "new-york-pizza": { "name": "New York Pizza", "word": "New York Pizza", "wikidata": "Q2639128", "names": ["New York Pizza"], "template": "fastFood", "fascia": "#1c2533", "letters": "#ffffff", "pois": 26 }, "starbucks": { "name": "Starbucks", "word": "Starbucks", "wikidata": "Q37158", "names": ["Starbucks"], "template": "cafe", "fascia": "#1e3932", "letters": "#ffffff", "pois": 21 }, "lidl": { "name": "Lidl", "word": "Lidl", "wikidata": "Q151954", "names": ["Lidl"], "template": "supermarket", "fascia": "#0050aa", "letters": "#fff000", "pois": 19 }, "holland-and-barrett": { "name": "Holland & Barrett", "word": "Holland & Barrett", "wikidata": "Q5880870", "names": ["Holland & Barrett"], "template": "chemist", "fascia": "#ffffff", "letters": "#005040", "pois": 19 }, "vomar": { "name": "Vomar", "word": "Vomar", "wikidata": "Q3202837", "names": ["Vomar"], "template": "supermarket", "fascia": "#d9262e", "letters": "#ffffff", "pois": 18 }, "pearle": { "name": "Pearle", "word": "Pearle", "wikidata": "Q2231148", "names": ["Pearle"], "template": "optician", "fascia": "#00957f", "letters": "#ffffff", "pois": 18 }, "coffee-company": { "name": "Coffee Company", "word": "Coffee Company", "wikidata": "Q108927063", "names": ["Coffee Company"], "template": "cafe", "fascia": "#3b2e29", "letters": "#ffffff", "pois": 18 }, "bagels-and-beans": { "name": "Bagels & Beans", "word": "Bagels & Beans", "wikidata": "Q13433690", "names": ["Bagels & Beans"], "template": "cafe", "fascia": "#3a3836", "letters": "#efe6cf", "pois": 18 }, "ijscuypje": { "name": "IJscuypje", "word": "IJscuypje", "wikidata": "Q121742244", "names": ["IJscuypje"], "template": "gelato", "fascia": "#ffffff", "letters": "#002060", "pois": 18 }, "zeeman": { "name": "Zeeman", "word": "Zeeman", "wikidata": "Q184399", "names": ["Zeeman"], "template": "clothes", "fascia": "#f4c818", "letters": "#1246a8", "pois": 17 }, "domino-s": { "name": "Domino's", "word": "Domino's", "wikidata": "Q839466", "names": ["Domino's"], "template": "fastFood", "fascia": "#25282b", "letters": "#ffffff", "pois": 17 }, "benu": { "name": "Benu", "word": "Benu", "wikidata": "Q62562792", "names": ["Benu", "BENU"], "template": "apotheek", "fascia": "#ffffff", "letters": "#103070", "pois": 15 }, "subway": { "name": "Subway", "word": "Subway", "wikidata": "Q244457", "names": ["Subway"], "template": "fastFood", "fascia": "#1d4d2e", "letters": "#ffffff", "pois": 14 }, "rituals": { "name": "Rituals", "word": "Rituals", "wikidata": "Q62874140", "names": ["Rituals"], "template": "cosmetics", "fascia": "#1d1d1b", "letters": "#000000", "pois": 12 }, "het-zwarte-fietsenplan": { "name": "Het Zwarte Fietsenplan", "word": "Het Zwarte Fietsenplan", "names": ["Het Zwarte Fietsenplan", "Het zwarte fietsenplan"], "template": "bike", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 12 }, "douglas": { "name": "Douglas", "word": "Douglas", "wikidata": "Q2052213", "names": ["Douglas"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 11 }, "cigo": { "name": "Cigo", "word": "Cigo", "wikidata": "Q62391977", "names": ["Cigo"], "template": "tobacco", "fascia": "#1d1d1b", "letters": "#e2001a", "pois": 11 }, "odido": { "name": "Odido", "word": "Odido", "wikidata": "Q28406140", "names": ["Odido"], "template": "telecom", "fascia": "#45484c", "letters": "#ffffff", "pois": 11 }, "de-pizzabakkers": { "name": "De Pizzabakkers", "word": "De Pizzabakkers", "wikidata": "Q124218622", "names": ["De Pizzabakkers", "De Pizzabakkers To Go"], "template": "restaurant", "fascia": "#5d5a55", "letters": "#ffffff", "pois": 11 }, "bbrood": { "name": "BBrood", "word": "BBrood", "names": ["BBrood", "BBrood!", "Bbrood"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#cc5a39", "pois": 11 }, "alexanderhoeve": { "name": "Alexanderhoeve", "word": "Alexanderhoeve", "wikidata": "Q136252218", "names": ["Alexanderhoeve"], "template": "cheese", "fascia": "#2f4f38", "letters": "#ffffff", "pois": 11 }, "burger-king": { "name": "Burger King", "word": "Burger King", "wikidata": "Q177054", "names": ["Burger King"], "template": "fastFood", "fascia": "#4a4e54", "letters": "#ffffff", "pois": 10 }, "hans-anders": { "name": "Hans Anders", "word": "Hans Anders", "wikidata": "Q1884976", "names": ["Hans Anders"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 10 }, "ekoplaza": { "name": "Ekoplaza", "word": "Ekoplaza", "wikidata": "Q47017915", "names": ["Ekoplaza"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 10 }, "jamin": { "name": "Jamin", "word": "Jamin", "wikidata": "Q2291848", "names": ["Jamin"], "template": "nuts", "fascia": "#ffffff", "letters": "#f02080", "pois": 10 }, "hunkemoller": { "name": "Hunkem\xF6ller", "word": "Hunkem\xF6ller", "wikidata": "Q2604175", "names": ["Hunkem\xF6ller"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#000000", "goods": "lingerie", "pois": 10 }, "praxis": { "name": "Praxis", "word": "Praxis", "wikidata": "Q2741995", "names": ["Praxis"], "template": "variety", "fascia": "#3a3e42", "letters": "#f4c818", "pois": 9 }, "spar-city": { "name": "SPAR city", "word": "SPAR city", "wikidata": "Q124630664", "names": ["SPAR city"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e00030", "pois": 9 }, "kfc": { "name": "KFC", "word": "KFC", "wikidata": "Q524757", "names": ["KFC"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#201020", "pois": 9 }, "specsavers": { "name": "Specsavers", "word": "Specsavers", "wikidata": "Q2000610", "names": ["Specsavers"], "template": "optician", "fascia": "#18995d", "letters": "#ffffff", "pois": 9 }, "pizza-beppe": { "name": "Pizza Beppe", "word": "Pizza Beppe", "wikidata": "Q138975625", "names": ["Pizza Beppe"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 9 }, "nelson-schoenen": { "name": "Nelson Schoenen", "word": "Nelson Schoenen", "wikidata": "Q114905305", "names": ["Nelson Schoenen", "Nelson"], "template": "shoes", "fascia": "#ffffff", "letters": "#000000", "pois": 9 }, "aldi": { "name": "ALDI", "word": "ALDI", "wikidata": "Q41171373", "names": ["ALDI"], "template": "supermarket", "fascia": "#00005f", "letters": "#1d6fb8", "pois": 8 }, "joe-and-the-juice": { "name": "Joe & The Juice", "word": "Joe & The Juice", "wikidata": "Q26221514", "names": ["Joe & The Juice"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 8 }, "vanharen": { "name": "vanHaren", "word": "vanHaren", "wikidata": "Q62390668", "names": ["vanHaren"], "template": "shoes", "fascia": "#ffffff", "letters": "#ffa915", "pois": 8 }, "gwk-travelex": { "name": "GWK Travelex", "word": "GWK Travelex", "wikidata": "Q2337964", "names": ["GWK Travelex", "GWK travelex"], "template": "exchange", "fascia": "#ffffff", "letters": "#103090", "pois": 8 }, "h-and-m": { "name": "H&M", "word": "H&M", "wikidata": "Q188326", "names": ["H&M"], "template": "clothes", "fascia": "#ffffff", "letters": "#c00010", "pois": 8 }, "eye-wish": { "name": "Eye Wish", "word": "Eye Wish", "wikidata": "Q62391641", "names": ["Eye Wish"], "template": "optician", "fascia": "#1d1d1b", "letters": "#f0d000", "pois": 8 }, "grapedistrict": { "name": "Grapedistrict", "word": "Grapedistrict", "wikidata": "Q140023063", "names": ["Grapedistrict"], "template": "liquor", "fascia": "#56636b", "letters": "#f4d428", "pois": 8 }, "wakuli": { "name": "Wakuli", "word": "Wakuli", "names": ["Wakuli"], "template": "cafe", "fascia": "#f5e938", "letters": "#0062ff", "pois": 8 }, "sissy-boy": { "name": "Sissy-Boy", "word": "Sissy-Boy", "wikidata": "Q17125357", "names": ["Sissy-Boy"], "template": "clothes", "fascia": "#ffffff", "letters": "#201020", "pois": 8 }, "kpn": { "name": "KPN", "word": "KPN", "wikidata": "Q338633", "names": ["KPN"], "template": "telecom", "fascia": "#ffffff", "letters": "#00b140", "pois": 8 }, "service-apotheek": { "name": "Service Apotheek", "word": "Service Apotheek", "wikidata": "Q124129179", "names": ["Service Apotheek"], "template": "apotheek", "fascia": "#fcfeff", "letters": "#002050", "pois": 8 }, "pauw": { "name": "Pauw", "word": "Pauw", "wikidata": "Q140812029", "names": ["Pauw"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 8 }, "de-lekkere-dingen-bakker": { "name": "De Lekkere Dingen Bakker", "word": "De Lekkere Dingen Bakker", "wikidata": "Q136440521", "names": ["De Lekkere Dingen Bakker"], "template": "bakery", "fascia": "#ffffff", "letters": "#b00030", "pois": 8 }, "the-breakfast-club": { "name": "The Breakfast Club", "word": "The Breakfast Club", "wikidata": "Q138774027", "names": ["The Breakfast Club"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 7 }, "gamma": { "name": "Gamma", "word": "Gamma", "wikidata": "Q2294120", "names": ["Gamma"], "template": "variety", "fascia": "#003878", "letters": "#ffffff", "pois": 7 }, "pets-place": { "name": "Pets Place", "word": "Pets Place", "wikidata": "Q116951772", "names": ["Pets Place"], "template": "variety", "fascia": "#e2001a", "letters": "#ffffff", "pois": 7 }, "loetje": { "name": "Loetje", "word": "Loetje", "wikidata": "Q60729740", "names": ["Loetje"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "frame": "#80564a", "awning": "#6a605a", "pois": 7 }, "jysk": { "name": "JYSK", "word": "JYSK", "wikidata": "Q138913", "names": ["JYSK"], "template": "variety", "fascia": "#034694", "letters": "#ffffff", "pois": 7 }, "bloem": { "name": "Bloem", "word": "Bloem", "wikidata": "Q130461714", "names": ["Bloem", "BLOEM!"], "template": "florist", "fascia": "#ffffff", "letters": "#000000", "pois": 7 }, "vitaminstore": { "name": "Vitaminstore", "word": "Vitaminstore", "wikidata": "Q123535847", "names": ["Vitaminstore"], "template": "chemist", "fascia": "#ffffff", "letters": "#204050", "pois": 7 }, "salsa-shop": { "name": "Salsa Shop", "word": "Salsa Shop", "names": ["Salsa Shop", "Salsa shop"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e03020", "pois": 7 }, "cafecito": { "name": "Cafecito", "word": "Cafecito", "names": ["Cafecito"], "template": "cafe", "fascia": "#5a645a", "letters": "#ffffff", "pois": 7 }, "the-bulldog": { "name": "The Bulldog", "word": "The Bulldog", "wikidata": "Q2466162", "names": ["The Bulldog"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#f4ab37", "pois": 7 }, "vodafone": { "name": "Vodafone", "word": "Vodafone", "wikidata": "Q122141", "names": ["Vodafone"], "template": "telecom", "fascia": "#ffffff", "letters": "#e01020", "pois": 7 }, "xenos": { "name": "Xenos", "word": "Xenos", "wikidata": "Q16547960", "names": ["Xenos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00060", "pois": 7 }, "simon-levelt": { "name": "Simon L\xE9velt", "word": "Simon L\xE9velt", "wikidata": "Q2220070", "names": ["Simon L\xE9velt"], "template": "cafe", "fascia": "#ffffff", "letters": "#203030", "pois": 7 }, "ici-paris-xl": { "name": "ICI PARIS XL", "word": "ICI PARIS XL", "wikidata": "Q769749", "names": ["ICI PARIS XL"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#e00080", "pois": 7 }, "trekpleister": { "name": "Trekpleister", "word": "Trekpleister", "wikidata": "Q2551576", "names": ["Trekpleister"], "template": "chemist", "fascia": "#ffffff", "letters": "#3070b0", "pois": 7 }, "dunkin": { "name": "Dunkin'", "word": "Dunkin'", "wikidata": "Q847743", "names": ["Dunkin'"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#ff671f", "pois": 6 }, "c-and-a": { "name": "C&A", "word": "C&A", "wikidata": "Q701338", "names": ["C&A"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "beter-bed": { "name": "Beter Bed", "word": "Beter Bed", "wikidata": "Q831076", "names": ["Beter Bed"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "leen-bakker": { "name": "Leen Bakker", "word": "Leen Bakker", "wikidata": "Q3333662", "names": ["Leen Bakker"], "template": "variety", "fascia": "#d0007e", "letters": "#ffffff", "pois": 6 }, "america-today": { "name": "America Today", "word": "America Today", "wikidata": "Q97011125", "names": ["America Today"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "ekoplaza-foodmarqt": { "name": "Ekoplaza Foodmarqt", "word": "Ekoplaza Foodmarqt", "wikidata": "Q140024015", "names": ["Ekoplaza Foodmarqt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 6 }, "beter-horen": { "name": "Beter Horen", "word": "Beter Horen", "wikidata": "Q98282942", "names": ["Beter Horen"], "template": "optician", "fascia": "#ffffff", "letters": "#c00030", "pois": 6 }, "ace-and-tate": { "name": "Ace & Tate", "word": "Ace & Tate", "wikidata": "Q110516413", "names": ["Ace & Tate", "Ace & tate"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "hizi-hair": { "name": "Hizi Hair", "word": "Hizi Hair", "wikidata": "Q122903761", "names": ["Hizi Hair"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "taco-mundo": { "name": "Taco Mundo", "word": "Taco Mundo", "wikidata": "Q108923671", "names": ["Taco Mundo"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e01020", "pois": 6 }, "kwalitaria": { "name": "Kwalitaria", "word": "Kwalitaria", "wikidata": "Q108923597", "names": ["Kwalitaria"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d01000", "pois": 6 }, "manfield": { "name": "Manfield", "word": "Manfield", "wikidata": "Q58328872", "names": ["Manfield"], "template": "shoes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "intertoys": { "name": "Intertoys", "word": "Intertoys", "wikidata": "Q1891407", "names": ["Intertoys"], "template": "variety", "fascia": "#4a5553", "letters": "#000000", "pois": 6 }, "henri-willig": { "name": "Henri Willig", "word": "Henri Willig", "names": ["Henri Willig"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "da": { "name": "DA", "word": "DA", "wikidata": "Q4899756", "names": ["DA"], "template": "chemist", "fascia": "#ffffff", "letters": "#e00070", "pois": 6 }, "grandoptical": { "name": "GrandOptical", "word": "GrandOptical", "wikidata": "Q3113677", "names": ["GrandOptical"], "template": "optician", "fascia": "#ffffff", "letters": "#100010", "pois": 6 }, "wibra": { "name": "Wibra", "word": "Wibra", "wikidata": "Q943405", "names": ["Wibra"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#f0e000", "pois": 6 }, "spar-express": { "name": "SPAR express", "word": "SPAR express", "wikidata": "Q12321004", "names": ["SPAR express"], "template": "supermarket", "fascia": "#fbf4f4", "letters": "#e00010", "pois": 6 }, "odin": { "name": "Odin", "word": "Odin", "wikidata": "Q114839627", "names": ["Odin"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "wok-to-walk": { "name": "Wok to Walk", "word": "Wok to Walk", "wikidata": "Q4020634", "names": ["Wok to Walk"], "template": "fastFood", "fascia": "#ffffff", "letters": "#f04010", "pois": 5 }, "dekamarkt": { "name": "DekaMarkt", "word": "DekaMarkt", "wikidata": "Q2489350", "names": ["DekaMarkt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e01010", "pois": 5 }, "blokker": { "name": "Blokker", "word": "Blokker", "wikidata": "Q33903645", "names": ["Blokker"], "template": "variety", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 5 }, "plus": { "name": "PLUS", "word": "PLUS", "wikidata": "Q1978981", "names": ["PLUS"], "template": "supermarket", "fascia": "#ffffff", "letters": "#70b010", "pois": 5 }, "keurslager": { "name": "Keurslager", "word": "Keurslager", "wikidata": "Q114637402", "names": ["Keurslager"], "template": "butcher", "fascia": "#0d0759", "letters": "#000050", "pois": 5 }, "leonidas": { "name": "Leonidas", "word": "Leonidas", "wikidata": "Q80335", "names": ["Leonidas"], "template": "nuts", "fascia": "#6a4625", "letters": "#000000", "pois": 5 }, "kwantum": { "name": "Kwantum", "word": "Kwantum", "wikidata": "Q2262591", "names": ["Kwantum"], "template": "variety", "fascia": "#e86418", "letters": "#ffffff", "pois": 5 }, "coco": { "name": "COCO", "word": "COCO", "wikidata": "Q65084369", "names": ["COCO", "CoCo", "Coco"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "mediamarkt": { "name": "MediaMarkt", "word": "MediaMarkt", "wikidata": "Q2381223", "names": ["MediaMarkt"], "template": "telecom", "fascia": "#ffffff", "letters": "#d02020", "pois": 5 }, "smullers": { "name": "Smullers", "word": "Smullers", "wikidata": "Q92552501", "names": ["Smullers"], "template": "fastFood", "fascia": "#ffffff", "letters": "#a0c0e0", "pois": 5 }, "normal": { "name": "Normal", "word": "Normal", "wikidata": "Q19562429", "names": ["Normal"], "template": "chemist", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "simon-meijssen": { "name": "Simon Meijssen", "word": "Simon Meijssen", "names": ["Simon Meijssen"], "template": "bakery", "fascia": "#1f4b31", "letters": "#d2ab55", "frame": "#b5792c", "awning": "#6b4636", "pois": 5 }, "used-products": { "name": "Used Products", "word": "Used Products", "wikidata": "Q110806922", "names": ["Used Products"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "dille-and-kamille": { "name": "Dille & Kamille", "word": "Dille & Kamille", "wikidata": "Q65154379", "names": ["Dille & Kamille"], "template": "variety", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "episode": { "name": "Episode", "word": "Episode", "names": ["Episode"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "swarovski": { "name": "Swarovski", "word": "Swarovski", "wikidata": "Q611115", "names": ["Swarovski"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "le-pain-quotidien": { "name": "Le Pain Quotidien", "word": "Le Pain Quotidien", "wikidata": "Q2046903", "names": ["Le Pain Quotidien"], "template": "cafe", "fascia": "#fdfcf9", "letters": "#000000", "pois": 5 }, "jd-sports": { "name": "JD Sports", "word": "JD Sports", "wikidata": "Q6108019", "names": ["JD Sports"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "dolce-and-gelato": { "name": "Dolce & Gelato", "word": "Dolce & Gelato", "names": ["Dolce & Gelato"], "template": "gelato", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "toolstation": { "name": "Toolstation", "word": "Toolstation", "wikidata": "Q7824103", "names": ["Toolstation"], "template": "variety", "fascia": "#6ea2ce", "letters": "#2060a0", "pois": 5 }, "kik": { "name": "KiK", "word": "KiK", "wikidata": "Q883965", "names": ["KiK"], "template": "clothes", "fascia": "#f5a3a8", "letters": "#e00010", "pois": 5 }, "keuken-kampioen": { "name": "Keuken Kampioen", "word": "Keuken Kampioen", "wikidata": "Q122903882", "names": ["Keuken Kampioen"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "rataplan": { "name": "RataPlan", "word": "RataPlan", "wikidata": "Q100890251", "names": ["RataPlan"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "amazing-oriental": { "name": "Amazing Oriental", "word": "Amazing Oriental", "wikidata": "Q56683003", "names": ["Amazing Oriental"], "template": "supermarket", "fascia": "#5eb52b", "letters": "#ffffff", "pois": 4 }, "uniqlo": { "name": "Uniqlo", "word": "Uniqlo", "wikidata": "Q26070", "names": ["Uniqlo"], "template": "clothes", "fascia": "#ffffff", "letters": "#e00010", "pois": 4 }, "wagamama": { "name": "Wagamama", "word": "Wagamama", "wikidata": "Q503715", "names": ["Wagamama"], "template": "restaurant", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "dirck-iii": { "name": "Dirck III", "word": "Dirck III", "wikidata": "Q109188079", "names": ["Dirck III"], "template": "liquor", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "zara": { "name": "Zara", "word": "Zara", "wikidata": "Q147662", "names": ["Zara"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-sting": { "name": "The Sting", "word": "The Sting", "wikidata": "Q2518794", "names": ["The Sting"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "timberland": { "name": "Timberland", "word": "Timberland", "wikidata": "Q1539185", "names": ["Timberland"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "goods": "outdoor", "pois": 4 }, "mango": { "name": "Mango", "word": "Mango", "wikidata": "Q136503", "names": ["Mango"], "template": "clothes", "fascia": "#ececec", "letters": "#101010", "pois": 4 }, "guess": { "name": "Guess", "word": "Guess", "wikidata": "Q2470307", "names": ["Guess"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "kinki": { "name": "Kinki", "word": "Kinki", "names": ["Kinki"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "vlaamsch-broodhuys": { "name": "Vlaamsch Broodhuys", "word": "Vlaamsch Broodhuys", "names": ["Vlaamsch Broodhuys"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "multivlaai": { "name": "MultiVlaai", "word": "MultiVlaai", "wikidata": "Q5439846", "names": ["MultiVlaai"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "vlaamsch-broodhuis": { "name": "Vlaamsch Broodhuis", "word": "Vlaamsch Broodhuis", "names": ["Vlaamsch Broodhuis"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "hugo-boss": { "name": "Hugo Boss", "word": "Hugo Boss", "wikidata": "Q491627", "names": ["Hugo Boss"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "foot-locker": { "name": "Foot Locker", "word": "Foot Locker", "wikidata": "Q63335", "names": ["Foot Locker"], "template": "shoes", "fascia": "#ffffff", "letters": "#e02030", "pois": 4 }, "cheese-and-more": { "name": "Cheese & More", "word": "Cheese & More", "names": ["Cheese & More"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "tk-maxx": { "name": "TK Maxx", "word": "TK Maxx", "wikidata": "Q23823668", "names": ["TK Maxx"], "template": "variety", "fascia": "#ffffff", "letters": "#e01020", "pois": 4 }, "q-and-q": { "name": "Q&Q", "word": "Q&Q", "names": ["Q&Q"], "template": "souvenir", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "wok-to-go": { "name": "Wok To Go", "word": "Wok To Go", "wikidata": "Q125169083", "names": ["Wok To Go"], "template": "fastFood", "fascia": "#ffffff", "letters": "#202020", "pois": 4 }, "zuivelhoeve": { "name": "Zuivelhoeve", "word": "Zuivelhoeve", "wikidata": "Q106581549", "names": ["Zuivelhoeve", "Zuivelhoeve by Kaashuis Tromp"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "birkenstock": { "name": "Birkenstock", "word": "Birkenstock", "wikidata": "Q648458", "names": ["Birkenstock"], "template": "shoes", "fascia": "#ffffff", "letters": "#003080", "pois": 4 }, "siebel": { "name": "Siebel", "word": "Siebel", "wikidata": "Q15910342", "names": ["Siebel"], "template": "cosmetics", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "amsterdam-cheese-company": { "name": "Amsterdam Cheese Company", "word": "Amsterdam Cheese Company", "names": ["Amsterdam Cheese Company", "Amsterdam cheese company"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#d8cfa0", "pois": 4 }, "kiko-milano": { "name": "KIKO Milano", "word": "KIKO Milano", "wikidata": "Q3812045", "names": ["KIKO Milano", "KIKO MILANO", "Kiko Milano"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "yoyo": { "name": "YOYO!", "word": "YOYO!", "wikidata": "Q136231871", "names": ["YOYO!"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "we": { "name": "WE", "word": "WE", "wikidata": "Q1987861", "names": ["WE"], "template": "clothes", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "30ml": { "name": "30ML", "word": "30ML", "wikidata": "Q140987197", "names": ["30ML"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "samsonite": { "name": "Samsonite", "word": "Samsonite", "wikidata": "Q1203426", "names": ["Samsonite"], "template": "clothes", "fascia": "#ffffff", "letters": "#303080", "goods": "luggage", "pois": 4 }, "the-color": { "name": "The Color", "word": "The Color", "names": ["The Color"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "keukenconcurrent": { "name": "KeukenConcurrent", "word": "KeukenConcurrent", "wikidata": "Q130608048", "names": ["KeukenConcurrent"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "pontmeyer": { "name": "PontMeyer", "word": "PontMeyer", "wikidata": "Q96291283", "names": ["PontMeyer"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "anne-and-max": { "name": "Anne&Max", "word": "Anne&Max", "wikidata": "Q123420280", "names": ["Anne&Max"], "template": "cafe", "fascia": "#2b2724", "letters": "#1d1d1b", "pois": 4 }, "bouwmaat": { "name": "Bouwmaat", "word": "Bouwmaat", "wikidata": "Q126917506", "names": ["Bouwmaat"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "papa-john-s": { "name": "Papa John's", "word": "Papa John's", "wikidata": "Q2759586", "names": ["Papa John's"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d02020", "pois": 4 }, "lucardi": { "name": "Lucardi", "word": "Lucardi", "wikidata": "Q13774940", "names": ["Lucardi"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#500070", "pois": 4 }, "intertoys-xl": { "name": "Intertoys XL", "word": "Intertoys XL", "wikidata": "Q136805683", "names": ["Intertoys XL"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "technische-unie": { "name": "Technische Unie", "word": "Technische Unie", "wikidata": "Q27768229", "names": ["Technische Unie"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "brainwash": { "name": "BrainWash", "word": "BrainWash", "wikidata": "Q114905133", "names": ["BrainWash"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#f05000", "pois": 4 }, "de-stadsfiets": { "name": "De Stadsfiets", "word": "De Stadsfiets", "names": ["De Stadsfiets"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "massimo-gelato": { "name": "Massimo Gelato", "word": "Massimo Gelato", "names": ["Massimo Gelato"], "template": "gelato", "fascia": "#faf9ef", "letters": "#507040", "pois": 4 }, "cafe-bonjour": { "name": "Caf\xE9 Bonjour", "word": "Caf\xE9 Bonjour", "wikidata": "Q110278299", "names": ["Caf\xE9 Bonjour"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "decathlon": { "name": "Decathlon", "word": "Decathlon", "wikidata": "Q509349", "names": ["Decathlon"], "template": "clothes", "fascia": "#ffffff", "letters": "#202020", "goods": "sports", "pois": 4 }, "hermes": { "name": "Herm\xE8s", "word": "Herm\xE8s", "wikidata": "Q843887", "names": ["Herm\xE8s"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-doner-company": { "name": "The D\xF6ner Company", "word": "The D\xF6ner Company", "wikidata": "Q108923682", "names": ["The D\xF6ner Company"], "template": "doner", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "kinki-kappers": { "name": "Kinki Kappers", "word": "Kinki Kappers", "wikidata": "Q124152910", "names": ["Kinki Kappers"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "cotton-club": { "name": "Cotton Club", "word": "Cotton Club", "wikidata": "Q124460958", "names": ["Cotton Club"], "template": "clothes", "fascia": "#fcfcfc", "letters": "#706060", "pois": 3 }, "kwekkeboom": { "name": "Kwekkeboom", "word": "Kwekkeboom", "names": ["Kwekkeboom"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "gollem": { "name": "Gollem", "word": "Gollem", "names": ["Gollem"], "template": "brownBar", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "hulleman": { "name": "Hulleman", "word": "Hulleman", "names": ["Hulleman"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "g-star-raw": { "name": "G-Star Raw", "word": "G-Star Raw", "wikidata": "Q1484081", "names": ["G-Star Raw"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "the-body-shop": { "name": "The Body Shop", "word": "The Body Shop", "wikidata": "Q837851", "names": ["The Body Shop"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#005040", "pois": 3 }, "julia-s": { "name": "Julia's", "word": "Julia's", "wikidata": "Q123421877", "names": ["Julia's"], "template": "fastFood", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "bake-my-day": { "name": "Bake my Day", "word": "Bake my Day", "names": ["Bake my Day"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "menspire": { "name": "Menspire", "word": "Menspire", "names": ["Menspire"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "levi-s": { "name": "Levi's", "word": "Levi's", "wikidata": "Q127962", "names": ["Levi's"], "template": "clothes", "fascia": "#ffffff", "letters": "#c01030", "pois": 3 }, "nespresso": { "name": "Nespresso", "word": "Nespresso", "wikidata": "Q301301", "names": ["Nespresso"], "template": "cafe", "fascia": "#111111", "letters": "#ffffff", "pois": 3 }, "bever": { "name": "Bever", "word": "Bever", "wikidata": "Q123596881", "names": ["Bever"], "template": "clothes", "fascia": "#ffffff", "letters": "#204040", "goods": "sports", "pois": 3 }, "flying-tiger-copenhagen": { "name": "Flying Tiger Copenhagen", "word": "Flying Tiger Copenhagen", "wikidata": "Q2786319", "names": ["Flying Tiger Copenhagen"], "template": "variety", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kadinsky": { "name": "Kadinsky", "word": "Kadinsky", "names": ["Kadinsky"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "old-amsterdam-cheese-store": { "name": "Old Amsterdam Cheese Store", "word": "Old Amsterdam Cheese Store", "names": ["Old Amsterdam Cheese Store"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "kaldi": { "name": "Kaldi", "word": "Kaldi", "wikidata": "Q136352595", "names": ["Kaldi"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "lush": { "name": "Lush", "word": "Lush", "wikidata": "Q1585448", "names": ["Lush"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#00a040", "pois": 3 }, "la-panetteria": { "name": "La Panetteria", "word": "La Panetteria", "names": ["La Panetteria"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "mac-cosmetics": { "name": "MAC Cosmetics", "word": "MAC Cosmetics", "wikidata": "Q2624442", "names": ["MAC Cosmetics"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#100000", "pois": 3 }, "kiehl-s": { "name": "Kiehl's", "word": "Kiehl's", "wikidata": "Q3196447", "names": ["Kiehl's"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "pandora": { "name": "Pandora", "word": "Pandora", "wikidata": "Q2241604", "names": ["Pandora"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kvik": { "name": "Kvik", "word": "Kvik", "wikidata": "Q12323219", "names": ["Kvik"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "coco-and-sebas": { "name": "Coco & Sebas", "word": "Coco & Sebas", "wikidata": "Q137915921", "names": ["Coco & Sebas"], "template": "nuts", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "de-bakkerszonen": { "name": "De Bakkerszonen", "word": "De Bakkerszonen", "names": ["De Bakkerszonen"], "template": "bakery", "fascia": "#111111", "letters": "#a06020", "pois": 3 }, "johnny-s-burger-company": { "name": "Johnny's Burger Company", "word": "Johnny's Burger Company", "wikidata": "Q108920805", "names": ["Johnny's Burger Company"], "template": "fastFood", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "maxi-zoo": { "name": "Maxi Zoo", "word": "Maxi Zoo", "wikidata": "Q108403242", "names": ["Maxi Zoo"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pieter-bas": { "name": "Pieter Bas", "word": "Pieter Bas", "names": ["Pieter Bas"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "eazie": { "name": "Eazie", "word": "Eazie", "wikidata": "Q123412939", "names": ["Eazie"], "template": "fastFood", "fascia": "#ffffff", "letters": "#301020", "pois": 3 }, "norah": { "name": "Norah", "word": "Norah", "wikidata": "Q136475857", "names": ["Norah"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "makker": { "name": "Makker", "word": "Makker", "wikidata": "Q137169736", "names": ["Makker"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "shell-select": { "name": "Shell Select", "word": "Shell Select", "wikidata": "Q124359752", "names": ["Shell Select"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "schoonenberg": { "name": "Schoonenberg", "word": "Schoonenberg", "wikidata": "Q109186345", "names": ["Schoonenberg"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "praxis-city": { "name": "Praxis City", "word": "Praxis City", "wikidata": "Q124871026", "names": ["Praxis City"], "template": "variety", "fascia": "#363437", "letters": "#ffd500", "pois": 3 }, "claudia-strater": { "name": "Claudia Str\xE4ter", "word": "Claudia Str\xE4ter", "wikidata": "Q52903369", "names": ["Claudia Str\xE4ter"], "template": "clothes", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 3 }, "thephonelab": { "name": "ThePhoneLab", "word": "ThePhoneLab", "names": ["ThePhoneLab"], "template": "phone", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "cut-throat": { "name": "Cut Throat", "word": "Cut Throat", "names": ["Cut Throat", "Cut throat"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pipoos": { "name": "pipoos", "word": "pipoos", "wikidata": "Q106581278", "names": ["pipoos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00000", "pois": 3 }, "karwei": { "name": "Karwei", "word": "Karwei", "wikidata": "Q2097480", "names": ["Karwei"], "template": "variety", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "halal-fried-chicken": { "name": "Halal Fried Chicken", "word": "Halal Fried Chicken", "wikidata": "Q108133913", "names": ["Halal Fried Chicken"], "template": "fastFood", "fascia": "#6b2330", "letters": "#ffffff", "pois": 3 }, "victoria-s-secret": { "name": "Victoria's Secret", "word": "Victoria's Secret", "wikidata": "Q332477", "names": ["Victoria's Secret"], "template": "clothes", "fascia": "#ffffff", "letters": "#303030", "pois": 3 }, "burberry": { "name": "Burberry", "word": "Burberry", "wikidata": "Q390107", "names": ["Burberry"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "doppio-espresso": { "name": "Doppio Espresso", "word": "Doppio Espresso", "wikidata": "Q108927102", "names": ["Doppio Espresso"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "bakkerij-kara-firin": { "name": "Bakkerij Kara Firin", "word": "Bakkerij Kara Firin", "names": ["Bakkerij Kara Firin"], "template": "turkishBakery", "fascia": "#2b1c14", "letters": "#ffffff", "pois": 3 }, "fiets-and-service": { "name": "Fiets & Service", "word": "Fiets & Service", "wikidata": "Q134972535", "names": ["Fiets & Service"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "sanistunter": { "name": "Sanistunter", "word": "Sanistunter", "wikidata": "Q131799590", "names": ["Sanistunter"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 } };
+
+  // src/canalRecall/retailChains.ts
+  var RETAIL_CHAINS = RETAIL_CHAINS_GEN;
+  var byWikidata = /* @__PURE__ */ new Map();
+  var byName = /* @__PURE__ */ new Map();
+  var normChainName = (v) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9&'. -]+/g, " ").replace(/\s+/g, " ").trim();
+  var prefixEntries = [];
+  for (const [k, c] of Object.entries(RETAIL_CHAINS)) {
+    if (c.wikidata) byWikidata.set(c.wikidata, k);
+    for (const n of c.names) {
+      const low = n.trim().toLowerCase(), norm2 = normChainName(n);
+      byName.set(low, k);
+      if (norm2 && !byName.has(norm2)) byName.set(norm2, k);
+      if (norm2.length >= 4) prefixEntries.push({ norm: norm2, key: k });
+    }
+  }
+  prefixEntries.sort((a, b) => b.norm.length - a.norm.length);
+
+  // src/canalRecall/retailChainFront.ts
+  var W2 = "#ffffff";
+  var CHAIN_FRONTS = {
+    ah: {
+      frame: { hex: "#3a3d42", profile: "slim" },
+      fascia: { mount: "flush", heightM: 0.55 },
+      glazing: { riserM: 0.12, riserHex: "#3a3d42", panes: 3, transom: false },
+      door: { kind: "sliding", side: "end", widthM: 1.8 },
+      vinyl: [{ kind: "sticker", hex: "#00a0e2", ink: W2, panes: [0], y0: 1.35, y1: 1.75, cover: 0.22, mark: "tile" }],
+      interior: { light: "bright", goods: "grocery" },
+      notes: "Anthracite slim aluminium frames, the dark grey board with the light-blue lit wordmark in the top of the opening, glass nearly to the pavement, automatic sliding doors at one end, bright white-lit aisles; the AH tile sticker on the glass (Jordaan).",
+      source: { panos: ["recording_2025-07-03_03-29-47_02573", "b_20250120_0926_Track02_Sphere_00017", "recording_2025-07-03_03-29-47_02924"], pands: ["0363100012168118", "0363100012168265", "0363100012182858"] }
+    },
+    kruidvat: {
+      frame: { hex: "#c8102e", profile: "box" },
+      fascia: { mount: "flush", heightM: 0.55 },
+      glazing: { riserM: 0.3, riserHex: "#2b2b2d", panes: 3, transom: false },
+      door: { kind: "sliding", side: "centre", widthM: 1.6 },
+      vinyl: [
+        { kind: "poster", hex: "#e30613", ink: W2, panes: [0], y0: 0.75, y1: 2.35, cover: 1, mark: "ring", text: "Kruidvat" },
+        { kind: "poster", hex: "#e30613", ink: W2, panes: [2], y0: 0.75, y1: 2.35, cover: 1, mark: "photo" }
+      ],
+      interior: { light: "bright", goods: "drugstore" },
+      notes: "Deep red frames and door surrounds; whole panes covered by red posters with the white ring mark or product faces (Kinkerstraat, Kalverstraat), a dark plinth, bright shop behind the uncovered glass.",
+      source: { panos: ["recording_2025-06-30_05-16-46_01259", "recording_2025-06-17_08-04-10_03553", "recording_2025-07-31_10-53-44_00544", "recording_2025-06-18_07-44-47_01702"], pands: ["0363100012175221", "0363100012171991", "0363100012237152", "0363100012105914"] }
+    },
+    etos: {
+      frame: { hex: "#45484d", profile: "slim" },
+      fascia: { mount: "flush", heightM: 0.5 },
+      glazing: { riserM: 0.15, riserHex: "#45484d", panes: 3, transom: false },
+      door: { kind: "sliding", side: "end", widthM: 1.6 },
+      vinyl: [{ kind: "script", hex: W2, ink: W2, panes: [0], y0: 1.25, y1: 1.7, cover: 0.62, mark: "word", text: "Etos" }],
+      interior: { light: "bright", goods: "drugstore" },
+      notes: "Dark grey slim frames in the building's stone or brick piers, the white Etos script on the glass, a bright mostly-white shop with white shelving and a green cross; sliding doors at one end.",
+      source: { panos: ["b_20250120_0926_Track01_Sphere_00017", "recording_2025-07-03_07-31-54_00414", "recording_2025-07-14_05-25-22_01750"], pands: ["0363100012185594", "0363100012169461", "0363100012169650"] }
+    },
+    jumbo: {
+      frame: { hex: "#2b2b2b", profile: "slim" },
+      fascia: { mount: "flush", heightM: 0.55 },
+      glazing: { riserM: 0.1, riserHex: "#2b2b2b", panes: 3, transom: false },
+      door: { kind: "sliding", side: "start", widthM: 1.8 },
+      vinyl: [{ kind: "band", hex: "#ffd200", ink: "#1d1d1b", panes: [0, 1, 2], y0: 1.05, y1: 1.3, cover: 1, mark: "word", text: "SUPERMARKT" }],
+      interior: { light: "bright", goods: "grocery" },
+      notes: "Black frames in a dark monumental front (Nieuwezijds), a yellow band lettered across the windows at chest height, yellow flags; bright aisles behind glass to the floor.",
+      source: { panos: ["recording_2025-07-03_03-29-47_02508", "recording_2025-06-16_04-42-37_00912", "recording_2025-07-03_06-23-16_01921"], pands: ["0363100012178236", "0363100012169023", "0363100012173580"] }
+    },
+    febo: {
+      frame: { hex: "#d9d9d6", profile: "slim" },
+      fascia: { mount: "flush", heightM: 0.5 },
+      glazing: { riserM: 0.06, riserHex: "#8a8c8e", panes: 2, transom: false },
+      door: { kind: "sliding", side: "centre", widthM: 1.5 },
+      vinyl: [],
+      interior: { light: "bright", goods: "snack" },
+      notes: "Red FEBO letters on a white board over an all-glass front in light aluminium, the lit wall of heated automatiek drawers seen straight through it (Damstraat, Leidsestraat, Nieuwendijk).",
+      source: { panos: ["b_20250120_0926_Track02_Sphere_00047", "recording_2025-06-16_06-42-40_02559", "b_20241211_0954_Track19_Sphere_00082"], pands: ["0363100012175392", "0363100012179066", "0363100012179883"] }
+    },
+    gallgall: {
+      frame: { hex: "#18181a", profile: "box" },
+      cladPiers: "#18181a",
+      fascia: { mount: "flush", heightM: 0.6 },
+      glazing: { riserM: 0.32, riserHex: "#18181a", panes: 4, transom: false },
+      door: { kind: "swing", side: "start", widthM: 0.95 },
+      vinyl: [
+        { kind: "poster", hex: "#d7262e", ink: W2, panes: [0], y0: 1.05, y1: 1.75, cover: 0.7, mark: "price", text: "ACTIE" },
+        { kind: "sticker", hex: W2, ink: "#d7262e", panes: [2], y0: 1.2, y1: 1.5, cover: 0.42, mark: "price", text: "2e HALVE PRIJS" }
+      ],
+      interior: { light: "warm", goods: "wine" },
+      notes: 'The whole ground floor painted black pier to pier, the white "Gall & Gall sinds 1884" on a black board flush in it, tall panes between black mullions on a black plinth, a black door at one end, red and white price posters on the glass, a warmly lit modern shop with wall racks of bottles and stacked cases (Haarlemmerdijk, Utrechtsestraat, Westerstraat).',
+      source: { panos: ["recording_2025-06-30_05-16-46_00616", "recording_2025-07-03_06-23-16_01948", "recording_2025-06-19_03-28-47_02314"], pands: ["0363100012173862", "0363100012169483", "0363100012178795"] }
+    },
+    mcdonalds: {
+      frame: { hex: "#1f2a26", profile: "box" },
+      cladPiers: "#1f2a26",
+      fascia: { mount: "flush", heightM: 0.55 },
+      glazing: { riserM: 0.05, riserHex: "#1f2a26", panes: 2, transom: false },
+      door: { kind: "swing", side: "end", widthM: 1.1 },
+      vinyl: [],
+      interior: { light: "warm", goods: "burger" },
+      notes: "Dark green-black cladding over the whole ground floor, white letters on it, big panes nearly to the floor in dark frames, a warmly lit seating room behind (Damrak, Kalverstraat).",
+      source: { panos: ["recording_2025-07-03_03-29-47_02576", "TMX7316010203-002628_pano_0000_000376", "b_20250120_0926_Track02_Sphere_00043"], pands: ["0363100012168114", "0363100012167973", "0363100012168049"] }
+    },
+    dirk: {
+      frame: { hex: "#d7141a", profile: "box" },
+      fascia: { mount: "flush", heightM: 0.55 },
+      glazing: { riserM: 0.12, riserHex: "#2b2d31", panes: 3, transom: false },
+      door: { kind: "sliding", side: "centre", widthM: 1.8 },
+      vinyl: [{ kind: "poster", hex: W2, ink: "#d7141a", panes: [2], y0: 0.9, y1: 1.9, cover: 0.6, mark: "price", text: "LAAGSTE PRIJS" }],
+      interior: { light: "bright", goods: "grocery" },
+      notes: 'The red band with white "Dirk van den Broek" flush over the opening, a red-framed glass entrance with sliding doors in the middle, price posters on the glass, a red DIRK flag (Bilderdijkstraat, Kinkerstraat).',
+      source: { panos: ["recording_2025-06-18_07-44-47_01675", "recording_2025-07-31_08-46-40_01984"], pands: ["0363100012140258", "0363100012156286"] }
+    },
+    hema: {
+      frame: { hex: "#8e9398", profile: "slim" },
+      fascia: { mount: "onGlass", heightM: 0.7, bandHex: "#2a2b2d" },
+      glazing: { riserM: 0.08, riserHex: "#5a5e63", panes: 3, transom: true },
+      door: { kind: "sliding", side: "centre", widthM: 1.8 },
+      vinyl: [],
+      interior: { light: "bright", goods: "variety" },
+      notes: "A full-glass front in light aluminium; the big red HEMA letters stand behind the upper glazing over the dark ceiling void, not on a board; bright sales floor, sliding doors (Kalverstraat, Ferdinand Bolstraat).",
+      source: { panos: ["TMX7316010203-002628_pano_0000_000411", "recording_2025-06-30_05-16-46_00330"], pands: ["0363100012179230", "0363100012093995"] }
+    },
+    stach: {
+      frame: { hex: "#1c1c1c", profile: "slim" },
+      fascia: { mount: "flush", heightM: 0.42 },
+      glazing: { riserM: 0.3, riserHex: "#1c1c1c", panes: 2, transom: false },
+      door: { kind: "swing", side: "centre", widthM: 1 },
+      vinyl: [{ kind: "script", hex: W2, ink: W2, panes: [1], y0: 1.95, y1: 2.15, cover: 0.4, mark: "word", text: "STACH" }],
+      interior: { light: "warm", goods: "deli" },
+      notes: "Black slim frames in the building's white classical piers, tall clear glass onto a warmly lit deli of shelves and a counter, small white STACH on the glass and a narrow black name board (Rokin corner, Van Baerlestraat).",
+      source: { panos: ["b_20250120_0926_Track02_Sphere_00205", "recording_2025-06-16_03-46-32_02136", "recording_2025-06-16_06-21-55_00363"], pands: ["0363100012168533", "0363100012253746", "0363100012177099"] }
+    },
+    primera: {
+      frame: { hex: "#f2f2ef", profile: "slim" },
+      fascia: { mount: "onGlass", heightM: 0.6, bandHex: "#1e3c96" },
+      glazing: { riserM: 0.15, riserHex: "#e6e6e2", panes: 2, transom: true },
+      door: { kind: "swing", side: "end", widthM: 1 },
+      vinyl: [
+        { kind: "sticker", hex: "#ffd200", ink: "#1e3c96", panes: [0], y0: 0.6, y1: 1.35, cover: 0.3, mark: "plain", text: "ATM" },
+        { kind: "poster", hex: "#f4f4f2", ink: "#1e3c96", panes: [1], y0: 0.45, y1: 1.05, cover: 0.55, mark: "tile", text: "PASFOTO'S" }
+      ],
+      interior: { light: "bright", goods: "tobacco" },
+      notes: "White aluminium pui, the royal-blue Primera panel standing behind the upper glass, a yellow ATM and PostNL point in the window, stickers and posters on the lower glass, a bright shop of magazines and cards (Nieuwmarkt, Kinkerstraat).",
+      source: { panos: ["recording_2025-06-19_03-28-47_04227", "recording_2025-07-03_06-23-16_00286", "recording_2025-07-31_08-46-40_00159"], pands: ["0363100012182515", "0363100012172660", "0363100012166619"] }
+    },
+    "bagels-and-beans": {
+      frame: { hex: "#2f3833", profile: "timber" },
+      fascia: { mount: "letters", heightM: 0.45 },
+      glazing: { riserM: 0.5, riserHex: "#2f3833", panes: 3, transom: true },
+      door: { kind: "swing", side: "end", widthM: 0.95 },
+      vinyl: [],
+      interior: { light: "warm", goods: "cafe" },
+      notes: "A dark green-grey painted timber pui with a panelled riser and transom lights, cream capitals straight on the dark facade above, warm caf\xE9 light, a terrace (Keizersgracht, Ferdinand Bolstraat).",
+      source: { panos: ["recording_2025-06-16_03-46-32_00727", "recording_2025-06-16_06-21-55_00164", "recording_2025-07-03_08-35-58_00414"], pands: ["0363100012176306", "0363100012249716", "0363100012153066"] }
+    },
+    "het-zwarte-fietsenplan": {
+      frame: { hex: "#f1f0ea", profile: "timber" },
+      fascia: { mount: "flush", heightM: 0.42 },
+      glazing: { riserM: 0.42, riserHex: "#f1f0ea", panes: 2, transom: true, arched: true },
+      door: { kind: "recessed", side: "end", widthM: 1, hex: "#f1f0ea" },
+      vinyl: [{ kind: "nameStrip", hex: "#f6f6f2", ink: "#1c1c1c", panes: [0], y0: 1.9, y1: 2.1, cover: 0.9, mark: "word", text: "HET ZWARTE FIETSENPLAN" }],
+      interior: { light: "warm", goods: "bikes" },
+      notes: "A white-painted traditional timber pui with arched transom lights, dark capitals on the white board and on a white strip across the glass, bikes stood in the window and parked on the pavement in front (Spuistraat, Utrechtsestraat, Ceintuurbaan).",
+      source: { panos: ["recording_2025-06-16_06-42-40_02609", "recording_2025-06-19_03-28-47_01615", "recording_2025-07-31_08-46-40_00157"], pands: ["0363100012179073", "0363100012179806", "0363100012236373"] }
+    }
+  };
+  var byWord = /* @__PURE__ */ new Map();
+  for (const k of Object.keys(CHAIN_FRONTS)) {
+    const c = RETAIL_CHAINS[k];
+    if (c) byWord.set(c.word.toLowerCase(), k);
+  }
 
   // src/canalRecall/retailFront.ts
   var FRONT = {
@@ -17035,12 +17304,12 @@ ${HIGHLIGHT_GLSL}`
     return [[[xa, 0], [xa + inset, depth]], [[xa + inset, depth], [xb - inset, depth]], [[xb - inset, depth], [xb, 0]]];
   }
   function bayQuad(c, s, q2, u0, u1, out, z0, z1, hex) {
-    const f6 = c.f, [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, no = dx / l;
+    const f7 = c.f, [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, no = dx / l;
     const P2 = (u, z) => {
       const X = a[0] + dx * u + nx * out, O = a[1] + dy * u + no * out;
-      return [f6.x0 + f6.ux * X + f6.nx * O, f6.y0 + f6.uy * X + f6.ny * O, z];
+      return [f7.x0 + f7.ux * X + f7.nx * O, f7.y0 + f7.uy * X + f7.ny * O, z];
     };
-    s.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f6.ux * nx + f6.nx * no, f6.uy * nx + f6.ny * no, 0], hex);
+    s.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0], hex);
   }
   function bayStack(c, s, x, body, frame, glass) {
     const n = upperStoreys(c, ERKER.maxStoreys), z0 = storeyZ(c, 0) - 0.1, z1 = Math.min(c.top - 0.3, storeyZ(c, n));
@@ -17788,6 +18057,10 @@ ${HIGHLIGHT_GLSL}`
   };
   var DECK_HEX = ROOF_SLOT_TONES.terrace.hex;
 
+  // src/canalRecall/sliverSeams.ts
+  var SLIVER_DEG = 5;
+  var COS = Math.cos(SLIVER_DEG * Math.PI / 180);
+
   // src/canalRecall/threeBuildingMesh.ts
   var parseHex = (hex) => {
     const m = /^#?([0-9a-f]{6})$/i.exec(hex);
@@ -17877,11 +18150,11 @@ ${HIGHLIGHT_GLSL}`
     const kit = KITS.find((k) => k.name === kitName);
     const mine = /* @__PURE__ */ new Set([...kit.tiers.map((t) => t.id), ...kit.stacks.map((s) => s.onId), ...kit.roofs.map((r) => r.id)]);
     const parts = /* @__PURE__ */ new Map(), context = [];
-    for (const f6 of features) {
-      const g3 = f6.geometry, ring = g3.type === "Polygon" ? g3.coordinates[0] : g3.coordinates[0][0], id = String(f6.properties.id);
+    for (const f7 of features) {
+      const g3 = f7.geometry, ring = g3.type === "Polygon" ? g3.coordinates[0] : g3.coordinates[0][0], id = String(f7.properties.id);
       const pts = local(ring);
-      if (mine.has(id)) parts.set(id, { id, ring: pts, minHeightM: Number(f6.properties.minHeight) || 0, heightM: Number(f6.properties.height) });
-      else if (Math.hypot(pts[0][0], pts[0][1]) < 70) context.push({ pts, h: Number(f6.properties.height) || 8, min: Number(f6.properties.minHeight) || 0 });
+      if (mine.has(id)) parts.set(id, { id, ring: pts, minHeightM: Number(f7.properties.minHeight) || 0, heightM: Number(f7.properties.height) });
+      else if (Math.hypot(pts[0][0], pts[0][1]) < 70) context.push({ pts, h: Number(f7.properties.height) || 8, min: Number(f7.properties.minHeight) || 0 });
     }
     const chunk = buildKitChunk(kitGeometry(kit, parts), { plain: 0, flat: 0, slope: 0 });
     const scene = new THREE.Scene();

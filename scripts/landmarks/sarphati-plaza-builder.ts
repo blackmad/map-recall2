@@ -3,6 +3,7 @@ import type {BuildingTools} from './cultural-builders';
 import {letters, ledgeStrip, slab, type Frame} from './nearbar-kit';
 import {upwardRoofPlane} from './house-geometry';
 import {arcGlyphPlacements} from '../../src/canalRecall/landmarks/arcLettering';
+import {faceRetailBay} from './hand-block-kit';
 import {holedWall, type HoledOpening, type WallQuad} from '../../src/canalRecall/landmarks/holedWall';
 
 /**
@@ -75,7 +76,7 @@ const rectAB = (a0: number, a1: number, b0: number, b1: number): P2[] => [[a0, b
  * the wall. `void` holes are parts of a face's rectangle that are not wall (the brick roof's side of the tower's lower
  * east and west faces, the sky beside the upper block) and get no back.
  */
-type Hole = HoledOpening & {back: Col | null};
+type Hole = HoledOpening & {back: Col | null; reveal?: Col};
 type Face = {f: Frame; len: number; y0: number; y1: number; c: Col; holes: Hole[]};
 let FACES: Face[] = [];
 const REVEAL = 0.14;
@@ -88,7 +89,11 @@ function flushFaces(b: BuildingTools) {
     const hw = holedWall(F.len, F.y0, F.y1, F.holes);
     const P = (q: [number, number, number]) => [F.f.origin[0] + F.f.tangent[0] * q[0] + F.f.n[0] * q[2], q[1], F.f.origin[1] + F.f.tangent[1] * q[0] + F.f.n[1] * q[2]];
     const tris = (qs: WallQuad[]) => qs.flatMap(q => { const v = q.pts.map(P); return [...v[0], ...v[1], ...v[2], ...v[0], ...v[2], ...v[3]]; });
-    b.add(geom([...tris(hw.face), ...tris(hw.reveals.flat())]), F.c);
+    // a hole with its own reveal colour (an open retail bay's lining, hand-block-kit faceRetailBay) draws its sides in it
+    b.add(geom([...tris(hw.face), ...tris(hw.reveals.filter((_, i) => !F.holes[i].reveal).flat())]), F.c);
+    const byReveal = new Map<Col, WallQuad[]>();
+    F.holes.forEach((h, i) => { if (h.reveal) byReveal.set(h.reveal, [...(byReveal.get(h.reveal) ?? []), ...hw.reveals[i]]); });
+    for (const [c, qs] of byReveal) b.add(geom(tris(qs)), c);
     const byBack = new Map<Col, WallQuad[]>();
     F.holes.forEach((h, i) => { if (h.back) byBack.set(h.back, [...(byBack.get(h.back) ?? []), hw.backs[i]]); });
     for (const [c, qs] of byBack) b.add(geom(tris(qs)), c);
@@ -198,7 +203,12 @@ function wing(b: BuildingTools) {
   win(b, front, tE(-11.2), 12.9, 0.92, 1.7, 1, 1);
   // three shop fronts under a dark fascia band (America Today in the middle), brick piers between
   for (const [a0, a1] of [[0.68, 6.37], [-6.47, -0.51], [-11.6, -7.66]]) {
-    win(b, front, tE((a0 + a1) / 2), 0.3, a1 - a0, 3.5, Math.round((a1 - a0) / 1.4), 1, 'dark');
+    // America Today's front (the middle one): an open retail bay in its frame (live retail, 2D sweep 2026-12-18)
+    if (a0 === -6.47) {
+      const t0 = Math.min(tE(a0), tE(a1)), t1 = Math.max(tE(a0), tE(a1));
+      faceRetailBay(b, front as never, t0, t1, [0.3, 3.8]);
+      border(b, front.f, (t0 + t1) / 2, 0.3, t1 - t0, 3.5, 0.06, 0.1, 'dark');
+    } else win(b, front, tE((a0 + a1) / 2), 0.3, a1 - a0, 3.5, Math.round((a1 - a0) / 1.4), 1, 'dark');
     ledgeStrip(b, front.f, tE((a0 + a1) / 2), 3.9, a1 - a0 + 0.3, 0.5, 0.16, 'dark');
   }
   // west part (w01-342 right, five storeys): door and glazed ground floor, short pairs, tall pairs on storeys 2-3, cornice, top pairs

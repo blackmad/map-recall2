@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, roofHeightAt, slab, type Frame} from './nearbar-kit';
 import {flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, mergeGableHalves, roofSlope, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, mergeGableHalves, retailBay, roofSlope, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {type Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
@@ -62,7 +62,7 @@ const LAYOUTS: Record<string, Layout[]> = {
   'berlage-nachtegaalstraat': [
     /** w02-278 (recording_2025-09-04_06-44-53_02210, the 2024 alt _00752): Sperwerlaan 2-12, north to south. */
     {tag: 'n02', a: [-29.01, -41.09], b: [-33.45, -8.18], k: 1, eaves: 'rafter', els:
-      'S:1.25:1.9 g:3.4 H:2.95:1.8 D:4.25 u:3.05 T:1.9 W:6.25 D:7.8 W:9.3 P:11.65 u:11.4 W:13.75 W:14.95 W:17.65 W:18.85 P:20.9 u:21.0 ' +
+      'SB:1.25:1.9 g:3.4 H:2.95:1.8 D:4.25 u:3.05 T:1.9 W:6.25 D:7.8 W:9.3 P:11.65 u:11.4 W:13.75 W:14.95 W:17.65 W:18.85 P:20.9 u:21.0 ' +
       'W:23.2 D:24.8 W:26.25 P:28.9 u:29.2 W:30.8 W:32.0 T:30.8 B:10.5:13.2 B:19.6:22.3 B:27.4:29.6 ' +
       'd:6.7 d:9.6 d:12.25 d:14.65 d:18.3 d:21.0 d:23.2 d:25.6'},
     /** w01-41 (recording_2024-10-22_09-10-27_00991, 5 m out at 52 deg: oriel ends corrected to the wall plane from a camera
@@ -126,6 +126,8 @@ function makeFront(L: Layout): Made {
     else if (c === 'D') wins.push(doorW(s, DR, 0.9));
     else if (c === 'G') wins.push({s, w: 1.3, y: [DR[0], DR[1] - 0.2], o: {depth: 0.15, edge: 0.06, frame: C.cream, back: C.flat}});
     else if (c === 'P' || c === 'p' || c === 'Pc') wins.push(doorW(s - 0.45, DR), doorW(s + 0.45, DR));
+    // SB: the shop window's span as an open retail bay (live retail, 2D sweep 2026-12-18)
+    else if (c === 'SB') wins.push(retailBay(s, w ?? 1.9, K(SHOP, k)));
     else if (c === 'S' || c === 'Sa') wins.push({s, w: w ?? 1.9, y: K(SHOP, k), o: {depth: 0.2, edge: 0.09, bar: 0.05, frame: C.cream, barCol: C.sash, cols: Math.max(1, Math.round((w ?? 1.9) / 0.9)), bars: [SHOP[1] * k - 0.6]}});
     else if (c === 'q') wins.push(...[-0.4, 0.4].map(d => ({s: s + d, w: 0.55, y: K(SQ, k), o: {depth: 0.18, edge: 0.08, frame: C.cream}} as Win)));
   }

@@ -144,7 +144,61 @@ export function interiorPart3(c: InteriorCtx): boolean {
       const scoop = box(0.04, 0.16, 0.05, x + 0.06, z0 + (isBarrel ? 0.66 : 0.56), -0.54, steel);
       scoop.rotation.z = -0.5;
     }
-  } else if (tpl === 'liquor' || tpl === 'wineShop' || tpl === 'gallgall' || tpl === 'grapedistrict') {
+  } else if (tpl === 'gallgall') {
+    // Lane retail-bays-e (David: "Gall & Gall looks like a shooting gallery"): the old room was a row of bottles in oak
+    // cubbies behind a barrel counter facing the street, a fairground stall. The panoramas (Haarlemmerdijk, Utrechtsestraat,
+    // Westerstraat) show a modern shop seen through tall panes: black wall racks of bottles on lit shelves down the side
+    // walls and across the back, a gondola running back from the window seen end-on, stacked cases with a price card in
+    // front of it, and the till at one side; light grey tile, warm downlights.
+    const black = M(0x1e1e20), strip = M(0xfff2d8, 0xffe2b0, 0.9), caseCol = M(0xc8a878), caseDark = M(0x9c7c52), white = M(0xf4f2ee), red = M(0xd7262e);
+    const wines = [M(0x1f4e28), M(0x5c1820), M(0x2a2a2c), M(0xc88224), M(0xd8d0b8), M(0x3a5a7a)];
+    const bottle = (x: number, y: number, z: number, col: Mat, squat: boolean) => {
+      // One box a bottle (the neck reads at no distance the glass is seen from); spirits squat and wide, wine tall.
+      if (squat) box(0.085, 0.22, 0.08, x, y + 0.11, z, col);
+      else box(0.065, 0.3, 0.065, x, y + 0.15, z, col);
+    };
+    // Downlights on the ceiling (no pendants over a counter).
+    for (const x of [-hw * 0.55, 0, hw * 0.55]) for (const z of [-0.6, -1.3]) box(0.14, 0.02, 0.14, x, z1 - 0.01, z, M(0xfff4dc, 0xffe8b8, 1));
+    // The back wall: black uprights, five lit shelves, bottles at uneven spacing (wine, then spirits higher up).
+    const back = -1.66, bw = hw * 1.8;
+    for (const px of [-bw / 2, -bw / 6, bw / 6, bw / 2]) box(0.04, 1.86, 0.3, px, z0 + 0.93, back, black);
+    for (let r = 0; r < 4; r++) {
+      const sy = z0 + 0.22 + r * 0.42;
+      box(bw, 0.03, 0.3, 0, sy, back, black);
+      box(bw, 0.012, 0.012, 0, sy + 0.33, back + 0.14, strip);
+      const spirits = r >= 2;
+      for (let i = 0, x = -bw / 2 + 0.08; x < bw / 2 - 0.06; i++) {
+        bottle(x, sy + 0.015, back + 0.04, wines[(i * 7 + r * 3 + vi) % wines.length], spirits && i % 3 !== 0);
+        x += (spirits ? 0.13 : 0.1) + ((i * 37 + r * 11) % 5) * 0.014 + (i % 6 === 5 ? 0.14 : 0);
+      }
+    }
+    // The side walls: racks running back, seen at an angle through the glass.
+    for (const s of [-1, 1]) {
+      const x = s * (hw * 0.97);
+      for (let r = 0; r < 4; r++) {
+        const sy = z0 + 0.25 + r * 0.42;
+        box(0.28, 0.03, 1.2, x, sy, -0.95, black);
+        for (let k = 0; k < 7; k++) bottle(x - s * 0.04, sy + 0.015, -0.45 - k * 0.16, wines[(k + r * 2 + (s > 0 ? 1 : 0)) % wines.length], r === 3);
+      }
+      box(0.3, 1.8, 0.04, x, z0 + 0.9, -0.33, black);
+    }
+    // A gondola down the middle of the shop, end-on to the street, with its end cap of cases.
+    const gx = vi % 2 === 0 ? -hw * 0.22 : hw * 0.18;
+    box(0.5, 1.25, 0.9, gx, z0 + 0.625, -1.0, black);
+    for (let r = 0; r < 3; r++) box(0.52, 0.02, 0.92, gx, z0 + 0.32 + r * 0.36, -1.0, strip);
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) {
+      box(0.06, 0.2, 0.06, gx - 0.25, z0 + 0.34 + r * 0.36 + 0.1, -0.7 - k * 0.2, wines[(k + r) % wines.length]);
+      box(0.06, 0.2, 0.06, gx + 0.25, z0 + 0.34 + r * 0.36 + 0.1, -0.7 - k * 0.2, wines[(k + r + 2) % wines.length]);
+    }
+    // Stacked cases of wine at the gondola's end, a red-and-white price card on top.
+    box(0.6, 0.3, 0.4, gx, z0 + 0.15, -0.36, caseCol); box(0.56, 0.28, 0.38, gx, z0 + 0.44, -0.37, caseDark);
+    box(0.54, 0.26, 0.36, gx + 0.02, z0 + 0.71, -0.38, caseCol);
+    box(0.3, 0.2, 0.02, gx, z0 + 0.96, -0.4, red); box(0.26, 0.06, 0.022, gx, z0 + 0.93, -0.4, white);
+    // The till: a black counter with a white top at the side away from the gondola.
+    const tx = gx < 0 ? hw * 0.55 : -hw * 0.55;
+    box(0.9, 0.95, 0.5, tx, z0 + 0.475, -1.05, black); box(0.94, 0.03, 0.54, tx, z0 + 0.965, -1.05, white);
+    box(0.22, 0.16, 0.04, tx + 0.18, z0 + 1.06, -1.1, M(0x2a2c30));
+  } else if (tpl === 'liquor' || tpl === 'wineShop' || tpl === 'grapedistrict') {
     // WARM AMSTERDAM WINE & LIQUOR SHOP (Gall & Gall, Grapedistrict, Dirck III):
     // Bright spotlighted oak wine-cellar cubbies with labelled bottles (body + cream/gold label + slender bottle neck + cork!),
     // foreground oak wine barrel with 2 crystal wine glasses & open bottle, stacked wooden Bordeaux wine crates & wine-region sign!
@@ -804,7 +858,7 @@ export function interiorPart3(c: InteriorCtx): boolean {
       box(0.74, 0.04, 0.48, hw * 0.44, z0 + 0.84, -0.84, chrome);
       box(0.68, 0.02, 0.02, hw * 0.44, z0 + 0.78, -0.61, neon);
     }
-  } else if (tpl === 'clothes' || tpl === 'boutique' || tpl === 'episode' || tpl === 'shoes' || tpl === 'vanharen' || tpl === 'secondHand') {
+  } else if (tpl === 'clothes' || tpl === 'boutique' || tpl === 'episode' || tpl === 'shoes' || tpl === 'vanharen' || tpl === 'secondHand' || tpl === 'kidsClothes') {
     // STYLISH AMSTERDAM BOUTIQUE / CLOTHING (deterministic per-shop palette & layout randomization across 30+ chains!):
     const id = String(active?.id || tpl || '').toLowerCase();
     let h = 2166136261;

@@ -48,6 +48,9 @@ export const INDIE_BREAKOUT_TEMPLATES = [
   'vape', 'musicStore',
   // Pass 3 Lane K (feedback 49443449 Partou / Dutch kinderopvang chains): appended last so indices stay unchanged.
   'daycare',
+  // Lane shopdata-20261217 (shopKinds2.ts STUDIO_TRADE_TEMPLATES; notes 62dfcbce, 78ec4674, 6bc0a2d5, 0cfdfeb7, fd4b1574):
+  // yoga/pilates studios, bag and luggage shops, carpet shops, children's clothing; appended last.
+  'yoga', 'bags', 'carpet', 'kidsClothes',
 ] as const;
 export type IndieTemplate = (typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number];
 
@@ -289,6 +292,13 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   vape: { fascia: '#1a1c26', letters: '#4ce0f5', word: 'name', content: 'shelves', lit: true, goods: 'tobacco', face: 'condensed', frame: '#181a22' },
   musicStore: { fascia: '#261c16', letters: '#e8c468', word: 'name', content: 'shelves', lit: true, goods: 'books', face: 'serif', frame: '#2a1e16' },
   daycare: { fascia: '#f5f2ea', letters: '#1f6e5c', word: 'name', content: 'shelves', lit: true, face: 'condensed', frame: '#e8e4da' },
+  // Lane shopdata-20261217. yoga: a calm pale board, a warm wood studio behind half-frosted glass (no machines, the gym's
+  // dumbbells were note 62dfcbce's complaint); bags: a dark board and a lit room of bags and cases (luggage goods);
+  // carpet: a deep red board, rugs hung and rolled; kidsClothes: a pale board, coloured letters, small racks.
+  yoga: { fascia: '#efe9de', letters: '#3c5a4a', word: 'name', content: 'frosted', lit: true, goods: 'beauty', face: 'condensed', frame: '#d8cfc0' },
+  bags: { fascia: '#202226', letters: '#f2efe8', word: 'name', content: 'shelves', lit: true, goods: 'luggage', face: 'condensed', frame: '#1c1e22' },
+  carpet: { fascia: '#6e1f22', letters: '#f2e2c4', word: 'name', content: 'shelves', lit: true, goods: 'furnishing', face: 'serif', frame: '#2a1e1a' },
+  kidsClothes: { fascia: '#f6f1e6', letters: '#d0533e', word: 'name', content: 'shelves', lit: true, goods: 'clothing', face: 'condensed', frame: '#e6dccb' },
 };
 
 /**

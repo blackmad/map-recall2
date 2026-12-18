@@ -53,21 +53,8 @@
       "dormers": 0,
       "partyClip": true,
       "doorBay": null,
-      "shopfront": {
-       "colour": "#222224",
-       "entrance": "none",
-       "displayWindows": 1,
-       "fascia": true,
-       "fasciaColour": "#1e1e20",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#242426"
-       },
-       "sign": {
-        "text": "ALLSTARS",
-        "textColour": "#f2efe8",
-        "mount": "fascia"
-       }
+      "retailSlot": {
+       "paint": "#222224"
       }
      }
     ],
@@ -129,21 +116,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-       "shopfront": {
-        "colour": "#e2ded4",
-        "entrance": "right",
-        "displayWindows": 1,
-        "fascia": true,
-        "fasciaColour": "#d8d4c8",
-        "awning": {
-         "style": "fabric-straight",
-         "colour": "#b8342a"
-        },
-        "sign": {
-         "text": "MARCO POLO",
-         "textColour": "#f2efe8",
-         "mount": "awning"
-        }
+       "retailSlot": {
+        "paint": "#e2ded4"
        }
       }
      ],

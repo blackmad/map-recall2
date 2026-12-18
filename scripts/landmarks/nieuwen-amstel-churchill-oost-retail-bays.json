@@ -1,0 +1,21 @@
+{
+ "schema": "retail-bays-sidecar-v1",
+ "model": "nieuwen-amstel-churchill-oost",
+ "bays": [
+  {
+   "pandId": "0363100012093610",
+   "a": [
+    4.89775116,
+    52.34654757
+   ],
+   "b": [
+    4.89769404,
+    52.34655078
+   ],
+   "y0": 0.4,
+   "y1": 3.2,
+   "depthM": 4,
+   "paint": "#5f4a45"
+  }
+ ]
+}
