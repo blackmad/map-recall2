@@ -225,3 +225,18 @@ test('G6: an ark opens to the water side only (sliding door, picture windows)', 
   const sides = new Set(tall.map((t) => Math.sign((t.p[0][0] - f.cx) * f.vx + (t.p[0][1] - f.cy) * f.vy)));
   assert.equal(sides.size, 1, 'all on one side, the water side');
 });
+
+test('G3 tiers: near tiles are the z18 tiles with boats within 60 m of the rider, held to 90 m', async () => {
+  const { nearBoatTiles, NEAR_BOAT_ZOOM } = await import('./houseboatTiers.ts');
+  const byZ18 = houseboatsByTile(boats, NEAR_BOAT_ZOOM);
+  const museum: [number, number] = [4.882602, 52.3701526];
+  const near = nearBoatTiles(museum, byZ18);
+  assert.ok(near.size >= 1 && [...near].every((k) => byZ18.has(k)), 'only tiles that hold boats');
+  const ids = new Set([...near].flatMap((k) => byZ18.get(k)!.map((b) => b.id)));
+  assert.ok(ids.has('w174999382'), 'the Houseboat Museum barge is in the near tier at its door');
+  // 75 m on: tiles wanted at the start stay (hysteresis), none appear that are past 60 m.
+  const on: [number, number] = [museum[0], museum[1] + 75 / 110540];
+  const held = nearBoatTiles(on, byZ18, near);
+  assert.ok([...nearBoatTiles(on, byZ18)].every((k) => held.has(k)));
+  assert.equal(nearBoatTiles(museum, new Map()).size, 0);
+});

@@ -91,18 +91,18 @@ for (const [site, { at, half, note }] of Object.entries(SITES)) {
   const top = rasteriseScene(sc, { eye: [0, 400, 0.001], target: [0, 0, 0], fov: 30, width: S, height: S, ortho: [-half, half, half, -half] }, { light: GAME_RIG, background: [63, 95, 114] });
   const d = half * 1.6;
   const oblique = rasteriseScene(sc, { eye: [-d * 0.55, d * 0.55, d * 0.95], target: [0, 0, -half * 0.05], fov: 40, width: S, height: S }, { light: GAME_RIG, background: [201, 214, 224] });
-  // Close-up: an eye 5 m up, ~28 m south-west of the drawn boat nearest the site centre (`focus` names one).
+  // Close-up: an eye 8 m up (a quay or bridge), ~25 m south-west of the drawn boat nearest the site centre (`focus` names one).
   const kx = 111_320 * Math.cos(at[1] * Math.PI / 180), ky = 110_540;
   const centreOf = (b: Houseboat) => { const n = b.ring.length - 1; let x = 0, y = 0; for (let i = 0; i < n; i++) { x += (b.ring[i][0] - at[0]) * kx; y += (b.ring[i][1] - at[1]) * ky; } return [x / n, y / n]; };
   const focusBoat = boats.find(b => b.id === (process.argv.find(a => a.startsWith('--focus='))?.slice(8) ?? SITES[site].focus)) ?? boats.filter(b => !b.stale).sort((p, q) => Math.hypot(...centreOf(p)) - Math.hypot(...centreOf(q)))[0];
   const [fx, fy] = centreOf(focusBoat);
-  const close = rasteriseScene(sc, { eye: [fx - 20, 5, -fy + 20], target: [fx, 1.2, -fy], fov: 50, width: S, height: S }, { light: GAME_RIG, background: [201, 214, 224] });
+  const close = rasteriseScene(sc, { eye: [fx - 17, 8, -fy + 17], target: [fx, 1.2, -fy], fov: 50, width: S, height: S }, { light: GAME_RIG, background: [201, 214, 224] });
   const png = (img: { width: number; height: number; rgba: Uint8ClampedArray }) => sharp(Buffer.from(img.rgba.buffer, img.rgba.byteOffset, img.rgba.byteLength), { raw: { width: img.width, height: img.height, channels: 4 } }).png().toBuffer();
   const panels = [
     { b: photoPng, t: `${site}: PDOK 2026 orthophoto, OSM outlines (red: hidden)` },
     { b: await png(top), t: `generator, top (${tag})` },
     { b: await png(oblique), t: `generator, oblique from SW (${tag})` },
-    { b: await png(close), t: `close-up of ${focusBoat.id}, 28 m (${tier} tier${parts ? '' : ', parts off'})` },
+    { b: await png(close), t: `close-up of ${focusBoat.id}, 25 m (${tier} tier${parts ? '' : ', parts off'})` },
   ];
   const W = panels.length * (S + 6);
   const comps: sharp.OverlayOptions[] = [{ input: label(note, W), left: 0, top: 0 }];

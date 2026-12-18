@@ -2079,7 +2079,7 @@ export class ThreeBuildings {
   setHouseboats(boats: readonly Houseboat[]): void {
     this.boats = boats;
     this.boatTiles = houseboatsByTile(boats);
-    this.boatNearTiles = nearBoatsOn() ? houseboatsByTile(boats, NEAR_BOAT_ZOOM) : new Map();
+    this.boatNearTiles = nearBoatsOn() && houseboatPartsOn() ? houseboatsByTile(boats, NEAR_BOAT_ZOOM) : new Map();
     this.nearBoatKeys = new Set();
     this.boatIds = new Set(boats.map(b => b.id));
     for (const entry of this.bakedEntries.values()) this.applyHidden(entry, new Set(entry.ranges.keys()));
