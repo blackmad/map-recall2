@@ -1,0 +1,1596 @@
+{
+ "generated": "2026-12-18",
+ "summary": {
+  "underFault": {
+   "default": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    19,
+    21,
+    23,
+    24,
+    25,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46,
+    48,
+    49
+   ],
+   "registered": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    18,
+    19,
+    21,
+    23,
+    24,
+    25,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46,
+    48,
+    49
+   ]
+  },
+  "registeredLess": [],
+  "noSamples": [
+   16,
+   20,
+   22,
+   26,
+   28,
+   43,
+   47
+  ]
+ },
+ "rows": [
+  {
+   "n": 1,
+   "default": {
+    "id": "piet-kranenbergpad-ring-decks",
+    "way": 39596357,
+    "samples": 17,
+    "groundAbove": 1,
+    "noDeck": 17,
+    "worstAboveM": 1.02,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "cycle:bgtCycle": 30,
+     "cycle:cycleThrough": 5,
+     "wood:osmArea": 2,
+     "paving:bgtSquare": 2
+    }
+   },
+   "registered": {
+    "id": "piet-kranenbergpad-ring-decks",
+    "way": 39596357,
+    "samples": 17,
+    "groundAbove": 0,
+    "noDeck": 17,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 771,
+    "walls": {
+     "deckBody:deck": 8
+    }
+   }
+  },
+  {
+   "n": 2,
+   "default": {
+    "id": "piet-kranenbergpad-a10-south-abutment",
+    "way": 39596357,
+    "samples": 10,
+    "groundAbove": 9,
+    "noDeck": 10,
+    "worstAboveM": 6.15,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "cycle:bgtCycle": 50,
+     "cycle:cycleThrough": 14,
+     "paving:bgtSquare": 8,
+     "furniture:park": 8
+    }
+   },
+   "registered": {
+    "id": "piet-kranenbergpad-a10-south-abutment",
+    "way": 39596357,
+    "samples": 10,
+    "groundAbove": 1,
+    "noDeck": 0,
+    "worstAboveM": 1.03,
+    "deckTrisOverWay": 10,
+    "deckM2": 365,
+    "walls": {
+     "deckBody:deck": 552,
+     "paving:bgtSquare": 30,
+     "furniture:park": 8,
+     "kerb:bgtKerb": 1
+    }
+   }
+  },
+  {
+   "n": 3,
+   "default": {
+    "id": "amstelveenseweg-ring-decks",
+    "way": 184282707,
+    "samples": 11,
+    "groundAbove": 8,
+    "noDeck": 11,
+    "worstAboveM": 2.25,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 1008,
+     "paving:bgtFoot": 1
+    }
+   },
+   "registered": {
+    "id": "amstelveenseweg-ring-decks",
+    "way": 184282707,
+    "samples": 11,
+    "groundAbove": 0,
+    "noDeck": 11,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 8012,
+    "walls": {
+     "deckBody:other": 1092
+    }
+   }
+  },
+  {
+   "n": 4,
+   "default": {
+    "id": "overschiestraat-underpass",
+    "way": 144868503,
+    "samples": 1,
+    "groundAbove": 0,
+    "noDeck": 1,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:deck": 206,
+     "land:untraced": 2
+    }
+   },
+   "registered": {
+    "id": "overschiestraat-underpass",
+    "way": 144868503,
+    "samples": 1,
+    "groundAbove": 0,
+    "noDeck": 1,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 1675,
+    "walls": {
+     "deckBody:deck": 1522,
+     "asphalt:bgtCarriage": 17,
+     "kerb:bgtKerb": 5,
+     "lawn:bgtVerge": 3
+    }
+   }
+  },
+  {
+   "n": 5,
+   "default": {
+    "id": "vlaardingenlaan-a10-underpass",
+    "way": 738596215,
+    "samples": 21,
+    "groundAbove": 0,
+    "noDeck": 21,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "kerb:bgtKerb": 1,
+     "paving:bgtFoot": 0
+    }
+   },
+   "registered": {
+    "id": "vlaardingenlaan-a10-underpass",
+    "way": 738596215,
+    "samples": 21,
+    "groundAbove": 15,
+    "noDeck": 15,
+    "worstAboveM": 7.14,
+    "deckTrisOverWay": 6,
+    "deckM2": 420,
+    "walls": {
+     "deckBody:deck": 832,
+     "park:osmArea": 1,
+     "kerb:bgtKerb": 0
+    }
+   }
+  },
+  {
+   "n": 6,
+   "default": {
+    "id": "delflandlaan-under-cornelis-lelylaan",
+    "way": 465058623,
+    "samples": 20,
+    "groundAbove": 15,
+    "noDeck": 20,
+    "worstAboveM": 2.23,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 182,
+     "kerb:bgtKerb": 1
+    }
+   },
+   "registered": {
+    "id": "delflandlaan-under-cornelis-lelylaan",
+    "way": 465058623,
+    "samples": 20,
+    "groundAbove": 0,
+    "noDeck": 20,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 269,
+     "kerb:bgtKerb": 1
+    }
+   }
+  },
+  {
+   "n": 7,
+   "default": {
+    "id": "jan-van-galenstraat-ring-rail",
+    "way": 27379110,
+    "samples": 13,
+    "groundAbove": 0,
+    "noDeck": 13,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 96,
+     "paving:bgtFoot": 1
+    }
+   },
+   "registered": {
+    "id": "jan-van-galenstraat-ring-rail",
+    "way": 27379110,
+    "samples": 13,
+    "groundAbove": 0,
+    "noDeck": 13,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 130,
+     "paving:bgtFoot": 0
+    }
+   }
+  },
+  {
+   "n": 8,
+   "default": {
+    "id": "ringweg-west-fly-over",
+    "way": 1539427989,
+    "samples": 24,
+    "groundAbove": 0,
+    "noDeck": 24,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {}
+   },
+   "registered": {
+    "id": "ringweg-west-fly-over",
+    "way": 1539427989,
+    "samples": 24,
+    "groundAbove": 2,
+    "noDeck": 24,
+    "worstAboveM": 2.58,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "park:osmArea": 36,
+     "asphalt:bgtCarriage": 24,
+     "lawn:bgtVerge": 9,
+     "furniture:park": 4
+    }
+   }
+  },
+  {
+   "n": 9,
+   "default": {
+    "id": "parnassusweg-ring-decks",
+    "way": 738575138,
+    "samples": 21,
+    "groundAbove": 0,
+    "noDeck": 21,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 1396,
+     "asphalt:bgtCarriage": 12,
+     "paving:bgtFoot": 0
+    }
+   },
+   "registered": {
+    "id": "parnassusweg-ring-decks",
+    "way": 738575138,
+    "samples": 21,
+    "groundAbove": 0,
+    "noDeck": 21,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 3012,
+    "walls": {
+     "deckBody:other": 1469,
+     "paving:bgtFoot": 1
+    }
+   }
+  },
+  {
+   "n": 10,
+   "default": {
+    "id": "beethovenstraat-ring-decks",
+    "way": 738548298,
+    "samples": 21,
+    "groundAbove": 0,
+    "noDeck": 21,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 280
+    }
+   },
+   "registered": {
+    "id": "beethovenstraat-ring-decks",
+    "way": 738548298,
+    "samples": 21,
+    "groundAbove": 0,
+    "noDeck": 21,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 2767,
+    "walls": {
+     "deckBody:deck": 1460,
+     "deckBody:other": 315
+    }
+   }
+  },
+  {
+   "n": 11,
+   "default": {
+    "id": "europaboulevard-ring-decks",
+    "way": 1240855532,
+    "samples": 22,
+    "groundAbove": 0,
+    "noDeck": 22,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 2498
+    }
+   },
+   "registered": {
+    "id": "europaboulevard-ring-decks",
+    "way": 1240855532,
+    "samples": 22,
+    "groundAbove": 0,
+    "noDeck": 22,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 7946,
+    "walls": {
+     "deckBody:other": 2559
+    }
+   }
+  },
+  {
+   "n": 12,
+   "default": {
+    "id": "bos-en-lommerweg-ring-rail",
+    "way": 739521297,
+    "samples": 6,
+    "groundAbove": 0,
+    "noDeck": 6,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 206,
+     "paving:bgtSquare": 1
+    }
+   },
+   "registered": {
+    "id": "bos-en-lommerweg-ring-rail",
+    "way": 739521297,
+    "samples": 6,
+    "groundAbove": 0,
+    "noDeck": 6,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 208,
+     "paving:bgtFoot": 1,
+     "paving:bgtSquare": 1
+    }
+   }
+  },
+  {
+   "n": 13,
+   "default": {
+    "id": "wiltzanghlaan-ring-rail",
+    "way": 739531592,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 396
+    }
+   },
+   "registered": {
+    "id": "wiltzanghlaan-ring-rail",
+    "way": 739531592,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 411
+    }
+   }
+  },
+  {
+   "n": 14,
+   "default": {
+    "id": "henk-sneevlietweg-a10-junction",
+    "way": 852173505,
+    "samples": 10,
+    "groundAbove": 7,
+    "noDeck": 10,
+    "worstAboveM": 1.16,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {}
+   },
+   "registered": {
+    "id": "henk-sneevlietweg-a10-junction",
+    "way": 852173505,
+    "samples": 10,
+    "groundAbove": 0,
+    "noDeck": 4,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 6,
+    "deckM2": 917,
+    "walls": {
+     "lawn:bgtVerge": 132
+    }
+   }
+  },
+  {
+   "n": 15,
+   "default": {
+    "id": "vlaardingenlaan-a10-west-slip",
+    "way": 738596215,
+    "samples": 8,
+    "groundAbove": 0,
+    "noDeck": 8,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "kerb:bgtKerb": 2,
+     "paving:bgtFoot": 1
+    }
+   },
+   "registered": {
+    "id": "vlaardingenlaan-a10-west-slip",
+    "way": 738596215,
+    "samples": 8,
+    "groundAbove": 0,
+    "noDeck": 1,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 7,
+    "deckM2": 510,
+    "walls": {
+     "deckBody:deck": 480,
+     "kerb:bgtKerb": 1
+    }
+   }
+  },
+  {
+   "n": 16,
+   "default": {
+    "id": "a10-coen-junction-over-rail",
+    "way": 293658310,
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 83
+    }
+   },
+   "registered": {
+    "id": "a10-coen-junction-over-rail",
+    "way": 293658310,
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:deck": 3304,
+     "deckBody:other": 83
+    }
+   }
+  },
+  {
+   "n": 17,
+   "default": {
+    "id": "a10-basisweg",
+    "way": 462703148,
+    "samples": 16,
+    "groundAbove": 3,
+    "noDeck": 16,
+    "worstAboveM": 1.04,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "furniture:park": 1
+    }
+   },
+   "registered": {
+    "id": "a10-basisweg",
+    "way": 462703148,
+    "samples": 16,
+    "groundAbove": 0,
+    "noDeck": 2,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 14,
+    "deckM2": 3101,
+    "walls": {
+     "deckBody:deck": 1320,
+     "asphalt:bgtCarriage": 2,
+     "furniture:park": 1
+    }
+   }
+  },
+  {
+   "n": 18,
+   "default": {
+    "id": "a10-changiweg-over-rail",
+    "way": 192249756,
+    "samples": 1,
+    "groundAbove": 0,
+    "noDeck": 1,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "asphalt:bgtCarriage": 46
+    }
+   },
+   "registered": {
+    "id": "a10-changiweg-over-rail",
+    "way": 192249756,
+    "samples": 1,
+    "groundAbove": 0,
+    "noDeck": 1,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 9514,
+    "walls": {
+     "deckBody:deck": 2774,
+     "asphalt:bgtCarriage": 6
+    }
+   }
+  },
+  {
+   "n": 19,
+   "default": {
+    "id": "kabelweg-ring-rail",
+    "way": 1447243948,
+    "samples": 5,
+    "groundAbove": 4,
+    "noDeck": 5,
+    "worstAboveM": 1.3,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 78
+    }
+   },
+   "registered": {
+    "id": "kabelweg-ring-rail",
+    "way": 1447243948,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 85
+    }
+   }
+  },
+  {
+   "n": 20,
+   "default": {
+    "id": "solitudolaan-rail",
+    "way": 7047669,
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 31,
+     "paving:bgtFoot": 0
+    }
+   },
+   "registered": {
+    "id": "solitudolaan-rail",
+    "way": 7047669,
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 31,
+     "paving:bgtFoot": 0
+    }
+   }
+  },
+  {
+   "n": 21,
+   "default": {
+    "id": "kruislaan-under-gooilijn",
+    "way": 503532311,
+    "samples": 3,
+    "groundAbove": 0,
+    "noDeck": 3,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 848,
+     "deckBody:deck": 207,
+     "bare:park": 3
+    }
+   },
+   "registered": {
+    "id": "kruislaan-under-gooilijn",
+    "way": 503532311,
+    "samples": 3,
+    "groundAbove": 0,
+    "noDeck": 3,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 1312,
+     "cycle:bgtCycle": 21,
+     "deckBody:deck": 6,
+     "bare:park": 6
+    }
+   }
+  },
+  {
+   "n": 22,
+   "default": {
+    "id": "bickers-passage-under-rail-viaduct",
+    "way": 487447231,
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 3277
+    }
+   },
+   "registered": {
+    "id": "bickers-passage-under-rail-viaduct",
+    "way": 487447231,
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 3279
+    }
+   }
+  },
+  {
+   "n": 23,
+   "default": {
+    "id": "tussen-de-bogen-under-rail-viaduct",
+    "way": 83187136,
+    "samples": 1,
+    "groundAbove": 0,
+    "noDeck": 1,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 830
+    }
+   },
+   "registered": {
+    "id": "tussen-de-bogen-under-rail-viaduct",
+    "way": 83187136,
+    "samples": 1,
+    "groundAbove": 0,
+    "noDeck": 1,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 833
+    }
+   }
+  },
+  {
+   "n": 24,
+   "default": {
+    "id": "planciusstraat-under-rail-viaduct",
+    "way": 83700578,
+    "samples": 17,
+    "groundAbove": 0,
+    "noDeck": 17,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 1927
+    }
+   },
+   "registered": {
+    "id": "planciusstraat-under-rail-viaduct",
+    "way": 83700578,
+    "samples": 17,
+    "groundAbove": 0,
+    "noDeck": 17,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 1946
+    }
+   }
+  },
+  {
+   "n": 25,
+   "default": {
+    "id": "houtmankade-under-rail",
+    "way": 199234615,
+    "samples": 17,
+    "groundAbove": 0,
+    "noDeck": 17,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 1376
+    }
+   },
+   "registered": {
+    "id": "houtmankade-under-rail",
+    "way": 199234615,
+    "samples": 17,
+    "groundAbove": 0,
+    "noDeck": 17,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 1377
+    }
+   }
+  },
+  {
+   "n": 26,
+   "default": {
+    "id": "auto-rail-238-835",
+    "way": "wNaN not in the cell",
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 3,
+    "walls": {
+     "deckBody:other": 1341,
+     "quay:quay": 49
+    }
+   },
+   "registered": {
+    "id": "auto-rail-238-835",
+    "way": "wNaN not in the cell",
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 3,
+    "walls": {
+     "deckBody:other": 1512,
+     "quay:quay": 25
+    }
+   }
+  },
+  {
+   "n": 27,
+   "default": {
+    "id": "auto-rail-289-823",
+    "way": 678935762,
+    "samples": 11,
+    "groundAbove": 0,
+    "noDeck": 11,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 3,
+    "walls": {
+     "deckBody:other": 1187,
+     "quay:quay": 38
+    }
+   },
+   "registered": {
+    "id": "auto-rail-289-823",
+    "way": 678935762,
+    "samples": 11,
+    "groundAbove": 0,
+    "noDeck": 11,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 3,
+    "walls": {
+     "deckBody:other": 1215,
+     "quay:quay": 30
+    }
+   }
+  },
+  {
+   "n": 28,
+   "default": {
+    "id": "auto-rail-267-885",
+    "way": "wNaN not in the cell",
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 1948,
+     "quay:quay": 111
+    }
+   },
+   "registered": {
+    "id": "auto-rail-267-885",
+    "way": "wNaN not in the cell",
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 2214,
+     "quay:quay": 92,
+     "kerb:bgtKerb": 2
+    }
+   }
+  },
+  {
+   "n": 29,
+   "default": {
+    "id": "auto-rail-308-855",
+    "way": 678935762,
+    "samples": 6,
+    "groundAbove": 0,
+    "noDeck": 6,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 660,
+     "quay:quay": 32
+    }
+   },
+   "registered": {
+    "id": "auto-rail-308-855",
+    "way": 678935762,
+    "samples": 6,
+    "groundAbove": 0,
+    "noDeck": 6,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 670,
+     "quay:quay": 23,
+     "kerb:bgtKerb": 0
+    }
+   }
+  },
+  {
+   "n": 30,
+   "default": {
+    "id": "auto-rail-2197-222",
+    "way": 1178529647,
+    "samples": 7,
+    "groundAbove": 6,
+    "noDeck": 7,
+    "worstAboveM": 4.36,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 12,
+     "furniture:park": 4,
+     "paving:bgtFoot": 1,
+     "kerb:bgtKerb": 0
+    }
+   },
+   "registered": {
+    "id": "auto-rail-2197-222",
+    "way": 1178529647,
+    "samples": 7,
+    "groundAbove": 4,
+    "noDeck": 7,
+    "worstAboveM": 3.44,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 23,
+     "furniture:park": 4,
+     "kerb:bgtKerb": 0,
+     "gravel:bgtCarriage": 0
+    }
+   }
+  },
+  {
+   "n": 31,
+   "default": {
+    "id": "auto-rail-2236-260",
+    "way": 1178529647,
+    "samples": 11,
+    "groundAbove": 7,
+    "noDeck": 11,
+    "worstAboveM": 2.3,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 32
+    }
+   },
+   "registered": {
+    "id": "auto-rail-2236-260",
+    "way": 1178529647,
+    "samples": 11,
+    "groundAbove": 7,
+    "noDeck": 11,
+    "worstAboveM": 1.81,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 36
+    }
+   }
+  },
+  {
+   "n": 32,
+   "default": {
+    "id": "auto-rail-2248-53",
+    "way": 738248473,
+    "samples": 9,
+    "groundAbove": 7,
+    "noDeck": 9,
+    "worstAboveM": 2.91,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "paving:bgtFoot": 1,
+     "kerb:bgtKerb": 0
+    }
+   },
+   "registered": {
+    "id": "auto-rail-2248-53",
+    "way": 738248473,
+    "samples": 9,
+    "groundAbove": 2,
+    "noDeck": 9,
+    "worstAboveM": 2.52,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "paving:bgtFoot": 1,
+     "kerb:bgtKerb": 0
+    }
+   }
+  },
+  {
+   "n": 33,
+   "default": {
+    "id": "auto-rail-2190-346",
+    "way": 501057682,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 1482,
+     "deckBody:deck": 49
+    }
+   },
+   "registered": {
+    "id": "auto-rail-2190-346",
+    "way": 501057682,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 1482,
+     "deckBody:deck": 49
+    }
+   }
+  },
+  {
+   "n": 34,
+   "default": {
+    "id": "auto-rail-2096-734",
+    "way": 7045652,
+    "samples": 17,
+    "groundAbove": 7,
+    "noDeck": 17,
+    "worstAboveM": 1.44,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 47
+    }
+   },
+   "registered": {
+    "id": "auto-rail-2096-734",
+    "way": 7045652,
+    "samples": 17,
+    "groundAbove": 0,
+    "noDeck": 17,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 88
+    }
+   }
+  },
+  {
+   "n": 35,
+   "default": {
+    "id": "auto-rail-1803-1345",
+    "way": 1526753229,
+    "samples": 6,
+    "groundAbove": 0,
+    "noDeck": 6,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 196
+    }
+   },
+   "registered": {
+    "id": "auto-rail-1803-1345",
+    "way": 1526753229,
+    "samples": 6,
+    "groundAbove": 0,
+    "noDeck": 6,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 214
+    }
+   }
+  },
+  {
+   "n": 36,
+   "default": {
+    "id": "auto-rail-2088-977",
+    "way": 26144351,
+    "samples": 9,
+    "groundAbove": 7,
+    "noDeck": 9,
+    "worstAboveM": 2.84,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "kerb:bgtKerb": 1
+    }
+   },
+   "registered": {
+    "id": "auto-rail-2088-977",
+    "way": 26144351,
+    "samples": 9,
+    "groundAbove": 1,
+    "noDeck": 9,
+    "worstAboveM": 1.57,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "kerb:bgtKerb": 1
+    }
+   }
+  },
+  {
+   "n": 37,
+   "default": {
+    "id": "auto-rail-2133-978",
+    "way": 26144351,
+    "samples": 7,
+    "groundAbove": 6,
+    "noDeck": 7,
+    "worstAboveM": 3.22,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {}
+   },
+   "registered": {
+    "id": "auto-rail-2133-978",
+    "way": 26144351,
+    "samples": 7,
+    "groundAbove": 2,
+    "noDeck": 7,
+    "worstAboveM": 2.75,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "paving:bgtBerm": 0
+    }
+   }
+  },
+  {
+   "n": 38,
+   "default": {
+    "id": "auto-rail-2158-978",
+    "way": 26144486,
+    "samples": 10,
+    "groundAbove": 8,
+    "noDeck": 10,
+    "worstAboveM": 4.21,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "kerb:bgtKerb": 1
+    }
+   },
+   "registered": {
+    "id": "auto-rail-2158-978",
+    "way": 26144486,
+    "samples": 10,
+    "groundAbove": 2,
+    "noDeck": 10,
+    "worstAboveM": 2.98,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "paving:bgtBerm": 0
+    }
+   }
+  },
+  {
+   "n": 39,
+   "default": {
+    "id": "auto-rail-2177-979",
+    "way": 26144486,
+    "samples": 6,
+    "groundAbove": 0,
+    "noDeck": 6,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "kerb:bgtKerb": 1
+    }
+   },
+   "registered": {
+    "id": "auto-rail-2177-979",
+    "way": 26144486,
+    "samples": 6,
+    "groundAbove": 0,
+    "noDeck": 6,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 33
+    }
+   }
+  },
+  {
+   "n": 40,
+   "default": {
+    "id": "auto-subway-1136-2455",
+    "way": 1302868930,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 81
+    }
+   },
+   "registered": {
+    "id": "auto-subway-1136-2455",
+    "way": 1302868930,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 83
+    }
+   }
+  },
+  {
+   "n": 41,
+   "default": {
+    "id": "auto-rail-1116-2460",
+    "way": 708138749,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 63
+    }
+   },
+   "registered": {
+    "id": "auto-rail-1116-2460",
+    "way": 708138749,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 65
+    }
+   }
+  },
+  {
+   "n": 42,
+   "default": {
+    "id": "auto-rail-3344-2095",
+    "way": 15073031,
+    "samples": 12,
+    "groundAbove": 0,
+    "noDeck": 12,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 292
+    }
+   },
+   "registered": {
+    "id": "auto-rail-3344-2095",
+    "way": 15073031,
+    "samples": 12,
+    "groundAbove": 0,
+    "noDeck": 12,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 394
+    }
+   }
+  },
+  {
+   "n": 43,
+   "default": {
+    "id": "auto-jan-van-galenstraat-3959-226",
+    "way": 7382618,
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "kerb:bgtKerb": 1,
+     "furniture:park": 1
+    }
+   },
+   "registered": {
+    "id": "auto-jan-van-galenstraat-3959-226",
+    "way": 7382618,
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 1233,
+    "walls": {
+     "kerb:bgtKerb": 2,
+     "furniture:park": 1
+    }
+   }
+  },
+  {
+   "n": 44,
+   "default": {
+    "id": "auto-subway-1787-3007",
+    "way": 737941830,
+    "samples": 8,
+    "groundAbove": 0,
+    "noDeck": 8,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 117,
+    "walls": {
+     "deckBody:other": 315
+    }
+   },
+   "registered": {
+    "id": "auto-subway-1787-3007",
+    "way": 737941830,
+    "samples": 8,
+    "groundAbove": 0,
+    "noDeck": 8,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 117,
+    "walls": {
+     "deckBody:other": 493
+    }
+   }
+  },
+  {
+   "n": 45,
+   "default": {
+    "id": "auto-rail-3046-2816",
+    "way": 839674515,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 473,
+     "quay:quay": 39
+    }
+   },
+   "registered": {
+    "id": "auto-rail-3046-2816",
+    "way": 839674515,
+    "samples": 5,
+    "groundAbove": 0,
+    "noDeck": 5,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 488,
+     "quay:quay": 39
+    }
+   }
+  },
+  {
+   "n": 46,
+   "default": {
+    "id": "auto-subway-1294-2906",
+    "way": 1303260514,
+    "samples": 13,
+    "groundAbove": 0,
+    "noDeck": 13,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 786
+    }
+   },
+   "registered": {
+    "id": "auto-subway-1294-2906",
+    "way": 1303260514,
+    "samples": 13,
+    "groundAbove": 0,
+    "noDeck": 13,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 815
+    }
+   }
+  },
+  {
+   "n": 47,
+   "default": {
+    "id": "auto-cornelis-lelylaan-3884-1301",
+    "way": 7382942,
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 58,
+     "kerb:bgtKerb": 1,
+     "furniture:park": 1
+    }
+   },
+   "registered": {
+    "id": "auto-cornelis-lelylaan-3884-1301",
+    "way": 7382942,
+    "samples": 0,
+    "groundAbove": 0,
+    "noDeck": 0,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 839,
+    "walls": {
+     "deckBody:other": 58,
+     "asphalt:bgtCarriage": 6,
+     "kerb:bgtKerb": 2,
+     "furniture:park": 1
+    }
+   }
+  },
+  {
+   "n": 48,
+   "default": {
+    "id": "auto-cornelis-lelylaan-3915-1359",
+    "way": 741640646,
+    "samples": 1,
+    "groundAbove": 1,
+    "noDeck": 1,
+    "worstAboveM": 3.22,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 37,
+     "furniture:park": 1
+    }
+   },
+   "registered": {
+    "id": "auto-cornelis-lelylaan-3915-1359",
+    "way": 741640646,
+    "samples": 1,
+    "groundAbove": 1,
+    "noDeck": 0,
+    "worstAboveM": 3.76,
+    "deckTrisOverWay": 1,
+    "deckM2": 816,
+    "walls": {
+     "deckBody:other": 38,
+     "paving:bgtBerm": 8,
+     "asphalt:bgtCarriage": 3,
+     "park:osmArea": 1
+    }
+   }
+  },
+  {
+   "n": 49,
+   "default": {
+    "id": "auto-subway-4106-1646",
+    "way": 935010192,
+    "samples": 6,
+    "groundAbove": 0,
+    "noDeck": 6,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 821
+    }
+   },
+   "registered": {
+    "id": "auto-subway-4106-1646",
+    "way": 935010192,
+    "samples": 6,
+    "groundAbove": 0,
+    "noDeck": 6,
+    "worstAboveM": 0,
+    "deckTrisOverWay": 0,
+    "deckM2": 0,
+    "walls": {
+     "deckBody:other": 824
+    }
+   }
+  }
+ ]
+}
