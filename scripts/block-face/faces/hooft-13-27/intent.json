@@ -18,6 +18,7 @@
   "note": "PC Hooftstraat 13-27 (odd): the quiet Hobbemastraat end, mostly houses over a few small shops; white aedicule axes, console balconies, a black-painted front (15), a white attic storey (19), the De Posthoorn café (27)."
  },
  "continuity": {
+  "shopRooms": {"evidence": "strip 2024-12-11: lit, furnished shop rooms behind the display glass (feedback 39a05e65, 3bf229b3, 64515296, 12e1715a: the flat lit pane read as a beige panel)"},
   "streetLevel": "shared",
   "corniceGroups": [],
   "identical": [],

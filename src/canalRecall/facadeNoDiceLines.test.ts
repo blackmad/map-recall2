@@ -46,3 +46,37 @@ test('a register can still state scaffolding', () => {
   const u = used([wall(SUMATRAKADE[0], 'front', 'modern', { registerForce: ['scaffolding'] })]);
   assert.ok(u.includes('scaffolding'));
 });
+
+// Named regressions, lane faces-20261217 (feedback triage 2026-12-17, class "white box on the facade"): the post-war dice
+// part 'satellite-dishes' drew three 0.6 m light squares 0.9 m off the wall at hashed spots, the "random white box"
+// beside a window. Pands picked at each note's pose (scripts/feedback/pose-raycast.mjs) and their extras built as the near
+// tier builds them (scripts/feedback/extras-of.ts): 35876a31 Haarlemmer Houttuinen, a4a48f0e Dam, c3ea920d Herenmarkt.
+// 08920521 (Overtoom 161, a 2.5 m grey panel over the ground windows) was the dice 'garage-door', off since garageFit.
+const WHITE_BOX = {
+  '35876a31': ['NL.IMBAG.Pand.0363100012175051', 'NL.IMBAG.Pand.0363100012167811'],
+  a4a48f0e: ['w747924620'],
+  c3ea920d: ['NL.IMBAG.Pand.0363100012175206'],
+};
+const GREY_PANEL = { '08920521': ['NL.IMBAG.Pand.0363100012118761'] };
+
+test('satellite dishes are never dice: no floating white squares on the reported post-war walls', () => {
+  // main retired the part outright on 2026-12-17 (Pieter Calandlaan note); either way it must never be rolled.
+  assert.ok((WALL_COMPONENTS.find(c => c.id === 'satellite-dishes')?.p ?? 0) === 0);
+  for (const [note, ids] of Object.entries({ ...WHITE_BOX, ...GREY_PANEL })) for (const id of ids) {
+    const contexts = [0, 1, 2].map(k => wall(id, `${id}:w${k}`, 'postwar'));
+    const u = used(contexts);
+    assert.ok(!u.includes('satellite-dishes'), `${note} ${id}: satellite-dishes`);
+    assert.ok(!u.includes('garage-door'), `${note} ${id}: garage-door`);
+  }
+});
+
+// Named regression, lane faces-20261217: note d3d4d950 (Buiten Oranjestraat, "ugly overlap"): the dice 'warehouse-shutters'
+// stacked dark-red loading doors up the middle of pand 0363100012253730's canal front, over its upper windows
+// (scripts/feedback/extras-of.ts --with=warehouse-shutters --near=4.88736,52.38242,60 found it alone). A warehouse states them.
+test('warehouse shutters are never dice; a stated warehouse keeps them', () => {
+  assert.equal(WALL_COMPONENTS.find(c => c.id === 'warehouse-shutters')?.p, 0);
+  const id = 'NL.IMBAG.Pand.0363100012253730';
+  const canal = (over: Partial<ExtraContext> = {}) => wall(id, `${id}:front`, 'canal', { top: 13, layout: { bays: 3, bayWidthM: 2, groundM: 3.2, storeys: 3, storeyM: 3, doorBays: [1] }, ...over });
+  assert.ok(!used([canal()]).includes('warehouse-shutters'));
+  assert.ok(used([canal({ registerForce: ['warehouse-shutters'] })]).includes('warehouse-shutters'));
+});

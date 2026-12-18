@@ -1,0 +1,33 @@
+{
+ "id": "olvg-west",
+ "name": "OLVG West",
+ "landmarkId": "olvg-west",
+ "heightMetres": 42,
+ "bagYear": 1966,
+ "galleryView": {
+  "yawDeg": 285,
+  "pitchDeg": 14
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012074757 (3DBAG CC BY 4.0, BAG CC0; OLVG West, Jan Tooropstraat 164) in native east/south metres (scripts/landmarks/olvg-west-footprints.json, bag-shell-prepare.ts); the Jan Tooropstraat front (ring edges 57, 59, 61) read from Gemeente Amsterdam panoramas recording_2025-10-02_13-35-18_00371 and _00365 (2025-10-02), 2025_10_10_07_13_12_00424 and _00427 (2025-10-10) and TMX7316010203-002500_pano_0001_002588 and _002584 (2022-04-08), CC BY 4.0. Per wall in scripts/landmarks/olvg-west-inventory.json.",
+ "materialOverrides": {
+  "brick": "#6a5f5c",
+  "concrete": "#d6d8d6",
+  "white": "#eef0ee",
+  "stone": "#e2dccb",
+  "frame": "#3c4043",
+  "glass": "#66737a",
+  "dark": "#3b3c3d",
+  "ochre": "#a8693c",
+  "blue": "#2d5fae",
+  "bronze": "#2e2f30",
+  "slate": "#55585a"
+ },
+ "attribution": {
+  "title": "OLVG West, Jan Tooropstraat 164, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-10-02_13-35-18_00365/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012074757 (CC0): the Jan Tooropstraat front as photographed, two dark brick slabs on white columns over the open bicycle undercroft with ribbon windows and cream bands, the glazed two-storey entrance hall with timber fins, its white column, vestibule and the house number 164, the white 1966 block and the south slab's white stair tower, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}

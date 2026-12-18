@@ -97,7 +97,7 @@ import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX } from './nearRooms.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase } from './modelFronts.js';
-import { shop3dInteriorsOn } from './shopProps/flags.js';
+import { roomFadeOn, shop3dInteriorsOn } from './shopProps/flags.js';
 import { DETAIL_LEAD_M, DETAIL_LEAD_M_TOUCH, DETAIL_MAX_TILES, DETAIL_MAX_TILES_TOUCH, detailBlock, ringDistanceToTile, type DetailBlock } from './detailRing.js';
 import { ringDetailKeys } from './engine/frameBudget.js';
 import { ROUTE_AHEAD_M, ROUTE_AHEAD_MAX_TILES, headingAheadTiles, routeAheadTiles, withAhead } from './engine/routeAhead.js';
@@ -376,6 +376,8 @@ const CHUNK_FADE = (() => {
  */
 /** Arriving chunks dissolve in over this long (fadeIn); `?chunkFade=0` or `window.__canalRecallChunkFade = false` turns it off. */
 const CHUNK_FADE_MS = 360;
+/** A rooms chunk's dissolve (lane storefront-20261217, `?roomFade`): slower than a chunk's, the interior comes up. */
+const ROOM_FADE_MS = 900;
 /**
  * Complementary dissolve (swapComplement.ts, lane R1-A #223): the mesh a dissolving chunk replaces (the coarse shells
  * under a detail chunk, a rebuilt chunk's old mesh) draws only where the newcomer does not, on the city look's
@@ -2744,7 +2746,9 @@ export class ThreeBuildings {
    * whole as kits come and go) cross-fades too with `?kitFade` (default on since P3 #328) (engine/popFade.ts, lane P2 #325): its rebuilds were the
    * aerial pan's largest unfaded swap, 29 a minute beyond 1.2 km.
    */
-  private fades(key: string): boolean { return CHUNK_FADE && (!isKitKey(key) || KIT_FADE) && !isRoomKey(key) && !this.basemapHeld; }
+  // Lane storefront-20261217 (`?roomFade`, shopProps/flags.ts roomFadeOn; note 0187b03e): a rooms chunk dissolves in over
+  // ROOM_FADE_MS behind the glass its panes showed, before the walls chunk's dark back (retailFront.ts paneGlassOn).
+  private fades(key: string): boolean { return CHUNK_FADE && (!isKitKey(key) || KIT_FADE) && (!isRoomKey(key) || roomFadeOn()) && !this.basemapHeld; }
 
   /** SWAP_FADE: dissolve a leaving chunk's mesh out (removed when it has gone); false when its material cannot. */
   private fadeOut(mesh: any, ids?: ReadonlySet<string>): boolean {
@@ -2789,7 +2793,7 @@ export class ThreeBuildings {
     if (!this.fading.size && !this.leaving.size) return;
     const now = performance.now();
     for (const [key, f] of this.fading) {
-      const t = (now - f.start) / CHUNK_FADE_MS;
+      const t = (now - f.start) / (isRoomKey(key) ? ROOM_FADE_MS : CHUNK_FADE_MS);
       if (t < 1) {
         const value = global * t;
         f.clone.uniforms.cityFade.value = value;

@@ -2,7 +2,7 @@
 // (context.player, converted to lng/lat through the note's camera centre) at its heading, with the note's camera
 // (`cam=fps` when the note's world pitch is past the chase cap of 75, the first-person eye). One frame per variant.
 //   PW_PORT=4496 node scripts/feedback/note-pose-shots.mjs <outdir> --notes 92c11038,82a2c4e9 [--variants 'before=;after=x=1']
-//     [--queue .cache/canal-feedback/queue-open.json] [--settle 6] [--extra name:lng,lat,bearing[,fps]] [--phone]
+//     [--queue .cache/canal-feedback/queue-open.json] [--settle 6] [--extra name:lng,lat,bearing[,fps]] [--phone] [--size 1280x800] [--quality 82]
 // --phone: an iPhone viewport (390×844 at dpr 3, touch) instead of the desktop 1326×761. --dpr N: the desktop's device
 // pixel ratio (default 1; lane crisp-letters-20261212 judged board lettering at 2).
 // BUNDLES_DIR=<dir> serves that directory's *.bundle.js (an after frame of a source change before the integrator
@@ -47,14 +47,16 @@ const variants = opt('variants', 'base=').split(';').filter(Boolean).map(v => {
   return m ? { tag, bundles: m[1], qs: m[2] } : { tag, bundles: process.env.BUNDLES_DIR || null, qs: rest };
 });
 fs.mkdirSync(outDir, { recursive: true });
-const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
+// Off a Mac (a Linux lane box) the bundled Chromium on SwiftShader.
+const MAC_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const browser = await chromium.launch(fs.existsSync(MAC_CHROME) ? { executablePath: MAC_CHROME, args: ['--use-angle=metal', '--ignore-gpu-blocklist'] } : { ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 // one page per camera kind and eye height (the eye is a page parameter)
 const groups = [...new Set(poses.map(p => `${p.fps ? 1 : 0}|${p.eye ?? ''}`))];
 for (const v of variants) for (const key of groups) {
   const [fpsKey, eyeKey] = key.split('|'), fpsGroup = fpsKey === '1';
   const group = poses.filter(p => `${p.fps ? 1 : 0}|${p.eye ?? ''}` === key);
   if (!group.length) continue;
-  const context = await browser.newContext(process.argv.includes('--phone') ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } : { viewport: { width: 1326, height: 761 }, deviceScaleFactor: Number(opt('dpr', '1')) });
+  const context = await browser.newContext(process.argv.includes('--phone') ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } : { viewport: (([w, h]) => ({ width: w, height: h }))(opt('size', '1326x761').split('x').map(Number)), deviceScaleFactor: Number(opt('dpr', '1')) });
   await context.route(/ingest\.(us\.)?sentry\.io/, r => r.fulfill({ status: 200, body: '{}' }));
   // Lane bare-walls: a variant `tag=!name=file,...|qs` serves staged GLBs in place of the installed ones (an after frame of a
   // chunk recompile before the integrator installs it), as pose-pick-shots.mjs --model does.
@@ -127,7 +129,7 @@ for (const v of variants) for (const key of groups) {
       if (drift[0] > 0.05 || drift[1] > 0.5) console.log(`free pose ${p.name} moved ${drift[0].toFixed(2)} m / ${drift[1].toFixed(1)} deg`);
     }
     const file = path.join(outDir, `${p.name}-${v.tag}.jpg`);
-    await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
+    await page.screenshot({ path: file, type: 'jpeg', quality: Number(opt('quality', '88')) });
     const view = await page.evaluate(() => { const c = canalRecallGame.vectorMap.camera; const m = c?.center?.(); return { zoom: c?.zoom?.(), pitch: c?.pitch?.(), bearing: c?.bearing?.(), centre: m && [m.lng, m.lat] }; });
     // The building under the note's anchor, picked as a tap picks it (vectorMap.inspectBuilding, pose-pick-shots.mjs).
     const pick = p.anchor ? await page.evaluate(([ax, ay]) => { const v = canalRecallGame.vectorMap, r = document.querySelector('canvas').getBoundingClientRect(); const h = v.inspectBuilding?.(ax * r.width, ay * r.height, r); return h ? { id: h.id, name: h.name, height: h.height, source: h.source, landmarkId: h.landmarkId, model: h.modelId ?? h.model } : null; }, p.anchor).catch(() => null) : null;

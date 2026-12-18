@@ -21,6 +21,103 @@
 - Receipts gained waterSide, rig, roofCover, deckLife, levels, quay. In-game check (Prinsengracht by the
   Noordermarkt): trees on this pose load after the settle signal in headless runs; that is timing, not this change.
 
+## Signature shopfronts, group 1 (2026-12-17)
+
+David's custom-model order (2026-12-17) starts with signature shopfronts. Dijkman Muziek (Rozengracht, notes d9cd87e3,
+c16f5a91) is a new bespoke GLB over pand 0363100012175000 (3,099 tris, 49 KB; poster board, DIJKMAN fascia, blade sign,
+guitars). The Condomerie (Warmoesstraat 141, 0f8e790d) model got its real front: sandstone piers with roundels, lit
+displays of packets, the shop door. Stubbe's Haring (Haarlemmersluis, 2203c245) gained closed-stall parts in the typed
+kiosk kit (`kiosks/kioskKit.ts`: shutter seams, window with roller box, awning cassettes, fish finial), byte-identical for
+kiosks that do not use them. Group 3 started the same day: Soundgarden (Marnixstraat 164, f3dabdd5) on its 3DBAG
+shell without the template's invented gold sign, and the Food Center Amsterdam gate (c2836fde), triangulated from two
+2025 panoramas over the gatehouse pand. The Dominicuskerk (f49a64fc, sent from build 0d4b6ec, before the 12-14 refresh)
+got its Spuistraat side re-read: seven bays on the BAG buttress stubs, the portal gablet, the openwork balustrade and the
+south transept. Mr. Blou (69c6abf6) got its boards, chalkboards, vitrine and corrugated base through new kiosk kit
+parts (star decals, sign decals, hatch ribs and items, condensed lettering), other kiosks byte-identical. The "too plain" church by Museum Van Loon (4c23ea86) is the Nieuwe Waalse Kerk, Keizersgracht 676 (Godefroy
+1854–56): a bespoke sandstone front on its 3DBAG shell. OLVG West (36515e24) left the old generic `hospital()` path for a bespoke model on its 3DBAG shell with the
+entrance hall; only OLVG Oost still goes through `hospital()`. Dr. Falafel (Nassaukade 900, 984f6672, ec46089f, 54beaaad) is a kiosk-kit landmark, so a
+retail fit could not reach it: the kit gained clear panels with an interior, glass decals and font-outline lettering
+(DejaVu Serif Bold, `scripts/landmarks/kiosk-lettering.json`); the cartoon mascot is an abstract stand-in. Constantijn (b1f7563f) was already modelled on 12-13; its gaps are on the TODO board.
+
+## One front per business; walk and carry the bike (2026-12-17)
+
+- **One front per business** (David 2026-12-17, "we should have multiple fronts on a building"). `shopHost` is on by
+  default (`groundFloor/synth.ts`; `?shopHost=0` off). A pand with several ground-floor units draws one front per business
+  over its own unit (`chainUnitsBeside(..., every)`), and `groundFloor/unitClear.ts` drops a second front for a unit that
+  is listed twice or that the next pand holds as its own row (Mesut on Odin's pand, Kashmir Lounge on 092757). The old
+  "stamp every pand" behaviour moved to `?hostPui=1`. Pins: `npm run test:unit-fronts-pins` (HEMA on the AH pand,
+  Maracuya and Dolores del Dia, Odin, Reshare, Johnny at the Spot).
+- **Walk the bike v2** (David 2026-12-17, yes to both). Stepped bridges are carried (36bb3f52 Trapjesbrug), and bike-free
+  park paths are walked (218082f3 Desideriusbrug into the Erasmuspark); the plaque says "walk your bike" or "carry your
+  bike". The walk-link extract was regenerated (`scripts/routing/stage-walk-links-v2.ts`) and published to
+  `walk-bridges-v1.json`; routes take a walk link only as a short connector. Pins in `scripts/check-canal-car.ts`.
+- `check:bundles-fresh` now checks each part of an `esbuild && esbuild` script: it had skipped
+  `build:canal-three-buildings`, so a stale mesh worker passed the gate.
+
+## Reported issues round 1: storefront fit, shop data staging, faces, riding/search, P.C. Hooftstraat (2026-12-17)
+
+- Triage: all 191 open notes read at their clicked anchor (`docs/handoffs/feedback-triage-20261217.md`): lane 0 42,
+  storefronts 43, shop data 33, faces 43, custom models 14, riding 11, block-face retail 3, other 2.
+- **P.C. Hooftstraat** (39a05e65, 3bf229b3, 64515296, 12e1715a, 428d7b28): the baked chunks drew opaque beige or flat
+  "room" panes and left the face's brick over and beside the doors. `blockFace/shopRooms.ts` bakes 3D shop rooms behind
+  open glass (`continuity.shopRooms`, own `_room` materials, own budget gate), `shopfront.doorPui` draws a head panel and
+  jambs over the door, and `returns.partSpan` lets the Balenciaga return (pand 158770) paint windows. All opt-in; the
+  8 hooft intents opt in; every other recipe byte-identical (fit-golden). Installed: bytes ~2×, triangles +25–85 %.
+  Pins in `shopRooms.test.ts`. c83a5f30 is a template shop (LEONARDO), 9b6ab131 did not reproduce, f002473c are terrace
+  windbreaks (intended).
+- **Storefront fit** (`frontFit.ts`, flags `frontFit`, `paneGlass`, `frontTone`, `roomFade`): a city audit
+  (`scripts/storefronts/front-fit-audit.ts`) counted 221 fronts with a brick step in the glass, 521 with wall in front,
+  865 leaving cut wall uncovered, 125 overlapping pairs. Fronts now stand on their own set-back wall line (Tailor, Club
+  204), span joins get a frame-colour post (Apotheek), wall steps are cut from the glass (Dirk), far room bays show glass
+  over a dark back instead of the flat picture, rooms fade in over 900 ms, and unmeasured fronts take the panorama-measured
+  paint mix (73 % dark #403c3a, 24 % pale, 3 % colour) instead of 99 % near-black. Pins: `test:front-fit-pins`.
+- **Shop data** (staging only): `shopExtractStage.ts` restores the staleness maps `build-templates` dropped (why closed
+  shops still drew), drops chain duplicates, takes the largest BAG unit as a multi-tenant pand's row, seats missing
+  tenants, refines kinds from fresh FSQ, joins split sign words; new kinds yoga, bags, carpet, kidsClothes, turkishBakery
+  with rooms; `shopStaleRank.ts` answers "how can we detect that in advance?" (top 200 in docs/reports). Terraces lay out
+  per polygon of a permit.
+- **Faces:** the white squares were `satellite-dishes` rolled at p 0.3 and the red doors over windows `warehouse-shutters`
+  at p 0.1; both are never dice now (a series, register or belt look can still state them). `sliverSeams.ts` closes slits
+  of 2–40 cm between data footprints (party-wall audit 11,189 → 5,800 gaps over 5 cm city-wide, `check:party-wall-gaps`).
+- **Riding/search:** Cmd-K resolves every street, water and artwork (16,060 names, `placeSearchCity.test.ts`), only when
+  it cannot spoil a question; the Free Ride plaque falls back to the bridge name, a parallel named way, then a kind label
+  (no more "—"); the boat hull is hidden in first person; neighbourhood boundaries are off above zoom 19 (the purple line);
+  the eye steps out of a building it ends up inside. Stuck notes pinned in `check-canal-car.ts`.
+- Integrator: lanes built in parallel worktrees on one 4-core container; leaf lanes never touched bundles, every bundle
+  was rebuilt once after the merges. Pre-existing failures seen on the base too: 4 in `test:shopfront-gate`, the
+  Haparandaweg rebuild in `test:block-kit-installed`, a heap-sampling test in `test:engine` under load.
+
+## Trivia cards keep the withheld street; no conflict markers in bundles (2026-12-17)
+
+- `signature-landmarks.bundle.js` on main held 44 merge-conflict blocks from an integrate merge (last touched by
+  473117a72), so `CanalRecallSignature3D` never defined and the ride hung on "Building the city". Rebuilt from
+  source (PR 415; main also rebuilt it in d05da7443). `check:signature-bundle` (in
+  the gate) now also fails on conflict markers in any `public/canal-drive/js/*.js`: rebuild generated bundles on
+  a conflict, never hand-merge them.
+- Design review: a drive-by landmark card named the Spuistraat while it was the withheld answer. Cards were never
+  screened: during a silent pass and while a street settles as the next question, `canShowTeachingCard` lets a
+  card open. `game/cardSpoilers.ts` names what a card may not say (asked, candidate, silent-pass street, landmark
+  question choices); drive-by skips a landmark whose title says one, and the card and expanded panel mask it
+  (`maskSpoiledName`). Regression in `cardSpoilers.test.ts` (in `test:hud`).
+
+## Covered passages: Overschiestraat and 23 more (2026-12-18)
+
+- A reviewed record with `game.covered` and `game.passage` opens a lidded cut itself, without an OSM tunnel tag. The
+  cut follows the first path from portal to portal plus 10 m, is ≤ 8 m wide each side, has a floor between the
+  measured portal levels and a roof at least at `deckTop`. Before this, the ride climbed 1–3.7 m over each one; now it
+  climbs ≤ 0.5 m. Ten rail-joins allow-list ids now pass (ballast cleared the path once it rode the floor).
+- The street over the roof draws on the roof's top (BGT h ≥ 1 with no deck); the passage's h 0 surfaces, kerbs and
+  cycle red go to the floor. Pin `covered.lidClear` (coverLid.ts) fails 690/690 at Overschiestraat on the first cut.
+- Rejected: towpaths under canal bridges, 8–15 m spans under decks already drawn, at-grade rows. The full verdicts
+  and frames are in the covered-passages worktree (artifacts/tunnels/frames-20261218).
+
+## Level steps under registered decks: levelsFlat (2026-12-18)
+
+- Behind `?dryWayDecks=registered` only. A record with `game.levelsFlat` puts the whole region under its deck at its
+  lowest surveyed street level, so no 0.1–0.3 m steps are drawn; the levels stay in the runtime and the saddle check.
+  Ramps between levels were tried and rejected: every ramp adds a crease the draped ground tears at, just like a step.
+  Jan van Galenstraat ring-rail is flat at 0.47 NAP and no longer held; Fruinlaan, A10 Coen and Solitudolaan stay held.
+
 ## De Bogen east taper; void-end road decks ramp instead of a cliff (2026-12-18)
 
 - check:rail-joins is down to 0 new failures: the heavy-rail 6.5 m masonry floor under Haarlemmer Houttuinen holds

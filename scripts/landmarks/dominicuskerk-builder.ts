@@ -159,82 +159,149 @@ export function buildDominicuskerk(_w: number, _d: number, b: BuildingTools) {
     return sampleV(u, side);
   }
 
-  // ---- 4. Six Neo-Gothic Bays: Spuistraat SE (w02-136) & Korte Korsjespoortsteeg NW (w01-316) ----
-  const bayU0 = -4.2, bayStep = 5.0, nBays = 6;
+  // ---- 4. Neo-Gothic Bays on the BAG buttress grid: Spuistraat SE (w02-136) & Korte Korsjespoortsteeg NW (w01-316) ----
+  // Pier centres are the 0.7 m buttress stubs of the BAG ring (u along the nave). The SE (Spuistraat) side reads,
+  // left to right in w02-136: four aisle bays, the portal bay (the 5.1 m stretch 13.06..18.14 that stands 0.3 m proud),
+  // two aisle bays, then the south transept face (27.0..31.78) with its tall tracery window and crenellated top.
+  const sePiers = [-5.1, 0.19, 4.59, 8.99, 13.06, 18.14, 22.25, 26.64];
+  const nwPiers = [-5.0, 0.45, 4.85, 9.25, 13.68, 18.09, 22.2];
+  const mids = (p: number[]) => p.slice(1).map((x, i) => (x + p[i]) / 2);
+  const seBays = mids(sePiers); // 7 bays; index 4 is the portal
+  const nwBays = mids(nwPiers); // 6 bays
+  const PORTAL = 4;
   const vSE = 15.32, vNW = -8.14;
+  const seU0 = -5.2, seU1 = 31.9, nwU0 = -5.2, nwU1 = 22.4;
 
-  // Continuous sandstone plinth, sill stringcourse & pierced parapet along Spuistraat SE (w02-136)
-  uvBox(bayU0 + (nBays * bayStep) / 2, 0.0, vSE + 0.14, nBays * bayStep + 1.0, 1.40, 0.28, 'stone');
-  uvBox(bayU0 + (nBays * bayStep) / 2, 2.40, vSE + 0.14, nBays * bayStep + 1.0, 0.24, 0.28, 'stone');
-  uvBox(bayU0 + (nBays * bayStep) / 2, 10.60, vSE + 0.14, nBays * bayStep + 1.0, 0.92, 0.36, 'stone');
+  // Sandstone plinth and sill stringcourse along Spuistraat SE (w02-136), transept included
+  // (the plinth stops at the portal jambs: the door stands on the pavement)
+  const pu = (sePiers[PORTAL] + sePiers[PORTAL + 1]) / 2, pj0 = pu - 1.41, pj1 = pu + 1.41;
+  uvBox((seU0 + pj0) / 2, 0.0, vSE + 0.14, pj0 - seU0, 1.40, 0.28, 'stone');
+  uvBox((pj1 + seU1) / 2, 0.0, vSE + 0.14, seU1 - pj1, 1.40, 0.28, 'stone');
+  uvBox((seU0 + seU1) / 2, 3.05, vSE + 0.14, seU1 - seU0, 0.20, 0.28, 'stone');
 
-  // Continuous sandstone plinth, sill stringcourse & cornice along Korte Korsjespoortsteeg NW (w01-316)
-  uvBox(bayU0 + (nBays * bayStep) / 2, 0.0, vNW - 0.14, nBays * bayStep + 1.0, 1.60, 0.28, 'stone');
-  uvBox(bayU0 + (nBays * bayStep) / 2, 3.30, vNW - 0.14, nBays * bayStep + 1.0, 0.24, 0.28, 'stone');
-  uvBox(bayU0 + (nBays * bayStep) / 2, 10.60, vNW - 0.14, nBays * bayStep + 1.0, 0.65, 0.34, 'stone');
-
-  // Stepped brick buttresses + carved sandstone spirelet pinnacles at each bay division (7 piers)
-  for (let k = 0; k <= nBays; k++) {
-    const uPier = bayU0 + k * bayStep;
-    for (const [vWall, sign] of [[vSE, 1], [vNW, -1]] as [number, 1 | -1][]) {
-      uvBox(uPier, 0.0, vWall + sign * 0.36, 0.88, 5.50, 0.72, 'brick');
-      uvBox(uPier, 5.50, vWall + sign * 0.38, 0.96, 0.22, 0.78, 'stone');
-      uvBox(uPier, 5.72, vWall + sign * 0.28, 0.74, 5.68, 0.56, 'brick');
-      uvBox(uPier, 11.40, vWall + sign * 0.20, 0.54, 1.20, 0.54, 'stone');
-      const [px, pz] = toXZ(uPier, vWall + sign * 0.20);
-      const spire = new T.ConeGeometry(0.32, 1.25, 4);
-      spire.rotateY(NAVE_ANG + Math.PI / 4);
-      spire.translate(px, 13.22, pz);
-      add(spire, 'stone');
-    }
-    // Clerestory brick buttress pilasters + sandstone pinnacles on both sides of the nave
-    for (const [vCler, sign] of [[vNave1, 1], [vNave0, -1]] as [number, 1 | -1][]) {
-      uvBox(uPier, 12.75, vCler + sign * 0.22, 0.68, 7.75, 0.48, 'brick');
-      uvBox(uPier, 20.50, vCler + sign * 0.18, 0.48, 0.95, 0.48, 'stone');
-      const [cx, cz] = toXZ(uPier, vCler + sign * 0.18);
-      const cSpire = new T.ConeGeometry(0.28, 1.05, 4);
-      cSpire.rotateY(NAVE_ANG + Math.PI / 4);
-      cSpire.translate(cx, 21.97, cz);
-      add(cSpire, 'stone');
+  // Openwork aisle balustrade over the Spuistraat aisle (w02-136: rails and close posts, the aisle roof behind)
+  {
+    const u0 = sePiers[0], u1 = sePiers[sePiers.length - 1], vB = vSE + 0.10;
+    uvBox((u0 + u1) / 2, 10.60, vB, u1 - u0, 0.30, 0.44, 'stone'); // cornice / bottom rail
+    uvBox((u0 + u1) / 2, 11.62, vB, u1 - u0, 0.18, 0.34, 'stone'); // top rail
+    for (let i = 0; i + 1 < sePiers.length; i++) {
+      const a = sePiers[i] + 0.55, c = sePiers[i + 1] - 0.55;
+      const n = Math.max(2, Math.round((c - a) / 0.42));
+      for (let k = 0; k <= n; k++) uvBox(a + ((c - a) * k) / n, 10.90, vB, 0.10, 0.72, 0.16, 'stone');
     }
   }
 
-  // Six pointed-arch Neo-Gothic aisle windows & 6 aligned clerestory windows on both SE & NW facades
-  for (let k = 0; k < nBays; k++) {
-    const uBay = bayU0 + (k + 0.5) * bayStep;
-    const uSE = k === 3 ? uBay + 1.15 : uBay;
-    const vBaySE = wallV(uSE, 1);
-    const vBayNW = wallV(uBay, -1);
-    const aisleW = 2.35;
-    if (k === 2) {
-      // Central Spuistraat Gothic Entrance Portal (bay 3: w02-136)
-      uvBox(uBay - 1.32, 0.0, vBaySE + 0.24, 0.76, 4.30, 0.54, 'stone');
-      uvBox(uBay + 1.32, 0.0, vBaySE + 0.24, 0.76, 4.30, 0.54, 'stone');
-      uvBox(uBay, 3.25, vBaySE + 0.24, 3.40, 1.05, 0.54, 'stone');
-      uvBox(uBay, 0.0, vBaySE, 1.88, 3.25, 0.24, 'dark');
-      // Steep triangular crocketed stone gablet (wimperg, 4.30..7.15 m)
+  // Sandstone plinth, sill stringcourse & cornice along Korte Korsjespoortsteeg NW (w01-316)
+  uvBox((nwU0 + nwU1) / 2, 0.0, vNW - 0.14, nwU1 - nwU0, 1.60, 0.28, 'stone');
+  uvBox((nwU0 + nwU1) / 2, 3.30, vNW - 0.14, nwU1 - nwU0, 0.24, 0.28, 'stone');
+  uvBox((nwU0 + nwU1) / 2, 10.60, vNW - 0.14, nwU1 - nwU0, 0.65, 0.34, 'stone');
+
+  // Stepped brick buttresses + carved sandstone spirelet pinnacles at each aisle pier
+  function aislePier(uPier: number, vWall: number, sign: 1 | -1, tall: number) {
+    uvBox(uPier, 0.0, vWall + sign * 0.36, 0.88, 5.50, 0.72, 'brick');
+    uvBox(uPier, 5.50, vWall + sign * 0.38, 0.96, 0.22, 0.78, 'stone');
+    uvBox(uPier, 5.72, vWall + sign * 0.28, 0.74, 5.68, 0.56, 'brick');
+    uvBox(uPier, 11.40, vWall + sign * 0.20, 0.54, 1.20, 0.54, 'stone');
+    const [px, pz] = toXZ(uPier, vWall + sign * 0.20);
+    const spire = new T.ConeGeometry(0.32, tall, 4);
+    spire.rotateY(NAVE_ANG + Math.PI / 4);
+    spire.translate(px, 12.60 + tall / 2, pz);
+    add(spire, 'stone');
+  }
+  for (const u of sePiers.slice(0, -1)) aislePier(u, vSE, 1, 1.9);
+  for (const u of nwPiers) aislePier(u, vNW, -1, 1.25);
+
+  // Clerestory brick buttress pilasters + sandstone pinnacles on both sides of the nave, on the aisle grid
+  function clerPier(uPier: number, vCler: number, sign: 1 | -1) {
+    uvBox(uPier, 12.75, vCler + sign * 0.22, 0.68, 7.75, 0.48, 'brick');
+    uvBox(uPier, 20.50, vCler + sign * 0.18, 0.48, 0.95, 0.48, 'stone');
+    const [cx, cz] = toXZ(uPier, vCler + sign * 0.18);
+    const cSpire = new T.ConeGeometry(0.30, 2.6, 4);
+    cSpire.rotateY(NAVE_ANG + Math.PI / 4);
+    cSpire.translate(cx, 21.45 + 1.3, cz);
+    add(cSpire, 'stone');
+  }
+  for (const u of sePiers) clerPier(u, vNave1, 1);
+  for (const u of nwPiers) clerPier(u, vNave0, -1);
+
+  // Spuistraat aisle windows (w02-136: 3.3..8.3 m, about 1.9 m of glass) and the portal bay
+  seBays.forEach((uBay, k) => {
+    const vBay = wallV(uBay, 1);
+    if (k === PORTAL) {
+      // Gothic portal (w02-136): a 1.5 m double door under a pointed arch, moulded jambs, a crocketed
+      // stone gablet from 3.6 to 5.5 m, and a short window above it (5.75..8.3 m).
+      uvBox(uBay - 1.10, 0.0, vBay + 0.24, 0.62, 3.60, 0.54, 'stone');
+      uvBox(uBay + 1.10, 0.0, vBay + 0.24, 0.62, 3.60, 0.54, 'stone');
+      uvBox(uBay, 0.0, vBay + 0.09, 1.56, 2.95, 0.10, 'dark');
+      uvBox(uBay, 2.95, vBay + 0.12, 1.58, 0.65, 0.24, 'stone');
       const gShape = new T.Shape();
-      gShape.moveTo(-1.85, 0);
-      gShape.lineTo(1.85, 0);
-      gShape.lineTo(0, 2.85);
+      gShape.moveTo(-1.55, 0);
+      gShape.lineTo(1.55, 0);
+      gShape.lineTo(0, 1.95);
       gShape.closePath();
       const gGeom = new T.ExtrudeGeometry(gShape, {depth: 0.44, bevelEnabled: false});
       gGeom.translate(0, 0, -0.22);
       gGeom.rotateY(NAVE_ANG);
-      const [gx, gz] = toXZ(uBay, vBaySE + 0.28);
-      gGeom.translate(gx, 4.30, gz);
+      const [gx, gz] = toXZ(uBay, vBay + 0.28);
+      gGeom.translate(gx, 3.60, gz);
       add(gGeom, 'stone');
-      // Upper pointed-arch window above the portal gablet (5.40..9.50 m)
-      addGothicWindowV(uBay, vBaySE, 5.40, 2.30, 4.10, 1);
+      addGothicWindowV(uBay, vBay, 5.85, 1.70, 2.45, 1);
     } else {
-      addGothicWindowV(uSE, vBaySE, 2.75, aisleW, 6.75, 1);
+      addGothicWindowV(uBay, vBay, 3.30, 1.95, 5.00, 1);
     }
-    // NW Korte Korsjespoortsteeg aisle window (w01-316)
-    addGothicWindowV(uBay, vBayNW, 3.65, 2.35, 5.85, -1);
+  });
+  // NW Korte Korsjespoortsteeg aisle windows (w01-316)
+  for (const uBay of nwBays) addGothicWindowV(uBay, wallV(uBay, -1), 3.65, 2.35, 5.85, -1);
 
-    // Clerestory pointed-arch windows on SE & NW nave walls (13.60..19.10 m)
-    addGothicWindowV(uBay, vNave1, 13.60, 2.25, 5.50, 1);
-    addGothicWindowV(uBay, vNave0, 13.60, 2.25, 5.50, -1);
+  // Clerestory pointed-arch windows (13.60..19.10 m) over every aisle bay; over the last SE bay a round window (w02-136)
+  seBays.forEach((uBay, k) => {
+    if (k < seBays.length - 1) {
+      addGothicWindowV(uBay, vNave1, 13.60, 2.10, 5.50, 1);
+      return;
+    }
+    const rose = new T.CylinderGeometry(1.0, 1.0, 0.22, 12);
+    rose.rotateX(Math.PI / 2);
+    rose.rotateY(NAVE_ANG);
+    const [rx, rz] = toXZ(uBay, vNave1);
+    rose.translate(rx, 16.6, rz);
+    add(rose, 'glass');
+    const ring = new T.TorusGeometry(1.05, 0.12, 4, 12);
+    ring.rotateY(NAVE_ANG);
+    const [ox, oz] = toXZ(uBay, vNave1 + 0.16);
+    ring.translate(ox, 16.6, oz);
+    add(ring, 'stone');
+  });
+  for (const uBay of nwBays) addGothicWindowV(uBay, vNave0, 13.60, 2.25, 5.50, -1);
+
+  // ---- 4b. South transept face on Spuistraat (w02-136, right end: u 26.64..31.78) ----
+  // Brick face up to a crenellated top at 16.1 m, a 2.9 m tracery window from 5.7 to 14.6 m with a stone
+  // transom at 9.3 m and a ring in its head, corner buttress turrets with pinnacles to about 19 m.
+  {
+    const tu0 = 26.64, tu1 = 31.78, tuc = (tu0 + tu1) / 2;
+    const vT = wallV(tuc, 1);
+    uvBox(tuc, 10.60, (vNave1 + vT) / 2, tu1 - tu0, 5.50, vT - vNave1, 'brick');
+    uvBox(tuc, 16.10, (vNave1 + vT) / 2, tu1 - tu0 + 0.2, 0.25, vT - vNave1 + 0.2, 'stone');
+    const merlons = 6;
+    for (let m = 0; m < merlons; m++) {
+      const um = tu0 + 0.35 + ((tu1 - tu0 - 0.7) * (m + 0.5)) / merlons;
+      uvBox(um, 16.35, vT - 0.05, 0.45, 0.70, 0.40, 'brick');
+    }
+    addGothicWindowV(tuc, vT, 5.70, 2.90, 8.90, 1);
+    uvBox(tuc, 9.25, vT + 0.10, 2.80, 0.16, 0.34, 'stone');
+    const head = new T.TorusGeometry(0.62, 0.08, 4, 12);
+    head.rotateY(NAVE_ANG);
+    const [hx, hz] = toXZ(tuc, vT + 0.16);
+    head.translate(hx, 12.75, hz);
+    add(head, 'stone');
+    for (const uT of [tu0, tu1 + 0.1]) {
+      uvBox(uT, 0.0, vT + 0.30, 0.90, 17.20, 0.80, 'brick');
+      uvBox(uT, 17.20, vT + 0.30, 1.00, 0.25, 0.90, 'stone');
+      const [px, pz] = toXZ(uT, vT + 0.30);
+      const sp = new T.ConeGeometry(0.42, 2.0, 4);
+      sp.rotateY(NAVE_ANG + Math.PI / 4);
+      sp.translate(px, 17.45 + 1.0, pz);
+      add(sp, 'stone');
+    }
   }
 
   // ---- 5. Unfinished 28.6 m SW Octagonal Neo-Gothic Tower (3DBAG idx 13) ----
@@ -278,8 +345,8 @@ export function buildDominicuskerk(_w: number, _d: number, b: BuildingTools) {
     box(sx, 12.8, sz, 0.30, 5.80, 2.20, 'glass', NAVE_ANG);
   }
 
-  // ---- 6. Twin NE Corner Chapels (3DBAG idx 0, 4, 3, 7: 10.60..15.50 m + pitched slate roofs to 17.0 m) ----
-  for (const vChap of [-6.4, 13.8]) {
+  // ---- 6. NW corner chapel (3DBAG idx 0, 4, 3, 7: 10.60..15.50 m + pitched slate roof to 17.0 m); the SE one is the transept face (4b) ----
+  for (const vChap of [-6.4]) {
     uvBox(29.4, 10.60, vChap, 5.2, 4.90, 3.2, 'brick');
     uvBox(29.4, 15.50, vChap, 5.4, 0.36, 3.4, 'stone');
     const [cx, cz] = toXZ(29.4, vChap);
