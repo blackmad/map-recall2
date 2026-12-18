@@ -11950,14 +11950,14 @@
   "triangles": 1037
  },
  "mezrab-veemkade": {
-  "sourceHash": "a3d18d2588586b3b",
+  "sourceHash": "775836657c5f4425",
   "buildVersion": 2,
-  "bytes": 40468,
-  "triangles": 1520,
+  "bytes": 41912,
+  "triangles": 1636,
   "lod2": {
-   "sourceHash": "a3d18d2588586b3b",
+   "sourceHash": "775836657c5f4425",
    "buildVersion": 6,
-   "bytes": 8428,
+   "bytes": 8132,
    "triangles": 182
   }
  }
