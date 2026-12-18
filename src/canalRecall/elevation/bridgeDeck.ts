@@ -110,9 +110,25 @@ export interface DeckProfile {
    * Dry rail decks only (ownGround/groundStore.ts, wayDecks.ts deckEndsInVoid; lane ground-tunnel-joins 2026-12-17): the
    * first / last station lies on the road survey's deck polygon (hoogteligging >= 1), mid-structure, where AHN's DTM has
    * no ground and the relief extract interpolates the void down to the ground beside (Ringweg-West at 4.8551,52.4063:
-   * relief 0.5 m under a carriageway at DSM 7.5 NAP). surface.ts addDeck lays such an end at the other end's level.
+   * relief 0.5 m under a carriageway at DSM 7.5 NAP). With `voidHold`, surface.ts addDeck holds the other end's level
+   * over the tracks and runs down toward the void end past them.
    */
   voidEnds?: [boolean, boolean];
+  /**
+   * With `voidEnds` (one end in the void): the station on the void side of the last track the deck passes over
+   * (wayDecks.ts trackHoldStation). From the solid end to here the deck stands at least at the solid end's level; past
+   * it toward the void end it may drop at VOID_DROP_GRADE, so the end still meets the ground beyond (lane
+   * ground-rail-ends 2026-12-18: a deck held level to its void end stood as a 5.8 m cliff over the Westrandweg's
+   * carriageway at 4.8498,52.4008). Absent: no track near, the deck lies on its ends' ground as any dry deck.
+   */
+  voidHold?: number;
+  /**
+   * With `voidEnds`: the void end meets another dry rail deck's void end (two OSM pieces of one structure split over
+   * the tracks, wayDecks.ts joinVoidEnds); both ends stand at the higher of the pieces' solid-end levels and the deck
+   * runs to the end station, so no notch opens between them (A10 Oost over the IJburg tram, 7039970 / 866749025:
+   * a 5 m deep V into the void at 4.97228,52.36736).
+   */
+  voidJoinZ?: number;
 }
 
 /** An outline this much wider than the road deck on a side widens the deck there (DeckProfile.sides), at most OUTLINE_REACH_MAX_M. */

@@ -2,6 +2,161 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-18",
+      "title": "Cycle and foot tunnels under embankments get a roof",
+      "text": "Twenty-four underpasses where a cycle or foot path runs under a motorway, railway or main road embankment are now drawn as real covered passages. Among them are the Overschiestraat under the A10 and the railway, the Kruislaan under the Gooiseweg, the Parnassusweg and the Zuidoost paths under the dreven. You ride through them at path level instead of climbing over a bump, and the street above runs on across the roof.",
+      "where": [
+        4.8411,
+        52.3433
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-overschiestraat-covered-before.jpg",
+          "alt": "Overschiestraat running through an open slot in the A10 embankment",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-overschiestraat-covered-after.jpg",
+          "alt": "Overschiestraat entering a roofed passage with the A10 running over it",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Road decks over the tracks no longer end in a cliff",
+      "text": "Where a road bridge over the railway ends over ground the height survey could not see, the deck used to hold its full height to the very end and then drop into a jagged wall. It now holds its height only over the tracks and then ramps down. Westrandweg in Westpoort and the A10 over the IJburg tram line both read as one smooth road now. At Haarlemmer Houttuinen the railway viaduct now steps down gently to the embankment at its east end, with the arches under it unchanged.",
+      "where": [
+        4.8497,
+        52.4007
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-westrandweg-deck-ramp-before.jpg",
+          "alt": "Road deck ending in a jagged grey cliff",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-westrandweg-deck-ramp-after.jpg",
+          "alt": "Road deck ramping smoothly down to the ground",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "The VOC ship Amsterdam is back at the museum",
+      "text": "The replica East Indiaman now lies at the Scheepvaartmuseum jetty in place of a small orange box: hull traced from the 2026 aerial photo, red-lidded gunports, the carved stern with the arms of Amsterdam, a lion figurehead, and three masts with crossed yards and rigging, sized from a street panorama.",
+      "where": [
+        4.9142,
+        52.3724
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-voc-amsterdam-before.jpg",
+          "alt": "Scheepvaartmuseum jetty with a small box where the ship lies",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-voc-amsterdam-after.jpg",
+          "alt": "The VOC ship Amsterdam with three rigged masts at the jetty",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "The Pollux at the NDSM wharf",
+      "text": "The 1940 three-masted bark Pollux now lies at the west end of the NDSM wharf where the 2026 aerial photo shows her: dark green hull with a yellow stripe, red-brown deckhouses, yellow lower masts and yards, and a long bowsprit. The game drew nothing there before.",
+      "where": [
+        4.89075,
+        52.39875
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-pollux-before.jpg",
+          "guard": {
+            "target": [
+              0.1,
+              0.0,
+              0.45,
+              0.35
+            ]
+          },
+          "alt": "Empty water at the NDSM wharf",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-pollux-after.jpg",
+          "alt": "The Pollux bark moored at the NDSM wharf",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "De Ceuvel's boats on land",
+      "where": [
+        4.9106,
+        52.39315
+      ],
+      "text": "De Ceuvel in Buiksloterham is drawn as what it is: sixteen old houseboats hauled onto land, each on its own outline and height, with timber cabins, solar or planted roofs read from the aerial photo, a greenhouse boat and step decks at the doors. They were plain boxes before.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-de-ceuvel-before.jpg",
+          "alt": "Plain boxes at De Ceuvel",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-de-ceuvel-after.jpg",
+          "alt": "Sixteen houseboats on land at De Ceuvel",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Bunkerstation Slurink",
+      "where": [
+        4.956368,
+        52.374023
+      ],
+      "text": "The fuel station on the water at Zeeburg is now a 75 m white pontoon with its long deckhouse, pumps, tanks and life-raft canisters on the roof, a taller office block, a terrace and a pump island, instead of a generic houseboat.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-bunkerstation-slurink-before.jpg",
+          "alt": "A generic houseboat at Slurink",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-bunkerstation-slurink-after.jpg",
+          "alt": "Bunkerstation Slurink pontoon with deckhouse and pumps",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Ships look like ships",
+      "text": "About 220 houseboats that OpenStreetMap maps as plain rectangles were drawn as long box arks, including a whole row of 40 m ships in IJburg's ship harbour. Each was checked on the aerial photo, and the 108 that are ships now get a ship's hull and their measured cabin length. Outlines over 600 m², which used to become one giant shed, now draw as a plain pontoon until they get their own model, and ark roofs are flat unless OSM or the photo says otherwise.",
+      "where": [
+        4.989,
+        52.3607
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-houseboat-ships-ijburg-close-before.jpg",
+          "alt": "IJburg ship harbour drawn as a row of box arks",
+          "caption": "Before (generator render)"
+        },
+        {
+          "src": "whats-new/2026-12-17-houseboat-ships-ijburg-close-after.jpg",
+          "alt": "IJburg ship harbour drawn as ships with hulls",
+          "caption": "After (generator render)"
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "title": "The Botel's sign looks like the real one",
       "text": "The Botel at NDSM now carries its real rooftop sign: five big, rounded orange-red letter-rooms spelling bOTEL, a bulbous b, a drum O, a T with an off-centre stem, an E with glazed slots and a stylised L, with round portholes and each letter outlined in its own neon colour. The funnels the real ship does not have are gone.",

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "pollux",
+  "signature": ["rig-three-masts-bark", "yellow-lower-spars", "green-hull-yellow-stripe", "gilded-trailboards", "deckhouses"],
+  "walls": [
+    {
+      "tag": "port-side-n",
+      "bearing": 345,
+      "lengthM": 64.9,
+      "centre": [4.89076, 52.39881],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-16_08-55-04_00005",
+      "capturedAt": "2025-09-16",
+      "checked": true,
+      "note": "Faces the NDSM wharf street; bow to the east.",
+      "items": [
+        {"id": "green-hull-yellow-stripe", "kind": "other", "where": "whole side: dark green topsides, thin yellow sheer stripe under a white rail, red boot topping", "approxSizeM": [64.9, 6], "plan": "modelled", "how": "hull skin bands (buildTallShipHull bands)", "seenIn": "recording_2025-09-16_08-55-04_00005"},
+        {"id": "gilded-trailboards", "kind": "other", "where": "bow, both sides of the stem", "approxSizeM": [4.6, 0.8], "plan": "simplified", "how": "thin gold sweep in six slabs following the bow flare; carving not drawn", "seenIn": "recording_2025-09-16_08-55-04_00005"},
+        {"id": "rail-stanchions", "kind": "balcony-ironwork", "where": "open railing on top of the bulwark", "approxSizeM": [60, 0.9], "plan": "simplified", "how": "solid white rail cap band", "seenIn": "recording_2025-09-16_08-55-04_00005"}
+      ]
+    },
+    {
+      "tag": "deck",
+      "bearing": 75,
+      "lengthM": 64.9,
+      "centre": [4.89075, 52.39875],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-16_08-55-04_00005",
+      "capturedAt": "2025-09-16",
+      "checked": true,
+      "note": "Plan from the PDOK 2026 aerial photo.",
+      "items": [
+        {"id": "deckhouses", "kind": "other", "where": "two long deckhouses either side of the main mast and a raised poop aft; red-brown walls, white roofs", "approxSizeM": [14, 7], "plan": "simplified", "how": "boxes with white roof slabs and small dark lights", "seenIn": "recording_2025-09-16_08-55-04_00005"}
+      ]
+    },
+    {
+      "tag": "rig",
+      "bearing": 0,
+      "lengthM": 64.9,
+      "centre": [4.89075, 52.39875],
+      "evidence": "photo",
+      "panoId": "recording_2025-09-16_08-55-04_00005",
+      "capturedAt": "2025-09-16",
+      "checked": true,
+      "items": [
+        {"id": "rig-three-masts-bark", "kind": "tower", "where": "fore and main square-rigged with five yards, gaff-rigged mizzen, bowsprit and jibboom", "approxSizeM": [18, 37], "plan": "modelled", "how": "tall-ship-kit buildSquareMast / addShrouds / addGaffRig / addBowsprit; heights from the 2025 panorama", "seenIn": "recording_2025-09-16_08-55-04_00005"},
+        {"id": "yellow-lower-spars", "kind": "other", "where": "lower masts, lower yards and bowsprit painted yellow; upper masts and yards dark brown", "approxSizeM": [18, 16], "plan": "modelled", "seenIn": "recording_2025-09-16_08-55-04_00005"},
+        {"id": "bowsprit-martingale", "kind": "other", "where": "yellow bowsprit, black jibboom, yellow martingale under the bowsprit end", "approxSizeM": [18, 3], "plan": "modelled", "how": "tall-ship-kit addBowsprit twice, martingale spar and guys", "seenIn": "recording_2025-09-16_08-55-04_00005"},
+        {"id": "running-rigging", "kind": "other", "where": "braces, sheets, buntlines", "approxSizeM": [1, 1], "plan": "skipped", "skip": {"reason": "too-small", "note": "ropes of 2-3 cm alias to nothing at riding distance"}, "seenIn": "recording_2025-09-16_08-55-04_00005"}
+      ]
+    }
+  ],
+  "sources": [
+    {"name": "PDOK Luchtfoto RGB 2026_orthoHR", "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0", "licence": "CC BY 4.0"},
+    {"name": "Panoramabeelden Gemeente Amsterdam", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}
+  ]
+}

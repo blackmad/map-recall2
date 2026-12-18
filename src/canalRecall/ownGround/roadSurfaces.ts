@@ -34,7 +34,7 @@ import { GroundSurface, type HeightFn, type Vec2 } from './surface.js';
 import { traceMark, type GroundSource } from './sourceTrace.js';
 import type { DrapeSealCtx } from './drapeSeal.js';
 import { linesThroughRing, plateauVerdict, ringArea, ZONE_PLATEAU_MAX_M2, ZONE_PLATEAU_PASSES, ZONE_PLATEAU_PROBE_M, ZONE_PLATEAU_TRAM_M, type EdgeSide } from './zonePlateaus.js';
-import { cutUnderDecks, deckDecision, runsOutside, type CarryInput, type DeckDecision } from './deckCarry.js';
+import { clipToRings, cutUnderDecks, deckDecision, runsOutside, type CarryInput, type DeckDecision } from './deckCarry.js';
 import earcut from 'earcut';
 import { flatten } from './parks.js';
 import { ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId, groundPalette, GROUND_LOOK_DEFAULT, type GroundPalette } from './groundLook.js';
@@ -632,6 +632,9 @@ export interface RoadBuildStats {
   kerbCut?: number;
   /** redDedupe: pavement-level polygons cut under a red fietspad of their own level. */
   redCut?: number;
+  /** RoadBuildInput.covers: deck polygons drawn on a passage's roof, ground polygons drawn (in part) on a passage floor. */
+  onCover?: number;
+  coverFloor?: number;
   bollards: number;
   ms: number;
 }
@@ -674,6 +677,9 @@ export function ringAreaM2(ring: readonly (readonly [number, number])[]): number
 /** The classes drawn at the sidewalk top (ROAD_LIFT SIDEWALK_TOP): one material, `paving`, unless green. */
 export const PAVEMENT_LEVEL: ReadonlySet<RoadClass> = new Set<RoadClass>(['foot', 'pedestrian', 'driveway', ...ANCILLARY_CLASSES]);
 
+/** covers: how far past a roof strip's edge a floor piece's vertex still takes the passage floor (m). */
+const COVER_EDGE_REACH_M = 0.5;
+
 export interface RoadBuildInput {
   /** The land surface the h = 0 polygons drape on (groundCell `onLand`). */
   height: HeightFn;
@@ -687,6 +693,14 @@ export interface RoadBuildInput {
   carryLand?: HeightFn;
   /** The riding surface with the decks (GroundSurface.height), for h ≥ 1 polygons; see `deckLevelHeight`. */
   deckHeight: HeightFn;
+  /**
+   * Covered passages near the cell (tunnels.ts Cut.cover; lane covered-passages-20261218): `rings` the strips under the
+   * roofs, `floor` the passage floor there (GroundSurface.coverFloor, NaN off every roof). The survey maps the passage
+   * at h 0 and the street over the roof at h ≥ 1: a deck polygon over a roof with no deck under it draws on the land
+   * (the roof's top), and the ground polygons under it are cut away there and drawn on the floor inside the strips, so
+   * the street runs on unbroken over the roof and the passage's surfaces show only in it. Absent: as before.
+   */
+  covers?: { rings: readonly Vec2[][]; floor: (x: number, y: number, reach?: number) => number };
   /** 1 on a measured deck, 0 off every deck (GroundSurface.deckWeight). */
   deckWeight: (x: number, y: number) => number;
   /** deckSideFine (lane fb-bridges-20261119): is a measured deck near this box (GroundSurface.decksIn)? A ground polygon near one splits across the deck's lateral blend to DECK_SIDE_MIN_EDGE_M. Absent: as before (`?deckSideFine=0`). */
@@ -875,6 +889,33 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   /** kerbLevels: `deck` where a deck polygon lies under the point or within KERB_PROBE_M of it, `street` elsewhere. */
   const kerbLevel = (deck: HeightFn, street: HeightFn): HeightFn => (x, y) => (KERB_LEVEL_PROBES.some(([dx, dy]) => index.onDeck(x + dx, y + dy)) ? deck(x, y) : street(x, y));
   const insideLowDeck = (x: number, y: number) => lowDecks.length > 0 && index.findAll(x, y).some(j => lowDeckSet.has(j) && ringDistance(index.ringsOf(j), x, y) > KERB_ON_DECK_EDGE_M);
+  // covers: the deck polygons (any cell's) over a passage's roof with no deck under them, drawn on the roof's top; the
+  // ground polygons under them and inside the strips are cut there (`coverCutters`), the parts in the strips drawn on the floor.
+  const covers = input.covers?.rings.length && !far ? input.covers : null;
+  const coverBox = (r: readonly Vec2[]): [number, number, number, number] => { const b: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity]; for (const p of r) { b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]); b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]); } return b; };
+  const coverRings = covers ? covers.rings.map(r => ({ rings: [r] as readonly Vec2[][], box: coverBox(r) })) : [];
+  const coverDecks = new Set<number>(), coverDeckBoxes: { k: number; box: [number, number, number, number] }[] = [];
+  if (covers) for (let k = 0; k < index.records.length; k++) {
+    if (index.records[k].h < 1) continue;
+    const ring = index.ringsOf(k)[0];
+    if (!ring || ring.length < 3) continue;
+    const box = coverBox(ring);
+    if (!coverRings.some(c => c.box[0] < box[2] && c.box[2] > box[0] && c.box[1] < box[3] && c.box[3] > box[1])) continue;
+    if (deckSurface(interiorPoint(index.ringsOf(k)))) continue;
+    const { flat, tris } = index.flatOf(k);
+    let over = false;
+    for (let t = 0; t < tris.length && !over; t += 3) {
+      const a = tris[t] * 2, b = tris[t + 1] * 2, c = tris[t + 2] * 2;
+      const f = covers.floor((flat[a] + flat[b] + flat[c]) / 3, (flat[a + 1] + flat[b + 1] + flat[c + 1]) / 3);
+      over = f === f;
+    }
+    if (over) { coverDecks.add(k); coverDeckBoxes.push({ k, box }); }
+  }
+  const onCoverDeck = (x: number, y: number) => coverDecks.size > 0 && index.findAll(x, y).some(j => coverDecks.has(j));
+  /** Ground polygons and their kerbs: the passage floor under a roof, else the street. */
+  const groundHeight: HeightFn = covers ? (x, y) => { const f = covers.floor(x, y); return f === f ? f : streetHeight(x, y); } : streetHeight;
+  /** The pieces in a strip: its floor up to its edges (a vertex on the wall line takes the floor, not the street). */
+  const floorHeight: HeightFn = covers ? (x, y) => { const f = covers.floor(x, y, COVER_EDGE_REACH_M); return f === f ? f : streetHeight(x, y); } : streetHeight;
   // drapeSeal.ts (GROUND_TRIALS, buildCell passes it): the ground polygons' T-junctions sealed across the whole build.
   const sealCtx: DrapeSealCtx | undefined = input.drapeSeal ? { splitAt: new Map(), jobs: [] } : undefined;
   for (let k = 0; k < index.own; k++) {
@@ -886,7 +927,13 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     let height = streetHeight;
     let tris = tris0;
     let pieces: Vec2[][][] | null = null;
-    if (rec.h >= 1 && carry) {
+    // covers: the passage's surface under the roofs, drawn on its floor (h 0).
+    let floorPieces: Vec2[][][] = [];
+    if (coverDecks.has(k)) {
+      // A street over a passage's roof (no deck there): on the land, which lies on the roof's top.
+      height = landHeight;
+      stats.onCover = (stats.onCover ?? 0) + 1;
+    } else if (rec.h >= 1 && carry) {
       // bridgeCarry: drawn whole when low over the ground (the ground is cut under it), else as before; carried at a bridge.
       const { d, before } = decide(k);
       if (!d.draw) { stats.skippedHigh++; skipped.add(k); continue; }
@@ -926,18 +973,25 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         }
       }
     }
-    if (rec.h === 0 && (lowDecks.length || redCutters.length)) {
+    if (rec.h === 0 && (lowDecks.length || redCutters.length || covers)) {
       // bridgeCarry: a ground polygon under a low deck polygon loses the part under it (a polygon difference).
       const rings = index.ringsOf(k), ring = rings[0];
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const p of ring) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
-      const cutters = [...lowDecks.filter(l => l.box[0] < x1 && l.box[2] > x0 && l.box[1] < y1 && l.box[3] > y0).map(l => index.ringsOf(l.k)), ...redCutters.map(j => index.ringsOf(j))];
+      const hits = (b: readonly number[]) => b[0] < x1 && b[2] > x0 && b[1] < y1 && b[3] > y0;
+      // covers: under a roof's street (its deck polygons) and in the roofs' strips the polygon is cut; in the strips it
+      // is drawn on the passage floor (floorPieces), under the street beside them not at all.
+      const inStrips = coverRings.filter(c => hits(c.box)).map(c => c.rings);
+      const coverCutters = inStrips.length || coverDeckBoxes.some(c => hits(c.box)) ? [...inStrips, ...coverDeckBoxes.filter(c => hits(c.box)).map(c => index.ringsOf(c.k))] : [];
+      if (inStrips.length) floorPieces = clipToRings(rings, inStrips);
+      if (floorPieces.length) stats.coverFloor = (stats.coverFloor ?? 0) + 1;
+      const cutters = [...lowDecks.filter(l => l.box[0] < x1 && l.box[2] > x0 && l.box[1] < y1 && l.box[3] > y0).map(l => index.ringsOf(l.k)), ...redCutters.map(j => index.ringsOf(j)), ...coverCutters];
       pieces = cutters.length ? cutUnderDecks(rings, cutters) : null;
       if (pieces && redCutters.length) stats.redCut = (stats.redCut ?? 0) + 1;
       if (pieces) {
         stats.groundCut = (stats.groundCut ?? 0) + 1;
         // Wholly under the deck: nothing of it is drawn; the deck covers it (not `skipped`: the land under it may go).
-        if (!pieces.length) { stats.groundUnder = (stats.groundUnder ?? 0) + 1; continue; }
+        if (!pieces.length && !floorPieces.length) { stats.groundUnder = (stats.groundUnder ?? 0) + 1; continue; }
       }
     }
     const cls = index.drawClass(k);
@@ -972,6 +1026,13 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale;
       const floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
       drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
+    }
+    // covers: the parts in a roof's strip on the passage floor (the drape is measured there: no coarse gates).
+    for (const piece of floorPieces) {
+      const f = flatten(piece);
+      if (f.flat.length < 6) continue;
+      const tol = redPlane ? RED_CYCLE_TOL : DRAPE_TOL[cls];
+      drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), floorHeight, lift, DRAPE_MAX_EDGE_M, tol.sag * tolScale, minEdgeM, tol.float * tolScale, 0, Infinity, undefined, sealCtx);
     }
     stats.drawn[cls]++;
   }
@@ -1016,7 +1077,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     }
     return out;
   };
-  const drawKerb = (run: Vec2[]): void => {
+  const drawKerb = (run: Vec2[], split = true): void => {
     if (run.length < 2) return;
     const st = stations(run), total = st[st.length - 1];
     if (total < 0.3) return;
@@ -1030,9 +1091,14 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     // zonePlateaus.ts: no kerb line between a plateau and the zone or a footway (one flush surface).
     if (!bridge && !isLow(left) && !isLow(right) && (index.plateauAt(cx + nx * KERB_PROBE_M, cy + ny * KERB_PROBE_M) || index.plateauAt(cx - nx * KERB_PROBE_M, cy - ny * KERB_PROBE_M))) return;
     const lowLeft = isLow(left) && !isLow(right), lowRight = isLow(right) && !isLow(left);
-    let height = streetHeight;
+    if (!bridge && split && coverDecks.size) {
+      // covers: a ground kerb under a roof's street, off the passage's strip, is not drawn (its polygons were cut there).
+      const parts = runsOutside(run, (x, y) => { if (!onCoverDeck(x, y)) return false; const f = covers!.floor(x, y); return f !== f; });
+      if (parts.length !== 1 || parts[0].length !== run.length) { for (const p of parts) drawKerb(p, false); return; }
+    }
+    let height = bridge ? streetHeight : groundHeight;
     if (bridge) {
-      const on = deckSurface([cx, cy]) ?? (carry && index.findAll(cx, cy).some(j => index.records[j].h >= 1 && decide(j).d.draw) ? deckHeight : null);
+      const on = deckSurface([cx, cy]) ?? (onCoverDeck(cx, cy) ? landHeight : null) ?? (carry && index.findAll(cx, cy).some(j => index.records[j].h >= 1 && decide(j).d.draw) ? deckHeight : null);
       if (!on) return;
       height = input.kerbLevels ? kerbLevel(on, streetHeight) : on;
     }

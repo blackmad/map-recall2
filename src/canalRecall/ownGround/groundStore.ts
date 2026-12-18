@@ -99,7 +99,7 @@ import { prepareWays, isBridgeWay } from './streets.js';
 import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
 import { allFloorCaps, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
-import { APPROACH_M, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
+import { APPROACH_M, trackHoldStation, joinVoidEnds, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
 import { landedPlatformRings } from './landedPlatforms.js';
@@ -809,7 +809,8 @@ export class GroundStore {
     if (!p) {
       p = (async () => {
         const osm = await this.osmCell(n);
-        if (!osm?.ways.some(w => isTunnelTags(w.tags) || w.tags.railway === 'rail')) return;
+        // A covered passage record (crossings.ts game.passage) plans its slot in its first portal's cell.
+        if (!osm?.ways.some(w => isTunnelTags(w.tags) || w.tags.railway === 'rail') && !this.crossings?.passageIn(this.cellRect(n))) return;
         const [x0, y0, x1, y1] = this.cellRect(n), box: Rect = [x0 - CUT_REACH_M, y0 - CUT_REACH_M, x1 + CUT_REACH_M, y1 + CUT_REACH_M];
         const [around, railCells] = await Promise.all([
           Promise.all(GroundStore.neighbours(n).map(k => this.cutWaysOf(k))),
@@ -835,7 +836,8 @@ export class GroundStore {
           const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
           for (let r = steps.next(); ; r = steps.next()) {
             if (r.done) {
-              const planned = this.crossings ? this.crossings.cuts(r.value, this.crossingCutStats, this.plannerRelief ?? this.surface.relief) : r.value;
+              const relief = this.plannerRelief ?? this.surface.relief;
+              const planned = this.crossings ? [...this.crossings.cuts(r.value, this.crossingCutStats, relief), ...this.crossings.passages(ways, inCell, relief, this.relief.sceneDatumNAP)] : r.value;
               // `?loadSlice` ground: the register's pass and the placing as two slices (one `cuts-end` of up to 13-19 ms).
               if (fine) await pace('cuts-register');
               if (this.det) this.placeCuts(n, planned); else for (const c of planned) { this.surface.addCut(c); this.planTrace?.('cut', c.id, n); }
@@ -1135,9 +1137,9 @@ export class GroundStore {
     if (this.bridgeGapsOn && (allDry || railDry)) {
       // Piece by piece (not the joined chains): a bus station's platform ways chain into one long line that bends.
       const done = new Set(covered), open = new Set(chained.flatMap((w, i) => crossings[i].p || done.has(w.id) ? [] : joined.members.get(w.id) ?? [w.id]).filter(id => !registeredIds.has(id)));
-      let rest = ways.filter(w => open.has(w.id));
+      let rest = ways.filter(w => open.has(w.id)), tracks: Vec2[][] = [];
       if (railDry && rest.length) {
-        const tracks = (await this.waited(Promise.all(around.map(k => this.railCell(k).catch(() => [] as RailWay[]))), wait)).flat().filter(t => !t.bridge).map(t => t.points);
+        tracks = (await this.waited(Promise.all(around.map(k => this.railCell(k).catch(() => [] as RailWay[]))), wait)).flat().filter(t => !t.bridge).map(t => t.points);
         rest = tracks.length ? rest.filter(w => crossesTrack(w.points, tracks)) : [];
       }
       if (rest.length) {
@@ -1159,12 +1161,18 @@ export class GroundStore {
           const taken = (x: number, y: number) => claimed(x, y) || profiles.some(q => near(q, x, y));
           const p = dryWayDeckProfile(w, (x, y) => dryAt(x, y) && !taken(x, y), taken);
           // A rail deck's end still on the survey's deck polygon lies mid-structure, over the DTM's void (voidEnds).
-          if (p && railDry && this.options.voidEnds !== false) { const n = p.x.length - 1, v: [boolean, boolean] = [idx.onDeck(p.x[0], p.y[0]), idx.onDeck(p.x[n], p.y[n])]; if (v[0] !== v[1]) p.voidEnds = v; }
+          // It holds its other end's level over the tracks it passes (voidHold), and runs down toward the void end past them.
+          if (p && railDry && this.options.voidEnds !== false) {
+            const n = p.x.length - 1, v: [boolean, boolean] = [idx.onDeck(p.x[0], p.y[0]), idx.onDeck(p.x[n], p.y[n])];
+            if (v[0] !== v[1]) { p.voidEnds = v; const h = trackHoldStation(p, tracks, v[0]); if (h !== null) p.voidHold = h; }
+          }
           if (p && dryDeckGrade(p, this.deckGround) <= DRY_DECK_MAX_GRADE) { if (railDry) runOverEndHoles(p, this.deckGround); profiles.push(p); dry.add(p); }
           await pace('waydecks-dry');
         }
         // Only now (the loop above reads the earlier decks' half-widths as their carriageways): the survey sets the width.
         for (const p of dry) if (!p.registered) narrowDryDeck(p);
+        // Pieces of one structure whose void ends meet stand level there (DeckProfile.voidJoinZ).
+        if (railDry && this.options.voidEnds !== false) joinVoidEnds([...dry], this.deckGround);
       }
     }
     for (const w of ways) { this.wayDeckIds.add(w.id); this.planTrace?.('wayDeck', String(w.id), key); }
