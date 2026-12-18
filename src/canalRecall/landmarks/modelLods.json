@@ -433,16 +433,16 @@
   }
  },
  "centraal-station": {
-  "sourceHash": "7e828db6c9d7e0ad",
+  "sourceHash": "e685d328042cb99a",
   "buildVersion": 3,
-  "bytes": 322520,
-  "triangles": 27079,
+  "bytes": 326352,
+  "triangles": 27681,
   "far": true,
   "lod2": {
-   "sourceHash": "7e828db6c9d7e0ad",
+   "sourceHash": "e685d328042cb99a",
    "buildVersion": 6,
-   "bytes": 67952,
-   "triangles": 4858
+   "bytes": 70072,
+   "triangles": 5062
   }
  },
  "de-beurs-van-berlage": {

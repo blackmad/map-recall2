@@ -9,7 +9,7 @@ import type { Poses } from './poses.ts';
 export type PoseName = 'under' | 'top' | 'air';
 export type Device = 'desktop' | 'phone';
 /** One drawing: a dev server base URL and the query flags that make it. */
-export interface Side { name: 'before' | 'after'; base: string; query: string }
+export interface Side { name: 'before' | 'after'; base: string; query: string; /** A directory whose *.bundle.js the page loads in place of the server's. */ bundles?: string; /** A directory of /canal-drive/ files (by name) the page loads in place of the server's. */ files?: string }
 export interface ShotPlace { id: string; poses: Poses }
 export interface ShotOptions {
   raw: string;
@@ -36,6 +36,13 @@ export async function openPage(browser: Browser, side: Side, device: Device, fir
   for (const s of opts.serve ?? []) await ctx.route(u => u.pathname.startsWith(s.prefix), route => {
     const file = join(s.dir, new URL(route.request().url()).pathname.slice(s.prefix.length));
     return existsSync(file) ? route.fulfill({ body: readFileSync(file), contentType: 'application/octet-stream' }) : route.fulfill({ status: 404, body: '' });
+  });
+  // `files`: any /canal-drive/ file whose name is in the directory (a model, its manifest) comes from there.
+  if (side.files) await ctx.route(u => u.pathname.startsWith('/canal-drive/') && !!u.pathname.split('/').pop() && existsSync(join(side.files!, u.pathname.split('/').pop()!)), route =>
+    route.fulfill({ body: readFileSync(join(side.files!, new URL(route.request().url()).pathname.split('/').pop()!)), contentType: /\.json$/.test(route.request().url().split('?')[0]) ? 'application/json' : /\.js$/.test(route.request().url().split('?')[0]) ? 'text/javascript' : 'application/octet-stream' }));
+  if (side.bundles) await ctx.route(/\/canal-drive\/.*\.bundle\.js/, route => {
+    const file = join(side.bundles!, /\/([\w-]+\.bundle\.js)/.exec(route.request().url())![1]);
+    return existsSync(file) ? route.fulfill({ body: readFileSync(file), contentType: 'text/javascript' }) : route.continue();
   });
   const q = `engine=own&cam=fps&bikeHud=0&at=${first.at[1]},${first.at[0]},${first.heading}${side.query ? `&${side.query}` : ''}`;
   await page.goto(`${side.base}/canal-drive/?${q}`);
