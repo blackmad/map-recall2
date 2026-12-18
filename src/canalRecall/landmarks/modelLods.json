@@ -2715,15 +2715,15 @@
   }
  },
  "cafe-kobalt": {
-  "sourceHash": "3468506bbb7f235a",
+  "sourceHash": "fa3b4024ea377360",
   "buildVersion": 2,
-  "bytes": 66068,
-  "triangles": 2743,
+  "bytes": 65060,
+  "triangles": 2701,
   "lod2": {
-   "sourceHash": "3468506bbb7f235a",
+   "sourceHash": "fa3b4024ea377360",
    "buildVersion": 6,
-   "bytes": 11188,
-   "triangles": 282
+   "bytes": 11748,
+   "triangles": 285
   }
  },
  "podium-mozaiek": {

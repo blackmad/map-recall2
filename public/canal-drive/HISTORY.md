@@ -4,7 +4,9 @@
 
 Review round (David, same day): the Droogbak flank had dropped three windows that the morning sun only washed out of the
 photo (an equalised crop still shows their outlines), so the flank keeps the full grid; read washed-out walls from an
-equalised crop, never as blank. Mezrab "needs to feel more door-y and window-y": the bay is now three bays (-4.69, 0,
+equalised crop, never as blank. Second pass: the flank was redrawn from the overcast 2021-09-15 panorama
+(TMX7316010203-002310_pano_0001_000000), where it is a regular grid: one sash size per storey, middle row 4.4-6.4 m
+and top row 6.9-8.4 m on shared columns. When a wall is blown out, look up the other years' panoramas first. Mezrab "needs to feel more door-y and window-y": the bay is now three bays (-4.69, 0,
 9.47 m) of glazed doors and paned french windows set between 0.25 m brick reveals, with the arched warehouse windows and
 downpipes between, and the scissor gate thinned to show the doors. A 12 cm brick skin over the recipe wall to recess the
 small windows was tried and dropped: flat brick colour beside the recipe's textured brick reads as a patch.

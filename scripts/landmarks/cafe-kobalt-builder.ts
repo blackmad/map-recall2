@@ -201,22 +201,22 @@ export function buildCafeKobalt(_w:number,_d:number,b:BuildingTools){
  // --- Droogbak flank: white render, its own windows set back, the side door and the lantern.
  const CORNER=.36;
  const flank=new T.Shape([new T.Vector2(CORNER,0),new T.Vector2(sideLength,0),new T.Vector2(sideLength,9.75),new T.Vector2(CORNER,9.75)]);
- box('droogbak',CORNER/2,4.85,.0,CORNER,9.75-4.85,.1,'white','corner-render'); // the Singel wall's end forms the corner; its render wraps it
+ box('droogbak',CORNER/2,4.85,.0,CORNER,9.75-4.85,.1,'stone','corner-render'); // the Singel wall's end forms the corner; its render wraps it
+ // Openings read from the overcast 2021-09-15 panorama (TMX7316010203-002310_pano_0001_000000), where the whole flank is
+ // legible; the 2025 photo is blown out at the Singel end. x is calibrated to the 2025 rectified crop (the Singel column kept clear of the corner render), y to the eaves (9.75).
+ // The upper storeys are one grid: middle row 4.4-6.4, top row 6.9-8.4, same sashes throughout.
+ const MID:[number,number]=[4.4,6.4],TOP:[number,number]=[6.9,8.4];
  const flankOpenings:Opening[]=[
-  {x0:.5,x1:1.3,y0:.95,y1:3.95,cols:2,rows:2},{x0:6.0,x1:7.15,y0:.95,y1:3.7,cols:2,rows:2},{x0:7.4,x1:8.5,y0:.95,y1:3.65,cols:2,rows:2},{x0:9.6,x1:10.1,y0:.95,y1:3.95,cols:1,rows:2},
-  {x0:4.3,x1:5.0,y0:.3,y1:2.4,kind:'door'},
-  // The Singel end of the flank is blown out by the morning sun in the photo; the window outlines still show when
-  // the crop is equalised, so these three keep the before model's grid (left column on both upper storeys, one over the door).
-  {x0:.45,x1:1.25,y0:5.3,y1:7.0,cols:2,rows:2},{x0:.45,x1:1.25,y0:7.65,y1:9.3,cols:2,rows:3},{x0:3.05,x1:3.7,y0:5.4,y1:7.0,cols:2,rows:2},
-  {x0:6.9,x1:7.5,y0:5.0,y1:6.4,cols:2,rows:2},{x0:8.15,x1:8.8,y0:5.25,y1:6.45,cols:2,rows:2},{x0:9.5,x1:10.1,y0:5.2,y1:6.9,cols:2,rows:2},
-  {x0:5.6,x1:6.3,y0:7.7,y1:9.3,cols:2,rows:3},{x0:8.15,x1:8.85,y0:7.65,y1:9.3,cols:2,rows:3},{x0:9.6,x1:10.15,y0:7.7,y1:9.25,cols:2,rows:3},
+  {x0:.5,x1:1.3,y0:.9,y1:3.4,cols:2,rows:2},{x0:6.0,x1:8.58,y0:.9,y1:3.4,cols:3,rows:2},{x0:9.45,x1:10.1,y0:.9,y1:3.4,cols:1,rows:2},
+  {x0:4.36,x1:5.17,y0:.27,y1:2.24,kind:'door'},
+  ...([[.45,1.25],[3.02,3.84],[6.91,7.71],[8.15,8.9],[9.4,10.1]] as [number,number][]).map(([x0,x1])=>({x0,x1,y0:MID[0],y1:MID[1],cols:2,rows:3})),
+  ...([[.45,1.25],[5.67,6.53],[8.15,8.9],[9.4,10.1]] as [number,number][]).map(([x0,x1])=>({x0,x1,y0:TOP[0],y1:TOP[1],cols:2,rows:2})),
  ];
  for(const o of flankOpenings)flank.holes.push(holePath(o,D));
  holedWall(flank,'white','droogbak','droogbak-flank');
  for(const o of flankOpenings){if(o.kind==='door'){liner('droogbak',D,o,'green');const x0=D(o.x0),x1=D(o.x1);box('droogbak',(x0+x1)/2,o.y0,-.16,x1-x0,o.y1-o.y0,.06,'green','door');box('droogbak',(x0+x1)/2,o.y0+1.2,-.12,(x1-x0)*.6,.7,.02,'glass');box('droogbak',(x0+x1)/2,0,.15,x1-x0+.3,.3,.4,'stone','step');}else sash('droogbak',D,o,'white');}
- box('droogbak',D(4.65),2.6,.0,.6,.55,.1,'dark','vent');place(new T.CylinderGeometry(.18,.18,.03,16).rotateX(Math.PI/2),'slate','droogbak',D(4.65),2.87,.07,'vent');
- box('droogbak',D(4.65),4.55,.25,.05,.05,.5,'dark','lantern');box('droogbak',D(4.65),4.2,.45,.24,.34,.24,'glass','lantern');box('droogbak',D(4.65),4.54,.45,.3,.08,.3,'dark','lantern');
- box('droogbak',D(9.88),7.7,.05,.22,1.55,.05,'dark','shutter');box('droogbak',D(9.88)+.4,7.7,.05,.22,1.55,.05,'dark','shutter');
+ box('droogbak',D(4.77),2.3,.0,.6,.55,.1,'dark','vent');place(new T.CylinderGeometry(.18,.18,.03,16).rotateX(Math.PI/2),'slate','droogbak',D(4.77),2.57,.07,'vent');
+ box('droogbak',D(4.84),4.0,.25,.05,.05,.5,'dark','lantern');box('droogbak',D(4.84),3.65,.45,.24,.34,.24,'glass','lantern');box('droogbak',D(4.84),3.99,.45,.3,.08,.3,'dark','lantern');
  box('droogbak',sideLength/2,9.6,.12,sideLength,.18,.3,'white','eaves');box('droogbak',sideLength/2,10.45,.2,sideLength,.16,.3,'slate','gutter');
  box('droogbak',sideLength/2,0,.0,sideLength,.35,.1,'concrete','plinth');
 

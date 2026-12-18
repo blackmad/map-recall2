@@ -19706,20 +19706,20 @@
         "depthMetres": 16.48580551147461,
         "depthCoverage": 1.030362844467163
       },
-      "triangles": 14683,
-      "bytes": 235796,
+      "triangles": 14535,
+      "bytes": 233244,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3468506bbb7f235a",
+        "sourceHash": "fa3b4024ea377360",
         "buildVersion": 2,
-        "bytes": 66068,
-        "triangles": 2743
+        "bytes": 65060,
+        "triangles": 2701
       },
       "lod2": {
-        "sourceHash": "3468506bbb7f235a",
+        "sourceHash": "fa3b4024ea377360",
         "buildVersion": 6,
-        "bytes": 11188,
-        "triangles": 282
+        "bytes": 11748,
+        "triangles": 285
       }
     },
     "mezrab-veemkade": {
