@@ -379,3 +379,25 @@ export function pickStand(near: { lat: number; lng: number } | null, rand: () =>
   }
   return STANDS[Math.floor(rand() * STANDS.length) % STANDS.length];
 }
+
+/**
+ * Warmer or colder (David, 2026-12-18: "a hot/cold viz to know if I'm going the right way", never an arrow).
+ * Every `stepM` ridden, the straight-line distance to the door is compared with the last reading: closer by more
+ * than `deadM` is warmer, further is colder, otherwise no closer. Judging by ride distance, not time, keeps a
+ * rider who stops at a light on the last word.
+ */
+export type Trend = 'warmer' | 'colder' | 'steady';
+export interface TrendState { refM: number; refRiddenM: number; trend: Trend }
+
+export function nextTrend(
+  prev: TrendState | null,
+  distM: number,
+  riddenM: number,
+  { stepM = 30, deadM = 6 }: { stepM?: number; deadM?: number } = {},
+): TrendState {
+  if (!prev) return { refM: distM, refRiddenM: riddenM, trend: 'steady' };
+  if (riddenM - prev.refRiddenM < stepM) return prev;
+  const delta = distM - prev.refM;
+  const trend: Trend = delta < -deadM ? 'warmer' : delta > deadM ? 'colder' : 'steady';
+  return { refM: distM, refRiddenM: riddenM, trend };
+}

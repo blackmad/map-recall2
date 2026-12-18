@@ -1,0 +1,118 @@
+// Smoothed car carriageways (levels step 2, lane levels-step1-20261218; David 2026-12-18: "Yes, smooth car roads").
+// Pure, no DOM. Behind `?levels=1` and its own switch `?levelsSmooth=1` (off by default since blind v2, 2026-12-18).
+//
+// The relief under a carriageway carries the scan's ripples and spikes (parked cars, kerbs and trees the DTM kept,
+// interpolation seams). A car road is built smooth along its length and flat across: inside a BGT carriageway polygon at
+// ground level (roads-v1 class `carriage`, h 0) the ground takes the long profile of the nearest car way (OSM, level 0)
+// at the point's projection onto it, a moving average of the relief along the way over SMOOTH_RADIUS_M either side
+// (the window shrinks symmetrically at the way's own ends, so every junction keeps the relief's level). Pavements, paths
+// and everything else keep the relief. The kerb absorbs the difference up to KERB_CAP_M: the delta is clamped there,
+// and `over` counts where the profile and the relief part by more (reported by levels-ripple.ts).
+import type { Vec2 } from './levels.js';
+
+export const SMOOTH_RADIUS_M = 12;
+export const SMOOTH_STEP_M = 2;
+/** The most a smoothed carriageway stands off the relief (the kerb takes it), metres. */
+export const KERB_CAP_M = 0.15;
+/** A carriageway point farther than this from every car way keeps the relief, metres. */
+export const CAR_WAY_REACH_M = 25;
+/** highway values whose carriageways are smoothed. */
+export const CAR_HIGHWAYS: ReadonlySet<string> = new Set(['motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'unclassified', 'residential', 'living_street', 'service', 'busway']);
+
+export interface CarWay { id: number; tags: Readonly<Record<string, string>>; points: readonly Vec2[] }
+
+/** A car way at ground level (no bridge, no tunnel, no covered, no layer off 0). */
+export function isGroundCarWay(tags: Readonly<Record<string, string>>): boolean {
+  if (!tags.highway || !CAR_HIGHWAYS.has(tags.highway) || tags.area === 'yes') return false;
+  const off = (v: string | undefined) => !!v && v !== 'no';
+  return !off(tags.bridge) && !off(tags.tunnel) && !off(tags.covered) && Number(tags.layer ?? 0) === 0;
+}
+
+/** Stations every `step` along a polyline, the last point included, with their distance along it. */
+export function profileStations(points: readonly Vec2[], step = SMOOTH_STEP_M): { p: Vec2; s: number }[] {
+  const out: { p: Vec2; s: number }[] = [];
+  let s0 = 0;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], b = points[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l / step));
+    for (let k = i === 1 ? 0 : 1; k <= n; k++) out.push({ p: [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n], s: s0 + l * k / n });
+    s0 += l;
+  }
+  return out;
+}
+
+/** The moving average over `radius` either side, the window shrinking symmetrically at the ends (ends keep their value). */
+export function smoothProfile(z: readonly number[], s: readonly number[], radius = SMOOTH_RADIUS_M): number[] {
+  const out: number[] = [];
+  const n = z.length;
+  for (let i = 0; i < n; i++) {
+    const r = Math.min(radius, s[i] - s[0], s[n - 1] - s[i]);
+    let sum = 0, k = 0;
+    for (let j = i; j >= 0 && s[i] - s[j] <= r; j--) if (z[j] === z[j]) { sum += z[j]; k++; }
+    for (let j = i + 1; j < n && s[j] - s[i] <= r; j++) if (z[j] === z[j]) { sum += z[j]; k++; }
+    out.push(k ? sum / k : z[i]);
+  }
+  return out;
+}
+
+/** RMS of the second difference of a profile (metres), the ripple measure. */
+export function rippleRms(z: readonly number[]): number {
+  let sum = 0, n = 0;
+  for (let i = 1; i + 1 < z.length; i++) { const d = z[i - 1] - 2 * z[i] + z[i + 1]; if (d === d) { sum += d * d; n++; } }
+  return n ? Math.sqrt(sum / n) : 0;
+}
+
+export interface CarriageSmoother {
+  /** The smoothed carriageway's offset from the relief at (x, y), clamped to ±KERB_CAP_M; 0 off every carriageway. */
+  delta(x: number, y: number): number;
+  /** Queries where the profile stood more than KERB_CAP_M off the relief (the kerb could not take it all). */
+  over: number;
+  queries: number;
+}
+
+/**
+ * The smoother for one build: `inCarriage` says whether a point lies in a ground-level carriageway polygon, `ground` is
+ * the relief, `window` the box whose stations are sampled (a cell and its reach: the profile there depends only on the
+ * way and the relief, so neighbouring cells agree where both sample).
+ */
+export function carriageSmoother(ways: readonly CarWay[], inCarriage: (x: number, y: number) => boolean, ground: (x: number, y: number) => number, window: readonly [number, number, number, number]): CarriageSmoother {
+  const inWin = (p: Vec2) => p[0] >= window[0] && p[0] <= window[2] && p[1] >= window[1] && p[1] <= window[3];
+  type Prof = { pts: Vec2[]; z: number[] };
+  const profs: Prof[] = [];
+  const CELL = 32, grid = new Map<number, { pr: number; i: number }[]>();
+  for (const w of [...ways].sort((a, b) => a.id - b.id)) {
+    if (!isGroundCarWay(w.tags) || w.points.length < 2 || !w.points.some(inWin)) continue;
+    const st = profileStations(w.points);
+    const z = st.map(q => (inWin(q.p) ? ground(q.p[0], q.p[1]) : NaN));
+    const sm = smoothProfile(z, st.map(q => q.s));
+    const pr = profs.length;
+    profs.push({ pts: st.map(q => q.p), z: sm });
+    for (let i = 0; i + 1 < st.length; i++) {
+      const a = st[i].p, b = st[i + 1].p;
+      for (let gx = Math.floor((Math.min(a[0], b[0]) - CAR_WAY_REACH_M) / CELL); gx <= Math.floor((Math.max(a[0], b[0]) + CAR_WAY_REACH_M) / CELL); gx++)
+        for (let gy = Math.floor((Math.min(a[1], b[1]) - CAR_WAY_REACH_M) / CELL); gy <= Math.floor((Math.max(a[1], b[1]) + CAR_WAY_REACH_M) / CELL); gy++) {
+          const k = gx * 100003 + gy;
+          (grid.get(k) ?? grid.set(k, []).get(k)!).push({ pr, i });
+        }
+    }
+  }
+  const out: CarriageSmoother = {
+    over: 0, queries: 0,
+    delta(x, y) {
+      if (!profs.length || !inCarriage(x, y)) return 0;
+      let best = CAR_WAY_REACH_M, zp = NaN;
+      for (const { pr, i } of grid.get(Math.floor(x / CELL) * 100003 + Math.floor(y / CELL)) ?? []) {
+        const P = profs[pr], a = P.pts[i], b = P.pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1e-9;
+        const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)), d = Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y);
+        if (d < best) { const z = P.z[i] + (P.z[i + 1] - P.z[i]) * t; if (z === z) { best = d; zp = z; } }
+      }
+      if (zp !== zp) return 0;
+      const g = ground(x, y);
+      if (g !== g) return 0;
+      out.queries++;
+      const dz = zp - g;
+      if (Math.abs(dz) > KERB_CAP_M) out.over++;
+      return Math.max(-KERB_CAP_M, Math.min(KERB_CAP_M, dz));
+    },
+  };
+  return out;
+}

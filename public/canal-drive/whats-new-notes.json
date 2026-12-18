@@ -3,6 +3,46 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Take the helm in first person on the canals",
+      "text": "In boat mode's first-person view you now sit at the helm of a small rental sloop: the cream gunwales run ahead to the bow tip, and a white console with a black wheel stands in front of you. The wheel turns as you steer. Add ?boatHud=0 to the address to hide it.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-boat-helm-desktop.jpg",
+          "alt": "First-person boat view by the Sint Antoniessluis, before and after: the after frame shows the boat's bow, gunwales and steering wheel in the lower half"
+        },
+        {
+          "src": "whats-new/2026-12-18-boat-helm-iphone.jpg",
+          "alt": "The same on a phone: the bow and the console under the touch controls"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "The address stays on screen in an oliebollen round",
+      "text": "While you ride an order (?delivery=1), the address now stays on a blue enamel plate under \"Deliver to\", with a pill below it that says whether you are getting warmer or colder, judged every 30 m by the straight line to the door. It never points the way. A round also works now if Free Ride was your saved ride type; before, the order rode as a free ride with no door and no route.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-delivery-address-desktop.jpg",
+          "alt": "The Deliver to card with the address on enamel, a No closer pill and the help strip",
+          "caption": "Desktop",
+          "guard": {
+            "kind": "single",
+            "reason": "new overlay card in a flagged round; there is no before"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-delivery-address-phone.jpg",
+          "alt": "On a phone, the Deliver to card and a Getting warmer pill above the help button",
+          "caption": "Phone",
+          "guard": {
+            "kind": "single",
+            "reason": "new overlay card in a flagged round; there is no before"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "Fewer mystery furniture shops",
       "text": "Shops whose trade the map did not know all drew the same furniture showroom, 940 of them. Business listings now give 665 of those their real trade: 74 clothing boutiques, 83 hair and beauty salons, 39 restaurants, 37 offices, 29 hardware stores, florists, jewellers, tattoo studios and more. The roughly 280 that are still unknown show a plain neighbourhood shop with mixed goods instead of a sofa. Turkish bakeries now stack simit, the sesame bread rings, in their windows, and the sports shop window is full of kit: a rail of club shirts, two mannequins in running gear and a bench of trainers.",
       "images": [

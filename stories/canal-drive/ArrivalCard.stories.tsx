@@ -77,6 +77,8 @@ const roundDone: ArrivalCardModel = {
 
 const help: DeliveryHud = {
   title: 'HELP',
+  address: { label: 'Deliver to', line: 'Amstelstraat, at Halvemaansteeg' },
+  trend: { state: 'warmer', label: 'Getting warmer' },
   next: { id: 'show', label: 'Show me', cost: 'arrives cold' },
   said: 'A passer-by: “right onto Amstelstraat, then straight on into Blauwbrug”',
   compact: false,

@@ -285,5 +285,40 @@
   background: var(--day-paper-raised, #fbf8f2);
   box-shadow: 0 4px 14px rgba(31, 28, 23, .18);
 }
+/* The order's address, on screen for the whole ride: a paper ticket with the street on blue enamel. */
+.delivery-help-address {
+  margin: 0;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--day-paper-raised, #fbf8f2);
+  box-shadow: 0 4px 14px rgba(31, 28, 23, .18);
+}
+.delivery-help.compact .delivery-help-address { align-items: flex-start; }
+.delivery-help-address-label { font: 700 11px/1 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--day-ink-muted, #5f584d); }
+.delivery-help-address-line.enamel-plaque {
+  padding: 6px 12px 5px;
+  font: 700 16px/1.15 var(--font-plaque);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+/* Warmer or colder: a coloured pill, never an arrow. */
+.delivery-help-trend {
+  margin: 0;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--day-paper-raised, #fbf8f2);
+  box-shadow: 0 4px 14px rgba(31, 28, 23, .18);
+  font: 700 14px/1 system-ui, sans-serif;
+  transition: background-color .4s, color .4s;
+}
+.delivery-help-trend-dot { width: 12px; height: 12px; border-radius: 50%; background: #9a9184; transition: background-color .4s; }
+.delivery-help-trend.warmer { background: #f7dcc4; color: #7a3410; }
+.delivery-help-trend.warmer .delivery-help-trend-dot { background: #d9581c; }
+.delivery-help-trend.colder { background: #d6e3f2; color: #1d3f7a; }
+.delivery-help-trend.colder .delivery-help-trend-dot { background: #3d7cc9; }
 /* The ticket's one paragraph says there is no clock: never clamp it. */
 .compact .arrival-card.delivery .arrival-story p { -webkit-line-clamp: unset; line-clamp: unset; display: block; overflow: visible; }
