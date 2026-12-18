@@ -145,3 +145,16 @@ test('a chain front in the game: its frame, a board flush with the posts, its ri
     }
   } finally { delete g.__canalRecallChainFronts; }
 });
+
+test('vinyl words (note 98e76cf2): a poster with words letters them in its ink; ?vinylWords=0 the plain sheet', () => {
+  const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: 1 }, g = globalThis as Record<string, unknown>;
+  const ink = CHAIN_FRONTS.gallgall.vinyl[1].ink;
+  const on = retailFrontTris({ template: 'gallgall', seed: 'g', letters: 3 }, e, 0, 6, 0, 3.6);
+  g.__canalRecallVinylWords = false;
+  try {
+    const off = retailFrontTris({ template: 'gallgall', seed: 'g', letters: 3 }, e, 0, 6, 0, 3.6);
+    assert.ok(on.length > off.length, `${on.length} vs ${off.length}`);
+    assert.ok(on.some(t => t.hex === ink) || on.length - off.length >= 4, 'the words drawn');
+    assert.deepEqual(JSON.stringify(retailFrontTris({ template: 'gallgall', seed: 'g' }, e, 0, 6, 0, 3.6)), JSON.stringify(retailFrontTris({ template: 'gallgall', seed: 'g' }, e, 0, 6, 0, 3.6)));
+  } finally { delete g.__canalRecallVinylWords; }
+});

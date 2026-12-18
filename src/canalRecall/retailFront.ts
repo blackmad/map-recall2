@@ -13,6 +13,7 @@ import { retailBrandOn } from './retailPages.js';
 import { brandAccepted, brandLook } from './retailBrandStyles.js';
 import { capShare, titleCase, typeLayout, type TypeFace } from './retailTypeFaces.js';
 import { type BikeClass } from './retailBikes.js';
+import { roomFurnishing } from './barSeating.js';
 import { type PropTri } from './shopProps/kit.js';
 import { BIKE_HEXES } from './shopProps/props.js';
 import { insideProps, outsideProps, SHOP_PROPS, shopPropsFor } from './shopProps/layout.js';
@@ -32,7 +33,7 @@ import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
-import { chainFrontKey, chainFrontStyle } from './retailChainFront.js';
+import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './retailChainFront.js';
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
 import { frontFitOn } from './frontFit.js';
 
@@ -253,6 +254,22 @@ export class Builder {
       for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; if (!lit) delete t.lit; }
     }
     return [w0, w0 + width * h];
+  }
+  /** Small print (a window poster's words, retailChainFront.ts vinylWordsOn): the bold sans fitted to [a0, a1] at most
+   *  `maxH` tall, under the fascia minimum (MIN_LETTER_H), down to `minH`; nothing when it would be smaller. */
+  smallWord(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, minH: number, hex: string, ground: string, layer: number | undefined): void {
+    if (this.far || layer === undefined) return;
+    const { quads, width } = glyphLayout(text.trim());
+    if (!quads.length || !(width > 0)) return;
+    const h = Math.min(maxH, (a1 - a0) / width);
+    if (h < minH) return;
+    const w0 = (a0 + a1) / 2 - (width * h) / 2, wc = wordColours(hex, ground);
+    for (const q of quads) {
+      const first = this.out.length, z = (q as { z?: readonly [number, number] }).z;
+      if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, layer, q.rect);
+      else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, layer, q.rect);
+      for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; delete t.lit; }
+    }
   }
 }
 
@@ -1008,7 +1025,9 @@ function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number,
   const wallPull = roomGlassOn() ? ROOM_3D_PULL : ROOM_PULL;
   const propPull = roomGlassOn() ? ROOM_3D_PROP_PULL : ROOM_PROP_PULL;
   b.put(roomTris(input.template, shell?.r0 ?? c0, shell?.r1 ?? c1, base, head, `${input.seed}:bay${bay}`, D, look, shell?.sides), p => [p[0], p[1], p[2]], hex => glassTone(hex, wallPull));
-  const mid = (c0 + c1) / 2, hw = (c1 - c0) / 2, props = interiorTris(arch, hw, 0, head - base, { id, name: input.word }, v);
+  // `?barSeating=0` off (barSeating.ts): a bar's back bar stands in its first room; its other windows show tables.
+  const fu = roomFurnishing(arch, v, bay);
+  const mid = (c0 + c1) / 2, hw = (c1 - c0) / 2, props = interiorTris(fu.arch, hw, 0, head - base, { id, name: input.word }, fu.variant);
   // Every prop behind the glass plane (the near-room machines crossed it, note 06bc9b79).
   let front = -Infinity;
   if (shell) for (const t of props) for (const q of t.p) front = Math.max(front, q[1] * k);
@@ -1401,6 +1420,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       if (!v.panes.includes(paneAt % Math.max(1, cf.glazing.panes))) continue;
       const w = pw * v.cover, mid = c0 + (k + 0.5) * pw, y0 = Math.max(zr + 0.02, floor + v.y0), y1 = Math.min(head - 0.02, floor + v.y1);
       if (y1 - y0 > 0.05) b.panel(mid - w / 2, mid + w / 2, FRONT.contentOutM + 0.03, y0, y1, v.hex);
+      // `?vinylWords=0` off: the poster's words in its ink (ACTIE, 2e HALVE PRIJS), not a plain coloured sheet.
+      if (y1 - y0 > 0.05 && v.words && v.text && v.ink !== v.hex && vinylWordsOn()) b.smallWord(v.text, mid - w / 2 + VINYL_WORD.padM, mid + w / 2 - VINYL_WORD.padM, (y0 + y1) / 2, FRONT.contentOutM + 0.033, Math.min(VINYL_WORD.maxM, (y1 - y0) * VINYL_WORD.share), VINYL_WORD.minM, v.ink, v.hex, input.letters);
     }
     // Generic storefront upgrades: noren / café curtains / frosted lower privacy bands behind mullions.
     if (shopUpgradesOn() && !far) drawWindowDressing(b, input.template, c0, c1, zr, head, panes, pw, seed, room3d);

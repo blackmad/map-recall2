@@ -110,8 +110,10 @@ test('round 3c lettering: one textured bold-sans quad per letter, never wider th
   const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
   // A plain head boards in the frame colour; this pins the template's own look, so the
   // measured default frame (frontTone.ts, tested in frontFit.test.ts) is off here.
-  const tone = globalThis as { __canalRecallFrontTone?: boolean };
+  const tone = globalThis as { __canalRecallFrontTone?: boolean; __canalRecallVinylWords?: boolean };
   tone.__canalRecallFrontTone = false;
+  // The fascia's letters only: a chain's lettered window vinyl (retailChainFront.ts vinylWordsOn) is in its own ink.
+  tone.__canalRecallVinylWords = false;
   for (const t of RETAIL_TEMPLATES) for (const L of [2.2, 3.4, 5, 9]) {
     const look = TEMPLATE_LOOKS[t];
     const named = retailFrontTris({ template: t, seed: 'x', word: 'KOEKEMANNETJE', letters: 99 }, e, 0.3, 0.3 + L, 0, 3.6).filter(tri => tri.layer === 99);
@@ -124,7 +126,7 @@ test('round 3c lettering: one textured bold-sans quad per letter, never wider th
       for (const [x] of tri.p) assert.ok(x >= 0.5 - 1e-6 && x <= 0.1 + L + 1e-6, `${t} on ${L} m: a letter at ${x}`);
     }
   }
-  delete tone.__canalRecallFrontTone;
+  delete tone.__canalRecallFrontTone; delete tone.__canalRecallVinylWords;
   // TASHI DELEG (Utrechtsestraat, the round 3b dotted board): on its 4.6 m board it letters whole.
   assert.equal(fitWord('TASHI DELEG', 4.6 - 0.4 - 0.28, MAX_LETTER_H)?.text, 'TASHI DELEG');
 });
