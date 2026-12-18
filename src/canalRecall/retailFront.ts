@@ -2,6 +2,7 @@
 // or the business's lettering, window content just proud of the glass, and what stands on the pavement, built on the
 // street wall nearest the POI. Flat-colour triangles in the sign layer (threeBuildingMesh SignTri), so no texture
 // layer is spent: the atlas has two free layers. Pure (no DOM): runs in the mesh worker and in Node tests.
+import {softGlareOn} from './glassGlare.ts';
 import { historicPuiFront, type HistoricPuiHost } from './retailFit/historicPuiFront.js';
 import { glyphLayout } from './retailLogos.js';
 import { goodsCell, goodsTiles, isGoods2, type GoodsKind } from './retailGoods.js';
@@ -1053,7 +1054,8 @@ export function roomGlazing(b: Builder, c0: number, c1: number, z0: number, z1: 
   const m = G.beadM;
   b.panel(c0, c1, G.o, z0, z0 + m, beadHex); b.panel(c0, c1, G.o, z1 - m, z1, beadHex);
   b.panel(c0, c0 + m, G.o, z0 + m, z1 - m, beadHex); b.panel(c1 - m, c1, G.o, z0 + m, z1 - m, beadHex);
-  // Two streaks leaning right, the wide one first; each stays inside the bead.
+  // Two streaks leaning right, the wide one first; each stays inside the bead. None with ?softGlare on (glassGlare.ts).
+  if (softGlareOn()) return;
   const lean = Math.min(h * G.lean, w * 0.35), w1 = Math.max(0.05, w * 0.075), w2 = Math.max(0.025, w * 0.03), gap = Math.max(0.04, w * 0.05);
   const room = w - 2 * m - lean - w1 - gap - w2;
   if (room < 0.02) return;
