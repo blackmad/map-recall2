@@ -75,8 +75,12 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   check:viaducts: 75/82 runtime records pass registered (the 7 in known.json). Drawfail drafts: 98/207 now pass on the
   drawing (`artifacts/viaducts/r3/check-viaducts-drawfail-8km.json` in the draw worktree); the records lane
   re-admits them after a rail-joins run. Still failing drafts: deck-end 52, clearance 39, saddle 32, grounded road 27.
-  **David:** draw or smooth the 0.1–0.3 m level steps between survey polygons under decks? Four hand records hold
-  their levels until then (`game.levelsHeld`: Jan van Galenstraat ring-rail, Robert Fruinlaan, A10 Coen, Solitudolaan).
+  Level steps: smoothed per record with `game.levelsFlat` (whole region at its lowest level, no steps); the Jan van
+  Galenstraat ring-rail has its levels back that way (524.9 m² edge faults, limit 528.3). Ramps (1:10) and a global
+  floor or flat rule were measured and fail ceilings elsewhere (lane/viaduct-levels-20261218 report). Still held
+  (`game.levelsHeld`): Robert Fruinlaan (flat 306.2 vs limit 304.7), A10 Coen and Solitudolaan (any cap at all adds
+  edge faults; their ceilings date from before they had a street level). **David:** Fruinlaan with "floor" (302, keeps
+  ≤0.14 m steps down into lower polygons)? Re-measure Coen/Solitudolaan ceilings now that they are capped?
   Oosterdoksdraaibrug canal-bridge drafts stay out of the register (canal bridges are the canal-bridge code's); their
   0.7 m end step only exists when the draft is admitted, so the default drawing has nothing to fix.
 - **Crossing records (0-B2):** 5 km ring all decided (30 reader + 2 auto registered, 145 drafts/held); 8 km auto ring

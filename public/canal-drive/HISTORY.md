@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Level steps under registered decks: levelsFlat (2026-12-18)
+
+- Behind `?dryWayDecks=registered` only. A record with `game.levelsFlat` puts the whole region under its deck at its
+  lowest surveyed street level, so no 0.1–0.3 m steps are drawn; the levels stay in the runtime and the saddle check.
+  Ramps between levels were tried and rejected: every ramp adds a crease the draped ground tears at, just like a step.
+  Jan van Galenstraat ring-rail is flat at 0.47 NAP and no longer held; Fruinlaan, A10 Coen and Solitudolaan stay held.
+
 ## De Bogen east taper; void-end road decks ramp instead of a cliff (2026-12-18)
 
 - check:rail-joins is down to 0 new failures: the heavy-rail 6.5 m masonry floor under Haarlemmer Houttuinen holds
