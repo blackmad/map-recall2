@@ -6,9 +6,10 @@ import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { capRecordFloors, capViaductFloor, RAIL_VIADUCTS } from './railViaducts';
-import { allFloorCaps, CAP_GAP_M, CAP_GRADE, capGroups, cappedRelief, floorCapsNear, reliefCapIndex, taperedCapIndex, underFloorCap } from './groundV2Caps';
+import { allFloorCaps, CAP_ACROSS_DEPTH_M, CAP_GAP_M, CAP_GRADE, capGroups, cappedRelief, floorCapsNear, reliefCapIndex, taperedCapIndex, underFloorCap } from './groundV2Caps';
 import { CROSSINGS, floorCaps, insideRing, type LngLat } from './crossings';
-import { CARRIED_DECK_TOL_M, CARRIED_GAP_M, CARRIED_LIFT_M, carriedStretches, claimSpan, GRADE_CHAIN_MAX_M, gradeTarget, registeredDeckAt, registeredDeckProfile, registeredRoadDecks, RING_REACH_MAX_M, slicePolyline, type CarriedCandidate, type RegisteredDeck } from './registeredDecks';
+import { CARRIED_DECK_TOL_M, CARRIED_GAP_M, CARRIED_LIFT_M, carriedStretches, claimSpan, cutWaterDeckAt, GRADE_CHAIN_MAX_M, gradeTarget, registeredDeckAt, registeredDeckProfile, registeredRoadDecks, RING_REACH_MAX_M, slicePolyline, type CarriedCandidate, type RegisteredDeck, waterDeckUnder } from './registeredDecks';
+import { sealTJunctions } from './tjSeal';
 import { DRY_WAY_DECK } from './wayDecks';
 import { railLevels, levelAt } from './railProfile';
 import type { RailWay } from './railTracks';
@@ -296,13 +297,16 @@ test('GroundStore: registered decks and caps at the A10 Basisweg; the default st
   await off.cellInput(key, 0); await on.cellInput(key, 0);
   assert.equal(off.registeredDecks.length, 0);
   const streetZ = rec.heights.streetUnder! - on.relief.sceneDatumNAP;
+  const levels = (rec.heights.streetsUnder ?? []).map(l => ({ ring: l.ring.map(p => toLocal(p[0], p[1])) as Vec2[], z: l.nap - on.relief.sceneDatumNAP })).sort((a, b) => a.z - b.z);
   let above = 0;
   const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
   for (let x = Math.min(...xs); x <= Math.max(...xs); x += 3) for (let y = Math.min(...ys); y <= Math.max(...ys); y += 3) {
     if (!insideRing(ring, x, y)) continue;
-    assert.ok(on.surface.relief(x, y) <= streetZ + 1e-9);
-    assert.equal(on.surface.relief(x, y), Math.min(streetZ, off.surface.relief(x, y)));
-    if (off.surface.relief(x, y) > streetZ + 0.15) above++;
+    // The street level here: the lowest heights.streetsUnder polygon holding the point (crossings.ts floorCaps), else streetUnder.
+    const lz = levels.find(l => insideRing(l.ring, x, y))?.z ?? streetZ;
+    assert.ok(on.surface.relief(x, y) <= lz + 1e-9);
+    assert.equal(on.surface.relief(x, y), Math.min(lz, off.surface.relief(x, y)));
+    if (off.surface.relief(x, y) > lz + 0.15) above++;
   }
   assert.ok(above > 10, 'the published relief has its saddle under the deck (the default is untouched)');
   const registered = on.surface.decks.filter(d => d.profile.registered === 'a10-basisweg');
@@ -328,4 +332,54 @@ test('GroundStore: the untagged A10 over the Overschiestraat is carried (levels)
   assert.ok(decks.some(d => d.profile.id === 'OSM7381785') && decks.some(d => d.profile.id === 'OSM7381798'), decks.map(d => d.profile.id).join());
   assert.ok(Math.abs(on.surface.height(ax, ay) - deckZ) < 0.1, `deck at ${on.surface.height(ax, ay)}`);
   assert.ok(on.surface.relief(ax, ay) <= streetZ + 1e-9);
+});
+
+test('capGroups across: records whose rings overlap taper as one region; rings that only touch, or lie CAP_GAP_M apart, stay apart', () => {
+  // a x 0..20 (z −1) and b 19..40 (z 0.5) overlap by 1 m; c 40..60 shares b's side; d 66..80 lies 6 m off.
+  const box = (r: Vec2[]) => [Math.min(...r.map(p => p[0])), Math.min(...r.map(p => p[1])), Math.max(...r.map(p => p[0])), Math.max(...r.map(p => p[1]))] as [number, number, number, number];
+  const a = square(0, 0, 20, 60), b = square(19, 0, 40, 60), c = square(40, 0, 60, 60), d = square(66, 0, 80, 60);
+  const caps = [{ id: 'a', ring: a, box: box(a), z: -1 }, { id: 'b', ring: b, box: box(b), z: 0.5 }, { id: 'c', ring: c, box: box(c), z: 0 }, { id: 'd', ring: d, box: box(d), z: 0 }];
+  assert.equal(capGroups(caps).length, 4, 'per record by default');
+  const g = capGroups(caps, CAP_GAP_M, true);
+  assert.equal(g.length, 3, `a and b overlap (>= ${CAP_ACROSS_DEPTH_M} m); c only touches b; d is apart`);
+  assert.ok(CAP_ACROSS_DEPTH_M < 1 && 6 < CAP_GAP_M);
+  // The overlap is no edge: a's relief beside b is not tapered up towards b's embankment.
+  const ab = g.find(q => q.rings.length === 2)!;
+  assert.ok(ab.edges.every(e => !(Math.abs(e.ax - 20) < 1e-9 && Math.abs(e.bx - 20) < 1e-9)));
+  // Each ring keeps its own level.
+  const t = taperedCapIndex(() => 5, caps, undefined, undefined, true);
+  assert.equal(t(10, 30), -1); assert.equal(t(30, 30), 0.5);
+});
+
+test('cutWaterDeckAt: the water deck ends where the registered deck begins, on the side away from its water', () => {
+  const n = 41, s = Array.from({ length: n }, (_, i) => i * 2.5);
+  const q = { x: s.slice(), y: s.map(() => 0), s, h: s.map(() => 1), deck: [5, 95] as [number, number], water: [10, 30] as [number, number] } as unknown as Parameters<typeof cutWaterDeckAt>[0];
+  cutWaterDeckAt(q, x => x >= 60);
+  assert.ok(q.deck[1] < 60 && q.deck[1] >= 30, `end ${q.deck[1]}`);
+  assert.equal(q.deck[0], 5);
+  const dry = { ...q, water: null, deck: [5, 95] as [number, number] };
+  cutWaterDeckAt(dry, x => x >= 60);
+  assert.deepEqual(dry.deck, [5, 95], 'no water: untouched');
+});
+
+test('waterDeckUnder: a water deck at the banks under a record 8 m up is under it; one at the record level is not', () => {
+  const n = 11, s = Array.from({ length: n }, (_, i) => i * 10);
+  const F = (a: number[]) => Float64Array.from(a), q = { x: F(s), y: F(s.map(() => 0)), s: F(s), h: F(s.map(() => 0.8)) };
+  const rec = { deckTopZ: 8.5, grades: [] };
+  assert.equal(waterDeckUnder(q, rec, () => -1.2), true);
+  assert.equal(waterDeckUnder(q, rec, () => 7.6), false);
+  assert.equal(waterDeckUnder(q, { grades: [] }, () => -1.2), false, 'no level: never');
+});
+
+test('sealTJunctions: a vertex on a neighbour triangle\'s edge takes the edge\'s height, nothing else moves', () => {
+  // Triangle A (0,0)-(2,0)-(0,2) with z 0; triangles B, C share the edge (2,0)-(0,2)'s line but split it at (1,1), lifted 0.1.
+  const positions = [0, 0, 0, 2, 0, 0, 0, 2, 0, /* B */ 2, 0, 0, 2, 2, 0, 1, 1, 0.1, /* C */ 1, 1, 0.1, 2, 2, 0, 0, 2, 0];
+  const m = { positions, uvs: new Array(18).fill(0), indices: [0, 1, 2, 3, 4, 5, 6, 7, 8] };
+  const stats = { edges: 0, points: 0 }, out = sealTJunctions(m, stats);
+  assert.equal(stats.points, 1);
+  assert.ok(Math.abs(out.positions[5 * 3 + 2]) < 1e-6 && Math.abs(out.positions[6 * 3 + 2]) < 1e-6, 'the T-vertex is on the edge');
+  for (const v of [0, 1, 2, 3, 4, 7, 8]) assert.equal(out.positions[v * 3 + 2], positions[v * 3 + 2]);
+  assert.equal(out.indices, m.indices, 'no new triangles');
+  const flat = { ...m, positions: positions.map((v, i) => (i % 3 === 2 ? 0 : v)) };
+  assert.deepEqual([...sealTJunctions(flat).positions], [...flat.positions], 'sealed already: unchanged');
 });
