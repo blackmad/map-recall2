@@ -10,8 +10,12 @@ templates; `scripts/retail-ground/build-generic-refine.ts` adds to the extract's
 famGoods (staged receipts: `data/retail-ground/generic-refine.json`). Fill rows take the Overture place within 8 m whose
 nearest row is that row (confidence >= 0.5, not closed), skipping unmapped kinds (bridges, tours), then Foursquare the
 same way; offices map to the office front. 665 rows refined (456 Overture, 88 Foursquare, 97 OSM tags, 24 by name);
-the gallery's famGoods count 940 -> 282. Left: units whose nearest listing sits nearer a neighbouring row, listings over
-8 m off, and BAG units that are housing. The remaining unknowns get their own plain mixed-goods room (no sofa, no
+the gallery's famGoods count 940 -> 282. Then (David 12-18, yes to both) a listing is first matched by house number to
+one of the pand's BAG addresses (bag-units.json; a street-level trade before an office), 460 rows that way: 733 refined,
+gallery 940 -> 215. Fill rows on a pand whose BAG units are all housing are dropped (plain wall): 0 today, because
+bag-units lists housing only on the 15 census streets and the fill came from BAG winkel space. The 207 left are listed
+with reasons in project files generic-shops/unknown-shops-20261218.csv: 74 listing nearer a neighbour, 51 listing
+8-25 m off, 43 nearest listing no trade, 39 sign names from old sources with no OSM business. The remaining unknowns get their own plain mixed-goods room (no sofa, no
 WONEN blade) and are labelled "Shop, trade unknown" in the gallery. Not done: no sign names from Overture (the fill
 rows still letter nothing; the names are stale often enough to want a second source), and world cells were not
 recompiled (a stamped feature only re-reads `refine` where a trade or full name exists, as with earlier refine rounds).

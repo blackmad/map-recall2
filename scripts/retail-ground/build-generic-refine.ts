@@ -24,7 +24,7 @@ const FSQ = fs.readdirSync('data/retail-ground').filter(f => /^fsq-places-amster
 
 type Row = [number, number, number, string?, number?];
 type Ext = { templates: string[]; buildings: Record<string, Row>; trade?: Record<string, string>; refine?: Record<string, string>; fill?: string[] };
-type Place = { name: string | null; cat: string | null; confidence: number | null; status: string | null; lng: number; lat: number };
+type Place = { name: string | null; addr?: string | null; cat: string | null; confidence: number | null; status: string | null; lng: number; lat: number };
 type El = { id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> };
 
 const ext = JSON.parse(fs.readFileSync(PUBLISHED, 'utf8')) as Ext;
@@ -63,6 +63,26 @@ const poiNear = grid(pois, p => [p.lon, p.lat]), placeNear = grid(places, p => [
 const rowList = Object.entries(ext.buildings).map(([id, r]) => ({ id, lon: r[1], lat: r[2] }));
 const rowNear = grid(rowList, r => [r.lon, r.lat]);
 
+// BAG addresses per pand (data/retail-ground/bag-units.json: [street, number, letter, addition, use, m2, lng, lat, pand]),
+// so a listing is matched to a shop by its house number before any distance (David 12-18: "sure?" to address matching).
+type BagUnits = { streets: string[]; uses: string[]; units: Array<[number, number, string, string, number, number, number, number, string]> };
+const bag = JSON.parse(fs.readFileSync('data/retail-ground/bag-units.json', 'utf8')) as BagUnits;
+const addrKey = (street: string, num: number | string) => `${fold(street)}|${String(num).replace(/^0+/, '')}`;
+const pandAddrs = new Map<string, Set<string>>(), pandUses = new Map<string, string[]>();
+for (const u of bag.units) {
+  const id = `NL.IMBAG.Pand.${u[8]}`;
+  (pandAddrs.get(id) ?? pandAddrs.set(id, new Set()).get(id)!).add(addrKey(bag.streets[u[0]], u[1]));
+  (pandUses.get(id) ?? pandUses.set(id, []).get(id)!).push(bag.uses[u[4]]);
+}
+/** "Street 12A", "Street 146 1", "Hotel X, Street 10" -> the street|number key, or null. */
+function parseAddr(addr: string | null | undefined): string | null {
+  const part = (addr ?? '').split(',').map(x => x.trim()).find(x => /\d/.test(x)) ?? '';
+  const m = /^(.*?[a-zA-Z.'\u00C0-\u024F])\s+(\d+)/.exec(part);
+  return m ? addrKey(m[1], m[2]) : null;
+}
+/** Only housing in the pand's BAG units (no shop, horeca or office unit): the front is a house, not a shop. */
+const housingOnly = (id: string) => { const us = pandUses.get(id); return !!us?.length && us.every(x => /woonfunctie/.test(x) && !/winkel|bijeenkomst|kantoor/.test(x)); };
+
 const current = (id: string, r: Row) => ext.refine?.[id] ?? ext.trade?.[id] ?? ext.templates[r[0]];
 /** The template the tags route to, past the generic front: routeTags, then the long-tail table. */
 function templateOf(tags: Record<string, string>): string | null {
@@ -75,6 +95,7 @@ const fill = new Set(ext.fill ?? []);
 const refine: Record<string, string> = {}, from: Record<string, string> = {};
 const before: Record<string, number> = {}, after: Record<string, number> = {}, bySource: Record<string, number> = {};
 let generic = 0;
+const housing: string[] = [];
 for (const [id, r] of Object.entries(ext.buildings)) {
   before[current(id, r)] = (before[current(id, r)] ?? 0) + 1;
   if (current(id, r) !== 'famGoods') continue;
@@ -90,6 +111,20 @@ for (const [id, r] of Object.entries(ext.buildings)) {
       if (tags) { t = templateOf(tags); why = `overture ${ov.it.cat} "${ov.it.name}" (name)`; }
     }
     if (!t) { t = goodsTailTemplate({ name: word }); why = 'name'; }
+  }
+  if (!t) {
+    // A listing at one of this pand's BAG addresses, within 80 m (a geocode is often on the street or the next pand).
+    const mine = pandAddrs.get(id);
+    if (mine?.size) {
+      // Several listings can share the pand's addresses (an office upstairs): a street-level trade before an office.
+      const ov = placeNear(r[1], r[2], 80).filter(h => { const k = parseAddr(h.it.addr); return !!k && mine.has(k) && !!tagsForOvertureCategory(h.it.cat!, h.it.name ?? '') && !!templateOf(tagsForOvertureCategory(h.it.cat!, h.it.name ?? '')!); })
+        .sort((a, b) => Number(templateOf(tagsForOvertureCategory(a.it.cat!, a.it.name ?? '')!) === 'office') - Number(templateOf(tagsForOvertureCategory(b.it.cat!, b.it.name ?? '')!) === 'office') || a.d - b.d)[0];
+      if (ov) { t = templateOf(tagsForOvertureCategory(ov.it.cat!, ov.it.name ?? '')!); why = `overture ${ov.it.cat} "${ov.it.name}" at ${ov.it.addr} (address)`; }
+      if (!t) {
+        const fq = fsqNear(r[1], r[2], 80).find(h => { const k = parseAddr(h.it[4]); const tg = k && mine.has(k) ? fsqTags(h.it[1], h.it[5].map(i => fsqFile.labels[i])) : null; return !!tg && !!templateOf(tg); });
+        if (fq) { t = templateOf(fsqTags(fq.it[1], fq.it[5].map(i => fsqFile.labels[i]))!); why = `fsq "${fq.it[1]}" at ${fq.it[4]} (address)`; }
+      }
+    }
   }
   if (!t && (fill.has(id) || !word)) {
     // The nearest place within NEAR_M whose own nearest row is this one (a neighbour's business is not ours).
@@ -113,6 +148,7 @@ for (const [id, r] of Object.entries(ext.buildings)) {
       if (t) break;
     }
   }
+  if (!t && fill.has(id) && housingOnly(id)) { housing.push(id); continue; }
   if (!t || t === 'famGoods') continue;
   refine[id] = t; from[id] = `famGoods -> ${t} (${word || '-'}; ${why})`;
   const src = why.split(' ')[0]; bySource[src] = (bySource[src] ?? 0) + 1;
@@ -124,13 +160,17 @@ const ranked = (m: Record<string, number>) => Object.fromEntries(Object.entries(
 fs.mkdirSync('data/retail-ground', { recursive: true });
 fs.writeFileSync(STAGING, JSON.stringify({
   source: '© OpenStreetMap contributors (ODbL), cached Overpass answers; Overture Maps Places 2026-10-21.0 (CDLA-Permissive-2.0); src/canalRecall/shopGenericRefine.ts',
-  counts: { famGoodsBefore: generic, famGoodsAfter: after.famGoods ?? 0, refined: Object.keys(refine).length, bySource, moved: ranked(moved) },
-  refine, from,
+  counts: { famGoodsBefore: generic, famGoodsAfter: (after.famGoods ?? 0) - housing.length, housingDropped: housing.length, refined: Object.keys(refine).length, bySource, moved: ranked(moved) },
+  refine, from, housing,
 }, null, 1) + '\n');
-console.log(`famGoods rows: ${generic} -> ${after.famGoods ?? 0} (refined ${Object.keys(refine).length})`, bySource);
+console.log(`housing-only fill rows dropped: ${housing.length}`);
+console.log(`famGoods rows: ${generic} -> ${(after.famGoods ?? 0) - housing.length} (refined ${Object.keys(refine).length})`, bySource);
 console.log('now drawn as:', ranked(moved));
 if (process.argv.includes('--publish')) {
   ext.refine = { ...(ext.refine ?? {}), ...refine };
+  // A fill row on a pand whose BAG units are all housing draws no shop: the row and its fill entry go.
+  for (const id of housing) delete ext.buildings[id];
+  if (housing.length) ext.fill = (ext.fill ?? []).filter(id => !housing.includes(id));
   fs.writeFileSync(PUBLISHED, JSON.stringify(ext));
   console.log(`merged ${Object.keys(refine).length} refine entries into ${PUBLISHED}`);
 }
