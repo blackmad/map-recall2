@@ -4,9 +4,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { footprintCentre, PAINTED_TEMPLATE, paintedShopRow, paintedShopsOn } from './paintedShops.js';
+import { footprintCentre, PAINTED_TEMPLATE, paintedShopColour, paintedShopRow, paintedShopsOn } from './paintedShops.js';
 import { decorateShopfront, setShopTemplates, setShopfronts, type ShopTemplateExtract, type ShopfrontExtract } from './shopfronts.js';
-import { buildFeatureChunk } from './threeBuildingFeatures.js';
+import { buildFeatureChunk, meshBuildingFor } from './threeBuildingFeatures.js';
 import { RETAIL_TEMPLATES, RETAIL_HELD, realAccepted } from './retailTemplates.js';
 import { SHOP_KINDS } from './bayTextures.js';
 
@@ -84,5 +84,28 @@ test('mesher: the stamped front draws with the flag; off (or a quiet spec) is by
     const quiet = withFlag(true, () => buildFeatureChunk([{ ...stamped, properties: { ...stamped.properties, specShop: false } }], 'photo', 'walls'));
     const quietBefore = withFlag(false, () => buildFeatureChunk([{ ...plain, properties: { ...plain.properties, specShop: false } }], 'photo', 'walls'));
     assert.deepEqual([...quiet.positions], [...quietBefore.positions], 'a HouseSpec quiet ground storey draws no front');
+  } finally { setShopfronts(null); setShopTemplates(null); }
+});
+
+test('the business colour: on the board, lettered to read, and the awning where the old look drew one', () => {
+  assert.deepEqual(paintedShopColour('#4B2C5E', true), { board: { fascia: '#4b2c5e', letters: '#f4f1ea' }, awning: '#4b2c5e' });
+  assert.deepEqual(paintedShopColour('#d6c7a1', false), { board: { fascia: '#d6c7a1', letters: '#2b2724' } });
+  for (const bad of [undefined, null, 'purple', '#abc', 7]) assert.equal(paintedShopColour(bad, true), null);
+});
+
+test('Ferdinand Bolstraat café (0363100012161366): its purple band and awning carry to the eatery front; off draws no front', () => {
+  setShopfronts(shopfronts); setShopTemplates(templates);
+  try {
+    const cafe = { ...CAFE, properties: { ...CAFE.properties, ...FACADE } as Record<string, unknown> };
+    const on = withFlag(true, () => meshBuildingFor(decorateShopfront(cafe) as Parameters<typeof meshBuildingFor>[0], 'photo'))!;
+    const colour = withFlag(true, () => decorateShopfront(cafe).properties.shopColour) as string;
+    assert.match(colour, /^#[0-9a-f]{6}$/);
+    assert.equal(on.retailFront?.template, 'eatery');
+    assert.equal(on.retailFront?.board?.fascia, colour, 'the board in the business colour');
+    assert.equal(on.retailFront?.awning, colour, 'the signature awning carried');
+    assert.equal(on.accentHex, colour, 'the other shop cells keep it too');
+    const off = withFlag(false, () => meshBuildingFor(decorateShopfront(cafe) as Parameters<typeof meshBuildingFor>[0], 'photo'))!;
+    assert.equal(off.retailFront, undefined);
+    assert.equal(off.signature?.hex, colour, 'off: the painted look and its signature as before');
   } finally { setShopfronts(null); setShopTemplates(null); }
 });

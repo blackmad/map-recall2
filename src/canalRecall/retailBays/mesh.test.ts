@@ -81,3 +81,48 @@ test('Ceintuurbaan 99 (Toverschaar): an 11-letter name fits a 3.4 m bay, since a
     assert.equal(p.front.meet, 'both');
   } finally { delete g.__canalRecallRetailBays; }
 });
+
+// Oude Hoogstraat 6 (0.87 m sill) and Baarsjesweg 310-312 (1.0 m sill), in-game frames 2026-12-18: a bay standing a metre
+// off the pavement drew its front from the sill in a 2.0 m storey: the door head clamped to a 2.8 m storey ran past the
+// board, the board stood over the lintel and a door hung a metre over the pavement. Now the front stands on its sill.
+test('raised bay (Baarsjesweg 310-312, 1.0 m sill): the front stands on its sill, under its lintel, no door; low bays unchanged', () => {
+  const raised: RetailBay = { ...bay, y0: 1.0, y1: 3.0 };
+  g.__canalRecallRetailBays = true;
+  try {
+    const [p] = bayFronts([raised], { template: 'clothes', at: ll(6, -0.3), word: 'X' }, origin);
+    assert.equal(p.y0, 0, 'drawn from the pavement');
+    assert.equal(p.groundM, 3.0, 'the whole storey to the lintel');
+    assert.equal(p.front.sillM, 1.0, 'on the bay floor');
+    const low = bayFronts([{ ...bay, y0: 0.6, y1: 3.0 }], { template: 'clothes', at: ll(6, -0.3), word: 'X' }, origin)[0];
+    assert.equal(low.y0, 0.6); assert.ok(Math.abs(low.groundM - 2.4) < 1e-9); assert.equal(low.front.sillM, undefined, 'a 0.6 m bay is not raised');
+    const c = buildChunk([{ ...pand(false), retailBays: [raised], retailFront: { template: 'bike', at: ll(6, -0.3), word: 'GIANT', letters: 200 } } as unknown as Parameters<typeof buildChunk>[0][number]], origin, 'walls', streets);
+    const r = c.ranges.find(x => x.id.endsWith(RETAIL_BAY_SUFFIX))!;
+    assert.ok(r && r.count > 0);
+    let inWallLow = 0, zMax = -Infinity, roomFloor = Infinity, lettered = 0;
+    for (let i = r.start; i < r.start + r.count; i++) {
+      const x = c.positions[i * 3], y = c.positions[i * 3 + 1], z = c.positions[i * 3 + 2];
+      if (c.layers[i] === 200) lettered++;
+      if (x < 1 || x > 11) continue;
+      // The front's plane and what stands in the void (posts and riser 0.1 m proud of the inset front at most).
+      if (y > -0.1 && z < 1.0 - 1e-3) inWallLow++;
+      if (y > 0.2) roomFloor = Math.min(roomFloor, z);
+      if (y > -0.1) zMax = Math.max(zMax, z);
+    }
+    assert.equal(inWallLow, 0, 'nothing of the front or room under the sill inside the wall (no door, riser and posts from the sill)');
+    assert.ok(Math.abs(roomFloor - 1.0) < 1e-3, `the room's floor at the bay floor (${roomFloor.toFixed(3)})`);
+    assert.ok(zMax <= 3.0 + 1e-3, `the front under its lintel (${zMax.toFixed(3)})`);
+    assert.ok(lettered > 0, 'the board is lettered');
+  } finally { delete g.__canalRecallRetailBays; }
+});
+
+test('a raised front: no street door; without a sill the front is byte-identical', async () => {
+  const { retailDoor, retailFrontTris } = await import('../retailFront.js');
+  assert.ok(retailDoor({ template: 'clothes', seed: 'x' }, 0, 4));
+  assert.equal(retailDoor({ template: 'clothes', seed: 'x', sillM: 0.87 }, 0, 4), null);
+  const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  const a = retailFrontTris({ template: 'clothes', seed: 'x' }, e, 0, 4, 0.35, 2.65), b = retailFrontTris({ template: 'clothes', seed: 'x', sillM: 0 }, e, 0, 4, 0.35, 2.65);
+  assert.deepEqual(a, b);
+  // Oude Hoogstraat 6: glass head under its own board.
+  const raised = retailFrontTris({ template: 'clothes', seed: 'x', sillM: 0.87 }, e, 0, 4, 0, 2.99);
+  assert.ok(raised.every(t => t.p.every(q => q[2] >= 0.87 - 1e-9 || q[1] < -0.3)), 'nothing on the front line under the sill');
+});

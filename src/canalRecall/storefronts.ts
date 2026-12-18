@@ -400,5 +400,5 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
     const reg = (o: [number, number][]) => o.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z] as [number, number]);
     return { ...base, hex: f.hex, outline, bodyTopM: f.topM, slabs: (f.slabs ?? []).map(sl => ({ ...sl, outline: reg(sl.outline) })), boxes: [...ribs, ...(spec.bays === 'none' ? kept.slice(1) : kept)], windows: (f.windows ?? []).map(w => ({ ...w, xs: w.xs.map(x => x + sh), hex: GLASS })) };
   }
-  return { ...base, storefront: true, carrierHex: spec.buildingHex, hex: wallHex, outline: [[x0, 0.01], [x1, 0.01]], boxes: kept, windows: [], ...(roomGlass.length ? { roomGlass } : {}) };
+  return { ...base, storefront: true, carrierHex: spec.buildingHex, hex: wallHex, outline: [[x0, 0.01], [x1, 0.01]], boxes: kept, windows: [], ...(roomGlass.length ? { roomGlass, ...(spec.glass ? { roomGlassHex: spec.glass } : {}) } : {}) };
 }

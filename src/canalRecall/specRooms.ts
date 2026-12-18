@@ -97,3 +97,25 @@ export function boxMinusHoles(x0: number, x1: number, z0: number, z1: number, ho
   if (x1 > x) out.push([x, x1, z0, z1]);
   return out;
 }
+
+/**
+ * Lane 2d-h: the spec's own glass colour (`spec.glass`: "a lit warm interior" '#5a4a38' reads very differently from a dark
+ * reflection) kept on its open panes. The pane the walls chunk draws (glass over the dark backing) leans this far toward
+ * it, and the room behind takes its hue this far, at each surface's own brightness, so a lit room stays lit.
+ */
+export const SPEC_GLASS_TINT = { pane: 0.5, room: 0.22 } as const;
+
+const rgb = (hex: string): [number, number, number] => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const lumOf = ([r, g, b]: readonly number[]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+const toHex = (c: readonly number[]) => '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+
+/**
+ * `hex` moved `k` of the way toward `tint`'s hue: with `keepLuma`, toward the tint scaled to `hex`'s own brightness (a
+ * hue shift), else toward the tint itself. Not a #rrggbb pair: `hex` unchanged.
+ */
+export function tintToward(hex: string, tint: string, k: number, keepLuma: boolean): string {
+  if (!/^#[0-9a-f]{6}$/i.test(hex) || !/^#[0-9a-f]{6}$/i.test(tint) || !(k > 0)) return hex;
+  const a = rgb(hex), t0 = rgb(tint), lt = lumOf(t0);
+  const t = keepLuma && lt > 0 ? t0.map(v => v * lumOf(a) / lt) : t0;
+  return toHex(a.map((v, i) => v + (t[i] - v) * Math.min(1, k)));
+}

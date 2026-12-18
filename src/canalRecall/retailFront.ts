@@ -21,6 +21,7 @@ import { shop3dInteriorsOn, shopPassOn } from './shopProps/flags.js';
 import { archetypeFor, interiorTris, roomThemeFor } from './shopProps/archetypes/index.js';
 import { intoRoom, ROOM, roomTris } from './shopProps/interiors.js';
 import { cellPaneGoodsOn, ROOM_MIN_DEPTH_M, roomGlassOn } from './shopCellRooms.js';
+import { SPEC_GLASS_TINT, tintToward } from './specRooms.js';
 import { boardWord, CHAIN_TEMPLATES, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
@@ -594,6 +595,14 @@ export type RetailFrontInput = {
   /** Lane ground-floor: a held or unaccepted template drawn only for its ground-floor record: a neutral fill (dark frame
    *  and board, glass, the type's goods; no template board colours, awning or blade). */
   neutral?: boolean;
+  /** Live retail in a raised bay (retailBays/mesh.ts RAISED_BAY_SILL_M): the bay's floor, metres over `base` (the
+   *  pavement). The front keeps the whole ground storey's proportions (board, transom, door head from `base + groundM`)
+   *  but stands on that sill: posts, a short stall riser, glass and the room from the sill up, no street door (the
+   *  model's doors are the shop's), pavement props at `base`. Absent: as before. */
+  sillM?: number;
+  /** Lane 2d-h (specRooms.ts): a storefront spec's own glass colour, for the open pane and the room behind it
+   *  (shopCellFillTris). Absent: as before. */
+  glassTint?: string;
   /** Round 6: a bike shop's class (retailBikes.ts bikeShopClass, staged per pand): side-on bikes parked against the
    *  front (used: a muted irregular row; premium: a neat clean row; rental: the fleet's identical bikes) and two to
    *  four side-on behind the glass. Absent: the template's racks and pavement discs. */
@@ -658,7 +667,7 @@ export type RetailFrontInput = {
 /** Where the door's head stands: under the fascia, at most FRONT.doorHeadM. */
 /** The glass bays of a front over [s0, s1] (either side of its door, inside the end posts), as retailFrontTris lays
  *  them out; a red-light row has one. Lane retail-pass round 2: the mesher cuts the wall behind these for rooms. */
-export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor'>, s0: number, s1: number): Array<[number, number]> {
+export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'sillM'>, s0: number, s1: number): Array<[number, number]> {
   const door = retailDoor(input, s0, s1);
   if (TEMPLATE_LOOKS[input.template].content === 'redGlow') return [[s0 + 0.1, s1 - 0.1]];
   // Lane r25-h: a span member's street door splits the front in two pieces, each between its posts (an end post or the
@@ -678,9 +687,10 @@ export function doorHead(base: number, groundM: number): number {
  * was the round-2 default and read as a painted panel). Window rows (red-light) have none. The mesher cuts the wall
  * over the returned span (threeBuildingMesh retailFrontOn), so the recess is open.
  */
-export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
+export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'sillM'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
   const look = TEMPLATE_LOOKS[input.template];
-  if (look.content === 'redGlow' || s1 - s0 < 1.2) return null;
+  // A raised bay's front has no street door: it stands on its sill, the model's own doors serve the shop.
+  if (look.content === 'redGlow' || s1 - s0 < 1.2 || input.sillM) return null;
   // Lane r25-h: with a span member's street door the shop door goes in the longer piece beside it (a traced door only
   // when it lies clear of the bay).
   if (input.spanDoor) {
@@ -1198,7 +1208,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Lane retail-bays-e (retailChainFront.ts, `?chainFronts=0` off): a chain read off its own fronts draws its frame, a
   // board flush with the posts (no cap standing out of the pier line), its riser height and its window vinyl.
   const cf = input.neutral ? undefined : chainFrontStyle(chainFrontKey(input));
-  const frame = input.frameHex ?? input.paint ?? cf?.frame.hex ?? look.frame ?? '#2b2724', head = doorHead(base, groundM), puiTop = bottom - FRONT.beadM;
+  // A raised bay (input.sillM): the pui from its sill, its head under this front's own board (doorHead clamps the storey
+  // to 2.8 m, so a short storey's glass ran up past the board).
+  const floor = base + (input.sillM ?? 0);
+  const frame = input.frameHex ?? input.paint ?? cf?.frame.hex ?? look.frame ?? '#2b2724', head = input.sillM ? Math.max(floor + RAISED_FRONT.riserM + 0.3, Math.min(base + FRONT.doorHeadM, bottom - 0.15)) : doorHead(base, groundM), puiTop = bottom - FRONT.beadM;
   const timber = input.frameHex ?? (cf ? frame : look.surround ?? frame), riser = input.frameHex ? shadeHex(input.frameHex, 0.92) : cf?.glazing.riserHex ?? look.surround ?? shadeHex(frame, 1.12);
   const flush = cf?.fascia.mount === 'flush', boardOut = flush ? FRONT.frameOutM : FRONT.fasciaOutM;
   // Fascia board, a cornice cap over it (a step darker, standing further out) and a bead under it.
@@ -1269,7 +1282,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const windows = look.content === 'redGlow';
   // End posts: the pui's frame against the neighbours, in the timber or the frame colour.
   // Lane r25-d: no post where a span member's front runs on into the next building's.
-  if (!windows) { if (!input.span?.joinStart) b.fin(s0, s0 + FRONT.postM, 0, FRONT.frameOutM, base, puiTop, timber); if (!input.span?.joinEnd) b.fin(s1 - FRONT.postM, s1, 0, FRONT.frameOutM, base, puiTop, timber); }
+  if (!windows) { if (!input.span?.joinStart) b.fin(s0, s0 + FRONT.postM, 0, FRONT.frameOutM, floor, puiTop, timber); if (!input.span?.joinEnd) b.fin(s1 - FRONT.postM, s1, 0, FRONT.frameOutM, floor, puiTop, timber); }
   // Lane r25-h: the posts framing the door bay (up through the board's ends) and the house's door in it.
   if (sd && !windows) {
     b.fin(sd.a0 - FRONT.postM, sd.a0, 0, FRONT.frameOutM, base, top, timber);
@@ -1292,7 +1305,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     b.fin(d1, d1 + FRONT.mullionM, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
   }
   // The glass either side of the door: riser, sill, glass to the transom bar, mullions, the transom lights above.
-  const zr = base + (cf ? Math.max(0.04, cf.glazing.riserM) : FRONT.riserM);
+  const zr = input.sillM ? floor + RAISED_FRONT.riserM : base + (cf ? Math.max(0.04, cf.glazing.riserM) : FRONT.riserM);
   const segs = retailWindowBays(input, s0, s1);
   const lightHex = glassTone('#424a50', 0.65);
   if (door && puiTop - head > 0.25) {
@@ -1306,15 +1319,15 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const recs: GoodsTileRec[] | undefined = look.goods && input.variety !== undefined && shopVarietyOn() ? [] : undefined;
   let paneAt = 0;
   for (const [bay, [c0, c1]] of segs.entries()) {
-    if (c1 - c0 < 0.4) { if (c1 > c0) b.fin(c0, c1, 0, FRONT.frameOutM - 0.02, base, puiTop, timber); continue; }
+    if (c1 - c0 < 0.4) { if (c1 > c0) b.fin(c0, c1, 0, FRONT.frameOutM - 0.02, floor, puiTop, timber); continue; }
     // Lane shop-goods: every bay its own seed (pand and bay index), so no two windows of a front draw the same goods.
     const seed = baySeed(input.seed, bay);
     if (windows) { content(b, look, c0, c1, zr, puiTop - FRONT.headGapM, seed); continue; }
     const panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM))), pw = (c1 - c0) / panes;
     const room3d = !!input.rooms?.includes(bay) && shop3dInteriorsOn(), room = room3d || !!input.rooms?.includes(bay) && !!props?.inside;
     const riserOut = props?.inside && !room ? INSIDE.riserOutM : 0.04;
-    if (!shopUpgradesOn() || !drawTiledRiser(b, input.template, c0, c1, base, zr, riserOut, input.seed)) {
-      b.panel(c0, c1, riserOut, base, zr, riser, false, 0.92);
+    if (!shopUpgradesOn() || !drawTiledRiser(b, input.template, c0, c1, floor, zr, riserOut, input.seed)) {
+      b.panel(c0, c1, riserOut, floor, zr, riser, false, 0.92);
     }
     b.slab(c0 - 0.02, c1 + 0.02, 0.01, FRONT.sillOutM + 0.02, zr - 0.05, zr, frame, 'top');
     if (room3d && input.roomTier === 'walls') {
@@ -1335,13 +1348,13 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     } else if (room3d) {
       const from = b.out.length;
       const shell = oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
-      shopRoom3d(b, input, c0, c1, base, head, bay, shell, roomDepthOf(input, shell?.r0 ?? c0, shell?.r1 ?? c1));
+      shopRoom3d(b, input, c0, c1, floor, head, bay, shell, roomDepthOf(input, shell?.r0 ?? c0, shell?.r1 ?? c1));
       if (roomGlassOn()) roomGlazing(b, c0, c1, zr, head, `${input.seed}:bay${bay}`, frame);
       for (let i = from; i < b.out.length; i++) b.out[i].tag = 'room';
     } else if (room) {
-      shopRoom(b, input.template, props!, c0, c1, base, head, input.seed, bay);
+      shopRoom(b, input.template, props!, c0, c1, floor, head, input.seed, bay);
     } else fillPanes(b, look, input, c0, c1, zr, head, bay, panes, pw, seed, recs);
-    if (props?.inside && !room && !far) insideRelief(b, props, c0, c1, base, head, input.seed, bay, look.lit);
+    if (props?.inside && !room && !far) insideRelief(b, props, c0, c1, floor, head, input.seed, bay, look.lit);
     // The transom bar at the door head, the transom lights over it (dark warm glass with subtle AO).
     const hasLights = puiTop - head > 0.25;
     if (hasLights) {
@@ -1357,7 +1370,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     // Panes count across the bays (vinyl `panes` index them modulo the chain's pane count).
     if (cf && !far) for (let k = 0; k < panes; k++, paneAt++) for (const v of cf.vinyl) {
       if (!v.panes.includes(paneAt % Math.max(1, cf.glazing.panes))) continue;
-      const w = pw * v.cover, mid = c0 + (k + 0.5) * pw, y0 = Math.max(zr + 0.02, base + v.y0), y1 = Math.min(head - 0.02, base + v.y1);
+      const w = pw * v.cover, mid = c0 + (k + 0.5) * pw, y0 = Math.max(zr + 0.02, floor + v.y0), y1 = Math.min(head - 0.02, floor + v.y1);
       if (y1 - y0 > 0.05) b.panel(mid - w / 2, mid + w / 2, FRONT.contentOutM + 0.03, y0, y1, v.hex);
     }
     // Generic storefront upgrades: noren / café curtains / frosted lower privacy bands behind mullions.
@@ -1409,6 +1422,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   }
   return b.out;
 }
+
+/** A raised bay's front (RetailFrontInput.sillM): the stall riser it stands on over its sill (the model's wall below the
+ *  sill is the rest of the riser). */
+export const RAISED_FRONT = { riserM: 0.12 } as const;
 
 /** Lane r25-h (spanDoors.ts): how far a span member's house door stands back, and the opening the mesher cuts for it
  *  (the whole bay, up to the pui's top). */
@@ -1510,6 +1527,12 @@ export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: numb
     shopRoom3d(b, input, c0, c1, base, z1, 100 + cell, shell, depthM);
     if (roomGlassOn()) roomGlazing(b, c0, c1, z0, z1, `${input.seed}:cell${cell}`, storeCellLook(input).frame);
     for (const t of b.out) t.tag = input.roomTier === 'rooms' ? 'cellroom' : 'room';
+  }
+  // Lane 2d-h (specRooms.ts SPEC_GLASS_TINT): a spec's pane keeps its glass colour, its room the colour's hue; painted
+  // (layered) goods keep their own.
+  if (input.glassTint) {
+    const pane = input.roomTier === 'walls';
+    for (const t of b.out) if (t.layer === undefined) t.hex = tintToward(t.hex, input.glassTint, pane ? SPEC_GLASS_TINT.pane : SPEC_GLASS_TINT.room, !pane);
   }
   return b.out;
 }

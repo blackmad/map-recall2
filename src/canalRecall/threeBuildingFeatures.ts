@@ -1,6 +1,6 @@
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { hotelPlainSkips } from './hotelFront.js';
-import { PAINTED_TEMPLATE, paintedShopsOn } from './paintedShops.js';
+import { PAINTED_TEMPLATE, paintedShopColour, paintedShopsOn } from './paintedShops.js';
 import { specRoomsOn, type SpecGlassStamp } from './specRooms.js';
 import { specFitOn } from './storefrontSpecFit.js';
 import { groundFloorOf, groundFloorOn } from './groundFloor/extract.js';
@@ -458,6 +458,14 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // Lane shop-host-fit (`?shopHost=1`, shopfronts.ts stamps nothing without it): one unit per business on the pand.
       ...(Array.isArray(p.shopUnits) && !isSpan(p.shopSpan) ? { units: (p.shopUnits as unknown[]).flatMap(u => Array.isArray(u) && typeof u[0] === 'string' && isSpan(u.slice(1, 5)) ? [{ template: u[0] as RetailTemplate, s: u.slice(1, 5) as [number, number, number, number], ...(typeof u[5] === 'string' && u[5] ? { word: u[5] } : {}), ...(u[6] === 1 ? { beside: true } : {}), ...(chainUnitsOn() && !shopHostOn() ? unitChainLogo(u[0] as string, id) : {}) }] : []) } : {}),
       ...(isSpan(p.shopSpan) && !retailChain?.frame && typeof p.shopSpanFrame === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopSpanFrame) ? { frameHex: p.shopSpanFrame } : {}) };
+    // Lane 2d-h (paintedShops.ts, only with `?paintedShops` on: `shopPainted` is stamped then): a painted-only shop's own
+    // colour, which the painted look drew on its band and its signature's awning, goes on the template's board (a
+    // measured board or a logo keeps its own) and on an awning where the signature drew one or the template has one.
+    const painted = p.shopPainted !== undefined ? paintedShopColour(p.shopColour, Array.isArray(p.shopSignature) || !!TEMPLATE_LOOKS[template[0] as RetailTemplate]?.awning) : null;
+    if (painted) {
+      if (!building.retailFront.board && !building.retailFront.logo) building.retailFront.board = painted.board;
+      if (painted.awning) building.retailFront.awning = painted.awning;
+    }
     // Lane ground-floor (`?groundFloor=1`): the building's own ground floor, the shop in its openings.
     const gf = groundFloorOn() ? groundFloorOf(p.groundFloor) : undefined;
     if (gf && !redRow?.s) building.retailFront.groundFloor = gf;
@@ -488,7 +496,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (specRoomsOn() && typeof p.frontCarrier === 'string' && Array.isArray(p.frontGlass) && p.frontGlass.length) {
     const own = Array.isArray(p.shopTemplate) && (RETAIL_TEMPLATES as readonly string[]).includes(String(p.shopTemplate[0])) ? String(p.shopTemplate[0]) : undefined;
     const rects = (p.frontGlass as unknown[]).filter((r): r is SpecGlassStamp => Array.isArray(r) && r.length === 6 && r.every(Number.isFinite));
-    if (rects.length) building.specGlass = { rects, template: (own ?? PAINTED_TEMPLATE[p.shopKind as ShopKind] ?? 'famGoods') as RetailTemplate, word: p.frontCarrier };
+    if (rects.length) building.specGlass = { rects, template: (own ?? PAINTED_TEMPLATE[p.shopKind as ShopKind] ?? 'famGoods') as RetailTemplate, word: p.frontCarrier, ...(typeof p.frontGlassHex === 'string' && /^#[0-9a-f]{6}$/i.test(p.frontGlassHex) ? { glassHex: p.frontGlassHex } : {}) };
   }
   if (p.largeTier && typeof p.facade === 'string') { const q = applyLargeTier(building, p, look, id); if (quietRun) quietRun = q; }
   if (typeof p.facade !== 'string' || !p.facadeStyle) {

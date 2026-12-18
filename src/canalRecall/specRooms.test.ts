@@ -3,7 +3,7 @@
 //   node --import tsx --test src/canalRecall/specRooms.test.ts
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { boxMinusHoles, SPEC_ROOMS_SKIP, specGlassOnEdges, specGlassStamps, specRoomsOn, type SpecGlassRect } from './specRooms.js';
+import { boxMinusHoles, SPEC_GLASS_TINT, SPEC_ROOMS_SKIP, specGlassOnEdges, specGlassStamps, specRoomsOn, tintToward, type SpecGlassRect } from './specRooms.js';
 import { compileStorefront } from './storefronts.js';
 import { STOREFRONT_SPECS } from './storefrontSpecs.js';
 import { STOREFRONT_WALLS } from './storefrontWalls.generated.js';
@@ -100,4 +100,29 @@ test('SPEC_ROOMS_SKIP is exactly the specs whose panes do not all land on their 
   assert.deepEqual(skip.sort(), [...SPEC_ROOMS_SKIP].sort());
   const open = [...STOREFRONT_BY_SLUG.values()].filter(f => f.roomGlass?.length).length;
   assert.ok(open >= 250, `${open} specs open their glass`);
+});
+
+test("tint: toward the glass colour (pane) or its hue at the surface's brightness (room); nothing for no colour", () => {
+  assert.equal(tintToward('#808080', '#5a4a38', 0, false), '#808080');
+  assert.equal(tintToward('#808080', 'warm', 0.5, false), '#808080');
+  assert.equal(tintToward('#000000', '#5a4a38', 1, false), '#5a4a38');
+  const warm = tintToward('#808080', '#5a4a38', SPEC_GLASS_TINT.room, true), n = parseInt(warm.slice(1), 16);
+  const [r, gg, b] = [n >> 16, (n >> 8) & 255, n & 255], luma = 0.2126 * r + 0.7152 * gg + 0.0722 * b;
+  assert.ok(r > gg && gg > b, `a warm shift (${warm})`);
+  assert.ok(Math.abs(luma - 128) < 2, `at the surface's own brightness (${luma.toFixed(1)})`);
+});
+
+test("a spec's own glass colour: carried from the spec to its pand, tints its panes and rooms; geometry as without", () => {
+  const withHex = [...STOREFRONT_BY_SLUG.values()].filter(f => f.roomGlass?.length && f.roomGlassHex);
+  assert.ok(withHex.length >= 40, `specs whose open glass has its own colour (${withHex.length})`);
+  for (const f of withHex) assert.match(f.roomGlassHex!, /^#[0-9a-f]{6}$/i);
+  assert.equal(STOREFRONT_BY_SLUG.get(SLUG)?.roomGlassHex, undefined, 'A-Fusion states no glass colour');
+  const f = decorateFront(FUSION);
+  assert.equal(f.properties.frontGlassHex, undefined);
+  const warm = { ...f, properties: { ...f.properties, frontGlassHex: '#5a4a38' } };
+  for (const mode of ['walls', 'cellRooms'] as const) {
+    const plain = withFlag(true, () => buildFeatureChunk([f], 'photo', mode)), tinted = withFlag(true, () => buildFeatureChunk([warm], 'photo', mode));
+    assert.deepEqual([...tinted.positions], [...plain.positions], `${mode}: same geometry`);
+    assert.notDeepEqual([...tinted.tints], [...plain.tints], `${mode}: the colour differs`);
+  }
 });

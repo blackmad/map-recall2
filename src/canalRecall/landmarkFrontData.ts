@@ -423,6 +423,6 @@ export function decorateFront<T extends GeoFeature>(feature: T): T {
   // A storefront leaves its building alone: generic upper storeys, own height and colour.
   const stamp = SPEC_STAMP.get(front);
   const glass = front.roomGlass?.length && front.ids[0] === feature.properties.id ? specGlassStamps(front.start, front.end, front.roomGlass, KIT_ORIGIN) : undefined;
-  if (front.storefront) return { ...feature, properties: { ...feature.properties, frontCarrier: front.name, ...(front.carrierHex ? { colour: front.carrierHex, sideColour: front.carrierHex } : {}), ...(stamp ? { frontSpec: stamp } : {}), ...(glass?.length ? { frontGlass: glass } : {}) } };
+  if (front.storefront) return { ...feature, properties: { ...feature.properties, frontCarrier: front.name, ...(front.carrierHex ? { colour: front.carrierHex, sideColour: front.carrierHex } : {}), ...(stamp ? { frontSpec: stamp } : {}), ...(glass?.length ? { frontGlass: glass, ...(front.roomGlassHex ? { frontGlassHex: front.roomGlassHex } : {}) } : {}) } };
   return { ...feature, properties: { ...feature.properties, frontCarrier: front.name, height: capped, sideColour: front.hex, colour: front.hex } };
 }

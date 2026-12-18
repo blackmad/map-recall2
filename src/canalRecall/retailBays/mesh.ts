@@ -22,6 +22,17 @@ export type BayFrontIn = { template: string; at: [number, number]; word?: string
 const FOOTPRINT_KEYS = ['groundFloor', 'span', 'spanDoor', 'spanGround', 'redLight', 'units', 'meet', 'modelFront', 'signOnly', 'nearest', 'besideSpec', 'far'] as const;
 const strip = (f: BayFrontIn): BayFrontIn => { const o: BayFrontIn = { ...f }; for (const k of FOOTPRINT_KEYS) delete o[k]; return o; };
 
+/**
+ * A bay whose floor stands at least this high over the pavement is a raised bay (Oude Hoogstraat 6: 0.87 m, Baarsjesweg
+ * 310-312: 1.0 m, in-game frames 2026-12-18). The template front draws its storey from its base: in a 2.0 m storey from
+ * the sill its door head clamped to the 2.8 m storey (retailFront.ts doorHead) and ran 0.45 m up past its board, the
+ * board and cap stood over the lintel behind the model's wall, and the door hung a metre over the pavement. A raised
+ * bay's piece is drawn from the pavement with the whole storey (to the lintel) and the bay's floor as its sill
+ * (`sillM`): the board and transom at their usual proportions, posts, a short riser, glass and the room from the sill,
+ * no door. Bays from 0.35-0.6 m drew right and are unchanged.
+ */
+export const RAISED_BAY_SILL_M = 0.75;
+
 export interface BayPiece { edge: BayEdge; front: BayFrontIn; y0: number; groundM: number; pandBay: number }
 
 /** A sub-bay from s0 to s1 metres along the bay (a -> b), inset into the void. */
@@ -46,20 +57,22 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   const signBay = front && open.length > 1 ? open.reduce((best, b) => { const m = pointOnBay(b, bayLengthM(b) / 2), d = Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6); return d < best.d ? { b, d } : best; }, { b: open[0], d: Infinity }).b : undefined;
   bays.forEach((bay, k) => {
     if (bay.mode !== 'open') return;
-    const L = bayLengthM(bay), groundM = bay.y1 - bay.y0, mid = (s0: number, s1: number) => pointOnBay(bay, (s0 + s1) / 2);
+    // A raised bay: drawn from the pavement (y0 0, the storey to the lintel) on its sill.
+    const raised = bay.y0 >= RAISED_BAY_SILL_M, y0 = raised ? 0 : bay.y0, sill = raised ? { sillM: bay.y0 } : {};
+    const L = bayLengthM(bay), groundM = bay.y1 - y0, mid = (s0: number, s1: number) => pointOnBay(bay, (s0 + s1) / 2);
     const paint = bay.paint ? { paint: bay.paint } : {};
     const units = (front?.units ?? []).flatMap(u => { const c = clipUnitToBay(bay, u.s); return c ? [{ u, s0: along(bay, [c[0], c[1]]), s1: along(bay, [c[2], c[3]]) }] : []; }).sort((p, q) => p.s0 - q.s0);
     if (front && units.length > 1) {
       for (const { u, s0, s1 } of units) {
         const own = u.template === front.template && (u.word ?? '') === (front.word ?? '');
         const f: BayFrontIn = own ? { ...strip(front), at: mid(s0, s1) } : { template: u.template, at: mid(s0, s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint };
-        out.push({ edge: piece(bay, s0, s1, origin), front: { ...f, meet: 'both' }, y0: bay.y0, groundM, pandBay: k });
+        out.push({ edge: piece(bay, s0, s1, origin), front: { ...f, meet: 'both', ...sill }, y0, groundM, pandBay: k });
       }
       return;
     }
     const quiet = signBay && signBay !== bay ? { word: undefined, logo: undefined, ownWord: undefined, ...(front?.chain ? { chain: { ...(front.chain as object), word: '' } } : {}) } : {};
     const f: BayFrontIn = front ? { ...strip(front), at: mid(0, L), ...(front.paint || front.chain ? {} : paint), ...quiet } : { template: VACANT_BAY_TEMPLATE, at: mid(0, L), neutral: true, ...paint };
-    out.push({ edge: piece(bay, 0, L, origin), front: { ...f, meet: 'both' }, y0: bay.y0, groundM, pandBay: k });
+    out.push({ edge: piece(bay, 0, L, origin), front: { ...f, meet: 'both', ...sill }, y0, groundM, pandBay: k });
   });
   return out;
 }

@@ -60,3 +60,18 @@ export function paintedShopRow(p: Record<string, unknown>, geometry: unknown, dr
   const at = Array.isArray(sig) && Number.isFinite(sig[0]) && Number.isFinite(sig[1]) ? [Number(sig[0]), Number(sig[1])] as [number, number] : footprintCentre(geometry);
   return at ? [name, at[0], at[1]] : null;
 }
+
+/**
+ * The business's colour (the shopfront extract's `colours`: its OSM colour, else one picked by its name, shopfronts.ts
+ * businessColour), which the painted look drew on the cells' sign band and, at the business's point, on the signature's
+ * awning and blade (shopSignature.ts), carried to the template front that replaces the painted cell: its board in that
+ * colour, lettered in the ink that reads on it, and an awning in it where the old look had one (`awning`: the pand had a
+ * signature point) or the template draws one (Ferdinand Bolstraat, pand 0363100012161366: the painted café's purple band
+ * and awning became a plain dark frame board). Null for no valid colour.
+ */
+export function paintedShopColour(colour: unknown, awning: boolean): { board: { fascia: string; letters: string }; awning?: string } | null {
+  if (typeof colour !== 'string' || !/^#[0-9a-f]{6}$/i.test(colour)) return null;
+  const hex = colour.toLowerCase(), n = parseInt(hex.slice(1), 16);
+  const luma = (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  return { board: { fascia: hex, letters: luma > 0.35 ? '#2b2724' : '#f4f1ea' }, ...(awning ? { awning: hex } : {}) };
+}
