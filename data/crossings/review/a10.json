@@ -57,7 +57,10 @@
     "ringweg-west-under-ringweg-west-3784-2784"
    ],
    "verdict": "confirmed",
-   "notes": "Ortho: the A10 deck crossing the railway (green) north of Sloterdijk. Panorama: on the deck (parapet, noise screen)."
+   "notes": "Ortho: the A10 deck crossing the railway (green) north of Sloterdijk. Panorama: on the deck (parapet, noise screen).",
+   "game": {
+    "levelsHeld": "david-2026-12-17 level steps: the streetsUnder levels draw kerb-height steps between survey polygons under the deck, and polygons draped across them tear into slivers (check:viaducts edge faults over the ceiling); held out of the runtime until David decides whether the steps are drawn or smoothed (lane viaduct-draw 2026-12-17)"
+   }
   },
   {
    "id": "a10-basisweg",
@@ -108,7 +111,10 @@
     "solitudolaan-under-rail-1356-3133"
    ],
    "verdict": "confirmed",
-   "notes": "Ortho: one rail deck over a cycle path. Panorama: inside the underpass (lit, graffiti, daylight at the far end)."
+   "notes": "Ortho: one rail deck over a cycle path. Panorama: inside the underpass (lit, graffiti, daylight at the far end).",
+   "game": {
+    "levelsHeld": "david-2026-12-17 level steps: the streetsUnder levels draw kerb-height steps between survey polygons under the deck, and polygons draped across them tear into slivers (check:viaducts edge faults over the ceiling); held out of the runtime until David decides whether the steps are drawn or smoothed (lane viaduct-draw 2026-12-17)"
+   }
   },
   {
    "id": "kruislaan-under-gooilijn",

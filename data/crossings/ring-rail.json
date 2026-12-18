@@ -268239,6 +268239,9 @@
     "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
+   },
+   "game": {
+    "levelsHeld": "david-2026-12-17 level steps: the streetsUnder levels draw kerb-height steps between survey polygons under the deck, and polygons draped across them tear into slivers (check:viaducts edge faults over the ceiling); held out of the runtime until David decides whether the steps are drawn or smoothed (lane viaduct-draw 2026-12-17)"
    }
   },
   {
@@ -299415,6 +299418,9 @@
     "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
+   },
+   "game": {
+    "levelsHeld": "david-2026-12-17 level steps: the streetsUnder levels draw kerb-height steps between survey polygons under the deck, and polygons draped across them tear into slivers (check:viaducts edge faults over the ceiling); held out of the runtime until David decides whether the steps are drawn or smoothed (lane viaduct-draw 2026-12-17)"
    }
   },
   {

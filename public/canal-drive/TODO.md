@@ -59,18 +59,6 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   32,397 samples lowered, max 7.73 m Europaboulevard). Publishing it changes the default (roads drawn on the relief over
   a deck drop into the passage unless registered decks are on): ship it together with the registered default, after
   David's ride. Open questions for David: ways without OSM bridge tags (a way list in the record?), multi-record roads.
-- **Crossing records (0-B2, bulk, outward from the Dam):** `scripts/crossings/auto.ts` drafts from BGT/AHN/OSM, checks
-  source agreement + check:viaducts + OSM layer cross-checks (steps-anchor, layer-agrees), and writes
-  `data/crossings/viaducts-auto.json` (`review.by: 'auto'`, pull-back-able) and reader-read `viaducts.json`. Runtime has
-  69 records. Within 3 km of the Dam every census row is decided: 18 reader-registered records, most rows are bridges
-  over water or not decks (water 83, rejected 18, held 16); within 5 km 25 reader + 1 auto registered, **161 rows still
-  in the reader queue** (`artifacts/crossings/auto/queue.json`), then the 8 km ring. City-wide dry run: 88 auto passes,
-  597 for the reader. Spot check 57/58 agree. 21 records fail check:viaducts on the drawn ground and stay out of the
-  runtime (re-admit via known.json, or after the edge/ramp work). Open: Sloterdijk Orlyplein `streetUnder` 2.17 is the
-  platforms (rail bed ~−0.3); one street level per record cannot express several streets under one deck (saddle is the
-  largest failure class); station ground fallback (RAI); Centraal bus-station ramps need hand records; tunnel
-  `cycleway-168978409` is under the Jan van Galenstraat embankment, not the Postjesweg rail embankment, and its slot
-  cuts the embankment (street 0.54 vs ~4.9).
 - **OSM tags to take in (David 2026-12-17, ranked by faults near the centre):**
   - AHN ramp relief for untagged slip roads and ramps (no bridge/layer/embankment tags in OSM), first case A10 West /
     Jan van Galenstraat (~52.3731, 4.8423, notes beb400ef 4b0c676d): only the street is a viaduct there; the A10 is at
@@ -80,24 +68,33 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
     records' automatic checks (disagreement → reader, never auto-pass).
   - Not worth it: man_made=bridge (BGT overbruggingsdeel is better), embankment/cutting/incline/maxheight (0–2 ways on
     Amsterdam highways; AHN is the source), bridge:structure (25), level= (stations/indoor).
-- **Round 2 of registered decks (on main, still behind `?dryWayDecks=registered`):** decks no longer need the OSM bridge
-  tag (level-match rule plus `game.carriedWays {add,drop}` per record), caps taper 1:1.5 into the relief and close the
-  gaps between a record's decks (`capTaper`), a deck only ramps out onto an approach (embankment cycle paths at deck
-  ends count), `heights.streetsUnder` takes several street levels per record. check:viaducts measures edge faults per
-  record against `check-viaducts.edges.json` (fails above 1.05×, asks for a lower ceiling below 0.8×); registered 20/28
-  on the named places, all 16 Jan van Galenstraat edge places reduced (585 → 503 faults). Still open: pale scratch
-  lines along deck sides (T-junction cracks between deck and relief triangles); the A10 West northern deck
-  (auto-jan-van-galenstraat-3937-281) and the cycle underpass (3867-254) are held; `auto-rail-2133-438` clearance 2.35 m
-  once the taper is on (known.json, re-check with streetsUnder).
-- **Cycle tunnel 168978409 at A10 West (named place):** its open slot cuts the Jan van Galenstraat embankment; it needs a
-  covered-passage feature (a deck over the slot), not a cut. Not done.
-- **check:rail-joins, 13 left (not Lane 0, from 7ac640f1f4 and the 6.5 m rail floor):** Haarlemmer Houttuinen 7 joins:
-  the heavy-rail masonry floor of 6.5 m (railProfile.ts, 1df572fb99) against the level-crossing ramp. **Needs David's
-  decision** (floor wins, or the ramp wins there). Six road-over-track deck ends: A10/IJburglaan (4.9722, 52.3673) and
-  Ringweg-West (4.855, 52.406). Centraal 2531,8608 and 2509,8572 are worse after the records merge and are back on the
-  allow list. Fixed and green: check:ground-spots 434f9ae2 (`deckLevelReach`, 0725b9c62b), check:rail-street
-  frans-de-wollant (only non-bridge rails to the slot planner, 7a473c5d8d), the Centraal joins (insideCut/locateCut,
-  80a6d45966).
+- **Registered decks, round 3 (on main, still behind `?dryWayDecks=registered`):** water-crossing chains get their
+  registered deck (`waterDeckUnder`, `cutWaterDeckAt`), the hole runs the whole deck stretch where the record has a
+  street level, records whose rings overlap ≥0.3 m taper as one region, T-junction seal (`tjSeal.ts`, `?tjSeal=0`;
+  Jan van Galenstraat band 251 → 55 T-junctions), lowest streetsUnder level wins where polygons overlap.
+  check:viaducts: 75/82 runtime records pass registered (the 7 in known.json). Drawfail drafts: 98/207 now pass on the
+  drawing (`artifacts/viaducts/r3/check-viaducts-drawfail-8km.json` in the draw worktree); the records lane
+  re-admits them after a rail-joins run. Still failing drafts: deck-end 52, clearance 39, saddle 32, grounded road 27.
+  **David:** draw or smooth the 0.1–0.3 m level steps between survey polygons under decks? Four hand records hold
+  their levels until then (`game.levelsHeld`: Jan van Galenstraat ring-rail, Robert Fruinlaan, A10 Coen, Solitudolaan).
+  Oosterdoksdraaibrug canal-bridge drafts (0.7 m end step): registered decks at all?
+- **Crossing records (0-B2):** 5 km ring all decided (30 reader + 2 auto registered, 145 drafts/held); 8 km auto ring
+  drafted, 221 rows from 5 to 8 km for the reader (lane/crossing-records-20261217). Runtime 94 records, 227 kB.
+  Demoted pending fixes: auto-tram-674-826, auto-rail-1296-1587, auto-rail-4134-1645, auto-rail-service-692-739 (edge
+  ceilings), auto-rail-6616-4101 / -6566-4050 (no ceiling yet), auto-rail-1046-2292 (rail-joins on the default
+  drawing; a covered-passage candidate). Saddle tolerance stays 0.15 m (23 rows fail by 0.15–0.25 m, list in the
+  records lane's report). Held for hand records: stations (Zuid, Noorderpark, Strawinskylaan), three rail rows with no
+  axis, Westrandweg (AHN tile reads big-endian).
+- **check:rail-joins, 7 left (Haarlemmer Houttuinen only):** the heavy-rail 6.5 m masonry floor (railProfile.ts,
+  1df572fb99) meets the measured embankment east of the De Bogen box (x = −630 m, ~4.8907) with 1.65–1.70 m steps and
+  0.11–0.32 slopes. **Needs David's decision:** (1) the floor wins and the embankment track is regraded down at 0.03
+  over ~67 m (tracks ~2 m above the measured dike for ~60 m), or (2) the embankment wins and the floor tapers from
+  ~57 m inside the box edge (every DE_BOGEN_PIER_HINTS bay keeps 6.5 m; BRU0095 pin keeps ~4.8 m clearance). Lean: 2.
+  The road-over-track deck ends (Ringweg-West, A10/IJburglaan) are fixed by `voidEnds` (64fd62f3ce); it moves 17
+  decks city-wide, so look at the Noord decks (~4.919, 52.389) and the ones near 4.84, 52.389 in frames.
+- **Covered passages, next:** the Overschiestraat underpass is the same kind (a cycle path under an embankment) and is
+  still an open slot; give it a reviewed record with `game.covered: true` (as `jan-van-galenstraat-cycle-underpass`).
+  Keep `auto-jan-van-galenstraat-3867-254` out of the runtime next to that record.
 - **Ground v2 frames fix (1fd60d78c1):** baked triangles are not swapped in around decks, cuts and caps (the worker's own
   zone, groundV2Keep.ts) or over the cell edge; `?groundV2=1` alone no longer turns the floor caps on. 12/12 places same
   or better, 36/36 cells byte-identical with the flag off. Next: bake with the neighbours' overhangs so the own-zone

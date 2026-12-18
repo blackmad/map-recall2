@@ -59,6 +59,7 @@ import { levelAt as railLevelAt, PLATFORM_EDGE_M, platformTest, PROFILE_PAD_M, r
 import { streetHalfWidth, underTest } from './railBridge.js';
 import { underpassSpans, type RailSpan } from './railSpans.js';
 import { CROSSINGS, crossingIndex } from './crossings.js';
+import { sealTJunctions } from './tjSeal.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
 import type { DeckSurface, GroundSurface, Vec2 } from './surface.js';
@@ -66,7 +67,7 @@ import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace
 import type { Rect } from './groundStore.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
 import { clipRingToBox, rasterAny, rasterBoxIn, type V2Raster } from './groundV2Keep.js';
-import { clipMeshAtCuts, cutMedianQuads, cutMeshes, cutRing, insideCut, locateCut, type Cut, type PortalClipStats } from './tunnels.js';
+import { clipMeshAtCuts, cutMedianQuads, cutMeshes, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
 import { bespokeBridge } from './bespokeBridges.js';
 
 export type GroundLayer =
@@ -148,6 +149,8 @@ export interface CellInput {
   coveredTopTone?: boolean;
   /** Streets under a way deck's hole ranges drape on the relief (surface.ts streetHeight, lane F1b 2026-11-14, Lelylaan 07ec0473); default on, off: `?holeStreets=0`. */
   holeStreets?: boolean;
+  /** `?dryWayDecks=registered` (lane viaduct-draw 2026-12-17): each ground surface layer's T-junctions sealed after the build (tjSeal.ts); absent: as before. */
+  tjSeal?: boolean;
   flatDecks: readonly Vec2[][];
   /** The flat footprints of the cell and its neighbours (bridgeGaps: deck polygons are drawn on them). */
   flatDecksAround?: readonly Vec2[][];
@@ -401,7 +404,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // Tunnel cuts (tunnels.ts): their strips join the land's cut (the mask's R channel) as the water does at a quay; the
   // street bands (G) and the water tests (overWater) stay as they are.
   const cuts = (input.cuts ?? []).filter(c => c.bbox[2] >= mx0 && c.bbox[0] <= mx1 && c.bbox[3] >= my0 && c.bbox[1] <= my1);
-  const cutRings = cuts.map(cutRing);
+  const cutRings = cuts.flatMap(cutOpenRings);
   const cutMask = cutRings.length ? buildWaterMask({ polygons: cutRings.map(r => [r]), shores: cutRings.map(r => [...r, r[0]]) }, mx0, my0, mx1, my1, res, MASK_RANGE_M) : null;
   const overWater = (x: number, y: number) => !!mask && maskDistance(mask, x, y) < 0;
   const step = fine ? 5 : 10;
@@ -810,7 +813,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // A tunnel cut's strip keeps its measured floor (tunnels.ts): no envelope lift, no floor raise from the trench's sides.
     // The strip, not its box: a track crossing over a slot's box (the Oostertoegang busway underpass, 80a6d45966) was held
     // on the embankment's relief 2.3 m under the viaduct deck it joins at Centraal.
-    const allCuts = input.cuts ?? [], measured = allCuts.length ? (x: number, y: number) => allCuts.some(c => { if (x < c.bbox[0] || x > c.bbox[2] || y < c.bbox[1] || y > c.bbox[3]) return false; const h = locateCut(c, x, y); return !!h && insideCut(c, h); }) : undefined;
+    const allCuts = input.cuts ?? [], measured = allCuts.length ? (x: number, y: number) => allCuts.some(c => { if (x < c.bbox[0] || x > c.bbox[2] || y < c.bbox[1] || y > c.bbox[3]) return false; const h = locateCut(c, x, y); return !!h && openInCut(c, h); }) : undefined;
     // A track off the bridges runs on the ground beneath a road deck over land, not on it (lane rails-uncover): under a
     // dry way deck (wayDecks.ts: the Radarweg over the Sloterdijk rail trench), and under any deck standing more than
     // RAIL_UNDER_DECK_M over the ground off the water (the A10 Ringweg-Zuid over the Piet Kranenbergpad track: the profile
@@ -1056,6 +1059,9 @@ export function buildCell(input: CellInput): BuiltCell {
     if (clipCuts.length && !NO_PORTAL_CLIP.has(layer)) m = clipMeshAtCuts(m, clipCuts, landZ, CUT_CHANNEL[layer] !== 0, portalClip, clipOpts);
     // The kerb material is vertex-coloured (roadSurfaces KERB_SHADOW_M): a kerb mesh without colours (OSM bands only) is white.
     if (VERTEX_TINTED.has(layer) && !m.colors) m = { ...m, colors: new Array(m.positions.length).fill(1) };
+    // tjSeal (registered decks): the polygons' drapes share their borders' split points (not with tracing: the per-triangle
+    // sources follow the unsealed lists).
+    if (input.tjSeal && !tracing && SEALED_LAYERS.has(layer)) m = sealTJunctions(m);
     const p = packMesh(m);
     packed[layer] = p;
     if (tracing) sources[layer] = triangleSources(list, from[layer] ?? []);
@@ -1097,6 +1103,12 @@ export const PARK_RANK: Partial<Record<GroundLayer, number>> = { lawn: 1.2, gard
 /** Polygon-offset rank of coplanar layers (gameGround.ts OFFSET): later wins a tie. */
 /** An OSM green fill with no road polygon within this of its outline is a courtyard (drawn as `garden`). */
 export const COURTYARD_ROAD_M = 3;
+/** The layers tjSeal seals: the ground surfaces (groundAudit.ts SURFACE_RANK) less the land grid, the rail bed and the deck top. */
+// The ground layers the T-junction seal runs on: the green and bare ground and the cycle paths, where the pale scratch
+// lines along deck sides showed (Jan van Galenstraat: park, garden, cycle). The paved layers stay as built: sealing them
+// made coincident faces (Carrascoplein +12 m2 z-fight) for no visible crack.
+const SEALED_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['bare', 'sand', 'garden', 'shrub', 'bark', 'bed', 'lawn', 'park', 'wood', 'turf', 'clay', 'cycle']);
+
 export const DRAW_RANK: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, paint: 4, tram: 5, ballast: 3, track: 3, turf: 3.5, clay: 3.5 };
 /** Mask channel that cuts a layer (gameGround.ts CUT): 0 = R (water), 1 = G (water minus decks). */
 export const CUT_CHANNEL: Partial<Record<GroundLayer, 0 | 1>> = { land: 0, park: 0, garden: 0, wood: 0, square: 0, parking: 0, lawn: 0, bed: 0, shrub: 0, bark: 0, sand: 0, parkGravel: 0, parkPath: 0, pond: 0, bare: 0, turf: 1, clay: 1, asphalt: 1, klinker: 1, brick: 1, cycle: 1, paving: 1, gravel: 1, kerb: 1, paint: 1, tram: 1, bollard: 1 };
