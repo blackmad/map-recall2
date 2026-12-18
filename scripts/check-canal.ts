@@ -1,5 +1,5 @@
 /**
- * The pre-integration gate (`npm run check:canal`), and each of its CI parts (`check:canal:core|rail|rest|joins`).
+ * The pre-integration gate (`npm run check:canal`), and each of its CI parts (`check:canal:core|rail|rest|joins|ground`).
  *
  * This replaced a 104-step `&&` chain in package.json (core, 2026-10) and then the four parts run one after another
  * (rail, rest and joins were still `&&` chains; ~30 min on the Mac, 2026-11-29). Now one runner takes every step of
