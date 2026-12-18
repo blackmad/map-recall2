@@ -11899,27 +11899,27 @@
   }
  },
  "soundgarden": {
-  "sourceHash": "1971124c3e049cd2",
+  "sourceHash": "42e010c760e9518d",
   "buildVersion": 2,
-  "bytes": 41196,
-  "triangles": 1367,
+  "bytes": 76700,
+  "triangles": 3153,
   "lod2": {
-   "sourceHash": "1971124c3e049cd2",
+   "sourceHash": "42e010c760e9518d",
    "buildVersion": 6,
-   "bytes": 7544,
-   "triangles": 203
+   "bytes": 10848,
+   "triangles": 462
   }
  },
  "food-center-gate": {
-  "sourceHash": "208e9e2fee174a54",
+  "sourceHash": "ef9b20f226459a2e",
   "buildVersion": 2,
-  "bytes": 26688,
-  "triangles": 950,
+  "bytes": 30700,
+  "triangles": 964,
   "lod2": {
-   "sourceHash": "208e9e2fee174a54",
+   "sourceHash": "ef9b20f226459a2e",
    "buildVersion": 6,
-   "bytes": 6516,
-   "triangles": 116
+   "bytes": 7436,
+   "triangles": 120
   }
  },
  "nieuwe-waalse-kerk": {

@@ -3,6 +3,56 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Soundgarden looks like Soundgarden",
+      "text": "The bar's front is on the corner house at Marnixstraat 166, not the plain house next door. It now has the tall green SOUND GARDEN sign on the brick corner, the whitewashed ground floor with its murals and tags, the porthole by the door, the Budels and Weihenstephan signs, and the blank side wall with its rows of iron anchors.",
+      "where": [
+        4.8758,
+        52.373
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-soundgarden-corner-before.jpg",
+          "alt": "The old model: a plain brick house with a black door",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-soundgarden-corner-after.jpg",
+          "alt": "The corner house with the green blade sign and the white muralled ground floor",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "The Food Center gate gets its coloured triangles",
+      "text": "The white half-dome over the Food Center Amsterdam gate on the Jan van Galenstraat now carries its ring of green, orange and pale blue triangles above the FOOD CENTER AMSTERDAM lettering, as on the real arch.",
+      "where": [
+        4.8435,
+        52.3735
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-food-center-triangles-before.jpg",
+          "guard": {
+            "target": [
+              0.3,
+              0.15,
+              0.4,
+              0.3
+            ]
+          },
+          "alt": "The plain white half-dome over the gate",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-food-center-triangles-after.jpg",
+          "alt": "The half-dome with its ring of coloured triangles",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "Older What's New changes are back in reach",
       "text": "The \"Changes you can see\" list stopped at the twelve newest notes, so everything older was hidden. A \"Show older changes\" button under the list now loads the next twelve each time you press it, back to the very first note.",
       "images": [

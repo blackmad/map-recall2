@@ -337775,10 +337775,11 @@
     },
     "soundgarden": {
       "id": "soundgarden",
-      "name": "Soundgarden, Marnixstraat 164",
+      "name": "Soundgarden, Marnixstraat 164-166",
       "modelUrl": "./models/soundgarden.glb",
       "suppressOsmIds": [
-        "NL.IMBAG.Pand.0363100012168436"
+        "NL.IMBAG.Pand.0363100012168436",
+        "NL.IMBAG.Pand.0363100012168432"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -337787,8 +337788,8 @@
           52.37295133
         ],
         "headingDegrees": 0,
-        "lengthMetres": 7.7,
-        "widthMetres": 13
+        "lengthMetres": 13.3,
+        "widthMetres": 19
       },
       "surveyed": {
         "anchor": [
@@ -337796,7 +337797,7 @@
           52.37295133
         ],
         "northOffsetDegrees": 0,
-        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012168436 (3DBAG CC BY 4.0, BAG CC0; Marnixstraat 164, the bar in verblijfsobject 0363200000198360) in native east/south metres (scripts/landmarks/soundgarden-footprints.json, bag-shell-prepare.ts); the Marnixstraat front (facade ring edge 3, 5.64 m, faces 101 deg) read from the rectified Gemeente Amsterdam panorama recording_2025-07-03_08-35-58_00970 (2025-07-03) and its 2022 view TMX7316010203-002552_pano_0002_001732, the canal side (edge 1) from TMX7316010203-001968_pano_0000_000000 (2021-01-18), CC BY 4.0. Per wall in scripts/landmarks/soundgarden-inventory.json."
+        "source": "3DBAG LoD2.2 shells (3DBAG CC BY 4.0, BAG CC0) of BAG panden 0363100012168436 (Marnixstraat 164; the bar's verblijfsobject 0363010000737359 for 164-H and 166-H) and 0363100012168432 (Marnixstraat 166, the corner house with the bar's front) in the native east/south metres of the first (scripts/landmarks/soundgarden-footprints.json and soundgarden-corner-footprints.json, bag-shell-prepare.ts; the corner shell moved by the anchors' RD offset). 164's Marnixstraat front (facade ring edge 3, 5.64 m, faces 101 deg) read from the rectified Gemeente Amsterdam panorama recording_2025-07-03_08-35-58_00970 (2025-07-03) and its 2022 view TMX7316010203-002552_pano_0002_001732, its canal side (edge 1) from TMX7316010203-001968_pano_0000_000000 (2021-01-18); the corner house's front and south wall from David's two photographs (david-photo-1/2, undated, older than 2025) checked against recording_2025-07-03_08-35-58_00970 and _00362, CC BY 4.0. Per wall in scripts/landmarks/soundgarden-inventory.json."
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
@@ -337807,7 +337808,7 @@
       },
       "bagYear": 1885,
       "materialOverrides": {
-        "brick": "#9a7d70",
+        "brick": "#8e5a45",
         "greyBrick": "#4a403d",
         "frame": "#f1f1ec",
         "stone": "#f1f1ec",
@@ -337821,40 +337822,72 @@
         "slate": "#4d4c4a",
         "red": "#c8443c",
         "gold": "#e2b93b",
-        "green": "#3a8a5a",
-        "pink": "#d06a9a"
+        "green": "#1e6a50",
+        "pink": "#d06a9a",
+        "sandstone": "#2f5fa8",
+        "ochre": "#d9792e"
       },
       "attribution": {
-        "title": "Soundgarden, Marnixstraat 164, Amsterdam",
+        "title": "Soundgarden, Marnixstraat 164-166, Amsterdam",
         "author": "Map Recall",
         "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_08-35-58_00970/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012168436 (CC0): the bar's street front as photographed (no fascia sign): the black double door under arched transom lights with its steel post, the sticker-covered poster box, the two curtained windows under brick arches, the dog-tooth band, three storeys of white windows with fall bars and iron anchors, the pale cornice and pedimented dormer, and the dark-brick canal side with its ledges, roller shutter and door, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden 0363100012168436 and 0363100012168432 (CC0). The corner house: the whitewashed ground storey on its black plinth with the brown door, porthole, window pair, black arched door and the round-headed and gridded windows of the south wall, the dog-tooth course, the green SOUND GARDEN blade sign (plain Archivo Black lettering), plain coloured panels for the Budels and Weihenstephan signs (no logos), the murals as flat colour patches, the blank south wall with its anchors, small windows and downpipe. Marnixstraat 164: the black double door, poster box, curtained windows, white windows with fall bars and anchors, cornice and dormer, and the dark-brick canal side, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
       },
       "buildingFootprint": {
-        "type": "Polygon",
+        "type": "MultiPolygon",
         "coordinates": [
           [
             [
-              4.8758514,
-              52.3729668
-            ],
+              [
+                4.8758514,
+                52.3729668
+              ],
+              [
+                4.8756762,
+                52.3729858
+              ],
+              [
+                4.8756613,
+                52.3729359
+              ],
+              [
+                4.8758365,
+                52.3729169
+              ],
+              [
+                4.8758514,
+                52.3729668
+              ]
+            ]
+          ],
+          [
             [
-              4.8756762,
-              52.3729858
-            ],
-            [
-              4.8756613,
-              52.3729359
-            ],
-            [
-              4.8758365,
-              52.3729169
-            ],
-            [
-              4.8758514,
-              52.3729668
+              [
+                4.8758365,
+                52.3729169
+              ],
+              [
+                4.8756613,
+                52.3729359
+              ],
+              [
+                4.8755884,
+                52.3729438
+              ],
+              [
+                4.8755735,
+                52.3728939
+              ],
+              [
+                4.8758216,
+                52.372867
+              ],
+              [
+                4.8758365,
+                52.3729169
+              ]
             ]
           ]
         ]
@@ -337862,14 +337895,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -6.602893829345703,
-          -4.7683716530855236e-08,
+          -12.540053367614746,
+          -0.05999999865889549,
           -3.890383005142212
         ],
         "max": [
           6.906960964202881,
           15.984999656677246,
-          3.9765329360961914
+          10.158513069152832
         ]
       },
       "placement": {
@@ -337877,31 +337910,31 @@
           4.87575634,
           52.37295133
         ],
-        "altitudeMetres": -4.7683716530855236e-08,
+        "altitudeMetres": -0.05999999865889549,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 13.509854793548584,
-        "heightMetres": 15.984999704360963,
-        "depthMetres": 7.866915941238403,
-        "depthCoverage": 0.6051473800952618
+        "widthMetres": 19.447014331817627,
+        "heightMetres": 16.04499965533614,
+        "depthMetres": 14.048896074295044,
+        "depthCoverage": 0.7394155828576339
       },
-      "triangles": 4650,
-      "bytes": 83212,
+      "triangles": 19528,
+      "bytes": 273188,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1971124c3e049cd2",
+        "sourceHash": "42e010c760e9518d",
         "buildVersion": 2,
-        "bytes": 41196,
-        "triangles": 1367
+        "bytes": 76700,
+        "triangles": 3153
       },
       "lod2": {
-        "sourceHash": "1971124c3e049cd2",
+        "sourceHash": "42e010c760e9518d",
         "buildVersion": 6,
-        "bytes": 7544,
-        "triangles": 203
+        "bytes": 10848,
+        "triangles": 462
       }
     },
     "food-center-gate": {
@@ -338011,20 +338044,20 @@
         "depthMetres": 20.340723514556885,
         "depthCoverage": 1.6272578811645508
       },
-      "triangles": 5964,
-      "bytes": 75472,
+      "triangles": 6020,
+      "bytes": 80280,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "208e9e2fee174a54",
+        "sourceHash": "ef9b20f226459a2e",
         "buildVersion": 2,
-        "bytes": 26688,
-        "triangles": 950
+        "bytes": 30700,
+        "triangles": 964
       },
       "lod2": {
-        "sourceHash": "208e9e2fee174a54",
+        "sourceHash": "ef9b20f226459a2e",
         "buildVersion": 6,
-        "bytes": 6516,
-        "triangles": 116
+        "bytes": 7436,
+        "triangles": 120
       }
     },
     "nieuwe-waalse-kerk": {

@@ -1,15 +1,15 @@
 {
  "id": "soundgarden",
- "name": "Soundgarden, Marnixstraat 164",
+ "name": "Soundgarden, Marnixstraat 164-166",
  "heightMetres": 16,
  "bagYear": 1885,
  "galleryView": {
   "theta": 1.85,
   "phi": 1.2
  },
- "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012168436 (3DBAG CC BY 4.0, BAG CC0; Marnixstraat 164, the bar in verblijfsobject 0363200000198360) in native east/south metres (scripts/landmarks/soundgarden-footprints.json, bag-shell-prepare.ts); the Marnixstraat front (facade ring edge 3, 5.64 m, faces 101 deg) read from the rectified Gemeente Amsterdam panorama recording_2025-07-03_08-35-58_00970 (2025-07-03) and its 2022 view TMX7316010203-002552_pano_0002_001732, the canal side (edge 1) from TMX7316010203-001968_pano_0000_000000 (2021-01-18), CC BY 4.0. Per wall in scripts/landmarks/soundgarden-inventory.json.",
+ "surveyedSource": "3DBAG LoD2.2 shells (3DBAG CC BY 4.0, BAG CC0) of BAG panden 0363100012168436 (Marnixstraat 164; the bar's verblijfsobject 0363010000737359 for 164-H and 166-H) and 0363100012168432 (Marnixstraat 166, the corner house with the bar's front) in the native east/south metres of the first (scripts/landmarks/soundgarden-footprints.json and soundgarden-corner-footprints.json, bag-shell-prepare.ts; the corner shell moved by the anchors' RD offset). 164's Marnixstraat front (facade ring edge 3, 5.64 m, faces 101 deg) read from the rectified Gemeente Amsterdam panorama recording_2025-07-03_08-35-58_00970 (2025-07-03) and its 2022 view TMX7316010203-002552_pano_0002_001732, its canal side (edge 1) from TMX7316010203-001968_pano_0000_000000 (2021-01-18); the corner house's front and south wall from David's two photographs (david-photo-1/2, undated, older than 2025) checked against recording_2025-07-03_08-35-58_00970 and _00362, CC BY 4.0. Per wall in scripts/landmarks/soundgarden-inventory.json.",
  "materialOverrides": {
-  "brick": "#9a7d70",
+  "brick": "#8e5a45",
   "greyBrick": "#4a403d",
   "frame": "#f1f1ec",
   "stone": "#f1f1ec",
@@ -23,15 +23,17 @@
   "slate": "#4d4c4a",
   "red": "#c8443c",
   "gold": "#e2b93b",
-  "green": "#3a8a5a",
-  "pink": "#d06a9a"
+  "green": "#1e6a50",
+  "pink": "#d06a9a",
+  "sandstone": "#2f5fa8",
+  "ochre": "#d9792e"
  },
  "attribution": {
-  "title": "Soundgarden, Marnixstraat 164, Amsterdam",
+  "title": "Soundgarden, Marnixstraat 164-166, Amsterdam",
   "author": "Map Recall",
   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_08-35-58_00970/",
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012168436 (CC0): the bar's street front as photographed (no fascia sign): the black double door under arched transom lights with its steel post, the sticker-covered poster box, the two curtained windows under brick arches, the dog-tooth band, three storeys of white windows with fall bars and iron anchors, the pale cornice and pedimented dormer, and the dark-brick canal side with its ledges, roller shutter and door, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden 0363100012168436 and 0363100012168432 (CC0). The corner house: the whitewashed ground storey on its black plinth with the brown door, porthole, window pair, black arched door and the round-headed and gridded windows of the south wall, the dog-tooth course, the green SOUND GARDEN blade sign (plain Archivo Black lettering), plain coloured panels for the Budels and Weihenstephan signs (no logos), the murals as flat colour patches, the blank south wall with its anchors, small windows and downpipe. Marnixstraat 164: the black double door, poster box, curtained windows, white windows with fall bars and anchors, cornice and dormer, and the dark-brick canal side, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
  }
 }

@@ -53,6 +53,12 @@ const LINES: [string, keyof typeof fonts][] = [
   // lane landmarks3-20261217: the Food Center Amsterdam gate's half-disc and band (a bold sans; Archivo Black approximates it)
   ['FOOD CENTER AMSTERDAM', 'archivo'],
   ['GROOTHANDELSMARKT IN VERS EN DIVERS', 'archivo'],
+  // lane soundgarden-photo-20261218: the Soundgarden blade sign and the Budels beer panels (a condensed serif and a script in
+  // the photos; Archivo Black is the plain stand-in, no logo copied)
+  ['SOUND', 'archivo'],
+  ['GARDEN', 'archivo'],
+  ['Café', 'archivo'],
+  ['Budels', 'archivo'],
 ];
 const lines = Object.fromEntries(LINES.map(([t, f]) => {
   const font = fonts[f];

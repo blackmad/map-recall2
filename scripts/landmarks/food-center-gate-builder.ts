@@ -22,7 +22,7 @@ import source from './food-center-gate-footprints.json';
  * 2022 close views TMX7316010203-002552_pano_0002_000973 and _000000 (white-balanced on the white fascia).
  * INFERRED: the canopy's depth north of the beam (12 m, past the gatehouse's north end in the 2022 view from inside) and the
  * column grid (navy columns at the lane islands as seen beside the gatehouse; the rest repeated).
- * Not drawn: the coloured triangle logo on the half-disc (logo artwork), the food photographs at the ends of the white band
+ * The coloured triangles on the half-disc are plain flat triangles placed by eye (2026-12-18). Not drawn: the food photographs at the ends of the white band
  * (temporary advertising: plain white), the flags, barriers and bollards.
  */
 type Src = {frame: {origin: [number, number]; tangent: [number, number]; n: [number, number]}; boothRing: number[][]};
@@ -62,7 +62,21 @@ function sign(b: BuildingTools, f: Frame) {
   // a white foot strip, then the lettering on the south face
   slab(b, f, 0, 8.07, 10.6, 0.08, 0.5, 'stone', R0 - 0.25);
   signText(b, f, 'FOOD CENTER AMSTERDAM', 0, 8.3, R0 + 0.25, {width: 8.6, height: 0.62, d: 0.06, colour: 'blue'});
+  // the ring of coloured triangles over the lettering (David 2026-12-18, photo of the gate): green at the feet, orange and
+  // teal over the top, the two middle ones pointing down; plain flat triangles placed by eye, not the logo artwork
+  for (const [u, v, a, c] of TRIANGLES) {
+    const r = 0.85, pts = [0, 1, 2].map(k => [u * 5.2 + r * Math.cos(a + (k * 2 * Math.PI) / 3), v * 5.2 + r * Math.sin(a + (k * 2 * Math.PI) / 3)] as [number, number]);
+    poly(b, f, 0, 8.15, pts, 0.04, c, R0 + 0.25);
+  }
 }
+/** Triangles on the half-disc: centre (u, v) in disc radii, apex angle (rad, 0 = along the beam), palette name. */
+const UP = Math.PI / 2, DOWN = -Math.PI / 2;
+const TRIANGLES: [number, number, number, string][] = [
+  [-0.7, 0.3, UP + 0.35, 'green'], [0.7, 0.3, UP - 0.35, 'green'],
+  [-0.5, 0.55, DOWN + 0.3, 'red'], [0.5, 0.55, DOWN - 0.3, 'red'],
+  [-0.36, 0.76, DOWN + 0.9, 'copper'], [0.36, 0.76, DOWN - 0.9, 'copper'],
+  [0, 0.68, UP, 'red'],
+];
 
 /** The flat canopy 5.4-5.95 m north of the beam: grey slatted soffit, white fascia on the open sides, navy columns with braces. */
 function canopy(b: BuildingTools, f: Frame) {
