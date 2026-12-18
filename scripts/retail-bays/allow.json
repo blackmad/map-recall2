@@ -1026,6 +1026,36 @@
       "kind": "shop-row",
       "why": "2D sweep j: America Today's shop front (the middle of the three under the dark fascia) is an open bay; the other two have no live tenant",
       "approved": "2026-12-17"
+    },
+    "chunk-face-hooft-111-133": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Bespoke slots (2D sweep 2026-12-18): PC Hooftstraat shop row; 1 stale brand logo (Massimo Dutti; live MASSIMU DUTTI) handed to the live layer; the other luxury fronts keep their baked fronts as they were.",
+      "approved": "2026-12-17"
+    },
+    "chunk-face-hooft-114-142": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Bespoke slots (2D sweep 2026-12-18): PC Hooftstraat shop row; 5 stale brand logos (Van Cleef & Arpels, Cybex, IWC, Panerai, Boss) and 1 to-let front (live Azzurro 2) handed to the live layer; the other luxury fronts keep their baked fronts as they were.",
+      "approved": "2026-12-17"
+    },
+    "chunk-face-hooft-29-63": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Bespoke slots (2D sweep 2026-12-18): PC Hooftstraat shop row; 1 stale brand logo (Vacheron Constantin; live IWC) and 1 hoarding (59-61, live Salvatore Ferragamo) handed to the live layer; the hoardings at 43-43C and 45 stay drawn: no named live tenant, the live layer would draw a vacant front; the other luxury fronts keep their baked fronts as they were.",
+      "approved": "2026-12-17"
+    },
+    "chunk-face-hooft-30-78": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Bespoke slots (2D sweep 2026-12-18): PC Hooftstraat shop row; 4 stale brand logos (Zegna, Omega, Alexander McQueen, Fendi) and 2 hoarding/empty fronts (54 live IKKS, 32-32B live Profuomo) handed to the live layer; the other luxury fronts keep their baked fronts as they were.",
+      "approved": "2026-12-17"
+    },
+    "chunk-face-hooft-67-99": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Bespoke slots (2D sweep 2026-12-18): PC Hooftstraat shop row; 3 stale brand logos (Bvlgari, Loewe, Balenciaga) handed to the live layer; Celine at 71 stays drawn (as a slot the GLB audit reads a sliver past No. 79's wall) and the hoarding at 77 stays (no named live tenant); the other luxury fronts keep their baked fronts as they were.",
+      "approved": "2026-12-17"
     }
   }
 }

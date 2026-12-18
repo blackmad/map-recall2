@@ -1231,21 +1231,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
-      "shopfront": {
-       "colour": "#d8d4ca",
-       "fascia": true,
-       "fasciaColour": "#c4c0b6",
-       "name": "Vacheron Constantin",
-       "display": "#e8b070",
-       "sign": {
-        "text": "VACHERON CONSTANTIN",
-        "textColour": "#f4f2ec",
-        "span": 0.75
-       },
-       "entrance": "right",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#d8d4ca",
+      "retailSlot": {
+       "paint": "#d8d4ca",
        "evidence": "strip 2024-12-11 x 2521-2774: pale stone pui, VACHERON CONSTANTIN white on the grey band, a garland, lit window"
       },
       "windowShare": 0.58,
@@ -1840,21 +1827,7 @@
       "dormers": 2,
       "dormerStyle": "arched",
       "dormerBody": "stone",
-      "shopfront": {
-       "colour": "#e8e6e0",
-       "fascia": true,
-       "fasciaColour": "#e8e6e0",
-       "name": "Prada",
-       "display": "#d8d6d0",
-       "sign": {
-        "text": "PRADA",
-        "textColour": "#8a8a84",
-        "span": 0.3
-       },
-       "entrance": "none",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#e8e6e0",
+      "retailSlot": {
        "evidence": "strip 2025-07-30 x 3799-4323: a white hoarding lettered PRADA over the whole ground floor"
       },
       "windowShare": 0.58,

@@ -1251,21 +1251,8 @@
        ],
        "style": "guard"
       },
-      "shopfront": {
-       "colour": "#e6e0d2",
-       "fascia": true,
-       "fasciaColour": "#d8d2c4",
-       "name": "Massimo Dutti",
-       "display": "#d8c8a8",
-       "sign": {
-        "text": "MASSIMO DUTTI",
-        "textColour": "#f4f2ec",
-        "span": 0.5
-       },
-       "entrance": "right",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#e6e0d2",
+      "retailSlot": {
+       "paint": "#e6e0d2",
        "evidence": "strip 2024-12-11 x 2685-2972: cream stone pui, Massimo Dutti white script on the cream band, pale windows"
       },
       "windowHeights": [
