@@ -331588,7 +331588,7 @@
         ],
         "max": [
           33.68521499633789,
-          17.905000686645508,
+          19.33119010925293,
           45.718814849853516
         ]
       },
@@ -331604,25 +331604,25 @@
       },
       "extent": {
         "widthMetres": 89.61319351196289,
-        "heightMetres": 17.905000686645508,
+        "heightMetres": 19.33119010925293,
         "depthMetres": 70.22089004516602,
         "depthCoverage": 6.069221265787901
       },
-      "triangles": 39592,
-      "bytes": 443372,
+      "triangles": 39878,
+      "bytes": 452680,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e8ed63518faa17c4",
+        "sourceHash": "1568c31f8e008263",
         "buildVersion": 3,
-        "bytes": 135392,
-        "triangles": 8268,
+        "bytes": 147976,
+        "triangles": 8447,
         "far": true
       },
       "lod2": {
-        "sourceHash": "e8ed63518faa17c4",
+        "sourceHash": "1568c31f8e008263",
         "buildVersion": 6,
-        "bytes": 18596,
-        "triangles": 786
+        "bytes": 22000,
+        "triangles": 785
       }
     },
     "houseboat-kapitein-anna": {

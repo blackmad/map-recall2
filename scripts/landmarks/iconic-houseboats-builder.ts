@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import * as T from 'three';
 import type { BuildingTools } from './cultural-builders';
+import { BOTEL_SPAN_H, addBotelSign } from './botel-sign';
 import {
-  addBlockSign3D,
   addBowWindlassAndAnchors,
   addDeckPlanter,
   addDutchSkylight,
@@ -672,19 +672,13 @@ function buildBotelShip(f: BoatFrame, spec: IconicHouseboatSpec, b: BuildingTool
     }
   }
 
-  // Twin raked funnels aft + GIANT iconic NDSM `BOTEL` rooftop letters ( where the real Botel houses letters!)
-  for (const dt of [-2.1, 2.1]) {
-    const [fx, fz] = f.at(sCenter + 13.5, dt);
-    const fun = new T.CylinderGeometry(0.95, 1.15, 3.8, 18);
-    fun.scale(0.75, 1, 1.35);
-    b.add(fun, 'gold', fx, topY + 1.9, fz, f.ang);
-    const cap = new T.CylinderGeometry(0.97, 0.95, 0.75, 18);
-    cap.scale(0.75, 1, 1.35);
-    b.add(cap, 'dark', fx, topY + 4.15, fz, f.ang);
-  }
-
-  // Giant `BOTEL` rooftop letters grounded directly onto the top promenade slab!
-  addBlockSign3D(f, b, 'BOTEL', sCenter - 1.5, topY - 0.02, 0, 3.8, 2.8, 0.85, 'red', 1);
+  // The bOTEL sign (botel-sign.ts): five letter-rooms about 2.5 decks tall standing on the top deck from just aft of the
+  // bridge to the stern end of the deck, neon-outlined fronts toward the IJ. The real ship has no funnels; the twin
+  // funnels that stood here went with the old 3.8 m box letters (2026-12-17), since the letters now cover that deck.
+  const signFrom = brS + 3.4, signTo = sCenter + baseL * (1 - 3 * 0.075) / 2 + 3 * 1.1 - 2.1;
+  addBotelSign(f, b, (signFrom + signTo) / 2, topY - 0.02, 0, {
+    height: (signTo - signFrom) / BOTEL_SPAN_H, depth: 5, facingSide: 1, stagger: [0, 0.25, -0.15, 0.2, 0],
+  });
 }
 
 /** 2. Kapitein Anna (1911 Paddle Steamer Kapitein Kok): curved paddlewheel sponsons, Edwardian promenade saloons & tall steam funnel */

@@ -11595,16 +11595,16 @@
   }
  },
  "houseboat-botel": {
-  "sourceHash": "e8ed63518faa17c4",
+  "sourceHash": "1568c31f8e008263",
   "buildVersion": 3,
-  "bytes": 135392,
-  "triangles": 8268,
+  "bytes": 147976,
+  "triangles": 8447,
   "far": true,
   "lod2": {
-   "sourceHash": "e8ed63518faa17c4",
+   "sourceHash": "1568c31f8e008263",
    "buildVersion": 6,
-   "bytes": 18596,
-   "triangles": 786
+   "bytes": 22000,
+   "triangles": 785
   }
  },
  "houseboat-kapitein-anna": {
