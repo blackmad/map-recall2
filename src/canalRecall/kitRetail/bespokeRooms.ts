@@ -24,6 +24,7 @@
  */
 import { planKitRooms, type KitGlass, type PandRange, type ShopFacing } from './kitDress.ts';
 import { ROOM_GLASS } from '../retailFront.ts';
+import { glareStreaks } from '../glassGlare.ts';
 
 // ---- flag ----
 
@@ -424,15 +425,7 @@ function inOutline(poly: P2[], o: BespokeOpening, t: number, hex: string, out: F
  */
 export function glassStreaks(o: BespokeOpening, seed: string, glassHex: string, backings: readonly (readonly [number, number, number, number])[] = []): FacadeColourTri[] {
   const out: FacadeColourTri[] = [];
-  const w = o.s1 - o.s0, h = o.y1 - o.y0;
-  const lean = Math.min(h * ROOM_GLASS.lean, w * 0.35), w1 = Math.max(0.05, w * 0.075), w2 = Math.max(0.025, w * 0.03), gap = Math.max(0.04, w * 0.05);
-  const room = w - lean - w1 - gap - w2;
-  if (room > 0.02) {
-    const s = o.s0 + room * (0.15 + 0.7 * hash01(`${seed}:streak`));
-    const quad = (a: number, wd: number): P2[] => [[a, o.y0], [a + wd, o.y0], [a + wd + lean, o.y1], [a + lean, o.y1]];
-    inOutline(quad(s, w1), o, o.t - 0.002, ROOM_GLASS.streakHex, out);
-    inOutline(quad(s + w1 + gap, w2), o, o.t - 0.002, ROOM_GLASS.streak2Hex, out);
-  }
+  for (const g of glareStreaks(o.s0, o.s1, o.y0, o.y1, hash01(`${seed}:streak`))) inOutline(g.quad, o, o.t - 0.002, g.hex, out);
   for (const b of backings) inOutline([[b[0], b[2]], [b[1], b[2]], [b[1], b[3]], [b[0], b[3]]], o, o.t - 0.006, glassHex, out);
   return out;
 }

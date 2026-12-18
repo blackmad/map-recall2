@@ -23,6 +23,7 @@ import { kitDressOn } from '../../../src/canalRecall/kitRetail/kitDress.ts';
 import { dressKitChunk, kitDressTable, scanKitChunk } from '../../../src/canalRecall/kitRetail/kitDressThree.ts';
 import { bespokeRoomsOn, installBespokeRooms } from '../../../src/canalRecall/kitRetail/bespokeRooms.ts';
 import { dressBespokeRooms } from '../../../src/canalRecall/kitRetail/bespokeRoomsThree.ts';
+import { softenBakedGlare } from '../../../src/canalRecall/glassGlareThree.ts';
 import { depthFadeFlag, depthFadeOptOut } from '../../../src/canalRecall/look/depthFade.ts';
 import { countsAsLandmark } from '../../../src/canalRecall/buildingCategory.ts';
 import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
@@ -1179,6 +1180,12 @@ export class SignatureLandmarks {
         .then(report => { gltf.scene.userData.bespokeRooms = report; return look; }))
       : ready;
     return dressed.then(look => {
+      // `?softGlare=0` off (glassGlare.ts): a baked room's two opaque glare bars become a thin glint at the pane's top.
+      if (spec?.chunkPands) {
+        gltf.scene.userData.softGlare = softenBakedGlare(THREE, gltf.scene);
+        // When asked (`window.__canalRecallSoftGlareLog = []`): which chunks softened how many triangles.
+        window.__canalRecallSoftGlareLog?.push([spec.id, gltf.scene.userData.softGlare]);
+      }
       look.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null }); gltf.scene.userData.recipeLook = true;
       if (kitDress) gltf.scene.userData.kitDress = dressKitChunk(THREE, gltf.scene, kitDress, spec.chunkPands, retailLogoLayer() + shopRoomBase(), look.city?.uniforms);
       return gltf;

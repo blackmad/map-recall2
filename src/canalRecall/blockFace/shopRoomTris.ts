@@ -7,7 +7,8 @@
 import {archetypeFor, interiorTris, roomThemeFor} from '../shopProps/archetypes/index.ts';
 import {ROOM, roomTris, type RoomLook} from '../shopProps/interiors.ts';
 import type {PropTri, V3} from '../shopProps/kit.ts';
-import {glassTone, ROOM_3D_PROP_PULL, ROOM_3D_PULL, ROOM_GLASS} from '../retailFront.ts';
+import {glassTone, ROOM_3D_PROP_PULL, ROOM_3D_PULL} from '../retailFront.ts';
+import {glareStreaks} from '../glassGlare.ts';
 
 export const SHOP_ROOM = {
   /** Room depth behind the glass (the near rooms' ROOM.depthM). */
@@ -86,17 +87,14 @@ export function shopRoomTris(arch: string, c0: number, c1: number, floor: number
       out.push(tone({...t, p}, ROOM_3D_PROP_PULL));
     }
   }
-  // The glass: two slanted pale streaks leaning right (retailFront.ts roomGlazing, without the bead the shop frame draws).
-  const w = c1 - c0, h = ceil - floor, lean = Math.min(h * ROOM_GLASS.lean, w * 0.35), w1 = Math.max(0.05, w * 0.075), w2 = Math.max(0.025, w * 0.03), gap = Math.max(0.04, w * 0.05);
-  const room = w - lean - w1 - gap - w2;
-  if (streaks && room > 0.02) {
-    const s = c0 + room * (0.15 + 0.7 * hash01(`${seed}:streak`)), n: V3 = [0, 1, 0];
-    const quad = (a: number, wd: number, hex: string) => {
-      const A: V3 = [a, glassY, floor], B: V3 = [a + wd, glassY, floor], C: V3 = [a + wd + lean, glassY, ceil], D: V3 = [a + lean, glassY, ceil];
-      out.push({p: [A, B, C], n, hex}, {p: [A, C, D], n, hex});
-    };
-    quad(s, w1, ROOM_GLASS.streakHex);
-    quad(s + w1 + gap, w2, ROOM_GLASS.streak2Hex);
+  // The glass: two slanted pale streaks leaning right (retailFront.ts roomGlazing, without the bead the shop frame draws);
+  // with `?softGlare` (default) a thin glint at the top of the pane (glassGlare.ts).
+  if (streaks) {
+    const n: V3 = [0, 1, 0];
+    for (const g of glareStreaks(c0, c1, floor, ceil, hash01(`${seed}:streak`))) {
+      const [A, B, C, D] = g.quad.map(q => [q[0], glassY, q[1]] as V3);
+      out.push({p: [A, B, C], n, hex: g.hex}, {p: [A, C, D], n, hex: g.hex});
+    }
   }
   return separateRoomFaces(out);
 }
