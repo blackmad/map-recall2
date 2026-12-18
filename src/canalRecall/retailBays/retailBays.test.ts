@@ -87,3 +87,15 @@ test('the build: anchors for hand-built models with a placement, none for chunk 
   const { extract } = buildRetailBays([sc('hand-row'), sc('chunk-face-x')], allow, catalogue, 'x');
   assert.deepEqual(extract.anchors, { 'hand-row': [4.9, 52.37] });
 });
+
+test('a bay pand with no live tenant still takes its bays, so it draws the vacant shell, not a black void (note 9990deb9)', async () => {
+  const { decorateShopfront, setShopTemplates } = await import('../shopfronts.js');
+  setRetailBays({ version: 1, generated: 'x', models: { 'chunk-face-test': 'open' }, bays: { [bay.pandId]: [bay] } });
+  setShopTemplates({ templates: ['boutique'], buildings: {} } as unknown as Parameters<typeof setShopTemplates>[0]);
+  try {
+    const f = { type: 'Feature', properties: { id: `NL.IMBAG.Pand.${bay.pandId}` }, geometry: { type: 'Polygon', coordinates: [[ll(0, 0), ll(9, 0), ll(9, 9), ll(0, 0)]] } };
+    const p = decorateShopfront(f as Parameters<typeof decorateShopfront>[0]).properties as unknown as { retailBays?: RetailBay[]; shopTemplate?: unknown };
+    assert.equal(p.retailBays?.length, 1);
+    assert.equal(p.shopTemplate, undefined);
+  } finally { setRetailBays(null); setShopTemplates(null); }
+});
