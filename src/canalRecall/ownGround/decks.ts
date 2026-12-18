@@ -313,6 +313,12 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     }
     if (Number.isFinite(minG)) floorZ = minG;
   }
+  // A dry overpass is open over its quays too, not over the mapped water alone: its body stood as a wall across the
+  // Westerdokskade cycle path and the Korte Prinsengracht's west quay under BRU0095 (David, 2026-12-18: "an opaque wall I can ride through").
+  else if (spans.length && p.under?.length && isDryOverpass(p.id)) {
+    const r0 = rows[0].s, r1 = rows[rows.length - 1].s, all = [...spans, ...p.under.map(([a, b]): [number, number] => [Math.max(a, r0), Math.min(b, r1)])].filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
+    spans = []; for (const q of all) { const l = spans[spans.length - 1]; if (l && q[0] <= l[1]) l[1] = Math.max(l[1], q[1]); else spans.push([q[0], q[1]]); }
+  }
   const hint = registerHint(p.id);
   const onSpan = idx.filter(i => p.s[i] >= p.deck[0] && p.s[i] <= p.deck[1]);
   // No water measured or mapped under a humped deck: the water polygon stops at the bridge (BRU0016, the

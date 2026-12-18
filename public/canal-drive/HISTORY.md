@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Streets under rail bridges are clear to ride; the Westerdokskade wall is gone (2026-12-19)
+
+- David, on the Westerdokskade cycle path under the railway: "an opaque wall I can ride through".
+- Two walls. (1) AHN has no ground under a deck: its interpolation climbed to the embankment, so the path stood on a
+  hump of 2 m and went up into the deck girders. (2) The road bridge BRU0095 was open over its mapped water only, so its
+  body closed both quays.
+- `ownGround/underRail.ts` + `underRailFloors.json` (`npm run stage:under-rail`): 124 streets inside the A10 ring that
+  climbed 0.4 m or more under a rail bridge run on the line between their own levels either side. The floor goes on to the
+  water or the next street, else ends at a brick wall (panorama Track14_Sphere_00114). The relief is only lowered.
+- A dry overpass is open over its whole `under` range, and the land is drawn under it (the sky showed through there).
+- `npm run check:under-rail` clips every drawn triangle to the rider's box (1.2 m wide, 0.4 to 2.5 m up) along each street:
+  blocked 124 before, 49 now. The Westerdokskade path and service road are clear. The 49 are mostly piers on the line and low decks.
+- Left as AHN has them: 12 ways where the track itself is under 2.5 m up (EXCLUDED in the planner).
+
 ## The rider keeps his own level under a bridge (2026-12-18)
 
 - David, riding the Westerdokskade path under the viaducts: "it magically elevates me onto the road above".

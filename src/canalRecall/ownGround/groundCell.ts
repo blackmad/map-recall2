@@ -46,6 +46,8 @@ import { findStopIslands, stopIslandMeshes, type Platform, type StopIslandStats 
 import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type SurveyGap, SURVEY_GAP_MIN_R } from './pockets.js';
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
 import { dropCoveredLand, UnderDeckQuads } from './levels/underDeckLand.js';
+import { isDryOverpass } from './dryOverpasses.js';
+import { underRailWalls } from './underRail.js';
 import { smoothFade, carriageSmoother } from './levels/carriageSmooth.js';
 import { clearEnvelope, envelopeAt, type ClearStats, type EnvelopeRecord } from './levels/envelopes.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
@@ -548,7 +550,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // The level model: under a deck standing UNDER_DECK_LAND_M or more over the ground the survey's polygons are the deck's, so
   // they hide no land: the ground below it is drawn, where no lower street turns out to cover it (underDeckLand.ts) (the Ringweg-West fly-over stood over a hole).
   const underDeckQuads = new UnderDeckQuads(step);
-  const landUnderDeck = (x: number, y: number, h: number) => !!input.settle && surface.decks.length > 0 && [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => surface.deckWeight(x + dx, y + dy) >= 1 && surface.height(x + dx, y + dy) - surface.ground(x + dx, y + dy) >= UNDER_DECK_LAND_M);
+  // A dry overpass stands over an open street in the default drawing too: the Westerdokskade ran into a hole there (the sky showed through).
+  const overpasses = input.settle ? [] : surface.decks.filter(d => isDryOverpass(d.profile.id));
+  const landUnderDeck = (x: number, y: number, h: number) => (input.settle ? surface.decks.length > 0 : overpasses.some(d => surface.streetUnder(d, x, y) && x > d.profile.bbox[0] - h && x < d.profile.bbox[2] + h && y > d.profile.bbox[1] - h && y < d.profile.bbox[3] + h)) && [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => surface.deckWeight(x + dx, y + dy) >= 1 && surface.height(x + dx, y + dy) - surface.ground(x + dx, y + dy) >= UNDER_DECK_LAND_M);
   const underOwnSurface = (x: number, y: number) => {
     if (landUnderDeck(x, y, step / 2)) { underDeckQuads.add(x, y); return false; }
     const h = step / 2 + CULL_MARGIN_M;
@@ -1051,6 +1055,7 @@ export function buildCell(input: CellInput): BuiltCell {
     viaducts.push(built.info);
   }
 
+  if (input.rails?.length || input.railsAround?.length) { const w = underRailWalls(inCell, surface.datumNAP); if (w.indices.length) add('deckBody', w, 'deck'); }
   // Tunnel cuts: walls, parapets and portals (deckBody, vertex-coloured), the floor under the bands (asphalt).
   for (const c of cuts) {
     const m = cutMeshes(c, inCell);

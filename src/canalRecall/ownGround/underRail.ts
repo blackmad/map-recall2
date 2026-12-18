@@ -1,0 +1,72 @@
+// The street under a rail bridge (lane ground-tonight-20261218, V1; David on the Westerdokskade: "it's an opaque wall I can ride through").
+//
+// AHN has no ground under a deck; its interpolation climbs from the street to the railway's embankment beside it, so a
+// street running flat under a wide viaduct stood on a hump of up to 2.7 m that reached into the deck: the deck's girders
+// came down across the rider. Here each such street is brought back to the line between its own levels either side of the
+// deck (underRailFloors.json, planned by scripts/own-ground/stage-under-rail.ts). The relief is only ever lowered, and
+// beside the street it returns to the relief over FLOOR_BLEND_M.
+import FLOORS from './underRailFloors.json' with { type: 'json' };
+import { toLocal } from './groundStore.js';
+import { emptyMesh, vertex, type MeshArrays } from './drape.js';
+import type { Vec2 } from './surface.js';
+
+/** Under a rail bridge: a street standing this far over the line between its ends is a hump, metres. */
+export const HUMP_MIN_M = 0.4;
+/** The floor reaches this far past the street's half-width (a wall stands 1 m inside it), then returns to the relief over FLOOR_BLEND_M. */
+export const FLOOR_PAD_M = 2.5, WALL_PAD_M = 1.5, FLOOR_BLEND_M = 2;
+
+export interface UnderRailFloor { id: string; pts: [number, number][]; /** Metres NAP at each point. */ nap: number[]; half: number;
+  /** How far the floor reaches left and right of each point, metres: past the street's edge, or on to the water or the next street under the same deck. */ l: number[]; r: number[];
+  /** Brick walls where the floor ends at the embankment under the deck (the Westerdokskade: panorama Track14_Sphere_00114): foot and top, metres NAP. */ walls?: { pts: [number, number][]; lo: number[]; hi: number[] }[] }
+interface Placed { pts: Vec2[]; z: number[]; l: number[]; r: number[]; box: [number, number, number, number] }
+
+const BUCKET = 64, key = (i: number, j: number) => (i + 4096) * 8192 + (j + 4096);
+
+/** The relief with every floor applied: the same function where none lies. */
+export function underRailRelief(relief: (x: number, y: number) => number, datumNAP: number, floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): (x: number, y: number) => number {
+  if (!floors.length) return relief;
+  const buckets = new Map<number, Placed[]>();
+  for (const f of floors) {
+    const pts = f.pts.map(p => toLocal(p[0], p[1]) as Vec2), r = Math.max(...f.l, ...f.r) + FLOOR_BLEND_M, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const placed: Placed = { pts, z: f.nap.map(v => v - datumNAP), l: f.l, r: f.r, box: [Math.min(...xs) - r, Math.min(...ys) - r, Math.max(...xs) + r, Math.max(...ys) + r] };
+    for (let i = Math.floor(placed.box[0] / BUCKET); i <= Math.floor(placed.box[2] / BUCKET); i++) for (let j = Math.floor(placed.box[1] / BUCKET); j <= Math.floor(placed.box[3] / BUCKET); j++) (buckets.get(key(i, j)) ?? buckets.set(key(i, j), []).get(key(i, j))!).push(placed);
+  }
+  return (x, y) => {
+    const r = relief(x, y), list = buckets.get(key(Math.floor(x / BUCKET), Math.floor(y / BUCKET)));
+    if (!list) return r;
+    let z = r;
+    for (const f of list) {
+      if (x < f.box[0] || x > f.box[2] || y < f.box[1] || y > f.box[3]) continue;
+      let d = Infinity, lz = 0, reach = 0, past = false;
+      for (let i = 0; i + 1 < f.pts.length; i++) {
+        const [ax, ay] = f.pts[i], bx = f.pts[i + 1][0] - ax, by = f.pts[i + 1][1] - ay, t0 = ((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by || 1e-9), t = Math.max(0, Math.min(1, t0));
+        const e = Math.hypot(ax + bx * t - x, ay + by * t - y);
+        if (e < d) { d = e; lz = f.z[i] + (f.z[i + 1] - f.z[i]) * t; const side = bx * (y - ay) - by * (x - ax) >= 0 ? f.l : f.r; reach = side[i] + (side[i + 1] - side[i]) * t; past = (i === 0 && t0 < 0) || (i === f.pts.length - 2 && t0 > 1); }
+      }
+      // Its ends are on the relief already.
+      if (past || !(r > lz)) continue;
+      const w = Math.max(0, Math.min(1, 1 - (d - reach) / FLOOR_BLEND_M)), v = r + (lz - r) * (w * w * (3 - 2 * w));
+      if (v < z) z = v;
+    }
+    return z;
+  };
+}
+
+const BRICK: [number, number, number] = [0.46, 0.25, 0.20], COPING: [number, number, number] = [0.64, 0.62, 0.58];
+/** The walls under the decks whose stretches this cell owns (both faces, with a concrete top course). */
+export function underRailWalls(owns: (x: number, y: number) => boolean, datumNAP: number, floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): MeshArrays {
+  const m = emptyMesh(true);
+  for (const f of floors) for (const w of f.walls ?? []) {
+    const p = w.pts.map(q => toLocal(q[0], q[1]) as Vec2);
+    for (let i = 0; i + 1 < p.length; i++) {
+      if (!owns((p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2)) continue;
+      const band = (a0: number, b0: number, a1: number, b1: number, c: [number, number, number]) => {
+        const v = [vertex(m, p[i][0], p[i][1], a0, c), vertex(m, p[i + 1][0], p[i + 1][1], b0, c), vertex(m, p[i + 1][0], p[i + 1][1], b1, c), vertex(m, p[i][0], p[i][1], a1, c)];
+        m.indices.push(v[0], v[1], v[2], v[0], v[2], v[3], v[0], v[2], v[1], v[0], v[3], v[2]);
+      };
+      const [l0, l1, h0, h1] = [w.lo[i] - datumNAP - 0.3, w.lo[i + 1] - datumNAP - 0.3, w.hi[i] - datumNAP, w.hi[i + 1] - datumNAP];
+      band(l0, l1, h0 - 0.25, h1 - 0.25, BRICK); band(h0 - 0.25, h1 - 0.25, h0, h1, COPING);
+    }
+  }
+  return m;
+}

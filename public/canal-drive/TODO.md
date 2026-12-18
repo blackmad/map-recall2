@@ -15,6 +15,13 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+
+## Under rail bridges: what still crosses the rider (2026-12-19)
+
+- `npm run check:under-rail`: 49 of 124 streets still have something drawn in the rider's way, mostly piers on the line and low decks.
+- The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
+- Westerdokskade service road: one small pale paving sliver on the road; the bank between the railway and BRU0095 has no wall.
+
 ## Decisions waiting to be carried out (2026-12-17)
 
 - **Return wall colour: anchor-only** (David delegated the round 54 call). `FALLBACK_WALL_GAIN` 1.106 is not
