@@ -72,12 +72,20 @@ export const MAJOR_ART_RANK = 45;
  *  bare name chip only floats over the street (note d9aac962, Haarlemmerdijk: "a floating text label ... for a very low
  *  reputation business (apotheek?)"). */
 export const MAJOR_HEALTH_RANK = 45;
+/** Galleries (55), libraries (55), attractions and music venues (50) and nightclubs (35) without a Wikidata entry (+25)
+ *  are small businesses behind their own named front, like the "Gallery 100" text floating over the Haarlemmerstraat
+ *  (David 2026-12-18, "why the gallery 100 label?"); theatres (70), cinemas (65), arts centres (60) and museums (80) keep
+ *  theirs. Post offices (25) sit inside shops: civic below 30 goes too. */
+export const MAJOR_CULTURE_RANK = 60;
+export const MAJOR_CIVIC_RANK = 30;
+/** Per category, the rank below which the storefront sign replaces the floating label. */
+const MINOR_BELOW: Readonly<Record<string, number>> = {
+  lodging: MAJOR_HOTEL_RANK, art: MAJOR_ART_RANK, health: MAJOR_HEALTH_RANK, culture: MAJOR_CULTURE_RANK, civic: MAJOR_CIVIC_RANK,
+};
 /** A label candidate the storefront sign replaces: an OSM POI of a storefront category, a minor upstairs lodging/street-art POI, or a branded chain shop. */
 export const signedByStorefront = (source: 'own' | 'brand', category?: string, rank?: number): boolean =>
   source === 'brand' || STOREFRONT_CATEGORIES.has(category ?? '') ||
-  (category === 'lodging' && rank !== undefined && rank < MAJOR_HOTEL_RANK) ||
-  (category === 'art' && rank !== undefined && rank < MAJOR_ART_RANK) ||
-  (category === 'health' && rank !== undefined && rank < MAJOR_HEALTH_RANK);
+  (rank !== undefined && category !== undefined && rank < (MINOR_BELOW[category] ?? -Infinity));
 
 export function categoryClass(category: PoiCategory | string | undefined): LabelClass {
   switch (category) {

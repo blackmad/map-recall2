@@ -55,6 +55,13 @@ test('storefront chips: shops, food and bike POIs and branded chains drop by def
   // d9aac962: a pharmacy (30) or clinic (25) is signed by its own window; a hospital (70) keeps its chip.
   assert.equal(signedByStorefront('own', 'health', 30), true);
   assert.equal(signedByStorefront('own', 'health', 70), false);
+  // "Gallery 100" (Haarlemmerstraat, culture 55): a gallery without Wikidata is its own front; a theatre (70) keeps its label.
+  assert.equal(signedByStorefront('own', 'culture', 55), true);
+  assert.equal(signedByStorefront('own', 'culture', 70), false);
+  assert.equal(signedByStorefront('own', 'culture', 80), false);
+  assert.equal(signedByStorefront('own', 'civic', 25), true);
+  assert.equal(signedByStorefront('own', 'civic', 40), false);
+  assert.equal(signedByStorefront('own', 'worship', 60), false);
   assert.equal(signedByStorefront('own', 'culture'), false);
   assert.equal(signedByStorefront('brand'), true);
   assert.equal(shopLabelsOn(), false);

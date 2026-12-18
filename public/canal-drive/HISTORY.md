@@ -23,7 +23,10 @@
   (apotheek?)"): the ride dropped storefront chips by category only and never passed the rank, so the lodging and art
   rank cut-offs did nothing there, and health was never cut. `signedByStorefront` now also drops health below rank 45
   (pharmacy 30, clinic 25; a hospital is 70 and keeps its chip), and ownWorldView passes the rank. Gallery chips such
-  as Hooffzaak (culture 55) are unchanged.
+  as Hooffzaak (culture 55) went the same way later that evening (David: "why the gallery 100 label?", Haarlemmerstraat):
+  one table, `MINOR_BELOW` in labelPlan.ts, drops lodging < 55, art < 45, health < 45, culture < 60 (galleries,
+  libraries, attractions, music venues and nightclubs without Wikidata) and civic < 30 (post offices). Theatres,
+  cinemas, arts centres, museums, worship and anything with Wikidata keep their labels.
 - 8a237b91 / 3a27386d (Hazenstraat, "why raised house?", "lots of raised houses"): the dice facade extra `plinth` (0.5 m
   dark band, p 0.35 on canal/c19/school) was one box over the whole wall, in front of the doors, so every door's foot was
   hidden and the row read as raised. It now stops 4 cm short of each door (`clearOfDoors`, all door bays) and stays off a
