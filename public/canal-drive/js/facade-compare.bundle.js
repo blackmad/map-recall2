@@ -17691,7 +17691,9 @@ ${HIGHLIGHT_GLSL}`
         s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf2(FLOWERS, r * 3 + i * 0.29));
       }
     } },
-    { id: "geveltuin", styles: ["canal", "c19", "school"], p: 0.3, build: (c, s, r) => {
+    // Never dice (p 0, feedback dbb22e75 2026-12-18 on Tweede Van der Helststraat: "these boxes look kinda dumb against the
+    // fidelity of the buildings"): the green cuboids with pink lids beside a front door read as placeholder bins. Register-stated only.
+    { id: "geveltuin", styles: ["canal", "c19", "school"], p: 0, build: (c, s, r) => {
       if (!c.groundLevel || c.shopfront) return;
       const d = doorX(c);
       for (let x = 0.45; x < Math.min(c.f.len - 0.45, 6); x += 0.9) {

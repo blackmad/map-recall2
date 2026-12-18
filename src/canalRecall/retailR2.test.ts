@@ -5,6 +5,7 @@
 // Lane r25-c-shop-looks-20261129: these pin rounds 2 and 3, which round 4 (`?retailIndie3`) shadows for the salon;
 // retailIndie3.test.ts covers round 4 on.
 (globalThis as { __canalRecallRetailIndie3?: boolean }).__canalRecallRetailIndie3 = false;
+(globalThis as { __canalRecallGlassName?: boolean }).__canalRecallGlassName = false; // glassName.ts: these pin the fascia lettering
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { retailIndie2Enabled } from './retailIndie2.js';

@@ -1079,10 +1079,6 @@
     "delivery.help.inBuurt": "It is in {buurt}.",
     "delivery.help.passerBy": "A passer-by: \u201C{words}\u201D",
     "delivery.help.title": "HELP",
-    "delivery.deliverTo": "Deliver to",
-    "delivery.trend.warmer": "Getting warmer",
-    "delivery.trend.colder": "Getting colder",
-    "delivery.trend.steady": "No closer",
     "delivery.help.spent": "No help left: the route is on the map.",
     "delivery.dir.left": "left onto {name}",
     "delivery.dir.right": "right onto {name}",
@@ -1941,10 +1937,6 @@
     "delivery.help.inBuurt": "Het is in {buurt}.",
     "delivery.help.passerBy": "Een voorbijganger: \u201E{words}\u201D",
     "delivery.help.title": "HULP",
-    "delivery.deliverTo": "Bezorgen bij",
-    "delivery.trend.warmer": "Warmer",
-    "delivery.trend.colder": "Kouder",
-    "delivery.trend.steady": "Niet dichterbij",
     "delivery.help.spent": "Geen hulp meer: de route staat op de kaart.",
     "delivery.dir.left": "linksaf de {name} in",
     "delivery.dir.right": "rechtsaf de {name} in",
@@ -7287,6 +7279,7 @@
       modelId: "ljg-synagoge",
       landmarkId: "extract_landmarks_1186428295",
       name: "LJG Synagogue",
+      aliases: ["Liberal Jewish Congregation", "Reform Jewish congregation", "Reform synagogue"],
       description: "The Liberal Jewish Congregation of Amsterdam (LJG) moved into this synagogue and cultural centre on the Zuidelijke Wandelweg in August 2010, after its 1966 building on Graafschapstraat was sold and demolished. A free-standing four-storey grey block on its own islet beside the Rivierenbuurt, it is skinned in a scatter of white perforation dots that thicken into clouds near the parapet, with a star-shaped glazed opening cut into the long walls.",
       funFact: "The north end wall carries three lines of Hebrew text written in the same white dots as the perforation pattern; since 2014 the islet it stands on has been called Jacob Soetendorpeiland, after the congregation's postwar rabbi.",
       sourceUrl: "https://nl.wikipedia.org/wiki/Liberaal_Joodse_Gemeente_Amsterdam",
@@ -9509,13 +9502,6 @@
     }
     return STANDS[Math.floor(rand() * STANDS.length) % STANDS.length];
   }
-  function nextTrend(prev, distM, riddenM, { stepM = 30, deadM = 6 } = {}) {
-    if (!prev) return { refM: distM, refRiddenM: riddenM, trend: "steady" };
-    if (riddenM - prev.refRiddenM < stepM) return prev;
-    const delta = distM - prev.refM;
-    const trend = delta < -deadM ? "warmer" : delta > deadM ? "colder" : "steady";
-    return { refM: distM, refRiddenM: riddenM, trend };
-  }
 
   // src/canalRecall/game/arrivalCard.ts
   var MAX_STRIP_SIGNS = 6;
@@ -9778,7 +9764,6 @@
       round.help = [];
       round.said = "";
       round.shortestM = 0;
-      round.trend = null;
       round.startPx = 0;
       round.last = null;
       this._arrivalKey = null;
@@ -9810,10 +9795,6 @@
           round.shortestM = pathLengthPx(this.routePath) / PIXELS_PER_METER;
           round.startPx = this._playerDistancePx();
         }
-        if (round.shortestM && this.track.finishPoint && this.player) {
-          const distM = this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER;
-          round.trend = nextTrend(round.trend ?? null, distM, this._deliveryRiddenM());
-        }
         if (this.input.wasPressed("KeyH")) this._deliveryHelp();
       }
       this._deliverySyncHud();
@@ -9827,8 +9808,6 @@
         const step = nextHelp(round.help);
         hud = {
           title: t("delivery.help.title"),
-          address: round.current ? { label: t("delivery.deliverTo"), line: addressLine(round.current, say) } : void 0,
-          trend: round.trend ? { state: round.trend.trend, label: t(`delivery.trend.${round.trend.trend}`) } : void 0,
           next: step ? { id: step, label: t(`delivery.help.${step}`), cost: helpCost(step, round.help) } : null,
           said: round.said || (step ? "" : t("delivery.help.spent")),
           compact: this.viewport.mode === "compact"
@@ -10304,7 +10283,7 @@
       if (c) out.push({ id: `area:${b.id}`, name: b.name, lat: c.lat, lng: c.lng, kind: "area", detail: String(b.kind) });
     }
     for (const poi of input2.landmarks ?? []) {
-      if (poi.name) out.push({ id: `lm:${poi.id}`, name: poi.name, lat: poi.lat, lng: poi.lng, kind: "landmark", detail: "landmark" });
+      if (poi.name) out.push({ id: `lm:${poi.id}`, name: poi.name, lat: poi.lat, lng: poi.lng, kind: "landmark", detail: "landmark", ...poi.aliases?.length ? { aliases: [...poi.aliases] } : {} });
     }
     for (const row of input2.businesses ?? []) {
       const [osmId, name, lng, lat, , description, address] = row;
@@ -10326,6 +10305,29 @@
     }
     out.push(...input2.streets ?? [], ...input2.water ?? []);
     return out;
+  }
+
+  // src/canalRecall/game/searchAliases.ts
+  function mergeAliasLists(own, ...lists) {
+    const seen = /* @__PURE__ */ new Set([normalizeName(own)]);
+    const out = [];
+    for (const list2 of lists) for (const raw of list2) {
+      const name = (raw ?? "").trim();
+      const norm2 = normalizeName(name);
+      if (!norm2 || name.length > 80 || seen.has(norm2)) continue;
+      seen.add(norm2);
+      out.push(name);
+    }
+    return out;
+  }
+  function withFileAliases(pois, file) {
+    const table = file?.aliases;
+    if (!table) return [...pois];
+    return pois.map((poi) => {
+      const extra = table[poi.landmarkId ?? String(poi.id)];
+      if (!extra?.length) return poi;
+      return { ...poi, aliases: mergeAliasLists(poi.name ?? "", poi.aliases ?? [], extra) };
+    });
   }
 
   // src/canalRecall/game/placeJump.ts
@@ -10353,6 +10355,8 @@
   var indexKey = "";
   var boundaries = null;
   var boundariesLoading = null;
+  var aliasFile = null;
+  var aliasLoading = null;
   var water = null;
   var waterLoading = null;
   var streets = null;
@@ -10385,6 +10389,20 @@
     });
     return waterLoading;
   }
+  function loadAliases(g) {
+    if (aliasFile || aliasLoading) return aliasLoading ?? Promise.resolve();
+    const path = g._activeCity?.().extractPath;
+    if (!path) return Promise.resolve();
+    aliasLoading = fetch(new URL(`${path}/search-aliases.json`, location.href)).then((r) => r.ok ? r.json() : {}).then((file) => {
+      aliasFile = file && typeof file === "object" ? file : {};
+      index = null;
+    }).catch(() => {
+      aliasFile = {};
+    }).finally(() => {
+      aliasLoading = null;
+    });
+    return aliasLoading;
+  }
   function loadBoundaries(g) {
     if (boundaries || boundariesLoading) return boundariesLoading ?? Promise.resolve();
     const path = g._activeCity?.().extractPath;
@@ -10399,7 +10417,7 @@
     return boundariesLoading;
   }
   function currentIndex(g) {
-    const landmarks = g.routePois ?? [];
+    const landmarks = withFileAliases(g.routePois ?? [], aliasFile);
     const businesses = g._clickPoiInfo?.rows ?? [];
     const art = g._streetArt?.all?.() ?? [];
     const names = namesAllowed(g);
@@ -10556,6 +10574,9 @@
     dialog.showModal();
     input.focus();
     void loadBoundaries(g).then(() => {
+      if (dialog?.open && input.value) update();
+    });
+    void loadAliases(g).then(() => {
       if (dialog?.open && input.value) update();
     });
     if (namesAllowed(g)) void loadWater(g).then(() => {

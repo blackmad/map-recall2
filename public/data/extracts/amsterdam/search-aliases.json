@@ -1,0 +1,471 @@
+{
+ "generated": "2026-12-18",
+ "sources": {
+  "osm": "Overpass nwr[wikidata] in 52.27,4.72,52.43,5.08: name, alt_name, official_name, short_name, old_name, name:en, name:nl (ODbL)",
+  "wikidata": "not reachable on this run; kept from nothing"
+ },
+ "aliases": {
+  "article_landmarks_Q1208561": [
+   "Diamant Museum Amsterdam"
+  ],
+  "article_landmarks_Q207109": [
+   "Johan Cruijff ArenA",
+   "Johan Cruijf Arena"
+  ],
+  "article_landmarks_Q503319": [
+   "Olympisch Stadion"
+  ],
+  "article_landmarks_Q50720": [
+   "Amstelstation"
+  ],
+  "extract_landmarks_1004895807": [
+   "Bibliotheek Kinkerbuurt"
+  ],
+  "extract_landmarks_1038852583": [
+   "Amsterdamse Sportclub Sterk Door Wilskracht",
+   "SDW"
+  ],
+  "extract_landmarks_1054259843": [
+   "Sint Willibrordus binnen de Veste"
+  ],
+  "extract_landmarks_1066419807": [
+   "De Christengemeenschap Amsterdam"
+  ],
+  "extract_landmarks_1096639230": [
+   "Amstelgebouw"
+  ],
+  "extract_landmarks_1104215352": [
+   "Beurs van Berlage"
+  ],
+  "extract_landmarks_11127803": [
+   "Grachtengordel van Amsterdam",
+   "Zeventiende-eeuwse grachtengordel van Amsterdam binnen de Singelgracht",
+   "Grachtengordel"
+  ],
+  "extract_landmarks_1137362739": [
+   "Koninklijk Theater Carré"
+  ],
+  "extract_landmarks_1149389771": [
+   "Filmacademie"
+  ],
+  "extract_landmarks_1159979789": [
+   "Vondelbeeld"
+  ],
+  "extract_landmarks_1164156962": [
+   "Kattenkabinet"
+  ],
+  "extract_landmarks_1186431773": [
+   "Hogeschool voor Economische Studies"
+  ],
+  "extract_landmarks_1186438994": [
+   "Amsterdamsche Football Club"
+  ],
+  "extract_landmarks_1187067601": [
+   "Engelse kerk"
+  ],
+  "extract_landmarks_1194428339": [
+   "UvA Bijzondere Collecties"
+  ],
+  "extract_landmarks_1194604327": [
+   "Damslachtoffers 7 mei 1945",
+   "Dam Square Victims 7 mei 1945"
+  ],
+  "extract_landmarks_1219441645": [
+   "Scheepvaarthuis"
+  ],
+  "extract_landmarks_1219850417": [
+   "Figeekraan"
+  ],
+  "extract_landmarks_1248010277": [
+   "Heineken Music Hall"
+  ],
+  "extract_landmarks_1272308587": [
+   "Sint Nicolaaskerk",
+   "Nicolaasbasiliek"
+  ],
+  "extract_landmarks_1291547717": [
+   "Ravensbrück-monument",
+   "Vrouwen van Ravensbrück"
+  ],
+  "extract_landmarks_1294795881": [
+   "Drie-klimaten-kas"
+  ],
+  "extract_landmarks_1327496450": [
+   "Nationaal Holocaustmuseum"
+  ],
+  "extract_landmarks_1375159739": [
+   "Grote kerk"
+  ],
+  "extract_landmarks_1375175685": [
+   "Munttoren"
+  ],
+  "extract_landmarks_1383482004": [
+   "AHK"
+  ],
+  "extract_landmarks_1386134518": [
+   "Ruiterstandbeeld van Koningin Wilhelmina"
+  ],
+  "extract_landmarks_1399359542": [
+   "West Indisch Huis"
+  ],
+  "extract_landmarks_1406835702": [
+   "Geelvinck Hinlopen Huis"
+  ],
+  "extract_landmarks_1447049474": [
+   "Koninklijk Instituut voor de Tropen",
+   "KIT"
+  ],
+  "extract_landmarks_1448080990": [
+   "Martelaren van Gorcum"
+  ],
+  "extract_landmarks_1450151185": [
+   "Bartolottihuis"
+  ],
+  "extract_landmarks_1467127381": [
+   "Vondelpark Openluchttheater"
+  ],
+  "extract_landmarks_150139570": [
+   "Krijtberg"
+  ],
+  "extract_landmarks_1522513904": [
+   "Oude Kerk"
+  ],
+  "extract_landmarks_1523176628": [
+   "Modern Contemporary Museum"
+  ],
+  "extract_landmarks_1566771183": [
+   "Meerpadkerkje"
+  ],
+  "extract_landmarks_1569842434": [
+   "Dominicus"
+  ],
+  "extract_landmarks_1570040251": [
+   "Dutch East Indian Company"
+  ],
+  "extract_landmarks_1601453796": [
+   "Levend Paardenmuseum",
+   "Dutch Equestrian School Museum Hollandsche Manege"
+  ],
+  "extract_landmarks_1601841225": [
+   "Sint-Jozefkerk",
+   "H. Petrus- en Pauluskerk"
+  ],
+  "extract_landmarks_1614063354": [
+   "Huis aan de Drie Grachten"
+  ],
+  "extract_landmarks_1617200654": [
+   "UvA",
+   "University of Amsterdam"
+  ],
+  "extract_landmarks_1639802179": [
+   "VU Amsterdam",
+   "VU"
+  ],
+  "extract_landmarks_1660060322": [
+   "Centre for Latin American Research and Documentation Library"
+  ],
+  "extract_landmarks_1675243450": [
+   "debalie"
+  ],
+  "extract_landmarks_1697896624": [
+   "Pathé",
+   "Koninklijk Theater Tuschinski",
+   "Theater Tuschinsky",
+   "Pathé Tuschinski"
+  ],
+  "extract_landmarks_1701367153": [
+   "Oostblok theater"
+  ],
+  "extract_landmarks_1713342225": [
+   "Zuiderkerkstoren"
+  ],
+  "extract_landmarks_1719479765": [
+   "Stedelijk Museum"
+  ],
+  "extract_landmarks_1742509310": [
+   "NIOD Instituut voor Oorlogs-, Holocaust- en Genocidestudies",
+   "NIOD"
+  ],
+  "extract_landmarks_175435208": [
+   "Venustempel Sexmuseum"
+  ],
+  "extract_landmarks_1759004236": [
+   "NDSM-kraan 13",
+   "Kraan 13"
+  ],
+  "extract_landmarks_1769455774": [
+   "NACO-huisje"
+  ],
+  "extract_landmarks_1774408670": [
+   "Monument voor de Canadese militairen",
+   "Amsterdam dankt zijn Canadezen"
+  ],
+  "extract_landmarks_1775562999": [
+   "de Wallen"
+  ],
+  "extract_landmarks_1791250152": [
+   "Ons' Lieve Heer op Solder"
+  ],
+  "extract_landmarks_1797851682": [
+   "Spinhuispoort"
+  ],
+  "extract_landmarks_1800555343": [
+   "Oost-Indisch Huis"
+  ],
+  "extract_landmarks_1828911806": [
+   "Oud-Katholieke Kerk"
+  ],
+  "extract_landmarks_1835678575": [
+   "Kinderboerderij 't Brinkie"
+  ],
+  "extract_landmarks_1875094591": [
+   "Academisch Centrum Tandheelkunde Amsterdam"
+  ],
+  "extract_landmarks_1875747488": [
+   "Sint Antoniespoort"
+  ],
+  "extract_landmarks_1890840503": [
+   "Buchenwaldmonument"
+  ],
+  "extract_landmarks_1912967098": [
+   "Muziekgebouw aan 't IJ"
+  ],
+  "extract_landmarks_1919682395": [
+   "Opera & Ballet",
+   "Muziektheater Amsterdam",
+   "Nationale Opera en Ballet",
+   "Stopera",
+   "Het Muziektheater"
+  ],
+  "extract_landmarks_1958595244": [
+   "Wijnkopersgildehuis"
+  ],
+  "extract_landmarks_1988696513": [
+   "Onafhankelijk Cultureel Centrum In It"
+  ],
+  "extract_landmarks_2014547425": [
+   "Tivoli Doelen Amsterdam"
+  ],
+  "extract_landmarks_2020829908": [
+   "Singelgrachtgebouw"
+  ],
+  "extract_landmarks_202176253": [
+   "Rembrandt",
+   "Rembrandt van Rijn statue"
+  ],
+  "extract_landmarks_2028160645": [
+   "Herdenken en herinnering"
+  ],
+  "extract_landmarks_204772388": [
+   "Huis Marseille",
+   "Huis Marseille, Museum voor Fotografie"
+  ],
+  "extract_landmarks_2070637412": [
+   "Rijksmuseum Vincent van Gogh"
+  ],
+  "extract_landmarks_2083029836": [
+   "AHM",
+   "Amsterdams Historisch Museum"
+  ],
+  "extract_landmarks_2115483451": [
+   "Cavia"
+  ],
+  "extract_landmarks_2127899711": [
+   "AUC"
+  ],
+  "extract_landmarks_239672595": [
+   "Bibliotheek Reigersbos"
+  ],
+  "extract_landmarks_239964759": [
+   "Nieuwe Kerk"
+  ],
+  "extract_landmarks_240585875": [
+   "Schreierstoren"
+  ],
+  "extract_landmarks_247891283": [
+   "De gevallen hoornblazer"
+  ],
+  "extract_landmarks_25099441": [
+   "Tesjoengat Israël"
+  ],
+  "extract_landmarks_25101431": [
+   "Rembrandthuis"
+  ],
+  "extract_landmarks_251933681": [
+   "Thorbecke"
+  ],
+  "extract_landmarks_273619808": [
+   "Joods Museum"
+  ],
+  "extract_landmarks_301593654": [
+   "Pijpenkabinet"
+  ],
+  "extract_landmarks_305692154": [
+   "Tot Zover",
+   "Nederlands Uitvaart Museum"
+  ],
+  "extract_landmarks_306477447": [
+   "Monument Joods Verzet 1940-'45"
+  ],
+  "extract_landmarks_322904136": [
+   "Monument van besef"
+  ],
+  "extract_landmarks_329419304": [
+   "OLV van Lourdeskerk"
+  ],
+  "extract_landmarks_342809743": [
+   "Koninklijk Paleis",
+   "Paleis op de Dam",
+   "Stadhuis"
+  ],
+  "extract_landmarks_35124042": [
+   "Oudezijds Kapel"
+  ],
+  "extract_landmarks_363043796": [
+   "Schaduwkade"
+  ],
+  "extract_landmarks_366321397": [
+   "Coenen-Lydia"
+  ],
+  "extract_landmarks_366386558": [
+   "Portiershuisje"
+  ],
+  "extract_landmarks_377151898": [
+   "Ikeda Centrum voor Vriendschap en Vrede",
+   "Lucaskerk",
+   "Sint Lucasparochie"
+  ],
+  "extract_landmarks_38461414": [
+   "Stadsarchief Amsterdam",
+   "Gemeentearchief Amsterdam"
+  ],
+  "extract_landmarks_417591223": [
+   "Museum voor Martelwerktuigen"
+  ],
+  "extract_landmarks_423720848": [
+   "Fort Uitermeer"
+  ],
+  "extract_landmarks_435355441": [
+   "Verzetsmuseum",
+   "Verzetsmuseum Amsterdam"
+  ],
+  "extract_landmarks_452804039": [
+   "Uilenburgersjoel"
+  ],
+  "extract_landmarks_455176175": [
+   "Amsterdamsche Mixed Hockey Club Westerpark",
+   "Westerpark"
+  ],
+  "extract_landmarks_498862002": [
+   "Willemspoort"
+  ],
+  "extract_landmarks_512243549": [
+   "Rijksmuseum Amsterdam"
+  ],
+  "extract_landmarks_548900700": [
+   "Kerkcentrum De Nieuwe Stad"
+  ],
+  "extract_landmarks_563908011": [
+   "Nieuwe Remonstrantse Kerk"
+  ],
+  "extract_landmarks_564717297": [
+   "Tramremise Tollensstraat"
+  ],
+  "extract_landmarks_56521997": [
+   "Waalse kerk"
+  ],
+  "extract_landmarks_600078703": [
+   "Universiteit van Amsterdam",
+   "UvA"
+  ],
+  "extract_landmarks_614625734": [
+   "Anne Frank Huis"
+  ],
+  "extract_landmarks_625273240": [
+   "De Olijftak"
+  ],
+  "extract_landmarks_626684803": [
+   "Koninklijk Concertgebouw"
+  ],
+  "extract_landmarks_660242980": [
+   "Pianolamuseum"
+  ],
+  "extract_landmarks_673680307": [
+   "Taibah Moskee"
+  ],
+  "extract_landmarks_681957397": [
+   "Filmmuseum",
+   "EYE Filminstituut"
+  ],
+  "extract_landmarks_720777797": [
+   "Nationaal Monument"
+  ],
+  "extract_landmarks_728505227": [
+   "Telefoon van de Wind Hoftuin"
+  ],
+  "extract_landmarks_742782013": [
+   "Internationaal Instituut voor Sociale Geschiedenis",
+   "IISG"
+  ],
+  "extract_landmarks_751632752": [
+   "OBA Oosterdok"
+  ],
+  "extract_landmarks_76787173": [
+   "West-Indisch Pakhuis"
+  ],
+  "extract_landmarks_769225968": [
+   "Our Lord in the Attic"
+  ],
+  "extract_landmarks_771355376": [
+   "Walenpoortje"
+  ],
+  "extract_landmarks_784457716": [
+   "Mozes & Aaron"
+  ],
+  "extract_landmarks_799279783": [
+   "Amsterdam Centraal",
+   "Amsterdam Centraal Station",
+   "Amsterdam Central Station",
+   "Centraal Station"
+  ],
+  "extract_landmarks_800803152": [
+   "Van Heutszmonument"
+  ],
+  "extract_landmarks_801855734": [
+   "Bibliotheek Indische Buurt"
+  ],
+  "extract_landmarks_829880055": [
+   "Fort aan de Ossenmarkt"
+  ],
+  "extract_landmarks_856768624": [
+   "Auschwitzmonument",
+   "Spiegelmonument",
+   "Gebroken Spiegels"
+  ],
+  "extract_landmarks_935527234": [
+   "Kleinste huis van Amsterdam",
+   "Smallest house in Amsterdam"
+  ],
+  "extract_landmarks_941219842": [
+   "Woonbootmuseum"
+  ],
+  "extract_landmarks_945535287": [
+   "Kolenkit"
+  ],
+  "extract_landmarks_961954901": [
+   "Het Scheepvaartmuseum",
+   "'s Land Zeemagazijn"
+  ],
+  "extract_landmarks_968719411": [
+   "ATD",
+   "De Theaterschool"
+  ],
+  "extract_landmarks_973198527": [
+   "Hervormde kerk"
+  ],
+  "extract_landmarks_984169544": [
+   "De La Mar Theater"
+  ]
+ },
+ "wikidata": {}
+}

@@ -131,7 +131,7 @@ export function ringCentroid(ring: ReadonlyArray<readonly [number, number] | rea
 const AREA_KINDS = new Set(['neighbourhood', 'neighborhood', 'quarter', 'suburb', 'district', 'borough', 'island']);
 
 export interface BoundaryRecord { id: number | string; name?: string; kind?: string; geometry?: number[][][][] }
-export interface RoutePoiLike { id: string | number; name?: string; lat: number; lng: number }
+export interface RoutePoiLike { id: string | number; name?: string; lat: number; lng: number; aliases?: readonly string[] }
 /** click-poi-info.json row: [osmId, name, lng, lat, category, description, address, website, …]. */
 export type ClickPoiRowLike = readonly [string, string, number, number, string, string, string, ...unknown[]];
 
@@ -226,7 +226,7 @@ export function placesFromSources(input: {
     if (c) out.push({ id: `area:${b.id}`, name: b.name, lat: c.lat, lng: c.lng, kind: 'area', detail: String(b.kind) });
   }
   for (const poi of input.landmarks ?? []) {
-    if (poi.name) out.push({ id: `lm:${poi.id}`, name: poi.name, lat: poi.lat, lng: poi.lng, kind: 'landmark', detail: 'landmark' });
+    if (poi.name) out.push({ id: `lm:${poi.id}`, name: poi.name, lat: poi.lat, lng: poi.lng, kind: 'landmark', detail: 'landmark', ...(poi.aliases?.length ? { aliases: [...poi.aliases] } : {}) });
   }
   for (const row of input.businesses ?? []) {
     const [osmId, name, lng, lat, , description, address] = row;

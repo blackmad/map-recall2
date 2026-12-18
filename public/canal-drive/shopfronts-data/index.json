@@ -7,7 +7,7 @@
    "kind": "template",
    "name": "Eatery",
    "template": "eatery",
-   "pands": 1327,
+   "pands": 1385,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168525",
     "lng": 4.894931,
@@ -19,27 +19,11 @@
    "drawn": true
   },
   {
-   "id": "famGoods",
-   "kind": "template",
-   "name": "Fam goods",
-   "template": "famGoods",
-   "pands": 940,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012571560",
-    "lng": 4.896067,
-    "lat": 52.370401
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-famGoods.webp",
-   "drawn": true
-  },
-  {
    "id": "boutique",
    "kind": "template",
    "name": "Boutique",
    "template": "boutique",
-   "pands": 690,
+   "pands": 801,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012171240",
     "lng": 4.896089,
@@ -55,7 +39,7 @@
    "kind": "template",
    "name": "Brown cafe",
    "template": "brownBar",
-   "pands": 656,
+   "pands": 669,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168379",
     "lng": 4.893854,
@@ -71,7 +55,7 @@
    "kind": "template",
    "name": "Coffee bar",
    "template": "coffeeBar",
-   "pands": 500,
+   "pands": 522,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012180220",
     "lng": 4.894724,
@@ -87,7 +71,7 @@
    "kind": "template",
    "name": "Hairdresser",
    "template": "hairdresser",
-   "pands": 400,
+   "pands": 438,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012179959",
     "lng": 4.895117,
@@ -103,7 +87,7 @@
    "kind": "template",
    "name": "Office",
    "template": "office",
-   "pands": 326,
+   "pands": 377,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012179861",
     "lng": 4.894711,
@@ -119,7 +103,7 @@
    "kind": "template",
    "name": "Beauty salon",
    "template": "beautySalon",
-   "pands": 290,
+   "pands": 368,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012179854",
     "lng": 4.895288,
@@ -135,7 +119,7 @@
    "kind": "template",
    "name": "Hotel",
    "template": "hotel",
-   "pands": 261,
+   "pands": 273,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012169338",
     "lng": 4.897318,
@@ -151,7 +135,7 @@
    "kind": "template",
    "name": "Bike",
    "template": "bike",
-   "pands": 240,
+   "pands": 255,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168375",
     "lng": 4.892804,
@@ -167,7 +151,7 @@
    "kind": "template",
    "name": "Takeaway",
    "template": "takeaway",
-   "pands": 214,
+   "pands": 220,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012175270",
     "lng": 4.892717,
@@ -183,7 +167,7 @@
    "kind": "template",
    "name": "Bakery",
    "template": "bakery",
-   "pands": 195,
+   "pands": 207,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012175265",
     "lng": 4.892976,
@@ -199,7 +183,7 @@
    "kind": "template",
    "name": "Souvenir",
    "template": "souvenir",
-   "pands": 180,
+   "pands": 200,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012177871",
     "lng": 4.896526,
@@ -215,7 +199,7 @@
    "kind": "template",
    "name": "Minimarket",
    "template": "minimarket",
-   "pands": 172,
+   "pands": 192,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012177869",
     "lng": 4.896226,
@@ -231,7 +215,7 @@
    "kind": "template",
    "name": "Pizzeria",
    "template": "pizzeria",
-   "pands": 171,
+   "pands": 174,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168196",
     "lng": 4.891653,
@@ -240,6 +224,22 @@
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-pizzeria.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-pizzeria.webp",
+   "drawn": true
+  },
+  {
+   "id": "dentalClinic",
+   "kind": "template",
+   "name": "Dental clinic",
+   "template": "dentalClinic",
+   "pands": 157,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012571528",
+    "lng": 4.894359,
+    "lat": 52.367827
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-dentalClinic.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-dentalClinic.webp",
    "drawn": true
   },
   {
@@ -259,19 +259,19 @@
    "drawn": true
   },
   {
-   "id": "dentalClinic",
+   "id": "gallery",
    "kind": "template",
-   "name": "Dental clinic",
-   "template": "dentalClinic",
-   "pands": 145,
+   "name": "Gallery",
+   "template": "gallery",
+   "pands": 147,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012571528",
-    "lng": 4.894359,
-    "lat": 52.367827
+    "pand": "NL.IMBAG.Pand.0363100012177859",
+    "lng": 4.896518,
+    "lat": 52.370018
    },
    "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-dentalClinic.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-dentalClinic.webp",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-gallery.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-gallery.webp",
    "drawn": true
   },
   {
@@ -291,6 +291,22 @@
    "drawn": true
   },
   {
+   "id": "asian",
+   "kind": "template",
+   "name": "Asian",
+   "template": "asian",
+   "pands": 139,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012178753",
+    "lng": 4.896175,
+    "lat": 52.371682
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-asian.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-asian.webp",
+   "drawn": true
+  },
+  {
    "id": "famHoreca",
    "kind": "template",
    "name": "Fam horeca",
@@ -307,11 +323,27 @@
    "drawn": true
   },
   {
+   "id": "furnishing",
+   "kind": "template",
+   "name": "Furnishing",
+   "template": "furnishing",
+   "pands": 139,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012171174",
+    "lng": 4.895987,
+    "lat": 52.370258
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-furnishing.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-furnishing.webp",
+   "drawn": true
+  },
+  {
    "id": "doner",
    "kind": "template",
    "name": "Doner",
    "template": "doner",
-   "pands": 133,
+   "pands": 135,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012178452",
     "lng": 4.897897,
@@ -340,63 +372,15 @@
    "drawn": true
   },
   {
-   "id": "asian",
-   "kind": "template",
-   "name": "Asian",
-   "template": "asian",
-   "pands": 129,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012178753",
-    "lng": 4.896175,
-    "lat": 52.371682
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-asian.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-asian.webp",
-   "drawn": true
-  },
-  {
-   "id": "furnishing",
-   "kind": "template",
-   "name": "Furnishing",
-   "template": "furnishing",
-   "pands": 129,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012171174",
-    "lng": 4.895987,
-    "lat": 52.370258
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-furnishing.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-furnishing.webp",
-   "drawn": true
-  },
-  {
-   "id": "gallery",
-   "kind": "template",
-   "name": "Gallery",
-   "template": "gallery",
-   "pands": 129,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012177859",
-    "lng": 4.896518,
-    "lat": 52.370018
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-gallery.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-gallery.webp",
-   "drawn": true
-  },
-  {
    "id": "garage",
    "kind": "template",
    "name": "Garage",
    "template": "garage",
-   "pands": 121,
+   "pands": 127,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012176395",
-    "lng": 4.886593,
-    "lat": 52.366182
+    "pand": "NL.IMBAG.Pand.0363100012175684",
+    "lng": 4.889288,
+    "lat": 52.370625
    },
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-garage.webp",
@@ -404,11 +388,27 @@
    "drawn": true
   },
   {
+   "id": "jeweller",
+   "kind": "template",
+   "name": "Jeweller",
+   "template": "jeweller",
+   "pands": 123,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012179478",
+    "lng": 4.893496,
+    "lat": 52.369326
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-jeweller.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-jeweller.webp",
+   "drawn": true
+  },
+  {
    "id": "toko",
    "kind": "template",
    "name": "Toko",
    "template": "toko",
-   "pands": 114,
+   "pands": 119,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012182850",
     "lng": 4.89946,
@@ -424,7 +424,7 @@
    "kind": "template",
    "name": "Fitness",
    "template": "fitness",
-   "pands": 111,
+   "pands": 113,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012251237",
     "lng": 4.901359,
@@ -436,19 +436,19 @@
    "drawn": true
   },
   {
-   "id": "jeweller",
+   "id": "florist",
    "kind": "template",
-   "name": "Jeweller",
-   "template": "jeweller",
-   "pands": 103,
+   "name": "Florist",
+   "template": "florist",
+   "pands": 109,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012178830",
-    "lng": 4.896564,
-    "lat": 52.371558
+    "pand": "NL.IMBAG.Pand.0363100012178836",
+    "lng": 4.896926,
+    "lat": 52.37154
    },
    "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-jeweller.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-jeweller.webp",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-florist.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-florist.webp",
    "drawn": true
   },
   {
@@ -456,15 +456,31 @@
    "kind": "template",
    "name": "Japanese",
    "template": "japanese",
-   "pands": 96,
+   "pands": 103,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012253949",
-    "lng": 4.889199,
-    "lat": 52.370071
+    "pand": "NL.IMBAG.Pand.0363100012180035",
+    "lng": 4.895122,
+    "lat": 52.372046
    },
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-japanese.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-japanese.webp",
+   "drawn": true
+  },
+  {
+   "id": "homeShop",
+   "kind": "template",
+   "name": "Home shop",
+   "template": "homeShop",
+   "pands": 102,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012168057",
+    "lng": 4.891968,
+    "lat": 52.368558
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-homeShop.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-homeShop.webp",
    "drawn": true
   },
   {
@@ -484,43 +500,11 @@
    "drawn": true
   },
   {
-   "id": "florist",
-   "kind": "template",
-   "name": "Florist",
-   "template": "florist",
-   "pands": 86,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012175732",
-    "lng": 4.890902,
-    "lat": 52.368894
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-florist.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-florist.webp",
-   "drawn": true
-  },
-  {
-   "id": "homeShop",
-   "kind": "template",
-   "name": "Home shop",
-   "template": "homeShop",
-   "pands": 80,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012168057",
-    "lng": 4.891968,
-    "lat": 52.368558
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-homeShop.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-homeShop.webp",
-   "drawn": true
-  },
-  {
    "id": "laundry",
    "kind": "template",
    "name": "Laundry",
    "template": "laundry",
-   "pands": 78,
+   "pands": 88,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012176057",
     "lng": 4.890958,
@@ -532,11 +516,59 @@
    "drawn": true
   },
   {
+   "id": "hardware",
+   "kind": "template",
+   "name": "Hardware",
+   "template": "hardware",
+   "pands": 82,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012177943",
+    "lng": 4.89914,
+    "lat": 52.373421
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-hardware.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-hardware.webp",
+   "drawn": true
+  },
+  {
+   "id": "practice",
+   "kind": "template",
+   "name": "Practice",
+   "template": "practice",
+   "pands": 82,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012168476",
+    "lng": 4.891391,
+    "lat": 52.366722
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-practice.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-practice.webp",
+   "drawn": true
+  },
+  {
+   "id": "apotheek",
+   "kind": "template",
+   "name": "Apotheek",
+   "template": "apotheek",
+   "pands": 77,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012179176",
+    "lng": 4.894084,
+    "lat": 52.372371
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-apotheek.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-apotheek.webp",
+   "drawn": true
+  },
+  {
    "id": "butcher",
    "kind": "template",
    "name": "Butcher",
    "template": "butcher",
-   "pands": 74,
+   "pands": 75,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012170936",
     "lng": 4.900353,
@@ -552,7 +584,7 @@
    "kind": "template",
    "name": "Deli",
    "template": "deli",
-   "pands": 72,
+   "pands": 75,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012171252",
     "lng": 4.89769,
@@ -564,27 +596,11 @@
    "drawn": true
   },
   {
-   "id": "apotheek",
-   "kind": "template",
-   "name": "Apotheek",
-   "template": "apotheek",
-   "pands": 71,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012179176",
-    "lng": 4.894084,
-    "lat": 52.372371
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-apotheek.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-apotheek.webp",
-   "drawn": true
-  },
-  {
    "id": "steakhouse",
    "kind": "template",
    "name": "Steakhouse",
    "template": "steakhouse",
-   "pands": 71,
+   "pands": 75,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012178826",
     "lng": 4.896611,
@@ -600,7 +616,7 @@
    "kind": "template",
    "name": "Books",
    "template": "books",
-   "pands": 70,
+   "pands": 74,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012177878",
     "lng": 4.897468,
@@ -612,35 +628,19 @@
    "drawn": true
   },
   {
-   "id": "practice",
+   "id": "tailor",
    "kind": "template",
-   "name": "Practice",
-   "template": "practice",
-   "pands": 69,
+   "name": "Tailor",
+   "template": "tailor",
+   "pands": 74,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012178002",
-    "lng": 4.900381,
-    "lat": 52.374298
+    "pand": "NL.IMBAG.Pand.0363100012179024",
+    "lng": 4.896846,
+    "lat": 52.373697
    },
    "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-practice.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-practice.webp",
-   "drawn": true
-  },
-  {
-   "id": "snackbar",
-   "kind": "template",
-   "name": "Snackbar",
-   "template": "snackbar",
-   "pands": 65,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012179178",
-    "lng": 4.894353,
-    "lat": 52.372295
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-snackbar.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-snackbar.webp",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-tailor.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-tailor.webp",
    "drawn": true
   },
   {
@@ -648,7 +648,7 @@
    "kind": "template",
    "name": "Wine shop",
    "template": "wineShop",
-   "pands": 65,
+   "pands": 72,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012175305",
     "lng": 4.892395,
@@ -660,27 +660,11 @@
    "drawn": true
   },
   {
-   "id": "electronics",
-   "kind": "template",
-   "name": "Electronics",
-   "template": "electronics",
-   "pands": 57,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012167507",
-    "lng": 4.891674,
-    "lat": 52.367885
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-electronics.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-electronics.webp",
-   "drawn": true
-  },
-  {
    "id": "tobacco",
    "kind": "template",
    "name": "Tobacco",
    "template": "tobacco",
-   "pands": 55,
+   "pands": 69,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012180384",
     "lng": 4.895799,
@@ -692,11 +676,75 @@
    "drawn": true
   },
   {
+   "id": "electronics",
+   "kind": "template",
+   "name": "Electronics",
+   "template": "electronics",
+   "pands": 66,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012167507",
+    "lng": 4.891674,
+    "lat": 52.367885
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-electronics.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-electronics.webp",
+   "drawn": true
+  },
+  {
+   "id": "snackbar",
+   "kind": "template",
+   "name": "Snackbar",
+   "template": "snackbar",
+   "pands": 66,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012179178",
+    "lng": 4.894353,
+    "lat": 52.372295
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-snackbar.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-snackbar.webp",
+   "drawn": true
+  },
+  {
+   "id": "tattoo",
+   "kind": "template",
+   "name": "Tattoo",
+   "template": "tattoo",
+   "pands": 60,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012175347",
+    "lng": 4.892398,
+    "lat": 52.371786
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-tattoo.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-tattoo.webp",
+   "drawn": true
+  },
+  {
+   "id": "copyShop",
+   "kind": "template",
+   "name": "Copy shop",
+   "template": "copyShop",
+   "pands": 55,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012178663",
+    "lng": 4.896611,
+    "lat": 52.371416
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-copyShop.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-copyShop.webp",
+   "drawn": true
+  },
+  {
    "id": "indian",
    "kind": "template",
    "name": "Indian",
    "template": "indian",
-   "pands": 54,
+   "pands": 55,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012180212",
     "lng": 4.895341,
@@ -708,27 +756,11 @@
    "drawn": true
   },
   {
-   "id": "hardware",
-   "kind": "template",
-   "name": "Hardware",
-   "template": "hardware",
-   "pands": 51,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012178703",
-    "lng": 4.898325,
-    "lat": 52.362904
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-hardware.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-hardware.webp",
-   "drawn": true
-  },
-  {
    "id": "opticien",
    "kind": "template",
    "name": "Opticien",
    "template": "opticien",
-   "pands": 49,
+   "pands": 55,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012168382",
     "lng": 4.893384,
@@ -740,19 +772,19 @@
    "drawn": true
   },
   {
-   "id": "tattoo",
+   "id": "drugstore",
    "kind": "template",
-   "name": "Tattoo",
-   "template": "tattoo",
-   "pands": 49,
+   "name": "Drugstore",
+   "template": "drugstore",
+   "pands": 51,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012175347",
-    "lng": 4.892398,
-    "lat": 52.371786
+    "pand": "NL.IMBAG.Pand.0363100012178374",
+    "lng": 4.898115,
+    "lat": 52.368165
    },
    "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-tattoo.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-tattoo.webp",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-drugstore.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-drugstore.webp",
    "drawn": true
   },
   {
@@ -772,79 +804,15 @@
    "drawn": true
   },
   {
-   "id": "tailor",
-   "kind": "template",
-   "name": "Tailor",
-   "template": "tailor",
-   "pands": 47,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012179024",
-    "lng": 4.896846,
-    "lat": 52.373697
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-tailor.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-tailor.webp",
-   "drawn": true
-  },
-  {
-   "id": "drugstore",
-   "kind": "template",
-   "name": "Drugstore",
-   "template": "drugstore",
-   "pands": 43,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012178374",
-    "lng": 4.898115,
-    "lat": 52.368165
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-drugstore.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-drugstore.webp",
-   "drawn": true
-  },
-  {
-   "id": "phone",
-   "kind": "template",
-   "name": "Phone",
-   "template": "phone",
-   "pands": 42,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012253748",
-    "lng": 4.891847,
-    "lat": 52.371153
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-phone.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-phone.webp",
-   "drawn": true
-  },
-  {
-   "id": "estateAgent",
-   "kind": "template",
-   "name": "Estate agent",
-   "template": "estateAgent",
-   "pands": 41,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012176219",
-    "lng": 4.890893,
-    "lat": 52.372417
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-estateAgent.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-estateAgent.webp",
-   "drawn": true
-  },
-  {
    "id": "secondHand",
    "kind": "template",
    "name": "Second hand",
    "template": "secondHand",
-   "pands": 41,
+   "pands": 48,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012182516",
-    "lng": 4.902751,
-    "lat": 52.368336
+    "pand": "NL.IMBAG.Pand.0363100012171791",
+    "lng": 4.897773,
+    "lat": 52.372157
    },
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-secondHand.webp",
@@ -856,7 +824,7 @@
    "kind": "template",
    "name": "Sports shop",
    "template": "sportsShop",
-   "pands": 41,
+   "pands": 48,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012167911",
     "lng": 4.894493,
@@ -868,11 +836,59 @@
    "drawn": true
   },
   {
+   "id": "travelAgency",
+   "kind": "template",
+   "name": "Travel agency",
+   "template": "travelAgency",
+   "pands": 48,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012165124",
+    "lng": 4.892506,
+    "lat": 52.371155
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-travelAgency.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-travelAgency.webp",
+   "drawn": true
+  },
+  {
+   "id": "estateAgent",
+   "kind": "template",
+   "name": "Estate agent",
+   "template": "estateAgent",
+   "pands": 47,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012571560",
+    "lng": 4.896067,
+    "lat": 52.370401
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-estateAgent.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-estateAgent.webp",
+   "drawn": true
+  },
+  {
+   "id": "phone",
+   "kind": "template",
+   "name": "Phone",
+   "template": "phone",
+   "pands": 46,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012253748",
+    "lng": 4.891847,
+    "lat": 52.371153
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-phone.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-phone.webp",
+   "drawn": true
+  },
+  {
    "id": "recordShop",
    "kind": "template",
    "name": "Record shop",
    "template": "recordShop",
-   "pands": 40,
+   "pands": 43,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012178378",
     "lng": 4.897518,
@@ -901,35 +917,19 @@
    "drawn": true
   },
   {
-   "id": "travelAgency",
+   "id": "stationery",
    "kind": "template",
-   "name": "Travel agency",
-   "template": "travelAgency",
-   "pands": 37,
+   "name": "Stationery",
+   "template": "stationery",
+   "pands": 39,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012165124",
-    "lng": 4.892506,
-    "lat": 52.371155
+    "pand": "NL.IMBAG.Pand.0363100012168378",
+    "lng": 4.89317,
+    "lat": 52.369372
    },
    "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-travelAgency.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-travelAgency.webp",
-   "drawn": true
-  },
-  {
-   "id": "cocktailBar",
-   "kind": "template",
-   "name": "Cocktail bar",
-   "template": "cocktailBar",
-   "pands": 36,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012180197",
-    "lng": 4.895105,
-    "lat": 52.369215
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-cocktailBar.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-cocktailBar.webp",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-stationery.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-stationery.webp",
    "drawn": true
   },
   {
@@ -937,7 +937,7 @@
    "kind": "template",
    "name": "Nuts",
    "template": "nuts",
-   "pands": 36,
+   "pands": 38,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012175276",
     "lng": 4.892325,
@@ -949,19 +949,83 @@
    "drawn": true
   },
   {
-   "id": "copyShop",
+   "id": "cocktailBar",
    "kind": "template",
-   "name": "Copy shop",
-   "template": "copyShop",
-   "pands": 35,
+   "name": "Cocktail bar",
+   "template": "cocktailBar",
+   "pands": 37,
    "example": {
-    "pand": "w747924623",
-    "lng": 4.892388,
-    "lat": 52.374074
+    "pand": "NL.IMBAG.Pand.0363100012180197",
+    "lng": 4.895105,
+    "lat": 52.369215
    },
    "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-copyShop.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-copyShop.webp",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-cocktailBar.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-cocktailBar.webp",
+   "drawn": true
+  },
+  {
+   "id": "gelato",
+   "kind": "template",
+   "name": "Gelato",
+   "template": "gelato",
+   "pands": 37,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012178833",
+    "lng": 4.896467,
+    "lat": 52.371724
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-gelato.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-gelato.webp",
+   "drawn": true
+  },
+  {
+   "id": "fishmonger",
+   "kind": "template",
+   "name": "Fishmonger",
+   "template": "fishmonger",
+   "pands": 36,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012182778",
+    "lng": 4.899935,
+    "lat": 52.37182
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-fishmonger.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-fishmonger.webp",
+   "drawn": true
+  },
+  {
+   "id": "smartshop",
+   "kind": "template",
+   "name": "Smartshop",
+   "template": "smartshop",
+   "pands": 36,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012180145",
+    "lng": 4.895339,
+    "lat": 52.371762
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-smartshop.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-smartshop.webp",
+   "drawn": true
+  },
+  {
+   "id": "toyShop",
+   "kind": "template",
+   "name": "Toy shop",
+   "template": "toyShop",
+   "pands": 36,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012175959",
+    "lng": 4.890869,
+    "lat": 52.370602
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-toyShop.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-toyShop.webp",
    "drawn": true
   },
   {
@@ -979,38 +1043,6 @@
    "logoSource": "https://commons.wikimedia.org/wiki/File:Etos_logo.svg",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-etos.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-etos.webp",
-   "drawn": true
-  },
-  {
-   "id": "fishmonger",
-   "kind": "template",
-   "name": "Fishmonger",
-   "template": "fishmonger",
-   "pands": 35,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012182778",
-    "lng": 4.899935,
-    "lat": 52.37182
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-fishmonger.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-fishmonger.webp",
-   "drawn": true
-  },
-  {
-   "id": "gelato",
-   "kind": "template",
-   "name": "Gelato",
-   "template": "gelato",
-   "pands": 34,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012178833",
-    "lng": 4.896467,
-    "lat": 52.371724
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-gelato.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-gelato.webp",
    "drawn": true
   },
   {
@@ -1066,7 +1098,7 @@
    "kind": "template",
    "name": "Erotic",
    "template": "erotic",
-   "pands": 28,
+   "pands": 29,
    "example": {
     "pand": "NL.IMBAG.Pand.0363100012178824",
     "lng": 4.896415,
@@ -1075,6 +1107,22 @@
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-erotic.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-erotic.webp",
+   "drawn": true
+  },
+  {
+   "id": "petShop",
+   "kind": "template",
+   "name": "Pet shop",
+   "template": "petShop",
+   "pands": 27,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012171990",
+    "lng": 4.902563,
+    "lat": 52.3684
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-petShop.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-petShop.webp",
    "drawn": true
   },
   {
@@ -1111,19 +1159,19 @@
    "drawn": true
   },
   {
-   "id": "toyShop",
+   "id": "cheese",
    "kind": "template",
-   "name": "Toy shop",
-   "template": "toyShop",
-   "pands": 25,
+   "name": "Cheese",
+   "template": "cheese",
+   "pands": 24,
    "example": {
-    "pand": "NL.IMBAG.Pand.0363100012168003",
-    "lng": 4.891731,
-    "lat": 52.367876
+    "pand": "NL.IMBAG.Pand.0363100012175464",
+    "lng": 4.891287,
+    "lat": 52.369703
    },
    "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-toyShop.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-toyShop.webp",
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-cheese.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-cheese.webp",
    "drawn": true
   },
   {
@@ -1144,22 +1192,6 @@
    "drawn": true
   },
   {
-   "id": "petShop",
-   "kind": "template",
-   "name": "Pet shop",
-   "template": "petShop",
-   "pands": 24,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012171990",
-    "lng": 4.902563,
-    "lat": 52.3684
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-petShop.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-petShop.webp",
-   "drawn": true
-  },
-  {
    "id": "mcdonalds",
    "kind": "chain",
    "name": "McDonald's",
@@ -1174,38 +1206,6 @@
    "logoSource": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-mcdonalds.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-mcdonalds.webp",
-   "drawn": true
-  },
-  {
-   "id": "smartshop",
-   "kind": "template",
-   "name": "Smartshop",
-   "template": "smartshop",
-   "pands": 21,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012180145",
-    "lng": 4.895339,
-    "lat": 52.371762
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-smartshop.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-smartshop.webp",
-   "drawn": true
-  },
-  {
-   "id": "cheese",
-   "kind": "template",
-   "name": "Cheese",
-   "template": "cheese",
-   "pands": 20,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012175464",
-    "lng": 4.891287,
-    "lat": 52.369703
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-cheese.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-cheese.webp",
    "drawn": true
   },
   {
@@ -1225,6 +1225,22 @@
    "drawn": true
   },
   {
+   "id": "veterinary",
+   "kind": "template",
+   "name": "Veterinary",
+   "template": "veterinary",
+   "pands": 20,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012175062",
+    "lng": 4.889392,
+    "lat": 52.360018
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-veterinary.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-veterinary.webp",
+   "drawn": true
+  },
+  {
    "id": "queerBar",
    "kind": "template",
    "name": "Queer bar",
@@ -1238,38 +1254,6 @@
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-queerBar.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-queerBar.webp",
-   "drawn": true
-  },
-  {
-   "id": "stationery",
-   "kind": "template",
-   "name": "Stationery",
-   "template": "stationery",
-   "pands": 19,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012168378",
-    "lng": 4.89317,
-    "lat": 52.369372
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-stationery.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-stationery.webp",
-   "drawn": true
-  },
-  {
-   "id": "veterinary",
-   "kind": "template",
-   "name": "Veterinary",
-   "template": "veterinary",
-   "pands": 19,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012175062",
-    "lng": 4.889392,
-    "lat": 52.360018
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-veterinary.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-veterinary.webp",
    "drawn": true
   },
   {
@@ -1406,6 +1390,22 @@
    "drawn": true
   },
   {
+   "id": "chocolatier",
+   "kind": "template",
+   "name": "Chocolatier",
+   "template": "chocolatier",
+   "pands": 14,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012178191",
+    "lng": 4.898395,
+    "lat": 52.36823
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-chocolatier.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-chocolatier.webp",
+   "drawn": true
+  },
+  {
    "id": "ijscuypje",
    "kind": "chain",
    "name": "IJscuypje",
@@ -1474,6 +1474,22 @@
    "drawn": true
   },
   {
+   "id": "famGoods",
+   "kind": "template",
+   "name": "Shop, trade unknown",
+   "template": "famGoods",
+   "pands": 12,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012236047",
+    "lng": 4.892137,
+    "lat": 52.355404
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-famGoods.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-famGoods.webp",
+   "drawn": true
+  },
+  {
    "id": "action",
    "kind": "chain",
    "name": "Action",
@@ -1508,22 +1524,6 @@
    "drawn": true
   },
   {
-   "id": "chocolatier",
-   "kind": "template",
-   "name": "Chocolatier",
-   "template": "chocolatier",
-   "pands": 11,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012178191",
-    "lng": 4.898395,
-    "lat": 52.36823
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-chocolatier.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-chocolatier.webp",
-   "drawn": true
-  },
-  {
    "id": "het-zwarte-fietsenplan",
    "kind": "chain",
    "name": "Het Zwarte Fietsenplan",
@@ -1538,6 +1538,22 @@
    "logoSource": "https://www.hetzwartefietsenplan.nl/",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-het-zwarte-fietsenplan.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-het-zwarte-fietsenplan.webp",
+   "drawn": true
+  },
+  {
+   "id": "kidsClothes",
+   "kind": "template",
+   "name": "Kids clothes",
+   "template": "kidsClothes",
+   "pands": 11,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012172413",
+    "lng": 4.885577,
+    "lat": 52.368784
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-kidsClothes.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-kidsClothes.webp",
    "drawn": true
   },
   {
@@ -1609,6 +1625,22 @@
    "drawn": true
   },
   {
+   "id": "appliance",
+   "kind": "template",
+   "name": "Appliance",
+   "template": "appliance",
+   "pands": 9,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012233514",
+    "lng": 4.871001,
+    "lat": 52.369348
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-appliance.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-appliance.webp",
+   "drawn": true
+  },
+  {
    "id": "de-pizzabakkers",
    "kind": "chain",
    "name": "De Pizzabakkers",
@@ -1626,6 +1658,22 @@
    "drawn": true
   },
   {
+   "id": "exchange",
+   "kind": "template",
+   "name": "Exchange",
+   "template": "exchange",
+   "pands": 9,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012253914",
+    "lng": 4.893446,
+    "lat": 52.373612
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-exchange.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-exchange.webp",
+   "drawn": true
+  },
+  {
    "id": "holland-and-barrett",
    "kind": "chain",
    "name": "Holland & Barrett",
@@ -1640,6 +1688,22 @@
    "logoSource": "https://en.wikipedia.org/wiki/File:Holland_%26_Barrett_logo.svg",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-holland-and-barrett.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-holland-and-barrett.webp",
+   "drawn": true
+  },
+  {
+   "id": "locksmith",
+   "kind": "template",
+   "name": "Locksmith",
+   "template": "locksmith",
+   "pands": 9,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012171414",
+    "lng": 4.899647,
+    "lat": 52.365231
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-locksmith.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-locksmith.webp",
    "drawn": true
   },
   {
@@ -1724,22 +1788,6 @@
    "logoSource": "https://commons.wikimedia.org/wiki/File:Logo_of_Ekoplaza.svg",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-ekoplaza.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-ekoplaza.webp",
-   "drawn": true
-  },
-  {
-   "id": "locksmith",
-   "kind": "template",
-   "name": "Locksmith",
-   "template": "locksmith",
-   "pands": 8,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012171414",
-    "lng": 4.899647,
-    "lat": 52.365231
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-locksmith.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-locksmith.webp",
    "drawn": true
   },
   {
@@ -1856,6 +1904,22 @@
    "logoSource": "https://www.wakuli.com/",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-wakuli.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-wakuli.webp",
+   "drawn": true
+  },
+  {
+   "id": "yoga",
+   "kind": "template",
+   "name": "Yoga",
+   "template": "yoga",
+   "pands": 8,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012168199",
+    "lng": 4.891023,
+    "lat": 52.369404
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-yoga.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-yoga.webp",
    "drawn": true
   },
   {
@@ -2343,6 +2407,22 @@
    "drawn": true
   },
   {
+   "id": "vape",
+   "kind": "template",
+   "name": "Vape",
+   "template": "vape",
+   "pands": 5,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012178755",
+    "lng": 4.896336,
+    "lat": 52.371623
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-vape.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-vape.webp",
+   "drawn": true
+  },
+  {
    "id": "alexanderhoeve",
    "kind": "chain",
    "name": "Alexanderhoeve",
@@ -2373,6 +2453,22 @@
    "brandAccepted": false,
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-amsterdam-cheese-company.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-amsterdam-cheese-company.webp",
+   "drawn": true
+  },
+  {
+   "id": "bags",
+   "kind": "template",
+   "name": "Bags",
+   "template": "bags",
+   "pands": 4,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012182775",
+    "lng": 4.900353,
+    "lat": 52.371842
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-bags.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-bags.webp",
    "drawn": true
   },
   {
@@ -2488,22 +2584,6 @@
    "logoSource": "https://episode.eu/",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-episode.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-episode.webp",
-   "drawn": true
-  },
-  {
-   "id": "exchange",
-   "kind": "template",
-   "name": "Exchange",
-   "template": "exchange",
-   "pands": 4,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012253914",
-    "lng": 4.893446,
-    "lat": 52.373612
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-exchange.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-exchange.webp",
    "drawn": true
   },
   {
@@ -2874,22 +2954,6 @@
    "drawn": true
   },
   {
-   "id": "appliance",
-   "kind": "template",
-   "name": "Appliance",
-   "template": "appliance",
-   "pands": 3,
-   "example": {
-    "pand": "NL.IMBAG.Pand.0363100012233514",
-    "lng": 4.871001,
-    "lat": 52.369348
-   },
-   "brandAccepted": false,
-   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-appliance.webp",
-   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-appliance.webp",
-   "drawn": true
-  },
-  {
    "id": "bakkerij-kara-firin",
    "kind": "chain",
    "name": "Bakkerij Kara Firin",
@@ -2921,6 +2985,22 @@
    "logoSource": "https://www.beterhoren.nl/",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-beter-horen.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-beter-horen.webp",
+   "drawn": true
+  },
+  {
+   "id": "carpet",
+   "kind": "template",
+   "name": "Carpet",
+   "template": "carpet",
+   "pands": 3,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012162539",
+    "lng": 4.867592,
+    "lat": 52.360897
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-carpet.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-carpet.webp",
    "drawn": true
   },
   {
@@ -3658,6 +3738,22 @@
    "drawn": true
   },
   {
+   "id": "daycare",
+   "kind": "template",
+   "name": "Daycare",
+   "template": "daycare",
+   "pands": 2,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012157767",
+    "lng": 4.876537,
+    "lat": 52.365793
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-daycare.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-daycare.webp",
+   "drawn": true
+  },
+  {
    "id": "de-bakkerszonen",
    "kind": "chain",
    "name": "De Bakkerszonen",
@@ -3775,6 +3871,22 @@
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-halal-fried-chicken.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-halal-fried-chicken.webp",
    "drawn": true
+  },
+  {
+   "id": "heating",
+   "kind": "template",
+   "name": "Heating",
+   "template": "heating",
+   "pands": 2,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012112532",
+    "lng": 4.86532,
+    "lat": 52.383752
+   },
+   "brandAccepted": false,
+   "thumb": null,
+   "thumb3d": null,
+   "drawn": false
   },
   {
    "id": "ici-paris-xl",
@@ -3941,6 +4053,22 @@
    "logoSource": "https://commons.wikimedia.org/wiki/File:Media_Markt_logo.svg",
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-mediamarkt.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-mediamarkt.webp",
+   "drawn": true
+  },
+  {
+   "id": "musicStore",
+   "kind": "template",
+   "name": "Music store",
+   "template": "musicStore",
+   "pands": 2,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012175893",
+    "lng": 4.888922,
+    "lat": 52.361513
+   },
+   "brandAccepted": false,
+   "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/generic-musicStore.webp",
+   "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/generic-musicStore.webp",
    "drawn": true
   },
   {
@@ -4230,6 +4358,22 @@
    "drawn": true
   },
   {
+   "id": "agricultural_supplies",
+   "kind": "template",
+   "name": "Agricultural_supplies",
+   "template": "agricultural_supplies",
+   "pands": 1,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0358100021571650",
+    "lng": 4.800485,
+    "lat": 52.285496
+   },
+   "brandAccepted": false,
+   "thumb": null,
+   "thumb3d": null,
+   "drawn": false
+  },
+  {
    "id": "bake-my-day",
    "kind": "chain",
    "name": "Bake my Day",
@@ -4474,6 +4618,38 @@
    "drawn": true
   },
   {
+   "id": "restaurant_supplies",
+   "kind": "template",
+   "name": "Restaurant_supplies",
+   "template": "restaurant_supplies",
+   "pands": 1,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0437100000000204",
+    "lng": 4.92398,
+    "lat": 52.325984
+   },
+   "brandAccepted": false,
+   "thumb": null,
+   "thumb3d": null,
+   "drawn": false
+  },
+  {
+   "id": "roofing",
+   "kind": "template",
+   "name": "Roofing",
+   "template": "roofing",
+   "pands": 1,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012119649",
+    "lng": 4.866987,
+    "lat": 52.395596
+   },
+   "brandAccepted": false,
+   "thumb": null,
+   "thumb3d": null,
+   "drawn": false
+  },
+  {
    "id": "sanistunter",
    "kind": "chain",
    "name": "Sanistunter",
@@ -4587,6 +4763,22 @@
    "thumb": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/chain-used-products.webp",
    "thumb3d": "https://raw.githubusercontent.com/blackmad/map-recall2-screenshots/main/ui/shopfronts/3d/chain-used-products.webp",
    "drawn": true
+  },
+  {
+   "id": "wood",
+   "kind": "template",
+   "name": "Wood",
+   "template": "wood",
+   "pands": 1,
+   "example": {
+    "pand": "NL.IMBAG.Pand.0363100012156067",
+    "lng": 4.900445,
+    "lat": 52.355585
+   },
+   "brandAccepted": false,
+   "thumb": null,
+   "thumb3d": null,
+   "drawn": false
   },
   {
    "id": "zara",

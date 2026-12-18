@@ -43,3 +43,13 @@ test("retail-bays.json's anchors are its hand-built models' placement anchors (t
     assert.deepEqual(x.anchors?.[id], anchor, id);
   }
 });
+
+// f5772824d shipped the own engine's bundle from before ownWorldView.ts fetched retail-bays.json (merge a86aa7228 kept the
+// integration side's engine.bundle.js), so no pand took its bays and every live bay drew as the model's black void.
+test('the committed engine bundle fetches every decoration extract ownWorldView.ts loads (retail-bays.json among them)', () => {
+  const src = fs.readFileSync(path.join(ROOT, 'src/canalRecall/engine/ownWorldView.ts'), 'utf8');
+  const bundle = fs.readFileSync(path.join(ROOT, 'public/canal-drive/js/engine.bundle.js'), 'utf8');
+  const files = [...src.matchAll(/json\('([\w-]+\.json)'\)/g)].map(m => m[1]);
+  assert.ok(files.includes('retail-bays.json'), 'ownWorldView.ts loads retail-bays.json');
+  for (const f of files) assert.ok(bundle.includes(`"${f}"`) || bundle.includes(`'${f}'`) || bundle.includes(f), `engine.bundle.js lacks ${f}: npm run build:canal-engine`);
+});

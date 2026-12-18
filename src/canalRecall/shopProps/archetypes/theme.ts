@@ -261,7 +261,17 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
     ];
     return bs[vi];
   }
-  if (['furnishing', 'homeShop', 'variety', 'famGoods'].includes(arch)) {
+  // Lane generic-refine-20261218: the trade-less goods front is no furniture shop (no WONEN blade, no showroom tones).
+  if (arch === 'famGoods') {
+    const gs = [
+      { wall: 0xf2efe8, wainscot: 0xd8d2c6, floor: 0x9c8264, floorStyle: 'wood', light: 0xfff0d4, intensity: 2.9, frame: 0x2a2826 },
+      { wall: 0xeae4d8, wainscot: 0x5e6e64, floor: 0x7c6248, floorStyle: 'wood', light: 0xffe8c4, intensity: 2.9, frame: 0x26302a },
+      { wall: 0xf0ece4, wainscot: 0x2e2c2a, floor: 0x8a8278, floorStyle: 'tile', light: 0xf6f6f2, intensity: 2.9, frame: 0x1e1e20 },
+      { wall: 0xe8e4dc, wainscot: 0x8a6c58, floor: 0xa08868, floorStyle: 'herringbone', light: 0xffecc8, intensity: 2.9, frame: 0x32261e },
+    ];
+    return gs[vi];
+  }
+  if (['furnishing', 'homeShop', 'variety'].includes(arch)) {
     const fs = [
       { wall: 0xeee6da, wainscot: 0xd8ccb8, floor: 0x9c7e5e, floorStyle: 'wood', light: 0xffe4b0, intensity: 2.9, frame: 0x262422, awning: ['#3c4a42', '#f4ede2'], blade: { hex: 0x262422, glyph: 'wonen' } },
       { wall: 0xe6dcd0, wainscot: 0xb88c6c, floor: 0x7c5a3e, floorStyle: 'wood', light: 0xffd898, intensity: 2.9, frame: 0x32261e, awning: ['#9c4a2e', '#f6eee2'], blade: { hex: 0x32261e, glyph: 'wonen' } },
