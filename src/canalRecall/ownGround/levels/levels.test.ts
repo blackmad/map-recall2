@@ -15,7 +15,9 @@ test('osm level: bridge ≥ 1, tunnel ≤ −1 whatever the layer; layer orders;
   assert.equal(osmLevel({ tunnel: 'yes', layer: '-2' }).level, -2);
   assert.equal(osmLevel({ tunnel: 'yes', layer: '1' }).level, -1);
   assert.equal(osmLevel({ location: 'underground' }).level, -1);
-  assert.equal(osmLevel({ layer: '1' }).level, 1);
+  assert.equal(osmLevel({ layer: '1' }).level, 0);
+  assert.equal(osmLevel({ layer: '1' }).rank, 1);
+  assert.equal(osmLevel({ bridge: 'yes', layer: '2' }).rank, 2);
   assert.equal(osmLevel({ bridge: 'no', tunnel: 'no' }).level, 0);
   const c = osmLevel({ covered: 'yes' });
   assert.equal(c.level, 0); assert.equal(c.covered, true);
@@ -34,8 +36,11 @@ test('station verdict: a stack agrees with either member; one sign only disagree
   assert.equal(stationVerdict(1, new Set<Sign>([0, 1])), 'agree');
   assert.equal(stationVerdict(0, new Set<Sign>([0, 1])), 'agree');
   assert.equal(stationVerdict(1, new Set<Sign>([0])), 'disagree');
-  assert.equal(stationVerdict(-1, new Set<Sign>([0])), 'disagree');
   assert.equal(stationVerdict(0, new Set<Sign>()), 'silent');
+  // A closed tunnel under a street: BGT has only the street.
+  assert.equal(stationVerdict(-1, new Set<Sign>([0])), 'silent');
+  assert.equal(stationVerdict(-1, new Set<Sign>([1])), 'disagree');
+  assert.equal(stationVerdict(-1, new Set<Sign>([0, -1])), 'agree');
 });
 
 test('surfaces: a deck (dek) is up at any h; piers and abutments say nothing; holes respected', () => {
@@ -80,7 +85,8 @@ test('crossings: by tags; by a BGT raised polygon over a ground one with no brid
   const tagged = way(3, { highway: 'cycleway', bridge: 'yes' }, [[-50, -20], [-50, 20]]);
   const grade = way(4, { highway: 'footway' }, [[80, -60], [80, 60]]);
   const joined = way(5, { highway: 'service' }, [[-100, 0], [-100, 40]]);
-  const cs = findCrossings([street, over, tagged, grade, joined], signs);
+  const layered = way(6, { railway: 'rail', layer: '1' }, [[60, -60], [60, 60]]);
+  const cs = findCrossings([street, over, tagged, grade, joined, layered], signs);
   const byPair = new Map(cs.map(c => [`${c.a}-${c.b}`, c]));
   assert.equal(byPair.get('1-2')?.source, 'bgt');
   assert.equal(byPair.get('1-2')?.upper, 2);
@@ -88,6 +94,8 @@ test('crossings: by tags; by a BGT raised polygon over a ground one with no brid
   assert.equal(byPair.get('1-3')?.upper, 3);
   assert.equal(byPair.has('1-4'), false);
   assert.equal(byPair.has('1-5'), false);
+  // layer=1 with no bridge tag: ranked over the street (OSM's stacking order), though its level is the ground.
+  assert.equal(byPair.get('1-6')?.upper, 6);
   assert.equal(byPair.get('1-2')?.angleDeg, 90);
 });
 
@@ -100,6 +108,7 @@ test('structure kind: rules in order, record first', () => {
   assert.equal(chooseStructure({ ...base, widthAcrossM: 25 }).kind, 'roofed-passage');
   assert.equal(chooseStructure({ ...base, tracks: 4, lowerClass: 'rail' }).kind, 'slab-abutments');
   assert.equal(chooseStructure({ ...base, spanM: 12, embankmentM: 3 }).kind, 'embankment-portal');
+  assert.equal(chooseStructure({ ...base, tracks: 6, spanM: 10, embankmentM: 4.5 }).kind, 'embankment-portal');
   assert.equal(chooseStructure({ ...base, spanM: 12, embankmentM: 1 }).kind, 'slab-abutments');
   assert.equal(chooseStructure({ ...base, spanM: 90 }).kind, 'viaduct-piers');
 });

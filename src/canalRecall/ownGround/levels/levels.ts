@@ -35,8 +35,14 @@ export function wayClass(tags: Readonly<Record<string, string>>): WayClass | nul
 }
 
 export interface OsmLevel {
-  /** Ordinal: < 0 below ground, 0 ground, ≥ 1 above; within a stack, `layer` orders. */
+  /**
+   * Ordinal against the ground: < 0 below (tunnel), 0 on the ground, ≥ 1 above (bridge). Only bridge and tunnel tags
+   * move a way off 0: a bare `layer` is OSM's stacking order at a crossing, not a height (the audit found 1 in 3 of
+   * the "bridge on BGT ground" ways were layer=1 embankments and dikes with no bridge tag, the A10 and the Gooilijn).
+   */
   level: number;
+  /** The order within a stack at a crossing: `level` for bridges and tunnels, else the layer (0 when absent). */
+  rank: number;
   bridge: boolean;
   tunnel: boolean;
   covered: boolean;
@@ -47,15 +53,15 @@ export interface OsmLevel {
 
 /**
  * The way's level from its tags. A bridge is at least 1 and a tunnel (tunnel=*, location=underground) at most −1,
- * whatever its layer says; otherwise `layer` (0 when absent). `covered=yes` keeps the layer's level (a road under a
+ * whatever its layer says (a larger layer lifts a bridge, a smaller one sinks a tunnel); otherwise 0, `layer` ranking it. `covered=yes` keeps the layer's level (a road under a
  * building is on the ground) and is reported, since a covered track or street is the lower member of a stack.
  */
 export function osmLevel(tags: Readonly<Record<string, string>>): OsmLevel {
   const layerRaw = tags.layer !== undefined ? Number(tags.layer) : NaN;
   const layer = Number.isFinite(layerRaw) ? Math.round(layerRaw) : null;
   const bridge = yes(tags.bridge), tunnel = yes(tags.tunnel) || tags.location === 'underground';
-  const level = tunnel ? Math.min(layer ?? -1, -1) : bridge ? Math.max(layer ?? 1, 1) : (layer ?? 0);
-  return { level, bridge, tunnel, covered: yes(tags.covered), layer, structure: tags['bridge:structure'] ?? null };
+  const level = tunnel ? Math.min(layer ?? -1, -1) : bridge ? Math.max(layer ?? 1, 1) : 0;
+  return { level, rank: tunnel || bridge ? level : (layer ?? 0), bridge, tunnel, covered: yes(tags.covered), layer, structure: tags['bridge:structure'] ?? null };
 }
 
 export const signOf = (level: number): Sign => (level > 0 ? 1 : level < 0 ? -1 : 0);
@@ -111,7 +117,11 @@ export type Verdict = 'agree' | 'disagree' | 'silent';
  */
 export function stationVerdict(level: number, signs: ReadonlySet<Sign>): StationVerdict {
   if (!signs.size) return 'silent';
-  return signs.has(signOf(level)) ? 'agree' : 'disagree';
+  if (signs.has(signOf(level))) return 'agree';
+  // BGT maps the top surface: a closed tunnel under a street has no polygon of its own, so a ground surface over a
+  // tunnel way says nothing about it (only its open ramps and troughs carry h < 0).
+  if (level < 0 && !signs.has(1)) return 'silent';
+  return 'disagree';
 }
 
 /** The sampling rule (stated in the audit): stations every STATION_M along the way. */
@@ -286,7 +296,8 @@ export function wayEvidence(points: readonly Vec2[], at: Vec2, signsAt: (p: Vec2
 }
 
 /**
- * Plan crossings between ways. Ways crossing at different OSM levels cross by their tags (`osm`). Ways at the same
+ * Plan crossings between ways. Ways crossing at different OSM ranks (level, or layer off bridges and tunnels) cross by
+ * their tags (`osm`). Ways at the same
  * level cross only where BGT stacks surfaces of two signs at the crossing point (a raised polygon over a ground one,
  * or a ground one over a tunnel); the way whose own line, away from the stack, reads the higher sign is on top
  * (`bgt`; null when neither way has unstacked evidence). Ways meeting at a shared node do not cross.
@@ -294,7 +305,7 @@ export function wayEvidence(points: readonly Vec2[], at: Vec2, signsAt: (p: Vec2
 export function findCrossings(ways: readonly LevelWay[], signsAt: (p: Vec2) => ReadonlySet<Sign>, opts: { cell?: number; near?: (p: Vec2) => boolean } = {}): Crossing[] {
   const cell = opts.cell ?? 40;
   const levels = new Map<number, number>(), byId = new Map<number, LevelWay>();
-  for (const w of ways) { if (!wayClass(w.tags)) continue; levels.set(w.id, osmLevel(w.tags).level); byId.set(w.id, w); }
+  for (const w of ways) { if (!wayClass(w.tags)) continue; levels.set(w.id, osmLevel(w.tags).rank); byId.set(w.id, w); }
   const grid = new Map<number, Seg[]>();
   for (const w of byId.values()) for (let i = 1; i < w.points.length; i++) {
     const a = w.points[i - 1], b = w.points[i];
@@ -379,18 +390,20 @@ export interface StructureInput {
 export interface StructureChoice { kind: StructureKind; rule: string }
 
 /**
- * The structure kind by rule, first match wins: a record's override; `bridge:structure=truss`; a roofed passage on
- * columns over a street (≥ ROOFED_TRACKS tracks or wider than ROOFED_WIDTH_M across it); an embankment portal (span
- * ≤ PORTAL_SPAN_M with ≥ PORTAL_EMBANKMENT_M of embankment either side); a viaduct on piers (span > LONG_SPAN_M); a slab
+ * The structure kind by rule, first match wins: a record's override; `bridge:structure=truss`; an embankment portal
+ * (span ≤ PORTAL_SPAN_M with ≥ PORTAL_EMBANKMENT_M of embankment either side); a roofed passage on columns over a
+ * street (≥ ROOFED_TRACKS tracks or wider than ROOFED_WIDTH_M across it); a viaduct on piers (span > LONG_SPAN_M); a slab
  * on abutments (the default).
  */
 export function chooseStructure(i: StructureInput): StructureChoice {
   if (i.override) return { kind: i.override, rule: 'record' };
   if (i.upperStructures.includes('truss')) return { kind: 'steel-truss', rule: 'bridge:structure=truss' };
+  // The portal goes before the roofed passage (the audit, Solitudolaan: six tracks on a 4.5 m embankment over a 10 m
+  // opening is a portal through the bank, not a hall on columns).
+  if (i.spanM !== null && i.spanM <= PORTAL_SPAN_M && (i.embankmentM ?? -Infinity) >= PORTAL_EMBANKMENT_M) return { kind: 'embankment-portal', rule: `span ${Math.round(i.spanM)} m, embankment ${i.embankmentM!.toFixed(1)} m` };
   const overStreet = i.lowerClass === 'highway' || i.lowerClass === 'path';
   if (overStreet && i.tracks >= ROOFED_TRACKS) return { kind: 'roofed-passage', rule: `${i.tracks} tracks over a street` };
   if (overStreet && (i.widthAcrossM ?? 0) > ROOFED_WIDTH_M) return { kind: 'roofed-passage', rule: `${Math.round(i.widthAcrossM!)} m wide over a street` };
-  if (i.spanM !== null && i.spanM <= PORTAL_SPAN_M && (i.embankmentM ?? -Infinity) >= PORTAL_EMBANKMENT_M) return { kind: 'embankment-portal', rule: `span ${Math.round(i.spanM)} m, embankment ${i.embankmentM!.toFixed(1)} m` };
   if (i.spanM !== null && i.spanM > LONG_SPAN_M) return { kind: 'viaduct-piers', rule: `span ${Math.round(i.spanM)} m` };
   return { kind: 'slab-abutments', rule: 'default' };
 }
