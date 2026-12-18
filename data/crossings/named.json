@@ -12323,7 +12323,8 @@
     "verdict": "corrected"
    },
    "game": {
-    "covered": true
+    "covered": true,
+    "coveredPassages": "covered"
    }
   },
   {

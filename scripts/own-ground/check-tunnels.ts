@@ -18,7 +18,8 @@ import { TUNNEL_SITES, type TunnelSite } from '../../src/canalRecall/ownGround/t
 const ROOT = 'public/data/extracts/amsterdam';
 const args = process.argv.slice(2), only = args.filter(a => !a.startsWith('--'));
 const fetchBytes = async (p: string) => { const b = readFileSync(join(ROOT, p)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
-const flags = { ...(args.includes('--portalEnds=0') ? { portalEnds: false } : {}), ...(args.includes('--rampGaps=0') ? { rampGaps: false } : {}) };
+// The covered passages (crossings.ts game.coveredPassages) draw only with `coveredPassages` (off in the game by default, `?coveredPassages=1`); their pins read them on. `--coveredPassages=0`: the game's default.
+const flags = { ...(args.includes('--portalEnds=0') ? { portalEnds: false } : {}), ...(args.includes('--rampGaps=0') ? { rampGaps: false } : {}), ...(args.includes('--coveredPassages=0') ? {} : { coveredPassages: true }) };
 const store = new GroundStore(fetchBytes, flags);
 await store.init();
 // The wall-band pins build cells as the game draws them, with the roads-v1 surfaces (whose sheets drape at a run end).

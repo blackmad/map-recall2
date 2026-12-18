@@ -137,6 +137,12 @@ export interface CrossingRecord {
      */
     passage?: number[];
     /**
+     * Drawn only with the store's `coveredPassages` (CrossingIndexOptions; the page's `?coveredPassages=1`, default off;
+     * lane covered-passages-20261218 round 3): 'record', the whole record (one this lane added); 'covered', only its
+     * `covered` and `passage` (a record that stood before the lane). Off, the place draws as before the lane.
+     */
+    coveredPassages?: 'record' | 'covered';
+    /**
      * The record's heights.streetsUnder levels stay in the record but are left out of the runtime (runtimeOf): the
      * reason, who holds it and since when (e.g. `david-2026-12-17 level steps`). The street level is then streetUnder
      * alone (none without it). Lane viaduct-draw 2026-12-17: four hand records whose levels drew kerb-height steps
@@ -236,6 +242,7 @@ export function validateRecord(r: CrossingRecord): string[] {
   if (r.game?.levelsHeld !== undefined && (typeof r.game.levelsHeld !== 'string' || !r.game.levelsHeld.trim() || !r.heights.streetsUnder?.length)) e.push(`${r.id}: game.levelsHeld needs a reason and heights.streetsUnder to hold`);
   if (r.game?.covered && (r.kind !== 'road-under' || (r.plan.portals?.length ?? 0) < 2)) e.push(`${r.id}: game.covered needs a road-under record with two portals`);
   if (r.game?.passage && (!r.game.covered || !r.game.passage.length)) e.push(`${r.id}: game.passage needs game.covered and at least one way`);
+  if (r.game?.coveredPassages !== undefined && ((r.game.coveredPassages !== 'record' && r.game.coveredPassages !== 'covered') || !r.game.covered)) e.push(`${r.id}: game.coveredPassages is 'record' or 'covered', on a game.covered record`);
   if (r.review && (r.review.by !== 'auto' || !r.review.checks?.length || !/^\d{4}-\d{2}-\d{2}$/.test(r.review.at))) e.push(`${r.id}: review must be { by: 'auto', checks: [...], at: YYYY-MM-DD }`);
   if (r.review && r.reviewed) e.push(`${r.id}: reviewed by eye and auto at once (drop review)`);
   return e;
@@ -395,8 +402,23 @@ export interface CrossingCutStats { dropped: number; sliced: number; portalsDrop
  * Place the records in the local frame (`project`). Only reviewed records act unless `drafts` (a draft is a guess like
  * the inference it would replace). An empty index changes nothing: `spans` and `cuts` return their input.
  */
-export function crossingIndex(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2, opts: { drafts?: boolean } = {}): CrossingIndex {
-  const placed: Placed[] = records.filter(r => opts.drafts || r.reviewed).map(r => {
+/**
+ * Options of the crossing index. `coveredPassages` (lane covered-passages-20261218 round 3; default off, the page's
+ * `?coveredPassages=1` on): the records marked `game.coveredPassages` (the lane's covered passages) count. Off, a
+ * 'record' one is left out of the index and a 'covered' one loses its covered and passage, so those places draw as
+ * before the lane.
+ */
+export interface CrossingIndexOptions { drafts?: boolean; coveredPassages?: boolean }
+
+export function crossingIndex(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2, opts: CrossingIndexOptions = {}): CrossingIndex {
+  const optIn = (r: CrossingRuntime): CrossingRuntime | null => {
+    const g = r.game?.coveredPassages;
+    if (!g || opts.coveredPassages) return r;
+    if (g === 'record') return null;
+    const { covered: _c, passage: _p, coveredPassages: _o, ...game } = r.game!;
+    return { ...r, game };
+  };
+  const placed: Placed[] = records.filter(r => opts.drafts || r.reviewed).map(optIn).filter((r): r is CrossingRuntime => !!r).map(r => {
     const zone = r.zone.map(project), xs = zone.map(p => p[0]), ys = zone.map(p => p[1]);
     return {
       r, zone, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
