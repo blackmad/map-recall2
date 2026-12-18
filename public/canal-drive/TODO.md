@@ -126,8 +126,8 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   ride look; G2c (decks, caps, cuts, portals as partition constraints, retire `clipMeshAtCuts` and lids) waits on the
   crossing records; G2d (default on) waits on David's ride, keep `?groundV2=0` a week after.
 - **IJ viaduct notes (lane ij-viaduct-notes-20261218, HISTORY):** blind sheet `artifacts/ground-sheet/ij-blind/` awaits a
-  fresh reviewer; then the What's New note gets its pictures. Open: the IJ canopy ribs at De Ruijterkade (15de4de9) match
-  the panorama and were left; the separate slabs of the diverging tracks over the Westerdokskade are unchanged (fabf8259's "see through ceiling"
+  fresh reviewer; then the What's New note gets its pictures. The IJ canopy ribs' footings (15de4de9) await the
+  `ij-blind-2` reshoot's verdict. Open: the separate slabs of the diverging tracks over the Westerdokskade are unchanged (fabf8259's "see through ceiling"
   may still show between them; the sheet will say).
 - **Census (0-A):** `docs/reports/ground-viaduct-baseline-20261217.md`, `npm run ground:viaducts`. 2,100 dry viaducts:
   55 registered (34 still ≥ 1 m defect: `floorCaps` has no caller, `deckCaps` unimplemented), 818 inferred decks, 1,227

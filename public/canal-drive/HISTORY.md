@@ -18,7 +18,10 @@
   run to the crown, shared sides meet.
 - De Ruijterkade (15de4de9 "floating in air?"): the Centraal model's IJ canopy ribs (centraal-complex-builder.ts). The
   panorama there (recording_2025-06-17_09-10-34_02692) shows the same free grey blades landing on shoes on the quay past
-  the glass edge; not changed.
+  the glass edge. David (after the sheet): they read as floating because they don't reach the ground. Cause: the model's
+  shoes sat on its base (scene z -0.02) while the quay under the east-end shoes is 0.37-0.47 m lower, so the IJ showed
+  under them. Each shoe now has a 1.2 m concrete footing under the base (`IJ_CANOPY.footSink`), pinned in
+  centraal-ij-canopy.test.ts against the game's ground at three shoes; reshoot `artifacts/ground-sheet/ij-blind-2/`.
 - Pins: railBridge.test.ts (vault, pier to crown, shared sides, girder columns, the Westerdok boundary). Blind sheet:
   `artifacts/ground-sheet/ij-blind/` (before = main's bundles via `sheet.ts --before-bundles`, `--set=ij`).
 
