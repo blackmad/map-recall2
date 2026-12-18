@@ -99,11 +99,11 @@ test('roomParts: a wide opening is furnished in parts that share their inner sid
   assert.ok(!left.some(t => Math.abs(t.n[0]) > 0.9 && t.p.every(p => Math.abs(p[0] - 4) < 1e-3)), 'no shell wall on the shared side');
 });
 
-test('a real chunk (Nieuwendijk 15, Groenendael): one arched opening, the house measured as before, nothing without a record', async () => {
-  const file = 'public/canal-drive/models/ordinary-buildings/chunks/chunk-face-nieuwendijk-1-21.glb';
+test('a real chunk (Van Baerlestraat, Flaneur): the kept front opens, the house measured as before, nothing without a record', async () => {
+  const file = 'public/canal-drive/models/ordinary-buildings/chunks/chunk-face-baerle-14-18.glb';
   const g = await loadGlb(new Uint8Array(fs.readFileSync(file)));
   const manifest = JSON.parse(fs.readFileSync('public/canal-drive/ordinary-buildings-data/chunks.json', 'utf8'));
-  const entry = manifest.chunks.find((c: any) => c.name === 'face-nieuwendijk-1-21');
+  const entry = manifest.chunks.find((c: any) => c.name === 'face-baerle-14-18');
   const scene = () => {
     const root = new THREE.Group();
     for (const p of g.primitives) {
@@ -127,18 +127,18 @@ test('a real chunk (Nieuwendijk 15, Groenendael): one arched opening, the house 
     });
     return out.join('\n');
   };
-  const pandId = '0363100012179075';
+  const pandId = '0363100012076244';
   const id = entry.pands.find((p: any) => p.pandId === pandId)?.buildingId;
-  assert.ok(id, 'Nieuwendijk 15 is in the chunk');
+  assert.ok(id, 'Flaneur is in the chunk');
   installBespokeRooms(null);
   const bare = scene(), bareMeasure = measure(bare), bareCount = bare.children.length;
   const none = await dressBespokeRooms(THREE, bare, entry.pands, bespokeRoomLocalTris);
   assert.equal(none.openings, 0); assert.equal(bare.children.length, bareCount); assert.equal(measure(bare), bareMeasure);
-  installBespokeRooms({ version: 1, generated: 'test', pands: { [pandId]: { arch: 'hotel', name: 'GROENENDAEL', source: 'live' } } });
+  installBespokeRooms({ version: 1, generated: 'test', pands: { [pandId]: { arch: 'boutique', name: 'FLANEUR', source: 'live' } } });
   const root = scene(), before = measure(root);
   const report = await dressBespokeRooms(THREE, root, entry.pands, bespokeRoomLocalTris);
   installBespokeRooms(null);
-  assert.equal(report.openings, 1);
+  assert.equal(report.openings, 2, 'Flaneur has two shop windows');
   assert.ok(report.roomTris > 200 && report.wallTris > 0 && report.glassTris > 12, JSON.stringify(report));
   assert.equal(measure(root), before, 'the per-pand ground lift measures the same vertices');
   const rooms = root.children.filter((m: any) => m.material?.userData?.bespokeRoom);

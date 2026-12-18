@@ -32,13 +32,20 @@ Goal (David 2026-12-17): no 2D storefront look anywhere. Inventory of ~1,900 fla
 (`?paintedShops=0`), storefront specs -> rooms (`?specRooms=0`), 7 baked faces + ~45 dead-glass models opened,
 raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in retail-bays.json).
 
-- **Evertsen 94-142 still bakes**: at pand 140699 the glass-block band overhangs a cut wall; needs an intent change or an audit rule.
-- **Bespoke block-face fronts** (PC Hooftstraat displays, logos, historic grounds, arched heads): 17 stale brand fronts
-  became live retail slots (2026-12-18). The other ~145 keep their dressed parallax display behind flat glass. An empty
-  3D "room" behind them was tried (lane/2d-i, not merged) and read worse; next try: an aperture-style mode that draws
-  live room contents into the bespoke frame. Kept on purpose: same-brand aliases (`aliasMatches` in bespokeSlot.ts),
-  Celine 71 (audit sliver on no. 79), Omoda Van Baerlestraat (audit wall clustering), hoardings with no named tenant
-  (43-43C, 45, 77). Weekend 110 under live Max Mara was converted; it is a Max Mara line, maybe an alias.
+- **Bespoke block-face fronts**: the ~145 kept displays open onto furnished rooms (`?bespokeRooms=0`, 2026-12-18);
+  57 baked past tenants stripped to live slots (Heijestraat 108, Nieuwendijk 15/161). Left: schuyt-8-16 (base intent
+  does not compile: "Dormer front wall leaves no window"); the rooms behind P.C. Hooftstraat glass are sparse (grey back
+  wall, lamps, a rail). Kept on purpose: same-brand aliases (`aliasMatches`), Celine 71, Omoda Van Baerlestraat, hoardings.
+- **Storefront notes left (feedback 2026-12-18, paused by David for budget, next week)**: frames in
+  `/mnt/project-files/retail-bays/frames-v7/` (q-*), triage in `/mnt/project-files/reported-issues/feedback-20261218-triage.md`.
+  Bike shop out-front bikes (zwfp-b shows proper bikes; likely the dark wall display); AH 536f9c62; ca3b5a57 black front
+  with planter cubes; cut windows 615d5496/ab7186f3/db34cca0/0560d7e1/f65f4e97 (SISSY-BOY: narrow window squeezed between
+  two shop boxes, neighbour repeats the interior); f80c544f Happy Bodies: both units draw the gym (unit path in
+  `shopfronts.ts`); 28579dad Hazenstraat bench/planters stand on the raised shop base (pass pavement height to outside
+  props); Kinkerstraat custom models e958c711, 8e888d83, ca5ce614, 09fec58d, cebbb5b2; interiors pop in (preload).
+  Not reproduced: 446a7891, 487614c2. Gall & Gall posters: only 3 are lettered; lettering every chain poster pushes Jumbo
+  and Kruidvat past the shopfront triangle budget. Gallery thumbnails of stripped fronts are dark
+  (`scripts/street-surveys/build.ts` renders bare GLBs).
 - **Dead glass in ~440 more custom models** (608 pands under 484 models; ~50 models done). Skipped on purpose: monumental
   shopfronts (Geldersekade 39, Westermarkt 1/11-15, Raadhuisstraat 46-50, Oude Hoogstraat 2, Herengracht 169A,
   Herengracht 184, Singel 184-208, Nieuwe Spiegelstraat 8-10, Intercodam, Ship Chandlers, zuiveringshal-west, ...) want

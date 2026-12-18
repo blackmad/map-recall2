@@ -3,6 +3,148 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Shop windows no longer look painted",
+      "text": "Shop glass used to carry two opaque light-grey glare bars across every pane, so the rooms behind P.C. Hooftstraat's windows read as flat paint. The glare is now a thin glint at the top of the pane and the room shows through. ?softGlare=0 brings the old bars back.",
+      "where": [
+        4.8793,
+        52.3597
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-shop-glare-before.jpg",
+          "alt": "Bottega Veneta and Carrera Y windows covered by grey bars",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.35,
+              0.1,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-shop-glare-after.jpg",
+          "alt": "The same windows showing lit rooms with clothes rails",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Gall & Gall's posters say something",
+      "text": "The red posters in Gall & Gall's windows were blank squares that looked like targets. They now read ACTIE and 2e HALVE PRIJS. Bars also keep their back bar in the first window only; the other windows get tables. ?vinylWords=0 and ?barSeating=0 turn these off.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-gall-posters-before.jpg",
+          "alt": "Gall & Gall with blank red squares in the windows",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.465,
+              0.43,
+              0.04,
+              0.04
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-gall-posters-after.jpg",
+          "alt": "Gall & Gall with ACTIE posters in the windows",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Old shop names are gone from the buildings",
+      "text": "57 shopfronts had the name, sign and awning of a past tenant built into the house model, like Heijestraat 108. Those are stripped and the openings are now live shop slots, so the shop that is there today draws in them. Mister B and ROB get a boutique front instead of the sex-shop one.",
+      "where": [
+        4.8586,
+        52.3637
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-baked-names-before.jpg",
+          "alt": "Heijestraat 108 with an old business built into the facade",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.2,
+              1.0,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-baked-names-after.jpg",
+          "alt": "Heijestraat 108 with a live shop slot",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Designer windows open onto rooms",
+      "text": "About 145 kept designer shopfronts, like those on P.C. Hooftstraat, showed a painted display behind flat glass. Their glass now opens onto a furnished 3D room. Evertsen 94-142 and two Oudezijds bars (The Bulldog, Red Light Records) now get live shops too. ?bespokeRooms=0 turns the rooms off.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-bespoke-rooms-before.jpg",
+          "alt": "A designer shopfront with a flat painted display",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.45,
+              0.3,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-bespoke-rooms-after.jpg",
+          "alt": "The same front with a furnished room behind the glass",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Shops are back in their open bays",
+      "text": "Shop bays in custom buildings drew black because the game shipped an old build that never loaded the shop list. They draw their shops again, and empty shop units now show an empty shop instead of a dark hole.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-shop-bays-filled-before.jpg",
+          "alt": "Black empty shop bays",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.25,
+              1.0,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-shop-bays-filled-after.jpg",
+          "alt": "The same bays with their shops",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-18-shop-bays-vacant.jpg",
+          "alt": "An empty shop unit with bare walls",
+          "caption": "Vacant unit",
+          "guard": {
+            "kind": "single",
+            "reason": "vacant units drew black before; the before is the pair above"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "The address stays on screen in an oliebollen round",
       "text": "While you ride an order (?delivery=1), the address now stays on a blue enamel plate under \"Deliver to\", with a pill below it that says whether you are getting warmer or colder, judged every 30 m by the straight line to the door. It never points the way. A round also works now if Free Ride was your saved ride type; before, the order rode as a free ride with no door and no route.",
       "images": [

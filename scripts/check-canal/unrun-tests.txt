@@ -109,7 +109,6 @@ src/canalRecall/houseSpec/streetTemplate.test.ts
 src/canalRecall/houseSpec/wallExposure.test.ts
 src/canalRecall/hypot2.test.ts
 src/canalRecall/industrial/industrial.test.ts
-src/canalRecall/kitRetail/bespokeRooms.test.ts  # passes; lane 2d-m (2026-12-18): a leaf does not edit package.json, the integrator adds it to test:shopfront-gate
 src/canalRecall/kitRetail/kitBoards.test.ts  # came with round 46 (f2a62dd685), before this check was on main; passes
 src/canalRecall/kitRetail/kitDress.test.ts
 src/canalRecall/labels/labelFade.test.ts

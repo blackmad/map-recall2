@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## No 2D storefronts, round 2: rooms, glare, baked names (2026-12-18)
+
+- David: "get rid of all the 2d storefront looks", "some of these are still flat?" (P.C. Hooftstraat), "gall & gall
+  looks like a shooting gallery", "this still has a baked in business?" (Heijestraat 108).
+- Bespoke rooms (`kitRetail/bespokeRooms*.ts`, extract `bespoke-rooms.json`, `?bespokeRooms=0`): a kept bespoke front's
+  glass is cut and a furnished room drawn behind it; rooms are lift-only so the per-pand ground lift measures the same
+  vertices. An empty room (lane/2d-i) read worse and was dropped.
+- The flat look on P.C. Hooftstraat was two opaque grey glare bars per pane, not missing rooms. `glassGlare.ts` /
+  `glassGlareThree.ts` (`?softGlare=0`) make it a glint in the top 40 % of the pane at load time. Block-face chunks are
+  quantised GLBs under a scaled node, so a load-time pass must work in the scene root's frame.
+- Baked tenants: 57 fronts stripped of name, sign and awning (architecture kept), Heijestraat 108 and Nieuwendijk 15/161
+  became arched retail slots (`RetailSlotIntent.head` round|segmental), and a compile gate refuses a baked tenant.
+  Evertsen 94-142 installs with slots; The Bulldog and Red Light Records open as bays; the Utrechtse curated fit is gone.
+- Poster lettering (`?vinylWords=0`) on 3 marked posters only (budget); bars keep a back bar in the first window and
+  tables elsewhere (`?barSeating=0`); Mister B and ROB route to the boutique front (shop-templates.json `trade` hand-edited
+  for 0363100012173990 and 0363100012178535 because the Overpass cache is not in the cloud).
+- PR 441 (merged): black bays were a stale engine bundle from integrate merge a86aa7228; `check:bundles-fresh` now covers
+  the engine bundle, and vacant bay pands draw an empty shop.
+
 ## The skipper's helm in boat first person (2026-12-18)
 
 - David: "when in canalboat FPS mode, can we get a bit of the view this guy driving the boat would have? a bit of the
