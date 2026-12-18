@@ -25,6 +25,13 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
+## Waiting on David (2026-12-18)
+
+- **Desktop frame budget red since 8 Dec** (`docs/perf/frame-budget-overrun-20261218.md`): every pose is 56–132 MB over
+  on resident GPU MB, mostly crisp letters levels 1+2 (~49 MB), houseboats (~17 MB) and retail/landmark wiring. No
+  content cut closes it without undoing those. Options: re-pin at main + 5 % after the PR wave, gate on decoded bytes,
+  or cut features. Only David raises a ceiling.
+
 ## Lane 0: ground and viaducts (P0, David approved 2026-12-17) — plan https://claude.ai/artifact/9ouPojrmWRUbDZqzp3fv3a
 
 Decisions: ground v2 budgets accepted as measured (LOD 1 p95 0.36 MB, pose index ~2.7 MB/cell); viaducts turn on

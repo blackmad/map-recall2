@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Frame budget overrun traced; the counts log names who holds the GPU MB (2026-12-18)
+
+- The desktop gate has been red since 8 Dec, not 17 Dec. The 17 Dec "dip" was `signature-landmarks.bundle.js` holding
+  merge-conflict markers from 14 Dec 18:04 to 17 Dec 13:12 (no landmark drew); d05da7443 rebuilt it. The rise is crisp
+  letters (~49 MB), houseboats (~17 MB), retail/landmark wiring and smaller steps; write-up and options in
+  `docs/perf/frame-budget-overrun-20261218.md`. No ceiling changed.
+- `frame-counts.spec.ts` writes `residentByOwner` and `gpuDecodedMB` per pose and prints the top owners in the job log,
+  which a cloud session can read when it cannot download artifacts.
+
 ## Registered decks round 3 and the 5 km records ring (2026-12-18)
 
 - Behind `?dryWayDecks=registered` only (default byte-identical): decks for bridge chains that also cross water, the
