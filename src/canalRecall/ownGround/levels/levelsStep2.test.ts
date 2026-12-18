@@ -32,12 +32,12 @@ test('pin: place 08, the fly-over at the model levels: kind on piers, its deck a
   assert.ok((fly.streetUnder ?? 9) < 0.5);
 });
 
-test('withLevelHeights swaps only the model records; the others stay the same objects', () => {
+test('withLevelHeights swaps only the model records (not the levelsOff ones); the others stay the same objects', () => {
   const swapped = withLevelHeights(CROSSINGS, HEIGHTS);
   assert.equal(swapped.length, CROSSINGS.length);
   let same = 0, changed = 0;
   for (let i = 0; i < swapped.length; i++) { if (swapped[i] === CROSSINGS[i]) same++; else { changed++; assert.ok(HEIGHTS.records[swapped[i].id]); } }
-  assert.equal(changed, Object.keys(HEIGHTS.records).filter(id => CROSSINGS.some(r => r.id === id)).length);
+  assert.equal(changed, Object.keys(HEIGHTS.records).filter(id => CROSSINGS.some(r => r.id === id && !r.game?.levelsOff)).length);
   assert.ok(same > 0);
 });
 

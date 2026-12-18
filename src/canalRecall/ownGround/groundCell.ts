@@ -45,6 +45,7 @@ import { laneStrips, type StripStats } from './laneStrips.js';
 import { findStopIslands, stopIslandMeshes, type Platform, type StopIslandStats } from './stopIslands.js';
 import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type SurveyGap, SURVEY_GAP_MIN_R } from './pockets.js';
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
+import { dropCoveredLand, UnderDeckQuads } from './levels/underDeckLand.js';
 import { smoothFade, carriageSmoother } from './levels/carriageSmooth.js';
 import { clearEnvelope, envelopeAt, type ClearStats, type EnvelopeRecord } from './levels/envelopes.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
@@ -545,10 +546,11 @@ export function buildCell(input: CellInput): BuiltCell {
     return (k: number) => ok[k] === 1;
   })() : null;
   // The level model: under a deck standing UNDER_DECK_LAND_M or more over the ground the survey's polygons are the deck's, so
-  // they hide no land: the ground below it is drawn (the Ringweg-West fly-over stood over a hole).
+  // they hide no land: the ground below it is drawn, where no lower street turns out to cover it (underDeckLand.ts) (the Ringweg-West fly-over stood over a hole).
+  const underDeckQuads = new UnderDeckQuads(step);
   const landUnderDeck = (x: number, y: number, h: number) => !!input.settle && surface.decks.length > 0 && [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => surface.deckWeight(x + dx, y + dy) >= 1 && surface.height(x + dx, y + dy) - surface.ground(x + dx, y + dy) >= UNDER_DECK_LAND_M);
   const underOwnSurface = (x: number, y: number) => {
-    if (landUnderDeck(x, y, step / 2)) return false;
+    if (landUnderDeck(x, y, step / 2)) { underDeckQuads.add(x, y); return false; }
     const h = step / 2 + CULL_MARGIN_M;
     if (cover && surveyed) {
       const k = cover.find(x, y);
@@ -587,7 +589,7 @@ export function buildCell(input: CellInput): BuiltCell {
     return false;
   };
   const underGreen = (x: number, y: number) => {
-    if (!greenRings.length || landUnderDeck(x, y, step / 2)) return false;
+    if (!greenRings.length || underDeckQuads.has(x, y)) return false;
     const h = step / 2 + 0.25, probes: Vec2[] = [];
     for (const dx of [-h, 0, h]) for (const dy of [-h, 0, h]) probes.push([x + dx, y + dy]);
     if (cover && probes.some(q => cover!.find(q[0], q[1]) >= 0)) return false;
@@ -634,7 +636,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const ax = p[a], ay = p[a + 1], bx = p[b], by = p[b + 1], cx = p[c], cy = p[c + 1];
       const minX = Math.min(ax, bx, cx) - 0.1, maxX = Math.max(ax, bx, cx) + 0.1;
       const minY = Math.min(ay, by, cy) - 0.1, maxY = Math.max(ay, by, cy) + 0.1;
-      if (landUnderDeck((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, maxY - minY) / 2)) { keep.push(idx[t], idx[t + 1], idx[t + 2]); continue; }
+      if (underDeckQuads.has((ax + bx + cx) / 3, (ay + by + cy) / 3)) { keep.push(idx[t], idx[t + 1], idx[t + 2]); continue; }
       if (cover && ownPark && cover.every(minX, minY, maxX, maxY, ownPark)) continue;
       if (roadCover && roadDrawn && !overCover((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, maxY - minY) / 2) && roadCover.every(minX, minY, maxX, maxY, roadDrawn)) continue;
       const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3;
@@ -1115,6 +1117,8 @@ export function buildCell(input: CellInput): BuiltCell {
   }
   // The slope field of the level model's ground: the paving off the banks (levels/slopePaving.ts) and the normals below.
   const slope = input.settle && !tracing ? slopeField(surface.ground) : null;
+  // Under a deck: more than half way from the ground up to it is the deck's own drawing, the rest lies under it (levels/underDeckLand.ts).
+  dropCoveredLand(built, underDeckQuads, (x, y, z) => !(surface.deckWeight(x, y) > 0) || z < (surface.height(x, y) + surface.ground(x, y)) / 2);
   if (slope && lod === 0 && !input.bakedSurface) paveOffBanks(built, slope, ways.map(w => w.points));
   // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
   // Not with tracing (the per-triangle sources follow the unsplit lists), nor on a baked surface (one partition already).
