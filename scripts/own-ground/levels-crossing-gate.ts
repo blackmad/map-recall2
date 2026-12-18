@@ -92,7 +92,9 @@ async function main(): Promise<void> {
   const cellOf = (p: Vec2) => store.cellAt(p[0], p[1]);
   const surfacesIn = async (key: string) => { let at = built.get(key); if (!at) { at = surfaces(buildCell(await store.cellInput(key, 0))); if (built.size >= 3) built.delete(built.keys().next().value!); built.set(key, at); } return at; };
   const SPAN_FLAT_M = 0.5;
-  for (const sec of [...sections].sort((p, q) => cellOf(p.p).localeCompare(cellOf(q.p)))) {
+  // --sample=N: every Nth section (a quick estimate; the full gate runs without it).
+  const sample = Number(flag('sample') ?? 1);
+  for (const sec of [...sections].filter((_, i) => i % sample === 0).sort((p, q) => cellOf(p.p).localeCompare(cellOf(q.p)))) {
     const key = cellOf(sec.p);
     if (!store.covers(key)) continue;
     const s = (await surfacesIn(key))(sec.p[0], sec.p[1]);
@@ -101,7 +103,8 @@ async function main(): Promise<void> {
     if (!(g === g) || !(top > -Infinity)) continue;
     if (top - g <= SPAN_FLAT_M) { out.spans.noSpan++; if (out.spans.places.length < 200) out.spans.places.push({ id: sec.id, name: sec.name, at: fromLocal(sec.p[0], sec.p[1]).map(v => Math.round(v * 1e6) / 1e6) as [number, number] }); }
   }
-  for (const c of [...ordered].sort((p, q) => cellOf(p.at).localeCompare(cellOf(q.at)))) {
+  // --spans-only: the span count alone (a quick pass when only the decks changed).
+  for (const c of args.includes('--spans-only') ? [] : [...ordered].sort((p, q) => cellOf(p.at).localeCompare(cellOf(q.at)))) {
     const key = cellOf(c.at);
     if (!store.covers(key)) continue;
     const at = await surfacesIn(key);

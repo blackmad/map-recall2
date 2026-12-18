@@ -100,6 +100,9 @@ async function main(): Promise<void> {
   // Plan section 13: the untagged pairs (same rank, no shared node, no BGT stack), per test; the unexplained ones.
   const untaggedRules: Record<string, number> = Object.fromEntries([...STACK_RULES, 'unexplained'].map(k => [k, 0]));
   for (const c of crossings) if (c.source === 'untagged') untaggedRules[c.rule ?? 'unexplained']++;
+  const untaggedWhy: Record<string, number> = {};
+  for (const c of crossings) if (c.source === 'untagged' && !c.rule) untaggedWhy[c.why ?? '?'] = (untaggedWhy[c.why ?? '?'] ?? 0) + 1;
+  console.log('untagged unexplained by reason', JSON.stringify(untaggedWhy));
   const major = (id: number) => { const t = ways.get(id)?.tags ?? {}; return !!t.railway || /^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service)(_link)?$/.test(t.highway ?? ''); };
   const untaggedMajor = crossings.filter(c => c.source === 'untagged' && c.rule !== 'same-level' && (major(c.a) || major(c.b))).map(c => ({ a: c.a, b: c.b, aName: ways.get(c.a)?.name, bName: ways.get(c.b)?.name, aTags: tagBrief(ways.get(c.a)!.tags), bTags: tagBrief(ways.get(c.b)!.tags), upper: c.upper, rule: c.rule ?? 'unexplained', at: fromLocal(c.at[0], c.at[1]).map(v => Math.round(v * 1e6) / 1e6) }));
   const unorderedStacks = crossings.filter(c => c.source === 'bgt' && c.upper === null && c.rule !== 'same-level').map(c => ({ a: c.a, b: c.b, aName: ways.get(c.a)?.name, bName: ways.get(c.b)?.name, at: fromLocal(c.at[0], c.at[1]).map(v => Math.round(v * 1e6) / 1e6) }));
@@ -154,7 +157,7 @@ async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true });
   const round = (o: Record<string, { ways: number; km: number }>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { ways: v.ways, km: r1(v.km) }]));
   const agreement = Object.fromEntries(Object.entries(table).sort().map(([g, row]) => [g, { ...Object.fromEntries(Object.entries(row).map(([k, v]) => [k, { ways: v.ways, km: r1(v.km) }])), stationAgreePct: lenAgree[g].coveredKm ? Math.round(1000 * lenAgree[g].agreeKm / lenAgree[g].coveredKm) / 10 : null }]));
-  const audit = { rule: 'stations every 2 m inside the A10 ring; station agrees when the way sign is among the signs of all BGT surfaces there (stack-aware); way silent under 25 % covered stations, agrees at ≥ 50 % of covered stations', counts: { ringCells: cells.length, ways: ways.size, sampled: levels.length, surfaces: surfaces.length, decks }, agreement, exceptionCount: ex.length, exceptionKinds: round(exKinds), crossings: { total: crossings.length, bySource, stackRules, untaggedRules }, untaggedMajor, unorderedStacks, untagged14, places, exceptions: ex };
+  const audit = { rule: 'stations every 2 m inside the A10 ring; station agrees when the way sign is among the signs of all BGT surfaces there (stack-aware); way silent under 25 % covered stations, agrees at ≥ 50 % of covered stations', counts: { ringCells: cells.length, ways: ways.size, sampled: levels.length, surfaces: surfaces.length, decks }, agreement, exceptionCount: ex.length, exceptionKinds: round(exKinds), crossings: { total: crossings.length, bySource, stackRules, untaggedRules, untaggedWhy }, untaggedMajor, unorderedStacks, untagged14, places, exceptions: ex };
   writeFileSync(join(OUT, 'audit.json'), JSON.stringify(audit, null, 1));
   writeFileSync(join(OUT, 'audit.md'), markdown(audit));
   console.log(markdown({ ...audit, exceptions: ex.slice(0, 25) }));
@@ -169,7 +172,7 @@ function markdown(a: any): string {
   out.push('', '| way | name | class | length m | OSM level | kind | disagree share |', '|---|---|---|---|---|---|---|');
   for (const e of a.exceptions) out.push(`| w${e.id} | ${e.name ?? ''} | ${e.cls} | ${e.lengthM} | ${e.osmLevel} | ${e.kind} | ${e.disagreeShare} |`);
   out.push('', `## Crossings: ${a.crossings.total}`, '', '```', JSON.stringify(a.crossings.bySource), '```', '', `Same-rank BGT stacks settled per test (plan section 11 order rule): ${JSON.stringify(a.crossings.stackRules)}; unordered (exception list, drawn as today): ${a.unorderedStacks.length}.`, '', ...a.unorderedStacks.slice(0, 40).map((u: any) => `- w${u.a} ${u.aName ?? ''} × w${u.b} ${u.bName ?? ''} @ ${u.at[1]},${u.at[0]}`), '',
-    `Untagged pairs (same rank, no shared node, no BGT stack; plan section 13) per test: ${JSON.stringify(a.crossings.untaggedRules)}; not at grade with a road, motorway or rail: ${a.untaggedMajor.length}.`, '',
+    `Untagged pairs (same rank, no shared node, no BGT stack; plan section 13) per test: ${JSON.stringify(a.crossings.untaggedRules)}; unexplained by reason ${JSON.stringify(a.crossings.untaggedWhy)}; not at grade with a road, motorway or rail: ${a.untaggedMajor.length}.`, '',
     ...a.untaggedMajor.map((u: any) => `- ${u.rule}${u.upper ? ` (w${u.upper} on top)` : ''}: w${u.a} ${u.aName ?? ''} [${u.aTags}] × w${u.b} ${u.bName ?? ''} [${u.bTags}] @ ${u.at[1]},${u.at[0]}`), '', '## Places', '', '| place | crossings (osm / bgt / unordered) | primary upper > lower (source) | kind (rule) | step-2 facts |', '|---|---|---|---|---|');
   for (const p of a.places) {
     const n = (s: string) => p.crossings.filter((c: any) => c.source === s && c.upper !== null).length;

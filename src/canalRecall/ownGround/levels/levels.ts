@@ -235,6 +235,8 @@ export interface Crossing {
   rule?: StackRule | null;
   /** Acute angle between the ways, degrees. */
   angleDeg: number;
+  /** An unexplained untagged pair: why no test decided it (the audit's exception list groups by it). */
+  why?: 'no ground' | 'approaches 1–2.5 m apart' | 'DSM matches neither';
 }
 
 /** How far along each way (metres, both sides of the crossing) the BGT stack rule looks for which way is up. */
@@ -452,7 +454,13 @@ function judgeUntagged(A: LevelWay, B: LevelWay, x: Vec2, signsAt: (p: Vec2) => 
   if (ea !== null && eb !== null && Math.abs(ea - eb) >= 0.5) return order(ea > eb, 'bgt-stack');
   if (probes.groundAt) {
     // A short way (a crossing stub, a tram track's piece) reaches no 20–40 m approach: its ground 3–10 m either side.
-    const near = (pts: readonly Vec2[]) => { const z: number[] = []; for (const d of [3, 5, 7, 10]) for (const sd of [-1, 1]) { const p = alongFrom(pts, x, sd * d); if (p) { const v = probes.groundAt!(p); if (v === v) z.push(v); } } z.sort((m, n) => m - n); return z.length ? z[z.length >> 1] : NaN; };
+    // Still nothing (a stub under 3 m, or the DTM's void under a roof or over water there): the way's own ends within 40 m.
+    const near = (pts: readonly Vec2[]) => {
+      const z: number[] = [], add = (p: Vec2 | null | undefined) => { if (p) { const v = probes.groundAt!(p); if (v === v) z.push(v); } };
+      for (const d of [3, 5, 7, 10]) for (const sd of [-1, 1]) add(alongFrom(pts, x, sd * d));
+      if (!z.length) for (const e of [pts[0], pts[pts.length - 1]]) if (Math.hypot(e[0] - x[0], e[1] - x[1]) <= 40) add(e);
+      z.sort((m, n) => m - n); return z.length ? z[z.length >> 1] : NaN;
+    };
     let za = approachHeight(A.points, x, probes.groundAt), zb = approachHeight(B.points, x, probes.groundAt);
     if (!(za === za)) za = near(A.points);
     if (!(zb === zb)) zb = near(B.points);
@@ -463,9 +471,10 @@ function judgeUntagged(A: LevelWay, B: LevelWay, x: Vec2, signsAt: (p: Vec2) => 
         if (d === d) { const ma = Math.abs(d - za) <= DSM_MATCH_M, mb = Math.abs(d - zb) <= DSM_MATCH_M; if (ma !== mb && Math.abs(za - zb) > DSM_MATCH_M) return order(ma, 'dsm'); }
       }
       if (Math.abs(za - zb) <= SAME_LEVEL_DZ_M) return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: 'same-level' };
+      return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: null, why: Math.abs(za - zb) > DSM_MATCH_M && probes.dsmAt && probes.dsmAt(x) === probes.dsmAt(x) ? 'DSM matches neither' : 'approaches 1–2.5 m apart' };
     }
   }
-  return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: null };
+  return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: null, why: 'no ground' };
 }
 
 // ------------------------------------------------------------------ structure kind
