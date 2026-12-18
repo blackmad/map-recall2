@@ -43,7 +43,7 @@
 
 import type { HeightFn, Vec2 } from './surface.js';
 import type { RailKind, RailPlatform, RailWay } from './railTracks.js';
-import { isMasonryViaduct } from './railBridge.js';
+import { masonryViaductFloor } from './railBridge.js';
 
 /** Minimum slab-top elevation (metres above scene datum) for 19th-century brick-arch viaducts (`railBridge.ts` MASONRY_VIADUCT_BOXES) so soffits clear under-viaduct retail and street underpasses. */
 export const MASONRY_VIADUCT_MIN_Z = 6.5;
@@ -191,9 +191,11 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
     if (fixed[i] || !onGround[i]) continue;
     for (const g of opts.grades) if (Math.hypot(pos[i][0] - g.at[0], pos[i][1] - g.at[1]) <= RAIL_GRADE_REACH_M) h0[i] = Math.max(h0[i], g.z);
   }
+  // The brick-arch viaduct floor (railBridge.ts masonryViaductFloor: tapered at a box's east end) for heavy-rail bridge nodes.
+  const masonryFloor = (i: number) => masonryViaductFloor(pos[i][0], pos[i][1], MASONRY_VIADUCT_MIN_Z, RAIL_GRADE.rail);
   const env = new Float64Array(N).fill(-Infinity), heap = new Heap();
   for (let i = 0; i < N; i++) if (onGround[i]) {
-    const v = onRailBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? Math.max(h0[i], MASONRY_VIADUCT_MIN_Z) : h0[i];
+    const v = onRailBridge[i] ? Math.max(h0[i], masonryFloor(i)) : h0[i];
     env[i] = v; heap.push(v, i);
   }
   let maxLift = 0;
@@ -234,7 +236,7 @@ export function railLevels(ways: readonly RailWay[], graph: readonly RailWay[], 
       }
       for (let j = 0; j < members.length; j++) if (d[j] < Infinity) { const w = 1 / Math.max(d[j], 1e-3); wsum[j] += w; zsum[j] += w * z[a]; }
     }
-    const floorZ = (i: number) => (onRailBridge[i] && isMasonryViaduct(pos[i][0], pos[i][1]) ? Math.max(h0[i], MASONRY_VIADUCT_MIN_Z) : h0[i]);
+    const floorZ = (i: number) => (onRailBridge[i] ? Math.max(h0[i], masonryFloor(i)) : h0[i]);
     const free = members.filter(i => !isAnchor.has(i));
     for (const i of free) { const j = local.get(i)!; z[i] = Math.max(floorZ(i), wsum[j] > 0 ? zsum[j] / wsum[j] : h0[i]); }
     for (let it = 0; it < HARMONIC_ITERATIONS; it++) {

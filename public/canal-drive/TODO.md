@@ -77,7 +77,8 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   re-admits them after a rail-joins run. Still failing drafts: deck-end 52, clearance 39, saddle 32, grounded road 27.
   **David:** draw or smooth the 0.1–0.3 m level steps between survey polygons under decks? Four hand records hold
   their levels until then (`game.levelsHeld`: Jan van Galenstraat ring-rail, Robert Fruinlaan, A10 Coen, Solitudolaan).
-  Oosterdoksdraaibrug canal-bridge drafts (0.7 m end step): registered decks at all?
+  Oosterdoksdraaibrug canal-bridge drafts stay out of the register (canal bridges are the canal-bridge code's); their
+  0.7 m end step only exists when the draft is admitted, so the default drawing has nothing to fix.
 - **Crossing records (0-B2):** 5 km ring all decided (30 reader + 2 auto registered, 145 drafts/held); 8 km auto ring
   drafted, 221 rows from 5 to 8 km for the reader (lane/crossing-records-20261217). Runtime 94 records, 227 kB.
   Demoted pending fixes: auto-tram-674-826, auto-rail-1296-1587, auto-rail-4134-1645, auto-rail-service-692-739 (edge
@@ -85,13 +86,9 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   drawing; a covered-passage candidate). Saddle tolerance stays 0.15 m (23 rows fail by 0.15–0.25 m, list in the
   records lane's report). Held for hand records: stations (Zuid, Noorderpark, Strawinskylaan), three rail rows with no
   axis, Westrandweg (AHN tile reads big-endian).
-- **check:rail-joins, 7 left (Haarlemmer Houttuinen only):** the heavy-rail 6.5 m masonry floor (railProfile.ts,
-  1df572fb99) meets the measured embankment east of the De Bogen box (x = −630 m, ~4.8907) with 1.65–1.70 m steps and
-  0.11–0.32 slopes. **Needs David's decision:** (1) the floor wins and the embankment track is regraded down at 0.03
-  over ~67 m (tracks ~2 m above the measured dike for ~60 m), or (2) the embankment wins and the floor tapers from
-  ~57 m inside the box edge (every DE_BOGEN_PIER_HINTS bay keeps 6.5 m; BRU0095 pin keeps ~4.8 m clearance). Lean: 2.
-  The road-over-track deck ends (Ringweg-West, A10/IJburglaan) are fixed by `voidEnds` (64fd62f3ce); it moves 17
-  decks city-wide, so look at the Noord decks (~4.919, 52.389) and the ones near 4.84, 52.389 in frames.
+- **Void-end decks, later:** the Noord decks near 4.919, 52.389 sit on a lid over the tracks (DSM ~4.3 NAP, DTM
+  void), so the relief under them is invented; frames show no regression (ground-rail-ends 5b2cc19fd7). Candidate for
+  a hand record or a cover, not urgent.
 - **Covered passages, next:** the Overschiestraat underpass is the same kind (a cycle path under an embankment) and is
   still an open slot; give it a reviewed record with `game.covered: true` (as `jan-van-galenstraat-cycle-underpass`).
   Keep `auto-jan-van-galenstraat-3867-254` out of the runtime next to that record.
