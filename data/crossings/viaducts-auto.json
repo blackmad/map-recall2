@@ -570,7 +570,7 @@
     "notes": "Reader: SPOT agrees: the rail deck over the busway/tram (panorama: under the steel girders) and over Oostertoegang's cycle path and road east of Centraal. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.97, over-land 0.08, road-on-deck 1, street-level 0.51, saddle-after-cap 0.11, clearance 3.88, end-step 0.07, grade-sides 0.09, rail-axis 120.7."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -1031,7 +1031,7 @@
     "notes": "Reader: SPOT agrees: the rail deck over the busway/tram (panorama: under the steel girders) and over Oostertoegang's cycle path and road east of Centraal. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.97, over-land 0.08, road-on-deck 1, street-level 0.69, saddle-after-cap 0.15, clearance 3.67, end-step 0.06, grade-sides 0.13, rail-axis 118.5."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -1458,7 +1458,7 @@
     "notes": "Reader: SPOT agrees: the parallel track deck over the same busway and Oostertoegang (panorama: the deck edge over the bus lane). Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.1, road-on-deck 1, street-level 0.38, saddle-after-cap 0.01, clearance 3.87, end-step 0.05, grade-sides 0.05, rail-axis 120.8."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -1829,7 +1829,7 @@
     "notes": "Reader: SPOT agrees: the parallel track deck over the same busway and Oostertoegang (panorama: the deck edge over the bus lane). Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 1, over-land 0.1, road-on-deck 1, street-level 0.71, saddle-after-cap 0.07, clearance 3.8, end-step 0.04, grade-sides 0, rail-axis 121.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -2677,7 +2677,7 @@
     "panoramas": [
      "recording_2025-06-17_09-10-34_00538 (2025-06-17, heading 211)"
     ],
-    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 242 m2 > 228.3 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 (claude-opus-5-5) on 2026-12-17 (verdict corrected); re-admit once the reading is under its ceiling. Reader: Rail deck over Oosterdokskade and the footway east of Centraal (panorama: under the deck by the glass office). Kept piece 1 only; piece 2 lies over the Oosterdok water. The end step (3.3 m) is AHN at the deck's water end. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.98, over-land 0.07, road-on-deck 0.9, street-level 0.52, saddle-after-cap 0.14, clearance 3.71, end-step 3.28, grade-sides 0.12, rail-axis 83.1."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 242 m2 > 228.3 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 on 2026-12-17 (verdict corrected); re-admit once the reading is under its ceiling. Reader: Rail deck over Oosterdokskade and the footway east of Centraal (panorama: under the deck by the glass office). Kept piece 1 only; piece 2 lies over the Oosterdok water. The end step (3.3 m) is AHN at the deck's water end. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.98, over-land 0.07, road-on-deck 0.9, street-level 0.52, saddle-after-cap 0.14, clearance 3.71, end-step 3.28, grade-sides 0.12, rail-axis 83.1."
    },
    "reviewed": null
   },
@@ -5278,7 +5278,7 @@
     "panoramas": [
      "recording_2025-06-16_09-52-43_01946 (2025-06-16, heading 117)"
     ],
-    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 431.4 m2 > 390.5 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 (claude-opus-5-5) on 2026-12-17 (verdict corrected); re-admit once the reading is under its ceiling. Reader: Tram on the De Ruijterkade/Piet Heinkade viaduct over De Ruijterkade and a footway (panorama: under the concrete deck on round columns). Kept piece 1; piece 2 is over the Oosterdok inlet. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.04, road-on-deck 0.8, street-level 1.12, saddle-after-cap 0.03, clearance 3.81, end-step 0.08, grade-sides 1.88, layer-agrees w1492255106 layer=1 at 1.25 beside a 6.06 deck, not rising (1.15 15 m off), rail-axis 99.1."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 431.4 m2 > 390.5 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 on 2026-12-17 (verdict corrected); re-admit once the reading is under its ceiling. Reader: Tram on the De Ruijterkade/Piet Heinkade viaduct over De Ruijterkade and a footway (panorama: under the concrete deck on round columns). Kept piece 1; piece 2 is over the Oosterdok inlet. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.04, road-on-deck 0.8, street-level 1.12, saddle-after-cap 0.03, clearance 3.81, end-step 0.08, grade-sides 1.88, layer-agrees w1492255106 layer=1 at 1.25 beside a 6.06 deck, not rising (1.15 15 m off), rail-axis 99.1."
    },
    "reviewed": null
   },
@@ -10409,7 +10409,7 @@
     "panoramas": [
      "recording_2025-06-20_09-22-37_00791 (2025-06-20, heading 249)"
     ],
-    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 146.1 m2 > 133.4 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 (claude-opus-5-5) on 2026-12-17 (verdict confirmed); re-admit once the reading is under its ceiling. Reader: Rail viaduct over Beukenweg (panorama: under the concrete deck). The 0.55 m end step is the abutment on AHN. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.95, over-land 0, road-on-deck 1, street-level 0.54, saddle-after-cap 0.15, clearance 3.89, end-step 0.55, grade-sides 0.08, rail-axis 65.1."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 146.1 m2 > 133.4 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 on 2026-12-17 (verdict confirmed); re-admit once the reading is under its ceiling. Reader: Rail viaduct over Beukenweg (panorama: under the concrete deck). The 0.55 m end step is the abutment on AHN. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.95, over-land 0, road-on-deck 1, street-level 0.54, saddle-after-cap 0.15, clearance 3.89, end-step 0.55, grade-sides 0.08, rail-axis 65.1."
    },
    "reviewed": null
   },
@@ -10829,7 +10829,7 @@
     "notes": "Reader: Rail over Czaar Peterstraat and its cycle tunnel (panoramas: the tiled underpasses). End step 0.29, within AHN noise of the limit. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0, road-on-deck 1, street-level 1.17, saddle-after-cap 0.06, clearance 4.72, end-step 0.29, grade-sides 0.03, rail-axis 152.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -12209,7 +12209,7 @@
     "notes": "Reader: SPOT agrees: rail deck over the Czaar Peterstraat cycle tunnel (panorama: the tiled underpass). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 1.19, saddle-after-cap 0.14, clearance 4.53, end-step 0.03, grade-sides 0.17, rail-axis 159.1."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -12694,7 +12694,7 @@
     "notes": "Reader: SPOT agrees: rail viaduct over a cycleway (panorama: under the deck, graffiti on the abutment). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.91, over-land 0, road-on-deck 1, street-level 1.17, saddle-after-cap 0.08, clearance 4.32, end-step 0.04, grade-sides 0.08, rail-axis 170.6."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -12969,7 +12969,7 @@
     "notes": "Reader: SPOT agrees: rail viaduct over Zeeburgerpad between the canal arms (panorama: the graffiti underpass). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.22, saddle-after-cap 0.11, clearance 2.58, end-step 0.17, grade-sides 0.07, rail-axis 20.1."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -13388,7 +13388,7 @@
     "notes": "Reader: Rail viaduct over Eerste Van Swindenstraat (panorama: the long dark underpass). Saddle 0.17, end step 0.39: AHN noise and the abutment. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.93, over-land 0, road-on-deck 1, street-level 0.48, saddle-after-cap 0.19, clearance 3.69, end-step 0.39, grade-sides 0.04, rail-axis 174.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -14378,7 +14378,7 @@
     "notes": "Reader: SPOT agrees: rail viaduct over Linnaeusstraat (panorama: under the deck by the poster wall). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.94, over-land 0, road-on-deck 0.97, street-level 0.25, saddle-after-cap 0.07, clearance 4.22, end-step 0.09, grade-sides 0.01, rail-axis 63.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -15258,7 +15258,7 @@
     "notes": "Reader: Rail viaduct over Wijttenbachstraat by Muiderpoort station (panorama: the colonnaded underpass). End step 1.7 m is the platform edge. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.18, saddle-after-cap 0.13, clearance 3.96, end-step 1.68, grade-sides 0.11, rail-axis 9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -15792,7 +15792,7 @@
     "notes": "Reader: Rail viaduct over Wijttenbachstraat (panorama: under the deck on its columns). The 5.3 m end step is the station canopy on AHN. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.15, saddle-after-cap 0.02, clearance 4, end-step 5.31, grade-sides 0.07, rail-axis 163.3."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -16668,7 +16668,7 @@
     "notes": "Reader: Rail over Wijttenbachstraat, both deck pieces (panoramas: under the steel deck, the tiled walls). End steps 1.1-1.7 m are the platform edges. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0, road-on-deck 0.98, street-level 0.17, saddle-after-cap 0.02, clearance 3.96, end-step 1.72, grade-sides 0.04, rail-axis 158.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -17199,7 +17199,7 @@
     "notes": "Reader: Rail over Wijttenbachstraat, both deck pieces (panoramas: under the steel deck, the tiled walls). End steps 1.1-1.7 m are the platform edges. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.17, saddle-after-cap 0.02, clearance 3.92, end-step 1.09, grade-sides 0.03, rail-axis 156.4."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -17837,13 +17837,9 @@
      "recording_2025-06-20_10-43-25_00877 (2025-06-20, heading 39)",
      "recording_2025-06-20_10-43-25_00882 (2025-06-20, heading 73)"
     ],
-    "notes": "Reader: Rail over a cycle and foot underpass under the embankment, east side (panoramas 00877 and 00882: the passage under the tracks). bgt-deck failed only because the bridge tag runs longer than the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.15, over-land 0.32, road-on-deck 1, street-level 0.78, saddle-after-cap 0, clearance 3.9, end-step 0, grade-sides 0, rail-axis 154.5."
+    "notes": "Out of the runtime: check:rail-joins fails on the default drawing (crossing:rail:rail:10465,-22927, ballast 2.03 m over the road, integrator 2026-12-18); a cycle and foot underpass under the embankment, a `game.covered` candidate. Read before by lane 0-B2 on 2026-12-17 (verdict confirmed). Reader: Rail over a cycle and foot underpass under the embankment, east side (panoramas 00877 and 00882: the passage under the tracks). bgt-deck failed only because the bridge tag runs longer than the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.15, over-land 0.32, road-on-deck 1, street-level 0.78, saddle-after-cap 0, clearance 3.9, end-step 0, grade-sides 0, rail-axis 154.5."
    },
-   "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
-    "on": "2026-12-17",
-    "verdict": "confirmed"
-   }
+   "reviewed": null
   },
   {
    "id": "auto-eva-schalkbrug-1415-2723",
@@ -19425,7 +19421,7 @@
     "notes": "Reader: Rail and metro deck over the street and tram by the station (panorama 01989 under the deck: columns and a tiled wall). Kept piece 1; piece 2 is the station-side end, where the road is off the deck and the ends step. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.96, over-land 0, road-on-deck 1, street-level 0.14, saddle-after-cap 0.02, clearance 4.15, end-step 0.06, grade-sides 0.04, rail-axis 159.3."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -20487,7 +20483,7 @@
     "notes": "Reader: Rail deck over the street and cycle path (panorama 00902 under the deck: cobbled floor, soffit overhead). Fails only saddle, at 0.2: inside the 0.15-0.25 band waiting on the tolerance decision. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0, road-on-deck 1, street-level -1.17, saddle-after-cap 0.2, clearance 4.31, end-step 0.1, grade-sides 0.2, rail-axis 90.1."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -24624,7 +24620,7 @@
     "notes": "Reader: A10 West / Jan van Galenstraat (S104), David's 'no viaduct here?' (beb400ef, 4b0c676d). Ortho: the junction is an oval at the Jan van Galenstraat's level with the A10 West in a cutting through it; this is the southern of the two decks over the cutting (BGT G0363.a7e04117, 1176 m2), carrying the westbound carriageway and its cycle path. Panorama 00056 stands on it: railing at the deck edge, the motorway below. AHN: the street on embankment at 5.1-5.45 on both sides, crest 5.45 on the deck; the A10 under it at -0.17..0.11 (dtm through the oval's opening). Under: the two A10 carriageways only (the ramps and paths the auto draft listed only touch the ring's 4 m margin). Deck top from the crest, not the draft's dsm (cars). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0, road-on-deck 1, street-level 0.13, saddle-after-cap 0.18, clearance 4.55, end-step 0.05, grade-sides 0.34."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "corrected"
    }
@@ -27323,7 +27319,7 @@
     "notes": "Reader: SPOT agrees: the metro viaduct over the roundabout's footway (ortho: the path under the deck; panorama: beside the viaduct's parapet). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0.1, road-on-deck 1, street-level -1.2, saddle-after-cap 0.02, clearance 5, end-step 0.02, grade-sides 0.09, rail-axis 34.4."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -28672,7 +28668,7 @@
     "notes": "Reader: Rail deck over a street and its cycle path (panorama 01318 under the deck). Kept piece 1; piece 2 is the span over the ditch beside it (water). Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.94, over-land 0.08, road-on-deck 1, street-level 0.56, saddle-after-cap 0.09, clearance 4.38, end-step 0.03, grade-sides 0.02, rail-axis 89.5."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -30510,7 +30506,7 @@
     "notes": "Reader: Metro and rail viaduct over a street and parking (panorama 01535 under the deck: columns, a tiled wall). Kept piece 1 (saddle 0.22: inside the 0.15-0.25 band). Piece 2 is the bridge over the water (panoramas taken from a boat): dropped. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.02, road-on-deck 1, street-level 0.47, saddle-after-cap 0.22, clearance 3.79, end-step 0.04, grade-sides 0.1, rail-axis 165."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -32885,7 +32881,7 @@
     "notes": "Reader: SPOT agrees: Cornelis Lelylaan over the A10 West at the S106 oval, the northern deck (the same layout as the Jan van Galenstraat: the street on embankment around an oval, the A10 below at about 0.1). Panorama 00639 is on the deck. streetsUnder: the A10 carriageways at 0-0.15, plus verge strips at 2.1-2.2 under the deck's edges. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0, road-on-deck 1, street-level 0.26, saddle-after-cap 0.11, clearance 2.5, end-step 0.01, grade-sides 0.23."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -36950,7 +36946,7 @@
     "notes": "Reader: SPOT agrees: Cornelis Lelylaan over the A10 West at the S106 oval, the southern deck carrying the tram and the carriageway. Panorama 00356 on it shows the railing and the far deck across the opening, with the motorway below. streetsUnder: the A10 at 0-0.15, plus verge strips at 1.4-1.9 under the edges. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 2.74, saddle-after-cap 0.12, clearance 2.84, end-step 0.02, grade-sides 0.23."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -37964,7 +37960,7 @@
     "panoramas": [
      "recording_2025-09-02_13-14-23_00119 (2025-09-02, heading 215)"
     ],
-    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 203.5 m2 > 180 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 (claude-opus-5-5) on 2026-12-17 (verdict confirmed); re-admit once the reading is under its ceiling. Reader: SPOT agrees: the rail viaduct over Haarlemmerweg (panorama: the tall columns). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.16, saddle-after-cap 0.04, clearance 6.63, end-step 0.02, grade-sides 0.31, rail-axis 172.3."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 203.5 m2 > 180 + 5 % in check-viaducts.edges.json, already over on main with the records lane's streetsUnder before lane viaduct-draw 2026-12-17; demoted there, the integrator's call). Read before by lane 0-B2 on 2026-12-17 (verdict confirmed); re-admit once the reading is under its ceiling. Reader: SPOT agrees: the rail viaduct over Haarlemmerweg (panorama: the tall columns). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.16, saddle-after-cap 0.04, clearance 6.63, end-step 0.02, grade-sides 0.31, rail-axis 172.3."
    },
    "reviewed": null
   },
@@ -42390,7 +42386,7 @@
     "notes": "Reader: SPOT agrees: the metro viaduct over Haarlemmerweg (panorama: beside the deck). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.99, over-land 0, road-on-deck 1, street-level 0.19, saddle-after-cap 0.11, clearance 6.56, end-step 0.02, grade-sides 0.31, rail-axis 169.7."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -53314,7 +53310,7 @@
     "notes": "Reader: Rail viaduct on columns over the streets and cycle paths by the roundabout (panorama 01447 under the deck at a column). The saddle of 0.7 comes from the long deck spanning a street and a raised verge; the check under the drawn ground decides. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.98, over-land 0, road-on-deck 1, street-level 1.92, saddle-after-cap 0.7, clearance 3.95, end-step 0.16, grade-sides 0.8, rail-axis 40.4."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -71380,7 +71376,7 @@
     "notes": "Reader: SPOT agrees: the metro viaduct over Aletta Jacobslaan (panoramas: under the deck on its columns), both pieces. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.84, over-land 0, road-on-deck 1, street-level -0.31, saddle-after-cap 0.12, clearance 4.94, end-step 0, grade-sides 0, layer-agrees 0, rail-axis 178.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -71877,7 +71873,7 @@
     "notes": "Reader: SPOT agrees: the metro viaduct over Aletta Jacobslaan (panoramas: under the deck on its columns), both pieces. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.84, over-land 0, road-on-deck 1, street-level -0.27, saddle-after-cap 0.11, clearance 4.91, end-step 0, grade-sides 0, layer-agrees 0, rail-axis 177.3."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -81948,7 +81944,7 @@
     "notes": "Reader: Rail deck over a street and its cycle paths (panorama 00206 under the deck). Three track decks side by side; all kept. Piece 1's end-step of 0.42 and road-on-deck of 0.71 are checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 3: bgt-deck 0.94, over-land 0, road-on-deck 0.71, street-level -0.22, saddle-after-cap 0.06, clearance 4.96, end-step 0.42, grade-sides 0.41, rail-axis 178.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -82325,7 +82321,7 @@
     "notes": "Reader: Rail deck over a street and its cycle paths (panorama 00206 under the deck). Three track decks side by side; all kept. Piece 1's end-step of 0.42 and road-on-deck of 0.71 are checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 3: bgt-deck 0.94, over-land 0, road-on-deck 1, street-level -0.25, saddle-after-cap 0.06, clearance 4.7, end-step 0.03, grade-sides 0.03, rail-axis 178.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -82756,7 +82752,7 @@
     "notes": "Reader: Rail deck over a street and its cycle paths (panorama 00206 under the deck). Three track decks side by side; all kept. Piece 1's end-step of 0.42 and road-on-deck of 0.71 are checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 3 of 3: bgt-deck 0.94, over-land 0, road-on-deck 1, street-level -0.37, saddle-after-cap 0.06, clearance 4.92, end-step 0.02, grade-sides 0.01, rail-axis 178.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -84364,7 +84360,7 @@
     "notes": "Reader: SPOT agrees: the tram on a deck over a street (panorama 00158 under it: the soffit and abutment; 00348 beside the track). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.89, over-land 0, road-on-deck 1, street-level -0.77, saddle-after-cap 0, clearance 4.05, end-step 0.03, grade-sides 0.08, rail-axis 88.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -91964,7 +91960,7 @@
     "notes": "Reader: SPOT agrees: rail deck over a street and cycle path (panorama 03783 under the deck). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.81, saddle-after-cap 0.05, clearance 4.25, end-step 0.06, grade-sides 0.21, rail-axis 89.8."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }

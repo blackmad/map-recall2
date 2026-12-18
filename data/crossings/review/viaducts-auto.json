@@ -1,7 +1,7 @@
 {
  "area": "viaducts-auto",
  "description": "The reader's decisions on the auto drafts of the viaduct census (scripts/crossings/auto.ts): rows whose checks failed, canal bridges, and the seeded spot-check sample of the auto passes. Each read on its sheet (artifacts/crossings/review-auto/<record id>.jpg: the orthophoto and a panorama).",
- "reviewer": "lane 0-B2 (claude-opus-5-5)",
+ "reviewer": "lane 0-B2",
  "on": "2026-12-17",
  "decisions": [
   {

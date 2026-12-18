@@ -436,7 +436,7 @@
     "untagged: OSM way 1216213130 (service) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -591,7 +591,7 @@
     "untagged: OSM way 1161260244 (footway) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -7450,7 +7450,7 @@
     "untagged: OSM way 1516651700 (pedestrian Dijksgracht) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -23254,7 +23254,7 @@
     "untagged: OSM way 597894525 (tram) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }

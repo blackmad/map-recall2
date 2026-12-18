@@ -238078,7 +238078,7 @@
     "untagged: OSM way 320058656 (tram) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "corrected"
    }
@@ -246894,7 +246894,7 @@
     "untagged: OSM way 687974550 (footway) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "corrected"
    }
@@ -252921,7 +252921,7 @@
     "untagged: OSM way 513872604 (rail Westelijke Ringspoorbaan) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -268236,7 +268236,7 @@
     "notes": "Ortho: three rail decks over the Jan van Galenstraat and its tram; panorama 00227 is under them (pier, soffit)."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    },
@@ -284150,7 +284150,7 @@
     "notes": "Ortho: two rail decks over the Jan Evertsenstraat; panorama 01826 is under them (piers, soffit, stair). The draft's third deck (4431-3) is a footbridge over the water and is left out."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -299415,7 +299415,7 @@
     "notes": "Ortho: three rail decks over the Robert Fruinlaan; panorama 00491 is under them (pier, soffit)."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    },
@@ -305081,7 +305081,7 @@
     "notes": "Ortho: three rail decks over the Hemsterhuisstraat; panorama 00981 is under them (painted abutments, soffit)."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -366776,7 +366776,7 @@
     "notes": "Ortho: Station Lelylaan on its rail viaduct over the Cornelis Lelylaan and the Lelyplein paths; panorama 00756 is in the station hall under the deck."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -399360,7 +399360,7 @@
     "notes": "Ortho: two rail decks over the Plesmanlaan and the water north of it; panorama 00947 is under them by the water. The draft's low deck east of the tracks (4431-2045, top -0.37) is the Plesmanlaan's own bridge over the water and is left out."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -399688,7 +399688,7 @@
     "untagged: OSM way 1539432832 (motorway_link Ringweg-West) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -406224,7 +406224,7 @@
     "untagged: OSM way 31563455 (steps) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -406962,7 +406962,7 @@
     "untagged: OSM way 166274061 (subway) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -432546,7 +432546,7 @@
     "untagged: OSM way 515946641 (subway Noord/Zuidlijn) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -462435,7 +462435,7 @@
     "untagged: OSM way 789640561 (motorway Ringweg-Zuid) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }

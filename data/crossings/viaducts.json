@@ -1488,7 +1488,7 @@
     "notes": "Census #11 (the rail viaduct's chain between the Westerdokskade and Tussen de Bogen). Ortho: the passage from the Haarlemmer Houttuinen to the Grote Bickersstraat / Hendrik Jonkerplein crosses under the viaduct at 52.3832 (BGT L0004.aa685ce66b27, dek h 2, and the west viaduct L0004.94e58b74). Panorama recording_2025-07-03_04-36-25_01780 (heading 28, Haarlemmer Houttuinen side) shows the old brick-arched viaduct face with glazed units in the arches and the passage arch ('tussen de bogen' sign); recording_2025-06-17_11-17-15_00108 (heading 215, Bickers side) shows the newer concrete deck on columns with units under it. Under the deck: the passage and arch units at street level, no water. AHN dtm 2.06-2.19 south, 1.31-1.59 north: streetUnder 1.79 (mean); deck top 5.9. Clipped to 50 m along the viaduct around the passage."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -2173,7 +2173,7 @@
     "notes": "Census #11 (the rail viaduct's chain, feedback place tussen-de-bogen-viaduct: 'water drawn under the arches and the deck overhead in strips with gaps'). Ortho: the four-track viaduct (BGT L0004.94e58b74, dek h 1) runs NW–SE between the Haarlemmer Houttuinen and the Westerdok; the Tussen de Bogen passage crosses under it at 52.3850 and the Tussen de Bogen walkway runs lengthwise under the arches. Panorama recording_2025-07-03_04-36-25_01840 (heading 50) is in the passage under the deck: a continuous concrete soffit, the arch units with the '(tussen) de bogen' sign, parked cars on the quay beyond. TMX7316010203-001973_pano_0000_000229 (2021, heading 288, from the water) shows the viaduct's columns standing on the quay with glazed units and the walkway under the deck at quay level, the water outside the deck's edge, not under it. Street level: AHN dtm 2.1 on the Haarlemmer Houttuinen side, dsm 1.3-1.7 on the quay (dtm has no data there): streetUnder 1.8. Deck top 6.5 (AHN dsm on the tracks). The deck is clipped to 150 m around the passage (52.3840-52.3858)."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -2882,7 +2882,7 @@
     "notes": "Census #11 (the Planciusstraat crossings of the rail chain). Ortho: the Planciusstraat passes under the north-west end of the viaduct (BGT L0004.94e58b74), between the Haarlemmerplein and the Planciusstraat north of the line. Panorama recording_2025-07-03_04-36-25_01882 (heading 12) stands at the passage: the viaduct's edge beam and round columns over the street, a 3.6 m height sign, the street running on under the deck at grade. AHN dtm 1.45/1.56 south and 1.12/1.22 north of the deck: streetUnder 1.34 (mean). The deck is the viaduct's last 50 m (clipped where the Tussen de Bogen record starts)."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -3226,7 +3226,7 @@
     "notes": "Census #11 (the Houtmankade crossing of the rail chain, clearance 5.7 m drawn). Ortho: the railway crosses the Houtmankade and the canal beside it on a short bridge between embankments (BGT L0004.fe054a over the street, L0004.6a7b0b over the quay and water, not taken). Panorama recording_2025-06-17_10-48-55_00760 (heading 212) is in the underpass: a flat soffit wall to wall, graffiti on the abutment walls, two lanes and a cycle track at street level; recording_2025-06-17_10-48-55_00772 (heading 51, from the south) shows the deck fascia over the street, the steel bascule frame of the rail bridge over the water beside it. AHN dtm on the street 0.95-1.6 (it climbs south to the Nassauplein side), deck top 6.4-6.6. streetUnder 1.25 (the mean of the four street samples)."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }

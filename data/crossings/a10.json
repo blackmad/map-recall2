@@ -7038,7 +7038,7 @@
     "notes": "Ortho: two rail decks over the Bos en Lommerweg and its tram. Panorama: under the deck (soffit, piers, station stairs)."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -14227,7 +14227,7 @@
     "notes": "Ortho: one rail deck over the Wiltzanghlaan. Panorama: under the deck (round piers, soffit)."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -15051,7 +15051,7 @@
     "untagged: OSM way 1270857685 (secondary Henk Sneevlietweg) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -15422,7 +15422,7 @@
     "untagged: OSM way 1270857699 (motorway_link Ringweg-West) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -15851,7 +15851,7 @@
     "untagged: OSM way 293658509 (motorway_link Ringweg-West) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    },
@@ -16589,7 +16589,7 @@
     "untagged: OSM way 1332839357 (motorway_link Ringweg-West) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -17256,7 +17256,7 @@
     "untagged: OSM way 1269325990 (motorway Ringweg-West) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -17548,7 +17548,7 @@
     "notes": "Ortho: two rail decks over the Kabelweg, which dips under them (street -1.9 to -2.55). Panorama 02254: inside the underpass (curved retaining wall, lights)."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -27924,7 +27924,7 @@
     "notes": "Ortho: the A10 bridge over the Amstel with the Amsteldijk and Joan Muyskenweg under its east end. Panorama: on the deck (parapet, river)."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
@@ -28146,7 +28146,7 @@
     "notes": "Ortho: one rail deck over a cycle path. Panorama: inside the underpass (lit, graffiti, daylight at the far end)."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    },
@@ -28814,7 +28814,7 @@
     "untagged: OSM way 519091117 (rail Gooilijn) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-12",
     "verdict": "confirmed"
    }
