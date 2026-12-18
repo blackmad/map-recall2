@@ -85,3 +85,37 @@ console.log(`houseboats: ok (${boats.length} boats, ${failed} without geometry, 
   for (const id of ['w490964570', 'w976907379']) assert.equal(draw(id).draw, 'hidden', `${id}: not a houseboat on the photo`);
   console.log(`houseboats: pinned sites ok (IJburg harbour ${ships.length}/${harbour.length} ships, Slurink and w844373451 bare pontoons)`);
 }
+
+// Storeys measured on the AHN4 DSM (houseboat plan G7, 2026-12-18; scripts/houseboat-kinds/storeys.ts).
+// Two-storey arks the OSM tags drew as one; a tall one-storey glass pavilion row on the Amstel and
+// a partial upper storey stay unmeasured; and the rule's own cut-offs.
+{
+  const { storeyLevels, storeyFeatures, WATER_NAP } = await import('./houseboat-kinds/storeyLevels.ts');
+  const { boats: verdicts }: { boats: Record<string, number> } = JSON.parse(fs.readFileSync('scripts/houseboat-kinds/storey-levels.json', 'utf8'));
+  const twoStorey = {
+    w280116514: 'ark at 52.3577, 4.9685, cabin top 6.1 m above the water',
+    w276997922: 'ark at 52.3416, 4.8481, 5.9 m',
+    w276997937: 'its neighbour (52.3419, 4.8482), 5.7 m over the whole outline',
+    w280516461: 'ark at 52.4244, 4.8582, 5.7 m',
+    w276272668: 'ark at 52.3773, 4.8695, 5.9 m',
+  };
+  for (const [id, where] of Object.entries(twoStorey)) assert.equal(verdicts[id], 2, `${id}: two storeys measured, ${where}`);
+  // Amstel glass pavilions (52.3667, 4.8925): one tall storey, 4.3-5.3 m; OSM says 1, AHN must not say 2.
+  for (const id of ['w266907899', 'w266907900', 'w266907901', 'w266907902', 'w266907903']) assert.ok(verdicts[id] !== 2, `${id}: Amstel pavilion is not two storeys`);
+  // Fitzcarraldo (OSM 2): its upper deckhouse covers a fifth of the hull; too small to call, so OSM's tag stands alone.
+  assert.equal(verdicts.w276997857, undefined, 'Fitzcarraldo: partial upper storey not measured');
+  // Stale outlines (the photo pass's empty berths) never get a verdict.
+  for (const b of boats as Houseboat[]) if (b.stale) assert.equal(verdicts[b.id], undefined, `${b.id}: stale outline has no measured levels`);
+  const counts = Object.values(verdicts).reduce((a, v) => { a[v] = (a[v] ?? 0) + 1; return a; }, {} as Record<number, number>);
+  assert.ok(counts[2] >= 150 && counts[2] < 400, `two-storey verdicts in a plausible range (${counts[2]})`);
+  // The rule: a flat roof 2.6 m up is one storey, 5.6 m two; a roof light over 10 % is not a storey.
+  const flat = (h: number, n = 200, extra: number[] = []) => storeyFeatures(n, [...new Array(n - extra.length).fill(h), ...extra]);
+  assert.equal(storeyLevels(flat(2.6)).levels, 1);
+  assert.equal(storeyLevels(flat(5.6)).levels, 2);
+  assert.equal(storeyLevels(flat(4.4)).levels, null, 'between bands: no level');
+  assert.equal(storeyLevels(flat(2.6, 200, new Array(20).fill(5.6))).levels, 1, 'a 10 % roof light is not a storey');
+  assert.equal(storeyLevels(flat(2.6, 200, new Array(60).fill(9))).levels, null, 'canopy over the roof: no level');
+  assert.equal(storeyLevels(storeyFeatures(200, new Array(100).fill(2.6))).levels, null, 'half the outline open water in 2020: no level');
+  assert.ok(Math.abs(WATER_NAP + 0.4) < 1e-9);
+  console.log(`houseboats: storeys measured on ${Object.keys(verdicts).length} boats (${JSON.stringify(counts)}), pinned two-storey arks ok`);
+}
