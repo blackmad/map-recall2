@@ -37,6 +37,17 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - **P1, after 0-B lands and before G2d: LOD 1 refinement pass.** The baked LOD 1 cells have 25–80 m² of crack per
   cell (2,182 m² over the 49) and about a fifth of each cell floats > 5 cm (p99.9 0.25–4.9 m); far cells keep today's
   worker build until then (G2b uses the bake at LOD 0 only).
+- **Decisions 2026-12-18 (relayed from David):**
+  - **Retire the add-on lids.** Bridges and tunnels get built into the ground itself (G2c constraints in the bake), so
+    the road and embankment run straight over, even though it takes longer. G2c is the priority fix for covered
+    passages and decks. Until then the covered passages are "looks right, or off behind `?coveredPassages=1`", with no
+    growth of the lid code.
+  - **Road markings:** phase 1 is a census plus carrying the existing paint unbroken over decks and junctions (for
+    example the lane paint and medians that stop over the passage roofs). Lane and edge lines on big roads are phase 2.
+  - **Registered decks go on by default** after a blind review sheet passes (every registered record, default vs
+    registered, path level and air, beside the ortho/panorama, shuffled, judged by a fresh reviewer; a loss demotes
+    the record) and five rides of David's choice come back OK; then flip with the caps published and
+    `?dryWayDecks=0` kept for a week. Ground v2's default still waits on David's own ride.
 - **Open in ground v2:** raised fills 1–3 m above the bake around Oosterdok / Prins Hendrikkade (cell 0_0) need a
   ride look; G2c (decks, caps, cuts, portals as partition constraints, retire `clipMeshAtCuts` and lids) waits on the
   crossing records; G2d (default on) waits on David's ride, keep `?groundV2=0` a week after.
