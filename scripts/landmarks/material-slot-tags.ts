@@ -1973,6 +1973,18 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     concrete: {slot: 'paint', why: 'light painted overhanging eaves board, canopies and dormer cheeks (w02-163, w03-30), not concrete'},
     greyBrick: {slot: 'stone', why: 'grey sills and the water table over the souterrain (w02-163)'},
   },
+  // The bOTEL rooftop sign (botel-sign.ts, 2026-12-17, David: "botel could do a better job capturing the look of the sign"),
+  // colours read off the reference photos (hb-shots/botel/david-reference.png): orange-red faces, darker red sides, and each
+  // letter's neon as it shows at night. The game has no night mode, so the tubes draw lit by day in their night colour.
+  'houseboat-botel': {
+    brick: {slot: 'paint', measured: '#f8603a', why: 'palette name only: the orange-red faces of the bOTEL letters, not brick'},
+    copper: {slot: 'paint', measured: '#c43c25', why: 'palette name only: the darker red sides of the bOTEL letters, not copper'},
+    concrete: {slot: 'paint', measured: '#ff3a2a', why: 'palette name only: the red neon outline of the b (frame would read as a window to the opening audit)'},
+    gold: {slot: 'paint', measured: '#ffc93a', why: 'palette name only: the yellow neon outline of the O'},
+    green: {slot: 'paint', measured: '#45e05a', why: 'palette name only: the green neon outline of the T'},
+    blue: {slot: 'paint', measured: '#3a8cff', why: 'palette name only: the blue neon outline of the E'},
+    pink: {slot: 'paint', measured: '#ff3fb0', why: 'palette name only: the magenta neon outline of the L'},
+  },
   'casa-rosso': {
     greyBrick: {slot: 'paint', why: 'palette name only: the black-painted screen front, the marquee box, the canopy and the entrance posts (b_20250114_1026_Track06_Sphere_00114), not brick'},
     stone: {slot: 'paint', why: 'grey metal coping of the screen'},

@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-17",
+      "title": "The Botel's sign looks like the real one",
+      "text": "The Botel at NDSM now carries its real rooftop sign: five big, rounded orange-red letter-rooms spelling bOTEL, a bulbous b, a drum O, a T with an off-centre stem, an E with glazed slots and a stylised L, with round portholes and each letter outlined in its own neon colour. The funnels the real ship does not have are gone.",
+      "where": [
+        4.8894,
+        52.4007
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-botel-sign-before.jpg",
+          "alt": "Botel with thin box letters spelling BOTEL",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-botel-sign-after.jpg",
+          "alt": "Botel with chunky rounded bOTEL letters outlined in neon",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "A covered cycle passage under the Jan van Galenstraat",
       "text": "The cycle path that runs under the Jan van Galenstraat embankment east of the A10 no longer cuts an open trench across the street. It now passes through a short covered passage with a portal at each end, and the street, verges and cycle lanes run on unbroken above it. Road bridges over the railway at Ringweg-West and the IJburglaan also no longer dip onto the tracks at their ends.",
       "where": [

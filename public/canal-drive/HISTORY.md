@@ -19,6 +19,16 @@
   interpolated 0.3–1.2 m and dipped onto the ballast; the end now takes the other end's level (`voidEnds`). Pins
   `ringweg-west-rail-deck-ends`, `a10-ijburglaan-tram-deck-end`; rail-joins new failures 13 → 7, allow list 709 → 706.
 
+## Botel sign redrawn as the real bOTEL letters (2026-12-17)
+
+- David: "botel could do a better job capturing the look of the sign". New `scripts/landmarks/botel-sign.ts` (tested):
+  five 6 m rounded letter-rooms reading bOTEL across 44 m of the top deck, portholes, a neon outline band per letter in
+  its night colour. `addBlockSign3D` now has no callers. The twin funnels are gone (not on the real ship, and the letters
+  stand where they were). The Botel is at 39,878 of its 40,000-triangle cap: cut elsewhere before adding detail.
+- Kit limits: no night glow (the game has no night mode or emissive path for the houseboat builder), sharp letter
+  edges (no bevel within budget), plain land-facing backs, letters smaller than the photo because the model's top deck
+  is shorter than the real one.
+
 ## Enamel signs, a closer camera and the arrival card in the overlay (2026-12-17)
 
 - From the design rethink David said go on (https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz): the four pieces the
