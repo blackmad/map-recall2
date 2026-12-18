@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## CI: frame counts and street hashes report, they no longer block (2026-12-18)
+
+- David: "do we think the checks are actually worth it?" The desktop frame-count gate had been red since 8 Dec and the
+  street-appearance input-hash assertion went red after almost every building merge (17 re-records, every cohort
+  byte-identical), so neither blocked anything and both hid real reds. Frame counts now run three desktop poses
+  (westerkerk, belt-36s, aerial-nieuwmarkt-user) on pushes and PRs and the full 13 poses, iPhone included, nightly;
+  the gate is report-only. The street audit warns on input-hash drift and still fails when a cohort stops reproducing.
+- PR 433's branch had committed a self-referencing `node_modules` symlink from its worktree; dropped in the merge.
+
 ## Houseboat generator G3-G8: shared kit, near tier, hold roofs, quays, storeys (2026-12-18)
 
 - G3: the pure geometry of `scripts/landmarks/houseboat-kit.ts` moved to `src/canalRecall/houseboatKit.ts` (bespoke
