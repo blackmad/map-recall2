@@ -61,7 +61,15 @@
         {
           "src": "whats-new/2026-12-18-generic-shops-before.jpg",
           "alt": "Before: the unknown shop as a furniture showroom, a Turkish bakery with plain loaves, a sparse sports shop",
-          "caption": "Before"
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.06,
+              0.3,
+              0.88,
+              0.45
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-18-generic-shops-after.jpg",
