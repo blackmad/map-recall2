@@ -1,7 +1,7 @@
 // Screen-space detectors on the blind sheets' frames (Lane L, 2026-12-18), per place, before and after, as ratchets:
 //
 //   sky      sky or background showing through the ground: pixels in the lower half of a rider frame (all of an aerial
-//            frame below its top tenth) within SKY_TOL of a sky colour of the same frame (skyPalette; the aerial uses its
+//            frame below its top tenth) within about SKY_TOL (5-bit cells) of a sky colour of the same frame (skyPalette; the aerial uses its
 //            place's rider-frame sky), in px
 //   plates   large untextured plates: 8 × 8 blocks of one exact colour (the textured ground never is) in the lower half
 //            of a rider frame, in a run of PLATE_RUN or more blocks in a row (a slab, not a painted line), in blocks
@@ -37,12 +37,19 @@ export function skyPalette(m: Img): [number, number, number][] {
   return [...seen.values()];
 }
 
+/** A 32³ lookup (5 bits a channel) of the cells within SKY_TOL of a palette colour: the per-pixel test in O(1). */
+function skyTable(sky: [number, number, number][]): Uint8Array {
+  const t = new Uint8Array(32768), q = (v: number) => Math.max(0, Math.min(31, v >> 3));
+  for (const [r, g, b] of sky) for (let i = q(r - SKY_TOL); i <= q(r + SKY_TOL); i++) for (let j = q(g - SKY_TOL); j <= q(g + SKY_TOL); j++) for (let k = q(b - SKY_TOL); k <= q(b + SKY_TOL); k++) t[(i << 10) | (j << 5) | k] = 1;
+  return t;
+}
+
 export function measure(m: Img, sky: [number, number, number][], air: boolean): Reading {
-  const y0 = air ? Math.floor(m.h / 10) : Math.floor(m.h / 2);
+  const y0 = air ? Math.floor(m.h / 10) : Math.floor(m.h / 2), table = skyTable(sky), isSkyPx = (r: number, g: number, b: number) => table[((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3)] === 1;
   let skyN = 0, shards = 0, plates = 0;
   for (let y = y0; y < m.h; y++) for (let x = 0; x < m.w; x++) {
     const [r, g, b] = px(m, x, y);
-    if (sky.some(s => Math.abs(s[0] - r) <= SKY_TOL && Math.abs(s[1] - g) <= SKY_TOL && Math.abs(s[2] - b) <= SKY_TOL)) skyN++;
+    if (isSkyPx(r, g, b)) skyN++;
     if (x >= 2 && x < m.w - 2 && y >= 2 && y < m.h - 2) {
       const l = lum(m, x, y);
       const across = (a: number, c: number, a2: number, c2: number) => (Math.abs(l - a) > SHARD_DL && Math.abs(l - c) > SHARD_DL && Math.sign(l - a) === Math.sign(l - c)) || (Math.abs(l - a2) > SHARD_DL && Math.abs(l - c2) > SHARD_DL && Math.sign(l - a2) === Math.sign(l - c2));
@@ -55,7 +62,7 @@ export function measure(m: Img, sky: [number, number, number][], air: boolean): 
       const [r0, g0, b0] = px(m, bx, by);
       let flat = true;
       for (let y = by; y < by + 8 && flat; y++) for (let x = bx; x < bx + 8; x++) { const [r, g, b] = px(m, x, y); if (r !== r0 || g !== g0 || b !== b0) { flat = false; break; } }
-      const isSky = sky.some(s => Math.abs(s[0] - r0) <= SKY_TOL && Math.abs(s[1] - g0) <= SKY_TOL && Math.abs(s[2] - b0) <= SKY_TOL);
+      const isSky = isSkyPx(r0, g0, b0);
       if (flat && !isSky) run++; else { if (run >= PLATE_RUN) plates += run; run = 0; }
     }
     if (run >= PLATE_RUN) plates += run;

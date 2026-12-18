@@ -33,7 +33,7 @@ async function openPage(browser: Browser, side: Side, device: Device, first: { a
   const ctx = await browser.newContext(device === 'phone' ? { viewport: VIEWPORT.phone, deviceScaleFactor: 1, isMobile: true, hasTouch: true } : { viewport: VIEWPORT.desktop });
   const page = await ctx.newPage();
   await page.addInitScript(() => { let s = 0x5eed1234; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }; });
-  for (const s of opts.serve ?? []) await page.route(u => u.pathname.startsWith(s.prefix), route => {
+  for (const s of opts.serve ?? []) await ctx.route(u => u.pathname.startsWith(s.prefix), route => {
     const file = join(s.dir, new URL(route.request().url()).pathname.slice(s.prefix.length));
     return existsSync(file) ? route.fulfill({ body: readFileSync(file), contentType: 'application/octet-stream' }) : route.fulfill({ status: 404, body: '' });
   });
