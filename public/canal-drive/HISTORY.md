@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## The ground under `?levels=1`: one surface on top, smooth shading, less paving on banks (2026-12-18)
+
+- Grey through green: green fills and paving drape the same relief on their own triangulations, so they cross.
+  `levels/settle.ts` orders the layers and lowers the one below; poke-through on 7 cells 10,088 -> 686 m2.
+- Choppy hills: normals now come from the relief's gradient, not each triangle's plane (shade jumps over 4 degrees
+  1.5 -> 0.1 %, near true by construction). Open meadows lose the courtyard grey-green (`MEADOW_TONE`).
+- `levels/slopePaving.ts`: paving draped up an embankment becomes grass from 15 degrees, except on ramps, by decks and
+  by quays. Class j over the ring 25,089 -> 11,645 m2; all ridden classes 268,035 -> 239,754 (grass is not counted, so
+  part of this is by construction).
+- Land is drawn under decks 1.5 m or more up: the survey's deck polygons hid it, and the Ringweg-West fly-over stood
+  over a hole.
+- The car-road smoothing is back on, blended out near every deck (`smoothFade`).
+- Nine records fall back to the default drawing by name (`game.levelsOff`).
+- Everything is in the worker's cell build, and off without `?levels=1` (byte-identical).
+
 ## Seam skirts: no more tears between ground pieces (2026-12-18)
 
 - David (0497d907, Vossiusstraat by the Vondelpark): "so many little tears in the ground": pale slivers along the

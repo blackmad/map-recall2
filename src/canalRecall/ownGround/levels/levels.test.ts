@@ -96,6 +96,10 @@ test('crossings: by tags; by a BGT raised polygon over a ground one with no brid
   assert.equal(byPair.get('1-4')?.source, 'untagged');
   assert.equal(byPair.get('1-4')?.upper, null);
   assert.equal(findCrossings([street, grade], signs, { groundAt: () => 1 })[0]?.rule, 'same-level');
+  // At grade on a slope: the approaches 1.5 m apart, but the DSM lies on the ground at the crossing; a thing standing 2 m over it stays unexplained.
+  const slope = (p: Vec2) => Math.abs(p[0] - 80) >= 2 ? 0 : Math.abs(p[1]) > 2 ? 1.5 : 0.75;
+  assert.equal(findCrossings([street, grade], signs, { groundAt: slope, dsmAt: p => slope(p) })[0]?.rule, 'same-level');
+  assert.notEqual(findCrossings([street, grade], signs, { groundAt: slope, dsmAt: () => 3 })[0]?.rule, 'same-level');
   assert.equal(byPair.has('1-5'), false);
   // layer=1 with no bridge tag: ranked over the street (OSM's stacking order), though its level is the ground.
   assert.equal(byPair.get('1-6')?.upper, 6);

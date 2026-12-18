@@ -45,7 +45,7 @@ import { laneStrips, type StripStats } from './laneStrips.js';
 import { findStopIslands, stopIslandMeshes, type Platform, type StopIslandStats } from './stopIslands.js';
 import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type SurveyGap, SURVEY_GAP_MIN_R } from './pockets.js';
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
-import { carriageSmoother } from './levels/carriageSmooth.js';
+import { smoothFade, carriageSmoother } from './levels/carriageSmooth.js';
 import { clearEnvelope, envelopeAt, type ClearStats, type EnvelopeRecord } from './levels/envelopes.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
 import { coveredTopLayer } from './coveredTop.js';
@@ -198,6 +198,8 @@ export interface CellInput {
   coveredPassages?: boolean;
   /** GroundStore `levels` with `levelsSmooth` (levels step 2): ground-level carriageways on their car way's smoothed long profile (levels/carriageSmooth.ts); absent: as before. */
   levelsSmooth?: boolean;
+  /** Rings the smoothing is blended out round (levels/carriageSmooth.ts smoothFade): the crossing records' decks and the model's envelopes near the cell. */
+  levelsSmoothOff?: Vec2[][];
   /** GroundStore `levels` (levels step 3a): the model records' clear envelopes near the cell (levels/envelopes.ts); absent: as before. */
   levelsEnvelopes?: EnvelopeRecord[];
   /** Street trials the page moved off their defaults (groundFixes.ts GROUND_TRIALS / trialOn, lane street-fixes-20261211); absent: the defaults. */
@@ -440,7 +442,9 @@ export function buildCell(input: CellInput): BuiltCell {
     const win: [number, number, number, number] = [input.rect[0] - 40, input.rect[1] - 40, input.rect[2] + 40, input.rect[3] + 40];
     const idx = new RoadIndex([input.roads, ...(input.roadsAround ?? [])], win);
     const inCarriage = (x: number, y: number) => idx.findAll(x, y).some(k => idx.records[k].h === 0 && idx.drawClass(k) === 'carriage');
-    return carriageSmoother(all, inCarriage, surface.ground, win);
+    // Blended out over every deck's and record's approaches (smoothFade): there the decks were fitted to the relief as it is.
+    const fade = smoothFade([...(input.levelsSmoothOff ?? []), ...surface.decks.map(d => Array.from(d.profile.x, (x, i) => [x, d.profile.y[i]] as Vec2))], win), sm = carriageSmoother(all, inCarriage, surface.ground, win);
+    return { delta: (x: number, y: number) => { const f = fade(x, y); return f > 0 ? f * sm.delta(x, y) : 0; } };
   })() : null;
   const landGround = smoother ? (x: number, y: number) => surface.ground(x, y) + smoother.delta(x, y) : surface.ground;
   const bound = fine && input.floatBound !== false ? floatBoundGrid(landGround, step, FLOAT_BOUND_TOL_M) : null;
@@ -540,7 +544,11 @@ export function buildCell(input: CellInput): BuiltCell {
     for (let k = 0; k < ok.length; k++) ok[k] = (k < roadIndex.own ? !roadSkipped.has(k) : roadIndex.records[k].h === 0 || !!lowDeck?.(k)) ? 1 : 0;
     return (k: number) => ok[k] === 1;
   })() : null;
+  // The level model: under a deck standing UNDER_DECK_LAND_M or more over the ground the survey's polygons are the deck's, so
+  // they hide no land: the ground below it is drawn (the Ringweg-West fly-over stood over a hole).
+  const landUnderDeck = (x: number, y: number, h: number) => !!input.settle && surface.decks.length > 0 && [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => surface.deckWeight(x + dx, y + dy) >= 1 && surface.height(x + dx, y + dy) - surface.ground(x + dx, y + dy) >= UNDER_DECK_LAND_M);
   const underOwnSurface = (x: number, y: number) => {
+    if (landUnderDeck(x, y, step / 2)) return false;
     const h = step / 2 + CULL_MARGIN_M;
     if (cover && surveyed) {
       const k = cover.find(x, y);
@@ -579,7 +587,7 @@ export function buildCell(input: CellInput): BuiltCell {
     return false;
   };
   const underGreen = (x: number, y: number) => {
-    if (!greenRings.length) return false;
+    if (!greenRings.length || landUnderDeck(x, y, step / 2)) return false;
     const h = step / 2 + 0.25, probes: Vec2[] = [];
     for (const dx of [-h, 0, h]) for (const dy of [-h, 0, h]) probes.push([x + dx, y + dy]);
     if (cover && probes.some(q => cover!.find(q[0], q[1]) >= 0)) return false;
@@ -626,6 +634,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const ax = p[a], ay = p[a + 1], bx = p[b], by = p[b + 1], cx = p[c], cy = p[c + 1];
       const minX = Math.min(ax, bx, cx) - 0.1, maxX = Math.max(ax, bx, cx) + 0.1;
       const minY = Math.min(ay, by, cy) - 0.1, maxY = Math.max(ay, by, cy) + 0.1;
+      if (landUnderDeck((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, maxY - minY) / 2)) { keep.push(idx[t], idx[t + 1], idx[t + 2]); continue; }
       if (cover && ownPark && cover.every(minX, minY, maxX, maxY, ownPark)) continue;
       if (roadCover && roadDrawn && !overCover((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, maxY - minY) / 2) && roadCover.every(minX, minY, maxX, maxY, roadDrawn)) continue;
       const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3;
@@ -1162,6 +1171,9 @@ function flatDeckTest(rings: readonly (readonly Vec2[])[]): (x: number, y: numbe
 
 /** Layers the portal clip leaves alone (tunnels.ts clipMeshAtCuts): structures, water, solid furniture, rails. */
 const NO_PORTAL_CLIP: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['deckBody', 'deckTop', 'water', 'quay', 'bollard', 'furniture', 'hedge', 'track', 'ballast']);
+
+/** A deck this far over the ground hides no land under it, metres. */
+const UNDER_DECK_LAND_M = 1.5;
 
 /** Layers that do not hide the land from above (vertical faces, thin marks on bands, the land itself). */
 const NOT_COVER: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['land', 'kerb', 'bollard', 'furniture', 'hedge', 'deckBody', 'paint', 'tram', 'track']);

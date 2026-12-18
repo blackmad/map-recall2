@@ -216,6 +216,15 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - **Deck verdict corrected:** about 21 of the 26 ties show identical panes (registered changes nothing there, e.g. 20
   solitudolaan-rail); count them as "no change", not ties: 15 win, ~5 tie, 8 loss. Place 18 (a10-changiweg-over-rail):
   registered adds the deck but walls the under-space with grey boxes and a slab where the photo is open.
+- **Ground night (2026-12-18, lane/ground-tonight-20261218, behind `?levels=1`; HISTORY):** open after it:
+  - 8 registered decks that lost the blind review and `auto-motorway-link-layer-1-3931-1556` are drawn as the default
+    draws them (`game.levelsOff` with the reason in data/crossings): each needs its deck fixed, then the key removed.
+  - `check:ground-spots --levels` fails at Overschiestraat (shards, no slot at the underpass) and Sportparklaan
+    (shards), as it did with levels before this lane.
+  - Class k (shallow paved slopes) is barely touched, and paving moved off a bank leaves steep land under it.
+  - 34 untagged crossings stay unexplained (29 with approaches 1-2.5 m apart); no rule settles them without guessing.
+  - Raised ways with no span: the Ringweg-West fly-over is fixed and pinned; the others are only classified
+    (`levels-crossing-gate.ts --spans-only`), no deck built.
 - **Level-first road model (plan section 9; David: go, step 1 only, inside the ring, `?levels=1`):** extract fixes (rail
   bridge/tunnel/layer/covered, `bridge:structure`, BGT below-ground surfaces and overbruggingsdeel) plus a typed `levels`
   module and `npm run levels:audit` (lane/levels-step1-20261218). Node passes (lane0-levels-passes-20261218): 434 of
@@ -225,8 +234,9 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   byte-identical): deck tops from the DSM where cached, else the registered record, else the chain chord; kind rules
   per plan section 11 (portal first; roofed passage only rail over a street; road over a motorway slab/piers; truss and
   arches only by record); stack order (same-level 3, bgt-stack 21, tunnel-layer 3, approach 1, DSM 2, 128 left drawn as
-  today); 8 records fall back to registered heights (data/crossings/levels-fallback.json). Smoothing is off inside
-  `?levels=1` (`?levelsSmooth=1` on): it caused 7 of 12 worse deck edges; report that to David, who picked it.
+  today); 8 records fall back to registered heights (data/crossings/levels-fallback.json). Smoothing is on inside
+  `?levels=1` since 2026-12-18, blended out within 35-65 m of every deck, record ring and envelope (it caused 7 of 12
+  worse deck edges before); `?levelsSmooth=0` turns it off.
   Blind sheet vs registered decks: 2 wins (14, 20), 1 loss (15, since fixed to the record's 4.91 m), 11 identical.
   Open: Ouderkerkerdijk 1.7 m ripple already with dryWayDecks=registered; auto-ringweg-zuid-40-4202 DSM 6.96 vs record
   8.91; step 3a (clear envelope under every lower section, piers outside the road, slab soffit) in progress.
