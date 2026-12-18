@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Gate part `ground` apart from the look specs (2026-12-18)
+
+- check:ground-spots and check:viaducts moved from part rest to a fifth part, ground (its own CI job). Beside them on the
+  4-core runner the look e2e specs timed out or lost their browser (main: 3 of 4 rest runs 12-17/18), and rest ran 44–56
+  min of a 60 min job timeout. The shadow-fill spec also gets 600 s (it needs 204 s alone on a dev container).
+
 ## De Bogen east taper; void-end road decks ramp instead of a cliff (2026-12-18)
 
 - check:rail-joins is down to 0 new failures: the heavy-rail 6.5 m masonry floor under Haarlemmer Houttuinen holds
