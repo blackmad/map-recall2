@@ -190,6 +190,35 @@
   a fresh profile stayed on boat and the street points were swapped for a boat route. `travel=bike` now means street.
   The hash clearing itself after one play is intended (`race-hash-not-sticky.spec.ts`).
 
+## Houseboats: ships on rectangles, oversize pontoons, VOC ship, Pollux, De Ceuvel, Slurink (2026-12-17)
+
+- Plan (David approved "yes"): https://claude.ai/artifact/7vb53QBZxP4NYnmUVDMRH8. Done here: G10, G1, G2, G9 and
+  one-offs 1-4. Nessy, Najade and Doris belong to the low-poly upgrade thread, not this one.
+- **G1, ships on rectangles:** the shape classifier (`classifyHouseboatHull`) cannot see a ship in a four-corner
+  outline, so 220 long rectangles (>= 20 m, >= 3.5:1, no photo form) drew as box arks. All 249 unlabelled long
+  rectangles were read on the 2026 orthophoto (`scripts/houseboat-kinds/rect-labels.json`, city-labels codes plus
+  `ag` = pitched ark): 108 ships, 112 arks, 8 not boats/empty, 21 unseen. enrich.ts reads it only where the older
+  label files say nothing or "unseen". A labelled ship on a rectangle gets a synthetic hull plan
+  (`src/canalRecall/houseboatShipPlan.ts`, a 14-vertex port of the kit's `syntheticShipRing`); 96 of the 220 now draw
+  as ships. A rectangle cannot say which end is the bow, so the bow end is hashed (open below).
+- **G2:** outlines over 600 m² draw as a bare pontoon. 600 sits in the gap between the largest real ark (418 m²) and
+  the next outline (703 m²) and matches `MOORING_MAX_AREA_M2`. `scripts/houseboat-kinds/oversize.ts` lists them and the
+  ships over 400 m² as one-off candidates. Arks wider than 8 m were checked (about 45): real wide homes, left as drawn.
+- **G9:** ark roof = OSM tag, else photo, else flat. On the 112 labelled arks: 100 flat, 12 pitched, 0 barrel (the
+  hash drew 22 % gabled, 23 % barrel). `houseboatReceipt(boat)` records where kind, hull, roof and colour came from.
+- **G10:** `scripts/check-houseboats.ts` pins the IJburg ship harbour (>= 28 of the 40 x 6.6 m rectangles draw as
+  ships, six ids pinned by kind), Slurink and w844373451 as bare pontoons, nothing over 600 m² as an ark cabin.
+  `scripts/houseboat-kinds/sites.ts <tag>` draws the aerial beside Node renders of the generator.
+- **One-offs** (`scripts/landmarks/<id>-builder.ts`, registered by `register-oneoff-boats.ts`, pinned in
+  `scripts/check-oneoff-boats.ts` = `npm run check:oneoff-boats`, in the gate): `voc-amsterdam` (13.1k tris, hull
+  traced from the 2026 photo, suppresses OSM w324827054), `pollux` (10.7k; berth found on the 2026 photo at the west
+  end of the NDSM wharf, 52.39875, 4.89075; the plan's w896817705 is a different barge, and the 2022 photo had her at
+  the long NDSM pier), `de-ceuvel` (16 BAG pand boats on land, suppresses 16 pands and w294351817/8),
+  `bunkerstation-slurink` (on w280034281). New `scripts/landmarks/tall-ship-kit.ts` (square rig, furled yards,
+  shrouds, stays, bowsprit; tested). Kit limits: no running rigging or set sails, simplified carving, boxed stern
+  galleries, no lettering.
+
+
 ## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
 
 - David's decisions (Lane 0 of the reported-issues plan): ship ground v2 at the round-2 budgets, viaducts record by
