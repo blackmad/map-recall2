@@ -67,7 +67,10 @@ async function main(): Promise<void> {
     if (runLo.length < 2 || runUp.length < 2) continue;
     const clipped = polygonClipping.intersection([band(runLo, LOWER_HALF_M)] as Polygon, [band(runUp, uh)] as Polygon);
     const a = at(-RUN_M).p, b = at(RUN_M).p;
-    for (const poly of clipped) out.push({ id: `x-${c.upper}-${c.lower}-${Math.round(c.at[0])}-${Math.round(c.at[1])}`, upper: c.upper, lower: c.lower, source: c.source, ring: poly[0].slice(0, -1).map(p => ll(p as Vec2)), nap: r2(z0), from: ll(a), to: { at: ll(b), nap: r2(z1) }, top: r2(top), topFrom, ...(up.tags.railway ? { rail: true as const } : {}) });
+    // A footprint that meets a record's deck ring is the record's (its caps and levels; a second floor there moved the
+    // record's saddle and deck ends: amstelveenseweg-ring-decks, auto-motorway-link-layer-1-3532-3244).
+    const meets = (ring: Vec2[]) => recordRings.some(g => ring.some(p => insideRing(g, p[0], p[1])) || g.some(p => insideRing(ring, p[0], p[1])));
+    for (const poly of clipped) if (meets(poly[0] as Vec2[])) skipped.record++; else out.push({ id: `x-${c.upper}-${c.lower}-${Math.round(c.at[0])}-${Math.round(c.at[1])}`, upper: c.upper, lower: c.lower, source: c.source, ring: poly[0].slice(0, -1).map(p => ll(p as Vec2)), nap: r2(z0), from: ll(a), to: { at: ll(b), nap: r2(z1) }, top: r2(top), topFrom, ...(up.tags.railway ? { rail: true as const } : {}) });
   }
   mkdirSync('public/data/extracts/amsterdam/levels-v1', { recursive: true });
   writeFileSync(MODEL_ENVELOPES_PATH, JSON.stringify({ version: 1, note: 'levels-envelopes-model.ts (plan 13.2): envelopes of the ordered crossings no record holds; read only with ?levels=1', envelopes: out }) + '\n');
