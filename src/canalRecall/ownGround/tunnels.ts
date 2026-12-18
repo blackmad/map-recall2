@@ -1243,6 +1243,11 @@ export function cutOpenRings(c: Cut): Vec2[][] {
   return out;
 }
 
+/** The strip's outline under its cover (Cut.cover), or null: the roof's footprint over a covered passage. */
+export function cutCoverRing(c: Cut): Vec2[] | null {
+  return c.cover ? cutRing(c, c.cover.from, c.cover.to) : null;
+}
+
 /** Unit left normal at station i (mean of the adjacent segments' directions). */
 function normalAt(c: Cut, i: number): Vec2 {
   const a = Math.max(0, i - 1), b = Math.min(c.x.length - 1, i + 1), dx = c.x[b] - c.x[a], dy = c.y[b] - c.y[a], l = Math.hypot(dx, dy) || 1;
