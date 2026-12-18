@@ -62,6 +62,7 @@ import { streetHalfWidth, underTest } from './railBridge.js';
 import { underpassSpans, type RailSpan } from './railSpans.js';
 import { CROSSINGS, crossingIndex } from './crossings.js';
 import { sealTJunctions } from './tjSeal.js';
+import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
 import { seamTears, skirtSeams, type SeamEdge } from './seamTears.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
@@ -155,6 +156,8 @@ export interface CellInput {
   holeStreets?: boolean;
   /** `?dryWayDecks=registered` (lane viaduct-draw 2026-12-17): each ground surface layer's T-junctions sealed after the build (tjSeal.ts); absent: as before. */
   tjSeal?: boolean;
+  /** The level model (groundStore `levels`): open ground settled under the surfaces over it and the drapes lit by the ground's own slope (levels/settle.ts); absent: as before. */
+  settle?: boolean;
   /** Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907); default on, off: `?seamSkirts=0`. */
   seamSkirts?: boolean;
   flatDecks: readonly Vec2[][];
@@ -1100,6 +1103,9 @@ export function buildCell(input: CellInput): BuiltCell {
     if (input.tjSeal && !tracing && SEALED_LAYERS.has(layer)) m = sealTJunctions(m);
     built[layer] = m;
   }
+  // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
+  // Not with tracing (the per-triangle sources follow the unsplit lists), nor on a baked surface (one partition already).
+  if (input.settle && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect);
   // Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907): a piece standing over its neighbour
   // across a seam with no face between hangs a strip of its own material down to it, so no slit shows the sky.
   // With tracing too (the traced build stays byte-identical): each skirt triangle takes its edge's triangle's source.
@@ -1111,10 +1117,12 @@ export function buildCell(input: CellInput): BuiltCell {
     for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
   }
+  const slope = input.settle && !tracing ? slopeField(surface.ground) : null;
   for (const layer of GROUND_LAYERS) {
     const m = built[layer];
     if (!m) continue;
     const p = packMesh(m);
+    if (slope && SETTLE_RANK[layer] !== undefined) gradientNormals(p, slope);
     packed[layer] = p;
     if (tracing) {
       const src = triangleSources(parts[layer]!, from[layer] ?? []), skirts = skirtsBy.get(layer);
