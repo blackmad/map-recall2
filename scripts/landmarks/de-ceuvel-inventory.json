@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "de-ceuvel",
+  "signature": ["boats-on-land", "solar-roofs", "greenhouse-boat"],
+  "walls": [
+    {
+      "tag": "site-plan",
+      "bearing": 0,
+      "lengthM": 100,
+      "centre": [4.9104, 52.39347],
+      "evidence": "inferred",
+      "capturedAt": "2026",
+      "checked": true,
+      "note": "PDOK Luchtfoto 2026_orthoHR at 0.1 m/px; every boat outline equals its BAG pand outline. The boats' walls are hidden by willows from every street panorama (Korte Papaverweg, recording_2025-09-16_07-34-18_00336 shows the entrance arch only).",
+      "items": [
+        {"id": "boats-on-land", "kind": "other", "where": "sixteen of the seventeen houseboats on the former shipyard ground (the east-edge boat is the houseboat line's houseboat-schoonschip-south model)", "approxSizeM": [18, 5], "plan": "modelled", "how": "hull prism on each BAG outline, inset cabin with window bands, BAG heights", "seenIn": "PDOK 2026_orthoHR"},
+        {"id": "solar-roofs", "kind": "other", "where": "roofs of ten boats", "approxSizeM": [12, 3], "plan": "modelled", "how": "rows of slightly tilted dark-blue panels", "seenIn": "PDOK 2026_orthoHR"},
+        {"id": "greenhouse-boat", "kind": "other", "where": "south-west boat (pand 0363100012242974)", "approxSizeM": [13, 4], "plan": "simplified", "how": "glazed cabin with white bars on a timber sill", "seenIn": "PDOK 2026_orthoHR"},
+        {"id": "open-barge", "kind": "other", "where": "long pointed barge north of the centre (pand 0363100012242975)", "approxSizeM": [16, 4], "plan": "simplified", "how": "low hatch coaming and cover, no cabin", "seenIn": "PDOK 2026_orthoHR"},
+        {"id": "boardwalk", "kind": "other", "where": "timber boardwalk linking the boats", "approxSizeM": [120, 1.5], "plan": "simplified", "how": "a timber step deck at the entrance end of each boat (the end nearest the site centre); the winding path itself is not drawn", "seenIn": "PDOK 2026_orthoHR"},
+        {"id": "wall-cladding", "kind": "other", "where": "cabin walls of each boat", "approxSizeM": [12, 2.5], "plan": "simplified", "how": "timber/paint tones alternated by plan order; no wall photo per boat", "seenIn": "PDOK 2026_orthoHR"}
+      ]
+    }
+  ],
+  "sources": [
+    {"name": "PDOK Luchtfoto RGB 2026_orthoHR", "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0", "licence": "CC BY 4.0"},
+    {"name": "BAG (Kadaster)", "url": "https://www.kadaster.nl/zakelijk/registraties/basisregistraties/bag", "licence": "CC0"},
+    {"name": "Panoramabeelden Gemeente Amsterdam", "url": "https://api.data.amsterdam.nl/panorama/", "licence": "CC BY 4.0"}
+  ]
+}
