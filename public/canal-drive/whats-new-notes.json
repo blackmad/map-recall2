@@ -13,7 +13,12 @@
         {
           "src": "whats-new/2026-12-18-food-center-triangles-before.jpg",
           "guard": {
-            "target": [0.3, 0.15, 0.4, 0.3]
+            "target": [
+              0.3,
+              0.15,
+              0.4,
+              0.3
+            ]
           },
           "alt": "The plain white half-dome over the gate",
           "caption": "Before"
@@ -21,27 +26,6 @@
         {
           "src": "whats-new/2026-12-18-food-center-triangles-after.jpg",
           "alt": "The half-dome with its ring of coloured triangles",
-          "caption": "After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "title": "Cycle and foot tunnels under embankments get a roof",
-      "text": "Twenty-four underpasses where a cycle or foot path runs under a motorway, railway or main road embankment are now drawn as real covered passages. Among them are the Overschiestraat under the A10 and the railway, the Kruislaan under the Gooiseweg, the Parnassusweg and the Zuidoost paths under the dreven. You ride through them at path level instead of climbing over a bump, and the street above runs on across the roof.",
-      "where": [
-        4.8411,
-        52.3433
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-18-overschiestraat-covered-before.jpg",
-          "alt": "Overschiestraat running through an open slot in the A10 embankment",
-          "caption": "Before"
-        },
-        {
-          "src": "whats-new/2026-12-18-overschiestraat-covered-after.jpg",
-          "alt": "Overschiestraat entering a roofed passage with the A10 running over it",
           "caption": "After"
         }
       ]
@@ -585,6 +569,35 @@
           "src": "whats-new/2026-12-17-botel-sign-after.jpg",
           "alt": "Botel with chunky rounded bOTEL letters outlined in neon",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Sharper rows on far walls",
+      "text": "The storey rows on far walls down a long street are now as sharp as the screen allows: brick bands, sills and window rows keep crisp edges instead of a soft smear.",
+      "where": [
+        4.86645,
+        52.3618
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-far-walls-sharper-v2-high.jpg",
+          "alt": "Brederodestraat far walls, soft rows (left) and sharp rows (right), high quality",
+          "caption": "Before | after (high quality)",
+          "guard": {
+            "kind": "single",
+            "reason": "Round 1 | round 2 composite of the far walls. Same mean colour by design (the rows only sharpen), so the pair guard's mean difference cannot reach 3 %."
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-far-walls-sharper-v2-low.jpg",
+          "alt": "Brederodestraat far walls, soft rows (left) and sharp rows (right), low quality",
+          "caption": "Before | after (low quality)",
+          "guard": {
+            "kind": "single",
+            "reason": "Round 1 | round 2 composite of the far walls. Same mean colour by design (the rows only sharpen), so the pair guard's mean difference cannot reach 3 %."
+          }
         }
       ]
     },
