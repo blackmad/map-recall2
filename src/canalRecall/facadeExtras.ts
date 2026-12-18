@@ -358,7 +358,11 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   { id: 'balcony-slabs', styles: ['postwar'], p: 0.5, street: true, group: 'balcony', build: (c, s) => {
     openBalconyStack(c, s, 1.1);
   } },
+  // Not over a shop (note 9d56fb6a, Haarlemmerdijk 37 above Mr Nata, "balcony with no bottom?"): an access gallery belongs
+  // to a flat block, and a shop building only reads as postwar from its grey wall prior, so the dice hung 1.5 m decks on
+  // every wall of a 1905 shop house. A register that states one still draws it.
   { id: 'gallery-walkway', styles: ['postwar'], p: 0.18, group: 'balcony', build: (c, s) => {
+    if ((c.shopfront || c.shopPand) && !c.registerForce?.includes('gallery-walkway')) return;
     for (let k = 0; k < Math.min(8, c.layout.storeys); k++) { const z = storeyZ(c, k) + 0.02; s.box(c.f, 0, c.f.len, 0, 1.5, z, z + 0.18, CONCRETE, true); s.box(c.f, 0, c.f.len, 1.45, 1.5, z + 0.18, z + 1.05, '#e6e2d8'); } } },
   // No satellite-dishes extra (removed 2026-12-17, feedback "what's this white artifact?", Pieter Calandlaan, pand
   // 0363100012124357 above Broodjeszaak Polat): it diced three in ten postwar walls and drew each "dish" as a flat

@@ -17788,7 +17788,11 @@ ${HIGHLIGHT_GLSL}`
     { id: "balcony-slabs", styles: ["postwar"], p: 0.5, street: true, group: "balcony", build: (c, s) => {
       openBalconyStack(c, s, 1.1);
     } },
+    // Not over a shop (note 9d56fb6a, Haarlemmerdijk 37 above Mr Nata, "balcony with no bottom?"): an access gallery belongs
+    // to a flat block, and a shop building only reads as postwar from its grey wall prior, so the dice hung 1.5 m decks on
+    // every wall of a 1905 shop house. A register that states one still draws it.
     { id: "gallery-walkway", styles: ["postwar"], p: 0.18, group: "balcony", build: (c, s) => {
+      if ((c.shopfront || c.shopPand) && !c.registerForce?.includes("gallery-walkway")) return;
       for (let k = 0; k < Math.min(8, c.layout.storeys); k++) {
         const z = storeyZ2(c, k) + 0.02;
         s.box(c.f, 0, c.f.len, 0, 1.5, z, z + 0.18, CONCRETE, true);

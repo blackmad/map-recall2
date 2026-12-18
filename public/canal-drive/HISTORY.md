@@ -2,6 +2,18 @@
 
 ## Feedback 12-18 leftovers: plinth across doors, flower boxes in balconies (2026-12-18)
 
+- 9d56fb6a (Haarlemmerdijk 37 above Mr Nata, pand 0363100012253818, "balcony with no bottom?"): the 1905 shop house
+  is styled postwar only by its grey wall prior (`facade: postwar-priorModernGrey`), and the dice `gallery-walkway`
+  (p 0.18, 1.5 m access deck per storey) hung decks over the shop and on both side walls. A shop pand (shopfront, or a
+  quiet run of one: new `shopPand` on the wall context, `quietOfShop` on the run) never dices an access gallery; a
+  register can still state one. The record's "white balconied front" now draws the glass balconies of the same group.
+  Pinned in facadeNoDiceLines.test.ts. Left: the house still takes postwar extras from the grey prior although the
+  Haarlemmerdijk front record says 1905; the records do not feed `facadeStyle` yet.
+- d9aac962 (Haarlemmerdijk/Haarlemmerstraat, "a floating text label ... for a very low reputation business
+  (apotheek?)"): the ride dropped storefront chips by category only and never passed the rank, so the lodging and art
+  rank cut-offs did nothing there, and health was never cut. `signedByStorefront` now also drops health below rank 45
+  (pharmacy 30, clinic 25; a hospital is 70 and keeps its chip), and ownWorldView passes the rank. Gallery chips such
+  as Hooffzaak (culture 55) are unchanged.
 - 8a237b91 / 3a27386d (Hazenstraat, "why raised house?", "lots of raised houses"): the dice facade extra `plinth` (0.5 m
   dark band, p 0.35 on canal/c19/school) was one box over the whole wall, in front of the doors, so every door's foot was
   hidden and the row read as raised. It now stops 4 cm short of each door (`clearOfDoors`, all door bays) and stays off a

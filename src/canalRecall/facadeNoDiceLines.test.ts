@@ -129,3 +129,18 @@ test('no flower boxes in the iron balconies (Van Baerlestraat, feedback 4f450835
   const stated = used([row('NL.IMBAG.Pand.vanbaerle0', { registerForce: ['iron-balconies', 'flower-boxes'] })]);
   assert.ok(stated.includes('flower-boxes'), 'a stated flower box still draws');
 });
+
+// Named regression, feedback 9d56fb6a (David 2026-12-18, Haarlemmerdijk 37 above Mr Nata, pand 0363100012253818,
+// "balcony with no bottom?"): the 1905 shop house reads as postwar only from its grey wall prior, and the dice
+// 'gallery-walkway' hung 1.5 m access decks on all four walls (scripts/feedback/extras-of.ts, slab z 3.76).
+test('no access galleries on a shop building (Haarlemmerdijk, feedback 9d56fb6a)', () => {
+  let rolled = 0;
+  for (let i = 0; i < 300; i++) {
+    const id = `NL.IMBAG.Pand.haarlemmerdijk${i}`;
+    if (used([wall(id, 'front', 'postwar')]).includes('gallery-walkway')) rolled++;
+    assert.ok(!used([wall(id, 'front', 'postwar', { shopfront: true })]).includes('gallery-walkway'), `${id}: gallery over a shop`);
+    assert.ok(!used([wall(id, 'side', 'postwar', { shopPand: true })]).includes('gallery-walkway'), `${id}: gallery on a shop pand's quiet run`);
+  }
+  assert.ok(rolled > 10, `the sample would have drawn galleries without a shop (${rolled})`);
+  assert.ok(used([wall('NL.IMBAG.Pand.haarlemmerdijk0', 'front', 'postwar', { shopfront: true, registerForce: ['gallery-walkway'] })]).includes('gallery-walkway'), 'a stated gallery still draws');
+});
