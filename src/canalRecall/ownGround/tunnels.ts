@@ -1187,9 +1187,10 @@ export const acrossPast = (lateral: number, past: number): number => (past > 0 ?
 /**
  * The relief a cut implies at a point, or NaN where it says nothing: inside the strip the wall-top level of the
  * nearer side (the raw relief on a side without a wall); behind a wall, over DIP_M, at least its top; past a portal,
- * over LID_M, at least the headwall's top.
+ * over LID_M, at least the headwall's top. `pad` (ground v2 G2c, groundV2Height.ts; default 0, the worker's): every bound
+ * that much wider, so a baked vertex a few mm past the region's ring still reads the region's side.
  */
-export function cutRelief(c: Cut, h: CutHit, raw: number): number {
+export function cutRelief(c: Cut, h: CutHit, raw: number, pad = 0): number {
   const end = c.s[c.s.length - 1];
   for (const p of c.portals) {
     if (p.open) continue;
@@ -1197,17 +1198,17 @@ export function cutRelief(c: Cut, h: CutHit, raw: number): number {
     // Past the end locateCut's lateral is the distance to the end point; a measured lid (#269) runs on far enough for
     // that to matter, so it takes the offset across the line instead.
     const lat = p.lid !== undefined ? acrossPast(h.lateral, past) : h.lateral;
-    if (past >= 0 && past <= (p.lid ?? LID_M) && lat <= h.left + DIP_M && lat >= -h.right - DIP_M) return Math.max(raw, p.top);
+    if (past >= -pad && past <= (p.lid ?? LID_M) + pad && lat <= h.left + DIP_M + pad && lat >= -h.right - DIP_M - pad) return Math.max(raw, p.top);
   }
-  if (h.s < 0 || h.s > end) return NaN;
+  if (h.s < -pad || h.s > end + pad) return NaN;
   // Over a covered passage the embankment stays: the strip and DIP_M beside it at least the top.
-  if (c.cover && coveredAt(c, h) && h.lateral <= h.left + DIP_M && h.lateral >= -h.right - DIP_M) return Math.max(raw, c.cover.top);
+  if (c.cover && coveredAt(c, h, pad) && h.lateral <= h.left + DIP_M + pad && h.lateral >= -h.right - DIP_M - pad) return Math.max(raw, c.cover.top);
   // A merged side: the strip's half and the gap to the neighbour lie on the floors (the neighbour's own cut answers
   // the same across the gap, so the median meets both).
   if (c.gapL && c.gapR && c.nfL && c.nfR) {
     const gl = (a: number[]) => a[h.i] + (a[h.i + 1] - a[h.i]) * h.f;
     const sideGap = h.lateral >= 0 ? gl(c.gapL) : gl(c.gapR), edge = h.lateral >= 0 ? h.left : h.right, off = Math.abs(h.lateral);
-    if (sideGap > 0.005 && off <= edge + sideGap) {
+    if (sideGap > 0.005 && off <= edge + sideGap + pad) {
       if (off <= edge) return h.floor;
       const nf = h.lateral >= 0 ? gl(c.nfL) : gl(c.nfR);
       return h.floor + (nf - h.floor) * Math.min(1, (off - edge) / sideGap);
@@ -1215,10 +1216,10 @@ export function cutRelief(c: Cut, h: CutHit, raw: number): number {
   }
   if (h.lateral >= 0) {
     if (h.lateral <= h.left) return h.wallL >= 0.5 ? h.rimL : NaN;
-    return h.wallL >= 0.5 && h.lateral <= h.left + DIP_M ? Math.max(raw, h.rimL) : NaN;
+    return h.wallL >= 0.5 && h.lateral <= h.left + DIP_M + pad ? Math.max(raw, h.rimL) : NaN;
   }
   if (-h.lateral <= h.right) return h.wallR >= 0.5 ? h.rimR : NaN;
-  return h.wallR >= 0.5 && -h.lateral <= h.right + DIP_M ? Math.max(raw, h.rimR) : NaN;
+  return h.wallR >= 0.5 && -h.lateral <= h.right + DIP_M + pad ? Math.max(raw, h.rimR) : NaN;
 }
 
 // ------------------------------------------------------------------ meshes
@@ -1240,6 +1241,34 @@ export function cutOpenRings(c: Cut): Vec2[][] {
   const out: Vec2[][] = [];
   if (c.cover.from >= 1) out.push(cutRing(c, 0, c.cover.from));
   if (c.cover.to <= c.x.length - 2) out.push(cutRing(c, c.cover.to, c.x.length - 1));
+  return out;
+}
+
+/**
+ * Where cutRelief answers, as rings (ground v2 G2c, groundConstraints.ts cutConstraints): the stations' band out to the
+ * walls' DIP_M (the cover's too) or a merged side's gap (at least the strip), and past each closed portal its lid's
+ * rectangle (lid metres along the end segment, DIP_M either side of the strip). An unmeasured lid answers within a
+ * radius of the end point only; its rectangle's corners then read the raw relief, as outside.
+ */
+export function cutReliefRings(c: Cut): Vec2[][] {
+  const n = c.x.length, left: Vec2[] = [], right: Vec2[] = [];
+  const covered = (i: number) => !!c.cover && i >= c.cover.from && i <= c.cover.to;
+  for (let i = 0; i < n; i++) {
+    const [nx, ny] = normalAt(c, i);
+    const wl = Math.max(c.left[i], c.left[i] + Math.max(c.wallL[i] >= 0.5 || covered(i) ? DIP_M : 0, (c.gapL?.[i] ?? 0) > 0.005 ? c.gapL![i] : 0));
+    const wr = Math.max(c.right[i], c.right[i] + Math.max(c.wallR[i] >= 0.5 || covered(i) ? DIP_M : 0, (c.gapR?.[i] ?? 0) > 0.005 ? c.gapR![i] : 0));
+    left.push([c.x[i] + nx * wl, c.y[i] + ny * wl]); right.push([c.x[i] - nx * wr, c.y[i] - ny * wr]);
+  }
+  const out: Vec2[][] = [[...left, ...right.reverse()]];
+  for (const p of c.portals) {
+    if (p.open || n < 2) continue;
+    const i = p.at === 0 ? 0 : n - 1, j = p.at === 0 ? 1 : n - 2;
+    const dx = c.x[i] - c.x[j], dy = c.y[i] - c.y[j], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+    // The cut's left normal (increasing s) at the end, and the lid's reach out past it.
+    const [nx, ny] = normalAt(c, i), L = p.lid ?? LID_M, wl = c.left[i] + DIP_M, wr = c.right[i] + DIP_M;
+    const a: Vec2 = [c.x[i] + nx * wl, c.y[i] + ny * wl], b: Vec2 = [c.x[i] - nx * wr, c.y[i] - ny * wr];
+    out.push([a, [a[0] + ux * L, a[1] + uy * L], [b[0] + ux * L, b[1] + uy * L], b]);
+  }
   return out;
 }
 

@@ -21,7 +21,7 @@ Every script prints its options with `--help` (a `HELP` constant). The bake writ
 
 ## Files
 
-- `src/canalRecall/ownGround/groundConstraints.ts`: the design's constraint types. G2c fills in the providers.
+- `src/canalRecall/ownGround/groundConstraints.ts`: the design's constraint types and G2c's providers (`crossingConstraints`, `cutConstraints`).
 - `groundV2Sources.ts`: feeds the bake. It turns roads-v1 (with the worker's RoadIndex overrides), the kerb band, parks, courtyards, open ground, OSM areas and water into ranked groups and features over the cell's 5×5 neighbourhood.
 - `groundPartition.ts`: the bake itself.
   1. Arrange by precedence (polygon-clipping, integer mm, canonical seam stops).
@@ -32,6 +32,7 @@ Every script prints its options with `--help` (a `HELP` constant). The bake writ
   6. Duplicate vertices per level and add step strips.
   7. Set heights and analytic normals.
 - `groundV2Format.ts`: GRD2. Its header records the frame origin, transform, scale and format version, and the cell rect. `frameMismatch` is the loader's refusal test. The pinned RD round trip lives in `groundV2Format.test.ts`.
+- `groundV2Height.ts`: G2c's heights for the bake (`v2Heights`): the worker's surface with the floor caps, an open cut's floor, a cut's lifted land, and the raw relief beside a cut.
 - `groundV2Keep.ts`: the worker's own zone (decks, ramps, cuts, rail viaducts, floor caps), where the baked surface is dropped and the worker's stays (see "The worker's own zone").
 - `groundV2Loader.ts`: the phase-1 runtime. It swaps the worker's surface triangles for the baked ones where the baked surface covers them within 0.6 m (so deck tops stay), and refuses any file baked in another frame, rect or version.
 - `groundV2Pose.ts`: the compact pose index, 16 m buckets (G2b wires it into `riderPose`).
@@ -330,3 +331,76 @@ The ride frame at Piet Kranenbergpad is unreliable. In 4 of 10 runs the camera s
 | Phone: the place cell's build | 2.4–2.6 s | 0.9–1.0 s | 1.2–1.4 s |
 
 The per-cell build in Node covers the 49 baked cells (`artifacts/ground-v2/scratch/time.mts`, a loaded machine). The full build takes p50 4.3 s. The old G2b takes p50 2.3 s. The fix takes p50 2.8 s and p95 4.2 s. Of that, the zone takes p50 0.2 s and p95 0.5 s, and the keep raster 0.03 s.
+
+## G2c (2026-12-18, lane ground-v2-g2c-20261218): the bake on the worker's surface
+
+**What the bake now constrains.** Before G2c the bake draped the relief (with the register's floor caps) and knew nothing of decks or cuts; the worker's own zone (`groundV2Keep.ts`) covered the difference. G2c bakes the worker's surface itself. A file baked this way carries `FLAG_WORKER_SURFACE` (8) in its GRD2 header.
+
+- **Heights** (`groundV2Height.ts v2Heights`): the bake stands on `surface.height`, which already holds the continuous deck lifts (ramps, deck ends, bank climbs). Over that, the register's floor caps still apply (min(cap, height)).
+- **Crossing records** (`groundConstraints.ts crossingConstraints`): every reviewed record's streetsUnder levels and deck rings, as `{ kind: 'cap' }` level regions. These give exactly the rings and levels `floorCapsNear` gives the bake (`groundConstraints.test.ts` pins it over the whole register), so the caps' constraint edges and abutment walls are unchanged.
+- **Tunnel cuts** (`groundConstraints.ts cutConstraints`, OSM cuts and the register's slots and covered passages alike):
+  - Each strip open to the sky is a `stations` level region on the cut's floor. Its ring (`cutOpenRings`) is a constraint edge, and its triangles have their own vertex copies (level + 4). The mesh therefore breaks exactly at the cut walls and the portal ends, and draws no strip there: the worker draws the walls and headwalls.
+  - Where the cut lifts the land beside it, the region is a `relief` level region (level + 6): DIP_M behind each wall, a lid's length past each closed mouth, and a merged median (`tunnels.ts cutReliefRings`). Its outer edge gets a step strip where it meets the raw relief 1 cm or more apart.
+  - A covered passage's roof is a `covered` region with its two ends as portals. It adds no break, because the ground runs over the roof at the lid. The passage floor under it stays the worker's (the own zone keeps every `coverFloor` texel).
+- **Side heights.** Inside a floor region the bake uses the worker's own `cutFloor`; up to `CUT_PAD_M` (0.5 m) past it, the nearest open strip's floor. Inside a relief region it uses the worker's `ground` where `cutRelief` answers, and the padded answer within 0.5 m of that. Outside every region it uses `height`, except within 0.5 m of a cut, where it uses the raw relief. That padding is needed because the rings are offset at each station's mean normal, so they part from `locateCut`'s analytic strip by a few cm at a bend. The first 0_0 bake without the padding put a 3.7 m error along the IJtunnel ramp's bend.
+- **The partition** (`groundPartition.ts`): `SurfaceBakeInput.regions` share the caps' index space (caps first, then regions). The level offset is 2 for a cap, 4 for a floor region and 6 for a relief region. Absent or empty, the bake is byte-identical to the one without (`groundPartition.test.ts`).
+- **What the bake does not take.** Deck rings need no constraint: the lift in `height` is continuous. A deck's hole ranges (`streetHeight` under a deck) and covered passages stay in the worker's zone.
+
+**Measured** (49 ride-priority cells, LOD 0, base `7a84233134` and G2c both baked on this machine at load 15–75 on 14 cores; files in `artifacts/ground-v2/base/` and `artifacts/ground-v2/staging/`, never in `public/`):
+
+| LOD 0 | Base (relief + caps) | G2c (worker surface) |
+|---|---|---|
+| Total / p50 / p95 / max per cell | 43.9 / 0.905 / 1.119 / 1.329 MB | 44.7 / 0.922 / 1.135 / 1.347 MB |
+| Bake per cell p50 / p95 | 72 / 118 s | 165 / 338 s (relief refinement reads `height` and the cut lookups) |
+| Crack (whole cells) | 0.75 m² in one cell (`1_0`) | 0.75 m² in one cell (`1_0`) |
+| Poke-through / z-fight | 0 / 0 | 0 / 0 |
+| Float p99 (median / max of cells) | 29 / 31 mm | 29 / 31 mm |
+| Float p99.9 (median / max) | 36 / 38 mm | 36 / 38 mm |
+| Float over 5 cm / 10 cm, off step lines | 1,264 / 752 m² | 1,289 / 764 m² |
+| Float max | 1.60 m | 1.97 m (inside a relief region where two lids meet: the worker's own `ground` jumps 0.6 m with no edge) |
+| Seams | 2 of 79 pairs differ at 8 of 51,143 vertices | 2 of 79 pairs differ at 8 of 51,193 vertices |
+| At the ten places: crack / poke / z-fight / float over 5 cm / thin strips | 0 / 0 / 0 / 36 m² / 119 | 0 / 0 / 0 / 38 m² / 119 |
+
+G2c files are audited against the worker's surface (`groundV2BakeCell.ts bakedGround`), base files against the capped relief. A cut's floor-region rings count as step lines (`AuditInput.wallRings`): the worker draws a wall there. The 2 unequal seam pairs are older than G2c and are the same in the base (`-2_1 | -1_1` and `-5_-3 | -4_-3`). Two floor caps of a taper meet on the seam, and a 1-unit seam segment takes one cap on one side and the next on the other: 1 cm apart.
+
+**The own zone: measured, not shrunk.** `v2OwnZone(input, caps, workerSurface = true)` is the G2c rule. A texel is the worker's own where `height` or `streetHeight` leaves the bake's surface by more than 2 cm, or where a covered passage's floor lies under it. Over the 49 cells (`ground-v2-zone.ts`):
+
+| | G2a rule | G2c rule |
+|---|---|---|
+| Zone | 579,292 m² | 188,592 m² (−67 %) |
+| Keep (zone plus the dropped triangles' cover) | 837,696 m² | 253,125 m² (−70 %) |
+| Baked triangles dropped | 808,566 | 317,436 |
+
+The top-down cover (`ground-v2-cover.ts`, 120 m windows, each variant against the worker build) shows the shrink is not safe yet. Entries are hole / up / down / lowest-surface-lifted, in m².
+
+| Place | Base files, G2a zone | G2c files, G2a zone | G2c files, G2c zone |
+|---|---|---|---|
+| piet-kranenbergpad | 0.3 / 0 / 0 / 0 | 0.3 / 0 / 0 / 0 | 0.6 / 0.1 / 5.2 / 18 |
+| amstelveenseweg-viaduct | 0.3 / 0 / 0 / 0 | 0.3 / 0 / 0 / 0 | 22.8 / 0.1 / 0.8 / 0 |
+| schinkel-jachthavenweg | 1.1 / 0.1 / 5.7 / 0 | same | same |
+| overschiestraat | 0 / 0.1 / 0 / 0 | 0 / 0.1 / 0 / 0 | 0 / 0.8 / 3.1 / 0 |
+| sportparklaan | 0.7 / 0 / 0 / 0 | same | same |
+| anthony-fokkerweg | 0 / 10.6 / 0 / 0 | same | same |
+| vlaardingenlaan-naaldwijkstraat | 0.7 / 0 / 0 / 0 | same | same |
+| lelylaan-delflandlaan | 0 / 8.4 / 0 / 1.1 | same | same |
+| radarweg-south-abutment | 1.7 / 0 / 3.1 / 0 | 1.7 / 0 / 3.1 / 0 | 2.9 / 0.2 / 3.1 / 9 |
+| kranenbergpad-a10-abutment | 0 / 18.4 / 0 / 0 | same | same |
+| oosterdok-raised-fill | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 2.1 / 11.8 / 67.2 / 10 |
+| haarlemmer-houttuinen-viaduct | 1.1 / 0 / 0.6 / 0.1 | 1.1 / 0 / 0.6 / 0.1 | 1.1 / 6.6 / 0.6 / 9.9 |
+| overschiestraat-passage (G2c's) | 0 / 0.2 / 0 / 0 | 0 / 0.2 / 0 / 0 | 0 / 0.5 / 3.4 / 0 |
+| kruislaan-under-gooiseweg (G2c's) | 0.2 / 0 / 0 / 0 | same | same |
+| jan-van-galenstraat-deck (G2c's) | 0 / 34.1 / 10.4 / 0.4 | 0 / 34.1 / 10.4 / 0.4 | 0 / 36.2 / 11.2 / 0.4 |
+
+G2c files under the G2a zone match the base at every place. The G2c zone regresses at 8 of 15 places. The bake matches `height`, but the worker draws more than one surface there:
+
+- The land grid stays on `ground` under a deck, which the "lowest surface lifted" column shows.
+- Street bands of a second road sit at `ground` over the Oosterdok ramp's floor. At (686, 104) in `0_0` the worker has asphalt at −0.93 m over the floor at −1.31 m. With the zone gone, the loader's covered rule drops it.
+- The Amstelveenseweg deck's north edge has the holes the G2a zone was made for: large worker triangles dropped where the baked surface does not reach their far corner.
+
+So the runtime keeps the G2a zone. The G2c zone is opt-in with `?groundV2=1&groundV2Zone=g2c` (`gameGround groundV2ZoneFlag`), and `--g2c-zone` in `ground-v2-cover.ts` and `bench-ground-v2-g2b.ts`. Shrinking it needs, per surface the worker draws (land grid, area fills, street bands), the same function the bake stood on. That rule is "own where `ground` leaves the bake under a deck or over a strip". Measured that way, it gives back most of the G2a zone.
+
+**clipMeshAtCuts and the lids stay.** The worker still builds every overlay at a cut (bands, paint, rails, kerbs) and every cell without a baked file (LOD 1, touch detail, cells outside the baked set, `?groundV2` off), and all of those draw through `clipMeshAtCuts` and the lids. Retiring them would change the default build.
+
+**Byte-identical with the flag off.** 36 priority cells (`-1_-1` … `0_-2`) were built with `buildCell` and hashed raw and through `compactCell`. The 72 hashes from base `7a84233134` (`artifacts/base-code/`) and from this branch are equal. `tunnels.ts cutRelief`'s new `pad` defaults to 0, and `?groundV2Zone` only reaches the worker with `?groundV2=1`.
+
+**Commands.** `ground-v2-zone.ts` (the zone per cell, G2a against G2c), `audit-ground-v2.ts --cross` (LOD 0 beside LOD 1, below), and `GROUND_V2_DIR=<staging>` for the dev server (`server.ts`). That last one serves a staged bake as the extract's `ground-v2/`, so frames need no copy in `public/`. The frames spec takes `GROUND_V2_G2C=1` (adds the three G2c places) and `GROUND_V2_ONLY=a,b`.

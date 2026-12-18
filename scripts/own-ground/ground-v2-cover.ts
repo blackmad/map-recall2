@@ -24,13 +24,15 @@ import { applyGroundV2, readGroundV2 } from '../../src/canalRecall/ownGround/gro
 import { groundV2Keep, v2OwnZone } from '../../src/canalRecall/ownGround/groundV2Keep.ts';
 import { floorCapsNear } from '../../src/canalRecall/ownGround/groundV2Caps.ts';
 import { CROSSINGS } from '../../src/canalRecall/ownGround/crossings.ts';
-import { frameOf } from '../../src/canalRecall/ownGround/groundV2Format.ts';
+import { FLAG_WORKER_SURFACE, frameOf } from '../../src/canalRecall/ownGround/groundV2Format.ts';
+import { bakeInput } from './groundV2BakeCell.ts';
 import { setSourceTracing } from '../../src/canalRecall/ownGround/sourceTrace.ts';
-import { GROUND_V2_EXTRA_PLACES, GROUND_V2_PLACES } from '../../src/canalRecall/ownGround/groundV2Places.ts';
+import { GROUND_V2_EXTRA_PLACES, GROUND_V2_G2C_PLACES, GROUND_V2_PLACES } from '../../src/canalRecall/ownGround/groundV2Places.ts';
 import type { GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
 
 const HELP = `npx tsx scripts/own-ground/ground-v2-cover.ts [--dir=artifacts/ground-v2/staging] [--places=a,b] [--variants=main,g2a,g2b,v2[,caps]]
-    [--r=60] [--res=0.25] [--json=out.json] [--ppm=dir] [--touch=a,b]
+    [--r=60] [--res=0.25] [--json=out.json] [--ppm=dir] [--touch=a,b] [--g2c-zone]
+--g2c-zone: G2c files take the G2c own zone (the runtime's \`?groundV2Zone=g2c\`), else the G2a zone (the default).
 Top-down cover at the ground v2 places (the ten and the two extra), each variant against main: holes, tops moved
 over 0.3 m, lowest surfaces lifted over 0.5 m, layer changes. --ppm writes a diff map per place and variant
 (grey same, yellow layer, red up, blue down, black hole, light blue nothing in main).`;
@@ -40,7 +42,7 @@ const opt = (n: string) => args.find(a => a.startsWith(`--${n}=`))?.slice(n.leng
 const RAD = Number(opt('r') ?? 60), RES = Number(opt('res') ?? 0.25);
 const dir = opt('dir') ?? 'artifacts/ground-v2/staging';
 const only = opt('places')?.split(',');
-const PLACES = [...GROUND_V2_PLACES, ...GROUND_V2_EXTRA_PLACES].filter(p => !only || only.includes(p.id));
+const PLACES = [...GROUND_V2_PLACES, ...GROUND_V2_EXTRA_PLACES, ...GROUND_V2_G2C_PLACES].filter(p => !only || only.includes(p.id));
 const touch = new Set(opt('touch')?.split(',') ?? []);
 const variants = (opt('variants') ?? 'main,g2a,g2b,v2').split(',');
 const ROOT = 'public/data/extracts/amsterdam';
@@ -63,7 +65,8 @@ async function cell(v: string, key: string): Promise<BuiltCell> {
   else {
     const r = readGroundV2(bytes, MeshoptDecoder, frame, rect);
     if ('reason' in r) throw new Error(`${key}: ${r.reason}`);
-    const zone = v === 'v2' ? v2OwnZone(input, floorCapsNear(CROSSINGS, input.project, input.surface.datumNAP, input.rect, 2)) : null;
+    // The runtime's default, the G2a zone; --g2c-zone gives G2c files (FLAG_WORKER_SURFACE) the G2c zone (`?groundV2Zone=g2c`).
+    const zone = v === 'v2' ? v2OwnZone(input, floorCapsNear(CROSSINGS, input.project, input.surface.datumNAP, input.rect, 2), (r.decoded.header.flags & FLAG_WORKER_SURFACE) !== 0 && args.includes('--g2c-zone')) : null;
     const keep = zone ? groundV2Keep(r.decoded, rect, zone) : null;
     setSourceTracing(true);
     try { c = buildCell(v === 'g2a' ? input : { ...input, bakedSurface: keep ? keep.keep : true }); } finally { setSourceTracing(false); }
@@ -104,6 +107,8 @@ function raster(cells: BuiltCell[], cx: number, cy: number): Raster {
   return { top, lo, layer };
 }
 
+// Every variant stands on the same cuts: the 5×5 around each cell planned first, as the G2c bake does (bakeInput).
+for (const pl of PLACES) { const [cx, cy] = toLocal(pl.at[0], pl.at[1]); for (const dx of [-RAD, 0, RAD]) for (const dy of [-RAD, 0, RAD]) { const k = store.cellAt(cx + dx, cy + dy); await bakeInput(store, k); if (capsStore) await bakeInput(capsStore, k); } }
 const out: Record<string, Record<string, unknown>> = {};
 for (const pl of PLACES) {
   const [cx, cy] = toLocal(pl.at[0], pl.at[1]);

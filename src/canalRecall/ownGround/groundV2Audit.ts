@@ -31,6 +31,11 @@ export interface AuditInput {
   window?: { x: number; y: number; r: number };
   /** Float samples this close to a step strip's plan line are the step's, not the surface's (default STEP_LINE_M). */
   stepLineM?: number;
+  /**
+   * Closed rings whose edges are vertical faces the worker draws (G2c: an open cut strip's walls and headwalls, the
+   * bake's floor regions): counted as step lines (floatStep*), as the bake's own step strips are.
+   */
+  wallRings?: readonly (readonly (readonly [number, number])[])[];
 }
 
 /** The float gate's step-line band, metres: half the 2 m AHN cell the relief is read from (a step smears over it). */
@@ -45,7 +50,7 @@ export interface CellAudit {
   /** Uncovered within 5 cm of the water: the shoreline on the 15 mm grid. */
   shoreM2: number;
   /** Off the step lines (the gate). */
-  floatP999Mm: number; floatMaxMm: number; floatOver5cmM2: number; floatOver10cmM2: number;
+  floatP99Mm: number; floatP999Mm: number; floatMaxMm: number; floatOver5cmM2: number; floatOver10cmM2: number;
   /** Within stepLineM of a step line: reported, not gated. */
   floatStepOver5cmM2: number; floatStepMaxMm: number;
   /** Where the float exceeds 5 cm off the step lines (the gate; first 40, game frame, mm). */
@@ -115,7 +120,14 @@ export function auditCell(a: AuditInput): CellAudit {
     for (let t = g.first; t < g.first + g.count; t++) {
       const ids = [cell.indices[3 * t], cell.indices[3 * t + 1], cell.indices[3 * t + 2]];
       let p = ids[0], q = ids[1]; if (X[p] === X[q] && Y[p] === Y[q]) q = ids[2];
-      const px0 = X[p], py0 = Y[p], dx = X[q] - px0, dy = Y[q] - py0, L2 = dx * dx + dy * dy || 1;
+      markStep(X[p], Y[p], X[q], Y[q]);
+    }
+  }
+  for (const r of a.wallRings ?? []) for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; markStep(p[0], p[1], q[0], q[1]); }
+  function markStep(px0: number, py0: number, qx: number, qy: number) {
+    {
+      const dx = qx - px0, dy = qy - py0, L2 = dx * dx + dy * dy || 1;
+      if (Math.max(px0, qx) < rect[0] - stepM || Math.min(px0, qx) > rect[2] + stepM || Math.max(py0, qy) < rect[1] - stepM || Math.min(py0, qy) > rect[3] + stepM) return;
       const i0 = Math.max(0, Math.floor((Math.min(px0, px0 + dx) - stepM - rect[0] - ox) / step)), i1 = Math.min(nx - 1, Math.ceil((Math.max(px0, px0 + dx) + stepM - rect[0] - ox) / step));
       const j0 = Math.max(0, Math.floor((Math.min(py0, py0 + dy) - stepM - rect[1] - oy) / step)), j1 = Math.min(ny - 1, Math.ceil((Math.max(py0, py0 + dy) + stepM - rect[1] - oy) / step));
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
@@ -152,7 +164,7 @@ export function auditCell(a: AuditInput): CellAudit {
   floats.sort((p, q) => p - q);
   return {
     slivers, sliverM2: +sliverM2.toFixed(2), sliversByLayer, sliversInternal, sliversEdge, sliversStrip, sliversStripThin, stripAt, overlapM2, zFightM2, pokeM2, crackM2, shoreM2, crackAt,
-    floatP999Mm: floats.length ? Math.round(floats[Math.floor(floats.length * 0.999)] * 1000) : 0, floatMaxMm: floats.length ? Math.round(floats[floats.length - 1] * 1000) : 0,
+    floatP99Mm: floats.length ? Math.round(floats[Math.floor(floats.length * 0.99)] * 1000) : 0, floatP999Mm: floats.length ? Math.round(floats[Math.floor(floats.length * 0.999)] * 1000) : 0, floatMaxMm: floats.length ? Math.round(floats[floats.length - 1] * 1000) : 0,
     floatOver5cmM2: f5, floatOver10cmM2: f10, floatAt, floatStepOver5cmM2: fs5, floatStepMaxMm: Math.round(fsMax * 1000), triangles, stepTriangles,
   };
 }
@@ -186,6 +198,44 @@ export function compareSeam(a: Grd2Decoded, b: Grd2Decoded, side: 'east' | 'nort
   if (!firstDiff && la.length !== lb.length) firstDiff = `count ${la.length} vs ${lb.length}`;
   if (!firstDiff) { const sa = new Set(la); const miss = lb.find(x => !sa.has(x)); if (miss) firstDiff = `${keys[1]} has ${miss}`; }
   return { a: keys[0], b: keys[1], side, vertices: Math.max(la.length, lb.length), equal, ...(firstDiff ? { firstDiff } : {}) };
+}
+
+/** The surface edges lying on side `s` as [t0, t1, z0, z1] (t along the side, u16 units; z in mm). */
+function seamSegments(c: Grd2Decoded, s: number): [number, number, number, number][] {
+  const on = (i: number) => (s === 0 ? c.u[i] === 0 : s === 1 ? c.u[i] === GRID_Q : s === 2 ? c.v[i] === 0 : c.v[i] === GRID_Q);
+  const along = s < 2 ? c.v : c.u, out: [number, number, number, number][] = [];
+  for (const g of c.groups) {
+    if (g.kind !== 0) continue;
+    for (let t = g.first; t < g.first + g.count; t++) for (let j = 0; j < 3; j++) {
+      const p = c.indices[3 * t + j], q = c.indices[3 * t + (j + 1) % 3];
+      if (on(p) && on(q) && along[p] !== along[q]) out.push(along[p] < along[q] ? [along[p], along[q], c.zMm[p], c.zMm[q]] : [along[q], along[p], c.zMm[q], c.zMm[p]]);
+    }
+  }
+  return out;
+}
+
+export interface CrossSeamResult { a: string; b: string; side: 'east' | 'north'; samples: number; /** Samples where one side has surface and the other none (a crack, or water on one side's classification). */ open: number; /** Samples whose nearest heights differ by more than 2 cm / 5 cm. */ over2cm: number; over5cm: number; maxMm: number; worstAt?: number }
+
+/**
+ * Two neighbours baked at different detail (LOD 0 beside LOD 1) share a side but not its vertices: sample the side
+ * every `stepU` u16 units and compare the heights each draws there (the nearest pair where a step puts two).
+ */
+export function compareSeamCross(a: Grd2Decoded, b: Grd2Decoded, side: 'east' | 'north', keys: [string, string], stepU = 16): CrossSeamResult {
+  const sa = seamSegments(a, side === 'east' ? 1 : 3), sb = seamSegments(b, side === 'east' ? 0 : 2);
+  const zs = (segs: [number, number, number, number][], t: number) => segs.filter(g => t >= g[0] && t <= g[1]).map(g => g[2] + ((g[3] - g[2]) * (t - g[0])) / (g[1] - g[0]));
+  const bucket = (segs: [number, number, number, number][]) => { const m = new Map<number, [number, number, number, number][]>(); for (const g of segs) for (let k = g[0] >> 10; k <= g[1] >> 10; k++) (m.get(k) ?? m.set(k, []).get(k)!).push(g); return m; };
+  const ba = bucket(sa), bb = bucket(sb);
+  let samples = 0, open = 0, over2cm = 0, over5cm = 0, maxMm = 0, worstAt: number | undefined;
+  for (let t = stepU / 2 + 0.37; t < GRID_Q; t += stepU) {
+    const za = zs(ba.get(Math.floor(t) >> 10) ?? [], t), zb = zs(bb.get(Math.floor(t) >> 10) ?? [], t);
+    if (!za.length && !zb.length) continue;
+    samples++;
+    if (!za.length || !zb.length) { open++; continue; }
+    let d = Infinity; for (const x of za) for (const y of zb) d = Math.min(d, Math.abs(x - y));
+    if (d > 20) over2cm++; if (d > 50) over5cm++;
+    if (d > maxMm) { maxMm = d; worstAt = t; }
+  }
+  return { a: keys[0], b: keys[1], side, samples, open, over2cm, over5cm, maxMm: Math.round(maxMm), ...(worstAt !== undefined ? { worstAt: Math.round(worstAt) } : {}) };
 }
 
 /** The neighbour pairs among a set of keys: [a, b, side] with b east or north of a. */

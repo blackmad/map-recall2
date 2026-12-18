@@ -3,12 +3,27 @@
 // Everything that is not a surface polygon enters the ground v2 bake as a GroundConstraint: level regions (a deck's
 // underside, a slot or cut floor, a level crossing), breaklines (creases and height steps), covered floors (tunnels)
 // and suppress rings (an authored crossing turns inference off). This file is G2c's contract with G3 (crossing
-// records) and G1 (deck caps). G2a lands the types and `cellConstraints` so the bake compiles against them; phase 1
-// bakes with no providers (the surface alone), so every list it reads is empty.
+// records) and G1 (deck caps). G2a landed the types and `cellConstraints`; G2c (lane ground-v2-g2c-20261218) fills in
+// the providers the bake reads:
+//
+//   crossingConstraints  a reviewed register record's floor caps: each deck ring and each streetsUnder polygon a
+//                        LevelRegion { cap } at the record's street level (crossings.ts floorCaps, as groundV2Caps.ts);
+//   cutConstraints       a tunnel cut (tunnels.ts Cut: OSM ramps and slots, the register's slots and covered passages):
+//                        each strip open to the sky a LevelRegion { stations } on the cut's floor, its walls and portal
+//                        ends the region's edge; where the cut lifts the land beside it (cutRelief: DIP_M behind each
+//                        wall, the lid past each closed mouth, a merged median) a LevelRegion { relief }, whose outer
+//                        edge steps down to the raw relief; a covered passage's roof a Covered region (the passage
+//                        floor under the ground sheet, its portals the ring's ends).
+//
+// The bake (scripts/own-ground/groundV2BakeCell.ts) makes every region's ring a constraint edge, so the baked mesh has
+// edges exactly at deck feet, cut walls and portals, and drapes the region on its level and the rest on the worker's
+// own riding surface (groundV2Height.ts). Decks need no region: their lift is continuous (surface.ts `height`).
 //
 // Pure: no THREE, no DOM, no fetches.
 
 import type { Rect } from './groundStore.js';
+import { floorCaps, type CrossingRuntime, type LngLat } from './crossings.js';
+import { cutCoverRing, cutOpenRings, cutReliefRings, type Cut } from './tunnels.js';
 
 /** Game frame, metres (the bake converts to its integer grid). */
 export type Vec2 = [number, number];
@@ -30,7 +45,9 @@ export type Level =
   /** Along a centreline (slot floors, rail grade). */
   | { kind: 'stations'; line: Vec2[]; z: number[] }
   /** min(relief, z): G1's deck caps. */
-  | { kind: 'cap'; z: number };
+  | { kind: 'cap'; z: number }
+  /** A tunnel cut's own relief (tunnels.ts cutRelief: the wall tops beside it, the lids past its mouths, a merged median on the floors); G2c. */
+  | { kind: 'relief' };
 
 /** A region whose ground height is not the relief: under a deck, a slot or cut floor, a level crossing. */
 export interface LevelRegion {
@@ -98,4 +115,70 @@ export function cellConstraints(rect: Rect, providers: readonly ConstraintProvid
     const b = box(ringOf(c));
     return !suppress.some(s => s.source.rank > c.source.rank && s.what.includes(k) && (() => { const sb = box(s.ring); return sb[2] >= b[0] && sb[0] <= b[2] && sb[3] >= b[1] && sb[1] <= b[3]; })());
   });
+}
+
+// ------------------------------------------------------------------ providers (G2c)
+
+/** Rank of a provider's constraints: a reviewed record 3, an unreviewed one 2, inferred (tunnels.ts) 1. */
+const RANK_REVIEWED = 3, RANK_INFERRED = 1;
+
+/**
+ * A reviewed register record's floor caps (crossings.ts floorCaps): each deck ring a LevelRegion { cap } at the
+ * record's street level, each heights.streetsUnder polygon one at its own level (listed first: the first region holding a
+ * point is its level). Scene z = NAP − datumNAP. Empty for a record with no street level under its decks.
+ */
+export function crossingConstraints(record: CrossingRuntime, project: (p: LngLat) => Vec2, datumNAP: number): LevelRegion[] {
+  const out: LevelRegion[] = [];
+  for (const c of floorCaps([record], project)) {
+    const source: ConstraintSource = { kind: 'cap', id: c.id, rank: record.reviewed ? RANK_REVIEWED : 2 };
+    for (const l of c.levels ?? []) out.push({ type: 'level', ring: l.ring, level: { kind: 'cap', z: l.nap - datumNAP }, source });
+    for (const ring of c.rings) out.push({ type: 'level', ring, level: { kind: 'cap', z: c.streetNAP - datumNAP }, source });
+  }
+  return out;
+}
+
+/**
+ * A tunnel cut's constraints: each strip open to the sky (tunnels.ts cutOpenRings) a LevelRegion on the floor stations
+ * (its ring's long sides are the walls, its short ends the portal or the ramp's top), and a covered passage's roof
+ * (Cut.cover) a Covered region at the floor with both ends portals. `rank`: 3 for a cut the register placed (the store
+ * replaces inferred cuts in a reviewed record's zone before the bake reads them), 1 (default) for one tunnels.ts inferred.
+ */
+export function cutConstraints(cut: Cut, rank = cut.cover ? RANK_REVIEWED : RANK_INFERRED): (LevelRegion | Covered)[] {
+  const source: ConstraintSource = { kind: 'cut', id: cut.id, rank };
+  const line: Vec2[] = cut.x.map((x, i) => [x, cut.y[i]]), level: Level = { kind: 'stations', line, z: cut.floor.slice() };
+  const out: (LevelRegion | Covered)[] = cutOpenRings(cut).filter(r => r.length >= 3).map(ring => ({ type: 'level' as const, ring, level, source }));
+  for (const ring of cutReliefRings(cut)) if (ring.length >= 3) out.push({ type: 'level', ring, level: { kind: 'relief' }, source });
+  const roof = cutCoverRing(cut);
+  // cutRing lists the left edge out and the right edge back: the ring's two ends are the edges (n−1, n) and (2n−1, 0).
+  if (roof && roof.length >= 4) out.push({ type: 'covered', ring: roof, level, portals: [roof.length / 2 - 1, roof.length - 1], mouth: 'dark', source });
+  return out;
+}
+
+/** A provider over a fixed list (sorted by source id, so `near` is stable whatever order the list was built in). */
+export function listProvider(name: string, list: readonly GroundConstraint[]): ConstraintProvider {
+  const sorted = [...list].sort((a, b) => (a.source.id < b.source.id ? -1 : a.source.id > b.source.id ? 1 : 0));
+  return { name, near: (rect, padM) => sorted.filter(c => constraintNear(c, rect, padM)) };
+}
+
+/** A Level's height at a point (`relief` for a cap: min(z, relief); for a cut's relief, the caller's cut relief); stations: the nearest centreline segment's interpolation. */
+export function levelAt(level: Level, x: number, y: number, relief: (x: number, y: number) => number): number {
+  switch (level.kind) {
+    case 'flat': return level.z;
+    case 'cap': return Math.min(level.z, relief(x, y));
+    case 'relief': return relief(x, y);
+    case 'ramp': {
+      const dx = level.b[0] - level.a[0], dy = level.b[1] - level.a[1], l2 = dx * dx + dy * dy || 1e-12;
+      const t = Math.max(0, Math.min(1, ((x - level.a[0]) * dx + (y - level.a[1]) * dy) / l2));
+      return level.za + (level.zb - level.za) * t;
+    }
+    case 'stations': {
+      const L = level.line; let best = Infinity, z = level.z[0];
+      for (let i = 0; i + 1 < L.length; i++) {
+        const [ax, ay] = L[i], dx = L[i + 1][0] - ax, dy = L[i + 1][1] - ay, l2 = dx * dx + dy * dy || 1e-12;
+        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)), ex = ax + dx * t - x, ey = ay + dy * t - y, d2 = ex * ex + ey * ey;
+        if (d2 < best) { best = d2; z = level.z[i] + (level.z[i + 1] - level.z[i]) * t; }
+      }
+      return z;
+    }
+  }
 }
