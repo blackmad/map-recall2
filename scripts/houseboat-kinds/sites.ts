@@ -2,8 +2,9 @@
 // of the site beside Node renders of what the generator draws there (houseboatGeometry,
 // rasterised by src/canalRecall/glbRaster under the game's light rig): a top view at the
 // photo's scale, and an oblique view from the south-west quay side. No browser.
-//   npx tsx scripts/houseboat-kinds/sites.ts [tag] [site,...] [--extract=path]
-//     -> artifacts/houseboat-kinds/sites/<site>-<tag>.jpg (long edge <= 1600)
+//   npx tsx scripts/houseboat-kinds/sites.ts [tag] [site,...] [--extract=path] [--tier=far|near] [--parts=0] [--out=dir/]
+//     -> artifacts/houseboat-kinds/sites/<site>-<tag>.jpg (long edge <= 2400)
+// A fourth panel is a close-up from the quay side (~30 m), the distance the near tier draws at.
 // The aerial crop is cached per site in artifacts/houseboat-kinds/sites/<site>-photo.jpg.
 import fs from 'node:fs';
 import proj4 from 'proj4';
@@ -14,25 +15,32 @@ import { GAME_RIG } from '../../src/canalRecall/glbRaster/look.ts';
 import { RD } from './ortho.ts';
 
 /** Centre [lng, lat], half extent (m). Every boat whose first vertex lies inside is drawn. */
-export const SITES: Record<string, { at: [number, number]; half: number; note: string }> = {
+export const SITES: Record<string, { at: [number, number]; half: number; note: string; focus?: string }> = {
   'ijburg-harbour': { at: [4.98955, 52.36085], half: 120, note: 'IJburg ship harbour: ~30 ships mapped as 40 x 6.6 m rectangles' },
   slurink: { at: [4.95637, 52.37402], half: 60, note: 'Bunkerstation Slurink w280034281, 809 m2' },
   w844373451: { at: [4.87736, 52.41120], half: 45, note: 'floating office w844373451, 820 m2' },
+  prinsengracht: { at: [4.88268, 52.36930], half: 55, note: 'Prinsengracht south of the Houseboat Museum: arks and barges', focus: 'w266659815' },
+  'barge-row': { at: [4.96500, 52.38130], half: 70, note: 'Zeeburg, Nieuwe Vaart: a row of converted barges (woonschepen)' },
+  museumhaven: { at: [4.91270, 52.37330], half: 90, note: 'Museumhaven, Oosterdok between NEMO and the Scheepvaartmuseum' },
 };
 
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const tag = args[0] ?? 'now', only = args[1]?.split(',');
 const extractPath = process.argv.find(a => a.startsWith('--extract='))?.slice(10) ?? 'public/data/extracts/amsterdam/houseboats.json';
 const { boats }: { boats: Houseboat[] } = JSON.parse(fs.readFileSync(extractPath, 'utf8'));
-const OUT = 'artifacts/houseboat-kinds/sites';
+const OUT = process.argv.find(a => a.startsWith('--out='))?.slice(6).replace(/\/$/, '') ?? 'artifacts/houseboat-kinds/sites';
+const PHOTOS = 'artifacts/houseboat-kinds/sites';
+const tier = (process.argv.find(a => a.startsWith('--tier='))?.slice(7) ?? 'far') as 'far' | 'near';
+const parts = !process.argv.includes('--parts=0');
 fs.mkdirSync(OUT, { recursive: true });
+fs.mkdirSync(PHOTOS, { recursive: true });
 const PX = 0.25; // photo metres per pixel
 const WATER = '#3f5f72';
 
 const linear = (hex: string): [number, number, number] => { const n = parseInt(hex.slice(1), 16); return [srgbDecode(((n >> 16) & 255) / 255), srgbDecode(((n >> 8) & 255) / 255), srgbDecode((n & 255) / 255)]; };
 
 async function photo(site: string, at: [number, number], half: number) {
-  const file = `${OUT}/${site}-photo.jpg`;
+  const file = `${PHOTOS}/${site}-photo.jpg`;
   if (!fs.existsSync(file)) {
     const [x, y] = proj4('EPSG:4326', RD, at) as [number, number];
     const size = Math.round(2 * half / PX);
@@ -57,7 +65,7 @@ function scene(at: [number, number], half: number): RasterScene {
   for (const boat of boats) {
     const [lng, lat] = boat.ring[0];
     if (Math.abs((lng - at[0]) * kx) > half * 1.3 || Math.abs((lat - at[1]) * ky) > half * 1.3) continue;
-    const g = houseboatGeometry(boat, origin);
+    const g = houseboatGeometry(boat, origin, { tier, parts });
     if (!g) continue;
     for (const t of g.tris) { const c = linear(t.hex); for (const p of t.p) push(p, t.n, c); }
   }
@@ -83,17 +91,24 @@ for (const [site, { at, half, note }] of Object.entries(SITES)) {
   const top = rasteriseScene(sc, { eye: [0, 400, 0.001], target: [0, 0, 0], fov: 30, width: S, height: S, ortho: [-half, half, half, -half] }, { light: GAME_RIG, background: [63, 95, 114] });
   const d = half * 1.6;
   const oblique = rasteriseScene(sc, { eye: [-d * 0.55, d * 0.55, d * 0.95], target: [0, 0, -half * 0.05], fov: 40, width: S, height: S }, { light: GAME_RIG, background: [201, 214, 224] });
+  // Close-up: an eye 5 m up, ~28 m south-west of the drawn boat nearest the site centre (`focus` names one).
+  const kx = 111_320 * Math.cos(at[1] * Math.PI / 180), ky = 110_540;
+  const centreOf = (b: Houseboat) => { const n = b.ring.length - 1; let x = 0, y = 0; for (let i = 0; i < n; i++) { x += (b.ring[i][0] - at[0]) * kx; y += (b.ring[i][1] - at[1]) * ky; } return [x / n, y / n]; };
+  const focusBoat = boats.find(b => b.id === SITES[site].focus) ?? boats.filter(b => !b.stale).sort((p, q) => Math.hypot(...centreOf(p)) - Math.hypot(...centreOf(q)))[0];
+  const [fx, fy] = centreOf(focusBoat);
+  const close = rasteriseScene(sc, { eye: [fx - 20, 5, -fy + 20], target: [fx, 1.2, -fy], fov: 50, width: S, height: S }, { light: GAME_RIG, background: [201, 214, 224] });
   const png = (img: { width: number; height: number; rgba: Uint8ClampedArray }) => sharp(Buffer.from(img.rgba.buffer, img.rgba.byteOffset, img.rgba.byteLength), { raw: { width: img.width, height: img.height, channels: 4 } }).png().toBuffer();
   const panels = [
     { b: photoPng, t: `${site}: PDOK 2026 orthophoto, OSM outlines (red: hidden)` },
     { b: await png(top), t: `generator, top (${tag})` },
     { b: await png(oblique), t: `generator, oblique from SW (${tag})` },
+    { b: await png(close), t: `close-up of ${focusBoat.id}, 28 m (${tier} tier${parts ? '' : ', parts off'})` },
   ];
   const W = panels.length * (S + 6);
   const comps: sharp.OverlayOptions[] = [{ input: label(note, W), left: 0, top: 0 }];
   panels.forEach((p, i) => comps.push({ input: label(p.t, S), left: i * (S + 6), top: 30 }, { input: p.b, left: i * (S + 6), top: 60 }));
   const file = `${OUT}/${site}-${tag}.jpg`;
   const full = await sharp({ create: { width: W, height: S + 60, channels: 3, background: '#111' } }).composite(comps).png().toBuffer();
-  await sharp(full).resize({ width: 1600, withoutEnlargement: true }).jpeg({ quality: 86 }).toFile(file);
+  await sharp(full).resize({ width: 2400, withoutEnlargement: true }).jpeg({ quality: 86 }).toFile(file);
   console.log(file);
 }
