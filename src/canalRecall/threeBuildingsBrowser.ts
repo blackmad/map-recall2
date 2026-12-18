@@ -95,7 +95,7 @@ import { cutMesh, disposeTiles, growTileSpheres } from './rendererShared/tiledGe
 import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
-import { nearRoomTiles, nearRoomsOn, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX } from './nearRooms.js';
+import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX } from './nearRooms.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
@@ -1958,8 +1958,10 @@ export class ThreeBuildings {
     const ring = this.detailRingM, zoom = this.detailZoom;
     const next = ringDetailKeys(all, ring, k => ringDistanceToTile([lng, lat], k, zoom));
     // The near-room tier (nearRooms.ts): the z18 tiles whose shops build their rooms, with hysteresis on leave.
-    const rooms = shop3dInteriorsOn() && nearRoomsOn() ? nearRoomTiles([lng, lat], this.roomTiles) : new Set<string>();
-    const cells = shop3dInteriorsOn() && nearRoomsOn() && shopCellRoomsOn() ? nearCellRoomTiles([lng, lat], this.cellRoomTiles) : new Set<string>();
+    // Room look-ahead (nearRooms.ts ROOM_LEAD_M): both room tiers centre ahead of the rider, so rooms are built before they are close.
+    const lead = on && roomLeadOn() ? this.motion.direction : null;
+    const rooms = shop3dInteriorsOn() && nearRoomsOn() ? nearRoomTiles(ledPoint([lng, lat], lead, ROOM_LEAD_M), this.roomTiles) : new Set<string>();
+    const cells = shop3dInteriorsOn() && nearRoomsOn() && shopCellRoomsOn() ? nearCellRoomTiles(ledPoint([lng, lat], lead, CELL_ROOM_LEAD_M), this.cellRoomTiles) : new Set<string>();
     const cellsChanged = cells.size !== this.cellRoomTiles.size || [...cells].some(k => !this.cellRoomTiles.has(k));
     if (cellsChanged) this.cellRoomTiles = cells;
     const boatsNear = this.boatNearTiles.size ? nearBoatTiles([lng, lat], this.boatNearTiles, this.nearBoatKeys) : new Set<string>();

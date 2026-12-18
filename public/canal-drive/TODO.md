@@ -33,7 +33,7 @@ Goal (David 2026-12-17): no 2D storefront look anywhere. Inventory of ~1,900 fla
 raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in retail-bays.json).
 
 - Dark void on the grey corner model near Haarlemmerplein (first person at 4.886088,52.383067, heading 0): the same in default and `world=live` after the 2026-12-18 world-v1 recompile, so not the bay table. Find which model's void it is (finding-stray-geometry recipe) and give it a bay or close it.
-- Storefronts rez in at close range (David 2026-12-18): measure the pop-in distance on a ride, find whether range, worker queue or interior cost delays them, then preload further out or make them cheaper.
+- Storefronts rez in at close range (David 2026-12-18): room tiers now lead the rider (nearRooms.ts ROOM_LEAD_M 30, CELL_ROOM_LEAD_M 25; request distance on a straight approach 110 -> 140 m template rooms, 39 -> 64 m cell rooms, nearRoomsLead.test.ts). Not yet measured on a real ride: on-screen pop-in also includes the worker's meshing time for `rooms:`/`cellrooms:` chunks; measure it (time from tile wanted to chunk installed) and check the room-triangle line (60k) on Kalverstraat with the lead on.
 - **Bespoke block-face fronts**: the ~145 kept displays open onto furnished rooms (`?bespokeRooms=0`, 2026-12-18);
   57 baked past tenants stripped to live slots (Heijestraat 108, Nieuwendijk 15/161). Left: schuyt-8-16 (base intent
   does not compile: "Dormer front wall leaves no window"); the rooms behind P.C. Hooftstraat glass are sparse (grey back
