@@ -87,6 +87,9 @@ async function main(): Promise<void> {
   const review = JSON.parse(readFileSync(join('data/crossings/review', `${area}.json`), 'utf8')) as ReviewFile;
   const drafts = new Map((JSON.parse(readFileSync(join(draftsDir, `${area}.json`), 'utf8')) as CrossingFile).records.map(r => [r.id, r]));
   const out: CrossingRecord[] = [];
+  // heights.streetsUnder is drafted per record by scripts/crossings/streets-under.ts, not from the drafts: kept from the
+  // area's current file unless the decision gives its own.
+  const current = existsSync(join('data/crossings', `${area}.json`)) ? new Map((JSON.parse(readFileSync(join('data/crossings', `${area}.json`), 'utf8')) as CrossingFile).records.map(r => [r.id, r])) : new Map<string, CrossingRecord>();
   for (const d of review.records) {
     const from = d.drafts.map(id => { const r = drafts.get(id); if (!r) throw new Error(`${d.id}: no draft ${id}`); return r; });
     const decks: CrossingRecord['plan']['decks'] = [];
@@ -107,6 +110,7 @@ async function main(): Promise<void> {
       ...(streets.length ? { streetUnder: +(streets.reduce((s, v) => s + v, 0) / streets.length).toFixed(2) } : {}),
       ...(tops.length ? { deckTop: tops[0], soffit: Math.min(...soffits), soffitEstimated: true } : {}),
       ...(from.some(r => r.heights.gradeSides?.length) ? { gradeSides: from.flatMap(r => r.heights.gradeSides ?? []) } : {}),
+      ...(current.get(d.id)?.heights.streetsUnder ? { streetsUnder: current.get(d.id)!.heights.streetsUnder } : {}),
       ...(d.heights ?? {}),
     };
     const sheet = join(reviewDir, `${d.id}.json`), seen = existsSync(sheet) ? JSON.parse(readFileSync(sheet, 'utf8')) as { ortho: string; panoramas: string[] } : null;

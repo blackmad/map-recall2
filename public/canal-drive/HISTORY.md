@@ -1,5 +1,75 @@
 # Canal Recall — what is built
 
+## De Bogen east taper; void-end road decks ramp instead of a cliff (2026-12-18)
+
+- check:rail-joins is down to 0 new failures: the heavy-rail 6.5 m masonry floor under Haarlemmer Houttuinen holds
+  until 80 m inside the De Bogen box's east edge, then drops at 0.03 to meet the measured embankment
+  (`masonryViaductFloor`, railBridge.ts). Every pier-hint bay keeps 6.5 m; BRU0095 keeps ~3.7 m clearance. 80 m, not
+  the planned 57 m, because the southern decks end 11 m inside the box. Pin: `de-bogen-east-end`.
+- voidEnds follow-up: a road-over-track deck holds its level only until 4 m past the last track under it, then may
+  ramp down (`trackHoldStation`), so Westrandweg's 5.7 m cliff is now a ramp (slope 3.46 → 0.68); void ends within
+  3 m of each other stand at the higher solid-end level (`joinVoidEnds`), closing the 5 m notch on the A10 over the
+  IJburg tram (3.15 → 0.47). Frames of all 17 moved decks in the ground-rail-ends worktree, desktop and phone.
+- Oosterdok swing bridges: no step on the default drawing (0.00 at 0.1 m along every way); left to the canal-bridge
+  code and kept out of the register.
+
+## Registered decks round 3 and the 5 km records ring (2026-12-18)
+
+- Behind `?dryWayDecks=registered` only (default byte-identical): decks for bridge chains that also cross water, the
+  hole along the whole deck where the record has a street level, overlapping records taper as one, a T-junction seal
+  for the pale lines along deck sides, and the lowest street level wins where two overlap. Edge ceilings lowered on
+  21 records. Four hand records hold their streetsUnder levels (`game.levelsHeld`) until David decides on level steps.
+- Records: every census row within 5 km of the Dam decided; the 8 km ring drafted. Review stamps carry the lane, not a
+  model name.
+
+## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
+
+- A tunnel slot can carry a lid (`Cut.cover`, tunnels.ts `coverSlot`), turned on by a reviewed crossing record with
+  `game.covered: true`. First case `jan-van-galenstraat-cycle-underpass` (cycleway 168978409; AHN DSM 4.6–5.0 over the
+  path, BGT overbruggingsdeel G0363.9cbf746c, floor 0.45–0.66, soffit ~3.5): the land and street stay over it, the
+  ride follows the heading (`passageFloor`). Pinned in tunnelRegressions.ts `expect.covered`.
+- Road decks over the tracks whose end lies over a void in the DTM (survey raised, no ground) took the relief's
+  interpolated 0.3–1.2 m and dipped onto the ballast; the end now takes the other end's level (`voidEnds`). Pins
+  `ringweg-west-rail-deck-ends`, `a10-ijburglaan-tram-deck-end`; rail-joins new failures 13 → 7, allow list 709 → 706.
+
+## Botel sign redrawn as the real bOTEL letters (2026-12-17)
+
+- David: "botel could do a better job capturing the look of the sign". New `scripts/landmarks/botel-sign.ts` (tested):
+  five 6 m rounded letter-rooms reading bOTEL across 44 m of the top deck, portholes, a neon outline band per letter in
+  its night colour. `addBlockSign3D` now has no callers. The twin funnels are gone (not on the real ship, and the letters
+  stand where they were). The Botel is at 39,878 of its 40,000-triangle cap: cut elsewhere before adding detail.
+- Kit limits: no night glow (the game has no night mode or emissive path for the houseboat builder), sharp letter
+  edges (no bevel within budget), plain land-facing backs, letters smaller than the photo because the model's top deck
+  is shorter than the real one.
+
+## Enamel signs, a closer camera and the arrival card in the overlay (2026-12-17)
+
+- From the design rethink David said go on (https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz): the four pieces the
+  polished classic ride and the delivery round share, built first. The doc's rule "blue enamel means a place name,
+  and only that" drives the look.
+- **The sign goes up** (`enamelSign.ts`, drawn by `hud.js` `_drawNameSign`): the plaque's street name is a blue enamel
+  sign whenever it may be shown; while it is the question the slot stays paper ("? ? ?"). A right answer
+  (`recallRuntime` sets `_signReveal`) screws it on: it drops in at 1.18x, settles and the two screws turn home in
+  one second; reduced motion shows it at rest.
+- **Arrival card in the overlay** (`game/arrivalCard.ts` model, `overlay/ArrivalCard.tsx`, `css/arrival-card.css`):
+  one headline (the place on an enamel plaque), one reward (the street signs named this ride, from
+  `_rideNamedNames`), the ridden trail inked on a small paper map, one line of numbers and one copper action. Ribbon,
+  run line, chain, visit tally, city-knowledge totals, personal best and the settings line moved behind "Details".
+  The game still owns the keys (ENTER, M, C, E) and keeps `_finishButtonBounds` / `_finishCardBounds` in canvas
+  units, read back from the DOM, so the specs and hit tests read the same ids. `?arrivalCard=canvas` keeps the
+  canvas card.
+- **A closer chase camera** (`drive/chaseCloseness.ts`, applied in `engine/gameCamera.ts`): on the bike in chase,
+  the camera moves in (+0.9 map zoom, +4° pitch) while you ride a street and pulls back at a standstill and as a
+  bend on the route comes within 65 m (fully back by 18 m). The start of a ride stays as zoomed out as David asked on
+  2026-10-24. Rider ~12 px → ~30 px tall at 1440x900. The V key's close chase and first person are untouched.
+  `?chaseClose=0` turns it off.
+- **Sign wall** (`signWall.ts`, `overlay/SignWall.tsx`): above the review queue on the knowledge screen, the names
+  you know as signs, grouped by buurt, with greyed gaps for that buurt's streets you have not earned. The gaps come
+  from `sign-wall-streets.json` (83 of 90 outline shapes, 4,881 names; `scripts/sign-wall/build-sign-wall-streets.ts`,
+  signed highways only). The list below stays, since its review actions live there.
+- **Repairs**: an area postcard said "ENTERING SUBURB · CENTRUM"; a stadsdeel is now a DISTRICT (STADSDEEL), every
+  other area kind a NEIGHBOURHOOD (BUURT), and the English card spells neighbourhood one way.
+
 ## Viaduct edges, three red checks, ground v2 abutments (2026-12-17)
 
 - Registered decks (`?dryWayDecks=registered`, default unchanged): bridge-tag-independent decks, tapered floor caps,

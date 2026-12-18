@@ -37,6 +37,14 @@ export interface TunnelSite {
     groundOverCover?: LngLat[];
     /** Along `line` (the way's direction) a cut holds every 2 m sample with a wall on `side`, and the ground sheets out to `reachM` on that side have no triangle steeper than 45° (span > 1 m, off the wall faces; scripts/own-ground/rampBand.ts) (#270). */
     wallBand?: { line: LngLat[]; side: 'L' | 'R'; reachM: number };
+    /**
+     * A covered passage (tunnels.ts Cut.cover, crossings.ts `game.covered`): at each point over it no open strip holds
+     * the ground (the land is drawn there), the ground stands within 0.5 m of the street on the embankment (the highest
+     * relief along `along`'s line between the portals), a rider heading across (`across`, the street's direction) stays
+     * on it, and a rider heading along (`along`) rides the floor at least 2 m under it; a portal lintel within 10 m of
+     * each of `portals`.
+     */
+    covered?: { at: LngLat[]; along: LngLat; across: LngLat; portals: LngLat[] };
   };
 }
 
@@ -146,10 +154,15 @@ export const TUNNEL_SITES: readonly TunnelSite[] = [
     expect: { kind: 'slot', floorBelowReliefM: 2, rideMaxClimbM: 0.5, ride: [[4.840462, 52.343347], [4.84153, 52.343354]] },
   },
   {
+    // Lane ground-tunnel-joins 2026-12-17: the slot cut the Jan van Galenstraat embankment open over the whole 55 m
+    // passage (street 0.54 NAP, embankment ~4.9); the crossing record jan-van-galenstraat-cycle-underpass covers it.
     id: 'cycleway-168978409',
-    label: 'Cycle tunnel under the rail embankment by the Postjesweg (way 168978409)',
+    label: 'Cycle tunnel under the Jan van Galenstraat embankment east of the A10 West junction (way 168978409): a covered passage, not an open slot',
     at: [4.84316, 52.37219],
-    expect: { kind: 'slot', floorBelowReliefM: 2, rideMaxClimbM: 0.5, ride: [[4.843142, 52.371923], [4.843171, 52.372459]] },
+    expect: {
+      kind: 'slot', floorBelowReliefM: 2, rideMaxClimbM: 0.5, ride: [[4.843142, 52.371923], [4.843171, 52.372459]],
+      covered: { at: [[4.84315, 52.37205], [4.84316, 52.37219], [4.84317, 52.37235]], along: [0.03, 1], across: [1, -0.03], portals: [[4.8431435, 52.371941], [4.843171, 52.372462]] },
+    },
   },
   {
     id: 'cuyperspassage',

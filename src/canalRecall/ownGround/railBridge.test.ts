@@ -2,7 +2,7 @@
 // no piers, girders or parapets").
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MIN_CLEAR_M, PIER, placePiers, pierSites, RAIL_PIER_SPAN_M, railBridgeMesh, underTest, type RailDeckStation, type UnderKind } from './railBridge.ts';
+import { DE_BOGEN_PIER_HINTS, MASONRY_VIADUCT_BOXES, masonryViaductFloor, MIN_CLEAR_M, PIER, placePiers, pierSites, RAIL_PIER_SPAN_M, railBridgeMesh, underTest, type RailDeckStation, type UnderKind } from './railBridge.ts';
 import { railMeshes, type RailWay } from './railTracks.ts';
 
 /** A straight deck along x from 0 to `len`, top at `top`, stations every 2 m. */
@@ -126,4 +126,14 @@ test('rail bridge: masonry piers align to De Bogen retail-gap hints and seal the
     maxOut = Math.max(maxOut, Math.abs(px * nx + py * ny));
   }
   assert.ok(maxOut >= 2.45 + PIER.retailGapOutM - 0.15, `expected pier extended to seal retail gap, got ${maxOut.toFixed(2)}`);
+});
+
+test('rail bridge: De Bogen\'s masonry floor tapers toward its east edge and every bay keeps the full floor', () => {
+  // Lane ground-rail-ends 2026-12-18: the 6.5 m floor stood 1.7 m over the embankment where the tracks leave the box.
+  const box = MASONRY_VIADUCT_BOXES.find(b => b.id === 'haarlemmer-houttuinen-bogen')!, y = (box.minY + box.maxY) / 2, T = box.eastTaperM!;
+  assert.equal(masonryViaductFloor(box.maxX - T - 1, y, 6.5, 0.03), 6.5);
+  assert.ok(Math.abs(masonryViaductFloor(box.maxX, y, 6.5, 0.03) - (6.5 - 0.03 * T)) < 1e-9);
+  assert.ok(masonryViaductFloor(box.maxX - 10, y, 6.5, 0.03) < masonryViaductFloor(box.maxX - 40, y, 6.5, 0.03));
+  for (const [x, yy] of DE_BOGEN_PIER_HINTS) assert.equal(masonryViaductFloor(x, yy, 6.5, 0.03), 6.5, `bay at ${x},${yy}`);
+  assert.equal(masonryViaductFloor(box.maxX + 1, y, 6.5, 0.03), -Infinity);
 });

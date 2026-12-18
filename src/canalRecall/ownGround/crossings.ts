@@ -26,8 +26,9 @@
 //
 // Heights are NAP metres (scene z = NAP − the relief's sceneDatumNAP). Coordinates are WGS84 [lng, lat].
 
+import polygonClipping, { type Polygon } from 'polygon-clipping';
 import type { Vec2 } from './surface.js';
-import { cutBox, type Cut } from './tunnels.js';
+import { coverSlot, cutBox, type Cut } from './tunnels.js';
 import type { RailSpan } from './railSpans.js';
 // The runtime reads only the compact extract (`runtimeOf`, written by `scripts/crossings/compose.ts --runtime`): the
 // authored files carry piers, evidence and binds (6.5 MB for the ring railway) the game never reads. The authored
@@ -121,6 +122,20 @@ export interface CrossingRecord {
      * bridge-tagged way. OSM way ids; a way in both is invalid.
      */
     carriedWays?: { add?: number[]; drop?: number[] };
+    /**
+     * A `road-under` record's slot is a covered passage between its first two listed portals (tunnels.ts coverSlot):
+     * the embankment and the street on it stay over the slot, which runs on under a roof with open lintels at the
+     * portals (lane ground-tunnel-joins 2026-12-17, the Jan van Galenstraat cycle tunnel at A10 West). Absent: the slot
+     * stays open over its whole length, as inferred.
+     */
+    covered?: boolean;
+    /**
+     * The record's heights.streetsUnder levels stay in the record but are left out of the runtime (runtimeOf): the
+     * reason, who holds it and since when (e.g. `david-2026-12-17 level steps`). The street level is then streetUnder
+     * alone (none without it). Lane viaduct-draw 2026-12-17: four hand records whose levels drew kerb-height steps
+     * under the deck that tore the draped ground into slivers, held until David decides drawn or smoothed.
+     */
+    levelsHeld?: string;
   };
   evidence: {
     /** Source descriptions with ids (BGT, OSM, AHN requests). */
@@ -202,6 +217,8 @@ export function validateRecord(r: CrossingRecord): string[] {
     else if ((cw.add ?? []).some(n => (cw.drop ?? []).includes(n))) e.push(`${r.id}: game.carriedWays lists a way in both add and drop`);
     if (!r.plan.decks.some(d => d.carries === 'road' || d.carries === 'motorway' || d.carries === 'cycle' || d.carries === 'foot')) e.push(`${r.id}: game.carriedWays on a record without a road deck`);
   }
+  if (r.game?.levelsHeld !== undefined && (typeof r.game.levelsHeld !== 'string' || !r.game.levelsHeld.trim() || !r.heights.streetsUnder?.length)) e.push(`${r.id}: game.levelsHeld needs a reason and heights.streetsUnder to hold`);
+  if (r.game?.covered && (r.kind !== 'road-under' || (r.plan.portals?.length ?? 0) < 2)) e.push(`${r.id}: game.covered needs a road-under record with two portals`);
   if (r.review && (r.review.by !== 'auto' || !r.review.checks?.length || !/^\d{4}-\d{2}-\d{2}$/.test(r.review.at))) e.push(`${r.id}: review must be { by: 'auto', checks: [...], at: YYYY-MM-DD }`);
   if (r.review && r.reviewed) e.push(`${r.id}: reviewed by eye and auto at once (drop review)`);
   return e;
@@ -235,7 +252,8 @@ export interface CrossingRuntime {
     abutments?: { line?: LngLat[]; ring?: LngLat[] }[];
     portals?: CrossingPortal[];
   };
-  heights: CrossingRecord['heights'];
+  /** The record's heights; streetsUnder without its sources and with touching entries merged (`mergeStreetsUnder`). */
+  heights: Omit<CrossingRecord['heights'], 'streetsUnder'> & { streetsUnder?: RuntimeStreetUnder[] };
   game?: CrossingRecord['game'];
   reviewed: CrossingRecord['reviewed'] | true;
   /** An auto-checked record (CrossingRecord.review), not read by eye. */
@@ -252,14 +270,41 @@ const rr = (ring: readonly LngLat[]): LngLat[] => {
   return out;
 };
 /** The compact runtime extract of the authored records: reviewed and auto-checked ones only, the fields the game reads, rounded. */
+export interface RuntimeStreetUnder { ring: LngLat[]; nap: number }
+/** Entries whose levels lie within this of each other and whose rings touch merge into one in the runtime. */
+export const STREETS_MERGE_M = 0.1;
+const ringArea = (r: readonly LngLat[]) => { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a / 2); };
+/**
+ * The runtime's streetsUnder for one record: touching entries (their union one polygon without holes) whose levels
+ * all lie within STREETS_MERGE_M merge into one, at the area-weighted mean level. Greedy, largest first; an entry
+ * that would widen a group past the limit or open a hole in it stays apart. Sources are left to the register.
+ */
+export function mergeStreetsUnder(entries: readonly { ring: readonly LngLat[]; nap: number }[]): RuntimeStreetUnder[] {
+  const items = entries.map(e => ({ ring: e.ring.map(p => [p[0], p[1]] as LngLat), nap: e.nap, area: ringArea(e.ring) })).sort((a, b) => b.area - a.area);
+  const groups: { ring: LngLat[]; lo: number; hi: number; sum: number; area: number }[] = [];
+  for (const it of items) {
+    let merged = false;
+    for (const g of groups) {
+      const lo = Math.min(g.lo, it.nap), hi = Math.max(g.hi, it.nap);
+      if (hi - lo > STREETS_MERGE_M + 1e-9) continue;
+      let u: ReturnType<typeof polygonClipping.union>;
+      try { u = polygonClipping.union([[...g.ring, g.ring[0]]] as Polygon, [[...it.ring, it.ring[0]]] as Polygon); } catch { continue; }
+      if (u.length !== 1 || u[0].length !== 1) continue;
+      g.ring = u[0][0].slice(0, -1) as LngLat[]; g.lo = lo; g.hi = hi; g.sum += it.nap * it.area; g.area += it.area; merged = true; break;
+    }
+    if (!merged) groups.push({ ring: it.ring, lo: it.nap, hi: it.nap, sum: it.nap * it.area, area: it.area });
+  }
+  return groups.map(g => ({ ring: g.ring, nap: g.area > 0 ? g.sum / g.area : g.lo }));
+}
+
 export function runtimeOf(records: readonly CrossingRecord[]): CrossingRuntimeFile {
   return {
     version: 1,
     records: records.filter(r => r.reviewed || r.review?.by === 'auto').map(r => {
       const h = r.heights, pl = r.plan;
-      const heights: CrossingRecord['heights'] = {
+      const heights: CrossingRuntime['heights'] = {
         ...(h.streetUnder !== undefined ? { streetUnder: rh(h.streetUnder) } : {}),
-        ...(h.streetsUnder?.length ? { streetsUnder: h.streetsUnder.map(su => ({ ring: rr(su.ring), nap: rh(su.nap), source: su.source })) } : {}),
+        ...(h.streetsUnder?.length && !r.game?.levelsHeld ? { streetsUnder: mergeStreetsUnder(h.streetsUnder).map(su => ({ ring: rr(su.ring), nap: rh(su.nap) || 0 })) } : {}),
         ...(h.soffit !== undefined ? { soffit: rh(h.soffit) } : {}),
         ...(h.soffitEstimated ? { soffitEstimated: true } : {}),
         ...(h.deckTop !== undefined ? { deckTop: rh(h.deckTop) } : {}),
@@ -313,8 +358,11 @@ export interface CrossingIndex {
    * viaduct, user report #13).
    */
   spans(points: readonly Vec2[], inferred: readonly RailSpan[], bridge: boolean, levelAt?: (s: number) => number): RailSpan[];
-  /** The cuts with the records applied (zones with `cuts: 'none'` cut out, portals filtered). Stats in `stats`. */
-  cuts(cuts: readonly Cut[], stats?: CrossingCutStats): Cut[];
+  /**
+   * The cuts with the records applied (zones with `cuts: 'none'` cut out, portals filtered). Stats in `stats`. With
+   * `relief` (the bare relief), a slot in a `game.covered` zone is covered between the record's portals (coverSlot).
+   */
+  cuts(cuts: readonly Cut[], stats?: CrossingCutStats, relief?: (x: number, y: number) => number): Cut[];
 }
 export interface CrossingCutStats { dropped: number; sliced: number; portalsDropped: number }
 
@@ -381,7 +429,7 @@ export function crossingIndex(records: readonly CrossingRuntime[], project: (p: 
       }
       return [...kept, ...made].sort((a, b) => a.s0 - b.s0);
     },
-    cuts(cuts, stats) {
+    cuts(cuts, stats, relief) {
       if (!placed.length) return cuts.slice();
       const out: Cut[] = [];
       for (const c of cuts) {
@@ -414,7 +462,11 @@ export function crossingIndex(records: readonly CrossingRuntime[], project: (p: 
           };
           const portals = piece.portals.filter(keepPortal);
           if (stats) stats.portalsDropped += piece.portals.length - portals.length;
-          out.push(portals.length === piece.portals.length ? piece : { ...piece, portals });
+          const kept = portals.length === piece.portals.length ? piece : { ...piece, portals };
+          // A covered passage (game.covered): the slot's stations nearest the record's first two portals bound its roof.
+          const mid = kept.x.length >> 1, zone = relief && kept.kind === 'slot' ? near.find(p => p.r.game?.covered && p.portals.length >= 2 && insideRing(p.zone, kept.x[mid], kept.y[mid])) : undefined;
+          const covered = zone ? coverSlot(kept, [zone.portals[0], zone.portals[1]], relief!) : null;
+          out.push(covered ?? kept);
         }
       }
       return out;
@@ -440,7 +492,9 @@ function slice(c: Cut, i: number, j: number): Cut {
  * The floor caps a record implies (G1 item 1 reads these): each deck polygon over land with the street level under it.
  * Planar rings in `project`'s frame, NAP levels. Records without a measured street level give none. `levels`: the
  * record's `heights.streetsUnder` (each ground polygon under the deck at its own level; absent without them): inside
- * one the cap is its level, elsewhere in the rings `streetNAP` (streetUnder, else the lowest of the levels).
+ * one the cap is its level, elsewhere in the rings `streetNAP` (streetUnder, else the lowest of the levels). Lowest
+ * first: where two survey polygons overlap (a sliver, Amstelveenseweg 0.45 / 0.70 NAP) the first holding a point, the
+ * lower, is its level, in the bake, the runtime caps and check:viaducts alike (caps only lower).
  */
 export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2): { id: string; rings: Vec2[][]; streetNAP: number; levels?: { ring: Vec2[]; nap: number }[] }[] {
   return records.filter(r => r.reviewed && (r.heights.streetUnder !== undefined || r.heights.streetsUnder?.length) && r.plan.decks.length && r.kind !== 'level' && r.kind !== 'none')
@@ -448,7 +502,7 @@ export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngL
       const su = r.heights.streetsUnder;
       return {
         id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: r.heights.streetUnder ?? Math.min(...su!.map(s => s.nap)),
-        ...(su?.length ? { levels: su.map(s => ({ ring: s.ring.map(project), nap: s.nap })) } : {}),
+        ...(su?.length ? { levels: su.map(s => ({ ring: s.ring.map(project), nap: s.nap })).sort((a, b) => a.nap - b.nap) } : {}),
       };
     });
 }
