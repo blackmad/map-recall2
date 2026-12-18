@@ -1,5 +1,46 @@
 # Canal Recall — what is built
 
+## Teach then test and a second chance (2026-12-17)
+
+- Design rethink classic changes 1 and 3 (https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz).
+- **Teach then test** (`recallRuntime._teachesFirstMeeting`, behind `?teach=1`): a street the rider has never met
+  anywhere in the city (`recallStore.hasMet`: no shown, passed, asked or answered record) is named instead of asked:
+  its enamel sign goes up on the plaque and the meeting is filed as exposure, so it is asked from a later meeting on.
+  Off by default for now; see TODO.
+- **A second chance** (`game/secondChance.ts`, on by default): after a miss on a street question the planned route
+  ahead is read street by street; if it leaves the street for 40 m and meets it again for 16 m, the feedback adds
+  "You will meet it again before {destination}", and at that second meeting the name is hidden again and asked
+  whatever the question budget. A new route drops the promise.
+
+## Delivery round v0, behind ?delivery=1 (2026-12-17)
+
+- The design rethink's game (https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz, "Delivery round in detail"); David
+  chose it with no clock (2026-12-17). Off by default: `?delivery=1` starts a round, `&deliverySeed=N` deals a fixed
+  ticket. Rules are `game/delivery.ts` (typed, 8 tests); the ride wiring is `game/deliveryRuntime.ts`, installed on the
+  presentation runtime like the chained run.
+- **Ticket**: an oliebollen stand on one of eight squares (the one nearest the last door for Another round) and four
+  orders 250 m to 1.1 km away, at least 150 m apart, no street twice: one due for review, two half known, one new
+  street at a corner whose cross street the rider knows. A fresh profile, which knows no corner, gets new streets.
+  A met street is written with its corner ("Keizersgracht, corner Runstraat"); a never-met one with its buurt and
+  ridden at Apprentice (the needle shows). The ticket is the overlay's arrival card with the orders as its buttons,
+  the nearest in copper; 1 to 4 and Enter pick on a keyboard.
+- **Corners** come from a new extract, `delivery-corners.json` (59 kB, 1,616 corners of 812 streets within 1.3 km of
+  a stand), built by `scripts/delivery/build-delivery-corners.ts` from shared OSM nodes in streets-routing.json.
+- **Riding an order**: no questions (`_askBudgetPerMinute` is 0), every street named on the plaque, no fly-over
+  intro, no route line, no needle beyond Apprentice, the door and its pin hidden beyond 40 m, and blue enamel signs on
+  posts at the corners within 70 m (the cross street; both names where the rider is on neither). The destination
+  readout shows the bag ("BAG HOT") where the distance was.
+- **Warmth, not a clock**: hot up to 1.3x the shortest way from where the order started, warm up to 2x, cold beyond.
+  **Help** (button under the readout, or H): Which buurt? (free), Ask the way (a passer-by gives the next two turns
+  in words, from the planned route; one warmth step), Show me (the route line; arrives cold).
+- **Grades**: hot is a clean recall, warm or asked is a hard recall (new `helpedRecall` on RoundResult rates "hard";
+  `recallStore.record(..., { helped })`), cold, shown or a first meeting is exposure; the cross street is exposed.
+- **Cards**: each door shows the street on the plaque, how it was found, its inked leg, and the orders left as
+  "Next:" buttons; the fourth shows the round (hot count, the signs earned, the round's ink, detour) and Another
+  round. End round goes back to route setup. The chained run is off during a round.
+- Checks: `tests/e2e/delivery-round.spec.ts` (desktop and iPhone: ticket, help steps in order, four doors, round
+  card, End round); Storybook "Canal Drive/Arrival card" holds the ride card, ticket, delivered, round done and the
+  help strip, desktop and phone.
 ## Door reveal, shadow depth 0.85 and roof depth, all on (2026-12-17)
 
 - David liked the window recess ("windows are much better, wonder where else"); the plan "Cheap depth and shadow:

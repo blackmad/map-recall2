@@ -125,7 +125,8 @@ function storage(): Storage | null {
 export class GameChainedRunRuntime {
   /** Whether this ride takes part in a run: not `?run=0`, not a tour, not Free Ride. */
   _runEnabled(this: ChainedRunHost): boolean {
-    return runsEnabled(window.location.search) && !this._runsOff && !this._tour && !this.freeRide;
+    return runsEnabled(window.location.search) && !this._runsOff && !this._tour && !this.freeRide
+      && !(this as { _delivery?: unknown })._delivery;
   }
 
   /** The open run, read from localStorage once per page (a reload continues it). */
@@ -292,6 +293,9 @@ export class GameChainedRunRuntime {
 
   /** Arrival-card tap targets beyond game.js's three. */
   _runFinishTap(this: ChainedRunHost & GameChainedRunRuntime, id: FinishId): void {
+    // A delivery round's card (deliveryRuntime.ts) carries its own buttons.
+    const delivery = this as unknown as { _deliveryAction?(id: string): boolean };
+    if (String(id).startsWith('delivery:') && delivery._deliveryAction?.(id)) return;
     if (id === 'end') this._endRunFromCard();
     else this._runFinishAction(id);
   }

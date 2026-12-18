@@ -99,8 +99,9 @@ export function routeReviewDueFromStates(
 }
 
 /** The scheduler is written against the React game's round shape. */
-function asRoundResult(feature: RecallFeature, correct: boolean, timeSpentMs: number): RoundResult {
+function asRoundResult(feature: RecallFeature, correct: boolean, timeSpentMs: number, helped = false): RoundResult {
   return {
+    ...(helped ? { helpedRecall: true } : {}),
     roundNumber: 0,
     feature: feature as unknown as StreetFeature,
     gameMode: 'guess_name',
@@ -344,6 +345,18 @@ class RecallStore {
     return out;
   }
 
+  /**
+   * Whether this name has ever been met in the city: shown, passed, asked or
+   * answered, anywhere. A name never met is taught before it is tested
+   * (recallRuntime `_teachesFirstMeeting`, design rethink change 1).
+   */
+  hasMet(name: string, cityId: string): boolean {
+    const key = routeNameKey(name);
+    if (!key) return true;
+    return Object.values(this.states).some(state => state.featureSnapshot.cityId === cityId
+      && routeNameKey(state.featureSnapshot.name) === key);
+  }
+
   /** Per-name familiarity used only as a small route preference. */
   routeMastery(cityId: string, now = Date.now()): Record<string, number> {
     return routeMasteryFromStates(Object.values(this.states), cityId, now);
@@ -438,10 +451,10 @@ class RecallStore {
    * happens here rather than at the call sites so a recorded centre and the
    * centre a later query reads back can never drift apart.
    */
-  record(feature: RecallFeature, correct: boolean, timeSpentMs = 6000): ReviewState {
+  record(feature: RecallFeature, correct: boolean, timeSpentMs = 6000, { helped = false }: { helped?: boolean } = {}): ReviewState {
     const chunked = { ...feature, center: chunkCenter(feature.center) };
     const key = `${this.keyFor(chunked)}_guess_name`;
-    const scheduled = scheduleReview(asRoundResult(chunked, correct, timeSpentMs), this.states[key]);
+    const scheduled = scheduleReview(asRoundResult(chunked, correct, timeSpentMs, helped), this.states[key]);
     this.states[key] = scheduled.state;
     write(STATES_KEY, this.states);
     const events = read<Record<string, unknown>>(EVENTS_KEY, {});

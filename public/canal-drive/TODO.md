@@ -234,15 +234,23 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
 ## Gameplay and UI rethink (P1, David said go 2026-12-17)
 
 Design: "Rethinking gameplay, UI and building consistency", https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz
-(memory note design-rethink). The shared polish pieces are done (HISTORY "Enamel signs, a closer camera and the
-arrival card in the overlay"). Left, in order:
+(memory note design-rethink). The shared polish pieces and delivery round v0 are done (HISTORY "Enamel signs, a
+closer camera and the arrival card in the overlay", "Delivery round v0"). Left, in order:
 
-- **Delivery round v0 behind `?delivery=1`** (in progress, thread "Build delivery round and ride polish"): no clock,
-  warmth by detour (hot to 1.3x the shortest route, warm to 2x, cold beyond), a ticket of four addresses, on-screen
-  corner signs at junctions, three help steps (buurt, ask the way, show me), reusing the chained run. David plays it
-  for a week before 3D corner signs.
-- **Classic changes 1, 3, 7**: teach then test (first meeting shows the sign and counts as exposure), a second chance
-  on the same ride, "Start a ride" straight into a bike ride with settings behind the key.
+- **Delivery round, after David plays v0** (`?delivery=1`, HISTORY "Delivery round v0"). Open in v0, by the doc's
+  list: the minimap still shows every name (the doc wants names only on known streets); "Which buurt?" says the
+  buurt in words instead of lighting it on the minimap; a never-met street's address names a coarse buurt where the
+  knowledge-map outline is a whole stadsdeel ("Spiegelgracht, in Centrum"); streets ridden on the way are not filed as
+  exposure; a reload mid-round starts a new ticket; no ticket check (two naming questions after a round); no boat
+  rounds; no landmark-form addresses ("Prinsengracht, by the Westerkerk"). A clock is one switch away (cool by
+  seconds, arrow on) if David wants to compare. Watch detour ratio per street across days. Then 3D corner signs and
+  a lower camera for rounds, if the round earns it.
+- **Classic changes, after David tries them** (HISTORY "Teach then test and a second chance"). Teach then test is
+  behind `?teach=1`: on by default, a fresh profile's first ride would ask nothing, and the question specs assume
+  asks on a fresh profile; turn it on once David has ridden it and the specs seed a met street. Its routing part
+  (bend the route to bring a taught street back before the end) is not built. Change 7, straight into a ride
+  ("Start a ride" starts a bike ride with defaults; travel, view and difficulty behind the settings key; tutorial
+  cards before Start), is not started: it reshapes route setup and the landing cards, one lane on its own.
 - **Closer camera, second step**: the rider reads ~30 px at closeness 1 on a 1440x900 window (was ~12 px), short of
   the doc's 40 px. More zoom crowds the corridor at junctions; judge on David's own ride before going further.
   `?chaseClose=0` gives the old framing.

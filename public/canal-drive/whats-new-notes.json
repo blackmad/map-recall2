@@ -749,6 +749,42 @@
     },
     {
       "date": "2026-12-17",
+      "title": "An oliebollen round to try (?delivery=1)",
+      "text": "A new way to ride, off by default: add ?delivery=1 to the ride's address. An oliebollen stand gives you a ticket of four addresses, and you find each one from street signs and memory. There is no clock and no arrow for streets you have met: the bag only cools if you wander. Enamel signs stand on the corners near you, and if you are stuck you can ask which buurt, ask a passer-by the way, or have the route shown.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-delivery-ticket.jpg",
+          "alt": "The ticket: four addresses from the stand on Rembrandtplein",
+          "guard": {
+            "kind": "single",
+            "reason": "a new screen with nothing before it"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-17-delivery-riding.jpg",
+          "alt": "Riding an order: enamel corner signs, the bag's warmth and a passer-by's directions",
+          "guard": {
+            "kind": "single",
+            "reason": "a new mode with nothing before it"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-17-delivery-round.jpg",
+          "alt": "The round card: three of four delivered hot, with the round inked on a map",
+          "guard": {
+            "kind": "single",
+            "reason": "a new screen with nothing before it"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "A missed street comes back",
+      "text": "When you miss a street and your route meets it again later, the answer now says so (\"You will meet it again before the Westerkerk\") and you get asked again when you get there."
+    },
+    {
+      "date": "2026-12-17",
       "title": "A new arrival card",
       "text": "Arriving now shows a shorter card: the destination on a blue enamel street plaque, the street signs you earned this ride, a little inked map of the way you came, one line of numbers and a copper Next stop. The ribbon, run tally, city knowledge and settings fold under Details. On a phone, End run sits beside Next stop.",
       "images": [

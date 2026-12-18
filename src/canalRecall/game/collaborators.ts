@@ -217,7 +217,7 @@ export interface Hud {
     /** Real-world bike ban on this corridor (no street name). */
     restrictionNote?: string;
     /** Drawn inside the plaque when the layout sets `destinationInRecall`. */
-    destination?: { name: string; distancePx: number; arrowAngle: number | null } | null;
+    destination?: { name: string; distancePx: number; arrowAngle: number | null; distanceText?: string | null } | null;
     /** Replaces the score line (Free Ride has no score). */
     tally?: string | null;
     /** Ms since a right answer screwed this street's sign on (enamelSign.ts), or null at rest. */
@@ -229,6 +229,8 @@ export interface Hud {
   drawDestination(
     ctx: CanvasRenderingContext2D, name: string, distancePx: number,
     expectedNovelty?: number | null, arrowAngle?: number | null,
+    /** Replaces the distance (the delivery round shows the bag's warmth instead). */
+    distanceText?: string | null,
   ): void;
   /** Screen-space heading to the finish, or null when already there. */
   finishDirection(
