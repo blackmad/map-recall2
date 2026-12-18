@@ -45,6 +45,7 @@ import { laneStrips, type StripStats } from './laneStrips.js';
 import { findStopIslands, stopIslandMeshes, type Platform, type StopIslandStats } from './stopIslands.js';
 import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type SurveyGap, SURVEY_GAP_MIN_R } from './pockets.js';
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
+import { carriageSmoother } from './levels/carriageSmooth.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
 import { coveredTopLayer } from './coveredTop.js';
 import { DRY_WAY_DECK } from './wayDecks.js';
@@ -186,6 +187,8 @@ export interface CellInput {
   deckLevelReach?: boolean;
   /** GroundStore `coveredPassages` (default off): the passage's surfaces on its floor and the street over a covered cut's roof (lane covered-passages-20261218 round 2); off, covered cuts draw as before. */
   coveredPassages?: boolean;
+  /** GroundStore `levels` with `levelsSmooth` (levels step 2): ground-level carriageways on their car way's smoothed long profile (levels/carriageSmooth.ts); absent: as before. */
+  levelsSmooth?: boolean;
   /** Street trials the page moved off their defaults (groundFixes.ts GROUND_TRIALS / trialOn, lane street-fixes-20261211); absent: the defaults. */
   trials?: GroundTrialFlags;
   /** Lane fb-night-20261130: a deck's reach finds the bank where the deck's own width is on land (decks.ts deckReach `deckWidth`); default on, false: `?reachDeckWidth=0`. */
@@ -420,8 +423,17 @@ export function buildCell(input: CellInput): BuiltCell {
   // the decks' lift, so the grid never pokes through between their vertices.
   // Lane G1 item D (`?floatBound=0` off): the land grid split to half steps where it floats over the relief (drape.ts
   // floatBoundGrid), full detail only; everything draped on the land follows the refined surface.
-  const bound = fine && input.floatBound !== false ? floatBoundGrid(surface.ground, step, FLOAT_BOUND_TOL_M) : null;
-  const landZ = bound ? bound.height : gridHeight(surface.ground, step);
+  // Levels step 2 (`?levels=1`, its own switch `?levelsSmooth=0`): inside the ground-level carriageways the land takes
+  // the car way's smoothed long profile, flat across (levels/carriageSmooth.ts). Off: surface.ground, as before.
+  const smoother = input.levelsSmooth && lod === 0 && (input.roads?.surfaces.length || input.roadsAround?.some(r => r?.surfaces.length)) ? (() => {
+    const win: [number, number, number, number] = [input.rect[0] - 40, input.rect[1] - 40, input.rect[2] + 40, input.rect[3] + 40];
+    const idx = new RoadIndex([input.roads, ...(input.roadsAround ?? [])], win);
+    const inCarriage = (x: number, y: number) => idx.findAll(x, y).some(k => idx.records[k].h === 0 && idx.drawClass(k) === 'carriage');
+    return carriageSmoother(all, inCarriage, surface.ground, win);
+  })() : null;
+  const landGround = smoother ? (x: number, y: number) => surface.ground(x, y) + smoother.delta(x, y) : surface.ground;
+  const bound = fine && input.floatBound !== false ? floatBoundGrid(landGround, step, FLOAT_BOUND_TOL_M) : null;
+  const landZ = bound ? bound.height : gridHeight(landGround, step);
   /** The fills' float bound on the refined land (parks.ts DrapeBound): their planes split where they bridge a hollow. */
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   // On a deck the measured surface wins (blended over the deck's lateral blend).

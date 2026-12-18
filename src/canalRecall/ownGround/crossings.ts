@@ -30,6 +30,7 @@ import polygonClipping, { type Polygon } from 'polygon-clipping';
 import type { Vec2 } from './surface.js';
 import { coverSlot, cutBox, passageCut, type Cut, type CutWay } from './tunnels.js';
 import type { RailSpan } from './railSpans.js';
+import type { StructureKind } from './levels/levels.js';
 // The runtime reads only the compact extract (`runtimeOf`, written by `scripts/crossings/compose.ts --runtime`): the
 // authored files carry piers, evidence and binds (6.5 MB for the ring railway) the game never reads. The authored
 // files are in crossingFiles.ts, for the scripts and tests.
@@ -69,6 +70,11 @@ export interface CrossingRecord {
   /** The register file it lives in (data/crossings/<area>.json). */
   area: string;
   kind: CrossingKind;
+  /**
+   * The structure the levels model draws here when the rules (levels/levels.ts chooseStructure) would choose another:
+   * the only source of a steel truss or masonry arches (plan section 11). Read by the levels tooling only.
+   */
+  structure?: StructureKind;
   /** The crossing's centre (where the ways cross). */
   at: LngLat;
   /** The region the record governs: inferred spans, cuts and portals inside it are replaced by the record. */
@@ -294,7 +300,12 @@ const rr = (ring: readonly LngLat[]): LngLat[] => {
   return out;
 };
 /** The compact runtime extract of the authored records: reviewed and auto-checked ones only, the fields the game reads, rounded. */
-export interface RuntimeStreetUnder { ring: LngLat[]; nap: number }
+/**
+ * `to` (levels step 2, only in the levels heights, levels/levelHeights.ts; never in runtime.json): the level runs
+ * linearly from `nap` at `from` to `to.nap` at `to.at` along the line between them (the street's own long profile
+ * under the deck). Absent: flat at `nap`.
+ */
+export interface RuntimeStreetUnder { ring: LngLat[]; nap: number; from?: LngLat; to?: { at: LngLat; nap: number } }
 /** Entries whose levels lie within this of each other and whose rings touch merge into one in the runtime. */
 export const STREETS_MERGE_M = 0.1;
 const ringArea = (r: readonly LngLat[]) => { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a / 2); };
@@ -566,7 +577,14 @@ function slice(c: Cut, i: number, j: number): Cut {
  * first: where two survey polygons overlap (a sliver, Amstelveenseweg 0.45 / 0.70 NAP) the first holding a point, the
  * lower, is its level, in the bake, the runtime caps and check:viaducts alike (caps only lower).
  */
-export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2): { id: string; rings: Vec2[][]; streetNAP: number; levels?: { ring: Vec2[]; nap: number }[] }[] {
+/** The gradient [ox, oy, gx, gy] of a level running from z0 at a to z1 at b (along the line a→b; flat across it). */
+/** A sloped level's gradient from `from` (z0) to `to` (z1): [ox, oy, gx, gy] (groundV2Caps.ts FloorCap.grad). */
+export function slopeOf(a: Vec2, z0: number, b: Vec2, z1: number): readonly [number, number, number, number] {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1;
+  return [a[0], a[1], (z1 - z0) * dx / l2, (z1 - z0) * dy / l2];
+}
+
+export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2): { id: string; rings: Vec2[][]; streetNAP: number; levels?: { ring: Vec2[]; nap: number; grad?: readonly [number, number, number, number] }[] }[] {
   return records.filter(r => r.reviewed && (r.heights.streetUnder !== undefined || r.heights.streetsUnder?.length) && r.plan.decks.length && r.kind !== 'level' && r.kind !== 'none')
     .map(r => {
       const su = r.heights.streetsUnder;
@@ -574,7 +592,7 @@ export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngL
       if (r.game?.levelsFlat && su?.length) return { id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: Math.min(r.heights.streetUnder ?? Infinity, ...su.map(s => s.nap)) };
       return {
         id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: r.heights.streetUnder ?? Math.min(...su!.map(s => s.nap)),
-        ...(su?.length ? { levels: su.map(s => ({ ring: s.ring.map(project), nap: s.nap })).sort((a, b) => a.nap - b.nap) } : {}),
+        ...(su?.length ? { levels: su.map(s => ({ ring: s.ring.map(project), nap: s.nap, ...(s.to && s.from ? { grad: slopeOf(project(s.from), s.nap, project(s.to.at), s.to.nap) } : {}) })).sort((a, b) => a.nap - b.nap) } : {}),
       };
     });
 }
