@@ -1,0 +1,11 @@
+{
+ "id": "voc-amsterdam",
+ "name": "Amsterdam (VOC ship replica)",
+ "throughPassages": [
+  {
+   "axisBearing": 90,
+   "corridor": [[-3.5, -39.0], [3.5, -39.0], [3.5, -22.6], [-3.5, -22.6]],
+   "evidence": "Open air over the water under the bowsprit, the beakhead and the figurehead, forward of the stem head (Gemeente Amsterdam panoramas TMX7316010203-001475_pano_0005_001172, 2019-11, and TMX7316010203-000354_pano_0001_001692, 2017-07). The ship's plan from above includes the bowsprit; at 1.5 m there is no hull there."
+  }
+ ]
+}

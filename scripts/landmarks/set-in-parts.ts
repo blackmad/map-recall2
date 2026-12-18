@@ -21,6 +21,8 @@ export const SET_IN_IDS = new Map<string, Partial<SetInOptions>>([
   ['overtoom-1982-hollandsche-manege', {}],
   // lane reported-issues custom models 2026-12-17 (check:window-stickers): new or rebuilt fronts with flush glass
   ['dijkman-muziek', {}], ['dominicuskerk', {}], ['olvg-west', {}], ['soundgarden', {}],
+  // houseboat one-offs 2026-12-17: deckhouse windows sat flush on their walls (de-ceuvel: the gate guard abandons the pass, baselined instead)
+  ['pollux', {}], ['bunkerstation-slurink', {}],
 ]);
 /**
  * The reveal style: strips in the wall's own material (2026-12-05). A dark lining cost the same (identical triangles, bytes within

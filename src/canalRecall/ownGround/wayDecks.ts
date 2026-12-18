@@ -733,6 +733,59 @@ export const isWayDeckFamily = (f: string): boolean => f === 'way-deck' || f ===
  * A way along a track (an angle under RAIL_CROSS_MIN_DEG) is not crossing it.
  */
 export const RAIL_CROSS_MIN_DEG = 20;
+/** A deck station within its half-width plus this of a track passes over it (trackHoldStation). */
+export const TRACK_HOLD_REACH_M = 2;
+/** The hold runs this far past the last track toward the void end (the bed's shoulder and the clearance's edge). */
+export const TRACK_HOLD_MARGIN_M = 4;
+
+/**
+ * DeckProfile.voidHold: the station, on the void end's side, past the last station that passes over a track (within
+ * its half-width plus TRACK_HOLD_REACH_M of one), plus TRACK_HOLD_MARGIN_M, clamped to the profile. Null when no
+ * station passes over a track.
+ */
+export function trackHoldStation(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth'>, tracks: readonly (readonly Vec2[])[], voidAtStart: boolean): number | null {
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < p.x.length; i++) {
+    const x = p.x[i], y = p.y[i], r = p.halfWidth[i] + TRACK_HOLD_REACH_M;
+    let over = false;
+    for (const t of tracks) {
+      for (let j = 0; j + 1 < t.length && !over; j++) {
+        const [ax, ay] = t[j], [bx, by] = t[j + 1];
+        if (Math.min(ax, bx) > x + r || Math.max(ax, bx) < x - r || Math.min(ay, by) > y + r || Math.max(ay, by) < y - r) continue;
+        const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1e-12, u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2));
+        over = Math.hypot(ax + dx * u - x, ay + dy * u - y) <= r;
+      }
+      if (over) break;
+    }
+    if (over) { lo = Math.min(lo, p.s[i]); hi = Math.max(hi, p.s[i]); }
+  }
+  if (lo > hi) return null;
+  const s0 = p.s[0], s1 = p.s[p.s.length - 1];
+  return voidAtStart ? Math.max(s0, lo - TRACK_HOLD_MARGIN_M) : Math.min(s1, hi + TRACK_HOLD_MARGIN_M);
+}
+
+/** Two void ends this close meet (joinVoidEnds). */
+export const VOID_JOIN_M = 3;
+
+/**
+ * DeckProfile.voidJoinZ: void ends (DeckProfile.voidEnds) within VOID_JOIN_M of one another form a group; each member
+ * takes the highest solid-end level in its group (`ground` at the members' other ends). Returns the decks joined.
+ */
+export function joinVoidEnds(decks: readonly DeckProfile[], ground: (x: number, y: number) => number): number {
+  const ends = decks.filter(p => p.voidEnds && p.voidEnds[0] !== p.voidEnds[1]).map(p => {
+    const n = p.x.length - 1, v = p.voidEnds![0] ? 0 : n, o = v === 0 ? n : 0;
+    return { p, at: [p.x[v], p.y[v]] as Vec2, solid: ground(p.x[o], p.y[o]) };
+  });
+  const group = ends.map((_, i) => i), root = (i: number): number => (group[i] === i ? i : (group[i] = root(group[i])));
+  for (let i = 0; i < ends.length; i++) for (let j = i + 1; j < ends.length; j++)
+    if (Math.hypot(ends[i].at[0] - ends[j].at[0], ends[i].at[1] - ends[j].at[1]) <= VOID_JOIN_M) group[root(i)] = root(j);
+  const size = new Map<number, number>(), top = new Map<number, number>();
+  for (let i = 0; i < ends.length; i++) { const r = root(i); size.set(r, (size.get(r) ?? 0) + 1); top.set(r, Math.max(top.get(r) ?? -Infinity, ends[i].solid)); }
+  let joined = 0;
+  for (let i = 0; i < ends.length; i++) { const r = root(i); if (size.get(r)! > 1) { ends[i].p.voidJoinZ = top.get(r)!; joined++; } }
+  return joined;
+}
+
 export function crossesTrack(points: readonly Vec2[], tracks: readonly (readonly Vec2[])[]): boolean {
   const minSin = Math.sin(RAIL_CROSS_MIN_DEG * Math.PI / 180);
   let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;

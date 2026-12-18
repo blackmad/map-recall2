@@ -11841,6 +11841,51 @@
    "triangles": 154
   }
  },
+ "voc-amsterdam": {
+  "sourceHash": "f9412e68d61640bb",
+  "buildVersion": 2,
+  "bytes": 56072,
+  "triangles": 2188,
+  "lod2": {
+   "sourceHash": "f9412e68d61640bb",
+   "buildVersion": 6,
+   "bytes": 13460,
+   "triangles": 420
+  }
+ },
+ "pollux": {
+  "sourceHash": "8f9e209ea788b179",
+  "buildVersion": 2,
+  "bytes": 48688,
+  "triangles": 1966,
+  "lod2": {
+   "sourceHash": "8f9e209ea788b179",
+   "buildVersion": 6,
+   "bytes": 11416,
+   "triangles": 389
+  }
+ },
+ "de-ceuvel": {
+  "sourceHash": "94db22fbdeadaff6",
+  "buildVersion": 2,
+  "bytes": 45400,
+  "triangles": 1610,
+  "lod2": {
+   "sourceHash": "94db22fbdeadaff6",
+   "buildVersion": 6,
+   "bytes": 13108,
+   "triangles": 440,
+   "cap": 600
+  }
+ },
+ "bunkerstation-slurink": {
+  "lod2": {
+   "sourceHash": "eea9efcd56e6c6c3",
+   "buildVersion": 6,
+   "bytes": 7320,
+   "triangles": 247
+  }
+ },
  "dijkman-muziek": {
   "sourceHash": "fed0f5c2b2272fbe",
   "buildVersion": 2,

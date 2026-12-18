@@ -138,10 +138,21 @@ export function placePiers(sites: readonly { s: number }[], start: number, end: 
   return out;
 }
 
+/**
+ * A brick-arch viaduct's box (local metres). `eastTaperM`: the slab-top floor (railProfile.ts MASONRY_VIADUCT_MIN_Z)
+ * holds only this far inside the box's east edge (maxX) and drops at the heavy-rail grade toward it, where the tracks
+ * leave the viaduct onto an embankment lower than the floor.
+ */
+export interface MasonryViaductBox { id: string; label: string; minX: number; maxX: number; minY: number; maxY: number; eastTaperM?: number }
+
 /** Evidenced 19th-century brick-arch railway viaduct corridors (local metres). */
-export const MASONRY_VIADUCT_BOXES: readonly { id: string; label: string; minX: number; maxX: number; minY: number; maxY: number }[] = [
+export const MASONRY_VIADUCT_BOXES: readonly MasonryViaductBox[] = [
   // Haarlemmer Houttuinen / Westerdok "De Bogen" (4.8840..4.8905, 52.3818..52.3858), including the Korte Prinsengracht span.
-  { id: 'haarlemmer-houttuinen-bogen', label: 'Haarlemmer Houttuinen brick-arch rail viaduct (De Bogen)', minX: -1088, maxX: -630, minY: 1300, maxY: 1747 },
+  // East end (lane 0, 2026-12-18, David's call on the two options): the tracks leave the box at x = -630 onto the
+  // measured embankment (ballast 4.84, AHN relief 4.15 at 4.8907, 52.3822), 1.7 m under the 6.5 m floor; the floor
+  // holds from 57 m inside the edge and drops at the heavy-rail grade to the embankment's level at the edge. Every
+  // DE_BOGEN_PIER_HINTS bay (x <= -753.7) keeps the full floor.
+  { id: 'haarlemmer-houttuinen-bogen', label: 'Haarlemmer Houttuinen brick-arch rail viaduct (De Bogen)', minX: -1088, maxX: -630, minY: 1300, maxY: 1747, eastTaperM: 80 },
   // Oostertoegang historic brick-arch rail viaduct east of Centraal (4.9015..4.9065, 52.3770..52.3792).
   { id: 'oostertoegang-viaduct', label: 'Oostertoegang brick-arch rail viaduct', minX: 102, maxX: 442, minY: 774, maxY: 1017 },
 ];
@@ -192,6 +203,19 @@ function placeMasonryPiers(sites: readonly { s: number }[], st: readonly RailDec
 
 export function isMasonryViaduct(x: number, y: number): boolean {
   return MASONRY_VIADUCT_BOXES.some(b => x >= b.minX && x <= b.maxX && y >= b.minY && y <= b.maxY);
+}
+
+/**
+ * The slab-top floor at (x, y): `floor` inside a masonry viaduct's box, less `grade` per metre short of its east
+ * taper (MasonryViaductBox.eastTaperM); -Infinity outside every box.
+ */
+export function masonryViaductFloor(x: number, y: number, floor: number, grade: number): number {
+  let z = -Infinity;
+  for (const b of MASONRY_VIADUCT_BOXES) {
+    if (x < b.minX || x > b.maxX || y < b.minY || y > b.maxY) continue;
+    z = Math.max(z, floor - grade * Math.max(0, (b.eastTaperM ?? 0) - (b.maxX - x)));
+  }
+  return z;
 }
 
 /** The structure under and beside one run of a rail deck. */

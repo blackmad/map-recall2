@@ -79,6 +79,37 @@ retail fit could not reach it: the kit gained clear panels with an interior, gla
   question choices); drive-by skips a landmark whose title says one, and the card and expanded panel mask it
   (`maskSpoiledName`). Regression in `cardSpoilers.test.ts` (in `test:hud`).
 
+## Covered passages: Overschiestraat and 23 more (2026-12-18)
+
+- A reviewed record with `game.covered` and `game.passage` opens a lidded cut itself, without an OSM tunnel tag. The
+  cut follows the first path from portal to portal plus 10 m, is ≤ 8 m wide each side, has a floor between the
+  measured portal levels and a roof at least at `deckTop`. Before this, the ride climbed 1–3.7 m over each one; now it
+  climbs ≤ 0.5 m. Ten rail-joins allow-list ids now pass (ballast cleared the path once it rode the floor).
+- The street over the roof draws on the roof's top (BGT h ≥ 1 with no deck); the passage's h 0 surfaces, kerbs and
+  cycle red go to the floor. Pin `covered.lidClear` (coverLid.ts) fails 690/690 at Overschiestraat on the first cut.
+- Rejected: towpaths under canal bridges, 8–15 m spans under decks already drawn, at-grade rows. The full verdicts
+  and frames are in the covered-passages worktree (artifacts/tunnels/frames-20261218).
+
+## Level steps under registered decks: levelsFlat (2026-12-18)
+
+- Behind `?dryWayDecks=registered` only. A record with `game.levelsFlat` puts the whole region under its deck at its
+  lowest surveyed street level, so no 0.1–0.3 m steps are drawn; the levels stay in the runtime and the saddle check.
+  Ramps between levels were tried and rejected: every ramp adds a crease the draped ground tears at, just like a step.
+  Jan van Galenstraat ring-rail is flat at 0.47 NAP and no longer held; Fruinlaan, A10 Coen and Solitudolaan stay held.
+
+## De Bogen east taper; void-end road decks ramp instead of a cliff (2026-12-18)
+
+- check:rail-joins is down to 0 new failures: the heavy-rail 6.5 m masonry floor under Haarlemmer Houttuinen holds
+  until 80 m inside the De Bogen box's east edge, then drops at 0.03 to meet the measured embankment
+  (`masonryViaductFloor`, railBridge.ts). Every pier-hint bay keeps 6.5 m; BRU0095 keeps ~3.7 m clearance. 80 m, not
+  the planned 57 m, because the southern decks end 11 m inside the box. Pin: `de-bogen-east-end`.
+- voidEnds follow-up: a road-over-track deck holds its level only until 4 m past the last track under it, then may
+  ramp down (`trackHoldStation`), so Westrandweg's 5.7 m cliff is now a ramp (slope 3.46 → 0.68); void ends within
+  3 m of each other stand at the higher solid-end level (`joinVoidEnds`), closing the 5 m notch on the A10 over the
+  IJburg tram (3.15 → 0.47). Frames of all 17 moved decks in the ground-rail-ends worktree, desktop and phone.
+- Oosterdok swing bridges: no step on the default drawing (0.00 at 0.1 m along every way); left to the canal-bridge
+  code and kept out of the register.
+
 ## Registered decks round 3 and the 5 km records ring (2026-12-18)
 
 - Behind `?dryWayDecks=registered` only (default byte-identical): decks for bridge chains that also cross water, the
@@ -255,6 +286,35 @@ retail fit could not reach it: the kit gained clear panels with an interior, gla
 - Why `#race` links "lost their place": `travel=bike` was not a recognised value (street mode is `car` internally), so
   a fresh profile stayed on boat and the street points were swapped for a boat route. `travel=bike` now means street.
   The hash clearing itself after one play is intended (`race-hash-not-sticky.spec.ts`).
+
+## Houseboats: ships on rectangles, oversize pontoons, VOC ship, Pollux, De Ceuvel, Slurink (2026-12-17)
+
+- Plan (David approved "yes"): https://claude.ai/artifact/7vb53QBZxP4NYnmUVDMRH8. Done here: G10, G1, G2, G9 and
+  one-offs 1-4. Nessy, Najade and Doris belong to the low-poly upgrade thread, not this one.
+- **G1, ships on rectangles:** the shape classifier (`classifyHouseboatHull`) cannot see a ship in a four-corner
+  outline, so 220 long rectangles (>= 20 m, >= 3.5:1, no photo form) drew as box arks. All 249 unlabelled long
+  rectangles were read on the 2026 orthophoto (`scripts/houseboat-kinds/rect-labels.json`, city-labels codes plus
+  `ag` = pitched ark): 108 ships, 112 arks, 8 not boats/empty, 21 unseen. enrich.ts reads it only where the older
+  label files say nothing or "unseen". A labelled ship on a rectangle gets a synthetic hull plan
+  (`src/canalRecall/houseboatShipPlan.ts`, a 14-vertex port of the kit's `syntheticShipRing`); 96 of the 220 now draw
+  as ships. A rectangle cannot say which end is the bow, so the bow end is hashed (open below).
+- **G2:** outlines over 600 m² draw as a bare pontoon. 600 sits in the gap between the largest real ark (418 m²) and
+  the next outline (703 m²) and matches `MOORING_MAX_AREA_M2`. `scripts/houseboat-kinds/oversize.ts` lists them and the
+  ships over 400 m² as one-off candidates. Arks wider than 8 m were checked (about 45): real wide homes, left as drawn.
+- **G9:** ark roof = OSM tag, else photo, else flat. On the 112 labelled arks: 100 flat, 12 pitched, 0 barrel (the
+  hash drew 22 % gabled, 23 % barrel). `houseboatReceipt(boat)` records where kind, hull, roof and colour came from.
+- **G10:** `scripts/check-houseboats.ts` pins the IJburg ship harbour (>= 28 of the 40 x 6.6 m rectangles draw as
+  ships, six ids pinned by kind), Slurink and w844373451 as bare pontoons, nothing over 600 m² as an ark cabin.
+  `scripts/houseboat-kinds/sites.ts <tag>` draws the aerial beside Node renders of the generator.
+- **One-offs** (`scripts/landmarks/<id>-builder.ts`, registered by `register-oneoff-boats.ts`, pinned in
+  `scripts/check-oneoff-boats.ts` = `npm run check:oneoff-boats`, in the gate): `voc-amsterdam` (13.1k tris, hull
+  traced from the 2026 photo, suppresses OSM w324827054), `pollux` (10.7k; berth found on the 2026 photo at the west
+  end of the NDSM wharf, 52.39875, 4.89075; the plan's w896817705 is a different barge, and the 2022 photo had her at
+  the long NDSM pier), `de-ceuvel` (16 BAG pand boats on land, suppresses 16 pands and w294351817/8),
+  `bunkerstation-slurink` (on w280034281). New `scripts/landmarks/tall-ship-kit.ts` (square rig, furled yards,
+  shrouds, stays, bowsprit; tested). Kit limits: no running rigging or set sails, simplified carving, boxed stern
+  galleries, no lettering.
+
 
 ## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
 
