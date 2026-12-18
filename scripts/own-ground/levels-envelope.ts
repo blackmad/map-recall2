@@ -7,7 +7,7 @@
 //   npx tsx scripts/own-ground/levels-envelope.ts --opts '{"levels":true}' --out on.json [--records=a,b]
 //   npx tsx scripts/own-ground/levels-envelope.ts --opts '{"levels":true}' --check      # the ratchet (levels-envelope.ratchet.json)
 //   npx tsx scripts/own-ground/levels-envelope.ts --compare before.json after.json
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
@@ -16,7 +16,7 @@ import { CROSSINGS, insideRing, slopeOf, type CrossingRuntime } from '../../src/
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { LEVELS_HEIGHTS_PATH, withLevelHeights, type LevelHeightsFile } from '../../src/canalRecall/ownGround/levels/levelHeights.ts';
 import type { Vec2 } from '../../src/canalRecall/ownGround/levels/levels.ts';
-import { ENVELOPE_FLOOR_M, envelopeAt, RAIL_DECK_DEPTH_M, type EnvelopeRecord } from '../../src/canalRecall/ownGround/levels/envelopes.ts';
+import { ENVELOPE_FLOOR_M, envelopeAt, MODEL_ENVELOPES_PATH, RAIL_DECK_DEPTH_M, type EnvelopeRecord, type ModelEnvelopesFile } from '../../src/canalRecall/ownGround/levels/envelopes.ts';
 
 const ROOT = 'public/data/extracts/amsterdam';
 const STEP = 0.5;
@@ -77,34 +77,55 @@ async function main(): Promise<void> {
   // The envelopes are the model's (the same footprint and clearance in both states, so the numbers compare).
   const model = withLevelHeights(CROSSINGS, heights);
   const only = flag('records')?.split(',');
-  const recs = model.filter(r => heights.records[r.id] && r.reviewed && r.plan.decks.length && (!only || only.includes(r.id)));
+  // --pin=<name>: a named place's envelopes (ratchet.pins: centre and radius), checked against its own number.
+  const pinName = flag('pin');
+  const pins = (JSON.parse(readFileSync('scripts/own-ground/levels-envelope.ratchet.json', 'utf8')) as { pins?: Record<string, { near: number[]; maxM2: number }> }).pins ?? {};
+  if (pinName && !pins[pinName]) throw new Error(`no pin ${pinName}`);
+  const near = pinName ? pins[pinName].near : flag('near')?.split(',').map(Number);
+  const nearOk = (p: readonly [number, number]) => !near || Math.hypot((p[0] - near[0]) * 68000, (p[1] - near[1]) * 111000) <= (near[2] ?? 80);
+  const recs = model.filter(r => heights.records[r.id] && r.reviewed && r.plan.decks.length && (!only || only.includes(r.id)) && nearOk(r.at));
+  // The model's own envelopes (levels-envelopes-model.ts: ordered crossings no record holds), as records for the measure.
+  const modelFile = existsSync(join(ROOT, MODEL_ENVELOPES_PATH)) ? JSON.parse(readFileSync(join(ROOT, MODEL_ENVELOPES_PATH), 'utf8')) as ModelEnvelopesFile : { envelopes: [] };
+  const L = (p: readonly [number, number]) => toLocal(p[0], p[1]) as Vec2;
+  const modelEnv = args.includes('--records-only') ? [] : modelFile.envelopes.filter(e => (!only || only.includes(e.id)) && nearOk(e.ring[0])).map(e => ({ at: e.ring[0], env: { id: e.id, rings: [e.ring.map(L)], top: e.top - DATUM, ...(e.rail ? { depth: RAIL_DECK_DEPTH_M } : {}), levels: [{ ring: e.ring.map(L), z: e.nap - DATUM, grad: slopeOf(L(e.from), e.nap, L(e.to.at), e.to.nap) }] } as EnvelopeRecord }));
   const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...opts });
   await store.init();
   const built = new Map<string, { cell: BuiltCell; col: ReturnType<typeof columns>; roads: RoadIndex }>();
   const out: RecOut[] = [];
   const cellOf = (r: CrossingRuntime) => store.cellAt(...toLocal(r.at[0], r.at[1]));
-  for (const r of [...recs].sort((p, q) => cellOf(p).localeCompare(cellOf(q)))) out.push(await measure(r, store, built));
+  const jobs = [...recs.map(r => ({ at: r.at, env: recordEnvelope(r) })), ...modelEnv];
+  const cellAtLL = (p: readonly [number, number]) => store.cellAt(...toLocal(p[0], p[1]));
+  void cellOf;
+  for (const j of jobs.sort((p, q) => cellAtLL(p.at).localeCompare(cellAtLL(q.at)))) out.push(j.env ? await measure(j.env, store, built) : { id: '?', envelopeM2: 0, solidM2: 0, byLayer: {} });
   writeFileSync(flag('out') ?? 'artifacts/levels/envelope.json', JSON.stringify(out, null, 1) + '\n');
   if (args.includes('--check')) {
     // The ratchet (levels-envelope.ratchet.json): no record's solid area above its number, the total not above its own.
     const ratchet = JSON.parse(readFileSync('scripts/own-ground/levels-envelope.ratchet.json', 'utf8')) as { totalM2: number; records: Record<string, number> };
-    const worse = out.filter(r => r.solidM2 > (ratchet.records[r.id] ?? 0) + 1e-6).map(r => `${r.id}: ${r.solidM2} m² > ${ratchet.records[r.id] ?? 0}`);
-    const total = out.reduce((s, r) => s + r.solidM2, 0);
+    // The records' ratchet counts the records only; a model envelope (x-…) is held by its place's pin.
+    const recOut = out.filter(r => !r.id.startsWith('x-'));
+    const worse = recOut.filter(r => r.solidM2 > (ratchet.records[r.id] ?? 0) + 1e-6).map(r => `${r.id}: ${r.solidM2} m² > ${ratchet.records[r.id] ?? 0}`);
+    const total = (pinName ? out : recOut).reduce((s, r) => s + r.solidM2, 0);
+    if (pinName) { worse.length = 0; if (total > pins[pinName].maxM2 + 1e-6) worse.push(`${pinName}: ${total} m² > ${pins[pinName].maxM2}`); }
     if (!only && total > ratchet.totalM2 + 1e-6) worse.push(`total ${total} m² > ${ratchet.totalM2}`);
     for (const w of worse) console.log(`FAIL ${w}`);
     if (worse.length) process.exitCode = 1; else console.log('levels-envelope: ok (ratchet holds)');
   }
-  console.log(`${out.length} records; solid inside the envelopes ${Math.round(out.reduce((s, r) => s + r.solidM2, 0))} m² of ${Math.round(out.reduce((s, r) => s + r.envelopeM2, 0))} m²`);
+  console.log(`${out.length} envelopes (${recs.length} records); solid inside the envelopes ${Math.round(out.reduce((s, r) => s + r.solidM2, 0))} m² of ${Math.round(out.reduce((s, r) => s + r.envelopeM2, 0))} m²`);
 }
 
-async function measure(r: CrossingRuntime, store: GroundStore, built: Map<string, { cell: BuiltCell; col: ReturnType<typeof columns>; roads: RoadIndex }>): Promise<RecOut> {
+/** A record's envelope (its deck rings, its levels, its street level, its deck top), or null without a street or a top. */
+function recordEnvelope(r: CrossingRuntime): EnvelopeRecord | null {
   const rings = r.plan.decks.map(d => d.ring.map(p => toLocal(p[0], p[1])) as Vec2[]);
   const su = (r.heights.streetsUnder ?? []).map(s => ({ ring: s.ring.map(p => toLocal(p[0], p[1])) as Vec2[], z: s.nap - DATUM, grad: s.from && s.to ? slopeOf(toLocal(s.from[0], s.from[1]), s.nap, toLocal(s.to.at[0], s.to.at[1]), s.to.nap) : undefined }));
   const streetZ = r.heights.streetUnder !== undefined ? r.heights.streetUnder - DATUM : su.length ? Math.min(...su.map(s => s.z)) : undefined;
   const top = r.heights.deckTop !== undefined ? r.heights.deckTop - DATUM : undefined;
-  const res: RecOut = { id: r.id, envelopeM2: 0, solidM2: 0, byLayer: {} };
-  if (streetZ === undefined || top === undefined) return res;
-  const env: EnvelopeRecord = { id: r.id, rings, levels: su, streetZ, top, ...(r.plan.decks.some(d => d.carries === 'rail' || d.carries === 'metro' || d.carries === 'tram') ? { depth: RAIL_DECK_DEPTH_M } : {}) };
+  if (streetZ === undefined || top === undefined) return null;
+  return { id: r.id, rings, levels: su, streetZ, top, ...(r.plan.decks.some(d => d.carries === 'rail' || d.carries === 'metro' || d.carries === 'tram') ? { depth: RAIL_DECK_DEPTH_M } : {}) };
+}
+
+async function measure(env: EnvelopeRecord, store: GroundStore, built: Map<string, { cell: BuiltCell; col: ReturnType<typeof columns>; roads: RoadIndex }>): Promise<RecOut> {
+  const rings = env.rings, su = env.levels, r = { id: env.id };
+  const res: RecOut = { id: env.id, envelopeM2: 0, solidM2: 0, byLayer: {} };
   const all = rings.flat(), bb = [Math.min(...all.map(p => p[0])), Math.min(...all.map(p => p[1])), Math.max(...all.map(p => p[0])), Math.max(...all.map(p => p[1]))];
   for (let x = Math.floor(bb[0]) + STEP / 2; x < bb[2]; x += STEP) for (let y = Math.floor(bb[1]) + STEP / 2; y < bb[3]; y += STEP) {
     if (!rings.some(g => insideRing(g, x, y))) continue;
@@ -122,6 +143,7 @@ async function measure(r: CrossingRuntime, store: GroundStore, built: Map<string
     if (!e) continue;
     res.envelopeM2 += STEP * STEP;
     const hit = b.col(x, y, e.floor + ENVELOPE_FLOOR_M, e.top);
+    if (hit && process.env.ENV_DEBUG === r.id) { const edge = Math.min(...rings.map(g => Math.min(...g.map((q, k) => { const n = g[(k + 1) % g.length], dx = n[0] - q[0], dy = n[1] - q[1], l2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((x - q[0]) * dx + (y - q[1]) * dy) / l2)); return Math.hypot(q[0] + dx * u - x, q[1] + dy * u - y); })))); console.log(`hit ${hit} edge ${edge.toFixed(1)} floor ${e.floor.toFixed(2)} lvl ${su.some(q => insideRing(q.ring, x, y)) ? 'corridor' : 'rest'}`); }
     if (hit) { res.solidM2 += STEP * STEP; res.byLayer[hit] = (res.byLayer[hit] ?? 0) + STEP * STEP; }
   }
   return res;

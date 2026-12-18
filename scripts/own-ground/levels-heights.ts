@@ -20,7 +20,7 @@ import { CROSSING_FILES } from '../../src/canalRecall/ownGround/crossingFiles.ts
 import { alongFrom, chooseStructure, findCrossings, osmLevel, wayClass, type Crossing, type Vec2 } from '../../src/canalRecall/ownGround/levels/levels.ts';
 import { LEVELS_MIN_TOP_M, LEVELS_MIN_TOP_RAIL_M, RAMP_GRADE_RAIL, RAMP_GRADE_ROAD, type LevelHeightsFile, type LevelRecordHeights } from '../../src/canalRecall/ownGround/levels/levelHeights.ts';
 import type { RuntimeStreetUnder } from '../../src/canalRecall/ownGround/crossings.ts';
-import { bridgeChain, dsmReader, L, lengthOf, loadRing, r1, raisedRun, reliefNAP, segDist, type W } from './levels/load.ts';
+import { band, bridgeChain, dsmReader, L, lengthOf, loadRing, r1, raisedRun, reliefNAP, sAlong, segDist, walk, type W } from './levels/load.ts';
 
 const RUN_PAD_M = 3, END_M = 12, CORRIDOR_M = 9, OUT = 'artifacts/levels';
 /** A lower section steeper than this across the deck reads an approach at one end: it is laid flat at its lower end. */
@@ -33,32 +33,6 @@ const FALLBACK: Record<string, string> = existsSync('data/crossings/levels-fallb
 const r2 = (v: number) => Math.round(v * 100) / 100, r6 = (v: number) => Math.round(v * 1e6) / 1e6;
 const ll = (p: Vec2): [number, number] => { const [a, b] = fromLocal(p[0], p[1]); return [r6(a), r6(b)]; };
 const RECORD_STRUCTURE = new Map(CROSSING_FILES.flatMap(f => f.records).filter(r => r.structure).map(r => [r.id, r.structure!]));
-
-/** Stations every metre along a line with their distance along it. */
-function walk(line: readonly Vec2[]): { p: Vec2; s: number }[] {
-  const out: { p: Vec2; s: number }[] = [];
-  let s0 = 0;
-  for (let i = 1; i < line.length; i++) {
-    const a = line[i - 1], b = line[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l));
-    for (let k = i === 1 ? 0 : 1; k <= n; k++) out.push({ p: [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n], s: s0 + l * k / n });
-    s0 += l;
-  }
-  return out;
-}
-
-/** The distance along `line` of the station nearest `p`. */
-const sAlong = (st: { p: Vec2; s: number }[], p: Vec2) => st.reduce((b, q) => (Math.hypot(q.p[0] - p[0], q.p[1] - p[1]) < Math.hypot(b.p[0] - p[0], b.p[1] - p[1]) ? q : b)).s;
-
-/** A band CORRIDOR_M either side of a polyline (offset left out, right back), as a polygon-clipping ring. */
-function band(pts: readonly Vec2[], w: number): Vec2[] {
-  const left: Vec2[] = [], right: Vec2[] = [];
-  for (let i = 0; i < pts.length; i++) {
-    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l;
-    left.push([pts[i][0] + nx * w, pts[i][1] + ny * w]); right.push([pts[i][0] - nx * w, pts[i][1] - ny * w]);
-  }
-  return [...left, ...right.reverse(), left[0]];
-}
 
 async function main(): Promise<void> {
   const ring = loadRing(), relief = await reliefNAP(), dsm = dsmReader();

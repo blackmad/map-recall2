@@ -158,6 +158,12 @@ function zAt(g: CapGroup, x: number, y: number): number {
   return g.z;
 }
 
+/** Inside a sloped level polygon (levels step 2: a lower section held straight across), which the taper leaves alone. */
+function heldAt(g: CapGroup, x: number, y: number): boolean {
+  for (const l of g.levels) if (l.grad && x >= l.box[0] && x <= l.box[2] && y >= l.box[1] && y <= l.box[3] && pointInRingCap(l.ring, x, y)) return true;
+  return false;
+}
+
 /** Does a point of either ring (its vertices and every metre along its sides) lie at least `depth` inside the other (an overlap, not a shared side)? */
 function capsOverlap(a: FloorCap, b: FloorCap, depth: number): boolean {
   if (a.box[0] > b.box[2] || b.box[0] > a.box[2] || a.box[1] > b.box[3] || b.box[1] > a.box[3]) return false;
@@ -264,6 +270,8 @@ export function taperedCapIndex(relief: (x: number, y: number) => number, caps: 
       if (x < g.box[0] || x > g.box[2] || y < g.box[1] || y > g.box[3] || !inCapRegion(g, x, y, gapM)) continue;
       const z = zAt(g, x, y);
       if (r <= z) return r;
+      // A sloped level (the level model's lower section, `grad`) is held on its own long profile: no taper over it.
+      if (heldAt(g, x, y)) return z;
       return Math.min(r, ceilingIn(g, relief, x, y, grade, reach, r, z));
     }
     return r;
