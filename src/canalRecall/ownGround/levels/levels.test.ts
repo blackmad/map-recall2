@@ -72,7 +72,7 @@ test('way levels: a bridge over a street stacks and agrees; a bridge on ground o
   assert.equal(ex[0].kind, 'osm-up-bgt-ground');
 });
 
-test('crossings: by tags; by a BGT raised polygon over a ground one with no bridge tag; at grade none; shared node none', () => {
+test('crossings: by tags; by a BGT raised polygon over a ground one with no bridge tag; at grade untagged; shared node none', () => {
   // A street east–west on h 0; a road north–south on a deck over it (no bridge tag), ground beyond the deck's ends.
   const idx = new SurfaceIndex([
     surf('street', 0, [box(-100, -8, 100, 8)]),
@@ -92,7 +92,10 @@ test('crossings: by tags; by a BGT raised polygon over a ground one with no brid
   assert.equal(byPair.get('1-2')?.upper, 2);
   assert.equal(byPair.get('1-3')?.source, 'osm');
   assert.equal(byPair.get('1-3')?.upper, 3);
-  assert.equal(byPair.has('1-4'), false);
+  // At grade with no shared node (plan section 13): kept as an untagged pair, never silently flat; with no ground probe unexplained.
+  assert.equal(byPair.get('1-4')?.source, 'untagged');
+  assert.equal(byPair.get('1-4')?.upper, null);
+  assert.equal(findCrossings([street, grade], signs, { groundAt: () => 1 })[0]?.rule, 'same-level');
   assert.equal(byPair.has('1-5'), false);
   // layer=1 with no bridge tag: ranked over the street (OSM's stacking order), though its level is the ground.
   assert.equal(byPair.get('1-6')?.upper, 6);
