@@ -14843,6 +14843,7 @@ void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
     if (asked === true || asked === "1" || asked === "true" || asked === "on") return true;
     return FAR_ROWS_DEFAULT;
   }
+  var FAR_ROWS_MIN_TEXELS = 32;
   var FAR_MEAN_GLSL = (
     /* glsl */
     `  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;`
@@ -14850,7 +14851,7 @@ void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
   var FAR_ROWS_PRE_GLSL = (
     /* glsl */
     `  float frTexels = float(textureSize(cells, 0).x);
-  float frLod = max(log2(frTexels / ${FAR_ROWS_TAPS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
+  float frLod = max(log2(frTexels / ${FAR_ROWS_MIN_TEXELS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
 `
   );
   var FAR_ROWS_GLSL = (

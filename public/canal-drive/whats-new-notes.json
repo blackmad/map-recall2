@@ -545,6 +545,35 @@
     },
     {
       "date": "2026-12-17",
+      "title": "Sharper rows on far walls",
+      "text": "The storey rows on far walls down a long street are now as sharp as the screen allows: brick bands, sills and window rows keep crisp edges instead of a soft smear.",
+      "where": [
+        4.86645,
+        52.3618
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-far-walls-sharper-v2-high.jpg",
+          "alt": "Brederodestraat far walls, soft rows (left) and sharp rows (right), high quality",
+          "caption": "Before | after (high quality)",
+          "guard": {
+            "kind": "single",
+            "reason": "Round 1 | round 2 composite of the far walls. Same mean colour by design (the rows only sharpen), so the pair guard's mean difference cannot reach 3 %."
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-far-walls-sharper-v2-low.jpg",
+          "alt": "Brederodestraat far walls, soft rows (left) and sharp rows (right), low quality",
+          "caption": "Before | after (low quality)",
+          "guard": {
+            "kind": "single",
+            "reason": "Round 1 | round 2 composite of the far walls. Same mean colour by design (the rows only sharpen), so the pair guard's mean difference cannot reach 3 %."
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "A covered cycle passage under the Jan van Galenstraat",
       "text": "The cycle path that runs under the Jan van Galenstraat embankment east of the A10 no longer cuts an open trench across the street. It now passes through a short covered passage with a portal at each end, and the street, verges and cycle lanes run on unbroken above it. Road bridges over the railway at Ringweg-West and the IJburglaan also no longer dip onto the tracks at their ends.",
       "where": [

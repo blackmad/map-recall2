@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Far rows round 2: sharp rows (2026-12-17)
+
+- David on the round-1 picture: "why is it quite so blurry ... it's not that far away". Round 1 read every far-rows tap
+  at a fixed mip, log2(cell / 8): mip 5 of a 256 px cell, eight texels a storey, whatever the pixel's height. The eight
+  taps sit exactly an eighth of a repeat apart, so their sum already cancels bay harmonics 1-7 (the window pitch); the
+  floor is now 32 texels across the cell (mip 3 of 256 px) and the rows are read at the pixel's own height above it.
+  Same 16 fetches as round 1. A first try with anisotropic `textureGrad` taps gave the same picture at up to 16 probes a
+  tap and timed out the software-GL look e2e (`building-look.spec.ts`), so it was dropped. Frames:
+  `street-depth.spec.ts` `brederode-25-wsw`, tier high DPR 2 and tier low. Part of the softness in the round-1 picture
+  was the picture itself: tier low draws at pixel ratio 0.75 and the crop was enlarged 2x.
+
 ## Signature shopfronts, group 1 (2026-12-17)
 
 David's custom-model order (2026-12-17) starts with signature shopfronts. Dijkman Muziek (Rozengracht, notes d9cd87e3,
