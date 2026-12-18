@@ -127,7 +127,7 @@ interface Carried { pts: Vec2[]; rail: boolean; name?: string; what?: string }
 interface Result { id: string; kind: string; at: [number, number]; roadDeck: boolean; measures: ViaductMeasures; edges: EdgeFaults | null; saddleAt: [number, number] | null; failures: string[]; crossings: { what: string; by?: string; at: [number, number]; top: number | null; low: number | null; ground: number; layers: string }[]; ends: { at: [number, number]; stepM: number | null; from: number; to: number; rail: boolean; what?: string }[]; grounded: [number, number, number][] }
 
 async function measureState(registered: boolean, records: readonly CrossingRuntime[]): Promise<Result[]> {
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const, ...(process.argv.includes('--levels') ? { levels: true } : {}) } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const, ...(process.argv.includes('--levels') ? { levels: true, ...(process.argv.includes('--levels-smooth') ? { levelsSmooth: true } : {}) } : {}) } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
   await store.init();
   const S = store.surface, datum = store.relief.sceneDatumNAP;
   // The carried ways by the registered rule (registeredDecks.ts carriedVerdict), in both states: what a deck should carry.

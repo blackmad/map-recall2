@@ -90,14 +90,14 @@ async function main(): Promise<void> {
   // The relief over the whole ring (the stack rule's approach test) and the cached DSM (its last test).
   const relief = await reliefNAP();
   { const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]); await relief.store.ensureRelief([Math.min(...xs) - 500, Math.min(...ys) - 500, Math.max(...xs) + 500, Math.max(...ys) + 500]); }
-  const probes = { groundAt: relief.nap, dsmAt: dsmReader() };
+  const probes = { groundAt: relief.nap, dsmAt: dsmReader(), raisedAt: (p: Vec2) => index.at(p).filter(s => s.h > 0 || s.deck).map(s => s.id) };
   const crossings = findCrossings(all, signsAt, { near: keep, ...probes });
   const bySource: Record<string, number> = {};
-  for (const c of crossings) { const k = `${c.source}${c.upper === null ? ':unordered' : ''}`; bySource[k] = (bySource[k] ?? 0) + 1; }
+  for (const c of crossings) { const k = `${c.source}${c.rule === 'same-level' ? ':same-level' : c.upper === null ? ':unordered' : ''}`; bySource[k] = (bySource[k] ?? 0) + 1; }
   // The stack rule (plan section 11): how many same-rank BGT stacks each test settles, and the ones none does.
   const stackRules: Record<string, number> = Object.fromEntries([...STACK_RULES, 'unordered'].map(k => [k, 0]));
   for (const c of crossings) if (c.source === 'bgt') stackRules[c.rule ?? 'unordered']++;
-  const unorderedStacks = crossings.filter(c => c.source === 'bgt' && c.upper === null).map(c => ({ a: c.a, b: c.b, aName: ways.get(c.a)?.name, bName: ways.get(c.b)?.name, at: fromLocal(c.at[0], c.at[1]).map(v => Math.round(v * 1e6) / 1e6) }));
+  const unorderedStacks = crossings.filter(c => c.source === 'bgt' && c.upper === null && c.rule !== 'same-level').map(c => ({ a: c.a, b: c.b, aName: ways.get(c.a)?.name, bName: ways.get(c.b)?.name, at: fromLocal(c.at[0], c.at[1]).map(v => Math.round(v * 1e6) / 1e6) }));
   console.log(`${crossings.length} crossings`, bySource);
 
   // ---- 3. places

@@ -1,5 +1,5 @@
 // Smoothed car carriageways (levels step 2, lane levels-step1-20261218; David 2026-12-18: "Yes, smooth car roads").
-// Pure, no DOM. Behind `?levels=1`, its own switch `?levelsSmooth=0`.
+// Pure, no DOM. Behind `?levels=1` and its own switch `?levelsSmooth=1` (off by default since blind v2, 2026-12-18).
 //
 // The relief under a carriageway carries the scan's ripples and spikes (parked cars, kerbs and trees the DTM kept,
 // interpolation seams). A car road is built smooth along its length and flat across: inside a BGT carriageway polygon at

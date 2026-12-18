@@ -141,3 +141,17 @@ test('stack order: raised over ground, tunnel below then layer, approaches, DSM,
   assert.equal(byDsm?.rule, 'dsm'); assert.equal(byDsm?.upper, 1);
   assert.equal(judgeCrossing(A, B, 0, 0, [0, 0], signs, { groundAt: flat, dsmAt: () => 9 })?.upper, null);
 });
+
+test('same level before the order rule: two bridge members on one raised surface, or alongside at the same approach height, are one deck', () => {
+  const stack = new SurfaceIndex([surf('ground', 0, [box(-100, -100, 100, 100)]), surf('raised', 1, [box(-100, -100, 100, 100)])]);
+  const signs = (p: Vec2) => stack.signsAt(p);
+  const raisedAt = (p: Vec2) => stack.at(p).filter(s => s.h > 0).map(s => s.id);
+  const A = way(1, { highway: 'motorway', bridge: 'yes' }, [[-60, 0], [60, 0]]), B = way(2, { highway: 'motorway_link', bridge: 'yes' }, [[0, -60], [0, 60]]);
+  assert.equal(judgeCrossing(A, B, 0, 0, [0, 0], signs, { raisedAt })?.rule, 'same-level');
+  // Without the surface probe: a slip 20° off its carriageway at the same approach height.
+  const slip = way(2, { highway: 'motorway_link', bridge: 'yes' }, [[-60, -21.8], [60, 21.8]]);
+  assert.equal(judgeCrossing(A, slip, 0, 0, [0, 0], signs, { groundAt: () => 3 })?.rule, 'same-level');
+  // Square across at the same height is not alongside; one member not a bridge is not tested.
+  assert.notEqual(judgeCrossing(A, B, 0, 0, [0, 0], signs, { groundAt: () => 3 })?.rule, 'same-level');
+  assert.notEqual(judgeCrossing(way(1, { highway: 'motorway' }, A.points as Vec2[]), B, 0, 0, [0, 0], signs, { raisedAt })?.rule, 'same-level');
+});

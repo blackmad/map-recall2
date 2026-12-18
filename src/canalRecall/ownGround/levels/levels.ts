@@ -353,14 +353,30 @@ function angleBetween(a: Vec2, b: Vec2, c: Vec2, d: Vec2): number {
  *   dsm           the DSM over the crossing lies within DSM_MATCH_M of one way's approach line and not the other's
  * Otherwise the stack is an exception and is drawn as today. Never guessed from road class.
  */
-export type StackRule = 'bgt-stack' | 'tunnel-layer' | 'approach' | 'dsm';
-export const STACK_RULES: readonly StackRule[] = ['bgt-stack', 'tunnel-layer', 'approach', 'dsm'];
+export type StackRule = 'same-level' | 'bgt-stack' | 'tunnel-layer' | 'approach' | 'dsm';
+export const STACK_RULES: readonly StackRule[] = ['same-level', 'bgt-stack', 'tunnel-layer', 'approach', 'dsm'];
+/** Two bridge members running within this angle of each other, approaches within SAME_LEVEL_DZ_M, are one level. */
+export const SAME_LEVEL_ANGLE_DEG = 30, SAME_LEVEL_DZ_M = 1;
 export const APPROACH_M: readonly [number, number] = [20, 40];
 export const APPROACH_DIFF_M = 2.5;
 export const DSM_MATCH_M = 0.5;
 
 /** The heights the stack rule's tests 3 and 4 read (metres, any datum; NaN where unknown). Absent: those tests are skipped. */
-export interface StackProbes { groundAt?: (p: Vec2) => number; dsmAt?: (p: Vec2) => number }
+export interface StackProbes { groundAt?: (p: Vec2) => number; dsmAt?: (p: Vec2) => number; /** The raised BGT surfaces (h > 0 or deck) at a point, by id. */ raisedAt?: (p: Vec2) => readonly string[] }
+
+const bridgeTagged = (t: Readonly<Record<string, string>>) => !!t.bridge && t.bridge !== 'no';
+/** The raised surfaces a way's own line stands on either side of `at` (off the stack). */
+function raisedAlong(points: readonly Vec2[], at: Vec2, raisedAt: (p: Vec2) => readonly string[]): Set<string> {
+  const out = new Set<string>();
+  for (const d of [0, ...STACK_PROBE_M]) for (const side of [-1, 1]) { const p = alongFrom(points, at, side * d); if (p) for (const id of raisedAt(p)) out.add(id); }
+  return out;
+}
+/** The way's direction at `at` (radians, unsigned: 0..π). */
+function headingAt(points: readonly Vec2[], at: Vec2): number {
+  const a = alongFrom(points, at, -5) ?? at, b = alongFrom(points, at, 5) ?? at;
+  const t = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  return ((t % Math.PI) + Math.PI) % Math.PI;
+}
 
 /** The median ground under a way APPROACH_M either side of `at` (NaN with no sample). */
 export function approachHeight(points: readonly Vec2[], at: Vec2, groundAt: (p: Vec2) => number): number {
@@ -383,7 +399,21 @@ export function judgeCrossing(A: LevelWay, B: LevelWay, la: number, lb: number, 
     return { a: A.id, b: B.id, at: x, upper, lower, source: stack ? 'osm+bgt' : 'osm', angleDeg: 0 };
   }
   if (!stack) return null;
-  const order = (aUp: boolean, rule: StackRule): Crossing => ({ a: A.id, b: B.id, at: x, upper: aUp ? A.id : B.id, lower: aUp ? B.id : A.id, source: 'bgt', angleDeg: 0, rule });
+  // 0. Same level: two bridge members on one raised surface, or running together at the same approach height, are one
+  // deck (a slip beside its carriageway, a split way), not a crossing.
+  if (bridgeTagged(A.tags) && bridgeTagged(B.tags)) {
+    const same = (): boolean => {
+      if (probes.raisedAt) { const ra = raisedAlong(A.points, x, probes.raisedAt); for (const id of raisedAlong(B.points, x, probes.raisedAt)) if (ra.has(id)) return true; }
+      if (probes.groundAt) {
+        const d = Math.abs(headingAt(A.points, x) - headingAt(B.points, x)), ang = Math.min(d, Math.PI - d) * 180 / Math.PI;
+        const za = approachHeight(A.points, x, probes.groundAt), zb = approachHeight(B.points, x, probes.groundAt);
+        if (ang <= SAME_LEVEL_ANGLE_DEG && za === za && zb === zb && Math.abs(za - zb) <= SAME_LEVEL_DZ_M) return true;
+      }
+      return false;
+    };
+    if (same()) return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'bgt', angleDeg: 0, rule: 'same-level' };
+  }
+  const order = (aUp: boolean, rule: Exclude<StackRule, 'same-level'>): Crossing => ({ a: A.id, b: B.id, at: x, upper: aUp ? A.id : B.id, lower: aUp ? B.id : A.id, source: 'bgt', angleDeg: 0, rule });
   // 1. The raised surface over the ground one: which way's own line, off the stack, is on it.
   const ea = wayEvidence(A.points, x, signsAt), eb = wayEvidence(B.points, x, signsAt);
   if (ea !== null && eb !== null && Math.abs(ea - eb) >= 0.5) return order(ea > eb, 'bgt-stack');

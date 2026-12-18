@@ -12,7 +12,7 @@
 //   check   the cached DSM over the BGT deck polygons on the upper chain near the crossing, against the model's top
 //           and the record's measured deckTop (the DSM never sets a height).
 //   kind    levels.ts chooseStructure, the record's `structure` first.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import polygonClipping, { type Polygon } from 'polygon-clipping';
 import { fromLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { CROSSINGS, insideRing } from '../../src/canalRecall/ownGround/crossings.ts';
@@ -25,8 +25,11 @@ import { bridgeChain, dsmReader, L, lengthOf, loadRing, r1, raisedRun, reliefNAP
 const RUN_PAD_M = 3, END_M = 12, CORRIDOR_M = 9, OUT = 'artifacts/levels';
 /** A lower section steeper than this across the deck reads an approach at one end: it is laid flat at its lower end. */
 const LOWER_GRADE_MAX = 0.08;
-/** Over the BGT deck, the cached DSM this far from the model's top replaces it (the deck surface is what the DSM sees). */
-const DSM_TRUST_M = 0.5;
+/**
+ * Records the model cannot beat: check:viaducts --levels fails them (or their deck edges get > 5 % worse) where the
+ * registered record passes; they keep the record's heights (data/crossings/levels-fallback.json, id → reason).
+ */
+const FALLBACK: Record<string, string> = existsSync('data/crossings/levels-fallback.json') ? (JSON.parse(readFileSync('data/crossings/levels-fallback.json', 'utf8')) as { records: Record<string, string> }).records : {};
 const r2 = (v: number) => Math.round(v * 100) / 100, r6 = (v: number) => Math.round(v * 1e6) / 1e6;
 const ll = (p: Vec2): [number, number] => { const [a, b] = fromLocal(p[0], p[1]); return [r6(a), r6(b)]; };
 const RECORD_STRUCTURE = new Map(CROSSING_FILES.flatMap(f => f.records).filter(r => r.structure).map(r => [r.id, r.structure!]));
@@ -71,7 +74,7 @@ async function main(): Promise<void> {
     const inZone = (p: Vec2) => insideRing(zone, p[0], p[1]);
     const inDeck = (p: Vec2) => decks.some(d => insideRing(d, p[0], p[1]));
     const local = all.filter(w => w.points.some((p, i) => i > 0 && segDist([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2], w.points[i - 1], p) <= Math.hypot(box[2] - box[0], box[3] - box[1]) / 2 + 40));
-    const crossings = findCrossings(local, ring.signsAt, { near: inZone, groundAt: relief.nap, dsmAt: dsm }).filter((c): c is Crossing & { upper: number; lower: number } => c.upper !== null);
+    const crossings = findCrossings(local, ring.signsAt, { near: inZone, groundAt: relief.nap, dsmAt: dsm, raisedAt: p => ring.index.at(p).filter(s => s.h > 0 || s.deck).map(s => s.id) }).filter((c): c is Crossing & { upper: number; lower: number } => c.upper !== null);
     if (!crossings.length) { report.push({ id: r.id, skipped: 'no ordered crossing in the zone' }); continue; }
     const byId = (id: number) => ring.ways.get(id)!;
     // ---- lower sections: ground-level ways under, each straight across its run through the rings.
@@ -136,18 +139,24 @@ async function main(): Promise<void> {
     for (const q of lineSt) if (Math.abs(q.s - sx) <= 15 && ring.index.at(q.p).some(s => s.deck && (s.kind === 'dek' || s.kind === '') && s.h >= 1)) { const v = dsm(q.p); if (v === v) dz.push(v); }
     dz.sort((p, q) => p - q);
     const dsmTop = dz.length >= 5 ? dz[dz.length >> 1] : NaN;
+    // The deck's height: the DSM over the BGT deck where it is cached, else the registered record's measured top; the
+    // chain's chord (and its ground ends as gradeSides) only where neither is known (blind v2: place 15's deck sat low on
+    // the chord). The chain walk stays in the report.
     const modelTop = top;
-    if (dsmTop === dsmTop && top === top && Math.abs(top - dsmTop) > DSM_TRUST_M) { top = dsmTop; h.deckTop = r2(top); }
+    let topFrom: 'dsm' | 'record' | 'model' = 'model';
+    if (dsmTop === dsmTop) { top = dsmTop; topFrom = 'dsm'; } else if (r.heights.deckTop !== undefined) { top = r.heights.deckTop; topFrom = 'record'; }
+    if (topFrom !== 'model') { delete h.gradeSides; if (top === top) h.deckTop = r2(top); }
     // ---- kind
     const override = RECORD_STRUCTURE.get(r.id), lw = lowerFacts.length ? byId(lowerFacts[0].id as number) : byId(primary.lower);
     const tracks = new Set(crossings.filter(c => c.lower === lw.id && wayClass(byId(c.upper).tags) === 'rail').map(c => c.upper)).size;
     const kind = chooseStructure({ ...(override ? { override } : {}), upperStructures: [], tracks, upperClass: wayClass(up.tags), lowerClass: wayClass(lw.tags), upperHighway: up.tags.highway, lowerHighway: lw.tags.highway, widthAcrossM: null, spanM: r1(chainM), embankmentM: zA === zA && zB === zB && lowerAtX === lowerAtX ? r1(Math.min(zA, zB) - lowerAtX) : null });
     h.kind = kind.kind;
-    if (h.deckTop !== undefined || h.streetsUnder) out.records[r.id] = h;
+    const fellBack = FALLBACK[r.id];
+    if (!fellBack && (h.deckTop !== undefined || h.streetsUnder)) out.records[r.id] = h;
     const isRail = wayClass(up.tags) === 'rail';
     report.push({
       id: r.id, kind: `${kind.kind} (${kind.rule})`, upper: { id: upperId, name: up.name, level: lvl, chainM: Math.round(chainM), groundEndsNAP: [r2(zA), r2(zB)] }, lower: lowerFacts,
-      deckTop: { model: r2(modelTop), drawn: r2(top), dsmTook: top !== modelTop, record: r.heights.deckTop ?? null, dsm: dsmTop === dsmTop ? r2(dsmTop) : 'DSM not cached', modelMinusDsm: dsmTop === dsmTop && modelTop === modelTop ? r2(modelTop - dsmTop) : null, drawnMinusRecord: r.heights.deckTop !== undefined && top === top ? r2(top - r.heights.deckTop) : null },
+      ...(fellBack ? { fallback: fellBack } : {}), deckTop: { model: r2(modelTop), drawn: r2(top), from: topFrom, dsmTook: topFrom === 'dsm', record: r.heights.deckTop ?? null, dsm: dsmTop === dsmTop ? r2(dsmTop) : 'DSM not cached', modelMinusDsm: dsmTop === dsmTop && modelTop === modelTop ? r2(modelTop - dsmTop) : null, drawnMinusRecord: r.heights.deckTop !== undefined && top === top ? r2(top - r.heights.deckTop) : null },
       streetUnder: { model: h.streetUnder ?? null, record: r.heights.streetUnder ?? null },
       ramp: { grade: r2(grade), cap: isRail ? RAMP_GRADE_RAIL : RAMP_GRADE_ROAD, over: grade > (isRail ? RAMP_GRADE_RAIL : RAMP_GRADE_ROAD) },
     });
@@ -158,7 +167,7 @@ async function main(): Promise<void> {
   const done = report.filter(x => !x.skipped) as any[];
   const md = ['# Levels heights (step 2)', '', `${Object.keys(out.records).length} records with model heights; ${report.length - done.length} skipped (no ordered crossing in the zone).`, '',
     '| record | kind | upper chain m, ground ends NAP | lower runs (ends NAP) | deck top model / record / DSM | street under model / record | ramp grade |', '|---|---|---|---|---|---|---|',
-    ...done.map(x => `| ${x.id} | ${x.kind} | w${x.upper.id} ${x.upper.chainM} m, ${x.upper.groundEndsNAP.join('/')} | ${x.lower.map((l: any) => `w${l.id} ${l.runM} m ${l.endsNAP.join('/')}`).join('; ')} | ${x.deckTop.model}${x.deckTop.dsmTook ? ` → ${x.deckTop.drawn} (DSM)` : ''} / ${x.deckTop.record ?? '-'} / ${x.deckTop.dsm} | ${x.streetUnder.model ?? '-'} / ${x.streetUnder.record ?? '-'} | ${x.ramp.grade}${x.ramp.over ? ' over cap' : ''} |`)];
+    ...done.map(x => `| ${x.id} | ${x.kind} | w${x.upper.id} ${x.upper.chainM} m, ${x.upper.groundEndsNAP.join('/')} | ${x.lower.map((l: any) => `w${l.id} ${l.runM} m ${l.endsNAP.join('/')}`).join('; ')} | ${x.deckTop.model}${x.deckTop.from !== 'model' ? ` → ${x.deckTop.drawn} (${x.deckTop.from})` : ''} / ${x.deckTop.record ?? '-'} / ${x.deckTop.dsm} | ${x.streetUnder.model ?? '-'} / ${x.streetUnder.record ?? '-'} | ${x.ramp.grade}${x.ramp.over ? ' over cap' : ''} |`)];
   writeFileSync(`${OUT}/heights.md`, md.join('\n') + '\n');
   const deltas = done.map(x => x.deckTop.modelMinusDsm).filter((v: number | null): v is number => v !== null).map(Math.abs).sort((a: number, b: number) => a - b);
   const rec = done.map(x => x.deckTop.drawnMinusRecord).filter((v: number | null): v is number => v !== null).map(Math.abs).sort((a: number, b: number) => a - b);

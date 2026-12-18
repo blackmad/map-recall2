@@ -11,23 +11,24 @@ import type { Vec2 } from './levels.ts';
 
 const HEIGHTS = JSON.parse(readFileSync(`public/data/extracts/amsterdam/${LEVELS_HEIGHTS_PATH}`, 'utf8')) as LevelHeightsFile;
 
-test('pin: chain-span heights at 22 (Bickers, rail viaduct) and 39 (Muiderpoort): the chain to its ground ends, the top near the DSM', () => {
-  const bickers = HEIGHTS.records['bickers-passage-under-rail-viaduct'], muider = HEIGHTS.records['auto-rail-2177-979'];
-  // 22: a 429 m chain; the DSM over the BGT deck (5.85) set the top, the record measured 5.93.
-  assert.ok(bickers.deckTop !== undefined && Math.abs(bickers.deckTop - 5.93) <= 0.5, `22 deck top ${bickers.deckTop}`);
-  assert.deepEqual(bickers.gradeSides?.map(g => Math.round(g.z * 10) / 10), [1.7, 4.5]);
-  // 39: a 32 m chain onto the embankments (4.1 / 5.4 NAP); the chord keeps the top within 0.5 m of the DSM's 5.39.
-  assert.ok(muider.deckTop !== undefined && Math.abs(muider.deckTop - 5.39) <= 0.5, `39 deck top ${muider.deckTop}`);
-  assert.deepEqual(muider.gradeSides?.map(g => Math.round(g.z * 10) / 10), [4.1, 5.4]);
-  // Muiderpoort's streets under it run straight across on their own levels (0.1–1.3 NAP), well under the deck, never the DSM.
+test('pin: deck heights at 22 (Bickers), 39 (Muiderpoort), 15 (Vlaardingenlaan): the DSM or the record, never the chain chord', () => {
+  const bickers = HEIGHTS.records['bickers-passage-under-rail-viaduct'], muider = HEIGHTS.records['auto-rail-2177-979'], vl = HEIGHTS.records['vlaardingenlaan-a10-underpass'];
+  // 22: the DSM over the BGT deck (5.85; the record measured 5.93); the chain's ground ends (1.7 / 4.5) stay in the report only.
+  assert.equal(bickers.deckTop, 5.85);
+  assert.equal(bickers.gradeSides, undefined);
+  // 39: the DSM's 5.39 (the 32 m chain's chord gave 5.10).
+  assert.equal(muider.deckTop, 5.39);
+  // Muiderpoort's streets under it run straight across on their own levels, well under the deck, never the DSM.
   assert.ok((muider.streetsUnder?.length ?? 0) >= 4);
   for (const s of muider.streetsUnder ?? []) assert.ok(s.nap < 1.5 && (s.to?.nap ?? 0) < 1.5, `${s.nap}`);
+  // 15 (blind v2 loss: the deck sat low on the chord, 6.64 on ends 7.0 / 5.8): no DSM cached there, the record's 4.91.
+  if (vl) { assert.equal(vl.deckTop, 4.91); assert.equal(vl.gradeSides, undefined); }
 });
 
-test('pin: place 08, the fly-over at the model levels: kind on piers, its deck on the chain ends (5.4 NAP), the A10 under it near its own level', () => {
+test('pin: place 08, the fly-over at the model levels: kind on piers, its deck at the record (no DSM cached), the A10 under it near its own level', () => {
   const fly = HEIGHTS.records['ringweg-west-fly-over'];
   assert.equal(fly.kind, 'viaduct-piers');
-  assert.ok(Math.abs((fly.deckTop ?? 0) - 5.47) <= 0.5);
+  assert.equal(fly.deckTop, 5.47);
   assert.ok((fly.streetUnder ?? 9) < 0.5);
 });
 
