@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Shop rooms asked for ahead of the rider (2026-12-18)
+
+David: storefronts "rez in at close distances". The two shop-room tiers (template `rooms:` z18 tiles, wanted within
+60 m; store `cellrooms:` z20 tiles, within 25 m) were centred on the rider, so a room was asked for only once the rider
+was nearly there, then meshed in the worker. Both now centre on a point led along the rider's heading (ROOM_LEAD_M 30,
+CELL_ROOM_LEAD_M 25; `?roomLead=0` is the old behaviour); the radius is unchanged, so tiles behind leave sooner and the
+room triangle load stays about the same, while a shop beside or just passed stays through the leave hysteresis.
+Median request distance on a straight approach (nearRoomsLead.test.ts, 300 shops 8 m off the line): template rooms
+110 -> 140 m, cell rooms 39 -> 64 m. Not measured on a real ride yet (TODO).
+
 ## Seam skirts: no more tears between ground pieces (2026-12-18)
 
 - David (0497d907, Vossiusstraat by the Vondelpark): "so many little tears in the ground": pale slivers along the
