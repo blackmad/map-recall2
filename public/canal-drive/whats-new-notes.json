@@ -2,6 +2,38 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-18",
+      "title": "No more flat painted shopfronts",
+      "text": "Shops that were only painted onto a wall, flat glass with a printed sheen and a coloured awning, now get real 3D fronts with a door, a sign board and a room you can see into. About 400 ordinary buildings changed, and the hand-drawn storefronts such as Café Luxembourg on the Spui now show a lit room behind their windows instead of blue glass. Twenty more custom buildings, among them the Raadhuisstraat galerij, Geldersekade, Prins Hendrikkade and the Surinamestraat row, opened their dead shop windows so today's shops move in. Monumental shopfronts keep their own architecture. Turn it off with ?paintedShops=0 and ?specRooms=0.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-no-flat-shops-painted-before.jpg",
+          "alt": "A corner café drawn as flat glass under a purple painted awning",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-no-flat-shops-painted-after.jpg",
+          "alt": "The same café as a 3D front with booths and lamps inside",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-18-no-flat-shops-luxembourg-before.jpg",
+          "alt": "Café Luxembourg with flat blue glass",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-no-flat-shops-luxembourg-after.jpg",
+          "alt": "Café Luxembourg with hanging lamps and booths behind the glass",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-18-no-flat-shops-galerij.jpg",
+          "alt": "SHANS and TIFTIX in their own fronts behind the Raadhuisstraat galerij piers",
+          "caption": "Raadhuisstraat galerij"
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "title": "Shops move into the custom buildings",
       "text": "The hand-built blocks and street rows used to have their shops painted into the model: a frozen sign in stick letters, often for a business that has since closed. Those painted shopfronts are gone from about 120 buildings, including 25 Kinkerstraat blocks and high streets such as Ceintuurbaan, Damrak, Jan Evertsenstraat and the De Baarsjes rows. Each building now leaves an open bay, and the live shop of today moves in: its own front, sign, window display and lit interior, one front per business, with chains like Albert Heijn in their own storefronts. Landmarks keep their architecture: churches, museums, hotels and stations never get a shop pushed into them. Turn it off with ?retailBays=0.",

@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## No flat storefronts: painted cells, spec rooms, 27 more models (2026-12-18)
+
+David asked (2026-12-17) to get rid of every 2D storefront look. A sweep found ~1,900 flat fronts in 10 kinds
+(inventory in project files `retail-bays/2d-storefront-inventory.md`). This round:
+- **Painted cells** (`src/canalRecall/paintedShops.ts`, `?paintedShops=0`): a pand with a painted shop kind and no template
+  row gets a template (groundShop/shopWindow -> famGoods, cafe -> eatery, bar -> brownBar, deli, bike, florist), placed at
+  its OSM point or footprint centre; boards stay blank (no invented names). 455 -> 58 painted (17 chain second pands kept
+  on purpose, 41 with no tile footprint); hotels and red-light rows left out on purpose.
+- **Spec rooms** (`src/canalRecall/specRooms.ts`, `?specRooms=0`): storefront specs no longer draw an opaque glass box; the
+  pand wall behind each pane is cut and filled like a template shop cell. 266 of 291 specs, 664 panes; whole-facade,
+  shuttered, no-window and 12 off-footprint specs (`SPEC_ROOMS_SKIP`, recomputed by a test) keep glass.
+- **Seven baked faces** (both Haarlemmerdijk rows, Rokin 22-28, Wou 12-22-r1, Vijzel 83-103 and 39-59, Hooft 80-112) compile
+  their retail slot after `retailVoidFit` and the whole-triangle cut; Evertsen 94-142 still bakes.
+- **20 dead-glass custom models** opened into bays (144 bays on 86 pands), with `declareRetailBay()`, `pands`/`pandNative`
+  in sidecars and a `joinBayParts` fix for shared front tags. Published: 146 models / 971 bays. Bays with a floor
+  >= 0.87 m above the pavement render badly, so those stay glass for now. Monumental shopfronts were skipped.
+
 ## Live retail in custom buildings: the citywide flip (2026-12-17)
 
 Plan https://claude.ai/artifact/UPa46Kwy2gZSnFyjmo81Go; David approved the pilot frames and the flip.
