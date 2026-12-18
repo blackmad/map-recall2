@@ -44,6 +44,8 @@ import type { ReturnGroundStatement, ReturnUpperStatement, ReturnWallStatement }
 
 /** A return shorter than this (free span) is not painted: a corner chamfer or a jog. */
 export const RETURN_MIN_M = 3;
+/** Sample pitch (m) of the wall top along a return with a low wing on part of it (returnPartSpanOn). */
+export const RETURN_PART_STEP_M = 0.5;
 /** A return is painted when a street or path centreline (including across a canal) is this close in front of it, unblocked. */
 export const RETURN_STREET_M = 45;
 /** The bay pitch the front's window width asks for, clamped to this range (m). */
@@ -101,6 +103,9 @@ export interface ReturnOptions {
   upper?: readonly ReturnUpperStatement[];
   /** The house's `returns.wall`: the return wall's own measured colour (round 54); absent: the front's wall. */
   wall?: readonly ReturnWallStatement[];
+  /** The house's `returns.partSpan` citation: a return with a low wing on part of its flank draws on the longest run that
+   *  reaches the first upper storey (returnPartSpanOn). Absent: 'no-storey', as before. */
+  partSpan?: string;
 }
 
 export type StreetSeg = { a: [number, number]; b: [number, number]; name: string };
@@ -305,6 +310,31 @@ export function returnUpperReadsOn(): boolean {
   const g = globalThis as { __canalRecallReturnUpperReads?: boolean; process?: { env?: Record<string, string | undefined> } };
   if (typeof g.__canalRecallReturnUpperReads === 'boolean') return g.__canalRecallReturnUpperReads;
   return g.process?.env?.RETURN_UPPER_READS !== '0';
+}
+
+/**
+ * A house's `returns.partSpan` (lane pch-20261217; feedback 428d7b28, P.C. Hooftstraat 99 Balenciaga's 22 m Van Baerlestraat
+ * flank: the 13.5 m main block's wall drew with no window because a 4.3 m wing stands behind it on the same flank): a return
+ * whose lowest wall top along its free span stands under the first upper storey takes the grid on the longest run of the
+ * span whose wall reaches it (at least RETURN_MIN_M). Without the statement such a return draws no grid ('no-storey'), and
+ * a return that drew a grid is unchanged either way. `RETURN_PART_SPAN=0` (node; globalThis.__canalRecallReturnPartSpan =
+ * false) ignores the statement.
+ */
+export function returnPartSpanOn(): boolean {
+  const g = globalThis as { __canalRecallReturnPartSpan?: boolean; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallReturnPartSpan === 'boolean') return g.__canalRecallReturnPartSpan;
+  return g.process?.env?.RETURN_PART_SPAN !== '0';
+}
+
+/** The longest run of `ok` samples (index ranges, inclusive), or null. */
+export function longestRun(ok: readonly boolean[]): [number, number] | null {
+  let best: [number, number] | null = null, start = -1;
+  for (let i = 0; i <= ok.length; i++) {
+    if (i < ok.length && ok[i]) { if (start < 0) start = i; continue; }
+    if (start >= 0 && (!best || i - 1 - start > best[1] - best[0])) best = [start, i - 1];
+    start = -1;
+  }
+  return best;
 }
 
 /**
@@ -692,7 +722,7 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
       || opts.outside.some(r => [0.15, 1].some(k => pointInRing([p[0] + e.n[0] * k, p[1] + e.n[1] * k], r as any)));
     const span = freeSpan(e.a, e.b, e.n, blocked);
     if (!span) { report.edges.push({ ...base, skipped: 'shared' }); continue; }
-    const [sa, sb] = span, spanM = sb - sa;
+    let [sa, sb] = span, spanM = sb - sa;
     if (spanM < RETURN_MIN_M) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), skipped: 'short' }); continue; }
     const seen = streetSeen([0.15, 0.5, 0.85].map(k => at(sa + spanM * k)), e.n, opts.streets, [...opts.outside, ...nbRings, ...ownRings]);
     if (!seen) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), skipped: 'no-street' }); continue; }
@@ -703,9 +733,22 @@ export function addReturnGrid(group: T.Group, facts: BuildingFacts, anchorRD: [n
     // Wall top along the span (a gable or a lower wing), measured on the shell that stands there.
     const tops = [0.05, 0.25, 0.5, 0.75, 0.95].map(k => { const s = sa + spanM * k; return wallAt(group, [la[0] + d[0] * s, la[1] + d[1] * s], nL as [number, number]); }).filter(w => Number.isFinite(w.off));
     if (!tops.length) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), ...street, skipped: 'no-wall' }); continue; }
-    const top = Math.min(opts.eavesM, ...tops.map(w => w.top));
+    let top = Math.min(opts.eavesM, ...tops.map(w => w.top));
     let k = 0, y1 = y0;
     while (k < uppers.length && y1 + uppers[k] <= top + 0.05) { y1 += uppers[k]; k++; }
+    // A low wing on part of the flank (returnPartSpanOn): the grid takes the longest run whose wall reaches an upper storey.
+    if (!k && uppers.length && opts.partSpan && returnPartSpanOn()) {
+      const n = Math.max(2, Math.ceil(spanM / RETURN_PART_STEP_M)), need = y0 + uppers[0] - 0.05;
+      const samples = Array.from({length: n + 1}, (_, i) => { const s = sa + spanM * i / n; return wallAt(group, [la[0] + d[0] * s, la[1] + d[1] * s], nL as [number, number]); });
+      const run = longestRun(samples.map(w => Number.isFinite(w.off) && w.top >= need));
+      // The run's ends are half a step inside its outermost passing samples (the wall may step down anywhere between).
+      const r0 = run ? sa + spanM * Math.max(0, run[0] - 0.5) / n : 0, r1 = run ? sa + spanM * Math.min(n, run[1] + 0.5) / n : 0;
+      if (run && r1 - r0 >= RETURN_MIN_M) {
+        sa = r0; sb = r1; spanM = sb - sa;
+        top = Math.min(opts.eavesM, ...samples.slice(run[0], run[1] + 1).map(w => w.top));
+        while (k < uppers.length && y1 + uppers[k] <= top + 0.05) { y1 += uppers[k]; k++; }
+      }
+    }
     if (!k) { report.edges.push({ ...base, spanM: +spanM.toFixed(2), ...street, skipped: 'no-storey' }); continue; }
     const storeyM = (y1 - y0) / k;
     // Glass already on this wall (a modelled side front, KIT_FLANKS rears): leave it.

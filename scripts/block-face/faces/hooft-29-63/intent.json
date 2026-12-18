@@ -25,6 +25,7 @@
   "note": "PC Hooftstraat 29-63 (odd): Canada Goose, Cavallaro Napoli, ba&sh, Stone Island, Emporio Armani (39-41, a pointed gable over the left house), two fronts under works (43, 45), Rimowa, Vacheron Constantin, Schaap en Citroen, Chopard (53, pointed gable), Montblanc, 59-61 (scaffolded in 2024; read from 2025-07-30, a PRADA hoarding), Prada (63). 59-61 is cut from the 2025-07-30 panoramas."
  },
  "continuity": {
+  "shopRooms": {"evidence": "strip 2024-12-11: lit, furnished shop rooms behind the display glass (feedback 39a05e65, 3bf229b3, 64515296, 12e1715a: the flat lit pane read as a beige panel)"},
   "streetLevel": "shared",
   "corniceGroups": [],
   "identical": [],

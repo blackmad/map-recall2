@@ -1,0 +1,29 @@
+{
+ "id": "nieuwe-waalse-kerk",
+ "name": "Nieuwe Waalse Kerk, Keizersgracht 676",
+ "heightMetres": 21.5,
+ "bagYear": 1856,
+ "galleryView": {
+  "theta": 1.75,
+  "phi": 1.2
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012179330 (3DBAG CC BY 4.0, BAG CC0; Keizersgracht 676, rijksmonument 518336) in native east/south metres (scripts/landmarks/nieuwe-waalse-kerk-footprints.json, bag-shell-prepare.ts); the Keizersgracht front (facade ring edge 1, 15.0 m, faces 13 deg) read from the rectified Gemeente Amsterdam panorama TMX7316010203-001975_pano_0000_000068 (2021-01-22) and TMX7316010203-001900_pano_0005_000127 (2020), CC BY 4.0. Per wall in scripts/landmarks/nieuwe-waalse-kerk-inventory.json.",
+ "materialOverrides": {
+  "brick": "#c8b89c",
+  "concrete": "#d9cdb5",
+  "greyBrick": "#8f8574",
+  "frame": "#3e3a34",
+  "dark": "#3b3029",
+  "bronze": "#2e3032",
+  "glass": "#56606a",
+  "slate": "#5a5c5e"
+ },
+ "attribution": {
+  "title": "Nieuwe Waalse Kerk, Keizersgracht 676, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001975_pano_0000_000068/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012179330 (CC0): the pale sandstone Romanesque-revival front as photographed: rusticated ground storey with three doors, the word KERK and two wall lanterns, the tall central round-arched lattice window with mullion and oculus between colonnettes, the side lattice windows with paired lights above a dentil course, the panelled frieze and cornice, the dwarf arcades, raking cornices, the gable window and pinnacled corner piers, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}

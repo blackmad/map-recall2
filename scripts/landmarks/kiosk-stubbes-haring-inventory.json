@@ -43,13 +43,13 @@
       0.55
      ],
      "plan": "simplified",
-     "how": "kioskKit sign finials: blue lozenges 0.3 x 0.55 m leaning 25 degrees",
+     "how": "kioskKit sign finials shape 'fish': blue fish cut-outs 0.3 x 0.55 m (head up, forked tail), 6 cm thick, leaning 25 degrees, a white eye each side",
      "seenIn": "recording_2025-06-16_03-46-32_01055"
     },
     {
      "id": "white-shutter-box",
      "kind": "other",
-     "where": "white closed shutter panels all round (three per long side), a white roller shutter on the SE end",
+     "where": "white closed panels on the north-east side, a white roller shutter on the SE end; the SW serving side and NW end are itemised on their walls",
      "approxSizeM": [
       5.7,
       2.35
@@ -99,8 +99,33 @@
    "panoId": "recording_2025-06-16_03-46-32_01048",
    "capturedAt": "2025-06-16",
    "checked": true,
-   "note": "North-west end (zoom.jpg right): two closed white panels.",
-   "items": []
+   "note": "North-west end: zoom.jpg right (2025) and b_20241121_1354_Track01_Sphere_00409 (2024): a framed window with a roller box above it on the north-east half, a lift-up shutter in two leaves on the south-west half.",
+   "items": [
+    {
+     "id": "nw-window",
+     "kind": "window-shape",
+     "where": "north-east half of the NW end: a white-framed glazed light from about 1.24 to 2.22 m with a white roller-shutter box above it",
+     "approxSizeM": [
+      1.0,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "kioskKit solid panel `window` (glass recessed 2 cm behind the infill, 5 cm frame ring 3 cm proud, 16 cm roller box)",
+     "seenIn": "b_20241121_1354_Track01_Sphere_00409"
+    },
+    {
+     "id": "nw-shutter-seam",
+     "kind": "other",
+     "where": "south-west half of the NW end: a closed shutter in two leaves, the seam at about 1.2 m",
+     "approxSizeM": [
+      1.4,
+      2.35
+     ],
+     "plan": "modelled",
+     "how": "kioskKit solid panel `seams: [1.2]` (3 cm strip 2 cm proud)",
+     "seenIn": "b_20241121_1354_Track01_Sphere_00409"
+    }
+   ]
   },
   {
    "tag": "v-224",
@@ -111,11 +136,36 @@
     52.3790635
    ],
    "evidence": "photo",
-   "panoId": "recording_2025-06-16_03-46-32_01046",
-   "capturedAt": "2025-06-16",
+   "panoId": "TMX7316010203-003013_pano_0012_000013",
+   "capturedAt": "2023-03-27",
    "checked": true,
-   "note": "South-west side, seen behind the brown kiosk (contact.jpg): closed white panels; the 2021 canal view TMX7316010203-001979_pano_0001_000568 shows the same box from the water.",
-   "items": []
+   "note": "South-west serving side: TMX7316010203-003013_pano_0012_000013 (2023, from the north-west) shows a closed counter panel to about 0.95 m, white roller shutters above it and two rolled-in awning cassettes at the eaves; 2025 recording_2025-06-16_03-46-32_01046 (behind the brown kiosk) agrees.",
+   "items": [
+    {
+     "id": "sw-shutters",
+     "kind": "other",
+     "where": "SW side: closed panel to counter height (~0.95 m), white roller shutters above in two bays",
+     "approxSizeM": [
+      5.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "how": "kioskKit louvre panels with louvreFrom 0.95 (slats every 9 cm, 5 cm proud)",
+     "seenIn": "TMX7316010203-003013_pano_0012_000013"
+    },
+    {
+     "id": "sw-cassettes",
+     "kind": "canopy",
+     "where": "two white awning cassettes just under the eaves of the SW side, awnings rolled in",
+     "approxSizeM": [
+      2.6,
+      0.17
+     ],
+     "plan": "simplified",
+     "how": "kioskKit `cassettes` boxes 2.6 x 0.17 m, 20 cm proud (square section; the real cassettes are rounded)",
+     "seenIn": "TMX7316010203-003013_pano_0012_000013; b_20241121_1354_Track01_Sphere_00409"
+    }
+   ]
   }
  ],
  "sources": [

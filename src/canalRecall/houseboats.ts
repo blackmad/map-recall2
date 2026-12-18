@@ -11,13 +11,16 @@
 //     amidships with plants on its roof, a wheelhouse aft and a Dutch flag at the stern.
 // Real Amsterdam houseboats are cheerful: cream, sky blue, sage, ochre and barn red
 // cabins, green roofs, bright doors. Dark hulls stay on the barges, where they are true.
-// Each boat's form, cabin length and roof colour come from the extract where a person
-// read them off the orthophoto (scripts/houseboat-kinds/enrich.ts); what nobody could see
-// is derived from the footprint and a hash of the id, so a boat keeps its look between
-// sessions. Outlines over open water (a berth the boat has left) are not drawn. Flat colours only, recoloured per Building look by the caller.
+// Each boat's form, cabin length, roof shape and roof colour come from the extract where a
+// person read them off the orthophoto (scripts/houseboat-kinds/enrich.ts); what nobody could
+// see is derived from the footprint (an ark's roof defaults to flat, as nearly every ark reads
+// on the photo) and a hash of the id, so a boat keeps its look between sessions;
+// `houseboatReceipt` says which. A ship mapped as a rectangle gets a synthetic hull plan
+// (houseboatShipPlan.ts); an ark outline over OVERSIZE_ARK_M2 is a bare pontoon. Outlines over open water (a berth the boat has left) are not drawn. Flat colours only, recoloured per Building look by the caller.
 
 import earcut from 'earcut';
 import { fitRect } from './roofMesh.js';
+import { ringArea, syntheticShipPlan } from './houseboatShipPlan.js';
 import type { KitPartGeometry, KitTri } from './landmarkKits.js';
 
 export type HouseboatKind = 'ark' | 'barge' | 'hullbox';
@@ -27,6 +30,8 @@ export type Houseboat = {
   kind?: string;
   /** Read off the orthophoto: the boat's form, an empty berth, the roofed share of the length, the roof colour. */
   form?: HouseboatKind; stale?: true; cabinShare?: number; roofHex?: string;
+  /** An ark's roof read off the orthophoto (scripts/houseboat-kinds/rect-labels.json); OSM `roof` wins. */
+  roofShape?: 'flat' | 'gable';
 };
 type V3 = [number, number, number];
 
@@ -181,13 +186,65 @@ function clipPlan(poly: [number, number][], axis: 0 | 1, value: number, above: b
   return out;
 }
 
+/**
+ * m² — an ark outline larger than this is not one cabin box: the extract's arks run to
+ * 418 m² (a 60 m ark) and then jump to 703 m² and beyond (Bunkerstation Slurink, floating
+ * offices and pavilions up to 2,576 m²). Those draw as a bare pontoon until a bespoke
+ * model exists (`npx tsx scripts/houseboat-kinds/oversize.ts` lists them). The same figure
+ * as ownGround/moorings.ts's MOORING_MAX_AREA_M2.
+ */
+export const OVERSIZE_ARK_M2 = 600;
+
+type Frame = NonNullable<ReturnType<typeof houseboatFrame>>;
+export type HouseboatReceipt = {
+  /** What is drawn: nothing, a bare pontoon, or a kind. */
+  draw: 'hidden' | 'pontoon' | HouseboatKind;
+  /** Where the kind came from: pinned in code, read off the photo, the footprint shape, or the hash split. */
+  form: 'override' | 'photo' | 'footprint' | 'hash';
+  /** Hull plan: the mapped outline, or a synthetic ship plan for a ship mapped as a rectangle. */
+  hull: 'traced' | 'synthetic';
+  /** An ark's roof: OSM's roof tag, read off the photo, or the flat default. Ships carry a flat cabin roof. */
+  roof: 'osm' | 'photo' | 'default';
+  /** Roof colour: the photo's roof class, or the hash palette. */
+  roofColour: 'photo' | 'hash';
+};
+
+/** Which of a boat's drawn fields were read (OSM, photo) and which were defaulted or hashed. */
+export function houseboatReceipt(boat: Houseboat, frame: Frame | null = houseboatFrame(boat)): HouseboatReceipt {
+  const override = HOUSEBOAT_KIND_OVERRIDES[boat.id];
+  const footprint = frame ? classifyHouseboatHull(frame.local, frame.length, frame.width) : 'ark';
+  const kind: HouseboatKind = override ?? boat.form ?? (frame ? houseboatKind(boat.id, frame.local, frame.length, frame.width) : 'ark');
+  const form = override ? 'override' : boat.form ? 'photo' : footprint === 'ark' ? 'footprint' : 'hash';
+  const oversize = kind === 'ark' && !!frame && Math.abs(ringArea(frame.local)) > OVERSIZE_ARK_M2;
+  return {
+    draw: boat.stale ? 'hidden' : oversize ? 'pontoon' : kind,
+    form,
+    hull: kind !== 'ark' && footprint === 'ark' ? 'synthetic' : 'traced',
+    roof: kind !== 'ark' ? 'default' : boat.roof ? 'osm' : boat.roofShape ? 'photo' : 'default',
+    roofColour: boat.roofHex ? 'photo' : 'hash',
+  };
+}
+
+/** An ark's roof: OSM's tag first, then the photo, else flat. */
+function arkRoof(boat: Houseboat): 'gable' | 'barrel' | 'flat' {
+  if (boat.roof === 'gabled' || boat.roof === 'hipped') return 'gable';
+  if (boat.roof === 'round') return 'barrel';
+  if (boat.roof) return 'flat';
+  return boat.roofShape === 'gable' ? 'gable' : 'flat';
+}
+
 /** One boat's triangles in local metres from `origin` (x east, y north, z up). */
 export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: number }): KitPartGeometry | null {
   if (boat.stale) return null;
   const frame = houseboatFrame(boat, origin);
   if (!frame) return null;
-  const { pts, ux, uy, vx, vy, cx, cy } = frame, L = frame.length, W = frame.width;
+  const { ux, uy, vx, vy, cx, cy } = frame, L = frame.length, W = frame.width;
   const at = (a: number, b: number, z: number): V3 => [cx + ux * a + vx * b, cy + uy * a + vy * b, z];
+  const receipt = houseboatReceipt(boat, frame);
+  // A ship mapped as a rectangle: draw its hull from a synthetic ship plan (bow end by hash;
+  // the rectangle cannot say which end it is).
+  const local = receipt.hull === 'synthetic' ? syntheticShipPlan(L, W, hash(`${boat.id}:bow`) < 0.5 ? -1 : 1) : frame.local;
+  const pts = receipt.hull === 'synthetic' ? local.map(([a, b]) => { const p = at(a, b, 0); return [p[0], p[1]] as [number, number]; }) : frame.pts;
   const dir = (a: number, b: number, z: number): V3 => [ux * a + vx * b, uy * a + vy * b, z];
   const sink = new Sink(), id = boat.id;
   /** An axis-aligned box in the boat frame; `hex` colours the lid (none when null), `side` the walls. */
@@ -228,9 +285,14 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     for(let i=0;i<ring.length;i++){const p=ring[i],q=ring[(i+1)%ring.length];sink.quad([p[0],p[1],base],[q[0],q[1],base],[q[0],q[1],top],[p[0],p[1],top],side,area>0?[q[1]-p[1],p[0]-q[0],0]:[p[1]-q[1],q[0]-p[0],0]);}
   };
   const roofHex = boat.roofHex ?? pick(ROOFS, id, 'roof'), doorHex = pick(DOORS, id, 'door');
-  const form = HOUSEBOAT_KIND_OVERRIDES[id] ?? boat.form ?? houseboatKind(id, frame.local, L, W);
+  const form = receipt.draw;
   const share = boat.cabinShare;
 
+  if (form === 'pontoon') {
+    // Too big for one cabin box (OVERSIZE_ARK_M2): the mapped pontoon alone, decked.
+    pontoon(pts, WATERLINE, 0.5, pick(ARK_HULLS, id, 'hull'));
+    return { id, tris: sink.tris };
+  }
   if (form === 'ark') {
     // An ark: pontoon, cabin over most of it, an open deck at one end.
     const cabinHex = pick(ARK_CABINS, id, 'cabin'), hullHex = pick(ARK_HULLS, id, 'hull');
@@ -260,8 +322,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     const deckMid = deckAtStart ? -L / 2 + deckLen * 0.5 : L / 2 - deckLen * 0.5;
     if (W > 2.6) plant(deckMid, -W / 2 + 0.55, deckZ, 'p1');
     if (W > 4 && hash(`${id}:p2`) < 0.7) plant(deckMid, W / 2 - 0.55, deckZ, 'p2');
-    const roofKind = boat.roof === 'gabled' || boat.roof === 'hipped' ? 'gable' : boat.roof === 'round' ? 'barrel' : boat.roof === 'flat' ? 'flat'
-      : (r => r < 0.22 ? 'gable' : r < 0.45 ? 'barrel' : 'flat')(hash(`${id}:pitch`));
+    const roofKind = arkRoof(boat);
     // The stove pipe stands at the far end from the deck.
     const pipeA = deckAtStart ? a1 - 1.0 : a0 + 1.0, pipeB = half * 0.45;
     if (roofKind === 'gable') {
@@ -331,7 +392,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
       // Scale the hull across about its centreline, so the walls stand 0.3 m inside the
       // gunwale amidships and follow a rounded end in, then cut at the two decks.
       const half = Math.max(0.8, W / 2 - 0.3), k = half / (W / 2);
-      const plan = clipPlan(clipPlan(frame.local.map(([a, b]) => [a, b * k] as [number, number]), 0, c0, true), 0, c1, false);
+      const plan = clipPlan(clipPlan(local.map(([a, b]) => [a, b * k] as [number, number]), 0, c0, true), 0, c1, false);
       if (plan.length >= 3) {
         const height = 2.1 + hash(`${id}:height`) * 0.35, top = hullTop + height;
         const world = plan.map(([a, b]) => { const p = at(a, b, 0); return [p[0], p[1]] as [number, number]; });
@@ -364,7 +425,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     // Clip the cabin to the inset hull plan so a long cabin on a pointed hull (e.g. w847470320) never overhangs water.
     const fore = share ? Math.max(2, Math.min(0.72 * L, share * L - 2.2)) - 0.28 * L : 0.34 * L;
     const c0 = Math.min(-fore * stern, 0.28 * L * stern), c1 = Math.max(-fore * stern, 0.28 * L * stern), cabinTop = hullTop + 1.85;
-    const cabinPlan = clipPlan(clipPlan(frame.local.map(([a, b]) => [a, b * k] as [number, number]), 0, c0, true), 0, c1, false);
+    const cabinPlan = clipPlan(clipPlan(local.map(([a, b]) => [a, b * k] as [number, number]), 0, c0, true), 0, c1, false);
     const roofZ = cabinTop + 0.12;
     if (cabinPlan.length >= 3) {
       const world = cabinPlan.map(([a, b]) => { const p = at(a, b, 0); return [p[0], p[1]] as [number, number]; });

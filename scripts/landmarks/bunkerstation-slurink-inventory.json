@@ -1,0 +1,129 @@
+{
+ "schemaVersion": 1,
+ "id": "bunkerstation-slurink",
+ "pand": "w280034281",
+ "signature": [
+  "long-deckhouse",
+  "white-block-railed-roof",
+  "roof-gear"
+ ],
+ "walls": [
+  {
+   "tag": "east-side",
+   "bearing": 81,
+   "lengthM": 74,
+   "centre": [
+    4.95645,
+    52.37402
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-25_10-23-14_00734",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "note": "Seen from the dyke 64 m east over reeds; the hull and waterline are hidden, the upper walls and roofs show.",
+   "items": [
+    {
+     "id": "long-deckhouse",
+     "kind": "other",
+     "where": "most of the pontoon: single-storey white deckhouse, dark roof edge, one row of small windows",
+     "approxSizeM": [
+      34,
+      2.3
+     ],
+     "plan": "modelled",
+     "how": "box with dark edge band, light roof, window row",
+     "seenIn": "recording_2025-09-25_10-23-14_00734"
+    },
+    {
+     "id": "white-block-railed-roof",
+     "kind": "other",
+     "where": "toward the south end: taller white block, railing round the roof, two flagpoles",
+     "approxSizeM": [
+      19,
+      3.8
+     ],
+     "plan": "modelled",
+     "how": "box, perimeter rail, two poles",
+     "seenIn": "recording_2025-09-25_10-23-14_00734"
+    },
+    {
+     "id": "roof-gear",
+     "kind": "other",
+     "where": "on the long roof: pump housings, tanks, orange life-raft canisters",
+     "approxSizeM": [
+      20,
+      1
+     ],
+     "plan": "simplified",
+     "how": "boxes, two horizontal tanks, six orange canisters (ortho positions)",
+     "seenIn": "recording_2025-09-25_10-23-14_00734"
+    },
+    {
+     "id": "signage",
+     "kind": "lettering",
+     "where": "name boards on the deckhouse",
+     "approxSizeM": [
+      6,
+      0.6
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "not-visible",
+      "note": "not legible from the only panorama (64 m, through reeds)"
+     },
+     "seenIn": "recording_2025-09-25_10-23-14_00734"
+    }
+   ]
+  },
+  {
+   "tag": "plan",
+   "bearing": 0,
+   "lengthM": 74,
+   "centre": [
+    4.95637,
+    52.37402
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "note": "PDOK 2026_orthoHR at 0.1 m/px. The steel footbridge to the east bank is drawn by the game from OSM, so the model leaves it out.",
+   "items": [
+    {
+     "id": "pump-island",
+     "kind": "other",
+     "where": "north end: pumps under a small canopy and the attendant's cabin",
+     "approxSizeM": [
+      9,
+      3
+     ],
+     "plan": "simplified",
+     "how": "cabin box, two red pumps, canopy on posts",
+     "seenIn": "PDOK 2026_orthoHR"
+    },
+    {
+     "id": "terrace",
+     "kind": "other",
+     "where": "south tip: open timber deck with rail",
+     "approxSizeM": [
+      9,
+      10
+     ],
+     "plan": "simplified",
+     "how": "deck slab and rails",
+     "seenIn": "PDOK 2026_orthoHR"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "PDOK Luchtfoto RGB 2026_orthoHR",
+   "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Panoramabeelden Gemeente Amsterdam",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

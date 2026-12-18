@@ -27,11 +27,11 @@
      "kind": "sign",
      "where": "centre fascia board 2.27-2.81 m: \"MR BLOU I LOVE YOU\" in black between two stars, \"VEGAN\" in green below",
      "approxSizeM": [
-      2.4,
+      2.2,
       0.54
      ],
-     "plan": "simplified",
-     "how": "cream board 7 cm proud with raised 5x7 pixel capitals MR BLOU I LOVE YOU (black) and VEGAN (green); the stars and the small sponsor mark are left out",
+     "plan": "modelled",
+     "how": "cream board 10 cm proud on a light grey backing frame (2.22-2.84 m); MR BLOU I LOVE YOU word by word on a gentle arch (feet 2.40 -> 2.53 m, ~0.2 m capitals, ~1.8 m long) in flat DejaVu Sans Bold outlines condensed to 0.62 (black), a dark star decal at each end, VEGAN 0.11 m (green, foot 2.31 m). The per-word tilt of the painted arch and the small GBCO mark are not drawn (lane landmarks5 2026-12-17, feedback 69c6abf6)",
      "seenIn": "recording_2025-07-03_10-31-52_00262"
     },
     {
@@ -39,11 +39,11 @@
      "kind": "sign",
      "where": "left board (blue eye logo, \"BREAKFAST LUNCH DINNER COFFEE\") and right board (\"SALAD BAR TAKE AWAY CATERING SANDWICH\") either side of the name board",
      "approxSizeM": [
-      1.0,
+      0.75,
       0.54
      ],
-     "plan": "simplified",
-     "how": "two plain cream boards in line with the name board; their 9 cm red lettering and the eye logo are not drawn",
+     "plan": "modelled",
+     "how": "two cream boards 0.75 m, four lines each of red DejaVu Sans capitals (~8 cm): BREAKFAST / LUNCH / DINNER / COFFEE and SALAD BAR / TAKE AWAY / CATERING / SANDWICH; the eye mascot is on separate white end panels 0.34 m at both ends of the fascia, drawn as an abstract stand-in only (blue disc, dark pupil), not its artwork (lane landmarks5 2026-12-17)",
      "seenIn": "recording_2025-07-03_10-31-52_00262"
     },
     {
@@ -55,7 +55,7 @@
       0.45
      ],
      "plan": "simplified",
-     "how": "dark band above the hatch head (hatch aboveRole void)",
+     "how": "black band 1.8-2.79 m above the hatch head (aboveRole void) with four light wooden battens (-1.16, -0.18, 0.51, 1.55 m) and three faint chalk strokes per board; the menu text itself is not drawn",
      "seenIn": "recording_2025-07-03_10-31-52_00262"
     },
     {
@@ -67,7 +67,7 @@
       0.85
      ],
      "plan": "modelled",
-     "how": "kioskKit hatch (cover none) with a 0.5 m glass vitrine on the counter and a dark interior",
+     "how": "kioskKit hatch (cover none): a 0.4 m glass vitrine over the left 2 m of the counter (-1.3..0.7 m), plants and white bowls on it, a stack of white cups and a dark machine on the right counter, dark interior behind",
      "seenIn": "recording_2025-07-03_10-31-52_00262"
     },
     {
@@ -79,7 +79,7 @@
       0.95
      ],
      "plan": "modelled",
-     "how": "kioskKit board panel below the hatch with battens every 0.3 m",
+     "how": "kioskKit board below the hatch in yellow with corrugation ribs (KioskHatch.ribs: darker 3 cm strips every 8 cm, 5 cm proud)",
      "seenIn": "recording_2025-07-03_10-31-52_00262"
     },
     {
@@ -88,14 +88,11 @@
      "where": "blue eye logo at the left end of the fascia",
      "approxSizeM": [
       0.25,
-      0.25
+      0.3
      ],
-     "plan": "skipped",
-     "skip": {
-      "reason": "too-small",
-      "note": "25 cm painted logo on the left board"
-     },
-     "seenIn": "recording_2025-07-03_10-31-52_00262"
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_10-31-52_00262",
+     "how": "abstract stand-in only on a white 0.34 m end panel at each end of the fascia: a blue disc and a dark pupil (decals 5 and 10 cm off the panel), not the artwork"
     },
     {
      "id": "parasols",

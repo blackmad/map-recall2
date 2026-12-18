@@ -24,6 +24,506 @@
     },
     {
       "date": "2026-12-17",
+      "title": "The VOC ship Amsterdam is back at the museum",
+      "text": "The replica East Indiaman now lies at the Scheepvaartmuseum jetty in place of a small orange box: hull traced from the 2026 aerial photo, red-lidded gunports, the carved stern with the arms of Amsterdam, a lion figurehead, and three masts with crossed yards and rigging, sized from a street panorama.",
+      "where": [
+        4.9142,
+        52.3724
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-voc-amsterdam-before.jpg",
+          "alt": "Scheepvaartmuseum jetty with a small box where the ship lies",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-voc-amsterdam-after.jpg",
+          "alt": "The VOC ship Amsterdam with three rigged masts at the jetty",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "The Pollux at the NDSM wharf",
+      "text": "The 1940 three-masted bark Pollux now lies at the west end of the NDSM wharf where the 2026 aerial photo shows her: dark green hull with a yellow stripe, red-brown deckhouses, yellow lower masts and yards, and a long bowsprit. The game drew nothing there before.",
+      "where": [
+        4.89075,
+        52.39875
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-pollux-before.jpg",
+          "guard": {
+            "target": [
+              0.1,
+              0.0,
+              0.45,
+              0.35
+            ]
+          },
+          "alt": "Empty water at the NDSM wharf",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-pollux-after.jpg",
+          "alt": "The Pollux bark moored at the NDSM wharf",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "De Ceuvel's boats on land",
+      "where": [
+        4.9106,
+        52.39315
+      ],
+      "text": "De Ceuvel in Buiksloterham is drawn as what it is: sixteen old houseboats hauled onto land, each on its own outline and height, with timber cabins, solar or planted roofs read from the aerial photo, a greenhouse boat and step decks at the doors. They were plain boxes before.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-de-ceuvel-before.jpg",
+          "alt": "Plain boxes at De Ceuvel",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-de-ceuvel-after.jpg",
+          "alt": "Sixteen houseboats on land at De Ceuvel",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Bunkerstation Slurink",
+      "where": [
+        4.956368,
+        52.374023
+      ],
+      "text": "The fuel station on the water at Zeeburg is now a 75 m white pontoon with its long deckhouse, pumps, tanks and life-raft canisters on the roof, a taller office block, a terrace and a pump island, instead of a generic houseboat.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-bunkerstation-slurink-before.jpg",
+          "alt": "A generic houseboat at Slurink",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-bunkerstation-slurink-after.jpg",
+          "alt": "Bunkerstation Slurink pontoon with deckhouse and pumps",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Ships look like ships",
+      "text": "About 220 houseboats that OpenStreetMap maps as plain rectangles were drawn as long box arks, including a whole row of 40 m ships in IJburg's ship harbour. Each was checked on the aerial photo, and the 108 that are ships now get a ship's hull and their measured cabin length. Outlines over 600 m², which used to become one giant shed, now draw as a plain pontoon until they get their own model, and ark roofs are flat unless OSM or the photo says otherwise.",
+      "where": [
+        4.989,
+        52.3607
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-houseboat-ships-ijburg-close-before.jpg",
+          "alt": "IJburg ship harbour drawn as a row of box arks",
+          "caption": "Before (generator render)"
+        },
+        {
+          "src": "whats-new/2026-12-17-houseboat-ships-ijburg-close-after.jpg",
+          "alt": "IJburg ship harbour drawn as ships with hulls",
+          "caption": "After (generator render)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "The Nieuwe Waalse Kerk gets its sandstone front",
+      "text": "The church at Keizersgracht 676, two doors from Museum Van Loon, was a plain red gable. It now has its pale sandstone Romanesque front from 1856: the rusticated ground floor with three doors under KERK, the tall arched lattice window between colonnettes, the dwarf arcades, the cornices and the corner pinnacles.",
+      "where": [
+        4.89391,
+        52.36362
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-nieuwe-waalse-kerk-before.jpg",
+          "alt": "A plain red brick gable with three dark windows",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-nieuwe-waalse-kerk-after.jpg",
+          "alt": "The sandstone Romanesque front with its arched lattice windows",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "OLVG West has its main entrance",
+      "text": "OLVG West on the Jan Tooropstraat was a white box with blue windows and no way in. It is now the dark brick hospital blocks on white columns, with ribbon windows, the white 1966 block, and the two-storey glass entrance hall with its timber fins and the big blue 164.",
+      "where": [
+        4.83852,
+        52.37207
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-olvg-west-before.jpg",
+          "alt": "OLVG West as a plain white box with blue windows",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-olvg-west-after.jpg",
+          "alt": "The OLVG West entrance hall with timber fins beside the dark brick block",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Mr. Blou's kiosk wears its own boards",
+      "text": "The Mr. Blou kiosk now has its cream name board with MR BLOU I LOVE YOU and VEGAN, the red-lettered side boards for breakfast to sandwiches, the eye panels at both ends, the chalkboard menus, a counter with its vitrine and the yellow corrugated base.",
+      "where": [
+        4.87745,
+        52.369
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-mr-blou-before.jpg",
+          "alt": "The Mr. Blou kiosk with plain grey and ochre panels",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-mr-blou-after.jpg",
+          "alt": "The kiosk with its lettered boards, chalkboards and yellow base",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "The Dominicuskerk's Spuistraat side matches the church",
+      "text": "The Dominicuskerk on the Spuistraat now has seven aisle bays on its real buttresses, the small portal with its pointed gablet, the openwork balustrade along the aisle roof, taller pinnacles and the south transept with its big tracery window.",
+      "where": [
+        4.89347,
+        52.37701
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-dominicuskerk-before.jpg",
+          "alt": "The Dominicuskerk's Spuistraat side with six even bays and a low side chapel",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-dominicuskerk-after.jpg",
+          "alt": "Seven bays, a balustrade and the transept window",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Soundgarden and the Food Center gate look like themselves",
+      "text": "The Soundgarden on the Marnixstraat is now its own house: the black double door under arched lights, the tall curtained bar windows, the wall anchors and the dormer, with no made-up gold sign (the real bar has none on the street). And the Food Center Amsterdam on the Jan van Galenstraat finally has its entrance gate: the long brick portal with its lettered band, the half-round sign and the little gatehouse.",
+      "where": [
+        4.87577,
+        52.37294
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-soundgarden-before.jpg",
+          "alt": "Soundgarden as a generic dark bar front with a gold sign",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-soundgarden-after.jpg",
+          "alt": "The Soundgarden house with its black double door and arched bar windows",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-food-center-gate-before.jpg",
+          "alt": "The Food Center entrance with only a small brown box",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-food-center-gate-after.jpg",
+          "alt": "The Food Center Amsterdam brick portal with its lettered band and half-round sign",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Dr. Falafel has clear windows and its own lettering",
+      "text": "The Dr. Falafel kiosk on the Nassaukade showed grey slabs for glass. Now you see into the shop through the windows: the wooden counter, the worktop and the steel units, with Dr. Falafel lettered on the glass as it is in real life and a simple chef figure where the cartoon mascot stands.",
+      "where": [
+        4.87693,
+        52.36834
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-dr-falafel-before.jpg",
+          "alt": "The Dr. Falafel kiosk with opaque grey panes",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-dr-falafel-after.jpg",
+          "alt": "The kiosk with clear glass onto its counter and the Dr. Falafel lettering",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Dijkman Muziek and the Condomerie get their own shop fronts",
+      "text": "Two shops you asked for: Dijkman Muziek on the Rozengracht is now its own building, with the big poster board, the DIJKMAN fascia, the blade sign and guitars in the window. The Condomerie on the Warmoesstraat gets its sandstone piers, lit windows full of packets and a proper shop door. The Stubbe's Haring stall at the Haarlemmersluis also gained its shutters, awnings and fish on the roof sign.",
+      "where": [
+        4.87921,
+        52.37276
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-dijkman-muziek-before.jpg",
+          "alt": "Dijkman Muziek as a generic dark front on the Rozengracht",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-dijkman-muziek-after.jpg",
+          "alt": "The Dijkman Muziek model with its poster board, fascia and blade sign",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-condomerie-front-before.jpg",
+          "alt": "The Condomerie with plain grey panes",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-condomerie-front-after.jpg",
+          "alt": "The Condomerie with lit displays and a shop door",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Every shop in a building gets its own front",
+      "text": "A building with several businesses on the ground floor used to show one shop front stretched over all of them, or none at all. Now each business has its own front over its own stretch of the street wall, with its own name, as on Jan Pieter Heijestraat, Kalverstraat and Haarlemmerstraat.",
+      "where": [
+        4.86356,
+        52.36396
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-one-front-per-business-jph-before.jpg",
+          "alt": "One dark front stretched over several shops on Jan Pieter Heijestraat",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-one-front-per-business-jph-after.jpg",
+          "alt": "Dolores del Dia and Maracuya each with their own front",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-one-front-per-business-haarlemmerplein-before.jpg",
+          "alt": "The Albert Heijn building on Haarlemmerplein with a bare brick ground floor",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.12,
+              0.55,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-17-one-front-per-business-haarlemmerplein-after.jpg",
+          "alt": "The Albert Heijn front on its own stretch of the building",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Walk your bike into parks and carry it over stepped bridges",
+      "text": "The Desideriusbrug into the Erasmuspark and the stepped Trapjesbrug over the Lijnbaansgracht were dead ends. You can now walk your bike over the first and carry it over the second; the plaque says which, and routes use them only as short connectors.",
+      "where": [
+        4.85232,
+        52.37368
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-walk-bike-desideriusbrug-before.jpg",
+          "alt": "The Desideriusbrug into the park, closed to the bike",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-walk-bike-desideriusbrug-after.jpg",
+          "alt": "Walking the bike into the Erasmuspark, with a walk-your-bike note",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-carry-bike-trapjesbrug-before.jpg",
+          "alt": "Stuck before the Trapjesbrug steps",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-carry-bike-trapjesbrug-after.jpg",
+          "alt": "On the far side of the Trapjesbrug, with a carry-your-bike note",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "P.C. Hooftstraat shops have real rooms behind the glass",
+      "text": "Cartier, Dolce & Gabbana, Isabel Marant, IRO and their neighbours on the P.C. Hooftstraat showed flat beige panes and brick over their doors. Their windows now open onto 3D shop rooms, the doors get a proper head panel, and the long side of Balenciaga facing Van Baerlestraat has windows.",
+      "where": [
+        4.8785,
+        52.3597
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-pc-hooftstraat-cartier-142-before.jpg",
+          "alt": "Cartier P.C. Hooftstraat 142 as a flat beige pane",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-pc-hooftstraat-cartier-142-after.jpg",
+          "alt": "Cartier 142 with a jeweller room behind the glass",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-pc-hooftstraat-isabel-marant-iro-before.jpg",
+          "alt": "IRO and Isabel Marant fronts with a beige pane and brick between the bays",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-pc-hooftstraat-isabel-marant-iro-after.jpg",
+          "alt": "IRO and Isabel Marant with rooms and no brick showing",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "No more random white squares or red loading doors on walls",
+      "text": "Small white squares floating beside windows were satellite dishes placed at random on one post-war wall in three, and red loading doors sometimes covered warehouse windows. Both now appear only where a building's description says so.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-no-random-satellite-dishes-houttuinen-before.jpg",
+          "alt": "White squares on an upper-floor window",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.7891,
+              0.2537,
+              0.0227,
+              0.03
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-17-no-random-satellite-dishes-houttuinen-after.jpg",
+          "alt": "The same wall without them",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-no-random-loading-doors-crop-before.jpg",
+          "alt": "Red loading doors over the windows of a corner warehouse",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-no-random-loading-doors-crop-after.jpg",
+          "alt": "The same warehouse with its windows clear",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Search finds every street, canal and artwork",
+      "text": "Cmd-K could not find Vijzelgracht and most streets. It now finds every named street, canal and artwork (by title or artist) while you are not being quizzed on them.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-cmdk-finds-streets-before.jpg",
+          "alt": "Search for Vijzelgracht: no place by that name",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-cmdk-finds-streets-after.jpg",
+          "alt": "Search for Vijzelgracht lists the street",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-17-cmdk-finds-artworks-before.jpg",
+          "alt": "Search for Erwin de Vries finds nothing",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-cmdk-finds-artworks-after.jpg",
+          "alt": "Search lists his artworks, among them Erotica",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "The Free Ride plaque always names where you are",
+      "text": "On bridges, cycle paths and some junctions the plaque showed a dash. It now names the bridge, the street running alongside, or says Cycle path or Footbridge.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-plaque-names-bridges-before.jpg",
+          "alt": "Plaque shows a dash on a bridge",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.0188,
+              0.0312,
+              0.0547,
+              0.0288
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-17-plaque-names-bridges-after.jpg",
+          "alt": "Plaque shows Brug 69",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "First person on the canal boat looks out over the water",
+      "text": "In first person the camera sat inside the boat's hull. The hull is now hidden in first person, so you see the canal ahead.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-boat-first-person-before.jpg",
+          "alt": "First-person view filled by the inside of the hull",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-boat-first-person-after.jpg",
+          "alt": "First-person view over the Prinsengracht",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "No purple boundary line along the street",
+      "text": "A neighbourhood boundary was drawn as a purple line along Jan van Galenstraat when riding. Boundaries are now hidden at street level."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Shop fronts sit on their own wall and are lighter",
+      "text": "Shop fronts on stepped walls stood forward over their neighbours, and joins between two halves of a front showed a strip of brick. Fronts now stand on their own wall line with a post at the join, distant windows show glass instead of a blurry picture, interiors fade in instead of popping, and fronts without a measured colour follow the mix measured from street photos instead of being almost always black."
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Trivia cards no longer give away the street you're being asked",
+      "text": "A landmark card could open while its street was the withheld quiz answer and name it in its title (a Spuistraat building while the Spuistraat was being asked). Cards now skip landmarks named for the street under question, and a card already open masks that name."
+    },
+    {
+      "date": "2026-12-17",
       "title": "The Botel's sign looks like the real one",
       "text": "The Botel at NDSM now carries its real rooftop sign: five big, rounded orange-red letter-rooms spelling bOTEL, a bulbous b, a drum O, a T with an off-centre stem, an E with glazed slots and a stylised L, with round portholes and each letter outlined in its own neon colour. The funnels the real ship does not have are gone.",
       "where": [
@@ -40,6 +540,35 @@
           "src": "whats-new/2026-12-17-botel-sign-after.jpg",
           "alt": "Botel with chunky rounded bOTEL letters outlined in neon",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Sharper rows on far walls",
+      "text": "The storey rows on far walls down a long street are now as sharp as the screen allows: brick bands, sills and window rows keep crisp edges instead of a soft smear.",
+      "where": [
+        4.86645,
+        52.3618
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-far-walls-sharper-v2-high.jpg",
+          "alt": "Brederodestraat far walls, soft rows (left) and sharp rows (right), high quality",
+          "caption": "Before | after (high quality)",
+          "guard": {
+            "kind": "single",
+            "reason": "Round 1 | round 2 composite of the far walls. Same mean colour by design (the rows only sharpen), so the pair guard's mean difference cannot reach 3 %."
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-far-walls-sharper-v2-low.jpg",
+          "alt": "Brederodestraat far walls, soft rows (left) and sharp rows (right), low quality",
+          "caption": "Before | after (low quality)",
+          "guard": {
+            "kind": "single",
+            "reason": "Round 1 | round 2 composite of the far walls. Same mean colour by design (the rows only sharpen), so the pair guard's mean difference cannot reach 3 %."
+          }
         }
       ]
     },

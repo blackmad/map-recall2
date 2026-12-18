@@ -628,15 +628,16 @@
   "triangles": 915
  },
  "olvg-west": {
-  "sourceHash": "206c5afdefa09cf2",
-  "buildVersion": 2,
-  "bytes": 64064,
-  "triangles": 2563,
+  "sourceHash": "f25854c3c0cab108",
+  "buildVersion": 3,
+  "bytes": 137448,
+  "triangles": 10281,
+  "far": true,
   "lod2": {
-   "sourceHash": "206c5afdefa09cf2",
+   "sourceHash": "f25854c3c0cab108",
    "buildVersion": 6,
-   "bytes": 8988,
-   "triangles": 475
+   "bytes": 30816,
+   "triangles": 1500
   }
  },
  "olvg-oost": {
@@ -1350,15 +1351,15 @@
   }
  },
  "dominicuskerk": {
-  "sourceHash": "2cd849d7135c2a0e",
+  "sourceHash": "8f84434ecf693cf8",
   "buildVersion": 2,
-  "bytes": 26908,
-  "triangles": 960,
+  "bytes": 32852,
+  "triangles": 1398,
   "lod2": {
-   "sourceHash": "2cd849d7135c2a0e",
+   "sourceHash": "8f84434ecf693cf8",
    "buildVersion": 6,
-   "bytes": 7072,
-   "triangles": 212
+   "bytes": 9072,
+   "triangles": 359
   }
  },
  "vredeskerk": {
@@ -4846,18 +4847,18 @@
  },
  "kiosk-dr-falafel": {
   "lod2": {
-   "sourceHash": "17f2e42d4e64d442",
+   "sourceHash": "be4f96c135fc10f7",
    "buildVersion": 6,
-   "bytes": 4620,
-   "triangles": 40
+   "bytes": 5436,
+   "triangles": 39
   }
  },
  "kiosk-mr-blou": {
   "lod2": {
-   "sourceHash": "0ea91558d1c12314",
+   "sourceHash": "b7d51bf9edf9af34",
    "buildVersion": 6,
-   "bytes": 4204,
-   "triangles": 34
+   "bytes": 4384,
+   "triangles": 89
   }
  },
  "kiosk-dumplings-nassauplein": {
@@ -4878,10 +4879,10 @@
  },
  "kiosk-stubbes-haring": {
   "lod2": {
-   "sourceHash": "cc9757ac107752de",
+   "sourceHash": "f7641ba65c951e28",
    "buildVersion": 6,
-   "bytes": 3012,
-   "triangles": 18
+   "bytes": 3292,
+   "triangles": 30
   }
  },
  "kiosk-haringhandel-jonk": {
@@ -6840,15 +6841,15 @@
   }
  },
  "condomerie": {
-  "sourceHash": "c82617f1be24eaed",
+  "sourceHash": "e60fc8a72ad27c9a",
   "buildVersion": 2,
-  "bytes": 40544,
-  "triangles": 1328,
+  "bytes": 54396,
+  "triangles": 2046,
   "lod2": {
-   "sourceHash": "c82617f1be24eaed",
+   "sourceHash": "e60fc8a72ad27c9a",
    "buildVersion": 6,
-   "bytes": 6312,
-   "triangles": 98
+   "bytes": 8988,
+   "triangles": 207
   }
  },
  "red-light-secrets": {
@@ -11839,5 +11840,92 @@
    "bytes": 6956,
    "triangles": 154
   }
+ },
+ "voc-amsterdam": {
+  "sourceHash": "f9412e68d61640bb",
+  "buildVersion": 2,
+  "bytes": 56072,
+  "triangles": 2188,
+  "lod2": {
+   "sourceHash": "f9412e68d61640bb",
+   "buildVersion": 6,
+   "bytes": 13460,
+   "triangles": 420
+  }
+ },
+ "pollux": {
+  "sourceHash": "8f9e209ea788b179",
+  "buildVersion": 2,
+  "bytes": 48688,
+  "triangles": 1966,
+  "lod2": {
+   "sourceHash": "8f9e209ea788b179",
+   "buildVersion": 6,
+   "bytes": 11416,
+   "triangles": 389
+  }
+ },
+ "de-ceuvel": {
+  "sourceHash": "94db22fbdeadaff6",
+  "buildVersion": 2,
+  "bytes": 45400,
+  "triangles": 1610,
+  "lod2": {
+   "sourceHash": "94db22fbdeadaff6",
+   "buildVersion": 6,
+   "bytes": 13108,
+   "triangles": 440,
+   "cap": 600
+  }
+ },
+ "bunkerstation-slurink": {
+  "lod2": {
+   "sourceHash": "eea9efcd56e6c6c3",
+   "buildVersion": 6,
+   "bytes": 7320,
+   "triangles": 247
+  }
+ },
+ "dijkman-muziek": {
+  "sourceHash": "fed0f5c2b2272fbe",
+  "buildVersion": 2,
+  "bytes": 33448,
+  "triangles": 980,
+  "lod2": {
+   "sourceHash": "fed0f5c2b2272fbe",
+   "buildVersion": 6,
+   "bytes": 4804,
+   "triangles": 81
+  }
+ },
+ "soundgarden": {
+  "sourceHash": "1971124c3e049cd2",
+  "buildVersion": 2,
+  "bytes": 41196,
+  "triangles": 1367,
+  "lod2": {
+   "sourceHash": "1971124c3e049cd2",
+   "buildVersion": 6,
+   "bytes": 7544,
+   "triangles": 203
+  }
+ },
+ "food-center-gate": {
+  "sourceHash": "208e9e2fee174a54",
+  "buildVersion": 2,
+  "bytes": 26688,
+  "triangles": 950,
+  "lod2": {
+   "sourceHash": "208e9e2fee174a54",
+   "buildVersion": 6,
+   "bytes": 6516,
+   "triangles": 116
+  }
+ },
+ "nieuwe-waalse-kerk": {
+  "sourceHash": "9aabd93f40281ca5",
+  "buildVersion": 2,
+  "bytes": 45620,
+  "triangles": 1037
  }
 }
