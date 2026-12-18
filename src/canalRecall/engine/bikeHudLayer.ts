@@ -1,10 +1,15 @@
 // The first-person bike (engine/bikeHud.ts) as three.js objects: its own scene, camera and the rig's sun and sky,
 // drawn after the world over a cleared depth buffer, so no wall or tram ever cuts into the bars. Two meshes, one
 // material: 2 draw calls, ~650 triangles. Created on the first first-person frame only; `?bikeHud=0` never makes it.
+// On the water the same layer draws the skipper's boat instead (engine/boatHud.ts, `kind: 'boat'`): hull and console
+// at true size round the eye, and the wheel turning with the steer; 2 draw calls, ~1k triangles.
 
+import { BOAT_HUD_WHEEL_AXIS, BOAT_HUD_WHEEL_HUB, BOAT_HUD_WHEEL_TURN, boatHudGeometry } from './boatHud';
 import { BIKE_HUD_BAR_FROM_EYE, BIKE_HUD_PUSH, BIKE_HUD_STEER_AXIS, bikeHudGeometry, bikeHudLayout, enuToBody, type MeshArrays } from './bikeHud';
 
 export interface BikeHudFrame {
+  /** What the rider is on: the bike's bars (default) or the boat's helm. */
+  kind?: 'bike' | 'boat';
   /** The world camera's vertical fov, degrees, and the drawing buffer's size. */
   fovDeg: number;
   width: number;
@@ -32,8 +37,10 @@ export class BikeHudLayer {
   private readonly sky: any;
   private readonly material: any;
   private readonly meshes: any[] = [];
+  private readonly mesh: (a: MeshArrays) => any;
   private layoutKey = '';
   private anchorAt: readonly number[] = BIKE_HUD_BAR_FROM_EYE;
+  private boat: { root: any; wheel: any; tilt: any } | null = null;
   private readonly zAxis: any;
   private readonly steerAxis: any;
   /** Draw calls and triangles of the last draw (diagnostics, the spec reads them). */
@@ -47,7 +54,7 @@ export class BikeHudLayer {
     this.camera = new THREE.PerspectiveCamera(65, 1, 0.02, 10);
     this.camera.rotation.order = 'YXZ';
     this.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.15 });
-    const mesh = (a: MeshArrays) => {
+    const mesh = this.mesh = (a: MeshArrays) => {
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(a.positions, 3));
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(a.normals, 3));
@@ -73,9 +80,28 @@ export class BikeHudLayer {
     this.scene.add(this.sky, this.sun, this.sun.target);
   }
 
+  /** The boat's hull and wheel, made on the first boat frame. */
+  private boatRig(): { root: any; wheel: any; tilt: any } {
+    if (this.boat) return this.boat;
+    const THREE = this.THREE, g = boatHudGeometry();
+    const root = new THREE.Group(), tilt = new THREE.Group(), wheel = new THREE.Group();
+    root.add(this.mesh(g.hull));
+    // hub (tilt: +z onto the wheel axis) -> wheel (turns about its own z).
+    tilt.position.set(...BOAT_HUD_WHEEL_HUB);
+    tilt.quaternion.setFromUnitVectors(this.zAxis, new THREE.Vector3(...BOAT_HUD_WHEEL_AXIS));
+    wheel.add(this.mesh(g.wheel));
+    tilt.add(wheel);
+    root.add(tilt);
+    this.scene.add(root);
+    return (this.boat = { root, wheel, tilt });
+  }
+
   draw(renderer: any, frame: BikeHudFrame, light: RigLike | null): void {
     const t0 = performance.now();
     const aspect = frame.width / Math.max(1, frame.height);
+    const onBoat = frame.kind === 'boat';
+    this.rig.visible = !onBoat;
+    if (this.boat) this.boat.root.visible = onBoat;
     const key = `${frame.fovDeg.toFixed(2)}|${aspect.toFixed(4)}`;
     if (key !== this.layoutKey) {
       this.layoutKey = key;
@@ -85,6 +111,8 @@ export class BikeHudLayer {
       this.anchorAt = layout.anchor;
       this.camera.fov = frame.fovDeg; this.camera.aspect = aspect; this.camera.updateProjectionMatrix();
     }
+    // The boat: the helm turns with the steer (a held key turns the wheel, as the bars).
+    if (onBoat) this.boatRig().wheel.rotation.z = frame.steer * BOAT_HUD_WHEEL_TURN;
     this.anchor.position.set(this.anchorAt[0], this.anchorAt[1] + frame.bobM * BIKE_HUD_PUSH, this.anchorAt[2]);
     // Lean: roll about the bike's long axis through the ground under the bars (~1 m down), so the bars tip and slide.
     // (+lean: a right turn; the top tips to the rider's right, a negative turn about +z.)
