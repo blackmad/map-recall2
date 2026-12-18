@@ -3,6 +3,52 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Older What's New changes are back in reach",
+      "text": "The \"Changes you can see\" list stopped at the twelve newest notes, so everything older was hidden. A \"Show older changes\" button under the list now loads the next twelve each time you press it, back to the very first note.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-whats-new-older-changes-desktop.jpg",
+          "alt": "What's New changes list ending in a Show older changes button with 640 more",
+          "caption": "Desktop",
+          "guard": {
+            "kind": "single",
+            "reason": "a new button; before, the list simply ended after twelve notes"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-whats-new-older-changes-iphone.jpg",
+          "alt": "The Show older changes button on a phone",
+          "caption": "Phone",
+          "guard": {
+            "kind": "single",
+            "reason": "a new button; before, the list simply ended after twelve notes"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Cycle and foot tunnels under embankments get a roof",
+      "text": "Twenty-four underpasses where a cycle or foot path runs under a motorway, railway or main road embankment are now drawn as real covered passages. Among them are the Overschiestraat under the A10 and the railway, the Kruislaan under the Gooiseweg, the Parnassusweg and the Zuidoost paths under the dreven. You ride through them at path level instead of climbing over a bump, and the street above runs on across the roof.",
+      "where": [
+        4.8411,
+        52.3433
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-overschiestraat-covered-before.jpg",
+          "alt": "Overschiestraat running through an open slot in the A10 embankment",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-overschiestraat-covered-after.jpg",
+          "alt": "Overschiestraat entering a roofed passage with the A10 running over it",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "Road decks over the tracks no longer end in a cliff",
       "text": "Where a road bridge over the railway ends over ground the height survey could not see, the deck used to hold its full height to the very end and then drop into a jagged wall. It now holds its height only over the tracks and then ramps down. Westrandweg in Westpoort and the A10 over the IJburg tram line both read as one smooth road now. At Haarlemmer Houttuinen the railway viaduct now steps down gently to the embankment at its east end, with the arches under it unchanged.",
       "where": [
