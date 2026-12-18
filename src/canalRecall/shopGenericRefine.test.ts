@@ -23,3 +23,15 @@ test('Overture categories route through the one rule table', () => {
   assert.equal(tpl('ethiopian_restaurant'), 'eatery');
   assert.equal(tagsForOvertureCategory('information_technology_company'), null);
 });
+
+import { glassNameFor, GLASS_NAME_RATE } from './glassName.ts';
+test('glass names: deterministic, by trade, never on chains or trade-less fronts', () => {
+  const seeds = Array.from({ length: 400 }, (_, i) => `NL.IMBAG.Pand.${1000 + i}`);
+  const share = (t: string) => seeds.filter(s => glassNameFor(t, s, { word: 'DE KOFFIE' }, true)).length / seeds.length;
+  assert.ok(Math.abs(share('coffeeBar') - GLASS_NAME_RATE.coffeeBar) < 0.08, `coffeeBar ${share('coffeeBar')}`);
+  assert.ok(share('hardware') < 0.18);
+  assert.equal(share('famGoods'), 0);
+  assert.deepEqual(glassNameFor('coffeeBar', seeds[3], { word: 'X' }, true), glassNameFor('coffeeBar', seeds[3], { word: 'X' }, true));
+  assert.equal(seeds.some(s => glassNameFor('coffeeBar', s, { word: 'X', chain: true }, true)), false);
+  assert.equal(glassNameFor('coffeeBar', seeds[0], { word: 'X' }, false), null);
+});
