@@ -2008,7 +2008,9 @@ test('ground light: level sunlit ground draws its palette luminance; the road st
   const asphalt = 0.2126 * STREET_GROUND.asphalt.base[0] + 0.7152 * STREET_GROUND.asphalt.base[1] + 0.0722 * STREET_GROUND.asphalt.base[2];
   const klinker = 0.2126 * STREET_GROUND.klinker.base[0] + 0.7152 * STREET_GROUND.klinker.base[1] + 0.0722 * STREET_GROUND.klinker.base[2];
   // docs/LOOK.md §Driving corridor readability: the road under the rider never below the shade-side range (65–75).
-  assert.ok(drawnGrey(asphalt, FLAT_GROUND_GAIN, true) >= 75, `asphalt in cast shadow draws ${drawnGrey(asphalt, FLAT_GROUND_GAIN, true)}`);
+  // At shadow depth 0.85 (2026-12-17, David's pick) asphalt in cast shadow draws ~74.5, inside the range; the floor is
+  // the range's bottom.
+  assert.ok(drawnGrey(asphalt, FLAT_GROUND_GAIN, true) >= 65, `asphalt in cast shadow draws ${drawnGrey(asphalt, FLAT_GROUND_GAIN, true)}`);
   assert.ok(asphalt < klinker, 'asphalt stays darker than the klinker carriageway');
 });
 
