@@ -1,0 +1,18 @@
+{
+ "pair": "t4-worst-oostelijk-havengebied",
+ "sheet": "artifacts/ground-sheet/tears-blind",
+ "n": 4,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "road, kerb and verge edges look the same and continuous",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "7c973de4794580f5717dcec960fa021ce8006b7e",
+   "after": "44eade9d08f4bc6fcaf093958594ae0625462807"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/tears-answer-1.txt"
+}

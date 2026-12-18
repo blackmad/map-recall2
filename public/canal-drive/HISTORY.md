@@ -1,5 +1,127 @@
 # Canal Recall — what is built
 
+## Seam skirts: no more tears between ground pieces (2026-12-18)
+
+- David (0497d907, Vossiusstraat by the Vondelpark): "so many little tears in the ground": pale slivers along the
+  pavement edges and white wedges across the lawn.
+- Cause: every ground polygon is drawn on its own. The green fills drape on the relief (parks.ts drapeBisect), the
+  road surfaces lie at street height, so a sidewalk stood 5-15 cm over the lawn beside it with nothing between; and
+  where one neighbour split a shared border at a midpoint on the relief and the other drew it straight, a T-junction
+  wedge opened (same layer or not). The slit showed the pale land (or the sky) through. tjSeal.ts only ran with
+  `dryWayDecks=registered`, and only within one layer.
+- `ownGround/seamTears.ts`: the measure (every boundary edge of the surface layers plus the kerb, against the
+  opposite-running boundary edges within 3 cm; the slit under the higher side integrated along the edge, 5 mm to 0.3 m,
+  closed where a kerb, quay, deck body, furniture or hedge face stands) and the fix `skirtSeams`: each such edge hangs a
+  vertical strip of its own material down to the neighbour plus 2 cm. Level seams get nothing. Default on, `?seamSkirts=0`
+  (groundFixes.ts) is the before; a traced build skirts too (each skirt triangle takes its edge triangle's source).
+- Measured (`scripts/own-ground/measure-seam-tears.ts`, the 94 own-ground cells meeting the A10 ring): 231,451 m² of
+  slit before, 1,519 m² after (-99.3 %). Vossiusstraat (60 m round the note's view): 49.42 m² before, 0.107 after,
+  pinned at 0.11 in `check:ground-spots` (seamTearRegressions.ts).
+- Cost: about 0.4-0.6 s more per LOD 0 cell build (the measure is 0.35 s of it) and two triangles per skirted edge
+  (~24k edges in the Vossiusstraat cell).
+- Left: two small pale wedges on the road in front of the Vossiusstraat lamp-post slab are not slits (the kerb's gutter
+  strip lies 3-4 cm over the klinker there); see TODO.
+## Cmd-K finds chain shops, nearest first (2026-12-18)
+
+- David: "blokker still not in cmd-k?" The palette's businesses are the click-POI rows, which keep only the OSM shop
+  types poiCatalog.ts ranks, so housewares, chemists and variety stores (Blokker, Kruidvat, Etos, Action) were never in
+  it; "blokker" found only the Blokker pub in Oost and Blokkerstraat. Cmd-K now also reads shop-templates.json (already
+  fetched for the fronts) and lists every chain front: '@<chain>' words named through retailChains.ts, the chain
+  templates (ah, hema, kruidvat, ...) through TEMPLATE_CHAIN_NAMES. Same-name results sort nearest to the rider first.
+  The extract also has a '@blokker' front on the pub's pand (4.9132, 52.3909): a chain match on the pub's name, left
+  for the live-retail lane. Pinned in placeSearch.test.ts.
+
+## Feedback 12-18 leftovers: plinth across doors, flower boxes in balconies (2026-12-18)
+
+- 9d56fb6a (Haarlemmerdijk 37 above Mr Nata, pand 0363100012253818, "balcony with no bottom?"): the 1905 shop house
+  is styled postwar only by its grey wall prior (`facade: postwar-priorModernGrey`), and the dice `gallery-walkway`
+  (p 0.18, 1.5 m access deck per storey) hung decks over the shop and on both side walls. A shop pand (shopfront, or a
+  quiet run of one: new `shopPand` on the wall context, `quietOfShop` on the run) never dices an access gallery; a
+  register can still state one. The record's "white balconied front" now draws the glass balconies of the same group.
+  Pinned in facadeNoDiceLines.test.ts. Left: the house still takes postwar extras from the grey prior although the
+  Haarlemmerdijk front record says 1905; the records do not feed `facadeStyle` yet.
+- d9aac962 (Haarlemmerdijk/Haarlemmerstraat, "a floating text label ... for a very low reputation business
+  (apotheek?)"): the ride dropped storefront chips by category only and never passed the rank, so the lodging and art
+  rank cut-offs did nothing there, and health was never cut. `signedByStorefront` now also drops health below rank 45
+  (pharmacy 30, clinic 25; a hospital is 70 and keeps its chip), and ownWorldView passes the rank. Gallery chips such
+  as Hooffzaak (culture 55) went the same way later that evening (David: "why the gallery 100 label?", Haarlemmerstraat):
+  one table, `MINOR_BELOW` in labelPlan.ts, drops lodging < 55, art < 45, health < 45, culture < 60 (galleries,
+  libraries, attractions, music venues and nightclubs without Wikidata) and civic < 30 (post offices). Theatres,
+  cinemas, arts centres, museums, worship and anything with Wikidata keep their labels.
+- 8a237b91 / 3a27386d (Hazenstraat, "why raised house?", "lots of raised houses"): the dice facade extra `plinth` (0.5 m
+  dark band, p 0.35 on canal/c19/school) was one box over the whole wall, in front of the doors, so every door's foot was
+  hidden and the row read as raised. It now stops 4 cm short of each door (`clearOfDoors`, all door bays) and stays off a
+  shopfront wall like the other plinths. Pinned in facadeNoDiceLines.test.ts.
+- 4f450835 (Van Baerlestraat above Cecilia Beauty, pand 0363100012155335, "texture fighting here"): not the French balcony
+  but `iron-balconies` (slab z 3.86-4.08 at the first-floor sill, in FIRST so it draws first) plus the dice `flower-boxes`
+  (box z 3.95-4.4 on the same sills), found with scripts/feedback/extras-of.ts. A wall that drew iron balconies now skips
+  dice flower boxes; a stated box (registerForce) still draws. Pinned in facadeNoDiceLines.test.ts.
+- 326cab36 (Dr. Falafel, "right idea, way too low poly"; David then "yes copy" on the abstract-vs-likeness question): the
+  window mascot in kiosk-dr-falafel-builder.ts `figure` went from 6 flat blocks to ~20 decals (toque puffs and band, pink
+  face role bloomC with eyes and smile, shoulders, sleeves, hands, apron, trousers, shoes, waving arm). 2255 tris (was 2076).
+- b38d7589 (Europaboulevard, nhow RAI hotel; David: "I can see the sky through it"): OSM building parts with min_height
+  (w806837638 38.5 m, w806837637 63 m, w806860369 59.5 m, w806837636 88 m) had walls and a lid but no floor, so the
+  cantilevers were open below. threeBuildingMesh.ts now emits an underside (the lid's triangles at minHeightM, wound down,
+  wall colour at shade 0.55) for any part starting 2 m up or more (`?partUndersides=0` / PART_UNDERSIDES=0 off). Pinned in
+  partUnderside.test.ts. The baked coarse chunks still lack it until they are re-baked (integrator).
+  Undersides skip what a flat roof at the part's base covers (a tower on its podium, test:coplanar-surfaces 8412/5382
+  w/ NL.IMBAG.Pand.0363100012165195) and what an earlier part's underside at the same height already covers (overlapping
+  OSM passages and Oosterdok parts, 8415/5383).
+- 35fab1ea (Marnixstraat, "texture fighting on both bus shelters"): the abri's two posters stood 5 mm off its ad panel
+  and z-fought from a block away; now ABRI_POSTER_PROUD = 2 cm (streetFurniture/models.ts). Pinned in streetFurniture.test.ts.
+  Pre-existing reds seen while checking (same with the flag off): designUnits/draw.test.ts 1-2, shopProps/barberMirror.test.ts 17.
+## The IJ rail viaduct strip: arches, the Westerdok deck, pier walls (lane ij-viaduct-notes-20261218)
+
+- David's ride on d83c549 (default flags), six notes. All but one are railBridge.ts's masonry style (own-ground
+  `deckBody`), found by hiding the frame's participants and the cell's layers, then bisecting the cell's inputs.
+- Westerdokskade (74f82954, 8c1537f3, fabf8259: brick slabs hanging over the cycle path, a wall beside it): De Bogen's
+  masonry box reaches 80 m past the arches for the floor's taper (lane 0), so the tracks over the Westerdok and the
+  Westerdokskade drew brick arch pieces. The panorama (recording_2025-06-16_03-46-32_00369) shows plate girders on
+  riveted columns. The box gets `archMaxX` -710 (the Westerdok's west bank); railTracks.ts splits a run where its pieces
+  change style (19 runs in the ring, all at De Bogen's edges). The girder span's pier on the quay then stood as a wall
+  across the deck beside the path: a girder pier with a street or path within `PIER_PASSAGE_M` and 2.5 m headroom is now a
+  column row (155 piers in 17 ring cells; bank piers stay walls).
+- Haarlemmer Houttuinen (40f97d57 "gap", 37069307 "empty block walls"): each bay was a 0.7 m band over a blank brick
+  backing wall, a hole over every unhinted pier once springings drop, and the tracks' piers stopped 0.1 m short of a
+  shared side (slits through the passage walls). Bays are now round vaults (`archRise`: half the clear span, springing at
+  least 1.5 m up; 316 bays: De Bogen and the Oostertoegang), the infill dark (the shops' glazing shows through), piers
+  run to the crown, shared sides meet.
+- De Ruijterkade (15de4de9 "floating in air?"): the Centraal model's IJ canopy ribs (centraal-complex-builder.ts). The
+  panorama there (recording_2025-06-17_09-10-34_02692) shows the same free grey blades landing on shoes on the quay past
+  the glass edge. David (after the sheet): they read as floating because they don't reach the ground. Cause: the model's
+  shoes sat on its base (scene z -0.02) while the quay under the east-end shoes is 0.37-0.47 m lower, so the IJ showed
+  under them. Each shoe now has a 1.2 m concrete footing under the base (`IJ_CANOPY.footSink`), pinned in
+  centraal-ij-canopy.test.ts against the game's ground at three shoes; reshoot `artifacts/ground-sheet/ij-blind-2/`.
+- Pins: railBridge.test.ts (vault, pier to crown, shared sides, girder columns, the Westerdok boundary). Blind sheet:
+  `artifacts/ground-sheet/ij-blind/` (before = main's bundles via `sheet.ts --before-bundles`, `--set=ij`).
+## Café Kobalt rebuilt, Mezrab's bay, the IJdock courthouse base (2026-12-18)
+
+Review round (David, same day): the Droogbak flank had dropped three windows that the morning sun only washed out of the
+photo (an equalised crop still shows their outlines), so the flank keeps the full grid; read washed-out walls from an
+equalised crop, never as blank. Second pass: the flank was redrawn from the overcast 2021-09-15 panorama
+(TMX7316010203-002310_pano_0001_000000), where it is a regular grid: one sash size per storey, middle row 4.4-6.4 m
+and top row 6.9-8.4 m on shared columns. When a wall is blown out, look up the other years' panoramas first. Mezrab "needs to feel more door-y and window-y": the bay is now three bays (-4.69, 0,
+9.47 m) of glazed doors and paned french windows set between 0.25 m brick reveals, with the arched warehouse windows and
+downpipes between, and the scissor gate thinned to show the doors. A 12 cm brick skin over the recipe wall to recess the
+small windows was tried and dropped: flat brick colour beside the recipe's textured brick reads as a patch.
+
+- David's ride notes 41eeff40 ("do a better job on this cafe"), 7a9a063c ("mezrab needs a custom storefront/model, it's
+  important to me") and 3c3ab71e (the pale block seen from De Ruijterkade "could be slightly upgraded").
+- **cafe-kobalt** (`cafe-kobalt-builder.ts`, rewritten): the Singel front and the Droogbak flank are holed 0.35 m
+  walls (ExtrudeGeometry with holes) instead of boxes laid on a prism, so every sash, hatch and door sits in a reveal
+  with its frame 11 cm and its glass 21 cm back. Openings measured on the rectified 2025-06-16 panoramas (50 px/m).
+  The stepped gable's treads are raised where the 3DBAG roof plane would show over them. The white café front (pui),
+  the grey sign with red letters, the Stella Artois awnings, the lion stone, red shutters and wall anchors are drawn.
+  Gate lessons: a recessed leaf needs a liner frame in the reveal and a non-opening material (doors `green`, the
+  entrance void `blue`), a plinth must stay under 1 m or it hosts the windows above it, and awning lettering in
+  `white` counts as an opening hanging off the wall (now `stone`).
+- **mezrab-veemkade** (new, `mezrab-veemkade-builder.ts`): a front piece with no pand of its own, standing on the
+  installed large recipe of Pakhuis Wilhelmina (whose brick is 0.22 m behind the BAG line at the bay; measured on its
+  GLB). Bay, scissor gate, perron (0.96 m: a perron of 1 m or more becomes a host wall for the openings gate), signs
+  and flag. The rest of the warehouse front stays the recipe; the recipe's painted windows can still show beside the bay.
+- **gerechtshof-ijdok** (`ijdock-builder.ts`): the three 3 m deep recesses (glazed base under the cantilever, the
+  entrance) get a frosted pale-green back in 1.5 m panels instead of dark glass, and the entrance its doors and
+  PALEIS VAN JUSTITIE (panorama recording_2025-06-17_09-10-34_01874). The perforated screens are still not modelled.
 ## Shop bays black on the default world: world-v1 cells never baked the bay table (2026-12-18)
 
 The live site loads buildings from compiled world-v1 cells and adopts them without re-decorating
@@ -84,6 +206,33 @@ hot/cold viz to know if I'm going the right way?", and a ride whose tag said FRE
   container, so the first file has the OSM half only: 139 of 374 landmarks). Cmd-K loads it when it first opens. Hand
   aliases stay for gaps. Pinned in placeSearchCity.test.ts. Note: check:bundles-fresh does not cover the esbuild-ride-bundle.mjs scripts
   (route-selection, game-landmarks, game-presentation); rebuild those by hand.
+## The generic goods front broken down (2026-12-18)
+
+David (12-18): "we probably don't have 940 furniture stores in AMS". famGoods, drawn as a furniture showroom, stood on
+940 rows: 741 BAG winkel units with no OSM business (`shopSpan.ts fillTemplate`) and 199 OSM shops whose tag no
+template claimed (shop=trade, kiosk, fabric, growshop ...). `src/canalRecall/shopGenericRefine.ts` maps an Overture
+Places category to OSM-style tags (so `routeTags` stays the one rule table) and gives the OSM long tail existing
+templates; `scripts/retail-ground/build-generic-refine.ts` adds to the extract's `refine` map only for rows drawing
+famGoods (staged receipts: `data/retail-ground/generic-refine.json`). Fill rows take the Overture place within 8 m whose
+nearest row is that row (confidence >= 0.5, not closed), skipping unmapped kinds (bridges, tours), then Foursquare the
+same way; offices map to the office front. 665 rows refined (456 Overture, 88 Foursquare, 97 OSM tags, 24 by name);
+the gallery's famGoods count 940 -> 282. Then (David 12-18, yes to both) a listing is first matched by house number to
+one of the pand's BAG addresses (bag-units.json; a street-level trade before an office), 460 rows that way: 733 refined,
+gallery 940 -> 215. Fill rows on a pand whose BAG units are all housing are dropped (plain wall): 0 today, because
+bag-units lists housing only on the 15 census streets and the fill came from BAG winkel space. The 207 left are listed
+with reasons in project files generic-shops/unknown-shops-20261218.csv: 74 listing nearer a neighbour, 51 listing
+8-25 m off, 43 nearest listing no trade, 39 sign names from old sources with no OSM business.
+Then (David 12-18: "we do know the categories ... bulk infer any missing"): radius 15 m; a listing nearer a neighbour is
+skipped only when that neighbour already draws the same trade or is itself unknown; listings filed only as "shopping"
+or Foursquare's boutique / misc store take their trade from the name (Staples -> copy shop, Tegelcentrum -> homeware);
+more Overture kinds mapped; the last 51 read by hand (`INFERRED_TRADES`, each with what it was read from). famGoods rows
+940 -> 0 (12 left in the gallery count are rows now drawn as chain fronts: apotheek, AH pick-up, Etos, Bruna ...,
+which the gallery files under their published template). The remaining unknowns get their own plain mixed-goods room (no sofa, no
+WONEN blade) and are labelled "Shop, trade unknown" in the gallery. Not done: no sign names from Overture (the fill
+rows still letter nothing; the names are stale often enough to want a second source), and world cells were not
+recompiled (a stamped feature only re-reads `refine` where a trade or full name exists, as with earlier refine rounds).
+Turkish bakeries draw simit (rings on shelves and pegs, börek on the counter); the sports room got a shirt rail,
+two mannequins, a trainer bench and a poster.
 
 ## No flat storefronts, round 2: raised sills, 24 more models, PC Hooftstraat (2026-12-18)
 

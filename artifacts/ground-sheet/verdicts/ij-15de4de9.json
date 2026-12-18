@@ -1,0 +1,23 @@
+{
+ "pair": "ij-15de4de9",
+ "sheet": "artifacts/ground-sheet/ij-blind-2",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "pane 1 ribs land on grey footings on the paving; pane 2 ribs end at the waterline with no footings and look like they float",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "2e66cea5a7769d476c57d8c194a1065a8dc25137",
+   "after": "d72f5148f84f16a4b9bedab0fe056a0f01a888d9"
+  },
+  {
+   "row": "desktop-air",
+   "before": "8183751c2cc36cd2140b76b1e54dac3fff14dacc",
+   "after": "954b042481507685711cbe43e47196487687aded"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/ij2-answer.txt"
+}

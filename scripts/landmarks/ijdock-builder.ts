@@ -205,6 +205,45 @@ function courtGeneric(len: number, low: number, top: number, seed: number): Win[
   return out;
 }
 
+/**
+ * The recessed glazed bases and the entrance recess (feedback 3c3ab71e, 2026-12-18; panorama recording_2025-06-17_09-10-34_01874):
+ * pale green frosted glass in 1.5 m panels on point fixings, not a dark hole. The entrance's back carries PALEIS VAN JUSTITIE
+ * in dark capitals over its glass doors.
+ */
+const FROSTED: Col = 'green';
+function frostedBack(s: Soup, F: Frame, w: Win, back: number, entrance: boolean) {
+  const o = back + 0.06, bar = 0.035;
+  for (let t = w.t0 + 1.5; t < w.t1 - 0.3; t += 1.5) s.rect('frame', F, 0, t - bar / 2, t + bar / 2, w.y0, w.y1, o);
+  for (let y = w.y0 + 1.6; y < w.y1 - 0.3; y += 1.6) s.rect('frame', F, 0, w.t0, w.t1, y - bar / 2, y + bar / 2, o);
+  if (!entrance) return;
+  const doors = {t0: w.t0 + 4.2, t1: w.t0 + 7.4};
+  s.rect('glass', F, 0, doors.t0, doors.t1, w.y0, w.y0 + 2.5, o + 0.06);
+  for (const t of [doors.t0, (doors.t0 + doors.t1) / 2, doors.t1]) s.rect('frame', F, 0, t - 0.05, t + 0.05, w.y0, w.y0 + 2.5, o + 0.12);
+  s.rect('frame', F, 0, doors.t0 - 0.05, doors.t1 + 0.05, w.y0 + 2.45, w.y0 + 2.55, o + 0.12);
+  strokeText(s, F, 'PALEIS VAN JUSTITIE', w.t0 + 6.6, w.y0 + 3.2, o + 0.06, 0.5);
+}
+const GLYPHS: Record<string, number[][][]> = {
+  P: [[[0, 0], [0, 1], [.8, 1], [1, .85], [1, .65], [.8, .5], [0, .5]]], A: [[[0, 0], [.5, 1], [1, 0]], [[.23, .45], [.77, .45]]],
+  L: [[[0, 1], [0, 0], [1, 0]]], E: [[[1, 0], [0, 0], [0, 1], [1, 1]], [[0, .53], [.75, .53]]], I: [[[.5, 0], [.5, 1]]],
+  S: [[[1, .9], [.8, 1], [.2, 1], [0, .85], [0, .6], [.2, .5], [.8, .5], [1, .4], [1, .15], [.8, 0], [.2, 0], [0, .1]]],
+  V: [[[0, 1], [.5, 0], [1, 1]]], N: [[[0, 0], [0, 1], [1, 0], [1, 1]]], J: [[[1, 1], [1, .2], [.8, 0], [.2, 0], [0, .2]]],
+  U: [[[0, 1], [0, .2], [.2, 0], [.8, 0], [1, .2], [1, 1]]], T: [[[0, 1], [1, 1]], [[.5, 1], [.5, 0]]],
+};
+/** Thin stroke capitals on a face frame, centred on t, `o` off the wall plane; in slate (applied lettering, not an opening). */
+function strokeText(s: Soup, F: Frame, text: string, tc: number, y: number, o: number, size: number) {
+  const adv = size * 1.2, sp = size * 0.7, w = [...text].reduce((a, ch) => a + (ch === ' ' ? sp : adv), 0) - size * .4, th = size * 0.09;
+  let t = tc - w / 2;
+  for (const ch of text) {
+    if (ch === ' ') { t += sp; continue; }
+    for (const line of GLYPHS[ch] ?? []) for (let i = 0; i < line.length - 1; i++) {
+      const a = [t + line[i][0] * size * .8, y + line[i][1] * size], b = [t + line[i + 1][0] * size * .8, y + line[i + 1][1] * size];
+      const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L * th / 2, ny = dx / L * th / 2;
+      s.local('slate', F, 0, [[[a[0] - nx, a[1] - ny, o], [b[0] - nx, b[1] - ny, o], [b[0] + nx, b[1] + ny, o]], [[a[0] - nx, a[1] - ny, o], [b[0] + nx, b[1] + ny, o], [a[0] + nx, a[1] + ny, o]]]);
+    }
+    t += adv;
+  }
+}
+
 export function buildGerechtshofIjdok(_w: number, _d: number, b: BuildingTools) {
   const s = new Soup();
   let surfaces: Surf[] = COURT.surfaces;
@@ -233,12 +272,12 @@ export function buildGerechtshofIjdok(_w: number, _d: number, b: BuildingTools) 
       // e16, the cantilevered glass box, is collinear with e0 (its walls merged into e0's): storey-high glass from 24.2 m
       const e16 = ringFrame(COURT.facadeRing, 16), dt = (e16.f.origin[0] - f.F.origin[0]) * f.F.tangent[0] + (e16.f.origin[1] - f.F.origin[1]) * f.F.tangent[1];
       wins.push(...curtain(dt + 0.3, dt + e16.len - 0.3, 24.2, f.top, 3.3));
-      wins.push({t0: dt + 0.3, t1: dt + e16.len - 0.3, y0: 0.15, y1: 8.0, depth: 3.0});              // and the glazed base under its soffit
+      wins.push({t0: dt + 0.3, t1: dt + e16.len - 0.3, y0: 0.15, y1: 8.0, depth: 3.0, back: FROSTED});  // and the glazed base under its soffit
     }
-    if (f.edge === 15) wins.push({t0: 0.3, t1: f.len - 0.3, y0: 0.15, y1: 12.3, depth: 3.0});        // the glazed base under the cantilevered box
-    if (f.edge === 14) wins.push({t0: 56.6, t1: 77.2, y0: 0.15, y1: 8.4, depth: 3.0});                // the entrance recess under the cantilever
+    if (f.edge === 15) wins.push({t0: 0.3, t1: f.len - 0.3, y0: 0.15, y1: 12.3, depth: 3.0, back: FROSTED});  // the glazed base under the cantilevered box
+    if (f.edge === 14) wins.push({t0: 56.6, t1: 77.2, y0: 0.15, y1: 8.4, depth: 3.0, back: FROSTED});  // the entrance recess under the cantilever
     if (courtyard(f)) for (const x of surfaces) if (x.type === 'WallSurface' && onPlane(x, f.F)) brown.add(x);
-    const r = cut(s, surfaces, f.F, wins, col);
+    const r = cut(s, surfaces, f.F, wins, col, (k, tris) => { if (wins[k].back === FROSTED) frostedBack(s, f.F, wins[k], tris[0][0][2], f.edge === 14); });
     surfaces = r.rest; dropped += r.dropped;
     if (process.env.IJDOCK_DEBUG) console.log('face', f.edge, f.len.toFixed(1), f.low.toFixed(1), f.top.toFixed(1), 'wins', wins.length, 'dropped', r.dropped, f.edge === 14 ? JSON.stringify(r.missed) : '');
   }

@@ -100,6 +100,27 @@ function walkOn(line: V[], i: number, p: V, m: number): V {
   return cur;
 }
 
+let deckRings: V[][] | undefined;
+/** Every reviewed record's deck rings (data/crossings/runtime.json), in the local frame. */
+function allDeckRings(): V[][] {
+  return (deckRings ??= (JSON.parse(readFileSync('data/crossings/runtime.json', 'utf8')) as { records: { reviewed?: boolean; plan: { decks: { ring: LngLat[] }[] } }[] }).records
+    .filter(r => r.reviewed).flatMap(r => r.plan.decks.map(d => d.ring.map(loc))));
+}
+/** The most an under pose walks back past STAND_M to stand clear of every deck, metres. */
+export const STAND_MAX_M = 80;
+/**
+ * The rider's standing point STAND_M back from the entry; an under pose that would stand under another record's deck
+ * walks on back (8 m steps, at most STAND_MAX_M) until no deck is over it: the game's riding surface there is the deck
+ * (surface.height), so the rider spawned on top or under at random (blind v3, place 15 Vlaardingenlaan: the A10
+ * slip's deck over the stand at 32 m).
+ */
+function standClear(line: V[], i: number, p: V, via: string): V {
+  let stand = walkBack(line, i, p, STAND_M);
+  if (via !== 'under') return stand;
+  for (let m = STAND_M + 8; m <= STAND_MAX_M && allDeckRings().some(r => insideRing(r, stand)); m += 8) stand = walkBack(line, i, p, m);
+  return stand;
+}
+
 /**
  * The best approach along `ways` into `rings`: each way in both directions, the entry nearest the rings' centre wins
  * (rideable ways first). The rider stands STAND_M back from the entry and looks at the point 10 m inside.
@@ -111,7 +132,7 @@ function approach(ways: Way[], rings: V[][], centre: V, via: string): RiderPose 
     for (const line of [g, [...g].reverse()]) {
       const e = entry(line, rings);
       if (!e) continue;
-      const stand = walkBack(line, e.i, e.p, STAND_M), look = walkOn(line, e.i, e.p, 10);
+      const stand = standClear(line, e.i, e.p, via), look = walkOn(line, e.i, e.p, 10);
       // Streets and cycleways first: a footway's furniture (ad columns, shelters) stands in front of the rider.
       const score = segDist(centre, e.p, look) + (RIDEABLE.has(w.tags.highway) ? 0 : 40) + (FOOT.has(w.tags.highway) ? 25 : 0) + (w.tags.highway === 'steps' ? 30 : 0);
       if (!best || score < best.score) best = { score, pose: { at: ll(stand), heading: Math.round(bearing(stand, look)), via: `${via} ${w.tags.highway} ${w.tags.name ?? ''} w${w.id}`.replace(/\s+/g, ' ').trim() } };

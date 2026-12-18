@@ -330,8 +330,8 @@
   "noCell": 0,
   "geometryChangedByDecorator": 0,
   "styledChanged": 350145,
-  "pipelineMs": 23713,
-  "roofMs": 23,
+  "pipelineMs": 27177,
+  "roofMs": 35,
   "hiddenIds": 6357,
   "hiddenPlaced": 6181,
   "against": {
@@ -364,30 +364,30 @@
   },
   "strings": {
     "file": "strings.bin",
-    "count": 4632,
-    "hash": 3333325584,
-    "gzBytes": 24997,
-    "sha256": "2dbc9aeac5e6939d12d57c3b8538b313996a9bdb520f2d1fee0530bbe696f85a"
+    "count": 4640,
+    "hash": 2483688955,
+    "gzBytes": 25047,
+    "sha256": "ac6387513def58025a8dd8e3709873c2db74b722cf9b3f76afb679838b49e420"
   },
   "bytes": {
-    "writtenRaw": 23600743,
-    "writtenGz": 10987015,
-    "maxCellGz": 194961,
-    "allCellsGz": 10987015,
-    "stringsGz": 24997,
-    "cityTotalGz": 11012012,
+    "writtenRaw": 23601869,
+    "writtenGz": 10988003,
+    "maxCellGz": 195097,
+    "allCellsGz": 10988003,
+    "stringsGz": 25047,
+    "cityTotalGz": 11013050,
     "perStream": {
       "STRS": {
-        "raw": 1194915,
-        "gz": 552003
+        "raw": 1194961,
+        "gz": 552044
       },
       "FOOT": {
         "raw": 10914442,
-        "gz": 5703045
+        "gz": 5703030
       },
       "STYL": {
-        "raw": 9864075,
-        "gz": 3921911
+        "raw": 9865155,
+        "gz": 3923139
       },
       "ROOF": {
         "raw": 604,
@@ -395,19 +395,19 @@
       },
       "GRP": {
         "raw": 1559524,
-        "gz": 615101
+        "gz": 615104
       },
       "HIDE": {
         "raw": 37754,
-        "gz": 28374
+        "gz": 28364
       },
       "SHEL": {
-        "raw": 293832405,
-        "gz": 92726446
+        "raw": 294451549,
+        "gz": 92957044
       },
       "SHL1": {
         "raw": 6618977,
-        "gz": 4608068
+        "gz": 4609135
       }
     }
   },
@@ -416,16 +416,16 @@
     "cells": 604,
     "beyondReach": 40,
     "reachKm": 5,
-    "coarseTriangles": 12730594,
+    "coarseTriangles": 12755531,
     "farPrisms": 270995,
-    "bakeMs": 4680,
-    "farMs": 26506,
+    "bakeMs": 8493,
+    "farMs": 31716,
     "shelGzMedian": 47207,
-    "shelGzMax": 2699012,
-    "shelGzTotal": 92736022,
+    "shelGzMax": 2698635,
+    "shelGzTotal": 92966547,
     "farGzMedian": 2141,
     "farGzMax": 70682,
-    "farGzTotal": 4616815
+    "farGzTotal": 4617866
   },
-  "ms": 657584
+  "ms": 836098
 }

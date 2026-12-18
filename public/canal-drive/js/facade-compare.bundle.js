@@ -17525,6 +17525,14 @@ ${HIGHLIGHT_GLSL}`
       s.box(c.f, w.x - hw + 0.02, w.x + hw - 0.02, 0.05, 0.32, z, z + 0.2, pickOf2(FLOWERS, r + i * 0.17));
     }
   }
+  function clearOfDoors(c, a0, a1, margin = 0.04) {
+    let out = [[a0, a1]];
+    for (const d of doorSpans(c)) {
+      const l = d.x - d.hw - margin, r = d.x + d.hw + margin;
+      out = out.flatMap(([u, v]) => r <= u || l >= v ? [[u, v]] : [...l > u + 0.05 ? [[u, l]] : [], ...r < v - 0.05 ? [[r, v]] : []]);
+    }
+    return out;
+  }
   var doorX = (c) => c.layout.doorBays.length ? (c.layout.gridStartM ?? 0) + (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null;
   var storeyZ2 = (c, s) => c.base + c.layout.groundM + s * c.layout.storeyM;
   function doorHeadZ(c, thick) {
@@ -17801,7 +17809,11 @@ ${HIGHLIGHT_GLSL}`
     { id: "balcony-slabs", styles: ["postwar"], p: 0.5, street: true, group: "balcony", build: (c, s) => {
       openBalconyStack(c, s, 1.1);
     } },
+    // Not over a shop (note 9d56fb6a, Haarlemmerdijk 37 above Mr Nata, "balcony with no bottom?"): an access gallery belongs
+    // to a flat block, and a shop building only reads as postwar from its grey wall prior, so the dice hung 1.5 m decks on
+    // every wall of a 1905 shop house. A register that states one still draws it.
     { id: "gallery-walkway", styles: ["postwar"], p: 0.18, group: "balcony", build: (c, s) => {
+      if ((c.shopfront || c.shopPand) && !c.registerForce?.includes("gallery-walkway")) return;
       for (let k = 0; k < Math.min(8, c.layout.storeys); k++) {
         const z = storeyZ2(c, k) + 0.02;
         s.box(c.f, 0, c.f.len, 0, 1.5, z, z + 0.18, CONCRETE, true);
@@ -17840,8 +17852,11 @@ ${HIGHLIGHT_GLSL}`
       const x = c.f.len - 2;
       s.box(c.f, x - 1.25, x + 1.25, 0, 0.04, c.base, c.base + 2.3, "#9aa0a6");
     } },
+    // Feedback 8a237b91 / 3a27386d (Hazenstraat, "why raised house?"): the band ran across the doors and hid their feet, so
+    // every door seemed to start half a metre up. It stops short of each door (and stays off a shopfront, like the others).
     { id: "plinth", group: "plinth", styles: ["canal", "c19", "school"], p: 0.35, build: (c, s) => {
-      if (c.groundLevel) s.box(c.f, 0, c.f.len, 0, 0.06, c.base, c.base + 0.5, "#3a3530");
+      if (!c.groundLevel || c.shopfront) return;
+      for (const [a0, a1] of clearOfDoors(c, 0, c.f.len)) s.box(c.f, a0, a1, 0, 0.06, c.base, c.base + 0.5, "#3a3530");
     } },
     // --- Street life ------------------------------------------------------------------
     // Parked bikes and racks were removed 2026-10-03: drawn per facade they stood out from the

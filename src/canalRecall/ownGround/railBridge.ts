@@ -63,7 +63,7 @@ export interface RailBridgeInput {
   style?: RailBridgeStyle;
 }
 
-export interface RailBridgeStats { runs: number; piers: number; girderMetres: number; viaductMetres: number; railingMetres: number; triangles: number }
+export interface RailBridgeStats { runs: number; piers: number; girderMetres: number; viaductMetres: number; railingMetres: number; triangles: number; /** Girder-span piers drawn as columns for the headroom under them (PIER_WALL_UNDER_M). */ pierColumns: number; /** Masonry arch openings (vaults) drawn. */ arches: number }
 
 /** Greatest distance between piers, metres: concrete viaduct (column rows), masonry brick arches, and girder spans. */
 export const RAIL_PIER_SPAN_M = { viaduct: 14, masonry: 7.2, girder: 30 } as const;
@@ -71,6 +71,15 @@ export const RAIL_PIER_SPAN_M = { viaduct: 14, masonry: 7.2, girder: 30 } as con
 export const MIN_CLEAR_M = 1.2;
 /** Pier footprint along the track (half), and the margin round it that must be clear land, metres. */
 export const PIER = { halfLen: 0.45, masonryHalfLen: 0.62, margin: 0.6, column: 0.35, columnStep: 4.2, crosshead: 0.7, archDrop: 0.70, impostH: 0.25, retailGapOutM: 0.40 } as const;
+/**
+ * A girder span's pier is a wall across the deck (a bank pier) unless a street or path passes under the deck beside it
+ * (within PIER_PASSAGE_M along the track) with this much headroom (metres, ground to soffit; check:viaducts'
+ * clearance): there it is a row of columns under a crosshead, as on the viaducts. Lane ij-viaduct-notes-20261218: the
+ * steel deck over the Westerdokskade stands on riveted columns either side of the cycle path (panorama
+ * recording_2025-06-16_03-46-32_00369), and its pier wall stood as a blank wall beside the path.
+ */
+export const PIER_WALL_UNDER_M = 2.5;
+export const PIER_PASSAGE_M = 3;
 /** Through plate girder: its top over the slab top, its bottom under the soffit, its half thickness, metres. */
 export const GIRDER = { rise: 1.25, drop: 0.45, half: 0.22 } as const;
 /** Edge railing: height over the slab top, rail and post half sections, post step, metres. */
@@ -84,7 +93,22 @@ export const RAIL_BRIDGE_COLOURS = {
   brick: [0.46, 0.25, 0.20] as RGB,
   archTrim: [0.68, 0.65, 0.59] as RGB,
   archShadow: [0.22, 0.17, 0.16] as RGB,
+  /** The arch's infill seen through its opening (the shops' glazed fronts and lunettes in De Bogen's bays). */
+  archInfill: [0.16, 0.18, 0.19] as RGB,
 };
+
+/**
+ * A masonry arch's vault (lane ij-viaduct-notes-20261218, David's ride: "empty block walls", arches drawn as a 0.7 m
+ * band under the deck over blank brick). De Bogen's bays are round arches about 5 m wide springing near 2.5 m
+ * (panorama recording_2025-07-03_04-36-25_01782): the rise is half the clear span, the springing at least
+ * ARCH_SPRING_MIN_M over the ground, the crown ARCH_CROWN_M under the soffit.
+ */
+export const ARCH_SPRING_MIN_M = 1.5;
+export const ARCH_CROWN_M = 0.15;
+/** The vault's rise (metres) for a clear span under a crown at `crown` over ground `ground`: never under the old 0.7 m band. */
+export function archRise(clear: number, crown: number, ground: number): number {
+  return Math.max(PIER.archDrop, Math.min(clear / 2, crown - (ground + ARCH_SPRING_MIN_M)));
+}
 
 const lerp = (a: number, b: number, f: number) => a + (b - a) * f;
 
@@ -143,7 +167,17 @@ export function placePiers(sites: readonly { s: number }[], start: number, end: 
  * holds only this far inside the box's east edge (maxX) and drops at the heavy-rail grade toward it, where the tracks
  * leave the viaduct onto an embankment lower than the floor.
  */
-export interface MasonryViaductBox { id: string; label: string; minX: number; maxX: number; minY: number; maxY: number; eastTaperM?: number }
+export interface MasonryViaductBox {
+  id: string; label: string; minX: number; maxX: number; minY: number; maxY: number; eastTaperM?: number;
+  /**
+   * The brick arches end here (local x; default maxX): east of it the box holds only the floor's taper and the deck is
+   * drawn as the city's other rail decks (railTracks.ts splits a run where its pieces change style). Lane
+   * ij-viaduct-notes-20261218: De Bogen's box reached 80 m past the arches, over the Westerdok and the Westerdokskade,
+   * where the tracks run on steel plate girders and riveted steel columns (panorama recording_2025-06-16_03-46-32_00369),
+   * and drew brick arch pieces hanging over the cycle path, a wall beside it and arches over the water.
+   */
+  archMaxX?: number;
+}
 
 /** Evidenced 19th-century brick-arch railway viaduct corridors (local metres). */
 export const MASONRY_VIADUCT_BOXES: readonly MasonryViaductBox[] = [
@@ -152,7 +186,9 @@ export const MASONRY_VIADUCT_BOXES: readonly MasonryViaductBox[] = [
   // measured embankment (ballast 4.84, AHN relief 4.15 at 4.8907, 52.3822), 1.7 m under the 6.5 m floor; the floor
   // holds from 57 m inside the edge and drops at the heavy-rail grade to the embankment's level at the edge. Every
   // DE_BOGEN_PIER_HINTS bay (x <= -753.7) keeps the full floor.
-  { id: 'haarlemmer-houttuinen-bogen', label: 'Haarlemmer Houttuinen brick-arch rail viaduct (De Bogen)', minX: -1088, maxX: -630, minY: 1300, maxY: 1747, eastTaperM: 80 },
+  { id: 'haarlemmer-houttuinen-bogen', label: 'Haarlemmer Houttuinen brick-arch rail viaduct (De Bogen)', minX: -1088, maxX: -630, minY: 1300, maxY: 1747, eastTaperM: 80,
+    // The Westerdok's west bank under the tracks (the water mask, x -710 at 4.88955, 52.38289): the arches end there.
+    archMaxX: -710 },
   // Oostertoegang historic brick-arch rail viaduct east of Centraal (4.9015..4.9065, 52.3770..52.3792).
   { id: 'oostertoegang-viaduct', label: 'Oostertoegang brick-arch rail viaduct', minX: 102, maxX: 442, minY: 774, maxY: 1017 },
 ];
@@ -202,7 +238,7 @@ function placeMasonryPiers(sites: readonly { s: number }[], st: readonly RailDec
 }
 
 export function isMasonryViaduct(x: number, y: number): boolean {
-  return MASONRY_VIADUCT_BOXES.some(b => x >= b.minX && x <= b.maxX && y >= b.minY && y <= b.maxY);
+  return MASONRY_VIADUCT_BOXES.some(b => x >= b.minX && x <= Math.min(b.maxX, b.archMaxX ?? b.maxX) && y >= b.minY && y <= b.maxY);
 }
 
 /**
@@ -220,7 +256,7 @@ export function masonryViaductFloor(x: number, y: number, floor: number, grade: 
 
 /** The structure under and beside one run of a rail deck. */
 export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stats: RailBridgeStats } {
-  const mesh = emptyMesh(true), stats: RailBridgeStats = { runs: 0, piers: 0, girderMetres: 0, viaductMetres: 0, railingMetres: 0, triangles: 0 };
+  const mesh = emptyMesh(true), stats: RailBridgeStats = { runs: 0, piers: 0, girderMetres: 0, viaductMetres: 0, railingMetres: 0, triangles: 0, pierColumns: 0, arches: 0 };
   const st = input.stations;
   if (st.length < 2 || !input.own.some(Boolean)) return { mesh, stats };
   stats.runs = 1;
@@ -250,6 +286,8 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   const startS = abut(first) ? first.s : first.s - span / 2;
   const endS = abut(last) ? last.s : last.s + span / 2;
   const piers = isMasonry ? placeMasonryPiers(sites, st, startS, endS, span) : placePiers(sites, startS, endS, span);
+  // A street or path passes under the deck beside this pier (within PIER_PASSAGE_M along the track, on either side).
+  const besidePassage = (q: RailDeckStation) => [1, -1].some(d => { const o = d * (PIER.halfLen + PIER_PASSAGE_M); return input.under(q.p[0] - q.n[1] * o, q.p[1] + q.n[0] * o) === 'road'; });
   for (const s of piers) {
     if (!ownAt(s)) continue;
     const q = at(st, s), g = sites.find(x => x.s === s)!.ground - 0.3, u: Vec2 = [-q.n[1], q.n[0]];
@@ -259,20 +297,29 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
       const hasHint = DE_BOGEN_PIER_HINTS.some(h => Math.hypot(h[0] - q.p[0], h[1] - q.p[1]) < 4);
       const extL = hasHint && !q.sharedL ? PIER.retailGapOutM : 0;
       const extR = hasHint && !q.sharedR ? PIER.retailGapOutM : 0;
-      const pMid = mid + (extL - extR) / 2, pHalf = Math.max(0.5, (width + extL + extR) / 2 - 0.1);
+      // A side shared with the next track's slab runs on to it (RAIL_MERGE overlap): the two tracks' piers meet in one
+      // wall, not two with a lit slit between them (lane ij-viaduct-notes-20261218, the Haarlemmer Houttuinen passage).
+      const sideL = q.left * q.k + extL + (q.sharedL ? 0.05 : -0.1), sideR = q.right * q.k + extR + (q.sharedR ? 0.05 : -0.1);
+      const pMid = (sideL - sideR) / 2, pHalf = Math.max(0.5, (sideL + sideR) / 2);
       const pc: Vec2 = [q.p[0] + q.n[0] * pMid, q.p[1] + q.n[1] * pMid];
       if (input.far) {
         box(mesh, pc, q.n, pHalf, PIER.masonryHalfLen, g, q.soffit, C.brick, false);
       } else {
-        const springZ = Math.max(g + 0.5, q.soffit - PIER.archDrop);
+        // The impost at the springing of the narrower of the two arches it carries (archRise).
+        const j = piers.indexOf(s), prevS = j > 0 ? piers[j - 1] : first.s, nextS = j + 1 < piers.length ? piers[j + 1] : last.s;
+        const clear = Math.min(s - prevS, nextS - s) - 2 * PIER.masonryHalfLen, crown = q.soffit - ARCH_CROWN_M;
+        const springZ = Math.max(g + 0.5, crown - archRise(clear, crown, g + 0.3));
         box(mesh, pc, q.n, pHalf, PIER.masonryHalfLen, g, springZ, C.brick, false);
         box(mesh, pc, q.n, pHalf + 0.05, PIER.masonryHalfLen + 0.06, springZ, springZ + PIER.impostH, C.archTrim, false);
-        if (hasHint) box(mesh, pc, q.n, pHalf, PIER.masonryHalfLen, springZ + PIER.impostH, q.soffit - 0.15, C.brick, false);
+        // Over the impost the pier runs on to the crown between its two arches' haunches (with the vaults' springing low,
+        // an impost-high pier left a hole through the spandrel over every pier).
+        box(mesh, pc, q.n, pHalf, PIER.masonryHalfLen, springZ + PIER.impostH, q.soffit - ARCH_CROWN_M, C.brick, false);
       }
-    } else if (concreteGirder || input.far) {
+    } else if (input.far || (concreteGirder && !(q.soffit - g >= PIER_WALL_UNDER_M && besidePassage(q)))) {
       // A pier wall across the deck (girder spans on the banks; the far ring's columns).
       box(mesh, c, q.n, Math.max(0.5, width / 2 - 0.4), PIER.halfLen, g, q.soffit, C.pier, false);
     } else {
+      if (concreteGirder) stats.pierColumns++;
       // Columns under a crosshead (the Amstel viaduct): one per ~4 m of width.
       const n = Math.max(2, Math.round(width / PIER.columnStep) + 1), half = width / 2 - 0.7;
       box(mesh, c, q.n, width / 2 - 0.2, PIER.halfLen, q.soffit - PIER.crosshead, q.soffit, C.pier, false);
@@ -293,6 +340,10 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
       if (!ownAt(midS) && !ownAt(s0 + 0.2) && !ownAt(s1 - 0.2)) continue;
       const mq = at(st, midS);
       if (input.under(mq.p[0], mq.p[1]) === 'water') continue;
+      // The vault: a round arch over the clear span (archRise), from the higher ground at its two ends.
+      const qs0 = at(st, s0), qs1 = at(st, s1), low = Math.max(input.ground(qs0.p[0], qs0.p[1]), input.ground(qs1.p[0], qs1.p[1]));
+      const rise = archRise(s1 - s0, mq.soffit - ARCH_CROWN_M, low);
+      stats.arches++;
       for (const side of [1, -1] as const) {
         if (side > 0 ? mq.sharedL : mq.sharedR) continue;
         const out: V3 = [mq.n[0] * side, mq.n[1] * side, 0];
@@ -300,9 +351,10 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
           const t0 = m / N, t1 = (m + 1) / N;
           const qa = at(st, s0 + (s1 - s0) * t0), qb = at(st, s0 + (s1 - s0) * t1);
           const ao = edgePoint(qa, side, -0.02), bo = edgePoint(qb, side, -0.02);
-          const ai = edgePoint(qa, side, 0.35), bi = edgePoint(qb, side, 0.35);
-          const archTopA = qa.soffit - 0.15, archTopB = qb.soffit - 0.15;
-          const springA = archTopA - PIER.archDrop, springB = archTopB - PIER.archDrop;
+          // The intrados reaches back to the infill (the backing wall's plane), so the opening reads as a vault.
+          const ai = edgePoint(qa, side, 0.55), bi = edgePoint(qb, side, 0.55);
+          const archTopA = qa.soffit - ARCH_CROWN_M, archTopB = qb.soffit - ARCH_CROWN_M;
+          const springA = archTopA - rise, springB = archTopB - rise;
           const za = springA + (archTopA - springA) * Math.sin(Math.PI * t0);
           const zb = springB + (archTopB - springB) * Math.sin(Math.PI * t1);
           // Brick spandrel haunch above the arch curve.
@@ -341,14 +393,14 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
         face(mesh, [[ao[0], ao[1], au], [bo[0], bo[1], bu], [bo[0], bo[1], bc], [ao[0], ao[1], ac]], C.archTrim, out);
         face(mesh, [[ai[0], ai[1], ac], [bi[0], bi[1], bc], [bo[0], bo[1], bc], [ao[0], ao[1], ac]], C.archTrim, [0, 0, 1]);
         face(mesh, [[ai[0], ai[1], a.top], [bi[0], bi[1], b.top], [bi[0], bi[1], bc], [ai[0], ai[1], ac]], C.brick, [-out[0], -out[1], 0]);
-        // Recessed brick backing wall over land so gaps between arch-unit shops show viaduct masonry, while roads/water stay open.
+        // The arches' infill over land (recessed, dark: the shops' glazing seen through the openings), while roads/water stay open.
         const mx = (ao[0] + bo[0]) / 2, my = (ao[1] + bo[1]) / 2;
         if (!input.far && input.under(mx, my) === 'land') {
           const gA = input.ground(ao[0], ao[1]), gB = input.ground(bo[0], bo[1]);
           if (a.soffit - gA >= MIN_CLEAR_M && b.soffit - gB >= MIN_CLEAR_M) {
             const ab0 = edgePoint(a, side, 0.55), bb0 = edgePoint(b, side, 0.55);
             const g = Math.min(gA, gB) - 0.3;
-            face(mesh, [[ab0[0], ab0[1], g], [bb0[0], bb0[1], g], [bb0[0], bb0[1], b.soffit - 0.15], [ab0[0], ab0[1], a.soffit - 0.15]], C.brick, out);
+            face(mesh, [[ab0[0], ab0[1], g], [bb0[0], bb0[1], g], [bb0[0], bb0[1], b.soffit - 0.15], [ab0[0], ab0[1], a.soffit - 0.15]], C.archInfill, out);
           }
         }
       } else {

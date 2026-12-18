@@ -137,3 +137,68 @@ test('rail bridge: De Bogen\'s masonry floor tapers toward its east edge and eve
   for (const [x, yy] of DE_BOGEN_PIER_HINTS) assert.equal(masonryViaductFloor(x, yy, 6.5, 0.03), 6.5, `bay at ${x},${yy}`);
   assert.equal(masonryViaductFloor(box.maxX + 1, y, 6.5, 0.03), -Infinity);
 });
+
+// Lane ij-viaduct-notes-20261218: David's ride on d83c549 (default flags), the IJ rail viaduct strip.
+test('rail bridge: a masonry bay is a round vault, its pier runs to the crown, and shared sides meet', async () => {
+  const { ARCH_CROWN_M, archRise, RAIL_BRIDGE_COLOURS: C } = await import('./railBridge.ts');
+  const st = deck(40, 6.2), own = st.slice(1).map(() => true);
+  const r = railBridgeMesh({ stations: st, own, ground: () => 0.5, under: () => 'land', far: false, style: 'masonry' });
+  assert.ok(r.stats.arches >= 4, `arches ${r.stats.arches}`);
+  const soffit = 6.2 - 1.1, crown = soffit - ARCH_CROWN_M;
+  let lowVault = Infinity, pierTop = -Infinity, infill = 0;
+  for (let i = 0; i < r.mesh.positions.length; i += 3) {
+    const c = [r.mesh.colors![i], r.mesh.colors![i + 1], r.mesh.colors![i + 2]], z = r.mesh.positions[i + 2];
+    const is = (k: readonly number[]) => Math.abs(c[0] - k[0]) < 1e-6 && Math.abs(c[1] - k[1]) < 1e-6 && Math.abs(c[2] - k[2]) < 1e-6;
+    if (is(C.archShadow)) lowVault = Math.min(lowVault, z);
+    if (is(C.brick) && Math.abs(r.mesh.positions[i + 1]) < 2.4) pierTop = Math.max(pierTop, z);
+    if (is(C.archInfill)) infill++;
+  }
+  // 40f97d57 / 37069307 ("why these empty block walls?"): the vault springs about half its span under the crown, not 0.7 m.
+  assert.ok(crown - lowVault > 2, `vault rise ${(crown - lowVault).toFixed(2)} m`);
+  assert.ok(Math.abs(archRise(5, crown, 0.5) - 2.5) < 1e-9, 'a 5 m bay rises 2.5 m');
+  assert.ok(infill > 0, 'the bays show their infill, not blank brick');
+  assert.ok(pierTop >= crown - 1e-6, `pier top ${pierTop.toFixed(2)} under the crown ${crown.toFixed(2)}: a hole over the pier`);
+  // A shared side (the next track's slab) carries the pier on to the slab edge plus the merge overlap: no slit between two tracks' piers (40f97d57 "gap").
+  const sh = deck(40, 6.2, true), rs = railBridgeMesh({ stations: sh, own, ground: () => 0.5, under: () => 'land', far: false, style: 'masonry' });
+  let reach = -Infinity;
+  for (let i = 0; i < rs.mesh.positions.length; i += 3) if (rs.mesh.positions[i + 2] < 1) reach = Math.max(reach, rs.mesh.positions[i + 1]);
+  assert.ok(reach >= 2.45 + 0.05 - 1e-6, `shared-side pier reaches ${reach.toFixed(2)} m`);
+});
+
+test('rail bridge: a girder span\'s pier is a column row beside a passage with headroom, a bank wall elsewhere', () => {
+  // 80 m, water at x 20..40 (a girder run), a path at x 46..49 under the deck; ground 0 (soffit 4.9 over it) or 3.5 (soffit 1.4).
+  const st = deck(80), own = st.slice(1).map(() => true);
+  const withPath = (x: number): UnderKind => (x > 20 && x < 40 ? 'water' : x > 46 && x < 49 ? 'road' : 'land');
+  const noPath = (x: number): UnderKind => (x > 20 && x < 40 ? 'water' : 'land');
+  const high = railBridgeMesh({ stations: st, own, ground: () => 0, under: withPath, far: false });
+  const low = railBridgeMesh({ stations: st, own, ground: () => 3.5, under: withPath, far: false });
+  const bank = railBridgeMesh({ stations: st, own, ground: () => 0, under: noPath, far: false });
+  assert.ok(high.stats.girderMetres > 0 && high.stats.pierColumns > 0, `columns ${high.stats.pierColumns}/${high.stats.piers}`);
+  assert.equal(low.stats.pierColumns, 0, 'no headroom: pier walls');
+  assert.ok(bank.stats.piers > 0 && bank.stats.pierColumns === 0, 'no passage beside the piers: bank walls');
+});
+
+test('regression: De Bogen\'s brick arches end at the Westerdok (Westerdokskade, notes 74f82954 8c1537f3 fabf8259)', async () => {
+  const { isMasonryViaduct } = await import('./railBridge.ts');
+  const box = MASONRY_VIADUCT_BOXES.find(b => b.id === 'haarlemmer-houttuinen-bogen')!;
+  // The cycle path under the deck at 52.3826, 4.8909 (local -620, 1395) and the deck over the Westerdokskade quay (-660, 1380):
+  // steel deck on columns (panorama recording_2025-06-16_03-46-32_00369), not brick arches hanging over the path.
+  for (const [x, y] of [[-660, 1380], [-640, 1370], [-700, 1420]] as const) assert.equal(isMasonryViaduct(x, y), false, `${x},${y}`);
+  // De Bogen proper (every retail-bay hint) keeps its arches, and the floor's taper still reaches the box's east edge.
+  for (const [x, y] of DE_BOGEN_PIER_HINTS) assert.ok(isMasonryViaduct(x, y), `bay ${x},${y}`);
+  assert.ok(masonryViaductFloor(box.maxX - 1, (box.minY + box.maxY) / 2, 6.5, 0.03) > -Infinity);
+  // A run across the boundary is drawn as two (railTracks.ts structureRun): its east pieces are not brick.
+  const pts: [number, number][] = [[-760, 1450], [-730, 1435], [-700, 1420], [-660, 1395], [-620, 1375]];
+  const way: RailWay = { kind: 'rail', bridge: true, service: false, points: pts };
+  const r = railMeshes({ ways: [way], inCell: () => true, height: () => 0, under: (x) => (x > -710 && x < -642 ? 'water' : 'land') } as Parameters<typeof railMeshes>[0]);
+  const C = (await import('./railBridge.ts')).RAIL_BRIDGE_COLOURS;
+  let eastBrick = 0, westBrick = 0;
+  const m = r.structure;
+  for (let i = 0; i < m.positions.length; i += 3) {
+    if (!m.colors || Math.abs(m.colors[i] - C.brick[0]) > 1e-6 || Math.abs(m.colors[i + 1] - C.brick[1]) > 1e-6) continue;
+    if (m.positions[i] > -705) eastBrick++; else westBrick++;
+  }
+  assert.ok(r.stats.styleSplits! >= 1, 'the run is split at the arches\' end');
+  assert.equal(eastBrick, 0, 'brick east of the Westerdok\'s west bank');
+  assert.ok(westBrick > 0, 'De Bogen side keeps its brick');
+});

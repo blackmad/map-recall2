@@ -1,0 +1,216 @@
+// Seam tears (lane ground-tears-20261218, David's feedback 0497d907 at the Vossiusstraat by the Vondelpark: "so many little
+// tears in the ground"). Every ground polygon is drawn on its own: the green and bare fills drape on the relief
+// (parks.ts drapeBisect), the road surfaces lie at street height. Where two pieces meet at different heights along a
+// shared border, nothing stands between them: a vertical slit opens and the sky colour shows through it, a pale sliver
+// or wedge along the seam. Two kinds: a sidewalk at street height beside a lawn draped a few centimetres to 15 cm lower
+// on the relief (the wedges along the Vondelpark's edge), and a border one neighbour splits at a midpoint on the relief
+// while the other draws it straight (groundAudit.ts tJunctions, the same layer or not).
+//
+// The measure: every boundary edge of the ground surface layers (groundAudit.ts SURFACE_LAYERS) is compared with the
+// boundary edges running the other way along it within SEAM_ON_EDGE_M (its neighbours across the seam, any surface
+// layer). At its ends and at every neighbour vertex on it, the edge standing SEAM_MIN_DZ_M to SEAM_MAX_DZ_M over the
+// neighbour opens a slit under it: its area is the integral of that height difference along the edge. Each slit counts
+// once, from its higher side. A seam with a face drawn along it (kerb, quay, deck body, furniture: SEAM_FACE_LAYERS) is
+// closed.
+//
+// The fix (`skirtSeams`, default on, off: `?seamSkirts=0`): each such edge hangs a skirt, a vertical strip of its own
+// material down to the neighbour (its deepest point plus SKIRT_OVERLAP_M), facing out of the piece. A level seam gets
+// none, so the cell is unchanged there. Pure, Node or worker.
+
+import type { MeshArrays } from './drape.js';
+import type { GroundLayer } from './groundCell.js';
+import { SURFACE_LAYERS } from './groundAudit.js';
+
+/** A neighbour edge or vertex this close to an edge's line (plan) is on it, metres (groundAudit.ts AUDIT.tJoinM). */
+export const SEAM_ON_EDGE_M = 0.03;
+/** Height differences under this are no slit (groundAudit.ts AUDIT.tJoinDzM). */
+export const SEAM_MIN_DZ_M = 0.005;
+/** Steps over this are another class (a deck end, a quay), never skirted. */
+export const SEAM_MAX_DZ_M = 0.3;
+/** A skirt reaches this far under the neighbour's edge. */
+export const SKIRT_OVERLAP_M = 0.02;
+/** Layers whose near-vertical triangles close a seam they stand on. */
+export const SEAM_FACE_LAYERS: readonly GroundLayer[] = ['kerb', 'quay', 'deckBody', 'furniture', 'hedge'];
+/** Edges longer than this are not measured (a cell is 1 km). */
+const MAX_EDGE_M = 2000;
+/** A face this close (plan) to a seam point closes it. */
+const FACE_NEAR_M = 0.06;
+
+export interface SeamEdge { layer: GroundLayer; /** Mesh vertex indices, u → v with the piece on the left. */ u: number; v: number; /** The triangle (index / 3) the edge belongs to. */ tri: number; /** Deepest slit under the edge, m. */ depth: number; m2: number; x: number; y: number }
+export interface SeamTears {
+  /** Slit area, m² (vertical). */
+  m2: number;
+  /** Edges with a slit. */
+  edges: number;
+  byLayer: Partial<Record<GroundLayer, number>>;
+  list: SeamEdge[];
+}
+
+type Layers = Partial<Record<GroundLayer, { positions: ArrayLike<number>; indices: ArrayLike<number> } | undefined>>;
+
+/** The layers measured and skirted: the ground surfaces and the kerb (its gutter and top strips are surfaces too: a gutter strip a few
+ * centimetres over the road beside it showed as the pale slivers at the Vossiusstraat lamp-post slab). */
+export const SEAM_LAYERS: readonly GroundLayer[] = [...SURFACE_LAYERS, 'kerb'];
+
+export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM_LAYERS): SeamTears {
+  const out: SeamTears = { m2: 0, edges: 0, byLayer: {}, list: [] };
+  const Q = 100, B = 2;
+  const gkey = (gx: number, gy: number) => (gx + 32768) * 65536 + (gy + 32768);
+  interface E { layer: GroundLayer; u: number; v: number; tri: number; ax: number; ay: number; az: number; bx: number; by: number; bz: number; dx: number; dy: number; len: number }
+  const edges: E[] = [], egrid = new Map<number, number[]>();
+  // Along the segment, not its bounding box (a long diagonal edge would claim (len / B)² buckets): samples B/4 apart,
+  // each claiming the buckets within B/4.
+  const bucketSeg = (grid: Map<number, number[]>, ax: number, ay: number, bx: number, by: number, i: number) => {
+    const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / (B / 4))), pad = B / 4;
+    for (let s = 0; s <= n; s++) {
+      const x = ax + ((bx - ax) * s) / n, y = ay + ((by - ay) * s) / n;
+      for (let gx = Math.floor((x - pad) / B); gx <= Math.floor((x + pad) / B); gx++) for (let gy = Math.floor((y - pad) / B); gy <= Math.floor((y + pad) / B); gy++) {
+        const k = gkey(gx, gy), list = grid.get(k) ?? grid.set(k, []).get(k)!;
+        if (list[list.length - 1] !== i) list.push(i);
+      }
+    }
+  };
+  for (const layer of surface) {
+    const m = layers[layer]; if (!m) continue;
+    const p = m.positions, ix = m.indices, nv = p.length / 3;
+    const ids = new PairTable(nv), canon = new Int32Array(nv);
+    let nIds = 0;
+    for (let v = 0; v < nv; v++) { const s = ids.slot(Math.round(p[v * 3] * Q), Math.round(p[v * 3 + 1] * Q)); if (ids.val[s] < 0) ids.val[s] = nIds++; canon[v] = ids.val[s]; }
+    const count = new PairTable(ix.length);
+    for (let t = 0; t < ix.length; t += 3) for (let e = 0; e < 3; e++) { const a = canon[ix[t + e]], b = canon[ix[t + (e + 1) % 3]]; if (a !== b) { const s = a < b ? count.slot(a, b) : count.slot(b, a); count.val[s] = count.val[s] < 0 ? 1 : count.val[s] + 1; } }
+    for (let t = 0; t < ix.length; t += 3) {
+      const i0 = ix[t], i1 = ix[t + 1], i2 = ix[t + 2];
+      const ccw = (p[i1 * 3] - p[i0 * 3]) * (p[i2 * 3 + 1] - p[i0 * 3 + 1]) - (p[i1 * 3 + 1] - p[i0 * 3 + 1]) * (p[i2 * 3] - p[i0 * 3]);
+      if (Math.abs(ccw) < 1e-9) continue;
+      const tri = ccw > 0 ? [i0, i1, i2] : [i0, i2, i1];
+      for (let e = 0; e < 3; e++) {
+        const u = tri[e], v = tri[(e + 1) % 3], a = canon[u], b = canon[v];
+        if (a === b || count.val[a < b ? count.slot(a, b) : count.slot(b, a)] !== 1) continue;
+        const ax = p[u * 3], ay = p[u * 3 + 1], bx = p[v * 3], by = p[v * 3 + 1], dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
+        // Over MAX_EDGE_M (or not finite) is no ground piece's border but a sentinel or a whole-cell quad: not measured.
+        if (len < 0.05 || !(len <= MAX_EDGE_M)) continue;
+        const i = edges.length;
+        edges.push({ layer, u, v, tri: t / 3, ax, ay, az: p[u * 3 + 2], bx, by, bz: p[v * 3 + 2], dx, dy, len });
+        bucketSeg(egrid, ax, ay, bx, by, i);
+      }
+    }
+  }
+  // Faces already standing on seams: near-vertical triangles of the face layers, as plan segments.
+  const faces: [number, number, number, number][] = [], fgrid = new Map<number, number[]>();
+  for (const layer of SEAM_FACE_LAYERS) {
+    const m = layers[layer]; if (!m) continue;
+    const p = m.positions, ix = m.indices;
+    for (let t = 0; t < ix.length; t += 3) {
+      const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
+      const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2];
+      const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, nl = Math.hypot(nx, ny, nz);
+      if (!(nl > 0) || Math.abs(nz) / nl > 0.5) continue;
+      const xs = [p[a], p[b], p[c]], ys = [p[a + 1], p[b + 1], p[c + 1]];
+      // The face's plan footprint: the farthest pair of its corners.
+      let best = [0, 1], bd = -1;
+      for (const [i, j] of [[0, 1], [1, 2], [2, 0]]) { const d = (xs[i] - xs[j]) ** 2 + (ys[i] - ys[j]) ** 2; if (d > bd) { bd = d; best = [i, j]; } }
+      if (!(bd <= MAX_EDGE_M * MAX_EDGE_M)) continue;
+      const f = faces.length;
+      faces.push([xs[best[0]], ys[best[0]], xs[best[1]], ys[best[1]]]);
+      bucketSeg(fgrid, xs[best[0]], ys[best[0]], xs[best[1]], ys[best[1]], f);
+    }
+  }
+  const segDist = (x: number, y: number, ax: number, ay: number, bx: number, by: number) => { const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy; const t = l2 > 0 ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)) : 0; return Math.hypot(ax + dx * t - x, ay + dy * t - y); };
+  const faced = (x: number, y: number) => { for (const f of fgrid.get(gkey(Math.floor(x / B), Math.floor(y / B))) ?? []) { const s = faces[f]; if (segDist(x, y, s[0], s[1], s[2], s[3]) <= FACE_NEAR_M) return true; } return false; };
+  // The neighbour across at a point of edge i: the highest opposite-running boundary edge through it.
+  const opp: number[] = [];
+  const across = (x: number, y: number): number => {
+    let z = NaN;
+    for (const j of opp) {
+      const F = edges[j];
+      const t = ((x - F.ax) * F.dx + (y - F.ay) * F.dy) / (F.len * F.len);
+      if (t < -SEAM_ON_EDGE_M / F.len || t > 1 + SEAM_ON_EDGE_M / F.len) continue;
+      if (Math.abs((x - F.ax) * F.dy - (y - F.ay) * F.dx) / F.len > SEAM_ON_EDGE_M) continue;
+      const tc = Math.max(0, Math.min(1, t)), zf = F.az + (F.bz - F.az) * tc;
+      if (!(zf <= z)) z = zf;
+    }
+    return z;
+  };
+  const seen = new Int32Array(edges.length);
+  let cand: number[] = [];
+  const candidates = (E: E, i: number) => {
+    cand = [];
+    const n = Math.max(1, Math.ceil(E.len / (B / 4)));
+    let last = NaN;
+    for (let s = 0; s <= n; s++) {
+      const t = s / n, k = gkey(Math.floor((E.ax + E.dx * t) / B), Math.floor((E.ay + E.dy * t) / B));
+      if (k === last) continue;
+      last = k;
+      const list = egrid.get(k);
+      if (list) for (const j of list) if (j !== i && seen[j] !== i + 1) { seen[j] = i + 1; cand.push(j); }
+    }
+    return cand;
+  };
+  for (let i = 0; i < edges.length; i++) {
+    const E = edges[i];
+    // Points along E: its ends and the neighbours' ends on it.
+    const ts = [0, 1];
+    opp.length = 0;
+    for (const j of candidates(E, i)) {
+      const F = edges[j];
+      if ((F.dx * E.dx + F.dy * E.dy) / (F.len * E.len) > -0.9) continue;
+      // Within reach of E's line at all.
+      if (segDist(F.ax, F.ay, E.ax, E.ay, E.bx, E.by) > SEAM_ON_EDGE_M && segDist(F.bx, F.by, E.ax, E.ay, E.bx, E.by) > SEAM_ON_EDGE_M && segDist(E.ax, E.ay, F.ax, F.ay, F.bx, F.by) > SEAM_ON_EDGE_M && segDist(E.bx, E.by, F.ax, F.ay, F.bx, F.by) > SEAM_ON_EDGE_M) continue;
+      opp.push(j);
+      for (const [x, y] of [[F.ax, F.ay], [F.bx, F.by]]) {
+        const t = ((x - E.ax) * E.dx + (y - E.ay) * E.dy) / (E.len * E.len);
+        if (t <= 0 || t >= 1) continue;
+        if (Math.abs((x - E.ax) * E.dy - (y - E.ay) * E.dx) / E.len > SEAM_ON_EDGE_M) continue;
+        ts.push(t);
+      }
+    }
+    if (!opp.length) continue;
+    ts.sort((a, b) => a - b);
+    let area = 0, depth = 0, prevT = -1, prevD = 0;
+    for (const t of ts) {
+      if (t === prevT) continue;
+      const x = E.ax + E.dx * t, y = E.ay + E.dy * t, ze = E.az + (E.bz - E.az) * t, zo = across(x, y);
+      let d = zo === zo ? ze - zo : 0;
+      if (d < SEAM_MIN_DZ_M || d > SEAM_MAX_DZ_M || faced(x, y)) d = 0;
+      if (prevT >= 0) area += 0.5 * (prevD + d) * (t - prevT) * E.len;
+      if (d > depth) depth = d;
+      prevT = t; prevD = d;
+    }
+    if (!(depth > 0) || area <= 0) continue;
+    out.edges++; out.m2 += area;
+    out.byLayer[E.layer] = (out.byLayer[E.layer] ?? 0) + area;
+    out.list.push({ layer: E.layer, u: E.u, v: E.v, tri: E.tri, depth, m2: area, x: (E.ax + E.bx) / 2, y: (E.ay + E.by) / 2 });
+  }
+  return out;
+}
+
+/** An open-addressing table keyed by an int pair; `slot` finds or claims a key's slot, `val` is -1 when unset. */
+class PairTable {
+  private readonly ka: Int32Array; private readonly kb: Int32Array; private readonly used: Uint8Array; readonly val: Int32Array; private readonly mask: number;
+  constructor(n: number) {
+    let cap = 16; while (cap < n * 2) cap *= 2;
+    this.ka = new Int32Array(cap); this.kb = new Int32Array(cap); this.used = new Uint8Array(cap); this.val = new Int32Array(cap).fill(-1); this.mask = cap - 1;
+  }
+  slot(a: number, b: number): number {
+    let h = (Math.imul(a, 0x9e3779b1) ^ Math.imul(b, 0x85ebca77)) & this.mask;
+    while (this.used[h]) { if (this.ka[h] === a && this.kb[h] === b) return h; h = (h + 1) & this.mask; }
+    this.used[h] = 1; this.ka[h] = a; this.kb[h] = b; return h;
+  }
+}
+
+/** The skirts: per seam edge of a layer, two triangles of new vertices hanging `depth + SKIRT_OVERLAP_M` under the edge. */
+export function skirtSeams(m: MeshArrays, seams: readonly SeamEdge[]): MeshArrays {
+  if (!seams.length) return m;
+  const P = m.positions, positions = Array.from(P), uvs = Array.from(m.uvs), indices = Array.from(m.indices), colors = m.colors ? Array.from(m.colors) : undefined;
+  for (const s of seams) {
+    const d = s.depth + SKIRT_OVERLAP_M, base = positions.length / 3;
+    for (const [w, down] of [[s.u, 0], [s.v, 0], [s.u, d], [s.v, d]] as const) {
+      positions.push(P[w * 3], P[w * 3 + 1], P[w * 3 + 2] - down);
+      uvs.push(m.uvs[w * 2], m.uvs[w * 2 + 1] + (down ? 0.02 : 0));
+      if (colors && m.colors) colors.push(m.colors[w * 3], m.colors[w * 3 + 1], m.colors[w * 3 + 2]);
+    }
+    // u, u', v and v, u', v': the normal points out of the piece (right of u → v).
+    indices.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+  }
+  return { ...m, positions, uvs, indices, ...(colors ? { colors } : {}) };
+}

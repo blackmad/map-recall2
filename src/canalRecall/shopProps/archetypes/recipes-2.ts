@@ -6,7 +6,7 @@ import type { InteriorCtx } from './ctx.js';
 import type { Mat, MeshNode } from './ir.js';
 
 export function interiorPart2(c: InteriorCtx): boolean {
-  const { THREE, g, M, box, cyl, sph, addPendants, addPlant, addBoard, tpl, hw, z0, z1, active } = c;
+  const { THREE, g, M, box, cyl, sph, addPendants, addPlant, addBoard, tpl, vi, hw, z0, z1, active } = c;
   if (tpl === 'etos') {
     // REAL AMSTERDAM ETOS (calibrated to 2025 pano 3458361042 — sleek warm beauty/wellness, distinct from Kruidvat!):
     // Warm golden spotlights, sleek black shelving with glowing skincare/cosmetics displays & clean red/white promo poster!
@@ -638,6 +638,41 @@ export function interiorPart2(c: InteriorCtx): boolean {
       wh.position.set(hw * 0.64 + wx * 0.7, z0 + 0.28, -0.62 + wx * 0.45); wh.rotation.y = 0.55; g.add(wh);
     }
     const bf = box(0.54, 0.04, 0.04, hw * 0.64, z0 + 0.48, -0.62, M(0xe84828)); bf.rotation.y = 0.55;
+    // Lane generic-refine-20261218 (David 12-18: "sports shop looks a little sad"): the room read as a bare blue box with a
+    // few small things on the floor. A shop window full of kit: a rail of bright club shirts across the window, two
+    // mannequins in running kit, a bench of trainers on show, a feature poster, warm spots on the stock.
+    addPendants([-hw * 0.55, hw * 0.05, hw * 0.55], 0xfff6e4, 0xffe2b0, 0x22262c);
+    const kit = [0xd8262e, 0xf4c418, 0x1e6ad0, 0x18a058, 0xf6f4ee, 0xe86418, 0x7a2a8a].map(h => M(h));
+    const rx = -hw * 0.12, rz = -1.12;
+    box(hw * 1.1, 0.025, 0.025, rx, z0 + 1.42, rz, steel);
+    for (const px of [rx - hw * 0.55, rx + hw * 0.55]) box(0.025, 1.42, 0.025, px, z0 + 0.71, rz, steel);
+    for (let i = 0, x = rx - hw * 0.48; x <= rx + hw * 0.48; x += 0.17, i++) {
+      const shirt = box(0.05, 0.44, 0.34, x, z0 + 1.16, rz, kit[(i + vi) % kit.length]);
+      shirt.rotation.y = 0.12 * ((i % 3) - 1);
+      box(0.052, 0.06, 0.36, x, z0 + 1.03, rz, kit[(i + vi + 3) % kit.length]); // the band across the chest
+    }
+    const mannequin = (x: number, z: number, top: Mat, shorts: Mat) => {
+      const skin = M(0xe8e4dc);
+      for (const lx of [-0.06, 0.06]) cyl(0.035, 0.03, 0.62, x + lx, z0 + 0.33, z, skin, 6);
+      box(0.24, 0.16, 0.16, x, z0 + 0.7, z, shorts);
+      cyl(0.13, 0.11, 0.42, x, z0 + 0.98, z, top, 10);
+      for (const ax of [-0.17, 0.17]) cyl(0.03, 0.03, 0.4, x + ax, z0 + 0.98, z, skin, 6).rotation.z = ax > 0 ? -0.25 : 0.25;
+      sph(0.09, x, z0 + 1.3, z, skin);
+      for (const lx of [-0.06, 0.06]) box(0.09, 0.06, 0.18, x + lx, z0 + 0.03, z + 0.03, kit[(vi + 2) % kit.length]); // trainers
+    };
+    mannequin(-hw * 0.1, -0.52, kit[(vi + 1) % kit.length], M(0x22262c));
+    mannequin(hw * 0.38, -0.78, kit[(vi + 4) % kit.length], kit[(vi + 2) % kit.length]);
+    // A low bench of trainers at the glass.
+    box(hw * 0.7, 0.24, 0.3, -hw * 0.5, z0 + 0.12, -0.36, M(0xf6f6f4));
+    for (let i = 0, x = -hw * 0.78; x <= -hw * 0.2; x += 0.2, i++) {
+      box(0.16, 0.08, 0.08, x, z0 + 0.28, -0.36, kit[(i + vi) % kit.length]);
+      box(0.17, 0.025, 0.085, x, z0 + 0.25, -0.36, M(0xffffff));
+    }
+    // The feature poster on the back wall: a runner's silhouette on a bright field.
+    box(0.52, 0.7, 0.02, hw * 0.02, z0 + 1.18, -1.64, kit[(vi + 5) % kit.length]);
+    sph(0.06, hw * 0.06, z0 + 1.38, -1.62, dark);
+    const torso = box(0.07, 0.24, 0.02, hw * 0.04, z0 + 1.2, -1.62, dark); torso.rotation.z = -0.35;
+    const leg = box(0.05, 0.26, 0.02, hw * -0.04, z0 + 1.0, -1.62, dark); leg.rotation.z = 0.7;
   } else if (tpl === 'luggage') {
     // SLEEK TRAVEL & LUGGAGE FLAGSHIP (Samsonite):
     // Detailed 3D hardshell rolling suitcases with ribbed shells, 4 spinner wheels & extended chrome telescopic U-pull handles,

@@ -88,7 +88,7 @@ function tokenScore(token: string, place: Indexed): number {
 }
 
 /** The best `limit` places for a query; every token must match. Empty query → nothing. */
-export function searchPlaces(index: PlaceIndex, query: string, limit = 8): SearchPlace[] {
+export function searchPlaces(index: PlaceIndex, query: string, limit = 8, near?: { lat: number; lng: number } | null): SearchPlace[] {
   const norm = normalizeName(query);
   if (!norm) return [];
   const tokens = norm.split(' ');
@@ -105,6 +105,8 @@ export function searchPlaces(index: PlaceIndex, query: string, limit = 8): Searc
   }
   scored.sort((a, b) => a.score - b.score
     || KIND_ORDER[a.place.kind] - KIND_ORDER[b.place.kind]
+    // The same name at many sites (a chain's shops, a long street's pieces): the nearest to the rider first.
+    || (near ? metersApart(near, a.place) - metersApart(near, b.place) : 0)
     || a.place.name.length - b.place.name.length
     || a.place.name.localeCompare(b.place.name));
   return scored.slice(0, limit).map(({ place: { norm: _n, words: _w, aliasWords: _a, ...rest } }) => rest);
@@ -207,6 +209,43 @@ export function namesAllowed(game: { freeRide?: unknown; state?: unknown }): boo
   return game.state !== 4 && game.state !== 6;
 }
 
+/** shop-templates.json as Cmd-K reads it: rows [template index, lng, lat, word ('@<chain>' or a sign), ...], and the
+ *  per-unit rows of split fronts [template index, lng0, lat0, lng1, lat1, word]. */
+export interface ShopTemplateLike {
+  templates: readonly string[];
+  buildings: Readonly<Record<string, readonly unknown[]>>;
+  units?: Readonly<Record<string, ReadonlyArray<readonly unknown[]>>>;
+}
+
+/** Chains drawn as their own template (retailTemplates.ts CHAIN_TEMPLATES) and the name a rider types for each. */
+export const TEMPLATE_CHAIN_NAMES: Readonly<Record<string, string>> = {
+  ah: 'Albert Heijn', jumbo: 'Jumbo', dirk: 'Dirk', etos: 'Etos', hema: 'HEMA', action: 'Action', febo: 'FEBO',
+  stach: 'Stach', sla: 'SLA', bruna: 'Bruna', gallgall: 'Gall & Gall', mcdonalds: "McDonald's", kruidvat: 'Kruidvat',
+};
+
+/**
+ * Every chain shop the game draws a front for (feedback 2026-12-18, David: "blokker still not in cmd-k?"). The
+ * click-POI businesses only hold OSM shop types the label catalogue ranks (poiCatalog.ts RULES), so housewares,
+ * chemists and variety stores (Blokker, Kruidvat, Etos, Action) were missing. The shop extract names each chain front
+ * by its template or its '@<chain>' word; `chainName` turns a '@' key into the chain's name (retailChains.ts).
+ */
+export function chainShopPlaces(extract: ShopTemplateLike, chainName: (key: string) => string | undefined): SearchPlace[] {
+  const out: SearchPlace[] = [];
+  const add = (pand: string, k: number, t: unknown, lng: unknown, lat: unknown, word: unknown) => {
+    const template = typeof t === 'number' ? extract.templates[t] : undefined;
+    const w = typeof word === 'string' ? word : '';
+    const name = w.startsWith('@') ? chainName(w.slice(1)) : !w && template ? TEMPLATE_CHAIN_NAMES[template] : undefined;
+    if (!name || typeof lng !== 'number' || typeof lat !== 'number') return;
+    out.push({ id: `shop:${pand}:${k}`, name, lat, lng, kind: 'business', detail: 'chain shop' });
+  };
+  for (const [pand, row] of Object.entries(extract.buildings)) add(pand, 0, row[0], row[1], row[2], row[3]);
+  for (const [pand, units] of Object.entries(extract.units ?? {})) {
+    units.forEach((u, i) => add(pand, i + 1, u[0], typeof u[1] === 'number' && typeof u[3] === 'number' ? (u[1] + u[3]) / 2 : undefined,
+      typeof u[2] === 'number' && typeof u[4] === 'number' ? (u[2] + u[4]) / 2 : undefined, u[5]));
+  }
+  return out;
+}
+
 export function placesFromSources(input: {
   landmarks?: readonly RoutePoiLike[];
   businesses?: readonly ClickPoiRowLike[];
@@ -216,6 +255,8 @@ export function placesFromSources(input: {
   streets?: readonly SearchPlace[];
   /** Named canals and water (`namedLinePlaces(…, 'water')`), only when `namesAllowed`. */
   water?: readonly SearchPlace[];
+  /** Chain shops (`chainShopPlaces`), after the named businesses so an OSM entry with an address wins its spot. */
+  shops?: readonly SearchPlace[];
 }): SearchPlace[] {
   const out: SearchPlace[] = [];
   for (const b of input.boundaries ?? []) {
@@ -242,6 +283,7 @@ export function placesFromSources(input: {
       aliases: [point.t, point.a].filter((x): x is string => !!x),
     });
   }
+  out.push(...(input.shops ?? []));
   out.push(...(input.streets ?? []), ...(input.water ?? []));
   return out;
 }
