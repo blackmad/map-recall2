@@ -66,6 +66,20 @@ export const NAMED_PLACES: readonly { record: string; name: string; at: [number,
 
 /** The edge-fault ceilings per record (m2; viaductCheck.ts edgeFaults total), measured on the registered state. */
 export const EDGE_CEILINGS: Readonly<Record<string, number>> = JSON.parse(readFileSync(new URL('./check-viaducts.edges.json', import.meta.url), 'utf8')) as Record<string, number>;
+/**
+ * Deck ends (lane deck-ends-20261218, David's registered-deck blind sheet: (a) sawtooth teeth where the carriageways
+ * meet a road deck over a motorway, (d) road pieces that do not line up across the deck-end joint, (e) ragged ends of a
+ * road deck over rail). Per record, at every carried road's ring exit:
+ *   teethM     metres of road drawn on the lines DECK_END_LINES_M outside the exit, beside the carried road (walked out
+ *              while road, outside the rings, the relief DECK_END_LEVEL_AT_M out level with the line's), more than
+ *              DECK_END_TOOTH_M under the carried road on that line
+ *   jointM     metres across the exit line where the road 0.5 m inside stands at the deck's level and the road 0.5 m
+ *              outside is more than 0.15 m off it; jointMaxM the largest offset
+ * DECK_END_PINS holds named places to ceilings (measured on lane/deck-ends-20261218; each fails on 1bcfa9949e).
+ */
+export const DECK_END_LINES_M = [1, 2, 3, 4, 5, 6], DECK_END_REACH_M = 12, DECK_END_TOOTH_M = 0.5, DECK_END_LEVEL_AT_M = 14;
+interface DeckEnds { teethM: number; jointM: number; jointMaxM: number; worst: [number, number, number] | null }
+export const DECK_END_PINS: Readonly<Record<string, { cls: 'a' | 'd' | 'e'; teethM?: number; jointM?: number; why: string }>> = JSON.parse(readFileSync(new URL('./check-viaducts.deck-ends.json', import.meta.url), 'utf8')) as Record<string, { cls: 'a' | 'd' | 'e'; teethM?: number; jointM?: number; why: string }>;
 /** How far along a way from its crossing with a carried way approachAt looks for its relief outside the rings, metres. */
 const APPROACH_REACH_M = 15;
 const EDGE_SLACK = 1.05;
@@ -123,7 +137,7 @@ function stations(pts: readonly Vec2[], step: number): { p: Vec2; u: Vec2 }[] {
 }
 
 interface Carried { pts: Vec2[]; rail: boolean; name?: string; what?: string }
-interface Result { id: string; kind: string; at: [number, number]; roadDeck: boolean; measures: ViaductMeasures; edges: EdgeFaults | null; saddleAt: [number, number] | null; failures: string[]; crossings: { what: string; by?: string; at: [number, number]; top: number | null; low: number | null; ground: number; layers: string }[]; ends: { at: [number, number]; stepM: number | null; from: number; to: number; rail: boolean; what?: string }[]; grounded: [number, number, number][] }
+interface Result { id: string; kind: string; at: [number, number]; roadDeck: boolean; measures: ViaductMeasures; edges: EdgeFaults | null; saddleAt: [number, number] | null; failures: string[]; crossings: { what: string; by?: string; at: [number, number]; top: number | null; low: number | null; ground: number; layers: string }[]; ends: { at: [number, number]; stepM: number | null; from: number; to: number; rail: boolean; what?: string }[]; grounded: [number, number, number][]; deckEnds: DeckEnds }
 
 async function measureState(registered: boolean, records: readonly CrossingRuntime[]): Promise<Result[]> {
   const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
@@ -239,6 +253,52 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
         ends.push({ at: fromLocal(q[0], q[1]).map(v => +v.toFixed(6)) as [number, number], stepM: step === null ? null : +step.toFixed(2), from: +zs[k - 1].toFixed(2), to: +zs[k].toFixed(2), rail: c.rail, ...(c.what ? { what: c.what } : {}) });
       }
     }
+    // Deck ends (lane deck-ends-20261218): across each carried road's ring exit, the road drawn beside it.
+    const deckEnds: DeckEnds = { teethM: 0, jointM: 0, jointMaxM: 0, worst: null };
+    for (const c of ways) {
+      if (c.rail) continue;
+      const st = stations(c.pts, 1), inside = st.map(s => inRings(s.p[0], s.p[1], 'road'));
+      for (let i = 1; i < st.length; i++) {
+        if (inside[i] === inside[i - 1]) continue;
+        const { p, u } = st[i], o: Vec2 = inside[i] ? [-u[0], -u[1]] : u, n: Vec2 = [-u[1], u[0]];
+        const at = (k: number, t: number): Vec2 => [p[0] + o[0] * k + n[0] * t, p[1] + o[1] * k + n[1] * t];
+        const road = async (q: Vec2) => topOf(await hitsAt(q[0], q[1]), false);
+        // Teeth: the road on lines DECK_END_LINES_M outside the exit, walked out from the line while it is road (gaps <= 1.5 m)
+        // and outside every ring, more than DECK_END_TOOTH_M under the carried road on the line; only where the relief
+        // DECK_END_LEVEL_AT_M out stands within 1 m of the line's (the same embankment, not a lower street beside it).
+        for (const k of DECK_END_LINES_M) {
+          const zc = await road(at(k, 0));
+          if (zc === null) continue;
+          const far = S.relief(...at(DECK_END_LEVEL_AT_M, 0));
+          for (const sg of [1, -1]) {
+            let gap = 0;
+            for (let t = 0.5; t <= DECK_END_REACH_M && gap <= 1.5; t += 0.5) {
+              const q = at(k, sg * t);
+              if (inRings(q[0], q[1])) break;
+              const z = await road(q);
+              if (z === null) { gap += 0.5; continue; }
+              gap = 0;
+              if (Math.abs(S.relief(...at(DECK_END_LEVEL_AT_M, sg * t)) - far) > 1) break;
+              if (zc - z > DECK_END_TOOTH_M) { deckEnds.teethM += 0.5; if (!deckEnds.worst || zc - z > deckEnds.worst[2]) deckEnds.worst = [...fromLocal(q[0], q[1]).map(v => +v.toFixed(6)), +(zc - z).toFixed(2)] as [number, number, number]; }
+            }
+          }
+        }
+        // Joint: across the exit line, 0.5 m in and 0.5 m out, where the road inside is at the deck's level (within 0.3 m
+        // of the carried road's), the road outside more than 0.15 m off it.
+        const zin0 = await road(at(-0.5, 0));
+        if (zin0 === null) continue;
+        for (const sg of [1, -1]) {
+          let gap = 0;
+          for (let t = 0; t <= DECK_END_REACH_M && gap <= 1.5; t += 0.5) {
+            const a = await road(at(-0.5, sg * t)), b = await road(at(0.5, sg * t));
+            if (a === null || b === null || Math.abs(a - zin0) > 0.3) { gap += 0.5; continue; }
+            gap = 0;
+            const d = Math.abs(a - b);
+            if (d > 0.15) { deckEnds.jointM += 0.5; deckEnds.jointMaxM = Math.max(deckEnds.jointMaxM, +d.toFixed(2)); }
+          }
+        }
+      }
+    }
     // Deck-level survey road left at ground level inside road deck rings.
     let groundedDeckRoad = 0;
     const grounded: Result['grounded'] = [];
@@ -280,9 +340,9 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
       edges = edgeFaults(pairs, d);
     }
     const measures: ViaductMeasures = { saddleM: saddle(relief, streetZ), clearancesM, endStepsM, road: roadDeck ? { drawn, of } : null, groundedDeckRoad };
-    out.push({ id: r.id, kind: r.kind, at: r.at, roadDeck, measures, edges, saddleAt, crossings, ends, grounded, failures: viaductFailures(measures, { streetUnder: streetZ !== undefined, roadDeck }) });
+    out.push({ id: r.id, kind: r.kind, at: r.at, roadDeck, measures, edges, saddleAt, crossings, ends, grounded, deckEnds, failures: viaductFailures(measures, { streetUnder: streetZ !== undefined, roadDeck }) });
     const e = out[out.length - 1].edges;
-    console.log(`${registered ? 'registered' : 'off       '} ${r.id}: ${out[out.length - 1].failures.length ? out[out.length - 1].failures.join('; ') : 'pass'}${e ? ` | edges ${e.total} m2 (poke ${e.poke}, z-fight ${e.zfight}, crack ${e.crack}, float > 0.3 m ${e.floatS}, thin ${e.thin})` : ''}`);
+    console.log(`${registered ? 'registered' : 'off       '} ${r.id}: ${out[out.length - 1].failures.length ? out[out.length - 1].failures.join('; ') : 'pass'} | deck ends: teeth ${deckEnds.teethM} m, joint ${deckEnds.jointM} m (max ${deckEnds.jointMaxM} m)${e ? ` | edges ${e.total} m2 (poke ${e.poke}, z-fight ${e.zfight}, crack ${e.crack}, float > 0.3 m ${e.floatS}, thin ${e.thin})` : ''}`);
     store.forgetCells(new Set(around));
     built.clear();
   }
@@ -338,6 +398,15 @@ async function main(): Promise<void> {
     const r = after.find(q => q.id === n.record);
     if (!r) { if (!only || only.includes(n.record)) problems.push(`${n.record} (${n.name}): named place not measured (no reviewed dry record)`); continue; }
     console.log(`named ${n.name} (${n.at.join(',')}${n.note ? `; ${n.note}` : ''}): ${r.failures.length ? `fails, ${KNOWN_FAILING[n.record] ? 'known' : 'NOT known'}: ${r.failures.join('; ')}` : 'pass'}${r.edges ? `; edges ${r.edges.total} m2 (ceiling ${EDGE_CEILINGS[n.record] ?? 'none'})` : ''}`);
+  }
+  for (const [id, pin] of Object.entries(DECK_END_PINS)) {
+    const r = after.find(q => q.id === id);
+    if (!r) { if (!only || only.includes(id)) problems.push(`${id}: deck-end pin (${pin.cls}) not measured`); continue; }
+    const e = r.deckEnds, bad: string[] = [];
+    if (pin.teethM !== undefined && e.teethM > pin.teethM) bad.push(`teeth ${e.teethM} m > ${pin.teethM}`);
+    if (pin.jointM !== undefined && e.jointM > pin.jointM) bad.push(`joint ${e.jointM} m > ${pin.jointM}`);
+    console.log(`deck ends ${id} (${pin.cls}): teeth ${e.teethM} m, joint ${e.jointM} m (max ${e.jointMaxM} m)${e.worst ? `, worst ${e.worst.join(',')}` : ''}: ${bad.length ? 'FAIL' : 'pass'}`);
+    if (bad.length) problems.push(`${id}: deck ends (${pin.cls}, ${pin.why}): ${bad.join('; ')} (check-viaducts.deck-ends.json)`);
   }
   const json = arg('json') ?? 'artifacts/viaducts/check-viaducts.json';
   mkdirSync(dirname(json), { recursive: true });
