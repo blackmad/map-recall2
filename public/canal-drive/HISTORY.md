@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Café Kobalt rebuilt, Mezrab's bay, the IJdock courthouse base (2026-12-18)
+
+- David's ride notes 41eeff40 ("do a better job on this cafe"), 7a9a063c ("mezrab needs a custom storefront/model, it's
+  important to me") and 3c3ab71e (the pale block seen from De Ruijterkade "could be slightly upgraded").
+- **cafe-kobalt** (`cafe-kobalt-builder.ts`, rewritten): the Singel front and the Droogbak flank are holed 0.35 m
+  walls (ExtrudeGeometry with holes) instead of boxes laid on a prism, so every sash, hatch and door sits in a reveal
+  with its frame 11 cm and its glass 21 cm back. Openings measured on the rectified 2025-06-16 panoramas (50 px/m).
+  The stepped gable's treads are raised where the 3DBAG roof plane would show over them. The white café front (pui),
+  the grey sign with red letters, the Stella Artois awnings, the lion stone, red shutters and wall anchors are drawn.
+  Gate lessons: a recessed leaf needs a liner frame in the reveal and a non-opening material (doors `green`, the
+  entrance void `blue`), a plinth must stay under 1 m or it hosts the windows above it, and awning lettering in
+  `white` counts as an opening hanging off the wall (now `stone`).
+- **mezrab-veemkade** (new, `mezrab-veemkade-builder.ts`): a front piece with no pand of its own, standing on the
+  installed large recipe of Pakhuis Wilhelmina (whose brick is 0.22 m behind the BAG line at the bay; measured on its
+  GLB). Bay, scissor gate, perron (0.96 m: a perron of 1 m or more becomes a host wall for the openings gate), signs
+  and flag. The rest of the warehouse front stays the recipe; the recipe's painted windows can still show beside the bay.
+- **gerechtshof-ijdok** (`ijdock-builder.ts`): the three 3 m deep recesses (glazed base under the cantilever, the
+  entrance) get a frosted pale-green back in 1.5 m panels instead of dark glass, and the entrance its doors and
+  PALEIS VAN JUSTITIE (panorama recording_2025-06-17_09-10-34_01874). The perforated screens are still not modelled.
+
 ## The skipper's helm in boat first person (2026-12-18)
 
 - David: "when in canalboat FPS mode, can we get a bit of the view this guy driving the boat would have? a bit of the

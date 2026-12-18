@@ -2715,15 +2715,15 @@
   }
  },
  "cafe-kobalt": {
-  "sourceHash": "c787ae2afa017062",
+  "sourceHash": "bcf93257b191817f",
   "buildVersion": 2,
-  "bytes": 33028,
-  "triangles": 1207,
+  "bytes": 64324,
+  "triangles": 2629,
   "lod2": {
-   "sourceHash": "c787ae2afa017062",
+   "sourceHash": "bcf93257b191817f",
    "buildVersion": 6,
-   "bytes": 6528,
-   "triangles": 140
+   "bytes": 10960,
+   "triangles": 281
   }
  },
  "podium-mozaiek": {
@@ -7716,14 +7716,14 @@
   }
  },
  "gerechtshof-ijdok": {
-  "sourceHash": "0ecd3147f8a9fe0c",
+  "sourceHash": "a9132de60d1bc208",
   "buildVersion": 2,
-  "bytes": 76944,
-  "triangles": 4721,
+  "bytes": 78548,
+  "triangles": 4755,
   "lod2": {
-   "sourceHash": "0ecd3147f8a9fe0c",
+   "sourceHash": "a9132de60d1bc208",
    "buildVersion": 6,
-   "bytes": 30520,
+   "bytes": 30912,
    "triangles": 1337
   }
  },
@@ -11948,5 +11948,17 @@
   "buildVersion": 2,
   "bytes": 45620,
   "triangles": 1037
+ },
+ "mezrab-veemkade": {
+  "sourceHash": "12fb17fc9770e2be",
+  "buildVersion": 2,
+  "bytes": 29484,
+  "triangles": 964,
+  "lod2": {
+   "sourceHash": "12fb17fc9770e2be",
+   "buildVersion": 6,
+   "bytes": 6712,
+   "triangles": 106
+  }
  }
 }

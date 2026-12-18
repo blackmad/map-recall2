@@ -323,6 +323,7 @@ import {buildRijksmuseum} from './rijksmuseum-builder';
 import {buildWesterkerk} from './westerkerk-builder';
 import {buildElectricLadyland} from './electric-ladyland-builder';
 import {buildCafeKobalt} from './cafe-kobalt-builder';
+import {buildMezrabVeemkade} from './mezrab-veemkade-builder';
 import {buildPodiumMozaiek} from './podium-mozaiek-builder';
 import {buildDorusTheusBrug} from './dorus-theus-brug-builder';
 import {buildCollectieSix} from './collectie-six-builder';
@@ -1298,6 +1299,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='westerkerk')buildWesterkerk(w,d,helpers);
     else if(id==='electric-ladyland')buildElectricLadyland(w,d,helpers);
     else if(id==='cafe-kobalt')buildCafeKobalt(w,d,helpers);
+    else if(id==='mezrab-veemkade')buildMezrabVeemkade(w,d,helpers);
     else if(id==='podium-mozaiek')buildPodiumMozaiek(w,d,helpers);
     else if(id==='dorus-theus-brug')buildDorusTheusBrug(w,d,helpers);
     else if(id==='collectie-six')buildCollectieSix(w,d,helpers);

@@ -3,6 +3,59 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Café Kobalt on the Singel, rebuilt from photos",
+      "text": "Café Kobalt at Singel 2 is redrawn from 2025 street photos: every window is now set back in its wall with white small-paned sashes and brick relieving arches, the stepped gable has its stone caps and the arched top window, the loading bay has its dark plank hatches, lion stone and red shutters, and the café front has its transom windows, the grey CAFE KOBALT sign, the two taupe Stella Artois awnings and the round hanging sign. The white Droogbak side, its door and lantern and the orange tile roof match the photo too.",
+      "where": [
+        4.89434,
+        52.37956
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-cafe-kobalt-singel.jpg",
+          "alt": "Café Kobalt's Singel front: street photo, the old model and the new one",
+          "caption": "Photo, before, after"
+        },
+        {
+          "src": "whats-new/2026-12-18-cafe-kobalt-droogbak.jpg",
+          "alt": "Café Kobalt's white Droogbak side: photo, before, after",
+          "caption": "The Droogbak side"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Mezrab on the Veemkade",
+      "text": "Mezrab's loading bay at Veemkade 576 now stands out on the Pakhuis Wilhelmina: the grey-green steel bay with its folding scissor gate, grille panels and two balconet windows under an orange brick arch, the raised perron with its steps and railing, the Grolsch and MEZRAB blade signs and the MEZRAB flag.",
+      "where": [
+        4.92775,
+        52.37599
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-mezrab-bay.jpg",
+          "alt": "Mezrab's bay at Veemkade 576: photo, before, after",
+          "caption": "Photo, before, after"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "The IJdock courthouse's glass base",
+      "text": "Seen from De Ruijterkade, the Paleis van Justitie on IJdock no longer sits on a dark grey void: its recessed base is the pale green frosted glass of the real building, in panels, and the entrance recess carries PALEIS VAN JUSTITIE over its doors.",
+      "where": [
+        4.89485,
+        52.38403
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-ijdock-entrance.jpg",
+          "alt": "IJdock courthouse base: entrance photo, before and after from De Ruijterkade",
+          "caption": "Photo, before, after"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "No more green boxes by front doors",
       "text": "The flat green blocks with pink tops that stood beside some front doors (meant as little facade gardens) are gone unless a house's description says it has one; they read as placeholder bins next to the buildings.",
       "images": []

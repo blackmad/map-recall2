@@ -19656,13 +19656,24 @@
         "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/5249",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Reconstructedoriginalnativeflatcolourwarehouse;photoreferencesonly,noimportedpixels/mesh."
+        "modifications": "Rebuilt 2026-12-18 from Gemeente Amsterdam panoramas (CC BY 4.0, 2025-06-16): recessed sash windows, stepped gable, café front and awnings; photo references only, no imported pixels or mesh."
       },
       "materialOverrides": {
-        "brick": "#765447",
-        "red": "#c14332",
-        "slate": "#4a525d",
-        "bronze": "#8a624b"
+        "brick": "#6f4c3f",
+        "red": "#b5543f",
+        "slate": "#3f464d",
+        "bronze": "#a35a44",
+        "white": "#ece6d6",
+        "stone": "#d6d0c2",
+        "dark": "#2f3230",
+        "green": "#2e3a33",
+        "copper": "#6b5b4e",
+        "concrete": "#6e6a68",
+        "ochre": "#c03a32",
+        "pink": "#7f5a4a",
+        "greyBrick": "#4e3b34",
+        "glass": "#3e4a50",
+        "blue": "#1d2124"
       },
       "landmarkId": "osm_node_539179321",
       "bagYear": 1610,
@@ -19670,13 +19681,13 @@
       "bounds": {
         "min": [
           -8.705581665039062,
-          -2.3841858265427618e-08,
-          -9.51404094696045
+          -5.9604645663569045e-09,
+          -9.714682579040527
         ],
         "max": [
-          7.753568649291992,
-          18.799999237060547,
-          8.839876174926758
+          7.780223846435547,
+          18.549999237060547,
+          8.938372611999512
         ]
       },
       "placement": {
@@ -19684,31 +19695,134 @@
           4.894340622677857,
           52.37955910785327
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -5.9604645663569045e-09,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 90,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 18.353917121887207,
-        "heightMetres": 18.799999260902403,
-        "depthMetres": 16.459150314331055,
-        "depthCoverage": 1.028696894645691
+        "widthMetres": 18.65305519104004,
+        "heightMetres": 18.549999243021013,
+        "depthMetres": 16.48580551147461,
+        "depthCoverage": 1.030362844467163
       },
-      "triangles": 7050,
-      "bytes": 122048,
+      "triangles": 14243,
+      "bytes": 229612,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c787ae2afa017062",
+        "sourceHash": "bcf93257b191817f",
         "buildVersion": 2,
-        "bytes": 33028,
-        "triangles": 1207
+        "bytes": 64324,
+        "triangles": 2629
       },
       "lod2": {
-        "sourceHash": "c787ae2afa017062",
+        "sourceHash": "bcf93257b191817f",
         "buildVersion": 6,
-        "bytes": 6528,
-        "triangles": 140
+        "bytes": 10960,
+        "triangles": 281
+      }
+    },
+    "mezrab-veemkade": {
+      "id": "mezrab-veemkade",
+      "name": "Mezrab, Veemkade 576 (Pakhuis Wilhelmina)",
+      "assetKind": "standalone-structure",
+      "landmarkId": "requested-mezrab-veemkade",
+      "modelUrl": "./models/mezrab-veemkade.glb",
+      "osmPoi": {
+        "type": "node",
+        "id": 2816344537,
+        "coordinate": [
+          4.9275854,
+          52.3760018
+        ]
+      },
+      "suppressOsmIds": [],
+      "spatialSuppression": false,
+      "surveyed": {
+        "anchor": [
+          4.927747283719074,
+          52.375992635979806
+        ],
+        "northOffsetDegrees": 0,
+        "source": "Baked native east/south axes (mezrab-veemkade-builder.ts). Anchor = the BAG front line of pand 0363100012118320 on Veemkade (wall RD 123763.70,487653.55 -> 123667.65,487681.42, BAG CC0) at 52.5 m from its east end, the axis of the 576 loading bay. The warehouse wall itself stays the installed large recipe (recipe-large-waagdragerhof-198-118320, its brick 0.22 m behind the BAG line here); this model adds the bay, perron, signs and flag in front of it. Read from Gemeente Amsterdam panoramas 2025-06-16 (CC BY 4.0): recording_2025-06-16_08-26-12_01555, 01558, and the wall rectified at 23.7 px/m."
+      },
+      "footprint": {
+        "centre": [
+          4.927747283719074,
+          52.375992635979806
+        ],
+        "headingDegrees": 16,
+        "lengthMetres": 10.5,
+        "widthMetres": 4.2
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "doubleSided": false,
+      "heightMetres": 10.8,
+      "bagYear": 1897,
+      "materialOverrides": {
+        "bronze": "#4b5552",
+        "dark": "#1e2122",
+        "glass": "#36424a",
+        "concrete": "#8d8b86",
+        "stone": "#c2b9a6",
+        "ochre": "#b2643f",
+        "white": "#e8e6df",
+        "green": "#1f5a3a",
+        "brick": "#3f302c",
+        "frame": "#3e4644"
+      },
+      "attribution": {
+        "title": "Mezrab: the storytelling house's loading bay at Veemkade 576 (Pakhuis Wilhelmina)",
+        "author": "Map Recall",
+        "sourceUrl": "https://mezrab.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry read from Gemeente Amsterdam panoramas (CC BY 4.0): the steel loading-bay column with its folding scissor gate, grille panels and two balconet french windows, the orange relieving arch, the perron with steps and glass balustrade, the 572-574 door, the Grolsch and MEZRAB blade signs and the MEZRAB flag. No photo pixels or imported meshes."
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.675323009490967,
+          1.7881393032936899e-09,
+          -3.400318145751953
+        ],
+        "max": [
+          4.766844749450684,
+          10.779999732971191,
+          1.2021781206130981
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.927747283719074,
+          52.375992635979806
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 16,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 10.44216775894165,
+        "heightMetres": 10.779999731183052,
+        "depthMetres": 4.602496266365051,
+        "depthCoverage": 1.0958324443726313
+      },
+      "triangles": 5472,
+      "bytes": 93180,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "12fb17fc9770e2be",
+        "buildVersion": 2,
+        "bytes": 29484,
+        "triangles": 964
+      },
+      "lod2": {
+        "sourceHash": "12fb17fc9770e2be",
+        "buildVersion": 6,
+        "bytes": 6712,
+        "triangles": 106
       }
     },
     "podium-mozaiek": {
@@ -146398,7 +146512,8 @@
         "glass": "#3d5463",
         "frame": "#3b3f42",
         "slate": "#3e4144",
-        "concrete": "#8e908c"
+        "concrete": "#8e908c",
+        "green": "#a9c4bb"
       },
       "attribution": {
         "title": "Paleis van Justitie, IJdok 20, Amsterdam: the courthouse of the Gerechtshof and Rechtbank Amsterdam on the IJdock island (2012)",
@@ -146550,19 +146665,19 @@
         "depthMetres": 65.81700134277344,
         "depthCoverage": 0.9630816702191021
       },
-      "triangles": 7266,
-      "bytes": 104152,
+      "triangles": 7518,
+      "bytes": 108068,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "0ecd3147f8a9fe0c",
+        "sourceHash": "a9132de60d1bc208",
         "buildVersion": 2,
-        "bytes": 76944,
-        "triangles": 4721
+        "bytes": 78548,
+        "triangles": 4755
       },
       "lod2": {
-        "sourceHash": "0ecd3147f8a9fe0c",
+        "sourceHash": "a9132de60d1bc208",
         "buildVersion": 6,
-        "bytes": 30520,
+        "bytes": 30912,
         "triangles": 1337
       }
     },

@@ -1457,18 +1457,18 @@
       "dateSource": "asset-update"
     },
     "cafe-kobalt": {
-      "updatedAt": "2026-10-20T10:15:09.109Z",
-      "version": "c787ae2afa017062",
+      "updatedAt": "2026-12-18T18:06:28.122Z",
+      "version": "bcf93257b191817f",
       "dateSource": "asset-update"
     },
     "cafe-kobalt.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.325Z",
-      "version": "9d5813f2f44385f6",
+      "updatedAt": "2026-12-18T18:00:40.890Z",
+      "version": "3745f8ec153b5394",
       "dateSource": "asset-update"
     },
     "cafe-kobalt.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.139Z",
-      "version": "b39060f391f24a06",
+      "updatedAt": "2026-12-18T18:00:40.890Z",
+      "version": "936b36d9c88642b2",
       "dateSource": "asset-update"
     },
     "cafe-riche-rokin": {
@@ -3757,18 +3757,18 @@
       "dateSource": "asset-update"
     },
     "gerechtshof-ijdok": {
-      "updatedAt": "2026-12-06T11:08:11.471Z",
-      "version": "0ecd3147f8a9fe0c",
+      "updatedAt": "2026-12-18T18:04:07.850Z",
+      "version": "a9132de60d1bc208",
       "dateSource": "asset-update"
     },
     "gerechtshof-ijdok.lod1": {
-      "updatedAt": "2026-12-06T15:02:15.762Z",
-      "version": "cd4dc152280e841a",
+      "updatedAt": "2026-12-18T18:00:40.890Z",
+      "version": "54f0e8c39e9a27ef",
       "dateSource": "asset-update"
     },
     "gerechtshof-ijdok.lod2": {
-      "updatedAt": "2026-12-06T15:02:15.763Z",
-      "version": "7a8b048203f26045",
+      "updatedAt": "2026-12-18T18:00:40.890Z",
+      "version": "2ff71a241ba00983",
       "dateSource": "asset-update"
     },
     "gerrit-rietveld-academie": {
@@ -13884,6 +13884,21 @@
     "spinoza-lyceum.lod1": {
       "updatedAt": "2026-12-17T15:01:44.279Z",
       "version": "7ce8e83f4f5a19be",
+      "dateSource": "asset-update"
+    },
+    "mezrab-veemkade": {
+      "updatedAt": "2026-12-18T18:05:06.738Z",
+      "version": "12fb17fc9770e2be",
+      "dateSource": "asset-update"
+    },
+    "mezrab-veemkade.lod1": {
+      "updatedAt": "2026-12-18T17:58:37.058Z",
+      "version": "5580f23de865e3a4",
+      "dateSource": "asset-update"
+    },
+    "mezrab-veemkade.lod2": {
+      "updatedAt": "2026-12-18T17:58:38.746Z",
+      "version": "6910e785453f06a8",
       "dateSource": "asset-update"
     }
   }

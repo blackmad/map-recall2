@@ -195,7 +195,7 @@
     "haparandaweg-11": "9dc29a0960334c4db67a46f4c55c1cdca053a5dcb380e9a43ef113ba41710543",
     "haparandaweg-13": "bc03871c3c899276bf61176a104daa17f99d2ae034d48c6ac06b333a88309f3d",
     "electric-ladyland": "16dc50954f7b6bf85b716be008c85a3243899aac6c582dc5c7f9354d3786b5d7",
-    "cafe-kobalt": "2e7f36a341e48ae7c3900832d8969f4499fe196f5426bc1c9c92261ed3cd06f1",
+    "cafe-kobalt": "8b8bba0f38a5e5207ca7ebb3b7abfca76873cc15b53e34eeb422996888db624c",
     "podium-mozaiek": "de6858de052a5e22d6350a88e974e37162ed1b76b475d8b800919dabb08e95c5",
     "dorus-theus-brug": "23c0413c372459eb19d50f4e15e8e649521135a2f7e5756f49adb3e596620dd9",
     "collectie-six": "a58c168008b750c6729d265a0027b8bd81ef45d31aa50ebc50547f6bae31cc0e",
@@ -637,7 +637,7 @@
     "de-walvis": "7e8b0dd6424a31288d0603cb0237c5bdc52b5d5189c20b25fbe5302282236f88",
     "hotel-arena": "b3fb03218e6eb734a7811408207029137a687fd4bf2b0d7f7c1d46b55192fcd8",
     "paleis-van-justitie": "68385dd51eafa3998b64a242a8a20565f08922c1cb3ab6b9226a9fa58c543531",
-    "gerechtshof-ijdok": "033831729390d6ece577732e67b28af80169b6db07de9fd1e5fdbd4f0c7ae939",
+    "gerechtshof-ijdok": "32dd29581ebaf4a6b4ef60ded015971b132d863a41fcce4c63eabca4dcde7d70",
     "ijdock-office": "565b31bbcc383223047953bf30ca49d6d4541cc2a0318035a85556828b3de529",
     "openbaar-ministerie-ijdok": "06bf3cb1a9fab1d563655f820f85f389f69829601758188f5059ddb72f2e4e09",
     "burgerziekenhuis": "376c4ed209d52de6f5070eb122339b5e56256ca0de2e23bf8f78100e60baf4aa",
@@ -963,6 +963,7 @@
     "food-center-gate": "32c033a87dd1060cb3269c9da28c874d73ff8d413d347be9009d0f0d714fca1f",
     "olvg-west": "21eda209819ca993f7259580a5abb18a0307aa6594316a8d77b0adfa9d3d239c",
     "nieuwe-waalse-kerk": "9fccd82ca75735f790ebd1aa5b1cc49235c0e19405a4b0e8076ca71c10bfbf74",
-    "olvg-oost": "c42a88a891cbbd72c431bf02030644ae9a6a56b51bf20c14235a0f2fa603af91"
+    "olvg-oost": "c42a88a891cbbd72c431bf02030644ae9a6a56b51bf20c14235a0f2fa603af91",
+    "mezrab-veemkade": "9fdd152956dcf9727e022ca8b82a6d85c873f57a6ad3b396816cd449fbf11e81"
   }
 }
