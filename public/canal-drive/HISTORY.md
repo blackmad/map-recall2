@@ -134,6 +134,13 @@ retail fit could not reach it: the kit gained clear panels with an interior, gla
   21 records. Four hand records hold their streetsUnder levels (`game.levelsHeld`) until David decides on level steps.
 - Records: every census row within 5 km of the Dam decided; the 8 km ring drafted. Review stamps carry the lane, not a
   model name.
+## Pull requests reuse main's gate results (2026-12-17)
+
+- David asked why CI did not use the gate's result cache. Main still runs every unit (`--no-cache`, traced, greens
+  stored) and saves `.cache/gate/results` per part; a pull request restores main's newest store and runs
+  `--cache=on`, so a unit whose recorded inputs are unchanged is skipped. A tracer miss can only pass a PR; main's full
+  run catches it on the merge commit. GITHUB_SHA joined the env noise: Actions sets it per commit, no gate unit reads
+  it, and it alone kept every CI cache id different.
 ## Frame counts on PRs only when rendering inputs change (2026-12-17)
 
 - Every PR push queued 31 frame-count jobs and starved Canal CI of runners (main's run waited hours). Pull requests now
