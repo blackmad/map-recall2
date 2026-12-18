@@ -42,3 +42,21 @@ test('a part on the ground, or one on a low step, gets no underside; the switch 
   try { assert.equal(flatAt(buildChunk([part('off', 38.5, 59.5)], origin, 'walls'), 38.5).down, 0); }
   finally { delete g.__canalRecallPartUndersides; }
 });
+
+test('a part standing on a lower part\'s flat roof draws no underside there; the overhang keeps its own', () => {
+  const ring = (x0: number, y0: number, x1: number, y1: number) => [[[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].map(([x, y]) => pt(x, y))]];
+  const podium = { ...part('podium', 0, 20), polygons: ring(-10, -8, 10, 8) } as unknown as MeshBuilding;
+  const tower = { ...part('tower', 20, 90), polygons: ring(-5, -4, 5, 4) } as unknown as MeshBuilding;
+  assert.equal(flatAt(buildChunk([podium, tower], origin, 'walls'), 20).down, 0, 'the tower on the podium: no hidden floor');
+  // Half the tower overhangs the podium's edge: that half is closed below.
+  const over = { ...part('over', 20, 90), polygons: ring(5, -4, 15, 4) } as unknown as MeshBuilding;
+  const ch = buildChunk([podium, over], origin, 'walls');
+  let down = 0;
+  for (let i = 0; i < ch.indices.length; i += 3) {
+    const p = [0, 1, 2].map(k => Array.from(ch.positions.slice(ch.indices[i + k] * 3, ch.indices[i + k] * 3 + 3)));
+    if (!p.every(q => Math.abs(q[2] - 20) < 1e-3)) continue;
+    const nz = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[2][0] - p[0][0]);
+    if (nz < 0) { down++; assert.ok(p.every(q => q[0] > 10 - 0.05), 'only the overhang beyond x = 10 m'); }
+  }
+  assert.ok(down >= 2, `the overhang is closed (${down})`);
+});

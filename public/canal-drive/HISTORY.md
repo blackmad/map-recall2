@@ -18,6 +18,11 @@
   cantilevers were open below. threeBuildingMesh.ts now emits an underside (the lid's triangles at minHeightM, wound down,
   wall colour at shade 0.55) for any part starting 2 m up or more (`?partUndersides=0` / PART_UNDERSIDES=0 off). Pinned in
   partUnderside.test.ts. The baked coarse chunks still lack it until they are re-baked (integrator).
+  Undersides skip what a flat roof at the part's base covers (a tower on its podium, test:coplanar-surfaces 8412/5382
+  w/ NL.IMBAG.Pand.0363100012165195) and what an earlier part's underside at the same height already covers (overlapping
+  OSM passages and Oosterdok parts, 8415/5383).
+- 35fab1ea (Marnixstraat, "texture fighting on both bus shelters"): the abri's two posters stood 5 mm off its ad panel
+  and z-fought from a block away; now ABRI_POSTER_PROUD = 2 cm (streetFurniture/models.ts). Pinned in streetFurniture.test.ts.
   Pre-existing reds seen while checking (same with the flag off): designUnits/draw.test.ts 1-2, shopProps/barberMirror.test.ts 17.
 
 ## The skipper's helm in boat first person (2026-12-18)

@@ -2219,6 +2219,42 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     if(item.target){item.target.lid=changed?{xy,index}:original;lidVerts+=item.target.lid.xy.length/2;lidIndices+=item.target.lid.index.length;}
   }
+  // A raised part's underside where it stands on a lower part's flat roof is hidden and doubles that roof (the coplanar
+  // audit's 8412/5382 tower on its podium): keep only what no flat roof at the part's base covers.
+  if (underIndices) {
+    const tops = lids.map(x => ({ id: x.b.id, z: x.b.heightM, lid: (x.target ? x.target.lid : x.lid)! })).filter(t => t.lid);
+    // Two raised parts overlapping at one base height (OSM passages, Oosterdok parts) would share an underside: the first
+    // keeps it (`drawnUnders`).
+    const trisOf = (m: LidMesh) => { const out: Point2[][] = []; for (let k = 0; k < m.index.length; k += 3) out.push([0, 1, 2].map(j => [m.xy[m.index[k + j] * 2], m.xy[m.index[k + j] * 2 + 1]] as Point2)); return out; };
+    const drawnUnders: Array<{ z: number; tris: Point2[][] }> = [];
+    underVerts = 0; underIndices = 0;
+    for (const entry of quadsByBuilding) {
+      const under = entry.under; if (!under) continue;
+      const z = entry.b.minHeightM, below = tops.filter(t => t.id !== entry.b.id && Math.abs(t.z - z) < 0.05);
+      const cover: Point2[][] = [...below.flatMap(t => trisOf(t.lid)), ...drawnUnders.filter(u => Math.abs(u.z - z) < 0.05).flatMap(u => u.tris)];
+      if (!cover.length) { underVerts += under.xy.length / 2; underIndices += under.index.length; drawnUnders.push({ z, tris: trisOf(under) }); continue; }
+      const xy: number[] = [], index: number[] = [];
+      for (let k = 0; k < under.index.length; k += 3) {
+        const tri = [0, 1, 2].map(j => [under.xy[under.index[k + j] * 2], under.xy[under.index[k + j] * 2 + 1]] as Point2);
+        const bx = [Math.min(...tri.map(q => q[0])) - 0.01, Math.min(...tri.map(q => q[1])) - 0.01, Math.max(...tri.map(q => q[0])) + 0.01, Math.max(...tri.map(q => q[1])) + 0.01];
+        let pieces: Point2[][] = [tri];
+        for (const c of cover) {
+          if (c.every(q => q[0] < bx[0]) || c.every(q => q[0] > bx[2]) || c.every(q => q[1] < bx[1]) || c.every(q => q[1] > bx[3])) continue;
+          pieces = pieces.flatMap(pc => subtractConvex(pc, c));
+        }
+        for (const pc of pieces) {
+          // A piece is part of its triangle: anything reaching outside the triangle's box is a clipping artefact.
+          if (polygonArea(pc) < 1e-4 || pc.some(q => !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || q[0] < bx[0] || q[0] > bx[2] || q[1] < bx[1] || q[1] > bx[3])) continue;
+          // Counter-clockwise from above, like the lid; the emit pass flips every underside triangle to face down.
+          let signed = 0; for (let j = 0; j < pc.length; j++) { const a = pc[j], b2 = pc[(j + 1) % pc.length]; signed += a[0] * b2[1] - b2[0] * a[1]; }
+          const ring = signed < 0 ? [...pc].reverse() : pc;
+          const start = xy.length / 2; xy.push(...ring.flat());
+          for (let j = 1; j < pc.length - 1; j++) index.push(start, start + j, start + j + 1);
+        }
+      }
+      if (index.length) { entry.under = { xy, index }; underVerts += xy.length / 2; underIndices += index.length; drawnUnders.push({ z, tris: trisOf(entry.under) }); } else delete entry.under;
+    }
+  }
   // Contact shade: each wall piece's crown line, grid or decals (quadContact); null where nothing touches it.
   const contacts: Array<Array<QuadContact | null>> | null = shadeOn && mode === 'walls' ? quadsByBuilding.map(({ quads, shade }) => quads.map(q => shade ? quadContact(q, shade.rects, shadeK, shadeUnder) : null)) : null;
   // `?wallOpenings=doors`: each door piece's recess (doorRecess); its grid replaces the piece's quad.
