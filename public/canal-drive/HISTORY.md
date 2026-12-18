@@ -3,12 +3,13 @@
 ## Far rows round 2: sharp rows (2026-12-17)
 
 - David on the round-1 picture: "why is it quite so blurry ... it's not that far away". Round 1 read every far-rows tap
-  at a fixed mip (log2(cell / 8): mip 5 of a 256 px cell, a storey ~4 texels tall), whatever the pixel's height. Each
-  tap is now a `textureGrad` over an eighth of the cell across u and the pixel's own height along v, so the
-  anisotropic filter samples at about log2(max(u / aniso, v)): mip 1 at 16x desktop, mip 3 at 4x. Same taps, same
-  cost class; the along-wall average is unchanged. Frames: `street-depth.spec.ts` `brederode-25-wsw`, tier high
-  DPR 2 and tier low. Part of the softness in the round-1 picture was the picture itself: tier low draws at pixel
-  ratio 0.75 and the crop was enlarged 2x.
+  at a fixed mip, log2(cell / 8): mip 5 of a 256 px cell, eight texels a storey, whatever the pixel's height. The eight
+  taps sit exactly an eighth of a repeat apart, so their sum already cancels bay harmonics 1-7 (the window pitch); the
+  floor is now 32 texels across the cell (mip 3 of 256 px) and the rows are read at the pixel's own height above it.
+  Same 16 fetches as round 1. A first try with anisotropic `textureGrad` taps gave the same picture at up to 16 probes a
+  tap and timed out the software-GL look e2e (`building-look.spec.ts`), so it was dropped. Frames:
+  `street-depth.spec.ts` `brederode-25-wsw`, tier high DPR 2 and tier low. Part of the softness in the round-1 picture
+  was the picture itself: tier low draws at pixel ratio 0.75 and the crop was enlarged 2x.
 
 ## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
 

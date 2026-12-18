@@ -234,10 +234,8 @@ export function cellTapsUniform(options: CellTapsOptions = CELL_TAPS, tierScale 
  * level is a long thin strip whose footprint along the wall is huge, so from ~80-100 m down Brederodestraat every
  * wall became one flat pale slab (brick, white frames and pale glass averaged), beside walls that face the eye and keep
  * their windows: David's "some far buildings are flat grey and some have windows" (2026-12-17). The far sample is now
- * the cell averaged across its width only: eight taps one eighth of a repeat apart along u, each a textureGrad over an
- * eighth of the cell across u and the pixel's own height along v, so the anisotropic filter keeps the rows as sharp as
- * the pixel rows (round 1 read every tap at mip 5 of a 256 px cell, a storey four texels tall: "why is it quite so
- * blurry", David, 2026-12-17). The window pitch along the wall
+ * the cell averaged across its width only: eight taps one eighth of a repeat apart along u, read at the pixel's own
+ * row height (round 2, farRowsLod). The window pitch along the wall
  * (the frequency that aliased, R3-D #233) is gone exactly as before; the storeys stay: window bands, brick spandrels,
  * sills and the plinth read as rows receding down the street. Taps only where `far > 0`; the near field is unchanged.
  */
@@ -255,30 +253,30 @@ export function farRowsEnabled(): boolean {
 }
 
 /**
- * The footprint each far-rows tap asks the sampler for, in texels (the shader's textureGrad): an eighth of the cell
- * across u, the pixel's own height along v. The anisotropic filter reads that ellipse at about
- * log2(max(u / aniso, v)), so the rows stay as sharp as the pixel rows (round 2, David 2026-12-17 "why is it quite so
- * blurry"); round 1 read every tap at log2(u), mip 5 of a 256 px cell, a storey four texels tall.
+ * Round 2 (David 2026-12-17, "why is it quite so blurry"): round 1 read every tap at mip log2(cell / 8), mip 5 of a
+ * 256 px cell, eight texels a storey, whatever the pixel's height. The eight taps sit exactly an eighth of a repeat
+ * apart, so their sum cancels every harmonic of the bay from the 1st to the 7th (sum of e^(2 pi i h k / 8) over k is 0):
+ * the window pitch (1-3 windows a bay) is gone without the taps having to cover the whole width. So the floor is now
+ * FAR_ROWS_MIN_TEXELS texels across the cell (mip 3 of 256 px), where the 8th harmonic left is under one texel's box,
+ * and the rows are read at the pixel's own height above it. A textureGrad with the full u eighth (anisotropic) was tried
+ * first: same picture, up to 16 probes a tap, and the software-GL look e2e timed out on it.
  */
-export function farRowsFootprint(cellPx: number, vTexelsPerPx: number, taps = FAR_ROWS_TAPS): { u: number; v: number } {
-  return { u: cellPx / taps, v: vTexelsPerPx };
-}
-/** The mip level the far rows read with anisotropy `aniso` (the hardware's footprint rule, EXT_texture_filter_anisotropic). */
-export function farRowsLod(cellPx: number, vTexelsPerPx: number, aniso = 16, taps = FAR_ROWS_TAPS): number {
-  const { u, v } = farRowsFootprint(cellPx, vTexelsPerPx, taps);
-  const major = Math.max(u, v), minor = Math.min(u, v);
-  return Math.max(0, Math.log2(Math.max(minor, major / Math.max(1, aniso))));
+export const FAR_ROWS_MIN_TEXELS = 32;
+/** The mip level the far rows read (the shader's frLod): at least the 32-texel level, coarser where the pixel spans more rows. */
+export function farRowsLod(cellPx: number, vTexelsPerPx: number): number {
+  return Math.max(Math.log2(cellPx / FAR_ROWS_MIN_TEXELS), Math.log2(Math.max(vTexelsPerPx, 1)));
 }
 
 const FAR_MEAN_GLSL = /* glsl */ `  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;`;
-// Derivatives before the early return (uniform control flow): the pixel's own height on the cell (v per pixel).
-const FAR_ROWS_PRE_GLSL = /* glsl */ `  float frV = max(abs(dFdx(p.y)), abs(dFdy(p.y)));
+// Derivatives before the early return (uniform control flow): the taps' mip level.
+const FAR_ROWS_PRE_GLSL = /* glsl */ `  float frTexels = float(textureSize(cells, 0).x);
+  float frLod = max(log2(frTexels / ${FAR_ROWS_MIN_TEXELS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
 `;
 const FAR_ROWS_GLSL = /* glsl */ `  // Far rows (roofTier.ts farRowsEnabled): the cell averaged across u only, rows kept at the pixel's vertical footprint.
   vec4 fc = vec4(0.0); vec2 fm = vec2(0.0);
   for (int k = 0; k < ${FAR_ROWS_TAPS}; k++) {
     vec3 q = vec3(p.x + float(k) * ${(1 / FAR_ROWS_TAPS).toFixed(4)}, p.y, p.z);
-    fc += textureGrad(cells, q, vec2(${(1 / FAR_ROWS_TAPS).toFixed(4)}, 0.0), vec2(0.0, frV)); fm += textureGrad(masks, q, vec2(${(1 / FAR_ROWS_TAPS).toFixed(4)}, 0.0), vec2(0.0, frV)).rg;
+    fc += textureLod(cells, q, frLod); fm += textureLod(masks, q, frLod).rg;
   }
   fc *= ${(1 / FAR_ROWS_TAPS).toFixed(4)}; fm *= ${(1 / FAR_ROWS_TAPS).toFixed(4)};`;
 
