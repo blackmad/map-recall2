@@ -12,8 +12,8 @@
 //   solid layers (deck body, ballast, track, quay, furniture, bollards, hedges): a steep triangle (a wall, a pier face,
 //     a skirt) whose centroid lies in an envelope and whose height range enters it goes; a flat plate wholly inside the
 //     band (a track plate at ground under the viaduct) goes too. The deck's flat slab is never dropped.
-//   draped layers (land, fills, pavements): a vertex in an envelope standing inside the band is set down onto the floor
-//     (an embankment's fill flattened to the street, the lower road's own surfaces stay where they lie).
+//   fill layers (land, greens; FILL_LAYERS): a vertex in an envelope standing inside the band is set down onto the
+//     floor (an embankment's fill flattened to the street). Road surfaces and every other layer stay as drawn.
 // scripts/own-ground/levels-envelope.ts measures the solid area left inside the envelopes (ratcheted toward zero).
 import type { MeshArrays } from '../drape.js';
 import type { Vec2 } from './levels.js';
@@ -32,6 +32,12 @@ export const STEEP_NZ = 0.7;
 export const ENVELOPE_CLASSES: ReadonlySet<string> = new Set(['carriage', 'cycle', 'foot', 'pedestrian']);
 /** Layers whose triangles are solid structure (dropped inside an envelope); every other layer drapes (set down). */
 export const SOLID_LAYERS: ReadonlySet<string> = new Set(['deckBody', 'ballast', 'track', 'quay', 'furniture', 'bollard', 'hedge']);
+/**
+ * The fill layers set down onto the floor (an embankment's ground and greens). Road surfaces are not: inside an
+ * envelope they already lie on the floor cap, and a carried road's ramp beside the abutment set down made the land
+ * poke through it (check:viaducts edge faults, 19 records worse, 2026-12-18).
+ */
+export const FILL_LAYERS: ReadonlySet<string> = new Set(['land', 'park', 'wood', 'lawn', 'bed', 'shrub', 'bark', 'sand', 'garden', 'bare', 'turf', 'clay', 'parkGravel', 'parkPath']);
 
 /** One record's envelope input, in the scene frame (CellInput.levelsEnvelopes). */
 export interface EnvelopeRecord {
@@ -110,6 +116,7 @@ export function clearEnvelope(m: MeshArrays, layer: string, at: (x: number, y: n
     stats.dropped += dropped;
     return { ...m, indices: keep };
   }
+  if (!FILL_LAYERS.has(layer)) return m;
   let positions: number[] | null = null;
   for (let v = 0; v < P.length; v += 3) {
     const z = P[v + 2];
