@@ -22,6 +22,7 @@ import earcut from 'earcut';
 import { fitRect } from './roofMesh.js';
 import { ringArea, syntheticShipPlan } from './houseboatShipPlan.js';
 import type { KitPartGeometry } from './landmarkKits.js';
+import { bowEndFromBerth, quayFittings, quayPlan, type HouseboatQuay } from './houseboatQuay.js';
 import { TriSink, bike, bollard, box as partBox, camberedRoof, dinghy, drawOpening, loftedHull, planOpenings, prism, railing, rudder, sailingRig, sedum, solarPanels, windlass, PART_COLOURS, type BoatXY, type Opening, type Tier, type WallVocab } from './houseboatParts.js';
 
 export type HouseboatKind = 'ark' | 'barge' | 'hullbox';
@@ -33,6 +34,10 @@ export type Houseboat = {
   form?: HouseboatKind; stale?: true; cabinShare?: number; roofHex?: string;
   /** An ark's roof read off the orthophoto (scripts/houseboat-kinds/rect-labels.json); OSM `roof` wins. */
   roofShape?: 'flat' | 'gable';
+  /** Storeys measured on the AHN4 surface model (scripts/houseboat-kinds/storeys.ts); OSM `building:levels` wins. */
+  levelsFrom?: 'ahn';
+  /** The berth read ahead of time from the own ground (scripts/houseboat-kinds/quays.ts, houseboatQuay.ts). */
+  quay?: HouseboatQuay;
 };
 type V3 = [number, number, number];
 
@@ -202,7 +207,11 @@ export type HouseboatReceipt = {
   roofColour: 'photo' | 'hash';
   /** G6: which long side of an ark or hullbox cabin faces the water (sliding doors, picture windows). Nothing
    *  in the extract says where the quay is yet, so a hash of the id picks the side ('none': barges, pontoons). */
-  waterSide: 'hash' | 'none';
+  waterSide: 'quay' | 'hash' | 'none';
+  /** Storeys: OSM's `building:levels`, measured on AHN (G7), or one. */
+  levels: 'osm' | 'ahn' | 'default';
+  /** G5: gangway, lines and fenders to the berth read from the own ground (near tier), or none. */
+  quay: 'read' | 'none';
   /** G4: a sailing-barge rig (mast, boom, leeboards). No tag says a boat is rigged: an open barge moored in the
    *  Museumhaven box (MUSEUMHAVEN) gets one by location. */
   rig: 'location' | 'none';
@@ -259,11 +268,21 @@ export function houseboatReceipt(boat: Houseboat, frame: Frame | null = houseboa
     hull: kind !== 'ark' && footprint === 'ark' ? 'synthetic' : 'traced',
     roof,
     roofColour: boat.roofHex ? 'photo' : 'hash',
-    waterSide: draw === 'ark' || draw === 'hullbox' ? 'hash' : 'none',
+    waterSide: draw === 'ark' || draw === 'hullbox' ? (quaySide(boat) ? 'quay' : 'hash') : 'none',
+    levels: boat.levelsFrom === 'ahn' ? 'ahn' : boat.levels ? 'osm' : 'default',
+    quay: draw !== 'hidden' && boat.quay && boat.quay.berth !== 'open' && boat.quay.berth !== 'onLand' ? 'read' : 'none',
     rig,
     roofCover: !cover || draw === 'hidden' || draw === 'pontoon' ? 'none' : coverable ? cover : 'read-not-drawn',
     deckLife: draw === 'hidden' || draw === 'pontoon' ? 'none' : 'hash',
   };
+}
+
+/** The water side (v sign) when the berth puts the quay along a long side. */
+function quaySide(boat: Houseboat, origin?: { lng: number; lat: number }): 1 | -1 | null {
+  if (!boat.quay) return null;
+  const frame = houseboatFrame(boat, origin);
+  const plan = frame ? quayPlan(frame, boat.quay, origin ?? { lng: boat.ring[0][0], lat: boat.ring[0][1] }) : null;
+  return plan && plan.axis === 'v' ? (-plan.sign as 1 | -1) : null;
 }
 
 /** An ark's roof: OSM's tag first, then the photo, else flat. */
@@ -288,14 +307,20 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
   const receipt = houseboatReceipt(boat, frame);
   // A ship mapped as a rectangle: draw its hull from a synthetic ship plan (bow end by hash;
   // the rectangle cannot say which end it is).
-  const local = receipt.hull === 'synthetic' ? syntheticShipPlan(L, W, hash(`${boat.id}:bow`) < 0.5 ? -1 : 1) : frame.local;
+  const P = options.parts ?? houseboatPartsOn();
+  // G5: the berth read from the own ground. A ship moored end-on lies stern to the quay, so its bow end comes from the berth.
+  const quayP = P ? quayPlan(frame, boat.quay, origin) : null;
+  const bowAt = (P ? bowEndFromBerth(quayP) : null) ?? (hash(`${boat.id}:bow`) < 0.5 ? -1 : 1);
+  const local = receipt.hull === 'synthetic' ? syntheticShipPlan(L, W, bowAt) : frame.local;
   const pts = receipt.hull === 'synthetic' ? local.map(([a, b]) => { const p = at(a, b, 0); return [p[0], p[1]] as [number, number]; }) : frame.pts;
   const dir = (a: number, b: number, z: number): V3 => [ux * a + vx * b, uy * a + vy * b, z];
   const sink = new Sink(), id = boat.id;
   // G3-G8 parts: `P` turns them on (far and near); `near` adds the near tier's detail.
-  const P = options.parts ?? houseboatPartsOn(), tier: Tier = P && options.tier === 'near' ? 'near' : 'far', near = tier === 'near';
+  const tier: Tier = P && options.tier === 'near' ? 'near' : 'far', near = tier === 'near';
   const fr: BoatXY = { at, dir }, rnd = (salt: string) => hash(`${id}:${salt}`);
-  const waterSide: 1 | -1 = hash(`${id}:water`) < 0.5 ? -1 : 1;
+  const waterSide: 1 | -1 = (quayP && quayP.axis === 'v' ? (-quayP.sign as 1 | -1) : null) ?? (hash(`${id}:water`) < 0.5 ? -1 : 1);
+  /** G5 (near tier): gangway, mooring lines and fenders to the quay, added to the boat's own triangles. */
+  const moor = (deckZ: number, gangwayAt?: number) => { if (near && quayP) sink.tris.push(...quayFittings(frame, quayP, { deckZ, gangwayAt })); };
   /** Openings planned along a side wall (G6) and drawn. */
   const wall = (start: number, end: number, wallB: number, floor: number, vocab: WallVocab, salt: string): Opening[] => {
     const plan = planOpenings(start, end, vocab, k => rnd(`${salt}:${k}`));
@@ -346,6 +371,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
   if (form === 'pontoon') {
     // Too big for one cabin box (OVERSIZE_ARK_M2): the mapped pontoon alone, decked.
     pontoon(pts, WATERLINE, 0.5, pick(ARK_HULLS, id, 'hull'));
+    moor(0.5);
     return { id, tris: sink.tris };
   }
   if (form === 'ark') {
@@ -383,6 +409,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     sink.quad(at(doorA, -0.45, hullTop + 0.05), at(doorA, 0.45, hullTop + 0.05), at(doorA, 0.45, hullTop + 2.05), at(doorA, -0.45, hullTop + 2.05), doorHex, endDir);
     if (half > 1.6) sink.quad(at(doorA, 0.8, hullTop + 0.9), at(doorA, Math.min(half - 0.3, 2.2), hullTop + 0.9), at(doorA, Math.min(half - 0.3, 2.2), hullTop + 1.9), at(doorA, 0.8, hullTop + 1.9), GLASS, endDir);
     const deckMid = deckAtStart ? -L / 2 + deckLen * 0.5 : L / 2 - deckLen * 0.5;
+    moor(deckZ, deckMid);
     if (W > 2.6) plant(deckMid, -W / 2 + 0.55, deckZ, 'p1');
     if (W > 4 && hash(`${id}:p2`) < 0.7) plant(deckMid, W / 2 - 0.55, deckZ, 'p2');
     const roofKind = arkRoof(boat);
@@ -551,6 +578,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
           if (rnd('dinghy') < DECK_LIFE.dinghy) dinghy(sink, fr, (c0 + c1) / 2, waterSide * (W / 2 + 0.85), Math.min(3.4, L * 0.25), pick(PART_COLOURS.dinghy, id, 'dinghy'), WATERLINE);
         }
       }
+      moor(hullTop);
       return { id, tris: sink.tris };
     }
     const half = Math.max(0.8, W / 2 - 0.55), k = half / (W / 2);
@@ -672,6 +700,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
         for (const s of [-1, 1]) sink.quad(at(staffA, 0, zb), at(a1, 0, zb), at(a1, 0, zt), at(staffA, 0, zt), FLAG[kFlag], dir(0, s, 0));
       }
     }
+    moor(hullTop);
   }
   return { id, tris: sink.tris };
 }

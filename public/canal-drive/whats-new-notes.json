@@ -3,6 +3,122 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Houseboats are tied to the quay",
+      "text": "Close up, a houseboat now has a gangway with handrails from its deck to the quay, two mooring lines and fenders on the quay side. Which side faces the quay is read from the ground around each berth, so the sliding doors and big windows of an ark face the water. Ships moored end-on, like those in the IJburg harbour, now lie stern to the jetty and bow to the water.",
+      "where": [
+        4.88717,
+        52.37896
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-houseboat-quay-before.jpg",
+          "guard": {
+            "target": [
+              0.0,
+              0.45,
+              0.45,
+              0.35
+            ]
+          },
+          "alt": "Houseboat on the Prinsengracht floating free of the quay",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-houseboat-quay-after.jpg",
+          "alt": "The same houseboat with a gangway and mooring lines to the quay",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Barges look like barges",
+      "text": "Converted barges (woonschepen) now have a low cambered hold roof running the length of the hold, with portholes and skylight hatches, instead of a tall box cabin with house windows. Close by they get a lofted hull with a raked bow, a rubbing strake, a rudder, bollards and a windlass. Roofs the aerial photo shows as solar panels or sedum now carry them.",
+      "where": [
+        4.965,
+        52.3819
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-houseboat-barges-before.jpg",
+          "guard": {
+            "target": [
+              0.75,
+              0.05,
+              0.25,
+              0.95
+            ]
+          },
+          "alt": "Row of barges with tall box cabins",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-houseboat-barges-after.jpg",
+          "alt": "The same row with low hold roofs, portholes and hatches",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Two-storey houseboats",
+      "text": "About 200 houseboats now have two storeys, measured from the national height survey (AHN). Before, only boats that OSM tagged with a level count could be taller than one storey.",
+      "where": [
+        4.84815,
+        52.34165
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-houseboat-storeys-before.jpg",
+          "guard": {
+            "target": [
+              0.7,
+              0.35,
+              0.25,
+              0.6
+            ]
+          },
+          "alt": "Arks all drawn one storey high",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-houseboat-storeys-after.jpg",
+          "alt": "Several of the same arks drawn two storeys high",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Sailing barges in the Museumhaven",
+      "text": "The historic barges moored in the Museumhaven by NEMO now have a mast, a boom with the sail furled, leeboards and tarred hatch covers.",
+      "where": [
+        4.9127,
+        52.3733
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-museumhaven-before.jpg",
+          "guard": {
+            "target": [
+              0.5,
+              0.05,
+              0.5,
+              0.95
+            ]
+          },
+          "alt": "Museumhaven barges without masts",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-museumhaven-after.jpg",
+          "alt": "The same barges with masts, booms and leeboards",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "Road decks over the tracks no longer end in a cliff",
       "text": "Where a road bridge over the railway ends over ground the height survey could not see, the deck used to hold its full height to the very end and then drop into a jagged wall. It now holds its height only over the tracks and then ramps down. Westrandweg in Westpoort and the A10 over the IJburg tram line both read as one smooth road now. At Haarlemmer Houttuinen the railway viaduct now steps down gently to the embankment at its east end, with the arches under it unchanged.",
       "where": [

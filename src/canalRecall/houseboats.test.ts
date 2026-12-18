@@ -212,7 +212,9 @@ test('G8: solar and sedum only where the photo reads them, and the receipt says 
   // A gabled ark cannot carry the cover: read, not drawn.
   assert.equal(houseboatReceipt({ ...solar, roof: 'gabled' }).roofCover, 'read-not-drawn');
   // Hashed choices are receipted as such.
-  assert.equal(houseboatReceipt(plain).waterSide, 'hash');
+  // The water side comes from the berth when one was read (G5), else a hash of the id.
+  assert.equal(houseboatReceipt(plain).waterSide, plain.quay?.berth === 'alongside' ? 'quay' : 'hash');
+  assert.equal(houseboatReceipt({ ...plain, quay: undefined }).waterSide, 'hash');
   assert.equal(houseboatReceipt(plain).deckLife, 'hash');
   assert.equal(houseboatReceipt(byId.get('w268508334')!).waterSide, 'none');
 });
@@ -239,4 +241,16 @@ test('G3 tiers: near tiles are the z18 tiles with boats within 60 m of the rider
   const held = nearBoatTiles(on, byZ18, near);
   assert.ok([...nearBoatTiles(on, byZ18)].every((k) => held.has(k)));
   assert.equal(nearBoatTiles(museum, new Map()).size, 0);
+});
+
+test('G5 and G7: berth fittings on the near tier only, storeys receipted', () => {
+  const ark = byId.get('w266604436')!;
+  assert.equal(houseboatReceipt(ark).quay, 'read');
+  const far = houseboatGeometry(ark, at0, { parts: true })!.tris.length;
+  const near = houseboatGeometry(ark, at0, { tier: 'near', parts: true })!.tris.length;
+  const nearNoQuay = houseboatGeometry({ ...ark, quay: undefined }, at0, { tier: 'near', parts: true })!.tris.length;
+  assert.ok(near - nearNoQuay >= 60 && near - nearNoQuay <= 120, `fittings add ${near - nearNoQuay} triangles`);
+  assert.equal(houseboatGeometry({ ...ark, quay: undefined }, at0, { parts: true })!.tris.length, far, 'far tier carries no fittings');
+  assert.equal(houseboatReceipt(byId.get('w276997922')!).levels, 'ahn');
+  assert.equal(houseboatReceipt({ ...ark, levels: undefined, levelsFrom: undefined }).levels, 'default');
 });
