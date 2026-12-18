@@ -17,6 +17,9 @@
  * the dressed fronts it replaced.)
  *
  * Names are never invented: the live names come from the shop-templates extract only, matched exactly (`liveMatches`).
+ * A logo that names the live tenant's brand under another spelling (`aliasMatches`: Bvlgari / BULGARI, Boss / Hugo
+ * Boss, Zegna / ERMENEGILDO) is kept: the bespoke logo is right, and better than the live sign, which would draw the
+ * extract's spelling (or its typo, MASSIMU DUTTI).
  * Pure: the driver supplies the live names and the logo lookup.
  */
 import type {ShopfrontIntent} from '../buildingRecipe/intent.ts';
@@ -33,6 +36,43 @@ export function nameKey(s: string): string {
 
 /** True when the sign names one of the live names exactly (as `nameKey`s). */
 export const liveMatches = (sign: string, live: readonly string[]): boolean => live.some(n => nameKey(n) === nameKey(sign) && nameKey(sign) !== '');
+
+/**
+ * One brand, several spellings (as `nameKey`s): a house's own spelling, a line name, a short name, and spellings the
+ * shop-templates extract carries (its typos included). The first is the group's name.
+ */
+export const BRAND_ALIASES: readonly (readonly string[])[] = [
+  ['BVLGARI', 'BULGARI'],
+  ['ZEGNA', 'ERMENEGILDO ZEGNA', 'ERMENEGILDO'],
+  ['HUGO BOSS', 'BOSS', 'HUGO'],
+  ['MASSIMO DUTTI', 'MASSIMU DUTTI'],
+  ['VAN CLEEF ARPELS', 'VAN CLEEF'],
+];
+
+const canonicalKey = (s: string): string => { const k = nameKey(s); return BRAND_ALIASES.find(g => g.includes(k))?.[0] ?? k; };
+
+/** `inner` occurs in `outer` as a run of whole tokens. */
+const containsTokens = (outer: string, inner: string): boolean => (` ${outer} `).includes(` ${inner} `);
+
+/**
+ * True when the sign names one of the live names' brand under another spelling: the same alias group
+ * (`BRAND_ALIASES`), or one name a run of whole tokens of the other (VAN CLEEF in VAN CLEEF ARPELS, BOSS in HUGO BOSS),
+ * that run at least 4 letters long. Case, accents, `&` and filler words are ignored (`nameKey`).
+ */
+export function aliasMatches(sign: string, live: readonly string[]): boolean {
+  const s = canonicalKey(sign);
+  if (!s) return false;
+  return live.some(n => {
+    const l = canonicalKey(n);
+    if (!l) return false;
+    if (l === s) return true;
+    const [short, long] = l.length <= s.length ? [l, s] : [s, l];
+    return short.replace(/ /g, '').length >= 4 && containsTokens(long, short);
+  });
+}
+
+/** The reason a logo of the live tenant's brand, under another spelling, is kept. */
+export const ALIAS_KEEP = 'same brand as live tenant (alias); bespoke logo kept';
 
 /** The photo shows the shop closed for works or empty: a hoarding over the ground floor, empty windows, a to-let board. */
 export const TEMPORARY_FRONT = /\bhoarding\b|\bempty windows?\b|\bto-let\b/i;
@@ -63,6 +103,7 @@ export function decideBespoke(sf: Partial<ShopfrontIntent>, groundFront: boolean
   }
   const text = sf.sign && typeof sf.sign === 'object' ? sf.sign.text : undefined;
   if (text && logo(text) && live.length && !liveMatches(text, live)) {
+    if (aliasMatches(text, live)) return {kind: 'keep', why: `logo ${text}: ${ALIAS_KEEP} (${live.join(' / ')})`};
     if (slotable) return {kind: 'retail-slot', why: `logo ${text} is not the live tenant (${live.join(' / ')})`};
     return {kind: 'keep', why: `logo ${text} is not the live tenant (${live.join(' / ')}), but a slot cannot express the front`};
   }

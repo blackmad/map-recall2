@@ -40,11 +40,21 @@ const liveFor = (pandId: string): string[] => {
 };
 
 /**
- * Slots held back, `<face>` -> `<pandId>/<where>` -> why (kept as they are). Each was converted, compiled and audited,
- * and the slot broke the face's install gate.
+ * Slots held back, `<face>` -> `<pandId>/<where>` -> why (kept as they are). A slot that broke the face's install gate
+ * (converted, compiled and audited); a logo of the live tenant's brand under another spelling (integrator, 2026-12-18:
+ * the bespoke logo is right and better than the live sign, which would draw MASSIMU DUTTI / ERMENEGILDO; bespokeSlot.ts
+ * `aliasMatches` now keeps these by itself, pinned here so a change to the alias rule cannot hand them over).
  */
+const ALIAS = 'same brand as live tenant (alias); bespoke logo kept';
 const KEEPS: Record<string, Record<string, string>> = {
+  'hooft-111-133': {'0363100012153582/design.fronts[0]': `${ALIAS}: Massimo Dutti, live MASSIMU DUTTI (PC Hooftstraat 131)`},
+  'hooft-114-142': {
+    '0363100012165739/design.fronts[0]': `${ALIAS}: Van Cleef & Arpels, live VAN CLEEF (PC Hooftstraat 140)`,
+    '0363100012080749/design.fronts[0]': `${ALIAS}: Boss, live Hugo Boss (PC Hooftstraat 118-120D)`,
+  },
+  'hooft-30-78': {'0363100012155759/design.fronts[0]': `${ALIAS}: Zegna, live ERMENEGILDO (PC Hooftstraat 76)`},
   'hooft-67-99': {
+    '0363100012161000/design.fronts[0]': `${ALIAS}: Bvlgari, live BULGARI (PC Hooftstraat 73)`,
     '0363100012159753/design.fronts[0]': 'Celine logo, live KAREN MILLEN (PC Hooftstraat 71): as a slot the GLB audit reads a 0.018 m2 sliver of an upper window frame of No. 79 (166585, geometry unchanged) outside its wall, opening-outside-m2 0.01 -> 0.03 past the 0.02 slack; audit artefact, kept so the face installs with only its base failures',
   },
 };

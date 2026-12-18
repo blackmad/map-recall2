@@ -5,10 +5,10 @@
  */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {applyBespokeSlots, decideBespoke, liveMatches, nameKey} from './bespokeSlot.ts';
+import {aliasMatches, applyBespokeSlots, decideBespoke, liveMatches, nameKey} from './bespokeSlot.ts';
 import {rewriteShopfrontObjects} from './retailSlotMigrate.ts';
 
-const logo = (t: string) => ['DIOR', 'PRADA', 'CELINE', 'ZADIG & VOLTAIRE', 'MASSIMO DUTTI'].includes(t.toUpperCase()) ? {slug: t} : null;
+const logo = (t: string) => ['DIOR', 'PRADA', 'CELINE', 'ZADIG & VOLTAIRE', 'MASSIMO DUTTI', 'BVLGARI', 'BOSS', 'WEEKEND'].includes(t.toUpperCase()) ? {slug: t} : null;
 const lux = (o: object = {}) => ({colour: '#1c1c1a', fascia: true, display: '#e8c890', ...o});
 
 test('nameKey / liveMatches: exact as tokens, never a near spelling', () => {
@@ -19,6 +19,36 @@ test('nameKey / liveMatches: exact as tokens, never a near spelling', () => {
   assert.ok(!liveMatches('MASSIMO DUTTI', ['MASSIMU DUTTI']));
   assert.ok(!liveMatches('BOSS', ['Hugo Boss']));
   assert.ok(!liveMatches('&', ['']));
+});
+
+test('aliasMatches: one brand under another spelling (PC Hooftstraat 73, 76, 118-120D, 131, 140), never another brand', () => {
+  assert.ok(aliasMatches('BVLGARI', ['BULGARI']));
+  assert.ok(aliasMatches('Bvlgari', ['bulgari']));
+  assert.ok(aliasMatches('ZEGNA', ['ERMENEGILDO']));
+  assert.ok(aliasMatches('Zegna', ['Ermenegildo Zegna']));
+  assert.ok(aliasMatches('BOSS', ['hugo boss', 'Hugo Boss']));
+  assert.ok(aliasMatches('MASSIMO DUTTI', ['MASSIMU DUTTI']));
+  assert.ok(aliasMatches('VAN CLEEF & ARPELS', ['VAN CLEEF']));
+  assert.ok(aliasMatches('Van Cleef & Arpels', ['Van Cleef and Arpels']));
+  assert.ok(aliasMatches('Hermès', ['HERMES PARIS']), 'containment, accents folded');
+  // Other brands on the same street: never an alias.
+  assert.ok(!aliasMatches('WEEKEND', ['MAX MARA']));
+  assert.ok(!aliasMatches('IWC', ['CARTIER']));
+  assert.ok(!aliasMatches('CELINE', ['KAREN MILLEN']));
+  assert.ok(!aliasMatches('FENDI', ['JIMMY CHOO']));
+  // Containment is by whole tokens, and at least 4 letters: no substring or short-token matches.
+  assert.ok(!aliasMatches('DIOR', ['DIORAMA']));
+  assert.ok(!aliasMatches('S', ['CHURCH S']));
+  assert.ok(!aliasMatches('&', ['']));
+});
+
+test('decideBespoke: a logo of the live brand under another spelling is kept', () => {
+  const a = decideBespoke(lux({sign: {text: 'BVLGARI', textColour: '#fff'}}), false, ['BULGARI'], logo);
+  assert.equal(a.kind, 'keep');
+  assert.match(a.why, /same brand as live tenant \(alias\); bespoke logo kept/);
+  assert.equal(decideBespoke(lux({sign: {text: 'BOSS', textColour: '#fff'}}), false, ['Hugo Boss'], logo).kind, 'keep');
+  assert.equal(decideBespoke(lux({sign: {text: 'MASSIMO DUTTI', textColour: '#fff'}}), false, ['MASSIMU DUTTI'], logo).kind, 'keep');
+  assert.equal(decideBespoke(lux({sign: {text: 'WEEKEND', textColour: '#fff'}}), false, ['MAX MARA'], logo).kind, 'retail-slot');
 });
 
 test('decideBespoke: kept by default; a stale logo or a closed shop over a named tenant goes to the live layer', () => {
