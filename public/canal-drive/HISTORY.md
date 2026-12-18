@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Registered decks round 3 and the 5 km records ring (2026-12-18)
+
+- Behind `?dryWayDecks=registered` only (default byte-identical): decks for bridge chains that also cross water, the
+  hole along the whole deck where the record has a street level, overlapping records taper as one, a T-junction seal
+  for the pale lines along deck sides, and the lowest street level wins where two overlap. Edge ceilings lowered on
+  21 records. Four hand records hold their streetsUnder levels (`game.levelsHeld`) until David decides on level steps.
+- Records: every census row within 5 km of the Dam decided; the 8 km ring drafted. Review stamps carry the lane, not a
+  model name.
+
 ## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
 
 - A tunnel slot can carry a lid (`Cut.cover`, tunnels.ts `coverSlot`), turned on by a reviewed crossing record with
