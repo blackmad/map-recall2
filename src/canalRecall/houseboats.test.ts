@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import './houseboatKit.test.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
@@ -155,4 +156,101 @@ test('oversize arks draw a bare pontoon', async () => {
   assert.equal(houseboatReceipt(big).draw, 'pontoon');
   assert.ok(houseboatGeometry(big, origin)!.tris.every((t) => t.p.every((p) => p[2] <= 0.5)), 'nothing stands on it');
   assert.equal(houseboatReceipt({ ...big, form: 'barge' }).draw, 'barge', 'a big ship stays a ship');
+});
+
+// Houseboat plan G3-G8 (2026-12-18): parts, tiers and receipts.
+import crypto from 'node:crypto';
+import { houseboatReceipt, MUSEUMHAVEN } from './houseboats.ts';
+import { PART_COLOURS } from './houseboatParts.ts';
+import './houseboatParts.test.ts';
+
+const byId = new Map(boats.map((b) => [b.id, b]));
+const at0 = { lng: 4.9, lat: 52.37 };
+
+test('parts off reproduces the pre-G3 mesh byte for byte', () => {
+  // sha256 of JSON.stringify(houseboatGeometry(boat, {4.9, 52.37})) on main before G3 (extract of 2026-12-17).
+  const pinned: Record<string, string> = { w266659815: 'cc05215f4b9467e3', w268508334: '2e384eabb7bba0bf', w266555535: '17ceee1d3acdd97b', w399278733: '7f64c5be24d0ee4a', w174999382: '28285c397ad0ca24' };
+  for (const [id, sha] of Object.entries(pinned)) {
+    const g = houseboatGeometry(byId.get(id)!, at0, { parts: false });
+    assert.equal(crypto.createHash('sha256').update(JSON.stringify(g)).digest('hex').slice(0, 16), sha, `${id}: parts off is the old mesh`);
+  }
+});
+
+test('G4: a woonschip lives under a low cambered hold roof with portholes; the near tier lofts the hull', () => {
+  const boat = byId.get('w268508334')!, f = houseboatFrame(boat, at0)!;
+  const g = houseboatGeometry(boat, at0, { parts: true })!, old = houseboatGeometry(boat, at0, { parts: false })!;
+  const roofHex = boat.roofHex!;
+  const along = (t: (typeof g.tris)[number]) => t.p.reduce((a, p) => a + (p[0] - f.cx) * f.ux + (p[1] - f.cy) * f.uy, 0) / 3;
+  const mid = (gg: typeof g) => gg.tris.filter((t) => t.hex === roofHex && Math.abs(along(t)) < f.length * 0.2 && t.n[2] > 0.5);
+  const top = (gg: typeof g) => Math.max(...mid(gg).flatMap((t) => t.p.map((p) => p[2])));
+  assert.ok(top(g) < 0.9 + 1.45 && top(g) < top(old) - 0.4, `hold roof crown ${top(g).toFixed(2)} m, old cabin roof ${top(old).toFixed(2)} m`);
+  assert.ok(new Set(mid(g).map((t) => t.n[2].toFixed(2))).size > 1, 'the hold roof is cambered, not flat');
+  const near = houseboatGeometry(boat, at0, { tier: 'near', parts: true })!;
+  assert.ok(near.tris.some((t) => t.hex === PART_COLOURS.brass), 'brass-rimmed portholes up close');
+  assert.ok(near.tris.length > 600 && near.tris.length <= 2000, `near tier ${near.tris.length}`);
+});
+
+test('G4: open barges in the Museumhaven carry a sailing rig; elsewhere none', () => {
+  const haven = boats.filter((b) => houseboatReceipt(b).rig === 'location');
+  assert.ok(haven.length >= 12, `Museumhaven rigs (${haven.length})`);
+  for (const b of haven) { const [lng, lat] = b.ring[0]; assert.ok(lng >= MUSEUMHAVEN[0] && lng <= MUSEUMHAVEN[2] && lat >= MUSEUMHAVEN[1] && lat <= MUSEUMHAVEN[3]); }
+  const rigged = houseboatGeometry(haven[0], at0, { parts: true })!;
+  assert.ok(Math.max(...rigged.tris.flatMap((t) => t.p.map((p) => p[2]))) > 10, 'a mast');
+  assert.ok(rigged.tris.some((t) => t.hex === PART_COLOURS.leeboard), 'leeboards');
+  const plain = houseboatGeometry(byId.get('w268508334')!, at0, { parts: true })!;
+  assert.ok(!plain.tris.some((t) => t.hex === PART_COLOURS.leeboard));
+});
+
+test('G8: solar and sedum only where the photo reads them, and the receipt says so', () => {
+  const solar = byId.get('w266907899')!, sedumBoat = byId.get('w630858027')!, plain = byId.get('w266659815')!;
+  assert.equal(houseboatReceipt(solar).roofCover, 'solar');
+  assert.equal(houseboatReceipt(sedumBoat).roofCover, 'sedum');
+  assert.equal(houseboatReceipt(plain).roofCover, 'none');
+  assert.ok(houseboatGeometry(solar, at0, { parts: true })!.tris.some((t) => t.hex === PART_COLOURS.panel), 'solar panels');
+  assert.ok(!houseboatGeometry(plain, at0, { parts: true })!.tris.some((t) => t.hex === PART_COLOURS.panel));
+  assert.ok(houseboatGeometry(sedumBoat, at0, { tier: 'near', parts: true })!.tris.some((t) => (PART_COLOURS.sedum as readonly string[]).includes(t.hex)), 'sedum clumps');
+  // A gabled ark cannot carry the cover: read, not drawn.
+  assert.equal(houseboatReceipt({ ...solar, roof: 'gabled' }).roofCover, 'read-not-drawn');
+  // Hashed choices are receipted as such.
+  // The water side comes from the berth when one was read (G5), else a hash of the id.
+  assert.equal(houseboatReceipt(plain).waterSide, plain.quay?.berth === 'alongside' ? 'quay' : 'hash');
+  assert.equal(houseboatReceipt({ ...plain, quay: undefined }).waterSide, 'hash');
+  assert.equal(houseboatReceipt(plain).deckLife, 'hash');
+  assert.equal(houseboatReceipt(byId.get('w268508334')!).waterSide, 'none');
+});
+
+test('G6: an ark opens to the water side only (sliding door, picture windows)', () => {
+  const boat = byId.get('w266659815')!, f = houseboatFrame(boat, at0)!;
+  const g = houseboatGeometry(boat, at0, { parts: true })!;
+  const tall = g.tris.filter((t) => t.hex === '#4d687d' && Math.max(...t.p.map((p) => p[2])) - Math.min(...t.p.map((p) => p[2])) > 1.5);
+  assert.ok(tall.length >= 2, 'tall glass: a sliding door or picture windows');
+  const sides = new Set(tall.map((t) => Math.sign((t.p[0][0] - f.cx) * f.vx + (t.p[0][1] - f.cy) * f.vy)));
+  assert.equal(sides.size, 1, 'all on one side, the water side');
+});
+
+test('G3 tiers: near tiles are the z18 tiles with boats within 60 m of the rider, held to 90 m', async () => {
+  const { nearBoatTiles, NEAR_BOAT_ZOOM } = await import('./houseboatTiers.ts');
+  const byZ18 = houseboatsByTile(boats, NEAR_BOAT_ZOOM);
+  const museum: [number, number] = [4.882602, 52.3701526];
+  const near = nearBoatTiles(museum, byZ18);
+  assert.ok(near.size >= 1 && [...near].every((k) => byZ18.has(k)), 'only tiles that hold boats');
+  const ids = new Set([...near].flatMap((k) => byZ18.get(k)!.map((b) => b.id)));
+  assert.ok(ids.has('w174999382'), 'the Houseboat Museum barge is in the near tier at its door');
+  // 75 m on: tiles wanted at the start stay (hysteresis), none appear that are past 60 m.
+  const on: [number, number] = [museum[0], museum[1] + 75 / 110540];
+  const held = nearBoatTiles(on, byZ18, near);
+  assert.ok([...nearBoatTiles(on, byZ18)].every((k) => held.has(k)));
+  assert.equal(nearBoatTiles(museum, new Map()).size, 0);
+});
+
+test('G5 and G7: berth fittings on the near tier only, storeys receipted', () => {
+  const ark = byId.get('w266604436')!;
+  assert.equal(houseboatReceipt(ark).quay, 'read');
+  const far = houseboatGeometry(ark, at0, { parts: true })!.tris.length;
+  const near = houseboatGeometry(ark, at0, { tier: 'near', parts: true })!.tris.length;
+  const nearNoQuay = houseboatGeometry({ ...ark, quay: undefined }, at0, { tier: 'near', parts: true })!.tris.length;
+  assert.ok(near - nearNoQuay >= 60 && near - nearNoQuay <= 120, `fittings add ${near - nearNoQuay} triangles`);
+  assert.equal(houseboatGeometry({ ...ark, quay: undefined }, at0, { parts: true })!.tris.length, far, 'far tier carries no fittings');
+  assert.equal(houseboatReceipt(byId.get('w276997922')!).levels, 'ahn');
+  assert.equal(houseboatReceipt({ ...ark, levels: undefined, levelsFrom: undefined }).levels, 'default');
 });

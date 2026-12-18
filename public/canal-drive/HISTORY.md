@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Houseboat generator G3-G8: shared kit, near tier, hold roofs, quays, storeys (2026-12-18)
+
+- G3: the pure geometry of `scripts/landmarks/houseboat-kit.ts` moved to `src/canalRecall/houseboatKit.ts` (bespoke
+  GLBs byte-identical against a fresh build); generator parts in `houseboatParts.ts`. A near tier copies the near-room
+  mechanism (`houseboatTiers.ts`): z18 `boats:near:` chunks within 60 m (kept to 90 m), far chunks hide those boats.
+  Far tier +0.14 % triangles (533,954 for 2,864 boats; check fails above +1 %); near tier median 589, max 1,511 per
+  boat. `?houseboatParts=0` gives the pre-G3 mesh byte for byte; `?nearBoats=0` drops the near tier.
+- G4: woonschip cabin is the hold roof (0.95 m walls, cambered, portholes, hatches); near tier lofts the hull (raked
+  stem, strake, rudder, bollards, windlass). Open barges in the MUSEUMHAVEN box get a sailing-barge rig by location.
+- G5: `houseboatQuay.ts` reads each berth ahead of time from the own ground (`scripts/houseboat-kinds/quays.ts
+  --publish` writes `quay` into houseboats.json, +0.4 MB): 2,348 alongside, 196 end-on, 194 rafted, 77 open, 49 on
+  land. Near tier draws gangway (gap <= 4 m), two lines and fenders (<= 116 triangles). The quay side sets G6's water
+  side and an end-on ship's bow (stern to the jetty). Quay tops are relative to the own ground's water level.
+- G6: openings planned per wall (sliding door and picture windows to the water, a blank utility stretch to the quay).
+- G7: storeys from AHN4 `dsm_05m` (PDOK WCS, tiles cached in `.cache/bag-gaps-ahn/`), `levelsFrom: 'ahn'`; 1,738 boats
+  gain levels, 205 two storeys; 0 wrong calls on the 108 OSM-tagged boats (13 left unanswered). Bands 1.8-4.0 / 5.0-7.2
+  / 8.0-10.5 m above NAP -0.40, and a second storey must cover 35 % of the outline.
+- G8: solar and sedum drawn from the photo's roof class; terraces, dinghies and bikes are near tier only, by hash.
+- Receipts gained waterSide, rig, roofCover, deckLife, levels, quay. In-game check (Prinsengracht by the
+  Noordermarkt): trees on this pose load after the settle signal in headless runs; that is timing, not this change.
 ## Teach then test and a second chance (2026-12-17)
 
 - Design rethink classic changes 1 and 3 (https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz).

@@ -265,12 +265,13 @@ closer camera and the arrival card in the overlay", "Delivery round v0"). Left, 
 - One-off 5, floating office complex w844373451 (52.4112, 4.8774): not built, not identified. The 2026 photo shows at
   least three linked pontoons (planted-roof barge, solar/glass pontoon, white walkways); the 2025-09-22 panorama
   (`recording_2025-09-22_07-53-54_02075`) shows a black timber mono-pitch building. Draws as a bare pontoon (G2).
-- Generator G3 (shared typed kit, two tiers), G4 (lofted hulls, hold-roof barges, sailing barge for the Museumhaven),
-  G5 (gangway and lines to the quay from `ownGround/moorings.ts`), G6 (window vocabulary), G7 (storeys from AHN),
-  G8 (solar/sedum from the roof class, terraces, dinghies). G3 should start after the low-poly thread's
-  Nessy/Najade/Doris merge.
-- Synthetic ship hulls on rectangles hash their bow end; most IJburg bows face the water on the photo. Read the bow
-  end from the berth (the quay side is the stern) once G5 knows the land edges.
+- Generator follow-ups after G3-G8 (2026-12-18): partial upper storeys (many of the 205 two-storey arks have the
+  upper floor over 35-80 % of the hull; store `shareAbove` from storeyLevels.ts and draw that share); IJburg harbour
+  ships are white multi-deck passenger/hotel ships, still drawn as single-storey hullboxes; barge solar is under-read
+  (the roof-class pass calls many Nieuwe Vaart panels grey); rigs go by location only (no square rig, tug or steam
+  hull); rafted boats get no lines to their neighbour; gangways rise ~0.9 m above water when the own ground is off;
+  AHN is 2020, so boats replaced since carry the old height; near-tier GPU cost on a phone is unmeasured.
+- Synthetic ship hulls moored alongside still hash their bow end (end-on ones read it from the berth since G5).
 - 21 long rectangles were unseen (trees, shadow) and stay arks; the remaining 1,192 boats without a photo form rely
   on the shape classifier.
 - `houseboat-schoonschip-south` (on w294351816) is a De Ceuvel boat, not Schoonschip: rename or rebuild it with the
