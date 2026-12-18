@@ -1,5 +1,40 @@
 # Canal Recall — what is built
 
+## Door reveal, shadow depth 0.85 and roof depth, all on (2026-12-17)
+
+- David liked the window recess ("windows are much better, wonder where else"); the plan "Cheap depth and shadow:
+  where to paint next" ranked roofs, doors, ground shadows. David 2026-12-17: a darker shaded side is fine if the
+  sunlit side stays as bright; the door reveal goes on by default once its pair reads.
+- **Door reveal, `?doorRecess` (look/doorRecess.ts), on.** Painted in `bayTextures.ts` like the window recess: shaded
+  head and far jamb outside the frame, the head's shadow down the top 12 % of the leaf, a near-jamb line, a stone
+  step with a lit edge and drop shadow (`doorAt`, `quietDoorAt`, `portiekPair`, the canal ground door's jamb and
+  step). Through `p.shade`, so the tint mask is unchanged; no triangles; off hashes 401 cells identical to before. A
+  test keeps every changed pixel within `DOOR_REVEAL_PX` 8 of the case, under `DOOR_CLEAR_PX` 35. Stored atlases
+  painted off are keyed `~doorRecess0`. It reaches generic painted doors only (far side of the street, ride
+  distance); near doors at the four frame poses are geometry, and the phone shows no change.
+- **Roof depth, `?roofDepth` (look/roofDepth.ts), on** (David, asked whether to turn it on: "up to you!"; turned on
+  the same evening; `?roofDepth=0` turns it off). Each pitched slope vertex carries its height on its own
+  plane in accent.a (0 eaves to 250 ridge; 255 before), so no triangles; the fragment gets slope length from screen
+  derivatives, giving widths in metres: gutter 0.3 m ×0.70, ridge cap 0.15 m ×1.15 (×1.20 read as a seam), slope gain
+  ×0.94 → ×1.07. Lines full to 110 m, gone by 190 m (far roof tier), anti-aliased and dropped under 1–2 px as
+  `thinFade` does; the gain fades 190–300 m so the baked shells (no accent.a) do not step. Detail chunks are meshed
+  in the browser from world-v1 cells, so no world recompile is needed. Contact shade skips coded roof vertices.
+  Flat roofs left out: an inset rim is +5.2 % / +4.6 % triangles on tiles 33653/21540 and 33657/21542. A first
+  injection placed the function before `vFacDist` was declared and the program failed silently (buildings vanished);
+  the test now pins the declaration order. Pairs are same-page A/B (`__canalRecallRoofDepthMix`) because the
+  clearance pitch eases for seconds and separate loads drift up to 2.6°.
+- **Shadow depth, `?shadowDepth=0.7` (rendererShared/shadowDepth.ts), absent = today.** Sets how much of the sun a
+  cast shadow removes; sun, sky fill and exposure untouched, so every sunlit pixel is byte for byte as before. The
+  shared frame copies `rig.options.shadowIntensity` into the sun each frame, which is why writing
+  `sun.shadow.intensity` live never showed; the spec changes depth in-page. Shot at tier high in headless
+  SwiftShader (engine reported shadowsOn, 2048² map) at Eerste Helmersstraat, the square 190 m on, Bloemgracht and
+  Pieter Calandlaan, chase/close/fps. First-person means against default: lightHier sunlit −3.3 (walls −5.6, 49 %
+  of sunlit pixels move), 0.7 sunlit −0.00 / shadow −5.1, 0.85 sunlit −0.01 / shadow −9.1. Sky fill outweighs the sun
+  on level ground (3.03 vs 1.49), so even 1.0 only takes a shadow to sky light.
+- **Shadow depth 0.85 is the default** (David picked it from the sheet, same day): `SHADOW_FILL` 0.5 → 0.15.
+  `?shadowDepth=0.5` draws the old fill. LOOK.md's "brick `#9a5240` in cast shadow ≥ 70" floor is now pinned at the
+  0.5 fill in `building-look.spec.ts`; at the default the brick sits between sky-only and the 0.5 fill. Walls facing
+  away from the sun are untouched (no direct sun to remove).
 ## Food Center gate: the coloured triangles on the half-dome (2026-12-18)
 
 - David sent the photo of the gate: the white half-disc carries a ring of seven coloured triangles (green at the feet, orange and

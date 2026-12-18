@@ -43,8 +43,8 @@
   function rgbToLab(c) {
     const [r, g3, b] = c.map(lin);
     const x = (0.4124 * r + 0.3576 * g3 + 0.1805 * b) / 0.95047, y = 0.2126 * r + 0.7152 * g3 + 0.0722 * b, z = (0.0193 * r + 0.1192 * g3 + 0.9505 * b) / 1.08883;
-    const f6 = (t) => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116;
-    return [116 * f6(y) - 16, 500 * (f6(x) - f6(y)), 200 * (f6(y) - f6(z))];
+    const f7 = (t) => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116;
+    return [116 * f7(y) - 16, 500 * (f7(x) - f7(y)), 200 * (f7(y) - f7(z))];
   }
   function labToRgb([L, a, b]) {
     const fy = (L + 16) / 116, fx = fy + a / 500, fz = fy - b / 200;
@@ -526,15 +526,15 @@
     /** An axis-aligned box in local coordinates, all six faces unless `open` names some (e.g. 'bottom'). */
     box(u0, u1, v0, v1, z0, z1, part, hex, open = []) {
       const P2 = (u, v, z) => [u, v, z];
-      const f6 = (name2, a, b, c, d, hint) => {
+      const f7 = (name2, a, b, c, d, hint) => {
         if (!open.includes(name2)) this.quad(a, b, c, d, [0, 0], [1, 0], [1, 1], [0, 1], part, hint, hex);
       };
-      f6("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
-      f6("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
-      f6("u0", P2(u0, v0, z0), P2(u0, v1, z0), P2(u0, v1, z1), P2(u0, v0, z1), [-1, 0, 0]);
-      f6("u1", P2(u1, v0, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u1, v0, z1), [1, 0, 0]);
-      f6("v0", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v0, z1), P2(u0, v0, z1), [0, -1, 0]);
-      f6("v1", P2(u0, v1, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u0, v1, z1), [0, 1, 0]);
+      f7("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
+      f7("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
+      f7("u0", P2(u0, v0, z0), P2(u0, v1, z0), P2(u0, v1, z1), P2(u0, v0, z1), [-1, 0, 0]);
+      f7("u1", P2(u1, v0, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u1, v0, z1), [1, 0, 0]);
+      f7("v0", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v0, z1), P2(u0, v0, z1), [0, -1, 0]);
+      f7("v1", P2(u0, v1, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u0, v1, z1), [0, 1, 0]);
     }
   };
 
@@ -561,17 +561,17 @@
     /** A gathered curtain covers this share of its door. */
     gatheredShare: 0.3
   };
-  function redLightDoors(a0, a1, f6 = {}) {
+  function redLightDoors(a0, a1, f7 = {}) {
     const L = RED_LIGHT_LOOK, w = a1 - a0;
     if (!(w > L.postM * 2 + 0.4)) return [];
-    const n = f6.doors ?? Math.max(1, Math.round((w - L.postM) / L.doorM)), cell = (w - L.postM) / n;
+    const n = f7.doors ?? Math.max(1, Math.round((w - L.postM) / L.doorM)), cell = (w - L.postM) / n;
     return Array.from({ length: n }, (_, k) => [+(a0 + L.postM + k * cell).toFixed(4), +(a0 + (k + 1) * cell).toFixed(4)]);
   }
-  function drawRedLightFront(b, a0, a1, z0, o, f6 = {}) {
-    const L = RED_LIGHT_LOOK, doors = redLightDoors(a0, a1, f6);
+  function drawRedLightFront(b, a0, a1, z0, o, f7 = {}) {
+    const L = RED_LIGHT_LOOK, doors = redLightDoors(a0, a1, f7);
     if (!doors.length) return;
-    const head = z0 + (f6.headM ?? L.headM), bar = z0 + (head - z0) * L.transomShare, kick = z0 + L.kickM;
-    const frame = f6.frameHex ?? L.frameHex, curtain = f6.curtainHex ?? L.curtainHex, gathered = f6.curtains === "gathered";
+    const head = z0 + (f7.headM ?? L.headM), bar = z0 + (head - z0) * L.transomShare, kick = z0 + L.kickM;
+    const frame = f7.frameHex ?? L.frameHex, curtain = f7.curtainHex ?? L.curtainHex, gathered = f7.curtains === "gathered";
     const of = o + L.frameOutM;
     doors.forEach(([d0, d1], k) => {
       b.panel(d0, d1, o, z0, kick, L.kickHex);
@@ -589,8 +589,8 @@
     b.box(a0, end, o, of, head, head + L.barM, frame);
     b.box(a0, end, o, of + 0.02, z0, z0 + 0.06, frame);
     const tz0 = head + L.barM + L.tubeGapM, tz1 = tz0 + L.tubeM, to = o + L.tubeOutM;
-    if (f6.tube === "none") return;
-    if (f6.tube === "doors") for (const [d0, d1] of doors) b.box(d0 + L.tubeInsetM, d1 - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
+    if (f7.tube === "none") return;
+    if (f7.tube === "doors") for (const [d0, d1] of doors) b.box(d0 + L.tubeInsetM, d1 - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
     else b.box(a0 + L.tubeInsetM, end - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
   }
   function curtainPanel(b, c0, c1, o, z0, z1, hex) {
@@ -703,7 +703,7 @@
         const [pc, po] = plan[i], [qc, qo] = plan[i + 1], sl = Math.hypot(qc - pc, qo - po);
         if (sl < 0.05) continue;
         const nc = -(qo - po), no = qc - pc, nl = Math.hypot(nc, no), hint = H2(nc / nl, no / nl, 0);
-        const at = (f6, out2, z) => P2(pc + (qc - pc) * f6 + nc / nl * out2, po + (qo - po) * f6 + no / nl * out2, z);
+        const at = (f7, out2, z) => P2(pc + (qc - pc) * f7 + nc / nl * out2, po + (qo - po) * f7 + no / nl * out2, z);
         s.quad(at(0, 0, z0), at(1, 0, z0), at(1, 0, z1), at(0, 0, z1), s.wallUv(0, z0), s.wallUv(sl, z0), s.wallUv(sl, z1), s.wallUv(0, z1), "plate", hint);
         if (timber) {
           timberFace(s, at, hint, sl, kit.storeyM, z0, z1, rows, !!k.apron, i === 0 || i === 1 && openL, i === 2 || i === 1 && openR);
@@ -723,8 +723,8 @@
           strip(m, 1 - m, zt - Lk.frameM / 2, zt + Lk.frameM / 2);
           const nl2 = Math.max(1, Math.round(sl * (1 - 2 * m) / 0.9));
           if (nl2 > 1) for (let i2 = 1; i2 < nl2; i2++) {
-            const f6 = m + (1 - 2 * m) * i2 / nl2;
-            strip(f6 - fr / 2, f6 + fr / 2, za, zb);
+            const f7 = m + (1 - 2 * m) * i2 / nl2;
+            strip(f7 - fr / 2, f7 + fr / 2, za, zb);
           }
           else if (sl > 1.1) strip(0.5 - fr / 2, 0.5 + fr / 2, za, zt);
         }
@@ -768,14 +768,14 @@
       strip(0, 1, zt - T.transomM / 2, zt + T.transomM / 2);
       const nc = Math.max(1, Math.round(sl / T.casementM));
       for (let i = 1; i < nc; i++) {
-        const f6 = i / nc;
-        strip(f6 - mw / 2, f6 + mw / 2, za, zb);
+        const f7 = i / nc;
+        strip(f7 - mw / 2, f7 + mw / 2, za, zb);
       }
       const np = Math.max(2, Math.round(sl / T.toplightM));
       for (let i = 1; i < np; i++) {
-        const f6 = i / np;
-        if (nc > 1 && Array.from({ length: nc - 1 }, (_, j) => (j + 1) / nc).some((g3) => Math.abs(g3 - f6) < mw)) continue;
-        strip(f6 - bw / 2, f6 + bw / 2, zt, zb - T.railM);
+        const f7 = i / np;
+        if (nc > 1 && Array.from({ length: nc - 1 }, (_, j) => (j + 1) / nc).some((g3) => Math.abs(g3 - f7) < mw)) continue;
+        strip(f7 - bw / 2, f7 + bw / 2, zt, zb - T.railM);
       }
     }
   }
@@ -950,8 +950,8 @@
         const P2 = (cc, z) => [e * (L / 2 + o + 0.04), e * cc, z], d = E.diamondM / 2, zm = E.gableH * 0.55;
         s.quad(P2(c, zm - d), P2(c + d, zm), P2(c, zm + d), P2(c - d, zm), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], E.dark);
       } else q2(c - half, c + half, gz, gz + E.doorH + 0.35, PLATE_O + o, "plate");
-      const qd = frontQuadAt(s, L, e, o), dw = E.doorW / 2, f6 = E.frameM;
-      qd(c - dw - f6, c + dw + f6, gz, gz + E.doorH + f6, PLATE_O + 5e-3, "trim", wh);
+      const qd = frontQuadAt(s, L, e, o), dw = E.doorW / 2, f7 = E.frameM;
+      qd(c - dw - f7, c + dw + f7, gz, gz + E.doorH + f7, PLATE_O + 5e-3, "trim", wh);
       qd(c - dw, c + dw, gz, gz + E.doorH, GLASS_O + 5e-3, "trim", E.red);
       if (en.kind !== "door") {
         const cw = Math.min((bay ? E.bayCanopyW : E.canopyW) / 2, W2 / 2);
@@ -1064,7 +1064,7 @@
   }
   var PANES_LOOK = { footM: 0.9, headM: 0.3, rows: 2, paneM: 0.3, share: 0.42, widthShare: 0.62, barM: 0.035, mullionM: 0.08, overO: 0.045 };
   function drawPanes(s, kit, L, W2, e) {
-    const Pn = PANES_LOOK, p = kit.panes, wh = ERKER_LOOK.white, f6 = ERKER_LOOK.frameM, q2 = frontQuadAt(s, L, e, Pn.overO), rows = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
+    const Pn = PANES_LOOK, p = kit.panes, wh = ERKER_LOOK.white, f7 = ERKER_LOOK.frameM, q2 = frontQuadAt(s, L, e, Pn.overO), rows = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
     if (rows < 1) return;
     q2(-W2 / 2, W2 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
     const cw = W2 / p.cells, ww = cw * (p.widthShare ?? Pn.widthShare), share = p.share ?? Pn.share, pr = p.rows ?? Pn.rows, pane = p.paneM ?? Pn.paneM;
@@ -1076,11 +1076,11 @@
         const c0 = -W2 / 2 + i * cw + (cw - ww) / 2, c1 = c0 + ww;
         if (spans.some((k) => r < k.rows && c1 > k.c0 - 0.05 && c0 < k.c1 + 0.05)) continue;
         q2(c0, c1, za, zb, GLASS_O, "trim", ERKER_LOOK.glass);
-        q2(c0, c0 + f6, za, zb, FRAME_O, "trim", wh);
-        q2(c1 - f6, c1, za, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, zb - f6, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, za, za + f6, FRAME_O, "trim", wh);
-        q2(c0, c1, zt - f6 / 2, zt + f6 / 2, FRAME_O, "trim", wh);
+        q2(c0, c0 + f7, za, zb, FRAME_O, "trim", wh);
+        q2(c1 - f7, c1, za, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, zb - f7, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
+        q2(c0, c1, zt - f7 / 2, zt + f7 / 2, FRAME_O, "trim", wh);
         q2((c0 + c1) / 2 - Pn.mullionM / 2, (c0 + c1) / 2 + Pn.mullionM / 2, za, zt, FRAME_O, "trim", wh);
         const n = Math.max(2, Math.round((c1 - c0) / pane));
         for (let j = 1; j < n; j++) {
@@ -1103,14 +1103,14 @@
     return (c0, c1, z0, z1, o, part, hex, hint = [e, 0, 0]) => s.quad(P2(c0, o, z0), P2(c1, o, z0), P2(c1, o, z1), P2(c0, o, z1), part === "plate" ? s.wallUv(c0, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z1) : [0, 0], part === "plate" ? s.wallUv(c0, z1) : [0, 0], part, hint, hex);
   }
   function light(q2, c0, c1, za, zb, bar) {
-    const f6 = ERKER_LOOK.frameM, wh = ERKER_LOOK.white, zt = zb - (zb - za) * RHYTHM_LOOK.transom;
+    const f7 = ERKER_LOOK.frameM, wh = ERKER_LOOK.white, zt = zb - (zb - za) * RHYTHM_LOOK.transom;
     q2(c0, c1, za, zb, GLASS_O, "trim", ERKER_LOOK.glass);
-    q2(c0, c0 + f6, za, zb, FRAME_O, "trim", wh);
-    q2(c1 - f6, c1, za, zb, FRAME_O, "trim", wh);
-    q2(c0, c1, zb - f6, zb, FRAME_O, "trim", wh);
-    q2(c0, c1, za, za + f6, FRAME_O, "trim", wh);
-    q2(c0, c1, zt - f6 / 2, zt + f6 / 2, FRAME_O, "trim", wh);
-    if (bar) q2((c0 + c1) / 2 - f6 / 2, (c0 + c1) / 2 + f6 / 2, za, zt, FRAME_O, "trim", wh);
+    q2(c0, c0 + f7, za, zb, FRAME_O, "trim", wh);
+    q2(c1 - f7, c1, za, zb, FRAME_O, "trim", wh);
+    q2(c0, c1, zb - f7, zb, FRAME_O, "trim", wh);
+    q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
+    q2(c0, c1, zt - f7 / 2, zt + f7 / 2, FRAME_O, "trim", wh);
+    if (bar) q2((c0 + c1) / 2 - f7 / 2, (c0 + c1) / 2 + f7 / 2, za, zt, FRAME_O, "trim", wh);
   }
   function drawRhythm(s, kit, L, W2, e) {
     const R = RHYTHM_LOOK, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
@@ -1237,15 +1237,15 @@
     const lt = C.lights;
     if (lt) {
       const fit = Math.max(0, Math.floor((W2 - 2 * ATTIC_LOOK.endM - lt.widthM) / lt.pitchM) + 1), n = lt.group ? Math.min(lt.group, fit) : fit;
-      const za = lt.footM ?? (h - lt.heightM) / 2, zb = za + lt.heightM, f6 = K2.frameM;
+      const za = lt.footM ?? (h - lt.heightM) / 2, zb = za + lt.heightM, f7 = K2.frameM;
       for (let i = 0; i < n; i++) {
         const c = (i - (n - 1) / 2) * lt.pitchM, c0 = c - lt.widthM / 2, c1 = c + lt.widthM / 2;
         spans.push([c0 - K2.clearM, c1 + K2.clearM]);
         q2(c0, c1, za, zb, GLASS_O + 0.01, "trim", ATTIC_LOOK.glass);
-        q2(c0, c0 + f6, za, zb, FRAME_O, "trim", wh);
-        q2(c1 - f6, c1, za, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, zb - f6, zb, FRAME_O, "trim", wh);
-        q2(c0, c1, za, za + f6, FRAME_O, "trim", wh);
+        q2(c0, c0 + f7, za, zb, FRAME_O, "trim", wh);
+        q2(c1 - f7, c1, za, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, zb - f7, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
         frontBox(s, L, e, c0 - 0.04, c1 + 0.04, PLATE_O, PLATE_O + K2.sillOutM, za - K2.sillM, za, "trim", wh);
       }
     }
@@ -1284,11 +1284,11 @@
     for (let i = 0; i < n; i++) {
       const c = (i - (n - 1) / 2) * pitch, c0 = c - pw / 2, c1 = c + pw / 2;
       q2(c0, c1, za, za + lh, GLASS_O + 0.01, "trim", A.glass);
-      const f6 = A.frameM;
-      q2(c0, c0 + f6, za, za + lh, FRAME_O, "trim", wh);
-      q2(c1 - f6, c1, za, za + lh, FRAME_O, "trim", wh);
-      q2(c0, c1, za, za + f6, FRAME_O, "trim", wh);
-      q2(c0, c1, za + lh - f6, za + lh, FRAME_O, "trim", wh);
+      const f7 = A.frameM;
+      q2(c0, c0 + f7, za, za + lh, FRAME_O, "trim", wh);
+      q2(c1 - f7, c1, za, za + lh, FRAME_O, "trim", wh);
+      q2(c0, c1, za, za + f7, FRAME_O, "trim", wh);
+      q2(c0, c1, za + lh - f7, za + lh, FRAME_O, "trim", wh);
       q2(c - A.mullionM / 2, c + A.mullionM / 2, za, za + lh, FRAME_O, "trim", wh);
     }
   }
@@ -1302,14 +1302,14 @@
     q2(-W2 / 2, W2 / 2, z0 + 0.05, -0.02, 0.09, "plate");
     if (cR - cL < 0.8) return;
     q2(cL, cR, za, zb, 0.1, "trim", ERKER_LOOK.glass);
-    const f6 = Rl.frameM, n = Math.max(1, Math.round((cR - cL) / Rl.lightM));
-    q2(cL, cR, za - f6, za, 0.115, "trim", wh);
-    q2(cL, cR, zb, zb + f6, 0.115, "trim", wh);
-    q2(cL, cR, za + (zb - za) * 0.62 - f6 / 2, za + (zb - za) * 0.62 + f6 / 2, 0.115, "trim", wh);
+    const f7 = Rl.frameM, n = Math.max(1, Math.round((cR - cL) / Rl.lightM));
+    q2(cL, cR, za - f7, za, 0.115, "trim", wh);
+    q2(cL, cR, zb, zb + f7, 0.115, "trim", wh);
+    q2(cL, cR, za + (zb - za) * 0.62 - f7 / 2, za + (zb - za) * 0.62 + f7 / 2, 0.115, "trim", wh);
     for (let i = 0; i <= n; i++) {
       const c = cL + (cR - cL) * i / n;
       if (i === 0 && openL || i === n && openR) continue;
-      q2(Math.max(cL, c - f6 / 2), Math.min(cR, c + f6 / 2), za, zb, 0.115, "trim", wh);
+      q2(Math.max(cL, c - f7 / 2), Math.min(cR, c + f7 / 2), za, zb, 0.115, "trim", wh);
     }
   }
 
@@ -1370,12 +1370,12 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function rectDecal(s, f6, e, v0, v1, z0, z1, hex, proud = PROUD) {
-    const u = f6 + e * proud;
+  function rectDecal(s, f7, e, v0, v1, z0, z1, hex, proud = PROUD) {
+    const u = f7 + e * proud;
     s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function outlineBand(s, prof, f6, e, bw, hex, from = 0, to = Infinity) {
-    const u = f6 + e * PROUD;
+  function outlineBand(s, prof, f7, e, bw, hex, from = 0, to = Infinity) {
+    const u = f7 + e * PROUD;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (Math.max(y0, y1) < from || Math.min(y0, y1) > to) continue;
@@ -1387,15 +1387,15 @@
       s.quad(a, b, c, d, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
-  function fanDecal(s, f6, e, centre, rim, hex, proud = PROUD_HI) {
-    const u = f6 + e * proud;
+  function fanDecal(s, f7, e, centre, rim, hex, proud = PROUD_HI) {
+    const u = f7 + e * proud;
     for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
   function gableAccents(s, g3) {
-    const { shape, prof, f: f6, e, W: W2, trimHex } = g3, half = W2 / 2;
+    const { shape, prof, f: f7, e, W: W2, trimHex } = g3, half = W2 / 2;
     const top = Math.max(...prof.map((p) => p[1]));
     if (shape === "plain") {
-      outlineBand(s, prof, f6, e, 0.2, trimHex);
+      outlineBand(s, prof, f7, e, 0.2, trimHex);
       return;
     }
     if (shape === "cornice") {
@@ -1409,62 +1409,62 @@
         const hi = Math.max(y0, y1), lo = Math.min(y0, y1), inward = x0 < 0 ? 1 : -1;
         for (let k = 0, z = hi - 0.02; z - 0.24 > lo + 0.02 && k < 2; k++, z -= 0.27) {
           const w = k % 2 === 0 ? 0.36 : 0.22;
-          rectDecal(s, f6, e, inward > 0 ? x0 : x0 - w, inward > 0 ? x0 + w : x0, z - 0.24, z, trimHex);
+          rectDecal(s, f7, e, inward > 0 ? x0 : x0 - w, inward > 0 ? x0 + w : x0, z - 0.24, z, trimHex);
         }
       }
-      speklagen(s, prof, f6, e, top, trimHex, [0.3, 0.62]);
+      speklagen(s, prof, f7, e, top, trimHex, [0.3, 0.62]);
       return;
     }
-    if (shape === "raisedNeck" || shape === "clock" || shape === "neck" || shape === "bell") outlineBand(s, prof, f6, e, shape === "clock" ? 0.22 : 0.16, trimHex);
-    if (shape === "neck") speklagen(s, prof, f6, e, top, trimHex, [0.45]);
+    if (shape === "raisedNeck" || shape === "clock" || shape === "neck" || shape === "bell") outlineBand(s, prof, f7, e, shape === "clock" ? 0.22 : 0.16, trimHex);
+    if (shape === "neck") speklagen(s, prof, f7, e, top, trimHex, [0.45]);
     if (shape === "raisedNeck") {
       for (const side of [-1, 1]) {
         const arc = g3.claws?.[side < 0 ? 0 : 1];
         if (!arc || arc.length < 2) continue;
         const cx2 = side * Math.min(...arc.map((p) => Math.abs(p[0]))), cy = Math.min(...arc.map((p) => p[1]));
-        fanDecal(s, f6, e, [cx2, cy], arc, trimHex);
+        fanDecal(s, f7, e, [cx2, cy], arc, trimHex);
       }
-      crown(s, prof, f6, e, top, trimHex, g3.crownBase ?? top - 0.6);
-      speklagen(s, prof, f6, e, top, trimHex, [0.62]);
+      crown(s, prof, f7, e, top, trimHex, g3.crownBase ?? top - 0.6);
+      speklagen(s, prof, f7, e, top, trimHex, [0.62]);
     }
-    if (shape === "clock") crown(s, prof, f6, e, top, trimHex, g3.crownBase ?? top - 0.6);
+    if (shape === "clock") crown(s, prof, f7, e, top, trimHex, g3.crownBase ?? top - 0.6);
     if (shape === "bell") {
       const span2 = profileSpan(prof, top - 0.5);
-      if (span2) rectDecal(s, f6, e, span2[0] + 0.05, span2[1] - 0.05, top - 0.5, top - 0.34, trimHex);
+      if (span2) rectDecal(s, f7, e, span2[0] + 0.05, span2[1] - 0.05, top - 0.5, top - 0.34, trimHex);
     }
-    if (shape === "spout" && g3.shutters) spoutShutters(s, prof, f6, e, half, top, trimHex, g3.shutterHex);
+    if (shape === "spout" && g3.shutters) spoutShutters(s, prof, f7, e, half, top, trimHex, g3.shutterHex);
   }
-  function crown(s, prof, f6, e, top, hex, base) {
+  function crown(s, prof, f7, e, top, hex, base) {
     const rim = prof.filter((p) => p[1] >= base - 1e-6);
     if (rim.length < 3 || top - base < 0.15) return;
-    fanDecal(s, f6, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex);
+    fanDecal(s, f7, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex);
   }
-  function speklagen(s, prof, f6, e, top, hex, at) {
+  function speklagen(s, prof, f7, e, top, hex, at) {
     for (const t of at) {
       const y = top * t, a = profileSpan(prof, y), b = profileSpan(prof, y + 0.15);
       if (!a || !b) continue;
       const v0 = Math.max(a[0], b[0]) + 0.02, v1 = Math.min(a[1], b[1]) - 0.02;
-      if (v1 - v0 > 0.5) rectDecal(s, f6, e, v0, v1, y, y + 0.15, hex);
+      if (v1 - v0 > 0.5) rectDecal(s, f7, e, v0, v1, y, y + 0.15, hex);
     }
   }
-  function spoutShutters(s, prof, f6, e, half, top, trimHex, shutterHex) {
+  function spoutShutters(s, prof, f7, e, half, top, trimHex, shutterHex) {
     const y0 = 0.3, h = Math.min(1.5, top * 0.45), span2 = profileSpan(prof, y0 + h + 0.1);
     if (!span2) return;
     const w = Math.min(1, half * 0.4, span2[1] - span2[0] - 0.35);
     if (w < 0.5 || h < 0.8) return;
-    rectDecal(s, f6, e, -w / 2 - 0.08, w / 2 + 0.08, y0 - 0.08, y0 + h + 0.08, trimHex);
-    rectDecal(s, f6, e, -w / 2, -0.025, y0, y0 + h, shutterHex, PROUD_HI);
-    rectDecal(s, f6, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
+    rectDecal(s, f7, e, -w / 2 - 0.08, w / 2 + 0.08, y0 - 0.08, y0 + h + 0.08, trimHex);
+    rectDecal(s, f7, e, -w / 2, -0.025, y0, y0 + h, shutterHex, PROUD_HI);
+    rectDecal(s, f7, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
   }
   function corniceFront(s, g3, top) {
-    const { f: f6, e, W: W2, trimHex } = g3, depth = 0.42, h = 0.48, over = 0.08;
-    const u0 = Math.min(f6, f6 + e * depth), u1 = Math.max(f6, f6 + e * depth);
+    const { f: f7, e, W: W2, trimHex } = g3, depth = 0.42, h = 0.48, over = 0.08;
+    const u0 = Math.min(f7, f7 + e * depth), u1 = Math.max(f7, f7 + e * depth);
     s.box(u0, u1, -W2 / 2 - over, W2 / 2 + over, top - h, top + 0.05, "trim", trimHex);
-    rectDecal(s, f6, e, -W2 / 2, W2 / 2, top - h - 0.34, top - h - 0.06, trimHex);
-    for (const side of [-1, 1]) rectDecal(s, f6, e, side < 0 ? -W2 / 2 : W2 / 2 - 0.3, side < 0 ? -W2 / 2 + 0.3 : W2 / 2, -1.6, top - h - 0.06, trimHex);
+    rectDecal(s, f7, e, -W2 / 2, W2 / 2, top - h - 0.34, top - h - 0.06, trimHex);
+    for (const side of [-1, 1]) rectDecal(s, f7, e, side < 0 ? -W2 / 2 : W2 / 2 - 0.3, side < 0 ? -W2 / 2 + 0.3 : W2 / 2, -1.6, top - h - 0.06, trimHex);
   }
-  function vergeBoards(s, f6, e, edges, hex, bw = 0.22) {
-    for (const [a, b] of edges) outlineBand(s, [a, b], f6, e, bw, hex);
+  function vergeBoards(s, f7, e, edges, hex, bw = 0.22) {
+    for (const [a, b] of edges) outlineBand(s, [a, b], f7, e, bw, hex);
   }
 
   // src/canalRecall/terraceRows.ts
@@ -1543,35 +1543,35 @@
     if (type === "lijst") return compact([[0, eavesM], [left, eavesM], ...capPoints, [right, eavesM], [widthM, eavesM]]);
     if ((type === "klok" || type === "hals") && options.shoulder) {
       const curve = crownShoulderCurve(options.shoulder), out = [];
-      for (const [f6, h] of curve) out.push([left * f6, eavesM + (shoulderM - eavesM) * h]);
+      for (const [f7, h] of curve) out.push([left * f7, eavesM + (shoulderM - eavesM) * h]);
       out.push(...capPoints);
-      for (const [f6, h] of [...curve].reverse()) out.push([widthM - left * f6, eavesM + (shoulderM - eavesM) * h]);
+      for (const [f7, h] of [...curve].reverse()) out.push([widthM - left * f7, eavesM + (shoulderM - eavesM) * h]);
       return compact(out);
     }
     if (type === "klok") {
       const out = [];
-      const shoulder = (f6) => options.shoulderCurve === void 0 ? Math.sin(f6 * Math.PI / 2) : f6 ** options.shoulderCurve;
+      const shoulder = (f7) => options.shoulderCurve === void 0 ? Math.sin(f7 * Math.PI / 2) : f7 ** options.shoulderCurve;
       for (let i = 0; i <= 8; i++) {
-        const f6 = i / 8;
-        out.push([left * f6, eavesM + (shoulderM - eavesM) * shoulder(f6)]);
+        const f7 = i / 8;
+        out.push([left * f7, eavesM + (shoulderM - eavesM) * shoulder(f7)]);
       }
       out.push(...Object.keys(options).length ? capPoints : [[left, topM], [right, topM]]);
       for (let i = 8; i >= 0; i--) {
-        const f6 = i / 8;
-        out.push([widthM - left * f6, eavesM + (shoulderM - eavesM) * shoulder(f6)]);
+        const f7 = i / 8;
+        out.push([widthM - left * f7, eavesM + (shoulderM - eavesM) * shoulder(f7)]);
       }
       return Object.keys(options).length ? compact(out) : out;
     }
     if (type === "hals" && options.shoulderCurve !== void 0) {
       const out = [];
       for (let i = 0; i <= 8; i++) {
-        const f6 = i / 8;
-        out.push([left * f6, eavesM + (shoulderM - eavesM) * f6 ** options.shoulderCurve]);
+        const f7 = i / 8;
+        out.push([left * f7, eavesM + (shoulderM - eavesM) * f7 ** options.shoulderCurve]);
       }
       out.push(...capPoints);
       for (let i = 8; i >= 0; i--) {
-        const f6 = i / 8;
-        out.push([widthM - left * f6, eavesM + (shoulderM - eavesM) * f6 ** options.shoulderCurve]);
+        const f7 = i / 8;
+        out.push([widthM - left * f7, eavesM + (shoulderM - eavesM) * f7 ** options.shoulderCurve]);
       }
       return compact(out);
     }
@@ -1590,9 +1590,9 @@
     const lefts = out.slice(1);
     return [...out, [round(width / 2, 4), round(top, 4)], ...lefts.reverse().map(([x, y]) => [round(width - x, 4), y]), [width, eaves]];
   }
-  var neckShare = (f6) => f6.crownNeckWidth ?? (f6.gable === "bell" ? 0.46 : 0.5);
-  var capRiseOf = (f6, rise, width) => f6.crownCap === "flat" ? 0 : f6.crownCapRatio !== void 0 ? Math.min(f6.crownCapRatio * width * neckShare(f6), rise * 0.4) : f6.gable === "bell" ? Math.min(0.6, rise * 0.15) : Math.min(0.45, rise * 0.1);
-  var capWidthOf = (f6, neck) => f6.crownCapWidth === void 0 ? neck : neck * f6.crownCapWidth;
+  var neckShare = (f7) => f7.crownNeckWidth ?? (f7.gable === "bell" ? 0.46 : 0.5);
+  var capRiseOf = (f7, rise, width) => f7.crownCap === "flat" ? 0 : f7.crownCapRatio !== void 0 ? Math.min(f7.crownCapRatio * width * neckShare(f7), rise * 0.4) : f7.gable === "bell" ? Math.min(0.6, rise * 0.15) : Math.min(0.45, rise * 0.1);
+  var capWidthOf = (f7, neck) => f7.crownCapWidth === void 0 ? neck : neck * f7.crownCapWidth;
   function shoulderedProfile(width, eaves, s) {
     const sy = eaves + s.shoulder, top = sy + s.rise, tw = Math.min(s.flatTop ?? 0, width * 0.8), mid = width / 2;
     if (s.curve === "convex") {
@@ -1626,25 +1626,25 @@
     const dedup = out.filter((p, i) => i === 0 || Math.abs(p[0] - out[i - 1][0]) > 1e-9 || Math.abs(p[1] - out[i - 1][1]) > 1e-9);
     return half === "left" ? dedup : dedup.map(([x, y]) => [round(x - c, 4), y]);
   }
-  function crownProfile(f6, width, eaves, top, fill = false) {
-    if (f6.crownHalf) {
-      const full = crownProfile({ ...f6, crownHalf: void 0 }, width * 2, eaves, top, fill);
-      return full && halfCrown(full, f6.crownHalf);
+  function crownProfile(f7, width, eaves, top, fill = false) {
+    if (f7.crownHalf) {
+      const full = crownProfile({ ...f7, crownHalf: void 0 }, width * 2, eaves, top, fill);
+      return full && halfCrown(full, f7.crownHalf);
     }
     const rise = top - eaves;
-    if (f6.gable === "flat" || rise < 0.3) return null;
-    switch (f6.gable) {
+    if (f7.gable === "flat" || rise < 0.3) return null;
+    switch (f7.gable) {
       case "shouldered":
-        return f6.shouldered ? shoulderedProfile(width, eaves, f6.shouldered) : null;
+        return f7.shouldered ? shoulderedProfile(width, eaves, f7.shouldered) : null;
       case "point":
         return canalhouseCrownProfile("punt", width, eaves, top, 0, eaves, 0);
       case "spout":
         return canalhouseCrownProfile("tuit", width, eaves, top, width * 0.34, top - Math.min(0.7, rise * 0.15), 0);
       case "step": {
-        const steps = f6.crownSteps ?? clamp2(Math.round(rise / 1.4), 2, 5);
-        if (f6.crownStepCap !== "point" && f6.crownStepNeck === void 0) return canalhouseCrownProfile("trap", width, eaves, top, width * 0.3, eaves, steps);
-        const left = f6.crownStepNeck === void 0 ? width * 0.3 : width * (1 - f6.crownStepNeck) / 2;
-        return f6.crownStepCap === "point" ? steppedPointProfile(width, eaves, top, left, steps, f6.crownStepPointRise ?? 0.35) : canalhouseCrownProfile("trap", width, eaves, top, left, eaves, steps);
+        const steps = f7.crownSteps ?? clamp2(Math.round(rise / 1.4), 2, 5);
+        if (f7.crownStepCap !== "point" && f7.crownStepNeck === void 0) return canalhouseCrownProfile("trap", width, eaves, top, width * 0.3, eaves, steps);
+        const left = f7.crownStepNeck === void 0 ? width * 0.3 : width * (1 - f7.crownStepNeck) / 2;
+        return f7.crownStepCap === "point" ? steppedPointProfile(width, eaves, top, left, steps, f7.crownStepPointRise ?? 0.35) : canalhouseCrownProfile("trap", width, eaves, top, left, eaves, steps);
       }
       // Flanks: `crownShoulder` (measured off the strip, gableFromStrip `flankCurvature`), default concave. The kit drew
       // every neck (power 0.6) and bell (quarter sine) flank convex, the inverse of the claw pieces and bell flares on the
@@ -1652,18 +1652,18 @@
       // `crownNeckWidth` / `crownCapRiseM`: measured on the photo; absent, the stock shares (byte-identical).
       case "neck":
       case "raised-neck": {
-        const n = width * neckShare(f6);
-        return canalhouseCrownProfile("hals", width, eaves, top, n, eaves + rise * (f6.crownShoulderRise ?? (f6.gable === "neck" ? 0.45 : 0.25)), 0, { cap: f6.crownCap ?? "pediment", capRiseM: capRiseOf(f6, rise, width), crestWidthM: capWidthOf(f6, n), shoulder: f6.crownShoulder ?? "concave" });
+        const n = width * neckShare(f7);
+        return canalhouseCrownProfile("hals", width, eaves, top, n, eaves + rise * (f7.crownShoulderRise ?? (f7.gable === "neck" ? 0.45 : 0.25)), 0, { cap: f7.crownCap ?? "pediment", capRiseM: capRiseOf(f7, rise, width), crestWidthM: capWidthOf(f7, n), shoulder: f7.crownShoulder ?? "concave" });
       }
       case "bell": {
-        const n = width * neckShare(f6);
-        return canalhouseCrownProfile("klok", width, eaves, top, n, eaves + rise * (f6.crownShoulderRise ?? 0.55), 0, { cap: f6.crownCap ?? "rounded", capRiseM: capRiseOf(f6, rise, width), crestWidthM: capWidthOf(f6, n), shoulder: f6.crownShoulder ?? "concave" });
+        const n = width * neckShare(f7);
+        return canalhouseCrownProfile("klok", width, eaves, top, n, eaves + rise * (f7.crownShoulderRise ?? 0.55), 0, { cap: f7.crownCap ?? "rounded", capRiseM: capRiseOf(f7, rise, width), crestWidthM: capWidthOf(f7, n), shoulder: f7.crownShoulder ?? "concave" });
       }
       case "cornice": {
-        if (f6.crownCap && f6.crownCap !== "flat") {
-          const spanK = { narrow: [0.3, 0.3], medium: [0.62, 0.56], wide: [0.94, 0.86] }[f6.crownCapSpan ?? (fill ? "wide" : "narrow")];
-          const capRise = f6.crownCapRise === "low" ? 0.38 : f6.crownCapSpan === "wide" ? 0.8 : 0.7;
-          return canalhouseCrownProfile("lijst", width, eaves, top, width * spanK[0], eaves, 0, { cap: f6.crownCap, capRiseM: Math.min(capRise, rise), crestWidthM: width * spanK[1] });
+        if (f7.crownCap && f7.crownCap !== "flat") {
+          const spanK = { narrow: [0.3, 0.3], medium: [0.62, 0.56], wide: [0.94, 0.86] }[f7.crownCapSpan ?? (fill ? "wide" : "narrow")];
+          const capRise = f7.crownCapRise === "low" ? 0.38 : f7.crownCapSpan === "wide" ? 0.8 : 0.7;
+          return canalhouseCrownProfile("lijst", width, eaves, top, width * spanK[0], eaves, 0, { cap: f7.crownCap, capRiseM: Math.min(capRise, rise), crestWidthM: width * spanK[1] });
         }
         return null;
       }
@@ -1676,8 +1676,8 @@
   var ROW_GABLE_SHAPES = [...ROW_CROWN_SHAPES, "spout"];
   var CHIMNEY_HEX = "#6a4034";
   var CHIMNEY_CAP_HEX = "#d9d3c7";
-  function chimneyStack(s, ch, f6, e, T, cap) {
-    const hw = Math.max(0.2, ch.widthM / 2), uf = f6 - e * 0.12, ub = f6 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap - 0.4), z1 = ch.topM;
+  function chimneyStack(s, ch, f7, e, T, cap) {
+    const hw = Math.max(0.2, ch.widthM / 2), uf = f7 - e * 0.12, ub = f7 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap - 0.4), z1 = ch.topM;
     const box = (zb, zt, grow, hex) => {
       const a = uf + e * grow, b = ub - e * grow, w = hw + grow;
       s.quad([a, -w, zb], [a, w, zb], [a, w, zt], [a, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex);
@@ -1689,7 +1689,7 @@
     box(z0, z1 - 0.12, 0, CHIMNEY_HEX);
     box(z1 - 0.12, z1, 0.06, CHIMNEY_CAP_HEX);
   }
-  function tracedLights(s, lights, prof, f6, e, trimHex) {
+  function tracedLights(s, lights, prof, f7, e, trimHex) {
     const fr = 0.07;
     for (const [x0, x1, z0, top] of lights) {
       let z1 = top, sp = spanAt(prof, z1 + fr);
@@ -1701,10 +1701,10 @@
       const [v0, v1] = e > 0 ? [x0, x1] : [-x1, -x0];
       const a = Math.max(v0, sp[0] + 0.12), b = Math.min(v1, sp[1] - 0.12);
       if (b - a < 0.2) continue;
-      rect(s, f6, e, a - fr, b + fr, z0 - fr, z1 + fr, trimHex);
-      rect(s, f6, e, a, b, z0, z1, GLASS, PROUD_HI2);
-      rect(s, f6, e, a - fr - 0.05, b + fr + 0.05, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
-      rect(s, f6, e, a, b, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
+      rect(s, f7, e, a - fr, b + fr, z0 - fr, z1 + fr, trimHex);
+      rect(s, f7, e, a, b, z0, z1, GLASS, PROUD_HI2);
+      rect(s, f7, e, a - fr - 0.05, b + fr + 0.05, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+      rect(s, f7, e, a, b, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
     }
   }
   var BELT_GABLE = { tread: 0.6, steps: [3, 7], neckShoulder: 0.22, neckCap: [0.16, 0.7], bellCrest: 0.72, bellCap: [0.2, 0.9], spoutTop: [0.2, 0.5, 0.9] };
@@ -1786,16 +1786,16 @@
   var PROUD2 = 0.014;
   var PROUD_HI2 = 0.026;
   var GLASS = "#272c33";
-  function rect(s, f6, e, v0, v1, z0, z1, hex, proud = PROUD2) {
-    const u = f6 + e * proud;
+  function rect(s, f7, e, v0, v1, z0, z1, hex, proud = PROUD2) {
+    const u = f7 + e * proud;
     s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function fan(s, f6, e, centre, rim, hex) {
-    const u = f6 + e * PROUD_HI2;
+  function fan(s, f7, e, centre, rim, hex) {
+    const u = f7 + e * PROUD_HI2;
     for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function edgeBand(s, prof, f6, e, bw, foot, hex) {
-    const u = f6 + e * PROUD2;
+  function edgeBand(s, prof, f7, e, bw, foot, hex) {
+    const u = f7 + e * PROUD2;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (y0 < 0.02 && y1 < 0.02 || Math.max(Math.abs(x0), Math.abs(x1)) > foot + 0.01 && Math.min(Math.abs(x0), Math.abs(x1)) >= foot - 0.01) continue;
@@ -1823,15 +1823,15 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function arch(s, f6, e, hw, rise, z, hex, proud) {
-    const u = f6 + e * proud, n = 12;
+  function arch(s, f7, e, hw, rise, z, hex, proud) {
+    const u = f7 + e * proud, n = 12;
     for (let i = 0; i < n; i++) {
       const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
       s.tri([u, 0, z], [u, hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
   var ROW_FINIAL = { w: 0.16, h: 0.38, capW: 0.26, capH: 0.16 };
-  function finials(s, c, prof, f6, e, foot, neck, trimHex) {
+  function finials(s, c, prof, f7, e, foot, neck, trimHex) {
     const F = ROW_FINIAL, at = [];
     if (c.shape === "step") {
       for (let i = 1; i < prof.length - 1; i++) {
@@ -1847,8 +1847,8 @@
       at.push([top[0] + sg * F.w / 2, top[1]]);
     }
     for (const [x, y] of at) {
-      rect(s, f6, e, x - F.w / 2, x + F.w / 2, y, y + F.h, trimHex, PROUD_HI2);
-      rect(s, f6, e, x - F.capW / 2, x + F.capW / 2, y + F.h, y + F.h + F.capH, trimHex, PROUD_HI2);
+      rect(s, f7, e, x - F.w / 2, x + F.w / 2, y, y + F.h, trimHex, PROUD_HI2);
+      rect(s, f7, e, x - F.capW / 2, x + F.capW / 2, y + F.h, y + F.h + F.capH, trimHex, PROUD_HI2);
     }
   }
   var ROW_STONE = {
@@ -1896,9 +1896,9 @@
     const ch = (sh) => Math.min(255, Math.round((n >> sh & 255) * k)).toString(16).padStart(2, "0");
     return `#${ch(16)}${ch(8)}${ch(0)}`;
   }
-  function prism(s, pts, f6, e, proud, back, hex) {
+  function prism(s, pts, f7, e, proud, back, hex) {
     if (pts.length < 3) return;
-    const uF = f6 + e * proud, uB = f6 - e * back;
+    const uF = f7 + e * proud, uB = f7 - e * back;
     let cx2 = 0, cy = 0;
     for (const [x, y] of pts) {
       cx2 += x;
@@ -1922,10 +1922,10 @@
   var ROW_STONE_HOOD = "#3f4a44";
   var STONE_SEG = 16;
   var disc = (cx2, cy, r, n = STONE_SEG) => Array.from({ length: n }, (_, i) => [cx2 + r * Math.cos(i / n * 2 * Math.PI), cy + r * Math.sin(i / n * 2 * Math.PI)]);
-  function volute(s, f6, e, cx2, cy, r, hex, proud = ROW_STONE.volute) {
-    prism(s, disc(cx2, cy, r), f6, e, proud, 0.02, hex);
-    prism(s, disc(cx2 + r * 0.12, cy + r * 0.08, r * 0.58), f6, e, proud + 0.012, 0, shade(hex, 0.8));
-    prism(s, disc(cx2 + r * 0.2, cy + r * 0.12, r * 0.24, 10), f6, e, proud + 0.024, 0, hex);
+  function volute(s, f7, e, cx2, cy, r, hex, proud = ROW_STONE.volute) {
+    prism(s, disc(cx2, cy, r), f7, e, proud, 0.02, hex);
+    prism(s, disc(cx2 + r * 0.12, cy + r * 0.08, r * 0.58), f7, e, proud + 0.012, 0, shade(hex, 0.8));
+    prism(s, disc(cx2 + r * 0.2, cy + r * 0.12, r * 0.24, 10), f7, e, proud + 0.024, 0, hex);
   }
   function copingRuns(prof, foot) {
     const runs = [];
@@ -1959,9 +1959,9 @@
       return [p[0] + m[0] * k, Math.max(0, p[1] + m[1] * k)];
     });
   }
-  function stoneBand(s, run, f6, e, out, bw, proud, back, hex) {
+  function stoneBand(s, run, f7, e, out, bw, proud, back, hex) {
     const a = offsetRun(run, -out), b = offsetRun(run, bw);
-    for (let i = 0; i < run.length - 1; i++) prism(s, [a[i], a[i + 1], b[i + 1], b[i]], f6, e, proud, back, hex);
+    for (let i = 0; i < run.length - 1; i++) prism(s, [a[i], a[i + 1], b[i + 1], b[i]], f7, e, proud, back, hex);
   }
   function edgeAt(prof, x) {
     let best = -Infinity;
@@ -1972,12 +1972,12 @@
     }
     return best;
   }
-  function stoneCrown(s, c, st, prof, f6, e, d, y0, trimHex, clear) {
+  function stoneCrown(s, c, st, prof, f7, e, d, y0, trimHex, clear) {
     const S = ROW_STONE, { T, foot, neck } = d, bw = clamp3(st.copingM ?? S.copingW, 0.1, 0.4);
     const base = mixHex(trimHex, ROW_STONE_WEATHER.hex, ROW_STONE_WEATHER.mix);
     let k = 0;
     const tone2 = () => shade(base, ROW_STONE_WEATHER.values[k++ % ROW_STONE_WEATHER.values.length]);
-    for (const run of copingRuns(prof, foot)) stoneBand(s, run, f6, e, S.overhang, bw, S.coping, S.back, tone2());
+    for (const run of copingRuns(prof, foot)) stoneBand(s, run, f7, e, S.overhang, bw, S.coping, S.back, tone2());
     const necked = c.shape === "neck" || c.shape === "bell";
     const upright = prof.filter(([x, y]) => Math.abs(Math.abs(x) - neck) < 0.02 && y > y0 + 0.05).map(([, y]) => y);
     const neckFoot = upright.length ? Math.min(...upright) : NaN;
@@ -1985,7 +1985,7 @@
     if (necked && st.claws !== false && Number.isFinite(neckFoot) && neckFoot < tN - 0.4) {
       for (const sg of [-1, 1]) {
         const claw = prof.filter(([x, y]) => sg * x >= neck - 1e-3 && sg * x <= foot + 1e-6 && y <= neckFoot + 1e-3 && y > -1e-3);
-        if (claw.length >= 2) stoneBand(s, claw, f6, e, 0, c.shape === "bell" ? S.bellClaw : S.claw, S.clawProud, S.back * 0.5, tone2());
+        if (claw.length >= 2) stoneBand(s, claw, f7, e, 0, c.shape === "bell" ? S.bellClaw : S.claw, S.clawProud, S.back * 0.5, tone2());
         const carved = st.claws === "carved", w = carved ? clamp3((foot - neck) * 0.5, 0.45, 1.05) : clamp3((foot - neck) * 0.35, 0.3, 0.75), ht = clamp3((tN - neckFoot) * 0.3, 0.4, 0.9);
         const xs = sg * (neck + w), ys = edgeAt(prof, xs);
         if (c.shape === "neck" && Number.isFinite(ys)) {
@@ -1997,23 +1997,23 @@
               const t = i / 12;
               arc.push([sg * (neck + w * Math.cos(t * Math.PI / 2) * (1 - 0.3 * Math.sin(t * Math.PI))), base2 + hc * Math.sin(t * Math.PI / 2)]);
             }
-            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f6, e, S.piece, S.back * 0.5, tone2());
+            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f7, e, S.piece, S.back * 0.5, tone2());
             const rt = clamp3(w * 0.24, 0.12, 0.26);
-            volute(s, f6, e, sg * (neck + rt + 0.02), base2 + hc - rt * 0.4, rt, tone2(), S.piece + 0.03);
-            prism(s, [[sg * (neck + w * 0.35), base2 + hc * 0.25], [sg * (neck + w * 0.6), base2 + hc * 0.3], [sg * (neck + w * 0.45), base2 + hc * 0.62], [sg * (neck + w * 0.3), base2 + hc * 0.5]], f6, e, S.piece + 0.02, 0, shade(tone2(), 0.8));
+            volute(s, f7, e, sg * (neck + rt + 0.02), base2 + hc - rt * 0.4, rt, tone2(), S.piece + 0.03);
+            prism(s, [[sg * (neck + w * 0.35), base2 + hc * 0.25], [sg * (neck + w * 0.6), base2 + hc * 0.3], [sg * (neck + w * 0.45), base2 + hc * 0.62], [sg * (neck + w * 0.3), base2 + hc * 0.5]], f7, e, S.piece + 0.02, 0, shade(tone2(), 0.8));
             const rv = clamp3(w * 0.28, 0.12, 0.22) * S.voluteK;
-            volute(s, f6, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
+            volute(s, f7, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
           } else {
-            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f6, e, S.piece, S.back * 0.5, tone2());
+            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f7, e, S.piece, S.back * 0.5, tone2());
             const rv = clamp3(w * 0.28, 0.12, 0.22) * S.voluteK;
-            volute(s, f6, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
+            volute(s, f7, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
           }
         }
         const r = (c.shape === "bell" ? clamp3((foot - neck) * 0.16, 0.16, 0.3) : clamp3((foot - neck) * 0.2, 0.2, 0.42)) * S.voluteK;
-        volute(s, f6, e, sg * (foot - r - 0.02), y0 + r + 0.03, r, tone2());
+        volute(s, f7, e, sg * (foot - r - 0.02), y0 + r + 0.03, r, tone2());
       }
       const o = clear;
-      if (!o || neckFoot + S.band < o[0] - 0.1 || neckFoot > o[1] + 0.1) prism(s, [[-neck, neckFoot], [neck, neckFoot], [neck, neckFoot + S.band], [-neck, neckFoot + S.band]], f6, e, S.clawProud, 0.02, tone2());
+      if (!o || neckFoot + S.band < o[0] - 0.1 || neckFoot > o[1] + 0.1) prism(s, [[-neck, neckFoot], [neck, neckFoot], [neck, neckFoot + S.band], [-neck, neckFoot + S.band]], f7, e, S.clawProud, 0.02, tone2());
     }
     if (necked && d.cap > 0) {
       const capRim = prof.filter(([x, y]) => y >= tN - 1e-3 && Math.abs(x) <= neck + 1e-6);
@@ -2021,11 +2021,11 @@
       if (st.hood) {
         const hex = st.hood === "dark" ? ROW_STONE_HOOD : st.hood;
         const rim = offsetRun(capRim, -(S.overhang + 0.02));
-        if (rim.length >= 2) prism(s, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f6, e, S.ledge + 0.02, S.back, hex);
-        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f6, e, S.ledge + 0.04, S.back, tone2());
-        prism(s, [[-lw + 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH], [-lw + 0.05, tN - S.ledgeH]], f6, e, S.ledge - 0.03, 0.02, tone2());
+        if (rim.length >= 2) prism(s, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f7, e, S.ledge + 0.02, S.back, hex);
+        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f7, e, S.ledge + 0.04, S.back, tone2());
+        prism(s, [[-lw + 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH], [-lw + 0.05, tN - S.ledgeH]], f7, e, S.ledge - 0.03, 0.02, tone2());
       } else {
-        if (capRim.length >= 2) stoneBand(s, capRim, f6, e, S.overhang + 0.02, S.capBand, S.ledge, S.back, tone2());
+        if (capRim.length >= 2) stoneBand(s, capRim, f7, e, S.overhang + 0.02, S.capBand, S.ledge, S.back, tone2());
         if (st.cap && capRim.length >= 3) {
           const inner = offsetRun(capRim, S.capBand * 0.9).map(([x, y]) => [clamp3(x, -neck + 0.04, neck - 0.04), Math.max(y, tN)]);
           const rise = Math.max(...inner.map(([, y]) => y)) - tN;
@@ -2037,28 +2037,28 @@
                 return [inner[i][0] + (inner[i + 1][0] - inner[i][0]) * k2, inner[i][1] + (inner[i + 1][1] - inner[i][1]) * k2];
               };
               const base2 = tone2();
-              for (let i = 0; i < n; i++) prism(s, [hinge, at(i / n), at((i + 1) / n)], f6, e, S.ledge * 0.7, 0.02, shade(base2, i % 2 ? 0.7 : 0.98));
+              for (let i = 0; i < n; i++) prism(s, [hinge, at(i / n), at((i + 1) / n)], f7, e, S.ledge * 0.7, 0.02, shade(base2, i % 2 ? 0.7 : 0.98));
               for (let i = 1; i < n; i++) {
                 const p = at(i / n), dx = p[0] - hinge[0], dy = p[1] - hinge[1], l = Math.hypot(dx, dy) || 1, w = 0.015;
-                prism(s, [[hinge[0] - dy / l * w, hinge[1] + dx / l * w], [p[0] - dy / l * w, p[1] + dx / l * w], [p[0] + dy / l * w, p[1] - dx / l * w], [hinge[0] + dy / l * w, hinge[1] - dx / l * w]], f6, e, S.ledge * 0.7 + 0.015, 0, shade(base2, 1.04));
+                prism(s, [[hinge[0] - dy / l * w, hinge[1] + dx / l * w], [p[0] - dy / l * w, p[1] + dx / l * w], [p[0] + dy / l * w, p[1] - dx / l * w], [hinge[0] + dy / l * w, hinge[1] - dx / l * w]], f7, e, S.ledge * 0.7 + 0.015, 0, shade(base2, 1.04));
               }
-              prism(s, disc(0, tN + 0.02, Math.min(0.2, rise * 0.3)).filter(([, y]) => y >= tN), f6, e, S.ledge * 0.8, 0, shade(base2, 0.85));
+              prism(s, disc(0, tN + 0.02, Math.min(0.2, rise * 0.3)).filter(([, y]) => y >= tN), f7, e, S.ledge * 0.8, 0, shade(base2, 0.85));
             } else {
-              prism(s, [[inner[0][0], tN], ...inner, [inner[inner.length - 1][0], tN]], f6, e, S.ledge * 0.6, 0.02, tone2());
+              prism(s, [[inner[0][0], tN], ...inner, [inner[inner.length - 1][0], tN]], f7, e, S.ledge * 0.6, 0.02, tone2());
               const cy = tN + rise * 0.45, ry = Math.min(rise * 0.42, 0.5), rx2 = Math.min(ry * 1.9, (neck - S.capBand) * 0.5);
               const oval3 = (a, b) => Array.from({ length: 18 }, (_, i) => [a * Math.cos(2 * Math.PI * i / 18), cy + b * Math.sin(2 * Math.PI * i / 18)]);
-              prism(s, oval3(rx2 * 1.12, ry * 1.12), f6, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.66));
-              prism(s, oval3(rx2, ry), f6, e, S.ledge * 0.6 + 0.045, 0, tone2());
-              prism(s, oval3(rx2 * 0.62, ry * 0.62), f6, e, S.ledge * 0.6 + 0.06, 0, shade(tone2(), 0.78));
+              prism(s, oval3(rx2 * 1.12, ry * 1.12), f7, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.66));
+              prism(s, oval3(rx2, ry), f7, e, S.ledge * 0.6 + 0.045, 0, tone2());
+              prism(s, oval3(rx2 * 0.62, ry * 0.62), f7, e, S.ledge * 0.6 + 0.06, 0, shade(tone2(), 0.78));
               const reach = Math.max(0.2, neck - S.capBand - rx2 - 0.05);
               for (const sg of [-1, 1]) {
-                prism(s, [[sg * rx2 * 1.05, cy - ry * 0.1], [sg * (rx2 + reach), tN + 0.06], [sg * (rx2 + reach * 0.6), tN + 0.06], [sg * rx2 * 1.02, cy - ry * 0.6]], f6, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.7));
-                volute(s, f6, e, sg * (rx2 + reach * 0.55), tN + 0.06 + Math.min(0.14, rise * 0.15), Math.min(0.14, rise * 0.15), tone2(), S.ledge * 0.6 + 0.05);
+                prism(s, [[sg * rx2 * 1.05, cy - ry * 0.1], [sg * (rx2 + reach), tN + 0.06], [sg * (rx2 + reach * 0.6), tN + 0.06], [sg * rx2 * 1.02, cy - ry * 0.6]], f7, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.7));
+                volute(s, f7, e, sg * (rx2 + reach * 0.55), tN + 0.06 + Math.min(0.14, rise * 0.15), Math.min(0.14, rise * 0.15), tone2(), S.ledge * 0.6 + 0.05);
               }
             }
           }
         }
-        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f6, e, S.ledge, S.back, tone2());
+        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f7, e, S.ledge, S.back, tone2());
       }
     }
     if (necked && st.shoulders === "oval" && Number.isFinite(neckFoot)) for (const sg of [-1, 1]) {
@@ -2067,11 +2067,11 @@
       if (ry < 0.14 || rx2 < 0.1) continue;
       const cy = base2 + room3 / 2, ring = (a, b, n = 20) => Array.from({ length: n }, (_, i) => [xc + a * Math.cos(2 * Math.PI * i / n), cy + b * Math.sin(2 * Math.PI * i / n)]);
       const lit = tone2();
-      prism(s, ring(rx2 * 1.18, ry * 1.12), f6, e, S.oval.out, 0.02, shade(lit, 0.82));
-      prism(s, ring(rx2, ry), f6, e, S.oval.out + 0.015, 0, lit);
-      prism(s, ring(rx2 * 0.6, ry * 0.66), f6, e, S.oval.out + 0.025, 0, shade(lit, 0.42));
-      for (const dy of [1, -1]) prism(s, [[xc - rx2 * 0.45, cy + dy * ry * 0.95], [xc + rx2 * 0.45, cy + dy * ry * 0.95], [xc, cy + dy * (ry * 1.12 + 0.1)]], f6, e, S.oval.out + 0.02, 0, lit);
-      for (const sx of [-1, 1]) volute(s, f6, e, xc + sx * rx2 * 1.12, cy, Math.min(0.08, rx2 * 0.3), lit, S.oval.out + 0.02);
+      prism(s, ring(rx2 * 1.18, ry * 1.12), f7, e, S.oval.out, 0.02, shade(lit, 0.82));
+      prism(s, ring(rx2, ry), f7, e, S.oval.out + 0.015, 0, lit);
+      prism(s, ring(rx2 * 0.6, ry * 0.66), f7, e, S.oval.out + 0.025, 0, shade(lit, 0.42));
+      for (const dy of [1, -1]) prism(s, [[xc - rx2 * 0.45, cy + dy * ry * 0.95], [xc + rx2 * 0.45, cy + dy * ry * 0.95], [xc, cy + dy * (ry * 1.12 + 0.1)]], f7, e, S.oval.out + 0.02, 0, lit);
+      for (const sx of [-1, 1]) volute(s, f7, e, xc + sx * rx2 * 1.12, cy, Math.min(0.08, rx2 * 0.3), lit, S.oval.out + 0.02);
     }
     let festooned = false;
     if (c.shape === "neck" && st.festoon && Number.isFinite(neckFoot)) {
@@ -2082,15 +2082,15 @@
         const lit = tone2(), dark = shade(lit, 0.78), n = Math.max(7, Math.round(2 * xe / (F.r * 1.3)));
         for (let i = 0; i <= n; i++) {
           const u = i / n, x = -xe + 2 * xe * u, y = zt - F.r - sag * Math.sin(Math.PI * u), r = F.r * (0.65 + 0.35 * Math.sin(Math.PI * u));
-          prism(s, disc(x, y, r, 10), f6, e, F.out + i % 2 * 8e-3, 0.02, i % 2 ? dark : lit);
+          prism(s, disc(x, y, r, 10), f7, e, F.out + i % 2 * 8e-3, 0.02, i % 2 ? dark : lit);
         }
         const dropLo = Math.max(neckFoot + 0.15, zt - F.drop);
         for (const sg of [-1, 1]) {
-          prism(s, disc(sg * xe, zt - F.r * 0.6, F.r * 0.9, 10), f6, e, F.out + 0.015, 0.02, lit);
-          for (let k2 = 0, y = zt - F.r * 1.8; y > dropLo; k2++, y -= F.r * 1.25) prism(s, disc(sg * xe, y, F.r * Math.max(0.5, 0.9 - k2 * 0.07), 8), f6, e, F.out + k2 % 2 * 8e-3, 0.02, k2 % 2 ? dark : lit);
+          prism(s, disc(sg * xe, zt - F.r * 0.6, F.r * 0.9, 10), f7, e, F.out + 0.015, 0.02, lit);
+          for (let k2 = 0, y = zt - F.r * 1.8; y > dropLo; k2++, y -= F.r * 1.25) prism(s, disc(sg * xe, y, F.r * Math.max(0.5, 0.9 - k2 * 0.07), 8), f7, e, F.out + k2 % 2 * 8e-3, 0.02, k2 % 2 ? dark : lit);
         }
         const py = zt - F.r - sag - F.r * 0.6;
-        if (py - F.pend > lo) prism(s, [[-F.r * 0.5, py], [F.r * 0.5, py], [F.r * 0.9, py - F.pend * 0.8], [0, py - F.pend], [-F.r * 0.9, py - F.pend * 0.8]], f6, e, F.out + 0.012, 0.02, lit);
+        if (py - F.pend > lo) prism(s, [[-F.r * 0.5, py], [F.r * 0.5, py], [F.r * 0.9, py - F.pend * 0.8], [0, py - F.pend], [-F.r * 0.9, py - F.pend * 0.8]], f7, e, F.out + 0.012, 0.02, lit);
       }
     }
     if (necked && st.neck && !festooned && Number.isFinite(neckFoot)) {
@@ -2098,17 +2098,17 @@
         const oval3 = (a, b, n = 18) => Array.from({ length: n }, (_, i) => [a * Math.cos(2 * Math.PI * i / n), cy + b * Math.sin(2 * Math.PI * i / n)]);
         if (st.neck === "panel") {
           const pw = rx3, ph = ry, b = 0.06;
-          for (const pts of [[[-pw, cy - ph], [pw, cy - ph], [pw, cy - ph + b], [-pw, cy - ph + b]], [[-pw, cy + ph - b], [pw, cy + ph - b], [pw, cy + ph], [-pw, cy + ph]], [[-pw, cy - ph], [-pw + b, cy - ph], [-pw + b, cy + ph], [-pw, cy + ph]], [[pw - b, cy - ph], [pw, cy - ph], [pw, cy + ph], [pw - b, cy + ph]]]) prism(s, pts, f6, e, 0.05, 0.02, tone2());
-          prism(s, [[-pw + b, cy - ph + b], [pw - b, cy - ph + b], [pw - b, cy + ph - b], [-pw + b, cy + ph - b]], f6, e, 0.025, 0, shade(tone2(), 0.86));
+          for (const pts of [[[-pw, cy - ph], [pw, cy - ph], [pw, cy - ph + b], [-pw, cy - ph + b]], [[-pw, cy + ph - b], [pw, cy + ph - b], [pw, cy + ph], [-pw, cy + ph]], [[-pw, cy - ph], [-pw + b, cy - ph], [-pw + b, cy + ph], [-pw, cy + ph]], [[pw - b, cy - ph], [pw, cy - ph], [pw, cy + ph], [pw - b, cy + ph]]]) prism(s, pts, f7, e, 0.05, 0.02, tone2());
+          prism(s, [[-pw + b, cy - ph + b], [pw - b, cy - ph + b], [pw - b, cy + ph - b], [-pw + b, cy + ph - b]], f7, e, 0.025, 0, shade(tone2(), 0.86));
         } else if (st.neck === "cartouche") {
-          prism(s, oval3(rx3 * 0.8, ry), f6, e, 0.06, 0.02, tone2());
-          prism(s, oval3(rx3 * 0.52, ry * 0.66), f6, e, 0.075, 0, shade(tone2(), 0.8));
-          for (const sg of [-1, 1]) volute(s, f6, e, sg * rx3 * 0.9, cy + ry * 0.35, Math.min(0.1, ry * 0.4), tone2(), 0.07);
+          prism(s, oval3(rx3 * 0.8, ry), f7, e, 0.06, 0.02, tone2());
+          prism(s, oval3(rx3 * 0.52, ry * 0.66), f7, e, 0.075, 0, shade(tone2(), 0.8));
+          for (const sg of [-1, 1]) volute(s, f7, e, sg * rx3 * 0.9, cy + ry * 0.35, Math.min(0.1, ry * 0.4), tone2(), 0.07);
         } else {
-          prism(s, oval3(rx3 * 0.85, ry), f6, e, 0.06, 0.02, tone2());
-          prism(s, oval3(rx3 * 0.62, ry * 0.72), f6, e, 0.065, 0, GLASS);
-          prism(s, [[-0.02, cy - ry * 0.72], [0.02, cy - ry * 0.72], [0.02, cy + ry * 0.72], [-0.02, cy + ry * 0.72]], f6, e, 0.07, 0, tone2());
-          prism(s, [[-rx3 * 0.62, cy - 0.02], [rx3 * 0.62, cy - 0.02], [rx3 * 0.62, cy + 0.02], [-rx3 * 0.62, cy + 0.02]], f6, e, 0.07, 0, tone2());
+          prism(s, oval3(rx3 * 0.85, ry), f7, e, 0.06, 0.02, tone2());
+          prism(s, oval3(rx3 * 0.62, ry * 0.72), f7, e, 0.065, 0, GLASS);
+          prism(s, [[-0.02, cy - ry * 0.72], [0.02, cy - ry * 0.72], [0.02, cy + ry * 0.72], [-0.02, cy + ry * 0.72]], f7, e, 0.07, 0, tone2());
+          prism(s, [[-rx3 * 0.62, cy - 0.02], [rx3 * 0.62, cy - 0.02], [rx3 * 0.62, cy + 0.02], [-rx3 * 0.62, cy + 0.02]], f7, e, 0.07, 0, tone2());
         }
       };
       const zl = clear ? clear[1] + 0.2 : neckFoot + 0.3, zh = tN - S.ledgeH - (st.hood ? 0.22 : 0.06) - 0.08, hh = zh - zl;
@@ -2123,7 +2123,7 @@
     let top = Math.max(...prof.map(([, y]) => y)) + S.overhang;
     if (c.shape === "spout") {
       const hw = neck + S.overhang - 0.01;
-      prism(s, [[-hw, top], [hw, top], [hw, top + 0.08], [-hw, top + 0.08]], f6, e, S.coping + 0.02, S.back, tone2());
+      prism(s, [[-hw, top], [hw, top], [hw, top + 0.08], [-hw, top + 0.08]], f7, e, S.coping + 0.02, S.back, tone2());
       top += 0.08;
     }
     if ((c.shape === "step" || c.shape === "spout") && (st.crest === "pediment" || st.crest === "segmental")) {
@@ -2134,14 +2134,14 @@
         pts.push([hw * Math.cos(a), top + rise * Math.sin(a)]);
       }
       pts.push([hw, top]);
-      prism(s, pts, f6, e, S.cap, S.back, tone2());
+      prism(s, pts, f7, e, S.cap, S.back, tone2());
       top += rise;
     }
     if (st.crest === "crest") {
       const hw = c.shape === "step" ? 0.15 : 0.18;
-      prism(s, [[-hw, top - 0.02], [hw, top - 0.02], [hw * 0.8, top + 0.22], [-hw * 0.8, top + 0.22]], f6, e, S.piece, 0.18, tone2());
-      prism(s, disc(0, top + 0.22 + 0.14, 0.14), f6, e, S.piece, 0.1, tone2());
-      if (c.shape === "bell") for (const sg of [-1, 1]) volute(s, f6, e, sg * (hw + 0.12), top + 0.1, 0.11, tone2(), S.piece);
+      prism(s, [[-hw, top - 0.02], [hw, top - 0.02], [hw * 0.8, top + 0.22], [-hw * 0.8, top + 0.22]], f7, e, S.piece, 0.18, tone2());
+      prism(s, disc(0, top + 0.22 + 0.14, 0.14), f7, e, S.piece, 0.1, tone2());
+      if (c.shape === "bell") for (const sg of [-1, 1]) volute(s, f7, e, sg * (hw + 0.12), top + 0.1, 0.11, tone2(), S.piece);
     }
   }
   function openingZ(c, d, y0) {
@@ -2157,41 +2157,41 @@
     }
     return z1 - z0 < 0.55 ? null : [z0, z1];
   }
-  function rowCrownAccents(s, c, prof, f6, e, W2, R, trimHex) {
+  function rowCrownAccents(s, c, prof, f7, e, W2, R, trimHex) {
     const d = crownDims(c, W2), { T, foot, neck } = d;
     const slope = (x) => R * (1 - Math.abs(x) / d.half);
     const y0 = foot < d.half - 0.01 ? slope(-foot) + 0.04 : 0;
     const stone = rowCrownStone(c);
-    if (stone) stoneCrown(s, c, stone, prof, f6, e, d, y0, trimHex, openingZ(c, d, y0));
-    else edgeBand(s, prof, f6, e, c.shape === "point" ? 0.2 : 0.15, foot, trimHex);
+    if (stone) stoneCrown(s, c, stone, prof, f7, e, d, y0, trimHex, openingZ(c, d, y0));
+    else edgeBand(s, prof, f7, e, c.shape === "point" ? 0.2 : 0.15, foot, trimHex);
     if (c.shape === "neck" && !stone) {
       const tN = T - d.cap;
       for (const side of [-1, 1]) {
         const claw = prof.filter(([x, y]) => side * x >= neck - 1e-6 && side * x <= foot + 1e-6 && y <= tN - 0.3 && y > 1e-3);
-        if (claw.length >= 2) edgeBand(s, claw, f6, e, 0.3, foot, trimHex);
+        if (claw.length >= 2) edgeBand(s, claw, f7, e, 0.3, foot, trimHex);
         const r = clamp3((foot - neck) * 0.16, 0.14, 0.26), cx2 = side * (foot - r - 0.04), cy = y0 + r + 0.04, rim = [];
         for (let i = 0; i <= 10; i++) {
           const a = i / 10 * Math.PI * 2;
           rim.push([cx2 + r * Math.cos(a), cy + r * Math.sin(a)]);
         }
-        fan(s, f6, e, [cx2, cy], rim, trimHex);
+        fan(s, f7, e, [cx2, cy], rim, trimHex);
       }
       const capRim = prof.filter(([, y]) => y >= tN - 1e-6);
-      if (capRim.length >= 3) fan(s, f6, e, [0, tN], capRim, trimHex);
-      rect(s, f6, e, -neck, neck, tN - 0.12, tN, trimHex, PROUD_HI2);
+      if (capRim.length >= 3) fan(s, f7, e, [0, tN], capRim, trimHex);
+      rect(s, f7, e, -neck, neck, tN - 0.12, tN, trimHex, PROUD_HI2);
     }
     if (c.shape === "raised") {
       const b = c.bandM ?? 0.5, tN = T - d.cap;
-      rect(s, f6, e, -d.half, d.half, Math.max(0, b - 0.3), b, trimHex, PROUD_HI2);
+      rect(s, f7, e, -d.half, d.half, Math.max(0, b - 0.3), b, trimHex, PROUD_HI2);
       const capRim = prof.filter(([x, y]) => y >= tN - 1e-6 && Math.abs(x) <= neck + 1e-6);
-      if (capRim.length >= 3) fan(s, f6, e, [0, tN], capRim, trimHex);
-      else rect(s, f6, e, -neck, neck, tN, T, trimHex, PROUD_HI2);
+      if (capRim.length >= 3) fan(s, f7, e, [0, tN], capRim, trimHex);
+      else rect(s, f7, e, -neck, neck, tN, T, trimHex, PROUD_HI2);
     }
-    if (c.shape === "bell" && !stone) for (const side of [-1, 1]) rect(s, f6, e, side < 0 ? -foot : foot - 0.4, side < 0 ? -foot + 0.4 : foot, y0, y0 + 0.32, trimHex, PROUD_HI2);
-    if (c.finials) finials(s, c, prof, f6, e, foot, neck, trimHex);
-    if (c.chimney && c.chimney.topM > T + 0.2) chimneyStack(s, c.chimney, f6, e, T, d.cap);
+    if (c.shape === "bell" && !stone) for (const side of [-1, 1]) rect(s, f7, e, side < 0 ? -foot : foot - 0.4, side < 0 ? -foot + 0.4 : foot, y0, y0 + 0.32, trimHex, PROUD_HI2);
+    if (c.finials) finials(s, c, prof, f7, e, foot, neck, trimHex);
+    if (c.chimney && c.chimney.topM > T + 0.2) chimneyStack(s, c.chimney, f7, e, T, d.cap);
     if (c.lights?.length) {
-      tracedLights(s, c.lights, prof, f6, e, trimHex);
+      tracedLights(s, c.lights, prof, f7, e, trimHex);
       return;
     }
     const oz = openingZ(c, d, y0);
@@ -2206,29 +2206,29 @@
       const u0 = z1 + fr + 0.3, uw = Math.min(0.24, hw * 0.6), u1 = Math.min(capTop - 0.2, u0 + uw * 2.6);
       const usp = spanAt(prof, u1), uin = usp ? Math.min(-usp[0], usp[1]) - 0.15 : 0;
       if (u1 - u0 >= uw * 2 && uin >= uw + fr) {
-        rect(s, f6, e, -uw - fr, uw + fr, u0 - fr, u1 - uw, trimHex);
-        arch(s, f6, e, uw + fr, uw + fr * 0.6, u1 - uw, trimHex, PROUD2);
-        rect(s, f6, e, -uw, uw, u0, u1 - uw, GLASS, PROUD_HI2);
-        arch(s, f6, e, uw, uw, u1 - uw, GLASS, PROUD_HI2);
+        rect(s, f7, e, -uw - fr, uw + fr, u0 - fr, u1 - uw, trimHex);
+        arch(s, f7, e, uw + fr, uw + fr * 0.6, u1 - uw, trimHex, PROUD2);
+        rect(s, f7, e, -uw, uw, u0, u1 - uw, GLASS, PROUD_HI2);
+        arch(s, f7, e, uw, uw, u1 - uw, GLASS, PROUD_HI2);
       }
     }
     if (c.atticHead && !c.hoist) {
       const rise = c.atticHead === "round" ? hw : Math.max(0.12, hw / 3), zs = z1 - rise;
       if (zs - z0 >= 0.25) {
-        rect(s, f6, e, -hw - fr, hw + fr, z0 - fr, zs, trimHex);
-        arch(s, f6, e, hw + fr, rise + fr * 0.6, zs, trimHex, PROUD2);
-        rect(s, f6, e, -hw, hw, z0, zs, GLASS, PROUD_HI2);
-        arch(s, f6, e, hw, rise, zs, GLASS, PROUD_HI2);
-        rect(s, f6, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
-        rect(s, f6, e, -0.025, 0.025, z0, zs, trimHex, PROUD_HI2 + 4e-3);
+        rect(s, f7, e, -hw - fr, hw + fr, z0 - fr, zs, trimHex);
+        arch(s, f7, e, hw + fr, rise + fr * 0.6, zs, trimHex, PROUD2);
+        rect(s, f7, e, -hw, hw, z0, zs, GLASS, PROUD_HI2);
+        arch(s, f7, e, hw, rise, zs, GLASS, PROUD_HI2);
+        rect(s, f7, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+        rect(s, f7, e, -0.025, 0.025, z0, zs, trimHex, PROUD_HI2 + 4e-3);
         return;
       }
     }
-    rect(s, f6, e, -hw - fr, hw + fr, z0 - fr, z1 + fr, trimHex);
-    rect(s, f6, e, -hw, hw, z0, z1, GLASS, PROUD_HI2);
-    rect(s, f6, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
-    if (c.hoist) rect(s, f6, e, -0.025, 0.025, z0, z1, trimHex, PROUD_HI2 + 4e-3);
-    else rect(s, f6, e, -hw, hw, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
+    rect(s, f7, e, -hw - fr, hw + fr, z0 - fr, z1 + fr, trimHex);
+    rect(s, f7, e, -hw, hw, z0, z1, GLASS, PROUD_HI2);
+    rect(s, f7, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+    if (c.hoist) rect(s, f7, e, -0.025, 0.025, z0, z1, trimHex, PROUD_HI2 + 4e-3);
+    else rect(s, f7, e, -hw, hw, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
   }
 
   // src/canalRecall/roofMesh.ts
@@ -2395,13 +2395,13 @@
     const bell = shape === "bell", top = roofRiseM * (bell ? 1.3 : 1.55) + (bell ? 0.6 : 0.9);
     for (let i = 0; i <= N2; i++) {
       const x = -half + widthM * i / N2, t = Math.abs(x) / half;
-      let f6;
-      if (bell) f6 = t < 0.18 ? 1 : 0.12 + 0.88 * (0.5 + 0.5 * Math.cos(Math.PI * Math.pow((t - 0.18) / 0.82, 0.85)));
+      let f7;
+      if (bell) f7 = t < 0.18 ? 1 : 0.12 + 0.88 * (0.5 + 0.5 * Math.cos(Math.PI * Math.pow((t - 0.18) / 0.82, 0.85)));
       else {
         const tt = t < 0.26 ? 0 : (t - 0.26) / 0.74;
-        f6 = t < 0.26 ? 1 : 0.1 + 0.9 * (1 - Math.pow(tt, 0.6));
+        f7 = t < 0.26 ? 1 : 0.1 + 0.9 * (1 - Math.pow(tt, 0.6));
       }
-      add2(x, top * f6);
+      add2(x, top * f7);
     }
     pts[0][1] = 0;
     pts[pts.length - 1][1] = 0;
@@ -2409,16 +2409,16 @@
   }
   var dedupe = (pts) => pts.filter((p, i) => i === 0 || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1]);
   function gableSlab(s, prof, e, L, topPart, topHex, t = 0.32) {
-    const f6 = e * L / 2, b = e * (L / 2 - t), st = s.dims.storeyM;
+    const f7 = e * L / 2, b = e * (L / 2 - t), st = s.dims.storeyM;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (Math.abs(x1 - x0) > 1e-4) {
-        s.quad([f6, x0, 0], [f6, x1, 0], [f6, x1, y1], [f6, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [e, 0, 0]);
+        s.quad([f7, x0, 0], [f7, x1, 0], [f7, x1, y1], [f7, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [e, 0, 0]);
         s.quad([b, x0, 0], [b, x1, 0], [b, x1, y1], [b, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [-e, 0, 0]);
-        s.quad([f6, x0, y0], [f6, x1, y1], [b, x1, y1], [b, x0, y0], [0, 0], [1, 0], [1, 1], [0, 1], topPart, [0, 0, 1], topPart === "trim" ? topHex : void 0);
+        s.quad([f7, x0, y0], [f7, x1, y1], [b, x1, y1], [b, x0, y0], [0, 0], [1, 0], [1, 1], [0, 1], topPart, [0, 0, 1], topPart === "trim" ? topHex : void 0);
       } else {
         const hi = Math.max(y0, y1), lo = Math.min(y0, y1), faceV = y1 > y0 ? -1 : 1;
-        s.quad([f6, x0, lo], [b, x0, lo], [b, x0, hi], [f6, x0, hi], [0, lo / st], [0.1, lo / st], [0.1, hi / st], [0, hi / st], "plate", [0, faceV, 0]);
+        s.quad([f7, x0, lo], [b, x0, lo], [b, x0, hi], [f7, x0, hi], [0, lo / st], [0.1, lo / st], [0.1, hi / st], [0, hi / st], "plate", [0, faceV, 0]);
       }
     }
   }
@@ -2470,54 +2470,54 @@
   var ORNATE_STONE = "#e6e0d2";
   var HOIST_HEX = "#3b2f27";
   function rowDormerDress(s, d, P2, n, b0, b1, zb, zt, ph, trim) {
-    const f6 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex = trim) => {
+    const f7 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex = trim) => {
       s.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex);
       s.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
       for (const [c2, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(a0, c2, z0), P2(a1, c2, z0), P2(a1, c2, z1), P2(a0, c2, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex);
     };
     if (d.kind === "plain") {
-      box(d.pf - 0.1, f6 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
+      box(d.pf - 0.1, f7 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
       if (d.hoist && d.kitHoist) {
-        box(d.pf - 0.2, f6 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
-        box(f6 + 0.72, f6 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
+        box(d.pf - 0.2, f7 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
+        box(f7 + 0.72, f7 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
       }
       return;
     }
     if (d.kind !== "pediment" && d.kind !== "ornate-pinnacle") return;
     if (d.kind === "ornate-pinnacle") {
       const S = ORNATE_STONE, c2 = d.c, half = (b1 - b0) / 2 + 0.16;
-      box(d.pf - 0.1, f6 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
-      box(d.pf - 0.1, f6 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
-      box(d.pf - 0.1, f6 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
+      box(d.pf - 0.1, f7 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
+      box(d.pf - 0.1, f7 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
+      box(d.pf - 0.1, f7 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
       let z = zt + 0.12;
       for (const [k, hh] of [[1, 0.24], [0.72, 0.22], [0.46, 0.2]]) {
-        box(d.pf - 0.1, f6 + 0.08, c2 - half * k, c2 + half * k, z, z + hh, S);
+        box(d.pf - 0.1, f7 + 0.08, c2 - half * k, c2 + half * k, z, z + hh, S);
         z += hh;
       }
-      box(d.pf - 0.1, f6 + o, c2 - half * 0.56, c2 + half * 0.56, z, z + 0.08, S);
-      box(d.pf - 0.06, f6 + 0.06, c2 - 0.08, c2 + 0.08, z + 0.08, z + 0.32, S);
-      box(d.pf - 0.06, f6 + 0.07, c2 - 0.12, c2 + 0.12, z + 0.32, z + 0.38, S);
+      box(d.pf - 0.1, f7 + o, c2 - half * 0.56, c2 + half * 0.56, z, z + 0.08, S);
+      box(d.pf - 0.06, f7 + 0.06, c2 - 0.08, c2 + 0.08, z + 0.08, z + 0.32, S);
+      box(d.pf - 0.06, f7 + 0.07, c2 - 0.12, c2 + 0.12, z + 0.32, z + 0.38, S);
       return;
     }
-    box(d.pf - 0.1, f6 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
-    box(d.pf - 0.1, f6 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
-    box(d.pf - 0.1, f6 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
+    box(d.pf - 0.1, f7 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
+    box(d.pf - 0.1, f7 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
+    box(d.pf - 0.1, f7 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
     const apex = zt + 0.1 + ph + 0.08, c = d.c;
     for (const [c0, c1] of [[b0 - 0.14, c], [c, b1 + 0.14]]) {
       const z0 = c0 < c ? zt + 0.1 : apex, z1 = c0 < c ? apex : zt + 0.1;
-      s.quad(P2(f6 + o, c0, z0), P2(f6 + o, c1, z1), P2(f6 + o, c1, z1 + 0.12), P2(f6 + o, c0, z0 + 0.12), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, trim);
+      s.quad(P2(f7 + o, c0, z0), P2(f7 + o, c1, z1), P2(f7 + o, c1, z1 + 0.12), P2(f7 + o, c0, z0 + 0.12), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, trim);
     }
-    s.tri(P2(f6 + o - 0.02, b0 - 0.1, zt + 0.1), P2(f6 + o - 0.02, b1 + 0.1, zt + 0.1), P2(f6 + o - 0.02, c, apex - 0.02), [0, 0], [0, 0], [0, 0], "trim", n, trim);
+    s.tri(P2(f7 + o - 0.02, b0 - 0.1, zt + 0.1), P2(f7 + o - 0.02, b1 + 0.1, zt + 0.1), P2(f7 + o - 0.02, c, apex - 0.02), [0, 0], [0, 0], [0, 0], "trim", n, trim);
     if (d.hoist) {
       const beam = (a0, a1, c0, c1, z0, z1) => {
         s.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, HOIST_HEX);
         s.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], HOIST_HEX);
         for (const [cc, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(a0, cc, z0), P2(a1, cc, z0), P2(a1, cc, z1), P2(a0, cc, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], HOIST_HEX);
       };
-      beam(d.pf - 0.2, f6 + 0.9, c - 0.11, c + 0.11, apex - 0.5, apex - 0.28);
-      beam(f6 + 0.72, f6 + 0.86, c - 0.05, c + 0.05, apex - 0.85, apex - 0.5);
+      beam(d.pf - 0.2, f7 + 0.9, c - 0.11, c + 0.11, apex - 0.5, apex - 0.28);
+      beam(f7 + 0.72, f7 + 0.86, c - 0.05, c + 0.05, apex - 0.85, apex - 0.5);
     }
-    box(d.pf - 0.05, f6 + o, c - 0.05, c + 0.05, apex + 0.08, apex + 0.38);
+    box(d.pf - 0.05, f7 + o, c - 0.05, c + 0.05, apex + 0.08, apex + 0.38);
   }
   function chimney(s, plan, L, W2, R, surf) {
     if (plan.chimney === false || hash01(`${plan.seed}:chim`) >= 0.62) return;
@@ -2640,8 +2640,8 @@
       if (rc > 0) for (const sv of [-1, 1]) {
         const cu = su * (Ue - rc), cv = sv * (E - rc), arc = [];
         for (let i = 0; i <= 3; i++) {
-          const f6 = i / 3 * Math.PI / 2;
-          arc.push([cu + su * rc * Math.sin(f6), cv + sv * rc * Math.cos(f6), -drop]);
+          const f7 = i / 3 * Math.PI / 2;
+          arc.push([cu + su * rc * Math.sin(f7), cv + sv * rc * Math.cos(f7), -drop]);
         }
         for (let i = 0; i < 3; i++) s.slopeTri(arc[i], arc[i + 1], apex(su), [su, sv, 1.4]);
       }
@@ -2716,14 +2716,14 @@
       const zc = cornice ? corniceHeight(R) : R * 0.55, vc = W2 / 2 * (1 - zc / R);
       halfHipSlopes(s, L, W2, R, zc, ov);
       for (const e of [-1, 1]) {
-        const f6 = e * L / 2;
+        const f7 = e * L / 2;
         if (cornice && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) {
           const prof = gableProfile("cornice", W2, R);
           gableSlab(s, prof, e, L, accents ? "trim" : "plate", trim);
-          if (accents) gableAccents(s, { shape: "cornice", prof, f: f6, e, W: W2, R, trimHex: trim, shutterHex: "", shutters: false });
+          if (accents) gableAccents(s, { shape: "cornice", prof, f: f7, e, W: W2, R, trimHex: trim, shutterHex: "", shutters: false });
         } else {
-          s.quad([f6, -W2 / 2, 0], [f6, W2 / 2, 0], [f6, vc, zc], [f6, -vc, zc], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(vc, zc), s.wallUv(-vc, zc), "plate", [e, 0, 0]);
-          if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s, f6, e, [[[-W2 / 2, 0], [-vc, zc]], [[vc, zc], [W2 / 2, 0]]], trim);
+          s.quad([f7, -W2 / 2, 0], [f7, W2 / 2, 0], [f7, vc, zc], [f7, -vc, zc], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(vc, zc), s.wallUv(-vc, zc), "plate", [e, 0, 0]);
+          if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s, f7, e, [[[-W2 / 2, 0], [-vc, zc]], [[vc, zc], [W2 / 2, 0]]], trim);
         }
       }
       const d = vc;
@@ -2736,24 +2736,24 @@
     if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W2 / 2 + ov), -drop], [L / 2, sv * (W2 / 2 + ov), -drop], [0, sv, 0], trim);
     chimney(s, plan, L, W2, R, (_u, v) => surfV(v));
     for (const e of [-1, 1]) {
-      const f6 = e * L / 2;
+      const f7 = e * L / 2;
       const exterior = plan.gableEnds?.[e < 0 ? 0 : 1] !== false;
       const rear = plan.kind === "gable" && plan.streetEnds?.[e < 0 ? 0 : 1] === false;
       if (plan.kind === "pitched" || !exterior || rear) {
-        s.tri([f6, -W2 / 2, 0], [f6, W2 / 2, 0], [f6, 0, R], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(0, R), "plate", [e, 0, 0]);
-        if (accents && exterior && !rear) vergeBoards(s, f6, e, [[[-W2 / 2, 0], [0, R]], [[0, R], [W2 / 2, 0]]], trim);
+        s.tri([f7, -W2 / 2, 0], [f7, W2 / 2, 0], [f7, 0, R], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(0, R), "plate", [e, 0, 0]);
+        if (accents && exterior && !rear) vergeBoards(s, f7, e, [[[-W2 / 2, 0], [0, R]], [[0, R], [W2 / 2, 0]]], trim);
         continue;
       }
       if (plan.rowCrown) {
         const prof2 = rowCrownProfile(plan.rowCrown, W2, R);
         const stoneCrown2 = accents && !!rowCrownStone(plan.rowCrown);
         gableSlab(s, prof2, e, L, accents && !stoneCrown2 ? "trim" : "plate", trim, stoneCrown2 ? ROW_STONE.plate : 0.32);
-        if (accents) rowCrownAccents(s, plan.rowCrown, prof2, f6, e, W2, R, trim);
+        if (accents) rowCrownAccents(s, plan.rowCrown, prof2, f7, e, W2, R, trim);
         continue;
       }
       const prof = gableProfile(plan.gable, W2, R);
       gableSlab(s, prof, e, L, accents && plan.gable !== "plain" ? "trim" : "plate", trim);
-      if (accents) gableAccents(s, { shape: plan.gable, prof, f: f6, e, W: W2, R, trimHex: trim, shutterHex: plan.shutterHex ?? "#2f4a3a", shutters: !!plan.shutters, claws: plan.gable === "raisedNeck" ? clawArcs(W2, R) : void 0, crownBase: crownBaseOf(plan.gable, W2, R) });
+      if (accents) gableAccents(s, { shape: plan.gable, prof, f: f7, e, W: W2, R, trimHex: trim, shutterHex: plan.shutterHex ?? "#2f4a3a", shutters: !!plan.shutters, claws: plan.gable === "raisedNeck" ? clawArcs(W2, R) : void 0, crownBase: crownBaseOf(plan.gable, W2, R) });
     }
     if (plan.dormers) {
       const n = Math.min(3, Math.floor((L - 2) / 3.4));
@@ -5840,11 +5840,11 @@
       }]
     }
   ];
-  var kitIds = (k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f6) => f6.on), ...k.body ?? []];
+  var kitIds = (k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f7) => f7.on), ...k.body ?? []];
   var HAND_KIT_IDS = new Set(HAND_KITS.flatMap(kitIds));
   var HAND_IDS = HAND_KIT_IDS;
   var KITS = [...HAND_KITS, ...[...GENERIC_WORSHIP_KITS, ...GENERIC_PUBLIC_KITS].filter((k) => kitIds(k).every((id) => !HAND_IDS.has(id)))];
-  var KIT_PART_IDS = new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f6) => f6.on)]));
+  var KIT_PART_IDS = new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f7) => f7.on)]));
   var KIT_HIDE_IDS = [...new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.hides ?? []]))];
   var KIT_HIDE_SET = new Set(KIT_HIDE_IDS);
   var KIT_MODELLED_IDS = /* @__PURE__ */ new Set([...KIT_PART_IDS, ...KITS.flatMap((k) => k.body ?? [])]);
@@ -6037,8 +6037,8 @@
     wallPolygon(sink, o, t, n, OFF.tracery, disc3(r * 0.26, 8), stone);
   }
   function ribbon(sink, e, row, glass, frame) {
-    const inset = Math.min(0.6, e.len * 0.1), s0 = inset, s1 = e.len - inset, f6 = 0.1;
-    wallPolygon(sink, e.o, e.t, e.n, OFF.frame, [[s0 - f6, row.z0 - f6], [s1 + f6, row.z0 - f6], [s1 + f6, row.z1 + f6], [s0 - f6, row.z1 + f6]], frame);
+    const inset = Math.min(0.6, e.len * 0.1), s0 = inset, s1 = e.len - inset, f7 = 0.1;
+    wallPolygon(sink, e.o, e.t, e.n, OFF.frame, [[s0 - f7, row.z0 - f7], [s1 + f7, row.z0 - f7], [s1 + f7, row.z1 + f7], [s0 - f7, row.z1 + f7]], frame);
     wallPolygon(sink, e.o, e.t, e.n, OFF.glass, [[s0, row.z0], [s1, row.z0], [s1, row.z1], [s0, row.z1]], glass);
     const n = Math.max(1, Math.round((s1 - s0) / row.bayM));
     for (let k = 1; k < n; k++) {
@@ -6192,8 +6192,8 @@
     for (const t of spec.towers ?? []) {
       if ((t.shape ?? "square") !== "square" || t.lenM !== void 0 || t.capShape === "slant") continue;
       const [cx2, cy] = toLocal(t.at), a = towerAng(t), half = t.widthM / 2;
-      for (let f6 = 0; f6 < 4; f6++) {
-        const na = a + f6 * Math.PI / 2, n = [Math.cos(na), Math.sin(na)], tt = [-n[1], n[0]];
+      for (let f7 = 0; f7 < 4; f7++) {
+        const na = a + f7 * Math.PI / 2, n = [Math.cos(na), Math.sin(na)], tt = [-n[1], n[0]];
         const o = [cx2 + n[0] * half - tt[0] * half, cy + n[1] * half - tt[1] * half];
         for (const row of win.towerRows ?? []) {
           if (row.z1 > t.z1 - 0.6 || row.z0 < (t.z0 ?? 0)) continue;
@@ -6507,7 +6507,7 @@
     const pitch = opts.stream ? Math.max(R.streamPitchM, R.pitch[style]) : R.pitch[style];
     const count = Math.max(1, Math.round(run / pitch)), bw = style === "plain" ? R.railM : R.barM;
     for (let k = 1; k < count; k++) {
-      const f6 = k / count, at = [foot0[0] + (foot1[0] - foot0[0]) * f6, foot0[1] + (foot1[1] - foot0[1]) * f6, foot0[2] + (foot1[2] - foot0[2]) * f6];
+      const f7 = k / count, at = [foot0[0] + (foot1[0] - foot0[0]) * f7, foot0[1] + (foot1[1] - foot0[1]) * f7, foot0[2] + (foot1[2] - foot0[2]) * f7];
       const y0 = at[1] + (style === "plain" ? 0 : R.footRailAboveM), y1 = at[1] + H2 - R.railM;
       if (opts.stream) {
         const d = bw / 2, n = along2 === "x" ? [0, 0, 1] : [1, 0, 0];
@@ -6835,7 +6835,7 @@
   var ROOF_MATERIALS = ["slate", "black-tile", "red-tile", "bitumen", "zinc", "copper"];
 
   // src/canalRecall/rendererShared/lightRig.ts
-  var SHADOW_FILL = 0.5;
+  var SHADOW_FILL = 0.15;
   var DEFAULT_LIGHT_RIG = {
     // South-south-west afternoon sun: shadows fall north-north-east, so the
     // canal-side facades that face the street on the main belt stay mostly lit.
@@ -8423,12 +8423,31 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     // school pale stone band at the floor line
   };
 
+  // src/canalRecall/look/doorRecess.ts
+  var DOOR_RECESS_DEFAULT = true;
+  function doorRecessOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("doorRecess");
+        if (v !== null && v !== "") return v !== "0" && v !== "false" && v !== "off";
+      }
+      if (search === void 0 && typeof g3.__canalRecallDoorRecess === "boolean") return g3.__canalRecallDoorRecess;
+      const e = search === void 0 ? g3.process?.env?.DOOR_RECESS : void 0;
+      return e === void 0 || e === "" ? DOOR_RECESS_DEFAULT : e !== "0";
+    } catch {
+      return DOOR_RECESS_DEFAULT;
+    }
+  }
+
   // src/canalRecall/bayTextures.ts
   var BAY_PX = 520;
   var STOREY_PX = 310;
   var GROUND_PX = 340;
   var SHOP_KINDS = ["groundShop", "shopCafe", "shopWindow", "shopBar", "shopDeli", "shopFlorist", "shopBike"];
   var WINDOW_RECESS2 = windowRecessOn();
+  var DOOR_RECESS = doorRecessOn();
   var WALL_SURFACE = wallSurfaceOn();
   var WALL_SURFACE_K = WALL_SURFACE ? wallSurfaceStrength() : 1;
   var STONE_CELLS = stoneAccentsOn();
@@ -12063,14 +12082,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var ID16 = /^\d{16}$/;
   function validateFeatures(set) {
     if (set?.schemaVersion !== 1) throw new Error("postwar feature reads: bad schema");
-    for (const [id, f6] of Object.entries(set.features)) {
-      if (!ID16.test(id) || f6.balcony && !["projecting", "round", "band"].includes(f6.balcony) || f6.stair && !["glazed-strip", "glazed-tower"].includes(f6.stair) || f6.erker && !["dark-glass", "white-glass", "brick"].includes(f6.erker) || f6.erkerPlan && !["box", "canted", "round"].includes(f6.erkerPlan)) throw new Error(`postwar feature reads: bad row ${id}`);
+    for (const [id, f7] of Object.entries(set.features)) {
+      if (!ID16.test(id) || f7.balcony && !["projecting", "round", "band"].includes(f7.balcony) || f7.stair && !["glazed-strip", "glazed-tower"].includes(f7.stair) || f7.erker && !["dark-glass", "white-glass", "brick"].includes(f7.erker) || f7.erkerPlan && !["box", "canted", "round"].includes(f7.erkerPlan)) throw new Error(`postwar feature reads: bad row ${id}`);
     }
     return set.features;
   }
   function validateSiblings(set) {
     if (set?.schemaVersion !== 1) throw new Error("postwar siblings: bad schema");
-    for (const [id, f6] of Object.entries(set.siblings)) if (!ID16.test(id) || !ID16.test(f6.from) || !["projecting", "round", "band"].includes(f6.balcony)) throw new Error(`postwar siblings: bad row ${id}`);
+    for (const [id, f7] of Object.entries(set.siblings)) if (!ID16.test(id) || !ID16.test(f7.from) || !["projecting", "round", "band"].includes(f7.balcony)) throw new Error(`postwar siblings: bad row ${id}`);
     return set.siblings;
   }
   var FEATURE_READS = validateFeatures(feature_reads_default);
@@ -13092,23 +13111,23 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   function rowErker(c, s) {
     const p = erkerPlan(c), e = c.rowDress?.erker;
     if (!p || !e) return;
-    const E = ROW_ERKER, f6 = c.f, { xa, xb, fa, fb, d, zb, zt } = p;
-    const P2 = (x, o, z) => [f6.x0 + f6.ux * x + f6.nx * o, f6.y0 + f6.uy * x + f6.ny * o, z];
+    const E = ROW_ERKER, f7 = c.f, { xa, xb, fa, fb, d, zb, zt } = p;
+    const P2 = (x, o, z) => [f7.x0 + f7.ux * x + f7.nx * o, f7.y0 + f7.uy * x + f7.ny * o, z];
     const faces = [[[xa, 0], [fa, d]], [[fa, d], [fb, d]], [[fb, d], [xb, 0]]];
     const quadOn = (q2, u0, u1, out, z0, z1, hex) => {
       const [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
       const nx = -dy / l, no = dx / l;
       const X = (u) => a[0] + dx * u + nx * out, O = (u) => a[1] + dy * u + no * out;
-      const n = [f6.ux * nx + f6.nx * no, f6.uy * nx + f6.ny * no, 0];
+      const n = [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0];
       s.quad(P2(X(u0), O(u0), z0), P2(X(u1), O(u1), z0), P2(X(u1), O(u1), z1), P2(X(u0), O(u0), z1), n, hex);
     };
     for (const q2 of faces) if (Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]) > 0.05) quadOn(q2, 0, 1, 0, zb, zt, WHITE);
-    s.box(f6, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE, true);
-    s.box(f6, xa - E.capOut, xb + E.capOut, 0, d + E.capOut, zt, zt + E.cap, WHITE, true);
+    s.box(f7, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE, true);
+    s.box(f7, xa - E.capOut, xb + E.capOut, 0, d + E.capOut, zt, zt + E.cap, WHITE, true);
     for (const x of [xa + E.console.inset, xb - E.console.inset]) {
       const C = E.console, z = zb - E.slab;
-      s.box(f6, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.arm, z, WHITE, true);
-      s.slope(f6, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.drop, z - C.arm, WHITE);
+      s.box(f7, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.arm, z, WHITE, true);
+      s.slope(f7, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.drop, z - C.arm, WHITE);
     }
     for (const k of p.rows) {
       const zf = storeyZ(c, k - 1), za = zf + E.foot, zh = Math.min(zf + c.layout.storeyM - E.head, zt - 0.12);
@@ -13196,7 +13215,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const P2 = STOOP_PARALLEL, plan = stoopFlights(c.f.len, d, n, form);
     if (!plan) return false;
     const { lx0, lx1, flights } = plan, steps = n - 1;
-    const ends = flights.map((f6) => f6.dir > 0 ? lx1 + steps * f6.tread : lx0 - steps * f6.tread);
+    const ends = flights.map((f7) => f7.dir > 0 ? lx1 + steps * f7.tread : lx0 - steps * f7.tread);
     let lo = Math.min(lx0, ...ends), hi = Math.max(lx1, ...ends);
     for (const w of windowSpans(c, -1)) if (w.x + w.hw + STOOP2.shutters > lo && w.x - w.hw - STOOP2.shutters < hi) {
       lo = Math.min(lo, w.x - w.hw);
@@ -13204,15 +13223,15 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     for (const [a, b, z0, z1] of stoopHiddenWindows(c, lo, hi)) s.strip(c.f, a, b, 0.1, z0, z1, c.wallHex);
     s.box(c.f, lx0, lx1, 0, P2.PD, c.base, d.z0, STOOP2.hex);
-    for (const f6 of flights) for (let k = 0; k < steps; k++) {
-      const reach = (steps - k) * f6.tread, a = f6.dir > 0 ? lx1 : lx0 - reach, b = f6.dir > 0 ? lx1 + reach : lx0;
+    for (const f7 of flights) for (let k = 0; k < steps; k++) {
+      const reach = (steps - k) * f7.tread, a = f7.dir > 0 ? lx1 : lx0 - reach, b = f7.dir > 0 ? lx1 + reach : lx0;
       s.box(c.f, a, b, 0, P2.FW, c.base + k * rise, c.base + (k + 1) * rise, STOOP2.hex);
     }
     if (!rail3) return true;
     ironRail(c, s, P2.PD - 0.02, lx0, d.z0, lx1, d.z0);
-    for (const f6 of flights) {
-      const x0 = f6.dir > 0 ? lx1 : lx0, x1 = x0 + f6.dir * steps * f6.tread;
-      ironRail(c, s, P2.FW - 0.02, x0, d.z0, x1 - f6.dir * f6.tread * 0.5, c.base + rise);
+    for (const f7 of flights) {
+      const x0 = f7.dir > 0 ? lx1 : lx0, x1 = x0 + f7.dir * steps * f7.tread;
+      ironRail(c, s, P2.FW - 0.02, x0, d.z0, x1 - f7.dir * f7.tread * 0.5, c.base + rise);
     }
     return true;
   }
@@ -13378,11 +13397,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         s.wallQuad(c.f, [[x - W2 * 0.35, zb - 0.26], [x + W2 * 0.35, zb - 0.26], [x + 0.01, zb - h * 0.7], [x - 0.01, zb - h * 0.7]], K2.console.out * 0.6 + 0.01, shadeHex2(P2, 0.8));
       }
     } else if (dr.supports === "dentils") {
-      const D = ROW_DENTILS, n = Math.max(4, Math.round(L / D.pitch));
-      s.strip(c.f, 0, L, 0.035, zb - D.h, zb, shadeHex2(P2, K2.soffit));
+      const D2 = ROW_DENTILS, n = Math.max(4, Math.round(L / D2.pitch));
+      s.strip(c.f, 0, L, 0.035, zb - D2.h, zb, shadeHex2(P2, K2.soffit));
       for (let i = 0; i < n; i++) {
         const x = (i + 0.5) * L / n;
-        s.box(c.f, Math.max(0, x - D.w / 2), Math.min(L, x + D.w / 2), 0, K2.bedOut + 0.06, zb - D.h, zb, P2);
+        s.box(c.f, Math.max(0, x - D2.w / 2), Math.min(L, x + D2.w / 2), 0, K2.bedOut + 0.06, zb - D2.h, zb, P2);
       }
     }
     s.box(c.f, 0, L, 0, K2.bedOut, zb, zc, shadeHex2(P2, 0.84), true);
@@ -13574,8 +13593,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       const med = (v) => v.sort((p, q2) => p - q2)[Math.floor(v.length / 2)];
       for (const ws of byStorey.values()) {
         const z0 = med(ws.map((w) => w.z0)), z1 = med(ws.map((w) => w.z1));
-        for (const f6 of ROW_BANDS.spekLines) {
-          const a = z0 + (z1 - z0) * f6 - ROW_BANDS.spek / 2;
+        for (const f7 of ROW_BANDS.spekLines) {
+          const a = z0 + (z1 - z0) * f7 - ROW_BANDS.spek / 2;
           if (a + ROW_BANDS.spek <= top) rowBand(c, s, holes, a, a + ROW_BANDS.spek, ROW_BANDS.spekOut, CREAM);
         }
       }
@@ -13671,8 +13690,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     { id: "row-floors", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-floors", build: (c, s) => {
       const fl = c.rowDress?.floorsM, top = c.top - (c.rowDress?.cornice ? 0.95 : 0.3);
       if (!fl) return;
-      for (const f6 of fl) {
-        const z = c.base + f6;
+      for (const f7 of fl) {
+        const z = c.base + f7;
         if (z > c.base + 0.5 && z + ROW_BANDS.floor < top) rowBand(c, s, [], z - ROW_BANDS.floor / 2, z + ROW_BANDS.floor / 2, ROW_BANDS.floorOut, ROW_BANDS.floorHex);
       }
     } },
@@ -13810,12 +13829,12 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       if (!kind || c.roofKind === "gable") return;
       const simple = kind === "simple";
       if (kind === "frieze") {
-        const D = ROW_DENTILS, z0 = t - 0.2 - D.bed;
+        const D2 = ROW_DENTILS, z0 = t - 0.2 - D2.bed;
         s.strip(c.f, 0, c.f.len, 0.02, z0, t - 0.2, shadeHex2(c.wallHex, 1.25));
-        const n = Math.max(4, Math.round(c.f.len / D.pitch));
+        const n = Math.max(4, Math.round(c.f.len / D2.pitch));
         for (let i = 0; i < n; i++) {
           const x = (i + 0.5) * c.f.len / n;
-          s.box(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.02, 0.12, t - 0.2 - D.h, t - 0.2, WHITE);
+          s.box(c.f, Math.max(0, x - D2.w / 2), Math.min(c.f.len, x + D2.w / 2), 0.02, 0.12, t - 0.2 - D2.h, t - 0.2, WHITE);
         }
         s.box(c.f, 0, c.f.len, 0, 0.22, t - 0.2, t, WHITE, true);
         return;
@@ -13830,10 +13849,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           s.box(c.f, Math.max(0, x - C.console / 2), Math.min(c.f.len, x + C.console / 2), 0.03, 0.3, c0, t - 0.4, WHITE);
         }
         if (kind === "bracketed") {
-          const D = ROW_DENTILS, m = Math.max(4, Math.round(c.f.len / D.pitch));
+          const D2 = ROW_DENTILS, m = Math.max(4, Math.round(c.f.len / D2.pitch));
           for (let i = 0; i < m; i++) {
             const x = (i + 0.5) * c.f.len / m;
-            s.strip(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.1, t - 0.4 - D.h, t - 0.4, WHITE);
+            s.strip(c.f, Math.max(0, x - D2.w / 2), Math.min(c.f.len, x + D2.w / 2), 0.1, t - 0.4 - D2.h, t - 0.4, WHITE);
           }
         }
       }
@@ -14033,7 +14052,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
         const zt = w.z1 - (w.z1 - w.z0) * 0.3;
         s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.04, zt - 0.03, zt + 0.03, hex);
-        for (const f6 of [-1 / 3, 1 / 3]) s.strip(c.f, w.x + f6 * w.hw * 2 - 0.025, w.x + f6 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex);
+        for (const f7 of [-1 / 3, 1 / 3]) s.strip(c.f, w.x + f7 * w.hw * 2 - 0.025, w.x + f7 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex);
       }
     } },
     // --- Bands and courses ---------------------------------------------------------------------
@@ -14284,13 +14303,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return { ...plan, rails: [...rails, ...posts.map((at) => ({ kind: "post", at }))] };
   }
   function wallSink(c, s, hex) {
-    const f6 = c.f, base = c.base;
-    const P2 = (p) => [f6.x0 + f6.ux * p[0] + f6.nx * p[2], f6.y0 + f6.uy * p[0] + f6.ny * p[2], base + p[1]];
-    const N2 = (n) => [f6.ux * n[0] + f6.nx * n[2], f6.uy * n[0] + f6.ny * n[2], n[1]];
+    const f7 = c.f, base = c.base;
+    const P2 = (p) => [f7.x0 + f7.ux * p[0] + f7.nx * p[2], f7.y0 + f7.uy * p[0] + f7.ny * p[2], base + p[1]];
+    const N2 = (n) => [f7.ux * n[0] + f7.nx * n[2], f7.uy * n[0] + f7.ny * n[2], n[1]];
     return {
       // ExtraSink boxes leave out the back (against the wall) and the bottom unless asked: a stoop never needs either.
       box: (x0, x1, y0, y1, z0, z1) => {
-        s.box(f6, x0, x1, z0, z1, base + y0, base + y1, hex);
+        s.box(f7, x0, x1, z0, z1, base + y0, base + y1, hex);
       },
       quad: (a, b, cc, d, n) => {
         s.quad(P2(a), P2(b), P2(cc), P2(d), N2(n), hex);
@@ -14521,6 +14540,9 @@ if (vThinM > 0.0) {
 `
   );
 
+  // src/canalRecall/look/maskPacking.ts
+  var accentGlsl = (m, c) => `(${m}.g + 1.0 - ${c}.a)`;
+
   // src/canalRecall/engine/drawLimit.ts
   var DRAW_LIMIT_DEFAULT = true;
   var DRAW_LIMIT_RATIO_SPAN = 8;
@@ -14596,172 +14618,8 @@ if (vThinM > 0.0) {
     return `${g2(Math.min(1, strength))} * smoothstep(max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear), max(max(${g2(DEPTH_FADE_DETAIL_FULL_M)}, fogNear + (${far} - fogNear) * ${g2(DEPTH_FADE_DETAIL_SPAN)}), max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear) + 1.0), ${dist})`;
   };
 
-  // src/canalRecall/coveredPassage.ts
-  var COVERED_BUILDING_OPACITY = 0.28;
-
-  // src/canalRecall/look/highlight.ts
-  var DESATURATE_AMOUNT = 0.4;
-  var OUTLINE_NEAR_M = 100;
-  var OUTLINE_FAR_M = 300;
-  var ROOF_WASH_MIN_UP = 0.35;
-  var RIM_PULSE_S = 2.4;
-  var RIM_STRENGTH = 0.9;
-  var RIM_POWER = 2.2;
-  var GHOST_COVERAGE = COVERED_BUILDING_OPACITY;
-  var HIGHLIGHT_GLSL = (
-    /* glsl */
-    `
-#ifdef HL_KEEP
-#define HL_PAINT(h) false
-#else
-#define HL_PAINT(h) ((h) > 0.5 && (h) < 1.5)
-#endif
-#define HL_GHOST(h) ((h) > 2.5 && fract(dot(floor(gl_FragCoord.xy), vec2(0.569840296, 0.754877666))) >= ${GHOST_COVERAGE.toFixed(3)})
-float hlState(float hidden) { return hidden > 3.5 ? 3.0 : (hidden > 2.5 ? 2.0 : (hidden > 1.5 ? 1.0 : 0.0)); }
-vec3 hlDesat(vec3 c, float h) { return h > 1.5 && h < 2.5 ? mix(c, vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), ${DESATURATE_AMOUNT.toFixed(2)}) : c; }`
-  );
-  var PASS_VERTEX = (
-    /* glsl */
-    `
-attribute float hidden;
-uniform vec2 hlViewport;
-uniform float hlWidthPx;
-uniform float hlFarScale;
-uniform vec3 hlCentre;
-uniform float hlDepthPush;
-uniform vec3 hlEye;
-varying vec3 vHlPos;
-varying vec3 vHlNormal;
-void main() {
-  vec4 p = vec4(position, 1.0);
-  vec3 n = normal;
-#ifdef USE_INSTANCING
-  p = instanceMatrix * p;
-  n = mat3(instanceMatrix) * n;
-#endif
-  vHlPos = p.xyz;
-  vHlNormal = n;
-#ifdef HL_MERGED
-  if (hidden < 1.5 || hidden > 2.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
-#endif
-#ifdef HL_FEATURE
-  // A batched tile (3DBAG detailed mode): only the highlighted feature's vertices.
-  if (abs(HL_FEATURE - hlFeatureId) > 0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
-#endif
-  mat4 mvp = projectionMatrix * modelViewMatrix;
-#ifdef HL_OUTLINE
-  // Behind the building's own surface (metres along the view ray), so it shows only past the silhouette.
-  vec3 away = p.xyz - hlEye;
-  if (dot(away, away) > 1e-6) p.xyz += normalize(away) * hlDepthPush;
-#endif
-  vec4 clip = mvp * p;
-#ifdef HL_OUTLINE
-  // Screen-space push: along the projected normal and away from the building's projected centre (closes the
-  // corners split normals leave open, and serves meshes without normals).
-  vec2 dir = vec2(0.0);
-  vec4 cn = mvp * vec4(n, 0.0);
-  vec2 dn = (cn.xy * clip.w - clip.xy * cn.w) * hlViewport;
-  if (dot(dn, dn) > 1e-12) dir += normalize(dn);
-  vec4 c4 = vec4(hlCentre, 1.0);
-#ifdef USE_INSTANCING
-  c4 = instanceMatrix * c4;
-#endif
-  vec4 cc = mvp * c4;
-  if (cc.w > 0.0 && clip.w > 0.0) {
-    vec2 dr = (clip.xy / clip.w - cc.xy / cc.w) * hlViewport;
-    if (dot(dr, dr) > 1e-6) dir += normalize(dr);
-  }
-  // Wider far away (outlineWidthPx): by the camera's distance to the building's centre, one width per outline.
-  float far = clamp((length(c4.xyz - hlEye) - ${OUTLINE_NEAR_M.toFixed(1)}) / ${(OUTLINE_FAR_M - OUTLINE_NEAR_M).toFixed(1)}, 0.0, 1.0);
-  float width = hlWidthPx * mix(1.0, hlFarScale, far);
-  if (dot(dir, dir) > 1e-12) clip.xy += normalize(dir) * width * 2.0 / hlViewport * clip.w;
-#endif
-  gl_Position = clip;
-}`
-  );
-  var PASS_FRAGMENT = (
-    /* glsl */
-    `
-uniform vec3 hlAccent;
-uniform vec3 hlEye;
-uniform float hlTime;
-uniform float hlHasNormal;
-uniform vec3 hlUp;
-uniform float hlWash;
-varying vec3 vHlPos;
-varying vec3 vHlNormal;
-void main() {
-#if defined(HL_OUTLINE)
-  gl_FragColor = vec4(hlAccent, 1.0);
-#elif defined(HL_ROOF)
-  // Roof wash: upward faces only (walls keep their own colours). Derived normals have no reliable sign: |up|.
-  vec3 n = hlHasNormal > 0.5 ? normalize(vHlNormal) : normalize(cross(dFdx(vHlPos), dFdy(vHlPos)));
-  float up = dot(n, hlUp);
-  if (hlHasNormal < 0.5) up = abs(up);
-  if (up < ${ROOF_WASH_MIN_UP.toFixed(2)} || hlWash <= 0.0) discard;
-  gl_FragColor = vec4(hlAccent, hlWash * smoothstep(${ROOF_WASH_MIN_UP.toFixed(2)}, ${(ROOF_WASH_MIN_UP + 0.15).toFixed(2)}, up));
-#else
-  vec3 n = hlHasNormal > 0.5 ? normalize(vHlNormal) : normalize(cross(dFdx(vHlPos), dFdy(vHlPos)));
-  vec3 v = normalize(hlEye - vHlPos);
-  float f = pow(1.0 - abs(dot(n, v)), ${RIM_POWER.toFixed(2)});
-  float pulse = 0.775 + 0.225 * sin(hlTime * 6.2831853 / ${RIM_PULSE_S.toFixed(2)});
-  gl_FragColor = vec4(hlAccent * f * ${RIM_STRENGTH.toFixed(2)} * pulse, 1.0);
-#endif
-}`
-  );
-  var POOL_KEY = Symbol("highlightPassPool");
-
-  // src/canalRecall/look/windowGridGlsl.ts
-  var glslF = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
-  var WINDOW_GRID_BAY_M = 3;
-  var WINDOW_GRID_STOREY_M = 3.2;
-  var WINDOW_GRID_BOX = { x0: 0.28, x1: 0.72, y0: 0.3, y1: 0.8, frame: 0.035 };
-  var WINDOW_GRID_GLSL = (
-    /* glsl */
-    `
-void cityWindowGrid(vec2 m, inout vec3 c, inout vec2 mk) {
-  vec2 cell = fract(m / vec2(${glslF(WINDOW_GRID_BAY_M)}, ${glslF(WINDOW_GRID_STOREY_M)}));
-  vec2 lo = vec2(${glslF(WINDOW_GRID_BOX.x0)}, ${glslF(WINDOW_GRID_BOX.y0)}), hi = vec2(${glslF(WINDOW_GRID_BOX.x1)}, ${glslF(WINDOW_GRID_BOX.y1)});
-  vec2 aa = max(fwidth(cell), vec2(1e-4));
-  vec2 inO = smoothstep(lo - aa, lo + aa, cell) * (1.0 - smoothstep(hi - aa, hi + aa, cell));
-  vec2 lg = lo + ${glslF(WINDOW_GRID_BOX.frame)}, hg = hi - ${glslF(WINDOW_GRID_BOX.frame)};
-  vec2 inG = smoothstep(lg - aa, lg + aa, cell) * (1.0 - smoothstep(hg - aa, hg + aa, cell));
-  float outer = inO.x * inO.y, glass = inG.x * inG.y;
-  // far away the cells shrink under a pixel: fade the grid to the wall rather than shimmer
-  float fade = 1.0 - smoothstep(0.08, 0.2, max(aa.x, aa.y));
-  vec3 win = mix(vec3(0.86, 0.85, 0.82), mix(vec3(0.17, 0.21, 0.25), vec3(0.33, 0.39, 0.44), cell.y), glass);
-  float k = outer * fade;
-  c = mix(c, win, k);
-  mk.r *= 1.0 - k;
-  mk.g *= 1.0 - k;
-}`
-  );
-  var WINDOW_GRID_BOX_GLSL = (
-    /* glsl */
-    `
-uniform vec4 cityGridBox;
-uniform vec3 cityGridFrame;
-void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
-  vec2 cell = fract(m / vec2(${glslF(WINDOW_GRID_BAY_M)}, ${glslF(WINDOW_GRID_STOREY_M)}));
-  vec2 lo = cityGridBox.xy, hi = cityGridBox.zw;
-  vec2 aa = max(fwidth(cell), vec2(1e-4));
-  vec2 inO = smoothstep(lo - aa, lo + aa, cell) * (1.0 - smoothstep(hi - aa, hi + aa, cell));
-  vec2 lg = lo + ${glslF(WINDOW_GRID_BOX.frame)}, hg = hi - ${glslF(WINDOW_GRID_BOX.frame)};
-  vec2 inG = smoothstep(lg - aa, lg + aa, cell) * (1.0 - smoothstep(hg - aa, hg + aa, cell));
-  float outer = inO.x * inO.y, glass = inG.x * inG.y;
-  float fade = 1.0 - smoothstep(0.08, 0.2, max(aa.x, aa.y));
-  vec3 win = mix(cityGridFrame, mix(vec3(0.17, 0.21, 0.25), vec3(0.33, 0.39, 0.44), cell.y), glass);
-  float k = outer * fade;
-  c = mix(c, win, k);
-  mk.r *= 1.0 - k;
-  mk.g *= 1.0 - k;
-}`
-  );
-
-  // src/canalRecall/look/maskPacking.ts
-  var accentGlsl = (m, c) => `(${m}.g + 1.0 - ${c}.a)`;
-
   // src/canalRecall/roofTier.ts
+  var ROOF_TIER_FAR_M = 190;
   var ROOF_TIER_MID_FADE_M = 15;
   var ROOF_TIER_FAR_FADE_M = 40;
   var CELL_MEAN_LOD_GLSL = "12.0";
@@ -14989,6 +14847,226 @@ ${farRows ? FAR_ROWS_GLSL : FAR_MEAN_GLSL}
     );
   }
   var FACADE_TIER_GLSL = facadeTierGlsl();
+
+  // src/canalRecall/look/roofDepth.ts
+  var ROOF_DEPTH = {
+    /** The gutter line: the lowest this many metres of the slope, at this multiplier. */
+    gutterM: 0.3,
+    gutter: 0.7,
+    /** The ridge cap: the top this many metres, at this multiplier. */
+    ridgeM: 0.15,
+    ridge: 1.15,
+    /** The slope's tone from eaves to ridge. */
+    gainEaves: 0.94,
+    gainRidge: 1.07,
+    /** The lines: full to lineFullM, gone at lineGoneM (the far roof tier). */
+    lineFullM: 110,
+    lineGoneM: ROOF_TIER_FAR_M,
+    /** The gain: full to gainFullM, gone at gainGoneM. */
+    gainFullM: 190,
+    gainGoneM: 300
+  };
+  var SLOPE_LEVELS = 250;
+  var f5 = (v) => {
+    const s = String(+v.toFixed(6));
+    return s.includes(".") || s.includes("e") ? s : `${s}.0`;
+  };
+  var ROOF_DEPTH_VERTEX_BODY = (
+    /* glsl */
+    `
+{
+  float rdB = floor(accent.a * 255.0 + 0.5);
+  vRdT = rdB < ${f5(SLOPE_LEVELS + 0.5)} && roofLayers.x >= 0.0 && layer > roofLayers.x - 0.5 && layer < roofLayers.y - 0.5 ? rdB / ${f5(SLOPE_LEVELS)} : -1.0;
+}`
+  );
+  var D = ROOF_DEPTH;
+  var ROOF_DEPTH_FRAGMENT_DECLS = (
+    /* glsl */
+    `
+varying float vRdT;
+uniform float roofDepthMix;
+float cityRoofDepth() {
+  // Derivatives first, in uniform control flow. The surface gradient of t (camera-relative metres): 1 / slope length.
+  vec3 rdX = dFdx(vViewPosition), rdY = dFdy(vViewPosition);
+  float rdTx = dFdx(vRdT), rdTy = dFdy(vRdT);
+  vec3 rdN = cross(rdX, rdY);
+  float rdNN = dot(rdN, rdN);
+  vec3 rdG = (rdTx * cross(rdY, rdN) + rdTy * cross(rdN, rdX)) / max(rdNN, 1e-20);
+  float rdLen = 1.0 / max(length(rdG), 1e-4);
+  float rdE = vRdT * rdLen, rdFw = max(fwidth(rdE), 1e-4);
+  if (vRdT < -0.5) return 1.0;
+  float rdR = (1.0 - vRdT) * rdLen;
+  float rdLine = 1.0 - smoothstep(${f5(D.lineFullM)}, ${f5(D.lineGoneM)}, vFacDist);
+  float rdGain = 1.0 - smoothstep(${f5(D.gainFullM)}, ${f5(D.gainGoneM)}, vFacDist);
+  float rdGut = clamp((${f5(D.gutterM)} - rdE) / rdFw + 0.5, 0.0, 1.0) * clamp((${f5(D.gutterM)} / rdFw - ${f5(THIN_FADE_FROM_PX)}) / ${f5(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  float rdCap = clamp((${f5(D.ridgeM)} - rdR) / rdFw + 0.5, 0.0, 1.0) * clamp((${f5(D.ridgeM)} / rdFw - ${f5(THIN_FADE_FROM_PX)}) / ${f5(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  float rdK = (1.0 + (mix(${f5(D.gainEaves)}, ${f5(D.gainRidge)}, vRdT) - 1.0) * rdGain)
+    * (1.0 + ${f5(D.gutter - 1)} * rdGut * rdLine) * (1.0 + ${f5(D.ridge - 1)} * rdCap * rdLine);
+  return mix(1.0, pow(rdK, 2.2), roofDepthMix);
+}`
+  );
+
+  // src/canalRecall/coveredPassage.ts
+  var COVERED_BUILDING_OPACITY = 0.28;
+
+  // src/canalRecall/look/highlight.ts
+  var DESATURATE_AMOUNT = 0.4;
+  var OUTLINE_NEAR_M = 100;
+  var OUTLINE_FAR_M = 300;
+  var ROOF_WASH_MIN_UP = 0.35;
+  var RIM_PULSE_S = 2.4;
+  var RIM_STRENGTH = 0.9;
+  var RIM_POWER = 2.2;
+  var GHOST_COVERAGE = COVERED_BUILDING_OPACITY;
+  var HIGHLIGHT_GLSL = (
+    /* glsl */
+    `
+#ifdef HL_KEEP
+#define HL_PAINT(h) false
+#else
+#define HL_PAINT(h) ((h) > 0.5 && (h) < 1.5)
+#endif
+#define HL_GHOST(h) ((h) > 2.5 && fract(dot(floor(gl_FragCoord.xy), vec2(0.569840296, 0.754877666))) >= ${GHOST_COVERAGE.toFixed(3)})
+float hlState(float hidden) { return hidden > 3.5 ? 3.0 : (hidden > 2.5 ? 2.0 : (hidden > 1.5 ? 1.0 : 0.0)); }
+vec3 hlDesat(vec3 c, float h) { return h > 1.5 && h < 2.5 ? mix(c, vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), ${DESATURATE_AMOUNT.toFixed(2)}) : c; }`
+  );
+  var PASS_VERTEX = (
+    /* glsl */
+    `
+attribute float hidden;
+uniform vec2 hlViewport;
+uniform float hlWidthPx;
+uniform float hlFarScale;
+uniform vec3 hlCentre;
+uniform float hlDepthPush;
+uniform vec3 hlEye;
+varying vec3 vHlPos;
+varying vec3 vHlNormal;
+void main() {
+  vec4 p = vec4(position, 1.0);
+  vec3 n = normal;
+#ifdef USE_INSTANCING
+  p = instanceMatrix * p;
+  n = mat3(instanceMatrix) * n;
+#endif
+  vHlPos = p.xyz;
+  vHlNormal = n;
+#ifdef HL_MERGED
+  if (hidden < 1.5 || hidden > 2.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+#endif
+#ifdef HL_FEATURE
+  // A batched tile (3DBAG detailed mode): only the highlighted feature's vertices.
+  if (abs(HL_FEATURE - hlFeatureId) > 0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+#endif
+  mat4 mvp = projectionMatrix * modelViewMatrix;
+#ifdef HL_OUTLINE
+  // Behind the building's own surface (metres along the view ray), so it shows only past the silhouette.
+  vec3 away = p.xyz - hlEye;
+  if (dot(away, away) > 1e-6) p.xyz += normalize(away) * hlDepthPush;
+#endif
+  vec4 clip = mvp * p;
+#ifdef HL_OUTLINE
+  // Screen-space push: along the projected normal and away from the building's projected centre (closes the
+  // corners split normals leave open, and serves meshes without normals).
+  vec2 dir = vec2(0.0);
+  vec4 cn = mvp * vec4(n, 0.0);
+  vec2 dn = (cn.xy * clip.w - clip.xy * cn.w) * hlViewport;
+  if (dot(dn, dn) > 1e-12) dir += normalize(dn);
+  vec4 c4 = vec4(hlCentre, 1.0);
+#ifdef USE_INSTANCING
+  c4 = instanceMatrix * c4;
+#endif
+  vec4 cc = mvp * c4;
+  if (cc.w > 0.0 && clip.w > 0.0) {
+    vec2 dr = (clip.xy / clip.w - cc.xy / cc.w) * hlViewport;
+    if (dot(dr, dr) > 1e-6) dir += normalize(dr);
+  }
+  // Wider far away (outlineWidthPx): by the camera's distance to the building's centre, one width per outline.
+  float far = clamp((length(c4.xyz - hlEye) - ${OUTLINE_NEAR_M.toFixed(1)}) / ${(OUTLINE_FAR_M - OUTLINE_NEAR_M).toFixed(1)}, 0.0, 1.0);
+  float width = hlWidthPx * mix(1.0, hlFarScale, far);
+  if (dot(dir, dir) > 1e-12) clip.xy += normalize(dir) * width * 2.0 / hlViewport * clip.w;
+#endif
+  gl_Position = clip;
+}`
+  );
+  var PASS_FRAGMENT = (
+    /* glsl */
+    `
+uniform vec3 hlAccent;
+uniform vec3 hlEye;
+uniform float hlTime;
+uniform float hlHasNormal;
+uniform vec3 hlUp;
+uniform float hlWash;
+varying vec3 vHlPos;
+varying vec3 vHlNormal;
+void main() {
+#if defined(HL_OUTLINE)
+  gl_FragColor = vec4(hlAccent, 1.0);
+#elif defined(HL_ROOF)
+  // Roof wash: upward faces only (walls keep their own colours). Derived normals have no reliable sign: |up|.
+  vec3 n = hlHasNormal > 0.5 ? normalize(vHlNormal) : normalize(cross(dFdx(vHlPos), dFdy(vHlPos)));
+  float up = dot(n, hlUp);
+  if (hlHasNormal < 0.5) up = abs(up);
+  if (up < ${ROOF_WASH_MIN_UP.toFixed(2)} || hlWash <= 0.0) discard;
+  gl_FragColor = vec4(hlAccent, hlWash * smoothstep(${ROOF_WASH_MIN_UP.toFixed(2)}, ${(ROOF_WASH_MIN_UP + 0.15).toFixed(2)}, up));
+#else
+  vec3 n = hlHasNormal > 0.5 ? normalize(vHlNormal) : normalize(cross(dFdx(vHlPos), dFdy(vHlPos)));
+  vec3 v = normalize(hlEye - vHlPos);
+  float f = pow(1.0 - abs(dot(n, v)), ${RIM_POWER.toFixed(2)});
+  float pulse = 0.775 + 0.225 * sin(hlTime * 6.2831853 / ${RIM_PULSE_S.toFixed(2)});
+  gl_FragColor = vec4(hlAccent * f * ${RIM_STRENGTH.toFixed(2)} * pulse, 1.0);
+#endif
+}`
+  );
+  var POOL_KEY = Symbol("highlightPassPool");
+
+  // src/canalRecall/look/windowGridGlsl.ts
+  var glslF = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
+  var WINDOW_GRID_BAY_M = 3;
+  var WINDOW_GRID_STOREY_M = 3.2;
+  var WINDOW_GRID_BOX = { x0: 0.28, x1: 0.72, y0: 0.3, y1: 0.8, frame: 0.035 };
+  var WINDOW_GRID_GLSL = (
+    /* glsl */
+    `
+void cityWindowGrid(vec2 m, inout vec3 c, inout vec2 mk) {
+  vec2 cell = fract(m / vec2(${glslF(WINDOW_GRID_BAY_M)}, ${glslF(WINDOW_GRID_STOREY_M)}));
+  vec2 lo = vec2(${glslF(WINDOW_GRID_BOX.x0)}, ${glslF(WINDOW_GRID_BOX.y0)}), hi = vec2(${glslF(WINDOW_GRID_BOX.x1)}, ${glslF(WINDOW_GRID_BOX.y1)});
+  vec2 aa = max(fwidth(cell), vec2(1e-4));
+  vec2 inO = smoothstep(lo - aa, lo + aa, cell) * (1.0 - smoothstep(hi - aa, hi + aa, cell));
+  vec2 lg = lo + ${glslF(WINDOW_GRID_BOX.frame)}, hg = hi - ${glslF(WINDOW_GRID_BOX.frame)};
+  vec2 inG = smoothstep(lg - aa, lg + aa, cell) * (1.0 - smoothstep(hg - aa, hg + aa, cell));
+  float outer = inO.x * inO.y, glass = inG.x * inG.y;
+  // far away the cells shrink under a pixel: fade the grid to the wall rather than shimmer
+  float fade = 1.0 - smoothstep(0.08, 0.2, max(aa.x, aa.y));
+  vec3 win = mix(vec3(0.86, 0.85, 0.82), mix(vec3(0.17, 0.21, 0.25), vec3(0.33, 0.39, 0.44), cell.y), glass);
+  float k = outer * fade;
+  c = mix(c, win, k);
+  mk.r *= 1.0 - k;
+  mk.g *= 1.0 - k;
+}`
+  );
+  var WINDOW_GRID_BOX_GLSL = (
+    /* glsl */
+    `
+uniform vec4 cityGridBox;
+uniform vec3 cityGridFrame;
+void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
+  vec2 cell = fract(m / vec2(${glslF(WINDOW_GRID_BAY_M)}, ${glslF(WINDOW_GRID_STOREY_M)}));
+  vec2 lo = cityGridBox.xy, hi = cityGridBox.zw;
+  vec2 aa = max(fwidth(cell), vec2(1e-4));
+  vec2 inO = smoothstep(lo - aa, lo + aa, cell) * (1.0 - smoothstep(hi - aa, hi + aa, cell));
+  vec2 lg = lo + ${glslF(WINDOW_GRID_BOX.frame)}, hg = hi - ${glslF(WINDOW_GRID_BOX.frame)};
+  vec2 inG = smoothstep(lg - aa, lg + aa, cell) * (1.0 - smoothstep(hg - aa, hg + aa, cell));
+  float outer = inO.x * inO.y, glass = inG.x * inG.y;
+  float fade = 1.0 - smoothstep(0.08, 0.2, max(aa.x, aa.y));
+  vec3 win = mix(cityGridFrame, mix(vec3(0.17, 0.21, 0.25), vec3(0.33, 0.39, 0.44), cell.y), glass);
+  float k = outer * fade;
+  c = mix(c, win, k);
+  mk.r *= 1.0 - k;
+  mk.g *= 1.0 - k;
+}`
+  );
 
   // src/canalRecall/look/facadeShader.ts
   var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
@@ -15327,19 +15405,19 @@ vec3 facadeRecordColour(out vec2 m) {
   };
   var bandWidth = (roughness) => 0.03 + 0.5 * roughness;
   var glintExponent = (roughness) => 2 / Math.max(roughness * roughness, 1e-3);
-  var f5 = (x) => Number.isInteger(x) ? x.toFixed(1) : String(+x.toFixed(6));
-  var v33 = (c) => `vec3(${c.map(f5).join(", ")})`;
+  var f6 = (x) => Number.isInteger(x) ? x.toFixed(1) : String(+x.toFixed(6));
+  var v33 = (c) => `vec3(${c.map(f6).join(", ")})`;
   var GLASS_ENV_GLSL = (
     /* glsl */
     `vec3 cityGlassEnv(vec3 r) {
-  float w = ${f5(bandWidth(GLASS_REFLECT.roughness))};
-  float up = smoothstep(${f5(GLASS_REFLECT.skyline)}, 1.0, r.z);
-  float skyK = smoothstep(${f5(GLASS_REFLECT.skyline)} - w, ${f5(GLASS_REFLECT.skyline)} + w, r.z);
-  float lowK = smoothstep(${f5(GLASS_REFLECT.street)} - w, ${f5(GLASS_REFLECT.skyline)}, r.z);
+  float w = ${f6(bandWidth(GLASS_REFLECT.roughness))};
+  float up = smoothstep(${f6(GLASS_REFLECT.skyline)}, 1.0, r.z);
+  float skyK = smoothstep(${f6(GLASS_REFLECT.skyline)} - w, ${f6(GLASS_REFLECT.skyline)} + w, r.z);
+  float lowK = smoothstep(${f6(GLASS_REFLECT.street)} - w, ${f6(GLASS_REFLECT.skyline)}, r.z);
   float ck = 3.0 / (max(r.z, 0.0) + 0.3);
   vec2 cp = r.xy * ck;
   float cc = smoothstep(0.45, 0.85, 0.5 + 0.25 * (sin(cp.x * 1.7 + sin(cp.y * 2.3)) + sin(cp.y * 1.3 + sin(cp.x * 2.9 + 1.0))));
-  vec3 s = mix(mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, up), ${v33(GLASS_ENV_LINEAR.cloud)}, ${f5(GLASS_REFLECT.clouds)} * (skyK > 0.0 ? cc : 0.0));
+  vec3 s = mix(mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, up), ${v33(GLASS_ENV_LINEAR.cloud)}, ${f6(GLASS_REFLECT.clouds)} * (skyK > 0.0 ? cc : 0.0));
   vec3 b = mix(${v33(GLASS_ENV_LINEAR.street)}, ${v33(GLASS_ENV_LINEAR.facades)}, lowK);
   return mix(b, s, skyK);
 }`
@@ -15352,10 +15430,10 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   float nv = clamp(dot(n, v), 0.0, 1.0);
   vec3 r = 2.0 * nv * n - v;
   vec3 sunDir = ${v33(SUN_DIRECTION)};
-  float glint = dot(n, sunDir) > 0.0 ? ${f5(GLASS_REFLECT.glintPeak)} * pow(max(dot(r, sunDir), 0.0), ${f5(glintExponent(GLASS_REFLECT.roughness))}) : 0.0;
-  vec3 f0 = mix(vec3(${f5(GLASS_REFLECT.f0)}), albedo, ${f5(GLASS_REFLECT.metalness)});
-  vec3 F = f0 + (max(vec3(${f5(1 - GLASS_REFLECT.roughness)}), f0) - f0) * pow(1.0 - nv, 5.0);
-  keep = (1.0 - F) * ${f5(1 - GLASS_REFLECT.metalness)};
+  float glint = dot(n, sunDir) > 0.0 ? ${f6(GLASS_REFLECT.glintPeak)} * pow(max(dot(r, sunDir), 0.0), ${f6(glintExponent(GLASS_REFLECT.roughness))}) : 0.0;
+  vec3 f0 = mix(vec3(${f6(GLASS_REFLECT.f0)}), albedo, ${f6(GLASS_REFLECT.metalness)});
+  vec3 F = f0 + (max(vec3(${f6(1 - GLASS_REFLECT.roughness)}), f0) - f0) * pow(1.0 - nv, 5.0);
+  keep = (1.0 - F) * ${f6(1 - GLASS_REFLECT.metalness)};
   return F * (cityGlassEnv(r) + glint * ${v33(GLASS_ENV_LINEAR.sun)});
 }`
   );
@@ -15459,58 +15537,58 @@ float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.7
 vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float paneM, " : ""}vec4 qa, float px, float ground, float muntin) {${coherent ? `
   // Coherent glass: the pane's tilt and room from its own hash (cityW), everything else from its house's, or its own on a depart share.
   float cityW = hash;
-  hash = fract(cityW * 41.7) < ${f5(P2.depart)} ? cityW : house;` : ""}
+  hash = fract(cityW * 41.7) < ${f6(P2.depart)} ? cityW : house;` : ""}
   vec2 cityT = normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0));
-  n = normalize(n + vec3(${f5(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 13.7) - 1.0) * cityT, ${f5(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 29.3) - 1.0)));
+  n = normalize(n + vec3(${f6(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 13.7) - 1.0) * cityT, ${f6(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 29.3) - 1.0)));
   float nv = clamp(dot(n, v), 0.0, 1.0);
-  float F = min((${f5(P2.f0)} + ${f5(1 - P2.f0)} * pow(1.0 - nv, 5.0)) * ${f5(P2.gain)}, 1.0);
-  vec3 r = 2.0 * nv * n - v - vec3(0.0, 0.0, ${f5(P2.lift)} + ${f5(P2.liftJitter)} * (2.0 * fract(hash * 11.3) - 1.0));
-  float bay = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(atan(r.y, r.x) * ${f5(P2.rowFreq)} + hash * 6.2831853));
-  vec3 rowC = ${v33(linHex(P2.rowTone))} * (${f5(P2.rowLo)} + ${f5(P2.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f5(P2.rowStorey)} + hash * 17.0));
-  vec3 env = mix(rowC, mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f5(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f5(SKY0)})), smoothstep(-${f5(P2.skyBlend)}, ${f5(P2.skyBlend)}, r.z)) * (1.0 + ${f5(P2.ramp)} * qa.y);
-  float s = fract(hash * 3.71), cs = mix(${f5(P2.coveredUpper)}, ${f5(P2.coveredGround)}, ground);
+  float F = min((${f6(P2.f0)} + ${f6(1 - P2.f0)} * pow(1.0 - nv, 5.0)) * ${f6(P2.gain)}, 1.0);
+  vec3 r = 2.0 * nv * n - v - vec3(0.0, 0.0, ${f6(P2.lift)} + ${f6(P2.liftJitter)} * (2.0 * fract(hash * 11.3) - 1.0));
+  float bay = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(atan(r.y, r.x) * ${f6(P2.rowFreq)} + hash * 6.2831853));
+  vec3 rowC = ${v33(linHex(P2.rowTone))} * (${f6(P2.rowLo)} + ${f6(P2.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f6(P2.rowStorey)} + hash * 17.0));
+  vec3 env = mix(rowC, mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f6(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f6(SKY0)})), smoothstep(-${f6(P2.skyBlend)}, ${f6(P2.skyBlend)}, r.z)) * (1.0 + ${f6(P2.ramp)} * qa.y);
+  float s = fract(hash * 3.71), cs = mix(${f6(P2.coveredUpper)}, ${f6(P2.coveredGround)}, ground);
   float darkFloor = ${hasDepth ? "0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))" : "0.0"};
-  float R = s >= cs && s < cs + ${f5(P2.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f5(P2.reflMin)} + ${f5(P2.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
-  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f5(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
+  float R = s >= cs && s < cs + ${f6(P2.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f6(P2.reflMin)} + ${f6(P2.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
+  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f6(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
   vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
   vec3 cityB3 = normalize(cross(n, cityT3));
   float gvX = -dot(v, cityT3), gvY = -dot(v, cityB3), gvZ = max(nv, 0.08);
   bool hasPane = paneM > 0.01;
   if (hasPane) {
-    float rOx = ${f5(P2.roomShift)} * (2.0 * fract(cityW * 37.9) - 1.0);
-    float rOy = ${f5(0.6 * P2.roomShift)} * (2.0 * fract(cityW * 47.3) - 1.0);
-    vec2 cq = clamp((qa.xy + vec2(rOx, rOy)) / vec2(${f5(1 + P2.roomShift)}, ${f5(1 + 0.6 * P2.roomShift)}), vec2(-0.998), vec2(0.998));
-    float tz = ${f5(P2.roomDepth)} / gvZ;
+    float rOx = ${f6(P2.roomShift)} * (2.0 * fract(cityW * 37.9) - 1.0);
+    float rOy = ${f6(0.6 * P2.roomShift)} * (2.0 * fract(cityW * 47.3) - 1.0);
+    vec2 cq = clamp((qa.xy + vec2(rOx, rOy)) / vec2(${f6(1 + P2.roomShift)}, ${f6(1 + 0.6 * P2.roomShift)}), vec2(-0.998), vec2(0.998));
+    float tz = ${f6(P2.roomDepth)} / gvZ;
     float tx = gvX > 1e-4 ? (1.0 - cq.x) / gvX : (gvX < -1e-4 ? (-1.0 - cq.x) / gvX : 1e5);
     float ty = gvY > 1e-4 ? (1.0 - cq.y) / gvY : (gvY < -1e-4 ? (-1.0 - cq.y) / gvY : 1e5);
     float tHit = min(tz, min(tx, ty));
     vec3 hp = vec3(cq.x + gvX * tHit, cq.y + gvY * tHit, gvZ * tHit);
-    float df = clamp(hp.z / ${f5(P2.roomDepth)}, 0.0, 1.0);
+    float df = clamp(hp.z / ${f6(P2.roomDepth)}, 0.0, 1.0);
     float rGain = 1.0;
     vec3 rWarm = vec3(0.0);
-    bool hasLamp = ${f5(P2.lampWarmth)} > 0.0 && fract(cityW * 53.1) < 0.35;
+    bool hasLamp = ${f6(P2.lampWarmth)} > 0.0 && fract(cityW * 53.1) < 0.35;
     float lampX = 0.28 * (2.0 * fract(cityW * 19.7) - 1.0);
     if (tHit == tz) {
       rGain = 0.70 + 0.28 * (1.0 - smoothstep(0.45, 1.0, max(abs(hp.x), abs(hp.y))));
-      if (hasLamp) rWarm = vec3(1.5, 1.12, 0.72) * (${f5(P2.lampWarmth * 0.75)} * (1.0 - smoothstep(0.05, 0.70, length(hp.xy - vec2(lampX, 0.12)))));
+      if (hasLamp) rWarm = vec3(1.5, 1.12, 0.72) * (${f6(P2.lampWarmth * 0.75)} * (1.0 - smoothstep(0.05, 0.70, length(hp.xy - vec2(lampX, 0.12)))));
     } else if (tHit == tx) {
       rGain = 1.15 - 0.43 * df;
     } else if (gvY > 0.0) {
       rGain = 1.28 - 0.43 * df;
-      if (hasLamp) rWarm = vec3(1.6, 1.25, 0.80) * (${f5(P2.lampWarmth)} * (1.0 - smoothstep(0.04, 0.40, length(vec2(hp.x - lampX, df - 0.55)))));
+      if (hasLamp) rWarm = vec3(1.6, 1.25, 0.80) * (${f6(P2.lampWarmth)} * (1.0 - smoothstep(0.04, 0.40, length(vec2(hp.x - lampX, df - 0.55)))));
     } else {
       rGain = 0.85 - 0.30 * df;
     }
     roomC = roomC * rGain + rWarm * 0.14;
   }` : ""}
   vec3 o = mix(roomC, env, R);
-  if (s < cs${coherent ? ` && paneM <= ${f5(P2.coverMaxM)}` : ""}) {
-    float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f5(P2.fadePx[0])}, ${f5(P2.fadePx[1])}, px);
+  if (s < cs${coherent ? ` && paneM <= ${f6(P2.coverMaxM)}` : ""}) {
+    float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f6(P2.fadePx[0])}, ${f6(P2.fadePx[1])}, px);
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
-    vec2 kinds = muntin > 0.5 ? vec2(${f5(P2.kindsMuntin[0])}, ${f5(P2.kindsMuntin[1])}) : vec2(${f5(P2.kindsPlain[0])}, ${f5(P2.kindsPlain[1])});${hasDepth ? `
-    bool isVenetian = k < kinds.x && ${f5(P2.venetianShare)} > 0.0 && fract(hash * 31.7) < ${f5(P2.venetianShare)};
+    vec2 kinds = muntin > 0.5 ? vec2(${f6(P2.kindsMuntin[0])}, ${f6(P2.kindsMuntin[1])}) : vec2(${f6(P2.kindsPlain[0])}, ${f6(P2.kindsPlain[1])});${hasDepth ? `
+    bool isVenetian = k < kinds.x && ${f6(P2.venetianShare)} > 0.0 && fract(hash * 31.7) < ${f6(P2.venetianShare)};
     float dScale = k >= kinds.x && k < kinds.y ? 0.7 : (isVenetian ? 0.9 : (k < kinds.x ? 1.0 : 1.25));
-    float covD = hasPane ? ${f5(P2.coverParallax)} * dScale : 0.0;
+    float covD = hasPane ? ${f6(P2.coverParallax)} * dScale : 0.0;
     vec2 covQ = qa.xy + vec2(gvX, gvY) * (covD / gvZ);
     float covXm = qa.z + (gvX / gvZ) * (covD * 0.5 * paneM);
     float revealAo = hasPane ? (1.0 - 0.14 * smoothstep(0.84, 1.0, abs(covQ.x))) * (1.0 - 0.16 * smoothstep(0.84, 1.0, covQ.y)) : 1.0;
@@ -15518,7 +15596,7 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float 
     bool isVenetian = false;
     vec2 covQ = qa.xy; float covXm = qa.z; float revealAo = 1.0;`}
     if (k >= kinds.x && k < kinds.y) {
-      o = mix(o, ${v33(linHex(P2.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f5(P2.netCover)});
+      o = mix(o, ${v33(linHex(P2.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f6(P2.netCover)});
     } else if (isVenetian) {
       float hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
@@ -15528,19 +15606,19 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float 
       float slatPhase = fract(covQ.y * slatFreq * 0.5 + hash * 7.1);
       float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
       float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);
-      float shadow = 1.0 - ${f5(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
+      float shadow = 1.0 - ${f6(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
       o = mix(o * shadow, ${v33(linHex(P2.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
       float hem = e < 0.2 ? -1.2 : -0.6 + 1.3 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
-      float bar = 1.0 - ${f5(P2.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
-      float shadow = 1.0 - ${f5(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
+      float bar = 1.0 - ${f6(P2.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
+      float shadow = 1.0 - ${f6(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
       o = mix(o * shadow, ${v33(linHex(P2.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
     } else {
       float cover = (fract(hash * 19.3) < 0.5 ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
-      float pitch = ${f5(P2.foldPitch[0])} + ${f5(P2.foldPitch[1] - P2.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
-      float fold = 1.0 + (${f5(P2.foldDepth[0])} + ${f5(P2.foldDepth[1] - P2.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
-      o = mix(o, ${v33(linHex(P2.curtain))} * fold * (1.0 - ${f5(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
+      float pitch = ${f6(P2.foldPitch[0])} + ${f6(P2.foldPitch[1] - P2.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
+      float fold = 1.0 + (${f6(P2.foldDepth[0])} + ${f6(P2.foldDepth[1] - P2.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
+      o = mix(o, ${v33(linHex(P2.curtain))} * fold * (1.0 - ${f6(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
     }${hasDepth ? `
     }` : ""}
   }
@@ -17055,12 +17133,12 @@ ${HIGHLIGHT_GLSL}`
     return [[[xa, 0], [xa + inset, depth]], [[xa + inset, depth], [xb - inset, depth]], [[xb - inset, depth], [xb, 0]]];
   }
   function bayQuad(c, s, q2, u0, u1, out, z0, z1, hex) {
-    const f6 = c.f, [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, no = dx / l;
+    const f7 = c.f, [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, no = dx / l;
     const P2 = (u, z) => {
       const X = a[0] + dx * u + nx * out, O = a[1] + dy * u + no * out;
-      return [f6.x0 + f6.ux * X + f6.nx * O, f6.y0 + f6.uy * X + f6.ny * O, z];
+      return [f7.x0 + f7.ux * X + f7.nx * O, f7.y0 + f7.uy * X + f7.ny * O, z];
     };
-    s.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f6.ux * nx + f6.nx * no, f6.uy * nx + f6.ny * no, 0], hex);
+    s.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0], hex);
   }
   function bayStack(c, s, x, body, frame, glass) {
     const n = upperStoreys(c, ERKER.maxStoreys), z0 = storeyZ(c, 0) - 0.1, z1 = Math.min(c.top - 0.3, storeyZ(c, n));
@@ -17916,9 +17994,9 @@ ${HIGHLIGHT_GLSL}`
         tris.push({ p: [a, b, c], hex: e.hex, hint: [sgn, 0, 0] });
       }
     }
-    for (const f6 of front2.faces ?? []) for (let i = 2; i < f6.points.length; i++) {
-      const [a, b, c] = [f6.points[0], f6.points[i - 1], f6.points[i]].map(([x, z]) => toWorld(x, z, f6.out + d));
-      tris.push({ p: [a, b, c], hex: f6.hex, hint: [0, 0, 1] });
+    for (const f7 of front2.faces ?? []) for (let i = 2; i < f7.points.length; i++) {
+      const [a, b, c] = [f7.points[0], f7.points[i - 1], f7.points[i]].map(([x, z]) => toWorld(x, z, f7.out + d));
+      tris.push({ p: [a, b, c], hex: f7.hex, hint: [0, 0, 1] });
     }
     for (const grid of front2.windows) for (const cx2 of grid.xs) for (const [z0, z1] of grid.rows) {
       const x0 = cx2 - grid.w / 2, x1 = cx2 + grid.w / 2;
@@ -18283,18 +18361,18 @@ ${HIGHLIGHT_GLSL}`
     const kept = boxes.filter((b) => b.z1 - b.z0 > 0.02 && b.x1 - b.x0 > 0.02);
     const base = { name: spec.name, roofline: "unmeasured", ids: [wall.pand], start: wall.start, end: wall.end, depthM: 0.05 + (wall.outM ?? 0), extrusions, faces };
     if (spec.facade) {
-      const f6 = spec.facade, outline = f6.outline.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z]);
+      const f7 = spec.facade, outline = f7.outline.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z]);
       const ribs = [];
-      if (f6.ribs) for (let x = outline[0][0] + 0.15; x < outline[outline.length - 1][0] - 0.1; x += 0.35) {
+      if (f7.ribs) for (let x = outline[0][0] + 0.15; x < outline[outline.length - 1][0] - 0.1; x += 0.35) {
         let top = 0;
         for (let i = 1; i < outline.length; i++) {
           const [xa, za] = outline[i - 1], [xb, zb] = outline[i];
           if (x >= xa && x <= xb && xb > xa) top = za + (zb - za) * (x - xa) / (xb - xa);
         }
-        if (top > 0.3) ribs.push({ x0: x, x1: x + 0.06, z0: 0.05, z1: top - 0.05, out0: 0, out1: 0.04, hex: f6.ribs });
+        if (top > 0.3) ribs.push({ x0: x, x1: x + 0.06, z0: 0.05, z1: top - 0.05, out0: 0, out1: 0.04, hex: f7.ribs });
       }
       const reg = (o) => o.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z]);
-      return { ...base, hex: f6.hex, outline, bodyTopM: f6.topM, slabs: (f6.slabs ?? []).map((sl) => ({ ...sl, outline: reg(sl.outline) })), boxes: [...ribs, ...spec.bays === "none" ? kept.slice(1) : kept], windows: (f6.windows ?? []).map((w) => ({ ...w, xs: w.xs.map((x) => x + sh), hex: GLASS4 })) };
+      return { ...base, hex: f7.hex, outline, bodyTopM: f7.topM, slabs: (f7.slabs ?? []).map((sl) => ({ ...sl, outline: reg(sl.outline) })), boxes: [...ribs, ...spec.bays === "none" ? kept.slice(1) : kept], windows: (f7.windows ?? []).map((w) => ({ ...w, xs: w.xs.map((x) => x + sh), hex: GLASS4 })) };
     }
     return { ...base, storefront: true, carrierHex: spec.buildingHex, hex: wallHex, outline: [[x0, 0.01], [x1, 0.01]], boxes: kept, windows: [] };
   }
@@ -19436,8 +19514,8 @@ ${HIGHLIGHT_GLSL}`
   }));
   var STOREFRONT_FRONTS = [...STOREFRONT_BY_SLUG.values()];
   var FRONT_LIST = [...Object.values(FRONTS), ...STOREFRONT_FRONTS];
-  var FRONT_PART_IDS = new Set(FRONT_LIST.flatMap((f6) => f6.ids));
-  var FRONT_OF = new Map(FRONT_LIST.flatMap((f6) => f6.ids.map((id) => [id, f6])));
+  var FRONT_PART_IDS = new Set(FRONT_LIST.flatMap((f7) => f7.ids));
+  var FRONT_OF = new Map(FRONT_LIST.flatMap((f7) => f7.ids.map((id) => [id, f7])));
 
   // src/canalRecall/facadeCompareViewer.ts
   var SETUPS = {
@@ -19461,16 +19539,16 @@ ${HIGHLIGHT_GLSL}`
     ids: BEURS_IDS,
     kit: KITS.find((k) => k.name === "Beurs van Berlage")
   };
-  for (const [key, f6] of Object.entries(FRONTS)) if (!SETUPS[key]) SETUPS[key] = {
-    centre: [(f6.start[0] + f6.end[0]) / 2, (f6.start[1] + f6.end[1]) / 2],
-    ids: [...f6.ids, ...KITS.find((k) => k.name === f6.name) ? KIT_PART_IDS_OF(KITS.find((k) => k.name === f6.name)) : []],
-    kit: KITS.find((k) => k.name === f6.name) ?? { name: f6.name, tiers: [], stacks: [], roofs: [] }
+  for (const [key, f7] of Object.entries(FRONTS)) if (!SETUPS[key]) SETUPS[key] = {
+    centre: [(f7.start[0] + f7.end[0]) / 2, (f7.start[1] + f7.end[1]) / 2],
+    ids: [...f7.ids, ...KITS.find((k) => k.name === f7.name) ? KIT_PART_IDS_OF(KITS.find((k) => k.name === f7.name)) : []],
+    kit: KITS.find((k) => k.name === f7.name) ?? { name: f7.name, tiers: [], stacks: [], roofs: [] }
   };
   var q = new URLSearchParams(location.search);
   var storefront = q.get("storefront");
   if (storefront) {
-    const f6 = STOREFRONT_BY_SLUG.get(storefront);
-    SETUPS[storefront] = { centre: [(f6.start[0] + f6.end[0]) / 2, (f6.start[1] + f6.end[1]) / 2], ids: f6.ids, kit: { name: f6.name, tiers: [], stacks: [], roofs: [] } };
+    const f7 = STOREFRONT_BY_SLUG.get(storefront);
+    SETUPS[storefront] = { centre: [(f7.start[0] + f7.end[0]) / 2, (f7.start[1] + f7.end[1]) / 2], ids: f7.ids, kit: { name: f7.name, tiers: [], stacks: [], roofs: [] } };
   }
   var name = storefront ?? q.get("name") ?? "waag";
   var setup = SETUPS[name];
@@ -19497,10 +19575,10 @@ ${HIGHLIGHT_GLSL}`
     const features = (await Promise.all([-1, 0, 1].flatMap((dx) => [-1, 0, 1].map((dy) => loadTile(tx + dx, ty + dy))))).flat();
     const local = (ring) => ring.map(([lng, lat]) => [(lng - clng) * kx, (lat - clat) * ky]);
     const mine = new Set(setup.ids), parts = /* @__PURE__ */ new Map(), context = [];
-    for (const f6 of features) {
-      const g3 = f6.geometry, ring = g3.type === "Polygon" ? g3.coordinates[0] : g3.coordinates[0][0], id = String(f6.properties.id), pts = local(ring);
-      if (mine.has(id)) parts.set(id, { id, ring: pts, minHeightM: Number(f6.properties.minHeight) || 0, heightM: Number(f6.properties.height) });
-      else if (Math.hypot(pts[0][0], pts[0][1]) < 80) context.push({ pts, h: Number(f6.properties.height) || 8, min: Number(f6.properties.minHeight) || 0 });
+    for (const f7 of features) {
+      const g3 = f7.geometry, ring = g3.type === "Polygon" ? g3.coordinates[0] : g3.coordinates[0][0], id = String(f7.properties.id), pts = local(ring);
+      if (mine.has(id)) parts.set(id, { id, ring: pts, minHeightM: Number(f7.properties.minHeight) || 0, heightM: Number(f7.properties.height) });
+      else if (Math.hypot(pts[0][0], pts[0][1]) < 80) context.push({ pts, h: Number(f7.properties.height) || 8, min: Number(f7.properties.minHeight) || 0 });
     }
     const prism2 = (pts, z0, z1, color) => {
       const shape = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));

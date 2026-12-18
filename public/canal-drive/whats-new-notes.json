@@ -620,6 +620,64 @@
     },
     {
       "date": "2026-12-17",
+      "title": "Roofs with gutters and ridges",
+      "text": "Pitched roofs are no longer one flat grey from top to bottom. Each slope now has a dark gutter line at the eaves, a light ridge cap at the top, and shading that darkens a little toward the gutter, so a block of houses reads as separate roofs. It shows best in the close camera and fades out with distance so nothing shimmers; switch it off with ?roofDepth=0.",
+      "where": [4.88562, 52.35378],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-roof-depth-before.jpg",
+          "alt": "Close camera: a pitched roof in one flat tone",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-roof-depth-after.jpg",
+          "alt": "The same roof with a dark gutter line, a light ridge cap and slope shading",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Shadows you can see on the street",
+      "text": "Cast shadows on pavements and roads are now about twice as deep, so the shade of a row of houses, a tree or a lamp post reads as a shape on the ground instead of a faint smudge. Everything in the sun looks exactly as before; only what lies in shadow gets darker. Switch back with ?shadowDepth=0.5.",
+      "where": [4.86618, 52.36105],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-deeper-shadows-before.jpg",
+          "guard": {
+            "target": [0, 0.625, 0.375, 0.375],
+            "reason": "only cast shadows change; the sunlit two thirds of the frame is identical by design"
+          },
+          "alt": "Eerste Helmersstraat in first person: a faint shadow across the pavement",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-deeper-shadows-after.jpg",
+          "alt": "The same view with the row's shadow clearly darker on the pavement and road",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Front doors sit back in their openings",
+      "text": "Painted front doors now have the same depth as the windows beside them: the head and side of the doorway fall into shade, the top of the door darkens under the lintel, and the doorstep catches the light. It shows on the painted houses along streets like Eerste Helmersstraat, mostly on the far side of the street; switch it off with ?doorRecess=0.",
+      "where": [4.86618, 52.36105],
+      "images": [
+        {
+          "src": "whats-new/2026-12-17-door-reveal-before.jpg",
+          "alt": "A painted front door on Eerste Helmersstraat, flat with the wall",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-17-door-reveal-after.jpg",
+          "alt": "The same door with a shaded head and a shadow down the top of the leaf",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
       "title": "The Botel's sign looks like the real one",
       "text": "The Botel at NDSM now carries its real rooftop sign: five big, rounded orange-red letter-rooms spelling bOTEL, a bulbous b, a drum O, a T with an off-centre stem, an E with glazed slots and a stylised L, with round portholes and each letter outlined in its own neon colour. The funnels the real ship does not have are gone.",
       "where": [

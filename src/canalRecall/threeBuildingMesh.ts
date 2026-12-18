@@ -99,6 +99,7 @@ import { groupScaleFactor, houseScaleFactor, runLayoutScale } from './look/runDe
 import { remapStoneAccents, stoneAccentsOn } from './look/stoneAccents.js';
 import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, extraUsage, type ExtraContext } from './facadeExtras.js';
 import type { FlatTri, ShadeRect } from './facadeExtraCore.js';
+import { roofDepthOn, roofSlopeCodes } from './look/roofDepth.js';
 import { CONTACT_SHADE, DOOR_RECESS, castDepth, contactShadeK, contactShadeOn, contactShadeUnder, shadeAt, sunCosOf, termsTouching, wallOpeningsDoors, wallShadeGrid, type ContactUnder, type PieceRect, type ShadeGrid, type ShadeTerm } from './wallShadeGrid.js';
 import { CROWN_CODE, encodeAo, encodeCrown, encodeFoot } from './look/contactShadeGlsl.js';
 import { industrialTris, type IndustrialMeshSpec } from './industrial/industrialKit.js';
@@ -1206,6 +1207,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   // Contact shade (`?contactShade=1`, look/contactShadeGlsl.ts): the near chunk's walls carry their crown line and the
   // shade under projecting parts in accent.a (the foot band is the shader's), its extras' soffits.
   const shadeOn = !recordMode && (mode === 'walls' || mode === 'extras') && contactShadeOn(), shadeK = shadeOn ? contactShadeK() : 1;
+  const roofDepth = roofDepthOn();
   const shadeUnder = shadeOn ? contactShadeUnder() : 'none';
   // `?wallOpenings=doors` (lane B2 pass 2): the near chunk's painted doors on generic walls become recesses.
   const doorsOn = !recordMode && mode === 'walls' && wallOpeningsDoors();
@@ -2328,6 +2330,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     if (roof.length) {
       const [wr, wg, wb] = parseHex(b.wallHex), [rr, rg, rb] = parseHex(b.roof?.roofHex ?? b.wallHex);
+      // Roof depth (look/roofDepth.ts, `?roofDepth=1`): each pitched slope vertex's place on its plane in accent.a.
+      const slopeCodes = roofDepth && b.roof && !recordMode ? roofSlopeCodes(roof, i => roof[i].part === 'slope' && !roof[i].hex && !surveyedRoofTris.has(roof[i]) && !flatSurfaceTris.has(roof[i])) : null;
+      let slopeTri = 0;
       const jitter = wallToneJitter(hash01(`${b.id}:tone`), b.wallRun ? hash01(`${b.wallRun}:runTone`) : null), white: [number, number, number] = [255, 255, 255];
       const defaultWallTint = [wr*jitter,wg*jitter,wb*jitter];
       for (const t of roof) {
@@ -2348,9 +2353,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           layers[v] = layer;
           tints[v * 4] = Math.min(255, tint[0]); tints[v * 4 + 1] = Math.min(255, tint[1]); tints[v * 4 + 2] = Math.min(255, tint[2]); tints[v * 4 + 3] = shade * 255;
           const acc = b.accentHex ? parseHex(b.accentHex) : white;
-          accents[v * 4] = acc[0]; accents[v * 4 + 1] = acc[1]; accents[v * 4 + 2] = acc[2]; accents[v * 4 + 3] = 255;
+          accents[v * 4] = acc[0]; accents[v * 4 + 1] = acc[1]; accents[v * 4 + 2] = acc[2]; accents[v * 4 + 3] = slopeCodes && layer === b.roof!.layers.slope ? slopeCodes[slopeTri * 3 + k] : 255;
           indices[ti++] = v; v++;
         }
+        slopeTri++;
       }
     }
     if (lid) {
