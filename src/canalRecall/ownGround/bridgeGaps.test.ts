@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { HitIndex, histogram, probeWay, stations, summarise, topClass } from './bridgeGaps.js';
 import type { BuiltCell, GroundLayer, PackedMesh } from './groundCell.js';
+import { joinVoidEnds, trackHoldStation, TRACK_HOLD_MARGIN_M } from './wayDecks.js';
 
 /** A flat quad [x0, x1] × [y0, y1] at z as a packed mesh. */
 function quad(x0: number, x1: number, y0: number, y1: number, z: number): PackedMesh {
@@ -248,4 +249,28 @@ test('holeCarry crossers: a street the survey draws continuous with the approach
   assert.ok([...holeCarry(p, all, [[[0, 0.5], [40, 0.5]]])!.lo].every(v => v === 34));
   // A crosser at the land end leaves nothing carried.
   assert.equal(holeCarry(p, all, [[[8, -20], [8, 20]]]), undefined);
+});
+
+test('trackHoldStation: the hold ends past the last track toward the void end, null with no track under the deck', () => {
+  // Lane ground-rail-ends 2026-12-18: a deck held at its solid end's level all the way to its void end stood as a cliff
+  // over the carriageway beyond (Westrandweg 254282339); it holds only over the tracks and drops past them.
+  const n = 41, p = { x: Float64Array.from({ length: n }, (_, i) => i * 2), y: new Float64Array(n), s: Float64Array.from({ length: n }, (_, i) => i * 2), halfWidth: new Float64Array(n).fill(4) };
+  const tracks: [number, number][][] = [[[30, -20], [30, 20]], [[44, -20], [44, 20]]];
+  // Void at the start: the hold reaches back to the first track's reach (30 - 4 - 2 = 24) less the margin.
+  assert.equal(trackHoldStation(p, tracks, true), 24 - TRACK_HOLD_MARGIN_M);
+  // Void at the end: past the last track's reach (44 + 4 + 2 = 50) plus the margin.
+  assert.equal(trackHoldStation(p, tracks, false), 50 + TRACK_HOLD_MARGIN_M);
+  assert.equal(trackHoldStation(p, [[[200, -20], [200, 20]]], true), null);
+});
+
+test('joinVoidEnds: two pieces whose void ends meet stand at the higher solid level; a lone void end is left alone', () => {
+  // Lane ground-rail-ends 2026-12-18: the A10 Oost's two pieces over the IJburg tram (7039970 / 866749025) each dropped
+  // into the void at their shared end, a 5 m deep V.
+  const piece = (x0: number, x1: number, voidEnds: [boolean, boolean]) => ({ x: Float64Array.from([x0, (x0 + x1) / 2, x1]), y: new Float64Array(3), voidEnds }) as unknown as DeckProfile;
+  const a = piece(0, 20, [false, true]), b = piece(21, 40, [true, false]), c = piece(100, 120, [false, true]);
+  const ground = (x: number) => (x < 10 ? 4.1 : x > 30 && x < 50 ? 4.2 : -1);
+  assert.equal(joinVoidEnds([a, b, c], ground), 2);
+  assert.equal(a.voidJoinZ, 4.2);
+  assert.equal(b.voidJoinZ, 4.2);
+  assert.equal(c.voidJoinZ, undefined);
 });
