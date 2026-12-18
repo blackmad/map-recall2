@@ -1,7 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {archSlab, disc, poly, segBand, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {buildHandBlock, drawHoistBeam, longBand, squareFrontTops, type FrontTop, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, retailBay, squareFrontTops, type FrontTop, type Win} from './hand-block-kit';
+/** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): one void per shop; the pui posts, bands and house
+ *  doors stay. */
+const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import type {BellCrestSpec} from './shell-gable-fit';
 import {neckGable, type NeckGableSpec} from './neck-gable';
@@ -107,7 +110,7 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   const f3 = front('w01-215', L.b3, [[3.1, C.wood], [99, C.dark2]], [
     ...cells([1.1, 2.8, 4.5], 1.15, [pair(3.35, 5.0), pair(5.4, 7.1)], SASH(2, 3)),
     ...cells([2.22, 3.38], 1.1, [pair(7.8, 8.9)], SASH(2, 2)),
-    at(2.6, 2.4, [0.3, 2.7], SHOP(3)), at(0.65, 0.9, [0.1, 2.7], DOOR(2.1)), at(4.6, 0.9, [0.1, 2.7], DOOR(2.1)),
+    bay(1.4, 3.8, 2.7), at(0.65, 0.9, [0.1, 2.7], DOOR(2.1)), at(4.6, 0.9, [0.1, 2.7], DOOR(2.1)),
   ], (t, F) => {
     longBand(t, F, 0, F.len, 2.85, 3.15, 0.1, C.wood);
     bell(t, F, g3, C.dark2, {rollaag: {width: 0.14, colour: C.black}});
@@ -130,7 +133,7 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   // ---- 7: three storeys under the white lijst, the wall anchors ------------------------------------------------------------------
   const f7 = front('w01-215', L.b7, [[3.95, C.green], [99, C.light]], [
     ...cells([1.05, 2.78, 4.5], 1.2, [pair(4.3, 6.2), pair(7.0, 8.45)], SASH(2, 3)),
-    at(2.0, 2.6, [0.5, 3.4], SHOP(3)), at(4.75, 0.9, [0.1, 3.4], DOOR(2.6)),
+    bay(0.7, 3.3, 3.4), at(4.75, 0.9, [0.1, 3.4], DOOR(2.6)),
   ], (t, F) => {
     longBand(t, F, 0, F.len, 3.7, 3.95, 0.1, C.green);
     for (const s of [1.92, 3.64]) for (const y of [6.55, 8.75]) disc(t, F.f, s, y, 0.12, 0.04, C.dark, 0);
@@ -141,7 +144,7 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   const g9: BellCrestSpec = {axis: 3.05, half: 2.45, neckHalf: 1.0, footY: 12.4, shoulderY: 14.0, neckTopY: 14.9, headRise: 0.5};
   const f9 = front('w01-215', L.b9, [[4.05, C.white], [99, C.light]], [
     ...cells([1.12, 3.05, 4.92], 1.35, [pair(4.3, 6.5), pair(7.5, 9.2), pair(10.2, 11.6)], SASH(2, 3)),
-    at(2.0, 2.8, [0.6, 3.3], SHOP(3)), at(3.95, 0.75, [0.1, 3.2], DOOR(2.4)), at(4.85, 0.8, [0.1, 3.2], DOOR(2.4)),
+    bay(0.6, 3.4, 3.3), at(3.95, 0.75, [0.1, 3.2], DOOR(2.4)), at(4.85, 0.8, [0.1, 3.2], DOOR(2.4)),
   ], (t, F) => {
     cornice(t, F, 3.8, 4.05, 0.12, 0.2, C.white);
     bell(t, F, g9, C.light, {rollaag: {width: 0.14, colour: C.white}});
@@ -154,7 +157,7 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   // ---- 11: the 1900 shop front, basket arches with keystones and yellow bands, the dormer --------------------------------------------
   const w11: Win[] = cells([1.05, 2.87, 4.7], 1.3, [pair(4.85, 6.95), pair(7.95, 9.95)], SASH(2, 3), 0.3);
   const f11 = front('w01-215', L.b11, [[4.45, C.wood], [99, C.brick]], [
-    ...w11, at(2.87, 3.0, [0.55, 3.9], SHOP(1, [3.0])), at(0.5, 0.75, [0.1, 3.2], DOOR(2.5)), at(5.2, 0.85, [0.1, 3.2], DOOR(2.5)),
+    ...w11, bay(1.37, 4.37, 3.9), at(0.5, 0.75, [0.1, 3.2], DOOR(2.5)), at(5.2, 0.85, [0.1, 3.2], DOOR(2.5)),
   ], (t, F) => {
     for (const s of [1.2, 4.55]) slab(t, F.f, s, 0, 0.2, 4.15, 0.12, C.white, 0);
     longBand(t, F, 0, F.len, 4.15, 4.45, 0.12, C.wood);
@@ -255,7 +258,7 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   const bands27: [number, number][] = [];
   for (let y = 4.75; y < 10.0; y += 0.36) bands27.push([+y.toFixed(2), +(y + 0.12).toFixed(2)]);
   const f27 = front('w01-215', L.b27, [[4.6, C.wood], [99, C.red2]], [
-    ...w27, at(1.9, 0.55, [10.85, 11.4], SASH(2, 2)), at(1.0, 1.3, [0.4, 3.9], SHOP(1, [2.8], C.wood)), at(2.85, 1.3, [0.4, 3.9], SHOP(1, [2.8], C.wood)), at(1.92, 0.5, [0.1, 3.0], DOOR()),
+    ...w27, at(1.9, 0.55, [10.85, 11.4], SASH(2, 2)), bay(0.35, 3.5, 3.9), // both wooden lights and the shop door between them
   ], (t, F) => {
     longBand(t, F, 0, F.len, 4.3, 4.6, 0.14, C.wood);
     stripesBetween(t, F, bands27, w27, C.white);

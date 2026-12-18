@@ -9626,15 +9626,15 @@
   }
  },
  "kloveniersburgwal-117-143": {
-  "sourceHash": "b7b08b8242df97ae",
+  "sourceHash": "8872c72288f75f9f",
   "buildVersion": 2,
-  "bytes": 54140,
-  "triangles": 2860,
+  "bytes": 55164,
+  "triangles": 2834,
   "lod2": {
-   "sourceHash": "b7b08b8242df97ae",
+   "sourceHash": "8872c72288f75f9f",
    "buildVersion": 6,
-   "bytes": 15812,
-   "triangles": 599,
+   "bytes": 16664,
+   "triangles": 600,
    "cap": 600
   }
  },
@@ -10231,15 +10231,15 @@
   }
  },
  "raadhuisstraat-38-50": {
-  "sourceHash": "4c5e9b6e6d65d8f7",
+  "sourceHash": "fb1c7ab33846ceda",
   "buildVersion": 2,
-  "bytes": 72252,
-  "triangles": 3846,
+  "bytes": 73164,
+  "triangles": 3829,
   "lod2": {
-   "sourceHash": "4c5e9b6e6d65d8f7",
+   "sourceHash": "fb1c7ab33846ceda",
    "buildVersion": 6,
-   "bytes": 14988,
-   "triangles": 480,
+   "bytes": 14408,
+   "triangles": 478,
    "cap": 480
   }
  },
@@ -10431,15 +10431,15 @@
   }
  },
  "oudezijds-achterburgwal-151-155": {
-  "sourceHash": "748ba27312daa15f",
+  "sourceHash": "43457659d20d5a83",
   "buildVersion": 2,
-  "bytes": 58456,
-  "triangles": 2597,
+  "bytes": 59744,
+  "triangles": 2586,
   "lod2": {
-   "sourceHash": "748ba27312daa15f",
+   "sourceHash": "43457659d20d5a83",
    "buildVersion": 6,
-   "bytes": 15108,
-   "triangles": 400,
+   "bytes": 15388,
+   "triangles": 399,
    "cap": 400
   }
  },
@@ -10615,15 +10615,15 @@
   }
  },
  "herengracht-155-165": {
-  "sourceHash": "81cbd61089663f20",
+  "sourceHash": "93fe8728e5134c17",
   "buildVersion": 2,
-  "bytes": 76532,
-  "triangles": 3544,
+  "bytes": 77476,
+  "triangles": 3514,
   "lod2": {
-   "sourceHash": "81cbd61089663f20",
+   "sourceHash": "93fe8728e5134c17",
    "buildVersion": 6,
-   "bytes": 16956,
-   "triangles": 386,
+   "bytes": 17196,
+   "triangles": 379,
    "cap": 400
   }
  },
@@ -10801,15 +10801,15 @@
   }
  },
  "binnen-bantammerstraat-3-27": {
-  "sourceHash": "51e51f48979a3d99",
+  "sourceHash": "532a556ebbff7aa0",
   "buildVersion": 2,
-  "bytes": 66884,
-  "triangles": 3222,
+  "bytes": 67712,
+  "triangles": 3185,
   "lod2": {
-   "sourceHash": "51e51f48979a3d99",
+   "sourceHash": "532a556ebbff7aa0",
    "buildVersion": 6,
-   "bytes": 17136,
-   "triangles": 599,
+   "bytes": 17640,
+   "triangles": 600,
    "cap": 600
   }
  },

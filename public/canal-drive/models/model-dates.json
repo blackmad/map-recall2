@@ -987,8 +987,8 @@
       "dateSource": "asset-update"
     },
     "binnen-bantammerstraat-3-27": {
-      "updatedAt": "2026-12-12T07:42:45.599Z",
-      "version": "51e51f48979a3d99",
+      "updatedAt": "2026-12-18T00:00:22.625Z",
+      "version": "532a556ebbff7aa0",
       "dateSource": "asset-update"
     },
     "binnen-bantammerstraat-3-27.lod1": {
@@ -3657,13 +3657,13 @@
       "dateSource": "asset-update"
     },
     "geldersekade-3-55.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.369Z",
-      "version": "d227f300f79b347f",
+      "updatedAt": "2026-12-17T23:56:15.777Z",
+      "version": "cca76cea2924cec3",
       "dateSource": "asset-update"
     },
     "geldersekade-3-55.lod2": {
-      "updatedAt": "2026-12-13T08:51:16.369Z",
-      "version": "f42de799ff086c06",
+      "updatedAt": "2026-12-17T23:56:23.929Z",
+      "version": "422a7268ba5170dc",
       "dateSource": "asset-update"
     },
     "geldersekade-75-83": {
@@ -4552,8 +4552,8 @@
       "dateSource": "asset-update"
     },
     "herengracht-155-165": {
-      "updatedAt": "2026-12-11T22:21:22.253Z",
-      "version": "81cbd61089663f20",
+      "updatedAt": "2026-12-18T00:02:35.537Z",
+      "version": "93fe8728e5134c17",
       "dateSource": "asset-update"
     },
     "herengracht-155-165.lod1": {
@@ -6697,8 +6697,8 @@
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-117-143": {
-      "updatedAt": "2026-12-09T14:14:21.110Z",
-      "version": "b7b08b8242df97ae",
+      "updatedAt": "2026-12-18T00:17:14.873Z",
+      "version": "8872c72288f75f9f",
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-117-143.lod1": {
@@ -9367,8 +9367,8 @@
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-151-155": {
-      "updatedAt": "2026-12-12T10:45:47.483Z",
-      "version": "748ba27312daa15f",
+      "updatedAt": "2026-12-18T00:16:44.685Z",
+      "version": "43457659d20d5a83",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-151-155.lod1": {
@@ -10007,13 +10007,13 @@
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-96-107.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.319Z",
-      "version": "820e89d56e044fb5",
+      "updatedAt": "2026-12-17T23:56:15.625Z",
+      "version": "7668864e693a2d65",
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-96-107.lod2": {
-      "updatedAt": "2026-12-13T08:51:17.319Z",
-      "version": "16be633186ba85eb",
+      "updatedAt": "2026-12-17T23:56:20.965Z",
+      "version": "4662bb1992fa423c",
       "dateSource": "asset-update"
     },
     "prinsengracht-318-332": {
@@ -10037,13 +10037,13 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807.lod1": {
-      "updatedAt": "2026-12-12T11:00:47.712Z",
-      "version": "4fb026523c8aa241",
+      "updatedAt": "2026-12-17T23:56:15.477Z",
+      "version": "ad72659211c3107d",
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807.lod2": {
-      "updatedAt": "2026-12-12T11:00:47.712Z",
-      "version": "ef3ca96b4d43b222",
+      "updatedAt": "2026-12-17T23:56:19.453Z",
+      "version": "dd379a10e37c6b6c",
       "dateSource": "asset-update"
     },
     "prinsengracht-808": {
@@ -10087,8 +10087,8 @@
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50": {
-      "updatedAt": "2026-12-09T19:09:57.408Z",
-      "version": "4c5e9b6e6d65d8f7",
+      "updatedAt": "2026-12-18T00:04:23.249Z",
+      "version": "fb1c7ab33846ceda",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50.lod1": {
@@ -11197,13 +11197,13 @@
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod1": {
-      "updatedAt": "2026-12-11T10:41:54.506Z",
-      "version": "8741abcc3c935c6a",
+      "updatedAt": "2026-12-17T23:56:15.121Z",
+      "version": "e80dc3ef7078b7ba",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod2": {
-      "updatedAt": "2026-12-11T10:41:54.507Z",
-      "version": "778b12b7d8f1c46e",
+      "updatedAt": "2026-12-17T23:56:16.437Z",
+      "version": "a415cab236111fb9",
       "dateSource": "asset-update"
     },
     "spiegelhof": {
@@ -13192,13 +13192,13 @@
       "dateSource": "asset-update"
     },
     "westermarkt-1-17.lod1": {
-      "updatedAt": "2026-12-12T11:00:47.736Z",
-      "version": "46892071570d2994",
+      "updatedAt": "2026-12-17T23:56:15.333Z",
+      "version": "302c7260a0fbef2b",
       "dateSource": "asset-update"
     },
     "westermarkt-1-17.lod2": {
-      "updatedAt": "2026-12-12T11:00:47.737Z",
-      "version": "5e9a0319da25b91d",
+      "updatedAt": "2026-12-17T23:56:17.085Z",
+      "version": "20f3ce1ff640a2da",
       "dateSource": "asset-update"
     },
     "westermoskee": {
