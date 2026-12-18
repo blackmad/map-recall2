@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Cmd-K aliases: the LJG synagogue (2026-12-18)
+
+- David could not find the Liberaal Joodse Gemeente synagogue in Cmd-K: the extract names it only "LJG". Landmarks now carry
+  search aliases (routeDestinationPool `searchAliases`): the Wikipedia title without its language prefix, the model's name, and
+  researched `aliases` in manual-poi-data.json (LJG: Liberal Jewish Congregation, Reform Jewish congregation, Reform synagogue).
+  Pinned in placeSearchCity.test.ts. Note: check:bundles-fresh does not cover the esbuild-ride-bundle.mjs scripts
+  (route-selection, game-landmarks, game-presentation); rebuild those by hand.
+
 ## No flat storefronts, round 2: raised sills, 24 more models, PC Hooftstraat (2026-12-18)
 
 - **Raised-sill bays**: two causes. `retailFront.frontTris` clamped short storeys but its door head assumed the full

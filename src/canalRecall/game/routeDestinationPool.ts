@@ -20,6 +20,8 @@ export const ROUTE_POI_MAX_KM_FROM_CENTRE = 4;
 export interface PoolPoi extends RoutePoi {
   prominence?: number;
   type?: string;
+  /** Other names Cmd-K finds it by (placeSearch aliases): its Wikipedia article title, a modelled building's name. */
+  aliases?: string[];
 }
 
 type Feature = LandmarkFeature & Record<string, any>;
@@ -33,6 +35,18 @@ export function attachNotability(poi: PoolPoi, feature: Feature): void {
   if (feature.wikidataInstanceOf) poi.wikidataInstanceOf = feature.wikidataInstanceOf;
   if (feature.type) poi.type = feature.type;
   if (feature.manualPoi) poi.manualPoi = feature.manualPoi;
+  const aliases = searchAliases(poi.name, feature);
+  if (aliases.length) poi.aliases = aliases;
+}
+
+/** Names besides its own that should find a place in Cmd-K (feedback 2026-12-18: the LJG synagogue is named only "LJG"
+ *  in the extract): the Wikipedia article title without its language prefix, the modelled building's name and any
+ *  researched aliases (manual-poi-data.json `aliases`, carried as `searchAliases`). */
+export function searchAliases(name: string, feature: Feature): string[] {
+  const wiki = typeof feature.wikipedia === 'string' ? feature.wikipedia.replace(/^[a-z-]+:/, '').replace(/_/g, ' ') : '';
+  const out = [wiki, ...(Array.isArray(feature.searchAliases) ? feature.searchAliases : [])].filter((a): a is string => typeof a === 'string' && !!a.trim());
+  const own = name.trim().toLowerCase();
+  return [...new Set(out.map(a => a.trim()))].filter(a => a.toLowerCase() !== own);
 }
 
 export interface RouteDestinationPool {

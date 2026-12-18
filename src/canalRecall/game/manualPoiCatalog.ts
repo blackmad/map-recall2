@@ -5,6 +5,7 @@ import manualWikidata from './manual-poi-wikidata.json' with { type: 'json' };
 import type { LandmarkFeature } from './extracts';
 
 type SupplementalFact = Omit<typeof facts[number], 'destinations'> & {
+  aliases?: readonly string[];
   destinations?: readonly { landmarkId: string; name?: string; center?: number[]; description?: string; funFact?: string; sourceUrl?: string; preferDescription?: boolean; routeDestination?: { center: number[] }; destinationOverride?: { center: number[] } }[];
 };
 const supplemental = new Map<string, SupplementalFact>(facts.map(fact => [fact.modelId, fact]));
@@ -65,6 +66,8 @@ export function mergeManualPoiFeatures(features: readonly LandmarkFeature[], cit
         researchDetail: specific?.funFact || specific?.description || existing?.researchDetail,
         manualPoi: true,
         modelId: model.id,
+        // Cmd-K also finds it by the model's name and researched aliases (routeDestinationPool searchAliases)
+        searchAliases: [...new Set([...(existing?.searchAliases ?? []), model.name, specific?.name, ...(fallback?.aliases ?? [])].filter((a): a is string => !!a))],
         buildingIds: manualPoiBuildingIds(id, [...(existing?.buildingIds ?? []), ...(model.suppressOsmIds ?? [])]),
         // Hand-modelled assets get a tie-break bump over their extract score,
         // not the old hard 220 floor that let any modelled building outrank a

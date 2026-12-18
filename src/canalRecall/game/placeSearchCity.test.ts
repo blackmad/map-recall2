@@ -42,3 +42,17 @@ test('every street name in the extract and every named POI resolves in Cmd-K', a
   assert.deepEqual(missing.slice(0, 20), [], `${missing.length} of ${expected.size} names do not resolve`);
   assert.ok(expected.size > 15_000, `the check covers the city (${expected.size} names)`);
 });
+
+// Feedback 2026-12-18 (David: "why can't I find LJG or reform jewish congregation in cmd-k?"): the extract names the
+// Zuidelijke Wandelweg synagogue only "LJG", so Cmd-K also takes its Wikipedia title, its model's name and researched aliases.
+test('the LJG synagogue is found by its full name, its model name and "reform synagogue"', async () => {
+  const { mergeManualPoiFeatures } = await import('./manualPoiCatalog.ts');
+  const { buildRouteDestinationPool } = await import('./routeDestinationPool.ts');
+  const raw = JSON.parse(await readFile('public/data/extracts/amsterdam/landmarks.json', 'utf8'));
+  const pool = buildRouteDestinationPool(mergeManualPoiFeatures(raw, 'amsterdam'), [],
+    { center: { lat: 52.372851, lng: 4.8936 }, maxKmFromCentre: 4, cityId: 'amsterdam' } as never);
+  const index = buildPlaceIndex(placesFromSources({ landmarks: pool.pois }));
+  for (const q of ['LJG', 'Liberaal Joodse Gemeente', 'LJG Synagogue', 'reform synagogue', 'reform jewish congregation', 'liberal jewish']) {
+    assert.ok(searchPlaces(index, q).some(p => p.id === 'lm:lm-extract_landmarks_1186428295'), q);
+  }
+});
