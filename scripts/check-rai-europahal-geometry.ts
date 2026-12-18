@@ -24,7 +24,8 @@ if(decodedPath){
 group.updateMatrixWorld(true);
 const rotation=new T.Matrix4().makeRotationY(source.rotationY);
 function ray(x:number,y:number,z:number,dx:number,dy:number,dz:number){return new T.Raycaster(new T.Vector3(x,y,z).applyMatrix4(rotation),new T.Vector3(dx,dy,dz).transformDirection(rotation),0,500).intersectObjects(group.children)}
-assert(triangles<(decodedPath?40000:15000),'bounded share of whole RAI40k budget');
+// 15k before the hall facades (rai-hall-facades.ts, 2026-12-18, about 12k more); the whole RAI still stays under 40k.
+assert(triangles<(decodedPath?40000:28000),'bounded share of whole RAI40k budget');
 const b=new T.Box3().setFromObject(group);assert(Math.abs(b.max.y-51)<.01,'Signaal documented51m');
 for(const m of group.children as T.Mesh[]){const p=m.geometry.getAttribute('position');for(let i=0;i<p.count;i++)assert(Number.isFinite(p.getX(i))&&Number.isFinite(p.getY(i))&&Number.isFinite(p.getZ(i)),'finite native mesh')}
 // Rays cross the actual exported-style FrontSide geometry, exposing upper arch and lower hall panes.

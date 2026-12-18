@@ -2474,16 +2474,16 @@
   }
  },
  "rai-amsterdam": {
-  "sourceHash": "3b9f218afb3be951",
+  "sourceHash": "ef64d4a519e2f307",
   "buildVersion": 3,
-  "bytes": 110908,
-  "triangles": 7702,
+  "bytes": 188944,
+  "triangles": 13227,
   "far": true,
   "lod2": {
-   "sourceHash": "3b9f218afb3be951",
+   "sourceHash": "ef64d4a519e2f307",
    "buildVersion": 6,
-   "bytes": 31404,
-   "triangles": 1577
+   "bytes": 33216,
+   "triangles": 1604
   }
  },
  "pulitzer-amsterdam": {

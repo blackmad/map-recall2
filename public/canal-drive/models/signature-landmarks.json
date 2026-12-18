@@ -17194,7 +17194,7 @@
         "min": [
           -269.9435119628906,
           -0.12414064258337021,
-          -305.1234436035156
+          -305.61749267578125
         ],
         "max": [
           61.93695068359375,
@@ -17207,32 +17207,32 @@
           4.88998,
           52.341315
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.12414064258337021,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 90,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 357.6753158569336,
+        "widthMetres": 358.1693649291992,
         "heightMetres": 51.12414064258337,
         "depthMetres": 331.8804626464844,
         "depthCoverage": 0.927040398453867
       },
-      "triangles": 21404,
-      "bytes": 251832,
+      "triangles": 33188,
+      "bytes": 407436,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3b9f218afb3be951",
+        "sourceHash": "ef64d4a519e2f307",
         "buildVersion": 3,
-        "bytes": 110908,
-        "triangles": 7702,
+        "bytes": 188944,
+        "triangles": 13227,
         "far": true
       },
       "lod2": {
-        "sourceHash": "3b9f218afb3be951",
+        "sourceHash": "ef64d4a519e2f307",
         "buildVersion": 6,
-        "bytes": 31404,
-        "triangles": 1577
+        "bytes": 33216,
+        "triangles": 1604
       }
     },
     "pulitzer-amsterdam": {

@@ -3,6 +3,16 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "The RAI halls have real fronts on every side",
+      "text": "The RAI exhibition halls were plain grey boxes on their north, canal and south sides, and their roofs drew as speckled brick. Every side now has the front the street photos show: a glazed ground storey and a long glass band between deep white piers along De Boelelaan, two storeys of glass between white piers on the Europaplein, white louvres over the glazed entrance by the Elicium, and light vertical fins along the canal. The glass sits back behind its piers and bands, and the roofs are flat grey.",
+      "where": [4.8875, 52.3433],
+      "images": [
+        {"src": "whats-new/2026-12-18-rai-hall-facades-before.jpg", "alt": "The RAI's north hall as a plain grey wall", "caption": "Before"},
+        {"src": "whats-new/2026-12-18-rai-hall-facades-after.jpg", "alt": "The RAI's north hall with a glazed ground storey, a glass band and white piers", "caption": "After"}
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "No more green boxes by front doors",
       "text": "The flat green blocks with pink tops that stood beside some front doors (meant as little facade gardens) are gone unless a house's description says it has one; they read as placeholder bins next to the buildings.",
       "images": []
