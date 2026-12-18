@@ -1,0 +1,23 @@
+{
+ "pair": "f-vossiusstraat-0497d907",
+ "sheet": "artifacts/ground-sheet/tears-blind-2",
+ "n": 7,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "pane 2 has more and larger pale slits (mid-lawn slash, left slit, big wedge bottom right); pane 1 is cleaner",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "feedback-frame",
+   "before": "272c31c10b8e32b0268dcbacaa64444cb8664a0c",
+   "after": "1c08616ce7ce9b57f79885f1fee036fab68678ce"
+  },
+  {
+   "row": "feedback-grass-crop",
+   "before": "bd9ffa479a150accd0a6019025fd08ac59a711e0",
+   "after": "6ba8560d3aa186cb9f4382ea8dc32cdab1cad6c5"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/tears-answer-2.txt"
+}

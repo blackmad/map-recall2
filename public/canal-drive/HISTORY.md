@@ -1,5 +1,75 @@
 # Canal Recall — what is built
 
+## Seam skirts: no more tears between ground pieces (2026-12-18)
+
+- David (0497d907, Vossiusstraat by the Vondelpark): "so many little tears in the ground": pale slivers along the
+  pavement edges and white wedges across the lawn.
+- Cause: every ground polygon is drawn on its own. The green fills drape on the relief (parks.ts drapeBisect), the
+  road surfaces lie at street height, so a sidewalk stood 5-15 cm over the lawn beside it with nothing between; and
+  where one neighbour split a shared border at a midpoint on the relief and the other drew it straight, a T-junction
+  wedge opened (same layer or not). The slit showed the pale land (or the sky) through. tjSeal.ts only ran with
+  `dryWayDecks=registered`, and only within one layer.
+- `ownGround/seamTears.ts`: the measure (every boundary edge of the surface layers plus the kerb, against the
+  opposite-running boundary edges within 3 cm; the slit under the higher side integrated along the edge, 5 mm to 0.3 m,
+  closed where a kerb, quay, deck body, furniture or hedge face stands) and the fix `skirtSeams`: each such edge hangs a
+  vertical strip of its own material down to the neighbour plus 2 cm. Level seams get nothing. Default on, `?seamSkirts=0`
+  (groundFixes.ts) is the before; a traced build skirts too (each skirt triangle takes its edge triangle's source).
+- Measured (`scripts/own-ground/measure-seam-tears.ts`, the 94 own-ground cells meeting the A10 ring): 231,451 m² of
+  slit before, 1,519 m² after (-99.3 %). Vossiusstraat (60 m round the note's view): 49.42 m² before, 0.107 after,
+  pinned at 0.11 in `check:ground-spots` (seamTearRegressions.ts).
+- Cost: about 0.4-0.6 s more per LOD 0 cell build (the measure is 0.35 s of it) and two triangles per skirted edge
+  (~24k edges in the Vossiusstraat cell).
+- Left: two small pale wedges on the road in front of the Vossiusstraat lamp-post slab are not slits (the kerb's gutter
+  strip lies 3-4 cm over the klinker there); see TODO.
+## Cmd-K finds chain shops, nearest first (2026-12-18)
+
+- David: "blokker still not in cmd-k?" The palette's businesses are the click-POI rows, which keep only the OSM shop
+  types poiCatalog.ts ranks, so housewares, chemists and variety stores (Blokker, Kruidvat, Etos, Action) were never in
+  it; "blokker" found only the Blokker pub in Oost and Blokkerstraat. Cmd-K now also reads shop-templates.json (already
+  fetched for the fronts) and lists every chain front: '@<chain>' words named through retailChains.ts, the chain
+  templates (ah, hema, kruidvat, ...) through TEMPLATE_CHAIN_NAMES. Same-name results sort nearest to the rider first.
+  The extract also has a '@blokker' front on the pub's pand (4.9132, 52.3909): a chain match on the pub's name, left
+  for the live-retail lane. Pinned in placeSearch.test.ts.
+
+## Feedback 12-18 leftovers: plinth across doors, flower boxes in balconies (2026-12-18)
+
+- 9d56fb6a (Haarlemmerdijk 37 above Mr Nata, pand 0363100012253818, "balcony with no bottom?"): the 1905 shop house
+  is styled postwar only by its grey wall prior (`facade: postwar-priorModernGrey`), and the dice `gallery-walkway`
+  (p 0.18, 1.5 m access deck per storey) hung decks over the shop and on both side walls. A shop pand (shopfront, or a
+  quiet run of one: new `shopPand` on the wall context, `quietOfShop` on the run) never dices an access gallery; a
+  register can still state one. The record's "white balconied front" now draws the glass balconies of the same group.
+  Pinned in facadeNoDiceLines.test.ts. Left: the house still takes postwar extras from the grey prior although the
+  Haarlemmerdijk front record says 1905; the records do not feed `facadeStyle` yet.
+- d9aac962 (Haarlemmerdijk/Haarlemmerstraat, "a floating text label ... for a very low reputation business
+  (apotheek?)"): the ride dropped storefront chips by category only and never passed the rank, so the lodging and art
+  rank cut-offs did nothing there, and health was never cut. `signedByStorefront` now also drops health below rank 45
+  (pharmacy 30, clinic 25; a hospital is 70 and keeps its chip), and ownWorldView passes the rank. Gallery chips such
+  as Hooffzaak (culture 55) went the same way later that evening (David: "why the gallery 100 label?", Haarlemmerstraat):
+  one table, `MINOR_BELOW` in labelPlan.ts, drops lodging < 55, art < 45, health < 45, culture < 60 (galleries,
+  libraries, attractions, music venues and nightclubs without Wikidata) and civic < 30 (post offices). Theatres,
+  cinemas, arts centres, museums, worship and anything with Wikidata keep their labels.
+- 8a237b91 / 3a27386d (Hazenstraat, "why raised house?", "lots of raised houses"): the dice facade extra `plinth` (0.5 m
+  dark band, p 0.35 on canal/c19/school) was one box over the whole wall, in front of the doors, so every door's foot was
+  hidden and the row read as raised. It now stops 4 cm short of each door (`clearOfDoors`, all door bays) and stays off a
+  shopfront wall like the other plinths. Pinned in facadeNoDiceLines.test.ts.
+- 4f450835 (Van Baerlestraat above Cecilia Beauty, pand 0363100012155335, "texture fighting here"): not the French balcony
+  but `iron-balconies` (slab z 3.86-4.08 at the first-floor sill, in FIRST so it draws first) plus the dice `flower-boxes`
+  (box z 3.95-4.4 on the same sills), found with scripts/feedback/extras-of.ts. A wall that drew iron balconies now skips
+  dice flower boxes; a stated box (registerForce) still draws. Pinned in facadeNoDiceLines.test.ts.
+- 326cab36 (Dr. Falafel, "right idea, way too low poly"; David then "yes copy" on the abstract-vs-likeness question): the
+  window mascot in kiosk-dr-falafel-builder.ts `figure` went from 6 flat blocks to ~20 decals (toque puffs and band, pink
+  face role bloomC with eyes and smile, shoulders, sleeves, hands, apron, trousers, shoes, waving arm). 2255 tris (was 2076).
+- b38d7589 (Europaboulevard, nhow RAI hotel; David: "I can see the sky through it"): OSM building parts with min_height
+  (w806837638 38.5 m, w806837637 63 m, w806860369 59.5 m, w806837636 88 m) had walls and a lid but no floor, so the
+  cantilevers were open below. threeBuildingMesh.ts now emits an underside (the lid's triangles at minHeightM, wound down,
+  wall colour at shade 0.55) for any part starting 2 m up or more (`?partUndersides=0` / PART_UNDERSIDES=0 off). Pinned in
+  partUnderside.test.ts. The baked coarse chunks still lack it until they are re-baked (integrator).
+  Undersides skip what a flat roof at the part's base covers (a tower on its podium, test:coplanar-surfaces 8412/5382
+  w/ NL.IMBAG.Pand.0363100012165195) and what an earlier part's underside at the same height already covers (overlapping
+  OSM passages and Oosterdok parts, 8415/5383).
+- 35fab1ea (Marnixstraat, "texture fighting on both bus shelters"): the abri's two posters stood 5 mm off its ad panel
+  and z-fought from a block away; now ABRI_POSTER_PROUD = 2 cm (streetFurniture/models.ts). Pinned in streetFurniture.test.ts.
+  Pre-existing reds seen while checking (same with the flag off): designUnits/draw.test.ts 1-2, shopProps/barberMirror.test.ts 17.
 ## The IJ rail viaduct strip: arches, the Westerdok deck, pier walls (lane ij-viaduct-notes-20261218)
 
 - David's ride on d83c549 (default flags), six notes. All but one are railBridge.ts's masonry style (own-ground

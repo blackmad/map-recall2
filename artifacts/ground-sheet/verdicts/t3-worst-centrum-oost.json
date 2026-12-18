@@ -1,0 +1,18 @@
+{
+ "pair": "t3-worst-centrum-oost",
+ "sheet": "artifacts/ground-sheet/tears-blind",
+ "n": 3,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "square paving and lawn patches look the same, no visible slivers",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "8cf7dcf2a84bdb907aa7756ffd7db87a2bda6ca8",
+   "after": "2e79c123437b7f05b6e3d870c19e5407330ed42f"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/tears-answer-1.txt"
+}

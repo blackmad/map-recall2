@@ -102,3 +102,22 @@ test('an artwork is found by its name, its title and its artist', () => {
   assert.equal(searchPlaces(art, 'erwin de vries')[0].name, 'Erotica');
   assert.equal(searchPlaces(art, 'erotica')[0].detail, 'sculpture · Erwin de Vries, 1973');
 });
+
+// Named regression (David 2026-12-18, "blokker still not in cmd-k?"): the click-POI businesses skip housewares and
+// chemists, so the Blokker shops were missing and only the Blokker pub and Blokkerstraat came up.
+test('chain shops are searchable, the nearest first (Blokker)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { chainShopPlaces } = await import('./placeSearch');
+  const { RETAIL_CHAINS } = await import('../retailChains');
+  const extract = JSON.parse(readFileSync('public/data/extracts/amsterdam/shop-templates.json', 'utf8'));
+  const shops = chainShopPlaces(extract, key => RETAIL_CHAINS[key]?.name);
+  assert.ok(shops.filter(p => p.name === 'Blokker').length >= 5, 'Blokker shops in the index');
+  assert.ok(shops.some(p => p.name === 'Kruidvat') && shops.some(p => p.name === 'Etos'), 'template chains are named');
+  const index = buildPlaceIndex(placesFromSources({ shops }));
+  const rozengracht = { lat: 52.3741, lng: 4.8833 }, zuidoost = { lat: 52.3125, lng: 4.9720 };
+  const atCentre = searchPlaces(index, 'blokker', 8, rozengracht), atZuidoost = searchPlaces(index, 'blokker', 8, zuidoost);
+  assert.equal(atCentre[0].name, 'Blokker');
+  const d = (p: { lat: number; lng: number }, q: { lat: number; lng: number }) => Math.hypot(p.lat - q.lat, (p.lng - q.lng) * 0.61);
+  assert.ok(d(atCentre[0], rozengracht) < d(atCentre[1], rozengracht), 'nearest first');
+  assert.notDeepEqual(atCentre[0], atZuidoost[0], 'the first Blokker follows the rider');
+});
