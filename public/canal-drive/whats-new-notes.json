@@ -19,7 +19,15 @@
         {
           "src": "whats-new/2026-12-18-no-flat-shops-luxembourg-before.jpg",
           "alt": "Café Luxembourg with flat blue glass",
-          "caption": "Before"
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.28,
+              0.8,
+              0.3
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-18-no-flat-shops-luxembourg-after.jpg",
@@ -29,7 +37,11 @@
         {
           "src": "whats-new/2026-12-18-no-flat-shops-galerij.jpg",
           "alt": "SHANS and TIFTIX in their own fronts behind the Raadhuisstraat galerij piers",
-          "caption": "Raadhuisstraat galerij"
+          "caption": "Raadhuisstraat galerij",
+          "guard": {
+            "kind": "single",
+            "reason": "after-only frame of the new live shops"
+          }
         }
       ]
     },
@@ -51,7 +63,15 @@
         {
           "src": "whats-new/2026-12-17-live-retail-kinkerstraat-30-before.jpg",
           "alt": "Kinkerstraat 30 corner with empty shopfronts",
-          "caption": "Before"
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.52,
+              0.63,
+              0.17
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-17-live-retail-kinkerstraat-30-after.jpg",
@@ -61,7 +81,11 @@
         {
           "src": "whats-new/2026-12-17-live-retail-kinkerstraat-89-ah.jpg",
           "alt": "Kinkerstraat 89: the Albert Heijn storefront behind the arcade columns",
-          "caption": "Albert Heijn, Kinkerstraat 89"
+          "caption": "Albert Heijn, Kinkerstraat 89",
+          "guard": {
+            "kind": "single",
+            "reason": "after-only frame of the new live shops"
+          }
         }
       ]
     },
