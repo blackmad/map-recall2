@@ -18,6 +18,7 @@ export const SITES: Record<string, { at: [number, number]; half: number; note: s
   'ijburg-harbour': { at: [4.98955, 52.36085], half: 120, note: 'IJburg ship harbour: ~30 ships mapped as 40 x 6.6 m rectangles' },
   slurink: { at: [4.95637, 52.37402], half: 60, note: 'Bunkerstation Slurink w280034281, 809 m2' },
   w844373451: { at: [4.87736, 52.41120], half: 45, note: 'floating office w844373451, 820 m2' },
+  storeys: { at: [4.84815, 52.34165], half: 40, note: 'G7: arks whose AHN cabin top reads two storeys (w276997922, w276997937)' },
 };
 
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));

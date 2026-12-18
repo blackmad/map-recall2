@@ -117,5 +117,18 @@ console.log(`houseboats: ok (${boats.length} boats, ${failed} without geometry, 
   assert.equal(storeyLevels(flat(2.6, 200, new Array(60).fill(9))).levels, null, 'canopy over the roof: no level');
   assert.equal(storeyLevels(storeyFeatures(200, new Array(100).fill(2.6))).levels, null, 'half the outline open water in 2020: no level');
   assert.ok(Math.abs(WATER_NAP + 0.4) < 1e-9);
+  // The published extract carries them, marked as measured; OSM's tag is never overwritten.
+  const { houseboatGeometry: geo } = await import('../src/canalRecall/houseboats.ts');
+  type M = Houseboat & { levelsFrom?: 'ahn' };
+  const pub = new Map<string, M>((boats as M[]).map(b => [b.id, b]));
+  for (const id of Object.keys(twoStorey)) {
+    const b = pub.get(id)!;
+    assert.equal(b.levels, 2, `${id}: extract carries the measured two storeys`);
+    assert.equal(b.levelsFrom, 'ahn', `${id}: marked as measured`);
+    const top = Math.max(...geo(b, { lng: b.ring[0][0], lat: b.ring[0][1] })!.tris.flatMap(t => t.p.map(p => p[2])));
+    assert.ok(top > 5, `${id}: drawn two storeys high (${top.toFixed(2)} m)`);
+  }
+  assert.equal(pub.get('w276997857')!.levels, 2, 'Fitzcarraldo keeps OSM building:levels=2');
+  for (const b of pub.values()) if (b.levelsFrom) assert.equal(b.levels, verdicts[b.id], `${b.id}: extract levels match the verdict`);
   console.log(`houseboats: storeys measured on ${Object.keys(verdicts).length} boats (${JSON.stringify(counts)}), pinned two-storey arks ok`);
 }
