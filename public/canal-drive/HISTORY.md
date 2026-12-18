@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Shop bays black on the default world: world-v1 cells never baked the bay table (2026-12-18)
+
+The live site loads buildings from compiled world-v1 cells and adopts them without re-decorating
+(buildingTilesBrowser.styled), so `ownWorldView` fetching `retail-bays.json` changed nothing there: no cell carried
+`retailBays`, no `:bay` range was built and every open bay in a custom model drew its dark void lining (Haarlemmerdijk
+93-113, confirmed in real Chrome on the live build: 0 of 8,398 loaded buildings had bays; `?world=live` drew them, which
+is why every headless check, all run with `world=live`, passed). Fix: scripts/world/pipeline.ts installs
+`retail-bays.json` (a GLOBAL_INPUT now) before the templates stamp; retailBays/mesh.ts joined the shell code list;
+world-v1 recompiled with `--shell --against=none` (cells were from 2026-12-14 and also stale on shop-templates.json).
+After: the three Haarlemmerdijk bay pands get their `:bay` ranges in default mode, and default and `world=live` frames
+match. New guard `src/canalRecall/world/worldV1Inputs.test.ts` (in test:world-format): every extract ownWorldView fetches
+is a compiler input or listed runtime-only, and world-v1's recorded data-extract hashes match the files on disk.
+Still open: a dark void on the grey corner model near Haarlemmerplein (pose 4.886088,52.383067) draws the same in both
+modes, so it is a separate model issue (TODO).
+
 ## Shop bays black on main: stale engine bundle (2026-12-18)
 
 Integrate merge a86aa7228 (PR 422 into integrate2) kept integrate2's `engine.bundle.js`, built before

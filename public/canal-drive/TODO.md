@@ -32,6 +32,8 @@ Goal (David 2026-12-17): no 2D storefront look anywhere. Inventory of ~1,900 fla
 (`?paintedShops=0`), storefront specs -> rooms (`?specRooms=0`), 7 baked faces + ~45 dead-glass models opened,
 raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in retail-bays.json).
 
+- Dark void on the grey corner model near Haarlemmerplein (first person at 4.886088,52.383067, heading 0): the same in default and `world=live` after the 2026-12-18 world-v1 recompile, so not the bay table. Find which model's void it is (finding-stray-geometry recipe) and give it a bay or close it.
+- Storefronts rez in at close range (David 2026-12-18): measure the pop-in distance on a ride, find whether range, worker queue or interior cost delays them, then preload further out or make them cheaper.
 - **Bespoke block-face fronts**: the ~145 kept displays open onto furnished rooms (`?bespokeRooms=0`, 2026-12-18);
   57 baked past tenants stripped to live slots (Heijestraat 108, Nieuwendijk 15/161). Left: schuyt-8-16 (base intent
   does not compile: "Dormer front wall leaves no window"); the rooms behind P.C. Hooftstraat glass are sparse (grey back

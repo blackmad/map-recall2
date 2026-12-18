@@ -3,6 +3,12 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Shop fronts in custom buildings no longer black",
+      "text": "On the normal ride, shops inside hand-built buildings (Haarlemmerdijk 93-113 and about 120 others) showed an empty black opening, while the test mode drew them. The city's pre-built building cells had been compiled without the shop-bay table. They are rebuilt with it now, and a check stops the cells going stale again.",
+      "where": [4.8862, 52.3831]
+    },
+    {
+      "date": "2026-12-18",
       "title": "No more fake glare bars on shop windows",
       "text": "Shop glass carried pale diagonal bars meant as reflections. With no see-through glass in the game they read as stickers, and on P.C. Hooftstraat they made the rooms behind look painted. They are gone from every shop window, so you look straight into the room. ?softGlare=0 brings them back.",
       "where": [
