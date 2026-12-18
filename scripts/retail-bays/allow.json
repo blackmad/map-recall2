@@ -828,6 +828,30 @@
       "kind": "shop-row",
       "why": "2D sweep: Cafe de Doelen's four windows and the three Staalstraat shop windows are open bays; Mario's and the Doelen return's bays are shallow (0.43/0.47 m, clamped by the shell)",
       "approved": "2026-12-17"
+    },
+    "nieuwezijds-voorburgwal-159-177": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: MIU's two north-lane shop windows are open bays; MIU's marble plinth doors, Tropico (a stoop house, no shop front: missing shop) and ClubNL's entrance stay",
+      "approved": "2026-12-17"
+    },
+    "herengracht-169-177": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: 169's three shop windows and Oude Leliestraat 11's are open bays; 169A's segmental-arched 1905 shop windows stay glazed as an aperture candidate",
+      "approved": "2026-12-17"
+    },
+    "amstel-127-135": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the 1950s flats' two Amstel shop fronts are open bays; 133's basement bistro windows (1.6 m tall, under the 1.8 m bay minimum) and the Intercodam's arched ground-floor lights stay glazed",
+      "approved": "2026-12-17"
+    },
+    "kromme-waal-9-38": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: 9's wooden shop front, 10's two shop windows and 12's are open bays inside their puis",
+      "approved": "2026-12-17"
     }
   }
 }

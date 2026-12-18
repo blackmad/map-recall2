@@ -9665,26 +9665,20 @@
   }
  },
  "nieuwezijds-voorburgwal-159-177": {
-  "sourceHash": "a87e280d0d594a64",
+  "sourceHash": "5c33b534fa875044",
   "buildVersion": 2,
-  "bytes": 83164,
-  "triangles": 3575,
-  "lod2": {
-   "sourceHash": "a87e280d0d594a64",
-   "buildVersion": 6,
-   "bytes": 32956,
-   "triangles": 1463
-  }
+  "bytes": 84012,
+  "triangles": 3575
  },
  "amstel-127-135": {
-  "sourceHash": "ba9bf7df93f8deec",
+  "sourceHash": "1cf5aec56216b7ae",
   "buildVersion": 2,
-  "bytes": 76480,
-  "triangles": 3994,
+  "bytes": 77648,
+  "triangles": 3974,
   "lod2": {
-   "sourceHash": "ba9bf7df93f8deec",
+   "sourceHash": "1cf5aec56216b7ae",
    "buildVersion": 6,
-   "bytes": 15188,
+   "bytes": 15664,
    "triangles": 599,
    "cap": 600
   }
@@ -10682,14 +10676,14 @@
   }
  },
  "herengracht-169-177": {
-  "sourceHash": "1384c81aa0a78e27",
+  "sourceHash": "a9c25d20a536b140",
   "buildVersion": 2,
-  "bytes": 53060,
-  "triangles": 2359,
+  "bytes": 54556,
+  "triangles": 2364,
   "lod2": {
-   "sourceHash": "1384c81aa0a78e27",
+   "sourceHash": "a9c25d20a536b140",
    "buildVersion": 6,
-   "bytes": 13860,
+   "bytes": 14364,
    "triangles": 400,
    "cap": 400
   }
@@ -10775,15 +10769,15 @@
   }
  },
  "kromme-waal-9-38": {
-  "sourceHash": "33bb068842ebf6a6",
+  "sourceHash": "69b341ad71f1a03c",
   "buildVersion": 3,
-  "bytes": 138436,
-  "triangles": 8406,
+  "bytes": 139556,
+  "triangles": 8414,
   "far": true,
   "lod2": {
-   "sourceHash": "33bb068842ebf6a6",
+   "sourceHash": "69b341ad71f1a03c",
    "buildVersion": 6,
-   "bytes": 19396,
+   "bytes": 19792,
    "triangles": 597,
    "cap": 600
   }

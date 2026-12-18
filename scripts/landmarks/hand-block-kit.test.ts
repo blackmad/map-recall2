@@ -1420,6 +1420,12 @@ test('joinBayParts: a sliver of a bay past a party wall joins the bay in the lon
   assert.equal(k[0].pandId, '2');
   // a bay split evenly over two panden stays two bays, one per pand
   assert.equal(joinBayParts([part('1', [0, 0], [2, 0]), part('2', [2, 0], [4, 0])]).length, 2);
+  // houses sharing one front tag, each in its own s, interleave in sort order: a bay's parts still join across another's
+  const other = {...part('9', [30, 5], [31.5, 5]), s: [0.5, 2] as [number, number]};
+  const m = joinBayParts([part('1', [0, 0], [0.7, 0]), other, part('1', [0.7, 0], [1.5, 0])]);
+  assert.equal(m.length, 2);
+  assert.deepEqual(m[0].b, [1.5, 0]);
+  assert.equal(m[1].pandId, '9');
 });
 
 test('faceRetailBay: retailBay()\'s lined void cut into a modern-front-kit face, registered with its plan ends; a landmark footprint\'s `rings` attribute it', async () => {

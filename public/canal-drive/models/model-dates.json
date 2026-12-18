@@ -187,18 +187,18 @@
       "dateSource": "asset-update"
     },
     "amstel-127-135": {
-      "updatedAt": "2026-12-09T14:24:57.732Z",
-      "version": "ba9bf7df93f8deec",
+      "updatedAt": "2026-12-18T00:26:31.909Z",
+      "version": "1cf5aec56216b7ae",
       "dateSource": "asset-update"
     },
     "amstel-127-135.lod1": {
-      "updatedAt": "2026-12-09T14:25:13.033Z",
-      "version": "1c42bf6c71bb674f",
+      "updatedAt": "2026-12-18T00:25:42.817Z",
+      "version": "caf634343da0d4ee",
       "dateSource": "asset-update"
     },
     "amstel-127-135.lod2": {
-      "updatedAt": "2026-12-09T14:25:13.737Z",
-      "version": "a0c49f86b22f3fbb",
+      "updatedAt": "2026-12-18T00:25:44.597Z",
+      "version": "dc095c40c18be6b4",
       "dateSource": "asset-update"
     },
     "amstel-179": {
@@ -992,13 +992,13 @@
       "dateSource": "asset-update"
     },
     "binnen-bantammerstraat-3-27.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.200Z",
-      "version": "499a597e5064c674",
+      "updatedAt": "2026-12-18T00:17:51.753Z",
+      "version": "ce14e417744884ad",
       "dateSource": "asset-update"
     },
     "binnen-bantammerstraat-3-27.lod2": {
-      "updatedAt": "2026-12-13T08:51:16.200Z",
-      "version": "d4f266afc808b332",
+      "updatedAt": "2026-12-18T00:17:55.985Z",
+      "version": "3924a37afa3ee970",
       "dateSource": "asset-update"
     },
     "binnengasthuis-kloveniersburgwal": {
@@ -4557,28 +4557,28 @@
       "dateSource": "asset-update"
     },
     "herengracht-155-165.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.429Z",
-      "version": "0d783724e4cd7973",
+      "updatedAt": "2026-12-18T00:17:51.621Z",
+      "version": "b2292c7d0c560c96",
       "dateSource": "asset-update"
     },
     "herengracht-155-165.lod2": {
-      "updatedAt": "2026-12-13T08:51:16.429Z",
-      "version": "e732a162c493eddc",
+      "updatedAt": "2026-12-18T00:17:54.717Z",
+      "version": "121b64c78729b57d",
       "dateSource": "asset-update"
     },
     "herengracht-169-177": {
-      "updatedAt": "2026-12-12T11:41:28.075Z",
-      "version": "1384c81aa0a78e27",
+      "updatedAt": "2026-12-18T00:20:47.341Z",
+      "version": "a9c25d20a536b140",
       "dateSource": "asset-update"
     },
     "herengracht-169-177.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.430Z",
-      "version": "7947cda5c510fbb9",
+      "updatedAt": "2026-12-18T00:25:43.253Z",
+      "version": "6d203acca0afe670",
       "dateSource": "asset-update"
     },
     "herengracht-169-177.lod2": {
-      "updatedAt": "2026-12-13T08:51:16.430Z",
-      "version": "d0d690e5ee7859d2",
+      "updatedAt": "2026-12-18T00:25:45.301Z",
+      "version": "f33b460d823d879a",
       "dateSource": "asset-update"
     },
     "herengracht-174-184": {
@@ -6702,13 +6702,13 @@
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-117-143.lod1": {
-      "updatedAt": "2026-12-11T10:41:53.717Z",
-      "version": "b0afa7ca7e2bba26",
+      "updatedAt": "2026-12-18T00:17:51.089Z",
+      "version": "58a4fa21fb13edff",
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-117-143.lod2": {
-      "updatedAt": "2026-12-11T10:41:53.717Z",
-      "version": "eb7d5c93148d5dff",
+      "updatedAt": "2026-12-18T00:17:52.473Z",
+      "version": "44129ed6520baf2b",
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-29-39": {
@@ -7017,18 +7017,18 @@
       "dateSource": "asset-update"
     },
     "kromme-waal-9-38": {
-      "updatedAt": "2026-12-12T05:45:34.900Z",
-      "version": "33bb068842ebf6a6",
+      "updatedAt": "2026-12-18T00:23:03.841Z",
+      "version": "69b341ad71f1a03c",
       "dateSource": "asset-update"
     },
     "kromme-waal-9-38.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.542Z",
-      "version": "44d8073c40984852",
+      "updatedAt": "2026-12-18T00:25:43.437Z",
+      "version": "257701fbb241a1f0",
       "dateSource": "asset-update"
     },
     "kromme-waal-9-38.lod2": {
-      "updatedAt": "2026-12-13T08:51:16.542Z",
-      "version": "243664b7a31af314",
+      "updatedAt": "2026-12-18T00:25:49.973Z",
+      "version": "b8deec572a266278",
       "dateSource": "asset-update"
     },
     "kuipers-lutmastraat": {
@@ -8652,18 +8652,13 @@
       "dateSource": "asset-update"
     },
     "nieuwezijds-voorburgwal-159-177": {
-      "updatedAt": "2026-12-13T21:55:45.824Z",
-      "version": "a87e280d0d594a64",
+      "updatedAt": "2026-12-18T00:19:50.693Z",
+      "version": "5c33b534fa875044",
       "dateSource": "asset-update"
     },
     "nieuwezijds-voorburgwal-159-177.lod1": {
-      "updatedAt": "2026-12-13T22:08:50.104Z",
-      "version": "5b0af2897c1e8b4e",
-      "dateSource": "asset-update"
-    },
-    "nieuwezijds-voorburgwal-159-177.lod2": {
-      "updatedAt": "2026-12-13T22:10:03.027Z",
-      "version": "b8bf7cd37360c463",
+      "updatedAt": "2026-12-18T00:25:42.633Z",
+      "version": "b10f0167985f8b12",
       "dateSource": "asset-update"
     },
     "nikolaas-myrakerk": {
@@ -9372,13 +9367,13 @@
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-151-155.lod1": {
-      "updatedAt": "2026-12-12T11:00:47.708Z",
-      "version": "72128c9c485fdb91",
+      "updatedAt": "2026-12-18T00:17:51.473Z",
+      "version": "6ea67527a5b49a97",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-151-155.lod2": {
-      "updatedAt": "2026-12-12T11:00:47.708Z",
-      "version": "6253f134c820042f",
+      "updatedAt": "2026-12-18T00:17:53.885Z",
+      "version": "2a06726f0e7d67a6",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82": {
@@ -10092,13 +10087,13 @@
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50.lod1": {
-      "updatedAt": "2026-12-11T10:41:54.424Z",
-      "version": "d901a62ec12ed621",
+      "updatedAt": "2026-12-18T00:17:51.317Z",
+      "version": "352b7bff21472635",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50.lod2": {
-      "updatedAt": "2026-12-11T10:41:54.425Z",
-      "version": "cfba7f9837220f98",
+      "updatedAt": "2026-12-18T00:17:53.237Z",
+      "version": "5c8f0982c6edbf4f",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-52": {
