@@ -762,6 +762,126 @@
       "kind": "shop-row",
       "approved": "2026-12-17",
       "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "raadhuisstraat-galerij": {
+      "mode": "open",
+      "kind": "arcade",
+      "why": "2D sweep: each house's shopfront behind the gallery (and corners 21 and 55, and the front behind the centre gate) is one open bay; the gallery piers, iron arches, glass roof, deck, gate and end walls are kept, with stone thresholds and bronze lintels.",
+      "approved": "2026-12-17"
+    },
+    "geldersekade-3-55": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the hand-built monument row's ordinary shopfronts become open bays, one per shop (its lights and the pui piers between them in one void); pui cornices, pilasters, piers and house doors kept. Geldersekade 39's register-listed wooden shop front stays glazed (aperture candidate).",
+      "approved": "2026-12-17"
+    },
+    "prinsengracht-791-807": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the hand-built monument row's ordinary shopfronts become open bays, one per shop (its lights and the pui piers between them in one void); pui cornices, pilasters, piers and house doors kept. 805's corner shop keeps its piers and clerestory (a bay between each pair).",
+      "approved": "2026-12-17"
+    },
+    "westermarkt-1-17": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the hand-built monument row's ordinary shopfronts become open bays, one per shop (its lights and the pui piers between them in one void); pui cornices, pilasters, piers and house doors kept. Westermarkt 1's arched Vleeschhouwerij pui and 11-15's Cafe Centraal granite pui with its bowed shop arches stay glazed (aperture candidates).",
+      "approved": "2026-12-17"
+    },
+    "spiegelgracht-6-20": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the hand-built monument row's ordinary shopfronts become open bays, one per shop (its lights and the pui piers between them in one void); pui cornices, pilasters, piers and house doors kept.",
+      "approved": "2026-12-17"
+    },
+    "prins-hendrikkade-96-107": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the hand-built monument row's ordinary shopfronts become open bays, one per shop (its lights and the pui piers between them in one void); pui cornices, pilasters, piers and house doors kept. 106 (Geisha) draws a house door and sashes: no shop opening, left.",
+      "approved": "2026-12-17"
+    },
+    "binnen-bantammerstraat-3-27": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the photo-true shop fronts of nos. 3, 7, 9, 11 and 27 are open bays behind their frames",
+      "approved": "2026-12-17"
+    },
+    "herengracht-155-165": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the Oude Leliestraat shop fronts (6, 8, 10, 12) are open bays; the Herengracht houses keep their doors",
+      "approved": "2026-12-17"
+    },
+    "raadhuisstraat-38-50": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: shops of 38-40 and 42-44 are open bays between their piers; 't Binnenhuis (46-50, Kropholler & Staal arched shop openings) stays glazed as an aperture candidate",
+      "approved": "2026-12-17"
+    },
+    "oudezijds-achterburgwal-151-155": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: Oude Hoogstraat 8 and 12's shop windows are open bays over their stall risers; OH 6's windows (0.87 m sill: the live front in a bay that high leaves the room bare) and OH 2's 1901 Stuyt & Cuypers shopfront (aperture candidate) stay glazed",
+      "approved": "2026-12-17"
+    },
+    "kloveniersburgwal-117-143": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: Cafe de Doelen's four windows and the three Staalstraat shop windows are open bays; Mario's and the Doelen return's bays are shallow (0.43/0.47 m, clamped by the shell)",
+      "approved": "2026-12-17"
+    },
+    "nieuwezijds-voorburgwal-159-177": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: MIU's two north-lane shop windows are open bays; MIU's marble plinth doors, Tropico (a stoop house, no shop front: missing shop) and ClubNL's entrance stay",
+      "approved": "2026-12-17"
+    },
+    "herengracht-169-177": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: 169's three shop windows and Oude Leliestraat 11's are open bays; 169A's segmental-arched 1905 shop windows stay glazed as an aperture candidate",
+      "approved": "2026-12-17"
+    },
+    "amstel-127-135": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the 1950s flats' two Amstel shop fronts are open bays; 133's basement bistro windows (1.6 m tall, under the 1.8 m bay minimum) and the Intercodam's arched ground-floor lights stay glazed",
+      "approved": "2026-12-17"
+    },
+    "kromme-waal-9-38": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: 9's wooden shop front, 10's two shop windows and 12's are open bays inside their puis",
+      "approved": "2026-12-17"
+    },
+    "sportstraat-gratama-noord": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the shop front's windows between the brick piers under the white fascia are open bays (gratama-haga-builder shop kind)",
+      "approved": "2026-12-17"
+    },
+    "theseusstraat-gratama-zuid": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the shop front's windows between the brick piers under the white fascia are open bays (gratama-haga-builder shop kind)",
+      "approved": "2026-12-17"
+    },
+    "roodenburgh-surinamestraat": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the Surinamestraat shops between their brick piers and the corner blocks' shop windows are open bays; Baarsjesweg 310-312's windows over a 1 m stall riser stay glazed (raised bays render bare)",
+      "approved": "2026-12-17"
+    },
+    "loogman-maasstraat": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: Maasstraat 1-23's shop windows are open bays; the one at 37.9 m is not cut by the kit (pre-existing)",
+      "approved": "2026-12-17"
+    },
+    "nieuwen-amstel-maasstraat": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: Maasstraat 27-31's three shop fronts and the Churchill-laan corner shop are open bays; the third Maasstraat bay is 0.75 m deep (the tower's side wall beside it)",
+      "approved": "2026-12-17"
     }
   }
 }

@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, roofHeightAt, slab} from './nearbar-kit';
 import {addPolys, flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, roofSlope, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {type Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls, toRing} from './multi-pand-shell-prepare';
@@ -52,7 +52,7 @@ const WIN = (h: number, cols: number, o: Partial<OpenOpts> = {}): OpenOpts => ({
  *  E:s0:s1[:soffit[:0]] the cream boarded eaves (default soffit 12.2 m; the pantile skirt up to the 3DBAG wall top unless 0) with
  *             the brick course under the top storey (default soffit only);
  *  g:s[:w] ground window; w:s[:w] window on both middle storeys; u:s[:w] top-storey window;
- *  x:s:w:y0:y1[:cols] any window; D:s:w a red-brown door (0.2-2.75 m); S:s:w[:y0:y1] a white-framed shop window; d:s:w[:out[:sill]]
+ *  x:s:w:y0:y1[:cols] any window; D:s:w a red-brown door (0.2-2.75 m); S:s:w[:y0:y1] a white-framed shop window (SB:s:w:y0:y1[:depth]: the same span as an open retail bay, live retail 2026-12-17); d:s:w[:out[:sill]]
  *             a dormer (its front `out` behind the wall line, default 0.35 m; its lights `sill` over its foot, default 0.15 m);
  *  Y:s:w:y0:y1 a loggia: an opening 1.1 m deep with its glazed back;
  *  M:s0:s1:y0:y1 a pantile panel 5 cm proud of the wall (the mansard storey of a corner block where the 3DBAG wall runs up);
@@ -153,10 +153,12 @@ const LAYOUTS: Record<string, Layout[]> = {
       + ' x:29.2:1.1:10.1:11.4 x:29.2:1.1:7.1:8.5 x:30.7:0.5:13.5:14.7 K:28.3:30.8:5.8:0.6'
       + ' x:35.0:2.8:10.5:12.1:4 x:40.2:2.8:10.5:12.1:4 x:44.3:1.7:10.5:12.1 M:33.9:47.2:9.75:10.4 M:33.9:47.2:12.2:14.0 M:36.5:38.7:10.4:12.2 M:41.7:43.35:10.4:12.2 M:45.25:47.2:10.4:12.2'
       + ' K:33.9:47.25:9.75:0.4:0.4 ' + [34.0, 35.6, 38.8, 40.6, 43.7, 45.4].map((c, i) => `x:${c}:${i ? 1.4 : 1.0}:7.3:8.5 x:${c}:1.3:4.5:5.8`).join(' ')
-      + ' R:37.6:46.3:4.4 D:34.3:0.8 x:36.1:1.3:1.3:2.8 x:39.8:2.4:1.3:2.8:4 S:44.5:3.7:0.4:2.9 K:37:47.2:3.3:0.4'},
+      + ' R:37.6:46.3:4.4 D:34.3:0.8 x:36.1:1.3:1.3:2.8 x:39.8:2.4:1.3:2.8:4 SB:44.5:3.7:0.4:2.9 K:37:47.2:3.3:0.4'},
     /** w02-275 (recording_2025-07-15_08-32-06_01617): Maasstraat 27-31, shops under a white fascia, two brick storeys, white eaves at 9.6 m
-     * and the pantile mansard storey (the 3DBAG wall runs to 13.9 m) with two attic windows and a dormer; the brick tower at its end. */
-    {tag: 'm02', a: [-164.39, -25.15], b: [-167.04, 4.1], els: 'S:3.3:4.9:0.6:3.3 S:9.0:5.0:0.6:3.3 D:16.5:0.7 D:17.6:0.7 S:20.5:4.2:0.6:3.3 D:27.3:0.7 D:28.4:0.7 K:0:29.37:3.75:0.5:0.25 '
+     * and the pantile mansard storey (the 3DBAG wall runs to 13.9 m) with two attic windows and a dormer; the brick tower at its end.
+     * The third shop (read 18.4-22.6) stops at the tower's wall piece (22.19), 0.75 m deep: run on past it, or deeper, its void
+     * opened or buried the windows of the tower's side wall 0.4 m beside its end (z -2.7). */
+    {tag: 'm02', a: [-164.39, -25.15], b: [-167.04, 4.1], els: 'SB:3.3:4.9:0.6:3.3 SB:9.0:5.0:0.6:3.3 D:16.5:0.7 D:17.6:0.7 SB:20.27:3.75:0.6:3.3:0.75 D:27.3:0.7 D:28.4:0.7 K:0:29.37:3.75:0.5:0.25 '
       + [[1.3, 1.4], [3.4, 1.4], [5.6, 1.4], [9.6, 2.4], [13.0, 1.5], [16.8, 1.4], [19.9, 2.4], [24.2, 1.4], [27.7, 1.4]].map(([c, w]) => `x:${c}:${w}:4.5:6.0 x:${c}:${w}:7.6:8.9`).join(' ')
       + ' E:0:22.2:9.6:0 x:12.7:1.6:10.8:12.3 x:17.7:2.5:10.8:12.3:4 M:0:22.2:9.95:10.7 M:0:22.2:12.4:13.95 M:0:11.85:10.7:12.4 M:13.55:16.45:10.7:12.4 M:19.05:22.2:10.7:12.4'
       + ' x:24.8:1.2:10.5:11.8 x:24.8:1.2:13.5:14.8 d:15.1:2.0:0.05'},
@@ -230,6 +232,7 @@ function makeFront(L: Layout): Made {
     else if (k === 'u') top(s, q[1] || 1.6);
     else if (k === 'x') x(s, q[1], [q[2], q[3]], q[4] ?? (q[1] < 1 ? 1 : q[1] < 2 ? 2 : q[1] < 2.4 ? 3 : 4));
     else if (k === 'D') wins.push({s, w: q[1], y: [0.2, 2.75], o: {depth: 0.25, edge: 0.08, bar: 0.08, frame: C.frame, back: C.door, cols: 1, bars: [2.2]}});
+    else if (k === 'SB') wins.push(retailBay(s, q[1], [q[2] ?? 0.5, q[3] ?? 3.0], q[4] ? {depth: q[4]} : {}));
     else if (k === 'S') wins.push({s, w: q[1], y: [q[2] ?? 0.5, q[3] ?? 3.0], o: {depth: 0.2, edge: 0.1, bar: 0.08, frame: C.frame, cols: Math.max(1, Math.round(q[1] / 1.3))}});
     else if (k === 'Y') wins.push({s, w: q[1], y: [q[2], q[3]], o: {depth: 1.1, edge: 0.05, bar: 0.06, frame: C.frame, back: C.glass, cols: 4, bars: [(q[3] - q[2]) * 0.72]}});
     else if (k === 'M') dress.push((b, FF) => slab(b, FF.f, (s + q[1]) / 2, q[2], q[1] - s, q[3] - q[2], 0.05, C.tile));

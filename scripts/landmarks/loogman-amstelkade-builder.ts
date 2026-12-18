@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, roofHeightAt, slab} from './nearbar-kit';
 import {face, fabricAwning, flushFaces, geom, opening, strut, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Win} from './hand-block-kit';
 import type {Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls, toRing} from './multi-pand-shell-prepare';
@@ -54,7 +54,7 @@ function panelCols(w: number): number[] {
 /**
  * Elements of an explicit front, `kind:s[:...]` with s in metres from the crop's left end:
  *  w:s:w[:p|n]   a window on both upper storeys (p: a panelled group; n lights, default by width); w1 / w2 one storey only;
- *  g:s:w[:n]     a ground window; d:s:w a door; dd:s:w a door pair beside a cream panel; S:s:w a shop window;
+ *  g:s:w[:n]     a ground window; d:s:w a door; dd:s:w a door pair beside a cream panel; S:s:w a shop window (an open retail bay);
  *  aw:s0:s1      a striped drop-arm awning over the shop windows; K:s0:s1:y[:out] a canopy slab with its top at y;
  *  bb:s:w:o:ww   a brick bay box from the apron to the eaves, its windows ww wide (panelled) on both upper storeys;
  *  ap:s:w:o      the corbelled brick apron under a bay (2.85-4.45 m); bx:s:w:o a brick balcony box over the ground storey;
@@ -72,10 +72,11 @@ const LAYOUTS: Record<string, Layout[]> = {
       + 'd:1.4:0.8 g:4.06:1.4 g:6.66:1.4 dd:10.15:2.22 g:13.28:1.36'},
   ],
   'loogman-maasstraat': [
-    /** w01-275 (recording_2025-07-15_08-32-06_03312): Maasstraat 1-23, shops on the ground storey, two canted oriels. */
+    /** w01-275 (recording_2025-07-15_08-32-06_03312): Maasstraat 1-23, shops on the ground storey, two canted oriels. The shop
+     * window at 28.1 is 3.2 m (read 3.3: it touched the door at 25.9 and the kit dropped it); the one at 37.9 is still not cut. */
     {tag: 'w01', a: [-57.8, -23.75], b: [-61.27, 15.61], els: 'w:1.6:1.6 cb:5.0:2.2:0.4 w:9.93:5.14:p w:15.0:2.74:p w:20.1:5.12:p '
       + 'w:25.1:2.72:p w:30.2:5.14:p cb:35.05:2.2:0.4 w:38.5:1.6 S:2.0:3.3 d:4.3:0.8 S:8.2:2.8 S:12.0:3.2 d:14.05:0.7 d:15.8:0.8 '
-      + 'g:18.75:1.5 g:21.5:1.4 d:24.35:0.9 d:25.9:1.0 S:28.05:3.3 S:32.0:2.8 d:35.8:0.8 S:37.9:3.0 aw:8.6:16.6 '
+      + 'g:18.75:1.5 g:21.5:1.4 d:24.35:0.9 d:25.9:1.0 S:28.1:3.2 S:32.0:2.8 d:35.8:0.8 S:37.9:3.0 aw:8.6:16.6 '
       + 'K:26.6:30.2:2.95:0.6 K:30.3:33.7:2.75:0.6 K:37.2:39.4:2.9:0.6'},
     /** w02-185 (recording_2025-07-14_12-49-24_01683): the Churchill-laan end of Maasstraat 21-23, a shop window, a framed sign
      * field, the brick balcony box under the middle column. */
@@ -165,7 +166,8 @@ function makeFront(L: Layout, src: Shell): Made {
     else if (k === 'g') wins.push({s, w: q[1], y: G, o: WIN({cols: q[2] || (q[1] < 1 ? 1 : q[1] < 1.7 ? 2 : 3), bars: [(G[1] - G[0]) * 0.74]})});
     else if (k === 'd') wins.push({s, w: q[1], y: DOOR, o: doorO()});
     else if (k === 'dd') { const p = 0.3, h = (q[1] - p) / 2; wins.push({s, w: q[1], y: DOOR, o: doorO([h, h + p])}); panels.push([s, q[1], DOOR]); }
-    else if (k === 'S') wins.push({s, w: q[1], y: SHOP, o: {depth: 0.25, edge: 0.09, bar: 0.07, frame: C.dark, cols: Math.max(1, Math.round(q[1] / 1.4)), bars: [1.85]}});
+    // a shop window: an open retail bay (live retail, 2D sweep 2026-12-17)
+    else if (k === 'S') wins.push(retailBay(s, q[1], SHOP));
     else if (k === 'fp') wins.push({s, w: q[1], y: [q[2], q[3]], o: {depth: 0.06, edge: 0.08, frame: C.frame, back: C.brick}});
     else if (k === 'aw') dress.push((b, F) => fabricAwning(b, F, s, q[1] - s, 2.95, 1.4, 0.55, C.awning, C.dark));
     else if (k === 'K') dress.push((b, F) => slab(b, F.f, (s + q[1]) / 2, q[2] - 0.18, q[1] - s, 0.18, q[3] ?? 0.6, C.canopy));

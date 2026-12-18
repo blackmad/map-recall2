@@ -60,14 +60,20 @@ const segDist = (p: P2, a: number[], b: number[]) => {
 
 /** A model's `<id>-footprints.json`: several panden carry `nativeRings`; a single-pand model may carry only `nativeRing`, or
  *  (a landmark footprint, kinkerstraat-89) `rings`: its one pand's outer ring and any courtyard holes, in the native frame. */
-export type Footprints = {bagId: string; extraBagIds?: string[]; nativeRings?: number[][][]; nativeRing?: number[][]; rings?: number[][][]; attributes?: Record<string, unknown>};
+export type Footprints = {bagId?: string; extraBagIds?: string[]; nativeRings?: number[][][]; nativeRing?: number[][]; rings?: number[][][]; attributes?: Record<string, unknown>;
+  /** A bespoke footprint (raadhuisstraat-galerij): its pand ids and each pand's native ring by id. */
+  pands?: string[]; pandNative?: Record<string, number[][]>};
 
 /** The footprint rings in pand order (`nativeRings`, else the single pand's `nativeRing`, else the outer of its `rings`). */
 export const footprintRings = (fp: Footprints): number[][][] =>
+  fp.pandNative && fp.pands ? fp.pands.map(id => fp.pandNative![id] ?? []) :
   fp.nativeRings ?? (fp.nativeRing ? [fp.nativeRing] : !fp.extraBagIds?.length && fp.rings?.length ? [fp.rings[0]] : []);
 
-/** The pand ids in `nativeRings` order: [bagId, ...extraBagIds] (checked against the attributes' order when present). */
+/** The pand ids in `nativeRings` order: [bagId, ...extraBagIds] (checked against the attributes' order when present); a
+ *  bespoke footprint's `pands`. */
 export function pandOrder(fp: Footprints): string[] {
+  if (fp.pandNative && fp.pands) return fp.pands;
+  if (!fp.bagId) throw new Error('footprints: no bagId (and no pands/pandNative)');
   const ids = [fp.bagId, ...(fp.extraBagIds ?? [])];
   const rings = footprintRings(fp);
   if (ids.length !== rings.length) throw new Error(`footprints: ${ids.length} pand ids for ${rings.length} rings`);
@@ -104,7 +110,7 @@ export function leftToRight(a: [number, number], b: [number, number], n: [number
 
 /**
  * Joins the parts of one bay that a wall piece's end split (hand-block-kit cuts a `retailBay` across the end, part by part):
- * consecutive parts of one pand and one front whose ends meet within 15 cm (3DBAG pieces can leave 11 cm between them) and whose normals agree within 3 degrees become
+ * parts of one pand and one front (in sort order, not necessarily adjacent in it) whose ends meet within 15 cm (3DBAG pieces can leave 11 cm between them) and whose normals agree within 3 degrees become
  * one bay from the first part's `a` to the last part's `b`, at the shallowest part's depth. A part under `SLIVER_M` long
  * that meets its neighbour so joins it whatever pand it falls in, taking the longer side's pand: a bay whose end crosses a
  * party wall by a few centimetres is not a second bay (Kinkerstraat 265-313: an 8 cm part behind 285-291).
@@ -113,12 +119,17 @@ export const SLIVER_M = 0.5;
 export function joinBayParts(bays: (CutRetailBay & {pandId: string})[]): (CutRetailBay & {pandId: string})[] {
   const out: (CutRetailBay & {pandId: string})[] = [];
   const len = (p: {a: P2; b: P2}) => Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]);
+  const meets = (prev: CutRetailBay & {pandId: string}, bay: CutRetailBay & {pandId: string}) =>
+    (prev.pandId === bay.pandId || Math.min(len(prev), len(bay)) < SLIVER_M) && prev.front === bay.front && prev.y0 === bay.y0 && prev.y1 === bay.y1
+      && Math.hypot(prev.b[0] - bay.a[0], prev.b[1] - bay.a[1]) < 0.15 && prev.n[0] * bay.n[0] + prev.n[1] * bay.n[1] > Math.cos(3 * Math.PI / 180);
   for (const bay of bays) {
-    const prev = out[out.length - 1];
-    if (prev && (prev.pandId === bay.pandId || Math.min(len(prev), len(bay)) < SLIVER_M) && prev.front === bay.front && prev.y0 === bay.y0 && prev.y1 === bay.y1
-      && Math.hypot(prev.b[0] - bay.a[0], prev.b[1] - bay.a[1]) < 0.15 && prev.n[0] * bay.n[0] + prev.n[1] * bay.n[1] > Math.cos(3 * Math.PI / 180)) {
+    // the part it continues is usually the last one; a builder whose houses share one front tag, each in its own s
+    // (kromme-waal-9-38), interleaves other houses' parts between them, so look back over every part kept so far
+    const j = out.findLastIndex(prev => meets(prev, bay));
+    if (j >= 0) {
+      const prev = out[j];
       const pandId = len(bay) > len(prev) ? bay.pandId : prev.pandId;
-      out[out.length - 1] = {...prev, pandId, b: bay.b, s: [prev.s[0], bay.s[1]], depthM: Math.min(prev.depthM, bay.depthM), askedDepthM: Math.min(prev.askedDepthM, bay.askedDepthM)};
+      out[j] = {...prev, pandId, b: bay.b, s: [prev.s[0], bay.s[1]], depthM: Math.min(prev.depthM, bay.depthM), askedDepthM: Math.min(prev.askedDepthM, bay.askedDepthM)};
     } else out.push(bay);
   }
   return out;

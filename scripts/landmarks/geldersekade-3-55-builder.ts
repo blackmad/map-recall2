@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {ringSlab, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {buildHandBlock, drawHoistBeam, longBand, squareFrontTops, type FrontTop, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, retailBay, longBand, squareFrontTops, type FrontTop, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import type {BellCrestSpec} from './shell-gable-fit';
 import {neckGable, type NeckGableSpec} from './neck-gable';
@@ -55,6 +55,9 @@ const {SASH, DOOR, SHOP} = windowKinds(C.frame, C.dark);
 const FD = {frame: C.frame, dark: C.dark};
 const at = (s: number, w: number, y: [number, number], o: Win['o'], more: Partial<Win> = {}): Win => ({s, w, y, o, ...more});
 const st = (L: Line) => ({a: L.A, n: L.N});
+/** An open retail bay from s0 to s1 along the front (live retail, 2D sweep 2026-12-17): one void per shop, its panes and
+ *  the piers between them gone; the pui band, cornice and house doors stay. */
+const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 
 export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   const raw0 = source as unknown as Src;
@@ -118,7 +121,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   // ---- 3: the bell over three bays ------------------------------------------------------------------------------------------
   const f3 = front('w01-287', L.g3, [[5.3, C.white], [99, C.charcoal]], [
     ...cells([0.85, 2.83, 4.8], 1.15, [pair(5.8, 8.0), pair(8.55, 10.3)], SASH(2, 3)),
-    ...[0.9, 2.83, 4.75].map(s => at(s, 1.5, [0.6, 4.4], SHOP(1, [2.6]))),
+    bay(0.15, 5.5, 4.4), // BEST: the three lights one shop
   ], (t, F) => {
     cornice(t, F, 4.95, 5.15, 0.15, 0.25, C.white);
     crest(t, F, {axis: 2.83, half: 2.6, neckHalf: 0.9, footY: 11.0, shoulderY: 12.6, neckTopY: 13.0, headRise: 0.8}, C.charcoal);
@@ -133,7 +136,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   const f5 = front('w01-287', L.g5, [[4.6, C.white], [99, C.slatePaint]], [
     ...cells([1.17, 2.97, 4.67, 6.37], 1.25, [pair(4.8, 7.1), pair(7.8, 9.7), pair(10.4, 12.4)], SASH(2, 3)),
     ...cells([1.17, 2.97, 4.67, 6.37], 1.25, [pair(13.2, 14.6)], SASH(2, 2)),
-    at(1.9, 2.8, [0.4, 3.4], SHOP(3)), at(3.9, 1.0, [0.1, 3.4], DOOR(2.6)), at(5.3, 1.6, [0.4, 3.4], SHOP(2)), at(6.75, 0.9, [0.1, 3.4], DOOR(2.6)),
+    bay(0.5, 6.1, 3.4), at(6.75, 0.9, [0.1, 3.4], DOOR(2.6)), // No Nonsense: both lights and the shop door one bay; the house door kept
   ], (t, F) => {
     cornice(t, F, 4.0, 4.4, 0.2, 0.3, C.white);
     longBand(t, F, 0, F.len, 15.1, 15.4, 0.06, C.white);
@@ -204,7 +207,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   const f17 = front('w04-286', L.g17, [[4.2, C.charcoal], [4.6, C.white], [99, C.b17]], [
     ...cells([1.1, 4.4], 0.95, [pair(5.5, 7.7)], SASH(2, 3), 0.3), at(2.75, 1.3, [5.5, 7.7], SASH(2, 3), {head: {spring: 7.4, segmental: true}}),
     ...cells([1.1, 4.4], 0.95, [pair(8.9, 11.0), pair(12.3, 14.3)], SASH(2, 3)), ...cells([2.75], 1.3, [pair(8.9, 11.0), pair(12.3, 14.3)], SASH(2, 3)),
-    at(1.1, 0.9, [0.1, 3.2], DOOR(2.5)), at(3.8, 2.6, [0.4, 3.8], SHOP(3)),
+    at(1.1, 0.9, [0.1, 3.2], DOOR(2.5)), bay(2.5, 5.1, 3.8),
   ], (t, F) => {
     cornice(t, F, 4.6, 4.8, 0.2, 0.25, C.white);
     neck(t, F, {axis: 2.75, neckHalf: 0.95, shoulderY: 15.6, clawTopY: 16.6, corniceY: 18.2, corniceH: 0.25, corniceHalf: 1.25, apexY: 19.6}, C.b17);
@@ -227,7 +230,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   const f23 = front('w03-206', L.g23, [[4.0, C.white], [99, C.charcoal]], [
     ...cells([1.02, 3.17], 1.3, [pair(4.6, 6.9), pair(7.3, 9.2)], SASH(2, 3)),
     ...tripled(2.08, 0.8, 1.4, [9.8, 11.4]),
-    at(1.2, 1.7, [0.5, 3.6], SHOP(2)), at(3.1, 1.3, [0.1, 3.6], DOOR(2.7)),
+    bay(0.35, 2.05, 3.6), at(3.1, 1.3, [0.1, 3.6], DOOR(2.7)),
   ], (t, F) => {
     cornice(t, F, 3.75, 4.0, 0.15, 0.2, C.white);
     neck(t, F, {axis: 2.08, neckHalf: 0.95, shoulderY: 12.2, clawTopY: 14.0, corniceY: 14.8, corniceH: 0.2, corniceHalf: 1.15, apexY: 15.4, crown: 'segment'}, C.charcoal);
@@ -239,7 +242,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   const f27 = front('w03-206', L.g27, [[4.2, C.puiDark], [99, C.charcoal]], [
     ...cells([1.12, 3.12], 1.3, [pair(4.9, 6.9), pair(7.3, 9.2)], SASH(2, 3)),
     at(2.12, 1.4, [9.7, 11.4], SASH(2, 3)),
-    at(1.0, 1.0, [0.1, 3.4], DOOR(2.7)), at(3.0, 1.8, [0.4, 3.6], SHOP(2)),
+    at(1.0, 1.0, [0.1, 3.4], DOOR(2.7)), bay(2.1, 3.9, 3.6),
   ], (t, F) => {
     crest(t, F, {axis: 2.12, half: 2.12, neckHalf: 0.7, footY: 12.1, shoulderY: 14.3, neckTopY: 14.5, headRise: 0.55}, C.charcoal);
     faceWindow(t, F, 2.12, 12.15, 0.75, 0.9, 0.05, FD);
@@ -263,7 +266,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   // ---- 39: two storeys under a white cornice and balustrade, the wooden shop front ----------------------------------------------
   const f39 = front('w01-287', L.g39, [[5.0, C.wood], [99, C.grey]], [
     ...cells([1.25, 2.95], 1.1, [pair(5.5, 7.4), pair(8.0, 9.7)], SASH(2, 3)),
-    at(2.1, 3.6, [0.4, 3.9], SHOP(4)),
+    at(2.1, 3.6, [0.4, 3.9], SHOP(4)), // the register's wooden shop front (rm 1138) stays glazed: aperture candidate
   ], (t, F) => {
     cornice(t, F, 10.9, 11.2, 0.2, 0.35, C.white);
     longBand(t, F, 0, F.len, 11.4, 11.9, 0.06, C.white);
@@ -274,7 +277,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   const f41 = front('w01-287', L.g41, [[3.8, C.white], [99, C.brown]], [
     ...cells([0.98, 4.0], 1.0, [pair(4.4, 6.2), pair(7.0, 8.8), pair(9.4, 11.2)], SASH(2, 3)),
     ...cells([2.49], 1.3, [pair(4.4, 6.2), pair(7.0, 8.8), pair(9.4, 11.2)], SASH(2, 3)),
-    at(0.9, 1.4, [0.5, 3.3], SHOP(2)), at(2.4, 1.2, [0.5, 3.3], SHOP(2)), at(4.0, 1.0, [0.1, 3.3], DOOR(2.6)),
+    bay(0.2, 3.0, 3.3), at(4.0, 1.0, [0.1, 3.3], DOOR(2.6)),
   ], (t, F) => {
     cornice(t, F, 3.55, 3.8, 0.15, 0.2, C.white);
     neck(t, F, {axis: 2.49, neckHalf: 1.1, shoulderY: 12.0, clawTopY: 12.9, corniceY: 14.0, corniceH: 0.2, corniceHalf: 1.3, apexY: 14.6, crown: 'segment'}, C.brown);
@@ -285,7 +288,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   // ---- 43: the white cornice on consoles ------------------------------------------------------------------------------------------
   const f43 = front('w01-287', L.g43, [[4.0, C.white], [99, C.brown]], [
     ...cells([1.1, 2.9, 4.65], 1.2, [pair(4.7, 6.5), pair(7.0, 8.8), pair(9.6, 10.9), pair(11.9, 13.4)], SASH(2, 3)),
-    at(0.8, 0.9, [0.1, 3.4], DOOR(2.7)), at(2.9, 1.9, [0.5, 3.6], SHOP(2)), at(4.95, 0.9, [0.1, 3.4], DOOR(2.7)),
+    at(0.8, 0.9, [0.1, 3.4], DOOR(2.7)), bay(1.95, 3.85, 3.6), at(4.95, 0.9, [0.1, 3.4], DOOR(2.7)),
   ], (t, F) => {
     cornice(t, F, 3.75, 4.0, 0.15, 0.2, C.white);
     longBand(t, F, 0, F.len, 14.0, 15.1, 0.06, C.white);

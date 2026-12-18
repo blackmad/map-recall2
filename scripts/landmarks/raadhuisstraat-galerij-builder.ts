@@ -6,6 +6,7 @@ import {archBand, archSlab, ledgeStrip, poly, put, segBand, setSink, slab, lette
 import {roofPrism} from './roof-prism-kit';
 import {sweepProfile, type ProfilePoint} from '../../src/canalRecall/landmarks/curvedFront';
 import {CUT_CORNER, front} from './raadhuisstraat-galerij-curve';
+import {declareRetailBay, RETAIL_BAY_DEPTH_M} from './hand-block-kit';
 import source from './raadhuisstraat-galerij-footprints.json' with {type: 'json'};
 
 /**
@@ -35,7 +36,7 @@ import source from './raadhuisstraat-galerij-footprints.json' with {type: 'json'
  * The street front is one smooth curve (src/canalRecall/landmarks/curvedFront.ts) through the BAG chord junctions; every
  * horizontal member along it (cornices, the gallery deck, rails and glass roof, the mansard) is swept along the curve.
  */
-type C = 'brick' | 'red' | 'stone' | 'white' | 'frame' | 'glass' | 'dark' | 'slate' | 'green' | 'canopyGlass' | 'bronze' | 'gold' | 'concrete';
+type C = 'brick' | 'red' | 'stone' | 'white' | 'frame' | 'glass' | 'dark' | 'slate' | 'green' | 'canopyGlass' | 'bronze' | 'gold' | 'concrete' | 'voidLining';
 type XZ = [number, number];
 const SRC = source as unknown as {
   nativeRing: XZ[]; pandNative: Record<string, XZ[]>; roofs: Record<string, number[][][]>;
@@ -71,6 +72,33 @@ const KINDS: Kind[] = ['corner55', 'serre', 'L', 'B', 'G', 'L', 'G', 'B', 'L', '
 const GAL0 = CH[1], GAL1 = CH[18];        // the gallery runs from the 53/55 party wall to the 21 gable bay
 const PIERS = [...CH.slice(1, 18), (CH[17] + CH[18]) / 2 + 0.6, CH[18]].filter((s, i, a) => i === 0 || s - a[i - 1] > 1);
 
+/**
+ * Open retail bays (live retail plan 2026-12-17, 2D sweep): every house's shopfront becomes one lined void the live shop
+ * layer fills, one per house between its party-wall strips (0.35 m each side, as the bronze fronts stood), from a stone
+ * threshold at 0.1 m to a bronze lintel under the entresol. The gallery (piers, iron arches, glass roof, deck), the centre
+ * gate and the end walls are kept; the bronze three-light fronts, their doors and stall risers go (the tenant's front is
+ * drawn live). The gate bay's front stands in the house wall behind the arch, inside its dark surround. Corner 55 keeps
+ * its stone surround and door, corner 21 its stone ground floor and cut-corner pier.
+ */
+type GalBay = {s0: number; s1: number; y0: number; y1: number; depth: number};
+const BAY_Y0 = 0.1, BAY_Y1 = SHOP_TOP - 0.2;
+/** The bay of the house whose shopfront starts at s (GAL_BAYS). */
+const bayAt = (s: number) => GAL_BAYS.reduce((b, g) => (Math.abs(g.s0 - s) < Math.abs(b.s0 - s) ? g : b), GAL_BAYS[0]);
+const GAL_BAYS: GalBay[] = (() => {
+  const out: GalBay[] = [];
+  // corner 55 (Balmain): the shop light in its stone surround, right of the door (t 0.6, 3.9 m wide); 2.5 m deep at the tower
+  const c55 = (CH[0] + CH[1]) / 2 + 0.6;
+  out.push({s0: c55 - 1.95, s1: c55 + 1.95, y0: BAY_Y0, y1: 3.85, depth: 2.5});
+  for (let k = 1; k < 18; k++) {
+    // the gate (nr 35-37): the front in the house wall behind the arch, inside a 0.3 m dark surround
+    if (k === 9) { const sm = (CH[9] + CH[10]) / 2, h = (CH[10] - CH[9] - 2.2) / 2; out.push({s0: sm - h, s1: sm + h, y0: BAY_Y0, y1: SHOP_TOP - 0.4, depth: RETAIL_BAY_DEPTH_M}); continue; }
+    out.push({s0: CH[k] + 0.35, s1: CH[k + 1] - 0.35, y0: BAY_Y0, y1: BAY_Y1, depth: RETAIL_BAY_DEPTH_M});
+  }
+  // corner 21 (Il Panorama): the bronze front's width in its stone ground floor
+  const c21 = (CH[18] + CH[19]) / 2, h21 = (CH[19] - CH[18] - 1.3) / 2;
+  out.push({s0: c21 - h21, s1: c21 + h21, y0: BAY_Y0, y1: 3.85, depth: 2.5});
+  return out;
+})();
 /** Frame on the curve at s, `o` out from the BAG line (church-kit convention: tangent = viewer's right). */
 const fr = (s: number, o = 0): Frame => { const a = F.at(s); return frame([a.p[0] + a.n[0] * o, a.p[1] + a.n[1] * o], a.n); };
 
@@ -101,6 +129,10 @@ class Mesh {
 function sweep(m: Mesh, c: C, s0: number, s1: number, prof: ProfilePoint[], o: {closed?: boolean; caps?: boolean; step?: number} = {}) {
   if (s1 - s0 < 1e-3) return;
   m.push(c, sweepProfile(F, s0, s1, prof, {maxStep: o.step ?? SEG, closed: o.closed ?? true, caps: o.caps ?? true}));
+}
+/** A trim block swept along the curve from s0 to s1, from the wall plane `out` metres proud, y0 to y1 (not sunk). */
+function trim(m: Mesh, c: C, s0: number, s1: number, y0: number, y1: number, out: number) {
+  sweep(m, c, s0, s1, [[0, y0], [out, y0], [out, y1], [0, y1]]);
 }
 /** Vertical ribbon on the curve at offset o from y0 to top(s), facing out (or in with `inward`). */
 function ribbon(m: Mesh, c: C, s0: number, s1: number, o: number, y0: number, top: (s: number) => number, breaks: number[] = [], inward = false) {
@@ -265,9 +297,39 @@ function massing(b: BuildingTools, m: Mesh) {
   // mansard behind the attic: slate slope from the attic foot back to the flat roof, swept along the curve
   sweep(m, 'slate', 0, END, [[MANS.o0, MANS.y0], [MANS.o1, MANS.y0], [MANS.o1, TOP], [MANS.o0 - 0.02, MANS.y0 + 0.02]], {closed: true});
   // the front wall itself, the BAG line, from the foot to the belt; attic walls per house type follow
-  ribbon(m, 'brick', 0, END, 0, BASE, () => BELT + 0.3, J);
+  // (open around each retail bay: the wall stands under its sill and over its lintel)
+  let at = 0;
+  for (const g of GAL_BAYS) {
+    ribbon(m, 'brick', at, g.s0, 0, BASE, () => BELT + 0.3, J);
+    ribbon(m, 'brick', g.s0, g.s1, 0, BASE, () => g.y0);
+    ribbon(m, 'brick', g.s0, g.s1, 0, g.y1, () => BELT + 0.3);
+    at = g.s1;
+  }
+  ribbon(m, 'brick', at, END, 0, BASE, () => BELT + 0.3, J);
+  for (const g of GAL_BAYS) bayVoid(m, g);
   // the strip between the front wall and the mansard foot is closed by the attic walls; under the belt, a floor-to-mansard filler
   sweep(m, 'brick', 0, END, [[0, BELT + 0.3], [MANS.o0, BELT + 0.3], [MANS.o0, MANS.y0], [0, MANS.y0]], {closed: true});
+}
+
+/** A retail bay's lined void behind the curved wall (back, floor, ceiling, ends in `voidLining`), declared for the sidecar. */
+function bayVoid(m: Mesh, g: GalBay) {
+  const {s0, s1, y0, y1, depth: d} = g;
+  const P = (a: {p: XZ; n: XZ}, o: number, y: number) => [a.p[0] + a.n[0] * o, y, a.p[1] + a.n[1] * o];
+  ribbon(m, 'voidLining', s0, s1, -d, y0, () => y1);
+  const st = F.stations(s0, s1, SEG);
+  for (let i = 0; i + 1 < st.length; i++) {
+    const a = F.at(st[i]), c = F.at(st[i + 1]);
+    m.quad('voidLining', P(a, 0, y0), P(c, 0, y0), P(c, -d, y0), P(a, -d, y0), [0, 1, 0]);
+    m.quad('voidLining', P(a, 0, y1), P(c, 0, y1), P(c, -d, y1), P(a, -d, y1), [0, -1, 0]);
+  }
+  for (const [s, sg] of [[s0, 1], [s1, -1]] as const) {
+    const a = F.at(s);
+    m.quad('voidLining', P(a, 0, y0), P(a, -d, y0), P(a, -d, y1), P(a, 0, y1), [a.t[0] * sg, 0, a.t[1] * sg]);
+  }
+  const A = F.at(s0), B = F.at(s1), N = F.at((s0 + s1) / 2).n;
+  // viewer's left to right facing the wall from the street is decreasing s here (the curve runs tower -> Herengracht with
+  // the street on its left in x east / z south)
+  declareRetailBay({front: 'raadhuisstraat', s: [s0, s1], a: B.p, b: A.p, n: N, y0, y1, depthM: d, askedDepthM: d, wallCol: 'bronze'});
 }
 
 // ---- gallery ------------------------------------------------------------------------------------------------------------
@@ -320,19 +382,13 @@ function gallery(b: BuildingTools, m: Mesh) {
   for (let k = 1; k < 18; k++) {
     const s0 = CH[k], s1 = CH[k + 1];
     if (k === 9) continue;
-    const sm = (s0 + s1) / 2, W = s1 - s0 - 0.7, f = fr(sm);
-    slab(b, f, 0, BASE, W + 0.1, 0.9 - BASE, 0.2, 'stone');
-    // bronze frame and three lights, each light with its own frame piece on its own chord (one straight 5 m frame on the curve
-    // drifts 6 cm against the lights at its ends); the low-s end piece frames the door
-    const gl = (W - 1.5) / 3, g0 = sm + 0.3 - (W - 1.5) / 2, g1 = g0 + 3 * gl;
-    slab(b, fr((sm - W / 2 + g0) / 2), 0, 0.4, g0 - (sm - W / 2), SHOP_TOP - 0.4, 0.08, 'bronze');
-    slab(b, fr((g1 + sm + W / 2) / 2), 0, 0.4, sm + W / 2 - g1, SHOP_TOP - 0.4, 0.08, 'bronze');
-    for (let i = 0; i < 3; i++) {
-      const fi = fr(g0 + gl * (i + 0.5));
-      slab(b, fi, 0, 0.4, gl, SHOP_TOP - 0.4, 0.08, 'bronze');
-      slab(b, fi, 0, 0.95, gl - 0.1, SHOP_TOP - 1.35, 0.13, 'glass');
-    }
-    slab(b, fr(sm - W / 2 + 0.55), 0, 0.9, 0.9, 2.0, 0.14, 'dark'); // the door over the stone step, on the end frame piece's chord
+    const sm = (s0 + s1) / 2, W = s1 - s0 - 0.7;
+    // the house's shopfront is an open retail bay (GAL_BAYS): a stone threshold under it and the bronze lintel over it,
+    // each in pieces on its own chord of the curve (one straight 5 m piece drifts 6 cm off the wall at its ends)
+    // swept along the curve and not sunk behind the wall (a sunk back would lie on the lining's floor and ceiling)
+    const g = bayAt(sm - W / 2);
+    trim(m, 'stone', g.s0 - 0.05, g.s1 + 0.05, BASE, g.y0, 0.2);
+    trim(m, 'bronze', g.s0, g.s1, g.y1, SHOP_TOP, 0.08);
     const away = k === 8 ? -0.3 : k === 10 ? 0.3 : 0; // nudged off the gate's walls (they cut the wall plane beside them)
     for (const t0 of [-W / 3, 0, W / 3]) { const t = t0 + away; slab(b, fr(sm + t), 0, ENT[0], W / 3.6, ENT[1] - ENT[0], 0.08, 'frame'); slab(b, fr(sm + t), 0, ENT[0] + 0.06, W / 3.6 - 0.14, ENT[1] - ENT[0] - 0.12, 0.13, 'glass'); }
   }
@@ -379,9 +435,13 @@ function centreGate(b: BuildingTools, m: Mesh) {
     slab(b, f, 0, BASE, GAL_OUT - 0.35, 8.75 - BASE, 0.4, 'stone', -0.4);
   }
   // the shopfront under the gate, in the house wall behind the arch (strip c09: glazed front with a dark frame)
-  slab(b, fr(sm), 0, BASE, W - 1.6, SHOP_TOP - BASE, 0.15, 'dark');
-  slab(b, fr(sm), 0, 0.35, W - 2.2, SHOP_TOP - 0.65, 0.06, 'glass', 0.15);
-  ledgeStrip(b, fr(sm), 0, 3.2, W - 2.2, 0.08, 0.08, 'frame', 0.21);
+  // (an open retail bay, GAL_BAYS: the dark surround stays, 0.3 m each side and over the head, and the step under it; drawn
+  // in the gallery's near-black iron green, as `dark` is glazing to the openings checks and a frame round a void is not)
+  const g = bayAt(sm - (W - 2.2) / 2);
+  trim(m, 'green', g.s0 - 0.3, g.s0, g.y0, SHOP_TOP, 0.15);
+  trim(m, 'green', g.s1, g.s1 + 0.3, g.y0, SHOP_TOP, 0.15);
+  trim(m, 'green', g.s0, g.s1, g.y1, SHOP_TOP, 0.15);
+  trim(m, 'green', g.s0 - 0.3, g.s1 + 0.3, BASE, g.y0, 0.15);
   sweep(m, 'stone', s0 + 0.05, s1 - 0.05, [[0, 8.45], [GAL_OUT + 0.05, 8.45], [GAL_OUT + 0.05, 8.8], [0, 8.8]]);
   // balcony balustrade on the gate
   sweep(m, 'stone', s0 + 0.3, s1 - 0.3, [[GAL_OUT - 0.25, 9.75], [GAL_OUT + 0.02, 9.75], [GAL_OUT + 0.02, 9.95], [GAL_OUT - 0.25, 9.95]]);
@@ -549,8 +609,15 @@ function houses(b: BuildingTools, m: Mesh) {
 function corner55(b: BuildingTools, m: Mesh, s0: number, s1: number) {
   const sm = (s0 + s1) / 2, f = fr(sm);
   // ground: shopfront in a stone surround; entresol: wide segmental window; storeys: two windows each
-  slab(b, f, 0, BASE, s1 - s0 - 1.0, 0.9 - BASE, 0.2, 'stone');
-  slab(b, f, 0.6, 0.4, 4.2, 3.6, 0.08, 'bronze'); slab(b, f, 0.6, 0.95, 3.9, 2.9, 0.13, 'glass');
+  // the shop light is an open retail bay (GAL_BAYS): the stone plinth stays left of it under the door, a threshold under it,
+  // and the surround's bronze head over it
+  const pl = (s1 - s0 - 1.0) / 2, g = bayAt(sm + 0.6 - 1.95); // the plinth's half width (centred on the chord)
+  trim(m, 'stone', sm - pl, g.s0, BASE, 0.9, 0.2);
+  trim(m, 'stone', g.s1, sm + pl, BASE, 0.9, 0.2);
+  trim(m, 'stone', g.s0, g.s1, BASE, g.y0, 0.2);
+  trim(m, 'bronze', g.s0 - 0.15, g.s1 + 0.15, g.y1, g.y1 + 0.15, 0.08);
+  trim(m, 'bronze', g.s0 - 0.15, g.s0, 0.9, g.y1, 0.08);
+  trim(m, 'bronze', g.s1, g.s1 + 0.15, 0.9, g.y1, 0.08);
   slab(b, f, -2.4, 0.4, 1.0, 2.6, 0.12, 'dark');
   segBand(b, f, 0, 7.6, 4.8, 0.6, 0.28, 0.12, 'red');
   slab(b, f, 0, 5.3, 4.4, 2.3, 0.08, 'frame'); slab(b, f, 0, 5.4, 4.2, 2.1, 0.13, 'glass');
@@ -600,8 +667,14 @@ function tower(b: BuildingTools, m: Mesh) {
 function corner21(b: BuildingTools, m: Mesh, s0: number, s1: number) {
   const sm = (s0 + s1) / 2, f = fr(sm);
   // no gallery: stone ground floor with the shop, the big arched entresol window, one window over it, then the oriel
-  slab(b, f, 0, BASE, s1 - s0 - 0.4, 1.0 - BASE, 0.2, 'stone');
-  slab(b, f, 0, 0.5, s1 - s0 - 0.9, 3.5, 0.08, 'bronze'); slab(b, f, 0, 1.05, s1 - s0 - 1.3, 2.8, 0.13, 'glass');
+  // the shop is an open retail bay (GAL_BAYS): the stone ground floor stays either side of it, the bronze frame round its head
+  const g = bayAt(sm - (s1 - s0 - 1.3) / 2);
+  trim(m, 'stone', s0 + 0.2, g.s0, BASE, 1.0, 0.2);
+  trim(m, 'stone', g.s1, s1 - 0.2, BASE, 1.0, 0.2);
+  trim(m, 'stone', g.s0, g.s1, BASE, g.y0, 0.2);
+  trim(m, 'bronze', g.s0 - 0.2, g.s1 + 0.2, g.y1, 4.0, 0.08);
+  trim(m, 'bronze', g.s0 - 0.2, g.s0, 1.0, g.y1, 0.08);
+  trim(m, 'bronze', g.s1, g.s1 + 0.2, 1.0, g.y1, 0.08);
   archSlab(b, f, 0, 4.6, 2.6, 2.4, 0.08, 'frame', 0, 8); archSlab(b, f, 0, 4.66, 2.45, 2.3, 0.13, 'glass', 0, 8);
   archBand(b, f, 0, 4.6, 3.1, 2.65, 0.25, 0.1, 'red', 0, 8);
   window(b, sm, 9.4, 10.9, 0.95, {head: 'round'});
