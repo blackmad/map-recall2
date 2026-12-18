@@ -274,6 +274,9 @@
     "freeRide.badge": "Free ride",
     "freeRide.exit": "Exit",
     "freeRide.exitLabel": "Leave free ride and go back to setup",
+    "freeRide.wayCyclePath": "Cycle path",
+    "freeRide.wayFootbridge": "Footbridge",
+    "freeRide.wayPath": "Path",
     "freeRide.tallyNone": "Tap a marker or a building",
     "freeRide.tallyOne": "1 place opened",
     "freeRide.tallyMany": "{count} places opened",
@@ -1085,6 +1088,9 @@
     "freeRide.badge": "Vrij rijden",
     "freeRide.exit": "Stoppen",
     "freeRide.exitLabel": "Stop met vrij rijden en ga terug naar het startscherm",
+    "freeRide.wayCyclePath": "Fietspad",
+    "freeRide.wayFootbridge": "Voetbrug",
+    "freeRide.wayPath": "Pad",
     "freeRide.tallyNone": "Tik op een markering of een gebouw",
     "freeRide.tallyOne": "1 plek geopend",
     "freeRide.tallyMany": "{count} plekken geopend",
@@ -9196,7 +9202,8 @@
   function normalizeName(text) {
     return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’'`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   }
-  var KIND_ORDER = { area: 0, landmark: 1, business: 2 };
+  var KIND_ORDER = { area: 0, landmark: 1, street: 2, water: 2, art: 3, business: 4 };
+  var MULTI_SITE = /* @__PURE__ */ new Set(["business", "street", "water", "art"]);
   var SAME_SPOT_M = 50;
   function metersApart(a, b) {
     const dLat = (a.lat - b.lat) * 111320;
@@ -9212,19 +9219,20 @@
       const norm2 = normalizeName(place.name);
       if (!norm2) continue;
       const key = `${place.kind}:${norm2}`;
-      if (place.kind === "business") {
-        if (seen.has(`landmark:${norm2}`)) continue;
-        const existing = businessesByName.get(norm2);
+      const aliasWords = [...new Set((place.aliases ?? []).flatMap((alias) => normalizeName(alias).split(" ")).filter(Boolean))];
+      if (MULTI_SITE.has(place.kind)) {
+        if (place.kind !== "street" && place.kind !== "water" && seen.has(`landmark:${norm2}`)) continue;
+        const existing = businessesByName.get(key);
         if (existing?.some((other) => metersApart(other, place) < SAME_SPOT_M)) continue;
-        const entry = { ...place, norm: norm2, words: norm2.split(" ") };
+        const entry = { ...place, norm: norm2, words: norm2.split(" "), aliasWords };
         if (existing) existing.push(entry);
-        else businessesByName.set(norm2, [entry]);
+        else businessesByName.set(key, [entry]);
         out.push(entry);
         continue;
       }
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push({ ...place, norm: norm2, words: norm2.split(" ") });
+      out.push({ ...place, norm: norm2, words: norm2.split(" "), aliasWords });
     }
     return { places: out };
   }
@@ -9233,6 +9241,7 @@
     if (place.norm.startsWith(token)) return 1;
     if (place.words.some((word) => word.startsWith(token))) return 2;
     if (token.length >= 3 && place.norm.includes(token)) return 3;
+    if (place.aliasWords.some((word) => word.startsWith(token))) return 4;
     return Infinity;
   }
   function searchPlaces(index2, query, limit = 8) {
@@ -9254,7 +9263,7 @@
       if (score !== Infinity) scored.push({ place, score });
     }
     scored.sort((a, b) => a.score - b.score || KIND_ORDER[a.place.kind] - KIND_ORDER[b.place.kind] || a.place.name.length - b.place.name.length || a.place.name.localeCompare(b.place.name));
-    return scored.slice(0, limit).map(({ place: { norm: _n, words: _w, ...rest } }) => rest);
+    return scored.slice(0, limit).map(({ place: { norm: _n, words: _w, aliasWords: _a, ...rest } }) => rest);
   }
   function ringCentroid(ring) {
     if (!ring.length) return null;
@@ -9274,6 +9283,57 @@
     return { lat: cy / (3 * a), lng: cx / (3 * a) };
   }
   var AREA_KINDS = /* @__PURE__ */ new Set(["neighbourhood", "neighborhood", "quarter", "suburb", "district", "borough", "island"]);
+  var SAME_NAME_CLUSTER_M = 1200;
+  function namedLinePlaces(lines, kind) {
+    const byName = /* @__PURE__ */ new Map();
+    for (const line of lines) {
+      const name = line.name?.trim();
+      if (!name) continue;
+      const lines2 = line.paths ?? (line.path ? [line.path] : []);
+      for (const path of lines2.length ? lines2 : line.center ? [[line.center]] : []) {
+        if (!path.length) continue;
+        let length = 0;
+        const legs = [];
+        for (let i = 1; i < path.length; i++) {
+          const m = metersApart({ lat: path[i - 1][0], lng: path[i - 1][1] }, { lat: path[i][0], lng: path[i][1] });
+          legs.push(m);
+          length += m;
+        }
+        let mid = { lat: path[0][0], lng: path[0][1] };
+        for (let i = 0, walked = 0; i < legs.length; i++) {
+          if (walked + legs[i] >= length / 2) {
+            const t2 = legs[i] ? (length / 2 - walked) / legs[i] : 0;
+            mid = { lat: path[i][0] + (path[i + 1][0] - path[i][0]) * t2, lng: path[i][1] + (path[i + 1][1] - path[i][1]) * t2 };
+            break;
+          }
+          walked += legs[i];
+        }
+        const clusters = byName.get(name) ?? byName.set(name, []).get(name);
+        const home = clusters.find((c) => metersApart(c.at, mid) < SAME_NAME_CLUSTER_M);
+        if (!home) clusters.push({ name, at: mid, best: mid, bestM: length });
+        else if (length > home.bestM) {
+          home.best = mid;
+          home.bestM = length;
+        }
+      }
+    }
+    const out = [];
+    for (const [name, clusters] of byName) {
+      clusters.forEach((c, i) => out.push({
+        id: `${kind}:${normalizeName(name)}:${i}`,
+        name,
+        lat: c.best.lat,
+        lng: c.best.lng,
+        kind,
+        detail: kind === "water" ? "water" : "street"
+      }));
+    }
+    return out;
+  }
+  function namesAllowed(game2) {
+    if (game2.freeRide) return true;
+    return game2.state !== 4 && game2.state !== 6;
+  }
   function placesFromSources(input2) {
     const out = [];
     for (const b of input2.boundaries ?? []) {
@@ -9290,6 +9350,20 @@
       if (!name) continue;
       out.push({ id: `poi:${osmId}`, name, lat, lng, kind: "business", detail: [description, address].filter(Boolean).join(" \xB7 ") });
     }
+    for (const point of input2.art ?? []) {
+      if (!point.name || !Number.isFinite(point.lat) || !Number.isFinite(point.lng)) continue;
+      const by = [point.a, point.y].filter(Boolean).join(", ");
+      out.push({
+        id: `art:${point.id ?? `${point.lat},${point.lng}`}`,
+        name: point.name,
+        lat: point.lat,
+        lng: point.lng,
+        kind: "art",
+        detail: [point.k || "artwork", by].filter(Boolean).join(" \xB7 "),
+        aliases: [point.t, point.a].filter((x) => !!x)
+      });
+    }
+    out.push(...input2.streets ?? [], ...input2.water ?? []);
     return out;
   }
 
@@ -9306,7 +9380,7 @@
 .pj-name{font-weight:600}
 .pj-detail{font-size:13px;color:#6b6a63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pj-hint{margin:0;padding:8px 16px;font-size:12px;color:#6b6a63;border-top:1px solid #d4cfc3}`;
-  var KIND_LABEL = { area: "Area", landmark: "Landmark", business: "Place" };
+  var KIND_LABEL = { area: "Area", landmark: "Landmark", street: "Street", water: "Water", art: "Artwork", business: "Place" };
   var game = () => window.canalRecallGame;
   var dialog = null;
   var input;
@@ -9318,6 +9392,38 @@
   var indexKey = "";
   var boundaries = null;
   var boundariesLoading = null;
+  var water = null;
+  var waterLoading = null;
+  var streets = null;
+  var PPM = 3;
+  function streetPlaces(g) {
+    const l = g.osmLoader;
+    const segments = l?._roadSnapSegments;
+    if (!l || !segments?.length || !Number.isFinite(l._lastCenterLat) || !Number.isFinite(l._lastCenterLng)) return [];
+    if (streets?.from === segments) return streets.places;
+    const lat0 = l._lastCenterLat, lng0 = l._lastCenterLng, ox = l._lastOffsetX ?? 0, oy = l._lastOffsetY ?? 0;
+    const kLat = 111320 * PPM, kLng = 111320 * Math.cos(lat0 * Math.PI / 180) * PPM;
+    const lines = [];
+    for (const segment of segments) {
+      if (!segment.name || !segment.points?.length) continue;
+      lines.push({ name: segment.name, path: segment.points.map((p) => [lat0 - (p.y - oy) / kLat, lng0 + (p.x - ox) / kLng]) });
+    }
+    streets = { from: segments, places: namedLinePlaces(lines, "street") };
+    return streets.places;
+  }
+  function loadWater(g) {
+    if (water || waterLoading) return waterLoading ?? Promise.resolve();
+    const path = g._activeCity?.().extractPath;
+    if (!path) return Promise.resolve();
+    waterLoading = fetch(new URL(`${path}/water.json`, location.href)).then((r) => r.ok ? r.json() : []).then((rows) => {
+      water = Array.isArray(rows) ? namedLinePlaces(rows, "water") : [];
+    }).catch(() => {
+      water = [];
+    }).finally(() => {
+      waterLoading = null;
+    });
+    return waterLoading;
+  }
   function loadBoundaries(g) {
     if (boundaries || boundariesLoading) return boundariesLoading ?? Promise.resolve();
     const path = g._activeCity?.().extractPath;
@@ -9334,9 +9440,13 @@
   function currentIndex(g) {
     const landmarks = g.routePois ?? [];
     const businesses = g._clickPoiInfo?.rows ?? [];
-    const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}`;
+    const art = g._streetArt?.all?.() ?? [];
+    const names = namesAllowed(g);
+    const streetList = names ? streetPlaces(g) : [];
+    const waterList = names ? water ?? [] : [];
+    const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}:${art.length}:${streetList.length}:${waterList.length}`;
     if (!index || key !== indexKey) {
-      index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [] }));
+      index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [], art, streets: streetList, water: waterList }));
       indexKey = key;
     }
     return index;
@@ -9415,7 +9525,7 @@
     input = document.createElement("input");
     input.className = "pj-input";
     input.type = "text";
-    input.placeholder = "Jump to a place, shop or neighbourhood\u2026";
+    input.placeholder = "Jump to a place, street, shop or neighbourhood\u2026";
     input.autocomplete = "off";
     input.spellcheck = false;
     input.setAttribute("role", "combobox");
@@ -9478,12 +9588,16 @@
       g.input.justPressed = {};
     }
     input.value = "";
+    input.placeholder = namesAllowed(g) ? "Jump to a place, street, shop or neighbourhood\u2026" : "Jump to a place, shop or neighbourhood\u2026";
     results = [];
     selected = 0;
     render();
     dialog.showModal();
     input.focus();
     void loadBoundaries(g).then(() => {
+      if (dialog?.open && input.value) update();
+    });
+    if (namesAllowed(g)) void loadWater(g).then(() => {
       if (dialog?.open && input.value) update();
     });
   }
@@ -9757,6 +9871,162 @@
       exploreNoun: t(template.exploreNounKey)
     };
   }
+
+  // src/canalRecall/routing/bgtPlazas.ts
+  var ERF_EXCEPTIONS = [
+    {
+      id: "G0363.c73ba53f3e7a407991ccb79c82622ea5",
+      feedback: "637f346b",
+      at: [52.38597, 4.8325],
+      reason: "ASC / Sportpark SDW forecourt off Heathrowstraat: open paved forecourt and car-park approach (zebra markings, a parked car on the 2025 ortho), no fence; BGT maps it as erf of the club pand. The south-west corner, which lies on the club building roof terrace on the ortho, is cut out",
+      exclude: [52.3857, 4.831, 52.38594, 4.83222]
+    },
+    {
+      id: "G0363.9ad22f404d4b4199b03dc4ee80208d45",
+      feedback: "4f47f105",
+      at: [52.38745, 4.83346],
+      reason: "Radarweg office forecourt off Barajasweg: paved access apron with a zebra crossing joining the car park; the INNER courtyard (separate erf polygons, gravel and planting) stays blocked"
+    }
+  ];
+  var ERF_EXCEPTION_IDS = new Set(ERF_EXCEPTIONS.map((e) => e.id));
+  var BGT_PAVED_FYSIEK = ["open verharding", "gesloten verharding"];
+  var BGT_SQUARE_FYSIEK = [...BGT_PAVED_FYSIEK, "half verhard"];
+
+  // src/canalRecall/routing/roadSurface.ts
+  var CELL_LIMIT = 2 ** 25;
+  var cellKey = (gx, gy) => Math.abs(gx) < CELL_LIMIT && Math.abs(gy) < CELL_LIMIT ? (gx + CELL_LIMIT) * 2 ** 26 + (gy + CELL_LIMIT) : `${gx},${gy}`;
+  function closestPointOnSpan(px, py, a, b) {
+    const abx = b.x - a.x;
+    const aby = b.y - a.y;
+    const lengthSquared = abx * abx + aby * aby;
+    if (lengthSquared === 0) return { x: a.x, y: a.y, dist: Math.hypot(px - a.x, py - a.y) };
+    const t2 = Math.max(0, Math.min(1, ((px - a.x) * abx + (py - a.y) * aby) / lengthSquared));
+    const cx = a.x + abx * t2;
+    const cy = a.y + aby * t2;
+    return { x: cx, y: cy, dist: Math.hypot(px - cx, py - cy) };
+  }
+  function spanOf(index2, id) {
+    const cached3 = index2.spanCache[id];
+    if (cached3) return cached3;
+    const segIdx = index2.spanSeg[id], code = index2.spanPt[id], width = index2.widths[segIdx];
+    let span;
+    if (code >= 0) {
+      const points = index2.segments[segIdx].points;
+      span = { a: points[code], b: points[code + 1], segIdx, ptIdx: code, width };
+    } else {
+      const connector = index2.connectors[-1 - code];
+      span = { a: connector.a, b: connector.b, segIdx, ptIdx: -1, width };
+    }
+    index2.spanCache[id] = span;
+    return span;
+  }
+  function cellIndex(keys, key) {
+    let lo = 0, hi = keys.length - 1;
+    while (lo <= hi) {
+      const mid = lo + hi >>> 1, k = keys[mid];
+      if (k < key) lo = mid + 1;
+      else if (k > key) hi = mid - 1;
+      else return mid;
+    }
+    return -1;
+  }
+  function roadsNear(index2, x, y, ring = 1) {
+    const gx = Math.floor(x / index2.cellSize);
+    const gy = Math.floor(y / index2.cellSize);
+    const found = [];
+    for (let dx = -ring; dx <= ring; dx++) {
+      for (let dy = -ring; dy <= ring; dy++) {
+        const key = cellKey(gx + dx, gy + dy);
+        if (typeof key === "string") {
+          const list2 = index2.stringCells.get(key);
+          if (list2) for (let i = 0; i < list2.length; i++) found.push(spanOf(index2, list2[i]));
+          continue;
+        }
+        const c = cellIndex(index2.keys, key);
+        if (c < 0) continue;
+        for (let i = index2.offsets[c], end = index2.offsets[c + 1]; i < end; i++) found.push(spanOf(index2, index2.ids[i]));
+      }
+    }
+    return found;
+  }
+  function contactsAt(spans, x, y) {
+    const contacts = [];
+    for (const span of spans) {
+      const hit = closestPointOnSpan(x, y, span.a, span.b);
+      const rdx = span.b.x - span.a.x;
+      const rdy = span.b.y - span.a.y;
+      const length = Math.hypot(rdx, rdy) || 1;
+      contacts.push({
+        x: hit.x,
+        y: hit.y,
+        dist: hit.dist,
+        angle: Math.atan2(rdy, rdx),
+        width: span.width,
+        segIdx: span.segIdx,
+        ptIdx: span.ptIdx,
+        nx: -rdy / length,
+        ny: rdx / length,
+        length,
+        along: Math.hypot(hit.x - span.a.x, hit.y - span.a.y)
+      });
+    }
+    return contacts;
+  }
+  var GUARD_CROSS_ANGLE = Math.PI / 6;
+
+  // src/canalRecall/game/freeRidePlaque.ts
+  var BESIDE_METRES = 16;
+  var BESIDE_MAX_TURN = Math.PI / 6;
+  var HOLD_METRES = 25;
+  function freeRidePlaqueName(input2) {
+    if (input2.questionName) return input2.questionName;
+    if (input2.rawName) return input2.rawName;
+    return input2.besideName() || input2.wayKind?.() || "";
+  }
+  function unnamedWayKey(segment) {
+    if (!segment) return null;
+    if (segment.walkBike) return "freeRide.wayFootbridge";
+    if (segment.type === "cycleway") return "freeRide.wayCyclePath";
+    if (segment.type === "footway" || segment.type === "path" || segment.type === "pedestrian") return "freeRide.wayPath";
+    return null;
+  }
+  var lineTurn = (a, b) => {
+    let d = Math.abs(a - b) % Math.PI;
+    if (d > Math.PI / 2) d = Math.PI - d;
+    return d;
+  };
+  function namedWayBeside(index2, x, y, lineAngle, pixelsPerMetre, besideMetres = BESIDE_METRES) {
+    const reach = besideMetres * pixelsPerMetre;
+    const ring = Math.max(1, Math.ceil(reach / index2.cellSize));
+    let best = "", bestD = Infinity;
+    for (const contact of contactsAt(roadsNear(index2, x, y, ring), x, y)) {
+      const name = index2.segments[contact.segIdx]?.name;
+      if (!name || contact.dist > reach || contact.dist >= bestD) continue;
+      if (lineTurn(contact.angle, lineAngle) > BESIDE_MAX_TURN) continue;
+      best = name;
+      bestD = contact.dist;
+    }
+    return best;
+  }
+  var PlaqueNameHold = class {
+    constructor(holdUnits) {
+      this.holdUnits = holdUnits;
+    }
+    name = "";
+    x = 0;
+    y = 0;
+    update(name, x, y) {
+      if (name) {
+        this.name = name;
+        this.x = x;
+        this.y = y;
+        return name;
+      }
+      if (this.name && Math.hypot(x - this.x, y - this.y) <= this.holdUnits) return this.name;
+      this.name = "";
+      return "";
+    }
+  };
 
   // src/canalRecall/bridgeDisplayNames.ts
   function bridgeLetterKey(name) {
@@ -10065,7 +10335,7 @@
   }
 
   // src/canalRecall/routing/roadGraph.ts
-  var CELL_LIMIT = 2 ** 25;
+  var CELL_LIMIT2 = 2 ** 25;
 
   // src/canalRecall/ferry/network.ts
   function connectedTerminals(origin, links) {
@@ -10293,7 +10563,7 @@
     }
     return rings.length ? { rings, minX, minY, maxX, maxY, topM, stamp: 0 } : null;
   }
-  var cellKey = (ix, iy) => (ix + 32768) * 65536 + (iy + 32768);
+  var cellKey2 = (ix, iy) => (ix + 32768) * 65536 + (iy + 32768);
   function pointInRing(x, y, ring) {
     let inside = false;
     const n = ring.length / 2;
@@ -10334,7 +10604,7 @@
           const x0 = Math.floor(p.minX / cell), x1 = Math.floor(p.maxX / cell);
           const y0 = Math.floor(p.minY / cell), y1 = Math.floor(p.maxY / cell);
           for (let ix = x0; ix <= x1; ix++) for (let iy = y0; iy <= y1; iy++) {
-            const key = cellKey(ix, iy);
+            const key = cellKey2(ix, iy);
             const bucket = job.grid.get(key);
             if (bucket) bucket.push(p);
             else job.grid.set(key, [p]);
@@ -10385,7 +10655,7 @@
       let tx = sx ? ((sx > 0 ? (ix + 1) * cell : ix * cell) - ax) / dx : Infinity;
       let ty = sy ? ((sy > 0 ? (iy + 1) * cell : iy * cell) - ay) / dy : Infinity;
       const visit = (cx, cy) => {
-        const bucket = this.grid.get(cellKey(cx, cy));
+        const bucket = this.grid.get(cellKey2(cx, cy));
         if (bucket) for (const p of bucket) {
           if (p.stamp === stamp) continue;
           p.stamp = stamp;
@@ -10778,11 +11048,11 @@
           bbox.set([x0, y0, x1, y1], i * 4);
         });
         start[streetsIn.length] = p;
-        const water = packPolys(file.water);
+        const water2 = packPolys(file.water);
         const parks = packPolys(file.parks.map(([, ...rings]) => rings));
-        const streets = { coords, start, cls, bbox };
-        const buffers = [water, parks].flatMap((l) => [l.coords.buffer, l.ringStart.buffer, l.polyRing.buffer, l.bbox.buffer]).concat([coords.buffer, start.buffer, cls.buffer, bbox.buffer]);
-        scope.postMessage({ data: { water, parks, streets } }, buffers);
+        const streets2 = { coords, start, cls, bbox };
+        const buffers = [water2, parks].flatMap((l) => [l.coords.buffer, l.ringStart.buffer, l.polyRing.buffer, l.bbox.buffer]).concat([coords.buffer, start.buffer, cls.buffer, bbox.buffer]);
+        scope.postMessage({ data: { water: water2, parks, streets: streets2 } }, buffers);
       } catch (error) {
         scope.postMessage({ error: String(error?.message || error) });
       }
@@ -10873,13 +11143,13 @@
       };
       fillPolys(data.parks, RADAR_COLORS.park);
       fillPolys(data.water, RADAR_COLORS.water);
-      const streets = data.streets;
-      const n = streets.cls.length;
+      const streets2 = data.streets;
+      const n = streets2.cls.length;
       const pad = 6;
       const inTile = CLASS_ORDER2.map(() => []);
       for (let i = 0; i < n; i++) {
-        const cls = streets.cls[i];
-        if (cls >= PATH_CLASS || !hits(streets.bbox, i, pad)) continue;
+        const cls = streets2.cls[i];
+        if (cls >= PATH_CLASS || !hits(streets2.bbox, i, pad)) continue;
         inTile[CLASS_ORDER2.indexOf(cls)].push(i);
       }
       ctx.lineCap = "round";
@@ -10890,9 +11160,9 @@
         ctx.lineWidth = width / (size / T);
         ctx.beginPath();
         for (const i of list2) {
-          const a = streets.start[i], b = streets.start[i + 1];
-          ctx.moveTo(streets.coords[a * 2], streets.coords[a * 2 + 1]);
-          for (let k = a + 1; k < b; k++) ctx.lineTo(streets.coords[k * 2], streets.coords[k * 2 + 1]);
+          const a = streets2.start[i], b = streets2.start[i + 1];
+          ctx.moveTo(streets2.coords[a * 2], streets2.coords[a * 2 + 1]);
+          for (let k = a + 1; k < b; k++) ctx.lineTo(streets2.coords[k * 2], streets2.coords[k * 2 + 1]);
         }
         ctx.stroke();
       };
@@ -12536,7 +12806,23 @@
         visibleRouteName = plaque.routeName;
         routeAnswerHidden = plaque.answerHidden;
       } else if (free) {
-        visibleRouteName = roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : "";
+        const track = this.track;
+        const named = freeRidePlaqueName({
+          questionName: roadName || "",
+          rawName: track.getRoadName(player.x, player.y, player.angle) || "",
+          besideName: () => {
+            const under = track.getNearestRoad(player.x, player.y, player.angle);
+            return under && track.roadIndex ? namedWayBeside(track.roadIndex, player.x, player.y, under.angle, PIXELS_PER_METER) : "";
+          },
+          wayKind: () => {
+            const under = track.getNearestRoad(player.x, player.y, player.angle);
+            const key = under ? unnamedWayKey(track.segments[under.segIdx]) : null;
+            return key ? t(key) : "";
+          }
+        });
+        const self2 = this;
+        const held = (self2._freeRidePlaqueHold ||= new PlaqueNameHold(HOLD_METRES * PIXELS_PER_METER)).update(named, player.x, player.y);
+        visibleRouteName = held ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), held) : "";
       } else {
         const plaque = routePlaqueName({
           roadName: roadName || "",
@@ -12551,6 +12837,7 @@
         visibleRouteName = plaque.routeName;
         routeAnswerHidden = plaque.answerHidden;
       }
+      this._lastPlaqueName = routeAnswerHidden ? "" : visibleRouteName;
       const { feedback, restrictionNote } = this._plaqueNotes();
       const finishAngle = this.routeOptions.arrow && !free ? this.hud.finishDirection(
         player.x,

@@ -24,6 +24,7 @@ var CanalRecallRoadSurface = (() => {
     ALIGNMENT_DISTANCE_SLACK: () => ALIGNMENT_DISTANCE_SLACK,
     ALIGNMENT_WIDTH_SLACK: () => ALIGNMENT_WIDTH_SLACK,
     BGT_PLAZAS_EXTRACT: () => BGT_PLAZAS_EXTRACT,
+    CARRY_LINK_COST_SCALE: () => CARRY_LINK_COST_SCALE,
     CORNER_FILLET_RADIUS: () => CORNER_FILLET_RADIUS,
     CURB_INNER_MARGIN: () => CURB_INNER_MARGIN,
     CURB_OUTER_MARGIN: () => CURB_OUTER_MARGIN,
@@ -68,8 +69,11 @@ var CanalRecallRoadSurface = (() => {
     roadsNearInto: () => roadsNearInto,
     updateWalkState: () => updateWalkState,
     walkBridgesEnabled: () => walkBridgesEnabled,
+    walkKindOf: () => walkKindOf,
+    walkLinkCostScale: () => walkLinkCostScale,
     walkLinkUnderfoot: () => walkLinkUnderfoot,
     walkLinkWays: () => walkLinkWays,
+    walkNoticeKey: () => walkNoticeKey,
     walkSpeedCap: () => walkSpeedCap
   });
 
@@ -279,11 +283,27 @@ var CanalRecallRoadSurface = (() => {
     return !["0", "false", "off"].includes(match[1].toLowerCase());
   }
   var WALK_LINK_COST_SCALE = 3;
+  var CARRY_LINK_COST_SCALE = 6;
+  var WALK_TAG = { bridge: "yes", carry: "carry", park: "park" };
+  function walkKindOf(value) {
+    if (value === "yes" || value === true) return "bridge";
+    if (value === "carry") return "carry";
+    if (value === "park") return "park";
+    return null;
+  }
+  function walkLinkCostScale(segment) {
+    if (!segment.walkBike) return 1;
+    return segment.walkKind === "carry" || segment.walkKind === "park" ? CARRY_LINK_COST_SCALE : WALK_LINK_COST_SCALE;
+  }
   var WALK_SPEED_FRACTION = 0.08;
   function walkSpeedCap(maxSpeed) {
     return Math.max(0, maxSpeed) * WALK_SPEED_FRACTION;
   }
   var WALK_LINK_HIGHWAY = "footway";
+  function walkPathKind(link, pathIndex) {
+    if (pathIndex > 0 && link.kind === "park") return "park";
+    return pathIndex === 0 && link.carry ? "carry" : "bridge";
+  }
   function walkLinkWays(extract) {
     const ways = [];
     for (const link of extract?.links ?? []) {
@@ -292,7 +312,7 @@ var CanalRecallRoadSurface = (() => {
         ways.push({
           id: `${link.id}:${index}`,
           nodes: path.map(([lat, lon]) => ({ lat, lon })),
-          tags: { name: "", highway: WALK_LINK_HIGHWAY, walkBike: "yes" },
+          tags: { name: "", highway: WALK_LINK_HIGHWAY, walkBike: WALK_TAG[walkPathKind(link, index)] },
           highway: WALK_LINK_HIGHWAY
         });
       });
@@ -300,6 +320,11 @@ var CanalRecallRoadSurface = (() => {
     return ways;
   }
   var WALK_BIKE_NOTICE = "Footbridge: walk your bike";
+  function walkNoticeKey(kind) {
+    if (kind === "carry") return "ride.carryBike";
+    if (kind === "park") return "ride.walkBikePark";
+    return "ride.walkBike";
+  }
   function initialWalkState() {
     return { on: false, offFrames: 0 };
   }

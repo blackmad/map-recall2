@@ -24,6 +24,21 @@
  *    (feedback bdbf1bf2) is this case: its island's only other exit, the
  *    Stammenbrug, has steps at both ends.
  * Everything else is reported with its reason.
+ *
+ * Walk-the-bike v2 (David, 2026-12-17: "walk the bike on no-bike paths like the Desideriusbrug", "carry it over
+ * stepped bridges like the Trapjesbrug": both yes). Two widenings, each bounded:
+ *  - Stepped bridges are carried (`carry: true`). A flight of steps counts as part of a bridge when it is short
+ *    (at most `maxStepFlightMetres`, 15 m) and touches a foot-only bridge deck at one end: the Trapjesbrug's two 6 m
+ *    flights, the Stammenbrug's. A `highway=steps` bridge over water at most `maxStepsBridgeMetres` (30 m) long is
+ *    itself a carried deck. Steps anywhere else stay closed: a flight that is not at a bridge (station stairs, dike
+ *    stairs, a quay stair), a longer flight, and a steps bridge longer than 30 m (overpasses, stair towers).
+ *  - A footbridge into a park whose paths ban bikes is walked (`kind: 'park'`): when the far side's foot network is
+ *    larger than an island (`maxIslandMetres`) but every path of it within `maxParkIslandMetres` (4 km) lies in a
+ *    `leisure=park` polygon (`inPark`) and is not a sidewalk or crossing, the link is the bridge plus the park's loop.
+ *    The Desideriusbrug into the Erasmuspark is this case. `bicycle=no` is never what excludes a foot way here; only
+ *    `access`/`foot` = no|private does (closed to people).
+ * Unchanged: motorways and trunk roads (bikeAccess.ts), railways (not highways), `access|foot=no|private`,
+ * `indoor=yes`, `level` other than 0, `area=yes`, sidewalks and crossings, and anything not over water.
  */
 import {
   bikeLoadedFeatures, featureLines, graphNodes, isCarried, routingIndex, SegmentIndex, STITCH_METERS, toXY,
@@ -41,11 +56,20 @@ export interface WalkBridgeOptions {
   maxIslandMetres?: number;
   /** A point is on the graph when this close to its geometry. */
   contactMetres?: number;
+  /** Longest flight of steps carried as part of a bridge (v2; 0 turns stepped bridges off). */
+  maxStepFlightMetres?: number;
+  /** Longest `highway=steps` bridge carried over (v2; 0 turns steps decks off). */
+  maxStepsBridgeMetres?: number;
+  /** Inside a `leisure=park` polygon (v2): without it no park link is made. */
+  inPark?: (point: LatLon) => boolean;
+  /** Largest park foot network a park link walks round (v2). */
+  maxParkIslandMetres?: number;
 }
 
 export type ExclusionReason =
   | 'closed-to-people' | 'sidewalk' | 'area-indoor-level' | 'steps-bridge' | 'not-over-water'
-  | 'stairs-only' | 'short-detour' | 'no-contact' | 'large-foot-network' | 'dead-end-island' | 'duplicate-chain';
+  | 'stairs-only' | 'short-detour' | 'no-contact' | 'large-foot-network' | 'dead-end-island' | 'duplicate-chain'
+  | 'long-steps-bridge';
 
 export interface WalkBridgeExclusion {
   osm: string;
@@ -385,6 +409,9 @@ export function findWalkBridgeLinks(
   const search = options.searchMetres ?? 6000;
   const maxIsland = options.maxIslandMetres ?? 600;
   const contact = options.contactMetres ?? STITCH_METERS;
+  const maxFlight = options.maxStepFlightMetres ?? 15;
+  const maxStepsDeck = options.maxStepsBridgeMetres ?? 30;
+  const maxParkIsland = options.maxParkIslandMetres ?? 4000;
 
   const loaded = bikeLoadedFeatures(routing);
   const lines = loaded.flatMap((feature) => featureLines(feature).filter((line) => {
@@ -411,10 +438,36 @@ export function findWalkBridgeLinks(
   const stepsIndex = new Set<number>();
   osm.forEach((way, index) => { if (way.tags.highway === 'steps' && notCarried.has(index) && !closedToPeople(way.tags)) stepsIndex.add(index); });
   const withSteps = new FootGraph(osm, (way, index) => walkable(way) || stepsIndex.has(index));
+  // v2 carried steps: a short flight that touches a foot-only bridge deck (or a short steps deck) at one end.
+  const isSteppedDeck = (way: OsmWay) => isBridge(way.tags) && water.contains(midpoint(way.line))
+    && ((FLAT_FOOT.has(way.tags.highway || '') && way.tags.highway !== 'pedestrian')
+      || (way.tags.highway === 'steps' && lineMetres(way.line) <= maxStepsDeck))
+    && !walkBridgeTagExclusion(way.tags);
+  const deckVertices = new Set<string>();
+  if (maxFlight > 0) {
+    osm.forEach((way) => {
+      if ((way.tags.highway === 'footway' || way.tags.highway === 'path' || way.tags.highway === 'steps') && isBridge(way.tags) && isSteppedDeck(way)) {
+        for (const point of way.line) deckVertices.add(key7(point));
+      }
+    });
+  }
+  const bridgeFlight = new Set<number>();
+  for (const index of stepsIndex) {
+    const line = osm[index].line;
+    if (isBridge(osm[index].tags) || lineMetres(line) > maxFlight) continue;
+    if (deckVertices.has(key7(line[0])) || deckVertices.has(key7(line[line.length - 1]))) bridgeFlight.add(index);
+  }
+  const carryGraph = new FootGraph(osm, (way, index) => walkable(way) || bridgeFlight.has(index));
+  // v2 park links: the park's own foot paths (sidewalks and crossings are the street's, not the park's).
+  const inPark = options.inPark;
+  const parkFoot = inPark ? new FootGraph(osm, (way) => walkable(way) && way.tags.footway !== 'sidewalk' && way.tags.footway !== 'crossing'
+    && 2 * way.line.filter(inPark).length >= way.line.length) : null;
 
   const excluded: WalkBridgeExclusion[] = [];
   const links: WalkBridgeLink[] = [];
   const seenChains = new Set<string>();
+  const parkPathsLinked = new Set<string>();
+  const pathKey = (path: readonly LatLon[]) => path.map(key7).join(' ');
   let candidates = 0;
   const nameOf = (way: OsmWay) => (way.tags.name || way.tags['bridge:name'] || '').trim();
 
@@ -423,11 +476,13 @@ export function findWalkBridgeLinks(
     if (!isBridge(tags) || way.line.length < 2) continue;
     const highway = tags.highway || '';
     const at = midpoint(way.line);
-    if (highway === 'steps') {
-      if (notCarried.has(index) && water.contains(at)) excluded.push({ osm: way.id, name: nameOf(way), reason: 'steps-bridge', at });
+    // v2: a short steps deck is carried over; a long one (an overpass stair, a stair tower) stays closed.
+    const stepsDeck = highway === 'steps';
+    if (stepsDeck && notCarried.has(index) && water.contains(at) && (maxStepsDeck <= 0 || lineMetres(way.line) > maxStepsDeck)) {
+      excluded.push({ osm: way.id, name: nameOf(way), reason: maxStepsDeck > 0 ? 'long-steps-bridge' : 'steps-bridge', at, detail: `${Math.round(lineMetres(way.line))} m` });
       continue;
     }
-    if (highway !== 'footway' && highway !== 'path') continue;
+    if (highway !== 'footway' && highway !== 'path' && !stepsDeck) continue;
     if (!notCarried.has(index)) continue; // carried (bike-allowed, or a deck the graph already has)
     const tagReason = walkBridgeTagExclusion(tags);
     if (!water.contains(at)) {
@@ -439,9 +494,11 @@ export function findWalkBridgeLinks(
 
     const skip = new Set([index]);
     const ends = [way.line[0], way.line[way.line.length - 1]];
+    // A level approach first; else (v2) one that climbs a short flight at a bridge's end, carrying the bike.
     const approach = ends.map((end) => onGraph(end)
       ? { nodes: [end], ways: [] as number[], metres: 0 }
-      : flat.walk(end, skip, onGraph, maxApproach));
+      : flat.walk(end, skip, onGraph, maxApproach) ?? (bridgeFlight.size ? carryGraph.walk(end, skip, onGraph, maxApproach) : null));
+    const carry = stepsDeck || approach.some((side) => !!side && side.ways.some((w) => bridgeFlight.has(w)));
     const stepsNote = (end: LatLon) => {
       const viaSteps = withSteps.walk(end, skip, onGraph, maxApproach);
       if (!viaSteps) return null;
@@ -456,13 +513,18 @@ export function findWalkBridgeLinks(
       const bridges = wayIndexes.filter((w) => isBridge(osm[w].tags)).map((w) => osm[w].id);
       const approaches = wayIndexes.filter((w) => !isBridge(osm[w].tags)).map((w) => osm[w].id);
       const rounded = paths.map((path) => path.map(([lat, lon]) => [round6(lat), round6(lon)] as LatLon)
-        .filter((p, i, all) => i === 0 || p[0] !== all[i - 1][0] || p[1] !== all[i - 1][1])).filter((path) => path.length >= 2);
+        .filter((p, i, all) => i === 0 || p[0] !== all[i - 1][0] || p[1] !== all[i - 1][1]))
+        // The loader drops closed rings (plaza outlines): a path round a pond is loaded as two halves.
+        .flatMap((path) => (path.length > 3 && path[0][0] === path[path.length - 1][0] && path[0][1] === path[path.length - 1][1]
+          ? [path.slice(0, Math.ceil(path.length / 2)), path.slice(Math.ceil(path.length / 2) - 1)] : [path]))
+        .filter((path) => path.length >= 2);
       const length = rounded.reduce((sum, path) => sum + lineMetres(path), 0);
       links.push({
         id: `walk_${way.id.replace(/\D/g, '')}`, kind, bridges: [...new Set(bridges)], approaches: [...new Set(approaches)],
         bridgeName: nameOf(way), lengthMetres: Math.round(length * 10) / 10,
         rideMetres: rideMetres === null ? null : Math.round(rideMetres),
         detourMetres: rideMetres === null ? null : Math.round(rideMetres - length),
+        ...(carry ? { carry: true } : {}),
         paths: rounded,
       });
     };
@@ -490,15 +552,28 @@ export function findWalkBridgeLinks(
     const side = approach[0] ? 1 : 0;
     const joined = approach[side ^ 1]!;
     const island = flat.component(ends[side], skip, maxIsland);
+    const a = projection.nearest(joined.nodes[joined.nodes.length - 1], contact)!;
+    const chain = [a.at, ...[...joined.nodes].reverse(), ...(side === 1 ? way.line : [...way.line].reverse())]
+      .filter((p, i, all) => i === 0 || key7(p) !== key7(all[i - 1]));
+    if (island.truncated && parkFoot && inPark!(ends[side])) {
+      // v2 park link: the far side is a park whose own paths (bicycle=no or not) are walked round, up to 4 km of them.
+      const park = parkFoot.component(ends[side], skip, maxParkIsland);
+      const loop = park.truncated ? null : islandLoop(osm, [...park.ways], ends[side]);
+      if (loop?.paths.length) {
+        // A park reached by several footbridges (the Erasmuspark has three) carries its loop once: later links add
+        // their bridge and only the park paths not already linked.
+        const fresh = loop.paths.filter((path) => !parkPathsLinked.has(pathKey(path)));
+        for (const path of fresh) parkPathsLinked.add(pathKey(path));
+        makeLink('park', [chain, ...fresh], [index, ...joined.ways, ...loop.ways], null);
+        continue;
+      }
+    }
     if (island.truncated) {
       const steps = stepsNote(ends[side]);
       excluded.push({ osm: way.id, name: nameOf(way), reason: steps ? 'stairs-only' : 'large-foot-network', at,
         detail: steps ? `steps ${steps.join(', ')}` : `> ${maxIsland} m of foot-only path beyond` });
       continue;
     }
-    const a = projection.nearest(joined.nodes[joined.nodes.length - 1], contact)!;
-    const chain = [a.at, ...[...joined.nodes].reverse(), ...(side === 1 ? way.line : [...way.line].reverse())]
-      .filter((p, i, all) => i === 0 || key7(p) !== key7(all[i - 1]));
     const core = islandLoop(osm, [...island.ways], ends[side]);
     if (!core.paths.length) {
       excluded.push({ osm: way.id, name: nameOf(way), reason: 'dead-end-island', at, detail: `${Math.round(island.metres)} m of path beyond, no loop` });

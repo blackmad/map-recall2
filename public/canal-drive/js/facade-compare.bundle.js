@@ -7219,6 +7219,8 @@
   var noHouseFlagDiceOn = flagDefaultOn("__canalRecallNoHouseFlagDice", /[?&]houseFlagDice=1\b/, "NO_HOUSE_FLAG_DICE");
   var frontCoplanarOn = flagDefaultOn("__canalRecallFrontCoplanar", /[?&]frontCoplanar=0\b/, "FRONT_COPLANAR");
   var shopUpgradesOn = flagDefaultOn("__canalRecallShopUpgrades", /[?&]shopUpgrades=0\b/, "SHOP_UPGRADES");
+  var paneGlassOn = flagDefaultOn("__canalRecallPaneGlass", /[?&]paneGlass=0\b/, "PANE_GLASS");
+  var roomFadeOn = flagDefaultOn("__canalRecallRoomFade", /[?&]roomFade=0\b/, "ROOM_FADE");
 
   // src/canalRecall/retailR3.ts
   function flag2(param2, envName, global) {
@@ -7340,7 +7342,13 @@
     "vape",
     "musicStore",
     // Pass 3 Lane K (feedback 49443449 Partou / Dutch kinderopvang chains): appended last so indices stay unchanged.
-    "daycare"
+    "daycare",
+    // Lane shopdata-20261217 (shopKinds2.ts STUDIO_TRADE_TEMPLATES; notes 62dfcbce, 78ec4674, 6bc0a2d5, 0cfdfeb7, fd4b1574):
+    // yoga/pilates studios, bag and luggage shops, carpet shops, children's clothing; appended last.
+    "yoga",
+    "bags",
+    "carpet",
+    "kidsClothes"
   ];
   var RETAIL_INDIE_DEFAULT = true;
   function retailIndieEnabled(search, env) {
@@ -7483,7 +7491,14 @@
     mexican: { fascia: "#9e3e24", letters: "#f7f0e2", word: "name", content: "counter", lit: false, goods: "dining", face: "condensed", frame: "#264246" },
     vape: { fascia: "#1a1c26", letters: "#4ce0f5", word: "name", content: "shelves", lit: true, goods: "tobacco", face: "condensed", frame: "#181a22" },
     musicStore: { fascia: "#261c16", letters: "#e8c468", word: "name", content: "shelves", lit: true, goods: "books", face: "serif", frame: "#2a1e16" },
-    daycare: { fascia: "#f5f2ea", letters: "#1f6e5c", word: "name", content: "shelves", lit: true, face: "condensed", frame: "#e8e4da" }
+    daycare: { fascia: "#f5f2ea", letters: "#1f6e5c", word: "name", content: "shelves", lit: true, face: "condensed", frame: "#e8e4da" },
+    // Lane shopdata-20261217. yoga: a calm pale board, a warm wood studio behind half-frosted glass (no machines, the gym's
+    // dumbbells were note 62dfcbce's complaint); bags: a dark board and a lit room of bags and cases (luggage goods);
+    // carpet: a deep red board, rugs hung and rolled; kidsClothes: a pale board, coloured letters, small racks.
+    yoga: { fascia: "#efe9de", letters: "#3c5a4a", word: "name", content: "frosted", lit: true, goods: "beauty", face: "condensed", frame: "#d8cfc0" },
+    bags: { fascia: "#202226", letters: "#f2efe8", word: "name", content: "shelves", lit: true, goods: "luggage", face: "condensed", frame: "#1c1e22" },
+    carpet: { fascia: "#6e1f22", letters: "#f2e2c4", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif", frame: "#2a1e1a" },
+    kidsClothes: { fascia: "#f6f1e6", letters: "#d0533e", word: "name", content: "shelves", lit: true, goods: "clothing", face: "condensed", frame: "#e6dccb" }
   };
   var INDIE_R2_LOOKS = {
     // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
@@ -14114,7 +14129,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     } },
     // --- Canal-house specials -----------------------------------------------------------------
-    { id: "warehouse-shutters", styles: ["canal"], p: 0.1, wide: true, street: true, group: "axis", build: (c, s, r) => {
+    // Never dice (lane faces-20261217, note d3d4d950 Buiten Oranjestraat "ugly overlap", pand 0363100012253730): stacked
+    // on the wall's middle whatever its windows, the dark-red loading doors half covered the upper windows of one canal
+    // front in ten. A warehouse states them: the belt look's pakhuis type (beltLook WAREHOUSE_EXTRAS), a series' extras or a
+    // register, all forced (registerForce), so they still draw there.
+    { id: "warehouse-shutters", styles: ["canal"], p: 0, wide: true, street: true, group: "axis", build: (c, s, r) => {
       if (c.layout.storeys < 2 || c.f.len < 4.5) return;
       const x = c.f.len / 2, hex = pickOf(LUIKEN, r), hw = Math.min(0.62, c.layout.bayWidthM * 0.13);
       for (let k = 0; k < Math.min(4, c.layout.storeys); k++) {
@@ -14824,6 +14843,7 @@ void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
     if (asked === true || asked === "1" || asked === "true" || asked === "on") return true;
     return FAR_ROWS_DEFAULT;
   }
+  var FAR_ROWS_MIN_TEXELS = 32;
   var FAR_MEAN_GLSL = (
     /* glsl */
     `  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;`
@@ -14831,7 +14851,7 @@ void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
   var FAR_ROWS_PRE_GLSL = (
     /* glsl */
     `  float frTexels = float(textureSize(cells, 0).x);
-  float frLod = max(log2(frTexels / ${FAR_ROWS_TAPS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
+  float frLod = max(log2(frTexels / ${FAR_ROWS_MIN_TEXELS.toFixed(1)}), log2(max(max(abs(dFdx(p.y)), abs(dFdy(p.y))) * frTexels, 1.0)));
 `
   );
   var FAR_ROWS_GLSL = (
@@ -17787,6 +17807,10 @@ ${HIGHLIGHT_GLSL}`
     railing: { h: 1, hex: "#9a9fa3", min: 0.04, max: 60 }
   };
   var DECK_HEX = ROOF_SLOT_TONES.terrace.hex;
+
+  // src/canalRecall/sliverSeams.ts
+  var SLIVER_DEG = 5;
+  var COS = Math.cos(SLIVER_DEG * Math.PI / 180);
 
   // src/canalRecall/threeBuildingMesh.ts
   var parseHex = (hex) => {

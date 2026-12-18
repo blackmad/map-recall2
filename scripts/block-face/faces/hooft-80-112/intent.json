@@ -25,6 +25,7 @@
   "note": "PC Hooftstraat 80-112 (even), the luxury stretch around Hermes. 14 pands; 245314 (94-98, the 2016 rebuild) from 2025-07-30 (the 2024 day has no frontage panorama). 245314 is one 17.25 m front (98 + Hermes 94-96), rebuilt on the straight surveyed wall line across the Hermes entrance notches (facts-before-straighten.json keeps the intake read)."
  },
  "continuity": {
+  "shopRooms": {"evidence": "strip 2024-12-11: lit, furnished shop rooms behind the display glass (feedback 39a05e65, 3bf229b3, 64515296, 12e1715a: the flat lit pane read as a beige panel)"},
   "streetLevel": "shared",
   "streetLevelPands": {
    "pands": [

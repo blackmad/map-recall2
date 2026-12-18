@@ -18,6 +18,7 @@
   "note": "PC Hooftstraat 114-142 (even), Van Baerlestraat corner to Hermes block: watch and jewellery houses (TAG Heuer, Hublot, Cartier, Van Cleef & Arpels, IWC, Breitling, Panerai) and fashion (Boss, IRO, Isabel Marant). Signs read from the 2024-12-11 strip; where OSM disagrees the photo wins and the conflict is in groundFloor.note."
  },
  "continuity": {
+  "shopRooms": {"evidence": "strip 2024-12-11: lit, furnished shop rooms behind the display glass (feedback 39a05e65, 3bf229b3, 64515296, 12e1715a: the flat lit pane read as a beige panel)"},
   "streetLevel": "shared",
   "corniceGroups": [],
   "identical": [],

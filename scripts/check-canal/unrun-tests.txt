@@ -97,9 +97,7 @@ src/canalRecall/game/teachingPacer.test.ts
 src/canalRecall/gardenRooms.test.ts  # red on 2026-12-12: assertion: "byte-identical for every pand that is not a garden room"
 src/canalRecall/glb/compressGlb.test.ts
 src/canalRecall/groundFloor/frontCracks.test.ts
-src/canalRecall/groundFloor/synth.test.ts
 src/canalRecall/groundFloor/units.test.ts
-src/canalRecall/groundFloor/unitsStamp.test.ts
 src/canalRecall/houseLine/boxPlacement.test.ts
 src/canalRecall/houseLine/crownProfile.test.ts
 src/canalRecall/houseLine/crownStone.test.ts

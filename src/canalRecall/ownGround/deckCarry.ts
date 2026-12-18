@@ -129,6 +129,17 @@ export function cutUnderDecks(rings: readonly (readonly Vec2[])[], cutters: read
 }
 
 /**
+ * The parts of a polygon (rings: outer then holes) inside any of `clips` (each rings), as pieces like cutUnderDecks's;
+ * [] when none (lane covered-passages-20261218: a passage's surface under its roof, drawn on the passage floor).
+ */
+export function clipToRings(rings: readonly (readonly Vec2[])[], clips: readonly (readonly (readonly Vec2[])[])[]): Vec2[][][] {
+  if (!clips.length || !rings.length) return [];
+  let out: MultiPolygon;
+  try { out = polygonClipping.intersection(asPolygon(rings), polygonClipping.union(asPolygon(clips[0]), ...clips.slice(1).map(asPolygon))); } catch { return []; }
+  return out.filter(p => ringArea(p[0]) >= CARRY_MIN_PIECE_M2).map(p => p.map(r => r.slice(0, -1).map(q => [q[0], q[1]] as Vec2)));
+}
+
+/**
  * Split a polyline into the runs whose points lie outside `under` (a kerb under a carried deck is not drawn). The runs
  * keep the polyline's own vertices plus one point at each crossing (found every `step` metres), so a kerb is no denser
  * than before; a run never under is returned as it is.

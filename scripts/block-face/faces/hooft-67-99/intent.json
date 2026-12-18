@@ -18,6 +18,7 @@
   "note": "PC Hooftstraat 67-99 (odd): Louis Vuitton (67), Longchamp, Celine, Bulgari, four 1876 pointed gables (75-81, Oger), a cream stucco terrace 83-93 (Gucci 91), Versace (95), Loewe (97), Balenciaga (99)."
  },
  "continuity": {
+  "shopRooms": {"evidence": "strip 2024-12-11: lit, furnished shop rooms behind the display glass (feedback 39a05e65, 3bf229b3, 64515296, 12e1715a: the flat lit pane read as a beige panel)"},
   "streetLevel": "shared",
   "corniceGroups": [],
   "identical": [],
@@ -1832,6 +1833,9 @@
      "the upper windows have dark grey frames and blinds; drawn white",
      "the round dormer and the gateway on the left are left out (both cut through the BAG wall/roof silhouette)"
     ]
+   },
+   "returns": {
+    "partSpan": "3DBAG: the 13.5 m main block (eaves 11.4 m) stands on the Van Baerlestraat-side flank ahead of a 4.3 m rear wing; feedback 428d7b28 (a tall windowless cream wall). Panorama 2025-07-30 (recording 09-59-09, frame 01301): the upper flank is behind a tree, the window rows are not read"
    }
   }
  ]

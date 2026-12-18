@@ -93,7 +93,9 @@ for (const [id, model] of Object.entries(manifest.models)) {
   // Held models are out of the game; their manifest counts may lag the GLB.
   if (model.held || !fs.existsSync(`public/canal-drive/models/${id}.glb`)) continue;
   const row = table[id] as LandmarkLodEntry | undefined;
-  if (model.triangles >= LOD1_MIN_SOURCE_TRIANGLES && !row?.sourceHash) problems.push(`${id}: ${model.triangles} triangles but no lod1`);
+  // A model with a cheap lod1 source (lod1-sources.ts) is judged by that source: build-landmark-lods skips lod1 when the
+  // source it simplifies is under the minimum, even if the full GLB is over it (hash museum, conservatorium, 2026-12-17).
+  if (model.triangles >= LOD1_MIN_SOURCE_TRIANGLES && !row?.sourceHash && !lod1SourceHash(id)) problems.push(`${id}: ${model.triangles} triangles but no lod1`);
   if (model.lod1 && row?.sourceHash && model.lod1.sourceHash !== row.sourceHash) problems.push(`${id}: manifest lod1 and modelLods.json disagree`);
   if (row?.sourceHash && !!row.far !== wantsFarLod1(model.triangles, lod1SourceHash(id) != null)) problems.push(`${id}: lod1 is ${row.far ? 'far-form' : 'plain'} but ${model.triangles} triangles want ${row.far ? 'plain' : 'far-form'} (FAR_LOD1_MIN_SOURCE_TRIANGLES ${FAR_LOD1_MIN_SOURCE_TRIANGLES}); rebuild it`);
   if ((model.lod2?.sourceHash ?? null) !== (row?.lod2?.sourceHash ?? null)) problems.push(`${id}: manifest lod2 and modelLods.json disagree`);

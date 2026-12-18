@@ -35,6 +35,17 @@ export const GROUND_V2_EXTRA_PLACES: readonly GroundV2Place[] = [
   { id: 'haarlemmer-houttuinen-viaduct', label: 'Haarlemmer Houttuinen: the viaduct ramp and its wall foot', at: [4.889, 52.3825], cell: '-1_1', bearing: 60 },
 ];
 
+/**
+ * G2c's own frames (lane ground-v2-g2c-20261218): three covered passages, whose floors stay the worker's under the bake's
+ * ground, and a registered deck. Kruislaan's cell (`2_-3`) is outside the ride-priority set: bake it on its own.
+ */
+export const GROUND_V2_G2C_PLACES: readonly GroundV2Place[] = [
+  { id: 'overschiestraat-passage', label: 'Overschiestraat: the covered passage under the A10 / rail', at: [4.8411, 52.3433], cell: '-5_-3', bearing: 0 },
+  { id: 'kruislaan-under-gooiseweg', label: 'Kruislaan: the cycle passage under the Gooiseweg', at: [4.9326253, 52.343091], cell: '2_-3', bearing: 0 },
+  { id: 'parnassusweg-passage', label: 'Parnassusweg: the cycle passage under its embankment', at: [4.8684135, 52.340869], cell: '-3_-4', bearing: 0 },
+  { id: 'jan-van-galenstraat-deck', label: 'Jan van Galenstraat at the A10 West: a registered deck', at: [4.84251, 52.37237], cell: '-4_0', bearing: 90 },
+];
+
 /** The seam pin (typed check): a G0 cell and its east neighbour. */
 export const GROUND_V2_SEAM_PIN = { a: '-4_-3', b: '-3_-3' } as const;
 

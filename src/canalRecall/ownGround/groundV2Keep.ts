@@ -21,6 +21,7 @@ import { DECK_BLEND_M, BANK_SIDE_MAX_M } from './surface.js';
 import { RAIL_VIADUCTS, CAP_M } from './railViaducts.js';
 import { unitX, unitY, type Grd2Decoded } from './groundV2Format.js';
 import { cappedRelief, type FloorCap } from './groundV2Caps.js';
+import { v2Heights } from './groundV2Height.js';
 
 /** Texel size of the zone, metres. */
 export const V2_KEEP_RES_M = 1;
@@ -76,16 +77,24 @@ function grow(r: V2Raster, n: number): void {
 }
 
 /**
- * The cell's own zone: texels where the worker's surface does not stand on the relief the bake used (`caps`: the
+ * The cell's own zone: texels where the worker's surface does not stand on the surface the bake used (`caps`: the
  * register's floor caps near the cell, groundV2Caps.ts floorCapsNear, as the bake read them). Candidates are the
  * texels near a deck's stations (its widest reach plus the bank side and blend), in a cut's or a cap's box and in a
  * rail viaduct's block; each candidate is tested on the surface's own functions. Null when nothing is set.
+ *
+ * `workerSurface` (G2c, lane ground-v2-g2c-20261218: a file baked with FLAG_WORKER_SURFACE, on a store whose decks and
+ * cuts are the bake's own): the bake stood on the worker's riding surface (groundV2Height.ts: `height` with the floor
+ * caps), its mesh broken at every open cut strip's walls and portals. A texel is then the worker's own only where
+ * `height` or `streetHeight` (a street under a deck's hole range) leaves that surface (a cap ring, a deck's hole), under
+ * a covered passage's roof (the passage's floor surfaces lie under the baked lid), or in a rail viaduct's block. A deck's
+ * ramp, its bank climb and an open cut's strip are the bake's. Without it: the G2a rule, against the capped relief,
+ * every open cut strip the worker's.
  */
-export function v2OwnZone(input: Pick<CellInput, 'rect' | 'surface' | 'decks' | 'cuts' | 'project'>, caps: readonly FloorCap[] = []): V2Raster | null {
+export function v2OwnZone(input: Pick<CellInput, 'rect' | 'surface' | 'decks' | 'cuts' | 'project'>, caps: readonly FloorCap[] = [], workerSurface = false): V2Raster | null {
   const { rect, surface } = input, z = raster(rect), cand = new Uint8Array(z.nx * z.ny);
   // The relief the bake stood on: the register's floor caps applied (groundV2BakeCell.ts). The worker's relief has them
   // only with `dryWayDecks: 'registered'`; elsewhere a cap ring is the worker's own (its streets and rails on the relief).
-  const relief = cappedRelief(surface.relief, caps);
+  const relief = workerSurface ? v2Heights(surface, input.cuts ?? [], caps).ground : cappedRelief(surface.relief, caps);
   let any = false;
   const stampBox = (x0: number, y0: number, x1: number, y1: number) => {
     const i0 = Math.max(0, ix(z, x0)), j0 = Math.max(0, iy(z, y0)), i1 = Math.min(z.nx - 1, ix(z, x1)), j1 = Math.min(z.ny - 1, iy(z, y1));
@@ -120,7 +129,8 @@ export function v2OwnZone(input: Pick<CellInput, 'rect' | 'surface' | 'decks' | 
     const k = b * (mx + 1) + a;
     if (at[k] < 0) {
       const x = z.x0 + a * S * z.res, y = z.y0 + b * S * z.res, r = relief(x, y);
-      at[k] = Math.abs(surface.height(x, y) - r) > V2_OWN_DZ_M || Math.abs(surface.streetHeight(x, y) - r) > V2_OWN_DZ_M || Math.abs(surface.ground(x, y) - r) > V2_OWN_DZ_M || surface.cutFloor(x, y) === surface.cutFloor(x, y) ? 1 : 0;
+      if (workerSurface) { const cf = surface.coverFloor(x, y, 1); at[k] = Math.abs(surface.height(x, y) - r) > V2_OWN_DZ_M || Math.abs(surface.streetHeight(x, y) - r) > V2_OWN_DZ_M || cf === cf ? 1 : 0; }
+      else at[k] = Math.abs(surface.height(x, y) - r) > V2_OWN_DZ_M || Math.abs(surface.streetHeight(x, y) - r) > V2_OWN_DZ_M || Math.abs(surface.ground(x, y) - r) > V2_OWN_DZ_M || surface.cutFloor(x, y) === surface.cutFloor(x, y) ? 1 : 0;
     }
     return at[k];
   };

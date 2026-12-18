@@ -21,7 +21,8 @@ import { finishBatchedBuild, type BuildScheduling } from '../buildScheduling.ts'
 export { buildPlazaIndex, plazaAt, plazaGuardContact, plazaSurface } from './pedestrianAreas.ts';
 export { BGT_PLAZAS_EXTRACT, bgtPlazasEnabled, bgtPlazasDefault } from './bgtPlazas.ts';
 export {
-  WALK_BRIDGES_EXTRACT, WALK_BIKE_NOTICE, WALK_LINK_COST_SCALE, WALK_SPEED_FRACTION, walkBridgesEnabled, walkLinkWays,
+  WALK_BRIDGES_EXTRACT, WALK_BIKE_NOTICE, WALK_LINK_COST_SCALE, CARRY_LINK_COST_SCALE, WALK_SPEED_FRACTION, walkBridgesEnabled, walkLinkWays,
+  walkKindOf, walkLinkCostScale, walkNoticeKey,
   walkSpeedCap, initialWalkState, updateWalkState, capToWalkingPace, walkLinkUnderfoot,
 } from './walkBridges.ts';
 export { PARK_PATHS_EXTRACT, PARK_PATHS_DEFAULT, parkPathsEnabled, parkPathWays } from './parkPaths.ts';

@@ -17,7 +17,7 @@
  *    quota estimate too small for the record all fall through to the live build, and nothing is thrown.
  */
 import { roadGraphFromStorage, type RoadGraph, type RoadGraphConnector, type RoadGraphStorage } from './roadGraph.ts';
-import { WALK_LINK_COST_SCALE } from './walkBridges.ts';
+import { walkLinkCostScale, WALK_LINK_COST_SCALE, type WalkKind } from './walkBridges.ts';
 import type { RoadPoint, RoadSegmentLike, RoadSpatialIndex } from './roadSurface.ts';
 
 /** Bump whenever `buildRoadGraph`, `connectFerryGraph` or `buildRoadSpatialIndex` would output something different. */
@@ -33,6 +33,8 @@ export type RoadWorldSegment = Readonly<{
   ferryLink?: Readonly<{ id: string }>;
   /** A walk-the-bike footbridge link (walkBridges.ts): its links carry the walk cost scale. */
   walkBike?: boolean;
+  /** Carried (steps) or park walk links cost more (walkBridges.ts `walkLinkCostScale`). */
+  walkKind?: WalkKind;
 }>;
 
 /**
@@ -64,7 +66,8 @@ export function roadSegmentsFingerprint(segments: readonly RoadWorldSegment[]): 
     str(segment.type);
     str(segment.ferryLink ? segment.ferryLink.id : '');
     // Only walk links add a word, so every other record's fingerprint is unchanged.
-    if (segment.walkBike) str(`walk${WALK_LINK_COST_SCALE}`);
+    // A footbridge keeps its `walk3` word; carried and park links hash their own scale.
+    if (segment.walkBike) str(segment.walkKind ? `walk${walkLinkCostScale(segment)}${segment.walkKind}` : `walk${WALK_LINK_COST_SCALE}`);
   }
   const hex = (v: number) => (v >>> 0).toString(16).padStart(8, '0');
   return hex(h1) + hex(h2);

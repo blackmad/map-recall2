@@ -97,9 +97,10 @@ export const CHAIN_UNIT_MIN_M = 2;
 /**
  * The units a pand's front draws beside its own: chain-template units (`chainTemplates`) and units marked `beside` (an FSQ
  * add's own unit, lane fsq-units-20261212) other than the pand's own row
- * (the first unit with the row's template and word, else its template). Empty when there are none.
+ * (the first unit with the row's template and word, else its template). Empty when there are none. With `every` (`shopHost`,
+ * default on; David 2026-12-17 "we should have multiple fronts on a building") every other unit is beside.
  */
-export function chainUnitsBeside<U extends { template: string; word?: string; beside?: boolean }>(units: readonly U[], own: { template: string; word?: string }, chainTemplates: readonly string[]): { own: U | undefined; beside: U[] } {
+export function chainUnitsBeside<U extends { template: string; word?: string; beside?: boolean }>(units: readonly U[], own: { template: string; word?: string }, chainTemplates: readonly string[], every = false): { own: U | undefined; beside: U[] } {
   const mine = units.find(u => u.template === own.template && (u.word ?? '') === (own.word ?? '')) ?? units.find(u => u.template === own.template);
-  return { own: mine, beside: units.filter(u => u !== mine && (chainTemplates.includes(u.template) || u.beside === true)) };
+  return { own: mine, beside: units.filter(u => u !== mine && (every || chainTemplates.includes(u.template) || u.beside === true)) };
 }

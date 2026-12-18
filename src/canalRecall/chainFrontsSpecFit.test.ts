@@ -157,8 +157,10 @@ test('chain units (batch 2, note 1fcd668d): the HEMA beside the AH row on Haarle
     g.__canalRecallChainUnits = true;
     const on = decorateShopfront(feat('NL.IMBAG.Pand.0363100012237434')).properties;
     assert.deepEqual((on.shopUnits as unknown[][]).map(u => u[0]), ['ah', 'bike', 'hema']);
-    g.__canalRecallChainUnits = false;
+    // shopHost (default on, 2026-12-17) stamps a multi-unit pand's units too: off here, this pins chainUnits alone.
+    g.__canalRecallChainUnits = false; (g as { __canalRecallShopHost?: boolean }).__canalRecallShopHost = false;
     assert.equal(decorateShopfront(feat('NL.IMBAG.Pand.0363100012237434')).properties.shopUnits, undefined);
+    delete (g as { __canalRecallShopHost?: boolean }).__canalRecallShopHost;
     // Census: pands whose units hold a chain besides their own row.
     let n = 0;
     for (const [id, us] of Object.entries(templates.units ?? {})) {

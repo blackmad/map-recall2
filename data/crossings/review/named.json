@@ -1,7 +1,7 @@
 {
  "area": "named",
  "description": "The plan's eight named places (docs/handoffs/ground-v2-plan-20261110.md, user shots on build 93440cb, 2026-11-10), each reviewed against the PDOK orthophoto and a city panorama.",
- "reviewer": "lane G3 (claude-opus-5-5)",
+ "reviewer": "lane G3",
  "on": "2026-11-10",
  "records": [
   {
@@ -400,7 +400,7 @@
     }
    ],
    "verdict": "corrected",
-   "notes": "Overschiestraat and cycleway pass under the A10 in a covered underpass: panorama 01030 is inside it (lit soffit, patterned wall). The inference made two slots (ways 7381205, 93467504) with no mouths; the record lists the west and east mouths at the A10 embankment edges.",
+   "notes": "Overschiestraat and cycleway pass under the A10 in a covered underpass: panorama 01030 is inside it (lit soffit, patterned wall). The inference made two slots (ways 7381205, 93467504) with no mouths; the record lists the west and east mouths at the A10 embankment edges. Lane covered-passages 2026-12-18: a covered passage (game.covered). AHN dsm_05m stands at 4.7-5.7 NAP over 71 m of each of the three ways (7381205, 93467504, 224504154) with no dtm_05m under them, one BGT overbruggingsdeel (L0002.99071768930f4a679520fd5ead170405) over all three: a wide structure (the A10 Ringweg-West and the ring railway in its median), no light well. The inferred slot (slot:7381205, 85 m) cut the embankment open under the motorway decks; the cover keeps the embankment over the road between the record's portals, which match the roof's ends (4.84046 / 4.84149-4.84153).",
    "heights": {
     "streetUnder": 0.48,
     "deckTop": 4.94,
@@ -422,6 +422,9 @@
       "z": 0.5
      }
     ]
+   },
+   "game": {
+    "covered": true
    }
   },
   {

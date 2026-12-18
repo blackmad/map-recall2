@@ -1,7 +1,7 @@
 {
  "area": "ring-rail",
  "description": "The ring railway Sloterdijk – Lelylaan – Zuid – RAI: the streets under it and the decks over it (the named places are in named.json).",
- "reviewer": "lane G3 (claude-opus-5-5)",
+ "reviewer": "lane G3",
  "on": "2026-11-10",
  "records": [
   {
@@ -163,8 +163,11 @@
     "rail-under-radarweg-4327-2114",
     "rail-under-orlyplein-4256-2129"
    ],
-   "verdict": "confirmed",
-   "notes": "Ortho: the Radarweg and Orlyplein road decks cross the station tracks west of Sloterdijk; panorama 02888 shows the station hall and the deck edge. Kind road-over-rail."
+   "verdict": "corrected",
+   "notes": "Ortho: the Radarweg and Orlyplein road decks cross the station tracks west of Sloterdijk; panorama 02888 shows the station hall and the deck edge. Kind road-over-rail. Corrected 2026-12-17 (lane 0-B2): streetUnder 2.17 was the platforms; the record's passage is the railway, whose bed reads -0.2..-0.4 in AHN dtm west of the deck (52.3891-52.3893, 4.8340-4.8350), so streetUnder -0.3.",
+   "heights": {
+    "streetUnder": -0.3
+   }
   },
   {
    "id": "dirk-deutekompad-ring-rail",
@@ -188,7 +191,10 @@
     "jan-van-galenstraat-under-rail-4379-344"
    ],
    "verdict": "confirmed",
-   "notes": "Ortho: three rail decks over the Jan van Galenstraat and its tram; panorama 00227 is under them (pier, soffit)."
+   "notes": "Ortho: three rail decks over the Jan van Galenstraat and its tram; panorama 00227 is under them (pier, soffit).",
+   "game": {
+    "levelsFlat": "david-2026-12-18 level steps smoothed: the floor caps lay the ground under the deck at the lowest of its levels (0.47 NAP), no steps between the survey polygons (lane viaduct-levels 2026-12-18)"
+   }
   },
   {
    "id": "jan-evertsenstraat-ring-rail",
@@ -211,7 +217,10 @@
     "robert-fruinlaan-under-rail-4483-658"
    ],
    "verdict": "confirmed",
-   "notes": "Ortho: three rail decks over the Robert Fruinlaan; panorama 00491 is under them (pier, soffit)."
+   "notes": "Ortho: three rail decks over the Robert Fruinlaan; panorama 00491 is under them (pier, soffit).",
+   "game": {
+    "levelsHeld": "david-2026-12-17 level steps: the streetsUnder levels draw kerb-height steps between survey polygons under the deck, and polygons draped across them tear into slivers (check:viaducts edge faults over the ceiling); held out of the runtime until David decides whether the steps are drawn or smoothed (lane viaduct-draw 2026-12-17)"
+   }
   },
   {
    "id": "hemsterhuisstraat-ring-rail",

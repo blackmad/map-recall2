@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildPlaceIndex, normalizeName, placesFromSources, ringCentroid, searchPlaces } from './placeSearch.ts';
+import {
+  buildPlaceIndex, namedLinePlaces, namesAllowed, normalizeName, placesFromSources, ringCentroid, searchPlaces,
+} from './placeSearch.ts';
 
 const index = buildPlaceIndex(placesFromSources({
   boundaries: [
@@ -68,4 +70,35 @@ test('chain businesses at distinct locations are all kept, while same-spot dupli
     'a restaurant · Haarlemmerplein 31-H',
     'a restaurant · Bellamystraat 2-H',
   ]);
+});
+
+// ---- Streets, canals and artworks (feedback 8cdb8afb, 82fa59f3, 2026-12-17) ----
+
+test('same-name ways cluster into one street per place, standing on its longest way', () => {
+  const places = namedLinePlaces([
+    { name: 'Kerkstraat', path: [[52.3650, 4.8850], [52.3660, 4.8900]] },
+    { name: 'Kerkstraat', path: [[52.3661, 4.8901], [52.3662, 4.8910]] },
+    // A second Kerkstraat 10 km away is its own place.
+    { name: 'Kerkstraat', path: [[52.30, 5.04], [52.301, 5.041]] },
+    { name: '', path: [[52.36, 4.88], [52.37, 4.88]] },
+  ], 'street');
+  assert.equal(places.length, 2);
+  assert.ok(Math.abs(places[0].lat - 52.3655) < 1e-4 && Math.abs(places[0].lng - 4.8875) < 1e-4, 'the middle of the longest way');
+  assert.equal(places[0].kind, 'street');
+});
+
+test('street and canal names are listed outside a quiz ride only', () => {
+  assert.equal(namesAllowed({ freeRide: true, state: 4 }), true, 'Free Ride');
+  assert.equal(namesAllowed({ freeRide: false, state: 0 }), true, 'the menu');
+  assert.equal(namesAllowed({ freeRide: false, state: 4 }), false, 'a quiz ride');
+  assert.equal(namesAllowed({ freeRide: false, state: 6 }), false, 'a paused quiz ride');
+});
+
+test('an artwork is found by its name, its title and its artist', () => {
+  const art = buildPlaceIndex(placesFromSources({
+    art: [{ id: 'n2614500498', name: 'Erotica', lat: 52.368958, lng: 4.837588, k: 'sculpture', a: 'Erwin de Vries', y: '1973', t: 'Erotica (Erwin de Vries)' }],
+  }));
+  assert.equal(searchPlaces(art, 'erotica')[0].kind, 'art');
+  assert.equal(searchPlaces(art, 'erwin de vries')[0].name, 'Erotica');
+  assert.equal(searchPlaces(art, 'erotica')[0].detail, 'sculpture · Erwin de Vries, 1973');
 });

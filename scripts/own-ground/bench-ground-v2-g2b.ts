@@ -21,12 +21,13 @@ import { applyGroundV2, readGroundV2 } from '../../src/canalRecall/ownGround/gro
 import { groundV2Keep, v2OwnZone } from '../../src/canalRecall/ownGround/groundV2Keep.ts';
 import { floorCapsNear } from '../../src/canalRecall/ownGround/groundV2Caps.ts';
 import { CROSSINGS } from '../../src/canalRecall/ownGround/crossings.ts';
-import { decodeGrd2, frameOf } from '../../src/canalRecall/ownGround/groundV2Format.ts';
+import { FLAG_WORKER_SURFACE, decodeGrd2, frameOf } from '../../src/canalRecall/ownGround/groundV2Format.ts';
 import { buildPoseIndex, poseHeight, poseIndexBytes } from '../../src/canalRecall/ownGround/groundV2Pose.ts';
 import { setSourceTracing } from '../../src/canalRecall/ownGround/sourceTrace.ts';
 
-const HELP = `npx tsx scripts/own-ground/bench-ground-v2-g2b.ts [--dir=artifacts/ground-v2/staging] [--cells=a,b] [--lod=0|1] [--json=out.json]
-Per baked cell: today / g2a / g2b worker build ms, apply and pose ms, triangles and bytes sent, g2b look parity against g2a.`;
+const HELP = `npx tsx scripts/own-ground/bench-ground-v2-g2b.ts [--dir=artifacts/ground-v2/staging] [--cells=a,b] [--lod=0|1] [--json=out.json] [--g2c-zone]
+Per baked cell: today / g2a / g2b worker build ms, apply and pose ms, triangles and bytes sent, g2b look parity against g2a.
+--g2c-zone: G2c files take the G2c own zone (the runtime's \`?groundV2Zone=g2c\`), else the G2a zone (the default).`;
 const args = process.argv.slice(2);
 if (args.includes('--help')) { console.log(HELP); process.exit(0); }
 const opt = (n: string) => args.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
@@ -78,7 +79,7 @@ for (const key of keys) {
   const g2a = applyGroundV2(fullTraced, bytes, MeshoptDecoder, frame, store.cellRect(key)); const a2 = performance.now();
   const b0 = performance.now();
   const read = readGroundV2(bytes, MeshoptDecoder, frame, store.cellRect(key));
-  const zone = 'decoded' in read ? v2OwnZone(input, floorCapsNear(CROSSINGS, input.project, input.surface.datumNAP, input.rect, 2)) : null;
+  const zone = 'decoded' in read ? v2OwnZone(input, floorCapsNear(CROSSINGS, input.project, input.surface.datumNAP, input.rect, 2), (read.decoded.header.flags & FLAG_WORKER_SURFACE) !== 0 && args.includes('--g2c-zone')) : null;
   const keep = zone && 'decoded' in read ? groundV2Keep(read.decoded, store.cellRect(key), zone) : null;
   const bz = performance.now();
   const skipTraced = buildCell({ ...input, bakedSurface: keep ? keep.keep : true }); const b1 = performance.now();

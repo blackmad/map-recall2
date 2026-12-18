@@ -1,16 +1,28 @@
 // Jump to a place (2026-12-12): Cmd-K / Ctrl-K opens a search box over the
-// city's neighbourhoods, landmarks and named businesses; picking one starts a
-// Free Ride there (game-route.js `_jumpToPlace`). The ranking is
-// placeSearch.ts; this file is the palette and its keyboard.
+// city's neighbourhoods, landmarks, artworks, named businesses and, outside a
+// quiz ride, every named street and canal; picking one starts a Free Ride there
+// (game-route.js `_jumpToPlace`). The ranking is placeSearch.ts; this file is
+// the palette and its keyboard.
 //
-// Free Ride only shows names it may show: the palette searches places, not
-// streets or canals, so it cannot answer a quiz ride's question.
+// During a quiz ride (racing or paused, not Free Ride) streets and canals are
+// left out (`namesAllowed`), so the palette cannot answer the ride's question.
 
-import { buildPlaceIndex, placesFromSources, searchPlaces, type BoundaryRecord, type ClickPoiRowLike, type PlaceIndex, type SearchPlace } from './placeSearch';
+import {
+  buildPlaceIndex, namedLinePlaces, namesAllowed, placesFromSources, searchPlaces,
+  type ArtPointLike, type BoundaryRecord, type ClickPoiRowLike, type NamedLine, type PlaceIndex, type SearchPlace,
+} from './placeSearch';
 
 interface JumpGame {
   routePois?: Array<{ id: string; name?: string; lat: number; lng: number }>;
   _clickPoiInfo?: { rows?: ClickPoiRowLike[] } | null;
+  _streetArt?: { all?: () => ArtPointLike[] } | null;
+  freeRide?: unknown;
+  state?: unknown;
+  /** The ride's road graph (osm-loader.js): world-px segments and the projection that made them. */
+  osmLoader?: {
+    _roadSnapSegments?: Array<{ name?: string; points?: Array<{ x: number; y: number }> }> | null;
+    _lastCenterLat?: number; _lastCenterLng?: number; _lastOffsetX?: number; _lastOffsetY?: number;
+  } | null;
   _activeCity?: () => { extractPath?: string };
   _jumpToPlace?: (place: SearchPlace) => Promise<void> | void;
   _placeJumpOpen?: boolean;
@@ -30,7 +42,7 @@ const STYLE = `
 .pj-detail{font-size:13px;color:#6b6a63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pj-hint{margin:0;padding:8px 16px;font-size:12px;color:#6b6a63;border-top:1px solid #d4cfc3}`;
 
-const KIND_LABEL: Record<SearchPlace['kind'], string> = { area: 'Area', landmark: 'Landmark', business: 'Place' };
+const KIND_LABEL: Record<SearchPlace['kind'], string> = { area: 'Area', landmark: 'Landmark', street: 'Street', water: 'Water', art: 'Artwork', business: 'Place' };
 
 const game = () => (window as unknown as { canalRecallGame?: JumpGame }).canalRecallGame;
 
@@ -45,6 +57,41 @@ let index: PlaceIndex | null = null;
 let indexKey = '';
 let boundaries: BoundaryRecord[] | null = null;
 let boundariesLoading: Promise<void> | null = null;
+let water: SearchPlace[] | null = null;
+let waterLoading: Promise<void> | null = null;
+let streets: { from: unknown; places: SearchPlace[] } | null = null;
+
+/** World px per metre (constants.js PIXELS_PER_METER, roadProjection.ts). */
+const PPM = 3;
+
+/** Every named street of the ride's road graph, back in lat/lng (osm-loader.js projection inverted). */
+function streetPlaces(g: JumpGame): SearchPlace[] {
+  const l = g.osmLoader;
+  const segments = l?._roadSnapSegments;
+  if (!l || !segments?.length || !Number.isFinite(l._lastCenterLat) || !Number.isFinite(l._lastCenterLng)) return [];
+  if (streets?.from === segments) return streets.places;
+  const lat0 = l._lastCenterLat!, lng0 = l._lastCenterLng!, ox = l._lastOffsetX ?? 0, oy = l._lastOffsetY ?? 0;
+  const kLat = 111_320 * PPM, kLng = 111_320 * Math.cos(lat0 * Math.PI / 180) * PPM;
+  const lines: NamedLine[] = [];
+  for (const segment of segments) {
+    if (!segment.name || !segment.points?.length) continue;
+    lines.push({ name: segment.name, path: segment.points.map(p => [lat0 - (p.y - oy) / kLat, lng0 + (p.x - ox) / kLng] as [number, number]) });
+  }
+  streets = { from: segments, places: namedLinePlaces(lines, 'street') };
+  return streets.places;
+}
+
+function loadWater(g: JumpGame): Promise<void> {
+  if (water || waterLoading) return waterLoading ?? Promise.resolve();
+  const path = g._activeCity?.().extractPath;
+  if (!path) return Promise.resolve();
+  waterLoading = fetch(new URL(`${path}/water.json`, location.href))
+    .then(r => (r.ok ? r.json() : []))
+    .then((rows: NamedLine[]) => { water = Array.isArray(rows) ? namedLinePlaces(rows, 'water') : []; })
+    .catch(() => { water = []; })
+    .finally(() => { waterLoading = null; });
+  return waterLoading;
+}
 
 function loadBoundaries(g: JumpGame): Promise<void> {
   if (boundaries || boundariesLoading) return boundariesLoading ?? Promise.resolve();
@@ -61,9 +108,13 @@ function loadBoundaries(g: JumpGame): Promise<void> {
 function currentIndex(g: JumpGame): PlaceIndex {
   const landmarks = g.routePois ?? [];
   const businesses = g._clickPoiInfo?.rows ?? [];
-  const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}`;
+  const art = g._streetArt?.all?.() ?? [];
+  const names = namesAllowed(g);
+  const streetList = names ? streetPlaces(g) : [];
+  const waterList = names ? water ?? [] : [];
+  const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}:${art.length}:${streetList.length}:${waterList.length}`;
   if (!index || key !== indexKey) {
-    index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [] }));
+    index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [], art, streets: streetList, water: waterList }));
     indexKey = key;
   }
   return index;
@@ -130,7 +181,7 @@ function build() {
   input = document.createElement('input');
   input.className = 'pj-input';
   input.type = 'text';
-  input.placeholder = 'Jump to a place, shop or neighbourhood…';
+  input.placeholder = 'Jump to a place, street, shop or neighbourhood…';
   input.autocomplete = 'off';
   input.spellcheck = false;
   input.setAttribute('role', 'combobox');
@@ -167,10 +218,12 @@ export function openPlaceJump() {
   g._placeJumpOpen = true;
   if (g.input) { g.input.keys = {}; g.input.justPressed = {}; }
   input.value = '';
+  input.placeholder = namesAllowed(g) ? 'Jump to a place, street, shop or neighbourhood…' : 'Jump to a place, shop or neighbourhood…';
   results = []; selected = 0; render();
   dialog!.showModal();
   input.focus();
   void loadBoundaries(g).then(() => { if (dialog?.open && input.value) update(); });
+  if (namesAllowed(g)) void loadWater(g).then(() => { if (dialog?.open && input.value) update(); });
 }
 
 function otherDialogOpen() {

@@ -2,7 +2,7 @@
 // a record (spans, cuts, portals), byte-identical where no record lies.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CROSSINGS, crossingIndex, runtimeOf, floorCaps, gameDefaults, validateFile, validateRecord, type CrossingRecord, type LngLat } from './crossings';
+import { CROSSINGS, crossingIndex, mergeStreetsUnder, runtimeOf, floorCaps, gameDefaults, validateFile, validateRecord, type CrossingRecord, type LngLat } from './crossings';
 import type { Cut } from './tunnels';
 import { AUTHORED, CROSSING_FILES } from './crossingFiles';
 import type { Vec2 } from './surface';
@@ -74,6 +74,19 @@ test('game.carriedWays: validated, and carried into the runtime extract', () => 
   assert.deepEqual(rt.game, { cuts: 'none', carriedWays: { add: [7381785] } });
 });
 
+test('auto-checked records (review.by auto): validated, in the runtime marked auto, acting like reviewed ones', () => {
+  const auto = record({ id: 'test-auto', reviewed: null, evidence: { sources: ['BGT x'], ortho: [], panoramas: [], notes: '' }, review: { by: 'auto', checks: ['bgt-deck', 'clearance'], at: '2026-12-17' } });
+  assert.deepEqual(validateRecord(auto), []);
+  assert.match(validateRecord({ ...auto, review: { by: 'auto', checks: [], at: '2026-12-17' } }).join(), /review must be/);
+  assert.match(validateRecord({ ...auto, reviewed: { by: 'x', on: '2026-12-17', verdict: 'confirmed' }, evidence: { ...auto.evidence, ortho: ['c'], panoramas: ['p'] } }).join(), /at once/);
+  const rt = runtimeOf([auto, record()]).records;
+  assert.equal(rt.length, 2);
+  assert.equal(rt[0].auto, true);
+  assert.ok(!('auto' in rt[1]));
+  assert.equal(crossingIndex(rt, project).size, 2);
+  assert.equal(runtimeOf([record({ reviewed: null })]).records.length, 0);
+});
+
 test('heights.streetsUnder: one level per ground polygon under the deck, validated, kept in the runtime; absent = as before', () => {
   const base = record();
   const sq: LngLat[] = [[4.9, 52.37], [4.9001, 52.37], [4.9001, 52.3701], [4.9, 52.3701]];
@@ -88,21 +101,64 @@ test('heights.streetsUnder: one level per ground polygon under the deck, validat
   if (base.heights.soffit !== undefined) assert.match(errs({ streetsUnder: [{ ...su, nap: base.heights.soffit + 1 }] }), /under the soffit/);
   const rt = runtimeOf([withSu]).records[0];
   assert.deepEqual(rt.heights.streetsUnder?.map(x => x.nap), [-0.3, 1.2]);
-  assert.equal(rt.heights.streetsUnder?.[0].source, 'BGT wegdeel G0363.x');
+  assert.ok(!('source' in rt.heights.streetsUnder![0]), 'the runtime leaves the sources to the register');
   assert.ok(!('streetsUnder' in runtimeOf([base]).records[0].heights));
 });
 
-test('auto-checked records (review.by auto): validated, in the runtime marked auto, acting like reviewed ones', () => {
-  const auto = record({ id: 'test-auto', reviewed: null, evidence: { sources: ['BGT x'], ortho: [], panoramas: [], notes: '' }, review: { by: 'auto', checks: ['bgt-deck', 'clearance'], at: '2026-12-17' } });
-  assert.deepEqual(validateRecord(auto), []);
-  assert.match(validateRecord({ ...auto, review: { by: 'auto', checks: [], at: '2026-12-17' } }).join(), /review must be/);
-  assert.match(validateRecord({ ...auto, reviewed: { by: 'x', on: '2026-12-17', verdict: 'confirmed' }, evidence: { ...auto.evidence, ortho: ['c'], panoramas: ['p'] } }).join(), /at once/);
-  const rt = runtimeOf([auto, record()]).records;
-  assert.equal(rt.length, 2);
-  assert.equal(rt[0].auto, true);
-  assert.ok(!('auto' in rt[1]));
-  assert.equal(crossingIndex(rt, project).size, 2);
-  assert.equal(runtimeOf([record({ reviewed: null })]).records.length, 0);
+test('game.levelsHeld: the streetsUnder levels stay in the record, out of the runtime; validated (lane viaduct-draw 2026-12-17)', () => {
+  const base = record();
+  const sq: LngLat[] = [[4.9, 52.37], [4.9001, 52.37], [4.9001, 52.3701], [4.9, 52.3701]];
+  const su = { ring: sq, nap: -0.3, source: 'BGT wegdeel G0363.x' };
+  const held = record({ heights: { ...base.heights, streetsUnder: [su] }, game: { levelsHeld: 'david-2026-12-17 level steps' } });
+  assert.deepEqual(validateRecord(held), []);
+  const rt = runtimeOf([held]).records[0];
+  assert.ok(!('streetsUnder' in rt.heights), 'held: no levels in the runtime');
+  assert.equal(rt.heights.streetUnder, base.heights.streetUnder, 'streetUnder stays');
+  assert.equal(held.heights.streetsUnder?.length, 1, 'the record keeps its data');
+  assert.match(validateRecord(record({ game: { levelsHeld: 'x' } })).join(), /levelsHeld/, 'nothing to hold');
+  assert.match(validateRecord(record({ heights: { ...base.heights, streetsUnder: [su] }, game: { levelsHeld: ' ' } })).join(), /levelsHeld/, 'no reason');
+  // The three held hand records (Jan van Galenstraat's levels are back, flat: the test below): the runtime has no
+  // levels for them, their files keep them.
+  const ids = ['robert-fruinlaan-ring-rail', 'a10-coen-junction-over-rail', 'solitudolaan-rail'];
+  for (const id of ids) {
+    const a = AUTHORED.find(r => r.id === id)!, c = CROSSINGS.find(r => r.id === id)!;
+    assert.ok(a.game?.levelsHeld && a.heights.streetsUnder?.length, `${id}: held in the register`);
+    assert.ok(!c.heights.streetsUnder, `${id}: no levels in the runtime`);
+  }
+});
+
+test('game.levelsFlat: the floor caps lay the whole region at the lowest level, the levels stay in the runtime (lane viaduct-levels 2026-12-18)', () => {
+  const base = record();
+  const sq: LngLat[] = [[4.9, 52.37], [4.9001, 52.37], [4.9001, 52.3701], [4.9, 52.3701]];
+  const su = [{ ring: sq, nap: -0.3, source: 'BGT wegdeel G0363.x' }, { ring: sq, nap: 0.4, source: 'BGT wegdeel G0363.y' }];
+  const flat = record({ heights: { ...base.heights, streetsUnder: su }, game: { levelsFlat: 'david-2026-12-18 level steps smoothed' } });
+  assert.deepEqual(validateRecord(flat), []);
+  const rt = runtimeOf([flat]).records[0];
+  assert.deepEqual(rt.heights.streetsUnder?.map(x => x.nap), [-0.3, 0.4], 'the levels stay in the runtime');
+  const project = (p: LngLat): Vec2 => [p[0] * 1e5, p[1] * 1e5];
+  const [cap] = floorCaps([rt], project);
+  assert.equal(cap.levels, undefined, 'no level polygons: no steps');
+  assert.equal(cap.streetNAP, Math.min(base.heights.streetUnder ?? Infinity, -0.3), 'the lowest level');
+  const [plain] = floorCaps(runtimeOf([record({ heights: { ...base.heights, streetsUnder: su } })]).records, project);
+  assert.equal(plain.levels?.length, 2, 'without it each polygon at its own level');
+  assert.match(validateRecord(record({ game: { levelsFlat: 'x' } })).join(), /levelsFlat/, 'nothing to flatten');
+  assert.match(validateRecord(record({ heights: { ...base.heights, streetsUnder: su }, game: { levelsFlat: 'x', levelsHeld: 'y' } })).join(), /levelsFlat/, 'not both');
+  const jvg = CROSSINGS.find(r => r.id === 'jan-van-galenstraat-ring-rail')!;
+  assert.ok(jvg.game?.levelsFlat && jvg.heights.streetsUnder?.length && !jvg.game.levelsHeld, 'Jan van Galenstraat: levels back, flat');
+});
+
+test('mergeStreetsUnder: touching entries within 0.1 m merge (area-weighted); apart, higher or holed ones stay', () => {
+  const sq = (x: number, y: number, w = 1e-4): LngLat[] => [[x, y], [x + w, y], [x + w, y + w], [x, y + w]];
+  const a = { ring: sq(4.9, 52.37), nap: 0 }, b = { ring: sq(4.9001, 52.37), nap: 0.08 }, c = { ring: sq(4.9002, 52.37), nap: 0.5 }, far = { ring: sq(4.91, 52.37), nap: 0.02 };
+  const m = mergeStreetsUnder([a, b, c, far]);
+  assert.equal(m.length, 3);
+  const ab = m.find(e => e.ring.some(p => p[0] === 4.9) && e.ring.some(p => Math.abs(p[0] - 4.9002) < 1e-12))!;
+  assert.ok(ab && Math.abs(ab.nap - 0.04) < 1e-4, 'a and b touch and merge at the mean');
+  assert.ok(m.some(e => e.nap === 0.5) && m.some(e => e.nap === 0.02));
+  // A chain may not widen past the limit: 0, 0.08, 0.16 side by side make two groups.
+  assert.equal(mergeStreetsUnder([a, b, { ring: sq(4.9002, 52.37), nap: 0.16 }]).length, 2);
+  // A ring round a hole stays apart from the ring that would close it only when the union is one polygon without holes.
+  assert.deepEqual(mergeStreetsUnder([]), []);
 });
 
 test('an empty register changes nothing (byte-identical)', () => {

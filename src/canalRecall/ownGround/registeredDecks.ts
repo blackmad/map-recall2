@@ -50,6 +50,27 @@ export const RING_REACH_MAX_M = 40;
 /** A stretch inside one record longer than this lies on the AHN relief at its ends, not on the record's levels, metres. */
 export const GRADE_CHAIN_MAX_M = 150;
 
+/**
+ * A bridge chain whose way deck crosses at most this much water and runs into a registered road deck is drawn whole as
+ * the registered deck (groundStore.ts planWayDecks), metres: a ditch or a canal under the record's structure.
+ */
+export const REGISTERED_WATER_MAX_M = 40;
+
+/**
+ * Is a water way deck far under a registered deck's level (more than CARRIED_DECK_TOL_M under the record's deck top, or
+ * its highest grade side)? The way decks over water stand at the banks' level (a canal bridge): the A10's bridge over
+ * the Amstel (Ringweg-Zuid 1093952223, 152 m of water) drew at the quay while its record's land span stands 8 m up.
+ * The registered deck then takes the whole chain whatever its water's length (groundStore.ts).
+ */
+export function waterDeckUnder(q: Pick<DeckProfile, 'x' | 'y' | 's' | 'h'>, deck: Pick<RegisteredDeck, 'deckTopZ' | 'grades'>, ground: (x: number, y: number) => number): boolean {
+  const level = deck.deckTopZ ?? (deck.grades.length ? Math.max(...deck.grades.map(g => g.z)) : undefined);
+  if (level === undefined) return false;
+  const n = q.s.length, z0 = ground(q.x[0], q.y[0]), z1 = ground(q.x[n - 1], q.y[n - 1]), len = q.s[n - 1] || 1;
+  let top = -Infinity;
+  for (let i = 0; i < n; i++) top = Math.max(top, z0 + (z1 - z0) * q.s[i] / len + q.h[i]);
+  return level - top > CARRIED_DECK_TOL_M;
+}
+
 /** A record's road deck in the local frame, its levels in scene z (NAP − the relief's datum). */
 export interface RegisteredDeck {
   id: string;
@@ -246,7 +267,7 @@ export function gradeTarget(x: ArrayLike<number>, y: ArrayLike<number>, s: Array
  * Stations every WAY_DECK_STEP_M, APPROACH_M past the way's ends straight; the deck span the stretch plus ABUTMENT_M at
  * each end; `h` the target top (gradeTarget) over the chord between `ground` at the line's ends, never under it.
  */
-export function registeredDeckProfile(w: WayDeckInput, decks: readonly RegisteredDeck[], ground: (x: number, y: number) => number, claimed: (x: number, y: number) => boolean, opts: { trim?: boolean; out?: boolean; idSuffix?: string } = {}): DeckProfile | null {
+export function registeredDeckProfile(w: WayDeckInput, decks: readonly RegisteredDeck[], ground: (x: number, y: number) => number, claimed: (x: number, y: number) => boolean, opts: { trim?: boolean; out?: boolean; idSuffix?: string; /** Stations here count as the stretch too (a water span the deck takes whole: groundStore.ts, REGISTERED_WATER_MAX_M). */ alsoOn?: (x: number, y: number) => boolean } = {}): DeckProfile | null {
   const ramps = opts;
   if (w.points.length < 2 || !nearRegistered(decks, w.points)) return null;
   const pts: Vec2[] = [];
@@ -281,7 +302,8 @@ export function registeredDeckProfile(w: WayDeckInput, decks: readonly Registere
   for (const d of at) if (d) count.set(d.id, (count.get(d.id) ?? 0) + 1);
   if (!count.size) return null;
   const id = [...count].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0][0];
-  let first = at.findIndex(d => !!d), last = n - 1 - [...at].reverse().findIndex(d => !!d);
+  const on = opts.alsoOn ? all.map((p, i) => !!at[i] || opts.alsoOn!(p[0], p[1])) : at.map(d => !!d);
+  let first = on.indexOf(true), last = on.lastIndexOf(true);
   // `trim` (a carried way without the bridge tag, planned after the tagged ones): the stations another deck already
   // carries at either end come off (the untagged piece of a motorway that runs on from a bridge piece's deck).
   const first0 = first, last0 = last;
@@ -306,7 +328,9 @@ export function registeredDeckProfile(w: WayDeckInput, decks: readonly Registere
   // streets under it).
   const rec = decks.find(d => d.id === id)!, grades: RegisteredDeck['grades'] = [];
   for (const rid of [...count.keys()].sort()) { const r = decks.find(d => d.id === rid)!; grades.push(...r.grades); }
-  const target = gradeTarget(x, y, s, run, { grades, ...(rec.deckTopZ !== undefined ? { deckTopZ: rec.deckTopZ } : {}) });
+  // The grade chain's length (GRADE_CHAIN_MAX_M) is the stretch inside the rings; an `alsoOn` water span lies level with it.
+  const ringFirst = at.findIndex(d => !!d), ringLast = n - 1 - [...at].reverse().findIndex(d => !!d);
+  const target = gradeTarget(x, y, s, opts.alsoOn ? [s[Math.max(first, ringFirst)], s[Math.min(last, ringLast)]] : run, { grades, ...(rec.deckTopZ !== undefined ? { deckTopZ: rec.deckTopZ } : {}) });
   const z0 = ground(x[0], y[0]), z1 = ground(x[n - 1], y[n - 1]);
   // Only onto an approach: the line's end within CARRIED_DECK_TOL_M of the deck's level there (the carried approaches
   // measured −0.74..+2.15 m from the deck top). Far below it the way ends where another deck of the record takes the
@@ -326,4 +350,19 @@ export function registeredDeckProfile(w: WayDeckInput, decks: readonly Registere
     id: `OSM${w.id}${opts.idSuffix ?? ''}`, name: w.name, family: DRY_WAY_DECK, x, y, s, h, halfWidth: hw, water: null, deck, bbox: [bx0, by0, bx1, by1],
     wayEnds: [run], registered: id,
   };
+}
+
+/**
+ * A water way deck (wayDecks.ts, `water` set) whose span runs on into a registered deck's carriageway (`onRegistered`:
+ * the registered deck's claim, claimSpan) ends where that begins, on the side away from its water: the registered deck
+ * carries the land span at the record's level, the water deck the canal (lane viaduct-draw 2026-12-17: the Kraaienplein
+ * over the Buiksloterweg). A water deck whose water stretch the registered deck reaches is left as it is.
+ */
+export function cutWaterDeckAt(q: DeckProfile, onRegistered: (x: number, y: number) => boolean): void {
+  if (!q.water) return;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < q.s.length; i++) if (q.s[i] >= q.deck[0] && q.s[i] <= q.deck[1] && onRegistered(q.x[i], q.y[i])) { lo = Math.min(lo, q.s[i]); hi = Math.max(hi, q.s[i]); }
+  if (lo > hi) return;
+  if (lo > q.water[1]) q.deck = [q.deck[0], Math.max(q.water[1], lo - WAY_DECK_STEP_M)];
+  else if (hi < q.water[0]) q.deck = [Math.min(q.water[0], hi + WAY_DECK_STEP_M), q.deck[1]];
 }

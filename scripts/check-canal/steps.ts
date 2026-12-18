@@ -1,20 +1,22 @@
 /**
  * The steps of the pre-integration gate (`npm run check:canal`), run by scripts/check-canal.ts.
  *
- * Four parts, the same four CI runs as separate jobs (`check:canal:core|rail|rest|joins`):
+ * Five parts, the same five CI runs as separate jobs (`check:canal:core|rail|rest|joins|ground`):
  *
  *   core   lint and the builds (in order, fail-fast), then the typed checks and the Storybook build;
  *   rail   the bridge-gap and rail-street ground regressions;
  *   rest   the house, landmark, look, engine and content checks (a 75-step `&&` chain in package.json until
  *          2026-11-29);
  *   joins  the city-wide rail join check.
+ *   ground check:ground-spots and check:viaducts, out of rest (2026-12-18): beside them on CI's 4-core runner the
+ *          look specs timed out (3 of 4 main runs, 12-17/18), and rest ran 44–56 min of a 60 min job timeout.
  *
  * Until 2026-11-29 `check:canal` ran the four one after another (~30 min on the Mac); now one runner takes every
  * step of every part, several at a time, the long poles split into shards. Nothing was dropped:
  * scripts/check-canal/coverage.ts compares the leaf commands with the old chain's (`npm run test:check-canal`).
  */
-export type Part = 'core' | 'rail' | 'rest' | 'joins';
-export const PARTS: readonly Part[] = ['core', 'rail', 'rest', 'joins'];
+export type Part = 'core' | 'rail' | 'rest' | 'joins' | 'ground';
+export const PARTS: readonly Part[] = ['core', 'rail', 'rest', 'joins', 'ground'];
 
 export interface Step {
   /** Label in the progress lines and the summary; unique. */
@@ -95,6 +97,7 @@ export const CORE_CHECKS = [
   'test:coplanar-surfaces',
   'test:landmark-fronts',
   'test:houseboats',
+  'check:oneoff-boats',
   'test:facade-extras',
   'test:shopfronts',
   'test:new-build-gaps',
@@ -184,9 +187,9 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'test:markets', 'test:terraces', 'check:tunnels', 'check:ground-spots', 'check:viaducts', 'test:map-guard',
+  'check:pilaster-tone', 'test:markets', 'test:terraces', 'check:tunnels', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
-  'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images',
+  'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'test:bag-tiles',
   'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:building-passages',
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'test:building-types',
@@ -209,6 +212,9 @@ export const REST_CHECKS = [
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
   'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback',
 ];
+
+/** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */
+export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts'];
 
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
 export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric']);
@@ -269,6 +275,7 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
       add('rail', 'check:rail-street');
     }
     if (part === 'rest') for (const entry of REST_CHECKS) add('rest', entry);
+    if (part === 'ground') for (const entry of GROUND_CHECKS) add('ground', entry);
     if (part === 'joins') {
       // Shards inside one process tree, merged before the pins and the ratchet are judged (check-rail-joins.ts).
       add('joins', 'check:rail-joins', railJoinJobs > 1 ? { name: `check:rail-joins [${railJoinJobs} shards]`, args: [`--jobs=${railJoinJobs}`], slots: railJoinJobs } : {});
