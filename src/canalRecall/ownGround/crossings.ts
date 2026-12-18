@@ -578,7 +578,8 @@ function slice(c: Cut, i: number, j: number): Cut {
  * lower, is its level, in the bake, the runtime caps and check:viaducts alike (caps only lower).
  */
 /** The gradient [ox, oy, gx, gy] of a level running from z0 at a to z1 at b (along the line a→b; flat across it). */
-function slopeOf(a: Vec2, z0: number, b: Vec2, z1: number): readonly [number, number, number, number] {
+/** A sloped level's gradient from `from` (z0) to `to` (z1): [ox, oy, gx, gy] (groundV2Caps.ts FloorCap.grad). */
+export function slopeOf(a: Vec2, z0: number, b: Vec2, z1: number): readonly [number, number, number, number] {
   const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1;
   return [a[0], a[1], (z1 - z0) * dx / l2, (z1 - z0) * dy / l2];
 }

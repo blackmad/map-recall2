@@ -32,7 +32,7 @@ import { dirname, join } from 'node:path';
 import { GroundStore, fromLocal, toLocal, waterTest } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell, GROUND_LAYERS, type BuiltCell, type GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { LEVELS_HEIGHTS_PATH, withLevelHeights, type LevelHeightsFile } from '../../src/canalRecall/ownGround/levels/levelHeights.ts';
-import { CROSSINGS, insideRing, runtimeOf, type CrossingFile, type CrossingRuntime } from '../../src/canalRecall/ownGround/crossings.ts';
+import { CROSSINGS, insideRing, slopeOf, runtimeOf, type CrossingFile, type CrossingRuntime } from '../../src/canalRecall/ownGround/crossings.ts';
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { carriedStretches, ROAD_CARRIES, registeredRoadDecks } from '../../src/canalRecall/ownGround/registeredDecks.ts';
 import { wayDeckHighway } from '../../src/canalRecall/ownGround/wayDecks.ts';
@@ -160,10 +160,11 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
     for (const k of keys) await meshOf(k);
     // The street levels under the decks: each heights.streetsUnder polygon at its own, elsewhere streetUnder (else the
     // lowest of them, as the caps take it: crossings.ts floorCaps).
-    const levels = (r.heights.streetsUnder ?? []).map(s => ({ ring: s.ring.map(p => toLocal(p[0], p[1])) as Vec2[], z: s.nap - datum })).sort((a, b) => a.z - b.z); // lowest first, as crossings.ts floorCaps
+    // A level with from/to (levels step 2) slopes along its street, as its floor cap does (crossings.ts slopeOf).
+    const levels = (r.heights.streetsUnder ?? []).map(s => ({ ring: s.ring.map(p => toLocal(p[0], p[1])) as Vec2[], z: s.nap - datum, grad: s.from && s.to ? slopeOf(toLocal(s.from[0], s.from[1]), s.nap, toLocal(s.to.at[0], s.to.at[1]), s.to.nap) : undefined })).sort((a, b) => a.z - b.z); // lowest first, as crossings.ts floorCaps
     const streetNAP = r.heights.streetUnder ?? (levels.length ? Math.min(...r.heights.streetsUnder!.map(s => s.nap)) : undefined);
     const streetZ = streetNAP !== undefined ? streetNAP - datum : undefined;
-    const levelAt = (x: number, y: number): number | undefined => levels.find(l => insideRing(l.ring, x, y))?.z ?? streetZ;
+    const levelAt = (x: number, y: number): number | undefined => { const l = levels.find(q => insideRing(q.ring, x, y)); return l ? l.z + (l.grad ? (x - l.grad[0]) * l.grad[2] + (y - l.grad[1]) * l.grad[3] : 0) : streetZ; };
     const headroomAt = (x: number, y: number) => { const z = levelAt(x, y); return r.heights.deckTop !== undefined && z !== undefined ? r.heights.deckTop - datum - z : 0; };
     const headroom = r.heights.deckTop !== undefined && streetNAP !== undefined ? r.heights.deckTop - Math.min(streetNAP, ...levels.map(l => l.z + datum)) : 0;
     // Saddle: the relief every 2 m inside the rings, less the taper's allowance from the ground outside the abutments.
