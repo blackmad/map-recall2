@@ -50,7 +50,7 @@ const WORDS: Partial<Record<RetailTemplate, string>> = {
   salon: 'KAPPERSHUIS', minimarket: 'AVONDMARKT', beautySalon: 'STUDIO GLOW',
   jeweller: 'KENNETH', furnishing: 'HUIS & STIJL', laundry: 'SUPERVORM',
   fishmonger: 'MOLENAAR', gallery: 'GALERIE PRINS', famHoreca: 'DE KROON',
-  famGoods: 'DE KINKER', famServices: 'STUDIO WEST', famHealth: 'FYSIOWEST',
+  famGoods: 'WINKEL', famServices: 'STUDIO WEST', famHealth: 'FYSIOWEST',
   famFood: 'OLIJCK', coffeeBar: 'TRAKTEREN', hotel: 'AMBASSADE',
   dentalClinic: 'TANDARTS JORDAAN', fitness: 'STUDIO KRACHT', homeShop: 'DE KASSTUGA',
   deli: 'CAULILS', wineShop: 'CHABROL', electronics: 'RADIO HOLI',
@@ -71,6 +71,7 @@ const NAMES: Record<string, string> = {
   moneyTransfer: 'Money transfer', gallgall: 'Gall & Gall', mcdonalds: "McDonald's",
   brownBar: 'Brown cafe', redLight: 'Red-light window', toko: 'Toko',
   turkishBakery: 'Turkish bakery', smartshop: 'Smartshop', coffeeshop: 'Coffeeshop',
+  famGoods: 'Shop, trade unknown',
 };
 
 const SIZE = 512, LOGO = 207, SPAN = 6, GROUND = 3.2, CW = 760, CH = 470, W = Number(arg('width') ?? 480), H = Math.round(W * CH / CW);
