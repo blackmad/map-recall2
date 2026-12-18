@@ -51,7 +51,17 @@ export interface RetailBaysExtract {
   models: Record<string, RetailBayMode>;
   /** pand -> its bays, left to right. */
   bays: Record<string, RetailBay[]>;
+  /**
+   * model -> the anchor its ground base is taken at (a hand-built landmark stands on the lowest relief within
+   * LANDMARK_BASE_HALF_M of its placement anchor, signature-landmarks-source.js _applyGroundBase), so its bays' live fronts
+   * stand on the same base, not on their pand's footprint relief. Absent for block-face chunk models (each pand on its own
+   * relief, as the fronts are).
+   */
+  anchors?: Record<string, LngLat>;
 }
+
+/** A hand-built landmark's ground base: the lowest relief in a square of this half-width round its anchor (m). */
+export const LANDMARK_BASE_HALF_M = 3;
 
 /** `scripts/retail-bays/allow.json`: the reviewed list. A model takes part only when named here. */
 export interface RetailBaysAllowList {

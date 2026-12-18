@@ -33,3 +33,13 @@ test('retail-bays.json (when published) holds only allow-listed models in their 
     assert.ok(!isProtectedName(id) && !isProtectedName(catalogue[id]?.name ?? ''), id);
   }
 });
+
+test("retail-bays.json's anchors are its hand-built models' placement anchors (the base the model stands on)", () => {
+  const p = path.join(ROOT, 'public/data/extracts/amsterdam/retail-bays.json');
+  if (!fs.existsSync(p)) return;
+  const x = JSON.parse(fs.readFileSync(p, 'utf8')) as RetailBaysExtract;
+  for (const id of Object.keys(x.models)) {
+    const anchor = catalogue[id]?.chunkPands ? undefined : catalogue[id]?.placement?.anchor;
+    assert.deepEqual(x.anchors?.[id], anchor, id);
+  }
+});

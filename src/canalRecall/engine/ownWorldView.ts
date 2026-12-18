@@ -87,6 +87,7 @@ import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
 import { activeViewPriority, publishViewPriority, viewPriorityMode, viewRank, viewSamples, wantsViewPriority, type ViewPriority } from './viewPriority';
+import { LANDMARK_BASE_HALF_M } from '../retailBays/types';
 
 declare const CANVAS_W: number;
 declare const CANVAS_H: number;
@@ -1107,6 +1108,10 @@ export class OwnWorldView implements WorldViewOracles {
       // Lane F4: the wall feet drape to the relief (before the bases, so the first lift drapes).
       tb.setGroundFoot?.(ground.footHeight ?? null);
       tb.setGroundBase((feature: any) => {
+        // A live retail bay's front (`<id>:bay`) stands on its hand-built model's anchor base, as the model does
+        // (retailBays/table.ts retailBayGroundFeature).
+        const anchor = feature?.properties?.retailBayAnchor;
+        if (Array.isArray(anchor)) return ground.pointBase(anchor as [number, number], LANDMARK_BASE_HALF_M);
         const g = feature?.geometry;
         const ring = g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates[0]?.[0] : null;
         return ring && ring.length >= 3 ? ground.footprintBase(ring) : null;

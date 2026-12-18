@@ -98,6 +98,7 @@ import { nearRoomTiles, nearRoomsOn, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roo
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
+import { retailBayGroundFeature } from './retailBays/table.js';
 /** A range drawn only while its covering model shows: a model front's board (`:front`) or a retail bay (`:bay`). */
 const modelFrontBase = (id: string): string | null => boardBase(id) ?? retailBayBase(id);
 import { shop3dInteriorsOn } from './shopProps/flags.js';
@@ -2426,7 +2427,7 @@ export class ThreeBuildings {
       if (!this.THREE || this.look !== this.requestedLook || !this.currentSource(job.key, job.source)) { this.staged.shift(); continue; }
       if (this.groundBase && !job.key.startsWith(BOAT_PREFIX) && !job.lift) {
         const features = new Map<string, Feature>();
-        for (const f of job.source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); features.set(id + RETAIL_BAY_SUFFIX, f); } }
+        for (const f of job.source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); features.set(id + RETAIL_BAY_SUFFIX, retailBayGroundFeature(f, id)); } }
         for (const r of job.chunk.ranges) { const base = r.id.includes(CELL_PANE_SUFFIX + '@') ? cellPaneBase(r.id) : null; const f = base !== null ? features.get(base) : undefined; if (f) features.set(r.id, f); }
         job.lift = { applied: new Map(), pending: new Set(job.chunk.ranges.map(r => r.id)), features };
         job.ranges = new Map(job.chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
@@ -2478,7 +2479,7 @@ export class ThreeBuildings {
     let lift: GroundLift | undefined = staged;
     if (!lift && this.groundBase && !key.startsWith(BOAT_PREFIX)) {
       const features = new Map<string, Feature>();
-      for (const f of source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); features.set(id + RETAIL_BAY_SUFFIX, f); } }
+      for (const f of source) { const id = String((f.properties as any)?.id ?? (f as any).id ?? ''); if (id) { features.set(id, f); features.set(id + PANE_SUFFIX, f); features.set(id + CELL_PANE_SUFFIX, f); features.set(id + MODEL_FRONT_SUFFIX, f); features.set(id + RETAIL_BAY_SUFFIX, retailBayGroundFeature(f, id)); } }
       for (const r of chunk.ranges) { const base = r.id.includes(CELL_PANE_SUFFIX + '@') ? cellPaneBase(r.id) : null; const f = base !== null ? features.get(base) : undefined; if (f) features.set(r.id, f); }
       lift = { applied: new Map(), pending: new Set(chunk.ranges.map(r => r.id)), features };
       const ranges = new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));

@@ -34,6 +34,9 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
     const open = sc.bays.some(b => (b.mode ?? 'open') === 'open');
     const v = modelVerdict(sc.model, allow, catalogue.get(sc.model) ?? { id: sc.model }, open);
     if (!v.ok) { refused[sc.model] = v.why; continue; }
+    // A hand-built landmark stands on its anchor's base (types.ts anchors); a block-face chunk pand by pand.
+    const entry = catalogue.get(sc.model), anchor = entry?.chunkPands ? undefined : entry?.placement?.anchor;
+    if (anchor && sc.bays.length) (out.anchors ??= {})[sc.model] = [anchor[0], anchor[1]];
     for (const b0 of sc.bays) {
       const bay: RetailBay = { ...b0, model: sc.model, mode: v.mode, depthM: b0.depthM ?? RETAIL_BAY_DEFAULT_DEPTH_M };
       const p = bayProblems(bay);

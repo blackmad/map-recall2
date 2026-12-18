@@ -9,7 +9,7 @@ const PROTECTED_RE = /(kerk|church|kapel|chapel|synagoge|synagogue|moskee|mosque
 /** A name that names a protected building (a hotel, church, museum, venue, station, civic building, monument). */
 export const isProtectedName = (name: string): boolean => PROTECTED_RE.test(name.replace(/[-_]/g, ' '));
 
-export type CatalogueEntry = { id: string; name?: string; retailBays?: boolean; buildingCategory?: string };
+export type CatalogueEntry = { id: string; name?: string; retailBays?: boolean; buildingCategory?: string; placement?: { anchor?: [number, number] }; chunkPands?: unknown };
 
 /**
  * The verdict on one model: its mode, or the reason it is refused. `entry` is its catalogue record (signature-landmarks

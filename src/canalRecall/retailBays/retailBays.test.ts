@@ -60,3 +60,30 @@ test('bay records are checked', () => {
   assert.deepEqual(bayProblems(bay), []);
   assert.equal(bayProblems({ ...bay, pandId: '12', y1: 0.5, paint: 'red' }).length, 3);
 });
+
+// Baarsjesweg 310-312 (roodenburgh-surinamestraat, in-game frame 2026-12-18): the model stands on its anchor's base at
+// Surinameplein, the pand's footprint relief ~1 m higher, so the live fronts hung a metre over their voids' floors.
+test("a hand-built model's bays take their ground base at its anchor; a block-face chunk's pand by pand", async () => {
+  const { retailBayAnchor, retailBayGroundFeature } = await import('./table.js');
+  const hand: RetailBay = { ...bay, pandId: '0363100012068796', model: 'roodenburgh-surinamestraat' };
+  setRetailBays({ version: 1, generated: 'x', models: { 'chunk-face-test': 'open', 'roodenburgh-surinamestraat': 'open' }, bays: { [bay.pandId]: [bay], [hand.pandId]: [hand] }, anchors: { 'roodenburgh-surinamestraat': [4.85402363, 52.35877819] } });
+  try {
+    assert.deepEqual(retailBayAnchor(`NL.IMBAG.Pand.${hand.pandId}`), [4.85402363, 52.35877819]);
+    assert.equal(retailBayAnchor(bay.pandId), undefined, 'a chunk model: the pand base');
+    const f = { type: 'Feature', properties: { id: `NL.IMBAG.Pand.${hand.pandId}`, height: 17 }, geometry: null };
+    const g = retailBayGroundFeature(f, String(f.properties.id));
+    assert.deepEqual((g.properties as { retailBayAnchor?: unknown }).retailBayAnchor, [4.85402363, 52.35877819]);
+    assert.equal(f.properties.height, 17); assert.ok(!('retailBayAnchor' in f.properties), 'the pand feature itself is untouched');
+    const c = { type: 'Feature', properties: { id: bay.pandId } };
+    assert.equal(retailBayGroundFeature(c, bay.pandId), c, 'no anchor: the same feature');
+  } finally { setRetailBays(null); }
+});
+
+test('the build: anchors for hand-built models with a placement, none for chunk models', async () => {
+  const { buildRetailBays } = await import('../../../scripts/retail-bays/build.ts');
+  const sc = (model: string) => ({ schema: 'retail-bays-sidecar-v1' as const, model, bays: [{ pandId: bay.pandId, a: bay.a, b: bay.b, y0: 0.35, y1: 3, depthM: 4 }] });
+  const allow: RetailBaysAllowList = { models: { 'hand-row': { mode: 'open', kind: 'shop-row', why: 't' }, 'chunk-face-x': { mode: 'open', kind: 'shop-row', why: 't' } } };
+  const catalogue = new Map([['hand-row', { id: 'hand-row', placement: { anchor: [4.9, 52.37] as [number, number] } }]]);
+  const { extract } = buildRetailBays([sc('hand-row'), sc('chunk-face-x')], allow, catalogue, 'x');
+  assert.deepEqual(extract.anchors, { 'hand-row': [4.9, 52.37] });
+});
