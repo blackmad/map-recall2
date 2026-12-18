@@ -1,0 +1,21 @@
+{
+ "schema": "retail-bays-sidecar-v1",
+ "model": "oudezijds-voorburgwal-92-160",
+ "bays": [
+  {
+   "pandId": "0363100012179021",
+   "a": [
+    4.89724061,
+    52.37327854
+   ],
+   "b": [
+    4.89726014,
+    52.37329326
+   ],
+   "y0": 0.8,
+   "y1": 3.6,
+   "depthM": 3.769,
+   "paint": "#eae5d7"
+  }
+ ]
+}

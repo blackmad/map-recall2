@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {clipSlab, houseShells, isParty} from './canal-ensemble-kit';
 import {clawOutline, neckGable} from './neck-gable';
 import {stoop} from './canal-front-kit';
@@ -207,8 +207,9 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
         s: [18.47, 26.06],
         bands: [[99, C.brick]],
         wins: [
-          {s: 19.9, w: 1.45, y: [0.05, 2.6], o: DOOR([], C.dark, C.darkFrame)},
-          {s: 22.3, w: 1.55, y: [0.05, 2.45], o: DOOR([], C.dark, C.darkFrame)},
+          // the two wide ground doors are Love Boutique's shop: open retail bays (live retail, 2D sweep 2026-12-18)
+          retailBay(19.9, 1.45, [0.05, 2.6]),
+          retailBay(22.3, 1.55, [0.05, 2.45]),
           {s: 24.75, w: 0.75, y: [0.05, 2.4], o: DOOR([], C.dark, C.darkFrame)},
           ...cells([22.3], 1.45, [[3.15, 5.75], [6.4, 9.25], [10.15, 11.9], [12.85, 14.2]], SASH(2, 3, C.darkFrame)),
           ...cells([19.9, 24.6], 0.95, [[4.25, 5.8], [7.6, 9.25], [10.9, 11.9]], SASH(2, 2, C.darkFrame, C.curtain)),

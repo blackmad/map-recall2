@@ -62,14 +62,8 @@
        "setback": 0.35
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#b0aba2",
-       "fascia": true,
-       "fasciaColour": "#b0aba2",
-       "sign": {
-        "text": "MOISE",
-        "textColour": "#2a2824"
-       }
+      "retailSlot": {
+       "paint": "#b0aba2"
       }
      }
     ],
@@ -156,19 +150,8 @@
        "style": "guard"
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2c2422",
-       "fascia": true,
-       "fasciaColour": "#2c2422",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#7a2c2e"
-       },
-       "sign": {
-        "text": "GREENDAY",
-        "textColour": "#ece6d8",
-        "mount": "fascia"
-       }
+      "retailSlot": {
+       "paint": "#2c2422"
       }
      }
     ],
@@ -220,15 +203,8 @@
     "fronts": [
      {
       "doorBay": 0,
-      "shopfront": {
-       "colour": "#2e2422",
-       "fascia": true,
-       "fasciaColour": "#2e2422",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#7a2c2e"
-       },
-       "sign": null
+      "retailSlot": {
+       "paint": "#2e2422"
       }
      }
     ],
@@ -291,14 +267,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1e1d1b",
-       "fascia": true,
-       "fasciaColour": "#1e1d1b",
-       "sign": {
-        "text": "O MY BAG",
-        "textColour": "#ece8dc"
-       }
+      "retailSlot": {
+       "paint": "#1e1d1b"
       }
      }
     ],
@@ -378,14 +348,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2c2220",
-       "fascia": true,
-       "fasciaColour": "#2c2220",
-       "sign": {
-        "text": "KAM KEE",
-        "textColour": "#ece8dc"
-       }
+      "retailSlot": {
+       "paint": "#2c2220"
       }
      }
     ],
@@ -491,14 +455,8 @@
        }
       ],
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2a2824",
-       "fascia": true,
-       "fasciaColour": "#2a2824",
-       "sign": {
-        "text": "PIZZA TAXI",
-        "textColour": "#ece8dc"
-       }
+      "retailSlot": {
+       "paint": "#2a2824"
       }
      }
     ],
@@ -576,14 +534,8 @@
        "style": "guard"
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#22201e",
-       "fascia": true,
-       "fasciaColour": "#22201e",
-       "sign": {
-        "text": "O MY BAG",
-        "textColour": "#ece8dc"
-       }
+      "retailSlot": {
+       "paint": "#22201e"
       },
       "dormers": 0
      }
@@ -657,10 +609,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#22201e",
-       "fascia": true,
-       "fasciaColour": "#22201e"
+      "retailSlot": {
+       "paint": "#22201e"
       }
      }
     ],
@@ -752,14 +702,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#262422",
-       "fascia": true,
-       "fasciaColour": "#262422",
-       "sign": {
-        "text": "VINTAGE OUTLET",
-        "textColour": "#d8c88a"
-       }
+      "retailSlot": {
+       "paint": "#262422"
       }
      }
     ],
@@ -845,14 +789,8 @@
        "setback": 0.35
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e4e0d6",
-       "fascia": true,
-       "fasciaColour": "#e4e0d6",
-       "sign": {
-        "text": "WINTER",
-        "textColour": "#262420"
-       }
+      "retailSlot": {
+       "paint": "#e4e0d6"
       }
      }
     ],
@@ -916,14 +854,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#262422",
-       "fascia": true,
-       "fasciaColour": "#262422",
-       "sign": {
-        "text": "HIZI HAIR",
-        "textColour": "#ece8dc"
-       }
+      "retailSlot": {
+       "paint": "#262422"
       }
      }
     ],
@@ -1011,14 +943,8 @@
        }
       ],
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1f3d2c",
-       "fascia": true,
-       "fasciaColour": "#1f3d2c",
-       "sign": {
-        "text": "THAI SPA NIRVANA",
-        "textColour": "#ece8dc"
-       }
+      "retailSlot": {
+       "paint": "#1f3d2c"
       }
      }
     ],
@@ -1098,14 +1024,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dedad0",
-       "fascia": true,
-       "fasciaColour": "#dedad0",
-       "sign": {
-        "text": "CITYWASH",
-        "textColour": "#242220"
-       }
+      "retailSlot": {
+       "paint": "#dedad0"
       }
      }
     ],
@@ -1185,14 +1105,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242220",
-       "fascia": true,
-       "fasciaColour": "#242220",
-       "sign": {
-        "text": "GAME MANIA",
-        "textColour": "#ece8dc"
-       }
+      "retailSlot": {
+       "paint": "#242220"
       }
      }
     ],

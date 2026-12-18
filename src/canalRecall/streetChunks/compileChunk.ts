@@ -11,6 +11,7 @@ import {gzipSync} from 'node:zlib';
 import * as T from 'three';
 import {canalhouseGroupToGlb} from '../../../scripts/canalhouse-recipes/export-glb.ts';
 import {compileBuilding} from '../buildingRecipe/compile.ts';
+import {retailVoidsInFrame, slotOf} from '../buildingRecipe/retailSlot.ts';
 import {frontFrame, localToFrameMatrix, placementFor, ringToFrame, type FrontFrame} from '../buildingRecipe/instances.ts';
 import {rdToLngLat} from '../facade/rdNew.ts';
 import {planGround} from './ground.ts';
@@ -70,6 +71,9 @@ export async function compileChunk(inputs: ChunkHouseInput[], options: ChunkOpti
   const compiled = houses.map((h, i) => { try { return compileBuilding(h.intent, plan.facts[i]); } catch (e) { throw Error(`${h.intent.pandId}: ${(e as Error).message}`); } });
   if (options.decorate) compiled.forEach((built, i) => options.decorate!(built, houses[i], i));
   const buckets: BucketMap[] = compiled.map((built, i) => groupToBuckets(built.group, matrixFor(frame, built.anchorRD), recipeSlotFor(houses[i].intent)));
+  // Open retail bays (retailSlot.ts): each void's mouth in the chunk frame, for the face's retail-bays sidecar.
+  const retailVoids = compiled.flatMap((built, i) => built.fit.fronts.some(f => f.retailVoids?.length) ? retailVoidsInFrame(built.group, built.fit, matrixFor(frame, built.anchorRD), houses[i].intent.pandId,
+    id => { const s = houses[i].intent.fronts.find(f => f.id === id)?.retailSlot; return s ? slotOf(s).paint : undefined; }) : []);
   const merged = buckets.reduce((s, b) => s + triangleCount(b), 0);
   const tCompile = performance.now();
 
@@ -122,5 +126,5 @@ export async function compileChunk(inputs: ChunkHouseInput[], options: ChunkOpti
     eaves: {before: Object.fromEntries(houses.map((h, i) => [h.id, plan.eavesBefore[i]])), after: Object.fromEntries(houses.map((h, i) => [h.id, plan.eavesAfter[i]])), clusters: plan.clusters.map(c => c.map(i => houses[i].id))},
     warnings, timingsMs: {compile: round(tCompile - t0, 1), trim: round(tTrim - tCompile, 1), write: round(tWrite - tTrim, 1)},
   };
-  return {name: options.name, order: houses.map(h => h.id), glb: glb.bytes, pands, frame: frameMeta, report};
+  return {name: options.name, order: houses.map(h => h.id), glb: glb.bytes, pands, frame: frameMeta, report, ...(retailVoids.length ? {retailVoids} : {})};
 }

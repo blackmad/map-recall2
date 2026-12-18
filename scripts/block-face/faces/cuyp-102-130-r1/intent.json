@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#433030",
-      "fascia": true,
-      "name": "Bar Buka",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#433030",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -74,13 +69,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#3f2c2b",
-      "fascia": true,
-      "name": "De Markt",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#3f2c2b",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"
@@ -120,13 +110,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#292731",
-      "fascia": true,
-      "name": "MC Jewels",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#292731",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

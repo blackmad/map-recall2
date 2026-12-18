@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {balconette, boxDormer, defaultRowZone, gableCrown, groundSnapSrc} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-386-392-footprints.json';
 
@@ -12,7 +12,7 @@ import source from './kinkerstraat-386-392-footprints.json';
  */
 const src = groundSnapSrc(source as unknown as Src);
 const C = {
-  brick: 'brick', darkBrick: 'greyBrick', white: 'stone', frame: 'frame', dark: 'dark', roof: 'slate', red: 'red',
+  brick: 'brick', darkBrick: 'greyBrick', white: 'stone', frame: 'frame', dark: 'dark', roof: 'slate',
 } as const satisfies Record<string, Col>;
 
 const TWIN: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.05, frame: C.frame, cols: 2, bars: [1.35]};
@@ -25,10 +25,12 @@ const L1 = Math.hypot(B1[0] - A1[0], B1[1] - A1[1]);
 const U1: P2 = [(B1[0] - A1[0]) / L1, (B1[1] - A1[1]) / L1];
 const N1: P2 = [-U1[1], U1[0]];
 
+// 390 and 386-388: open retail bays the live shop layer fills (plan 2026-12-17; 390's red fascia is the tenant's, so it is
+// no longer baked); 392's windows on its stone plinth are not shopfronts and keep their glass
 const W01_WINS: Win[] = [
-  shop(1.9, 2.7, [0.1, 3.3], C.dark),
-  shop(6.4, 4.0, [0.1, 3.45], C.dark),
-  shop(11.6, 4.0, [0.1, 3.45], C.dark),
+  retailBay(1.9, 2.7, [0.1, 3.3]),
+  retailBay(6.4, 4.0, [0.1, 3.45]),
+  retailBay(11.6, 4.0, [0.1, 3.45]),
   shop(16.1, 1.3, [0.85, 3.25], C.dark),
 ];
 for (const s of [1.0, 2.8, 4.8, 6.4, 8.0, 9.6, 11.2, 12.8, 16.1]) {
@@ -58,7 +60,6 @@ const W01: Front = {
     {s: [15.0, L1], bands: [[0.8, C.white], [3.8, C.darkBrick], [14.4, C.brick], [99, C.brick]], wins: W01_WINS},
   ],
   extra: (b, F) => {
-    slab(b, F.f, 1.9, 3.72, 3.65, 0.28, 0.16, C.red, 0);
     slab(b, F.f, 1.9, 13.95, 3.7, 0.24, 0.3, C.white, 0);
     slab(b, F.f, 9.0, 13.85, 10.3, 0.24, 0.3, C.white, 0);
     for (const y of [4.2, 7.15, 10.05]) {

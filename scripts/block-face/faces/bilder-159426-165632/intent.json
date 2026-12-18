@@ -34,13 +34,8 @@
       "doorBay": null,
       "windows": "sash",
       "bands": "none",
-      "shopfront": {
-       "colour": "#4f7a4a",
-       "fascia": true,
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "medium",
-       "entrance": "centre",
+      "retailSlot": {
+       "paint": "#4f7a4a",
        "evidence": "strip 2024-11-29 rows 640-764: green-framed shop front, two display windows either side of a central door, lettering in the left window not legible; OSM node 11411974224 MastroSuppli (restaurant)"
       }
      }
@@ -115,14 +110,10 @@
       "dormerStyle": "pediment",
       "doorBay": null,
       "windows": "sash",
-      "shopfront": {
-       "colour": "#2a2a2a",
-       "fascia": true,
-       "glazing": "transom",
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#2a2a2a",
        "storeys": 2,
-       "evidence": "strip 2024-11-29 rows 540-764: two-storey dark shop front with a leaded transom grid over one large pane, WoodHouse lettering on the glass; dark street door with a grille at the right; OSM node 11411962635 WoodHouse (beauty)",
-       "entrance": "right"
+       "evidence": "strip 2024-11-29 rows 540-764: two-storey dark shop front with a leaded transom grid over one large pane, WoodHouse lettering on the glass; dark street door with a grille at the right; OSM node 11411962635 WoodHouse (beauty)"
       }
      }
     ],
@@ -185,14 +176,10 @@
     "fronts": [
      {
       "id": "front0",
-      "shopfront": {
-       "colour": "#2a2a2a",
-       "fascia": true,
-       "glazing": "transom",
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#2a2a2a",
        "storeys": 2,
-       "evidence": "strip 2024-11-29 rows 540-764: the same two-storey transom shop front as 200, Menspire lettering on the glass, door at the right inside the shop-front frame; OSM node 11411958351 Menspire (hairdresser)",
-       "entrance": "right"
+       "evidence": "strip 2024-11-29 rows 540-764: the same two-storey transom shop front as 200, Menspire lettering on the glass, door at the right inside the shop-front frame; OSM node 11411958351 Menspire (hairdresser)"
       }
      }
     ]

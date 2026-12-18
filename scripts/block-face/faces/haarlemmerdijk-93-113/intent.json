@@ -121,23 +121,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e3138",
-       "fascia": true,
-       "fasciaColour": "#2e3138",
-       "entrance": "right",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#2e3138",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#303646"
-       },
-       "sign": {
-        "text": "KEURSLAGERIJ POUW",
-        "textColour": "#e8e4dc",
-        "mount": "awning"
-       }
+      "retailSlot": {
+       "paint": "#2e3138"
       }
      }
     ],
@@ -218,19 +203,8 @@
       "windowSurround": "stone-lintel",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8ce",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "left",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#dcd8ce",
-       "sign": {
-        "text": "DIVA",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#dcd8ce"
       }
      },
      {
@@ -265,19 +239,8 @@
       "atticWindows": 1,
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#3b3a3c",
-       "fascia": true,
-       "fasciaColour": "#3b3a3c",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 4,
-       "stallriser": "low",
-       "stallriserColour": "#3b3a3c",
-       "sign": {
-        "text": "HET VACHTJE",
-        "textColour": "#9ab8d4"
-       }
+      "retailSlot": {
+       "paint": "#3b3a3c"
       }
      },
      {
@@ -314,15 +277,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#3b3a3c",
-       "fascia": true,
-       "fasciaColour": "#3b3a3c",
-       "entrance": "none",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#3b3a3c"
+      "retailSlot": {
+       "paint": "#3b3a3c"
       }
      },
      {
@@ -348,14 +304,8 @@
       "windowShare": 0.72,
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#3b3a3c",
-       "fascia": true,
-       "fasciaColour": "#3b3a3c",
-       "entrance": "none",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#3b3a3c"
+      "retailSlot": {
+       "paint": "#3b3a3c"
       }
      }
     ],
@@ -438,18 +388,8 @@
       "dormerStyle": "pediment",
       "dormerBody": "timber",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#3b2320",
-       "fascia": true,
-       "fasciaColour": "#3b2320",
-       "entrance": "right",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#3b2320",
-       "sign": {
-        "text": "DE MOF",
-        "textColour": "#e8e4dc"
-       }
+      "retailSlot": {
+       "paint": "#3b2320"
       }
      },
      {
@@ -473,18 +413,8 @@
       "windowShare": 0.68,
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#5c251e",
-       "fascia": true,
-       "fasciaColour": "#5c251e",
-       "entrance": "right",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#5c251e",
-       "sign": {
-        "text": "DE MOF",
-        "textColour": "#e8e4dc"
-       }
+      "retailSlot": {
+       "paint": "#5c251e"
       }
      }
     ],
@@ -562,18 +492,8 @@
       "windowShare": 0.68,
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8ce",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "right",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#3a322e",
-       "sign": {
-        "text": "VERMEIDEN",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#dcd8ce"
       }
      }
     ],
@@ -661,19 +581,8 @@
       "dormerStyle": "plain",
       "dormerBody": "timber",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8ce",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "left",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#dcd8ce",
-       "sign": {
-        "text": "MEILI",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#dcd8ce"
       }
      }
     ],

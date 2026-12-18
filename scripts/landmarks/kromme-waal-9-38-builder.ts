@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {archSlab, disc, poly, ringSlab, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {buildHandBlock, drawHoistBeam, longBand, squareFrontTops, type FrontTop, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, retailBay, squareFrontTops, type FrontTop, type Win} from './hand-block-kit';
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import type {BellCrestSpec} from './shell-gable-fit';
 import {rollaagBand} from './shell-gable-fit';
@@ -40,6 +40,8 @@ import source from './kromme-waal-9-38-footprints.json';
  *  - 34 (rm 6221, "pakhuis, waarschijnlijk 1745"): the warehouse's round-headed loading doors over five floors with their red
  *    shutters (`roundTop` leaves, new), the hoist hood;
  *  - 38 (rm 6222, "huisje, XVII / XVIII"): the small bell over the café.
+ * Shops (live retail, 2D sweep 2026-12-17): 9's wooden shop front, 10's two shop windows and 12's are open retail bays,
+ * their puis kept; the other shop windows have no live shop and stay glazed.
  * Roofs: houseShells per pand (gabled houses with the ridge running back, lijst houses with a saddle along the quay), the
  * gabled fronts squared to the foot of their tops (squareFrontTops, keepRoof). Frame: the anchor is 21, the middle house.
  * Not drawn: shop signs, awnings and houseboats (temporary), wall anchors, the carving of 15's bell, 11's stucco panels and
@@ -133,7 +135,7 @@ export function buildKrommeWaal938(_w: number, _d: number, b: BuildingTools) {
   };
 
   // ---- 9: the 1879 stepped gable --------------------------------------------------------------------------------------------
-  const w9: Win[] = [...cells([1.45, 3.4], 1.05, [pair(4.0, 6.6), pair(8.2, 10.3)], SASH(2, 3)), at(2.42, 4.2, [0.3, 3.0], SHOP(3)),
+  const w9: Win[] = [...cells([1.45, 3.4], 1.05, [pair(4.0, 6.6), pair(8.2, 10.3)], SASH(2, 3)), retailBay(2.42, 4.2, [0.3, 3.0]),
     at(2.42, 0.95, [11.9, 12.7], SASH(2, 1))];
   const g9 = steppedGable({width: L.k9.L, y0: 11.6, stepsPerSide: 3, rise: [1.2, 0.85, 0.85, 1.1], run: 0.55});
   const f9 = front('w01-104', L.k9, [[3.4, C.wood], [99, C.orange]], w9, (t, F) => {
@@ -149,7 +151,7 @@ export function buildKrommeWaal938(_w: number, _d: number, b: BuildingTools) {
   // ---- 10: three storeys under the white lijst, the dormer -----------------------------------------------------------------
   const f10 = front('w01-104', L.k10, [[3.1, C.white], [99, C.orange]], [
     ...cells([1.0, 2.55, 4.15], 1.0, [pair(3.8, 5.4)], SASH(2, 2)), ...cells([1.0, 2.55, 4.15], 1.0, [pair(6.4, 8.2)], SASH(2, 3)),
-    at(1.15, 1.5, [0.4, 2.7], SHOP(2)), at(2.55, 0.9, [0.1, 2.7], DOOR(2.1)), at(3.95, 1.5, [0.4, 2.7], SHOP(2)),
+    retailBay(1.15, 1.5, [0.4, 2.7]), at(2.55, 0.9, [0.1, 2.7], DOOR(2.1)), retailBay(3.95, 1.5, [0.4, 2.7]),
   ], (t, F) => {
     cornice(t, F, 8.8, 9.45, 0.3, 0.35, C.white);
     dormer(t, F, 2.55, 9.8, 1.5, 1.35, C.white, FD, 1.2);
@@ -169,7 +171,7 @@ export function buildKrommeWaal938(_w: number, _d: number, b: BuildingTools) {
   // ---- 12: two bays over five storeys under the cornice on consoles ------------------------------------------------------------
   const f12 = front('w01-104', L.k12, [[3.9, C.white], [99, C.dark2]], [
     ...cells([1.6, 3.7], 1.3, [pair(4.5, 6.6), pair(7.2, 9.3), pair(9.8, 11.3), pair(11.9, 13.4)], SASH(2, 3)),
-    at(1.6, 1.8, [0.3, 3.5], SHOP(2)), at(3.9, 1.0, [0.1, 3.5], DOOR(2.7)),
+    retailBay(1.6, 1.8, [0.3, 3.5]), at(3.9, 1.0, [0.1, 3.5], DOOR(2.7)),
   ], (t, F) => {
     cornice(t, F, 14.1, 15.0, 0.45, 0.45, C.white);
     consoles(t, F, 15.0, 4);

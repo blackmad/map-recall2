@@ -2,7 +2,7 @@
 import { KITS, kitGeometry, kitMergeOn, type PartInput, type KitPartGeometry } from './landmarkKits.js';
 import { FRONT_LIST } from './landmarkFrontData.js';
 import { frontKitGeometry } from './landmarkFronts.js';
-import { houseboatGeometry, type Houseboat } from './houseboats.js';
+import { houseboatGeometry, type Houseboat, type HouseboatGeometryOptions } from './houseboats.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
 import { ORIGIN, asPolygons, type Feature, type BuildingLook } from './threeBuildingFeatures.js';
 export type KitLayers = { plain: number; flat: number; slope: number };
@@ -28,8 +28,9 @@ export function buildSpecialKits(source: Feature[], look: BuildingLook, layers: 
   return buildKitChunk(geometry, layers, merge);
 }
 
-export function buildSpecialBoats(boats: readonly Houseboat[], look: BuildingLook, layers: KitLayers): Chunk {
-  const geometry = boats.map(b => houseboatGeometry(b, ORIGIN)).filter((g): g is KitPartGeometry => !!g)
+/** One boat chunk: a z14 tile's far tier, or a z18 tile's near tier (`options.tier`, houseboatTiers.ts). */
+export function buildSpecialBoats(boats: readonly Houseboat[], look: BuildingLook, layers: KitLayers, options: HouseboatGeometryOptions = {}): Chunk {
+  const geometry = boats.map(b => houseboatGeometry(b, ORIGIN, options)).filter((g): g is KitPartGeometry => !!g)
     ;
   return buildKitChunk(geometry, layers);
 }

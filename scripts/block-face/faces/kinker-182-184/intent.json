@@ -48,19 +48,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2826",
-      "fascia": true,
-      "name": "Geldmaat",
-      "sign": {
-       "text": "Geldmaat",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#e9e7e0"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2a2826",
       "evidence": "strip.jpg pand 1: white fascia lettered \"geldmaat\" over a dark recessed front with a yellow panel; OSM shop=money Geldmaat (and ATM nodes)"
      }
     }
@@ -120,23 +109,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "#c8302a",
-      "fascia": true,
-      "name": "Kema Vlees",
-      "sign": {
-       "text": "Kema Vlees",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#d2412f"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
-      "awning": {
-       "style": "fabric-straight",
-       "colour": "#e04a2a"
-      },
+     "retailSlot": {
+      "paint": "#c8302a",
       "evidence": "strip.jpg pand 2: red fascia \"KEMA VLEES\", two red awnings; OSM shop=butcher Kema Vlees"
      }
     }

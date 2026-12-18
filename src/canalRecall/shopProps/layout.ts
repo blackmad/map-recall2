@@ -41,10 +41,13 @@ export const SHOP_PROPS: Readonly<Record<string, ShopPropsSpec>> = {
   // kerb). On a narrower pavement (1-2.5 m) the a8fffae34 row: side-on, evenly along each run at about 0.65 m in two
   // staggered lines; under 1 m none. Behind each window one standing on the riser and, where it fits, one hung above
   // (side-on, as shops display them).
+  // Lane retail-bays-e: the side-on row stands 0.47 m out (was 0.41), so a turned bike's bars clear the end posts and the
+  // sill (FRONT.frameOutM), and its hoops stand at 0.15 m (was 0.12); retailChainFront.test.ts holds every pavement prop
+  // out of the pui.
   bike: {
     outside: [
       { props: [{ prop: 'perpBike', weight: 1 }], pitchM: 0.6, y: 0, yawJitter: 0.14, stand: 'hoops', max: 6, minDepthM: 2.5, perp: { wallGapM: 0.15, backedIn: 0.15, clearM: 0.18, perRunM: 1.3 } },
-      { props: [{ prop: 'bike', weight: 1 }], pitchM: 0.65, y: 0.41, yAlt: 0.12, yawJitter: 0.07, stand: 'hoops', max: 8, mirror: 0.3, even: true, minDepthM: 1, maxDepthM: 2.5 },
+      { props: [{ prop: 'bike', weight: 1 }], pitchM: 0.65, y: 0.47, yAlt: 0.12, yawJitter: 0.07, stand: 'hoops', max: 8, mirror: 0.3, even: true, minDepthM: 1, maxDepthM: 2.5 },
     ],
     inside: [
       { prop: 'windowBike', count: [1, 1], depth: [0.5, 1.4], yawJitter: 0.2, z: 0.25, mirror: 0.5 },
@@ -59,7 +62,7 @@ export const SHOP_PROPS: Readonly<Record<string, ShopPropsSpec>> = {
     inside: [{ prop: 'shelfUnit', count: [1, 1], depth: [2.2, 2.4], widthM: 1.4 }, { prop: 'crate', count: [1, 3], depth: [0.4, 0.9], z: 0.55 }],
   },
   florist: {
-    outside: [{ props: [{ prop: 'bucketTier', weight: 1 }], pitchM: 1.35, y: 0.55, max: 2 }],
+    outside: [{ props: [{ prop: 'bucketTier', weight: 1 }], pitchM: 1.35, y: 0.58, max: 2 }],
     inside: [{ prop: 'plant', count: [3, 7], depth: [0.3, 2.2], k: 1.5, z: 0.5 }],
   },
   // Lane postcard-spinner (David 2026-11-16: the flat postcard grid "looks bad"): a 3D postcard spinner or two beside the
@@ -487,7 +490,7 @@ function evenRow(row: OutsideRow, runs: ReadonlyArray<readonly [number, number]>
     if (row.stand === 'hoops') {
       // Hoops (the street-furniture rack) behind the line, one per two bikes, evenly between the first and the last.
       const hoops = Math.max(1, Math.ceil(k / 2)), a = xs[0], b = xs[xs.length - 1];
-      for (let h = 0; h < hoops; h++) out.push(...posed(bikeRack(), { x: hoops > 1 ? a + (b - a) * h / (hoops - 1) : (a + b) / 2, y: 0.12, z: 0 }));
+      for (let h = 0; h < hoops; h++) out.push(...posed(bikeRack(), { x: hoops > 1 ? a + (b - a) * h / (hoops - 1) : (a + b) / 2, y: 0.15, z: 0 }));
     }
   });
   return out;

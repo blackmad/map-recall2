@@ -28,12 +28,8 @@
    "type": {
     "type": "indisch-1912-java-mansard-arches",
     "ground": {
-     "shopfront": {
-      "colour": "#615349",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#615349",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -67,12 +63,8 @@
    "type": {
     "type": "indisch-1912-java-mansard-arches",
     "ground": {
-     "shopfront": {
-      "colour": "#66574d",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#66574d",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -108,13 +100,8 @@
    "type": {
     "type": "indisch-1912-java-mansard-arches",
     "ground": {
-     "shopfront": {
-      "colour": "#756b61",
-      "fascia": true,
-      "name": "Little Coconuts",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#756b61",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

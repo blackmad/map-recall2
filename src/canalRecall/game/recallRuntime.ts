@@ -62,6 +62,7 @@ import { advanceSilentPass, answerHoldMayHide, beginSilentPass, questionFreezesR
 import { bridgeNameAskable } from './notableBridges';
 import { bridgeWayNetwork, carriedStreetName, isBridgeWayName, routeQuestionRoadName } from './bridgeStreetName';
 import { nearestRouteIndex } from './routeSelection';
+import { findSecondMeeting } from './secondChance';
 import { acceptedBridgeAnswers, bridgeDisplayNamesOf, displayBridgeName } from '../bridgeDisplayNames';
 import { clearLandmarkReviews } from './landmarkReview';
 
@@ -92,6 +93,14 @@ const SUBJECT_I18N = {
   stop: { label: 'prompt.label.stop', placeholder: 'prompt.placeholder.stop' },
   landmark: { label: 'prompt.label.landmark', placeholder: 'prompt.placeholder.landmark' },
 } as const;
+
+/** `?teach=1` turns teach-then-test on while David tries it (off by default: a fresh profile's first ride asks
+ *  nothing with it on, and the question specs assume asks on a fresh profile). */
+let teachOnFlag: boolean | undefined;
+function teachOff(): boolean {
+  teachOnFlag ??= new URLSearchParams(globalThis.location?.search ?? '').get('teach') === '1';
+  return !teachOnFlag;
+}
 
 export class GameRecallRuntime {
   // ---- Store and account row ----
@@ -289,6 +298,73 @@ export class GameRecallRuntime {
     return displayBridgeName(bridgeDisplayNamesOf(this.bridges), name);
   }
 
+  /**
+   * A street the rider has never met anywhere in the city (no shown, passed,
+   * asked or answered record) is taught, not asked: its sign shows on the plaque
+   * and it is filed as exposure. It is asked from the second meeting on, once
+   * the exposure's first interval has passed. On with `?teach=1` for now.
+   * Not in a delivery round, which asks nothing, nor without a review store.
+   */
+  _teachesFirstMeeting(name: string): boolean {
+    if (!name || !this.recall?.hasMet || teachOff()) return false;
+    if ((this as { _delivery?: unknown })._delivery) return false;
+    if (this.learnedNames.has(name) || this.revealedNames.has(name)) return false;
+    return !this.recall.hasMet(name, this.cityId || 'amsterdam');
+  }
+
+  /** Name the street now (the sign goes up as it would after a right answer) and file the meeting as exposure. */
+  _teachName(name: string): void {
+    this.quizCurrentName = name;
+    this._revealName(name);
+    this._signReveal = { name, at: performance.now() };
+    const feature = this.player ? this._recallFeatureAt(name, this.player.x, this.player.y) : null;
+    if (feature) this.recall?.expose?.(feature);
+  }
+
+  /** Find where the planned route meets `name` again after leaving it; remember it for this route. */
+  _planSecondChance(name: string): boolean {
+    const path = this.routePath;
+    this._secondChance = null;
+    if (!name || !path || path.length < 2 || !this.player) return false;
+    const stepPx = 8 * PIXELS_PER_METER;
+    const from = nearestRouteIndex(path, this.player).index;
+    const names: string[] = [];
+    const at: number[] = [];
+    for (let i = from; i < path.length - 1 && names.length < 600; i++) {
+      const a = path[i], b = path[i + 1];
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      const heading = Math.atan2(b.y - a.y, b.x - a.x);
+      for (let d = 0; d < len; d += stepPx) {
+        const x = a.x + (b.x - a.x) * (d / len), y = a.y + (b.y - a.y) * (d / len);
+        const road = this.track.getNearestRoad(x, y, heading);
+        names.push((road && this.track.segments?.[road.segIdx]?.name) || '');
+        at.push(i);
+      }
+    }
+    const hit = findSecondMeeting(names, name, 8);
+    if (hit < 0) return false;
+    this._secondChance = { name, afterIndex: at[hit], path };
+    return true;
+  }
+
+  /** The destination as the comeback line names it; a held-back review stop is "the end of the ride". */
+  _secondChancePlace(): string {
+    const to = this.routeTo as { name?: string; reviewStop?: string } | null;
+    return to?.name && !to.reviewStop ? to.name : t('ride.secondChance.end');
+  }
+
+  /** On the planned route past the second meeting's start, on the missed street: ask it again. */
+  _armSecondChance(name: string): void {
+    const chance = this._secondChance;
+    if (!chance || chance.name !== name || !this.player) return;
+    if (chance.path !== this.routePath) { this._secondChance = null; return; }
+    if (nearestRouteIndex(chance.path, this.player).index < chance.afterIndex - 1) return;
+    this._secondChance = null;
+    this._secondChanceArmed = name;
+    this.revealedNames.delete(name);
+    this._mapLabelNames.delete(name);
+  }
+
   _revealName(name: string): void {
     if (!name) return;
     this.revealedNames.add(name);
@@ -328,6 +404,7 @@ export class GameRecallRuntime {
   /** Distinguish proved knowledge from a recent miss. Both suppress an
    *  immediate repeat, but only the former may earn mastery treatment. */
   _recallStatusHere(name: string): RouteQuizRecallStatus {
+    if (name && name === this._secondChanceArmed) return 'none';
     if (!this.recall || !this.recall.enabled || !this.player) return 'none';
     const feature = this._recallFeatureAt(name, this.player.x, this.player.y);
     if (!feature) return 'none';
@@ -419,6 +496,8 @@ export class GameRecallRuntime {
     if (name && name === this.quizCurrentName) this._quizCorridorHeading = heading;
     // Only worth a spatial query once there is a name that could become a
     // question; on most frames there is not.
+    // A second chance (secondChance.ts): the missed street, met again further along the route, is asked again.
+    if (name && name !== this.quizCurrentName) this._armSecondChance(name);
     const interesting = !!name && name !== this.quizCurrentName;
     const nearestRoad = interesting
       ? this.track.getNearestRoad(this.player.x, this.player.y, heading)
@@ -518,6 +597,11 @@ export class GameRecallRuntime {
     // transit keeps its own stop and line cooldowns. A declined new name is
     // ridden past silently and said once the street is left.
     if (lineChoices === null) {
+      // Teach, then test (design rethink change 1): a street met for the first time is named, not asked.
+      if (!routeBridge && this._teachesFirstMeeting(decision.name)) {
+        this._teachName(decision.name);
+        return;
+      }
       const verdict = this._budgetForRouteName(decision.name);
       if (verdict.action !== 'ask') {
         this.quizCurrentName = decision.name;
@@ -992,6 +1076,8 @@ export class GameRecallRuntime {
   /** Route questions per minute: an explicit `game.maxAsksPerMinute` (tests,
    *  experiments) wins, then the rider's setting, then the default. */
   _askBudgetPerMinute(): number | undefined {
+    // A delivery round asks nothing on the way: its question is where, not what (deliveryRuntime.ts).
+    if ((this as { _delivery?: unknown })._delivery) return 0;
     if (typeof this.maxAsksPerMinute === 'number') return this.maxAsksPerMinute;
     const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs;
     return prefs?.maxAsksPerMinute;
@@ -999,6 +1085,8 @@ export class GameRecallRuntime {
 
   /** Classify the name under the vehicle for the question budget. */
   _budgetForRouteName(name: string): BudgetDecision {
+    // A promised second chance is kept whatever the budget.
+    if (name && name === this._secondChanceArmed) return { action: 'ask', priority: 'review' };
     const key = this._normaliseCanalName(name);
     const due = !!this._routeReviewDue?.[key];
     const route = this._liveRoutePath;
@@ -1381,14 +1469,18 @@ export class GameRecallRuntime {
     const correct = result.wasCorrect;
     // A right answer screws the street's sign onto the plaque (enamelSign.ts).
     if (correct) this._signReveal = { name: correctName, at: performance.now() };
+    if (correctName === this._secondChanceArmed) this._secondChanceArmed = null;
+    // A miss says when the street will be back, when the route meets it again (secondChance.ts).
+    const comeback = !correct && !isStopQuiz && this.quizPromptKind === 'route' && this.quizPromptSubject !== 'bridge'
+      ? this._planSecondChance(correctName) : false;
     window.CanalRecallAnalytics?.answer(this, correct, noIdea);
     this.quizAttempts = result.attempts;
     this.quizCorrect = result.correct;
     this.quizPoints = result.points;
     this.quizStreak = result.streak;
     this.quizBestStreak = result.bestStreak;
-    this.quizFeedback = result.feedback;
-    this._promptFeedback.textContent = result.feedback;
+    this.quizFeedback = comeback ? `${result.feedback} ${t('ride.secondChance', { place: this._secondChancePlace() })}` : result.feedback;
+    this._promptFeedback.textContent = this.quizFeedback;
     this._promptFeedback.style.color = result.feedbackColor;
     this._markAnsweredChoices(correctName, answer, correct);
     // Keep the answered feature lit through the hold, so a miss shows *where*

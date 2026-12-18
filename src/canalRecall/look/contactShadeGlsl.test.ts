@@ -12,10 +12,12 @@ const compiled = (m: any) => {
   m.onBeforeCompile(shader, null);
   return shader;
 };
+// Roof depth (on by default since 2026-12-17) is pinned off here: these cases read the contact shade's own text and
+// bytes; the two together are covered in roofDepth.test.ts.
 const withFlag = <T>(on: boolean, k: number | undefined, f: () => T): T => {
-  const g = globalThis as any, was = [g.__canalRecallContactShade, g.__canalRecallContactShadeK];
-  g.__canalRecallContactShade = on; g.__canalRecallContactShadeK = k;
-  try { return f(); } finally { [g.__canalRecallContactShade, g.__canalRecallContactShadeK] = was; }
+  const g = globalThis as any, was = [g.__canalRecallContactShade, g.__canalRecallContactShadeK, g.__canalRecallRoofDepth];
+  g.__canalRecallContactShade = on; g.__canalRecallContactShadeK = k; g.__canalRecallRoofDepth = false;
+  try { return f(); } finally { [g.__canalRecallContactShade, g.__canalRecallContactShadeK, g.__canalRecallRoofDepth] = was; }
 };
 
 test('crown code: both modes round-trip within half a step; out of range is null; 0..127 only', () => {

@@ -36,6 +36,13 @@ const refused: string[] = [];
 for (const face of faces) {
   const entry = manifest.chunks.find((c: {name: string}) => c.name === `face-${face}`);
   if (!entry) throw Error(`${face}: no installed chunk`);
+  // A face whose every shop is a retail slot (buildingRecipe/retailSlot.ts) has nothing for the kit: the live retail-bay
+  // layer draws those shops, and a kit variant would only repeat the plain face.
+  const intentFile = path.join('scripts/block-face/faces', face, 'intent.json');
+  if (fs.existsSync(intentFile)) {
+    const text = fs.readFileSync(intentFile, 'utf8');
+    if (text.includes('"retailSlot"') && !text.includes('"shopfront"')) { console.log(`SKIPPED ${variant} ${face}: every shop is a retail slot`); refused.push(face); continue; }
+  }
   const report = JSON.parse(fs.readFileSync(path.join(stageDir, face, 'after', 'report.json'), 'utf8'));
   const why = variantRefusal(report);
   if (why && !force.has(face)) { console.log(`REFUSED ${variant} ${face}: ${why}`); refused.push(face); continue; }

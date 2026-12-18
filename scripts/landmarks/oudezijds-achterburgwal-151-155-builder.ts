@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import * as T from 'three';
 import {poly, put, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, flushFront, longBand, roofSlope, type Front, type P2, type PointedHead, type Win} from './hand-block-kit';
+import {buildHandBlock, flushFront, longBand, retailBay, roofSlope, type Front, type P2, type PointedHead, type Win} from './hand-block-kit';
 import {houseShells} from './canal-ensemble-kit';
 import source from './oudezijds-achterburgwal-151-155-footprints.json';
 
@@ -97,6 +97,8 @@ function cropMap(p0: number, p1: number, b0: number, b1: number, ky: number, dy 
 type CropMap = ReturnType<typeof cropMap>;
 const win = (m: CropMap, s: number, w: number, y0: number, y1: number, o: OpenOpts, head?: PointedHead): Win =>
   ({s: m.s(s), w: m.w(w), y: [Math.max(0.05, m.y(y0)), m.y(y1)], o, ...(head ? {head: {...head, spring: m.y(head.spring)}} : {})});
+/** a shop window read as an open retail bay (live retail, 2D sweep 2026-12-17): the void over the stall riser, frames kept */
+const shopBay = (m: CropMap, s: number, w: number, y0: number, y1: number): Win => retailBay(m.s(s), m.w(w), [Math.max(0.1, m.y(y0)), m.y(y1)]);
 
 // canal crops: 151-155 on the December 2021 view (s = px/50 - 1, pavement at y 0.74); OH 2 on the February 2023 view
 const m151 = cropMap(8.0, 13.74, 8.17, 13.95, 1.0, -0.74);
@@ -313,7 +315,7 @@ export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: Bui
         s: [0, 4.16],
         bands: [[99, C.oh12]],
         wins: [
-          win(m12, 1.8, 2.4, 1.0, 4.3, {...SASH(1, 1, C.shop), depth: 0.22}),
+          shopBay(m12, 1.8, 2.4, 1.0, 4.3),
           win(m12, 3.55, 0.9, 0.6, 4.2, DOOR([3.0], C.dark, C.shop)),
           ...[1.44, 3.36].flatMap(s => [[5.4, 7.6], [8.4, 10.5], [11.4, 13.3], [14.3, 15.9]].map(([y0, y1]) => win(m12, s, 1.35, y0, y1, SASH(2, 2)))),
         ],
@@ -323,7 +325,7 @@ export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: Bui
         bands: [[99, C.oh8]],
         wins: [
           win(m8, 10.1, 0.8, 0.6, 4.0, DOOR([], C.dark, C.shop)),
-          win(m8, 11.75, 1.9, 1.0, 3.5, {...SASH(2, 1, C.shop), depth: 0.2}),
+          shopBay(m8, 11.75, 1.9, 1.0, 3.5),
           win(m8, 13.15, 0.55, 0.6, 4.0, DOOR([], C.dark, C.shop)),
           win(m8, 11.55, 3.4, 4.75, 5.35, {...SASH(8, 1, C.shop), depth: 0.15}),
           ...[10.0, 12.55].flatMap(s => [[6.7, 9.0], [9.9, 12.3]].map(([y0, y1]) => win(m8, s, 1.55, y0, y1, SASH(2, 2)))),
@@ -336,9 +338,9 @@ export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: Bui
         bands: [[m6.y(1.3), C.plinth], [99, C.oh6]],
         wins: [
           win(m6, 14.65, 0.65, 0.9, 3.6, DOOR([], C.redDoor, C.stone)),
-          win(m6, 15.9, 1.3, 1.4, 3.7, {...SASH(1, 1, C.stone), depth: 0.2}),
+          shopBay(m6, 15.9, 1.3, 1.4, 3.7),
           win(m6, 17.05, 0.75, 0.9, 3.6, DOOR([], C.redDoor, C.stone)),
-          win(m6, 18.25, 1.4, 1.4, 3.7, {...SASH(1, 1, C.stone), depth: 0.2}),
+          shopBay(m6, 18.25, 1.4, 1.4, 3.7),
           ...[15.9, 18.25].map(s => win(m6, s, 1.3, 3.9, 4.6, {...SASH(1, 1, C.stone), depth: 0.12, back: C.dark})),
           ...[15.1, 16.8, 18.4].flatMap(s => [[5.9, 7.9], [8.7, 10.6]].map(([y0, y1]) => win(m6, s, 1.2, y0, y1, SASH(2, 2), {spring: y1 - 0.2, seg: 3, segmental: true}))),
         ],

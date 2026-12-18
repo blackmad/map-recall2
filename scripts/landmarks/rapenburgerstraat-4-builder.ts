@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, slab} from './nearbar-kit';
 import {balcony, type Col} from './modern-front-kit';
-import {boxBand, buildHandBlock, door, grid, longBand, panelEdges, ribbon, rows, shop, type Front, type Src} from './hand-block-kit';
+import {boxBand, buildHandBlock, door, grid, longBand, panelEdges, retailBay, ribbon, rows, shop, type Front, type Src} from './hand-block-kit';
 import source from './rapenburgerstraat-4-footprints.json';
 
 /**
@@ -33,7 +33,7 @@ const R_ROWS: [number, number][] = [[5.15, 6.55], [7.9, 9.3], [10.6, 12.0], [13.
 const NW: Front = {
   tag: 'w01-329', a: [15.95, -44.17], b: [-39.37, -10.53], n: [-0.5195, -0.8544],
   segs: [
-    {s: [0, 10.6], bands: [[3.8, DARK], [99, SALMON]], wins: [shop(2.65, 5.0, [0.8, 3.6]), shop(8.5, 4.2, [0.8, 3.6]), ...grid([3.8, 7.55], 3.3, A_ROWS, {cols: 3})]},
+    {s: [0, 10.6], bands: [[3.8, DARK], [99, SALMON]], wins: [shop(2.65, 5.0, [0.8, 3.6]), retailBay(8.5, 4.2, [0.8, 3.6]) /* Swapfiets: an open retail bay (live retail, 2D sweep 2026-12-18) */, ...grid([3.8, 7.55], 3.3, A_ROWS, {cols: 3})]},
     {s: [10.6, 17.7], bands: [[3.8, DARK], [99, REDBROWN]], wins: [shop(14.7, 4.8, [0.8, 3.6]), ...rows(16.35, 1.6, R_ROWS)]},
     {s: [17.7, 39.7], bands: [[3.8, DARK], [99, GREYBROWN]], wins: [
       shop(23.9, 5.8, [0.8, 3.5]), shop(34.4, 6.6, [0.8, 3.6]), door(28.7, 1.15, DARK, 3.6), {s: 19.25, w: 0.9, y: [0.8, 3.5], o: {back: DARK}},

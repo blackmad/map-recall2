@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import {bellCrestOutline, gableWall, type GableOpening} from './shell-gable-fit';
@@ -78,6 +78,9 @@ const front = (tag: string, F: Line, bands: [number, Col][], wins: Win[], extra:
 const H = (label: number) => Math.round((label - 2.8) * 1.12 * 100) / 100;
 /** Nieuwe Spiegelstraat heights from its crop's labels (the street at label 0.2) */
 const N = (label: number) => Math.round((label - 0.2) * 100) / 100;
+/** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): the shop's lights become one lined void the live
+ *  shop layer fills; the piers, posts, pui cornices, clerestories and house doors stay. */
+const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 const pair = (a: number, b: number): [number, number] => [a, b];
 
 /** a window drawn on a gable solid's face (the solid's face `out` m before the wall plane): white frame, dark light */
@@ -256,12 +259,12 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
   const b805 = [0.65, 2.25, 4.5, 6.3], b805s = [4.2, 5.8, 7.9, 9.85, 11.35, 12.8];
   const up805 = (bays: number[]) => cells(bays, 1.0, [pair(H(8.95), H(11.1)), pair(H(12.0), H(14.3))], SASH(2, 3));
   const f805 = front('w01-228', L805, [[99, C.red]], [
-    ...cells([1.35, 3.5, 5.6], 1.9, [pair(0.25, H(6.4))], SHOP(2)),
+    ...[1.35, 3.5, 5.6].map(s => bay(s - 0.95, s + 0.95, H(6.4))), // between the shop's piers, under its clerestory
     ...cells([1.35, 3.5, 5.6], 1.9, [pair(H(6.7), H(7.8))], SASH(3, 1)),
     ...up805(b805),
   ], (_t, F) => corner(F, b805, L805.L, [[0.2, 0.4], [2.43, 0.3], [4.57, 0.3], [6.85, 0.6]]));
   const f805s = front('w02-137', L805s, [[99, C.red]], [
-    ...cells([1.2, 3.4, 5.6, 7.8, 10.0, 12.2], 1.9, [pair(0.25, N(4.0))], SHOP(2)),
+    ...[1.2, 3.4, 5.6, 7.8, 10.0, 12.2].map(s => bay(s - 0.95, s + 0.95, N(4.0))),
     ...cells([1.2, 3.4, 5.6, 7.8, 10.0, 12.2], 1.9, [pair(N(4.75), N(5.6))], SASH(3, 1)),
     ...up805(b805s),
   ], (_t, F) => corner(F, b805s, L805s.L, [[0.12, 0.2], [2.3, 0.3], [4.5, 0.3], [6.7, 0.3], [8.9, 0.3], [11.1, 0.3], [13.4, 0.4]]));
@@ -270,7 +273,7 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
   const ax68 = L68.L / 2, b68 = [1.0, 2.9];
   const f68 = front('w02-137', L68, [[99, C.grey]], [
     {s: 0.6, w: 0.8, y: [0.05, N(3.0)], o: DOOR(N(2.4))},
-    {s: 2.55, w: 2.3, y: [N(1.0), N(3.6)], o: SHOP(2)},
+    bay(1.4, 3.7, N(3.6)),
     ...cells(b68, 1.0, [pair(N(4.6), N(6.4)), pair(N(7.4), N(9.4)), pair(N(10.4), N(11.9))], SASH(2, 2)),
   ], (t, F) => {
     shopFront(t, F, [[0.1, 0.16], [1.18, 0.26], [4.15, 0.2]], N(3.9));
@@ -282,7 +285,7 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
   // ---- 66: the brown wooden pui, the bell -------------------------------------------------------------------------------------
   const f66 = front('w02-137', L66, [[99, C.brick]], [
     {s: 1.05, w: 0.65, y: [0.05, N(3.6)], o: DOOR(N(2.9))},
-    {s: 2.7, w: 2.4, y: [N(1.0), N(4.0)], o: SHOP(3, [N(3.3) - N(1.0)])},
+    bay(1.5, 3.9, N(4.0)),
     ...cells([1.25, 3.1], 1.3, [pair(N(5.1), N(7.1))], SASH(2, 2)),
     {s: 0.75, w: 0.7, y: [N(8.3), N(9.5)], o: SASH(1, 2)},
     {s: 2.2, w: 1.45, y: [N(8.3), N(9.5)], o: SASH(2, 2)},
@@ -297,7 +300,7 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
 
   // ---- 64: the white pui, the neck gable ------------------------------------------------------------------------------------
   const f64 = front('w02-137', L64, [[99, C.red]], [
-    {s: 1.15, w: 1.7, y: [N(1.0), N(4.2)], o: SHOP(2)},
+    bay(0.3, 2.0, N(4.2)),
     {s: 2.75, w: 0.7, y: [0.05, N(4.0)], o: DOOR(N(3.2))},
     ...cells([0.95, 2.85], 1.05, [pair(N(5.1), N(7.2))], SASH(2, 2), 0.25),
     {s: 0.78, w: 0.75, y: [N(8.3), N(9.8)], o: SASH(1, 2)},
@@ -313,7 +316,7 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
   // ---- 62: the pointed gable (the saddle across draws it) -------------------------------------------------------------------
   const f62 = front('w02-137', L62, [[99, C.dk]], [
     {s: 0.6, w: 0.75, y: [0.05, N(3.5)], o: DOOR(N(2.8))},
-    {s: 2.5, w: 2.3, y: [N(1.0), N(3.6)], o: SHOP(3)},
+    bay(1.35, 3.65, N(3.6)),
     ...cells([0.75, 2.65], 1.05, [pair(N(4.3), N(6.0))], SASH(2, 2)),
     {s: 1.95, w: 2.1, y: [N(6.8), N(8.2)], o: SASH(3, 2)},
     {s: 1.95, w: 0.8, y: [N(8.6), N(9.7)], o: SASH(1, 2)},

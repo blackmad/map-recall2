@@ -54,13 +54,8 @@
    "type": {
     "type": "indisch-1926-attic-lights",
     "ground": {
-     "shopfront": {
-      "colour": "#443b33",
-      "fascia": true,
-      "name": "HaptoMotion",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#443b33",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -188,13 +183,8 @@
    "type": {
     "type": "indisch-1926-attic-lights",
     "ground": {
-     "shopfront": {
-      "colour": "#5b4d3e",
-      "fascia": true,
-      "name": "Yeung",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#5b4d3e",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

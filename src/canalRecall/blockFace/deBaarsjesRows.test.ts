@@ -126,7 +126,8 @@ test('mergeCoplanar: the memoised merge gives the restart-from-scratch result (h
 
 test('59-89: slots pair at shared piers; 75-89 carry a painted sign panel over the canopy instead of glass block', () => {
   const dir = 'scripts/block-face/faces/evertsen-59-89';
-  const odd = validateBlockFace(JSON.parse(fs.readFileSync(`${dir}/intent.json`, 'utf8')), JSON.parse(fs.readFileSync(`${dir}/discovery.json`, 'utf8')).members);
+  // The intent as it stood before the retail-slot migration (fixtures/shopfront-intents): this test exercises the baked shopfront.
+  const odd = validateBlockFace(JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/shopfront-intents/evertsen-59-89.json', 'utf8')), JSON.parse(fs.readFileSync(`${dir}/discovery.json`, 'utf8')).members);
   const hs = houseIntents(odd);
   // Through the face planner (measured coping, shared ground, canopy group), as the chunk compile builds them.
   const st = JSON.parse(fs.readFileSync(`${dir}/strip.json`, 'utf8'));

@@ -310,18 +310,21 @@ for (const pose of POSES) {
       const rep = gl.report();
       const tb = vm._threeBuildings;
       const detail = tb ? { tiles: [...(tb.detailTiles ?? [])], block: tb.detailBlockState ?? null, speed: tb.motion?.speed ?? null, rider: tb.rider ?? null, installs: tb.detailInstalls ?? null } : null;
-      return { detail, shadows, frames, programs: vm.host.renderer.info.programs?.length ?? null, gpuMB: rep.resident.totalMB, tier: perf.tier ?? null, pixelRatio: vm.host.getPixelRatio?.() ?? null, byOwner: rep.byOwner.slice(0, 12), compiles: rep.sinceWarm.compiles, pixelHash, notch: vm.detailNotch ?? null };
+      return { detail, shadows, frames, programs: vm.host.renderer.info.programs?.length ?? null, gpuMB: rep.resident.totalMB, tier: perf.tier ?? null, pixelRatio: vm.host.getPixelRatio?.() ?? null, byOwner: rep.byOwner.slice(0, 12), gpuDecodedMB: rep.resident.totalDecodedMB, residentByOwner: rep.resident.byOwner?.slice(0, 60) ?? null, compiles: rep.sinceWarm.compiles, pixelHash, notch: vm.detailNotch ?? null };
     }, { n: FRAMES, hash: HASH });
     const result: PoseResult & Record<string, unknown> = {
       pose: pose.name, profile, settled: !!(world.settled && measured), unsettled: world.settled ? (measured ? undefined : 'glCounters missing') : world,
       frames: measured?.frames ?? [], programs: measured?.programs ?? null, gpuMB: measured?.gpuMB ?? null,
       tier: measured?.tier ?? null, pixelRatio: measured?.pixelRatio ?? null, sha: SHA, at: new Date().toISOString(),
-      camera, drained, detail: measured?.detail ?? null, shadows: measured?.shadows ?? null, byOwner: measured?.byOwner ?? null, compilesDuringFrames: measured?.compiles ?? null, errors: errors.slice(0, 5),
+      camera, drained, detail: measured?.detail ?? null, shadows: measured?.shadows ?? null, byOwner: measured?.byOwner ?? null, gpuDecodedMB: measured?.gpuDecodedMB ?? null, residentByOwner: measured?.residentByOwner ?? null, compilesDuringFrames: measured?.compiles ?? null, errors: errors.slice(0, 5),
       pixelHash: measured?.pixelHash ?? null, notch: measured?.notch ?? null, query,
     };
     mkdirSync(`${OUT}/${profile}`, { recursive: true });
     writeFileSync(`${OUT}/${profile}/${pose.name}.json`, JSON.stringify(result, null, 1));
     console.log(`frame-counts ${profile} ${pose.name}: ${JSON.stringify({ settled: result.settled, frames: result.frames, programs: result.programs, gpuMB: result.gpuMB, tier: result.tier, pr: result.pixelRatio })}`);
+    // Who holds the resident MB (glCounters resident.byOwner, 4-byte texels as the gate counts them): the job log is
+    // readable where the artifacts are not, so a gpuMB rise can be attributed from CI alone (2026-12-18 overrun hunt).
+    if (measured?.residentByOwner) console.log(`frame-counts ${profile} ${pose.name} resident (decoded ${measured.gpuDecodedMB} MB): ${measured.residentByOwner.slice(0, 15).map(o => `${o.owner} ${o.MB}`).join(' | ')}`);
     if (NOTCHES.length && result.settled) {
       const rows: Record<string, unknown>[] = [];
       for (const notch of NOTCHES) {

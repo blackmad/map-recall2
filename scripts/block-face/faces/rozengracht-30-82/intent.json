@@ -43,13 +43,8 @@
       "gableOrnament": {"wings": "scrolls", "finial": "vase"},
       "balconies": {"storeys": [3], "bays": [1], "style": "guard"},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e4e2d8",
-       "fascia": true,
-       "fasciaColour": "#e4e2d8",
-       "entrance": "centre",
-       "glazing": "single",
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#e4e2d8",
        "residentialDoor": {"side": "right", "colour": "#1c1e1c"}
       }
      }
@@ -112,11 +107,8 @@
       "atticWindows": 4,
       "atticShape": "rectangular",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#202220",
-       "fascia": true,
-       "fasciaColour": "#202220",
-       "sign": {"text": "DE KINDERBOEKWINKEL", "textColour": "#d4c898"}
+      "retailSlot": {
+       "paint": "#202220"
       }
      }
     ],

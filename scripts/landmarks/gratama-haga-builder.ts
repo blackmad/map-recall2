@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Seg, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Seg, type Win, type Zone} from './hand-block-kit';
 import {enclosed, outerRuns, type Run, type Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
@@ -138,11 +138,12 @@ function front(i: number, e: Run, kindOf: (h: number) => Kind, gates: Gate[], ri
   const gateKs = new Set<number>();
   const wins: Win[][] = pieces.map(() => []), extras: ((b: BuildingTools, F: FR) => void)[] = [];
   const hAt = (s: number) => (pieces.find(pc => s >= pc.p - 0.01 && s <= pc.q + 0.01) ?? pieces[0])?.h ?? 0;
-  const put = (s: number, w: number, y: [number, number], o: OpenOpts, slide = 0.4) => {
+  // `o` 'bay': an open retail bay (live retail, 2D sweep 2026-12-17) in place of the glazed opening
+  const put = (s: number, w: number, y: [number, number], o: OpenOpts | 'bay', slide = 0.4) => {
     const f = fitOn(pieces, s, w, slide);
     // never two openings over one another (two spans sharing a stair axis at their seam drew its lights twice, 10 cm apart)
     const clash = f && wins[f.k].some(o2 => Math.abs(o2.s - f.s) < (o2.w + w) / 2 + 0.05 && o2.y[0] < y[1] && o2.y[1] > y[0]);
-    if (f && !clash && y[1] < pieces[f.k].h - 0.3) wins[f.k].push({s: f.s, w, y, o});
+    if (f && !clash && y[1] < pieces[f.k].h - 0.3) wins[f.k].push(o === 'bay' ? retailBay(f.s, w, y) : {s: f.s, w, y, o});
     return f;
   };
   // gates first: the passage under the gate building (square-headed), its keystone, bollards, pier and oriels
@@ -230,9 +231,9 @@ function front(i: number, e: Run, kindOf: (h: number) => Kind, gates: Gate[], ri
       put(s, ww, [ATTIC.ground[0] * ref, ATTIC.ground[1] * ref - 0.08], WIN({cols: ww > 1.4 ? 3 : 2}));
     }
     if (kind === 'shop') {
-      // shop windows between the house doors, under the white fascia
+      // shop windows between the house doors, under the white fascia: open retail bays between the brick piers
       const shopAxes = windowAxes(p, q, c, 2.9, 3.4, 1.3);
-      for (const s of shopAxes) if (!inGate(s, 2.6, 1)) put(s, 2.6, SHOP.win, WIN({cols: 3, frame: C.white, edge: 0.1, bars: [1.9]}));
+      for (const s of shopAxes) if (!inGate(s, 2.6, 1)) put(s, 2.6, SHOP.win, 'bay');
     }
     if (c !== null && !inGate(c, 1.0, 99)) {
       const groundTop = kind === 'shop' ? SHOP.fascia[0] - 0.1 : ATTIC.lintel[0] * ref - 0.05;

@@ -20,6 +20,8 @@ import { test, type Browser, type BrowserContext, type Page } from '@playwright/
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { openRoute, settleWorld } from './helpers';
+/** Settle cap per frame; a slow machine (the cloud container) can raise it with HOUSE_FRAMES_SETTLE_MS. */
+const SETTLE_CAP_MS = Number(process.env.HOUSE_FRAMES_SETTLE_MS) || 60_000;
 
 type JobPose = {
   key: string;
@@ -123,7 +125,7 @@ async function rule10Frames(browser: Browser, job: Job, routeContext: (ctx: Brow
           await page.setViewportSize({ width: l.width, height: l.height });
           const at = { lngLat: l.lngLat, headingDeg: l.headingDeg, fps: l.fps };
           await setPose(page, at); await page.waitForTimeout(job.settleMs); await setPose(page, at);
-          const settle = await settleWorld(page, `${pose.key} likeness`, 60_000);
+          const settle = await settleWorld(page, `${pose.key} likeness`, SETTLE_CAP_MS);
           await setPose(page, at);
           writeFileSync(join(dir, 'likeness.png'), await page.screenshot({ type: 'png', clip: { x: 0, y: 0, width: l.width, height: l.windowH } }));
           const drawn = await page.evaluate(() => { const c = document.querySelector('#vector-map canvas') as HTMLCanvasElement | null; return { tier: (window as any).__canalPerf?.tier ?? null, dpr: devicePixelRatio, buffer: c ? [c.width, c.height] : null, css: c ? [c.clientWidth, c.clientHeight] : null, search: location.search }; });
@@ -149,7 +151,7 @@ async function rule10Frames(browser: Browser, job: Job, routeContext: (ctx: Brow
       const at = { lngLat: a.lngLat, headingDeg: a.headingDeg, fps: {} };
       await setPose(page, at); await page.waitForTimeout(job.settleMs); await setPose(page, at);
       const own = await page.evaluate(() => (window as any).canalRecallGame.vectorMap.engine === 'own');
-      const settle = own ? await settleWorld(page, 'as-played', 60_000) : null;
+      const settle = own ? await settleWorld(page, 'as-played', SETTLE_CAP_MS) : null;
       // MapLibre has no worldSettled(): the chase camera eases in and its tiles stream for a few seconds.
       if (!own) await page.waitForTimeout(8000);
       await setPose(page, at); await page.waitForTimeout(800);
@@ -165,7 +167,7 @@ async function rule10Frames(browser: Browser, job: Job, routeContext: (ctx: Brow
 test('house frames', async ({ page, browser }) => {
   test.skip(!JOB, 'run through npm run house:frames');
   const job: Job = JSON.parse(readFileSync(JOB!, 'utf8'));
-  test.setTimeout(240_000 + job.poses.length * 90_000);
+  test.setTimeout(240_000 + job.poses.length * (30_000 + SETTLE_CAP_MS));
   await page.setViewportSize({ width: job.width, height: job.height });
   // BUNDLES_DIR=<dir> serves *.bundle.js from a scratch build (lane W1, as scripts/perf-frozen-frames.mjs): a before/after
   // of a source change without touching the committed bundles. On the context, so the building worker's script is routed too.
@@ -222,7 +224,7 @@ test('house frames', async ({ page, browser }) => {
         // The game re-routes after a jump; pin the rider again once it has, then let the world land.
         await page.waitForTimeout(job.settleMs);
         await setPose(page, pose);
-        const settle = await settleWorld(page, pose.key, 60_000);
+        const settle = await settleWorld(page, pose.key, SETTLE_CAP_MS);
         await setPose(page, pose);
         const tSettled = Date.now();
         const shot = await page.screenshot({ type: 'png' });

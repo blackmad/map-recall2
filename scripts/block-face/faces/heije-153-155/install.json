@@ -3,14 +3,14 @@
  "face": "heije-153-155",
  "chunks": [
   {
-   "seq": 253,
+   "seq": 192,
    "entry": {
     "id": "chunk-face-heije-153-155",
     "category": "street-survey",
     "name": "face-heije-153-155",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-heije-153-155.glb?asset=182f2d32318c6836",
-    "sha256": "182f2d32318c6836b65700527cf93b21bf6f7bc79963561138c836296f7579fa",
-    "bytes": 104096,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-heije-153-155.glb?asset=04fc7ad97b9b9f1c",
+    "sha256": "04fc7ad97b9b9f1ccae63e7ea71baff51539454ad6eaee490e6c0b9dfc504651",
+    "bytes": 104508,
     "triangles": 4004,
     "primitives": 13,
     "instance": {
@@ -113,44 +113,44 @@
       "triangles": 2001,
       "ranges": [
        {
-        "primitive": 1,
+        "primitive": 0,
         "firstTriangle": 0,
-        "triangleCount": 12
+        "triangleCount": 60
        },
        {
-        "primitive": 3,
+        "primitive": 2,
         "firstTriangle": 0,
-        "triangleCount": 250
+        "triangleCount": 12
        },
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 24
+        "triangleCount": 282
        },
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 12
+        "triangleCount": 48
        },
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 1028
+        "triangleCount": 12
        },
        {
         "primitive": 7,
         "firstTriangle": 0,
-        "triangleCount": 252
+        "triangleCount": 1028
        },
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 104
+        "triangleCount": 252
        },
        {
         "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 300
+        "triangleCount": 288
        },
        {
         "primitive": 10,
@@ -195,43 +195,43 @@
       "ranges": [
        {
         "primitive": 0,
+        "firstTriangle": 60,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 1,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 2,
+        "primitive": 3,
         "firstTriangle": 0,
-        "triangleCount": 250
-       },
-       {
-        "primitive": 4,
-        "firstTriangle": 24,
-        "triangleCount": 24
+        "triangleCount": 282
        },
        {
         "primitive": 5,
+        "firstTriangle": 48,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 6,
         "firstTriangle": 12,
         "triangleCount": 12
        },
        {
-        "primitive": 6,
+        "primitive": 7,
         "firstTriangle": 1028,
         "triangleCount": 1028
        },
        {
-        "primitive": 7,
+        "primitive": 8,
         "firstTriangle": 252,
         "triangleCount": 252
        },
        {
-        "primitive": 8,
-        "firstTriangle": 104,
-        "triangleCount": 104
-       },
-       {
         "primitive": 9,
-        "firstTriangle": 300,
-        "triangleCount": 300
+        "firstTriangle": 288,
+        "triangleCount": 288
        },
        {
         "primitive": 10,
@@ -250,7 +250,13 @@
        }
       ]
      }
-    ]
+    ],
+    "lod2": {
+     "sourceHash": "04fc7ad97b9b9f1c",
+     "buildVersion": 4,
+     "bytes": 34944,
+     "triangles": 1484
+    }
    }
   }
  ]

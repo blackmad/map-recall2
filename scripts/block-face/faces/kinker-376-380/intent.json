@@ -52,14 +52,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "#1f1f1f",
-      "fascia": true,
-      "name": "Yarnhugs",
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#1f1f1f",
+     "retailSlot": {
+      "paint": "#1f1f1f",
       "evidence": "strip.jpg pand 1: black fascia and pui, a wool display, lettering not legible; OSM shop=clothes Yarnhugs"
      }
     }
@@ -126,19 +120,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "De Kinker",
-      "sign": {
-       "text": "De Kinker",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#1d3b78"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 2: white pui, blue sign board lettered \"... DE KINKER\"; OSM shop=tobacco De Kinker"
      }
     }
@@ -205,19 +188,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "#e8641e",
-      "fascia": true,
-      "name": "Ria",
-      "sign": {
-       "text": "Ria",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#e8641e"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#e8641e",
       "evidence": "strip.jpg pand 3: orange fascia \"ria Money Transfer\"; OSM amenity=money_transfer Ria"
      }
     }

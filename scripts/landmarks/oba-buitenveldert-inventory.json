@@ -5,7 +5,9 @@
   "generated": "2026-12-13",
   "signature": [
     "w-oba-red-plinth-and-glazed-storefront",
-    "w-grey-stucco-vertical-slit-windows"
+    "w-grey-stucco-vertical-slit-windows",
+    "south-angled-window",
+    "dark-tile-tower"
   ],
   "budget": {
     "target": 1800,
@@ -20,7 +22,20 @@
       "evidence": "inferred",
       "panoId": null,
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "e-inferred-system",
+          "kind": "window-shape",
+          "description": "Inferred (no panorama): ground-floor windows over the red band, slits at the west front's pitch, high ribbons at both ends",
+          "where": "east wall",
+          "approxSizeM": [
+            34.7,
+            9.6
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred: no panorama; follows w02-270"
+        }
+      ]
     },
     {
       "tag": "w02-270",
@@ -34,19 +49,26 @@
         {
           "id": "w-oba-red-plinth-and-glazed-storefront",
           "kind": "sign",
-          "description": "Continuous silver-framed ground-floor library glazing over a bold OBA-red base spandrel band along Willem van Weldammelaan",
+          "description": "Continuous ground-floor library glazing, slim silver frames at about 1.55 m, over a red band with white 'ob' logos on every other bay, under a silver fascia; the upper wall stands flush over it (w08-0 oblique view)",
           "where": "W ground floor (w02-270)",
-          "approxSizeM": [20.5, 2.9],
-          "plan": "modelled",
+          "approxSizeM": [
+            20.5,
+            2.9
+          ],
+          "plan": "simplified",
           "seenIn": "w02-270",
-          "crop": "w02-270.jpg"
+          "crop": "w02-270.jpg",
+          "how": "logos drawn as raised capitals 'OB' (the stroke font has no lower case, the swirl is not drawn)"
         },
         {
           "id": "w-grey-stucco-vertical-slit-windows",
           "kind": "window-shape",
-          "description": "Smooth light-grey stucco upper volume pierced by eight narrow tall vertical slit windows and a high 3-pane corner ribbon window",
+          "description": "Grey render upper wall with eight narrow tall slit windows (2.35 m pitch, 3.6-5.5 m) in reveals and a high three-light ribbon at the south end",
           "where": "W upper facade (w02-270)",
-          "approxSizeM": [20.5, 6.7],
+          "approxSizeM": [
+            20.5,
+            6.7
+          ],
           "plan": "modelled",
           "seenIn": "w02-270",
           "crop": "w02-270.jpg"
@@ -61,7 +83,242 @@
       "evidence": "inferred",
       "panoId": null,
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "pavilion-east-inferred",
+          "kind": "window-shape",
+          "description": "Inferred (no panorama): the pavilion's banded grey stone side with small square windows, as w04-270",
+          "where": "pavilion east side",
+          "approxSizeM": [
+            14.7,
+            2.9
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred: no panorama; mirrors w04-270"
+        }
+      ]
+    },
+    {
+      "tag": "w04-270",
+      "facing": "W",
+      "bearing": 270,
+      "lengthM": 14.6,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-29_08-47-49_01173",
+      "checked": true,
+      "items": [
+        {
+          "id": "pavilion-banded-side",
+          "kind": "window-shape",
+          "description": "One-storey pavilion in grey stone with alternating darker horizontal tile bands and a row of small square windows at 1.15-1.65 m",
+          "where": "pavilion west side",
+          "approxSizeM": [
+            14.6,
+            2.9
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-270",
+          "crop": "w04-270.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w05-1",
+      "facing": "N",
+      "bearing": 1,
+      "lengthM": 13.3,
+      "evidence": "photo",
+      "panoId": "TMX7316010203-000257_pano_0000_003860",
+      "checked": true,
+      "items": [
+        {
+          "id": "north-dark-slit",
+          "kind": "window-shape",
+          "description": "Blank light render with one long dark slit window under the roof (8.15-8.45 m); a glass-block panel and dark doors in the ground storey",
+          "where": "north wall",
+          "approxSizeM": [
+            13.3,
+            9.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-1",
+          "crop": "w05-1.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w06-270",
+      "facing": "W",
+      "bearing": 270,
+      "lengthM": 6.3,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-29_08-47-49_01181",
+      "checked": true,
+      "items": [
+        {
+          "id": "nw-external-stair",
+          "kind": "other",
+          "description": "External steel stair with stringers, treads, landing, railing and a raking strut, climbing to a glazed door in the upper block over the beige-tiled annex",
+          "where": "north-west corner",
+          "approxSizeM": [
+            5,
+            4.2
+          ],
+          "plan": "simplified",
+          "seenIn": "w06-270",
+          "crop": "w06-270.jpg",
+          "how": "a straight flight along the north face with a landing; the overhead steel frame over the landing is not drawn"
+        }
+      ]
+    },
+    {
+      "tag": "w07-180",
+      "facing": "S",
+      "bearing": 180,
+      "lengthM": 6.3,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-29_08-47-49_01169",
+      "checked": true,
+      "items": [
+        {
+          "id": "south-angled-window",
+          "kind": "window-shape",
+          "description": "Angled (turned about 12 degrees) window in a deep dark frame standing out of the white render",
+          "where": "south end, upper",
+          "approxSizeM": [
+            1.9,
+            1.3
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-180",
+          "crop": "w07-180.jpg"
+        },
+        {
+          "id": "south-cross",
+          "kind": "relief",
+          "description": "Brown cross in relief on the white render beside the angled window",
+          "where": "south end, upper left",
+          "approxSizeM": [
+            1.2,
+            2.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-180",
+          "crop": "w07-180.jpg"
+        },
+        {
+          "id": "south-ribbon-and-entrance",
+          "kind": "window-shape",
+          "description": "High ribbon windows at 7.7-8.6 m along the south end and over the pavilion, a row of small square windows over the pavilion; glazed entrance storey with a canopy towards the pavilion",
+          "where": "south end",
+          "approxSizeM": [
+            19,
+            9.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-180",
+          "crop": "w07-180.jpg"
+        },
+        {
+          "id": "dark-tile-tower",
+          "kind": "tower",
+          "description": "Round tower in dark glazed tiles (7.2 m) on the south-west corner with a full-height glazed slot beside the white block; the vertical 'GOD LOVES YOU' lettering in the slot is not drawn",
+          "where": "south-west corner",
+          "approxSizeM": [
+            5,
+            7.2
+          ],
+          "plan": "simplified",
+          "seenIn": "w07-180",
+          "crop": "w07-180.jpg",
+          "how": "tile courses as fine bars, lettering skipped"
+        },
+        {
+          "id": "roof-penthouse",
+          "kind": "other",
+          "description": "Corrugated plant penthouse to 13.4 m with a louvre band and a row of vents, plant boxes, a flue (3DBAG roof parts, w07-180)",
+          "where": "roof",
+          "approxSizeM": [
+            8,
+            3.8
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-180",
+          "crop": "w07-180.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w08-0",
+      "facing": "N",
+      "bearing": 0,
+      "lengthM": 4.9,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-29_08-47-49_01185",
+      "checked": true,
+      "items": [
+        {
+          "id": "nw-corner-storefront",
+          "kind": "window-shape",
+          "description": "The storefront wraps the north-west corner; beige tiles under the upper block; the glazed upper door to the stair landing",
+          "where": "north-west corner",
+          "approxSizeM": [
+            4.9,
+            9.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w08-0",
+          "crop": "w08-0.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w09-193",
+      "facing": "S",
+      "bearing": 193,
+      "lengthM": 4.6,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-29_08-47-49_01164",
+      "checked": true,
+      "items": [
+        {
+          "id": "pavilion-timber-glazing",
+          "kind": "window-shape",
+          "description": "The pavilion's rounded south end: timber-framed glazing under a grey stone fascia band",
+          "where": "pavilion south end",
+          "approxSizeM": [
+            14,
+            2.9
+          ],
+          "plan": "modelled",
+          "seenIn": "w09-193",
+          "crop": "w09-193.jpg"
+        }
+      ]
+    },
+    {
+      "tag": "w10-270",
+      "facing": "W",
+      "bearing": 270,
+      "lengthM": 4.1,
+      "evidence": "photo",
+      "panoId": "recording_2025-07-29_08-47-49_01177",
+      "checked": true,
+      "items": [
+        {
+          "id": "w10-storefront-slits",
+          "kind": "window-shape",
+          "description": "The storefront continues under two slits up to the dark tower",
+          "where": "west, south part",
+          "approxSizeM": [
+            4.1,
+            9.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w10-270",
+          "crop": "w10-270.jpg"
+        }
+      ]
     }
   ]
 }

@@ -64,19 +64,8 @@
       "windows": "sash",
       "bands": "both",
       "windowSurround": "keystone",
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "name": "Bakery Cafe Mensink",
-       "sign": {
-        "text": "BAKERY CAFE MENSINK",
-        "textColour": "white",
-        "span": 0.45,
-        "align": "left"
-       },
-       "glazing": "split",
-       "displayWindows": 4,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "black",
        "evidence": "strip 2024-11-29 rows 555-751: black fascia BAKERY CAFE MENSINK in white over a full-width black cafe front; OSM node 11411936971 Mensink (bakery)"
       }
      }
@@ -154,23 +143,8 @@
       "windows": "sash",
       "bands": "lintel",
       "windowSurround": "keystone",
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "name": "Musscher Verlichting",
-       "sign": {
-        "text": "MUSSCHER VERLICHTING",
-        "textColour": "#1f2a3a",
-        "background": "#e9e6dc",
-        "span": 0.92
-       },
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "grey"
-       },
-       "entrance": "right",
-       "glazing": "single",
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "black",
        "bays": [
         1,
         2
@@ -246,14 +220,8 @@
       "doorBay": 0,
       "windows": "arched",
       "bands": "none",
-      "shopfront": {
-       "colour": "white",
-       "fascia": true,
-       "fasciaColour": "#e9e6dc",
-       "name": "Gallery 3",
-       "glazing": "single",
-       "stallriser": "low",
-       "entrance": "right",
+      "retailSlot": {
+       "paint": "white",
        "bays": [
         1,
         2

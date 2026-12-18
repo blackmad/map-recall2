@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1886-segmental-mansard",
     "ground": {
-     "shopfront": {
-      "colour": "#525054",
-      "fascia": true,
-      "name": "Stadshout",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#525054",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -74,13 +69,8 @@
    "type": {
     "type": "pijp-1886-segmental-mansard",
     "ground": {
-     "shopfront": {
-      "colour": "#2c2d31",
-      "fascia": true,
-      "name": "Gents",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2c2d31",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -118,13 +108,8 @@
    "type": {
     "type": "pijp-1886-segmental-mansard",
     "ground": {
-     "shopfront": {
-      "colour": "#8b675c",
-      "fascia": true,
-      "name": "Le Bump",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#8b675c",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -164,13 +149,8 @@
    "type": {
     "type": "pijp-1886-segmental-mansard",
     "ground": {
-     "shopfront": {
-      "colour": "#67625c",
-      "fascia": true,
-      "name": "LED Letters",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#67625c",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

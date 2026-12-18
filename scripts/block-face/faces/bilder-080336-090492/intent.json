@@ -45,19 +45,8 @@
         3
        ]
       },
-      "shopfront": {
-       "colour": "dark-brown",
-       "fascia": false,
-       "name": "Bilderdijk Verloskundigen",
-       "sign": {
-        "text": "VERLOSKUNDIGEN",
-        "textColour": "#4a3426",
-        "background": "#e4dcc4",
-        "mount": "wall",
-        "span": 0.7
-       },
-       "displayWindows": 1,
-       "stallriser": "medium",
+      "retailSlot": {
+       "paint": "dark-brown",
        "evidence": "pano 2024-11-29 + OSM node 11395751151"
       }
      }
@@ -136,11 +125,8 @@
        3
       ],
       "doorBay": 0,
-      "shopfront": {
-       "colour": "dark-brown",
-       "fascia": false,
-       "displayWindows": 1,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "dark-brown",
        "residentialDoor": {
         "side": "left",
         "colour": "dark-brown"
@@ -217,19 +203,8 @@
        3
       ],
       "doorBay": 0,
-      "shopfront": {
-       "colour": "dark-brown",
-       "fascia": false,
-       "name": "Benu Apotheek",
-       "sign": {
-        "text": "BENU",
-        "textColour": "#2a2a2a",
-        "background": "#e4dcc4",
-        "mount": "wall",
-        "span": 0.3
-       },
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "dark-brown",
        "residentialDoor": {
         "side": "right",
         "colour": "dark-brown"
@@ -319,11 +294,8 @@
         3
        ]
       },
-      "shopfront": {
-       "colour": "dark-brown",
-       "fascia": false,
-       "displayWindows": 1,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "dark-brown",
        "residentialDoor": {
         "side": "right",
         "colour": "dark-brown"

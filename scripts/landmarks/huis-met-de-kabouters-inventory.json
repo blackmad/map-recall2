@@ -15,12 +15,33 @@
       "tag": "w01-333",
       "bearing": 333,
       "lengthM": 21.3,
-      "centre": [4.90428, 52.35601],
-      "evidence": "photo",
-      "panoId": "Wikimedia:Huis_met_de_kabouters_amsterdam.jpg",
-      "capturedAt": "2011-04-03",
+      "evidence": "inferred",
       "checked": true,
-      "note": "Full Ceintuurbaan 251-255 NNW facade uniting BAG 0363100012236309 (253-255) and 0363100012233516 (251), verified from Wikimedia Commons Huis_met_de_kabouters_amsterdam.jpg.",
+      "note": "Garden front of 251-255 (NNW, 333 deg; was dressed as the street front until 2026-12-17). Brick over the bluestone plinth with white-framed sash windows on the street front's four storey lines, three per house. Inferred: no panorama reaches the gardens.",
+      "items": [
+        {
+          "id": "r-garden-sashes",
+          "kind": "window-shape",
+          "where": "garden front (333 deg), three windows per house, four storeys",
+          "approxSizeM": [1.2, 2.7],
+          "plan": "simplified",
+          "how": "white-framed sash windows (frame ring and glazing bars inside a 0.16 m reveal) with white sills; inferred",
+          "seenIn": "inferred: no panorama of the gardens or the east return (brief: no panorama within 35 m)"
+        }
+      ],
+      "facing": "NNW",
+      "inferred": true,
+      "panoId": null
+    },
+    {
+      "tag": "w02-153",
+      "facing": "SSE",
+      "bearing": 153,
+      "lengthM": 21.3,
+      "evidence": "photo",
+      "checked": true,
+      "panoId": "Wikimedia:Huis_met_de_kabouters_amsterdam.jpg",
+      "note": "Full Ceintuurbaan 251-255 street front uniting BAG 0363100012236309 (253-255) and 0363100012233516 (251), from Wikimedia Commons Huis_met_de_kabouters_amsterdam.jpg. It faces SSE (153 deg), not NNW as first recorded: the 2025 street panorama 19 m out (review sheet, wall 153) shows the erkers, gables and arched doors on this side, and the BAG ring has the three street bays here (2.6, 3.85 and 2.6 m wide, 1.22 m proud). Item ids keep their original nnw- prefix.",
       "items": [
         {
           "id": "nnw-twin-chalet-gables",
@@ -66,6 +87,30 @@
           "plan": "simplified",
           "how": "Twin steep grey-slate pyramidal turret roofs topped with brick-and-stone chimney stacks and wrought-iron finial crestings",
           "seenIn": "Wikimedia:Huis_met_de_kabouters_amsterdam.jpg"
+        }
+      ],
+      "centre": [4.90428, 52.35601],
+      "capturedAt": "2011-04-03"
+    },
+    {
+      "tag": "w03-63",
+      "facing": "ENE",
+      "bearing": 63,
+      "lengthM": 5.5,
+      "inferred": true,
+      "evidence": "inferred",
+      "checked": true,
+      "panoId": null,
+      "note": "East return of 251 at the garden end: BAG 0363100012167153 (Ceintuurbaan 249) stops 1.5 m short of this garden front, leaving a 2.7-3 m gap, so the last 5.5 m of the east side is exposed and carries windows. The 8.25 m east side in front of it runs on 249 within 0.27 m (party wall, declared in huis-met-de-kabouters-spec.json together with the west side wall on BAG 0363100012163780).",
+      "items": [
+        {
+          "id": "e-return-sashes",
+          "kind": "window-shape",
+          "where": "east return of 251, two windows per storey",
+          "approxSizeM": [1.2, 2.7],
+          "plan": "simplified",
+          "how": "white-framed sash windows in 0.16 m reveals with white sills; inferred",
+          "seenIn": "inferred: no panorama of the gardens or the east return (brief: no panorama within 35 m)"
         }
       ]
     }

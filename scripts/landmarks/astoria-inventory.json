@@ -149,7 +149,16 @@
       "capturedAt": "2023-01-30",
       "checked": true,
       "note": "Interior courtyard/rear SW wall of low rear wing (5.3 m high, occluded from street by Keizersgracht 178); plain rear wall inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "w03-210-window-shape-1",
+          "kind": "window-shape",
+          "where": "w03-210: inferred (courtyard, no panorama sees it): the rear annex's courtyard wall gets two plain white-sill windows and a door cut with reveals in the dark plinth wall",
+          "approxSizeM": [6.3, 5.2],
+          "plan": "modelled",
+          "seenIn": "w03-210"
+        }
+      ]
     },
     {
       "tag": "w04-120",
@@ -161,7 +170,16 @@
       "capturedAt": "2025-06-16",
       "checked": true,
       "note": "Interior courtyard lightwell wall (occluded from street by neighbouring canal houses); plain rear fenestration inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "w04-120-window-shape-1",
+          "kind": "window-shape",
+          "where": "w04-120: inferred (lightwell): plain windows cut where the annex's courtyard walls are long enough (>= 3 m), off the neighbours",
+          "approxSizeM": [5.7, 5.2],
+          "plan": "modelled",
+          "seenIn": "w04-120"
+        }
+      ]
     },
     {
       "tag": "w05-30",
@@ -195,7 +213,16 @@
       "capturedAt": "2025-06-16",
       "checked": true,
       "note": "Interior courtyard lightwell wall facing NW (occluded from street); plain rear fenestration inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "w06-300-window-shape-1",
+          "kind": "window-shape",
+          "where": "w06-300: inferred (lightwell): the annex's north-west courtyard wall gets plain windows cut with reveals",
+          "approxSizeM": [5.6, 5.2],
+          "plan": "modelled",
+          "seenIn": "w06-300"
+        }
+      ]
     },
     {
       "tag": "w07-211",
@@ -207,7 +234,16 @@
       "capturedAt": "2024-11-21",
       "checked": true,
       "note": "Interior courtyard lightwell wall facing SW (occluded from street); plain rear fenestration inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "w07-211-window-shape-1",
+          "kind": "window-shape",
+          "where": "w07-211: inferred (lightwell, 4.2 m): plain windows where the face holds them",
+          "approxSizeM": [4.2, 5.2],
+          "plan": "modelled",
+          "seenIn": "w07-211"
+        }
+      ]
     }
   ],
   "sources": [

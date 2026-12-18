@@ -213,14 +213,8 @@
        "style": "guard"
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2c2420",
-       "fascia": true,
-       "fasciaColour": "#2c2420",
-       "sign": {
-        "text": "DE BIERTUIN",
-        "textColour": "#ece6d8"
-       }
+      "retailSlot": {
+       "paint": "#2c2420"
       }
      }
     ],
@@ -314,18 +308,12 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#22201e",
-       "fascia": true,
-       "fasciaColour": "#22201e",
+      "retailSlot": {
+       "paint": "#22201e",
        "bays": [
         4,
         6
-       ],
-       "sign": {
-        "text": "BALDEV",
-        "textColour": "#d8c88a"
-       }
+       ]
       }
      }
     ],

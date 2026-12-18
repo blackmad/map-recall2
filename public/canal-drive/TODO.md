@@ -25,6 +25,75 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
+## Live retail in custom buildings: leftovers (P1, flip merged 2026-12-17; 2D sweep 2026-12-18)
+
+Goal (David 2026-12-17): no 2D storefront look anywhere. Inventory of ~1,900 flat fronts in 10 kinds:
+`/mnt/project-files/retail-bays/2d-storefront-inventory.md` (project files). Done so far: painted cells -> template fronts
+(`?paintedShops=0`), storefront specs -> rooms (`?specRooms=0`), 7 baked faces + ~45 dead-glass models opened,
+raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in retail-bays.json).
+
+- **Evertsen 94-142 still bakes**: at pand 140699 the glass-block band overhangs a cut wall; needs an intent change or an audit rule.
+- **Bespoke block-face fronts** (PC Hooftstraat displays, logos, historic grounds, arched heads): 17 stale brand fronts
+  became live retail slots (2026-12-18). The other ~145 keep their dressed parallax display behind flat glass. An empty
+  3D "room" behind them was tried (lane/2d-i, not merged) and read worse; next try: an aperture-style mode that draws
+  live room contents into the bespoke frame. Kept on purpose: same-brand aliases (`aliasMatches` in bespokeSlot.ts),
+  Celine 71 (audit sliver on no. 79), Omoda Van Baerlestraat (audit wall clustering), hoardings with no named tenant
+  (43-43C, 45, 77). Weekend 110 under live Max Mara was converted; it is a Max Mara line, maybe an alias.
+- **Dead glass in ~440 more custom models** (608 pands under 484 models; ~50 models done). Skipped on purpose: monumental
+  shopfronts (Geldersekade 39, Westermarkt 1/11-15, Raadhuisstraat 46-50, Oude Hoogstraat 2, Herengracht 169A,
+  Herengracht 184, Singel 184-208, Nieuwe Spiegelstraat 8-10, Intercodam, Ship Chandlers, zuiveringshal-west, ...) want
+  aperture rooms, not bays; hotels/theatres; generated module rhythms (lammers, baanders, kuipers, wijdeveld); and
+  sticker-window shells (worship-shell addShell + big-facade slabs: blankenstraat-15, damrak-37, leidsestraat-40,
+  condomerie, in-t-aepjen, noma-house, ...) that the kit cannot cut a bay into. Raised sills draw now, so OZA 133-149,
+  OZV 92-160, churchill-oost Dianto and gulden-mesdag-noord can be reopened.
+- **Baarsjesweg 310-312 model sits ~1 m below the pavement** (anchor base at Surinameplein); live fronts follow the
+  model's anchor, so their pavement props may sit low. Model placement fix for a model lane.
+- **Painted leftovers**: 17 supermarket second pands (front already on a sibling, correct) and 41 pands with no tile footprint.
+  Spec glass tint works but is too faint to see on near-neutral specs (`SPEC_GLASS_TINT` 0.5/0.22).
+- **Curated fits**: Utrechtsestraat 48-76 never draws (attachRetailFit skips chunk-face models); Hirschgebouw arches could
+  become open bays for AH/Apple under the landmark safeguard.
+- **Multi-bay shops on hand-built Kinkerstraat blocks** (109's arcade grid, 227, 142-178, 1-29): each pier bay is its own
+  void with lined sides, so one store still shows walls between bays. Decide whether those piers are real architecture;
+  where they are only pane divisions, cut one void per business.
+- **Kinkerstraat 392** has a live shop and no bay.
+- Models with a baked sign label lose their lod2 on rebuild (galerij, NZV 159-177 and 20 others).
+- **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
+## Low-poly landmark upgrade: what is left (2026-12-17)
+
+The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). Left:
+
+- **Lane K, the 26 custom Kinkerstraat blocks** (P2): one shared kit fix in `hand-block-kit.ts` /
+  `kinkerstraat-row-kit.ts` (frames, sills, lintels; plinth, band and cornice lines; the roof spikes on 56-84, 65-87,
+  2-30), elevations from the October street survey, then re-export against the retired `chunk-face-kinker-*` chunks.
+  Upper storeys only: the shop zone belongs to the live-retail thread (`retailBay()`), whose pilot (2-30, 86-110) lands
+  first; re-export those two after it.
+- **Still unlike the photo** (P3, per the lane hand-backs): hva-wibauthuis reads red brick under 2024-25 scaffolding (2016 views
+  used) and keeps four ~115 m2 blank-wall warnings on corner facets (an audit clustering artefact, would fail as a new
+  export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; kabouters doors are flat
+  boxes (photo: pointed arches) and its gallery card still looks at the garden side; danzigerkade-165 blade undersides
+  dark (photo white), wavy south balcony bands drawn straight; koivistokade-24 pavilion roof edge not curved;
+  stadsloket-nieuw-west curved stone wall (w05) and AVL curved w29 wall drawn straight; astoria upper side walls in front
+  stone, probably brick; oba-bijlmerplein plinth stands forward of the slab.
+- **Window stickers on four upgraded models** (P3): danzigerkade-165 (0.961), moermanskkade-241 (1, a single pane),
+  spinoza20first (1) and museum-of-bags-and-purses (0.305) were recorded in `window-sticker-baseline.json` at their
+  share after the upgrade. The set-in pass can't reach them (danzigerkade ribbons "noWall", spinoza20first panes "edge",
+  bags' panes shaped or blocked): either the builders' own reveals need to read as set-in to `windowGridAudit`, or
+  the panes need moving; lower the entries as they come down.
+- **Houseboats** (P3): `houseboat-kit.ts` `addBowWindlassAndAnchors` hangs straight anchor boxes into curved bows.
+  Nessy's skylight triangulates ~6 m ENE of OSM w268452907's centre: check whether that way is the neighbour boat.
+- **Pre-existing gate failures seen on origin/main** (not from this work): check:manual-landmarks stops on
+  muziekgebouw-bimhuis's stale byte count (91,236 vs 77,680, from 54d696a7c) and then on textured GLBs
+  (sportcity-haarlemmer-houttuinen, da-costakade-49, squash-city, olvg-west, olvg-oost, the astoria sign);
+  check:landmark-lods on scheltema, hash-marihuana-hemp-museum, hemp-gallery, madame-tussauds lod2 bytes and three
+  missing lod1s; check:osm-under-models on the-movies, houseboat-schoonschip-south, chunk-face-ceintuurbaan-93-101 and
+  chunk-face-overtoom-73-87.
+## Waiting on David (2026-12-18)
+
+- **Desktop frame budget red since 8 Dec** (`docs/perf/frame-budget-overrun-20261218.md`): every pose is 56–132 MB over
+  on resident GPU MB, mostly crisp letters levels 1+2 (~49 MB), houseboats (~17 MB) and retail/landmark wiring. No
+  content cut closes it without undoing those. Options: re-pin at main + 5 % after the PR wave, gate on decoded bytes,
+  or cut features. Only David raises a ceiling.
+
 ## Lane 0: ground and viaducts (P0, David approved 2026-12-17) — plan https://claude.ai/artifact/9ouPojrmWRUbDZqzp3fv3a
 
 Decisions: ground v2 budgets accepted as measured (LOD 1 p95 0.36 MB, pose index ~2.7 MB/cell); viaducts turn on
@@ -245,15 +314,23 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
 ## Gameplay and UI rethink (P1, David said go 2026-12-17)
 
 Design: "Rethinking gameplay, UI and building consistency", https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz
-(memory note design-rethink). The shared polish pieces are done (HISTORY "Enamel signs, a closer camera and the
-arrival card in the overlay"). Left, in order:
+(memory note design-rethink). The shared polish pieces and delivery round v0 are done (HISTORY "Enamel signs, a
+closer camera and the arrival card in the overlay", "Delivery round v0"). Left, in order:
 
-- **Delivery round v0 behind `?delivery=1`** (in progress, thread "Build delivery round and ride polish"): no clock,
-  warmth by detour (hot to 1.3x the shortest route, warm to 2x, cold beyond), a ticket of four addresses, on-screen
-  corner signs at junctions, three help steps (buurt, ask the way, show me), reusing the chained run. David plays it
-  for a week before 3D corner signs.
-- **Classic changes 1, 3, 7**: teach then test (first meeting shows the sign and counts as exposure), a second chance
-  on the same ride, "Start a ride" straight into a bike ride with settings behind the key.
+- **Delivery round, after David plays v0** (`?delivery=1`, HISTORY "Delivery round v0"). Open in v0, by the doc's
+  list: the minimap still shows every name (the doc wants names only on known streets); "Which buurt?" says the
+  buurt in words instead of lighting it on the minimap; a never-met street's address names a coarse buurt where the
+  knowledge-map outline is a whole stadsdeel ("Spiegelgracht, in Centrum"); streets ridden on the way are not filed as
+  exposure; a reload mid-round starts a new ticket; no ticket check (two naming questions after a round); no boat
+  rounds; no landmark-form addresses ("Prinsengracht, by the Westerkerk"). A clock is one switch away (cool by
+  seconds, arrow on) if David wants to compare. Watch detour ratio per street across days. Then 3D corner signs and
+  a lower camera for rounds, if the round earns it.
+- **Classic changes, after David tries them** (HISTORY "Teach then test and a second chance"). Teach then test is
+  behind `?teach=1`: on by default, a fresh profile's first ride would ask nothing, and the question specs assume
+  asks on a fresh profile; turn it on once David has ridden it and the specs seed a met street. Its routing part
+  (bend the route to bring a taught street back before the end) is not built. Change 7, straight into a ride
+  ("Start a ride" starts a bike ride with defaults; travel, view and difficulty behind the settings key; tutorial
+  cards before Start), is not started: it reshapes route setup and the landing cards, one lane on its own.
 - **Closer camera, second step**: the rider reads ~30 px at closeness 1 on a 1440x900 window (was ~12 px), short of
   the doc's 40 px. More zoom crowds the corridor at junctions; judge on David's own ride before going further.
   `?chaseClose=0` gives the old framing.
@@ -268,12 +345,13 @@ arrival card in the overlay"). Left, in order:
 - One-off 5, floating office complex w844373451 (52.4112, 4.8774): not built, not identified. The 2026 photo shows at
   least three linked pontoons (planted-roof barge, solar/glass pontoon, white walkways); the 2025-09-22 panorama
   (`recording_2025-09-22_07-53-54_02075`) shows a black timber mono-pitch building. Draws as a bare pontoon (G2).
-- Generator G3 (shared typed kit, two tiers), G4 (lofted hulls, hold-roof barges, sailing barge for the Museumhaven),
-  G5 (gangway and lines to the quay from `ownGround/moorings.ts`), G6 (window vocabulary), G7 (storeys from AHN),
-  G8 (solar/sedum from the roof class, terraces, dinghies). G3 should start after the low-poly thread's
-  Nessy/Najade/Doris merge.
-- Synthetic ship hulls on rectangles hash their bow end; most IJburg bows face the water on the photo. Read the bow
-  end from the berth (the quay side is the stern) once G5 knows the land edges.
+- Generator follow-ups after G3-G8 (2026-12-18): partial upper storeys (many of the 205 two-storey arks have the
+  upper floor over 35-80 % of the hull; store `shareAbove` from storeyLevels.ts and draw that share); IJburg harbour
+  ships are white multi-deck passenger/hotel ships, still drawn as single-storey hullboxes; barge solar is under-read
+  (the roof-class pass calls many Nieuwe Vaart panels grey); rigs go by location only (no square rig, tug or steam
+  hull); rafted boats get no lines to their neighbour; gangways rise ~0.9 m above water when the own ground is off;
+  AHN is 2020, so boats replaced since carry the old height; near-tier GPU cost on a phone is unmeasured.
+- Synthetic ship hulls moored alongside still hash their bow end (end-on ones read it from the berth since G5).
 - 21 long rectangles were unseen (trees, shadow) and stay arks; the remaining 1,192 boats without a photo form rely
   on the shape classifier.
 - `houseboat-schoonschip-south` (on w294351816) is a De Ceuvel boat, not Schoonschip: rename or rebuild it with the
@@ -472,6 +550,21 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   `docs/handoffs/lane-depth-run-design-20261212.md`.
 - **Next:** the shader window reveal (the plan's B4) after glass; kit windows recessed with the kit contact-shade bake
   (pilots helmers-79-97, nassau-145-152, schuyt-18-34, then a batch re-export on David's approval).
+- **Cheap depth pass (2026-12-17, plan https://claude.ai/artifact/XqnPtkhPpgpnT9gu36khvy; HISTORY "Door reveal on,
+  shadow depth 0.85 on")**, what is left:
+  - Roof depth is on by default (2026-12-17). Its fragment cost on real hardware is unmeasured: the derivative maths
+    runs on every fragment of a lit facade chunk. Measure on the M4 Pro at a chase pose; `?roofDepth=0` is the off
+    switch. From the chase camera roofs sit past the 190 m line fade, so only the faint gain shows there.
+  - Roof depth not reached: flat roofs and lids (an inset rim costs +4.6–5.2 % triangles a tile), dormer roofs, hip
+    ridges, baked coarse shells (SHEL forces accent.a 255: a format bump), block-face / landmark / kit roofs, which
+    now read flatter beside generic roofs. Fragment cost of the derivative maths on real hardware unmeasured.
+  - Door reveal not reached: every door drawn as geometry (house-spec, kit, block face: the near doors at all four
+    frame poses), shop doors in `puiAt`, and the phone (`facadeDetail: 'touch'` far shells carry no bay cells;
+    zero pixels changed at four poses).
+  - Lane D (modelled rows: kit windows and doors recessed, the item above) and lane E (a shadow line at each party
+    wall, one generic row on Eerste Helmersstraat, blind read first).
+  - Side finding: the close chase camera with the rider parked flips between two framings (pitch 67–69° vs 74° at
+    Helmers) from one settle tick to the next; may show as a wobble in play.
 - **Known misses after round 2:**
   - A generic 1860–1914 front among canal houses draws large panes where its neighbours have small-paned sashes:
     the one pose of ten the blind judge gave to the old draw (`canal-front-row`, twice). A glazing-bar variant for

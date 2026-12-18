@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, poly} from './nearbar-kit';
 import {type Col, type OpenOpts, type FR} from './modern-front-kit';
-import {buildHandBlock, mergeGableHalves, flushFront, ribbon, roofSlope, squareFrontTops, type Front, type FrontTop, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, mergeGableHalves, flushFront, retailBay, ribbon, roofSlope, squareFrontTops, type Front, type FrontTop, type P2, type Win} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {cornice, weldTJunctions} from './canal-front-kit';
 import {neckGable} from './neck-gable';
@@ -25,6 +25,8 @@ import source from './amstel-127-135-footprints.json';
  *  - Rear lane: the flats' back (balcony stack, wide and narrow windows) and the Intercodam warehouse, nine bays of
  *    segment-headed windows over carriage arches, a stair window over its door.
  *  - Side street: the flats' long side, glass ground floor, a balcony stack, two wide bays and four two-light windows.
+ * Shops (live retail, 2D sweep 2026-12-17): the flats' two Amstel shop fronts are open retail bays; 133's basement shop
+ * windows (1.6 m, under the retail contract's 1.8 m bay) and the Intercodam's arched ground-floor lights stay glazed.
  * The north walls stand against Carré and are seen from no street: plain. The previous build's red doors there, the rule
  * grid and 3DBAG's triangle gables over the cornice houses are gone.
  */
@@ -166,9 +168,9 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
       // the flats: glass ground floor and entrances; per storey a door group behind each balcony stack and two window bays
       {s: [30.94, 53.58], bands: [[99, C.render]], wins: [
         {s: 32.75, w: 2.4, y: [0.15, 3.0], o: GLASS(3)},
-        ...ribbon(34.5, 40.3, [0.6, 3.2], 1.9, RIB),
+        retailBay(37.4, 5.8, [0.6, 3.2]),
         {s: 42.15, w: 3.2, y: [0.1, 3.2], o: DOOR()},
-        ...ribbon(43.9, 53.3, [0.6, 3.2], 1.9, RIB),
+        retailBay(48.6, 9.4, [0.6, 3.2]),
         ...FL.flatMap(f => [
           {s: 32.65, w: 2.4, y: [f + 0.3, f + 2.6] as [number, number], o: GLASS(3)},
           {s: 36.5, w: 4.1, y: [f + 0.5, f + 2.75] as [number, number], o: GLASS(3)},

@@ -6,13 +6,21 @@
       "name": "OBA Molenwijk north entrance front (358 deg)",
       "bearing": 358,
       "photo": "artifacts/landmark-briefs/oba-molenwijk/w01-358.jpg",
-      "alongM": [1.5, 26.5],
-      "heightM": [0.6, 2.68],
-      "rows": [4],
+      "alongM": [
+        0.5,
+        19.6
+      ],
+      "heightM": [
+        0.6,
+        2.68
+      ],
+      "rows": [
+        4
+      ],
       "columns": 4,
       "symmetric": false,
       "gables": 0,
-      "note": "Four regular multi-pane square library windows below the deep dark-charcoal upper fascia band."
+      "note": "Main hall only (the wing to the west carries a door and one small end window, a different system): four 2 m multi-pane white-framed windows, the east one running to the ground as the entrance, under the 1.9 m dark standing-seam band."
     }
   ]
 }

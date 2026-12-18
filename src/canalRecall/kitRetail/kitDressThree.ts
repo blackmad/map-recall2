@@ -37,18 +37,24 @@ function flat(mesh: any, root: any): Float32Array {
 
 export interface KitChunkScan { glass: any[]; shopPands: Set<number>; facings: Map<number, ShopFacing[]> }
 
-/** Before the city look: the glass meshes and the pands with a baked shopfront (`canalhouseSurface: 'shop'`). */
+/**
+ * Before the city look: the glass meshes and the pands with a baked shopfront (`canalhouseSurface: 'shop'`). A pand
+ * that carries a retail slot (`canalhouseSurface: 'void'`, buildingRecipe/retailSlot.ts) is never a kit shop pand: the
+ * live retail-bay layer draws its shop, so the kit dress stays off it.
+ */
 export function scanKitChunk(scene: any): KitChunkScan {
-  const glass: any[] = [], shopPands = new Set<number>(), shop: { positions: ArrayLike<number>; index: ArrayLike<number> | null; ranges: PandRange[] }[] = [];
+  const glass: any[] = [], shopPands = new Set<number>(), slotPands = new Set<number>(), shop: { positions: ArrayLike<number>; index: ArrayLike<number> | null; ranges: PandRange[] }[] = [];
   scene.traverse((o: any) => {
     if (!o.isMesh || Array.isArray(o.material)) return;
     const ud = o.material?.userData ?? {}, ranges = o.geometry?.userData?.pandRanges as PandRange[] | undefined, pos = o.geometry?.getAttribute('position');
     if (ud.materialSlot === 'glass' && ranges?.length) glass.push(o);
+    if (ud.canalhouseSurface === 'void' && ranges?.length) for (const [p] of ranges) slotPands.add(p);
     if (ud.canalhouseSurface === 'shop' && ranges?.length && pos) {
       for (const [p] of ranges) shopPands.add(p);
       shop.push({ positions: flat(o, scene), index: o.geometry.getIndex()?.array ?? null, ranges });
     }
   });
+  for (const p of slotPands) shopPands.delete(p);
   return { glass, shopPands, facings: shop.length ? shopFacings(shop) : new Map() };
 }
 

@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#938675",
-      "fascia": true,
-      "name": "Fujitora",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#938675",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"
@@ -75,13 +70,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#736d65",
-      "fascia": true,
-      "name": "Rise Bakery",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#736d65",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -121,12 +111,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#5b5853",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#5b5853",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

@@ -40,11 +40,8 @@
        "to": 0
       },
       "crownRise": 1.2,
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "black",
        "evidence": "pano 2023-01-12: dark cafe glazing under one fascia across 102-104 (Karavaan per the earlier pass; no legible sign)"
       }
      },
@@ -79,11 +76,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "black",
        "evidence": "pano 2023-01-12: dark cafe glazing under one fascia across 102-104 (Karavaan per the earlier pass; no legible sign)"
       }
      },
@@ -143,19 +137,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "name": "Sunika",
-       "sign": {
-        "text": "SUNIKA",
-        "textColour": "#e8352b",
-        "mount": "fascia",
-        "align": "centre",
-        "span": 0.4
-       },
-       "displayWindows": 3,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "black",
        "evidence": "pano 2023-01-12 + OSM nodes 2809198387, 2809213010"
       }
      }
@@ -250,19 +233,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "#6e2430",
-       "fascia": true,
-       "name": "Spax Vitamineshop",
-       "sign": {
-        "text": "SPAX VITAMINESHOP",
-        "textColour": "white",
-        "mount": "fascia",
-        "align": "centre",
-        "span": 0.85
-       },
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#6e2430",
        "evidence": "pano 2023-01-12 + OSM node 11576142492"
       }
      }
@@ -355,12 +327,8 @@
         0
        ]
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "name": "Back",
-       "displayWindows": 2,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "black",
        "evidence": "pano 2023-01-12 + OSM node 11576168837"
       }
      }
@@ -443,11 +411,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "#2f6b45",
-       "fascia": true,
-       "displayWindows": 3,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#2f6b45",
        "evidence": "pano 2023-01-12"
       },
       "dormerStyle": "pointed"

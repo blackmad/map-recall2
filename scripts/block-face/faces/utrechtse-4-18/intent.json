@@ -42,12 +42,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#24221a",
-       "fascia": true,
-       "fasciaColour": "#24221a",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#24221a"
       }
      }
     ],
@@ -105,12 +101,8 @@
       "bayWindows": {"bay": 1, "storeys": [2]},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1e2018",
-       "fascia": true,
-       "fasciaColour": "#1e2018",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#1e2018"
       }
      }
     ],
@@ -172,17 +164,8 @@
       "dormers": 1,
       "dormerStyle": "plain",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#181d18",
-       "fascia": true,
-       "fasciaColour": "#181d18",
-       "sign": {
-        "text": "HUNTER'S",
-        "textColour": "#d8d4c8",
-        "mount": "fascia"
-       },
-       "displayWindows": 1,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#181d18"
       }
      }
     ],
@@ -238,17 +221,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#181d18",
-       "fascia": true,
-       "fasciaColour": "#181d18",
-       "sign": {
-        "text": "HUNTER'S",
-        "textColour": "#d8d4c8",
-        "mount": "fascia"
-       },
-       "displayWindows": 1,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#181d18"
       }
      }
     ],
@@ -311,17 +285,8 @@
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#c8961c",
-       "fascia": true,
-       "fasciaColour": "#c8961c",
-       "sign": {
-        "text": "O MAI",
-        "textColour": "#262018",
-        "mount": "fascia"
-       },
-       "displayWindows": 1,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#c8961c"
       }
      }
     ],
@@ -379,16 +344,8 @@
       "windowSurround": "full-frame",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8cc",
-       "fascia": false,
-       "sign": {
-        "text": "SLA",
-        "textColour": "#2a2b26",
-        "mount": "glazing"
-       },
-       "displayWindows": 1,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#dcd8cc"
       }
      }
     ],
@@ -451,17 +408,8 @@
       "dormers": 1,
       "dormerStyle": "plain",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dedad0",
-       "fascia": true,
-       "fasciaColour": "#3a3d3c",
-       "sign": {
-        "text": "BURGERMEESTER",
-        "textColour": "#f2efe8",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#dedad0"
       }
      }
     ],
@@ -520,12 +468,8 @@
       "dormers": 1,
       "dormerStyle": "plain",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1d2c28",
-       "fascia": true,
-       "fasciaColour": "#1d2c28",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#1d2c28"
       }
      }
     ],
@@ -583,16 +527,8 @@
       "dormers": 1,
       "dormerStyle": "plain",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8cc",
-       "fascia": false,
-       "sign": {
-        "text": "LELLEBEL",
-        "textColour": "#262420",
-        "mount": "glazing"
-       },
-       "displayWindows": 1,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#dcd8cc"
       }
      }
     ],

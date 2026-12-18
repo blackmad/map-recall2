@@ -112,10 +112,8 @@
       "storeyHeights": [3.9, 3.6, 3.4, 3.2],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#49433b",
-       "fascia": true,
-       "fasciaColour": "#49433b"
+      "retailSlot": {
+       "paint": "#49433b"
       }
      }
     ],
@@ -176,10 +174,8 @@
       "storeyHeights": [4.2, 3.9, 3.8, 3.6],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#555250",
-       "fascia": true,
-       "fasciaColour": "#555250"
+      "retailSlot": {
+       "paint": "#555250"
       }
      }
     ],
@@ -243,10 +239,8 @@
       "dormerBody": "stone",
       "dormerSize": {"sill": 0.15, "rise": 1.5, "setback": 0.8},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2d3b54",
-       "fascia": true,
-       "fasciaColour": "#2d3b54"
+      "retailSlot": {
+       "paint": "#2d3b54"
       }
      }
     ],

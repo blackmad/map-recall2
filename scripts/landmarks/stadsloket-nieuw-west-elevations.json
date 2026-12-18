@@ -6,13 +6,13 @@
       "name": "Stadsloket Nieuw-West S civic wing (162°)",
       "bearing": 162,
       "photo": "artifacts/landmark-briefs/stadsloket-nieuw-west/w02-162.jpg",
-      "alongM": [0.5, 55.7],
+      "alongM": [0.8, 53.2],
       "heightM": [3.8, 11.4],
-      "rows": [12, 12],
-      "columns": 12,
+      "rows": [11, 11],
+      "columns": 11,
       "symmetric": true,
       "gables": 0,
-      "note": "Twelve symmetrical French-balcony window axes across the two upper civic storeys along the 56.4 m south facade."
+      "note": "Eleven window axes (rail across each) over the two upper storeys of the white-rendered south wing; recounted by lane lowpoly-modern from w02-162 (white wall x 380-1400 px holds 11 windows per row; the 12th counted before was the brick tower's first column). alongM ends at the tower's brick corner."
     }
   ]
 }

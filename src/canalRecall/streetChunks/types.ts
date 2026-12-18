@@ -152,4 +152,6 @@ export interface ChunkResult {
   pands: PandMeta[];
   frame: {midRD: P2; uRD: P2; nRD: P2; anchor: [number, number]; northOffsetDegrees: number};
   report: ChunkReport;
+  /** Open retail bays (buildingRecipe/retailSlot.ts) in the chunk frame; absent when no house has a `retailSlot`. */
+  retailVoids?: import('../buildingRecipe/retailSlot.ts').FrameRetailVoid[];
 }

@@ -44,11 +44,8 @@
       "dormerSize": {"sill": 0.15, "rise": 1.0, "setback": 0.35},
       "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 0.8},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222426",
-       "fascia": true,
-       "fasciaColour": "#222426",
-       "sign": {"text": "DOMINOS", "textColour": "#e8ecee"}
+      "retailSlot": {
+       "paint": "#222426"
       }
      }
     ],
@@ -111,10 +108,8 @@
       "dormerSize": {"sill": 0.15, "rise": 1.0, "setback": 0.35},
       "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 0.8},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1e2020",
-       "fascia": true,
-       "fasciaColour": "#1e2020"
+      "retailSlot": {
+       "paint": "#1e2020"
       }
      }
     ],
@@ -176,10 +171,8 @@
       "dormerSize": {"sill": 0.45, "rise": 1.0, "setback": 0.9},
       "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 0.8},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222424",
-       "fascia": true,
-       "fasciaColour": "#222424"
+      "retailSlot": {
+       "paint": "#222424"
       }
      },
      {
@@ -201,11 +194,8 @@
       "dormerSize": {"sill": 0.45, "rise": 1.0, "setback": 0.9},
       "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 0.8},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222424",
-       "fascia": true,
-       "fasciaColour": "#222424",
-       "sign": {"text": "ETOS", "textColour": "#e8ecee"}
+      "retailSlot": {
+       "paint": "#222424"
       }
      }
     ],
@@ -264,11 +254,8 @@
       "dormerSize": {"sill": 0.15, "rise": 1.0, "setback": 0.35},
       "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 0.8},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2c363a",
-       "fascia": true,
-       "fasciaColour": "#2c363a",
-       "sign": {"text": "CENTRAAL", "textColour": "#7ec4d4"}
+      "retailSlot": {
+       "paint": "#2c363a"
       }
      }
     ],
@@ -330,11 +317,8 @@
       "dormerSize": {"sill": 0.15, "rise": 1.0, "setback": 0.35},
       "dormerWindow": {"light": 0.85, "apron": 0.2, "tall": 0.8},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8cc",
-       "fascia": true,
-       "fasciaColour": "#dcd8cc",
-       "sign": {"text": "APOTHEEK WITTOP", "textColour": "#2e4884"},
+      "retailSlot": {
+       "paint": "#dcd8cc",
        "residentialDoor": {"side": "left", "colour": "#222422"}
       }
      }
@@ -382,11 +366,8 @@
     "fronts": [
      {
       "doorBay": 2,
-      "shopfront": {
-       "colour": "#dcd8cc",
-       "fascia": true,
-       "fasciaColour": "#dcd8cc",
-       "sign": {"text": "KONING", "textColour": "#2e4884"},
+      "retailSlot": {
+       "paint": "#dcd8cc",
        "residentialDoor": {"side": "right", "colour": "#222422"}
       }
      }
@@ -518,11 +499,8 @@
       "storeyHeights": [3.7, 3.6, 3.6, 3.6],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1e2020",
-       "fascia": true,
-       "fasciaColour": "#1e2020",
-       "sign": {"text": "SCHOOLTJE", "textColour": "#e6e2d8"}
+      "retailSlot": {
+       "paint": "#1e2020"
       }
      }
     ],

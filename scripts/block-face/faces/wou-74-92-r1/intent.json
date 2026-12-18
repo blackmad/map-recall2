@@ -29,13 +29,8 @@
    "type": {
     "type": "pijp-1886-segmental-mansard",
     "ground": {
-     "shopfront": {
-      "colour": "#332c2a",
-      "fascia": true,
-      "name": "Coffee Company",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#332c2a",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -94,12 +89,8 @@
    "type": {
     "type": "pijp-1886-segmental-mansard",
     "ground": {
-     "shopfront": {
-      "colour": "#5b5854",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#5b5854",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

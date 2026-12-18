@@ -260,12 +260,8 @@
    "type": {
     "type": "bellamy-1904-balcony-axis",
     "ground": {
-     "shopfront": {
-      "colour": "#26261a",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#26261a",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

@@ -422,21 +422,9 @@
        "finish": "painted",
        "cap": "flat"
       },
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": true,
-       "entrance": "centre-recessed",
-       "glazing": "transom",
-       "stallriser": "low",
-       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#5e5d4a",
-        "extent": {
-         "from": 0.62,
-         "to": 1
-        }
-       }
+      "retailSlot": {
+       "paint": "#1c1c1a",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop"
       },
       "share": 0.22,
       "windowShare": 0.72
@@ -465,21 +453,9 @@
       },
       "gable": "cornice",
       "cornice": "simple",
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": true,
-       "entrance": "centre-recessed",
-       "glazing": "transom",
-       "stallriser": "low",
-       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#5e5d4a",
-        "extent": {
-         "from": 0.62,
-         "to": 1
-        }
-       }
+      "retailSlot": {
+       "paint": "#1c1c1a",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop"
       },
       "share": 0.247
      },
@@ -524,21 +500,9 @@
        "style": "guard",
        "projecting": true
       },
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": true,
-       "entrance": "centre-recessed",
-       "glazing": "transom",
-       "stallriser": "low",
-       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#5e5d4a",
-        "extent": {
-         "from": 0.62,
-         "to": 1
-        }
-       }
+      "retailSlot": {
+       "paint": "#1c1c1a",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop"
       },
       "share": 0.178,
       "windowShare": 0.74
@@ -578,21 +542,9 @@
        "style": "guard",
        "projecting": true
       },
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": true,
-       "entrance": "centre-recessed",
-       "glazing": "transom",
-       "stallriser": "low",
-       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#5e5d4a",
-        "extent": {
-         "from": 0.62,
-         "to": 1
-        }
-       }
+      "retailSlot": {
+       "paint": "#1c1c1a",
+       "evidence": "dark glazed shop puis between brick piers; olive fabric awning on the right shop"
       },
       "share": 0.355,
       "bayWidths": [
@@ -726,17 +678,8 @@
       "cornice": "simple",
       "doorBay": null,
       "basement": "none",
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": true,
-       "fasciaColour": "#1c1c1a",
-       "entrance": "centre",
-       "glazing": "single",
-       "stallriser": "none",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#5e5d4a"
-       }
+      "retailSlot": {
+       "paint": "#1c1c1a"
       },
       "crownStepCap": "point"
      }
@@ -857,17 +800,8 @@
        "apron": 0.35,
        "tall": 1.1
       },
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": true,
-       "fasciaColour": "#1c1c1a",
-       "entrance": "centre",
-       "glazing": "single",
-       "stallriser": "none",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#2f5a3a"
-       },
+      "retailSlot": {
+       "paint": "#1c1c1a",
        "evidence": "black fascia and green awning over a grocer's display"
       },
       "doorBay": null,
@@ -1039,13 +973,8 @@
       },
       "basement": "none",
       "doorBay": 0,
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": true,
-       "entrance": "centre",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#1c1c1a",
+      "retailSlot": {
+       "paint": "#1c1c1a",
        "awning": {
         "style": "rigid",
         "colour": "#1c1c1a"
@@ -1146,14 +1075,8 @@
        "transom": 0.12
       },
       "doorBay": null,
-      "shopfront": {
-       "colour": "#2a2a28",
-       "fascia": true,
-       "fasciaColour": "#ece9e2",
-       "entrance": "centre-recessed",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#2a2a28",
+      "retailSlot": {
+       "paint": "#2a2a28",
        "evidence": "white fascia over a dark recessed shop entrance with display windows"
       },
       "dormerWindow": {

@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1884-bracketed-hood",
     "ground": {
-     "shopfront": {
-      "colour": "#815e68",
-      "fascia": true,
-      "name": "Crema Amsterdam",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#815e68",
       "evidence": "auto-place: osm-only (winkelfunctie, amenity=cafe); fascia colour measured on the strip 2022-03-21 span 640-826"
      }
     },
@@ -88,12 +83,8 @@
    "type": {
     "type": "pijp-1884-bracketed-hood",
     "ground": {
-     "shopfront": {
-      "colour": "#4a4939",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#4a4939",
       "evidence": "auto-place: bag-only (winkelfunctie); fascia colour measured on the strip 2022-03-21 span 826-1010"
      }
     },

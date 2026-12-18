@@ -28,13 +28,8 @@
    "type": {
     "type": "haarlemmerstraat-sash-gable-four",
     "ground": {
-     "shopfront": {
-      "colour": "#585b4d",
-      "fascia": true,
-      "name": "The Lebanese Sajeria",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#585b4d",
       "evidence": "auto-place: osm-only (bijeenkomstfunctie, amenity=restaurant); fascia colour measured on the strip 2024-11-21 span 3442-3634"
      }
     },

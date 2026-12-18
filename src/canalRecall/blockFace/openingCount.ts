@@ -109,8 +109,9 @@ export function photoBands(rows: number[], groundRows?: number) {
 }
 
 /** Ground storeys of a front from its intent: a basement, the ground storey, and the upper half of a double-height shop. */
-export function groundStoreysOf(front: {basement?: string; shopfront?: {storeys?: number} | null}) {
-  return (front.basement && front.basement !== 'none' ? 1 : 0) + (front.shopfront?.storeys === 2 ? 2 : 1);
+export function groundStoreysOf(front: {basement?: string; shopfront?: {storeys?: number} | null; retailSlot?: true | {storeys?: number} | null}) {
+  const two = front.shopfront?.storeys === 2 || (typeof front.retailSlot === 'object' && front.retailSlot?.storeys === 2);
+  return (front.basement && front.basement !== 'none' ? 1 : 0) + (two ? 2 : 1);
 }
 
 export function compareBands(name: string, photoRows: number[], m: BandCounts, opts: {groundRows?: number; tolerance?: number} = {}): Check[] {
