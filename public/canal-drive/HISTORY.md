@@ -70,6 +70,30 @@
 - 35fab1ea (Marnixstraat, "texture fighting on both bus shelters"): the abri's two posters stood 5 mm off its ad panel
   and z-fought from a block away; now ABRI_POSTER_PROUD = 2 cm (streetFurniture/models.ts). Pinned in streetFurniture.test.ts.
   Pre-existing reds seen while checking (same with the flag off): designUnits/draw.test.ts 1-2, shopProps/barberMirror.test.ts 17.
+## The IJ rail viaduct strip: arches, the Westerdok deck, pier walls (lane ij-viaduct-notes-20261218)
+
+- David's ride on d83c549 (default flags), six notes. All but one are railBridge.ts's masonry style (own-ground
+  `deckBody`), found by hiding the frame's participants and the cell's layers, then bisecting the cell's inputs.
+- Westerdokskade (74f82954, 8c1537f3, fabf8259: brick slabs hanging over the cycle path, a wall beside it): De Bogen's
+  masonry box reaches 80 m past the arches for the floor's taper (lane 0), so the tracks over the Westerdok and the
+  Westerdokskade drew brick arch pieces. The panorama (recording_2025-06-16_03-46-32_00369) shows plate girders on
+  riveted columns. The box gets `archMaxX` -710 (the Westerdok's west bank); railTracks.ts splits a run where its pieces
+  change style (19 runs in the ring, all at De Bogen's edges). The girder span's pier on the quay then stood as a wall
+  across the deck beside the path: a girder pier with a street or path within `PIER_PASSAGE_M` and 2.5 m headroom is now a
+  column row (155 piers in 17 ring cells; bank piers stay walls).
+- Haarlemmer Houttuinen (40f97d57 "gap", 37069307 "empty block walls"): each bay was a 0.7 m band over a blank brick
+  backing wall, a hole over every unhinted pier once springings drop, and the tracks' piers stopped 0.1 m short of a
+  shared side (slits through the passage walls). Bays are now round vaults (`archRise`: half the clear span, springing at
+  least 1.5 m up; 316 bays: De Bogen and the Oostertoegang), the infill dark (the shops' glazing shows through), piers
+  run to the crown, shared sides meet.
+- De Ruijterkade (15de4de9 "floating in air?"): the Centraal model's IJ canopy ribs (centraal-complex-builder.ts). The
+  panorama there (recording_2025-06-17_09-10-34_02692) shows the same free grey blades landing on shoes on the quay past
+  the glass edge. David (after the sheet): they read as floating because they don't reach the ground. Cause: the model's
+  shoes sat on its base (scene z -0.02) while the quay under the east-end shoes is 0.37-0.47 m lower, so the IJ showed
+  under them. Each shoe now has a 1.2 m concrete footing under the base (`IJ_CANOPY.footSink`), pinned in
+  centraal-ij-canopy.test.ts against the game's ground at three shoes; reshoot `artifacts/ground-sheet/ij-blind-2/`.
+- Pins: railBridge.test.ts (vault, pier to crown, shared sides, girder columns, the Westerdok boundary). Blind sheet:
+  `artifacts/ground-sheet/ij-blind/` (before = main's bundles via `sheet.ts --before-bundles`, `--set=ij`).
 
 ## The skipper's helm in boat first person (2026-12-18)
 

@@ -132,6 +132,10 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   not on the main thread. Ride A/B (free-ride-hitches `--route vondel`, two runs each, order swapped): frames > 33 ms
   171 / 252 off against 221 / 235 on, within run-to-run noise; own-ground main-thread script time 1374 / 1943 ms off,
   2256 / 1932 ms on. If it shows later, the measure could move offline into the extract.
+- **IJ viaduct notes (lane ij-viaduct-notes-20261218, HISTORY):** blind sheet `artifacts/ground-sheet/ij-blind/` awaits a
+  fresh reviewer; then the What's New note gets its pictures. The IJ canopy ribs' footings (15de4de9) await the
+  `ij-blind-2` reshoot's verdict. Open: the separate slabs of the diverging tracks over the Westerdokskade are unchanged (fabf8259's "see through ceiling"
+  may still show between them; the sheet will say).
 - **Census (0-A):** `docs/reports/ground-viaduct-baseline-20261217.md`, `npm run ground:viaducts`. 2,100 dry viaducts:
   55 registered (34 still ≥ 1 m defect: `floorCaps` has no caller, `deckCaps` unimplemented), 818 inferred decks, 1,227
   not drawn as decks. Its priority uses feedback note positions as a ride-route proxy (no ride-route layer yet).

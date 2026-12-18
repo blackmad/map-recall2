@@ -629,7 +629,7 @@
       "bounds": {
         "min": [
           -185.1193084716797,
-          -0.019257551059126854,
+          -1.2000000476837158,
           -178.5500030517578
         ],
         "max": [
@@ -643,32 +643,32 @@
           4.899750668752946,
           52.37855998792934
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.2000000476837158,
         "modelRotationDegrees": 120.65330083236796,
         "facadeBearingDegrees": 331.30660083236796,
         "scale": 1
       },
       "extent": {
         "widthMetres": 431.8193054199219,
-        "heightMetres": 41.819256788119674,
+        "heightMetres": 42.99999928474426,
         "depthMetres": 193.57000350952148,
         "depthCoverage": 6.2610759348769145
       },
-      "triangles": 51741,
-      "bytes": 483916,
+      "triangles": 52089,
+      "bytes": 486640,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7e828db6c9d7e0ad",
+        "sourceHash": "e685d328042cb99a",
         "buildVersion": 3,
-        "bytes": 322520,
-        "triangles": 27079,
+        "bytes": 326352,
+        "triangles": 27681,
         "far": true
       },
       "lod2": {
-        "sourceHash": "7e828db6c9d7e0ad",
+        "sourceHash": "e685d328042cb99a",
         "buildVersion": 6,
-        "bytes": 67952,
-        "triangles": 4858
+        "bytes": 70072,
+        "triangles": 5062
       }
     },
     "de-beurs-van-berlage": {

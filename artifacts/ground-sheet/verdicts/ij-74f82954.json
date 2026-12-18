@@ -1,0 +1,23 @@
+{
+ "pair": "ij-74f82954",
+ "sheet": "artifacts/ground-sheet/ij-blind",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "pane 1 brick deck over the quay has jagged cut-outs and a loose brown fragment on the tracks; pane 2 grey deck is clean",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "a7e57e48421cac177c148199461bcf1800234ed7",
+   "after": "061a29fabdecc80500233f9b04ee50406304f1b3"
+  },
+  {
+   "row": "desktop-air",
+   "before": "17f22b61c69620c4db2c5dce3e2b9e1997d7c5d2",
+   "after": "fe1465bbcef05ed6b27d3fea678bd168c0daa46a"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/ij-answer.txt"
+}

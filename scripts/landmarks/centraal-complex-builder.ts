@@ -53,7 +53,13 @@ const letters:Record<string,string[]>={
  * under 0.4 m). Panoramas recording_2025-06-17_09-10-34_02640 and _02605 (CC BY 4.0) show the ribs as plain grey blades that
  * rise steeply from a shoe on the quay and curve over under the glass.
  */
-export const IJ_CANOPY={crestZ:-149.1,crest:22,southEave:10.3,southSpan:30.3,glassEdgeZ:-171,footZ:-178.1,ribX0:.9,ribPitch:12.56,ribCount:29,ribBelowGlass:.6};
+/**
+ * footSink: each rib's shoe runs this far under the model's base (metres). The De Ruijterkade quay the shoes stand on lies
+ * 0.37-0.47 m under the base the model is placed at (the game's ground at the east-end shoes, lane ij-viaduct-notes-20261218),
+ * so the shoes hovered: David's 15de4de9 (52.38069, 4.89917) saw the IJ under them and asked if the ribs float. The
+ * panorama (recording_2025-06-17_09-10-34_02692) shows each blade on a shoe sitting on the paving.
+ */
+export const IJ_CANOPY={crestZ:-149.1,crest:22,southEave:10.3,southSpan:30.3,glassEdgeZ:-171,footZ:-178.1,ribX0:.9,ribPitch:12.56,ribCount:29,ribBelowGlass:.6,footSink:1.2};
 /**
  * Rib centre line north of the crest. Under the glass, 21.4 m x (1 - 0.613 u^1.5), u from 0 at the crest to 1 at the foot (fits the
  * AHN samples within 0.4 m); past the glass edge it drops to its shoe as sqrt(1 - s)(1 + 0.2 s), vertical at the quay and matching
@@ -175,7 +181,7 @@ export function buildCentraalComplex(b:BuildingTools){
     const cos=Math.max(.5,(nz*n1[0]/L1+ny*n1[1]/L1)/L),k=c.ribBelowGlass/cos;
     line.push([zb-nz/L*k,yb-ny/L*k]);
    }
-   for(const x of ijRibXs()){add(sweptRib(x,line,.45,.6),'frame');box(x,0,c.footZ+.35,.9,.35,1.6,'frame');}
+   for(const x of ijRibXs()){add(sweptRib(x,line,.45,.6),'frame');box(x,0,c.footZ+.35,.9,.35,1.6,'frame');box(x,-c.footSink,c.footZ+.35,.9,c.footSink,1.6,'concrete');}
   }
  }
 }

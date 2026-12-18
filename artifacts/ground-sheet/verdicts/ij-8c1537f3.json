@@ -1,0 +1,23 @@
+{
+ "pair": "ij-8c1537f3",
+ "sheet": "artifacts/ground-sheet/ij-blind",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "pane 2 has the jagged brick deck and the stray fragment on the tracks; pane 1 grey deck is clean",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "1fa2876920a2b5e7eac2740b395b201e18188365",
+   "after": "d3b9f0cc98cd699056548ce3657e1f285bb5318b"
+  },
+  {
+   "row": "desktop-air",
+   "before": "8e3f76de80d96c9c31fe4a4ce0059e00e184fc06",
+   "after": "4794bc963964118cc8375ccb76b99440f383c638"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/ij-answer.txt"
+}
