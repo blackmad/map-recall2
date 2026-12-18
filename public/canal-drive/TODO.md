@@ -306,7 +306,8 @@ Design: "Rethinking gameplay, UI and building consistency", https://claude.ai/ar
 (memory note design-rethink). The shared polish pieces and delivery round v0 are done (HISTORY "Enamel signs, a
 closer camera and the arrival card in the overlay", "Delivery round v0"). Left, in order:
 
-- **Delivery round, after David plays v0** (`?delivery=1`, HISTORY "Delivery round v0"). Open in v0, by the doc's
+- **Delivery round, after David plays v0** (`?delivery=1`, HISTORY "Delivery round v0"; his first play fixed in
+  HISTORY "Delivery: the address stays on screen"). Open in v0, by the doc's
   list: the minimap still shows every name (the doc wants names only on known streets); "Which buurt?" says the
   buurt in words instead of lighting it on the minimap; a never-met street's address names a coarse buurt where the
   knowledge-map outline is a whole stadsdeel ("Spiegelgracht, in Centrum"); streets ridden on the way are not filed as

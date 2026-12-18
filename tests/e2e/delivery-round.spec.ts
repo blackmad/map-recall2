@@ -6,6 +6,9 @@ import { expect, test } from '@playwright/test';
 test('a delivery round: ticket, an order with help, four doors and the round card', async ({ page }) => {
   test.setTimeout(600_000);
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
+  // Free Ride saved as the ride type must not turn an order into a ride with no door (2026-12-18).
+  await page.goto('/canal-drive/?ride=free');
+  await page.waitForFunction(() => (window as any).canalRecallGame?.state === 4, null, { timeout: 150_000 });
   await page.goto('/canal-drive/?delivery=1&deliverySeed=3');
   const card = page.locator('#arrival-card.delivery');
   await expect(card).toBeVisible({ timeout: 150_000 });
@@ -23,6 +26,8 @@ test('a delivery round: ticket, an order with help, four doors and the round car
     expect(riding.line, 'no route line before Show me').toBe(false);
     expect(riding.budget, 'nothing is asked on a round').toBe(0);
     expect(riding.bag).toMatch(/HOT/);
+    expect(await page.evaluate(() => (window as any).canalRecallGame.freeRide), 'an order is never a free ride').toBeFalsy();
+    await expect(page.locator('[data-delivery-address]'), 'the address stays on screen').toBeVisible();
     if (riding.doorHidden === false) console.log(`leg ${leg}: the door was already within 40 m`);
     if (leg === 0) {
       const help = page.locator('.delivery-help-button');

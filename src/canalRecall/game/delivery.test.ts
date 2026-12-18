@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
+  nextTrend,
   addressLine, assistFor, coolness, dealTicket, decodeCorners, directions, gradeFor, nextHelp, pickStand,
   roundSummary, sayDirections, seededRandom, STANDS, warmthOf, type DeliveryCornersFile, type RouteSample,
 } from './delivery.ts';
@@ -104,4 +105,17 @@ test('a round sums its orders and the signs they earned', () => {
   ]);
   assert.deepEqual({ ...summary, signs: summary.signs.join() }, { delivered: 3, hot: 1, warm: 1, cold: 1, signs: 'A,B', detour: 1.26 });
   assert.equal(pickStand({ lat: 52.3725, lng: 4.9 }, seededRandom(1)).name, 'Nieuwmarkt');
+});
+
+test('warmer or colder by the straight line to the door, judged every 30 m ridden', () => {
+  let t = nextTrend(null, 500, 0);
+  assert.equal(t.trend, 'steady');
+  t = nextTrend(t, 480, 20);
+  assert.equal(t.trend, 'steady', 'not yet 30 m ridden');
+  t = nextTrend(t, 470, 30);
+  assert.equal(t.trend, 'warmer');
+  t = nextTrend(t, 472, 60);
+  assert.equal(t.trend, 'steady', 'riding across the line to the door is no closer');
+  t = nextTrend(t, 500, 90);
+  assert.equal(t.trend, 'colder');
 });
