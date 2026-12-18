@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## No flat storefronts, round 2: raised sills, 24 more models, PC Hooftstraat (2026-12-18)
+
+- **Raised-sill bays**: two causes. `retailFront.frontTris` clamped short storeys but its door head assumed the full
+  storey, so with a raised sill the glass head landed above the board; a bay with sill >= 0.75 m (`RAISED_BAY_SILL_M`)
+  now draws from the void floor with `sillM` and no door. And live fronts were lifted by their own footprint's ground
+  while the landmark stands on `pointBase(anchor)`; retail-bays.json now records model anchors and `ownWorldView` lifts
+  tagged bay features by them. Oude Hoogstraat 6 and Baarsjesweg 310-312 reopened. Bays under 1.2 m wide drew nothing
+  (17 holes); `BAY_MIN_SPAN_M` 0.5.
+- **Painted colour**: `paintedShopColour()` carries the painted awning's business colour to the new board/awning.
+  **Spec glass tint** (`SPEC_GLASS_TINT`), faint on purpose.
+- **24 more dead-glass models** open bays on their exact live tenant (55 bays): Vomar Kinkerstraat 32, Headshop
+  Kloveniersburgwal 39-45, AH Stadhouderskade, America Today Sarphati Plaza, ... `scripts/retail-bays/survey.ts`
+  attributes each ground opening to its pand and tenant (`RETAIL_BAY_SURVEY`; off = byte-identical).
+- **PC Hooftstraat bespoke fronts**: 17 brand displays whose brand has left became live retail slots
+  (`scripts/block-face/bespoke-slot-migrate.ts`, `blockFace/bespokeSlot.ts`). Same-brand aliases keep their logo
+  (Bvlgari, Zegna, Boss, Massimo Dutti, Van Cleef): the live sign would draw the extract's spelling ("MASSIMU DUTTI").
+  A 3D "room" behind the other dressed displays (lane/2d-i) was rejected on frames: plain pastel boxes read emptier
+  than the parallax dress (Louis Vuitton, the Nieuwendijk bank arch).
+
 ## No flat storefronts: painted cells, spec rooms, 27 more models (2026-12-18)
 
 David asked (2026-12-17) to get rid of every 2D storefront look. A sweep found ~1,900 flat fronts in 10 kinds

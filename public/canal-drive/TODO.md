@@ -29,25 +29,33 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 Goal (David 2026-12-17): no 2D storefront look anywhere. Inventory of ~1,900 flat fronts in 10 kinds:
 `/mnt/project-files/retail-bays/2d-storefront-inventory.md` (project files). Done so far: painted cells -> template fronts
-(`?paintedShops=0`), storefront specs -> rooms (`?specRooms=0`), 7 baked faces + 20 dead-glass models opened (971 bays / 146 models).
+(`?paintedShops=0`), storefront specs -> rooms (`?specRooms=0`), 7 baked faces + ~45 dead-glass models opened,
+raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in retail-bays.json).
 
 - **Evertsen 94-142 still bakes**: at pand 140699 the glass-block band overhangs a cut wall; needs an intent change or an audit rule.
-- **Raised-sill bays (floor >= 0.87 m)** render badly: the live front draws high and the room walls show bare below.
-  Oude Hoogstraat 6 and Baarsjesweg 310-312 were put back to glass until `bayFronts` handles a raised floor.
-- **167 bespoke block-face fronts** (PC Hooftstraat displays, brand logos, historic grounds, arched heads) are still 2D:
-  artifacts/retail-bays/migrate-report.json. Needs a "bespoke slot" that keeps the frame and opens a room behind it.
-- **Dead glass in ~460 more custom models** (608 pands under 484 models; top 25 done). Monumental shopfronts skipped on purpose
-  (Geldersekade 39, Westermarkt 1/11-15, Raadhuisstraat 46-50, Oude Hoogstraat 2, Herengracht 169A, Intercodam,
-  Ship Chandlers, zuiveringshal-west) want aperture rooms, not bays.
+- **Bespoke block-face fronts** (PC Hooftstraat displays, logos, historic grounds, arched heads): 17 stale brand fronts
+  became live retail slots (2026-12-18). The other ~145 keep their dressed parallax display behind flat glass. An empty
+  3D "room" behind them was tried (lane/2d-i, not merged) and read worse; next try: an aperture-style mode that draws
+  live room contents into the bespoke frame. Kept on purpose: same-brand aliases (`aliasMatches` in bespokeSlot.ts),
+  Celine 71 (audit sliver on no. 79), Omoda Van Baerlestraat (audit wall clustering), hoardings with no named tenant
+  (43-43C, 45, 77). Weekend 110 under live Max Mara was converted; it is a Max Mara line, maybe an alias.
+- **Dead glass in ~440 more custom models** (608 pands under 484 models; ~50 models done). Skipped on purpose: monumental
+  shopfronts (Geldersekade 39, Westermarkt 1/11-15, Raadhuisstraat 46-50, Oude Hoogstraat 2, Herengracht 169A,
+  Herengracht 184, Singel 184-208, Nieuwe Spiegelstraat 8-10, Intercodam, Ship Chandlers, zuiveringshal-west, ...) want
+  aperture rooms, not bays; hotels/theatres; generated module rhythms (lammers, baanders, kuipers, wijdeveld); and
+  sticker-window shells (worship-shell addShell + big-facade slabs: blankenstraat-15, damrak-37, leidsestraat-40,
+  condomerie, in-t-aepjen, noma-house, ...) that the kit cannot cut a bay into. Raised sills draw now, so OZA 133-149,
+  OZV 92-160, churchill-oost Dianto and gulden-mesdag-noord can be reopened.
+- **Baarsjesweg 310-312 model sits ~1 m below the pavement** (anchor base at Surinameplein); live fronts follow the
+  model's anchor, so their pavement props may sit low. Model placement fix for a model lane.
 - **Painted leftovers**: 17 supermarket second pands (front already on a sibling, correct) and 41 pands with no tile footprint.
-  The painted awning colour is not carried to the new front's board (Ferdinand Bolstraat cafe loses its purple);
-  spec glass colour does not tint the room yet.
+  Spec glass tint works but is too faint to see on near-neutral specs (`SPEC_GLASS_TINT` 0.5/0.22).
 - **Curated fits**: Utrechtsestraat 48-76 never draws (attachRetailFit skips chunk-face models); Hirschgebouw arches could
   become open bays for AH/Apple under the landmark safeguard.
 - **Multi-bay shops on hand-built Kinkerstraat blocks** (109's arcade grid, 227, 142-178, 1-29): each pier bay is its own
   void with lined sides, so one store still shows walls between bays. Decide whether those piers are real architecture;
   where they are only pane divisions, cut one void per business.
-- **Kinkerstraat 32 (Vomar)** is not a hand-block-kit model and keeps its glass; **Kinkerstraat 392** has a live shop and no bay.
+- **Kinkerstraat 392** has a live shop and no bay.
 - Models with a baked sign label lose their lod2 on rebuild (galerij, NZV 159-177 and 20 others).
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
 
