@@ -165,6 +165,15 @@ export function upperFlowerBoxes(c: ExtraContext, s: ExtraSink, r: number): void
     s.box(c.f, w.x - hw, w.x + hw, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, w.x - hw + 0.02, w.x + hw - 0.02, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17));
   }
 }
+/** [a0, a1] with every door (plus `margin`) cut out, for a band along the foot of the wall. */
+export function clearOfDoors(c: ExtraContext, a0: number, a1: number, margin = 0.04): Array<[number, number]> {
+  let out: Array<[number, number]> = [[a0, a1]];
+  for (const d of doorSpans(c)) {
+    const l = d.x - d.hw - margin, r = d.x + d.hw + margin;
+    out = out.flatMap(([u, v]): Array<[number, number]> => r <= u || l >= v ? [[u, v]] : [...(l > u + 0.05 ? [[u, l] as [number, number]] : []), ...(r < v - 0.05 ? [[r, v] as [number, number]] : [])]);
+  }
+  return out;
+}
 /** The painted door's axis (facadeOpenings.ts), so stoops and lanterns stand on it. */
 const doorX = (c: ExtraContext) => (c.layout.doorBays.length ? (c.layout.gridStartM ?? 0) + (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null);
 const storeyZ = (c: ExtraContext, s: number) => c.base + c.layout.groundM + s * c.layout.storeyM;
@@ -370,7 +379,11 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   { id: 'vertical-fins', styles: ['modern', 'tower'], p: 0, build: (c, s) => {
     for (let x = 0.6; x < c.f.len - 0.3; x += 1.5) s.box(c.f, x - 0.05, x + 0.05, 0, 0.22, c.base + c.layout.groundM, c.top - 0.3, '#d6d2c8'); } },
   { id: 'garage-door', styles: ['postwar'], get p() { return garageFitOn() ? 0 : 0.12; }, build: (c, s) => { if (!c.groundLevel || c.f.len < 4) return; const x = c.f.len - 2; s.box(c.f, x - 1.25, x + 1.25, 0, 0.04, c.base, c.base + 2.3, '#9aa0a6'); } },
-  { id: 'plinth', group: 'plinth', styles: ['canal', 'c19', 'school'], p: 0.35, build: (c, s) => { if (c.groundLevel) s.box(c.f, 0, c.f.len, 0, 0.06, c.base, c.base + 0.5, '#3a3530'); } },
+  // Feedback 8a237b91 / 3a27386d (Hazenstraat, "why raised house?"): the band ran across the doors and hid their feet, so
+  // every door seemed to start half a metre up. It stops short of each door (and stays off a shopfront, like the others).
+  { id: 'plinth', group: 'plinth', styles: ['canal', 'c19', 'school'], p: 0.35, build: (c, s) => {
+    if (!c.groundLevel || c.shopfront) return;
+    for (const [a0, a1] of clearOfDoors(c, 0, c.f.len)) s.box(c.f, a0, a1, 0, 0.06, c.base, c.base + 0.5, '#3a3530'); } },
   // --- Street life ------------------------------------------------------------------
   // Parked bikes and racks were removed 2026-10-03: drawn per facade they stood out from the
   // wall as dark pickets on the pavement (user: "bunch of weird artifacts here too").
@@ -792,6 +805,10 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     const as = comp.styles.includes(period) ? period : !ATOMIC.has(comp.id) && comp.styles.includes(c.style) ? c.style : null;
     if (raisedEntry && !(historicAssembly && comp.id === 'historic-balcony-stack') && !RAISED_ENTRY_COMPONENTS.has(comp.id)) continue;
     if (raisedEntry && ['corner-pilasters','ground-flower-boxes','flower-boxes'].includes(comp.id)) continue;
+    // Feedback 4f450835 (Van Baerlestraat above Cecilia Beauty, pand 0363100012155335, "texture fighting here"): the
+    // first-floor iron balconies (slab at the sill) and the dice flower boxes (box at the same sill) filled the same place
+    // and flickered. A wall whose sills carry iron balconies gets no flower boxes; a stated box (registerForce) still draws.
+    if (comp.id === 'flower-boxes' && used.includes('iron-balconies') && !c.registerForce?.includes('flower-boxes')) continue;
     if (raisedEntry && c.recipe?.entranceAssembly === 'raised-pilaster' && ['string-courses','floor-cornices','pale-masonry-accents'].includes(comp.id)) continue;
     // A register-stated component (hoist beam, stoop, cornice...) on a canal or 19th-century house is drawn even where the dice table lists another period.
     const stated = !as && !!c.registerForce?.includes(comp.id) && (period === 'canal' || period === 'c19') ? period : null;

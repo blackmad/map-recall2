@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Feedback 12-18 leftovers: plinth across doors, flower boxes in balconies (2026-12-18)
+
+- 8a237b91 / 3a27386d (Hazenstraat, "why raised house?", "lots of raised houses"): the dice facade extra `plinth` (0.5 m
+  dark band, p 0.35 on canal/c19/school) was one box over the whole wall, in front of the doors, so every door's foot was
+  hidden and the row read as raised. It now stops 4 cm short of each door (`clearOfDoors`, all door bays) and stays off a
+  shopfront wall like the other plinths. Pinned in facadeNoDiceLines.test.ts.
+- 4f450835 (Van Baerlestraat above Cecilia Beauty, pand 0363100012155335, "texture fighting here"): not the French balcony
+  but `iron-balconies` (slab z 3.86-4.08 at the first-floor sill, in FIRST so it draws first) plus the dice `flower-boxes`
+  (box z 3.95-4.4 on the same sills), found with scripts/feedback/extras-of.ts. A wall that drew iron balconies now skips
+  dice flower boxes; a stated box (registerForce) still draws. Pinned in facadeNoDiceLines.test.ts.
+
 ## The skipper's helm in boat first person (2026-12-18)
 
 - David: "when in canalboat FPS mode, can we get a bit of the view this guy driving the boat would have? a bit of the
