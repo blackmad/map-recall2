@@ -41,22 +41,10 @@
     {
       "date": "2026-12-18",
       "title": "No more little tears in the ground",
-      "text": "Where a sidewalk or a patch of lawn met its neighbour at a slightly different height, a thin pale slit opened along the seam and you could see through the ground. Every such seam now closes with a short side face, so the grass along the Vondelpark and the pavement edges read as one surface. The ground takes about half a second longer to build per nearby area, in the background worker. Add ?seamSkirts=0 to the address to see the old ground.",
+      "text": "Thin pale slits along lawn and pavement seams are mostly closed; a few small slivers remain. Where a pavement or a patch of lawn met its neighbour at a slightly different height, a short side face now closes the seam, so you no longer see through the ground there. The slits were thin, so the change shows mostly close up. Add ?seamSkirts=0 to the address to see the old ground.",
       "where": [
         4.87576,
         52.35952
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-18-ground-seam-tears-vossiusstraat-before.png",
-          "alt": "The ground by the Vossiusstraat before, riding north at seam height: pale slits and thin white lines along the seams between the lawn, the pavement and the road",
-          "caption": "Before"
-        },
-        {
-          "src": "whats-new/2026-12-18-ground-seam-tears-vossiusstraat-after.png",
-          "alt": "The same view after: the seams closed by short side faces, the slits and white lines gone",
-          "caption": "After"
-        }
       ]
     },
     {

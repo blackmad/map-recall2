@@ -1,0 +1,18 @@
+{
+ "pair": "t1-vossiusstraat-vondelpark",
+ "sheet": "artifacts/ground-sheet/tears-blind",
+ "n": 1,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "paving, kerb and lawn seams look the same and continuous in both panes",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "44e51e51f089a192f033983c67bbb2ccaade5de7",
+   "after": "6606d90a11adceb8af30b3cf509699f63574b874"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/tears-answer-1.txt"
+}
