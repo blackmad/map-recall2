@@ -3,29 +3,29 @@
   "notes": [
     {
       "date": "2026-12-18",
-      "title": "Shop windows no longer look painted",
-      "text": "Shop glass used to carry two opaque light-grey glare bars across every pane, so the rooms behind P.C. Hooftstraat's windows read as flat paint. The glare is now a thin glint at the top of the pane and the room shows through. ?softGlare=0 brings the old bars back.",
+      "title": "No more fake glare bars on shop windows",
+      "text": "Shop glass carried pale diagonal bars meant as reflections. With no see-through glass in the game they read as stickers, and on P.C. Hooftstraat they made the rooms behind look painted. They are gone from every shop window, so you look straight into the room. ?softGlare=0 brings them back.",
       "where": [
         4.8793,
         52.3597
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-18-shop-glare-before.jpg",
-          "alt": "Bottega Veneta and Carrera Y windows covered by grey bars",
+          "src": "whats-new/2026-12-18-shop-glare2-before.jpg",
+          "alt": "Emporio Armani with pale diagonal bars across both windows",
           "caption": "Before",
           "guard": {
             "target": [
-              0.4,
+              0.7,
               0.35,
-              0.1,
-              0.25
+              0.15,
+              0.3
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-18-shop-glare-after.jpg",
-          "alt": "The same windows showing lit rooms with clothes rails",
+          "src": "whats-new/2026-12-18-shop-glare2-after.jpg",
+          "alt": "Emporio Armani with clear windows onto the room",
           "caption": "After"
         }
       ]
@@ -58,14 +58,14 @@
     {
       "date": "2026-12-18",
       "title": "Old shop names are gone from the buildings",
-      "text": "57 shopfronts had the name, sign and awning of a past tenant built into the house model, like Heijestraat 108. Those are stripped and the openings are now live shop slots, so the shop that is there today draws in them. Mister B and ROB get a boutique front instead of the sex-shop one.",
+      "text": "57 shopfronts had a tenant's name, sign and awning built into the house model, like Makelaar Bert on Jan Pieter Heijestraat 108. Those are stripped and the openings are now live shop slots, so the shop that is there today draws in them, with its own sign.",
       "where": [
         4.8586,
         52.3637
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-18-baked-names-before.jpg",
+          "src": "whats-new/2026-12-18-baked-names2-before.jpg",
           "alt": "Heijestraat 108 with an old business built into the facade",
           "caption": "Before",
           "guard": {
@@ -78,9 +78,34 @@
           }
         },
         {
-          "src": "whats-new/2026-12-18-baked-names-after.jpg",
-          "alt": "Heijestraat 108 with a live shop slot",
+          "src": "whats-new/2026-12-18-baked-names2-after.jpg",
+          "alt": "Heijestraat 108 with the live Makelaar Bert front",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Mister B and ROB are boutiques",
+      "text": "Mister B and ROB sell leather and fetish clothing and used to get the pink sex-shop front. They now get a clothing boutique with their name on the fascia.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-mister-b.jpg",
+          "alt": "Mister B with a white fascia and clothes rails",
+          "caption": "Mister B",
+          "guard": {
+            "kind": "single",
+            "reason": "the before frame missed the shop"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-rob.jpg",
+          "alt": "ROB on Warmoesstraat with clothes rails behind the glass",
+          "caption": "ROB, Warmoesstraat",
+          "guard": {
+            "kind": "single",
+            "reason": "the before frame missed the shop"
+          }
         }
       ]
     },

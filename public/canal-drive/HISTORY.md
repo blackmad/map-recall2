@@ -16,8 +16,10 @@ bays were stamped (56 of 765) and now draws the vacant front instead of black.
 - Bespoke rooms (`kitRetail/bespokeRooms*.ts`, extract `bespoke-rooms.json`, `?bespokeRooms=0`): a kept bespoke front's
   glass is cut and a furnished room drawn behind it; rooms are lift-only so the per-pand ground lift measures the same
   vertices. An empty room (lane/2d-i) read worse and was dropped.
-- The flat look on P.C. Hooftstraat was two opaque grey glare bars per pane, not missing rooms. `glassGlare.ts` /
-  `glassGlareThree.ts` (`?softGlare=0`) make it a glint in the top 40 % of the pane at load time. Block-face chunks are
+- The flat look on P.C. Hooftstraat was two opaque grey glare bars per pane, not missing rooms. A thin glint at the
+  pane's top still read as baked bars (David: "why baked glare bars?"), so `glassGlare.ts` / `glassGlareThree.ts`
+  (`?softGlare=0` off) draw no streaks at all and hide those baked into chunks at load. Far fallback panes keep their
+  one sheen streak (c441f508: an empty bay must not read pitch black). Block-face chunks are
   quantised GLBs under a scaled node, so a load-time pass must work in the scene root's frame.
 - Baked tenants: 57 fronts stripped of name, sign and awning (architecture kept), Heijestraat 108 and Nieuwendijk 15/161
   became arched retail slots (`RetailSlotIntent.head` round|segmental), and a compile gate refuses a baked tenant.
