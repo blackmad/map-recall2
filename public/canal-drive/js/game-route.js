@@ -210,7 +210,9 @@ class GameRouteRuntime {
     this.camera.bearingOffset = (prefs.cameraBearing || 0) * Math.PI / 180;
     this.showMiniMap = prefs.minimap;
     this.routeDifficulty = prefs.difficulty;
-    this.routePattern = prefs.routePattern;
+    // A delivery round rides to a door: a saved Free Ride must not turn an order into a ride with no destination
+    // (David, 2026-12-18: FREE RIDE on the tag, no route after Show me).
+    this.routePattern = this._delivery && prefs.routePattern === 'free' ? 'surprise' : prefs.routePattern;
     this.vectorMap.setTreesVisible(prefs.trees);
     // "Distance haze" (look/depthFade.ts distanceHazeOn): read by the shared frame every frame, so it applies at once.
     window.__canalRecallDistanceHaze = prefs.distanceHaze !== false;
