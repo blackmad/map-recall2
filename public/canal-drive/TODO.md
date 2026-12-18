@@ -226,6 +226,8 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   Blind sheet vs registered decks: 2 wins (14, 20), 1 loss (15, since fixed to the record's 4.91 m), 11 identical.
   Open: Ouderkerkerdijk 1.7 m ripple already with dryWayDecks=registered; auto-ringweg-zuid-40-4202 DSM 6.96 vs record
   8.91; step 3a (clear envelope under every lower section, piers outside the road, slab soffit) in progress.
+  Wielingenstraat feedback b1da7fb7 is not a deck fault: all 4 bridge ways have decks and the inUnderStreets heading
+  check doesn't fire, so it's likely the physics corridor leaving the road onto the canal; needs a ride trace.
   Paused until it lands, since they move into it: structure kit kinds (steel truss for the Centraal rail bridges, 26;
   roofed passage on columns for wide rail viaducts over a street: 22-25, 39 Muiderpoort), grey infill (f, places 03 and
   18), missing A10 deck (h, place 14: roads over the A10 carry no bridge tag, ground filled 1.16 m over it), embankment
