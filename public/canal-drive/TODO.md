@@ -106,6 +106,28 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   drawing; a covered-passage candidate). Saddle tolerance stays 0.15 m (23 rows fail by 0.15–0.25 m, list in the
   records lane's report). Held for hand records: stations (Zuid, Noorderpark, Strawinskylaan), three rail rows with no
   axis, Westrandweg (AHN tile reads big-endian).
+- **Lane L looks gate (on main):** `npm run ground:sheet`, `ground:sheet-detectors`, and `check:whats-new-ground` (in
+  the gate: a ground/viaduct note with a before/after pair needs a recorded "after is better" verdict for those exact
+  images; 37 older notes exempt). Sheets in the deck-blind-review worktree: deck sheet (49 registered records inside the
+  ring), 25 pinned places (registered), 24 ground v2 places. **Deck verdict (fresh reviewer, 2026-12-18): 15 win, 26
+  tie, 8 loss.** Losses, to keep out of registered drawing before any ring turns on (needs a `game` exclusion that keeps
+  the record for the default drawing and pins): piet-kranenbergpad-ring-decks, amstelveenseweg-ring-decks,
+  beethovenstraat-ring-decks, a10-coen-junction-over-rail, auto-rail-2088-977, -2133-978, -2158-978,
+  auto-cornelis-lelylaan-3884-1301. Wins that still show breaks after: Piet Kranenbergpad A10 south abutment, Henk
+  Sneevlietweg A10 junction, A10 Changiweg. Wrong in both drawings: auto-rail-238-835 and -267-885 (water where the
+  photo has a road), Kruislaan under the Gooilijn (road into a wall; the registered page also crashes at
+  4.9491,52.3527), auto-rail-2248-53 (warped valley). Places and ground v2 sheets not reviewed yet (save tokens; v2
+  after the next bake).
+- **G2c (behind `?groundV2=1`, lane ground-v2-g2c-20261218):** the bake stands on the worker's surface with floor caps,
+  cut strips and lifted land as level regions (files flagged `FLAG_WORKER_SURFACE`); LOD 0 numbers unchanged, bake
+  72 → 165 s/cell. The G2c own-zone rule (−67 %) regressed cover at 8/15 places, so it is opt-in
+  (`?groundV2Zone=g2c`). Lids and clipMeshAtCuts not retired: needs a second baked sheet for the passage floor under
+  each roof, a loader rule for the nearest sheet below, and relief over the roof. LOD 1: cracks 2,182 → 1.25 m²,
+  float p99.9 max 4.9 → 0.48 m, but float p99 still 164 mm (0.05 m tolerance would give 46 mm at 0.59 MB p95), so LOD
+  1 is not wired. **David:** LOD 1 budget ~0.6 MB p95, or accept ~15 cm float at 1 km? Start the two-sheet passage
+  design?
+- **Covered passages off by default** (`?coveredPassages=1`; flag-off cells hash-identical to 2a9071bc64). Overschiestraat
+  and Ringdijk are deck underpasses (need plan.decks records), the other 21 single-deck embankment tunnels.
 - **P2, parked (outside the ring): Nieuwe Hemweg over the Westpoort / Hemboog rail yard.** David (build 52b6a4d,
   `?travel=car`): should be a viaduct, drawn as earth humps across the tracks with guardrails at grade; the ride follows
   the grass median, not a carriageway, and the left turn at the junction ~0.26 km in is not offered. Likely the deck

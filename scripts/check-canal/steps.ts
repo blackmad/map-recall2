@@ -187,7 +187,7 @@ export const REST_CHECKS = [
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
   'check:pilaster-tone', 'test:markets', 'test:terraces', 'check:tunnels', 'check:ground-spots', 'check:viaducts', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
-  'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images',
+  'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'test:bag-tiles',
   'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:building-passages',
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'test:building-types',

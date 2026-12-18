@@ -49,6 +49,9 @@ async function startServer() {
     // Vite's SPA fallback otherwise rewrites this directory URL to the React
     // root index. Serve the standalone vanilla-JS prototype first.
     const canalDrivePath = path.join(process.cwd(), 'public', 'canal-drive');
+    // `GROUND_V2_DIR=<staging dir>`: serve a lane's staged ground v2 bake (index.json, <key>.lod<n>.bin.gz) as the
+    // extract's ground-v2/, so `?groundV2=1` frames can be taken without copying unpublished cells into public/.
+    if (process.env.GROUND_V2_DIR) app.use('/data/extracts/amsterdam/ground-v2', express.static(path.resolve(process.env.GROUND_V2_DIR), { setHeaders: (response) => response.setHeader('Cache-Control', 'no-cache') }));
     app.use('/canal-drive/local-shopfronts-thumbs', express.static(path.join(process.cwd(), 'artifacts', 'shopfronts', 'thumbs'), {
       setHeaders: (response) => response.setHeader('Cache-Control', 'no-cache'),
     }));

@@ -63,6 +63,16 @@ export interface SurfaceBakeInput {
    */
   caps?: readonly { ring: readonly Vec2[]; z: number }[];
   relief?: (x: number, y: number) => number;
+  /**
+   * Level regions (G2c, groundConstraints.ts): rings inside which the ground is `z(x, y)`, not `relief`. Their rings are
+   * constraint edges and their triangles have their own vertex copies, so the mesh breaks exactly on them. `floor` (level
+   * + 4): a tunnel cut's strip open to the sky; no strip is drawn on its ring (the worker draws the cut's walls and
+   * headwalls). `relief` (level + 6): where a cut lifts the land beside it (its wall tops, lids); a step strip in the
+   * higher side's material stands where it meets the outside 1 cm or more apart. The first ring holding a point is its
+   * region (list the floors first). `z` must answer a few cm past the ring (a grid vertex on it lies up to 11 mm off).
+   * Absent or empty: byte-identical to the bake without.
+   */
+  regions?: readonly { ring: readonly Vec2[]; z: (x: number, y: number) => number; kind?: 'floor' | 'relief' }[];
 }
 
 export interface SurfaceBakeOptions {
@@ -229,7 +239,7 @@ function safeDifference(mine: MultiPolygon, taken: MultiPolygon, errors: string[
 export interface Arrangement { pieces: { group: number; poly: MultiPolygon }[]; /** Floor caps clipped to the rect (mm). */ capPieces: { cap: number; poly: MultiPolygon }[]; errors: string[]; rectMm: Rect; /** Canonical seam stops per side (mm along it): where an input ring crosses or touches the side. */ stops: Set<number>[]; /** ms per group: union, difference, taken. */ timing: Record<string, [number, number, number]> }
 
 /** Steps 1–2: precedence clip in integer mm. */
-export function arrange(input: Pick<SurfaceBakeInput, 'rect' | 'groups' | 'features' | 'restGroup' | 'caps'>): Arrangement {
+export function arrange(input: Pick<SurfaceBakeInput, 'rect' | 'groups' | 'features' | 'restGroup' | 'caps' | 'regions'>): Arrangement {
   const rectMm = input.rect.map(v => Math.round(v * 1000)) as Rect;
   const rectRing: Ring = [[rectMm[0], rectMm[1]], [rectMm[2], rectMm[1]], [rectMm[2], rectMm[3]], [rectMm[0], rectMm[3]], [rectMm[0], rectMm[1]]];
   const errors: string[] = [];
@@ -282,7 +292,8 @@ export function arrange(input: Pick<SurfaceBakeInput, 'rect' | 'groups' | 'featu
     timing[input.groups[g].name] = [Math.round(tu - tg), Math.round(td - tu), Math.round(now() - td)];
   }
   const capPieces: Arrangement['capPieces'] = [];
-  (input.caps ?? []).forEach((c, cap) => {
+  // Caps first, then the level regions (one index space: region k is cap index caps.length + k).
+  [...(input.caps ?? []), ...(input.regions ?? [])].forEach((c, cap) => {
     const r = ringMm(c.ring as Vec2[]); if (!r) return;
     try { const poly = polygonClipping.intersection([splitAtLines(r, rectMm, stops)], [rectRing]); if (poly.length) capPieces.push({ cap, poly }); } catch (e) { errors.push(`cap ${cap} ∩ rect: ${String(e).slice(0, 80)}`); }
   });
@@ -460,12 +471,14 @@ export function bakeSurface(input: SurfaceBakeInput, opt: SurfaceBakeOptions): B
   // Floor caps: the cap a point lies in (-1 none); a triangle's from its centroid (the rings are constraints, so a
   // triangle lies wholly on one side). Vertex heights by side: the bare relief outside, min(cap, relief) inside, so a
   // vertex on the ring has one height per side (the step strip between them is the abutment wall).
-  const caps = input.caps ?? [], hasCaps = caps.length > 0, bare = input.relief ?? input.height;
-  const capBox = caps.map(c => { let a = Infinity, b = Infinity, cc = -Infinity, d = -Infinity; for (const [x, y] of c.ring) { a = Math.min(a, x); b = Math.min(b, y); cc = Math.max(cc, x); d = Math.max(d, y); } return [a, b, cc, d]; });
+  // Regions (G2c) share the caps' index space after them: `capRings[i]` for i < nCaps is a cap, past it a level region.
+  const caps = input.caps ?? [], regs = input.regions ?? [], nCaps = caps.length, capRings = [...caps.map(c => c.ring), ...regs.map(r => r.ring)];
+  const hasCaps = capRings.length > 0, bare = input.relief ?? input.height;
+  const capBox = capRings.map(ring => { let a = Infinity, b = Infinity, cc = -Infinity, d = -Infinity; for (const [x, y] of ring) { a = Math.min(a, x); b = Math.min(b, y); cc = Math.max(cc, x); d = Math.max(d, y); } return [a, b, cc, d]; });
   const capAt = (x: number, y: number): number => {
-    for (let i = 0; i < caps.length; i++) {
+    for (let i = 0; i < capRings.length; i++) {
       const [a, b, c, d] = capBox[i]; if (x < a || x > c || y < b || y > d) continue;
-      let inside = false; const r = caps[i].ring;
+      let inside = false; const r = capRings[i];
       for (let p = 0, q = r.length - 1; p < r.length; q = p++) { const [xi, yi] = r[p], [xj, yj] = r[q]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside; }
       if (inside) return i;
     }
@@ -473,10 +486,14 @@ export function bakeSurface(input: SurfaceBakeInput, opt: SurfaceBakeOptions): B
   };
   const zb = new Map<number, number>();
   const hBare = (u: number, v: number): number => { if (!hasCaps) return hAt(u, v); const k = u * 65536 + v; let z = zb.get(k); if (z === undefined) { z = bare(gx(u), gy(v)); if (z !== z) z = 0; zb.set(k, z); } return z; };
-  /** A vertex's height on the side of cap `c` (-1: outside every cap). */
-  const hSide = (u: number, v: number, c: number): number => (!hasCaps ? hAt(u, v) : c < 0 ? hBare(u, v) : Math.min(caps[c].z, hBare(u, v)));
+  /** A level region's own height (finite: a NaN answer is the outside's). */
+  const regZ = (c: number, x: number, y: number): number => { const z = regs[c - nCaps].z(x, y); return z === z ? z : bare(x, y); };
+  /** A vertex's height on the side of cap `c` (-1: outside every cap; nCaps and past: a level region). */
+  const hSide = (u: number, v: number, c: number): number => (!hasCaps ? hAt(u, v) : c < 0 ? hBare(u, v) : c < nCaps ? Math.min(caps[c].z, hBare(u, v)) : regZ(c, gx(u), gy(v)));
   /** The reference surface at a point on the side of cap `c`. */
-  const refSide = (x: number, y: number, c: number): number => (!hasCaps ? input.height(x, y) : c < 0 ? bare(x, y) : Math.min(caps[c].z, bare(x, y)));
+  const refSide = (x: number, y: number, c: number): number => (!hasCaps ? input.height(x, y) : c < 0 ? bare(x, y) : c < nCaps ? Math.min(caps[c].z, bare(x, y)) : regZ(c, x, y));
+  /** The level offset of a cap's triangles (2), a floor region's (4) and a relief region's (6): their vertex copies apart from each other's and the outside's. */
+  const regLevel = (c: number): number => (c < 0 ? 0 : c < nCaps ? 2 : regs[c - nCaps].kind === 'relief' ? 6 : 4);
   const capOfTri3 = (a: number, b: number, c: number): number => (hasCaps ? capAt(gx((P[2 * a] + P[2 * b] + P[2 * c]) / 3), gy((P[2 * a + 1] + P[2 * b + 1] + P[2 * c + 1]) / 3)) : -1);
 
   // ---- LOD 1: simplify every arc between junctions once (both sides of a shared arc keep matching).
@@ -484,7 +501,11 @@ export function bakeSurface(input: SurfaceBakeInput, opt: SurfaceBakeOptions): B
   if (opt.simplifyM > 0) {
     const adj = new Map<number, number[]>();
     for (const [a, b] of E) { (adj.get(a) ?? adj.set(a, []).get(a)!).push(b); (adj.get(b) ?? adj.set(b, []).get(b)!).push(a); }
-    const fixed = (i: number) => (adj.get(i)?.length ?? 0) !== 2 || onSide(i) !== 0;
+    // A hole's (open water's) outline stays exact: simplified, its shore moves up to simplifyM and the land beside it
+    // opens a crack over the water's edge (LOD 1 audit 2026-12-18: 2,182 m² over the 49 priority cells).
+    const shore = new Set<number>();
+    for (const { group, ring } of pieceRings) if (input.groups[group].layer === null) for (const i of ring) shore.add(i);
+    const fixed = (i: number) => (adj.get(i)?.length ?? 0) !== 2 || onSide(i) !== 0 || shore.has(i);
     const done = new Set<number>(); const out: [number, number][] = [];
     const ekey = (a: number, b: number) => (a < b ? a * 4194304 + b : b * 4194304 + a);
     const tolU = opt.simplifyM * uPerM;
@@ -827,9 +848,10 @@ export function bakeSurface(input: SurfaceBakeInput, opt: SurfaceBakeOptions): B
 
   // ---- 8. levels, steps, heights, normals.
   const nV0 = P.length / 2;
-  // With caps and steps, a capped triangle sits on level + 2 (its own vertex copies, z on the cap's side).
+  // With caps, a capped triangle sits on level + 2, a level region's on level + 4 (their own vertex copies, z on their
+  // side), with steps or without (LOD 1: before G2c its capped triangles shared the outside's copies at the bare relief).
   const capOfTri = (k: number) => capOfTri3(T3[3 * k], T3[3 * k + 1], T3[3 * k + 2]);
-  const levelOfTri = (k: number) => (opt.steps ? input.groups[groupOf(k)].level + (hasCaps && capOfTri(k) >= 0 ? 2 : 0) : 0);
+  const levelOfTri = (k: number) => (opt.steps ? input.groups[groupOf(k)].level : 0) + (hasCaps ? regLevel(capOfTri(k)) : 0);
   let capTris = 0;
   // Copies: vertex × level → new id, in order of first use by the kept triangles (deterministic).
   const copy = new Map<number, number>(); const outU: number[] = [], outV: number[] = [], outL: number[] = [], outCap: number[] = [];
@@ -843,11 +865,11 @@ export function bakeSurface(input: SurfaceBakeInput, opt: SurfaceBakeOptions): B
   const seamLevels = new Map<number, number>(); // vertex → bitmask of levels
   // Triangle k's seam edge j (vertices j, j + 1) → its canonical level: the triangle puts those two vertices there.
   const seamEdgeLevel = new Map<number, number>();
-  if (opt.steps) for (const k of keep) for (let j = 0; j < 3; j++) {
+  if (opt.steps || hasCaps) for (const k of keep) for (let j = 0; j < 3; j++) {
     const a = T3[3 * k + j], b = T3[3 * k + (j + 1) % 3];
     if ((onSide(a) & onSide(b)) === 0) continue;
     const sg = seamGroupAt(gx((P[2 * a] + P[2 * b]) / 2), gy((P[2 * a + 1] + P[2 * b + 1]) / 2));
-    const L = sg >= 0 && !isHole(sg) ? input.groups[sg].level + (hasCaps && capAt(gx((P[2 * a] + P[2 * b]) / 2), gy((P[2 * a + 1] + P[2 * b + 1]) / 2)) >= 0 ? 2 : 0) : levelOfTri(k);
+    const L = sg >= 0 && !isHole(sg) ? (opt.steps ? input.groups[sg].level : 0) + (hasCaps ? regLevel(capAt(gx((P[2 * a] + P[2 * b]) / 2), gy((P[2 * a + 1] + P[2 * b + 1]) / 2))) : 0) : levelOfTri(k);
     seamEdgeLevel.set(3 * k + j, L);
     const bit = 1 << L;
     seamLevels.set(a, (seamLevels.get(a) ?? 0) | bit); seamLevels.set(b, (seamLevels.get(b) ?? 0) | bit);
@@ -871,21 +893,24 @@ export function bakeSurface(input: SurfaceBakeInput, opt: SurfaceBakeOptions): B
     triG[n] = groupOf(k);
   });
   // A copy's height: on its cap's side (outCap), else the bare relief (the capped relief when there are no caps), plus its lift.
-  const zOfCopy = (i: number): number => (outCap[i] >= 0 ? Math.min(caps[outCap[i]].z, hBare(outU[i], outV[i])) : hasCaps ? hBare(outU[i], outV[i]) : hAt(outU[i], outV[i])) + input.levelZ[outL[i] & 1];
+  const zOfCopy = (i: number): number => (outCap[i] >= 0 ? hSide(outU[i], outV[i], outCap[i]) : hasCaps ? hBare(outU[i], outV[i]) : hAt(outU[i], outV[i])) + input.levelZ[outL[i] & 1];
   // Strips: for each interior edge whose two kept triangles sit at different levels, a quad from the low copies up to the high.
   const stepIdx: number[] = []; const stepLayer: GroundLayer[] = [];
-  if (opt.steps) {
+  if (opt.steps || hasCaps) {
     const he = del.halfedges;
     for (let e = 0; e < he.length; e++) {
       const o = he[e]; if (o < 0 || o < e) continue;
       const k1 = Math.floor(e / 3), k2 = Math.floor(o / 3); if (keptAt[k1] < 0 || keptAt[k2] < 0) continue;
       const l1 = levelOfTri(k1), l2 = levelOfTri(k2); if (l1 === l2) continue;
+      // A floor region's edge (a cut's wall or portal): the worker draws the wall, so no strip; without steps (LOD 1) only
+      // the regions' walls stand.
+      if ((l1 >> 1) !== (l2 >> 1) ? ((l1 >> 1) === 2 || (l2 >> 1) === 2) : !opt.steps) continue;
       // Halfedge e runs a → b with triangle k1 on its left (delaunator triangles are counter-clockwise).
       const a = T3[e], b = T3[e % 3 === 2 ? e - 2 : e + 1];
       let [hiK, loK, hiL, loL] = l1 > l2 ? [k1, k2, l1, l2] : [k2, k1, l2, l1];
       let a0 = vid(a, loL), b0 = vid(b, loL), a1 = vid(a, hiL), b1 = vid(b, hiL);
       if (a0 === a1 && b0 === b1) continue;
-      if ((l1 >= 2) !== (l2 >= 2)) {
+      if ((l1 >> 1) !== (l2 >> 1)) {
         // A cap's ring: the wall stands where the relief outside is higher (the abutment); none where the cap is not below it.
         const d = zOfCopy(a1) + zOfCopy(b1) - zOfCopy(a0) - zOfCopy(b0);
         if (Math.max(Math.abs(zOfCopy(a1) - zOfCopy(a0)), Math.abs(zOfCopy(b1) - zOfCopy(b0))) < 0.01) continue;
@@ -893,7 +918,7 @@ export function bakeSurface(input: SurfaceBakeInput, opt: SurfaceBakeOptions): B
       }
       // Face the low side: k2 (right of a→b) low → the face's front looks right of a→b.
       const hiLayer = input.groups[groupOf(hiK)].layer!, loLayer = input.groups[groupOf(loK)].layer!;
-      const layer: GroundLayer = (hiL >= 2) !== (loL >= 2) ? 'quay' : hiLayer === 'kerb' || loLayer === 'kerb' ? 'kerb' : hiLayer;
+      const layer: GroundLayer = (hiL >> 1) !== (loL >> 1) ? ((hiL >> 1) === 1 || (loL >> 1) === 1 ? 'quay' : hiLayer) : hiLayer === 'kerb' || loLayer === 'kerb' ? 'kerb' : hiLayer;
       // The face looks at the low side: its normal points from the edge toward the low triangle's centroid.
       const lc = [0, 1, 2].map(j => T3[3 * loK + j]);
       const dx = (P[2 * lc[0]] + P[2 * lc[1]] + P[2 * lc[2]]) / 3 - (P[2 * a] + P[2 * b]) / 2, dy = (P[2 * lc[0] + 1] + P[2 * lc[1] + 1] + P[2 * lc[2] + 1]) / 3 - (P[2 * a + 1] + P[2 * b + 1]) / 2;
@@ -910,7 +935,7 @@ export function bakeSurface(input: SurfaceBakeInput, opt: SurfaceBakeOptions): B
     const x = gx(outU[i]), y = gy(outV[i]);
     zMm[i] = Math.round(zOfCopy(i) * 1000);
     // A capped copy below the relief lies on the flat cap; any other the relief's gradient (the bare one beside a cap).
-    const hn = hasCaps ? bare : input.height, flatCap = outCap[i] >= 0 && caps[outCap[i]].z < hBare(outU[i], outV[i]);
+    const oc = outCap[i], hn = oc >= nCaps ? (px: number, py: number) => regZ(oc, px, py) : hasCaps ? bare : input.height, flatCap = oc >= 0 && oc < nCaps && caps[oc].z < hBare(outU[i], outV[i]);
     let dzx = flatCap ? 0 : (hn(x + D, y) - hn(x - D, y)) / (2 * D), dzy = flatCap ? 0 : (hn(x, y + D) - hn(x, y - D)) / (2 * D);
     if (dzx !== dzx) dzx = 0; if (dzy !== dzy) dzy = 0;
     const l = Math.hypot(dzx, dzy, 1); const [p, q] = octEncode(-dzx / l, -dzy / l, 1 / l); oct[2 * i] = p; oct[2 * i + 1] = q;
