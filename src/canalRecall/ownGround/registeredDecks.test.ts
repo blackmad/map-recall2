@@ -383,3 +383,25 @@ test('sealTJunctions: a vertex on a neighbour triangle\'s edge takes the edge\'s
   const flat = { ...m, positions: positions.map((v, i) => (i % 3 === 2 ? 0 : v)) };
   assert.deepEqual([...sealTJunctions(flat).positions], [...flat.positions], 'sealed already: unchanged');
 });
+
+test('deck ends (lane deck-ends-20261218): the lift reaches across the paving beside a registered deck\'s approach, only at the line end\'s level, never into a ring', async () => {
+  const { endLiftEdges, END_LIFT_REACH_M } = await import('./registeredDecks');
+  // A way along x from 0 to 40 (stations every metre), its stretch inside a ring from 10 to 30, half-width 3.
+  const n = 41, x = Float64Array.from({ length: n }, (_, i) => i), y = new Float64Array(n), s = Float64Array.from(x);
+  const p = { x, y, s, halfWidth: new Float64Array(n).fill(3), deck: [0, 40] as [number, number], wayEnds: [[10, 30]] as [number, number][] };
+  const ring = (px: number, py: number) => px > 10 && px < 30 && Math.abs(py) < 12;
+  // Paving 8 m out on the left (+y), 5 m on the right; the relief level beside the line's ends to 6 m on the left.
+  const survey = (px: number, py: number) => py <= 8 && py >= -5;
+  const ground = (px: number, py: number) => (py > 6 ? -3 : 0);
+  const e = endLiftEdges(p, survey, ground, ring)!;
+  assert.ok(e);
+  // Station 5 (approach): left to the level's 6 m (not the paving's 8), right to the paving's 5.25.
+  assert.equal(e.left[5], 6); assert.equal(e.right[5], 5.25);
+  // Mid-stretch: the half-width (no lift past END_RUN_M into the stretch).
+  assert.equal(e.left[20], 3); assert.equal(e.right[20], 3);
+  assert.ok(e.left[5] <= 3 + END_LIFT_REACH_M);
+  // A line end inside a ring is not lifted; nothing to widen: null.
+  assert.equal(endLiftEdges(p, survey, ground, () => true), null);
+  // No paving beside the strip: null.
+  assert.equal(endLiftEdges(p, () => false, ground, ring), null);
+});

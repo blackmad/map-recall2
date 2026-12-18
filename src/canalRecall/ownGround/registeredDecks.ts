@@ -366,3 +366,63 @@ export function cutWaterDeckAt(q: DeckProfile, onRegistered: (x: number, y: numb
   if (lo > q.water[1]) q.deck = [q.deck[0], Math.max(q.water[1], lo - WAY_DECK_STEP_M)];
   else if (hi < q.water[0]) q.deck = [Math.min(q.water[0], hi + WAY_DECK_STEP_M), q.deck[1]];
 }
+
+/**
+ * Deck ends (lane deck-ends-20261218, David's registered-deck blind sheet: sawtooth teeth along both ends of the
+ * Henk Sneevlietweg's decks over the A10, ragged ends at the Vlaardingenlaan slip). The DTM falls away under the
+ * last metres of an approach, where the bridge's abutment stands (AHN interpolates the void toward the cutting): at
+ * the Henk Sneevlietweg's west end the relief drops 6.2 → 2.0 m in the 8 m before the record's ring. The carried
+ * way's own strip rides the deck's ramp there, but the carriageways, slips and footways beside it (another OSM way, or
+ * none) draped on that slope: teeth of 1-4 m between the deck and every survey polygon around its end.
+ *
+ * On the approach stations (outside the way-end stretch, `wayEnds[0]`, and its first END_RUN_M) the riding surface's lift (DeckProfile.rideEdges:
+ * the lift alone, never the kit) reaches on across the survey's paving beside the strip (END_LIFT_CLASSES), each side walked out in
+ * END_LIFT_STEP_M steps over gaps of at most END_LIFT_GAP_M, up to END_LIFT_REACH_M past the half-width; only as far as
+ * the relief beside the line's end (outside the void) stands within END_LIFT_LEVEL_M of the relief on the line's end:
+ * the surface there is the same embankment top, not a lower street running alongside. A line end inside a ring (the
+ * next deck carries the road on) is not lifted. The surface then meets the deck at one line across every carriageway,
+ * at the deck's own heights. Returns the lift's edges (never under `edges` or the half-width), or null where nothing widens.
+ */
+/** The survey classes the end lift walks over: the ridden paving (not the verges, berms and islands, nor parking and squares, which the ground audit holds to the relief). */
+export const END_LIFT_CLASSES: ReadonlySet<string> = new Set(['carriage', 'foot', 'cycle', 'pedestrian', 'driveway']);
+export const END_LIFT_REACH_M = 8, END_LIFT_STEP_M = 0.5, END_LIFT_GAP_M = 1.5, END_LIFT_LEVEL_M = 1, END_RUN_M = 3;
+export function endLiftEdges(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'deck' | 'wayEnds' | 'edges'>, onSurvey: (x: number, y: number) => boolean, ground: (x: number, y: number) => number, inRing: (x: number, y: number) => boolean): { left: Float64Array; right: Float64Array } | null {
+  const run = p.wayEnds?.[0], n = p.s.length;
+  if (!run || n < 2) return null;
+  const out = [Float64Array.from(p.edges?.left ?? p.halfWidth), Float64Array.from(p.edges?.right ?? p.halfWidth)];
+  const normal = (i: number): Vec2 => { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
+  let widened = false;
+  for (const end of [0, 1] as const) {
+    const e = end === 0 ? 0 : n - 1;
+    if (inRing(p.x[e], p.y[e])) continue;
+    // How far out each side the relief beside the line's end stands at the end's level.
+    const [ex, ey] = normal(e), ze = ground(p.x[e], p.y[e]), level: [number, number] = [0, 0];
+    for (const side of [0, 1] as const) {
+      const sg = side === 0 ? 1 : -1;
+      for (let t = END_LIFT_STEP_M; t <= p.halfWidth[e] + END_LIFT_REACH_M + 1e-9; t += END_LIFT_STEP_M) {
+        if (Math.abs(ground(p.x[e] + ex * sg * t, p.y[e] + ey * sg * t) - ze) > END_LIFT_LEVEL_M) break;
+        level[side] = t;
+      }
+    }
+    for (let i = 0; i < n; i++) {
+      const s = p.s[i];
+      // The approach, and the first END_RUN_M of the stretch (a ring edge skewed to the way: the approach beside it).
+      if (end === 0 ? s >= run[0] + END_RUN_M : s <= run[1] - END_RUN_M) continue;
+      if (s < p.deck[0] || s > p.deck[1]) continue;
+      const [nx, ny] = normal(i), hw = p.halfWidth[i], inside = end === 0 ? s >= run[0] : s <= run[1];
+      for (const side of [0, 1] as const) {
+        const sg = side === 0 ? 1 : -1, cap = Math.min(hw + END_LIFT_REACH_M, Math.max(hw, level[side]));
+        // Points inside a ring neither count nor end the walk (the deck's own ring, a neighbour's corner); off the
+        // stretch, the lift stops at a ring (the floor cap beside another deck is not the approach's).
+        let last = -1, open = hw;
+        for (let t = hw; t <= cap + 1e-9 && t - open <= END_LIFT_GAP_M; t += END_LIFT_STEP_M) {
+          const x = p.x[i] + nx * sg * t, y = p.y[i] + ny * sg * t;
+          if (inRing(x, y)) { if (!inside) break; open = t; continue; }
+          if (onSurvey(x, y)) { last = t; open = t; }
+        }
+        if (last >= 0 && last + END_LIFT_STEP_M / 2 > out[side][i]) { out[side][i] = Math.min(cap, last + END_LIFT_STEP_M / 2); widened = widened || out[side][i] > hw + 0.01; }
+      }
+    }
+  }
+  return widened ? { left: out[0], right: out[1] } : null;
+}

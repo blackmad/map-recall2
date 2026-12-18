@@ -1,0 +1,4 @@
+{
+ "henk-sneevlietweg-a10-junction": { "cls": "a", "teethM": 215, "jointM": 10.5, "why": "(a) sawtooth teeth and (d) joint offsets along both ends of the decks over the A10 (David's blind sheet 2026-12-18, #14): 1bcfa9949e teeth 347 m, joint 12 m; the end lift 205 m, 10.5 m" },
+ "europaboulevard-ring-decks": { "cls": "e", "teethM": 0, "why": "(e) the A10's ring decks beside the rail decks at the Europaboulevard (#11): 1bcfa9949e 6 m of road 0.73 m under the deck's end; the end lift 0" }
+}
