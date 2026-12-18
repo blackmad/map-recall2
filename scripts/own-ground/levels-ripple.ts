@@ -1,7 +1,7 @@
 // Ripple and spikes on the car carriageways (levels step 2): the built `asphalt` layer of every cell in the A10 ring,
 // one store state per run, written as JSON for --compare.
 //
-//   ripple  the RMS of the second difference of the asphalt's height sampled every 2 m along each ground-level car way
+//   ripple  the RMS of the second difference of the asphalt's height sampled every 2 m (--step) along each ground-level car way
 //           (OSM, carriageSmooth.ts isGroundCarWay), per way and per 100 m of way
 //   spike   asphalt triangles with a vertex more than SPIKE_M off the least-squares plane of its mesh neighbours
 //
@@ -15,9 +15,9 @@ import { buildCell, type PackedMesh } from '../../src/canalRecall/ownGround/grou
 import { isGroundCarWay, profileStations } from '../../src/canalRecall/ownGround/levels/carriageSmooth.ts';
 import { ringCells } from './levels/ringCells.ts';
 
-const ROOT = 'public/data/extracts/amsterdam', SPIKE_M = 0.5, STEP_M = 2;
+const ROOT = 'public/data/extracts/amsterdam', SPIKE_M = 0.5;
 const args = process.argv.slice(2);
-const flag = (k: string) => { const a = args.find(x => x.startsWith(`--${k}=`)); if (a) return a.slice(k.length + 3); const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : undefined; };
+const flag = (k: string): string | undefined => { const a = args.find(x => x.startsWith(`--${k}=`)); if (a) return a.slice(k.length + 3); const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : undefined; };
 const read = async (p: string) => { const b = readFileSync(join(ROOT, p)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 
 interface CellOut { ways: { id: number; name: string; m: number; ss: number; n: number; at: [number, number] }[]; spikes: number; tris: number; spikeAt: [number, number][] }
@@ -74,6 +74,9 @@ function spikes(m: PackedMesh): { n: number; at: [number, number][] } {
   for (let t = 0; t < I.length; t += 3) { const v = [0, 1, 2].map(e => id[I[t + e]]).find(q => bad.has(q)); if (v !== undefined) { n++; if (at.length < 50) at.push([P[v * 3], P[v * 3 + 1]]); } }
   return { n, at };
 }
+
+/** Station spacing along the way (`--step=`, default 2 m; 10 m reads the long-wave ripple the drape keeps). */
+const STEP_M = Number(process.argv.find(a => a.startsWith('--step='))?.slice(7) ?? 2);
 
 async function main(): Promise<void> {
   if (args[0] === '--compare') {
