@@ -1102,7 +1102,7 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
   if (!skipBacking && look.content !== 'redGlow') {
     b.panel(c0, c1, FRONT.contentOutM - 0.004, zr, head, ROOM_BACKING_HEX, false, 0.9);
   }
-  const passProps = shopPassOn() && !!shopPropsFor(input.template)?.inside;
+  const passProps = shopPassOn() && !!shopPropsFor(input.template, input.chain?.word ?? input.word)?.inside;
   if (look.window === 'plate' && !(cellPaneGoodsOn() && input.shopRoom !== undefined)) {
     if (cellPaneGoodsOn()) {
       glass(b, { ...look, lit: false }, c0, c1, zr, head, seed);
@@ -1355,7 +1355,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     // Close narrow header strip above the door so raw host brick never shows under the fascia bead.
     b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, puiTop, frame, 'bottom');
   }
-  const props = shopPropsFor(input.template);
+  const props = shopPropsFor(input.template, input.chain?.word ?? input.word);
   const recs: GoodsTileRec[] | undefined = look.goods && input.variety !== undefined && shopVarietyOn() ? [] : undefined;
   let paneAt = 0;
   for (const [bay, [c0, c1]] of segs.entries()) {
@@ -1712,7 +1712,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
     for (const p of gf.piers) b.slab(s0 + p.a0 * W - 0.01, s0 + p.a1 * W + 0.01, 0, GF_DEPTH.pierOutStone + 0.03, base, base + h, hex, 'top', true);
   }
   // What fills each opening, set back in it.
-  const back = shifted(e, -recess), bb = new Builder(back), props = shopPropsFor(input.template);
+  const back = shifted(e, -recess), bb = new Builder(back), props = shopPropsFor(input.template, input.chain?.word ?? input.word);
   const shops = ops.map((o, i) => ({ o, i })).filter(x => x.o.kind === 'shop');
   const signIdx = gf.sign.opening !== undefined && ops[gf.sign.opening] ? gf.sign.opening : shops.slice().sort((p, q) => (q.o.a1 - q.o.a0) - (p.o.a1 - p.o.a0))[0]?.i;
   const word = input.chain ? input.chain.word : boardWord(look, input.word, input.ownWord);

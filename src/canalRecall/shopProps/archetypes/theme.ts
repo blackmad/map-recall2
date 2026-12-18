@@ -246,11 +246,12 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
     return ls[vi];
   }
   if (arch === 'leather') {
+    // Bright white tile and light (owner 2026-12-18: "they should be friendlier").
     const ls = [
-      { wall: 0x2a2826, wainscot: 0x141212, floor: 0x3a3836, floorStyle: 'tile', light: 0xffd8a8, intensity: 2.7, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
-      { wall: 0x302422, wainscot: 0x181010, floor: 0x2e2a28, floorStyle: 'tile', light: 0xffcc98, intensity: 2.7, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
-      { wall: 0x3a3a3c, wainscot: 0x1a1a1c, floor: 0x2c2c2e, floorStyle: 'tile', light: 0xffe0b8, intensity: 2.7, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
-      { wall: 0x262224, wainscot: 0x121012, floor: 0x403a36, floorStyle: 'wood', light: 0xffd0a0, intensity: 2.7, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
+      { wall: 0xf0f0ec, wainscot: 0x1a1a1c, floor: 0x3a3a3c, floorStyle: 'tile', light: 0xfff4e4, intensity: 3.0, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
+      { wall: 0xeeeeea, wainscot: 0x1f3fa8, floor: 0x343436, floorStyle: 'tile', light: 0xfff0dc, intensity: 3.0, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
+      { wall: 0xf2f2f0, wainscot: 0x141414, floor: 0x2c2c2e, floorStyle: 'tile', light: 0xfff6ea, intensity: 3.0, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
+      { wall: 0xecece8, wainscot: 0x8c1418, floor: 0x403c3a, floorStyle: 'tile', light: 0xfff0e0, intensity: 3.0, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
     ];
     return ls[vi];
   }
