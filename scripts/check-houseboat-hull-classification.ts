@@ -78,7 +78,7 @@ assert(boats.every(b => !b.roofHex || Object.values(ROOF_CLASS_HEX).includes(b.r
 // A measured cabin share sets a hullbox cabin's length.
 {
   const b = byId.get('w266555535')!, origin = { lng: b.ring[0][0], lat: b.ring[0][1] }, f = frameOf(b.id);
-  const span = (g: NonNullable<ReturnType<typeof houseboatGeometry>>) => { const us = g.tris.filter(t => t.p.every(p => p[2] > 1.2 && p[2] < 2.5)).flatMap(t => t.p).map(p => p[0] * f.ux + p[1] * f.uy); return Math.max(...us) - Math.min(...us); };
+  const span = (g: NonNullable<ReturnType<typeof houseboatGeometry>>) => { const us = g.tris.filter(t => t.p.every(p => p[2] > 1.2 && p[2] < 3.4)).flatMap(t => t.p).map(p => p[0] * f.ux + p[1] * f.uy); return Math.max(...us) - Math.min(...us); };
   const short = span(houseboatGeometry({ ...b, form: 'hullbox', cabinShare: 0.5 }, origin)!), long = span(houseboatGeometry({ ...b, form: 'hullbox', cabinShare: 0.9 }, origin)!);
   assert(long - short > 0.3 * f.length, `cabin share 0.5 → ${short.toFixed(1)} m, 0.9 → ${long.toFixed(1)} m on a ${f.length.toFixed(1)} m hull`);
 }

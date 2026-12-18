@@ -2,7 +2,7 @@
 // of the site beside Node renders of what the generator draws there (houseboatGeometry,
 // rasterised by src/canalRecall/glbRaster under the game's light rig): a top view at the
 // photo's scale, and an oblique view from the south-west quay side. No browser.
-//   npx tsx scripts/houseboat-kinds/sites.ts [tag] [site,...] [--extract=path] [--tier=far|near] [--parts=0] [--out=dir/]
+//   npx tsx scripts/houseboat-kinds/sites.ts [tag] [site,...] [--extract=path] [--tier=far|near] [--parts=0] [--out=dir/] [--focus=wayId]
 //     -> artifacts/houseboat-kinds/sites/<site>-<tag>.jpg (long edge <= 2400)
 // A fourth panel is a close-up from the quay side (~30 m), the distance the near tier draws at.
 // The aerial crop is cached per site in artifacts/houseboat-kinds/sites/<site>-photo.jpg.
@@ -20,7 +20,7 @@ export const SITES: Record<string, { at: [number, number]; half: number; note: s
   slurink: { at: [4.95637, 52.37402], half: 60, note: 'Bunkerstation Slurink w280034281, 809 m2' },
   w844373451: { at: [4.87736, 52.41120], half: 45, note: 'floating office w844373451, 820 m2' },
   prinsengracht: { at: [4.88268, 52.36930], half: 55, note: 'Prinsengracht south of the Houseboat Museum: arks and barges', focus: 'w266659815' },
-  'barge-row': { at: [4.96500, 52.38130], half: 70, note: 'Zeeburg, Nieuwe Vaart: a row of converted barges (woonschepen)' },
+  'barge-row': { at: [4.96500, 52.38190], half: 55, note: 'Zeeburg, Nieuwe Vaart: a row of converted barges (woonschepen)', focus: 'w280843674' },
   museumhaven: { at: [4.91270, 52.37330], half: 90, note: 'Museumhaven, Oosterdok between NEMO and the Scheepvaartmuseum' },
 };
 
@@ -94,7 +94,7 @@ for (const [site, { at, half, note }] of Object.entries(SITES)) {
   // Close-up: an eye 5 m up, ~28 m south-west of the drawn boat nearest the site centre (`focus` names one).
   const kx = 111_320 * Math.cos(at[1] * Math.PI / 180), ky = 110_540;
   const centreOf = (b: Houseboat) => { const n = b.ring.length - 1; let x = 0, y = 0; for (let i = 0; i < n; i++) { x += (b.ring[i][0] - at[0]) * kx; y += (b.ring[i][1] - at[1]) * ky; } return [x / n, y / n]; };
-  const focusBoat = boats.find(b => b.id === SITES[site].focus) ?? boats.filter(b => !b.stale).sort((p, q) => Math.hypot(...centreOf(p)) - Math.hypot(...centreOf(q)))[0];
+  const focusBoat = boats.find(b => b.id === (process.argv.find(a => a.startsWith('--focus='))?.slice(8) ?? SITES[site].focus)) ?? boats.filter(b => !b.stale).sort((p, q) => Math.hypot(...centreOf(p)) - Math.hypot(...centreOf(q)))[0];
   const [fx, fy] = centreOf(focusBoat);
   const close = rasteriseScene(sc, { eye: [fx - 20, 5, -fy + 20], target: [fx, 1.2, -fy], fov: 50, width: S, height: S }, { light: GAME_RIG, background: [201, 214, 224] });
   const png = (img: { width: number; height: number; rgba: Uint8ClampedArray }) => sharp(Buffer.from(img.rgba.buffer, img.rgba.byteOffset, img.rgba.byteLength), { raw: { width: img.width, height: img.height, channels: 4 } }).png().toBuffer();

@@ -6,7 +6,7 @@ import type {SurveyedBuildingEnvelope} from './surveyedBuildingEnvelope.js';
 import { buildFeatureChunk, type BuildingLook, type Feature } from './threeBuildingFeatures.js';
 
 import { buildSpecialKits, buildSpecialBoats, type KitLayers } from './buildingSpecialChunks.js';
-import type { Houseboat } from './houseboats.js';
+import type { Houseboat, HouseboatGeometryOptions } from './houseboats.js';
 import type { ChunkHostOpeningConfig } from './hostWallOpenings.js';
 import type { StreetAppearanceProfile } from './streetAppearance.js';
 import { WorldCellWorkerHost, isWorldRequest, type WorldRequest } from './world/worldCells.js';
@@ -17,7 +17,7 @@ import { answerOverview, isOverviewRequest, type OverviewRequest } from './ownMa
 import { SpecTileTable, packChunkRecords } from './look/facadeSpecTiles.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
 
-type Job = { surveyedEnvelopeData?: SurveyedBuildingEnvelope[]; surveyedEnvelopeRevision?: string; special?: 'kits' | 'boats'; boats?: Houseboat[]; layers: KitLayers; key: string; gen: number; look: BuildingLook; features: Feature[]; contextFeatures?: Feature[]; mode?: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms'; streets?: Float32Array; profiles?: StreetAppearanceProfile[]; appearanceRevision?: string; hostOpenings?: ChunkHostOpeningConfig[]; hostOpeningRevision?: string; shellRoofs?: boolean; /** Facade tiles per side and the smallest chunk worth cutting: the tiles' x/y partition is cut here (cellTiles.ts planTiles). */ tiles?: number; tileMin?: number; /** F1 (#380, `?shaderFacades=1`): a record-mode chunk; `specBase` the house-specs extract (absolute URL). */ facadeRecord?: { specBase: string }; /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk's z20 tile. */ cellTile?: string };
+type Job = { surveyedEnvelopeData?: SurveyedBuildingEnvelope[]; surveyedEnvelopeRevision?: string; special?: 'kits' | 'boats'; boats?: Houseboat[]; /** A boat chunk's tier and the G3-G8 parts switch (the worker cannot read the page's query). */ boatOptions?: HouseboatGeometryOptions; layers: KitLayers; key: string; gen: number; look: BuildingLook; features: Feature[]; contextFeatures?: Feature[]; mode?: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms'; streets?: Float32Array; profiles?: StreetAppearanceProfile[]; appearanceRevision?: string; hostOpenings?: ChunkHostOpeningConfig[]; hostOpeningRevision?: string; shellRoofs?: boolean; /** Facade tiles per side and the smallest chunk worth cutting: the tiles' x/y partition is cut here (cellTiles.ts planTiles). */ tiles?: number; tileMin?: number; /** F1 (#380, `?shaderFacades=1`): a record-mode chunk; `specBase` the house-specs extract (absolute URL). */ facadeRecord?: { specBase: string }; /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk's z20 tile. */ cellTile?: string };
 
 // world-v1 (`?world=v1`): the streamer's cell reads (fetch, inflate, decode, decoded-cell cache) run here, off the
 // main thread, and come back as batches of styled features (world/worldCells.ts).
@@ -59,7 +59,7 @@ function answer(job: Job, t0: number, specFor?: (id: string) => FacadeSpecInput 
   const { key, gen, look, features, appearanceRevision, hostOpeningRevision, surveyedEnvelopeRevision } = job;
   const event = { data: specFor ? { ...job, facadeRecord: true, specFor } : { ...job, facadeRecord: undefined } };
   const {chunk,boundParentIds} = event.data.special === 'kits' ? {chunk:buildSpecialKits(features, look, event.data.layers),boundParentIds:[]}
-    : event.data.special === 'boats' ? {chunk:buildSpecialBoats(event.data.boats ?? [], look, event.data.layers),boundParentIds:[]}
+    : event.data.special === 'boats' ? {chunk:buildSpecialBoats(event.data.boats ?? [], look, event.data.layers, event.data.boatOptions),boundParentIds:[]}
     : buildTransportedEnvelopeChunk(features,event.data);
   // The partition reads x/y only, which the main thread's ground lift leaves alone (threeBuildingsBrowser.ts install).
   const n = event.data.tiles ?? 0;

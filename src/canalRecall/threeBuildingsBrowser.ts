@@ -55,7 +55,8 @@ import { shopStaleOn } from './retailStaleness.js';
 import { retailGroundOn } from './retailTemplates.js';
 import { setShopAnchors, shopRunOn } from './shopRun.js';
 import { setGroundFloors, groundFloorOn } from './groundFloor/extract.js';
-import { boatForLandmark, houseboatGeometry, houseboatsByTile, nearbyBoatTiles, type Houseboat } from './houseboats.js';
+import { boatForLandmark, houseboatGeometry, houseboatPartsOn, houseboatsByTile, nearbyBoatTiles, type Houseboat } from './houseboats.js';
+import { BOAT_NEAR_PREFIX, nearBoatTiles, nearBoatsOn, NEAR_BOAT_ZOOM } from './houseboatTiers.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
 import { FALLBACK_REACH_M, SegmentGrid, streetSegments } from './streetFronts.js';
 import { buildPrismGrid, buildPrismIndex, pickPrismGrid, type PrismEntry, type PrismGrid } from './prismPick.js';
@@ -435,6 +436,8 @@ export interface BakedCoarseGate { plan(cells: ReadonlySet<string>): void; cover
 /** What the baked coarse tier reads off the facade layer (ThreeBuildings.bakedCoarseHost). */
 export type BakedCoarseHostView = { THREE: any; scene: any; material: any; look: string; layerHash: string; fadeMaterial(value: number, source?: any): any | null; /** F1 (#380): a cell's record material (BakedCoarseHost.recordMaterial). */ recordMaterial(key: string, records: FacadeRecordSet, wallUnit: number): any | null; freeRecords(key: string): void; swapSlots(): boolean; attach(entry: BakedEntry & { applied?: Map<string, number> }): void; detach(entry: BakedEntry): void; groundBase(id: string): number | null | undefined; /** Lane F4: the relief the wall feet drape to, or null. */ groundFoot(): HeightFn | null; /** Changes when a groundBase that was undefined may become known: the feature list's identity. */ baseToken(): unknown; regroup(): void; setGate(gate: BakedCoarseGate | null): void; /** Per drawn frame (the dissolves), from the render, not the game's sync. */ setFrame(fn: (() => void) | null): void };
 const BOAT_PREFIX = 'boats:';
+/** A near-tier boat chunk (houseboatTiers.ts) is a boat chunk too: water level, no ground lift, no context. */
+const isNearBoatKey = (key: string): boolean => key.startsWith(BOAT_NEAR_PREFIX);
 /** What setFeatures groups a feature by, memoised per feature object (ThreeBuildings.groupOf). */
 interface FeatureGroupInfo { geometry: unknown; id: string; kit: boolean; tile: string | null; coarse: string | null; near: string; nearKey: string; extrasKey: string; /** world-v1 cell (first vertex), for the baked coarse gate. */ cell: string | null }
 /** Boat chunks build from the houseboat extract, not features: one shared empty source keeps them stable. */
@@ -1323,6 +1326,8 @@ export class ThreeBuildings {
     if (this.boatTiles.size && this.rider) {
       for (const tile of nearbyBoatTiles(this.boatTiles, this.rider, 1)) groups.set(BOAT_PREFIX + tile, NO_SOURCE);
     }
+    // The near boat tier (houseboatTiers.ts): z18 tiles within 60 m of the rider build their boats' richer mesh.
+    for (const tile of this.nearBoatKeys) groups.set(BOAT_NEAR_PREFIX + tile, NO_SOURCE);
     // The near-room tier (nearRooms.ts): a shop of a detailed tile whose z18 tile is near the rider also builds its room
     // there. Derived from the near lists after either grouping path (the segmented grouper's maps are its cache: copied).
     if (this.roomTiles.size || this.cellRoomTiles.size) groups = withRoomGroups(groups, this.roomTiles, this.cellRoomTiles);
@@ -1945,7 +1950,10 @@ export class ThreeBuildings {
     const cells = shop3dInteriorsOn() && nearRoomsOn() && shopCellRoomsOn() ? nearCellRoomTiles([lng, lat], this.cellRoomTiles) : new Set<string>();
     const cellsChanged = cells.size !== this.cellRoomTiles.size || [...cells].some(k => !this.cellRoomTiles.has(k));
     if (cellsChanged) this.cellRoomTiles = cells;
-    const roomsChanged = rooms.size !== this.roomTiles.size || [...rooms].some(k => !this.roomTiles.has(k)) || cellsChanged;
+    const boatsNear = this.boatNearTiles.size ? nearBoatTiles([lng, lat], this.boatNearTiles, this.nearBoatKeys) : new Set<string>();
+    const boatsChanged = boatsNear.size !== this.nearBoatKeys.size || [...boatsNear].some(k => !this.nearBoatKeys.has(k));
+    if (boatsChanged) this.nearBoatKeys = boatsNear;
+    const roomsChanged = rooms.size !== this.roomTiles.size || [...rooms].some(k => !this.roomTiles.has(k)) || cellsChanged || boatsChanged;
     if (roomsChanged) this.roomTiles = rooms;
     if (!roomsChanged && next.length === this.detailTiles.size && next.every(k => this.detailTiles.has(k))) return;
     this.detailTiles = new Set(next);
@@ -2011,6 +2019,7 @@ export class ThreeBuildings {
     else if (key.startsWith(EXTRAS_PREFIX)) { zoom = this.detailZoom; tile = key.slice(EXTRAS_PREFIX.length); extra = 60; }
     else if (key.startsWith(ROOMS_PREFIX)) { zoom = ROOM_TILE_ZOOM; tile = key.slice(ROOMS_PREFIX.length); extra = 40; }
     else if (key.startsWith(CELL_ROOMS_PREFIX)) { zoom = CELL_ROOM_TILE_ZOOM; tile = key.slice(CELL_ROOMS_PREFIX.length); extra = 40; }
+    else if (isNearBoatKey(key)) { zoom = NEAR_BOAT_ZOOM; tile = key.slice(BOAT_NEAR_PREFIX.length); extra = 20; }
     else if (key.startsWith(BOAT_PREFIX)) { tile = key.slice(BOAT_PREFIX.length); extra = 30; }
     else return 0;
     if (!box) {
@@ -2070,6 +2079,8 @@ export class ThreeBuildings {
   setHouseboats(boats: readonly Houseboat[]): void {
     this.boats = boats;
     this.boatTiles = houseboatsByTile(boats);
+    this.boatNearTiles = nearBoatsOn() ? houseboatsByTile(boats, NEAR_BOAT_ZOOM) : new Map();
+    this.nearBoatKeys = new Set();
     this.boatIds = new Set(boats.map(b => b.id));
     for (const entry of this.bakedEntries.values()) this.applyHidden(entry, new Set(entry.ranges.keys()));
     for (const key of [...this.chunks.keys(), ...this.inflight.keys()]) if (key.startsWith(BOAT_PREFIX)) {
@@ -2096,8 +2107,31 @@ export class ThreeBuildings {
     return boatForLandmark(this.boats, lngLat, type);
   }
 
-  private buildBoats(tile: string): Chunk {
-    return buildSpecialBoats(this.boatTiles.get(tile) ?? [], this.look, this.kitLayers());
+  /** z18 tile -> its boats, for the near tier (houseboatTiers.ts); empty when `?nearBoats=0`. */
+  private boatNearTiles = new Map<string, Houseboat[]>();
+  /** z18 tiles whose boats draw the near tier now (rider within 60 m, kept to 90 m). */
+  private nearBoatKeys = new Set<string>();
+  /** Boat ids an installed, settled near-tier chunk draws: the far boat chunks hide them. */
+  private installedNearBoatIds = new Set<string>();
+  /** The boats a boat chunk key builds: a z14 far tile or a z18 near tile. */
+  private boatsOf(key: string): Houseboat[] {
+    return isNearBoatKey(key) ? this.boatNearTiles.get(key.slice(BOAT_NEAR_PREFIX.length)) ?? [] : this.boatTiles.get(key.slice(BOAT_PREFIX.length)) ?? [];
+  }
+  private boatOptions(key: string) { return { tier: isNearBoatKey(key) ? 'near' as const : 'far' as const, parts: houseboatPartsOn() }; }
+  /** Far boat chunks hide the boats a settled near-tier chunk draws (as coarse shells hide a detail tile's buildings). */
+  private refreshNearBoatOwnership(): void {
+    const next = new Set<string>();
+    for (const [key, entry] of this.chunks) if (isNearBoatKey(key) && entry.mesh && !this.fading.has(key)) for (const id of entry.ranges.keys()) next.add(id);
+    for (const [key, out] of this.outgoing) if (isNearBoatKey(key)) for (const id of out.ranges.keys()) next.add(id);
+    const changed = new Set([...next, ...this.installedNearBoatIds].filter(id => next.has(id) !== this.installedNearBoatIds.has(id)));
+    this.installedNearBoatIds = next;
+    if (!changed.size) return;
+    for (const [key, entry] of this.chunks) if (key.startsWith(BOAT_PREFIX) && !isNearBoatKey(key)) this.applyHidden(entry, changed);
+    this.map.triggerRepaint();
+  }
+
+  private buildBoats(key: string): Chunk {
+    return buildSpecialBoats(this.boatsOf(key), this.look, this.kitLayers(), this.boatOptions(key));
   }
 
   private kitLayers(look: BuildingLook = this.look) {
@@ -2191,14 +2225,14 @@ export class ThreeBuildings {
       pool.post(w, { key, gen, ...options, features: source, mode, shellRoofs: true, ...(mode === 'cellRooms' && cellRoomCellsOn() ? { cellTile: key.slice(CELL_ROOMS_PREFIX.length) } : {}), ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }), ...(kitMergeOn() ? {} : { kitMerge: false }), ...(pavilionsOn() ? {} : { pavilions: false }),
         ...(mode === 'walls' && !special && this.recordChunks() ? { facadeRecord: { specBase: houseSpecsBase() } } : {}),
         special: isKitKey(key) ? 'kits' : key.startsWith(BOAT_PREFIX) ? 'boats' : undefined,
-        boats: key.startsWith(BOAT_PREFIX) ? this.boatTiles.get(key.slice(BOAT_PREFIX.length)) ?? [] : undefined,
+        boats: key.startsWith(BOAT_PREFIX) ? this.boatsOf(key) : undefined, ...(key.startsWith(BOAT_PREFIX) ? { boatOptions: this.boatOptions(key) } : {}),
         layers: this.kitLayers(), tiles: this.facadeTiles, tileMin: FACADE_TILE_MIN_TRIANGLES });
       return;
     }
     const t0 = performance.now();
     const options = { surveyedEnvelopeData: this.surveyedEnvelopeTransport.envelopes, surveyedEnvelopeRevision: this.surveyedEnvelopeTransport.revision, look: this.look, streets: this.streetsFor(source), profiles: this.appearanceProfiles, contextFeatures: this.contextGroups.get(key) ?? this.contextFor(source), appearanceRevision: this.appearanceRevision, hostOpenings: this.openingsFor(key, source), hostOpeningRevision: this.openingRevision(key, source) };
     const result = isKitKey(key) ? {chunk:this.buildKits(source),boundParentIds:[]}
-      : key.startsWith(BOAT_PREFIX) ? {chunk:this.buildBoats(key.slice(BOAT_PREFIX.length)),boundParentIds:[]}
+      : key.startsWith(BOAT_PREFIX) ? {chunk:this.buildBoats(key),boundParentIds:[]}
       : buildTransportedEnvelopeChunk(source,{...options,mode:this.modeFor(key),shellRoofs:true,...(key.startsWith(CELL_ROOMS_PREFIX) && cellRoomCellsOn() ? { cellTile: key.slice(CELL_ROOMS_PREFIX.length) } : {})});
     this.install(key, source, result.chunk, performance.now() - t0, options, result.boundParentIds);
   }
@@ -2560,9 +2594,11 @@ export class ThreeBuildings {
     if (this.firstShellTime === null && key.startsWith(COARSE_PREFIX)) this.firstShellTime = performance.now();
     this.refreshSurveyedRoofOwnership();
     mesh.userData.coarse = key.startsWith(COARSE_PREFIX);
+    mesh.userData.boatFar = key.startsWith(BOAT_PREFIX) && !isNearBoatKey(key);
     this.refreshDetailOwnership();
+    if (isNearBoatKey(key)) this.refreshNearBoatOwnership();
     if (this.highlightRecipe.desaturate && this.highlightFocus) for (const id of this.dimmedIn(entry)) this.dimmed.add(id);
-    this.applyHidden(entry, new Set([...this.hidden, ...this.ghosted, ...this.highlighted, ...this.installedDetailIds, ...this.dimmed]));
+    this.applyHidden(entry, new Set([...this.hidden, ...this.ghosted, ...this.highlighted, ...this.installedDetailIds, ...this.installedNearBoatIds, ...this.dimmed]));
     this.applyPasses(entry);
     this.lastBuildMs = performance.now() - t0;
     this.map.triggerRepaint();
@@ -2582,7 +2618,7 @@ export class ThreeBuildings {
       // The near-room tier: a room bay's pane (`<id>:pane`) hides with its building and while its rooms chunk draws.
       const base = paneBase(id);
       if (base !== null) { attribute.array.fill(this.hidden.has(id) || this.hidden.has(base) ? HIDDEN.hide : this.ghosted.has(base) ? HIDDEN.ghost : this.highlighted.has(base) ? HIDDEN.highlight : this.dimmed.has(base) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count); touched = true; continue; }
-      attribute.array.fill(this.hidden.has(id) || entry.mesh.userData.coarse && this.installedDetailIds.has(id) || entry.mesh.userData.bakedCoarse && this.boatIds.has(id) ? HIDDEN.hide : this.ghosted.has(id) ? HIDDEN.ghost : this.highlighted.has(id) ? HIDDEN.highlight : this.dimmed.has(id) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count);
+      attribute.array.fill(this.hidden.has(id) || entry.mesh.userData.coarse && this.installedDetailIds.has(id) || entry.mesh.userData.bakedCoarse && this.boatIds.has(id) || entry.mesh.userData.boatFar && this.installedNearBoatIds.has(id) ? HIDDEN.hide : this.ghosted.has(id) ? HIDDEN.ghost : this.highlighted.has(id) ? HIDDEN.highlight : this.dimmed.has(id) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count);
       touched = true;
     }
     if (touched) { attribute.needsUpdate = true; this.hiddenRevision++; }
@@ -2793,6 +2829,7 @@ export class ThreeBuildings {
     this.retireOutgoing(key);
     // The detail chunk is solid now: hide the coarse shells it replaces.
     if (key.startsWith('near:') && this.chunks.has(key)) this.refreshDetailOwnership();
+    if (isNearBoatKey(key) && this.chunks.has(key)) this.refreshNearBoatOwnership();
     this.releaseSwapSlot(f.slot);
   }
 
@@ -2810,6 +2847,7 @@ export class ThreeBuildings {
     this.chunks.delete(key);
     this.refreshSurveyedRoofOwnership();
     if (key.startsWith('near:')) this.refreshDetailOwnership();
+    if (isNearBoatKey(key)) this.refreshNearBoatOwnership();
     if (isRoomKey(key)) this.refreshRoomPanes();
   }
 

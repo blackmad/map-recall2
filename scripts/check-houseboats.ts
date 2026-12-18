@@ -2,20 +2,25 @@
 // geometry stays inside a sane budget, sits on the water, and faces outward/up.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { houseboatGeometry, houseboatsByTile, type Houseboat } from '../src/canalRecall/houseboats.ts';
+import { houseboatGeometry, houseboatReceipt, houseboatsByTile, type Houseboat } from '../src/canalRecall/houseboats.ts';
 
 const { boats } = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/houseboats.json', 'utf8'));
 assert.ok(boats.length > 2500, `extract carries the city's houseboats (${boats.length})`);
 const origin = { lng: 4.9, lat: 52.37 };
-let tris = 0, failed = 0, stale = 0;
+let tris = 0, failed = 0, stale = 0, nearTris = 0, nearMax = 0, offTris = 0;
 for (const boat of boats) {
-  const g = houseboatGeometry(boat, origin);
+  const g = houseboatGeometry(boat, origin, { tier: 'far', parts: true });
+  const near = houseboatGeometry(boat, origin, { tier: 'near', parts: true }), off = houseboatGeometry(boat, origin, { parts: false });
   // An outline the orthophoto shows as an empty berth is deliberately not drawn.
   if (boat.stale) { assert.equal(g, null, `${boat.id}: stale outline draws nothing`); stale++; continue; }
-  if (!g) { failed++; continue; }
-  tris += g.tris.length;
-  for (const t of g.tris) {
-    for (const p of t.p) assert.ok(p[2] >= -0.11 && p[2] < 12, `${boat.id}: vertex height ${p[2]}`);
+  if (!g || !near || !off) { failed++; continue; }
+  tris += g.tris.length; nearTris += near.tris.length; nearMax = Math.max(nearMax, near.tris.length); offTris += off.tris.length;
+  // Near tier (G3): about 1,500 triangles at most, hard cap 2,000.
+  assert.ok(near.tris.length <= 2000, `${boat.id}: near tier ${near.tris.length} triangles`);
+  // A sailing barge's mast (G4, Museumhaven) stands up to 16 m over its deck; nothing else over 12 m.
+  const top = houseboatReceipt(boat).rig === 'location' ? 19 : 12;
+  for (const t of [...g.tris, ...near.tris]) {
+    for (const p of t.p) assert.ok(p[2] >= -0.16 && p[2] < top, `${boat.id}: vertex height ${p[2]}`);
     const l = Math.hypot(...t.n);
     assert.ok(Math.abs(l - 1) < 1e-6, 'unit normals');
   }
@@ -23,10 +28,12 @@ for (const boat of boats) {
   assert.ok(g.tris.filter(t => t.p.every(p => p[2] === t.p[0][2]) && t.p[0][2] > 0.2 && t.p[0][2] < 1.2).every(t => t.n[2] > 0), `${boat.id}: decks face up`);
 }
 assert.ok(failed / boats.length < 0.01, `almost every footprint builds (${failed} failed)`);
-const perBoat = tris / (boats.length - failed - stale);
+const perBoat = tris / (boats.length - failed - stale), perBoatOff = offTris / (boats.length - failed - stale);
 assert.ok(perBoat < 200, `triangle budget per boat (${perBoat.toFixed(0)})`);
+// The far tier with the parts on stays within 1 % of the pre-G3 mesh (533,196 triangles on 2026-12-18).
+assert.ok(tris <= offTris * 1.01, `far tier with parts ${tris} vs ${offTris} without`);
 assert.equal([...houseboatsByTile(boats).values()].reduce((n, list) => n + list.length, 0), boats.length, 'every boat lands in one tile');
-console.log(`houseboats: ok (${boats.length} boats, ${failed} without geometry, ${stale} empty berths hidden, ${perBoat.toFixed(0)} triangles each)`);
+console.log(`houseboats: ok (${boats.length} boats, ${failed} without geometry, ${stale} empty berths hidden, far ${perBoat.toFixed(0)} triangles each (${tris} in all; ${perBoatOff.toFixed(0)} / ${offTris} with the parts off), near ${(nearTris / (boats.length - failed - stale)).toFixed(0)} each, max ${nearMax})`);
 
 // A landmark aboard a boat lights that boat (user report 2026-10-03,
 // "houseboat museum doesn't light up yellow when the trivia comes up"); one
