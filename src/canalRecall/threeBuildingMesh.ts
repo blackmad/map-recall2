@@ -191,6 +191,8 @@ export type MeshBuilding = {
    * that holds no shop draws instead (its ground layer, ground paint and accent). Absent: every run draws the shop.
    */
   shopRun?: { anchors: Array<[number, number]>; quiet: { ground?: number; groundHex?: string; accentHex?: string } };
+  /** A quiet run of a shop pand (quietShopRun): its walls still belong to a shop building. */
+  quietOfShop?: true;
   /** Live retail in custom buildings (`?retailBays=1`, retailBays/): the open bays a covering model leaves for the live front. */
   retailBays?: readonly import('./retailBays/types.js').RetailBay[];
   /** Lane 2d-f (`?specRooms`, specRooms.ts): a storefront spec's open shop windows on this pand, a room behind each. */
@@ -482,6 +484,17 @@ function ringEdges(ring: number[][], origin: Origin, hole: boolean): Edge[] {
 type LidMesh = { xy: number[]; index: number[] };
 /** An upward face's shade under the fixed light (matches the roof shading formula for n = up). */
 const LID_SHADE = BAKED_LID_SHADE;
+/** A raised part's underside (a soffit, lit only by the bounce): darker than any wall. */
+const UNDERSIDE_SHADE = 0.55;
+/** A part starting this high or more gets an underside (a part on a 0.3 m plinth step is not seen from below). */
+export const PART_UNDERSIDE_MIN_M = 2;
+/** `?partUndersides=0` (env PART_UNDERSIDES=0; in a worker only where the page forwards it): raised parts stay open below. Default on. */
+export function partUndersidesOn(): boolean {
+  const g = globalThis as { __canalRecallPartUndersides?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallPartUndersides === 'boolean') return g.__canalRecallPartUndersides;
+  const q = g.location?.search ? /[?&]partUndersides=([01])\b/.exec(g.location.search)?.[1] : undefined;
+  return (q ?? g.process?.env?.PART_UNDERSIDES) !== '0';
+}
 
 /** A flat lid over every polygon (courtyards kept open) at the wall top, as shared vertices plus earcut indices facing up. */
 function lidMesh(b: MeshBuilding, origin: Origin): LidMesh | null {
@@ -534,7 +547,7 @@ function boxTris(e: { x0: number; y0: number; ux: number; uy: number; nx: number
 /** Lane shop-band-ground (shopRun.ts): a shop pand's run that holds no shop, drawn as the pand would with no shop. */
 function quietShopRun(b: MeshBuilding): MeshBuilding {
   const q = b.shopRun!.quiet;
-  return { ...b, shop: false, shopfront: false, retailFront: undefined, groundHex: q.groundHex, ...(q.accentHex ? { accentHex: q.accentHex } : {}), layers: b.layers && q.ground !== undefined ? { ...b.layers, ground: q.ground } : b.layers, shopRun: undefined };
+  return { ...b, shop: false, shopfront: false, quietOfShop: true, retailFront: undefined, groundHex: q.groundHex, ...(q.accentHex ? { accentHex: q.accentHex } : {}), layers: b.layers && q.ground !== undefined ? { ...b.layers, ground: q.ground } : b.layers, shopRun: undefined };
 }
 
 /**
@@ -1315,14 +1328,14 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     doorRect?: PieceRect; /** A door the recess pass leaves flat, and why (counted in `kinds`). */ doorFlat?: 'traced' | 'unread' };
   /** Contact shade: a building's parts that shade its walls (registered extras and the mesh's own cornice, ShadeRect) and its foot. */
   type WallShadeSource = { rects: ShadeRect[]; foot: number | null };
-  const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput; shade?: WallShadeSource }> = [];
+  const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; under?: LidMesh; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput; shade?: WallShadeSource }> = [];
   type SurfaceCandidate = { entry: number; areaM2: number; coarse: boolean; furniture: SignTri[]; lip: StreetCrownTri[]; box: StreetCrownTri[]; boxAt: [number, number, number] | null };
   const surfaceCandidates: SurfaceCandidate[] = [];
   const copingsByZ = new Map<number, [number, number][][]>();
   let lipWalls: { grid: SegmentGrid; segs: number[]; owners: number[]; bs: MeshBuilding[] } | null = null;
   const surfaceStats = { furniture: 0, lip: 0, box: 0, furnitureDropped: 0, lipDropped: 0, boxDropped: 0 };
   let signTotal = 0, extrasTotal = 0, gardenTotal = 0;
-  let quadTotal = 0, wallTotal = 0, roofTotal = 0, lidVerts = 0, lidIndices = 0;
+  let quadTotal = 0, wallTotal = 0, roofTotal = 0, lidVerts = 0, lidIndices = 0, underVerts = 0, underIndices = 0;
   const kxLocal = mPerDegLng(origin.lat);
   /** `shell`: the touch LOD away from the rider — one wall quad per wall, a flat lid, nothing else. */
   const shell = mode === 'shell';
@@ -1675,7 +1688,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         const q0 = quads.length;
         const s = layout.edgeStartM[k];
         const exLayout = shadePlan && layout.doorBays !== extrasDoorBays ? { ...layout, doorBays: extrasDoorBays } : layout;
-        if (planSink && !b.plainWalls && !e.hole && ((b.recipe?.openingGroup ? k === 0 && layout.lengthM >= 2.5 : e.len >= 2.5) || canopyRuns.has(k) || (curved && e.len >= 0.5))) wallExtraContexts.push({ id: b.id, style: b.style, wallKey: edgeKey(e.x0, e.y0), f: { x0: e.x0, y0: e.y0, ux: (e.x1 - e.x0) / e.len, uy: (e.y1 - e.y0) / e.len, nx: e.nx, ny: e.ny, len: b.recipe?.openingGroup ? layout.lengthM : e.len }, base, top, layout: b.recipe?.openingGroup ? exLayout : edgeLayout(exLayout, k, e.len, extrasGridOn() && !edgeGrid), wallHex: b.wallHex, accentHex: b.accentHex ?? '#ffffff', groundLevel: base < 0.5 && !(hostGround && doorAllowed.has(e)), period: b.period, ...(b.registerForce ? { registerForce: b.registerForce } : {}), ...(b.postwarKit ? { postwarKit: curved ? { ...b.postwarKit, curved: true, joinStart: !!curvedK![k - 1], joinEnd: !!curvedK![k + 1] } : b.postwarKit } : {}), ...(curved && e.len < 2.5 ? { onlyExtras: CURVE_EXTRAS } : {}), ...(b.specBandM ? { bandM: b.specBandM } : {}), ...(b.specFieldsForce?.length ? { statedFirst: b.specFieldsForce } : {}), ...(b.onlyExtras ? { onlyExtras: b.onlyExtras } : {}), ...(b.rowSeries ? { seriesId: b.rowSeries } : b.seed ? { seriesId: b.seed } : {}), ...(b.runDesign && !b.recipe ? { crownSeed: b.runGroup ?? b.runDesign } : {}), ...(b.designSlice && streetRun ? { designMember: true as const } : {}), ...(b.rowDress && streetRun ? { rowDress: rowDressOnEdge(b, layout.lengthM, layout.edgeStartM[k], e.len, seenLeftToRight(first), base, traceRun, (!b.rowDress.stoop || run === rowStoopRun) && !hostGround) } : {}), ...(hostGround && doorAllowed.has(e) ? {} : stoopFor(e)), ...(b.noStoop ? { noStoop: true as const } : {}), recipe: b.recipe, runStart: k === 0, runEnd: k === run.length - 1, ...(cornerFitOn() ? { streetCornerEnds: { start: k === 0 && streetCornerAt(run[0].e, -1), end: k === run.length - 1 && streetCornerAt(run[run.length - 1].e, 1) } } : {}), assemblyOwner: b.recipe?.facadeAssembly ? k === assemblyOwnerEdge : undefined, canopyOwner: b.recipe?.shopCanopy ? canopyRuns.has(k) : undefined, canopyFrames: canopyRuns.get(k), groundFrontageActive:!!(compound||regular||terrace), openings: b.recipe ? recipeBayOpenings(b.id, b.recipe, 'photo') : units ? units.openings : b.openings, streetSide: canopyRuns.has(k) || (b.recipe?.openingGroup ? run.some(r=>doorAllowed.has(r.e)) : doorAllowed.has(e)), shopfront: !!(b.shopfront || b.shop || b.retailFront), roofKind: b.roof ? b.roof.plan.kind : 'flat' });
+        if (planSink && !b.plainWalls && !e.hole && ((b.recipe?.openingGroup ? k === 0 && layout.lengthM >= 2.5 : e.len >= 2.5) || canopyRuns.has(k) || (curved && e.len >= 0.5))) wallExtraContexts.push({ id: b.id, style: b.style, wallKey: edgeKey(e.x0, e.y0), f: { x0: e.x0, y0: e.y0, ux: (e.x1 - e.x0) / e.len, uy: (e.y1 - e.y0) / e.len, nx: e.nx, ny: e.ny, len: b.recipe?.openingGroup ? layout.lengthM : e.len }, base, top, layout: b.recipe?.openingGroup ? exLayout : edgeLayout(exLayout, k, e.len, extrasGridOn() && !edgeGrid), wallHex: b.wallHex, accentHex: b.accentHex ?? '#ffffff', groundLevel: base < 0.5 && !(hostGround && doorAllowed.has(e)), period: b.period, ...(b.registerForce ? { registerForce: b.registerForce } : {}), ...(b.postwarKit ? { postwarKit: curved ? { ...b.postwarKit, curved: true, joinStart: !!curvedK![k - 1], joinEnd: !!curvedK![k + 1] } : b.postwarKit } : {}), ...(curved && e.len < 2.5 ? { onlyExtras: CURVE_EXTRAS } : {}), ...(b.specBandM ? { bandM: b.specBandM } : {}), ...(b.specFieldsForce?.length ? { statedFirst: b.specFieldsForce } : {}), ...(b.onlyExtras ? { onlyExtras: b.onlyExtras } : {}), ...(b.rowSeries ? { seriesId: b.rowSeries } : b.seed ? { seriesId: b.seed } : {}), ...(b.runDesign && !b.recipe ? { crownSeed: b.runGroup ?? b.runDesign } : {}), ...(b.designSlice && streetRun ? { designMember: true as const } : {}), ...(b.rowDress && streetRun ? { rowDress: rowDressOnEdge(b, layout.lengthM, layout.edgeStartM[k], e.len, seenLeftToRight(first), base, traceRun, (!b.rowDress.stoop || run === rowStoopRun) && !hostGround) } : {}), ...(hostGround && doorAllowed.has(e) ? {} : stoopFor(e)), ...(b.noStoop ? { noStoop: true as const } : {}), recipe: b.recipe, runStart: k === 0, runEnd: k === run.length - 1, ...(cornerFitOn() ? { streetCornerEnds: { start: k === 0 && streetCornerAt(run[0].e, -1), end: k === run.length - 1 && streetCornerAt(run[run.length - 1].e, 1) } } : {}), assemblyOwner: b.recipe?.facadeAssembly ? k === assemblyOwnerEdge : undefined, canopyOwner: b.recipe?.shopCanopy ? canopyRuns.has(k) : undefined, canopyFrames: canopyRuns.get(k), groundFrontageActive:!!(compound||regular||terrace), openings: b.recipe ? recipeBayOpenings(b.id, b.recipe, 'photo') : units ? units.openings : b.openings, streetSide: canopyRuns.has(k) || (b.recipe?.openingGroup ? run.some(r=>doorAllowed.has(r.e)) : doorAllowed.has(e)), shopfront: !!(b.shopfront || b.shop || b.retailFront), ...(b.shopfront || b.shop || b.retailFront || b.quietOfShop ? { shopPand: true as const } : {}), roofKind: b.roof ? b.roof.plan.kind : 'flat' });
         // A projecting cornice under the flat lid: one sloped strip that catches the light and throws a shadow line.
         // Not over a shop board (shopCornice.ts, feedback 78e22104: a one-storey kiosk's cornice hid the top of its name).
         const overBoard = !!(b.retailFront || b.chain) && shopCorniceRuleOn() && corniceOverShopBoard(top, base, layout.groundM);
@@ -1925,6 +1938,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     const walled = mode === 'walls', shellMode = mode === 'shell';
     const lid = (walled || shellMode) && !b.surveyedEnvelope && b.lid && (!b.roof || !roof.length || b.roof.plan.keepLid) ? lidMesh(b, origin) : null;
+    // Feedback b38d7589 (Europaboulevard, the stacked nhow RAI blocks: "I can see the sky through it"): a building part
+    // that starts in the air (OSM min_height, a cantilevered block) had no floor, so from below it showed the sky through
+    // its open bottom. It now gets an underside, facing down, in its wall colour (`?partUndersides=0` off).
+    const under = (walled || shellMode) && !b.surveyedEnvelope && b.minHeightM > PART_UNDERSIDE_MIN_M && b.plainLayer !== undefined && partUndersidesOn() ? lidMesh(b, origin) ?? undefined : undefined;
     // Walls mode carries the signature storefront; extras mode only the extras.
     const signExposed = walled && b.signature && b.lid ? edges.filter(e => !e.hole && !hiddenByNeighbour(e, b)) : [];
     const sign: SignTri[] = [...frontageTriangles,...(walled && b.signature && b.lid ? signatureTris(b.signature, signExposed.filter(e => doorAllowed.has(e)), signExposed, edges, b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin) : [])];
@@ -2117,9 +2134,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // holds its bottom row below its foot (look/cityLook.ts CITY_CELL_FLOOR), but plain brick carries on down. Its v is
     // raised by whole repeats so the drape never takes it under 0 (no visible change: the layer repeats every 1 in v).
     if (mode === 'walls' && !recordMode && b.plainLayer !== undefined) for (const q of visibleQuads) if (q.layer === b.plainLayer && q.z0 <= PLAIN_FOOT_Z_M) liftPlainV(q);
-    quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
+    quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, ...(under ? { under } : {}), sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
     quadTotal += visibleQuads.length; wallTotal += walls; roofTotal += roof.length;
     if (lid) { lidVerts += lid.xy.length / 2; lidIndices += lid.index.length; }
+    if (under) { underVerts += under.xy.length / 2; underIndices += under.index.length; }
   }
 
   if (surfaceCandidates.length) {
@@ -2203,6 +2221,42 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     if(item.target){item.target.lid=changed?{xy,index}:original;lidVerts+=item.target.lid.xy.length/2;lidIndices+=item.target.lid.index.length;}
   }
+  // A raised part's underside where it stands on a lower part's flat roof is hidden and doubles that roof (the coplanar
+  // audit's 8412/5382 tower on its podium): keep only what no flat roof at the part's base covers.
+  if (underIndices) {
+    const tops = lids.map(x => ({ id: x.b.id, z: x.b.heightM, lid: (x.target ? x.target.lid : x.lid)! })).filter(t => t.lid);
+    // Two raised parts overlapping at one base height (OSM passages, Oosterdok parts) would share an underside: the first
+    // keeps it (`drawnUnders`).
+    const trisOf = (m: LidMesh) => { const out: Point2[][] = []; for (let k = 0; k < m.index.length; k += 3) out.push([0, 1, 2].map(j => [m.xy[m.index[k + j] * 2], m.xy[m.index[k + j] * 2 + 1]] as Point2)); return out; };
+    const drawnUnders: Array<{ z: number; tris: Point2[][] }> = [];
+    underVerts = 0; underIndices = 0;
+    for (const entry of quadsByBuilding) {
+      const under = entry.under; if (!under) continue;
+      const z = entry.b.minHeightM, below = tops.filter(t => t.id !== entry.b.id && Math.abs(t.z - z) < 0.05);
+      const cover: Point2[][] = [...below.flatMap(t => trisOf(t.lid)), ...drawnUnders.filter(u => Math.abs(u.z - z) < 0.05).flatMap(u => u.tris)];
+      if (!cover.length) { underVerts += under.xy.length / 2; underIndices += under.index.length; drawnUnders.push({ z, tris: trisOf(under) }); continue; }
+      const xy: number[] = [], index: number[] = [];
+      for (let k = 0; k < under.index.length; k += 3) {
+        const tri = [0, 1, 2].map(j => [under.xy[under.index[k + j] * 2], under.xy[under.index[k + j] * 2 + 1]] as Point2);
+        const bx = [Math.min(...tri.map(q => q[0])) - 0.01, Math.min(...tri.map(q => q[1])) - 0.01, Math.max(...tri.map(q => q[0])) + 0.01, Math.max(...tri.map(q => q[1])) + 0.01];
+        let pieces: Point2[][] = [tri];
+        for (const c of cover) {
+          if (c.every(q => q[0] < bx[0]) || c.every(q => q[0] > bx[2]) || c.every(q => q[1] < bx[1]) || c.every(q => q[1] > bx[3])) continue;
+          pieces = pieces.flatMap(pc => subtractConvex(pc, c));
+        }
+        for (const pc of pieces) {
+          // A piece is part of its triangle: anything reaching outside the triangle's box is a clipping artefact.
+          if (polygonArea(pc) < 1e-4 || pc.some(q => !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || q[0] < bx[0] || q[0] > bx[2] || q[1] < bx[1] || q[1] > bx[3])) continue;
+          // Counter-clockwise from above, like the lid; the emit pass flips every underside triangle to face down.
+          let signed = 0; for (let j = 0; j < pc.length; j++) { const a = pc[j], b2 = pc[(j + 1) % pc.length]; signed += a[0] * b2[1] - b2[0] * a[1]; }
+          const ring = signed < 0 ? [...pc].reverse() : pc;
+          const start = xy.length / 2; xy.push(...ring.flat());
+          for (let j = 1; j < pc.length - 1; j++) index.push(start, start + j, start + j + 1);
+        }
+      }
+      if (index.length) { entry.under = { xy, index }; underVerts += xy.length / 2; underIndices += index.length; drawnUnders.push({ z, tris: trisOf(entry.under) }); } else delete entry.under;
+    }
+  }
   // Contact shade: each wall piece's crown line, grid or decals (quadContact); null where nothing touches it.
   const contacts: Array<Array<QuadContact | null>> | null = shadeOn && mode === 'walls' ? quadsByBuilding.map(({ quads, shade }) => quads.map(q => shade ? quadContact(q, shade.rects, shadeK, shadeUnder) : null)) : null;
   // `?wallOpenings=doors`: each door piece's recess (doorRecess); its grid replaces the piece's quad.
@@ -2224,11 +2278,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     for (const d of c.decals) { wallVerts -= d.a.length; wallIndices -= d.tris.length; }
     c.decals = [];
   }
-  const vertexCount = wallVerts + roofTotal * 3 + lidVerts + signTotal * 3;
+  const vertexCount = wallVerts + roofTotal * 3 + lidVerts + underVerts + signTotal * 3;
   const positions = new Float32Array(vertexCount * 3), uvs = new Float32Array(vertexCount * 2);
   const layers = new Uint8Array(vertexCount), tints = new Uint8Array(vertexCount * 4), accents = new Uint8Array(vertexCount * 4);
   const thin = new Uint8Array(vertexCount * 2);
-  const indices = new Uint32Array(wallIndices + roofTotal * 3 + lidIndices + signTotal * 3);
+  const indices = new Uint32Array(wallIndices + roofTotal * 3 + lidIndices + underIndices + signTotal * 3);
   const ranges: VertexRange[] = [];
   const recWalls = recordMode ? new Float32Array(vertexCount * 3) : null, recRecs = recordMode ? new Uint16Array(vertexCount) : null, recKinds = recordMode ? new Uint8Array(vertexCount) : null;
   const recInputs: FacadeRecordInput[] = [];
@@ -2239,7 +2293,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   const addKind = (kind: string, tris: number) => { if (tris) kinds[kind] = (kinds[kind] ?? 0) + tris; };
   addKind('sliver-seam', sliverSeamQuads);
   let v = 0, q = 0, ti = wallIndices, wi = 0;
-  for (const [bi, { b, quads, roof, lid, sign, extraTris, recInput, shade }] of quadsByBuilding.entries()) {
+  for (const [bi, { b, quads, roof, lid, under, sign, extraTris, recInput, shade }] of quadsByBuilding.entries()) {
     // Contact shade: every wall vertex of the building carries its foot (tint.a) and crown/ao (accent.a) codes.
     const contactWalls = contacts && shade ? shade : null;
     if (!quads.length && !roof.length && !lid && !sign.length) continue;
@@ -2412,6 +2466,22 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       }
       for (const k of lid.index) indices[ti++] = base + k;
       addKind('lid', lid.index.length / 3);
+    }
+    if (under) {
+      // The underside of a raised part: the lid's triangles at the part's base, wound to face down, a soffit's shade.
+      const [ur, ug, ub] = parseHex(b.wallHex), base = v, z = b.minHeightM;
+      for (let k = 0; k < under.xy.length; k += 2) {
+        positions[v * 3] = under.xy[k]; positions[v * 3 + 1] = under.xy[k + 1]; positions[v * 3 + 2] = z;
+        uvs[v * 2] = under.xy[k] / 4; uvs[v * 2 + 1] = under.xy[k + 1] / 4;
+        layers[v] = b.plainLayer!;
+        tints[v * 4] = ur; tints[v * 4 + 1] = ug; tints[v * 4 + 2] = ub; tints[v * 4 + 3] = UNDERSIDE_SHADE * 255;
+        accents[v * 4] = accents[v * 4 + 1] = accents[v * 4 + 2] = accents[v * 4 + 3] = 255;
+        thin[v * 2 + 1] = shell ? THIN_CLASS.shell : THIN_CLASS.lid;
+        if (recordMode) recPut(v, 0, 0, 0, recIndex, REC_KIND.roof);
+        v++;
+      }
+      for (let k = 0; k < under.index.length; k += 3) { indices[ti++] = base + under.index[k]; indices[ti++] = base + under.index[k + 2]; indices[ti++] = base + under.index[k + 1]; }
+      addKind('underside', under.index.length / 3);
     }
     const extrasFrom = sign.length - extraTris;
     // The near-room tier: a room bay's pane leaves the building's range for its own (`<id>:pane`, after it), which the

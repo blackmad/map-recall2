@@ -1325,7 +1325,7 @@ export class OwnWorldView implements WorldViewOracles {
       const fc = ownPoiFeatures(JSON.parse(text) as OrientationPoiFile, () => false);
       // Storefront signs name the shops, cafés and bike shops (labelPlan.ts signedByStorefront, note f1a5483f); `?shopLabels=1` keeps them.
       const shopChips = shopLabelsOn();
-      this.orientationPois = fc.features.filter(f => shopChips || !signedByStorefront('own', f.properties.category)).map(f => ({ id: `own:${f.properties.name}:${(f.geometry.coordinates as number[])[0].toFixed(5)}`, text: f.properties.name, kind: 'poi' as const, priority: f.properties.rank, lngLat: f.geometry.coordinates as [number, number] }));
+      this.orientationPois = fc.features.filter(f => shopChips || !signedByStorefront('own', f.properties.category, f.properties.rank)).map(f => ({ id: `own:${f.properties.name}:${(f.geometry.coordinates as number[])[0].toFixed(5)}`, text: f.properties.name, kind: 'poi' as const, priority: f.properties.rank, lngLat: f.geometry.coordinates as [number, number] }));
       this.pushPois();
     } catch (error) { this.fail('pois', error); }
   }
