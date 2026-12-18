@@ -66,6 +66,7 @@ export function insideA10(p: LngLat, bandM = 400): boolean {
 const bearing = (a: V, b: V) => ((Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI + 360) % 360;
 const ll = (v: V): LngLat => { const [lng, lat] = fromLocal(v[0], v[1]); return [+lng.toFixed(7), +lat.toFixed(7)]; };
 const RIDEABLE = new Set(['cycleway', 'footway', 'path', 'pedestrian', 'living_street', 'residential', 'service', 'unclassified', 'tertiary', 'secondary', 'primary', 'tertiary_link', 'secondary_link', 'primary_link', 'track', 'steps']);
+const FOOT = new Set(['footway', 'path', 'pedestrian', 'steps']);
 const ROADS = new Set([...RIDEABLE, 'trunk', 'trunk_link', 'motorway', 'motorway_link']);
 
 /** Where a polyline first enters any of `rings`: the index of the segment and the point, walking in its own direction. */
@@ -111,7 +112,8 @@ function approach(ways: Way[], rings: V[][], centre: V, via: string): RiderPose 
       const e = entry(line, rings);
       if (!e) continue;
       const stand = walkBack(line, e.i, e.p, STAND_M), look = walkOn(line, e.i, e.p, 10);
-      const score = segDist(centre, e.p, look) + (RIDEABLE.has(w.tags.highway) ? 0 : 40) + (w.tags.highway === 'steps' ? 30 : 0);
+      // Streets and cycleways first: a footway's furniture (ad columns, shelters) stands in front of the rider.
+      const score = segDist(centre, e.p, look) + (RIDEABLE.has(w.tags.highway) ? 0 : 40) + (FOOT.has(w.tags.highway) ? 25 : 0) + (w.tags.highway === 'steps' ? 30 : 0);
       if (!best || score < best.score) best = { score, pose: { at: ll(stand), heading: Math.round(bearing(stand, look)), via: `${via} ${w.tags.highway} ${w.tags.name ?? ''} w${w.id}`.replace(/\s+/g, ' ').trim() } };
     }
   }
