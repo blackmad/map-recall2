@@ -38,7 +38,7 @@ import { farBlockCells, type FarBlockInput } from './farRing.js';
 import { cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
 import { CROSSINGS, crossingIndex, insideRing, slopeOf, type CrossingCutStats, type CrossingIndex, type CrossingRuntime } from './crossings.js';
 import { MODEL_ENVELOPES_PATH, RAIL_DECK_DEPTH_M, type EnvelopeRecord, type ModelEnvelopesFile } from './levels/envelopes.js';
-import { LEVELS_HEIGHTS_PATH, withLevelHeights, type LevelHeightsFile } from './levels/levelHeights.js';
+import { LEVELS_HEIGHTS_PATH, levelsDrawn, outsideLevelsOff, withLevelHeights, type LevelHeightsFile } from './levels/levelHeights.js';
 import { groundSlicesOn, pageFrameBudget } from './frameBudget.js';
 import { loadSliceOn } from '../engine/loadSlice.js';
 import { nearRings } from './claimRings.js';
@@ -437,6 +437,9 @@ export class GroundStore {
   private levelRecords: readonly CrossingRuntime[] | undefined;
   /** The register's records; with `levels` (levels step 2), at the level model's heights where it has them (levels/levelHeights.ts). */
   private get records(): readonly CrossingRuntime[] { return this.options.levels === true && this.levelHeights ? (this.levelRecords ??= withLevelHeights(CROSSINGS, this.levelHeights)) : CROSSINGS; }
+  private drawnRecordList: readonly CrossingRuntime[] | undefined;
+  /** The records the registered drawing takes: with `levels`, without those marked `game.levelsOff` (they stay as the default draws them). */
+  private get drawnRecords(): readonly CrossingRuntime[] { return this.options.levels === true ? (this.drawnRecordList ??= levelsDrawn(this.records)) : this.records; }
   private envelopeList: EnvelopeRecord[] | undefined;
   /** levels-v1/envelopes.json (levels only), folded into envelopeList on first use. */
   private modelEnvelopes: ModelEnvelopesFile | null = null;
@@ -477,7 +480,7 @@ export class GroundStore {
   private envelopesNear(key: string): EnvelopeRecord[] {
     if (!this.relief || !this.levelHeights) return [];
     const datum = this.relief.sceneDatumNAP, ids = this.levelHeights.records;
-    this.envelopeList ??= this.records.filter(r => ids[r.id] && r.reviewed && r.plan.decks.length && r.heights.deckTop !== undefined && (r.heights.streetUnder !== undefined || r.heights.streetsUnder?.length)).map(r => ({
+    this.envelopeList ??= this.drawnRecords.filter(r => ids[r.id] && r.reviewed && r.plan.decks.length && r.heights.deckTop !== undefined && (r.heights.streetUnder !== undefined || r.heights.streetsUnder?.length)).map(r => ({
       id: r.id, rings: r.plan.decks.map(d => d.ring.map(p => toLocal(p[0], p[1]))), top: r.heights.deckTop! - datum, ...(r.plan.decks.some(d => d.carries === 'rail' || d.carries === 'metro' || d.carries === 'tram') ? { depth: RAIL_DECK_DEPTH_M } : {}),
       ...(r.heights.streetUnder !== undefined ? { streetZ: r.heights.streetUnder - datum } : {}),
       levels: (r.heights.streetsUnder ?? []).map(s => ({ ring: s.ring.map(p => toLocal(p[0], p[1])), z: s.nap - datum, ...(s.from && s.to ? { grad: slopeOf(toLocal(s.from[0], s.from[1]), s.nap, toLocal(s.to.at[0], s.to.at[1]), s.to.nap) } : {}) })),
@@ -513,14 +516,14 @@ export class GroundStore {
   }
   get registeredDecks(): readonly RegisteredDeck[] {
     if (!this.registeredOn || this.options.crossings === false || !this.relief) return [];
-    return (this.registeredList ??= registeredRoadDecks(this.records, p => toLocal(p[0], p[1]), this.relief.sceneDatumNAP));
+    return (this.registeredList ??= registeredRoadDecks(this.drawnRecords, p => toLocal(p[0], p[1]), this.relief.sceneDatumNAP));
   }
   private railGradeList: { at: [number, number]; z: number }[] | undefined;
   /** The rail-carrying reviewed records' gradeSides (scene z) for railProfile.ts `grades`; read with `dryWayDecks: 'registered'`. */
   get railGrades(): { at: [number, number]; z: number }[] {
     if (this.options.crossings === false || !this.relief) return [];
     const datum = this.relief.sceneDatumNAP;
-    return (this.railGradeList ??= this.records.filter(r => r.reviewed && r.kind === 'rail-over-road' && r.plan.decks.some(d => d.carries === 'rail' || d.carries === 'metro' || d.carries === 'tram'))
+    return (this.railGradeList ??= this.drawnRecords.filter(r => r.reviewed && r.kind === 'rail-over-road' && r.plan.decks.some(d => d.carries === 'rail' || d.carries === 'metro' || d.carries === 'tram'))
       .flatMap(r => (r.heights.gradeSides ?? []).map(g => ({ at: toLocal(g.at[0], g.at[1]) as [number, number], z: g.z - datum }))));
   }
   get crossings(): CrossingIndex | null {
@@ -534,7 +537,7 @@ export class GroundStore {
   private loading?: Promise<void>;
 
   private async load(): Promise<void> {
-    if (this.options.levels === true) { this.levelHeights = await this.json<LevelHeightsFile>(LEVELS_HEIGHTS_PATH); this.modelEnvelopes = await this.json<ModelEnvelopesFile>(MODEL_ENVELOPES_PATH).catch(() => null); }
+    if (this.options.levels === true) { this.levelHeights = await this.json<LevelHeightsFile>(LEVELS_HEIGHTS_PATH); this.modelEnvelopes = await this.json<ModelEnvelopesFile>(MODEL_ENVELOPES_PATH).catch(() => null); if (this.modelEnvelopes) this.modelEnvelopes = { ...this.modelEnvelopes, envelopes: outsideLevelsOff(this.modelEnvelopes.envelopes, CROSSINGS, p => toLocal(p[0], p[1]) as Vec2) }; }
     // The manifests after the first five were fetched one after another (eight round trips, ~2–3 s of a cold start
     // under load, lane LS 2026-11-14). With `parallelInit` (default on; off: `?groundParallelInit=0`) every one of them
     // is asked now, beside the first five, and read in the same order as before, so the store comes out the same.
@@ -613,7 +616,7 @@ export class GroundStore {
     this.surface = new GroundSurface(this.field, map, relief.sceneDatumNAP);
     // The register's floor caps (lane viaduct-decks-20261217): the relief itself, so every reader (decks, streets, rails,
     // the land grid) stands on the capped field. Off by default: the relief is the published extract's, untouched.
-    if (this.floorCapsOn && this.options.crossings !== false) { this.floorCapList = allFloorCaps(this.records, p => toLocal(p[0], p[1]), relief.sceneDatumNAP); if (this.options.levels === true) { if (this.options.levelsHold === true) this.floorCapList = this.floorCapList.map(c => (c.grad ? { ...c, held: true as const } : c)); { const model = this.modelCaps(relief.sceneDatumNAP, this.floorCapList), ids = new Set(this.floorCapList.map(c => c.id)), onRecord = model.filter(c => ids.has(c.id)); this.floorCapList = [...onRecord, ...this.floorCapList, ...model.filter(c => !ids.has(c.id))]; } } const raw = this.surface.relief, capped = reliefCapIndex(raw, this.floorCapList);
+    if (this.floorCapsOn && this.options.crossings !== false) { this.floorCapList = allFloorCaps(this.drawnRecords, p => toLocal(p[0], p[1]), relief.sceneDatumNAP); if (this.options.levels === true) { if (this.options.levelsHold === true) this.floorCapList = this.floorCapList.map(c => (c.grad ? { ...c, held: true as const } : c)); { const model = this.modelCaps(relief.sceneDatumNAP, this.floorCapList), ids = new Set(this.floorCapList.map(c => c.id)), onRecord = model.filter(c => ids.has(c.id)); this.floorCapList = [...onRecord, ...this.floorCapList, ...model.filter(c => !ids.has(c.id))]; } } const raw = this.surface.relief, capped = reliefCapIndex(raw, this.floorCapList);
       // The taper (registered decks): the surfaces stand on the tapered relief; the tunnel and street-dip planners keep
       // reading the plain caps (their walls and dips are judged as before: the taper's slope beside an A10 carriageway
       // read as a cut's wall, Overschiestraat 7381785).

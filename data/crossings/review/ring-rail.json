@@ -303,7 +303,10 @@
     "beethovenstraat-under-noord-zuidlijn-1586-3394"
    ],
    "verdict": "confirmed",
-   "notes": "Ortho: the A10 decks and the rail and Noord-Zuidlijn decks of Station Zuid over the Beethovenstraat; panoramas 00077 and 01538 are under them (piers, soffit)."
+   "notes": "Ortho: the A10 decks and the rail and Noord-Zuidlijn decks of Station Zuid over the Beethovenstraat; panoramas 00077 and 01538 are under them (piers, soffit).",
+   "game": {
+    "levelsOff": "levels-2026-12-18 lost the blind deck review (drawn worse than the default)"
+   }
   },
   {
    "id": "europaboulevard-ring-decks",

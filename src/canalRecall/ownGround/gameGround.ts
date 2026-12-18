@@ -64,7 +64,7 @@ import { LIFT, routeRibbon } from './streets.js';
 import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
 import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surface.js';
 import { poseHeight, type PoseIndex } from './groundV2Pose.js';
-import { gardenTone, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
+import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN } from './groundLight.js';
@@ -1403,7 +1403,7 @@ export class OwnGround {
       // Parks (parks.ts): textured surfaces, ponds like the canals, one vertex-coloured mesh each for hedges and furniture.
       lawn: std({ map: this.canvasTexture(256, 5, (g, s) => { noise(g, s, G.lawn, 18, 2); stripes(g, s); }), roughness: 1 }),
       // Courtyard green (groundCell COURTYARD_ROAD_M): the muted garden tone, no mowing stripes.
-      garden: std({ map: this.canvasTexture(256, 5, (g, s) => noise(g, s, gardenTone(G.lawn), 18, 2)), roughness: 1 }),
+      garden: std({ map: this.canvasTexture(256, 5, (g, s) => noise(g, s, levelsFlag() ? gardenTone(G.lawn, MEADOW_TONE.grey, MEADOW_TONE.darker) : gardenTone(G.lawn), 18, 2)), roughness: 1 }),
       bed: std({ map: this.canvasTexture(256, 3, (g, s) => { noise(g, s, G.bed.soil, 24, 2); dabs(g, s, G.bed.leaf, 260, 3, 7); }), roughness: 1 }),
       shrub: std({ map: this.canvasTexture(256, 6, (g, s) => { noise(g, s, G.shrub.base, 22, 3); dabs(g, s, G.shrub.leaf, 160, 6, 14); }), roughness: 1 }),
       bark: std({ map: this.canvasTexture(256, 2, (g, s) => noise(g, s, G.bark, 40, 3)), roughness: 1 }),

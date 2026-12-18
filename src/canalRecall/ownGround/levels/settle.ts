@@ -26,10 +26,16 @@ export const SETTLE_RANK: Readonly<Record<string, number>> = {
 /** Only these are moved (the open ground); the paved layers are cover only. */
 export const SETTLE_MOVES: ReadonlySet<string> = new Set(['lawn', 'bed', 'shrub', 'bark', 'park', 'wood', 'garden', 'bare', 'sand', 'land']);
 
+/** Layers the seam skirts leave alone (groundCell.ts): the ground beside them is not moved. */
+export const SETTLE_BESIDE: readonly string[] = ['ballast', 'track', 'deckTop'];
+
 /** Settle the open-ground layers of one cell in place; returns how many triangles were split. */
 export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: readonly [number, number, number, number]): number {
   const R = SETTLE_RES_M, x0 = Math.floor(rect[0] / R) * R - 2, y0 = Math.floor(rect[1] / R) * R - 2, w = Math.ceil((rect[2] - x0 + 2) / R), h = Math.ceil((rect[3] - y0 + 2) / R);
   const cov = new Float32Array(w * h).fill(NaN);
+  // Rail beds and deck tops take no seam skirt (groundCell.ts), so the ground beside them keeps its height: their samples and
+  // the ones round them are never cover.
+  const fixed = new Uint8Array(w * h);
   const ranks = [...new Set(Object.values(SETTLE_RANK))].sort((a, b) => b - a);
   let split = 0;
   /** Calls f(sample, z) at every sample centre inside the triangle. */
@@ -43,6 +49,10 @@ export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: 
       if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) f(j * w + i, u * az + v * bz + (1 - u - v) * cz);
     }
   };
+  for (const name of SETTLE_BESIDE) {
+    const m = layers[name];
+    if (m) for (let t = 0, p = m.positions, ix = m.indices; t < ix.length; t += 3) { const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3; scan(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], k => { for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const q = k + dj * w + di; if (q >= 0 && q < fixed.length) fixed[q] = 1; } }); }
+  }
   /** The lowest cover over the four samples round a point; NaN unless all four are covered near z. */
   const coverAt = (x: number, y: number, z: number): number => {
     const i = Math.floor((x - x0) / R - 0.5), j = Math.floor((y - y0) / R - 0.5);
@@ -113,7 +123,7 @@ export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: 
     // This rank covers the lower ones (the highest rank at a sample rules).
     for (const name of names) {
       const { positions: p, indices: ix } = layers[name]!;
-      for (let t = 0; t < ix.length; t += 3) { const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3; scan(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], (k, z) => { if (cov[k] !== cov[k]) cov[k] = z; }); }
+      for (let t = 0; t < ix.length; t += 3) { const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3; scan(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], (k, z) => { if (cov[k] !== cov[k] && !fixed[k]) cov[k] = z; }); }
     }
   }
   return split;

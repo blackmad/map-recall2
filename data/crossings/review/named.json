@@ -19,7 +19,10 @@
     52.3381
    ],
    "verdict": "confirmed",
-   "notes": "Ortho: four BGT rail decks (Schiphol line + metro 50/51) cross the red Piet Kranenbergpad and the museum tram east-west. Panorama 001054 (under the decks) shows the path and the museum tram at grade between concrete walls, decks overhead. The inferred 73 m span at 4.853229,52.338787 was the at-grade museum tram (railSpans); the ring tracks are OSM bridge ways, so no record span is made either."
+   "notes": "Ortho: four BGT rail decks (Schiphol line + metro 50/51) cross the red Piet Kranenbergpad and the museum tram east-west. Panorama 001054 (under the decks) shows the path and the museum tram at grade between concrete walls, decks overhead. The inferred 73 m span at 4.853229,52.338787 was the at-grade museum tram (railSpans); the ring tracks are OSM bridge ways, so no record span is made either.",
+   "game": {
+    "levelsOff": "levels-2026-12-18 lost the blind deck review (drawn worse than the default)"
+   }
   },
   {
    "id": "piet-kranenbergpad-a10-south-abutment",
@@ -354,7 +357,10 @@
     52.3382
    ],
    "verdict": "confirmed",
-   "notes": "Ortho: the ring railway decks (magenta) and the two A10 carriageway decks (cyan) cross the Amstelveenseweg and its tram north-south at Station Zuid-west side. Both panoramas are under the decks: concrete piers and soffit over the road. The inference made no span or cut here; the record is for G1's caps."
+   "notes": "Ortho: the ring railway decks (magenta) and the two A10 carriageway decks (cyan) cross the Amstelveenseweg and its tram north-south at Station Zuid-west side. Both panoramas are under the decks: concrete piers and soffit over the road. The inference made no span or cut here; the record is for G1's caps.",
+   "game": {
+    "levelsOff": "levels-2026-12-18 lost the blind deck review (drawn worse than the default)"
+   }
   },
   {
    "id": "schinkel-jaagpad-ring-decks",

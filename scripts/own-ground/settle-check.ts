@@ -15,7 +15,7 @@ await store.init();
 const times = Number(arg('time') ?? 0), sum: Record<string, [number, number]> = {};
 const put = (k: string, i: 0 | 1, v: number) => { (sum[k] ??= [0, 0])[i] += v; };
 /** The slit area of the tears whose upper edge no other ground surface covers (a lowered piece under the paving gapes unseen), m2. */
-function inSight(cell: BuiltCell, list: readonly SeamEdge[]): number {
+function inSight(cell: BuiltCell, list: readonly SeamEdge[], side: 0 | 1): number {
   const R = 0.25, [x0, y0, x1] = cell.rect, w = Math.ceil((x1 - x0) / R), top = new Float32Array(w * w).fill(-Infinity);
   for (const l of SURFACE_LAYERS) { const m = cell.layers[l]; if (!m) continue; const p = m.positions, ix = m.indices;
     for (let t = 0; t < ix.length; t += 3) { const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3, det = (p[b + 1] - p[c + 1]) * (p[a] - p[c]) + (p[c] - p[b]) * (p[a + 1] - p[c + 1]); if (Math.abs(det) < 1e-9) continue;
@@ -26,7 +26,7 @@ function inSight(cell: BuiltCell, list: readonly SeamEdge[]): number {
     const p = cell.layers[e.layer]!.positions, z = (p[e.u * 3 + 2] + p[e.v * 3 + 2]) / 2, i = Math.floor((e.x - x0) / R), j = Math.floor((e.y - y0) / R);
     let hidden = true;
     for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) if (!(top[(j + dj) * w + i + di] > z + 0.003)) hidden = false;
-    if (!hidden) m += e.m2;
+    if (!hidden) { m += e.m2; const d = e.depth > 0.3 ? 'deep' : 'shallow', k = `  in sight ${e.layer} ${d}`; put(k, side, e.m2); }
   }
   return m;
 }
@@ -38,7 +38,7 @@ for (const key of (arg('cells') ?? '-4_-1,-4_-2,-2_-2,-3_-1,-1_-1,-1_1,1_0').spl
   for (const [f, v] of Object.entries(d)) if (typeof v === 'number') put(f, i, v);
   const layers = Object.fromEntries(Object.entries(cell.layers).map(([l, m]) => [l, { positions: Array.from(m!.positions), uvs: Array.from(m!.uvs), indices: Array.from(m!.indices) }]));
   const tears = seamTears(layers as never); put('seam tears', i, tears.list.length);
-  put('seam tears in sight (m2)', i, inSight(cell, tears.list));
+  put('seam tears in sight (m2)', i, inSight(cell, tears.list, i));
   put('triangles', i, cell.stats.triangles); put('MB', i, cell.stats.bytes / 1e6);
 }
 for (const [k, [a, b]] of Object.entries(sum)) if (a || b) console.log(`${k}: ${a.toFixed(1)} -> ${b.toFixed(1)}`);

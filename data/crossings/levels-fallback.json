@@ -8,6 +8,8 @@
     "houtmankade-under-rail": "deck edge faults 142.3 m2 > 134.8 + 5 %",
     "auto-hederabrug-1496-2394": "deck edge faults 299.2 m2 > 284.7 + 5 %",
     "auto-motorway-link-bridge-viaduct-layer-1-3880-1177": "deck edge faults 331.1 m2 > 314.5 + 5 %",
-    "auto-ringweg-zuid-3636-3628": "deck edge faults 100.5 m2 > 93 + 5 %"
+    "auto-ringweg-zuid-3636-3628": "deck edge faults 100.5 m2 > 93 + 5 %",
+    "auto-ringweg-west-3933-2219": "its ring overlaps auto-ringweg-west-3945-2203 (fallback): the model's street level here (-0.12 against -1.02 NAP) set that record's relief too, saddle 1.38 m > 0.15",
+    "auto-ringweg-west-3904-1177": "6 m from auto-motorway-link-bridge-viaduct-layer-1-3880-1177 (fallback): its model level moved that record's deck edges, 333.3 m2 > 314.5 + 5 %"
   }
 }

@@ -15278,6 +15278,9 @@
     "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
+   },
+   "game": {
+    "levelsOff": "levels-2026-12-18 lost the blind deck review (drawn worse than the default)"
    }
   },
   {
@@ -15812,6 +15815,9 @@
     "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
+   },
+   "game": {
+    "levelsOff": "levels-2026-12-18 lost the blind deck review (drawn worse than the default)"
    }
   },
   {
@@ -16692,6 +16698,9 @@
     "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
+   },
+   "game": {
+    "levelsOff": "levels-2026-12-18 lost the blind deck review (drawn worse than the default)"
    }
   },
   {
@@ -32541,6 +32550,9 @@
     "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
+   },
+   "game": {
+    "levelsOff": "levels-2026-12-18 lost the blind deck review (drawn worse than the default)"
    }
   },
   {
@@ -39343,6 +39355,9 @@
     "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
+   },
+   "game": {
+    "levelsOff": "levels-2026-12-18 check:viaducts --levels: deck-end step 0.09 m > 0.05, from the tapers of the model envelopes 14-31 m away"
    }
   },
   {

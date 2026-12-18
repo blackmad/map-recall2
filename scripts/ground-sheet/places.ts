@@ -87,6 +87,17 @@ export const IJ_NOTE_PLACES: readonly (PinnedPlace & { note: string; heading: nu
   { id: 'ij-37069307', note: '37069307', at: [4.888260, 52.383089], heading: -1.0, source: "Haarlemmer Houttuinen arches (\"why these empty block walls?\")" },
 ];
 
+/** David's grey/green mixing and broken-ground notes at their own recorded poses: the rider 21.7 m behind the note's map centre along
+ * its heading, as feedback-pose.ts places it (lane ground-tonight-20261218, T1 and T2). */
+export const MIX_NOTE_PLACES: readonly (PinnedPlace & { note: string; heading: number })[] = [
+  { id: 'mix-ab50459f', note: 'ab50459f', at: [4.847643, 52.361477], heading: -172.0, source: "Rembrandtpark: \"what's up with these shimmery triangles?\"" },
+  { id: 'mix-53b04137', note: '53b04137', at: [4.896596, 52.366222], heading: -91.3, source: "Rembrandtplein: \"what's with the wiggly green patches?\"" },
+  { id: 'mix-0949a52a', note: '0949a52a', at: [4.923870, 52.375131], heading: 27.8, source: "Kadijken: \"what's with the broken ground here?\"" },
+  { id: 'mix-9b6ab131', note: '9b6ab131', at: [4.879440, 52.358439], heading: -35.9, source: "Museumkwartier: \"broken ground\"" },
+  { id: 'mix-worst-noord-garden', note: 'worst1', at: [4.918690, 52.373800], heading: 0, source: 'ground-mix.ts worst tile: garden through park (227 m2 a tile)' },
+  { id: 'mix-worst-lelylaan-land', note: 'worst2', at: [4.843650, 52.356430], heading: 0, source: 'ground-mix.ts worst tile west: land through asphalt (151 m2)' },
+];
+
 /**
  * The seam-tears set (`--set=tears`, lane ground-tears-20261218): one rider pose each (`--rider-only`), before = `seamSkirts=0`.
  * Vossiusstraat is the note's place, framed close on the lawn/pavement seams. Three are the worst tear spots of

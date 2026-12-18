@@ -163,6 +163,12 @@ export interface CrossingRecord {
      * between them tore it at their creases, so no general smoothing passed (see the lane's report), only this per record.
      */
     levelsFlat?: string;
+    /**
+     * The level model (`?levels=1`) leaves this record as today's default draws it: no registered deck, floor cap,
+     * rail grade or envelope from it (levels/levelHeights.ts levelsDrawn, outsideLevelsOff). The record, its zone rules
+     * and its pins stay. The reason (a lost blind review, a failing check). Nothing else reads it.
+     */
+    levelsOff?: string;
   };
   evidence: {
     /** Source descriptions with ids (BGT, OSM, AHN requests). */
@@ -246,6 +252,7 @@ export function validateRecord(r: CrossingRecord): string[] {
   }
   if (r.game?.levelsFlat !== undefined && (typeof r.game.levelsFlat !== 'string' || !r.game.levelsFlat.trim() || !r.heights.streetsUnder?.length || r.game.levelsHeld !== undefined)) e.push(`${r.id}: game.levelsFlat needs a reason and heights.streetsUnder, and not with levelsHeld`);
   if (r.game?.levelsHeld !== undefined && (typeof r.game.levelsHeld !== 'string' || !r.game.levelsHeld.trim() || !r.heights.streetsUnder?.length)) e.push(`${r.id}: game.levelsHeld needs a reason and heights.streetsUnder to hold`);
+  if (r.game?.levelsOff !== undefined && (typeof r.game.levelsOff !== 'string' || !r.game.levelsOff.trim())) e.push(`${r.id}: game.levelsOff needs a reason`);
   if (r.game?.covered && (r.kind !== 'road-under' || (r.plan.portals?.length ?? 0) < 2)) e.push(`${r.id}: game.covered needs a road-under record with two portals`);
   if (r.game?.passage && (!r.game.covered || !r.game.passage.length)) e.push(`${r.id}: game.passage needs game.covered and at least one way`);
   if (r.game?.coveredPassages !== undefined && ((r.game.coveredPassages !== 'record' && r.game.coveredPassages !== 'covered') || !r.game.covered)) e.push(`${r.id}: game.coveredPassages is 'record' or 'covered', on a game.covered record`);

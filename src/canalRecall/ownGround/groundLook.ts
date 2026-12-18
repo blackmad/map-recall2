@@ -161,7 +161,13 @@ export function roadLookTones(street: { asphalt: { base: readonly number[] }; pa
  * Courtyard green (lane road-look-continuity 2026-10-29, step 6): the lawn desaturated 40 % toward its own luma and
  * 15 luma darker. Block-interior gardens read as saturated park lawn against the grey street corridor.
  */
-export function gardenTone(lawn: readonly number[]): number[] {
-  const L = luma709(lawn), grey = lawn.map(c => c + 0.4 * (L - c));
-  return atLuma(grey, L - 15);
+export function gardenTone(lawn: readonly number[], grey = 0.4, darker = 15): number[] {
+  const L = luma709(lawn), mixed = lawn.map(c => c + grey * (L - c));
+  return atLuma(mixed, L - darker);
 }
+/**
+ * With the level model: the garden layer also draws the open ground's meadows (groundSurface.ts OPEN_GROUND_LAYER), so the
+ * courtyards' grey lay in patches beside every park lawn and verge (David 2026-12-18, "the grey/green mixing on the
+ * terrain"). A quarter of the greying and a third of the darkening: still a tone of its own, no longer grey.
+ */
+export const MEADOW_TONE = { grey: 0.1, darker: 5 } as const;

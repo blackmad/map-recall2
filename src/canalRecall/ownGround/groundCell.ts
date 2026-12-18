@@ -62,6 +62,7 @@ import { streetHalfWidth, underTest } from './railBridge.js';
 import { underpassSpans, type RailSpan } from './railSpans.js';
 import { CROSSINGS, crossingIndex } from './crossings.js';
 import { sealTJunctions } from './tjSeal.js';
+import { paveOffBanks } from './levels/slopePaving.js';
 import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
 import { seamTears, skirtSeams, type SeamEdge } from './seamTears.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
@@ -1103,6 +1104,9 @@ export function buildCell(input: CellInput): BuiltCell {
     if (input.tjSeal && !tracing && SEALED_LAYERS.has(layer)) m = sealTJunctions(m);
     built[layer] = m;
   }
+  // The slope field of the level model's ground: the paving off the banks (levels/slopePaving.ts) and the normals below.
+  const slope = input.settle && !tracing ? slopeField(surface.ground) : null;
+  if (slope && lod === 0 && !input.bakedSurface) paveOffBanks(built, slope, ways.map(w => w.points));
   // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
   // Not with tracing (the per-triangle sources follow the unsplit lists), nor on a baked surface (one partition already).
   if (input.settle && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect);
@@ -1116,8 +1120,13 @@ export function buildCell(input: CellInput): BuiltCell {
   if (input.seamSkirts !== false && !input.bakedSurface) {
     for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
+    // Settled ground: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
+    if (input.settle && !tracing) {
+      const rest = new Map<GroundLayer, SeamEdge[]>();
+      for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (rest.get(e.layer) ?? rest.set(e.layer, []).get(e.layer)!).push(e);
+      for (const [layer, list] of rest) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
+    }
   }
-  const slope = input.settle && !tracing ? slopeField(surface.ground) : null;
   for (const layer of GROUND_LAYERS) {
     const m = built[layer];
     if (!m) continue;
