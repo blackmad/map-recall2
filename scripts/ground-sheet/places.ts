@@ -15,7 +15,7 @@ import { toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { insideA10, type LngLat } from './poses.ts';
 import { recordPlace, type Place } from './sets.ts';
 
-export interface PinnedPlace { id: string; at: LngLat; source: string; /** A crossing record whose decks and street level shape the poses. */ record?: string }
+export interface PinnedPlace { id: string; at: LngLat; source: string; /** A crossing record whose decks and street level shape the poses. */ record?: string; /** Stand this many metres from `at` instead of the usual 32 (a close look at a seam). */ closeM?: number }
 
 const spot = (id: string, source = 'FEEDBACK_GROUND_SPOTS'): PinnedPlace => {
   const s = FEEDBACK_GROUND_SPOTS.find(q => q.id === id);
@@ -73,6 +73,36 @@ export const LEVEL_PLACES: readonly PinnedPlace[] = [
   { id: 'l-haarlemmer-houttuinen', at: [4.89045, 52.38235], source: 'levels Haarlemmer Houttuinen', record: 'westerdokskade-under-haarlemmer-houttuinen' },
 ];
 
+/**
+ * David's ride of 2026-12-18 on d83c549 (default flags), the IJ rail viaduct strip (`--set=ij`, lane ij-viaduct-notes-20261218):
+ * each note's own pose, the rider where the note's rider stood (context.player through the note's camera centre, 3 game px a
+ * metre) at its heading, shot first-person as scripts/feedback/note-pose-shots.mjs does (world pitch 85 > the chase cap).
+ */
+export const IJ_NOTE_PLACES: readonly (PinnedPlace & { note: string; heading: number })[] = [
+  { id: 'ij-74f82954', note: '74f82954', at: [4.891164, 52.382693], heading: -113.2, source: "Westerdokskade under the IJ rail deck (\"what's this hanging in air?\")" },
+  { id: 'ij-8c1537f3', note: '8c1537f3', at: [4.891163, 52.382692], heading: -113.2, source: "Westerdokskade, the same pose (\"this looks like shit\")" },
+  { id: 'ij-fabf8259', note: 'fabf8259', at: [4.890450, 52.382381], heading: -138.9, source: "Westerdokskade under the deck (\"wall where it shouldn't be, can see through ceiling\")" },
+  { id: 'ij-15de4de9', note: '15de4de9', at: [4.899261, 52.380503], heading: -18.2, source: "De Ruijterkade by the IJ canopy ribs (\"are these floating in air?\")" },
+  { id: 'ij-40f97d57', note: '40f97d57', at: [4.888267, 52.383002], heading: 37.8, source: "Haarlemmer Houttuinen at the Buiten Oranjestraat passage (\"gap\")" },
+  { id: 'ij-37069307', note: '37069307', at: [4.888260, 52.383089], heading: -1.0, source: "Haarlemmer Houttuinen arches (\"why these empty block walls?\")" },
+];
+
+/**
+ * The seam-tears set (`--set=tears`, lane ground-tears-20261218): one rider pose each (`--rider-only`), before = `seamSkirts=0`.
+ * Vossiusstraat is the note's place, framed close on the lawn/pavement seams. Three are the worst tear spots of
+ * scripts/own-ground/measure-seam-tears.ts (seamTears.ts, 30 m buckets of the skirts-off slit area over the A10 ring cells,
+ * strictly inside the ring, 300 m apart: 28.8, 25.1 and 24.9 m2). Two are pavement/lawn boundary edges (a pavement-layer
+ * mesh edge whose two ends sit on lawn/park/garden vertices) picked inside the ring with mulberry32 seed 20261218.
+ */
+export const TEARS_PLACES: readonly PinnedPlace[] = [
+  { id: 't1-vossiusstraat-vondelpark', at: [4.87576, 52.35952], source: 'tears: note place (0497d907), lawn/pavement seams close', closeM: 7 },
+  { id: 't2-worst-noord-amsterdam', at: [4.89117, 52.40338], source: 'tears: worst #1 (28.8 m2, cell -1_3)' },
+  { id: 't3-worst-centrum-oost', at: [4.90439, 52.3659], source: 'tears: worst #2 (25.1 m2, cell 0_-1)' },
+  { id: 't4-worst-oostelijk-havengebied', at: [4.94856, 52.38926], source: 'tears: worst #3 (24.9 m2, cell 3_2)' },
+  { id: 't5-random-edge-a', at: [4.91834, 52.38685], source: 'tears: seeded pavement/lawn edge (seed 20261218, cell 1_1)' },
+  { id: 't6-random-edge-b', at: [4.89896, 52.4038], source: 'tears: seeded pavement/lawn edge (seed 20261218, cell -1_3)' },
+];
+
 function records(): Map<string, ReturnType<typeof runtimeOf>['records'][number]> {
   const rt = (JSON.parse(readFileSync('data/crossings/runtime.json', 'utf8')) as CrossingRuntimeFile).records;
   const covered = runtimeOf((JSON.parse(readFileSync('data/crossings/covered.json', 'utf8')) as CrossingFile).records).records;
@@ -83,7 +113,7 @@ const asPlace = (p: PinnedPlace, recs: ReturnType<typeof records>): Place => {
   const r = p.record ? recs.get(p.record) : undefined;
   if (p.record && !r) console.log(`  ${p.id}: record ${p.record} not found, posed from the ways`);
   const base = r ? recordPlace(r, p.source) : { id: p.id, at: p.at, source: p.source, geometry: { at: p.at } };
-  return { ...base, id: p.id, at: p.at, source: p.source, geometry: { ...base.geometry, at: p.at } };
+  return { ...base, id: p.id, at: p.at, source: p.source, ...(p.closeM ? { closeM: p.closeM } : {}), geometry: { ...base.geometry, at: p.at } };
 };
 
 const V2_MAX = 24;
@@ -104,7 +134,9 @@ export function v2Places(staging: string): PinnedPlace[] {
 export async function pinnedPlaces(set: string): Promise<Place[]> {
   const recs = records();
   if (set === 'places') return PLACES.map(p => asPlace(p, recs));
+  if (set === 'tears') return TEARS_PLACES.map(p => asPlace(p, recs));
   if (set === 'levels') return LEVEL_PLACES.map(p => asPlace(p, recs));
+  if (set === 'ij') return IJ_NOTE_PLACES.map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }));
   if (set === 'v2') return v2Places(process.env.GROUND_V2_STAGING ?? 'artifacts/ground-v2/staging').map(p => asPlace(p, recs));
-  throw new Error(`unknown set ${set} (decks, places, levels, v2)`);
+  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij)`);
 }

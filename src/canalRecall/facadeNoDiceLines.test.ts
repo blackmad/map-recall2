@@ -90,3 +90,57 @@ test('facade gardens are never dice; a stated one is still drawn', () => {
   assert.ok(!used([row()]).includes('geveltuin'));
   assert.ok(used([row({ registerForce: ['geveltuin'] })]).includes('geveltuin'));
 });
+
+// Named regression, feedback 8a237b91 / 3a27386d (David 2026-12-18, Hazenstraat 4.8803 52.3704, "why raised house?",
+// "lots of raised houses"): the dice 'plinth' (a 0.5 m dark band) ran the whole wall in front of the doors, so every
+// door's foot was hidden and the houses read as raised on a plinth. The band now stops at each door.
+test('the plinth band leaves the doors their feet (Hazenstraat, feedback 8a237b91)', async () => {
+  const { clearOfDoors } = await import('./facadeExtras.js');
+  const c = wall('NL.IMBAG.Pand.hazenstraat', 'front', 'c19', { layout: { bays: 6, bayWidthM: 2, groundM: 3.2, storeys: 3, storeyM: 3, doorBays: [1, 4] } });
+  const plinth = WALL_COMPONENTS.find(k => k.id === 'plinth')!;
+  const boxes: Array<[number, number]> = [];
+  plinth.build(c, { box: (_f: unknown, a0: number, a1: number) => { boxes.push([a0, a1]); } } as unknown as ExtraSink, 0);
+  assert.ok(boxes.length >= 3, `the band is split around both doors (${boxes.length} pieces)`);
+  const { doorSpans } = await import('./facadeOrnaments.js');
+  const doors = doorSpans(c);
+  assert.equal(doors.length, 2);
+  for (const d of doors) for (const [a0, a1] of boxes) assert.ok(a1 <= d.x - d.hw || a0 >= d.x + d.hw, `band ${a0.toFixed(2)}–${a1.toFixed(2)} covers the door at ${d.x.toFixed(2)}`);
+  assert.deepEqual(clearOfDoors({ ...c, layout: { ...c.layout, doorBays: [] } }, 0, 12), [[0, 12]]);
+  // A shopfront wall keeps no plinth band, like the other plinths.
+  const shop: Array<unknown> = [];
+  plinth.build({ ...c, shopfront: true } as ExtraContext, { box: () => { shop.push(1); } } as unknown as ExtraSink, 0);
+  assert.equal(shop.length, 0);
+});
+
+// Named regression, feedback 4f450835 (David 2026-12-18, Van Baerlestraat above Cecilia Beauty, pand 0363100012155335,
+// "texture fighting here"): iron balconies and dice flower boxes both sat on the first-floor sills and flickered
+// (scripts/feedback/extras-of.ts showed both on the street wall, slab z 3.86-4.08, box z 3.95-4.4).
+test('no flower boxes in the iron balconies (Van Baerlestraat, feedback 4f450835)', () => {
+  const row = (id: string, over: Partial<ExtraContext>) => wall(id, 'front', 'c19', { top: 13, layout: { bays: 3, bayWidthM: 2, groundM: 3.2, storeys: 3, storeyM: 3, doorBays: [1] }, ...over });
+  let rolled = 0;
+  for (let i = 0; i < 300; i++) {
+    const id = `NL.IMBAG.Pand.vanbaerle${i}`;
+    if (hash01(`${id}:front:flower-boxes`) < 0.25) rolled++;
+    const u = used([row(id, { registerForce: ['iron-balconies'] })]);
+    assert.ok(u.includes('iron-balconies'), id);
+    assert.ok(!u.includes('flower-boxes'), `${id}: flower boxes under the balconies`);
+  }
+  assert.ok(rolled > 20, `the sample would have drawn flower boxes (${rolled})`);
+  const stated = used([row('NL.IMBAG.Pand.vanbaerle0', { registerForce: ['iron-balconies', 'flower-boxes'] })]);
+  assert.ok(stated.includes('flower-boxes'), 'a stated flower box still draws');
+});
+
+// Named regression, feedback 9d56fb6a (David 2026-12-18, Haarlemmerdijk 37 above Mr Nata, pand 0363100012253818,
+// "balcony with no bottom?"): the 1905 shop house reads as postwar only from its grey wall prior, and the dice
+// 'gallery-walkway' hung 1.5 m access decks on all four walls (scripts/feedback/extras-of.ts, slab z 3.76).
+test('no access galleries on a shop building (Haarlemmerdijk, feedback 9d56fb6a)', () => {
+  let rolled = 0;
+  for (let i = 0; i < 300; i++) {
+    const id = `NL.IMBAG.Pand.haarlemmerdijk${i}`;
+    if (used([wall(id, 'front', 'postwar')]).includes('gallery-walkway')) rolled++;
+    assert.ok(!used([wall(id, 'front', 'postwar', { shopfront: true })]).includes('gallery-walkway'), `${id}: gallery over a shop`);
+    assert.ok(!used([wall(id, 'side', 'postwar', { shopPand: true })]).includes('gallery-walkway'), `${id}: gallery on a shop pand's quiet run`);
+  }
+  assert.ok(rolled > 10, `the sample would have drawn galleries without a shop (${rolled})`);
+  assert.ok(used([wall('NL.IMBAG.Pand.haarlemmerdijk0', 'front', 'postwar', { shopfront: true, registerForce: ['gallery-walkway'] })]).includes('gallery-walkway'), 'a stated gallery still draws');
+});

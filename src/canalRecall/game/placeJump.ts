@@ -8,10 +8,11 @@
 // left out (`namesAllowed`), so the palette cannot answer the ride's question.
 
 import {
-  buildPlaceIndex, namedLinePlaces, namesAllowed, placesFromSources, searchPlaces,
-  type ArtPointLike, type BoundaryRecord, type ClickPoiRowLike, type NamedLine, type PlaceIndex, type SearchPlace,
+  buildPlaceIndex, chainShopPlaces, namedLinePlaces, namesAllowed, placesFromSources, searchPlaces,
+  type ShopTemplateLike, type ArtPointLike, type BoundaryRecord, type ClickPoiRowLike, type NamedLine, type PlaceIndex, type SearchPlace,
 } from './placeSearch';
 import { withFileAliases, type SearchAliasFile } from './searchAliases';
+import { RETAIL_CHAINS } from '../retailChains';
 
 interface JumpGame {
   routePois?: Array<{ id: string; name?: string; lat: number; lng: number; landmarkId?: string; aliases?: string[] }>;
@@ -28,6 +29,8 @@ interface JumpGame {
   _jumpToPlace?: (place: SearchPlace) => Promise<void> | void;
   _placeJumpOpen?: boolean;
   input?: { keys: Record<string, boolean>; justPressed: Record<string, boolean> };
+  /** The rider in world px (game-route.js PlayerCar): the nearest of a chain's shops is listed first. */
+  player?: { x: number; y: number } | null;
 }
 
 const STYLE = `
@@ -64,6 +67,9 @@ let aliasLoading: Promise<void> | null = null;
 let water: SearchPlace[] | null = null;
 let waterLoading: Promise<void> | null = null;
 let streets: { from: unknown; places: SearchPlace[] } | null = null;
+/** Chain shops from shop-templates.json (the game fetches it for the fronts, so this is a cache hit); null until loaded. */
+let shops: SearchPlace[] | null = null;
+let shopsLoading: Promise<void> | null = null;
 
 /** World px per metre (constants.js PIXELS_PER_METER, roadProjection.ts). */
 const PPM = 3;
@@ -97,6 +103,26 @@ function loadWater(g: JumpGame): Promise<void> {
   return waterLoading;
 }
 
+function loadShops(g: JumpGame): Promise<void> {
+  if (shops || shopsLoading) return shopsLoading ?? Promise.resolve();
+  const path = g._activeCity?.().extractPath;
+  if (!path) return Promise.resolve();
+  shopsLoading = fetch(new URL(`${path}/shop-templates.json`, location.href))
+    .then(r => (r.ok ? r.json() : null))
+    .then((x: ShopTemplateLike | null) => { shops = x?.buildings ? chainShopPlaces(x, key => RETAIL_CHAINS[key]?.name) : []; })
+    .catch(() => { shops = []; })
+    .finally(() => { shopsLoading = null; });
+  return shopsLoading;
+}
+
+/** The rider in lat/lng (osm-loader.js projection inverted, as `streetPlaces`). */
+function riderLatLng(g: JumpGame): { lat: number; lng: number } | null {
+  const l = g.osmLoader, p = g.player;
+  if (!l || !p || !Number.isFinite(p.x) || !Number.isFinite(p.y) || !Number.isFinite(l._lastCenterLat) || !Number.isFinite(l._lastCenterLng)) return null;
+  const lat0 = l._lastCenterLat!, lng0 = l._lastCenterLng!;
+  return { lat: lat0 - (p.y - (l._lastOffsetY ?? 0)) / (111_320 * PPM), lng: lng0 + (p.x - (l._lastOffsetX ?? 0)) / (111_320 * Math.cos(lat0 * Math.PI / 180) * PPM) };
+}
+
 function loadAliases(g: JumpGame): Promise<void> {
   if (aliasFile || aliasLoading) return aliasLoading ?? Promise.resolve();
   const path = g._activeCity?.().extractPath;
@@ -128,9 +154,9 @@ function currentIndex(g: JumpGame): PlaceIndex {
   const names = namesAllowed(g);
   const streetList = names ? streetPlaces(g) : [];
   const waterList = names ? water ?? [] : [];
-  const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}:${art.length}:${streetList.length}:${waterList.length}`;
+  const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}:${art.length}:${streetList.length}:${waterList.length}:${shops?.length ?? -1}`;
   if (!index || key !== indexKey) {
-    index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [], art, streets: streetList, water: waterList }));
+    index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [], art, streets: streetList, water: waterList, shops: shops ?? [] }));
     indexKey = key;
   }
   return index;
@@ -172,7 +198,7 @@ function mark() {
 function update() {
   const g = game();
   if (!g) return;
-  results = searchPlaces(currentIndex(g), input.value, 8);
+  results = searchPlaces(currentIndex(g), input.value, 8, riderLatLng(g));
   selected = 0;
   render();
 }
@@ -240,6 +266,7 @@ export function openPlaceJump() {
   input.focus();
   void loadBoundaries(g).then(() => { if (dialog?.open && input.value) update(); });
   void loadAliases(g).then(() => { if (dialog?.open && input.value) update(); });
+  void loadShops(g).then(() => { if (dialog?.open && input.value) update(); });
   if (namesAllowed(g)) void loadWater(g).then(() => { if (dialog?.open && input.value) update(); });
 }
 

@@ -1,0 +1,23 @@
+{
+ "pair": "ij-fabf8259",
+ "sheet": "artifacts/ground-sheet/ij-blind",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "pane 1 has a solid brown wall across the passage where the photo shows open columns, plus a floating brown slab; pane 2 shows open columns",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "78e32f058a1c48e6da00962b724e388cc9c2fdd5",
+   "after": "22a8589947d29d097209b890b6009ad1635e1668"
+  },
+  {
+   "row": "desktop-air",
+   "before": "4b3afc36f8a69f3677c49c0c4e139173f38776dd",
+   "after": "16ef79f1e4159666dc0d3ef93487511ef666d717"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/ij-answer.txt"
+}

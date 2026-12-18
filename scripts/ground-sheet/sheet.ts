@@ -6,11 +6,16 @@
 //   … --set=places   (the pinned places, scripts/ground-sheet/places.ts)        … --set=levels (the level model's places)        … --set=v2 (the baked ground v2 cells' places)
 //   --after-url=http://127.0.0.1:4400     the after from another checkout's dev server (with --after flags or none)
 //   --before=<flags>                      the before's flags (default none: the default drawing)
+//   --before-bundles=<dir>                the before page loads /canal-drive/js/*.bundle.js from dir where it has one (e.g. main's
+//                                         committed bundles, `git show main:<bundle>`): before = main, after = this checkout
+//   --before-files=<dir>                  the before page loads any /canal-drive/ file named in dir from there (main's model GLB and manifest)
+//   --set=ij                              David's IJ viaduct notes of 2026-12-18 at their own poses (places.ts IJ_NOTE_PLACES)
 //   --base=http://127.0.0.1:5298          this checkout's dev server (the before; the after too unless --after-url)
 //   --only=id,id  --since=<old runtime.json>  (decks: only records new or changed since that file)  --everywhere (not only the A10 ring)
 //   --serve=/data/extracts/amsterdam/ground-v2/=<dir>   serve staged files to both pages (never copied into public/)
 //   --stage=shoot|sheets (default both)  --resume (keep frames already shot)  --seed=<s> (default: the out folder)
 //   --one-rider (one rider pose per place, under the deck else on it, and the aerial)
+//   --rider-only (desktop: the rider pose only, no aerial row)    --set=tears (the seam-tears places; before=seamSkirts=0)
 //   --raw=<dir> (default <out>-raw: the named frames the reviewer must not see)  --devices=desktop,phone  --jobs=2 (desktop pages per side)
 //
 // Writes <out>/<nn>.jpg, <out>/key.json (n → which panel is the after, and the frame hashes) and <out>/manifest.json
@@ -18,10 +23,10 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { OrthoTiles } from '../own-ground/ortho.ts';
-import { posesFor } from './poses.ts';
+import { posesFor, type Poses } from './poses.ts';
 import { deckPlaces, type Place } from './sets.ts';
 import { composeSheet, readJson, type Key, type Manifest } from './compose.ts';
-import { shootAll, type Device, type Side } from './shoot.ts';
+import { DEVICE_POSES, shootAll, type Device, type Side } from './shoot.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const has = (n: string) => process.argv.includes(`--${n}`);
@@ -39,20 +44,28 @@ export async function main(): Promise<void> {
   const set = arg('set') ?? 'decks', out = arg('out') ?? (set === 'decks' ? 'artifacts/viaducts/blind' : `artifacts/ground-sheet/${set}/blind`);
   const raw = arg('raw') ?? `${out}-raw`, seed = arg('seed') ?? out, base = arg('base') ?? 'http://127.0.0.1:5298';
   const beforeQuery = arg('before') ?? '', afterQuery = arg('after') ?? '', afterBase = arg('after-url') ?? base;
-  if (afterQuery === beforeQuery && afterBase === base) throw new Error('--after=<flags> or --after-url=<dev server>: the after must differ from the before');
+  if (afterQuery === beforeQuery && afterBase === base && !arg('before-bundles') && !arg('before-files')) throw new Error('--after=<flags> or --after-url=<dev server>: the after must differ from the before');
   const stage = arg('stage');
   const { places, skipped } = await placesFor(set);
   for (const s of skipped) console.log(`skip ${s.id}: ${s.why}`);
   // `--one-rider`: one rider pose per place (under the deck, else on it) and the aerial.
   const oneRider = (q: ReturnType<typeof posesFor>) => (has('one-rider') && q.under ? { under: q.under, air: q.air } : q);
-  const posed = places.map(p => ({ ...p, poses: oneRider(posesFor(p.geometry)) }));
+  if (has('rider-only')) DEVICE_POSES.desktop = ['under'];
+  // `closeM`: stand that far from the place along the approach heading instead of STAND_M.
+  const close = (p: Place, q: Poses): Poses => {
+    if (!p.closeM || !q.under) return q;
+    const t = (q.under.heading * Math.PI) / 180, m = p.closeM;
+    return { ...q, under: { ...q.under, at: [+(p.at[0] - (m * Math.sin(t)) / (111320 * Math.cos((p.at[1] * Math.PI) / 180))).toFixed(7), +(p.at[1] - (m * Math.cos(t)) / 110540).toFixed(7)], via: `${q.under.via}, ${m} m from the place` } };
+  };
+  const posed = places.map(p => ({ ...p, poses: p.rider ? { under: p.rider, air: posesFor(p.geometry).air } : oneRider(close(p, posesFor(p.geometry))) }));
   console.log(`${posed.length} places (${set}); after = ${afterBase === base ? '' : `${afterBase} `}${afterQuery || '(no flags)'}`);
   const manifest = readJson<Manifest>(join(out, 'manifest.json'), {}), key = readJson<Key>(join(out, 'key.json'), {});
   const numberOf = new Map(Object.entries(manifest).map(([n, m]) => [m.id, Number(n)]));
   let next = Math.max(0, ...numberOf.values()) + 1;
   for (const p of posed) if (!numberOf.has(p.id)) numberOf.set(p.id, next++);
   if (stage !== 'sheets') {
-    const sides: Side[] = [{ name: 'before', base, query: beforeQuery }, { name: 'after', base: afterBase, query: afterQuery }];
+    const beforeBundles = arg('before-bundles'), beforeFiles = arg('before-files');
+    const sides: Side[] = [{ name: 'before', base, query: beforeQuery, ...(beforeBundles ? { bundles: beforeBundles } : {}), ...(beforeFiles ? { files: beforeFiles } : {}) }, { name: 'after', base: afterBase, query: afterQuery }];
     const serve = process.argv.filter(a => a.startsWith('--serve=')).map(a => { const [prefix, dir] = a.slice(8).split('='); return { prefix, dir }; });
     const devices = (arg('devices')?.split(',') ?? ['desktop', 'phone']) as Device[];
     const frames = await shootAll(sides, posed, { raw, serve, resume: has('resume'), log: s => console.log(`  ${s}`) }, devices, Number(arg('jobs') ?? 2));

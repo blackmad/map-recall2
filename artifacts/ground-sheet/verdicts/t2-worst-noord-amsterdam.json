@@ -1,0 +1,18 @@
+{
+ "pair": "t2-worst-noord-amsterdam",
+ "sheet": "artifacts/ground-sheet/tears-blind",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "pane 1 has a faint white streak or slit in the lawn near the paved path junction",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "781a6fe6aaed89b108ab6fc379e386ddf7d1a723",
+   "after": "038e9a8f039a31ab4586f53fc2581d32844f0075"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/tears-answer-1.txt"
+}

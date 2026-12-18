@@ -219,7 +219,8 @@ function mergeShort(runs: Section[]): Section[] {
 
 // ------------------------------------------------------------------ crossings
 
-export type CrossingSource = 'osm' | 'bgt' | 'osm+bgt';
+/** `untagged`: two ways crossing in plan at the same rank with no shared node and no BGT stack (plan section 13). */
+export type CrossingSource = 'osm' | 'bgt' | 'osm+bgt' | 'untagged';
 
 export interface Crossing {
   a: number;
@@ -234,6 +235,8 @@ export interface Crossing {
   rule?: StackRule | null;
   /** Acute angle between the ways, degrees. */
   angleDeg: number;
+  /** An unexplained untagged pair: why no test decided it (the audit's exception list groups by it). */
+  why?: 'no ground' | 'approaches 1–2.5 m apart' | 'DSM matches neither';
 }
 
 /** How far along each way (metres, both sides of the crossing) the BGT stack rule looks for which way is up. */
@@ -398,7 +401,7 @@ export function judgeCrossing(A: LevelWay, B: LevelWay, la: number, lb: number, 
     const [upper, lower] = la > lb ? [A.id, B.id] : [B.id, A.id];
     return { a: A.id, b: B.id, at: x, upper, lower, source: stack ? 'osm+bgt' : 'osm', angleDeg: 0 };
   }
-  if (!stack) return null;
+  if (!stack) return judgeUntagged(A, B, x, signsAt, probes);
   // 0. Same level: two bridge members on one raised surface, or running together at the same approach height, are one
   // deck (a slip beside its carriageway, a split way), not a crossing.
   if (bridgeTagged(A.tags) && bridgeTagged(B.tags)) {
@@ -437,6 +440,41 @@ export function judgeCrossing(A: LevelWay, B: LevelWay, la: number, lb: number, 
     }
   }
   return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'bgt', angleDeg: 0, rule: null };
+}
+
+/**
+ * Plan section 13: a same-rank pair crossing in plan with no shared node and no BGT stack is never silently flat. The
+ * tests, first that decides wins: BGT raised (one way's line runs on a raised surface either side, the other on
+ * ground), approach (APPROACH_DIFF_M), DSM (DSM_MATCH_M), same level (approaches within SAME_LEVEL_DZ_M: an at-grade
+ * pair the map did not join); else the exception list (rule null).
+ */
+function judgeUntagged(A: LevelWay, B: LevelWay, x: Vec2, signsAt: (p: Vec2) => ReadonlySet<Sign>, probes: StackProbes): Crossing {
+  const order = (aUp: boolean, rule: Exclude<StackRule, 'same-level'>): Crossing => ({ a: A.id, b: B.id, at: x, upper: aUp ? A.id : B.id, lower: aUp ? B.id : A.id, source: 'untagged', angleDeg: 0, rule });
+  const ea = wayEvidence(A.points, x, signsAt), eb = wayEvidence(B.points, x, signsAt);
+  if (ea !== null && eb !== null && Math.abs(ea - eb) >= 0.5) return order(ea > eb, 'bgt-stack');
+  if (probes.groundAt) {
+    // A short way (a crossing stub, a tram track's piece) reaches no 20–40 m approach: its ground 3–10 m either side.
+    // Still nothing (a stub under 3 m, or the DTM's void under a roof or over water there): the way's own ends within 40 m.
+    const near = (pts: readonly Vec2[]) => {
+      const z: number[] = [], add = (p: Vec2 | null | undefined) => { if (p) { const v = probes.groundAt!(p); if (v === v) z.push(v); } };
+      for (const d of [3, 5, 7, 10]) for (const sd of [-1, 1]) add(alongFrom(pts, x, sd * d));
+      if (!z.length) for (const e of [pts[0], pts[pts.length - 1]]) if (Math.hypot(e[0] - x[0], e[1] - x[1]) <= 40) add(e);
+      z.sort((m, n) => m - n); return z.length ? z[z.length >> 1] : NaN;
+    };
+    let za = approachHeight(A.points, x, probes.groundAt), zb = approachHeight(B.points, x, probes.groundAt);
+    if (!(za === za)) za = near(A.points);
+    if (!(zb === zb)) zb = near(B.points);
+    if (za === za && zb === zb) {
+      if (Math.abs(za - zb) >= APPROACH_DIFF_M) return order(za > zb, 'approach');
+      if (probes.dsmAt) {
+        const d = probes.dsmAt(x);
+        if (d === d) { const ma = Math.abs(d - za) <= DSM_MATCH_M, mb = Math.abs(d - zb) <= DSM_MATCH_M; if (ma !== mb && Math.abs(za - zb) > DSM_MATCH_M) return order(ma, 'dsm'); }
+      }
+      if (Math.abs(za - zb) <= SAME_LEVEL_DZ_M) return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: 'same-level' };
+      return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: null, why: Math.abs(za - zb) > DSM_MATCH_M && probes.dsmAt && probes.dsmAt(x) === probes.dsmAt(x) ? 'DSM matches neither' : 'approaches 1–2.5 m apart' };
+    }
+  }
+  return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: null, why: 'no ground' };
 }
 
 // ------------------------------------------------------------------ structure kind
