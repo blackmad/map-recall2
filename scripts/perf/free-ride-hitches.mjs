@@ -107,6 +107,9 @@ ROUTES.ride5 = [[52.37476, 4.91202], [52.37218, 4.91070], [52.37194, 4.90989], [
   [52.36732, 4.90936], [52.36640, 4.91211], [52.36515, 4.91537], [52.36386, 4.91860], [52.36182, 4.91780], [52.36131, 4.91434], [52.36041, 4.91084],
   [52.35955, 4.90736], [52.35790, 4.88944], [52.35601, 4.89054], [52.34609, 4.86813], [52.34662, 4.86585], [52.34775, 4.86259], [52.34861, 4.85499],
   [52.35042, 4.85465], [52.35085, 4.85133], [52.35875, 4.84136], [52.35975, 4.83887]];
+// vondel (lane ground-tears-20261218): Vossiusstraat by the Vondelpark through the Museumkwartier and back west, four
+// ground cells, for the seam-skirts A/B (`--qs seamSkirts=0`).
+ROUTES.vondel = [[52.35952, 4.87576], [52.35800, 4.87900], [52.36150, 4.88350], [52.36300, 4.87700], [52.36000, 4.86800]];
 const routeName = optR('route', 'ride5', 'pijp-kinker'), WAYPOINTS = ROUTES[routeName];
 if (!WAYPOINTS) { console.error(`unknown route ${routeName}`); process.exit(2); }
 const qsExtra = opt('qs', '');
