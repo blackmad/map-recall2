@@ -3,12 +3,60 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "No more green boxes by front doors",
+      "text": "The flat green blocks with pink tops that stood beside some front doors (meant as little facade gardens) are gone unless a house's description says it has one; they read as placeholder bins next to the buildings.",
+      "images": []
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Search finds places by their full names",
+      "text": "Cmd-K now also finds a landmark by its other names: the alternative and official names in OpenStreetMap, its Wikipedia name and its building's name. The LJG synagogue on the Zuidelijke Wandelweg turns up for \"Liberaal Joodse Gemeente\", \"LJG Synagogue\" and \"reform synagogue\", not only \"LJG\".",
+      "images": []
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Fewer mystery furniture shops",
+      "text": "Shops whose trade the map did not know all drew the same furniture showroom, 940 of them. Every one of them now shows its real trade, from business listings matched by house number or distance, and for the last 51 read from the shop's name: 111 clothing boutiques, 116 hair and beauty salons, 58 restaurants, 51 offices, 31 hardware stores, tailors, florists, cafés, copy shops and more. A shop the map still knows nothing about shows a plain neighbourhood shop with mixed goods instead of a sofa. Turkish bakeries now stack simit, the sesame bread rings, in their windows, and the sports shop window is full of kit: a rail of club shirts, two mannequins in running gear and a bench of trainers.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-generic-shops-before.jpg",
+          "alt": "Before: the unknown shop as a furniture showroom, a Turkish bakery with plain loaves, a sparse sports shop",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.06,
+              0.3,
+              0.88,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-generic-shops-after.jpg",
+          "alt": "After: a plain mixed-goods shop, simit in the Turkish bakery window, a sports shop with shirts and mannequins",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "No more little tears in the ground",
       "text": "Where a sidewalk or a patch of lawn met its neighbour at a slightly different height, a thin pale slit opened along the seam and you could see through the ground. Every such seam now closes with a short side face, so the grass along the Vondelpark and the pavement edges read as one surface. The ground takes about half a second longer to build per nearby area, in the background worker. Add ?seamSkirts=0 to the address to see the old ground.",
-      "where": [4.87576, 52.35952],
+      "where": [
+        4.87576,
+        52.35952
+      ],
       "images": [
-        { "src": "whats-new/2026-12-18-ground-seam-tears-close-before.jpg", "alt": "Close to the ground in a garden by the Vossiusstraat before: a pale slit runs along the seam between two grass pieces, with thin white lines across the grass behind", "caption": "Before" },
-        { "src": "whats-new/2026-12-18-ground-seam-tears-close-after.jpg", "alt": "The same view after: the seam closed by a short grass side, the white lines gone", "caption": "After" }
+        {
+          "src": "whats-new/2026-12-18-ground-seam-tears-close-before.jpg",
+          "alt": "Close to the ground in a garden by the Vossiusstraat before: a pale slit runs along the seam between two grass pieces, with thin white lines across the grass behind",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-ground-seam-tears-close-after.jpg",
+          "alt": "The same view after: the seam closed by a short grass side, the white lines gone",
+          "caption": "After"
+        }
       ]
     },
     {

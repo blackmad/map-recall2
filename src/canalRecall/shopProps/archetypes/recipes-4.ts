@@ -31,7 +31,39 @@ export function interiorPart4(c: InteriorCtx): boolean {
     for (let i = 0; i < 4; i++) {
       const pl = box(0.16, 0.58, 0.04, hw * 0.2 + i * 0.18, z0 + 0.68, -0.44, woods[i]); pl.rotation.x = -0.22;
     }
-  } else if (tpl === 'furnishing' || tpl === 'homeShop' || tpl === 'leenBakker' || tpl === 'variety' || tpl === 'hema' || tpl === 'action' || tpl === 'famGoods') {
+  } else if (tpl === 'famGoods') {
+    // Lane generic-refine-20261218 (David 12-18: "we probably don't have 940 furniture stores in AMS"): the goods front a
+    // shop unit takes when no source names its trade. It no longer borrows the furniture showroom (sofa, rug, WONEN
+    // blade); it is a plain neighbourhood shop that says no trade: white wall shelving of mixed boxed goods, jars and
+    // folded stock, a low display table of small things, a till at one side.
+    addPendants([-hw * 0.5, hw * 0.5], 0xfff0d0, 0xffd898, 0x2a2826);
+    const shelf = M([0xf2efe8, 0xe8e2d6, 0x2e2c2a, 0xdcd6ca][vi]), table = M([0x9c7c58, 0x6e4e34, 0xc8b08c, 0x4a4440][vi]);
+    const goods = [M(0x2e5a7c), M(0xc85a3a), M(0xe2c06a), M(0x4e7a5a), M(0xece6da), M(0x8a5a7a), M(0x3a3a3e)];
+    const back = -1.56, bw = hw * 1.84;
+    for (const px of [-bw / 2, 0, bw / 2]) box(0.04, 1.6, 0.3, px, z0 + 0.8, back, shelf);
+    for (let r = 0; r < 4; r++) {
+      const sy = z0 + 0.24 + r * 0.38;
+      box(bw, 0.03, 0.3, 0, sy, back, shelf);
+      for (let i = 0, x = -bw / 2 + 0.1; x < bw / 2 - 0.08; i++) {
+        const k = (i * 5 + r * 3 + vi) % 9, col = goods[(i * 3 + r + vi) % goods.length];
+        if (k < 4) { const h = 0.12 + (k % 3) * 0.05; box(0.14, h, 0.16, x, sy + 0.015 + h / 2, back + 0.02, col); x += 0.18; }
+        else if (k < 7) { cyl(0.045, 0.045, 0.14, x, sy + 0.085, back + 0.02, col, 8); x += 0.11; }
+        else { for (let f = 0; f < 3; f++) box(0.2, 0.035, 0.18, x + 0.04, sy + 0.035 + f * 0.036, back + 0.02, goods[(i + f + r) % goods.length]); x += 0.26; }
+        x += ((i * 13 + r * 7) % 4) * 0.012;
+      }
+    }
+    // The display table in the window: a few boxes, a stack, a bowl and a small lamp.
+    box(hw * 0.9, 0.05, 0.5, -hw * 0.3, z0 + 0.6, -0.66, table);
+    for (const lx of [-hw * 0.7, hw * 0.1]) box(0.05, 0.58, 0.44, lx, z0 + 0.29, -0.66, table);
+    box(0.2, 0.16, 0.16, -hw * 0.58, z0 + 0.71, -0.66, goods[vi % goods.length]);
+    box(0.14, 0.24, 0.12, -hw * 0.4, z0 + 0.75, -0.7, goods[(vi + 2) % goods.length]);
+    for (let f = 0; f < 4; f++) box(0.24, 0.03, 0.2, -hw * 0.16, z0 + 0.64 + f * 0.032, -0.64, goods[(vi + f + 3) % goods.length]);
+    cyl(0.12, 0.07, 0.08, hw * 0.02, z0 + 0.67, -0.62, goods[4], 12);
+    // The till on a narrow counter at the side, a plant by the door.
+    box(0.6, 0.86, 0.46, hw * 0.62, z0 + 0.43, -1.0, shelf);
+    box(0.22, 0.16, 0.18, hw * 0.6, z0 + 0.94, -1.02, M(0x2a2a2c));
+    addPlant(hw * 0.74, z0, -0.5, 0.9);
+  } else if (tpl === 'furnishing' || tpl === 'homeShop' || tpl === 'leenBakker' || tpl === 'variety' || tpl === 'hema' || tpl === 'action') {
     // CURATED DUTCH DESIGN / FURNISHING SHOWROOM (4 distinct generative showroom vignettes for generic stores!)
     const fLayout = tpl === 'leenBakker' ? 0 : vi;
     addPendants([-hw * 0.45, hw * 0.45], 0xffe4b0, 0xffc468, 0xd8b468);

@@ -50,6 +50,44 @@ hot/cold viz to know if I'm going the right way?", and a ride whose tag said FRE
 - **Saved Free Ride**: `_applyPrefsToRuntime` copied `routePattern: 'free'` into the order's launch, so
   `_syncFreeRide` dropped the route and door. During a round a saved 'free' runs as 'surprise'. Pinned in
   tests/e2e/delivery-round.spec.ts (it opens `?ride=free` first).
+## Cmd-K aliases: the LJG synagogue (2026-12-18)
+
+- David could not find the Liberaal Joodse Gemeente synagogue in Cmd-K: the extract names it only "LJG". Landmarks now carry
+  search aliases (routeDestinationPool `searchAliases`): the Wikipedia title without its language prefix, the model's name, and
+  researched `aliases` in manual-poi-data.json (LJG: Liberal Jewish Congregation, Reform Jewish congregation, Reform synagogue).
+  Then (David: "is there a consistent alias source we can use?") the generated public/data/extracts/amsterdam/search-aliases.json:
+  OSM name, alt_name, official_name, short_name, old_name, name:en, name:nl of every OSM object with the landmark's Wikidata
+  id, plus Wikidata nl/en labels and aliases (`npm run build:search-aliases`; wikidata.org is blocked in the cloud
+  container, so the first file has the OSM half only: 139 of 374 landmarks). Cmd-K loads it when it first opens. Hand
+  aliases stay for gaps. Pinned in placeSearchCity.test.ts. Note: check:bundles-fresh does not cover the esbuild-ride-bundle.mjs scripts
+  (route-selection, game-landmarks, game-presentation); rebuild those by hand.
+## The generic goods front broken down (2026-12-18)
+
+David (12-18): "we probably don't have 940 furniture stores in AMS". famGoods, drawn as a furniture showroom, stood on
+940 rows: 741 BAG winkel units with no OSM business (`shopSpan.ts fillTemplate`) and 199 OSM shops whose tag no
+template claimed (shop=trade, kiosk, fabric, growshop ...). `src/canalRecall/shopGenericRefine.ts` maps an Overture
+Places category to OSM-style tags (so `routeTags` stays the one rule table) and gives the OSM long tail existing
+templates; `scripts/retail-ground/build-generic-refine.ts` adds to the extract's `refine` map only for rows drawing
+famGoods (staged receipts: `data/retail-ground/generic-refine.json`). Fill rows take the Overture place within 8 m whose
+nearest row is that row (confidence >= 0.5, not closed), skipping unmapped kinds (bridges, tours), then Foursquare the
+same way; offices map to the office front. 665 rows refined (456 Overture, 88 Foursquare, 97 OSM tags, 24 by name);
+the gallery's famGoods count 940 -> 282. Then (David 12-18, yes to both) a listing is first matched by house number to
+one of the pand's BAG addresses (bag-units.json; a street-level trade before an office), 460 rows that way: 733 refined,
+gallery 940 -> 215. Fill rows on a pand whose BAG units are all housing are dropped (plain wall): 0 today, because
+bag-units lists housing only on the 15 census streets and the fill came from BAG winkel space. The 207 left are listed
+with reasons in project files generic-shops/unknown-shops-20261218.csv: 74 listing nearer a neighbour, 51 listing
+8-25 m off, 43 nearest listing no trade, 39 sign names from old sources with no OSM business.
+Then (David 12-18: "we do know the categories ... bulk infer any missing"): radius 15 m; a listing nearer a neighbour is
+skipped only when that neighbour already draws the same trade or is itself unknown; listings filed only as "shopping"
+or Foursquare's boutique / misc store take their trade from the name (Staples -> copy shop, Tegelcentrum -> homeware);
+more Overture kinds mapped; the last 51 read by hand (`INFERRED_TRADES`, each with what it was read from). famGoods rows
+940 -> 0 (12 left in the gallery count are rows now drawn as chain fronts: apotheek, AH pick-up, Etos, Bruna ...,
+which the gallery files under their published template). The remaining unknowns get their own plain mixed-goods room (no sofa, no
+WONEN blade) and are labelled "Shop, trade unknown" in the gallery. Not done: no sign names from Overture (the fill
+rows still letter nothing; the names are stale often enough to want a second source), and world cells were not
+recompiled (a stamped feature only re-reads `refine` where a trade or full name exists, as with earlier refine rounds).
+Turkish bakeries draw simit (rings on shelves and pegs, börek on the counter); the sports room got a shirt rail,
+two mannequins, a trainer bench and a poster.
 
 ## No flat storefronts, round 2: raised sills, 24 more models, PC Hooftstraat (2026-12-18)
 

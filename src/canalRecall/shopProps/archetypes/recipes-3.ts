@@ -99,19 +99,38 @@ export function interiorPart3(c: InteriorCtx): boolean {
     const cw = isCenterDoor ? hw * 0.78 : hw * 1.48;
     const cx = isCenterDoor ? -hw * 0.52 : -hw * 0.14;
     const cz = -0.62;
-    addBoard(hw * 0.86, 0.42, -hw * 0.42, z0 + 1.48, -1.7, 'VERS ZUURDESEM', [['DESEMBROOD', '€4.50'], ['CROISSANT', '€2.40']], '#2a221c', '#f4ead8', '#c87c32');
+    const turkish = tpl === 'turkishBakery';
+    // Lane generic-refine-20261218 (David 12-18: "turkish bakery should have simit"): a fırın's window is stacked with
+    // simit, the sesame-crusted bread rings, hung on pegs and piled on trays, with börek on the counter.
+    const sesame = new THREE.MeshStandardMaterial({ color: 0xd89a48, map: breadTex, roughness: 0.82, metalness: 0.02 });
+    const ring = (x: number, y: number, z: number, flat: boolean, rot = 0) => {
+      const m = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.034, 4, 10), sesame);
+      m.position.set(x, y, z); if (flat) m.rotation.x = Math.PI / 2; else m.rotation.set(0.18, rot, 0); g.add(m); return m;
+    };
+    if (turkish) addBoard(hw * 0.86, 0.42, -hw * 0.42, z0 + 1.48, -1.7, 'TAZE SİMİT', [['SİMİT', '€1.50'], ['BÖREK', '€3.00']], '#7a1c1c', '#f6ead6', '#e8b448');
+    else addBoard(hw * 0.86, 0.42, -hw * 0.42, z0 + 1.48, -1.7, 'VERS ZUURDESEM', [['DESEMBROOD', '€4.50'], ['CROISSANT', '€2.40']], '#2a221c', '#f4ead8', '#c87c32');
     for (let r = 0; r < 3; r++) {
       const sy = z0 + 0.32 + r * 0.38;
       box(hw * 1.88, 0.04, 0.38, 0, sy, -1.52, wood);
-      for (let i = 0, x = -hw * 0.78; x <= hw * 0.78; x += 0.32, i++) {
+      for (let i = 0, x = -hw * 0.78; x <= hw * 0.78; x += turkish ? 0.27 : 0.32, i++) {
+        if (turkish && (r > 0 || i % 2 === 0)) { ring(x, sy + 0.14, -1.46, false, 0.08 * ((i % 3) - 1)); continue; }
         const loaf = sph(0.12, x, sy + 0.08, -1.48, crust[(i + r) % crust.length]); loaf.scale.set(1.25, 0.62, 0.8);
       }
+    }
+    // Simit hung on wooden pegs in the window, the way the fırın shows them to the street.
+    if (turkish) for (const px of [-hw * 0.62, hw * 0.62]) {
+      cyl(0.018, 0.018, 0.8, px, z0 + 1.24, -0.36, wood, 6).rotation.z = Math.PI / 2;
+      for (let k = -1.5; k <= 1.5; k++) ring(px + k * 0.2, z0 + 1.1, -0.36, false, 0.1 * k);
     }
     box(cw, 0.58, 0.58, cx, z0 + 0.29, cz, M(0x6e4a2c));
     box(cw + 0.04, 0.05, 0.62, cx, z0 + 0.6, cz, M(0xeae0cc));
     const glassCase = new THREE.Mesh(new THREE.BoxGeometry(cw * 0.86, 0.42, 0.5), new THREE.MeshStandardMaterial({ color: 0xd8ecf6, transparent: true, opacity: 0.28, roughness: 0.12, metalness: 0.16 }));
     glassCase.position.set(cx, z0 + 0.82, cz); g.add(glassCase);
-    for (let i = 0, x = cx - cw * 0.36; x <= cx + cw * 0.36; x += 0.24, i++) cyl(0.1, 0.1, 0.12, x, z0 + 0.68, cz + 0.02, pastry[i % pastry.length]);
+    for (let i = 0, x = cx - cw * 0.36; x <= cx + cw * 0.36; x += 0.24, i++) {
+      if (turkish && i % 3 === 0) ring(x, z0 + 0.65, cz + 0.02, true);
+      else if (turkish) box(0.18, 0.06, 0.12, x, z0 + 0.65, cz + 0.02, crust[2]); // börek
+      else cyl(0.1, 0.1, 0.12, x, z0 + 0.68, cz + 0.02, pastry[i % pastry.length]);
+    }
     cyl(0.2, 0.16, 0.44, hw * 0.68, z0 + 0.22, -0.62, M(0xa67c44), 10);
     for (const ba of [-0.22, 0.04, 0.24]) {
       const bag = cyl(0.04, 0.038, 0.62, hw * 0.68 + ba * 0.3, z0 + 0.54, -0.62, M(0xd2923c), 8);
