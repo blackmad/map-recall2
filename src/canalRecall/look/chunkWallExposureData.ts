@@ -128,7 +128,6 @@ export const CHUNK_WALL_EXPOSURE_DATA: Readonly<Record<string, {readonly white: 
   'face-helmers-2-10': {white: [200, 204, 202], stripOverDrawn: 1.383},
   'face-schuyt-7-15': {white: [224, 226, 226], stripOverDrawn: 1.007},
   'face-marnix-c': {white: [184, 185, 174], stripOverDrawn: 1.038},
-  'face-evertsen-94-142': {white: [173, 171, 147], stripOverDrawn: 1.001},
   'face-evertsen-139-143': {white: [172, 173, 153], stripOverDrawn: 0.998},
   'face-evertsen-146-150': {white: [170, 174, 155], stripOverDrawn: 1},
   'face-evertsen-152-160': {white: [170, 174, 163], stripOverDrawn: 2.099},
@@ -260,4 +259,5 @@ export const CHUNK_WALL_EXPOSURE_DATA: Readonly<Record<string, {readonly white: 
   'face-hooft-30-78': {white: [189, 190, 177], stripOverDrawn: 1.28},
   'face-hooft-67-99': {white: [196, 194, 174], stripOverDrawn: 1.426},
   'face-hooft-80-112': {white: [190, 192, 184], stripOverDrawn: 1.573},
+  'face-evertsen-94-142': {white: [173, 171, 147], stripOverDrawn: 1.001},
 };

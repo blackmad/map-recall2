@@ -89590,7 +89590,7 @@
           4.87015755,
           52.36639922
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -4.7683716530855236e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -134666,7 +134666,7 @@
           4.89223879,
           52.38382393
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -4.7683716530855236e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -253379,19 +253379,19 @@
         "depthMetres": 31.721993446350098,
         "depthCoverage": 0.7832590974407432
       },
-      "triangles": 6435,
-      "bytes": 103628,
+      "triangles": 6411,
+      "bytes": 103308,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f5c0e6d86f5720ca",
+        "sourceHash": "8b8443a859b09c85",
         "buildVersion": 2,
-        "bytes": 47072,
+        "bytes": 47060,
         "triangles": 2152
       },
       "lod2": {
-        "sourceHash": "f5c0e6d86f5720ca",
+        "sourceHash": "8b8443a859b09c85",
         "buildVersion": 6,
-        "bytes": 17596,
+        "bytes": 17572,
         "triangles": 595,
         "cap": 600
       }
@@ -257119,7 +257119,7 @@
           4.89106286,
           52.37215255
         ],
-        "altitudeMetres": -2.1457672971791908e-8,
+        "altitudeMetres": -2.1457672971791908e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -257583,7 +257583,7 @@
           4.90418937,
           52.3620658
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -4.7683716530855236e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -270043,7 +270043,7 @@
           4.84848532,
           52.37143311
         ],
-        "altitudeMetres": -5.9604645663569045e-9,
+        "altitudeMetres": -5.9604645663569045e-09,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -283440,7 +283440,7 @@
           4.85402363,
           52.35877819
         ],
-        "altitudeMetres": -5.9604645663569045e-9,
+        "altitudeMetres": -5.9604645663569045e-09,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -289105,7 +289105,7 @@
           4.89901194,
           52.37079977
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -4.7683716530855236e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -291865,7 +291865,7 @@
           4.88908534,
           52.38074185
         ],
-        "altitudeMetres": -2.6226043559063328e-8,
+        "altitudeMetres": -2.6226043559063328e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -293933,7 +293933,7 @@
           4.89828609,
           52.37328088
         ],
-        "altitudeMetres": -2.317428560161261e-8,
+        "altitudeMetres": -2.317428560161261e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -296529,7 +296529,7 @@
           4.89758684,
           52.37191475
         ],
-        "altitudeMetres": -5.7220457705398076e-8,
+        "altitudeMetres": -5.7220457705398076e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -296540,19 +296540,19 @@
         "depthMetres": 43.69984006881714,
         "depthCoverage": 1.0115703719633595
       },
-      "triangles": 15184,
-      "bytes": 230664,
+      "triangles": 15144,
+      "bytes": 230200,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c0ca16f2510689c9",
+        "sourceHash": "141d66a82eec1649",
         "buildVersion": 2,
-        "bytes": 87064,
-        "triangles": 4453
+        "bytes": 87032,
+        "triangles": 4447
       },
       "lod2": {
-        "sourceHash": "c0ca16f2510689c9",
+        "sourceHash": "141d66a82eec1649",
         "buildVersion": 6,
-        "bytes": 14908,
+        "bytes": 14852,
         "triangles": 400,
         "cap": 400
       }
@@ -298884,7 +298884,7 @@
           4.88441958,
           52.37382628
         ],
-        "altitudeMetres": -8.583069188716763e-8,
+        "altitudeMetres": -8.583069188716763e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -300878,7 +300878,7 @@
           4.89006281,
           52.3651409
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -4.7683716530855236e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -302549,7 +302549,7 @@
           4.88782406,
           52.36322597
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -4.7683716530855236e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -303288,7 +303288,7 @@
           4.88881141,
           52.37508582
         ],
-        "altitudeMetres": -9.536743306171047e-8,
+        "altitudeMetres": -9.536743306171047e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -305338,7 +305338,7 @@
           4.8883763,
           52.37479959
         ],
-        "altitudeMetres": -2.880096516832964e-8,
+        "altitudeMetres": -2.880096516832964e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -305992,7 +305992,7 @@
           4.88939739,
           52.37504858
         ],
-        "altitudeMetres": -9.536743306171047e-8,
+        "altitudeMetres": -9.536743306171047e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -311297,7 +311297,7 @@
           4.90243919,
           52.37383474
         ],
-        "altitudeMetres": -4.7683716530855236e-8,
+        "altitudeMetres": -4.7683716530855236e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1

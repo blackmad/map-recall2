@@ -186,7 +186,10 @@ export function buildOudezijdsAchterburgwal133149(_w: number, _d: number, b: Bui
         bands: [[99, C.black133]],
         wins: [
           win(m133, 1.25, 0.9, 0.4, 2.85, DOOR([2.2])),
-          ...wins(m133, [2.64, 4.07], 1.06, [[1.15, 2.8]], SASH(2, 1)),
+          // Red Light Records' two shuttered shop windows: open retail bays (2D sweep n, 2026-12-18). The 2025-06-30 pano
+          // (house:frames cut, 18 m off) puts their sills 0.45 m over the door's threshold (0.9 m), not 1.15 m: the bay
+          // contract needs 1.8 m of height, and the photo gives it
+          ...[2.64, 4.07].map(s => (w => retailBay(w.s, w.w, w.y))(win(m133, s, 1.06, 0.9, 2.8, {}))),
           ...wins(m133, [1.2, 2.6, 4.06], 1.06, [[4.5, 6.4], [7.1, 8.85]], SASH(2, 2), y1 => ({spring: y1 - 0.15, seg: 3, segmental: true})),
         ],
       },
