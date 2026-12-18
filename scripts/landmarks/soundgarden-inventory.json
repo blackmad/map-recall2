@@ -4,6 +4,12 @@
  "pand": "0363100012168436",
  "brief": "scripts/landmarks/soundgarden-brief.md",
  "signature": [
+  "c-blade-sign",
+  "c-white-ground",
+  "c-murals",
+  "c-budels-sign",
+  "c-weihenstephan",
+  "c-porthole",
   "s-door",
   "s-arched-windows",
   "s-poster-box",
@@ -109,7 +115,7 @@
      "seenIn": "recording_2025-07-03_08-35-58_00970"
     }
    ],
-   "note": "No SOUNDGARDEN lettering or fascia on the street front in the 2025 or 2022 views; the earlier in-game gold fascia was invented by the shop-front template. Nothing is lettered."
+   "note": "Marnixstraat 164 (pand ...436). No SOUNDGARDEN lettering or fascia on this house's street front in the 2025 or 2022 views; the earlier in-game gold fascia was invented by the shop-front template. The bar's signs are on the corner house (walls c-front, c-south)."
   },
   {
    "tag": "w02-281",
@@ -162,6 +168,242 @@
     }
    ],
    "note": "The bar terrace (tables, fence) stands on the canal bank outside the BAG pand, between this wall and the water: not part of the building model. Photo from 2021, 29 m across the canal, partly behind a bush: simplified."
+  },
+  {
+   "tag": "c-front",
+   "bearing": 101,
+   "lengthM": 5.33,
+   "centre": [
+    4.8757553,
+    52.3729006
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00970",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "note": "Marnixstraat 166, the corner house (pand 0363100012168432): the bar's front. Drawn from David's photo 2; the 2025 panorama has a graffiti poster panel where the photo has the brown door. Stations from the street corner.",
+   "items": [
+    {
+     "id": "c-white-ground",
+     "kind": "other",
+     "where": "whitewashed brick ground storey 0.45-3.4 m on a black plinth, round both street walls",
+     "approxSizeM": [
+      5.33,
+      3.4
+     ],
+     "plan": "modelled",
+     "how": "white paint slabs round every opening, black plinth below",
+     "seenIn": "david-photo-2 (Cityseeker image, undated, before 2025)"
+    },
+    {
+     "id": "c-budels-sign",
+     "kind": "sign",
+     "where": "Budels box sign on a bracket at the corner, 2.9-3.5 m",
+     "approxSizeM": [
+      0.5,
+      0.6
+     ],
+     "plan": "simplified",
+     "how": "white box with a green foot band and plain red Budels lettering each face; no logo",
+     "seenIn": "david-photo-2 (Cityseeker image, undated, before 2025)"
+    },
+    {
+     "id": "c-porthole",
+     "kind": "window-shape",
+     "where": "round porthole window over the door, centre 2.75 m, r 0.22",
+     "approxSizeM": [
+      0.44,
+      0.44
+     ],
+     "plan": "modelled",
+     "how": "dark disc in a white ring",
+     "seenIn": "david-photo-2 (Cityseeker image, undated, before 2025)"
+    },
+    {
+     "id": "c-brown-door",
+     "kind": "other",
+     "where": "dark brown panelled door 0.55-1.35 m from the corner with a small four-pane light",
+     "approxSizeM": [
+      0.8,
+      2.2
+     ],
+     "plan": "modelled",
+     "how": "brown leaf, raised panels, dark light with white bars, white surround",
+     "seenIn": "david-photo-2 (Cityseeker image, undated, before 2025)"
+    },
+    {
+     "id": "c-window-pair",
+     "kind": "window-shape",
+     "where": "wide pair of white windows 1.75-3.85 m, 0.55-2.9 m: a row of three small panes over one curtained pane each",
+     "approxSizeM": [
+      2.1,
+      2.35
+     ],
+     "plan": "modelled",
+     "how": "timberWindow pair with two bars in the top light",
+     "seenIn": "david-photo-2 (Cityseeker image, undated, before 2025)"
+    },
+    {
+     "id": "c-arched-door",
+     "kind": "other",
+     "where": "narrow black door with a round fanlight 4.2-4.82 m",
+     "approxSizeM": [
+      0.62,
+      2.37
+     ],
+     "plan": "modelled",
+     "how": "black leaf, dark half-disc fanlight in a white arch band",
+     "seenIn": "david-photo-2 (Cityseeker image, undated, before 2025)"
+    },
+    {
+     "id": "c-tags",
+     "kind": "other",
+     "where": "tags and stickers on the piers",
+     "approxSizeM": [
+      0.4,
+      1.8
+     ],
+     "plan": "simplified",
+     "how": "sparse mosaicPanel patches",
+     "seenIn": "david-photo-2 (Cityseeker image, undated, before 2025)"
+    },
+    {
+     "id": "c-upper",
+     "kind": "window-shape",
+     "where": "three storeys of three white sash windows under brick arches, iron anchors, cornice and dormer as on 164",
+     "approxSizeM": [
+      1.12,
+      2.1
+     ],
+     "plan": "modelled",
+     "how": "the 164 window, anchor and cornice routines on axes 1.18 / 2.69 / 4.14",
+     "seenIn": "recording_2025-07-03_08-35-58_00970"
+    }
+   ]
+  },
+  {
+   "tag": "c-south",
+   "bearing": 191,
+   "lengthM": 17.0,
+   "centre": [
+    4.8756702,
+    52.3728796
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00362",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "note": "The corner house's blank south wall over the Lijnbaansgracht garden (a 1.52 m piece by the corner 0.21 m proud, then 15.5 m incl. the one-storey back wing). The 2025 panorama still shows the blade sign, anchors, small windows, the gridded window and murals; the Weihenstephan sign is from photo 2 only.",
+   "items": [
+    {
+     "id": "c-blade-sign",
+     "kind": "sign",
+     "where": "dark green blade board 0.8 x 7 m (4.2-11.2 m) on the proud corner piece: SOUND, Café, GARDEN reading upwards in white capitals, small Budels panels at foot and head",
+     "approxSizeM": [
+      0.8,
+      7.0
+     ],
+     "plan": "modelled",
+     "how": "green board on two brackets 0.25 m off the brick, white edge, Archivo Black lettering turned a quarter (plain stand-in for the condensed serif), cream Budels panels with red lettering",
+     "seenIn": "david-photo-1 (Amsterdam Coffeeshop Directory image, undated, before 2025)"
+    },
+    {
+     "id": "c-weihenstephan",
+     "kind": "sign",
+     "where": "square blue-and-white Weihenstephan sign on a bracket square off the wall by the corner, 2.1-2.95 m",
+     "approxSizeM": [
+      0.85,
+      0.85
+     ],
+     "plan": "simplified",
+     "how": "blue panel, white field, a blue disc and bars; no crest or lettering copied",
+     "seenIn": "david-photo-2 (Cityseeker image, undated, before 2025)"
+    },
+    {
+     "id": "c-murals",
+     "kind": "other",
+     "where": "colourful murals over the whitewash, the long run behind the arched windows and the back wing (a black mask with blue goggles among them)",
+     "approxSizeM": [
+      9.3,
+      2.8
+     ],
+     "plan": "simplified",
+     "how": "mosaicPanel colour patches on a blue ground, and the mask as a dark polygon with two blue discs and a band",
+     "seenIn": "david-photo-1 (Amsterdam Coffeeshop Directory image, undated, before 2025)"
+    },
+    {
+     "id": "c-gridded-pair",
+     "kind": "window-shape",
+     "where": "two gridded white windows 1.85-3.75 m from the corner, 3 x 5 panes",
+     "approxSizeM": [
+      1.9,
+      2.35
+     ],
+     "plan": "modelled",
+     "how": "timberWindow 3 x 5",
+     "seenIn": "david-photo-1 (Amsterdam Coffeeshop Directory image, undated, before 2025)"
+    },
+    {
+     "id": "c-arched-windows",
+     "kind": "window-shape",
+     "where": "two round-headed white windows (centres 5.75 and 7.35 m), 3 x 4 panes",
+     "approxSizeM": [
+      0.8,
+      2.2
+     ],
+     "plan": "modelled",
+     "how": "timberWindow with arch",
+     "seenIn": "david-photo-1 (Amsterdam Coffeeshop Directory image, undated, before 2025)"
+    },
+    {
+     "id": "c-dogtooth",
+     "kind": "other",
+     "where": "dark dog-tooth course over the white storey along the whole tall wall",
+     "approxSizeM": [
+      12.5,
+      0.16
+     ],
+     "plan": "modelled",
+     "how": "band with projecting teeth",
+     "seenIn": "david-photo-1 (Amsterdam Coffeeshop Directory image, undated, before 2025)"
+    },
+    {
+     "id": "c-anchors",
+     "kind": "other",
+     "where": "three rows of cross-shaped iron anchors across the blank brick wall",
+     "approxSizeM": [
+      0.2,
+      0.36
+     ],
+     "plan": "simplified",
+     "how": "upright, cross bar and boss as dark boxes, 1.15 m apart",
+     "seenIn": "david-photo-1 (Amsterdam Coffeeshop Directory image, undated, before 2025)"
+    },
+    {
+     "id": "c-small-windows",
+     "kind": "window-shape",
+     "where": "two small white windows 5.6 m from the corner, one above the other",
+     "approxSizeM": [
+      0.5,
+      0.65
+     ],
+     "plan": "modelled",
+     "how": "timberWindow single pane",
+     "seenIn": "david-photo-1 (Amsterdam Coffeeshop Directory image, undated, before 2025)"
+    },
+    {
+     "id": "c-downpipe",
+     "kind": "other",
+     "where": "zinc downpipe at the back corner of the tall wall",
+     "approxSizeM": [
+      0.1,
+      9.7
+     ],
+     "plan": "simplified",
+     "how": "a grey box",
+     "seenIn": "david-photo-1 (Amsterdam Coffeeshop Directory image, undated, before 2025)"
+    }
+   ]
   }
  ],
  "sources": [
@@ -171,9 +413,14 @@
    "licence": "CC BY 4.0"
   },
   {
-   "name": "BAG verblijfsobject 0363200000198360 (Marnixstraat 164-H, bijeenkomstfunctie)",
-   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/?ligtInPanden.identificatie=0363100012168436",
+   "name": "BAG verblijfsobject 0363010000737359 (Marnixstraat 164-H and 166-H, bijeenkomstfunctie, 144 m2; filed under pand 0363100012168436)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/0363010000737359/",
    "licence": "CC0"
+  },
+  {
+   "name": "David's photos of the corner house (Amsterdam Coffeeshop Directory and Cityseeker images, undated), /mnt/project-files/soundgarden/david-photo-1.png and -2.png; reference only, no pixels used",
+   "url": "https://www.cityseeker.com/",
+   "licence": "reference only"
   }
  ]
 }

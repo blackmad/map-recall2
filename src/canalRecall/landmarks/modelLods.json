@@ -11899,15 +11899,15 @@
   }
  },
  "soundgarden": {
-  "sourceHash": "1971124c3e049cd2",
+  "sourceHash": "42e010c760e9518d",
   "buildVersion": 2,
-  "bytes": 41196,
-  "triangles": 1367,
+  "bytes": 76700,
+  "triangles": 3153,
   "lod2": {
-   "sourceHash": "1971124c3e049cd2",
+   "sourceHash": "42e010c760e9518d",
    "buildVersion": 6,
-   "bytes": 7544,
-   "triangles": 203
+   "bytes": 10848,
+   "triangles": 462
   }
  },
  "food-center-gate": {
