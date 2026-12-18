@@ -87,6 +87,12 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   check:landmark-lods on scheltema, hash-marihuana-hemp-museum, hemp-gallery, madame-tussauds lod2 bytes and three
   missing lod1s; check:osm-under-models on the-movies, houseboat-schoonschip-south, chunk-face-ceintuurbaan-93-101 and
   chunk-face-overtoom-73-87.
+## Waiting on David (2026-12-18)
+
+- **Desktop frame budget red since 8 Dec** (`docs/perf/frame-budget-overrun-20261218.md`): every pose is 56–132 MB over
+  on resident GPU MB, mostly crisp letters levels 1+2 (~49 MB), houseboats (~17 MB) and retail/landmark wiring. No
+  content cut closes it without undoing those. Options: re-pin at main + 5 % after the PR wave, gate on decoded bytes,
+  or cut features. Only David raises a ceiling.
 
 ## Lane 0: ground and viaducts (P0, David approved 2026-12-17) — plan https://claude.ai/artifact/9ouPojrmWRUbDZqzp3fv3a
 
