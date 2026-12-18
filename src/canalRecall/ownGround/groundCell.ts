@@ -62,12 +62,12 @@ import { CROSSINGS, crossingIndex } from './crossings.js';
 import { sealTJunctions } from './tjSeal.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
-import type { DeckSurface, GroundSurface, Vec2 } from './surface.js';
+import type { DeckSurface, GroundSurface, HeightFn, Vec2 } from './surface.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
 import type { Rect } from './groundStore.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
 import { clipRingToBox, rasterAny, rasterBoxIn, type V2Raster } from './groundV2Keep.js';
-import { clipMeshAtCuts, cutMedianQuads, cutMeshes, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
+import { clipMeshAtCuts, cutCoverRing, cutMedianQuads, cutMeshes, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
 import { bespokeBridge } from './bespokeBridges.js';
 
 export type GroundLayer =
@@ -405,6 +405,12 @@ export function buildCell(input: CellInput): BuiltCell {
   // street bands (G) and the water tests (overWater) stay as they are.
   const cuts = (input.cuts ?? []).filter(c => c.bbox[2] >= mx0 && c.bbox[0] <= mx1 && c.bbox[3] >= my0 && c.bbox[1] <= my1);
   const cutRings = cuts.flatMap(cutOpenRings);
+  // Covered passages (Cut.cover, lane covered-passages-20261218): the strips under their roofs. The passage's own
+  // surfaces drape on its floor there (roadSurfaces RoadBuildInput.covers, the cycle bands), the street over the roof on
+  // the land; the land over a roof is never culled under a road polygon (the passage's lies on the floor under it).
+  const coverRings = cuts.map(cutCoverRing).filter((r): r is Vec2[] => !!r);
+  const onFloor = coverRings.length ? (f: HeightFn): HeightFn => (x, y) => { const z = surface.coverFloor(x, y); return z === z ? z : f(x, y); } : null;
+  const overCover = (x: number, y: number, h: number) => coverRings.length > 0 && [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => { const z = surface.coverFloor(x + dx, y + dy); return z === z; });
   const cutMask = cutRings.length ? buildWaterMask({ polygons: cutRings.map(r => [r]), shores: cutRings.map(r => [...r, r[0]]) }, mx0, my0, mx1, my1, res, MASK_RANGE_M) : null;
   const overWater = (x: number, y: number) => !!mask && maskDistance(mask, x, y) < 0;
   const step = fine ? 5 : 10;
@@ -484,7 +490,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // drape on the relief (holeStreets) and a finer split there sampled the deck's lateral blend (Lelylaan 07ec0473).
   const holeDeckBoxes = surface.decks.filter(d => d.profile.under?.length).map(d => d.profile.bbox);
   if (roadIndex && input.roads) {
-    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && input.decks.some(d => d.profile.registered) ? { carryLand: onStreet } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
+    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && input.decks.some(d => d.profile.registered) ? { carryLand: onStreet } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false), ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
     for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'bgtCarriage');
     // stopIslands: tram-stop platforms raised over the survey's pavement with kerb faces and a track-side line (stopIslands.ts).
     if (lod === 0 && trialOn(input.trials, 'stopIslands')) {
@@ -518,7 +524,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // Under the road partition: every texel of the quad (with the margin) on a drawn polygon, one or several (the
     // survey tiles the street, so a quad across a kerb is hidden by the two polygons either side; one polygon alone
     // left 99 % of the land under the streets, the 5 m quads rarely fit inside one pavement).
-    if (roadCover && roadDrawn && roadCover.every(x - h, y - h, x + h, y + h, roadDrawn)) { roadLandCulled++; return true; }
+    if (roadCover && roadDrawn && !overCover(x, y, h) && roadCover.every(x - h, y - h, x + h, y + h, roadDrawn)) { roadLandCulled++; return true; }
     return false;
   };
   // The OSM green fills (park and grass areas, allotments, zoos) hide the land quads wholly inside them (ride review
@@ -596,7 +602,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const minX = Math.min(ax, bx, cx) - 0.1, maxX = Math.max(ax, bx, cx) + 0.1;
       const minY = Math.min(ay, by, cy) - 0.1, maxY = Math.max(ay, by, cy) + 0.1;
       if (cover && ownPark && cover.every(minX, minY, maxX, maxY, ownPark)) continue;
-      if (roadCover && roadDrawn && roadCover.every(minX, minY, maxX, maxY, roadDrawn)) continue;
+      if (roadCover && roadDrawn && !overCover((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, maxY - minY) / 2) && roadCover.every(minX, minY, maxX, maxY, roadDrawn)) continue;
       const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3;
       if (greenRings.length
         && !(cover && (cover.find(ax, ay) >= 0 || cover.find(bx, by) >= 0 || cover.find(cx, cy) >= 0 || cover.find(mx, my) >= 0))
@@ -876,9 +882,13 @@ export function buildCell(input: CellInput): BuiltCell {
     const carryRed = input.bridgeGaps !== false && input.bridgeCarry !== false, dedupe = input.redDedupe !== false;
     if (trialOn(input.trials, 'laneStrips')) {
       // laneStrips: one strip per cycleway chain across the mouths; the bridge ways keep cycleThrough's carried bands.
-      strips = laneStrips(red, ways, roadIndex, onMark, { emits: p => p[0] >= x0 && p[0] < x1 && p[1] >= y0 && p[1] < y1, window: [x0, y0, x1, y1], ...(holeStreets ? { offLimits: (x: number, y: number) => (surface.streetDeckWeight(x, y) > 0 && !roadIndex.onDeck(x, y)) || (surface.deckWeight(x, y) > 0 && surface.streetDeckWeight(x, y) === 0) } : {}), ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) });
+      // Covered passages: no strip over a roof (a mouth there is the street over the roof; the survey's own fietspad is drawn on the passage floor).
+      const blendOff = holeStreets ? (x: number, y: number) => (surface.streetDeckWeight(x, y) > 0 && !roadIndex.onDeck(x, y)) || (surface.deckWeight(x, y) > 0 && surface.streetDeckWeight(x, y) === 0) : null;
+      const roofOff = coverRings.length ? (x: number, y: number) => { const z = surface.coverFloor(x, y, 1); return z === z; } : null;
+      const offLimits = blendOff && roofOff ? (x: number, y: number) => blendOff(x, y) || roofOff(x, y) : blendOff ?? roofOff;
+      strips = laneStrips(red, ways, roadIndex, onMark, { emits: p => p[0] >= x0 && p[0] < x1 && p[1] >= y0 && p[1] < y1, window: [x0, y0, x1, y1], ...(offLimits ? { offLimits } : {}), ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) });
       if (carryRed) through = cycleThrough(red, ways, w => own.has(w.id) && isBridgeWay(w), roadIndex, onMark, { bridges: true, deckHeight: surface.height, ...(dedupe ? { bgtWidth: true, ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) } : {}), ...(input.laneAlign !== false ? { align: true } : {}) });
-    } else through = cycleThrough(red, ways, w => own.has(w.id), roadIndex, onMark, { ...(carryRed ? { bridges: true, deckHeight: surface.height } : {}), ...(dedupe ? { bgtWidth: true, ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) } : {}), ...(input.laneAlign !== false ? { align: true } : {}) });
+    } else through = cycleThrough(red, ways, w => own.has(w.id), roadIndex, onFloor ? onFloor(onMark) : onMark, { ...(carryRed ? { bridges: true, deckHeight: surface.height } : {}), ...(dedupe ? { bgtWidth: true, ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) } : {}), ...(input.laneAlign !== false ? { align: true } : {}) });
     add('cycle', red, 'cycleThrough');
   }
   phase('surveyMarkings');

@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { cutMedianQuads, insideCut, locateCut, type Cut } from '../../src/canalRecall/ownGround/tunnels.ts';
 import { describeCut } from './probe-cuts.ts';
+import { LID_CLEAR_M, passageOnLid } from './coverLid.ts';
 import { steepInBand, wallsAlong } from './rampBand.ts';
 import { buildCell, type BuiltCell } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { TUNNEL_SITES, type TunnelSite } from '../../src/canalRecall/ownGround/tunnelRegressions.ts';
@@ -126,6 +127,19 @@ for (const site of TUNNEL_SITES) {
       const d = Math.min(Infinity, ...s.cuts.filter(c => c.cover).flatMap(c => c.portals.filter(p => p.at === c.cover!.from || p.at === c.cover!.to).map(p => Math.hypot(c.x[p.at] - px, c.y[p.at] - py))));
       console.log(`  covered portal ${d.toFixed(1)} m from ${q.join(',')}`);
       if (!(d <= 10)) fail(site, `no covered-passage portal within 10 m of ${q.join(',')}`);
+    }
+    if (e.covered.lidClear) {
+      // The passage's own surfaces only on its floor, never on the roof's top (coverLid.ts), in the cells as the game builds them.
+      if (!roadStore) { roadStore = new GroundStore(fetchBytes, { roads: true, ...flags }); await roadStore.init(); }
+      const [mx, my] = pts[Math.floor(pts.length / 2)], key = roadStore.cellAt(mx, my);
+      for (const n of [key, ...GroundStore.neighbours(key)]) if (roadStore.covers(n)) await roadStore.prepareCell(n);
+      const r = await passageOnLid(roadStore, mx, my);
+      if (!r) fail(site, `no covered cut holds ${e.covered.at[Math.floor(pts.length / 2)].join(',')} in the road build`);
+      else {
+        console.log(`  lid: ${r.onLid} of ${r.samples} samples over the roof carry a passage surface over floor + ${LID_CLEAR_M} m${r.worst ? ` (${JSON.stringify(r.layers)}; worst ${r.worst.layer} ${r.worst.overFloor} m at ${r.worst.at.join(',')})` : ''}`);
+        if (!r.samples) fail(site, 'no passage surface sampled over the roof (the survey maps none there)');
+        if (r.onLid) fail(site, `${r.onLid} samples over the roof carry the passage's surface more than ${LID_CLEAR_M} m over its floor: it is painted on the street over the roof`);
+      }
     }
   }
   if (e.rideMaxClimbM !== undefined && e.ride) {

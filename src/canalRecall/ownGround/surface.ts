@@ -336,6 +336,27 @@ export class GroundSurface {
   };
 
   /**
+   * The floor of a covered passage (tunnels.ts Cut.cover) under its roof at (x, y), or NaN off every roof (its open
+   * ends and every other cut too). The passage's own surfaces drape on it (lane covered-passages-20261218: the cycle
+   * path through the Gooiseweg's embankment was painted across the roof's top). `reach`: metres past the strip's walls
+   * and the roof's ends that still count (a drape's vertices on the strip's edge).
+   */
+  coverFloor = (x: number, y: number, reach = 0): number => {
+    if (!this.cutBuckets.size) return NaN;
+    const list = this.cutBuckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
+    if (!list) return NaN;
+    let z = NaN;
+    for (const c of list) {
+      if (!c.cover) continue;
+      const [x0, y0, x1, y1] = c.bbox;
+      if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+      const h = locateCut(c, x, y);
+      if (h && h.lateral <= h.left + reach && h.lateral >= -h.right - reach && coveredAt(c, h, reach)) z = z === z ? Math.min(z, h.floor) : h.floor;
+    }
+    return z;
+  };
+
+  /**
    * The riding floor for a rider heading along unit `dir`: cutFloor, and under a cover (Cut.cover) the passage's floor
    * only for a rider heading along it (within 60° of its axis, as a deck's `under` span): one crossing over it stays on
    * the street on the embankment. `coveredOnly`: only the floor of a covered passage's cut, its open ends too, heading

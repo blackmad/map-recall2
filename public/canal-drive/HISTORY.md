@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Covered passages: Overschiestraat and 23 more (2026-12-18)
+
+- A reviewed record with `game.covered` and `game.passage` opens a lidded cut itself, without an OSM tunnel tag. The
+  cut follows the first path from portal to portal plus 10 m, is ≤ 8 m wide each side, has a floor between the
+  measured portal levels and a roof at least at `deckTop`. Before this, the ride climbed 1–3.7 m over each one; now it
+  climbs ≤ 0.5 m. Ten rail-joins allow-list ids now pass (ballast cleared the path once it rode the floor).
+- The street over the roof draws on the roof's top (BGT h ≥ 1 with no deck); the passage's h 0 surfaces, kerbs and
+  cycle red go to the floor. Pin `covered.lidClear` (coverLid.ts) fails 690/690 at Overschiestraat on the first cut.
+- Rejected: towpaths under canal bridges, 8–15 m spans under decks already drawn, at-grade rows. The full verdicts
+  and frames are in the covered-passages worktree (artifacts/tunnels/frames-20261218).
+
 ## Level steps under registered decks: levelsFlat (2026-12-18)
 
 - Behind `?dryWayDecks=registered` only. A record with `game.levelsFlat` puts the whole region under its deck at its

@@ -48,6 +48,11 @@ export interface TunnelSite {
       at: LngLat[]; along: LngLat; across: LngLat; portals: LngLat[];
       /** The street over the passage, NAP (AHN dsm_05m on the roof, the record's deckTop); absent: the highest relief along the line. */
       streetNAP?: number;
+      /**
+       * The passage's own surfaces (the survey's h 0 polygons under the roof, the cycle bands) never more than 1 m over its
+       * floor between the portals: the street over the roof runs on unbroken (scripts/own-ground/coverLid.ts).
+       */
+      lidClear?: boolean;
     };
   };
 }
@@ -91,7 +96,7 @@ function coveredPassageSites(): TunnelSite[] {
     id: `covered-${id}`,
     label: `Covered passage ${id} (data/crossings/covered.json)`,
     at: at[1],
-    expect: { kind: 'slot', rideMaxClimbM: 0.5, ride: portals, covered: { at, along, across: [-along[1], along[0]] as LngLat, portals, streetNAP } },
+    expect: { kind: 'slot', rideMaxClimbM: 0.5, ride: portals, covered: { at, along, across: [-along[1], along[0]] as LngLat, portals, streetNAP, lidClear: true } },
   }));
 }
 
@@ -202,7 +207,7 @@ export const TUNNEL_SITES: readonly TunnelSite[] = [
     at: [4.84100, 52.34335],
     expect: {
       kind: 'slot', floorBelowReliefM: 2, rideMaxClimbM: 0.5, ride: [[4.840462, 52.343347], [4.84153, 52.343354]],
-      covered: { at: [[4.84075, 52.34335], [4.84100, 52.34335], [4.84125, 52.34335]], along: [1, 0], across: [0, 1], portals: [[4.84046, 52.34334], [4.84153, 52.34334]] },
+      covered: { at: [[4.84075, 52.34335], [4.84100, 52.34335], [4.84125, 52.34335]], along: [1, 0], across: [0, 1], portals: [[4.84046, 52.34334], [4.84153, 52.34334]], lidClear: true },
     },
   },
   {
@@ -213,7 +218,7 @@ export const TUNNEL_SITES: readonly TunnelSite[] = [
     at: [4.84316, 52.37219],
     expect: {
       kind: 'slot', floorBelowReliefM: 2, rideMaxClimbM: 0.5, ride: [[4.843142, 52.371923], [4.843171, 52.372459]],
-      covered: { at: [[4.84315, 52.37205], [4.84316, 52.37219], [4.84317, 52.37235]], along: [0.03, 1], across: [1, -0.03], portals: [[4.8431435, 52.371941], [4.843171, 52.372462]] },
+      covered: { at: [[4.84315, 52.37205], [4.84316, 52.37219], [4.84317, 52.37235]], along: [0.03, 1], across: [1, -0.03], portals: [[4.8431435, 52.371941], [4.843171, 52.372462]], lidClear: true },
     },
   },
   {

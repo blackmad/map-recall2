@@ -93,9 +93,12 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - **Void-end decks, later:** the Noord decks near 4.919, 52.389 sit on a lid over the tracks (DSM ~4.3 NAP, DTM
   void), so the relief under them is invented; frames show no regression (ground-rail-ends 5b2cc19fd7). Candidate for
   a hand record or a cover, not urgent.
-- **Covered passages, next:** the Overschiestraat underpass is the same kind (a cycle path under an embankment) and is
-  still an open slot; give it a reviewed record with `game.covered: true` (as `jan-van-galenstraat-cycle-underpass`).
-  Keep `auto-jan-van-galenstraat-3867-254` out of the runtime next to that record.
+- **Covered passages, left:** 24 are on (data/crossings/covered.json plus Overschiestraat). Held: Leeuwendalersweg
+  3733/3790 (under a viaduct-tagged way, overlaps a ramp cut), IJdoornlaan at Buikslotermeerplein (45 m service road
+  under the square, needs a wider record), Boven Rijkersloot 3815 (0.07 m climb), Bijlmerdreef 3265 (possible garage
+  ramp). Ringweg-Noord 1747/1766 (Coentunnel route under 15–18 m decks) wants a deck record. Over a roof, the street's
+  lane paint and green medians stop, because BGT maps those roof pieces as plain carriageway. Soffits are estimated at
+  DSM − 1 m.
 - **Ground v2 frames fix (1fd60d78c1):** baked triangles are not swapped in around decks, cuts and caps (the worker's own
   zone, groundV2Keep.ts) or over the cell edge; `?groundV2=1` alone no longer turns the floor caps on. 12/12 places same
   or better, 36/36 cells byte-identical with the flag off. Next: bake with the neighbours' overhangs so the own-zone
