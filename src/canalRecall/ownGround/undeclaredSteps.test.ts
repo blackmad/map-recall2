@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { A10_RING, binOf, inPolygon, tallyEdgeM, tallySteepM2, undeclaredSteps } from './undeclaredSteps.ts';
+import { A10_RING, binOf, inPolygon, stepClass, tallyEdgeM, tallySteepM2, undeclaredSteps, type StepContext } from './undeclaredSteps.ts';
 import type { BuiltCell, PackedMesh } from './groundCell.ts';
 
 const mesh = (pts: number[][], tris: number[]): PackedMesh => ({ positions: new Float32Array(pts.flat()), normals: new Float32Array(pts.length * 3), uvs: new Float32Array(pts.length * 2), indices: new Uint32Array(tris) });
@@ -61,4 +61,19 @@ test('an edge over the water is a bank (not in the riser area), unless a deck is
   assert.equal(bank.total.riserM2, 0); assert.ok(Math.abs(bank.total.bankM - 20) < 0.01);
   const end = run({ paving: quad(0, 10, 20, 20, 0.5), water: quad(0, 0, 20, 10, -1.77), deckTop: quad(8, 0, 12, 9, 0.5) });
   assert.ok(end.total.riserM2 > 40, `riser ${end.total.riserM2}`);
+});
+
+test('ridden steps no a-e class names are sorted by what is beside them', () => {
+  const base: StepContext = { kind: 'steep', layer: 'paving', lower: 'steep', nearDeckTop: false, underDeck: false, rail20: false, rail40: false, nearAbutment: false, nearDeck30: false, gapM: 0.3, quayM: 10, kerbM: 10, waterM: 10, deckM: 99 };
+  assert.equal(stepClass(base), 'k-shallow-slope');
+  assert.equal(stepClass({ ...base, gapM: 2 }), 'j-cut-fill-slope');
+  assert.equal(stepClass({ ...base, quayM: 3 }), 'f-quay-slope');
+  assert.equal(stepClass({ ...base, waterM: 1, kerbM: 0.3 }), 'f-quay-slope');
+  assert.equal(stepClass({ ...base, kerbM: 1 }), 'g-kerb-ramp');
+  assert.equal(stepClass({ ...base, deckM: 10 }), 'i-deck-approach');
+  assert.equal(stepClass({ ...base, kind: 'edge', lower: 'asphalt', gapM: 0.4 }), 'h-paved-seam');
+  assert.equal(stepClass({ ...base, layer: 'land' }), 'other', 'not ridden');
+  assert.equal(stepClass({ ...base, kind: 'edge', layer: 'asphalt', lower: 'land' }), 'other', 'paved over ground is not ridden');
+  assert.equal(stepClass({ ...base, gapM: undefined }), 'other', 'older callers');
+  assert.equal(stepClass({ ...base, layer: 'asphalt', nearDeckTop: true }), 'a-sawtooth', 'a-e keep priority');
 });

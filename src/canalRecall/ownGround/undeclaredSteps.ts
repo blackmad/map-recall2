@@ -52,19 +52,34 @@ const NEIGHBOUR_ONLY: readonly GroundLayer[] = ['water'];
  *   d-deck-joint    a paved-to-paved step with a deck top on one side: slabs that do not line up across a deck end
  *   e-ragged-end    as a-sawtooth with rail within 40 m: the end of a road deck over a railway meeting its approach
  *   other           the rest
+ * Ridden steps (paved to paved, or a paved face too steep to ride) that none of a-e names are sorted further (frames of the
+ * worst 40 tiles, 2026-12-18; artifacts/ground-steps/contact):
+ *   f-quay-slope    within 3 m of a quay wall or the water: the paving's lip sloping into the canal (real geometry, a quay edge)
+ *   g-kerb-ramp     within 1 m of a kerb: a kerb or dropped kerb drawn as a paved slope (mostly real)
+ *   h-paved-seam    a paved-to-paved edge step: slabs or carriageway pieces at different heights, no wall (a drawing seam)
+ *   i-deck-approach within 10 m of a deck top, not a-e: an approach ramp or the slope beside a deck end (real, rough)
+ *   j-cut-fill-slope  a paved face rising 1 m or more away from all of those: a road or path polygon draped over an embankment
+ *                   or cutting (A10 ramps, rail cuttings): the road is drawn up the slope (artifact of the polygon, the slope is real)
+ *   k-shallow-slope a paved face of 15-60° rising under 1 m: DTM relief under paving, berms, driveway ramps (mixed; small risers)
  */
-export const STEP_CLASSES = ['a-sawtooth', 'b-under-rail', 'c-slope-paving', 'd-deck-joint', 'e-ragged-end', 'other'] as const;
+export const STEP_CLASSES = ['a-sawtooth', 'b-under-rail', 'c-slope-paving', 'd-deck-joint', 'e-ragged-end', 'f-quay-slope', 'g-kerb-ramp', 'h-paved-seam', 'i-deck-approach', 'j-cut-fill-slope', 'k-shallow-slope', 'other'] as const;
 export type StepClass = (typeof STEP_CLASSES)[number];
 const CARRIAGEWAY: readonly GroundLayer[] = ['asphalt', 'klinker', 'brick'];
 const SLOPE_GROUND: readonly GroundLayer[] = ['paving', 'land', 'lawn', 'park', 'garden', 'shrub', 'bare', 'cycle'];
-export interface StepContext { kind: 'edge' | 'steep'; layer: GroundLayer; lower: string; /** deck top within 10 m */ nearDeckTop: boolean; /** deck top 2 m or more above */ underDeck: boolean; /** ballast or track within 20 / 30 / 40 m */ rail20: boolean; rail40: boolean; /** deck body within 3 m */ nearAbutment: boolean; nearDeck30: boolean }
+export interface StepContext { kind: 'edge' | 'steep'; layer: GroundLayer; lower: string; /** deck top within 10 m */ nearDeckTop: boolean; /** deck top 2 m or more above */ underDeck: boolean; /** ballast or track within 20 / 30 / 40 m */ rail20: boolean; rail40: boolean; /** deck body within 3 m */ nearAbutment: boolean; nearDeck30: boolean; /** Optional (older callers): the step's height, metres; distance to a quay / kerb / water triangle (capped 10); deck top within 10 m */ gapM?: number; quayM?: number; kerbM?: number; waterM?: number; deckM?: number }
 export function stepClass(c: StepContext): StepClass {
   const paved = (l: string) => PAVED_LAYERS.includes(l as GroundLayer);
   if (c.kind === 'edge' && paved(c.layer) && paved(c.lower) && (c.layer === 'deckTop' || c.lower === 'deckTop')) return 'd-deck-joint';
   if ((c.underDeck && c.rail20) || (c.layer === 'ballast' && c.nearDeck30)) return 'b-under-rail';
   if (CARRIAGEWAY.includes(c.layer) && c.nearDeckTop && !c.underDeck) return c.rail40 ? 'e-ragged-end' : 'a-sawtooth';
   if (c.kind === 'steep' && c.nearAbutment && SLOPE_GROUND.includes(c.layer)) return 'c-slope-paving';
-  return 'other';
+  const ridden = paved(c.layer) && (c.kind === 'steep' || paved(c.lower));
+  if (!ridden || c.gapM === undefined) return 'other';
+  if (c.kind === 'edge') return 'h-paved-seam';
+  if ((c.quayM ?? 99) <= 3 || (c.waterM ?? 99) <= 3) return 'f-quay-slope';
+  if ((c.kerbM ?? 99) <= 1) return 'g-kerb-ramp';
+  if ((c.deckM ?? 99) <= 10) return 'i-deck-approach';
+  return c.gapM >= 1 ? 'j-cut-fill-slope' : 'k-shallow-slope';
 }
 
 export interface StepSpot { x: number; y: number; /** Riser area, m² (edge metres × gap capped at riserCapM, plus steep face m²). */ riserM2: number; edgeM: number; steepM2: number; worstGapM: number; layer: string; /** Bank riser m² (edges over the water × gap, capped), not in riserM2. */ bankM2: number; /** Of riserM2, across the ridden surface (StepTally.riddenM2). */ riddenM2: number; /** Riser m² per fault class (STEP_CLASSES). */ byClass: Partial<Record<StepClass, number>>; /** Of bankM2, within deckNearM of a deck. */ bankDeckM2: number; /** Riser m² within deckNearM of a deck (deckTop / deckBody): bridge and viaduct ends. */ nearDeckM2: number }
@@ -90,7 +105,11 @@ export interface StepInput {
   sources?: BuiltCell['sources'];
   /** Only count steps whose point lies inside (default: the cell rect). */
   inside?: (x: number, y: number) => boolean;
+  /** Diagnostics: called once per counted step item (not banks) with its context; the measure is unchanged by it. */
+  onItem?: (it: StepItem) => void;
 }
+/** One counted step item, for diagnostics (undeclared-steps-unclassed.ts). Distances are to the nearest declared / water triangle, capped. */
+export interface StepItem { x: number; y: number; kind: 'edge' | 'steep'; layer: string; lower: string; riserM2: number; gapM: number; cls: StepClass; ridden: boolean; quayM: number; kerbM: number; waterM: number; deckM: number }
 
 const emptyTally = (): StepTally => ({ edgeM: STEP_BINS.map(() => 0), steepM2: STEP_BINS.map(() => 0), bankM: 0, riddenM2: 0, riserM2: 0 });
 export const binOf = (h: number): number => { for (let i = 0; i < STEP_BINS.length; i++) if (h >= STEP_BINS[i][0] && h < STEP_BINS[i][1]) return i; return -1; };
@@ -189,6 +208,9 @@ export function undeclaredSteps(input: StepInput): StepResult {
   const within = (g: TriGrid, tris: Float32Array, x: number, y: number, r: number) => { let hit = false; g.each(x, y, r, t => { if (nearTri(tris, t, x, y, r)) return (hit = true); }); return hit; };
   const under = (x: number, y: number, z: number) => { let hit = false; tops.each(x, y, 0, t => { const zt = zAt(topTris, t, x, y); if (zt === zt && zt >= z + 2) return (hit = true); }); return hit; };
   const classes: StepResult['classes'] = {};
+  const probe = (name: GroundLayer) => { const m = cell.layers[name]; if (!m?.indices.length) return null; const tris = flatten([{ m }]); return { tris, g: new TriGrid(tris, rect, STEPS.binM, pad) }; };
+  const quayG = probe('quay'), kerbG = probe('kerb'), waterG = probe('water');
+  const distTo = (e: { tris: Float32Array; g: TriGrid } | null, x: number, y: number, cap: number) => { if (!e) return cap; for (const r of [0.3, 1, 3, 10]) { if (r > cap) break; let hit = false; e.g.each(x, y, r, t => { if (nearTri(e.tris, t, x, y, r)) return (hit = true); }); if (hit) return r; } return cap; };
   let item = { tri: -1, z: 0 };
   const near = (g: TriGrid, tris: Float32Array, x: number, y: number) => { let hit = false; g.each(x, y, STEPS.declaredReachM, t => { if (nearTri(tris, t, x, y, STEPS.declaredReachM)) return (hit = true); }); return hit; };
   const isDeclared = (x: number, y: number, ridden: boolean) => near(hard, hardTris, x, y) || (!ridden && near(body, deckBodyTris, x, y));
@@ -206,10 +228,12 @@ export function undeclaredSteps(input: StepInput): StepResult {
     }
     pairs[`${layer}>${lower}`] = (pairs[`${layer}>${lower}`] ?? 0) + riser;
     const ridden = PAVED_LAYERS.includes(layer as GroundLayer) && (kind === 'steep' || PAVED_LAYERS.includes(lower as GroundLayer));
-    const cls = stepClass({ kind, layer: layer as GroundLayer, lower, nearDeckTop: within(tops, topTris, x, y, 10), underDeck: under(x, y, item.z), rail20: within(rails, railTris, x, y, 20), rail40: within(rails, railTris, x, y, 40), nearAbutment: within(body, deckBodyTris, x, y, 3), nearDeck30: within(tops, topTris, x, y, 30) });
+    const quayM = distTo(quayG, x, y, 10), kerbM = distTo(kerbG, x, y, 10), waterM = distTo(waterG, x, y, 10), deckM = within(tops, topTris, x, y, 10) ? 10 : 99;
+    const cls = stepClass({ gapM: h, quayM, kerbM, waterM, deckM, kind, layer: layer as GroundLayer, lower, nearDeckTop: within(tops, topTris, x, y, 10), underDeck: under(x, y, item.z), rail20: within(rails, railTris, x, y, 20), rail40: within(rails, railTris, x, y, 40), nearAbutment: within(body, deckBodyTris, x, y, 3), nearDeck30: within(tops, topTris, x, y, 30) });
     const code = input.sources?.[layer as GroundLayer]?.[item.tri], src = input.sources ? sourceOfCode(code ?? 0) ?? 'untraced' : 'untraced';
     const ce = (classes[cls] ??= { riserM2: 0, n: 0, bySource: {} }); ce.riserM2 += riser; ce.n++; ce.bySource[src] = (ce.bySource[src] ?? 0) + riser;
     for (const t of [total, (byLayer[layer] ??= emptyTally())]) { (kind === 'edge' ? t.edgeM : t.steepM2)[b] += amount; t.riserM2 += riser; if (ridden) t.riddenM2 += riser; }
+    input.onItem?.({ x, y, kind, layer, lower, riserM2: riser, gapM: h, cls, ridden, quayM, kerbM, waterM, deckM });
     const s = spot();
     s.riserM2 += riser; if (nearDeck(x, y)) s.nearDeckM2 += riser; if (ridden) s.riddenM2 += riser; s.byClass[cls] = (s.byClass[cls] ?? 0) + riser; if (kind === 'edge') s.edgeM += amount; else s.steepM2 += amount;
     if (h > s.worstGapM) { s.worstGapM = h; s.layer = layer; }
