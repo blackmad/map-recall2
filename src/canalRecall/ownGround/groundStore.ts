@@ -98,7 +98,7 @@ import { deckReach, flatDeckAprons, footprintAxis, movableApproaches, pointInRin
 import { prepareWays, isBridgeWay } from './streets.js';
 import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
 import { allFloorCaps, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
-import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
+import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
 import { APPROACH_M, trackHoldStation, joinVoidEnds, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, holeCarry, holeCrossStations, surveyDeckCaps, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges } from './bridgeGaps.js';
@@ -440,6 +440,14 @@ export class GroundStore {
   private plannerRelief: ((x: number, y: number) => number) | undefined;
   private registeredList: RegisteredDeck[] | undefined;
   /** The reviewed records' road decks in the local frame (registeredDecks.ts); empty unless `dryWayDecks: 'registered'`. */
+  private railRingList?: RegisteredDeck[];
+  /** The reviewed records' rail, metro and tram deck rings (registeredDecks.ts endLiftEdges stops at them), as RegisteredDeck rings. */
+  private get railRings(): readonly RegisteredDeck[] {
+    return (this.railRingList ??= CROSSINGS.filter(r => r.reviewed && r.kind !== 'level' && r.kind !== 'none').flatMap(r => r.plan.decks.filter(d => !ROAD_CARRIES.has(d.carries)).map(d => {
+      const ring = d.ring.map(p => toLocal(p[0], p[1])) as Vec2[], xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
+      return { id: r.id, ring, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as [number, number, number, number], carries: d.carries, grades: [] };
+    })));
+  }
   get registeredDecks(): readonly RegisteredDeck[] {
     if (!this.registeredOn || this.options.crossings === false || !this.relief) return [];
     return (this.registeredList ??= registeredRoadDecks(CROSSINGS, p => toLocal(p[0], p[1]), this.relief.sceneDatumNAP));
@@ -1279,8 +1287,8 @@ export class GroundStore {
         if (stepSurvey) await pace('waydecks-survey-ends');
         // A registered deck's hole range is its way-end stretch: holeCarry reads it from the stretch's ends, not the span's.
         // Deck ends (registeredDecks.ts endLiftEdges): the lift reaches across the survey beside a registered deck's approaches.
-        if (profile.registered && this.options.deckEndLift !== false) {
-          const ride = endLiftEdges(profile, (x, y) => END_LIFT_CLASSES.has(idx.classAt(x, y) ?? ''), this.deckGround, (x, y) => !!registeredDeckAt(this.registeredDecks, x, y));
+        if (profile.registered && this.options.deckEndLift !== false && this.registeredDecks.some(d => d.id === profile.registered && endLiftFor(d))) {
+          const ride = endLiftEdges(profile, (x, y) => END_LIFT_CLASSES.has(idx.classAt(x, y) ?? ''), this.deckGround, (x, y) => !!registeredDeckAt(this.registeredDecks, x, y), (x, y) => !!registeredDeckAt(this.railRings, x, y) || profiles.some(q => q !== profile && !!q.registered && stationDistance(q, x, y) <= Math.max(...q.halfWidth)));
           if (ride) { profile.rideEdges = ride; const b = edgesBox(profile, ride); profile.bbox = [Math.min(profile.bbox[0], b[0]), Math.min(profile.bbox[1], b[1]), Math.max(profile.bbox[2], b[2]), Math.max(profile.bbox[3], b[3])]; }
         }
         if (profile.under && this.options.holeCarried !== false) { const carry = holeCarry(profile.registered && profile.wayEnds ? { ...profile, deck: profile.wayEnds[0] } : profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox)); if (carry) profile.underCarry = carry; }
