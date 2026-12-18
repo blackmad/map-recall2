@@ -282768,20 +282768,20 @@
         "depthMetres": 46.9328670501709,
         "depthCoverage": 0.7356248753945283
       },
-      "triangles": 10935,
-      "bytes": 160704,
+      "triangles": 10851,
+      "bytes": 159692,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9dc817462db6beee",
+        "sourceHash": "1ef774fe57e94e0d",
         "buildVersion": 2,
-        "bytes": 66016,
-        "triangles": 3909
+        "bytes": 65812,
+        "triangles": 3896
       },
       "lod2": {
-        "sourceHash": "9dc817462db6beee",
+        "sourceHash": "1ef774fe57e94e0d",
         "buildVersion": 6,
-        "bytes": 31548,
-        "triangles": 1499
+        "bytes": 31512,
+        "triangles": 1500
       }
     },
     "dejong-lairessestraat-oost": {
@@ -296246,19 +296246,19 @@
         "depthMetres": 28.517942428588867,
         "depthCoverage": 0.7201500613280016
       },
-      "triangles": 9099,
-      "bytes": 147196,
+      "triangles": 9067,
+      "bytes": 146828,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1de6696e206c416b",
+        "sourceHash": "43457659d20d5a83",
         "buildVersion": 2,
         "bytes": 59744,
-        "triangles": 2595
+        "triangles": 2586
       },
       "lod2": {
-        "sourceHash": "1de6696e206c416b",
+        "sourceHash": "43457659d20d5a83",
         "buildVersion": 6,
-        "bytes": 15396,
+        "bytes": 15388,
         "triangles": 399,
         "cap": 400
       }
