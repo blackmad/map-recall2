@@ -2,6 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, slab, type Frame} from './nearbar-kit';
 import {upwardRoofPlane} from './house-geometry';
+import {faceRetailBay} from './hand-block-kit';
 import {holedWall, type HoledOpening, type WallQuad} from '../../src/canalRecall/landmarks/holedWall';
 import {mansardDormers, type MansardDormer, type MansardPoly} from '../../src/canalRecall/landmarks/mansardDormers';
 
@@ -72,7 +73,7 @@ const capUp = (b: BuildingTools, uv: P2[], y: number, c: Col) => b.add(upwardRoo
 const rect = (u0: number, u1: number, v0: number, v1: number): P2[] => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
 
 /** Flat faces with cut openings (holedWall.ts). */
-type Hole = HoledOpening & {back: Col | null};
+type Hole = HoledOpening & {back: Col | null; reveal?: Col};
 type Face = FR & {y0: number; y1: number; c: Col; holes: Hole[]};
 let FACES: Face[] = [];
 function face(F: FR, y0: number, y1: number, c: Col): Face { const x: Face = {...F, y0, y1, c, holes: []}; FACES.push(x); return x; }
@@ -80,7 +81,11 @@ function flushFaces(b: BuildingTools) {
   for (const F of FACES) {
     const hw = holedWall(F.len, F.y0, F.y1, F.holes);
     const tris = (qs: WallQuad[]) => qs.flatMap(q => { const v = q.pts.map(p => P(F.f, p)); return [...v[0], ...v[1], ...v[2], ...v[0], ...v[2], ...v[3]]; });
-    b.add(geom([...tris(hw.face), ...tris(hw.reveals.flat())]), F.c);
+    // a hole with its own reveal colour (an open retail bay's lining, hand-block-kit faceRetailBay) draws its sides in it
+    b.add(geom([...tris(hw.face), ...tris(hw.reveals.filter((_, i) => !F.holes[i].reveal).flat())]), F.c);
+    const byReveal = new Map<Col, WallQuad[]>();
+    F.holes.forEach((h, i) => { if (h.reveal) byReveal.set(h.reveal, [...(byReveal.get(h.reveal) ?? []), ...hw.reveals[i]]); });
+    for (const [c, qs] of byReveal) b.add(geom(tris(qs)), c);
     const byBack = new Map<Col, WallQuad[]>();
     F.holes.forEach((h, i) => { if (h.back) byBack.set(h.back, [...(byBack.get(h.back) ?? []), hw.backs[i]]); });
     for (const [c, qs] of byBack) b.add(geom(tris(qs)), c);
@@ -143,6 +148,12 @@ const pot = (b: BuildingTools, F: FR, t: number, sill: number) => slab(b, F.f, t
 /** Grey downpipe from the cornice to the street. */
 const pipe = (b: BuildingTools, F: FR, t: number, y1: number) => slab(b, F.f, t, 0, 0.12, y1, 0.12, 'bronze', 0.06);
 
+/** A Vomar shop opening from t0 to t1 (live retail, 2D sweep 2026-12-18): the whole shop opening is an open retail bay
+ *  (hand-block-kit faceRetailBay, lined); the live chain front draws the red fascia the glazed opening carried inside it. */
+function vomarBay(b: BuildingTools, F: Face, t0: number, t1: number) {
+  faceRetailBay(b, F as never, t0, t1, [0.1, SHOP_TOP]);
+}
+
 // ---- the red Kinkerstraat bar (w01-157, crop x = u + 0.8) ----------------------------------------------------------------
 /** Window axes: five groups of four on a 1.72 m pitch (w01-157, both captures). */
 const KB_GROUPS = [14.9, 22.6, 30.0, 37.4, 44.85];
@@ -155,8 +166,8 @@ function redBar(b: BuildingTools) {
   for (let k = 0; k < BAYS; k++) {
     const a = k * BAY + POST / 2, c = (k + 1) * BAY - POST / 2, m = (a + c) / 2, w = c - a;
     const vomar = k >= 2;
-    opening(b, low, m, 0.1, w, SHOP_TOP - 0.1, {depth: 0.3, cols: 2, bars: vomar ? [] : [3.3], frame: vomar ? 'red' : 'frame', edge: 0.04});
-    if (vomar) ledgeStrip(b, S.f, m, 3.15, w, SHOP_TOP - 3.2, 0.12, 'red', -0.3 + 0.13);   // the red fascia inside the shop opening
+    if (vomar) vomarBay(b, low, a, c);
+    else opening(b, low, m, 0.1, w, SHOP_TOP - 0.1, {depth: 0.3, cols: 2, bars: [3.3], frame: 'frame', edge: 0.04});
     opening(b, low, m, MEZZ.panel[0], w, MEZZ.panel[1] - MEZZ.panel[0], {depth: 0.12, back: 'green', edge: 0, cols: 2});
     opening(b, low, m, MEZZ.glass[0], w, MEZZ.glass[1] - MEZZ.glass[0], {depth: 0.15, cols: 2, edge: 0.04});
   }
@@ -225,8 +236,7 @@ function eastBlock(b: BuildingTools) {
   const s = face(S, 0, BEIGE_CORNICE[0], 'greyBrick');
   for (const u of [52.2, 53.9, 55.6, 57.2]) for (const sl of SILLS) win(b, s, t(u), sl);
   for (const [u0, u1] of [[51.1, 54.0], [54.4, 57.2]]) ribbon(b, s, t(u0), t(u1), TOP_SILL, TOP_H, 1.4);
-  opening(b, s, S.len / 2, 0.1, S.len - 0.6, SHOP_TOP - 0.1, {depth: 0.3, cols: 3, frame: 'red'});
-  ledgeStrip(b, S.f, S.len / 2, 3.15, S.len - 0.6, SHOP_TOP - 3.2, 0.12, 'red', -0.3 + 0.13);
+  vomarBay(b, s, 0.3, S.len - 0.3);
   cornice(b, S, 0, S.len + 0.35, BEIGE_CORNICE[0], BEIGE_CORNICE[1], 0.35, 'concrete', [true, true]);
   // Da Costastraat side (w03-67, both captures; t = v): five axes, a single and a ribbon on top, the red Vomar doors
   const Ef = fr([E1, 0], [E1, EB_N]);

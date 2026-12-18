@@ -5297,16 +5297,10 @@
   }
  },
  "sarphati-plaza": {
-  "sourceHash": "870496fa8721ab98",
+  "sourceHash": "441bdb8ab8fbd9e8",
   "buildVersion": 2,
-  "bytes": 100244,
-  "triangles": 4876,
-  "lod2": {
-   "sourceHash": "870496fa8721ab98",
-   "buildVersion": 6,
-   "bytes": 32104,
-   "triangles": 1500
-  }
+  "bytes": 101008,
+  "triangles": 4874
  },
  "apollo-hotel": {
   "sourceHash": "4bb31820a7282b1c",
@@ -5517,14 +5511,14 @@
   }
  },
  "kinkerstraat-32": {
-  "sourceHash": "cd54ba0e04ccc98e",
+  "sourceHash": "29f569a6feaf227e",
   "buildVersion": 2,
-  "bytes": 104980,
-  "triangles": 6606,
+  "bytes": 106024,
+  "triangles": 6589,
   "lod2": {
-   "sourceHash": "cd54ba0e04ccc98e",
+   "sourceHash": "29f569a6feaf227e",
    "buildVersion": 6,
-   "bytes": 31712,
+   "bytes": 31212,
    "triangles": 1499
   }
  },

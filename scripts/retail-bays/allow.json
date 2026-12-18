@@ -1014,6 +1014,18 @@
       "kind": "shop-row",
       "why": "2D sweep j: Roche Bobois' shop window (nearest its point on the one-pand block, faceRetailBay) is an open bay",
       "approved": "2026-12-17"
+    },
+    "kinkerstraat-32": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: the Vomar's shop openings under the red bar's steel frame (eight bays) and the east block's are open bays (faceRetailBay in the builder's own holed faces); the two west bays (no live tenant) stay glazed",
+      "approved": "2026-12-17"
+    },
+    "sarphati-plaza": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: America Today's shop front (the middle of the three under the dark fascia) is an open bay; the other two have no live tenant",
+      "approved": "2026-12-17"
     }
   }
 }
