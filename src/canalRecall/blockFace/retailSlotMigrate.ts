@@ -153,7 +153,24 @@ const canon = (v: unknown): string => JSON.stringify(v, (_k, x) => x && typeof x
  * shopfront is not found in the text.
  */
 export function rewriteShopfrontText(raw: string, pairs: MigrateResult['pairs']): string {
-  const left = pairs.map(p => ({key: canon(p.shopfront), slot: p.retailSlot, used: false}));
+  return rewriteShopfrontObjects(raw, pairs.map(p => ({shopfront: p.shopfront, key: 'retailSlot', value: p.retailSlot, ownKey: {paint: 'colour'}})));
+}
+
+/** One shopfront object to replace: the old value, the member key it goes under and its new value. */
+export interface ShopfrontEdit {
+  shopfront: Partial<ShopfrontIntent>; key: 'shopfront' | 'retailSlot'; value: object;
+  /** A new member's text is copied from this old member when their values are equal (`paint` <- `colour`). */
+  ownKey?: Record<string, string>;
+}
+
+/**
+ * The general form of `rewriteShopfrontText` (the bespoke slot, blockFace/bespokeSlot.ts, also edits shopfronts in
+ * place): each `"shopfront": {...}` in the houses whose value equals an edit's `shopfront` becomes `"<key>": <value>`,
+ * every member whose value is unchanged copied as the file wrote it, in the file's own indentation (a one-line object
+ * stays on one line). Throws when an edited shopfront is not found in the text.
+ */
+export function rewriteShopfrontObjects(raw: string, edits: ShopfrontEdit[]): string {
+  const left = edits.map(e => ({key: canon(e.shopfront), edit: e, used: false}));
   let out = '', from = 0;
   // Only the houses hold migrated shopfronts: a face's own `types` library can carry an identical shopfront text,
   // which stays (schuyt-18-34), so the scan starts and ends at the top-level `houses` value.
@@ -170,16 +187,16 @@ export function rewriteShopfrontText(raw: string, pairs: MigrateResult['pairs'])
     const members = membersOf(text), multiline = text.includes('\n');
     const lineStart = raw.lastIndexOf('\n', m.index) + 1, base = /^\s*/.exec(raw.slice(lineStart))![0];
     const inner = multiline ? (/\n(\s*)"/.exec(text)?.[1] ?? base + ' ') : '';
-    const parts = Object.entries(hit.slot).map(([k, v]) => {
-      const own = members.get(k === 'paint' ? 'colour' : k);
+    const parts = Object.entries(hit.edit.value).map(([k, v]) => {
+      const own = members.get(hit.edit.ownKey?.[k] ?? k);
       return `${JSON.stringify(k)}: ${own !== undefined && canon(JSON.parse(own)) === canon(v) ? own : JSON.stringify(v)}`;
     });
     const body = !parts.length ? '{}' : multiline ? `{\n${parts.map(p => inner + p).join(',\n')}\n${base}}` : `{${parts.join(', ')}}`;
-    out += raw.slice(from, m.index) + `"retailSlot": ${body}`;
+    out += raw.slice(from, m.index) + `${JSON.stringify(hit.edit.key)}: ${body}`;
     from = v1;
     re.lastIndex = v1;
   }
   const missing = left.filter(l => !l.used).length;
-  if (missing) throw Error(`${missing} converted shopfront(s) not found in the intent text`);
+  if (missing) throw Error(`${missing} edited shopfront(s) not found in the intent text`);
   return out + raw.slice(from);
 }
