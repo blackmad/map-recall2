@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Food Center gate: the coloured triangles on the half-dome (2026-12-18)
+
+- David sent the photo of the gate: the white half-disc carries a ring of seven coloured triangles (green at the feet, orange and
+  pale blue over the top, the middle pair pointing down) above FOOD CENTER AMSTERDAM. Drawn as plain flat triangles placed by
+  eye in `food-center-gate-builder.ts` (`TRIANGLES`), palette names green/red/copper in the spec and material-slot tags.
+
 ## Signature shopfronts, group 1 (2026-12-17)
 
 David's custom-model order (2026-12-17) starts with signature shopfronts. Dijkman Muziek (Rozengracht, notes d9cd87e3,

@@ -1,5 +1,5 @@
 {
-  "toolchain": "db027f1423aa74e9186e5789ca4a253224d87e77588622d3462b721c2baeebd2",
+  "toolchain": "f64ba5ac9a777976007b3e9a86b00c408d3df46bd2cfa82c46d40930f8feef5f",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -187,6 +187,7 @@
     "diamantbuurt-granaatstraat": "cdfe2c5a64657a6cf3161ff9b1b21a2e56ec7a6d5bc04659dd4c1a51e2615e53",
     "diamantbuurt-israelskade": "0cfb1c6e5be3b4722238c60bf829d5be15be7cb295d8339ecaaec037edb0571f",
     "diamantbuurt-smaragdstraat": "327ce7431177c9ce06507d8f0faadbdcb29390bd3bd2f885ce0e74f3cfe63ce0",
+    "dijkman-muziek": "d4dcdf691222938aa091d3cc5227c85989873bab5abf020653bbee71a7ebc65a",
     "dikker-thijs-leidsestraat": "0d75b1812943c3f95117887b9cb9c098a70a7cafb44d60b6ae1bcafaf2fcec1e",
     "doelen-hotel": "efd7eb72338c27bd83c8367de27a2e6834f4860af1d7a4745af72d6a70b9a21a",
     "dominicus-savius-school": "62e73153a26c303bf29447ef73d513812c9d7ba5c70eb154127924b7ebc5b6ca",
@@ -249,6 +250,7 @@
     "fire-station-zebra": "b74f0fc6c00bfc2cf6dc3639478e438417641868fbf34364a42aa38a2694ac06",
     "flevoparkbad": "35cf9100ba340527569a0b2b842254d4f74df83a857f0e2a119aa18698b0c703",
     "foam": "1f9aa2e9be53a2ddebb29d8cc1aaf50e10839ede3931389450e5b3f2805b4972",
+    "food-center-gate": "e9d107965f8eee8cc8f8ebcda9486c52a2484e74aeab395a41abb4ad688f9655",
     "forum-office": "1b7de73cd71fa95bfddc62e782561cb6783971272532fbde86c44180955b73ed",
     "frascati": "7091c53b69d3a885c45af18f239bf3ccbd99b9d0a1454f447224a430973edf34",
     "gandhi-churchill-laan": "8182164f18636be3efcfffb5b7cbcfab03abbf5f2af403cba49d74d0b3c98439",
@@ -590,6 +592,7 @@
     "nieuwe-herengracht-93-143": "c8cfb0c8d60b1c8d07edbb146f9ca33f1cd4a7638e7e666267495ad7b024a2f9",
     "nieuwe-kerk": "b1991b2efa038e9262ba28c5212ae2e356d09003517ff24abd7d87bc4924de84",
     "nieuwe-spiegelstraat-2-18": "70a4b4a909d700ada958d11b18a3c1ffa86afd5e960e126701bb7b523f9c5093",
+    "nieuwe-waalse-kerk": "9ab39be3475ea10ec8279c07938c91dd64f60ddd37cb3b06618d48dcd109981c",
     "nieuwen-amstel-churchill-oost": "036e7f346c49a66307338fa012dec9b590bdb75ea496b2379734de76ad649a07",
     "nieuwen-amstel-churchill-west": "1eaf9c229e7daf3f4246aecda8ec2a214ba3f618e5b947b1acd71c9eee79d51d",
     "nieuwen-amstel-maasstraat": "235a84932b178ce3dc4360762ed00f835d38972f9aaf695bdf8f0d6ccccf66aa",
@@ -769,6 +772,7 @@
     "snackbar-constantijn": "c2ec96290d9c953bec5e0cbba43eeb7346c8248a45612726803e78813a46ffd6",
     "social-history": "92abbd956f5efbc9a9c526229a33ba2b1668f84c4cfec5e1e2d902af537da515",
     "sofitel-the-grand-1926": "1e03b9a8dc1fe91100fa1e9c0c30838a7d2e0e284aa7df53c221d228aa0ad314",
+    "soundgarden": "f6cadc73c82a962606c4db5fee8d800bab49d1a5659632abee5cca5cdb1bee80",
     "spaarbank-singel-548": "e1ad2282ffdd7fb6b5dc0e0c151fcdf50ea1fa7a064a3b44807f79c5a9e3918f",
     "spanjemonument": "e6211869fccfa8690850fbae82650e97b0c7408f6a89c9e9061d2337bc7b25cd",
     "sphinx-hotel": "84f544fafd1e78619bb06a5571f64903993bf2e7f41c410a39a14f3da6f6d2aa",
@@ -948,10 +952,6 @@
     "zuiderbad": "35378e7fcbc3a509149e64ab920d9d409a5298e89e0a3d64b7499ee86bc60ab4",
     "zuiderkerk": "6ada97fd4bc8c4e21ea04365ca115b4118fd55dc6fecc5b07bdcc898f19cc41d",
     "zuiveringshal-west": "161cca3e456439ac8b39b512536594043e528136a160c4be308c2f98ce9be1b7",
-    "zwembad-bijlmer": "4a03df87a78e13ad66e8939f534e5be6d62d5cbd9670401c21b94e87f0e6d6ce",
-    "dijkman-muziek": "d4dcdf691222938aa091d3cc5227c85989873bab5abf020653bbee71a7ebc65a",
-    "food-center-gate": "14433b44b909af9cd8585c5fd1d86371c8c7679e5ccc44ca011c70f9668de413",
-    "nieuwe-waalse-kerk": "9ab39be3475ea10ec8279c07938c91dd64f60ddd37cb3b06618d48dcd109981c",
-    "soundgarden": "f6cadc73c82a962606c4db5fee8d800bab49d1a5659632abee5cca5cdb1bee80"
+    "zwembad-bijlmer": "4a03df87a78e13ad66e8939f534e5be6d62d5cbd9670401c21b94e87f0e6d6ce"
   }
 }
