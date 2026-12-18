@@ -1,0 +1,105 @@
+// levels.ts (levels step 1, lane levels-step1-20261218): OSM level, BGT cross-check, crossings, structure kind, exceptions.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chooseStructure, exceptions, findCrossings, osmLevel, stationVerdict, SurfaceIndex, wayClass, wayLevels, type BgtSurface, type LevelWay, type Sign, type Vec2 } from './levels.ts';
+
+const box = (x0: number, y0: number, x1: number, y1: number): Vec2[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]];
+const surf = (id: string, h: number, rings: Vec2[][], deck = false, kind?: string): BgtSurface => ({ id, h, deck, kind, rings });
+const way = (id: number, tags: Record<string, string>, points: Vec2[]): LevelWay => ({ id, tags, points });
+
+test('osm level: bridge ≥ 1, tunnel ≤ −1 whatever the layer; layer orders; covered kept and reported', () => {
+  assert.equal(osmLevel({ bridge: 'yes' }).level, 1);
+  assert.equal(osmLevel({ bridge: 'viaduct', layer: '2' }).level, 2);
+  assert.equal(osmLevel({ bridge: 'yes', layer: '-1' }).level, 1);
+  assert.equal(osmLevel({ tunnel: 'yes' }).level, -1);
+  assert.equal(osmLevel({ tunnel: 'yes', layer: '-2' }).level, -2);
+  assert.equal(osmLevel({ tunnel: 'yes', layer: '1' }).level, -1);
+  assert.equal(osmLevel({ location: 'underground' }).level, -1);
+  assert.equal(osmLevel({ layer: '1' }).level, 1);
+  assert.equal(osmLevel({ bridge: 'no', tunnel: 'no' }).level, 0);
+  const c = osmLevel({ covered: 'yes' });
+  assert.equal(c.level, 0); assert.equal(c.covered, true);
+  assert.equal(osmLevel({ bridge: 'yes', 'bridge:structure': 'truss' }).structure, 'truss');
+});
+
+test('way class: highway, path, rail; platforms and areas are not ordered', () => {
+  assert.equal(wayClass({ highway: 'secondary' }), 'highway');
+  assert.equal(wayClass({ highway: 'cycleway' }), 'path');
+  assert.equal(wayClass({ railway: 'subway' }), 'rail');
+  assert.equal(wayClass({ highway: 'platform' }), null);
+  assert.equal(wayClass({ highway: 'pedestrian', area: 'yes' }), null);
+});
+
+test('station verdict: a stack agrees with either member; one sign only disagrees; nothing is silent', () => {
+  assert.equal(stationVerdict(1, new Set<Sign>([0, 1])), 'agree');
+  assert.equal(stationVerdict(0, new Set<Sign>([0, 1])), 'agree');
+  assert.equal(stationVerdict(1, new Set<Sign>([0])), 'disagree');
+  assert.equal(stationVerdict(-1, new Set<Sign>([0])), 'disagree');
+  assert.equal(stationVerdict(0, new Set<Sign>()), 'silent');
+});
+
+test('surfaces: a deck (dek) is up at any h; piers and abutments say nothing; holes respected', () => {
+  const idx = new SurfaceIndex([
+    surf('street', 0, [box(0, 0, 100, 10)]),
+    surf('deck', 1, [box(40, -20, 60, 30)], true, 'dek'),
+    surf('pier', 0, [box(45, 2, 47, 4)], true, 'pijler'),
+    surf('holed', 0, [box(200, 0, 220, 20), box(205, 5, 215, 15)]),
+  ]);
+  assert.deepEqual([...idx.signsAt([10, 5])], [0]);
+  assert.deepEqual([...idx.signsAt([46, 3])].sort(), [0, 1]);
+  assert.deepEqual([...idx.signsAt([210, 10])], []);
+  assert.deepEqual([...idx.signsAt([202, 10])], [0]);
+});
+
+test('way levels: a bridge over a street stacks and agrees; a bridge on ground only disagrees, in sections', () => {
+  const idx = new SurfaceIndex([surf('street', 0, [box(0, 0, 100, 10)]), surf('deck', 1, [box(40, -20, 60, 30)], true, 'dek'), surf('ground', 0, [box(-10, 100, 200, 110)])]);
+  const signs = (p: Vec2) => idx.signsAt(p);
+  const over = wayLevels(way(1, { highway: 'secondary', bridge: 'yes' }, [[50, -18], [50, 28]]), signs)!;
+  assert.equal(over.verdict, 'agree');
+  const flat = wayLevels(way(2, { highway: 'footway', bridge: 'yes' }, [[0, 105], [100, 105]]), signs)!;
+  assert.equal(flat.verdict, 'disagree');
+  assert.equal(flat.sections.length, 1);
+  assert.equal(flat.sections[0].bgtSign, 0);
+  const none = wayLevels(way(3, { highway: 'residential' }, [[0, 500], [100, 500]]), signs)!;
+  assert.equal(none.verdict, 'silent');
+  const ex = exceptions([over, flat, none]);
+  assert.equal(ex.length, 1);
+  assert.equal(ex[0].kind, 'osm-up-bgt-ground');
+});
+
+test('crossings: by tags; by a BGT raised polygon over a ground one with no bridge tag; at grade none; shared node none', () => {
+  // A street east–west on h 0; a road north–south on a deck over it (no bridge tag), ground beyond the deck's ends.
+  const idx = new SurfaceIndex([
+    surf('street', 0, [box(-100, -8, 100, 8)]),
+    surf('deck', 1, [box(-6, -30, 6, 30)]),
+    surf('north', 0, [box(-6, 30, 6, 80)]), surf('south', 0, [box(-6, -80, 6, -30)]),
+  ]);
+  const signs = (p: Vec2) => idx.signsAt(p);
+  const street = way(1, { highway: 'motorway' }, [[-100, 0], [100, 0]]);
+  const over = way(2, { highway: 'secondary' }, [[0, -80], [0, 80]]);
+  const tagged = way(3, { highway: 'cycleway', bridge: 'yes' }, [[-50, -20], [-50, 20]]);
+  const grade = way(4, { highway: 'footway' }, [[80, -60], [80, 60]]);
+  const joined = way(5, { highway: 'service' }, [[-100, 0], [-100, 40]]);
+  const cs = findCrossings([street, over, tagged, grade, joined], signs);
+  const byPair = new Map(cs.map(c => [`${c.a}-${c.b}`, c]));
+  assert.equal(byPair.get('1-2')?.source, 'bgt');
+  assert.equal(byPair.get('1-2')?.upper, 2);
+  assert.equal(byPair.get('1-3')?.source, 'osm');
+  assert.equal(byPair.get('1-3')?.upper, 3);
+  assert.equal(byPair.has('1-4'), false);
+  assert.equal(byPair.has('1-5'), false);
+  assert.equal(byPair.get('1-2')?.angleDeg, 90);
+});
+
+test('structure kind: rules in order, record first', () => {
+  const base = { upperStructures: [], tracks: 1, lowerClass: 'highway' as const, widthAcrossM: 12, spanM: 20, embankmentM: null };
+  assert.equal(chooseStructure(base).kind, 'slab-abutments');
+  assert.equal(chooseStructure({ ...base, override: 'masonry-arches' }).kind, 'masonry-arches');
+  assert.equal(chooseStructure({ ...base, upperStructures: ['truss'] }).kind, 'steel-truss');
+  assert.equal(chooseStructure({ ...base, tracks: 4 }).kind, 'roofed-passage');
+  assert.equal(chooseStructure({ ...base, widthAcrossM: 25 }).kind, 'roofed-passage');
+  assert.equal(chooseStructure({ ...base, tracks: 4, lowerClass: 'rail' }).kind, 'slab-abutments');
+  assert.equal(chooseStructure({ ...base, spanM: 12, embankmentM: 3 }).kind, 'embankment-portal');
+  assert.equal(chooseStructure({ ...base, spanM: 12, embankmentM: 1 }).kind, 'slab-abutments');
+  assert.equal(chooseStructure({ ...base, spanM: 90 }).kind, 'viaduct-piers');
+});

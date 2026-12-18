@@ -27,6 +27,7 @@ export interface OsmGroundExtract {
 }
 
 /** Tags (and their `:` sub-keys) the extract keeps; everything else is dropped at build time. */
+/** Kept with their `:` subkeys (fetch-osm-ground.ts), so `bridge` keeps `bridge:structure` (levels step 1 checked: 16 beam ways city-wide, no truss). */
 export const KEPT_TAGS = ['highway', 'name', 'width', 'est_width', 'lanes', 'sidewalk', 'cycleway', 'surface', 'bridge', 'layer', 'tunnel', 'oneway', 'footway', 'area', 'service', 'bicycle', 'segregated', 'railway', 'embedded_rails', 'crossing', 'covered', 'level', 'cyclestreet', 'bicycle_road'];
 
 export function areaKind(tags: Record<string, string>): AreaKind | null {
