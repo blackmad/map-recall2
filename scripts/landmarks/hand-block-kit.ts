@@ -398,6 +398,7 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
   if (span.some(G => G.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1))) return false;
   const o: OpenOpts = {depth: 0.18, frame: 'frame', sill: false, ...defaults, ...win.o};
   if (win.bay) registerBay(F, t, win, o);
+  if (process.env.RETAIL_BAY_SURVEY && win.y[0] < 1.6 && win.y[1] - win.y[0] >= 1.5) surveyLog(F, t, win, o);
   opening(b, F, t, win.y[0], w, win.y[1] - win.y[0], o);
   // the faces above take the same hole (holedWall clips it to each face; no reveal where it runs on into the next face)
   for (const G of span.slice(1)) G.holes.push({...F.holes[F.holes.length - 1]});
@@ -408,6 +409,13 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
   }
   if (win.shutters) drawShutters(b, F, t, w, win.y, win.shutters);
   return true;
+}
+/** `RETAIL_BAY_SURVEY=1`: one JSON line per ground-floor opening cut (front tag, s, width, y, native ends and normal, whether
+ *  it is a bay), read by scripts/retail-bays/survey.ts to tell which pand each shop window lies on. Off: nothing. */
+function surveyLog(F: Face, t: number, win: Win, o: OpenOpts) {
+  const a = at(F, t - win.w / 2, 0, 0), c = at(F, t + win.w / 2, 0, 0);
+  console.log('RETAIL_BAY_SURVEY ' + JSON.stringify({front: BAY_FRONT, s: +win.s.toFixed(3), w: +win.w.toFixed(3), y: win.y, a: [a[0], a[2]], b: [c[0], c[2]],
+    n: [F.f.n[0], F.f.n[1]], bay: !!win.bay, glass: o.glass ?? null, cols: o.cols ?? null}));
 }
 /** Clamps an open retail bay's depth inside the shell (`o.depth` is set to the clamped depth) and records the cut. */
 function registerBay(F: Face, t: number, win: Win, o: OpenOpts) {
