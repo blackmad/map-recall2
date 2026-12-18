@@ -9,6 +9,9 @@
 // outline >= 20 m and >= 3.5 x as long as wide with no form; it fills only what the two
 // earlier passes left unseen). Boats nobody labelled keep the footprint classifier; a ship hull
 // nobody could see (trees, shadow) keeps the hash split between barge and hullbox.
+//   levels      storeys measured on the AHN4 DSM (storey-levels.json, storeys.ts), marked
+//               levelsFrom: 'ahn', on every boat OSM gives no building:levels and the photo
+//               pass did not find stale; OSM's tag wins where both exist.
 //   npx tsx scripts/houseboat-kinds/enrich.ts            -> tmp/houseboats/houseboats.json + report
 //   npx tsx scripts/houseboat-kinds/enrich.ts --publish  -> also public/data/extracts/amsterdam/houseboats.json
 //   npx tsx scripts/houseboat-kinds/enrich.ts --check    -> fail if the published labels drifted
@@ -24,6 +27,11 @@ const extract: Extract = JSON.parse(fs.readFileSync(PUBLISHED, 'utf8'));
 const { boats: sample }: { boats: Record<string, { label: string; note?: string }> } = JSON.parse(fs.readFileSync('scripts/houseboat-kinds/labels.json', 'utf8'));
 const { boats: city }: { boats: Record<string, string> } = JSON.parse(fs.readFileSync('scripts/houseboat-kinds/city-labels.json', 'utf8'));
 const { boats: rect }: { boats: Record<string, string> } = JSON.parse(fs.readFileSync('scripts/houseboat-kinds/rect-labels.json', 'utf8'));
+const { boats: storeys }: { boats: Record<string, number> } = JSON.parse(fs.readFileSync('scripts/houseboat-kinds/storey-levels.json', 'utf8'));
+/** A boat with its storeys measured (G7): `levels` came from AHN, not OSM. */
+type Measured = Houseboat & { levelsFrom?: 'ahn' };
+/** The measured levels a boat takes: none where OSM tags them or the berth is empty. */
+const measuredLevels = (b: Houseboat, stale: boolean | undefined) => (!stale && !b.levels && storeys[b.id]) || undefined;
 
 type Fact = { form?: HouseboatKind; stale?: true; cabinShare?: number; roofShape?: 'flat' | 'gable' };
 /** A city/rect code: a | ag | b<d> | h<d> | e | s | u. */
@@ -49,10 +57,11 @@ export function labelledFact(id: string): Fact | null {
   return r === 'a' ? { form: 'ark', roofShape: 'flat' } : codeFact(r);
 }
 
-const strip = ({ form, stale, cabinShare, roofHex, roofShape, ...rest }: Houseboat) => rest;
+// Measured levels go with their marker; OSM's levels stay.
+const strip = ({ form, stale, cabinShare, roofHex, roofShape, levelsFrom, ...rest }: Measured): Houseboat => (levelsFrom ? (({ levels, ...r }) => r)(rest) : rest);
 if (process.argv.includes('--check')) {
   // Labels and published facts agree (colours come from the photo cache and are not rechecked).
-  const wrong = extract.boats.filter(b => { const f = labelledFact(b.id) ?? {}; return b.form !== f.form || b.stale !== f.stale || b.cabinShare !== f.cabinShare || b.roofShape !== f.roofShape; });
+  const wrong = (extract.boats as Measured[]).filter(b => { const f = labelledFact(b.id) ?? {}; const m = measuredLevels(strip(b), f.stale); return b.form !== f.form || b.stale !== f.stale || b.cabinShare !== f.cabinShare || b.roofShape !== f.roofShape || (b.levelsFrom ? b.levels : undefined) !== m; });
   if (wrong.length) { console.error(`${PUBLISHED}: ${wrong.length} boats disagree with the labels (first ${wrong[0].id}); run scripts/houseboat-kinds/enrich.ts --publish`); process.exit(1); }
   console.log(`${PUBLISHED}: photo facts in sync with labels (${extract.boats.filter(b => b.form || b.stale).length} boats)`);
   process.exit(0);
@@ -68,7 +77,9 @@ const tally: Record<string, number> = {};
 const bump = (k: string) => { tally[k] = (tally[k] ?? 0) + 1; };
 for (const boat of extract.boats) {
   const base = strip(boat), fact = labelledFact(boat.id), px = pixels[boat.id];
-  const next: Houseboat = { ...base, ...(fact ?? {}) };
+  const next: Measured = { ...base, ...(fact ?? {}) };
+  const levels = measuredLevels(base, fact?.stale);
+  if (levels) { next.levels = levels; next.levelsFrom = 'ahn'; }
   // No colour where the labeller saw trees or shadow over the outline instead of a roof.
   const unseen = city[boat.id] === 'u' || (sample[boat.id]?.label === 'none' && !fact) || (!fact && rect[boat.id] === 'u');
   if (!fact?.stale && !unseen && px) next.roofHex = ROOF_CLASS_HEX[roofClass(px.core ?? px.inner)];
@@ -78,7 +89,7 @@ for (const boat of extract.boats) {
   const hull = f ? classifyHouseboatHull(f.local, f.length, f.width) : 'ark';
   bump(fact?.stale ? 'stale' : fact?.form ? `photo:${fact.form}` : hull === 'ark' ? 'footprint:ark' : 'hash:ship');
 }
-const text = JSON.stringify({ ...extract, photo: 'form, stale, cabinShare, roofShape and roofHex read off the PDOK 8 cm orthophoto (Actueel_orthoHR, CC BY 4.0), 2026-10-16 and 2026-12-17; scripts/houseboat-kinds/enrich.ts' , boats: out });
+const text = JSON.stringify({ ...extract, photo: 'form, stale, cabinShare, roofShape and roofHex read off the PDOK 8 cm orthophoto (Actueel_orthoHR, CC BY 4.0), 2026-10-16 and 2026-12-17; levels with levelsFrom ahn measured on the AHN4 0.5 m DSM (CC0), 2026-12-18; scripts/houseboat-kinds/enrich.ts', boats: out });
 fs.mkdirSync('tmp/houseboats', { recursive: true });
 fs.writeFileSync(STAGING, text);
 
@@ -96,6 +107,12 @@ const candidates = extract.boats.filter(b => { const f = houseboatFrame(b); retu
 const outById = new Map(out.map(b => [b.id, b]));
 const candNow = candidates.reduce((m, b) => { const k = drawn(outById.get(b.id)!); m[k] = (m[k] ?? 0) + 1; return m; }, {} as Record<string, number>);
 console.log(`rectangle candidates (published extract): ${candidates.length}, drawn now`, candNow);
+{
+  const m = (out as Measured[]).filter(b => b.levelsFrom === 'ahn'), was = (extract.boats as Measured[]).filter(b => b.levelsFrom === 'ahn').length;
+  const byLevel = m.reduce((a, b) => { a[b.levels!] = (a[b.levels!] ?? 0) + 1; return a; }, {} as Record<number, number>);
+  const arks2 = m.filter(b => b.levels! > 1 && drawn(b) === 'ark').length;
+  console.log(`levels measured on ${m.length} boats (was ${was}): ${JSON.stringify(byLevel)}; ${arks2} drawn arks gain an upper storey; OSM-tagged ${out.filter(b => b.levels && !(b as Measured).levelsFrom).length}`);
+}
 console.log(`roofShape read on ${out.filter(b => b.roofShape).length} arks (${out.filter(b => b.roofShape === 'gable').length} gable)`);
 console.log(`${(Buffer.byteLength(text) / 1024).toFixed(0)} KB (was ${(fs.statSync(PUBLISHED).size / 1024).toFixed(0)} KB) -> ${STAGING}`);
 if (process.argv.includes('--publish')) { fs.writeFileSync(PUBLISHED, text); console.log(`published -> ${PUBLISHED}`); }

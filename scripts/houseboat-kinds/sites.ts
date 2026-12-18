@@ -22,6 +22,7 @@ export const SITES: Record<string, { at: [number, number]; half: number; note: s
   prinsengracht: { at: [4.88268, 52.36930], half: 55, note: 'Prinsengracht south of the Houseboat Museum: arks and barges', focus: 'w266659815' },
   'barge-row': { at: [4.96500, 52.38190], half: 55, note: 'Zeeburg, Nieuwe Vaart: a row of converted barges (woonschepen)', focus: 'w280843674' },
   museumhaven: { at: [4.91270, 52.37330], half: 90, note: 'Museumhaven, Oosterdok between NEMO and the Scheepvaartmuseum' },
+  storeys: { at: [4.84815, 52.34165], half: 40, note: 'G7: arks whose AHN cabin top reads two storeys (w276997922, w276997937)' },
 };
 
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
