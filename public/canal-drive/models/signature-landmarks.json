@@ -186235,21 +186235,21 @@
         "depthMetres": 82.11068606376648,
         "depthCoverage": 0.8395775671141767
       },
-      "triangles": 25783,
-      "bytes": 352304,
+      "triangles": 25391,
+      "bytes": 348024,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f1d8f565c70fa42d",
+        "sourceHash": "1d610b9d7e7decf0",
         "buildVersion": 3,
-        "bytes": 171620,
-        "triangles": 11504,
+        "bytes": 173244,
+        "triangles": 11527,
         "far": true
       },
       "lod2": {
-        "sourceHash": "f1d8f565c70fa42d",
+        "sourceHash": "1d610b9d7e7decf0",
         "buildVersion": 6,
-        "bytes": 19032,
-        "triangles": 684,
+        "bytes": 19572,
+        "triangles": 687,
         "cap": 700
       }
     },
@@ -187261,14 +187261,14 @@
       "bytes": 462228,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1c61afbdffadd6fa",
+        "sourceHash": "7b8605618d57056f",
         "buildVersion": 3,
         "bytes": 215952,
         "triangles": 15007,
         "far": true
       },
       "lod2": {
-        "sourceHash": "1c61afbdffadd6fa",
+        "sourceHash": "7b8605618d57056f",
         "buildVersion": 6,
         "bytes": 18988,
         "triangles": 695,
@@ -188323,14 +188323,14 @@
       "bytes": 414584,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3e05270b46dc4e69",
+        "sourceHash": "e01a15385cf0b55e",
         "buildVersion": 3,
         "bytes": 195572,
         "triangles": 13248,
         "far": true
       },
       "lod2": {
-        "sourceHash": "3e05270b46dc4e69",
+        "sourceHash": "e01a15385cf0b55e",
         "buildVersion": 6,
         "bytes": 18328,
         "triangles": 685,
@@ -189282,14 +189282,14 @@
       "bytes": 460528,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "174ba690b366be0b",
+        "sourceHash": "5d6774004676e67f",
         "buildVersion": 3,
         "bytes": 211176,
         "triangles": 14648,
         "far": true
       },
       "lod2": {
-        "sourceHash": "174ba690b366be0b",
+        "sourceHash": "5d6774004676e67f",
         "buildVersion": 6,
         "bytes": 19148,
         "triangles": 694,
@@ -190172,21 +190172,21 @@
         "depthMetres": 80.15751361846924,
         "depthCoverage": 0.7463455644177769
       },
-      "triangles": 28727,
-      "bytes": 387312,
+      "triangles": 28363,
+      "bytes": 383836,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f7a7a11e20aeb67d",
+        "sourceHash": "278c74cc4c5eaac8",
         "buildVersion": 3,
-        "bytes": 186712,
-        "triangles": 12748,
+        "bytes": 188324,
+        "triangles": 12758,
         "far": true
       },
       "lod2": {
-        "sourceHash": "f7a7a11e20aeb67d",
+        "sourceHash": "278c74cc4c5eaac8",
         "buildVersion": 6,
-        "bytes": 18568,
-        "triangles": 698,
+        "bytes": 18828,
+        "triangles": 692,
         "cap": 700
       }
     },
@@ -238486,20 +238486,20 @@
         "depthMetres": 30.727939128875732,
         "depthCoverage": 0.38896125479589533
       },
-      "triangles": 13839,
-      "bytes": 188436,
+      "triangles": 13735,
+      "bytes": 188412,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c86fd670fa30a602",
+        "sourceHash": "496d2b18ed800f8d",
         "buildVersion": 2,
-        "bytes": 74224,
-        "triangles": 4749
+        "bytes": 75296,
+        "triangles": 4723
       },
       "lod2": {
-        "sourceHash": "c86fd670fa30a602",
+        "sourceHash": "496d2b18ed800f8d",
         "buildVersion": 6,
-        "bytes": 13904,
-        "triangles": 599,
+        "bytes": 14404,
+        "triangles": 600,
         "cap": 600
       }
     },
@@ -275864,20 +275864,20 @@
         "depthMetres": 20.875267028808594,
         "depthCoverage": 1.1163244400432404
       },
-      "triangles": 8763,
-      "bytes": 129352,
+      "triangles": 8665,
+      "bytes": 128836,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d14647899b898596",
+        "sourceHash": "6113701aeb1c5581",
         "buildVersion": 2,
-        "bytes": 61188,
-        "triangles": 3415
+        "bytes": 61112,
+        "triangles": 3395
       },
       "lod2": {
-        "sourceHash": "d14647899b898596",
+        "sourceHash": "6113701aeb1c5581",
         "buildVersion": 6,
-        "bytes": 15076,
-        "triangles": 600,
+        "bytes": 15060,
+        "triangles": 599,
         "cap": 600
       }
     },
@@ -282757,7 +282757,7 @@
           4.85402363,
           52.35877819
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -5.9604645663569045e-9,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -282768,20 +282768,20 @@
         "depthMetres": 46.9328670501709,
         "depthCoverage": 0.7356248753945283
       },
-      "triangles": 11319,
-      "bytes": 164560,
+      "triangles": 10851,
+      "bytes": 159692,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3d1909d5247fdeb9",
+        "sourceHash": "1ef774fe57e94e0d",
         "buildVersion": 2,
-        "bytes": 65068,
-        "triangles": 3953
+        "bytes": 65812,
+        "triangles": 3896
       },
       "lod2": {
-        "sourceHash": "3d1909d5247fdeb9",
+        "sourceHash": "1ef774fe57e94e0d",
         "buildVersion": 6,
-        "bytes": 31900,
-        "triangles": 1499
+        "bytes": 31512,
+        "triangles": 1500
       }
     },
     "dejong-lairessestraat-oost": {

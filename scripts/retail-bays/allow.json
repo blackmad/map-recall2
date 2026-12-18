@@ -852,6 +852,36 @@
       "kind": "shop-row",
       "why": "2D sweep: 9's wooden shop front, 10's two shop windows and 12's are open bays inside their puis",
       "approved": "2026-12-17"
+    },
+    "sportstraat-gratama-noord": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the shop front's windows between the brick piers under the white fascia are open bays (gratama-haga-builder shop kind)",
+      "approved": "2026-12-17"
+    },
+    "theseusstraat-gratama-zuid": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the shop front's windows between the brick piers under the white fascia are open bays (gratama-haga-builder shop kind)",
+      "approved": "2026-12-17"
+    },
+    "roodenburgh-surinamestraat": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: the Surinamestraat shops between their brick piers, the corner blocks' and Baarsjesweg 310-314's shop windows are open bays",
+      "approved": "2026-12-17"
+    },
+    "loogman-maasstraat": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: Maasstraat 1-23's shop windows are open bays; the one at 37.9 m is not cut by the kit (pre-existing)",
+      "approved": "2026-12-17"
+    },
+    "nieuwen-amstel-maasstraat": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep: Maasstraat 27-31's three shop fronts and the Churchill-laan corner shop are open bays; the third Maasstraat bay is 0.75 m deep (the tower's side wall beside it)",
+      "approved": "2026-12-17"
     }
   }
 }

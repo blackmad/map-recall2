@@ -192,13 +192,13 @@
       "dateSource": "asset-update"
     },
     "amstel-127-135.lod1": {
-      "updatedAt": "2026-12-18T00:25:42.817Z",
-      "version": "caf634343da0d4ee",
+      "updatedAt": "2026-12-18T00:27:04.621Z",
+      "version": "16573d1aeb53e5ef",
       "dateSource": "asset-update"
     },
     "amstel-127-135.lod2": {
-      "updatedAt": "2026-12-18T00:25:44.597Z",
-      "version": "dc095c40c18be6b4",
+      "updatedAt": "2026-12-18T00:27:05.469Z",
+      "version": "05a4744cbe28384b",
       "dateSource": "asset-update"
     },
     "amstel-179": {
@@ -7537,18 +7537,18 @@
       "dateSource": "asset-update"
     },
     "loogman-maasstraat": {
-      "updatedAt": "2026-12-09T15:00:22.645Z",
-      "version": "d14647899b898596",
+      "updatedAt": "2026-12-18T00:37:56.773Z",
+      "version": "6113701aeb1c5581",
       "dateSource": "asset-update"
     },
     "loogman-maasstraat.lod1": {
-      "updatedAt": "2026-12-09T15:01:28.657Z",
-      "version": "91bdb74ced62b38d",
+      "updatedAt": "2026-12-18T00:42:00.161Z",
+      "version": "e0e44e67ba2347c8",
       "dateSource": "asset-update"
     },
     "loogman-maasstraat.lod2": {
-      "updatedAt": "2026-12-09T15:01:29.358Z",
-      "version": "35688f0f638a94be",
+      "updatedAt": "2026-12-18T00:42:08.705Z",
+      "version": "c8261d80ecd4d1b7",
       "dateSource": "asset-update"
     },
     "loogman-slingerbeekstraat": {
@@ -8607,18 +8607,18 @@
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-maasstraat": {
-      "updatedAt": "2026-12-08T20:12:14.563Z",
-      "version": "c86fd670fa30a602",
+      "updatedAt": "2026-12-18T00:41:26.529Z",
+      "version": "496d2b18ed800f8d",
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-maasstraat.lod1": {
-      "updatedAt": "2026-12-08T20:11:53.345Z",
-      "version": "d7229d9da2196810",
+      "updatedAt": "2026-12-18T00:42:00.073Z",
+      "version": "6949879bedb1c21a",
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-maasstraat.lod2": {
-      "updatedAt": "2026-12-08T20:11:56.018Z",
-      "version": "0d4d232ed81f1701",
+      "updatedAt": "2026-12-18T00:42:08.309Z",
+      "version": "b807fe9b91ecd763",
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-waalstraat": {
@@ -10577,18 +10577,18 @@
       "dateSource": "asset-update"
     },
     "roodenburgh-surinamestraat": {
-      "updatedAt": "2026-12-09T16:58:22.412Z",
-      "version": "3d1909d5247fdeb9",
+      "updatedAt": "2026-12-18T00:35:29.093Z",
+      "version": "1ef774fe57e94e0d",
       "dateSource": "asset-update"
     },
     "roodenburgh-surinamestraat.lod1": {
-      "updatedAt": "2026-12-09T17:01:58.424Z",
-      "version": "c2683480af313368",
+      "updatedAt": "2026-12-18T00:42:00.257Z",
+      "version": "405a79a3cc90dd70",
       "dateSource": "asset-update"
     },
     "roodenburgh-surinamestraat.lod2": {
-      "updatedAt": "2026-12-09T17:02:00.030Z",
-      "version": "501b29b1c81ff664",
+      "updatedAt": "2026-12-18T00:42:09.641Z",
+      "version": "f1caa52fc0011652",
       "dateSource": "asset-update"
     },
     "roodenburgh-vespuccistraat-noord": {
@@ -11302,28 +11302,28 @@
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-noord": {
-      "updatedAt": "2026-12-12T10:44:56.823Z",
-      "version": "f1d8f565c70fa42d",
+      "updatedAt": "2026-12-18T00:31:06.641Z",
+      "version": "1d610b9d7e7decf0",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-noord.lod1": {
-      "updatedAt": "2026-12-12T11:00:47.723Z",
-      "version": "fb142e529cdf74c6",
+      "updatedAt": "2026-12-18T00:41:59.397Z",
+      "version": "8f5a2a8a57d66f33",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-noord.lod2": {
-      "updatedAt": "2026-12-12T11:00:47.726Z",
-      "version": "d6fb4e4b94df4320",
+      "updatedAt": "2026-12-18T00:42:01.477Z",
+      "version": "589cf55604e489de",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-oost": {
-      "updatedAt": "2026-12-12T10:44:57.011Z",
-      "version": "3e05270b46dc4e69",
+      "updatedAt": "2026-12-18T00:31:47.389Z",
+      "version": "e01a15385cf0b55e",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-oost.lod1": {
-      "updatedAt": "2026-12-12T11:00:47.728Z",
-      "version": "7c3624e4e43c4920",
+      "updatedAt": "2026-12-18T00:41:59.721Z",
+      "version": "04c770a0d2c7125a",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-oost.lod2": {
@@ -11332,13 +11332,13 @@
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-west": {
-      "updatedAt": "2026-12-06T23:51:52.854Z",
-      "version": "1c61afbdffadd6fa",
+      "updatedAt": "2026-12-18T00:30:04.833Z",
+      "version": "7b8605618d57056f",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-west.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.431Z",
-      "version": "5dec21b22644c6d1",
+      "updatedAt": "2026-12-18T00:41:59.589Z",
+      "version": "147b2350c8f7b784",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-west.lod2": {
@@ -11932,13 +11932,13 @@
       "dateSource": "asset-update"
     },
     "theseusstraat-gratama-noord": {
-      "updatedAt": "2026-12-12T10:44:57.165Z",
-      "version": "174ba690b366be0b",
+      "updatedAt": "2026-12-18T00:32:41.017Z",
+      "version": "5d6774004676e67f",
       "dateSource": "asset-update"
     },
     "theseusstraat-gratama-noord.lod1": {
-      "updatedAt": "2026-12-12T11:00:47.730Z",
-      "version": "a816edd7cebef5b3",
+      "updatedAt": "2026-12-18T00:41:59.849Z",
+      "version": "971e52d272b992e8",
       "dateSource": "asset-update"
     },
     "theseusstraat-gratama-noord.lod2": {
@@ -11947,18 +11947,18 @@
       "dateSource": "asset-update"
     },
     "theseusstraat-gratama-zuid": {
-      "updatedAt": "2026-12-12T10:44:57.304Z",
-      "version": "f7a7a11e20aeb67d",
+      "updatedAt": "2026-12-18T00:33:36.205Z",
+      "version": "278c74cc4c5eaac8",
       "dateSource": "asset-update"
     },
     "theseusstraat-gratama-zuid.lod1": {
-      "updatedAt": "2026-12-12T11:00:47.732Z",
-      "version": "80985155f582e009",
+      "updatedAt": "2026-12-18T00:41:59.985Z",
+      "version": "723a239a0b8a3f24",
       "dateSource": "asset-update"
     },
     "theseusstraat-gratama-zuid.lod2": {
-      "updatedAt": "2026-12-12T11:00:47.732Z",
-      "version": "d25cd27708ac7ea6",
+      "updatedAt": "2026-12-18T00:42:07.665Z",
+      "version": "1420f8dd2afde383",
       "dateSource": "asset-update"
     },
     "this-is-holland": {
