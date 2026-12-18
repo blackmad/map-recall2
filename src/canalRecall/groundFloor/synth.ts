@@ -1,5 +1,5 @@
-// One owner per ground floor (lane shop-host-fit-20261211, feedback triage plan R1; `?shopHost=1`, SHOP_HOST=1 in Node;
-// default off). On an ordinary pand with a shop the ground floor was drawn twice: the facade painter's shop band across
+// One owner per ground floor (lane shop-host-fit-20261211, feedback triage plan R1; now `?hostPui=1`, HOST_PUI=1 in Node;
+// default off; `shopHost` below is the default-on one-front-per-business rule). On an ordinary pand with a shop the ground floor was drawn twice: the facade painter's shop band across
 // the whole ground storey (with its own door bay), and a template box of at most 9 m (FRONT.maxSpanM) centred on the
 // OSM point, with a door of its own. Where the frontage is wider than the box, or the doors differ, a rider sees two
 // stores ("why does it look like two stores overlaid?", 8235ea3d; "door intersection is bad", 4f3d8833). With the rule
@@ -9,7 +9,13 @@
 // Pure: the mesh worker, Node and tests.
 import { piersBetween, type GfOpening, type GroundFloorDraw } from './types.js';
 
-export const SHOP_HOST_DEFAULT = false;
+// David 2026-12-17 ("we should have multiple fronts on a building"): `shopHost` is on by default and means one front per
+// business on a multi-tenant pand, each over its own unit (template-units.ts), drawn by the default template path
+// (threeBuildingMesh retailFrontOn, the chain-unit beside path widened to every unit). `?shopHost=0` / SHOP_HOST=0 off,
+// byte-identical to before. The rest of the old shopHost bundle (this file's synthesised host pui over the whole run, the
+// host ground storey, host unit puis, span host puis, measured host paint) judged better at only 3-4 of 16 poses and,
+// on the front-fit audit, opened the cut on ~every front: it stays opt-in as `?hostPui=1` / HOST_PUI=1.
+export const SHOP_HOST_DEFAULT = true;
 export function shopHostEnabled(search?: string | null, env?: string | null): boolean {
   const q = search ? /[?&]shopHost=([01])\b/.exec(search)?.[1] : undefined;
   const v = q ?? (env === '0' || env === '1' ? env : undefined);
@@ -21,6 +27,20 @@ export function shopHostOn(): boolean {
   const g = globalThis as { __canalRecallShopHost?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
   if (typeof g.__canalRecallShopHost === 'boolean') return g.__canalRecallShopHost;
   return (cached ??= shopHostEnabled(g.location?.search ?? null, g.process?.env?.SHOP_HOST ?? null));
+}
+/** The old one-owner-per-ground-floor synthesis (this file's hostGroundFloor and its mesher paths); default off. */
+export const HOST_PUI_DEFAULT = false;
+export function hostPuiEnabled(search?: string | null, env?: string | null): boolean {
+  const q = search ? /[?&]hostPui=([01])\b/.exec(search)?.[1] : undefined;
+  const v = q ?? (env === '0' || env === '1' ? env : undefined);
+  return v === undefined ? HOST_PUI_DEFAULT : v === '1';
+}
+let cachedPui: boolean | undefined;
+/** `?hostPui=1` for this page, worker or process; a test sets `__canalRecallHostPui`. */
+export function hostPuiOn(): boolean {
+  const g = globalThis as { __canalRecallHostPui?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallHostPui === 'boolean') return g.__canalRecallHostPui;
+  return (cachedPui ??= hostPuiEnabled(g.location?.search ?? null, g.process?.env?.HOST_PUI ?? null));
 }
 
 /**

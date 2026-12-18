@@ -1,0 +1,2208 @@
+{
+ "area": "covered",
+ "description": "Covered passages (lane covered-passages 2026-12-18): cycle and foot paths through a street's embankment or under a sunken street's deck, drawn as a lidded slot (crossings.ts game.covered, game.passage; tunnels.ts coverSlot, passageCut). Nearest the Dam first.",
+ "reviewer": "lane covered-passages",
+ "on": "2026-12-18",
+ "records": [
+  {
+   "id": "ringdijk-cycle-underpass-under-rail",
+   "label": "Ringdijk cycle passage under the rail embankment by Amstel (way 503528009)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-rail-1046-2292"
+   ],
+   "at": [
+    4.9155764,
+    52.3493353
+   ],
+   "zone": [
+    [
+     4.9160473,
+     52.3494254
+    ],
+    [
+     4.9152728,
+     52.3490963
+    ],
+    [
+     4.9151055,
+     52.3492452
+    ],
+    [
+     4.91588,
+     52.3495743
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9158426,
+      52.3494484
+     ],
+     "headingDeg": 235.4
+    },
+    {
+     "at": [
+      4.9153102,
+      52.3492222
+     ],
+     "headingDeg": 55.4
+    }
+   ],
+   "game": {
+    "covered": true
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage under the rail embankment east of Amstel station: OSM 503528009 highway=cycleway layer=-1 name=Ringdijk tunnel=yes; AHN dsm_05m 5.40 NAP over 45 m with no dtm_05m under it, floor 0.49 / 0.62 NAP at the portals; BGT overbruggingsdeel L0004.6ad0e9a4dad3444281b4940bc755a7f6 (h 1, dek), overbruggingsdeel L0004.e4353c66a5bc4563b9383bfe8823b219 (h 1, dek), overbruggingsdeel L0004.1f13f46234714f17944a671035a0fe1d (h 1). The inference opened slot:503528009 (61.6 m, no lintels) through the embankment and the tracks on it; game.covered keeps the embankment over the passage between the portals. Panoramas 00877 and 00882 (records lane reader) show the passage under the tracks. Supersedes auto-rail-1046-2292 (a rail deck over the path, out of the runtime: rail-joins ballast 2.03 m over the road).",
+   "heights": {
+    "streetUnder": 0.49,
+    "soffit": 4.4,
+    "soffitEstimated": true,
+    "deckTop": 5.4,
+    "gradeSides": [
+     {
+      "at": [
+       4.9158668,
+       52.3494587
+      ],
+      "z": 0.49
+     },
+     {
+      "at": [
+       4.915286,
+       52.3492119
+      ],
+      "z": 0.62
+     }
+    ]
+   },
+   "binds": {
+    "over": [],
+    "under": [
+     503528009
+    ],
+    "bgt": [
+     "L0004.6ad0e9a4dad3444281b4940bc755a7f6",
+     "L0004.e4353c66a5bc4563b9383bfe8823b219",
+     "L0004.1f13f46234714f17944a671035a0fe1d"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel L0004.6ad0e9a4dad3444281b4940bc755a7f6 (h 1, dek)",
+    "BGT overbruggingsdeel L0004.e4353c66a5bc4563b9383bfe8823b219 (h 1, dek)",
+    "BGT overbruggingsdeel L0004.1f13f46234714f17944a671035a0fe1d (h 1)",
+    "OSM under: 503528009; over: -",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=122792%2C484635%2C122939%2C484780&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=122792%2C484635%2C122939%2C484780&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "kamperfoelieweg-cycle-underpass",
+   "label": "Cycle passage under the Kamperfoelieweg embankment (way 485753210)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-kamperfoelieweg-716-3376",
+    "auto-kamperfoelieweg-739-3377"
+   ],
+   "at": [
+    4.9107041,
+    52.4005483
+   ],
+   "zone": [
+    [
+     4.9111449,
+     52.4004706
+    ],
+    [
+     4.9102774,
+     52.4004452
+    ],
+    [
+     4.9102634,
+     52.400626
+    ],
+    [
+     4.9111309,
+     52.4006514
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9109909,
+      52.4005567
+     ],
+     "headingDeg": 267.3
+    },
+    {
+     "at": [
+      4.9104174,
+      52.4005399
+     ],
+     "headingDeg": 87.3
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     485753210
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 485753210 highway=cycleway: AHN dsm_05m stands at 3.78 NAP (median) over 40 m of the way with no dtm_05m under it (the structure); the floor is 0.42 NAP at the first portal and 0.44 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.6b8a0359f49b42e48046534c11e34227 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.92 m over the street's smear in the DTM; game.passage makes the slot along way 485753210 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-kamperfoelieweg-716-3376, auto-kamperfoelieweg-739-3377 (same place).",
+   "heights": {
+    "streetUnder": 0.42,
+    "soffit": 2.78,
+    "soffitEstimated": true,
+    "deckTop": 3.78,
+    "gradeSides": [
+     {
+      "at": [
+       4.9110203,
+       52.4005576
+      ],
+      "z": 0.42
+     },
+     {
+      "at": [
+       4.910388,
+       52.400539
+      ],
+      "z": 0.44
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     27093358,
+     27093361
+    ],
+    "under": [
+     485753210
+    ],
+    "bgt": [
+     "G0363.6b8a0359f49b42e48046534c11e34227"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.6b8a0359f49b42e48046534c11e34227 (h 1, dek)",
+    "OSM under: 485753210; over: 27093358, 27093361",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=122497%2C490336%2C122644%2C490481&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=122497%2C490336%2C122644%2C490481&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "nieuwe-purmerweg-north-cycle-underpass",
+   "label": "Sunken cycle passage under the Nieuwe Purmerweg by the Waddenweg (way 264564948)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-nieuwe-purmerweg-2034-2868"
+   ],
+   "at": [
+    4.9299565,
+    52.3959984
+   ],
+   "zone": [
+    [
+     4.9302729,
+     52.396145
+    ],
+    [
+     4.9298919,
+     52.3957581
+    ],
+    [
+     4.9296401,
+     52.3958518
+    ],
+    [
+     4.9300211,
+     52.3962387
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9300708,
+      52.3961145
+     ],
+     "headingDeg": 211.2
+    },
+    {
+     "at": [
+      4.9298422,
+      52.3958823
+     ],
+     "headingDeg": 31.2
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     264564948
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 264564948 highway=cycleway layer=-1: AHN dsm_05m stands at -0.21 NAP (median) over 31 m of the way with no dtm_05m under it (the structure); the floor is -3.32 NAP at the first portal and -3.32 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.9704ccd668f34d45bad55068da56afc8 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 0.09 m over the street's smear in the DTM; game.passage makes the slot along way 264564948 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-nieuwe-purmerweg-2034-2868 (same place).",
+   "heights": {
+    "streetUnder": -3.32,
+    "soffit": -1.21,
+    "soffitEstimated": true,
+    "deckTop": -0.21,
+    "gradeSides": [
+     {
+      "at": [
+       4.930086,
+       52.39613
+      ],
+      "z": -3.32
+     },
+     {
+      "at": [
+       4.929827,
+       52.3958668
+      ],
+      "z": -3.32
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     378320488,
+     378320490,
+     1223043293
+    ],
+    "under": [
+     264564948
+    ],
+    "bgt": [
+     "G0363.9704ccd668f34d45bad55068da56afc8"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.9704ccd668f34d45bad55068da56afc8 (h 1, dek)",
+    "OSM under: 264564948; over: 378320488, 378320490, 1223043293",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=123803%2C489814%2C123949%2C489959&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=123803%2C489814%2C123949%2C489959&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "waddenweg-west-cycle-underpass",
+   "label": "Sunken cycle passage under the Waddenweg by the Nieuwe Purmerweg (way 264564946)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-waddenweg-2029-2915"
+   ],
+   "at": [
+    4.9298663,
+    52.3963584
+   ],
+   "zone": [
+    [
+     4.9300501,
+     52.3961712
+    ],
+    [
+     4.9295161,
+     52.3963965
+    ],
+    [
+     4.9296826,
+     52.3965457
+    ],
+    [
+     4.9302166,
+     52.3963204
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.930012,
+      52.396297
+     ],
+     "headingDeg": 304.5
+    },
+    {
+     "at": [
+      4.9297207,
+      52.3964199
+     ],
+     "headingDeg": 124.5
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     264564946
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 264564946 highway=cycleway layer=-1: AHN dsm_05m stands at -0.27 NAP (median) over 25 m of the way with no dtm_05m under it (the structure); the floor is -3.45 NAP at the first portal and -3.45 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.3ddd0cd1cd1f45b9af1ab7285c5780a9 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.23 m over the street's smear in the DTM; game.passage makes the slot along way 264564946 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-waddenweg-2029-2915 (same place).",
+   "heights": {
+    "streetUnder": -3.45,
+    "soffit": -1.27,
+    "soffitEstimated": true,
+    "deckTop": -0.27,
+    "gradeSides": [
+     {
+      "at": [
+       4.9300363,
+       52.3962868
+      ],
+      "z": -3.45
+     },
+     {
+      "at": [
+       4.9296964,
+       52.3964301
+      ],
+      "z": -3.45
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     379223587,
+     379223590,
+     1233828601
+    ],
+    "under": [
+     264564946
+    ],
+    "bgt": [
+     "G0363.3ddd0cd1cd1f45b9af1ab7285c5780a9"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.3ddd0cd1cd1f45b9af1ab7285c5780a9 (h 1, dek)",
+    "OSM under: 264564946; over: 379223587, 379223590, 1233828601",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=123797%2C489862%2C123944%2C490007&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=123797%2C489862%2C123944%2C490007&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "nieuwe-purmerweg-south-cycle-underpass",
+   "label": "Sunken cycle passage under the Nieuwe Purmerweg by Het Breed (way 1315280463)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-nieuwe-purmerweg-2296-2718"
+   ],
+   "at": [
+    4.9337631,
+    52.3945651
+   ],
+   "zone": [
+    [
+     4.9334922,
+     52.3944652
+    ],
+    [
+     4.9337826,
+     52.394759
+    ],
+    [
+     4.934034,
+     52.394665
+    ],
+    [
+     4.9337436,
+     52.3943712
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9336943,
+      52.3944955
+     ],
+     "headingDeg": 31.3
+    },
+    {
+     "at": [
+      4.9338319,
+      52.3946347
+     ],
+     "headingDeg": 211.3
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     1315280463
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 1315280463 highway=cycleway: AHN dsm_05m stands at -0.22 NAP (median) over 19 m of the way with no dtm_05m under it (the structure); the floor is -3.54 NAP at the first portal and -3.54 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.4a3b40b617bb4f53805e48541333bac4 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.60 m over the street's smear in the DTM; game.passage makes the slot along way 1315280463 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-nieuwe-purmerweg-2296-2718 (same place).",
+   "heights": {
+    "streetUnder": -3.54,
+    "soffit": -1.22,
+    "soffitEstimated": true,
+    "deckTop": -0.22,
+    "gradeSides": [
+     {
+      "at": [
+       4.933679,
+       52.39448
+      ],
+      "z": -3.54
+     },
+     {
+      "at": [
+       4.9338472,
+       52.3946502
+      ],
+      "z": -3.54
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     379223591,
+     468433191
+    ],
+    "under": [
+     1315280463
+    ],
+    "bgt": [
+     "G0363.4a3b40b617bb4f53805e48541333bac4"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.4a3b40b617bb4f53805e48541333bac4 (h 1, dek)",
+    "OSM under: 1315280463; over: 379223591, 468433191",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=124063%2C489659%2C124209%2C489804&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=124063%2C489659%2C124209%2C489804&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "het-breed-cycle-underpass",
+   "label": "Sunken cycle passage under Het Breed (way 379223599)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-het-breed-2265-2760"
+   ],
+   "at": [
+    4.9333065,
+    52.3949761
+   ],
+   "zone": [
+    [
+     4.9334752,
+     52.394807
+    ],
+    [
+     4.9329847,
+     52.3949907
+    ],
+    [
+     4.9331378,
+     52.3951452
+    ],
+    [
+     4.9336283,
+     52.3949615
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9334261,
+      52.3949313
+     ],
+     "headingDeg": 301.3
+    },
+    {
+     "at": [
+      4.9331869,
+      52.3950209
+     ],
+     "headingDeg": 121.3
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     379223599
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 379223599 highway=cycleway: AHN dsm_05m stands at -0.79 NAP (median) over 20 m of the way with no dtm_05m under it (the structure); the floor is -4.03 NAP at the first portal and -4.12 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.64b3fa866e7941a2aacf65850a953c99 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.46 m over the street's smear in the DTM; game.passage makes the slot along way 379223599 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-het-breed-2265-2760 (same place).",
+   "heights": {
+    "streetUnder": -4.12,
+    "soffit": -1.79,
+    "soffitEstimated": true,
+    "deckTop": -0.79,
+    "gradeSides": [
+     {
+      "at": [
+       4.9334512,
+       52.3949219
+      ],
+      "z": -4.03
+     },
+     {
+      "at": [
+       4.9331618,
+       52.3950303
+      ],
+      "z": -4.12
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     693526970
+    ],
+    "under": [
+     379223599
+    ],
+    "bgt": [
+     "G0363.64b3fa866e7941a2aacf65850a953c99"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.64b3fa866e7941a2aacf65850a953c99 (h 1, dek)",
+    "OSM under: 379223599; over: 693526970",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=124032%2C489706%2C124178%2C489851&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=124032%2C489706%2C124178%2C489851&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "waddenweg-east-cycle-underpass",
+   "label": "Sunken cycle passage under the Waddenweg (way 38284353)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-waddenweg-2153-3075"
+   ],
+   "at": [
+    4.9317326,
+    52.397857
+   ],
+   "zone": [
+    [
+     4.9318466,
+     52.3976887
+    ],
+    [
+     4.9314388,
+     52.3978821
+    ],
+    [
+     4.9316186,
+     52.3980254
+    ],
+    [
+     4.9320264,
+     52.397832
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.93182,
+      52.3978156
+     ],
+     "headingDeg": 307.7
+    },
+    {
+     "at": [
+      4.9316452,
+      52.3978985
+     ],
+     "headingDeg": 127.7
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     38284353
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 38284353 highway=cycleway layer=-1: AHN dsm_05m stands at -0.26 NAP (median) over 16 m of the way with no dtm_05m under it (the structure); the floor is -3.49 NAP at the first portal and -3.51 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.7e6f8d493bf242028941b21054a5a6a7 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.20 m over the street's smear in the DTM; game.passage makes the slot along way 38284353 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-waddenweg-2153-3075 (same place).",
+   "heights": {
+    "streetUnder": -3.51,
+    "soffit": -1.26,
+    "soffitEstimated": true,
+    "deckTop": -0.26,
+    "gradeSides": [
+     {
+      "at": [
+       4.9318433,
+       52.3978045
+      ],
+      "z": -3.49
+     },
+     {
+      "at": [
+       4.9316219,
+       52.3979096
+      ],
+      "z": -3.51
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     378320495
+    ],
+    "under": [
+     38284353
+    ],
+    "bgt": [
+     "G0363.7e6f8d493bf242028941b21054a5a6a7"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.7e6f8d493bf242028941b21054a5a6a7 (h 1, dek)",
+    "OSM under: 38284353; over: 378320495",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=123927%2C490027%2C124073%2C490172&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=123927%2C490027%2C124073%2C490172&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "meteorenweg-under-cornelis-douwesweg",
+   "label": "Meteorenweg cycle passage under the Cornelis Douwesweg (way 7376839)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-cornelis-douwesweg-674-4224"
+   ],
+   "at": [
+    4.8900198,
+    52.4081645
+   ],
+   "zone": [
+    [
+     4.8897084,
+     52.4080678
+    ],
+    [
+     4.8901002,
+     52.4083733
+    ],
+    [
+     4.8903312,
+     52.4082612
+    ],
+    [
+     4.8899394,
+     52.4079557
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.889915,
+      52.4080828
+     ],
+     "headingDeg": 38.2
+    },
+    {
+     "at": [
+      4.8901246,
+      52.4082462
+     ],
+     "headingDeg": 218.2
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     7376839
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 7376839 highway=cycleway name=Meteorenweg: AHN dsm_05m stands at 1.97 NAP (median) over 24 m of the way with no dtm_05m under it (the structure); the floor is -1.50 NAP at the first portal and -1.75 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.49ad07ffa876416097eb06c1c4ef3eeb (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 1.06 m over the street's smear in the DTM; game.passage makes the slot along way 7376839 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-cornelis-douwesweg-674-4224 (same place).",
+   "heights": {
+    "streetUnder": -1.75,
+    "soffit": 0.97,
+    "soffitEstimated": true,
+    "deckTop": 1.97,
+    "gradeSides": [
+     {
+      "at": [
+       4.8898968,
+       52.4080686
+      ],
+      "z": -1.5
+     },
+     {
+      "at": [
+       4.8901428,
+       52.4082604
+      ],
+      "z": -1.75
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7377181,
+     7377182
+    ],
+    "under": [
+     7376839
+    ],
+    "bgt": [
+     "G0363.49ad07ffa876416097eb06c1c4ef3eeb"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.49ad07ffa876416097eb06c1c4ef3eeb (h 1, dek)",
+    "OSM under: 7376839; over: 7377181, 7377182",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=121096%2C491192%2C121242%2C491337&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=121096%2C491192%2C121242%2C491337&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "de-groene-zoom-under-europaboulevard",
+   "label": "De Groene Zoom cycle passage under the Europaboulevard embankment (way 38571985)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-europaboulevard-540-3568"
+   ],
+   "at": [
+    4.8918797,
+    52.3377861
+   ],
+   "zone": [
+    [
+     4.891483,
+     52.3378937
+    ],
+    [
+     4.8922968,
+     52.337859
+    ],
+    [
+     4.8922764,
+     52.3376785
+    ],
+    [
+     4.8914626,
+     52.3377132
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.8916196,
+      52.3377972
+     ],
+     "headingDeg": 94
+    },
+    {
+     "at": [
+      4.8921398,
+      52.337775
+     ],
+     "headingDeg": 274
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     38571985
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 38571985 highway=cycleway name=De Groene Zoom: AHN dsm_05m stands at 3.33 NAP (median) over 36 m of the way with no dtm_05m under it (the structure); the floor is -0.54 NAP at the first portal and -0.30 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.69f102a9d8664665a4481b5a8959164d (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 1.31 m over the street's smear in the DTM; game.passage makes the slot along way 38571985 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-europaboulevard-540-3568 (same place).",
+   "heights": {
+    "streetUnder": -0.54,
+    "soffit": 2.33,
+    "soffitEstimated": true,
+    "deckTop": 3.33,
+    "gradeSides": [
+     {
+      "at": [
+       4.8915902,
+       52.3377985
+      ],
+      "z": -0.54
+     },
+     {
+      "at": [
+       4.8921692,
+       52.3377737
+      ],
+      "z": -0.3
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7370118,
+     708628804,
+     808141436,
+     1240855535
+    ],
+    "under": [
+     38571985
+    ],
+    "bgt": [
+     "G0363.69f102a9d8664665a4481b5a8959164d"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.69f102a9d8664665a4481b5a8959164d (h 1, dek)",
+    "OSM under: 38571985; over: 7370118, 708628804, 808141436, 1240855535",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=121169%2C483361%2C121315%2C483506&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=121169%2C483361%2C121315%2C483506&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "parnassusweg-cycle-underpass",
+   "label": "Cycle passage under the Parnassusweg embankment (way 800477428)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-parnassusweg-2153-3221"
+   ],
+   "at": [
+    4.8684135,
+    52.340869
+   ],
+   "zone": [
+    [
+     4.8680891,
+     52.3409478
+    ],
+    [
+     4.8687205,
+     52.3409708
+    ],
+    [
+     4.8687379,
+     52.3407901
+    ],
+    [
+     4.8681065,
+     52.3407671
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.8682447,
+      52.3408628
+     ],
+     "headingDeg": 86.6
+    },
+    {
+     "at": [
+      4.8685823,
+      52.3408751
+     ],
+     "headingDeg": 266.6
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     800477428
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 800477428 highway=cycleway: AHN dsm_05m stands at 3.54 NAP (median) over 24 m of the way with no dtm_05m under it (the structure); the floor is 0.48 NAP at the first portal and 0.45 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.6dd50a8d2b8e4e3ea02bcb39c3ccb012 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 0.11 m over the street's smear in the DTM; game.passage makes the slot along way 800477428 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-parnassusweg-2153-3221 (same place).",
+   "heights": {
+    "streetUnder": 0.45,
+    "soffit": 2.54,
+    "soffitEstimated": true,
+    "deckTop": 3.54,
+    "gradeSides": [
+     {
+      "at": [
+       4.8682153,
+       52.3408617
+      ],
+      "z": 0.48
+     },
+     {
+      "at": [
+       4.8686117,
+       52.3408762
+      ],
+      "z": 0.45
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     26982268,
+     26982270
+    ],
+    "under": [
+     800477428
+    ],
+    "bgt": [
+     "G0363.6dd50a8d2b8e4e3ea02bcb39c3ccb012"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.6dd50a8d2b8e4e3ea02bcb39c3ccb012 (h 1, dek)",
+    "OSM under: 800477428; over: 26982268, 26982270",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=119571%2C483715%2C119717%2C483860&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=119571%2C483715%2C119717%2C483860&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "merkelbachsingel-under-ijdoornlaan",
+   "label": "B. Merkelbachsingel cycle passage under the IJdoornlaan (way 183313066)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-ijdoornlaan-2047-3713",
+    "auto-ijdoornlaan-2077-3716"
+   ],
+   "at": [
+    4.9301485,
+    52.4036406
+   ],
+   "zone": [
+    [
+     4.9299088,
+     52.4034905
+    ],
+    [
+     4.93011,
+     52.4038497
+    ],
+    [
+     4.9303882,
+     52.4037908
+    ],
+    [
+     4.930187,
+     52.4034316
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9300958,
+      52.4035466
+     ],
+     "headingDeg": 19
+    },
+    {
+     "at": [
+      4.9302012,
+      52.4037347
+     ],
+     "headingDeg": 199
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     183313066
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 183313066 highway=cycleway name=B. Merkelbachsingel: AHN dsm_05m stands at 0.08 NAP (median) over 23 m of the way with no dtm_05m under it (the structure); the floor is -3.90 NAP at the first portal and -3.94 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.4848bf4a5278486286a14ca9b03c5361 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 3.63 m over the street's smear in the DTM; game.passage makes the slot along way 183313066 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-ijdoornlaan-2047-3713, auto-ijdoornlaan-2077-3716 (same place).",
+   "heights": {
+    "streetUnder": -3.94,
+    "soffit": -0.92,
+    "soffitEstimated": true,
+    "deckTop": 0.08,
+    "gradeSides": [
+     {
+      "at": [
+       4.9300862,
+       52.4035295
+      ],
+      "z": -3.9
+     },
+     {
+      "at": [
+       4.9302108,
+       52.4037518
+      ],
+      "z": -3.94
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     371929247,
+     371929248
+    ],
+    "under": [
+     183313066
+    ],
+    "bgt": [
+     "G0363.4848bf4a5278486286a14ca9b03c5361"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.4848bf4a5278486286a14ca9b03c5361 (h 1, dek)",
+    "OSM under: 183313066; over: 371929247, 371929248",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=123823%2C490671%2C123969%2C490816&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=123823%2C490671%2C123969%2C490816&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "kruislaan-under-gooiseweg",
+   "label": "Kruislaan cycle passage under the Gooiseweg (way 23497991)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-gooiseweg-2222-2971"
+   ],
+   "at": [
+    4.9326253,
+    52.343091
+   ],
+   "zone": [
+    [
+     4.9322806,
+     52.3430225
+    ],
+    [
+     4.9327734,
+     52.3432941
+    ],
+    [
+     4.9329699,
+     52.3431594
+    ],
+    [
+     4.9324771,
+     52.3428878
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9324884,
+      52.3430155
+     ],
+     "headingDeg": 48.1
+    },
+    {
+     "at": [
+      4.9327621,
+      52.3431664
+     ],
+     "headingDeg": 228.1
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     23497991
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 23497991 highway=cycleway name=Kruislaan: AHN dsm_05m stands at -1.56 NAP (median) over 26 m of the way with no dtm_05m under it (the structure); the floor is -4.74 NAP at the first portal and -4.73 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.9f8155da956c4988afe14d31e136cebd (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.62 m over the street's smear in the DTM; game.passage makes the slot along way 23497991 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-gooiseweg-2222-2971 (same place).",
+   "heights": {
+    "streetUnder": -4.74,
+    "soffit": -2.56,
+    "soffitEstimated": true,
+    "deckTop": -1.56,
+    "gradeSides": [
+     {
+      "at": [
+       4.9324665,
+       52.3430034
+      ],
+      "z": -4.74
+     },
+     {
+      "at": [
+       4.932784,
+       52.3431785
+      ],
+      "z": -4.73
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     139155967,
+     139156014
+    ],
+    "under": [
+     23497991
+    ],
+    "bgt": [
+     "G0363.9f8155da956c4988afe14d31e136cebd"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.9f8155da956c4988afe14d31e136cebd (h 1, dek)",
+    "OSM under: 23497991; over: 139155967, 139156014",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=123949%2C483933%2C124095%2C484078&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=123949%2C483933%2C124095%2C484078&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "slufter-under-ijdoornlaan",
+   "label": "Slufter cycle passage under the IJdoornlaan (way 1132468742)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-ijdoornlaan-2976-3277"
+   ],
+   "at": [
+    4.9438143,
+    52.3996805
+   ],
+   "zone": [
+    [
+     4.9435458,
+     52.3995943
+    ],
+    [
+     4.943837,
+     52.3998663
+    ],
+    [
+     4.9440828,
+     52.3997668
+    ],
+    [
+     4.9437916,
+     52.3994948
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9437496,
+      52.3996201
+     ],
+     "headingDeg": 33.3
+    },
+    {
+     "at": [
+      4.943879,
+      52.399741
+     ],
+     "headingDeg": 213.3
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     1132468742
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 1132468742 highway=cycleway name=Slufter: AHN dsm_05m stands at -0.29 NAP (median) over 17 m of the way with no dtm_05m under it (the structure); the floor is -3.47 NAP at the first portal and -3.47 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.6feaf16f2fa44fd0874d69eebb8f9c66 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.32 m over the street's smear in the DTM; game.passage makes the slot along way 1132468742 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-ijdoornlaan-2976-3277 (same place).",
+   "heights": {
+    "streetUnder": -3.47,
+    "soffit": -1.29,
+    "soffitEstimated": true,
+    "deckTop": -0.29,
+    "gradeSides": [
+     {
+      "at": [
+       4.9437334,
+       52.399605
+      ],
+      "z": -3.47
+     },
+     {
+      "at": [
+       4.9438952,
+       52.3997561
+      ],
+      "z": -3.47
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     1138267476,
+     1138267477
+    ],
+    "under": [
+     1132468742
+    ],
+    "bgt": [
+     "G0363.6feaf16f2fa44fd0874d69eebb8f9c66"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.6feaf16f2fa44fd0874d69eebb8f9c66 (h 1, dek)",
+    "OSM under: 1132468742; over: 1138267476, 1138267477",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=124750%2C490224%2C124896%2C490369&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=124750%2C490224%2C124896%2C490369&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "christoffel-plantijnpad-under-cornelis-lelylaan",
+   "label": "Christoffel Plantijnpad cycle and foot passage under the Cornelis Lelylaan (ways 1378850750, 1102167080, 1150459011)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-cornelis-lelylaan-5501-1341",
+    "auto-cornelis-lelylaan-5501-1367",
+    "auto-tram-5544-1360",
+    "auto-tram-5501-1359"
+   ],
+   "at": [
+    4.8189483,
+    52.3577294
+   ],
+   "zone": [
+    [
+     4.8190805,
+     52.3580419
+    ],
+    [
+     4.8191103,
+     52.3574222
+    ],
+    [
+     4.8188162,
+     52.3574169
+    ],
+    [
+     4.8187864,
+     52.3580366
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.8189378,
+      52.3579488
+     ],
+     "headingDeg": 178.3
+    },
+    {
+     "at": [
+      4.8189589,
+      52.35751
+     ],
+     "headingDeg": 358.3
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     1378850750,
+     1102167080,
+     1150459011
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 1378850750 highway=cycleway name=Christoffel Plantijnpad: AHN dsm_05m stands at 2.73 NAP (median) over 50 m of the way with no dtm_05m under it (the structure); the floor is -0.93 NAP at the first portal and -0.98 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.68bce8e09d454f1185d68ddf3f0028ce (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 3.67 m over the street's smear in the DTM; game.passage makes the slot along way 1378850750 (wide enough for 1102167080, 1150459011) and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-cornelis-lelylaan-5501-1341, auto-cornelis-lelylaan-5501-1367, auto-tram-5544-1360, auto-tram-5501-1359 (same place).",
+   "heights": {
+    "streetUnder": -0.98,
+    "soffit": 1.73,
+    "soffitEstimated": true,
+    "deckTop": 2.73,
+    "gradeSides": [
+     {
+      "at": [
+       4.8189369,
+       52.3579669
+      ],
+      "z": -0.93
+     },
+     {
+      "at": [
+       4.8189598,
+       52.3574919
+      ],
+      "z": -0.98
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     37521040,
+     89199151,
+     89199154,
+     160237533,
+     386870305,
+     817903909,
+     817903910,
+     817903911,
+     1102167077,
+     1102167083
+    ],
+    "under": [
+     1378850750,
+     1102167080,
+     1150459011
+    ],
+    "bgt": [
+     "G0363.68bce8e09d454f1185d68ddf3f0028ce"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.68bce8e09d454f1185d68ddf3f0028ce (h 1, dek)",
+    "OSM under: 1378850750, 1102167080, 1150459011; over: 37521040, 89199151, 89199154, 160237533, 386870305, 817903909, 817903910, 817903911, 1102167077, 1102167083",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=116216%2C485616%2C116362%2C485761&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=116216%2C485616%2C116362%2C485761&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "tunnel-molenaarsweg",
+   "label": "Tunnel Molenaarsweg, the cycle passage under the Molenaarsweg (way 1428217741)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-molenaarsweg-989-5673"
+   ],
+   "at": [
+    4.8853058,
+    52.4212598
+   ],
+   "zone": [
+    [
+     4.8852217,
+     52.4210684
+    ],
+    [
+     4.885102,
+     52.4214134
+    ],
+    [
+     4.8853898,
+     52.4214511
+    ],
+    [
+     4.8855095,
+     52.4211061
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.8853349,
+      52.4211757
+     ],
+     "headingDeg": 348
+    },
+    {
+     "at": [
+      4.8852766,
+      52.4213438
+     ],
+     "headingDeg": 168
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     1428217741
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 1428217741 highway=cycleway name=Tunnel Molenaarsweg: AHN dsm_05m stands at 3.34 NAP (median) over 20 m of the way with no dtm_05m under it (the structure); the floor is -0.20 NAP at the first portal and -0.19 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.2bbaaf7be3b8453895bf2ebae7091026 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.26 m over the street's smear in the DTM; game.passage makes the slot along way 1428217741 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-molenaarsweg-989-5673 (same place).",
+   "heights": {
+    "streetUnder": -0.2,
+    "soffit": 2.34,
+    "soffitEstimated": true,
+    "deckTop": 3.34,
+    "gradeSides": [
+     {
+      "at": [
+       4.885341,
+       52.421158
+      ],
+      "z": -0.2
+     },
+     {
+      "at": [
+       4.8852705,
+       52.4213615
+      ],
+      "z": -0.19
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     813702627,
+     813702628
+    ],
+    "under": [
+     1428217741
+    ],
+    "bgt": [
+     "G0363.2bbaaf7be3b8453895bf2ebae7091026"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.2bbaaf7be3b8453895bf2ebae7091026 (h 1, dek)",
+    "OSM under: 1428217741; over: 813702627, 813702628",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=120785%2C492651%2C120931%2C492796&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=120785%2C492651%2C120931%2C492796&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "cornelis-lelylaan-west-foot-underpass",
+   "label": "Foot passage under the Cornelis Lelylaan, west (way 532747587)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-cornelis-lelylaan-5551-1339",
+    "auto-cornelis-lelylaan-5550-1378"
+   ],
+   "at": [
+    4.8183365,
+    52.3577107
+   ],
+   "zone": [
+    [
+     4.8182001,
+     52.3573967
+    ],
+    [
+     4.8181786,
+     52.3580208
+    ],
+    [
+     4.8184728,
+     52.3580247
+    ],
+    [
+     4.8184943,
+     52.3574006
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.8183441,
+      52.3574891
+     ],
+     "headingDeg": 358.8
+    },
+    {
+     "at": [
+      4.8183288,
+      52.3579323
+     ],
+     "headingDeg": 178.8
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     532747587
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 532747587 highway=footway: AHN dsm_05m stands at 2.64 NAP (median) over 50 m of the way with no dtm_05m under it (the structure); the floor is -0.81 NAP at the first portal and -0.80 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.68bce8e09d454f1185d68ddf3f0028ce (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.95 m over the street's smear in the DTM; game.passage makes the slot along way 532747587 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-cornelis-lelylaan-5551-1339, auto-cornelis-lelylaan-5550-1378 (same place).",
+   "heights": {
+    "streetUnder": -0.81,
+    "soffit": 1.64,
+    "soffitEstimated": true,
+    "deckTop": 2.64,
+    "gradeSides": [
+     {
+      "at": [
+       4.8183447,
+       52.357471
+      ],
+      "z": -0.81
+     },
+     {
+      "at": [
+       4.8183282,
+       52.3579504
+      ],
+      "z": -0.8
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     37521040,
+     89199151,
+     89199154,
+     160237533,
+     386870305,
+     817903909,
+     817903910,
+     817903911,
+     1102167077,
+     1102167083
+    ],
+    "under": [
+     532747587
+    ],
+    "bgt": [
+     "G0363.68bce8e09d454f1185d68ddf3f0028ce"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.68bce8e09d454f1185d68ddf3f0028ce (h 1, dek)",
+    "OSM under: 532747587; over: 37521040, 89199151, 89199154, 160237533, 386870305, 817903909, 817903910, 817903911, 1102167077, 1102167083",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=116174%2C485614%2C116320%2C485759&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=116174%2C485614%2C116320%2C485759&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "weerslootpad-under-a10-oost",
+   "label": "Weerslootpad and its cycleway under the A10 Ringweg-Noord east (ways 353541966, 1110102803)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-ringweg-noord-4700-1891",
+    "auto-ringweg-noord-4715-1894"
+   ],
+   "at": [
+    4.9692608,
+    52.3871271
+   ],
+   "zone": [
+    [
+     4.9687679,
+     52.3871087
+    ],
+    [
+     4.9696493,
+     52.3873147
+    ],
+    [
+     4.9697538,
+     52.3871456
+    ],
+    [
+     4.9688724,
+     52.3869396
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9689577,
+      52.3870563
+     ],
+     "headingDeg": 69.2
+    },
+    {
+     "at": [
+      4.969564,
+      52.387198
+     ],
+     "headingDeg": 249.2
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     353541966,
+     1110102803
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 353541966 highway=cycleway: AHN dsm_05m stands at 2.42 NAP (median) over 45 m of the way with no dtm_05m under it (the structure); the floor is -1.26 NAP at the first portal and -1.25 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.598dd489482e478580ca225b360d6f0c (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 3.26 m over the street's smear in the DTM; game.passage makes the slot along way 353541966 (wide enough for 1110102803) and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-ringweg-noord-4700-1891, auto-ringweg-noord-4715-1894 (same place).",
+   "heights": {
+    "streetUnder": -1.26,
+    "soffit": 1.42,
+    "soffitEstimated": true,
+    "deckTop": 2.42,
+    "gradeSides": [
+     {
+      "at": [
+       4.9689302,
+       52.3870499
+      ],
+      "z": -1.26
+     },
+     {
+      "at": [
+       4.9695915,
+       52.3872044
+      ],
+      "z": -1.25
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7040873,
+     7040875,
+     76025456,
+     76025467
+    ],
+    "under": [
+     353541966,
+     1110102803
+    ],
+    "bgt": [
+     "G0363.598dd489482e478580ca225b360d6f0c"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.598dd489482e478580ca225b360d6f0c (h 1, dek)",
+    "OSM under: 353541966, 1110102803; over: 7040873, 7040875, 76025456, 76025467",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=126474%2C488818%2C126620%2C488963&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=126474%2C488818%2C126620%2C488963&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "waterhoenpad-under-gooiseweg",
+   "label": "Waterhoenpad cycle passage under the Gooiseweg (way 1389384738)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-gooiseweg-3677-4722"
+   ],
+   "at": [
+    4.9539769,
+    52.3272931
+   ],
+   "zone": [
+    [
+     4.9535964,
+     52.3272694
+    ],
+    [
+     4.9542173,
+     52.3274759
+    ],
+    [
+     4.9543573,
+     52.3273168
+    ],
+    [
+     4.9537364,
+     52.3271103
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9537958,
+      52.3272329
+     ],
+     "headingDeg": 61.6
+    },
+    {
+     "at": [
+      4.9541579,
+      52.3273533
+     ],
+     "headingDeg": 241.6
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     1389384738
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 1389384738 highway=cycleway name=Waterhoenpad: AHN dsm_05m stands at 2.96 NAP (median) over 29 m of the way with no dtm_05m under it (the structure); the floor is -0.87 NAP at the first portal and -0.93 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.12e94aaf0df84c66a78ad546e7afe1b7 (h 1) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 3.11 m over the street's smear in the DTM; game.passage makes the slot along way 1389384738 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-gooiseweg-3677-4722 (same place).",
+   "heights": {
+    "streetUnder": -0.93,
+    "soffit": 1.96,
+    "soffitEstimated": true,
+    "deckTop": 2.96,
+    "gradeSides": [
+     {
+      "at": [
+       4.9537699,
+       52.3272243
+      ],
+      "z": -0.87
+     },
+     {
+      "at": [
+       4.9541838,
+       52.3273619
+      ],
+      "z": -0.93
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     1375424712,
+     1375424714
+    ],
+    "under": [
+     1389384738
+    ],
+    "bgt": [
+     "G0363.12e94aaf0df84c66a78ad546e7afe1b7"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.12e94aaf0df84c66a78ad546e7afe1b7 (h 1)",
+    "OSM under: 1389384738; over: 1375424712, 1375424714",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=125394%2C482166%2C125540%2C482311&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=125394%2C482166%2C125540%2C482311&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "dennenrodepad-under-daalwijkdreef",
+   "label": "Dennenrodepad cycle and foot passage under the Daalwijkdreef (ways 126499194, 1442996175)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-daalwijkdreef-3530-5291"
+   ],
+   "at": [
+    4.95198,
+    52.3221036
+   ],
+   "zone": [
+    [
+     4.9519371,
+     52.3223041
+    ],
+    [
+     4.9522666,
+     52.3220044
+    ],
+    [
+     4.9520228,
+     52.3219031
+    ],
+    [
+     4.9516933,
+     52.3222028
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9518976,
+      52.3221785
+     ],
+     "headingDeg": 145.9
+    },
+    {
+     "at": [
+      4.9520623,
+      52.3220287
+     ],
+     "headingDeg": 325.9
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     126499194,
+     1442996175
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 126499194 highway=cycleway name=Dennenrodepad: AHN dsm_05m stands at 1.62 NAP (median) over 21 m of the way with no dtm_05m under it (the structure); the floor is -2.18 NAP at the first portal and -2.28 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.2ef565752fbd4240bcb820b92ffa219a (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.72 m over the street's smear in the DTM; game.passage makes the slot along way 126499194 (wide enough for 1442996175) and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-daalwijkdreef-3530-5291 (same place).",
+   "heights": {
+    "streetUnder": -2.28,
+    "soffit": 0.62,
+    "soffitEstimated": true,
+    "deckTop": 1.62,
+    "gradeSides": [
+     {
+      "at": [
+       4.9518811,
+       52.3221935
+      ],
+      "z": -2.18
+     },
+     {
+      "at": [
+       4.9520788,
+       52.3220137
+      ],
+      "z": -2.28
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     436150688,
+     436150717
+    ],
+    "under": [
+     126499194,
+     1442996175
+    ],
+    "bgt": [
+     "G0363.2ef565752fbd4240bcb820b92ffa219a"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.2ef565752fbd4240bcb820b92ffa219a (h 1, dek)",
+    "OSM under: 126499194, 1442996175; over: 436150688, 436150717",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=125254%2C481589%2C125400%2C481734&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=125254%2C481589%2C125400%2C481734&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "abcouderpad-under-burgemeester-stramanweg",
+   "label": "Abcouderpad cycle and foot passage under the Burgemeester Stramanweg (ways 98526629, 193219968)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-burgemeester-stramanweg-3348-5891"
+   ],
+   "at": [
+    4.9492347,
+    52.316743
+   ],
+   "zone": [
+    [
+     4.9492339,
+     52.3169253
+    ],
+    [
+     4.9494906,
+     52.3166509
+    ],
+    [
+     4.9492355,
+     52.3165607
+    ],
+    [
+     4.9489788,
+     52.3168351
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9491797,
+      52.3168018
+     ],
+     "headingDeg": 150.1
+    },
+    {
+     "at": [
+      4.9492897,
+      52.3166842
+     ],
+     "headingDeg": 330.1
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     98526629,
+     193219968
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 98526629 highway=cycleway name=Abcouderpad: AHN dsm_05m stands at 1.90 NAP (median) over 16 m of the way with no dtm_05m under it (the structure); the floor is -2.23 NAP at the first portal and -2.26 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.12398e9b97ce41c8b108683f94a4c2b3 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 1.33 m over the street's smear in the DTM; game.passage makes the slot along way 98526629 (wide enough for 193219968) and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-burgemeester-stramanweg-3348-5891 (same place).",
+   "heights": {
+    "streetUnder": -2.26,
+    "soffit": 0.9,
+    "soffitEstimated": true,
+    "deckTop": 1.9,
+    "gradeSides": [
+     {
+      "at": [
+       4.949165,
+       52.3168175
+      ],
+      "z": -2.23
+     },
+     {
+      "at": [
+       4.9493044,
+       52.3166685
+      ],
+      "z": -2.26
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     10223021,
+     177056646
+    ],
+    "under": [
+     98526629,
+     193219968
+    ],
+    "bgt": [
+     "G0363.12398e9b97ce41c8b108683f94a4c2b3"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.12398e9b97ce41c8b108683f94a4c2b3 (h 1, dek)",
+    "OSM under: 98526629, 193219968; over: 10223021, 177056646",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=125064%2C480994%2C125210%2C481139&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=125064%2C480994%2C125210%2C481139&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "bijlmerdreef-foot-underpass",
+   "label": "Foot passage under the Bijlmerdreef (way 13881646)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-bijlmerdreef-4073-5747"
+   ],
+   "at": [
+    4.9599583,
+    52.3179627
+   ],
+   "zone": [
+    [
+     4.9599643,
+     52.3177685
+    ],
+    [
+     4.9596947,
+     52.3180696
+    ],
+    [
+     4.9599524,
+     52.3181569
+    ],
+    [
+     4.960222,
+     52.3178558
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.9600222,
+      52.3178914
+     ],
+     "headingDeg": 331.1
+    },
+    {
+     "at": [
+      4.9598945,
+      52.318034
+     ],
+     "headingDeg": 151.1
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     13881646
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 13881646 highway=footway: AHN dsm_05m stands at 0.81 NAP (median) over 19 m of the way with no dtm_05m under it (the structure); the floor is -2.82 NAP at the first portal and -3.03 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.18069f59df9942f3b23d604d7beb9298 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 1.68 m over the street's smear in the DTM; game.passage makes the slot along way 13881646 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-bijlmerdreef-4073-5747 (same place).",
+   "heights": {
+    "streetUnder": -3.03,
+    "soffit": -0.19,
+    "soffitEstimated": true,
+    "deckTop": 0.81,
+    "gradeSides": [
+     {
+      "at": [
+       4.9600364,
+       52.3178756
+      ],
+      "z": -2.82
+     },
+     {
+      "at": [
+       4.9598803,
+       52.3180498
+      ],
+      "z": -3.03
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     457960754,
+     457960767
+    ],
+    "under": [
+     13881646
+    ],
+    "bgt": [
+     "G0363.18069f59df9942f3b23d604d7beb9298"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.18069f59df9942f3b23d604d7beb9298 (h 1, dek)",
+    "OSM under: 13881646; over: 457960754, 457960767",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=125796%2C481125%2C125942%2C481270&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=125796%2C481125%2C125942%2C481270&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "hoekenrodepad-under-hoogoorddreef",
+   "label": "Hoekenrodepad foot passage under the Hoogoorddreef (way 7051404, covered=yes)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-hoogoorddreef-3401-6454"
+   ],
+   "at": [
+    4.9499993,
+    52.3116585
+   ],
+   "zone": [
+    [
+     4.9500246,
+     52.3114569
+    ],
+    [
+     4.9497217,
+     52.3117671
+    ],
+    [
+     4.949974,
+     52.3118602
+    ],
+    [
+     4.9502769,
+     52.31155
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.950075,
+      52.311581
+     ],
+     "headingDeg": 329
+    },
+    {
+     "at": [
+      4.9499236,
+      52.3117361
+     ],
+     "headingDeg": 149
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     7051404
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 7051404 covered=yes highway=footway name=Hoekenrodepad: AHN dsm_05m stands at 0.80 NAP (median) over 21 m of the way with no dtm_05m under it (the structure); the floor is -2.86 NAP at the first portal and -2.86 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.81f7b4b6744e46aba1b22891dd2e9ff1 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.11 m over the street's smear in the DTM; game.passage makes the slot along way 7051404 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-hoogoorddreef-3401-6454 (same place).",
+   "heights": {
+    "streetUnder": -2.86,
+    "soffit": -0.2,
+    "soffitEstimated": true,
+    "deckTop": 0.8,
+    "gradeSides": [
+     {
+      "at": [
+       4.9500901,
+       52.3115655
+      ],
+      "z": -2.86
+     },
+     {
+      "at": [
+       4.9499085,
+       52.3117516
+      ],
+      "z": -2.86
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7051449,
+     7051496,
+     123774688
+    ],
+    "under": [
+     7051404
+    ],
+    "bgt": [
+     "G0363.81f7b4b6744e46aba1b22891dd2e9ff1"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.81f7b4b6744e46aba1b22891dd2e9ff1 (h 1, dek)",
+    "OSM under: 7051404; over: 7051449, 7051496, 123774688",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=125112%2C480428%2C125258%2C480574&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=125112%2C480428%2C125258%2C480574&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  },
+  {
+   "id": "gulden-kruispad-under-foppingadreef",
+   "label": "Gulden Kruispad cycle and foot passage under the Foppingadreef (ways 7051317 covered=yes, 1464581790)",
+   "kind": "road-under",
+   "drafts": [
+    "auto-foppingadreef-3458-6458"
+   ],
+   "at": [
+    4.9508012,
+    52.311549
+   ],
+   "zone": [
+    [
+     4.9504725,
+     52.3115424
+    ],
+    [
+     4.9509897,
+     52.3117147
+    ],
+    [
+     4.9511299,
+     52.3115557
+    ],
+    [
+     4.9506127,
+     52.3113834
+    ]
+   ],
+   "portals": [
+    {
+     "at": [
+      4.950672,
+      52.311506
+     ],
+     "headingDeg": 61.6
+    },
+    {
+     "at": [
+      4.9509304,
+      52.3115921
+     ],
+     "headingDeg": 241.6
+    }
+   ],
+   "game": {
+    "covered": true,
+    "passage": [
+     7051317,
+     1464581790
+    ]
+   },
+   "verdict": "corrected",
+   "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 7051317 covered=yes highway=cycleway name=Gulden Kruispad: AHN dsm_05m stands at 0.79 NAP (median) over 21 m of the way with no dtm_05m under it (the structure); the floor is -2.99 NAP at the first portal and -2.99 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.452e4a0a34904a8db3b78d7cae41ab7f (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 1.70 m over the street's smear in the DTM; game.passage makes the slot along way 7051317 (wide enough for 1464581790) and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-foppingadreef-3458-6458 (same place).",
+   "heights": {
+    "streetUnder": -2.99,
+    "soffit": -0.21,
+    "soffitEstimated": true,
+    "deckTop": 0.79,
+    "gradeSides": [
+     {
+      "at": [
+       4.9506461,
+       52.3114974
+      ],
+      "z": -2.99
+     },
+     {
+      "at": [
+       4.9509563,
+       52.3116007
+      ],
+      "z": -2.99
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7051493,
+     325447127
+    ],
+    "under": [
+     7051317,
+     1464581790
+    ],
+    "bgt": [
+     "G0363.452e4a0a34904a8db3b78d7cae41ab7f"
+    ]
+   },
+   "sources": [
+    "BGT overbruggingsdeel G0363.452e4a0a34904a8db3b78d7cae41ab7f (h 1, dek)",
+    "OSM under: 7051317, 1464581790; over: 7051493, 325447127",
+    "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=125167%2C480416%2C125313%2C480561&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+    "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=125167%2C480416%2C125313%2C480561&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+   ]
+  }
+ ]
+}

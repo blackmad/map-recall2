@@ -142,6 +142,9 @@ export function templateForTags(tags: Record<string, string>): RetailTemplate | 
   if (shop === 'bicycle' || (amenity === 'bicycle_rental' && !!name) || (shop === 'sports' && /\b(giant|fiets|bike|bicycle|rijwiel)\b/.test(name))) return 'bike';
   // Window brothels: unnamed (or name:signed=no) amenity=brothel nodes; named clubs are not window rows.
   if (amenity === 'brothel' && (!tags.name || tags['name:signed'] === 'no')) return 'redLight';
+  // Lane shopdata-20261217 (ab430234, Simit Paleis): a simit / börek / pide café is a Turkish bakery, not a döner grill,
+  // though OSM gives it amenity=cafe|restaurant and cuisine=turkish.
+  if (amenity && FOOD.has(amenity) && /\b(simit|b[oö]rek|po[gğ]a[cç]a)\b/.test(name)) return 'turkishBakery';
   if (amenity && FOOD.has(amenity) && (has(cuisine, /^(kebab|doner|döner|shawarma|turkish)$/) || /d[oö]ner|kebab|shoarma|shawarma/.test(name))) return 'doner';
   if (amenity && FOOD.has(amenity) && (has(cuisine, /^(indonesian|surinamese|chinese_indonesian)$/) || /\btoko\b|roti/.test(name))) return 'toko';
   if (/\btoko\b/.test(name) && (shop || amenity)) return 'toko';

@@ -193,7 +193,7 @@
  },
  {
   "slug": "grachtengordel",
-  "buildings": 149,
+  "buildings": 150,
   "kits": 0,
   "facts": 151,
   "origins": 91,
@@ -288,7 +288,7 @@
  },
  {
   "slug": "jordaan",
-  "buildings": 40,
+  "buildings": 42,
   "kits": 0,
   "facts": 96,
   "origins": 140,
@@ -388,7 +388,7 @@
  },
  {
   "slug": "marineterrein",
-  "buildings": 8,
+  "buildings": 9,
   "kits": 0,
   "facts": 40,
   "origins": 14,
@@ -498,7 +498,7 @@
  },
  {
   "slug": "oostelijke-eilanden",
-  "buildings": 24,
+  "buildings": 25,
   "kits": 0,
   "facts": 67,
   "origins": 98,

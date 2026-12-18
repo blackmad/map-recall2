@@ -1,0 +1,195 @@
+{
+ "schemaVersion": 1,
+ "id": "olvg-west",
+ "pand": "0363100012074757",
+ "brief": "scripts/landmarks/olvg-west-builder.ts (header)",
+ "signature": [
+  "w-entrance-hall",
+  "w-undercroft",
+  "w-ribbons",
+  "w-number"
+ ],
+ "walls": [
+  {
+   "tag": "w57-285",
+   "bearing": 285,
+   "lengthM": 87.0,
+   "centre": [
+    4.8384,
+    52.3716
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-02_13-35-18_00365",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "note": "North slab (13.8 m) and entrance block (17.2 m) on Jan Tooropstraat. Not drawn: the railing fence along the pavement (outside the pand), the bicycles in the undercroft, planters, the wayfinding pylon, the birch.",
+   "items": [
+    {
+     "id": "w-entrance-hall",
+     "kind": "other",
+     "where": "two-storey glazed entrance hall t 69-87 (0-6.4 m) with orange-brown timber fins every ~1.5 m, a white round column and a cream band over it",
+     "approxSizeM": [
+      18,
+      6.5
+     ],
+     "plan": "modelled",
+     "how": "glass plane, timber fin boxes, cylinder column, cream band; recess not cut",
+     "seenIn": "recording_2025-10-02_13-35-18_00365"
+    },
+    {
+     "id": "w-vestibule",
+     "kind": "canopy",
+     "where": "dark entrance vestibule / canopy at the hall's north end",
+     "approxSizeM": [
+      3.6,
+      3.0
+     ],
+     "plan": "simplified",
+     "how": "dark steel box with its door pair outlined; doors not glazed (openings gate)",
+     "seenIn": "recording_2025-10-02_13-35-18_00365"
+    },
+    {
+     "id": "w-number",
+     "kind": "lettering",
+     "where": "blue house number 164 on the brick left of the hall at first-floor height",
+     "approxSizeM": [
+      1.6,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "raised plain numerals (approximate typeface)",
+     "seenIn": "recording_2025-10-02_13-35-18_00371"
+    },
+    {
+     "id": "w-undercroft",
+     "kind": "colonnade",
+     "where": "open ground storey 0-3.0 m with white round columns and bicycle parking behind",
+     "approxSizeM": [
+      69,
+      3
+     ],
+     "plan": "simplified",
+     "how": "dark band on the shell wall with columns standing 0.45 m proud; the undercroft is not cut open",
+     "seenIn": "2025_10_10_07_13_12_00424"
+    },
+    {
+     "id": "w-ribbons",
+     "kind": "other",
+     "where": "ribbon windows in dark frames with white opening sashes, three storeys (four on the entrance block), thin cream bands at each floor and a cream coping",
+     "approxSizeM": [
+      87,
+      11
+     ],
+     "plan": "simplified",
+     "how": "one 7.2 m bay with a 5.0 m four-light window; the photo's mix of 3- and 5-light groups not reproduced",
+     "seenIn": "recording_2025-10-02_13-35-18_00371"
+    }
+   ]
+  },
+  {
+   "tag": "w59-285",
+   "bearing": 285,
+   "lengthM": 15.6,
+   "centre": [
+    4.8382,
+    52.3714
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-02_13-35-18_00365",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "note": "The white 1966 block south of the entrance. Its blue lettering near the top is half hidden by a tree in every view: not drawn (uncertain text).",
+   "items": [
+    {
+     "id": "w-white-block",
+     "kind": "other",
+     "where": "white panel block, five rows of grey ribbon windows in white frames",
+     "approxSizeM": [
+      15.6,
+      18.7
+     ],
+     "plan": "simplified",
+     "how": "white shell walls with glass bands and white mullions",
+     "seenIn": "recording_2025-10-02_13-35-18_00365"
+    },
+    {
+     "id": "w-white-lettering",
+     "kind": "lettering",
+     "where": "blue lettering near the top of the white block",
+     "approxSizeM": [
+      6,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-10-02_13-35-18_00365",
+     "skip": {
+      "reason": "not-visible",
+      "note": "only partly visible behind a tree in every 2022-2025 view; the text cannot be read, so it is not invented"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w61-285",
+   "bearing": 285,
+   "lengthM": 44.5,
+   "centre": [
+    4.8382,
+    52.3712
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002500_pano_0001_002588",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "note": "South slab, undercroft + four storeys to 17.2 m. 3DBAG reconstructed its undercroft as a lean-to (surfaces 1, 31, 32, 754, skipped); the front is redrawn as one brick plane on the BAG line.",
+   "items": [
+    {
+     "id": "w-south-slab",
+     "kind": "other",
+     "where": "dark brick slab on white columns, four storeys of ribbon windows, cream bands",
+     "approxSizeM": [
+      40.4,
+      17.2
+     ],
+     "plan": "simplified",
+     "how": "as the north slab",
+     "seenIn": "TMX7316010203-002500_pano_0001_002588"
+    },
+    {
+     "id": "w-stair-tower",
+     "kind": "tower",
+     "where": "white panel stair tower closing the south end with a stack of square windows",
+     "approxSizeM": [
+      4.1,
+      17.3
+     ],
+     "plan": "modelled",
+     "how": "white panel with four stacked windows",
+     "seenIn": "TMX7316010203-002500_pano_0001_002584"
+    }
+   ]
+  },
+  {
+   "tag": "rest",
+   "bearing": 105,
+   "lengthM": 1,
+   "centre": [
+    4.8397,
+    52.3711
+   ],
+   "evidence": "inferred",
+   "checked": false,
+   "note": "The courtyard fingers, the ward towers (to 42.8 m) and the east side have no photo in this pass: 3DBAG shell in a pale panel colour, no openings drawn.",
+   "items": []
+  }
+ ],
+ "sources": [
+  "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-10-02_13-35-18_00365/ (CC BY 4.0)",
+  "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-10-02_13-35-18_00371/ (CC BY 4.0)",
+  "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_10_07_13_12_00424/ (CC BY 4.0)",
+  "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_10_07_13_12_00427/ (CC BY 4.0)",
+  "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002500_pano_0001_002588/ (CC BY 4.0)",
+  "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002500_pano_0001_002584/ (CC BY 4.0)",
+  "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012074757 (CC BY 4.0)"
+ ]
+}

@@ -14,7 +14,12 @@
 
 export const CUISINE_TEMPLATES = ['pizzeria', 'japanese', 'asian', 'indian', 'steakhouse', 'mexican'] as const;
 export type CuisineTemplate = (typeof CUISINE_TEMPLATES)[number];
-export type RefinedTemplate = 'lighting' | 'appliance' | 'queerBar' | 'vape' | 'musicStore' | 'locksmith' | 'toko' | 'coffeeBar' | 'daycare' | CuisineTemplate;
+export type RefinedTemplate = 'lighting' | 'appliance' | 'queerBar' | 'vape' | 'musicStore' | 'locksmith' | 'toko' | 'coffeeBar' | 'daycare' | CuisineTemplate
+  | StudioTradeTemplate | 'turkishBakery';
+/** Lane shopdata-20261217 (ride notes 62dfcbce Balanz, 78ec4674 Nortvi, 6bc0a2d5 Freitag, 0cfdfeb7 a carpet store,
+ *  fd4b1574 a kids' clothing store): trades the published templates had no front or room for. */
+export const STUDIO_TRADE_TEMPLATES = ['yoga', 'bags', 'carpet', 'kidsClothes'] as const;
+export type StudioTradeTemplate = (typeof STUDIO_TRADE_TEMPLATES)[number];
 
 let cached: boolean | undefined;
 /** The flag for this page, worker (engine/workerPool.ts forwards it) or process; a test sets `__canalRecallShopKinds2`. */
@@ -75,6 +80,43 @@ const ASIAN_GROCER_NAMES = /\b(amazing oriental|oriental|hong ?kong|wah nam hong
 /** Specialty coffee roasters & artisanal coffee bars (feedback c544841b). */
 const SPECIALTY_COFFEE_NAMES = /\b(roast(er|ers|ery|ing)?|specialty|espresso ?bar|koffie ?bar|koffiebranderij|trakteren|uncommon|lot ?61|bocca|friedhats|dak\b|back to black|scandinavian embassy|rum baba|white label|monks|toki|wakuli|fuku|coffee ?company)\b/i;
 
+/** Turkish bakery-café names (simit, börek, poğaça; fırın is a bakery; a pide salon is a restaurant). */
+export const SIMIT_NAMES = /\b(simit|b[oö]rek|po[gğ]a[cç]a|f[ıi]r[ıi]n[ıi]?)\b/i;
+/** Bag and luggage brands with their own stores in Amsterdam (each sells bags, not clothes). */
+const BAG_BRANDS = /^(freitag|nortvi|samsonite|rimowa|kipling|eastpak|tumi|bagage ?center|the little green bag|o my bag|mandarina duck|longchamp|tosca blu|cowboysbag|cowboysbelt|bric'?s|delsey)\b/i;
+const YOGA_NAMES = /\b(yoga|pilates|ashtanga|vinyasa|bikram|kundalini)\b/i;
+const KIDS_NAMES = /\b(kids?|kinder(kleding|mode|winkel)?|baby|babies|bambini|enfants?|petit bateau)\b/i;
+const CARPET_NAMES = /\b(tapijt(en)?|vloerkleed|vloerkleden|karpet(ten)?|carpets?|rugs?|kelim|perzisch)\b/i;
+
+/** The studio trades from OSM-style tags (also the tags fsqTags gives a Foursquare place), or null. */
+export function studioTradeForTags(tags: Readonly<Record<string, string>>): StudioTradeTemplate | null {
+  const name = (tags.name ?? '').trim(), { shop, leisure, amenity } = tags;
+  const sport = tags.sport ?? '';
+  if (shop === 'bag' || shop === 'luggage' || (!!shop && BAG_BRANDS.test(name)) || (!shop && !amenity && BAG_BRANDS.test(name))) return 'bags';
+  const food = /^(cafe|restaurant|bar|pub|fast_food)$/.test(amenity ?? '');
+  if (/\b(yoga|pilates)\b/.test(sport) && !food) return 'yoga';
+  if (YOGA_NAMES.test(name) && !food && (!shop || shop === 'yes') && (!!leisure || amenity === 'studio' || !amenity)) return 'yoga';
+  if (shop === 'carpet' || ((shop === 'flooring' || shop === 'interior_decoration' || shop === 'furniture') && CARPET_NAMES.test(name))) return 'carpet';
+  if ((shop === 'clothes' || shop === 'baby_goods' || shop === 'shoes') && (/^(children|babies|baby|kids)\b/.test(tags.clothes ?? '') || shop === 'baby_goods' || KIDS_NAMES.test(name))) return 'kidsClothes';
+  return null;
+}
+
+/**
+ * The refined template a Foursquare place asks for from its category path (the tags fsqTags gives lose the trade:
+ * "Luggage Store" and "Children's Clothing Store" are both shop=clothes there), or null. Lane shopdata-20261217.
+ */
+export function refinedTemplateForFsq(name: string, labels: readonly string[]): RefinedTemplate | null {
+  for (const l of labels) {
+    if (/> Luggage Store$/.test(l)) return 'bags';
+    if (/> (Yoga|Pilates) Studio$/.test(l)) return 'yoga';
+    if (/> Carpet Store$|> Carpet and Flooring Contractor$/.test(l)) return 'carpet';
+    if (/> Children's Clothing Store$|> Baby Store$/.test(l)) return 'kidsClothes';
+    if (/^Dining and Drinking > (Bakery|Cafe|Restaurant > Turkish Restaurant)/.test(l) && SIMIT_NAMES.test(name)) return 'turkishBakery';
+  }
+  if (BAG_BRANDS.test(name.trim())) return 'bags';
+  return null;
+}
+
 /** The refined template an OSM POI's tags ask for, or null (the row keeps its published template). */
 export function refinedTemplateForTags(tags: Readonly<Record<string, string>>): RefinedTemplate | null {
   const name = (tags.name ?? '').trim();
@@ -100,6 +142,12 @@ export function refinedTemplateForTags(tags: Readonly<Record<string, string>>): 
   const isApplianceBrand = !!(APPLIANCE_BRANDS[tags['brand:wikidata'] ?? ''] || APPLIANCE_NAMES.test(tags.brand ?? name) || APPLIANCE_NAMES.test(name));
   if (isApplianceBrand && (shop === 'electronics' || shop === 'mobile_phone' || shop === 'computer' || shop === 'consumer_electronics' || shop === 'electrical' || shop === 'yes')) return 'appliance';
   if (shop === 'electronics' && tags.appliance) return 'appliance';
+  // Lane shopdata-20261217: yoga and pilates studios (OSM leisure=fitness_centre with sport=yoga, or the name), bag and
+  // luggage shops (shop=bag / luggage; Freitag and Nortvi), carpet and rug shops, and children's clothing.
+  const studio = studioTradeForTags(tags);
+  if (studio) return studio;
+  // A simit / börek / pide bakery-café is a Turkish bakery, whatever amenity OSM gives it (Simit Paleis, ab430234).
+  if ((amenity === 'cafe' || amenity === 'restaurant' || amenity === 'fast_food' || shop === 'bakery' || shop === 'pastry') && SIMIT_NAMES.test(name)) return 'turkishBakery';
   // Pass 2 Lane F + Pass 3 Lane K: vape shop (92265097), piano/music instrument store (a1a86844, d3235533),
   // Asian supermarket/toko (171d2e91), specialty coffee roaster/bar (c544841b).
   if (shop === 'e-cigarette' || shop === 'vape' || (shop === 'tobacco' && /\b(vape|vapor|e-?sigaret|e-?cig|shisha)\b/i.test(name))) return 'vape';

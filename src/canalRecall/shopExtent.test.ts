@@ -69,7 +69,9 @@ test('clampStretch and splitFrontage with maxM prevent small shops from flooding
 
 test('f3fd3d12 (GSM West, 0363100012078005): multi-unit non-chain pand stamps shopUnits so mesher clamps GSM West', () => {
   const id = 'NL.IMBAG.Pand.0363100012078005';
-  const g = globalThis as { __canalRecallChainUnits?: boolean };
+  // shopHost (default on since 2026-12-17) stamps units too: held off here, this pins the chainUnits path alone.
+  const g = globalThis as { __canalRecallChainUnits?: boolean; __canalRecallShopHost?: boolean };
+  g.__canalRecallShopHost = false;
   setShopTemplates({
     version: 1,
     templates: ['phone', 'beautySalon', 'drugstore'],
@@ -92,6 +94,7 @@ test('f3fd3d12 (GSM West, 0363100012078005): multi-unit non-chain pand stamps sh
     assert.equal(off.properties.shopUnits, undefined);
   } finally {
     delete g.__canalRecallChainUnits;
+    delete g.__canalRecallShopHost;
     setShopTemplates(null);
   }
 });

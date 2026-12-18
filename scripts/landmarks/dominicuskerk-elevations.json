@@ -6,13 +6,13 @@
       "name": "Dominicuskerk Spuistraat SE Neo-Gothic facade (136 deg)",
       "bearing": 136,
       "photo": "artifacts/landmark-briefs/dominicuskerk/w02-136.jpg",
-      "alongM": [6.0, 38.0],
+      "alongM": [6.0, 28.0],
       "heightM": [13.2, 20.0],
-      "rows": [6],
-      "columns": 6,
+      "rows": [5],
+      "columns": 5,
       "symmetric": false,
       "gables": 0,
-      "note": "Six Neo-Gothic pointed-arch aisle windows below six aligned clerestory windows separated by stepped buttresses with stone pinnacles."
+      "note": "Counted span: the five clerestory lancets from 6 to 28 m along (bays 2-6); the round window over bay 7 and the transept window beyond are left out of the count, not the model. Clerestory row (13.2-20 m) over the seven aisle bays of the BAG buttress grid (w02-136: four aisle windows, the portal bay with a short window over the gableted door, two aisle windows): six pointed-arch windows and a round window over the last bay, separated by brick pilasters with stone pinnacles. The south transept face beyond has one tall tracery window (5.7-14.6 m)."
     }
   ]
 }

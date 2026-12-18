@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedOn": "2026-10-09",
+  "updatedOn": "2026-12-17",
   "primaryBuildingInventory": "./landmark-backlog.json",
   "agentMemory": "AGENTS.md (repository root)",
   "completionRequirements": [
@@ -2912,22 +2912,24 @@
       "id": "dijkman-muziek",
       "task": "Dijkman Muziek (Rozengracht) — custom landmark model",
       "priority": "normal",
-      "status": "queued",
+      "status": "done",
       "requested": true,
       "requestedOn": "2026-12-13",
       "address": "Rozengracht",
       "feedbackId": "d9cd87e3",
+      "order": "David 2026-12-17: 1 signature shopfronts",
       "notes": "Feedback d9cd87e3: \"dijkman should be custom modeled\"."
     },
     {
       "id": "mr-blou",
       "task": "Mr. Blou — custom landmark model",
       "priority": "normal",
-      "status": "queued",
+      "status": "done",
       "requested": true,
       "requestedOn": "2026-12-13",
       "coords": [52.36900, 4.87745],
       "feedbackId": "69c6abf6",
+      "order": "David 2026-12-17: 3 neighbourhood landmarks",
       "notes": "Feedback 69c6abf6: \"custom model mr blou\"."
     },
     {
@@ -2939,6 +2941,7 @@
       "requestedOn": "2026-12-13",
       "coords": [52.36375, 4.86685],
       "feedbackId": "70948387",
+      "order": "David 2026-12-17: 4 big institutional buildings",
       "notes": "Feedback 70948387: \"custom model lab111, and as much of WG as possible\"."
     },
     {
@@ -2950,6 +2953,7 @@
       "requestedOn": "2026-12-13",
       "coords": [52.36623, 4.86740],
       "feedbackId": "b70dc869",
+      "order": "David 2026-12-17: 3 neighbourhood landmarks",
       "notes": "Feedback b70dc869: \"we should probably custom model tenkatemarkt\"."
     },
     {
@@ -2962,6 +2966,7 @@
       "address": "Bilderdijkpark 1A",
       "coords": [52.37214, 4.87025],
       "feedbackId": "f6be9cf6",
+      "order": "David 2026-12-17: 5 odd areas",
       "notes": "Feedback f6be9cf6: \"custom ikaria park model please\"."
     },
     {
@@ -2974,18 +2979,20 @@
       "address": "De Clercqstraat (near 22–27)",
       "coords": [52.37164, 4.87220],
       "feedbackId": "fbd382db",
+      "order": "David 2026-12-17: 5 odd areas",
       "notes": "Feedback fbd382db: \"didn't I ask for a high quality custom model for this building?\"."
     },
     {
       "id": "nassaukade-elandsgracht-decal-ec46089f",
       "task": "Nassaukade / Elandsgracht building (near Dr. Falafel, Nassaukade 900) — fix interior model and implement real-life decal",
       "priority": "normal",
-      "status": "queued",
+      "status": "done",
       "requested": true,
       "requestedOn": "2026-12-14",
       "address": "Nassaukade 900 area",
       "coords": [52.36832, 4.87688],
       "feedbackId": "ec46089f",
+      "order": "David 2026-12-17: 5 odd areas",
       "notes": "Feedback ec46089f: \"awful inside model, please look up the decal this has in real life and implement that\". Nearby existing model: kiosk-dr-falafel (Nassaukade 900); verify exact target from feedback screenshot."
     },
     {
@@ -2998,30 +3005,33 @@
       "address": "Leidseplein 23–31",
       "coords": [52.36360, 4.88236],
       "feedbackId": "7e2c1b85",
+      "order": "David 2026-12-17: 2 Hirschgebouw Apple and AH fronts",
       "notes": "Feedback 7e2c1b85: \"we should put the apple store and albert heijn in here\". Upgrade existing hirschgebouw model (NL.IMBAG.Pand.0363100012165488)."
     },
     {
       "id": "dominicuskerk-overhaul",
       "task": "Dominicuskerk (Spuistraat 12) — model overhaul",
       "priority": "normal",
-      "status": "queued",
+      "status": "done",
       "requested": true,
       "requestedOn": "2026-12-14",
       "address": "Spuistraat 12",
       "coords": [52.37701, 4.89347],
       "feedbackId": "f49a64fc",
+      "order": "David 2026-12-17: 3 neighbourhood landmarks",
       "notes": "Feedback f49a64fc: \"looks like this church needs an overhaul of the model\". Overhaul existing dominicuskerk model (lm-extract_landmarks_1569842434)."
     },
     {
       "id": "nassaukade-elandsgracht-54beaaad",
       "task": "Nassaukade / Elandsgracht building (near Nassaukade 900) — custom landmark model",
       "priority": "normal",
-      "status": "queued",
+      "status": "done",
       "requested": true,
       "requestedOn": "2026-12-14",
       "address": "Nassaukade / Elandsgracht area",
       "coords": [52.36835, 4.87687],
       "feedbackId": "54beaaad",
+      "order": "David 2026-12-17: 5 odd areas",
       "notes": "Feedback 54beaaad: \"custom model this\". Very close to ec46089f (52.36832, 4.87688); verify exact building from feedback screenshot before modelling."
     },
     {
@@ -3034,6 +3044,7 @@
       "address": "Borgerstraat 109 (near WG-terrein)",
       "coords": [52.36434, 4.86619],
       "feedbackId": "e1b76f2b",
+      "order": "David 2026-12-17: 4 big institutional buildings",
       "notes": "Feedback e1b76f2b: \"custom model this school\". Nearest school in extract: Brede school De Kinkerbuurt (Borgerstraat 109); verify exact building from feedback screenshot."
     },
     {
@@ -3046,7 +3057,280 @@
       "address": "Houthavenkade / Haparandaweg area",
       "coords": [52.39432, 4.87678],
       "feedbackId": "009d15fb",
+      "order": "David 2026-12-17: 5 odd areas",
       "notes": "Feedback 009d15fb: \"too low if I remember correctly - this building should probably get custom modeled\". Near Parkblok (NL.IMBAG.Pand.0363100012247232) and Houthaven Blok 0 / IJ4you; verify exact building from feedback screenshot."
+    },
+    {
+      "id": "rozengracht-ab794b31",
+      "task": "Rozengracht (building above Pesca) — custom model request",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Rozengracht (building above Pesca)",
+      "coords": [
+        52.37278,
+        4.87885
+      ],
+      "feedbackId": "ab794b31",
+      "feedbackFullId": "ab794b31",
+      "order": "David 2026-12-17: 5 odd areas",
+      "notes": "Feedback ab794b31 (open, triage 2026-12-17 custom-building-request): \"this building could use custom\". Screenshot: The beige building with tall pilasters above Pesca is drawn generically; this asks for a custom model. Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "condomerie-0f8e790d",
+      "task": "Condomerie, Papenbrugsteeg — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Condomerie, Papenbrugsteeg",
+      "coords": [
+        52.37367,
+        4.89591
+      ],
+      "feedbackId": "0f8e790d",
+      "feedbackFullId": "0f8e790d",
+      "order": "David 2026-12-17: 1 signature shopfronts",
+      "notes": "Feedback 0f8e790d (open, triage 2026-12-17 custom-front-request): \"custom store\". Screenshot: the Condomerie is a generic white front with grey panels; custom store requested Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "dr-falafel-984f6672",
+      "task": "Dr. Falafel, Kinkerstraat — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Dr. Falafel, Kinkerstraat",
+      "coords": [
+        52.36834,
+        4.87693
+      ],
+      "feedbackId": "984f6672",
+      "feedbackFullId": "984f6672",
+      "order": "David 2026-12-17: 1 signature shopfronts",
+      "notes": "Feedback 984f6672 (open, triage 2026-12-17 custom-front-request): \"please get the look of this with the dr falafel cartoon man off the internet\". Screenshot: the Dr. Falafel kiosk is a generic grey glazed box with tiny text; custom look requested Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "constantijn-b1f7563f",
+      "task": "Constantijn (snack shop), Eerste Constantijn Huygensstraat — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-11",
+      "address": "Constantijn (snack shop), Eerste Constantijn Huygensstraat",
+      "coords": [
+        52.36311,
+        4.87458
+      ],
+      "feedbackId": "b1f7563f",
+      "feedbackFullId": "b1f7563f",
+      "order": "David 2026-12-17: 1 signature shopfronts",
+      "notes": "Feedback b1f7563f (open, triage 2026-12-17 custom-front-request): \"this is a snack shop - interior looks wrong, also it has really iconic frontage we should custom model\". Screenshot: The Constantijn front is a generic black box with a restaurant-style interior, not the iconic snack-bar frontage; this asks for a custom model and a snack-bar interior. Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "soundgarden-f3dabdd5",
+      "task": "Soundgarden, Marnixstraat — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Soundgarden, Marnixstraat",
+      "coords": [
+        52.37294,
+        4.87577
+      ],
+      "feedbackId": "f3dabdd5",
+      "feedbackFullId": "f3dabdd5",
+      "order": "David 2026-12-17: 3 neighbourhood landmarks",
+      "notes": "Feedback f3dabdd5 (open, triage 2026-12-17 custom-front-request): \"soundgarden deserves some better custom modeling\". Screenshot: Soundgarden is a generic dark bar front with a gold sign; this asks for a custom model of the bar's front. Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "stubbe-s-haring-stall-2203c245",
+      "task": "Stubbe's Haring stall, Haarlemmersluis — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-13",
+      "address": "Stubbe's Haring stall, Haarlemmersluis",
+      "coords": [
+        52.37902,
+        4.89441
+      ],
+      "feedbackId": "2203c245",
+      "feedbackFullId": "2203c245",
+      "order": "David 2026-12-17: 1 signature shopfronts",
+      "notes": "Feedback 2203c245 (open, triage 2026-12-17 custom-model-request): \"building needs detail\". Screenshot: The herring stall is a plain light-grey windowless box with only a STUBBE HARING board on top; David wants a detailed model. HUD street name is blank. Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "olvg-west-36515e24",
+      "task": "OLVG West, Jan Tooropstraat — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "OLVG West, Jan Tooropstraat",
+      "coords": [
+        52.37207,
+        4.83852
+      ],
+      "feedbackId": "36515e24",
+      "feedbackFullId": "36515e24",
+      "order": "David 2026-12-17: 4 big institutional buildings",
+      "notes": "Feedback 36515e24 (open, triage 2026-12-17 custom-model-request): \"I think we failed to build the entrance? https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKJHXpQP8d02PV6PI-qfjWiqtDPaV4m_PKWEylQJF1jL6dW4WlDoJNDhaA&s=10\". Screenshot: the hospital is a plain white box with blue window strips and no entrance Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "hospital-42b28c36",
+      "task": "hospital (built 2012), Eerste Constantijn Huygensstraat — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-11",
+      "address": "hospital (built 2012), Eerste Constantijn Huygensstraat",
+      "coords": [
+        52.36471,
+        4.87383
+      ],
+      "feedbackId": "42b28c36",
+      "feedbackFullId": "42b28c36",
+      "order": "David 2026-12-17: 4 big institutional buildings",
+      "notes": "Feedback 42b28c36 (open, triage 2026-12-17 custom-model-request): \"custom model this bulding\". Screenshot: A 7-storey modern hospital rendered as a generic grey block with ribbon windows and a few house-style doors and window boxes on its ground floor; David asks for a custom model. Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "church-on-keizersgracht-near-museum-van-4c23ea86",
+      "task": "church on Keizersgracht near Museum Van Loon — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "church on Keizersgracht near Museum Van Loon",
+      "coords": [
+        52.36362,
+        4.89391
+      ],
+      "feedbackId": "4c23ea86",
+      "feedbackFullId": "4c23ea86",
+      "order": "David 2026-12-17: 4 big institutional buildings",
+      "notes": "Feedback 4c23ea86 (open, triage 2026-12-17 custom-model-request): \"too plain\". Screenshot: the church is a plain red gable with three tall dark arched windows Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "1982-building-at-levend-paardenmuseum-ho-ba11096c",
+      "task": "1982 building at Levend Paardenmuseum / Hollandsche Manege, Helmersbuurt — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-11",
+      "address": "1982 building at Levend Paardenmuseum / Hollandsche Manege, Helmersbuurt",
+      "coords": [
+        52.36189,
+        4.87238
+      ],
+      "feedbackId": "ba11096c",
+      "feedbackFullId": "ba11096c",
+      "order": "David 2026-12-17: 4 big institutional buildings",
+      "notes": "Feedback ba11096c (open, triage 2026-12-17 custom-model-request): \"this building probably deserves custom build\". Screenshot: A flat grey 5-storey block with a uniform window grid and small balcony slabs floating off the facade with no visible supports; David wants it custom-built. Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "de-man-met-de-vioolkist-statue-bcabc93e",
+      "task": "De man met de vioolkist statue, Marnixstraat (by Morgan & Mees) — custom model request",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "De man met de vioolkist statue, Marnixstraat (by Morgan & Mees)",
+      "coords": [
+        52.37431,
+        4.87615
+      ],
+      "feedbackId": "bcabc93e",
+      "feedbackFullId": "bcabc93e",
+      "order": "David 2026-12-17: 6 violin-case statue (last)",
+      "notes": "Feedback bcabc93e (open, triage 2026-12-17 custom-model-request): \"can we model the man met viooolkist here?\". Screenshot: Only a low brown planter wall is at this spot; David asks for a model of the \"man with the violin case\" statue. Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "food-center-amsterdam-c2836fde",
+      "task": "Food Center Amsterdam, Jan van Galenstraat — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Food Center Amsterdam, Jan van Galenstraat",
+      "coords": [
+        52.37597,
+        4.86756
+      ],
+      "feedbackId": "c2836fde",
+      "feedbackFullId": "c2836fde",
+      "order": "David 2026-12-17: 3 neighbourhood landmarks",
+      "notes": "Feedback c2836fde (open, triage 2026-12-17 custom-model-request): \"isn't there supposed to be a gate/arch here entering the food centre?\". Screenshot: the entrance has only a small brown box, no gate/arch into the food centre Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "jan-swammerdam-instituut-hotel-mosaic-deaa0460",
+      "task": "Jan Swammerdam Instituut / Hotel Mosaic, Eerste Constantijn Huygensstraat — custom model request",
+      "priority": "normal",
+      "status": "done",
+      "requested": true,
+      "requestedOn": "2026-12-11",
+      "address": "Jan Swammerdam Instituut / Hotel Mosaic, Eerste Constantijn Huygensstraat",
+      "coords": [
+        52.3652,
+        4.87334
+      ],
+      "feedbackId": "deaa0460",
+      "feedbackFullId": "deaa0460",
+      "order": "David 2026-12-17: 4 big institutional buildings",
+      "notes": "Feedback deaa0460 (open, triage 2026-12-17 custom-model-request): \"custom model this building\". Screenshot: the building is a generic orange-brick block with a grid of plain windows; a custom model is requested Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "prinseneiland-5ffc029b",
+      "task": "Prinseneiland — custom model request",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-12-14",
+      "address": "Prinseneiland",
+      "coords": [
+        52.38609,
+        4.88687
+      ],
+      "feedbackId": "5ffc029b",
+      "feedbackFullId": "5ffc029b",
+      "order": "David 2026-12-17: 5 odd areas",
+      "notes": "Feedback 5ffc029b (open, triage 2026-12-17 warehouse-review): \"there are a lot of super iconic houses around here that are converted warehouses, can we do a big review of these islands?\". Screenshot: the converted warehouses are generic flat brick blocks with plain windows; request for a review/custom models of the islands Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "living-by-numbers-1c5d9c04",
+      "task": "Living by Numbers (Oostelijke Handelskade / Piet Heinkade area) — custom model request",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-10-23",
+      "address": "Living by Numbers (Oostelijke Handelskade / Piet Heinkade area)",
+      "coords": [
+        52.37859,
+        4.90631
+      ],
+      "feedbackId": "1c5d9c04",
+      "feedbackFullId": "1c5d9c04-ab62-4480-8bc8-ec083763f961",
+      "order": "David 2026-12-17: 5 odd areas",
+      "notes": "Feedback 1c5d9c04 (deferred, triage 2026-12-17 custom-model-request): \"we need to model \"living by numbers\"\". Not started: no model is built until David orders the list."
+    },
+    {
+      "id": "amsterdam-centraal-091d8bb3",
+      "task": "Amsterdam Centraal, north (IJ) side — custom model request",
+      "priority": "normal",
+      "status": "queued",
+      "requested": true,
+      "requestedOn": "2026-10-23",
+      "address": "Amsterdam Centraal, north (IJ) side",
+      "coords": [
+        52.38084,
+        4.89782
+      ],
+      "feedbackId": "091d8bb3",
+      "feedbackFullId": "091d8bb3-8bc1-4949-80c1-bb045e500649",
+      "order": "David 2026-12-17: 4 big institutional buildings",
+      "notes": "Feedback 091d8bb3 (deferred, triage 2026-12-17 custom-model-request): \"we need a lot of work to fill in the look of centraal from this side\". Not started: no model is built until David orders the list."
     }
   ],
   "dominantBuildingInventory": "./dominant-building-backlog.json"

@@ -20,8 +20,10 @@ const esbuild = path.join(ROOT, 'node_modules/.bin/esbuild');
 
 type Job = {script: string; out: string; args: string[]};
 const jobs: Job[] = [];
-for (const [script, cmd] of Object.entries(pkg.scripts)) {
-  if (!/^esbuild\s/.test(cmd) || /[;&|]/.test(cmd)) continue;
+// A script may chain esbuild commands with && (build:canal-three-buildings builds the page bundle and its mesh worker);
+// each part is checked. Anything else in a chain (;, |, a non-esbuild step) skips the script.
+for (const [script, whole] of Object.entries(pkg.scripts)) for (const cmd of whole.split(/\s*&&\s*/)) {
+  if (!/^esbuild\s/.test(whole) || /[;|]/.test(whole) || whole.split(/\s*&&\s*/).some(c => !/^esbuild\s/.test(c))) continue;
   const args = cmd.split(/\s+/).slice(1);
   const at = args.findIndex(a => a.startsWith('--outfile='));
   if (at < 0) continue;

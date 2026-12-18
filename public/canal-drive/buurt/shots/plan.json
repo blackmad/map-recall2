@@ -1419,14 +1419,14 @@
    "name": "Marineterrein",
    "shots": [
     {
-     "label": "Het Scheepvaartmuseum (’s Lands Zeemagazijn)",
-     "lat": 52.371706588591216,
-     "lng": 4.914807823873647,
+     "label": "Amsterdam (VOC ship replica)",
+     "lat": 52.372353,
+     "lng": 4.9142294,
      "view": "chase",
      "at": [
-      4.915338,
-      52.370953,
-      337
+      4.915194,
+      52.371373,
+      329
      ]
     },
     {
@@ -1814,14 +1814,14 @@
    "name": "Oostelijke Eilanden",
    "shots": [
     {
-     "label": "Het Scheepvaartmuseum (’s Lands Zeemagazijn)",
-     "lat": 52.371706588591216,
-     "lng": 4.914807823873647,
+     "label": "Amsterdam (VOC ship replica)",
+     "lat": 52.372353,
+     "lng": 4.9142294,
      "view": "chase",
      "at": [
-      4.915338,
-      52.370953,
-      337
+      4.915194,
+      52.371373,
+      329
      ]
     },
     {
