@@ -10,7 +10,7 @@ import { insideA10, type LngLat, type PlaceGeometry } from './poses.ts';
 /** check:viaducts NAMED_PLACES (scripts/own-ground/check-viaducts.ts, which runs on import): always on the deck sheet. */
 const NAMED_RECORDS = ['overschiestraat-underpass', 'a10-changiweg-over-rail', 'jan-van-galenstraat-ring-rail'];
 
-export interface Place { id: string; at: LngLat; geometry: PlaceGeometry; source: string }
+export interface Place { id: string; at: LngLat; geometry: PlaceGeometry; source: string; /** Stand this far from `at` along the approach (default STAND_M). */ closeM?: number }
 
 const ROOT = 'public/data/extracts/amsterdam';
 const read = async (p: string) => { const f = join(ROOT, p); if (!existsSync(f)) throw new Error(`${p}: missing`); const b = readFileSync(f); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
