@@ -10307,6 +10307,29 @@
     return out;
   }
 
+  // src/canalRecall/game/searchAliases.ts
+  function mergeAliasLists(own, ...lists) {
+    const seen = /* @__PURE__ */ new Set([normalizeName(own)]);
+    const out = [];
+    for (const list2 of lists) for (const raw of list2) {
+      const name = (raw ?? "").trim();
+      const norm2 = normalizeName(name);
+      if (!norm2 || name.length > 80 || seen.has(norm2)) continue;
+      seen.add(norm2);
+      out.push(name);
+    }
+    return out;
+  }
+  function withFileAliases(pois, file) {
+    const table = file?.aliases;
+    if (!table) return [...pois];
+    return pois.map((poi) => {
+      const extra = table[poi.landmarkId ?? String(poi.id)];
+      if (!extra?.length) return poi;
+      return { ...poi, aliases: mergeAliasLists(poi.name ?? "", poi.aliases ?? [], extra) };
+    });
+  }
+
   // src/canalRecall/game/placeJump.ts
   var STYLE = `
 .pj-dialog{margin:12vh auto auto;box-sizing:border-box;width:min(560px,calc(100vw - 24px));padding:0;border:1px solid #8b887f;border-radius:12px;background:#f7f4ec;color:#303b43;font:15px/1.4 system-ui;overflow:hidden}
@@ -10332,6 +10355,8 @@
   var indexKey = "";
   var boundaries = null;
   var boundariesLoading = null;
+  var aliasFile = null;
+  var aliasLoading = null;
   var water = null;
   var waterLoading = null;
   var streets = null;
@@ -10364,6 +10389,20 @@
     });
     return waterLoading;
   }
+  function loadAliases(g) {
+    if (aliasFile || aliasLoading) return aliasLoading ?? Promise.resolve();
+    const path = g._activeCity?.().extractPath;
+    if (!path) return Promise.resolve();
+    aliasLoading = fetch(new URL(`${path}/search-aliases.json`, location.href)).then((r) => r.ok ? r.json() : {}).then((file) => {
+      aliasFile = file && typeof file === "object" ? file : {};
+      index = null;
+    }).catch(() => {
+      aliasFile = {};
+    }).finally(() => {
+      aliasLoading = null;
+    });
+    return aliasLoading;
+  }
   function loadBoundaries(g) {
     if (boundaries || boundariesLoading) return boundariesLoading ?? Promise.resolve();
     const path = g._activeCity?.().extractPath;
@@ -10378,7 +10417,7 @@
     return boundariesLoading;
   }
   function currentIndex(g) {
-    const landmarks = g.routePois ?? [];
+    const landmarks = withFileAliases(g.routePois ?? [], aliasFile);
     const businesses = g._clickPoiInfo?.rows ?? [];
     const art = g._streetArt?.all?.() ?? [];
     const names = namesAllowed(g);
@@ -10535,6 +10574,9 @@
     dialog.showModal();
     input.focus();
     void loadBoundaries(g).then(() => {
+      if (dialog?.open && input.value) update();
+    });
+    void loadAliases(g).then(() => {
       if (dialog?.open && input.value) update();
     });
     if (namesAllowed(g)) void loadWater(g).then(() => {

@@ -56,3 +56,22 @@ test('the LJG synagogue is found by its full name, its model name and "reform sy
     assert.ok(searchPlaces(index, q).some(p => p.id === 'lm:lm-extract_landmarks_1186428295'), q);
   }
 });
+
+// The generated alias file (scripts/search/build-search-aliases.ts: OSM name tags + Wikidata labels/aliases) feeds Cmd-K.
+test('search-aliases.json names find their landmarks', async () => {
+  const { withFileAliases, mergeAliasLists } = await import('./searchAliases.ts');
+  assert.deepEqual(mergeAliasLists('LJG', ['ljg', 'LJG Synagogue', ' '], ['LJG synagogue', 'Liberaal Joodse Gemeente']), ['LJG Synagogue', 'Liberaal Joodse Gemeente']);
+  const file = JSON.parse(await readFile('public/data/extracts/amsterdam/search-aliases.json', 'utf8'));
+  const raw = JSON.parse(await readFile('public/data/extracts/amsterdam/landmarks.json', 'utf8')) as Array<{ id: string; name: string; center: [number, number] }>;
+  const pois = raw.map(l => ({ id: `lm-${l.id}`, landmarkId: l.id, name: l.name, lat: l.center[0], lng: l.center[1] }));
+  const index = buildPlaceIndex(placesFromSources({ landmarks: withFileAliases(pois, file) }));
+  let checked = 0;
+  for (const [landmarkId, aliases] of Object.entries(file.aliases as Record<string, string[]>)) {
+    if (!pois.some(p => p.landmarkId === landmarkId)) continue;
+    for (const alias of aliases) {
+      assert.ok(searchPlaces(index, alias, 50).some(p => p.id === `lm:lm-${landmarkId}`), `${landmarkId}: ${alias}`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 100, `only ${checked} aliases checked`);
+});
