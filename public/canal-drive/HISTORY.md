@@ -16,6 +16,18 @@
   gone in chase, off flag; `BOAT_HUD_FRAMES=1` writes frames).
 - On a phone the wheel sits under the touch steering buttons; the bow and gunwales still read. Not done: no flag,
   no seats or passengers, no hull roll on turns.
+## Delivery: the address stays on screen, warmer or colder, and a saved Free Ride (2026-12-18)
+
+David's first play of `?delivery=1`: "delivery mode needs to show the destination, I've already forgotten", "maybe a
+hot/cold viz to know if I'm going the right way?", and a ride whose tag said FREE RIDE with every help step spent.
+- **Address card**: the help strip (overlay/DeliveryHelp.tsx) leads with "Deliver to" and the address on an enamel
+  plate for the whole ride.
+- **Warmer / colder** (`delivery.ts nextTrend`): every 30 m ridden, the straight-line distance to the door against
+  the last reading; more than 6 m closer is warmer, further is colder, else "No closer". By ride distance, not time,
+  so waiting at a light keeps the last word. A pill, never an arrow.
+- **Saved Free Ride**: `_applyPrefsToRuntime` copied `routePattern: 'free'` into the order's launch, so
+  `_syncFreeRide` dropped the route and door. During a round a saved 'free' runs as 'surprise'. Pinned in
+  tests/e2e/delivery-round.spec.ts (it opens `?ride=free` first).
 
 ## No flat storefronts, round 2: raised sills, 24 more models, PC Hooftstraat (2026-12-18)
 

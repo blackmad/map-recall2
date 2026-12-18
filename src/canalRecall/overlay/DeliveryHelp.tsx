@@ -8,6 +8,18 @@ import type { DeliveryHud } from './store.ts';
 export function DeliveryHelp({ hud, onHelp }: { hud: DeliveryHud; onHelp: (step: 'buurt' | 'ask' | 'show') => void }) {
   return (
     <aside className={`delivery-help${hud.compact ? ' compact' : ''}`} aria-live="polite">
+      {hud.address ? (
+        <p className="delivery-help-address" data-delivery-address>
+          <span className="delivery-help-address-label">{hud.address.label}</span>
+          <span className="delivery-help-address-line enamel-plaque">{hud.address.line}</span>
+        </p>
+      ) : null}
+      {hud.trend ? (
+        <p className={`delivery-help-trend ${hud.trend.state}`} data-delivery-trend={hud.trend.state}>
+          <span className="delivery-help-trend-dot" aria-hidden="true" />
+          {hud.trend.label}
+        </p>
+      ) : null}
       {hud.next ? (
         <button
           type="button"

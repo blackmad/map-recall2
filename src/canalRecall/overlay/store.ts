@@ -14,6 +14,10 @@ import type { ArrivalCardModel } from '../game/arrivalCard.ts';
 /** The delivery round's help strip while an order is ridden (game/deliveryRuntime.ts). */
 export interface DeliveryHud {
   title: string;
+  /** The order being ridden, kept on screen for the whole ride (David, 2026-12-18: "I've already forgotten"). */
+  address?: { label: string; line: string };
+  /** Warmer or colder than 30 m ago, by the straight line to the door: a hint, never an arrow. */
+  trend?: { state: 'warmer' | 'colder' | 'steady'; label: string };
   next: { id: 'buurt' | 'ask' | 'show'; label: string; cost: string } | null;
   said: string;
   compact: boolean;
