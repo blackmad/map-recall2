@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## De Bogen east taper; void-end road decks ramp instead of a cliff (2026-12-18)
+
+- check:rail-joins is down to 0 new failures: the heavy-rail 6.5 m masonry floor under Haarlemmer Houttuinen holds
+  until 80 m inside the De Bogen box's east edge, then drops at 0.03 to meet the measured embankment
+  (`masonryViaductFloor`, railBridge.ts). Every pier-hint bay keeps 6.5 m; BRU0095 keeps ~3.7 m clearance. 80 m, not
+  the planned 57 m, because the southern decks end 11 m inside the box. Pin: `de-bogen-east-end`.
+- voidEnds follow-up: a road-over-track deck holds its level only until 4 m past the last track under it, then may
+  ramp down (`trackHoldStation`), so Westrandweg's 5.7 m cliff is now a ramp (slope 3.46 → 0.68); void ends within
+  3 m of each other stand at the higher solid-end level (`joinVoidEnds`), closing the 5 m notch on the A10 over the
+  IJburg tram (3.15 → 0.47). Frames of all 17 moved decks in the ground-rail-ends worktree, desktop and phone.
+- Oosterdok swing bridges: no step on the default drawing (0.00 at 0.1 m along every way); left to the canal-bridge
+  code and kept out of the register.
+
 ## Registered decks round 3 and the 5 km records ring (2026-12-18)
 
 - Behind `?dryWayDecks=registered` only (default byte-identical): decks for bridge chains that also cross water, the
