@@ -304,6 +304,18 @@ export function crossingsFlag(): boolean {
   return !/[?&]crossings=(0|false|off)\b/.test(g.location?.search ?? '');
 }
 /** The crossing register's covered passages (crossings.ts CrossingIndexOptions.coveredPassages, lane covered-passages-20261218 round 3): off by default, so those places draw as before the lane; `?coveredPassages=1` or `window.__canalRecallCoveredPassages = true` turns them on. */
+/** The level model (levels step 2, groundStore `levels`): off by default; `?levels=1` or `window.__canalRecallLevels = true`. */
+export function levelsFlag(): boolean {
+  const g = globalThis as { __canalRecallLevels?: boolean; location?: { search?: string } };
+  if (typeof g.__canalRecallLevels === 'boolean') return g.__canalRecallLevels;
+  return /[?&]levels=(1|true|on)\b/.test(g.location?.search ?? '');
+}
+/** With `?levels=1`, the smoothed carriageways (groundStore `levelsSmooth`): off (blind v2, coordinator 2026-12-18); `?levelsSmooth=1` turns them on. */
+export function levelsSmoothFlag(): boolean {
+  const g = globalThis as { __canalRecallLevelsSmooth?: boolean; location?: { search?: string } };
+  if (typeof g.__canalRecallLevelsSmooth === 'boolean') return g.__canalRecallLevelsSmooth;
+  return /[?&]levelsSmooth=(1|true|on)\b/.test(g.location?.search ?? '');
+}
 export function coveredPassagesFlag(): boolean {
   const g = globalThis as { __canalRecallCoveredPassages?: boolean; location?: { search?: string } };
   if (typeof g.__canalRecallCoveredPassages === 'boolean') return g.__canalRecallCoveredPassages;
@@ -678,7 +690,7 @@ export class OwnGround {
   private startWorkers(root: string, early: boolean, count: number): void {
     this.manifestFollows = early && this.railRetryOn && !!this.opts.rails;
     try {
-      const init = { type: 'init', root, ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
+      const init = { type: 'init', root, ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? { levelsSmooth: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
       for (let i = 0; i < count; i++) {
         const worker = new Worker(this.opts.workerUrl);
         const wi = i;

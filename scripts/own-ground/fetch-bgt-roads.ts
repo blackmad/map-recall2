@@ -8,6 +8,7 @@
 //   npx tsx scripts/own-ground/fetch-bgt-roads.ts --concurrency 4      # default 6 (the API's polite ceiling)
 //   npx tsx scripts/own-ground/fetch-bgt-roads.ts --collection ondersteunendwegdeel   # verges, islands (R1, 2026-10-23)
 //   npx tsx scripts/own-ground/fetch-bgt-roads.ts --collection onbegroeidterreindeel  # paved squares, verhard only
+//   npx tsx scripts/own-ground/fetch-bgt-roads.ts --collection overbruggingsdeel --ring   # bridge decks, A10 ring cells (levels step 1)
 //
 // Source: BGT (Basisregistratie Grootschalige Topografie), Kadaster, via PDOK
 //   https://api.pdok.nl/lv/bgt/ogc/v1/collections/wegdeel  (licence CC0 1.0)
@@ -24,6 +25,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { cellBounds, elevationIndex } from './game-cells.ts';
+import { ringCells } from './levels/ringCells.ts';
 
 const API_BASE = 'https://api.pdok.nl/lv/bgt/ogc/v1/collections';
 export const BGT_ROADS_CACHE = 'artifacts/own-ground/raw/bgt-roads';
@@ -33,7 +35,7 @@ export const BGT_ROADS_CACHE = 'artifacts/own-ground/raw/bgt-roads';
  * onbegroeidterreindeel keeps the verhard classes only (open and closed paving, half paved): the `erf` yards and the
  * unpaved ground are not roads, and the 6,500-feature `erf` cells would be most of the bytes.
  */
-export const BGT_ROAD_COLLECTIONS = ['wegdeel', 'ondersteunendwegdeel', 'onbegroeidterreindeel'] as const;
+export const BGT_ROAD_COLLECTIONS = ['wegdeel', 'ondersteunendwegdeel', 'onbegroeidterreindeel', 'overbruggingsdeel'] as const;
 export type BgtRoadCollection = typeof BGT_ROAD_COLLECTIONS[number];
 const KEEP_FYSIEK: Partial<Record<BgtRoadCollection, RegExp>> = { onbegroeidterreindeel: /^(gesloten verharding|open verharding|half verhard)$/ };
 export const cachePathOf = (key: string, collection: BgtRoadCollection = 'wegdeel'): string =>
@@ -99,7 +101,8 @@ export async function fetchRoadsCell(key: string, bbox: [number, number, number,
       if (!polys.length) continue;
       if (keep && !keep.test(p.fysiek_voorkomen ?? '')) continue;
       features.push({
-        id, functie: p.functie ?? '', fv: p.fysiek_voorkomen ?? null, pfv: p.plus_fysiek_voorkomen ?? null,
+        // overbruggingsdeel has no functie: its type (dek, landhoofd, pijler, ...) goes there, the bridge type after a '/'.
+        id, functie: p.functie ?? (collection === 'overbruggingsdeel' ? `${p.type_overbruggingsdeel ?? ''}/${p.hoort_bij_typeoverbrugging ?? ''}${p.overbrugging_is_beweegbaar === 'true' ? '/beweegbaar' : ''}` : ''), fv: p.fysiek_voorkomen ?? null, pfv: p.plus_fysiek_voorkomen ?? null,
         h: Number(p.relatieve_hoogteligging ?? 0), status: p.status ?? null, eind: p.eind_registratie ?? null, bh: p.bronhouder ?? null,
         g: polys.map(poly => poly.map(ring => ring.map(([x, y]: number[]) => [r7(x), r7(y)] as [number, number]))),
       });
@@ -125,7 +128,7 @@ async function main(): Promise<void> {
   const collection = (arg('--collection') ?? 'wegdeel') as BgtRoadCollection;
   if (!BGT_ROAD_COLLECTIONS.includes(collection)) throw new Error(`--collection: ${collection} is not one of ${BGT_ROAD_COLLECTIONS.join(', ')}`);
   const manifest = JSON.parse(readFileSync('public/data/extracts/amsterdam/own-ground-osm-v1/cells.json', 'utf8')) as { cells: string[] };
-  const only = arg('--cells')?.split(',').map(s => s.trim()).filter(Boolean);
+  const only = arg('--cells')?.split(',').map(s => s.trim()).filter(Boolean) ?? (process.argv.includes('--ring') ? ringCells() : undefined);
   const keys = only ?? manifest.cells;
   for (const k of keys) if (!manifest.cells.includes(k)) console.warn(`warning: ${k} is not a game cell`);
   const now = new Date().toISOString().slice(0, 10) + 'T00:00:00Z';

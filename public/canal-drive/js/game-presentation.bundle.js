@@ -936,6 +936,8 @@
     "ride.startExploring": "Start exploring",
     "ride.noCycling": "No cycling in real life",
     "ride.walkBike": "Footbridge: walk your bike",
+    "ride.carryBike": "Steps: carry your bike",
+    "ride.walkBikePark": "No cycling here: walk your bike",
     "ride.wikipediaLink": "Wikipedia \u2197",
     "ride.landmarkQuestion.heading": "Which building is this?",
     "ride.landmarkQuestion.ahead": "Ahead",
@@ -1750,6 +1752,8 @@
     "ride.startExploring": "Begin met verkennen",
     "ride.noCycling": "Geen fietsen in het echt",
     "ride.walkBike": "Voetbrug: fiets aan de hand",
+    "ride.carryBike": "Trappen: fiets dragen",
+    "ride.walkBikePark": "Fietsen verboden: fiets aan de hand",
     "ride.wikipediaLink": "Wikipedia \u2197",
     "ride.landmarkQuestion.heading": "Welk gebouw is dit?",
     "ride.landmarkQuestion.ahead": "Recht vooruit",
@@ -8690,6 +8694,13 @@
     return "No cycling in real life";
   }
 
+  // src/canalRecall/routing/walkBridges.ts
+  function walkNoticeKey(kind) {
+    if (kind === "carry") return "ride.carryBike";
+    if (kind === "park") return "ride.walkBikePark";
+    return "ride.walkBike";
+  }
+
   // src/canalRecall/osm/roadProjection.ts
   var PIXELS_PER_METER2 = 3;
   var METRES_PER_DEGREE_LAT = 111320;
@@ -9985,7 +9996,7 @@
   }
   function unnamedWayKey(segment) {
     if (!segment) return null;
-    if (segment.walkBike) return "freeRide.wayFootbridge";
+    if (segment.walkBike) return segment.walkKind === "park" ? "freeRide.wayPath" : "freeRide.wayFootbridge";
     if (segment.type === "cycleway") return "freeRide.wayCyclePath";
     if (segment.type === "footway" || segment.type === "path" || segment.type === "pedestrian") return "freeRide.wayPath";
     return null;
@@ -12929,7 +12940,9 @@
       let restrictionNote = "";
       const player = this.player;
       if (isCar(this.travelMode) && player && player.walkingBike) {
-        restrictionNote = t("ride.walkBike");
+        const road = this.track.getNearestRoad(player.x, player.y, player.angle);
+        const segment = road && this.track.segments?.[road.segIdx];
+        restrictionNote = t(walkNoticeKey(segment?.walkBike ? segment.walkKind : null));
       } else if (isCar(this.travelMode) && player) {
         const road = this.track.getNearestRoad(player.x, player.y, player.angle);
         const segment = road && this.track.segments?.[road.segIdx];
