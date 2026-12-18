@@ -3,6 +3,12 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Find chain shops with Cmd-K",
+      "text": "Cmd-K now finds chain shops like Blokker, Kruidvat, Etos and Action, and when a chain has many shops the one nearest to you comes first.",
+      "images": []
+    },
+    {
+      "date": "2026-12-18",
       "title": "No access galleries over the shops",
       "text": "Some shop houses on streets like the Haarlemmerdijk had concrete access walkways hung off their fronts and sides, with nothing underneath. Shop buildings no longer get them.",
       "images": []

@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Cmd-K finds chain shops, nearest first (2026-12-18)
+
+- David: "blokker still not in cmd-k?" The palette's businesses are the click-POI rows, which keep only the OSM shop
+  types poiCatalog.ts ranks, so housewares, chemists and variety stores (Blokker, Kruidvat, Etos, Action) were never in
+  it; "blokker" found only the Blokker pub in Oost and Blokkerstraat. Cmd-K now also reads shop-templates.json (already
+  fetched for the fronts) and lists every chain front: '@<chain>' words named through retailChains.ts, the chain
+  templates (ah, hema, kruidvat, ...) through TEMPLATE_CHAIN_NAMES. Same-name results sort nearest to the rider first.
+  The extract also has a '@blokker' front on the pub's pand (4.9132, 52.3909): a chain match on the pub's name, left
+  for the live-retail lane. Pinned in placeSearch.test.ts.
+
 ## Feedback 12-18 leftovers: plinth across doors, flower boxes in balconies (2026-12-18)
 
 - 9d56fb6a (Haarlemmerdijk 37 above Mr Nata, pand 0363100012253818, "balcony with no bottom?"): the 1905 shop house
