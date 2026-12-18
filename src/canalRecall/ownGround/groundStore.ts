@@ -36,7 +36,8 @@ import { openUnderHouseboats, type Boat } from './moorings.js';
 import type { CellDetail, CellInput } from './groundCell.js';
 import { farBlockCells, type FarBlockInput } from './farRing.js';
 import { cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
-import { CROSSINGS, crossingIndex, type CrossingCutStats, type CrossingIndex, type CrossingRuntime } from './crossings.js';
+import { CROSSINGS, crossingIndex, slopeOf, type CrossingCutStats, type CrossingIndex, type CrossingRuntime } from './crossings.js';
+import { RAIL_DECK_DEPTH_M, type EnvelopeRecord } from './levels/envelopes.js';
 import { LEVELS_HEIGHTS_PATH, withLevelHeights, type LevelHeightsFile } from './levels/levelHeights.js';
 import { groundSlicesOn, pageFrameBudget } from './frameBudget.js';
 import { loadSliceOn } from '../engine/loadSlice.js';
@@ -436,6 +437,19 @@ export class GroundStore {
   private levelRecords: readonly CrossingRuntime[] | undefined;
   /** The register's records; with `levels` (levels step 2), at the level model's heights where it has them (levels/levelHeights.ts). */
   private get records(): readonly CrossingRuntime[] { return this.options.levels === true && this.levelHeights ? (this.levelRecords ??= withLevelHeights(CROSSINGS, this.levelHeights)) : CROSSINGS; }
+  private envelopeList: EnvelopeRecord[] | undefined;
+  /** The model records' clear envelopes (levels/envelopes.ts) whose deck rings reach the cell (`levels` only). */
+  private envelopesNear(key: string): EnvelopeRecord[] {
+    if (!this.relief || !this.levelHeights) return [];
+    const datum = this.relief.sceneDatumNAP, ids = this.levelHeights.records;
+    this.envelopeList ??= this.records.filter(r => ids[r.id] && r.reviewed && r.plan.decks.length && r.heights.deckTop !== undefined && (r.heights.streetUnder !== undefined || r.heights.streetsUnder?.length)).map(r => ({
+      id: r.id, rings: r.plan.decks.map(d => d.ring.map(p => toLocal(p[0], p[1]))), top: r.heights.deckTop! - datum, ...(r.plan.decks.some(d => d.carries === 'rail' || d.carries === 'metro' || d.carries === 'tram') ? { depth: RAIL_DECK_DEPTH_M } : {}),
+      ...(r.heights.streetUnder !== undefined ? { streetZ: r.heights.streetUnder - datum } : {}),
+      levels: (r.heights.streetsUnder ?? []).map(s => ({ ring: s.ring.map(p => toLocal(p[0], p[1])), z: s.nap - datum, ...(s.from && s.to ? { grad: slopeOf(toLocal(s.from[0], s.from[1]), s.nap, toLocal(s.to.at[0], s.to.at[1]), s.to.nap) } : {}) })),
+    }));
+    const [ax, ay, bx, by] = this.cellRect(key), x0 = Math.min(ax, bx), y0 = Math.min(ay, by), x1 = Math.max(ax, bx), y1 = Math.max(ay, by);
+    return this.envelopeList.filter(e => e.rings.some(g => g.some(p => p[0] >= x0 - 60 && p[0] <= x1 + 60 && p[1] >= y0 - 60 && p[1] <= y1 + 60)));
+  }
   /** levels-v1/heights.json, fetched by `load` only with `levels` (300 KB the default never fetches). */
   private levelHeights: LevelHeightsFile | null = null;
   /** The register's floor caps in the relief (the `floorCaps` option, or `dryWayDecks: 'registered'`). */
@@ -1709,7 +1723,7 @@ export class GroundStore {
     const input: CellInput = {
       key, lod, detail, rect, surface: this.surface, water,
       waterAround: waterAround.filter((g): g is WaterGeometry => !!g),
-      decks: this.det ? deckOrder(this.decks(key)) : this.decks(key), deckRingsAround, wetGround, ...(this.options.pleinRails === false ? { pleinRails: false } : {}), ...(this.options.deckSideFine === false ? { deckSideFine: false } : {}), ...(this.options.railCentre === false ? { railCentre: false } : {}), ...(this.options.coveredTopTone === false ? { coveredTopTone: false } : {}), ...(this.options.wetHoles === false ? { wetHoles: false } : {}), ...(this.options.wetFaces === false ? { wetFaces: false } : {}), ...(this.options.holeStreets === false ? { holeStreets: false } : {}), ...(this.registeredOn && this.options.tjSeal !== false ? { tjSeal: true } : {}), ...(this.options.levels === true && this.options.levelsSmooth === true ? { levelsSmooth: true } : {}),
+      decks: this.det ? deckOrder(this.decks(key)) : this.decks(key), deckRingsAround, wetGround, ...(this.options.pleinRails === false ? { pleinRails: false } : {}), ...(this.options.deckSideFine === false ? { deckSideFine: false } : {}), ...(this.options.railCentre === false ? { railCentre: false } : {}), ...(this.options.coveredTopTone === false ? { coveredTopTone: false } : {}), ...(this.options.wetHoles === false ? { wetHoles: false } : {}), ...(this.options.wetFaces === false ? { wetFaces: false } : {}), ...(this.options.holeStreets === false ? { holeStreets: false } : {}), ...(this.registeredOn && this.options.tjSeal !== false ? { tjSeal: true } : {}), ...(this.options.levels === true && this.options.levelsSmooth === true ? { levelsSmooth: true } : {}), ...(this.options.levels === true ? (() => { const env = this.envelopesNear(key); return env.length ? { levelsEnvelopes: env } : {}; })() : {}),
       cuts: this.det ? this.surface.cuts.filter(c => near(c.bbox)).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : a.bbox[0] - b.bbox[0] || a.bbox[1] - b.bbox[1]) : this.surface.cuts.filter(c => near(c.bbox)),
       flatDecks: [...this.flatDecks(key), ...own.map(a => a.ring)],
       // bridgeGaps: the survey's deck polygons are drawn on the flat footprints around (a polygon's point may lie in a neighbour's).

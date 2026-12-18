@@ -46,6 +46,7 @@ import { findStopIslands, stopIslandMeshes, type Platform, type StopIslandStats 
 import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type SurveyGap, SURVEY_GAP_MIN_R } from './pockets.js';
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
 import { carriageSmoother } from './levels/carriageSmooth.js';
+import { clearEnvelope, envelopeAt, type ClearStats, type EnvelopeRecord } from './levels/envelopes.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
 import { coveredTopLayer } from './coveredTop.js';
 import { DRY_WAY_DECK } from './wayDecks.js';
@@ -189,6 +190,8 @@ export interface CellInput {
   coveredPassages?: boolean;
   /** GroundStore `levels` with `levelsSmooth` (levels step 2): ground-level carriageways on their car way's smoothed long profile (levels/carriageSmooth.ts); absent: as before. */
   levelsSmooth?: boolean;
+  /** GroundStore `levels` (levels step 3a): the model records' clear envelopes near the cell (levels/envelopes.ts); absent: as before. */
+  levelsEnvelopes?: EnvelopeRecord[];
   /** Street trials the page moved off their defaults (groundFixes.ts GROUND_TRIALS / trialOn, lane street-fixes-20261211); absent: the defaults. */
   trials?: GroundTrialFlags;
   /** Lane fb-night-20261130: a deck's reach finds the bank where the deck's own width is on land (decks.ts deckReach `deckWidth`); default on, false: `?reachDeckWidth=0`. */
@@ -1074,6 +1077,9 @@ export function buildCell(input: CellInput): BuiltCell {
   const packed: Partial<Record<GroundLayer, PackedMesh>> = {}, sources: Partial<Record<GroundLayer, Uint8Array>> = {};
   const byLayer: Record<string, number> = {};
   let triangles = 0, bytes = 0;
+  // Levels step 3a: the lower sections' clear envelopes (levels/envelopes.ts), lod 0 with a road survey only.
+  const envAt = input.levelsEnvelopes?.length && roadIndex ? envelopeAt(input.levelsEnvelopes, (x, y) => { const k = roadIndex.findAll(x, y).find(q => roadIndex.records[q].h === 0); return k === undefined ? null : roadIndex.drawClass(k); }) : null;
+  const envStats: ClearStats = { dropped: 0, lowered: 0 };
   for (const layer of GROUND_LAYERS) {
     const list = parts[layer];
     if (!list?.length) continue;
@@ -1081,6 +1087,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // Tunnel walls (R5-C2): no ground triangle hangs across a wall line; the land's and the fills' pieces inside the
     // strip go (the cut mask discards them there anyway), the street surfaces' pieces lie on the floor.
     if (clipCuts.length && !NO_PORTAL_CLIP.has(layer)) m = clipMeshAtCuts(m, clipCuts, landZ, CUT_CHANNEL[layer] !== 0, portalClip, clipOpts);
+    if (envAt && !tracing) m = clearEnvelope(m, layer, envAt, envStats);
     // The kerb material is vertex-coloured (roadSurfaces KERB_SHADOW_M): a kerb mesh without colours (OSM bands only) is white.
     if (VERTEX_TINTED.has(layer) && !m.colors) m = { ...m, colors: new Array(m.positions.length).fill(1) };
     // tjSeal (registered decks): the polygons' drapes share their borders' split points (not with tracing: the per-triangle
