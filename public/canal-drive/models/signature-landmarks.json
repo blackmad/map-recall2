@@ -19706,20 +19706,20 @@
         "depthMetres": 16.48580551147461,
         "depthCoverage": 1.030362844467163
       },
-      "triangles": 14243,
-      "bytes": 229612,
+      "triangles": 14683,
+      "bytes": 235796,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "bcf93257b191817f",
+        "sourceHash": "3468506bbb7f235a",
         "buildVersion": 2,
-        "bytes": 64324,
-        "triangles": 2629
+        "bytes": 66068,
+        "triangles": 2743
       },
       "lod2": {
-        "sourceHash": "bcf93257b191817f",
+        "sourceHash": "3468506bbb7f235a",
         "buildVersion": 6,
-        "bytes": 10960,
-        "triangles": 281
+        "bytes": 11188,
+        "triangles": 282
       }
     },
     "mezrab-veemkade": {
@@ -19752,7 +19752,7 @@
           52.375992635979806
         ],
         "headingDegrees": 16,
-        "lengthMetres": 10.5,
+        "lengthMetres": 23,
         "widthMetres": 4.2
       },
       "groundAltitudeMetres": 0,
@@ -19763,14 +19763,15 @@
       "materialOverrides": {
         "bronze": "#4b5552",
         "dark": "#1e2122",
-        "glass": "#36424a",
+        "glass": "#5f7886",
         "concrete": "#8d8b86",
         "stone": "#c2b9a6",
         "ochre": "#b2643f",
         "white": "#e8e6df",
         "green": "#1f5a3a",
-        "brick": "#3f302c",
-        "frame": "#3e4644"
+        "brick": "#5a4446",
+        "greyBrick": "#3f302c",
+        "frame": "#55605b"
       },
       "attribution": {
         "title": "Mezrab: the storytelling house's loading bay at Veemkade 576 (Pakhuis Wilhelmina)",
@@ -19783,14 +19784,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -5.675323009490967,
+          -11.24997329711914,
           1.7881393032936899e-09,
-          -3.400318145751953
+          -4.7380781173706055
         ],
         "max": [
-          4.766844749450684,
+          7.197192192077637,
           10.779999732971191,
-          1.2021781206130981
+          2.1761231422424316
         ]
       },
       "placement": {
@@ -19804,25 +19805,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 10.44216775894165,
+        "widthMetres": 18.447165489196777,
         "heightMetres": 10.779999731183052,
-        "depthMetres": 4.602496266365051,
-        "depthCoverage": 1.0958324443726313
+        "depthMetres": 6.914201259613037,
+        "depthCoverage": 1.6462383951459612
       },
-      "triangles": 5472,
-      "bytes": 93180,
+      "triangles": 9426,
+      "bytes": 153104,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "12fb17fc9770e2be",
+        "sourceHash": "a3d18d2588586b3b",
         "buildVersion": 2,
-        "bytes": 29484,
-        "triangles": 964
+        "bytes": 40468,
+        "triangles": 1520
       },
       "lod2": {
-        "sourceHash": "12fb17fc9770e2be",
+        "sourceHash": "a3d18d2588586b3b",
         "buildVersion": 6,
-        "bytes": 6712,
-        "triangles": 106
+        "bytes": 8428,
+        "triangles": 182
       }
     },
     "podium-mozaiek": {

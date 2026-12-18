@@ -205,6 +205,9 @@ export function buildCafeKobalt(_w:number,_d:number,b:BuildingTools){
  const flankOpenings:Opening[]=[
   {x0:.5,x1:1.3,y0:.95,y1:3.95,cols:2,rows:2},{x0:6.0,x1:7.15,y0:.95,y1:3.7,cols:2,rows:2},{x0:7.4,x1:8.5,y0:.95,y1:3.65,cols:2,rows:2},{x0:9.6,x1:10.1,y0:.95,y1:3.95,cols:1,rows:2},
   {x0:4.3,x1:5.0,y0:.3,y1:2.4,kind:'door'},
+  // The Singel end of the flank is blown out by the morning sun in the photo; the window outlines still show when
+  // the crop is equalised, so these three keep the before model's grid (left column on both upper storeys, one over the door).
+  {x0:.45,x1:1.25,y0:5.3,y1:7.0,cols:2,rows:2},{x0:.45,x1:1.25,y0:7.65,y1:9.3,cols:2,rows:3},{x0:3.05,x1:3.7,y0:5.4,y1:7.0,cols:2,rows:2},
   {x0:6.9,x1:7.5,y0:5.0,y1:6.4,cols:2,rows:2},{x0:8.15,x1:8.8,y0:5.25,y1:6.45,cols:2,rows:2},{x0:9.5,x1:10.1,y0:5.2,y1:6.9,cols:2,rows:2},
   {x0:5.6,x1:6.3,y0:7.7,y1:9.3,cols:2,rows:3},{x0:8.15,x1:8.85,y0:7.65,y1:9.3,cols:2,rows:3},{x0:9.6,x1:10.15,y0:7.7,y1:9.25,cols:2,rows:3},
  ];

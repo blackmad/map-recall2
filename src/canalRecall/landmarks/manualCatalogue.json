@@ -9452,7 +9452,7 @@
         52.375992635979806
       ],
       "headingDegrees": 16,
-      "lengthMetres": 10.5,
+      "lengthMetres": 23,
       "widthMetres": 4.2
     },
     "groundAltitudeMetres": 0,
@@ -9463,14 +9463,15 @@
     "materialOverrides": {
       "bronze": "#4b5552",
       "dark": "#1e2122",
-      "glass": "#36424a",
+      "glass": "#5f7886",
       "concrete": "#8d8b86",
       "stone": "#c2b9a6",
       "ochre": "#b2643f",
       "white": "#e8e6df",
       "green": "#1f5a3a",
-      "brick": "#3f302c",
-      "frame": "#3e4644"
+      "brick": "#5a4446",
+      "greyBrick": "#3f302c",
+      "frame": "#55605b"
     },
     "attribution": {
       "title": "Mezrab: the storytelling house's loading bay at Veemkade 576 (Pakhuis Wilhelmina)",
