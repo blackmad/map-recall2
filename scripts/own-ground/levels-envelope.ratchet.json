@@ -1,6 +1,6 @@
 {
  "note": "Solid area (m2) inside each model record's clear envelope with ?levels=1 (scripts/own-ground/levels-envelope.ts --check): a record may not exceed its number; lower them as the envelopes clear, never raise them. 2026-12-18, lane levels-step1-20261218.",
- "totalM2": 6644.75,
+ "totalM2": 6627.5,
  "records": {
   "europaboulevard-ring-decks": 360.25,
   "auto-ringweg-zuid-133-4020": 0,
@@ -19,7 +19,7 @@
   "auto-ringweg-noord-1488-5922": 0,
   "auto-ringweg-noord-1187-5995": 9.75,
   "auto-ringweg-noord-1191-6017": 6,
-  "amstelveenseweg-ring-decks": 530.5,
+  "amstelveenseweg-ring-decks": 527.75,
   "parnassusweg-ring-decks": 135.25,
   "auto-ringweg-zuid-2015-3497": 0,
   "auto-ringweg-west-3917-460": 275.5,
@@ -27,10 +27,10 @@
   "auto-ringweg-west-3926-767": 314.75,
   "auto-ringweg-west-3904-1177": 110.5,
   "auto-cornelis-lelylaan-3884-1301": 64.5,
-  "auto-cornelis-lelylaan-3915-1359": 81.25,
+  "auto-cornelis-lelylaan-3915-1359": 80.75,
   "auto-motorway-link-layer-1-3877-1517": 6.75,
   "vlaardingenlaan-a10-underpass": 19.25,
-  "auto-ringweg-west-3912-2032": 139.75,
+  "auto-ringweg-west-3912-2032": 100.75,
   "auto-ringweg-west-3933-2219": 35.75,
   "piet-kranenbergpad-ring-decks": 61.75,
   "piet-kranenbergpad-a10-south-abutment": 82.75,
@@ -69,7 +69,7 @@
   "auto-rail-1466-658": 46.25,
   "auto-klimopbrug-1560-2553": 35.25,
   "auto-cycleway-layer-2-1624-2709": 27.5,
-  "auto-subway-1787-3007": 68,
+  "auto-subway-1787-3007": 49.25,
   "auto-ringweg-noord-1968-4561": 3.25,
   "auto-rail-2190-346": 0.5,
   "auto-rail-2096-734": 293.75,
@@ -104,6 +104,24 @@
    ],
    "maxM2": 277.5,
    "note": "Haarlemmer Houttuinen under the rail viaduct (no record): the model envelopes (levels-envelopes-model.ts) within 90 m; 1083 m\u00b2 before their floor caps"
+  }
+ },
+ "exceptions": {
+  "auto-ringweg-zuid-930-4607": {
+   "maxM2": 26.75,
+   "reason": "Its ceiling came from a model envelope's own floor region over its deck ring (ed187a1e4d), which moved record saddles (check:viaducts --levels: amstelveenseweg-ring-decks 0.40 m, auto-motorway-link-layer-1-3532-3244 0.80 m). On a record's ring a model envelope is now a held level of the record's own, never above the record's lowest floor there (groundStore modelCaps, onRecord); the rest stood over that floor, so it cannot be cleared without raising the relief over the record's street. Deck-end lift and model envelopes off do not change it. 2026-12-18."
+  },
+  "auto-motorway-link-layer-1-3532-3244": {
+   "maxM2": 187.25,
+   "reason": "Its ceiling came from a model envelope's own floor region over its deck ring (ed187a1e4d), which moved record saddles (check:viaducts --levels: amstelveenseweg-ring-decks 0.40 m, auto-motorway-link-layer-1-3532-3244 0.80 m). On a record's ring a model envelope is now a held level of the record's own, never above the record's lowest floor there (groundStore modelCaps, onRecord); the rest stood over that floor, so it cannot be cleared without raising the relief over the record's street. Deck-end lift and model envelopes off do not change it. 2026-12-18."
+  },
+  "auto-ringweg-oost-3560-3267": {
+   "maxM2": 42.25,
+   "reason": "Its ceiling came from a model envelope's own floor region over its deck ring (ed187a1e4d), which moved record saddles (check:viaducts --levels: amstelveenseweg-ring-decks 0.40 m, auto-motorway-link-layer-1-3532-3244 0.80 m). On a record's ring a model envelope is now a held level of the record's own, never above the record's lowest floor there (groundStore modelCaps, onRecord); the rest stood over that floor, so it cannot be cleared without raising the relief over the record's street. Deck-end lift and model envelopes off do not change it. 2026-12-18."
+  },
+  "auto-ringweg-oost-4914-289": {
+   "maxM2": 106.75,
+   "reason": "Its ceiling came from a model envelope's own floor region over its deck ring (ed187a1e4d), which moved record saddles (check:viaducts --levels: amstelveenseweg-ring-decks 0.40 m, auto-motorway-link-layer-1-3532-3244 0.80 m). On a record's ring a model envelope is now a held level of the record's own, never above the record's lowest floor there (groundStore modelCaps, onRecord); the rest stood over that floor, so it cannot be cleared without raising the relief over the record's street. Deck-end lift and model envelopes off do not change it. 2026-12-18."
   }
  }
 }

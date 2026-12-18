@@ -54,7 +54,7 @@ export interface EnvelopeRecord {
 
 /** levels-v1/envelopes.json (scripts/own-ground/levels-envelopes-model.ts): the ordered crossings no record holds. */
 export const MODEL_ENVELOPES_PATH = 'levels-v1/envelopes.json';
-export interface ModelEnvelopesFile { version: 1; envelopes: { id: string; ring: [number, number][]; nap: number; from: [number, number]; to: { at: [number, number]; nap: number }; top: number; rail?: true }[] }
+export interface ModelEnvelopesFile { version: 1; envelopes: { id: string; ring: [number, number][]; nap: number; from: [number, number]; to: { at: [number, number]; nap: number }; top: number; rail?: true; /** Meets a reviewed record's deck ring: an envelope, never a floor cap. */ onRecord?: true }[] }
 
 /** The road footprint test: the h-0 road class at a point (null: no road polygon there). */
 export type RoadClassAt = (x: number, y: number) => string | null;

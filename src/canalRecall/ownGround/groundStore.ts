@@ -36,7 +36,7 @@ import { openUnderHouseboats, type Boat } from './moorings.js';
 import type { CellDetail, CellInput } from './groundCell.js';
 import { farBlockCells, type FarBlockInput } from './farRing.js';
 import { cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
-import { CROSSINGS, crossingIndex, slopeOf, type CrossingCutStats, type CrossingIndex, type CrossingRuntime } from './crossings.js';
+import { CROSSINGS, crossingIndex, insideRing, slopeOf, type CrossingCutStats, type CrossingIndex, type CrossingRuntime } from './crossings.js';
 import { MODEL_ENVELOPES_PATH, RAIL_DECK_DEPTH_M, type EnvelopeRecord, type ModelEnvelopesFile } from './levels/envelopes.js';
 import { LEVELS_HEIGHTS_PATH, withLevelHeights, type LevelHeightsFile } from './levels/levelHeights.js';
 import { groundSlicesOn, pageFrameBudget } from './frameBudget.js';
@@ -99,7 +99,7 @@ const CLOSING_PHASES: ReadonlySet<string> = new Set(['parse:osm', 'parse:parks',
 import { deckReach, flatDeckAprons, footprintAxis, movableApproaches, pointInRing } from './decks.js';
 import { prepareWays, isBridgeWay } from './streets.js';
 import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
-import { allFloorCaps, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
+import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
 import { APPROACH_M, trackHoldStation, joinVoidEnds, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
@@ -446,13 +446,30 @@ export class GroundStore {
    * level over it (the lower's long profile, held: no taper), so the relief under a crossing no record holds opens to
    * the street (Haarlemmer Houttuinen: the passage was the relief across it).
    */
-  private modelCaps(datum: number): FloorCap[] {
+  private modelCaps(datum: number, recordCaps: readonly FloorCap[]): FloorCap[] {
     if (!this.modelEnvelopes) return [];
     const L = (p: readonly [number, number]) => toLocal(p[0], p[1]) as Vec2;
     return this.modelEnvelopes.envelopes.flatMap(e => {
       const ring = e.ring.map(L), xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
       const box: [number, number, number, number] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
       const z = Math.min(e.nap, e.to.nap) - datum;
+      if (e.onRecord) {
+        // On a record's deck ring the record's caps rule (a region and level of its own moved the record's saddle and
+        // its taper: amstelveenseweg-ring-decks 0.40 m, auto-motorway-link-layer-1-3532-3244 0.80 m). The envelope's
+        // floor joins each record it meets as a held level of the record's own (no taper over it), never above the
+        // record's lowest floor there: it only lowers the relief inside the record's region, which keeps the envelope
+        // clear. These levels go ahead of the record's own (the first level over a point sets it: groundV2Caps zAt).
+        const met = new Map<string, number>();
+        // Each record's lowest floor over the envelope's corners: its ring's level, or any of its levels' there (sloped too).
+        const low = (c: FloorCap) => (c.level ? Math.min(...ring.map(p => capZ(c, p[0], p[1]))) : c.z);
+        // Only a record the level model holds (levels-v1/heights.json): elsewhere the level only moved the record's deck
+        // edges (check:viaducts edges at auto-motorway-link-bridge-viaduct-layer-1-3880-1177, auto-ringweg-west-3425-3389).
+        const modelled = this.levelHeights?.records ?? {};
+        for (const c of recordCaps) if (c.level || !modelled[c.id]) continue; else if (c.box[0] <= box[2] && box[0] <= c.box[2] && c.box[1] <= box[3] && box[1] <= c.box[3] && (ring.some(p => insideRing(c.ring, p[0], p[1])) || c.ring.some(p => insideRing(ring, p[0], p[1])))) met.set(c.id, Math.min(met.get(c.id) ?? Infinity, ...recordCaps.filter(q => q.id === c.id).map(low)));
+        // The lower street's own long profile (as off a record), let down where it would stand over the record's floor.
+        const grad = slopeOf(L(e.from), e.nap, L(e.to.at), e.to.nap), z0 = e.nap - datum, top = Math.max(...ring.map(p => capZ({ z: z0, grad }, p[0], p[1])));
+        return [...met].map(([id, rz]) => ({ id, ring, box, z: z0 + Math.min(0, rz - top), grad, level: true as const, held: true as const }));
+      }
       return [{ id: e.id, ring, box, z }, { id: e.id, ring, box, z: e.nap - datum, level: true as const, held: true as const, grad: slopeOf(L(e.from), e.nap, L(e.to.at), e.to.nap) }];
     });
   }
@@ -596,7 +613,7 @@ export class GroundStore {
     this.surface = new GroundSurface(this.field, map, relief.sceneDatumNAP);
     // The register's floor caps (lane viaduct-decks-20261217): the relief itself, so every reader (decks, streets, rails,
     // the land grid) stands on the capped field. Off by default: the relief is the published extract's, untouched.
-    if (this.floorCapsOn && this.options.crossings !== false) { this.floorCapList = allFloorCaps(this.records, p => toLocal(p[0], p[1]), relief.sceneDatumNAP); if (this.options.levels === true) { if (this.options.levelsHold === true) this.floorCapList = this.floorCapList.map(c => (c.grad ? { ...c, held: true as const } : c)); this.floorCapList.push(...this.modelCaps(relief.sceneDatumNAP)); } const raw = this.surface.relief, capped = reliefCapIndex(raw, this.floorCapList);
+    if (this.floorCapsOn && this.options.crossings !== false) { this.floorCapList = allFloorCaps(this.records, p => toLocal(p[0], p[1]), relief.sceneDatumNAP); if (this.options.levels === true) { if (this.options.levelsHold === true) this.floorCapList = this.floorCapList.map(c => (c.grad ? { ...c, held: true as const } : c)); { const model = this.modelCaps(relief.sceneDatumNAP, this.floorCapList), ids = new Set(this.floorCapList.map(c => c.id)), onRecord = model.filter(c => ids.has(c.id)); this.floorCapList = [...onRecord, ...this.floorCapList, ...model.filter(c => !ids.has(c.id))]; } } const raw = this.surface.relief, capped = reliefCapIndex(raw, this.floorCapList);
       // The taper (registered decks): the surfaces stand on the tapered relief; the tunnel and street-dip planners keep
       // reading the plain caps (their walls and dips are judged as before: the taper's slope beside an A10 carriageway
       // read as a cut's wall, Overschiestraat 7381785).
