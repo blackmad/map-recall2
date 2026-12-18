@@ -234,12 +234,15 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // width instead of flooding the whole multi-bay block, while `chainUnitsBeside` still draws extra fronts only for chains/FSQ.
   const multiUnit = !beside && name && !span && !hostPuiOn() && (chainUnitsOn() || shopHostOn()) && row ? fsqOn || (pandUnits?.length ?? 0) > 1 : false;
   const units = beside && name ? beside.units.flatMap(named) : name && !span && (hostPuiOn() || multiUnit) ? pandUnits?.flatMap((u, i) => templates!.templates[u[0]] ? [fsqOn && fsqIdx!.includes(i) ? [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5], 1] as const : [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
-  if (!name && !stamp && !gf) return feature;
+  // Live retail in custom buildings (`?retailBays=1`, retailBays/): the covering model's open bays. A pand with no live
+  // tenant still takes them, so its bays draw the lit vacant shell (retailBays/mesh.ts VACANT_BAY_TEMPLATE) rather than
+  // the model's black void (note 9990deb9: 56 of 765 open-bay pands had no row and stayed voids).
+  const bays = retailBaysOn() ? openBaysOf(id) : [];
+  if (!name && !stamp && !gf) return bays.length ? { ...feature, properties: { ...feature.properties, retailBays: bays } } : feature;
   // Lane shop-interiors-20261211 (`?modelFronts=1`, modelFronts.ts): the board's foot where a bespoke model covers the pand.
   const modelFront = name && modelFrontsOn() ? modelFrontOf(id) : undefined;
-  // Live retail in custom buildings (`?retailBays=1`, retailBays/): the covering model's open bays, and the pand's live
-  // units so each business fills its own stretch of a bay. Stamped whether or not the row was stamped at compile time.
-  const bays = retailBaysOn() ? openBaysOf(id) : [];
+  // The pand's live units so each business fills its own stretch of a bay. Stamped whether or not the row was stamped at
+  // compile time.
   const bayUnits = bays.length && !units?.length ? templates.units?.[id] : undefined;
   return { ...feature, properties: { ...feature.properties, ...(bays.length ? { retailBays: bays, ...(bayUnits?.length ? { shopUnits: bayUnits.map(u => [templates!.templates[u[0]], u[1], u[2], u[3], u[4], ...(u[5] ? [u[5]] : [])]) } : {}) } : {}), ...(modelFront !== undefined ? { modelFront } : {}), ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(beside && name ? { shopBesideSpec: 1 } : {}), ...(units?.length ? { shopUnits: units } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...((succ || full) && row![3] ? { shopOwnWord: 1 } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
 }
