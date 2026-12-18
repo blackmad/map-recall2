@@ -273,7 +273,9 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     if (c.windowFit) { for (const [i, q] of windowPartPlan('ground-flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.22; s.box(c.f, q.a0, q.a1, 0, 0.28, t - 0.22, t, '#3a3f45', true); s.box(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.04, 0.3, t, t + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } return; }
     if (flowerFitOn()) { groundFlowerBoxesFit(c, s, r, z); return; }
     for (const [i, x] of windowXs(c).slice(0, 3).entries()) { if (doorX(c) != null && Math.abs(x - (doorX(c) as number)) < 0.8) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, '#3a3f45', true); s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } } },
-  { id: 'geveltuin', styles: ['canal', 'c19', 'school'], p: 0.3, build: (c, s, r) => {
+  // Never dice (p 0, feedback dbb22e75 2026-12-18 on Tweede Van der Helststraat: "these boxes look kinda dumb against the
+  // fidelity of the buildings"): the green cuboids with pink lids beside a front door read as placeholder bins. Register-stated only.
+  { id: 'geveltuin', styles: ['canal', 'c19', 'school'], p: 0, build: (c, s, r) => {
     // Low leafy clumps hugging the wall, never in front of a shop window. Tall thin stalks read as
     // green posts (user 2026-10-03: "random artifacts in front of buildings").
     if (!c.groundLevel || c.shopfront) return; const d = doorX(c);

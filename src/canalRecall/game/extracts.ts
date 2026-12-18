@@ -19,6 +19,8 @@ export interface LandmarkFeature {
   funFact?: string;
   prominenceScore?: number;
   wikidata?: string;
+  /** Other names Cmd-K finds it by (manualPoiCatalog: the model's name and researched aliases). */
+  searchAliases?: string[];
   wikipedia?: string;
   wikipediaUrl?: string;
   wikipediaExtract?: string;

@@ -80,3 +80,13 @@ test('warehouse shutters are never dice; a stated warehouse keeps them', () => {
   assert.ok(!used([canal()]).includes('warehouse-shutters'));
   assert.ok(used([canal({ registerForce: ['warehouse-shutters'] })]).includes('warehouse-shutters'));
 });
+
+// Named regression, note dbb22e75 (2026-12-18, Tweede Van der Helststraat, the delivery destination: "these boxes look kinda
+// dumb against the fidelity of the buildings"): the dice 'geveltuin' put flat green cuboids with pink tops by the front door.
+test('facade gardens are never dice; a stated one is still drawn', () => {
+  assert.equal(WALL_COMPONENTS.find(c => c.id === 'geveltuin')?.p, 0);
+  const id = 'NL.IMBAG.Pand.0363100012097311';
+  const row = (over: Partial<ExtraContext> = {}) => wall(id, `${id}:front`, 'c19', { groundLevel: true, top: 13, layout: { bays: 3, bayWidthM: 2, groundM: 3.2, storeys: 3, storeyM: 3, doorBays: [1] }, ...over });
+  assert.ok(!used([row()]).includes('geveltuin'));
+  assert.ok(used([row({ registerForce: ['geveltuin'] })]).includes('geveltuin'));
+});

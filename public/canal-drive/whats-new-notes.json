@@ -3,6 +3,18 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "No more green boxes by front doors",
+      "text": "The flat green blocks with pink tops that stood beside some front doors (meant as little facade gardens) are gone unless a house's description says it has one; they read as placeholder bins next to the buildings.",
+      "images": []
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Search finds places by their full names",
+      "text": "Cmd-K now also finds a landmark by its other names: the alternative and official names in OpenStreetMap, its Wikipedia name and its building's name. The LJG synagogue on the Zuidelijke Wandelweg turns up for \"Liberaal Joodse Gemeente\", \"LJG Synagogue\" and \"reform synagogue\", not only \"LJG\".",
+      "images": []
+    },
+    {
+      "date": "2026-12-18",
       "title": "Take the helm in first person on the canals",
       "text": "In boat mode's first-person view you now sit at the helm of a small rental sloop: the cream gunwales run ahead to the bow tip, and a white console with a black wheel stands in front of you. The wheel turns as you steer. Add ?boatHud=0 to the address to hide it.",
       "images": [

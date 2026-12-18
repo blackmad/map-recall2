@@ -35,7 +35,9 @@ const FORCED_ONLY = new Set(['vertical-fins', 'scaffolding', 'climbing-ivy', 'ea
   'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing',
   // Lane faces-20261217: note d3d4d950 (loading doors over windows); a register, a series or the belt look's pakhuis
   // states them (facadeNoDiceLines.test.ts). satellite-dishes was retired outright on main the same day.
-  'warehouse-shutters']);
+  'warehouse-shutters',
+  // Note dbb22e75 (2026-12-18): facade-garden cuboids by front doors read as placeholder bins (facadeNoDiceLines.test.ts).
+  'geveltuin']);
 // Feedback fixes that took a dice part off the dice (default on since 12-11; each flag =0 rolls it again). The checks
 // below then pin them as forced-only: chance 0 on every style, never in the 3000-wall sample, still built and in frame.
 // extrasGrid (shopFixFlags.ts, notes 2d036e59, fc012d2b): the basement light well and the window grilles stand only
