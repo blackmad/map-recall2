@@ -26,41 +26,79 @@ export function buildMezrabVeemkade(_w:number,_d:number,b:BuildingTools){
  const bar=(x0:number,y0:number,x1:number,y1:number,z:number,t:number,col:C,role?:string)=>{const g=new T.BoxGeometry(Math.hypot(x1-x0,y1-y0)+t,t,t);g.rotateZ(Math.atan2(y1-y0,x1-x0));g.translate((x0+x1)/2,(y0+y1)/2,z);place(g,col,role);};
  const F=WALL_FACE;
 
- // --- The loading bay: a grey-green steel column 2 m wide from the perron to the top lintel, proud of the brick.
- const bx0=-1.0,bx1=1.0,bw=bx1-bx0,frame=.12,proud=.16;
- box(bx0+frame/2,PERRON,F-.05,frame,9.75-PERRON,F+proud,'bronze','bay-frame');box(bx1-frame/2,PERRON,F-.05,frame,9.75-PERRON,F+proud,'bronze','bay-frame');
- box(0,9.55,F-.05,bw,.22,F+proud+.05,'bronze','bay-lintel');   // jambs, lintel and bands in different planes: a recess, not one frame wall
- const inner=bw-2*frame;
- // ground: glazed doors behind a folding scissor gate
- box(0,PERRON,F-.04,inner,3.25-PERRON,F+.01,'glass','bay-doors');
- for(let x=bx0+frame+.06;x<bx1-frame;x+=.13)box(x,PERRON+.05,F+.17,.022,3.2-PERRON-.05,F+.2,'dark','scissor-gate');
- for(const [y0,y1] of [[PERRON+.15,1.8],[1.8,2.5],[2.5,3.15]])for(let x=bx0+frame+.06;x<bx1-frame-.2;x+=.26){bar(x,y0,x+.26,y1,F+.185,.018,'dark','scissor-gate');bar(x+.26,y0,x,y1,F+.185,.018,'dark','scissor-gate');}
- box(0,3.15,F,inner,.1,F+.12,'bronze','gate-track');box(0,PERRON,F,inner,.06,F+.13,'bronze','gate-track');
- // ornamental grille panels between the levels
- for(const [y0,y1] of [[3.25,4.05],[6.05,7.05]]){{const g=new T.PlaneGeometry(inner,y1-y0);g.translate(0,(y0+y1)/2,F+.04);place(g,'bronze','grille-panel');}   // a single outward face: a box's back read as an inward wall to the openings gatebox(0,y0,F,bw,.08,F+proud-.05,'bronze');
-  const cells=5,cw=inner/cells;for(let i=0;i<cells;i++){const x0=-inner/2+i*cw;bar(x0,y0+.08,x0+cw,y1-.04,F+.06,.03,'dark','grille');bar(x0+cw,y0+.08,x0,y1-.04,F+.06,.03,'dark','grille');}}
- // two french windows, each with a balconet
- for(const [y0,y1,r1] of [[4.05,6.05,5.0],[7.05,9.55,8.05]]){
-  box(0,y0+.05,F-.06,inner,y1-y0-.1,F-.04,'glass','bay-window');
-  box(0,y0,F-.04,.07,y1-y0,F+.04,'frame');box(0,y0+(y1-y0)*.72,F-.04,inner,.06,F+.04,'frame');box(0,y0,F-.04,inner,.07,F+.04,'frame');
-  box(0,r1,F+.04,bw-.04,.05,F+.3,'dark','balconet');box(0,y0+.05,F+.26,bw-.04,.04,F+.3,'dark','balconet');
-  for(let x=bx0+.08;x<=bx1-.07;x+=.11)box(x,y0+.05,F+.27,.018,r1-y0-.05,F+.29,'dark','balconet');
+ // --- The warehouse's bays, read off the rectified wall (photo heights less 0.6 m: the crop assumes a 0.4 m NAP street).
+ // Each bay is a recess between brick returns: glass 3 cm proud of the recipe brick, grey-green frames in front of it,
+ // brick reveals .25 m proud either side, so the openings read as set into the wall. Feedback 2026-12-18: doors and windows, not a lattice.
+ const GLASS0=F,GLASS1=F+.03,FR0=F+.04,FR1=F+.10,REVEAL=.25;
+ const glass=(x0:number,x1:number,y0:number,y1:number,role:string)=>box((x0+x1)/2,y0,GLASS0,x1-x0,y1-y0,GLASS1,'glass',role);
+ const fr=(x0:number,x1:number,y0:number,y1:number,role='frame')=>box((x0+x1)/2,y0,FR0,x1-x0,y1-y0,FR1,'frame',role);
+ /** A glazed opening: outer frame, leaves split by a mullion, a top light under a transom, glazing bars. */
+ function glazed(x0:number,x1:number,y0:number,y1:number,leaves:number,topLight:number,bars:number,role:string,kick=0){
+  glass(x0,x1,y0,y1,role);const t=.08;
+  fr(x0,x0+t,y0,y1);fr(x1-t,x1,y0,y1);fr(x0+t,x1-t,y1-t,y1);fr(x0+t,x1-t,y0,y0+t);
+  for(let i=1;i<leaves;i++){const x=x0+(x1-x0)*i/leaves;fr(x-.035,x+.035,y0+t,y1-t);}
+  if(topLight>0)fr(x0+t,x1-t,y1-topLight-.03,y1-topLight+.03);
+  if(kick>0)box((x0+x1)/2,y0+t,FR0,x1-x0-2*t,kick,FR1-.04,'frame',role+'-kick');
+  const lw=(x1-x0)/leaves,hi=y1-topLight-(topLight>0?.03:t),lo=y0+t+kick;
+  for(let i=0;i<leaves;i++)for(let k=1;k<=bars;k++){const y=lo+(hi-lo)*k/(bars+1);box(x0+lw*(i+.5),y-.018,FR0,lw-.15,.036,FR1,'frame',role+'-bar');}
  }
- // the orange brick relieving arch over the bay, its dark diaper field
- {const x0=-2.2,x1=2.15,cx=(x0+x1)/2,r=(x1-x0)/2,base=9.85,rise=.55,outer:T.Vector2[]=[],field:T.Vector2[]=[];
+ /** Grey-green panel between storeys with its diamond lattice. */
+ function panel(x0:number,x1:number,y0:number,y1:number,lattice:boolean){
+  const g=new T.PlaneGeometry(x1-x0,y1-y0);g.translate((x0+x1)/2,(y0+y1)/2,F+.02);place(g,'bronze','bay-panel');   // one outward face: a box's back reads as an inward wall to the openings gate
+  box((x0+x1)/2,y0,FR0,x1-x0,.07,FR1,'frame');box((x0+x1)/2,y1-.07,FR0,x1-x0,.07,FR1,'frame');
+  if(lattice){const cells=6,cw=(x1-x0)/cells;for(let i=0;i<cells;i++){const a=x0+i*cw;bar(a,y0+.1,a+cw/2,y1-.1,F+.07,.025,'dark','lattice');bar(a+cw/2,y1-.1,a+cw,y0+.1,F+.07,.025,'dark','lattice');bar(a,y1-.1,a+cw/2,y0+.1,F+.07,.025,'dark','lattice');bar(a+cw/2,y0+.1,a+cw,y1-.1,F+.07,.025,'dark','lattice');}}
+ }
+ function balconet(x0:number,x1:number,y0:number,y1:number){
+  box((x0+x1)/2,y1-.05,F+.18,x1-x0+.06,.05,F+.32,'bronze','balconet');box((x0+x1)/2,y0,F+.25,x1-x0,.04,F+.29,'bronze','balconet');box((x0+x1)/2,(y0+y1)/2,F+.25,x1-x0,.03,F+.29,'bronze','balconet');
+  for(let x=x0+.06;x<=x1-.05;x+=.12)box(x,y0,F+.255,.02,y1-y0-.05,F+.285,'bronze','balconet');
+  for(const x of [x0,x1])box(x,y0-.15,F+.1,.05,y1-y0+.15,F+.3,'bronze','balconet');
+ }
+ function bay(cx:number,ground:'gate'|'glass'|'dark'){
+  const x0=cx-.95,x1=cx+.95,base=PERRON;
+  for(const [a,c] of [[x0-.14,x0],[x1,x1+.14]])box((a+c)/2,base,F-.02,c-a,9.8-base,F+REVEAL,'brick','bay-reveal');
+  box(cx,9.55,F-.02,x1-x0,.25,F+.14,'bronze','bay-lintel');
+  if(ground==='dark'){glass(x0,x1,base,3.4,'bay-door');fr(x0,x1,3.32,3.4);fr(x0,x0+.1,base,3.32);fr(x1-.1,x1,base,3.32);
+   box(cx-.11,base,FR0,1.48,3.0-base,FR1-.03,'dark','bay-door');fr(cx+.63,cx+.7,base,3.32);fr(x0+.1,x1-.1,3.0,3.08);}
+  else glazed(x0,x1,base,3.4,2,.7,1,'bay-door',.45);
+  if(ground==='gate'){   // the folding scissor gate, drawn open enough to show the doors behind it
+   for(let x=x0+.08;x<x1-.05;x+=.19)box(x,base+.05,F+.17,.022,3.3-base-.05,F+.2,'dark','scissor-gate');
+   for(let x=x0+.08;x<x1-.25;x+=.38){bar(x,2.75,x+.38,3.25,F+.185,.018,'dark','scissor-gate');bar(x+.38,2.75,x,3.25,F+.185,.018,'dark','scissor-gate');}
+   box(cx,3.3,F+.05,x1-x0,.1,F+.22,'bronze','gate-track');box(cx,base+.08,F+.05,x1-x0,.05,F+.22,'bronze','gate-track');}
+  panel(x0,x1,3.4,4.0,true);panel(x0,x1,4.0,4.4,false);
+  glazed(x0,x1,4.4,7.0,2,.55,1,'bay-window');balconet(x0+.05,x1-.05,5.0,5.85);
+  panel(x0,x1,7.0,7.6,false);
+  glazed(x0,x1,7.6,9.55,2,.45,1,'bay-window');balconet(x0+.05,x1-.05,8.0,8.75);
+ }
+ /** The small segmental-headed warehouse windows with their orange brick headers and stone sills. */
+ function archWindow(cx:number,ww:number,y0:number,y1:number){
+  const x0=cx-ww/2,x1=cx+ww/2;glazed(x0,x1,y0,y1,1,0,2,'warehouse-window');
+  for(const [a,c] of [[x0-.1,x0],[x1,x1+.1]])box((a+c)/2,y0,F-.02,c-a,y1-y0+.1,F+.14,'brick','window-reveal');
+  box(cx,y1,F-.02,ww+.2,.1,F+.14,'brick','window-reveal');
+  box(cx,y0-.09,F-.02,ww+.3,.09,F+.18,'stone','sill');
+  const pts:T.Vector2[]=[],r=ww/2+.12;for(let i=0;i<=10;i++){const t=Math.PI*(.15+.7*i/10);pts.push(new T.Vector2(cx+r*Math.cos(Math.PI-t)*1.05,y1+.1+.12*Math.sin(t)));}
+  for(let i=10;i>=0;i--){const t=Math.PI*(.15+.7*i/10);pts.push(new T.Vector2(cx+r*Math.cos(Math.PI-t)*1.05,y1+.3+.12*Math.sin(t)));}
+  const g=new T.ExtrudeGeometry(new T.Shape(pts),{depth:.1,bevelEnabled:false});g.translate(0,0,F-.02);place(g,'ochre','window-header');
+ }
+ bay(-4.69,'glass');bay(0,'gate');bay(9.47,'dark');
+ const archWindows:[number,number,number,number][]=[];for(const [cx,ww] of [[4.01,.56],[5.52,.62]])for(const [y0,y1] of [[5.6,7.2],[8.3,9.7]]){archWindow(cx,ww,y0,y1);archWindows.push([cx-ww/2,cx+ww/2,y0,y1]);}
+ // Downpipes on the piers (photo x 2.2 and 6.9), perron to the arch band.
+ for(const x of [2.2,6.9]){const g=new T.CylinderGeometry(.05,.05,10.1-PERRON-.08,8);g.translate(x,(10.1+PERRON+.08)/2,F+.06);place(g,'dark','downpipe');}
+ const DX0=3.8,DX1=5.4,CL=0;
+ // the orange brick relieving arches, one per bay of the wall, each over its dark diaper field
+ for(const c of [-4.85,0,4.95,9.5]){const x0=c-2.2,x1=c+2.15,cx=(x0+x1)/2,r=(x1-x0)/2,base=9.85,rise=.55,outer:T.Vector2[]=[],field:T.Vector2[]=[];
   const yAt=(x:number,off:number)=>base+off+rise*(1-((x-cx)/r)**2);
   for(let i=0;i<=16;i++){const x=x0+i*(x1-x0)/16;outer.push(new T.Vector2(x,yAt(x,.0)));}
   for(let i=16;i>=0;i--){const x=x0+i*(x1-x0)/16;outer.push(new T.Vector2(x,yAt(x,.38)));}
   const g=new T.ExtrudeGeometry(new T.Shape(outer),{depth:.04,bevelEnabled:false});g.translate(0,0,F);place(g,'ochre','relieving-arch');
-  for(let i=0;i<=16;i++){const x=x0+.3+i*(x1-x0-.6)/16;field.push(new T.Vector2(x,yAt(x,-.02)));}field.push(new T.Vector2(x1-.3,9.8),new T.Vector2(x0+.3,9.8));
-  const f2=new T.ExtrudeGeometry(new T.Shape(field.slice(0,17).concat([new T.Vector2(x1-.3,base-.05),new T.Vector2(x0+.3,base-.05)]).reverse()),{depth:.015,bevelEnabled:false});f2.translate(0,0,F);place(f2,'brick','arch-field');
+  for(let i=0;i<=16;i++){const x=x0+.3+i*(x1-x0-.6)/16;field.push(new T.Vector2(x,yAt(x,-.02)));}
+  const f2=new T.ExtrudeGeometry(new T.Shape(field.concat([new T.Vector2(x1-.3,base-.05),new T.Vector2(x0+.3,base-.05)]).reverse()),{depth:.015,bevelEnabled:false});f2.translate(0,0,F);place(f2,'greyBrick','arch-field');
  }
 
  // --- The perron (the warehouse's raised loading quay) in front of the bay and the 572-574 door, its steps and rails.
- const px0=-1.65,px1=5.8;
- box((px0+px1)/2,0,F,px1-px0,PERRON,F+PERRON_DEPTH,'concrete','perron');box((px0+px1)/2,PERRON-.04,F+.05,px1-px0+.12,.12,F+PERRON_DEPTH+.06,'stone','perron-edge');
+ const px0=-1.65,px1=10.6;
+ for(const [a,c] of [[px0,px1],[-6.9,-3.4]]){box((a+c)/2,0,F,c-a,PERRON,F+PERRON_DEPTH,'concrete','perron');box((a+c)/2,PERRON-.04,F+.05,c-a+.12,.12,F+PERRON_DEPTH+.06,'stone','perron-edge');}
  box(-.05,.15,F+PERRON_DEPTH-.06,2.5,.62,F+PERRON_DEPTH+.05,'glass','basement-light');box(-.05,.09,F+PERRON_DEPTH-.06,2.6,.06,F+PERRON_DEPTH+.09,'bronze');
- const sx0=-3.9,sx1=px0+.3,steps=6,rise=PERRON/steps,run=.3;
+ const sx0=-3.3,sx1=px0+.3,steps=6,rise=PERRON/steps,run=.3;
  for(let i=0;i<steps;i++){const z1=F+PERRON_DEPTH+run*(steps-i);box((sx0+sx1)/2,i*rise,F+.1,sx1-sx0,rise,z1,'concrete','steps');box((sx0+sx1)/2,(i+1)*rise-.03,z1-.04,sx1-sx0+.02,.08,z1+.05,'stone','nosing');}
  for(const x of [sx0+.08,sx1-.08]){const zTop=F+.3,zBot=F+PERRON_DEPTH+run*steps;  const g=new T.BoxGeometry(.045,.045,Math.hypot(zBot-zTop,PERRON)+.1);g.rotateX(Math.atan2(PERRON,zBot-zTop));g.translate(x,.9+PERRON/2,(zTop+zBot)/2);place(g,'bronze','handrail');
   box(x,0,zBot-.05,.05,.95,zBot,'bronze','handrail');box(x,PERRON,F+.3,.05,.95,F+.35,'bronze','handrail');}
@@ -70,17 +108,17 @@ export function buildMezrabVeemkade(_w:number,_d:number,b:BuildingTools){
  for(const x of [gx0,gx1])box(x,PERRON,gz-.02,.05,1.05,gz+.05,'bronze','balustrade');
  for(const x of [gx0,gx1])box(x,PERRON+1.0,F+.2,.05,.05,gz,'bronze','balustrade');
  // rail along the rest of the perron edge
- box((gx1+px1)/2,PERRON+.95,gz,px1-gx1-.1,.05,gz+.05,'bronze','rail');for(let x=gx1+.9;x<px1;x+=1.3)box(x,PERRON,gz,.05,.98,gz+.05,'bronze','rail');
+ const railEnd=3.2;box((gx1+railEnd)/2,PERRON+.95,gz,railEnd-gx1-.1,.05,gz+.05,'bronze','rail');for(let x=gx1+.9;x<railEnd;x+=1.3)box(x,PERRON,gz,.05,.98,gz+.05,'bronze','rail');
 
  // --- The 572-574 door on the perron, black frame and glass, set back in its stone reveal.
- const dx0=3.8,dx1=5.4;
- for(const x of [dx0-.06,dx1+.06])box(x,PERRON,F,.12,2.25,F+.08,'stone','door-surround');box((dx0+dx1)/2,PERRON+2.13,F,dx1-dx0+.24,.12,F+.1,'stone','door-surround');
+ const dx0=DX0,dx1=DX1;
+ for(const x of [dx0-.06,dx1+.06])box(x,PERRON,F,.12,2.25,F+.08,'stone','door-surround');box((dx0+dx1)/2,PERRON+2.13,F,dx1-dx0+.24,.12,F+.08,'stone','door-surround');
  box((dx0+dx1)/2,PERRON,F,dx1-dx0,2.1,F+.04,'glass','door');
  for(const x of [dx0+.05,(dx0+dx1)/2,dx1-.05])box(x,PERRON,F-.05,.1,2.1,F+.09,'dark','door');box((dx0+dx1)/2,PERRON+1.55,F-.05,dx1-dx0,.08,F+.09,'dark','door');box((dx0+dx1)/2,PERRON+2.04,F-.05,dx1-dx0,.08,F+.09,'dark','door');
 
  // --- The blade signs on the pier right of the bay: the Grolsch roundel and MEZRAB, out over the perron.
  const sx=1.65;
- box(sx,4.35,F,.06,.06,F+1.05,'bronze','sign-bracket');box(sx,3.55,F,.06,.85,F+.05,'bronze','sign-bracket');
+ box(sx,4.35,F+CL,.06,.06,F+1.05,'bronze','sign-bracket');box(sx,3.55,F+CL,.06,.85,F+CL+.05,'bronze','sign-bracket');
  {const g=new T.CylinderGeometry(.3,.3,.05,20);g.rotateZ(Math.PI/2);g.translate(sx,4.0,F+.72);place(g,'green','grolsch-sign');
   const r=new T.TorusGeometry(.3,.025,4,20);r.rotateY(Math.PI/2);r.translate(sx,4.0,F+.72);place(r,'white','grolsch-sign');
   letters('GROLSCH',sx,4.0,F+.72,.06,'white',true);}

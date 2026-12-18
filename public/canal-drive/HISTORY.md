@@ -2,6 +2,13 @@
 
 ## Café Kobalt rebuilt, Mezrab's bay, the IJdock courthouse base (2026-12-18)
 
+Review round (David, same day): the Droogbak flank had dropped three windows that the morning sun only washed out of the
+photo (an equalised crop still shows their outlines), so the flank keeps the full grid; read washed-out walls from an
+equalised crop, never as blank. Mezrab "needs to feel more door-y and window-y": the bay is now three bays (-4.69, 0,
+9.47 m) of glazed doors and paned french windows set between 0.25 m brick reveals, with the arched warehouse windows and
+downpipes between, and the scissor gate thinned to show the doors. A 12 cm brick skin over the recipe wall to recess the
+small windows was tried and dropped: flat brick colour beside the recipe's textured brick reads as a patch.
+
 - David's ride notes 41eeff40 ("do a better job on this cafe"), 7a9a063c ("mezrab needs a custom storefront/model, it's
   important to me") and 3c3ab71e (the pale block seen from De Ruijterkade "could be slightly upgraded").
 - **cafe-kobalt** (`cafe-kobalt-builder.ts`, rewritten): the Singel front and the Droogbak flank are holed 0.35 m

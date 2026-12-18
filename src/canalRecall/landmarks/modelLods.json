@@ -2715,15 +2715,15 @@
   }
  },
  "cafe-kobalt": {
-  "sourceHash": "bcf93257b191817f",
+  "sourceHash": "3468506bbb7f235a",
   "buildVersion": 2,
-  "bytes": 64324,
-  "triangles": 2629,
+  "bytes": 66068,
+  "triangles": 2743,
   "lod2": {
-   "sourceHash": "bcf93257b191817f",
+   "sourceHash": "3468506bbb7f235a",
    "buildVersion": 6,
-   "bytes": 10960,
-   "triangles": 281
+   "bytes": 11188,
+   "triangles": 282
   }
  },
  "podium-mozaiek": {
@@ -11950,15 +11950,15 @@
   "triangles": 1037
  },
  "mezrab-veemkade": {
-  "sourceHash": "12fb17fc9770e2be",
+  "sourceHash": "a3d18d2588586b3b",
   "buildVersion": 2,
-  "bytes": 29484,
-  "triangles": 964,
+  "bytes": 40468,
+  "triangles": 1520,
   "lod2": {
-   "sourceHash": "12fb17fc9770e2be",
+   "sourceHash": "a3d18d2588586b3b",
    "buildVersion": 6,
-   "bytes": 6712,
-   "triangles": 106
+   "bytes": 8428,
+   "triangles": 182
   }
  }
 }

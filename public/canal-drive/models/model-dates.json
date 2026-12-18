@@ -1457,18 +1457,18 @@
       "dateSource": "asset-update"
     },
     "cafe-kobalt": {
-      "updatedAt": "2026-12-18T18:06:28.122Z",
-      "version": "bcf93257b191817f",
+      "updatedAt": "2026-12-18T18:16:02.130Z",
+      "version": "3468506bbb7f235a",
       "dateSource": "asset-update"
     },
     "cafe-kobalt.lod1": {
-      "updatedAt": "2026-12-18T18:00:40.890Z",
-      "version": "3745f8ec153b5394",
+      "updatedAt": "2026-12-18T18:43:15.595Z",
+      "version": "f9c3f745728f3a31",
       "dateSource": "asset-update"
     },
     "cafe-kobalt.lod2": {
-      "updatedAt": "2026-12-18T18:00:40.890Z",
-      "version": "936b36d9c88642b2",
+      "updatedAt": "2026-12-18T18:43:16.227Z",
+      "version": "251ee04e7dd836fc",
       "dateSource": "asset-update"
     },
     "cafe-riche-rokin": {
@@ -3762,8 +3762,8 @@
       "dateSource": "asset-update"
     },
     "gerechtshof-ijdok.lod1": {
-      "updatedAt": "2026-12-18T18:00:40.890Z",
-      "version": "54f0e8c39e9a27ef",
+      "updatedAt": "2026-12-18T18:07:47.974Z",
+      "version": "bfddfbb8fb546871",
       "dateSource": "asset-update"
     },
     "gerechtshof-ijdok.lod2": {
@@ -13887,18 +13887,18 @@
       "dateSource": "asset-update"
     },
     "mezrab-veemkade": {
-      "updatedAt": "2026-12-18T18:05:06.738Z",
-      "version": "12fb17fc9770e2be",
+      "updatedAt": "2026-12-18T18:42:34.359Z",
+      "version": "a3d18d2588586b3b",
       "dateSource": "asset-update"
     },
     "mezrab-veemkade.lod1": {
-      "updatedAt": "2026-12-18T17:58:37.058Z",
-      "version": "5580f23de865e3a4",
+      "updatedAt": "2026-12-18T18:43:15.683Z",
+      "version": "fe290da8bb763f21",
       "dateSource": "asset-update"
     },
     "mezrab-veemkade.lod2": {
-      "updatedAt": "2026-12-18T17:58:38.746Z",
-      "version": "6910e785453f06a8",
+      "updatedAt": "2026-12-18T18:43:16.587Z",
+      "version": "4f457ee2831f434d",
       "dateSource": "asset-update"
     }
   }
