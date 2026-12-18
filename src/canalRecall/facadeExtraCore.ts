@@ -52,6 +52,8 @@ export type ExtraContext = {
   windowFit?: true;
   /** The ground floor is a shopfront: no ground-floor window dressing. */
   shopfront?: boolean;
+  /** The pand holds a shop somewhere, also on its quiet runs (shopRun.ts): no access galleries (note 9d56fb6a). */
+  shopPand?: true;
   /** Wall-extra component ids the monuments register states for this pand: their dice are set to certain (registerRecipe.ts). */
   registerForce?: readonly string[];
   /** Route A's field-forced parts (houseSpec/routeAFields.ts fieldsDraw): dressed on every wall before the dice trim. */

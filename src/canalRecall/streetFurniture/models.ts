@@ -425,6 +425,8 @@ export function hoopModel(): FurnitureMesh {
 }
 
 /** Tram/bus shelter: four posts, a thin flat roof, glass framed by rails (left open), the lit ad panel at one end, a bench. */
+/** How far the abri's two posters stand off its ad panel (m). */
+export const ABRI_POSTER_PROUD = 0.02;
 export function abriModel(): FurnitureMesh {
   const D = DIMENSIONS.abri, b = new Builder(), L = D.length / 2, d = D.depth / 2, p = D.post / 2;
   for (const x of [-L + p, L - p]) for (const y of [-d + p, d - p * 6]) b.box(x - p, y - p, 0, x + p, y + p, D.height - D.roofT, T.abriFrame, false, false);
@@ -432,10 +434,12 @@ export function abriModel(): FurnitureMesh {
   // Back wall: glass between a low and a high rail (the rails read; the glass stays see-through).
   for (const z of [0.12, D.height - D.roofT - 0.12]) b.tube([-L + p, -d + p, z], [L - p, -d + p, z], 0.06, T.abriFrame);
   // Ad panel (mupi) closing the -x end, its two faces lit (the SLOT carries the poster tone on the open side).
-  const x0 = -L + p, z0 = D.panelBase, z1 = z0 + D.panelH;
+  // The posters stand ABRI_POSTER_PROUD off the panel: at 5 mm the two flickered against the panel face from a block
+  // away (feedback 35fab1ea, Marnixstraat, "texture fighting on both bus shelters in view").
+  const x0 = -L + p, z0 = D.panelBase, z1 = z0 + D.panelH, o = ABRI_POSTER_PROUD;
   b.box(x0 - D.panelT / 2, -d + 0.05, z0 - D.panelBase, x0 + D.panelT / 2, -d + 0.05 + D.panelW, z1 + 0.08, T.abriFrame);
-  b.quad([x0 + D.panelT / 2 + 0.005, -d + 0.12, z0], [x0 + D.panelT / 2 + 0.005, -d + D.panelW - 0.02, z0], [x0 + D.panelT / 2 + 0.005, -d + D.panelW - 0.02, z1], [x0 + D.panelT / 2 + 0.005, -d + 0.12, z1], T.abriPanel);
-  b.quad([x0 - D.panelT / 2 - 0.005, -d + D.panelW - 0.02, z0], [x0 - D.panelT / 2 - 0.005, -d + 0.12, z0], [x0 - D.panelT / 2 - 0.005, -d + 0.12, z1], [x0 - D.panelT / 2 - 0.005, -d + D.panelW - 0.02, z1], SLOT);
+  b.quad([x0 + D.panelT / 2 + o, -d + 0.12, z0], [x0 + D.panelT / 2 + o, -d + D.panelW - 0.02, z0], [x0 + D.panelT / 2 + o, -d + D.panelW - 0.02, z1], [x0 + D.panelT / 2 + o, -d + 0.12, z1], T.abriPanel);
+  b.quad([x0 - D.panelT / 2 - o, -d + D.panelW - 0.02, z0], [x0 - D.panelT / 2 - o, -d + 0.12, z0], [x0 - D.panelT / 2 - o, -d + 0.12, z1], [x0 - D.panelT / 2 - o, -d + D.panelW - 0.02, z1], SLOT);
   // Bench along the back.
   b.box(-L + 0.6, -d + 0.1, 0.42, L - 0.3, -d + 0.45, 0.48, T.abriBench, true);
   return b.done('abri');

@@ -2,7 +2,7 @@
 //   node --import tsx --test src/canalRecall/streetFurniture/streetFurniture.test.ts
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { DIMENSIONS, FURNITURE_MODELS, FURNITURE_MODEL_IDS, KRUL_PLAN, isSlot, lampHeight, linearOf, SLOT, triCapOf } from './models.ts';
+import { ABRI_POSTER_PROUD, DIMENSIONS, FURNITURE_MODELS, FURNITURE_MODEL_IDS, KRUL_PLAN, isSlot, lampHeight, linearOf, SLOT, triCapOf } from './models.ts';
 import { STREET_FURNITURE_TONES } from '../look/palette.ts';
 import { CONTAINER_DRUM_SHARE, HOOPS_PER_RACK, URINAL_PAIR_M, containerModelId, containerYaw, instancesOf } from './placement.ts';
 import { BGT_KIND, URINAL_SUBTYPE, containerSubtype, lampStyle, polygonTest, tileKeyOf, urinalCount } from './extract.ts';
@@ -220,4 +220,21 @@ test('feedback ee2b30: furniture over water is classified land / pier / bridge /
   assert.equal(classifyOverWater(r, t({ wet: true, shore: SHORE_M + 5 })), 'open');
   const out = dropOverWater([r, { ...r, id: 'y' }], t({ wet: true }));
   assert.deepEqual([out.kept.length, out.dropped.length, out.counts.open], [0, 2, 2]);
+});
+
+// Named regression, feedback 35fab1ea (David 2026-12-18, Marnixstraat 4.8815 52.3822: "seeing texture fighting on both
+// bus shelters in view"): the abri's two posters stood 5 mm off its ad panel and flickered against it from a block away.
+test('abri posters stand clear of the ad panel (feedback 35fab1ea)', () => {
+  const D = DIMENSIONS.abri, m = FURNITURE_MODELS.abri(), x0 = -D.length / 2 + D.post / 2, z0 = D.panelBase, z1 = z0 + D.panelH;
+  assert.ok(ABRI_POSTER_PROUD >= 0.015);
+  // Poster vertices: in the poster's height band, in front of either panel face, nearer than 5 cm.
+  const near: number[] = [];
+  for (let i = 0; i < m.positions.length / 3; i++) {
+    const x = m.positions[i * 3], z = m.positions[i * 3 + 2];
+    if (z < z0 - 1e-6 || z > z1 + 1e-6) continue;
+    const gap = Math.max(x0 - D.panelT / 2 - x, x - (x0 + D.panelT / 2));
+    if (gap > 1e-6 && gap < 0.05) near.push(gap);
+  }
+  assert.equal(near.length, 12, 'two posters, two triangles each');
+  assert.ok(near.every(g => g >= 0.015), `poster offsets ${[...new Set(near.map(g => g.toFixed(3)))].join(', ')}`);
 });

@@ -31,9 +31,8 @@ import lettering from './kiosk-lettering.json';
  *    north door at 1.93 / 2.1 m. DejaVu Serif Bold outlines stand in for the unknown face (kiosk-lettering.json).
  *  - the mascot under the west lettering (a white cartoon chef in a tall cap, brown apron and light-blue trousers, one
  *    arm raised, from ~0.3 m to 1.6 m; _00797 shows it whole) and a second one under the south lettering: drawn as an
- *    ABSTRACT STAND-IN only (ovals for cap and face, blocks for coat, apron and trousers, one arm bar) in its colours at
- *    its place. The artwork itself is
- *    the shop's and is not copied; licensing the real mascot is David's call.
+ *    stand-in at first (ovals and blocks); David then asked for a closer likeness (2026-12-18, note 326cab36, "yes
+ *    copy"), so `figure` now draws the chef with toque, face, sleeves, hands, apron pocket, trousers and shoes.
  *  - through the glass: a warm wooden counter front along the west glass to ~1 m with a white worktop and a pale glass
  *    display on it, a white poster with a blue drawing hanging at the top of the second panel, a dark back wall with
  *    steel units, a white ceiling.
@@ -50,17 +49,33 @@ function drFalafel(panelW: number, left: number, w: number, falafelBottom: numbe
     {text: 'Falafel', outline: outline('Falafel'), height: 1, maxWidth: w, bottom: falafelBottom, along: -panelW / 2 + left + w / 2},
   ];
 }
-/** The abstract mascot stand-in (see above), its feet at `feet`, scaled by `k` from the west one (1.3 m tall): a tall
- *  white cap, an oval face, a white coat, a brown apron over it (layer 1), light-blue trousers and one raised arm. */
+/** The mascot under the lettering (David 2026-12-18, note 326cab36 "right idea, way too low poly", then "yes copy": a
+ *  closer likeness is wanted), its feet at `feet`, scaled by `k` from the west one (1.3 m tall), in the colours and pose
+ *  read off the panoramas: a puffed white chef's toque on a band, a round pink face (role bloomC) with eyes and a smile, a white coat with
+ *  sleeves and round hands, the apron over it (layer 1), light-blue trousers and dark shoes; the right arm
+ *  raised in a wave. Ellipses where the drawing is round, so it no longer reads as stacked blocks. */
 function figure(along: number, feet: number, k: number, arm: boolean): KioskDecal[] {
-  const y = (v: number) => feet + v * k, w = (v: number) => v * k;
+  const y = (v: number) => feet + v * k, w = (v: number) => v * k, x = (v: number) => along + v * k;
+  const d = (role: KioskDecal['role'], shape: KioskDecal['shape'], ax: number, bottom: number, width: number, height: number, layer: 0 | 1 = 0, angleDeg?: number): KioskDecal =>
+    ({role, shape, along: x(ax), bottom: y(bottom), width: w(width), height: w(height), layer, ...(angleDeg ? {angleDeg} : {})});
   return [
-    {role: 'vinyl', shape: 'ellipse', along, bottom: y(1.1), width: w(0.12), height: w(0.2)},
-    {role: 'vinyl', shape: 'ellipse', along, bottom: y(0.98), width: w(0.13), height: w(0.12)},
-    {role: 'vinyl', shape: 'rect', along, bottom: y(0.32), width: w(0.34), height: w(0.66)},
-    {role: 'vinylAccent', shape: 'rect', along, bottom: y(0.34), width: w(0.2), height: w(0.56), layer: 1},
-    {role: 'vinylDark', shape: 'rect', along, bottom: y(0.04), width: w(0.2), height: w(0.28)},
-    ...(arm ? [{role: 'vinyl', shape: 'rect', along: along + w(0.22), bottom: y(0.82), width: w(0.08), height: w(0.32), angleDeg: -15, layer: 1} as KioskDecal] : []),
+    // toque: three puffs over a band
+    d('vinyl', 'ellipse', -0.05, 1.16, 0.1, 0.12), d('vinyl', 'ellipse', 0.05, 1.16, 0.1, 0.12), d('vinyl', 'ellipse', 0, 1.2, 0.1, 0.11, 1),
+    d('vinyl', 'rect', 0, 1.1, 0.15, 0.07, 1),
+    // face, eyes and smile
+    d('bloomC', 'ellipse', 0, 0.94, 0.15, 0.16),
+    d('vinylDark', 'ellipse', -0.03, 1.03, 0.018, 0.024, 1), d('vinylDark', 'ellipse', 0.03, 1.03, 0.018, 0.024, 1),
+    d('vinylAccent', 'ellipse', 0, 0.975, 0.06, 0.022, 1),
+    // coat: shoulders, body and the lower arm
+    d('vinyl', 'ellipse', 0, 0.78, 0.36, 0.16), d('vinyl', 'rect', 0, 0.36, 0.32, 0.5),
+    d('vinyl', 'rect', -0.215, 0.5, 0.07, 0.28, 0, 8), d('bloomC', 'ellipse', -0.225, 0.45, 0.07, 0.07, 1),
+    // apron
+    d('vinylAccent', 'rect', 0, 0.36, 0.22, 0.42, 1),
+    // trousers and shoes
+    d('vinylDark', 'rect', -0.055, 0.08, 0.09, 0.28), d('vinylDark', 'rect', 0.055, 0.08, 0.09, 0.28),
+    d('lining', 'ellipse', -0.07, 0.02, 0.13, 0.06), d('lining', 'ellipse', 0.07, 0.02, 0.13, 0.06),
+    // the raised arm and its hand
+    ...(arm ? [d('vinyl', 'rect', 0.23, 0.78, 0.075, 0.3, 1, -20), d('bloomC', 'ellipse', 0.29, 1.09, 0.08, 0.08, 1)] : []),
   ];
 }
 
@@ -105,6 +120,6 @@ export function buildKioskDrFalafel(_w: number, _d: number, b: BuildingTools) {
     frame: 'copper', glass: 'glass', solid: 'concrete', door: 'copper', plinth: 'dark', fascia: 'slate', roof: 'slate',
     lettering: 'gold', strut: 'dark', void: 'dark', corner: 'dark', trim: 'frame', green: 'green', foliage: 'green',
     floor: 'dark', ceiling: 'white', lining: 'dark', counter: 'bronze', worktop: 'white', display: 'stone', poster: 'white',
-    vinyl: 'gold', vinylAccent: 'red', vinylDark: 'blue',
+    vinyl: 'gold', vinylAccent: 'red', vinylDark: 'blue', bloomC: 'pink',
   });
 }
