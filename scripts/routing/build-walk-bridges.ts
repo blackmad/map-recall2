@@ -8,6 +8,9 @@
  *   osmium export -f geojsonseq --geometry-types=polygon water.pbf -o water.geojsonseq
  *   node --import tsx scripts/routing/build-walk-bridges.ts --osm=highways.geojson --water=water.geojsonseq [--publish]
  *
+ * v2 (2026-12-17): stepped bridges are carried and footbridges into a bike-free park are walked round; the parks
+ * are parks.json beside streets-routing.json (`--parks=0` turns park links off).
+ *
  * Writes public/data/extracts/amsterdam/staging/walk-bridges-v1/{walk-bridges-v1.json,report.json}, prints the
  * list, the exclusions by reason and the dead ends that meet a foot-only bridge before and after; --publish copies
  * the extract to public/data/extracts/amsterdam/walk-bridges-v1.json.
@@ -17,6 +20,7 @@ import path from 'node:path';
 import { classifyDeadEnds, isCarried, routingIndex, type LatLon, type OsmWay, type RoutingFeatureLike } from '../../src/canalRecall/routing/deadEnds.ts';
 import { findWalkBridgeLinks, isBridge, WaterIndex, type Polygon } from '../../src/canalRecall/routing/walkBridgeLinks.ts';
 import { WALK_BRIDGES_EXTRACT, type WalkBridgeExtract } from '../../src/canalRecall/routing/walkBridges.ts';
+import { parkPolygons } from './walk-links-own-ground.ts';
 
 const args = Object.fromEntries(process.argv.slice(2).map((arg) => {
   const [key, ...rest] = arg.replace(/^--/, '').split('=');
@@ -48,8 +52,10 @@ const water = new WaterIndex(polygons);
 
 const t0 = Date.now();
 const num = (key: string) => (args[key] ? Number(args[key]) : undefined);
+const parks = args.parks === '0' ? null : new WaterIndex(parkPolygons(routingDir));
 const result = findWalkBridgeLinks(routing, osm, water, {
   maxApproachMetres: num('max-approach'), minDetourMetres: num('min-detour'), maxIslandMetres: num('max-island'),
+  ...(parks ? { inPark: (point: LatLon) => parks.contains(point) } : {}),
 });
 const extract: WalkBridgeExtract = {
   version: 1, generatedAt: new Date().toISOString(),
@@ -76,7 +82,8 @@ const byReason: Record<string, number> = {};
 for (const entry of result.excluded) byReason[entry.reason] = (byReason[entry.reason] ?? 0) + 1;
 const report = {
   generatedAt: extract.generatedAt, candidates: result.candidates, links: extract.links.length,
-  byKind: { join: extract.links.filter((l) => l.kind === 'join').length, island: extract.links.filter((l) => l.kind === 'island').length },
+  byKind: Object.fromEntries(['join', 'island', 'park'].map((kind) => [kind, extract.links.filter((l) => l.kind === kind).length])),
+  carried: extract.links.filter((l) => l.carry).length,
   excludedByReason: byReason,
   deadEnds: { before: before.all, after: after.all, meetingFootBridgeBefore: before.footBridge.length, meetingFootBridgeAfter: after.footBridge.length },
   meetingFootBridgeAfter: after.footBridge.map((end) => ({ at: end.at, ways: end.ways })),

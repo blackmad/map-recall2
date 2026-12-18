@@ -26,8 +26,13 @@ export type LatLon = [number, number];
 export interface WalkBridgeLink {
   /** `walk_<osm way id of the first bridge>`. */
   id: string;
-  /** 'join': links two places on the cycling graph (saves `detourMetres`); 'island': the only flat way onto a foot-only island. */
-  kind: 'join' | 'island';
+  /**
+   * 'join': links two places on the cycling graph (saves `detourMetres`); 'island': the only flat way onto a foot-only
+   * island; 'park': a footbridge into a park whose paths all ban bikes, walked round (paths after the first are park paths).
+   */
+  kind: 'join' | 'island' | 'park';
+  /** The link climbs steps (a stepped bridge, or a short flight at a deck's end): the bike is carried. */
+  carry?: boolean;
   /** OSM way ids of the bridges in the link. */
   bridges: string[];
   /** OSM way ids of the foot approaches (and island paths) in the link. */
@@ -69,6 +74,34 @@ export function walkBridgesEnabled(search: string): boolean {
 export const WALK_LINK_COST_SCALE = 3;
 
 /**
+ * Route cost multiplier where walking the bike is more than a level footbridge (David, 2026-12-17): carrying it up
+ * steps (a stepped bridge such as the Trapjesbrug) and walking it along a park's `bicycle=no` paths (the Erasmuspark
+ * behind the Desideriusbrug). A planner takes such a link only where riding round is more than six times longer, so
+ * they stay short connectors and dead-end visits, never a main route.
+ */
+export const CARRY_LINK_COST_SCALE = 6;
+
+/** What a walk link's way is: a level footbridge, steps to carry over, or a park path that bans bikes. */
+export type WalkKind = 'bridge' | 'carry' | 'park';
+
+/** The `walkBike` tag value the loader gives each kind ('yes' stays the footbridge, as published since #405 q3). */
+const WALK_TAG: Record<WalkKind, string> = { bridge: 'yes', carry: 'carry', park: 'park' };
+
+/** The walk kind of a way's tags or a segment's `walkBike` value; null when it is not a walk link. */
+export function walkKindOf(value: string | boolean | undefined | null): WalkKind | null {
+  if (value === 'yes' || value === true) return 'bridge';
+  if (value === 'carry') return 'carry';
+  if (value === 'park') return 'park';
+  return null;
+}
+
+/** The route cost multiplier of a walk-link segment (road-network.js routingSegmentsOf): 1 for every other way. */
+export function walkLinkCostScale(segment: Readonly<{ walkBike?: boolean; walkKind?: WalkKind }>): number {
+  if (!segment.walkBike) return 1;
+  return segment.walkKind === 'carry' || segment.walkKind === 'park' ? CARRY_LINK_COST_SCALE : WALK_LINK_COST_SCALE;
+}
+
+/**
  * Walking pace as a fraction of the bike's top speed. The HUD's own scale
  * (hud.js tripText note) puts the toy bike's top speed at about 62 km/h, so
  * 5 km/h is 0.08 of it. Measured in the check-canal-car harness: at 0.08
@@ -87,8 +120,17 @@ export const WALK_LINK_HIGHWAY = 'footway';
 export interface WalkLinkWay {
   id: string;
   nodes: Array<{ lat: number; lon: number }>;
-  tags: { name: string; highway: string; walkBike: 'yes' };
+  tags: { name: string; highway: string; walkBike: string };
   highway: string;
+}
+
+/**
+ * The kind of a link's path: the first path (the approach and the bridge) is a footbridge, or steps to carry when the
+ * link climbs; a park link's further paths are the park's bicycle=no paths. Island loops are footbridge-kind, as before.
+ */
+export function walkPathKind(link: Pick<WalkBridgeLink, 'kind' | 'carry'>, pathIndex: number): WalkKind {
+  if (pathIndex > 0 && link.kind === 'park') return 'park';
+  return pathIndex === 0 && link.carry ? 'carry' : 'bridge';
 }
 
 /** The ways osm-loader.js appends for the extract's links. */
@@ -100,7 +142,7 @@ export function walkLinkWays(extract: Pick<WalkBridgeExtract, 'links'> | null | 
       ways.push({
         id: `${link.id}:${index}`,
         nodes: path.map(([lat, lon]) => ({ lat, lon })),
-        tags: { name: '', highway: WALK_LINK_HIGHWAY, walkBike: 'yes' },
+        tags: { name: '', highway: WALK_LINK_HIGHWAY, walkBike: WALK_TAG[walkPathKind(link, index)] },
         highway: WALK_LINK_HIGHWAY,
       });
     });
@@ -110,6 +152,13 @@ export function walkLinkWays(extract: Pick<WalkBridgeExtract, 'links'> | null | 
 
 /** The HUD line while on a walk link. Never names the bridge (the quiz may ask it). */
 export const WALK_BIKE_NOTICE = 'Footbridge: walk your bike';
+
+/** The i18n key of the plaque note on a walk link of this kind (en/nl `ride.walkBike*`). */
+export function walkNoticeKey(kind: WalkKind | null | undefined): 'ride.walkBike' | 'ride.carryBike' | 'ride.walkBikePark' {
+  if (kind === 'carry') return 'ride.carryBike';
+  if (kind === 'park') return 'ride.walkBikePark';
+  return 'ride.walkBike';
+}
 
 /**
  * The cap to apply this frame, with hysteresis so a junction where the walk

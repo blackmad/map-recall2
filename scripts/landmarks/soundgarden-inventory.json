@@ -1,0 +1,179 @@
+{
+ "schemaVersion": 1,
+ "id": "soundgarden",
+ "pand": "0363100012168436",
+ "brief": "scripts/landmarks/soundgarden-brief.md",
+ "signature": [
+  "s-door",
+  "s-arched-windows",
+  "s-poster-box",
+  "s-windows",
+  "s-cornice-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-101",
+   "bearing": 101,
+   "lengthM": 5.7,
+   "centre": [
+    4.8758465,
+    52.372944
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00970",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-door",
+     "kind": "other",
+     "where": "black double door t 0.52-1.92 under two arched transom lights in a white frame, grey steel post in front of the meeting stiles",
+     "approxSizeM": [
+      1.4,
+      2.95
+     ],
+     "plan": "modelled",
+     "how": "white surround, black leaves with raised panels, glazed transom lights, white transom and mullion, brick segmental arch; the post as a grey box",
+     "seenIn": "recording_2025-07-03_08-35-58_00970"
+    },
+    {
+     "id": "s-arched-windows",
+     "kind": "window-shape",
+     "where": "two tall ground-storey windows (axes 2.98 / 4.55, 1.09 x 2.3 m) with round-cornered heads, a transom, and heavy olive-brown curtains behind the glass, under brick arches",
+     "approxSizeM": [
+      1.09,
+      2.32
+     ],
+     "plan": "simplified",
+     "how": "rectangular white frames with a transom over curtain-coloured panes and a brick segmental arch above (the rounded top corners are drawn square)",
+     "seenIn": "recording_2025-07-03_08-35-58_00970"
+    },
+    {
+     "id": "s-poster-box",
+     "kind": "sign",
+     "where": "black poster box t 1.95-2.34, 0.77-1.67 m beside the door, covered in band stickers; small white house-number plate above",
+     "approxSizeM": [
+      0.39,
+      0.9
+     ],
+     "plan": "simplified",
+     "how": "black box with a pseudo-random sticker mosaic in flat colours (no sticker artwork copied)",
+     "seenIn": "recording_2025-07-03_08-35-58_00970"
+    },
+    {
+     "id": "s-windows",
+     "kind": "window-shape",
+     "where": "three storeys of three white windows (1.12 m) with a top light, a sash and two white fall bars, under segmental brick arches",
+     "approxSizeM": [
+      1.12,
+      2.1
+     ],
+     "plan": "modelled",
+     "how": "timberWindow with a top light, two bars, segBand arches",
+     "seenIn": "recording_2025-07-03_08-35-58_00970"
+    },
+    {
+     "id": "a-anchors",
+     "kind": "other",
+     "where": "cross-shaped iron wall anchors between and beside the windows at 6.25 m and 9.4 m",
+     "approxSizeM": [
+      0.2,
+      0.36
+     ],
+     "plan": "simplified",
+     "how": "upright, cross bar and boss as dark boxes",
+     "seenIn": "recording_2025-07-03_08-35-58_00970"
+    },
+    {
+     "id": "a-dogtooth",
+     "kind": "other",
+     "where": "dark dog-tooth brick band 3.4-3.56 m over the ground storey",
+     "approxSizeM": [
+      5.64,
+      0.16
+     ],
+     "plan": "simplified",
+     "how": "dark course with a row of projecting teeth",
+     "seenIn": "recording_2025-07-03_08-35-58_00970"
+    },
+    {
+     "id": "s-cornice-dormer",
+     "kind": "other",
+     "where": "pale timber cornice 12.15-13.35 m with frieze board; pedimented white dormer with a finial on the roof behind it",
+     "approxSizeM": [
+      5.64,
+      1.2
+     ],
+     "plan": "modelled",
+     "how": "frieze, body, top moulding and small consoles; dormer box with a dark window, triangular pediment and finial",
+     "seenIn": "recording_2025-07-03_08-35-58_00970"
+    }
+   ],
+   "note": "No SOUNDGARDEN lettering or fascia on the street front in the 2025 or 2022 views; the earlier in-game gold fascia was invented by the shop-front template. Nothing is lettered."
+  },
+  {
+   "tag": "w02-281",
+   "bearing": 281,
+   "lengthM": 5.7,
+   "centre": [
+    4.8756715,
+    52.372963
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001968_pano_0000_000000",
+   "capturedAt": "2021-01-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "a-ledges",
+     "kind": "other",
+     "where": "dark timber ledges at each floor across the dark brick canal side",
+     "approxSizeM": [
+      5.64,
+      0.14
+     ],
+     "plan": "simplified",
+     "how": "dark strips",
+     "seenIn": "TMX7316010203-001968_pano_0000_000000"
+    },
+    {
+     "id": "a-rear-windows",
+     "kind": "window-shape",
+     "where": "white-framed windows, three per storey on the second and third floors, one window and French doors on the first",
+     "approxSizeM": [
+      1.12,
+      2.15
+     ],
+     "plan": "simplified",
+     "how": "timberWindow, two columns",
+     "seenIn": "TMX7316010203-001968_pano_0000_000000"
+    },
+    {
+     "id": "a-rear-ground",
+     "kind": "other",
+     "where": "dark roller shutter and a brown door panel in the ground storey towards the terrace",
+     "approxSizeM": [
+      3.6,
+      2.9
+     ],
+     "plan": "simplified",
+     "how": "slabs, the shutter with slats",
+     "seenIn": "TMX7316010203-001968_pano_0000_000000"
+    }
+   ],
+   "note": "The bar terrace (tables, fence) stands on the canal bank outside the BAG pand, between this wall and the water: not part of the building model. Photo from 2021, 29 m across the canal, partly behind a bush: simplified."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG verblijfsobject 0363200000198360 (Marnixstraat 164-H, bijeenkomstfunctie)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/?ligtInPanden.identificatie=0363100012168436",
+   "licence": "CC0"
+  }
+ ]
+}

@@ -8,7 +8,8 @@ import { Matrix4, Vector3, Matrix3 } from 'three';
 
 await MeshoptDecoder.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
-for (const site of hospitals.sites) {
+// olvg-west has its own 3DBAG-shell builder since 2026-12-17; this check covers the OSM-ring hospital() models.
+for (const site of hospitals.sites.filter(s => s.id !== 'olvg-west')) {
   const spec = MANUAL_LANDMARKS.find(s => s.id === site.id)!;
   const mapped = site.buildings.filter(f => f.properties.building !== 'construction');
   assert.equal(spec.spatialSuppression, false, `${site.id}: exact identities only`);

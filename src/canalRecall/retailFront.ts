@@ -29,8 +29,10 @@ import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
-import { frontCoplanarOn, shopUpgradesOn } from './shopProps/flags.js';
+import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
+import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
+import { frontFitOn } from './frontFit.js';
 
 export type V3 = [number, number, number];
 /** `tag` (lane shop-interiors-20261211, the near-room tier): 'pane' marks what a room bay draws in the walls chunk until the
@@ -1161,6 +1163,14 @@ export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boole
   return look.word === 'name' && !input.word?.trim() && !input.logo && !input.chain && !input.board && !input.span && look.board !== 'frame' && look.mount !== 'wall';
 }
 
+/** Lane storefront-20261217 (front-fit audit): the top of the face a front must cover on its wall, the fascia's top
+ *  (template fronts), the historic pui's top, or none for a board alone over a model. */
+export function frontFaceTop(input: Pick<RetailFrontInput, 'host' | 'signOnly'>, base: number, groundM: number): number {
+  if (input.signOnly) return base;
+  if (input.host) return base + Math.min(Math.max(2.8, groundM), 4.6);
+  const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), 4.6);
+  return base + effGroundM - FRONT.fasciaGapM;
+}
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
   const out0 = frontTris(input, e, s0, s1, base, groundM);
   // Feedback dbe03a9d: parts of the front in one plane with another colour z-fought; the later one moves 4 mm out.
@@ -1194,7 +1204,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     drawRedLightFront(b, s0, s1, base, 0, spec);
     return b.out;
   }
-  const frame = input.frameHex ?? input.paint ?? look.frame ?? '#2b2724', head = doorHead(base, groundM), puiTop = bottom - FRONT.beadM;
+  // Lane storefront-20261217 (frontTone.ts, class c): an unmeasured front whose template states no frame draws the
+  // panorama-measured mix of pui paints, not one near-black timber; a chain keeps its own.
+  const frame = input.frameHex ?? input.paint ?? look.frame ?? (frontToneOn() && !input.chain && !brand ? measuredDefaultFrame(input.seed) : '#2b2724'), head = doorHead(base, groundM), puiTop = bottom - FRONT.beadM;
   const timber = input.frameHex ?? look.surround ?? frame, riser = input.frameHex ? shadeHex(input.frameHex, 0.92) : look.surround ?? shadeHex(frame, 1.12);
   // Fascia board, a cornice cap over it (a step darker, standing further out) and a bead under it.
   // Round 3c (cost): each member draws the faces a rider sees (Builder.slab): the board and cap their front, underside
@@ -1264,6 +1276,10 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // End posts: the pui's frame against the neighbours, in the timber or the frame colour.
   // Lane r25-d: no post where a span member's front runs on into the next building's.
   if (!windows) { if (!input.span?.joinStart) b.fin(s0, s0 + FRONT.postM, 0, FRONT.frameOutM, base, puiTop, timber); if (!input.span?.joinEnd) b.fin(s1 - FRONT.postM, s1, 0, FRONT.frameOutM, base, puiTop, timber); }
+  // Lane storefront-20261217 (note 68b4fcc9, Apotheek Overtoom; front-fit audit cover): the glass and doors keep a post's
+  // width from a joined end too, so with no post there the bare wall showed between two members' glass. The join keeps
+  // a post in the frame colour, a little shallower than an end post.
+  if (!windows && frontFitOn()) { if (input.span?.joinStart) b.fin(s0, s0 + FRONT.postM, 0, FRONT.frameOutM - 0.02, base, puiTop, frame); if (input.span?.joinEnd) b.fin(s1 - FRONT.postM, s1, 0, FRONT.frameOutM - 0.02, base, puiTop, frame); }
   // Lane r25-h: the posts framing the door bay (up through the board's ends) and the house's door in it.
   if (sd && !windows) {
     b.fin(sd.a0 - FRONT.postM, sd.a0, 0, FRONT.frameOutM, base, top, timber);
@@ -1314,17 +1330,27 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       // The near-room tier: the bay keeps its pane (goods over a dark backing that closes the cut) until the rooms chunk
       // arrives and hides it.
       const from = b.out.length;
-      b.panel(c0, c1, 0.006, zr, head, ROOM_BACKING_HEX, false, 0.9);
-      const paneFrom = b.out.length;
-      fillPanes(b, look, input, c0, c1, zr, head, bay, panes, pw, seed, recs, true);
-      if (cellPaneGoodsOn()) {
-        const drawn = b.out.slice(paneFrom), luma = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255); };
-        if (!drawn.some(t => t.layer !== undefined) && (!drawn.length || drawn.reduce((m, t) => m + luma(t.hex), 0) / drawn.length < CELL_PANE_LIT_MIN)) {
-          b.out.length = paneFrom;
-          b.panel(c0, c1, FRONT.contentOutM, zr, head, glassTone('#7d8a93', 0.42), false, 0.95);
+      if (paneGlassOn()) {
+        // Lane storefront-20261217 (notes 417ac6d7, 0a3a94fa, ccd27292; David: "can we get rid of these flat blurry ones
+        // entirely?"): a bay whose 3D room the rooms chunk draws shows glass until then, never a flat goods or parallax
+        // picture; behind the room's space a dark back stays in the walls chunk, so the room dissolving in over the cut
+        // (threeBuildingsBrowser.ts roomFadeOn) reads as the interior coming up behind the glass, never as a hole.
+        glass(b, look.content === 'redGlow' || look.content === 'papered' ? { ...look, content: 'shelves' } : look, c0, c1, zr, head, seed);
+        for (let i = from; i < b.out.length; i++) b.out[i].tag = 'pane';
+        b.panel(c0, c1, -((roomDepthOf(input, c0, c1) ?? ROOM.depthM) + 0.03), zr, head, ROOM_BACKING_HEX, false, 0.9);
+      } else {
+        b.panel(c0, c1, 0.006, zr, head, ROOM_BACKING_HEX, false, 0.9);
+        const paneFrom = b.out.length;
+        fillPanes(b, look, input, c0, c1, zr, head, bay, panes, pw, seed, recs, true);
+        if (cellPaneGoodsOn()) {
+          const drawn = b.out.slice(paneFrom), luma = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255); };
+          if (!drawn.some(t => t.layer !== undefined) && (!drawn.length || drawn.reduce((m, t) => m + luma(t.hex), 0) / drawn.length < CELL_PANE_LIT_MIN)) {
+            b.out.length = paneFrom;
+            b.panel(c0, c1, FRONT.contentOutM, zr, head, glassTone('#7d8a93', 0.42), false, 0.95);
+          }
         }
+        for (let i = from; i < b.out.length; i++) b.out[i].tag = 'pane';
       }
-      for (let i = from; i < b.out.length; i++) b.out[i].tag = 'pane';
     } else if (room3d) {
       const from = b.out.length;
       const shell = oneRoomOn() ? roomShell(segs, k => !!input.rooms?.includes(k) && (segs[k][1] - segs[k][0]) >= 0.4, bay) : undefined;
@@ -1479,7 +1505,9 @@ export function shopCellFillTris(input: RetailFrontInput, e: WallFrame, c0: numb
   // ('cellroom'); without the near-room tier the room stands in place ('room').
   if (input.roomTier === 'walls') {
     b.panel(c0, c1, -0.04, z0, z1, ROOM_BACKING_HEX, false, 0.9);
-    if (cellPaneGoodsOn()) {
+    // Lane storefront-20261217 (`?paneGlass`): the cell's room comes near; until then lit glass, no flat goods picture.
+    if (paneGlassOn()) b.panel(c0, c1, -0.02, z0, z1, glassTone('#7d8a93', 0.42), false, 0.95);
+    else if (cellPaneGoodsOn()) {
       // Lane shop-glass-20261212 (`?cellPaneGoods`, note bdf1d78b "why black?"): beyond the room tier the cell shows the
       // store's own painted goods, as its template bays do (fillPanes), on a lit glass where the store has none.
       const look = frontLook(input), from = b.out.length, panes = Math.max(1, Math.ceil((c1 - c0) / (look.paneM ?? FRONT.paneMaxM)));
@@ -1685,7 +1713,12 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
           if (roomGlassOn()) roomGlazing(bb, c0, c1, zr, glassTop, `${seed}:gf`, frame);
           for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'room';
         } else if (look.content === 'redGlow') content(bb, look, c0, c1, zr, glassTop - FRONT.headGapM, seed);
-        else {
+        else if (room3d && paneGlassOn()) {
+          // Lane storefront-20261217 (`?paneGlass`): glass until the room comes, before a dark back that stays.
+          glass(bb, look, c0, c1, zr, glassTop, seed);
+          for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'pane';
+          bb.panel(c0, c1, -((roomDepthOf(input, c0, c1) ?? ROOM.depthM) + 0.03), zr, glassTop, ROOM_BACKING_HEX, false, 0.9);
+        } else {
           fillPanes(bb, look, input, c0, c1, zr, glassTop, i * 4 + bay, panes, pw, seed, recs);
           if (room3d) for (let k = from; k < bb.out.length; k++) bb.out[k].tag = 'pane';
         }

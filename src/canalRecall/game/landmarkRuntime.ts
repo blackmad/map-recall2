@@ -10,6 +10,7 @@
 // instance. The interface merged into the class below is what types it.
 
 import { noteCardShown, sharedLedger } from './labelDrawLedger';
+import { cardTitleSpoils, cardWithheldNames, screenCardText } from './cardSpoilers';
 import {
   buildBridges,
   type WaterLineFeature,
@@ -747,7 +748,10 @@ export class GameLandmarkRuntime {
     // they reach the landmark rather than as they pass it.
     // The landmark being approached for a question is not named by a card first (#281).
     const approached = this._landmarkApproach?.landmark.id;
-    const nearest = pickDriveBy(approached ? candidates.filter(landmark => landmark.id !== approached) : candidates, ahead, landmark => landmarkApproachAlong(ahead, landmark, PIXELS_PER_METER));
+    // Nor is a landmark whose title says the street under question (design review 2026-12-17, Spuistraat).
+    const withheld = cardWithheldNames(this);
+    const open = candidates.filter(landmark => landmark.id !== approached && !cardTitleSpoils(landmark, withheld));
+    const nearest = pickDriveBy(open, ahead, landmark => landmarkApproachAlong(ahead, landmark, PIXELS_PER_METER));
     if (nearest && nearest.id !== this._landmarkNotice?.id) {
       this._seenLandmarks.add(nearest.id);
       this._seenLandmarkNames.add(nearest.name);
@@ -800,7 +804,8 @@ export class GameLandmarkRuntime {
   // ---- Cards ----
 
   _renderLandmarkNotice(): void {
-    const lm = this._landmarkNotice;
+    // A card already up when its street becomes the question keeps showing, with that name masked.
+    const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, cardWithheldNames(this));
     // The card is its own hit target, so the bounds only exist for as long as
     // it is actually on screen. A stale rectangle would keep swallowing clicks
     // over open map after the card faded out.
@@ -922,8 +927,9 @@ export class GameLandmarkRuntime {
       pushBadge(`${lm.extractLang.toUpperCase()} — NOT TRANSLATED YET`, 'lang');
     }
 
-    (panel.querySelector('#landmark-panel-title') as HTMLElement).textContent = placeName(lm.name || '');
-    (panel.querySelector('#landmark-panel-body') as HTMLElement).textContent = body;
+    const screened = screenCardText({ name: lm.name || '', detail: body }, cardWithheldNames(this));
+    (panel.querySelector('#landmark-panel-title') as HTMLElement).textContent = placeName(screened.name || '');
+    (panel.querySelector('#landmark-panel-body') as HTMLElement).textContent = screened.detail || '';
 
     const image = panel.querySelector('#landmark-panel-image') as HTMLImageElement;
     if (lm.imageUrl) {

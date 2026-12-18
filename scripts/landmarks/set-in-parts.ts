@@ -19,6 +19,8 @@ export const SET_IN_IDS = new Map<string, Partial<SetInOptions>>([
   ['cromhouthuizen', {}], ['roode-leeuw-damrak', {}], ['hotel-arena', {}],
   // lane custom-models-20261211: the canted bays' facet windows (canted-bay-kit timberWindow) are proud of their facets
   ['overtoom-1982-hollandsche-manege', {}],
+  // lane reported-issues custom models 2026-12-17 (check:window-stickers): new or rebuilt fronts with flush glass
+  ['dijkman-muziek', {}], ['dominicuskerk', {}], ['olvg-west', {}], ['soundgarden', {}],
   // houseboat one-offs 2026-12-17: deckhouse windows sat flush on their walls (de-ceuvel: the gate guard abandons the pass, baselined instead)
   ['pollux', {}], ['bunkerstation-slurink', {}],
 ]);

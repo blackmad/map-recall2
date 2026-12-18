@@ -844,6 +844,11 @@ export function isCoverMaterial(m: {name: string; slot?: string; materialSlot?: 
   const slot = m.materialSlot ?? m.slot;
   return (slot ? COVER_SLOTS.has(slot) : false) || COVER_MATERIAL.test(m.name);
 }
+/** A furnished room seen through shop glass (blockFace/shopRooms.ts bakes it as `<hex>_paint_room`): behind the front, never a
+ *  wall that hosts an opening nor an opening itself. Its back and side walls and shelves joined the wall clustering and moved a
+ *  front's planes (hooft-29-63: a cornice frame 16 m up read 2.3 m2 "outside"). */
+export const INTERIOR_MATERIAL = /_room$/;
+export function isInteriorMaterial(m: {name: string}): boolean { return INTERIOR_MATERIAL.test(m.name); }
 export function isOpeningMaterial(m: {name: string; slot?: string; materialSlot?: string}): boolean {
   const slot = m.materialSlot ?? m.slot;
   return (slot ? OPENING_SLOTS.has(slot) : false) || OPENING_MATERIAL.test(m.name);
@@ -933,11 +938,11 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
   const opt = {...WITHIN_WALLS, ...options};
   const nTri = s.indices.length / 3;
   const isOpeningMat = s.materials.map(m => isOpeningMaterial(m));
-  const isRoofMat = s.materials.map(m => isRoofMaterial(m));
+  const isRoofMat = s.materials.map(m => isRoofMaterial(m)), isInterior = s.materials.map(m => isInteriorMaterial(m));
   // Parts are connected pieces of opening material only: a pane shares its outline vertices with the hole in its stone ring (the
   // Krijtberg's lancets, every extruded tracery window), so welded whole-model parts would fold the glass into the ring and judge nothing.
   const host: number[] = [], openTris: number[] = [];
-  for (let t = 0; t < nTri; t++) (isOpeningMat[s.triMaterial[t]] ? openTris : host).push(t);
+  for (let t = 0; t < nTri; t++) if (!isInterior[s.triMaterial[t]]) (isOpeningMat[s.triMaterial[t]] ? openTris : host).push(t);
   const openingParts: {tris: number[]; min: V3; max: V3}[] = [];
   if (openTris.length) {
     const sub = asTriSoup(s, openTris), subPart = partsOf({positions: sub.positions, indices: sub.indices, triMaterial: openTris.map(t => s.triMaterial[t]), materials: s.materials}, th.weld);

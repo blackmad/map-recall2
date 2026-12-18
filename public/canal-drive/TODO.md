@@ -113,6 +113,57 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - Far prisms (SHL1, `farShells.ts`) still draw one flat tint per building; giving them a v coordinate (eaves height
   rows) would let them take the same row sample.
 
+## Reported issues, lanes 1–5 and P.C. Hooftstraat: what is left (P1, 2026-12-17) — triage `docs/handoffs/feedback-triage-20261217.md`
+
+All 191 open notes are triaged by screenshot (lane per note, what is visible, lat/lng). Round 1 landed (HISTORY
+"Reported issues round 1"); left, by lane:
+- **Shop data (publish, integrator).** `node --import tsx scripts/retail-ground/stage-shop-fixes.ts` writes the staged
+  `shop-templates.json` and `docs/reports/shop-extract-stage-20261217.md` (staleness maps restored, 23 primary-by-area
+  swaps, 276 missing tenants seated, 48 FSQ kinds, 413 joined sign words, 11,469 → 11,743 rows). Review the swaps,
+  publish, recompile the world cells. Terraces: the per-polygon layout is in code; a rebuild from today's permits goes
+  1,996 → 3,471 sets and already differs on 317 permits before the change — review before publishing.
+- **Decisions for David:** a "no shopfront" rule (SWEETS on the Nassauplein sluice house); trademark logo licence policy
+  (Wolf, AH on Westerstraat is the legacy `shopfronts.json` chain fascia). Decided 2026-12-17 and landed: one front per
+  business (`shopHost` default), walk/carry the bike, P.C. Hooftstraat chunk bytes (~2×).
+- **One front per business (landed 2026-12-17).** Left: Johnny at the Spot sits in a block-face chunk (retail-bays
+  thread); long blocks with many units read busy (clutter); bad unit rows in `shop-templates.json` show as wrong fronts
+  (fix with the shop-data publish). Kinkerstraat frames shot before meshing look blank (HOUSE_FRAMES_SETTLE_MS).
+- **Walk/carry the bike (landed 2026-12-17).** The v2 walk-link extract opens 25 bike-free parks (23.7 km of path); ways
+  with no access tag at all are treated as walkable and need a review pass (`public/data/extracts/amsterdam/staging/walk-bridges-v1/report.json`).
+- **Storefronts.** Brick still showing at the Dirk van den Broek head (e8e48f37, 0.54 m, ratcheted); fit fixes for
+  a9bb728f, df2059f4, 68427cca, dd242781 made but not confirmed by the audit; flat goods on 10 room-less templates per
+  tile (famGoods, brownBar, famServices, coffeeBar, beautySalon, supermarket); interior fade is time-based, not by
+  distance; per-pand frame tone from panorama reads (ddb99b55 & co. use the measured mix only). Model-drawn fronts
+  (029bcfd1, 0f9921f7, dbe03a9d, 3c966152, 26ad24b2, 340ca81f, 56d184b2, 886ea946, 7c6d4726) need their owners. Not
+  started: 596f6b58 bikes, 9749f3b9 / c75f2445 / 06bc9b79 z-fight, ebb742c7 Foam door. No in-game frames were taken for
+  this lane (memory pressure): ride the reported poses before closing those notes.
+- **Building faces.** Distant flicker class (7f9ec75c, aabfa8b4, 9a61e03a, 244c11dc, 4f960194) not reproduced: no faces
+  within 5 mm, so likely window aliasing or the far swap. Party-wall audit: 5,800 gaps over 5 cm left city-wide (4,025 in
+  the data, 1,775 drawn, mostly 2 m porch openings). Blank-wall census over 40366714, a31904f5, 652f792d, e98014f0,
+  49e18083 not run; 7c214fe8 (brown block before the Nieuwe Kerk) and adbec659 (pand 0363100012218491 as a box) open.
+  Hand-offs: db01db2e slit inside `kinkerstraat-206-242`; c16f5a91 / 3b911726 gap beside `boom-chicago.glb`.
+- **Riding.** 48c3a4fe needs the BGT class of a 4 m strip (PDOK); 3364e549 waits on lane 0 (A10 over Heemstedestraat);
+  Cmd-K street rows say only "street".
+- **Custom models.** David's order is in `poi-work-queue.json` (`order`: 1 signature shopfronts, 2 Hirschgebouw, 3 neighbourhood
+  landmarks, 4 institutional, 5 odd areas, 6 violin-case statue). Done 2026-12-17: Dijkman Muziek (new GLB), Condomerie
+  front, Stubbe's Haring stall detail. Dr. Falafel done the same day (kiosk kit: clear glass, room, outline
+  lettering, abstract mascot stand-in; the real mascot needs David's licence call; glass has no reflection). Left in group 1: Dijkman has no POI/info card yet; Constantijn's gaps (Art-Deco lettering, the patterned roller
+  shutter that is always down in photos, crude cartouches); Stubbe's graffiti and serif ridge lettering not drawn, and its
+  orientation is uncertain between the 2023 and 2024 panoramas. Group 3 (2026-12-17): Soundgarden and the Food Center gate done. Soundgarden has no street
+  sign in any photo, so the model draws none (the gold SOUNDGARDEN fascia was the template's invention; ask David if he
+  wants lettering anyway); the gate's canopy depth and column grid are inferred. Left: Ten Katemarkt (round 1 stall kit
+  already merged, 3a87079f02; plan: add a typed `--markets` layer to the Node frame scene, render two Ten Katestraat
+  poses against the 2025-07-31 market-day panorama, then give the De Hallen end its entrance cue), Dominicuskerk NW/NE walls not re-read (Spuistraat side and transept
+  done 2026-12-17; brick banding, trefoil heads, clerestory openwork still beyond the kit), Mr. Blou done 2026-12-17 (words stay level on the arch; hand-painted face, mascot eye white and
+  chalk menu text not drawn). The Hirschgebouw Apple/AH fit was checked in a game frame: it draws. Group 4: OLVG West entrance
+  done 2026-12-17 (courtyard wings and towers inferred, no photo; open bike-parking floor drawn as a dark band); the
+  2012 hospital, Jan Swammerdam/Hotel Mosaic and the 1982 Manege building were already modelled 12-12 (7a030ec92c;
+  compare the Manege model to its panorama). The church by Museum Van Loon is the Nieuwe Waalse Kerk (Keizersgracht 676),
+  done 2026-12-17 (rear and party walls plain shell, no photo). Left in group 4: Centraal IJ side (deferred), LAB111/WG-terrein and the WG school. `geometryAudit.ts` openings audit can pick the inward back
+  face of a thick front rotated ~21° (bounding-box corner tie; hit by Dijkman).
+- **Queue hygiene.** Close the 24 hitch notes (approved); frame and resolve or reopen the 74 in-progress notes; close
+  fixed notes with a frame on the merged build (`queue.mjs status`).
+
 ## Gameplay and UI rethink (P1, David said go 2026-12-17)
 
 Design: "Rethinking gameplay, UI and building consistency", https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz

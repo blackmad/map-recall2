@@ -6,6 +6,7 @@
  "signature": [
   "s-fascia",
   "s-shopfront",
+  "s-display",
   "s-windows",
   "s-balconies",
   "s-cornice"
@@ -39,14 +40,14 @@
     {
      "id": "s-shopfront",
      "kind": "other",
-     "where": "cream shopfront: four pilasters, two shop windows 0.85-4.4 m, glazed door with transom, grey plinth",
+     "where": "cream shopfront: four moulded pilasters with roundels, two shop windows 0.85-4.45 m with transoms at 3.1 m, the black shop door on a stoop, dark stall risers",
      "approxSizeM": [
       5.9,
       4.6
      ],
      "plan": "modelled",
      "seenIn": "b_20250108_1349_Track26_Sphere_00039",
-     "how": "pilaster, window, door and fascia slabs; the displays behind the glass are not drawn"
+     "how": "moulded cream piers (base, capital, roundel at 2.47 m), cream jambs and band, dark stall risers, white window frames with transom bars, dark upper lights; the black door with glazed panel, red notice and letter plate on a two-step stoop (2025-07-03 crop, closed); the displays drawn as s-display (lane sigfronts 2026-12-17, feedback 0f8e790d)"
     },
     {
      "id": "s-windows",
@@ -98,6 +99,18 @@
       "note": "10-20 cm anchors"
      },
      "seenIn": "b_20250108_1349_Track26_Sphere_00039"
+    },
+    {
+     "id": "s-display",
+     "kind": "other",
+     "where": "inside both shop windows: shelves of coloured packets, a black CONDOMERIE board with gold letters at 2.5-2.7 m, a rainbow row of hanging packets and a white mannequin torso in the left window",
+     "approxSizeM": [
+      1.6,
+      2.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-03_03-29-47_02680",
+     "how": "warm interior panel, white shelf strips, packet rows as coloured blocks (mosaicPanel), board with Archivo Black capitals, the mannequin as stacked white blocks and a disc head; small products and printed stickers not drawn"
     }
    ]
   },

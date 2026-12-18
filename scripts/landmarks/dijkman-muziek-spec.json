@@ -1,0 +1,35 @@
+{
+ "id": "dijkman-muziek",
+ "name": "Dijkman Muziek, Rozengracht",
+ "heightMetres": 14.9,
+ "bagYear": 1879,
+ "galleryView": {
+  "theta": 4.0,
+  "phi": 1.2
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012175000 (3DBAG CC BY 4.0, BAG CC0; Rozengracht, Dijkman Muziek) in native east/south metres (scripts/landmarks/dijkman-muziek-footprints.json, bag-shell-prepare.ts); the Rozengracht front (facade ring edge 1, 4.62 m, faces 338 deg) read from the Gemeente Amsterdam panoramas recording_2025-07-03_08-35-58_01403 (2025-07-03) and its 2024 alt view, CC BY 4.0. Per wall in scripts/landmarks/dijkman-muziek-inventory.json.",
+ "materialOverrides": {
+  "brick": "#675d59",
+  "greyBrick": "#363b43",
+  "bronze": "#4a4948",
+  "dark": "#2a2825",
+  "blue": "#2c3f6e",
+  "stone": "#f1f1ec",
+  "frame": "#f1f1ec",
+  "concrete": "#a9aeb0",
+  "pink": "#dde0e2",
+  "glass": "#2e3a44",
+  "slate": "#4d4c4a",
+  "red": "#c8382e",
+  "gold": "#e3c35a",
+  "copper": "#6fb0d0"
+ },
+ "attribution": {
+  "title": "Dijkman Muziek, Rozengracht, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_08-35-58_01403/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012175000 (CC0): the near-black brick front with its spout-like gable, hoist window and hood, the navy- and white-framed windows, the dark plaster band, the navy-framed poster panel (drawn plain), the white light-box fascia with DIJKMAN in navy capitals (Archivo Black, SIL OFL 1.1, an approximate match), the blue blade sign, the tiled shopfront with guitars in the window, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}

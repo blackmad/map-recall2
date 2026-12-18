@@ -23,7 +23,8 @@
   "blue": "#2f6fc4",
   "ochre": "#ee8a24",
   "pink": "#d0489a",
-  "copper": "#45b5d8"
+  "copper": "#45b5d8",
+  "concrete": "#6e5a4c"
  },
  "attribution": {
   "title": "Condomerie, Warmoesstraat 141, Amsterdam",
@@ -31,6 +32,6 @@
   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/b_20250108_1349_Track26_Sphere_00039/",
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012171794 (CC0): the cream shopfront with the multicoloured CONDOMERIE fascia letters (Archivo Black, SIL OFL 1.1), the white sash windows under segmental arches, the iron balconies and railings and the white cornice with consoles, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012171794 (CC0): the cream shopfront with the multicoloured CONDOMERIE fascia letters (Archivo Black, SIL OFL 1.1), its moulded piers with roundels, the lit display windows (shelves of coloured packets, the black CONDOMERIE boards, a mannequin), the black door on its stoop, the white sash windows under segmental arches, the iron balconies and railings and the white cornice with consoles, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
  }
 }

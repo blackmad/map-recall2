@@ -75,7 +75,7 @@
       2.4
      ],
      "plan": "modelled",
-     "how": "kioskKit glass variant: four glass panels recessed 6 cm in the frame",
+     "how": "kioskKit glass variant, the four panels clear (KioskPanel.clear) onto the modelled room (KioskSpec.interior)",
      "seenIn": "recording_2025-06-30_05-16-46_00533"
     },
     {
@@ -107,11 +107,11 @@
      "kind": "lettering",
      "where": "on the north glazed panel at 1.7-2.0 m: \"Dr.\" above \"Falafel\" in white",
      "approxSizeM": [
-      0.62,
-      0.3
+      0.6,
+      0.33
      ],
-     "plan": "simplified",
-     "how": "raised 5x7 pixel capitals DR. / FALAFEL (the sign is mixed-case script); kioskKit lettering, 5 cm relief",
+     "plan": "modelled",
+     "how": "kioskKit outline lettering (KioskLettering.outline): \"Dr.\" over \"Falafel\" as flat DejaVu Serif Bold outlines (an approximation of the bold serif), white, left-aligned 0.19 m in on the north glass panel, \"Falafel\" 0.6 m wide at 1.75 m, \"Dr.\" at 1.94 m (lane falafel 2026-12-17)",
      "seenIn": "recording_2025-06-30_05-16-46_00533"
     },
     {
@@ -164,6 +164,46 @@
      "plan": "modelled",
      "how": "kioskKit cornerRole corner (dark)",
      "seenIn": "recording_2025-07-31_10-53-44_00797"
+    },
+    {
+     "id": "mascot-decal-west",
+     "kind": "other",
+     "where": "north glass panel of the west front, under the lettering: the shop's white cartoon chef (tall cap, white coat, brown apron, light-blue trousers, one arm raised) from ~0.3 m to 1.6 m",
+     "approxSizeM": [
+      0.45,
+      1.3
+     ],
+     "plan": "simplified",
+     "how": "kioskKit decals (KioskPanel.decals): an ABSTRACT STAND-IN in the decal's colours at its place (ovals for cap and face, blocks for coat, apron and trousers, one turned arm bar); the artwork itself is the shop's and is not copied (licence: David's call)",
+     "seenIn": "recording_2025-07-31_10-53-44_00797",
+     "note": "Also seen, partly blurred by the panorama's privacy filter, in recording_2025-06-30_05-16-46_00533."
+    },
+    {
+     "id": "interior-through-glass",
+     "kind": "other",
+     "where": "the room read through the four west panels: a wooden counter front to ~1 m along the glass, a white worktop with a pale glass display, a white poster with a blue drawing hanging at the top of the second panel, a dark back wall with steel units",
+     "approxSizeM": [
+      4.2,
+      2.4
+     ],
+     "plan": "simplified",
+     "how": "kioskKit interior (KioskSpec.interior): floor, white ceiling, dark linings behind the closed panels, counter/worktop/display/poster/back-unit fittings as boxes; the poster's drawing is a plain white sheet",
+     "seenIn": "recording_2025-06-30_05-16-46_00533"
+    },
+    {
+     "id": "handle-text",
+     "kind": "lettering",
+     "where": "\"@drfalafelamsterdam\" at the foot of the north panel and a vertical line of small text beside the mascot",
+     "approxSizeM": [
+      0.6,
+      0.04
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "4 cm letters, unreadable at riding distance"
+     },
+     "seenIn": "recording_2025-06-30_05-16-46_00533"
     }
    ],
    "note": "Front, facing the Nassaukade pavement and the tram stop (rectified crop artifacts/landmark-briefs/kiosk-dr-falafel/w02-286.jpg at 50 px/m; aimed view artifacts/kiosks/dr-falafel2/p-2025-06-30-b287-d13.jpg)."
@@ -187,11 +227,11 @@
      "kind": "lettering",
      "where": "top of the glazed west half of the south end: \"Dr.\" over \"Falafel\" in white",
      "approxSizeM": [
-      0.62,
+      0.55,
       0.3
      ],
-     "plan": "simplified",
-     "how": "raised 5x7 pixel capitals DR. / FALAFEL",
+     "plan": "modelled",
+     "how": "kioskKit outline lettering: \"Dr.\" / \"Falafel\" DejaVu Serif Bold outlines on the clear south glass, 0.55 m wide at 1.93 / 2.1 m",
      "seenIn": "recording_2025-07-31_10-53-44_00800"
     },
     {
@@ -217,6 +257,18 @@
      "plan": "simplified",
      "how": "kioskKit grille panel: 25 mm bars every ~0.11 m over a dark recess, in the face plane",
      "seenIn": "recording_2025-07-31_10-53-44_00800; recording_2025-07-31_10-53-44_00797"
+    },
+    {
+     "id": "mascot-decal-south",
+     "kind": "other",
+     "where": "south glass panel under the lettering: a second white mascot figure (blurred by the panorama's privacy filter), ~0.7-1.8 m",
+     "approxSizeM": [
+      0.35,
+      1.05
+     ],
+     "plan": "simplified",
+     "how": "kioskKit decals: the same abstract stand-in at 0.8 scale",
+     "seenIn": "recording_2025-07-31_10-53-44_00800"
     }
    ]
   },
@@ -243,7 +295,7 @@
       2.4
      ],
      "plan": "modelled",
-     "how": "kioskKit door panel (glass, mid rail, handle) with DR. / FALAFEL lettering",
+     "how": "kioskKit door panel (mid rail, handle), clear onto the room, with the Dr. / Falafel outline lettering",
      "seenIn": "recording_2025-06-30_05-16-46_00537"
     },
     {
