@@ -57,6 +57,29 @@ Plan https://claude.ai/artifact/UPa46Kwy2gZSnFyjmo81Go; David approved the pilot
 - A bay front meets both ends of its bay (`meet: 'both'`): retailFrontOn kept 0.3 m off each end and skipped walls under
   2.5 m, which lost TOVERSCHAAR at Ceintuurbaan 99.
 - Frames: `HOUSE_FRAMES_SETTLE_MS` raises house:frames' 60 s settle cap; in the cloud, Kinkerstraat shot before meshing.
+
+## De Bogen east taper; void-end road decks ramp instead of a cliff (2026-12-18)
+
+- check:rail-joins is down to 0 new failures: the heavy-rail 6.5 m masonry floor under Haarlemmer Houttuinen holds
+  until 80 m inside the De Bogen box's east edge, then drops at 0.03 to meet the measured embankment
+  (`masonryViaductFloor`, railBridge.ts). Every pier-hint bay keeps 6.5 m; BRU0095 keeps ~3.7 m clearance. 80 m, not
+  the planned 57 m, because the southern decks end 11 m inside the box. Pin: `de-bogen-east-end`.
+- voidEnds follow-up: a road-over-track deck holds its level only until 4 m past the last track under it, then may
+  ramp down (`trackHoldStation`), so Westrandweg's 5.7 m cliff is now a ramp (slope 3.46 → 0.68); void ends within
+  3 m of each other stand at the higher solid-end level (`joinVoidEnds`), closing the 5 m notch on the A10 over the
+  IJburg tram (3.15 → 0.47). Frames of all 17 moved decks in the ground-rail-ends worktree, desktop and phone.
+- Oosterdok swing bridges: no step on the default drawing (0.00 at 0.1 m along every way); left to the canal-bridge
+  code and kept out of the register.
+
+## Registered decks round 3 and the 5 km records ring (2026-12-18)
+
+- Behind `?dryWayDecks=registered` only (default byte-identical): decks for bridge chains that also cross water, the
+  hole along the whole deck where the record has a street level, overlapping records taper as one, a T-junction seal
+  for the pale lines along deck sides, and the lowest street level wins where two overlap. Edge ceilings lowered on
+  21 records. Four hand records hold their streetsUnder levels (`game.levelsHeld`) until David decides on level steps.
+- Records: every census row within 5 km of the Dam decided; the 8 km ring drafted. Review stamps carry the lane, not a
+  model name.
+
 ## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
 
 - A tunnel slot can carry a lid (`Cut.cover`, tunnels.ts `coverSlot`), turned on by a reviewed crossing record with

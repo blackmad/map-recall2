@@ -45,6 +45,10 @@ export const RAIL_JOIN_PINS: readonly RailJoinPin[] = [
   // (BGT h1 there, DTM void under it) took that end's level from the relief's void and tilted down onto the ballast.
   // surface.ts addDeck voidEnds holds the void end at the other end's level.
   { id: 'ringweg-west-rail-deck-ends', note: 'Ringweg-West (A10) over the Hemboog / Sloterdijk tracks: OSM 293658313, 75922269, 221205615 deck ends in the void, 1.6-2.2 m over the ballast', at: [4.85525, 52.40625], radiusM: 25, liveBefore: 3, maxAfter: 0 },
+  // Lane 0 ground-rail-ends (2026-12-18, main 2a9071bc64): De Bogen's 6.5 m masonry floor ran to the deck ends over
+  // the embankment toward Centraal (ballast 6.8 against 4.8 on the embankment): seven tracks stepped 1.7 m or climbed
+  // 0.1-0.9. railBridge.ts eastTaperM drops the floor at the rail grade toward the box's east edge.
+  { id: 'de-bogen-east-end', note: 'Haarlemmer Houttuinen (De Bogen) rail viaduct\'s east end onto the embankment toward Centraal, seven tracks at 4.8906-4.8910, 52.3822-52.3825', at: [4.8908, 52.38237], radiusM: 25, liveBefore: 7, maxAfter: 0 },
   { id: 'a10-ijburglaan-tram-deck-end', note: 'A10 Oost / IJburglaan over the IJburg tram: OSM 866749025 deck end in the void, 0.65-1.12 m over the ballast', at: [4.97226, 52.3673], radiusM: 20, liveBefore: 3, maxAfter: 0 },
 ];
 
