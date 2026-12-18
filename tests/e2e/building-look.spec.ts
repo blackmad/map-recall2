@@ -138,7 +138,9 @@ test('city look: the highlight keeps the shading (sun side brighter than shade s
 const SHADOW_PIPELINES = ['generic', 'recipe', 'landmark', 'city-generic', 'city-recipe', 'city-landmark'];
 test('shadow fill: brick in cast shadow stays readable, lit walls do not move', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'one renderer is enough');
-  test.setTimeout(240_000);
+  // 24 software-GL renders of 6 pipelines: 204 s alone on a dev container (2026-12-18), so the old 240 s timed out
+  // on CI whenever check:ground-spots and check:viaducts held the runner's cores (3 of 6 rest runs, 12-17/18).
+  test.setTimeout(600_000);
   const { build } = await import('esbuild');
   const { mkdirSync, writeFileSync } = await import('node:fs');
   const bundle = await build({ entryPoints: ['src/canalRecall/look/lookParity.ts'], bundle: true, format: 'iife', globalName: 'LookParity', write: false, logLevel: 'error' });

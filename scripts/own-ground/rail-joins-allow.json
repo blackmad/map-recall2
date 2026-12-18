@@ -1303,7 +1303,7 @@
   },
   {
    "id": "crossing:rail:subway:10620,-22820",
-   "reason": "baseline 4.91562,52.34936: ballast 0.61 m over the road"
+   "reason": "baseline 4.91562,52.34936: ballast 0.61 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:road:subway:-37894,27809",
@@ -1483,7 +1483,7 @@
   },
   {
    "id": "crossing:rail:subway:10586,-22843",
-   "reason": "baseline 4.91558,52.34933: ballast 0.89 m over the road"
+   "reason": "baseline 4.91558,52.34933: ballast 0.89 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:road:subway:13098,21400",
@@ -1959,7 +1959,7 @@
   },
   {
    "id": "crossing:rail:tram:-55504,-13602",
-   "reason": "baseline 4.81834,52.35770: ballast 1.64 m over the road"
+   "reason": "baseline 4.81834,52.35770: ballast 1.64 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:rail:rail:21593,-9829",
@@ -1971,7 +1971,7 @@
   },
   {
    "id": "crossing:rail:tram:-55505,-13567",
-   "reason": "baseline 4.81834,52.35773: ballast 1.65 m over the road"
+   "reason": "baseline 4.81834,52.35773: ballast 1.65 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:rail:rail:35431,-69696",
@@ -1983,7 +1983,7 @@
   },
   {
    "id": "crossing:rail:tram:-55151,-13560",
-   "reason": "baseline 4.81886,52.35773: ballast 1.68 m over the road"
+   "reason": "baseline 4.81886,52.35773: ballast 1.68 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:rail:rail:35515,-69845",
@@ -1995,11 +1995,11 @@
   },
   {
    "id": "crossing:rail:tram:-55151,-13593",
-   "reason": "baseline 4.81886,52.35770: ballast 1.70 m over the road"
+   "reason": "baseline 4.81886,52.35770: ballast 1.70 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:rail:tram:-55027,-13557",
-   "reason": "baseline 4.81904,52.35774: ballast 1.71 m over the road"
+   "reason": "baseline 4.81904,52.35774: ballast 1.71 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:rail:rail:-55011,21776",
@@ -2055,7 +2055,7 @@
   },
   {
    "id": "crossing:rail:tram:-55026,-13589",
-   "reason": "baseline 4.81904,52.35771: ballast 1.85 m over the road"
+   "reason": "baseline 4.81904,52.35771: ballast 1.85 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:rail:rail:21489,-10298",
@@ -2475,7 +2475,7 @@
   },
   {
    "id": "crossing:rail:tram:-55087,-13591",
-   "reason": "baseline 4.81895,52.35770: ballast 2.58 m over the road"
+   "reason": "baseline 4.81895,52.35770: ballast 2.58 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:rail:rail:-53260,-34834",
@@ -2503,7 +2503,7 @@
   },
   {
    "id": "crossing:rail:tram:-55088,-13559",
-   "reason": "baseline 4.81895,52.35773: ballast 2.61 m over the road"
+   "reason": "baseline 4.81895,52.35773: ballast 2.61 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "join:rail:21562,-9861:21592,-9935",

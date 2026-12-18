@@ -87,6 +87,9 @@ export class StreetArtIndex {
     this.size = n;
   }
 
+  /** Every point, once (Cmd-K search, placeSearch.ts). */
+  all(): StreetArtPoint[] { return [...this.cells.values()].flat(); }
+
   /** The record for one OSM or Wikidata id: how a mapped artwork node finds its text. */
   byId(id: string | null | undefined): StreetArtPoint | null { return (id && this.ids.get(id)) || null; }
 

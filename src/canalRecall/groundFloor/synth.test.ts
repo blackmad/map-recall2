@@ -1,17 +1,24 @@
-// Lane shop-host-fit-20261211: the synthesised host ground floor (synth.ts, `?shopHost=1`).
+// Lane shop-host-fit-20261211: the synthesised host ground floor (synth.ts, `?hostPui=1`).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { HOST_PUI, hostGroundFloor, shopHostEnabled } from './synth.js';
+import { HOST_PUI, hostGroundFloor, hostPuiEnabled, shopHostEnabled } from './synth.js';
 import { drawProblems } from './types.js';
 import { groundFloorFrontTris, groundFloorOpenings } from '../retailFront.js';
 
 const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
 
-test('the flag is default off; ?shopHost=1 or SHOP_HOST=1 turns it on', () => {
-  assert.equal(shopHostEnabled(null, null), false);
-  assert.equal(shopHostEnabled('?engine=own&shopHost=1', null), true);
-  assert.equal(shopHostEnabled(null, '1'), true);
-  assert.equal(shopHostEnabled('?shopHost=0', '1'), false);
+test('shopHost (one front per business) is default on (David 2026-12-17); ?shopHost=0 or SHOP_HOST=0 turns it off', () => {
+  assert.equal(shopHostEnabled(null, null), true);
+  assert.equal(shopHostEnabled('?engine=own&shopHost=0', null), false);
+  assert.equal(shopHostEnabled(null, '0'), false);
+  assert.equal(shopHostEnabled('?shopHost=1', '0'), true);
+});
+
+test('the synthesised host pui is default off; ?hostPui=1 or HOST_PUI=1 turns it on', () => {
+  assert.equal(hostPuiEnabled(null, null), false);
+  assert.equal(hostPuiEnabled('?engine=own&hostPui=1', null), true);
+  assert.equal(hostPuiEnabled(null, '1'), true);
+  assert.equal(hostPuiEnabled('?hostPui=0', '1'), false);
 });
 
 for (const runM of [1.6, 3.5, 5.7, 8.2, 14, 22.7]) {

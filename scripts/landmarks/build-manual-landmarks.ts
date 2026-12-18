@@ -142,6 +142,10 @@ import {buildGerardDouSynagogue} from './gerard-dou-synagogue-builder';
 import {buildKeizersgrachtkerk} from './keizersgrachtkerk-builder';
 import {buildHouseboatMuseum} from './houseboat-museum-builder';
 import {isIconicHouseboat,buildIconicHouseboat} from './iconic-houseboats-builder';
+import {buildVocAmsterdam} from './voc-amsterdam-builder';
+import {buildPollux} from './pollux-builder';
+import {buildDeCeuvel} from './de-ceuvel-builder';
+import {buildBunkerstationSlurink} from './bunkerstation-slurink-builder';
 import {buildPatheDeMunt} from './pathe-de-munt-builder';
 import {buildTheoThijssenMuseum} from './theo-thijssen-museum-builder';
 import {buildTortureMuseum} from './torture-museum-builder';
@@ -452,6 +456,11 @@ import {buildMoulinRougeAmsterdam} from './moulin-rouge-amsterdam-builder';
 import {buildBelle} from './belle-builder';
 import {buildEroticMuseum} from './erotic-museum-builder';
 import {buildCondomerie} from './condomerie-builder';
+import {buildDijkmanMuziek} from './dijkman-muziek-builder';
+import {buildSoundgarden} from './soundgarden-builder';
+import {buildNieuweWaalseKerk} from './nieuwe-waalse-kerk-builder';
+import {buildOlvgWest} from './olvg-west-builder';
+import {buildFoodCenterGate} from './food-center-gate-builder';
 import {buildRedLightSecrets} from './red-light-secrets-builder';
 import {buildBananaBar} from './banana-bar-builder';
 import {buildBulldogFirst} from './bulldog-first-builder';
@@ -1101,6 +1110,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   if(id==='centraal-station'){buildCentraalCuypers(helpers);buildCentraalComplex(helpers);}
   // Replaced 2026-11-14 (venues round 3): measured fronts and the cantilevered Bimhuis on the 3DBAG shell; music() is kept unused.
   else if(id==='muziekgebouw-bimhuis')buildMuziekgebouwBimhuis(0,0,helpers);
+  // OLVG West moved to its 3DBAG shell with the Jan Tooropstraat front and entrance (2026-12-17, feedback 36515e24); hospital() keeps OLVG Oost.
+  else if(id==='olvg-west')buildOlvgWest(0,0,helpers);
   else if(id.startsWith('olvg-'))hospital(id);
   else {
     const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;
@@ -1639,6 +1650,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='belle')buildBelle(w,d,helpers);
     else if(id==='erotic-museum')buildEroticMuseum(w,d,helpers);
     else if(id==='condomerie')buildCondomerie(w,d,helpers);
+    else if(id==='dijkman-muziek')buildDijkmanMuziek(w,d,helpers);
+    else if(id==='soundgarden')buildSoundgarden(w,d,helpers);
+    else if(id==='nieuwe-waalse-kerk')buildNieuweWaalseKerk(w,d,helpers);
+    else if(id==='food-center-gate')buildFoodCenterGate(w,d,helpers);
     else if(id==='red-light-secrets')buildRedLightSecrets(w,d,helpers);
     else if(id==='banana-bar')buildBananaBar(w,d,helpers);
     else if(id==='bulldog-first')buildBulldogFirst(w,d,helpers);
@@ -1923,6 +1938,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='squash-city')buildSquashCity(w,d,helpers);
     else if(id==='da-costakade-49')buildDaCostakade49(w,d,helpers);
     else if(isIconicHouseboat(id))buildIconicHouseboat(id,w,d,helpers);
+    else if(id==='voc-amsterdam')buildVocAmsterdam(w,d,helpers);
+    else if(id==='pollux')buildPollux(w,d,helpers);
+    else if(id==='de-ceuvel')buildDeCeuvel(w,d,helpers);
+    else if(id==='bunkerstation-slurink')buildBunkerstationSlurink(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

@@ -43,8 +43,12 @@ test('roomTier: the walls chunk draws the pane (tagged), the rooms chunk only th
   assert.ok(rooms.every(t => t.tag === 'room'));
   assert.ok(!walls.some(t => t.tag === 'room'));
   assert.ok(walls.some(t => t.tag === 'pane'), 'the bay keeps a pane in the walls chunk');
-  // Everything but the room bay is the same in both: the walls front is the in-place one less its room, plus the pane.
-  assert.equal(walls.filter(t => !t.tag).length, inPlace.filter(t => !t.tag).length);
+  // Everything but the room bay is the same in both: the walls front is the in-place one less its room, plus the pane,
+  // plus (lane storefront-20261217, `?paneGlass`) each room bay's dark back behind the room's space, 2 triangles.
+  const backs = walls.filter(t => !t.tag && t.hex === '#1c1a18' && t.p.every(q => q[1] > 1)).length;
+  assert.ok(backs > 0 && backs % 2 === 0, `${backs} back triangles`);
+  assert.equal(walls.filter(t => !t.tag).length - backs, inPlace.filter(t => !t.tag).length);
+  assert.ok(!walls.some(t => t.tag === 'pane' && t.layer !== undefined), 'no flat picture on a room bay\'s pane');
 }));
 
 const origin = { lng: 4.89, lat: 52.355 }, kx = 111320 * Math.cos(origin.lat * Math.PI / 180);

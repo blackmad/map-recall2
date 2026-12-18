@@ -1,6 +1,4 @@
 // Ground v2 typed check (lane G2a #372): the pinned seam pair, the frame header, and bake determinism.
-import { CROSSINGS } from '../../src/canalRecall/ownGround/crossings.ts';
-import { cappedRelief, floorCapsNear } from '../../src/canalRecall/ownGround/groundV2Caps.ts';
 import '../world/useBrowserMath.js'; // first: the browser's Math.cos/sin, as the bake and the runtime use
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
@@ -12,7 +10,7 @@ import { decodeGrd2, frameMismatch, readGrd2Header, type Grd2Decoded } from '../
 import { auditCell, compareSeam } from '../../src/canalRecall/ownGround/groundV2Audit.ts';
 import { V2_LEVEL_Z } from '../../src/canalRecall/ownGround/groundV2Sources.ts';
 import { GROUND_V2_SEAM_PIN, GROUND_V2_SEAM_REGRESSIONS } from '../../src/canalRecall/ownGround/groundV2Places.ts';
-import { bakeCellFile, codeDigest, frame } from './groundV2BakeCell.ts';
+import { bakeCellFile, bakeInput, bakedGround, bakedWalls, codeDigest, frame } from './groundV2BakeCell.ts';
 
 const PAIRS = [{ ...GROUND_V2_SEAM_PIN, why: 'the seam pin' }, ...GROUND_V2_SEAM_REGRESSIONS];
 const HELP = `npm run check:ground-v2 -- [--dir=DIR] [--bake] [--determinism]     (npx tsx scripts/own-ground/check-ground-v2.ts)
@@ -71,8 +69,8 @@ for (const { a: A, b: B, why } of PAIRS) {
   if (!s.vertices || s.equal !== s.vertices) fails.push(`seam ${A} | ${B}: ${s.equal}/${s.vertices}${s.firstDiff ? `, first diff ${s.firstDiff}` : ''}`);
 }
 for (const k of KEYS) {
-  const input = await store.cellInput(k, 0);
-  const a = auditCell({ cell: cells.get(k)!, relief: cappedRelief(input.surface.relief, floorCapsNear(CROSSINGS, input.project, input.surface.datumNAP, input.rect, 2)), water: waterTest(input.waterAround.flatMap(g => g.polygons), false), levelZ: V2_LEVEL_Z, step: 1 });
+  const input = await bakeInput(store, k), cell = cells.get(k)!;
+  const a = auditCell({ cell, relief: bakedGround(input, cell.header.flags), wallRings: bakedWalls(input, cell.header.flags), water: waterTest(input.waterAround.flatMap(g => g.polygons), false), levelZ: V2_LEVEL_Z, step: 1 });
   console.log(`${k}: tri ${a.triangles}, crack ${a.crackM2} m², overlap ${a.overlapM2} m² (z-fight ${a.zFightM2}, poke ${a.pokeM2}), float p99.9 ${a.floatP999Mm} mm`);
   if (a.crackM2) fails.push(`${k}: ${a.crackM2} m² cracks at ${JSON.stringify(a.crackAt.slice(0, 3))}`);
   if (a.overlapM2) fails.push(`${k}: ${a.overlapM2} m² overlap`);

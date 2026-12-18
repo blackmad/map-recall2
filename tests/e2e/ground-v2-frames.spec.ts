@@ -1,7 +1,7 @@
 import { test, type Page } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { settleWorld, useBundlesDir } from './helpers';
-import { GROUND_V2_EXTRA_PLACES, GROUND_V2_PLACES, type GroundV2Place } from '../../src/canalRecall/ownGround/groundV2Places';
+import { GROUND_V2_EXTRA_PLACES, GROUND_V2_G2C_PLACES, GROUND_V2_PLACES, type GroundV2Place } from '../../src/canalRecall/ownGround/groundV2Places';
 
 // Lane G2a #372: before/after frames at the ground v2 named places (groundV2Places.ts), own engine, the rider stood at
 // each place with the chase camera, then a low aerial over it. GROUND_V2_BEFORE=1 shoots without `?groundV2=1` (the
@@ -23,7 +23,9 @@ const BEFORE = process.env.GROUND_V2_BEFORE === '1';
 const KX = 111_320 * Math.cos(52.37 * Math.PI / 180), KY = 110_540;
 const fromLocal = (x: number, y: number): [number, number] => [4.9 + x / KX, 52.37 + y / KY];
 const STRIPS: { id: string; stripAt?: [number, number, string, number][] }[] = process.env.GROUND_V2_STRIPS ? JSON.parse(readFileSync(process.env.GROUND_V2_STRIPS, 'utf8')) : [];
-const PLACES: readonly GroundV2Place[] = [...GROUND_V2_PLACES, ...GROUND_V2_EXTRA_PLACES];
+// GROUND_V2_G2C=1 adds G2c's three (two covered passages and a registered deck); GROUND_V2_ONLY=a,b frames only those ids.
+const ONLY = process.env.GROUND_V2_ONLY?.split(',');
+const PLACES: readonly GroundV2Place[] = [...GROUND_V2_PLACES, ...GROUND_V2_EXTRA_PLACES, ...(process.env.GROUND_V2_G2C === '1' ? GROUND_V2_G2C_PLACES : [])].filter(p => !ONLY || ONLY.includes(p.id));
 const OUT = process.env.GROUND_V2_SHOTS_OUT || `artifacts/ground-v2/frames/${BEFORE ? 'before' : 'after'}`;
 
 /** Why the ground has not settled: its pending cells (key → state), the install queue, the resident count. */
@@ -55,7 +57,8 @@ test('ground v2: frames at the named places', async ({ page }, info) => {
     if (s && s.settled === false) console.warn(`${where}: ground pending ${JSON.stringify(await groundPending(page))}; console ${JSON.stringify(consoleLines.slice(-8))}`);
   };
   const t0 = Date.now();
-  await page.goto(`/canal-drive/?ride=free&engine=own${BEFORE ? '' : '&groundV2=1'}`);
+  // GROUND_V2_QUERY: more parameters for the "after" run (G2c: `groundV2Zone=g2c`).
+  await page.goto(`/canal-drive/?ride=free&engine=own${BEFORE ? '' : `&groundV2=1${process.env.GROUND_V2_QUERY ? `&${process.env.GROUND_V2_QUERY}` : ''}`}`);
   await page.waitForFunction(() => { const g = (window as any).canalRecallGame; return g?.state === 4 && g.camera?.introOverview === 0 && g.vectorMap?._ownGround?.ready; }, null, { timeout: 180_000 });
   const timing: Record<string, unknown> = { bootReadyMs: Date.now() - t0 };
   timing.startup = await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; return g?.startup ? JSON.parse(JSON.stringify(g.startup)) : null; });

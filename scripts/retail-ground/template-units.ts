@@ -12,7 +12,7 @@
  * Writes `units` (pand -> [[template index, lng0, lat0, lng1, lat1, word], ...], the pand's own row included, its
  * piece of wall) into the staged extract data/retail-ground/shop-templates.json; `--base=published` first copies the
  * published extract to the stage (the stage can be older than the published one). Never publishes: build-templates.ts
- * --publish (the integrator's) does. The mesher draws units with `?shopHost=1` only.
+ * --publish (the integrator's) does. The mesher draws a front per unit by default (`shopHost`; `?shopHost=0` off).
  */
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';

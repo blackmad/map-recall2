@@ -31,7 +31,7 @@ export function floorCapsNear(records: readonly CrossingRuntime[], project: (p: 
     for (const l of c.levels ?? []) add(l.ring, l.nap, true);
     for (const ring of c.rings) add(ring, c.streetNAP, false);
   }
-  return out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : +!!b.level - +!!a.level || a.box[0] - b.box[0] || a.box[1] - b.box[1]));
+  return out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : +!!b.level - +!!a.level || (a.level && b.level ? a.z - b.z : 0) || a.box[0] - b.box[0] || a.box[1] - b.box[1]));
 }
 
 /**
@@ -127,15 +127,38 @@ function pointInRingCap(ring: readonly Vec2[], x: number, y: number): boolean {
  */
 export const CAP_GRADE = 2 / 3;
 export const CAP_GAP_M = 8;
+/**
+ * capGroups `across`: two records' rings this close are one region, metres. Overlap or touch only: merging records 8 m
+ * apart (CAP_GAP_M) let one's embankment taper into the other's ring (the Vlaardingenlaan slip's relief 0.57 m up).
+ */
+/**
+ * capGroups `across`: a vertex of one record's ring at least this deep inside another's merges the two, metres. An
+ * overlap (paired carriageway drafts drawn over each other), not a shared side or a near miss: merging rings that only
+ * touch let one record's taper reach into the other (Planciusstraat +8 m2 edge faults at 0.5 m touch); 0.3 m keeps the
+ * Ringweg-West and Nieuwe Leeuwarderweg pairs' saddles closed.
+ */
+export const CAP_ACROSS_DEPTH_M = 0.3;
 /** The highest rise an edge's taper reaches in from, metres (reach = this / CAP_GRADE). */
 export const CAP_TAPER_MAX_M = 10;
 
-interface CapGroup { id: string; z: number; rings: Vec2[][]; boxes: Rect[]; box: Rect; edges: { ax: number; ay: number; bx: number; by: number; box: Rect }[]; levels: FloorCap[] }
+interface CapGroup { id: string; z: number; rings: Vec2[][]; boxes: Rect[]; box: Rect; edges: { ax: number; ay: number; bx: number; by: number; box: Rect }[]; levels: FloorCap[]; /** Per ring, its record's street level (records merged into one group: capGroups). */ ringZ: number[] }
 
-/** The group's street level at (x, y): the level polygon holding it (heights.streetsUnder), else the record's. */
+/** The group's street level at (x, y): the level polygon holding it (heights.streetsUnder), else the ring's record's, else the lowest. */
 function zAt(g: CapGroup, x: number, y: number): number {
   for (const l of g.levels) if (x >= l.box[0] && x <= l.box[2] && y >= l.box[1] && y <= l.box[3] && pointInRingCap(l.ring, x, y)) return l.z;
+  for (let i = 0; i < g.rings.length; i++) { const b = g.boxes[i]; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && pointInRingCap(g.rings[i], x, y)) return g.ringZ[i]; }
   return g.z;
+}
+
+/** Does a point of either ring (its vertices and every metre along its sides) lie at least `depth` inside the other (an overlap, not a shared side)? */
+function capsOverlap(a: FloorCap, b: FloorCap, depth: number): boolean {
+  if (a.box[0] > b.box[2] || b.box[0] > a.box[2] || a.box[1] > b.box[3] || b.box[1] > a.box[3]) return false;
+  const deep = (q: FloorCap, x: number, y: number) => x >= q.box[0] && x <= q.box[2] && y >= q.box[1] && y <= q.box[3] && pointInRingCap(q.ring, x, y) && nearestOnRing(q.ring, x, y).d >= depth;
+  for (const [p, q] of [[a, b], [b, a]] as const) for (let i = 0, j = p.ring.length - 1; i < p.ring.length; j = i++) {
+    const [ax, ay] = p.ring[j], [bx, by] = p.ring[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay)));
+    for (let k = 0; k < n; k++) if (deep(q, ax + (bx - ax) * k / n, ay + (by - ay) * k / n)) return true;
+  }
+  return false;
 }
 
 function nearestOnRing(ring: readonly Vec2[], x: number, y: number): { d: number; px: number; py: number } {
@@ -148,12 +171,28 @@ function nearestOnRing(ring: readonly Vec2[], x: number, y: number): { d: number
   return { d, px, py };
 }
 
-/** The caps grouped per record, with the region's boundary edges (CAP_GAP_M; pieces of 0.5 m merged into runs). */
-export function capGroups(caps: readonly FloorCap[], gapM = CAP_GAP_M): CapGroup[] {
-  const byId = new Map<string, FloorCap[]>();
+/**
+ * The caps grouped per record, with the region's boundary edges (CAP_GAP_M; pieces of 0.5 m merged into runs).
+ * `across` (lane viaduct-draw 2026-12-17): records whose rings overlap (CAP_ACROSS_DEPTH_M) form one group
+ * (the two carriageways of a ring road drafted as two records): an edge of one record's ring inside or facing the other's
+ * is no edge, so the taper never reads the raw relief under the other's deck (the AHN saddle, up to 5 m: every saddle
+ * failure of the drafts held out of the runtime sat where two records' rings overlap), and the gap between them is capped.
+ */
+export function capGroups(caps: readonly FloorCap[], gapM = CAP_GAP_M, across = false): CapGroup[] {
+  let byId = new Map<string, FloorCap[]>();
   const levelsOf = new Map<string, FloorCap[]>();
   // The level polygons lie inside the rings: they set the level, not the region or its edges.
   for (const c of caps) if (c.level) (levelsOf.get(c.id) ?? levelsOf.set(c.id, []).get(c.id)!).push(c); else (byId.get(c.id) ?? byId.set(c.id, []).get(c.id)!).push(c);
+  if (across) {
+    const ids = [...byId.keys()], root = ids.map((_, i) => i), find = (i: number): number => (root[i] === i ? i : (root[i] = find(root[i])));
+    for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+      if (find(i) === find(j)) continue;
+      if (byId.get(ids[i])!.some(a => byId.get(ids[j])!.some(b => capsOverlap(a, b, CAP_ACROSS_DEPTH_M)))) root[find(j)] = find(i);
+    }
+    const merged = new Map<string, FloorCap[]>();
+    for (let i = 0; i < ids.length; i++) { const r = ids[find(i)]; (merged.get(r) ?? merged.set(r, []).get(r)!).push(...byId.get(ids[i])!); if (r !== ids[i]) (levelsOf.get(r) ?? levelsOf.set(r, []).get(r)!).push(...(levelsOf.get(ids[i]) ?? [])); }
+    byId = merged;
+  }
   const out: CapGroup[] = [];
   for (const [id, cs] of byId) {
     const rings = cs.map(c => c.ring), boxes = cs.map(c => c.box), edges: CapGroup['edges'] = [];
@@ -180,7 +219,7 @@ export function capGroups(caps: readonly FloorCap[], gapM = CAP_GAP_M): CapGroup
     });
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const b of boxes) { x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
-    out.push({ id, z: cs[0].z, rings, boxes, box: [x0 - gapM, y0 - gapM, x1 + gapM, y1 + gapM], edges, levels: levelsOf.get(id) ?? [] });
+    out.push({ id, z: Math.min(...cs.map(c => c.z)), rings, boxes, box: [x0 - gapM, y0 - gapM, x1 + gapM, y1 + gapM], edges, levels: levelsOf.get(id) ?? [], ringZ: cs.map(c => c.z) });
   }
   return out;
 }
@@ -204,9 +243,9 @@ function inCapRegion(g: CapGroup, x: number, y: number, gapM: number): boolean {
  * outside every record's region; inside it, never above the record's street level except where an edge's taper holds it
  * up. Used with `?dryWayDecks=registered` (groundStore.ts); the ground v2 bake keeps cappedRelief.
  */
-export function taperedCapIndex(relief: (x: number, y: number) => number, caps: readonly FloorCap[], grade = CAP_GRADE, gapM = CAP_GAP_M): (x: number, y: number) => number {
+export function taperedCapIndex(relief: (x: number, y: number) => number, caps: readonly FloorCap[], grade = CAP_GRADE, gapM = CAP_GAP_M, across = false): (x: number, y: number) => number {
   if (!caps.length) return relief;
-  const groups = capGroups(caps, gapM), reach = CAP_TAPER_MAX_M / grade;
+  const groups = capGroups(caps, gapM, across), reach = CAP_TAPER_MAX_M / grade;
   const buckets = new Map<number, CapGroup[]>(), key = (bx: number, by: number) => bx * 65536 + by;
   for (const g of groups) for (let bx = Math.floor(g.box[0] / CAP_BUCKET_M); bx <= Math.floor(g.box[2] / CAP_BUCKET_M); bx++)
     for (let by = Math.floor(g.box[1] / CAP_BUCKET_M); by <= Math.floor(g.box[3] / CAP_BUCKET_M); by++) (buckets.get(key(bx, by)) ?? buckets.set(key(bx, by), []).get(key(bx, by))!).push(g);

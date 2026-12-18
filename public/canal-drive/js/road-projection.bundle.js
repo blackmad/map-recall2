@@ -237,6 +237,14 @@ var CanalRecallRoadProjection = (() => {
     return names;
   }
 
+  // src/canalRecall/routing/walkBridges.ts
+  function walkKindOf(value) {
+    if (value === "yes" || value === true) return "bridge";
+    if (value === "carry") return "carry";
+    if (value === "park") return "park";
+    return null;
+  }
+
   // src/canalRecall/routing/roadExtract.ts
   var ROAD_EXTRACT_MAGIC = "CRRX";
   var ROAD_EXTRACT_VERSION = 1;
@@ -570,7 +578,9 @@ var CanalRecallRoadProjection = (() => {
         separatedCycleTrack: hasSeparatedCycleTrack(way.tags),
         bicycleRestricted: way.tags.bicycleRestricted === "yes" || isBicycleRestricted(way.tags),
         bicycle: isBicycleRestricted(way.tags) || way.tags.bicycleRestricted === "yes" ? way.tags.bicycle || "no" : void 0,
-        ...way.tags.walkBike === "yes" ? { walkBike: true } : {}
+        ...walkKindOf(way.tags.walkBike) ? { walkBike: true } : {},
+        // Only the new kinds add the field, so a footbridge segment is as it was.
+        ...walkKindOf(way.tags.walkBike) === "carry" || walkKindOf(way.tags.walkBike) === "park" ? { walkKind: walkKindOf(way.tags.walkBike) } : {}
       });
     }
     const offset = centringOffset(segments);

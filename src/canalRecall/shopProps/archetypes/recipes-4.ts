@@ -1,6 +1,6 @@
 // Shop interiors, part 4 of 4 (lane shop-interiors-20261211): build3DInteriorModels's archetype branches
 // from public/canal-drive/shopfronts.html, ported mechanically onto the recorder (THREE is ir.ts's IR_THREE).
-// Archetypes here: kwantum, furnishing, gallery, odido, telecom, laundry, redLight, vacant, exchange, serviceApotheek, apotheek, chocolatier, deli, recordShop, toyShop, petShop, hardware, stationery, tailor, fitness, hotel, cocktailBar, dentalClinic, veterinary, frites, waffle.
+// Archetypes here: kwantum, furnishing, gallery, odido, telecom, laundry, redLight, vacant, exchange, serviceApotheek, apotheek, chocolatier, deli, recordShop, toyShop, petShop, hardware, stationery, tailor, yoga, carpet, fitness, hotel, cocktailBar, dentalClinic, veterinary, frites, waffle.
 
 import type { InteriorCtx } from './ctx.js';
 import type { Mat } from './ir.js';
@@ -503,6 +503,47 @@ export function interiorPart4(c: InteriorCtx): boolean {
     box(0.04, 0.28, 0.05, hw * 0.22, z0 + 1.16, -0.46, M(0x8c2424));
     cyl(0.02, 0.02, 1.32, hw * 0.56, z0 + 0.66, -0.82, M(0xc8a248, 0, 0, 0.22, 0.85), 8);
     cyl(0.11, 0.17, 0.22, hw * 0.56, z0 + 1.32, -0.82, M(0xfff0c8, 0xffd280, 0.88), 10);
+  } else if (tpl === 'yoga') {
+    // Lane shopdata-20261217 (note 62dfcbce, Balanz: "a yoga studio, not a gym"): a calm studio, warm oak floor, rolled
+    // and laid-out mats in a row facing a pale back wall, bolsters and blocks on a low shelf, plants, soft pendants.
+    // No machines and no dumbbells.
+    addPendants([-hw * 0.5, 0, hw * 0.5], 0xfff1d8, 0xffd9a0, 0xe8e0d2);
+    const oak = M(0xc8a47a), shelf = M(0xb08a62), cork = M(0xb89466);
+    const mats = [M(0x6e8a72), M(0x9c7a9c), M(0x5a7896), M(0xc48a5c)][vi % 4], matsB = [M(0x8aa48e), M(0xb496b4), M(0x7894b0), M(0xd8a27a)][vi % 4];
+    box(hw * 2.0, 0.02, 1.7, 0, z0 + 0.01, -0.92, oak);
+    // Mats laid out in a row, long side toward the window
+    for (let i = 0, x = -hw * 0.66; x <= hw * 0.67; x += hw * 0.44, i++) box(0.56, 0.012, 1.1, x, z0 + 0.026, -0.98, i % 2 ? matsB : mats);
+    // Low shelf on the back wall: rolled mats, bolsters, cork blocks
+    box(hw * 1.7, 0.42, 0.3, 0, z0 + 0.21, -1.6, shelf);
+    for (let i = 0, x = -hw * 0.74; x <= hw * 0.74; x += 0.16, i++) {
+      const r = cyl(0.06, 0.06, 0.26, x, z0 + 0.5, -1.6, i % 3 === 0 ? mats : matsB, 10); r.rotation.x = Math.PI / 2;
+    }
+    for (const bx of [-hw * 0.3, hw * 0.3]) { const bol = cyl(0.11, 0.11, 0.5, bx, z0 + 0.64, -1.58, M(0xe8dcc8), 12); bol.rotation.z = Math.PI / 2; }
+    for (let k = 0; k < 3; k++) box(0.22, 0.12, 0.14, hw * 0.62 - k * 0.24, z0 + 0.48, -1.56, cork);
+    addPlant(-hw * 0.86, z0, -1.3, 1.2);
+    addPlant(hw * 0.86, z0, -1.3, 1.1);
+    addBoard(hw * 0.9, 0.26, 0, z1 - 0.44, -1.72, 'YOGA • PILATES', [['ROOSTER • LESSEN • MATTEN', '']], '#efe9de', '#3c5a4a', '#b0906a');
+  } else if (tpl === 'carpet') {
+    // Lane shopdata-20261217 (note 0cfdfeb7, Hoofdweg: "a carpet store"): patterned rugs hung on the back wall, a stack
+    // of folded rugs on a low plinth, rolled carpets standing in a bin, a sample stand of broadloom swatches.
+    addPendants([-hw * 0.5, hw * 0.5], 0xfff0d0, 0xffd290, 0x2a201a);
+    const rail = M(0x2a241e), plinth = M(0x6e4c34);
+    const rugCols = [M(0x8a2a24), M(0x2c3c5c), M(0xb88a4a), M(0x4a5c3a), M(0x6c3050), M(0xd8c8a8)];
+    box(hw * 1.9, 0.04, 0.04, 0, z0 + 1.66, -1.66, rail);
+    for (let i = 0, x = -hw * 0.66; x <= hw * 0.67; x += hw * 0.66, i++) {
+      const w = hw * 0.58;
+      const rg = new THREE.Mesh(new THREE.PlaneGeometry(w, 1.3), new THREE.MeshLambertMaterial({ map: makePersianRugTex((vi + i) % 4) }));
+      rg.position.set(x, z0 + 0.98, -1.63); g.add(rg);
+    }
+    // Folded rug stack on a plinth (front left)
+    box(hw * 0.8, 0.18, 0.6, -hw * 0.46, z0 + 0.09, -0.72, plinth);
+    for (let k = 0; k < 6; k++) box(hw * 0.74 - (k % 2) * 0.04, 0.05, 0.54, -hw * 0.46, z0 + 0.205 + k * 0.05, -0.72, rugCols[(k + vi) % rugCols.length]);
+    // Rolled carpets standing on the right
+    for (let i = 0; i < 5; i++) cyl(0.07, 0.07, 1.0 + (i % 3) * 0.18, hw * 0.3 + i * 0.13, z0 + 0.5 + (i % 3) * 0.09, -0.86 - (i % 2) * 0.16, rugCols[(i + 2) % rugCols.length], 10);
+    // Swatch stand
+    box(0.06, 1.1, 0.06, hw * 0.86, z0 + 0.55, -0.5, rail);
+    for (let k = 0; k < 4; k++) box(0.3, 0.2, 0.02, hw * 0.86, z0 + 0.5 + k * 0.22, -0.46, rugCols[(k + 3) % rugCols.length]);
+    addBoard(hw * 0.9, 0.26, 0, z1 - 0.4, -1.72, 'TAPIJT • VLOERKLEDEN', [['KARPETTEN • VINYL • OP MAAT', '']], '#6e1f22', '#f2e2c4', '#c8a050');
   } else if (tpl === 'fitness') {
     // MODERN FITNESS & GYM STUDIO: wall mirror in matte-black frame, 2-tier dumbbell rack with dumbbell pairs,
     // row of treadmills & spin bike with angled consoles facing the window, kettlebells, exercise mat & punching bag!

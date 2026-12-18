@@ -124,6 +124,13 @@ export function streetEdges(poly: Polygon, probe: SurfaceProbe): [Vec2, Vec2][] 
   return out;
 }
 
+/** `?terracePerPolygon=0` / TERRACE_PER_POLYGON=0 lays a multi-polygon permit on one grid again (default on). */
+export function terracePerPolygonOn(): boolean {
+  const g = globalThis as { __canalRecallTerracePerPolygon?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallTerracePerPolygon === 'boolean') return g.__canalRecallTerracePerPolygon;
+  return !/[?&]terracePerPolygon=0\b/.test(g.location?.search ?? '') && g.process?.env?.TERRACE_PER_POLYGON !== '0';
+}
+
 export function placeTerrace(id: string, style: TerraceStyle, polys: readonly Polygon[], probe: SurfaceProbe, premises: Vec2 | null = null): Placement {
   const units: PlacedUnit[] = [], h = hash01(id), dress = STYLE_DRESS[style];
   const axis = dominantAxis(polys), axisDeg = axis * 180 / Math.PI;
@@ -160,8 +167,11 @@ export function placeTerrace(id: string, style: TerraceStyle, polys: readonly Po
   const model: TerraceModelId = narrow ? 'set-wall' : STYLE_SET[style];
   const size = UNIT_SIZE[model as keyof typeof UNIT_SIZE];
   // A deep terrace turns the two-chair sets across the axis (chairs face along the facade); a strip runs them along it.
-  const { u0, u1, v0, v1 } = extent(polys, axis);
-  const tryGrid = (alongX: boolean, yaw: number): PlacedUnit[] => {
+  // Lane shopdata-20261217 (note 82b42b7d, Orontes West: one table on a 17 m2 permit): a permit of several separate
+  // polygons gets its grid per polygon. One grid over the union's box left each piece off its pitch, so the 6.8 m2 strip
+  // and the 10.4 m2 patch on Hugo de Grootplein took one unit between them. A single polygon is laid as before.
+  const gridIn = (box: { u0: number; u1: number; v0: number; v1: number }) => (alongX: boolean, yaw: number): PlacedUnit[] => {
+    const { u0, u1, v0, v1 } = box;
     const pu = alongX ? size.pitchX : size.pitchY, pv = alongX ? size.pitchY : size.pitchX;
     const nu = Math.max(1, Math.floor((u1 - u0) / pu)), nv = Math.max(1, Math.floor((v1 - v0) / pv));
     const ou = u0 + (u1 - u0 - nu * pu) / 2 + pu / 2, ov = v0 + (v1 - v0 - nv * pv) / 2 + pv / 2;
@@ -179,13 +189,16 @@ export function placeTerrace(id: string, style: TerraceStyle, polys: readonly Po
     }
     return out;
   };
-  let grid: PlacedUnit[];
-  if (narrow) {
+  const layOut = (tryGrid: (alongX: boolean, yaw: number) => PlacedUnit[]): PlacedUnit[] => {
     // The bench's back to the nearer long side (the facade is unknown here; either long side reads the same from the street).
-    grid = tryGrid(true, 0);
-  } else {
+    if (narrow) return tryGrid(true, 0);
     const a = tryGrid(false, 90), b = tryGrid(true, 0);
-    grid = a.length >= b.length ? a : b;
+    return a.length >= b.length ? a : b;
+  };
+  let grid: PlacedUnit[] = layOut(gridIn(extent(polys, axis)));
+  if (polys.length > 1 && terracePerPolygonOn()) {
+    const each = polys.flatMap(poly => layOut(gridIn(extent([poly], axis))));
+    if (each.length > grid.length) grid = each;
   }
   if (grid.length > MAX_TABLE_UNITS) {
     const ref = premises ?? polys[0][0][0];

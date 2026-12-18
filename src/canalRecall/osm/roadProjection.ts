@@ -25,6 +25,7 @@ export { RoadSnapIndex };
 
 import { hasSeparatedCycleTrack } from '../routing/cycleTrack.ts';
 import { isBicycleRestricted } from '../routing/bikeAccess.ts';
+import { walkKindOf, type WalkKind } from '../routing/walkBridges.ts';
 
 export { isMotorOnlyHighway, motorOnlyNames } from '../routing/bikeAccess.ts';
 export { decodeRoadExtract, loadRoadExtract } from '../routing/roadExtract.ts';
@@ -59,8 +60,10 @@ export interface RoadSegment {
   bicycleRestricted?: boolean;
   /** OSM `bicycle=*` when restricted (no / dismount / private / …). */
   bicycle?: string;
-  /** A walk-the-bike footbridge link (walkBridges.ts): walking pace, a HUD notice, 3x route cost. */
+  /** A walk-the-bike link (walkBridges.ts): walking pace, a HUD notice, 3x (6x carried or in a park) route cost. */
   walkBike?: boolean;
+  /** Which walk: a level footbridge, steps the bike is carried up, or a park path that bans bikes (walkBridges.ts). */
+  walkKind?: WalkKind;
 }
 
 /** World units per metre. One unit is 1/3 m. */
@@ -225,7 +228,9 @@ function* roadSegmentStages(
       bicycle: isBicycleRestricted(way.tags) || way.tags.bicycleRestricted === 'yes'
         ? (way.tags.bicycle || 'no')
         : undefined,
-      ...(way.tags.walkBike === 'yes' ? { walkBike: true } : {}),
+      ...(walkKindOf(way.tags.walkBike) ? { walkBike: true } : {}),
+      // Only the new kinds add the field, so a footbridge segment is as it was.
+      ...(walkKindOf(way.tags.walkBike) === 'carry' || walkKindOf(way.tags.walkBike) === 'park' ? { walkKind: walkKindOf(way.tags.walkBike)! } : {}),
     });
   }
 
