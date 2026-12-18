@@ -58,6 +58,8 @@ export const GROUND_FIXES = [
   'kerbLevels',
   /** Lane fb-night-20261130: a measured deck's reach onto the banks tests the deck's own width for land, not the approach's (decks.ts deckReach `deckWidth`): the Javakade footbridge BRU1992 over the Lamonggracht ended short of the east quay (7c2b76a1). */
   'reachDeckWidth',
+  /** Lane ground-tears-20261218: a ground piece standing over its neighbour across a seam with no face between hangs a skirt down to it (seamTears.ts skirtSeams): the Vossiusstraat's tears along the Vondelpark (0497d907). */
+  'seamSkirts',
 ] as const;
 export type GroundFix = (typeof GROUND_FIXES)[number];
 export type GroundFixFlags = Partial<Record<GroundFix, boolean>>;

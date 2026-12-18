@@ -19,6 +19,8 @@ import { OPEN_GROUND_LAYER } from '../../src/canalRecall/ownGround/groundSurface
 import { layersAt } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { bridgeFeedbackRegressions } from './bridge-feedback-pins.ts';
 import { pointInRing } from '../../src/canalRecall/ownGround/decks.ts';
+import { seamTears } from '../../src/canalRecall/ownGround/seamTears.ts';
+import { SEAM_TEAR_SPOTS } from '../../src/canalRecall/ownGround/seamTearRegressions.ts';
 
 const HELP = `check-ground-spots — G1 pins on the G0 named ground places (issue #376)
 
@@ -168,7 +170,19 @@ async function main(): Promise<void> {
   // Bridge feedback pins (2026-11-13: Muntplein rails, Rijckerbrug/Machineslootbrug slabs, Lelylaan), here so they gate check:canal.
   await bridgeFeedbackRegressions(read, check);
   await feedbackPlaces(store);
+  await seamTearPlaces(store);
   console.log(failed ? `${failed} ground spot pin(s) failed` : 'ground spot pins passed');
   if (failed) process.exitCode = 1;
+}
+
+/** Seam tears (seamTears.ts, lane ground-tears-20261218): the slit area within each named place's radius under its ceiling. */
+async function seamTearPlaces(store: GroundStore): Promise<void> {
+  for (const s of SEAM_TEAR_SPOTS) {
+    const [x, y] = toLocal(s.lng, s.lat), key = store.cellAt(x, y);
+    const t = seamTears(buildCell(await store.cellInput(key, 0)).layers);
+    const m2 = t.list.reduce((a, e) => a + (Math.hypot(e.x - x, e.y - y) <= s.r ? e.m2 : 0), 0);
+    check(m2 <= s.maxM2, `${s.id} (${s.notes.join(', ')}): seam tears ${m2.toFixed(3)} m2 within ${s.r} m <= ${s.maxM2}`);
+    store.forgetCells(new Set(GroundStore.neighbours(key)));
+  }
 }
 await main();
