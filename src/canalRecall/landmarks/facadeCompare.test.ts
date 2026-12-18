@@ -124,3 +124,12 @@ test('null rows are bands the photo cannot show and are skipped (Oudemanhuispoor
   const short = {...f, rows: [3, 3, null]};
   assert.equal(compare(short, measureFacade(soup, short))[0].pass, false);
 });
+
+test('an open retail bay\'s voidLining back counts as the shopfront opening (kinkerstraat-89 Albert Heijn, live retail 2026-12-17)', () => {
+  const soup = wall(12, 10, [{x: 1, y: 0.2, w: 10, h: 2.9}, ...grid([1, 4, 7, 10 - 0.2], [4, 7])]);
+  const lined = {...soup, materials: [soup.materials[0], soup.materials[1], {name: 'voidLining', rgb: [74, 82, 93] as [number, number, number]}],
+    triMaterial: (soup.triMaterial as number[]).map((m, t) => m === 1 && t < 4 ? 2 : m)};
+  assert.deepEqual(measureFacade(lined, {name: 'n', bearing: 0}).rows, [1, 4, 4]);
+  // only where glass counts: a facade that counts other materials does not read the lining
+  assert.deepEqual(measureFacade(lined, {name: 'n', bearing: 0, openings: ['dark']}).rows, []);
+});

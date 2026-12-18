@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import {stoop, stoopFront} from './canal-front-kit';
@@ -89,7 +89,9 @@ export function buildKortePrinsengracht97101(_w: number, _d: number, b: Building
         s: [0, 5.59],
         bands: [[99, C.k97]],
         wins: [
-          {s: 2.55, w: 3.9, y: [0.7, 5.8], o: {...SASH(5, 1), bars: [3.0], depth: 0.2}},
+          // the greengrocer's window: an open retail bay under its transom lights (live retail, 2D sweep 2026-12-18)
+          retailBay(2.55, 3.9, [0.7, 2.95]),
+          {s: 2.55, w: 3.9, y: [3.05, 5.8], o: {...SASH(5, 1), depth: 0.2}},
           {s: 4.95, w: 0.75, y: [0.2, 5.6], o: DOOR(C.dark, 4.2)},
           ...cells([1.56, 3.2, 4.83], 1.09, [[7.18, 9.13], [9.64, 11.6], [12.18, 13.55]].map(y => y97(y as [number, number])), SASH(2, 2)),
         ],

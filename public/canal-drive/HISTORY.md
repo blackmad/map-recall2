@@ -1,5 +1,274 @@
 # Canal Recall — what is built
 
+## The skipper's helm in boat first person (2026-12-18)
+
+- David: "when in canalboat FPS mode, can we get a bit of the view this guy driving the boat would have? a bit of the
+  steering console, a bit of the boat tip?" (reference: an Eco Boats self-drive sloop, white interior, cream gunwale,
+  dark green hull, pedestal console with a black wheel).
+- `engine/boatHud.ts`: the boat as flat arrays (558 triangles: hull 294, wheel 264), drawn by the bike's layer
+  (`bikeHudLayer.ts`, `kind: 'boat'`) after the world over a cleared depth: 2 draw calls, no textures. Unlike the bike
+  it is at true size round the eye (no lift/push): the bow is 4.9 m ahead and already in frame, so a lens change or a
+  look down shows more or less of the boat as from a real helm. Only the console sits a little forward and up of a real
+  one so the wheel's top shows. The wheel turns 3x the bars' eased steer; no lean, no bob.
+- Shown when `setPlayerBoat` is visible (boat mode and the canal-boat ferry) and first person is on; `?boatHud=0` /
+  `window.__canalRecallBoatHud = false` turn it off. Checks: `boatHud.test.ts` (bow and wheel on screen at desktop and
+  portrait aspects, triangle cap), `tests/e2e/boat-hud.spec.ts` (drawn in boat FPS, 2 calls, wheel follows steer,
+  gone in chase, off flag; `BOAT_HUD_FRAMES=1` writes frames).
+- On a phone the wheel sits under the touch steering buttons; the bow and gunwales still read. Not done: no flag,
+  no seats or passengers, no hull roll on turns.
+## Delivery: the address stays on screen, warmer or colder, and a saved Free Ride (2026-12-18)
+
+David's first play of `?delivery=1`: "delivery mode needs to show the destination, I've already forgotten", "maybe a
+hot/cold viz to know if I'm going the right way?", and a ride whose tag said FREE RIDE with every help step spent.
+- **Address card**: the help strip (overlay/DeliveryHelp.tsx) leads with "Deliver to" and the address on an enamel
+  plate for the whole ride.
+- **Warmer / colder** (`delivery.ts nextTrend`): every 30 m ridden, the straight-line distance to the door against
+  the last reading; more than 6 m closer is warmer, further is colder, else "No closer". By ride distance, not time,
+  so waiting at a light keeps the last word. A pill, never an arrow.
+- **Saved Free Ride**: `_applyPrefsToRuntime` copied `routePattern: 'free'` into the order's launch, so
+  `_syncFreeRide` dropped the route and door. During a round a saved 'free' runs as 'surprise'. Pinned in
+  tests/e2e/delivery-round.spec.ts (it opens `?ride=free` first).
+
+## No flat storefronts, round 2: raised sills, 24 more models, PC Hooftstraat (2026-12-18)
+
+- **Raised-sill bays**: two causes. `retailFront.frontTris` clamped short storeys but its door head assumed the full
+  storey, so with a raised sill the glass head landed above the board; a bay with sill >= 0.75 m (`RAISED_BAY_SILL_M`)
+  now draws from the void floor with `sillM` and no door. And live fronts were lifted by their own footprint's ground
+  while the landmark stands on `pointBase(anchor)`; retail-bays.json now records model anchors and `ownWorldView` lifts
+  tagged bay features by them. Oude Hoogstraat 6 and Baarsjesweg 310-312 reopened. Bays under 1.2 m wide drew nothing
+  (17 holes); `BAY_MIN_SPAN_M` 0.5.
+- **Painted colour**: `paintedShopColour()` carries the painted awning's business colour to the new board/awning.
+  **Spec glass tint** (`SPEC_GLASS_TINT`), faint on purpose.
+- **24 more dead-glass models** open bays on their exact live tenant (55 bays): Vomar Kinkerstraat 32, Headshop
+  Kloveniersburgwal 39-45, AH Stadhouderskade, America Today Sarphati Plaza, ... `scripts/retail-bays/survey.ts`
+  attributes each ground opening to its pand and tenant (`RETAIL_BAY_SURVEY`; off = byte-identical).
+- **PC Hooftstraat bespoke fronts**: 17 brand displays whose brand has left became live retail slots
+  (`scripts/block-face/bespoke-slot-migrate.ts`, `blockFace/bespokeSlot.ts`). Same-brand aliases keep their logo
+  (Bvlgari, Zegna, Boss, Massimo Dutti, Van Cleef): the live sign would draw the extract's spelling ("MASSIMU DUTTI").
+  A 3D "room" behind the other dressed displays (lane/2d-i) was rejected on frames: plain pastel boxes read emptier
+  than the parallax dress (Louis Vuitton, the Nieuwendijk bank arch).
+
+## No flat storefronts: painted cells, spec rooms, 27 more models (2026-12-18)
+
+David asked (2026-12-17) to get rid of every 2D storefront look. A sweep found ~1,900 flat fronts in 10 kinds
+(inventory in project files `retail-bays/2d-storefront-inventory.md`). This round:
+- **Painted cells** (`src/canalRecall/paintedShops.ts`, `?paintedShops=0`): a pand with a painted shop kind and no template
+  row gets a template (groundShop/shopWindow -> famGoods, cafe -> eatery, bar -> brownBar, deli, bike, florist), placed at
+  its OSM point or footprint centre; boards stay blank (no invented names). 455 -> 58 painted (17 chain second pands kept
+  on purpose, 41 with no tile footprint); hotels and red-light rows left out on purpose.
+- **Spec rooms** (`src/canalRecall/specRooms.ts`, `?specRooms=0`): storefront specs no longer draw an opaque glass box; the
+  pand wall behind each pane is cut and filled like a template shop cell. 266 of 291 specs, 664 panes; whole-facade,
+  shuttered, no-window and 12 off-footprint specs (`SPEC_ROOMS_SKIP`, recomputed by a test) keep glass.
+- **Seven baked faces** (both Haarlemmerdijk rows, Rokin 22-28, Wou 12-22-r1, Vijzel 83-103 and 39-59, Hooft 80-112) compile
+  their retail slot after `retailVoidFit` and the whole-triangle cut; Evertsen 94-142 still bakes.
+- **20 dead-glass custom models** opened into bays (144 bays on 86 pands), with `declareRetailBay()`, `pands`/`pandNative`
+  in sidecars and a `joinBayParts` fix for shared front tags. Published: 146 models / 971 bays. Bays with a floor
+  >= 0.87 m above the pavement render badly, so those stay glass for now. Monumental shopfronts were skipped.
+
+## Live retail in custom buildings: the citywide flip (2026-12-17)
+
+Plan https://claude.ai/artifact/UPa46Kwy2gZSnFyjmo81Go; David approved the pilot frames and the flip.
+- Custom models (block-face chunks, hand-built Kinkerstraat blocks) used to bake each shop: pui, fascia and a stick-font
+  sign, frozen at the photo date. A shop now becomes an open retail bay: piers and lintel kept, a lined void 4 m deep
+  (`retailSlot` in block-face intents, `retailBay()`/`faceRetailBay()` in the hand-block kit), and a sidecar
+  `retail-bays.json`. The live retailFront fills each bay at runtime (src/canalRecall/retailBays/, `<id>:bay` range,
+  drawn only while the model hides the pand), one front per business from shop-templates units, chain storefronts
+  included. On by default; `?retailBays=0` off.
+- Safeguard: scripts/retail-bays/allow.json is the only way in; protected names (churches, museums, hotels, stations,
+  civic buildings, monuments) are refused even when listed; exact tenant or nothing (the 8 m nearest-shop fallback in
+  matchLiveTenants is gone).
+- Scale: 93 block faces (426 bays on the 90 reinstalled faces plus the 3 pilots), 25 Kinkerstraat blocks (329 bays, 191 of
+  192 live shops) and Kinkerstraat 89: 119 models, 773 bays. 16 faces stay baked where the slot compile got worse
+  (TODO), 167 bespoke fronts on purpose.
+- Kinkerstraat 89's Albert Heijn moved from aperture mode (a parallax picture behind the model's glass, one room per
+  pane) to one open bay, so the AH chain storefront draws there. Aperture mode still exists for models that must keep their
+  glass; a tenant's neighbouring panes now share one room (tenantRuns) and a chain gets its board.
+- A bay front meets both ends of its bay (`meet: 'both'`): retailFrontOn kept 0.3 m off each end and skipped walls under
+  2.5 m, which lost TOVERSCHAAR at Ceintuurbaan 99.
+- Frames: `HOUSE_FRAMES_SETTLE_MS` raises house:frames' 60 s settle cap; in the cloud, Kinkerstraat shot before meshing.
+## Nessy rebuilt; iconic houseboat cabins kept inside the hull (2026-12-17)
+
+- David: "antigravity's modeling of Nessy was AWFUL" and "Najade and Doris both have rectangles cutting through the
+  hull". Nessy (`scripts/landmarks/nessy-builder.ts`) is now one 150 x 44 lofted Corten shell (hump ~3.8 m, pinched
+  waist, east lobe, glazed west hood, quay-side door seams, two portholes, two brushed panels, elliptical skylight) read
+  from 2023 and 2025 Amstelveld panoramas; the invented ribs, window boxes and roof clutter are gone. 4,300 → 16,110 tris.
+  Copper override browned to #84502f to match the photos. The canal side has no panorama after 2021 and is plain shell.
+  Open question: the skylight triangulates ~6 m ENE of OSM w268452907's centre; that way may be the neighbouring boat.
+- The rectangles: `buildIconicHouseboat` placed a straight cabin box on a hull that narrows to the bow, so the cabin's
+  front corners stood 0.15 m (Najade), 0.24 m (Doris) and 0.47 m (Angeline) past the bulwark. `fitCabinInsideHull`
+  shortens the cabin from the overhanging end (18 cm clearance, stops aft of the windlass); boats that already fit are
+  unchanged (tested in `iconic-houseboats-builder.test.ts`). Same pattern, not fixed: Mondrian (~0.14 m), and the kit's
+  straight anchor boxes on curved bows (`addBowWindlassAndAnchors`). Later the same day, after David asked about the
+  Mondrian bow: `buildMondrianHouseboat` now runs the same fit; and on boats with both a solar array and skylights
+  (Najade, Bonte Zwaan) the skylights sat on the panels, so `skylightStations` moves them clear of the array or drops them.
+
+## Low-poly Antigravity landmarks upgraded: 12 rebuilt, 14 facade-passed (2026-12-17)
+
+- Why: the 65 bespoke models Antigravity added on 13-14 December (commits with no Claude trailer, an inference) had a
+  median of 5.8k triangles and 1.1 per m2 of bounding-box wall against 16.3k and 3.4 for the Claude lanes of 7-12
+  December: one modelled front and a bare box behind, flat glass quads on the wall plane, or massing only. Plan (Fable):
+  https://claude.ai/artifact/KwNRpe9YBS65MNguHwFehm. Five Opus lanes (libraries A/B, halls and Houthavens, historic
+  fronts, modern complexes) worked from rectified panoramas wall by wall; every opening is now cut into its wall with a
+  reveal (block-massing-kit `cutWall` / holedWall, archOpeningWall, street-front-kit).
+- Triangles before → after: houtveemloods 2,032 → 21,274; oba-molenwijk 492 → 2,192; oba-banne 840 → 3,324;
+  spinoza-lyceum 1,711 → 5,967; apollohal 2,384 → 10,638; oba-buitenveldert 1,802 → 7,674;
+  netherlands-media-art-institute 1,380 → 2,836; oba-reigersbos 2,500 → 12,867; moermanskkade-241 3,068 → 6,863;
+  oba-ganzenhoef 3,956 → 22,608; spinoza20first 4,124 → 22,378; onze-lieve-vrouwekerk 3,540 → 14,863;
+  museum-geelvinck-hinlopen 2,537 → 3,384; museum-of-bags-and-purses 3,072 → 5,320; antoni-van-leeuwenhoek
+  11,596 → 39,015; danzigerkade-165 9,372 → 10,345; stadsloket-nieuw-west 9,400 → 18,902; oba-bijlmerplein
+  7,664 → 33,136; hva-wibauthuis 11,416 → 30,268; oba-waterlandplein 8,356 → 35,794 (its 65 m tower was missing;
+  catalogue height 48 → 65.4 m); stadsbank-van-lening 5,828 → 7,299; astoria 9,785 → 10,040; huis-met-de-kabouters
+  4,848 → 8,502; moermanskkade-241b 4,728 → 7,682; koivistokade-24 6,640 → 17,794; oba-postjesweg 5,004 → 19,184.
+  All pass audit:glb, check-glb-openings, the inventory gate and compare:facades; all under 40k triangles and 500 KB.
+- Party walls declared with evidence (`<id>-spec.json` partyWallBearings, BAG neighbour ids): onze-lieve-vrouwekerk,
+  netherlands-media-art-institute, museum-geelvinck-hinlopen, museum-of-bags-and-purses, huis-met-de-kabouters,
+  stadsbank-van-lening, astoria, oba-banne (the mall), spinoza-lyceum (the older school). Walls with no panorama are
+  modelled from the visible walls' system and labelled inferred in each inventory.
+- Found on the way: **Huis met de Kabouters had its whole front on the garden (333°) side**; the 2025 panorama and the
+  BAG ring's three 1.22 m bays put the erkers, gables and arched doors on the 153° street side, where it now stands.
+  museum-of-bags-and-purses' "carved-out void" was the whole BAG ring extruded to the cornice; it is now main house,
+  6.15 m garden wing and garden room per 3DBAG. moermanskkade-241 and -241b are not duplicates (different panden,
+  0 m² overlap). Houtveemloods has two roller doors on its photographed front, not four.
+- Kit: block-massing-kit gains ring tidying for 3DBAG roof parts (`cleanRing`, `simplifyRing`, `straightenRing`,
+  `mergeShortEdges`), a closed `solidBar`, `roofLevelBlocks` (one block per 3DBAG roof level, `shave`/`shaveSpikes`)
+  and `FaceDesign.skip`; `roof-level-facades.ts` shares the roof-level facade helpers (AVL, Stadsloket, Wibauthuis).
+  Tested in block-massing-kit.test.ts; existing GLBs byte-identical.
+- Catalogue: OSM ways fully inside the new AVL, Ganzenhoef and Bijlmerplein models suppressed (check:osm-under-models
+  7 → 4 models, the four left pre-date this work).
+- LODs: twelve of the new models get per-id lod2 caps of 450-500 and four skip the silhouette guard's uncapped re-bake;
+  AVL floors at 1,820 triangles (37 KB) under the cap bound. The lod2 set average budget moves 14 → 14.1 KB.
+- Gate (audit:glb): flat-facade now warns under 1.5 tris/m2 (0.5 caught 1 of the 26), and a GLB first committed from
+  2026-12-18 fails on an undeclared blank wall over 100 m2 (blank walls failed only from 600 m2). Older models warn.
+- What the kit still cannot say (reported by the lanes): curved or wavy walls, slabs and roof edges; non-rectangular
+  openings in holedWall (pointed-arch doors, segmental heads, round vents, glazed tracery bays); lowercase and diagonal
+  lettering in `blockLetters`; glazing that wraps faceted curved corners (blocked by the opening-outside check); a deep
+  open canopy without a see-through declaration.
+## CI: frame counts and street hashes report, they no longer block (2026-12-18)
+
+- David: "do we think the checks are actually worth it?" The desktop frame-count gate had been red since 8 Dec and the
+  street-appearance input-hash assertion went red after almost every building merge (17 re-records, every cohort
+  byte-identical), so neither blocked anything and both hid real reds. Frame counts now run three desktop poses
+  (westerkerk, belt-36s, aerial-nieuwmarkt-user) on pushes and PRs and the full 13 poses, iPhone included, nightly;
+  the gate is report-only. The street audit warns on input-hash drift and still fails when a cohort stops reproducing.
+- PR 433's branch had committed a self-referencing `node_modules` symlink from its worktree; dropped in the merge.
+
+## Houseboat generator G3-G8: shared kit, near tier, hold roofs, quays, storeys (2026-12-18)
+
+- G3: the pure geometry of `scripts/landmarks/houseboat-kit.ts` moved to `src/canalRecall/houseboatKit.ts` (bespoke
+  GLBs byte-identical against a fresh build); generator parts in `houseboatParts.ts`. A near tier copies the near-room
+  mechanism (`houseboatTiers.ts`): z18 `boats:near:` chunks within 60 m (kept to 90 m), far chunks hide those boats.
+  Far tier +0.14 % triangles (533,954 for 2,864 boats; check fails above +1 %); near tier median 589, max 1,511 per
+  boat. `?houseboatParts=0` gives the pre-G3 mesh byte for byte; `?nearBoats=0` drops the near tier.
+- G4: woonschip cabin is the hold roof (0.95 m walls, cambered, portholes, hatches); near tier lofts the hull (raked
+  stem, strake, rudder, bollards, windlass). Open barges in the MUSEUMHAVEN box get a sailing-barge rig by location.
+- G5: `houseboatQuay.ts` reads each berth ahead of time from the own ground (`scripts/houseboat-kinds/quays.ts
+  --publish` writes `quay` into houseboats.json, +0.4 MB): 2,348 alongside, 196 end-on, 194 rafted, 77 open, 49 on
+  land. Near tier draws gangway (gap <= 4 m), two lines and fenders (<= 116 triangles). The quay side sets G6's water
+  side and an end-on ship's bow (stern to the jetty). Quay tops are relative to the own ground's water level.
+- G6: openings planned per wall (sliding door and picture windows to the water, a blank utility stretch to the quay).
+- G7: storeys from AHN4 `dsm_05m` (PDOK WCS, tiles cached in `.cache/bag-gaps-ahn/`), `levelsFrom: 'ahn'`; 1,738 boats
+  gain levels, 205 two storeys; 0 wrong calls on the 108 OSM-tagged boats (13 left unanswered). Bands 1.8-4.0 / 5.0-7.2
+  / 8.0-10.5 m above NAP -0.40, and a second storey must cover 35 % of the outline.
+- G8: solar and sedum drawn from the photo's roof class; terraces, dinghies and bikes are near tier only, by hash.
+- Receipts gained waterSide, rig, roofCover, deckLife, levels, quay. In-game check (Prinsengracht by the
+  Noordermarkt): trees on this pose load after the settle signal in headless runs; that is timing, not this change.
+## Teach then test and a second chance (2026-12-17)
+
+- Design rethink classic changes 1 and 3 (https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz).
+- **Teach then test** (`recallRuntime._teachesFirstMeeting`, behind `?teach=1`): a street the rider has never met
+  anywhere in the city (`recallStore.hasMet`: no shown, passed, asked or answered record) is named instead of asked:
+  its enamel sign goes up on the plaque and the meeting is filed as exposure, so it is asked from a later meeting on.
+  Off by default for now; see TODO.
+- **A second chance** (`game/secondChance.ts`, on by default): after a miss on a street question the planned route
+  ahead is read street by street; if it leaves the street for 40 m and meets it again for 16 m, the feedback adds
+  "You will meet it again before {destination}", and at that second meeting the name is hidden again and asked
+  whatever the question budget. A new route drops the promise.
+
+## Delivery round v0, behind ?delivery=1 (2026-12-17)
+
+- The design rethink's game (https://claude.ai/artifact/7jH8kNA7XKMTeGqZSQhrzz, "Delivery round in detail"); David
+  chose it with no clock (2026-12-17). Off by default: `?delivery=1` starts a round, `&deliverySeed=N` deals a fixed
+  ticket. Rules are `game/delivery.ts` (typed, 8 tests); the ride wiring is `game/deliveryRuntime.ts`, installed on the
+  presentation runtime like the chained run.
+- **Ticket**: an oliebollen stand on one of eight squares (the one nearest the last door for Another round) and four
+  orders 250 m to 1.1 km away, at least 150 m apart, no street twice: one due for review, two half known, one new
+  street at a corner whose cross street the rider knows. A fresh profile, which knows no corner, gets new streets.
+  A met street is written with its corner ("Keizersgracht, corner Runstraat"); a never-met one with its buurt and
+  ridden at Apprentice (the needle shows). The ticket is the overlay's arrival card with the orders as its buttons,
+  the nearest in copper; 1 to 4 and Enter pick on a keyboard.
+- **Corners** come from a new extract, `delivery-corners.json` (59 kB, 1,616 corners of 812 streets within 1.3 km of
+  a stand), built by `scripts/delivery/build-delivery-corners.ts` from shared OSM nodes in streets-routing.json.
+- **Riding an order**: no questions (`_askBudgetPerMinute` is 0), every street named on the plaque, no fly-over
+  intro, no route line, no needle beyond Apprentice, the door and its pin hidden beyond 40 m, and blue enamel signs on
+  posts at the corners within 70 m (the cross street; both names where the rider is on neither). The destination
+  readout shows the bag ("BAG HOT") where the distance was.
+- **Warmth, not a clock**: hot up to 1.3x the shortest way from where the order started, warm up to 2x, cold beyond.
+  **Help** (button under the readout, or H): Which buurt? (free), Ask the way (a passer-by gives the next two turns
+  in words, from the planned route; one warmth step), Show me (the route line; arrives cold).
+- **Grades**: hot is a clean recall, warm or asked is a hard recall (new `helpedRecall` on RoundResult rates "hard";
+  `recallStore.record(..., { helped })`), cold, shown or a first meeting is exposure; the cross street is exposed.
+- **Cards**: each door shows the street on the plaque, how it was found, its inked leg, and the orders left as
+  "Next:" buttons; the fourth shows the round (hot count, the signs earned, the round's ink, detour) and Another
+  round. End round goes back to route setup. The chained run is off during a round.
+- Checks: `tests/e2e/delivery-round.spec.ts` (desktop and iPhone: ticket, help steps in order, four doors, round
+  card, End round); Storybook "Canal Drive/Arrival card" holds the ride card, ticket, delivered, round done and the
+  help strip, desktop and phone.
+## Door reveal, shadow depth 0.85 and roof depth, all on (2026-12-17)
+
+- David liked the window recess ("windows are much better, wonder where else"); the plan "Cheap depth and shadow:
+  where to paint next" ranked roofs, doors, ground shadows. David 2026-12-17: a darker shaded side is fine if the
+  sunlit side stays as bright; the door reveal goes on by default once its pair reads.
+- **Door reveal, `?doorRecess` (look/doorRecess.ts), on.** Painted in `bayTextures.ts` like the window recess: shaded
+  head and far jamb outside the frame, the head's shadow down the top 12 % of the leaf, a near-jamb line, a stone
+  step with a lit edge and drop shadow (`doorAt`, `quietDoorAt`, `portiekPair`, the canal ground door's jamb and
+  step). Through `p.shade`, so the tint mask is unchanged; no triangles; off hashes 401 cells identical to before. A
+  test keeps every changed pixel within `DOOR_REVEAL_PX` 8 of the case, under `DOOR_CLEAR_PX` 35. Stored atlases
+  painted off are keyed `~doorRecess0`. It reaches generic painted doors only (far side of the street, ride
+  distance); near doors at the four frame poses are geometry, and the phone shows no change.
+- **Roof depth, `?roofDepth` (look/roofDepth.ts), on** (David, asked whether to turn it on: "up to you!"; turned on
+  the same evening; `?roofDepth=0` turns it off). Each pitched slope vertex carries its height on its own
+  plane in accent.a (0 eaves to 250 ridge; 255 before), so no triangles; the fragment gets slope length from screen
+  derivatives, giving widths in metres: gutter 0.3 m ×0.70, ridge cap 0.15 m ×1.15 (×1.20 read as a seam), slope gain
+  ×0.94 → ×1.07. Lines full to 110 m, gone by 190 m (far roof tier), anti-aliased and dropped under 1–2 px as
+  `thinFade` does; the gain fades 190–300 m so the baked shells (no accent.a) do not step. Detail chunks are meshed
+  in the browser from world-v1 cells, so no world recompile is needed. Contact shade skips coded roof vertices.
+  Flat roofs left out: an inset rim is +5.2 % / +4.6 % triangles on tiles 33653/21540 and 33657/21542. A first
+  injection placed the function before `vFacDist` was declared and the program failed silently (buildings vanished);
+  the test now pins the declaration order. Pairs are same-page A/B (`__canalRecallRoofDepthMix`) because the
+  clearance pitch eases for seconds and separate loads drift up to 2.6°.
+- **Shadow depth, `?shadowDepth=0.7` (rendererShared/shadowDepth.ts), absent = today.** Sets how much of the sun a
+  cast shadow removes; sun, sky fill and exposure untouched, so every sunlit pixel is byte for byte as before. The
+  shared frame copies `rig.options.shadowIntensity` into the sun each frame, which is why writing
+  `sun.shadow.intensity` live never showed; the spec changes depth in-page. Shot at tier high in headless
+  SwiftShader (engine reported shadowsOn, 2048² map) at Eerste Helmersstraat, the square 190 m on, Bloemgracht and
+  Pieter Calandlaan, chase/close/fps. First-person means against default: lightHier sunlit −3.3 (walls −5.6, 49 %
+  of sunlit pixels move), 0.7 sunlit −0.00 / shadow −5.1, 0.85 sunlit −0.01 / shadow −9.1. Sky fill outweighs the sun
+  on level ground (3.03 vs 1.49), so even 1.0 only takes a shadow to sky light.
+- **Shadow depth 0.85 is the default** (David picked it from the sheet, same day): `SHADOW_FILL` 0.5 → 0.15.
+  `?shadowDepth=0.5` draws the old fill. LOOK.md's "brick `#9a5240` in cast shadow ≥ 70" floor is now pinned at the
+  0.5 fill in `building-look.spec.ts`; at the default the brick sits between sky-only and the 0.5 fill. Walls facing
+  away from the sun are untouched (no direct sun to remove).
+## Food Center gate: the coloured triangles on the half-dome (2026-12-18)
+
+- David sent the photo of the gate: the white half-disc carries a ring of seven coloured triangles (green at the feet, orange and
+  pale blue over the top, the middle pair pointing down) above FOOD CENTER AMSTERDAM. Drawn as plain flat triangles placed by
+  eye in `food-center-gate-builder.ts` (`TRIANGLES`), palette names green/red/copper in the spec and material-slot tags.
+
+## Soundgarden: the corner house (2026-12-18)
+
+- David's photos showed the bar on the corner house, Marnixstraat 166 (pand 0363100012168432): BAG files the bar's
+  verblijfsobject (164-H/166-H) under pand ...436 only, so PR 415 modelled the plain house next door. The model now covers
+  both panden; the corner carries the green SOUND GARDEN blade sign (still there in panorama recording_2025-07-03_08-35-58_00362,
+  which faces the south wall; the old front-facing panorama could not see it), the whitewashed muralled ground floor, the
+  porthole, Budels and Weihenstephan signs (plain panels) and the blank anchored south wall. The brown door and the
+  Weihenstephan sign are gone today; drawn from the photos.
+
+## What's New: older changes are pageable (2026-12-18)
+
+David asked to see older What's New entries. `whats-new.html` sliced the hand-written notes to the newest 12 and
+dropped the rest (664 notes at the time). The list now pages 12 at a time behind a "Show older changes (N more)"
+button under the list, reusing the feed's `.more` style; `tests/e2e/whats-new.spec.ts` pages to the oldest note on
+desktop and iPhone.
 ## Far rows round 2: sharp rows (2026-12-17)
 
 - David on the round-1 picture: "why is it quite so blurry ... it's not that far away". Round 1 read every far-rows tap
@@ -125,6 +394,14 @@ retail fit could not reach it: the kit gained clear panels with an interior, gla
   IJburg tram (3.15 → 0.47). Frames of all 17 moved decks in the ground-rail-ends worktree, desktop and phone.
 - Oosterdok swing bridges: no step on the default drawing (0.00 at 0.1 m along every way); left to the canal-bridge
   code and kept out of the register.
+## Frame budget overrun traced; the counts log names who holds the GPU MB (2026-12-18)
+
+- The desktop gate has been red since 8 Dec, not 17 Dec. The 17 Dec "dip" was `signature-landmarks.bundle.js` holding
+  merge-conflict markers from 14 Dec 18:04 to 17 Dec 13:12 (no landmark drew); d05da7443 rebuilt it. The rise is crisp
+  letters (~49 MB), houseboats (~17 MB), retail/landmark wiring and smaller steps; write-up and options in
+  `docs/perf/frame-budget-overrun-20261218.md`. No ceiling changed.
+- `frame-counts.spec.ts` writes `residentByOwner` and `gpuDecodedMB` per pose and prints the top owners in the job log,
+  which a cloud session can read when it cannot download artifacts.
 
 ## Registered decks round 3 and the 5 km records ring (2026-12-18)
 
@@ -134,6 +411,23 @@ retail fit could not reach it: the kit gained clear panels with an interior, gla
   21 records. Four hand records hold their streetsUnder levels (`game.levelsHeld`) until David decides on level steps.
 - Records: every census row within 5 km of the Dam decided; the 8 km ring drafted. Review stamps carry the lane, not a
   model name.
+## Pull requests reuse main's gate results (2026-12-17)
+
+- David asked why CI did not use the gate's result cache. Main still runs every unit (`--no-cache`, traced, greens
+  stored) and saves `.cache/gate/results` per part; a pull request restores main's newest store and runs
+  `--cache=on`, so a unit whose recorded inputs are unchanged is skipped. A tracer miss can only pass a PR; main's full
+  run catches it on the merge commit. GITHUB_SHA joined the env noise: Actions sets it per commit, no gate unit reads
+  it, and it alone kept every CI cache id different.
+## Frame counts on PRs only when rendering inputs change (2026-12-17)
+
+- Every PR push queued 31 frame-count jobs and starved Canal CI of runners (main's run waited hours). Pull requests now
+  run the workflow only when src/, public/, the perf harness, bundle scripts, dependencies or the workflow change; tests,
+  docs and whats-new-notes.json alone skip it. Main still runs the full matrix on every push. main has no required checks,
+  so a skipped workflow blocks nothing.
+- Frame counts always cancel a superseded run (main too: only the newest commit's counts matter), and a new
+  cancel-closed-pr-runs workflow cancels a PR branch's queued and running runs when the PR closes or merges.
+- iPhone frame counts only report (their gate is continue-on-error), so pushes and PRs count desktop alone; the full
+  matrix runs nightly (03:17 UTC) and on a manual dispatch. 26 count jobs per push became 13.
 
 ## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
 

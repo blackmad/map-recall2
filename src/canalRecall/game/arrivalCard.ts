@@ -11,7 +11,7 @@
  * testable without a canvas or a DOM.
  */
 
-export type ArrivalActionId = 'again' | 'route' | 'copy' | 'end';
+export type ArrivalActionId = 'again' | 'route' | 'copy' | 'end' | `delivery:${string}`;
 
 export interface ArrivalAction {
   id: ArrivalActionId;
@@ -61,6 +61,8 @@ export interface ArrivalCardModel {
   };
   /** Shown above the actions when a passport stamp was earned this ride. */
   stamp: { name: string; more: number } | null;
+  /** A delivery round's card (deliveryRuntime.ts): the orders are a list, and an empty reward row is left out. */
+  variant?: 'delivery';
 }
 
 /** The strip shows at most this many signs; the rest are counted. */

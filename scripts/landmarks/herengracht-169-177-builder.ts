@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {buildHandBlock, longBand, type Win} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import {stoop} from './canal-front-kit';
@@ -38,6 +38,8 @@ import source from './herengracht-169-177-footprints.json';
  *    three bays, the basement lights, the white frieze and the cornice kinked up over the middle;
  *  - Oude Leliestraat 11: red brick with stone bands, the shop, two bays under pedimented hoods, the bracketed cornice and
  *    the dormer.
+ * Shops: 169's three shop windows and Oude Leliestraat 11's are open retail bays (live retail, 2D sweep 2026-12-17); 169A's
+ * segmental-arched 1905 shop windows stay glazed (the arches are the front's architecture).
  * Roofs: houseShells from the 3DBAG ridges: saddles for the canal houses (171 and 175 across, behind neck and bell), flat-topped
  * mansards for 169, 169A and Oude Leliestraat 11.
  * Not drawn: the carving on the claws and crown of 171 and in the frieze of 173, the pilasters of 175 (not visible in the
@@ -97,7 +99,7 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
   const b169 = [1.7, 4.15];
   const f169 = front('w01-300', L169, [[3.9, C.white], [99, C.h169]], [
     {s: 0.9, w: 0.8, y: [0.2, 3.1], o: DOOR(2.5)},
-    {s: 3.05, w: 2.4, y: [0.5, 3.5], o: SHOP(3, [2.6])},
+    retailBay(3.05, 2.4, [0.5, 3.5]),
     ...cells(b169, 1.2, [pair(4.25, 6.6), pair(7.9, 9.9)], SASH(2, 3)),
   ], (t, F) => {
     puiFront(t, F, [[0.15, 0.3], [1.55, 0.3], [5.65, 0.3]], 3.6, C.white, 0.3);
@@ -108,8 +110,8 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
     faceWindow(t, F, 2.95, 11.75, 0.9, 1.0, 0.07, FD);
   });
   const f169s = front('w01-300', L169s, [[3.9, C.white], [99, C.h169]], [
-    {s: 2.65, w: 2.2, y: [0.4, 3.5], o: SHOP(2)},
-    {s: 5.65, w: 2.0, y: [0.4, 3.5], o: SHOP(2)},
+    retailBay(2.65, 2.2, [0.4, 3.5]),
+    retailBay(5.65, 2.0, [0.4, 3.5]),
     ...cells([4.0, 5.85], 1.2, [pair(4.25, 6.6), pair(7.9, 9.9)], SASH(2, 3), 0.15),
   ], (t, F) => {
     puiFront(t, F, [[0.15, 0.3], [1.3, 0.35], [4.15, 0.4], [7.1, 0.35]], 3.6, C.white, 0.3);
@@ -226,7 +228,7 @@ export function buildHerengracht169177(_w: number, _d: number, b: BuildingTools)
 
   // ---- Oude Leliestraat 11: brick and stone bands, the pedimented hoods, the dormer ------------------------------------------
   const wOL: Win[] = [
-    {s: 1.9, w: 3.3, y: [0.25, 3.7], o: SHOP(3, [2.7])},
+    retailBay(1.9, 3.3, [0.25, 3.7]),
     ...cells([1.35, 2.84], 0.98, [pair(4.5, 6.6), pair(8.0, 10.0)], SASH(2, 3)),
   ];
   const fOL11 = front('w01-300', LOL11, [[3.9, C.hard], [99, C.ol11]], wOL, (t, F) => {

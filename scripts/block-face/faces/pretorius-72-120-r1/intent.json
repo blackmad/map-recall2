@@ -32,13 +32,8 @@
      "bays": 4
     },
     "ground": {
-     "shopfront": {
-      "colour": "#3f3b38",
-      "fascia": true,
-      "name": "Alle dagen lekker",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#3f3b38",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -82,12 +77,8 @@
      "bays": 4
     },
     "ground": {
-     "shopfront": {
-      "colour": "#3e3632",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#3e3632",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"

@@ -46,6 +46,7 @@ export function rateRound(result: RoundResult): ReviewRating {
     && result.userCoordinates === undefined
     && result.pointsEarned === 0;
   if (skipped || result.isCorrect === false) return 'again';
+  if (result.helpedRecall) return 'hard';
   if (result.gameMode === 'guess_name') {
     if (result.timeSpentMs <= 5_000) return 'easy';
     return 'good';

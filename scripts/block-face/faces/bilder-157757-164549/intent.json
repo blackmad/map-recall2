@@ -43,11 +43,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "displayWindows": 1,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "black",
        "bays": [
         1,
         2
@@ -132,19 +129,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "black",
-       "fascia": true,
-       "name": "Daily Paper",
-       "sign": {
-        "text": "DAILY PAPER",
-        "textColour": "white",
-        "mount": "fascia",
-        "align": "centre",
-        "span": 0.7
-       },
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "black",
        "bays": [
         1,
         2

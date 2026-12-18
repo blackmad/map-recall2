@@ -42,17 +42,8 @@
       "windowHeights": [0.65, 0.70, 0.70, 0.70, 0.65],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#4e565c",
-       "entrance": "centre",
-       "displayWindows": 2,
-       "fascia": true,
-       "fasciaColour": "#4e565c",
-       "sign": {
-        "text": "URBAN OUTFITTERS",
-        "textColour": "#26282a",
-        "mount": "fascia"
-       }
+      "retailSlot": {
+       "paint": "#4e565c"
       }
      }
     ],
@@ -118,17 +109,9 @@
       "atticWindows": 1,
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#9c9484",
-       "bays": [1, 2],
-       "displayWindows": 2,
-       "fascia": true,
-       "fasciaColour": "#9c9484",
-       "sign": {
-        "text": "FULU MANDARIJN",
-        "textColour": "#2a241e",
-        "mount": "fascia"
-       }
+      "retailSlot": {
+       "paint": "#9c9484",
+       "bays": [1, 2]
       }
      }
     ],
@@ -189,17 +172,9 @@
       "windowSurround": "stone-lintel",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#3c464e",
-       "bays": [1, 2],
-       "displayWindows": 1,
-       "fascia": true,
-       "fasciaColour": "#3c464e",
-       "sign": {
-        "text": "XIN HAI",
-        "textColour": "#e8e4da",
-        "mount": "fascia"
-       }
+      "retailSlot": {
+       "paint": "#3c464e",
+       "bays": [1, 2]
       }
      }
     ],
@@ -260,17 +235,8 @@
       "atticWindows": 1,
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242422",
-       "entrance": "none",
-       "displayWindows": 1,
-       "fascia": true,
-       "fasciaColour": "#242422",
-       "sign": {
-        "text": "THE ITALIAN BAKERIJ",
-        "textColour": "#e8e4da",
-        "mount": "fascia"
-       }
+      "retailSlot": {
+       "paint": "#242422"
       }
      }
     ],

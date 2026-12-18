@@ -37,19 +37,8 @@
      "cornice": "bracketed"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#1f1f1f",
-      "fascia": true,
-      "name": "Imperial barbershop",
-      "sign": {
-       "text": "Imperial Barbershop",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#1f1f1f"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#1f1f1f",
       "evidence": "strip.jpg pand 1: black fascia \"IMPERIAL BARBERSHOP\"; OSM node 7329930371 shop=hairdresser"
      }
     }
@@ -100,14 +89,8 @@
      "cornice": "bracketed"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#9ccc8a",
-      "fascia": true,
-      "name": "Nails by Bianca",
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#9ccc8a",
+     "retailSlot": {
+      "paint": "#9ccc8a",
       "evidence": "strip.jpg pand 2: light green pui with a round pink \"AF\" logo, small lettering not legible; OSM node 7330001519 shop=beauty Nails by Bianca"
      }
     }
@@ -163,14 +146,8 @@
        "bays": 3
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2c2a26",
-        "fascia": true,
-        "name": "McDonald's",
-        "entrance": "right",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#e8c13a",
+       "retailSlot": {
+        "paint": "#2c2a26",
         "evidence": "strip.jpg pand 3 module 1: McDonald's front, yellow sign board, Christmas garland; OSM node 2809211166"
        }
       }
@@ -181,19 +158,8 @@
        "bays": 3
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2c2a26",
-        "fascia": true,
-        "name": "McDonald's",
-        "sign": {
-         "text": "McDonald's",
-         "textColour": "white",
-         "mount": "fascia",
-         "background": "#2c2a26"
-        },
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2c2a26",
         "evidence": "module 2: \"McDonald's\" lettered, golden M"
        }
       }
@@ -201,12 +167,8 @@
      {
       "share": 0.24,
       "ground": {
-       "shopfront": {
-        "colour": "#2c2a26",
-        "fascia": false,
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2c2a26",
         "evidence": "module 3: McDonald's entrance"
        }
       }
@@ -214,19 +176,8 @@
      {
       "share": 0.24,
       "ground": {
-       "shopfront": {
-        "colour": "#2a3a32",
-        "fascia": true,
-        "name": "Holland & Barrett",
-        "sign": {
-         "text": "Holland & Barrett",
-         "textColour": "white",
-         "mount": "fascia",
-         "background": "#2a3a32"
-        },
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2a3a32",
         "evidence": "module 4: dark green fascia \"Holland & Barrett\"; OSM node 4724996015 shop=health_food"
        }
       }
@@ -296,31 +247,20 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2a3a32",
-        "fascia": true,
-        "name": "Holland & Barrett",
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#2a3a32",
+       "retailSlot": {
+        "paint": "#2a3a32",
         "evidence": "strip.jpg pand 4: the Holland & Barrett front continues"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2a3a32",
-        "fascia": true,
-        "entrance": "none",
+       "retailSlot": {
+        "paint": "#2a3a32",
         "residentialDoor": {
          "side": "right",
          "colour": "#2a2826"
         },
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#2a3a32",
         "evidence": "strip.jpg pand 4 right module: green front, a dark house door"
        }
       }
@@ -370,23 +310,8 @@
      "bays": 3
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2826",
-      "fascia": true,
-      "name": "Best doner & snacks",
-      "sign": {
-       "text": "Best Doner",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#2a2826"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
-      "awning": {
-       "style": "fabric-straight",
-       "colour": "#2a3a32"
-      },
+     "retailSlot": {
+      "paint": "#2a2826",
       "evidence": "strip.jpg pand 5: dark fascia \"BEST DONER\", green awning; OSM node 2452226912 amenity=fast_food"
      }
     }
@@ -439,13 +364,8 @@
      "cornice": "simple"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#3a3a32",
-      "fascia": false,
-      "name": "Five Ways Coffee",
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#3a3a32",
       "evidence": "strip.jpg pand 6: a tall glazed cafe front; OSM node 9874435908 amenity=cafe Five Ways Coffee"
      }
     }

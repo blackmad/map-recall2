@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1885-segmental-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#3b3731",
-      "fascia": true,
-      "name": "Daniele Dentici",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#3b3731",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -74,13 +69,8 @@
    "type": {
     "type": "pijp-1885-segmental-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#2f2725",
-      "fascia": true,
-      "name": "Allrepair 7",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f2725",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"
@@ -121,12 +111,8 @@
    "type": {
     "type": "pijp-1885-segmental-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#2f2e32",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f2e32",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"

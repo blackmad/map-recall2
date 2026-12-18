@@ -5,11 +5,12 @@
   "generated": "2026-12-13",
   "signature": [
     "s-four-storey-central-glass-atrium",
-    "s-white-concrete-grid-dark-brick-tower"
+    "s-white-concrete-grid-dark-brick-tower",
+    "e-deep-loggia-frame"
   ],
   "budget": {
-    "target": 4800,
-    "notes": "Exact BAG footprint for OBA Postjesweg / New West (Postjesweg 340, 2019): pale precast concrete structural grid framing dark charcoal-brown brick infill with vertical slit windows, stepped 15.5 m north wing rising to a 40.2 m south tower, and iconic 4-storey central glass atrium over the 7-bay OBA retail ground floor."
+    "target": 19200,
+    "notes": "Rebuilt 2026-12-17 (lane lowpoly-libs-b) on the 3DBAG LoD2.2 roof parts as 3.2 m storey bands: 40 m Postjesweg block, wings at 36.4/30.0/23.6 m, north corners at 17.2 m round the courtyard deck; ~19.2k tris."
   },
   "walls": [
     {
@@ -17,10 +18,24 @@
       "facing": "W",
       "bearing": 270,
       "lengthM": 47.6,
-      "evidence": "photo",
+      "evidence": "inferred",
       "panoId": "TMX7316010203-000535_pano_0000_006204",
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "w-loggia-frame-inferred",
+          "kind": "other",
+          "description": "Concrete frame with deep loggias, as the east side (inferred)",
+          "where": "west side above the first floor",
+          "approxSizeM": [
+            47,
+            32
+          ],
+          "plan": "modelled",
+          "seenIn": "inferred from w02-90; frame members visible behind the scaffold in w01-270"
+        }
+      ],
+      "note": "The only panorama (2018-01-08) shows the building under scaffolding. Inferred: the east side's open concrete frame with deep loggias above the first floor (the frame is visible behind the scaffold), glazed ground floor between piers."
     },
     {
       "tag": "w02-90",
@@ -30,7 +45,33 @@
       "evidence": "photo",
       "panoId": "TMX7316010203-002083_pano_0000_002891",
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "e-deep-loggia-frame",
+          "kind": "other",
+          "description": "Open white concrete frame, every cell a deep loggia with a glass balustrade, brick back walls; a deep transfer beam over the first floor; tall glazed ground floor between concrete piers",
+          "where": "east side",
+          "approxSizeM": [
+            47,
+            36
+          ],
+          "plan": "simplified",
+          "seenIn": "w02-90",
+          "how": "loggias are 1.8 m recesses in the concrete wall with brick backs and a frame rail at 1 m; the glass balustrade is a rail, the loggia doors are not drawn"
+        },
+        {
+          "id": "e-ground-floor",
+          "kind": "window-shape",
+          "description": "Tall shop/office glazing with transoms between concrete piers",
+          "where": "ground floor east",
+          "approxSizeM": [
+            47,
+            4
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-90; retail bay, handled by the live-retail plan"
+        }
+      ]
     },
     {
       "tag": "w03-180",
@@ -44,9 +85,12 @@
         {
           "id": "s-four-storey-central-glass-atrium",
           "kind": "window-shape",
-          "description": "Monumental four-storey full-glass central atrium window spanning the middle bays of the Postjesweg south front above the glazed OBA & New West retail ground floor",
+          "description": "Four-storey glass atrium in the middle of the Postjesweg front, curtain wall with mullions and transoms at each floor",
           "where": "S main Postjesweg facade (w03-180)",
-          "approxSizeM": [16.5, 14.5],
+          "approxSizeM": [
+            17.8,
+            12.8
+          ],
           "plan": "modelled",
           "seenIn": "w03-180",
           "crop": "w03-180.jpg"
@@ -54,12 +98,40 @@
         {
           "id": "s-white-concrete-grid-dark-brick-tower",
           "kind": "other",
-          "description": "Pale precast concrete structural exoskeleton grid over dark charcoal-brown brick infill panels with regular tall vertical window slits rising to 40 m",
+          "description": "White concrete frame (beams 0.32 m proud, piers 0.22 m) over dark brick infill, 15 cells of ~2.95 m, a narrow window in every other cell, to 40 m",
           "where": "S tower and flanking bays (w03-180)",
-          "approxSizeM": [44, 40],
+          "approxSizeM": [
+            44,
+            40
+          ],
           "plan": "modelled",
           "seenIn": "w03-180",
           "crop": "w03-180.jpg"
+        },
+        {
+          "id": "s-signs",
+          "kind": "lettering",
+          "description": "Red 'oba' logo on the left shopfront and the gold 'NEW WEST' sign over the residential entrance",
+          "where": "ground floor Postjesweg",
+          "approxSizeM": [
+            3.4,
+            1.2
+          ],
+          "plan": "simplified",
+          "seenIn": "w03-180",
+          "how": "raised upper-case letters on the plinth fascia (OBA in red, NEW WEST in gold on one line); the real 'oba' is lower case and NEW WEST is stacked on two lines over the glass"
+        },
+        {
+          "id": "s-shopfronts",
+          "kind": "window-shape",
+          "description": "Shopfronts between concrete piers (oba, Glowgetter, New West entrance)",
+          "where": "ground floor",
+          "approxSizeM": [
+            44,
+            4
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-180; retail bay, handled by the live-retail plan"
         }
       ]
     },
@@ -71,7 +143,22 @@
       "evidence": "photo",
       "panoId": "2025_10_01_11_11_11_00313",
       "checked": true,
-      "items": []
+      "items": [
+        {
+          "id": "n-brick-volumes",
+          "kind": "window-shape",
+          "description": "Two dark-brick corner volumes framed by concrete bands, single narrow windows, rooftop pavilions; galleries bridging the courtyard mouth between them; garage grilles below",
+          "where": "north side",
+          "approxSizeM": [
+            43,
+            18
+          ],
+          "plan": "simplified",
+          "seenIn": "w04-0",
+          "how": "brick infill in the concrete frame with narrow windows in every other cell, the courtyard mouth from the 3DBAG parts; the galleries and the rooftop pavilions' railings are not drawn; garage grilles as dark recessed bays"
+        }
+      ]
     }
-  ]
+  ],
+  "notes": "Four walls; w01-270 inferred (scaffolding in its only panorama). No party walls. Kit limits: lower-case and stacked lettering, galleries across the courtyard, glass balustrades (drawn as rails)."
 }

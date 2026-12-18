@@ -30,13 +30,8 @@
    "type": {
     "type": "haarlemmer-shop-gable",
     "ground": {
-     "shopfront": {
-      "colour": "#242122",
-      "fascia": true,
-      "name": "Studio Onrust",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#242122",
       "evidence": "auto-place: osm-only (winkelfunctie, shop=clothes); fascia colour measured on the strip 2022-12-15 span 3437-3588"
      }
     },
@@ -79,13 +74,8 @@
    "type": {
     "type": "haarlemmer-shop-cornice-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#e3dccb",
-      "fascia": true,
-      "name": "Hebbes in Speelgoed",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#e3dccb",
       "evidence": "auto-place: osm-only (winkelfunctie, shop=toys); fascia colour measured on the strip 2022-12-15 span 3588-3743; reviewer pin: Haarlemmerdijk 18 (toy shop): cream and white shop joinery (strip-sheet review (docs/reports/haarlemmer-strip-verdict-20261110.md) and the 1 m grid at 1.8x brightness)"
      }
     },
@@ -125,13 +115,8 @@
    "type": {
     "type": "haarlemmer-shop-cornice",
     "ground": {
-     "shopfront": {
-      "colour": "#21171a",
-      "fascia": true,
-      "name": "La Brasa",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#21171a",
       "evidence": "auto-place: osm-only (bijeenkomstfunctie,woonfunctie, amenity=restaurant); fascia colour measured on the strip 2022-12-15 span 3743-3899"
      }
     },

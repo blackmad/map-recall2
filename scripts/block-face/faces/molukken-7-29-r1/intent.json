@@ -53,13 +53,8 @@
    "type": {
     "type": "indisch-1926-attic-lights",
     "ground": {
-     "shopfront": {
-      "colour": "#484340",
-      "fascia": true,
-      "name": "Café Peep",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#484340",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -100,13 +95,8 @@
    "type": {
     "type": "indisch-1926-attic-lights",
     "ground": {
-     "shopfront": {
-      "colour": "#45403c",
-      "fascia": true,
-      "name": "De Snelbinder",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#45403c",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

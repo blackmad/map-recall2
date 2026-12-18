@@ -85,11 +85,18 @@ export function flushFaces(b: BuildingTools) {
 export type OpenOpts = {depth?: number; cols?: number; rows?: number; frame?: Col; back?: Col | null; edge?: number; bars?: number[]; sill?: Col | false; colsAt?: number[]; bar?: number;
   /** the reveal's colour (absent: the wall's); lane blocks-spaarndam-20261206, the cream sides of De Bazel's loggias */ reveal?: Col;
   /** the glazing bars' colour (cols, rows, bars; absent: `frame`); lane blocks-leliman-tugela-20261207, Leliman's white sashes
-   * inside ochre outer frames */ barCol?: Col};
+   * inside ochre outer frames */ barCol?: Col;
+  /** tenant shop glass (lane retail-bays-d): the back is `glassShop` (drawn as glass, tagged `canalhouseSurface: 'shop'`), the only glass
+   * that aperture mode (scripts/retail-fit/extract-glb-apertures.ts) puts a live tenant behind; ignored when `back` is given */ shopGlass?: boolean};
 /** Opening cut into a face; its frame and glazing bars stand 9 cm off the back, inside the reveal (bottom rail 10 cm). */
 export function opening(b: BuildingTools, F: Face, t: number, y: number, w: number, h: number, o: OpenOpts = {}) {
-  const depth = o.depth ?? 0.2, frame = o.frame ?? 'frame', back = o.back === undefined ? 'glass' : o.back, fw = o.edge ?? 0.06, d = Math.min(0.09, depth - 0.03), out = -depth;
+  const depth = o.depth ?? 0.2, frame = o.frame ?? 'frame', back = o.back === undefined ? (o.shopGlass ? 'glassShop' : 'glass') : o.back, fw = o.edge ?? 0.06, d = Math.min(0.09, depth - 0.03), out = -depth;
   F.holes.push({t0: t - w / 2, t1: t + w / 2, y0: y, y1: y + h, depth, back, ...(o.reveal ? {reveal: o.reveal} : {})});
+  // RETAIL_BAY_SURVEY=1 (scripts/retail-bays/survey.ts): one JSON line per ground-floor opening; off: nothing
+  if (process.env.RETAIL_BAY_SURVEY && y < 1.6 && h >= 1.5) {
+    const a = P(F.f, [t - w / 2, 0, 0]), c = P(F.f, [t + w / 2, 0, 0]);
+    console.log('RETAIL_BAY_SURVEY ' + JSON.stringify({front: null, mfk: true, s: +t.toFixed(3), w: +w.toFixed(3), y: [y, y + h], a: [a[0], a[2]], b: [c[0], c[2]], n: [F.f.n[0], F.f.n[1]], bay: false, glass: null, cols: o.cols ?? null}));
+  }
   if (fw > 0 && back) {
     const fb = Math.max(fw, 0.1);
     ledgeStrip(b, F.f, t, y, w, fb, d, frame, out);

@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1882-keystone-lintel",
     "ground": {
-     "shopfront": {
-      "colour": "#6d7175",
-      "fascia": true,
-      "name": "Lion's Head Restaurant & Brewery",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#6d7175",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -74,12 +69,8 @@
    "type": {
     "type": "pijp-1882-keystone-lintel",
     "ground": {
-     "shopfront": {
-      "colour": "#696b70",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#696b70",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

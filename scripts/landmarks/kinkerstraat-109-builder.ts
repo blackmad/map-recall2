@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {addPolys, balcony, band, ledgeStrip, slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, door, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, door, retailBay, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
 import source from './kinkerstraat-109-footprints.json';
 
 /**
@@ -67,11 +67,12 @@ function curvedDrum(b: BuildingTools, F: FR, s0: number, s1: number, y0: number,
 const W01_LEN = 120.85;
 const SLOTS = [44.5, 60.4, 77.5];
 const W01_WINS: Win[] = [];
-// 24 ground-floor shop bays + 24 first-floor gallery bays
+// 24 ground-floor shop bays + 24 first-floor gallery bays; the shop bays are open retail bays the live shop layer fills
+// (plan 2026-12-17) between the arcade's piers, which stay
 const NBAYS = 24, BPITCH = W01_LEN / NBAYS;
 for (let k = 0; k < NBAYS; k++) {
   const s = (k + 0.5) * BPITCH;
-  W01_WINS.push({...shop(s, BPITCH - 0.75, [0.1, 3.45], C.dark), across: true});
+  W01_WINS.push(retailBay(s, BPITCH - 0.75, [0.1, 3.45]));
   W01_WINS.push({s, w: BPITCH - 0.75, y: [3.95, 5.9], o: GALLERY, across: true});
 }
 // Recessed vertical stair slots
@@ -120,8 +121,9 @@ const W03_WINS: Win[] = [
   {s: 4.8, w: 2.4, y: [0.1, 2.7], o: {depth: 0.25, edge: 0.07, frame: C.dark, back: C.dark}},
   door(7.6, 1.0, C.blue, 2.55),
   door(9.3, 1.0, C.blue, 2.55),
-  shop(12.6, 3.4, [0.1, 2.7], C.dark),
-  shop(17.0, 3.4, [0.1, 2.7], C.dark),
+  // the Simon Levelt shopfront: open retail bays
+  retailBay(12.6, 3.4, [0.1, 2.7]),
+  retailBay(17.0, 3.4, [0.1, 2.7]),
   ...W03_COLS.flatMap(s => [[3.9, 5.6], [6.8, 8.5], [9.7, 11.4], [12.6, 14.3]].map(y => ({s, w: 1.95, y: y as [number, number], o: WIN2}))),
 ];
 const W03: Front = {

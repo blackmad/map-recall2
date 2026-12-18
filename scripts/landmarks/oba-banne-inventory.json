@@ -5,7 +5,9 @@
   "generated": "2026-12-13",
   "signature": [
     "se-double-height-glass-pavilion",
-    "sw-yellow-brick-pier-end"
+    "se-banne-lettering",
+    "se-entrance-canopy",
+    "se-dark-panel-box"
   ],
   "budget": {
     "target": 1200,
@@ -24,9 +26,79 @@
         {
           "id": "se-double-height-glass-pavilion",
           "kind": "window-shape",
-          "description": "Double-height all-glass plaza curtain wall divided into 14 regular vertical bays by crisp white structural mullions and horizontal mid-transom",
-          "where": "SE Bezaanjachtplein plaza facade (w01-127)",
-          "approxSizeM": [28.5, 8.2],
+          "description": "Full-height curtain wall, about 25 bays at a 1.2 m pitch with slim pale mullion fins and transoms at 2.6, 4.5 and 7.2 m; glass recessed in a reveal behind the frame",
+          "where": "SE plaza front",
+          "approxSizeM": [
+            29.9,
+            8.2
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-127",
+          "crop": "w01-127.jpg"
+        },
+        {
+          "id": "se-entrance-canopy",
+          "kind": "canopy",
+          "description": "Entrance doors 6-9 m from the south-west corner under a glass canopy on a dark frame with hanger posts",
+          "where": "SE front, ground floor left",
+          "approxSizeM": [
+            3.8,
+            1.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-127",
+          "crop": "w01-127.jpg"
+        },
+        {
+          "id": "se-banne-lettering",
+          "kind": "lettering",
+          "description": "'banne' in large white letters with a red tick, 'centrum' in small red letters below, behind the glass over the entrance",
+          "where": "SE front, 4.5-6.3 m",
+          "approxSizeM": [
+            6,
+            1.6
+          ],
+          "plan": "simplified",
+          "seenIn": "w01-127",
+          "crop": "w01-127.jpg",
+          "how": "the kit's stroke font has capitals only, so 'BANNE'/'CENTRUM' are drawn in capitals; tick as a red block"
+        },
+        {
+          "id": "se-erva-sign",
+          "kind": "sign",
+          "description": "'erva' cafe sign with its cup icon high on the right of the glass",
+          "where": "SE front, 7-8 m",
+          "approxSizeM": [
+            5.5,
+            0.9
+          ],
+          "plan": "simplified",
+          "seenIn": "w01-127",
+          "crop": "w01-127.jpg",
+          "how": "lettering in capitals, cup icon not drawn"
+        },
+        {
+          "id": "se-dark-panel-box",
+          "kind": "other",
+          "description": "Dark grey panelled box closing the top two rows of the last 4 m at the north-east end",
+          "where": "SE front, right end",
+          "approxSizeM": [
+            4.2,
+            3.3
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-127",
+          "crop": "w01-127.jpg"
+        },
+        {
+          "id": "roof-railing-and-plant",
+          "kind": "other",
+          "description": "Pale fascia, roof-terrace railing all round, a grey plant box and a glazed stair/skylight hood (3DBAG roof parts at 10.25 / 10.42 m)",
+          "where": "roof",
+          "approxSizeM": [
+            29.9,
+            2.2
+          ],
           "plan": "modelled",
           "seenIn": "w01-127",
           "crop": "w01-127.jpg"
@@ -43,14 +115,17 @@
       "checked": true,
       "items": [
         {
-          "id": "sw-yellow-brick-pier-end",
-          "kind": "other",
-          "description": "Pale-yellow brick projecting piers framing glazed ground shopfronts with bright blue top transoms and recessed upper windows",
-          "where": "SW end facade (w02-217)",
-          "approxSizeM": [14.3, 8.2],
+          "id": "sw-curtain-wall-entrance",
+          "kind": "window-shape",
+          "description": "The south-west side continues the curtain wall (2024 view recording_2024-10-23_10-41-16_00354): a second entrance with a glass canopy 4.7-10.6 m from the west corner and the 'banne' sign over it. The 2025 crop is aimed past the pavilion at the brick Elmo's building set back behind it (its front is 14.3 m behind the plaza front, BAG/OSM), so it is not this wall.",
+          "where": "SW side",
+          "approxSizeM": [
+            14.3,
+            8.2
+          ],
           "plan": "modelled",
-          "seenIn": "w02-217",
-          "crop": "w02-217.jpg"
+          "seenIn": "w02-217.alt",
+          "crop": "w02-217.alt.jpg"
         }
       ]
     }

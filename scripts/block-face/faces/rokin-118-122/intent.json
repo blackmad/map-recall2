@@ -41,13 +41,10 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e1c16",
-       "storeys": 2,
+      "retailSlot": {
+       "paint": "#2e1c16",
        "bays": [1, 2],
-       "displayWindows": 2,
-       "fascia": true,
-       "fasciaColour": "#241612"
+       "storeys": 2
       }
      }
     ],
@@ -112,12 +109,9 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#687684",
-       "bays": [1, 1],
-       "displayWindows": 1,
-       "fascia": true,
-       "fasciaColour": "#687684"
+      "retailSlot": {
+       "paint": "#687684",
+       "bays": [1, 1]
       }
      }
     ],
@@ -184,17 +178,9 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd4c2",
-       "bays": [0, 1],
-       "displayWindows": 1,
-       "fascia": true,
-       "fasciaColour": "#dcd4c2",
-       "sign": {
-        "text": "LA PANETTERIA",
-        "textColour": "#4a4236",
-        "mount": "fascia"
-       }
+      "retailSlot": {
+       "paint": "#dcd4c2",
+       "bays": [0, 1]
       }
      }
     ],

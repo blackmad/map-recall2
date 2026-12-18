@@ -84,6 +84,8 @@ const host = {
 };
 // The pacer tick (2026-10-13) lives on the runtime; this host only exercises the heading logic.
 (host as Record<string, unknown>)._tickFeedbackTimeout ??= () => {};
+// A second chance (secondChance.ts) re-arms a missed street; this fixture has missed none.
+(host as Record<string, unknown>)._armSecondChance ??= () => {};
 // The route question's name (bridge decks answer with the street they carry,
 // bridgeStreetName.ts) is a runtime method; it must use the heading too.
 (host as Record<string, unknown>)._routeQuestionRoadName ??= GameRecallRuntime.prototype._routeQuestionRoadName;

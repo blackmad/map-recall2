@@ -28,12 +28,8 @@
    "type": {
     "type": "helmers-1905-checker-arch",
     "ground": {
-     "shopfront": {
-      "colour": "#2c2724",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2c2724",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -69,13 +65,8 @@
    "type": {
     "type": "helmers-1905-checker-arch",
     "ground": {
-     "shopfront": {
-      "colour": "#433833",
-      "fascia": true,
-      "name": "Hap Hmm",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#433833",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

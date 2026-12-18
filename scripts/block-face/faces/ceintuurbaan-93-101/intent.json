@@ -47,14 +47,8 @@
        "setback": 0.35
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#243b2c",
-       "fascia": true,
-       "fasciaColour": "#243b2c",
-       "sign": {
-        "text": "SUBWAY",
-        "textColour": "#f0d038"
-       }
+      "retailSlot": {
+       "paint": "#243b2c"
       }
      }
     ],
@@ -128,10 +122,8 @@
        {"from": 0.77, "to": 0.89}
       ],
       "partyClip": true,
-      "shopfront": {
-       "colour": "#403c38",
-       "fascia": true,
-       "fasciaColour": "#403c38"
+      "retailSlot": {
+       "paint": "#403c38"
       }
      }
     ],
@@ -197,14 +189,8 @@
        "setback": 0.35
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e2c28",
-       "fascia": true,
-       "fasciaColour": "#2e2c28",
-       "sign": {
-        "text": "TOVERSCHAAR",
-        "textColour": "#ece8dc"
-       }
+      "retailSlot": {
+       "paint": "#2e2c28"
       }
      }
     ],

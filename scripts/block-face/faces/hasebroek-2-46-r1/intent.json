@@ -277,13 +277,8 @@
    "type": {
     "type": "bellamy-1904-balcony-axis",
     "ground": {
-     "shopfront": {
-      "colour": "#423733",
-      "fascia": true,
-      "name": "El Imaan Wa Nour",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#423733",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -348,12 +343,8 @@
    "type": {
     "type": "bellamy-1904-balcony-axis",
     "ground": {
-     "shopfront": {
-      "colour": "#352924",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#352924",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -461,12 +452,8 @@
    "type": {
     "type": "bellamy-1904-balcony-axis",
     "ground": {
-     "shopfront": {
-      "colour": "#27201e",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#27201e",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

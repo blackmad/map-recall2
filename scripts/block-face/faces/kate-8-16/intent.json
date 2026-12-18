@@ -50,10 +50,8 @@
       "dormerAt": [{"from": 0.25, "to": 0.55}],
       "dormerWindow": {"light": 0.85, "apron": 0.35, "tall": 1.05},
       "partyClip": true,
-      "shopfront": {
-       "colour": "#202220",
-       "fascia": true,
-       "fasciaColour": "#202220",
+      "retailSlot": {
+       "paint": "#202220",
        "residentialDoor": {"side": "right", "colour": "#181a18"}
       }
      }

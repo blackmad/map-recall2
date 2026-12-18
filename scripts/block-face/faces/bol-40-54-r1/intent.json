@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1876-hood-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#957251",
-      "fascia": true,
-      "name": "Makachi",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#957251",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -74,13 +69,8 @@
    "type": {
     "type": "pijp-1876-hood-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#8e6c58",
-      "fascia": true,
-      "name": "Wagaya",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#8e6c58",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

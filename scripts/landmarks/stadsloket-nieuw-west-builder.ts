@@ -1,112 +1,122 @@
-import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './stadsloket-nieuw-west-footprints.json';
-import {openTopPrism, upwardRoofPlane} from './house-geometry';
+import {Acc, type C} from './tier-kit';
+import {bar, gridOpenings, inBlock, rect, roofLevelBlocks, type Block, type Face, type FaceDesign, type Op, type ShellSurface} from './block-massing-kit';
+import {area, bbox, buildLevelFacades, clear, mergeSlivers, storeyRows} from './roof-level-facades';
 
 /**
- * Stadsloket Nieuw-West (Osdorpplein 946, 2022).
- * Native east/south metres from BAG pand 0363100012253671 (stadsloket-nieuw-west-footprints.json, with 2 courtyard holes).
+ * Stadsloket Nieuw-West and the homes over it (Osdorpplein 946, BAG pand 0363100012253671, 2022, 7 storeys).
+ * Native east/south metres from the anchor in stadsloket-nieuw-west-footprints.json, y above the 3DBAG ground.
+ *
+ * Massing: one flat block per 3DBAG LoD2.2 roof level (roofLevelBlocks): the three-storey civic wings round the block
+ * (12.2 m, 14.7 m on the west), the single-storey hall under the court (4.3 m), the brick residential towers on the east
+ * (23.4-25 m) and the south-west corner (20.7 m).
+ *
+ * Fronts (stadsloket-nieuw-west-inventory.json; Gemeente Amsterdam panoramas, CC BY 4.0), cut into the walls with reveals
+ * (block-massing-kit, roof-level-facades):
+ *  - the civic wings (w04-342): pale buff brick, brick pilasters standing proud between the bays, two storeys of tall
+ *    French windows with Juliet rails in deep reveals on a 2.65 m bay (16 over the 43 m Osdorpplein front), a lintel band at
+ *    every storey; the ground storey a run of glazed bays between brick piers under a dark fascia (retail bays, handled by
+ *    the live-retail plan, and the stadsloket entrance);
+ *  - the lower south wing (w02-162, 10.45 m): white render, eleven window axes with a rail across each window;
+ *  - the residential towers (w02-162 right, w14-341): brown brick, a tall window and a deep loggia with a rail on every
+ *    5 m bay, a brick band at every floor, a glazed shop storey;
+ *  - the single-storey parts: glazed bays between brick piers.
+ * The 3DBAG leaves a 25 m wedge a few dm wide on the south-west tower's outline along the 14.7 m wing: shave: 1 cuts it.
  */
+const SURFACES: ShellSurface[] = (source.roofs as number[][][][]).map(rings => ({type: 'RoofSurface', rings}));
+type Sys = 'civic' | 'tower' | 'buffTower' | 'low' | 'plant';
+
+function systemOf(bl: Block): Sys {
+  const bb = bbox(bl.ring);
+  if (area(bl.ring) < 30 && Math.max(bb.x1 - bb.x0, bb.z1 - bb.z0) < 8) return 'plant';
+  if (bl.top < 8) return 'low';
+  if (bl.top >= 19) return bb.cx < 0 ? 'buffTower' : 'tower';
+  return 'civic';
+}
+
+/** Glazed ground-storey bays between brick piers under a dark fascia (w04-342: 6 m bays, 1.2 m piers). */
+function groundBays(L: number, bay = 6.0, pier = 1.2): Op[] {
+  return gridOpenings(L, {bay, pier, rows: [[0.3, 3.0]], depth: 0.45, margin: 0.6, back: 'glass', rev: 'concrete'});
+}
+/** The dark fascia over every ground-storey bay, set into the top of its opening (w04-342). */
+function fascia(acc: Acc, f: Face, kept: Op[]) {
+  for (const o of kept) if (o.y0 < 0.5 && o.y1 <= 3.05) bar(acc, 'concrete', f, o.t0, o.t1, o.y1, o.y1 + 0.6, -0.12, 0.08, {top: true, bottom: true});
+}
+
+function design(bl: Block, f: Face): FaceDesign {
+  const sys = systemOf(bl), L = f.L, top = bl.top;
+  switch (sys) {
+    case 'plant': return {wall: 'slate', ops: []};
+    case 'low': {
+      const ops = L > 4 ? groundBays(L) : [];
+      return {wall: 'stone', ops, extra: fascia};
+    }
+    case 'civic': {
+      const rows = storeyRows(top, 4.4, 3.8, 0.35, 3.0);
+      const brg = (Math.atan2(f.n[0], -f.n[1]) * 180 / Math.PI + 360) % 360;
+      if (brg > 120 && brg < 210 && L > 20) {
+        // the south front is white render, not buff brick: eleven window axes at ~4.6 m, rail across each window, no
+        // pilasters, a thin band at every storey (w02-162)
+        // a lower wing (10.45 m roof): ground storey ~3.8 m, then two ~3 m storeys (photo proportions)
+        const wrows = storeyRows(top, 3.8, 2.9, 0.3, 2.4);
+        const n = Math.max(1, Math.round((L - 1.0) / 4.6)), bay = (L - 1.0) / n, ups: Op[] = [];
+        for (const [y0, y1] of wrows) for (let i = 0; i < n; i++) {
+          const tm = 0.5 + (i + 0.5) * bay;
+          ups.push({t0: tm - 0.8, t1: tm + 0.8, y0, y1, depth: 0.3, back: 'glass', rev: 'frame'});
+        }
+        return {wall: 'white', ops: [...groundBays(L), ...ups], extra: (acc, ff, kept) => {
+          fascia(acc, ff, kept);
+          for (const [y0] of wrows) bar(acc, 'white', ff, 0, ff.L, y0 - 0.5, y0 - 0.35, 0, 0.06, {top: true, bottom: true});
+          for (const o of kept) if (o.y0 > 4) rect(acc, 'bronze', ff, o.t0, o.t1, o.y0 + 0.75, o.y0 + 0.82, -0.1);
+        }};
+      }
+      const ups = gridOpenings(L, {bay: 2.65, pier: 1.25, rows, depth: 0.35, margin: 0.4, back: 'glass', rev: 'stone'});
+      return {wall: 'stone', ops: [...(L > 4 ? groundBays(L) : []), ...ups], extra: (acc, ff, kept) => {
+        fascia(acc, ff, kept);
+        // brick pilasters proud between the window bays and a lintel band at every storey (w04-342)
+        const first = kept.filter(o => rows.length && Math.abs(o.y0 - rows[0][0]) < 0.01).sort((a, c) => a.t0 - c.t0);
+        for (let i = 1; i < first.length; i++) { const t = (first[i - 1].t1 + first[i].t0) / 2; bar(acc, 'stone', ff, t - 0.32, t + 0.32, 4.0, top - 0.6, 0, 0.22, {top: true, bottom: true}); }
+        for (const [y0] of rows) bar(acc, 'stone', ff, 0, ff.L, y0 - 0.75, y0 - 0.45, 0, 0.12, {top: true, bottom: true});
+        // Juliet rails across the lower part of every French window, in the reveal
+        for (const o of kept) if (o.y0 > 4) rect(acc, 'bronze', ff, o.t0, o.t1, o.y0 + 0.85, o.y0 + 0.92, -0.1);
+      }};
+    }
+    case 'tower': case 'buffTower': {
+      const wall: C = sys === 'tower' ? 'brick' : 'stone';
+      const rows = storeyRows(top, 4.2, 3.0, 0.3, 2.65);
+      // per 5 m bay: a tall window and a deep loggia (w14-341, w02-162 right)
+      const n = Math.max(1, Math.round((L - 1.0) / 5.0)), bay = (L - 1.0) / n, ops: Op[] = [];
+      // a narrow return (a 2 m jamb face of a set-back) gets one window per storey
+      if (L > 1.4 && L <= 3) for (const [y0, y1] of rows) ops.push({t0: 0.35, t1: L - 0.35, y0, y1, depth: 0.3, back: 'glass', rev: 'frame'});
+      if (L > 3) for (const [y0, y1] of rows) for (let i = 0; i < n; i++) {
+        const t = 0.5 + i * bay;
+        // a loggia only where its whole floor lies inside this block (not over a lower neighbour's roof)
+        const deepOk = [t + 2.2, t + bay - 0.4].every(tt => { const p = f.P(tt, 0, -1.6); return inBlock(bl, [p[0], p[2]]); });
+        if (bay >= 4.4) {
+          ops.push({t0: t + 0.4, t1: t + 1.7, y0, y1, depth: 0.3, back: 'glass', rev: 'frame'});
+          ops.push({t0: t + 2.2, t1: t + bay - 0.4, y0: y0 - 0.25, y1, depth: deepOk ? 1.4 : 0.3, back: 'glass', rev: wall});
+        } else ops.push({t0: t + 0.4, t1: t + bay - 0.4, y0, y1, depth: 0.3, back: 'glass', rev: 'frame'});
+      }
+      const ground = L > 4 ? groundBays(L, 5.0, 0.9) : [];
+      return {wall, ops: [...ground, ...clear(ops, ground)], extra: (acc, ff, kept) => {
+        fascia(acc, ff, kept);
+        for (const [y0] of rows) bar(acc, wall, ff, 0, ff.L, y0 - 0.45, y0 - 0.3, 0, 0.08, {top: true, bottom: true});
+        // loggia rails at the front of every loggia; the glazed door and window at its back in a frame (mullion, head)
+        for (const o of kept) if (o.depth > 1) {
+          rect(acc, 'dark', ff, o.t0, o.t1, o.y0 + 0.95, o.y0 + 1.05, -0.12);
+          const tm = (o.t0 + o.t1) / 2, ob = -o.depth + 0.08;
+          rect(acc, 'frame', ff, tm - 0.05, tm + 0.05, o.y0, o.y1, ob);
+          rect(acc, 'frame', ff, o.t0, o.t1, o.y1 - 0.12, o.y1, ob);
+        }
+      }};
+    }
+  }
+}
+
 export function buildStadsloketNieuwWest(_w: number, _d: number, b: BuildingTools) {
-  const {add, box} = b;
-  const rings = source.rings as [number, number][][];
-
-  function makeShape(pts: [number, number][], holes: [number, number][][] = []) {
-    const s = new T.Shape(pts.map(p => new T.Vector2(p[0], p[1])));
-    for (const h of holes) {
-      s.holes.push(new T.Path(h.map(p => new T.Vector2(p[0], p[1]))));
-    }
-    return s;
-  }
-
-  // ---- 1. Exact BAG Footprint Shell with 2 Interior Courtyards (0..3.60 m dark plinth, 3.60..12.40 m pale cream brick) ----
-  const fullShape = makeShape(rings[0], rings.slice(1));
-  add(openTopPrism(fullShape, 0, 3.60), 'concrete');
-  add(openTopPrism(fullShape, 3.60, 12.40), 'stone');
-  add(upwardRoofPlane(fullShape, 12.40), 'slate');
-  for (let i = 0; i < rings[0].length - 1; i++) {
-    const a = rings[0][i], q = rings[0][i + 1];
-    const l = Math.hypot(q[0] - a[0], q[1] - a[1]);
-    if (l < 0.8) continue;
-    box((a[0] + q[0]) / 2, 12.28, (a[1] + q[1]) / 2, l + 0.12, 0.22, 0.34, 'stone', Math.atan2(-(q[1] - a[1]) / l, (q[0] - a[0]) / l));
-  }
-
-  // ---- 2. Stepped-up 6-storey Warm Brown-Brick Residential Wing on the East/SE side (y = 12.40..23.40 m) ----
-  // Aligned with the east wing edges (e30 -> e39, ~20 m deep x 74 m long)
-  {
-    const a: [number, number] = [68.934, 0.946];
-    const q: [number, number] = [45.587, -71.542];
-    const dx = q[0] - a[0], dz = q[1] - a[1], len = Math.hypot(dx, dz); // ~76 m
-    const ux = dx / len, uz = dz / len;
-    const nx = -uz, nz = ux; // outward ENE 72 deg
-    const ang = Math.atan2(nx, nz);
-    const pt = (u: number, out = 0): [number, number] => [a[0] + ux * u + nx * out, a[1] + uz * u + nz * out];
-
-    const wingD = 18.0;
-    const [wx, wz] = pt(len * 0.50, -wingD / 2 - 1.2);
-    box(wx, 12.40, wz, len - 4.0, 11.00, wingD, 'brick', ang);
-    box(wx, 23.38, wz, len - 3.6, 0.24, wingD + 0.32, 'stone', ang);
-    // 3 upper tiers of framed residential windows & stringcourses on the east face of the 6-storey wing
-    for (let fl = 0; fl < 3; fl++) {
-      const y0 = 13.4 + fl * 3.3;
-      const [lx, lz] = pt(len * 0.50, -1.16);
-      box(lx, y0 - 0.14, lz, len - 4.2, 0.12, 0.16, 'stone', ang);
-      for (let i = 0; i < 14; i++) {
-        const u = 4.0 + (i + 0.5) * ((len - 8.0) / 14);
-        const [gx, gz] = pt(u, -1.2);
-        box(gx, y0, gz, 2.6, 2.2, 0.24, 'glass', ang);
-        const [fx, fz] = pt(u, -1.03);
-        box(fx, y0 + 2.12, fz, 2.58, 0.08, 0.06, 'frame', ang);
-        box(fx, y0 + 1.15, fz, 2.58, 0.06, 0.06, 'frame', ang);
-        box(fx, y0 + 0.08, fz, 0.07, 2.04, 0.06, 'frame', ang);
-      }
-    }
-  }
-
-  /** Place regular French-balcony vertical windows along a straight civic podium edge (a -> q). */
-  function civicFacade(a: [number, number], q: [number, number], nBays: number, margin = 2.0) {
-    const dx = q[0] - a[0], dz = q[1] - a[1], len = Math.hypot(dx, dz);
-    const ux = dx / len, uz = dz / len;
-    const nx = -uz, nz = ux;
-    const ang = Math.atan2(nx, nz);
-    const pt = (u: number, out = 0): [number, number] => [a[0] + ux * u + nx * out, a[1] + uz * u + nz * out];
-
-    // Dark glazed ground-floor civic ribbon (y = 0.05..3.35 m) + vertical mullions
-    const [rgx, rgz] = pt(len / 2, 0.0);
-    box(rgx, 0.05, rgz, len - margin * 2, 3.30, 0.20, 'glass', ang);
-    const pitch = (len - margin * 2) / nBays;
-    for (let i = 0; i <= nBays; i++) {
-      const [mx, mz] = pt(margin + i * pitch, 0.14);
-      box(mx, 0.05, mz, 0.10, 3.30, 0.06, 'frame', ang);
-    }
-
-    const winW = Math.min(2.10, pitch * 0.50);
-    for (let i = 0; i < nBays; i++) {
-      const u = margin + (i + 0.5) * pitch;
-      const [gx, gz] = pt(u, 0.0);
-      // 1st and 2nd upper storeys (French-balcony full-height windows, y = 4.25..6.85 & 7.85..10.45 m)
-      for (const y0 of [4.25, 7.85]) {
-        box(gx, y0, gz, winW, 2.60, 0.20, 'glass', ang);
-        // Subtle bronze Juliet balcony rail + central frame mullion & transom (+0.15 proud, clear of glass)
-        const [bx, bz] = pt(u, 0.15);
-        box(bx, y0 + 0.95, bz, winW - 0.08, 0.07, 0.08, 'bronze', ang);
-        box(bx, y0 + 1.85, bz, winW - 0.04, 0.06, 0.06, 'frame', ang);
-        box(bx, y0 + 0.08, bz, 0.07, 2.44, 0.06, 'frame', ang);
-      }
-    }
-  }
-
-  // ---- 3. Main Civic Podium Facades ----
-  // S Civic Front (e29: (0.305,30.852) -> (54.004,13.588), len = 56.41 m, 12 symmetrical French-balcony bays!)
-  civicFacade([0.305, 30.852], [54.004, 13.588], 12, 2.2);
-  // S East Corner Wing (e30: 17.75 m, 4 bays)
-  civicFacade([54.004, 13.588], [70.919, 8.193], 4, 1.8);
-  // W Front (e2: (-51.163,-20.205) -> (-34.894,30.56), len = 53.31 m, 12 bays)
-  civicFacade([-51.163, -20.205], [-34.894, 30.56], 12, 2.2);
-  // E Front (e37: 23.74 m + e39: 52.41 m)
-  civicFacade([68.934, 0.946], [61.68, -21.663], 5, 1.8);
-  civicFacade([61.602, -21.639], [45.587, -71.542], 11, 2.2);
-  // N Fronts (e43: 29.27 m, e47: 32.39 m)
-  civicFacade([32.983, -67.581], [5.119, -58.634], 6, 2.0);
-  civicFacade([19.417, -30.678], [-11.438, -20.833], 7, 2.0);
+  const acc = new Acc(b);
+  const blocks = mergeSlivers(roofLevelBlocks(SURFACES, {shave: 1}));
+  buildLevelFacades(b, acc, blocks, design, 'slate', 'stone');
+  acc.flush();
 }

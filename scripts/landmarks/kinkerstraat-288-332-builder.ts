@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, defaultRowZone, gableCrown, groundSnapSrc, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-288-332-footprints.json';
 
@@ -24,6 +24,7 @@ const LEN = Math.hypot(B[0] - A[0], B[1] - A[1]);
 const U: P2 = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: P2 = [-U[1], U[0]];
 
+// every ground-storey shopfront is an open retail bay the live shop layer fills (plan 2026-12-17)
 const W01_WINS: Win[] = [];
 const ARCH_AXES: number[] = [];
 
@@ -36,7 +37,7 @@ const HIST_SPANS: [number, number, boolean][] = [
 for (const [s0, s1, arched] of HIST_SPANS) {
   const w = s1 - s0;
   const subs = Math.max(1, Math.round(w / 6.0));
-  for (let j = 0; j < subs; j++) W01_WINS.push(shop(s0 + (j + 0.5) * (w / subs), Math.max(2.4, w / subs - 1.1), [0.1, 3.25], C.dark));
+  for (let j = 0; j < subs; j++) W01_WINS.push(retailBay(s0 + (j + 0.5) * (w / subs), Math.max(2.4, w / subs - 1.1), [0.1, 3.25]));
   const n = Math.max(2, Math.round(w / 2.05)), p = (w - 0.8) / n;
   for (let k = 0; k < n; k++) {
     const s = s0 + 0.4 + (k + 0.5) * p;
@@ -46,7 +47,7 @@ for (const [s0, s1, arched] of HIST_SPANS) {
 }
 
 // 288-292 olive-grey 1985 infill (s 83.0..95.32)
-W01_WINS.push(shop(89.1, 10.6, [0.1, 3.3], C.dark));
+W01_WINS.push(retailBay(89.1, 10.6, [0.1, 3.3]));
 for (const s of [85.2, 89.1, 93.1]) {
   for (const y of [[4.5, 6.4], [7.5, 9.4], [10.5, 12.4]] as [number, number][]) {
     W01_WINS.push({s, w: 2.5, y, o: MOD, across: true});

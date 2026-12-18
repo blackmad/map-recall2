@@ -33,6 +33,18 @@
           ],
           "plan": "modelled",
           "seenIn": "w01-161"
+        },
+        {
+          "id": "w01-161-other-2",
+          "kind": "other",
+          "description": "studio hall half carries the west end's system round: mid-height drip rail, standing-seam ribs, a pair of steel service doors and a single door",
+          "where": "w01-161: west 44 m of the long side (inferred from w03-251)",
+          "approxSizeM": [
+            44,
+            22
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-251"
         }
       ]
     },
@@ -60,6 +72,18 @@
           ],
           "plan": "modelled",
           "seenIn": "w02-341"
+        },
+        {
+          "id": "w02-341-other-2",
+          "kind": "other",
+          "description": "studio hall half carries the west end's system round: mid-height drip rail, standing-seam ribs, a pair of steel service doors and a single door",
+          "where": "w02-341: west 44 m of the long side (inferred from w03-251)",
+          "approxSizeM": [
+            44,
+            22
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-251"
         }
       ]
     },
@@ -125,6 +149,33 @@
           "approxSizeM": [
             14,
             3.2
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-71",
+          "crop": "w04-71.jpg"
+        },
+        {
+          "id": "w04-71-lettering-3",
+          "kind": "lettering",
+          "description": "MEDIA / HAVEN in two lines of white capitals on the dark cheek wall of the atrium portal",
+          "where": "w04-71: north cheek of the carved atrium, above the entrance",
+          "approxSizeM": [
+            4,
+            2.6
+          ],
+          "plan": "simplified",
+          "seenIn": "w04-71",
+          "crop": "w04-71.jpg",
+          "how": "set flat on the cheek in block capitals (blockLetters); the photo's letters run diagonally up the cheek"
+        },
+        {
+          "id": "w04-71-window-shape-4",
+          "kind": "window-shape",
+          "description": "top bridge storey: 18 equal curtain-wall panes on thin mullions across the full front",
+          "where": "w04-71: top storey over the atrium portal",
+          "approxSizeM": [
+            33,
+            3.4
           ],
           "plan": "modelled",
           "seenIn": "w04-71",

@@ -67,7 +67,12 @@ class GameRouteRuntime {
     this._overlay.callbacks.onCloseSettings = () => this._closeUtilityPanels();
     this._overlay.callbacks.onNewRoute = () => this._openRouteSetup();
     // The arrival card is the overlay's (overlay/ArrivalCard.tsx); its taps run the same actions as ENTER / M / C / E.
-    this._overlay.callbacks.onArrivalAction = (id) => { if (this.state === GameState.FINISHED) this._runFinishTap(id); };
+    this._overlay.callbacks.onArrivalAction = (id) => {
+      // A delivery round's ticket is up before any ride (deliveryRuntime.ts).
+      if (this._delivery && typeof this._deliveryAction === 'function' && this._deliveryAction(id)) return;
+      if (this.state === GameState.FINISHED) this._runFinishTap(id);
+    };
+    this._overlay.callbacks.onDeliveryHelp = (step) => { if (this._delivery) this._deliveryHelp(step); };
     this._routeFrom = document.getElementById('route-from');
     this._routeTo = document.getElementById('route-to');
     this._settingsPanel = 'settings';
@@ -205,7 +210,9 @@ class GameRouteRuntime {
     this.camera.bearingOffset = (prefs.cameraBearing || 0) * Math.PI / 180;
     this.showMiniMap = prefs.minimap;
     this.routeDifficulty = prefs.difficulty;
-    this.routePattern = prefs.routePattern;
+    // A delivery round rides to a door: a saved Free Ride must not turn an order into a ride with no destination
+    // (David, 2026-12-18: FREE RIDE on the tag, no route after Show me).
+    this.routePattern = this._delivery && prefs.routePattern === 'free' ? 'surprise' : prefs.routePattern;
     this.vectorMap.setTreesVisible(prefs.trees);
     // "Distance haze" (look/depthFade.ts distanceHazeOn): read by the shared frame every frame, so it applies at once.
     window.__canalRecallDistanceHaze = prefs.distanceHaze !== false;
@@ -1406,6 +1413,13 @@ class GameRouteRuntime {
     // The landing page's cards for a returning player (G2, src/canalRecall/landing/): `?ride=daily` rides
     // today's pair (routeSelection.dailyRidePair, the same for everyone on an Amsterdam date) and
     // `?ride=review` is a surprise ride with Plan review on, which passes the names due (pickReviewRoute).
+    // `?delivery=1` (design rethink 2026-12-17): an oliebollen round instead of a ride; deliveryRuntime.ts.
+    if (typeof this._deliveryOn === 'function' && this._deliveryOn() && !window.location.hash.startsWith('#race=')) {
+      this._overlay.store.patchPrefs({ cityId: 'amsterdam', travelMode: 'car' }, this._overlayZoom());
+      this._applyPrefsToRuntime(this._prefs());
+      this._deliveryStart();
+      return;
+    }
     const landingRide = new URLSearchParams(window.location.search).get('ride');
     // A reload inside a run resumes the dealt leg before any landing card re-runs (#280: `?ride=daily`
     // stayed in the URL and restarted Today's ride, counting its stop twice); the param is dropped

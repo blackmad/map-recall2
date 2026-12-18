@@ -107,7 +107,54 @@ export type ApertureItem = {
   tintHex?: string;
   /** Optional aperture-safe signage (only emitted when `isPrimary` is true). */
   sign?: { name?: string; ink?: string; bg?: string; isPrimary?: boolean };
+  /**
+   * One shop over several neighbouring panes (`tenantRuns`): this pane's left edge `offsetM` along the run and the run's
+   * `widthM`. The panes then share one room: the interior's u runs across the whole run and its aspect is the run's, so
+   * no side walls are drawn between panes of the same shop (David 2026-12-17, Kinkerstraat 89 AH).
+   */
+  run?: { offsetM: number; widthM: number };
+  /** The chain's own front (retailChainFront.ts): its board drawn in the top of every pane of the run, the sign on it. */
+  chainBand?: { hex: string; heightM: number };
 };
+
+/** Panes of one tenant whose gap (pier) is at most this wide continue one run. */
+export const RUN_MAX_GAP_M = 1.4;
+
+/**
+ * Group each tenant's panes into runs: parallel panes (same facade direction) in order along the facade with piers no
+ * wider than RUN_MAX_GAP_M between them. A run of one pane gets no `run`.
+ */
+export function tenantRuns<T extends { op: ShopAperture }>(items: readonly T[], keyOf: (it: T) => string): Map<T, { offsetM: number; widthM: number }> {
+  const out = new Map<T, { offsetM: number; widthM: number }>();
+  const groups = new Map<string, T[]>();
+  for (const it of items) { const k = keyOf(it); const g = groups.get(k); if (g) g.push(it); else groups.set(k, [it]); }
+  for (const g of groups.values()) {
+    const left = [...g];
+    while (left.length) {
+      const ref = left[0].op, [tx, tz] = ref.t;
+      const same = left.filter(it => it.op.n[0] * ref.n[0] + it.op.n[1] * ref.n[1] > 0.98
+        && Math.abs((it.op.base[0] - ref.base[0]) * ref.n[0] + (it.op.base[2] - ref.base[2]) * ref.n[1]) < 0.5);
+      const along = (it: T) => (it.op.base[0] - ref.base[0]) * tx + (it.op.base[2] - ref.base[2]) * tz;
+      same.sort((a, b) => along(a) - along(b));
+      for (const it of same) left.splice(left.indexOf(it), 1);
+      let run: T[] = [];
+      const flush = () => {
+        if (run.length > 1) {
+          const s0 = along(run[0]) - run[0].op.widthM / 2, s1 = along(run[run.length - 1]) + run[run.length - 1].op.widthM / 2;
+          for (const it of run) out.set(it, { offsetM: along(it) - it.op.widthM / 2 - s0, widthM: s1 - s0 });
+        }
+        run = [];
+      };
+      for (const it of same) {
+        const prev = run[run.length - 1];
+        if (prev && along(it) - it.op.widthM / 2 - (along(prev) + prev.op.widthM / 2) > RUN_MAX_GAP_M) flush();
+        run.push(it);
+      }
+      flush();
+    }
+  }
+  return out;
+}
 
 /**
  * Build CityLook-compatible parallax interior + aperture-safe signage geometry for custom-window apertures in model space (Y-up).
@@ -169,7 +216,9 @@ export function buildApertureGeometry(
     const layer = shopRoomLayerBase + page;
     const h = Math.max(0.2, op.crownM - op.sillM);
     const hw = Math.max(0.1, op.widthM / 2);
-    const aspect = op.widthM / h;
+    const run = item.run && item.run.widthM > op.widthM ? item.run : undefined;
+    // A run's panes share one room as wide as the run: aspect over 1.2 drops the room's side walls (shopInteriorGlsl.ts).
+    const aspect = run ? Math.max(1.25, run.widthM / h) : op.widthM / h;
     const encHex = encodeShopRoomAccent(sub, aspect, SHOP_ROOM_WARMTH[fam]);
     const [ar, ag, ab] = parseHexRgb(encHex);
     const [tr, tg, tb] = parseHexRgb(item.tintHex ?? '#ffffff');
@@ -186,7 +235,7 @@ export function buildApertureGeometry(
       const pz = bz + tz * uM + nz * insetM;
       pos.push(px, py, pz);
       nrm.push(nx, 0, nz);
-      uv.push(Math.max(0, Math.min(1, (uM + hw) / (2 * hw))), Math.max(0, Math.min(1, vM / h)));
+      uv.push(Math.max(0, Math.min(1, run ? (run.offsetM + uM + hw) / run.widthM : (uM + hw) / (2 * hw))), Math.max(0, Math.min(1, vM / h)));
       lay.push(layer);
       const ao = vM > h * 0.85 ? 210 : 248;
       tnt.push(tr, tg, tb, ao);
@@ -207,8 +256,14 @@ export function buildApertureGeometry(
     }
 
     // Aperture-safe signage (tympanum, glass-letters, or interior-hung) using the shared lettering/logo cells
+    // The chain's board in the top of the pane, across the whole pane (every pane of the run, so it reads as one front).
+    const band = item.chainBand && op.head === 'flat' ? { ...item.chainBand, heightM: Math.min(item.chainBand.heightM, h * 0.25) } : undefined;
+    if (band) pushQuad(op, -hw, hw, h - band.heightM, h, insetM + 0.008, FLAT_LAYER, [0, 0, 1, 1], parseHexRgb(band.hex), [255, 255, 255], 255);
+
     if (letterLayer !== undefined && item.sign) {
-      const choice = chooseApertureSign(op, item.sign);
+      const chosen = chooseApertureSign(op, item.sign);
+      // On a chain band the sign sits on the band (its own band quads are then the band's colour, drawn over it).
+      const choice: ApertureSignChoice = band && chosen.kind !== 'none' ? { kind: 'interior-hung', text: chosen.text, ink: chosen.ink, bg: band.hex, vM: h - band.heightM / 2, depthM: 0 } : chosen;
       if (choice.kind !== 'none') {
         const cleanText = choice.text.toUpperCase().replace(/[^A-Z0-9 &' ]+/g, '').trim();
         const layout = glyphLayout(cleanText);

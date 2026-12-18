@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
 import source from './kinkerstraat-49-63-footprints.json';
 
 /**
@@ -84,18 +84,19 @@ const W01_AXES_RIGHT = [
 ];
 
 const W01_WINS: Win[] = [
-  // Ground shopfronts (per pand, kept inside each pand's own wall piece)
-  shop(4.7, 7.2, [0.1, 3.35], C.dark),
-  {s: 13.8, w: 3.2, y: [0.1, 3.2], o: {depth: 0.14, cols: 2, frame: C.oxblood, edge: 0.08}},
-  {s: 17.6, w: 3.2, y: [0.1, 3.2], o: {depth: 0.14, cols: 2, frame: C.oxblood, edge: 0.08}},
-  {s: 20.8, w: 2.4, y: [0.1, 3.2], o: {depth: 0.14, cols: 2, frame: C.oxblood, edge: 0.08}},
-  shop(24.5, 3.6, [0.1, 3.35], C.dark),
-  shop(28.8, 3.6, [0.1, 3.35], C.dark),
-  shop(33.9, 5.0, [0.1, 3.35], C.dark),
-  shop(39.8, 5.2, [0.1, 3.35], C.dark),
-  shop(45.9, 5.0, [0.1, 3.35], C.dark),
-  shop(51.9, 5.0, [0.1, 3.35], C.dark),
-  shop(57.6, 4.4, [0.1, 3.35], C.rose),
+  // Ground shopfronts (per pand, kept inside each pand's own wall piece): open retail bays the live shop layer fills (plan
+  // 2026-12-17); 51's three openings keep their measured piers (one business, three bays), the pui bands stay as surrounds
+  retailBay(4.7, 7.2, [0.1, 3.35]),
+  retailBay(13.8, 3.2, [0.1, 3.2]),
+  retailBay(17.6, 3.2, [0.1, 3.2]),
+  retailBay(20.8, 2.4, [0.1, 3.2]),
+  shop(24.5, 3.6, [0.1, 3.35], C.dark), // 53: dwellings only (BAG woonfunctie, no live shop) keeps its glass
+  retailBay(28.8, 3.6, [0.1, 3.35]),
+  retailBay(33.9, 5.0, [0.1, 3.35]),
+  retailBay(39.8, 5.2, [0.1, 3.35]),
+  retailBay(45.9, 5.0, [0.1, 3.35]),
+  retailBay(51.9, 5.0, [0.1, 3.35]),
+  retailBay(57.6, 4.4, [0.1, 3.35]),
   // Upper T-windows across all 9 pands
   ...W01_AXES_LEFT.flatMap(s => UPPER_YS.map(y => ({s, w: 1.05, y, o: TWIN, across: true}))),
   ...W01_AXES_RIGHT.flatMap(s => UPPER_YS.map(y => ({s, w: 1.05, y, o: TWIN, across: true}))),
@@ -135,8 +136,8 @@ const W01: Front = {
 // ---- w03-247: Bilderdijkstraat side return of 63 Bakery Cafe Mensink (12.33 m) -------------------------------------
 const W03_GLAZED = [5.1, 7.4, 9.3, 11.1];
 const W03_WINS: Win[] = [
-  {...shop(3.4, 4.6, [0.1, 3.2], C.frame), across: true},
-  {...shop(8.6, 3.8, [0.1, 3.2], C.frame), across: true},
+  retailBay(3.4, 4.6, [0.1, 3.2]),
+  retailBay(8.6, 3.8, [0.1, 3.2]),
   ...W03_GLAZED.flatMap(s => UPPER_YS.map(y => ({s, w: 1.15, y, o: TWIN, across: true}))),
 ];
 const W03: Front = {

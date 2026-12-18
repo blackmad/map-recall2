@@ -16,7 +16,10 @@
       "tag": "w01-231",
       "bearing": 231,
       "lengthM": 77.3,
-      "centre": [4.883948, 52.3484035],
+      "centre": [
+        4.883948,
+        52.3484035
+      ],
       "evidence": "photo",
       "panoId": "recording_2025-07-14_12-49-24_01849",
       "capturedAt": "2025-07-14",
@@ -27,28 +30,76 @@
           "id": "barrel-vault-roof",
           "kind": "dome",
           "where": "full 91.9 x 42.2 m hall roof, sweeping shallow arched barrel vault (eaves 12.1 m, ridge 14.5 m) with overhanging silver fascia",
-          "approxSizeM": [91.9, 14.5],
+          "approxSizeM": [
+            91.9,
+            14.5
+          ],
           "plan": "modelled",
-          "how": "Multi-segment curved barrel-vault roof shell with upward normals and overhanging pale aluminium fascia",
+          "how": "extruded barrel slab with white fascia, plus the aerial's glazed ridge rooflight, transverse joints every 11.5 m and solar arrays",
           "seenIn": "Wikimedia:Apollohal.jpg"
         },
         {
           "id": "sw-curtain-wall",
           "kind": "window-shape",
           "where": "upper half of entire 77 m Stadionweg wall (y 5.2-12.0 m), continuous blue-tinted steel-and-glass curtain wall",
-          "approxSizeM": [76.5, 6.8],
+          "approxSizeM": [
+            76.5,
+            6.8
+          ],
           "plan": "modelled",
-          "how": "Continuous recessed blue glazing band divided by regular silver-white vertical steel columns and horizontal transoms",
+          "how": "one continuous cut opening 0.4-76.2 m, 4.65-11.95 m, 0.3 m deep, frame grid at 1.05 m both ways (frameGrids)",
           "seenIn": "recording_2025-07-14_12-49-24_01849"
         },
         {
           "id": "sw-service-doors",
           "kind": "other",
           "where": "lower ochre brick wall near SE entrance end, recessed pale-grey double doors and APOLLOHAL lettering",
-          "approxSizeM": [4.5, 3.8],
+          "approxSizeM": [
+            4.5,
+            3.8
+          ],
           "plan": "modelled",
-          "how": "Recessed pale-grey metal double doors and metallic APOLLOHAL sign beside the entrance canopy",
+          "how": "cut openings: grey doors 15.4-21.2 m and 67-70.7 m, metal door 45.7-51.4 m to the brick top",
           "seenIn": "Wikimedia:Apollohal.jpg"
+        },
+        {
+          "id": "sw-apollohal-letters",
+          "kind": "lettering",
+          "description": "APOLLOHAL in dark letters on the brick wall, near the NW end (6-11.2 m) and again at 61.4-66.6 m, 3.6-4.3 m up",
+          "where": "APOLLOHAL in dark letters on the brick wall, near the NW end (6-11.2 m) and again at 61.4-66.6 m, 3.6-4.3 m up",
+          "approxSizeM": [
+            5.2,
+            0.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-231",
+          "how": "tier-kit blockLetters, twice"
+        },
+        {
+          "id": "sw-round-vents",
+          "kind": "other",
+          "description": "two round vents in the brick wall at 1.7 and 3.1 m, about 2.1 m up",
+          "where": "two round vents in the brick wall at 1.7 and 3.1 m, about 2.1 m up",
+          "approxSizeM": [
+            0.9,
+            0.9
+          ],
+          "plan": "simplified",
+          "seenIn": "w01-231",
+          "how": "square 0.8 m cut openings with dark backs (holedWall cuts rectangles)"
+        },
+        {
+          "id": "sw-downpipes",
+          "kind": "other",
+          "description": "four silver downpipes over the full height at 5.2, 22.6, 40.0 and 57.1 m",
+          "where": "four silver downpipes over the full height at 5.2, 22.6, 40.0 and 57.1 m",
+          "approxSizeM": [
+            0.16,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w01-231",
+          "how": "bars on brackets standing 0.12-0.3 m off the wall"
         }
       ]
     },
@@ -56,31 +107,68 @@
       "tag": "w02-51",
       "bearing": 51,
       "lengthM": 62.3,
-      "centre": [4.884644, 52.348536],
+      "centre": [
+        4.884644,
+        52.348536
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
       "note": "NE flank facing Apollo Hotel / canal side (no street panorama within 35 m); symmetrical ochre lower wall and upper curtain wall inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "ne-flank-inferred",
+          "kind": "other",
+          "description": "inferred from the Stadionweg system (no panorama): clerestory from 7.3 m (clear of the brick house) to the SE corner, brick wall with two grey doors, a metal door, vents and a personnel door, four downpipes",
+          "where": "inferred from the Stadionweg system (no panorama): clerestory from 7.3 m (clear of the brick house) to the SE corner, brick wall with two grey doors, a metal door, vents and a personnel door, four downpipes",
+          "approxSizeM": [
+            84,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-51",
+          "how": "buildApollohal design(): hall NE face"
+        }
+      ]
     },
     {
       "tag": "w03-52",
       "bearing": 52,
       "lengthM": 18.8,
-      "centre": [4.8843555, 52.348777],
+      "centre": [
+        4.8843555,
+        52.348777
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
       "note": "NE setback flank near director's house (no street panorama); plain matching brick/curtain wall inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "ne-annex-inferred",
+          "kind": "other",
+          "description": "inferred: the low NE annex (BAG ring u 7-25.8, 3.6 m) with a door and two windows to the canal side",
+          "where": "inferred: the low NE annex (BAG ring u 7-25.8, 3.6 m) with a door and two windows to the canal side",
+          "approxSizeM": [
+            18.8,
+            3.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w03-52",
+          "how": "annex block in buildBlocks"
+        }
+      ]
     },
     {
       "tag": "w04-322",
       "bearing": 322,
       "lengthM": 16.5,
-      "centre": [4.8840565, 52.348802],
+      "centre": [
+        4.8840565,
+        52.348802
+      ],
       "evidence": "photo",
       "panoId": "recording_2025-07-15_12-19-22_00446",
       "capturedAt": "2025-07-15",
@@ -91,18 +179,24 @@
           "id": "nw-porthole-directors-house",
           "kind": "window-shape",
           "where": "NE corner on Apollolaan, 3-storey warm brown-brick director's house with circular ground-floor porthole window and white-framed ribbon windows",
-          "approxSizeM": [9.5, 9.6],
+          "approxSizeM": [
+            9.5,
+            9.6
+          ],
           "plan": "modelled",
-          "how": "3-storey brick wing with concrete floor bands, circular white-framed porthole window on ground floor and wide horizontal ribbon windows above",
+          "how": "brick house block 0.3 m proud of the hall (photo), round window simplified to a 1.8 m square cut with a 0.9 m frame grid, two ribbon windows 3.75-5.6 and 6.95-8.8 m, white bands",
           "seenIn": "recording_2025-07-15_12-19-22_00446"
         },
         {
           "id": "nw-apollohal-lettering",
           "kind": "lettering",
           "where": "upper arched glass curtain wall facing Apollolaan (y 10.6 m), bold silver-white APOLLOHAL lettering",
-          "approxSizeM": [10.0, 1.4],
+          "approxSizeM": [
+            10.0,
+            1.4
+          ],
           "plan": "modelled",
-          "how": "Silver-white fascia lettering APOLLOHAL mounted across the glazed Apollolaan arch",
+          "how": "blockLetters 'APOLLOHAL' in silver over the Apollolaan clerestory at 9.9 m",
           "seenIn": "recording_2025-07-15_12-19-22_00446"
         }
       ]
@@ -111,7 +205,10 @@
       "tag": "w05-321",
       "bearing": 321,
       "lengthM": 11.1,
-      "centre": [4.8837475, 52.348668],
+      "centre": [
+        4.8837475,
+        52.348668
+      ],
       "evidence": "photo",
       "panoId": "recording_2025-07-15_12-19-22_00441",
       "capturedAt": "2025-07-15",
@@ -122,10 +219,26 @@
           "id": "nw-arched-porches",
           "kind": "canopy",
           "where": "two projecting entrance porches along Apollolaan ground floor, curved transparent barrel-vaulted canopies",
-          "approxSizeM": [3.2, 3.6],
+          "approxSizeM": [
+            3.2,
+            3.6
+          ],
           "plan": "modelled",
           "how": "Two projecting entrance porches with arched silver-framed canopies on the exact BAG projections",
           "seenIn": "recording_2025-07-15_12-19-22_00441"
+        },
+        {
+          "id": "nw-glazed-ground-and-clerestory",
+          "kind": "window-shape",
+          "description": "glazed ground floor (0.15-2.9 m) between and through the porches, pale panel band to 6.1 m under a dark ledge, clerestory 6.35-11.95 m",
+          "where": "glazed ground floor (0.15-2.9 m) between and through the porches, pale panel band to 6.1 m under a dark ledge, clerestory 6.35-11.95 m",
+          "approxSizeM": [
+            35,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w05-321",
+          "how": "cut openings with frame grids on the hall NW face; ledge bar 0.6 m deep"
         }
       ]
     },
@@ -133,7 +246,10 @@
       "tag": "w06-231",
       "bearing": 231,
       "lengthM": 10,
-      "centre": [4.8844175, 52.348066],
+      "centre": [
+        4.8844175,
+        52.348066
+      ],
       "evidence": "photo",
       "panoId": "recording_2025-07-14_12-49-24_01840",
       "capturedAt": "2025-07-14",
@@ -144,7 +260,10 @@
           "id": "sw-cantilever-canopy",
           "kind": "canopy",
           "where": "SE Stadionweg main entrance (y 3.6-4.0 m), wide cantilevered flat silver-white entrance canopy projecting 3.4 m over glazed doors",
-          "approxSizeM": [10.5, 0.45],
+          "approxSizeM": [
+            10.5,
+            0.45
+          ],
           "plan": "modelled",
           "how": "Cantilevered flat pale aluminium canopy slab with dark underside over full-height glazed entrance lobby",
           "seenIn": "recording_2025-07-14_12-49-24_01840"
@@ -155,7 +274,10 @@
       "tag": "w07-321",
       "bearing": 321,
       "lengthM": 8.9,
-      "centre": [4.883882, 52.3487315],
+      "centre": [
+        4.883882,
+        52.3487315
+      ],
       "evidence": "photo",
       "panoId": "recording_2025-07-15_12-19-22_00443",
       "capturedAt": "2025-07-15",
@@ -167,7 +289,10 @@
       "tag": "w08-321",
       "bearing": 321,
       "lengthM": 8.6,
-      "centre": [4.8842225, 52.348829],
+      "centre": [
+        4.8842225,
+        52.348829
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
@@ -179,19 +304,39 @@
       "tag": "w09-50",
       "bearing": 50,
       "lengthM": 5.5,
-      "centre": [4.8842005, 52.348869],
+      "centre": [
+        4.8842005,
+        52.348869
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
       "note": "NE side of director's house (no street panorama); plain brick wall with matching bands inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "ne-house-inferred",
+          "kind": "window-shape",
+          "description": "inferred: the brick house's NE side repeats its NW ribbon windows, with a door below",
+          "where": "inferred: the brick house's NE side repeats its NW ribbon windows, with a door below",
+          "approxSizeM": [
+            7,
+            9.6
+          ],
+          "plan": "modelled",
+          "seenIn": "w09-50",
+          "how": "house block NE face"
+        }
+      ]
     },
     {
       "tag": "w10-141",
       "bearing": 141,
       "lengthM": 5,
-      "centre": [4.8841965, 52.3488365],
+      "centre": [
+        4.8841965,
+        52.3488365
+      ],
       "evidence": "photo",
       "panoId": "Wikimedia:Apollohal.jpg",
       "capturedAt": "2011-08-01",
@@ -202,9 +347,12 @@
           "id": "se-arched-glass-end",
           "kind": "window-shape",
           "where": "full 42.2 m SE end wall, full-height sweeping arched blue glass curtain wall with white steel mullions",
-          "approxSizeM": [42.0, 14.2],
+          "approxSizeM": [
+            42.0,
+            14.2
+          ],
           "plan": "modelled",
-          "how": "Full-height arched blue glazing following the barrel-vault profile with regular vertical silver-white steel columns and horizontal transoms",
+          "how": "ten full-height cut openings 0.2-11.95 m on 4.1 m steel bays, frame grid, arched glass recessed 0.4 m in the tympanum with white mullions (wall inferred: no panorama; aerial shows a glazed strip at this end)",
           "seenIn": "Wikimedia:Apollohal.jpg"
         }
       ]
@@ -213,7 +361,10 @@
       "tag": "w11-231",
       "bearing": 231,
       "lengthM": 4.5,
-      "centre": [4.8844765, 52.34802],
+      "centre": [
+        4.8844765,
+        52.34802
+      ],
       "evidence": "photo",
       "panoId": "recording_2025-07-14_12-49-24_01839",
       "capturedAt": "2025-07-14",
@@ -242,6 +393,11 @@
       "name": "PDOK BAG WFS & 3DBAG LoD2.2 (pand 0363100012134507)",
       "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012134507",
       "licence": "CC BY 4.0 / CC0"
+    },
+    {
+      "name": "PDOK Luchtfoto RGB (Actueel_orthoHR)",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+      "licence": "CC BY 4.0"
     }
   ]
 }

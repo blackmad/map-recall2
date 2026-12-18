@@ -94,19 +94,8 @@
       "atticWindows": 1,
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#d8d4ca",
-       "fascia": true,
-       "fasciaColour": "#d8d4ca",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#383430",
-       "sign": {
-        "text": "ZILCH",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#d8d4ca"
       }
      }
     ],
@@ -183,19 +172,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8ce",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "left",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#343230",
-       "sign": {
-        "text": "ZILCH OUTLET",
-        "textColour": "#2a2824"
-       }
+      "retailSlot": {
+       "paint": "#dcd8ce"
       }
      }
     ],
@@ -290,19 +268,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8ce",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "right",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#2d3b2d",
-       "sign": {
-        "text": "DAILY FRESH",
-        "textColour": "#2b5c34"
-       }
+      "retailSlot": {
+       "paint": "#dcd8ce"
       }
      }
     ],
@@ -381,19 +348,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8ce",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#dcd8ce",
-       "sign": {
-        "text": "CHABROL WINES",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#dcd8ce"
       }
      },
      {
@@ -429,19 +385,8 @@
       "palette": {
        "brick": "#443c38"
       },
-      "shopfront": {
-       "colour": "#2e2928",
-       "fascia": true,
-       "fasciaColour": "#2e2928",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#2e2928",
-       "sign": {
-        "text": "BISTROT NEUF",
-        "textColour": "#d95b43"
-       }
+      "retailSlot": {
+       "paint": "#2e2928"
       }
      }
     ],
@@ -526,19 +471,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e312c",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#2e312c",
-       "sign": {
-        "text": "RANGOLI",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#2e312c"
       }
      }
     ],

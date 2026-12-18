@@ -19,7 +19,15 @@ export interface TriSoup {
   doubleSided?: Uint8Array;
   /** 3 vertex indices per triangle. */
   indices: Uint32Array;
+  /**
+   * Per-triangle: 1 on the lining of a declared open retail bay (buildingRecipe/retailSlot.ts, material extras
+   * `canalhouseSurface: 'void'`). A street ray whose first hit is such a lining is closed (the bay is a lined room the
+   * live shop layer fills, not a hole into the house). Absent = no bays, every check unchanged.
+   */
+  retailBay?: Uint8Array;
 }
+/** How far past its target a ray may reach a retail bay's lining (the void is at most 12 m deep). */
+const RETAIL_BAY_REACH_M = 14;
 
 export interface Thresholds {
   /** Vertex weld tolerance (metres) when finding connected components / edges. */
@@ -911,8 +919,10 @@ export function analyseSoup(soup: TriSoup, overrides: Partial<Thresholds> = {}):
     }
     return best;
   };
+  let firstHitTri = -1;
   const firstHit = (o: V3, d: V3, tMax: number): number => {
     let best = -1;
+    firstHitTri = -1;
     const seen = new Set<number>();
     for (let s = 0; s <= tMax + 0.5; s += 0.5) {
       const m = Math.min(s, tMax);
@@ -923,7 +933,7 @@ export function analyseSoup(soup: TriSoup, overrides: Partial<Thresholds> = {}):
         seen.add(u);
         const [a, b, c] = tri(soup, u);
         const t = rayTriangle(o, d, a, b, c, tMax);
-        if (t >= 0 && (best < 0 || t < best)) best = t;
+        if (t >= 0 && (best < 0 || t < best)) { best = t; firstHitTri = u; }
       }
     }
     return best;
@@ -1074,6 +1084,8 @@ export function analyseSoup(soup: TriSoup, overrides: Partial<Thresholds> = {}):
             else if (low[iz * cw + ix] >= h + 3 && th.standoffDecks.some(sd => sd.lateral === true && inPolygon(target[0], target[2], standoffStrip(sd))
               && firstHit(target, standoffInward(sd), sd.reach + 1) > 0)) hit = 1;
           }
+          // A declared open retail bay: the ray runs into its lined void and meets the lining (its back, a jamb or the floor).
+          if (hit < 0 && soup.retailBay && firstHit(o, [dx, 0, dz], 4 + RETAIL_BAY_REACH_M) > 0 && soup.retailBay[firstHitTri]) hit = 1;
           if (hit < 0) {
             seeThrough.rays++;
             if (seeThrough.points.length < 40) seeThrough.points.push(target);

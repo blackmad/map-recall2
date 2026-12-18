@@ -358,21 +358,12 @@
    "overrides": {
     "fronts": [
      {
-      "shopfront": {
-       "colour": "dark-green",
-       "fascia": false,
+      "retailSlot": {
+       "paint": "dark-green",
        "bays": [
         2,
         2
-       ],
-       "displayWindows": 1,
-       "stallriser": "low",
-       "sign": {
-        "text": "NIDA WASSERIJ STOMERIJ",
-        "textColour": "#1c3f7a",
-        "background": "white",
-        "mount": "wall"
-       }
+       ]
       }
      }
     ]

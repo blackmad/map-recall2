@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, boxDormer, defaultRowZone, gableCrown, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-206-242-footprints.json';
 
@@ -30,11 +30,14 @@ const PANDS: [number, number][] = [
   [40.61, 44.82], [44.82, 48.92], [50.14, 53.02], [54.78, 65.32], [65.32, 73.63], [73.64, 78.08],
 ];
 
+/** Panden whose ground storey is a dwelling (BAG woonfunctie only, no live shop): 240, 222, 220, 218 keep their glazed pane. */
+const RESIDENTIAL_GROUND = new Set([1, 9, 10, 11]);
 const W01_WINS: Win[] = [];
 const TRIM_AXES: number[] = [];
 PANDS.forEach(([s0, s1], i) => {
   const w = s1 - s0, c = (s0 + s1) / 2;
-  W01_WINS.push(shop(c, Math.max(2.0, w - 1.1), [0.1, 3.35], C.dark));
+  // ordinary shopfronts: an open retail bay the live shop layer fills (plan 2026-12-17)
+  W01_WINS.push(RESIDENTIAL_GROUND.has(i) ? shop(c, Math.max(2.0, w - 1.1), [0.1, 3.35], C.dark) : retailBay(c, Math.max(2.0, w - 1.1), [0.1, 3.35]));
   const n = w > 9.5 ? 6 : w > 7.5 ? 4 : w > 4.2 ? 3 : 2;
   const pitch = (w - 0.8) / n;
   for (let k = 0; k < n; k++) {
@@ -62,8 +65,7 @@ const W01: Front = {
     slab(b, F.f, 36.5, 13.85, 8.1, 0.24, 0.28, C.white, 0);
     slab(b, F.f, 47.0, 13.05, 12.4, 0.24, 0.28, C.white, 0);
     slab(b, F.f, 66.2, 13.3, 23.0, 0.26, 0.32, C.white, 0);
-    // Action + Etos continuous cream fascia band
-    slab(b, F.f, 64.2, 3.82, 18.6, 0.36, 0.14, C.white, 0);
+    // (the Action + Etos cream fascia band is the tenants': the live shop layer draws it)
     // White sill/speklagen courses on Action + Etos + Tex & Leder
     for (const y of [4.08, 7.04, 9.94]) slab(b, F.f, 66.2, y, 22.8, 0.12, 0.09, C.white, 0);
     for (const s of TRIM_AXES) for (const y of UPPER) blockedHead(b, F, s, 0.95, y[1], C.white);

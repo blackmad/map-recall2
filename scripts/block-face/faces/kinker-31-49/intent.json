@@ -35,19 +35,11 @@
      "windowShare": 0.64
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "entrance": "none",
-      "glazing": "single",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "black"
-      },
-      "awning": {
-       "style": "fabric-straight",
-       "colour": "#2f5a3a"
       },
       "evidence": "strip.jpg 2024-12-11 pand 1: white pui with a dark green frame, a coffee-cup logo on the glass, black house door right"
      }
@@ -84,12 +76,8 @@
      "windowShare": 0.64
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "black",
       "evidence": "strip.jpg 2024-12-11 pand 2: dark shop between white pilasters, PIZZ.. letters on the stall board"
      }
     },
@@ -141,12 +129,8 @@
      "windowShare": 0.64
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "entrance": "left",
-      "glazing": "single",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg 2024-12-11 pand 3: white pui, a door with a 35 transom left; a truck hides the glass"
      }
     },
@@ -195,13 +179,8 @@
      "windowShare": 0.64
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "De Hoge Bi Fietswinkel",
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg 2024-12-11 pand 4: white pui, display glass left, door right, bicycles in front; OSM node 926571671 shop=bicycle"
      }
     },
@@ -257,19 +236,8 @@
      "windowShare": 0.64
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Kapsalon Pronto",
-      "sign": {
-       "text": "KAPSALON PRONTO",
-       "textColour": "#ffffff",
-       "mount": "fascia",
-       "background": "#4b2a6a"
-      },
-      "entrance": "left",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "black"
@@ -323,13 +291,8 @@
      "windowShare": 0.64
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": true,
-      "name": "Madam Fifi",
-      "entrance": "right",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "black",
       "evidence": "strip.jpg 2024-12-11 pand 6: black shop, red-papered glass with a white script name, orange board on the fascia; OSM node 7533672000"
      }
     },
@@ -385,13 +348,8 @@
      "windowShare": 0.64
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": true,
-      "name": "Tandoori Express",
-      "entrance": "none",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "black",
       "residentialDoor": {
        "side": "right",
        "colour": "#2e3a40"
@@ -450,13 +408,8 @@
      "windowShare": 0.64
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "fasciaColour": "#1e1e1e",
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "left",
        "colour": "#2e3a40"
@@ -513,13 +466,8 @@
      "windowShare": 0.64
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "entrance": "none",
-      "glazing": "split",
-      "displayWindows": 3,
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "left",
        "colour": "#2e3a40"
@@ -580,18 +528,8 @@
      "cornice": "bracketed"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#1f3a32",
-      "fascia": true,
-      "name": "Excellent Tailor & Dry Cleaning",
-      "sign": {
-       "text": "EXCELLENT TAILOR & DRY CLEANING",
-       "textColour": "#e8e2cc",
-       "mount": "fascia"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "#1f3a32",
       "residentialDoor": {
        "side": "right",
        "colour": "black"

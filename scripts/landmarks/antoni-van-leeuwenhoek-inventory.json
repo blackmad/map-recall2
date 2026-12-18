@@ -4,9 +4,11 @@
   "pand": "0363100012149452",
   "brief": "scripts/landmarks/antoni-van-leeuwenhoek-brief.md",
   "signature": [
-    "w01-269-window-shape-1",
     "w02-179-canopy-1",
-    "w06-89-window-shape-1"
+    "w02-179-lettering-1",
+    "w06-89-window-shape-1",
+    "w01-269-window-shape-1",
+    "w02-179-sign-1"
   ],
   "walls": [
     {
@@ -25,8 +27,8 @@
         {
           "id": "w01-269-window-shape-1",
           "kind": "window-shape",
-          "description": "dark-framed multi-storey horizontal ribbon clinical and research wing",
-          "where": "w01-269: dark-framed multi-storey horizontal ribbon clinical and research wing",
+          "description": "west front: on the right a five-storey dark curtain wall (storey-high glazing on a 1.5 m grid, dark fins) partly on pilotis; on the left a cream stone block with long framed ribbon windows; between them a low exposed-aggregate block with a service door and a white-panel plant volume",
+          "where": "w01-269: west front: on the right a five-storey dark curtain wall (storey-high glazing on a 1.5 m grid, dark fins) partly on pilotis; on the left a cream stone block with long framed ribbon windows; between them a low exposed-aggregate block with a service door and a white-panel plant volume",
           "approxSizeM": [
             100,
             26
@@ -53,15 +55,69 @@
         {
           "id": "w02-179-canopy-1",
           "kind": "canopy",
-          "description": "pale cream limestone hospital entrance podium along Plesmanlaan with wide glazed main lobby",
-          "where": "w02-179: pale cream limestone hospital entrance podium along Plesmanlaan with wide glazed main lobby",
+          "description": "Plesmanlaan front: a cream limestone box (about 79 x 12 m) floating on dark round columns over a fully glazed recessed ground storey (the main entrance), one long dark ribbon window at 8.3-9.5 m over 72 % of its length",
+          "where": "w02-179: Plesmanlaan front: a cream limestone box (about 79 x 12 m) floating on dark round columns over a fully glazed recessed ground storey (the main entrance), one long dark ribbon window at 8.3-9.5 m over 72 % of its length",
           "approxSizeM": [
-            74,
-            12
+            79,
+            18
           ],
           "plan": "modelled",
           "seenIn": "w02-179",
           "crop": "w02-179.jpg"
+        },
+        {
+          "id": "w02-179-lettering-1",
+          "kind": "lettering",
+          "description": "ANTONI VAN LEEUWENHOEK in three dark lines and NEDERLANDS KANKER INSTITUUT under it, right of centre on the stone box",
+          "where": "w02-179: ANTONI VAN LEEUWENHOEK in three dark lines and NEDERLANDS KANKER INSTITUUT under it, right of centre on the stone box",
+          "approxSizeM": [
+            7,
+            4
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-179",
+          "crop": "w02-179.jpg"
+        },
+        {
+          "id": "w02-179-sign-1",
+          "kind": "sign",
+          "description": "red outline logo of Antoni van Leeuwenhoek's long-haired head in profile, beside the lettering",
+          "where": "w02-179: red outline logo of Antoni van Leeuwenhoek's long-haired head in profile, beside the lettering",
+          "approxSizeM": [
+            2.6,
+            3.7
+          ],
+          "plan": "simplified",
+          "seenIn": "w02-179",
+          "crop": "w02-179.jpg",
+          "how": "a dozen red outline strokes (hair, face, chin, eye) 7 cm proud, from the w02 crop; the drawing is not traced"
+        },
+        {
+          "id": "w02-179-colonnade-1",
+          "kind": "colonnade",
+          "description": "dark round columns about 7.5 m apart standing in the glazed recess under the stone box",
+          "where": "w02-179: dark round columns about 7.5 m apart standing in the glazed recess under the stone box",
+          "approxSizeM": [
+            79,
+            5.4
+          ],
+          "plan": "modelled",
+          "seenIn": "w02-179",
+          "crop": "w02-179.jpg"
+        },
+        {
+          "id": "w02-179-canopy-2",
+          "kind": "canopy",
+          "description": "cantilevered stone box end over a glazed atrium at the east end of the front",
+          "where": "w02-179: cantilevered stone box end over a glazed atrium at the east end of the front",
+          "approxSizeM": [
+            16,
+            6
+          ],
+          "plan": "simplified",
+          "seenIn": "w02-179",
+          "crop": "w02-179.jpg",
+          "how": "the 3DBAG roof levels give the atrium and the box end; the cantilever soffit is not modelled separately"
         }
       ]
     },
@@ -81,8 +137,8 @@
         {
           "id": "w03-359-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w03-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "inferred (no panorama): the wall takes the system of its block as seen on the photographed walls of the same block - exposed-aggregate bands and dark window bands on the ward towers, framed ribbon windows in cream stone on the west wings",
+          "where": "w03-359: inferred (no panorama): the wall takes the system of its block as seen on the photographed walls of the same block - exposed-aggregate bands and dark window bands on the ward towers, framed ribbon windows in cream stone on the west wings",
           "approxSizeM": [
             24,
             12
@@ -108,8 +164,8 @@
         {
           "id": "w04-359-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w04-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "inferred (no panorama): the wall takes the system of its block as seen on the photographed walls of the same block - exposed-aggregate bands and dark window bands on the ward towers, framed ribbon windows in cream stone on the west wings",
+          "where": "w04-359: inferred (no panorama): the wall takes the system of its block as seen on the photographed walls of the same block - exposed-aggregate bands and dark window bands on the ward towers, framed ribbon windows in cream stone on the west wings",
           "approxSizeM": [
             24,
             12
@@ -135,8 +191,8 @@
         {
           "id": "w05-269-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w05-269: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "inferred (no panorama): the wall takes the system of its block as seen on the photographed walls of the same block - exposed-aggregate bands and dark window bands on the ward towers, framed ribbon windows in cream stone on the west wings",
+          "where": "w05-269: inferred (no panorama): the wall takes the system of its block as seen on the photographed walls of the same block - exposed-aggregate bands and dark window bands on the ward towers, framed ribbon windows in cream stone on the west wings",
           "approxSizeM": [
             24,
             12
@@ -162,11 +218,37 @@
         {
           "id": "w06-89-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w06-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "east wing: exposed-aggregate spandrel bands with ribbon windows divided by white mullions over three storeys; behind it the ward tower with a blue-edged overhanging flat roof and a teal round stair tube",
+          "where": "w06-89: east wing: exposed-aggregate spandrel bands with ribbon windows divided by white mullions over three storeys; behind it the ward tower with a blue-edged overhanging flat roof and a teal round stair tube",
+          "approxSizeM": [
+            39,
+            12
+          ],
+          "plan": "modelled",
+          "seenIn": "w06-89",
+          "crop": "w06-89.jpg"
+        },
+        {
+          "id": "w06-89-tower-1",
+          "kind": "tower",
+          "description": "teal round stair tubes standing on the ends of the east ward tower's east front",
+          "where": "w06-89: teal round stair tubes standing on the ends of the east ward tower's east front",
+          "approxSizeM": [
+            2.2,
+            22
+          ],
+          "plan": "modelled",
+          "seenIn": "w06-89",
+          "crop": "w06-89.jpg"
+        },
+        {
+          "id": "w06-89-other-1",
+          "kind": "other",
+          "description": "blue-edged flat roof slab overhanging the top floor of the ward towers",
+          "where": "w06-89: blue-edged flat roof slab overhanging the top floor of the ward towers",
           "approxSizeM": [
             24,
-            12
+            0.5
           ],
           "plan": "modelled",
           "seenIn": "w06-89",
@@ -190,8 +272,8 @@
         {
           "id": "w07-89-window-shape-1",
           "kind": "window-shape",
-          "description": "pale concrete and blue-teal modular hospital clinic wing under tall stepped ward tower",
-          "where": "w07-89: pale concrete and blue-teal modular hospital clinic wing under tall stepped ward tower",
+          "description": "two-storey modular units in front of the east ward tower: dark grey frames, windows over green spandrel panels; the ward tower behind: exposed-aggregate bands and dark window bands (mostly drawn blinds) with white mullions",
+          "where": "w07-89: two-storey modular units in front of the east ward tower: dark grey frames, windows over green spandrel panels; the ward tower behind: exposed-aggregate bands and dark window bands (mostly drawn blinds) with white mullions",
           "approxSizeM": [
             36,
             18
@@ -218,11 +300,11 @@
         {
           "id": "w08-89-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w08-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "low east wing: a dark glazed band (upper row of dark panels over a glazed lower row on a 2.7 m grid) under a pale coping, with the teal pergola beyond",
+          "where": "w08-89: low east wing: a dark glazed band (upper row of dark panels over a glazed lower row on a 2.7 m grid) under a pale coping, with the teal pergola beyond",
           "approxSizeM": [
-            24,
-            12
+            38,
+            4
           ],
           "plan": "modelled",
           "seenIn": "w08-89",
@@ -246,11 +328,11 @@
         {
           "id": "w09-89-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w09-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "north-east stone block: cream stone panels with framed ribbon windows of staggered lengths, standing on dark columns over a recessed glazed ground storey; a dark recessed top storey",
+          "where": "w09-89: north-east stone block: cream stone panels with framed ribbon windows of staggered lengths, standing on dark columns over a recessed glazed ground storey; a dark recessed top storey",
           "approxSizeM": [
-            24,
-            12
+            28,
+            16
           ],
           "plan": "modelled",
           "seenIn": "w09-89",
@@ -274,11 +356,11 @@
         {
           "id": "w10-89-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w10-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "east ward tower over a three-storey exposed-aggregate wing: ribbon windows with white mullions, a teal-blue clad ground-storey bay",
+          "where": "w10-89: east ward tower over a three-storey exposed-aggregate wing: ribbon windows with white mullions, a teal-blue clad ground-storey bay",
           "approxSizeM": [
             24,
-            12
+            34
           ],
           "plan": "modelled",
           "seenIn": "w10-89",
@@ -302,10 +384,10 @@
         {
           "id": "w11-269-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w11-269: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "cream stone wing with long framed ribbon windows; brick garden wall in front",
+          "where": "w11-269: cream stone wing with long framed ribbon windows; brick garden wall in front",
           "approxSizeM": [
-            24,
+            23,
             12
           ],
           "plan": "modelled",
@@ -330,11 +412,11 @@
         {
           "id": "w12-271-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w12-271: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "the east end of the Plesmanlaan box cantilevered over the entrance; behind, the west ward tower with exposed-aggregate bands and a teal stair tube",
+          "where": "w12-271: the east end of the Plesmanlaan box cantilevered over the entrance; behind, the west ward tower with exposed-aggregate bands and a teal stair tube",
           "approxSizeM": [
-            24,
-            12
+            21,
+            30
           ],
           "plan": "modelled",
           "seenIn": "w12-271",
@@ -358,11 +440,11 @@
         {
           "id": "w13-298-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w13-298: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "pale green-grey metal-panel lab volume, its panels in horizontal courses, three small staggered windows, a glazed recessed ground storey under a raking cut; the ward tower behind",
+          "where": "w13-298: pale green-grey metal-panel lab volume, its panels in horizontal courses, three small staggered windows, a glazed recessed ground storey under a raking cut; the ward tower behind",
           "approxSizeM": [
-            24,
-            12
+            20,
+            15
           ],
           "plan": "modelled",
           "seenIn": "w13-298",
@@ -386,11 +468,11 @@
         {
           "id": "w14-60-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w14-60: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "pale green-grey metal-panel volume with a few staggered small windows over a slatted ground-floor enclosure",
+          "where": "w14-60: pale green-grey metal-panel volume with a few staggered small windows over a slatted ground-floor enclosure",
           "approxSizeM": [
-            24,
-            12
+            20,
+            10
           ],
           "plan": "modelled",
           "seenIn": "w14-60",
@@ -414,11 +496,11 @@
         {
           "id": "w15-89-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w15-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "cream stone panels with framed windows beside a dark curtain-wall bay",
+          "where": "w15-89: cream stone panels with framed windows beside a dark curtain-wall bay",
           "approxSizeM": [
-            24,
-            12
+            20,
+            15
           ],
           "plan": "modelled",
           "seenIn": "w15-89",
@@ -442,10 +524,10 @@
         {
           "id": "w16-359-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w16-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "white rendered wing with long ribbon windows behind trees and a glazed porch",
+          "where": "w16-359: white rendered wing with long ribbon windows behind trees and a glazed porch",
           "approxSizeM": [
-            24,
+            19,
             12
           ],
           "plan": "modelled",
@@ -470,8 +552,8 @@
         {
           "id": "w17-89-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w17-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "inferred (no panorama): the wall takes the system of its block as seen on the photographed walls of the same block - exposed-aggregate bands and dark window bands on the ward towers, framed ribbon windows in cream stone on the west wings",
+          "where": "w17-89: inferred (no panorama): the wall takes the system of its block as seen on the photographed walls of the same block - exposed-aggregate bands and dark window bands on the ward towers, framed ribbon windows in cream stone on the west wings",
           "approxSizeM": [
             24,
             12
@@ -497,11 +579,11 @@
         {
           "id": "w18-89-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w18-89: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "pale green metal cladding with one small window behind a teal steel pergola frame",
+          "where": "w18-89: pale green metal cladding with one small window behind a teal steel pergola frame",
           "approxSizeM": [
-            24,
-            12
+            18,
+            6
           ],
           "plan": "modelled",
           "seenIn": "w18-89",
@@ -525,11 +607,11 @@
         {
           "id": "w19-269-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w19-269: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "the west end of the Plesmanlaan box: dark ribbed metal cladding, blind but for one square window - the real wall is this plain; modelled with its cladding courses and the window",
+          "where": "w19-269: the west end of the Plesmanlaan box: dark ribbed metal cladding, blind but for one square window - the real wall is this plain; modelled with its cladding courses and the window",
           "approxSizeM": [
-            24,
-            12
+            15,
+            17
           ],
           "plan": "modelled",
           "seenIn": "w19-269",
@@ -553,11 +635,24 @@
         {
           "id": "w20-179-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w20-179: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "low teal-blue clad wing with small strip windows and a clerestory behind a teal steel pergola frame",
+          "where": "w20-179: low teal-blue clad wing with small strip windows and a clerestory behind a teal steel pergola frame",
           "approxSizeM": [
-            24,
-            12
+            17,
+            7
+          ],
+          "plan": "modelled",
+          "seenIn": "w20-179",
+          "crop": "w20-179.jpg"
+        },
+        {
+          "id": "w20-179-other-1",
+          "kind": "other",
+          "description": "teal steel pergola frame (posts and top rail) in front of the low south-east wings",
+          "where": "w20-179: teal steel pergola frame (posts and top rail) in front of the low south-east wings",
+          "approxSizeM": [
+            16,
+            7.2
           ],
           "plan": "modelled",
           "seenIn": "w20-179",
@@ -581,11 +676,11 @@
         {
           "id": "w21-179-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w21-179: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "low teal-blue clad wing with strip windows behind the teal pergola",
+          "where": "w21-179: low teal-blue clad wing with strip windows behind the teal pergola",
           "approxSizeM": [
-            24,
-            12
+            17,
+            7
           ],
           "plan": "modelled",
           "seenIn": "w21-179",
@@ -609,10 +704,10 @@
         {
           "id": "w22-359-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w22-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "pale green-grey metal panels over a glazed recessed ground storey; the stone and exposed-aggregate blocks round the court",
+          "where": "w22-359: pale green-grey metal panels over a glazed recessed ground storey; the stone and exposed-aggregate blocks round the court",
           "approxSizeM": [
-            24,
+            15,
             12
           ],
           "plan": "modelled",
@@ -637,11 +732,11 @@
         {
           "id": "w23-180-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w23-180: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "dark curtain wall of the west research wing seen from the south",
+          "where": "w23-180: dark curtain wall of the west research wing seen from the south",
           "approxSizeM": [
-            24,
-            12
+            14,
+            20
           ],
           "plan": "modelled",
           "seenIn": "w23-180",
@@ -665,8 +760,8 @@
         {
           "id": "w24-179-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w24-179: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "inferred (no panorama): the wall takes the system of its block as seen on the photographed walls of the same block - exposed-aggregate bands and dark window bands on the ward towers, framed ribbon windows in cream stone on the west wings",
+          "where": "w24-179: inferred (no panorama): the wall takes the system of its block as seen on the photographed walls of the same block - exposed-aggregate bands and dark window bands on the ward towers, framed ribbon windows in cream stone on the west wings",
           "approxSizeM": [
             24,
             12
@@ -692,11 +787,11 @@
         {
           "id": "w25-0-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w25-0: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "cream stone panels with a dark mesh-screened stair bay",
+          "where": "w25-0: cream stone panels with a dark mesh-screened stair bay",
           "approxSizeM": [
-            24,
-            12
+            13,
+            15
           ],
           "plan": "modelled",
           "seenIn": "w25-0",
@@ -720,11 +815,11 @@
         {
           "id": "w26-359-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w26-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "white rendered wing with ribbon windows behind trees",
+          "where": "w26-359: white rendered wing with ribbon windows behind trees",
           "approxSizeM": [
-            24,
-            12
+            13,
+            10
           ],
           "plan": "modelled",
           "seenIn": "w26-359",
@@ -748,11 +843,11 @@
         {
           "id": "w27-359-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w27-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "glazed entrance bay (curtain wall) under the ward tower, seen across the north forecourt",
+          "where": "w27-359: glazed entrance bay (curtain wall) under the ward tower, seen across the north forecourt",
           "approxSizeM": [
-            24,
-            12
+            12,
+            10
           ],
           "plan": "modelled",
           "seenIn": "w27-359",
@@ -776,15 +871,16 @@
         {
           "id": "w28-179-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w28-179: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "yellow-brick low pavilion with glazed doors and the teal pergola",
+          "where": "w28-179: yellow-brick low pavilion with glazed doors and the teal pergola",
           "approxSizeM": [
-            24,
-            12
+            12,
+            5
           ],
-          "plan": "modelled",
+          "plan": "simplified",
           "seenIn": "w28-179",
-          "crop": "w28-179.jpg"
+          "crop": "w28-179.jpg",
+          "how": "drawn in the teal-blue low-wing system; the yellow brick is not separated"
         }
       ]
     },
@@ -804,15 +900,16 @@
         {
           "id": "w29-90-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w29-90: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "curved teal-blue clad ground-storey wing under the ward tower",
+          "where": "w29-90: curved teal-blue clad ground-storey wing under the ward tower",
           "approxSizeM": [
-            24,
-            12
+            11,
+            6
           ],
-          "plan": "modelled",
+          "plan": "simplified",
           "seenIn": "w29-90",
-          "crop": "w29-90.jpg"
+          "crop": "w29-90.jpg",
+          "how": "curved in the photo, drawn on the straight 3DBAG edges"
         }
       ]
     },
@@ -832,11 +929,11 @@
         {
           "id": "w30-359-window-shape-1",
           "kind": "window-shape",
-          "description": "horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
-          "where": "w30-359: horizontal ribbon hospital glazing on pale stone and blue-grey clinical wings",
+          "description": "white wing behind trees",
+          "where": "w30-359: white wing behind trees",
           "approxSizeM": [
-            24,
-            12
+            11,
+            10
           ],
           "plan": "modelled",
           "seenIn": "w30-359",

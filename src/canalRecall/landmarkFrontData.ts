@@ -3,6 +3,7 @@
 // which are drawing references only: no pixels are used. x runs along the wall from
 // its start, z up from the pavement, both in metres.
 import { compileStorefront } from './storefronts.js';
+import { SPEC_ROOMS_SKIP, specGlassStamps, specRoomsOn } from './specRooms.js';
 import { STOREFRONT_SPECS } from './storefrontSpecs.js';
 import { STOREFRONT_WALLS } from './storefrontWalls.generated.js';
 import { STOREFRONT_SPEC_FIT } from './storefrontSpecFit.generated.js';
@@ -392,8 +393,10 @@ const SPEC_STAMP = new Map<Front, FrontSpecStamp>();
 export const STOREFRONT_BY_SLUG: ReadonlyMap<string, Front> = new Map(Object.entries(STOREFRONT_SPECS).flatMap(([slug, spec]) => {
   const wall = STOREFRONT_WALLS[slug];
   if (!spec || !wall) return [];
-  if (!specFitOn()) return [[slug, compileStorefront(slug, spec, wall)] as const];
-  const fit = STOREFRONT_SPEC_FIT[slug], front = compileStorefront(slug, fit ? fitSpec(spec, fit) : spec, wall);
+  // Lane 2d-f (`?specRooms=0` off, specRooms.ts): the shop windows open onto a room in the carrying pand.
+  const opts = specRoomsOn() && !SPEC_ROOMS_SKIP.has(slug) ? { rooms: true } : {};
+  if (!specFitOn()) return [[slug, compileStorefront(slug, spec, wall, opts)] as const];
+  const fit = STOREFRONT_SPEC_FIT[slug], front = compileStorefront(slug, fit ? fitSpec(spec, fit) : spec, wall, opts);
   if (front.storefront) SPEC_STAMP.set(front, [wall.start[0], wall.start[1], wall.end[0], wall.end[1], front.outline[0][0] / wall.lengthM, front.outline[front.outline.length - 1][0] / wall.lengthM, slug]);
   return [[slug, front] as const];
 }));
@@ -404,6 +407,8 @@ export const FRONT_LIST: readonly Front[] = [...Object.values(FRONTS), ...STOREF
 export const FRONT_PART_IDS: ReadonlySet<string> = new Set(FRONT_LIST.flatMap(f => f.ids));
 const FRONT_OF = new Map(FRONT_LIST.flatMap(f => f.ids.map(id => [id, f] as const)));
 
+/** The frame buildingSpecialChunks places the kit fronts in (threeBuildingFeatures.ts ORIGIN; not imported: that pulls the mesher in). */
+const KIT_ORIGIN = { lng: 4.9, lat: 52.37 };
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
 
 /**
@@ -417,6 +422,7 @@ export function decorateFront<T extends GeoFeature>(feature: T): T {
   const capped = front.bodyTopM != null && Number.isFinite(height) ? Math.min(height, front.bodyTopM) : height;
   // A storefront leaves its building alone: generic upper storeys, own height and colour.
   const stamp = SPEC_STAMP.get(front);
-  if (front.storefront) return { ...feature, properties: { ...feature.properties, frontCarrier: front.name, ...(front.carrierHex ? { colour: front.carrierHex, sideColour: front.carrierHex } : {}), ...(stamp ? { frontSpec: stamp } : {}) } };
+  const glass = front.roomGlass?.length && front.ids[0] === feature.properties.id ? specGlassStamps(front.start, front.end, front.roomGlass, KIT_ORIGIN) : undefined;
+  if (front.storefront) return { ...feature, properties: { ...feature.properties, frontCarrier: front.name, ...(front.carrierHex ? { colour: front.carrierHex, sideColour: front.carrierHex } : {}), ...(stamp ? { frontSpec: stamp } : {}), ...(glass?.length ? { frontGlass: glass, ...(front.roomGlassHex ? { frontGlassHex: front.roomGlassHex } : {}) } : {}) } };
   return { ...feature, properties: { ...feature.properties, frontCarrier: front.name, height: capped, sideColour: front.hex, colour: front.hex } };
 }

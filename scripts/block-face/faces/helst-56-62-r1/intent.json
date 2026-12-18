@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1884-bracketed-hood",
     "ground": {
-     "shopfront": {
-      "colour": "#372e2a",
-      "fascia": true,
-      "name": "Eggs Benaddicted",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#372e2a",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -74,13 +69,8 @@
    "type": {
     "type": "pijp-1884-bracketed-hood",
     "ground": {
-     "shopfront": {
-      "colour": "#494643",
-      "fascia": true,
-      "name": "Eland & Vanderhelst",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#494643",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

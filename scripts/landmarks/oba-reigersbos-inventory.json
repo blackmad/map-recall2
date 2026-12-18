@@ -4,9 +4,10 @@
   "pand": "0363100012073560",
   "brief": "scripts/landmarks/oba-reigersbos-brief.md",
   "signature": [
-    "w04-260-canopy-1",
+    "w06-255-colonnade-1",
     "w05-250-window-shape-1",
-    "w06-255-colonnade-1"
+    "w04-260-canopy-1",
+    "w02-345-glass-gables"
   ],
   "walls": [
     {
@@ -23,18 +24,55 @@
       "checked": true,
       "items": [
         {
-          "id": "w01-75-window-shape-1",
+          "id": "w01-75-office-grid",
           "kind": "window-shape",
-          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
-          "where": "wall w01-75 (undefined)",
+          "where": "east face, storeys 2-4 (4.4-12.7 m)",
           "approxSizeM": [
             56,
-            17
+            8.3
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "Three storeys of 1.6 m windows on a 1.8 m bay cut with reveals, white mullion, concrete sills, proud stone spandrel bands between storeys; continued across both cores",
+          "seenIn": "TMX7315120208-000089_pano_0000_006228"
+        },
+        {
+          "id": "w01-75-grey-top-storey",
+          "kind": "other",
+          "where": "east face, top storey 13.3-16.65 m",
+          "approxSizeM": [
+            56,
+            3.4
+          ],
+          "plan": "modelled",
+          "how": "Grey-clad top storey with two-bay windows in about every fifth bay, concrete coping",
+          "seenIn": "TMX7315120208-000089_pano_0000_006228"
+        },
+        {
+          "id": "w01-75-brick-ground",
+          "kind": "window-shape",
+          "where": "east face, ground storey",
+          "approxSizeM": [
+            56,
+            3.5
+          ],
+          "plan": "modelled",
+          "how": "Brick ground storey with framed windows and service doors every third bay under a dark band; glazed core entrances with concrete canopies",
+          "seenIn": "TMX7315120208-000089_pano_0000_006228"
+        },
+        {
+          "id": "w01-75-masts",
+          "kind": "other",
+          "where": "roof of the north and south slabs",
+          "approxSizeM": [
+            1,
+            7
+          ],
+          "plan": "modelled",
+          "how": "Lattice masts with a dish on the north and south slabs, roof hatches; louvre bands on the cores above the slab roofs",
+          "seenIn": "TMX7315120208-000089_pano_0000_006228"
         }
-      ]
+      ],
+      "note": "East face on the car park: the three office slabs and two cores reach the ground here."
     },
     {
       "tag": "w02-345",
@@ -50,18 +88,55 @@
       "checked": true,
       "items": [
         {
-          "id": "w02-345-window-shape-1",
+          "id": "w02-345-glass-block-stair",
           "kind": "window-shape",
-          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
-          "where": "wall w02-345 (undefined)",
+          "where": "north slab end, full height",
           "approxSizeM": [
-            38,
-            17
+            1.5,
+            12
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "Glass-block stair strip about a third in from the west end (opening with a 0.5 m white joint grid), grey concrete end wall",
+          "seenIn": "TMX7316010203-001224_pano_0001_001874"
+        },
+        {
+          "id": "w02-345-top-ribbon",
+          "kind": "window-shape",
+          "where": "north slab end, top storey",
+          "approxSizeM": [
+            12,
+            1.7
+          ],
+          "plan": "modelled",
+          "how": "Ribbon windows either side of the stair strip under the coping",
+          "seenIn": "TMX7316010203-001224_pano_0001_001874"
+        },
+        {
+          "id": "w02-345-block-wall-band",
+          "kind": "other",
+          "where": "north foot of the slab",
+          "approxSizeM": [
+            14,
+            4.6
+          ],
+          "plan": "modelled",
+          "how": "Split-face block ground storey with a white concrete band at 3.4-4.6 m and a service door",
+          "seenIn": "TMX7316010203-001224_pano_0001_001874"
+        },
+        {
+          "id": "w02-345-glass-gables",
+          "kind": "other",
+          "where": "library hall, north end",
+          "approxSizeM": [
+            14,
+            4.6
+          ],
+          "plan": "modelled",
+          "how": "Five-ridge zigzag glass roof from 3DBAG (3.5 -> 4.55 m) with glass gable triangles, white ridge bars and posts; white-framed glazed wall on a low white base below",
+          "seenIn": "TMX7316010203-001224_pano_0001_001874"
         }
-      ]
+      ],
+      "note": "North end: the north slab end over the split-face block wall, the library hall with glass gables to the east."
     },
     {
       "tag": "w03-165",
@@ -77,18 +152,31 @@
       "checked": true,
       "items": [
         {
-          "id": "w03-165-window-shape-1",
+          "id": "w03-165-hall-glazing",
           "kind": "window-shape",
-          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
-          "where": "wall w03-165 (undefined)",
+          "where": "library hall south side",
           "approxSizeM": [
-            29,
-            17
+            14,
+            4.6
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "Same white-framed glass wall and glass gables as the north end (w02-345), inferred",
+          "seenIn": "inferred from w02-345"
+        },
+        {
+          "id": "w03-165-wing-windows",
+          "kind": "window-shape",
+          "where": "wing south side",
+          "approxSizeM": [
+            14,
+            7
+          ],
+          "plan": "modelled",
+          "how": "Two storeys of framed windows on a 2.4 m bay and a service door, brick, inferred",
+          "seenIn": "inferred from w09-339 / w01-75"
         }
-      ]
+      ],
+      "note": "South side of the library hall and the 7 m wing, onto the car park; no panorama."
     },
     {
       "tag": "w04-260",
@@ -106,16 +194,53 @@
         {
           "id": "w04-260-canopy-1",
           "kind": "canopy",
-          "description": "Curved dark anthracite retail canopy over light-blue steel storefronts beneath 4-storey white curved modernist slab",
-          "where": "west plaza front",
+          "where": "podium front, 2.8-3.5 m",
           "approxSizeM": [
             24,
-            17
+            0.7
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "Dark fascia band standing 0.45 m out over the shopfronts with light sign boards, a railing on the deck above",
+          "seenIn": "recording_2025-09-12_13-25-57_00264"
+        },
+        {
+          "id": "w04-260-library-front",
+          "kind": "window-shape",
+          "where": "podium front, north 8.6 m",
+          "approxSizeM": [
+            8.6,
+            2.7
+          ],
+          "plan": "modelled",
+          "how": "The library: glazed bays in white frames with red panels behind the glass to 0.95 m; retail bay, handled by the live-retail plan",
+          "seenIn": "recording_2025-09-12_13-25-57_00264"
+        },
+        {
+          "id": "w04-260-shopfronts",
+          "kind": "window-shape",
+          "where": "podium front",
+          "approxSizeM": [
+            24,
+            2.7
+          ],
+          "plan": "modelled",
+          "how": "Framed glazed bays of about 3.6 m with white mullions and a transom, doors at 17.2 and 20.4 m; retail bay, handled by the live-retail plan",
+          "seenIn": "recording_2025-09-12_13-25-57_00264"
+        },
+        {
+          "id": "w04-260-north-slab",
+          "kind": "window-shape",
+          "where": "north slab west face",
+          "approxSizeM": [
+            20,
+            11
+          ],
+          "plan": "modelled",
+          "how": "Three storeys of 11 windows on 1.7 m bays with sills, the top storey as one gridded ribbon of white-framed lights",
+          "seenIn": "recording_2025-09-12_13-25-57_00264"
         }
-      ]
+      ],
+      "note": "Shopping street, north part: the library frontage and the north slab."
     },
     {
       "tag": "w05-250",
@@ -133,16 +258,53 @@
         {
           "id": "w05-250-window-shape-1",
           "kind": "window-shape",
-          "description": "Curved 4-storey white modernist slab with horizontal ribbon glazing above dark-fascia retail plaza podium",
-          "where": "west-southwest plaza front",
+          "where": "south slab west face",
           "approxSizeM": [
-            24,
-            17
+            19,
+            11
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "Eleven windows per storey on 1.7 m bays (elevation check: 11,11), white spandrels, gridded top ribbon",
+          "seenIn": "recording_2024-10-18_11-02-58_03265"
+        },
+        {
+          "id": "w05-250-core-windows",
+          "kind": "window-shape",
+          "where": "south core west wall",
+          "approxSizeM": [
+            4,
+            15
+          ],
+          "plan": "modelled",
+          "how": "Grey concrete core wall with a stack of one window per storey near its south edge and two small square lights",
+          "seenIn": "recording_2024-10-18_11-02-58_03265"
+        },
+        {
+          "id": "w05-250-shopfronts",
+          "kind": "window-shape",
+          "where": "podium front",
+          "approxSizeM": [
+            24,
+            2.7
+          ],
+          "plan": "modelled",
+          "how": "Framed glazed bays under the dark fascia and sign boards, a door bay; retail bay, handled by the live-retail plan",
+          "seenIn": "recording_2025-09-12_13-25-57_00255"
+        },
+        {
+          "id": "w05-250-core-porthole",
+          "kind": "other",
+          "where": "core west wall",
+          "approxSizeM": [
+            0.4,
+            0.4
+          ],
+          "plan": "simplified",
+          "how": "Round porthole lights drawn as small square lights",
+          "seenIn": "recording_2024-10-18_11-02-58_03265"
         }
-      ]
+      ],
+      "note": "Shopping street, south part: the south slab (2024 view, w05-250.alt.jpg, is clearer than the overexposed 2025 one)."
     },
     {
       "tag": "w06-255",
@@ -160,16 +322,53 @@
         {
           "id": "w06-255-colonnade-1",
           "kind": "colonnade",
-          "description": "Twin semicircular arched barrel-vault cutouts rising above the curved retail plaza canopy on cylindrical concrete columns",
-          "where": "central west plaza arcade",
+          "where": "middle slab, deck level 5-10.9 m",
           "approxSizeM": [
-            18,
-            20
+            16,
+            5.9
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "Two deep (3 m) arched openings in grey concrete: arch spandrels and barrel soffits, a glazed back wall with white mullions and transom",
+          "seenIn": "recording_2025-09-12_13-25-57_00260"
+        },
+        {
+          "id": "w06-255-top-ribbon",
+          "kind": "window-shape",
+          "where": "middle slab top storey",
+          "approxSizeM": [
+            18,
+            2.6
+          ],
+          "plan": "modelled",
+          "how": "Gridded ribbon of white-framed lights over a concrete band",
+          "seenIn": "recording_2025-09-12_13-25-57_00260"
+        },
+        {
+          "id": "w06-255-shopfronts",
+          "kind": "window-shape",
+          "where": "deck front, ground storey",
+          "approxSizeM": [
+            18,
+            2.7
+          ],
+          "plan": "modelled",
+          "how": "Framed glazed bays under the dark fascia, deck parapet and railing above; retail bay, handled by the live-retail plan",
+          "seenIn": "recording_2025-09-12_13-25-57_00260"
+        },
+        {
+          "id": "w06-255-railing",
+          "kind": "other",
+          "where": "deck edge",
+          "approxSizeM": [
+            18,
+            1
+          ],
+          "plan": "modelled",
+          "how": "Steel railing on posts on the podium and deck edges",
+          "seenIn": "recording_2025-09-12_13-25-57_00260"
         }
-      ]
+      ],
+      "note": "Shopping street, middle: the deck and the middle slab with its arched loggia."
     },
     {
       "tag": "w07-165",
@@ -185,18 +384,59 @@
       "checked": true,
       "items": [
         {
-          "id": "w07-165-window-shape-1",
+          "id": "w07-165-glass-block-stair",
           "kind": "window-shape",
-          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
-          "where": "wall w07-165 (undefined)",
+          "where": "south slab end, full height",
           "approxSizeM": [
-            15,
-            17
+            1.5,
+            12
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "Glass-block stair strip about a third in from the west, grey concrete end wall",
+          "seenIn": "TMX7316010203-002163_pano_0000_010443"
+        },
+        {
+          "id": "w07-165-top-ribbon",
+          "kind": "window-shape",
+          "where": "south slab end, top storey",
+          "approxSizeM": [
+            12,
+            1.7
+          ],
+          "plan": "modelled",
+          "how": "Ribbon windows either side of the stair strip",
+          "seenIn": "TMX7316010203-002163_pano_0000_010443"
+        },
+        {
+          "id": "w07-165-brick-dark-band",
+          "kind": "other",
+          "where": "south slab end, ground storey",
+          "approxSizeM": [
+            14,
+            4.5
+          ],
+          "plan": "modelled",
+          "how": "Brick foot with service doors and a louvred plant door under a dark band at 2.9-4.5 m",
+          "seenIn": "TMX7316010203-002163_pano_0000_010443"
+        },
+        {
+          "id": "w07-165-ladder",
+          "kind": "other",
+          "where": "south slab end",
+          "approxSizeM": [
+            0.5,
+            12
+          ],
+          "plan": "skipped",
+          "how": "Steel access ladder up the end wall",
+          "seenIn": "TMX7316010203-002163_pano_0000_010443",
+          "skip": {
+            "reason": "too-small",
+            "note": "a 0.5 m steel ladder reads as a line at game distance"
+          }
         }
-      ]
+      ],
+      "note": "South end of the south slab."
     },
     {
       "tag": "w08-164",
@@ -212,18 +452,19 @@
       "checked": true,
       "items": [
         {
-          "id": "w08-164-window-shape-1",
+          "id": "w08-164-shopfront",
           "kind": "window-shape",
-          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
-          "where": "wall w08-164 (undefined)",
+          "where": "podium corner",
           "approxSizeM": [
             5,
-            17
+            2.7
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "Framed glazed bays under the dark fascia running round the curved corner; retail bay, handled by the live-retail plan",
+          "seenIn": "recording_2025-09-12_13-25-57_00247"
         }
-      ]
+      ],
+      "note": "South-west corner of the podium, the shopping street."
     },
     {
       "tag": "w09-339",
@@ -239,18 +480,31 @@
       "checked": true,
       "items": [
         {
-          "id": "w09-339-window-shape-1",
+          "id": "w09-339-dark-tile-wall",
           "kind": "window-shape",
-          "description": "1984 curved mixed-use retail podium and stepped white/grey modernist upper slab with horizontal ribbon windows",
-          "where": "wall w09-339 (undefined)",
+          "where": "wing north end",
           "approxSizeM": [
-            5,
-            17
+            4.9,
+            7
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "how": "Dark tile wall with two rows of small glass-block lights, three framed windows at 4.55-5.55 m and a white door",
+          "seenIn": "TMX7316010203-001224_pano_0001_001879"
+        },
+        {
+          "id": "w09-339-stair-drum",
+          "kind": "other",
+          "where": "round drum east of it",
+          "approxSizeM": [
+            4,
+            7
+          ],
+          "plan": "modelled",
+          "how": "Ribbed grey concrete drum on the BAG curve, a rib per facet",
+          "seenIn": "TMX7316010203-001224_pano_0001_001879"
         }
-      ]
+      ],
+      "note": "North end of the 7 m wing and its round stair drum."
     }
   ],
   "sources": [

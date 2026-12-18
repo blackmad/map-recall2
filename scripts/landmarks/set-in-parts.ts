@@ -23,6 +23,9 @@ export const SET_IN_IDS = new Map<string, Partial<SetInOptions>>([
   ['dijkman-muziek', {}], ['dominicuskerk', {}], ['olvg-west', {}], ['soundgarden', {}],
   // houseboat one-offs 2026-12-17: deckhouse windows sat flush on their walls (de-ceuvel: the gate guard abandons the pass, baselined instead)
   ['pollux', {}], ['bunkerstation-slurink', {}],
+  // low-poly upgrade 2026-12-17: houseboat cabin windows were stickers on the cabin walls (check:window-stickers 0.67-1.0);
+  // the pass sets 17/18, 4/4 and 6/6 in. Bags and Purses: 2 of its 20 canal-front panes (the rest are shaped or blocked).
+  ['houseboat-najade', {}], ['houseboat-doris', {}], ['houseboat-angeline', {}], ['museum-of-bags-and-purses', {}],
 ]);
 /**
  * The reveal style: strips in the wall's own material (2026-12-05). A dark lining cost the same (identical triangles, bytes within

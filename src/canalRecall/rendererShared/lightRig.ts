@@ -6,6 +6,7 @@
 // Now there is one sky, one sun and one shadow map in an east/north/up world.
 
 import { lightHierarchyFlag, withLightHierarchy } from './lightHierarchy';
+import { shadowDepthFlag, withShadowDepth } from './shadowDepth';
 import type { Vec3 } from './frameMath.js';
 import { fitShadowCamera, shadowHalfSizeForZoom, type ShadowFit } from './shadowFit.js';
 import { SUNNY_LIGHT, sceneLookFrom, type SceneLook } from '../look/sunny.js';
@@ -33,8 +34,10 @@ export type LightRigOptions = {
  * in another surface's shadow (1 − `shadowIntensity`). Sun-side and shade-side
  * (facing away from the sun) walls are untouched: only pixels the shadow map
  * darkens are lifted. docs/LOOK.md §Light "Shadow fill".
+ * 0.5 from 2026-10-14; 0.15 from 2026-12-17 (David picked shadow depth 0.85 from the
+ * shadow sheet: cast shadows read on paving, every sunlit pixel unchanged).
  */
-export const SHADOW_FILL = 0.5;
+export const SHADOW_FILL = 0.15;
 
 export const DEFAULT_LIGHT_RIG: Required<LightRigOptions> = {
   // South-south-west afternoon sun: shadows fall north-north-east, so the
@@ -67,10 +70,12 @@ export const SUNNY_LIGHT_RIG: Required<LightRigOptions> = { ...DEFAULT_LIGHT_RIG
 /** The rig of a scene look. */
 export const lightRigFor = (look: SceneLook): Required<LightRigOptions> => (look === 'sunny' ? SUNNY_LIGHT_RIG : LEGACY_LIGHT_RIG);
 
-/** The rig the page draws with (`?look=`, default sunny). */
+/** The rig the page draws with (`?look=`, default sunny; `?lightHier=1`; `?shadowDepth=`, which wins on shadow depth). */
 export const activeLightRig = (search?: string): Required<LightRigOptions> => {
-  const rig = lightRigFor(sceneLookFrom(search));
-  return lightHierarchyFlag(search) ? withLightHierarchy(rig) : rig;
+  const look = lightRigFor(sceneLookFrom(search));
+  const rig = lightHierarchyFlag(search) ? withLightHierarchy(look) : look;
+  const depth = shadowDepthFlag(search);
+  return depth === null ? rig : withShadowDepth(rig, depth);
 };
 
 /** Unit vector toward the sun in ENU. */

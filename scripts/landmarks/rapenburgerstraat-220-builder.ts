@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, slab} from './nearbar-kit';
 import {balcony, type Col} from './modern-front-kit';
-import {boxBand, buildHandBlock, door, grid, longBand, panelEdges, ribbon, rows, shop, type Front, type Src} from './hand-block-kit';
+import {boxBand, buildHandBlock, door, grid, longBand, panelEdges, retailBay, ribbon, rows, shop, type Front, type Src} from './hand-block-kit';
 import source from './rapenburgerstraat-220-footprints.json';
 
 /**
@@ -109,7 +109,7 @@ const NW: Front = {
       ...rows(47.5, 1.3, [[5.4, 6.9], [8.0, 9.5], [10.6, 12.1], [13.2, 14.7]], {depth: 0.3}),
     ]},
     {s: [50.5, 64.9], bands: [[3.9, DARK], [99, DARKBRICK]], wins: [
-      shop(53.0, 4.2, [0.4, 3.6]), shop(57.5, 4.2, [0.4, 3.6]), shop(62.0, 4.2, [0.4, 3.6]),
+      shop(53.0, 4.2, [0.4, 3.6]), shop(57.5, 4.2, [0.4, 3.6]), retailBay(62.0, 4.2, [0.4, 3.6]), // Olijfje: an open retail bay (live retail, 2D sweep 2026-12-18)
       ...ribbon(53.1, 62.5, [5.1, 6.3], 1.6), ...ribbon(53.1, 62.5, [7.6, 8.8], 1.6),
       ...grid([51.0, 53.3, 56.2, 59.0, 61.8], 1.5, [[10.1, 11.4], [12.7, 14.0], [15.3, 16.6], [17.9, 19.0]]),
     ]},

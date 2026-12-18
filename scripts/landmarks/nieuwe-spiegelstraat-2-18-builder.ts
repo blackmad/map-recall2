@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import source from './nieuwe-spiegelstraat-2-18-footprints.json';
 
@@ -238,7 +238,9 @@ export function buildNieuweSpiegelstraat218(_w: number, _d: number, b: BuildingT
       {s: 1.25, w: 1.2, y: [3.0, 3.7], o: white2(2, 1)},
       {s: 3.45, w: 2.2, y: [0.05, 2.85], o: {...DOOR(), cols: 4}},
       {s: 3.45, w: 2.2, y: [3.0, 3.75], o: SASH(C.dark, 3, 1)},
-      ...cells([6.65, 9.6], 2.3, [[0.25, 3.7]], {...SASH(C.dark, 2, 1), bars: [2.85]}),
+      // the two shop windows: open retail bays under their transom lights (live retail, 2D sweep 2026-12-18)
+      ...[6.65, 9.6].map(s => retailBay(s, 2.3, [0.25, 2.8])),
+      ...cells([6.65, 9.6], 2.3, [[2.9, 3.7]], SASH(C.dark, 2, 1)),
       {s: 12.1, w: 1.0, y: [0.05, 3.1], o: DOOR(2.5)},
       ...cells(ax2, 1.4, [[4.95, 7.55]], white2(2, 3)),
       ...cells(ax2, 1.4, [[8.2, 9.85]], white2(2, 2)),

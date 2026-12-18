@@ -9,6 +9,7 @@
 
 import { arch, stripedAwning, type Front, type FrontBox, type FrontExtrusion, type FrontFace } from './landmarkFronts.js';
 import { textRects } from './pixelFont.js';
+import { boxMinusHoles, type SpecGlassRect } from './specRooms.js';
 
 /** Where a business's wall is: from its panorama reference (storefrontWalls.generated.ts). */
 export type StorefrontWall = {
@@ -147,7 +148,11 @@ export function layoutBays(tokens: string[], x0: number, x1: number): Bay[] {
 
 const disc = (cx: number, cz: number, r: number, out: number, hex: string, n = 14): FrontFace => ({ points: Array.from({ length: n }, (_, i) => [cx + r * Math.cos((2 * Math.PI * i) / n), cz + r * Math.sin((2 * Math.PI * i) / n)] as [number, number]), out, hex });
 
-export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: StorefrontWall): Front {
+/**
+ * `opts.rooms` (specRooms.ts, `?specRooms`): the shop windows' glass is left open for a room behind it: no glass box or
+ * sheen there, the wall slab cut round it, and the panes returned as the front's `roomGlass`. Absent, as before.
+ */
+export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: StorefrontWall, opts: { rooms?: boolean } = {}): Front {
   const GLASS = spec.glass ?? DARK_GLASS;
   const L = wall.lengthM, h = spec.heightM ?? 3.6;
   const half = Math.min(3.5, L / 2);
@@ -211,7 +216,9 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
   // Glass sits recessed behind its frame and carries a pale diagonal reflection, so it reads as
   // glass rather than a painted panel even in flat light.
   const REC = OUT - 0.045, SHEEN = mixHex(GLASS, '#c8d4de', 0.3);
-  const glassPane = (g0: number, g1: number, z0: number, z1: number, out: number) => {
+  const roomGlass: SpecGlassRect[] = [];
+  const glassPane = (g0: number, g1: number, z0: number, z1: number, out: number, room = false) => {
+    if (room && opts.rooms && !spec.rollers && !spec.facade) { roomGlass.push([g0, g1, z0, z1]); return; }
     boxes.push({ x0: g0, x1: g1, z0, z1, out0: WALL, out1: out, hex: GLASS });
     const w = g1 - g0, hh = z1 - z0;
     if (w > 0.4 && hh > 0.6) faces.push({ points: [[g0 + 0.55 * w, z1 - 0.04], [g0 + 0.8 * w, z1 - 0.04], [g0 + 0.38 * w, z0 + 0.3 * hh], [g0 + 0.13 * w, z0 + 0.3 * hh]], out: out + 0.002, hex: SHEEN });
@@ -233,10 +240,10 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
         if (openTop - glassTop > 0.1) boxes.push({ x0: g0, x1: g1, z0: openTop - 0.08, z1: openTop, out0: WALL, out1: OUT, hex: frame });
         boxes.push({ x0: a + 0.08, x1: b - 0.08, z0: 0.06, z1: gBot - 0.06, out0: OUT, out1: OUT + 0.03, hex: plinth });
         if (style === 'arched') {
-          glassPane(g0, g1, gBot, glassTop - 0.35, REC);
+          glassPane(g0, g1, gBot, glassTop - 0.35, REC, true);
           boxes.push({ x0: g0, x1: g1, z0: glassTop - 0.35, z1: glassTop, out0: WALL, out1: OUT, hex: frame });
           faces.push({ points: [[g0, glassTop - 0.35], ...arch(g1, g0, glassTop - 0.35, 0.3, 6).map(([x, z]) => [x, z] as [number, number])], out: OUT + 0.005, hex: GLASS });
-        } else glassPane(g0, g1, gBot, glassTop, REC);
+        } else glassPane(g0, g1, gBot, glassTop, REC, true);
         const [cols, rows] = spec.grid ?? (style === 'big' || style === 'arched' ? [1, 1] : style === 'split' ? [Math.max(1, Math.round(w / 1.4)), 1] : [Math.max(2, Math.round(w / 0.7)), 2]);
         paneGrid(g0, g1, gBot, style === 'arched' ? glassTop - 0.35 : glassTop, cols, rows, REC);
         if (spec.transom) {
@@ -378,6 +385,8 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
   }
   if (spec.plants) for (let x = x0 + 0.3; x < x1 - 0.6; x += 2.2) boxes.push({ x0: x, x1: x + 0.5, z0: 0, z1: 0.5, out0: 0.25, out1: 0.75, hex: '#4a3b30' }, { x0: x - 0.05, x1: x + 0.55, z0: 0.5, z1: 1.05, out0: 0.2, out1: 0.8, hex: '#3f7a3a' });
   // Drop parts squeezed to nothing (a fanlight over a door in a low storefront).
+  // `opts.rooms`: the shop's wall slab (the first box) has a hole at each open pane, so the room shows through it.
+  if (roomGlass.length) boxes.splice(0, 1, ...boxMinusHoles(x0, x1, 0, h, roomGlass).map(([a, b, c, d]) => ({ ...boxes[0], x0: a, x1: b, z0: c, z1: d })));
   const kept = boxes.filter(b => b.z1 - b.z0 > 0.02 && b.x1 - b.x0 > 0.02);
   const base = { name: spec.name, roofline: 'unmeasured' as const, ids: [wall.pand], start: wall.start, end: wall.end, depthM: 0.05 + (wall.outM ?? 0), extrusions, faces };
   if (spec.facade) {
@@ -391,5 +400,5 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
     const reg = (o: [number, number][]) => o.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z] as [number, number]);
     return { ...base, hex: f.hex, outline, bodyTopM: f.topM, slabs: (f.slabs ?? []).map(sl => ({ ...sl, outline: reg(sl.outline) })), boxes: [...ribs, ...(spec.bays === 'none' ? kept.slice(1) : kept)], windows: (f.windows ?? []).map(w => ({ ...w, xs: w.xs.map(x => x + sh), hex: GLASS })) };
   }
-  return { ...base, storefront: true, carrierHex: spec.buildingHex, hex: wallHex, outline: [[x0, 0.01], [x1, 0.01]], boxes: kept, windows: [] };
+  return { ...base, storefront: true, carrierHex: spec.buildingHex, hex: wallHex, outline: [[x0, 0.01], [x1, 0.01]], boxes: kept, windows: [], ...(roomGlass.length ? { roomGlass, ...(spec.glass ? { roomGlassHex: spec.glass } : {}) } : {}) };
 }

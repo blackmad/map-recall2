@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, poly, slab, type Frame} from './nearbar-kit';
 import {flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {cantedBayOn} from './canted-bay-kit';
 import type {Shell} from './harmoniehof-builder';
 import {roofAt} from './harmoniehof-flats-builder';
@@ -266,7 +266,8 @@ function mergeTowerWest(surfs: Surf[], pands: number[]): {surfaces: Surf[]; pand
  *    attic lights, stone lintel blocks and banded jambs in the ground storey. */
 const R3: [number, number][] = [[5.5, 7.0], [8.5, 10.0], [11.3, 12.9]];
 const grp = (s: number, w: number, ys: [number, number][], cols = 3): Win[] => ys.map(y => ({s, w, y, o: TRIPLE(y[1] - y[0], cols)}));
-const shopWin = (s: number, w: number, y: [number, number] = [0.35, 3.0]): Win => ({s, w, y, o: {depth: 0.25, edge: 0.08, frame: C.sash, cols: Math.max(2, Math.round(w / 1.2)), bars: [y[1] - y[0] - 0.5], back: C.glass}});
+/** A shop window: an open retail bay (live retail, 2D sweep 2026-12-17) between the piers, its stone band and jambs kept. */
+const shopWin = (s: number, w: number, y: [number, number] = [0.35, 3.0]): Win => retailBay(s, w, y);
 /** The Surinamestraat row's columns (w02-207: 3.8 m pitch; s from the row's west end) */
 const STR_COLS = [1.92, 5.72, 9.52, 13.32, 17.12, 20.92, 24.72, 28.52];
 const STR_ROWS = {w1: [4.5, 7.0] as [number, number], w2: [8.6, 10.3] as [number, number], w3: [11.15, 12.8] as [number, number]};

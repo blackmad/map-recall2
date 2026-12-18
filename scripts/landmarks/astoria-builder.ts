@@ -2,6 +2,8 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './astoria-footprints.json';
 import {openTopPrism, upwardRoofPlane} from './house-geometry';
+import {Acc} from './tier-kit';
+import {bar, buildBlocks, type Face, type Op} from './block-massing-kit';
 
 type Colour = Parameters<BuildingTools['add']>[1];
 
@@ -66,8 +68,11 @@ export function buildAstoria(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 1. Exact BAG footprint shell ----
   // Full BAG ring for ground bluestone plinth (0..4.0 m) + low rear annex (4.0..5.2 m)
-  const fullShape = makeShape(ring);
-  add(openTopPrism(fullShape, 0, 4.0), 'concrete');
+  // The plinth storey is one block-massing-kit block: the street fronts carry their own doors and windows (below), the
+  // rear annex's courtyard walls (ring[9..17], inferred: no panorama reaches the courtyard) get windows and a door cut
+  // with reveals (lane lowpoly-modern facade pass)
+  // (the plinth storey and the main body are walled at the end of this builder, once every window is known: SHELL)
+  const cut: {pt: (u: number, out?: number) => [number, number]; u: number; y: number; w: number; h: number}[] = [];
 
   // Main tall building volume (4.0..24.0 m) — exact street fronts + rear wings, excluding the 5.2m low rear annex
   const mainRing: [number, number][] = [
@@ -89,8 +94,6 @@ export function buildAstoria(_w: number, _d: number, b: BuildingTools) {
   add(upwardRoofPlane(annexShape, 5.2), 'slate');
 
   // Main body from 4.0 to 24.0 m (no overlap with annex!)
-  add(openTopPrism(mainShape, 4.0, 24.0), 'stone');
-  add(upwardRoofPlane(mainShape, 24.0), 'slate');
 
   // ---- 2. Wall-mounted opening & ornament helpers (strict >= 6 cm separation, zero z-fighting!) ----
   function wallBox(
@@ -129,7 +132,10 @@ export function buildAstoria(_w: number, _d: number, b: BuildingTools) {
 
     // Glass pane recessed slightly inside outer frame so glass and frame never share coplanar edges!
     const fw = 0.11;
-    wallBox(ptFn, ang, u, y + fw * 0.5, w - fw, h - fw, o + 0.10, 'glass', 0.10 - o);
+    // on the wall plane the window is cut into the shell (glass at the back of a 0.25 m reveal, SHELL below); a window
+    // set on a portal or dormer (baseOut > 0) keeps its glass pane
+    if (o === 0) cut.push({pt: ptFn, u, y, w, h});
+    else wallBox(ptFn, ang, u, y + fw * 0.5, w - fw, h - fw, o + 0.10, 'glass', 0.10 - o);
 
     // Outer frame border: +0.18m proud (8 cm proud of glass, embedded into wall -> zero coplanar!)
     wallBox(ptFn, ang, u - w / 2 + fw / 2, y, fw, h, o + 0.18, frameCol, 0.08 - o);
@@ -600,4 +606,63 @@ export function buildAstoria(_w: number, _d: number, b: BuildingTools) {
     const [dgx, dgz] = ptL(bu, -0.35);
     box(dgx, 24.45, dgz, 1.5, 1.20, 0.18, 'glass', angleL);
   }
+
+  // ---- SHELL: plinth storey (0..4 m, the whole ring) and main body (4..24 m), every recorded window cut with a reveal ----
+  // Openings sit 5.5 cm inside the frame's outer edge, half way across its 11 cm bars: the bars overlap the reveal and
+  // no frame face runs within 5 cm of a reveal face. A window no single face holds keeps its glass pane (done, below).
+  const done = new Set<number>();
+  const cutOps = (f: Face, y0: number, y1: number): Op[] => cut.flatMap((c, i) => {
+    const pa = c.pt(c.u - c.w / 2 + 0.055), pb = c.pt(c.u + c.w / 2 - 0.055);
+    const ta = (pa[0] - f.b[0]) * f.u[0] + (pa[1] - f.b[1]) * f.u[1], tb = (pb[0] - f.b[0]) * f.u[0] + (pb[1] - f.b[1]) * f.u[1];
+    const off = Math.abs((pa[0] - f.b[0]) * f.n[0] + (pa[1] - f.b[1]) * f.n[1]);
+    const t0 = Math.min(ta, tb), t1 = Math.max(ta, tb);
+    if (off > 0.3 || t0 < 0.05 || t1 > f.L - 0.05 || c.y < y0 - 0.01 || c.y + c.h > y1 - 0.05) return [];
+    done.add(i);
+    return [{t0, t1, y0: c.y + 0.055, y1: c.y + c.h - 0.055, depth: 0.25, back: 'glass', rev: 'stone'} as Op];
+  });
+  const acc = new Acc(b);
+  buildBlocks(b, acc, [{id: 'plinth', ring: ring.map(p => [p[0], p[1]] as [number, number]), base: 0, top: 4.0, roof: false}], (_bl, f) => ({
+    wall: 'concrete', ops: [...annexOps(f), ...cutOps(f, 0, 4.0)], extra: (ac, ff, kept) => {
+      for (const o of kept) if (o.back === 'glass' && o.rev === 'white') bar(ac, 'white', ff, o.t0 - 0.06, o.t1 + 0.06, o.y0 - 0.1, o.y0, 0, 0.1, {top: true, bottom: true});
+    },
+  }), 'slate', 'concrete');
+  buildBlocks(b, acc, [{id: 'main', ring: mainRing, base: 4.0, top: 24.0}], (_bl, f) => ({wall: 'stone', ops: cutOps(f, 4.0, 24.0)}), 'slate', 'stone');
+  acc.flush();
+  // windows across a joint of two ring edges (the Leliegracht wing's middle bay): the glass pane on the wall, as before
+  cut.forEach((c, i) => {
+    if (done.has(i)) return;
+    const ang = c.pt === ptK ? angleK : angleL;
+    // above the eaves (tower attic) as before; on the shell 14 cm proud, clear of the ring's few-cm jogs
+    if (c.y >= 24) wallBox(c.pt, ang, c.u, c.y + 0.055, c.w - 0.11, c.h - 0.11, 0.10, 'glass', 0.10);
+    else wallBox(c.pt, ang, c.u, c.y + 0.055, c.w - 0.11, c.h - 0.11, 0.14, 'glass', 0.10);
+  });
+}
+
+/** The rear annex's courtyard faces: ring[9..17] of the BAG ring, off the neighbours (party edges carry nothing). */
+const ANNEX = (source.rings[0] as [number, number][]).slice(9, 18);
+/** Faces that run along a neighbour's outline over more than half their length are party walls. */
+function againstNeighbour(f: Face): boolean {
+  let hit = 0;
+  for (let k = 0; k <= 10; k++) {
+    const t = f.L * k / 10, p = f.P(t, 0, 0);
+    for (const nb of source.neighbours as {ring: number[][]}[]) {
+      const R = nb.ring;
+      if (R.some((a, j) => { const c = R[(j + 1) % R.length]; const dx = c[0] - a[0], dz = c[1] - a[1], l2 = dx * dx + dz * dz;
+        const s = l2 > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[2] - a[1]) * dz) / l2)) : 0;
+        return Math.hypot(p[0] - a[0] - s * dx, p[2] - a[1] - s * dz) < 0.6; })) { hit++; break; }
+    }
+  }
+  return hit > 5;
+}
+function annexOps(f: Face): Op[] {
+  const onAnnex = (q: number[]) => ANNEX.some(a => Math.hypot(a[0] - q[0], a[1] - q[1]) < 0.05);
+  if (!(onAnnex(f.a) && onAnnex(f.b)) || f.L < 3 || againstNeighbour(f)) return [];
+  const n = Math.max(1, Math.round((f.L - 0.8) / 2.6)), bay = (f.L - 0.8) / n, out: Op[] = [];
+  for (let i = 0; i < n; i++) {
+    const tm = 0.4 + (i + 0.5) * bay;
+    // the middle bay of the longest courtyard wall is the annex door
+    out.push(i === Math.floor(n / 2) && f.L > 6 ? {t0: tm - 0.5, t1: tm + 0.5, y0: 0.05, y1: 2.6, depth: 0.2, back: 'dark', rev: 'white'}
+      : {t0: tm - 0.6, t1: tm + 0.6, y0: 0.9, y1: 3.2, depth: 0.2, back: 'glass', rev: 'white'});
+  }
+  return out;
 }

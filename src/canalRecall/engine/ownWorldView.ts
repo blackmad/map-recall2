@@ -65,6 +65,7 @@ import { CorridorPost, corridorFocusFlag } from './corridorFocus';
 import { SmaaPost, smaaFlag } from './postAA';
 import { BIKE_HUD_REST, bikeHudFromQuery, bikeHudMoving, stepBikeHudMotion, type BikeHudMotion } from './bikeHud';
 import { BikeHudLayer } from './bikeHudLayer';
+import { boatHudFromQuery } from './boatHud';
 import { COVER_POLL_MS, isCoveredState } from '../labels/coveredState';
 import { AERIAL_POI_MAX, LabelLayer, type PointLabel } from './overlays/labelLayer';
 import { gameLabelContext, type LabelContext } from '../ownMap/labelPolicy';
@@ -87,6 +88,7 @@ import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
 import { activeViewPriority, publishViewPriority, viewPriorityMode, viewRank, viewSamples, wantsViewPriority, type ViewPriority } from './viewPriority';
+import { LANDMARK_BASE_HALF_M } from '../retailBays/types';
 
 declare const CANVAS_W: number;
 declare const CANVAS_H: number;
@@ -913,6 +915,8 @@ export class OwnWorldView implements WorldViewOracles {
       ...(api?.retailGroundOn?.() && api.setShopTemplates ? [Promise.all([json('shop-templates.json'), api.groundFloorOn?.() && api.setGroundFloors ? json('ground-floors.json') : null]).then(([data, gf]) => { if (gf) api.setGroundFloors(gf); if (data) { api.setShopTemplates(data); this.decorateCity(); if (data.stale && api.shopStaleOn?.()) this.pushPois(); } })] : []),
       // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): the boards over bespoke models, installed before the templates stamp them.
       ...(api?.modelFrontsOn?.() && api.setModelFronts ? [json('model-fronts.json').then(data => { if (data) { api.setModelFronts(data); this.decorateCity(); } })] : []),
+      // Live retail in custom buildings (`?retailBays=1`, retailBays/): the open bays, installed before the templates stamp them.
+      ...(api?.retailBaysOn?.() && api.setRetailBays ? [json('retail-bays.json').then(data => { if (data) { api.setRetailBays(data); this.decorateCity(); } })] : []),
       // Shop anchors (lane shop-band-ground, `?shopRun=1`, shopRun.ts): fetched only with the flag on.
       ...(api?.shopRunOn?.() && api.setShopAnchors ? [json('shop-anchors.json').then(data => { if (data) { api.setShopAnchors(data); this.decorateCity(); } })] : []),
       json('monument-gables.json').then(data => {
@@ -1112,6 +1116,10 @@ export class OwnWorldView implements WorldViewOracles {
       // Lane F4: the wall feet drape to the relief (before the bases, so the first lift drapes).
       tb.setGroundFoot?.(ground.footHeight ?? null);
       tb.setGroundBase((feature: any) => {
+        // A live retail bay's front (`<id>:bay`) stands on its hand-built model's anchor base, as the model does
+        // (retailBays/table.ts retailBayGroundFeature).
+        const anchor = feature?.properties?.retailBayAnchor;
+        if (Array.isArray(anchor)) return ground.pointBase(anchor as [number, number], LANDMARK_BASE_HALF_M);
         const g = feature?.geometry;
         const ring = g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates[0]?.[0] : null;
         return ring && ring.length >= 3 ? ground.footprintBase(ring) : null;
@@ -1870,19 +1878,25 @@ export class OwnWorldView implements WorldViewOracles {
   private readonly bikeHudOn = (() => { try { return bikeHudFromQuery(globalThis.location?.search ?? '', W().__canalRecallBikeHud); } catch { return true; } })();
   /** setPlayerBike's `visible`: on the bike, pitched (not a boat, ferry or tram). */
   private bikeHudShow = false;
+  /** The skipper's boat in first person (engine/boatHud.ts; `?boatHud=0`): setPlayerBoat's `visible`. */
+  private readonly boatHudOn = (() => { try { return boatHudFromQuery(globalThis.location?.search ?? '', W().__canalRecallBoatHud); } catch { return true; } })();
+  private boatHudShow = false;
   private bikeHudMotion: BikeHudMotion = BIKE_HUD_REST;
   /** The frame the bars draw this frame (null: not drawn). */
   bikeHudFrame: import('./bikeHudLayer').BikeHudFrame | null = null;
   _bikeHud: BikeHudLayer | null = null;
   private stepBikeHud(dtS: number, speedPxS: number, bobM: number, fovDeg: number, vp: { width: number; height: number }): void {
     const player = W().canalRecallGame?.player;
-    if (!this.bikeHudOn || !this.bikeHudShow || !player) { this.bikeHudFrame = null; this.bikeHudMotion = BIKE_HUD_REST; return; }
+    const kind = this.bikeHudOn && this.bikeHudShow ? 'bike' : this.boatHudOn && this.boatHudShow ? 'boat' : null;
+    if (!kind || !player) { this.bikeHudFrame = null; this.bikeHudMotion = BIKE_HUD_REST; return; }
     const input = { steerInput: Number(player.steerInput) || 0, speedPxS, headingRad: Number(player.angle) || 0, bobM, dtS };
     this.bikeHudMotion = stepBikeHudMotion(this.bikeHudMotion, input);
+    // A boat does not lean into a turn or bob with pedalling: only the wheel moves.
+    if (kind === 'boat') this.bikeHudMotion = { ...this.bikeHudMotion, lean: 0, bobM: 0 };
     if (bikeHudMoving(this.bikeHudMotion, input)) this.host.triggerRepaint();
     const canvas = this.host.renderer?.domElement as HTMLCanvasElement | undefined;
     this.bikeHudFrame = {
-      fovDeg, width: canvas?.width || vp.width, height: canvas?.height || vp.height,
+      kind, fovDeg, width: canvas?.width || vp.width, height: canvas?.height || vp.height,
       bodyBearingDeg: this.fpsYaw ?? 0, lookYawDeg: this.fpsLook.yawDeg, lookDownDeg: FPS_LOOK_DOWN_DEG + this.fpsLook.downDeg,
       steer: this.bikeHudMotion.steer, lean: this.bikeHudMotion.lean, bobM: this.bikeHudMotion.bobM,
     };
@@ -2119,6 +2133,7 @@ export class OwnWorldView implements WorldViewOracles {
     bike.update(lngLat, player.angle, visible && !this.fpsDrawn, player.steerInput || 0, player.distancePx || 0);
   }
   setPlayerBoat(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
+    this.boatHudShow = visible;
     const boat = this._playerBoat;
     if (!boat || !player || !loader) return;
     boat.zoomScale = zoomScale;

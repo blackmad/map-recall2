@@ -1654,21 +1654,8 @@
       "dormers": 1,
       "dormerStyle": "arched",
       "dormerBody": "stone",
-      "shopfront": {
-       "colour": "#1c1c1a",
-       "fascia": true,
-       "fasciaColour": "#1c1c1a",
-       "name": "Loewe",
-       "display": "#e8a070",
-       "sign": {
-        "text": "LOEWE",
-        "textColour": "#f4f2ec",
-        "span": 0.3
-       },
-       "entrance": "none",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#1c1c1a",
+      "retailSlot": {
+       "paint": "#1c1c1a",
        "evidence": "strip 2024-12-11 x 3875-4100: black fascia lettered LOEWE in white over one wide lit window"
       },
       "windowHeights": [
@@ -1760,21 +1747,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
-      "shopfront": {
-       "colour": "#ece8de",
-       "fascia": true,
-       "fasciaColour": "#ece8de",
-       "name": "Balenciaga",
-       "display": "#e8d0a8",
-       "sign": {
-        "text": "BALENCIAGA",
-        "textColour": "#2a2a28",
-        "span": 0.4
-       },
-       "entrance": "none",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#ece8de",
+      "retailSlot": {
+       "paint": "#ece8de",
        "evidence": "strip 2024-12-11 x 4100-4437: cream pui, BALENCIAGA in dark letters on the band, one wide lit window; a lit gateway left"
       },
       "windowHeights": [

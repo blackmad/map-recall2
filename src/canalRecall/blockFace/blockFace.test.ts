@@ -18,7 +18,8 @@ import {houseIntents, validateBlockFace, type BlockFaceIntent} from './intent.ts
 import {planStrip} from './strip.ts';
 
 const FACE = 'scripts/block-face/faces/bilder-081118-155417';
-const load = (): BlockFaceIntent => JSON.parse(fs.readFileSync(path.join(FACE, 'intent.json'), 'utf8'));
+// The intent as it stood before the retail-slot migration (fixtures/shopfront-intents): this test exercises the baked shopfront.
+const load = (): BlockFaceIntent => JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/shopfront-intents/bilder-081118-155417.json', 'utf8'));
 const order = (): string[] => JSON.parse(fs.readFileSync(path.join(FACE, 'discovery.json'), 'utf8')).members;
 const facts = (face: BlockFaceIntent) => new Map(face.houses.map(h => [h.pandId, JSON.parse(fs.readFileSync(path.join(FACE, 'pands', h.pandId, 'facts.json'), 'utf8')) as BuildingFacts]));
 
@@ -111,7 +112,7 @@ test('discovery and strip helpers', () => {
 
 test('Utrechtsestraat 48-76: 4-front pand, photo-trusted twin gables, front slits closed', async () => {
   const dir = 'scripts/block-face/faces/utrechtse-48-76';
-  const face = validateBlockFace(JSON.parse(fs.readFileSync(path.join(dir, 'intent.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(dir, 'discovery.json'), 'utf8')).members);
+  const face = validateBlockFace(JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/shopfront-intents/utrechtse-48-76.json', 'utf8')), JSON.parse(fs.readFileSync(path.join(dir, 'discovery.json'), 'utf8')).members);
   const f = new Map(face.houses.map(h => [h.pandId, JSON.parse(fs.readFileSync(path.join(dir, 'pands', h.pandId, 'facts.json'), 'utf8')) as BuildingFacts]));
   const r = await compileBlockFace(face, f);
   assert.deepEqual(r.gates.filter(g => !g.pass), []);
@@ -142,7 +143,7 @@ test('strip-review regressions (schema 2026-10-10): off-centre gables, unequal b
   const dirk = build(bi, '156286', bf).recipe.elevations[0].openings.value.filter(o => /^s2-b\d$/.test(o.id)).sort((a, b) => a.leftM - b.leftM);
   assert.equal(dirk.length, 3); assert.ok(dirk[2].widthM > dirk[0].widthM * 2.5);
   // Utrechtsestraat: 76's gable over the left two-thirds; Concerto b's shop is two storeys; 70-72 and 62 are stucco.
-  const dir = 'scripts/block-face/faces/utrechtse-48-76', ut = validateBlockFace(JSON.parse(fs.readFileSync(path.join(dir, 'intent.json'), 'utf8')));
+  const dir = 'scripts/block-face/faces/utrechtse-48-76', ut = validateBlockFace(JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/shopfront-intents/utrechtse-48-76.json', 'utf8')));
   const uf = new Map(ut.houses.map(h => [h.pandId, JSON.parse(fs.readFileSync(path.join(dir, 'pands', h.pandId, 'facts.json'), 'utf8')) as BuildingFacts])), ui = houseIntents(ut);
   assert.ok(peakAt(build(ui, '178784', uf)) < 0.45, '76 gable left of centre');
   const concerto = ui.find(i => i.pandId.endsWith('178875'))!;
@@ -161,7 +162,7 @@ test('Marnixstraat regressions: wall-colour check catches an orange-for-brown ca
   for (let i = 0; i < W * W; i++) model.set([112, 90, 80], i * 3);
   assert.equal(measureWallColour({photo, model, width: W, height: W, box: {x0: 0, x1: W, y0: 0, y1: W}})!.pass, true);
   // Instancing plan on the committed Marnix faces: the identical sameAs fronts group, a shop-bay house with a different design does not.
-  const dir = 'scripts/block-face/faces/marnix-124-138', face = validateBlockFace(JSON.parse(fs.readFileSync(path.join(dir, 'intent.json'), 'utf8')));
+  const dir = 'scripts/block-face/faces/marnix-124-138', face = validateBlockFace(JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/shopfront-intents/marnix-124-138.json', 'utf8')));
   const intents = houseIntents(face), size = {widthM: 11.9, eavesM: 12.9, crownTopM: 16};
   const plan = planInstancing(intents, intents.map(() => [size]), intents.map(() => 1500));
   assert.equal(plan.groups.length, 1); assert.equal(plan.groups[0].members.length, 7, 'seven plain fronts; the NiDA front has its own shop bay');

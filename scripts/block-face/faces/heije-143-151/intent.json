@@ -44,22 +44,10 @@
       "bandStoreys": [1, 2, 3],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#eae6dc",
-       "fascia": true,
-       "fasciaColour": "#eae6dc",
+      "retailSlot": {
+       "paint": "#eae6dc",
        "residentialDoor": {"side": "right", "colour": "#242622"},
-       "shopShare": 0.74,
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#2b3029",
-        "fit": "shop"
-       },
-       "sign": {
-        "text": "COFFEE ROASTERY",
-        "textColour": "#ece9e0",
-        "mount": "awning"
-       }
+       "shopShare": 0.74
       }
      }
     ],
@@ -119,14 +107,8 @@
       "tower": {"bays": {"from": 0, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#3e2c1e",
-       "fascia": true,
-       "fasciaColour": "#3e2c1e",
-       "sign": {
-        "text": "PALOMA BLANCA",
-        "textColour": "#d8b478"
-       }
+      "retailSlot": {
+       "paint": "#3e2c1e"
       }
      }
     ],
@@ -184,16 +166,10 @@
       "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#d9b61c",
-       "fascia": true,
-       "fasciaColour": "#1e1f1c",
+      "retailSlot": {
+       "paint": "#d9b61c",
        "residentialDoor": {"side": "left", "colour": "#20201c"},
-       "shopShare": 0.82,
-       "sign": {
-        "text": "FENAN KLEIN AFRIKA",
-        "textColour": "#f2e8c0"
-       }
+       "shopShare": 0.82
       }
      }
     ],
@@ -256,10 +232,8 @@
       "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e6e2d8",
-       "fascia": true,
-       "fasciaColour": "#e6e2d8",
+      "retailSlot": {
+       "paint": "#e6e2d8",
        "residentialDoor": {"side": "left", "colour": "#24221e"},
        "shopShare": 0.78
       }
@@ -329,18 +303,10 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#826248",
-       "fascia": true,
-       "fasciaColour": "#e4dfd4",
+      "retailSlot": {
+       "paint": "#826248",
        "residentialDoor": {"side": "left", "colour": "#24221e"},
-       "shopShare": 0.88,
-       "displayWindows": 5,
-       "awning": {
-        "style": "fabric-dutch",
-        "colour": "#2a2c26",
-        "extent": {"from": 0.20, "to": 0.56}
-       }
+       "shopShare": 0.88
       }
      }
     ],
