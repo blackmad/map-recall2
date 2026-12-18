@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Soundgarden looks like Soundgarden",
+      "text": "The bar's front is on the corner house at Marnixstraat 166, not the plain house next door. It now has the tall green SOUND GARDEN sign on the brick corner, the whitewashed ground floor with its murals and tags, the porthole by the door, the Budels and Weihenstephan signs, and the blank side wall with its rows of iron anchors.",
+      "where": [
+        4.8758,
+        52.373
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-soundgarden-corner-before.jpg",
+          "alt": "The old model: a plain brick house with a black door",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-18-soundgarden-corner-after.jpg",
+          "alt": "The corner house with the green blade sign and the white muralled ground floor",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "Road decks over the tracks no longer end in a cliff",
       "text": "Where a road bridge over the railway ends over ground the height survey could not see, the deck used to hold its full height to the very end and then drop into a jagged wall. It now holds its height only over the tracks and then ramps down. Westrandweg in Westpoort and the A10 over the IJburg tram line both read as one smooth road now. At Haarlemmer Houttuinen the railway viaduct now steps down gently to the embankment at its east end, with the arches under it unchanged.",
       "where": [
