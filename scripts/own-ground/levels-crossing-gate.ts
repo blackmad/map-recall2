@@ -24,7 +24,8 @@ const args = process.argv.slice(2);
 const flag = (k: string): string | undefined => { const a = args.find(x => x.startsWith(`--${k}=`)); if (a) return a.slice(k.length + 3); const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : undefined; };
 const read = async (p: string) => { const b = readFileSync(join(ROOT, p)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 
-interface Out { spans: { sections: number; noSpan: number; places: { id: number; name?: string; at: [number, number] }[] }; crossings: number; noClearance: number; notOnDeck: number; bySource: Record<string, { n: number; noClearance: number; notOnDeck: number }>; places: { kind: string; upper: number; lower: number; source: string; at: [number, number] }[] }
+type SpanKind = 'canal bridge' | 'on relief' | 'missing span' | 'other';
+interface Out { spans: { sections: number; noSpan: number; byKind: Record<SpanKind, number>; places: { id: number; name?: string; kind: SpanKind; at: [number, number] }[] }; crossings: number; noClearance: number; notOnDeck: number; bySource: Record<string, { n: number; noClearance: number; notOnDeck: number }>; places: { kind: string; upper: number; lower: number; source: string; at: [number, number] }[] }
 
 /** Every non-vertical surface over (x, y): its layer and height. */
 function surfaces(cell: BuiltCell) {
@@ -53,10 +54,28 @@ function surfaces(cell: BuiltCell) {
   };
 }
 
+/** A raised section with nothing drawn under it stands this far (DSM over the relief) or more before it needs a span, metres. */
+export const SPAN_CLEAR_M = CLEAR_UNDER_M;
+/**
+ * Why a raised section has no span (plan 13.2), from its stations (a section in the ring, mid-station dry):
+ *   canal bridge  a station of the run is over drawn water: the canal-bridge builder draws its deck, the dry end is its abutment
+ *   on relief     the DSM over the run stands within SPAN_CLEAR_M of the relief (median): a raised approach, ramp or
+ *                 embankment the relief already carries; declared, no span
+ *   missing span  the DSM stands SPAN_CLEAR_M or more over the relief: a structure with clear space under it, not drawn
+ *   other         no DSM cached over the run
+ */
+export function spanKind(run: readonly Vec2[], at: (x: number, y: number) => { l: string; z: number }[], nap: (p: Vec2) => number, dsm: (p: Vec2) => number): SpanKind {
+  if (run.some(p => at(p[0], p[1]).some(q => q.l === 'water'))) return 'canal bridge';
+  const d = run.map(p => dsm(p) - nap(p)).filter(v => v === v).sort((a, b) => a - b);
+  if (d.length < run.length / 2) return 'other';
+  return d[d.length >> 1] >= SPAN_CLEAR_M ? 'missing span' : 'on relief';
+}
+
 async function main(): Promise<void> {
   if (args[0] === '--compare') {
     const a = JSON.parse(readFileSync(args[1], 'utf8')) as Out, b = JSON.parse(readFileSync(args[2], 'utf8')) as Out;
     console.log(`${a.spans.sections} raised sections: no span ${a.spans.noSpan} → ${b.spans.noSpan}`);
+    for (const k of Object.keys(b.spans.byKind ?? {}) as SpanKind[]) console.log(`  ${k}: ${a.spans.byKind?.[k] ?? '?'} → ${b.spans.byKind[k]}`);
     console.log(`${a.crossings} ordered crossings: no clearance ${a.noClearance} → ${b.noClearance}; not on a deck ${a.notOnDeck} → ${b.notOnDeck}`);
     for (const s of Object.keys(b.bySource)) console.log(`  ${s}: no clearance ${a.bySource[s]?.noClearance ?? 0} → ${b.bySource[s].noClearance}; not on deck ${a.bySource[s]?.notOnDeck ?? 0} → ${b.bySource[s].notOnDeck} (of ${b.bySource[s].n})`);
     return;
@@ -73,25 +92,25 @@ async function main(): Promise<void> {
   // Plan 13.2: every bridge-tagged or BGT-raised section (a way's run on a raised surface) gets a span, with or without
   // anything mapped under it. A section's middle drawn within SPAN_FLAT_M of the relief there (and on no water) has none.
   const DATUM: number = (JSON.parse(readFileSync(`${ROOT}/ground-height-v1/index.json`, 'utf8')) as { sceneDatumNAP: number }).sceneDatumNAP;
-  const sections: { id: number; name?: string; p: Vec2 }[] = [];
+  const sections: { id: number; name?: string; p: Vec2; run: Vec2[]; bridge: boolean }[] = [];
   for (const w of ring.ways.values()) {
     const cls = wayClass(w.tags);
     if (!cls || (w.tags.tunnel && w.tags.tunnel !== 'no')) continue;
     const bridge = !!w.tags.bridge && w.tags.bridge !== 'no';
     // The way's raised runs: consecutive 2 m stations on a BGT raised surface (or the whole way when bridge-tagged).
     let run: Vec2[] = [];
-    const flush = () => { if (run.length >= 5) sections.push({ id: w.id, name: w.name, p: run[run.length >> 1] }); run = []; };
+    const flush = () => { if (run.length >= 5) sections.push({ id: w.id, name: w.name, p: run[run.length >> 1], run, bridge }); run = []; };
     for (let i = 1; i < w.points.length; i++) {
       const a = w.points[i - 1], b = w.points[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
       for (let k = i === 1 ? 0 : 1; k <= n; k++) { const p: Vec2 = [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]; if (!ring.keep(p)) { flush(); continue; } if (bridge || raisedAt(p).length) run.push(p); else flush(); }
     }
     flush();
   }
-  const out: Out = { spans: { sections: sections.length, noSpan: 0, places: [] }, crossings: ordered.length, noClearance: 0, notOnDeck: 0, bySource: {}, places: [] };
+  const out: Out = { spans: { sections: sections.length, noSpan: 0, byKind: { 'canal bridge': 0, 'on relief': 0, 'missing span': 0, other: 0 }, places: [] }, crossings: ordered.length, noClearance: 0, notOnDeck: 0, bySource: {}, places: [] };
   const built = new Map<string, ReturnType<typeof surfaces>>();
   const cellOf = (p: Vec2) => store.cellAt(p[0], p[1]);
   const surfacesIn = async (key: string) => { let at = built.get(key); if (!at) { at = surfaces(buildCell(await store.cellInput(key, 0))); if (built.size >= 3) built.delete(built.keys().next().value!); built.set(key, at); } return at; };
-  const SPAN_FLAT_M = 0.5;
+  const SPAN_FLAT_M = 0.5, dsm = dsmReader();
   // --sample=N: every Nth section (a quick estimate; the full gate runs without it).
   const sample = Number(flag('sample') ?? 1);
   for (const sec of [...sections].filter((_, i) => i % sample === 0).sort((p, q) => cellOf(p.p).localeCompare(cellOf(q.p)))) {
@@ -101,7 +120,11 @@ async function main(): Promise<void> {
     if (s.some(q => q.l === 'water')) continue;
     const g = relief.nap(sec.p) - DATUM, top = Math.max(-Infinity, ...s.filter(q => RIDE.has(q.l)).map(q => q.z));
     if (!(g === g) || !(top > -Infinity)) continue;
-    if (top - g <= SPAN_FLAT_M) { out.spans.noSpan++; if (out.spans.places.length < 200) out.spans.places.push({ id: sec.id, name: sec.name, at: fromLocal(sec.p[0], sec.p[1]).map(v => Math.round(v * 1e6) / 1e6) as [number, number] }); }
+    if (top - g <= SPAN_FLAT_M) {
+      const kind = spanKind(sec.run, (await surfacesIn(key)), p => relief.nap(p), dsm);
+      out.spans.noSpan++; out.spans.byKind[kind]++;
+      if (out.spans.places.length < 2000) out.spans.places.push({ id: sec.id, name: sec.name, kind, at: fromLocal(sec.p[0], sec.p[1]).map(v => Math.round(v * 1e6) / 1e6) as [number, number] });
+    }
   }
   // --spans-only: the span count alone (a quick pass when only the decks changed).
   for (const c of args.includes('--spans-only') ? [] : [...ordered].sort((p, q) => cellOf(p.at).localeCompare(cellOf(q.at)))) {
@@ -121,7 +144,7 @@ async function main(): Promise<void> {
     if ((notOnDeck || noClearance) && out.places.length < 400) out.places.push({ kind: notOnDeck ? 'not on deck' : 'no clearance', upper: c.upper, lower: c.lower, source: c.source, at: fromLocal(c.at[0], c.at[1]).map(v => Math.round(v * 1e6) / 1e6) as [number, number] });
   }
   writeFileSync(flag('out') ?? 'artifacts/levels/crossing-gate.json', JSON.stringify(out, null, 1) + '\n');
-  console.log(`${out.spans.sections} raised sections, no span ${out.spans.noSpan}`);
+  console.log(`${out.spans.sections} raised sections, no span ${out.spans.noSpan}`, JSON.stringify(out.spans.byKind));
   console.log(`${out.crossings} ordered crossings: no clearance ${out.noClearance}, not on a deck ${out.notOnDeck}`, JSON.stringify(out.bySource));
 }
 
