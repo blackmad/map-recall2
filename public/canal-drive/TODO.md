@@ -25,6 +25,36 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
+## Low-poly landmark upgrade: what is left (2026-12-17)
+
+The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). Left:
+
+- **Lane K, the 26 custom Kinkerstraat blocks** (P2): one shared kit fix in `hand-block-kit.ts` /
+  `kinkerstraat-row-kit.ts` (frames, sills, lintels; plinth, band and cornice lines; the roof spikes on 56-84, 65-87,
+  2-30), elevations from the October street survey, then re-export against the retired `chunk-face-kinker-*` chunks.
+  Upper storeys only: the shop zone belongs to the live-retail thread (`retailBay()`), whose pilot (2-30, 86-110) lands
+  first; re-export those two after it.
+- **Still unlike the photo** (P3, per the lane hand-backs): hva-wibauthuis reads red brick under 2024-25 scaffolding (2016 views
+  used) and keeps four ~115 m2 blank-wall warnings on corner facets (an audit clustering artefact, would fail as a new
+  export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; kabouters doors are flat
+  boxes (photo: pointed arches) and its gallery card still looks at the garden side; danzigerkade-165 blade undersides
+  dark (photo white), wavy south balcony bands drawn straight; koivistokade-24 pavilion roof edge not curved;
+  stadsloket-nieuw-west curved stone wall (w05) and AVL curved w29 wall drawn straight; astoria upper side walls in front
+  stone, probably brick; oba-bijlmerplein plinth stands forward of the slab.
+- **Window stickers on four upgraded models** (P3): danzigerkade-165 (0.961), moermanskkade-241 (1, a single pane),
+  spinoza20first (1) and museum-of-bags-and-purses (0.305) were recorded in `window-sticker-baseline.json` at their
+  share after the upgrade. The set-in pass can't reach them (danzigerkade ribbons "noWall", spinoza20first panes "edge",
+  bags' panes shaped or blocked): either the builders' own reveals need to read as set-in to `windowGridAudit`, or
+  the panes need moving; lower the entries as they come down.
+- **Houseboats** (P3): `houseboat-kit.ts` `addBowWindlassAndAnchors` hangs straight anchor boxes into curved bows.
+  Nessy's skylight triangulates ~6 m ENE of OSM w268452907's centre: check whether that way is the neighbour boat.
+- **Pre-existing gate failures seen on origin/main** (not from this work): check:manual-landmarks stops on
+  muziekgebouw-bimhuis's stale byte count (91,236 vs 77,680, from 54d696a7c) and then on textured GLBs
+  (sportcity-haarlemmer-houttuinen, da-costakade-49, squash-city, olvg-west, olvg-oost, the astoria sign);
+  check:landmark-lods on scheltema, hash-marihuana-hemp-museum, hemp-gallery, madame-tussauds lod2 bytes and three
+  missing lod1s; check:osm-under-models on the-movies, houseboat-schoonschip-south, chunk-face-ceintuurbaan-93-101 and
+  chunk-face-overtoom-73-87.
+
 ## Lane 0: ground and viaducts (P0, David approved 2026-12-17) — plan https://claude.ai/artifact/9ouPojrmWRUbDZqzp3fv3a
 
 Decisions: ground v2 budgets accepted as measured (LOD 1 p95 0.36 MB, pose index ~2.7 MB/cell); viaducts turn on

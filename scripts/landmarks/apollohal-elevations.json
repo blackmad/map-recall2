@@ -6,13 +6,21 @@
       "name": "Stadionweg main hall flank (SW)",
       "bearing": 231,
       "photo": "artifacts/landmark-briefs/apollohal/w01-231.jpg",
-      "alongM": [0, 74.0],
-      "heightM": [5.0, 12.2],
-      "rows": [1],
+      "alongM": [
+        0.5,
+        74.0
+      ],
+      "heightM": [
+        4.55,
+        12.2
+      ],
+      "rows": [
+        1
+      ],
       "columns": 1,
       "symmetric": true,
       "gables": 0,
-      "note": "Continuous upper steel-and-glass clerestory curtain wall along the 74 m Stadionweg flank above the warm sand-brick lower wall (ribbon convention: 1 continuous glazed opening)."
+      "note": "Continuous steel-and-glass clerestory (one opening, ribbon convention, 1.05 m grid) over the sand-brick wall that rises to 4.55 m, along the Stadionweg flank. The crop starts 0.5 m in from the west corner, where the Apollolaan end's glazing turns the corner."
     }
   ]
 }

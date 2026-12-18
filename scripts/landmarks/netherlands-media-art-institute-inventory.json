@@ -13,19 +13,50 @@
       "tag": "w01-184",
       "bearing": 184,
       "lengthM": 5.7,
-      "centre": [4.8841225, 52.3712835],
+      "centre": [
+        4.8841225,
+        52.3712835
+      ],
       "evidence": "inferred",
       "panoId": "recording_2025-06-16_04-42-37_00736",
       "capturedAt": "2025-06-16",
       "checked": true,
-      "note": "Interior south lightwell/courtyard flank (street panorama captures neighbouring Keizersgracht front); plain brick rear/side wall inferred.",
-      "items": []
+      "note": "South wall of rear wing C (x -9.4..-3.7) on the 1.4-2.3 m light well against Keizersgracht 266's rear wing; the 2025 panorama only shows the neighbouring canal fronts. Inferred: three storeys of two white-framed sash windows with stone sills and a stone coping; rear wing B (11.2 m) and the front house's rear wall (12.8 m + gable) beside it carry one window per storey.",
+      "items": [
+        {
+          "id": "s-lightwell-sashes",
+          "kind": "window-shape",
+          "where": "rear wings' and front house's light-well walls, every storey",
+          "approxSizeM": [
+            1.05,
+            1.9
+          ],
+          "plan": "simplified",
+          "how": "white-framed sash windows with dark bars cut 0.14 m into the brick (street-front-kit openings), stone sills; inferred",
+          "seenIn": "inferred: no panorama of the light well or gardens; front's system (TMX7316010203-003026_pano_0001_000058)"
+        },
+        {
+          "id": "s-rear-gable",
+          "kind": "window-shape",
+          "where": "front house's rear gable over the light well, 12.8-15.4 m",
+          "approxSizeM": [
+            5.6,
+            2.6
+          ],
+          "plan": "simplified",
+          "how": "brick gable with white barge boards and an attic window cut through it (glass at the back, white cross bars); inferred",
+          "seenIn": "inferred: no panorama of the light well or gardens; front's system (TMX7316010203-003026_pano_0001_000058)"
+        }
+      ]
     },
     {
       "tag": "w02-93",
       "bearing": 93,
       "lengthM": 5.7,
-      "centre": [4.884416, 52.3712795],
+      "centre": [
+        4.884416,
+        52.3712795
+      ],
       "evidence": "photo",
       "panoId": "TMX7316010203-003026_pano_0001_000058",
       "capturedAt": "2023-04-11",
@@ -36,7 +67,10 @@
           "id": "e-white-portal",
           "kind": "window-shape",
           "where": "ground floor right bay (u 4.55 m, y 0-3.8 m), white classical wooden entrance portal with fluted pilasters, cornice hood and dark panelled door",
-          "approxSizeM": [1.8, 3.8],
+          "approxSizeM": [
+            1.8,
+            3.8
+          ],
           "plan": "modelled",
           "how": "White classical wooden pilasters, projecting hood cornice, dark panelled door and glazed transom",
           "seenIn": "TMX7316010203-003026_pano_0001_000058"
@@ -45,7 +79,10 @@
           "id": "e-attic-balustrade-dormer",
           "kind": "other",
           "where": "crown above 3rd floor (y 12.6-14.8 m), white classical wooden attic balustrade with central arched attic window and hoist beam",
-          "approxSizeM": [5.6, 2.2],
+          "approxSizeM": [
+            5.6,
+            2.2
+          ],
           "plan": "modelled",
           "how": "White panelled attic parapet/balustrade flanking a central arched attic window and projecting hoist beam under a slate roof",
           "seenIn": "TMX7316010203-003026_pano_0001_000058"
@@ -54,7 +91,10 @@
           "id": "e-three-bay-charcoal-front",
           "kind": "window-shape",
           "where": "3 symmetric bays across 4 diminishing storeys on charcoal-painted brick front",
-          "approxSizeM": [5.6, 12.5],
+          "approxSizeM": [
+            5.6,
+            12.5
+          ],
           "plan": "modelled",
           "how": "Three regular vertical axes of dark-green multi-pane sash windows with white sills and lintels plus street lantern",
           "seenIn": "TMX7316010203-003026_pano_0001_000058"
@@ -65,13 +105,29 @@
       "tag": "w03-183",
       "bearing": 183,
       "lengthM": 4.8,
-      "centre": [4.8840325, 52.3712915],
+      "centre": [
+        4.8840325,
+        52.3712915
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
-      "note": "Private rear garden wing flank (no street panorama); plain brick rear elevation inferred.",
-      "items": []
+      "note": "Garden room (4.0 m, x -16.5..-12.7) south and west walls on the garden; the rear wing C (9.3 m) steps up behind it with a west wall of two windows. No panorama: inferred French doors to the garden.",
+      "items": [
+        {
+          "id": "g-garden-doors",
+          "kind": "window-shape",
+          "where": "garden room south and west walls, ground",
+          "approxSizeM": [
+            1.6,
+            2.5
+          ],
+          "plan": "simplified",
+          "how": "white French doors cut into the wall, glazing bars inside the reveal; inferred",
+          "seenIn": "inferred: no panorama of the light well or gardens; front's system (TMX7316010203-003026_pano_0001_000058)"
+        }
+      ]
     }
   ],
   "sources": [

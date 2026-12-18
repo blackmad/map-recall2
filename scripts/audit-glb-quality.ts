@@ -47,7 +47,7 @@ import {analyseSoup, DEFAULT_THRESHOLDS, materialSlotCoverage, SLOT_COVERAGE_GAT
 import {geometryAudit, NORMAL_WARN, regressions, type GeometryAuditReport} from '../src/canalRecall/landmarks/geometryAudit';
 import type {ElevationsFile} from '../src/canalRecall/landmarks/facadeCompare';
 import {loadMaterialSoup} from './landmarks/material-soup';
-import {describeGate, inventoryGate} from './landmarks/landmark-inventory-gate';
+import {describeGate, firstExportDates, inventoryGate} from './landmarks/landmark-inventory-gate';
 import {soupFromDocument} from './lib/glbSoup';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -124,6 +124,35 @@ async function auditGeometry(id: string, file: string): Promise<GeometryAuditRep
   return geometryAudit(await loadMaterialSoup(file), {facades: spec?.facades, th: LAYERED_SHEET_IDS.has(id) ? {floatTol: 0.10, joinTol: 0.10} : undefined});
 }
 
+/**
+ * Triangles per m2 of bounding-box wall below which a non-tiny model warns as flat. 0.5 until 2026-12-17, when it had
+ * caught 1 of the 26 low-poly Antigravity landmarks (median 1.1/m2; the Claude-lane median is 3.4).
+ */
+export const FLAT_DENSITY_WARN = 1.5;
+/**
+ * New exports fail on an undeclared blank wall over NEW_EXPORT_BLANK_WALL_FAIL_M2 (lane low-poly upgrade, 2026-12-17: 11
+ * of the 26 low-poly models had 200-460 m2 of blank wall, and blank walls only failed from 600 m2). A model whose GLB was
+ * first committed before NEW_EXPORT_BLANK_WALL_SINCE keeps the warning; a real party wall is declared in
+ * `<id>-spec.json` partyWallBearings and never reaches this.
+ */
+export const NEW_EXPORT_BLANK_WALL_FAIL_M2 = 100;
+export const NEW_EXPORT_BLANK_WALL_SINCE = '2026-12-18';
+/** Promote blank-wall warnings over the new-export bound to fails; `firstExported` undefined means not committed yet (new). */
+export function failNewExportBlankWalls(report: Pick<QualityReport, 'findings' | 'pass'>, firstExported: string | undefined): number {
+  if (firstExported !== undefined && firstExported.slice(0, 10) < NEW_EXPORT_BLANK_WALL_SINCE) return 0;
+  let n = 0;
+  for (const f of report.findings) {
+    if (f.kind !== 'blank-wall' || f.severity !== 'warn') continue;
+    const m = f.message.match(/: (\d+(?:\.\d+)?) m2 \(/);
+    if (!m || Number(m[1]) <= NEW_EXPORT_BLANK_WALL_FAIL_M2) continue;
+    f.severity = 'fail';
+    f.message += ` [new export: over ${NEW_EXPORT_BLANK_WALL_FAIL_M2} m2 fails; declare a party wall or model its openings]`;
+    n++;
+  }
+  if (n) report.pass = false;
+  return n;
+}
+
 /** Warn (never fail) when a non-tiny building has very low triangle density or sticker-only glazing (<1.5% trim). */
 export function flatnessWarning(report: Pick<QualityReport, 'triangles' | 'bounds'>, slots?: SlotCoverage): string | undefined {
   const {min, max} = report.bounds;
@@ -131,7 +160,7 @@ export function flatnessWarning(report: Pick<QualityReport, 'triangles' | 'bound
   if (!(wallBoxArea >= 80)) return undefined;
   const reasons: string[] = [];
   const triDensity = report.triangles / wallBoxArea;
-  if (triDensity < 0.5) reasons.push(`low triangle density (${triDensity.toFixed(2)} tris/m2 across ${Math.round(wallBoxArea)} m2 bbox walls)`);
+  if (triDensity < FLAT_DENSITY_WARN) reasons.push(`low triangle density (${triDensity.toFixed(2)} tris/m2 across ${Math.round(wallBoxArea)} m2 bbox walls)`);
   if (slots?.materials.length) {
     const glassShare = slots.materials.filter(m => m.slot === 'glass' || /glass|window|pane/i.test(m.name)).reduce((s, m) => s + m.share, 0);
     const frameShare = slots.materials.filter(m => ['frame', 'white', 'stone'].includes(m.slot ?? '') || /frame|white|trim|mullion|sill|stone/i.test(m.name)).reduce((s, m) => s + m.share, 0);
@@ -340,6 +369,10 @@ async function main(): Promise<void> {
         slots = materialSlotCoverage(await loadMaterialSoup(t.file));
         mergeSlots(report, slots, flag('write-slot-baseline') ? slots.coverage : slotBaseline?.models[t.id]);
       } catch (e) { report.findings.push({kind: 'material-slots-error', severity: 'warn', message: String(e).slice(0, 200)}); }
+    }
+    if (arg('set') !== 'ordinary' && arg('set') !== 'kit' && !arg('file')) {
+      try { failNewExportBlankWalls(report, firstExportDates().get(t.id)); }
+      catch (e) { report.findings.push({kind: 'new-export-blank-wall-error', severity: 'warn', message: String(e).slice(0, 200)}); }
     }
     const flatMsg = flatnessWarning(report, slots);
     if (flatMsg) report.findings.push({kind: 'flat-facade', severity: 'warn', message: flatMsg});

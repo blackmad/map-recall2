@@ -278074,7 +278074,7 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 48,
+    "heightMetres": 65.4,
     "bagYear": 2013,
     "measuredOverrides": true,
     "materialOverrides": {
@@ -278575,11 +278575,11 @@
     "modelUrl": "./models/antoni-van-leeuwenhoek.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012149452",
-      "w518348796",
       "w1427988149",
+      "w1427988150",
       "w1427988151",
       "w1427988153",
-      "w1427988150"
+      "w518348796"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -278654,7 +278654,9 @@
       "dark": "#31373c",
       "concrete": "#8f928e",
       "glass": "#425b68",
-      "white": "#eae8e1"
+      "white": "#eae8e1",
+      "bronze": "#5a4c42",
+      "slate": "#363c42"
     },
     "attribution": {
       "title": "OBA Molenwijk (Molenwijk 21, Amsterdam Noord)",
@@ -278801,7 +278803,9 @@
       "dark": "#2b3238",
       "slate": "#5e656a",
       "concrete": "#9c9e9a",
-      "glass": "#466575"
+      "glass": "#466575",
+      "bronze": "#2b3238",
+      "sandstone": "#e4e3dc"
     },
     "attribution": {
       "title": "OBA Reigersbos (Rossumplein 1, Amsterdam Zuidoost, 1984)",
@@ -281881,7 +281885,7 @@
       "gold": "#dfb13b",
       "green": "#53824b",
       "ochre": "#ad783e",
-      "copper": "#964a28"
+      "copper": "#84502f"
     },
     "attribution": {
       "title": "Nessy, The Boat (Amstelveld)",

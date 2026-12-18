@@ -21,7 +21,16 @@
       "capturedAt": null,
       "checked": true,
       "note": "North flank along narrow Enge Lombardsteeg / party boundary (no street panorama); plain historic brick/stone flank inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "w01-3-window-shape-1",
+          "kind": "window-shape",
+          "where": "w01-3: inferred (no panorama): the Lombardsteeg flank of the long north wing takes the canal wing's three upper window rows (white-framed windows in reveals with white sills, ~3.4 m bay); the ground storey is left blind",
+          "approxSizeM": [56, 13],
+          "plan": "modelled",
+          "seenIn": "w01-3"
+        }
+      ]
     },
     {
       "tag": "w02-102",
@@ -89,7 +98,7 @@
           "where": "west Nes facade (y 0-13.4 m), pale sandstone ashlar facade with bluestone plinth and tall rectangular windows with iron grilles",
           "approxSizeM": [18.7, 13.4],
           "plan": "modelled",
-          "how": "Pale sandstone rear wing facade with dark bluestone plinth and 3 storeys of white-framed recessed windows",
+          "how": "Pale stone shell face with a dark bluestone plinth; 5 bays x 3 storeys of windows cut with 0.35 m reveals, a white sash bar and stone sills, iron bars before the ground windows",
           "seenIn": "b_20250114_1026_Track17_Sphere_00003"
         }
       ]
@@ -104,7 +113,16 @@
       "capturedAt": null,
       "checked": true,
       "note": "Interior courtyard west wall (no street panorama); plain brick courtyard elevation inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "w04-279-window-shape-1",
+          "kind": "window-shape",
+          "where": "w04-279: inferred (no panorama): courtyard wall with the canal wing's window rows, ground storey included",
+          "approxSizeM": [14, 13],
+          "plan": "modelled",
+          "seenIn": "w04-279"
+        }
+      ]
     },
     {
       "tag": "w05-269",
@@ -116,7 +134,16 @@
       "capturedAt": "2025-01-14",
       "checked": true,
       "note": "North-west continuation of Nes sandstone wing.",
-      "items": []
+      "items": [
+        {
+          "id": "w05-269-window-shape-1",
+          "kind": "window-shape",
+          "where": "w05-269: north return of the Nes front (2025, seen down the alley): pale stone with tall windows in deep reveals, iron bars before the ground windows",
+          "approxSizeM": [8.3, 13],
+          "plan": "modelled",
+          "seenIn": "w05-269"
+        }
+      ]
     },
     {
       "tag": "w06-178",
@@ -128,7 +155,16 @@
       "capturedAt": "2025-06-16",
       "checked": true,
       "note": "South courtyard setback wall (panorama captures neighbouring no. 302).",
-      "items": []
+      "items": [
+        {
+          "id": "w06-178-window-shape-1",
+          "kind": "window-shape",
+          "where": "w06-178: inferred (the 2025 view aims at the neighbour, Oudezijds Voorburgwal 302): the 7.7 m south courtyard return takes the wing's window rows",
+          "approxSizeM": [7.7, 13],
+          "plan": "modelled",
+          "seenIn": "w06-178"
+        }
+      ]
     }
   ],
   "sources": [

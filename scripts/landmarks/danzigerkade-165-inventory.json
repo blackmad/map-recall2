@@ -38,7 +38,7 @@
         {
           "id": "w01-322-cornice-2",
           "kind": "other",
-          "description": "eleven projecting bright-white horizontal floor-slab fins wrapping the NW chamfered facade",
+          "description": "eleven bright-white floor-slab blades wrapping the tower, flat on top and tapering to a knife edge",
           "where": "w01-322: eleven projecting bright-white horizontal floor-slab fins wrapping the NW chamfered facade",
           "approxSizeM": [
             52.5,
@@ -46,7 +46,8 @@
           ],
           "plan": "modelled",
           "seenIn": "w01-322",
-          "crop": "w01-322.jpg"
+          "crop": "w01-322.jpg",
+          "how": "wedge() round the tower ring: flat top, underside sloping from the wall to the tip, no vertical front"
         },
         {
           "id": "w01-322-arch-3",
@@ -57,9 +58,10 @@
             52,
             2.6
           ],
-          "plan": "modelled",
+          "plan": "simplified",
           "seenIn": "w01-322",
-          "crop": "w01-322.jpg"
+          "crop": "w01-322.jpg",
+          "how": "two knife-edged wedges (6.95-8.20, 10.50-11.45 m) round the tower over the mezzanine and the angled prow ribbon; the photo's faceted flare and the trapezoid end of the prow ribbon are not drawn"
         }
       ]
     },
@@ -85,9 +87,10 @@
             44,
             2.7
           ],
-          "plan": "modelled",
+          "plan": "simplified",
           "seenIn": "w02-164",
-          "crop": "w02-164.jpg"
+          "crop": "w02-164.jpg",
+          "how": "straight ribbon storeys; the photo's wavy dark balcony bands on the south side cannot be drawn by the straight-edge kit"
         },
         {
           "id": "w02-164-cornice-2",
@@ -174,7 +177,7 @@
         {
           "id": "w04-254-window-1",
           "kind": "window-shape",
-          "description": "ten horizontal ribbon glazing bands across the west elevation",
+          "description": "recessed loggias on every storey of the west end: glass sliding doors at the back, a rail in front",
           "where": "w04-254: ten horizontal ribbon glazing bands across the west elevation",
           "approxSizeM": [
             18,
@@ -182,7 +185,8 @@
           ],
           "plan": "modelled",
           "seenIn": "w04-254",
-          "crop": "w04-254.jpg"
+          "crop": "w04-254.jpg",
+          "how": "1.4 m deep cut openings with a back wall of glazed bays and a frame rail"
         },
         {
           "id": "w04-254-cornice-2",
@@ -192,6 +196,19 @@
           "approxSizeM": [
             20.7,
             0.7
+          ],
+          "plan": "modelled",
+          "seenIn": "w04-254",
+          "crop": "w04-254.jpg"
+        },
+        {
+          "id": "w04-254-door-3",
+          "kind": "other",
+          "description": "dark recessed passage in the white folded west end of the podium",
+          "where": "w04-254: ground floor, north end of the prow's west wall",
+          "approxSizeM": [
+            5,
+            3.3
           ],
           "plan": "modelled",
           "seenIn": "w04-254",

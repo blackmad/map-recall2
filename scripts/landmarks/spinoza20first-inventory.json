@@ -5,16 +5,17 @@
   "generated": "2026-12-13",
   "signature": [
     "ene-concrete-modular-grid-and-stepped-4th-storey",
-    "ene-double-height-central-entrance-portal"
+    "ene-double-height-central-entrance-portal",
+    "w08-hall-box"
   ],
   "budget": {
-    "target": 4600,
-    "notes": "Exact BAG footprint for Spinoza20first (H.J.E. Wenckebachweg 44, 2022): pale architectural concrete 3-storey modular frame grid stepping up to a 4-storey north-east wing (17.6 m) with dark charcoal roof fascia, alternating window and grey louver bays, and double-height central entrance stair-hall."
+    "target": 24000,
+    "notes": "Rebuilt 2026-12-17 (lane lowpoly-libs-b): concrete frame grid on every side, ribbed infill, undercroft, set-back storey, Sporthal box and cage."
   },
   "walls": [
     {
       "tag": "w01-62",
-      "facing": "E",
+      "facing": "NE",
       "bearing": 62,
       "lengthM": 76.9,
       "evidence": "photo",
@@ -24,54 +25,198 @@
         {
           "id": "ene-concrete-modular-grid-and-stepped-4th-storey",
           "kind": "window-shape",
-          "description": "Three-storey pale architectural concrete modular grid stepping up to a fourth storey on the right half with dark charcoal roof fascia and regular window-plus-louver bays",
-          "where": "ENE main facade (w01-62)",
-          "approxSizeM": [76, 17.6],
+          "description": "Three storeys of deep pale concrete frame (0.9 m columns on a 3.67 m grid, a beam at every floor, 0.55 m proud) over grey ribbed metal infill with one narrow window per bay over a louvred spandrel; a fourth framed storey on the north half whose frame runs on over an open roof terrace at the north end",
+          "where": "NE main front",
+          "approxSizeM": [
+            76.9,
+            17.6
+          ],
           "plan": "modelled",
-          "seenIn": "w01-62",
-          "crop": "w01-62.jpg"
+          "seenIn": "recording_2025-06-26_09-25-50_03443",
+          "how": "buildBlocks faces: bayOps() openings cut 0.12-0.2 m deep, ribs() bars, frame() closed column/beam bars; freeFrame() over the terrace with a railing"
         },
         {
           "id": "ene-double-height-central-entrance-portal",
           "kind": "other",
-          "description": "Double-height recessed central entrance stair-hall portal interrupting the ground and first floors of the concrete grid",
-          "where": "ENE centre (w01-62)",
-          "approxSizeM": [13, 7.6],
+          "description": "Two-storey entrance undercroft (14 m) with a stair up along its ribbed back wall, glazed doors and first-floor windows on the back wall",
+          "where": "NE centre",
+          "approxSizeM": [
+            13.9,
+            9.0
+          ],
           "plan": "modelled",
-          "seenIn": "w01-62",
-          "crop": "w01-62.jpg"
+          "seenIn": "recording_2025-06-26_09-25-50_03443",
+          "how": "notch in the ground-floor block ring, soffit, mouth beam, closed stair wedge, landing and glass balustrade"
+        },
+        {
+          "id": "w01-dark-setback",
+          "kind": "other",
+          "description": "dark-clad set-back storey behind the frame on the south half",
+          "where": "above the 3-storey frame, u 0-41 m",
+          "approxSizeM": [
+            58,
+            4
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-06-26_09-25-50_03443",
+          "how": "'dark' block 4 m behind the front, slate cladding with one window per bay"
+        },
+        {
+          "id": "w01-south-bays",
+          "kind": "window-shape",
+          "description": "five southern bays: wide windows behind dark blinds on the first floor, full-width dark grilles on the second",
+          "where": "NE front south end",
+          "approxSizeM": [
+            18,
+            9
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-06-26_09-25-50_03443",
+          "how": "bayOps(south)"
+        },
+        {
+          "id": "w01-sign",
+          "kind": "lettering",
+          "description": "SPINOZA20FIRST letters and a blue cube logo on the roof edge at the north end",
+          "where": "NE roof edge",
+          "approxSizeM": [
+            9,
+            1
+          ],
+          "plan": "simplified",
+          "seenIn": "recording_2025-06-26_09-25-50_03443",
+          "how": "raisedLettering upper case on a dark board, a rotated blue cube"
         }
       ]
     },
     {
       "tag": "w02-242",
-      "facing": "W",
+      "facing": "SW",
       "bearing": 242,
       "lengthM": 63.7,
       "evidence": "inferred",
       "panoId": null,
       "checked": true,
-      "items": []
+      "items": [],
+      "note": "Inferred (no panorama of this side): the same concrete frame and infill as the photographed NE front, the building type's system on every side."
     },
     {
       "tag": "w03-152",
-      "facing": "S",
+      "facing": "SE",
       "bearing": 152,
       "lengthM": 33.8,
       "evidence": "inferred",
       "panoId": null,
       "checked": true,
-      "items": []
+      "items": [],
+      "note": "Inferred (no panorama of this side): the same concrete frame and infill as the photographed NE front, the building type's system on every side. The Sporthal's south end."
     },
     {
       "tag": "w04-332",
-      "facing": "N",
+      "facing": "NW",
       "bearing": 332,
       "lengthM": 33.8,
-      "evidence": "photo",
+      "evidence": "inferred",
       "panoId": "TMX7316010203-000250_pano_0001_000350",
       "checked": true,
-      "items": []
+      "items": [],
+      "note": "The only panorama (2017-04-06) predates the building (a site fence and trees). Inferred (no panorama of this side): the same concrete frame and infill as the photographed NE front, the building type's system on every side."
+    },
+    {
+      "tag": "w05-242",
+      "facing": "SW",
+      "bearing": 242,
+      "lengthM": 27.1,
+      "evidence": "inferred",
+      "panoId": null,
+      "checked": true,
+      "items": [],
+      "note": "Inferred (no panorama of this side): the same concrete frame and infill as the photographed NE front, the building type's system on every side."
+    },
+    {
+      "tag": "w06-242",
+      "facing": "SW",
+      "bearing": 242,
+      "lengthM": 22.4,
+      "evidence": "inferred",
+      "panoId": null,
+      "checked": true,
+      "items": [],
+      "note": "Inferred (no panorama of this side): the same concrete frame and infill as the photographed NE front, the building type's system on every side."
+    },
+    {
+      "tag": "w07-62",
+      "facing": "NE",
+      "bearing": 62,
+      "lengthM": 18.7,
+      "evidence": "photo",
+      "panoId": "recording_2025-06-26_09-25-50_03430",
+      "checked": true,
+      "items": [
+        {
+          "id": "w07-cage",
+          "kind": "other",
+          "description": "fenced roof play cage behind the frame's second storey, solar panels on a steel frame above",
+          "where": "Sporthal roof",
+          "approxSizeM": [
+            18.7,
+            4.4
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-06-26_09-25-50_03430",
+          "how": "freeFrame() at 9-13.4 m, post-and-rail fence, four tilted panel rows on posts"
+        },
+        {
+          "id": "w07-gf",
+          "kind": "window-shape",
+          "description": "ground floor of glazed doors and windows (School of Boxing) between ribbed panels, first floor windows behind dark blinds",
+          "where": "NE front of the Sporthal",
+          "approxSizeM": [
+            18.7,
+            9
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-06-26_09-25-50_03430",
+          "how": "bayOps(gf) and first-floor openings; the shop graphics are not modelled (retail bay, handled by the live-retail plan)"
+        }
+      ]
+    },
+    {
+      "tag": "w08-62",
+      "facing": "NE",
+      "bearing": 62,
+      "lengthM": 17.3,
+      "evidence": "photo",
+      "panoId": "recording_2025-06-26_09-25-50_03434",
+      "checked": true,
+      "items": [
+        {
+          "id": "w08-hall-box",
+          "kind": "other",
+          "description": "grey ribbed sports-hall box cantilevered 1.6 m over the frame from the second floor, its soffit visible",
+          "where": "Sporthal",
+          "approxSizeM": [
+            17.3,
+            4.4
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-06-26_09-25-50_03434",
+          "how": "'hall' block to v +1.6 with ribs and soffit"
+        },
+        {
+          "id": "w08-lettering",
+          "kind": "lettering",
+          "description": "SPORTHAL BAJESKWARTIER letters on the hall box",
+          "where": "hall box, upper left",
+          "approxSizeM": [
+            10.5,
+            0.75
+          ],
+          "plan": "simplified",
+          "seenIn": "recording_2025-06-26_09-25-50_03434",
+          "how": "raisedLettering, upper case"
+        }
+      ]
     }
   ]
 }

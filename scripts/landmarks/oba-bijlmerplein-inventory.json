@@ -25,14 +25,14 @@
         {
           "id": "w01-331-window-shape-1",
           "kind": "window-shape",
-          "description": "Curved 138 m dark-brown brick crescent with 5 upper horizontal ribbon storeys, concrete sill bands, and 2-storey pale glazed rooftop crown",
+          "description": "Dark-brown brick crescent: a mezzanine band, then five storeys of continuous dark-framed window ribbons cut into ~5 m cells by grey panels, two glazed stair slots; three storeys of pale stacked glass boxes on top, some framed out, some set back as loggias. Glazed shop plinth with fascia (retail bay, handled by the live-retail plan).",
           "where": "entire NW curved street facade",
           "approxSizeM": [
             138,
             34
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w01-331 (2025-09-01); modelled: ribbon cells with recessed glass and grey panel bars, stair slots, framed white boxes and loggias; no sill bands as separate bars (reveals only)"
         }
       ]
     },
@@ -52,14 +52,14 @@
         {
           "id": "w02-106-canopy-1",
           "kind": "canopy",
-          "description": "Curved cream-yellow brick shopping drum with projecting curved retail canopy and rounded balconies",
+          "description": "Cream-tiled block with square yellow-framed windows and stacked round yellow balconies over a shop arcade; curved retail canopy",
           "where": "SE curved shopping drum",
           "approxSizeM": [
             44,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w02-106 (2025-09-01); modelled: cream walls, gold-framed windows, half-round balcony slabs and drums; the curved canopy is not modelled (simplified to the plinth fascia)"
         }
       ]
     },
@@ -79,14 +79,14 @@
         {
           "id": "w03-241-balcony-ironwork-1",
           "kind": "balcony-ironwork",
-          "description": "Curved cream-yellow brick residential facade with stacked semicircular balconies above retail plinth",
+          "description": "Cream-tiled block over a deep arcade with stacked round yellow balconies",
           "where": "SW curved plaza front",
           "approxSizeM": [
             43,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w03-241 (2021-06-14); modelled: round balconies on faces over 24 m; the arcade arches are drawn as rectangular shop openings"
         }
       ]
     },
@@ -106,14 +106,14 @@
         {
           "id": "w04-61-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Brick slab end with ribbon windows over the Albert Heijn shopfront; pale glass boxes on top",
           "where": "wall w04-61 (undefined)",
           "approxSizeM": [
             42,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w04-61 (2025-09-01); modelled; retail bay, handled by the live-retail plan"
         }
       ]
     },
@@ -133,14 +133,14 @@
         {
           "id": "w05-196-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Cream block, three storeys of square windows in yellow frames",
           "where": "wall w05-196 (undefined)",
           "approxSizeM": [
             31,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w05-196 (2025-09-01); modelled"
         }
       ]
     },
@@ -160,14 +160,14 @@
         {
           "id": "w06-137-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Brick slab and cream block meeting over the shop plinth",
           "where": "wall w06-137 (undefined)",
           "approxSizeM": [
             24,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w06-137 (2025-09-01); modelled"
         }
       ]
     },
@@ -187,14 +187,14 @@
         {
           "id": "w07-151-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Cream block front with square yellow-framed windows",
           "where": "wall w07-151 (undefined)",
           "approxSizeM": [
             22,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w07-151 (2025-09-01); modelled"
         }
       ]
     },
@@ -214,14 +214,14 @@
         {
           "id": "w08-152-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Brick slab side with ribbon windows and pale box crown",
           "where": "wall w08-152 (undefined)",
           "approxSizeM": [
             22,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w08-152 (2025-09-01); modelled"
         }
       ]
     },
@@ -241,14 +241,14 @@
         {
           "id": "w09-331-window-shape-1",
           "kind": "window-shape",
-          "description": "OBA Imagine ground-floor glazed library entrance beneath 5 dark-brown brick residential storeys",
+          "description": "OBA Imagine: glazed library ground floor under a fascia with its name; brick ribbon storeys above",
           "where": "NW OBA Imagine library front",
           "approxSizeM": [
             21,
             34
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w09-331 (2025-09-01); modelled: shop windows, OBA IMAGINE raised letters on the fascia (upper case; the real sign is mixed case)"
         }
       ]
     },
@@ -268,14 +268,14 @@
         {
           "id": "w10-151-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Brick slab side over the shop plinth, ribbon windows",
           "where": "wall w10-151 (undefined)",
           "approxSizeM": [
             15,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w10-151 (2025-09-01); modelled"
         }
       ]
     },
@@ -295,14 +295,14 @@
         {
           "id": "w11-241-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Brick slab SW side with ribbon windows; glass box crown",
           "where": "wall w11-241 (undefined)",
           "approxSizeM": [
             15,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w11-241 (2025-09-01); modelled"
         }
       ]
     },
@@ -322,14 +322,14 @@
         {
           "id": "w12-142-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Brick slab and box crown seen from the SE",
           "where": "wall w12-142 (undefined)",
           "approxSizeM": [
             14,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w12-142 (2025-09-01); modelled"
         }
       ]
     },
@@ -349,14 +349,14 @@
         {
           "id": "w13-157-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Slab corner, mostly sky in the photo; brick ribbon storeys",
           "where": "wall w13-157 (undefined)",
           "approxSizeM": [
             12,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w13-157 (2025-09-01); modelled"
         }
       ]
     },
@@ -376,14 +376,14 @@
         {
           "id": "w14-61-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Dark brick slab NE face with ribbon windows and a glazed stair slot; box crown",
           "where": "wall w14-61 (undefined)",
           "approxSizeM": [
             7,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w14-61 (2025-09-01); modelled"
         }
       ]
     },
@@ -403,14 +403,14 @@
         {
           "id": "w15-241-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Short slab return with grey panels",
           "where": "wall w15-241 (undefined)",
           "approxSizeM": [
             5,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w15-241 (2025-09-01); modelled: returns under 3.2 m carry recessed grey panels only"
         }
       ]
     },
@@ -430,14 +430,14 @@
         {
           "id": "w16-62-window-shape-1",
           "kind": "window-shape",
-          "description": "Stepped dark-brown or cream-brick mixed-use facade with ground retail glazing and regular upper window bands",
+          "description": "Cream block NE return over a glass shop canopy",
           "where": "wall w16-62 (undefined)",
           "approxSizeM": [
             5,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "photo w16-62 (2025-09-01); modelled; canopy simplified to the fascia"
         }
       ]
     }
@@ -448,5 +448,6 @@
       "url": "https://api.data.amsterdam.nl/panorama/",
       "licence": "CC BY 4.0"
     }
-  ]
+  ],
+  "notes": "Facade pass 2026-12-17 (lane lowpoly-libs-b): massing from the 3DBAG LoD2.2 roof parts (34.1 m slab, 15.3 m cream block, 8.6 m wing) on the BAG plinth. Every wall is photographed (16 walls); no party walls. Kit limits: mixed-case lettering, arcade arches, the curved canopy on w02/w16."
 }

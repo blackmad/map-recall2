@@ -6,6 +6,7 @@
   "signature": [
     "w01-331-window-shape-1",
     "w02-241-colonnade-1",
+    "w02-241-box",
     "w05-133-window-shape-1"
   ],
   "walls": [
@@ -25,14 +26,54 @@
         {
           "id": "w01-331-window-shape-1",
           "kind": "window-shape",
-          "description": "Sweeping curved pale-concrete facade with vertical silver-aluminium pilasters, 3 horizontal ribbon-window bands, and set-back blue-grey attic",
-          "where": "NW curved street front",
+          "description": "NW street front: thin horizontal strip windows in three pale beige tile storeys, starting and stopping at thirds of a ~5.4 m bay, single or stacked two high, each under an aluminium light shelf; silver aluminium pilasters at every bay line",
+          "where": "NW front, 3.3-12 m",
           "approxSizeM": [
             102,
-            18
+            9
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "recording_2025-09-08_06-59-14_01010",
+          "how": "strips() per bay/storey (hashed runs of pane cells, cut with 0.22 m reveals), light-shelf and pilaster bars"
+        },
+        {
+          "id": "w01-331-attic",
+          "kind": "window-shape",
+          "description": "pale blue-grey metal attic storey flush on the NW front with punched square windows at ~2.7 m",
+          "where": "NW attic, 12-15.1 m",
+          "approxSizeM": [
+            85,
+            3.1
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-09-08_06-59-14_01010",
+          "how": "attic block on the 3DBAG 15.1 m roof part, 1.1 x 1.5 m openings 0.25 m deep"
+        },
+        {
+          "id": "w01-331-gf",
+          "kind": "other",
+          "description": "glazed ground floor between pale concrete piers on the bay lines, mullions ~1.8 m",
+          "where": "NW ground floor",
+          "approxSizeM": [
+            102,
+            3.3
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-09-08_06-59-14_01010",
+          "how": "gf block: panes cut 0.45 m deep between proud piers, head band"
+        },
+        {
+          "id": "w01-331-lettering",
+          "kind": "lettering",
+          "description": "'Smeltkroes 2.0' and 'CEC MEETS' white letters over the ground floor",
+          "where": "NW front at ~23 m and ~84 m from the NE corner",
+          "approxSizeM": [
+            4,
+            0.4
+          ],
+          "plan": "simplified",
+          "seenIn": "recording_2025-09-08_06-59-14_01010",
+          "how": "raisedLettering, upper case (the lettering kit has no lower case)"
         }
       ]
     },
@@ -52,14 +93,54 @@
         {
           "id": "w02-241-colonnade-1",
           "kind": "colonnade",
-          "description": "Double-height curved entrance colonnade on tall cylindrical concrete columns supporting 3-storey ribbed concrete upper facade",
-          "where": "SW plaza entrance",
+          "description": "double-height undercroft on square pale concrete columns from the NW corner along 48 m of the SW front, glazed back wall with the entrance doors",
+          "where": "SW front, 0-6.3 m",
           "approxSizeM": [
-            65,
-            18
+            48,
+            6.3
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "TMX7316010203-002155_pano_0000_004220",
+          "how": "notch cut out of the gf/st1 blocks (5 m deep), slab with 0.4 m lip, 11 columns, curtain-wall panes on the back wall"
+        },
+        {
+          "id": "w02-241-lettering",
+          "kind": "lettering",
+          "description": "ROC|A, Oba Hotspot, Levvel5, Orion College letters on the band over the undercroft",
+          "where": "SW front over the undercroft",
+          "approxSizeM": [
+            24,
+            0.5
+          ],
+          "plan": "simplified",
+          "seenIn": "TMX7316010203-002155_pano_0000_004220",
+          "how": "raisedLettering, upper case"
+        },
+        {
+          "id": "w02-241-louvres",
+          "kind": "window-shape",
+          "description": "grey louvres over the strip windows of the SW tile storeys",
+          "where": "SW front 6.3-12 m",
+          "approxSizeM": [
+            64,
+            5.7
+          ],
+          "plan": "simplified",
+          "seenIn": "TMX7316010203-002155_pano_0000_004220",
+          "how": "two louvre bars across every strip on the SW upper face"
+        },
+        {
+          "id": "w02-241-box",
+          "kind": "other",
+          "description": "metal box storey (14.5-17.9 m) hovering over a recessed glazed storey with columns and a glass railing; a row of square windows along its long side",
+          "where": "SW wing roof",
+          "approxSizeM": [
+            64,
+            6
+          ],
+          "plan": "modelled",
+          "seenIn": "TMX7316010203-002155_pano_0000_004220",
+          "how": "box block on a recessed fully glazed block (2.5 m in), soffit, 11 slender columns, rail"
         }
       ]
     },
@@ -79,14 +160,28 @@
         {
           "id": "w03-61-window-shape-1",
           "kind": "window-shape",
-          "description": "Curved pale-concrete facade with vertical aluminium mullions, ground-floor glazing, and 3 upper horizontal ribbon-window bands",
-          "where": "wall w03-61 (undefined)",
+          "description": "NE front: thin horizontal strip windows in three pale beige tile storeys, starting and stopping at thirds of a ~5.4 m bay, single or stacked two high, each under an aluminium light shelf; silver aluminium pilasters at every bay line; glazed ground floor in 9 bays",
+          "where": "NE front",
           "approxSizeM": [
             48,
-            15
+            12
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "recording_2025-09-08_06-59-14_01044",
+          "how": "strips(), gf panes; elevations.json counts the 9 ground-floor bays"
+        },
+        {
+          "id": "w03-61-loggia",
+          "kind": "other",
+          "description": "loggia cut into the NE end of the blue attic",
+          "where": "NE end of the attic",
+          "approxSizeM": [
+            10,
+            1.6
+          ],
+          "plan": "modelled",
+          "seenIn": "recording_2025-09-08_06-59-14_01044",
+          "how": "1.6 m deep opening on the attic's NE face"
         }
       ]
     },
@@ -106,14 +201,15 @@
         {
           "id": "w04-140-window-shape-1",
           "kind": "window-shape",
-          "description": "Curved pale-concrete facade with vertical aluminium mullions, ground-floor glazing, and 3 upper horizontal ribbon-window bands",
-          "where": "wall w04-140 (undefined)",
+          "description": "curved SE front: thin horizontal strip windows in three pale beige tile storeys, starting and stopping at thirds of a ~5.4 m bay, single or stacked two high, each under an aluminium light shelf; silver aluminium pilasters at every bay line; glazed ground floor between piers",
+          "where": "curved SE front",
           "approxSizeM": [
-            33,
-            15
+            33.1,
+            12
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "recording_2025-09-08_06-59-14_01066",
+          "how": "one BAG edge per bay; strips(), gf panes"
         }
       ]
     },
@@ -133,14 +229,15 @@
         {
           "id": "w05-133-window-shape-1",
           "kind": "window-shape",
-          "description": "Curved pale-concrete educational wing crowned by set-back pale blue-grey metallic rooftop penthouse",
-          "where": "SE curved corner",
+          "description": "curved SE front with the strip windows, the south end of the metal box above: loggia, two paired windows, glazed storey under it",
+          "where": "SE corner",
           "approxSizeM": [
             28,
             18
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "recording_2025-09-08_06-59-14_01072",
+          "how": "box south face: 5.6 x 1.5 m loggia 1.8 m deep, two 2 m windows; recess block glazing"
         }
       ]
     },
@@ -160,14 +257,15 @@
         {
           "id": "w06-147-window-shape-1",
           "kind": "window-shape",
-          "description": "Curved pale-concrete facade with vertical aluminium mullions, ground-floor glazing, and 3 upper horizontal ribbon-window bands",
-          "where": "wall w06-147 (undefined)",
+          "description": "curved SE front with the strip windows over Basic-Fit's continuous ground-floor glazing (white curved graphics on the glass)",
+          "where": "curved SE front",
           "approxSizeM": [
             22,
             15
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "recording_2025-09-08_06-59-14_01062",
+          "how": "strips(); ground floor as slim-pier glazing (retail bay, handled by the live-retail plan; the graphics are not modelled)"
         }
       ]
     },
@@ -187,14 +285,15 @@
         {
           "id": "w07-152-window-shape-1",
           "kind": "window-shape",
-          "description": "Curved pale-concrete facade with vertical aluminium mullions, ground-floor glazing, and 3 upper horizontal ribbon-window bands",
-          "where": "wall w07-152 (undefined)",
+          "description": "curved SE front: thin horizontal strip windows in three pale beige tile storeys, starting and stopping at thirds of a ~5.4 m bay, single or stacked two high, each under an aluminium light shelf; silver aluminium pilasters at every bay line; glazed ground floor between piers",
+          "where": "curved SE front",
           "approxSizeM": [
-            21,
-            15
+            21.2,
+            12
           ],
           "plan": "modelled",
-          "seenIn": "inferred from adjacent elevations and 3DBAG LoD2.2"
+          "seenIn": "recording_2025-09-08_06-59-14_01058",
+          "how": "one BAG edge per bay; strips(), gf panes"
         }
       ]
     }
@@ -205,5 +304,6 @@
       "url": "https://api.data.amsterdam.nl/panorama/",
       "licence": "CC BY 4.0"
     }
-  ]
+  ],
+  "notes": "Rebuilt 2026-12-17 (lane lowpoly-libs-b) from the crops; every wall seen in a panorama. Atrium roof from 3DBAG LoD2.2 only (not street visible)."
 }
