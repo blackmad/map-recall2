@@ -222,7 +222,7 @@ export function yardReach(gap: number): number | null {
 }
 
 export interface RailMeshes { ballast: MeshArrays; track: MeshArrays; slab: MeshArrays; /** Piers, girders and railings under and beside the bridge decks (railBridge.ts; empty without `under`). */ structure: MeshArrays; stats: RailBuildStats }
-export interface RailBuildStats { ways: number; metres: number; bridgeMetres: number; levelCrossingMetres: number; byKind: Record<string, number>; /** Bridge metres drawn on the relief without a slab (railProfile.ts `plain`: no approach places the deck). */ plainBridgeMetres?: number; /** Metres on a slab off a bridge (the envelope lifted the track over RAISED_M). */ raisedMetres?: number; /** railProfile.ts stats. */ profile?: import('./railProfile.js').RailProfileStats; /** platformMeshes stats. */ platforms?: PlatformBuildStats; /** railBridge.ts stats, summed over the runs. */ structure?: RailBridgeStats; /** railSpans.ts: deck spans over streets on tracks off the bridges, their own metres. */ spans?: number; spanMetres?: number; /** groundCell.ts: the deck spans whose street crossing is the cell's own: where, the street's clearance under the floor, the span's length. */ spanList?: { at: Vec2; clear: number; length: number }[] }
+export interface RailBuildStats { /** Bridge runs split where their pieces change structural style (railBridge.ts MasonryViaductBox.archMaxX). */ styleSplits?: number; ways: number; metres: number; bridgeMetres: number; levelCrossingMetres: number; byKind: Record<string, number>; /** Bridge metres drawn on the relief without a slab (railProfile.ts `plain`: no approach places the deck). */ plainBridgeMetres?: number; /** Metres on a slab off a bridge (the envelope lifted the track over RAISED_M). */ raisedMetres?: number; /** railProfile.ts stats. */ profile?: import('./railProfile.js').RailProfileStats; /** platformMeshes stats. */ platforms?: PlatformBuildStats; /** railBridge.ts stats, summed over the runs. */ structure?: RailBridgeStats; /** railSpans.ts: deck spans over streets on tracks off the bridges, their own metres. */ spans?: number; spanMetres?: number; /** groundCell.ts: the deck spans whose street crossing is the cell's own: where, the street's clearance under the floor, the span's length. */ spanList?: { at: Vec2; clear: number; length: number }[] }
 
 export interface RailBuildInput {
   ways: readonly RailWay[];
@@ -481,7 +481,11 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
     }
     // The deck's structure (railBridge.ts): the whole way's stations, so neighbouring cells place the same piers; a deck
     // span's (railSpans.ts) from its first station to its last.
+    // A run whose pieces change style (railBridge.ts MasonryViaductBox.archMaxX: De Bogen's arches end at the Westerdok)
+    // is drawn as one run per style, each piece styled by its middle (lane ij-viaduct-notes-20261218).
+    const pieceStyle = (i: number) => (way.kind === 'rail' && isMasonryViaduct((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2) ? 'masonry' : 'concrete');
     const structureRun = (from: number, to: number, under: (x: number, y: number) => UnderKind) => {
+      for (let i = from + 1; i < to; i++) if (pieceStyle(i) !== pieceStyle(i - 1)) { stats.styleSplits = (stats.styleSplits ?? 0) + 1; structureRun(from, i, under); structureRun(i, to, under); return; }
       const runOwn = own.slice(from, to);
       if (!runOwn.some(Boolean)) return;
       const deck: RailDeckStation[] = [];
@@ -489,12 +493,11 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
         const [nx, ny, k] = normals[i], st = top(i) - S.topLift, lr = needed(i) ? bedReach[i][0] : reach(i, 1), rr = needed(i) ? bedReach[i][1] : reach(i, -1);
         deck.push({ p: pts[i], n: [nx, ny], k, s: along[i], top: st, soffit: st - S.slabDepth, left: lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap, right: rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap, sharedL: lr != null, sharedR: rr != null });
       }
-      const mid = deck[deck.length >> 1].p;
-      const style = way.kind === 'rail' && isMasonryViaduct(mid[0], mid[1]) ? 'masonry' : 'concrete';
+      const style = pieceStyle(from);
       const b = railBridgeMesh({ stations: deck, own: runOwn, ground: input.height, under, far: !!input.far, style });
       if (b.stats.runs) {
         appendMesh(structure, b.mesh);
-        const t = stats.structure ??= { runs: 0, piers: 0, girderMetres: 0, viaductMetres: 0, railingMetres: 0, triangles: 0 };
+        const t = stats.structure ??= { runs: 0, piers: 0, girderMetres: 0, viaductMetres: 0, railingMetres: 0, triangles: 0, pierColumns: 0, arches: 0 };
         for (const key of Object.keys(t) as (keyof RailBridgeStats)[]) t[key] += b.stats[key];
       }
     };

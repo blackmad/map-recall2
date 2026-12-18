@@ -135,7 +135,7 @@ await page.screenshot({ path: path.join(outDir, `${pose.name}-probe.jpg`), type:
       ud2: JSON.stringify(h.object.userData)?.slice(0, 200),
       instanceId: h.instanceId, batchId: h.batchId, face: h.faceIndex,
       p: h.point.toArray().map(v => +v.toFixed(2)), n: h.face?.normal?.toArray().map(v => +v.toFixed(2)),
-      facade: facadeInfo(h),
+      facade: (() => { try { return facadeInfo(h); } catch { return 'cpu arrays dropped'; } })(),
       tris: h.object.geometry?.index ? h.object.geometry.index.count / 3 : h.object.geometry?.attributes?.position?.count / 3,
     })) });
   }

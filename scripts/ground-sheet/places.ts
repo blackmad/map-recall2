@@ -73,6 +73,20 @@ export const LEVEL_PLACES: readonly PinnedPlace[] = [
   { id: 'l-haarlemmer-houttuinen', at: [4.89045, 52.38235], source: 'levels Haarlemmer Houttuinen', record: 'westerdokskade-under-haarlemmer-houttuinen' },
 ];
 
+/**
+ * David's ride of 2026-12-18 on d83c549 (default flags), the IJ rail viaduct strip (`--set=ij`, lane ij-viaduct-notes-20261218):
+ * each note's own pose, the rider where the note's rider stood (context.player through the note's camera centre, 3 game px a
+ * metre) at its heading, shot first-person as scripts/feedback/note-pose-shots.mjs does (world pitch 85 > the chase cap).
+ */
+export const IJ_NOTE_PLACES: readonly (PinnedPlace & { note: string; heading: number })[] = [
+  { id: 'ij-74f82954', note: '74f82954', at: [4.891164, 52.382693], heading: -113.2, source: "Westerdokskade under the IJ rail deck (\"what's this hanging in air?\")" },
+  { id: 'ij-8c1537f3', note: '8c1537f3', at: [4.891163, 52.382692], heading: -113.2, source: "Westerdokskade, the same pose (\"this looks like shit\")" },
+  { id: 'ij-fabf8259', note: 'fabf8259', at: [4.890450, 52.382381], heading: -138.9, source: "Westerdokskade under the deck (\"wall where it shouldn't be, can see through ceiling\")" },
+  { id: 'ij-15de4de9', note: '15de4de9', at: [4.899261, 52.380503], heading: -18.2, source: "De Ruijterkade by the IJ canopy ribs (\"are these floating in air?\")" },
+  { id: 'ij-40f97d57', note: '40f97d57', at: [4.888267, 52.383002], heading: 37.8, source: "Haarlemmer Houttuinen at the Buiten Oranjestraat passage (\"gap\")" },
+  { id: 'ij-37069307', note: '37069307', at: [4.888260, 52.383089], heading: -1.0, source: "Haarlemmer Houttuinen arches (\"why these empty block walls?\")" },
+];
+
 function records(): Map<string, ReturnType<typeof runtimeOf>['records'][number]> {
   const rt = (JSON.parse(readFileSync('data/crossings/runtime.json', 'utf8')) as CrossingRuntimeFile).records;
   const covered = runtimeOf((JSON.parse(readFileSync('data/crossings/covered.json', 'utf8')) as CrossingFile).records).records;
@@ -105,6 +119,7 @@ export async function pinnedPlaces(set: string): Promise<Place[]> {
   const recs = records();
   if (set === 'places') return PLACES.map(p => asPlace(p, recs));
   if (set === 'levels') return LEVEL_PLACES.map(p => asPlace(p, recs));
+  if (set === 'ij') return IJ_NOTE_PLACES.map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }));
   if (set === 'v2') return v2Places(process.env.GROUND_V2_STAGING ?? 'artifacts/ground-v2/staging').map(p => asPlace(p, recs));
-  throw new Error(`unknown set ${set} (decks, places, levels, v2)`);
+  throw new Error(`unknown set ${set} (decks, places, levels, v2, ij)`);
 }

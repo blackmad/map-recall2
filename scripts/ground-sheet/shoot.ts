@@ -9,7 +9,7 @@ import type { Poses } from './poses.ts';
 export type PoseName = 'under' | 'top' | 'air';
 export type Device = 'desktop' | 'phone';
 /** One drawing: a dev server base URL and the query flags that make it. */
-export interface Side { name: 'before' | 'after'; base: string; query: string }
+export interface Side { name: 'before' | 'after'; base: string; query: string; /** A directory whose *.bundle.js the page loads in place of the server's. */ bundles?: string }
 export interface ShotPlace { id: string; poses: Poses }
 export interface ShotOptions {
   raw: string;
@@ -36,6 +36,10 @@ async function openPage(browser: Browser, side: Side, device: Device, first: { a
   for (const s of opts.serve ?? []) await ctx.route(u => u.pathname.startsWith(s.prefix), route => {
     const file = join(s.dir, new URL(route.request().url()).pathname.slice(s.prefix.length));
     return existsSync(file) ? route.fulfill({ body: readFileSync(file), contentType: 'application/octet-stream' }) : route.fulfill({ status: 404, body: '' });
+  });
+  if (side.bundles) await ctx.route(/\/canal-drive\/.*\.bundle\.js/, route => {
+    const file = join(side.bundles!, /\/([\w-]+\.bundle\.js)/.exec(route.request().url())![1]);
+    return existsSync(file) ? route.fulfill({ body: readFileSync(file), contentType: 'text/javascript' }) : route.continue();
   });
   const q = `engine=own&cam=fps&bikeHud=0&at=${first.at[1]},${first.at[0]},${first.heading}${side.query ? `&${side.query}` : ''}`;
   await page.goto(`${side.base}/canal-drive/?${q}`);
