@@ -83,7 +83,8 @@
     ]
    },
    "game": {
-    "covered": true
+    "covered": true,
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -195,7 +196,8 @@
     "covered": true,
     "passage": [
      485753210
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -303,7 +305,8 @@
     "covered": true,
     "passage": [
      264564948
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -411,7 +414,8 @@
     "covered": true,
     "passage": [
      264564946
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -518,7 +522,8 @@
     "covered": true,
     "passage": [
      1315280463
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -624,7 +629,8 @@
     "covered": true,
     "passage": [
      379223599
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -730,7 +736,8 @@
     "covered": true,
     "passage": [
      38284353
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -837,7 +844,8 @@
     "covered": true,
     "passage": [
      7376839
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -947,7 +955,8 @@
     "covered": true,
     "passage": [
      38571985
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -1054,7 +1063,8 @@
     "covered": true,
     "passage": [
      800477428
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -1161,7 +1171,8 @@
     "covered": true,
     "passage": [
      183313066
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -1268,7 +1279,8 @@
     "covered": true,
     "passage": [
      23497991
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -1375,7 +1387,8 @@
     "covered": true,
     "passage": [
      1132468742
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -1494,7 +1507,8 @@
      1378850750,
      1102167080,
      1150459011
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -1601,7 +1615,8 @@
     "covered": true,
     "passage": [
      1428217741
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -1716,7 +1731,8 @@
     "covered": true,
     "passage": [
      532747587
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -1828,7 +1844,8 @@
     "passage": [
      353541966,
      1110102803
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -1935,7 +1952,8 @@
     "covered": true,
     "passage": [
      1389384738
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -2045,7 +2063,8 @@
     "passage": [
      126499194,
      1442996175
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -2154,7 +2173,8 @@
     "passage": [
      98526629,
      193219968
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -2261,7 +2281,8 @@
     "covered": true,
     "passage": [
      13881646
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -2369,7 +2390,8 @@
     "covered": true,
     "passage": [
      7051404
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [
@@ -2479,7 +2501,8 @@
     "passage": [
      7051317,
      1464581790
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "evidence": {
     "sources": [

@@ -50,7 +50,8 @@
     }
    ],
    "game": {
-    "covered": true
+    "covered": true,
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage under the rail embankment east of Amstel station: OSM 503528009 highway=cycleway layer=-1 name=Ringdijk tunnel=yes; AHN dsm_05m 5.40 NAP over 45 m with no dtm_05m under it, floor 0.49 / 0.62 NAP at the portals; BGT overbruggingsdeel L0004.6ad0e9a4dad3444281b4940bc755a7f6 (h 1, dek), overbruggingsdeel L0004.e4353c66a5bc4563b9383bfe8823b219 (h 1, dek), overbruggingsdeel L0004.1f13f46234714f17944a671035a0fe1d (h 1). The inference opened slot:503528009 (61.6 m, no lintels) through the embankment and the tracks on it; game.covered keeps the embankment over the passage between the portals. Panoramas 00877 and 00882 (records lane reader) show the passage under the tracks. Supersedes auto-rail-1046-2292 (a rail deck over the path, out of the runtime: rail-joins ballast 2.03 m over the road).",
@@ -146,7 +147,8 @@
     "covered": true,
     "passage": [
      485753210
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 485753210 highway=cycleway: AHN dsm_05m stands at 3.78 NAP (median) over 40 m of the way with no dtm_05m under it (the structure); the floor is 0.42 NAP at the first portal and 0.44 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.6b8a0359f49b42e48046534c11e34227 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.92 m over the street's smear in the DTM; game.passage makes the slot along way 485753210 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-kamperfoelieweg-716-3376, auto-kamperfoelieweg-739-3377 (same place).",
@@ -240,7 +242,8 @@
     "covered": true,
     "passage": [
      264564948
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 264564948 highway=cycleway layer=-1: AHN dsm_05m stands at -0.21 NAP (median) over 31 m of the way with no dtm_05m under it (the structure); the floor is -3.32 NAP at the first portal and -3.32 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.9704ccd668f34d45bad55068da56afc8 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 0.09 m over the street's smear in the DTM; game.passage makes the slot along way 264564948 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-nieuwe-purmerweg-2034-2868 (same place).",
@@ -335,7 +338,8 @@
     "covered": true,
     "passage": [
      264564946
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 264564946 highway=cycleway layer=-1: AHN dsm_05m stands at -0.27 NAP (median) over 25 m of the way with no dtm_05m under it (the structure); the floor is -3.45 NAP at the first portal and -3.45 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.3ddd0cd1cd1f45b9af1ab7285c5780a9 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.23 m over the street's smear in the DTM; game.passage makes the slot along way 264564946 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-waddenweg-2029-2915 (same place).",
@@ -430,7 +434,8 @@
     "covered": true,
     "passage": [
      1315280463
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 1315280463 highway=cycleway: AHN dsm_05m stands at -0.22 NAP (median) over 19 m of the way with no dtm_05m under it (the structure); the floor is -3.54 NAP at the first portal and -3.54 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.4a3b40b617bb4f53805e48541333bac4 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.60 m over the street's smear in the DTM; game.passage makes the slot along way 1315280463 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-nieuwe-purmerweg-2296-2718 (same place).",
@@ -524,7 +529,8 @@
     "covered": true,
     "passage": [
      379223599
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 379223599 highway=cycleway: AHN dsm_05m stands at -0.79 NAP (median) over 20 m of the way with no dtm_05m under it (the structure); the floor is -4.03 NAP at the first portal and -4.12 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.64b3fa866e7941a2aacf65850a953c99 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.46 m over the street's smear in the DTM; game.passage makes the slot along way 379223599 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-het-breed-2265-2760 (same place).",
@@ -617,7 +623,8 @@
     "covered": true,
     "passage": [
      38284353
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 38284353 highway=cycleway layer=-1: AHN dsm_05m stands at -0.26 NAP (median) over 16 m of the way with no dtm_05m under it (the structure); the floor is -3.49 NAP at the first portal and -3.51 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.7e6f8d493bf242028941b21054a5a6a7 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.20 m over the street's smear in the DTM; game.passage makes the slot along way 38284353 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-waddenweg-2153-3075 (same place).",
@@ -710,7 +717,8 @@
     "covered": true,
     "passage": [
      7376839
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 7376839 highway=cycleway name=Meteorenweg: AHN dsm_05m stands at 1.97 NAP (median) over 24 m of the way with no dtm_05m under it (the structure); the floor is -1.50 NAP at the first portal and -1.75 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.49ad07ffa876416097eb06c1c4ef3eeb (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 1.06 m over the street's smear in the DTM; game.passage makes the slot along way 7376839 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-cornelis-douwesweg-674-4224 (same place).",
@@ -804,7 +812,8 @@
     "covered": true,
     "passage": [
      38571985
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 38571985 highway=cycleway name=De Groene Zoom: AHN dsm_05m stands at 3.33 NAP (median) over 36 m of the way with no dtm_05m under it (the structure); the floor is -0.54 NAP at the first portal and -0.30 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.69f102a9d8664665a4481b5a8959164d (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 1.31 m over the street's smear in the DTM; game.passage makes the slot along way 38571985 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-europaboulevard-540-3568 (same place).",
@@ -900,7 +909,8 @@
     "covered": true,
     "passage": [
      800477428
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 800477428 highway=cycleway: AHN dsm_05m stands at 3.54 NAP (median) over 24 m of the way with no dtm_05m under it (the structure); the floor is 0.48 NAP at the first portal and 0.45 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.6dd50a8d2b8e4e3ea02bcb39c3ccb012 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 0.11 m over the street's smear in the DTM; game.passage makes the slot along way 800477428 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-parnassusweg-2153-3221 (same place).",
@@ -995,7 +1005,8 @@
     "covered": true,
     "passage": [
      183313066
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 183313066 highway=cycleway name=B. Merkelbachsingel: AHN dsm_05m stands at 0.08 NAP (median) over 23 m of the way with no dtm_05m under it (the structure); the floor is -3.90 NAP at the first portal and -3.94 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.4848bf4a5278486286a14ca9b03c5361 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 3.63 m over the street's smear in the DTM; game.passage makes the slot along way 183313066 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-ijdoornlaan-2047-3713, auto-ijdoornlaan-2077-3716 (same place).",
@@ -1089,7 +1100,8 @@
     "covered": true,
     "passage": [
      23497991
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 23497991 highway=cycleway name=Kruislaan: AHN dsm_05m stands at -1.56 NAP (median) over 26 m of the way with no dtm_05m under it (the structure); the floor is -4.74 NAP at the first portal and -4.73 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.9f8155da956c4988afe14d31e136cebd (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.62 m over the street's smear in the DTM; game.passage makes the slot along way 23497991 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-gooiseweg-2222-2971 (same place).",
@@ -1183,7 +1195,8 @@
     "covered": true,
     "passage": [
      1132468742
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 1132468742 highway=cycleway name=Slufter: AHN dsm_05m stands at -0.29 NAP (median) over 17 m of the way with no dtm_05m under it (the structure); the floor is -3.47 NAP at the first portal and -3.47 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.6feaf16f2fa44fd0874d69eebb8f9c66 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.32 m over the street's smear in the DTM; game.passage makes the slot along way 1132468742 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-ijdoornlaan-2976-3277 (same place).",
@@ -1282,7 +1295,8 @@
      1378850750,
      1102167080,
      1150459011
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 1378850750 highway=cycleway name=Christoffel Plantijnpad: AHN dsm_05m stands at 2.73 NAP (median) over 50 m of the way with no dtm_05m under it (the structure); the floor is -0.93 NAP at the first portal and -0.98 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.68bce8e09d454f1185d68ddf3f0028ce (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 3.67 m over the street's smear in the DTM; game.passage makes the slot along way 1378850750 (wide enough for 1102167080, 1150459011) and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-cornelis-lelylaan-5501-1341, auto-cornelis-lelylaan-5501-1367, auto-tram-5544-1360, auto-tram-5501-1359 (same place).",
@@ -1386,7 +1400,8 @@
     "covered": true,
     "passage": [
      1428217741
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 1428217741 highway=cycleway name=Tunnel Molenaarsweg: AHN dsm_05m stands at 3.34 NAP (median) over 20 m of the way with no dtm_05m under it (the structure); the floor is -0.20 NAP at the first portal and -0.19 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.2bbaaf7be3b8453895bf2ebae7091026 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.26 m over the street's smear in the DTM; game.passage makes the slot along way 1428217741 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-molenaarsweg-989-5673 (same place).",
@@ -1481,7 +1496,8 @@
     "covered": true,
     "passage": [
      532747587
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 532747587 highway=footway: AHN dsm_05m stands at 2.64 NAP (median) over 50 m of the way with no dtm_05m under it (the structure); the floor is -0.81 NAP at the first portal and -0.80 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.68bce8e09d454f1185d68ddf3f0028ce (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.95 m over the street's smear in the DTM; game.passage makes the slot along way 532747587 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-cornelis-lelylaan-5551-1339, auto-cornelis-lelylaan-5550-1378 (same place).",
@@ -1585,7 +1601,8 @@
     "passage": [
      353541966,
      1110102803
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 353541966 highway=cycleway: AHN dsm_05m stands at 2.42 NAP (median) over 45 m of the way with no dtm_05m under it (the structure); the floor is -1.26 NAP at the first portal and -1.25 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.598dd489482e478580ca225b360d6f0c (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 3.26 m over the street's smear in the DTM; game.passage makes the slot along way 353541966 (wide enough for 1110102803) and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-ringweg-noord-4700-1891, auto-ringweg-noord-4715-1894 (same place).",
@@ -1682,7 +1699,8 @@
     "covered": true,
     "passage": [
      1389384738
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a passage through the street's embankment: the street stands on the land over it). OSM 1389384738 highway=cycleway name=Waterhoenpad: AHN dsm_05m stands at 2.96 NAP (median) over 29 m of the way with no dtm_05m under it (the structure); the floor is -0.87 NAP at the first portal and -0.93 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.12e94aaf0df84c66a78ad546e7afe1b7 (h 1) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 3.11 m over the street's smear in the DTM; game.passage makes the slot along way 1389384738 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-gooiseweg-3677-4722 (same place).",
@@ -1777,7 +1795,8 @@
     "passage": [
      126499194,
      1442996175
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 126499194 highway=cycleway name=Dennenrodepad: AHN dsm_05m stands at 1.62 NAP (median) over 21 m of the way with no dtm_05m under it (the structure); the floor is -2.18 NAP at the first portal and -2.28 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.2ef565752fbd4240bcb820b92ffa219a (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.72 m over the street's smear in the DTM; game.passage makes the slot along way 126499194 (wide enough for 1442996175) and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-daalwijkdreef-3530-5291 (same place).",
@@ -1873,7 +1892,8 @@
     "passage": [
      98526629,
      193219968
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 98526629 highway=cycleway name=Abcouderpad: AHN dsm_05m stands at 1.90 NAP (median) over 16 m of the way with no dtm_05m under it (the structure); the floor is -2.23 NAP at the first portal and -2.26 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.12398e9b97ce41c8b108683f94a4c2b3 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 1.33 m over the street's smear in the DTM; game.passage makes the slot along way 98526629 (wide enough for 193219968) and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-burgemeester-stramanweg-3348-5891 (same place).",
@@ -1968,7 +1988,8 @@
     "covered": true,
     "passage": [
      13881646
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 13881646 highway=footway: AHN dsm_05m stands at 0.81 NAP (median) over 19 m of the way with no dtm_05m under it (the structure); the floor is -2.82 NAP at the first portal and -3.03 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.18069f59df9942f3b23d604d7beb9298 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 1.68 m over the street's smear in the DTM; game.passage makes the slot along way 13881646 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-bijlmerdreef-4073-5747 (same place).",
@@ -2062,7 +2083,8 @@
     "covered": true,
     "passage": [
      7051404
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 7051404 covered=yes highway=footway name=Hoekenrodepad: AHN dsm_05m stands at 0.80 NAP (median) over 21 m of the way with no dtm_05m under it (the structure); the floor is -2.86 NAP at the first portal and -2.86 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.81f7b4b6744e46aba1b22891dd2e9ff1 (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 2.11 m over the street's smear in the DTM; game.passage makes the slot along way 7051404 and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-hoogoorddreef-3401-6454 (same place).",
@@ -2158,7 +2180,8 @@
     "passage": [
      7051317,
      1464581790
-    ]
+    ],
+    "coveredPassages": "record"
    },
    "verdict": "corrected",
    "notes": "Covered passage (a sunken passage: the path drops in a cutting and runs under the street at its own level). OSM 7051317 covered=yes highway=cycleway name=Gulden Kruispad: AHN dsm_05m stands at 0.79 NAP (median) over 21 m of the way with no dtm_05m under it (the structure); the floor is -2.99 NAP at the first portal and -2.99 at the second (dtm_05m 1-4 m outside the roof). BGT overbruggingsdeel G0363.452e4a0a34904a8db3b78d7cae41ab7f (h 1, dek) covers it. The default drawing had no cut here (no tunnel tag), so the rider climbed 1.70 m over the street's smear in the DTM; game.passage makes the slot along way 7051317 (wide enough for 1464581790) and game.covered keeps the street over it between the portals. Supersedes the auto drafts auto-foppingadreef-3458-6458 (same place).",

@@ -184,6 +184,8 @@ export interface CellInput {
   kerbLevels?: boolean;
   /** deckLevelHeight's lateral bound (roadSurfaces.ts, 0725b9c62b): a point more than 15 m off a deck's half-width never takes its level; default on, false only for the regression's before (the Korte Prinsengracht kerb pin, bridge-feedback-pins.ts FLYING_KERB). */
   deckLevelReach?: boolean;
+  /** GroundStore `coveredPassages` (default off): the passage's surfaces on its floor and the street over a covered cut's roof (lane covered-passages-20261218 round 2); off, covered cuts draw as before. */
+  coveredPassages?: boolean;
   /** Street trials the page moved off their defaults (groundFixes.ts GROUND_TRIALS / trialOn, lane street-fixes-20261211); absent: the defaults. */
   trials?: GroundTrialFlags;
   /** Lane fb-night-20261130: a deck's reach finds the bank where the deck's own width is on land (decks.ts deckReach `deckWidth`); default on, false: `?reachDeckWidth=0`. */
@@ -408,7 +410,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // Covered passages (Cut.cover, lane covered-passages-20261218): the strips under their roofs. The passage's own
   // surfaces drape on its floor there (roadSurfaces RoadBuildInput.covers, the cycle bands), the street over the roof on
   // the land; the land over a roof is never culled under a road polygon (the passage's lies on the floor under it).
-  const coverRings = cuts.map(cutCoverRing).filter((r): r is Vec2[] => !!r);
+  const coverRings = input.coveredPassages ? cuts.map(cutCoverRing).filter((r): r is Vec2[] => !!r) : [];
   const onFloor = coverRings.length ? (f: HeightFn): HeightFn => (x, y) => { const z = surface.coverFloor(x, y); return z === z ? z : f(x, y); } : null;
   const overCover = (x: number, y: number, h: number) => coverRings.length > 0 && [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => { const z = surface.coverFloor(x + dx, y + dy); return z === z; });
   const cutMask = cutRings.length ? buildWaterMask({ polygons: cutRings.map(r => [r]), shores: cutRings.map(r => [...r, r[0]]) }, mx0, my0, mx1, my1, res, MASK_RANGE_M) : null;
