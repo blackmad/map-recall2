@@ -65,7 +65,7 @@ export function archetypeFor(tpl: string, id = ''): string {
   if (/^(papa-john-s|pizza-beppe)/.test(k)) return 'pizzeria';
   if (/^(dunkin)/.test(k)) return 'donuts';
   if (/^(hunkem|victoria-s-secret|livera|marlies-dekkers|intimissimi|sapph|superbra|lingerie|corset)/.test(k) || tpl === 'lingerie') return 'lingerie';
-  if (/^(condomerie|christine-le-duc|beate-uhse|mister-b|erotic|sexshop|sex-shop)/.test(k) || tpl === 'erotic') return 'erotic';
+  if (/^(condomerie|christine-le-duc|beate-uhse|erotic|sexshop|sex-shop)/.test(k) || tpl === 'erotic') return 'erotic';
   if (/^(lucardi|pandora|siebel|swarovski)/.test(k)) return 'jeweller';
   if (/^(decathlon|jd-sports|bever)/.test(k)) return 'sports';
   if (/^(samsonite)/.test(k)) return 'luggage';
