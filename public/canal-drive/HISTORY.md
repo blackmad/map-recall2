@@ -1,5 +1,27 @@
 # Canal Recall — what is built
 
+## Seam skirts: no more tears between ground pieces (2026-12-18)
+
+- David (0497d907, Vossiusstraat by the Vondelpark): "so many little tears in the ground": pale slivers along the
+  pavement edges and white wedges across the lawn.
+- Cause: every ground polygon is drawn on its own. The green fills drape on the relief (parks.ts drapeBisect), the
+  road surfaces lie at street height, so a sidewalk stood 5-15 cm over the lawn beside it with nothing between; and
+  where one neighbour split a shared border at a midpoint on the relief and the other drew it straight, a T-junction
+  wedge opened (same layer or not). The slit showed the pale land (or the sky) through. tjSeal.ts only ran with
+  `dryWayDecks=registered`, and only within one layer.
+- `ownGround/seamTears.ts`: the measure (every boundary edge of the surface layers plus the kerb, against the
+  opposite-running boundary edges within 3 cm; the slit under the higher side integrated along the edge, 5 mm to 0.3 m,
+  closed where a kerb, quay, deck body, furniture or hedge face stands) and the fix `skirtSeams`: each such edge hangs a
+  vertical strip of its own material down to the neighbour plus 2 cm. Level seams get nothing. Default on, `?seamSkirts=0`
+  (groundFixes.ts) is the before; a traced build skirts too (each skirt triangle takes its edge triangle's source).
+- Measured (`scripts/own-ground/measure-seam-tears.ts`, the 94 own-ground cells meeting the A10 ring): 231,451 m² of
+  slit before, 1,519 m² after (-99.3 %). Vossiusstraat (60 m round the note's view): 49.42 m² before, 0.107 after,
+  pinned at 0.11 in `check:ground-spots` (seamTearRegressions.ts).
+- Cost: about 0.4-0.6 s more per LOD 0 cell build (the measure is 0.35 s of it) and two triangles per skirted edge
+  (~24k edges in the Vossiusstraat cell).
+- Left: two small pale wedges on the road in front of the Vossiusstraat lamp-post slab are not slits (the kerb's gutter
+  strip lies 3-4 cm over the klinker there); see TODO.
+
 ## The skipper's helm in boat first person (2026-12-18)
 
 - David: "when in canalboat FPS mode, can we get a bit of the view this guy driving the boat would have? a bit of the

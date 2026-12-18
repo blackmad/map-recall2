@@ -3,6 +3,16 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "No more little tears in the ground",
+      "text": "Where a sidewalk or a patch of lawn met its neighbour at a slightly different height, a thin pale slit opened along the seam and you could see through the ground. Every such seam now closes with a short side face, so the grass along the Vondelpark and the pavement edges read as one surface. Add ?seamSkirts=0 to the address to see the old ground.",
+      "where": [4.87576, 52.35952],
+      "images": [
+        { "src": "whats-new/2026-12-18-ground-seam-tears-before.jpg", "alt": "Vossiusstraat by the Vondelpark before: pale slivers and white wedges across the lawn and along the pavement", "caption": "Before" },
+        { "src": "whats-new/2026-12-18-ground-seam-tears-after.jpg", "alt": "The same view after: the lawn and the pavement edges without the pale slits", "caption": "After" }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "Take the helm in first person on the canals",
       "text": "In boat mode's first-person view you now sit at the helm of a small rental sloop: the cream gunwales run ahead to the bow tip, and a white console with a black wheel stands in front of you. The wheel turns as you steer. Add ?boatHud=0 to the address to hide it.",
       "images": [
