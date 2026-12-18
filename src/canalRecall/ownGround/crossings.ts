@@ -136,6 +136,14 @@ export interface CrossingRecord {
      * under the deck that tore the draped ground into slivers, held until David decides drawn or smoothed.
      */
     levelsHeld?: string;
+    /**
+     * The floor caps lay the record's whole region at its lowest level (heights.streetUnder or the lowest streetsUnder
+     * polygon), not each polygon at its own (floorCaps): the reason (e.g. `david-2026-12-18 level steps smoothed`). The
+     * levels stay in the runtime and in check:viaducts' saddle, which they can only lower. Lane viaduct-levels
+     * 2026-12-18: the 0.1–0.3 m steps between the polygons tore the ground draped across them into slivers; ramps
+     * between them tore it at their creases, so no general smoothing passed (see the lane's report), only this per record.
+     */
+    levelsFlat?: string;
   };
   evidence: {
     /** Source descriptions with ids (BGT, OSM, AHN requests). */
@@ -217,6 +225,7 @@ export function validateRecord(r: CrossingRecord): string[] {
     else if ((cw.add ?? []).some(n => (cw.drop ?? []).includes(n))) e.push(`${r.id}: game.carriedWays lists a way in both add and drop`);
     if (!r.plan.decks.some(d => d.carries === 'road' || d.carries === 'motorway' || d.carries === 'cycle' || d.carries === 'foot')) e.push(`${r.id}: game.carriedWays on a record without a road deck`);
   }
+  if (r.game?.levelsFlat !== undefined && (typeof r.game.levelsFlat !== 'string' || !r.game.levelsFlat.trim() || !r.heights.streetsUnder?.length || r.game.levelsHeld !== undefined)) e.push(`${r.id}: game.levelsFlat needs a reason and heights.streetsUnder, and not with levelsHeld`);
   if (r.game?.levelsHeld !== undefined && (typeof r.game.levelsHeld !== 'string' || !r.game.levelsHeld.trim() || !r.heights.streetsUnder?.length)) e.push(`${r.id}: game.levelsHeld needs a reason and heights.streetsUnder to hold`);
   if (r.game?.covered && (r.kind !== 'road-under' || (r.plan.portals?.length ?? 0) < 2)) e.push(`${r.id}: game.covered needs a road-under record with two portals`);
   if (r.review && (r.review.by !== 'auto' || !r.review.checks?.length || !/^\d{4}-\d{2}-\d{2}$/.test(r.review.at))) e.push(`${r.id}: review must be { by: 'auto', checks: [...], at: YYYY-MM-DD }`);
@@ -500,6 +509,8 @@ export function floorCaps(records: readonly CrossingRuntime[], project: (p: LngL
   return records.filter(r => r.reviewed && (r.heights.streetUnder !== undefined || r.heights.streetsUnder?.length) && r.plan.decks.length && r.kind !== 'level' && r.kind !== 'none')
     .map(r => {
       const su = r.heights.streetsUnder;
+      // game.levelsFlat: the whole region at the lowest level, no level polygons (no steps).
+      if (r.game?.levelsFlat && su?.length) return { id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: Math.min(r.heights.streetUnder ?? Infinity, ...su.map(s => s.nap)) };
       return {
         id: r.id, rings: r.plan.decks.map(d => d.ring.map(project)), streetNAP: r.heights.streetUnder ?? Math.min(...su!.map(s => s.nap)),
         ...(su?.length ? { levels: su.map(s => ({ ring: s.ring.map(project), nap: s.nap })).sort((a, b) => a.nap - b.nap) } : {}),
