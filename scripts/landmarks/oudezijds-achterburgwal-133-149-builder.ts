@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {disc, poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, flushFront, longBand, roofSlope, type Front, type P2, type PointedHead, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, flushFront, longBand, retailBay, roofSlope, type Front, type P2, type PointedHead, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import {stoop} from './canal-front-kit';
@@ -238,7 +238,8 @@ export function buildOudezijdsAchterburgwal133149(_w: number, _d: number, b: Bui
         s: [38.68, 42.73],
         bands: [[99, C.orange145]],
         wins: [
-          win(m145, 40.14, 2.0, 0.3, 3.2, {...SASH(2, 1, C.dark), depth: 0.24}),
+          // Love Stories' shop window: an open retail bay (live retail, 2D sweep 2026-12-18)
+          (w => retailBay(w.s, w.w, w.y))(win(m145, 40.14, 2.0, 0.3, 3.2, {})),
           win(m145, 41.99, 0.74, 0.1, 3.3, DOOR([2.6], C.dark, C.dark)),
           ...wins(m145, [40.0, 41.53], 1.07, [[5.0, 7.3], [8.4, 10.7], [11.8, 14.0]], SASH(2, 2),
             y1 => ({spring: y1 - 0.12, seg: 3, segmental: true, ring: {th: 0.24, out: 0.05, c: C.stone, alt: C.orange145}})),

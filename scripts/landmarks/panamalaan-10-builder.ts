@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {buildHandBlock, grid, longBand, type Front, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, grid, longBand, retailBay, type Front, type Src, type Win} from './hand-block-kit';
 import source from './panamalaan-10-footprints.json';
 
 /**
@@ -29,14 +29,16 @@ const ROW = (k: number, sill = 0.45, h = 1.85): [number, number] => [FLOORS[k] +
 const ALL = FLOORS.map((_, k) => ROW(k));
 
 // ---- Panamalaan (w01-270) ----------------------------------------------------------------------------------------
-/** Ground storey: 3.9 m bays of timber-framed glass with a transom, every fourth a timber door/letterbox panel. */
-function groundBays(s0: number, s1: number): Win[] {
+/** Ground storey: 3.9 m bays of timber-framed glass with a transom, every fourth a timber door/letterbox panel; the bays in
+ *  `open` are the live shop's: an open retail bay under the transom light (live retail, 2D sweep 2026-12-18). */
+function groundBays(s0: number, s1: number, open: number[] = []): Win[] {
   const n = Math.round((s1 - s0) / 3.9), p = (s1 - s0) / n;
-  return Array.from({length: n}, (_, k) => {
+  return Array.from({length: n}, (_, k): Win | Win[] => {
     const s = s0 + p * (k + 0.5);
+    if (open.includes(k)) return [retailBay(s, p - 0.2, [0.5, 2.5]), {s, w: p - 0.2, y: [2.6, 3.8], o: {depth: 0.15, frame: FRAME, edge: 0.08, cols: 2}}];
     return k % 4 === 2 ? {s, w: p - 0.2, y: [0.5, 3.8] as [number, number], o: {depth: 0.15, back: DOOR, frame: FRAME, edge: 0.08, cols: 2}}
       : {s, w: p - 0.2, y: [0.5, 3.8] as [number, number], o: {depth: 0.15, frame: FRAME, edge: 0.08, cols: 2, bars: [2.55]}};
-  });
+  }).flat();
 }
 /** Upper storeys: a wide three-light and a narrow window per 5.9 m bay. */
 function upperBays(s0: number, s1: number, rows: [number, number][]): Win[] {
@@ -48,7 +50,7 @@ const W01: Front = {
   tag: 'w01-270', a: [-14.14, -43.67], b: [-13.25, 76.28], n: [-1, 0.0074],
   segs: [
     {s: [0, 80], bands: [[0.45, BRICK], [3.9, FRAME], [4.7, BRICK], [FLOORS[3] - 0.1, PANEL], [99, BRICK]], wins: [...groundBays(0, 80), ...upperBays(0.4, 80, ALL)]},
-    {s: [80, 120], bands: [[0.45, BRICK], [3.9, FRAME], [99, BRICK]], wins: [...groundBays(80, 120), ...upperBays(80.4, 120, ALL)]},
+    {s: [80, 120], bands: [[0.45, BRICK], [3.9, FRAME], [99, BRICK]], wins: [...groundBays(80, 120, [0, 1]), ...upperBays(80.4, 120, ALL)]},
   ],
   extra: (b, F) => {
     longBand(b, F, 0, F.len, 3.9, 4.1, 0.12, GREY);

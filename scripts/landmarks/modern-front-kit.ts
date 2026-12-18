@@ -92,6 +92,11 @@ export type OpenOpts = {depth?: number; cols?: number; rows?: number; frame?: Co
 export function opening(b: BuildingTools, F: Face, t: number, y: number, w: number, h: number, o: OpenOpts = {}) {
   const depth = o.depth ?? 0.2, frame = o.frame ?? 'frame', back = o.back === undefined ? (o.shopGlass ? 'glassShop' : 'glass') : o.back, fw = o.edge ?? 0.06, d = Math.min(0.09, depth - 0.03), out = -depth;
   F.holes.push({t0: t - w / 2, t1: t + w / 2, y0: y, y1: y + h, depth, back, ...(o.reveal ? {reveal: o.reveal} : {})});
+  // RETAIL_BAY_SURVEY=1 (scripts/retail-bays/survey.ts): one JSON line per ground-floor opening; off: nothing
+  if (process.env.RETAIL_BAY_SURVEY && y < 1.6 && h >= 1.5) {
+    const a = P(F.f, [t - w / 2, 0, 0]), c = P(F.f, [t + w / 2, 0, 0]);
+    console.log('RETAIL_BAY_SURVEY ' + JSON.stringify({front: null, mfk: true, s: +t.toFixed(3), w: +w.toFixed(3), y: [y, y + h], a: [a[0], a[2]], b: [c[0], c[2]], n: [F.f.n[0], F.f.n[1]], bay: false, glass: null, cols: o.cols ?? null}));
+  }
   if (fw > 0 && back) {
     const fb = Math.max(fw, 0.1);
     ledgeStrip(b, F.f, t, y, w, fb, d, frame, out);

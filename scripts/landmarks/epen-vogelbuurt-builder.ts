@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {roofHeightAt, slab} from './nearbar-kit';
 import {flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, mergeGableHalves, roofSlope, stripDormer, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, mergeGableHalves, retailBay, roofSlope, stripDormer, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {type Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
@@ -70,7 +70,7 @@ const LAYOUTS: Layout[] = [
   /** Havikslaan 9-35 (hav-00..06, recording_2025-09-04_06-44-53_01913 to _02426): the shop at the Eksterstraat corner, then
    * oriel pairs between door groups, mirrored at the Leeuwerikstraat end. */
   {tag: 'hav', a: HAV_A, b: HAV_B, eaves: true, oriels: true, els:
-    'S:1.87 u2:1.95 D:4.5 W2:6.35 D:8.0 W2:9.65 u2:12.05 d:11.5 d:12.6 ' +
+    'SB:1.87 u2:1.95 D:4.5 W2:6.35 D:8.0 W2:9.65 u2:12.05 d:11.5 d:12.6 ' +
     'd:21.0 d:22.0 d:23.3 d:24.3 u2:21.5 u2:23.6 d:32.7 d:33.7 u2:33.2 ' +
     'd:38.6 d:39.6 u2:39.1 W2:41.4 d:43.2 d:44.1 u2:43.7 d:49.1 d:50.05 u2:49.6 ' +
     'd:58.5 d:59.5 d:60.8 d:61.8 u2:59.0 u2:61.3 d:70.1 d:71.0 u2:70.5 ' +
@@ -122,6 +122,8 @@ function makeFront(L: Layout): Made {
     else if (k === 'D') wins.push(door(s), win(s, UPPER, 1));
     else if (k === 'd') wins.push(door(s));
     else if (k === 'S') wins.push({s, w: 2.25, y: [0.75, 2.9], o: SASH(2.15, 3, {bars: []})});
+    // SB: the shop window as an open retail bay (live retail, 2D sweep 2026-12-18)
+    else if (k === 'SB') wins.push(retailBay(s, 2.25, [0.75, 2.9]));
     else if (k === 'G') wins.push({s, w: 1.35, y: [0.05, 2.8], o: {depth: 0.25, edge: 0.08, frame: C.frame, back: C.door}});
     else if (k === 'M2') wins.push({s, w: 2.1, y: [0.2, 2.9], o: {depth: 0.1, edge: 0.06, frame: C.frame, back: C.door}});
     else if (k === 'M') wins.push({s, w: 2.25, y: [0.6, 2.8], o: {depth: 0.08, edge: 0.06, frame: C.frame, back: C.mural}});

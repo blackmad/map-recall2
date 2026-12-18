@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import source from './herengracht-411-435-footprints.json';
@@ -94,8 +94,9 @@ export function buildHerengracht411435(_w: number, _d: number, b: BuildingTools)
         bands: [[0.3, C.plinth], [99, C.brick]],
         wins: [
           {s: 3.85, w: 0.8, y: [0.3, 3.2], o: DOOR(C.dark, 2.5)},
-          {s: 5.2, w: 1.5, y: [0.5, 3.2], o: SASH(2, 1)},
-          {s: 7.35, w: 1.5, y: [0.5, 3.2], o: SASH(2, 1)},
+          // the restaurant's two windows: open retail bays (live retail, 2D sweep 2026-12-18)
+          retailBay(5.2, 1.5, [0.5, 3.2]),
+          retailBay(7.35, 1.5, [0.5, 3.2]),
           ...cells([4.48, 6.54, 8.51], 1.1, [[4.2, 8.0]], SASH(2, 1, [2.7])),
           ...cells([4.48, 6.54, 8.51], 1.1, [[9.4, 11.8], [12.9, 14.9]], SASH(2, 2)),
         ],
