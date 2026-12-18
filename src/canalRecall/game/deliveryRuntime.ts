@@ -12,9 +12,9 @@
  */
 import {
   addressLine, assistFor, coolness, dealTicket, decodeCorners, deliveryEnabled, directions, DELIVERY_CORNERS_FILE,
-  gradeFor, HELP_STEPS, metresBetween, nextHelp, pickStand, roundSummary, sayDirections, seededRandom, warmthOf,
+  gradeFor, HELP_STEPS, metresBetween, nextHelp, nextTrend, pickStand, roundSummary, sayDirections, seededRandom, warmthOf,
   type Corner, type DeliveryCornersFile, type HelpStep, type Order, type OrderResult, type RouteSample, type Stand,
-  type Warmth,
+  type Trend, type TrendState, type Warmth,
 } from './delivery';
 import { inkMap, signStrip, type ArrivalAction, type ArrivalCardModel } from './arrivalCard';
 import { drawEnamelSign, enamelSignLayout, signRevealPose } from '../enamelSign';
@@ -46,6 +46,8 @@ export interface DeliveryRound {
   said: string;
   /** Metres of the shortest way, measured once the leg's route is built; 0 until then. */
   shortestM: number;
+  /** Warmer or colder (nextTrend), null until the leg's route is built. */
+  trend?: TrendState | null;
   /** The ride odometer when the leg started, in px. */
   startPx: number;
   /** The round's ridden ways, as [lat, lng], for the round card's map. */
@@ -103,6 +105,8 @@ interface DeliveryHost {
 /** What the overlay's help strip shows during an order. */
 export interface DeliveryHudState {
   title: string;
+  address?: { label: string; line: string };
+  trend?: { state: Trend; label: string };
   /** The next help step, or null when all are spent. */
   next: { id: HelpStep; label: string; cost: string } | null;
   said: string;
@@ -182,6 +186,7 @@ class GameDeliveryRuntime {
     round.help = [];
     round.said = '';
     round.shortestM = 0;
+    round.trend = null;
     round.startPx = 0;
     round.last = null;
     this._arrivalKey = null;
@@ -217,6 +222,10 @@ class GameDeliveryRuntime {
         round.shortestM = pathLengthPx(this.routePath!) / PIXELS_PER_METER;
         round.startPx = this._playerDistancePx();
       }
+      if (round.shortestM && this.track.finishPoint && this.player) {
+        const distM = this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER;
+        round.trend = nextTrend(round.trend ?? null, distM, this._deliveryRiddenM());
+      }
       if (this.input.wasPressed('KeyH')) this._deliveryHelp();
     }
     this._deliverySyncHud();
@@ -231,6 +240,8 @@ class GameDeliveryRuntime {
       const step = nextHelp(round!.help);
       hud = {
         title: tr('delivery.help.title'),
+        address: round!.current ? { label: tr('delivery.deliverTo'), line: addressLine(round!.current, say) } : undefined,
+        trend: round!.trend ? { state: round!.trend.trend, label: tr(`delivery.trend.${round!.trend.trend}`) } : undefined,
         next: step ? { id: step, label: tr(`delivery.help.${step}`), cost: helpCost(step, round!.help) } : null,
         said: round!.said || (step ? '' : tr('delivery.help.spent')),
         compact: this.viewport.mode === 'compact',

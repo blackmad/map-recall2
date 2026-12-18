@@ -83,6 +83,8 @@ export interface RegisteredDeck {
   deckTopZ?: number;
   /** heights.gradeSides (scene z). */
   grades: { at: Vec2; z: number }[];
+  /** The record's kind (crossings.ts), e.g. road-over-road. */
+  kind?: string;
   /** The record's `game.carriedWays` (carriedVerdict's overrides). */
   add?: readonly number[];
   drop?: readonly number[];
@@ -98,7 +100,7 @@ export function registeredRoadDecks(records: readonly CrossingRuntime[], project
       if (!ROAD_CARRIES.has(d.carries)) continue;
       const ring = d.ring.map(project), xs = ring.map(p => p[0]), ys = ring.map(p => p[1]);
       out.push({
-        id: r.id, ring, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], carries: d.carries, grades,
+        id: r.id, ring, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], carries: d.carries, kind: r.kind, grades,
         ...(h.streetUnder !== undefined ? { streetZ: h.streetUnder - datumNAP } : {}), ...(h.deckTop !== undefined ? { deckTopZ: h.deckTop - datumNAP } : {}),
         ...(r.game?.carriedWays?.add?.length ? { add: r.game.carriedWays.add } : {}), ...(r.game?.carriedWays?.drop?.length ? { drop: r.game.carriedWays.drop } : {}),
       });
@@ -365,4 +367,79 @@ export function cutWaterDeckAt(q: DeckProfile, onRegistered: (x: number, y: numb
   if (lo > hi) return;
   if (lo > q.water[1]) q.deck = [q.deck[0], Math.max(q.water[1], lo - WAY_DECK_STEP_M)];
   else if (hi < q.water[0]) q.deck = [Math.min(q.water[0], hi + WAY_DECK_STEP_M), q.deck[1]];
+}
+
+/**
+ * Deck ends (lane deck-ends-20261218, David's registered-deck blind sheet: sawtooth teeth along both ends of the
+ * Henk Sneevlietweg's decks over the A10, ragged ends at the Vlaardingenlaan slip). The DTM falls away under the
+ * last metres of an approach, where the bridge's abutment stands (AHN interpolates the void toward the cutting): at
+ * the Henk Sneevlietweg's west end the relief drops 6.2 → 2.0 m in the 8 m before the record's ring. The carried
+ * way's own strip rides the deck's ramp there, but the carriageways, slips and footways beside it (another OSM way, or
+ * none) draped on that slope: teeth of 1-4 m between the deck and every survey polygon around its end.
+ *
+ * On the approach stations (outside the way-end stretch, `wayEnds[0]`) the riding surface's lift (DeckProfile.rideEdges:
+ * the lift alone, never the kit) reaches on across the survey's paving beside the strip (END_LIFT_CLASSES), each side walked out in
+ * END_LIFT_STEP_M steps while paving (a gap of one step: no verge between two carriageways is lifted), up to END_LIFT_REACH_M past the half-width; only as far as
+ * the relief beside the line's end (outside the void) stands within END_LIFT_LEVEL_M of the relief on the line's end:
+ * the surface there is the same embankment top, not a lower street running alongside; never onto another deck
+ * (`otherDeck`: a registered deck's strip, the other carriageway of a pair, or a record's rail deck: the Carrascoplein's
+ * metro decks beside its bus deck; those carry their own surface); and only at a station where some
+ * of that paving stands more than END_LIFT_NEED_M under the deck (elsewhere it is level with it already). A line end inside a ring (the
+ * next deck carries the road on) is not lifted. The surface then meets the deck at one line across every carriageway,
+ * at the deck's own heights. Only a road record's deck or a motorway deck (endLiftFor): the
+ * Carrascoplein's busway runs on between its metro decks, where the lift only floated the verges. Returns the lift's edges (never under `edges` or the half-width), or null where nothing widens.
+ */
+/** The survey classes the end lift walks over: the ridden paving (not the verges, berms and islands, nor parking and squares, which the ground audit holds to the relief). */
+export const END_LIFT_CLASSES: ReadonlySet<string> = new Set(['carriage', 'foot', 'cycle', 'pedestrian', 'driveway']);
+/**
+ * The decks the end lift is for: a motorway deck, or a road deck of a road record (road over road or rail). Not a foot
+ * or cycle deck (its approach beside lower streets is no embankment top), nor a road deck between a rail record's decks
+ * (the Carrascoplein's busway between its metro decks: the lift only floated the verges, edge faults 1877 -> 1895 m2).
+ */
+export const endLiftFor = (d: Pick<RegisteredDeck, 'carries' | 'kind'>): boolean => d.carries === 'motorway' || (d.carries === 'road' && !!d.kind?.startsWith('road-'));
+export const END_LIFT_REACH_M = 6, END_LIFT_STEP_M = 0.5, END_LIFT_GAP_M = 0.5, END_LIFT_LEVEL_M = 1, END_LIFT_NEED_M = 0.3;
+export function endLiftEdges(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'h' | 'halfWidth' | 'deck' | 'wayEnds' | 'edges'>, onSurvey: (x: number, y: number) => boolean, ground: (x: number, y: number) => number, inRing: (x: number, y: number) => boolean, otherDeck: (x: number, y: number) => boolean = () => false): { left: Float64Array; right: Float64Array } | null {
+  const run = p.wayEnds?.[0], n = p.s.length;
+  if (!run || n < 2) return null;
+  const out = [Float64Array.from(p.edges?.left ?? p.halfWidth), Float64Array.from(p.edges?.right ?? p.halfWidth)];
+  const normal = (i: number): Vec2 => { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
+  let widened = false;
+  // The deck's top at a station, as GroundSurface.deckZ lays it (the chord between the relief at the line's ends + h).
+  const g0 = ground(p.x[0], p.y[0]), g1 = ground(p.x[n - 1], p.y[n - 1]), len = p.s[n - 1] || 1, deckZ = (i: number) => g0 + (g1 - g0) * p.s[i] / len + p.h[i];
+  for (const end of [0, 1] as const) {
+    const e = end === 0 ? 0 : n - 1;
+    if (inRing(p.x[e], p.y[e])) continue;
+    // How far out each side the relief beside the line's end stands at the end's level.
+    const [ex, ey] = normal(e), ze = ground(p.x[e], p.y[e]), level: [number, number] = [0, 0];
+    for (const side of [0, 1] as const) {
+      const sg = side === 0 ? 1 : -1;
+      for (let t = END_LIFT_STEP_M; t <= p.halfWidth[e] + END_LIFT_REACH_M + 1e-9; t += END_LIFT_STEP_M) {
+        if (Math.abs(ground(p.x[e] + ex * sg * t, p.y[e] + ey * sg * t) - ze) > END_LIFT_LEVEL_M) break;
+        level[side] = t;
+      }
+    }
+    for (let i = 0; i < n; i++) {
+      const s = p.s[i];
+      if (end === 0 ? s >= run[0] : s <= run[1]) continue;
+      if (s < p.deck[0] || s > p.deck[1]) continue;
+      const [nx, ny] = normal(i), hw = p.halfWidth[i];
+      for (const side of [0, 1] as const) {
+        const sg = side === 0 ? 1 : -1, cap = Math.min(hw + END_LIFT_REACH_M, Math.max(hw, level[side]));
+        // The lift stops at a ring (the floor cap beside a deck is not the approach's) and at another deck.
+        // Only out to the last paving standing more than END_LIFT_NEED_M under the deck (the void): past it the paving is
+        // level with the deck already and the lift would only re-split its drape.
+        let last = -1, open = hw, need = false;
+        const top = deckZ(i);
+        for (let t = hw; t <= cap + 1e-9 && t - open <= END_LIFT_GAP_M; t += END_LIFT_STEP_M) {
+          const x = p.x[i] + nx * sg * t, y = p.y[i] + ny * sg * t;
+          if (otherDeck(x, y)) break;
+          if (inRing(x, y)) break;
+          if (onSurvey(x, y)) { open = t; if (top - ground(x, y) > END_LIFT_NEED_M) { last = t; need = true; } }
+        }
+        if (!need) continue;
+        if (last >= 0 && last + END_LIFT_STEP_M / 2 > out[side][i]) { out[side][i] = Math.min(cap, last + END_LIFT_STEP_M / 2); widened = widened || out[side][i] > hw + 0.01; }
+      }
+    }
+  }
+  return widened ? { left: out[0], right: out[1] } : null;
 }
