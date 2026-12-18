@@ -126,3 +126,20 @@ test('a raised front: no street door; without a sill the front is byte-identical
   const raised = retailFrontTris({ template: 'clothes', seed: 'x', sillM: 0.87 }, e, 0, 4, 0, 2.99);
   assert.ok(raised.every(t => t.p.every(q => q[2] >= 0.87 - 1e-9 || q[1] < -0.3)), 'nothing on the front line under the sill');
 });
+
+test("Oude Hoogstraat 6's 1.18 m sign bay: a bay under the template's 1.2 m still draws its front, not a bare void", () => {
+  const narrow: RetailBay = { ...bay, a: ll(5, 0), b: ll(6.18, 0), y0: 0.87, y1: 2.99 };
+  const shop = { ...pand(false), retailBays: [narrow], retailFront: { template: 'boutique', at: ll(5.6, -0.3), word: 'X', letters: 200 } } as unknown as Parameters<typeof buildChunk>[0][number];
+  g.__canalRecallRetailBays = true;
+  try {
+    const c = buildChunk([shop], origin, 'walls', streets);
+    const r = c.ranges.find(x => x.id.endsWith(RETAIL_BAY_SUFFIX));
+    assert.ok(r && r.count > 0, 'drawn');
+    let low = 0;
+    // The front's plane and the void behind it (the pavement planter stands 0.08 m out and lower).
+    for (let i = r!.start; i < r!.start + r!.count; i++) if (c.positions[i * 3 + 1] > -0.07 && c.positions[i * 3 + 2] < 0.87 - 1e-3) low++;
+    assert.equal(low, 0, 'on its sill');
+    const [p] = bayFronts([narrow], { template: 'boutique', at: ll(5.6, -0.3) }, origin);
+    assert.equal(p.front.minSpanM, 0.5);
+  } finally { delete g.__canalRecallRetailBays; }
+});

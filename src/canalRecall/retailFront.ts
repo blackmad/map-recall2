@@ -603,6 +603,9 @@ export type RetailFrontInput = {
   /** Lane 2d-h (specRooms.ts): a storefront spec's own glass colour, for the open pane and the room behind it
    *  (shopCellFillTris). Absent: as before. */
   glassTint?: string;
+  /** Live retail bays (retailBays/mesh.ts BAY_MIN_SPAN_M): the narrowest front that draws (m; absent 1.2). A bay is the
+   *  model's void, so a narrow one is filled rather than left bare. */
+  minSpanM?: number;
   /** Round 6: a bike shop's class (retailBikes.ts bikeShopClass, staged per pand): side-on bikes parked against the
    *  front (used: a muted irregular row; premium: a neat clean row; rental: the fleet's identical bikes) and two to
    *  four side-on behind the glass. Absent: the template's racks and pavement discs. */
@@ -1186,7 +1189,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const look0 = chainLook(input);
   // Round 7: the chain's measured brand style over its template (retailBrandStyles.ts).
   const brand = input.brand && retailBrandOn() && brandAccepted(input.brand) ? brandLook(input.brand) : undefined, look: TemplateLook = brand ? { ...look0, ...brand } : look0;
-  if (s1 - s0 < 1.2) return [];
+  if (s1 - s0 < (input.minSpanM ?? 1.2)) return [];
   const b = new Builder(e), far = !!input.far;
   b.far = far;
   // Lane retail-fit round 5: a historic pui draws its own front (or only its name) in the template's place.

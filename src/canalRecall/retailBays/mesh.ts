@@ -32,6 +32,9 @@ const strip = (f: BayFrontIn): BayFrontIn => { const o: BayFrontIn = { ...f }; f
  * no door. Bays from 0.35-0.6 m drew right and are unchanged.
  */
 export const RAISED_BAY_SILL_M = 0.75;
+/** A bay piece draws its front down to this width (m): the template front's 1.2 m floor left 17 bays under it bare voids
+ *  (Oude Hoogstraat 6's 1.18 m sign bay, Kinkerstraat's 0.6-1.2 m bays); a narrow one gets posts, riser and glass, no door. */
+export const BAY_MIN_SPAN_M = 0.5;
 
 export interface BayPiece { edge: BayEdge; front: BayFrontIn; y0: number; groundM: number; pandBay: number }
 
@@ -66,13 +69,13 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
       for (const { u, s0, s1 } of units) {
         const own = u.template === front.template && (u.word ?? '') === (front.word ?? '');
         const f: BayFrontIn = own ? { ...strip(front), at: mid(s0, s1) } : { template: u.template, at: mid(s0, s1), ...(u.word ? { word: u.word } : {}), ...(u.logo ? { logo: u.logo } : {}), ...(front.letters !== undefined ? { letters: front.letters } : {}), ...(front.shopRoom !== undefined ? { shopRoom: front.shopRoom } : {}), ...paint };
-        out.push({ edge: piece(bay, s0, s1, origin), front: { ...f, meet: 'both', ...sill }, y0, groundM, pandBay: k });
+        out.push({ edge: piece(bay, s0, s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill }, y0, groundM, pandBay: k });
       }
       return;
     }
     const quiet = signBay && signBay !== bay ? { word: undefined, logo: undefined, ownWord: undefined, ...(front?.chain ? { chain: { ...(front.chain as object), word: '' } } : {}) } : {};
     const f: BayFrontIn = front ? { ...strip(front), at: mid(0, L), ...(front.paint || front.chain ? {} : paint), ...quiet } : { template: VACANT_BAY_TEMPLATE, at: mid(0, L), neutral: true, ...paint };
-    out.push({ edge: piece(bay, 0, L, origin), front: { ...f, meet: 'both', ...sill }, y0, groundM, pandBay: k });
+    out.push({ edge: piece(bay, 0, L, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill }, y0, groundM, pandBay: k });
   });
   return out;
 }
