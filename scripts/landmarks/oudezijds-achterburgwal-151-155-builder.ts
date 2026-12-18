@@ -97,7 +97,9 @@ function cropMap(p0: number, p1: number, b0: number, b1: number, ky: number, dy 
 type CropMap = ReturnType<typeof cropMap>;
 const win = (m: CropMap, s: number, w: number, y0: number, y1: number, o: OpenOpts, head?: PointedHead): Win =>
   ({s: m.s(s), w: m.w(w), y: [Math.max(0.05, m.y(y0)), m.y(y1)], o, ...(head ? {head: {...head, spring: m.y(head.spring)}} : {})});
-/** a shop window read as an open retail bay (live retail, 2D sweep 2026-12-17): the void over the stall riser, frames kept */
+/** a shop window read as an open retail bay (live retail, 2D sweep 2026-12-17): the void over the stall riser, frames kept. OH 6's
+ * two windows stand 0.87 m off the pavement and stay glazed: the live front in a bay that high left the room's walls bare
+ * (in-game frame 2026-12-18). */
 const shopBay = (m: CropMap, s: number, w: number, y0: number, y1: number): Win => retailBay(m.s(s), m.w(w), [Math.max(0.1, m.y(y0)), m.y(y1)]);
 
 // canal crops: 151-155 on the December 2021 view (s = px/50 - 1, pavement at y 0.74); OH 2 on the February 2023 view
@@ -338,9 +340,9 @@ export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: Bui
         bands: [[m6.y(1.3), C.plinth], [99, C.oh6]],
         wins: [
           win(m6, 14.65, 0.65, 0.9, 3.6, DOOR([], C.redDoor, C.stone)),
-          shopBay(m6, 15.9, 1.3, 1.4, 3.7),
+          win(m6, 15.9, 1.3, 1.4, 3.7, {...SASH(1, 1, C.stone), depth: 0.2}),
           win(m6, 17.05, 0.75, 0.9, 3.6, DOOR([], C.redDoor, C.stone)),
-          shopBay(m6, 18.25, 1.4, 1.4, 3.7),
+          win(m6, 18.25, 1.4, 1.4, 3.7, {...SASH(1, 1, C.stone), depth: 0.2}),
           ...[15.9, 18.25].map(s => win(m6, s, 1.3, 3.9, 4.6, {...SASH(1, 1, C.stone), depth: 0.12, back: C.dark})),
           ...[15.1, 16.8, 18.4].flatMap(s => [[5.9, 7.9], [8.7, 10.6]].map(([y0, y1]) => win(m6, s, 1.2, y0, y1, SASH(2, 2), {spring: y1 - 0.2, seg: 3, segmental: true}))),
         ],

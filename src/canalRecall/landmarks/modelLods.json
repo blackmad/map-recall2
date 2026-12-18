@@ -10140,15 +10140,15 @@
   }
  },
  "roodenburgh-surinamestraat": {
-  "sourceHash": "1ef774fe57e94e0d",
+  "sourceHash": "9dc817462db6beee",
   "buildVersion": 2,
-  "bytes": 65812,
-  "triangles": 3896,
+  "bytes": 66016,
+  "triangles": 3909,
   "lod2": {
-   "sourceHash": "1ef774fe57e94e0d",
+   "sourceHash": "9dc817462db6beee",
    "buildVersion": 6,
-   "bytes": 31512,
-   "triangles": 1500
+   "bytes": 31548,
+   "triangles": 1499
   }
  },
  "dejong-lairessestraat-oost": {
@@ -10425,14 +10425,14 @@
   }
  },
  "oudezijds-achterburgwal-151-155": {
-  "sourceHash": "43457659d20d5a83",
+  "sourceHash": "1de6696e206c416b",
   "buildVersion": 2,
   "bytes": 59744,
-  "triangles": 2586,
+  "triangles": 2595,
   "lod2": {
-   "sourceHash": "43457659d20d5a83",
+   "sourceHash": "1de6696e206c416b",
    "buildVersion": 6,
-   "bytes": 15388,
+   "bytes": 15396,
    "triangles": 399,
    "cap": 400
   }

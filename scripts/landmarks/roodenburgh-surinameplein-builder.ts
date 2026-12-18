@@ -268,6 +268,9 @@ const R3: [number, number][] = [[5.5, 7.0], [8.5, 10.0], [11.3, 12.9]];
 const grp = (s: number, w: number, ys: [number, number][], cols = 3): Win[] => ys.map(y => ({s, w, y, o: TRIPLE(y[1] - y[0], cols)}));
 /** A shop window: an open retail bay (live retail, 2D sweep 2026-12-17) between the piers, its stone band and jambs kept. */
 const shopWin = (s: number, w: number, y: [number, number] = [0.35, 3.0]): Win => retailBay(s, w, y);
+/** A shop window over a 1 m stall riser (Baarsjesweg 310-312), kept glazed: the live front drawn into a bay standing 1 m off the
+ * pavement shows the shop room's floor and back wall under it (in-game frame 2026-12-18). */
+const sillShopWin = (s: number, w: number, y: [number, number]): Win => ({s, w, y, o: {depth: 0.25, edge: 0.08, frame: C.sash, cols: Math.max(2, Math.round(w / 1.2)), bars: [y[1] - y[0] - 0.5], back: C.glass}});
 /** The Surinamestraat row's columns (w02-207: 3.8 m pitch; s from the row's west end) */
 const STR_COLS = [1.92, 5.72, 9.52, 13.32, 17.12, 20.92, 24.72, 28.52];
 const STR_ROWS = {w1: [4.5, 7.0] as [number, number], w2: [8.6, 10.3] as [number, number], w3: [11.15, 12.8] as [number, number]};
@@ -357,7 +360,7 @@ const STRAAT_LINES: Line[] = [
     ...B_GROUPS.flatMap(([s, w]) => grp(s, w, R3, w > 2 ? 4 : 2)),
     ...B_ATTIC.map((s): Win => ({s, w: 0.45, y: [14.3, 14.85], o: WIN()})),
     ...B_PORTIEK.map((s): Win => ({s, w: 2.0, y: [0.05, 3.5], o: {depth: 1.0, edge: 0, back: C.dark, reveal: C.brick}, head: {spring: 2.5, seg: 6, segmental: true, ring: {th: 0.24, out: 0.05, c: C.brick}}})),
-    shopWin(25.45, 3.4, [1.0, 3.0]), shopWin(33.4, 3.6, [1.0, 3.0]), shopWin(41.15, 3.0, [1.0, 3.0]),
+    sillShopWin(25.45, 3.4, [1.0, 3.0]), sillShopWin(33.4, 3.6, [1.0, 3.0]), sillShopWin(41.15, 3.0, [1.0, 3.0]),
   ]},
 ];
 
