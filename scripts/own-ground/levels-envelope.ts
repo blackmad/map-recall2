@@ -100,10 +100,14 @@ async function main(): Promise<void> {
   writeFileSync(flag('out') ?? 'artifacts/levels/envelope.json', JSON.stringify(out, null, 1) + '\n');
   if (args.includes('--check')) {
     // The ratchet (levels-envelope.ratchet.json): no record's solid area above its number, the total not above its own.
-    const ratchet = JSON.parse(readFileSync('scripts/own-ground/levels-envelope.ratchet.json', 'utf8')) as { totalM2: number; records: Record<string, number> };
+    const ratchet = JSON.parse(readFileSync('scripts/own-ground/levels-envelope.ratchet.json', 'utf8')) as { totalM2: number; records: Record<string, number>; exceptions?: Record<string, { maxM2: number; reason: string }> };
     // The records' ratchet counts the records only; a model envelope (x-…) is held by its place's pin.
     const recOut = out.filter(r => !r.id.startsWith('x-'));
-    const worse = recOut.filter(r => r.solidM2 > (ratchet.records[r.id] ?? 0) + 1e-6).map(r => `${r.id}: ${r.solidM2} m² > ${ratchet.records[r.id] ?? 0}`);
+    // A demoted record (ratchet.exceptions, each with its reason) is held to its own ceiling and listed on every check.
+    const exc = (ratchet as { exceptions?: Record<string, { maxM2: number; reason: string }> }).exceptions ?? {};
+    const ceil = (id: string) => exc[id]?.maxM2 ?? ratchet.records[id] ?? 0;
+    for (const [id, e] of Object.entries(exc)) console.log(`exception ${id}: ceiling ${e.maxM2} m² (record ${ratchet.records[id]}): ${e.reason}`);
+    const worse = recOut.filter(r => r.solidM2 > ceil(r.id) + 1e-6).map(r => `${r.id}: ${r.solidM2} m² > ${ceil(r.id)}`);
     const total = (pinName ? out : recOut).reduce((s, r) => s + r.solidM2, 0);
     if (pinName) { worse.length = 0; if (total > pins[pinName].maxM2 + 1e-6) worse.push(`${pinName}: ${total} m² > ${pins[pinName].maxM2}`); }
     if (!only && total > ratchet.totalM2 + 1e-6) worse.push(`total ${total} m² > ${ratchet.totalM2}`);

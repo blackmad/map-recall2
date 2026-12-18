@@ -1,5 +1,5 @@
 {
- "note": "Solid area (m2) inside each model record's clear envelope with ?levels=1 (scripts/own-ground/levels-envelope.ts --check): a record may not exceed its number; lower them as the envelopes clear, never raise them. 2026-12-18, lane levels-step1-20261218. 2026-12-18 (plan section 9, lower levels held straight, no taper): total 6782.5 -> 4910.5; auto-rail-238-835 rose 523.5 -> 527.75 (the hold), accepted once.",
+ "note": "Solid area (m2) inside each model record's clear envelope with ?levels=1 (scripts/own-ground/levels-envelope.ts --check): a record may not exceed its number; lower them as the envelopes clear, never raise them. 2026-12-18, lane levels-step1-20261218. 2026-12-18 (plan section 9, lower levels held straight, no taper): total 6782.5 -> 4910.5; The total includes the demoted record at its exception ceiling (4906.25 + 4.25).",
  "totalM2": 4910.5,
  "records": {
   "a10-amstel-bridge-amsteldijk": 35.5,
@@ -39,7 +39,7 @@
   "auto-rail-2197-222": 67.75,
   "auto-rail-2236-260": 127.25,
   "auto-rail-2248-53": 47.75,
-  "auto-rail-238-835": 527.75,
+  "auto-rail-238-835": 523.5,
   "auto-rail-267-885": 64,
   "auto-rail-289-823": 51.5,
   "auto-rail-3046-2816": 1.5,
@@ -104,6 +104,12 @@
    ],
    "maxM2": 467.5,
    "note": "Haarlemmer Houttuinen under the rail viaduct (no record): the model envelopes (levels-envelopes-model.ts) within 90 m; 1083 m\u00b2 before their floor caps"
+  }
+ },
+ "exceptions": {
+  "auto-rail-238-835": {
+   "maxM2": 527.75,
+   "reason": "Centraal steel truss: holding the lower level straight (plan section 9) leaves a step at the ring edge that the drawn asphalt spans (+4.25 m2 within 2 m of the edge). Tapering within 3 m of the edge instead made it 530 and 39 Muiderpoort 19 -> 47. Demoted 2026-12-18 pending the edge blend."
   }
  }
 }
