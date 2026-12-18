@@ -4,7 +4,7 @@
     {
       "date": "2026-12-18",
       "title": "No more flat painted shopfronts",
-      "text": "Shops that were only painted onto a wall, flat glass with a printed sheen and a coloured awning, now get real 3D fronts with a door, a sign board and a room you can see into. About 400 ordinary buildings changed, and the hand-drawn storefronts such as Café Luxembourg on the Spui now show a lit room behind their windows instead of blue glass. Twenty more custom buildings, among them the Raadhuisstraat galerij, Geldersekade, Prins Hendrikkade and the Surinamestraat row, opened their dead shop windows so today's shops move in. Monumental shopfronts keep their own architecture. Turn it off with ?paintedShops=0 and ?specRooms=0.",
+      "text": "Shops that were only painted onto a wall, flat glass with a printed sheen and a coloured awning, now get real 3D fronts with a door, a sign board and a room you can see into. About 400 ordinary buildings changed, and the hand-drawn storefronts such as Café Luxembourg on the Spui now show a lit room behind their windows instead of blue glass. Twenty more custom buildings, among them the Raadhuisstraat galerij, Geldersekade, Prins Hendrikkade and the Surinamestraat row, opened their dead shop windows so today's shops move in. Another 24 custom buildings followed overnight, from the Vomar on Kinkerstraat to the Headshop on the Kloveniersburgwal, and shop windows raised above the pavement now draw their shop too. On the P.C. Hooftstraat, 17 painted brand displays for shops that have since moved out now show today's tenant, such as Jimmy Choo where Fendi used to be; brands that are still there keep their own front. Monumental shopfronts keep their own architecture. Turn it off with ?paintedShops=0 and ?specRooms=0.",
       "images": [
         {
           "src": "whats-new/2026-12-18-no-flat-shops-painted-before.jpg",
@@ -38,6 +38,33 @@
           "src": "whats-new/2026-12-18-no-flat-shops-galerij.jpg",
           "alt": "SHANS and TIFTIX in their own fronts behind the Raadhuisstraat galerij piers",
           "caption": "Raadhuisstraat galerij",
+          "guard": {
+            "kind": "single",
+            "reason": "after-only frame of the new live shops"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-pc-hooftstraat-live-before.jpg",
+          "alt": "P.C. Hooftstraat 62 with a flat painted Fendi display",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.05,
+              0.76,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-pc-hooftstraat-live-after.jpg",
+          "alt": "The same front as today's Jimmy Choo shop with its own sign and interior",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-18-kloveniersburgwal-live-shops.jpg",
+          "alt": "Kloveniersburgwal 39-45: the shop windows of the blue shopfront show a live interior",
+          "caption": "Kloveniersburgwal",
           "guard": {
             "kind": "single",
             "reason": "after-only frame of the new live shops"
