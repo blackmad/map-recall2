@@ -11,6 +11,7 @@ import { interiorPart2 } from './recipes-2.js';
 import { interiorPart3 } from './recipes-3.js';
 import { interiorPart4 } from './recipes-4.js';
 import { interiorPartCuisine } from './recipes-cuisine.js';
+import { interiorPartLeather } from './recipes-leather.js';
 import { makeBoardTex } from './tex.js';
 import { roomThemeFor } from './theme.js';
 
@@ -72,7 +73,7 @@ export function buildInterior(rec: Recorder, arch: string, hw: number, z0: numbe
 
   const c: InteriorCtx = { THREE, g, tpl, vi, hw, z0, z1, active, M, box, cyl, sph, addPendants, addPlant, addBoard, addDuck };
   // One if/else chain in the original, split in four files at archetype boundaries; the last part holds the fallback.
-  if (!interiorPartCuisine(c) && !interiorPart0(c) && !interiorPart1(c) && !interiorPart2(c) && !interiorPart3(c)) interiorPart4(c);
+  if (!interiorPartLeather(c) && !interiorPartCuisine(c) && !interiorPart0(c) && !interiorPart1(c) && !interiorPart2(c) && !interiorPart3(c)) interiorPart4(c);
   return g;
 }
 

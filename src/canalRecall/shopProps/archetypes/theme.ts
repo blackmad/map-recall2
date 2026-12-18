@@ -65,6 +65,8 @@ export function archetypeFor(tpl: string, id = ''): string {
   if (/^(papa-john-s|pizza-beppe)/.test(k)) return 'pizzeria';
   if (/^(dunkin)/.test(k)) return 'donuts';
   if (/^(hunkem|victoria-s-secret|livera|marlies-dekkers|intimissimi|sapph|superbra|lingerie|corset)/.test(k) || tpl === 'lingerie') return 'lingerie';
+  // Owner 2026-12-18: Mister B and ROB are leather and fetish-gear outfitters (recipes-leather.ts), not the erotic room.
+  if (/^(mister-b|rob)(-amsterdam)?$/.test(k)) return 'leather';
   if (/^(condomerie|christine-le-duc|beate-uhse|erotic|sexshop|sex-shop)/.test(k) || tpl === 'erotic') return 'erotic';
   if (/^(lucardi|pandora|siebel|swarovski)/.test(k)) return 'jeweller';
   if (/^(decathlon|jd-sports|bever)/.test(k)) return 'sports';
@@ -240,6 +242,15 @@ export function roomThemeFor(arch: string, v = 0): RoomTheme {
       { wall: 0x38242e, wainscot: 0x1e141a, floor: 0x4e362c, floorStyle: 'wood', light: 0xffd4c4, intensity: 2.9, frame: 0x181416, blade: { hex: 0x1e141a, glyph: 'mode' } },
       { wall: 0xf0e4dc, wainscot: 0x8e5c6c, floor: 0x826248, floorStyle: 'wood', light: 0xffe8d0, intensity: 2.9, frame: 0x281e22, awning: ['#8e5c6c', '#f6eee8'], blade: { hex: 0x8e5c6c, glyph: 'mode' } },
       { wall: 0x4a202c, wainscot: 0x241218, floor: 0x5c4034, floorStyle: 'wood', light: 0xffdcb8, intensity: 2.9, frame: 0x1a1416, blade: { hex: 0x4a202c, glyph: 'mode' } },
+    ];
+    return ls[vi];
+  }
+  if (arch === 'leather') {
+    const ls = [
+      { wall: 0x2a2826, wainscot: 0x141212, floor: 0x3a3836, floorStyle: 'tile', light: 0xffd8a8, intensity: 2.7, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
+      { wall: 0x302422, wainscot: 0x181010, floor: 0x2e2a28, floorStyle: 'tile', light: 0xffcc98, intensity: 2.7, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
+      { wall: 0x3a3a3c, wainscot: 0x1a1a1c, floor: 0x2c2c2e, floorStyle: 'tile', light: 0xffe0b8, intensity: 2.7, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
+      { wall: 0x262224, wainscot: 0x121012, floor: 0x403a36, floorStyle: 'wood', light: 0xffd0a0, intensity: 2.7, frame: 0x101012, blade: { hex: 0x101012, glyph: 'mode' } },
     ];
     return ls[vi];
   }
