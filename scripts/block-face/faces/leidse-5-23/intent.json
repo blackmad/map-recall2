@@ -115,17 +115,8 @@
       "bayWindows": {"bay": 1, "storeys": [2]},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#383430",
-       "fascia": true,
-       "fasciaColour": "#383430",
-       "sign": {
-        "text": "ADIDAS",
-        "textColour": "#e4e6e8",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#383430",
        "storeys": 2
       }
      }
@@ -188,12 +179,8 @@
       "dormers": 1,
       "dormerStyle": "box",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#24282e",
-       "fascia": true,
-       "fasciaColour": "#dcd8cc",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#24282e"
       }
      }
     ],
@@ -315,17 +302,8 @@
       "atticWindows": 3,
       "windowSurround": "sill",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e4e2da",
-       "fascia": true,
-       "fasciaColour": "#e4e2da",
-       "sign": {
-        "text": "MAJE",
-        "textColour": "#262420",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#e4e2da"
       }
      }
     ],
@@ -384,17 +362,8 @@
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e2824",
-       "fascia": true,
-       "fasciaColour": "#d8d4ca",
-       "sign": {
-        "text": "RITUALS",
-        "textColour": "#262420",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#2e2824"
       }
      }
     ],
@@ -451,12 +420,8 @@
       "dormers": 1,
       "dormerStyle": "box",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e3230",
-       "fascia": true,
-       "fasciaColour": "#dcd8cc",
-       "displayWindows": 1,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#2e3230"
       }
      }
     ],
@@ -509,17 +474,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e2e0d8",
-       "fascia": true,
-       "fasciaColour": "#e2e0d8",
-       "sign": {
-        "text": "KOMONO",
-        "textColour": "#262420",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#e2e0d8"
       }
      }
     ],
@@ -580,17 +536,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e2420",
-       "fascia": true,
-       "fasciaColour": "#2e2420",
-       "sign": {
-        "text": "FALKE",
-        "textColour": "#d8d4c8",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#2e2420"
       }
      }
     ],
@@ -649,17 +596,8 @@
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#202428",
-       "fascia": true,
-       "fasciaColour": "#202428",
-       "sign": {
-        "text": "C.P. COMPANY",
-        "textColour": "#d8d4c8",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#202428"
       }
      }
     ],

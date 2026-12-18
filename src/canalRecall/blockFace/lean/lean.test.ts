@@ -65,6 +65,7 @@ test('author assembly: the wall is measured (never the model\'s), identical plot
   const design = JSON.parse(JSON.stringify(schuyt.houses[2].design));
   design.palette.brick = '#ff0000';
   delete design.fronts[0].shopfront;
+  delete design.fronts[0].retailSlot; // the face migrated to a retail slot (retail-slot-migrate.ts, 2026-12-17)
   const plots = [facts('0000000000000101', '#6a5048'), facts('0000000000000102', '#6c5249'), facts('0000000000000103', '#d8d0c0')];
   const answer: AuthorAnswer = {description: 'row', design, plots: plots.map((_, i) => ({n: i + 1, crown: 'main', ground: 'main'})), rhythm: {bays: '3', windowsPerStorey: '3', symmetry: 's', groundFloor: 'door', signage: 'none', roofline: 'step gable'}, schemaLimits: []};
   const {design: d, plots: lp} = assembleDesign({face: 'test-1-3', street: 'Teststraat', stripDate: '2020-04-29', d: {id: 'd1', plots: plots.map(p => p.pandId), crowns: [plots.map(p => p.pandId)], mirrored: []}, plots, answer, number: id => plots.findIndex(p => p.pandId === id) + 1});

@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {band, ledgeStrip, slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
 import source from './kinkerstraat-173-footprints.json';
 
 /**
@@ -46,12 +46,13 @@ function penthousePavilion(b: BuildingTools, F: FR, c: number) {
 }
 
 /** One ~43.9 m Kinkerstraat main wing (w02-339 or w03-339) with 3 penthouse pavilions and rhythmic hooded window groups. */
-function mainWingFront(tag: string, a: P2, b: P2, n: P2, len: number, pavCentres: number[]): Front {
+function mainWingFront(tag: string, a: P2, b: P2, n: P2, len: number, pavCentres: number[], glazed: number[] = []): Front {
   const wins: Win[] = [];
   const hoods: {s: number; w: number; y: number}[] = [];
-  // Ground-floor shopfront arcade (8 bays)
+  // Ground-floor shopfront arcade (8 bays): open retail bays the live shop layer fills (plan 2026-12-17) under the lintel beam
   const gN = 8, gP = len / gN;
-  for (let k = 0; k < gN; k++) wins.push({...shop((k + 0.5) * gP, gP - 0.75, [0.1, 3.45], C.dark), across: true});
+  // `glazed`: arcade bays in front of dwellings (BAG woonfunctie, no live shop) keep their glazed pane
+  for (let k = 0; k < gN; k++) wins.push(glazed.includes(k) ? {...shop((k + 0.5) * gP, gP - 0.75, [0.1, 3.45], C.dark), across: true} : retailBay((k + 0.5) * gP, gP - 0.75, [0.1, 3.45]));
   // Upper storeys: paired windows under each pavilion, triple (wide-narrow-wide) groups between them
   for (const c of pavCentres) {
     for (const y of ROWS) {
@@ -92,8 +93,8 @@ function mainWingFront(tag: string, a: P2, b: P2, n: P2, len: number, pavCentres
 /** Shorter Kinkerstraat end/courtyard bay (w06-339, w07-339, w08-339). */
 function shortBayFront(tag: string, a: P2, b: P2, n: P2, len: number): Front {
   const wins: Win[] = [
-    {...shop(len * 0.27, len * 0.42, [0.1, 3.45], C.dark), across: true},
-    {...shop(len * 0.73, len * 0.42, [0.1, 3.45], C.dark), across: true},
+    retailBay(len * 0.27, len * 0.42, [0.1, 3.45]),
+    retailBay(len * 0.73, len * 0.42, [0.1, 3.45]),
   ];
   const cols = [len * 0.2, len * 0.5, len * 0.8];
   for (const s of cols) for (const y of ROWS) wins.push({s, w: 1.65, y, o: WIN2, across: true});
@@ -108,7 +109,7 @@ function shortBayFront(tag: string, a: P2, b: P2, n: P2, len: number): Front {
 }
 
 const FRONTS: Front[] = [
-  mainWingFront('w02-339', [31.44, -20.98], [-9.54, -5.25], [-0.3584, -0.9336], 43.9, [8.6, 24.8, 40.2]),
+  mainWingFront('w02-339', [31.44, -20.98], [-9.54, -5.25], [-0.3584, -0.9336], 43.9, [8.6, 24.8, 40.2], [0]), // bay 0: Kinkerstraat 177B (0363100012115555), a dwelling
   mainWingFront('w03-339', [-19.1, -1.54], [-60.01, 14.19], [-0.3589, -0.9334], 43.83, [3.6, 19.2, 35.4]),
   shortBayFront('w06-339', [46.54, -26.88], [35.95, -22.73], [-0.3649, -0.9311], 11.37),
   shortBayFront('w07-339', [-64.59, 15.94], [-75.18, 19.98], [-0.3564, -0.9343], 11.33),

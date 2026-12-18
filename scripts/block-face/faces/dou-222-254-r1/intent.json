@@ -28,12 +28,8 @@
    "type": {
     "type": "pijp-1892-banded-keystone",
     "ground": {
-     "shopfront": {
-      "colour": "#565655",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#565655",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

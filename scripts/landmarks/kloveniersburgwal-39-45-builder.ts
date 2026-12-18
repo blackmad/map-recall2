@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import {stoop} from './canal-front-kit';
@@ -138,8 +138,9 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
         s: [0, 4.62],
         bands: k39Bands,
         wins: [
-          {s: 1.05, w: 1.5, y: [0.5, 3.3], o: SHOP},
-          {s: 3.2, w: 1.5, y: [0.5, 3.3], o: SHOP},
+          // the shop's windows (canal and Nieuwe Hoogstraat): open retail bays between the pilasters (live retail, 2D sweep 2026-12-18)
+          retailBay(1.05, 1.5, [0.5, 3.3]),
+          retailBay(3.2, 1.5, [0.5, 3.3]),
           ...cells([1.4, 3.22], 1.15, k39Rows, SASH(2, 2)),
         ],
       },
@@ -225,7 +226,7 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
     a: CA, b: CB, n: [CU[1], -CU[0]],
     ownEdge: true,
     facing: 0.9,
-    segs: [{s: [0, 1.5], bands: k39Bands, wins: [{s: 0.75, w: 1.1, y: [0.5, 3.3], o: SHOP}]}],
+    segs: [{s: [0, 1.5], bands: k39Bands, wins: [retailBay(0.75, 1.1, [0.5, 3.3])]}],
     extra: (tools, F) => {
       for (const [y0, y1] of [[4.0, 7.3], [7.3, 10.5]] as [number, number][]) {
         slab(tools, F.f, 0.75, y0, 1.5, y1 - y0, 0.55, C.stone, 0);
@@ -250,7 +251,7 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
         s: [0, 4.25],
         bands: [[99, C.grey]],
         wins: [
-          {s: 1.1, w: 1.6, y: [0.4, 3.6], o: {...SHOP, frame: C.frame}},
+          retailBay(1.1, 1.6, [0.4, 3.6]), // the bar's window: an open retail bay (live retail, 2D sweep 2026-12-18)
           {s: 3.2, w: 1.2, y: [0.05, 3.4], o: DOOR(C.dark, 2.5)},
           ...cells([0.9, 2.2, 3.5], 0.82, [[5.1, 6.9], [7.6, 9.5], [10.2, 11.8]], SASH(2, 2)),
         ],
@@ -259,7 +260,7 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
         s: [4.25, 16.81],
         bands: k39Bands,
         wins: [
-          ...[5.75, 8.7, 11.7, 14.7].map(s => ({s, w: 2.4, y: [0.5, 3.3] as [number, number], o: SHOP})),
+          ...[5.75, 8.7, 11.7, 14.7].map(s => retailBay(s, 2.4, [0.5, 3.3])),
           ...cells([5.75, 8.25, 10.05], 1.1, k39Rows, SASH(2, 2)),
         ],
       },

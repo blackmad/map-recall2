@@ -1,5 +1,62 @@
 # Canal Recall — what is built
 
+## No flat storefronts, round 2: raised sills, 24 more models, PC Hooftstraat (2026-12-18)
+
+- **Raised-sill bays**: two causes. `retailFront.frontTris` clamped short storeys but its door head assumed the full
+  storey, so with a raised sill the glass head landed above the board; a bay with sill >= 0.75 m (`RAISED_BAY_SILL_M`)
+  now draws from the void floor with `sillM` and no door. And live fronts were lifted by their own footprint's ground
+  while the landmark stands on `pointBase(anchor)`; retail-bays.json now records model anchors and `ownWorldView` lifts
+  tagged bay features by them. Oude Hoogstraat 6 and Baarsjesweg 310-312 reopened. Bays under 1.2 m wide drew nothing
+  (17 holes); `BAY_MIN_SPAN_M` 0.5.
+- **Painted colour**: `paintedShopColour()` carries the painted awning's business colour to the new board/awning.
+  **Spec glass tint** (`SPEC_GLASS_TINT`), faint on purpose.
+- **24 more dead-glass models** open bays on their exact live tenant (55 bays): Vomar Kinkerstraat 32, Headshop
+  Kloveniersburgwal 39-45, AH Stadhouderskade, America Today Sarphati Plaza, ... `scripts/retail-bays/survey.ts`
+  attributes each ground opening to its pand and tenant (`RETAIL_BAY_SURVEY`; off = byte-identical).
+- **PC Hooftstraat bespoke fronts**: 17 brand displays whose brand has left became live retail slots
+  (`scripts/block-face/bespoke-slot-migrate.ts`, `blockFace/bespokeSlot.ts`). Same-brand aliases keep their logo
+  (Bvlgari, Zegna, Boss, Massimo Dutti, Van Cleef): the live sign would draw the extract's spelling ("MASSIMU DUTTI").
+  A 3D "room" behind the other dressed displays (lane/2d-i) was rejected on frames: plain pastel boxes read emptier
+  than the parallax dress (Louis Vuitton, the Nieuwendijk bank arch).
+
+## No flat storefronts: painted cells, spec rooms, 27 more models (2026-12-18)
+
+David asked (2026-12-17) to get rid of every 2D storefront look. A sweep found ~1,900 flat fronts in 10 kinds
+(inventory in project files `retail-bays/2d-storefront-inventory.md`). This round:
+- **Painted cells** (`src/canalRecall/paintedShops.ts`, `?paintedShops=0`): a pand with a painted shop kind and no template
+  row gets a template (groundShop/shopWindow -> famGoods, cafe -> eatery, bar -> brownBar, deli, bike, florist), placed at
+  its OSM point or footprint centre; boards stay blank (no invented names). 455 -> 58 painted (17 chain second pands kept
+  on purpose, 41 with no tile footprint); hotels and red-light rows left out on purpose.
+- **Spec rooms** (`src/canalRecall/specRooms.ts`, `?specRooms=0`): storefront specs no longer draw an opaque glass box; the
+  pand wall behind each pane is cut and filled like a template shop cell. 266 of 291 specs, 664 panes; whole-facade,
+  shuttered, no-window and 12 off-footprint specs (`SPEC_ROOMS_SKIP`, recomputed by a test) keep glass.
+- **Seven baked faces** (both Haarlemmerdijk rows, Rokin 22-28, Wou 12-22-r1, Vijzel 83-103 and 39-59, Hooft 80-112) compile
+  their retail slot after `retailVoidFit` and the whole-triangle cut; Evertsen 94-142 still bakes.
+- **20 dead-glass custom models** opened into bays (144 bays on 86 pands), with `declareRetailBay()`, `pands`/`pandNative`
+  in sidecars and a `joinBayParts` fix for shared front tags. Published: 146 models / 971 bays. Bays with a floor
+  >= 0.87 m above the pavement render badly, so those stay glass for now. Monumental shopfronts were skipped.
+
+## Live retail in custom buildings: the citywide flip (2026-12-17)
+
+Plan https://claude.ai/artifact/UPa46Kwy2gZSnFyjmo81Go; David approved the pilot frames and the flip.
+- Custom models (block-face chunks, hand-built Kinkerstraat blocks) used to bake each shop: pui, fascia and a stick-font
+  sign, frozen at the photo date. A shop now becomes an open retail bay: piers and lintel kept, a lined void 4 m deep
+  (`retailSlot` in block-face intents, `retailBay()`/`faceRetailBay()` in the hand-block kit), and a sidecar
+  `retail-bays.json`. The live retailFront fills each bay at runtime (src/canalRecall/retailBays/, `<id>:bay` range,
+  drawn only while the model hides the pand), one front per business from shop-templates units, chain storefronts
+  included. On by default; `?retailBays=0` off.
+- Safeguard: scripts/retail-bays/allow.json is the only way in; protected names (churches, museums, hotels, stations,
+  civic buildings, monuments) are refused even when listed; exact tenant or nothing (the 8 m nearest-shop fallback in
+  matchLiveTenants is gone).
+- Scale: 93 block faces (426 bays on the 90 reinstalled faces plus the 3 pilots), 25 Kinkerstraat blocks (329 bays, 191 of
+  192 live shops) and Kinkerstraat 89: 119 models, 773 bays. 16 faces stay baked where the slot compile got worse
+  (TODO), 167 bespoke fronts on purpose.
+- Kinkerstraat 89's Albert Heijn moved from aperture mode (a parallax picture behind the model's glass, one room per
+  pane) to one open bay, so the AH chain storefront draws there. Aperture mode still exists for models that must keep their
+  glass; a tenant's neighbouring panes now share one room (tenantRuns) and a chain gets its board.
+- A bay front meets both ends of its bay (`meet: 'both'`): retailFrontOn kept 0.3 m off each end and skipped walls under
+  2.5 m, which lost TOVERSCHAAR at Ceintuurbaan 99.
+- Frames: `HOUSE_FRAMES_SETTLE_MS` raises house:frames' 60 s settle cap; in the cloud, Kinkerstraat shot before meshing.
 ## Nessy rebuilt; iconic houseboat cabins kept inside the hull (2026-12-17)
 
 - David: "antigravity's modeling of Nessy was AWFUL" and "Najade and Doris both have rectangles cutting through the

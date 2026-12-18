@@ -47,10 +47,8 @@
       "windowSurround": "full-frame",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#322f2e",
-       "fascia": true,
-       "fasciaColour": "#322f2e"
+      "retailSlot": {
+       "paint": "#322f2e"
       }
      }
     ],
@@ -120,10 +118,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#383432",
-       "fascia": true,
-       "fasciaColour": "#383432"
+      "retailSlot": {
+       "paint": "#383432"
       }
      }
     ],
@@ -255,10 +251,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#27221e",
-       "fascia": true,
-       "fasciaColour": "#27221e"
+      "retailSlot": {
+       "paint": "#27221e"
       }
      }
     ],

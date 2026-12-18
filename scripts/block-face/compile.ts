@@ -28,6 +28,8 @@ import {loadSoup} from '../audit-glb-quality.ts';
 import {analyseSoup, DEFAULT_THRESHOLDS} from '../../src/canalRecall/landmarks/glbQuality.ts';
 import {compressGlb, describeInstalledGlb} from '../../src/canalRecall/glb/compressGlb.ts';
 import type {KitRetailInput} from '../../src/canalRecall/kitRetail/kitRetail.ts';
+import {chunkRetailBaySidecar} from '../../src/canalRecall/blockFace/retailBays.ts';
+import type {RetailBaySidecar} from '../../src/canalRecall/retailBays/types.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const MODELS = 'public/canal-drive/models/ordinary-buildings/chunks';
@@ -83,6 +85,12 @@ export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailI
     order: result.chunk.order, frame: result.chunk.frame, pands: result.chunk.pands.map(p => ({pandId: p.pandId, recipeId: p.recipeId, frontage: p.frontage, triangles: p.triangles, eavesM: p.eavesM}))};
   await fs.writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 1) + '\n');
   await fs.writeFile(path.join(out, 'manifest-entry.json'), JSON.stringify(entry, null, 1) + '\n');
+  // Open retail bays (`retailSlot`, buildingRecipe/retailSlot.ts): the sidecar beside the staged GLB; --install copies it
+  // to the face (scripts/block-face/faces/<face>/retail-bays.json) for scripts/retail-bays/build.ts.
+  const retailBays: RetailBaySidecar | null = result.chunk.retailVoids?.length ? chunkRetailBaySidecar(entry.id, result.chunk.retailVoids, entry.instance) : null;
+  const stagedBays = path.join(out, 'retail-bays.json');
+  if (retailBays) { await fs.writeFile(stagedBays, JSON.stringify(retailBays, null, 1) + '\n'); console.log(`  retail bays: ${retailBays.bays.length} open bays on ${new Set(retailBays.bays.map(b => b.pandId)).size} pands -> ${stagedBays}`); }
+  else await fs.rm(stagedBays, {force: true});
   const failed = result.gates.filter(g => !g.pass), bad = result.interference.filter(i => !i.pass);
   console.log(`${name}: ${face.houses.length} houses | ${r.triangles.chunk} tris (per-house ${r.triangles.individual}) | ${r.primitives.chunk} primitives | ${r.bytes.chunk} B (gzip ${r.gzipBytes.chunk}) | ${report.seconds} s`);
   console.log(`  gates: ${failed.length ? 'FAIL ' + failed.map(g => `${g.pand}/${g.id}=${JSON.stringify(g.value)}`).join('; ') : 'all pass'}`);
@@ -95,7 +103,7 @@ export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailI
   if (result.frontSnaps.length) console.log(`  front planes snapped: ${result.frontSnaps.map(c => `${c.left.slice(-6)}|${c.right.slice(-6)} ${c.stepBeforeM} -> ${c.stepAfterM} m`).join(', ')}`);
   if (result.slitsClosed.length) console.log(`  front slits closed: ${result.slitsClosed.map(c => `${c.left.slice(-6)}|${c.right.slice(-6)} ${c.gapM} m`).join(', ')}`);
   console.log(`  glb audit: exit ${audit.exit}; holes ${audit.holes.loops} loops, ${audit.holes.onPartyPlanes} on party planes, ${audit.holes.elsewhere} elsewhere (largest ${audit.holes.largestElsewhereM.toFixed(2)} m) -> ${audit.holes.verdict}`);
-  return {report, entry, glbPath, bad};
+  return {report, entry, glbPath, bad, retailBays};
 }
 
 export async function installFace(faceId: string, entry: any, glbPath: string) {
@@ -108,6 +116,9 @@ export async function installFace(faceId: string, entry: any, glbPath: string) {
   // Sharded manifest (lean/install-entries.ts): the face's own scripts/block-face/faces/<face>/install.json is written,
   // then chunks.json (MANIFEST) is rebuilt from every shard: same entries, order and bytes as the old in-place upsert.
   const replaced = installEntry(faceId, entry);
+  // The face's retail-bays sidecar follows its chunk: written from the staged one, removed when the face has no slot.
+  const staged = path.join(path.dirname(glbPath), 'retail-bays.json'), sidecar = path.join(FACES, faceId, 'retail-bays.json');
+  try { await fs.copyFile(staged, sidecar); console.log(`retail bays: ${sidecar}`); } catch { await fs.rm(sidecar, {force: true}); }
   console.log(`installed ${entry.id} (${faceId}); replaced ${replaced.join(', ') || 'nothing'}`);
   return replaced;
 }

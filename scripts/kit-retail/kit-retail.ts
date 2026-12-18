@@ -29,7 +29,7 @@ import {measuredBoard} from '../../src/canalRecall/retailChainBoards.ts';
 import {indieTemplateForTags} from '../../src/canalRecall/retailIndependents.ts';
 import {CHAIN_TEMPLATES, templateForTags} from '../../src/canalRecall/retailTemplates.ts';
 import {applySideReads, bearingOf, parseSideFaceReads, readFor, type SideFaceRead, type SideFaceReads} from '../../src/canalRecall/kitRetail/sideFaceReads.ts';
-import {bakedNameOf, decidePand, liveShopOf, nameChainFromOsm, osmCheckDateOf, segDistance, SIDE_EVIDENCE, sideShopEvidence, sideShopExtent, sideStreetFaces, fillIntentSlots, kitChainLook, type KitRetailInput, type KitRetailPand, type P2, type PandGroundUse, type Seg, type ShopTemplateTable, type SlotDecision} from '../../src/canalRecall/kitRetail/kitRetail.ts';
+import {bakedNameOf, decidePand, liveShopOf, nameChainFromOsm, osmCheckDateOf, segDistance, SIDE_EVIDENCE, sideShopEvidence, sideShopExtent, sideStreetFaces, fillIntentSlots, hasRetailSlot, kitChainLook, type KitRetailInput, type KitRetailPand, type P2, type PandGroundUse, type Seg, type ShopTemplateTable, type SlotDecision} from '../../src/canalRecall/kitRetail/kitRetail.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const BASE = 'public/data/extracts/amsterdam', FACES = 'scripts/block-face/faces', HOUSES = 'scripts/building-recipes/houses';
@@ -145,7 +145,7 @@ const manifest = readJson('public/canal-drive/ordinary-buildings-data/chunks.jso
 const rows: Row[] = [], faceInputs = new Map<string, KitRetailInput>(), faceIntents = new Map<string, CanalHouseIntent[]>();
 // Lane shop-tenant-data-20261211: blank kit boards take the read or live name (kitRetail.ts letterBlank); `--no-letter-blank` stages without.
 const letterBlank = !process.argv.includes('--no-letter-blank');
-let faceHouses = 0, faceCount = 0;
+let faceHouses = 0, faceCount = 0, slotPands = 0;
 for (const c of manifest.chunks) {
   const id = c.name.replace(/^face-/, ''), dir = path.join(FACES, id);
   if (!fs.existsSync(path.join(dir, 'intent.json'))) continue;
@@ -159,6 +159,8 @@ for (const c of manifest.chunks) {
     faceHouses++;
     const f = path.join(dir, 'pands', intent.pandId, 'facts.json');
     if (!fs.existsSync(f)) continue;
+    // A retail-slot pand (buildingRecipe/retailSlot.ts) is the live retail-bay layer's: no kit row, sign, dress or corner shop.
+    if (hasRetailSlot(intent)) { slotPands++; continue; }
     const use = uses?.pands?.find((p: any) => p.pandId === intent.pandId) as PandGroundUse | undefined;
     const input = await pandInput(readJson(f), intent, use);
     pands.set(intent.pandId, input);
@@ -181,6 +183,7 @@ for (const id of fs.readdirSync(HOUSES)) {
   try { intent = resolveIntent(loadHouse(id), loadHouse); } catch { continue; }
   if (intent.kind === 'large' || !catalogue.has(intent.pandId) || chunked.has(intent.pandId)) continue;
   recipeHouses++;
+  if (hasRetailSlot(intent)) { slotPands++; continue; }
   const input = await pandInput(readJson(factsFile), intent, undefined);
   const row = rowFor('recipe', id, intent, null, input);
   if (row) rows.push(row);
@@ -189,7 +192,7 @@ for (const id of fs.readdirSync(HOUSES)) {
 const baked = rows.filter(r => r.baked !== null || r.decision.why !== 'no-shopfront');
 const withShop = rows.filter(r => r.decision.why !== 'no-shopfront');
 const summary = {
-  installed: {faces: faceCount, faceHouses, recipeHouses},
+  installed: {faces: faceCount, faceHouses, recipeHouses, retailSlotPandsSkipped: slotPands},
   bakedShopfronts: {total: withShop.length, faces: withShop.filter(r => r.kind === 'face').length, recipes: withShop.filter(r => r.kind === 'recipe').length, named: withShop.filter(r => r.baked).length},
   liveDecision: Object.fromEntries([...new Set(withShop.map(r => r.decision.why))].map(w => [w, withShop.filter(r => r.decision.why === w).length])),
   disagree: {name: withShop.filter(r => r.nameDisagrees).length, nameLiveWins: withShop.filter(r => r.decision.use === 'live').length, trade: withShop.filter(r => r.tradeDisagrees).length, nameOrTrade: withShop.filter(r => r.nameDisagrees || r.tradeDisagrees).length},

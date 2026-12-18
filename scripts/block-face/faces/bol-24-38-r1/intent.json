@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1875-shop-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#1f1f23",
-      "fascia": true,
-      "name": "NorthEast Kitchen",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#1f1f23",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -75,13 +70,8 @@
    "type": {
     "type": "pijp-1875-shop-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#726258",
-      "fascia": true,
-      "name": "Arie Op De Hoek",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#726258",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

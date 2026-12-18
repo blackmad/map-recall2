@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1876-hood-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#978d83",
-      "fascia": true,
-      "name": "Deshi Bazar",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#978d83",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -74,13 +69,8 @@
    "type": {
     "type": "pijp-1876-hood-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#a87374",
-      "fascia": true,
-      "name": "Blond Amsterdam",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#a87374",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -120,13 +110,8 @@
    "type": {
     "type": "pijp-1876-hood-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#898b74",
-      "fascia": true,
-      "name": "Milobi",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#898b74",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -166,13 +151,8 @@
    "type": {
     "type": "pijp-1876-hood-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#97967e",
-      "fascia": true,
-      "name": "Mazzeltof",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#97967e",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

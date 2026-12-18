@@ -128,19 +128,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#3b3634",
-       "fascia": true,
-       "fasciaColour": "#3b3634",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#3b3634",
-       "sign": {
-        "text": "PHONE 2 COVER",
-        "textColour": "#e8e4dc"
-       }
+      "retailSlot": {
+       "paint": "#3b3634"
       }
      },
      {
@@ -163,18 +152,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#3b3634",
-       "fascia": true,
-       "fasciaColour": "#3b3634",
-       "entrance": "centre",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#3b3634",
-       "sign": {
-        "text": "BBROOD",
-        "textColour": "#e8e4dc"
-       }
+      "retailSlot": {
+       "paint": "#3b3634"
       }
      }
     ],
@@ -251,19 +230,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#453a36",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#3b3634",
-       "sign": {
-        "text": "SCHOEN",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#453a36"
       }
      }
     ],
@@ -338,19 +306,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8ce",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "right",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#dcd8ce",
-       "sign": {
-        "text": "BLINCQ",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#dcd8ce"
       }
      }
     ],
@@ -426,19 +383,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#303136",
-       "fascia": true,
-       "fasciaColour": "#303136",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#303136",
-       "sign": {
-        "text": "GALL & GALL",
-        "textColour": "#e8e4dc"
-       }
+      "retailSlot": {
+       "paint": "#303136"
       }
      },
      {
@@ -468,19 +414,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#303136",
-       "fascia": true,
-       "fasciaColour": "#303136",
-       "entrance": "none",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#303136",
-       "sign": {
-        "text": "ETOS",
-        "textColour": "#e8e4dc"
-       }
+      "retailSlot": {
+       "paint": "#303136"
       }
      },
      {
@@ -504,15 +439,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#303136",
-       "fascia": true,
-       "fasciaColour": "#303136",
-       "entrance": "none",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#303136"
+      "retailSlot": {
+       "paint": "#303136"
       }
      },
      {
@@ -539,15 +467,8 @@
       "atticWindows": 1,
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#303136",
-       "fascia": true,
-       "fasciaColour": "#303136",
-       "entrance": "none",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#303136"
+      "retailSlot": {
+       "paint": "#303136"
       }
      },
      {
@@ -583,19 +504,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#303136",
-       "fascia": true,
-       "fasciaColour": "#303136",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#303136",
-       "sign": {
-        "text": "ETOS",
-        "textColour": "#e8e4dc"
-       }
+      "retailSlot": {
+       "paint": "#303136"
       }
      }
     ],
@@ -677,19 +587,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#29282a",
-       "fascia": true,
-       "fasciaColour": "#29282a",
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 4,
-       "stallriser": "low",
-       "stallriserColour": "#29282a",
-       "sign": {
-        "text": "THE SWAP SHOP",
-        "textColour": "#e8e4dc"
-       }
+      "retailSlot": {
+       "paint": "#29282a"
       }
      }
     ],
@@ -767,19 +666,8 @@
       "dormerStyle": "pediment",
       "dormerBody": "stone",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8ce",
-       "fascia": true,
-       "fasciaColour": "#dcd8ce",
-       "entrance": "left",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#2a2824",
-       "sign": {
-        "text": "HAARSTIJL",
-        "textColour": "#2b2824"
-       }
+      "retailSlot": {
+       "paint": "#dcd8ce"
       }
      }
     ],

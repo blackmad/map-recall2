@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, defaultRowZone, gableCrown, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-2-30-footprints.json';
 
@@ -31,9 +31,12 @@ const PANDS: [number, number][] = [
 
 const W01_WINS: Win[] = [];
 const SPEK_AXES: number[] = [];
+/** Pand 3 (158140, Kinkerstraat 26) is a dwelling (woonfunctie, no shop): its ground storey keeps the glazed pane. */
+const RESIDENTIAL_GROUND = new Set([2]);
 PANDS.forEach(([s0, s1], i) => {
   const w = s1 - s0, c = (s0 + s1) / 2;
-  W01_WINS.push(shop(c, Math.max(2.0, w - 1.1), [0.1, 3.35], C.dark));
+  // ordinary shopfronts: an open retail bay the live shop layer fills (plan 2026-12-17)
+  W01_WINS.push(RESIDENTIAL_GROUND.has(i) ? shop(c, Math.max(2.0, w - 1.1), [0.1, 3.35], C.dark) : retailBay(c, Math.max(2.0, w - 1.1), [0.1, 3.35]));
   const n = w > 6.5 ? 4 : w > 4.5 ? 3 : 2;
   const pitch = (w - 0.8) / n;
   for (let k = 0; k < n; k++) {
@@ -74,10 +77,23 @@ const W01: Front = {
   },
 };
 
+/**
+ * The side-street return of the corner pand 157476 (Kinkerstraat 30, The Genius Worstenbroodje): 3DBAG wall 3, 7.46 m long,
+ * facing west. The shop wraps the corner, so its ground storey takes the front's dark pui band and an open retail bay at
+ * the corner end; the bay is 1.8 m deep so its void stays clear of the Kinkerstraat bay's (that one's left side stands
+ * about 2.1 m in from this wall). The upper windows are the row zone's as before.
+ */
+const isCornerReturn = (g: {n: P2; cx: number; cz: number}) => g.n[0] * -U[0] + g.n[1] * -U[1] > 0.97 && Math.hypot(g.cx + 38.0, g.cz - 19.8) < 1.5;
+
 export function buildKinkerstraat2_30(_w: number, _d: number, b: BuildingTools) {
+  const rowZone = defaultRowZone(C.brick, C.frame, UPPER);
   buildHandBlock(b, {
     src, fronts: [W01], wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 17.5,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
-    zoned: defaultRowZone(C.brick, C.frame, UPPER),
+    zoned: g => {
+      const z = rowZone(g);
+      if (!z || !isCornerReturn(g)) return z;
+      return {...z, bands: [[3.8, C.roof], [99, C.brick]], wins: [retailBay(g.len - 2.0, 3.4, [0.1, 3.35], {depth: 1.8}), ...(z.wins ?? [])]};
+    },
   });
 }

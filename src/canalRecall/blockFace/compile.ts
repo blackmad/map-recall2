@@ -38,7 +38,7 @@ import {roofHeightAt} from '../buildingRecipe/facts.ts';
 import type {CanalhousePoint} from '../canalhouseRecipes.ts';
 import {CURVED_GABLES, type FrontRoofHint} from './frontRoofSpecs.ts';
 import {pandRoofFacts} from '../buildingRecipe/houseFrontRoof.ts';
-import {fillIntentSlots, type KitRetailInput, type SlotDecision} from '../kitRetail/kitRetail.ts';
+import {fillIntentSlots, hasRetailSlot, type KitRetailInput, type SlotDecision} from '../kitRetail/kitRetail.ts';
 import {addCornerShop, clearOfNeighbours, type CornerShopReport} from '../kitRetail/cornerShop.ts';
 /** A trim-bodied dormer standing this far over its drawn roof top has nothing behind it (`dormers-hosted`). */
 export const DORMER_HOST_OVER_M = 0.3;
@@ -740,7 +740,8 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
   // Side street faces with shop use (kitRetail): before the rear grid, so the rears' budget counts them.
   const cornerShops = (built: CompiledBuilding, i: number) => {
     const p = options.kitRetail?.pands.get(intents[i].pandId);
-    if (!p?.sides.length) return;
+    // A retail-slot pand's shop is the live retail-bay layer's: no kit corner shop on its sides.
+    if (!p?.sides.length || hasRetailSlot(intents[i])) return;
     const sf = intents[i].fronts.find(fr => fr.shopfront)?.shopfront, palette = built.recipe.palette.value;
     const decision = kitDecisions?.get(intents[i].pandId), word = decision?.use === 'live' ? decision.word : sf?.sign?.text ?? (p.live?.word ? p.live.word.toUpperCase() : undefined);
     const style = {pui: sf?.colour ?? palette.trim, fascia: sf?.fasciaColour ?? sf?.sign?.background ?? sf?.colour ?? palette.trim, glass: palette.glass, letters: sf?.sign?.textColour, sign: word && /^[A-Z0-9&'.\- ]{1,40}$/.test(word) ? word : null};

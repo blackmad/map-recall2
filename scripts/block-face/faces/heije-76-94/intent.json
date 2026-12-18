@@ -44,11 +44,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242624",
-       "fascia": true,
-       "fasciaColour": "#242624",
-       "sign": {"text": "KASHMIR LOUNGE", "textColour": "#e8e2d0"}
+      "retailSlot": {
+       "paint": "#242624"
       }
      },
      {
@@ -71,12 +68,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e2c26",
-       "fascia": true,
-       "fasciaColour": "#2e2c26",
-       "awning": {"style": "fabric-straight", "colour": "#524a3c"},
-       "sign": {"text": "ZEE DUIVEL", "textColour": "#e8e2d0", "mount": "awning"}
+      "retailSlot": {
+       "paint": "#2e2c26"
       }
      },
      {
@@ -98,11 +91,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242628",
-       "fascia": true,
-       "fasciaColour": "#263c5a",
-       "sign": {"text": "ROSTI", "textColour": "#e8e2d0"}
+      "retailSlot": {
+       "paint": "#242628"
       }
      },
      {
@@ -124,10 +114,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242628",
-       "fascia": true,
-       "fasciaColour": "#263c5a"
+      "retailSlot": {
+       "paint": "#242628"
       }
      },
      {
@@ -149,11 +137,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#bfc2be",
-       "fascia": true,
-       "fasciaColour": "#bfc2be",
-       "sign": {"text": "HAAR IN DE WIND", "textColour": "#282a2c", "mount": "fascia"}
+      "retailSlot": {
+       "paint": "#bfc2be"
       }
      },
      {
@@ -175,12 +160,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2a2c24",
-       "fascia": true,
-       "fasciaColour": "#2a2c24",
-       "awning": {"style": "fabric-straight", "colour": "#666b30"},
-       "sign": {"text": "JOHNNY AT THE SPOT", "textColour": "#f0eee6", "mount": "awning"}
+      "retailSlot": {
+       "paint": "#2a2c24"
       }
      },
      {
@@ -202,10 +183,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242628",
-       "fascia": true,
-       "fasciaColour": "#263c5a"
+      "retailSlot": {
+       "paint": "#242628"
       }
      }
     ],
@@ -263,12 +242,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#7fb88c",
-       "fascia": true,
-       "fasciaColour": "#7fb88c",
-       "awning": {"style": "fabric-straight", "colour": "#9a342c"},
-       "sign": {"text": "SUPER MARKET AFOULKI", "textColour": "#f2efe8", "mount": "awning"}
+      "retailSlot": {
+       "paint": "#7fb88c"
       }
      }
     ],
@@ -327,11 +302,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222420",
-       "fascia": true,
-       "fasciaColour": "#222420",
-       "sign": {"text": "WAKULI", "textColour": "#e8e4da"}
+      "retailSlot": {
+       "paint": "#222420"
       }
      },
      {
@@ -353,10 +325,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222420",
-       "fascia": true,
-       "fasciaColour": "#222420"
+      "retailSlot": {
+       "paint": "#222420"
       }
      }
     ],

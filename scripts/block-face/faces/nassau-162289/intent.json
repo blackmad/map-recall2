@@ -1050,15 +1050,12 @@
       "hoist": false,
       "bands": "storey",
       "windowSurround": "keystone",
-      "shopfront": {
-       "colour": "white",
-       "fascia": false,
+      "retailSlot": {
+       "paint": "white",
        "residentialDoor": {
         "side": "left",
         "colour": "black"
        },
-       "glazing": "transom",
-       "stallriser": "low",
        "evidence": "strip.jpg 2024-11-29: white-framed shop window with orange lettering on the glass (illegible), house door left; BAG winkelfunctie 300-H"
       }
      }

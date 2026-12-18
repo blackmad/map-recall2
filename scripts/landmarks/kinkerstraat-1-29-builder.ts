@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, defaultRowZone, gableCrown, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-1-29-footprints.json';
 
@@ -13,7 +13,7 @@ import source from './kinkerstraat-1-29-footprints.json';
 const src = source as unknown as Src;
 const C = {
   brick: 'brick', lightBrick: 'ochre', darkBrick: 'greyBrick',
-  white: 'stone', frame: 'frame', dark: 'dark', roof: 'slate', red: 'red',
+  white: 'stone', frame: 'frame', dark: 'dark', roof: 'slate',
 } as const satisfies Record<string, Col>;
 
 const TWIN: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.05, frame: C.frame, cols: 2, bars: [1.35]};
@@ -27,24 +27,25 @@ const U: P2 = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: P2 = [-U[1], U[0]];
 
 const W01_WINS: Win[] = [
+  // every ground storey is an ordinary shopfront: an open retail bay the live shop layer fills (plan 2026-12-17)
   // 1 Orange Copy (0..11)
-  shop(5.5, 8.8, [0.1, 3.55], C.dark),
+  retailBay(5.5, 8.8, [0.1, 3.55]),
   // 3, 5a, 5b (11..15.62, 16.04..21.45, 21.45..27)
-  shop(13.3, 3.3, [0.1, 3.3], C.dark),
-  shop(18.75, 4.0, [0.1, 3.3], C.dark),
-  shop(24.2, 4.2, [0.1, 3.3], C.dark),
+  retailBay(13.3, 3.3, [0.1, 3.3]),
+  retailBay(18.75, 4.0, [0.1, 3.3]),
+  retailBay(24.2, 4.2, [0.1, 3.3]),
   // 7-17 Ashoka (27..60.48)
-  shop(33.5, 10.5, [0.1, 3.35], C.dark),
-  shop(44.0, 8.5, [0.1, 3.35], C.dark),
-  shop(54.0, 10.5, [0.1, 3.35], C.dark),
+  retailBay(33.5, 10.5, [0.1, 3.35]),
+  retailBay(44.0, 8.5, [0.1, 3.35]),
+  retailBay(54.0, 10.5, [0.1, 3.35]),
   // 19, 21, 23 (60.58..66.47, 66.99..70.71, 71.73..77.52)
-  shop(63.5, 4.4, [0.1, 3.25], C.dark),
-  shop(68.85, 2.6, [0.1, 3.25], C.dark),
-  shop(74.6, 4.2, [0.1, 3.25], C.dark),
+  retailBay(63.5, 4.4, [0.1, 3.25]),
+  retailBay(68.85, 2.6, [0.1, 3.25]),
+  retailBay(74.6, 4.2, [0.1, 3.25]),
   // 25, 27, 29 (77.52..82.98, 82.98..88.51, 88.51..92.33)
-  shop(80.25, 4.0, [0.1, 3.3], C.dark),
-  shop(85.75, 4.0, [0.1, 3.3], C.dark),
-  shop(90.4, 2.7, [0.1, 3.3], C.dark),
+  retailBay(80.25, 4.0, [0.1, 3.3]),
+  retailBay(85.75, 4.0, [0.1, 3.3]),
+  retailBay(90.4, 2.7, [0.1, 3.3]),
 ];
 
 // 1 Orange Copy (4 axes, 3 upper floors)
@@ -81,9 +82,8 @@ const W01: Front = {
     {s: [77.52, LEN], bands: [[3.7, C.roof], [13.6, C.lightBrick], [99, C.roof]], wins: W01_WINS},
   ],
   extra: (b, F) => {
-    // 1 cornice + 3-5 red 7 Days fascia, cornice & tall dormers
+    // 1 cornice + 3-5 cornice & tall dormers (the 7 Days red fascia is the tenant's: the live shop layer draws it)
     slab(b, F.f, 5.5, 14.65, 10.8, 0.24, 0.3, C.white, 0);
-    slab(b, F.f, 24.2, 3.65, 5.3, 0.42, 0.16, C.red, 0);
     slab(b, F.f, 19.0, 13.55, 15.8, 0.26, 0.32, C.white, 0);
     pedimentDormer(b, F, 13.3, 13.85, C.white, C.roof);
     pedimentDormer(b, F, 18.75, 13.85, C.white, C.roof);

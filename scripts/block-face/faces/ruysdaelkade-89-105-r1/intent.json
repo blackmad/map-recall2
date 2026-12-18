@@ -76,13 +76,8 @@
    "type": {
     "type": "pijp-1884-bracketed-hood",
     "ground": {
-     "shopfront": {
-      "colour": "#695f4f",
-      "fascia": true,
-      "name": "De Plug",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#695f4f",
       "evidence": "auto-place: osm-only (industriefunctie, shop=musical_instrument); fascia colour measured on the strip 2023-01-03 span 1647-1847"
      }
     },

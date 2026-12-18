@@ -50,13 +50,8 @@
    "type": {
     "type": "pijp-1875-shop-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#998167",
-      "fascia": true,
-      "name": "Five City Spa",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#998167",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"

@@ -1,7 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {buildHandBlock, drawHoistBeam, longBand, squareFrontTops, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, retailBay, squareFrontTops, type P2, type Win} from './hand-block-kit';
+/** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): one void per shop, its lights and the pui piers
+ *  between them gone; pui cornices and house doors stay. */
+const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {gableWall, type BellCrestSpec, type V2} from './shell-gable-fit';
 import {along, bell, cells, cornice, dormer, faceWindow, footScroll, front, gableEndsOn, line, nearestRing, onFront, pair, stripesBetween,
@@ -154,7 +157,7 @@ export function buildPrinsHendrikkade96107(_w: number, _d: number, b: BuildingTo
   const g96: BellCrestSpec = {axis: 1.62, half: 1.6, neckHalf: 1.25, footY: 13.4, shoulderY: 16.0, neckTopY: 16.3, headRise: 0.5};
   const f96w = front('w09-289', L96w, [[4.5, C.white], [99, C.h96]], [
     ...cells([1.62, 3.52], 1.3, r96, SASH(2, 3)),
-    at(1.27, 1.6, [0.8, 3.6], SHOP(2, [2.2])),
+    bay(0.47, 2.07, 3.6),
     at(3.82, 0.9, [0.1, 3.6], DOOR(2.9)),
   ], (t, F) => {
     bell(t, F, g96, C.h96, {rollaag: {width: 0.12, colour: C.white}});
@@ -166,7 +169,7 @@ export function buildPrinsHendrikkade96107(_w: number, _d: number, b: BuildingTo
   });
   const f96c = front('w09-289', L96c, [[4.5, C.white], [99, C.h96]], [
     ...cells([0.84], 1.2, r96.slice(0, 2), SASH(2, 3)),
-    at(0.84, 1.2, [0.8, 3.6], SHOP(1, [2.2])),
+    bay(0.24, 1.44, 3.6),
   ], (t, F) => {
     ringSlab(t, F.f, 0.84, 12.1, 0.22, 0.34, 0.06, C.white, 0);
     longBand(t, F, 0, F.len, 13.2, 13.4, 0.12, C.white);
@@ -176,7 +179,7 @@ export function buildPrinsHendrikkade96107(_w: number, _d: number, b: BuildingTo
   const f96n = front('w02-25', L96n, [[3.8, C.white], [99, C.h96]], [
     ...cells([1.17, 3.63], 1.34, [pair(4.44, 6.8), pair(7.56, 9.9)], SASH(2, 3)),
     ...cells([7.26], 0.95, [pair(5.3, 6.8), pair(8.54, 10.04)], SASH(2, 2)),
-    at(1.85, 3.0, [0.5, 3.2], SHOP(2)), at(5.1, 3.0, [0.5, 3.2], SHOP(2)), at(8.3, 2.6, [0.5, 3.2], SHOP(2)), at(10.5, 0.95, [0.1, 3.2], DOOR(2.6)),
+    bay(0.35, 9.6, 3.2), at(10.5, 0.95, [0.1, 3.2], DOOR(2.6)), // La Gouch: the three lights one shop
   ], (t, F) => {
     cornice(t, F, 3.55, 3.8, 0.15, 0.25, C.white);
     cornice(t, F, 10.4, 11.1, 0.5, 0.45, C.white);
@@ -190,7 +193,7 @@ export function buildPrinsHendrikkade96107(_w: number, _d: number, b: BuildingTo
   const f97 = front('w02-25', L97, [[3.46, C.white], [99, C.h97]], [
     ...cells(b97, 1.38, [pair(4.08, 6.15), pair(6.77, 9.0), pair(9.62, 11.31)], SASH(2, 3)),
     ...cells(b97, 1.38, [pair(12.18, 13.26)], SASH(2, 1)),
-    at(2.2, 3.6, [0.5, 2.8], SHOP(2)), at(4.6, 0.9, [0.1, 2.8], DOOR()), at(5.65, 0.8, [0.1, 2.8], DOOR()),
+    bay(0.4, 4.0, 2.8), at(4.6, 0.9, [0.1, 2.8], DOOR()), at(5.65, 0.8, [0.1, 2.8], DOOR()),
   ], (t, F) => {
     slab(t, F.f, F.len / 2, 2.85, F.len - 0.3, 0.55, 0.12, C.fascia, 0);
     longBand(t, F, 0, F.len, 13.85, 15.1, 0.06, C.white);
@@ -204,7 +207,7 @@ export function buildPrinsHendrikkade96107(_w: number, _d: number, b: BuildingTo
   const w98: Win[] = [
     ...cells(b98, 1.23, [pair(3.85, 5.85), pair(6.6, 8.6), pair(9.23, 11.08)], SASH(2, 3)),
     at(3.02, 1.3, [11.77, 13.4], SASH(2, 2), {gable: true}),
-    at(0.6, 0.75, [0.1, 2.9], DOOR(2.3)), at(3.5, 4.3, [0.6, 2.9], SHOP(3)),
+    at(0.6, 0.75, [0.1, 2.9], DOOR(2.3)), bay(1.35, 5.65, 2.9),
   ];
   const f98 = front('w02-25', L98, [[3.46, C.white], [99, C.h98]], w98, (t, F) => {
     gableWall(t, F.f, o98, 0.35, C.h98, 0.05, [{s: 3.02, w: 1.3, y: [11.77, 13.4]}]);
@@ -285,7 +288,7 @@ export function buildPrinsHendrikkade96107(_w: number, _d: number, b: BuildingTo
   // ---- 102: five storeys under the deep cornice on four consoles -------------------------------------------------------------
   const f102 = front('w01-102', L102, [[4.6, C.white], [99, C.h102]], [
     ...cells([1.05, 2.57, 4.1], 1.12, [pair(5.5, 7.63), pair(8.44, 10.44), pair(11.25, 13.25), pair(14.13, 16.06)], SASH(2, 3), 0.25),
-    at(0.95, 0.75, [0.1, 3.3], DOOR(2.6)), at(1.85, 0.85, [0.1, 3.3], DOOR(2.6)), at(3.6, 2.1, [0.6, 3.8], SHOP(2, [2.5])),
+    at(0.95, 0.75, [0.1, 3.3], DOOR(2.6)), at(1.85, 0.85, [0.1, 3.3], DOOR(2.6)), bay(2.55, 4.65, 3.8),
   ], (t, F) => {
     cornice(t, F, 4.6, 4.75, 0.15, 0.25, C.white);
     longBand(t, F, 0, F.len, 16.6, 18.0, 0.06, C.white);
@@ -296,7 +299,7 @@ export function buildPrinsHendrikkade96107(_w: number, _d: number, b: BuildingTo
   // ---- 103: C. de Geus' 1938 front under the old cornice -------------------------------------------------------------------
   const f103 = front('w10-102', L103, [[3.1, C.white], [99, C.h103]], [
     ...cells([0.82, 2.15, 3.5], 0.9, [pair(3.4, 5.4), pair(6.4, 8.4), pair(9.44, 11.4), pair(12.16, 13.4)], SASH(2, 3)),
-    at(1.4, 2.4, [0.5, 2.8], SHOP(2)), at(3.4, 0.9, [0.1, 2.8], DOOR()),
+    bay(0.2, 2.6, 2.8), at(3.4, 0.9, [0.1, 2.8], DOOR()),
   ], (t, F) => {
     longBand(t, F, 0, F.len, 13.7, 14.6, 0.06, C.white);
     for (const s of [0.2, 1.5, 2.85, 4.17]) slab(t, F.f, s, 13.75, 0.22, 0.8, 0.3, C.white, 0);

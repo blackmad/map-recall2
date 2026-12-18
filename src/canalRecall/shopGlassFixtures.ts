@@ -52,7 +52,7 @@ export const cornerStreets = Float32Array.from([-30, -7, 30, -7, 12, -30, 12, 40
 
 type G = Record<string, unknown>;
 const FLAGS = ['__canalRecallShopCellRooms', '__canalRecallShop3dInteriors', '__canalRecallShopCornerWrap', '__canalRecallCellCutPanes', '__canalRecallCellRoomCells', '__canalRecallCellPaneGoods', '__canalRecallRoomGlass', '__canalRecallRoomClip', '__canalRecallPaneFill', '__canalRecallCurvedFronts',
-  '__canalRecallFrontFit', '__canalRecallPaneGlass', '__canalRecallFrontTone', '__canalRecallRoomFade', '__canalRecallChainFrontOnce', '__canalRecallSpecFit', '__canalRecallChainUnits', '__canalRecallHotelPlain', '__canalRecallCornerMeet'];
+  '__canalRecallFrontFit', '__canalRecallPaneGlass', '__canalRecallFrontTone', '__canalRecallRoomFade', '__canalRecallChainFrontOnce', '__canalRecallSpecFit', '__canalRecallChainUnits', '__canalRecallHotelPlain', '__canalRecallCornerMeet', '__canalRecallChainFronts'];
 /** Build with globals set for the call (unset ones keep their defaults); every lane flag listed is restored after. */
 export function withFlags<T>(flags: Record<string, boolean>, run: () => T): T {
   const g = globalThis as G, before = new Map(FLAGS.map(k => [k, g[k]] as const));

@@ -116,7 +116,11 @@ test('regression 3ae2d40e: De Clercqstraat 2-22 chunk, shop pands dressed on the
     return live ? {template: live.template} : null;
   }, {}, facings);
   const manoto = entry.pands.findIndex((p: {address: string}) => p.address === 'De Clercqstraat 18');
-  assert.ok(plan.runs.some(r => r.pand === manoto), 'Manoto (De Clercqstraat 18) has a room');
+  // Since the retail-slot migration (2026-12-17) Manoto's shop is an open retail bay (the live retail layer draws it, and
+  // the kit dress skips slot pands): the face's retail-bays sidecar holds it instead of a kit room.
+  const bays = JSON.parse(fs.readFileSync('scripts/block-face/faces/clercq-236681/retail-bays.json', 'utf8')) as {bays: {pandId: string}[]};
+  const manotoId = String(entry.pands[manoto].buildingId).replace(/^NL\.IMBAG\.Pand\./, '');
+  assert.ok(plan.runs.some(r => r.pand === manoto) || bays.bays.some(b => b.pandId === manotoId), 'Manoto (De Clercqstraat 18) has a room or an open retail bay');
   for (const r of plan.runs) {
     assert.ok(r.heightM <= KIT_DRESS.groundM && r.heightM > 2.2, `pand ${r.pand}: a ground-storey shop run, not a rear window (${r.heightM} m)`);
     for (const v of r.vertices) assert.ok(glass.positions[v * 3 + 1] < 5, 'no first-floor glass');

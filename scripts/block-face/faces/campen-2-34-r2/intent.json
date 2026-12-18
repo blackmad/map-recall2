@@ -53,13 +53,8 @@
    "type": {
     "type": "pijp-1875-shop-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#5c5a50",
-      "fascia": true,
-      "name": "De Aanzet",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#5c5a50",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -97,12 +92,8 @@
    "type": {
     "type": "pijp-1876-hood-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#848078",
-      "fascia": true,
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#848078",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

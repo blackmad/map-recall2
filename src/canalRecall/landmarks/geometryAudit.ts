@@ -942,7 +942,11 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
   // Parts are connected pieces of opening material only: a pane shares its outline vertices with the hole in its stone ring (the
   // Krijtberg's lancets, every extruded tracery window), so welded whole-model parts would fold the glass into the ring and judge nothing.
   const host: number[] = [], openTris: number[] = [];
-  for (let t = 0; t < nTri; t++) if (!isInterior[s.triMaterial[t]]) (isOpeningMat[s.triMaterial[t]] ? openTris : host).push(t);
+  // An open retail bay's lining (material `retailBay`, buildingRecipe/retailSlot.ts) is the inside of a void the live shop fills:
+  // its 4 m jambs and back are not walls, and as host planes they judged an oriel's side lights 0.6 m beside a jamb (Vijzelstraat
+  // 83-103) and split the front's clusters. Absent = every triangle as before.
+  const bayLining = s.materials.map(m => m.retailBay === true);
+  for (let t = 0; t < nTri; t++) { if (bayLining[s.triMaterial[t]] || isInterior[s.triMaterial[t]]) continue; (isOpeningMat[s.triMaterial[t]] ? openTris : host).push(t); }
   const openingParts: {tris: number[]; min: V3; max: V3}[] = [];
   if (openTris.length) {
     const sub = asTriSoup(s, openTris), subPart = partsOf({positions: sub.positions, indices: sub.indices, triMaterial: openTris.map(t => s.triMaterial[t]), materials: s.materials}, th.weld);

@@ -367,6 +367,14 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
           const { retailFitScene } = await import('../retailFit/nodeAdapter.ts');
           const fit = retailFitScene(spec.id, glb, M, (lng, lat) => { const w = worldOfLngLat(gf, lng, lat); return [w[0], w[1]]; });
           if (fit) { fitScene = fit.scene; N.retailFit = (N.retailFit ?? 0) + fit.triangles; N.retailFitPlaced = (N.retailFitPlaced ?? 0) + fit.placed.length; }
+          // Aperture mode stand-in (lane retail-bays-d, env RETAIL_APERTURE_PROXY=1 only): nodeAdapter.ts apertureProxyScene.
+          else if (process.env.RETAIL_APERTURE_PROXY === '1' && !isChunk) {
+            const { apertureProxyScene } = await import('../retailFit/nodeAdapter.ts');
+            const ap = JSON.parse(fs.readFileSync(path.join(opts.root, 'public/canal-drive/retail-apertures.json'), 'utf8')).models?.[spec.id];
+            const table = ap ? JSON.parse(fs.readFileSync(path.join(opts.root, 'public/data/extracts/amsterdam/shop-templates.json'), 'utf8')) : null;
+            const px = apertureProxyScene(spec as never, ap, table, M, (lng, lat) => { const w = worldOfLngLat(gf, lng, lat); return [w[0], w[1]]; });
+            if (px) { fitScene = px.scene; N.retailFit = (N.retailFit ?? 0) + px.triangles; N.retailFitPlaced = (N.retailFitPlaced ?? 0) + px.placed.length; log(`aperture proxy ${spec.id}: ${px.placed.map(p => p.tenant).join(', ')}`); }
+          }
         }
       }
       if (isChunk && fitScene) glb = { ...glb, materials: [...glb.materials, ...fitScene.materials], primitives: [...glb.primitives, ...fitScene.primitives.map(p => ({ ...p, material: p.material + glb.materials.length }))] };

@@ -53,6 +53,10 @@ export type Front = {
    * carrying part keeps its own height and colour (Kema Vlees under a plain flat block).
    */
   storefront?: boolean;
+  /** Storefront mode, `?specRooms` (specRooms.ts): the shop windows left open for a room, [x0, x1, z0, z1] in the wall frame. */
+  roomGlass?: [number, number, number, number][];
+  /** With roomGlass: the spec's own glass colour (`spec.glass`), kept on the open panes (specRooms.ts SPEC_GLASS_TINT). */
+  roomGlassHex?: string;
   /** Storefront mode only: repaint the carrier building in this colour (cream stucco, painted brick) and keep its generic storeys. */
   carrierHex?: string;
   /** Thickness of the slab in front of the footprint wall, metres. */

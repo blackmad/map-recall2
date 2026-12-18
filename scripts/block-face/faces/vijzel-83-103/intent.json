@@ -47,12 +47,8 @@
       "bands": "storey",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242218",
-       "fascia": true,
-       "fasciaColour": "#242218",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#242218"
       }
      }
     ],
@@ -116,12 +112,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#22221a",
-       "fascia": true,
-       "fasciaColour": "#22221a",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#22221a"
       }
      }
     ],
@@ -186,17 +178,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#181414",
-       "fascia": true,
-       "fasciaColour": "#181414",
-       "sign": {
-        "text": "GIFTSHOP",
-        "textColour": "#d83828",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#181414"
       }
      }
     ],
@@ -253,17 +236,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#181c1a",
-       "fascia": true,
-       "fasciaColour": "#181c1a",
-       "sign": {
-        "text": "PRIWET",
-        "textColour": "#f2efe8",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#181c1a"
       }
      }
     ],
@@ -321,12 +295,8 @@
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#404238",
-       "fascia": true,
-       "fasciaColour": "#404238",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#404238"
       }
      }
     ],
@@ -384,12 +354,8 @@
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8cc",
-       "fascia": true,
-       "fasciaColour": "#dcd8cc",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#dcd8cc"
       }
      }
     ],
@@ -442,17 +408,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd6c8",
-       "fascia": true,
-       "fasciaColour": "#dcd6c8",
-       "sign": {
-        "text": "WAKE N BAKE",
-        "textColour": "#262420",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#dcd6c8"
       }
      }
     ],
@@ -514,12 +471,8 @@
       "dormers": 1,
       "dormerStyle": "arched",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2b291e",
-       "fascia": true,
-       "fasciaColour": "#2b291e",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#2b291e"
       }
      }
     ],
@@ -575,12 +528,8 @@
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#424a46",
-       "fascia": true,
-       "fasciaColour": "#424a46",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#424a46"
       }
      }
     ],
@@ -636,12 +585,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e485a",
-       "fascia": true,
-       "fasciaColour": "#d4d4cc",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#2e485a"
       }
      }
     ],
@@ -700,12 +645,8 @@
       "dormers": 1,
       "dormerStyle": "plain",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e2620",
-       "fascia": true,
-       "fasciaColour": "#7a2c24",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#2e2620"
       }
      }
     ],
@@ -759,15 +700,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd6c4",
-       "fascia": false,
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#c4baa0"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#dcd6c4"
       }
      }
     ],
@@ -827,12 +761,8 @@
        "stone": "#d8d2c4"
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dedad0",
-       "fascia": true,
-       "fasciaColour": "#dedad0",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#dedad0"
       }
      },
      {
@@ -856,12 +786,8 @@
        "stone": "#c8b8a4"
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#5c241c",
-       "fascia": true,
-       "fasciaColour": "#5c241c",
-       "displayWindows": 1,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#5c241c"
       }
      },
      {
@@ -886,12 +812,8 @@
        "stone": "#d4cec0"
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd6c8",
-       "fascia": true,
-       "fasciaColour": "#dcd6c8",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#dcd6c8"
       }
      },
      {
@@ -910,17 +832,8 @@
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#243632",
-       "fascia": true,
-       "fasciaColour": "#243632",
-       "sign": {
-        "text": "VLAAMSCH BROODHUIS",
-        "textColour": "#d8c89c",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#243632"
       }
      }
     ],

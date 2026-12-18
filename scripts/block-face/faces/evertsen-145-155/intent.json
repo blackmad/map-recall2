@@ -383,12 +383,8 @@
        0.81,
        0.74
       ],
-      "shopfront": {
-       "colour": "#a7a896",
-       "fascia": false,
-       "entrance": "none",
-       "stallriser": "low",
-       "displayWindows": 2,
+      "retailSlot": {
+       "paint": "#a7a896",
        "residentialDoor": {
         "side": "right",
         "colour": "black"

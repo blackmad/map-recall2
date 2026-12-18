@@ -1013,3 +1013,15 @@ test('within-walls: a trim dormer 8 cm over a wall top that is not on a cell bou
   // its foot inside the wall: still judged
   assert.equal(openingsWithinWalls(frame(15.2)).failing.length, 1);
 });
+
+test('within-walls: an open retail bay lining (material retailBay) never hosts an opening (Vijzelstraat 83-103 oriel side lights)', () => {
+  // A bay's jamb lining: 4 m deep, 3 m tall, facing +x; a side light 0.5 m beside it, rising past its top.
+  const jamb = {min: [0, 0, 4] as V3, max: [0.02, 3, 8] as V3, mat: 'brick'}, light = {min: [0.5, 2, 7.4] as V3, max: [0.6, 3.6, 8] as V3, mat: 'glass'};
+  const plain = openingsWithinWalls(boxes(jamb, light));
+  assert.equal(plain.judged, 1, 'a plain wall plane hosts it');
+  assert.equal(plain.failing.length, 1);
+  const lined = boxes(jamb, light);
+  const r = openingsWithinWalls({...lined, materials: lined.materials.map(m => m.name === 'brick' ? {...m, retailBay: true as const} : m)});
+  assert.equal(r.judged, 0, 'nothing but the lining is in reach: no host');
+  assert.deepEqual(r.failing, []);
+});

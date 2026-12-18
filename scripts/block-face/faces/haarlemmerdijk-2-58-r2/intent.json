@@ -29,13 +29,8 @@
    "type": {
     "type": "haarlemmer-shop-cornice-frieze",
     "ground": {
-     "shopfront": {
-      "colour": "#e3dccb",
-      "fascia": true,
-      "name": "Pho Viet",
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#e3dccb",
       "evidence": "auto-place: osm-only (bijeenkomstfunctie, amenity=restaurant); fascia colour measured on the strip 2022-12-15 span 4574-4743; reviewer pin: Haarlemmerdijk 6 (restaurant): cream shopfront with white pilasters, the door on the right (strip-sheet review (docs/reports/haarlemmer-strip-verdict-20261110.md) and the 1 m grid at 1.8x brightness)"
      }
     },
@@ -75,13 +70,8 @@
    "type": {
     "type": "haarlemmer-shop-gable",
     "ground": {
-     "shopfront": {
-      "colour": "#e3dccb",
-      "fascia": true,
-      "name": "Vishandel 't Centrum",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#e3dccb",
       "evidence": "auto-place: osm-only (winkelfunctie, shop=seafood); fascia colour measured on the strip 2022-12-15 span 4743-4916; reviewer pin: Haarlemmerdijk 4 (fish shop): cream shopfront with a central door (strip-sheet review (docs/reports/haarlemmer-strip-verdict-20261110.md) and the 1 m grid at 1.8x brightness)"
      }
     },

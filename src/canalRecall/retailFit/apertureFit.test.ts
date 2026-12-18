@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { APERTURE_INSET_M, apertureOutline2D, buildApertureGeometry, chooseApertureSign } from './apertureFit.js';
+import { APERTURE_INSET_M, apertureOutline2D, buildApertureGeometry, chooseApertureSign, tenantRuns } from './apertureFit.js';
 import {
   APERTURE_FIT_LIMITS,
   attachRetailFit,
@@ -164,4 +164,39 @@ test('Storefronts 2.0: bespoke GLBs are default-OFF unless opted in or tagged is
     0,
   );
   installRetailApertures({ models: {} });
+});
+
+test('Landmark safeguard (plan 2026-12-17): exact tenant or nothing; no nearest-shop fill across pands', () => {
+  const table: ApertureShopTemplateTable = { source: 't', templates: ['cafe'], buildings: { 'NL.IMBAG.Pand.0363100012000001': [0, 2, 0] } };
+  const near = baseOp('flat', { id: 'n', base: [3, 0.15, 0], widthM: 3 });
+  // The cafe's point is 1 m from the opening, but the opening carries no pand of its own: the glass stays as built.
+  assert.deepEqual(matchLiveTenants([near], ['NL.IMBAG.Pand.0363100012000001'], (x, z) => [x, z], table), []);
+  // The opening of another pand (index 1) does not take pand 0's cafe either.
+  assert.deepEqual(matchLiveTenants([{ ...near, pand: 1 }], ['NL.IMBAG.Pand.0363100012000001', 'NL.IMBAG.Pand.0363100012000002'], (x, z) => [x, z], table), []);
+  // Its own pand's opening does.
+  assert.equal(matchLiveTenants([{ ...near, pand: 0 }], ['NL.IMBAG.Pand.0363100012000001'], (x, z) => [x, z], table)[0]?.template, 'cafe');
+});
+
+test('Kinkerstraat 89 AH (David 2026-12-17): one shop over four panes is one open room, no side walls between panes', () => {
+  // Four 3.4 m panes, 0.2 m piers, then one pane of another shop and one of the same shop 5 m further on.
+  const op = (x: number, id: string) => baseOp('flat', { id, base: [x, 0.15, 0], widthM: 3.4, sillM: 0.15, springM: 3.05, crownM: 3.05 });
+  const items = [op(0, 'a'), op(3.6, 'b'), op(7.2, 'c'), op(10.8, 'd'), op(14.4, 'x'), op(22, 'e')].map(o => ({ op: o, key: o.id === 'x' ? 'other' : 'ah' }));
+  const runs = tenantRuns(items, it => it.key);
+  for (const id of ['a', 'b', 'c', 'd']) assert.equal(runs.get(items.find(i => i.op.id === id)!)?.widthM.toFixed(2), '14.20', id);
+  assert.equal(runs.get(items[1])!.offsetM.toFixed(2), '3.60');
+  assert.equal(runs.has(items[4]), false, 'a lone pane of another shop');
+  assert.equal(runs.has(items[5]), false, 'a pane 4 m past the run starts its own');
+  // The interior's u is continuous across the run (pane b covers 3.6/14.2 .. 7.0/14.2), and its aspect drops the side walls.
+  const g = buildApertureGeometry([{ op: items[1].op, template: 'ah', run: runs.get(items[1])! }], 251);
+  const us = Array.from(g.uvs).filter((_, i) => i % 2 === 0);
+  assert.ok(Math.abs(Math.min(...us) - 3.6 / 14.2) < 1e-3 && Math.abs(Math.max(...us) - 7.0 / 14.2) < 1e-3, `u ${Math.min(...us)}..${Math.max(...us)}`);
+  const lone = buildApertureGeometry([{ op: items[1].op, template: 'ah' }], 251);
+  assert.notDeepEqual(Array.from(g.accents.slice(0, 4)), Array.from(lone.accents.slice(0, 4)), 'run aspect, not the pane\'s');
+});
+
+test('a chain shop in a model\'s glass draws its own board in the top of each pane', () => {
+  const o = baseOp('flat', { widthM: 3.4, sillM: 0.15, springM: 3.05, crownM: 3.05 });
+  const g = buildApertureGeometry([{ op: o, template: 'ah', chainBand: { hex: '#3e434a', heightM: 0.55 } }], 251);
+  const plain = buildApertureGeometry([{ op: o, template: 'ah' }], 251);
+  assert.equal(g.triangles, plain.triangles + 2, 'one band quad');
 });

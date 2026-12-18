@@ -40,19 +40,8 @@
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1f3a6d",
-       "fascia": true,
-       "fasciaColour": "#1f3a6d",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#1f3a6d"
-       },
-       "sign": {
-        "text": "FLO'S APPETIZING",
-        "textColour": "#f2efe8",
-        "mount": "awning"
-       }
+      "retailSlot": {
+       "paint": "#1f3a6d"
       }
      }
     ],
@@ -108,14 +97,8 @@
       "dormerStyle": "plain",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#7a2b24",
-       "fascia": true,
-       "fasciaColour": "#7a2b24",
-       "sign": {
-        "text": "ALDISCO",
-        "textColour": "#f2efe8"
-       }
+      "retailSlot": {
+       "paint": "#7a2b24"
       }
      }
     ],
@@ -171,14 +154,8 @@
       "dormerStyle": "plain",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#d8cdb2",
-       "fascia": true,
-       "fasciaColour": "#d8cdb2",
-       "sign": {
-        "text": "BEST DONER",
-        "textColour": "#2b251c"
-       }
+      "retailSlot": {
+       "paint": "#d8cdb2"
       }
      }
     ],
@@ -235,14 +212,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1c3d2c",
-       "fascia": true,
-       "fasciaColour": "#1c3d2c",
-       "sign": {
-        "text": "SUSHITO",
-        "textColour": "#d9e4d8"
-       }
+      "retailSlot": {
+       "paint": "#1c3d2c"
       }
      }
     ],
@@ -299,14 +270,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e4e0d6",
-       "fascia": true,
-       "fasciaColour": "#e4e0d6",
-       "sign": {
-        "text": "LOENATIX",
-        "textColour": "#262420"
-       }
+      "retailSlot": {
+       "paint": "#e4e0d6"
       }
      }
     ],
@@ -365,14 +330,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#4d4b34",
-       "fascia": true,
-       "fasciaColour": "#4d4b34",
-       "sign": {
-        "text": "TONY HAIRSTYLING",
-        "textColour": "#f2efe8"
-       }
+      "retailSlot": {
+       "paint": "#4d4b34"
       }
      }
     ],
@@ -431,14 +390,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e2ded2",
-       "fascia": true,
-       "fasciaColour": "#e2ded2",
-       "sign": {
-        "text": "WARUNG CELEBES",
-        "textColour": "#262420"
-       }
+      "retailSlot": {
+       "paint": "#e2ded2"
       }
      }
     ],
@@ -492,19 +445,8 @@
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e6dec8",
-       "fascia": true,
-       "fasciaColour": "#e6dec8",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#e6dec8"
-       },
-       "sign": {
-        "text": "SPAGHETTERIA",
-        "textColour": "#2a241c",
-        "mount": "awning"
-       }
+      "retailSlot": {
+       "paint": "#e6dec8"
       }
      }
     ],
