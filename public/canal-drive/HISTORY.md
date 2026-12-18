@@ -6,6 +6,15 @@
   pale blue over the top, the middle pair pointing down) above FOOD CENTER AMSTERDAM. Drawn as plain flat triangles placed by
   eye in `food-center-gate-builder.ts` (`TRIANGLES`), palette names green/red/copper in the spec and material-slot tags.
 
+## Soundgarden: the corner house (2026-12-18)
+
+- David's photos showed the bar on the corner house, Marnixstraat 166 (pand 0363100012168432): BAG files the bar's
+  verblijfsobject (164-H/166-H) under pand ...436 only, so PR 415 modelled the plain house next door. The model now covers
+  both panden; the corner carries the green SOUND GARDEN blade sign (still there in panorama recording_2025-07-03_08-35-58_00362,
+  which faces the south wall; the old front-facing panorama could not see it), the whitewashed muralled ground floor, the
+  porthole, Budels and Weihenstephan signs (plain panels) and the blank anchored south wall. The brown door and the
+  Weihenstephan sign are gone today; drawn from the photos.
+
 ## Far rows round 2: sharp rows (2026-12-17)
 
 - David on the round-1 picture: "why is it quite so blurry ... it's not that far away". Round 1 read every far-rows tap

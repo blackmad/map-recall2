@@ -1,5 +1,5 @@
 {
-  "toolchain": "f64ba5ac9a777976007b3e9a86b00c408d3df46bd2cfa82c46d40930f8feef5f",
+  "toolchain": "9e8347af039235ddaee2725f5ed34f2bbb056a3800cf58ab8ce4ea25275e3aff",
   "models": {
     "abn-amro-hoofdkantoor": "9ac73db76e62c820ad4b5125a3cfabd7e9c991238511fea3c03a15f2aba26733",
     "academie-theater-dans": "9c48b1fd5d8850ff1ca3734a23b2f79f7dde4a28c3823db58c6f9816d2e5109e",
@@ -772,7 +772,7 @@
     "snackbar-constantijn": "c2ec96290d9c953bec5e0cbba43eeb7346c8248a45612726803e78813a46ffd6",
     "social-history": "92abbd956f5efbc9a9c526229a33ba2b1668f84c4cfec5e1e2d902af537da515",
     "sofitel-the-grand-1926": "1e03b9a8dc1fe91100fa1e9c0c30838a7d2e0e284aa7df53c221d228aa0ad314",
-    "soundgarden": "f6cadc73c82a962606c4db5fee8d800bab49d1a5659632abee5cca5cdb1bee80",
+    "soundgarden": "bbeed3c1a3ea89b1f742cfce17fc98b1e9f8fe6d6234b5fc7c7a05d187e89f50",
     "spaarbank-singel-548": "e1ad2282ffdd7fb6b5dc0e0c151fcdf50ea1fa7a064a3b44807f79c5a9e3918f",
     "spanjemonument": "e6211869fccfa8690850fbae82650e97b0c7408f6a89c9e9061d2337bc7b25cd",
     "sphinx-hotel": "84f544fafd1e78619bb06a5571f64903993bf2e7f41c410a39a14f3da6f6d2aa",
