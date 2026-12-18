@@ -1,0 +1,21 @@
+{
+ "schema": "retail-bays-sidecar-v1",
+ "model": "berlage-nachtegaalstraat",
+ "bays": [
+  {
+   "pandId": "0363100012149431",
+   "a": [
+    4.9144604,
+    52.38499962
+   ],
+   "b": [
+    4.91445662,
+    52.38498259
+   ],
+   "y0": 0.5,
+   "y1": 2.7,
+   "depthM": 4,
+   "paint": "#6b564e"
+  }
+ ]
+}

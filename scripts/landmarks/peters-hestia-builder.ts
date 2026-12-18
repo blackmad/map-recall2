@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import * as T from 'three';
 import {put, slab} from './nearbar-kit';
 import {face, flushFaces, opening, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {longBand, type Win, type Zone} from './hand-block-kit';
+import {longBand, retailBay, type Win, type Zone} from './hand-block-kit';
 import {cantedBayOn} from './canted-bay-kit';
 import {build, runTop, type Row, type Style} from './harmoniehof-flats-builder';
 import {type Run, type Shell} from './harmoniehof-builder';
@@ -49,6 +49,7 @@ const near = (e: Run, x: number, z: number, tol = 1.5) => Math.hypot((e.a[0] + e
  * portiek with open stairs, D door, L tall stair light, Q attic squares from..to on a pitch, A attic window, B glazed band
  * from..to (lights `pane` wide), Y a two-storey canted bay over a portiek canopy (at s, `w` at the wall), Z a recessed portiek
  * bay from..to, `d` deep, its left corner canted `c` at 45 degrees and glazed (Z:from:to:c:d; it draws its own door and stair light).
+ * SB and XB: S's and X's span as an open retail bay (live retail, 2D sweep 2026-12-18; S keeps its transom grid).
  */
 type Layout = {x: number; z: number; off?: number; teeth?: boolean; rows: Row[]; ground: Row; band?: Row; attic?: Row; els: string;
   /** The glazed band cantilevers this far out of the wall as a box with canted ends (absent: the band is drawn in the wall). */
@@ -59,7 +60,7 @@ const LAYOUTS: Layout[] = [
   {x: 40.2, z: -21.9, rows: [[4.68, 6.58], [7.65, 9.54]], ground: [0.35, 2.6], band: [10.5, 12.35], attic: [14.6, 15.15],
     els: 'W:1.0:1.7 W:5.37 W:9.37 W:13.3 W:17.2 W:21.0 W:24.9 W:28.8 W:32.7 W:36.6 W:40.5 W:44.4 W:48.3 W:52.5 W:56.6 W:60.5 '
       + 'S:9.2:3.8 G:12.8:1.8 S:17.7:2.0 S:20.9:3.8 S:24.9:3.8 G:28.45:1.9 P:30.85:1.2 G:33.1:1.8 S:35.95:2.7 D:37.65:0.7 D:39.05:0.7 S:41.05:2.9 G:43.95:1.9 '
-      + 'P:46.05:1.1 G:48.15:1.7 G:51.65:2.5 D:54.25:0.9 S:58.0:3.6 S:62.0:3.6 S:3.5:4.6 '
+      + 'P:46.05:1.1 G:48.15:1.7 G:51.65:2.5 D:54.25:0.9 SB:58.0:3.6 SB:62.0:3.6 S:3.5:4.6 '
       + 'B:2.6:62.2 Q:6.8:58.0 A:15.2 A:17.3 A:29.9 A:32.0 A:44.6 A:46.7 C:15.1 C:22.9 C:30.8 C:38.6 C:46.5'},
   /** peters-amstelveenseweg run 5, the Amstelveenseweg south of the jog (w04-79, recording_2025-07-30_05-50-45_00141, 50 px/m,
    * south end at the left; run 5 from crop 5.0 m): three-light windows on three storeys over a black glazed shop front. */
@@ -67,7 +68,7 @@ const LAYOUTS: Layout[] = [
   /** peters-amstelveenseweg run 1, the Laan der Hesperiden corner (w06-168, recording_2025-07-30_05-50-45_00147, 50 px/m, west end
    * at the left): two window columns on three storeys and a tall stair light over black-glazed ground windows, the one-storey
    * black glass pavilion on the corner. */
-  {x: 32.8, z: 32.0, rows: [[4.6, 6.6], [7.7, 9.6], [10.8, 12.8]], ground: [0.7, 2.6], els: 'W:3.25:1.7 W:6.35:1.9 X:3.25:1.8 X:6.35:1.9 L:1.0:1.0 D:9.55:0.9 X:13.95:7.8:3.9'},
+  {x: 32.8, z: 32.0, rows: [[4.6, 6.6], [7.7, 9.6], [10.8, 12.8]], ground: [0.7, 2.6], els: 'W:3.25:1.7 W:6.35:1.9 X:3.25:1.8 X:6.35:1.9 L:1.0:1.0 D:9.55:0.9 XB:13.95:7.8:3.9'},
   /** peters-amstelveenseweg run 7, the Eosstraat's lower east block over the café (w02-348, recording_2025-07-30_05-50-45_00118,
    * 44.1 px/m, east end at the left). */
   {x: 25.65, z: -51.45, rows: [[4.4, 5.9], [7.0, 8.7], [9.7, 11.4]], ground: [0.4, 2.9],
@@ -114,6 +115,10 @@ function layoutWins(L: Layout) {
     }
     if (k === 'W') for (const y of L.rows) wins.push({s, w: Number.isNaN(w) ? 1.9 : w, y, o: CASE(y[1] - y[0])});
     else if (k === 'G') wins.push({s, w, y: [Math.max(L.ground[0], 0.9), L.ground[1]], o: CASE(L.ground[1] - Math.max(L.ground[0], 0.9), w > 2.2 ? 3 : 2)});
+    else if (k === 'SB') {
+      wins.push(retailBay(s, w, [L.ground[0], L.ground[1]]));
+      wins.push({s, w, y: [L.ground[1] + 0.12, L.ground[1] + 0.55], o: WIN({frame: 'frame', cols: Math.max(2, Math.round(w / 0.35)), depth: 0.12})});
+    } else if (k === 'XB') wins.push(retailBay(s, w, [L.ground[0], d ? Number(d) : L.ground[1]]));
     else if (k === 'S') {
       wins.push({s, w, y: [L.ground[0], L.ground[1]], o: WIN({frame: 'frame', cols: Math.max(1, Math.round(w / 1.3)), depth: 0.2})});
       wins.push({s, w, y: [L.ground[1] + 0.12, L.ground[1] + 0.55], o: WIN({frame: 'frame', cols: Math.max(2, Math.round(w / 0.35)), depth: 0.12})});

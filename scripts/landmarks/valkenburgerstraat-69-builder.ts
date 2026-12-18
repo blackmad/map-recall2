@@ -3,6 +3,7 @@ import {addShell, type Surface} from './worship-shell';
 import {ledgeStrip, roofHeightAt, slab, type Frame} from './nearbar-kit';
 import {balcony, band, face, flushFaces, opening, resetFaces, strut, sub, type Col, type Face, type FR, type OpenOpts} from './modern-front-kit';
 import source from './valkenburgerstraat-69-footprints.json';
+import {faceRetailBay} from './hand-block-kit';
 import {runGrid} from '../../src/canalRecall/landmarks/planeRuns';
 
 /**
@@ -33,7 +34,8 @@ const BRICK: Col = 'brick', MAROON: Col = 'red', GREY: Col = 'greyBrick', MAUVE:
 const BROWN: Col = 'ochre', LEDGE: Col = 'concrete', DARK: Col = 'dark', BLOCKS: Col = 'copper', METAL: Col = 'bronze', NEFRAME: Col = 'blue';
 
 type P2 = [number, number];
-type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts};
+/** `bay`: an open retail bay (live retail, 2D sweep 2026-12-18): hand-block-kit `faceRetailBay` cuts it and registers it. */
+type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts; bay?: true};
 type Seg = {s: [number, number]; bands: [number, Col][]; wins: Win[]};
 /** A string course along the front: centre s, width w, bottom y, height h, depth d. Drawn per rebuilt wall piece in that
  *  piece's own plane (frontWall), not on the front's averaged plane: the crop line and the 3DBAG strips differ by ~0.6 deg, so a
@@ -59,7 +61,7 @@ const NW: Front = {
     {s: [15.0, 17.6], bands: [[99, MAROON]], wins: [...rows(16.5, 1.6, NW_ROWS)]},
     {s: [17.6, 30.0], bands: [[99, MAUVE]], wins: [
       door(19.4, 1.0, DARK, 2.5), ...rows(19.4, 1.0, NW_ROWS),
-      shop(24.05, 5.7), {s: 24.05, w: 5.7, y: [3.6, 5.3], o: {cols: 4}}, ...rows(24.35, 3.6, [[7.2, 8.6], [9.9, 11.25], [12.6, 14.0]], {cols: 3}),
+      {...shop(24.05, 5.7), bay: true}, {s: 24.05, w: 5.7, y: [3.6, 5.3], o: {cols: 4}}, // Roche Bobois: an open retail bay ...rows(24.35, 3.6, [[7.2, 8.6], [9.9, 11.25], [12.6, 14.0]], {cols: 3}),
       {s: 24.05, w: 5.7, y: [15.4, 16.5], o: {cols: 4}},
       door(28.75, 1.1, DARK, 2.6), {s: 28.75, w: 1.15, y: [3.6, 17.0], o: {bars: [2.75, 5.5, 8.25, 11.0]}},
     ]},
@@ -228,6 +230,7 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win)
   if (win.y[0] < F.y0 - 1e-6 || win.y[1] > F.y1 + 1e-6 || t - w / 2 < 0.05 || t + w / 2 > F.len - 0.05) return;
   // the first opening listed wins where two measured ones would touch (a door under a shopfront, a ribbon over a row)
   if (F.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1)) return;
+  if (win.bay) { faceRetailBay(b, F, t - w / 2, t + w / 2, win.y); return; }
   opening(b, F, t, win.y[0], w, win.y[1] - win.y[0], {depth: 0.18, frame: 'frame', sill: false, ...win.o});
 }
 

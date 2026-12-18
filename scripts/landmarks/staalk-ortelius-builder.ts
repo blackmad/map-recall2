@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, slab, type Frame} from './nearbar-kit';
 import {addPolys, flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {boxBand, buildHandBlock, type Front, type P2, type Win} from './hand-block-kit';
+import {boxBand, buildHandBlock, retailBay, type Front, type P2, type Win} from './hand-block-kit';
 import type {Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
@@ -204,7 +204,8 @@ function moduleTrim(b: BuildingTools, m: Module, top: number, roofLight: boolean
  *  - east row head: the 15.8 m corner tower with a wide window a storey, the 13.2 m head of 284/301 and 299 with single
  *    windows on a 1.9 m pitch over shop windows; Orteliusstraat 284: a door pair and a stair column, the shop on the corner.
  */
-type SpecialWin = {c: number; w: number; y: [number, number]; o?: OpenOpts};
+/** `bay`: an open retail bay at the opening (live retail, 2D sweep 2026-12-18): the live shop fills it (hand-block-kit `retailBay`). */
+type SpecialWin = {c: number; w: number; y: [number, number]; o?: OpenOpts; bay?: true};
 type Special = {tag: string; line: 'o' | 's'; at: number; span: [number, number]; n: 'E' | '-E' | 'N';
   wins: SpecialWin[]; bands?: {span: [number, number]; bands: [number, Col][]}[]; extra?: (b: BuildingTools, f: Frame, t: (c: number) => number) => void};
 const ROWS_JVG: [number, number][] = [[4.21, 5.81], [7.27, 8.88], [10.36, 11.96]];
@@ -215,7 +216,7 @@ const SPECIAL: Partial<Record<Part, Special[]>> = {
   'west-noord': [
     // the corner step (4 m, 0.5 m proud of the head): a column of two-light windows over the cafe's glass
     {tag: 'jvg-corner', line: 's', at: 124.83, span: [-9.5, -13.47], n: 'N',
-      wins: [...ROWS_JVG.map(y => ({c: -11.5, w: 1.25, y, o: two()})), {c: -11.5, w: 3.0, y: [0.15, 2.6], o: shopGlass({cols: 3})}],
+      wins: [...ROWS_JVG.map(y => ({c: -11.5, w: 1.25, y, o: two()})), {c: -11.5, w: 3.0, y: [0.15, 2.6], bay: true}],
       extra: (b, f, t) => slab(b, f, t(-11.5), 2.65, 3.9, 0.5, 0.3, C.white, 0)},
     // the head itself: the 21.7 m crop runs from the step (o -13.5) to the west end
     {tag: 'jvg-west', line: 's', at: 124.3, span: [-13.5, -35.45], n: 'N',
@@ -224,11 +225,11 @@ const SPECIAL: Partial<Record<Part, Special[]>> = {
           .filter(y => !(y[0] < 6 && t > 15 && t < 19)).map(y => ({c: -13.5 - t, w: t === 6.75 ? 1.36 : 1.25, y, o: two()}))),
         ...[11.0, 17.55].map(t => ({c: -13.5 - t, w: 0.6, y: [14.6, 15.3] as [number, number], o: WIN({cols: 1})})),
         // the ground storey: the cafe, shop windows in the black tiled base, the doors, the shop under the canopy
-        {c: -13.5 - 1.45, w: 2.6, y: [0.15, 2.6], o: shopGlass({cols: 3})},
+        {c: -13.5 - 1.45, w: 2.6, y: [0.15, 2.6], bay: true}, // the cafe (Anadolu): open retail bays here and round the corner
         ...[3.95, 5.5, 8.5, 10.85].map(t => ({c: -13.5 - t, w: 1.4, y: [1.0, 2.45] as [number, number], o: two()})),
         {c: -13.5 - 13.4, w: 2.0, y: [0.1, 2.5], o: blackDoor(2)},
         {c: -13.5 - 15.35, w: 0.9, y: [0.1, 2.5], o: blackDoor()},
-        {c: -13.5 - 18.8, w: 5.0, y: [0.45, 2.55], o: shopGlass()},
+        {c: -13.5 - 18.8, w: 5.0, y: [0.45, 2.55], bay: true}, // Sumakh Roses: an open retail bay
       ],
       bands: [{span: [-13.5 - 2.5, -13.5 - 21.7], bands: [[2.62, C.dark], [99, C.brick]]}],
       extra: (b, f, t) => {
@@ -247,7 +248,7 @@ const SPECIAL: Partial<Record<Part, Special[]>> = {
     {tag: 'o287-upper', line: 'o', at: -9.7, span: [115.6, 123.7], n: 'E',
       wins: [...BAY_ROWS.map(y => ({c: 117.25, w: 2.3, y, o: WIN({cols: 4, bars: [1.5]})})), ...STAIR_ROWS.map(y => ({c: 119.0, w: 1.0, y, o: WIN({cols: 2, bars: [1.2]})}))]},
     {tag: 'o287-cafe', line: 'o', at: -7.35, span: [117.05, 123.68], n: 'E',
-      wins: [118.25, 120.35, 122.45].map(c => ({c, w: 1.95, y: [0.15, 2.5] as [number, number], o: shopGlass()})),
+      wins: [118.25, 120.35, 122.45].map(c => ({c, w: 1.95, y: [0.15, 2.5] as [number, number], bay: true as const})),
       bands: [{span: [117.05, 123.68], bands: [[99, C.white]]}]},
   ],
   'oost-noord': [
@@ -278,7 +279,7 @@ function specialFront(sp: Special): Front {
   const n: P2 = sp.n === 'E' ? E : sp.n === '-E' ? [-E[0], -E[1]] : u, tg = tanOf(n);
   const [p, q] = [pt(sp.span[0]), pt(sp.span[1])], [a, b] = dot(p, tg) < dot(q, tg) ? [p, q] : [q, p], L = Math.hypot(b[0] - a[0], b[1] - a[1]);
   const t = (c: number) => dot(sub2(pt(c), a), tg);
-  const wins: Win[] = sp.wins.map(w => ({s: t(w.c), w: w.w, y: w.y, o: w.o}));
+  const wins: Win[] = sp.wins.map(w => w.bay ? retailBay(t(w.c), w.w, w.y) : {s: t(w.c), w: w.w, y: w.y, o: w.o});
   const cuts = [0, L, ...(sp.bands ?? []).flatMap(x => x.span.map(t))].map(v => Math.max(0, Math.min(L, v))).sort((x, y) => x - y);
   const segs = cuts.slice(0, -1).map((c0, i) => [c0, cuts[i + 1]] as [number, number]).filter(([c0, c1]) => c1 - c0 > 0.01).map(([c0, c1]) => {
     const band = sp.bands?.find(x => { const [x0, x1] = x.span.map(t).sort((m, k) => m - k); return (c0 + c1) / 2 > x0 && (c0 + c1) / 2 < x1; });

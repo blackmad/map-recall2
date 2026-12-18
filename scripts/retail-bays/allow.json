@@ -882,6 +882,138 @@
       "kind": "shop-row",
       "why": "2D sweep: Maasstraat 27-31's three shop fronts and the Churchill-laan corner shop are open bays; the third Maasstraat bay is 0.75 m deep (the tower's side wall beside it)",
       "approved": "2026-12-17"
+    },
+    "oudezijds-achterburgwal-74-82": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: the Rectorswoning's (#78) two wide ground doors are Love Boutique's open bays; #76 (Casa Rosso's red-lit entrance) and #74's red-light doors stay as drawn",
+      "approved": "2026-12-17"
+    },
+    "oudezijds-achterburgwal-133-149": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Love Stories' shop window (#145) is an open bay; the Red Light record shop's windows stand 1.2 m up (raised sill) and stay glazed",
+      "approved": "2026-12-17"
+    },
+    "nieuwen-amstel-churchill-oost": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Echopraktijk's shop window (b01, SB token) is an open bay; Dianto's windows stand 1.24 m up and stay glazed",
+      "approved": "2026-12-17"
+    },
+    "nieuwen-amstel-churchill-west": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Schoonenberg's two and Purple By's shop windows (w01, SB) are open bays; the gate and doors kept",
+      "approved": "2026-12-17"
+    },
+    "nieuwen-amstel-waalstraat": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: the Waalstraat 40 corner shop window (Verloskundigen, SB) is an open bay; Blek has only doors on this front",
+      "approved": "2026-12-17"
+    },
+    "peters-amstelveenseweg": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Carbon's two shop windows (SB, transom grid kept) and Mr Sam's black glass corner pavilion (XB) are open bays",
+      "approved": "2026-12-17"
+    },
+    "oudezijds-voorburgwal-92-160": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: the Bulldog Mack coffeeshop's window (H4, 0.8 m sill) is an open bay; the bar's window (0.9 m) stays glazed",
+      "approved": "2026-12-17"
+    },
+    "herengracht-411-435": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Johannes' two restaurant windows under the awning are open bays",
+      "approved": "2026-12-17"
+    },
+    "nieuwe-spiegelstraat-2-18": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Nieuwe Spiegelstraat 2's two shop windows are open bays under their transom lights; the Gosschalk bank's stone portal (Pasta e Basta) is architecture and stays",
+      "approved": "2026-12-17"
+    },
+    "korte-prinsengracht-97-101": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: KP 97's greengrocer window is an open bay under its transom lights",
+      "approved": "2026-12-17"
+    },
+    "herengracht-464-474": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: the shop opening in 466's red brick back part (Nieuwe Spiegelstraat) is an open bay under its transom light",
+      "approved": "2026-12-17"
+    },
+    "rapenburgerstraat-220": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Olijfje's shop window (the one nearest its OSM point on the one-pand block) is an open bay; the block's other shop windows have no live tenant of their own and stay glazed",
+      "approved": "2026-12-17"
+    },
+    "rapenburgerstraat-4": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Swapfiets' shop window (nearest its point on the one-pand block) is an open bay",
+      "approved": "2026-12-17"
+    },
+    "panamalaan-10": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Tandartsenpunt's two ground bays (nearest its point on the one-pand slab) are open bays under their transom lights",
+      "approved": "2026-12-17"
+    },
+    "staalk-orteliusstraat-west-noord": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: the corner cafe's (Anadolu) glass on both fronts and Sumakh Roses' shop window under the canopy are open bays",
+      "approved": "2026-12-17"
+    },
+    "berlage-nachtegaalstraat": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: the tobacco shop's window (n02, SB) is an open bay",
+      "approved": "2026-12-17"
+    },
+    "epen-havikslaan": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Ambulia's shop window at the Eksterstraat corner (SB) is an open bay",
+      "approved": "2026-12-17"
+    },
+    "singel-162-182": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Singel 180's shop (Caffe Il, transom kept) and 182's shop window under the blue awning are open bays",
+      "approved": "2026-12-17"
+    },
+    "kloveniersburgwal-39-45": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: K39's corner shop windows on both fronts (Headshop) and NH 2A's bar window (San Diego) are open bays between the pilasters",
+      "approved": "2026-12-17"
+    },
+    "westerdok-4": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Stadscafe Ten's three windows under the black awning (w06) are open bays",
+      "approved": "2026-12-17"
+    },
+    "stadhouderskade-105-114": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: the Albert Heijn's shop glass either side of its entrance passage is open bays; the rest of the shop base has no live tenant of its own",
+      "approved": "2026-12-17"
+    },
+    "valkenburgerstraat-69": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "2D sweep j: Roche Bobois' shop window (nearest its point on the one-pand block, faceRetailBay) is an open bay",
+      "approved": "2026-12-17"
     }
   }
 }

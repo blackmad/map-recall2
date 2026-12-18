@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {disc, poly, ringSlab, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import source from './herengracht-464-474-footprints.json';
 import {stoop} from './canal-front-kit';
@@ -347,7 +347,9 @@ export function buildHerengracht464474(_w: number, _d: number, b: BuildingTools)
         s: [13.79, 18.37],
         bands: [[99, C.rear]],
         wins: [
-          {s: 15.9, w: 2.6, y: [0.05, 3.35], o: {depth: 0.3, edge: 0.08, bar: 0.06, frame: C.dark, cols: 2, bars: [2.5], back: C.dark}},
+          // the shop opening: an open retail bay under its transom light (live retail, 2D sweep 2026-12-18)
+          retailBay(15.9, 2.6, [0.05, 2.45]),
+          {s: 15.9, w: 2.6, y: [2.55, 3.35], o: {depth: 0.3, edge: 0.08, bar: 0.06, frame: C.dark, cols: 2, back: C.dark}},
           ...cells([14.85, 16.4], 0.95, [[5.6, 7.35], [8.65, 10.3]], white2(2, 2)),
           {s: 15.6, w: 1.3, y: [12.1, 13.7], o: white2(2, 2), head: {spring: 13.05, segmental: true}},
         ],
