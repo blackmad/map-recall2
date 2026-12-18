@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## The rider keeps his own level under a bridge (2026-12-18)
+
+- David, riding the Westerdokskade path under the viaducts: "it magically elevates me onto the road above".
+- Cause: `GroundSurface.lifted` chose the riding height afresh each frame: the highest deck over the point, less a deck
+  the rider headed across within 60 degrees of square. Turning under the Haarlemmer Houttuinen bridge put him 4.4 m up
+  on it in one step, and the road guard (nearest way in plan) then took him along that road.
+- `ownGround/riderLevel.ts`: a deck is under his wheels or over his head from where he meets it, by the height he comes
+  in at, until he is clear of it. The road network leaves out ways more than 1.5 m off his level (a bridge way is
+  measured on its deck, any other on the ground), except the one he is on.
+- `npm run check:rider-level`: scripted rides there, up the Houttuinen ramp and both ways over the Wielingenstraat bridge, car
+  and bike. `--old` (`?riderLevel=0`) must still show the fault. Driving harness 115 of 120 arrive.
+- The Wielingenstraat report (b1da7fb7) is not reproduced: both rides stay level with or without this.
+
 ## The ground under `?levels=1`: one surface on top, smooth shading, less paving on banks (2026-12-18)
 
 - Grey through green: green fills and paving drape the same relief on their own triangulations, so they cross.

@@ -78,7 +78,7 @@ async function openCarRoute(page: Page): Promise<void> {
   // (follow the street), whose update overrides heading and never reverses, so on the iPhone project 11 of 12
   // drives ran the full 200 simulated seconds and the 120 never finished inside any timeout (nightly 2026-10-14 …
   // 11-12; measured 2026-11-12).
-  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 60_000, controlMode: 'relative' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 60_000, controlMode: 'relative', query: process.env.HARNESS_QUERY ?? '' });
 }
 
 // Installed in the page so drives run at simulation speed rather than in real

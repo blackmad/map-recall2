@@ -1087,6 +1087,13 @@ export class OwnWorldView implements WorldViewOracles {
   private readonly baseBudgetHz = baseBudgetHzFlag();
   private baseSliceMs(): number { return baseRefreshBudgetMs(this._detailGovernor?.cadence.periodMs ?? null, this.baseBudgetHz); }
 
+  /** Is a way on the rider's level at a world point (ownGround/riderLevel.ts)? True while the ground is not up. */
+  wayOnRiderLevel(x: number, y: number, bridge: boolean, loader: LoaderFrame): boolean {
+    const g = this.riderSurface();
+    return !g?.wayOnRiderLevel || !loader || g.wayOnRiderLevel(worldToLngLat(x, y, loader), bridge);
+  }
+  setRiderOnBridge(on: boolean | undefined): void { if (this._ownGround) this._ownGround.riderOnBridge = on; }
+
   private riderSurface(): any { return this._ownGround && this._ownGround.ready ? this._ownGround : null; }
   /** Reveal prime (revealSurface.ts, #267): `?revealLight=0` or `window.__canalRecallRevealLight = false` turns it off. */
   private readonly revealSurface = new RevealSurface(revealLightEnabled(W().__canalRecallRevealLight ?? new URLSearchParams(W().location?.search ?? '').get('revealLight')));

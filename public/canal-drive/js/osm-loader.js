@@ -168,6 +168,7 @@ class OSMLoader {
             name: feature.name,
             [travelMode === 'car' ? 'highway' : 'waterway']: highway,
           };
+          if (travelMode === 'car' && feature.bridge) tags.bridge = 'yes';
           // Real-world bike ban on a playable pedestrian corridor (Kalverstraat).
           if (travelMode === 'car' && feature.bicycleRestricted) {
             tags.bicycleRestricted = 'yes';

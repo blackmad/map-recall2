@@ -598,7 +598,36 @@ export class GroundSurface {
     return !(s <= c.lo[k] + HOLE_CARRY_PAD_M || s >= c.hi[k] - HOLE_CARRY_PAD_M);
   }
 
-  private lifted(x: number, y: number, skipUnder: boolean, heading?: Vec2): number {
+  /** Riding-surface z less the decks over the rider's head (riderLevel.ts); `along`: the covered passage he rides in. */
+  heightOnLevel = (x: number, y: number, over: ReadonlySet<DeckSurface>, along: Vec2 | null): number => this.lifted(x, y, false, along ?? undefined, over);
+
+  /** The decks lifting the surface at a point: each with its riding top there before the side blend, and whether `dir` heads across it over a street (the old heading rule). */
+  decksOver(x: number, y: number, dir: Vec2): { deck: DeckSurface; top: number; crossed: boolean }[] {
+    const out: { deck: DeckSurface; top: number; crossed: boolean }[] = [], list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
+    if (!list) return out;
+    for (const deck of list) {
+      const p = deck.profile, [x0, y0, x1, y1] = p.bbox, pad = deckPad(p);
+      if (x < x0 - pad || x > x1 + pad || y < y0 - pad || y > y1 + pad) continue;
+      const at = GroundSurface.locate(deck, x, y);
+      if (at.d === Infinity) continue;
+      const g = this.ground(x, y), e = GroundSurface.easeWeight(at.s, deck.span, deck.ease), top = e >= 1 ? at.z : g + e * (GroundSurface.deckZ(p, deck.ends, at.s) - g);
+      if (1 - smoothstep((at.d - at.halfWidth) / (p.banks ? blendAt(p, at.s, top - g) : DECK_BLEND_M)) <= 0) continue;
+      out.push({ deck, top, crossed: GroundSurface.inUnderStreets(deck, at.s, x, y) && Math.abs(this.alongDeck(p, at.s, dir)) < 0.5 });
+    }
+    return out;
+  }
+  /** Does the deck stand over a street at the point (a hole range, less its own carried road)? */
+  streetUnder(deck: DeckSurface, x: number, y: number): boolean { return GroundSurface.inUnderStreets(deck, GroundSurface.locate(deck, x, y).s, x, y); }
+  /** The cosine between `dir` and the deck's axis at station `s`. */
+  private alongDeck(p: DeckProfile, s: number, dir: Vec2): number {
+    const n = p.s.length;
+    let lo = 0, hi = n - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (p.s[mid] < s) lo = mid + 1; else hi = mid; }
+    const a = Math.max(0, lo - 1), b = Math.min(n - 1, lo + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1;
+    return dir[0] * (dx / l) + dir[1] * (dy / l);
+  }
+
+  private lifted(x: number, y: number, skipUnder: boolean, heading?: Vec2, over?: ReadonlySet<DeckSurface>): number {
     const g = this.ground(x, y);
     const list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     // In a tunnel cut's strip the floor, unless a deck crosses over it (a street bridged over a ramp keeps its deck).
@@ -614,8 +643,9 @@ export class GroundSurface {
       if (x < x0 - pad || x > x1 + pad || y < y0 - pad || y > y1 + pad) continue;
       const at = GroundSurface.locate(deck, x, y);
       if (at.d === Infinity) continue;
+      if (over?.has(deck)) continue;
       if (skipUnder && GroundSurface.inUnderStreets(deck, at.s, x, y)) continue;
-      if (!skipUnder && heading && GroundSurface.inUnderStreets(deck, at.s, x, y)) {
+      if (!skipUnder && !over && heading && GroundSurface.inUnderStreets(deck, at.s, x, y)) {
         const n = p.s.length;
         let lo = 0, hi = n - 1;
         while (lo < hi) { const mid = (lo + hi) >> 1; if (p.s[mid] < at.s) lo = mid + 1; else hi = mid; }

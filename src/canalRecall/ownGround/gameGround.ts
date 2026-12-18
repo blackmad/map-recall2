@@ -34,6 +34,7 @@
 // supplies the camera; `GroundHost` is the thin adapter the page implements
 // (repaint, hiding the basemap's own ground). THREE is injected.
 
+import { RiderLevel, sameLevel } from './riderLevel.js';
 import { groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
 import { railLightTone } from './railLight.js';
 import { clampToDrawLimit, currentDrawLimit } from '../engine/drawLimit';
@@ -1896,6 +1897,18 @@ export class OwnGround {
 
   // CanalElevation-compatible surface for vector-map.js's rider code.
 
+  /** The rider's own level (riderLevel.ts): which decks are over his head. `?riderLevel=0`: the old heading rule. */
+  private readonly riderLevel: RiderLevel | null = /[?&]riderLevel=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '') ? null : new RiderLevel();
+  /** Whether the way under the rider is tagged a bridge; the game sets it from the road network. */
+  riderOnBridge: boolean | undefined;
+  /** Is a way on the rider's level at a point? A bridge way is measured on its deck, any other on the ground under it. */
+  wayOnRiderLevel(lngLat: LngLat, bridge: boolean): boolean {
+    if (!this.ready || !this.riderLevel) return true;
+    const [x, y] = toLocal(lngLat[0], lngLat[1]), z = this.riderLevel.zNear(x, y);
+    if (z === null || !this.store.hasRelief(x, y)) return true;
+    return sameLevel(bridge ? this.store.surface.height(x, y) : this.store.surface.streetHeight(x, y), z);
+  }
+
   /** Height and pitch for a vehicle with rear/front contacts, facing the game's `angle` (east = 0, clockwise-negative north). */
   riderPose(lngLat: LngLat, angle: number, contacts?: [number, number]): { heightM: number; pitch: number } {
     if (!this.ready) return { heightM: 0, pitch: 0 };
@@ -1904,7 +1917,10 @@ export class OwnGround {
     const wheelbase = contacts ? Math.abs(contacts[1] - contacts[0]) : 1.2;
     const mid = contacts ? (contacts[0] + contacts[1]) / 2 : 0;
     const surface = this.store.surface;
-    let height: HeightFn = (px, py) => surface.heightForHeading(px, py, dir);
+    const h2 = (wheelbase || 1.2) / 2, cx = x + dir[0] * mid, cy = y + dir[1] * mid;
+    let height: HeightFn = this.riderLevel
+      ? this.riderLevel.heightFn(surface, cx, cy, dir, [[cx + dir[0] * h2, cy + dir[1] * h2], [cx - dir[0] * h2, cy - dir[1] * h2]], this.riderOnBridge)
+      : (px, py) => surface.heightForHeading(px, py, dir);
     // Ground v2 G2b: off every deck, cut and pier the rider stands on the drawn baked surface (its pose index); the
     // surface's own height where no index covers the point (water, a cell not baked or not resident at LOD 0).
     if (this.v2Poses.size) {
@@ -1918,7 +1934,8 @@ export class OwnGround {
         return z === z ? z : own(px, py);
       };
     }
-    const pose = surfaceRiderPose(height, x + dir[0] * mid, y + dir[1] * mid, dir, wheelbase || 1.2);
+    const pose = surfaceRiderPose(height, cx, cy, dir, wheelbase || 1.2);
+    this.riderLevel?.settle(cx, cy, pose.z);
     return { heightM: pose.z, pitch: pose.pitch };
   }
 

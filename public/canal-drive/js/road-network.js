@@ -39,6 +39,9 @@ const connectFerries = (graph, segments) => (window.CanalRecallFerry
   ? window.CanalRecallFerry.connectFerryGraph(graph, segments)
   : graph);
 
+// How far outside a way's edge the rider may be for its level to matter: past it the way cannot take him, px.
+const LEVEL_REACH_PX = 24;
+
 class RoadNetwork {
   // `scheduling` ({ cancelled, budgetMs }, read on every slice) lets the briefing's city-world build run in short
   // slices and lengthen them once a ride waits on it (game-route.js _prepareCityWorld).
@@ -275,15 +278,15 @@ class RoadNetwork {
     const scratch = preferName ? null : this._roadScratch;
     const best = scratch
       // The pick is copied: the scratch is overwritten by the next query, and this result is cached and handed out.
-      ? SURFACE.copyContact(SURFACE.pickRoadContact(scratch.contacts, preferredAngle, SURFACE.nearbyContacts(this.roadIndex, x, y, 2, scratch)))
+      ? SURFACE.copyContact(SURFACE.pickRoadContact(scratch.contacts, preferredAngle, this._onLevel(scratch.contacts, x, y, SURFACE.nearbyContacts(this.roadIndex, x, y, 2, scratch))))
       : preferName
         ? SURFACE.pickRoadContactPreferName(
-          SURFACE.contactsAt(SURFACE.roadsNear(this.roadIndex, x, y, 2), x, y),
+          this._levelContacts(x, y, 2),
           (segIdx) => (this.segments[segIdx] && this.segments[segIdx].name) || '',
           this._preferredCorridorName,
           preferredAngle,
         )
-        : SURFACE.pickRoadContact(SURFACE.contactsAt(SURFACE.roadsNear(this.roadIndex, x, y, 2), x, y), preferredAngle);
+        : SURFACE.pickRoadContact(this._levelContacts(x, y, 2), preferredAngle);
 
     this._frameCache.set(cacheKey, best);
     return best;
@@ -293,7 +296,7 @@ class RoadNetwork {
    *  the same 5x5 ring as getNearestRoad, so the cross street at a junction
    *  is among them. */
   getRoadContacts(x, y) {
-    const contacts = SURFACE.contactsAt(SURFACE.roadsNear(this.roadIndex, x, y, 2), x, y);
+    const contacts = this._levelContacts(x, y, 2);
     // Named, so a gentle split between two ways of one street is not a fork.
     for (const contact of contacts) contact.name = (this.segments[contact.segIdx] && this.segments[contact.segIdx].name) || '';
     return contacts;
@@ -320,11 +323,37 @@ class RoadNetwork {
     return best;
   }
 
+  /** The ways on the rider's own level (ownGround/riderLevel.ts). `levelTest(x, y, bridge)`, set by the game, says
+   *  whether a way at a point is; only ways near enough to take him are asked, and the way he is on always stays. The
+   *  kept contacts come first in `contacts`; returns how many (all when none is left, so there is always a road). */
+  _onLevel(contacts, x, y, count = contacts.length) {
+    const test = this.levelTest;
+    if (!test) return count;
+    let kept = 0;
+    for (let i = 0; i < count; i++) {
+      const c = contacts[i];
+      if (c.segIdx !== this.riddenSeg && c.dist < c.width + LEVEL_REACH_PX) {
+        const key = `l:${c.segIdx}:${Math.round(c.x / 5)},${Math.round(c.y / 5)}`;
+        let ok = this._frameCache.get(key);
+        if (ok === undefined) { ok = test(c.x, c.y, !!this.segments[c.segIdx].bridge); this._frameCache.set(key, ok); }
+        if (!ok) continue;
+      }
+      if (kept !== i) { contacts[i] = contacts[kept]; contacts[kept] = c; }
+      kept++;
+    }
+    return kept || count;
+  }
+  _levelContacts(x, y, ring) {
+    const contacts = SURFACE.contactsAt(SURFACE.roadsNear(this.roadIndex, x, y, ring), x, y);
+    contacts.length = this._onLevel(contacts, x, y);
+    return contacts;
+  }
+
   // Contacts within `ring` cells, picked for the guard. A scratch pick is copied: the result is cached and handed out.
   _guardPick(x, y, preferredAngle, ring) {
     const scratch = this._roadScratch;
-    if (!scratch) return SURFACE.pickGuardContact(SURFACE.contactsAt(SURFACE.roadsNear(this.roadIndex, x, y, ring), x, y), preferredAngle, { x, y });
-    const count = SURFACE.nearbyContacts(this.roadIndex, x, y, ring, scratch);
+    if (!scratch) return SURFACE.pickGuardContact(this._levelContacts(x, y, ring), preferredAngle, { x, y });
+    const count = this._onLevel(scratch.contacts, x, y, SURFACE.nearbyContacts(this.roadIndex, x, y, ring, scratch));
     return SURFACE.copyContact(SURFACE.pickGuardContact(scratch.contacts, preferredAngle, { x, y }, count));
   }
 
