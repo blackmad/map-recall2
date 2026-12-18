@@ -112,6 +112,11 @@ export function tagsForOvertureCategory(cat: string, name = ''): Record<string, 
   if (OV[c]) { const [k, v, x] = OV[c]; return t(k, v, x); }
   // Any other restaurant kind (ethiopian_restaurant, syrian_restaurant ...) is a restaurant.
   if (/_restaurant$/.test(c)) return t('amenity', 'restaurant');
+  // Street-level offices (a law firm, an agency, an administratiekantoor): the office front.
+  if (/(attorney|law_firm|legal_service|lawyer|accountant|financial_|insurance|mortgage|marketing|advertising|agency$|consult|architect|business_office|services_and_business|professional_service|temp_agency|employment|real_estate|translating|information_technology|software)/.test(c)) return t('office', 'company');
+  if (/(organic_grocery|grocery|supermarket|food_store)/.test(c)) return t('shop', 'convenience');
+  if (/(coffee_roastery|tea_room)/.test(c)) return t('amenity', 'cafe');
+  if (/(newspaper|magazine)/.test(c)) return t('shop', 'newsagent');
   if (/_store$|_shop$/.test(c)) return t('shop', 'yes');
   return null;
 }

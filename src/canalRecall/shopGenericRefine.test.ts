@@ -21,7 +21,8 @@ test('Overture categories route through the one rule table', () => {
   assert.equal(tpl('jewelry_store'), 'jeweller');
   assert.equal(tpl('real_estate_agent'), 'estateAgent');
   assert.equal(tpl('ethiopian_restaurant'), 'eatery');
-  assert.equal(tagsForOvertureCategory('information_technology_company'), null);
+  assert.equal(tagsForOvertureCategory('bridge'), null);
+  assert.equal(tpl('attorney_or_law_firm'), 'office');
 });
 
 import { glassNameFor, GLASS_NAME_RATE } from './glassName.ts';
