@@ -140,15 +140,18 @@ test('renderer: no record leaves the template front byte-identical', () => {
   // the golden is taken with them off too.
   // frontCoplanar (default on since 12-12, shopProps/flags.ts, feedback dbe03a9d) moves the later of each coplanar pair
   // 4 mm out on brownBar, bike, greengrocer, florist and hairdresser; pinned by the dbe03a9d test below, so off here.
-  const g = globalThis as { __canalRecallShop3dInteriors?: boolean; __canalRecallSignFlush?: boolean; __canalRecallNoEmptyBoard?: boolean; __canalRecallPropGround?: boolean; __canalRecallFrontCoplanar?: boolean };
-  g.__canalRecallShop3dInteriors = false; g.__canalRecallSignFlush = false; g.__canalRecallNoEmptyBoard = false; g.__canalRecallPropGround = false; g.__canalRecallFrontCoplanar = false;
+  // Chain fronts (retailChainFront.ts, `?chainFronts=0`, 2026-12-17) redraw chain templates such as ah from photos;
+  // pinned by retailChainFront.test.ts, so off here.
+  const g = globalThis as { __canalRecallChainFronts?: boolean; __canalRecallShop3dInteriors?: boolean; __canalRecallSignFlush?: boolean; __canalRecallNoEmptyBoard?: boolean; __canalRecallPropGround?: boolean; __canalRecallFrontCoplanar?: boolean };
+  g.__canalRecallChainFronts = false; g.__canalRecallShop3dInteriors = false; g.__canalRecallSignFlush = false; g.__canalRecallNoEmptyBoard = false; g.__canalRecallPropGround = false; g.__canalRecallFrontCoplanar = false;
   try {
+    // florist re-taken 2026-12-18: the bike-through-glass fix (shopProps recipes-3/layout, live-retail lane) on top of main's re-take.
     // Re-taken 2026-12-17 after the 2026-12-14 storefront overhaul (2b1e46584 and its lanes) moved every template; on main
     // since then, CI red until this re-take. WRITE_GOLDEN=1 rewrites the fixture.
     const take = (t: string) => hash(retailFrontTris({ template: t as never, seed: 's' + t, word: 'Shop Name' }, E, 0, 6, 0, 3.4));
     if (process.env.WRITE_GOLDEN === '1') fs.writeFileSync(new URL('./fixtures/template-golden.json', import.meta.url), `${JSON.stringify(Object.fromEntries(Object.keys(golden).map(t => [t, take(t)])), null, 2)}\n`);
     else for (const [t, h] of Object.entries(golden)) assert.equal(take(t), h, t);
-  } finally { delete g.__canalRecallShop3dInteriors; delete g.__canalRecallSignFlush; delete g.__canalRecallNoEmptyBoard; delete g.__canalRecallPropGround; delete g.__canalRecallFrontCoplanar; }
+  } finally { delete g.__canalRecallChainFronts; delete g.__canalRecallShop3dInteriors; delete g.__canalRecallSignFlush; delete g.__canalRecallNoEmptyBoard; delete g.__canalRecallPropGround; delete g.__canalRecallFrontCoplanar; }
 });
 
 // Named regression dbe03a9d (David 12-11, Kinkerstraat by INDIANAWEG, "texture fighting"): with frontCoplanar on (the
