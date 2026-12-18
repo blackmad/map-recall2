@@ -404,3 +404,35 @@ So the runtime keeps the G2a zone. The G2c zone is opt-in with `?groundV2=1&grou
 **Byte-identical with the flag off.** 36 priority cells (`-1_-1` … `0_-2`) were built with `buildCell` and hashed raw and through `compactCell`. The 72 hashes from base `7a84233134` (`artifacts/base-code/`) and from this branch are equal. `tunnels.ts cutRelief`'s new `pad` defaults to 0, and `?groundV2Zone` only reaches the worker with `?groundV2=1`.
 
 **Commands.** `ground-v2-zone.ts` (the zone per cell, G2a against G2c), `audit-ground-v2.ts --cross` (LOD 0 beside LOD 1, below), and `GROUND_V2_DIR=<staging>` for the dev server (`server.ts`). That last one serves a staged bake as the extract's `ground-v2/`, so frames need no copy in `public/`. The frames spec takes `GROUND_V2_G2C=1` (adds the three G2c places) and `GROUND_V2_ONLY=a,b`.
+
+Pose index, LOD 0, p50 / p95 (`bench-ground-v2.ts`, 49 cells): 2.70 / 3.29 MB on the base, 2.75 / 3.35 MB on G2c. GPU (tiled) 3.54 / 4.35 against 3.66 / 4.43 MB.
+
+## LOD 1 (2026-12-18, the same lane): cracks closed, float not within budget
+
+**Cracks.** LOD 1's arc simplification (Douglas–Peucker, 0.5 m) moved the water's outline, and the land beside it opened over the water's edge. Over the 49 cells that was 2,182 m², in every cell. Open water's outline (a piece of a hole group) now stays exact: its vertices are fixed in the simplification (`groundPartition.ts`). A second LOD 1 bug went with G2c: with caps and no step strips, every vertex took the bare relief while the refinement measured against the capped one. That bug was the 4.9 m float p99.9.
+
+| LOD 1, 49 cells | Base | Now |
+|---|---|---|
+| Total / p50 / p95 / max per cell | 13.5 / 0.287 / 0.364 / 0.432 MB | 13.7 / 0.290 / 0.366 / 0.438 MB |
+| Crack | 2,182 m², every cell | 1.25 m² in 2 cells (`1_-1`, `1_0`, on their west seam) |
+| Shore within 5 cm of the water | 1,774 m² | 880 m² |
+| Float p99 (median / max of cells) | 167 / 369 mm | 164 / 186 mm |
+| Float p99.9 (median / max) | 255 / 4,876 mm | 246 / 484 mm |
+| Float over 5 cm | 7.04 km² | 6.94 km² |
+| Seams | 0 of 79 pairs differ | 2 of 79 pairs differ at 6 of 18,176 vertices (the caps' 1-unit seam segments, as at LOD 0: LOD 1 now has its cap walls) |
+| At the ten places: crack / float over 5 cm | 7.25 m² / 0.136 km² | 0 / 0.125 km² |
+| Pose index p50 / p95 | 0.99 / 1.23 MB | 0.99 / 1.23 MB |
+
+**Float.** A float p99 under 5 cm takes a relief tolerance of about 5 cm, and the bytes go past the approved 0.36 MB p95. The curve on `0_0` and the largest cell `1_-2` (variants in `artifacts/ground-v2/variants/l1*`, refinement rounds 4):
+
+| Tolerance | `0_0` bytes, float p99 | `1_-2` bytes, float p99 |
+|---|---|---|
+| 0.25 m (today) | 0.244 MB, 179 mm | 0.366 MB, 154 mm |
+| 0.12 m | 0.308 MB, 98 mm | 0.426 MB, 93 mm |
+| 0.08 m | 0.366 MB, 71 mm | 0.484 MB, 67 mm |
+| 0.05 m | 0.468 MB, 48 mm | 0.590 MB, 46 mm |
+| 0.05 m, 1 m simplification | 0.475 MB | 0.594 MB |
+
+The relief's own detail is the cost. At 0.05 m, `0_0` takes 23 k Steiner points and 21 k refinement points against 8 k and 0.8 k at 0.25 m; the partition's own vertices hardly change. Simplifying the arcs harder does not help. LOD 1 options are unchanged, and the worker still uses LOD 0 files only. Wiring LOD 1 waits on David: either raise the LOD 1 budget to about 0.6 MB p95, or accept a float p99 of about 15 cm at 1 km.
+
+**LOD 0 beside LOD 1** (`audit-ground-v2.ts --cross`: each of the 79 pairs both ways, sampled every 16 u16 units along the side). The two sides share no vertices: LOD 1's seam grid is 8 m, it has no kerb band stops or step levels, and its tolerance is 0.25 m. 31 % of the samples differ by over 2 cm in both the base and G2c (169,608 of 545,928 now), with a maximum of 1.88 m (6.10 m in the base). No sample has surface on one side only. This matters only once LOD 1 files are drawn.

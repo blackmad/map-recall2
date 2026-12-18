@@ -501,7 +501,11 @@ export function bakeSurface(input: SurfaceBakeInput, opt: SurfaceBakeOptions): B
   if (opt.simplifyM > 0) {
     const adj = new Map<number, number[]>();
     for (const [a, b] of E) { (adj.get(a) ?? adj.set(a, []).get(a)!).push(b); (adj.get(b) ?? adj.set(b, []).get(b)!).push(a); }
-    const fixed = (i: number) => (adj.get(i)?.length ?? 0) !== 2 || onSide(i) !== 0;
+    // A hole's (open water's) outline stays exact: simplified, its shore moves up to simplifyM and the land beside it
+    // opens a crack over the water's edge (LOD 1 audit 2026-12-18: 2,182 m² over the 49 priority cells).
+    const shore = new Set<number>();
+    for (const { group, ring } of pieceRings) if (input.groups[group].layer === null) for (const i of ring) shore.add(i);
+    const fixed = (i: number) => (adj.get(i)?.length ?? 0) !== 2 || onSide(i) !== 0 || shore.has(i);
     const done = new Set<number>(); const out: [number, number][] = [];
     const ekey = (a: number, b: number) => (a < b ? a * 4194304 + b : b * 4194304 + a);
     const tolU = opt.simplifyM * uPerM;

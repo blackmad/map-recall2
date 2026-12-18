@@ -159,3 +159,16 @@ test('LOD 1 with a floor cap: the capped triangles stand at the cap (their own c
   assert.ok(inside > 0);
   assert.ok(b.stats.stepTriangles > 0, 'the abutment wall');
 });
+
+test('LOD 1: open water keeps its exact outline (the simplification moved the shore and cracked the land beside it)', () => {
+  // A pond across the west side whose south shore zigzags 0.2 m (under simplifyM): every shore vertex stays a vertex
+  // (before, 20 of them were simplified away).
+  const shore: Vec2[] = [];
+  for (let x = 20; x <= 60; x += 2) shore.push([x, 30 + (x % 4 === 0 ? 0 : 0.2)]);
+  const pond: PartitionFeature = { group: 0, id: 'pond', rings: [[[-10, 30], ...shore, [60, 50], [-10, 50]]] };
+  const b = bakeSurface({ key: '0_0', rect: A, groups, features: [pond], restGroup: 4, height, levelZ: [0.03] }, LOD1_OPTIONS);
+  const at = new Set([...b.u.keys()].map(i => `${Math.round((b.u[i] / GRID_Q) * 100 * 100)},${Math.round((b.v[i] / GRID_Q) * 100 * 100)}`));
+  for (const [x, y] of shore) assert.ok(at.has(`${Math.round(x * 100)},${Math.round(y * 100)}`), `shore vertex ${x},${y}`);
+  assert.ok(Math.abs(b.stats.closureM2) < 0.01);
+  assert.equal(b.stats.simplifiedAway, 0);
+});
