@@ -5,6 +5,7 @@
 //   node --import tsx scripts/ground-sheet/sheet.ts --set=decks --after='dryWayDecks=registered' [--out=artifacts/viaducts/blind]
 //   … --set=places   (the pinned places, scripts/ground-sheet/places.ts)        … --set=levels (the level model's places)        … --set=v2 (the baked ground v2 cells' places)
 //   --after-url=http://127.0.0.1:4400     the after from another checkout's dev server (with --after flags or none)
+//   --before=<flags>                      the before's flags (default none: the default drawing)
 //   --base=http://127.0.0.1:5298          this checkout's dev server (the before; the after too unless --after-url)
 //   --only=id,id  --since=<old runtime.json>  (decks: only records new or changed since that file)  --everywhere (not only the A10 ring)
 //   --serve=/data/extracts/amsterdam/ground-v2/=<dir>   serve staged files to both pages (never copied into public/)
@@ -37,8 +38,8 @@ export async function main(): Promise<void> {
   const t0 = Date.now();
   const set = arg('set') ?? 'decks', out = arg('out') ?? (set === 'decks' ? 'artifacts/viaducts/blind' : `artifacts/ground-sheet/${set}/blind`);
   const raw = arg('raw') ?? `${out}-raw`, seed = arg('seed') ?? out, base = arg('base') ?? 'http://127.0.0.1:5298';
-  const afterQuery = arg('after') ?? '', afterBase = arg('after-url') ?? base;
-  if (!afterQuery && afterBase === base) throw new Error('--after=<flags> or --after-url=<dev server>: the after must differ from the before');
+  const beforeQuery = arg('before') ?? '', afterQuery = arg('after') ?? '', afterBase = arg('after-url') ?? base;
+  if (afterQuery === beforeQuery && afterBase === base) throw new Error('--after=<flags> or --after-url=<dev server>: the after must differ from the before');
   const stage = arg('stage');
   const { places, skipped } = await placesFor(set);
   for (const s of skipped) console.log(`skip ${s.id}: ${s.why}`);
@@ -51,7 +52,7 @@ export async function main(): Promise<void> {
   let next = Math.max(0, ...numberOf.values()) + 1;
   for (const p of posed) if (!numberOf.has(p.id)) numberOf.set(p.id, next++);
   if (stage !== 'sheets') {
-    const sides: Side[] = [{ name: 'before', base, query: '' }, { name: 'after', base: afterBase, query: afterQuery }];
+    const sides: Side[] = [{ name: 'before', base, query: beforeQuery }, { name: 'after', base: afterBase, query: afterQuery }];
     const serve = process.argv.filter(a => a.startsWith('--serve=')).map(a => { const [prefix, dir] = a.slice(8).split('='); return { prefix, dir }; });
     const devices = (arg('devices')?.split(',') ?? ['desktop', 'phone']) as Device[];
     const frames = await shootAll(sides, posed, { raw, serve, resume: has('resume'), log: s => console.log(`  ${s}`) }, devices, Number(arg('jobs') ?? 2));
