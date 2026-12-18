@@ -74,7 +74,7 @@ async function main(): Promise<void> {
     const inZone = (p: Vec2) => insideRing(zone, p[0], p[1]);
     const inDeck = (p: Vec2) => decks.some(d => insideRing(d, p[0], p[1]));
     const local = all.filter(w => w.points.some((p, i) => i > 0 && segDist([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2], w.points[i - 1], p) <= Math.hypot(box[2] - box[0], box[3] - box[1]) / 2 + 40));
-    const crossings = findCrossings(local, ring.signsAt, { near: inZone, groundAt: relief.nap, dsmAt: dsm, raisedAt: p => ring.index.at(p).filter(s => s.h > 0 || s.deck).map(s => s.id) }).filter((c): c is Crossing & { upper: number; lower: number } => c.upper !== null);
+    const crossings = findCrossings(local, ring.signsAt, { near: inZone, groundAt: relief.nap, dsmAt: dsm, raisedAt: p => ring.index.at(p).filter(s => s.h > 0 || s.deck).map(s => s.id) }).filter((c): c is Crossing & { upper: number; lower: number } => c.upper !== null && c.source !== 'untagged'); // untagged pairs (plan section 13) are audited, not modelled yet
     if (!crossings.length) { report.push({ id: r.id, skipped: 'no ordered crossing in the zone' }); continue; }
     const byId = (id: number) => ring.ways.get(id)!;
     // ---- lower sections: ground-level ways under, each straight across its run through the rings.

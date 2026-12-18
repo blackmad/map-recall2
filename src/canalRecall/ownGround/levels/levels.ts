@@ -219,7 +219,8 @@ function mergeShort(runs: Section[]): Section[] {
 
 // ------------------------------------------------------------------ crossings
 
-export type CrossingSource = 'osm' | 'bgt' | 'osm+bgt';
+/** `untagged`: two ways crossing in plan at the same rank with no shared node and no BGT stack (plan section 13). */
+export type CrossingSource = 'osm' | 'bgt' | 'osm+bgt' | 'untagged';
 
 export interface Crossing {
   a: number;
@@ -398,7 +399,7 @@ export function judgeCrossing(A: LevelWay, B: LevelWay, la: number, lb: number, 
     const [upper, lower] = la > lb ? [A.id, B.id] : [B.id, A.id];
     return { a: A.id, b: B.id, at: x, upper, lower, source: stack ? 'osm+bgt' : 'osm', angleDeg: 0 };
   }
-  if (!stack) return null;
+  if (!stack) return judgeUntagged(A, B, x, signsAt, probes);
   // 0. Same level: two bridge members on one raised surface, or running together at the same approach height, are one
   // deck (a slip beside its carriageway, a split way), not a crossing.
   if (bridgeTagged(A.tags) && bridgeTagged(B.tags)) {
@@ -437,6 +438,34 @@ export function judgeCrossing(A: LevelWay, B: LevelWay, la: number, lb: number, 
     }
   }
   return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'bgt', angleDeg: 0, rule: null };
+}
+
+/**
+ * Plan section 13: a same-rank pair crossing in plan with no shared node and no BGT stack is never silently flat. The
+ * tests, first that decides wins: BGT raised (one way's line runs on a raised surface either side, the other on
+ * ground), approach (APPROACH_DIFF_M), DSM (DSM_MATCH_M), same level (approaches within SAME_LEVEL_DZ_M: an at-grade
+ * pair the map did not join); else the exception list (rule null).
+ */
+function judgeUntagged(A: LevelWay, B: LevelWay, x: Vec2, signsAt: (p: Vec2) => ReadonlySet<Sign>, probes: StackProbes): Crossing {
+  const order = (aUp: boolean, rule: Exclude<StackRule, 'same-level'>): Crossing => ({ a: A.id, b: B.id, at: x, upper: aUp ? A.id : B.id, lower: aUp ? B.id : A.id, source: 'untagged', angleDeg: 0, rule });
+  const ea = wayEvidence(A.points, x, signsAt), eb = wayEvidence(B.points, x, signsAt);
+  if (ea !== null && eb !== null && Math.abs(ea - eb) >= 0.5) return order(ea > eb, 'bgt-stack');
+  if (probes.groundAt) {
+    // A short way (a crossing stub, a tram track's piece) reaches no 20–40 m approach: its ground 3–10 m either side.
+    const near = (pts: readonly Vec2[]) => { const z: number[] = []; for (const d of [3, 5, 7, 10]) for (const sd of [-1, 1]) { const p = alongFrom(pts, x, sd * d); if (p) { const v = probes.groundAt!(p); if (v === v) z.push(v); } } z.sort((m, n) => m - n); return z.length ? z[z.length >> 1] : NaN; };
+    let za = approachHeight(A.points, x, probes.groundAt), zb = approachHeight(B.points, x, probes.groundAt);
+    if (!(za === za)) za = near(A.points);
+    if (!(zb === zb)) zb = near(B.points);
+    if (za === za && zb === zb) {
+      if (Math.abs(za - zb) >= APPROACH_DIFF_M) return order(za > zb, 'approach');
+      if (probes.dsmAt) {
+        const d = probes.dsmAt(x);
+        if (d === d) { const ma = Math.abs(d - za) <= DSM_MATCH_M, mb = Math.abs(d - zb) <= DSM_MATCH_M; if (ma !== mb && Math.abs(za - zb) > DSM_MATCH_M) return order(ma, 'dsm'); }
+      }
+      if (Math.abs(za - zb) <= SAME_LEVEL_DZ_M) return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: 'same-level' };
+    }
+  }
+  return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'untagged', angleDeg: 0, rule: null };
 }
 
 // ------------------------------------------------------------------ structure kind
