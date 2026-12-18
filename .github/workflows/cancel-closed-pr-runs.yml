@@ -1,0 +1,29 @@
+name: Cancel runs of a closed PR
+
+# A merged or closed PR's queued and running workflow runs kept their runners (2026-12-17: frame counts of three merged
+# PRs were still queued or running hours later, ahead of open PRs). This cancels every unfinished run of the PR's head
+# branch when the PR closes.
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  actions: write
+
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          SELF: ${{ github.run_id }}
+        run: |
+          for status in queued in_progress pending waiting requested; do
+            gh api "repos/$REPO/actions/runs?event=pull_request&branch=$BRANCH&status=$status&per_page=100" --jq '.workflow_runs[].id'
+          done | sort -u | while read -r id; do
+            [ "$id" = "$SELF" ] && continue
+            echo "cancel $id"; gh api -X POST "repos/$REPO/actions/runs/$id/cancel" || true
+          done

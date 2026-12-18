@@ -5,18 +5,40 @@ name: Frame counts
 # tests/perf/frame-budget.json. Counts do not depend on speed, so the runner's software GL is fine; it is only slow.
 # Its own workflow, not a Canal CI job: Canal CI's green run gates the Pages deploy, and a red count must block the
 # merge (the integrator runs the same spec before merging), not the deploy of what is already on main.
+# Pull requests run it only when what the counted frames draw could change (2026-12-17: 31 count jobs per PR push starved
+# Canal CI of runners). Wide on purpose: all runtime source, page assets, data extracts, the build and the perf harness;
+# only tests, docs and the board/notes files are left out. Main runs it on every push.
 on:
   pull_request:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/perf/**'
+      - 'scripts/*.mjs'
+      - 'tests/perf/**'
+      - 'tests/e2e/**frame**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
+      - '.github/workflows/frame-counts.yml'
+      - '!**/*.test.ts'
+      - '!**/*.md'
+      - '!public/canal-drive/whats-new-notes.json'
   push:
     branches: [main]
   workflow_dispatch:
+  # iPhone counts only report (their gate is continue-on-error), so pushes and PRs count desktop alone and the full
+  # matrix, iPhone included, runs nightly and on a manual dispatch (2026-12-17: 26 count jobs per push became 13).
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read
 
 concurrency:
-  group: frame-counts-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: frame-counts-${{ github.event_name == 'schedule' && 'nightly' || github.ref }}
+  # Always: on main only the newest commit's counts matter, and 31 superseded jobs held runners for hours (2026-12-17).
+  cancel-in-progress: true
 
 jobs:
   # One job per (profile, pose): on the runner's software GL a desktop pose takes ~10 s a frame, so 13 poses in one
@@ -32,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [desktop, iphone]
+        profile: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["desktop","iphone"]' || '["desktop"]') }}
         pose: [westerkerk, nassaukade, bloemgracht-80, s1-hoftuin, s3-slab-user, ijburg-edge, belt-24s, belt-36s, belt-48s, aerial-marineterrein-user, aerial-singelgracht-user, aerial-science-park-user, aerial-nieuwmarkt-user]
     steps:
       - uses: actions/checkout@v4
@@ -73,7 +95,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [desktop, iphone]
+        profile: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["desktop","iphone"]' || '["desktop"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

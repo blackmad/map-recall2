@@ -134,6 +134,16 @@ retail fit could not reach it: the kit gained clear panels with an interior, gla
   21 records. Four hand records hold their streetsUnder levels (`game.levelsHeld`) until David decides on level steps.
 - Records: every census row within 5 km of the Dam decided; the 8 km ring drafted. Review stamps carry the lane, not a
   model name.
+## Frame counts on PRs only when rendering inputs change (2026-12-17)
+
+- Every PR push queued 31 frame-count jobs and starved Canal CI of runners (main's run waited hours). Pull requests now
+  run the workflow only when src/, public/, the perf harness, bundle scripts, dependencies or the workflow change; tests,
+  docs and whats-new-notes.json alone skip it. Main still runs the full matrix on every push. main has no required checks,
+  so a skipped workflow blocks nothing.
+- Frame counts always cancel a superseded run (main too: only the newest commit's counts matter), and a new
+  cancel-closed-pr-runs workflow cancels a PR branch's queued and running runs when the PR closes or merges.
+- iPhone frame counts only report (their gate is continue-on-error), so pushes and PRs count desktop alone; the full
+  matrix runs nightly (03:17 UTC) and on a manual dispatch. 26 count jobs per push became 13.
 
 ## Covered cycle passage under the Jan van Galenstraat; rail deck ends (2026-12-17)
 
