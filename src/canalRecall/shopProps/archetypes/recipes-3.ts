@@ -858,7 +858,7 @@ export function interiorPart3(c: InteriorCtx): boolean {
       box(0.74, 0.04, 0.48, hw * 0.44, z0 + 0.84, -0.84, chrome);
       box(0.68, 0.02, 0.02, hw * 0.44, z0 + 0.78, -0.61, neon);
     }
-  } else if (tpl === 'clothes' || tpl === 'boutique' || tpl === 'episode' || tpl === 'shoes' || tpl === 'vanharen' || tpl === 'secondHand') {
+  } else if (tpl === 'clothes' || tpl === 'boutique' || tpl === 'episode' || tpl === 'shoes' || tpl === 'vanharen' || tpl === 'secondHand' || tpl === 'kidsClothes') {
     // STYLISH AMSTERDAM BOUTIQUE / CLOTHING (deterministic per-shop palette & layout randomization across 30+ chains!):
     const id = String(active?.id || tpl || '').toLowerCase();
     let h = 2166136261;

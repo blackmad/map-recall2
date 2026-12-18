@@ -30,7 +30,10 @@ const directory = path.resolve(routingDirectory());
 const streetFeatures: Feature[] = await loadRoutingFeatures<Feature>(directory);
 // Walk-the-bike footbridges (walkBridges.ts, #405 q3) load after the streets, as osm-loader.js appends them.
 // WALK_BRIDGES=0 measures the graph without them (the game's `?walkBridges=0`).
-const walkExtract = JSON.parse(await readFile(path.join('public/data/extracts/amsterdam', WALK_BRIDGES_EXTRACT), 'utf8')) as WalkBridgeExtract;
+// The staged v2 extract (stage-walk-links-v2.ts; every published link plus carried stepped bridges and park links) while
+// it waits to be published, as check-canal-car.ts reads it.
+const walkExtractFile = [path.join('public/data/extracts/amsterdam/staging/walk-bridges-v1', WALK_BRIDGES_EXTRACT), path.join('public/data/extracts/amsterdam', WALK_BRIDGES_EXTRACT)].find((file) => existsSync(file))!;
+const walkExtract = JSON.parse(await readFile(walkExtractFile, 'utf8')) as WalkBridgeExtract;
 const walkFeatures: Feature[] = walkExtract.links.flatMap((link) => link.paths.map((p, i) => ({ id: `${link.id}:${i}`, name: '', highway: 'footway', path: p })));
 const features: Feature[] = process.env.WALK_BRIDGES === '0' ? streetFeatures : [...streetFeatures, ...walkFeatures];
 
@@ -367,7 +370,7 @@ console.log(`\nunsimplified reference: ${unsimplified.groups.length} components`
   const before = measure(withoutWays), after = measure(withWays);
   const deadBefore = deadEndNodes(streetFeatures as Parameters<typeof deadEndNodes>[0]).length;
   const deadAfter = deadEndNodes([...streetFeatures, ...walkFeatures] as Parameters<typeof deadEndNodes>[0]).length;
-  console.log(`\nwalk-the-bike footbridges: ${walkExtract.links.length} links (${walkExtract.links.filter((l) => l.kind === 'join').length} join, ${walkExtract.links.filter((l) => l.kind === 'island').length} island)`);
+  console.log(`\nwalk-the-bike footbridges (${walkExtractFile}): ${walkExtract.links.length} links (${['join', 'island', 'park'].map((kind) => `${walkExtract.links.filter((l) => l.kind === kind).length} ${kind}`).join(', ')}; ${walkExtract.links.filter((l) => l.carry).length} carried)`);
   console.log(`  without: ${before.groups.length} components, largest ${(100 * before.largest / before.nodes.size).toFixed(1)}%, ${deadBefore} dead ends`);
   console.log(`  with:    ${after.groups.length} components, largest ${(100 * after.largest / after.nodes.size).toFixed(1)}%, ${deadAfter} dead ends`);
   const nearestIn = (graph: ReturnType<typeof measure>, lat: number, lon: number) => {
@@ -382,7 +385,10 @@ console.log(`\nunsimplified reference: ${unsimplified.groups.length} components`
   const componentOf = new Map<Node, number>();
   after.groups.forEach((group, index) => { for (const node of group) componentOf.set(node, index); });
   const dam = componentOf.get(nearestIn(after, 52.37310, 4.89260).node);
-  const pins: Array<[string, string]> = [['Kleine Jan Wilsbrug (bdbf1bf2)', 'walk_27302446'], ['Zebrabrug', 'walk_27687894'], ['Pier de Boerbrug', 'walk_39403370']];
+  // 36bb3f52 Trapjesbrug (carried over its steps) and 218082f3 Desideriusbrug (into the bike-free Erasmuspark), walk-the-bike
+  // v2 (David, 2026-12-17): passable now, on the Dam's component.
+  const pins: Array<[string, string]> = [['Kleine Jan Wilsbrug (bdbf1bf2)', 'walk_27302446'], ['Zebrabrug', 'walk_27687894'], ['Pier de Boerbrug', 'walk_39403370'],
+    ['Trapjesbrug (36bb3f52)', 'walk_38300074'], ['Desideriusbrug (218082f3)', 'walk_35928211']];
   let failed = false;
   for (const [label, id] of pins) {
     const link = walkExtract.links.find((l) => l.id === id);

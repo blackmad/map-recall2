@@ -190,3 +190,22 @@ test('decodeUnits runtime cap (c1695b30): caps oversized permits at MAX_RUNTIME_
   assert.equal(tables.length, MAX_RUNTIME_TABLE_UNITS);
   assert.equal(parasols.length, MAX_RUNTIME_TABLE_UNITS, 'only parasols paired with kept tables survive');
 });
+
+test('82b42b7d Orontes West (Hugo de Grootplein 8-H): a two-polygon permit gets a table per polygon, one grid gave one', () => {
+  // The permit's terrasgeometrie as the API serves it (RD), 6.8 m2 + 10.4 m2.
+  const rd = [[[[119996.405446539, 487560.217584281], [119997.788084571, 487556.969629223], [119996.039893464, 487556.225433114], [119994.657255429, 487559.473388176], [119996.405446539, 487560.217584281]]],
+    [[[119999.444265622, 487557.674657114], [119998.06162759, 487560.922612175], [120000.821929339, 487562.097658661], [120002.204567374, 487558.8497036], [119999.444265622, 487557.674657114]]]];
+  const polys = rdMultiPolygonToLocal(rd);
+  const tables = (on: boolean) => {
+    (globalThis as { __canalRecallTerracePerPolygon?: boolean }).__canalRecallTerracePerPolygon = on;
+    return placeTerrace('3015249162702920094', 'restaurant', polys, () => 'pavement').units.filter(u => u.model.startsWith('set-')).length;
+  };
+  try {
+    assert.equal(tables(false), 1);
+    assert.equal(tables(true), 2);
+  } finally { delete (globalThis as { __canalRecallTerracePerPolygon?: boolean }).__canalRecallTerracePerPolygon; }
+  // One polygon: identical either way.
+  const one = [polys[1]];
+  const lay = (on: boolean) => { (globalThis as { __canalRecallTerracePerPolygon?: boolean }).__canalRecallTerracePerPolygon = on; return JSON.stringify(placeTerrace('x', 'bistro', one, () => 'pavement')); };
+  try { assert.equal(lay(true), lay(false)); } finally { delete (globalThis as { __canalRecallTerracePerPolygon?: boolean }).__canalRecallTerracePerPolygon; }
+});

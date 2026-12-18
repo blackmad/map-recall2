@@ -27484,6 +27484,8 @@ void main() {
   var noHouseFlagDiceOn = flagDefaultOn("__canalRecallNoHouseFlagDice", /[?&]houseFlagDice=1\b/, "NO_HOUSE_FLAG_DICE");
   var frontCoplanarOn = flagDefaultOn("__canalRecallFrontCoplanar", /[?&]frontCoplanar=0\b/, "FRONT_COPLANAR");
   var shopUpgradesOn = flagDefaultOn("__canalRecallShopUpgrades", /[?&]shopUpgrades=0\b/, "SHOP_UPGRADES");
+  var paneGlassOn = flagDefaultOn("__canalRecallPaneGlass", /[?&]paneGlass=0\b/, "PANE_GLASS");
+  var roomFadeOn = flagDefaultOn("__canalRecallRoomFade", /[?&]roomFade=0\b/, "ROOM_FADE");
 
   // src/canalRecall/retailR3.ts
   function flag2(param, envName, global) {
@@ -27605,7 +27607,13 @@ void main() {
     "vape",
     "musicStore",
     // Pass 3 Lane K (feedback 49443449 Partou / Dutch kinderopvang chains): appended last so indices stay unchanged.
-    "daycare"
+    "daycare",
+    // Lane shopdata-20261217 (shopKinds2.ts STUDIO_TRADE_TEMPLATES; notes 62dfcbce, 78ec4674, 6bc0a2d5, 0cfdfeb7, fd4b1574):
+    // yoga/pilates studios, bag and luggage shops, carpet shops, children's clothing; appended last.
+    "yoga",
+    "bags",
+    "carpet",
+    "kidsClothes"
   ];
   var RETAIL_INDIE_DEFAULT = true;
   function retailIndieEnabled(search, env) {
@@ -27748,7 +27756,14 @@ void main() {
     mexican: { fascia: "#9e3e24", letters: "#f7f0e2", word: "name", content: "counter", lit: false, goods: "dining", face: "condensed", frame: "#264246" },
     vape: { fascia: "#1a1c26", letters: "#4ce0f5", word: "name", content: "shelves", lit: true, goods: "tobacco", face: "condensed", frame: "#181a22" },
     musicStore: { fascia: "#261c16", letters: "#e8c468", word: "name", content: "shelves", lit: true, goods: "books", face: "serif", frame: "#2a1e16" },
-    daycare: { fascia: "#f5f2ea", letters: "#1f6e5c", word: "name", content: "shelves", lit: true, face: "condensed", frame: "#e8e4da" }
+    daycare: { fascia: "#f5f2ea", letters: "#1f6e5c", word: "name", content: "shelves", lit: true, face: "condensed", frame: "#e8e4da" },
+    // Lane shopdata-20261217. yoga: a calm pale board, a warm wood studio behind half-frosted glass (no machines, the gym's
+    // dumbbells were note 62dfcbce's complaint); bags: a dark board and a lit room of bags and cases (luggage goods);
+    // carpet: a deep red board, rugs hung and rolled; kidsClothes: a pale board, coloured letters, small racks.
+    yoga: { fascia: "#efe9de", letters: "#3c5a4a", word: "name", content: "frosted", lit: true, goods: "beauty", face: "condensed", frame: "#d8cfc0" },
+    bags: { fascia: "#202226", letters: "#f2efe8", word: "name", content: "shelves", lit: true, goods: "luggage", face: "condensed", frame: "#1c1e22" },
+    carpet: { fascia: "#6e1f22", letters: "#f2e2c4", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif", frame: "#2a1e1a" },
+    kidsClothes: { fascia: "#f6f1e6", letters: "#d0533e", word: "name", content: "shelves", lit: true, goods: "clothing", face: "condensed", frame: "#e6dccb" }
   };
   var INDIE_R2_LOOKS = {
     // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as

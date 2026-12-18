@@ -78,7 +78,7 @@ export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailI
   const entry = buildChunkManifest([result.chunk], n => `./models/ordinary-buildings/chunks/chunk-${n}.glb`).chunks[0];
   const r = result.chunk.report;
   const report = {face: faceId, name, passed: result.passed && audit.passWithPartyExemption, seconds: +((performance.now() - t0) / 1000).toFixed(1),
-    ...(result.photoCrowns ? {photoCrowns: result.photoCrowns} : {}), ...(result.kitRetail ? {kitRetail: result.kitRetail} : {}), ...(result.recipeRoofs ? {recipeRoofs: result.recipeRoofs} : {}), ...(result.rowClamps ? {rowClamps: result.rowClamps} : {}),
+    ...(result.photoCrowns ? {photoCrowns: result.photoCrowns} : {}), ...(result.kitRetail ? {kitRetail: result.kitRetail} : {}), ...(result.shopRooms ? {shopRooms: result.shopRooms} : {}), ...(result.recipeRoofs ? {recipeRoofs: result.recipeRoofs} : {}), ...(result.rowClamps ? {rowClamps: result.rowClamps} : {}),
     triangles: r.triangles, primitives: r.primitives, bytes: r.bytes, gzipBytes: r.gzipBytes,
     ground: {sharedNapM: result.ground.sharedNapM, shiftsM: result.ground.shiftsM, eavesBefore: result.ground.eavesBefore, eavesAfter: result.ground.eavesAfter, groups: result.ground.groups},
     instancing: result.instancing, slitsClosed: result.slitsClosed, frontSnaps: result.frontSnaps, rears: result.rears, ...(result.returns ? {returns: result.returns} : {}), perPand: result.perPand, gates: result.gates, interference: result.interference, partyWalls: r.partyWalls, joints: r.joints, warnings: r.warnings, audit,

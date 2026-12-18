@@ -1171,6 +1171,14 @@ export interface ShopfrontIntent {
   head?: typeof SHOP_HEADS[number];
   /** Explicit opt-in for architectural/flagship shopfronts (e.g. P.C. Hooftstraat custom stone/canopy puien) that stay baked in the GLB. */
   bespoke?: boolean;
+  /**
+   * The pui closes round the shop door (P.C. Hooftstraat 123 Dolce & Gabbana, 114 Isabel Marant; feedback 64515296,
+   * 12e1715a): the door stops at its head while the display glass beside it runs to the glass head, and its frame stands
+   * 8 cm inside the glass spans' frames, so brick showed over the door and in two strips beside it. `true`: a head panel
+   * over the door and a jamb strip either side in the shop paint. A block face with `continuity.shopRooms` sets it on every
+   * shopfront. Absent = as before, byte-identical.
+   */
+  doorPui?: boolean;
   evidence?: string;
 }
 export const SHOP_HEADS = ['round', 'segmental'] as const;
@@ -1194,7 +1202,7 @@ export interface ShopSign {
 export const SIGN_MOUNTS = ['fascia', 'wall', 'glazing', 'awning'] as const;
 /** Characters the sign lettering can draw (signage.ts GLYPHS, case-folded). */
 export const SIGN_TEXT = /^[A-Za-z0-9&'.\- ]{1,40}$/;
-const SHOPFRONT_KEYS = ['colour', 'fascia', 'awning', 'name', 'sign', 'entrance', 'glazing', 'displayWindows', 'stallriser', 'stallriserColour', 'fasciaColour', 'residentialDoor', 'shopShare', 'bays', 'storeys', 'display', 'head', 'bespoke', 'evidence'];
+const SHOPFRONT_KEYS = ['colour', 'fascia', 'awning', 'name', 'sign', 'entrance', 'glazing', 'displayWindows', 'stallriser', 'stallriserColour', 'fasciaColour', 'residentialDoor', 'shopShare', 'bays', 'storeys', 'display', 'head', 'doorPui', 'bespoke', 'evidence'];
 const RETAIL_SLOT_KEYS = ['paint', 'awning', 'residentialDoor', 'shopShare', 'bays', 'storeys', 'evidence'];
 
 export interface RetailSlotIntent {
@@ -2374,6 +2382,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       if (sf.display !== undefined) colour(sf.display, `${at}.shopfront.display`);
       if (sf.head !== undefined) oneOf(sf.head, SHOP_HEADS, `${at}.shopfront.head`);
       if (sf.residentialDoor) { oneOf(sf.residentialDoor.side, ['left', 'right'], `${at}.shopfront.residentialDoor.side`); if (sf.residentialDoor.colour) colour(sf.residentialDoor.colour, `${at}.shopfront.residentialDoor.colour`); }
+      if (sf.doorPui !== undefined && typeof sf.doorPui !== 'boolean') problems.push(`${at}.shopfront.doorPui: true or false`);
       if (sf.storeys !== undefined && sf.storeys !== 1 && sf.storeys !== 2) problems.push(`${at}.shopfront.storeys: 1 or 2`);
       if (sf.storeys === 2 && f.storeys < 3) problems.push(`${at}.shopfront.storeys: a two-storey shop needs at least 3 storeys on the front`);
       if (sf.bays !== undefined) {

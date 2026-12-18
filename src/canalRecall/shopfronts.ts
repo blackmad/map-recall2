@@ -100,7 +100,7 @@ import { retailFsqOn } from './retailFsq.js';
 import { retiredLabel, shopStaleAllows, shopStaleOn, sureTierOf } from './retailStaleness.js';
 import { shopFillOn, shopSpanOn } from './shopSpan.js';
 import { spanDoorsOn, spanEvenOn } from './spanDoors.js';
-import { shopHostOn } from './groundFloor/synth.js';
+import { hostPuiOn, shopHostOn } from './groundFloor/synth.js';
 import { refinedTemplate } from './shopKinds2.js';
 import { shopTradesOn, tradedTemplate } from './shopTrades.js';
 import { modelFrontOf, modelFrontsOn } from './modelFronts.js';
@@ -143,7 +143,7 @@ export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane re
    *  name (Uncommon a coffeeBar, Sleutelkluis a locksmith); a row's full sign word where the staged one was cut or the
    *  look's fixed word stood in (LUNCHROOM WILHELMINA, MIUZ), lettered on any look. */
   trade?: Record<string, string>; names?: Record<string, string>;
-  /** Lane shop-host-fit (scripts/retail-ground/template-units.ts, groundFloor/units.ts; drawn with `?shopHost=1` only): a pand
+  /** Lane shop-host-fit (scripts/retail-ground/template-units.ts, groundFloor/units.ts; drawn by `shopHost`, default on): a pand
    *  holding several businesses -> one unit each, [template index, lng0, lat0, lng1, lat1, word] on its street wall. */
   units?: Record<string, Array<[number, number, number, number, number, string]>>;
   /** Lane fsq-units-20261212 (template-units.ts): per pand, the indices into `units` an FSQ add at another BAG address unit holds; drawn beside the pand's own row, gone with `?retailFsq=0`. */
@@ -226,13 +226,14 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   // Lane ground-floor (`?groundFloor=1`): the pand's ground-floor record, from the extract only the flag's loader installs.
   // Not keyed on `name`: a feature that arrives with its shopTemplate already stamped still takes its record.
   const gf = row && feature.properties.groundFloor === undefined ? groundFloorFor(id) : undefined;
-  // Lane shop-host-fit (`?shopHost=1`): the pand's ground-floor units, each business its own piece of the street wall.
+  // Lane shop-host-fit: the pand's ground-floor units, each business its own piece of the street wall (`shopHost`, default
+  // on: stamped on a pand of several units; `?hostPui=1` stamps every pand's).
   const named = (u: readonly [number, number, number, number, number, string?]) => templates!.templates[u[0]] ? [[templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : [];
   // Batch 2 (chainFrontOnce.ts chainUnits, `?chainUnits=0` off) + lane fb-shop-extent-20261213 (note f3fd3d12, GSM West):
   // stamp `shopUnits` for any multi-unit pand when `chainUnitsOn()` so the mesher clamps the primary shop to its own unit
   // width instead of flooding the whole multi-bay block, while `chainUnitsBeside` still draws extra fronts only for chains/FSQ.
-  const multiUnit = !beside && name && !span && !shopHostOn() && chainUnitsOn() && row ? fsqOn || (pandUnits?.length ?? 0) > 1 : false;
-  const units = beside && name ? beside.units.flatMap(named) : name && !span && (shopHostOn() || multiUnit) ? pandUnits?.flatMap((u, i) => templates!.templates[u[0]] ? [fsqOn && fsqIdx!.includes(i) ? [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5], 1] as const : [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
+  const multiUnit = !beside && name && !span && !hostPuiOn() && (chainUnitsOn() || shopHostOn()) && row ? fsqOn || (pandUnits?.length ?? 0) > 1 : false;
+  const units = beside && name ? beside.units.flatMap(named) : name && !span && (hostPuiOn() || multiUnit) ? pandUnits?.flatMap((u, i) => templates!.templates[u[0]] ? [fsqOn && fsqIdx!.includes(i) ? [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5], 1] as const : [templates!.templates[u[0]], u[1], u[2], u[3], u[4], u[5]] as const] : []) : undefined;
   if (!name && !stamp && !gf) return feature;
   // Lane shop-interiors-20261211 (`?modelFronts=1`, modelFronts.ts): the board's foot where a bespoke model covers the pand.
   const modelFront = name && modelFrontsOn() ? modelFrontOf(id) : undefined;

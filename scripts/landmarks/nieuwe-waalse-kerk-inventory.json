@@ -1,0 +1,247 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-waalse-kerk",
+ "pand": "0363100012179330",
+ "brief": "scripts/landmarks/nieuwe-waalse-kerk-brief.md",
+ "signature": [
+  "n-central-window",
+  "n-dwarf-arcade",
+  "n-side-windows",
+  "n-kerk",
+  "n-pinnacles"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 15,
+   "centre": [
+    4.8938155,
+    52.363433
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_000068",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "n-central-window",
+     "kind": "window-shape",
+     "where": "centre bay, t 6.45-8.95, sill 5.5 m, crown 11.2 m: tall round-arched window with an iron diamond lattice, a central mullion and an oculus (ring tracery) in the head",
+     "approxSizeM": [
+      2.5,
+      5.7
+     ],
+     "plan": "simplified",
+     "how": "latticeWindow: stone arch ring, glass, clipped diagonal lattice bars below the springing, mullion and a ring slab for the oculus; the tracery inside the ring is not drawn",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-colonnettes",
+     "kind": "colonnade",
+     "where": "engaged colonnettes with capitals flanking the central window (2020 view)",
+     "approxSizeM": [
+      0.22,
+      4.6
+     ],
+     "plan": "simplified",
+     "how": "a 0.22 m shaft and a capital block each side",
+     "seenIn": "TMX7316010203-001900_pano_0005_000127"
+    },
+    {
+     "id": "n-side-windows",
+     "kind": "window-shape",
+     "where": "side bays, t 1.7-2.96 and 12.5-13.76, 5.45-8.45 m: round-arched windows with the same diamond lattice",
+     "approxSizeM": [
+      1.26,
+      3.0
+     ],
+     "plan": "modelled",
+     "how": "latticeWindow",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-paired-lights",
+     "kind": "window-shape",
+     "where": "over each side window, 10.3-11.5 m: two small round-arched lights on a shared sill",
+     "approxSizeM": [
+      1.0,
+      1.25
+     ],
+     "plan": "modelled",
+     "how": "two archBand rings with glass on a sill slab",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-dentils",
+     "kind": "other",
+     "where": "dentil course at 10.0 m across each side bay under the paired lights (2020 view)",
+     "approxSizeM": [
+      3.0,
+      0.25
+     ],
+     "plan": "modelled",
+     "how": "course slab with 0.1 m dentil blocks at 0.2 m",
+     "seenIn": "TMX7316010203-001900_pano_0005_000127"
+    },
+    {
+     "id": "n-kerk",
+     "kind": "lettering",
+     "where": "incised capitals KERK over the main door, t 7.0-8.6, 3.6-4.15 m",
+     "approxSizeM": [
+      1.6,
+      0.55
+     ],
+     "plan": "simplified",
+     "how": "dark raised 5x7 block capitals, 3 cm proud, in the measured place",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-doors",
+     "kind": "other",
+     "where": "three doors in stone surrounds: side doors 1.26 x 2.7 m at t 2.33 / 13.13, central double door 1.9 x 3.16 m at t 7.7 with lozenge-glazed upper panels",
+     "approxSizeM": [
+      1.9,
+      3.16
+     ],
+     "plan": "simplified",
+     "how": "dark leaves with raised panels in a stone surround; the lozenge glazing as a dark upper panel",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-lanterns",
+     "kind": "lamp",
+     "where": "two wall lanterns on brackets, t 5.56 (3.0-4.0 m) and t 10.4 (2.4-4.1 m)",
+     "approxSizeM": [
+      0.35,
+      0.9
+     ],
+     "plan": "simplified",
+     "how": "bracket arm and a four-sided dark lamp box with a pyramid cap",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-rustication",
+     "kind": "other",
+     "where": "rusticated ground storey 0-4.4 m with horizontal channels, a band at 4.4 m and the sill course at 5.3 m",
+     "approxSizeM": [
+      15,
+      5.3
+     ],
+     "plan": "simplified",
+     "how": "dark joint strips every 0.42 m, stone bands",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-pilasters",
+     "kind": "other",
+     "where": "pilaster strips at the corners and the bay boundaries (t 0.3, 3.8, 11.2, 14.7), 5.5-13.4 m",
+     "approxSizeM": [
+      0.6,
+      7.9
+     ],
+     "plan": "modelled",
+     "how": "stone strips",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-frieze-cornice",
+     "kind": "other",
+     "where": "panelled frieze 12.4-13.0 m and the cornice to 13.4 m across the front",
+     "approxSizeM": [
+      15,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "dark ground band with light panels at 0.7 m, cornice slab",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-dwarf-arcade",
+     "kind": "colonnade",
+     "where": "a dwarf arcade of seven small arched openings in each side bay, 13.6-14.6 m, under the raking cornice",
+     "approxSizeM": [
+      2.6,
+      1.0
+     ],
+     "plan": "simplified",
+     "how": "seven dark round-headed recesses with stone piers per bay",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-raking-cornices",
+     "kind": "other",
+     "where": "low raking cornices of the side bays (15.5 -> 17.4 m) and the raised central gable (19.5 -> 21.5 m), on the 3DBAG wall tops",
+     "approxSizeM": [
+      15,
+      6
+     ],
+     "plan": "modelled",
+     "how": "stone tubes along the shell's wall-top lines",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-gable-window",
+     "kind": "window-shape",
+     "where": "round-arched window in the central gable, t 7.1-8.3, 14.8-17.6 m",
+     "approxSizeM": [
+      1.2,
+      2.8
+     ],
+     "plan": "simplified",
+     "how": "latticeWindow; partly hidden by the tree in both views, lattice assumed like the lower windows",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    },
+    {
+     "id": "n-pinnacles",
+     "kind": "tower",
+     "where": "pinnacled corner piers at both corners rising above the cornice to ~17.3 m with pointed caps",
+     "approxSizeM": [
+      0.7,
+      4.4
+     ],
+     "plan": "simplified",
+     "how": "stone pier box, cap slab and a triangular pinnacle (the 2021 view shows the east one against the sky)",
+     "seenIn": "TMX7316010203-001975_pano_0000_000068"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 6,
+   "centre": [
+    4.893663,
+    52.363194
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "rear/courtyard side, no panorama: the 3DBAG shell only, no openings drawn"
+  },
+  {
+   "tag": "w03-192",
+   "bearing": 192,
+   "lengthM": 6,
+   "centre": [
+    4.893792,
+    52.3631765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "rear/courtyard side, no panorama: the 3DBAG shell only, no openings drawn"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

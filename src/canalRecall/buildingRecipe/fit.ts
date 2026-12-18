@@ -1490,6 +1490,27 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
           blocks.push({id: 'shop-door-head', leftM: at(sd.leftM, w), bottomM: z0, widthM: w, heightM: round(layout.shopGlass[1] - z0), depthM: 0.06, surface: 'shop' as const});
         }
       }
+      // `shopfront.doorPui` (feedback 64515296 / 12e1715a, P.C. Hooftstraat 123 Dolce & Gabbana, 114 Isabel Marant; lane
+      // pch-20261217): a shop door, not only one inside a residential-door pui, stops at its door head while the display glass beside it
+      // runs to the glass head, and its frame stands 8 cm inside the glass spans' frames. Brick showed over the door and in
+      // the two 8 cm strips beside it. The pui closes round it: a head panel over the door from frame to frame, and a
+      // jamb strip either side from the stall riser to the head, in the shop paint.
+      const sd = front.shopfront.doorPui ? layout.openings.find(o => o.id === 'shop-door') : undefined;
+      if (sd && !blocks.some(b => b.id === 'shop-door-head')) {
+        // Clipped to the shop zone: a door against the pier or the party wall keeps its pieces on the front (a jamb 8 cm
+        // past the front's end stood outside the wall, hooft-29-63 / hooft-30-78 geometry audit).
+        const glassTop = layout.shopGlass[1], doorTop = round(sd.bottomM + sd.heightM), gap = 0.08, lo = zone[0], hi = zone[1] - 0.001;
+        const riserTop = round(round(plinth) + round(Math.max(0.05, layout.shopGlass[0] - plinth - 0.01)));
+        const piece = (id: string, x0: number, x1: number, bottomM: number, heightM: number) => {
+          const a = Math.max(lo, x0), b = Math.min(hi, x1), w = round(b - a);
+          if (w >= 0.02) blocks.push({id, leftM: at(a, w), bottomM, widthM: w, heightM, depthM: 0.06, surface: 'shop' as const});
+        };
+        if (glassTop - doorTop > 0.1) piece('shop-door-head', sd.leftM - gap, sd.leftM + sd.widthM + gap, doorTop, round(glassTop - doorTop));
+        if (doorTop - riserTop > 0.1) {
+          piece('shop-door-jamb-0', sd.leftM - gap, sd.leftM, riserTop, round(doorTop - riserTop));
+          piece('shop-door-jamb-1', sd.leftM + sd.widthM, sd.leftM + sd.widthM + gap, riserTop, round(doorTop - riserTop));
+        }
+      }
       elevation.blocks = seen([...(elevation.blocks?.value ?? []), ...blocks]);
       elevation.bands.value.push({id: 'shop-riser', leftM: at(zone[0], zw), bottomM: round(plinth), widthM: zw, heightM: round(Math.max(0.05, layout.shopGlass[0] - plinth - 0.01)), depthM: 0.05, surface: 'shop'});
       if (layout.shopStoreys === 2) elevation.bands.value.push({id: 'shop-mezzanine', leftM: at(zone[0], zw), bottomM: round(floor - 0.12), widthM: zw, heightM: 0.24, depthM: 0.06, surface: 'shop'});

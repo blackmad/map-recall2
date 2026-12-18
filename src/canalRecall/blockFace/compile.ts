@@ -27,6 +27,7 @@ import {houseIntents, rigidCanopyFront, type BlockFaceIntent} from './intent.ts'
 import type {CanalHouseIntent} from '../buildingRecipe/intent.ts';
 import {addInferredRear, type RearReport} from './rear.ts';
 import {flankOptions, kitFlanksOn, outsideRings} from './flankNeighbours.ts';
+import {addShopRooms, type ShopRoomReport} from './shopRooms.ts';
 import {addReturnGrid, returnFrameHex, streetSegmentsRD, type ReturnReport} from './returnGrid.ts';
 import {chunkReturnsOn} from '../look/chunkReturns.ts';
 import {planInstancing, type FitSize, type InstancingPlan} from './instancing.ts';
@@ -74,6 +75,8 @@ export interface StripScale { heightPx: number; pixelsPerMetre: number; groundNA
 export interface BlockFaceResult {
   /** Painted side returns (returnGrid.ts), per pand; absent with `CHUNK_RETURNS=0`. */
   returns?: ReturnReport[];
+  /** Baked shop rooms (shopRooms.ts), per pand with a room; absent without `continuity.shopRooms`. */
+  shopRooms?: ShopRoomReport[];
   /** Roofs generated from the recipe or the front (`roofSourceFor`), per pand; pands that kept 3DBAG are absent. */
   recipeRoofs?: RecipeRoofReport[];
   /** Row coherence: every member the row line or ridge clamped. */
@@ -722,6 +725,11 @@ export function prepareFaceFacts(face: BlockFaceIntent, factsByPand: Map<string,
   return {intents: p.intents, ground: p.ground, roofClasses: p.classes(), ...(p.photoCrowns ? {photoCrowns: p.photoCrowns} : {}), ...(p.recipeRoofs() ? {recipeRoofs: p.recipeRoofs()} : {})};
 }
 
+/** Baked shop rooms' own triangle budget, per metre of display glass (a boutique room with its rails and tables). */
+export const SHOP_ROOM_BUDGET_PER_M = 450;
+/** A room narrower than this is budgeted as this wide (its shell and props do not shrink with the window). */
+export const SHOP_ROOM_MIN_M = 1.5;
+
 export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<string, BuildingFacts>, name = `face-${face.id}`, options: FacePlanOptions & {inferRears?: boolean} = {}): Promise<BlockFaceResult> {
   const planner = facePlanner(face, factsByPand, options), {intents, facts, slits, photoCrowns, kitDecisions} = planner;
   let ground = planner.ground, current = slits.facts;
@@ -764,9 +772,22 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
       streets: streetSegmentsRD(), storeyHeightsM: report.storeyHeightsM, eavesM: report.eavesM, blank: face.houses[i].returns?.blank,
       // Pass 5 (lane return-ground; RETURN_GROUND=0 off): the fronts for the ground storey, the face's frame colour.
       fronts: intents[i].fronts.map(fr => ({id: fr.id, shop: !!fr.shopfront || (!!fr.groundFront && fr.groundFront.kind !== 'wall')})),
-      frame: returnFrameHex(intents[i].palette.frame, intents[i].palette.whitePoint), ground: face.houses[i].returns?.ground, upper: face.houses[i].returns?.upper, wall: face.houses[i].returns?.wall}));
+      frame: returnFrameHex(intents[i].palette.frame, intents[i].palette.whitePoint), ground: face.houses[i].returns?.ground, upper: face.houses[i].returns?.upper, wall: face.houses[i].returns?.wall, partSpan: face.houses[i].returns?.partSpan}));
   };
-  const withReturns = (d: typeof decorate) => !paintReturns ? d : (built: CompiledBuilding, input: {id: string}) => { d?.(built, input as any); returnsFor(built, intents.findIndex(x => x.id === input.id)); };
+  const withReturns0 = (d: typeof decorate) => !paintReturns ? d : (built: CompiledBuilding, input: {id: string}) => { d?.(built, input as any); returnsFor(built, intents.findIndex(x => x.id === input.id)); };
+  // Baked shop rooms (shopRooms.ts, `continuity.shopRooms`): last, after the rears and returns have spent their budgets.
+  const rooms = new Map<string, ShopRoomReport>();
+  const withReturns = (d: typeof decorate) => {
+    const inner = withReturns0(d);
+    if (!face.continuity.shopRooms) return inner;
+    return (built: CompiledBuilding, input: {id: string}) => {
+      inner?.(built, input as any);
+      const i = intents.findIndex(x => x.id === input.id), house = face.houses[i], sf = intents[i].fronts.find(fr => fr.shopfront)?.shopfront;
+      if (!sf) { rooms.delete(input.id); return; }
+      const r = addShopRooms(built.group, {category: house.groundFloor?.category, use: house.groundFloor?.use, name: sf.name ?? house.groundFloor?.name, display: sf.display, seed: `${face.id}:${intents[i].pandId}`, pandId: intents[i].pandId});
+      if (r.rooms.length) rooms.set(input.id, r); else rooms.delete(input.id);
+    };
+  };
   const compile = () => compileChunk(intents.map((intent, i) => ({id: intent.id, intent, facts: ground.facts[i]})), {name, maxRegroundM: 0, eavesSnapStepM: 0, decorate: withReturns(decorate)});
   let chunk = await compile();
   const frontSnaps: FrontSnap[] = [];
@@ -798,7 +819,13 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     // A pand with several historic fronts (one owner behind four facades) gets the house budget per front.
     // By front width (gates.ts frontTriangleBudget): 375 per metre, 3000..6000 per front.
     const widths = fit.report.fronts.map(f => f.widthM), budget = frontTriangleBudget(widths.length ? widths : intent.fronts.map(() => 0));
-    g(pand, 'triangle-budget', t.length <= budget, t.length, `<= ${budget}: ${FRONT_BUDGET.perMetre} per metre of front, ${FRONT_BUDGET.floor}..${FRONT_BUDGET.ceiling} per front (${widths.map(w => `${w} m`).join(', ') || intent.fronts.length})`);
+    // A baked shop room is the shop's interior, not its front: counted on its own budget (shop-room-budget), not the front's.
+    const roomTris = rooms.get(intent.id)?.triangles ?? 0, frontTris = t.length - roomTris;
+    // Each room's shell and props cost about the same in a narrow window, so a room counts at least SHOP_ROOM_MIN_M of glass
+    // (two 1.1 m windows of one luggage shop, hooft-29-63 161622: 1196 triangles against 999 by glass width alone).
+    if (roomTris) { const rs = rooms.get(intent.id)!.rooms, glassM = rs.reduce((a, r) => a + r.widthM, 0), roomBudget = Math.round(SHOP_ROOM_BUDGET_PER_M * Math.max(2, rs.reduce((a, r) => a + Math.max(SHOP_ROOM_MIN_M, r.widthM), 0)));
+      g(pand, 'shop-room-budget', roomTris <= roomBudget, roomTris, `<= ${roomBudget}: ${SHOP_ROOM_BUDGET_PER_M} per metre of shop glass, ${SHOP_ROOM_MIN_M} m at least per room (${glassM.toFixed(1)} m in ${rs.length})`); }
+    g(pand, 'triangle-budget', frontTris <= budget, frontTris, `<= ${budget}: ${FRONT_BUDGET.perMetre} per metre of front, ${FRONT_BUDGET.floor}..${FRONT_BUDGET.ceiling} per front (${widths.map(w => `${w} m`).join(', ') || intent.fronts.length})`);
     const recipe = ground.facts[i].roofSource;
     if (recipe?.kind === 'front') {
       // A front roof is bounded by its crown line (the gable top, the attic cap, a tower on the cornice), not by LoD2.2;
@@ -921,6 +948,6 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     interference.push(item);
   }
   const instancing = planInstancing(intents, sizes, perPand.map(p => p.triangles));
-  return {...(paintReturns ? {returns: [...returns.values()]} : {}), ...(photoCrowns ? {photoCrowns} : {}), ...(recipeRoofs ? {recipeRoofs} : {}), ...(options.kitRetail ? {kitRetail: {decisions: Object.fromEntries(kitDecisions ?? []), corners: [...corners.values()].flat()}} : {}), ...(ground.rowClamps ? {rowClamps: ground.rowClamps} : {}), instancing, slitsClosed: slits.closed, frontSnaps, rears: intents.map(x => rears.get(x.id)).filter((r): r is RearReport => !!r), chunk, ground, gates, interference, perPand, passed: gates.every(x => x.pass) && interference.every(x => x.pass)};
+  return {...(paintReturns ? {returns: [...returns.values()]} : {}), ...(face.continuity.shopRooms ? {shopRooms: [...rooms.values()]} : {}), ...(photoCrowns ? {photoCrowns} : {}), ...(recipeRoofs ? {recipeRoofs} : {}), ...(options.kitRetail ? {kitRetail: {decisions: Object.fromEntries(kitDecisions ?? []), corners: [...corners.values()].flat()}} : {}), ...(ground.rowClamps ? {rowClamps: ground.rowClamps} : {}), instancing, slitsClosed: slits.closed, frontSnaps, rears: intents.map(x => rears.get(x.id)).filter((r): r is RearReport => !!r), chunk, ground, gates, interference, perPand, passed: gates.every(x => x.pass) && interference.every(x => x.pass)};
 }
 export {chunkFrame};
