@@ -10,6 +10,9 @@
   but `iron-balconies` (slab z 3.86-4.08 at the first-floor sill, in FIRST so it draws first) plus the dice `flower-boxes`
   (box z 3.95-4.4 on the same sills), found with scripts/feedback/extras-of.ts. A wall that drew iron balconies now skips
   dice flower boxes; a stated box (registerForce) still draws. Pinned in facadeNoDiceLines.test.ts.
+- 326cab36 (Dr. Falafel, "right idea, way too low poly"; David then "yes copy" on the abstract-vs-likeness question): the
+  window mascot in kiosk-dr-falafel-builder.ts `figure` went from 6 flat blocks to ~20 decals (toque puffs and band, pink
+  face role bloomC with eyes and smile, shoulders, sleeves, hands, apron, trousers, shoes, waving arm). 2255 tris (was 2076).
 
 ## The skipper's helm in boat first person (2026-12-18)
 
