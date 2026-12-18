@@ -3,6 +3,21 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Take the helm in first person on the canals",
+      "text": "In boat mode's first-person view you now sit at the helm of a small rental sloop: the cream gunwales run ahead to the bow tip, and a white console with a black wheel stands in front of you. The wheel turns as you steer. Add ?boatHud=0 to the address to hide it.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-boat-helm-desktop.jpg",
+          "alt": "First-person boat view by the Sint Antoniessluis, before and after: the after frame shows the boat's bow, gunwales and steering wheel in the lower half"
+        },
+        {
+          "src": "whats-new/2026-12-18-boat-helm-iphone.jpg",
+          "alt": "The same on a phone: the bow and the console under the touch controls"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
       "title": "No more green boxes by front doors",
       "text": "The flat green blocks with pink tops that stood beside some front doors (meant as little facade gardens) are gone unless a house's description says it has one; they read as placeholder bins next to the buildings.",
       "images": []

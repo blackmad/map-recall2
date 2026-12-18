@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## The skipper's helm in boat first person (2026-12-18)
+
+- David: "when in canalboat FPS mode, can we get a bit of the view this guy driving the boat would have? a bit of the
+  steering console, a bit of the boat tip?" (reference: an Eco Boats self-drive sloop, white interior, cream gunwale,
+  dark green hull, pedestal console with a black wheel).
+- `engine/boatHud.ts`: the boat as flat arrays (558 triangles: hull 294, wheel 264), drawn by the bike's layer
+  (`bikeHudLayer.ts`, `kind: 'boat'`) after the world over a cleared depth: 2 draw calls, no textures. Unlike the bike
+  it is at true size round the eye (no lift/push): the bow is 4.9 m ahead and already in frame, so a lens change or a
+  look down shows more or less of the boat as from a real helm. Only the console sits a little forward and up of a real
+  one so the wheel's top shows. The wheel turns 3x the bars' eased steer; no lean, no bob.
+- Shown when `setPlayerBoat` is visible (boat mode and the canal-boat ferry) and first person is on; `?boatHud=0` /
+  `window.__canalRecallBoatHud = false` turn it off. Checks: `boatHud.test.ts` (bow and wheel on screen at desktop and
+  portrait aspects, triangle cap), `tests/e2e/boat-hud.spec.ts` (drawn in boat FPS, 2 calls, wheel follows steer,
+  gone in chase, off flag; `BOAT_HUD_FRAMES=1` writes frames).
+- On a phone the wheel sits under the touch steering buttons; the bow and gunwales still read. Not done: no flag,
+  no seats or passengers, no hull roll on turns.
 ## Cmd-K aliases: the LJG synagogue (2026-12-18)
 
 - David could not find the Liberaal Joodse Gemeente synagogue in Cmd-K: the extract names it only "LJG". Landmarks now carry

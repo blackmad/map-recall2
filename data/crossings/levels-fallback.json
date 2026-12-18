@@ -1,0 +1,13 @@
+{
+  "note": "Records the level model cannot beat: under ?levels=1 they keep the registered record's heights (scripts/own-ground/levels-heights.ts FALLBACK). Reasons from check:viaducts --registered-only --levels against the registered run, 2026-12-18 (lane levels-step1-20261218).",
+  "records": {
+    "auto-ringweg-west-3425-3389": "saddle 0.16 m > 0.15 (registered passes)",
+    "auto-ringweg-west-3945-2203": "saddle 0.35 m > 0.15 (registered passes)",
+    "a10-coen-junction-over-rail": "deck edge faults 499.4 m2 > 381.5 + 5 %",
+    "solitudolaan-rail": "deck edge faults 115.5 m2 > 103.9 + 5 %",
+    "houtmankade-under-rail": "deck edge faults 142.3 m2 > 134.8 + 5 %",
+    "auto-hederabrug-1496-2394": "deck edge faults 299.2 m2 > 284.7 + 5 %",
+    "auto-motorway-link-bridge-viaduct-layer-1-3880-1177": "deck edge faults 331.1 m2 > 314.5 + 5 %",
+    "auto-ringweg-zuid-3636-3628": "deck edge faults 100.5 m2 > 93 + 5 %"
+  }
+}
