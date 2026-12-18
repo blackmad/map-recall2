@@ -124,7 +124,6 @@
       "shopfront": {
        "colour": "#ecebe4",
        "fascia": true,
-       "name": "Ristorante Sardegna",
        "display": "#b09070",
        "entrance": "right",
        "glazing": "split",
@@ -245,7 +244,6 @@
       "shopfront": {
        "colour": "#3a2422",
        "fascia": true,
-       "name": "1 Amsterdam",
        "display": "#a08060",
        "entrance": "centre",
        "glazing": "split",
@@ -478,7 +476,6 @@
       "shopfront": {
        "colour": "#2a2826",
        "fascia": true,
-       "name": "Bril Amsterdam",
        "display": "#a89878",
        "entrance": "left",
        "glazing": "split",
@@ -600,13 +597,7 @@
       "shopfront": {
        "colour": "#3a2226",
        "fascia": true,
-       "name": "Paris XL",
        "display": "#c8b090",
-       "sign": {
-        "text": "PARIS XL",
-        "textColour": "#e8a8c0",
-        "span": 0.5
-       },
        "entrance": "centre",
        "glazing": "split",
        "displayWindows": 2,
@@ -714,21 +705,10 @@
       "shopfront": {
        "colour": "#2c2420",
        "fascia": true,
-       "name": "Bakkerij",
        "display": "#c8a070",
-       "sign": {
-        "text": "BAKKERIJ",
-        "textColour": "#f0ece0",
-        "mount": "awning",
-        "span": 0.4
-       },
        "entrance": "left",
        "glazing": "split",
        "displayWindows": 2,
-       "awning": {
-        "style": "fabric-dutch",
-        "colour": "#6a4a3a"
-       },
        "evidence": "strip 2022-03-21 x 1061-1290: a brown fabric awning whose valance is lettered BAKKERIJ ... in white (the second word half legible), a bakery display",
        "stallriser": "low",
        "stallriserColour": "#2c2420"
@@ -1034,7 +1014,6 @@
       "shopfront": {
        "colour": "#ecebe4",
        "fascia": true,
-       "name": "Bellerose",
        "display": "#c8b8a0",
        "entrance": "right",
        "glazing": "single",

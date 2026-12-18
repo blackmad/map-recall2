@@ -142,19 +142,10 @@
       "shopfront": {
        "colour": "#1e1e1c",
        "fascia": true,
-       "name": "Bodes & Bode",
        "display": "#a89878",
        "entrance": "left",
        "glazing": "split",
        "displayWindows": 2,
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#262624",
-        "extent": {
-         "from": 0.4,
-         "to": 1
-        }
-       },
        "evidence": "strip 2025-07-30 x 0-273: a black timber pui with small-paned doors and display cases, a black fabric awning over the right half; 2023-01-10 the same dark front",
        "stallriser": "low",
        "stallriserColour": "#1e1e1c"
@@ -389,15 +380,10 @@
       "shopfront": {
        "colour": "#2a2826",
        "fascia": true,
-       "name": "Menno Kroon",
        "display": "#9a7868",
        "entrance": "centre",
        "glazing": "split",
        "displayWindows": 2,
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#7a8694"
-       },
        "evidence": "strip 2022-03-21 x 500-719: a grey-blue fabric awning lettered in magenta script (not legible), buckets of flowers in front; 2025-07-30 a glazed canopy and yellow parasols over the flowers",
        "stallriser": "low",
        "stallriserColour": "#2a2826"
@@ -517,7 +503,6 @@
       "shopfront": {
        "colour": "#1c1c1a",
        "fascia": true,
-       "name": "Marlies Dekkers",
        "display": "#e0d0b8",
        "entrance": "left",
        "glazing": "single",

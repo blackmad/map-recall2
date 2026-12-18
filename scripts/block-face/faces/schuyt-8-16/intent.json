@@ -246,14 +246,7 @@
       "shopfront": {
        "colour": "#5a3c28",
        "fascia": true,
-       "name": "Boekhandel Mulder",
        "display": "#b89870",
-       "sign": {
-        "text": "Mulder",
-        "textColour": "#f0ece0",
-        "span": 0.4,
-        "align": "left"
-       },
        "entrance": "right",
        "glazing": "split",
        "displayWindows": 2,
@@ -382,7 +375,6 @@
       "shopfront": {
        "colour": "#3a2a22",
        "fascia": true,
-       "name": "Buise",
        "display": "#c8b8a0",
        "entrance": "right",
        "glazing": "single",
@@ -497,15 +489,10 @@
       "shopfront": {
        "colour": "#2a2422",
        "fascia": true,
-       "name": "Van Dam",
        "display": "#a88a68",
        "entrance": "centre",
        "glazing": "split",
        "displayWindows": 2,
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#a0303a"
-       },
        "evidence": "strip 2025-07-30 x 698-921: a red fabric awning the width of the front over a dark glazed brasserie and a terrace under parasols",
        "stallriser": "low",
        "stallriserColour": "#2a2422"
@@ -632,15 +619,10 @@
       "shopfront": {
        "colour": "#2a2422",
        "fascia": true,
-       "name": "Van Dam",
        "display": "#a88a68",
        "entrance": "centre",
        "glazing": "split",
        "displayWindows": 2,
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#a0303a"
-       },
        "evidence": "strip 2025-07-30 x 921-1183: the red awning of the brasserie runs on over the whole front, parasols in front",
        "stallriser": "low",
        "stallriserColour": "#2a2422"

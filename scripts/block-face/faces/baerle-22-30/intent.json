@@ -264,19 +264,13 @@
        "colour": "#e2e0da",
        "fascia": true,
        "fasciaColour": "#e2e0da",
-       "name": "Essentiel Antwerp",
        "display": "#38342f",
        "entrance": "none",
        "glazing": "transom",
        "displayWindows": 2,
        "stallriser": "low",
        "stallriserColour": "#e2e0da",
-       "evidence": "strip 2024-12-11 x 546-813 and the 2023-01-10 and 2025-07-30 captures: a white rendered pui, one wide dark-glazed window under a transom row, a dark glazed door at the right; 2025-07-30 reads ESSENTIEL ANTWERP in black capitals on the white fascia (two lines). The 2022-01-11 panorama shows the previous tenant's dark timber pui. The glazed door at the right is drawn as the last dark pane (a kit door leaves the wall above it unpainted).",
-       "sign": {
-        "text": "ESSENTIEL ANTWERP",
-        "textColour": "#1c1c1c",
-        "span": 0.5
-       }
+       "evidence": "strip 2024-12-11 x 546-813 and the 2023-01-10 and 2025-07-30 captures: a white rendered pui, one wide dark-glazed window under a transom row, a dark glazed door at the right; 2025-07-30 reads ESSENTIEL ANTWERP in black capitals on the white fascia (two lines). The 2022-01-11 panorama shows the previous tenant's dark timber pui. The glazed door at the right is drawn as the last dark pane (a kit door leaves the wall above it unpainted)."
       }
      }
     ],
@@ -394,13 +388,7 @@
        "colour": "#262a26",
        "fascia": true,
        "fasciaColour": "#262a26",
-       "name": "Oogappel",
        "display": "#e0b878",
-       "sign": {
-        "text": "OOGAPPEL",
-        "textColour": "#e8e4dc",
-        "span": 0.4
-       },
        "entrance": "right",
        "glazing": "transom",
        "displayWindows": 2,
@@ -464,13 +452,7 @@
        "colour": "#1e201e",
        "fascia": true,
        "fasciaColour": "#1e201e",
-       "name": "Reflections",
        "display": "#c8a878",
-       "sign": {
-        "text": "REFLECTIONS",
-        "textColour": "#e0dcd4",
-        "span": 0.35
-       },
        "entrance": "left",
        "glazing": "split",
        "displayWindows": 2,

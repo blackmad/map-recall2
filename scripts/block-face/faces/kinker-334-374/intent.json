@@ -49,19 +49,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Toko Restu",
-      "sign": {
-       "text": "Toko Restu",
-       "textColour": "#c8302a",
-       "mount": "fascia",
-       "background": "#f2efe6"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 1: white fascia, red \"... Restu\" lettering; OSM amenity=restaurant Toko Restu"
      }
     }
@@ -124,13 +113,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Super Service",
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 2: white fascia with blue and red lettering (not legible as Super Service); OSM shop=dry_cleaning Super Service"
      }
     }
@@ -193,19 +177,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Royal Kapsalon",
-      "sign": {
-       "text": "Royal Kapsalon",
-       "textColour": "#1d3b78",
-       "mount": "fascia",
-       "background": "#f2efe6"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 3: white fascia \"ROYAL KAPSALON\"; OSM shop=hairdresser"
      }
     }
@@ -268,17 +241,12 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "#6fb43a",
-      "fascia": true,
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#6fb43a",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#6fb43a",
       "evidence": "strip.jpg pand 4: green fascia with a logo, green shop"
      }
     }
@@ -335,13 +303,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2826",
-      "fascia": false,
-      "name": "Chada",
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2a2826",
       "evidence": "strip.jpg pand 5: dark front, gold Thai ornament in the window; OSM shop=massage Chada"
      }
     }
@@ -404,19 +367,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2826",
-      "fascia": true,
-      "name": "Yamie Pastabar",
-      "sign": {
-       "text": "Yamie Pastabar",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#1f1f1f"
-      },
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2a2826",
       "evidence": "strip.jpg pand 6: black fascia \"YAMIE PASTABAR\", shutter half down; OSM amenity=restaurant"
      }
     }
@@ -478,23 +430,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Shavenn",
-      "sign": {
-       "text": "Shavenn",
-       "textColour": "#1f1f1f",
-       "mount": "fascia",
-       "background": "#f2efe6"
-      },
-      "entrance": "right",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 7: white fascia \"SHAVENN salon\"; OSM shop=hairdresser"
      }
     }
@@ -545,23 +486,12 @@
      "evidence": "palette-from-strip.ts --face=kinker-334-374: wall median #544635 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Happy Snack",
-      "sign": {
-       "text": "Happy Snack",
-       "textColour": "#d2232a",
-       "mount": "fascia",
-       "background": "#f2efe6"
-      },
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg: white fascia with red \"Happy Snack\"; OSM amenity=fast_food"
      }
     }
@@ -609,17 +539,12 @@
      "evidence": "palette-from-strip.ts --face=kinker-334-374: wall median #504636 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#5a2a24",
-      "fascia": false,
-      "name": "Himalaya",
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#5a2a24",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg: dark red-brown pui, small lettering not legible; OSM shop=massage Himalaya"
      }
     }
@@ -667,17 +592,12 @@
      "evidence": "palette-from-strip.ts --face=kinker-334-374: wall median #524435 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2826",
-      "fascia": false,
-      "name": "All Skin Clinic",
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#2a2826",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg: dark front, a parking sign in front; OSM shop=beauty All Skin Clinic"
      }
     }
@@ -725,23 +645,12 @@
      "evidence": "palette-from-strip.ts --face=kinker-334-374: wall median #514535 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Droomgordijnen",
-      "sign": {
-       "text": "Droomgordijnen",
-       "textColour": "#c8302a",
-       "mount": "fascia",
-       "background": "#f2efe6"
-      },
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg: white fascia, red \"Droomgordijnen\"; OSM shop=curtain"
      }
     }
@@ -790,16 +699,12 @@
     },
     "storeys": 4,
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 12: white pui, no legible name"
      }
     }
@@ -843,19 +748,8 @@
      "evidence": "palette-from-strip.ts --face=kinker-334-374: wall median #514435 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Infinity Kitchen",
-      "sign": {
-       "text": "Infinity Kitchen",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#2a2826"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 13: dark fascia \"INFINITY KITCHEN\", white pui; OSM amenity=restaurant"
      }
     }
@@ -920,17 +814,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#5a2a24",
-      "fascia": false,
-      "name": "Mountain Nepal",
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#5a2a24",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2826"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 14: a small shop left, a tall pointed (Gothic) brick-arched house entrance right; OSM amenity=restaurant Mountain Nepal"
      }
     }
@@ -982,13 +871,8 @@
      "evidence": "palette-from-strip.ts --face=kinker-334-374: wall median #453d2f on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Hookah Lounge",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 15: white pui and fascia, lettering not legible; OSM amenity=hookah_lounge"
      }
     }
@@ -1038,13 +922,8 @@
      "evidence": "palette-from-strip.ts --face=kinker-334-374: wall median #4b4132 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Kinker",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 16: white pui and fascia with small red lettering (not legible); OSM shop=tobacco Kinker"
      }
     }
@@ -1099,50 +978,24 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#1f2a3f",
-        "fascia": true,
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#1f2a3f",
         "evidence": "strip.jpg pand 17 module 1: dark blue pui, small lettering not legible"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#1f1f1f",
-        "fascia": true,
-        "name": "Baroud",
-        "sign": {
-         "text": "Baroud",
-         "textColour": "#c9a85a",
-         "mount": "fascia",
-         "background": "#1f1f1f"
-        },
-        "entrance": "right",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#1f1f1f",
         "evidence": "module 2: black fascia, gold \"BAROUD\"; OSM shop=hairdresser Baroud"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#1f1f1f",
-        "fascia": true,
-        "name": "Gold Center Amsterdam",
-        "sign": {
-         "text": "Juwelier",
-         "textColour": "white",
-         "mount": "fascia",
-         "background": "#1f1f1f"
-        },
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#1f1f1f",
         "evidence": "module 3: black fascia \"GOLD CENTER ... JUWELIER\"; OSM shop=jewelry"
        }
       }
@@ -1195,28 +1048,20 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#ece4d0",
-        "fascia": true,
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "#ece4d0",
         "residentialDoor": {
          "side": "left",
          "colour": "#5a5a5a"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 18 module 1: cream pui, dark fascia lettering not legible"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#ece4d0",
-        "fascia": true,
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#ece4d0",
         "evidence": "strip.jpg pand 18 module 2: cream pui"
        }
       }

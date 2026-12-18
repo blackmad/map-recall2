@@ -9,6 +9,7 @@
  * lines (snapped to the group median when 3DBAG agrees within `maxGroupSpreadM`;
  * otherwise left as surveyed and reported, because photo and survey disagree).
  */
+import {bakedTenant} from './tenantStrip.ts';
 import {NodeIO} from '@gltf-transform/core';
 import * as T from 'three';
 import {KHRMaterialsUnlit, KHRMeshQuantization} from '@gltf-transform/extensions';
@@ -812,6 +813,12 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
   // Front view of the compiled chunk: no roof (this pand's or a deep neighbour's) shows over a full-front gable crown.
   for (const r of roofsBehindCrowns(intents, ground.facts, tris, frame))
     g(m6(r.pand), 'roof-behind-crown', r.own.aboveM <= 0.05, {aboveM: r.own.aboveM, atM: r.own.atM, ...(r.neighbour && r.neighbour.aboveM > 0.05 ? {neighbourAboveM: r.neighbour.aboveM, neighbourAtM: r.neighbour.atM, neighbour: m6(r.neighbour.roofOf)} : {})}, 'compiled chunk, square front view: behind a full-front gable crown the pand\'s own roof stays under the crown (<= 5 cm); a neighbour\'s roof over it is reported, not gated');
+  // No business baked into the model (tenantStrip.ts, owner 2026-12-18): the face's own shopfronts, before the kit-retail
+  // variant letters live names into its boards, carry no name, lettered sign (a drawn brand logo excepted) or fabric awning.
+  for (const h of houseIntents(face)) {
+    const why = h.fronts.flatMap((f, k) => bakedTenant(f.shopfront).map(w => `${f.id ?? k}: ${w}`));
+    g(h.pandId.slice(-6), 'baked-tenant', !why.length, why.length ? why : 0, 'no business name, lettered sign or fabric awning on a shopfront: an ordinary shop is a retailSlot, a kept display front a blank board (tenantStrip.ts); the live layer draws the tenant');
+  }
   for (const [i, intent] of intents.entries()) {
     const pand = intent.pandId.slice(-6), fit = fitIntent(intent, ground.facts[i]), t = tris[i];
     const roof = t.filter(x => ['roofTile', 'slate', 'bitumen'].includes(x.slot)).flatMap(x => x.p.map(v => v[1]));

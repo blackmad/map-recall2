@@ -274,7 +274,6 @@
       "shopfront": {
        "colour": "#e8e5dc",
        "fascia": false,
-       "name": "Cartier",
        "display": "#c9a46a",
        "entrance": "none",
        "glazing": "single",
@@ -1006,13 +1005,7 @@
        "colour": "#8c8a84",
        "fascia": true,
        "fasciaColour": "#8c8a84",
-       "name": "Maura",
        "display": "#c8a868",
-       "sign": {
-        "text": "MAURA",
-        "textColour": "#f4f2ec",
-        "span": 0.45
-       },
        "entrance": "left",
        "glazing": "split",
        "displayWindows": 2,
@@ -1111,13 +1104,7 @@
        "colour": "#1c1c1a",
        "fascia": true,
        "fasciaColour": "#1c1c1a",
-       "name": "DITA",
        "display": "#b89a62",
-       "sign": {
-        "text": "DITA",
-        "textColour": "#d8bf86",
-        "span": 0.4
-       },
        "entrance": "right",
        "glazing": "single",
        "stallriser": "low",
@@ -1223,13 +1210,7 @@
        "colour": "#e9e5da",
        "fascia": true,
        "fasciaColour": "#ece8de",
-       "name": "Fabiana Filippi",
        "display": "#e0c080",
-       "sign": {
-        "text": "FABIANA FILIPPI",
-        "textColour": "#b89656",
-        "span": 0.85
-       },
        "entrance": "right",
        "glazing": "single",
        "stallriser": "low",

@@ -33,6 +33,13 @@ export const RETAIL_VOID = {
   pierDepthM: 0.08,
   /** Nominal trim of the void opening (no frame is drawn; the library's bounds checks read it). */
   trimM: 0.04,
+  /** Under an arched head (`RetailSlotIntent.head`): the open bay keeps at least this height under its transom (m). */
+  archVoidM: 2.4,
+  /** The arched fanlight's frame, and the straight run of its pane under the arch (m). */
+  fanTrimM: 0.08,
+  fanStraightM: 0.1,
+  /** A head whose rise would come out under this (m) for want of room is left off: the bay stays square. */
+  fanMinRiseM: 0.15,
 } as const;
 
 /** One open retail bay of a front: facade x (`leftM`, `widthM`), heights over the facade's ground, as the fit lays it. */
@@ -50,8 +57,25 @@ export function retailSlotShop(f: FrontIntent): FrontIntent {
   const s = slotOf(f.retailSlot!);
   const shop: ShopfrontIntent = {colour: s.paint ?? '#2a2a2a', fascia: false, entrance: 'none', glazing: 'single',
     ...(s.awning ? {awning: s.awning} : {}), ...(s.residentialDoor ? {residentialDoor: s.residentialDoor} : {}),
-    ...(s.shopShare !== undefined ? {shopShare: s.shopShare} : {}), ...(s.bays ? {bays: s.bays} : {}), ...(s.storeys ? {storeys: s.storeys} : {})};
+    ...(s.shopShare !== undefined ? {shopShare: s.shopShare} : {}), ...(s.bays ? {bays: s.bays} : {}), ...(s.storeys ? {storeys: s.storeys} : {}), ...(s.head ? {head: s.head} : {})};
   return {...f, shopfront: shop};
+}
+
+/**
+ * An arched bay (`RetailSlotIntent.head`) over the span `[leftM, leftM + widthM]` whose square void would run from
+ * `bottomM` to `topM`: the arch stays architecture, a fixed fanlight (pui paint frame, glass) under the head, on a stone
+ * transom (the void's lintel band), and the open bay stops under the transom. The rise is the shop glass's
+ * (fit.ts `shopDisplay`: a round head is half the pane, a segmental one 0.18 of the span), cut down so the bay keeps
+ * `archVoidM`; null when that leaves under `fanMinRiseM` (the bay stays square). Pure.
+ */
+export function retailFanlight(head: 'round' | 'segmental', id: string, leftM: number, widthM: number, bottomM: number, topM: number):
+  {voidHeightM: number; fan: {id: string; leftM: number; bottomM: number; widthM: number; heightM: number; riseM: number}} | null {
+  const v = RETAIL_VOID, ideal = head === 'round' ? (widthM - 2 * v.fanTrimM) / 2 : 0.18 * widthM;
+  const room = topM - bottomM - v.archVoidM - v.lintelBandM - 2 * v.fanTrimM - v.fanStraightM;
+  const riseM = Math.round(Math.min(ideal, room) * 1000) / 1000;
+  if (!(riseM >= v.fanMinRiseM)) return null;
+  const heightM = Math.round((riseM + 2 * v.fanTrimM + v.fanStraightM) * 1000) / 1000, fanBottom = Math.round((topM - heightM) * 1000) / 1000;
+  return {voidHeightM: Math.round((fanBottom - v.lintelBandM - bottomM) * 1000) / 1000, fan: {id, leftM, bottomM: fanBottom, widthM, heightM, riseM}};
 }
 
 /**
