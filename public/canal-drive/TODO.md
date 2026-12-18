@@ -106,6 +106,13 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   drawing; a covered-passage candidate). Saddle tolerance stays 0.15 m (23 rows fail by 0.15–0.25 m, list in the
   records lane's report). Held for hand records: stations (Zuid, Noorderpark, Strawinskylaan), three rail rows with no
   axis, Westrandweg (AHN tile reads big-endian).
+- **P2, parked (outside the ring): Nieuwe Hemweg over the Westpoort / Hemboog rail yard.** David (build 52b6a4d,
+  `?travel=car`): should be a viaduct, drawn as earth humps across the tracks with guardrails at grade; the ride follows
+  the grass median, not a carriageway, and the left turn at the junction ~0.26 km in is not offered. Likely the deck
+  is interpolated as relief while the road stays at grade, and the drive graph uses a merged centreline; may belong to
+  the routing lane. Not diagnosed or pinned yet (stopped to save tokens; David: inside the ring first).
+- **Paused to save tokens:** A1 undeclared-step measure (lane/ground-steps-a1-20261218) and B1 marking census
+  (lane/marking-census-b1-20261218) restart after Lane L or G2c finishes; at most 2 lanes at once.
 - **Void-end decks, later:** the Noord decks near 4.919, 52.389 sit on a lid over the tracks (DSM ~4.3 NAP, DTM
   void), so the relief under them is invented; frames show no regression (ground-rail-ends 5b2cc19fd7). Candidate for
   a hand record or a cover, not urgent.
