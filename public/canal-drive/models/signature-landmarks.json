@@ -68173,10 +68173,10 @@
       "bytes": 35624,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "be4f96c135fc10f7",
+        "sourceHash": "645a80aa6c7c9f4f",
         "buildVersion": 6,
-        "bytes": 5436,
-        "triangles": 39
+        "bytes": 5580,
+        "triangles": 45
       }
     },
     "kiosk-mr-blou": {
