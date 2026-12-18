@@ -482,6 +482,17 @@ function ringEdges(ring: number[][], origin: Origin, hole: boolean): Edge[] {
 type LidMesh = { xy: number[]; index: number[] };
 /** An upward face's shade under the fixed light (matches the roof shading formula for n = up). */
 const LID_SHADE = BAKED_LID_SHADE;
+/** A raised part's underside (a soffit, lit only by the bounce): darker than any wall. */
+const UNDERSIDE_SHADE = 0.55;
+/** A part starting this high or more gets an underside (a part on a 0.3 m plinth step is not seen from below). */
+export const PART_UNDERSIDE_MIN_M = 2;
+/** `?partUndersides=0` (env PART_UNDERSIDES=0; in a worker only where the page forwards it): raised parts stay open below. Default on. */
+export function partUndersidesOn(): boolean {
+  const g = globalThis as { __canalRecallPartUndersides?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallPartUndersides === 'boolean') return g.__canalRecallPartUndersides;
+  const q = g.location?.search ? /[?&]partUndersides=([01])\b/.exec(g.location.search)?.[1] : undefined;
+  return (q ?? g.process?.env?.PART_UNDERSIDES) !== '0';
+}
 
 /** A flat lid over every polygon (courtyards kept open) at the wall top, as shared vertices plus earcut indices facing up. */
 function lidMesh(b: MeshBuilding, origin: Origin): LidMesh | null {
@@ -1315,14 +1326,14 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     doorRect?: PieceRect; /** A door the recess pass leaves flat, and why (counted in `kinds`). */ doorFlat?: 'traced' | 'unread' };
   /** Contact shade: a building's parts that shade its walls (registered extras and the mesh's own cornice, ShadeRect) and its foot. */
   type WallShadeSource = { rects: ShadeRect[]; foot: number | null };
-  const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput; shade?: WallShadeSource }> = [];
+  const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; under?: LidMesh; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput; shade?: WallShadeSource }> = [];
   type SurfaceCandidate = { entry: number; areaM2: number; coarse: boolean; furniture: SignTri[]; lip: StreetCrownTri[]; box: StreetCrownTri[]; boxAt: [number, number, number] | null };
   const surfaceCandidates: SurfaceCandidate[] = [];
   const copingsByZ = new Map<number, [number, number][][]>();
   let lipWalls: { grid: SegmentGrid; segs: number[]; owners: number[]; bs: MeshBuilding[] } | null = null;
   const surfaceStats = { furniture: 0, lip: 0, box: 0, furnitureDropped: 0, lipDropped: 0, boxDropped: 0 };
   let signTotal = 0, extrasTotal = 0, gardenTotal = 0;
-  let quadTotal = 0, wallTotal = 0, roofTotal = 0, lidVerts = 0, lidIndices = 0;
+  let quadTotal = 0, wallTotal = 0, roofTotal = 0, lidVerts = 0, lidIndices = 0, underVerts = 0, underIndices = 0;
   const kxLocal = mPerDegLng(origin.lat);
   /** `shell`: the touch LOD away from the rider — one wall quad per wall, a flat lid, nothing else. */
   const shell = mode === 'shell';
@@ -1925,6 +1936,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     const walled = mode === 'walls', shellMode = mode === 'shell';
     const lid = (walled || shellMode) && !b.surveyedEnvelope && b.lid && (!b.roof || !roof.length || b.roof.plan.keepLid) ? lidMesh(b, origin) : null;
+    // Feedback b38d7589 (Europaboulevard, the stacked nhow RAI blocks: "I can see the sky through it"): a building part
+    // that starts in the air (OSM min_height, a cantilevered block) had no floor, so from below it showed the sky through
+    // its open bottom. It now gets an underside, facing down, in its wall colour (`?partUndersides=0` off).
+    const under = (walled || shellMode) && !b.surveyedEnvelope && b.minHeightM > PART_UNDERSIDE_MIN_M && b.plainLayer !== undefined && partUndersidesOn() ? lidMesh(b, origin) ?? undefined : undefined;
     // Walls mode carries the signature storefront; extras mode only the extras.
     const signExposed = walled && b.signature && b.lid ? edges.filter(e => !e.hole && !hiddenByNeighbour(e, b)) : [];
     const sign: SignTri[] = [...frontageTriangles,...(walled && b.signature && b.lid ? signatureTris(b.signature, signExposed.filter(e => doorAllowed.has(e)), signExposed, edges, b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin) : [])];
@@ -2117,9 +2132,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // holds its bottom row below its foot (look/cityLook.ts CITY_CELL_FLOOR), but plain brick carries on down. Its v is
     // raised by whole repeats so the drape never takes it under 0 (no visible change: the layer repeats every 1 in v).
     if (mode === 'walls' && !recordMode && b.plainLayer !== undefined) for (const q of visibleQuads) if (q.layer === b.plainLayer && q.z0 <= PLAIN_FOOT_Z_M) liftPlainV(q);
-    quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
+    quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, ...(under ? { under } : {}), sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
     quadTotal += visibleQuads.length; wallTotal += walls; roofTotal += roof.length;
     if (lid) { lidVerts += lid.xy.length / 2; lidIndices += lid.index.length; }
+    if (under) { underVerts += under.xy.length / 2; underIndices += under.index.length; }
   }
 
   if (surfaceCandidates.length) {
@@ -2224,11 +2240,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     for (const d of c.decals) { wallVerts -= d.a.length; wallIndices -= d.tris.length; }
     c.decals = [];
   }
-  const vertexCount = wallVerts + roofTotal * 3 + lidVerts + signTotal * 3;
+  const vertexCount = wallVerts + roofTotal * 3 + lidVerts + underVerts + signTotal * 3;
   const positions = new Float32Array(vertexCount * 3), uvs = new Float32Array(vertexCount * 2);
   const layers = new Uint8Array(vertexCount), tints = new Uint8Array(vertexCount * 4), accents = new Uint8Array(vertexCount * 4);
   const thin = new Uint8Array(vertexCount * 2);
-  const indices = new Uint32Array(wallIndices + roofTotal * 3 + lidIndices + signTotal * 3);
+  const indices = new Uint32Array(wallIndices + roofTotal * 3 + lidIndices + underIndices + signTotal * 3);
   const ranges: VertexRange[] = [];
   const recWalls = recordMode ? new Float32Array(vertexCount * 3) : null, recRecs = recordMode ? new Uint16Array(vertexCount) : null, recKinds = recordMode ? new Uint8Array(vertexCount) : null;
   const recInputs: FacadeRecordInput[] = [];
@@ -2239,7 +2255,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   const addKind = (kind: string, tris: number) => { if (tris) kinds[kind] = (kinds[kind] ?? 0) + tris; };
   addKind('sliver-seam', sliverSeamQuads);
   let v = 0, q = 0, ti = wallIndices, wi = 0;
-  for (const [bi, { b, quads, roof, lid, sign, extraTris, recInput, shade }] of quadsByBuilding.entries()) {
+  for (const [bi, { b, quads, roof, lid, under, sign, extraTris, recInput, shade }] of quadsByBuilding.entries()) {
     // Contact shade: every wall vertex of the building carries its foot (tint.a) and crown/ao (accent.a) codes.
     const contactWalls = contacts && shade ? shade : null;
     if (!quads.length && !roof.length && !lid && !sign.length) continue;
@@ -2412,6 +2428,22 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       }
       for (const k of lid.index) indices[ti++] = base + k;
       addKind('lid', lid.index.length / 3);
+    }
+    if (under) {
+      // The underside of a raised part: the lid's triangles at the part's base, wound to face down, a soffit's shade.
+      const [ur, ug, ub] = parseHex(b.wallHex), base = v, z = b.minHeightM;
+      for (let k = 0; k < under.xy.length; k += 2) {
+        positions[v * 3] = under.xy[k]; positions[v * 3 + 1] = under.xy[k + 1]; positions[v * 3 + 2] = z;
+        uvs[v * 2] = under.xy[k] / 4; uvs[v * 2 + 1] = under.xy[k + 1] / 4;
+        layers[v] = b.plainLayer!;
+        tints[v * 4] = ur; tints[v * 4 + 1] = ug; tints[v * 4 + 2] = ub; tints[v * 4 + 3] = UNDERSIDE_SHADE * 255;
+        accents[v * 4] = accents[v * 4 + 1] = accents[v * 4 + 2] = accents[v * 4 + 3] = 255;
+        thin[v * 2 + 1] = shell ? THIN_CLASS.shell : THIN_CLASS.lid;
+        if (recordMode) recPut(v, 0, 0, 0, recIndex, REC_KIND.roof);
+        v++;
+      }
+      for (let k = 0; k < under.index.length; k += 3) { indices[ti++] = base + under.index[k]; indices[ti++] = base + under.index[k + 2]; indices[ti++] = base + under.index[k + 1]; }
+      addKind('underside', under.index.length / 3);
     }
     const extrasFrom = sign.length - extraTris;
     // The near-room tier: a room bay's pane leaves the building's range for its own (`<id>:pane`, after it), which the

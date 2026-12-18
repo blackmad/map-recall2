@@ -13,6 +13,12 @@
 - 326cab36 (Dr. Falafel, "right idea, way too low poly"; David then "yes copy" on the abstract-vs-likeness question): the
   window mascot in kiosk-dr-falafel-builder.ts `figure` went from 6 flat blocks to ~20 decals (toque puffs and band, pink
   face role bloomC with eyes and smile, shoulders, sleeves, hands, apron, trousers, shoes, waving arm). 2255 tris (was 2076).
+- b38d7589 (Europaboulevard, nhow RAI hotel; David: "I can see the sky through it"): OSM building parts with min_height
+  (w806837638 38.5 m, w806837637 63 m, w806860369 59.5 m, w806837636 88 m) had walls and a lid but no floor, so the
+  cantilevers were open below. threeBuildingMesh.ts now emits an underside (the lid's triangles at minHeightM, wound down,
+  wall colour at shade 0.55) for any part starting 2 m up or more (`?partUndersides=0` / PART_UNDERSIDES=0 off). Pinned in
+  partUnderside.test.ts. The baked coarse chunks still lack it until they are re-baked (integrator).
+  Pre-existing reds seen while checking (same with the flag off): designUnits/draw.test.ts 1-2, shopProps/barberMirror.test.ts 17.
 
 ## The skipper's helm in boat first person (2026-12-18)
 
