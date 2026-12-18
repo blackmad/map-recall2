@@ -13,13 +13,13 @@
  */
 import fs from 'node:fs';
 import { routeTags } from '../../src/canalRecall/shopCategoryTable.ts';
-import { goodsTailTemplate, tagsForOvertureCategory } from '../../src/canalRecall/shopGenericRefine.ts';
+import { INFERRED_TRADES, goodsTailTemplate, tagsForOvertureCategory } from '../../src/canalRecall/shopGenericRefine.ts';
 import { fsqTags } from '../../src/canalRecall/retailFsq.ts';
 
 const PUBLISHED = 'public/data/extracts/amsterdam/shop-templates.json', STAGING = 'data/retail-ground/generic-refine.json';
 const CACHES = ['.cache/retail-ground/overpass.json', '.cache/retail-ground/overpass-broad-20261129.json', '.cache/retail-ground/overpass-extra.json'];
 const OVERTURE = '.cache/retail-ground/overture/places-2026-10-21.0.json';
-const NEAR_M = 8, NAME_M = 40, MIN_CONF = 0.5;
+const NEAR_M = 15, NAME_M = 40, MIN_CONF = 0.5;
 const FSQ = fs.readdirSync('data/retail-ground').filter(f => /^fsq-places-amsterdam-\d+\.json$/.test(f)).sort().pop();
 
 type Row = [number, number, number, string?, number?];
@@ -58,6 +58,12 @@ const places = (JSON.parse(fs.readFileSync(OVERTURE, 'utf8')) as { places: Place
 // Foursquare OS Places (inner city box only): name, lat, lng, labels by index.
 type FsqRow = [string, string, number, number, string, number[], string, string | null];
 const fsqFile = FSQ ? JSON.parse(fs.readFileSync(`data/retail-ground/${FSQ}`, 'utf8')) as { labels: string[]; places: FsqRow[] } : { labels: [], places: [] };
+/** fsqTags, plus the kinds it leaves out on purpose that still say a shop window here (a boutique, a misc store by name). */
+const fsqTagsLoose = (name: string, labels: string[]): Record<string, string> | null => {
+  if (labels.some(l => /^Retail > (Boutique|Fashion Retail)$/.test(l))) return { shop: 'clothes', name };
+  if (labels.some(l => /^Retail > (Miscellaneous Store|Arts and Crafts Store|Office Supply Store)$/.test(l))) { const g = goodsTailTemplate({ name }); return g ? { shop: 'yes', name, trade: g } : { shop: 'craft', name }; }
+  return fsqTags(name, labels);
+};
 const fsqNear = grid(fsqFile.places.filter(p => !p[7]), p => [p[3], p[2]]);
 const poiNear = grid(pois, p => [p.lon, p.lat]), placeNear = grid(places, p => [p.lng, p.lat]);
 const rowList = Object.entries(ext.buildings).map(([id, r]) => ({ id, lon: r[1], lat: r[2] }));
@@ -92,6 +98,8 @@ function templateOf(tags: Record<string, string>): string | null {
 }
 
 const fill = new Set(ext.fill ?? []);
+/** The neighbour row already shows this trade (the listing is its own) or is itself an unknown front competing for it. */
+const claimedBy = (owner: string, t: string | null) => { const r = ext.buildings[owner]; if (!r || !t) return true; const c = current(owner, r); return c === t || c === 'famGoods'; };
 const refine: Record<string, string> = {}, from: Record<string, string> = {};
 const before: Record<string, number> = {}, after: Record<string, number> = {}, bySource: Record<string, number> = {};
 let generic = 0;
@@ -106,7 +114,7 @@ for (const [id, r] of Object.entries(ext.buildings)) {
     const osm = poiNear(r[1], r[2], NAME_M).find(h => fold(h.it.tags.name ?? h.it.tags.brand ?? '') === fold(word));
     if (osm) { t = templateOf(osm.it.tags); why = `osm ${Object.entries(osm.it.tags).filter(([k]) => /^(shop|amenity|craft|office|healthcare|leisure|tourism)$/.test(k)).map(([k, v]) => `${k}=${v}`).join(' ')}`; }
     if (!t) {
-      const ov = placeNear(r[1], r[2], NAME_M).find(h => fold(h.it.name ?? '') === fold(word)) ?? placeNear(r[1], r[2], NAME_M).find(h => fold(word).length >= 6 && fold(h.it.name ?? '').includes(fold(word)));
+      const ov = placeNear(r[1], r[2], NAME_M).find(h => fold(h.it.name ?? '') === fold(word)) ?? placeNear(r[1], r[2], NAME_M).find(h => (fold(word).length >= 4 && fold(h.it.name ?? '').startsWith(fold(word))) || (fold(word).length >= 6 && fold(h.it.name ?? '').includes(fold(word))));
       const tags = ov && tagsForOvertureCategory(ov.it.cat!, ov.it.name ?? '');
       if (tags) { t = templateOf(tags); why = `overture ${ov.it.cat} "${ov.it.name}" (name)`; }
     }
@@ -121,8 +129,8 @@ for (const [id, r] of Object.entries(ext.buildings)) {
         .sort((a, b) => Number(templateOf(tagsForOvertureCategory(a.it.cat!, a.it.name ?? '')!) === 'office') - Number(templateOf(tagsForOvertureCategory(b.it.cat!, b.it.name ?? '')!) === 'office') || a.d - b.d)[0];
       if (ov) { t = templateOf(tagsForOvertureCategory(ov.it.cat!, ov.it.name ?? '')!); why = `overture ${ov.it.cat} "${ov.it.name}" at ${ov.it.addr} (address)`; }
       if (!t) {
-        const fq = fsqNear(r[1], r[2], 80).find(h => { const k = parseAddr(h.it[4]); const tg = k && mine.has(k) ? fsqTags(h.it[1], h.it[5].map(i => fsqFile.labels[i])) : null; return !!tg && !!templateOf(tg); });
-        if (fq) { t = templateOf(fsqTags(fq.it[1], fq.it[5].map(i => fsqFile.labels[i]))!); why = `fsq "${fq.it[1]}" at ${fq.it[4]} (address)`; }
+        const fq = fsqNear(r[1], r[2], 80).find(h => { const k = parseAddr(h.it[4]); const tg = k && mine.has(k) ? fsqTagsLoose(h.it[1], h.it[5].map(i => fsqFile.labels[i])) : null; return !!tg && !!templateOf(tg); });
+        if (fq) { t = templateOf(fsqTagsLoose(fq.it[1], fq.it[5].map(i => fsqFile.labels[i]))!); why = `fsq "${fq.it[1]}" at ${fq.it[4]} (address)`; }
       }
     }
   }
@@ -130,8 +138,9 @@ for (const [id, r] of Object.entries(ext.buildings)) {
     // The nearest place within NEAR_M whose own nearest row is this one (a neighbour's business is not ours).
     for (const h of placeNear(r[1], r[2], NEAR_M)) {
       const owner = rowNear(h.it.lng, h.it.lat, h.d + 0.01)[0];
-      if (owner && owner.it.id !== id) continue;
       const tags = tagsForOvertureCategory(h.it.cat!, h.it.name ?? '');
+      // A listing nearer a neighbour is that neighbour's only if the neighbour draws the same trade or is itself unknown.
+      if (owner && owner.it.id !== id && tags && claimedBy(owner.it.id, templateOf(tags))) continue;
       if (!tags) continue; // a bridge, a walking tour or an unmapped kind: try the next place
       t = templateOf(tags); why = `overture ${h.it.cat} "${h.it.name}" ${h.d.toFixed(1)} m`;
       if (t) break;
@@ -141,14 +150,15 @@ for (const [id, r] of Object.entries(ext.buildings)) {
     // Foursquare, the same way (its labels go through retailFsq.ts fsqTags).
     for (const h of fsqNear(r[1], r[2], NEAR_M)) {
       const owner = rowNear(h.it[3], h.it[2], h.d + 0.01)[0];
-      if (owner && owner.it.id !== id) continue;
-      const tags = fsqTags(h.it[1], h.it[5].map(i => fsqFile.labels[i]));
+      const tags = fsqTagsLoose(h.it[1], h.it[5].map(i => fsqFile.labels[i]));
       if (!tags) continue;
+      if (owner && owner.it.id !== id && claimedBy(owner.it.id, templateOf(tags))) continue;
       t = templateOf(tags); why = `fsq "${h.it[1]}" (${fsqFile.labels[h.it[5][0]]}) ${h.d.toFixed(1)} m`;
       if (t) break;
     }
   }
   if (!t && fill.has(id) && housingOnly(id)) { housing.push(id); continue; }
+  if (!t && INFERRED_TRADES[id]) { t = INFERRED_TRADES[id][0]; why = `inferred: ${INFERRED_TRADES[id][1]}`; }
   if (!t || t === 'famGoods') continue;
   refine[id] = t; from[id] = `famGoods -> ${t} (${word || '-'}; ${why})`;
   const src = why.split(' ')[0]; bySource[src] = (bySource[src] ?? 0) + 1;

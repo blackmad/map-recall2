@@ -36,3 +36,10 @@ test('glass names: deterministic, by trade, never on chains or trade-less fronts
   assert.equal(seeds.some(s => glassNameFor('coffeeBar', s, { word: 'X', chain: true }, true)), false);
   assert.equal(glassNameFor('coffeeBar', seeds[0], { word: 'X' }, false), null);
 });
+
+import { INFERRED_TRADES } from './shopGenericRefine.ts';
+import { RETAIL_TEMPLATES } from './retailTemplates.ts';
+test('every hand-inferred trade is a drawable template', () => {
+  const known = new Set<string>([...RETAIL_TEMPLATES, 'yoga', 'bags', 'carpet', 'kidsClothes', 'turkishBakery']);
+  for (const [pand, [t]] of Object.entries(INFERRED_TRADES)) assert.ok(known.has(t), `${pand}: ${t}`);
+});

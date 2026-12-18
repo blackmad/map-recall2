@@ -43,7 +43,13 @@ one of the pand's BAG addresses (bag-units.json; a street-level trade before an 
 gallery 940 -> 215. Fill rows on a pand whose BAG units are all housing are dropped (plain wall): 0 today, because
 bag-units lists housing only on the 15 census streets and the fill came from BAG winkel space. The 207 left are listed
 with reasons in project files generic-shops/unknown-shops-20261218.csv: 74 listing nearer a neighbour, 51 listing
-8-25 m off, 43 nearest listing no trade, 39 sign names from old sources with no OSM business. The remaining unknowns get their own plain mixed-goods room (no sofa, no
+8-25 m off, 43 nearest listing no trade, 39 sign names from old sources with no OSM business.
+Then (David 12-18: "we do know the categories ... bulk infer any missing"): radius 15 m; a listing nearer a neighbour is
+skipped only when that neighbour already draws the same trade or is itself unknown; listings filed only as "shopping"
+or Foursquare's boutique / misc store take their trade from the name (Staples -> copy shop, Tegelcentrum -> homeware);
+more Overture kinds mapped; the last 51 read by hand (`INFERRED_TRADES`, each with what it was read from). famGoods rows
+940 -> 0 (12 left in the gallery count are rows now drawn as chain fronts: apotheek, AH pick-up, Etos, Bruna ...,
+which the gallery files under their published template). The remaining unknowns get their own plain mixed-goods room (no sofa, no
 WONEN blade) and are labelled "Shop, trade unknown" in the gallery. Not done: no sign names from Overture (the fill
 rows still letter nothing; the names are stale often enough to want a second source), and world cells were not
 recompiled (a stamped feature only re-reads `refine` where a trade or full name exists, as with earlier refine rounds).

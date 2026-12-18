@@ -42,10 +42,19 @@ const NAME_TRADES: ReadonlyArray<[RegExp, string]> = [
   [/\b(comics?|strips?)\b/i, 'books'],
   [/\b(brompton|bike\w*|fiets\w*)\b/i, 'bike'],
   [/\b(pindakaas\w*|kesbeke)\b/i, 'deli'],
+  [/\b(staples|kantoor\w*|office ?supply|printer|inkt\w*|toner|print)\b/i, 'copyShop'],
+  [/\b(tegel\w*|tiles?)\b/i, 'homeShop'],
+  [/\b(glashandel|glas|lumber|timber|hout\w*)\b/i, 'hardware'],
+  [/\b(bromfiets\w*|scooter\w*|rijwiel\w*|motor\w*)\b/i, 'bike'],
+  [/\b(party\w*|halloween|christmas|kerst\w*|feest\w*)\b/i, 'stationery'],
+  [/\b(luggage|koffer\w*|tassen|bags?)\b/i, 'bags'],
+  [/\b(naaimachine\w*|sewing)\b/i, 'tailor'],
+  [/\b(vitamin\w*|supplement\w*)\b/i, 'drugstore'],
 ];
 
 /** The template a row on the generic goods front reads as from its OSM tags' long-tail shop value or its name, or null. */
 export function goodsTailTemplate(tags: Readonly<Record<string, string>>): string | null {
+  if (tags.trade && !tags.amenity) return tags.trade;
   const shop = (tags.shop ?? '').split(';')[0].trim();
   if (shop === 'clothes' && /second_hand/.test(tags.shop ?? '')) return 'secondHand';
   if (shop && GOODS_TAIL[shop]) return GOODS_TAIL[shop];
@@ -88,7 +97,12 @@ export function tagsForOvertureCategory(cat: string, name = ''): Record<string, 
     sporting_goods_store: ['shop', 'sports'], skate_store: ['shop', 'sports'], outdoor_gear: ['shop', 'outdoor'],
     electronics_store: ['shop', 'electronics'], mobile_phone_store: ['shop', 'mobile_phone'], mobile_phone_repair: ['shop', 'mobile_phone'],
     computer_store: ['shop', 'computer'], appliance_store: ['shop', 'appliance'], tobacco_shop: ['shop', 'tobacco'], vape_shop: ['shop', 'e-cigarette'],
-    art_gallery: ['tourism', 'gallery'], camera_and_photography_store: ['shop', 'photo'], home_health_care: ['healthcare', 'nurse'], art_supply_store: ['shop', 'craft'], photography_store: ['shop', 'photo'], photography_service: ['shop', 'photo'],
+    art_gallery: ['tourism', 'gallery'], lumber_store: ['shop', 'trade'], arts_crafts_and_hobby_store: ['shop', 'craft'], vitamin_and_supplement_store: ['shop', 'nutrition_supplements'],
+    sewing_and_alterations: ['craft', 'tailor'], pop_up_store: ['shop', 'clothes'], motorcycle_repair: ['shop', 'motorcycle_repair'], motorcycle_dealer: ['shop', 'motorcycle'],
+    appliance_repair_service: ['shop', 'electronics'], security_systems: ['office', 'company'], clothing_company: ['shop', 'clothes'], luggage_store: ['shop', 'bag'],
+    print_media: ['shop', 'copyshop'], office_supply_store: ['shop', 'stationery'], printing_equipment_and_supply: ['shop', 'copyshop'], antique_store: ['shop', 'antiques'],
+    music_and_dvd_store: ['shop', 'music'], newspaper_and_magazines_store: ['shop', 'newsagent'], department_store: ['shop', 'department_store'],
+    bookkeeper: ['office', 'accountant'], cleaning_service: ['shop', 'laundry'], camera_and_photography_store: ['shop', 'photo'], home_health_care: ['healthcare', 'nurse'], art_supply_store: ['shop', 'craft'], photography_store: ['shop', 'photo'], photography_service: ['shop', 'photo'],
     printing_service: ['shop', 'copyshop'], shoe_repair: ['shop', 'shoe_repair'], tailor: ['craft', 'tailor'], key_and_locksmith: ['shop', 'locksmith'],
     laundry_service: ['shop', 'laundry'], laundromat: ['shop', 'laundry'], dry_cleaning: ['shop', 'dry_cleaning'],
     travel_agent: ['shop', 'travel_agency'], tour_operator: ['shop', 'travel_agency'], real_estate_agent: ['office', 'estate_agent'], broker: ['office', 'estate_agent'],
@@ -110,6 +124,8 @@ export function tagsForOvertureCategory(cat: string, name = ''): Record<string, 
     hotel: ['tourism', 'hotel'], bed_and_breakfast: ['tourism', 'guest_house'],
   };
   if (OV[c]) { const [k, v, x] = OV[c]; return t(k, v, x); }
+  // A listing filed only as "shopping" (or a pop-up): its name may still say the trade (Staples, Tegelcentrum).
+  if (/^(shopping|retail|store|shopping_center|outlet_store|discount_store)$/.test(c)) { const g = goodsTailTemplate({ name }); return g ? { shop: 'yes', name, trade: g } : null; }
   // Any other restaurant kind (ethiopian_restaurant, syrian_restaurant ...) is a restaurant.
   if (/_restaurant$/.test(c)) return t('amenity', 'restaurant');
   // Street-level offices (a law firm, an agency, an administratiekantoor): the office front.
@@ -120,3 +136,62 @@ export function tagsForOvertureCategory(cat: string, name = ''): Record<string, 
   if (/_store$|_shop$/.test(c)) return t('shop', 'yes');
   return null;
 }
+
+/**
+ * The last unknown fronts, read by hand from their sign name and the nearest listings (David 12-18: "you're probably
+ * smart enough to bulk infer any missing categories"). pand id -> [template, what it was read from]. Inferred, not
+ * sourced: a listing or tag that says otherwise wins (build-generic-refine.ts applies these last).
+ */
+export const INFERRED_TRADES: Readonly<Record<string, readonly [string, string]>> = {
+  'NL.IMBAG.Pand.0479100000002476': ['minimarket', 'ESSO: fuel-station shop (Spar Express listed)'],
+  'NL.IMBAG.Pand.0363100012141652': ['telecom', 'Ziggo: telecom'],
+  'NL.IMBAG.Pand.0852100000008963': ['office', 'Megasec: security firm'],
+  'NL.IMBAG.Pand.0363100012171286': ['gallery', 'Morpho: art gallery'],
+  'NL.IMBAG.Pand.0363100012068260': ['opticien', 'Eyewish Opticiens'],
+  'NL.IMBAG.Pand.0363100012168765': ['gallery', 'De werken van Rob Aussen: art gallery'],
+  'NL.IMBAG.Pand.0363100012075170': ['office', 'ING branch/ATM'],
+  'NL.IMBAG.Pand.0363100012145277': ['office', 'Anjer Thuiszorg: home-care office'],
+  'NL.IMBAG.Pand.0363100012066558': ['office', 'Vereniging Minuit: club rooms'],
+  'NL.IMBAG.Pand.0363100012109388': ['gallery', 'fanfare: art gallery'],
+  'NL.IMBAG.Pand.0363100012108145': ['beautySalon', "Lara's: laser hair removal"],
+  'NL.IMBAG.Pand.0363100012175180': ['office', 'Door Lize.: community service'],
+  'NL.IMBAG.Pand.0363100012119476': ['beautySalon', 'Less Hair Change: beauty service'],
+  'NL.IMBAG.Pand.0363100012167432': ['hairdresser', 'Marjolein Hair'],
+  'NL.IMBAG.Pand.0363100012154572': ['beautySalon', 'Kardelen Hair & Beauty'],
+  'NL.IMBAG.Pand.0363100012099850': ['tailor', 'Wildschut Naaimachinespeciaalzaak: sewing machines'],
+  'NL.IMBAG.Pand.0363100012143924': ['boutique', 'Modedam: clothing'],
+  'NL.IMBAG.Pand.0363100012185671': ['hairdresser', 'Konrad: hair salon'],
+  'NL.IMBAG.Pand.0363100012158826': ['office', 'Ikweetwatikeet: cooking school'],
+  'NL.IMBAG.Pand.0363100012125392': ['yoga', 'Ashtanga yoga Amsterdam'],
+  'NL.IMBAG.Pand.0363100012176085': ['gallery', 'De Toverknol: small theatre'],
+  'NL.IMBAG.Pand.0363100012146785': ['coffeeBar', 'Kattencafé Kopjes: cat café'],
+  'NL.IMBAG.Pand.0363100012087879': ['cheese', 'Alexanderhoeve: cheese shop'],
+  'NL.IMBAG.Pand.0363100012080271': ['tailor', 'Schoenmakerij IJburg: shoe repair'],
+  'NL.IMBAG.Pand.0363100012099654': ['copyShop', 'PostNL parcel point'],
+  'NL.IMBAG.Pand.0363100012065301': ['coffeeBar', 'Javacup: coffee'],
+  'NL.IMBAG.Pand.0363100012152558': ['bike', 'Fietsenstalling De Hallen: bike park'],
+  'NL.IMBAG.Pand.0363100012240062': ['gelato', 'Ola Happiness Station: ice cream'],
+  'NL.IMBAG.Pand.0363100012081600': ['garage', 'Stern Auto: car dealer'],
+  'NL.IMBAG.Pand.0363100012118654': ['homeShop', 'Ambiance Heko: interiors'],
+  'NL.IMBAG.Pand.0363100012123538': ['bike', 'Profile: bike shop chain'],
+  'NL.IMBAG.Pand.0363100012133549': ['beautySalon', 'Nails By Lana'],
+  'NL.IMBAG.Pand.0363100012175116': ['copyShop', 'Vinted Go parcel shop'],
+  'NL.IMBAG.Pand.0363100012177153': ['boutique', 'Lola Belem: boutique'],
+  'NL.IMBAG.Pand.0363100012179945': ['wineShop', 'Albrecht & Janssen: wine'],
+  'NL.IMBAG.Pand.0363100012185838': ['toyShop', 'Antique Toys Amsterdam'],
+  'NL.IMBAG.Pand.0363100012242031': ['hardware', 'Timber Products / Stora Enso: timber'],
+  'NL.IMBAG.Pand.0431100000006174': ['ah', 'AH Pick Up point'],
+  'NL.IMBAG.Pand.0437100000000275': ['hardware', 'BMN: building materials'],
+  'NL.IMBAG.Pand.0457100000063070': ['stationery', '1968 De Winkel: arts and crafts'],
+  'NL.IMBAG.Pand.0852100000011714': ['appliance', 'Boretti: kitchen appliances'],
+  'w751235773': ['boutique', 'Bijenkorf area: Essentiel Antwerp clothing'],
+  'NL.IMBAG.Pand.0363100012155318': ['kidsClothes', 'Curious Kids'],
+  'NL.IMBAG.Pand.0363100012172210': ['drugstore', 'TAB Vitamins'],
+  'NL.IMBAG.Pand.0363100012184744': ['electronics', 'Accu Verkoop: batteries'],
+  'NL.IMBAG.Pand.0363100012138926': ['copyShop', 'Graveerbedrijf Dias: engraving'],
+  'NL.IMBAG.Pand.0363100012076072': ['brownBar', 'Het uitvak: sports café'],
+  'NL.IMBAG.Pand.0363100012178391': ['erotic', 'Red Rose: Wallen shop'],
+  'NL.IMBAG.Pand.0363100012178227': ['recordShop', 'Lonely Girls: record store'],
+  'NL.IMBAG.Pand.0363100012178793': ['boutique', 'Shabbies: shoes'],
+  'NL.IMBAG.Pand.0363100012116184': ['hardware', 'BMN: building materials'],
+};
