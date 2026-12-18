@@ -31,7 +31,8 @@ import { gunzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { GroundStore, fromLocal, toLocal, waterTest } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell, GROUND_LAYERS, type BuiltCell, type GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
-import { CROSSINGS, insideRing, runtimeOf, type CrossingFile, type CrossingRuntime } from '../../src/canalRecall/ownGround/crossings.ts';
+import { LEVELS_HEIGHTS_PATH, withLevelHeights, type LevelHeightsFile } from '../../src/canalRecall/ownGround/levels/levelHeights.ts';
+import { CROSSINGS, insideRing, slopeOf, runtimeOf, type CrossingFile, type CrossingRuntime } from '../../src/canalRecall/ownGround/crossings.ts';
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { carriedStretches, ROAD_CARRIES, registeredRoadDecks } from '../../src/canalRecall/ownGround/registeredDecks.ts';
 import { wayDeckHighway } from '../../src/canalRecall/ownGround/wayDecks.ts';
@@ -140,7 +141,7 @@ interface Carried { pts: Vec2[]; rail: boolean; name?: string; what?: string }
 interface Result { id: string; kind: string; at: [number, number]; roadDeck: boolean; measures: ViaductMeasures; edges: EdgeFaults | null; saddleAt: [number, number] | null; failures: string[]; crossings: { what: string; by?: string; at: [number, number]; top: number | null; low: number | null; ground: number; layers: string }[]; ends: { at: [number, number]; stepM: number | null; from: number; to: number; rail: boolean; what?: string }[]; grounded: [number, number, number][]; deckEnds: DeckEnds }
 
 async function measureState(registered: boolean, records: readonly CrossingRuntime[]): Promise<Result[]> {
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const, ...(process.argv.includes('--levels') ? { levels: true, ...(process.argv.includes('--levels-smooth') ? { levelsSmooth: true } : {}) } : {}) } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
   await store.init();
   const S = store.surface, datum = store.relief.sceneDatumNAP;
   // The carried ways by the registered rule (registeredDecks.ts carriedVerdict), in both states: what a deck should carry.
@@ -173,10 +174,11 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
     for (const k of keys) await meshOf(k);
     // The street levels under the decks: each heights.streetsUnder polygon at its own, elsewhere streetUnder (else the
     // lowest of them, as the caps take it: crossings.ts floorCaps).
-    const levels = (r.heights.streetsUnder ?? []).map(s => ({ ring: s.ring.map(p => toLocal(p[0], p[1])) as Vec2[], z: s.nap - datum })).sort((a, b) => a.z - b.z); // lowest first, as crossings.ts floorCaps
+    // A level with from/to (levels step 2) slopes along its street, as its floor cap does (crossings.ts slopeOf).
+    const levels = (r.heights.streetsUnder ?? []).map(s => ({ ring: s.ring.map(p => toLocal(p[0], p[1])) as Vec2[], z: s.nap - datum, grad: s.from && s.to ? slopeOf(toLocal(s.from[0], s.from[1]), s.nap, toLocal(s.to.at[0], s.to.at[1]), s.to.nap) : undefined })).sort((a, b) => a.z - b.z); // lowest first, as crossings.ts floorCaps
     const streetNAP = r.heights.streetUnder ?? (levels.length ? Math.min(...r.heights.streetsUnder!.map(s => s.nap)) : undefined);
     const streetZ = streetNAP !== undefined ? streetNAP - datum : undefined;
-    const levelAt = (x: number, y: number): number | undefined => levels.find(l => insideRing(l.ring, x, y))?.z ?? streetZ;
+    const levelAt = (x: number, y: number): number | undefined => { const l = levels.find(q => insideRing(q.ring, x, y)); return l ? l.z + (l.grad ? (x - l.grad[0]) * l.grad[2] + (y - l.grad[1]) * l.grad[3] : 0) : streetZ; };
     const headroomAt = (x: number, y: number) => { const z = levelAt(x, y); return r.heights.deckTop !== undefined && z !== undefined ? r.heights.deckTop - datum - z : 0; };
     const headroom = r.heights.deckTop !== undefined && streetNAP !== undefined ? r.heights.deckTop - Math.min(streetNAP, ...levels.map(l => l.z + datum)) : 0;
     // Saddle: the relief every 2 m inside the rings, less the taper's allowance from the ground outside the abutments.
@@ -362,7 +364,20 @@ function addDrafts(file: string): string[] {
   return rt.map(r => r.id);
 }
 
+/**
+ * `--levels` (levels step 2): the register at the level model's heights (levels/levelHeights.ts, the array every
+ * module reads, as --drafts does) and the registered state built with `levels: true` (?levels=1): the checks then
+ * measure the model's floor and decks against the model's own levels. Use with --registered-only.
+ */
+function useLevels(): number {
+  const file = JSON.parse(readFileSync(join(ROOT, LEVELS_HEIGHTS_PATH), 'utf8')) as LevelHeightsFile;
+  const swapped = withLevelHeights(CROSSINGS, file);
+  for (let i = 0; i < swapped.length; i++) (CROSSINGS as CrossingRuntime[])[i] = swapped[i];
+  return Object.keys(file.records).length;
+}
+
 async function main(): Promise<void> {
+  if (process.argv.includes('--levels')) console.log(`levels: ${useLevels()} records at the model's heights`);
   const draftsFile = arg('drafts'), drafts = draftsFile ? addDrafts(draftsFile) : null;
   if (drafts) console.log(`${drafts.length} drafts from ${draftsFile} added to the register for this run`);
   const only = arg('records')?.split(',') ?? drafts ?? undefined;

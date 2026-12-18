@@ -140,7 +140,16 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   bridge/tunnel/layer/covered, `bridge:structure`, BGT below-ground surfaces and overbruggingsdeel) plus a typed `levels`
   module and `npm run levels:audit` (lane/levels-step1-20261218). Node passes (lane0-levels-passes-20261218): 434 of
   739 "bridge on BGT ground" ways are a street under a deck BGT does carry, real disagreements 305 ways / 5.8 km; deck
-  span must follow the joined bridge chain, not a way's own ends (OSM splits at piers). Steps 2-4 wait for David.
+  span must follow the joined bridge chain, not a way's own ends (OSM splits at piers). David approved the model
+  (inside the ring, lean) and smoothed car roads (plan row 12). Step 2 merged behind `?levels=1` (off by default,
+  byte-identical): deck tops from the DSM where cached, else the registered record, else the chain chord; kind rules
+  per plan section 11 (portal first; roofed passage only rail over a street; road over a motorway slab/piers; truss and
+  arches only by record); stack order (same-level 3, bgt-stack 21, tunnel-layer 3, approach 1, DSM 2, 128 left drawn as
+  today); 8 records fall back to registered heights (data/crossings/levels-fallback.json). Smoothing is off inside
+  `?levels=1` (`?levelsSmooth=1` on): it caused 7 of 12 worse deck edges; report that to David, who picked it.
+  Blind sheet vs registered decks: 2 wins (14, 20), 1 loss (15, since fixed to the record's 4.91 m), 11 identical.
+  Open: Ouderkerkerdijk 1.7 m ripple already with dryWayDecks=registered; auto-ringweg-zuid-40-4202 DSM 6.96 vs record
+  8.91; step 3a (clear envelope under every lower section, piers outside the road, slab soffit) in progress.
   Paused until it lands, since they move into it: structure kit kinds (steel truss for the Centraal rail bridges, 26;
   roofed passage on columns for wide rail viaducts over a street: 22-25, 39 Muiderpoort), grey infill (f, places 03 and
   18), missing A10 deck (h, place 14: roads over the A10 carry no bridge tag, ground filled 1.16 m over it), embankment
@@ -148,10 +157,12 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - **A1 step measure (lane/ground-steps-a1-20261218, bc0070dd18, not merged):** 336k m² of undeclared step face inside
   the ring (133k on paved riding surface); it ranks David's places low (Haarlemmer Houttuinen 6th, Overschiestraat
   1,135th of 4,756 tiles), so it stays out of the gate until a contact sheet of the worst ~40 tiles shows what the
-  ~100k m² outside the named classes is. Then propose a cheap measure for spiky triangles and rippled roads. Row 12
-  (smoothed long profile) not approved.
-- **Deck ends (lane/deck-ends-20261218):** sawtooth (a), joint offsets (d) and ragged ends (e), mostly BGT carriageway
-  triangles draped against the deck end.
+  ~100k m² outside the named classes is. Contact sheet running. Ripple/spike measure exists: `npm run levels:ripple`.
+- **Deck ends:** merged behind dryWayDecks=registered (`deckEndLift`): the paving beside an approach lifts with the deck
+  where AHN falls away at the abutment. Henk Sneevlietweg teeth 347 -> 205 m, joint 12 -> 10.5 m, Europaboulevard
+  6 -> 0 (pins in check-viaducts.deck-ends.json). Blind: 3 wins, 2 ties, 1 low-confidence loss at the Vlaardingenlaan
+  west slip (untouched end). Left: colour seam at the deck/street joint, pasted-on abutment wedges, see-through deck
+  grass, Henk's 5 m joint near the gap between its decks; most A1 area is deck sides, not ends.
 - **B1 marking census** (lane/marking-census-b1-20261218) stays stopped until David says otherwise.
 - **Gate speed:** check:viaducts takes most of a 60 min check:canal with 243 records; give it per-record verdict
   memory in scripts/gate/derived.ts.
