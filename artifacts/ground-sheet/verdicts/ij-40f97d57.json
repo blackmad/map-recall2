@@ -1,0 +1,23 @@
+{
+ "pair": "ij-40f97d57",
+ "sheet": "artifacts/ground-sheet/ij-blind",
+ "n": 5,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "pane 1 bays read as dark vaulted arches and the passage is a proper arch; pane 2 arches are faint lines on a flat wall",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "1d39ef8da5f0bab5428382586548223e7f373273",
+   "after": "6e31e953305d38cfa241aee9d6dc78073f339d1e"
+  },
+  {
+   "row": "desktop-air",
+   "before": "3714a8eb47cc6c05c2b505551b8e756988748430",
+   "after": "6695c3b07ceb9f884be98498a5618a4cfe90022c"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/ij-answer.txt"
+}

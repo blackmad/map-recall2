@@ -1,0 +1,23 @@
+{
+ "pair": "ij-37069307",
+ "sheet": "artifacts/ground-sheet/ij-blind",
+ "n": 6,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "pane 2 dark arched bays read as vaults like the shopfronts in the photo; pane 1 arches are faint outlines on a flat wall",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "3293176f43517891b1c9a2de9a16dcdd891f84e1",
+   "after": "dc860c29ce1ac64aed7beb78a8bf26964d662e8a"
+  },
+  {
+   "row": "desktop-air",
+   "before": "ca5f8678fcf4759ecf235c0c8590f9e8ebe4d7e9",
+   "after": "20026a94d2d01caf9b450a360120399944a88cba"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/ij-answer.txt"
+}

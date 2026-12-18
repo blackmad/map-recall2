@@ -1,0 +1,23 @@
+{
+ "pair": "ij-15de4de9",
+ "sheet": "artifacts/ground-sheet/ij-blind",
+ "n": 4,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "the two panes look identical: open forecourt, arches and station roof",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "6f724c36fe81b9af66bfd9f1e95e9425d124e890",
+   "after": "704b1a73c17c99783c9b2f09ab52b0c67a92f77c"
+  },
+  {
+   "row": "desktop-air",
+   "before": "36a96707b3667eb4e4f781eb12b456821e31c020",
+   "after": "36a96707b3667eb4e4f781eb12b456821e31c020"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/ij-answer.txt"
+}
