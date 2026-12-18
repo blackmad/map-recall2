@@ -133,8 +133,30 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   the grass median, not a carriageway, and the left turn at the junction ~0.26 km in is not offered. Likely the deck
   is interpolated as relief while the road stays at grade, and the drive graph uses a merged centreline; may belong to
   the routing lane. Not diagnosed or pinned yet (stopped to save tokens; David: inside the ring first).
-- **Paused to save tokens:** A1 undeclared-step measure (lane/ground-steps-a1-20261218) and B1 marking census
-  (lane/marking-census-b1-20261218) restart after Lane L or G2c finishes; at most 2 lanes at once.
+- **Deck verdict corrected:** about 21 of the 26 ties show identical panes (registered changes nothing there, e.g. 20
+  solitudolaan-rail); count them as "no change", not ties: 15 win, ~5 tie, 8 loss. Place 18 (a10-changiweg-over-rail):
+  registered adds the deck but walls the under-space with grey boxes and a slab where the photo is open.
+- **Level-first road model (plan section 9; David: go, step 1 only, inside the ring, `?levels=1`):** extract fixes (rail
+  bridge/tunnel/layer/covered, `bridge:structure`, BGT below-ground surfaces and overbruggingsdeel) plus a typed `levels`
+  module and `npm run levels:audit` (lane/levels-step1-20261218). Node passes (lane0-levels-passes-20261218): 434 of
+  739 "bridge on BGT ground" ways are a street under a deck BGT does carry, real disagreements 305 ways / 5.8 km; deck
+  span must follow the joined bridge chain, not a way's own ends (OSM splits at piers). Steps 2-4 wait for David.
+  Paused until it lands, since they move into it: structure kit kinds (steel truss for the Centraal rail bridges, 26;
+  roofed passage on columns for wide rail viaducts over a street: 22-25, 39 Muiderpoort), grey infill (f, places 03 and
+  18), missing A10 deck (h, place 14: roads over the A10 carry no bridge tag, ground filled 1.16 m over it), embankment
+  tunnel at 20 (path drawn over the embankment).
+- **A1 step measure (lane/ground-steps-a1-20261218, bc0070dd18, not merged):** 336k m² of undeclared step face inside
+  the ring (133k on paved riding surface); it ranks David's places low (Haarlemmer Houttuinen 6th, Overschiestraat
+  1,135th of 4,756 tiles), so it stays out of the gate until a contact sheet of the worst ~40 tiles shows what the
+  ~100k m² outside the named classes is. Then propose a cheap measure for spiky triangles and rippled roads. Row 12
+  (smoothed long profile) not approved.
+- **Deck ends (lane/deck-ends-20261218):** sawtooth (a), joint offsets (d) and ragged ends (e), mostly BGT carriageway
+  triangles draped against the deck end.
+- **B1 marking census** (lane/marking-census-b1-20261218) stays stopped until David says otherwise.
+- **Gate speed:** check:viaducts takes most of a 60 min check:canal with 243 records; give it per-record verdict
+  memory in scripts/gate/derived.ts.
+- **Coordinator calls (David can overrule):** LOD 1 budget stays at 0.36 MB and ~15 cm float at 1 km is accepted; the
+  two-sheet passage design is P2 under G2c (and now under level-first).
 - **Void-end decks, later:** the Noord decks near 4.919, 52.389 sit on a lid over the tracks (DSM ~4.3 NAP, DTM
   void), so the relief under them is invented; frames show no regression (ground-rail-ends 5b2cc19fd7). Candidate for
   a hand record or a cover, not urgent.
