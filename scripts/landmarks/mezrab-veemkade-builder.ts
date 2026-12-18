@@ -29,7 +29,7 @@ export function buildMezrabVeemkade(_w:number,_d:number,b:BuildingTools){
  // --- The warehouse's bays, read off the rectified wall (photo heights less 0.6 m: the crop assumes a 0.4 m NAP street).
  // Each bay is a recess between brick returns: glass 3 cm proud of the recipe brick, grey-green frames in front of it,
  // brick reveals .25 m proud either side, so the openings read as set into the wall. Feedback 2026-12-18: doors and windows, not a lattice.
- const GLASS0=F,GLASS1=F+.03,FR0=F+.04,FR1=F+.10,REVEAL=.25;
+ const PIER=.5,GLASS0=F,GLASS1=F+.03,FR0=F+.04,FR1=F+.10,REVEAL=.25;
  const glass=(x0:number,x1:number,y0:number,y1:number,role:string)=>box((x0+x1)/2,y0,GLASS0,x1-x0,y1-y0,GLASS1,'glass',role);
  const fr=(x0:number,x1:number,y0:number,y1:number,role='frame')=>box((x0+x1)/2,y0,FR0,x1-x0,y1-y0,FR1,'frame',role);
  /** A glazed opening: outer frame, leaves split by a mullion, a top light under a transom, glazing bars. */
@@ -38,7 +38,7 @@ export function buildMezrabVeemkade(_w:number,_d:number,b:BuildingTools){
   fr(x0,x0+t,y0,y1);fr(x1-t,x1,y0,y1);fr(x0+t,x1-t,y1-t,y1);fr(x0+t,x1-t,y0,y0+t);
   for(let i=1;i<leaves;i++){const x=x0+(x1-x0)*i/leaves;fr(x-.035,x+.035,y0+t,y1-t);}
   if(topLight>0)fr(x0+t,x1-t,y1-topLight-.03,y1-topLight+.03);
-  if(kick>0)box((x0+x1)/2,y0+t,FR0,x1-x0-2*t,kick,FR1-.04,'frame',role+'-kick');
+  if(kick>0)box((x0+x1)/2,y0+t,FR0+.03,x1-x0-2*t,kick,FR1,'frame',role+'-kick');
   const lw=(x1-x0)/leaves,hi=y1-topLight-(topLight>0?.03:t),lo=y0+t+kick;
   for(let i=0;i<leaves;i++)for(let k=1;k<=bars;k++){const y=lo+(hi-lo)*k/(bars+1);box(x0+lw*(i+.5),y-.018,FR0,lw-.15,.036,FR1,'frame',role+'-bar');}
  }
@@ -55,7 +55,7 @@ export function buildMezrabVeemkade(_w:number,_d:number,b:BuildingTools){
  }
  function bay(cx:number,ground:'gate'|'glass'|'dark'){
   const x0=cx-.95,x1=cx+.95,base=PERRON;
-  for(const [a,c] of [[x0-.14,x0],[x1,x1+.14]])box((a+c)/2,base,F-.02,c-a,9.8-base,F+REVEAL,'brick','bay-reveal');
+  for(const [a,c] of [[x0-PIER,x0],[x1,x1+PIER]])box((a+c)/2,base,F-.3,c-a,9.8-base,F+REVEAL,'brick','bay-reveal');   // pilasters wide enough that the sticker audit sees the wall around each pane
   box(cx,9.55,F-.02,x1-x0,.25,F+.14,'bronze','bay-lintel');
   if(ground==='dark'){glass(x0,x1,base,3.4,'bay-door');fr(x0,x1,3.32,3.4);fr(x0,x0+.1,base,3.32);fr(x1-.1,x1,base,3.32);
    box(cx-.11,base,FR0,1.48,3.0-base,FR1-.03,'dark','bay-door');fr(cx+.63,cx+.7,base,3.32);fr(x0+.1,x1-.1,3.0,3.08);}
@@ -72,14 +72,15 @@ export function buildMezrabVeemkade(_w:number,_d:number,b:BuildingTools){
  /** The small segmental-headed warehouse windows with their orange brick headers and stone sills. */
  function archWindow(cx:number,ww:number,y0:number,y1:number){
   const x0=cx-ww/2,x1=cx+ww/2;glazed(x0,x1,y0,y1,1,0,2,'warehouse-window');
-  for(const [a,c] of [[x0-.1,x0],[x1,x1+.1]])box((a+c)/2,y0,F-.02,c-a,y1-y0+.1,F+.14,'brick','window-reveal');
-  box(cx,y1,F-.02,ww+.2,.1,F+.14,'brick','window-reveal');
+  box(cx,y1,F-.3,ww+.7,.4,F+.14,'brick','window-reveal');
   box(cx,y0-.09,F-.02,ww+.3,.09,F+.18,'stone','sill');
   const pts:T.Vector2[]=[],r=ww/2+.12;for(let i=0;i<=10;i++){const t=Math.PI*(.15+.7*i/10);pts.push(new T.Vector2(cx+r*Math.cos(Math.PI-t)*1.05,y1+.1+.12*Math.sin(t)));}
   for(let i=10;i>=0;i--){const t=Math.PI*(.15+.7*i/10);pts.push(new T.Vector2(cx+r*Math.cos(Math.PI-t)*1.05,y1+.3+.12*Math.sin(t)));}
-  const g=new T.ExtrudeGeometry(new T.Shape(pts),{depth:.1,bevelEnabled:false});g.translate(0,0,F-.02);place(g,'ochre','window-header');
+  const g=new T.ExtrudeGeometry(new T.Shape(pts),{depth:.08,bevelEnabled:false});g.translate(0,0,F+.12);place(g,'ochre','window-header');
  }
  bay(-4.69,'glass');bay(0,'gate');bay(9.47,'dark');
+ // brick piers either side of the pair, full height to the arch (over the 572-574 door they start at its head)
+ for(const [a,c,y0] of [[3.38,3.73,PERRON],[4.29,5.21,PERRON+2.25],[5.83,6.18,PERRON]])box((a+c)/2,y0,F-.3,c-a,9.8-y0,F+.14,'brick','window-pier');
  const archWindows:[number,number,number,number][]=[];for(const [cx,ww] of [[4.01,.56],[5.52,.62]])for(const [y0,y1] of [[5.6,7.2],[8.3,9.7]]){archWindow(cx,ww,y0,y1);archWindows.push([cx-ww/2,cx+ww/2,y0,y1]);}
  // Downpipes on the piers (photo x 2.2 and 6.9), perron to the arch band.
  for(const x of [2.2,6.9]){const g=new T.CylinderGeometry(.05,.05,10.1-PERRON-.08,8);g.translate(x,(10.1+PERRON+.08)/2,F+.06);place(g,'dark','downpipe');}
@@ -122,7 +123,7 @@ export function buildMezrabVeemkade(_w:number,_d:number,b:BuildingTools){
  {const g=new T.CylinderGeometry(.3,.3,.05,20);g.rotateZ(Math.PI/2);g.translate(sx,4.0,F+.72);place(g,'green','grolsch-sign');
   const r=new T.TorusGeometry(.3,.025,4,20);r.rotateY(Math.PI/2);r.translate(sx,4.0,F+.72);place(r,'white','grolsch-sign');
   letters('GROLSCH',sx,4.0,F+.72,.06,'white',true);}
- box(sx,3.55,F+.3,.05,.28,F+1.0,'white','mezrab-sign');letters('MEZRAB',sx,3.69,F+.65,.09,'dark',true);
+ box(sx,3.55,F+.3,.05,.28,F+1.0,'stone','mezrab-sign');letters('MEZRAB',sx,3.69,F+.65,.09,'dark',true);
 
  // --- The flag on its white pole on the perron: MEZRAB in white on black.
  const fx=3.55,fz=F+1.3,top=9.4;
