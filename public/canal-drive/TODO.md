@@ -128,8 +128,10 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
 - **Seam tears leftovers (P2, after seam skirts 2026-12-18, HISTORY "Seam skirts").** Two pale wedges remain on the road
   in front of the Vossiusstraat lamp-post slab (0497d907): the kerb's gutter strip lies 3-4 cm over the klinker beside
   it, not a slit `seamTears` sees. 1,519 m² of slit is left over the A10 ring (steps over 0.3 m and seams beside
-  furniture are not skirted). The skirts cost ~0.4-0.6 s per LOD 0 cell build: the measure could move offline into the
-  extract if that shows in the frame budget.
+  furniture are not skirted). Build-time cost: +0.4-0.6 s per nearby (LOD 0) cell build, in the ground worker (buildCell),
+  not on the main thread. Ride A/B (free-ride-hitches `--route vondel`, two runs each, order swapped): frames > 33 ms
+  171 / 252 off against 221 / 235 on, within run-to-run noise; own-ground main-thread script time 1374 / 1943 ms off,
+  2256 / 1932 ms on. If it shows later, the measure could move offline into the extract.
 - **Census (0-A):** `docs/reports/ground-viaduct-baseline-20261217.md`, `npm run ground:viaducts`. 2,100 dry viaducts:
   55 registered (34 still ≥ 1 m defect: `floorCaps` has no caller, `deckCaps` unimplemented), 818 inferred decks, 1,227
   not drawn as decks. Its priority uses feedback note positions as a ride-route proxy (no ride-route layer yet).
