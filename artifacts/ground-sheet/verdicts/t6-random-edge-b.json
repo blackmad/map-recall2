@@ -1,0 +1,18 @@
+{
+ "pair": "t6-random-edge-b",
+ "sheet": "artifacts/ground-sheet/tears-blind",
+ "n": 6,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "seams between lawn and paving look the same, no slits",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "f1f0acef0f482279087b2fdcef792abae3b7addf",
+   "after": "133eed5c98c77d84961e6eb0e0850b43e3b5f892"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/tears-answer-1.txt"
+}
