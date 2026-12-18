@@ -511,8 +511,21 @@
        ],
        "style": "guard"
       },
-      "retailSlot": {
-       "paint": "#1c1c1a",
+      "shopfront": {
+       "colour": "#1c1c1a",
+       "fascia": true,
+       "fasciaColour": "#1c1c1a",
+       "name": "Bvlgari",
+       "display": "#e0b060",
+       "sign": {
+        "text": "BVLGARI",
+        "textColour": "#d8c48e",
+        "span": 0.3
+       },
+       "entrance": "centre",
+       "glazing": "single",
+       "stallriser": "low",
+       "stallriserColour": "#1c1c1a",
        "evidence": "strip 2024-12-11 x 1032-1286: black pui, BVLGARI gold on the black fascia, gold-lit window and first-floor screens"
       },
       "windowHeights": [

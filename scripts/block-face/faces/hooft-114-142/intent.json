@@ -373,8 +373,21 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
-      "retailSlot": {
-       "paint": "#e8e5dc",
+      "shopfront": {
+       "colour": "#e8e5dc",
+       "fascia": false,
+       "name": "Van Cleef & Arpels",
+       "display": "#7a6c50",
+       "sign": {
+        "text": "VAN CLEEF & ARPELS",
+        "textColour": "#f0ece2",
+        "mount": "wall",
+        "span": 0.75
+       },
+       "entrance": "centre",
+       "glazing": "split",
+       "displayWindows": 2,
+       "stallriser": "none",
        "evidence": "strip 2024-12-11 x 830-1088: white stone portal over the whole shop, a white-framed double door in the middle of dark glass; van cleef & arpels in white serif on the dark wall over it"
       },
       "windowHeights": [
@@ -1314,8 +1327,22 @@
        "consoles": 8,
        "architrave": 0.12
       },
-      "retailSlot": {
-       "paint": "#1e1f1e",
+      "shopfront": {
+       "colour": "#1e1f1e",
+       "fascia": false,
+       "name": "Boss",
+       "display": "#e0b96a",
+       "sign": {
+        "text": "BOSS",
+        "textColour": "#f0eee8",
+        "mount": "wall",
+        "span": 0.3
+       },
+       "entrance": "left",
+       "glazing": "split",
+       "displayWindows": 3,
+       "stallriser": "low",
+       "stallriserColour": "#1e1f1e",
        "evidence": "strip 2024-12-11 x 3337-3810: black front to the cornice, BOSS in big white capitals on the wall over three tall lit windows"
       },
       "windowHeights": [

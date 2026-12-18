@@ -314,8 +314,20 @@
        ],
        "style": "guard"
       },
-      "retailSlot": {
-       "paint": "#8c877c",
+      "shopfront": {
+       "colour": "#8c877c",
+       "fascia": false,
+       "name": "Zegna",
+       "display": "#e0b060",
+       "sign": {
+        "text": "ZEGNA",
+        "textColour": "#d8c48e",
+        "span": 0.35,
+        "mount": "wall"
+       },
+       "entrance": "right",
+       "glazing": "single",
+       "stallriser": "none",
        "evidence": "strip 2024-12-11 x 263-521: grey stone pui round one wide lit window, ZEGNA on the stone over it, a dark door at the right"
       },
       "windowHeights": [
