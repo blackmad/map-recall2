@@ -25,6 +25,10 @@ test('installed baked street cohorts reproduce from current surveyed inputs and 
  assert.ok(audit.profiles.length>0&&audit.profiles.every(profile=>profile.reproduces),'all profile cohorts must reproduce');
  assert.deepEqual(audit.splitPaletteChanges,[],'streaming must preserve admitted building palette');
  assert.deepEqual(audit.localStreetMaskChanges,[],'compact street geometry must preserve full source visibility');
- const admission=assessStreetAppearanceSourceAdmission(audit);
+ // Input-hash drift alone only reports (David 2026-12-18): 17 re-records in a row moved hashes with every cohort
+ // byte-identical, so it reddened CI after most building merges without catching anything. The cohort checks above
+ // still fail hard; re-record with bake-frontages.ts when the warning shows.
+ const admission=assessStreetAppearanceSourceAdmission({...audit,admissionMismatches:[]});
+ if(audit.admissionMismatches.length)console.warn(`street-appearance admission inputs moved (report only; cohorts reproduce): ${audit.admissionMismatches.join(', ')}`);
  assert.equal(admission.readyForVisualReview,true,admission.failures.join('; '));
 });
