@@ -3,6 +3,12 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "No more green boxes by front doors",
+      "text": "The flat green blocks with pink tops that stood beside some front doors (meant as little facade gardens) are gone unless a house's description says it has one; they read as placeholder bins next to the buildings.",
+      "images": []
+    },
+    {
+      "date": "2026-12-18",
       "title": "Search finds places by their full names",
       "text": "Cmd-K now also finds a landmark by its Wikipedia name, its building's name and a few researched alternatives. The LJG synagogue on the Zuidelijke Wandelweg turns up for \"Liberaal Joodse Gemeente\", \"LJG Synagogue\" and \"reform synagogue\", not only \"LJG\".",
       "images": []
