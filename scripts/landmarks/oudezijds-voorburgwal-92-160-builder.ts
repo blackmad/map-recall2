@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import source from './oudezijds-voorburgwal-92-160-footprints.json';
@@ -120,7 +120,7 @@ export function buildOudezijdsVoorburgwal92160(_w: number, _d: number, b: Buildi
         wins: [
           {s: 15.4, w: 0.55, y: [2.65, 3.6], o: SASH(1, 1)},
           {s: 16.4, w: 0.8, y: [0.3, 3.6], o: DOOR(C.dark, 2.7)},
-          {s: 18.65, w: 2.1, y: [0.8, 3.6], o: SHOP(2)},
+          retailBay(18.65, 2.1, [0.8, 3.6]), // the coffeeshop's window: an open retail bay (live retail, 2D sweep 2026-12-18)
           ...cells([16.0, 17.7, 19.3], 1.25, [[4.45, 6.7]], SASH(2, 2)),
           {s: 17.7, w: 1.25, y: [7.35, 8.9], o: SASH(2, 2)},
         ],

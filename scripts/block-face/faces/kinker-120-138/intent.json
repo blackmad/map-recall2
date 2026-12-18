@@ -44,19 +44,8 @@
        "bays": 3
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2a2826",
-        "fascia": true,
-        "name": "Legerdump",
-        "sign": {
-         "text": "Legerdump",
-         "textColour": "#1f1f1f",
-         "mount": "fascia",
-         "background": "#e7c22a"
-        },
-        "entrance": "right",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2a2826",
         "evidence": "strip.jpg pand 1 module 1 (138): yellow fascia \"...ERDUMP\" (Legerdump); OSM node 2772298382 shop=outdoor"
        }
       }
@@ -67,13 +56,8 @@
        "bays": 3
       },
       "ground": {
-       "shopfront": {
-        "colour": "#d9d6cc",
-        "fascia": true,
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#ece9e0",
+       "retailSlot": {
+        "paint": "#d9d6cc",
         "evidence": "module 2 (134): white fascia, grey roller shutters down"
        }
       }
@@ -84,13 +68,8 @@
        "bays": 3
       },
       "ground": {
-       "shopfront": {
-        "colour": "#d9d6cc",
-        "fascia": true,
-        "entrance": "right",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#ece9e0",
+       "retailSlot": {
+        "paint": "#d9d6cc",
         "evidence": "module 3 (130-132): white fascia, shutters, a parking sign in front"
        }
       }
@@ -105,13 +84,8 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#6b4a2a",
-        "fascia": true,
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#6b4a2a",
+       "retailSlot": {
+        "paint": "#6b4a2a",
         "evidence": "module 4 (128 gable axis): timber shopfront between dark piers"
        }
       }
@@ -122,13 +96,8 @@
        "bays": 3
       },
       "ground": {
-       "shopfront": {
-        "colour": "#6b4a2a",
-        "fascia": true,
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#6b4a2a",
+       "retailSlot": {
+        "paint": "#6b4a2a",
         "evidence": "module 5: timber shopfront, Pets Place display"
        }
       }
@@ -139,19 +108,8 @@
        "bays": 3
       },
       "ground": {
-       "shopfront": {
-        "colour": "#6b4a2a",
-        "fascia": true,
-        "name": "Pets Place",
-        "sign": {
-         "text": "Pets Place",
-         "textColour": "white",
-         "mount": "fascia",
-         "background": "#d2232a"
-        },
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#6b4a2a",
         "evidence": "module 6: red \"pets place\" sign board; OSM node 12160371750 shop=pet"
        }
       }
@@ -166,13 +124,8 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#6b4a2a",
-        "fascia": true,
-        "entrance": "right",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#6b4a2a",
+       "retailSlot": {
+        "paint": "#6b4a2a",
         "evidence": "module 7 (126 gable axis): timber shopfront, a timber door"
        }
       }
@@ -227,14 +180,8 @@
     },
     "storeys": 4,
     "ground": {
-     "shopfront": {
-      "colour": "#3a2420",
-      "fascia": true,
-      "name": "Paindemie",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#3a2420",
+     "retailSlot": {
+      "paint": "#3a2420",
       "evidence": "strip.jpg pand 2: dark red-brown front, a green light, lettering not legible; OSM node 2441927948 amenity=fast_food Paindemie; the zoom crop (other date) shows LAMERA grill restaurant"
      }
     }
@@ -281,16 +228,12 @@
     },
     "storeys": 4,
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "entrance": "right",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "left",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 3: white door left, the shop window boarded in orange"
      }
     }

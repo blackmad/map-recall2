@@ -42,10 +42,8 @@
       "tower": {"bays": {"from": 0, "to": 0}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e2ddd2",
-       "fascia": true,
-       "fasciaColour": "#e2ddd2",
+      "retailSlot": {
+       "paint": "#e2ddd2",
        "residentialDoor": {"side": "right", "colour": "#242420"},
        "shopShare": 0.7
       }
@@ -105,10 +103,8 @@
       "tower": {"bays": {"from": 2, "to": 2}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e2ddd2",
-       "fascia": true,
-       "fasciaColour": "#e2ddd2",
+      "retailSlot": {
+       "paint": "#e2ddd2",
        "residentialDoor": {"side": "left", "colour": "#242420"},
        "shopShare": 0.7
       }

@@ -129,13 +129,8 @@
    "type": {
     "type": "pijp-1875-shop-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "#2e231b",
-      "fascia": true,
-      "name": "De Oude Leeuw",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2e231b",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

@@ -1,18 +1,17 @@
 {
   "id": "oba-reigersbos",
-  "countedBy": "counted from rectified panorama w04-260 (recording_2025-09-12_13-25-57_00264, 2025-09-12)",
+  "countedBy": "counted from rectified panorama w05-250 (2024 view recording_2024-10-18_11-02-58_03265, artifacts/landmark-briefs/oba-reigersbos/w05-250.alt.jpg)",
   "facades": [
     {
-      "name": "OBA Reigersbos west curved white slab (255 deg)",
+      "name": "OBA Reigersbos south slab over the shopping street (west, 250 deg)",
       "bearing": 255,
-      "photo": "artifacts/landmark-briefs/oba-reigersbos/w04-260.jpg",
-      "alongM": [0.0, 82.0],
-      "heightM": [5.4, 16.2],
-      "rows": [3, 3, 3],
-      "columns": 3,
+      "photo": "artifacts/landmark-briefs/oba-reigersbos/w05-250.alt.jpg",
+      "alongM": [51.3, 71.0],
+      "heightM": [7.5, 13.2],
+      "rows": [11, 11],
+      "columns": 11,
       "symmetric": false,
-      "gables": 3,
-      "note": "Three horizontal ribbon-window storeys along the curved 4-storey white modernist slab above the retail plaza canopy."
+      "note": "The south slab's west face above the deck: eleven windows in each of the two middle office storeys (white spandrels between); the lowest storey hides behind the deck railing and the top storey is one gridded ribbon, so the count is taken on the two middle storeys only."
     }
   ]
 }

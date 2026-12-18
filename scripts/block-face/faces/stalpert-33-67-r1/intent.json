@@ -142,13 +142,8 @@
    "type": {
     "type": "pijp-1879-five-low",
     "ground": {
-     "shopfront": {
-      "colour": "#635f4d",
-      "fascia": true,
-      "name": "Locals Coffee",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#635f4d",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"

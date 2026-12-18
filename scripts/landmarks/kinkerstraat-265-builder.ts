@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {balcony, band, ledgeStrip, slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, grid, ribbon, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, grid, ribbon, retailBay, shop, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
 import source from './kinkerstraat-265-footprints.json';
 
 /**
@@ -71,8 +71,10 @@ function bayUnitExtra(b: BuildingTools, F: FR, c: number) {
 const W01_CENTRES = [8.2, 24.6, 41.0, 57.4, 73.8, 90.2];
 const W01_WINS: Win[] = [
   ...W01_CENTRES.flatMap(bayUnitWins),
-  // Ground-floor shopfront arcade bays between dark piers
-  ...Array.from({length: 18}, (_, k) => shop(2.7 + k * 5.45, 4.75, [0.1, 3.45], C.dark)).map(w => ({...w, across: true})),
+  // Ground-floor shopfront arcade bays between dark piers: open retail bays the live shop layer fills (plan 2026-12-17)
+  // bays 10-11 front Kinkerstraat 285-291 (0363100012126730), dwellings only (BAG woonfunctie, no live shop): their glazed panes
+  // stay (bay 10 straddles the party wall about half and half)
+  ...Array.from({length: 18}, (_, k) => k === 10 || k === 11 ? {...shop(2.7 + k * 5.45, 4.75, [0.1, 3.45], C.dark), across: true} : retailBay(2.7 + k * 5.45, 4.75, [0.1, 3.45])),
 ];
 const W01: Front = {
   tag: 'w01-339', a: [42.07, -33.95], b: [-49.66, 1.44], n: [-0.3599, -0.933],
@@ -88,7 +90,7 @@ const W02_CENTRES = [10.3, 27.2];
 const W02_WINS: Win[] = [
   ...grid([1.4, 36.8, 39.6], 1.55, UPPER_YS, PUNCH),
   ...W02_CENTRES.flatMap(bayUnitWins),
-  ...Array.from({length: 7}, (_, k) => shop(3.1 + k * 5.75, 5.1, [0.1, 3.45], C.dark)).map(w => ({...w, across: true})),
+  ...Array.from({length: 7}, (_, k) => retailBay(3.1 + k * 5.75, 5.1, [0.1, 3.45])),
 ];
 const W02: Front = {
   tag: 'w02-249', a: [-51.67, 5.88], b: [-36.96, 44.37], n: [-0.9341, 0.357],

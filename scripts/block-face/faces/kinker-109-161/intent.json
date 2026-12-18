@@ -32,14 +32,8 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": false,
-        "name": "Simon Lévelt",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "storeys": 2,
         "evidence": "strip.jpg 2024-12-11: pand 1 module 1: white two-storey shop insert behind the piers, no legible lettering"
        }
@@ -48,13 +42,8 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": false,
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "storeys": 2,
         "evidence": "strip.jpg 2024-12-11: pand 1 module 2: white two-storey shop insert behind the piers, no legible lettering"
        }
@@ -101,14 +90,8 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": false,
-        "name": "S.S.E. telecom",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "storeys": 2,
         "evidence": "strip.jpg 2024-12-11: pand 2 module 1: recessed shop behind the arcade piers"
        }
@@ -117,13 +100,8 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": false,
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "storeys": 2,
         "evidence": "strip.jpg 2024-12-11: pand 2 module 2: recessed shop behind the arcade piers"
        }
@@ -168,13 +146,8 @@
     "crown": "roof-boxes",
     "palette": "dark-brown-brick",
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": false,
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "storeys": 2,
       "evidence": "strip.jpg 2024-12-11: pand 3: recessed shop, lettering on the gallery fascia illegible"
      }
@@ -213,14 +186,8 @@
     "crown": "roof-boxes",
     "palette": "dark-brown-brick",
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": false,
-      "name": "Hoogstins",
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "storeys": 2,
       "evidence": "strip.jpg 2024-12-11: pand 4: blue shop board with seasonal lettering"
      }
@@ -263,13 +230,8 @@
     "crown": "roof-boxes",
     "palette": "dark-brown-brick",
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": false,
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "storeys": 2,
       "evidence": "strip.jpg 2024-12-11: pand 5: recessed shop with a light sign board"
      }
@@ -305,20 +267,8 @@
     "crown": "roof-boxes",
     "palette": "dark-brown-brick",
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": true,
-      "name": "vanHaren",
-      "sign": {
-       "text": "vanHaren",
-       "textColour": "#f08a24",
-       "mount": "fascia",
-       "background": "#2f3433"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "storeys": 2,
       "evidence": "strip.jpg 2024-12-11: pand 6: orange 'vanHaren' letters on the gallery fascia"
      }
@@ -366,14 +316,8 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": false,
-        "name": "vanHaren",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "storeys": 2,
         "evidence": "strip.jpg 2024-12-11: pand 7 module 1: vanHaren continues (orange letters over the first module), then shops behind the piers"
        }
@@ -382,13 +326,8 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": false,
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "storeys": 2,
         "evidence": "strip.jpg 2024-12-11: pand 7 module 2: vanHaren continues (orange letters over the first module), then shops behind the piers"
        }
@@ -397,13 +336,8 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": false,
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "storeys": 2,
         "evidence": "strip.jpg 2024-12-11: pand 7 module 3: vanHaren continues (orange letters over the first module), then shops behind the piers"
        }
@@ -412,13 +346,8 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": false,
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "storeys": 2,
         "evidence": "strip.jpg 2024-12-11: pand 7 module 4: vanHaren continues (orange letters over the first module), then shops behind the piers"
        }
@@ -466,14 +395,8 @@
     "crown": "roof-boxes",
     "palette": "dark-brown-brick",
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": false,
-      "name": "Odido",
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "storeys": 2,
       "evidence": "strip.jpg 2024-12-11: pand 8: Odido logo (coloured rings) on the fascia"
      }
@@ -516,20 +439,8 @@
     "crown": "roof-boxes",
     "palette": "dark-brown-brick",
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": true,
-      "name": "KPN",
-      "sign": {
-       "text": "kpn",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#4e8f3a"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "storeys": 2,
       "evidence": "strip.jpg 2024-12-11: pand 9: green 'kpn' board"
      }
@@ -574,21 +485,8 @@
     "crown": "roof-boxes",
     "palette": "dark-brown-brick",
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": true,
-      "name": "Entertainment Exchange",
-      "sign": {
-       "text": "ENTERTAINMENT EXCHANGE",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#9b2423",
-       "span": 0.95
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "storeys": 2,
       "evidence": "strip.jpg 2024-12-11: pand 10: red board 'ENTERTAINMENT EXCHANGE'"
      }
@@ -631,21 +529,8 @@
     "crown": "roof-boxes",
     "palette": "dark-brown-brick",
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": true,
-      "name": "Dorita's hair products",
-      "sign": {
-       "text": "DORITA'S HAIR PRODUCTS",
-       "textColour": "#d8d0b8",
-       "mount": "fascia",
-       "background": "#2f3433",
-       "span": 0.95
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "storeys": 2,
       "evidence": "strip.jpg 2024-12-11: pand 11: faint 'DORITA'S HAIR PRODUCTS' lettering on the fascia"
      }
@@ -687,14 +572,8 @@
     "crown": "roof-boxes",
     "palette": "dark-brown-brick",
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": false,
-      "name": "Tele2",
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "storeys": 2,
       "evidence": "strip.jpg 2024-12-11: pand 12: lit shop, no legible sign"
      }
@@ -737,14 +616,8 @@
     "crown": "flat",
     "palette": "dark-brown-brick",
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": false,
-      "name": "Vera Mode",
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "storeys": 2,
       "evidence": "strip.jpg 2024-12-11: pand 13: only the right edge is on the strip (the 2024-12-11 span is grey)"
      }

@@ -270,6 +270,8 @@ export interface RoundResult {
   hintsUsed?: number; // hints revealed this round (caps the score and the review rating)
   /** How a Guess Name round asked: four names (default) or a two-place relation (src/mapRecall/relationQuestions.ts). */
   questionForm?: 'choices' | 'relation';
+  /** A right answer reached with help (the ride's delivery round: a warm arrival, or after asking the way); rates "hard". */
+  helpedRecall?: boolean;
 }
 
 export interface GameState {

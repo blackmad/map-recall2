@@ -234,6 +234,9 @@ export interface RecallStore extends AnswerRecallStore {
     dueAt: number;
   }>;
   routeMastery(cityId: string): Record<string, number>;
+  /** Ever met in the city (shown, passed, asked or answered). */
+  hasMet?(name: string, cityId: string): boolean;
+  expose?(feature: RecallFeature): unknown;
   routeReviewDue?(cityId: string): Record<string, true>;
   historyReady?(timeoutMs?: number): Promise<void>;
   homeMasterySamples?(cityId: string): Array<{ lat: number; lng: number; mastery: number }>;
@@ -277,6 +280,8 @@ export interface RecallHost extends GameCoreHost {
 
   _updateRacing(dt: number): void;
   _liveRoutePath: WorldPoint[] | null;
+  /** The planned route of this ride (second chance reads it; game-route.js sets it). */
+  routePath?: WorldPoint[] | null;
   showMiniMap: boolean;
   /** A budget-declined name being withheld until its street is left
    *  (`silentPass.ts`); no question is open while it is set. */
@@ -308,6 +313,9 @@ export interface RecallHost extends GameCoreHost {
   _answerStamp?: { name: string; label?: string; segmentIndex: number; correct: boolean; until: number } | null;
   /** The street sign a right answer just screwed onto the plaque (enamelSign.ts); `at` is performance.now(). */
   _signReveal?: { name: string; at: number } | null;
+  /** A missed street the planned route meets again (secondChance.ts), and the one armed to be asked again. */
+  _secondChance?: { name: string; afterIndex: number; path: readonly { x: number; y: number }[] } | null;
+  _secondChanceArmed?: string | null;
   /** Bumped by each answer hold and each new question; a stale hold timer does nothing. */
   _answerHoldToken?: number;
   quizCorrect: number;

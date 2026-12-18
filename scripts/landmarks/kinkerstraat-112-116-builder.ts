@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {boxDormer, defaultRowZone} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-112-116-footprints.json';
 
@@ -22,10 +22,11 @@ const LEN = Math.hypot(B[0] - A[0], B[1] - A[1]);
 const U: P2 = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: P2 = [-U[1], U[0]];
 
+// Knip je Knap and LOT61: open retail bays the live shop layer fills (plan 2026-12-17)
 const W01_WINS: Win[] = [
-  shop(2.5, 3.8, [0.1, 2.75], C.dark),
-  shop(9.0, 6.4, [0.1, 2.75], C.dark),
-  shop(14.5, 2.2, [0.1, 2.75], C.dark),
+  retailBay(2.5, 3.8, [0.1, 2.75]),
+  retailBay(9.0, 6.4, [0.1, 2.75]),
+  retailBay(14.5, 2.2, [0.1, 2.75]),
 ];
 for (const s of [0.95, 2.55, 4.15, 6.2, 8.0, 9.8, 11.6]) {
   for (const y of UPPER) W01_WINS.push({s, w: 1.05, y, o: TWIN});

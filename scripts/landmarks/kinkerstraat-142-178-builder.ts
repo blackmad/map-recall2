@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, boxDormer, defaultRowZone, gableCrown, groundSnapSrc, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-142-178-footprints.json';
 
@@ -27,11 +27,15 @@ const LEN = Math.hypot(B[0] - A[0], B[1] - A[1]);
 const U: P2 = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: P2 = [-U[1], U[0]];
 
+// every ground-storey shopfront is an open retail bay the live shop layer fills (plan 2026-12-17); the arcade, gallery
+// loggias and piers stay
 const W01_WINS: Win[] = [];
 
 // 168-178 (s 0..23.6): 1980s dark-brick arcade + gallery + 3 upper window storeys
+// 168-174 (pand 0363100012237004, the arcade bays at s 16.8 and 21.2) holds dwellings only (BAG woonfunctie, no live shop):
+// those two keep their glazed panes
 for (const s of [3.1, 8.2, 12.6, 16.8, 21.2]) {
-  W01_WINS.push(shop(s, 3.6, [0.1, 3.35], C.dark));
+  W01_WINS.push(s > 15 ? shop(s, 3.6, [0.1, 3.35], C.dark) : retailBay(s, 3.6, [0.1, 3.35]));
   W01_WINS.push({s, w: 3.6, y: [3.85, 5.5], o: LOGGIA, across: true});
 }
 for (let s = 1.6; s < 22.8; s += 2.65) {
@@ -41,7 +45,7 @@ for (let s = 1.6; s < 22.8; s += 2.65) {
 // 160-166 (s 23.6..40.5): historic brick-arched (FEBO 166, 162-164, 160)
 const ARCH_AXES: number[] = [];
 for (const [s0, s1] of [[23.6, 27.8], [27.8, 36.25], [36.25, 40.5]] as [number, number][]) {
-  W01_WINS.push(shop((s0 + s1) / 2, Math.max(2.6, s1 - s0 - 1.0), [0.1, 3.25], C.dark));
+  W01_WINS.push(retailBay((s0 + s1) / 2, Math.max(2.6, s1 - s0 - 1.0), [0.1, 3.25]));
   const n = s1 - s0 > 6 ? 4 : 2, p = (s1 - s0 - 0.8) / n;
   for (let k = 0; k < n; k++) {
     const s = s0 + 0.4 + (k + 0.5) * p;
@@ -51,7 +55,7 @@ for (const [s0, s1] of [[23.6, 27.8], [27.8, 36.25], [36.25, 40.5]] as [number, 
 }
 
 // 156-158 SNS Bank (s 40.5..51.9): central recessed loggia stack flanked by wide windows
-W01_WINS.push(shop(46.2, 9.6, [0.1, 3.3], C.dark));
+W01_WINS.push(retailBay(46.2, 9.6, [0.1, 3.3]));
 for (const y of [[4.4, 6.2], [7.3, 9.1], [10.2, 12.0]] as [number, number][]) {
   W01_WINS.push({s: 42.8, w: 2.3, y, o: MOD, across: true});
   W01_WINS.push({s: 46.2, w: 2.5, y, o: LOGGIA, across: true});
@@ -60,7 +64,7 @@ for (const y of [[4.4, 6.2], [7.3, 9.1], [10.2, 12.0]] as [number, number][]) {
 
 // 144-154 (s 51.9..87.5): historic red-brick row
 for (const [s0, s1] of [[51.9, 57.8], [57.8, 63.6], [63.6, 75.5], [75.5, 87.5]] as [number, number][]) {
-  W01_WINS.push(shop((s0 + s1) / 2, Math.min(8.5, s1 - s0 - 1.2), [0.1, 3.25], C.dark));
+  W01_WINS.push(retailBay((s0 + s1) / 2, Math.min(8.5, s1 - s0 - 1.2), [0.1, 3.25]));
   const n = Math.max(3, Math.round((s1 - s0) / 2.0)), p = (s1 - s0 - 0.8) / n;
   for (let k = 0; k < n; k++) {
     const s = s0 + 0.4 + (k + 0.5) * p;
@@ -69,7 +73,7 @@ for (const [s0, s1] of [[51.9, 57.8], [57.8, 63.6], [63.6, 75.5], [75.5, 87.5]] 
 }
 
 // 142 (s 87.5..92.0): neo-renaissance corner with speklagen & stepped gable
-W01_WINS.push(shop(89.7, 3.2, [0.1, 3.25], C.dark));
+W01_WINS.push(retailBay(89.7, 3.2, [0.1, 3.25]));
 for (const s of [88.7, 90.8]) {
   ARCH_AXES.push(s);
   for (const y of UPPER_HIST) W01_WINS.push({s, w: 1.0, y, o: TWIN, across: true});

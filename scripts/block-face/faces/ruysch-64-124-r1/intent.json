@@ -35,12 +35,8 @@
      "brick": "#3b3836"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#e6e1d2",
-      "fascia": true,
-      "entrance": "left",
-      "glazing": "transom",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#e6e1d2",
       "residentialDoor": {
        "side": "right",
        "colour": "#e6e1d2"

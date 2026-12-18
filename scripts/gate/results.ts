@@ -19,7 +19,8 @@
  * The id covers the command, Node's version, the platform, the installed packages, every environment variable the
  * repository's code names, and the text of the tracer and of this file. Not covered, and why that is acceptable: the clock (a unit whose own sources call
  * `new Date()` is trusted for the same calendar day only; everything else for 7 days) and anything a unit computes
- * from nothing (randomness). CI runs every unit, uncached, on every push to main.
+ * from nothing (randomness). CI runs every unit, uncached, on every push to main and saves the store; pull requests
+ * restore it and run with the cache on (.github/workflows/ci.yml, 2026-12-17).
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -384,8 +385,12 @@ interface Stored { name: string; command: string; greens: Manifest[]; no?: { rea
 
 // ─── what else a verdict depends on ──────────────────────────────────────────────────────────────────────────────
 
-/** Set by the runner or the shell for every run, differently each time, and read by no cached unit's logic. */
-const ENV_NOISE = /^(?:PATH|HOME|PWD|OLDPWD|TMPDIR|SHLVL|TERM|PORT|PW_PORT|FORCE_COLOR|NO_COLOR|NODE_OPTIONS|GATE_TRACE_OUT|CHECK_CANAL_JOBS|CANAL_SLOTS|LINT_NO_CACHE|GATE_DERIVED|INIT_CWD|USER|SHELL|LANG|_)$|^npm_/;
+/**
+ * Set by the runner or the shell for every run, differently each time, and read by no cached unit's logic.
+ * GITHUB_SHA: Actions sets it per commit and a workflow cannot override it; only write-runtime-config.mjs (deploy) reads
+ * it, so naming it kept CI's cache from ever matching (2026-12-17).
+ */
+const ENV_NOISE = /^(?:PATH|GITHUB_SHA|HOME|PWD|OLDPWD|TMPDIR|SHLVL|TERM|PORT|PW_PORT|FORCE_COLOR|NO_COLOR|NODE_OPTIONS|GATE_TRACE_OUT|CHECK_CANAL_JOBS|CANAL_SLOTS|LINT_NO_CACHE|GATE_DERIVED|INIT_CWD|USER|SHELL|LANG|_)$|^npm_/;
 
 /** Every environment variable the repository's own code names (`process.env.X`). */
 export function envNames(root = process.cwd()): string[] {

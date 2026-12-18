@@ -173,15 +173,8 @@
       "dormerAt": [{"from": 0.25, "to": 0.55}],
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#d8d4c8",
-       "fascia": true,
-       "fasciaColour": "#d8d4c8",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#a8a498",
-        "extent": {"from": 0, "to": 0.65}
-       }
+      "retailSlot": {
+       "paint": "#d8d4c8"
       }
      }
     ],
@@ -241,10 +234,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1e3428",
-       "fascia": true,
-       "fasciaColour": "#e4e2d8",
+      "retailSlot": {
+       "paint": "#1e3428",
        "residentialDoor": {"side": "left", "colour": "#181a18"}
       }
      }

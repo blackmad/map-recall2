@@ -39,74 +39,36 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#4a4b4a",
-        "fascia": true,
-        "name": "Coffee Company",
-        "sign": {
-         "text": "coffeecompany",
-         "textColour": "white",
-         "mount": "fascia",
-         "background": "#4a4b4a"
-        },
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
-        "awning": {
-         "style": "fabric-straight",
-         "colour": "#3c3a37"
-        },
+       "retailSlot": {
+        "paint": "#4a4b4a",
         "evidence": "strip.jpg pand 1 module 1: grey fascia lettered \"coffeecompany\", dark awnings; OSM node 1215448494 amenity=cafe"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#4a4b4a",
-        "fascia": true,
-        "entrance": "none",
-        "glazing": "split",
-        "stallriser": "low",
-        "awning": {
-         "style": "fabric-straight",
-         "colour": "#3c3a37"
-        },
+       "retailSlot": {
+        "paint": "#4a4b4a",
         "evidence": "module 2: Coffee Company continues under the grey fascia"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": true,
-        "name": "Sunday's",
-        "sign": {
-         "text": "Sunday's",
-         "textColour": "#1d4fa0",
-         "mount": "fascia",
-         "background": "#f2f1ec"
-        },
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "white",
         "evidence": "module 3: white fascia with blue \"Sunday's\"; OSM node 4688265763 shop=beauty"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": false,
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "left",
          "colour": "white"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "module 4: white pui, \"Sunday's\" on the glass, house door left"
        }
       }
@@ -165,25 +127,16 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": false,
-        "name": "Gekaapt",
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "white",
         "evidence": "strip.jpg pand 2 module 1: white pui, small yellow \"GEKAAPT\" sign"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": false,
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "white",
         "evidence": "strip.jpg pand 2 module 2: white pui, small yellow \"GEKAAPT\" sign"
        }
       }
@@ -230,13 +183,8 @@
      "evidence": "palette-from-strip.ts --face=kinker-244-332: wall median #5e4434 on the 2024-12-11 strip"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "name": "Gekaapt",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 3: white pui, \"GEKAAPT\" sign; OSM node 4737294034 shop=clothes"
      }
     },
@@ -293,36 +241,20 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": true,
-        "name": "The Spa",
-        "sign": {
-         "text": "The Spa",
-         "textColour": "white",
-         "mount": "fascia",
-         "background": "#86a83c"
-        },
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "white",
         "evidence": "strip.jpg pand 4: green fascia lettered \"THE SPA\"; OSM node 12006380629 shop=massage"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": true,
-        "entrance": "right",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "right",
          "colour": "white"
         },
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#86a83c",
         "evidence": "strip.jpg pand 4 right module: the same green fascia"
        }
       }
@@ -378,23 +310,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2826",
-      "fascia": true,
-      "name": "Project 86 Men",
-      "sign": {
-       "text": "Project 86 Men",
-       "textColour": "#1f1f1f",
-       "mount": "fascia",
-       "background": "#f0efe9"
-      },
-      "entrance": "right",
+     "retailSlot": {
+      "paint": "#2a2826",
       "residentialDoor": {
        "side": "left",
        "colour": "#7a2a24"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 5: white fascia \"PROJECT 86 MEN\"; OSM node 5453933923 shop=clothes"
      }
     }
@@ -445,18 +366,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2826",
-      "fascia": true,
-      "name": "Dönerland Eethuis",
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#e7c22a",
-      "awning": {
-       "style": "fabric-straight",
-       "colour": "#3f7a45"
-      },
+     "retailSlot": {
+      "paint": "#2a2826",
       "evidence": "strip.jpg pand 6: yellow fascia \"DÖNERLAND\", green awning; OSM node 4688265764 amenity=fast_food. Lettering left off: the sign glyph set has no Ö"
      }
     }
@@ -509,40 +420,24 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": true,
-        "name": "Moneytrans",
-        "sign": {
-         "text": "Moneytrans",
-         "textColour": "white",
-         "mount": "fascia",
-         "background": "#2a6db0"
-        },
-        "entrance": "left",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "left",
          "colour": "#2f3433"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 7: blue fascia \"Moneytrans\"; OSM node 12006361820 amenity=money_transfer"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": true,
-        "entrance": "none",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "right",
          "colour": "#2f3433"
         },
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#2a6db0",
         "evidence": "strip.jpg pand 7 right module: the same blue fascia"
        }
       }
@@ -595,20 +490,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Hazel Notenen & zuidvruchten",
-      "sign": {
-       "text": "Hazel",
-       "textColour": "#4c8a3a",
-       "mount": "fascia",
-       "background": "#f0efe6",
-       "span": 0.4
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 8: white fascia, green \"HAZEL\" and smaller lettering; OSM node 2809223563 shop=convenience"
      }
     }
@@ -658,19 +541,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#d8d8d4",
-      "fascia": true,
-      "name": "Nicole",
-      "sign": {
-       "text": "Nicole",
-       "textColour": "#c8232a",
-       "mount": "fascia",
-       "background": "#e9e9e5"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#d8d8d4",
       "evidence": "strip.jpg pand 9: red \"NICOLE\" on a white fascia; OSM node 4294260145 shop=dry_cleaning"
      }
     }
@@ -729,59 +601,28 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": true,
-        "name": "Hong Kong Superstore",
-        "sign": {
-         "text": "Hong Kong",
-         "textColour": "#c8232a",
-         "mount": "fascia",
-         "background": "#2a2a2a"
-        },
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "white",
         "evidence": "strip.jpg pand 10 module 1: black fascia with red \"HONG KONG superstore\", red-framed doors; OSM node 4737294033 shop=variety_store"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": true,
-        "sign": {
-         "text": "Hong Kong",
-         "textColour": "#c8232a",
-         "mount": "fascia",
-         "background": "#2a2a2a"
-        },
-        "entrance": "none",
+       "retailSlot": {
+        "paint": "white",
         "residentialDoor": {
          "side": "left",
          "colour": "white"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "module 2: the same fascia, a white house door"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "white",
-        "fascia": true,
-        "sign": {
-         "text": "Hong Kong",
-         "textColour": "#c8232a",
-         "mount": "fascia",
-         "background": "#2a2a2a"
-        },
-        "entrance": "right",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "white",
         "evidence": "module 3: the same fascia, red-framed door"
        }
       }
@@ -842,19 +683,8 @@
      "cornice": "bracketed"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#d73a2c",
-      "fascia": true,
-      "name": "U Break I Fix Amsterdam",
-      "sign": {
-       "text": "UBreakiFix",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#1f1f1f"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#d73a2c",
       "evidence": "strip.jpg pand 11: black fascia \"UBREAKiFIX\", red graphics on the glass; OSM node 2809220866 shop=mobile_phone"
      }
     }
@@ -916,19 +746,8 @@
      "cornice": "bracketed"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "Ab-art",
-      "sign": {
-       "text": "Ab-art",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#1f1f1f"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg pand 12: black fascia with white script \"Ab-art\", barber pole; OSM node 4876549923 shop=hairdresser"
      }
     }
@@ -1008,13 +827,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2b2b2a",
-      "fascia": false,
-      "name": "Cycle",
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2b2b2a",
       "evidence": "strip.jpg pand 13: dark glazed front, a large \"C\" logo and bike rental posters; OSM node 2809219299 shop=bicycle"
      }
     }
@@ -1077,27 +891,16 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#d9c21c",
-        "fascia": true,
-        "name": "Nusselein",
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#e2cc1e",
+       "retailSlot": {
+        "paint": "#d9c21c",
         "evidence": "strip.jpg pand 14: yellow fascia with black lettering (not legible) over a jeweller display; OSM node 4876504722 shop=jewelry"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#d9c21c",
-        "fascia": true,
-        "entrance": "right",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#e2cc1e",
+       "retailSlot": {
+        "paint": "#d9c21c",
         "evidence": "strip.jpg pand 14 right module: the same yellow fascia"
        }
       }
@@ -1166,19 +969,8 @@
      "cornice": "bracketed"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2a2a2a",
-      "fascia": true,
-      "name": "De Indian Mart",
-      "sign": {
-       "text": "De Indian Mart",
-       "textColour": "#58c060",
-       "mount": "fascia",
-       "background": "#2a2a2a"
-      },
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2a2a2a",
       "evidence": "strip.jpg pand 15: dark fascia \"DE INDIAN MART\"; OSM node 4876504721 shop=convenience"
      }
     }
@@ -1244,23 +1036,12 @@
      "cornice": "bracketed"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#efeeea",
-      "fascia": true,
-      "name": "Mydollishhair",
-      "sign": {
-       "text": "Mydollishhair",
-       "textColour": "#4a3a2a",
-       "mount": "fascia",
-       "background": "#efeeea"
-      },
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#efeeea",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 16: white fascia with script \"Mydollishhair\"; OSM node 12006380628 shop=beauty"
      }
     }
@@ -1320,16 +1101,12 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#3a3c3e",
-      "fascia": false,
-      "entrance": "left",
+     "retailSlot": {
+      "paint": "#3a3c3e",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 17: dark grey pui under the Praxis canopy"
      }
     }
@@ -1393,19 +1170,8 @@
        ]
       },
       "ground": {
-       "shopfront": {
-        "colour": "#3a3c3e",
-        "fascia": true,
-        "name": "Praxis City",
-        "sign": {
-         "text": "Praxis City",
-         "textColour": "#f0c419",
-         "mount": "fascia",
-         "background": "#3a3c3e"
-        },
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#3a3c3e",
         "evidence": "strip.jpg pand 18: dark grey fascia with yellow \"Praxis City\"; OSM node 2809218196 shop=doityourself"
        }
       }
@@ -1422,12 +1188,8 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#3a3c3e",
-        "fascia": true,
-        "entrance": "right",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#3a3c3e",
         "evidence": "strip.jpg pand 18 right module: the same front"
        }
       }
@@ -1546,14 +1308,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#24262a",
-      "fascia": true,
-      "name": "Gustil",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#d6c8a0",
+     "retailSlot": {
+      "paint": "#24262a",
       "evidence": "strip.jpg pand 20: black pui, beige lit fascia (lettering not legible); OSM node 12006348523 shop=beauty"
      }
     }
@@ -1603,16 +1359,12 @@
      "bays": 2
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "entrance": "right",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "left",
        "colour": "white"
       },
-      "glazing": "split",
-      "stallriser": "low",
       "evidence": "strip.jpg pand 21: white pui, a blue poster in the window"
      }
     }
@@ -1650,12 +1402,8 @@
      "bays": 2
     },
     "ground": {
-     "shopfront": {
-      "colour": "#6b2a22",
-      "fascia": false,
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#6b2a22",
       "evidence": "strip.jpg pand 22: dark red pui of the 266-264 shop"
      }
     }
@@ -1693,12 +1441,8 @@
      "bays": 2
     },
     "ground": {
-     "shopfront": {
-      "colour": "#6b2a22",
-      "fascia": false,
-      "entrance": "right",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#6b2a22",
       "evidence": "strip.jpg pand 23: dark red pui, \"ALLES MOET WEG\" posters"
      }
     }
@@ -1742,24 +1486,16 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#6a2620",
-        "fascia": false,
-        "entrance": "left",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#6a2620",
         "evidence": "strip.jpg pand 24: dark red timber pui, lettering not legible"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#6a2620",
-        "fascia": false,
-        "entrance": "right",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#6a2620",
         "evidence": "strip.jpg pand 24 right module: the same pui"
        }
       }
@@ -1820,57 +1556,40 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#c9cbcb",
-        "fascia": false,
-        "name": "Zeeman",
-        "entrance": "left",
+       "retailSlot": {
+        "paint": "#c9cbcb",
         "residentialDoor": {
          "side": "left",
          "colour": "white"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "strip.jpg pand 25: grey pui, empty windows; OSM node 501807343 shop=clothes Zeeman"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#c9cbcb",
-        "fascia": false,
-        "entrance": "none",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#c9cbcb",
         "evidence": "module 2: empty grey pui"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2a2b2c",
-        "fascia": true,
-        "entrance": "left",
+       "retailSlot": {
+        "paint": "#2a2b2c",
         "residentialDoor": {
          "side": "left",
          "colour": "white"
         },
-        "glazing": "split",
-        "stallriser": "low",
         "evidence": "module 3: dark pui, green lettering on the fascia (not legible)"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2a2b2c",
-        "fascia": true,
-        "entrance": "none",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2a2b2c",
         "evidence": "module 4: dark pui"
        }
       }
@@ -1948,19 +1667,8 @@
      "windows": "two-light"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#d2232a",
-      "fascia": true,
-      "name": "Kruidvat",
-      "sign": {
-       "text": "Kruidvat",
-       "textColour": "white",
-       "mount": "fascia",
-       "background": "#d2232a"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#d2232a",
       "awning": {
        "style": "rigid",
        "colour": "#d2232a"

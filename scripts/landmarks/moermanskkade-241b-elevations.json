@@ -6,13 +6,13 @@
       "name": "Mediahaven (Moermanskkade 107) top bridge curtain wall (71°)",
       "bearing": 71,
       "photo": "artifacts/landmark-briefs/moermanskkade-241b/w04-71.jpg",
-      "alongM": [0.0, 33.1],
+      "alongM": [0.0, 33.9],
       "heightM": [17.8, 22.2],
-      "rows": [8],
-      "columns": 8,
+      "rows": [18],
+      "columns": 18,
       "symmetric": true,
       "gables": 0,
-      "note": "Continuous 8-bay blue-tinted curtain-wall top storey bridging across the entire 33.1 m east facade above the dramatic 4-storey carved central atrium portal."
+      "note": "Continuous blue-tinted curtain-wall top storey bridging the entire 33.1 m east facade above the 4-storey carved atrium portal. Recounted 2026-12-17 (lane halls) on w04-71: 18 equal ~1.8 m panes on thin mullions with no bay grouping (the earlier count of 8 grouped them in pairs). alongM runs to 33.9 because the glazing skins stand 0.4 m proud of the BAG box on both side returns."
     }
   ]
 }

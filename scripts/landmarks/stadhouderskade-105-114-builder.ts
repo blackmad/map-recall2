@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {balcony, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {boxBand, buildHandBlock, longBand, type Front, type Src, type Win} from './hand-block-kit';
+import {boxBand, buildHandBlock, longBand, retailBay, type Front, type Src, type Win} from './hand-block-kit';
 import {archRingOutline} from './street-front-kit';
 import source from './stadhouderskade-105-114-footprints.json';
 
@@ -69,10 +69,10 @@ function stadhouderskade(): Front {
     if (s1 - s0 > 6) for (let k = 0; k < 2; k++) { const a = s0 + (s1 - s0) * k / 2 + 0.1, b = s0 + (s1 - s0) * (k + 1) / 2 - 0.1; wins.push({s: (a + b) / 2, w: b - a, y: [0.15, SHOP_TOP - 0.1], o: {...SHOP, cols: 2}}); }
     else wins.push({s: (s0 + s1) / 2, w: s1 - s0, y: [door ? 0.1 : 0.15, SHOP_TOP - 0.1], o: {...SHOP, cols: door ? 2 : 2, back: door ? 'dark' : 'glass'}});
   }
-  // the Albert Heijn: shop glass either side of the deep entrance passage
-  wins.push({s: 52.1, w: 3.9, y: [0.15, SHOP_TOP - 0.1], o: {...SHOP, cols: 2}});
+  // the Albert Heijn: shop glass either side of the deep entrance passage, open retail bays (live retail, 2D sweep 2026-12-18)
+  wins.push(retailBay(52.1, 3.9, [0.15, SHOP_TOP - 0.1]));
   wins.push({s: 56.8, w: 4.6, y: [0.1, SHOP_TOP - 0.1], o: {depth: 4.0, frame: FASCIA, edge: 0.08, back: 'dark'}});
-  wins.push({s: 60.7, w: 2.6, y: [0.15, SHOP_TOP - 0.1], o: {...SHOP, cols: 1}});
+  wins.push(retailBay(60.7, 2.6, [0.15, SHOP_TOP - 0.1]));
   for (const [s0, s1, , ws] of ROW) for (const s of ws) if (s - 0.55 > s0 + 0.05 && s + 0.55 < s1 - 0.05) wins.push(sash(s, 1.05, R_F1, {...SASH, bars: [1.4]}), sash(s, 1.05, R_F2, {...SASH, bars: [1.4]}));
   const segs = [
     // first: the colour of the shell walls on this front that are not rebuilt (gable ends and dormer cheeks over the

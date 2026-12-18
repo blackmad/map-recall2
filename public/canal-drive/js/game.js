@@ -470,7 +470,8 @@ class Game {
 
     switch (this.state) {
       case GameState.MENU:
-        // Route setup is a DOM form layered above the canvas.
+        // Route setup is a DOM form layered above the canvas. A delivery round's ticket takes Enter and 1–4.
+        if (this._delivery && this._delivery.phase === 'ticket') this._deliveryCardKeys();
         break;
 
       case GameState.LOADING:
@@ -511,6 +512,8 @@ class Game {
           this._closeUtilityPanels();
           this._reclaimKeyboardFocus();
         }
+        // A delivery round's card has its own keys: Enter, 1–4 and E (deliveryRuntime.ts).
+        if (this._delivery && this._deliveryCardKeys()) break;
         if (this.input.wasPressed('Enter') || this.input.wasPressed('Space')) {
           this._runFinishAction('again');
         }

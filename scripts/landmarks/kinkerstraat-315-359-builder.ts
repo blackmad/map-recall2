@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {balcony, slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {balconette, defaultRowZone, gableCrown, groundSnapSrc, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-315-359-footprints.json';
 
@@ -47,11 +47,12 @@ const HIST_PANDS: [number, number, 'point' | 'step' | 'dormer'][] = [
   [112.65, 117.3, 'dormer'],// 359
 ];
 
+// every ground-storey shopfront is an open retail bay the live shop layer fills (plan 2026-12-17)
 const W01_WINS: Win[] = [];
 const BALC_AXES: number[] = [];
 
 // Bestseller corner (315-319, s 0..21.0)
-for (const s of [3.5, 9.5, 15.5]) W01_WINS.push(shop(s, 4.8, [0.1, 3.3], C.dark));
+for (const s of [3.5, 9.5, 15.5]) W01_WINS.push(retailBay(s, 4.8, [0.1, 3.3]));
 for (const s of [2.5, 6.0, 9.5, 13.0, 17.5]) {
   for (const y of UPPER_CORNER) W01_WINS.push({s, w: s > 15 ? 2.8 : 1.9, y, o: MOD, across: true});
 }
@@ -61,15 +62,16 @@ for (const [s0, s1] of HIST_PANDS) {
   const w = s1 - s0, c = (s0 + s1) / 2;
   if (w > 10) {
     // 327-331 wide 3-module pand
-    W01_WINS.push(shop(s0 + 3.5, 5.2, [0.1, 3.25], C.dark));
-    W01_WINS.push(shop(s0 + 10.5, 5.2, [0.1, 3.25], C.dark));
+    W01_WINS.push(retailBay(s0 + 3.5, 5.2, [0.1, 3.25]));
+    W01_WINS.push(retailBay(s0 + 10.5, 5.2, [0.1, 3.25]));
     for (let k = 0; k < 8; k++) {
       const s = s0 + 0.9 + k * 1.75;
       for (const y of UPPER_HIST) W01_WINS.push({s, w: 1.0, y, o: TWIN, across: true});
     }
     BALC_AXES.push(s0 + 4.4, s0 + 11.4);
   } else {
-    W01_WINS.push(shop(c, Math.max(2.4, w - 1.0), [0.1, 3.25], C.dark));
+    // 357 (s 106.85, 0363100012236481) is a dwelling on the ground storey (BAG woonfunctie only, no live shop): glazed pane
+    W01_WINS.push(s0 === 106.85 ? shop(c, Math.max(2.4, w - 1.0), [0.1, 3.25], C.dark) : retailBay(c, Math.max(2.4, w - 1.0), [0.1, 3.25]));
     const n = w > 4.6 ? 3 : 2;
     const pitch = (w - 0.8) / n;
     for (let k = 0; k < n; k++) {

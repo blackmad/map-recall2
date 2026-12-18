@@ -166,21 +166,8 @@
        ],
        "style": "guard"
       },
-      "shopfront": {
-       "colour": "#e6e2d8",
-       "fascia": true,
-       "fasciaColour": "#efece4",
-       "name": "Jil Sander",
-       "display": "#d9b46a",
-       "sign": {
-        "text": "JIL SANDER",
-        "textColour": "#1c1c1c",
-        "span": 0.35
-       },
-       "entrance": "centre",
-       "glazing": "single",
-       "stallriser": "low",
-       "stallriserColour": "#d9d4c8",
+      "retailSlot": {
+       "paint": "#e6e2d8",
        "residentialDoor": {
         "side": "left",
         "colour": "#5a2e22"
@@ -273,24 +260,12 @@
         "widthCourses": 3
        }
       },
-      "shopfront": {
-       "colour": "#2f5a63",
-       "fascia": true,
-       "fasciaColour": "#34565a",
-       "name": "Weekend Max Mara",
-       "display": "#d8b470",
+      "retailSlot": {
+       "paint": "#2f5a63",
        "bays": [
         0,
         1
        ],
-       "sign": {
-        "text": "WEEKEND",
-        "textColour": "#f2f2ee",
-        "span": 0.3
-       },
-       "entrance": "left",
-       "glazing": "single",
-       "stallriser": "none",
        "evidence": "strip 2024-12-11 x 260-531: petrol-blue fascia WEEKEND MaxMara in white over one wide lit pane; petrol-blue street door at the right; brick band between fascia and first-storey sills"
       }
      }
@@ -611,30 +586,8 @@
        "style": "guard",
        "projecting": true
       },
-      "shopfront": {
-       "colour": "#1a1c18",
-       "fascia": true,
-       "fasciaColour": "#1a1c18",
-       "name": "Ralph Lauren",
-       "display": "#b88a52",
-       "sign": {
-        "text": "RALPH LAUREN",
-        "textColour": "#c9a75a",
-        "span": 0.62
-       },
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#1d2f57",
-        "extent": {
-         "from": 0.18,
-         "to": 0.92
-        }
-       },
-       "entrance": "centre",
-       "glazing": "split",
-       "displayWindows": 3,
-       "stallriser": "medium",
-       "stallriserColour": "#1a1c18",
+      "retailSlot": {
+       "paint": "#1a1c18",
        "evidence": "strip 2024-12-11 x 1049-1312: black painted pui with RALPH LAUREN in gold capitals, a navy fabric awning over three lit panes"
       }
      }
@@ -1547,22 +1500,8 @@
        ],
        "style": "guard"
       },
-      "shopfront": {
-       "colour": "#d6ccb8",
-       "fascia": true,
-       "fasciaColour": "#d9d0bd",
-       "name": "Sandro",
-       "display": "#d6c08a",
-       "sign": {
-        "text": "SANDRO",
-        "textColour": "#2a2a28",
-        "span": 0.3
-       },
-       "entrance": "right-recessed",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "low",
-       "stallriserColour": "#cfc5b1",
+      "retailSlot": {
+       "paint": "#d6ccb8",
        "evidence": "strip 2024-12-11 x 3693-3935: cream stone pui with sandro in dark lower-case on the band over a lit window and a recessed door"
       }
      }
@@ -1667,14 +1606,8 @@
        ],
        "style": "guard"
       },
-      "shopfront": {
-       "colour": "#1d2820",
-       "fascia": true,
-       "fasciaColour": "#1d2820",
-       "entrance": "centre-recessed",
-       "glazing": "split",
-       "displayWindows": 2,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "#1d2820",
        "evidence": "strip 2024-12-11 x 3935-4171: black-green pui with a small centred mark (no legible name), glass front"
       }
      }

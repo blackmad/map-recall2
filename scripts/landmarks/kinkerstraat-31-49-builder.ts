@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, boxDormer, defaultRowZone, groundSnapSrc, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-31-49-footprints.json';
 
@@ -32,11 +32,14 @@ const PANDS: [number, number][] = [
   [28.7, 34.6], [34.7, 40.3], [40.4, 46.6], [46.7, 52.9], [53.0, 57.3],
 ];
 
+/** 47 (0363100012161457): no live shop; its ground unit is lodging (BAG 47H logiesfunctie), not retail: glazed pane. */
+const NOT_RETAIL_GROUND = new Set([8]);
 const W01_WINS: Win[] = [];
 const ALL_AXES: number[] = [];
 PANDS.forEach(([s0, s1], i) => {
   const c = (s0 + s1) / 2, w = s1 - s0;
-  W01_WINS.push(shop(c, Math.max(2.6, w - 1.1), [0.1, 3.25], C.dark));
+  // ordinary shopfronts: an open retail bay the live shop layer fills (plan 2026-12-17)
+  W01_WINS.push(NOT_RETAIL_GROUND.has(i) ? shop(c, Math.max(2.6, w - 1.1), [0.1, 3.25], C.dark) : retailBay(c, Math.max(2.6, w - 1.1), [0.1, 3.25]));
   const n = i === 0 ? 2 : 3;
   const pitch = (w - 1.0) / n;
   for (let k = 0; k < n; k++) {
@@ -70,10 +73,18 @@ const W01: Front = {
   },
 };
 
+/**
+ * The party wall between 31 and 33 (3DBAG gives pand 33 a full-height wall on it, 11.3 m long): coincident with 31's own,
+ * so its row-zone windows were always buried; 31's open retail bay now runs 4 m in beside it, and its lining would stand in
+ * front of them. Plain brick.
+ */
+const isParty31_33 = (g: {cx: number; cz: number; len: number}) => Math.hypot(g.cx - 21.45, g.cz + 9.77) < 0.6 && Math.abs(g.len - 11.34) < 0.3;
+
 export function buildKinkerstraat31_49(_w: number, _d: number, b: BuildingTools) {
+  const rowZone = defaultRowZone(C.brick, C.frame, UPPER);
   buildHandBlock(b, {
     src, fronts: [W01], wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 14.6,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
-    zoned: defaultRowZone(C.brick, C.frame, UPPER),
+    zoned: g => (isParty31_33(g) ? {bands: [[99, C.brick]], rows: []} : rowZone(g)),
   });
 }

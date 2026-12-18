@@ -3,16 +3,26 @@
   "countedBy": "counted from rectified panorama w03-251 (2025_09_29_07_54_42_00569, 2025-09-29)",
   "facades": [
     {
-      "name": "Moermanskkade 241 (BARTS HQ) west concrete ribbon facade (251°)",
+      "name": "Moermanskkade 241 (BARTS HQ) west concrete ribbon facade (251\u00b0)",
       "bearing": 251,
       "photo": "artifacts/landmark-briefs/moermanskkade-241/w03-251.jpg",
-      "alongM": [0.0, 34.5],
-      "heightM": [5.0, 14.8],
-      "rows": [7, 7],
-      "columns": 7,
+      "alongM": [
+        0.0,
+        34.5
+      ],
+      "heightM": [
+        5.0,
+        17.0
+      ],
+      "rows": [
+        1,
+        1,
+        3
+      ],
+      "columns": 3,
       "symmetric": true,
-      "gables": 0,
-      "note": "Two symmetrical horizontal pale-concrete ribbon office storeys over the recessed ground colonnade, topped by a set-back glazed penthouse under a cantilevered white roof wing."
+      "gables": 1,
+      "note": "Ribbon convention: the recessed first-floor ribbon (5.4-7.5 m) and the flush second-floor ribbon (8.8-12.3 m, 1.82 m mullions) each run the full width as one opening; the set-back penthouse shows a glazed band either side of the full-height glass stair tower (3). The undercroft (0-4.2 m) with its piers, docks and entrance is below this band. Silhouette: one raised central mass (the penthouse under its wing) over the 13.6 m body, counted as one peak."
     }
   ]
 }

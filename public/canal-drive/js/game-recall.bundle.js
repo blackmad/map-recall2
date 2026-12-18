@@ -826,7 +826,51 @@
     "signWall.gap": "Not earned yet",
     "signWall.more": "+{count} more",
     "signWall.all": "Show all {count} neighbourhoods",
-    "signWall.fewer": "Show fewer"
+    "signWall.fewer": "Show fewer",
+    "delivery.ticket.header": "OLIEBOLLEN ROUND",
+    "delivery.ticket.kicker": "THE TICKET",
+    "delivery.ticket.story": "Four orders from the stand on {stand}. Pick the one to ride first. There is no clock: the bag only cools if you wander.",
+    "delivery.address.corner": "{street}, corner {cross}",
+    "delivery.address.buurt": "{street}, in {buurt}",
+    "delivery.next": "Next: {address}",
+    "delivery.end": "End round",
+    "delivery.again": "Another round",
+    "delivery.delivered.hot": "DELIVERED HOT",
+    "delivery.delivered.warm": "DELIVERED WARM",
+    "delivery.delivered.cold": "DELIVERED COLD",
+    "delivery.warmth.hot": "HOT",
+    "delivery.warmth.warm": "WARM",
+    "delivery.warmth.cold": "COLD",
+    "delivery.numbers.of": "{done} of {total} delivered",
+    "delivery.numbers.detour": "{ratio}\xD7 the shortest way",
+    "delivery.numbers.hot": "{count} hot",
+    "delivery.round.header": "ROUND DONE",
+    "delivery.round.place": "{hot} of {total} delivered hot",
+    "delivery.round.kicker": "THE ROUND",
+    "delivery.round.story": "From {stand}: {streets}.",
+    "delivery.story.kicker": "HOW YOU FOUND IT",
+    "delivery.story.clean": "Straight there from memory.",
+    "delivery.story.helped": "Help used: {steps}.",
+    "delivery.story.apprentice": "A street new to you: the needle showed the way, and now you have ridden it.",
+    "delivery.help.buurt": "Which buurt?",
+    "delivery.help.ask": "Ask the way",
+    "delivery.help.show": "Show me",
+    "delivery.help.free": "free",
+    "delivery.help.step": "bag cools a step",
+    "delivery.help.cold": "arrives cold",
+    "delivery.help.inBuurt": "It is in {buurt}.",
+    "delivery.help.passerBy": "A passer-by: \u201C{words}\u201D",
+    "delivery.help.title": "HELP",
+    "delivery.help.spent": "No help left: the route is on the map.",
+    "delivery.dir.left": "left onto {name}",
+    "delivery.dir.right": "right onto {name}",
+    "delivery.dir.straight": "straight on into {name}",
+    "delivery.dir.then": ", then ",
+    "delivery.dir.arrive": "you are there",
+    "delivery.noSigns": "Deliver a street you have met, without Show me, and its sign goes up here.",
+    "ride.secondChance": "You will meet it again before {place}.",
+    "ride.secondChance.end": "the end of the ride",
+    "delivery.bag": "BAG"
   };
 
   // src/i18n/messages/nl.ts
@@ -1638,7 +1682,51 @@
     "signWall.gap": "Nog niet verdiend",
     "signWall.more": "+{count} meer",
     "signWall.all": "Alle {count} buurten tonen",
-    "signWall.fewer": "Minder tonen"
+    "signWall.fewer": "Minder tonen",
+    "delivery.ticket.header": "OLIEBOLLENRONDE",
+    "delivery.ticket.kicker": "DE BON",
+    "delivery.ticket.story": "Vier bestellingen vanaf de kraam op de {stand}. Kies welke je eerst brengt. Er loopt geen klok: de zak koelt alleen af als je omrijdt.",
+    "delivery.address.corner": "{street}, hoek {cross}",
+    "delivery.address.buurt": "{street}, in {buurt}",
+    "delivery.next": "Volgende: {address}",
+    "delivery.end": "Ronde stoppen",
+    "delivery.again": "Nog een ronde",
+    "delivery.delivered.hot": "HEET BEZORGD",
+    "delivery.delivered.warm": "LAUW BEZORGD",
+    "delivery.delivered.cold": "KOUD BEZORGD",
+    "delivery.warmth.hot": "HEET",
+    "delivery.warmth.warm": "LAUW",
+    "delivery.warmth.cold": "KOUD",
+    "delivery.numbers.of": "{done} van {total} bezorgd",
+    "delivery.numbers.detour": "{ratio}\xD7 de kortste weg",
+    "delivery.numbers.hot": "{count} heet",
+    "delivery.round.header": "RONDE KLAAR",
+    "delivery.round.place": "{hot} van {total} heet bezorgd",
+    "delivery.round.kicker": "DE RONDE",
+    "delivery.round.story": "Vanaf de {stand}: {streets}.",
+    "delivery.story.kicker": "HOE JE HET VOND",
+    "delivery.story.clean": "Uit je hoofd, recht erheen.",
+    "delivery.story.helped": "Hulp gebruikt: {steps}.",
+    "delivery.story.apprentice": "Een straat die nieuw voor je was: de naald wees de weg, en nu ben je er geweest.",
+    "delivery.help.buurt": "Welke buurt?",
+    "delivery.help.ask": "Vraag de weg",
+    "delivery.help.show": "Laat zien",
+    "delivery.help.free": "gratis",
+    "delivery.help.step": "zak koelt af",
+    "delivery.help.cold": "komt koud aan",
+    "delivery.help.inBuurt": "Het is in {buurt}.",
+    "delivery.help.passerBy": "Een voorbijganger: \u201E{words}\u201D",
+    "delivery.help.title": "HULP",
+    "delivery.help.spent": "Geen hulp meer: de route staat op de kaart.",
+    "delivery.dir.left": "linksaf de {name} in",
+    "delivery.dir.right": "rechtsaf de {name} in",
+    "delivery.dir.straight": "rechtdoor de {name} in",
+    "delivery.dir.then": ", dan ",
+    "delivery.dir.arrive": "je bent er",
+    "delivery.noSigns": "Bezorg in een straat die je kent, zonder Laat zien, en het bordje komt hier.",
+    "ride.secondChance": "Je komt hem weer tegen voor {place}.",
+    "ride.secondChance.end": "het einde van de rit",
+    "delivery.bag": "ZAK"
   };
 
   // src/i18n/language.ts
@@ -6266,6 +6354,28 @@
   }
   var START_HEADING_SNAP_RAD = Math.PI / 6;
 
+  // src/canalRecall/game/secondChance.ts
+  function findSecondMeeting(names, name, stepM, { leaveM = 40, meetM = 16 } = {}) {
+    if (!name || stepM <= 0) return -1;
+    const leaveSteps = Math.max(1, Math.ceil(leaveM / stepM));
+    const meetSteps = Math.max(1, Math.ceil(meetM / stepM));
+    let away = 0;
+    let left = false;
+    for (let i = 0; i < names.length; i++) {
+      if (!left) {
+        away = names[i] === name ? 0 : away + 1;
+        if (away >= leaveSteps) left = true;
+        continue;
+      }
+      if (names[i] !== name) continue;
+      let run = 0;
+      while (i + run < names.length && names[i + run] === name) run++;
+      if (run >= meetSteps) return i;
+      i += run;
+    }
+    return -1;
+  }
+
   // src/canalRecall/bridgeDisplayNames.ts
   function bridgeLetterKey(name) {
     return name.trim().replace(/^(de|het|'t)\s+/i, "").replace(/ł/g, "l").replace(/Ł/g, "L").toLocaleLowerCase().normalize("NFD").replace(/[^\p{L}]/gu, "").replace(/(\p{L})\1+/gu, "$1");
@@ -6328,6 +6438,11 @@
     stop: { label: "prompt.label.stop", placeholder: "prompt.placeholder.stop" },
     landmark: { label: "prompt.label.landmark", placeholder: "prompt.placeholder.landmark" }
   };
+  var teachOnFlag;
+  function teachOff() {
+    teachOnFlag ??= new URLSearchParams(globalThis.location?.search ?? "").get("teach") === "1";
+    return !teachOnFlag;
+  }
   var GameRecallRuntime = class {
     // ---- Store and account row ----
     _setupRecallStore() {
@@ -6506,6 +6621,71 @@ Learned names, exploration collection, personal bests, route settings and the ho
     _shownName(name) {
       return displayBridgeName(bridgeDisplayNamesOf(this.bridges), name);
     }
+    /**
+     * A street the rider has never met anywhere in the city (no shown, passed,
+     * asked or answered record) is taught, not asked: its sign shows on the plaque
+     * and it is filed as exposure. It is asked from the second meeting on, once
+     * the exposure's first interval has passed. On with `?teach=1` for now.
+     * Not in a delivery round, which asks nothing, nor without a review store.
+     */
+    _teachesFirstMeeting(name) {
+      if (!name || !this.recall?.hasMet || teachOff()) return false;
+      if (this._delivery) return false;
+      if (this.learnedNames.has(name) || this.revealedNames.has(name)) return false;
+      return !this.recall.hasMet(name, this.cityId || "amsterdam");
+    }
+    /** Name the street now (the sign goes up as it would after a right answer) and file the meeting as exposure. */
+    _teachName(name) {
+      this.quizCurrentName = name;
+      this._revealName(name);
+      this._signReveal = { name, at: performance.now() };
+      const feature = this.player ? this._recallFeatureAt(name, this.player.x, this.player.y) : null;
+      if (feature) this.recall?.expose?.(feature);
+    }
+    /** Find where the planned route meets `name` again after leaving it; remember it for this route. */
+    _planSecondChance(name) {
+      const path = this.routePath;
+      this._secondChance = null;
+      if (!name || !path || path.length < 2 || !this.player) return false;
+      const stepPx = 8 * PIXELS_PER_METER;
+      const from = nearestRouteIndex(path, this.player).index;
+      const names = [];
+      const at = [];
+      for (let i = from; i < path.length - 1 && names.length < 600; i++) {
+        const a = path[i], b = path[i + 1];
+        const len = Math.hypot(b.x - a.x, b.y - a.y);
+        const heading = Math.atan2(b.y - a.y, b.x - a.x);
+        for (let d = 0; d < len; d += stepPx) {
+          const x = a.x + (b.x - a.x) * (d / len), y = a.y + (b.y - a.y) * (d / len);
+          const road = this.track.getNearestRoad(x, y, heading);
+          names.push(road && this.track.segments?.[road.segIdx]?.name || "");
+          at.push(i);
+        }
+      }
+      const hit = findSecondMeeting(names, name, 8);
+      if (hit < 0) return false;
+      this._secondChance = { name, afterIndex: at[hit], path };
+      return true;
+    }
+    /** The destination as the comeback line names it; a held-back review stop is "the end of the ride". */
+    _secondChancePlace() {
+      const to = this.routeTo;
+      return to?.name && !to.reviewStop ? to.name : t("ride.secondChance.end");
+    }
+    /** On the planned route past the second meeting's start, on the missed street: ask it again. */
+    _armSecondChance(name) {
+      const chance = this._secondChance;
+      if (!chance || chance.name !== name || !this.player) return;
+      if (chance.path !== this.routePath) {
+        this._secondChance = null;
+        return;
+      }
+      if (nearestRouteIndex(chance.path, this.player).index < chance.afterIndex - 1) return;
+      this._secondChance = null;
+      this._secondChanceArmed = name;
+      this.revealedNames.delete(name);
+      this._mapLabelNames.delete(name);
+    }
     _revealName(name) {
       if (!name) return;
       this.revealedNames.add(name);
@@ -6542,6 +6722,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
     /** Distinguish proved knowledge from a recent miss. Both suppress an
      *  immediate repeat, but only the former may earn mastery treatment. */
     _recallStatusHere(name) {
+      if (name && name === this._secondChanceArmed) return "none";
       if (!this.recall || !this.recall.enabled || !this.player) return "none";
       const feature = this._recallFeatureAt(name, this.player.x, this.player.y);
       if (!feature) return "none";
@@ -6619,6 +6800,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
       const heading = this.player.angle;
       const name = this._routeQuestionRoadName(heading);
       if (name && name === this.quizCurrentName) this._quizCorridorHeading = heading;
+      if (name && name !== this.quizCurrentName) this._armSecondChance(name);
       const interesting = !!name && name !== this.quizCurrentName;
       const nearestRoad = interesting ? this.track.getNearestRoad(this.player.x, this.player.y, heading) : null;
       const transit = isTransit(this.travelMode);
@@ -6696,6 +6878,10 @@ Learned names, exploration collection, personal bests, route settings and the ho
         return;
       }
       if (lineChoices === null) {
+        if (!routeBridge && this._teachesFirstMeeting(decision.name)) {
+          this._teachName(decision.name);
+          return;
+        }
         const verdict = this._budgetForRouteName(decision.name);
         if (verdict.action !== "ask") {
           this.quizCurrentName = decision.name;
@@ -7108,12 +7294,14 @@ Learned names, exploration collection, personal bests, route settings and the ho
     /** Route questions per minute: an explicit `game.maxAsksPerMinute` (tests,
      *  experiments) wins, then the rider's setting, then the default. */
     _askBudgetPerMinute() {
+      if (this._delivery) return 0;
       if (typeof this.maxAsksPerMinute === "number") return this.maxAsksPerMinute;
       const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs;
       return prefs?.maxAsksPerMinute;
     }
     /** Classify the name under the vehicle for the question budget. */
     _budgetForRouteName(name) {
+      if (name && name === this._secondChanceArmed) return { action: "ask", priority: "review" };
       const key = this._normaliseCanalName(name);
       const due = !!this._routeReviewDue?.[key];
       const route = this._liveRoutePath;
@@ -7465,14 +7653,16 @@ Learned names, exploration collection, personal bests, route settings and the ho
       });
       const correct = result.wasCorrect;
       if (correct) this._signReveal = { name: correctName, at: performance.now() };
+      if (correctName === this._secondChanceArmed) this._secondChanceArmed = null;
+      const comeback = !correct && !isStopQuiz && this.quizPromptKind === "route" && this.quizPromptSubject !== "bridge" ? this._planSecondChance(correctName) : false;
       window.CanalRecallAnalytics?.answer(this, correct, noIdea);
       this.quizAttempts = result.attempts;
       this.quizCorrect = result.correct;
       this.quizPoints = result.points;
       this.quizStreak = result.streak;
       this.quizBestStreak = result.bestStreak;
-      this.quizFeedback = result.feedback;
-      this._promptFeedback.textContent = result.feedback;
+      this.quizFeedback = comeback ? `${result.feedback} ${t("ride.secondChance", { place: this._secondChancePlace() })}` : result.feedback;
+      this._promptFeedback.textContent = this.quizFeedback;
       this._promptFeedback.style.color = result.feedbackColor;
       this._markAnsweredChoices(correctName, answer, correct);
       this._answerReveal = {

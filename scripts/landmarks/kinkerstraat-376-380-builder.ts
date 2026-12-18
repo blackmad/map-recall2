@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, defaultRowZone, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-376-380-footprints.json';
 
@@ -12,7 +12,7 @@ import source from './kinkerstraat-376-380-footprints.json';
  */
 const src = source as unknown as Src;
 const C = {
-  brick: 'brick', white: 'stone', frame: 'frame', dark: 'dark', roof: 'slate', blue: 'blue', red: 'red',
+  brick: 'brick', white: 'stone', frame: 'frame', dark: 'dark', roof: 'slate',
 } as const satisfies Record<string, Col>;
 
 const TWIN: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.05, frame: C.white, cols: 2, bars: [1.3]};
@@ -23,10 +23,11 @@ const LEN = Math.hypot(B[0] - A[0], B[1] - A[1]);
 const U: P2 = [(B[0] - A[0]) / LEN, (B[1] - A[1]) / LEN];
 const N: P2 = [-U[1], U[0]];
 
+// three shopfronts: open retail bays the live shop layer fills (plan 2026-12-17)
 const W01_WINS: Win[] = [
-  shop(2.7, 4.1, [0.1, 3.1], C.dark),
-  shop(7.9, 3.9, [0.1, 3.1], C.dark),
-  shop(12.95, 3.9, [0.1, 3.1], C.dark),
+  retailBay(2.7, 4.1, [0.1, 3.1]),
+  retailBay(7.9, 3.9, [0.1, 3.1]),
+  retailBay(12.95, 3.9, [0.1, 3.1]),
 ];
 const AXES = [1.0, 2.7, 4.4, 6.25, 7.9, 9.55, 11.3, 12.95, 14.6];
 for (const s of AXES) {
@@ -37,9 +38,8 @@ const W01: Front = {
   tag: 'w01-159', a: A, b: B, n: N,
   segs: [{s: [0, LEN], bands: [[3.5, C.roof], [15.4, C.brick], [99, C.roof]], wins: W01_WINS}],
   extra: (b, F) => {
-    // Coloured shop fascias on 378 (blue De Kinker) & 376 (red-orange Ria)
-    slab(b, F.f, 7.9, 3.35, 4.9, 0.34, 0.16, C.blue, 0);
-    slab(b, F.f, 12.95, 3.35, 4.9, 0.34, 0.16, C.red, 0);
+    // (the coloured shop fascias of 378, blue De Kinker, and 376, red-orange Ria, are the tenants': the live shop layer
+    // draws them in the open retail bays)
     // White blocked keystones on all 4 upper storeys
     for (const s of AXES) for (const y of UPPER) blockedHead(b, F, s, 0.95, y[1], C.white);
     // Heavy white cornice + three matching pediment dormers

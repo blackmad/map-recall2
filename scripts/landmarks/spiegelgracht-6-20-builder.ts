@@ -1,7 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+/** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): one void per shop, the lights (and a shop's own
+ *  door between them) gone; fascias, pilasters and house doors stay. */
+const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {cantedBayOn} from './canted-bay-kit';
 import {neckGable} from './neck-gable';
@@ -100,8 +103,7 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
         bands: [[4.5, C.stone], [99, C.brick]],
         wins: [
           {s: 1.0, w: 0.85, y: [0.25, 3.5], o: DOOR(C.dark, 2.6)},
-          {s: 2.15, w: 0.8, y: [0.7, 3.6], o: SHOP(1, 2.1)},
-          {s: 3.3, w: 0.85, y: [0.7, 3.6], o: SHOP(1, 2.1)},
+          bay(1.75, 3.725, 3.6),
           ...cells([0.95, 2.1, 3.35], 0.9, [[4.7, 6.5], [7.0, 8.9], [9.4, 10.9]], SASH(2, 2)),
         ],
       },
@@ -118,9 +120,7 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
         s: [7.5, 15.5],
         bands: [[3.0, C.stone], [3.6, C.charcoal], [99, C.brick]],
         wins: [
-          {s: 9.35, w: 1.65, y: [0.3, 2.7], o: SHOP(2, 1.9)},
-          {s: 11.45, w: 1.0, y: [0.3, 2.7], o: DOOR(C.dark, 2.0)},
-          {s: 13.65, w: 1.85, y: [0.3, 2.7], o: SHOP(2, 1.9)},
+          bay(8.525, 14.575, 2.7), // the two windows and the shop door between them
           ...cells([9.0, 11.3, 13.6], 1.35, [[4.0, 5.9], [6.8, 8.8], [9.8, 11.7]], SASH(2, 2)),
           ...cells([9.0, 11.3, 13.6], 1.35, [[12.6, 13.9]], SASH(2, 1)),
         ],
@@ -129,8 +129,7 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
         s: [15.5, 20.1],
         bands: [[4.9, C.stone], [99, C.brick]],
         wins: [
-          {s: 16.3, w: 0.95, y: [0.3, 4.3], o: SHOP(1, 3.1)},
-          {s: 17.8, w: 1.55, y: [0.3, 4.3], o: SHOP(2, 3.1)},
+          bay(15.825, 18.575, 4.3),
           {s: 19.2, w: 0.8, y: [0.3, 4.3], o: DOOR(C.dark, 3.1)},
           ...cells([16.15, 19.1], 0.78, [[5.3, 7.2], [8.0, 9.6], [10.4, 12.0], [12.7, 14.2]], SASH(1, 2)),
           ...cells([17.65], 1.3, [[5.3, 7.2], [8.0, 9.6], [10.4, 12.0], [12.7, 14.2]], SASH(2, 2)),
@@ -140,9 +139,7 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
         s: [20.1, 26.6],
         bands: [[4.1, C.stone], [99, C.brick]],
         wins: [
-          {s: 21.4, w: 1.45, y: [0.3, 3.3], o: SHOP(2, 2.5)},
-          {s: 23.35, w: 1.0, y: [0.2, 3.3], o: DOOR(C.dark, 2.5)},
-          {s: 25.15, w: 1.6, y: [0.3, 3.3], o: SHOP(2, 2.5)},
+          bay(20.675, 25.95, 3.3), // the two windows and the shop door between them
           ...cells([21.35, 23.4, 25.4], 1.4, [[4.4, 6.4], [7.3, 9.5], [10.3, 12.5], [13.3, 14.9]], SASH(2, 2)),
         ],
       },
@@ -151,8 +148,7 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
         bands: [[99, C.charcoal]],
         wins: [
           {s: 27.55, w: 0.95, y: [0.2, 2.7], o: DOOR(C.dark, 2.1)},
-          {s: 29.8, w: 2.3, y: [0.5, 2.9], o: SHOP(3, 2.0)},
-          {s: 31.7, w: 1.05, y: [0.5, 2.9], o: SHOP(1, 2.0)},
+          bay(28.65, 32.225, 2.9),
           {s: 29.75, w: 3.0, y: [12.2, 13.5], o: SASH(4, 1)},
         ],
       },

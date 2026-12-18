@@ -92,3 +92,20 @@ test('whats-new plan view: #plan deep link, ordered phases, In progress from cov
   await expect(page.locator('#plan-sec')).toBeVisible();
   expect(new URL(page.url()).hash).toBe('#plan');
 });
+
+test('whats-new changes list pages back through every older note', async ({ page }) => {
+  const notes = JSON.parse(readFileSync(join(process.cwd(), 'public/canal-drive/whats-new-notes.json'), 'utf8')).notes
+    .filter((n: { date?: string; title?: string }) => n && n.date && n.title);
+  await page.goto('/canal-drive/whats-new.html');
+  const items = page.locator('#changes > li');
+  await expect(items).toHaveCount(Math.min(12, notes.length));
+  const more = page.locator('#changes-more');
+  if (notes.length <= 12) { await expect(more).toBeHidden(); return; }
+  await expect(more).toHaveText(`Show older changes (${(notes.length - 12).toLocaleString('en')} more)`);
+  await more.click();
+  await expect(items).toHaveCount(Math.min(24, notes.length));
+  const oldest = [...notes].sort((a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date)).at(-1);
+  while (await more.isVisible()) await more.click();
+  await expect(items).toHaveCount(notes.length);
+  await expect(items.last().locator('b')).toHaveText(oldest.title);
+});

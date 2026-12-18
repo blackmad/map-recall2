@@ -25,6 +25,8 @@ import { GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassViewCoherentInto, glassV
 import type { ShadeInput, WorldMaterial } from './worldRaster.ts';
 import { contactShadeAt, decodeContact } from '../look/contactShadeGlsl.ts';
 import { contactShadeK, contactShadeOn, wallOpeningsDoors } from '../wallShadeGrid.ts';
+import { decodeSlope, roofDepthAt, roofDepthOn } from '../look/roofDepth.ts';
+import { BAY_LAYER_COUNT } from '../bayLook.ts';
 
 export type ChunkArrays = { uvs: Float32Array; layers: Uint8Array; tints: Uint8Array; accents: Uint8Array; accentSize?: 3 | 4 };
 export type ShadowFn = (x: number, y: number, z: number, nx: number, ny: number, nz: number) => number;
@@ -63,6 +65,9 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
   const at: PaneAt = { qx: 0, qy: 0, xm: 0, mpp: 0, px: 1e3, ground: 0 };
   // Contact shade (look/contactShadeGlsl.ts): the GLSL's twin; accent.a decoded at the provoking (last) vertex.
   const contact = (contactShadeOn() || wallOpeningsDoors()) && as === 4, csK = contact ? contactShadeK() : 1;
+  // Roof depth (look/roofDepth.ts): t on a coded pantile/slate slope vertex; the slope's length from the triangle.
+  const roofDepth = roofDepthOn() && as === 4;
+  const slopeT = (i: number): number | null => (a.layers[i] >= BAY_LAYER_COUNT && a.layers[i] <= BAY_LAYER_COUNT + 1 ? decodeSlope(a.accents[i * 4 + 3]) : null);
   return {
     shade(s: ShadeInput, out: Float64Array): boolean {
       const { i0, i1, i2, b0, b1, b2 } = s, U = a.uvs;
@@ -128,10 +133,24 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
       const lit = look.shadow && sunFacing(light, s.nx, s.ny, s.nz) > 0 ? look.shadow(s.px, s.py, s.pz, s.nx, s.ny, s.nz) : 1;
       lambert(light, s.nx, s.ny, s.nz, lit, irr);
       let cs = 1;
-      if (contact) {
+      const rt0 = roofDepth ? slopeT(i0) : null, rt1 = rt0 !== null ? slopeT(i1) : null, rt2 = rt1 !== null ? slopeT(i2) : null;
+      if (contact && rt2 === null) {
         const P = positions, z = P[i0 * 3 + 2] * b0 + P[i1 * 3 + 2] * b1 + P[i2 * 3 + 2] * b2;
         const top = decodeContact(A[i2 * 4 + 3], T[i2 * 4 + 3]), ao = (decodeContact(A[i0 * 4 + 3]).ao * b0 + decodeContact(A[i1 * 4 + 3]).ao * b1 + top.ao * b2);
         cs = contactShadeAt(z, top.mode, P[i2 * 3 + 2] + top.above, top.foot === null ? null : P[i2 * 3 + 2] - top.foot, ao, csK);
+      }
+      if (rt0 !== null && rt1 !== null && rt2 !== null) {
+        // The surface gradient of t over the triangle: 1 / the slope's length (the GLSL's derivative form, exact here).
+        const P = positions;
+        const e1 = [P[i1 * 3] - P[i0 * 3], P[i1 * 3 + 1] - P[i0 * 3 + 1], P[i1 * 3 + 2] - P[i0 * 3 + 2]], e2 = [P[i2 * 3] - P[i0 * 3], P[i2 * 3 + 1] - P[i0 * 3 + 1], P[i2 * 3 + 2] - P[i0 * 3 + 2]];
+        const d1 = rt1 - rt0, d2 = rt2 - rt0;
+        const a11 = e1[0] * e1[0] + e1[1] * e1[1] + e1[2] * e1[2], a12 = e1[0] * e2[0] + e1[1] * e2[1] + e1[2] * e2[2], a22 = e2[0] * e2[0] + e2[1] * e2[1] + e2[2] * e2[2];
+        const det = a11 * a22 - a12 * a12;
+        if (det > 1e-12) {
+          const x = (d1 * a22 - d2 * a12) / det, y = (d2 * a11 - d1 * a12) / det;
+          const g = Math.hypot(x * e1[0] + y * e2[0], x * e1[1] + y * e2[1], x * e1[2] + y * e2[2]);
+          if (g > 1e-4) cs *= pow22(roofDepthAt(rt0 * b0 + rt1 * b1 + rt2 * b2, 1 / g, s.dist, s.dist / look.focal / Math.max(0.05, s.cosView)));
+        }
       }
       for (let k = 0; k < 3; k++) out[k] = linearToSrgb((pow22(c[k]) * irr[k] + SKY_TINT[k] * glaze) * cs);
       if (look.fog) look.fog(s.dist, out);

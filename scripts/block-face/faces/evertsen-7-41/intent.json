@@ -65,12 +65,8 @@
        0.75,
        0.72
       ],
-      "shopfront": {
-       "colour": "dark-red",
-       "fascia": false,
-       "entrance": "right",
-       "stallriser": "medium",
-       "glazing": "split",
+      "retailSlot": {
+       "paint": "dark-red",
        "residentialDoor": {
         "side": "right",
         "colour": "cream"
@@ -177,12 +173,8 @@
         2
        ]
       },
-      "shopfront": {
-       "colour": "white",
-       "fascia": true,
-       "entrance": "left-recessed",
-       "stallriser": "low",
-       "glazing": "split",
+      "retailSlot": {
+       "paint": "white",
        "evidence": "strip.jpg 2021-03-26 pand 2: white shopfront with a white fascia (lettering illegible); OSM node 2814134536 shop=vacant"
       }
      }
@@ -243,12 +235,8 @@
     "crown": "parapet",
     "palette": "red-yellow",
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -291,12 +279,8 @@
     "crown": "parapet",
     "palette": "red-yellow",
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "none",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -336,12 +320,8 @@
     "palette": "red-yellow",
     "mirror": true,
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -378,12 +358,8 @@
     "crown": "parapet",
     "palette": "red-yellow",
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "none",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -423,12 +399,8 @@
     "palette": "red-yellow",
     "mirror": true,
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "none",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -460,12 +432,8 @@
     "crown": "parapet",
     "palette": "red-yellow",
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -505,12 +473,8 @@
     "palette": "red-yellow",
     "mirror": true,
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -550,12 +514,8 @@
     "crown": "parapet",
     "palette": "red-yellow",
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -595,12 +555,8 @@
     "palette": "red-yellow",
     "mirror": true,
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -633,12 +589,8 @@
     "crown": "parapet",
     "palette": "red-yellow",
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -671,12 +623,8 @@
     "palette": "red-yellow",
     "mirror": true,
     "ground": {
-     "shopfront": {
-      "colour": "dark-green",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "dark-green",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -717,12 +665,8 @@
     "crown": "parapet",
     "palette": "red-yellow",
     "ground": {
-     "shopfront": {
-      "colour": "dark-green",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "dark-green",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -763,12 +707,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -814,12 +754,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -878,12 +814,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",
@@ -934,12 +866,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": false,
-      "entrance": "left-recessed",
-      "stallriser": "low",
-      "glazing": "split",
+     "retailSlot": {
+      "paint": "black",
       "awning": {
        "style": "rigid",
        "colour": "#b8bdba",

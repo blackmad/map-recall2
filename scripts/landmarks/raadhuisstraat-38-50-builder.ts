@@ -1,7 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {archSlab, letters, poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, stripDormer, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, retailBay, longBand, roofSlope, stripDormer, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+/** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): one void per shop opening; stone piers, sills and
+ *  doors stay. */
+const shopBay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 import {cornice} from './canal-front-kit';
 import {clipSlab, houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import {frontOnLine} from './herengracht-174-184-builder';
@@ -157,7 +160,7 @@ export function buildRaadhuisstraat3850(_w: number, _d: number, b: BuildingTools
   const f44: Front = {
     tag: 'r44', ...line(P[1], P[2]), ownEdge: true,
     segs: [{s: [0, 6.59], bands: [[99, C.r44]], wins: [
-      {s: 3.3, w: 6.0, y: [0.1, 3.5], o: SHOP(4)},
+      shopBay(0.3, 6.3, 3.5),
       ...cells(C44, 1.25, [[4.9, 7.0]], SASH(2, 2)),
       ...cells(C44, 1.2, [[12.8, 14.6]], SASH(2, 2)),
       ...cells(C44, 1.1, [[15.2, 17.9]], {...SASH(2, 3), depth: 0.22}),
@@ -178,7 +181,7 @@ export function buildRaadhuisstraat3850(_w: number, _d: number, b: BuildingTools
   const f42: Front = {
     tag: 'r42', ...line(P[2], P[3]), ownEdge: true,
     segs: [{s: [0, 7.12], bands: [[99, C.r42]], wins: [
-      {s: 3.4, w: 6.0, y: [0.1, 5.2], o: SHOP(4)},
+      shopBay(0.4, 6.4, 5.2),
       ...cells([1.0, 6.1], 0.85, [[6.3, 7.5], [9.1, 11.0], [12.4, 14.3], [15.8, 17.6]], SASH(2, 3)),
       ...cells([2.75, 3.55, 4.35], 0.7, [[6.3, 7.6]], SASH(1, 2)),
       {s: 3.55, w: 1.8, y: [16.2, 17.7], o: SASH(3, 2)},
@@ -204,8 +207,8 @@ export function buildRaadhuisstraat3850(_w: number, _d: number, b: BuildingTools
     segs: [{s: [0, 18.51], bands: base, wins: [
       {s: 1.25, w: 1.3, y: [0.05, 3.0], o: DOOR(C.door)},
       ...cells(COLS, 1.15, [R1], SASH(2, 3)), ...cells(COLS, 1.15, [R2], SASH(2, 2)),
-      {s: 5.6, w: 4.2, y: [0.6, 3.0], o: SHOP(4)}, {s: 11.15, w: 4.5, y: [0.6, 3.0], o: SHOP(4)},
-      {s: 15.1, w: 1.5, y: [0.05, 3.0], o: DOOR('glass')}, {s: 17.7, w: 1.4, y: [0.6, 3.0], o: SHOP(2)},
+      shopBay(3.5, 7.7, 3.0), shopBay(8.9, 13.4, 3.0),
+      {s: 15.1, w: 1.5, y: [0.05, 3.0], o: DOOR('glass')}, shopBay(17.0, 18.4, 3.0),
     ]}],
     extra: (t, F) => {
       for (const y of [[4.7, 6.7], [7.4, 9.6]] as [number, number][]) bay(t, F, 1.4, 1.4, 0.5, y[0], y[1], C.r42, [{s: 1.4, w: 1.0, y: [y[0] + 0.2, y[1] - 0.25]}]);
@@ -218,8 +221,8 @@ export function buildRaadhuisstraat3850(_w: number, _d: number, b: BuildingTools
   const f3840b: Front = {
     tag: 'r3840b', ...line(P[4], P[5]), ownEdge: true,
     segs: [
-      {s: [0, 3.6], bands: base, wins: [...cells([0.65, 2.15], 1.0, [R1], SASH(2, 3)), ...cells([0.65, 2.15], 1.0, [R2], SASH(2, 2)), {s: 1.4, w: 2.4, y: [0.6, 3.0], o: SHOP(2)}]},
-      {s: [3.6, 15.68], bands: [[99, C.base]], wins: [{s: 6.8, w: 4.4, y: [0.6, 3.3], o: SHOP(4)}, {s: 13.1, w: 3.8, y: [0.4, 3.0], o: SHOP(3)}]},
+      {s: [0, 3.6], bands: base, wins: [...cells([0.65, 2.15], 1.0, [R1], SASH(2, 3)), ...cells([0.65, 2.15], 1.0, [R2], SASH(2, 2)), shopBay(0.2, 2.6, 3.0)]},
+      {s: [3.6, 15.68], bands: [[99, C.base]], wins: [shopBay(4.6, 9.0, 3.3), shopBay(11.2, 15.0, 3.0)]},
     ],
     extra: (t, F) => { longBand(t, F, 3.6, 15.68, 3.9, 4.15, 0.15, C.base); },
   };

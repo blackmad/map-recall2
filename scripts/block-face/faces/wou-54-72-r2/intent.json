@@ -28,13 +28,8 @@
    "type": {
     "type": "pijp-1886-segmental-mansard",
     "ground": {
-     "shopfront": {
-      "colour": "#322e34",
-      "fascia": true,
-      "name": "Yên Dining Bar",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#322e34",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -74,13 +69,8 @@
    "type": {
     "type": "pijp-1886-segmental-mansard",
     "ground": {
-     "shopfront": {
-      "colour": "#171315",
-      "fascia": true,
-      "name": "Foto Mignon",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#171315",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"

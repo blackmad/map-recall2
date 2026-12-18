@@ -1,0 +1,71 @@
+{
+  "id": "houtveemloods",
+  "name": "Houtveemloods",
+  "note": "Audit declarations only; the catalogue entry lives in src/canalRecall/landmarks/manualCatalogue.json.",
+  "standoffDecks": [
+    {
+      "bearing": 322.6,
+      "span": [
+        [
+          80.37,
+          30.24
+        ],
+        [
+          0.68,
+          91.06
+        ]
+      ],
+      "reach": 3.2,
+      "lateral": true,
+      "evidence": "the Houtveemloods roof edge oversails every wall by about 3 m: a dark soffit rising from 18.8 m at the cladding to 19.5 m under a 19.5-23.3 m fascia (NW wall w03-323, panorama recording_2025-07-01_12-40-51_00509 and its 2024 alt: the soffit band spans 18.8-22 m on the rectified crop, which a 3 m overhang 24 m from the camera gives). Open beneath; street-height rays under it meet the plinth of the wall 3 m in. SE wall inferred from the NW wall's system (no panorama). Each overhang stops at its wall's ends (the corners are outside every crop and are left square-notched)."
+    },
+    {
+      "bearing": 142.6,
+      "span": [
+        [
+          -91.9,
+          -29.7
+        ],
+        [
+          -11.95,
+          -90.79
+        ]
+      ],
+      "reach": 3.2,
+      "lateral": true,
+      "evidence": "the Houtveemloods roof edge oversails every wall by about 3 m: a dark soffit rising from 18.8 m at the cladding to 19.5 m under a 19.5-23.3 m fascia (NW wall w03-323, panorama recording_2025-07-01_12-40-51_00509 and its 2024 alt: the soffit band spans 18.8-22 m on the rectified crop, which a 3 m overhang 24 m from the camera gives). Open beneath; street-height rays under it meet the plinth of the wall 3 m in. Measured on this wall. Each overhang stops at its wall's ends (the corners are outside every crop and are left square-notched)."
+    },
+    {
+      "bearing": 52.5,
+      "span": [
+        [
+          0.68,
+          91.06
+        ],
+        [
+          -91.9,
+          -29.7
+        ]
+      ],
+      "reach": 3.2,
+      "lateral": true,
+      "evidence": "the Houtveemloods roof edge oversails every wall by about 3 m: a dark soffit rising from 18.8 m at the cladding to 19.5 m under a 19.5-23.3 m fascia (NW wall w03-323, panorama recording_2025-07-01_12-40-51_00509 and its 2024 alt: the soffit band spans 18.8-22 m on the rectified crop, which a 3 m overhang 24 m from the camera gives). Open beneath; street-height rays under it meet the plinth of the wall 3 m in. SW wall inferred from the NW wall's system (no panorama). Each overhang stops at its wall's ends (the corners are outside every crop and are left square-notched)."
+    },
+    {
+      "bearing": 232.7,
+      "span": [
+        [
+          -11.95,
+          -90.79
+        ],
+        [
+          80.37,
+          30.24
+        ]
+      ],
+      "reach": 3.2,
+      "lateral": true,
+      "evidence": "the Houtveemloods roof edge oversails every wall by about 3 m: a dark soffit rising from 18.8 m at the cladding to 19.5 m under a 19.5-23.3 m fascia (NW wall w03-323, panorama recording_2025-07-01_12-40-51_00509 and its 2024 alt: the soffit band spans 18.8-22 m on the rectified crop, which a 3 m overhang 24 m from the camera gives). Open beneath; street-height rays under it meet the plinth of the wall 3 m in. NE wall inferred from the NW wall's system (no panorama). Each overhang stops at its wall's ends (the corners are outside every crop and are left square-notched)."
+    }
+  ]
+}

@@ -1,18 +1,18 @@
 {
   "id": "oba-ganzenhoef",
-  "countedBy": "counted from rectified panorama w03-61 (recording_2025-09-08_06-59-14_01044, 2025-09-08)",
+  "countedBy": "lane lowpoly-libs-b 2026-12-17 (opus), counted from rectified panorama w03-61 (recording_2025-09-08_06-59-14_01044, 2025-09-08)",
   "facades": [
     {
-      "name": "OBA Ganzenhoef NE curved concrete facade (61 deg)",
+      "name": "OBA Ganzenhoef NE front, glazed ground floor (61 deg)",
       "bearing": 61,
       "photo": "artifacts/landmark-briefs/oba-ganzenhoef/w03-61.jpg",
-      "alongM": [0.0, 43.2],
-      "heightM": [4.5, 14.2],
-      "rows": [8, 8, 8],
-      "columns": 8,
+      "alongM": [0.0, 48.3],
+      "heightM": [0.0, 3.3],
+      "rows": [9],
+      "columns": 9,
       "symmetric": false,
       "gables": 0,
-      "note": "Three upper horizontal ribbon-window storeys divided by vertical aluminium pilasters."
+      "note": "Only the ground floor is counted: nine glazed bays between pale concrete piers at the ~5.4 m bay lines (the aluminium pilasters above stand on the same lines). The three tile storeys carry thin horizontal strip windows that start and stop at random thirds of a bay, single or stacked two high, each under an aluminium light shelf; a strip pattern has no per-storey rhythm by design, so it is judged on the review sheet against w01-331 / w03-61 / w05-133, not counted here."
     }
   ]
 }

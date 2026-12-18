@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {letters, poly, ringSlab, slab, type Frame} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, mergeGableHalves, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, retailBay, mergeGableHalves, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {cornice, oculus, stoop, weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
@@ -296,7 +296,7 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
     }],
   };
 
-  // ---- the north lane: two shops under dark brick -------------------------------------------------------------------
+  // ---- the north lane: two shops under dark brick (open retail bays, live retail 2D sweep 2026-12-17) -------------------------------------------------------------------
   const fNorth: Front = {
     tag: 'w03-342',
     a: [20.80, -35.70],
@@ -305,11 +305,11 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
     ownEdge: true,
     segs: [
       {s: [0, 7.6], bands: [[3.55, C.walnut], [99, C.charcoal]], wins: [
-        grid(3.5, 3.2, [0.35, 2.75], 3, 1), door(6.2, 1.1, [0.05, 2.75]),
+        retailBay(3.5, 3.2, [0.35, 2.75]), door(6.2, 1.1, [0.05, 2.75]),
         ...cols([2.0, 4.1, 6.1], 1.05, [[4.0, 6.3], [6.9, 8.9]]),
       ]},
       {s: [7.6, 13.3], bands: [[3.35, C.stone], [99, C.charcoal]], wins: [
-        grid(10.4, 3.1, [0.35, 2.85], 3, 1),
+        retailBay(10.4, 3.1, [0.35, 2.85]),
         ...cols([9.1, 11.7], 1.1, [[4.0, 6.3], [6.9, 8.9]]),
       ]},
     ],

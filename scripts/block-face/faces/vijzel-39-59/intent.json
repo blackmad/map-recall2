@@ -39,12 +39,8 @@
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#141a16",
-       "fascia": true,
-       "fasciaColour": "#141a16",
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#141a16",
        "storeys": 2
       }
      }
@@ -104,20 +100,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#24221e",
-       "fascia": false,
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#942828"
-       },
-       "sign": {
-        "text": "BELLA REGINA",
-        "textColour": "#f2efe8",
-        "mount": "awning"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#24221e"
       }
      }
     ],
@@ -176,15 +160,8 @@
       "dormers": 1,
       "dormerStyle": "box",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#182430",
-       "fascia": false,
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#182430"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#182430"
       }
      }
     ],
@@ -238,20 +215,8 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcd8cc",
-       "fascia": false,
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#182430"
-       },
-       "sign": {
-        "text": "SENSES",
-        "textColour": "#f2efe8",
-        "mount": "awning"
-       },
-       "displayWindows": 1,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#dcd8cc"
       }
      }
     ],
@@ -307,21 +272,8 @@
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#242c2a",
-       "fascia": true,
-       "fasciaColour": "#242c2a",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#18283c"
-       },
-       "sign": {
-        "text": "THE ALBUS",
-        "textColour": "#f2efe8",
-        "mount": "fascia"
-       },
-       "displayWindows": 3,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#242c2a"
       }
      }
     ],
@@ -386,12 +338,8 @@
       "dormerStyle": "pediment",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#7a2c20",
-       "fascia": true,
-       "fasciaColour": "#7a2c20",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#7a2c20"
       }
      }
     ],
@@ -452,17 +400,8 @@
        "stone": "#64625a"
       },
       "partyClip": true,
-      "shopfront": {
-       "colour": "#141814",
-       "fascia": true,
-       "fasciaColour": "#141814",
-       "sign": {
-        "text": "DE SLEGTE",
-        "textColour": "#d8d4c8",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#141814"
       }
      },
      {
@@ -481,17 +420,8 @@
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dedad0",
-       "fascia": true,
-       "fasciaColour": "#242420",
-       "sign": {
-        "text": "DE SLEGTE",
-        "textColour": "#f2efe8",
-        "mount": "fascia"
-       },
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#dedad0"
       }
      }
     ],
@@ -549,12 +479,8 @@
       "dormers": 2,
       "dormerStyle": "plain",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e1c14",
-       "fascia": true,
-       "fasciaColour": "#2e1c14",
-       "displayWindows": 2,
-       "stallriser": "low"
+      "retailSlot": {
+       "paint": "#2e1c14"
       }
      }
     ],

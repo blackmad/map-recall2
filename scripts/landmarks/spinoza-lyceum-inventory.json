@@ -13,19 +13,38 @@
       "tag": "w01-156",
       "bearing": 156,
       "lengthM": 37.6,
-      "centre": [4.866941, 52.343038],
+      "centre": [
+        4.866941,
+        52.343038
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
       "note": "South schoolyard flank (no street panorama); matching warm brick and white-pilaster curtain-wall rhythm inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "w01-156-inferred-classroom",
+          "kind": "window-shape",
+          "where": "south-east front of the low block",
+          "approxSizeM": [
+            37.6,
+            8.5
+          ],
+          "plan": "modelled",
+          "how": "Inferred (no panorama): the two-storey version of the classroom system with two inferred doors to the school yard under slim canopies",
+          "seenIn": "inferred: no panorama; follows w02-336 / w04-66"
+        }
+      ]
     },
     {
       "tag": "w02-336",
       "bearing": 336,
       "lengthM": 37.6,
-      "centre": [4.866733, 52.3433565],
+      "centre": [
+        4.866733,
+        52.3433565
+      ],
       "evidence": "photo",
       "panoId": "TMX7316010203-001966_pano_0000_000477",
       "capturedAt": "2021-01-18",
@@ -35,20 +54,26 @@
         {
           "id": "nnw-canal-pilaster-curtain-wall",
           "kind": "window-shape",
-          "where": "upper 2 storeys of 36.3 m canal front (y 3.0-10.3 m), continuous dark glass band divided by regular white vertical pilasters",
-          "approxSizeM": [35.0, 7.3],
+          "where": "canal front, 3.4-10.2 m",
+          "approxSizeM": [
+            36,
+            6.8
+          ],
           "plan": "modelled",
-          "how": "Continuous two-storey dark glazing framed in warm red-brown brick with regular projecting white vertical pilasters and mid-storey floor band",
+          "how": "Ten 3.5 m bays between eleven slim white columns standing 0.3 m proud, two storeys of dark-framed ribbon glazing per bay cut into the brick with a reveal, a dark floor band between, aluminium sills; 1.6 m brick pier at the north-east end",
           "seenIn": "TMX7316010203-001966_pano_0000_000477"
         },
         {
           "id": "dark-recessed-plinth",
           "kind": "other",
-          "where": "ground floor around all street/canal sides (y 0-2.8 m), dark charcoal base with horizontal clerestory ribbon windows",
-          "approxSizeM": [36.0, 2.8],
+          "where": "canal front, ground floor",
+          "approxSizeM": [
+            36,
+            2.4
+          ],
           "plan": "modelled",
-          "how": "Dark charcoal base podium with continuous clerestory ribbon glazing",
-          "seenIn": "recording_2024-09-02_09-15-33_00785"
+          "how": "Ground storey glazing recessed 0.6 m behind the columns under a red-brown brick spandrel band at 2.4-3.4 m",
+          "seenIn": "TMX7316010203-001966_pano_0000_000477"
         }
       ]
     },
@@ -56,19 +81,38 @@
       "tag": "w03-252",
       "bearing": 252,
       "lengthM": 36.8,
-      "centre": [4.8664405, 52.343107],
+      "centre": [
+        4.8664405,
+        52.343107
+      ],
       "evidence": "photo",
       "panoId": "TMX7316010203-001894_pano_0000_002560",
       "capturedAt": "2020-08-27",
       "checked": true,
       "note": "West facade seen through trees: matching warm brick and white-pilaster two-storey glazing rhythm.",
-      "items": []
+      "items": [
+        {
+          "id": "w03-252-classroom-system",
+          "kind": "window-shape",
+          "where": "west wing, west front",
+          "approxSizeM": [
+            36.8,
+            11.1
+          ],
+          "plan": "modelled",
+          "how": "Same classroom system as the canal front (white columns, two ribbon storeys, brick spandrel, recessed ground floor); glimpsed through the trees",
+          "seenIn": "TMX7316010203-001894_pano_0000_002560"
+        }
+      ]
     },
     {
       "tag": "w04-66",
       "bearing": 66,
       "lengthM": 35.7,
-      "centre": [4.867099, 52.343284],
+      "centre": [
+        4.867099,
+        52.343284
+      ],
       "evidence": "photo",
       "panoId": "recording_2024-09-02_09-15-33_00785",
       "capturedAt": "2024-09-02",
@@ -78,10 +122,13 @@
         {
           "id": "ene-panoramic-hall-and-gym-slot",
           "kind": "window-shape",
-          "where": "east facade (34.8 m): left panoramic two-storey glazed hall with bold white fascia band, right monumental brick gym wall with single tall vertical stair window",
-          "approxSizeM": [34.8, 11.1],
+          "where": "yard end (east), whole wall",
+          "approxSizeM": [
+            35.7,
+            11.1
+          ],
           "plan": "modelled",
-          "how": "Two-storey panoramic blue-tinted glazing with white fascia band on the left half and single tall vertical glazed slot on the warm-brick right half",
+          "how": "From the south-east corner: four 3.5 m bays of two-storey glazing between white columns, which rise past the 8.5 m roof as an open frame to a brick beam at 11.1 m; then the tall blank brick hall wall with one tall narrow stair window; a dark tiled plinth to 2.4 m under a ribbon of low windows between white posts. The hall wall stands at full height from 14.3 m in the photo where 3DBAG has the low roof: a 7.2 m strip is drawn at the hall's height",
           "seenIn": "recording_2024-09-02_09-15-33_00785"
         }
       ]
@@ -90,37 +137,85 @@
       "tag": "w05-342",
       "bearing": 342,
       "lengthM": 9.6,
-      "centre": [4.8664245, 52.3432785],
+      "centre": [
+        4.8664245,
+        52.3432785
+      ],
       "evidence": "photo",
       "panoId": "TMX7316010203-001966_pano_0000_000475",
       "capturedAt": "2021-01-18",
       "checked": true,
       "note": "NW corner continuation along the canal: warm brick end pier and white-pilaster glazing.",
-      "items": []
+      "items": [
+        {
+          "id": "w05-342-blank-end",
+          "kind": "window-shape",
+          "where": "west wing, north end",
+          "approxSizeM": [
+            9.6,
+            11.1
+          ],
+          "plan": "modelled",
+          "how": "Blank brick end wall; the ribbon glazing turns the corner in the first 2.4 m at the canal side; ground recess band",
+          "seenIn": "TMX7316010203-001966_pano_0000_000475"
+        }
+      ]
     },
     {
       "tag": "w06-245",
       "bearing": 245,
       "lengthM": 7.4,
-      "centre": [4.8665595, 52.342926],
+      "centre": [
+        4.8665595,
+        52.342926
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
       "note": "South projecting entrance pavilion flank (no street panorama); plain brick flank inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "w06-245-inferred-end",
+          "kind": "window-shape",
+          "where": "west wing, south end",
+          "approxSizeM": [
+            6.8,
+            11.1
+          ],
+          "plan": "modelled",
+          "how": "Inferred (no panorama): as the north end w05-342, glazing at one corner and the ground recess",
+          "seenIn": "inferred: no panorama; mirrors w05-342"
+        }
+      ]
     },
     {
       "tag": "w07-68",
       "bearing": 68,
       "lengthM": 7.4,
-      "centre": [4.866725, 52.342966],
+      "centre": [
+        4.866725,
+        52.342966
+      ],
       "evidence": "inferred",
       "panoId": null,
       "capturedAt": null,
       "checked": true,
       "note": "South projecting entrance pavilion east flank (no street panorama); plain brick flank inferred.",
-      "items": []
+      "items": [
+        {
+          "id": "w07-68-inferred-entrance",
+          "kind": "canopy",
+          "where": "low block, east end",
+          "approxSizeM": [
+            6.8,
+            8.5
+          ],
+          "plan": "modelled",
+          "how": "Inferred (no panorama): main entrance, glazed doors recessed 0.8 m under a deep white canopy, ribbon glazing above",
+          "seenIn": "inferred: no panorama"
+        }
+      ]
     }
   ],
   "sources": [

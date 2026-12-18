@@ -1,0 +1,21 @@
+{
+ "schema": "retail-bays-sidecar-v1",
+ "model": "nieuwen-amstel-waalstraat",
+ "bays": [
+  {
+   "pandId": "0363100012079080",
+   "a": [
+    4.89978818,
+    52.34635957
+   ],
+   "b": [
+    4.89979554,
+    52.34641003
+   ],
+   "y0": 0.8,
+   "y1": 3,
+   "depthM": 4,
+   "paint": "#5f4a45"
+  }
+ ]
+}

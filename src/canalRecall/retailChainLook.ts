@@ -7,6 +7,7 @@ import { chainBoardFix, chainBoardOn, pandBoardFor } from './retailChainBoards.j
 import { chainLogo, templateLogoKey } from './retailChainLogos.js';
 import { RETAIL_CHAINS, chainOwnFront, type RetailChain } from './retailChains.js';
 import { logoFor } from './retailLogos.js';
+import { chainFrontStyle, chainInteriorLight, chainPuiParts, type ChainFrontStyle, type PuiLayout } from './retailChainFront.js';
 import { retailRealOn } from './retailPages.js';
 import { CHAIN_TEMPLATES, REAL_ONLY_TEMPLATES, TEMPLATE_LOOKS, realAccepted, type RetailTemplate } from './retailTemplates.js';
 
@@ -45,7 +46,19 @@ export type EffectiveChainLook = {
   logo: { kind: 'chainPage'; key: string } | { kind: 'atlas'; template: RetailTemplate } | null;
   /** Where the board colour came from: the chain table, a measured board (chainBoardFix), or the template's look. */
   boardSource: 'table' | 'measured' | 'template';
+  /** Lane retail-bays-e (retailChainFront.ts): the chain's own pui as read off its fronts, and its parts for a front
+   *  `spanM` wide (the gallery draws them; the board takes this look's board colour). Absent: the one template front. */
+  front?: { style: ChainFrontStyle; light: { k: number; hex: number }; parts: (spanM: number, opts?: { pierM?: number; topM?: number }) => PuiLayout };
 };
+
+function withFront(key: string, board: string): { front?: EffectiveChainLook['front'] } {
+  const front = frontOf(key, board);
+  return front ? { front } : {};
+}
+function frontOf(key: string, board: string): EffectiveChainLook['front'] | undefined {
+  const style = chainFrontStyle(key);
+  return style ? { style, light: chainInteriorLight(style.interior.light), parts: (spanM, opts = {}) => chainPuiParts(style, spanM, { ...opts, boardHex: board }) } : undefined;
+}
 
 /** What the game draws for a chain (a RETAIL_CHAINS key, or a round-6 chain template such as 'ah' or 'jumbo'), or null
  *  for neither; with `pand`, at that branch (its MEASURED_PAND_BOARDS board). Flags default to the page's (retailReal, chainBoard); a pand's own measured paint or awning, which the
@@ -68,6 +81,7 @@ export function effectiveChainLook(id: string, opts: { real?: boolean; chainBoar
       ...((c?.awning ?? look.awning) ? { awning: c?.awning ?? look.awning } : {}),
       logo: shown ? logo : null,
       boardSource: parts.boardFix ? 'measured' : c ? 'table' : 'template',
+      ...(shown ? withFront(id, parts.boardFix?.fascia ?? c?.fascia ?? look.fascia) : {}),
     };
   }
   if ((CHAIN_TEMPLATES as readonly string[]).includes(id)) {
@@ -77,6 +91,7 @@ export function effectiveChainLook(id: string, opts: { real?: boolean; chainBoar
     return {
       key: id, template, drawn: 'chain', board: ownBoard?.fascia ?? look.fascia, letters: ownBoard?.letters ?? look.letters, word: typeof look.word === 'string' && look.word !== 'name' ? look.word : id,
       frame: look.frame ?? DEFAULT_FRAME_HEX, ...(look.awning ? { awning: look.awning } : {}), logo, boardSource: ownBoard ? 'measured' : 'template',
+      ...withFront(id, ownBoard?.fascia ?? look.fascia),
     };
   }
   return null;

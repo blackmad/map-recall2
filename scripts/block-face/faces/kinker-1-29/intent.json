@@ -41,15 +41,8 @@
      ]
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": true,
-      "fasciaColour": "#1c1c1c",
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
-      "name": "Orange Copy",
+     "retailSlot": {
+      "paint": "black",
       "evidence": "strip.jpg 2024-12-11 pand 1: black shop under a black banner lettered \"... in all shapes and sizes\", \"Posters\" and \"Flyers\" in the glass; OSM node 13075064150 shop=copyshop"
      }
     },
@@ -95,14 +88,8 @@
     "type": "kinker-1890-plain-brick",
     "crown": "pediment-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "fasciaColour": "#e8e8e2",
-      "entrance": "left",
-      "glazing": "single",
-      "stallriser": "medium",
-      "name": "Mevibite",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
@@ -144,12 +131,8 @@
     "type": "kinker-1890-plain-brick",
     "crown": "pediment-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "cream",
-      "fascia": true,
-      "entrance": "none",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "cream",
       "residentialDoor": {
        "side": "left",
        "colour": "black"
@@ -191,19 +174,8 @@
     "type": "kinker-1890-plain-brick",
     "crown": "pediment-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "name": "7 Days",
-      "sign": {
-       "text": "7 DAYS",
-       "textColour": "#ffffff",
-       "mount": "fascia",
-       "background": "#d23a26"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg 2024-12-11 pand 4: tall red board lettered 7 DAYS in white over a white pui, a convenience/liquor strip under it"
      }
     },
@@ -255,26 +227,16 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#d8d8d0",
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 5 modules 1-3: dark shop under a white band with red lettering (illegible) and a green board"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#d8d8d0",
-        "entrance": "none",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "same shop"
        }
       },
@@ -282,27 +244,16 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#d8d8d0",
-        "entrance": "none",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "same shop"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "black",
-        "fascia": true,
-        "name": "Ashoka",
-        "entrance": "none",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "high",
+       "retailSlot": {
+        "paint": "black",
         "evidence": "strip.jpg 2024-12-11 pand 5 modules 4-5: black-framed restaurant front, ASHOKA KINKER in orange/white on the black fascia; OSM node 2809448153 amenity=restaurant"
        }
       },
@@ -310,27 +261,16 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "black",
-        "fascia": true,
-        "name": "Ashoka",
-        "entrance": "left",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "high",
+       "retailSlot": {
+        "paint": "black",
         "evidence": "Ashoka kinker, glazed double door"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#d8d8d0",
-        "entrance": "none",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 5 modules 6-7: dark shop under the white band, green board lettered vital... (partly legible)"
        }
       },
@@ -338,13 +278,8 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#d8d8d0",
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "same shop"
        }
       }
@@ -393,13 +328,8 @@
     "type": "kinker-1885-wall-dormer",
     "crown": "wall-dormer",
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "fasciaColour": "#e8e6dc",
-      "entrance": "right",
-      "glazing": "single",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg 2024-12-11 pand 6: white pui, one display window, glazed door right, gold lettering on the fascia (illegible)"
      }
     }
@@ -458,12 +388,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "entrance": "left",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg 2024-12-11 pand 7: shop glass with arched gold lettering; the first storey is white-painted with a band of four lights (one shop insert over two storeys)"
      }
     }
@@ -525,12 +451,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "entrance": "right",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "#6a3a22"
@@ -580,13 +502,8 @@
      "cornice": "frieze"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "fasciaColour": "#e3c12e",
-      "entrance": "left",
-      "glazing": "single",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg 2024-12-11 pand 9: yellow/black board \"...PHONE\" over a white pui with a louvred transom, Ria logo in the glass, door left"
      }
     }
@@ -629,19 +546,8 @@
      "cornice": "frieze"
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": true,
-      "name": "Kinky",
-      "sign": {
-       "text": "KINKY",
-       "textColour": "#d4392a",
-       "mount": "fascia",
-       "align": "left"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "black",
       "evidence": "strip.jpg 2024-12-11 pand 10: black shop, red KINKY letters on the black fascia over a louvred transom"
      }
     }
@@ -686,18 +592,8 @@
      "cornice": "frieze"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": false,
-      "name": "Frites & Frites",
-      "sign": {
-       "text": "FRITES & FRITES",
-       "textColour": "#1f1f1f",
-       "mount": "wall"
-      },
-      "entrance": "none",
-      "glazing": "single",
-      "stallriser": "high",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "left",
        "colour": "#3a3a3a"

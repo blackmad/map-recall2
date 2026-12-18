@@ -39,13 +39,8 @@
      "bays": 3
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
-      "fasciaColour": "#c8302a",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "2020 crop: white-painted ground, two shuttered windows sprayed \"CAFE BAR\", a red fascia strip, door left; 2024 strip: scaffolded"
      }
     }
@@ -100,14 +95,8 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2a2826",
-        "fascia": true,
-        "name": "Retro Witgoed",
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#2a2826",
+       "retailSlot": {
+        "paint": "#2a2826",
         "evidence": "strip.jpg pand 2 left module: dark pui with a round-arched shop window, washing machines on the pavement; OSM shop=appliance Retro Witgoed"
        }
       }
@@ -119,13 +108,8 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2a2826",
-        "fascia": true,
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
-        "fasciaColour": "#2a2826",
+       "retailSlot": {
+        "paint": "#2a2826",
         "evidence": "right module: the same round-arched shop window"
        }
       }

@@ -1,7 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {addPolys, face, flushFaces, opening, sub, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, squareFrontTops, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, squareFrontTops, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
+/** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): the shop's lights become one lined void the live
+ *  shop layer fills; pui cornices, pilasters and the house doors stay. */
+const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
 import source from './westermarkt-1-17-footprints.json';
@@ -185,7 +188,7 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
         wins: [
           {s: 5.5, w: 0.64, y: [0.05, 2.6], o: DOOR(2.1)},
           {s: 6.58, w: 0.8, y: [0.05, 2.6], o: DOOR(2.1)},
-          {s: 8.25, w: 1.8, y: [0.85, 3.0], o: SHOP(2, C.frame)},
+          bay(7.35, 9.15, 3.0),
           ...cells(c3, 1.42, [[4.0, 6.25], [6.58, 8.58]], WHITE(2, 2)),
           ...cells(c3, 1.42, [[8.83, 10.42]], WHITE(2, 1)),
         ],
@@ -194,7 +197,7 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
         s: [9.27, 13.51],
         bands: [[3.85, C.stone], [11.25, C.b5], [99, C.stone]],
         wins: [
-          {s: 10.25, w: 1.62, y: [0.45, 3.4], o: SHOP(2, C.frame, [2.55])},
+          bay(9.44, 11.06, 3.4),
           {s: 11.75, w: 0.8, y: [0.05, 3.3], o: DOOR(2.6)},
           {s: 12.92, w: 0.8, y: [0.05, 3.3], o: DOOR(2.6)},
           ...cells(c5, 0.95, [[4.17, 6.17], [6.75, 8.42], [8.92, 10.75]], WHITE(2, 3)),
@@ -206,7 +209,7 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
         wins: [
           {s: 14.0, w: 0.8, y: [2.67, 4.0], o: DARKW(2, 1)},
           {s: 14.0, w: 0.8, y: [0.05, 2.2], o: DOOR(undefined, C.dark)},
-          {s: 15.46, w: 1.55, y: [0.4, 4.0], o: SHOP(2, C.dark, [3.0])},
+          bay(14.69, 16.24, 4.0),
           {s: 16.95, w: 0.75, y: [2.67, 4.0], o: DARKW(2, 1)},
           {s: 16.95, w: 0.75, y: [0.05, 2.2], o: DOOR(undefined, C.dark)},
           ...cells(c7, 0.97, [[5.1, 6.83], [7.37, 9.25]], DARKW(2, 2)),
@@ -224,8 +227,7 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
         s: [18.45, 22.5],
         bands: [[6.5, C.stone], [14.5, C.b9], [99, C.stone]],
         wins: [
-          {s: 19.0, w: 0.85, y: [0.9, 3.35], o: {...SHOP(1, C.frame), depth: 0.55}},
-          {s: 20.33, w: 1.6, y: [0.9, 3.35], o: {...SHOP(2, C.frame), depth: 0.55}},
+          bay(18.575, 21.13, 3.35), // both lights one shop (Kim Ngan Nails)
           {s: 22.0, w: 0.72, y: [0.05, 3.35], o: {...DOOR(2.45, C.frame, C.rframe), depth: 0.55}},
           {s: 19.04, w: 0.9, y: [4.33, 5.67], o: REDW(1.34)},
           {s: 20.55, w: 1.25, y: [3.95, 6.0], o: REDW(2.05)},

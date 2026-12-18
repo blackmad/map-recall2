@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, roofHeightAt, slab} from './nearbar-kit';
 import {addPolys, flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, roofSlope, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, longBand, retailBay, roofSlope, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {type Shell} from './harmoniehof-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls, toRing} from './multi-pand-shell-prepare';
@@ -52,7 +52,7 @@ const WIN = (h: number, cols: number, o: Partial<OpenOpts> = {}): OpenOpts => ({
  *  E:s0:s1[:soffit[:0]] the cream boarded eaves (default soffit 12.2 m; the pantile skirt up to the 3DBAG wall top unless 0) with
  *             the brick course under the top storey (default soffit only);
  *  g:s[:w] ground window; w:s[:w] window on both middle storeys; u:s[:w] top-storey window;
- *  x:s:w:y0:y1[:cols] any window; D:s:w a red-brown door (0.2-2.75 m); S:s:w[:y0:y1] a white-framed shop window; d:s:w[:out[:sill]]
+ *  x:s:w:y0:y1[:cols] any window; D:s:w a red-brown door (0.2-2.75 m); S:s:w[:y0:y1] a white-framed shop window (SB:s:w:y0:y1[:depth]: the same span as an open retail bay, live retail 2026-12-17); d:s:w[:out[:sill]]
  *             a dormer (its front `out` behind the wall line, default 0.35 m; its lights `sill` over its foot, default 0.15 m);
  *  Y:s:w:y0:y1 a loggia: an opening 1.1 m deep with its glazed back;
  *  M:s0:s1:y0:y1 a pantile panel 5 cm proud of the wall (the mansard storey of a corner block where the 3DBAG wall runs up);
@@ -105,7 +105,7 @@ const LAYOUTS: Record<string, Layout[]> = {
     {tag: 'b01', a: [19.22, -10.11], b: [0.9, -11.79], els: 'x:3.8:1.4:10.24:11.64 x:6.5:2.5:10.24:11.64 x:5.78:1.16:13.74:14.7 '
       + 'x:3.02:2.44:7.24:8.7:4 x:6.85:2.5:7.24:8.7 x:2.96:2.56:4.3:5.76:4 x:6.85:2.5:4.3:5.76 x:3.48:1.44:1.2:2.7 x:6.87:2.46:1.2:2.7:3 D:9.6:1.0 '
       + 'K:0:4.5:9.3:0.9:0.35 x:9.95:0.9:10.3:11.7 x:11.55:1.3:7.2:8.7 x:11.55:1.3:4.3:5.8 x:12.1:1.7:1.0:2.7 '
-      + 'x:14.48:2.24:14.7:16.26:3 x:14.94:1.32:9.4:10.7 x:15.3:1.76:7.2:8.6 x:15.3:1.76:4.4:5.8 S:16.3:3.9:0.4:3.2 K:14.7:18.4:13.3:1.0:0.5'},
+      + 'x:14.48:2.24:14.7:16.26:3 x:14.94:1.32:9.4:10.7 x:15.3:1.76:7.2:8.6 x:15.3:1.76:4.4:5.8 SB:16.3:3.9:0.4:3.2 K:14.7:18.4:13.3:1.0:0.5'},
     /** oost-b w05-5 (recording_2025-07-14_12-49-24_01471): Churchill-laan 75, white shop fronts and doors under a white canopy, a pent of
      * pantiles at 9.5 m and the top storey set back. */
     {tag: 'b05', a: [0.53, -7.41], b: [-8.32, -8.18], els: 'D:0.6:0.8 S:2.6:1.94:0.7:2.6 D:4.8:0.8 S:6.75:2.7:0.7:2.6 K:3.9:8.89:3.4 '
@@ -116,7 +116,7 @@ const LAYOUTS: Record<string, Layout[]> = {
      * white eaves at 9.1 m and a pantile mansard storey (the 3DBAG wall runs to 12.56 m: tile above 9.45 m) with white-framed attic
      * windows. */
     {tag: 'w01', a: [-8.32, -8.18], b: [-34.54, -10.47], bands: [[0.1, C.plinth], [9.1, C.brick], [99, C.tile]],
-      els: 'S:2.9:3.4 D:5.8:0.8 D:8.25:2.4 D:10.7:0.7 S:12.9:3.6 D:15.9:0.7 S:18.6:3.6 x:22.1:1.8:0.9:2.7 D:24.2:0.7 D:25.0:0.7 K:0:21.1:3.3:0.3:0.25 '
+      els: 'SB:2.9:3.4 D:5.8:0.8 D:8.25:2.4 D:10.7:0.7 SB:12.9:3.6 D:15.9:0.7 SB:18.6:3.6 x:22.1:1.8:0.9:2.7 D:24.2:0.7 D:25.0:0.7 K:0:21.1:3.3:0.3:0.25 '
       + [1.3, 4.7, 8.2, 11.6, 15.0, 18.4, 21.8].map(c => `x:${c}:2.5:4.3:5.6:4 x:${c}:2.5:7.2:8.5:4`).join(' ') + ' x:24.3:0.7:4.6:5.2 x:24.3:0.7:7.6:8.2 E:0:23.2:9.1:0 '
       + [[1.2, 1.8], [4.6, 2.4], [8.0, 1.6], [10.9, 1.3], [14.0, 1.4], [18.4, 2.6], [22.1, 2.4]].map(([c, w]) => `A:${c}:${w}`).join(' ')},
     /** w03-5 (recording_2025-07-14_12-49-24_01463): the centrepiece's west half, the square tower with its white slab at 13.6 m and the
@@ -153,10 +153,12 @@ const LAYOUTS: Record<string, Layout[]> = {
       + ' x:29.2:1.1:10.1:11.4 x:29.2:1.1:7.1:8.5 x:30.7:0.5:13.5:14.7 K:28.3:30.8:5.8:0.6'
       + ' x:35.0:2.8:10.5:12.1:4 x:40.2:2.8:10.5:12.1:4 x:44.3:1.7:10.5:12.1 M:33.9:47.2:9.75:10.4 M:33.9:47.2:12.2:14.0 M:36.5:38.7:10.4:12.2 M:41.7:43.35:10.4:12.2 M:45.25:47.2:10.4:12.2'
       + ' K:33.9:47.25:9.75:0.4:0.4 ' + [34.0, 35.6, 38.8, 40.6, 43.7, 45.4].map((c, i) => `x:${c}:${i ? 1.4 : 1.0}:7.3:8.5 x:${c}:1.3:4.5:5.8`).join(' ')
-      + ' R:37.6:46.3:4.4 D:34.3:0.8 x:36.1:1.3:1.3:2.8 x:39.8:2.4:1.3:2.8:4 S:44.5:3.7:0.4:2.9 K:37:47.2:3.3:0.4'},
+      + ' R:37.6:46.3:4.4 D:34.3:0.8 x:36.1:1.3:1.3:2.8 x:39.8:2.4:1.3:2.8:4 SB:44.5:3.7:0.4:2.9 K:37:47.2:3.3:0.4'},
     /** w02-275 (recording_2025-07-15_08-32-06_01617): Maasstraat 27-31, shops under a white fascia, two brick storeys, white eaves at 9.6 m
-     * and the pantile mansard storey (the 3DBAG wall runs to 13.9 m) with two attic windows and a dormer; the brick tower at its end. */
-    {tag: 'm02', a: [-164.39, -25.15], b: [-167.04, 4.1], els: 'S:3.3:4.9:0.6:3.3 S:9.0:5.0:0.6:3.3 D:16.5:0.7 D:17.6:0.7 S:20.5:4.2:0.6:3.3 D:27.3:0.7 D:28.4:0.7 K:0:29.37:3.75:0.5:0.25 '
+     * and the pantile mansard storey (the 3DBAG wall runs to 13.9 m) with two attic windows and a dormer; the brick tower at its end.
+     * The third shop (read 18.4-22.6) stops at the tower's wall piece (22.19), 0.75 m deep: run on past it, or deeper, its void
+     * opened or buried the windows of the tower's side wall 0.4 m beside its end (z -2.7). */
+    {tag: 'm02', a: [-164.39, -25.15], b: [-167.04, 4.1], els: 'SB:3.3:4.9:0.6:3.3 SB:9.0:5.0:0.6:3.3 D:16.5:0.7 D:17.6:0.7 SB:20.27:3.75:0.6:3.3:0.75 D:27.3:0.7 D:28.4:0.7 K:0:29.37:3.75:0.5:0.25 '
       + [[1.3, 1.4], [3.4, 1.4], [5.6, 1.4], [9.6, 2.4], [13.0, 1.5], [16.8, 1.4], [19.9, 2.4], [24.2, 1.4], [27.7, 1.4]].map(([c, w]) => `x:${c}:${w}:4.5:6.0 x:${c}:${w}:7.6:8.9`).join(' ')
       + ' E:0:22.2:9.6:0 x:12.7:1.6:10.8:12.3 x:17.7:2.5:10.8:12.3:4 M:0:22.2:9.95:10.7 M:0:22.2:12.4:13.95 M:0:11.85:10.7:12.4 M:13.55:16.45:10.7:12.4 M:19.05:22.2:10.7:12.4'
       + ' x:24.8:1.2:10.5:11.8 x:24.8:1.2:13.5:14.8 d:15.1:2.0:0.05'},
@@ -177,7 +179,7 @@ const LAYOUTS: Record<string, Layout[]> = {
       + ' x:3.85:2.5:1.1:2.5:4 x:7.15:1.1:1.1:2.5 D:9.2:0.7 E:0:10.73:13.0'},
     /** w05-95 (recording_2025-07-15_08-32-06_02145): Waalstraat 40, the corner block's Waalstraat return: the shop front under a white
      * canopy, three storeys of windows, the hipped roof with a wide dormer. */
-    {tag: 'w05', a: [143.22, 13.65], b: [144.25, 2.53], els: 'S:6.9:5.6:0.8:3.0 K:3.9:10.1:3.2:0.3 x:5.3:1.45:10.2:11.6 x:8.3:1.0:10.2:11.6 '
+    {tag: 'w05', a: [143.22, 13.65], b: [144.25, 2.53], els: 'SB:6.9:5.6:0.8:3.0 K:3.9:10.1:3.2:0.3 x:5.3:1.45:10.2:11.6 x:8.3:1.0:10.2:11.6 '
       + 'x:5.3:1.45:6.9:8.2 x:8.3:1.0:6.9:8.2 x:5.3:1.5:4.2:5.4 x:7.0:0.5:4.2:5.4 x:8.6:1.5:4.2:5.4 E:3.4:11.17:12.9'},
     /** w01-95 (recording_2025-07-15_08-32-06_02140): Waalstraat 42-46, the stair-tower gable (apex 17.2 m) and the long block under the
      * boarded eaves at 12.4 m over a projecting ground storey (brick parapet, white canopy) with door pairs. */
@@ -230,6 +232,7 @@ function makeFront(L: Layout): Made {
     else if (k === 'u') top(s, q[1] || 1.6);
     else if (k === 'x') x(s, q[1], [q[2], q[3]], q[4] ?? (q[1] < 1 ? 1 : q[1] < 2 ? 2 : q[1] < 2.4 ? 3 : 4));
     else if (k === 'D') wins.push({s, w: q[1], y: [0.2, 2.75], o: {depth: 0.25, edge: 0.08, bar: 0.08, frame: C.frame, back: C.door, cols: 1, bars: [2.2]}});
+    else if (k === 'SB') wins.push(retailBay(s, q[1], [q[2] ?? 0.5, q[3] ?? 3.0], q[4] ? {depth: q[4]} : {}));
     else if (k === 'S') wins.push({s, w: q[1], y: [q[2] ?? 0.5, q[3] ?? 3.0], o: {depth: 0.2, edge: 0.1, bar: 0.08, frame: C.frame, cols: Math.max(1, Math.round(q[1] / 1.3))}});
     else if (k === 'Y') wins.push({s, w: q[1], y: [q[2], q[3]], o: {depth: 1.1, edge: 0.05, bar: 0.06, frame: C.frame, back: C.glass, cols: 4, bars: [(q[3] - q[2]) * 0.72]}});
     else if (k === 'M') dress.push((b, FF) => slab(b, FF.f, (s + q[1]) / 2, q[2], q[1] - s, q[3] - q[2], 0.05, C.tile));

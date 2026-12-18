@@ -7,6 +7,7 @@ import {cutGable, type GableOpening} from './shell-gable-fit';
 import {shutterLeaves, type ShutterOptions} from '../../src/canalRecall/landmarks/shutterLeaves';
 import {hoistBeamParts, type HoistBeamOptions} from '../../src/canalRecall/landmarks/hoistBeam';
 import * as T from 'three';
+import {RETAIL_BAY_DEFAULT_DEPTH_M} from '../../src/canalRecall/retailBays/types';
 
 /**
  * Shared machinery for hand-modelled multi-front housing blocks on a 3DBAG LoD2.2 shell (lane hand-blocks-a-20261121),
@@ -32,7 +33,10 @@ export type Win = {s: number; w: number; y: [number, number]; o?: OpenOpts;
   /** Shutter leaves hinged on the opening's jambs (lane mon-herengracht-155-165-20261211: Herengracht 157's loading doors,
    * their pale pairs folded back flat on the brick): `shutterLeaves` lays them out, `c` their colour. An opening split by a wall
    * piece's end hangs both leaves once, from the piece holding its middle. Absent: no leaves, as before. */
-  shutters?: Shutters};
+  shutters?: Shutters;
+  /** An open retail bay (`retailBay()`, live retail plan 2026-12-17): the opening is a lined void the live shop layer fills,
+   * and the cut is registered for the model's retail-bays sidecar. Absent: an ordinary opening, as before. */
+  bay?: RetailBayOpts};
 /** Shutter leaves at an opening: the layout options (`shutterLeaves`), their colour and, on a gable solid standing proud of
  * the wall, how far the hinge line stands out (`out`, default 0: the wall face). */
 export type Shutters = ShutterOptions & {c: Col; out?: number};
@@ -107,6 +111,129 @@ export const ribbon = (s0: number, s1: number, y: [number, number], pane = 1.3, 
 };
 export const shop = (s: number, w: number, y: [number, number] = [0.15, 2.95], frame: Col = 'dark'): Win =>
   ({s, w, y, o: {depth: 0.3, cols: Math.min(3, Math.max(1, Math.round(w / 1.6))), frame, edge: 0.08}});
+/** Options of an open retail bay (`retailBay`). */
+export type RetailBayOpts = {
+  /** Depth of the lined void behind the wall plane (m; default RETAIL_BAY_DEFAULT_DEPTH_M), clamped to stay inside the shell. */
+  depth?: number;
+  /** Measured pui paint (#rrggbb) for the sidecar; absent: the hex of the wall band the bay is cut in. */
+  paint?: string;
+  /** The lining's colour (default `voidLining`: slate's matt dark grey, tagged `canalhouseSurface: 'void'` by build-manual-landmarks;
+   *  the void's sides, ceiling, floor and back). Not `dark`: the openings gate classes `dark` as glazing, and a 4 m deep lining then
+   *  reads as an opening past its wall's silhouette. */
+  lining?: Col;
+  storeys?: 1 | 2;
+  /** Underside of a rigid canopy over the bay (m above ground). */
+  canopySoffitM?: number;
+};
+/** The bay's default void depth (m); the contract's RETAIL_BAY_DEFAULT_DEPTH_M (src/canalRecall/retailBays/types.ts). */
+export const RETAIL_BAY_DEPTH_M = RETAIL_BAY_DEFAULT_DEPTH_M;
+/**
+ * An open retail bay (live retail plan 2026-12-17): `shop()`'s cut with no glass, frame or bars, a void lined matt dark
+ * `depth` deep (clamped inside the shell), registered for the model's `<id>-retail-bays.json` sidecar (takeRetailBays) so
+ * the live shop layer can draw the tenant's front into it. Use it where the ground storey is an ordinary shopfront; keep
+ * `shop()` (or the measured openings) where the pui is architecture. A bay split by a wall piece's end is cut in parts that
+ * run on to the piece end (`across`), each registered; the sidecar joins them.
+ */
+export const retailBay = (s: number, w: number, y: [number, number] = [0.15, 2.95], opts: RetailBayOpts = {}): Win => {
+  const lining = opts.lining ?? 'voidLining';
+  // `across`: a shopfront the 3DBAG cuts over two wall pieces stays one void (no pier at the piece end); the sidecar joins
+  // the parts back into one bay (retail-bay-sidecar.ts joinBayParts)
+  return {s, w, y, o: {depth: opts.depth ?? RETAIL_BAY_DEPTH_M, cols: 1, edge: 0, back: lining, reveal: lining, sill: false}, across: true, bay: opts};
+};
+/** A retail bay as cut, in the model's native frame (x, z metres; y up from the model's ground). */
+export type CutRetailBay = {
+  /** The front's tag, or null for a wall styled by a `Zone`. */
+  front: string | null;
+  /** The bay's ends along its front (`s`, front metres from the viewer's left) or, on a zoned wall, along the wall piece. */
+  s: [number, number];
+  /** Viewer's left and right end on the wall plane, and the wall's outward normal. */
+  a: P2; b: P2; n: P2;
+  y0: number; y1: number;
+  /** The void's depth as cut (after the clamp) and as asked. */
+  depthM: number; askedDepthM: number;
+  /** The colour of the wall band the bay is cut in (the pui paint the model draws around it). */
+  wallCol: Col;
+  paint?: string; storeys?: 1 | 2; canopySoffitM?: number;
+};
+let RETAIL_BAYS: CutRetailBay[] = [];
+/** The bays cut since the last call, in cut order; clears the collector (one model per build). */
+export function takeRetailBays(): CutRetailBay[] { const out = RETAIL_BAYS; RETAIL_BAYS = []; return out; }
+/**
+ * Registers a bay a builder cut itself (a bespoke builder that neither uses `buildHandBlock` nor a modern-front-kit `Face`,
+ * e.g. raadhuisstraat-galerij-builder.ts, whose front is one swept curve): the caller has left the void open and lined it
+ * `voidLining`; this only adds the record the `<id>-retail-bays.json` sidecar is written from (takeRetailBays).
+ */
+export function declareRetailBay(bay: CutRetailBay): CutRetailBay { RETAIL_BAYS.push(bay); return bay; }
+/**
+ * An open retail bay cut straight into a modern-front-kit `Face` (a builder that draws its fronts with that kit rather than
+ * `buildHandBlock`, e.g. kinkerstraat-89-builder.ts): `retailBay()`'s cut (no glass, frame or bars; lined `voidLining`,
+ * `RETAIL_BAY_DEPTH_M` deep unless asked) from t0 to t1 along the face, registered for the `<id>-retail-bays.json` sidecar like
+ * a hand-block bay. No shell here to clamp against: `obstacles` (plan segments the void must stop short of) are the caller's.
+ */
+export function faceRetailBay(b: BuildingTools, F: Face, t0: number, t1: number, y: [number, number] = [0.15, 2.95],
+  opts: RetailBayOpts & {front?: string | null; obstacles?: {p: P2; q: P2; y0: number; y1: number}[]} = {}): CutRetailBay {
+  const w = t1 - t0, t = (t0 + t1) / 2, asked = opts.depth ?? RETAIL_BAY_DEPTH_M, lining = opts.lining ?? 'voidLining';
+  const a = at(F, t0, 0, 0), c = at(F, t1, 0, 0), A: P2 = [a[0], a[2]], B: P2 = [c[0], c[2]], n: P2 = [F.f.n[0], F.f.n[1]];
+  const depth = opts.obstacles?.length ? clampBayDepth(A, B, n, y[0], y[1], asked, opts.obstacles) : asked;
+  opening(b, F, t, y[0], w, y[1] - y[0], {depth, cols: 1, edge: 0, back: lining, reveal: lining, sill: false});
+  const bay: CutRetailBay = {
+    front: opts.front ?? null, s: [t0, t1], a: A, b: B, n, y0: y[0], y1: y[1], depthM: +depth.toFixed(3), askedDepthM: asked, wallCol: F.c,
+    ...(opts.paint ? {paint: opts.paint} : {}), ...(opts.storeys ? {storeys: opts.storeys} : {}),
+    ...(opts.canopySoffitM !== undefined ? {canopySoffitM: opts.canopySoffitM} : {}),
+  };
+  RETAIL_BAYS.push(bay);
+  return bay;
+}
+/** Plan segments (x, z) a bay's void must not cross: the shell's walls, with their height span, and voids already cut. */
+type Obstacle = {p: P2; q: P2; y0: number; y1: number;
+  /** The bay whose void this is: the other parts of the same bay (split by a wall piece's end) are not obstacles to it. */
+  owner?: RetailBayOpts};
+let BAY_OBSTACLES: Obstacle[] = [];
+let BAY_FRONT: string | null = null;
+/** Distance along the ray from `o` in direction `d` to segment pq (Infinity when it misses). */
+export function rayToSegment(o: P2, d: P2, p: P2, q: P2): number {
+  const e: P2 = [q[0] - p[0], q[1] - p[1]], den = d[0] * e[1] - d[1] * e[0];
+  if (Math.abs(den) < 1e-9) return Infinity;
+  const w: P2 = [p[0] - o[0], p[1] - o[1]], t = (w[0] * e[1] - w[1] * e[0]) / den, u = (w[0] * d[1] - w[1] * d[0]) / den;
+  return t > 0 && u >= -1e-6 && u <= 1 + 1e-6 ? t : Infinity;
+}
+/**
+ * The void's depth behind a wall piece from `a` to `b` (outward normal `n`) between y0 and y1: `asked`, or less where a ray
+ * cast inward from along the bay meets an obstacle (a wall of the shell, another void) first, 30 cm short of it; never
+ * under 0.3 m. Obstacles within 15 cm of the wall plane (the wall itself, party walls at its ends) are ignored.
+ */
+export function clampBayDepth(a: P2, b: P2, n: P2, y0: number, y1: number, asked: number, obstacles: Obstacle[]): number {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.max(2, Math.ceil(L / 0.5)), d: P2 = [-n[0], -n[1]];
+  let hit = Infinity;
+  for (let i = 0; i <= k; i++) {
+    const f = 0.04 + 0.92 * i / k, o: P2 = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+    for (const ob of obstacles) {
+      if (ob.y1 <= y0 + 0.05 || ob.y0 >= y1 - 0.05) continue;
+      const t = rayToSegment(o, d, ob.p, ob.q);
+      if (t > 0.15 && t < hit) hit = t;
+    }
+  }
+  return Math.max(0.3, Math.min(asked, hit - 0.3));
+}
+/** Shell walls as plan segments with their height span (the bay depth clamp's obstacles). */
+function wallObstacles(surfaces: Surface[]): Obstacle[] {
+  const out: Obstacle[] = [];
+  for (const s of surfaces) {
+    if (s.type !== 'WallSurface') continue;
+    const r = s.rings[0];
+    if (r.length < 3) continue;
+    // the two plan points furthest apart: the wall's foot line
+    let best = -1, p = r[0], q = r[1];
+    for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) {
+      const dd = (r[i][0] - r[j][0]) ** 2 + (r[i][2] - r[j][2]) ** 2;
+      if (dd > best) { best = dd; p = r[i]; q = r[j]; }
+    }
+    if (best < 1e-4) continue;
+    const ys = r.map(v => v[1]);
+    out.push({p: [p[0], p[2]], q: [q[0], q[2]], y0: Math.min(...ys), y1: Math.max(...ys)});
+  }
+  return out;
+}
 export const door = (s: number, w: number, back: Col, h = 2.4): Win => ({s, w, y: [0.05, h], o: {depth: 0.25, back, frame: 'frame'}});
 
 export type BlockOpts = {
@@ -270,6 +397,8 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
   // the first opening listed wins where two would touch
   if (span.some(G => G.holes.some(h => h.t0 < t + w / 2 + 0.05 && t - w / 2 - 0.05 < h.t1 && h.y0 < win.y[1] + 0.05 && win.y[0] - 0.05 < h.y1))) return false;
   const o: OpenOpts = {depth: 0.18, frame: 'frame', sill: false, ...defaults, ...win.o};
+  if (win.bay) registerBay(F, t, win, o);
+  if (process.env.RETAIL_BAY_SURVEY && win.y[0] < 1.6 && win.y[1] - win.y[0] >= 1.5) surveyLog(F, t, win, o);
   opening(b, F, t, win.y[0], w, win.y[1] - win.y[0], o);
   // the faces above take the same hole (holedWall clips it to each face; no reveal where it runs on into the next face)
   for (const G of span.slice(1)) G.holes.push({...F.holes[F.holes.length - 1]});
@@ -280,6 +409,29 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
   }
   if (win.shutters) drawShutters(b, F, t, w, win.y, win.shutters);
   return true;
+}
+/** `RETAIL_BAY_SURVEY=1`: one JSON line per ground-floor opening cut (front tag, s, width, y, native ends and normal, whether
+ *  it is a bay), read by scripts/retail-bays/survey.ts to tell which pand each shop window lies on. Off: nothing. */
+function surveyLog(F: Face, t: number, win: Win, o: OpenOpts) {
+  const a = at(F, t - win.w / 2, 0, 0), c = at(F, t + win.w / 2, 0, 0);
+  console.log('RETAIL_BAY_SURVEY ' + JSON.stringify({front: BAY_FRONT, s: +win.s.toFixed(3), w: +win.w.toFixed(3), y: win.y, a: [a[0], a[2]], b: [c[0], c[2]],
+    n: [F.f.n[0], F.f.n[1]], bay: !!win.bay, glass: o.glass ?? null, cols: o.cols ?? null}));
+}
+/** Clamps an open retail bay's depth inside the shell (`o.depth` is set to the clamped depth) and records the cut. */
+function registerBay(F: Face, t: number, win: Win, o: OpenOpts) {
+  const bay = win.bay!, w = win.w, asked = o.depth ?? RETAIL_BAY_DEPTH_M;
+  const a = at(F, t - w / 2, 0, 0), c = at(F, t + w / 2, 0, 0), A: P2 = [a[0], a[2]], B: P2 = [c[0], c[2]], n: P2 = [F.f.n[0], F.f.n[1]];
+  const depth = clampBayDepth(A, B, n, win.y[0], win.y[1], asked, BAY_OBSTACLES.filter(ob => ob.owner !== bay));
+  o.depth = depth;
+  // the void's sides and back are obstacles to the bays cut after it (a corner shop's two fronts)
+  const back = (p: P2): P2 => [p[0] - n[0] * depth, p[1] - n[1] * depth];
+  for (const [p, q] of [[A, back(A)], [back(A), back(B)], [B, back(B)]] as [P2, P2][]) BAY_OBSTACLES.push({p, q, y0: win.y[0], y1: win.y[1], owner: bay});
+  RETAIL_BAYS.push({
+    front: BAY_FRONT, s: [win.s - w / 2, win.s + w / 2], a: A, b: B, n, y0: win.y[0], y1: win.y[1],
+    depthM: +depth.toFixed(3), askedDepthM: asked, wallCol: F.c,
+    ...(bay.paint ? {paint: bay.paint} : {}), ...(bay.storeys ? {storeys: bay.storeys} : {}),
+    ...(bay.canopySoffitM !== undefined ? {canopySoffitM: bay.canopySoffitM} : {}),
+  });
 }
 /**
  * The two arcs of a pointed arch `w` wide springing at y = `spring` with its apex at `apex`, centred on t = 0, each centred on
@@ -482,6 +634,7 @@ export const isEntrance = (win: Pick<Win, 'y'>) => win.y[0] <= 1.8 && win.y[1] -
 /** Front segments that got an entrance in this build (HAND_BLOCK_DOORLESS_LOG audit, lane model-fixes-20261212). */
 const ENTERED = new Set<Seg>();
 function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: BlockOpts) {
+  BAY_FRONT = F.tag;
   for (const seg of F.segs) {
     const p0 = Math.max(0, seg.s[0] - s0), p1 = Math.min(w.len, seg.s[1] - s0);
     if (p1 - p0 < 0.05) continue;
@@ -533,7 +686,9 @@ function gridWall(b: BuildingTools, w: WallInfo, o: BlockOpts, runCols?: RunCols
 /** A wall in a `Zone` style: its bands, then each row's openings spaced evenly (the wall's own length over the pitch). */
 function zonedWall(b: BuildingTools, w: WallInfo, z: Zone, o: BlockOpts, runCols?: RunCols) {
   const faceAt = bandFaces(w, 0, w.len, z.bands);
-  for (const x of z.wins ?? []) cut(b, faceAt, x.s, {...x, s: 0}, o.gridDefaults ?? {});
+  BAY_FRONT = null;
+  // a zoned wall's bay keeps its own s (along the wall piece) for the sidecar record; the cut itself is at t = x.s as before
+  for (const x of z.wins ?? []) cut(b, faceAt, x.s, {...x, s: x.bay ? x.s : 0}, o.gridDefaults ?? {});
   for (const r of z.rows) {
     if (runCols) {
       // run grid: the row's pitch is the bay along the whole plane run
@@ -600,6 +755,7 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
     return {...s, rings: [notchShellRing(up, stepped, frontOf(fronts, stepped))]};
   });
   const src: Src = {...o.src, surfaces};
+  BAY_OBSTACLES = wallObstacles(o.src.surfaces);
   const infos = raw.map(w => (w?.stepTop !== undefined ? {...w, yt: w.stepTop, rect: true, stepped: true} : w));
   const rebuilt = new Set(infos.filter((w): w is WallInfo => !!w && w.rect && w.len > 0.3).map(w => w.i));
   const drawnInShell = (i: number) => rebuilt.has(i) && infos[i]?.stepped !== true;

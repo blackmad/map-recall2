@@ -40,19 +40,8 @@
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#1e3a2c",
-       "fascia": true,
-       "fasciaColour": "#1e3a2c",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#1e3a2c"
-       },
-       "sign": {
-        "text": "CAFE QUELLE",
-        "textColour": "#e8ece4",
-        "mount": "awning"
-       }
+      "retailSlot": {
+       "paint": "#1e3a2c"
       }
      }
     ],
@@ -110,14 +99,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#222420",
-       "fascia": true,
-       "fasciaColour": "#222420",
-       "sign": {
-        "text": "BETSU BARA",
-        "textColour": "#f0ece2"
-       }
+      "retailSlot": {
+       "paint": "#222420"
       }
      }
     ],
@@ -175,14 +158,8 @@
       },
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#d8d2c6",
-       "fascia": true,
-       "fasciaColour": "#3b2c22",
-       "sign": {
-        "text": "DA DAMIANO",
-        "textColour": "#f2efe8"
-       }
+      "retailSlot": {
+       "paint": "#d8d2c6"
       }
      }
     ],
@@ -236,19 +213,8 @@
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#181818",
-       "fascia": true,
-       "fasciaColour": "#181818",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#181818"
-       },
-       "sign": {
-        "text": "STACH",
-        "textColour": "#f4f2ec",
-        "mount": "awning"
-       }
+      "retailSlot": {
+       "paint": "#181818"
       }
      }
     ],

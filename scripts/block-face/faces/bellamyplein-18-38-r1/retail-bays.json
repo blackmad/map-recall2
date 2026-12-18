@@ -1,0 +1,21 @@
+{
+ "schema": "retail-bays-sidecar-v1",
+ "model": "chunk-face-bellamyplein-18-38-r1",
+ "bays": [
+  {
+   "pandId": "0363100012164492",
+   "a": [
+    4.8670705,
+    52.3681446
+   ],
+   "b": [
+    4.867049,
+    52.3681776
+   ],
+   "y0": 0,
+   "y1": 4.04,
+   "depthM": 4,
+   "paint": "#26261a"
+  }
+ ]
+}

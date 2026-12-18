@@ -28849,6 +28849,25 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   };
   var stoneCellHex = (hex) => CELL_STONE[hex.toLowerCase()] ?? hex;
 
+  // src/canalRecall/look/doorRecess.ts
+  var DOOR_RECESS_DEFAULT = true;
+  var DOOR_REVEAL_PX = 8;
+  function doorRecessOn(search) {
+    try {
+      const g = globalThis;
+      const q2 = search ?? g.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("doorRecess");
+        if (v !== null && v !== "") return v !== "0" && v !== "false" && v !== "off";
+      }
+      if (search === void 0 && typeof g.__canalRecallDoorRecess === "boolean") return g.__canalRecallDoorRecess;
+      const e = search === void 0 ? g.process?.env?.DOOR_RECESS : void 0;
+      return e === void 0 || e === "" ? DOOR_RECESS_DEFAULT : e !== "0";
+    } catch {
+      return DOOR_RECESS_DEFAULT;
+    }
+  }
+
   // src/canalRecall/bayTextures.ts
   var BAY_PX = 520;
   var STOREY_PX = 310;
@@ -28856,6 +28875,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var SHOP_KINDS = ["groundShop", "shopCafe", "shopWindow", "shopBar", "shopDeli", "shopFlorist", "shopBike"];
   var isSmoothCell = (v) => v.wallMaterial === "smooth" || v.archetype === "modern" && v.wallMaterial !== "brick";
   var WINDOW_RECESS2 = windowRecessOn();
+  var DOOR_RECESS = doorRecessOn();
   var WALL_SURFACE = wallSurfaceOn();
   var WALL_SURFACE_K = WALL_SURFACE ? wallSurfaceStrength() : 1;
   var STONE_CELLS = stoneAccentsOn();
@@ -29065,6 +29085,43 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       ctx.fillStyle = sg;
       ctx.fillRect(sx + 1, sy + sh, sw - 2, drop);
     });
+  }
+  function doorReveal(p, fx, fy, fw, x, y, w, bottom, band = DOOR_REVEAL_PX) {
+    const { ctx } = p;
+    p.shade(() => {
+      ctx.fillStyle = "rgba(20,14,10,0.58)";
+      ctx.fillRect(fx - band, fy - band, fw + 2 * band, band);
+      ctx.fillStyle = "rgba(20,14,10,0.48)";
+      ctx.fillRect(fx - band, fy, band, bottom - fy);
+      ctx.fillStyle = "rgba(20,14,10,0.30)";
+      ctx.fillRect(fx + fw, fy, 3, bottom - fy);
+      doorLeafShade(p, x, y, w, bottom);
+    });
+  }
+  function doorLeafShade(p, x, y, w, bottom) {
+    const { ctx } = p, headH = Math.max(14, (bottom - y) * 0.12);
+    p.shade(() => {
+      const hg = ctx.createLinearGradient(0, y, 0, y + headH);
+      hg.addColorStop(0, "rgba(0,0,0,0.46)");
+      hg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = hg;
+      ctx.fillRect(x, y, w, headH);
+      const lg = ctx.createLinearGradient(x, 0, x + 10, 0);
+      lg.addColorStop(0, "rgba(0,0,0,0.26)");
+      lg.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = lg;
+      ctx.fillRect(x, y, 10, bottom - y);
+    });
+  }
+  function doorThreshold(p, x, w, bottom) {
+    const { ctx } = p;
+    p.shade(() => {
+      ctx.fillStyle = "rgba(20,14,10,0.34)";
+      ctx.fillRect(x, bottom - 7.5, w, 1.5);
+      ctx.fillStyle = "rgba(120,110,96,0.30)";
+      ctx.fillRect(x, bottom - 6, w, 6);
+    });
+    sillShade(p, x, bottom - 6, w, 6, 9, 0.5);
   }
   function windowAt(p, x, y, w, h, v, door) {
     const { ctx } = p;
@@ -29303,6 +29360,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       p.fill("ink", "#b3aea0");
       ctx.fillRect(g.x + g.width - 17, y + g.height * 0.6, 4, 13);
     }
+    if (DOOR_RECESS) {
+      doorReveal(p, g.x - 5, y - 5, g.width + 10, g.x, y, g.width, y + g.height);
+      doorThreshold(p, g.x - 5, g.width + 10, y + g.height);
+    }
   }
   function portiekPair(p, x, y, w, h) {
     const { ctx } = p, white = "#e9e7e0", fw = 9, th = Math.round(h * 0.2);
@@ -29327,6 +29388,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     p.fill("ink", "#b3aea0");
     ctx.fillRect(x + lw - 14, y + th + (h - th) * 0.55, 4, 13);
     ctx.fillRect(x + lw + fw + 10, y + th + (h - th) * 0.55, 4, 13);
+    if (DOOR_RECESS) {
+      doorReveal(p, x - fw, y - fw, w + 2 * fw, x, y, w, y + h);
+      doorThreshold(p, x - fw, w + 2 * fw, y + h);
+    }
   }
   function doorAt(p, x, groundY, v) {
     const { ctx } = p, w = 118, h = 226, top = groundY - h;
@@ -29367,6 +29432,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     p.fill("ink", "#bdb8ab");
     p.rr(x - 26, groundY - 16, w + 52, 16, 1);
     ctx.fill();
+    if (DOOR_RECESS) {
+      doorReveal(p, x, top, w, x, top, w, groundY - 16);
+      sillShade(p, x - 26, groundY - 16, w + 52, 16, 10, 0.5);
+    }
     void v;
   }
   function paintedGround(p, w, h) {
@@ -29880,6 +29949,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           ctx.fillRect(d.x + 13, y + d.height * 0.56, d.width - 26, d.height * 0.3);
           p.fill("ink", "#686a60");
           ctx.fillRect(d.x + d.width - 18, y + d.height * 0.58, 3, 18);
+          if (DOOR_RECESS) {
+            doorLeafShade(p, d.x + 5, y + d.height * 0.48, d.width - 10, y + d.height - 5);
+            doorThreshold(p, d.x - 4, d.width + 8, h - d.bottom);
+          }
         }
       } else if (v.facadeAssembly === "stacked-open-balcony" && !isShop) {
         const g = bayWindowGeometry(v, 70, 240, p.look);

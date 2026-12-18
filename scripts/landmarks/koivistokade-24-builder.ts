@@ -1,15 +1,30 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './koivistokade-24-footprints.json';
-import {openTopPrism, upwardRoofPlane} from './house-geometry';
+import {upwardRoofPlane} from './house-geometry';
+import {Acc, blockLetters, inside, type C} from './tier-kit';
+import {bar, cutWall, faceOf, frameOfFace, quad, type Face, type Op} from './block-massing-kit';
+import type {PlanPoint} from '../../src/canalRecall/landmarks/roofTiers';
 
 /**
- * Koivistokade 24-34 (OSCAR Offices / VUE Cinema Houthavens — 2024/2025 terraced timber & concrete office complex).
+ * Koivistokade 24-34 (OSCAR Offices / VUE Cinema Houthavens — 2024/2025 terraced office complex).
  * Native east/south metres from BAG pand 0363100012254404 (koivistokade-24-footprints.json).
+ *
+ * Facade pass 2026-12-17 (lane halls), from the 2025 panoramas w04-344 .. w08-303:
+ *  - every wall is a cut wall (block-massing-kit) in dark rust-brown: shopfront bays with a transom on the ground floor,
+ *    tall French windows with a transom between brown piers on the three upper floors (w07-344, w08-303);
+ *  - pale-concrete balcony decks wrap the building at 4.15, 7.80 and 11.45 m with a rail and balusters on the upper two
+ *    (w06-255, w08-303), drawn edge by edge so the decks can stop where the photos show none;
+ *  - the OSCAR OFFICES corner pavilion (edge 11, w05-344) is a grey-framed curtain wall over a glazed ground floor, with
+ *    no decks across its upper floors, and OSCAR OFFICES in letters on the deck fascia beside it (w05-344, w07-344);
+ *  - the VUE cinema entrance (edge 67, w04-344): a two-storey recessed glass lobby behind two concrete columns under a
+ *    concrete canopy, the cinema's pale ribbed wall above it, the glass lift shaft beside it, and the cinema volume on the
+ *    roof clad in vertical ribs.
  */
 export function buildKoivistokade24(_w: number, _d: number, b: BuildingTools) {
   const {add, box} = b;
   const ring = source.facadeRing as [number, number][];
+  const acc = new Acc(b);
 
   function makeShape(pts: [number, number][]) {
     return new T.Shape(pts.map(p => new T.Vector2(p[0], p[1])));
@@ -51,68 +66,143 @@ export function buildKoivistokade24(_w: number, _d: number, b: BuildingTools) {
     return out;
   }
 
-  // ---- 1. 4-Storey Warm Timber-Clad Core on Exact 72-Vertex BAG Ring (0..15.80 m) ----
-  const baseShape = makeShape(ring);
-  add(openTopPrism(baseShape, 0, 15.80), 'ochre');
-  add(upwardRoofPlane(baseShape, 15.80), 'concrete');
+  /** Outward face of ring edge i (a point just off its middle lies outside the ring). */
+  const faces: Face[] = ring.map((a, i) => {
+    const c = ring[(i + 1) % ring.length], f = faceOf(a as PlanPoint, c as PlanPoint);
+    const m: PlanPoint = [(a[0] + c[0]) / 2 + f.n[0] * 0.05, (a[1] + c[1]) / 2 + f.n[1] * 0.05];
+    return inside(m, ring as PlanPoint[]) ? faceOf(c as PlanPoint, a as PlanPoint) : f;
+  });
+  const tOf = (f: Face, p: [number, number]) => (p[0] - f.b[0]) * f.u[0] + (p[1] - f.b[1]) * f.u[1];
+  /** Openings between t0 and t1, one per bay of about `bay` m with `pier` m of wall between them. */
+  const bays = (t0: number, t1: number, y0: number, y1: number, bay: number, pier: number, depth: number, rev: C): Op[] => {
+    if (t1 - t0 < pier + 0.6) return [];
+    const n = Math.max(1, Math.round((t1 - t0) / bay)), w = (t1 - t0) / n, out: Op[] = [];
+    for (let k = 0; k < n; k++) out.push({t0: t0 + k * w + pier / 2, t1: t0 + (k + 1) * w - pier / 2, y0, y1, depth, back: 'glass', rev});
+    return out;
+  };
+  /** A closed box on a face: t0..t1, y0..y1, o0..o1 (o outward). */
+  const block = (c: C, f: Face, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number) => {
+    bar(acc, c, f, t0, t1, y0, y1, o0, o1);
+    quad(acc, c, f.P(t1, y0, o0), f.P(t0, y0, o0), f.P(t0, y1, o0), f.P(t1, y1, o0));
+  };
 
-  // ---- 2. Four Projecting Pale-Concrete Cantilevered Balcony Decks Wrapping All 72 Vertices ----
-  const deckShape = makeShape(offsetRing(ring, 0.85));
-  for (const yDeck of [4.15, 7.80, 11.45]) {
-    add(closedPrism(deckShape, yDeck, yDeck + 0.44), 'stone');
-  }
-  // Overhanging pale-concrete roof canopy sitting cleanly on 15.80 (15.80..16.32 -> 52 cm clear!)
-  add(closedPrism(makeShape(offsetRing(ring, 1.10)), 15.80, 16.32), 'stone');
+  const PAVILION = 11, CINEMA = 67, LETTERS = 12;
+  const DECKS = [4.15, 7.80, 11.45], DECK_T = 0.44, REACH = 0.85;
+  const UPPER: [number, number][] = [[4.59, 7.80], [8.24, 11.45], [11.89, 15.80]];
 
-  // ---- 3. Full-Height Warm Timber-Framed Office Glazing & Terrace Balustrades ----
+  // ---- 1. Walls with their openings ----
   for (let i = 0; i < ring.length; i++) {
-    const a = ring[i], c = ring[(i + 1) % ring.length];
-    const dx = c[0] - a[0], dz = c[1] - a[1], len = Math.hypot(dx, dz);
-    if (len < 2.5) continue;
-
-    const ux = dx / len, uz = dz / len;
-    const nx = -uz, nz = ux;
-    const ang = Math.atan2(nx, nz);
-    const pt = (u: number, out = 0): [number, number] => [a[0] + ux * u + nx * out, a[1] + uz * u + nz * out];
-
-    const margin = len >= 8.0 ? 0.65 : 0.20;
-    const span = len - 2 * margin;
-    // e67 (16.42 m, 344.8 deg) and e11 (14.08 m, 344.2 deg) use 3 uniform bays matching koivistokade-24-elevations.json
-    const bays = i === 67 || i === 11 ? 3 : len >= 6.0 ? Math.max(2, Math.round(span / 4.6)) : 1;
-    const bayW = span / bays;
-
-    // Ground floor (0.10..3.95 m) + 3 uniform 2.90 m upper terraced office floors (4.72, 8.37, 12.02 m)
-    const floors: [number, number][] = [[0.10, 3.95], [4.72, 7.62], [8.37, 11.27], [12.02, 14.92]];
-    for (let fl = 0; fl < floors.length; fl++) {
-      const [y0, y1] = floors[fl];
-      for (let k = 0; k < bays; k++) {
-        const u = margin + (k + 0.5) * bayW;
-        const [gx, gz] = pt(u, 0.0);
-        const paneW = i === 11 || i === 13 || i === 67 ? Math.min(3.55, bayW - 0.52) : Math.max(0.8, bayW - 0.52);
-        box(gx, y0, gz, paneW, y1 - y0, 0.20, 'glass', ang);
-      }
-      // Warm timber vertical mullions clear of glazing (+0.20)
-      if (len >= 5.0) {
-        for (let m = 0; m <= bays; m++) {
-          const u = margin + m * bayW;
-          const [mx, mz] = pt(u, 0.22);
-          box(mx, y0, mz, 0.14, y1 - y0, 0.12, 'ochre', ang);
-        }
-      }
-      // Continuous balustrade seated directly on the concrete balcony deck (0 detached!)
-      if (fl > 0 && len >= 5.0) {
-        const [rx, rz] = pt(len / 2, 0.78);
-        box(rx, y0 - 0.14, rz, len - 0.30, 0.96, 0.08, 'slate', ang);
-      }
+    const f = faces[i], L = f.L;
+    if (L < 0.05) continue;
+    const ops: Op[] = [];
+    const m = L >= 8 ? 0.6 : 0.25;
+    if (i === PAVILION) {
+      // ground floor: glass with two pairs of doors; above the first deck a curtain wall of 1.75 m panes on grey frames
+      ops.push(...bays(m, L - m, 0.15, 3.95, 1.75, 0.14, 0.2, 'frame'));
+      for (const [y0, y1] of [[4.70, 7.95], [8.05, 11.65], [11.75, 15.60]]) ops.push(...bays(m, L - m, y0, y1, 1.75, 0.12, 0.15, 'frame'));
+      cutWall(acc, f, 0, 15.80, 'slate', ops);
+      for (const o of ops) if (o.y0 < 4) bar(acc, 'dark', f, o.t0, o.t1, 3.0, 3.08, -0.2, -0.12);
+      continue;
+    }
+    if (i === CINEMA) {
+      // VUE entrance (w04-344): two-storey recessed glass lobby from 3.2 m off the corner to the far end, behind concrete columns
+      const t67 = tOf(f, ring[67]), near = t67 < L / 2;
+      const l0 = near ? 3.2 : 0.8, l1 = near ? L - 0.8 : L - 3.2;
+      ops.push({t0: l0, t1: l1, y0: 0.3, y1: 7.6, depth: 2.4, back: 'glass', rev: 'concrete'});
+      cutWall(acc, f, 0, 15.80, 'stone', ops);
+      // above the lobby the cinema's own wall: pale, clad in vertical ribs (w04-344), no office windows
+      const nr = Math.round((l1 - l0) / 0.9);
+      for (let k = 0; k <= nr; k++) { const t = l0 + (l1 - l0) * k / nr; block('stone', f, Math.max(0.05, t - 0.06), Math.min(L - 0.05, t + 0.06), 8.5, 15.6, 0, 0.12); }
+      // lobby mullions and a transom at the first-floor line, inside the recess
+      const n = Math.round((l1 - l0) / 1.6);
+      for (let k = 1; k < n; k++) { const t = l0 + (l1 - l0) * k / n; bar(acc, 'dark', f, t - 0.05, t + 0.05, 0.3, 7.6, -2.4, -2.3, {top: false, bottom: false}); }
+      bar(acc, 'dark', f, l0, l1, 4.0, 4.1, -2.4, -2.3);
+      for (const t of [l0 + (l1 - l0) * 0.3, l0 + (l1 - l0) * 0.75]) block('concrete', f, t - 0.3, t + 0.3, 0.0, 7.6, -1.6, -1.0);
+      // the glass lift shaft standing proud beside the lobby (w04-344, w06-255)
+      const ts = near ? 1.6 : L - 1.6;
+      block('glass', f, ts - 1.2, ts + 1.2, 0, 18.45, 0.3, 2.5);
+      for (let y = 0; y <= 18.6; y += 3.1) block('frame', f, ts - 1.3, ts + 1.3, Math.min(y, 18.45), Math.min(y, 18.45) + 0.15, 0.2, 2.6);
+      for (const dt of [-1.3, 1.15]) block('frame', f, ts + dt, ts + dt + 0.15, 0, 18.6, 2.5, 2.72);
+      continue;
+    }
+    // ground floor shopfronts (w07-344, w08-303)
+    const g = bays(m, L - m, 0.15, 3.95, 3.4, 0.45, 0.35, 'brick');
+    ops.push(...g);
+    // upper floors: tall French windows between brown piers (7 bays on the 34 m WSW front, koivistokade-24-elevations.json)
+    const up: Op[] = [];
+    for (const [y0] of UPPER) up.push(...bays(m, L - m, y0 + 0.12, y0 + 2.95, i === 0 ? 4.6 : 2.3, 0.5, 0.25, 'brick'));
+    ops.push(...up);
+    cutWall(acc, f, 0, 15.80, 'brick', ops);
+    for (const o of g) bar(acc, 'dark', f, o.t0, o.t1, 3.0, 3.08, -0.35, -0.27);
+    for (const o of up) {
+      bar(acc, 'dark', f, o.t0, o.t1, o.y0 + 2.2, o.y0 + 2.28, -0.25, -0.17);
+      if (o.t1 - o.t0 > 2.4) { const tm = (o.t0 + o.t1) / 2; bar(acc, 'dark', f, tm - 0.05, tm + 0.05, o.y0, o.y1, -0.25, -0.17, {top: false, bottom: false}); }
     }
   }
+  add(upwardRoofPlane(makeShape(ring), 15.80), 'concrete');
 
-  // ---- 4. Sculptural Glass Elevator Shaft & Rooftop Cinema Volume ----
+  // ---- 2. Balcony decks, edge by edge, with rails and balusters on the upper two ----
+  const deckRing = offsetRing(ring, REACH);
+  const P3 = (p: [number, number], y: number) => [p[0], y, p[1]];
+  /** A quad wound so its normal points along `want`. */
+  const oquad = (q: number[][], want: number[]) => {
+    const e1 = [q[1][0] - q[0][0], q[1][1] - q[0][1], q[1][2] - q[0][2]], e2 = [q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]];
+    const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    if (n[0] * want[0] + n[1] * want[1] + n[2] * want[2] >= 0) { acc.tri('stone', q[0], q[1], q[2]); acc.tri('stone', q[0], q[2], q[3]); }
+    else { acc.tri('stone', q[0], q[2], q[1]); acc.tri('stone', q[0], q[3], q[2]); }
+  };
+  for (const [k, y0] of DECKS.entries()) {
+    const y1 = y0 + DECK_T;
+    const skip = (i: number) => (i === PAVILION && k > 0) || (i === CINEMA && k !== 1);
+    for (let i = 0; i < ring.length; i++) {
+      if (skip(i)) continue;
+      const j = (i + 1) % ring.length, a = ring[i], c = ring[j], A = deckRing[i], Cc = deckRing[j];
+      const f = faces[i], out = [f.n[0], 0, f.n[1]];
+      oquad([P3(a, y1), P3(c, y1), P3(Cc, y1), P3(A, y1)], [0, 1, 0]);
+      oquad([P3(a, y0), P3(c, y0), P3(Cc, y0), P3(A, y0)], [0, -1, 0]);
+      oquad([P3(A, y0), P3(Cc, y0), P3(Cc, y1), P3(A, y1)], out);
+      oquad([P3(a, y0), P3(c, y0), P3(c, y1), P3(a, y1)], [-out[0], 0, -out[2]]);
+      // end caps where the next or previous edge has no deck at this level
+      const prev = (i - 1 + ring.length) % ring.length;
+      if (skip(j)) oquad([P3(c, y0), P3(Cc, y0), P3(Cc, y1), P3(c, y1)], [f.u[0] * Math.sign(tOf(f, c) - tOf(f, a)), 0, f.u[1] * Math.sign(tOf(f, c) - tOf(f, a))]);
+      if (skip(prev)) oquad([P3(a, y0), P3(A, y0), P3(A, y1), P3(a, y1)], [f.u[0] * Math.sign(tOf(f, a) - tOf(f, c)), 0, f.u[1] * Math.sign(tOf(f, a) - tOf(f, c))]);
+      if (k === 0 || f.L < 0.6 || i === CINEMA) continue;
+      // rail and balusters at the deck edge (metal, dark)
+      const ta = Math.min(tOf(f, a), tOf(f, c)), tb = Math.max(tOf(f, a), tOf(f, c));
+      const o0 = REACH - 0.12, o1 = REACH - 0.06;
+      block('bronze', f, ta + 0.05, tb - 0.05, y1 + 0.95, y1 + 1.0, o0, o1);
+      const nb = Math.max(1, Math.round((tb - ta) / 1.5));
+      for (let q = 0; q <= nb; q++) { const t = Math.min(tb - 0.1, Math.max(ta + 0.05, ta + (tb - ta) * q / nb - 0.025)); block('bronze', f, t, t + 0.05, y1, y1 + 0.95, o0, o1); }
+    }
+  }
+  // Overhanging pale-concrete roof canopy (15.80..16.32)
+  add(closedPrism(makeShape(offsetRing(ring, 1.10)), 15.80, 16.32), 'stone');
+
+  // ---- 3. OSCAR OFFICES on the first deck's fascia beside the pavilion (w05-344, w07-344) ----
+  {
+    const f = faces[LETTERS];
+    const fr = frameOfFace(f);
+    blockLetters(acc, fr, 'OSCAR OFFICES', f.L / 2, 4.20, REACH + 0.06, 0.08, 0.045, 'slate');
+  }
+
+  // ---- 4. Rooftop cinema volume clad in vertical ribs (w04-344) ----
   {
     const a = ring[0], c = ring[1];
     const dx = c[0] - a[0], dz = c[1] - a[1], len = Math.hypot(dx, dz);
     const ang = Math.atan2(-dz / len, dx / len);
-    // Low cinema auditorium roof monitor over the central hall
     box(11.0, 16.32, 18.0, 26.0, 2.60, 22.0, 'concrete', ang);
+    // its four faces as faces of a local rectangle, ribs every 1.2 m
+    const ux = Math.cos(ang), uz = -Math.sin(ang), nx = Math.sin(ang), nz = Math.cos(ang);
+    const pt = (u: number, v: number): PlanPoint => [11.0 + ux * u + nx * v, 18.0 + uz * u + nz * v];
+    const corners: PlanPoint[] = [pt(-13, -11), pt(13, -11), pt(13, 11), pt(-13, 11)];
+    for (let k = 0; k < 4; k++) {
+      const p = corners[k], q = corners[(k + 1) % 4];
+      let f = faceOf(p, q);
+      const mid: PlanPoint = [(p[0] + q[0]) / 2 + f.n[0], (p[1] + q[1]) / 2 + f.n[1]];
+      if (Math.hypot(mid[0] - 11.0, mid[1] - 18.0) < Math.hypot((p[0] + q[0]) / 2 - 11.0, (p[1] + q[1]) / 2 - 18.0)) f = faceOf(q, p);
+      const n = Math.round(f.L / 1.2);
+      for (let r = 1; r < n; r++) { const t = f.L * r / n; block('stone', f, t - 0.08, t + 0.08, 16.42, 18.82, 0, 0.14); }
+    }
   }
+  acc.flush();
 }

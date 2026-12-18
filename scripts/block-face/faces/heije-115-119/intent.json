@@ -45,11 +45,8 @@
       "dormerBody": "timber",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e4868",
-       "fascia": true,
-       "fasciaColour": "#e8e6de",
-       "sign": {"text": "NEW CLEAN BROTHERS", "textColour": "#20242a"}
+      "retailSlot": {
+       "paint": "#2e4868"
       }
      },
      {
@@ -69,10 +66,8 @@
       "balconies": {"storeys": [2], "bays": [0], "style": "guard"},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e6e2d8",
-       "fascia": true,
-       "fasciaColour": "#e6e2d8"
+      "retailSlot": {
+       "paint": "#e6e2d8"
       }
      }
     ],
@@ -131,13 +126,10 @@
       "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e6e0d2",
-       "fascia": true,
-       "fasciaColour": "#e6e0d2",
+      "retailSlot": {
+       "paint": "#e6e0d2",
        "residentialDoor": {"side": "right", "colour": "#242420"},
-       "shopShare": 0.76,
-       "sign": {"text": "BBROOD", "textColour": "#3a2e22"}
+       "shopShare": 0.76
       }
      }
     ],
@@ -199,11 +191,8 @@
       "tower": {"bays": {"from": 1, "to": 2}, "rise": 1.3, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#a5d4b2",
-       "fascia": true,
-       "fasciaColour": "#a5d4b2",
-       "sign": {"text": "JAN PIETER IJSJE", "textColour": "#263c2e"}
+      "retailSlot": {
+       "paint": "#a5d4b2"
       }
      }
     ],
@@ -262,11 +251,8 @@
       "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#e2ddd0",
-       "fascia": true,
-       "fasciaColour": "#262420",
-       "sign": {"text": "ROZ", "textColour": "#e8e2d0"}
+      "retailSlot": {
+       "paint": "#e2ddd0"
       }
      }
     ],
@@ -310,11 +296,8 @@
     "fronts": [
      {
       "doorBay": 0,
-      "shopfront": {
-       "colour": "#e6e2d8",
-       "fascia": true,
-       "fasciaColour": "#e6e2d8",
-       "sign": {"text": "TRAKTEREN", "textColour": "#242420"}
+      "retailSlot": {
+       "paint": "#e6e2d8"
       }
      }
     ],
@@ -364,12 +347,8 @@
       "tower": {"bays": {"from": 0, "to": 1}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e3628",
-       "fascia": true,
-       "fasciaColour": "#7fa86a",
-       "awning": {"style": "fabric-straight", "colour": "#7fa86a"},
-       "sign": {"text": "FOLLOWING LUCY", "textColour": "#f2efe8", "mount": "awning"}
+      "retailSlot": {
+       "paint": "#2e3628"
       }
      }
     ],
@@ -413,12 +392,8 @@
      {
       "doorBay": 0,
       "tower": {"bays": {"from": 1, "to": 2}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
-      "shopfront": {
-       "colour": "#2e3628",
-       "fascia": true,
-       "fasciaColour": "#7fa86a",
-       "awning": {"style": "fabric-straight", "colour": "#7fa86a"},
-       "sign": null
+      "retailSlot": {
+       "paint": "#2e3628"
       }
      }
     ],
@@ -470,13 +445,10 @@
       "bandStoreys": [1, 2, 3],
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#4e3422",
-       "fascia": true,
-       "fasciaColour": "#3a281a",
+      "retailSlot": {
+       "paint": "#4e3422",
        "residentialDoor": {"side": "left", "colour": "#3a281a"},
-       "shopShare": 0.72,
-       "sign": {"text": "GEBROUWEN DOOR VROUWEN", "textColour": "#e6dfc8"}
+       "shopShare": 0.72
       }
      }
     ],

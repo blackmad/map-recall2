@@ -16,6 +16,7 @@ import { GLASS_STOPS } from './look/windowSdf.js';
 import { paintSurface, wallSurfaceOn, wallSurfaceStrength, type CellPart } from './look/wallSurface.js';
 import { stoneAccentsOn, stoneCellHex } from './look/stoneAccents.js';
 import { windowRecessOn } from './look/windowRecess.js';
+import { doorRecessOn, DOOR_REVEAL_PX } from './look/doorRecess.js';
 
 export const PX_PER_M = 100;
 export const BAY_PX = 520;
@@ -83,6 +84,8 @@ export const isSmoothCell = (v: Pick<BayVariant, 'archetype' | 'wallMaterial'>):
 /** Lane E (`?wallSurface=1`, look/wallSurface.ts): a smooth cell paints a plaster or render surface. Read once, as the cells are. */
 /** Window recess, sills and plinth contact (look/windowRecess.ts). Read once, as the cells are. */
 const WINDOW_RECESS = windowRecessOn();
+/** Door reveal round the generic front doors (look/doorRecess.ts). Read once, as the cells are. */
+const DOOR_RECESS = doorRecessOn();
 const WALL_SURFACE = wallSurfaceOn(), WALL_SURFACE_K = WALL_SURFACE ? wallSurfaceStrength() : 1;
 /** `?stoneAccents=1` (look/stoneAccents.ts CELL_STONE): the cells' warm stone and stucco inks in the measured neutral family. Read once. */
 const STONE_CELLS = stoneAccentsOn();
@@ -245,6 +248,39 @@ function sillShade(p: Painter, sx: number, sy: number, sw: number, sh: number, d
   });
 }
 
+/**
+ * Door reveal (look/doorRecess.ts), all in the colour pass: the head soffit and the far (left) jamb as shaded wall in a
+ * band `band` px wide outside the frame at fx..fx+fw, fy..bottom; a thin near-jamb line; the head's shadow down the top
+ * ~12 % of the opening at x..x+w, y..bottom, and the far jamb's shadow along its left edge.
+ */
+function doorReveal(p: Painter, fx: number, fy: number, fw: number, x: number, y: number, w: number, bottom: number, band = DOOR_REVEAL_PX): void {
+  const { ctx } = p;
+  p.shade(() => {
+    ctx.fillStyle = 'rgba(20,14,10,0.58)'; ctx.fillRect(fx - band, fy - band, fw + 2 * band, band);
+    ctx.fillStyle = 'rgba(20,14,10,0.48)'; ctx.fillRect(fx - band, fy, band, bottom - fy);
+    ctx.fillStyle = 'rgba(20,14,10,0.30)'; ctx.fillRect(fx + fw, fy, 3, bottom - fy);
+    doorLeafShade(p, x, y, w, bottom);
+  });
+}
+/** Door reveal: the head's shadow over the top of the opening and the far jamb's along its left edge (colour pass). */
+function doorLeafShade(p: Painter, x: number, y: number, w: number, bottom: number): void {
+  const { ctx } = p, headH = Math.max(14, (bottom - y) * 0.12);
+  p.shade(() => {
+    const hg = ctx.createLinearGradient(0, y, 0, y + headH);
+    hg.addColorStop(0, 'rgba(0,0,0,0.46)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = hg; ctx.fillRect(x, y, w, headH);
+    const lg = ctx.createLinearGradient(x, 0, x + 10, 0);
+    lg.addColorStop(0, 'rgba(0,0,0,0.26)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = lg; ctx.fillRect(x, y, 10, bottom - y);
+  });
+}
+/** Door reveal: the threshold at the foot of the opening x..x+w: the leaf's shadow line, a stone step face with a lit top edge, and its drop shadow. */
+function doorThreshold(p: Painter, x: number, w: number, bottom: number): void {
+  const { ctx } = p;
+  p.shade(() => { ctx.fillStyle = 'rgba(20,14,10,0.34)'; ctx.fillRect(x, bottom - 7.5, w, 1.5); ctx.fillStyle = 'rgba(120,110,96,0.30)'; ctx.fillRect(x, bottom - 6, w, 6); });
+  sillShade(p, x, bottom - 6, w, 6, 9, 0.5);
+}
+
 function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: BayVariant, door?: readonly [number, number]): void {
   const { ctx } = p;
   const shape = v.shape, headRise = Math.min(w * .10, h * .07);
@@ -400,6 +436,8 @@ function quietDoorAt(p: Painter, v: BayVariant, groundY: number): void {
     p.shade(() => { ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 2; ctx.strokeRect(g.x + 12, y + 66, g.width - 24, g.height - 82); });
     p.fill('ink', '#b3aea0'); ctx.fillRect(g.x + g.width - 17, y + g.height * .6, 4, 13);
   }
+  // Door reveal (look/doorRecess.ts): the frame sits back in a shaded opening on a lit threshold.
+  if (DOOR_RECESS) { doorReveal(p, g.x - 5, y - 5, g.width + 10, g.x, y, g.width, y + g.height); doorThreshold(p, g.x - 5, g.width + 10, y + g.height); }
 }
 
 /**
@@ -419,6 +457,8 @@ function portiekPair(p: Painter, x: number, y: number, w: number, h: number): vo
   }
   p.fill('ink', white); ctx.fillRect(x + lw, y + th, fw, h - th);
   p.fill('ink', '#b3aea0'); ctx.fillRect(x + lw - 14, y + th + (h - th) * 0.55, 4, 13); ctx.fillRect(x + lw + fw + 10, y + th + (h - th) * 0.55, 4, 13);
+  // Door reveal (look/doorRecess.ts): the portiek's frame sits back in a shaded opening on a lit threshold.
+  if (DOOR_RECESS) { doorReveal(p, x - fw, y - fw, w + 2 * fw, x, y, w, y + h); doorThreshold(p, x - fw, w + 2 * fw, y + h); }
 }
 
 function doorAt(p: Painter, x: number, groundY: number, v: BayVariant): void {
@@ -434,6 +474,9 @@ function doorAt(p: Painter, x: number, groundY: number, v: BayVariant): void {
   p.shade(() => { ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 4; p.rr(x + 16, top + 86, w - 32, 56, 6); ctx.stroke(); p.rr(x + 16, top + 152, w - 32, 56, 6); ctx.stroke();
     ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(x + w - 22, top + h * 0.55, 7, 0, Math.PI * 2); ctx.fill(); });
   p.fill('ink', '#bdb8ab'); p.rr(x - 26, groundY - 16, w + 52, 16, 1); ctx.fill();
+  // Door reveal (look/doorRecess.ts): inside the stone case the leaf sits back: the soffit and far jamb in shade, the
+  // head's shadow on the fanlight, a thin near-jamb line; the step's lit edge and its shadow on the plinth.
+  if (DOOR_RECESS) { doorReveal(p, x, top, w, x, top, w, groundY - 16); sillShade(p, x - 26, groundY - 16, w + 52, 16, 10, 0.5); }
   void v;
 }
 
@@ -786,7 +829,9 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
       // shutterDoorClear (shutterDoorClear.ts, notes a32f9c65, edbf13d9): no leaf against the door, and the door unshuttered.
       const dg=door&&shutterDoorClearOn()?bayDoorGeometry(v):null, dspan=dg?[dg.x,dg.x+dg.width] as const:undefined;
       for(const axis of (door?row.axes.slice(0,-1):row.axes))windowAt(p,w*(axis-row.width/2),h*(1-row.head),w*row.width,h*(row.head-row.sill),v,dspan);
-      if(door){const d=bayDoorGeometry(v),y=h-d.bottom-d.height;windowAt(p,d.x,y,d.width,d.height,dspan?{...v,shutters:false}:v);p.fill('ink','#30342f');ctx.fillRect(d.x+5,y+d.height*.48,d.width-10,d.height*.52-5);p.fill('ink','#1d2421');ctx.fillRect(d.x+13,y+d.height*.56,d.width-26,d.height*.30);p.fill('ink','#686a60');ctx.fillRect(d.x+d.width-18,y+d.height*.58,3,18);}
+      if(door){const d=bayDoorGeometry(v),y=h-d.bottom-d.height;windowAt(p,d.x,y,d.width,d.height,dspan?{...v,shutters:false}:v);p.fill('ink','#30342f');ctx.fillRect(d.x+5,y+d.height*.48,d.width-10,d.height*.52-5);p.fill('ink','#1d2421');ctx.fillRect(d.x+13,y+d.height*.56,d.width-26,d.height*.30);p.fill('ink','#686a60');ctx.fillRect(d.x+d.width-18,y+d.height*.58,3,18);
+        // Door reveal (look/doorRecess.ts): windowAt drew the opening's reveal; the far jamb's shadow over the lower panel and the threshold.
+        if(DOOR_RECESS){doorLeafShade(p,d.x+5,y+d.height*.48,d.width-10,y+d.height-5);doorThreshold(p,d.x-4,d.width+8,h-d.bottom);}}
     } else if (v.facadeAssembly==='stacked-open-balcony'&&!isShop){
       const g=bayWindowGeometry(v,70,240,p.look);
       for(const axis of (v.kind==='groundDoor'?[.17,.83]:[.17,.5,.83])){const ww=w*(axis===.5?.28:.145);windowAt(p,w*axis-ww/2,g.y,ww,g.height,{...v,sash:axis===.5?'paired-transom':'transom'});}

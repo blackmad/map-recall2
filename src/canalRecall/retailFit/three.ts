@@ -5,7 +5,8 @@
 // signage into the shared `ApertureBatch` (<= 2 draw calls city-wide).
 import { retailFitOn } from './flag.js';
 import { hasRetailFit, retailFitMesh, storedOpenings } from './overlay.js';
-import { buildApertureGeometry, type ApertureItem } from './apertureFit.js';
+import { buildApertureGeometry, tenantRuns, type ApertureItem } from './apertureFit.js';
+import { chainFrontKey, chainFrontStyle } from '../retailChainFront.js';
 import type { ApertureBatch } from './apertureBatch.js';
 import type { ShopAperture } from './types.js';
 import { retailLogoLayer } from '../retailLogos.js';
@@ -152,7 +153,7 @@ export function matchLiveTenants(
   }
   if (!unitTenants.length && !pointTenants.length) return [];
 
-  // Assign each opening to its matching unit span (within 6.5 m) or pand shop (exact pand index or nearest within 8 m).
+  // Assign each opening to its matching unit span (within 6.5 m, same pand when known) or its own pand's shop.
   const assignments: Array<{ op: ShopAperture; tenant: TenantMatch }> = [];
   for (const op of eligibleOps) {
     let hit: TenantMatch | undefined;
@@ -164,14 +165,9 @@ export function matchLiveTenants(
         if (d < bestD) { bestD = d; hit = u; }
       }
     }
+    // Landmark safeguard (plan 2026-12-17): exact tenant or nothing. The opening's own pand's shop, never the nearest
+    // shop within 8 m of some other pand; an opening with no pand of its own shows the model's glass as built.
     if (!hit && op.pand !== undefined) hit = byPandIdx.get(op.pand);
-    if (!hit && pointTenants.length) {
-      let bestD = 8.0;
-      for (const s of pointTenants) {
-        const d = Math.hypot(s.mid[0] - op.base[0], s.mid[1] - op.base[2]);
-        if (d < bestD) { bestD = d; hit = s; }
-      }
-    }
     if (hit) assignments.push({ op, tenant: hit });
   }
   if (!assignments.length) return [];
@@ -187,8 +183,14 @@ export function matchLiveTenants(
     if (!prev || score < prev.score) primaryForTenant.set(tenant.key, { op, score });
   }
 
-  return assignments.map(({ op, tenant }) => {
+  const runs = tenantRuns(assignments, a => a.tenant.key);
+  return assignments.map((a) => {
+    const { op, tenant } = a;
     const chain = tenant.chainKey ? RETAIL_CHAINS[tenant.chainKey] : undefined;
+    const run = runs.get(a);
+    // The chain's own front (retailChainFront.ts, `?chainFronts=0` off): its board colour and height in the top of the pane.
+    const front = chainFrontStyle(chainFrontKey({ template: tenant.template, ...(tenant.chainKey ? { brand: tenant.chainKey } : {}) }));
+    const chainBand = front && front.fascia.mount !== 'letters' ? { hex: front.fascia.bandHex ?? chain?.fascia ?? TEMPLATE_LOOKS[tenant.template as RetailTemplate]?.fascia ?? front.frame.hex, heightM: front.fascia.heightM } : undefined;
     const look = TEMPLATE_LOOKS[tenant.template as RetailTemplate];
     const isPrimary = primaryForTenant.get(tenant.key)?.op === op;
     const signName = tenant.word ?? (look?.word && look.word !== 'name' ? look.word : undefined);
@@ -197,7 +199,9 @@ export function matchLiveTenants(
     return {
       op,
       template: tenant.template,
-      ...(isPrimary && signName ? { sign: { name: signName, ink, bg, isPrimary: true } } : {}),
+      ...(isPrimary && signName ? { sign: { name: signName, ink, bg: chainBand?.hex ?? bg, isPrimary: true } } : {}),
+      ...(run ? { run } : {}),
+      ...(chainBand ? { chainBand } : {}),
     };
   });
 }

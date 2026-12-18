@@ -1,18 +1,27 @@
 {
   "id": "spinoza-lyceum",
-  "countedBy": "counted from rectified panorama w02-336 (TMX7316010203-001966_pano_0000_000477, 2021-01-18) using ribbon convention",
+  "countedBy": "counted from rectified panorama w02-336 (TMX7316010203-001966_pano_0000_000477, 2021-01-18), 50 px/m; ribbon convention (glazing between two white columns is one opening)",
   "facades": [
     {
-      "name": "Spinoza Lyceum canal front (NNW)",
+      "name": "Spinoza Lyceum canal front (NW)",
       "bearing": 336,
       "photo": "artifacts/landmark-briefs/spinoza-lyceum/w02-336.jpg",
-      "alongM": [2.0, 36.2],
-      "heightM": [3.0, 10.5],
-      "rows": [12, 12],
-      "columns": 12,
-      "symmetric": true,
+      "heightM": [
+        3.0,
+        10.5
+      ],
+      "rows": [
+        10,
+        10
+      ],
+      "columns": 10,
+      "symmetric": false,
       "gables": 0,
-      "note": "Twelve regular two-storey glazed bays divided by crisp white vertical pilasters and a mid-storey horizontal floor band along the 36.3 m canal front."
+      "note": "Ten bays between eleven slim white columns (pitch about 3.5 m; a 1.6 m brick pier at the north-east end, the last column 0.5 m from the south-west end), two storeys of ribbon glazing over a brick spandrel; the ground floor behind the fence is not counted. alongM stops at the canal front's south-west corner: the west wing's north end (w05-342) faces nearly the same way.",
+      "alongM": [
+        0.0,
+        37.6
+      ]
     }
   ]
 }

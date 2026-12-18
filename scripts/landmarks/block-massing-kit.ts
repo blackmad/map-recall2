@@ -3,6 +3,7 @@ import {Acc, ccw, inside, roof, type C} from './tier-kit';
 import type {Frame} from './nearbar-kit';
 import {edgeNormal, type PlanPoint} from '../../src/canalRecall/landmarks/roofTiers';
 import {holedWall, type HoledOpening} from '../../src/canalRecall/landmarks/holedWall';
+import pc, {type Polygon} from 'polygon-clipping';
 
 /**
  * Block massing with cut openings (lane big-zuid-west-20261206: Rechtbank Amsterdam, NoMA House, Leonardo Hotel Rembrandtpark).
@@ -119,7 +120,9 @@ export function blockFaces(bl: Block): {face: Face; hole: boolean; index: number
   return out;
 }
 
-export type FaceDesign = {wall: C; ops: Op[]; /** Draw extra parts (bands, fins, transoms) on this face after the wall; `kept` are the openings left after culling. */ extra?: (acc: Acc, f: Face, kept: Op[]) => void};
+export type FaceDesign = {wall: C; ops: Op[]; /** Draw extra parts (bands, fins, transoms) on this face after the wall; `kept` are the openings left after culling. */ extra?: (acc: Acc, f: Face, kept: Op[]) => void;
+  /** Draw nothing on this face (a sliver wall a few cm from a taller block's face in the same plane, which would z-fight it). */
+  skip?: boolean};
 /**
  * Walls, openings (culled where another block covers them) and roofs of abutting blocks. `design` is asked once per face;
  * returning null draws a plain wall in `fallback`. Returns the number of openings culled.
@@ -131,6 +134,7 @@ export function buildBlocks(b: BuildingTools, acc: Acc, blocks: Block[], design:
     for (const {face, hole} of blockFaces(bl)) {
       if (faceBuried(blocks, bl, face)) continue;
       const d = design(bl, face, hole);
+      if (d?.skip) continue;
       // an opening whose foot dips into a lower neighbour is lifted clear of that neighbour's top (kept if 1 m of it is left)
       const ops = (d?.ops ?? []).map(o => {
         if (!coveredBy(blocks, bl, face, o)) return o;
@@ -146,4 +150,167 @@ export function buildBlocks(b: BuildingTools, acc: Acc, blocks: Block[], design:
     if (bl.roof !== false) roof(b, [[ccw(bl.ring), ...(bl.holes ?? []).map(h => ccw(h))]], bl.top, bl.roof ?? roofColour);
   }
   return culled;
+}
+
+// ---- ring tidying for 3DBAG roof-part rings (lane lowpoly-libs-b, OBA Bijlmerplein / Waterlandplein, 2026-12-17) ----
+// 3DBAG LoD2.2 roof parts carry 20 cm jogs, 1 m steps and faces a degree or two apart; drawn as walls they stand as blank
+// 30 m slivers and as clusters the audits cannot place. These turn such a ring into the faces a facade can be designed on.
+
+/** Drop consecutive vertices closer than `tol` (and a closing duplicate). Accepts [x, z] or longer tuples (first two used). */
+export function cleanRing(raw: number[][], tol = 0.35): PlanPoint[] {
+  const r: PlanPoint[] = [];
+  for (const p of raw) { const q = r[r.length - 1]; if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) >= tol) r.push([p[0], p[1]]); }
+  while (r.length > 2 && Math.hypot(r[0][0] - r.at(-1)![0], r[0][1] - r.at(-1)![1]) < tol) r.pop();
+  return r;
+}
+/** Douglas-Peucker on a closed ring, split at its two farthest-apart vertices (both kept). */
+export function simplifyRing(r: PlanPoint[], tol: number): PlanPoint[] {
+  if (r.length < 4) return r;
+  const dp = (pts: PlanPoint[]): PlanPoint[] => {
+    if (pts.length < 3) return pts;
+    const [a, c] = [pts[0], pts.at(-1)!], L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1e-9;
+    let best = -1, bi = 0;
+    for (let i = 1; i < pts.length - 1; i++) { const d = Math.abs((c[0] - a[0]) * (a[1] - pts[i][1]) - (a[0] - pts[i][0]) * (c[1] - a[1])) / L; if (d > best) { best = d; bi = i; } }
+    return best > tol ? [...dp(pts.slice(0, bi + 1)).slice(0, -1), ...dp(pts.slice(bi))] : [a, c];
+  };
+  let i0 = 0, i1 = 0, far = -1;
+  for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) { const d = Math.hypot(r[i][0] - r[j][0], r[i][1] - r[j][1]); if (d > far) { far = d; i0 = i; i1 = j; } }
+  const A = dp(r.slice(i0, i1 + 1)), B = dp([...r.slice(i1), ...r.slice(0, i0 + 1)]);
+  return [...A.slice(0, -1), ...B.slice(0, -1)];
+}
+/** Drop vertices where the ring turns less than `minTurnDeg`: two faces 3 degrees apart read as one wall plane to the audits. */
+export function straightenRing(r: PlanPoint[], minTurnDeg = 5): PlanPoint[] {
+  const q = [...r];
+  for (let i = 0; i < q.length && q.length > 4;) {
+    const a = q[(i + q.length - 1) % q.length], p = q[i], c = q[(i + 1) % q.length];
+    const turn = Math.abs(Math.atan2((p[0] - a[0]) * (c[1] - p[1]) - (p[1] - a[1]) * (c[0] - p[0]), (p[0] - a[0]) * (c[0] - p[0]) + (p[1] - a[1]) * (c[1] - p[1])));
+    if (turn < minTurnDeg * Math.PI / 180) q.splice(i, 1); else i++;
+  }
+  return q;
+}
+/** Collapse edges shorter than `min` to their midpoints (never below four vertices), then `straightenRing`. */
+export function mergeShortEdges(r: PlanPoint[], min: number): PlanPoint[] {
+  const q = r.map(p => [p[0], p[1]] as PlanPoint);
+  for (;;) {
+    let bi = -1, bl = min;
+    for (let i = 0; i < q.length; i++) { const a = q[i], c = q[(i + 1) % q.length], l = Math.hypot(c[0] - a[0], c[1] - a[1]); if (l < bl) { bl = l; bi = i; } }
+    if (bi < 0 || q.length <= 4) return straightenRing(q);
+    const a = q[bi], c = q[(bi + 1) % q.length];
+    q[bi] = [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2];
+    q.splice((bi + 1) % q.length, 1);
+  }
+}
+/** A free-standing bar (a mullion, rail or panel inside a reveal): `bar` closed at its back too, so it leaves no open loop. */
+export function solidBar(acc: Acc, c: C, f: Face, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number) {
+  bar(acc, c, f, t0, t1, y0, y1, o0, o1);
+  quad(acc, c, f.P(t1, y0, o0), f.P(t0, y0, o0), f.P(t0, y1, o0), f.P(t1, y1, o0));
+}
+/** A 3DBAG LoD2.2 surface as the footprint files keep it: rings of [x, y, z] in the native frame (y up). */
+export type ShellSurface = {type: string; rings: number[][][]};
+export type RoofLevelOptions = {
+  /** Height span of one level (m): walking the sorted roof heights, a new level starts where a height is more than this above the level's lowest. */
+  span?: number;
+  /** Drop level polygons smaller than this (m2). */
+  minArea?: number;
+  /** Drop ring vertices closer than this to the previous kept one, and vertices within 5 cm of the line through their neighbours (m). */
+  simplify?: number;
+  /**
+   * Snap (m): a vertex of a lower level within this distance of a vertex of a higher level moves onto it, so neighbouring
+   * levels whose 3DBAG outlines run a few cm to dm apart share their edge (no sliver block standing in front of a taller wall).
+   */
+  snap?: number;
+  /**
+   * Shave (m): cut off thin spikes of an outer ring, lobes whose mouth is narrower than this and whose mean width is under
+   * half of it (3DBAG sometimes leaves a wedge a few dm wide along a lower neighbour's wall: its face would carry windows
+   * whose backs run into the neighbour). Default 0: off.
+   */
+  shave?: number;
+};
+/** Cut thin outward lobes off a ring (see RoofLevelOptions.shave). Each lobe spans 2..4 edges between two close vertices. */
+export function shaveSpikes(r: PlanPoint[], w: number): PlanPoint[] {
+  if (!(w > 0)) return r;
+  let ring = r.slice();
+  const sign = Math.sign(ringArea(ring));
+  for (let changed = true; changed && ring.length > 3;) {
+    changed = false;
+    const n = ring.length;
+    search: for (let s = 2; s <= Math.min(4, n - 3); s++) for (let i = 0; i < n; i++) {
+      const j = (i + s) % n, a = ring[i], b = ring[j];
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) >= w) continue;
+      const lobe: PlanPoint[] = [];
+      for (let k = 0; k <= s; k++) lobe.push(ring[(i + k) % n]);
+      const la = ringArea(lobe);
+      if (Math.sign(la) !== sign) continue;
+      let per = 0;
+      for (let k = 0; k < lobe.length; k++) { const p = lobe[k], q = lobe[(k + 1) % lobe.length]; per += Math.hypot(q[0] - p[0], q[1] - p[1]); }
+      if (2 * Math.abs(la) / per >= w / 2) continue;
+      ring = ring.filter((_, k) => !(((k - i + n) % n) > 0 && ((k - i + n) % n) < s));
+      changed = true;
+      break search;
+    }
+  }
+  return ring;
+}
+const ringArea = (r: PlanPoint[]) => { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; };
+function simplifyLevelRing(r: PlanPoint[], tol: number): PlanPoint[] {
+  let out = r.filter((p, i) => i === 0 || Math.hypot(p[0] - r[i - 1][0], p[1] - r[i - 1][1]) >= tol);
+  if (out.length > 3 && Math.hypot(out[0][0] - out.at(-1)![0], out[0][1] - out.at(-1)![1]) < tol) out.pop();
+  for (let changed = true; changed && out.length > 3;) {
+    changed = false;
+    for (let i = 0; i < out.length && out.length > 3; i++) {
+      const a = out[(i + out.length - 1) % out.length], p = out[i], c = out[(i + 1) % out.length];
+      const L = Math.hypot(c[0] - a[0], c[1] - a[1]);
+      const dev = L < 1e-9 ? 0 : Math.abs((c[0] - a[0]) * (p[1] - a[1]) - (c[1] - a[1]) * (p[0] - a[0])) / L;
+      if (dev < 0.05 || Math.hypot(p[0] - a[0], p[1] - a[1]) < tol) { out.splice(i, 1); changed = true; i--; }
+    }
+  }
+  return out;
+}
+/**
+ * Flat-topped blocks standing on the ground, one per roof level of a 3DBAG LoD2.2 shell (lane lowpoly-modern-20261217:
+ * the Antoni van Leeuwenhoek campus, about thirty roof plateaus from 5 to 40 m over a 178-vertex plan with courtyards).
+ *
+ * Why: a campus of many heights drawn as one podium plus hand-placed towers either buries real walls or invents ones that are
+ * not there. 3DBAG's roof surfaces partition the plan exactly, so their outlines are the blocks: each surface's height is the
+ * mean of its outer ring, heights are clustered (sorted, a new level where one is more than `span` above the level's lowest, so a
+ * continuous run of heights cannot chain into one level), and every level's
+ * surfaces are unioned (polygon-clipping) into polygons, courtyards kept as holes. Neighbouring levels share edges exactly,
+ * so buildBlocks finds the lower block's wall buried and draws the higher block's wall with its openings culled where the
+ * lower block covers them. Ids are `L<level index>-<polygon index>`, level 0 the lowest.
+ */
+export function roofLevelBlocks(surfaces: ShellSurface[], o: RoofLevelOptions = {}): Block[] {
+  const span = o.span ?? 1.0, minArea = o.minArea ?? 4, tol = o.simplify ?? 0.05;
+  const roofs = surfaces.filter(s => s.type === 'RoofSurface' && s.rings[0]?.length >= 3).map(s => {
+    const outer = s.rings[0];
+    const plan: PlanPoint[][] = s.rings.map(r => r.map(p => [p[0], p[2]] as PlanPoint));
+    return {h: outer.reduce((t, p) => t + p[1], 0) / outer.length, plan, area: Math.abs(ringArea(plan[0]))};
+  }).filter(r => r.area > 1e-3).sort((a, b) => a.h - b.h);
+  const levels: (typeof roofs)[] = [];
+  for (const r of roofs) { const cur = levels.at(-1); if (cur && r.h - cur[0].h <= span) cur.push(r); else levels.push([r]); }
+  const out: Block[] = [], snap = o.snap ?? 0, shave = o.shave ?? 0, masters: PlanPoint[] = [];
+  const snapRing = (r: PlanPoint[]) => snap > 0 ? r.map(p => {
+    let best: PlanPoint | null = null, bd = snap;
+    for (const m of masters) { const d = Math.hypot(m[0] - p[0], m[1] - p[1]); if (d < bd) { bd = d; best = m; } }
+    return best ? [best[0], best[1]] as PlanPoint : p;
+  }) : r;
+  const perLevel: Block[][] = [];
+  // highest level first, so lower levels snap onto the walls of higher ones
+  for (let li = levels.length - 1; li >= 0; li--) {
+    const lv = levels[li], mine: Block[] = [];
+    const top = Math.round(lv.reduce((t, r) => t + r.h * r.area, 0) / lv.reduce((t, r) => t + r.area, 0) * 20) / 20;
+    const polys = lv.map(r => r.plan.map(ring => [...ring, ring[0]].map(p => [p[0], p[1]] as [number, number])));
+    const merged = pc.union(polys[0] as Polygon, ...(polys.slice(1) as Polygon[]));
+    let k = 0;
+    for (const poly of merged) {
+      const rings = poly.map(r => simplifyLevelRing(snapRing(r.slice(0, -1).map(p => [p[0], p[1]] as PlanPoint)), tol)).filter(r => r.length >= 3);
+      if (shave > 0 && rings.length) rings[0] = shaveSpikes(rings[0], shave);
+      if (!rings.length || Math.abs(ringArea(rings[0])) < minArea) continue;
+      const holes = rings.slice(1).filter(h => Math.abs(ringArea(h)) >= minArea);
+      mine.push({id: `L${li}-${k++}`, ring: rings[0], base: 0, top, ...(holes.length ? {holes} : {})});
+    }
+    for (const bl of mine) for (const r of [bl.ring, ...(bl.holes ?? [])]) masters.push(...r);
+    perLevel[li] = mine;
+  }
+  for (const lv of perLevel) if (lv) out.push(...lv);
+  return out;
 }

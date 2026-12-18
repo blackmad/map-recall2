@@ -109,11 +109,8 @@
       "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#2e3028",
-       "fascia": true,
-       "fasciaColour": "#2e3028",
-       "awning": {"style": "fabric-straight", "colour": "#686658"}
+      "retailSlot": {
+       "paint": "#2e3028"
       }
      }
     ],
@@ -213,10 +210,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#262826",
-       "fascia": true,
-       "fasciaColour": "#c6c4bc"
+      "retailSlot": {
+       "paint": "#262826"
       }
      },
      {
@@ -242,11 +237,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#262826",
-       "fascia": true,
-       "fasciaColour": "#c6c4bc",
-       "sign": {"text": "OBJET", "textColour": "#262826"}
+      "retailSlot": {
+       "paint": "#262826"
       }
      }
     ],
@@ -307,11 +299,8 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#467a32",
-       "fascia": true,
-       "fasciaColour": "#467a32",
-       "sign": {"text": "MY SURINAAMSE BROODJES", "textColour": "#f2efe8"}
+      "retailSlot": {
+       "paint": "#467a32"
       }
      },
      {
@@ -332,11 +321,8 @@
       "tower": {"bays": {"from": 1, "to": 2}, "rise": 0.85, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.15},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#68a244",
-       "fascia": true,
-       "fasciaColour": "#68a244",
-       "sign": {"text": "COFFIESHOP", "textColour": "#f2efe8"}
+      "retailSlot": {
+       "paint": "#68a244"
       }
      }
     ],
@@ -394,13 +380,10 @@
       "wallAnchors": {"storeys": [1, 2, 3]},
       "dormers": 0,
       "partyClip": true,
-      "shopfront": {
-       "colour": "#202220",
-       "fascia": true,
-       "fasciaColour": "#202220",
+      "retailSlot": {
+       "paint": "#202220",
        "residentialDoor": {"side": "left", "colour": "#4e3422"},
-       "shopShare": 0.78,
-       "sign": {"text": "MYCORNER", "textColour": "#e8e2d0"}
+       "shopShare": 0.78
       }
      }
     ],

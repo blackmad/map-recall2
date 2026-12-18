@@ -43,12 +43,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "#1d2f8f",
-       "fascia": true,
-       "name": "nNea Pizza",
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#1d2f8f",
        "evidence": "pano 2024-11-29 + OSM node 6841918972"
       },
       "dormerStyle": "pointed"
@@ -138,11 +134,8 @@
         2
        ]
       },
-      "shopfront": {
-       "colour": "#d03a22",
-       "fascia": true,
-       "displayWindows": 1,
-       "stallriser": "none",
+      "retailSlot": {
+       "paint": "#d03a22",
        "bays": [
         1,
         2
@@ -244,12 +237,8 @@
         1
        ]
       },
-      "shopfront": {
-       "colour": "white",
-       "fascia": true,
-       "name": "Hayestan",
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "white",
        "evidence": "pano 2024-11-29 + OSM node 11576134525"
       },
       "tower": {
@@ -342,12 +331,8 @@
         4
        ]
       },
-      "shopfront": {
-       "colour": "#2f3a44",
-       "fascia": false,
-       "name": "Kidtopia",
-       "displayWindows": 2,
-       "stallriser": "low",
+      "retailSlot": {
+       "paint": "#2f3a44",
        "evidence": "pano 2024-11-29 + OSM node 11576188034"
       },
       "dormerStyle": "pointed"

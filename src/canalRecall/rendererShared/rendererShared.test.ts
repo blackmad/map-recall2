@@ -177,8 +177,8 @@ test('light rig is z-up and its shadow camera basis matches the snap basis', () 
   for (let i = 0; i < 3; i++) close(x.getComponent(i), right[i], 1e-9, `right[${i}]`);
 });
 
-test('shadow fill: the rig keeps half the sun in cast shadow', () => {
-  assert.equal(SHADOW_FILL, 0.5);
+test('shadow fill: the rig keeps 15 % of the sun in cast shadow (shadow depth 0.85)', () => {
+  assert.equal(SHADOW_FILL, 0.15);
   assert.equal(DEFAULT_LIGHT_RIG.shadowIntensity, 1 - SHADOW_FILL);
   assert.equal(createLightRig(THREE).sun.shadow.intensity, 1 - SHADOW_FILL);
   assert.equal(createLightRig(THREE, { shadowIntensity: 1 }).sun.shadow.intensity, 1);

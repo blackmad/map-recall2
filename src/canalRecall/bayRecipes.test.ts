@@ -4,7 +4,8 @@ import { test } from 'node:test';
 import { createCanvas } from '@napi-rs/canvas';
 import { BAY_LAYER_COUNT, bayLookFor, bayVariant, BAY_ENTRIES } from './bayLook.js';
 import { bayVariantOpenings, recipeBayOpenings, bayLookOpenings } from './facadeOpenings.js';
-import { archetypeFor, bayTextures, bayWindowGeometry, releaseBayTextures, variantKey, type BayVariant } from './bayTextures.js';
+import { archetypeFor, BAY_PX, bayTextures, bayWindowGeometry, releaseBayTextures, variantKey, type BayVariant } from './bayTextures.js';
+import { DOOR_CLEAR_PX } from './shutterDoorClear.js';
 import type { ArchitecturalRecipe } from './streetAppearance.js';
 
 const recipe = (over: Partial<ArchitecturalRecipe> = {}): ArchitecturalRecipe => ({ family: 'masonry', period: 'c19', confidence: .8, ...over });
@@ -217,6 +218,62 @@ test('window recess (look/windowRecess.ts): a punched window without a lintel ge
     assert.ok(sill < wall - 25, `sill (${sill.toFixed(1)}) against wall (${wall.toFixed(1)})`);
   } finally {
     releaseBayTextures();
+    globalThis.document = previous;
+  }
+});
+
+test('door reveal (look/doorRecess.ts): off leaves every cell pixel as before; on shades only inside each door\'s case', async () => {
+  const { doorRecessOn, DOOR_RECESS_DEFAULT, DOOR_REVEAL_PX } = await import('./look/doorRecess.js');
+  assert.equal(DOOR_RECESS_DEFAULT, true);
+  assert.equal(doorRecessOn('?doorRecess=0'), false);
+  assert.equal(doorRecessOn('?doorRecess=1'), true);
+  type Cells = typeof import('./bayTextures.js');
+  const before = process.env.DOOR_RECESS, previous = globalThis.document;
+  const load = async (flag: string): Promise<Cells> => { process.env.DOOR_RECESS = flag; return import(`./bayTextures.ts?doorRecess=${flag}`) as Promise<Cells>; };
+  globalThis.document = { createElement: () => createCanvas(1, 1) } as unknown as Document;
+  try {
+    const off = await load('0'), on = await load('1');
+    const brick = createCanvas(105, 105); const bc = brick.getContext('2d'); bc.fillStyle = '#9a5a40'; bc.fillRect(0, 0, 105, 105);
+    const base: BayVariant = { archetype: 'c19', kind: 'groundDoor', windows: 2, shape: 'rect', shutters: false, paintedFrames: false };
+    // Each door path, with the span (px across the cell) its case or frame covers.
+    const doors: Array<[string, BayVariant, number, number]> = [
+      ['doorAt', base, BAY_PX * .14 - 26, BAY_PX * .14 + 118 + 26],
+      ['quietDoorAt', { ...base, trimDensity: 'restrained' }, BAY_PX * .14 - 5, BAY_PX * .14 + 98 + 5],
+      ['portiekPair', { ...base, trimDensity: 'restrained', door: 'portiek-pair' }, 30 - 9, 30 + 200 + 9],
+      ['canal ground door', { ...base, archetype: 'canal', shutters: true, groundAssembly: 'tall-commercial' }, 0, 0],
+      ['modern quiet door', { ...base, archetype: 'modern', windows: 1, family: 'punched', wallMaterial: 'smooth', trimDensity: 'restrained' }, BAY_PX * .14 - 5, BAY_PX * .14 + 98 + 5],
+      ['canal door beside shutters', { ...base, archetype: 'canal', shutters: true }, BAY_PX * .14 - 26, BAY_PX * .14 + 118 + 26],
+    ];
+    const pixels = (cells: Cells, v: BayVariant, pass: 'colour' | 'mask') => {
+      const c = cells.bayTextures(v, brick as never, 'photo')[pass] as unknown as { width: number; height: number; getContext(k: '2d'): { getImageData(x: number, y: number, w: number, h: number): { data: Uint8ClampedArray } } };
+      return { w: c.width, data: c.getContext('2d').getImageData(0, 0, c.width, c.height).data };
+    };
+    // On: the mask is the old one, and every changed pixel lies within the door's case or frame plus the reveal.
+    for (const [name, v, x0, x1] of doors) {
+      const geometry = off.bayDoorGeometry(v);
+      const [lo, hi] = v.groundAssembly ? [geometry.x - 4 - 10, geometry.x + geometry.width + 4 + 10] : [x0, x1];
+      assert.deepEqual(pixels(on, v, 'mask').data, pixels(off, v, 'mask').data, `${name}: the tint mask is unchanged`);
+      const a = pixels(off, v, 'colour'), b = pixels(on, v, 'colour');
+      let changed = 0, outside = 0;
+      for (let i = 0; i < a.data.length; i += 4) {
+        if (a.data[i] === b.data[i] && a.data[i + 1] === b.data[i + 1] && a.data[i + 2] === b.data[i + 2] && a.data[i + 3] === b.data[i + 3]) continue;
+        changed++;
+        const x = (i / 4) % a.w;
+        if (x < Math.floor(lo - DOOR_REVEAL_PX) || x >= Math.ceil(hi + DOOR_REVEAL_PX)) outside++;
+      }
+      assert.ok(changed > 500, `${name}: the reveal changes the door cell (${changed} px)`);
+      assert.equal(outside, 0, `${name}: no reveal pixel reaches past the door's case towards a window or shutter`);
+      // The window beside the door (and its shutters) keep clear of the reveal: shutterDoorClear's margin exceeds it.
+      assert.ok(DOOR_REVEAL_PX < DOOR_CLEAR_PX);
+    }
+    // Every bounded variant without a door: on and off paint the same pixels.
+    for (const entry of BAY_ENTRIES.filter(e => !/door/i.test(bayVariant(e).kind))) {
+      const v = bayVariant(entry);
+      if (v.groundAssembly === 'tall-side-entry') continue; // a ground cell with a side door: its door is shaded
+      assert.deepEqual(pixels(on, v, 'colour').data, pixels(off, v, 'colour').data, `${v.kind}: a cell with no door is untouched`);
+    }
+  } finally {
+    if (before === undefined) delete process.env.DOOR_RECESS; else process.env.DOOR_RECESS = before;
     globalThis.document = previous;
   }
 });

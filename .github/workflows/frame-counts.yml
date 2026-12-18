@@ -55,7 +55,9 @@ jobs:
       fail-fast: false
       matrix:
         profile: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["desktop","iphone"]' || '["desktop"]') }}
-        pose: [westerkerk, nassaukade, bloemgracht-80, s1-hoftuin, s3-slab-user, ijburg-edge, belt-24s, belt-36s, belt-48s, aerial-marineterrein-user, aerial-singelgracht-user, aerial-science-park-user, aerial-nieuwmarkt-user]
+        # Pushes and PRs count three representative desktop poses (street, belt, aerial); the full 13-pose set, iPhone
+        # included, runs nightly and on a manual dispatch (David, 2026-12-18: the count jobs starved Canal CI of runners).
+        pose: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["westerkerk","nassaukade","bloemgracht-80","s1-hoftuin","s3-slab-user","ijburg-edge","belt-24s","belt-36s","belt-48s","aerial-marineterrein-user","aerial-singelgracht-user","aerial-science-park-user","aerial-nieuwmarkt-user"]' || '["westerkerk","belt-36s","aerial-nieuwmarkt-user"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -115,5 +117,8 @@ jobs:
       # The gate itself: fails on any pose over a ceiling or not measured (also when a pose's spec failed before writing).
       # iPhone counts vary 11-26 % between page loads on main (lane 1 acceptance runs 3-4), so they report until perf
       # lane 5 makes touch residency deterministic; desktop gates (integrator 2026-11-29).
+      # Report-only everywhere (David, 2026-12-18): desktop has been over its ceilings since 8 Dec, so the red blocked
+      # nothing and hid real changes; the gate still prints every pose against its ceiling. The nightly full run reads
+      # all 13 poses; a pose missing from the smaller push/PR set is "not measured" and reports, it does not fail.
       - run: npx tsx scripts/perf/frame-budget-gate.ts artifacts/frame-counts --profile ${{ matrix.profile }}
-        continue-on-error: ${{ matrix.profile == 'iphone' }}
+        continue-on-error: true

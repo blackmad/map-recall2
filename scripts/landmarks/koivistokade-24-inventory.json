@@ -106,7 +106,7 @@
         {
           "id": "w04-344-canopy-1",
           "kind": "canopy",
-          "description": "recessed cinema entrance canopy and tall glazed elevator tower",
+          "description": "VUE cinema entrance: two-storey recessed glass lobby behind two concrete columns, with the glass lift shaft beside it",
           "where": "w04-344: recessed cinema entrance canopy and tall glazed elevator tower",
           "approxSizeM": [
             14,
@@ -114,7 +114,8 @@
           ],
           "plan": "modelled",
           "seenIn": "w04-344",
-          "crop": "w04-344.jpg"
+          "crop": "w04-344.jpg",
+          "how": "edge 67 cut with a 2.4 m deep lobby opening, dark mullions and transom, two concrete columns; lift shaft as a glass box with frame bands and corner posts"
         },
         {
           "id": "w04-344-window-shape-2",
@@ -128,6 +129,20 @@
           "plan": "modelled",
           "seenIn": "w04-344",
           "crop": "w04-344.jpg"
+        },
+        {
+          "id": "w04-344-other-3",
+          "kind": "other",
+          "description": "cinema volume on the roof clad in vertical ribs",
+          "where": "w04-344: the beige ribbed box right of the entrance",
+          "approxSizeM": [
+            26,
+            2.6
+          ],
+          "plan": "simplified",
+          "seenIn": "w04-344",
+          "crop": "w04-344.jpg",
+          "how": "the existing rooftop box with stone ribs every 1.2 m; its height is not measured from the photo"
         }
       ]
     },
@@ -147,15 +162,16 @@
         {
           "id": "w05-344-window-shape-1",
           "kind": "window-shape",
-          "description": "curved double-height blue-glass OSCAR OFFICES corner pavilion under overhanging concrete roof",
+          "description": "OSCAR OFFICES corner pavilion: grey-framed curtain wall above the first deck, glazed ground floor, no decks across its upper floors",
           "where": "w05-344: curved double-height blue-glass OSCAR OFFICES corner pavilion under overhanging concrete roof",
           "approxSizeM": [
             14,
             15.5
           ],
-          "plan": "modelled",
+          "plan": "simplified",
           "seenIn": "w05-344",
-          "crop": "w05-344.jpg"
+          "crop": "w05-344.jpg",
+          "how": "edge 11 as a slate cut wall with 1.75 m panes; drawn flat, the photo's curved roof edge over it is not drawn"
         }
       ]
     },
@@ -208,6 +224,19 @@
           "approxSizeM": [
             14,
             15.5
+          ],
+          "plan": "modelled",
+          "seenIn": "w07-344",
+          "crop": "w07-344.jpg"
+        },
+        {
+          "id": "w07-344-lettering-2",
+          "kind": "lettering",
+          "description": "OSCAR OFFICES in dark capitals on the first deck's fascia beside the pavilion",
+          "where": "w07-344 / w05-344: fascia of the first-floor deck right of the glass pavilion",
+          "approxSizeM": [
+            3.9,
+            0.32
           ],
           "plan": "modelled",
           "seenIn": "w07-344",
