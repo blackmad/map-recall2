@@ -1,0 +1,32 @@
+ways 52139 plan crossings without a shared node 2819
+  untagged cycle x cycle                           21
+  untagged cycle x foot                            12
+  untagged cycle x road                            24
+  untagged foot x foot                             49
+  untagged foot x road                             24
+  untagged rail x road                             1
+  untagged road x road                             51
+  untagged road x tram                             3
+  untagged tram x tram                             1
+rail-rail | NO tag on either                       1
+rail-rail | both bridge, same layer                2
+rail-rail | order known from tags                  38
+rail-road | NO tag on either                       4
+rail-road | order known from tags                  1299
+road-road | NO tag on either                       181
+road-road | order known from tags                  1294
+untagged crossings involving a road/motorway/rail: 76
+with approach heights 27 approach heights differ >= 2.5 m 0
+
+
+place 08: plan crossings within 120 m: 0
+
+place 14: plan crossings within 120 m: 8
+   motorway Ringweg-West L0 x road Henk Sneevlietweg L1 42m
+   motorway Ringweg-West L0 x road Henk Sneevlietweg L1 84m
+   road Henk Sneevlietweg L1 x road Naaldwijkstraat L0 113m
+   road Henk Sneevlietweg L1 x foot footway L0 107m
+   road Henk Sneevlietweg L1 x foot footway L0 116m
+   road Henk Sneevlietweg L1 x road Naaldwijkstraat L0 94m
+   road Henk Sneevlietweg L1 x foot footway L0 86m
+   road Henk Sneevlietweg L1 x foot footway L0 98m
