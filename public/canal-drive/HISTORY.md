@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Shop bays black on main: stale engine bundle (2026-12-18)
+
+Integrate merge a86aa7228 (PR 422 into integrate2) kept integrate2's `engine.bundle.js`, built before
+`ownWorldView.loadDecorationExtracts` fetched `retail-bays.json`; every later merge carried it, so the own engine never
+loaded the bay table and every open bay drew as a black void (feedback 9990deb9, 0f890833, 691932e6, 215f11ad).
+Rebuilt; `check:bundles-fresh` now also rebuilds and compares the engine bundle; `extracts.test.ts` asserts the
+committed engine bundle names every extract ownWorldView loads. Also: a bay pand with no live tenant returned before its
+bays were stamped (56 of 765) and now draws the vacant front instead of black.
+
 ## No 2D storefronts, round 2: rooms, glare, baked names (2026-12-18)
 
 - David: "get rid of all the 2d storefront looks", "some of these are still flat?" (P.C. Hooftstraat), "gall & gall
