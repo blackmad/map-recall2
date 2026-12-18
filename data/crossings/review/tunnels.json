@@ -1,7 +1,7 @@
 {
  "area": "tunnels",
  "description": "The IJ and Piet Hein tunnel approaches: the BGT tunnel structures (G2 input); the game keeps its inferred cuts and mouths here.",
- "reviewer": "lane G3 (claude-opus-5-5)",
+ "reviewer": "lane G3",
  "on": "2026-11-12",
  "records": [
   {

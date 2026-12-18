@@ -1,7 +1,7 @@
 {
  "area": "viaducts",
  "description": "The viaduct census's dry decks inside the ride ring, in census order (docs/reports/viaduct-census-top100-20261217.json; lane 0-B2, 2026-12-17).",
- "reviewer": "lane 0-B2 (claude-opus-5-5)",
+ "reviewer": "lane 0-B2",
  "on": "2026-12-17",
  "rejected": {},
  "records": [

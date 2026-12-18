@@ -22,12 +22,16 @@
 //
 //   node --import tsx scripts/own-ground/check-viaducts.ts                 # both states, the gate on the registered one
 //   … --records=a10-basisweg,overschiestraat-underpass   --json=out.json   --registered-only
+//   … --drafts=data/crossings/viaducts-auto.json   measure that file's drafts held out of the runtime by check:viaducts
+//       (no review, notes "Out of the runtime: check:viaducts fails"), added to the register as auto records for the
+//       run, and only them: how the records lane's drawfail rows draw today (scripts/crossings/auto.ts re-admits them
+//       from this run's --json)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { GroundStore, fromLocal, toLocal, waterTest } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell, GROUND_LAYERS, type BuiltCell, type GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
-import { CROSSINGS, insideRing, type CrossingRuntime } from '../../src/canalRecall/ownGround/crossings.ts';
+import { CROSSINGS, insideRing, runtimeOf, type CrossingFile, type CrossingRuntime } from '../../src/canalRecall/ownGround/crossings.ts';
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { carriedStretches, ROAD_CARRIES, registeredRoadDecks } from '../../src/canalRecall/ownGround/registeredDecks.ts';
 import { wayDeckHighway } from '../../src/canalRecall/ownGround/wayDecks.ts';
@@ -122,7 +126,7 @@ interface Carried { pts: Vec2[]; rail: boolean; name?: string; what?: string }
 interface Result { id: string; kind: string; at: [number, number]; roadDeck: boolean; measures: ViaductMeasures; edges: EdgeFaults | null; saddleAt: [number, number] | null; failures: string[]; crossings: { what: string; by?: string; at: [number, number]; top: number | null; low: number | null; ground: number; layers: string }[]; ends: { at: [number, number]; stepM: number | null; from: number; to: number; rail: boolean; what?: string }[]; grounded: [number, number, number][] }
 
 async function measureState(registered: boolean, records: readonly CrossingRuntime[]): Promise<Result[]> {
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const } : {}) });
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
   await store.init();
   const S = store.surface, datum = store.relief.sceneDatumNAP;
   // The carried ways by the registered rule (registeredDecks.ts carriedVerdict), in both states: what a deck should carry.
@@ -155,7 +159,7 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
     for (const k of keys) await meshOf(k);
     // The street levels under the decks: each heights.streetsUnder polygon at its own, elsewhere streetUnder (else the
     // lowest of them, as the caps take it: crossings.ts floorCaps).
-    const levels = (r.heights.streetsUnder ?? []).map(s => ({ ring: s.ring.map(p => toLocal(p[0], p[1])) as Vec2[], z: s.nap - datum }));
+    const levels = (r.heights.streetsUnder ?? []).map(s => ({ ring: s.ring.map(p => toLocal(p[0], p[1])) as Vec2[], z: s.nap - datum })).sort((a, b) => a.z - b.z); // lowest first, as crossings.ts floorCaps
     const streetNAP = r.heights.streetUnder ?? (levels.length ? Math.min(...r.heights.streetsUnder!.map(s => s.nap)) : undefined);
     const streetZ = streetNAP !== undefined ? streetNAP - datum : undefined;
     const levelAt = (x: number, y: number): number | undefined => levels.find(l => insideRing(l.ring, x, y))?.z ?? streetZ;
@@ -285,8 +289,23 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
   return out;
 }
 
+/**
+ * --drafts=<file>: the file's records held out of the runtime by a check:viaducts failure, added to the register (the
+ * array every module reads: crossings.ts CROSSINGS) as auto records before any store is made. Returns their ids.
+ */
+function addDrafts(file: string): string[] {
+  const f = JSON.parse(readFileSync(file, 'utf8')) as CrossingFile;
+  const held = f.records.filter(r => !r.reviewed && !r.review && /Out of the runtime: check:viaducts fails/.test(r.evidence?.notes ?? ''));
+  const have = new Set(CROSSINGS.map(r => r.id));
+  const rt = runtimeOf(held.filter(r => !have.has(r.id)).map(r => ({ ...r, review: { by: 'auto' as const, checks: ['draft'], at: 'draft' } }))).records;
+  (CROSSINGS as CrossingRuntime[]).push(...rt);
+  return rt.map(r => r.id);
+}
+
 async function main(): Promise<void> {
-  const only = arg('records')?.split(',');
+  const draftsFile = arg('drafts'), drafts = draftsFile ? addDrafts(draftsFile) : null;
+  if (drafts) console.log(`${drafts.length} drafts from ${draftsFile} added to the register for this run`);
+  const only = arg('records')?.split(',') ?? drafts ?? undefined;
   // Every reviewed record with a dry deck: a deck ring whose centre is not over water (the store's water cells).
   const probe = new GroundStore(read, { parks: false, roads: false, rails: false });
   await probe.init();
