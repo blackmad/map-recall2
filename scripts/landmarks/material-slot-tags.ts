@@ -678,6 +678,15 @@ const GULDEN_NIGELLE: Readonly<Record<string, SlotTag>> = {
 
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
+  // RAI rework (feedback 2a71d5b3 / 089363e3, 2026-12-18): the hall roofs were `greyBrick` and drew the city's brick texture
+  // over 300 m of flat roof (the "speckled brick wing"); they are `slate` now, tagged bitumen. Panoramas around the complex
+  // (2017-2021) show white piers, bands and fins and silver-white cladding, no brick anywhere.
+  'rai-amsterdam': {
+    slate: {slot: 'bitumen', measured: '#76766f', why: 'the flat bitumen roofs of the exhibition halls'},
+    white: {slot: 'stucco', measured: '#e8e8e3', why: 'the white concrete piers, floor bands, fascias, louvres and fins of the hall fronts'},
+    glass: {slot: 'glass', why: 'window glass'},
+  },
+
   // Lane landmark-tone-20261201 (David, 2026-12-01, on the 475/476 frames: "these look a little ... overly white, no?").
   // Rectified Gemeente Amsterdam panoramas (CC BY 4.0) at the BAG front, white-referenced in the same crop; the city look (the
   // default) draws the `measured` colour here, and the same colours are set in the spec's materialOverrides for ?cityLook=0.
