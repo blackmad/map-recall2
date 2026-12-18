@@ -570,7 +570,7 @@
     "notes": "Reader: SPOT agrees: the rail deck over the busway/tram (panorama: under the steel girders) and over Oostertoegang's cycle path and road east of Centraal. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.97, over-land 0.08, road-on-deck 1, street-level 0.51, saddle-after-cap 0.11, clearance 3.88, end-step 0.07, grade-sides 0.09, rail-axis 120.7."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -1031,7 +1031,7 @@
     "notes": "Reader: SPOT agrees: the rail deck over the busway/tram (panorama: under the steel girders) and over Oostertoegang's cycle path and road east of Centraal. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.97, over-land 0.08, road-on-deck 1, street-level 0.69, saddle-after-cap 0.15, clearance 3.67, end-step 0.06, grade-sides 0.13, rail-axis 118.5."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -1458,7 +1458,7 @@
     "notes": "Reader: SPOT agrees: the parallel track deck over the same busway and Oostertoegang (panorama: the deck edge over the bus lane). Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.1, road-on-deck 1, street-level 0.38, saddle-after-cap 0.01, clearance 3.87, end-step 0.05, grade-sides 0.05, rail-axis 120.8."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -1829,7 +1829,7 @@
     "notes": "Reader: SPOT agrees: the parallel track deck over the same busway and Oostertoegang (panorama: the deck edge over the bus lane). Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 1, over-land 0.1, road-on-deck 1, street-level 0.71, saddle-after-cap 0.07, clearance 3.8, end-step 0.04, grade-sides 0, rail-axis 121.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -2680,7 +2680,7 @@
     "notes": "Reader: Rail deck over Oosterdokskade and the footway east of Centraal (panorama: under the deck by the glass office). Kept piece 1 only; piece 2 lies over the Oosterdok water. The end step (3.3 m) is AHN at the deck's water end. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.98, over-land 0.07, road-on-deck 0.9, street-level 0.52, saddle-after-cap 0.14, clearance 3.71, end-step 3.28, grade-sides 0.12, rail-axis 83.1."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "corrected"
    }
@@ -5285,7 +5285,7 @@
     "notes": "Reader: Tram on the De Ruijterkade/Piet Heinkade viaduct over De Ruijterkade and a footway (panorama: under the concrete deck on round columns). Kept piece 1; piece 2 is over the Oosterdok inlet. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.04, road-on-deck 0.8, street-level 1.12, saddle-after-cap 0.03, clearance 3.81, end-step 0.08, grade-sides 1.88, layer-agrees w1492255106 layer=1 at 1.25 beside a 6.06 deck, not rising (1.15 15 m off), rail-axis 99.1."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "corrected"
    }
@@ -10420,7 +10420,7 @@
     "notes": "Reader: Rail viaduct over Beukenweg (panorama: under the concrete deck). The 0.55 m end step is the abutment on AHN. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.95, over-land 0, road-on-deck 1, street-level 0.54, saddle-after-cap 0.15, clearance 3.89, end-step 0.55, grade-sides 0.08, rail-axis 65.1."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -10841,7 +10841,7 @@
     "notes": "Reader: Rail over Czaar Peterstraat and its cycle tunnel (panoramas: the tiled underpasses). End step 0.29, within AHN noise of the limit. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0, road-on-deck 1, street-level 1.17, saddle-after-cap 0.06, clearance 4.72, end-step 0.29, grade-sides 0.03, rail-axis 152.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -12221,7 +12221,7 @@
     "notes": "Reader: SPOT agrees: rail deck over the Czaar Peterstraat cycle tunnel (panorama: the tiled underpass). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 1.19, saddle-after-cap 0.14, clearance 4.53, end-step 0.03, grade-sides 0.17, rail-axis 159.1."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -12706,7 +12706,7 @@
     "notes": "Reader: SPOT agrees: rail viaduct over a cycleway (panorama: under the deck, graffiti on the abutment). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.91, over-land 0, road-on-deck 1, street-level 1.17, saddle-after-cap 0.08, clearance 4.32, end-step 0.04, grade-sides 0.08, rail-axis 170.6."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -12981,7 +12981,7 @@
     "notes": "Reader: SPOT agrees: rail viaduct over Zeeburgerpad between the canal arms (panorama: the graffiti underpass). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.22, saddle-after-cap 0.11, clearance 2.58, end-step 0.17, grade-sides 0.07, rail-axis 20.1."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -13400,7 +13400,7 @@
     "notes": "Reader: Rail viaduct over Eerste Van Swindenstraat (panorama: the long dark underpass). Saddle 0.17, end step 0.39: AHN noise and the abutment. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.93, over-land 0, road-on-deck 1, street-level 0.48, saddle-after-cap 0.19, clearance 3.69, end-step 0.39, grade-sides 0.04, rail-axis 174.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -14390,7 +14390,7 @@
     "notes": "Reader: SPOT agrees: rail viaduct over Linnaeusstraat (panorama: under the deck by the poster wall). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.94, over-land 0, road-on-deck 0.97, street-level 0.25, saddle-after-cap 0.07, clearance 4.22, end-step 0.09, grade-sides 0.01, rail-axis 63.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -15270,7 +15270,7 @@
     "notes": "Reader: Rail viaduct over Wijttenbachstraat by Muiderpoort station (panorama: the colonnaded underpass). End step 1.7 m is the platform edge. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.18, saddle-after-cap 0.13, clearance 3.96, end-step 1.68, grade-sides 0.11, rail-axis 9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -15804,7 +15804,7 @@
     "notes": "Reader: Rail viaduct over Wijttenbachstraat (panorama: under the deck on its columns). The 5.3 m end step is the station canopy on AHN. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.15, saddle-after-cap 0.02, clearance 4, end-step 5.31, grade-sides 0.07, rail-axis 163.3."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -16680,7 +16680,7 @@
     "notes": "Reader: Rail over Wijttenbachstraat, both deck pieces (panoramas: under the steel deck, the tiled walls). End steps 1.1-1.7 m are the platform edges. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0, road-on-deck 0.98, street-level 0.17, saddle-after-cap 0.02, clearance 3.96, end-step 1.72, grade-sides 0.04, rail-axis 158.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -17211,7 +17211,7 @@
     "notes": "Reader: Rail over Wijttenbachstraat, both deck pieces (panoramas: under the steel deck, the tiled walls). End steps 1.1-1.7 m are the platform edges. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.17, saddle-after-cap 0.02, clearance 3.92, end-step 1.09, grade-sides 0.03, rail-axis 156.4."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -17849,13 +17849,9 @@
      "recording_2025-06-20_10-43-25_00877 (2025-06-20, heading 39)",
      "recording_2025-06-20_10-43-25_00882 (2025-06-20, heading 73)"
     ],
-    "notes": "Reader: Rail over a cycle and foot underpass under the embankment, east side (panoramas 00877 and 00882: the passage under the tracks). bgt-deck failed only because the bridge tag runs longer than the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.15, over-land 0.32, road-on-deck 1, street-level 0.78, saddle-after-cap 0, clearance 3.9, end-step 0, grade-sides 0, rail-axis 154.5."
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (check:rail-joins on the default drawing: ballast 2.03 m over the road (integrator 2026-12-18); a covered-passage candidate). Reader: Rail over a cycle and foot underpass under the embankment, east side (panoramas 00877 and 00882: the passage under the tracks). bgt-deck failed only because the bridge tag runs longer than the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.15, over-land 0.32, road-on-deck 1, street-level 0.78, saddle-after-cap 0, clearance 3.9, end-step 0, grade-sides 0, rail-axis 154.5."
    },
-   "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
-    "on": "2026-12-17",
-    "verdict": "confirmed"
-   }
+   "reviewed": null
   },
   {
    "id": "auto-eva-schalkbrug-1415-2723",
@@ -19437,7 +19433,7 @@
     "notes": "Reader: Rail and metro deck over the street and tram by the station (panorama 01989 under the deck: columns and a tiled wall). Kept piece 1; piece 2 is the station-side end, where the road is off the deck and the ends step. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.96, over-land 0, road-on-deck 1, street-level 0.14, saddle-after-cap 0.02, clearance 4.15, end-step 0.06, grade-sides 0.04, rail-axis 159.3."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -20499,7 +20495,7 @@
     "notes": "Reader: Rail deck over the street and cycle path (panorama 00902 under the deck: cobbled floor, soffit overhead). Fails only saddle, at 0.2: inside the 0.15-0.25 band waiting on the tolerance decision. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0, road-on-deck 1, street-level -1.17, saddle-after-cap 0.2, clearance 4.31, end-step 0.1, grade-sides 0.2, rail-axis 90.1."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -24636,7 +24632,7 @@
     "notes": "Reader: A10 West / Jan van Galenstraat (S104), David's 'no viaduct here?' (beb400ef, 4b0c676d). Ortho: the junction is an oval at the Jan van Galenstraat's level with the A10 West in a cutting through it; this is the southern of the two decks over the cutting (BGT G0363.a7e04117, 1176 m2), carrying the westbound carriageway and its cycle path. Panorama 00056 stands on it: railing at the deck edge, the motorway below. AHN: the street on embankment at 5.1-5.45 on both sides, crest 5.45 on the deck; the A10 under it at -0.17..0.11 (dtm through the oval's opening). Under: the two A10 carriageways only (the ramps and paths the auto draft listed only touch the ring's 4 m margin). Deck top from the crest, not the draft's dsm (cars). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0, road-on-deck 1, street-level 0.13, saddle-after-cap 0.18, clearance 4.55, end-step 0.05, grade-sides 0.34."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "corrected"
    }
@@ -27335,7 +27331,7 @@
     "notes": "Reader: SPOT agrees: the metro viaduct over the roundabout's footway (ortho: the path under the deck; panorama: beside the viaduct's parapet). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0.1, road-on-deck 1, street-level -1.2, saddle-after-cap 0.02, clearance 5, end-step 0.02, grade-sides 0.09, rail-axis 34.4."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -28684,7 +28680,7 @@
     "notes": "Reader: Rail deck over a street and its cycle path (panorama 01318 under the deck). Kept piece 1; piece 2 is the span over the ditch beside it (water). Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.94, over-land 0.08, road-on-deck 1, street-level 0.56, saddle-after-cap 0.09, clearance 4.38, end-step 0.03, grade-sides 0.02, rail-axis 89.5."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -30522,7 +30518,7 @@
     "notes": "Reader: Metro and rail viaduct over a street and parking (panorama 01535 under the deck: columns, a tiled wall). Kept piece 1 (saddle 0.22: inside the 0.15-0.25 band). Piece 2 is the bridge over the water (panoramas taken from a boat): dropped. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.02, road-on-deck 1, street-level 0.47, saddle-after-cap 0.22, clearance 3.79, end-step 0.04, grade-sides 0.1, rail-axis 165."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -32897,7 +32893,7 @@
     "notes": "Reader: SPOT agrees: Cornelis Lelylaan over the A10 West at the S106 oval, the northern deck (the same layout as the Jan van Galenstraat: the street on embankment around an oval, the A10 below at about 0.1). Panorama 00639 is on the deck. streetsUnder: the A10 carriageways at 0-0.15, plus verge strips at 2.1-2.2 under the deck's edges. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0, road-on-deck 1, street-level 0.26, saddle-after-cap 0.11, clearance 2.5, end-step 0.01, grade-sides 0.23."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -36962,7 +36958,7 @@
     "notes": "Reader: SPOT agrees: Cornelis Lelylaan over the A10 West at the S106 oval, the southern deck carrying the tram and the carriageway. Panorama 00356 on it shows the railing and the far deck across the opening, with the motorway below. streetsUnder: the A10 at 0-0.15, plus verge strips at 1.4-1.9 under the edges. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 2.74, saddle-after-cap 0.12, clearance 2.84, end-step 0.02, grade-sides 0.23."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -37979,7 +37975,7 @@
     "notes": "Reader: SPOT agrees: the rail viaduct over Haarlemmerweg (panorama: the tall columns). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.16, saddle-after-cap 0.04, clearance 6.63, end-step 0.02, grade-sides 0.31, rail-axis 172.3."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -42406,7 +42402,7 @@
     "notes": "Reader: SPOT agrees: the metro viaduct over Haarlemmerweg (panorama: beside the deck). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.99, over-land 0, road-on-deck 1, street-level 0.19, saddle-after-cap 0.11, clearance 6.56, end-step 0.02, grade-sides 0.31, rail-axis 169.7."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -53330,7 +53326,7 @@
     "notes": "Reader: Rail viaduct on columns over the streets and cycle paths by the roundabout (panorama 01447 under the deck at a column). The saddle of 0.7 comes from the long deck spanning a street and a raised verge; the check under the drawn ground decides. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.98, over-land 0, road-on-deck 1, street-level 1.92, saddle-after-cap 0.7, clearance 3.95, end-step 0.16, grade-sides 0.8, rail-axis 40.4."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -71396,7 +71392,7 @@
     "notes": "Reader: SPOT agrees: the metro viaduct over Aletta Jacobslaan (panoramas: under the deck on its columns), both pieces. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.84, over-land 0, road-on-deck 1, street-level -0.31, saddle-after-cap 0.12, clearance 4.94, end-step 0, grade-sides 0, layer-agrees 0, rail-axis 178.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -71893,7 +71889,7 @@
     "notes": "Reader: SPOT agrees: the metro viaduct over Aletta Jacobslaan (panoramas: under the deck on its columns), both pieces. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.84, over-land 0, road-on-deck 1, street-level -0.27, saddle-after-cap 0.11, clearance 4.91, end-step 0, grade-sides 0, layer-agrees 0, rail-axis 177.3."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -81964,7 +81960,7 @@
     "notes": "Reader: Rail deck over a street and its cycle paths (panorama 00206 under the deck). Three track decks side by side; all kept. Piece 1's end-step of 0.42 and road-on-deck of 0.71 are checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 3: bgt-deck 0.94, over-land 0, road-on-deck 0.71, street-level -0.22, saddle-after-cap 0.06, clearance 4.96, end-step 0.42, grade-sides 0.41, rail-axis 178.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -82341,7 +82337,7 @@
     "notes": "Reader: Rail deck over a street and its cycle paths (panorama 00206 under the deck). Three track decks side by side; all kept. Piece 1's end-step of 0.42 and road-on-deck of 0.71 are checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 3: bgt-deck 0.94, over-land 0, road-on-deck 1, street-level -0.25, saddle-after-cap 0.06, clearance 4.7, end-step 0.03, grade-sides 0.03, rail-axis 178.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -82772,7 +82768,7 @@
     "notes": "Reader: Rail deck over a street and its cycle paths (panorama 00206 under the deck). Three track decks side by side; all kept. Piece 1's end-step of 0.42 and road-on-deck of 0.71 are checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 3 of 3: bgt-deck 0.94, over-land 0, road-on-deck 1, street-level -0.37, saddle-after-cap 0.06, clearance 4.92, end-step 0.02, grade-sides 0.01, rail-axis 178.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -84964,7 +84960,7 @@
     "notes": "Reader: Ringweg-Zuid (A10) on a deck over the slip road and cycle path at the interchange (panorama 07516 on the deck). The saddle of 0.59 comes from the slip road climbing under the deck's edge; check:viaducts measures it on the drawn ground. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.95, over-land 0, road-on-deck 1, street-level 3.26, saddle-after-cap 0.59, clearance 4.53, end-step 0.02, grade-sides 0.07."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -86229,7 +86225,7 @@
     "notes": "Reader: SPOT agrees: the tram on a deck over a street (panorama 00158 under it: the soffit and abutment; 00348 beside the track). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.89, over-land 0, road-on-deck 1, street-level -0.77, saddle-after-cap 0, clearance 4.05, end-step 0.03, grade-sides 0.08, rail-axis 88.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -98299,7 +98295,7 @@
     "notes": "Reader: Rail deck over the motorway slip road (panoramas 000603 and 000656 beside and under it). Both pieces kept; their saddles of 0.4 and 0.52 come from the road's embankment slopes under the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.96, over-land 0, road-on-deck 1, street-level 0.74, saddle-after-cap 0.4, clearance 6.08, end-step 0.03, grade-sides 0.23, rail-axis 100."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -98667,7 +98663,7 @@
     "notes": "Reader: Rail deck over the motorway slip road (panoramas 000603 and 000656 beside and under it). Both pieces kept; their saddles of 0.4 and 0.52 come from the road's embankment slopes under the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.96, over-land 0, road-on-deck 1, street-level 1.21, saddle-after-cap 0.52, clearance 1.83, end-step 0.05, grade-sides 0.37, rail-axis 102.4."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -101318,7 +101314,7 @@
     "notes": "Reader: SPOT agrees: rail deck over a street and cycle path (panorama 03783 under the deck). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 0.81, saddle-after-cap 0.05, clearance 4.25, end-step 0.06, grade-sides 0.21, rail-axis 89.8."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -103018,7 +103014,7 @@
     "notes": "Reader: Metro on a long skew deck over the motorway (panorama 000290 beside it). The saddle of 0.31 comes from the motorway's verges under the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.99, over-land 0, road-on-deck 1, street-level 3.24, saddle-after-cap 0.31, clearance 6.17, end-step 0.02, grade-sides 0.09, rail-axis 124.7."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -103527,7 +103523,7 @@
     "notes": "Reader: Nieuwe Haagseweg on a deck over the cycle path beside the rail (panoramas 000606 and 000609 on the deck). The clearance of 0.32 comes from the embankment polygon under the deck's edge; check:viaducts measures it. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 5.96, saddle-after-cap 0.02, clearance 0.32, end-step 0.01, grade-sides 0.16."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -105416,7 +105412,7 @@
     "notes": "Reader: A wide rail deck over the street and cycle path (panorama 03767 under it: the graffiti wall, the cobbled slope). The end-step of 2.64 is checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.94, over-land 0, road-on-deck 0.99, street-level 0.63, saddle-after-cap 0.1, clearance 4.31, end-step 2.64, grade-sides 0.26, rail-axis 102.4."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -109455,7 +109451,7 @@
     "notes": "Reader: A long foot and cycle bridge over the dual carriageway and its paths (panorama 00290 on the bridge). The end-step of 1.88 and grade-sides of 5.52 come from the ramps rising to the deck; check:viaducts measures the drawn ends. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.98, over-land 0, road-on-deck 1, street-level -0.47, saddle-after-cap 0.01, clearance 4.2, end-step 1.88, grade-sides 5.52."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -111622,7 +111618,7 @@
     "notes": "Reader: Ringweg-Oost (A10) on a deck over the rail and the street beside it (panorama 00061 under the deck: the tracks, a graffiti wall). Saddle 0.18: inside the 0.15-0.25 band. End-step 0.4 is checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 1, over-land 0, road-on-deck 1, street-level 2.86, saddle-after-cap 0.18, clearance 4.04, end-step 0.4, grade-sides 0.37."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -114992,7 +114988,7 @@
     "notes": "Reader: Metro deck over the street and square at Van der Madeweg station (panorama 03488 under the deck). Both pieces kept; their saddles of 0.23 and 0.3 come from the square's steps and kerbs. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.98, over-land 0, road-on-deck 1, street-level -0.06, saddle-after-cap 0.23, clearance 3.36, end-step 0.05, grade-sides 0.03, rail-axis 150.6."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -115554,7 +115550,7 @@
     "notes": "Reader: Metro deck over the street and square at Van der Madeweg station (panorama 03488 under the deck). Both pieces kept; their saddles of 0.23 and 0.3 come from the square's steps and kerbs. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.98, over-land 0, road-on-deck 1, street-level 0.08, saddle-after-cap 0.3, clearance 2.84, end-step 0.03, grade-sides 0.05, rail-axis 150.6."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -118468,7 +118464,7 @@
     "notes": "Reader: Coentunnelweg on a long deck over the interchange's slip roads and paths (panorama 002121 on the deck). Road-on-deck of 0.45 comes from the curve leaving the drafted deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.99, over-land 0, road-on-deck 0.45, street-level 1.99, saddle-after-cap 0.07, clearance 4.25, end-step 0.02, grade-sides 1.13."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -122909,7 +122905,7 @@
     "notes": "Reader: Ringweg-Noord (A10) on a deck over the path beside the water (panorama 01654 under the deck: the cobbled slope). The saddle of 0.81 comes from the path and the slope lying at different levels under the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.81, over-land 0, road-on-deck 1, street-level -0.48, saddle-after-cap 0.81, clearance 3.14, end-step 0.06, grade-sides 0.25."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -123812,7 +123808,7 @@
     "notes": "Reader: Coentunnelweg on a deck over the path at the interchange (panorama 01648 under it: a column, the cobbled slope). The saddle of 0.45 comes from the slope under the deck's edge. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.68, over-land 0, road-on-deck 1, street-level -0.74, saddle-after-cap 0.45, clearance 4.61, end-step 0.01, grade-sides 0.44."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -128886,7 +128882,7 @@
     "notes": "Reader: A footbridge over the dual carriageway and its cycle path (panorama 02693 beside the abutment). The clearance of 0.92 comes from the embankment polygon under the deck's end; the road has over 4 m. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.74, over-land 0, road-on-deck 1, street-level -0.4, saddle-after-cap 0.01, clearance 0.92, end-step 0.02, grade-sides 0.78."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -132858,7 +132854,7 @@
     "notes": "Reader: Van der Madeweg on a deck over the cycle and foot path (panorama 001545 on the road by the parapet). Deck 3.82 over the path at -1.4. Saddle 0.26, just past the 0.15-0.25 band. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.93, over-land 0, road-on-deck 1, street-level -0.51, saddle-after-cap 0.26, clearance 2.94, end-step 0.01, grade-sides 0.08."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -147046,7 +147042,7 @@
     "notes": "Reader: Rail deck over the road and cycle path (panoramas 002813 and 002816 under it: graffiti walls, the passage under several decks). The end-step of 1.04 and road-on-deck of 0.64 are checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.89, over-land 0, road-on-deck 0.64, street-level -0.79, saddle-after-cap 0.03, clearance 5.8, end-step 1.04, grade-sides 1.82, rail-axis 146.5."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -147285,7 +147281,7 @@
     "notes": "Reader: Metro deck over the same road and cycle path (panoramas 002809 and 002812 under it). The end-step of 0.77 is checked by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.79, over-land 0, road-on-deck 1, street-level -0.8, saddle-after-cap 0.02, clearance 8.01, end-step 0.77, grade-sides 0.25, rail-axis 146.9."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -147775,7 +147771,7 @@
     "notes": "Reader: Ringweg-Noord slip road on a long deck over the motorway (panorama 003025 under it). The saddle of 0.94 comes from the motorway's carriageways at different levels under the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.95, over-land 0, road-on-deck 1, street-level 0.75, saddle-after-cap 0.94, clearance 4.61, end-step 0.02, grade-sides 0.45."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -148499,7 +148495,7 @@
     "notes": "Reader: Gooiseweg on a wide deck over the cycle path and the slip road (panorama 02112 on the deck). The saddle of 0.72 comes from the path and the slip road at different levels under the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.97, over-land 0, road-on-deck 1, street-level 0.11, saddle-after-cap 0.72, clearance 4.32, end-step 0.02, grade-sides 0.06."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -153491,7 +153487,7 @@
     "notes": "Reader: Rail deck over the path beside the tracks (panorama 02092 below it, the railing above). End-step 0.27 is checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.97, over-land 0, road-on-deck 0.97, street-level 2.63, saddle-after-cap 0.1, clearance 4.29, end-step 0.27, grade-sides 0.11, rail-axis 31.5."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -154503,7 +154499,7 @@
     "notes": "Reader: A footway deck beside the rail over the motorway (panorama 02183 under the decks). The clearance of 1.38 comes from a slope polygon at the deck's end; the motorway has over 4 m. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.96, over-land 0, road-on-deck 0.78, street-level 0.79, saddle-after-cap 0.06, clearance 1.38, end-step 0.2, grade-sides 2.23, layer-agrees w37746973 layer=1 at 6.15 beside a 3.99 deck, not rising (6.22 15 m off); w1377588773 layer=1 at 6.22 beside a 3.99 deck, not rising (6.22 15 m off); w1377588774 layer=1 at 1.65 beside a 3.99 deck, not rising (1.63 15 m off); w1377588775 layer=1 at 6.13 beside a 3.99 deck, not rising (6.22 15 m off)."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -156878,7 +156874,7 @@
     "notes": "Reader: Metro deck over the motorway and the paths beside it (panorama 02182 under the deck). Both pieces kept; piece 1's saddle of 0.66 comes from the motorway and the path at different levels. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.98, over-land 0, road-on-deck 0.95, street-level 1.59, saddle-after-cap 0.66, clearance 3.66, end-step 0.04, grade-sides 0.05, layer-agrees w1377588774 layer=1 at 1.65 beside a 6.43 deck, not rising (1.63 15 m off), rail-axis 60.8."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -157678,7 +157674,7 @@
     "notes": "Reader: Metro deck over the motorway and the paths beside it (panorama 02182 under the deck). Both pieces kept; piece 1's saddle of 0.66 comes from the motorway and the path at different levels. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.98, over-land 0, road-on-deck 1, street-level -0.06, saddle-after-cap 0.1, clearance 3.5, end-step 0.04, grade-sides 0.13, layer-agrees w1377588774 layer=1 at 1.65 beside a 6.33 deck, not rising (1.63 15 m off), rail-axis 61.2."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -158843,7 +158839,7 @@
     "notes": "Reader: Rail deck over the street (panorama 04347 beside a column). Kept piece 1; piece 2 is the span over the water. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.97, over-land 0.08, road-on-deck 1, street-level -1.67, saddle-after-cap 0.04, clearance 7.83, end-step 0.01, grade-sides 0.1, rail-axis 13.7."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -161711,7 +161707,7 @@
     "notes": "Reader: Rail deck over the cycle paths at the motorway junction (panorama 01789 under it: columns, the passage). The clearance of 2.08 comes from a slope polygon at the deck's edge. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.97, over-land 0.06, road-on-deck 1, street-level -0.72, saddle-after-cap 0.04, clearance 2.08, end-step 0.23, grade-sides 0.06, rail-axis 71.3."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -164928,7 +164924,7 @@
     "notes": "Reader: Rail deck on columns over the path beside the station (panorama 00205 under it). End-step 0.31 is checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.95, over-land 0, road-on-deck 1, street-level 0.1, saddle-after-cap 0.03, clearance 5.02, end-step 0.31, grade-sides 0.11, rail-axis 152.2."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -166537,7 +166533,7 @@
     "notes": "Reader: Rail deck over the access road by the sports field (panorama 00299 under the decks: columns, the road). Saddle 0.2, in the 0.15-0.25 band. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.94, over-land 0, road-on-deck 1, street-level -0.92, saddle-after-cap 0.2, clearance 4.6, end-step 0.04, grade-sides 0.04, rail-axis 126.8."
    },
    "reviewed": {
-    "by": "lane 0-B2 (claude-opus-5-5)",
+    "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
    }
@@ -168699,6 +168695,370 @@
    "reviewed": null
   },
   {
+   "id": "auto-de-loper-2370-6235",
+   "label": "Holterbergweg (cycleway) / Holterbergweg (primary) under de Loper",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.9348634,
+    52.3135958
+   ],
+   "zone": [
+    [
+     4.9345318,
+     52.3135414
+    ],
+    [
+     4.9345577,
+     52.313503
+    ],
+    [
+     4.9345947,
+     52.3134626
+    ],
+    [
+     4.9346572,
+     52.3134467
+    ],
+    [
+     4.9347196,
+     52.3134626
+    ],
+    [
+     4.9350652,
+     52.3135811
+    ],
+    [
+     4.9355309,
+     52.313741
+    ],
+    [
+     4.9356077,
+     52.3137674
+    ],
+    [
+     4.9356839,
+     52.3137936
+    ],
+    [
+     4.9357097,
+     52.313832
+    ],
+    [
+     4.9356839,
+     52.3138704
+    ],
+    [
+     4.9356655,
+     52.3138906
+    ],
+    [
+     4.9356469,
+     52.3139111
+    ],
+    [
+     4.9355845,
+     52.313927
+    ],
+    [
+     4.9355221,
+     52.3139111
+    ],
+    [
+     4.9354763,
+     52.3138954
+    ],
+    [
+     4.9345577,
+     52.3135798
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9346201,
+        52.3135414
+       ],
+       [
+        4.9346572,
+        52.313501
+       ],
+       [
+        4.9350028,
+        52.3136194
+       ],
+       [
+        4.9354261,
+        52.3137649
+       ],
+       [
+        4.9354685,
+        52.3137793
+       ],
+       [
+        4.9354995,
+        52.3137902
+       ],
+       [
+        4.9355452,
+        52.3138058
+       ],
+       [
+        4.9355762,
+        52.3138165
+       ],
+       [
+        4.9356197,
+        52.3138314
+       ],
+       [
+        4.9356214,
+        52.313832
+       ],
+       [
+        4.9356031,
+        52.3138522
+       ],
+       [
+        4.9355845,
+        52.3138727
+       ],
+       [
+        4.9355826,
+        52.3138721
+       ],
+       [
+        4.9355387,
+        52.313857
+       ],
+       [
+        4.9355082,
+        52.3138465
+       ],
+       [
+        4.9354626,
+        52.3138308
+       ],
+       [
+        4.9354309,
+        52.3138199
+       ],
+       [
+        4.9353886,
+        52.3138054
+       ]
+      ],
+      "carries": "foot",
+      "bgt": [
+       "G0363.b76a2131e1614e0cb71941f0108f751e",
+       "G0363.9860320a6c514986a100fcffbedd7cf7"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -3.58,
+    "deckTop": 1.95,
+    "soffit": 1.05,
+    "soffitEstimated": true,
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9353699,
+        52.313799
+       ],
+       [
+        4.9354072,
+        52.3137584
+       ],
+       [
+        4.9356214,
+        52.313832
+       ],
+       [
+        4.9355845,
+        52.3138727
+       ],
+       [
+        4.9353886,
+        52.3138054
+       ]
+      ],
+      "nap": -3.46,
+      "source": "BGT wegdeel G0363.c9fba193735148ee8cfd97e333baebdf; AHN DTM n=383 own"
+     },
+     {
+      "ring": [
+       [
+        4.9346201,
+        52.3135414
+       ],
+       [
+        4.9346572,
+        52.313501
+       ],
+       [
+        4.934859,
+        52.3135702
+       ],
+       [
+        4.9348221,
+        52.3136108
+       ]
+      ],
+      "nap": -3.38,
+      "source": "BGT begroeidterreindeel G0363.c06be99ee5e44bf5ac5f79ddce7e4c4b; AHN DTM n=406 own"
+     },
+     {
+      "ring": [
+       [
+        4.9349656,
+        52.3136601
+       ],
+       [
+        4.9350028,
+        52.3136195
+       ],
+       [
+        4.9351699,
+        52.3136769
+       ],
+       [
+        4.9351328,
+        52.3137175
+       ]
+      ],
+      "nap": -3.52,
+      "source": "BGT wegdeel G0363.245376da97014881990ff65a8f6ee5fb; AHN DTM n=432 own"
+     },
+     {
+      "ring": [
+       [
+        4.9352448,
+        52.313756
+       ],
+       [
+        4.935282,
+        52.3137154
+       ],
+       [
+        4.9354072,
+        52.3137584
+       ],
+       [
+        4.9353699,
+        52.313799
+       ]
+      ],
+      "nap": -3.52,
+      "source": "BGT ondersteunendwegdeel G0363.570496180548420a87c3de4f555129f2; AHN DTM n=197 own"
+     },
+     {
+      "ring": [
+       [
+        4.9348679,
+        52.3136265
+       ],
+       [
+        4.934905,
+        52.313586
+       ],
+       [
+        4.9350028,
+        52.3136195
+       ],
+       [
+        4.9349656,
+        52.3136601
+       ]
+      ],
+      "nap": -3.32,
+      "source": "BGT ondersteunendwegdeel G0363.d96e2c80151d429998f88b9e9c16bc46; AHN DTM n=117 own"
+     },
+     {
+      "ring": [
+       [
+        4.9348221,
+        52.3136108
+       ],
+       [
+        4.934859,
+        52.3135702
+       ],
+       [
+        4.934905,
+        52.313586
+       ],
+       [
+        4.9348679,
+        52.3136265
+       ]
+      ],
+      "nap": -3.58,
+      "source": "BGT wegdeel G0363.a3cf446c682640f1a474133241672866; AHN DTM n=127 own"
+     },
+     {
+      "ring": [
+       [
+        4.9351328,
+        52.3137175
+       ],
+       [
+        4.9351699,
+        52.3136769
+       ],
+       [
+        4.935195,
+        52.3136855
+       ],
+       [
+        4.9351578,
+        52.3137262
+       ]
+      ],
+      "nap": -3.18,
+      "source": "BGT ondersteunendwegdeel G0363.2f70f7404da0400a8b0863b1d18a2e8b; AHN DTM n=27 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     26142029,
+     26142031,
+     130228887
+    ],
+    "under": [
+     120675664,
+     776070389,
+     776077101
+    ],
+    "bgt": [
+     "G0363.b76a2131e1614e0cb71941f0108f751e",
+     "G0363.9860320a6c514986a100fcffbedd7cf7"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w130228887 (not a deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.b76a2131e1614e0cb71941f0108f751e (dek, h 1), G0363.9860320a6c514986a100fcffbedd7cf7 (dek, h 1); clipped to the way's corridor (5.2 m)",
+     "OSM over: w26142029, w26142031, w130228887; under: w120675664 Holterbergweg (cycleway); w776070389 Holterbergweg (primary); w776077101 Holterbergweg (primary)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=124090%2C480667%2C124253%2C480797&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=124090%2C480667%2C124253%2C480797&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.9348634,52.3135958 (scripts/crossings/review-sheet.ts auto-de-loper-2370-6235.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-09-01_06-33-45_06672 (2025-09-01, heading 351)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (1 deck-level road samples drawn at ground level). Reader: De Loper: a cycle and foot deck over the road and busway in the cutting below (panorama 06672 on the path beside). Deck 1.95 over the cut at -3.58. Road-on-deck of 0.68 is checked by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.88, over-land 0, road-on-deck 0.68, street-level -3.52, saddle-after-cap 0.06, clearance 4.23, end-step 0, grade-sides 0."
+   },
+   "reviewed": null
+  },
+  {
    "id": "auto-dolingadreef-3369-5743",
    "label": "Dolingadreef (secondary) / (cycleway) under Dolingadreef",
    "area": "viaducts-auto",
@@ -168918,6 +169278,528 @@
     "notes": "Out of the runtime: check:viaducts fails on the drawn ground (deck-end step 0.32 m > 0.05); the automatic checks passed (bgt-deck, over-land, road-on-deck, street-level, saddle-after-cap, clearance, end-step, grade-sides). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.9, over-land 0, road-on-deck 1, street-level -2.12, saddle-after-cap 0.1, clearance 2.79, end-step 0.03, grade-sides 0.08."
    },
    "reviewed": null
+  },
+  {
+   "id": "auto-path-layer-1-5125-4218",
+   "label": "Weesperstraat (footway) / Provincialeweg (secondary_link) under highway=path layer=1",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.975407,
+    52.331841
+   ],
+   "zone": [
+    [
+     4.9752477,
+     52.3316711
+    ],
+    [
+     4.9752736,
+     52.3316327
+    ],
+    [
+     4.975336,
+     52.3316168
+    ],
+    [
+     4.9753443,
+     52.3316158
+    ],
+    [
+     4.9753687,
+     52.3316131
+    ],
+    [
+     4.9754017,
+     52.3316094
+    ],
+    [
+     4.9754642,
+     52.3316253
+    ],
+    [
+     4.97549,
+     52.3316637
+    ],
+    [
+     4.975583,
+     52.3319533
+    ],
+    [
+     4.9755571,
+     52.3319917
+    ],
+    [
+     4.9754947,
+     52.3320076
+    ],
+    [
+     4.9754233,
+     52.3320158
+    ],
+    [
+     4.9753608,
+     52.3319999
+    ],
+    [
+     4.975335,
+     52.3319615
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.975336,
+        52.3316711
+       ],
+       [
+        4.9753443,
+        52.3316701
+       ],
+       [
+        4.9753687,
+        52.3316674
+       ],
+       [
+        4.9753788,
+        52.3316663
+       ],
+       [
+        4.9753895,
+        52.3316651
+       ],
+       [
+        4.9754017,
+        52.3316637
+       ],
+       [
+        4.9754947,
+        52.3319533
+       ],
+       [
+        4.9754233,
+        52.3319615
+       ]
+      ],
+      "carries": "foot",
+      "bgt": [
+       "G0384.fd7600442d7440e299342de36472af5d"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": 0.17,
+    "deckTop": 4.66,
+    "soffit": 3.76,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9753443,
+       52.3316334
+      ],
+      "z": 5.16
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.975336,
+        52.3316711
+       ],
+       [
+        4.9754017,
+        52.3316637
+       ],
+       [
+        4.9754529,
+        52.3318233
+       ],
+       [
+        4.9754326,
+        52.3318342
+       ],
+       [
+        4.9753854,
+        52.3318353
+       ]
+      ],
+      "nap": 0.23,
+      "source": "BGT ondersteunendwegdeel G0384.295b7b7e789f19e0e053e20a0a0a7fd0; AHN DTM n=127 own"
+     },
+     {
+      "ring": [
+       [
+        4.9753943,
+        52.3318652
+       ],
+       [
+        4.9754574,
+        52.3318372
+       ],
+       [
+        4.9754728,
+        52.3318853
+       ],
+       [
+        4.975409,
+        52.3319139
+       ]
+      ],
+      "nap": 0.2,
+      "source": "BGT wegdeel G0384.295b7b7e5a3a19e0e053e20a0a0a7fd0; AHN DTM n=116 own"
+     },
+     {
+      "ring": [
+       [
+        4.975409,
+        52.3319139
+       ],
+       [
+        4.9754728,
+        52.3318853
+       ],
+       [
+        4.9754814,
+        52.3319118
+       ],
+       [
+        4.9754173,
+        52.3319416
+       ]
+      ],
+      "nap": 0.25,
+      "source": "BGT ondersteunendwegdeel G0384.efb2877f07bd4743a4b4883509ed2a17; AHN DTM n=43 own"
+     },
+     {
+      "ring": [
+       [
+        4.9753854,
+        52.3318353
+       ],
+       [
+        4.9754326,
+        52.3318342
+       ],
+       [
+        4.9754529,
+        52.3318233
+       ],
+       [
+        4.9754574,
+        52.3318372
+       ],
+       [
+        4.9754421,
+        52.3318454
+       ],
+       [
+        4.9753885,
+        52.3318459
+       ]
+      ],
+      "nap": 0.17,
+      "source": "BGT wegdeel G0384.295b7b7e5fe619e0e053e20a0a0a7fd0; AHN DTM n=16 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     1392449611
+    ],
+    "under": [
+     152242570,
+     1391393221,
+     1391434037,
+     1392449610
+    ],
+    "bgt": [
+     "G0384.fd7600442d7440e299342de36472af5d"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w1392449611 (inferred deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0384.fd7600442d7440e299342de36472af5d (dek, h 1); clipped to the way's corridor (5.2 m)",
+     "OSM over: w1392449611; under: w152242570 Weesperstraat (footway); w1391393221 Provincialeweg (secondary_link); w1391434037 Weesperstraat (tertiary); w1392449610 (path)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=126881%2C482671%2C126986%2C482826&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=126881%2C482671%2C126986%2C482826&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.975407,52.331841 (scripts/crossings/review-sheet.ts auto-path-layer-1-5125-4218.jpg)"
+    ],
+    "panoramas": [
+     "recording_2024-10-17_13-02-15_00405 (2024-10-17, heading 291)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance 2.25 m < 2.5 at 1 of 4 crossings). Reader: A path on the arched bridge, at the south abutment over the bank road (panorama 00405 on the bridge). Kept piece 1; piece 2 is the span over the canal. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.15, road-on-deck 0.88, street-level 0.21, saddle-after-cap 0.05, clearance 3.51, end-step 0.02, grade-sides 0.5."
+   },
+   "reviewed": null
+  },
+  {
+   "id": "auto-tram-service-5127-4218",
+   "label": "Weesperstraat (footway) / Provincialeweg (secondary_link) under railway=tram service",
+   "area": "viaducts-auto",
+   "kind": "rail-over-road",
+   "at": [
+    4.975426,
+    52.331841
+   ],
+   "zone": [
+    [
+     4.9752477,
+     52.3316711
+    ],
+    [
+     4.9752736,
+     52.3316327
+    ],
+    [
+     4.975336,
+     52.3316168
+    ],
+    [
+     4.9753443,
+     52.3316158
+    ],
+    [
+     4.9753687,
+     52.3316131
+    ],
+    [
+     4.9754017,
+     52.3316094
+    ],
+    [
+     4.9754642,
+     52.3316253
+    ],
+    [
+     4.97549,
+     52.3316637
+    ],
+    [
+     4.975583,
+     52.3319534
+    ],
+    [
+     4.9755571,
+     52.3319918
+    ],
+    [
+     4.9754947,
+     52.3320077
+    ],
+    [
+     4.9754232,
+     52.3320157
+    ],
+    [
+     4.9753608,
+     52.3319998
+    ],
+    [
+     4.975335,
+     52.3319614
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.975336,
+        52.3316711
+       ],
+       [
+        4.9753443,
+        52.3316701
+       ],
+       [
+        4.9753687,
+        52.3316674
+       ],
+       [
+        4.9753788,
+        52.3316663
+       ],
+       [
+        4.9753895,
+        52.3316651
+       ],
+       [
+        4.9754017,
+        52.3316637
+       ],
+       [
+        4.9754947,
+        52.3319534
+       ],
+       [
+        4.9754232,
+        52.3319614
+       ]
+      ],
+      "carries": "tram",
+      "axisDeg": 9.8,
+      "bgt": [
+       "G0384.fd7600442d7440e299342de36472af5d"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": 0.17,
+    "deckTop": 3.33,
+    "soffit": 2.23,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9753691,
+       52.3316307
+      ],
+      "z": 5.15
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.975336,
+        52.3316711
+       ],
+       [
+        4.9754017,
+        52.3316637
+       ],
+       [
+        4.9754529,
+        52.3318233
+       ],
+       [
+        4.9754326,
+        52.3318342
+       ],
+       [
+        4.9753854,
+        52.3318353
+       ]
+      ],
+      "nap": 0.23,
+      "source": "BGT ondersteunendwegdeel G0384.295b7b7e789f19e0e053e20a0a0a7fd0; AHN DTM n=127 own"
+     },
+     {
+      "ring": [
+       [
+        4.9753943,
+        52.3318652
+       ],
+       [
+        4.9754574,
+        52.3318372
+       ],
+       [
+        4.9754728,
+        52.3318853
+       ],
+       [
+        4.975409,
+        52.3319139
+       ]
+      ],
+      "nap": 0.2,
+      "source": "BGT wegdeel G0384.295b7b7e5a3a19e0e053e20a0a0a7fd0; AHN DTM n=116 own"
+     },
+     {
+      "ring": [
+       [
+        4.975409,
+        52.3319139
+       ],
+       [
+        4.9754728,
+        52.3318853
+       ],
+       [
+        4.9754814,
+        52.3319118
+       ],
+       [
+        4.9754173,
+        52.3319416
+       ]
+      ],
+      "nap": 0.25,
+      "source": "BGT ondersteunendwegdeel G0384.efb2877f07bd4743a4b4883509ed2a17; AHN DTM n=43 own"
+     },
+     {
+      "ring": [
+       [
+        4.9753854,
+        52.3318353
+       ],
+       [
+        4.9754326,
+        52.3318342
+       ],
+       [
+        4.9754529,
+        52.3318233
+       ],
+       [
+        4.9754574,
+        52.3318372
+       ],
+       [
+        4.9754421,
+        52.3318454
+       ],
+       [
+        4.9753885,
+        52.3318459
+       ]
+      ],
+      "nap": 0.17,
+      "source": "BGT wegdeel G0384.295b7b7e5fe619e0e053e20a0a0a7fd0; AHN DTM n=16 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [],
+    "under": [
+     152242570,
+     1391393221,
+     1391434037
+    ],
+    "bgt": [
+     "G0384.fd7600442d7440e299342de36472af5d"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census rail:5_-5@5129,-4206 (inferred deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0384.fd7600442d7440e299342de36472af5d (dek, h 1); clipped to the way's corridor (5.5 m)",
+     "OSM over: rail:5_-5; under: w152242570 Weesperstraat (footway); w1391393221 Provincialeweg (secondary_link); w1391434037 Weesperstraat (tertiary)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=126881%2C482671%2C126986%2C482826&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=126881%2C482671%2C126986%2C482826&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.975426,52.331841 (scripts/crossings/review-sheet.ts auto-tram-service-5127-4218.jpg)"
+    ],
+    "panoramas": [
+     "recording_2024-10-17_13-02-15_00406 (2024-10-17, heading 268)"
+    ],
+    "notes": "Reader: A tram service track on the same arched bridge, at the south abutment over the bank road (panorama 00406 on the bridge). Kept piece 1; piece 2 is the span over the canal. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.15, road-on-deck 0.69, street-level 0.16, saddle-after-cap 0.04, clearance 1.98, end-step 0.05, grade-sides 1.82, rail-axis 9.8."
+   },
+   "reviewed": {
+    "by": "lane 0-B2",
+    "on": "2026-12-17",
+    "verdict": "confirmed"
+   }
   },
   {
    "id": "auto-gooiseweg-4022-5380",
@@ -169497,6 +170379,985 @@
    "reviewed": null
   },
   {
+   "id": "auto-burgemeester-stramanweg-2451-6379",
+   "label": "Holterbergweg (cycleway) / Holterbergweg (primary) under Burgemeester Stramanweg",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.9360548,
+    52.3122908
+   ],
+   "zone": [
+    [
+     4.9349028,
+     52.3121787
+    ],
+    [
+     4.9349286,
+     52.3121403
+    ],
+    [
+     4.9351591,
+     52.3118884
+    ],
+    [
+     4.9352215,
+     52.3118725
+    ],
+    [
+     4.9352839,
+     52.3118884
+    ],
+    [
+     4.9365405,
+     52.3123197
+    ],
+    [
+     4.9368147,
+     52.3124145
+    ],
+    [
+     4.9368406,
+     52.3124529
+    ],
+    [
+     4.9368147,
+     52.3124913
+    ],
+    [
+     4.9365889,
+     52.3127375
+    ],
+    [
+     4.9365264,
+     52.3127534
+    ],
+    [
+     4.936464,
+     52.3127375
+    ],
+    [
+     4.9349286,
+     52.3122171
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9349911,
+        52.3121787
+       ],
+       [
+        4.9351305,
+        52.3120263
+       ],
+       [
+        4.9352215,
+        52.3119267
+       ],
+       [
+        4.936478,
+        52.3123581
+       ],
+       [
+        4.9367523,
+        52.3124529
+       ],
+       [
+        4.9365264,
+        52.3126991
+       ],
+       [
+        4.9364837,
+        52.3126845
+       ],
+       [
+        4.9364065,
+        52.3126582
+       ],
+       [
+        4.936355,
+        52.3126407
+       ],
+       [
+        4.9362778,
+        52.3126144
+       ],
+       [
+        4.9362263,
+        52.3125969
+       ],
+       [
+        4.9361491,
+        52.3125706
+       ],
+       [
+        4.9360976,
+        52.312553
+       ],
+       [
+        4.9360204,
+        52.3125267
+       ],
+       [
+        4.9359689,
+        52.3125092
+       ],
+       [
+        4.9358917,
+        52.3124829
+       ],
+       [
+        4.9358402,
+        52.3124653
+       ],
+       [
+        4.935763,
+        52.312439
+       ],
+       [
+        4.9357115,
+        52.3124215
+       ],
+       [
+        4.9356343,
+        52.3123952
+       ],
+       [
+        4.9355443,
+        52.3123645
+       ],
+       [
+        4.9354159,
+        52.3123209
+       ],
+       [
+        4.9353259,
+        52.3122908
+       ],
+       [
+        4.9352483,
+        52.3122648
+       ],
+       [
+        4.9351191,
+        52.3122215
+       ],
+       [
+        4.9350674,
+        52.3122042
+       ]
+      ],
+      "carries": "road",
+      "bgt": [
+       "G0363.1c4bbe7d1a0b4f948f1286c10c9e1b77"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -3.56,
+    "deckTop": 2.3,
+    "soffit": 1.4,
+    "soffitEstimated": true,
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9352154,
+        52.3122505
+       ],
+       [
+        4.9354259,
+        52.3120198
+       ],
+       [
+        4.9355672,
+        52.3120683
+       ],
+       [
+        4.9355122,
+        52.3121286
+       ],
+       [
+        4.9355271,
+        52.3121336
+       ],
+       [
+        4.9355821,
+        52.3120735
+       ],
+       [
+        4.9359393,
+        52.3121961
+       ],
+       [
+        4.9358844,
+        52.3122553
+       ],
+       [
+        4.9358984,
+        52.3122603
+       ],
+       [
+        4.9359535,
+        52.312201
+       ],
+       [
+        4.9360346,
+        52.3122289
+       ],
+       [
+        4.9358228,
+        52.3124592
+       ],
+       [
+        4.9357418,
+        52.3124314
+       ],
+       [
+        4.9357961,
+        52.3123723
+       ],
+       [
+        4.9357822,
+        52.3123675
+       ],
+       [
+        4.9357279,
+        52.3124266
+       ],
+       [
+        4.9353711,
+        52.312304
+       ],
+       [
+        4.9354258,
+        52.3122438
+       ],
+       [
+        4.9354113,
+        52.3122388
+       ],
+       [
+        4.9353565,
+        52.312299
+       ]
+      ],
+      "nap": -3.23,
+      "source": "BGT onbegroeidterreindeel G0363.7154bb1d9e3d4de2aec60513d4b99d11; AHN DTM n=88 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9361938,
+        52.3125858
+       ],
+       [
+        4.936419,
+        52.3123378
+       ],
+       [
+        4.9365626,
+        52.3123873
+       ],
+       [
+        4.9363525,
+        52.3126398
+       ],
+       [
+        4.9362263,
+        52.3125969
+       ]
+      ],
+      "nap": -3.43,
+      "source": "BGT wegdeel G0363.3d490c1173324e708b389004ec9f8281; AHN DTM n=326 own"
+     },
+     {
+      "ring": [
+       [
+        4.9359659,
+        52.3125081
+       ],
+       [
+        4.9361923,
+        52.31226
+       ],
+       [
+        4.9363213,
+        52.3123043
+       ],
+       [
+        4.9360947,
+        52.312552
+       ],
+       [
+        4.9359689,
+        52.3125092
+       ]
+      ],
+      "nap": -3.41,
+      "source": "BGT wegdeel G0363.da66ec3cb8854f338d6517cad7c54bb5; AHN DTM n=276 own"
+     },
+     {
+      "ring": [
+       [
+        4.9363722,
+        52.3126466
+       ],
+       [
+        4.9365825,
+        52.3123942
+       ],
+       [
+        4.9367118,
+        52.3124389
+       ],
+       [
+        4.9364863,
+        52.3126854
+       ],
+       [
+        4.9364065,
+        52.3126582
+       ]
+      ],
+      "nap": -3.45,
+      "source": "BGT wegdeel G0363.71ed865db0a5494db35dde37b4403dfc; AHN DTM n=151 own"
+     },
+     {
+      "ring": [
+       [
+        4.9350527,
+        52.3121947
+       ],
+       [
+        4.9352707,
+        52.3119666
+       ],
+       [
+        4.9353796,
+        52.3120039
+       ],
+       [
+        4.9351685,
+        52.3122344
+       ]
+      ],
+      "nap": -3.01,
+      "source": "BGT onbegroeidterreindeel G0363.cd7a535ba620475bb64b195e521859a3; AHN DTM n=19 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9360947,
+        52.312552
+       ],
+       [
+        4.9363045,
+        52.3123226
+       ],
+       [
+        4.9363348,
+        52.312333
+       ],
+       [
+        4.9362805,
+        52.3123915
+       ],
+       [
+        4.9362945,
+        52.3123967
+       ],
+       [
+        4.9363491,
+        52.3123379
+       ],
+       [
+        4.9364022,
+        52.3123562
+       ],
+       [
+        4.9361938,
+        52.3125858
+       ],
+       [
+        4.9361386,
+        52.312567
+       ],
+       [
+        4.9361924,
+        52.3125084
+       ],
+       [
+        4.9361784,
+        52.3125034
+       ],
+       [
+        4.9361243,
+        52.3125621
+       ],
+       [
+        4.9360976,
+        52.312553
+       ]
+      ],
+      "nap": -3.04,
+      "source": "BGT ondersteunendwegdeel G0363.b52beddeabf64d1e8a427469fef93a97; AHN DTM n=17 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9359055,
+        52.3124876
+       ],
+       [
+        4.9361161,
+        52.3122568
+       ],
+       [
+        4.9361763,
+        52.3122775
+       ],
+       [
+        4.9359659,
+        52.3125081
+       ]
+      ],
+      "nap": -3.49,
+      "source": "BGT ondersteunendwegdeel G0363.1acbb0c6e38f475c898f69a3c59ba3df; AHN DTM n=17 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9352707,
+        52.3119666
+       ],
+       [
+        4.9352873,
+        52.3119493
+       ],
+       [
+        4.9360507,
+        52.3122114
+       ],
+       [
+        4.9360346,
+        52.3122289
+       ],
+       [
+        4.9353796,
+        52.3120039
+       ]
+      ],
+      "nap": -3.31,
+      "source": "BGT begroeidterreindeel G0363.5f2701847b044192b57074c8da3bc8cb; AHN DTM n=831 own"
+     },
+     {
+      "ring": [
+       [
+        4.9358608,
+        52.3124723
+       ],
+       [
+        4.9360879,
+        52.3122242
+       ],
+       [
+        4.9361321,
+        52.3122393
+       ],
+       [
+        4.9359055,
+        52.3124876
+       ],
+       [
+        4.9358917,
+        52.3124829
+       ]
+      ],
+      "nap": -3.56,
+      "source": "BGT wegdeel G0363.7f40fcffed6f4b669a54cdeb076fe715; AHN DTM n=98 own"
+     },
+     {
+      "ring": [
+       [
+        4.9351685,
+        52.3122344
+       ],
+       [
+        4.9353796,
+        52.3120039
+       ],
+       [
+        4.9354259,
+        52.3120198
+       ],
+       [
+        4.9352154,
+        52.3122505
+       ]
+      ],
+      "nap": -3.02,
+      "source": "BGT onbegroeidterreindeel G0363.50f4995be0f34f1fbb8c88508565bfb3; AHN DTM n=12 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9358226,
+        52.3124594
+       ],
+       [
+        4.9360507,
+        52.3122114
+       ],
+       [
+        4.9360879,
+        52.3122242
+       ],
+       [
+        4.9358608,
+        52.3124723
+       ],
+       [
+        4.9358402,
+        52.3124653
+       ]
+      ],
+      "nap": -3.44,
+      "source": "BGT wegdeel G0363.f4ed21c586514aaca434ab75a21c43ec; AHN DTM n=80 own"
+     },
+     {
+      "ring": [
+       [
+        4.9363525,
+        52.3126398
+       ],
+       [
+        4.9365626,
+        52.3123873
+       ],
+       [
+        4.9365825,
+        52.3123942
+       ],
+       [
+        4.9363722,
+        52.3126466
+       ],
+       [
+        4.936355,
+        52.3126407
+       ]
+      ],
+      "nap": -3.26,
+      "source": "BGT ondersteunendwegdeel G0363.4e87b52800e7414db3056210d305538e; AHN DTM n=34 own"
+     },
+     {
+      "ring": [
+       [
+        4.9363045,
+        52.3123226
+       ],
+       [
+        4.9363213,
+        52.3123043
+       ],
+       [
+        4.936419,
+        52.3123378
+       ],
+       [
+        4.9364022,
+        52.3123562
+       ],
+       [
+        4.9363348,
+        52.312333
+       ]
+      ],
+      "nap": -3.02,
+      "source": "BGT ondersteunendwegdeel G0363.04ecf8db132c474f81535bafe26997a7; AHN DTM n=105 own"
+     },
+     {
+      "ring": [
+       [
+        4.9350497,
+        52.3121983
+       ],
+       [
+        4.9350527,
+        52.3121947
+       ],
+       [
+        4.9358228,
+        52.3124592
+       ],
+       [
+        4.9350674,
+        52.3122042
+       ]
+      ],
+      "nap": -3.25,
+      "source": "BGT begroeidterreindeel G0363.15c123dcaee947d5b8b5a29723cc9815; AHN DTM n=668 own"
+     },
+     {
+      "ring": [
+       [
+        4.9361161,
+        52.3122568
+       ],
+       [
+        4.9361321,
+        52.3122393
+       ],
+       [
+        4.9361923,
+        52.31226
+       ],
+       [
+        4.9361763,
+        52.3122775
+       ]
+      ],
+      "nap": -3.43,
+      "source": "BGT ondersteunendwegdeel G0363.073a0d5d847d471195dba77707298a77; AHN DTM n=65 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7051771,
+     7051774
+    ],
+    "under": [
+     180473869,
+     477892523,
+     738477699,
+     776070390
+    ],
+    "bgt": [
+     "G0363.1c4bbe7d1a0b4f948f1286c10c9e1b77"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w7051771 (not a deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.1c4bbe7d1a0b4f948f1286c10c9e1b77 (dek, h 1); clipped to the way's corridor (9 m)",
+     "OSM over: w7051771, w7051774; under: w180473869 Holterbergweg (cycleway); w180473869 Holterbergweg (cycleway); w477892523 Holterbergweg (primary); w477892523 Holterbergweg (primary); w738477699 Holterbergweg (primary); w738477699 Holterbergweg (primary); w776070390 (service); w776070390 (service)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=124116%2C480497%2C124330%2C480661&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=124116%2C480497%2C124330%2C480661&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.9360548,52.3122908 (scripts/crossings/review-sheet.ts auto-burgemeester-stramanweg-2451-6379.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-09-01_06-33-45_06705 (2025-09-01, heading 136)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (deck-end step 0.09, 0.09 m > 0.05). Reader: Burgemeester Stramanweg on a wide deck over the cycle paths and the roads beside it (panorama 06705 under the deck). Saddle 0.28, just past the 0.15-0.25 band. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.93, over-land 0.05, road-on-deck 1, street-level -3.42, saddle-after-cap 0.28, clearance 4.41, end-step 0, grade-sides 0."
+   },
+   "reviewed": null
+  },
+  {
+   "id": "auto-oude-haagseweg-6376-4264",
+   "label": "Nieuwemeerdijk (tertiary) under Oude Haagseweg",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.8061976,
+    52.3314244
+   ],
+   "zone": [
+    [
+     4.8057108,
+     52.3312979
+    ],
+    [
+     4.8057366,
+     52.3312595
+    ],
+    [
+     4.8058548,
+     52.3311891
+    ],
+    [
+     4.8059242,
+     52.3311651
+    ],
+    [
+     4.8059866,
+     52.3311492
+    ],
+    [
+     4.806049,
+     52.3311651
+    ],
+    [
+     4.806437,
+     52.331409
+    ],
+    [
+     4.8064629,
+     52.3314474
+    ],
+    [
+     4.806437,
+     52.3314858
+    ],
+    [
+     4.8062928,
+     52.3315733
+    ],
+    [
+     4.8062303,
+     52.3315892
+    ],
+    [
+     4.80619,
+     52.3315979
+    ],
+    [
+     4.8061276,
+     52.331582
+    ],
+    [
+     4.8057366,
+     52.3313362
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.8057991,
+        52.3312979
+       ],
+       [
+        4.8059172,
+        52.3312274
+       ],
+       [
+        4.8059295,
+        52.3312352
+       ],
+       [
+        4.8059866,
+        52.3312035
+       ],
+       [
+        4.8063746,
+        52.3314474
+       ],
+       [
+        4.8062303,
+        52.331535
+       ],
+       [
+        4.8062177,
+        52.3315271
+       ],
+       [
+        4.80619,
+        52.3315436
+       ]
+      ],
+      "carries": "road",
+      "bgt": [
+       "P0027.7d0f7ad0ea7242098efc360422590357",
+       "P0027.31c31a77f48a48bd85fd78fba58faa9e"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -0.25,
+    "deckTop": 5.84,
+    "soffit": 4.94,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.8059095,
+       52.3312342
+      ],
+      "z": 5.37
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.8061137,
+        52.3314956
+       ],
+       [
+        4.8063167,
+        52.331411
+       ],
+       [
+        4.8063573,
+        52.3314365
+       ],
+       [
+        4.8061548,
+        52.3315215
+       ]
+      ],
+      "nap": -0.25,
+      "source": "BGT ondersteunendwegdeel G0394.0e06de9fc85f4dd89e742a6738f6bb65; AHN DTM n=112 own"
+     },
+     {
+      "ring": [
+       [
+        4.8060663,
+        52.3314658
+       ],
+       [
+        4.8062691,
+        52.3313811
+       ],
+       [
+        4.8063021,
+        52.3314018
+       ],
+       [
+        4.8060992,
+        52.3314865
+       ]
+      ],
+      "nap": -0.18,
+      "source": "BGT wegdeel G0394.efd164be01cf4d18a48020e36244542f; AHN DTM n=88 own"
+     },
+     {
+      "ring": [
+       [
+        4.8060298,
+        52.3314396
+       ],
+       [
+        4.8062306,
+        52.3313569
+       ],
+       [
+        4.8062545,
+        52.3313719
+       ],
+       [
+        4.8060649,
+        52.3314514
+       ]
+      ],
+      "nap": -0.04,
+      "source": "BGT wegdeel G0394.4a3d24d9ab3547b19f6ee403804b3418; AHN DTM n=34 own"
+     },
+     {
+      "ring": [
+       [
+        4.8060992,
+        52.3314865
+       ],
+       [
+        4.8063021,
+        52.3314018
+       ],
+       [
+        4.8063167,
+        52.331411
+       ],
+       [
+        4.8061137,
+        52.3314956
+       ]
+      ],
+      "nap": -0.23,
+      "source": "BGT wegdeel G0394.eba354f1174a4944838d946eafb49a19; AHN DTM n=40 own"
+     },
+     {
+      "ring": [
+       [
+        4.8060519,
+        52.3314568
+       ],
+       [
+        4.8062545,
+        52.3313719
+       ],
+       [
+        4.8062691,
+        52.3313811
+       ],
+       [
+        4.8060663,
+        52.3314658
+       ]
+      ],
+      "nap": -0.14,
+      "source": "BGT wegdeel G0394.7d671b3a93a9481c9c23d90565eb546c; AHN DTM n=41 own"
+     },
+     {
+      "ring": [
+       [
+        4.8058825,
+        52.3313496
+       ],
+       [
+        4.8058899,
+        52.3313452
+       ],
+       [
+        4.8060385,
+        52.331436
+       ],
+       [
+        4.8060298,
+        52.3314396
+       ],
+       [
+        4.8059275,
+        52.3313769
+       ]
+      ],
+      "nap": -0.2,
+      "source": "BGT begroeidterreindeel G0394.42e03e1801b540109de5a43a95c054d3; AHN DTM n=28 strip"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7385236,
+     531438246
+    ],
+    "under": [
+     117364729
+    ],
+    "bgt": [
+     "P0027.7d0f7ad0ea7242098efc360422590357",
+     "P0027.ddbab6ac1f4445ecb96ca8316e45a59e",
+     "P0027.31c31a77f48a48bd85fd78fba58faa9e"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w531438246 (inferred deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel P0027.7d0f7ad0ea7242098efc360422590357 (dek, h 1), P0027.ddbab6ac1f4445ecb96ca8316e45a59e (sloof, h 0), P0027.31c31a77f48a48bd85fd78fba58faa9e (sloof, h 0); clipped to the way's corridor (7 m)",
+     "OSM over: w7385236, w531438246; under: w117364729 Nieuwemeerdijk (tertiary); w117364729 Nieuwemeerdijk (tertiary)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=115329%2C482705%2C115490%2C482865&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=115329%2C482705%2C115490%2C482865&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.8061976,52.3314244 (scripts/crossings/review-sheet.ts auto-oude-haagseweg-6376-4264.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-07-17_10-56-39_00183 (2025-07-17, heading 161)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance 0.02, 0.02, 0.02 m < 2.5 at 3 of 3 crossings; 165 deck-level road samples drawn at ground level). Reader: Oude Haagseweg on the high bridge, at the south approach over the bank road with the houses (panorama 00183 on the bridge). Kept piece 1; piece 2 (saddle 2.83) runs off over the water and the far bank. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 1, over-land 0.09, road-on-deck 1, street-level -0.18, saddle-after-cap 0.01, clearance 4.98, end-step 0.01, grade-sides 0.47."
+   },
+   "reviewed": null
+  },
+  {
    "id": "auto-dolingadreef-3457-5899",
    "label": "the ground under Dolingadreef",
    "area": "viaducts-auto",
@@ -170041,6 +171902,327 @@
    "reviewed": null
   },
   {
+   "id": "auto-subway-4804-4855",
+   "label": "(path) / Elsrijkdreef (secondary) under railway=subway",
+   "area": "viaducts-auto",
+   "kind": "rail-over-road",
+   "at": [
+    4.9706826,
+    52.3260798
+   ],
+   "zone": [
+    [
+     4.9700149,
+     52.3265129
+    ],
+    [
+     4.9700407,
+     52.3264745
+    ],
+    [
+     4.9706527,
+     52.325966
+    ],
+    [
+     4.9707152,
+     52.3259501
+    ],
+    [
+     4.9707776,
+     52.325966
+    ],
+    [
+     4.9707835,
+     52.3259686
+    ],
+    [
+     4.9709104,
+     52.326026
+    ],
+    [
+     4.9709362,
+     52.3260643
+    ],
+    [
+     4.9709104,
+     52.3261027
+    ],
+    [
+     4.9706015,
+     52.3263594
+    ],
+    [
+     4.9702984,
+     52.3266113
+    ],
+    [
+     4.970236,
+     52.3266272
+    ],
+    [
+     4.9701735,
+     52.3266113
+    ],
+    [
+     4.9700407,
+     52.3265513
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9701031,
+        52.3265129
+       ],
+       [
+        4.9704121,
+        52.3262562
+       ],
+       [
+        4.9707152,
+        52.3260043
+       ],
+       [
+        4.9707211,
+        52.326007
+       ],
+       [
+        4.9708421,
+        52.3260617
+       ],
+       [
+        4.970848,
+        52.3260643
+       ],
+       [
+        4.9705391,
+        52.326321
+       ],
+       [
+        4.970236,
+        52.3265729
+       ]
+      ],
+      "carries": "metro",
+      "axisDeg": 143.9,
+      "bgt": [
+       "G0363.be312de692074816a0328de6dd79d3a3"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": 0.93,
+    "deckTop": 7.96,
+    "soffit": 6.86,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9701095,
+       52.3265619
+      ],
+      "z": 7.88
+     },
+     {
+      "at": [
+       4.9707856,
+       52.325991
+      ],
+      "z": 7.97
+     },
+     {
+      "at": [
+       4.9707255,
+       52.32611
+      ],
+      "z": 7.98
+     },
+     {
+      "at": [
+       4.9702049,
+       52.3264737
+      ],
+      "z": 7.94
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9704391,
+        52.3262736
+       ],
+       [
+        4.9706964,
+        52.3260557
+       ],
+       [
+        4.9708004,
+        52.3261039
+       ],
+       [
+        4.9705407,
+        52.3263175
+       ]
+      ],
+      "nap": 1.46,
+      "source": "BGT onbegroeidterreindeel G0363.f3adc58dae75463eac4ac73ab24dbb1a; AHN DTM n=53 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9701911,
+        52.3264399
+       ],
+       [
+        4.9702619,
+        52.3263809
+       ],
+       [
+        4.9704056,
+        52.3264319
+       ],
+       [
+        4.9703238,
+        52.3264998
+       ]
+      ],
+      "nap": 1.18,
+      "source": "BGT ondersteunendwegdeel G0384.890c3182ecb74a1d87cbf05b71f028be; AHN DTM n=48 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9702619,
+        52.3263809
+       ],
+       [
+        4.9703337,
+        52.3263213
+       ],
+       [
+        4.9704701,
+        52.3263783
+       ],
+       [
+        4.9704056,
+        52.3264319
+       ],
+       [
+        4.970262,
+        52.326381
+       ]
+      ],
+      "nap": 0.93,
+      "source": "BGT wegdeel G0451.f17c42b2342c4cc7bb6acba8c8a84673; AHN DTM n=102 own"
+     },
+     {
+      "ring": [
+       [
+        4.9703468,
+        52.3263105
+       ],
+       [
+        4.9704075,
+        52.32626
+       ],
+       [
+        4.9705424,
+        52.3263182
+       ],
+       [
+        4.9704824,
+        52.3263681
+       ]
+      ],
+      "nap": 1.13,
+      "source": "BGT wegdeel G0384.af91e82777ed4aefb5f3be69097e03fd; AHN DTM n=99 own"
+     },
+     {
+      "ring": [
+       [
+        4.9704075,
+        52.32626
+       ],
+       [
+        4.9706687,
+        52.3260429
+       ],
+       [
+        4.9706964,
+        52.3260557
+       ],
+       [
+        4.9704391,
+        52.3262736
+       ]
+      ],
+      "nap": 1.88,
+      "source": "BGT begroeidterreindeel G0363.85917d8b62b44368a1c133487714d56a; AHN DTM n=442 own"
+     },
+     {
+      "ring": [
+       [
+        4.9703337,
+        52.3263213
+       ],
+       [
+        4.9703468,
+        52.3263105
+       ],
+       [
+        4.9704824,
+        52.3263681
+       ],
+       [
+        4.9704701,
+        52.3263783
+       ]
+      ],
+      "nap": 1.17,
+      "source": "BGT ondersteunendwegdeel G0384.857bf6065d2249f6942408f5bc218dd9; AHN DTM n=18 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [],
+    "under": [
+     338873565,
+     436150745,
+     741023252,
+     741023253,
+     1394197548
+    ],
+    "bgt": [
+     "G0363.be312de692074816a0328de6dd79d3a3"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census rail:4_-5@4789,-4834 (inferred deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.be312de692074816a0328de6dd79d3a3 (dek, h 1); clipped to the way's corridor (6 m)",
+     "OSM over: rail:4_-5, rail:4_-5, rail:4_-5, rail:4_-5; under: w338873565 (path); w436150745 Elsrijkdreef (secondary); w436150745 Elsrijkdreef (secondary); w741023252 Provincialeweg (secondary); w741023252 Provincialeweg (secondary); w741023253 Provincialeweg (secondary_link); w741023253 Provincialeweg (secondary_link); w1394197548 (path); w1394197548 (path)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=126522%2C481919%2C126723%2C482195&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=126522%2C481919%2C126723%2C482195&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.9706826,52.3260798 (scripts/crossings/review-sheet.ts auto-subway-4804-4855.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-09-01_11-37-05_06096 (2025-09-01, heading 143)"
+    ],
+    "notes": "Reader: Metro deck over the road junction and the cycle paths (panorama 06096 under it: a column). The saddle of 0.64 comes from the road and paths at different levels under the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.97, over-land 0, road-on-deck 1, street-level 1.17, saddle-after-cap 0.64, clearance 4.98, end-step 0.04, grade-sides 0.08, rail-axis 143.9."
+   },
+   "reviewed": {
+    "by": "lane 0-B2",
+    "on": "2026-12-17",
+    "verdict": "confirmed"
+   }
+  },
+  {
    "id": "auto-subway-4848-4920",
    "label": "Strandvlietpad (cycleway) / (subway) under railway=subway",
    "area": "viaducts-auto",
@@ -170571,6 +172753,1525 @@
      "rail-axis"
     ],
     "at": "2026-12-17"
+   },
+   "reviewed": null
+  },
+  {
+   "id": "auto-elsrijkdreef-4808-4933",
+   "label": "(path) / Strandvlietpad (cycleway) under Elsrijkdreef",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.970747,
+    52.325374
+   ],
+   "zone": [
+    [
+     4.9704155,
+     52.3252907
+    ],
+    [
+     4.9704414,
+     52.3252523
+    ],
+    [
+     4.9705841,
+     52.3250965
+    ],
+    [
+     4.9706466,
+     52.3250806
+    ],
+    [
+     4.9707874,
+     52.3251163
+    ],
+    [
+     4.9708499,
+     52.3251322
+    ],
+    [
+     4.9709976,
+     52.3251826
+    ],
+    [
+     4.9710235,
+     52.3252209
+    ],
+    [
+     4.9709976,
+     52.3252593
+    ],
+    [
+     4.9708457,
+     52.3254252
+    ],
+    [
+     4.9707833,
+     52.3254411
+    ],
+    [
+     4.9707209,
+     52.3254252
+    ],
+    [
+     4.9706466,
+     52.3253997
+    ],
+    [
+     4.9705384,
+     52.3253624
+    ],
+    [
+     4.9704414,
+     52.3253291
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9705038,
+        52.3252907
+       ],
+       [
+        4.9706466,
+        52.3251348
+       ],
+       [
+        4.9706796,
+        52.3251463
+       ],
+       [
+        4.9706797,
+        52.3251462
+       ],
+       [
+        4.9707786,
+        52.3251803
+       ],
+       [
+        4.9707874,
+        52.3251706
+       ],
+       [
+        4.9709352,
+        52.3252209
+       ],
+       [
+        4.9707833,
+        52.3253868
+       ],
+       [
+        4.970709,
+        52.3253613
+       ],
+       [
+        4.9706909,
+        52.3253551
+       ],
+       [
+        4.9706008,
+        52.3253241
+       ],
+       [
+        4.9705905,
+        52.3253205
+       ]
+      ],
+      "carries": "road",
+      "bgt": [
+       "G0363.3dc2f5cce0a64361b13dfcc3c326b970"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -3.07,
+    "deckTop": 1.72,
+    "soffit": 0.82,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9706171,
+       52.3253715
+      ],
+      "z": 1.62
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9705456,
+        52.325245
+       ],
+       [
+        4.9705787,
+        52.3252089
+       ],
+       [
+        4.9708591,
+        52.3253041
+       ],
+       [
+        4.9708253,
+        52.3253409
+       ],
+       [
+        4.9705456,
+        52.325245
+       ]
+      ],
+      "nap": -3.07,
+      "source": "BGT wegdeel G0363.ef59d630251c4a0c9a9e39f18b4f2cf8; AHN DTM n=65 own"
+     },
+     {
+      "ring": [
+       [
+        4.9705787,
+        52.3252089
+       ],
+       [
+        4.9705959,
+        52.3251902
+       ],
+       [
+        4.9706112,
+        52.325195
+       ],
+       [
+        4.9706167,
+        52.3251891
+       ],
+       [
+        4.9708828,
+        52.3252782
+       ],
+       [
+        4.9708591,
+        52.3253041
+       ],
+       [
+        4.9705922,
+        52.3252135
+       ]
+      ],
+      "nap": -3.03,
+      "source": "BGT wegdeel G0363.e4d694d2b8de4a0a81708a8c0edfe5fd; AHN DTM n=46 own"
+     },
+     {
+      "ring": [
+       [
+        4.9705296,
+        52.3252625
+       ],
+       [
+        4.9705456,
+        52.325245
+       ],
+       [
+        4.9708253,
+        52.3253409
+       ],
+       [
+        4.9708091,
+        52.3253586
+       ]
+      ],
+      "nap": -2.93,
+      "source": "BGT wegdeel G0363.fc13262613094b43a05d27711d01a606; AHN DTM n=16 own"
+     },
+     {
+      "ring": [
+       [
+        4.9705959,
+        52.3251902
+       ],
+       [
+        4.9706079,
+        52.325177
+       ],
+       [
+        4.9708878,
+        52.3252727
+       ],
+       [
+        4.9709019,
+        52.3252573
+       ],
+       [
+        4.9708828,
+        52.3252782
+       ],
+       [
+        4.9706167,
+        52.3251891
+       ],
+       [
+        4.9706112,
+        52.325195
+       ]
+      ],
+      "nap": -3.06,
+      "source": "BGT begroeidterreindeel G0363.226f24b0f3c44123a37ddd314f6d4738; AHN DTM n=37 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     457982145,
+     1429694913,
+     1429694914
+    ],
+    "under": [
+     338873565,
+     1393630960
+    ],
+    "bgt": [
+     "G0363.3dc2f5cce0a64361b13dfcc3c326b970"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w1429694913 (not a deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.3dc2f5cce0a64361b13dfcc3c326b970 (dek, h 1); clipped to the way's corridor (8.5 m)",
+     "OSM over: w457982145, w1429694913, w1429694914; under: w338873565 (path); w1393630960 Strandvlietpad (cycleway); w1393630960 Strandvlietpad (cycleway); w1393630960 Strandvlietpad (cycleway)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=126522%2C481919%2C126723%2C482195&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=126522%2C481919%2C126723%2C482195&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.970747,52.325374 (scripts/crossings/review-sheet.ts auto-elsrijkdreef-4808-4933.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-09-01_11-37-05_06071 (2025-09-01, heading 40)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance 0.10, 0.04, 0.11 m < 2.5 at 3 of 3 crossings; 83 deck-level road samples drawn at ground level). Reader: Elsrijkdreef on its bridge, both pieces over the bank paths beside the water (panorama 06071 at the stop on the road). The end-step of 2.89 is checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.95, over-land 0.11, road-on-deck 0.93, street-level -3.09, saddle-after-cap 0.05, clearance 3.75, end-step 2.89, grade-sides 0.1."
+   },
+   "reviewed": null
+  },
+  {
+   "id": "auto-elsrijkdreef-4822-4973",
+   "label": "(footway) under Elsrijkdreef",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.9709473,
+    52.3250094
+   ],
+   "zone": [
+    [
+     4.9706448,
+     52.3250404
+    ],
+    [
+     4.9706707,
+     52.325002
+    ],
+    [
+     4.9708222,
+     52.3248366
+    ],
+    [
+     4.9708846,
+     52.3248207
+    ],
+    [
+     4.9709471,
+     52.3248366
+    ],
+    [
+     4.9710398,
+     52.3248684
+    ],
+    [
+     4.9711353,
+     52.3249013
+    ],
+    [
+     4.9712265,
+     52.3249327
+    ],
+    [
+     4.9712524,
+     52.324971
+    ],
+    [
+     4.9712265,
+     52.3250094
+    ],
+    [
+     4.9710843,
+     52.3251647
+    ],
+    [
+     4.9710219,
+     52.3251806
+    ],
+    [
+     4.9709842,
+     52.3251808
+    ],
+    [
+     4.9709218,
+     52.3251649
+    ],
+    [
+     4.97082,
+     52.3251301
+    ],
+    [
+     4.9707034,
+     52.32509
+    ],
+    [
+     4.9706707,
+     52.3250787
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9707331,
+        52.3250404
+       ],
+       [
+        4.9708846,
+        52.3248749
+       ],
+       [
+        4.9709082,
+        52.324883
+       ],
+       [
+        4.9709774,
+        52.3249068
+       ],
+       [
+        4.9709782,
+        52.3249071
+       ],
+       [
+        4.9710728,
+        52.3249396
+       ],
+       [
+        4.971075,
+        52.3249404
+       ],
+       [
+        4.9711641,
+        52.324971
+       ],
+       [
+        4.9710219,
+        52.3251264
+       ],
+       [
+        4.9709933,
+        52.3251166
+       ],
+       [
+        4.9709842,
+        52.3251265
+       ],
+       [
+        4.9708824,
+        52.3250916
+       ],
+       [
+        4.9708824,
+        52.3250917
+       ],
+       [
+        4.9708081,
+        52.3250661
+       ],
+       [
+        4.9707658,
+        52.3250516
+       ],
+       [
+        4.9707658,
+        52.3250516
+       ]
+      ],
+      "carries": "road",
+      "bgt": [
+       "G0363.3dc2f5cce0a64361b13dfcc3c326b970"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -2.75,
+    "deckTop": 1.74,
+    "soffit": 0.84,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9710535,
+       52.3248913
+      ],
+      "z": 1.51
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.970818,
+        52.3249477
+       ],
+       [
+        4.9708588,
+        52.3249031
+       ],
+       [
+        4.9711383,
+        52.3249992
+       ],
+       [
+        4.9710965,
+        52.3250449
+       ],
+       [
+        4.970818,
+        52.3249477
+       ]
+      ],
+      "nap": -2.59,
+      "source": "BGT begroeidterreindeel G0363.59a0b311f3594f3b9cccb2e4908c93ef; AHN DTM n=69 own"
+     },
+     {
+      "ring": [
+       [
+        4.9707968,
+        52.3249708
+       ],
+       [
+        4.970818,
+        52.3249477
+       ],
+       [
+        4.9710965,
+        52.3250449
+       ],
+       [
+        4.9710753,
+        52.325068
+       ]
+      ],
+      "nap": -2.64,
+      "source": "BGT wegdeel G0363.2304c5e6537e45f2a07df0bfce374d9c; AHN DTM n=64 own"
+     },
+     {
+      "ring": [
+       [
+        4.9707812,
+        52.3249879
+       ],
+       [
+        4.9707968,
+        52.3249708
+       ],
+       [
+        4.9710753,
+        52.325068
+       ],
+       [
+        4.9710645,
+        52.3250798
+       ]
+      ],
+      "nap": -2.75,
+      "source": "BGT begroeidterreindeel G0363.e67e1250568f42908c0c778bde052285; AHN DTM n=21 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     457982145,
+     1429694913,
+     1429694914
+    ],
+    "under": [
+     108389212,
+     222452177
+    ],
+    "bgt": [
+     "G0363.3dc2f5cce0a64361b13dfcc3c326b970"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w1429694913 (not a deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.3dc2f5cce0a64361b13dfcc3c326b970 (dek, h 1); clipped to the way's corridor (8.5 m)",
+     "OSM over: w457982145, w1429694913, w1429694914; under: w108389212 (footway); w108389212 (footway); w108389212 (footway); w222452177 (footway)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=126522%2C481919%2C126723%2C482195&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=126522%2C481919%2C126723%2C482195&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.9709473,52.3250094 (scripts/crossings/review-sheet.ts auto-elsrijkdreef-4822-4973.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-09-01_11-37-05_06063 (2025-09-01, heading 249)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance none drawn, 0.00, 0.00 m < 2.5 at 3 of 3 crossings; deck-end step 0.12, 0.06 m > 0.05; road drawn on the deck at 47 of 63 stations (< 90 %); 63 deck-level road samples drawn at ground level). Reader: Elsrijkdreef on its bridge, both pieces over the bank paths beside the water (panorama 06071 at the stop on the road). The end-step of 2.89 is checked under the drawn ground by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.95, over-land 0.11, road-on-deck 1, street-level -2.66, saddle-after-cap 0.14, clearance 3.43, end-step 0.08, grade-sides 0.23."
+   },
+   "reviewed": null
+  },
+  {
+   "id": "auto-burgemeester-stramanweg-1893-6769",
+   "label": "Burgemeester Stramanweg (primary) / (motorway) under Burgemeester Stramanweg",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.927853,
+    52.308761
+   ],
+   "zone": [
+    [
+     4.9269178,
+     52.3083559
+    ],
+    [
+     4.9269437,
+     52.3083175
+    ],
+    [
+     4.927029,
+     52.3082366
+    ],
+    [
+     4.9270371,
+     52.3082316
+    ],
+    [
+     4.9270995,
+     52.3082157
+    ],
+    [
+     4.9271619,
+     52.3082316
+    ],
+    [
+     4.9279685,
+     52.3086881
+    ],
+    [
+     4.9279943,
+     52.3087265
+    ],
+    [
+     4.9279685,
+     52.3087648
+    ],
+    [
+     4.9279668,
+     52.3087665
+    ],
+    [
+     4.9278782,
+     52.3088514
+    ],
+    [
+     4.9278158,
+     52.3088673
+    ],
+    [
+     4.9277533,
+     52.3088514
+    ],
+    [
+     4.9269818,
+     52.3084158
+    ],
+    [
+     4.9269437,
+     52.3083943
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9270061,
+        52.3083559
+       ],
+       [
+        4.9270075,
+        52.3083551
+       ],
+       [
+        4.9270219,
+        52.3083467
+       ],
+       [
+        4.9270579,
+        52.3083672
+       ],
+       [
+        4.9270579,
+        52.3083672
+       ],
+       [
+        4.9270605,
+        52.3083647
+       ],
+       [
+        4.9270828,
+        52.3083432
+       ],
+       [
+        4.9270911,
+        52.3083353
+       ],
+       [
+        4.9271247,
+        52.308303
+       ],
+       [
+        4.9271255,
+        52.3083022
+       ],
+       [
+        4.9271257,
+        52.308302
+       ],
+       [
+        4.9271294,
+        52.3082986
+       ],
+       [
+        4.927098,
+        52.3082794
+       ],
+       [
+        4.9270985,
+        52.308279
+       ],
+       [
+        4.9270914,
+        52.308275
+       ],
+       [
+        4.9270993,
+        52.3082701
+       ],
+       [
+        4.9270995,
+        52.30827
+       ],
+       [
+        4.9271124,
+        52.3082775
+       ],
+       [
+        4.9271399,
+        52.3082929
+       ],
+       [
+        4.9271533,
+        52.3083009
+       ],
+       [
+        4.9271532,
+        52.3083011
+       ],
+       [
+        4.9271538,
+        52.3083014
+       ],
+       [
+        4.9271954,
+        52.3083255
+       ],
+       [
+        4.9272175,
+        52.3083382
+       ],
+       [
+        4.9277311,
+        52.3086298
+       ],
+       [
+        4.927778,
+        52.3086559
+       ],
+       [
+        4.9277813,
+        52.3086577
+       ],
+       [
+        4.9278106,
+        52.3086739
+       ],
+       [
+        4.9278682,
+        52.3087058
+       ],
+       [
+        4.9278819,
+        52.3087134
+       ],
+       [
+        4.9278893,
+        52.3087175
+       ],
+       [
+        4.9279061,
+        52.3087265
+       ],
+       [
+        4.9279044,
+        52.3087281
+       ],
+       [
+        4.9278957,
+        52.3087363
+       ],
+       [
+        4.9278632,
+        52.3087675
+       ],
+       [
+        4.9278266,
+        52.3088026
+       ],
+       [
+        4.9278158,
+        52.308813
+       ],
+       [
+        4.9270443,
+        52.3083775
+       ]
+      ],
+      "carries": "road",
+      "bgt": [
+       "P0027.64f17154b43b457cadd9ca70101ba83b"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -3.57,
+    "deckTop": 3.2,
+    "soffit": 2.3,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9278964,
+       52.3087854
+      ],
+      "z": 3.06
+     },
+     {
+      "at": [
+       4.9270406,
+       52.3083046
+      ],
+      "z": 3.03
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9271593,
+        52.3084424
+       ],
+       [
+        4.9272529,
+        52.3083584
+       ],
+       [
+        4.9275072,
+        52.3085027
+       ],
+       [
+        4.927418,
+        52.3085885
+       ]
+      ],
+      "nap": -3.36,
+      "source": "BGT wegdeel L0002.4145f4ddbd7542d2af184938f6004e25; AHN DTM n=430 own"
+     },
+     {
+      "ring": [
+       [
+        4.9274685,
+        52.308617
+       ],
+       [
+        4.9275574,
+        52.3085312
+       ],
+       [
+        4.9277776,
+        52.3086556
+       ],
+       [
+        4.9276914,
+        52.3087428
+       ]
+      ],
+      "nap": -3.32,
+      "source": "BGT wegdeel G0363.84a07a3f8205466188245108b5b8a0bb; AHN DTM n=364 own"
+     },
+     {
+      "ring": [
+       [
+        4.927418,
+        52.3085885
+       ],
+       [
+        4.9275072,
+        52.3085027
+       ],
+       [
+        4.9275574,
+        52.3085312
+       ],
+       [
+        4.9274685,
+        52.308617
+       ]
+      ],
+      "nap": -3.14,
+      "source": "BGT ondersteunendwegdeel L0002.d950634ef0154fe3b97ee9f9211ad9e6; AHN DTM n=82 own"
+     },
+     {
+      "ring": [
+       [
+        4.9276914,
+        52.3087428
+       ],
+       [
+        4.9277776,
+        52.3086556
+       ],
+       [
+        4.927812,
+        52.3086747
+       ],
+       [
+        4.9277222,
+        52.3087601
+       ]
+      ],
+      "nap": -3.55,
+      "source": "BGT ondersteunendwegdeel L0002.01fe692032194787ad81b0dc89a5452b; AHN DTM n=66 own"
+     },
+     {
+      "ring": [
+       [
+        4.9271407,
+        52.3084319
+       ],
+       [
+        4.927231,
+        52.3083459
+       ],
+       [
+        4.9272529,
+        52.3083584
+       ],
+       [
+        4.9271593,
+        52.3084424
+       ]
+      ],
+      "nap": -3.57,
+      "source": "BGT ondersteunendwegdeel L0002.fafb29abde2d471f8079e4fb2046dbde; AHN DTM n=53 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7051789,
+     7051790,
+     9418902,
+     49065734
+    ],
+    "under": [
+     7051756,
+     7051867,
+     7051884,
+     1172090513
+    ],
+    "bgt": [
+     "G0363.6ebf9bbf6501424b8b9c9138f53838c4",
+     "P0027.64f17154b43b457cadd9ca70101ba83b"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w49065734 (not a deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.6ebf9bbf6501424b8b9c9138f53838c4 (dek, h 1), P0027.64f17154b43b457cadd9ca70101ba83b (dek, h 1); clipped to the way's corridor (9 m)",
+     "OSM over: w7051789, w7051790, w9418902, w49065734; under: w7051756 Burgemeester Stramanweg (primary); w7051867 (motorway); w7051884 (motorway); w1172090513 (motorway_link)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=123574%2C480070%2C123738%2C480233&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=123574%2C480070%2C123738%2C480233&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.927853,52.308761 (scripts/crossings/review-sheet.ts auto-burgemeester-stramanweg-1893-6769.jpg)"
+    ],
+    "panoramas": [
+     "TMX7316010203-002611_pano_0007_004374 (2022-06-20, heading 83)"
+    ],
+    "notes": "Reader: Burgemeester Stramanweg on a deck over the motorway (panorama 004374 on the deck). Both pieces kept; piece 2's clearance of 1.5 comes from the slope polygon at the deck's edge. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.96, over-land 0, road-on-deck 1, street-level -3.27, saddle-after-cap 0.09, clearance 5.44, end-step 0.03, grade-sides 0.17."
+   },
+   "reviewed": {
+    "by": "lane 0-B2",
+    "on": "2026-12-17",
+    "verdict": "confirmed"
+   }
+  },
+  {
+   "id": "auto-burgemeester-stramanweg-1884-6797",
+   "label": "(motorway) / (cycleway) under Burgemeester Stramanweg",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.9277126,
+    52.308514
+   ],
+   "zone": [
+    [
+     4.9270835,
+     52.308259
+    ],
+    [
+     4.9271093,
+     52.3082206
+    ],
+    [
+     4.9271206,
+     52.3082097
+    ],
+    [
+     4.9272265,
+     52.3081068
+    ],
+    [
+     4.9272658,
+     52.3080687
+    ],
+    [
+     4.9272681,
+     52.3080665
+    ],
+    [
+     4.9272938,
+     52.3080455
+    ],
+    [
+     4.9273167,
+     52.3080329
+    ],
+    [
+     4.9273791,
+     52.308017
+    ],
+    [
+     4.9274415,
+     52.3080329
+    ],
+    [
+     4.9282038,
+     52.3084641
+    ],
+    [
+     4.9282296,
+     52.3085025
+    ],
+    [
+     4.9282038,
+     52.3085409
+    ],
+    [
+     4.9279928,
+     52.3087416
+    ],
+    [
+     4.9279304,
+     52.3087575
+    ],
+    [
+     4.9278679,
+     52.3087416
+    ],
+    [
+     4.9278523,
+     52.308733
+    ],
+    [
+     4.927852,
+     52.3087328
+    ],
+    [
+     4.9278441,
+     52.3087283
+    ],
+    [
+     4.9271165,
+     52.3083148
+    ],
+    [
+     4.9270906,
+     52.3082764
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9271717,
+        52.308259
+       ],
+       [
+        4.9271724,
+        52.3082583
+       ],
+       [
+        4.927183,
+        52.3082481
+       ],
+       [
+        4.9271862,
+        52.3082449
+       ],
+       [
+        4.9271864,
+        52.3082447
+       ],
+       [
+        4.927204,
+        52.3082276
+       ],
+       [
+        4.927206,
+        52.3082257
+       ],
+       [
+        4.9272304,
+        52.308202
+       ],
+       [
+        4.9272372,
+        52.3081954
+       ],
+       [
+        4.9272438,
+        52.3081891
+       ],
+       [
+        4.9272634,
+        52.3081701
+       ],
+       [
+        4.9272637,
+        52.3081697
+       ],
+       [
+        4.9272779,
+        52.308156
+       ],
+       [
+        4.9272889,
+        52.3081452
+       ],
+       [
+        4.9272954,
+        52.308139
+       ],
+       [
+        4.927304,
+        52.3081306
+       ],
+       [
+        4.9273182,
+        52.3081168
+       ],
+       [
+        4.9273195,
+        52.3081156
+       ],
+       [
+        4.9273266,
+        52.3081087
+       ],
+       [
+        4.9273283,
+        52.308107
+       ],
+       [
+        4.9273305,
+        52.3081049
+       ],
+       [
+        4.9273332,
+        52.3081065
+       ],
+       [
+        4.9273335,
+        52.3081062
+       ],
+       [
+        4.9273348,
+        52.3081049
+       ],
+       [
+        4.9273361,
+        52.3081037
+       ],
+       [
+        4.9273407,
+        52.3080991
+       ],
+       [
+        4.9273434,
+        52.3080965
+       ],
+       [
+        4.9273448,
+        52.3080951
+       ],
+       [
+        4.9273545,
+        52.3080856
+       ],
+       [
+        4.9273562,
+        52.3080839
+       ],
+       [
+        4.9273585,
+        52.3080852
+       ],
+       [
+        4.9273791,
+        52.3080712
+       ],
+       [
+        4.9273819,
+        52.3080729
+       ],
+       [
+        4.9281111,
+        52.3084858
+       ],
+       [
+        4.9281172,
+        52.3084893
+       ],
+       [
+        4.9281238,
+        52.308493
+       ],
+       [
+        4.9281413,
+        52.3085025
+       ],
+       [
+        4.9281356,
+        52.3085078
+       ],
+       [
+        4.9281017,
+        52.3085391
+       ],
+       [
+        4.9280994,
+        52.3085412
+       ],
+       [
+        4.9280953,
+        52.308545
+       ],
+       [
+        4.9280932,
+        52.3085469
+       ],
+       [
+        4.9280577,
+        52.3085812
+       ],
+       [
+        4.9280456,
+        52.3085928
+       ],
+       [
+        4.9280136,
+        52.3086234
+       ],
+       [
+        4.9280062,
+        52.3086305
+       ],
+       [
+        4.9279751,
+        52.3086604
+       ],
+       [
+        4.927939,
+        52.3086949
+       ],
+       [
+        4.9279325,
+        52.3087011
+       ],
+       [
+        4.9279304,
+        52.3087032
+       ],
+       [
+        4.9279148,
+        52.3086946
+       ],
+       [
+        4.9279144,
+        52.3086944
+       ],
+       [
+        4.9279128,
+        52.3086935
+       ],
+       [
+        4.9279065,
+        52.3086899
+       ],
+       [
+        4.9278765,
+        52.3086729
+       ],
+       [
+        4.9278685,
+        52.3086683
+       ],
+       [
+        4.9271789,
+        52.3082764
+       ],
+       [
+        4.9271876,
+        52.308268
+       ],
+       [
+        4.9271752,
+        52.308261
+       ]
+      ],
+      "carries": "road",
+      "bgt": [
+       "G0363.6ebf9bbf6501424b8b9c9138f53838c4"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -3.46,
+    "deckTop": 3.17,
+    "soffit": 2.27,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9280084,
+       52.3086804
+      ],
+      "z": 3.09
+     },
+     {
+      "at": [
+       4.9273335,
+       52.3080887
+      ],
+      "z": 3.04
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9272802,
+        52.3083339
+       ],
+       [
+        4.9274978,
+        52.3081385
+       ],
+       [
+        4.9277413,
+        52.3082764
+       ],
+       [
+        4.9275332,
+        52.3084778
+       ]
+      ],
+      "nap": -3.33,
+      "source": "BGT wegdeel L0002.4145f4ddbd7542d2af184938f6004e25; AHN DTM n=480 own"
+     },
+     {
+      "ring": [
+       [
+        4.9275832,
+        52.3085062
+       ],
+       [
+        4.927793,
+        52.3083057
+       ],
+       [
+        4.9280058,
+        52.3084262
+       ],
+       [
+        4.9278023,
+        52.3086307
+       ]
+      ],
+      "nap": -3.29,
+      "source": "BGT wegdeel G0363.84a07a3f8205466188245108b5b8a0bb; AHN DTM n=407 own"
+     },
+     {
+      "ring": [
+       [
+        4.9275332,
+        52.3084778
+       ],
+       [
+        4.9277413,
+        52.3082764
+       ],
+       [
+        4.927793,
+        52.3083057
+       ],
+       [
+        4.9275832,
+        52.3085062
+       ]
+      ],
+      "nap": -3.09,
+      "source": "BGT ondersteunendwegdeel L0002.d950634ef0154fe3b97ee9f9211ad9e6; AHN DTM n=96 own"
+     },
+     {
+      "ring": [
+       [
+        4.9278023,
+        52.3086307
+       ],
+       [
+        4.9280058,
+        52.3084262
+       ],
+       [
+        4.9280482,
+        52.3084502
+       ],
+       [
+        4.9278374,
+        52.3086506
+       ]
+      ],
+      "nap": -3.41,
+      "source": "BGT ondersteunendwegdeel L0002.01fe692032194787ad81b0dc89a5452b; AHN DTM n=137 own"
+     },
+     {
+      "ring": [
+       [
+        4.9272572,
+        52.3083209
+       ],
+       [
+        4.9274641,
+        52.3081194
+       ],
+       [
+        4.9274978,
+        52.3081385
+       ],
+       [
+        4.9272802,
+        52.3083339
+       ]
+      ],
+      "nap": -3.46,
+      "source": "BGT ondersteunendwegdeel L0002.fafb29abde2d471f8079e4fb2046dbde; AHN DTM n=103 own"
+     },
+     {
+      "ring": [
+       [
+        4.9279065,
+        52.3086899
+       ],
+       [
+        4.9281172,
+        52.3084893
+       ],
+       [
+        4.9281413,
+        52.3085025
+       ],
+       [
+        4.9279304,
+        52.3087032
+       ],
+       [
+        4.9279065,
+        52.3086899
+       ]
+      ],
+      "nap": 0.77,
+      "source": "BGT onbegroeidterreindeel G0363.764306359a234e6f9d9abc07347c78b1; AHN DTM n=17 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7051789,
+     7051790,
+     9418902,
+     49065734
+    ],
+    "under": [
+     7051867,
+     7051884,
+     220036413,
+     776070362,
+     1172090513
+    ],
+    "bgt": [
+     "G0363.6ebf9bbf6501424b8b9c9138f53838c4",
+     "P0027.64f17154b43b457cadd9ca70101ba83b"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w49065734 (not a deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.6ebf9bbf6501424b8b9c9138f53838c4 (dek, h 1), P0027.64f17154b43b457cadd9ca70101ba83b (dek, h 1); clipped to the way's corridor (9 m)",
+     "OSM over: w7051789, w7051790, w9418902, w49065734; under: w7051867 (motorway); w7051867 (motorway); w7051867 (motorway); w7051884 (motorway); w7051884 (motorway); w7051884 (motorway); w220036413 (cycleway); w776070362 Burgemeester Stramanweg (primary); w1172090513 (motorway_link); w1172090513 (motorway_link); w1172090513 (motorway_link)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=123574%2C480070%2C123738%2C480233&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=123574%2C480070%2C123738%2C480233&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.9277126,52.308514 (scripts/crossings/review-sheet.ts auto-burgemeester-stramanweg-1884-6797.jpg)"
+    ],
+    "panoramas": [
+     "recording_2024-10-15_11-19-35_01871 (2024-10-15, heading 175)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (deck-end step 0.09, 0.08 m > 0.05). Reader: Burgemeester Stramanweg on a deck over the motorway (panorama 004374 on the deck). Both pieces kept; piece 2's clearance of 1.5 comes from the slope polygon at the deck's edge. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.96, over-land 0, road-on-deck 1, street-level -3.25, saddle-after-cap 0.1, clearance 1.5, end-step 0.08, grade-sides 0.13."
    },
    "reviewed": null
   },
@@ -171325,6 +175026,326 @@
     "ortho": [],
     "panoramas": [],
     "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance 0.00 m < 2.5 at 1 of 1 crossings; deck-end step 0.18 m > 0.05; 229 deck-level road samples drawn at ground level); the automatic checks passed (bgt-deck, over-land, road-on-deck, street-level, saddle-after-cap, clearance, end-step, grade-sides). Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.7, over-land 0.04, road-on-deck 1, street-level 0.33, saddle-after-cap 0.03, clearance 6.46, end-step 0, grade-sides 0."
+   },
+   "reviewed": null
+  },
+  {
+   "id": "auto-bijlmerdreef-3436-6103",
+   "label": "Bijlmerdreef (tertiary) / (footway) under Bijlmerdreef",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.950555,
+    52.31479
+   ],
+   "zone": [
+    [
+     4.9504149,
+     52.3148424
+    ],
+    [
+     4.9504407,
+     52.314804
+    ],
+    [
+     4.9506041,
+     52.3146253
+    ],
+    [
+     4.9506665,
+     52.3146094
+    ],
+    [
+     4.9507289,
+     52.3146253
+    ],
+    [
+     4.9512022,
+     52.3147885
+    ],
+    [
+     4.9512281,
+     52.3148269
+    ],
+    [
+     4.9512022,
+     52.3148652
+    ],
+    [
+     4.9511414,
+     52.314932
+    ],
+    [
+     4.9510554,
+     52.3150263
+    ],
+    [
+     4.9510448,
+     52.3150367
+    ],
+    [
+     4.9509823,
+     52.3150526
+    ],
+    [
+     4.9509199,
+     52.3150367
+    ],
+    [
+     4.9504574,
+     52.3148865
+    ],
+    [
+     4.9504407,
+     52.3148807
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9505032,
+        52.3148424
+       ],
+       [
+        4.9505328,
+        52.31481
+       ],
+       [
+        4.9506404,
+        52.3146927
+       ],
+       [
+        4.9506565,
+        52.3146751
+       ],
+       [
+        4.9506616,
+        52.3146692
+       ],
+       [
+        4.9506665,
+        52.3146637
+       ],
+       [
+        4.9511398,
+        52.3148269
+       ],
+       [
+        4.9511348,
+        52.3148324
+       ],
+       [
+        4.9511295,
+        52.3148382
+       ],
+       [
+        4.9511136,
+        52.3148556
+       ],
+       [
+        4.951079,
+        52.3148936
+       ],
+       [
+        4.9510667,
+        52.3149071
+       ],
+       [
+        4.9510527,
+        52.3149224
+       ],
+       [
+        4.950993,
+        52.3149879
+       ],
+       [
+        4.9509922,
+        52.3149877
+       ],
+       [
+        4.9509823,
+        52.3149984
+       ],
+       [
+        4.9505261,
+        52.3148413
+       ],
+       [
+        4.9505199,
+        52.3148481
+       ]
+      ],
+      "carries": "road",
+      "bgt": [
+       "G0363.f90507f2defc4ef1896a18db53c42e48"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -2.89,
+    "deckTop": 1.72,
+    "soffit": 0.82,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9510824,
+       52.3149706
+      ],
+      "z": 1.56
+     },
+     {
+      "at": [
+       4.9505036,
+       52.3147724
+      ],
+      "z": 1.57
+     },
+     {
+      "at": [
+       4.951171,
+       52.3148611
+      ],
+      "z": 1.89
+     },
+     {
+      "at": [
+       4.950604,
+       52.3146599
+      ],
+      "z": 1.66
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9505194,
+        52.3148344
+       ],
+       [
+        4.950526,
+        52.314827
+       ],
+       [
+        4.950536,
+        52.3148305
+       ],
+       [
+        4.9506013,
+        52.3147591
+       ],
+       [
+        4.9507588,
+        52.3146955
+       ],
+       [
+        4.9509974,
+        52.3147778
+       ],
+       [
+        4.9508432,
+        52.3149459
+       ],
+       [
+        4.9505205,
+        52.3148348
+       ]
+      ],
+      "nap": -2.79,
+      "source": "BGT wegdeel G0363.b92a95fca02144e59fb4eb8c95414f9c; AHN DTM n=159 own"
+     },
+     {
+      "ring": [
+       [
+        4.9508432,
+        52.3149459
+       ],
+       [
+        4.9509974,
+        52.3147778
+       ],
+       [
+        4.9510549,
+        52.3147976
+       ],
+       [
+        4.9509007,
+        52.3149656
+       ]
+      ],
+      "nap": -2.89,
+      "source": "BGT wegdeel G0363.d139bb7586fb4cfdbd53bd8634d3e564; AHN DTM n=61 own"
+     },
+     {
+      "ring": [
+       [
+        4.9505108,
+        52.314845
+       ],
+       [
+        4.9505205,
+        52.3148348
+       ],
+       [
+        4.9508432,
+        52.3149459
+       ],
+       [
+        4.9508406,
+        52.3149496
+       ],
+       [
+        4.9505261,
+        52.3148413
+       ],
+       [
+        4.9505199,
+        52.3148481
+       ]
+      ],
+      "nap": -2.67,
+      "source": "BGT wegdeel G0363.b63a4e755415476b93789f8cb2285b94; AHN DTM n=51 strip"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     33622252,
+     194361057,
+     1464222310,
+     1464227642
+    ],
+    "under": [
+     777345106,
+     777345115,
+     1464222304,
+     1464222309,
+     1464227640,
+     1464227641
+    ],
+    "bgt": [
+     "G0363.f90507f2defc4ef1896a18db53c42e48"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w1464222310 (not a deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.f90507f2defc4ef1896a18db53c42e48 (-, h 1); clipped to the way's corridor (8 m)",
+     "OSM over: w33622252, w194361057, w1464222310, w1464227642; under: w777345106 Bijlmerdreef (tertiary); w777345115 Bijlmerdreef (tertiary); w1464222304 (footway); w1464222309 (footway); w1464227640 (footway); w1464227641 (footway)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=125177%2C480791%2C125310%2C480916&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=125177%2C480791%2C125310%2C480916&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.950555,52.31479 (scripts/crossings/review-sheet.ts auto-bijlmerdreef-3436-6103.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-09-01_06-33-45_08154 (2025-09-01, heading 221)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (deck-end step 0.09, 0.55, 2.35 m > 0.05). Reader: Bijlmerdreef on a deck over the road in the cutting by the station square (panorama 08154 on the road). Deck 1.72 over the cut at -2.89. End-step 1.69 is checked by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.98, over-land 0, road-on-deck 0.94, street-level 1.66, saddle-after-cap 0, clearance 3.49, end-step 1.69, grade-sides 0.17, layer-agrees 0."
    },
    "reviewed": null
   },
@@ -173085,6 +177106,1038 @@
     "ortho": [],
     "panoramas": [],
     "notes": "Out of the runtime: check:viaducts fails on the drawn ground (edge faults 456.7 m2 and no ceiling in check-viaducts.edges.json); the automatic checks passed (bgt-deck, over-land, road-on-deck, street-level, saddle-after-cap, clearance, end-step, grade-sides, rail-axis). Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.99, over-land 0.05, road-on-deck 0.92, street-level 0.32, saddle-after-cap 0.02, clearance 3.29, end-step 0.09, grade-sides 0.12, rail-axis 45.1."
+   },
+   "reviewed": null
+  },
+  {
+   "id": "auto-bijlmerdreef-3619-6012",
+   "label": "Bijlmerdreef (secondary) / (footway) under Bijlmerdreef",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.953242,
+    52.315613
+   ],
+   "zone": [
+    [
+     4.9528044,
+     52.3156529
+    ],
+    [
+     4.9528303,
+     52.3156146
+    ],
+    [
+     4.9529891,
+     52.3154356
+    ],
+    [
+     4.9530515,
+     52.3154197
+    ],
+    [
+     4.9533477,
+     52.3154363
+    ],
+    [
+     4.9534101,
+     52.3154522
+    ],
+    [
+     4.9534288,
+     52.3154586
+    ],
+    [
+     4.9534547,
+     52.315497
+    ],
+    [
+     4.9534302,
+     52.3155594
+    ],
+    [
+     4.9534043,
+     52.3155978
+    ],
+    [
+     4.9533584,
+     52.3156548
+    ],
+    [
+     4.9532353,
+     52.3157887
+    ],
+    [
+     4.9531729,
+     52.3158046
+    ],
+    [
+     4.9531105,
+     52.3157887
+    ],
+    [
+     4.9529824,
+     52.3157442
+    ],
+    [
+     4.9528543,
+     52.3156997
+    ],
+    [
+     4.9528303,
+     52.3156913
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9528927,
+        52.3156529
+       ],
+       [
+        4.9530515,
+        52.315474
+       ],
+       [
+        4.9532888,
+        52.3155551
+       ],
+       [
+        4.9533477,
+        52.3154906
+       ],
+       [
+        4.9533664,
+        52.315497
+       ],
+       [
+        4.9533176,
+        52.3155509
+       ],
+       [
+        4.9533332,
+        52.3155563
+       ],
+       [
+        4.9533419,
+        52.3155594
+       ],
+       [
+        4.9532911,
+        52.3156147
+       ],
+       [
+        4.953296,
+        52.3156164
+       ],
+       [
+        4.9531729,
+        52.3157503
+       ],
+       [
+        4.9530448,
+        52.3157058
+       ],
+       [
+        4.952968,
+        52.3156791
+       ],
+       [
+        4.9529167,
+        52.3156613
+       ],
+       [
+        4.9529167,
+        52.3156613
+       ]
+      ],
+      "carries": "road",
+      "bgt": [
+       "G0363.84fe3d2640be4c3089e6bc01063a1121"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -2.76,
+    "deckTop": 1.59,
+    "soffit": 0.69,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9532472,
+       52.3156878
+      ],
+      "z": 1.71
+     },
+     {
+      "at": [
+       4.9530286,
+       52.3154694
+      ],
+      "z": 1.7
+     },
+     {
+      "at": [
+       4.9533184,
+       52.3155686
+      ],
+      "z": 1.71
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9528927,
+        52.3156529
+       ],
+       [
+        4.9530515,
+        52.315474
+       ],
+       [
+        4.9532888,
+        52.3155551
+       ],
+       [
+        4.9531254,
+        52.3157338
+       ],
+       [
+        4.9529167,
+        52.3156613
+       ]
+      ],
+      "nap": -2.76,
+      "source": "BGT wegdeel G0363.35900b337f2d4561acc5f197bf8c0c01; AHN DTM n=212 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7051250,
+     131339811,
+     194342218
+    ],
+    "under": [
+     194342215,
+     1487988897,
+     33622359,
+     131339809,
+     192548950,
+     192548951,
+     457960771
+    ],
+    "bgt": [
+     "G0363.84fe3d2640be4c3089e6bc01063a1121"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w131339811 (not a deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.84fe3d2640be4c3089e6bc01063a1121 (dek, h 1); clipped to the way's corridor (8.5 m)",
+     "OSM over: w7051250, w131339811, w194342218; under: w194342215 Bijlmerdreef (secondary); w1487988897 (footway); w33622359 Bijlmerdreef (secondary); w131339809 (footway); w192548950 (residential); w192548951 (residential); w457960771 (pedestrian); w457960771 (pedestrian); w457960771 (pedestrian)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=125342%2C480880%2C125457%2C480991&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=125342%2C480880%2C125457%2C480991&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.953242,52.315613 (scripts/crossings/review-sheet.ts auto-bijlmerdreef-3619-6012.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-09-01_06-33-45_08058 (2025-09-01, heading 262)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (deck-end step 0.11, 0.07, 0.12 m > 0.05). Reader: Bijlmerdreef on a deck over the busway in the cutting (panorama 08058 on the road). Deck 1.59 over the cut at -2.76. End-step 1.14 is checked by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.91, over-land 0, road-on-deck 0.8, street-level 1.61, saddle-after-cap 0.04, clearance 3.41, end-step 1.14, grade-sides 0.12."
+   },
+   "reviewed": null
+  },
+  {
+   "id": "auto-gooiseweg-4199-5679",
+   "label": "(secondary) / Gooiseweg (trunk) under Gooiseweg",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.9617734,
+    52.3186241
+   ],
+   "zone": [
+    [
+     4.9612302,
+     52.3188285
+    ],
+    [
+     4.961256,
+     52.3187902
+    ],
+    [
+     4.961384,
+     52.3186392
+    ],
+    [
+     4.9613903,
+     52.3186323
+    ],
+    [
+     4.9615332,
+     52.3184761
+    ],
+    [
+     4.9616774,
+     52.3183294
+    ],
+    [
+     4.9617398,
+     52.3183135
+    ],
+    [
+     4.9618023,
+     52.3183294
+    ],
+    [
+     4.9618106,
+     52.3183323
+    ],
+    [
+     4.9620955,
+     52.3184373
+    ],
+    [
+     4.9621214,
+     52.3184757
+    ],
+    [
+     4.9620955,
+     52.3185141
+    ],
+    [
+     4.9616832,
+     52.3189636
+    ],
+    [
+     4.9616208,
+     52.3189795
+    ],
+    [
+     4.9615584,
+     52.3189636
+    ],
+    [
+     4.9612644,
+     52.3188698
+    ],
+    [
+     4.961256,
+     52.3188669
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9613185,
+        52.3188285
+       ],
+       [
+        4.9614541,
+        52.3186802
+       ],
+       [
+        4.9614464,
+        52.3186776
+       ],
+       [
+        4.9614528,
+        52.3186707
+       ],
+       [
+        4.9614604,
+        52.3186733
+       ],
+       [
+        4.961597,
+        52.318524
+       ],
+       [
+        4.9615893,
+        52.3185214
+       ],
+       [
+        4.9615956,
+        52.3185145
+       ],
+       [
+        4.9616033,
+        52.3185172
+       ],
+       [
+        4.9617398,
+        52.3183678
+       ],
+       [
+        4.9617482,
+        52.3183707
+       ],
+       [
+        4.9620268,
+        52.3184738
+       ],
+       [
+        4.9620331,
+        52.3184757
+       ],
+       [
+        4.9616208,
+        52.3189252
+       ],
+       [
+        4.9616105,
+        52.3189216
+       ],
+       [
+        4.9613268,
+        52.3188314
+       ]
+      ],
+      "carries": "motorway",
+      "bgt": [
+       "G0363.9b8f1ae71cf14303a684cdccabc73264"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -1.56,
+    "deckTop": 4.65,
+    "soffit": 3.15,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9619701,
+       52.3184116
+      ],
+      "z": 4.44
+     },
+     {
+      "at": [
+       4.9614935,
+       52.3189253
+      ],
+      "z": 4.94
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9614325,
+        52.3187038
+       ],
+       [
+        4.9614509,
+        52.3186837
+       ],
+       [
+        4.9614605,
+        52.318687
+       ],
+       [
+        4.9614573,
+        52.3186905
+       ],
+       [
+        4.961476,
+        52.3186969
+       ],
+       [
+        4.9614792,
+        52.3186934
+       ],
+       [
+        4.9614888,
+        52.3186967
+       ],
+       [
+        4.9615017,
+        52.3186826
+       ],
+       [
+        4.9614921,
+        52.3186793
+       ],
+       [
+        4.961495,
+        52.3186762
+       ],
+       [
+        4.9614763,
+        52.3186698
+       ],
+       [
+        4.9614734,
+        52.3186729
+       ],
+       [
+        4.9614638,
+        52.3186696
+       ],
+       [
+        4.961553,
+        52.3185721
+       ],
+       [
+        4.9618509,
+        52.3186744
+       ],
+       [
+        4.9617581,
+        52.3187755
+       ],
+       [
+        4.9617534,
+        52.3187739
+       ],
+       [
+        4.9617566,
+        52.3187704
+       ],
+       [
+        4.9617471,
+        52.3187671
+       ],
+       [
+        4.9617499,
+        52.318764
+       ],
+       [
+        4.9617313,
+        52.3187576
+       ],
+       [
+        4.9617284,
+        52.3187607
+       ],
+       [
+        4.9617188,
+        52.3187574
+       ],
+       [
+        4.9617059,
+        52.3187715
+       ],
+       [
+        4.9617155,
+        52.3187748
+       ],
+       [
+        4.9617123,
+        52.3187783
+       ],
+       [
+        4.9617309,
+        52.3187848
+       ],
+       [
+        4.9617342,
+        52.3187812
+       ],
+       [
+        4.9617437,
+        52.3187845
+       ],
+       [
+        4.9617471,
+        52.3187808
+       ],
+       [
+        4.9617518,
+        52.3187824
+       ],
+       [
+        4.9617293,
+        52.3188069
+       ],
+       [
+        4.9614442,
+        52.3187083
+       ]
+      ],
+      "nap": -1.27,
+      "source": "BGT ondersteunendwegdeel G0363.1f6ec4651ac44cd1baeb03538d98a799; AHN DTM n=83 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9615852,
+        52.3185369
+       ],
+       [
+        4.961597,
+        52.318524
+       ],
+       [
+        4.9615938,
+        52.3185275
+       ],
+       [
+        4.9616034,
+        52.3185308
+       ],
+       [
+        4.9616002,
+        52.3185344
+       ],
+       [
+        4.9616188,
+        52.3185408
+       ],
+       [
+        4.961622,
+        52.3185373
+       ],
+       [
+        4.9616316,
+        52.3185405
+       ],
+       [
+        4.9616445,
+        52.3185264
+       ],
+       [
+        4.9616349,
+        52.3185231
+       ],
+       [
+        4.9616378,
+        52.31852
+       ],
+       [
+        4.9616191,
+        52.3185136
+       ],
+       [
+        4.9616163,
+        52.3185167
+       ],
+       [
+        4.9616067,
+        52.3185134
+       ],
+       [
+        4.9616033,
+        52.3185172
+       ],
+       [
+        4.9616172,
+        52.3185019
+       ],
+       [
+        4.961912,
+        52.3186013
+       ],
+       [
+        4.9618995,
+        52.3186142
+       ],
+       [
+        4.9618899,
+        52.3186109
+       ],
+       [
+        4.9618927,
+        52.3186078
+       ],
+       [
+        4.9618741,
+        52.3186014
+       ],
+       [
+        4.9618712,
+        52.3186045
+       ],
+       [
+        4.9618616,
+        52.3186012
+       ],
+       [
+        4.9618487,
+        52.3186154
+       ],
+       [
+        4.9618583,
+        52.3186187
+       ],
+       [
+        4.9618551,
+        52.3186222
+       ],
+       [
+        4.9618738,
+        52.3186286
+       ],
+       [
+        4.961877,
+        52.3186251
+       ],
+       [
+        4.9618866,
+        52.3186284
+       ],
+       [
+        4.9618796,
+        52.318638
+       ],
+       [
+        4.9617385,
+        52.3185896
+       ]
+      ],
+      "nap": -0.92,
+      "source": "BGT ondersteunendwegdeel G0363.b41f1e477434470d844d07d9010409c1; AHN DTM n=38 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9613759,
+        52.3187657
+       ],
+       [
+        4.9614077,
+        52.3187309
+       ],
+       [
+        4.9615603,
+        52.3187841
+       ],
+       [
+        4.9615249,
+        52.3188228
+       ],
+       [
+        4.9614175,
+        52.3187856
+       ],
+       [
+        4.9613764,
+        52.318766
+       ]
+      ],
+      "nap": -1.23,
+      "source": "BGT wegdeel G0363.c74a1d45d97c48299605a52f4ae603cf; AHN DTM n=42 own"
+     },
+     {
+      "ring": [
+       [
+        4.9615249,
+        52.3188228
+       ],
+       [
+        4.9615603,
+        52.3187841
+       ],
+       [
+        4.9617044,
+        52.3188341
+       ],
+       [
+        4.9616692,
+        52.3188725
+       ]
+      ],
+      "nap": -1.56,
+      "source": "BGT wegdeel G0363.966549988f954cbeb7c73e879944268e; AHN DTM n=68 own"
+     },
+     {
+      "ring": [
+       [
+        4.9616172,
+        52.3185019
+       ],
+       [
+        4.9616493,
+        52.3184668
+       ],
+       [
+        4.9618035,
+        52.3185186
+       ],
+       [
+        4.9617712,
+        52.3185538
+       ]
+      ],
+      "nap": -1,
+      "source": "BGT wegdeel G0363.5f463ac0d1f94c68aee299e43b9924db; AHN DTM n=173 own"
+     },
+     {
+      "ring": [
+       [
+        4.9617712,
+        52.3185538
+       ],
+       [
+        4.9618035,
+        52.3185186
+       ],
+       [
+        4.961949,
+        52.3185674
+       ],
+       [
+        4.9619165,
+        52.3186028
+       ],
+       [
+        4.961912,
+        52.3186013
+       ]
+      ],
+      "nap": -0.97,
+      "source": "BGT wegdeel G0363.af5cd0f1d8d148fea069cfe3d6a52b0c; AHN DTM n=160 own"
+     },
+     {
+      "ring": [
+       [
+        4.9616493,
+        52.3184668
+       ],
+       [
+        4.9616638,
+        52.318451
+       ],
+       [
+        4.961915,
+        52.3185358
+       ],
+       [
+        4.9619158,
+        52.3185438
+       ],
+       [
+        4.9619258,
+        52.318547
+       ],
+       [
+        4.9619356,
+        52.318543
+       ],
+       [
+        4.961963,
+        52.3185521
+       ],
+       [
+        4.961949,
+        52.3185674
+       ],
+       [
+        4.9618035,
+        52.3185186
+       ]
+      ],
+      "nap": -1.02,
+      "source": "BGT ondersteunendwegdeel G0363.d41a63b85a384d6ca44aee2ded8e4397; AHN DTM n=24 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9616638,
+        52.318451
+       ],
+       [
+        4.9616884,
+        52.3184241
+       ],
+       [
+        4.9618427,
+        52.3184758
+       ],
+       [
+        4.9618179,
+        52.3185029
+       ]
+      ],
+      "nap": -1,
+      "source": "BGT wegdeel G0363.9da74d63fb5d48ed90fe8a597428e887; AHN DTM n=66 own"
+     },
+     {
+      "ring": [
+       [
+        4.9614077,
+        52.3187309
+       ],
+       [
+        4.9614325,
+        52.3187038
+       ],
+       [
+        4.9615849,
+        52.3187572
+       ],
+       [
+        4.9615603,
+        52.3187841
+       ],
+       [
+        4.9614136,
+        52.3187333
+       ]
+      ],
+      "nap": -1.29,
+      "source": "BGT wegdeel G0363.8352b90d76094c2e80be75bd54050826; AHN DTM n=49 own"
+     },
+     {
+      "ring": [
+       [
+        4.9618179,
+        52.3185029
+       ],
+       [
+        4.9618427,
+        52.3184758
+       ],
+       [
+        4.9619882,
+        52.3185246
+       ],
+       [
+        4.961963,
+        52.3185521
+       ],
+       [
+        4.9619356,
+        52.318543
+       ],
+       [
+        4.9619258,
+        52.318547
+       ],
+       [
+        4.9619158,
+        52.3185438
+       ],
+       [
+        4.9619157,
+        52.3185361
+       ],
+       [
+        4.9618632,
+        52.3185182
+       ]
+      ],
+      "nap": -1.01,
+      "source": "BGT wegdeel G0363.a6086d46a2384b669359ff7bf66c3936; AHN DTM n=54 own"
+     },
+     {
+      "ring": [
+       [
+        4.9615603,
+        52.3187841
+       ],
+       [
+        4.9615849,
+        52.3187572
+       ],
+       [
+        4.9617293,
+        52.3188069
+       ],
+       [
+        4.9617044,
+        52.3188341
+       ]
+      ],
+      "nap": -1.5,
+      "source": "BGT wegdeel G0363.31099628d7584f599835783070aab929; AHN DTM n=53 own"
+     },
+     {
+      "ring": [
+       [
+        4.9616884,
+        52.3184241
+       ],
+       [
+        4.9617027,
+        52.3184085
+       ],
+       [
+        4.9618567,
+        52.3184605
+       ],
+       [
+        4.9618427,
+        52.3184758
+       ]
+      ],
+      "nap": -0.85,
+      "source": "BGT wegdeel G0363.c812f038cd6b4dc28dd18e55c60e6941; AHN DTM n=32 own"
+     },
+     {
+      "ring": [
+       [
+        4.9618427,
+        52.3184758
+       ],
+       [
+        4.9618567,
+        52.3184605
+       ],
+       [
+        4.9620025,
+        52.3185091
+       ],
+       [
+        4.9619882,
+        52.3185246
+       ],
+       [
+        4.9619337,
+        52.3185063
+       ]
+      ],
+      "nap": -0.87,
+      "source": "BGT wegdeel G0363.6d01d29b8a9a4e02b1f6b81e8ea32e0d; AHN DTM n=37 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7051007,
+     1386779411,
+     7051008
+    ],
+    "under": [
+     7050927,
+     7050995,
+     8823807,
+     200931325,
+     1378423780,
+     1378423791,
+     1378969569,
+     565513715
+    ],
+    "bgt": [
+     "G0363.9b8f1ae71cf14303a684cdccabc73264"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w1386779411 (not a deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.9b8f1ae71cf14303a684cdccabc73264 (dek, h 1); clipped to the way's corridor (10 m)",
+     "OSM over: w7051007, w1386779411, w7051008; under: w7050927 (secondary); w7050927 (secondary); w7050995 Gooiseweg (trunk); w8823807 Ganzenhoefpad (cycleway); w8823807 Ganzenhoefpad (cycleway); w200931325 (secondary); w200931325 (secondary); w1378423780 Ganzenhoefpad (cycleway); w1378423780 Ganzenhoefpad (cycleway); w1378423791 (footway); w1378423791 (footway); w1378969569 Bijlmerdreef (footway); w1378969569 Bijlmerdreef (footway); w565513715 Gooiseweg (trunk)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=125923%2C481201%2C126050%2C481347&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=125923%2C481201%2C126050%2C481347&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.9617734,52.3186241 (scripts/crossings/review-sheet.ts auto-gooiseweg-4199-5679.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-09-23_12-27-52_00566 (2025-09-23, heading 265)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (deck-end step 0.05 m > 0.05). Reader: Gooiseweg on a wide deck over the cycle paths and the roundabout roads (panorama 00566 on the deck). The saddle of 0.35 comes from the paths at different levels under the deck. Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.97, over-land 0, road-on-deck 1, street-level -0.99, saddle-after-cap 0.35, clearance 4, end-step 0.01, grade-sides 0.29."
    },
    "reviewed": null
   },
@@ -176003,6 +181056,723 @@
     "ortho": [],
     "panoramas": [],
     "notes": "Out of the runtime: check:viaducts fails on the drawn ground (deck-end step 0.31, 2.36, 0.41, 0.72 m > 0.05); the automatic checks passed (bgt-deck, over-land, road-on-deck, street-level, saddle-after-cap, clearance, end-step, grade-sides). Auto-drafted and auto-checked (scripts/crossings/auto.ts): bgt-deck 0.77, over-land 0, road-on-deck 1, street-level -2.96, saddle-after-cap 0.03, clearance 3.6, end-step 0.02, grade-sides 0.03."
+   },
+   "reviewed": null
+  },
+  {
+   "id": "auto-gooiseweg-4307-5889",
+   "label": "(footway) / Gulden Kruispad (cycleway) under Gooiseweg",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.963372,
+    52.316729
+   ],
+   "zone": [
+    [
+     4.9631091,
+     52.3167725
+    ],
+    [
+     4.9631349,
+     52.3167341
+    ],
+    [
+     4.9632631,
+     52.3165832
+    ],
+    [
+     4.9632695,
+     52.3165763
+    ],
+    [
+     4.9633011,
+     52.3165529
+    ],
+    [
+     4.9633635,
+     52.316537
+    ],
+    [
+     4.9634259,
+     52.3165529
+    ],
+    [
+     4.9635016,
+     52.3165742
+    ],
+    [
+     4.9637205,
+     52.3166499
+    ],
+    [
+     4.9637464,
+     52.3166883
+    ],
+    [
+     4.963734,
+     52.3167227
+    ],
+    [
+     4.9637081,
+     52.3167611
+    ],
+    [
+     4.9637018,
+     52.316768
+    ],
+    [
+     4.9635514,
+     52.3169112
+    ],
+    [
+     4.963489,
+     52.3169271
+    ],
+    [
+     4.9634266,
+     52.3169112
+    ],
+    [
+     4.9631349,
+     52.3168109
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9631974,
+        52.3167725
+       ],
+       [
+        4.9633332,
+        52.3166242
+       ],
+       [
+        4.9633256,
+        52.3166216
+       ],
+       [
+        4.9633319,
+        52.3166147
+       ],
+       [
+        4.9633396,
+        52.3166174
+       ],
+       [
+        4.9633635,
+        52.3165912
+       ],
+       [
+        4.9634357,
+        52.3166164
+       ],
+       [
+        4.9634392,
+        52.3166126
+       ],
+       [
+        4.9636581,
+        52.3166883
+       ],
+       [
+        4.9636311,
+        52.3167177
+       ],
+       [
+        4.9636457,
+        52.3167227
+       ],
+       [
+        4.9636394,
+        52.3167296
+       ],
+       [
+        4.9636248,
+        52.3167246
+       ],
+       [
+        4.963489,
+        52.3168729
+       ]
+      ],
+      "carries": "motorway",
+      "bgt": [
+       "G0363.3348ab27d03e40fea2ebc8687837c475"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -2.95,
+    "deckTop": 2.63,
+    "soffit": 1.13,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9632699,
+       52.3168395
+      ],
+      "z": 2.66
+     },
+     {
+      "at": [
+       4.9634291,
+       52.3168935
+      ],
+      "z": 2.8
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9632925,
+        52.3166687
+       ],
+       [
+        4.9633227,
+        52.3166358
+       ],
+       [
+        4.9636143,
+        52.3167362
+       ],
+       [
+        4.9635844,
+        52.3167687
+       ],
+       [
+        4.9632925,
+        52.3166687
+       ]
+      ],
+      "nap": -2.85,
+      "source": "BGT wegdeel G0363.c4ae49f80d8746ce8327062b6b1e1aff; AHN DTM n=119 own"
+     },
+     {
+      "ring": [
+       [
+        4.9632771,
+        52.3166855
+       ],
+       [
+        4.9632925,
+        52.3166687
+       ],
+       [
+        4.9635844,
+        52.3167687
+       ],
+       [
+        4.9635686,
+        52.316786
+       ]
+      ],
+      "nap": -2.75,
+      "source": "BGT ondersteunendwegdeel G0363.95d13461bb604c8298c0cc941c64e660; AHN DTM n=30 own"
+     },
+     {
+      "ring": [
+       [
+        4.9632624,
+        52.3167016
+       ],
+       [
+        4.9632771,
+        52.3166855
+       ],
+       [
+        4.9635686,
+        52.316786
+       ],
+       [
+        4.963554,
+        52.3168019
+       ],
+       [
+        4.9632624,
+        52.3167016
+       ]
+      ],
+      "nap": -2.74,
+      "source": "BGT wegdeel G0363.bac3ebfa981342d6878d0da5afe81e23; AHN DTM n=57 own"
+     },
+     {
+      "ring": [
+       [
+        4.9632392,
+        52.3167268
+       ],
+       [
+        4.9632624,
+        52.3167016
+       ],
+       [
+        4.9634181,
+        52.3167551
+       ],
+       [
+        4.9633948,
+        52.3167803
+       ]
+      ],
+      "nap": -2.67,
+      "source": "BGT begroeidterreindeel G0363.9dc93b2138a64eb99cc0dbab01698238; AHN DTM n=15 strip"
+     },
+     {
+      "ring": [
+       [
+        4.9633948,
+        52.3167803
+       ],
+       [
+        4.9634181,
+        52.3167551
+       ],
+       [
+        4.9635398,
+        52.3167969
+       ],
+       [
+        4.963554,
+        52.3168019
+       ],
+       [
+        4.9635309,
+        52.3168271
+       ]
+      ],
+      "nap": -2.73,
+      "source": "BGT begroeidterreindeel G0363.0dbc2d94256d4115812c62299923339b; AHN DTM n=47 own"
+     },
+     {
+      "ring": [
+       [
+        4.9633227,
+        52.3166358
+       ],
+       [
+        4.96333,
+        52.3166277
+       ],
+       [
+        4.9633397,
+        52.3166311
+       ],
+       [
+        4.9633364,
+        52.3166346
+       ],
+       [
+        4.9633551,
+        52.316641
+       ],
+       [
+        4.9633583,
+        52.3166375
+       ],
+       [
+        4.9634661,
+        52.3166752
+       ],
+       [
+        4.9634632,
+        52.3166783
+       ],
+       [
+        4.9634819,
+        52.3166847
+       ],
+       [
+        4.9634848,
+        52.3166816
+       ],
+       [
+        4.9635934,
+        52.3167184
+       ],
+       [
+        4.9635901,
+        52.3167219
+       ],
+       [
+        4.9636088,
+        52.3167283
+       ],
+       [
+        4.963612,
+        52.3167248
+       ],
+       [
+        4.9636216,
+        52.3167281
+       ],
+       [
+        4.9636143,
+        52.3167362
+       ]
+      ],
+      "nap": -2.95,
+      "source": "BGT onbegroeidterreindeel G0363.b7f0c9047396472b9edc4eace794bdae; AHN DTM n=6 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7050991,
+     7050992,
+     80957813
+    ],
+    "under": [
+     831387692,
+     898580149,
+     1385517664
+    ],
+    "bgt": [
+     "G0363.3348ab27d03e40fea2ebc8687837c475"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w7050991 (inferred deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.3348ab27d03e40fea2ebc8687837c475 (dek, h 1); clipped to the way's corridor (10 m)",
+     "OSM over: w7050991, w7050992, w80957813; under: w831387692 (footway); w831387692 (footway); w831387692 (footway); w898580149 Gulden Kruispad (cycleway); w898580149 Gulden Kruispad (cycleway); w898580149 Gulden Kruispad (cycleway); w1385517664 Gooiseweg (trunk_link)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=126049%2C480972%2C126181%2C481120&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=126049%2C480972%2C126181%2C481120&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.963372,52.316729 (scripts/crossings/review-sheet.ts auto-gooiseweg-4307-5889.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-09-23_12-27-52_02498 (2025-09-23, heading 65)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance 0.00, 0.03, 0.00, 0.03, 0.00, 0.02 m < 2.5 at 6 of 6 crossings; 110 deck-level road samples drawn at ground level). Reader: Gooiseweg on a deck over the bank paths beside the water (panorama 02498 on the deck). Both pieces kept; the end-step of 0.36 is checked by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 1 of 2: bgt-deck 0.94, over-land 0.1, road-on-deck 1, street-level -2.83, saddle-after-cap 0.1, clearance 3.8, end-step 0.02, grade-sides 0.17."
+   },
+   "reviewed": null
+  },
+  {
+   "id": "auto-gooiseweg-4342-5925",
+   "label": "Gooiseweg (trunk_link) / (cycleway) under Gooiseweg",
+   "area": "viaducts-auto",
+   "kind": "road-over-road",
+   "at": [
+    4.963879,
+    52.316402
+   ],
+   "zone": [
+    [
+     4.9633619,
+     52.3164967
+    ],
+    [
+     4.9633803,
+     52.3164655
+    ],
+    [
+     4.9634062,
+     52.3164271
+    ],
+    [
+     4.9634125,
+     52.3164202
+    ],
+    [
+     4.9635569,
+     52.3162738
+    ],
+    [
+     4.9636193,
+     52.3162579
+    ],
+    [
+     4.9636817,
+     52.3162738
+    ],
+    [
+     4.963959,
+     52.3163692
+    ],
+    [
+     4.9639732,
+     52.3163741
+    ],
+    [
+     4.9639991,
+     52.3164125
+    ],
+    [
+     4.9639732,
+     52.3164509
+    ],
+    [
+     4.9638512,
+     52.316605
+    ],
+    [
+     4.9638448,
+     52.3166119
+    ],
+    [
+     4.9638068,
+     52.3166325
+    ],
+    [
+     4.9637443,
+     52.3166484
+    ],
+    [
+     4.9636819,
+     52.3166325
+    ],
+    [
+     4.9636189,
+     52.3166158
+    ],
+    [
+     4.9633878,
+     52.316535
+    ]
+   ],
+   "plan": {
+    "decks": [
+     {
+      "ring": [
+       [
+        4.9634502,
+        52.3164967
+       ],
+       [
+        4.9634763,
+        52.3164682
+       ],
+       [
+        4.9634686,
+        52.3164655
+       ],
+       [
+        4.9634749,
+        52.3164586
+       ],
+       [
+        4.9634826,
+        52.3164613
+       ],
+       [
+        4.9636193,
+        52.3163121
+       ],
+       [
+        4.9638966,
+        52.3164076
+       ],
+       [
+        4.9639108,
+        52.3164125
+       ],
+       [
+        4.9637742,
+        52.3165616
+       ],
+       [
+        4.9637888,
+        52.3165666
+       ],
+       [
+        4.9637824,
+        52.3165735
+       ],
+       [
+        4.9637679,
+        52.3165685
+       ],
+       [
+        4.9637443,
+        52.3165942
+       ],
+       [
+        4.9636848,
+        52.3165736
+       ],
+       [
+        4.9636813,
+        52.3165774
+       ]
+      ],
+      "carries": "motorway",
+      "bgt": [
+       "G0363.3348ab27d03e40fea2ebc8687837c475"
+      ]
+     }
+    ]
+   },
+   "heights": {
+    "streetUnder": -2.74,
+    "deckTop": 2.31,
+    "soffit": 0.81,
+    "soffitEstimated": true,
+    "gradeSides": [
+     {
+      "at": [
+       4.9637531,
+       52.3163165
+      ],
+      "z": 2.08
+     },
+     {
+      "at": [
+       4.9639079,
+       52.3163705
+      ],
+      "z": 2.33
+     }
+    ],
+    "streetsUnder": [
+     {
+      "ring": [
+       [
+        4.9634933,
+        52.3164496
+       ],
+       [
+        4.9635227,
+        52.3164175
+       ],
+       [
+        4.9638138,
+        52.3165174
+       ],
+       [
+        4.9637848,
+        52.3165499
+       ]
+      ],
+      "nap": -2.64,
+      "source": "BGT begroeidterreindeel G0363.5d0c4df94a0e43dabc30690da4475d94; AHN DTM n=63 own"
+     },
+     {
+      "ring": [
+       [
+        4.9635227,
+        52.3164175
+       ],
+       [
+        4.9635488,
+        52.3163891
+       ],
+       [
+        4.9638401,
+        52.3164896
+       ],
+       [
+        4.9638138,
+        52.3165174
+       ]
+      ],
+      "nap": -2.68,
+      "source": "BGT wegdeel G0363.4941e5bc5a394d68952e2c364c5d7e33; AHN DTM n=99 own"
+     },
+     {
+      "ring": [
+       [
+        4.9635618,
+        52.3163749
+       ],
+       [
+        4.9635798,
+        52.3163552
+       ],
+       [
+        4.9638714,
+        52.3164554
+       ],
+       [
+        4.9638523,
+        52.3164764
+       ]
+      ],
+      "nap": -2.74,
+      "source": "BGT begroeidterreindeel G0363.7872151fe8844035a9347c03c841b52f; AHN DTM n=67 own"
+     },
+     {
+      "ring": [
+       [
+        4.9635488,
+        52.3163891
+       ],
+       [
+        4.9635618,
+        52.3163749
+       ],
+       [
+        4.9638523,
+        52.3164764
+       ],
+       [
+        4.9638401,
+        52.3164896
+       ]
+      ],
+      "nap": -2.7,
+      "source": "BGT wegdeel G0363.28abff7c4b8b4b9489a23f9685b02b4f; AHN DTM n=50 own"
+     },
+     {
+      "ring": [
+       [
+        4.9635798,
+        52.3163552
+       ],
+       [
+        4.9635867,
+        52.3163476
+       ],
+       [
+        4.9638783,
+        52.316448
+       ],
+       [
+        4.9638714,
+        52.3164554
+       ]
+      ],
+      "nap": -2.74,
+      "source": "BGT begroeidterreindeel G0363.69c52f8259964464957155322f88079c; AHN DTM n=8 own"
+     }
+    ]
+   },
+   "binds": {
+    "over": [
+     7050991,
+     7050992,
+     80957813
+    ],
+    "under": [
+     80957805,
+     1379407153
+    ],
+    "bgt": [
+     "G0363.3348ab27d03e40fea2ebc8687837c475"
+    ]
+   },
+   "evidence": {
+    "sources": [
+     "census road:w7050991 (inferred deck; artifacts/ground-audit/viaduct-census.json)",
+     "BGT overbruggingsdeel G0363.3348ab27d03e40fea2ebc8687837c475 (dek, h 1); clipped to the way's corridor (10 m)",
+     "OSM over: w7050991, w7050992, w80957813; under: w80957805 Gooiseweg (trunk_link); w1379407153 (cycleway); w1379407153 (cycleway); w1379407153 (cycleway)",
+     "AHN dtm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&CRS=EPSG%3A28992&BBOX=126049%2C480972%2C126181%2C481120&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF",
+     "AHN dsm_05m https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&CRS=EPSG%3A28992&BBOX=126049%2C480972%2C126181%2C481120&RESX=0.5&RESY=0.5&FORMAT=GEOTIFF"
+    ],
+    "ortho": [
+     "PDOK Actueel_orthoHR 200 m crop at 4.963879,52.316402 (scripts/crossings/review-sheet.ts auto-gooiseweg-4342-5925.jpg)"
+    ],
+    "panoramas": [
+     "recording_2025-09-23_12-27-52_00509 (2025-09-23, heading 66)"
+    ],
+    "notes": "Out of the runtime: check:viaducts fails on the drawn ground (clearance 0.03, 0.03, 0.02 m < 2.5 at 3 of 3 crossings; 108 deck-level road samples drawn at ground level). Reader: Gooiseweg on a deck over the bank paths beside the water (panorama 02498 on the deck). Both pieces kept; the end-step of 0.36 is checked by check:viaducts. Auto-drafted and auto-checked (scripts/crossings/auto.ts), deck piece 2 of 2: bgt-deck 0.94, over-land 0.1, road-on-deck 1, street-level -2.67, saddle-after-cap 0.01, clearance 3.45, end-step 0.36, grade-sides 0.23."
    },
    "reviewed": null
   }

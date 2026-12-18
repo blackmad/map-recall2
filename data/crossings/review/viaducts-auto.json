@@ -1,7 +1,7 @@
 {
  "area": "viaducts-auto",
  "description": "The reader's decisions on the auto drafts of the viaduct census (scripts/crossings/auto.ts): rows whose checks failed, canal bridges, and the seeded spot-check sample of the auto passes. Each read on its sheet (artifacts/crossings/review-auto/<record id>.jpg: the orthophoto and a panorama).",
- "reviewer": "lane 0-B2 (claude-opus-5-5)",
+ "reviewer": "lane 0-B2",
  "on": "2026-12-17",
  "decisions": [
   {
@@ -2380,6 +2380,335 @@
    "census": "road:w875173286",
    "verdict": "confirmed",
    "notes": "SPOT agrees (water): a farm track over the polder ditch (ortho)."
+  },
+  {
+   "census": "rail:2_-6@2876,-5792",
+   "verdict": "held",
+   "notes": "A long curving rail flyover in six pieces, deck 13.09 at piece 1 (ortho, no panorama). Road-on-deck 0.28, grade-sides 7.42: the drafted pieces do not follow the curve. Held for a hand pass."
+  },
+  {
+   "census": "road:w160248974",
+   "verdict": "rejected",
+   "notes": "A cycleway over the ditch between housing and allotments (panoramas 00255 and 00681: the small bridge). A water crossing."
+  },
+  {
+   "census": "road:w1150292481",
+   "verdict": "rejected",
+   "notes": "A drive over the ditch to a house (panorama 01109: the small bridge). A water crossing."
+  },
+  {
+   "census": "road:w445254291",
+   "verdict": "rejected",
+   "notes": "Freule Wttewaalpad over the ditch between housing (panorama 01142: railings over the water). A water crossing."
+  },
+  {
+   "census": "road:w1408428241",
+   "verdict": "rejected",
+   "notes": "A footway gallery on an apartment block, layer 4 (panoramas 00414 and 00410 at the facade). Part of the building."
+  },
+  {
+   "census": "road:w160248673",
+   "verdict": "rejected",
+   "notes": "A footbridge over the ditch between housing (panoramas 00706 and 00001: the small bridge). A water crossing."
+  },
+  {
+   "census": "road:w1074952816",
+   "verdict": "rejected",
+   "notes": "A footway jetty at the marina (panorama 01928: the boats). A water crossing."
+  },
+  {
+   "census": "road:w38921707",
+   "verdict": "rejected",
+   "notes": "Diemerparklaan on the bridge over the canal (panorama 01117 on the bridge). A canal bridge."
+  },
+  {
+   "census": "road:w1149548468",
+   "verdict": "rejected",
+   "notes": "Tussen Meer over the ditch at the junction (panorama 00645). A water crossing."
+  },
+  {
+   "census": "road:w130228887",
+   "verdict": "confirmed",
+   "notes": "De Loper: a cycle and foot deck over the road and busway in the cutting below (panorama 06672 on the path beside). Deck 1.95 over the cut at -3.58. Road-on-deck of 0.68 is checked by check:viaducts."
+  },
+  {
+   "census": "road:w37614245",
+   "verdict": "held",
+   "notes": "A curving service deck at layer 2 past the stadium, over the boulevard deck (panorama 01851 on the boulevard). Saddle 4.93 comes from the stacked decks around the stadium. Station class (the stadium complex), held for a hand record."
+  },
+  {
+   "census": "road:w1188163100",
+   "verdict": "rejected",
+   "notes": "Kamperfoeliepad: a wood bridge over the ditch (panorama 064060 in the wood). A water crossing."
+  },
+  {
+   "census": "road:w1392449611",
+   "verdict": "confirmed",
+   "notes": "A path on the arched bridge, at the south abutment over the bank road (panorama 00405 on the bridge). Kept piece 1; piece 2 is the span over the canal.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "rail:5_-5@5129,-4206",
+   "verdict": "confirmed",
+   "notes": "A tram service track on the same arched bridge, at the south abutment over the bank road (panorama 00406 on the bridge). Kept piece 1; piece 2 is the span over the canal.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "road:w128818880",
+   "verdict": "held",
+   "notes": "Burgemeester Stramanweg at the stadium's east side, under and beside the stadium decks (panorama 00990 among the stadium's structure). Station class (the stadium complex), held for a hand record."
+  },
+  {
+   "census": "road:w686644154",
+   "verdict": "held",
+   "notes": "Burgemeester Stramanweg by the stadium garage entrance (panorama 01372: the road going under the building). End-step 14.16 and saddle 0.96 come from the stadium's stacked levels. Station class (the stadium complex), held."
+  },
+  {
+   "census": "road:w7051771",
+   "verdict": "confirmed",
+   "notes": "Burgemeester Stramanweg on a wide deck over the cycle paths and the roads beside it (panorama 06705 under the deck). Saddle 0.28, just past the 0.15-0.25 band."
+  },
+  {
+   "census": "road:w10223021",
+   "verdict": "held",
+   "notes": "Burgemeester Stramanweg over a cycle path in a cutting by the water (panorama 01568 on the road). Deck 1.9 over the path at -2.26. Sunken-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w1394017836",
+   "verdict": "rejected",
+   "notes": "Steps at layer 2 on a building by the car park (panorama 00310 at the junction). Part of the building."
+  },
+  {
+   "census": "road:w1245922252",
+   "verdict": "rejected",
+   "notes": "A service deck along an industrial building's loading side (ortho, no panorama). End-step 11.68: a loading dock or the building's upper level. Part of the building."
+  },
+  {
+   "census": "road:w439407022",
+   "verdict": "rejected",
+   "notes": "Nieuwe Meerlaan over the moat in the wood (panorama 00456: the gate and wall by the water). A water crossing."
+  },
+  {
+   "census": "road:w181155170",
+   "verdict": "held",
+   "notes": "A footway on the stadium's outer gallery (panorama 000588 inside the stadium's lower level). Station class (the stadium complex), held."
+  },
+  {
+   "census": "road:w531438246",
+   "verdict": "confirmed",
+   "notes": "Oude Haagseweg on the high bridge, at the south approach over the bank road with the houses (panorama 00183 on the bridge). Kept piece 1; piece 2 (saddle 2.83) runs off over the water and the far bank.",
+   "keep": [
+    1
+   ]
+  },
+  {
+   "census": "rail:4_-5@4789,-4834",
+   "verdict": "confirmed",
+   "notes": "Metro deck over the road junction and the cycle paths (panorama 06096 under it: a column). The saddle of 0.64 comes from the road and paths at different levels under the deck."
+  },
+  {
+   "census": "road:w163990851",
+   "verdict": "rejected",
+   "notes": "A cycleway in the wood over the ditch (panorama 01301). A water crossing."
+  },
+  {
+   "census": "road:w1155842011",
+   "verdict": "rejected",
+   "notes": "Cycladenlaan on a courtyard car park deck between housing blocks (panorama 00395 at the street). Part of the building."
+  },
+  {
+   "census": "road:w43122115",
+   "verdict": "rejected",
+   "notes": "A park path over a pond's outlet in a garden (panorama 002934). A water crossing."
+  },
+  {
+   "census": "road:w181154077",
+   "verdict": "held",
+   "notes": "A service ramp curving round the stadium's car park deck beside the rail (panorama 000606 under it by the railway). Station class (the stadium complex), held."
+  },
+  {
+   "census": "road:w1018804518",
+   "verdict": "rejected",
+   "notes": "A footway over the ditch by the sports fields (panorama 04670). A water crossing."
+  },
+  {
+   "census": "road:w1429694913",
+   "verdict": "confirmed",
+   "notes": "Elsrijkdreef on its bridge, both pieces over the bank paths beside the water (panorama 06071 at the stop on the road). The end-step of 2.89 is checked under the drawn ground by check:viaducts."
+  },
+  {
+   "census": "road:w49065734",
+   "verdict": "confirmed",
+   "notes": "Burgemeester Stramanweg on a deck over the motorway (panorama 004374 on the deck). Both pieces kept; piece 2's clearance of 1.5 comes from the slope polygon at the deck's edge."
+  },
+  {
+   "census": "road:w1464222310",
+   "verdict": "confirmed",
+   "notes": "Bijlmerdreef on a deck over the road in the cutting by the station square (panorama 08154 on the road). Deck 1.72 over the cut at -2.89. End-step 1.69 is checked by check:viaducts."
+  },
+  {
+   "census": "road:w181743960",
+   "verdict": "held",
+   "notes": "Bijlmerdreef over a sunken passage between the office blocks (panorama 08195 on the road by the garage). Deck 0.7 over -2.73. Whether it is a cycle passage or a garage ramp is unclear. Sunken-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w837352503",
+   "verdict": "rejected",
+   "notes": "A path over the ditch by the allotments (panorama 01891: the small bridge over the water). A water crossing."
+  },
+  {
+   "census": "road:w131339811",
+   "verdict": "confirmed",
+   "notes": "Bijlmerdreef on a deck over the busway in the cutting (panorama 08058 on the road). Deck 1.59 over the cut at -2.76. End-step 1.14 is checked by check:viaducts."
+  },
+  {
+   "census": "road:w1342117411",
+   "verdict": "rejected",
+   "notes": "A farm track over the ditch in the fields (ortho). A water crossing."
+  },
+  {
+   "census": "road:w181747658",
+   "verdict": "held",
+   "notes": "An emergency access on the station's upper level (panoramas 000829 and 000826 under the station: stairs and columns). Station class, held."
+  },
+  {
+   "census": "road:w1566811034",
+   "verdict": "held",
+   "notes": "Bijlmerdreef over the busway cutting next to the water (panorama 02720 on the road). Piece 1 carries both a canal flag and a not-a-canal-bridge flag, and which piece is over the cutting is unclear from the sheet. Held for a hand pass."
+  },
+  {
+   "census": "road:w457960754",
+   "verdict": "held",
+   "notes": "Bijlmerdreef over a sunken cycle path between the blocks (panorama 04556 on the road). Deck 0.74 over the path at -2.71. Sunken-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w1386779411",
+   "verdict": "confirmed",
+   "notes": "Gooiseweg on a wide deck over the cycle paths and the roundabout roads (panorama 00566 on the deck). The saddle of 0.35 comes from the paths at different levels under the deck."
+  },
+  {
+   "census": "road:w201038752",
+   "verdict": "held",
+   "notes": "Flierbosdreef along the busway cutting; the drafted deck runs lengthwise along the road rather than across what is under it (panorama 02321 on the road). End-step 3.9. Held for a hand pass."
+  },
+  {
+   "census": "road:w1429742916",
+   "verdict": "rejected",
+   "notes": "A footway at a building's corner (panorama 01624 at the facade). No deck."
+  },
+  {
+   "census": "road:w312108317",
+   "verdict": "rejected",
+   "notes": "A park footbridge over the ditch (panorama 00991: the small bridge). A water crossing."
+  },
+  {
+   "census": "road:w162607158",
+   "verdict": "rejected",
+   "notes": "A footbridge over the canal by the housing (panoramas 00005 and 00002: the bridge over the water). A water crossing."
+  },
+  {
+   "census": "road:w913516515",
+   "verdict": "rejected",
+   "notes": "A path between two ponds in the park (panorama 001315). A water crossing or at grade."
+  },
+  {
+   "census": "road:w813521600",
+   "verdict": "held",
+   "notes": "Gouden Leeuw: the enclosed walkway on columns from the parking garage to the Bijlmer block, over the grass and a path (panoramas 00894 and 01040 under it). A building link with no BGT deck. Held for a hand record."
+  },
+  {
+   "census": "road:w160122965",
+   "verdict": "rejected",
+   "notes": "De Alpen on the bridge over the canal (panorama 03537 on the bridge). A canal bridge."
+  },
+  {
+   "census": "road:w123774688",
+   "verdict": "held",
+   "notes": "Hoogoorddreef over a sunken cycle path by the office blocks (panorama 07725 on the road). Deck 0.77 over the path at -2.59. Sunken-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "rail:3_-7@3177,-6406",
+   "verdict": "held",
+   "notes": "Rail through Bijlmer ArenA station over the street (panorama 07691 under the station). Road-on-deck 0.15, saddle 4.36. Station class, held for a hand record."
+  },
+  {
+   "census": "rail:3_-7@3199,-6401",
+   "verdict": "held",
+   "notes": "Rail through Bijlmer ArenA station, the other track, over the street (panorama 07695 under the station). Station class, held."
+  },
+  {
+   "census": "rail:3_-7@3216,-6397",
+   "verdict": "held",
+   "notes": "Rail through Bijlmer ArenA station over the street (panorama 07698 under the station). Station class, held."
+  },
+  {
+   "census": "rail:3_-7@3240,-6386",
+   "verdict": "held",
+   "notes": "Rail through Bijlmer ArenA station over the street (panorama 07703 under the station). Station class, held."
+  },
+  {
+   "census": "road:w1005857552",
+   "verdict": "rejected",
+   "notes": "A path over the pond in the holiday park (ortho). A water crossing."
+  },
+  {
+   "census": "road:w325447127",
+   "verdict": "held",
+   "notes": "Foppingadreef over a sunken cycle path (panorama 06274 by the path's railing). Deck 0.73 over the path at -2.93; end-step 10.08 is a misread of the block beside. Sunken-underpass class: a game.covered candidate."
+  },
+  {
+   "census": "road:w896262569",
+   "verdict": "rejected",
+   "notes": "A footway onto the dike beside the ditch (panorama 02106 by the walls). Over the ditch or at grade."
+  },
+  {
+   "census": "road:w7387776",
+   "verdict": "rejected",
+   "notes": "Titus Brandsmabrug over the canal (panorama 00108: the bridge railing over the water). A canal bridge."
+  },
+  {
+   "census": "road:w7050991",
+   "verdict": "confirmed",
+   "notes": "Gooiseweg on a deck over the bank paths beside the water (panorama 02498 on the deck). Both pieces kept; the end-step of 0.36 is checked by check:viaducts."
+  },
+  {
+   "census": "road:w449216145",
+   "verdict": "rejected",
+   "notes": "A footbridge over the canal (panorama 00954: the bridge). A water crossing."
+  },
+  {
+   "census": "road:w913516083",
+   "verdict": "rejected",
+   "notes": "Ganzenhoefpad between the ponds in the park (panorama 01039: the path by the water). A water crossing or at grade."
+  },
+  {
+   "census": "road:w1145711085",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (canal): Hogeboomspad over the canal (panorama 05620: the water under the bridge)."
+  },
+  {
+   "census": "road:w690006879",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a track over the polder ditch (ortho)."
+  },
+  {
+   "census": "road:w384591413",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Valutaboulevard on the bridge over the ditch (panorama 00284: the bridge railing)."
+  },
+  {
+   "census": "road:w1185805767",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): a footway over the ditch by the yard (panorama 04324)."
+  },
+  {
+   "census": "road:w37828006",
+   "verdict": "confirmed",
+   "notes": "SPOT agrees (water): Moeder Alacoquebrug over the canal (panorama 00229 on the bridge)."
   }
  ]
 }

@@ -344,7 +344,7 @@
     "untagged: OSM way 1534027803 (motorway Ringweg-Zuid) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -776,7 +776,7 @@
     "untagged: OSM way 7381723 (motorway Ringweg-Zuid) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -834,7 +834,7 @@
     "notes": "Museum tram (EMA, OSM 505939744) runs at grade beside the path under the ring decks: panorama 001066 shows a St Andrew's cross where a path crosses it, 001063 the tram beside the path. Level: no rail span (coordinator: Kranenbergpad is a level crossing, no rail span)."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "corrected"
    }
@@ -9864,7 +9864,7 @@
     "untagged: OSM way 495529526 (motorway Ringweg-Zuid) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -11995,7 +11995,7 @@
     "untagged: OSM way 491212932 (motorway Ringweg-Zuid) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -12318,7 +12318,7 @@
     "untagged: OSM way 1539427988 (motorway_link Ringweg-West) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "corrected"
    }
@@ -12376,7 +12376,7 @@
     "notes": "Sports fields, a works yard and the cycle path at grade beside the A10; panorama 00739 shows flat ground and a gate. No crossing: any inferred cut or span here is false."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -12718,7 +12718,7 @@
     "untagged: OSM way 369238181 (rail Zuidelijke Ringspoorbaan) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "corrected"
    }
@@ -13052,7 +13052,7 @@
     "untagged: OSM way 1270175037 (motorway_link Ringweg-West) runs over the BGT deck without bridge=* or layer>=1 (railSpans infers its span)"
    ],
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }
@@ -13735,7 +13735,7 @@
     "notes": "Delflandlaan passes under the Cornelis Lelylaan viaduct (road and tram 1/17, east-west); panorama 00320 is in the lit underpass. The deck is recorded as a tram deck so the tram along it gets a span. No inferred span or cut here."
    },
    "reviewed": {
-    "by": "lane G3 (claude-opus-5-5)",
+    "by": "lane G3",
     "on": "2026-11-10",
     "verdict": "confirmed"
    }

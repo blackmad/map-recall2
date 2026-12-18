@@ -1,7 +1,7 @@
 {
  "area": "named",
  "description": "The plan's eight named places (docs/handoffs/ground-v2-plan-20261110.md, user shots on build 93440cb, 2026-11-10), each reviewed against the PDOK orthophoto and a city panorama.",
- "reviewer": "lane G3 (claude-opus-5-5)",
+ "reviewer": "lane G3",
  "on": "2026-11-10",
  "records": [
   {
