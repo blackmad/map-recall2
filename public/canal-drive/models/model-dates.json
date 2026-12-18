@@ -431,11 +431,6 @@
       "version": "3ce292245257b5f4",
       "dateSource": "asset-update"
     },
-    "apollohal.lod1": {
-      "updatedAt": "2026-12-17T15:01:43.955Z",
-      "version": "c498302864834049",
-      "dateSource": "asset-update"
-    },
     "apollohal.lod2": {
       "updatedAt": "2026-12-17T15:01:46.695Z",
       "version": "b3f63ef6dbdd7c1a",
@@ -1462,18 +1457,18 @@
       "dateSource": "asset-update"
     },
     "cafe-kobalt": {
-      "updatedAt": "2026-10-20T10:15:09.109Z",
-      "version": "c787ae2afa017062",
+      "updatedAt": "2026-12-18T19:20:53.019Z",
+      "version": "fa3b4024ea377360",
       "dateSource": "asset-update"
     },
     "cafe-kobalt.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.325Z",
-      "version": "9d5813f2f44385f6",
+      "updatedAt": "2026-12-18T18:43:15.595Z",
+      "version": "f9c3f745728f3a31",
       "dateSource": "asset-update"
     },
     "cafe-kobalt.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.139Z",
-      "version": "b39060f391f24a06",
+      "updatedAt": "2026-12-18T18:43:16.227Z",
+      "version": "251ee04e7dd836fc",
       "dateSource": "asset-update"
     },
     "cafe-riche-rokin": {
@@ -3762,18 +3757,18 @@
       "dateSource": "asset-update"
     },
     "gerechtshof-ijdok": {
-      "updatedAt": "2026-12-06T11:08:11.471Z",
-      "version": "0ecd3147f8a9fe0c",
+      "updatedAt": "2026-12-18T18:04:07.850Z",
+      "version": "a9132de60d1bc208",
       "dateSource": "asset-update"
     },
     "gerechtshof-ijdok.lod1": {
-      "updatedAt": "2026-12-06T15:02:15.762Z",
-      "version": "cd4dc152280e841a",
+      "updatedAt": "2026-12-18T18:07:47.974Z",
+      "version": "bfddfbb8fb546871",
       "dateSource": "asset-update"
     },
     "gerechtshof-ijdok.lod2": {
-      "updatedAt": "2026-12-06T15:02:15.763Z",
-      "version": "7a8b048203f26045",
+      "updatedAt": "2026-12-18T18:00:40.890Z",
+      "version": "2ff71a241ba00983",
       "dateSource": "asset-update"
     },
     "gerrit-rietveld-academie": {
@@ -5519,11 +5514,6 @@
     "houtveemloods": {
       "updatedAt": "2026-12-17T14:57:51.779Z",
       "version": "7f5a5954e2e17fde",
-      "dateSource": "asset-update"
-    },
-    "houtveemloods.lod1": {
-      "updatedAt": "2026-12-17T15:01:45.295Z",
-      "version": "ec0d3d756c4fd4e9",
       "dateSource": "asset-update"
     },
     "houtveemloods.lod2": {
@@ -8326,11 +8316,6 @@
       "version": "126077be4d1a8e86",
       "dateSource": "asset-update"
     },
-    "museum-geelvinck-hinlopen.lod1": {
-      "updatedAt": "2026-12-17T15:01:44.199Z",
-      "version": "e50a72af347af493",
-      "dateSource": "asset-update"
-    },
     "museum-geelvinck-hinlopen.lod2": {
       "updatedAt": "2026-12-17T15:01:47.663Z",
       "version": "63c1143d522366e3",
@@ -8841,11 +8826,6 @@
       "version": "c94aace283c15d7f",
       "dateSource": "asset-update"
     },
-    "oba-banne.lod1": {
-      "updatedAt": "2026-12-17T15:01:44.835Z",
-      "version": "809eeae7034c58f3",
-      "dateSource": "asset-update"
-    },
     "oba-banne.lod2": {
       "updatedAt": "2026-12-17T15:01:54.999Z",
       "version": "2348be106de8d2f7",
@@ -8869,11 +8849,6 @@
     "oba-buitenveldert": {
       "updatedAt": "2026-12-17T14:55:54.235Z",
       "version": "2e203955baa25533",
-      "dateSource": "asset-update"
-    },
-    "oba-buitenveldert.lod1": {
-      "updatedAt": "2026-12-17T15:01:44.427Z",
-      "version": "18dc8ddd1f123b2a",
       "dateSource": "asset-update"
     },
     "oba-buitenveldert.lod2": {
@@ -8969,11 +8944,6 @@
     "oba-reigersbos": {
       "updatedAt": "2026-12-17T14:55:54.235Z",
       "version": "bf170395543c3f22",
-      "dateSource": "asset-update"
-    },
-    "oba-reigersbos.lod1": {
-      "updatedAt": "2026-12-17T15:01:45.819Z",
-      "version": "8fe696df8185951d",
       "dateSource": "asset-update"
     },
     "oba-reigersbos.lod2": {
@@ -11329,11 +11299,6 @@
     "spinoza-lyceum": {
       "updatedAt": "2026-12-17T14:55:54.235Z",
       "version": "c27dc9c579ef210b",
-      "dateSource": "asset-update"
-    },
-    "spinoza-lyceum.lod1": {
-      "updatedAt": "2026-12-17T15:01:44.279Z",
-      "version": "7ce8e83f4f5a19be",
       "dateSource": "asset-update"
     },
     "spinoza-lyceum.lod2": {
@@ -13869,6 +13834,56 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-13T22:09:29.724Z",
       "version": "016a9da222c69144",
+      "dateSource": "asset-update"
+    },
+    "apollohal.lod1": {
+      "updatedAt": "2026-12-17T15:01:43.955Z",
+      "version": "c498302864834049",
+      "dateSource": "asset-update"
+    },
+    "houtveemloods.lod1": {
+      "updatedAt": "2026-12-17T15:01:45.295Z",
+      "version": "ec0d3d756c4fd4e9",
+      "dateSource": "asset-update"
+    },
+    "museum-geelvinck-hinlopen.lod1": {
+      "updatedAt": "2026-12-17T15:01:44.199Z",
+      "version": "e50a72af347af493",
+      "dateSource": "asset-update"
+    },
+    "oba-banne.lod1": {
+      "updatedAt": "2026-12-17T15:01:44.835Z",
+      "version": "809eeae7034c58f3",
+      "dateSource": "asset-update"
+    },
+    "oba-buitenveldert.lod1": {
+      "updatedAt": "2026-12-17T15:01:44.427Z",
+      "version": "18dc8ddd1f123b2a",
+      "dateSource": "asset-update"
+    },
+    "oba-reigersbos.lod1": {
+      "updatedAt": "2026-12-17T15:01:45.819Z",
+      "version": "8fe696df8185951d",
+      "dateSource": "asset-update"
+    },
+    "spinoza-lyceum.lod1": {
+      "updatedAt": "2026-12-17T15:01:44.279Z",
+      "version": "7ce8e83f4f5a19be",
+      "dateSource": "asset-update"
+    },
+    "mezrab-veemkade": {
+      "updatedAt": "2026-12-18T19:12:26.583Z",
+      "version": "775836657c5f4425",
+      "dateSource": "asset-update"
+    },
+    "mezrab-veemkade.lod1": {
+      "updatedAt": "2026-12-18T19:10:34.267Z",
+      "version": "f1d3038044e65c18",
+      "dateSource": "asset-update"
+    },
+    "mezrab-veemkade.lod2": {
+      "updatedAt": "2026-12-18T19:10:34.743Z",
+      "version": "005b0424d2fc43c6",
       "dateSource": "asset-update"
     }
   }

@@ -42,10 +42,21 @@
     "modifications": "Reconstructedoriginalnativeflatcolourwarehouse;photoreferencesonly,noimportedpixels/mesh."
   },
   "materialOverrides": {
-    "brick": "#765447",
-    "red": "#c14332",
-    "slate": "#4a525d",
-    "bronze": "#8a624b"
+    "brick": "#6f4c3f",
+    "red": "#b5543f",
+    "slate": "#3f464d",
+    "bronze": "#a35a44",
+    "white": "#ece6d6",
+    "stone": "#d6d0c2",
+    "dark": "#2f3230",
+    "green": "#2e3a33",
+    "copper": "#6b5b4e",
+    "concrete": "#6e6a68",
+    "ochre": "#c03a32",
+    "pink": "#7f5a4a",
+    "greyBrick": "#4e3b34",
+    "glass": "#3e4a50",
+    "blue": "#1d2124"
   },
   "landmarkId": "osm_node_539179321"
 }

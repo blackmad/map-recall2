@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "mezrab-veemkade",
+ "signature": [
+  "loading-bay",
+  "scissor-gate",
+  "mezrab-signs"
+ ],
+ "walls": [
+  {
+   "tag": "veemkade-16",
+   "bearing": 16,
+   "lengthM": 10.5,
+   "centre": [
+    4.927747,
+    52.375993
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01555",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "note": "Front piece on the Veemkade wall of Pakhuis Wilhelmina (BAG 0363100012118320); the wall is the installed large recipe. Also read on recording_2025-06-16_08-26-12_01558 and the rectified wall w01-16.",
+   "items": [
+    {
+     "id": "loading-bay",
+     "kind": "window-shape",
+     "where": "576 loading bay, steel column 2 m wide from the perron to the top lintel at 9.75 m",
+     "approxSizeM": [
+      2,
+      8.7
+     ],
+     "plan": "modelled",
+     "how": "buildMezrabVeemkade: steel jambs and lintel 16 cm proud, two french windows with balconets, two X-grille panels",
+     "seenIn": "recording_2025-06-16_08-26-12_01555"
+    },
+    {
+     "id": "scissor-gate",
+     "kind": "balcony-ironwork",
+     "where": "folding scissor gate over glazed doors at perron level",
+     "approxSizeM": [
+      1.76,
+      2.15
+     ],
+     "plan": "modelled",
+     "how": "vertical bars and three rows of X lattice in front of recessed glass",
+     "seenIn": "recording_2025-06-16_08-26-12_01555"
+    },
+    {
+     "id": "mezrab-signs",
+     "kind": "sign",
+     "where": "Grolsch roundel and MEZRAB blade sign on the pier right of the bay; MEZRAB flag on a white pole on the perron",
+     "approxSizeM": [
+      1,
+      2.6
+     ],
+     "plan": "modelled",
+     "how": "stroke letters both faces of the blade, vertical letters on the flag",
+     "seenIn": "recording_2025-06-16_08-26-12_01558"
+    },
+    {
+     "id": "relieving-arch",
+     "kind": "other",
+     "where": "orange brick segmental arch over the bay below the cornice",
+     "approxSizeM": [
+      4.35,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "extruded arch band with a dark field",
+     "seenIn": "recording_2025-06-16_08-26-12_01555"
+    },
+    {
+     "id": "perron",
+     "kind": "other",
+     "where": "raised loading quay with six steps, a glass balustrade in front of the bay and a basement light in its face",
+     "approxSizeM": [
+      9.7,
+      2
+     ],
+     "plan": "modelled",
+     "how": "concrete deck 1.1 m, steps to the east, rails",
+     "seenIn": "recording_2025-06-16_08-26-12_01555"
+    },
+    {
+     "id": "door-572-574",
+     "kind": "other",
+     "where": "glazed black door right of the flag",
+     "approxSizeM": [
+      1.6,
+      2.1
+     ],
+     "plan": "modelled",
+     "how": "stone surround, black frames over glass",
+     "seenIn": "recording_2025-06-16_08-26-12_01555"
+    }
+   ]
+  }
+ ]
+}

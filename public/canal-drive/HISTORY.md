@@ -94,6 +94,34 @@
   centraal-ij-canopy.test.ts against the game's ground at three shoes; reshoot `artifacts/ground-sheet/ij-blind-2/`.
 - Pins: railBridge.test.ts (vault, pier to crown, shared sides, girder columns, the Westerdok boundary). Blind sheet:
   `artifacts/ground-sheet/ij-blind/` (before = main's bundles via `sheet.ts --before-bundles`, `--set=ij`).
+## Café Kobalt rebuilt, Mezrab's bay, the IJdock courthouse base (2026-12-18)
+
+Review round (David, same day): the Droogbak flank had dropped three windows that the morning sun only washed out of the
+photo (an equalised crop still shows their outlines), so the flank keeps the full grid; read washed-out walls from an
+equalised crop, never as blank. Second pass: the flank was redrawn from the overcast 2021-09-15 panorama
+(TMX7316010203-002310_pano_0001_000000), where it is a regular grid: one sash size per storey, middle row 4.4-6.4 m
+and top row 6.9-8.4 m on shared columns. When a wall is blown out, look up the other years' panoramas first. Mezrab "needs to feel more door-y and window-y": the bay is now three bays (-4.69, 0,
+9.47 m) of glazed doors and paned french windows set between 0.25 m brick reveals, with the arched warehouse windows and
+downpipes between, and the scissor gate thinned to show the doors. A 12 cm brick skin over the recipe wall to recess the
+small windows was tried and dropped: flat brick colour beside the recipe's textured brick reads as a patch.
+
+- David's ride notes 41eeff40 ("do a better job on this cafe"), 7a9a063c ("mezrab needs a custom storefront/model, it's
+  important to me") and 3c3ab71e (the pale block seen from De Ruijterkade "could be slightly upgraded").
+- **cafe-kobalt** (`cafe-kobalt-builder.ts`, rewritten): the Singel front and the Droogbak flank are holed 0.35 m
+  walls (ExtrudeGeometry with holes) instead of boxes laid on a prism, so every sash, hatch and door sits in a reveal
+  with its frame 11 cm and its glass 21 cm back. Openings measured on the rectified 2025-06-16 panoramas (50 px/m).
+  The stepped gable's treads are raised where the 3DBAG roof plane would show over them. The white café front (pui),
+  the grey sign with red letters, the Stella Artois awnings, the lion stone, red shutters and wall anchors are drawn.
+  Gate lessons: a recessed leaf needs a liner frame in the reveal and a non-opening material (doors `green`, the
+  entrance void `blue`), a plinth must stay under 1 m or it hosts the windows above it, and awning lettering in
+  `white` counts as an opening hanging off the wall (now `stone`).
+- **mezrab-veemkade** (new, `mezrab-veemkade-builder.ts`): a front piece with no pand of its own, standing on the
+  installed large recipe of Pakhuis Wilhelmina (whose brick is 0.22 m behind the BAG line at the bay; measured on its
+  GLB). Bay, scissor gate, perron (0.96 m: a perron of 1 m or more becomes a host wall for the openings gate), signs
+  and flag. The rest of the warehouse front stays the recipe; the recipe's painted windows can still show beside the bay.
+- **gerechtshof-ijdok** (`ijdock-builder.ts`): the three 3 m deep recesses (glazed base under the cantilever, the
+  entrance) get a frosted pale-green back in 1.5 m panels instead of dark glass, and the entrance its doors and
+  PALEIS VAN JUSTITIE (panorama recording_2025-06-17_09-10-34_01874). The perforated screens are still not modelled.
 
 ## The skipper's helm in boat first person (2026-12-18)
 
