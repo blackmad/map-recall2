@@ -57,7 +57,8 @@ test('ground v2: frames at the named places', async ({ page }, info) => {
     if (s && s.settled === false) console.warn(`${where}: ground pending ${JSON.stringify(await groundPending(page))}; console ${JSON.stringify(consoleLines.slice(-8))}`);
   };
   const t0 = Date.now();
-  await page.goto(`/canal-drive/?ride=free&engine=own${BEFORE ? '' : '&groundV2=1'}`);
+  // GROUND_V2_QUERY: more parameters for the "after" run (G2c: `groundV2Zone=g2c`).
+  await page.goto(`/canal-drive/?ride=free&engine=own${BEFORE ? '' : `&groundV2=1${process.env.GROUND_V2_QUERY ? `&${process.env.GROUND_V2_QUERY}` : ''}`}`);
   await page.waitForFunction(() => { const g = (window as any).canalRecallGame; return g?.state === 4 && g.camera?.introOverview === 0 && g.vectorMap?._ownGround?.ready; }, null, { timeout: 180_000 });
   const timing: Record<string, unknown> = { bootReadyMs: Date.now() - t0 };
   timing.startup = await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; return g?.startup ? JSON.parse(JSON.stringify(g.startup)) : null; });

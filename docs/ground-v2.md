@@ -436,3 +436,21 @@ Pose index, LOD 0, p50 / p95 (`bench-ground-v2.ts`, 49 cells): 2.70 / 3.29 MB on
 The relief's own detail is the cost. At 0.05 m, `0_0` takes 23 k Steiner points and 21 k refinement points against 8 k and 0.8 k at 0.25 m; the partition's own vertices hardly change. Simplifying the arcs harder does not help. LOD 1 options are unchanged, and the worker still uses LOD 0 files only. Wiring LOD 1 waits on David: either raise the LOD 1 budget to about 0.6 MB p95, or accept a float p99 of about 15 cm at 1 km.
 
 **LOD 0 beside LOD 1** (`audit-ground-v2.ts --cross`: each of the 79 pairs both ways, sampled every 16 u16 units along the side). The two sides share no vertices: LOD 1's seam grid is 8 m, it has no kerb band stops or step levels, and its tolerance is 0.25 m. 31 % of the samples differ by over 2 cm in both the base and G2c (169,608 of 545,928 now), with a maximum of 1.88 m (6.10 m in the base). No sample has surface on one side only. This matters only once LOD 1 files are drawn.
+
+**Covered passages inside the ring** (`ground-v2-cover.ts --covered`; scope cut to the A10 ring 2026-12-18). Entries are hole / up / down m², in each place's 120 m window.
+
+| Passage | Base files | G2c files (G2a zone) | G2c zone |
+|---|---|---|---|
+| overschiestraat-underpass | 0 / 0.2 / 0 | 0 / 0.2 / 0 | 0 / 0.6 / 3.6 |
+| parnassusweg-cycle-underpass | 0 / 7.1 / 0 | 0 / 7.1 / 0 | 0 / 10.1 / 0.1 |
+| kruislaan-under-gooiseweg | 0.2 / 0 / 0 | 0.2 / 0 / 0 | 0.2 / 0 / 0 |
+| ringdijk-cycle-underpass-under-rail | 1.3 / 49.4 / 1.8 | 1.3 / 49.4 / 1.8 | 7.1 / 50.2 / 3.4 |
+
+The bake does not retire the lids or `clipMeshAtCuts` yet. It runs the ground over a covered roof as one sheet: the worker's `ground`, lifted to the roof's top, which is what the lid plateau is. The mouths are constraint openings, because the open strip's floor region ends at the portal station. The passage under the roof is still the worker's: its floor, walls and soffit, the cycle band draped on `coverFloor`, and the street over the roof drawn on the lid. The remaining steps:
+
+1. A second sheet in the bake for the passage floor under each `covered` region, with the portal edges as the openings.
+2. A loader rule that picks the nearest sheet below a worker triangle, not the one surface.
+3. A relief over the roof that follows the embankment (the street's plateau across, tapering to the raw relief), not a flat lid.
+4. Then, behind `?groundV2=1`, skipping the worker's lids, its cover drape and `clipMeshAtCuts` in baked cells.
+
+Frames: `artifacts/ground-v2/frames-20261218/` (`base-*` against `after-*`, desktop and iphone, ride and air at the 12 places plus `overschiestraat-passage`, `kruislaan-under-gooiseweg`, `parnassusweg-passage` and `jan-van-galenstraat-deck`). The surfaces are the same. The largest differences are load flakes: the Kruislaan "before" air frame caught the roads unloaded, and the Sportparklaan ride frame is framed differently.

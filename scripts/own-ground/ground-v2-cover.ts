@@ -31,7 +31,8 @@ import { GROUND_V2_EXTRA_PLACES, GROUND_V2_G2C_PLACES, GROUND_V2_PLACES } from '
 import type { GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
 
 const HELP = `npx tsx scripts/own-ground/ground-v2-cover.ts [--dir=artifacts/ground-v2/staging] [--places=a,b] [--variants=main,g2a,g2b,v2[,caps]]
-    [--r=60] [--res=0.25] [--json=out.json] [--ppm=dir] [--touch=a,b] [--g2c-zone]
+    [--r=60] [--res=0.25] [--json=out.json] [--ppm=dir] [--touch=a,b] [--g2c-zone] [--covered]
+--covered: the 24 covered passages (data/crossings/covered.json, overschiestraat-underpass) instead of the places.
 --g2c-zone: G2c files take the G2c own zone (the runtime's \`?groundV2Zone=g2c\`), else the G2a zone (the default).
 Top-down cover at the ground v2 places (the ten and the two extra), each variant against main: holes, tops moved
 over 0.3 m, lowest surfaces lifted over 0.5 m, layer changes. --ppm writes a diff map per place and variant
@@ -42,7 +43,9 @@ const opt = (n: string) => args.find(a => a.startsWith(`--${n}=`))?.slice(n.leng
 const RAD = Number(opt('r') ?? 60), RES = Number(opt('res') ?? 0.25);
 const dir = opt('dir') ?? 'artifacts/ground-v2/staging';
 const only = opt('places')?.split(',');
-const PLACES = [...GROUND_V2_PLACES, ...GROUND_V2_EXTRA_PLACES, ...GROUND_V2_G2C_PLACES].filter(p => !only || only.includes(p.id));
+// --covered: the covered passages instead (data/crossings/covered.json and the Overschiestraat underpass), each at its record's point.
+const coveredPlaces = () => [...(JSON.parse(readFileSync('data/crossings/covered.json', 'utf8')) as { records: { id: string; label: string; at: [number, number] }[] }).records, ...(JSON.parse(readFileSync('data/crossings/named.json', 'utf8')) as { records: { id: string; label: string; at: [number, number] }[] }).records.filter(r => r.id === 'overschiestraat-underpass')].map(r => ({ id: r.id, label: r.label, at: r.at, cell: '', bearing: 0 }));
+const PLACES = (args.includes('--covered') ? coveredPlaces() : [...GROUND_V2_PLACES, ...GROUND_V2_EXTRA_PLACES, ...GROUND_V2_G2C_PLACES]).filter(p => !only || only.includes(p.id));
 const touch = new Set(opt('touch')?.split(',') ?? []);
 const variants = (opt('variants') ?? 'main,g2a,g2b,v2').split(',');
 const ROOT = 'public/data/extracts/amsterdam';
