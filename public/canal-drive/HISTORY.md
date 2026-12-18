@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## What's New: older changes are pageable (2026-12-18)
+
+David asked to see older What's New entries. `whats-new.html` sliced the hand-written notes to the newest 12 and
+dropped the rest (664 notes at the time). The list now pages 12 at a time behind a "Show older changes (N more)"
+button under the list, reusing the feed's `.more` style; `tests/e2e/whats-new.spec.ts` pages to the oldest note on
+desktop and iPhone.
+
 ## Signature shopfronts, group 1 (2026-12-17)
 
 David's custom-model order (2026-12-17) starts with signature shopfronts. Dijkman Muziek (Rozengracht, notes d9cd87e3,
