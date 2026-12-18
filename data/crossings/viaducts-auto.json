@@ -8,6 +8,7 @@
    "label": "(busway) / (tram) under railway=rail",
    "area": "viaducts-auto",
    "kind": "rail-over-road",
+   "structure": "steel-truss",
    "at": [
     4.9035012,
     52.3775576

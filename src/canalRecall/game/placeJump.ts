@@ -11,9 +11,10 @@ import {
   buildPlaceIndex, namedLinePlaces, namesAllowed, placesFromSources, searchPlaces,
   type ArtPointLike, type BoundaryRecord, type ClickPoiRowLike, type NamedLine, type PlaceIndex, type SearchPlace,
 } from './placeSearch';
+import { withFileAliases, type SearchAliasFile } from './searchAliases';
 
 interface JumpGame {
-  routePois?: Array<{ id: string; name?: string; lat: number; lng: number }>;
+  routePois?: Array<{ id: string; name?: string; lat: number; lng: number; landmarkId?: string; aliases?: string[] }>;
   _clickPoiInfo?: { rows?: ClickPoiRowLike[] } | null;
   _streetArt?: { all?: () => ArtPointLike[] } | null;
   freeRide?: unknown;
@@ -57,6 +58,9 @@ let index: PlaceIndex | null = null;
 let indexKey = '';
 let boundaries: BoundaryRecord[] | null = null;
 let boundariesLoading: Promise<void> | null = null;
+/** search-aliases.json (OSM name tags + Wikidata labels/aliases, scripts/search/build-search-aliases.ts); null until loaded. */
+let aliasFile: SearchAliasFile | null = null;
+let aliasLoading: Promise<void> | null = null;
 let water: SearchPlace[] | null = null;
 let waterLoading: Promise<void> | null = null;
 let streets: { from: unknown; places: SearchPlace[] } | null = null;
@@ -93,6 +97,18 @@ function loadWater(g: JumpGame): Promise<void> {
   return waterLoading;
 }
 
+function loadAliases(g: JumpGame): Promise<void> {
+  if (aliasFile || aliasLoading) return aliasLoading ?? Promise.resolve();
+  const path = g._activeCity?.().extractPath;
+  if (!path) return Promise.resolve();
+  aliasLoading = fetch(new URL(`${path}/search-aliases.json`, location.href))
+    .then(r => (r.ok ? r.json() : {}))
+    .then((file: SearchAliasFile) => { aliasFile = file && typeof file === 'object' ? file : {}; index = null; })
+    .catch(() => { aliasFile = {}; })
+    .finally(() => { aliasLoading = null; });
+  return aliasLoading;
+}
+
 function loadBoundaries(g: JumpGame): Promise<void> {
   if (boundaries || boundariesLoading) return boundariesLoading ?? Promise.resolve();
   const path = g._activeCity?.().extractPath;
@@ -106,7 +122,7 @@ function loadBoundaries(g: JumpGame): Promise<void> {
 }
 
 function currentIndex(g: JumpGame): PlaceIndex {
-  const landmarks = g.routePois ?? [];
+  const landmarks = withFileAliases(g.routePois ?? [], aliasFile);
   const businesses = g._clickPoiInfo?.rows ?? [];
   const art = g._streetArt?.all?.() ?? [];
   const names = namesAllowed(g);
@@ -223,6 +239,7 @@ export function openPlaceJump() {
   dialog!.showModal();
   input.focus();
   void loadBoundaries(g).then(() => { if (dialog?.open && input.value) update(); });
+  void loadAliases(g).then(() => { if (dialog?.open && input.value) update(); });
   if (namesAllowed(g)) void loadWater(g).then(() => { if (dialog?.open && input.value) update(); });
 }
 

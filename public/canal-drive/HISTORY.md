@@ -1,5 +1,45 @@
 # Canal Recall — what is built
 
+## The skipper's helm in boat first person (2026-12-18)
+
+- David: "when in canalboat FPS mode, can we get a bit of the view this guy driving the boat would have? a bit of the
+  steering console, a bit of the boat tip?" (reference: an Eco Boats self-drive sloop, white interior, cream gunwale,
+  dark green hull, pedestal console with a black wheel).
+- `engine/boatHud.ts`: the boat as flat arrays (558 triangles: hull 294, wheel 264), drawn by the bike's layer
+  (`bikeHudLayer.ts`, `kind: 'boat'`) after the world over a cleared depth: 2 draw calls, no textures. Unlike the bike
+  it is at true size round the eye (no lift/push): the bow is 4.9 m ahead and already in frame, so a lens change or a
+  look down shows more or less of the boat as from a real helm. Only the console sits a little forward and up of a real
+  one so the wheel's top shows. The wheel turns 3x the bars' eased steer; no lean, no bob.
+- Shown when `setPlayerBoat` is visible (boat mode and the canal-boat ferry) and first person is on; `?boatHud=0` /
+  `window.__canalRecallBoatHud = false` turn it off. Checks: `boatHud.test.ts` (bow and wheel on screen at desktop and
+  portrait aspects, triangle cap), `tests/e2e/boat-hud.spec.ts` (drawn in boat FPS, 2 calls, wheel follows steer,
+  gone in chase, off flag; `BOAT_HUD_FRAMES=1` writes frames).
+- On a phone the wheel sits under the touch steering buttons; the bow and gunwales still read. Not done: no flag,
+  no seats or passengers, no hull roll on turns.
+## Delivery: the address stays on screen, warmer or colder, and a saved Free Ride (2026-12-18)
+
+David's first play of `?delivery=1`: "delivery mode needs to show the destination, I've already forgotten", "maybe a
+hot/cold viz to know if I'm going the right way?", and a ride whose tag said FREE RIDE with every help step spent.
+- **Address card**: the help strip (overlay/DeliveryHelp.tsx) leads with "Deliver to" and the address on an enamel
+  plate for the whole ride.
+- **Warmer / colder** (`delivery.ts nextTrend`): every 30 m ridden, the straight-line distance to the door against
+  the last reading; more than 6 m closer is warmer, further is colder, else "No closer". By ride distance, not time,
+  so waiting at a light keeps the last word. A pill, never an arrow.
+- **Saved Free Ride**: `_applyPrefsToRuntime` copied `routePattern: 'free'` into the order's launch, so
+  `_syncFreeRide` dropped the route and door. During a round a saved 'free' runs as 'surprise'. Pinned in
+  tests/e2e/delivery-round.spec.ts (it opens `?ride=free` first).
+## Cmd-K aliases: the LJG synagogue (2026-12-18)
+
+- David could not find the Liberaal Joodse Gemeente synagogue in Cmd-K: the extract names it only "LJG". Landmarks now carry
+  search aliases (routeDestinationPool `searchAliases`): the Wikipedia title without its language prefix, the model's name, and
+  researched `aliases` in manual-poi-data.json (LJG: Liberal Jewish Congregation, Reform Jewish congregation, Reform synagogue).
+  Then (David: "is there a consistent alias source we can use?") the generated public/data/extracts/amsterdam/search-aliases.json:
+  OSM name, alt_name, official_name, short_name, old_name, name:en, name:nl of every OSM object with the landmark's Wikidata
+  id, plus Wikidata nl/en labels and aliases (`npm run build:search-aliases`; wikidata.org is blocked in the cloud
+  container, so the first file has the OSM half only: 139 of 374 landmarks). Cmd-K loads it when it first opens. Hand
+  aliases stay for gaps. Pinned in placeSearchCity.test.ts. Note: check:bundles-fresh does not cover the esbuild-ride-bundle.mjs scripts
+  (route-selection, game-landmarks, game-presentation); rebuild those by hand.
+
 ## No flat storefronts, round 2: raised sills, 24 more models, PC Hooftstraat (2026-12-18)
 
 - **Raised-sill bays**: two causes. `retailFront.frontTris` clamped short storeys but its door head assumed the full

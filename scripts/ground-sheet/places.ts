@@ -55,6 +55,24 @@ export const PLACES: readonly PinnedPlace[] = [
   spot('houthavens-wiborgeiland'),
 ];
 
+/** The level model's set (`--set=levels`, levels step 2, lane levels-step1-20261218): the brief's places, each posed on its record. */
+export const LEVEL_PLACES: readonly PinnedPlace[] = [
+  { id: 'l08-ringweg-west-fly-over', at: [4.841074, 52.340707], source: 'levels 08', record: 'ringweg-west-fly-over' },
+  { id: 'l14-henk-sneevlietweg-a10', at: [4.840626, 52.345735], source: 'levels 14', record: 'henk-sneevlietweg-a10-junction' },
+  { id: 'l15-vlaardingenlaan-a10-slip', at: [4.840503, 52.346939], source: 'levels 15', record: 'vlaardingenlaan-a10-west-slip' },
+  { id: 'l18-a10-changiweg-over-rail', at: [4.844276, 52.389266], source: 'levels 18', record: 'a10-changiweg-over-rail' },
+  { id: 'l20-solitudolaan-rail', at: [4.919957, 52.341661], source: 'levels 20', record: 'solitudolaan-rail' },
+  { id: 'l22-bickers-passage', at: [4.8884, 52.3832], source: 'levels 22', record: 'bickers-passage-under-rail-viaduct' },
+  { id: 'l23-tussen-de-bogen', at: [4.8855, 52.38495], source: 'levels 23', record: 'tussen-de-bogen-under-rail-viaduct' },
+  { id: 'l24-planciusstraat', at: [4.88418, 52.38556], source: 'levels 24', record: 'planciusstraat-under-rail-viaduct' },
+  { id: 'l25-houtmankade', at: [4.88265, 52.38605], source: 'levels 25', record: 'houtmankade-under-rail' },
+  { id: 'l26-centraal-truss', at: [4.903501, 52.377558], source: 'levels 26', record: 'auto-rail-238-835' },
+  { id: 'l39-muiderpoort', at: [4.932529, 52.36126], source: 'levels 39', record: 'auto-rail-2177-979' },
+  { id: 'l43-jan-van-galenstraat-a10', at: [4.841748, 52.372041], source: 'levels 43', record: 'auto-jan-van-galenstraat-3959-226' },
+  { id: 'l-overschiestraat-a10', at: [4.84109, 52.34334], source: 'levels Overschiestraat', record: 'overschiestraat-underpass' },
+  { id: 'l-haarlemmer-houttuinen', at: [4.89045, 52.38235], source: 'levels Haarlemmer Houttuinen', record: 'westerdokskade-under-haarlemmer-houttuinen' },
+];
+
 function records(): Map<string, ReturnType<typeof runtimeOf>['records'][number]> {
   const rt = (JSON.parse(readFileSync('data/crossings/runtime.json', 'utf8')) as CrossingRuntimeFile).records;
   const covered = runtimeOf((JSON.parse(readFileSync('data/crossings/covered.json', 'utf8')) as CrossingFile).records).records;
@@ -86,6 +104,7 @@ export function v2Places(staging: string): PinnedPlace[] {
 export async function pinnedPlaces(set: string): Promise<Place[]> {
   const recs = records();
   if (set === 'places') return PLACES.map(p => asPlace(p, recs));
+  if (set === 'levels') return LEVEL_PLACES.map(p => asPlace(p, recs));
   if (set === 'v2') return v2Places(process.env.GROUND_V2_STAGING ?? 'artifacts/ground-v2/staging').map(p => asPlace(p, recs));
-  throw new Error(`unknown set ${set} (decks, places, v2)`);
+  throw new Error(`unknown set ${set} (decks, places, levels, v2)`);
 }
