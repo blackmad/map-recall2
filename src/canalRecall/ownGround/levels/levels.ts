@@ -230,6 +230,8 @@ export interface Crossing {
   lower: number | null;
   /** osm: the tags order the ways; bgt: same OSM level, a BGT stack at the crossing orders them; osm+bgt: both. */
   source: CrossingSource;
+  /** Which test ordered a `bgt` stack (StackRule), null when none did (the exception list; drawn as today). */
+  rule?: StackRule | null;
   /** Acute angle between the ways, degrees. */
   angleDeg: number;
 }
@@ -302,7 +304,7 @@ export function wayEvidence(points: readonly Vec2[], at: Vec2, signsAt: (p: Vec2
  * or a ground one over a tunnel); the way whose own line, away from the stack, reads the higher sign is on top
  * (`bgt`; null when neither way has unstacked evidence). Ways meeting at a shared node do not cross.
  */
-export function findCrossings(ways: readonly LevelWay[], signsAt: (p: Vec2) => ReadonlySet<Sign>, opts: { cell?: number; near?: (p: Vec2) => boolean } = {}): Crossing[] {
+export function findCrossings(ways: readonly LevelWay[], signsAt: (p: Vec2) => ReadonlySet<Sign>, opts: { cell?: number; near?: (p: Vec2) => boolean } & StackProbes = {}): Crossing[] {
   const cell = opts.cell ?? 40;
   const levels = new Map<number, number>(), byId = new Map<number, LevelWay>();
   for (const w of ways) { if (!wayClass(w.tags)) continue; levels.set(w.id, osmLevel(w.tags).rank); byId.set(w.id, w); }
@@ -329,7 +331,7 @@ export function findCrossings(ways: readonly LevelWay[], signsAt: (p: Vec2) => R
       const id = `${lo.w}:${hi.w}:${Math.round(x[0])}:${Math.round(x[1])}`;
       if (seen.has(id)) continue;
       seen.add(id);
-      const c = judgeCrossing(byId.get(lo.w)!, byId.get(hi.w)!, levels.get(lo.w)!, levels.get(hi.w)!, x, signsAt);
+      const c = judgeCrossing(byId.get(lo.w)!, byId.get(hi.w)!, levels.get(lo.w)!, levels.get(hi.w)!, x, signsAt, opts);
       if (c) { c.angleDeg = angleBetween(lo.a, lo.b, hi.a, hi.b); out.push(c); }
     }
   }
@@ -343,20 +345,68 @@ function angleBetween(a: Vec2, b: Vec2, c: Vec2, d: Vec2): number {
   return Math.round(g);
 }
 
-/** One plan crossing of ways A and B at X: by tags, or by a BGT stack, or null (at grade). */
-export function judgeCrossing(A: LevelWay, B: LevelWay, la: number, lb: number, x: Vec2, signsAt: (p: Vec2) => ReadonlySet<Sign>): Crossing | null {
+/**
+ * The order rule for a BGT stack whose ways share a rank (plan section 11), first test that decides wins:
+ *   bgt-stack     a BGT raised surface lies over a ground one, and each way's own line away from it says which it is on
+ *   tunnel-layer  the tunnel member goes below; then `layer` orders the rest
+ *   approach      the ground under the two ways 20–40 m either side of the crossing differs by ≥ APPROACH_DIFF_M
+ *   dsm           the DSM over the crossing lies within DSM_MATCH_M of one way's approach line and not the other's
+ * Otherwise the stack is an exception and is drawn as today. Never guessed from road class.
+ */
+export type StackRule = 'bgt-stack' | 'tunnel-layer' | 'approach' | 'dsm';
+export const STACK_RULES: readonly StackRule[] = ['bgt-stack', 'tunnel-layer', 'approach', 'dsm'];
+export const APPROACH_M: readonly [number, number] = [20, 40];
+export const APPROACH_DIFF_M = 2.5;
+export const DSM_MATCH_M = 0.5;
+
+/** The heights the stack rule's tests 3 and 4 read (metres, any datum; NaN where unknown). Absent: those tests are skipped. */
+export interface StackProbes { groundAt?: (p: Vec2) => number; dsmAt?: (p: Vec2) => number }
+
+/** The median ground under a way APPROACH_M either side of `at` (NaN with no sample). */
+export function approachHeight(points: readonly Vec2[], at: Vec2, groundAt: (p: Vec2) => number): number {
+  const z: number[] = [];
+  for (const side of [-1, 1]) for (let d = APPROACH_M[0]; d <= APPROACH_M[1]; d += 4) {
+    const p = alongFrom(points, at, side * d);
+    if (!p) continue;
+    const v = groundAt(p);
+    if (v === v) z.push(v);
+  }
+  z.sort((a, b) => a - b);
+  return z.length ? z[z.length >> 1] : NaN;
+}
+
+/** One plan crossing of ways A and B at X: by rank (tags), or a BGT stack ordered by the stack rule, or null (at grade). */
+export function judgeCrossing(A: LevelWay, B: LevelWay, la: number, lb: number, x: Vec2, signsAt: (p: Vec2) => ReadonlySet<Sign>, probes: StackProbes = {}): Crossing | null {
   const stack = signsAt(x).size >= 2;
   if (la !== lb) {
     const [upper, lower] = la > lb ? [A.id, B.id] : [B.id, A.id];
     return { a: A.id, b: B.id, at: x, upper, lower, source: stack ? 'osm+bgt' : 'osm', angleDeg: 0 };
   }
   if (!stack) return null;
+  const order = (aUp: boolean, rule: StackRule): Crossing => ({ a: A.id, b: B.id, at: x, upper: aUp ? A.id : B.id, lower: aUp ? B.id : A.id, source: 'bgt', angleDeg: 0, rule });
+  // 1. The raised surface over the ground one: which way's own line, off the stack, is on it.
   const ea = wayEvidence(A.points, x, signsAt), eb = wayEvidence(B.points, x, signsAt);
-  let upper: number | null = null, lower: number | null = null;
-  if (ea !== null && eb !== null && Math.abs(ea - eb) >= 0.5) [upper, lower] = ea > eb ? [A.id, B.id] : [B.id, A.id];
-  else if (ea !== null && eb === null && ea !== 0) [upper, lower] = ea > 0 ? [A.id, B.id] : [B.id, A.id];
-  else if (eb !== null && ea === null && eb !== 0) [upper, lower] = eb > 0 ? [B.id, A.id] : [A.id, B.id];
-  return { a: A.id, b: B.id, at: x, upper, lower, source: 'bgt', angleDeg: 0 };
+  if (ea !== null && eb !== null && Math.abs(ea - eb) >= 0.5) return order(ea > eb, 'bgt-stack');
+  if (ea !== null && eb === null && ea !== 0) return order(ea > 0, 'bgt-stack');
+  if (eb !== null && ea === null && eb !== 0) return order(eb < 0, 'bgt-stack');
+  // 2. The tunnel member below; then layer.
+  const oa = osmLevel(A.tags), ob = osmLevel(B.tags);
+  if (oa.tunnel !== ob.tunnel) return order(ob.tunnel, 'tunnel-layer');
+  if ((oa.layer ?? 0) !== (ob.layer ?? 0)) return order((oa.layer ?? 0) > (ob.layer ?? 0), 'tunnel-layer');
+  // 3. The approaches.
+  if (probes.groundAt) {
+    const za = approachHeight(A.points, x, probes.groundAt), zb = approachHeight(B.points, x, probes.groundAt);
+    if (za === za && zb === zb && Math.abs(za - zb) >= APPROACH_DIFF_M) return order(za > zb, 'approach');
+    // 4. The DSM over the crossing against each approach line.
+    if (probes.dsmAt && za === za && zb === zb) {
+      const d = probes.dsmAt(x);
+      if (d === d) {
+        const ma = Math.abs(d - za) <= DSM_MATCH_M, mb = Math.abs(d - zb) <= DSM_MATCH_M;
+        if (ma !== mb) return order(ma, 'dsm');
+      }
+    }
+  }
+  return { a: A.id, b: B.id, at: x, upper: null, lower: null, source: 'bgt', angleDeg: 0, rule: null };
 }
 
 // ------------------------------------------------------------------ structure kind
@@ -371,14 +421,18 @@ export const PORTAL_EMBANKMENT_M = 2.5;
 export const LONG_SPAN_M = 40;
 
 export interface StructureInput {
-  /** A record's kind; masonry arches come only from here. */
+  /** A record's kind (data/crossings `structure`); truss and masonry arches come only from here. */
   override?: StructureKind;
-  /** bridge:structure values on the upper ways. */
+  /** bridge:structure values on the upper ways (reported; the kind never follows them, plan section 11). */
   upperStructures: readonly string[];
   /** Parallel rail tracks carried (distinct upper rail ways over the lower way). */
   tracks: number;
-  /** What passes under: a street or path (highway/path), a track (rail), or nothing known. */
+  /** What runs on top and what passes under: street or path (highway/path), track (rail), or unknown. */
+  upperClass: WayClass | null;
   lowerClass: WayClass | null;
+  /** highway=* of the upper and lower ways (a motorway deck is never a roofed passage). */
+  upperHighway?: string;
+  lowerHighway?: string;
   /** Deck width across the lower way, metres (the covered length of the passage along the lower way). */
   widthAcrossM: number | null;
   /** The opening's span along the upper way, metres (its bridge or raised run). */
@@ -389,21 +443,27 @@ export interface StructureInput {
 
 export interface StructureChoice { kind: StructureKind; rule: string }
 
+const MOTOR = /^(motorway|trunk)(_link)?$/;
+export const isMotorway = (highway: string | undefined) => !!highway && MOTOR.test(highway);
+
 /**
- * The structure kind by rule, first match wins: a record's override; `bridge:structure=truss`; an embankment portal
- * (span ≤ PORTAL_SPAN_M with ≥ PORTAL_EMBANKMENT_M of embankment either side); a roofed passage on columns over a
- * street (≥ ROOFED_TRACKS tracks or wider than ROOFED_WIDTH_M across it); a viaduct on piers (span > LONG_SPAN_M); a slab
- * on abutments (the default).
+ * The structure kind by rule (plan section 11, over section 9), first match wins:
+ *   1. a record's override (the only source of a steel truss or masonry arches);
+ *   2. an embankment portal: span ≤ PORTAL_SPAN_M with ≥ PORTAL_EMBANKMENT_M of embankment either side;
+ *   3. a motorway deck (the upper or the lower way is a motorway or trunk, or its link): on piers past LONG_SPAN_M, else
+ *      a slab, whatever its width;
+ *   4. a roofed passage on columns: rail over a (non-motorway) street, ≥ ROOFED_TRACKS tracks or wider than ROOFED_WIDTH_M;
+ *   5. a viaduct on piers past LONG_SPAN_M; 6. a slab on abutments (the default).
  */
 export function chooseStructure(i: StructureInput): StructureChoice {
   if (i.override) return { kind: i.override, rule: 'record' };
-  if (i.upperStructures.includes('truss')) return { kind: 'steel-truss', rule: 'bridge:structure=truss' };
-  // The portal goes before the roofed passage (the audit, Solitudolaan: six tracks on a 4.5 m embankment over a 10 m
-  // opening is a portal through the bank, not a hall on columns).
   if (i.spanM !== null && i.spanM <= PORTAL_SPAN_M && (i.embankmentM ?? -Infinity) >= PORTAL_EMBANKMENT_M) return { kind: 'embankment-portal', rule: `span ${Math.round(i.spanM)} m, embankment ${i.embankmentM!.toFixed(1)} m` };
-  const overStreet = i.lowerClass === 'highway' || i.lowerClass === 'path';
-  if (overStreet && i.tracks >= ROOFED_TRACKS) return { kind: 'roofed-passage', rule: `${i.tracks} tracks over a street` };
-  if (overStreet && (i.widthAcrossM ?? 0) > ROOFED_WIDTH_M) return { kind: 'roofed-passage', rule: `${Math.round(i.widthAcrossM!)} m wide over a street` };
+  if (isMotorway(i.upperHighway) || isMotorway(i.lowerHighway)) {
+    return i.spanM !== null && i.spanM > LONG_SPAN_M ? { kind: 'viaduct-piers', rule: `motorway deck, span ${Math.round(i.spanM)} m` } : { kind: 'slab-abutments', rule: 'motorway deck' };
+  }
+  const railOverStreet = i.upperClass === 'rail' && (i.lowerClass === 'highway' || i.lowerClass === 'path');
+  if (railOverStreet && i.tracks >= ROOFED_TRACKS) return { kind: 'roofed-passage', rule: `${i.tracks} tracks over a street` };
+  if (railOverStreet && (i.widthAcrossM ?? 0) > ROOFED_WIDTH_M) return { kind: 'roofed-passage', rule: `rail ${Math.round(i.widthAcrossM!)} m wide over a street` };
   if (i.spanM !== null && i.spanM > LONG_SPAN_M) return { kind: 'viaduct-piers', rule: `span ${Math.round(i.spanM)} m` };
   return { kind: 'slab-abutments', rule: 'default' };
 }

@@ -3,12 +3,13 @@
 // sheets with scripts/crossings/deck-blind-review-prompt.md; scripts/crossings/parse-deck-review.ts applies the key.
 //
 //   node --import tsx scripts/ground-sheet/sheet.ts --set=decks --after='dryWayDecks=registered' [--out=artifacts/viaducts/blind]
-//   … --set=places   (the pinned places, scripts/ground-sheet/places.ts)        … --set=v2 (the baked ground v2 cells' places)
+//   … --set=places   (the pinned places, scripts/ground-sheet/places.ts)        … --set=levels (the level model's places)        … --set=v2 (the baked ground v2 cells' places)
 //   --after-url=http://127.0.0.1:4400     the after from another checkout's dev server (with --after flags or none)
 //   --base=http://127.0.0.1:5298          this checkout's dev server (the before; the after too unless --after-url)
 //   --only=id,id  --since=<old runtime.json>  (decks: only records new or changed since that file)  --everywhere (not only the A10 ring)
 //   --serve=/data/extracts/amsterdam/ground-v2/=<dir>   serve staged files to both pages (never copied into public/)
 //   --stage=shoot|sheets (default both)  --resume (keep frames already shot)  --seed=<s> (default: the out folder)
+//   --one-rider (one rider pose per place, under the deck else on it, and the aerial)
 //   --raw=<dir> (default <out>-raw: the named frames the reviewer must not see)  --devices=desktop,phone  --jobs=2 (desktop pages per side)
 //
 // Writes <out>/<nn>.jpg, <out>/key.json (n → which panel is the after, and the frame hashes) and <out>/manifest.json
@@ -41,7 +42,9 @@ export async function main(): Promise<void> {
   const stage = arg('stage');
   const { places, skipped } = await placesFor(set);
   for (const s of skipped) console.log(`skip ${s.id}: ${s.why}`);
-  const posed = places.map(p => ({ ...p, poses: posesFor(p.geometry) }));
+  // `--one-rider`: one rider pose per place (under the deck, else on it) and the aerial.
+  const oneRider = (q: ReturnType<typeof posesFor>) => (has('one-rider') && q.under ? { under: q.under, air: q.air } : q);
+  const posed = places.map(p => ({ ...p, poses: oneRider(posesFor(p.geometry)) }));
   console.log(`${posed.length} places (${set}); after = ${afterBase === base ? '' : `${afterBase} `}${afterQuery || '(no flags)'}`);
   const manifest = readJson<Manifest>(join(out, 'manifest.json'), {}), key = readJson<Key>(join(out, 'key.json'), {});
   const numberOf = new Map(Object.entries(manifest).map(([n, m]) => [m.id, Number(n)]));

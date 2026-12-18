@@ -1,7 +1,7 @@
 // levels.ts (levels step 1, lane levels-step1-20261218): OSM level, BGT cross-check, crossings, structure kind, exceptions.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chooseStructure, exceptions, findCrossings, osmLevel, stationVerdict, SurfaceIndex, wayClass, wayLevels, type BgtSurface, type LevelWay, type Sign, type Vec2 } from './levels.ts';
+import { chooseStructure, exceptions, findCrossings, judgeCrossing, osmLevel, stationVerdict, SurfaceIndex, wayClass, wayLevels, type BgtSurface, type LevelWay, type Sign, type Vec2 } from './levels.ts';
 
 const box = (x0: number, y0: number, x1: number, y1: number): Vec2[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]];
 const surf = (id: string, h: number, rings: Vec2[][], deck = false, kind?: string): BgtSurface => ({ id, h, deck, kind, rings });
@@ -99,16 +99,45 @@ test('crossings: by tags; by a BGT raised polygon over a ground one with no brid
   assert.equal(byPair.get('1-2')?.angleDeg, 90);
 });
 
-test('structure kind: rules in order, record first', () => {
-  const base = { upperStructures: [], tracks: 1, lowerClass: 'highway' as const, widthAcrossM: 12, spanM: 20, embankmentM: null };
+test('structure kind (plan section 11): record, portal, motorway deck, roofed rail over a street, viaduct, slab', () => {
+  const base = { upperStructures: [], tracks: 1, upperClass: 'rail' as const, lowerClass: 'highway' as const, lowerHighway: 'residential', widthAcrossM: 12, spanM: 20, embankmentM: null };
   assert.equal(chooseStructure(base).kind, 'slab-abutments');
   assert.equal(chooseStructure({ ...base, override: 'masonry-arches' }).kind, 'masonry-arches');
-  assert.equal(chooseStructure({ ...base, upperStructures: ['truss'] }).kind, 'steel-truss');
+  assert.equal(chooseStructure({ ...base, override: 'steel-truss' }).kind, 'steel-truss');
+  // A truss tag alone does not make a truss: only a record does.
+  assert.equal(chooseStructure({ ...base, upperStructures: ['truss'] }).kind, 'slab-abutments');
   assert.equal(chooseStructure({ ...base, tracks: 4 }).kind, 'roofed-passage');
   assert.equal(chooseStructure({ ...base, widthAcrossM: 25 }).kind, 'roofed-passage');
   assert.equal(chooseStructure({ ...base, tracks: 4, lowerClass: 'rail' }).kind, 'slab-abutments');
+  // A road deck is never a roofed passage, however wide.
+  assert.equal(chooseStructure({ ...base, upperClass: 'highway', widthAcrossM: 40 }).kind, 'slab-abutments');
   assert.equal(chooseStructure({ ...base, spanM: 12, embankmentM: 3 }).kind, 'embankment-portal');
   assert.equal(chooseStructure({ ...base, tracks: 6, spanM: 10, embankmentM: 4.5 }).kind, 'embankment-portal');
-  assert.equal(chooseStructure({ ...base, spanM: 12, embankmentM: 1 }).kind, 'slab-abutments');
   assert.equal(chooseStructure({ ...base, spanM: 90 }).kind, 'viaduct-piers');
+});
+
+test('pin: place 08, the Ringweg-West fly-over (motorway_link deck 29 m wide over the A10) is a motorway deck, not a roofed passage', () => {
+  const fly = { upperStructures: [], tracks: 0, upperClass: 'highway' as const, lowerClass: 'highway' as const, upperHighway: 'motorway_link', lowerHighway: 'motorway', widthAcrossM: 29, spanM: 126.5, embankmentM: null };
+  assert.deepEqual(chooseStructure(fly), { kind: 'viaduct-piers', rule: 'motorway deck, span 127 m' });
+  // The Overschiestraat: the A10 over a street, 71 m across it.
+  assert.equal(chooseStructure({ ...fly, upperHighway: 'motorway', lowerHighway: 'residential', widthAcrossM: 71, spanM: 30 }).kind, 'slab-abutments');
+  // Rail over a motorway is not a roofed passage either.
+  assert.equal(chooseStructure({ ...fly, upperClass: 'rail', upperHighway: undefined, tracks: 6, spanM: 30 }).kind, 'slab-abutments');
+});
+
+test('stack order: raised over ground, tunnel below then layer, approaches, DSM, else unordered', () => {
+  const stack = new SurfaceIndex([surf('ground', 0, [box(-100, -100, 100, 100)]), surf('raised', 1, [box(-100, -100, 100, 100)])]);
+  const signs = (p: Vec2) => stack.signsAt(p);
+  const A = way(1, { highway: 'secondary' }, [[-60, 0], [60, 0]]), B = way(2, { highway: 'secondary' }, [[0, -60], [0, 60]]);
+  // Both ways read the stack everywhere: test 1 cannot decide.
+  assert.equal(judgeCrossing(A, B, 0, 0, [0, 0], signs)?.rule, null);
+  assert.equal(judgeCrossing(way(1, { highway: 'footway', tunnel: 'yes', layer: '1' }, A.points as Vec2[]), B, 0, 0, [0, 0], signs)?.lower, 1);
+  assert.equal(judgeCrossing(way(1, { highway: 'footway', layer: '1' }, A.points as Vec2[]), B, 0, 0, [0, 0], signs)?.rule, 'tunnel-layer');
+  const groundAt = (p: Vec2) => (Math.abs(p[1]) > Math.abs(p[0]) ? 5 : 1);
+  const byApproach = judgeCrossing(A, B, 0, 0, [0, 0], signs, { groundAt });
+  assert.equal(byApproach?.rule, 'approach'); assert.equal(byApproach?.upper, 2);
+  const flat = (p: Vec2) => (Math.abs(p[1]) > Math.abs(p[0]) ? 2 : 1);
+  const byDsm = judgeCrossing(A, B, 0, 0, [0, 0], signs, { groundAt: flat, dsmAt: () => 1.2 });
+  assert.equal(byDsm?.rule, 'dsm'); assert.equal(byDsm?.upper, 1);
+  assert.equal(judgeCrossing(A, B, 0, 0, [0, 0], signs, { groundAt: flat, dsmAt: () => 9 })?.upper, null);
 });

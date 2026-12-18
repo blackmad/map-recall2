@@ -31,6 +31,7 @@ import { gunzipSync } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { GroundStore, fromLocal, toLocal, waterTest } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell, GROUND_LAYERS, type BuiltCell, type GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
+import { LEVELS_HEIGHTS_PATH, withLevelHeights, type LevelHeightsFile } from '../../src/canalRecall/ownGround/levels/levelHeights.ts';
 import { CROSSINGS, insideRing, runtimeOf, type CrossingFile, type CrossingRuntime } from '../../src/canalRecall/ownGround/crossings.ts';
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import { carriedStretches, ROAD_CARRIES, registeredRoadDecks } from '../../src/canalRecall/ownGround/registeredDecks.ts';
@@ -126,7 +127,7 @@ interface Carried { pts: Vec2[]; rail: boolean; name?: string; what?: string }
 interface Result { id: string; kind: string; at: [number, number]; roadDeck: boolean; measures: ViaductMeasures; edges: EdgeFaults | null; saddleAt: [number, number] | null; failures: string[]; crossings: { what: string; by?: string; at: [number, number]; top: number | null; low: number | null; ground: number; layers: string }[]; ends: { at: [number, number]; stepM: number | null; from: number; to: number; rail: boolean; what?: string }[]; grounded: [number, number, number][] }
 
 async function measureState(registered: boolean, records: readonly CrossingRuntime[]): Promise<Result[]> {
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(registered ? { dryWayDecks: 'registered' as const, ...(process.argv.includes('--levels') ? { levels: true } : {}) } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
   await store.init();
   const S = store.surface, datum = store.relief.sceneDatumNAP;
   // The carried ways by the registered rule (registeredDecks.ts carriedVerdict), in both states: what a deck should carry.
@@ -302,7 +303,20 @@ function addDrafts(file: string): string[] {
   return rt.map(r => r.id);
 }
 
+/**
+ * `--levels` (levels step 2): the register at the level model's heights (levels/levelHeights.ts, the array every
+ * module reads, as --drafts does) and the registered state built with `levels: true` (?levels=1): the checks then
+ * measure the model's floor and decks against the model's own levels. Use with --registered-only.
+ */
+function useLevels(): number {
+  const file = JSON.parse(readFileSync(join(ROOT, LEVELS_HEIGHTS_PATH), 'utf8')) as LevelHeightsFile;
+  const swapped = withLevelHeights(CROSSINGS, file);
+  for (let i = 0; i < swapped.length; i++) (CROSSINGS as CrossingRuntime[])[i] = swapped[i];
+  return Object.keys(file.records).length;
+}
+
 async function main(): Promise<void> {
+  if (process.argv.includes('--levels')) console.log(`levels: ${useLevels()} records at the model's heights`);
   const draftsFile = arg('drafts'), drafts = draftsFile ? addDrafts(draftsFile) : null;
   if (drafts) console.log(`${drafts.length} drafts from ${draftsFile} added to the register for this run`);
   const only = arg('records')?.split(',') ?? drafts ?? undefined;

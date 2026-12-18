@@ -16,23 +16,14 @@
 // Inputs: own-ground-osm-v1 cells (highways), the staged rail-levels-v1 (build-rail-levels.ts) and levels-bgt-v1
 // (build-levels-bgt.ts), the BGT wegdeel raw cells (2026-10-16 archive, every hoogteligging), the ground-height-v1 relief
 // for the step-2 facts (DTM-derived: a deck's top is not in it). AHN DSM is not read (not cached at 01, 08, 15, 18, 20).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { GroundStore, maybeGunzip, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import { alongFrom, chooseStructure, stations, exceptions, findCrossings, inRing, osmLevel, SurfaceIndex, wayClass, wayLevels, type BgtSurface, type Crossing, type LevelWay, type Sign, type StructureChoice, type Vec2, type WayLevels } from '../../src/canalRecall/ownGround/levels/levels.ts';
-import type { RawRoadsCell } from './fetch-bgt-roads.ts';
-import type { LevelsBgtCell } from './build-levels-bgt.ts';
-import type { RailLevelsCell } from './build-rail-levels.ts';
-import { a10Ring, ringCells } from './levels/ringCells.ts';
+import { chooseStructure, stations, exceptions, findCrossings, alongFrom, osmLevel, wayClass, wayLevels, STACK_RULES, type Crossing, type StructureChoice, type Vec2, type WayLevels, type StackRule } from '../../src/canalRecall/ownGround/levels/levels.ts';
+import { CROSSING_FILES } from '../../src/canalRecall/ownGround/crossingFiles.ts';
+import { fromLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { bridgeChain, dsmReader, L, lengthOf, loadRing, r1, raisedRun, reliefNAP, segDist, spread, tagBrief, type W } from './levels/load.ts';
 
-const ROOT = 'public/data/extracts/amsterdam';
-const STAGING = 'artifacts/own-ground/staging';
-const WEGDEEL_DIR = process.env.LEVELS_WEGDEEL_DIR ?? '/Users/blackmad/Code/map-recall2-source-data/datasets/bgt-roads-20261016/cells';
 const OUT = 'artifacts/levels';
-const gz = <T>(file: string): T | null => existsSync(file) ? JSON.parse(gunzipSync(readFileSync(file)).toString()) as T : null;
-const L = (p: readonly [number, number]): Vec2 => toLocal(p[0], p[1]);
-const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /**
  * The places (poses from the git-ignored deck-blind-review manifest, artifacts/viaducts/blind/manifest.json, and the
@@ -57,42 +48,12 @@ const PLACES: { n: string; id: string; at: [number, number]; lower?: number; upp
 /** Place 14: roads over the A10 with no bridge tag; does the BGT-raised overlap rule catch them? */
 const UNTAGGED_14 = [706997159, 1270857684, 1270857685];
 const PLACE_R = 70;
+/** The records' structure overrides (data/crossings `structure`), by record id. */
+const RECORD_STRUCTURE = new Map(CROSSING_FILES.flatMap(f => f.records).filter(r => r.structure).map(r => [r.id, r.structure!]));
 
-interface W extends LevelWay { name?: string }
 
 async function main(): Promise<void> {
-  const cells = ringCells();
-  const ring = a10Ring().map(L);
-  const keep = (p: Vec2) => inRing(p, ring);
-  // ---- ways
-  const ways = new Map<number, W>();
-  for (const key of cells) {
-    const c = gz<{ ways: { id: number; tags: Record<string, string>; g: [number, number][] }[] }>(join(ROOT, 'own-ground-osm-v1/cells', `${key}.json.gz`));
-    for (const w of c?.ways ?? []) if (!ways.has(w.id) && wayClass(w.tags)) ways.set(w.id, { id: w.id, tags: w.tags, points: w.g.map(L), name: w.tags.name });
-  }
-  let railCells = 0;
-  for (const key of cells) {
-    const c = gz<RailLevelsCell>(join(STAGING, 'rail-levels-v1/cells', `${key}.json.gz`));
-    if (c) railCells++;
-    for (const w of c?.ways ?? []) if (!ways.has(w.id)) ways.set(w.id, { id: w.id, tags: w.tags, points: w.g.map(L), name: w.tags.name });
-  }
-  if (!railCells) throw new Error('no staged rail-levels-v1: run npx tsx scripts/own-ground/build-rail-levels.ts first');
-  // ---- BGT surfaces
-  const surfaces: BgtSurface[] = [], seen = new Set<string>();
-  let decks = 0;
-  for (const key of cells) {
-    for (const f of gz<RawRoadsCell>(join(WEGDEEL_DIR, `${key}.json.gz`))?.features ?? []) {
-      if (f.eind || (f.status && f.status !== 'bestaand')) continue;
-      for (const [i, g] of f.g.entries()) { const id = `${f.id}#${i}`; if (seen.has(id)) continue; seen.add(id); surfaces.push({ id, h: f.h, deck: false, kind: f.functie, rings: g.map(r => r.map(L)) }); }
-    }
-    for (const p of gz<LevelsBgtCell>(join(STAGING, 'levels-bgt-v1/cells', `${key}.json.gz`))?.decks ?? []) {
-      const id = `ob:${p.id}#${p.r[0][0].join(',')}`; if (seen.has(id)) continue; seen.add(id);
-      surfaces.push({ id, h: p.h, deck: true, kind: p.f.split('/')[0], rings: p.r.map(r => r.map(L)) }); decks++;
-    }
-  }
-  if (!decks) throw new Error('no staged levels-bgt-v1 decks: run fetch-bgt-roads.ts --collection overbruggingsdeel --ring and build-levels-bgt.ts first');
-  const index = new SurfaceIndex(surfaces);
-  const signsAt = (p: Vec2) => index.signsAt(p);
+  const { cells, ring, keep, ways, surfaces, decks, index, signsAt } = loadRing();
   console.log(`${cells.length} ring cells, ${ways.size} ways, ${surfaces.length} BGT surfaces (${decks} overbruggingsdeel)`);
 
   // `--probe <id,id>`: the BGT surfaces under each way every 20 m (functie or overbruggingsdeel type, h), then exit.
@@ -126,23 +87,28 @@ async function main(): Promise<void> {
 
   // ---- crossings, ring-wide
   const all = [...ways.values()];
-  const crossings = findCrossings(all, signsAt, { near: keep });
+  // The relief over the whole ring (the stack rule's approach test) and the cached DSM (its last test).
+  const relief = await reliefNAP();
+  { const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]); await relief.store.ensureRelief([Math.min(...xs) - 500, Math.min(...ys) - 500, Math.max(...xs) + 500, Math.max(...ys) + 500]); }
+  const probes = { groundAt: relief.nap, dsmAt: dsmReader() };
+  const crossings = findCrossings(all, signsAt, { near: keep, ...probes });
   const bySource: Record<string, number> = {};
   for (const c of crossings) { const k = `${c.source}${c.upper === null ? ':unordered' : ''}`; bySource[k] = (bySource[k] ?? 0) + 1; }
+  // The stack rule (plan section 11): how many same-rank BGT stacks each test settles, and the ones none does.
+  const stackRules: Record<string, number> = Object.fromEntries([...STACK_RULES, 'unordered'].map(k => [k, 0]));
+  for (const c of crossings) if (c.source === 'bgt') stackRules[c.rule ?? 'unordered']++;
+  const unorderedStacks = crossings.filter(c => c.source === 'bgt' && c.upper === null).map(c => ({ a: c.a, b: c.b, aName: ways.get(c.a)?.name, bName: ways.get(c.b)?.name, at: fromLocal(c.at[0], c.at[1]).map(v => Math.round(v * 1e6) / 1e6) }));
   console.log(`${crossings.length} crossings`, bySource);
 
   // ---- 3. places
-  const store = new GroundStore(async path => maybeGunzip(new Uint8Array(readFileSync(join(ROOT, path)))));
-  await store.init();
-  const nap = (p: Vec2): number | null => { const z = store.surface.relief(p[0], p[1]); return Number.isFinite(z) ? r1(z + store.relief.sceneDatumNAP) : null; };
+  const nap = (p: Vec2): number | null => { const z = relief.nap(p); return z === z ? r1(z) : null; };
   const levelOf = new Map(levels.map(v => [v.id, v]));
   const places = [];
   for (const P of PLACES) {
     const c0 = L(P.at);
-    await store.ensureRelief([c0[0] - 400, c0[1] - 400, c0[0] + 400, c0[1] + 400]);
     // Unclipped: the A10 is the ring's own edge, so places on it lie half outside the ring polygon.
     const local = all.filter(w => w.points.some((p, i) => i > 0 && segDist(c0, w.points[i - 1], p) <= PLACE_R + 50));
-    const near = findCrossings(local, signsAt, { near: p => Math.hypot(p[0] - c0[0], p[1] - c0[1]) <= PLACE_R });
+    const near = findCrossings(local, signsAt, { ...probes, near: p => Math.hypot(p[0] - c0[0], p[1] - c0[1]) <= PLACE_R });
     const ordered = near.filter(c => c.upper !== null);
     const involves = (c: Crossing, id?: number) => id !== undefined && (c.a === id || c.b === id);
     const dist = (c: Crossing) => Math.hypot(c.at[0] - c0[0], c.at[1] - c0[1]);
@@ -165,7 +131,8 @@ async function main(): Promise<void> {
       const sideA = upA ? nap(upA) : null, sideB = upB ? nap(upB) : null;
       const lowRef = [lowA, lowB].filter((v): v is number => v !== null);
       const embankmentM = sideA !== null && sideB !== null && lowRef.length ? r1(Math.min(sideA, sideB) - Math.min(...lowRef)) : null;
-      const input = { upperStructures: uppers.map(w => w.tags['bridge:structure']).filter((s): s is string => !!s), tracks, lowerClass: wayClass(lower.tags), widthAcrossM: r1(widthAcrossM), spanM: spanM === null ? null : r1(spanM), embankmentM };
+      const override = RECORD_STRUCTURE.get(P.id.split(' ')[0]);
+      const input = { ...(override ? { override } : {}), upperClass: wayClass(upper.tags), upperHighway: upper.tags.highway, lowerHighway: lower.tags.highway, upperStructures: uppers.map(w => w.tags['bridge:structure']).filter((s): s is string => !!s), tracks, lowerClass: wayClass(lower.tags), widthAcrossM: r1(widthAcrossM), spanM: spanM === null ? null : r1(spanM), embankmentM };
       structure = { ...chooseStructure(input), input };
       facts = {
         lower: { id: lower.id, name: lower.name, level: osmLevel(lower.tags).level, endsNAP: [lowA, lowB] },
@@ -182,54 +149,10 @@ async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true });
   const round = (o: Record<string, { ways: number; km: number }>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { ways: v.ways, km: r1(v.km) }]));
   const agreement = Object.fromEntries(Object.entries(table).sort().map(([g, row]) => [g, { ...Object.fromEntries(Object.entries(row).map(([k, v]) => [k, { ways: v.ways, km: r1(v.km) }])), stationAgreePct: lenAgree[g].coveredKm ? Math.round(1000 * lenAgree[g].agreeKm / lenAgree[g].coveredKm) / 10 : null }]));
-  const audit = { rule: 'stations every 2 m inside the A10 ring; station agrees when the way sign is among the signs of all BGT surfaces there (stack-aware); way silent under 25 % covered stations, agrees at ≥ 50 % of covered stations', counts: { ringCells: cells.length, ways: ways.size, sampled: levels.length, surfaces: surfaces.length, decks }, agreement, exceptionCount: ex.length, exceptionKinds: round(exKinds), crossings: { total: crossings.length, bySource }, untagged14, places, exceptions: ex };
+  const audit = { rule: 'stations every 2 m inside the A10 ring; station agrees when the way sign is among the signs of all BGT surfaces there (stack-aware); way silent under 25 % covered stations, agrees at ≥ 50 % of covered stations', counts: { ringCells: cells.length, ways: ways.size, sampled: levels.length, surfaces: surfaces.length, decks }, agreement, exceptionCount: ex.length, exceptionKinds: round(exKinds), crossings: { total: crossings.length, bySource, stackRules }, unorderedStacks, untagged14, places, exceptions: ex };
   writeFileSync(join(OUT, 'audit.json'), JSON.stringify(audit, null, 1));
   writeFileSync(join(OUT, 'audit.md'), markdown(audit));
   console.log(markdown({ ...audit, exceptions: ex.slice(0, 25) }));
-}
-
-function tagBrief(t: Record<string, string>): string {
-  return ['highway', 'railway', 'bridge', 'bridge:structure', 'tunnel', 'layer', 'covered', 'location'].filter(k => t[k]).map(k => `${k}=${t[k]}`).join(' ');
-}
-
-/** The contiguous run (metres) through `at` along a line where the BGT signs pass `test`, or null when `at` fails. */
-function raisedRun(points: readonly Vec2[], at: Vec2, signsAt: (p: Vec2) => ReadonlySet<Sign>, test: (s: ReadonlySet<Sign>) => boolean): number | null {
-  let run = 0;
-  for (const side of [-1, 1]) for (let d = 1; d <= 150; d += 1) {
-    const p = alongFrom(points, at, side * d);
-    if (!p || !test(signsAt(p))) break;
-    run++;
-  }
-  return run ? run : null;
-}
-
-const spread = (ps: Vec2[]) => ps.length < 2 ? 0 : Math.max(...ps.flatMap(a => ps.map(b => Math.hypot(a[0] - b[0], a[1] - b[1]))));
-const lengthOf = (ps: readonly Vec2[]) => ps.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - ps[i][0], p[1] - ps[i][1]), 0);
-
-const segDist = (p: Vec2, a: Vec2, b: Vec2) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy, t = L2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2)) : 0; return Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]); };
-
-/** The way joined end to end with ways of the same class (and level, `sameLevel`: a bridge chain split at piers), up to 600 m. */
-function bridgeChain(w: W, all: readonly W[], sameLevel: boolean): Vec2[] {
-  const key = (p: Vec2) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
-  const lv = osmLevel(w.tags).level, cls = wayClass(w.tags);
-  const ends = new Map<string, W[]>();
-  for (const o of all) { if (o.id === w.id || wayClass(o.tags) !== cls || (sameLevel && osmLevel(o.tags).level !== lv)) continue; for (const p of [o.points[0], o.points[o.points.length - 1]]) (ends.get(key(p)) ?? ends.set(key(p), []).get(key(p))!).push(o); }
-  let line = [...w.points];
-  const used = new Set([w.id]);
-  for (let grow = true; grow && lengthOf(line) < 600;) {
-    grow = false;
-    for (const atEnd of [true, false]) {
-      const p = atEnd ? line[line.length - 1] : line[0];
-      const next = (ends.get(key(p)) ?? []).find(o => !used.has(o.id));
-      if (!next) continue;
-      used.add(next.id); grow = true;
-      let pts = [...next.points];
-      const startsHere = key(pts[0]) === key(p);
-      if (atEnd) { if (!startsHere) pts = pts.reverse(); line = [...line, ...pts.slice(1)]; }
-      else { if (startsHere) pts = pts.reverse(); line = [...pts.slice(0, -1), ...line]; }
-    }
-  }
-  return line;
 }
 
 function markdown(a: any): string {
@@ -240,7 +163,7 @@ function markdown(a: any): string {
   for (const [k, v] of Object.entries<any>(a.exceptionKinds)) out.push(`| ${k} | ${v.ways} | ${v.km} |`);
   out.push('', '| way | name | class | length m | OSM level | kind | disagree share |', '|---|---|---|---|---|---|---|');
   for (const e of a.exceptions) out.push(`| w${e.id} | ${e.name ?? ''} | ${e.cls} | ${e.lengthM} | ${e.osmLevel} | ${e.kind} | ${e.disagreeShare} |`);
-  out.push('', `## Crossings: ${a.crossings.total}`, '', '```', JSON.stringify(a.crossings.bySource), '```', '', '## Places', '', '| place | crossings (osm / bgt / unordered) | primary upper > lower (source) | kind (rule) | step-2 facts |', '|---|---|---|---|---|');
+  out.push('', `## Crossings: ${a.crossings.total}`, '', '```', JSON.stringify(a.crossings.bySource), '```', '', `Same-rank BGT stacks settled per test (plan section 11 order rule): ${JSON.stringify(a.crossings.stackRules)}; unordered (exception list, drawn as today): ${a.unorderedStacks.length}.`, '', ...a.unorderedStacks.slice(0, 40).map((u: any) => `- w${u.a} ${u.aName ?? ''} × w${u.b} ${u.bName ?? ''} @ ${u.at[1]},${u.at[0]}`), '', '## Places', '', '| place | crossings (osm / bgt / unordered) | primary upper > lower (source) | kind (rule) | step-2 facts |', '|---|---|---|---|---|');
   for (const p of a.places) {
     const n = (s: string) => p.crossings.filter((c: any) => c.source === s && c.upper !== null).length;
     const un = p.crossings.filter((c: any) => c.upper === null).length;

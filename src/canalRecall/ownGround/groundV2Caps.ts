@@ -16,19 +16,27 @@ import type { Vec2 } from './surface.js';
  * `level`: one of the record's ground polygons under its decks at its own level (heights.streetsUnder): ahead of the
  * record's deck rings in the caps' order, so the first cap holding a point is its level where one lies, else the ring's.
  */
-export interface FloorCap { id: string; ring: Vec2[]; box: Rect; z: number; level?: true }
+/**
+ * `grad` (levels step 2, `?levels=1` only): a level polygon whose level runs along the street under the deck,
+ * z + gx·(x − ox) + gy·(y − oy) (levels/levelHeights.ts: the lower section's own long profile straight across). Absent:
+ * the flat `z`, as before.
+ */
+export interface FloorCap { id: string; ring: Vec2[]; box: Rect; z: number; level?: true; grad?: readonly [number, number, number, number] }
+
+/** A cap's level at (x, y): `z`, or along its `grad`. */
+export const capZ = (c: Pick<FloorCap, 'z' | 'grad'>, x: number, y: number): number => (c.grad ? c.z + c.grad[2] * (x - c.grad[0]) + c.grad[3] * (y - c.grad[1]) : c.z);
 
 /** Caps whose deck ring's box meets `rect` grown by `padM` (scene z = street NAP − datumNAP). */
 export function floorCapsNear(records: readonly CrossingRuntime[], project: (p: LngLat) => Vec2, datumNAP: number, rect: Rect, padM = 0): FloorCap[] {
   const out: FloorCap[] = [];
   for (const c of floorCaps(records, project)) {
-    const add = (ring: Vec2[], nap: number, level: boolean) => {
+    const add = (ring: Vec2[], nap: number, level: boolean, grad?: readonly [number, number, number, number]) => {
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
       for (const [x, y] of ring) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
       if (x1 < rect[0] - padM || x0 > rect[2] + padM || y1 < rect[1] - padM || y0 > rect[3] + padM) return;
-      out.push({ id: c.id, ring, box: [x0, y0, x1, y1], z: nap - datumNAP, ...(level ? { level: true as const } : {}) });
+      out.push({ id: c.id, ring, box: [x0, y0, x1, y1], z: nap - datumNAP, ...(level ? { level: true as const } : {}), ...(grad ? { grad } : {}) });
     };
-    for (const l of c.levels ?? []) add(l.ring, l.nap, true);
+    for (const l of c.levels ?? []) add(l.ring, l.nap, true, l.grad);
     for (const ring of c.rings) add(ring, c.streetNAP, false);
   }
   return out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : +!!b.level - +!!a.level || (a.level && b.level ? a.z - b.z : 0) || a.box[0] - b.box[0] || a.box[1] - b.box[1]));
@@ -43,7 +51,7 @@ export function floorCapsNear(records: readonly CrossingRuntime[], project: (p: 
 export function cappedRelief(relief: (x: number, y: number) => number, caps: readonly FloorCap[]): (x: number, y: number) => number {
   if (!caps.length) return relief;
   return (x, y) => {
-    for (const c of caps) if (x >= c.box[0] && x <= c.box[2] && y >= c.box[1] && y <= c.box[3] && insideRing(c.ring, x, y)) return Math.min(c.z, relief(x, y));
+    for (const c of caps) if (x >= c.box[0] && x <= c.box[2] && y >= c.box[1] && y <= c.box[3] && insideRing(c.ring, x, y)) return Math.min(capZ(c, x, y), relief(x, y));
     return relief(x, y);
   };
 }
@@ -65,7 +73,7 @@ export function reliefCapIndex(relief: (x: number, y: number) => number, caps: r
     for (let by = Math.floor(c.box[1] / CAP_BUCKET_M); by <= Math.floor(c.box[3] / CAP_BUCKET_M); by++) (buckets.get(key(bx, by)) ?? buckets.set(key(bx, by), []).get(key(bx, by))!).push(c);
   return (x, y) => {
     const list = buckets.get(key(Math.floor(x / CAP_BUCKET_M), Math.floor(y / CAP_BUCKET_M)));
-    if (list) for (const c of list) if (x >= c.box[0] && x <= c.box[2] && y >= c.box[1] && y <= c.box[3] && insideRing(c.ring, x, y)) return Math.min(c.z, relief(x, y));
+    if (list) for (const c of list) if (x >= c.box[0] && x <= c.box[2] && y >= c.box[1] && y <= c.box[3] && insideRing(c.ring, x, y)) return Math.min(capZ(c, x, y), relief(x, y));
     return relief(x, y);
   };
 }
@@ -145,7 +153,7 @@ interface CapGroup { id: string; z: number; rings: Vec2[][]; boxes: Rect[]; box:
 
 /** The group's street level at (x, y): the level polygon holding it (heights.streetsUnder), else the ring's record's, else the lowest. */
 function zAt(g: CapGroup, x: number, y: number): number {
-  for (const l of g.levels) if (x >= l.box[0] && x <= l.box[2] && y >= l.box[1] && y <= l.box[3] && pointInRingCap(l.ring, x, y)) return l.z;
+  for (const l of g.levels) if (x >= l.box[0] && x <= l.box[2] && y >= l.box[1] && y <= l.box[3] && pointInRingCap(l.ring, x, y)) return capZ(l, x, y);
   for (let i = 0; i < g.rings.length; i++) { const b = g.boxes[i]; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && pointInRingCap(g.rings[i], x, y)) return g.ringZ[i]; }
   return g.z;
 }
