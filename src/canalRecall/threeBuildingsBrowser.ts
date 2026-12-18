@@ -283,6 +283,7 @@ export { calmBayLayers, RESTORE_TEXTURE_SLICE_MS, paintLookArrays, lookAtlasLaye
 // Lane R3-A (#230): the owner view's classes, for tests/e2e/swap-zfight.spec.ts ZFIGHT_OWNER.
 export { THIN_OWNER_CLASSES } from './look/thinFade.js';
 export { archetypeFor as shopArchetypeFor, roomThemeFor as shopRoomThemeFor, interiorToThree as shopInteriorToThree, buildInteriorRecord as shopBuildInteriorRecord } from './shopProps/archetypes/index.js';
+export { bespokeRoomLocalTris } from './kitRetail/bespokeRoomFurnish.js';
 
 
 // Per-ring memo of tile keys by zoom: setFeatures regroups the whole resident city (up to ~20k buildings) on every
