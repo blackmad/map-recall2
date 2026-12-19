@@ -539,5 +539,97 @@
       "what": "Renaissance-revival front: white stone bands, relieving arches over the windows and a stepped centre gable with white trim; the kit draws plain brick with a cornice",
       "ref": "lane D belt A/B 7, the cut re-read after the blind review (2026-11-15: today won the pair)"
     }
+  ],
+  "prinseneiland-63-83": [
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167856#m0",
+        "0363100012167856#m1",
+        "0363100012167855",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "component": "window",
+      "what": "small low round-arched warehouse side windows (boogvensters) with brick archivolts flanking the centred loading-door bay; the generic bay cells draw taller standard canal windows on the side axes",
+      "ref": "Prinseneiland survey 2026-12-19 (panoramas 2019-2025)"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167856#m0",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "component": "shutters",
+      "what": "open warehouse shutters have quarter-arch curved tops matching the arched loading-door heads; row-warehouse-bay draws rectangular open shutter leaves with iron strap hinges",
+      "ref": "Prinseneiland survey 2026-12-19 (panoramas 2019-2025)"
+    },
+    {
+      "fronts": [
+        "0363100012167852#m0",
+        "0363100012167852#m1",
+        "0363100012167852#m2",
+        "0363100012167852#m3",
+        "0363100012167852#m4",
+        "0363100012167856#m0",
+        "0363100012167853#m0",
+        "0363100012167853#m1",
+        "0363100012177052#m0",
+        "0363100012177052#m1"
+      ],
+      "component": "signage",
+      "what": "painted white warehouse names on shutters and lintels (MARS, BROEK IN WATERLAND, VIS, VREDE); house rows do not draw per-warehouse lettering",
+      "ref": "Prinseneiland survey 2026-12-19 (panoramas 2019-2025)"
+    }
+  ],
+  "prinseneiland-5-25": [
+    {
+      "fronts": [
+        "0363100012176903",
+        "0363100012176905",
+        "0363100012176902",
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2",
+        "0363100012176910",
+        "0363100012176912"
+      ],
+      "component": "window",
+      "what": "small low round-arched warehouse side windows (boogvensters) with brick archivolts flanking the centred loading-door bay; the generic bay cells draw taller standard canal windows on the side axes",
+      "ref": "Prinseneiland survey 2026-12-19 (panoramas 2016-2025)"
+    },
+    {
+      "fronts": [
+        "0363100012176903",
+        "0363100012176902",
+        "0363100012176909#m0",
+        "0363100012176909#m1",
+        "0363100012176909#m2"
+      ],
+      "component": "shutters",
+      "what": "open warehouse shutters have quarter-arch curved tops matching the arched loading-door heads; row-warehouse-bay draws rectangular open shutter leaves with iron strap hinges",
+      "ref": "Prinseneiland survey 2026-12-19 (panoramas 2024-2025)"
+    },
+    {
+      "fronts": [
+        "0363100012176903"
+      ],
+      "component": "gable",
+      "what": "small round oculus in the spout gable above the top loading door; crownProfile draws rectangular or arched attic lights only",
+      "ref": "Gemeente Amsterdam panorama b_20241216_0911_Track48_Sphere_00242 (2024-12-16, CC BY 4.0)"
+    }
   ]
 }

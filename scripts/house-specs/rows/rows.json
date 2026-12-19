@@ -3535,6 +3535,192 @@
       "wallFromCuts": true,
       "canalWindows": true,
       "note": "canal belt as rows: no block-face intent; members, widths and years from the belt D1 tranche (belt-rows.ts)"
+    },
+    "prinseneiland-63-83": {
+      "title": "Prinseneiland 63-83 (west side, 1650-1988 pakhuizen)",
+      "members": [
+        {
+          "pandId": "0363100012167852",
+          "label": "63-69",
+          "widthM": 34.69,
+          "widthSource": "BAG west frontage",
+          "numbers": [
+            63,
+            65,
+            67,
+            69
+          ],
+          "built": 1650,
+          "side": "odd",
+          "eavesM": 11.3,
+          "ridgeM": 17,
+          "heightM": 14.92
+        },
+        {
+          "pandId": "0363100012167856",
+          "label": "71-75",
+          "widthM": 17.55,
+          "widthSource": "BAG west frontage",
+          "numbers": [
+            71,
+            73,
+            75
+          ],
+          "built": 1900,
+          "side": "odd",
+          "eavesM": 10.9,
+          "ridgeM": 17.6,
+          "heightM": 16
+        },
+        {
+          "pandId": "0363100012167855",
+          "label": "77",
+          "widthM": 6.36,
+          "widthSource": "BAG west frontage",
+          "numbers": [
+            77
+          ],
+          "built": 1988,
+          "side": "odd",
+          "eavesM": 12.8,
+          "ridgeM": 17.6,
+          "heightM": 15.85
+        },
+        {
+          "pandId": "0363100012167853",
+          "label": "79-81",
+          "widthM": 10.16,
+          "widthSource": "BAG west frontage",
+          "numbers": [
+            79,
+            81
+          ],
+          "built": 1650,
+          "side": "odd",
+          "eavesM": 12.5,
+          "ridgeM": 16.5,
+          "heightM": 14.82
+        },
+        {
+          "pandId": "0363100012177052",
+          "label": "83-85",
+          "widthM": 10.5,
+          "widthSource": "BAG west frontage",
+          "numbers": [
+            83,
+            85
+          ],
+          "built": 1650,
+          "side": "odd",
+          "eavesM": 12.9,
+          "ridgeM": 16.6,
+          "heightM": 15.47
+        }
+      ],
+      "cuts": "prinseneiland-20261219/cuts",
+      "cutsLocal": "artifacts/prinseneiland-survey/cuts",
+      "answers": "prinseneiland-20261219/answers",
+      "staged": "staged-prinseneiland-20261219",
+      "canalWindows": true,
+      "note": "Prinseneiland west-side converted warehouse row (rijksmonumenten 4214-4224): 5 pands, 12 warehouse fronts in street order (N->S, viewer facing east). Grounded in Gemeente Amsterdam panoramas (CC BY 4.0) 2019-2025."
+    },
+    "prinseneiland-5-25": {
+      "title": "Prinseneiland 5-25 (east side, 1650-1998 pakhuizen)",
+      "members": [
+        {
+          "pandId": "0363100012176903",
+          "label": "5",
+          "widthM": 6.13,
+          "widthSource": "BAG east frontage",
+          "numbers": [
+            5
+          ],
+          "built": 1851,
+          "side": "odd",
+          "eavesM": 12.2,
+          "ridgeM": 16.8,
+          "heightM": 15.59
+        },
+        {
+          "pandId": "0363100012176905",
+          "label": "7-9",
+          "widthM": 12.06,
+          "widthSource": "BAG east frontage",
+          "numbers": [
+            7,
+            9
+          ],
+          "built": 1851,
+          "side": "odd",
+          "eavesM": 6.1,
+          "ridgeM": 13.8,
+          "heightM": 12.23
+        },
+        {
+          "pandId": "0363100012176902",
+          "label": "11",
+          "widthM": 6.04,
+          "widthSource": "BAG east frontage",
+          "numbers": [
+            11
+          ],
+          "built": 1872,
+          "side": "odd",
+          "eavesM": 9.7,
+          "ridgeM": 13.5,
+          "heightM": 11.6
+        },
+        {
+          "pandId": "0363100012176909",
+          "label": "17-21",
+          "widthM": 14.07,
+          "widthSource": "BAG east frontage",
+          "numbers": [
+            17,
+            19,
+            21
+          ],
+          "built": 1905,
+          "side": "odd",
+          "eavesM": 2.4,
+          "ridgeM": 15,
+          "heightM": 13.73
+        },
+        {
+          "pandId": "0363100012176910",
+          "label": "23",
+          "widthM": 13.84,
+          "widthSource": "BAG east frontage",
+          "numbers": [
+            23
+          ],
+          "built": 1998,
+          "side": "odd",
+          "eavesM": 2.5,
+          "ridgeM": 13.4,
+          "heightM": 11.99
+        },
+        {
+          "pandId": "0363100012176912",
+          "label": "25",
+          "widthM": 4.69,
+          "widthSource": "BAG east frontage",
+          "numbers": [
+            25
+          ],
+          "built": 1886,
+          "side": "odd",
+          "eavesM": 10.4,
+          "ridgeM": 12.3,
+          "heightM": 13.59
+        }
+      ],
+      "cuts": "prinseneiland-20261219/cuts",
+      "cutsLocal": "artifacts/prinseneiland-survey/cuts",
+      "answers": "prinseneiland-20261219/answers",
+      "staged": "staged-prinseneiland-20261219",
+      "canalWindows": true,
+      "note": "Prinseneiland east-side converted warehouse row (including Prinseneiland 11 nr 4205-4206 and Prinseneiland 23 nr 4210): 6 pands, 8 warehouse fronts in street order (S->N, viewer facing west). Grounded in Gemeente Amsterdam panoramas (CC BY 4.0) 2016-2025."
     }
   },
   "d1RootNote": "2026-11-15: the d1-tranche-ring worktree was pruned by the sweep. This root holds ring-20261114/answers restored from lane/d1-tranche-ring-20261114 (git), the ring cut jpgs the prune staged, staged-ring from _pruned-sheets/d1-ring-20261114, and links to the belt tranche worktree for the street, ah07 and belt dirs. The ring cuts.json (capture dates, cut wall heights) was not tracked and is lost."

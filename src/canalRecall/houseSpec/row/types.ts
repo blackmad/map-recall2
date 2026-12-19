@@ -223,6 +223,19 @@ export interface RowDesign {
    *  balustrade): its rise over the cornice line (m), its top's kind as the crown piece draws it, and its width. Drawn
    *  through rowFront's crown.piece. Absent: none. */
   crownPiece?: RowField<{ riseM: number; kind: string; widthM?: number }>;
+  /** A warehouse front's centred loading-door bay (Prinseneiland pakhuizen): white-framed glazed loading doors stacked up
+   *  the centre axis across every storey, with optional paired open wooden shutters and white surround quoins. Absent: none. */
+  warehouseBay?: RowField<RowWarehouseBay>;
+}
+/** A converted warehouse's centred loading-door bay (RowDesign.warehouseBay). Every part is drawn only as stated. */
+export interface RowWarehouseBay {
+  /** Open flanking shutter colour: a hex or named colour ('red' | 'oxblood' | 'green' | 'charcoal' | 'dark' | 'none').
+   *  Absent or 'none': white-framed loading-door bay with no shutters (e.g. Prinseneiland 23, 75, 77). */
+  shutters?: string;
+  /** White stone quoins/blocks flanking the loading-door frame (Prinseneiland 77). */
+  quoins?: boolean;
+  /** Projecting timber hoist beam centred over the loading-door bay (useful on straight-cornice or multi-front pands). */
+  hoist?: boolean;
 }
 /** An 1800s timber cornice (RowDesign.corniceDress). Every part is drawn only as stated. */
 export interface RowCorniceDress {
@@ -257,7 +270,7 @@ export interface RowGlazing {
 }
 /** A gabled crown's outline (RowDesign.gable): symmetric, standing on the series line. */
 export interface RowGable {
-  riseM: number; steps?: number; attic?: number; neckWidthM?: number;
+  riseM: number; steps?: number; attic?: number; neckWidthM?: number; hoist?: boolean;
   /** Neck or bell: the neck's cap as read (a curved pediment is `segmental`; absent: the kit's stock). */
   cap?: 'pediment' | 'segmental' | 'rounded' | 'flat';
   /** White stone finials on the steps' corners (step) or the shoulders' feet (neck, bell, spout). */

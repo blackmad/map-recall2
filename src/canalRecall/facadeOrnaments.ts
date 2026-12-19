@@ -1565,6 +1565,72 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
   // on the wall's middle whatever its windows, the dark-red loading doors half covered the upper windows of one canal
   // front in ten. A warehouse states them: the belt look's pakhuis type (beltLook WAREHOUSE_EXTRAS), a series' extras or a
   // register, all forced (registerForce), so they still draw there.
+  { id: 'row-warehouse-bay', styles: ['canal', 'c19', 'school', 'postwar', 'modern'], p: 0, wide: true, street: true, group: 'warehouse-bay', build: (c, s) => {
+    // A converted warehouse's centred loading-door bay (RowDesign.warehouseBay, Prinseneiland pakhuizen): stacked glazed
+    // double loading doors in a white frame on each front's centre axis, with optional paired open wooden shutters
+    // (luiken) + iron strap hinges, optional white surround quoins (Prinseneiland 77) and optional projecting hoist beam.
+    const wbs = c.rowDress?.warehouseBays;
+    if (!wbs?.length || c.layout.storeys < 2) return;
+    const glassHex = '#1c242b', timberHex = '#3c3027';
+    const totalRows = c.layout.storeys + (c.groundLevel ? 1 : 0);
+    for (const wb of wbs) {
+      const fw = wb.x1 - wb.x0, cx = (wb.x0 + wb.x1) / 2;
+      if (fw < 2.2 || cx < 0.25 || cx > c.f.len - 0.25) continue;
+      const hw = Math.max(0.45, Math.min(0.85, fw * 0.14));
+      const sw = Math.max(0.36, Math.min(0.65, hw * 0.78));
+      const fx0 = Math.max(0.04, cx - hw), fx1 = Math.min(c.f.len - 0.04, cx + hw);
+      if (fx1 - fx0 < 0.5) continue;
+      for (let k = 0; k < totalRows; k++) {
+        const isGround = k === 0 && c.groundLevel;
+        const baseZ = isGround ? c.base : storeyZ(c, k - (c.groundLevel ? 1 : 0));
+        const sh = isGround ? c.layout.groundM : c.layout.storeyM;
+        const z0 = baseZ + (isGround ? 0.08 : 0.14);
+        const z1 = Math.min(c.top - 0.14, baseZ + sh * 0.84);
+        if (z1 - z0 < 0.85) continue;
+        // White outer frame + sill (proud 0.055 m to prevent z-fighting).
+        s.strip(c.f, fx0, fx1, 0.055, z0, z1, WHITE);
+        s.box(c.f, Math.max(0.02, fx0 - 0.06), Math.min(c.f.len - 0.02, fx1 + 0.06), 0, 0.10, z0 - 0.08, z0, WHITE);
+        // Recessed dark glazed loading door + white mullion/transom + iron balustrade on upper storeys.
+        const gx0 = fx0 + 0.09, gx1 = fx1 - 0.09, gz0 = z0 + 0.08, gz1 = z1 - 0.09;
+        s.strip(c.f, gx0, gx1, 0.062, gz0, gz1, glassHex);
+        s.strip(c.f, cx - 0.025, cx + 0.025, 0.070, gz0, gz1, WHITE);
+        const tz = gz0 + (gz1 - gz0) * 0.72;
+        s.strip(c.f, gx0, gx1, 0.070, tz - 0.025, tz + 0.025, WHITE);
+        if (!isGround) {
+          const rz = gz0 + (gz1 - gz0) * 0.34;
+          s.strip(c.f, gx0, gx1, 0.076, rz - 0.02, rz + 0.02, IRON);
+        }
+        // Paired open wooden shutters (luiken) folded back against the brick on left & right, with iron strap hinges.
+        if (wb.shutterHex) {
+          const l0 = Math.max(0.04, fx0 - 0.04 - sw), l1 = fx0 - 0.04;
+          const r0 = fx1 + 0.04, r1 = Math.min(c.f.len - 0.04, fx1 + 0.04 + sw);
+          for (const [sa, sb] of [[l0, l1], [r0, r1]] as const) {
+            if (sb - sa < 0.22) continue;
+            s.box(c.f, sa, sb, 0.01, 0.075, z0, z1, wb.shutterHex);
+            for (const fz of [0.22, 0.76]) {
+              const hz = z0 + (z1 - z0) * fz;
+              s.strip(c.f, sa + 0.04, sb - 0.04, 0.082, hz - 0.025, hz + 0.025, IRON);
+            }
+          }
+        }
+        // Optional white stone quoins flanking the frame + keystone (Prinseneiland 77).
+        if (wb.quoins) {
+          const qw = 0.16, qh = 0.14;
+          for (const fz of [0.18, 0.55, 0.86]) {
+            const qz = z0 + (z1 - z0) * fz;
+            if (fx0 - qw >= 0.02) s.strip(c.f, fx0 - qw, fx0, 0.064, qz - qh / 2, qz + qh / 2, CREAM);
+            if (fx1 + qw <= c.f.len - 0.02) s.strip(c.f, fx1, fx1 + qw, 0.064, qz - qh / 2, qz + qh / 2, CREAM);
+          }
+          s.strip(c.f, cx - 0.11, cx + 0.11, 0.066, z1, Math.min(c.top - 0.04, z1 + 0.16), CREAM);
+        }
+      }
+      // Projecting timber hoist beam centred over the loading-door bay when stated (straight-cornice warehouses).
+      if (wb.hoist) {
+        s.box(c.f, cx - 0.09, cx + 0.09, 0, 0.95, c.top - 0.36, c.top - 0.18, timberHex, true);
+        s.box(c.f, cx - 0.02, cx + 0.02, 0.82, 0.88, c.top - 0.72, c.top - 0.36, IRON);
+      }
+    }
+  } },
   { id: 'warehouse-shutters', styles: ['canal'], p: 0, wide: true, street: true, group: 'axis', build: (c, s, r) => {
     // A pakhuis front: the loading doors stacked up the middle axis, shutters in a white frame.
     if (c.layout.storeys < 2 || c.f.len < 4.5) return;
