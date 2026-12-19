@@ -1,0 +1,18 @@
+{
+ "pair": "rf-0229",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/railblind/sheet",
+ "n": 5,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 2's right railing has a longer end piece turning across the footway at the far end; panel 1's stops near the deck edge",
+ "valid": false,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "1d3888a47ec72ffe15bfefa889707acaa95695be",
+   "after": "e66a3a52df04d1e27af13c83154c8393b8480626"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/railblind/answer.txt"
+}
