@@ -3,6 +3,13 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "Buildings no longer sink into the street",
+      "text": "Fifty-one hand-built buildings, such as the long brick row on the Hoofdweg, now stand on their street instead of partly under it.",
+      "where": [4.84777, 52.37415],
+      "images": []
+    },
+    {
+      "date": "2026-12-19",
       "title": "Street names hold still at eye level",
       "text": "Riding in first person, a street or canal name is drawn once in view and stays on its spot on the street as you move, instead of repeating along the quay and sliding about.",
       "where": [4.89034, 52.38244],
