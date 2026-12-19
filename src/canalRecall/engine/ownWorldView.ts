@@ -1126,9 +1126,9 @@ export class OwnWorldView implements WorldViewOracles {
         // A live retail bay's front (`<id>:bay`) stands on its hand-built model's anchor base, as the model does
         // (retailBays/table.ts retailBayGroundFeature).
         const anchor = feature?.properties?.retailBayAnchor;
-        if (Array.isArray(anchor)) return ground.pointBase(anchor as [number, number], LANDMARK_BASE_HALF_M);
         const g = feature?.geometry;
         const ring = g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates[0]?.[0] : null;
+        if (Array.isArray(anchor)) return ground.modelBase(feature.properties.retailBayModel, anchor as [number, number], LANDMARK_BASE_HALF_M, ring?.length ? [ring.reduce((a: number, p: number[]) => a + p[0], 0) / ring.length, ring.reduce((a: number, p: number[]) => a + p[1], 0) / ring.length] : undefined);
         return ring && ring.length >= 3 ? ground.footprintBase(ring) : null;
       });
     }
