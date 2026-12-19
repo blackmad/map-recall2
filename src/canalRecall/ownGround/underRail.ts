@@ -36,6 +36,7 @@ export const FLOORS_OFF: ReadonlySet<string> = new Set([
   'auto-rail-2069-1037',
   'auto-rail-2079-1063',
   'auto-rail-2088-977',
+  'auto-rail-2096-734',
   'auto-rail-2133-978',
   'auto-rail-2158-978',
   'auto-rail-2177-979',
