@@ -107,6 +107,19 @@ for(const [file,key,tag,origin,note] of [
       origin,status:'pending',publicBuilding:tag,pandIds:st.pandIds,osm:st.osm,address:st.address,taskNote:note} as any);
   }
 }
+// Named buildings with a Dutch Wikipedia article that no other list held: mid-sized churches, guild houses, hofjes
+// and gatehouses fall under the 4 km teaching gate and the large-building rule (scripts/landmarks/wikipedia-buildings.json,
+// 2026-12-19). Already ordered by zone, then ride visibility; `identity: check-pand` must re-pick the pand first.
+if(fs.existsSync('scripts/landmarks/wikipedia-buildings.json')){
+  for(const b of JSON.parse(fs.readFileSync('scripts/landmarks/wikipedia-buildings.json','utf8')).buildings as any[]){
+    const nk=normaliseAnswer(b.name);
+    if(destinations.some(p=>normaliseAnswer(p.name)===nk||((p as any).pandIds??[]).some((id:string)=>b.pandIds.includes(String(id).slice(-16)))))continue;
+    destinations.push({id:`wiki-${nk.replaceAll(' ','-')}`,name:b.name,lat:b.latLng[0],lng:b.latLng[1],queueRank:destinations.length+1,
+      origin:'Wikipedia buildings',status:'pending',pandIds:b.pandIds,wikidata:b.wikidata,nlwiki:b.nlwiki,zone:b.zone,
+      rideVisibility:b.rideVisibility,identity:b.identity,
+      taskNote:b.identity==='check-pand'?`Confirm the pand first: ${b.note}`:`Identity confirmed against nl.wikipedia "${b.nlwiki}" and the BAG pand under its Wikidata point.`} as any);
+  }
+}
 // A destination can describe a whole district, a complex or a small memorial.
 // Keep its teaching identity while making the asset task explicit for reviewers.
 const treatments:Record<string,{kind:string;note:string}>={
