@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { MeshArrays } from './drape.js';
-import { railDeckFill, type DeckRing } from './railDecks.js';
+import { inRing, railDeckFill, railDeckRings, type DeckRing } from './railDecks.ts';
+import { toLocal } from './gameFrame.ts';
 import type { RailDeckStation } from './railBridge.js';
 import { railMeshes } from './railTracks.js';
 import type { Vec2 } from './surface.js';
@@ -34,4 +35,10 @@ test('the gap between two slabs closes inside the outline, level with their unde
   // Separate outlines keep the gap between them.
   const two = [[-3, 3], [6, 12]].map(([a, b]): DeckRing => ({ ring: [[0, a], [30, a], [30, b], [0, b]], box: [0, a, 30, b] }));
   assert.ok(Number.isNaN(under(railDeckFill([run(0), run(9)], () => true, false, two).mesh, 15, 4.5)));
+});
+
+test('regression: a road\'s own viaduct over the metro is no rail deck (Nieuwe Leeuwarderweg, check:bridge-gaps 2026-12-19)', () => {
+  // On the carriageway of OSM way 1275368974, where the metro runs under it: its outline drew a lid over 875 m2 of road.
+  const [x, y] = toLocal(4.93098, 52.40118);
+  assert.ok(!railDeckRings().some(d => inRing(d.ring, x, y)));
 });
