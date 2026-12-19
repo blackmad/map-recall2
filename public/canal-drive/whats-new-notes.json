@@ -9,7 +9,21 @@
         4.8343,
         52.3469
       ],
-      "images": []
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/underpasses-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/underpasses-after.png"
+          },
+          "alt": "The cycle path and road on the Aletta Jacobslaan end at a blank grey wall under the metro",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/underpasses-after.png",
+          "alt": "The same spot: the path and road run on under the viaduct, with the city beyond",
+          "caption": "After"
+        }
+      ]
     },
     {
       "date": "2026-12-19",
@@ -19,7 +33,27 @@
         4.84973,
         52.3741
       ],
-      "images": []
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/footbridge-walls-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/footbridge-walls-after.png",
+            "target": [
+              0.42,
+              0.5,
+              0.18,
+              0.16
+            ]
+          },
+          "alt": "The Geert Geertsenbrug from the park path: a brick wall stands across each end of the bridge",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/footbridge-walls-after.png",
+          "alt": "The same bridge: the path runs straight on to the deck",
+          "caption": "After"
+        }
+      ]
     },
     {
       "date": "2026-12-19",
@@ -29,7 +63,27 @@
         4.84777,
         52.37415
       ],
-      "images": []
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/model-bases-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/model-bases-after.png",
+            "target": [
+              0.5,
+              0,
+              0.5,
+              0.55
+            ]
+          },
+          "alt": "The Hoofdweg corner block with its ground floor sunk below the pavement, only the tops of the doors showing",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/model-bases-after.png",
+          "alt": "The same block standing on the street, doors and garage at full height",
+          "caption": "After"
+        }
+      ]
     },
     {
       "date": "2026-12-19",
@@ -48,6 +102,21 @@
       "where": [
         4.8905,
         52.38238
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/viaduct-ceiling-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/viaduct-ceiling-after.png"
+          },
+          "alt": "Under the railway on the Westerdokskade: sky shows between the tracks overhead, with brown walls beside the path",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/viaduct-ceiling-after.png",
+          "alt": "The same spot: the deck is closed overhead and the walls are concrete",
+          "caption": "After"
+        }
       ]
     },
     {
@@ -78,6 +147,21 @@
       "where": [
         4.89025,
         52.38215
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/westerdok-path-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/westerdok-path-after.png"
+          },
+          "alt": "Under the railway on the Westerdokskade: the red cycle path is missing except for a sliver, with gaps in the ground",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/westerdok-path-after.png",
+          "alt": "The same spot: the red cycle path runs on over whole ground to the street",
+          "caption": "After"
+        }
       ]
     },
     {
@@ -170,7 +254,27 @@
         4.88615,
         52.38427
       ],
-      "images": []
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/arch-fronts-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/arch-fronts-after.png",
+            "target": [
+              0.5,
+              0.1,
+              0.5,
+              0.55
+            ]
+          },
+          "alt": "Haarlemmer Houttuinen: the shops stand in front of the railway arches as flat-roofed boxes",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/arch-fronts-after.png",
+          "alt": "The same spot: each arch is filled by its own glazed front up to the curve",
+          "caption": "After"
+        }
+      ]
     },
     {
       "date": "2026-12-19",
