@@ -60,6 +60,8 @@ export const GROUND_FIXES = [
   'reachDeckWidth',
   /** Lane ground-tears-20261218: a ground piece standing over its neighbour across a seam with no face between hangs a skirt down to it (seamTears.ts skirtSeams): the Vossiusstraat's tears along the Vondelpark (0497d907). */
   'seamSkirts',
+  /** Lane green-beds-20261219: a green bed enclosed by paving lies level with it, not at the road's height in a pit (greenBeds.ts): the Haarlemmer Houttuinen. */
+  'greenBeds',
 ] as const;
 export type GroundFix = (typeof GROUND_FIXES)[number];
 export type GroundFixFlags = Partial<Record<GroundFix, boolean>>;

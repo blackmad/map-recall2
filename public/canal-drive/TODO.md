@@ -16,6 +16,15 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 ---
 
 
+## Green beds level with the paving: unfinished (2026-12-19, lane/green-beds-20261219)
+
+- Before merging: rebuild the bundles (`node scripts/build-3d-bundles.mjs`), then check:bundles-fresh, test:own-ground,
+  check:ground-spots and check:rail-joins on the final code, and the blind sheet (`--set=greenbeds`).
+- Measure the A10 ring after the fix (`measure-green-beds.ts`); before: 14,112 of 47,903 beds over 5 cm down.
+- Beds over 60 m2 stay low: lifting them fails check:ground-spots at the Spaarndammerstraat mound (its float test counts
+  green over 10 cm above the relief). A few small beds behind paving strips under 0.5 m wide are missed by the grid
+  (4.888243,52.382472; 4.889526,52.380163).
+
 ## Prinseneiland warehouses and Montessorischool de Eilanden (P2, parked 2026-12-19 for budget)
 
 David asked (2026-12-19, feedback 5ffc029b of 2026-12-17) for the Prinseneiland

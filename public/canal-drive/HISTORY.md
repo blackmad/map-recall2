@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Green beds lie level with the paving round them (2026-12-19)
+
+- David, riding the Haarlemmer Houttuinen: "weird green gaps". The small beds beside the kerb lay 11-15 cm under the
+  paving, like pits with walls.
+- Cause: the survey's sidewalks, squares and bermen are drawn 14 cm over the relief (SIDEWALK_TOP), every green fill
+  (OSM areas, parks, courtyards, open ground) about 2 cm over it, as the road is. The seam skirts (PR 443) drew the
+  pit's walls but did not make it, and the rail floors (PR 449) are not involved: both off, the same drops.
+- `greenBeds.ts` (default on, `?greenBeds=0` off) lifts a green piece of at most 60 m2, enclosed by paving and with
+  higher paving along at least half its border, as a whole to 4.5 cm under that paving, before the skirts. Banks, slopes,
+  larger lawns and parks keep their heights. Near cells only.
+- Inside the A10 ring (`scripts/own-ground/measure-green-beds.ts`, green pieces to 2000 m2 enclosed by paving):
+  before, 14,112 of 47,903 lay more than 5 cm under their paving. The city-wide after was not measured (see TODO).
+- Pinned at the Houttuinen in greenBeds.test.ts; sheet places `--set=greenbeds`.
+
 ## Undersides for every raised projecting facade part (2026-12-19)
 
 - 6494c6aa (David 2026-12-18, Haarlemmerdijk: "why didn't we fix (systemically) the missing bottom of balconies?"):
