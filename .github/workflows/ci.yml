@@ -19,8 +19,10 @@ jobs:
   check-canal:
     name: check:canal (${{ matrix.part }})
     runs-on: ubuntu-latest
-    # rail ran 41.5 min of 45 on the first split run (2026-11-12)
-    timeout-minutes: 60
+    # rail ran 41.5 min of 45 on the first split run (2026-11-12). ground: check:viaducts was still running at 58 min
+    # when the 60-min cap cancelled it on PRs 448 and 449 (2026-12-18/19), so it never finished on CI. rail: on 2 slots
+    # (below) it needs more than the old cap.
+    timeout-minutes: ${{ matrix.part == 'ground' && 120 || matrix.part == 'rail' && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -51,7 +53,11 @@ jobs:
             .cache/check-canal-times.json
           key: gate-results-${{ matrix.part }}-${{ github.event.pull_request.base.sha }}
           restore-keys: gate-results-${{ matrix.part }}-
+      # rail on 2 slots, not 3: the runner lost contact or got a shutdown signal mid-rail on PRs 445, 447 and 449
+      # ("starves it for CPU/Memory", 2026-12-18/19), with check:bridge-gaps shards and check:rail-street side by side.
       - run: npm run check:canal:${{ matrix.part }} -- ${{ github.event_name == 'pull_request' && '--cache=on' || '--no-cache' }}
+        env:
+          CHECK_CANAL_JOBS: ${{ matrix.part == 'rail' && '2' || '' }}
       - uses: actions/cache/save@v4
         if: always() && github.event_name == 'push'
         with:

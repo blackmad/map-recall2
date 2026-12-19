@@ -1014,10 +1014,6 @@
    "reason": "baseline 4.89849,52.37954: ballast 0.47 m over the road"
   },
   {
-   "id": "crossing:rail:rail:15357,-34883",
-   "reason": "baseline 4.92259,52.33844: ballast 0.47 m over the road"
-  },
-  {
    "id": "crossing:rail:subway:56653,-63650",
    "reason": "baseline 4.98335,52.31242: ballast 0.47 m over the road"
   },
@@ -1036,22 +1032,6 @@
   {
    "id": "crossing:road:rail:-37798,27901",
    "reason": "baseline 4.84439,52.39524: road deck 0.48 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:rail:15324,-34822",
-   "reason": "baseline 4.92255,52.33850: ballast 0.48 m over the road"
-  },
-  {
-   "id": "crossing:rail:subway:15086,-34944",
-   "reason": "baseline 4.92220,52.33839: ballast 0.48 m over the road"
-  },
-  {
-   "id": "crossing:rail:subway:15081,-34947",
-   "reason": "baseline 4.92219,52.33839: ballast 0.48 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-23964,25338",
-   "reason": "baseline 4.86474,52.39292: ballast 0.49 m over the road"
   },
   {
    "id": "crossing:rail:subway:56642,-63656",
@@ -1092,10 +1072,6 @@
   {
    "id": "crossing:rail:rail:-14556,19358",
    "reason": "baseline 4.87858,52.38751: ballast 0.57 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-23902,25086",
-   "reason": "baseline 4.86483,52.39269: ballast 0.57 m over the road"
   },
   {
    "id": "crossing:road:rail:-38067,27877",
@@ -1174,16 +1150,8 @@
    "reason": "baseline 4.84862,52.35803: ballast 0.66 m over the road"
   },
   {
-   "id": "crossing:rail:rail:-23993,25243",
-   "reason": "baseline 4.86470,52.39284: ballast 0.67 m over the road"
-  },
-  {
    "id": "crossing:rail:tram:-34554,-13231",
    "reason": "baseline 4.84916,52.35803: ballast 0.67 m over the road"
-  },
-  {
-   "id": "crossing:rail:subway:13514,-31361",
-   "reason": "baseline 4.91988,52.34163: ballast 0.67 m over the road"
   },
   {
    "id": "crossing:rail:rail:33732,-18504",
@@ -1192,10 +1160,6 @@
   {
    "id": "crossing:rail:rail:-14661,19175",
    "reason": "baseline 4.87843,52.38735: ballast 0.68 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-23852,25104",
-   "reason": "baseline 4.86491,52.39271: ballast 0.68 m over the road"
   },
   {
    "id": "crossing:rail:tram:-57723,-13922",
@@ -1208,14 +1172,6 @@
   {
    "id": "crossing:rail:rail:-23539,21054",
    "reason": "baseline 4.86537,52.38905: ballast 0.70 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-23969,25252",
-   "reason": "baseline 4.86473,52.39284: ballast 0.70 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-24158,25270",
-   "reason": "baseline 4.86446,52.39286: ballast 0.71 m over the road"
   },
   {
    "id": "crossing:rail:tram:-34554,-13198",
@@ -1250,10 +1206,6 @@
    "reason": "baseline 4.86537,52.38905: ballast 0.74 m over the road"
   },
   {
-   "id": "crossing:rail:rail:-23984,25057",
-   "reason": "baseline 4.86471,52.39267: ballast 0.76 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:-23756,25139",
    "reason": "baseline 4.86505,52.39274: ballast 0.76 m over the road"
   },
@@ -1268,10 +1220,6 @@
   {
    "id": "crossing:rail:rail:99071,-64897",
    "reason": "baseline 5.04576,52.31129: ballast 0.79 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-23945,25156",
-   "reason": "baseline 4.86477,52.39276: ballast 0.80 m over the road"
   },
   {
    "id": "crossing:road:rail:-41426,20893",
@@ -1302,10 +1250,6 @@
    "reason": "baseline 5.04588,52.31122: ballast 0.85 m over the road"
   },
   {
-   "id": "crossing:rail:rail:-23917,25270",
-   "reason": "baseline 4.86481,52.39286: ballast 0.86 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:-1143,10351",
    "reason": "baseline 4.89832,52.37936: ballast 0.87 m over the road"
   },
@@ -1316,10 +1260,6 @@
   {
    "id": "crossing:rail:rail:99064,-65072",
    "reason": "baseline 5.04575,52.31113: ballast 0.87 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-24025,25043",
-   "reason": "baseline 4.86465,52.39265: ballast 0.89 m over the road"
   },
   {
    "id": "crossing:rail:subway:10586,-22843",
@@ -1338,10 +1278,6 @@
    "reason": "baseline 4.83925,52.38890: road deck 0.90 m over the ballast"
   },
   {
-   "id": "crossing:rail:rail:14562,6346",
-   "reason": "baseline 4.92143,52.37574: ballast 0.90 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:33986,-18254",
    "reason": "baseline 4.95000,52.35349: ballast 0.90 m over the road"
   },
@@ -1354,28 +1290,12 @@
    "reason": "baseline 4.86537,52.38914: ballast 0.91 m over the road"
   },
   {
-   "id": "crossing:rail:rail:-24185,25260",
-   "reason": "baseline 4.86442,52.39285: ballast 0.91 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-23907,25169",
-   "reason": "baseline 4.86483,52.39277: ballast 0.92 m over the road"
-  },
-  {
    "id": "crossing:road:subway:-37593,27858",
    "reason": "baseline 4.84469,52.39520: road deck 0.92 m over the ballast"
   },
   {
-   "id": "crossing:rail:rail:-23902,25276",
-   "reason": "baseline 4.86483,52.39287: ballast 0.93 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:119320,-65959",
    "reason": "baseline 5.07555,52.31033: ballast 0.93 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:14605,6335",
-   "reason": "baseline 4.92149,52.37573: ballast 0.93 m over the road"
   },
   {
    "id": "crossing:rail:rail:69231,-43696",
@@ -1442,14 +1362,6 @@
    "reason": "baseline 5.04580,52.31131: ballast 1.03 m over the road"
   },
   {
-   "id": "crossing:rail:rail:14571,6389",
-   "reason": "baseline 4.92144,52.37578: ballast 1.04 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-24199,25256",
-   "reason": "baseline 4.86440,52.39285: ballast 1.05 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:27052,-14902",
    "reason": "baseline 4.93980,52.35652: ballast 1.07 m over the road"
   },
@@ -1458,16 +1370,8 @@
    "reason": "baseline 4.96276,52.33111: ballast 1.07 m over the road"
   },
   {
-   "id": "crossing:rail:rail:-24038,25124",
-   "reason": "baseline 4.86463,52.39273: ballast 1.09 m over the road"
-  },
-  {
    "id": "crossing:road:subway:13074,21378",
    "reason": "baseline 4.91924,52.38934: road deck 1.09 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:rail:-24104,25204",
-   "reason": "baseline 4.86454,52.39280: ballast 1.11 m over the road"
   },
   {
    "id": "crossing:road:rail:-38158,27807",
@@ -1482,24 +1386,8 @@
    "reason": "baseline 4.83921,52.38931: road deck 1.13 m over the ballast"
   },
   {
-   "id": "crossing:rail:rail:21464,-9612",
-   "reason": "baseline 4.93158,52.36130: ballast 1.13 m over the road"
-  },
-  {
-   "id": "crossing:rail:subway:17894,-39965",
-   "reason": "baseline 4.92633,52.33385: ballast 1.14 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:14615,6378",
-   "reason": "baseline 4.92150,52.37577: ballast 1.14 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:41285,-23896",
    "reason": "baseline 4.96074,52.34838: ballast 1.14 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-23846,25190",
-   "reason": "baseline 4.86492,52.39279: ballast 1.15 m over the road"
   },
   {
    "id": "crossing:road:rail:-41291,21195",
@@ -1512,10 +1400,6 @@
   {
    "id": "crossing:road:subway:13187,21484",
    "reason": "baseline 4.91940,52.38944: road deck 1.15 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:rail:-24065,25028",
-   "reason": "baseline 4.86459,52.39264: ballast 1.16 m over the road"
   },
   {
    "id": "crossing:rail:rail:-35782,21007",
@@ -1546,16 +1430,8 @@
    "reason": "baseline 4.83634,52.38874: road deck 1.18 m over the ballast"
   },
   {
-   "id": "crossing:rail:subway:17958,-40078",
-   "reason": "baseline 4.92642,52.33374: ballast 1.18 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:33836,-18402",
    "reason": "baseline 4.94978,52.35335: ballast 1.18 m over the road"
-  },
-  {
-   "id": "crossing:rail:subway:17894,-40113",
-   "reason": "baseline 4.92633,52.33371: ballast 1.19 m over the road"
   },
   {
    "id": "crossing:rail:rail:2531,8608",
@@ -1574,28 +1450,12 @@
    "reason": "baseline 4.95002,52.35350: ballast 1.21 m over the road"
   },
   {
-   "id": "crossing:rail:subway:17831,-40000",
-   "reason": "baseline 4.92623,52.33381: ballast 1.22 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:21548,-9828",
-   "reason": "baseline 4.93170,52.36111: ballast 1.22 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:41169,-24084",
    "reason": "baseline 4.96057,52.34821: ballast 1.23 m over the road"
   },
   {
    "id": "crossing:rail:rail:69160,-43819",
    "reason": "baseline 5.00175,52.33036: ballast 1.23 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-23821,25199",
-   "reason": "baseline 4.86495,52.39280: ballast 1.25 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:20815,-10560",
-   "reason": "baseline 4.93063,52.36045: ballast 1.25 m over the road"
   },
   {
    "id": "crossing:road:subway:13237,21313",
@@ -1650,10 +1510,6 @@
    "reason": "baseline 4.86888,52.32902: ballast 1.34 m over the road"
   },
   {
-   "id": "crossing:rail:subway:13636,-31316",
-   "reason": "baseline 4.92006,52.34167: ballast 1.34 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:98982,-64992",
    "reason": "baseline 5.04563,52.31120: ballast 1.36 m over the road"
   },
@@ -1662,36 +1518,12 @@
    "reason": "baseline 4.94864,52.35281: ballast 1.37 m over the road"
   },
   {
-   "id": "crossing:rail:subway:17930,-39944",
-   "reason": "baseline 4.92638,52.33386: ballast 1.38 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-24079,25110",
-   "reason": "baseline 4.86457,52.39272: ballast 1.40 m over the road"
-  },
-  {
-   "id": "crossing:rail:subway:17994,-40058",
-   "reason": "baseline 4.92647,52.33376: ballast 1.40 m over the road"
-  },
-  {
    "id": "crossing:road:subway:13271,21348",
    "reason": "baseline 4.91953,52.38931: road deck 1.40 m over the ballast"
   },
   {
-   "id": "crossing:rail:rail:-24080,25109",
-   "reason": "baseline 4.86457,52.39272: ballast 1.41 m over the road"
-  },
-  {
    "id": "crossing:rail:tram:-21187,-45296",
    "reason": "baseline 4.86883,52.32902: ballast 1.42 m over the road"
-  },
-  {
-   "id": "crossing:rail:subway:13460,-31381",
-   "reason": "baseline 4.91980,52.34161: ballast 1.42 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:20962,-9818",
-   "reason": "baseline 4.93084,52.36112: ballast 1.43 m over the road"
   },
   {
    "id": "crossing:rail:rail:33031,-19032",
@@ -1704,14 +1536,6 @@
   {
    "id": "crossing:rail:rail:41335,-23817",
    "reason": "baseline 4.96082,52.34845: ballast 1.46 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-24138,25193",
-   "reason": "baseline 4.86449,52.39279: ballast 1.47 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-24239,25243",
-   "reason": "baseline 4.86434,52.39284: ballast 1.47 m over the road"
   },
   {
    "id": "crossing:rail:rail:37665,-74315",
@@ -1738,10 +1562,6 @@
    "reason": "baseline 4.84397,52.39511: road deck 1.51 m over the ballast"
   },
   {
-   "id": "crossing:rail:rail:21354,-4453",
-   "reason": "baseline 4.93142,52.36597: ballast 1.51 m over the road"
-  },
-  {
    "id": "crossing:road:subway:13327,21407",
    "reason": "baseline 4.91961,52.38937: road deck 1.53 m over the ballast"
   },
@@ -1758,28 +1578,12 @@
    "reason": "baseline 4.95999,52.34855: ballast 1.54 m over the road"
   },
   {
-   "id": "crossing:rail:rail:21305,-4455",
-   "reason": "baseline 4.93135,52.36597: ballast 1.55 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-24146,25190",
-   "reason": "baseline 4.86447,52.39279: ballast 1.57 m over the road"
-  },
-  {
    "id": "crossing:road:subway:13187,21261",
    "reason": "baseline 4.91940,52.38923: road deck 1.57 m over the ballast"
   },
   {
-   "id": "crossing:rail:subway:17843,-40140",
-   "reason": "baseline 4.92625,52.33369: ballast 1.60 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:69211,-43731",
    "reason": "baseline 5.00183,52.33044: ballast 1.60 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:20982,-9603",
-   "reason": "baseline 4.93087,52.36131: ballast 1.62 m over the road"
   },
   {
    "id": "crossing:rail:rail:27276,-14811",
@@ -1800,10 +1604,6 @@
   {
    "id": "crossing:rail:tram:-55504,-13602",
    "reason": "baseline 4.81834,52.35770: ballast 1.64 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
-  },
-  {
-   "id": "crossing:rail:rail:21593,-9829",
-   "reason": "baseline 4.93177,52.36111: ballast 1.64 m over the road"
   },
   {
    "id": "crossing:rail:subway:35413,-69753",
@@ -1870,28 +1670,8 @@
    "reason": "baseline 4.95561,52.30284: ballast 1.80 m over the road"
   },
   {
-   "id": "join:subway:15061,-34885:15031,-34811",
-   "reason": "baseline 4.92216,52.33844: step 0.38 m; slope 0.224 > 0.075"
-  },
-  {
-   "id": "crossing:rail:subway:17780,-40027",
-   "reason": "baseline 4.92616,52.33379: ballast 1.82 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:37762,-74261",
    "reason": "baseline 4.95556,52.30282: ballast 1.82 m over the road"
-  },
-  {
-   "id": "join:rail:20794,-10629:20769,-10705",
-   "reason": "baseline 4.93059,52.36038: step 0.39 m; slope 0.191 > 0.045"
-  },
-  {
-   "id": "crossing:rail:rail:-24120,25096",
-   "reason": "baseline 4.86451,52.39270: ballast 1.84 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:21411,-4297",
-   "reason": "baseline 4.93150,52.36611: ballast 1.84 m over the road"
   },
   {
    "id": "crossing:rail:tram:-55026,-13589",
@@ -1906,20 +1686,12 @@
    "reason": "baseline 4.91933,52.38919: road deck 1.88 m over the ballast"
   },
   {
-   "id": "crossing:rail:rail:21509,-9613",
-   "reason": "baseline 4.93165,52.36130: ballast 1.90 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:40870,-23560",
    "reason": "baseline 4.96013,52.34869: ballast 1.91 m over the road"
   },
   {
    "id": "crossing:rail:subway:42544,-43275",
    "reason": "baseline 4.96260,52.33085: ballast 1.91 m over the road"
-  },
-  {
-   "id": "crossing:rail:subway:17973,-39920",
-   "reason": "baseline 4.92644,52.33389: ballast 1.92 m over the road"
   },
   {
    "id": "crossing:rail:rail:41091,-23824",
@@ -1938,24 +1710,8 @@
    "reason": "baseline 4.96042,52.34841: ballast 1.93 m over the road"
   },
   {
-   "id": "crossing:rail:tram:-18341,-32267",
-   "reason": "baseline 4.87302,52.34081: ballast 1.94 m over the road"
-  },
-  {
    "id": "crossing:road:subway:-38177,27679",
    "reason": "baseline 4.84383,52.39504: road deck 1.94 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:rail:21479,-9650",
-   "reason": "baseline 4.93160,52.36127: ballast 1.95 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:22050,2065",
-   "reason": "baseline 4.93244,52.37187: ballast 1.95 m over the road"
-  },
-  {
-   "id": "crossing:rail:tram:-18339,-32294",
-   "reason": "baseline 4.87302,52.34079: ballast 1.98 m over the road"
   },
   {
    "id": "crossing:road:subway:-38170,27728",
@@ -1998,20 +1754,12 @@
    "reason": "baseline 4.98311,52.31256: ballast 2.02 m over the road"
   },
   {
-   "id": "crossing:rail:subway:18037,-40034",
-   "reason": "baseline 4.92654,52.33378: ballast 2.03 m over the road"
-  },
-  {
    "id": "crossing:rail:subway:35288,-69774",
    "reason": "baseline 4.95192,52.30688: ballast 2.03 m over the road"
   },
   {
    "id": "crossing:rail:rail:40961,-23736",
    "reason": "baseline 4.96027,52.34853: ballast 2.03 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:21349,-9825",
-   "reason": "baseline 4.93141,52.36111: ballast 2.04 m over the road"
   },
   {
    "id": "crossing:road:rail:-37752,20957",
@@ -2046,10 +1794,6 @@
    "reason": "baseline 4.96089,52.34853: ballast 2.10 m over the road"
   },
   {
-   "id": "crossing:rail:tram:-40446,-13324",
-   "reason": "baseline 4.84049,52.35795: ballast 2.12 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:34115,-18127",
    "reason": "baseline 4.95019,52.35360: ballast 2.12 m over the road"
   },
@@ -2064,10 +1808,6 @@
   {
    "id": "crossing:road:rail:-37701,20958",
    "reason": "baseline 4.84453,52.38896: road deck 2.13 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:rail:14587,6253",
-   "reason": "baseline 4.92146,52.37566: ballast 2.13 m over the road"
   },
   {
    "id": "crossing:rail:rail:33088,-65192",
@@ -2086,10 +1826,6 @@
    "reason": "baseline 4.95984,52.34840: ballast 2.16 m over the road"
   },
   {
-   "id": "crossing:rail:rail:21362,-4300",
-   "reason": "baseline 4.93143,52.36611: ballast 2.17 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:-55010,21717",
    "reason": "baseline 4.81906,52.38965: ballast 2.18 m over the road"
   },
@@ -2104,10 +1840,6 @@
   {
    "id": "crossing:road:rail:-37754,20998",
    "reason": "baseline 4.84445,52.38900: road deck 2.22 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:subway:13680,-31300",
-   "reason": "baseline 4.92013,52.34168: ballast 2.22 m over the road"
   },
   {
    "id": "crossing:rail:rail:41010,-23654",
@@ -2138,10 +1870,6 @@
    "reason": "baseline 4.96057,52.34856: ballast 2.31 m over the road"
   },
   {
-   "id": "crossing:rail:rail:-24185,25177",
-   "reason": "baseline 4.86442,52.39278: ballast 2.32 m over the road"
-  },
-  {
    "id": "crossing:road:rail:-43495,20717",
    "reason": "baseline 4.83601,52.38874: road deck 2.33 m over the ballast"
   },
@@ -2158,20 +1886,8 @@
    "reason": "baseline 4.92816,52.33179: ballast 2.36 m over the road"
   },
   {
-   "id": "crossing:rail:tram:-40446,-13292",
-   "reason": "baseline 4.84049,52.35798: ballast 2.37 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:21531,-9783",
-   "reason": "baseline 4.93168,52.36115: ballast 2.37 m over the road"
-  },
-  {
    "id": "crossing:road:rail:-43313,20716",
    "reason": "baseline 4.83627,52.38874: road deck 2.38 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:rail:22595,736",
-   "reason": "baseline 4.93324,52.37067: ballast 2.38 m over the road"
   },
   {
    "id": "crossing:road:rail:-37893,20954",
@@ -2184,10 +1900,6 @@
   {
    "id": "crossing:rail:subway:19213,-42238",
    "reason": "baseline 4.92827,52.33179: ballast 2.39 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:20979,-9641",
-   "reason": "baseline 4.93087,52.36128: ballast 2.40 m over the road"
   },
   {
    "id": "crossing:rail:rail:40921,-23478",
@@ -2238,20 +1950,12 @@
    "reason": "baseline 4.84421,52.38896: road deck 2.47 m over the ballast"
   },
   {
-   "id": "crossing:rail:rail:22468,595",
-   "reason": "baseline 4.93306,52.37054: ballast 2.47 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:-938,10693",
    "reason": "baseline 4.89862,52.37967: ballast 2.48 m over the road"
   },
   {
    "id": "crossing:road:rail:-37759,21117",
    "reason": "baseline 4.84445,52.38910: road deck 2.48 m over the ballast"
-  },
-  {
-   "id": "join:rail:15391,-34948:15430,-35018",
-   "reason": "baseline 4.92264,52.33838: slope 0.110 > 0.045"
   },
   {
    "id": "crossing:rail:subway:35309,-69811",
@@ -2266,20 +1970,12 @@
    "reason": "baseline 4.84461,52.38922: road deck 2.52 m over the ballast"
   },
   {
-   "id": "crossing:rail:rail:-53260,-34807",
-   "reason": "baseline 4.82164,52.33851: ballast 2.52 m over the road"
-  },
-  {
    "id": "crossing:road:tram:-37643,17815",
    "reason": "baseline 4.84462,52.38612: road deck 2.54 m over the ballast"
   },
   {
    "id": "crossing:rail:rail:35568,-69815",
    "reason": "baseline 4.95233,52.30684: ballast 2.54 m over the road"
-  },
-  {
-   "id": "crossing:rail:tram:-18097,-32278",
-   "reason": "baseline 4.87337,52.34080: ballast 2.55 m over the road"
   },
   {
    "id": "crossing:road:rail:-37896,20995",
@@ -2290,20 +1986,12 @@
    "reason": "baseline 4.84457,52.38910: road deck 2.57 m over the ballast"
   },
   {
-   "id": "crossing:rail:subway:18007,-39901",
-   "reason": "baseline 4.92649,52.33390: ballast 2.57 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:35253,-69793",
    "reason": "baseline 4.95187,52.30686: ballast 2.57 m over the road"
   },
   {
    "id": "crossing:rail:rail:41409,-23697",
    "reason": "baseline 4.96092,52.34856: ballast 2.57 m over the road"
-  },
-  {
-   "id": "crossing:rail:subway:-6535,-36354",
-   "reason": "baseline 4.89039,52.33711: ballast 2.58 m over the road"
   },
   {
    "id": "join:subway:-44582,-19729:-44584,-19649",
@@ -2318,24 +2006,8 @@
    "reason": "baseline 4.81895,52.35770: ballast 2.58 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
-   "id": "crossing:rail:rail:-53260,-34834",
-   "reason": "baseline 4.82164,52.33849: ballast 2.58 m over the road"
-  },
-  {
-   "id": "join:rail:15290,-34758:15253,-34687",
-   "reason": "baseline 4.92250,52.33856: slope 0.098 > 0.045"
-  },
-  {
    "id": "crossing:road:rail:-37657,21191",
    "reason": "baseline 4.84460,52.38917: road deck 2.59 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:tram:-18098,-32251",
-   "reason": "baseline 4.87337,52.34082: ballast 2.60 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:20863,-9817",
-   "reason": "baseline 4.93070,52.36112: ballast 2.60 m over the road"
   },
   {
    "id": "crossing:rail:rail:41190,-23662",
@@ -2350,10 +2022,6 @@
    "reason": "baseline 4.93172,52.36108: step 0.18 m; slope 0.092 > 0.045"
   },
   {
-   "id": "crossing:rail:rail:21492,-9684",
-   "reason": "baseline 4.93162,52.36124: ballast 2.62 m over the road"
-  },
-  {
    "id": "crossing:rail:subway:19302,-42241",
    "reason": "baseline 4.92840,52.33179: ballast 2.63 m over the road"
   },
@@ -2366,10 +2034,6 @@
    "reason": "baseline 4.84420,52.38899: road deck 2.65 m over the ballast"
   },
   {
-   "id": "crossing:rail:rail:22576,961",
-   "reason": "baseline 4.93322,52.37087: ballast 2.65 m over the road"
-  },
-  {
    "id": "join:tram:-74219,-15115:-74204,-15087",
    "reason": "baseline 4.79080,52.35633: step 0.29 m; slope 0.163 > 0.120"
   },
@@ -2378,28 +2042,12 @@
    "reason": "baseline 4.94185,52.31758: slope 0.085 > 0.045"
   },
   {
-   "id": "crossing:rail:rail:-53301,-34832",
-   "reason": "baseline 4.82158,52.33849: ballast 2.69 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:21995,2169",
-   "reason": "baseline 4.93236,52.37196: ballast 2.69 m over the road"
-  },
-  {
-   "id": "join:rail:14997,-35168:15033,-35239",
-   "reason": "baseline 4.92206,52.33819: slope 0.082 > 0.045"
-  },
-  {
    "id": "crossing:rail:rail:40944,-23438",
    "reason": "baseline 4.96024,52.34880: ballast 2.70 m over the road"
   },
   {
    "id": "crossing:road:rail:-43200,20716",
    "reason": "baseline 4.83644,52.38874: road deck 2.71 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:rail:-53301,-34807",
-   "reason": "baseline 4.82158,52.33851: ballast 2.71 m over the road"
   },
   {
    "id": "join:subway:17909,30045:17865,29978",
@@ -2420,10 +2068,6 @@
   {
    "id": "crossing:road:rail:-37910,21259",
    "reason": "baseline 4.84422,52.38923: road deck 2.74 m over the ballast"
-  },
-  {
-   "id": "join:rail:14899,-34976:14864,-34904",
-   "reason": "baseline 4.92192,52.33836: slope 0.077 > 0.045"
   },
   {
    "id": "join:subway:18166,30494:18212,30559",
@@ -2454,24 +2098,8 @@
    "reason": "baseline 4.84676,52.39543: slope 0.071 > 0.045"
   },
   {
-   "id": "crossing:rail:subway:18071,-40015",
-   "reason": "baseline 4.92659,52.33380: ballast 2.79 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:21314,-4430",
-   "reason": "baseline 4.93136,52.36599: ballast 2.79 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-53260,-34767",
-   "reason": "baseline 4.82164,52.33855: ballast 2.80 m over the road"
-  },
-  {
    "id": "crossing:road:tram:-37777,17833",
    "reason": "baseline 4.84442,52.38613: road deck 2.81 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:rail:37355,-44066",
-   "reason": "baseline 4.95496,52.33014: ballast 2.81 m over the road"
   },
   {
    "id": "join:tram:-53840,-25967:-53760,-25959",
@@ -2486,40 +2114,16 @@
    "reason": "baseline 4.92770,52.33237: ballast 2.83 m over the road"
   },
   {
-   "id": "crossing:rail:rail:21829,-9833",
-   "reason": "baseline 4.93212,52.36110: ballast 2.83 m over the road"
-  },
-  {
    "id": "crossing:road:rail:-37906,21195",
    "reason": "baseline 4.84423,52.38917: road deck 2.84 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:rail:47803,-24440",
-   "reason": "baseline 4.97033,52.34789: ballast 2.84 m over the road"
-  },
-  {
-   "id": "crossing:rail:tram:-40334,-13322",
-   "reason": "baseline 4.84066,52.35795: ballast 2.85 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:-53300,-34768",
-   "reason": "baseline 4.82158,52.33855: ballast 2.85 m over the road"
   },
   {
    "id": "crossing:rail:rail:-61647,19935",
    "reason": "baseline 4.80930,52.38803: ballast 2.85 m over the road"
   },
   {
-   "id": "join:subway:15087,-34871:15049,-34801",
-   "reason": "baseline 4.92220,52.33845: slope 0.094 > 0.075"
-  },
-  {
    "id": "crossing:rail:subway:18846,-41576",
    "reason": "baseline 4.92773,52.33239: ballast 2.85 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:22438,775",
-   "reason": "baseline 4.93301,52.37070: ballast 2.85 m over the road"
   },
   {
    "id": "crossing:rail:rail:33126,-65170",
@@ -2538,10 +2142,6 @@
    "reason": "baseline 4.83715,52.38740: ballast 2.86 m over the road"
   },
   {
-   "id": "join:subway:15251,-35028:15289,-35098",
-   "reason": "baseline 4.92244,52.33831: slope 0.093 > 0.075"
-  },
-  {
    "id": "join:rail:20625,-10578:20613,-10613",
    "reason": "baseline 4.93035,52.36043: slope 0.063 > 0.045"
   },
@@ -2558,24 +2158,8 @@
    "reason": "baseline 4.84423,52.38911: road deck 2.88 m over the ballast"
   },
   {
-   "id": "crossing:rail:rail:47890,-24503",
-   "reason": "baseline 4.97046,52.34783: ballast 2.88 m over the road"
-  },
-  {
    "id": "join:subway:-44702,-19727:-44704,-19647",
    "reason": "baseline 4.83423,52.35215: slope 0.086 > 0.075"
-  },
-  {
-   "id": "join:subway:15078,-35124:15114,-35195",
-   "reason": "baseline 4.92218,52.33823: slope 0.086 > 0.075"
-  },
-  {
-   "id": "crossing:rail:rail:14544,6264",
-   "reason": "baseline 4.92140,52.37567: ballast 2.91 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:21576,-9785",
-   "reason": "baseline 4.93174,52.36115: ballast 2.91 m over the road"
   },
   {
    "id": "crossing:rail:rail:35490,-69664",
@@ -2586,24 +2170,12 @@
    "reason": "baseline 4.90440,52.36809: slope 0.130 > 0.120"
   },
   {
-   "id": "join:subway:14936,-34955:14901,-34883",
-   "reason": "baseline 4.92198,52.33838: slope 0.085 > 0.075"
-  },
-  {
    "id": "crossing:rail:subway:18821,-41613",
    "reason": "baseline 4.92769,52.33235: ballast 2.92 m over the road"
   },
   {
-   "id": "crossing:rail:rail:21516,-9746",
-   "reason": "baseline 4.93166,52.36118: ballast 2.92 m over the road"
-  },
-  {
    "id": "crossing:road:rail:-37972,21262",
    "reason": "baseline 4.84413,52.38924: road deck 2.93 m over the ballast"
-  },
-  {
-   "id": "crossing:rail:rail:21524,-9651",
-   "reason": "baseline 4.93167,52.36127: ballast 2.93 m over the road"
   },
   {
    "id": "join:rail:-102015,16965:-102090,16994",
@@ -2626,28 +2198,12 @@
    "reason": "baseline 4.91673,52.34775: slope 0.081 > 0.075"
   },
   {
-   "id": "crossing:rail:rail:-12591,18190",
-   "reason": "baseline 4.88148,52.38646: ballast 2.96 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:20976,-9676",
-   "reason": "baseline 4.93086,52.36125: ballast 2.96 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:32945,-65275",
    "reason": "baseline 4.94847,52.31095: ballast 2.96 m over the road"
   },
   {
-   "id": "crossing:rail:rail:47752,-24511",
-   "reason": "baseline 4.97026,52.34783: ballast 2.96 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:-61630,19898",
    "reason": "baseline 4.80932,52.38800: ballast 2.97 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:20967,-9768",
-   "reason": "baseline 4.93085,52.36116: ballast 2.97 m over the road"
   },
   {
    "id": "crossing:rail:rail:41214,-23623",

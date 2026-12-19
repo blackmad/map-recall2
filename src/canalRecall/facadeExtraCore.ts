@@ -150,6 +150,16 @@ export const BOX_TRIS = 8;
  * `begin`/`commit` make a component atomic: if any part of it does not fit, none of it is kept,
  * so a cornice never stops halfway along a wall.
  */
+/** A box this deep (out of the wall) or deeper, starting this high over the wall's base, gets an underside by default. */
+export const UNDERSIDE_DEPTH_M = 0.12;
+export const UNDERSIDE_LIFT_M = 1.2;
+/** `?extraUndersides=0` (or globalThis.__canalRecallExtraUndersides = false) leaves bottoms to the components. */
+export function extraUndersidesOn(): boolean {
+  const g = globalThis as { location?: { search?: string }; __canalRecallExtraUndersides?: unknown; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallExtraUndersides === 'boolean') return g.__canalRecallExtraUndersides;
+  if (/[?&]extraUndersides=(0|false|off)\b/.test(g.location?.search ?? '')) return false;
+  return g.process?.env?.EXTRA_UNDERSIDES !== '0';
+}
 export class ExtraSink {
   readonly tris: FlatTri[] = [];
   /** Primitives (boxes, strips, slopes) accepted so far. */
@@ -160,6 +170,11 @@ export class ExtraSink {
   /** Shop verticals (shopVerticals.ts, notes 62d018c1, a775e12d): while set, a box or strip starts no lower than this z
    *  (a pilaster stops at the shop board's cap) and one wholly under it is left out. null (default): as before. */
   floorZ: number | null = null;
+  /** Undersides (note 6494c6aa, David 2026-12-18: "why didn't we fix (systemically) the missing bottom of balconies?"):
+   *  the wall's base z, set by the mesher. A box that projects UNDERSIDE_DEPTH_M or more and starts UNDERSIDE_LIFT_M or
+   *  more above it gets its bottom face even when the component did not ask, whenever the budget has room: a rider
+   *  looks up at every balcony, bay and canopy. null (Node audits, `?extraUndersides=0`): only asked-for bottoms. */
+  undersideBase: number | null = null;
   /** `budget`: triangles. */
   constructor(public budget: number) {}
   private fits(n: number): boolean {
@@ -192,6 +207,8 @@ export class ExtraSink {
    */
   box(f: WallFrame, a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, hex: string, bottom = false, back = false): boolean {
     if (this.floorZ !== null) { if (z1 <= this.floorZ + 1e-6) return true; z0 = Math.max(z0, this.floorZ); }
+    if (!bottom && this.undersideBase !== null && o1 - o0 >= UNDERSIDE_DEPTH_M && z0 >= this.undersideBase + UNDERSIDE_LIFT_M
+      && this.tris.length + BOX_TRIS + 2 + (back ? 2 : 0) <= this.budget) bottom = true;
     if (this.mark?.failed || !this.fits(BOX_TRIS + (bottom ? 2 : 0) + (back ? 2 : 0))) return false;
     this.boxes++;
     const P = (a: number, o: number, z: number): V3 => [f.x0 + f.ux * a + f.nx * o, f.y0 + f.uy * a + f.ny * o, z];

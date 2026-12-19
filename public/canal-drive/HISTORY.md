@@ -11,6 +11,23 @@
 - `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
   all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
 
+## Undersides for every raised projecting facade part (2026-12-19)
+
+- 6494c6aa (David 2026-12-18, Haarlemmerdijk: "why didn't we fix (systemically) the missing bottom of balconies?"):
+  `ExtraSink.box` drew a bottom face only when the component asked, and only contact shade (off by default, capped at
+  120 triangles a building) added soffits. The sink now carries the wall's base (`undersideBase`, set by the mesher
+  for the walls plan and the extras draw): any box 12 cm or more out of the wall that starts 1.2 m or more above the
+  base gets its bottom face while the budget has room (a full budget keeps the box without it, as before).
+  `?extraUndersides=0` / `EXTRA_UNDERSIDES=0` turns it off. The reported Mr Nata deck itself was the dice access
+  gallery removed in PR 445; on main the house has none. Pinned in facadeNoDiceLines.test.ts; coplanar audit and
+  test:street-appearance pass.
+## CI: ground gets 120 min, rail runs on 2 slots (2026-12-19)
+
+- check:viaducts never finished on CI: the ground job was cancelled at its 60-min cap with viaducts still running
+  (PRs 448, 449), so every ground PR landed with viaducts unchecked on CI. Ground now has 120 min.
+- The rail job died mid-run without a log on PRs 445, 447 and 449 ("the hosted runner lost communication … starves it
+  for CPU/Memory", or a shutdown signal). Rail now runs 2 units at a time (`CHECK_CANAL_JOBS=2`) with a 90-min cap.
+
 ## Rail viaducts have shade and edges (2026-12-19)
 
 - David: "the viaduct really needs some shading/texture". Every deck and pier of `railBridge.ts` was one flat grey.
