@@ -1360,9 +1360,13 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // floor lines meet its neighbours'; its bay width stays its own. A kit's stated scale wins; a recipe run keeps ownScale.
     // `?runDesign=groups`: a design group multiplies the run's scales by its own small factor (look/runDesign.ts).
     const runScale = b.runDesign && !b.layoutScale ? runLayoutScale(b.runDesign, b.storeyScale ?? 1) : null, gf = runScale && b.runGroup ? groupScaleFactor(b.runGroup) : null;
-    const houseRun = !runScale && b.runHouse && !b.layoutScale ? runLayoutScale(b.runHouse, b.storeyScale ?? 1) : null, hf = houseRun ? houseScaleFactor(b.id) : null;
+    // Run bands (note 85ec8220, David 2026-12-19 "are the lines supposed to be continuous now?"): a terrace that shares
+    // its bands also shares its storey lines, so the windows, sills and lintels line up with them; the per-house factor
+    // stays only for a house that does not take the run's bands.
+    const houseRun = !runScale && b.runHouse && !b.layoutScale ? runLayoutScale(b.runHouse, b.storeyScale ?? 1) : null;
+    const hf = houseRun && !(!b.recipe && !b.rowSeries && runBandsOn()) ? houseScaleFactor(b.id) : null;
     const scale = runScale ? { ...ownScale, ...(gf ? { storey: runScale.storey * gf.storey, ground: runScale.ground * gf.ground } : runScale) }
-      : houseRun && hf ? { ...ownScale, storey: houseRun.storey * hf.storey, ground: houseRun.ground * hf.ground } : ownScale;
+      : houseRun ? { ...ownScale, storey: houseRun.storey * (hf?.storey ?? 1), ground: houseRun.ground * (hf?.ground ?? 1) } : ownScale;
     const jitter = wallToneJitter(hash01(`${sid}:tone`), b.wallRun ? hash01(`${b.wallRun}:runTone`) : null);
     let walls = 0;
     const extraSink = mode === 'extras' && b.extras ? new ExtraSink(EXTRA_BUDGET.building) : null;

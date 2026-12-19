@@ -61,7 +61,7 @@
     {
       "date": "2026-12-19",
       "title": "Terraces share their stripes",
-      "text": "A row of houses built as one terrace now draws its white brick bands and ledges at the same heights from house to house, as on the Nassaukade, instead of each house picking its own. The cream stucco courses that looked like steps under the ground-floor windows are gone too.",
+      "text": "A row of houses built as one terrace now shares its storey heights, so its windows, white brick bands and ledges run at the same heights from house to house, as on the Nassaukade, instead of each house picking its own. The cream stucco courses that looked like steps under the ground-floor windows are gone too.",
       "where": [
         4.87387,
         52.37246
@@ -73,7 +73,7 @@
           "caption": "Before"
         },
         {
-          "src": "whats-new/2026-12-19/nassaukade-stripes-after.jpg",
+          "src": "whats-new/2026-12-19/nassaukade-stripes-after-v2.jpg",
           "alt": "Nassaukade terrace with aligned white bands",
           "caption": "After"
         }
