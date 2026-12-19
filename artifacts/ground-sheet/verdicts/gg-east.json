@@ -1,0 +1,18 @@
+{
+ "pair": "gg-east",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/geert/sheet",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the path runs clear onto the deck in 1, as in the street photo; in 2 brick walls cross it at both ends",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "e924811e806b84cfa4d283a27ad2433197c639de",
+   "after": "cf573ccbd8e0e5c014e4e67c790bc907feee2736"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/geert/answer.txt"
+}

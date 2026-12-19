@@ -16,6 +16,12 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 ---
 
 
+## Footbridge decks that sag between their banks (2026-12-19)
+
+- The Geert Geertsenbrug's thin deck still hangs up to 0.9 m into the canal's hollow. A started fix (commit a829fabaf0 on
+  lane/under-rail-20261219: `fitLightDeck`, `toBankTops`) lifts such decks level from bank to bank; it leaves a small gap behind the
+  quay coping at the deck corners, and has no tests or ring check yet.
+- Still blocked near there (check:footbridge-ends, cell -4_0): ways 168588073, 975251428, 975251430, by a deck or paving.
 ## Hand-built models in the ground: what is left (2026-12-19)
 
 - 94 models still have over 30 % of their walls more than 0.3 m under the drawn ground (`stage-model-bases.ts` lists why each is left).
