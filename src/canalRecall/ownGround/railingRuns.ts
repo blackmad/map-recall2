@@ -105,6 +105,15 @@ export const RAIL_CLIP = { enabled: true };
 export const RAIL_PAST_WATER_M = 1.5;
 
 /**
+ * Near a railing's end, within END_FOLD_M of it and at most a third of its length, the edge closing in by more than
+ * END_FOLD_IN_M at over END_FOLD_SLOPE (across per metre along) is the deck stepping in from its outline to the road's
+ * width on the bank: the railing followed it across the path like a closing gate (David, 2026-12-19). It stops there.
+ */
+export const END_FOLD_M = 3;
+export const END_FOLD_IN_M = 0.25;
+export const END_FOLD_SLOPE = 0.4;
+
+/**
  * The station ranges one side's parapet and railing stand on (user 2026-10-16, "why do the gates dip into the road?",
  * the Nieuwe-Wercksbrug BRU0063, BRU0166 at the Bilderdijkgracht mouth). The kit drew them over the whole measured
  * deck span, and a span runs metres past its water onto the quay streets (BRU0063: [20.2, 53.9] over water
@@ -187,6 +196,23 @@ export function railRuns(rows: readonly RunRow[], p0: number, p1: number, side: 
   }
   // Resolve the folds: -m marks a fold between pieces m - 1 and m.
   for (const f of [...drop].filter(v => v < 0)) { const m = -f; drop.delete(f); drop.add(span(pieces[m - 1]) < span(pieces[m]) ? m - 1 : m); }
+  // Where the railing [a, b] ends at its `dir` end once a fold there is cut off; a deck that narrows over the water keeps its edge's railing.
+  const unfold = (a: number, b: number, dir: 1 | -1): number => {
+    const end = dir > 0 ? b : a, zone = Math.min(END_FOLD_M, (b - a) / 3), from = end - dir * zone;
+    const seq = [at(from), ...on.filter(r => (r.s - from) * dir > 1e-6 && (end - r.s) * dir > 1e-6).sort((p, q) => (p.s - q.s) * dir), at(end)];
+    for (let k = 0; k + 1 < seq.length;) {
+      let j = k, closed = 0;
+      for (; j + 1 < seq.length; j++) {
+        const p = edge(seq[j]), q = edge(seq[j + 1]), n = seq[j].n, dx = q[0] - p[0], dy = q[1] - p[1];
+        const inward = -(dx * n[0] + dy * n[1]) * side, along = Math.abs(dx * n[1] - dy * n[0]);
+        if (inward <= END_FOLD_SLOPE * along || inward < 1e-6) break;
+        closed += inward;
+      }
+      if (closed > END_FOLD_IN_M && seq.slice(k + 1).every(r => !r.water)) return seq[k].s;
+      k = Math.max(j, k + 1);
+    }
+    return end;
+  };
   const out: [number, number][] = [];
   for (const [i0, i1] of pieces.filter((_, k) => !drop.has(k))) {
     if (i1 <= i0) continue;
@@ -197,7 +223,8 @@ export function railRuns(rows: readonly RunRow[], p0: number, p1: number, side: 
     const flush = () => {
       if (f < 0) return;
       const a = Math.max(lo, on[f].s - RAIL_PAST_WATER_M), b = Math.min(hi, on[l].s + RAIL_PAST_WATER_M);
-      if (b - a >= 1) out.push([a, b]);
+      const cut: [number, number] = [unfold(a, b, -1), unfold(a, b, 1)];
+      if (cut[1] - cut[0] >= 1) out.push(cut);
       f = l = -1;
     };
     for (let k = i0; k <= i1; k++) {
@@ -209,4 +236,32 @@ export function railRuns(rows: readonly RunRow[], p0: number, p1: number, side: 
     flush();
   }
   return out;
+}
+
+/** One drawn railing (bridgeKit parapetTrace): its edge points with their station and outward normal. */
+export type RailLine = readonly { s: number; p: Vec2; out: Vec2 }[];
+/**
+ * How far (metres) and how sharply (degrees) a railing closes in across the deck at either end, against its own course
+ * further in; null at an end that does not fold (check-rail-folds.ts, railEnds.test.ts).
+ */
+export function railEndFolds(line: RailLine): ({ at: Vec2; in: number; deg: number } | null)[] {
+  return [line, [...line].reverse()].map(seq => {
+    const end = seq[0], o = end.out, len = Math.abs(seq[seq.length - 1].s - end.s);
+    if (len < 2) return null;
+    const at = (d: number): Vec2 => {
+      for (let i = 0; i + 1 < seq.length; i++) {
+        const a = Math.abs(seq[i].s - end.s), b = Math.abs(seq[i + 1].s - end.s);
+        if (d <= b + 1e-9) { const t = b > a ? (d - a) / (b - a) : 0, p = seq[i].p, q = seq[i + 1].p; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; }
+      }
+      return seq[seq.length - 1].p;
+    };
+    const from = Math.min(END_FOLD_M, len / 3), A = at(from), B = at(Math.min(len, Math.max(2 * from, from + 2))), l = Math.hypot(A[0] - B[0], A[1] - B[1]) || 1, ux = (A[0] - B[0]) / l, uy = (A[1] - B[1]) / l;
+    let best: { at: Vec2; in: number; deg: number } | null = null;
+    for (let i = 0; i + 1 < seq.length && Math.abs(seq[i].s - end.s) < from; i++) {
+      const p = seq[i].p, q = at(Math.min(from, Math.abs(seq[i + 1].s - end.s))), dx = p[0] - q[0], dy = p[1] - q[1], along = dx * ux + dy * uy;
+      const inward = along * (ux * o[0] + uy * o[1]) - (dx * o[0] + dy * o[1]), deg = Math.atan2(inward, along) * 180 / Math.PI;
+      if (inward > END_FOLD_IN_M && deg > 20 && inward > (best?.in ?? 0)) best = { at: end.p, in: inward, deg };
+    }
+    return best;
+  });
 }

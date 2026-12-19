@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "Bridge railings no longer fold across the path",
+      "text": "On many bridges the railing turned in at one end, like a gate swinging shut. That happened where a bridge is cut off at a slant or narrows at the bank. The railings now stop at the edge of the bridge.",
+      "where": [
+        4.84969,
+        52.3741
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/rails-geertsenbrug-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/rails-geertsenbrug-after.png",
+            "target": [0.512, 0.445, 0.035, 0.033]
+          },
+          "alt": "The Geert Geertsenbrug from the park: at the far end the right-hand railing turns in across the path",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/rails-geertsenbrug-after.png",
+          "alt": "The same bridge: both railings run straight to the bank",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/rails-drawbridge-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/rails-drawbridge-after.png",
+            "target": [
+              0.58,
+              0.5,
+              0.14,
+              0.25
+            ]
+          },
+          "alt": "A drawbridge on Prinseneiland whose white railing zigzags into the road at the near end",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/rails-drawbridge-after.png",
+          "alt": "The same drawbridge: the railing runs straight along the deck",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/rails-vondelpark-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/rails-vondelpark-after.png",
+            "target": [0.4, 0.46, 0.1, 0.08]
+          },
+          "alt": "A Vondelpark footbridge with its left railing bent across the path at the far end",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/rails-vondelpark-after.png",
+          "alt": "The same footbridge with straight railings on both sides",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
       "title": "More viaducts you can ride under",
       "text": "Station platforms no longer drop a wall across the street below, as on the Aletta Jacobslaan, and seven more streets run level under the tracks instead of over a hump.",
       "where": [

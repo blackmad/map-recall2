@@ -1,0 +1,18 @@
+{
+ "pair": "rf-0317",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/railblind/sheet",
+ "n": 6,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1's near right railing and kerb zigzag into the roadway; panel 2's railings run straight along both edges as in the photo",
+ "valid": false,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "cdf63c76375d971aa22ab3d29cb9865ea69f4d9d",
+   "after": "6c97cc21554d523a88734dc3c923bf7a3d486fc9"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/railblind/answer.txt"
+}

@@ -585,12 +585,48 @@ function frameTriangles(along: readonly [number, number], detail: boolean, style
   return movableFrame([[0, -3], [L, -3], [L, 3], [0, 3]], () => 0, [], 0.02, detail).mesh.indices.length / 3;
 }
 
-/** Width across a footprint at each station along `u` (ring ∩ the cross line), as the kit's rows. */
-function flatRows(ring: readonly Vec2[], u: Vec2, height: HeightFn, overWater: WaterTest, topLift: number, step: number, plein?: WaterTest): KitRow[] {
+/** An edge of a footprint that closes in toward its end by more than this (across per metre along, 22 degrees) is the end's, not the side's. */
+const END_CUT_SLOPE = 0.4;
+/**
+ * Where each side of a footprint runs, [L, R]: `s`, the stations along `u` of its corners, without the ends, and `w`, how far
+ * across (along the frame's `v`) each corner lies. A deck cut at
+ * a slant ends sooner on one side than on the other, and the stations past that side's corner lie on the end's own edge:
+ * the railing followed it across the path like a closing gate (Geert Geertsenbrug, David 2026-12-19: "why does the gate
+ * still fold in here?"). Undefined for a side that is all ends (a triangle).
+ */
+export function flatSides(ring: readonly Vec2[], u: Vec2): ({ s: [number, number]; w: [number, number] } | undefined)[] {
+  const f = ringFrame(ring, u), n = ring.length;
+  const q = ring.map(p => [(p[0] - f.centre[0]) * u[0] + (p[1] - f.centre[1]) * u[1], (p[0] - f.centre[0]) * f.v[0] + (p[1] - f.centre[1]) * f.v[1]]);
+  // The outline's outermost edge over station s on one side: its position across and its slope.
+  const outer = (s: number, side: 1 | -1) => {
+    let w = -Infinity, slope = 0;
+    for (let k = 0; k < n; k++) {
+      const a = q[k], b = q[(k + 1) % n];
+      if ((a[0] > s) === (b[0] > s)) continue;
+      const g = (b[1] - a[1]) / (b[0] - a[0]), at = (a[1] + g * (s - a[0])) * side;
+      if (at > w) { w = at; slope = g * side; }
+    }
+    return { w, slope };
+  };
+  const stations = [...new Set(q.map(p => p[0]))].sort((a, b) => a - b);
+  return ([1, -1] as const).map(side => {
+    // Between two neighbouring corners the outermost edge is judged at the middle.
+    let i = 0, j = stations.length - 1;
+    while (i < j && outer((stations[i] + stations[i + 1]) / 2, side).slope > END_CUT_SLOPE) i++;
+    while (j > i && outer((stations[j - 1] + stations[j]) / 2, side).slope < -END_CUT_SLOPE) j--;
+    if (j <= i) return undefined;
+    const w = (s: number) => side * Math.max(...q.filter(p => p[0] === s).map(p => p[1] * side), outer(s, side).w);
+    return { s: [stations[i], stations[j]], w: [w(stations[i]), w(stations[j])] };
+  });
+}
+
+/** Width across a footprint at each station along `u` (ring ∩ the cross line), as the kit's rows; `corners`: stations to sample besides. */
+function flatRows(ring: readonly Vec2[], u: Vec2, height: HeightFn, overWater: WaterTest, topLift: number, step: number, plein?: WaterTest, corners: readonly number[] = []): KitRow[] {
   const f = ringFrame(ring, u), { centre, v } = f, rows: KitRow[] = [];
   const n = ring.length, len = f.along[1] - f.along[0], count = Math.max(2, Math.ceil(len / step));
-  for (let i = 0; i <= count; i++) {
-    const s = f.along[0] + 0.05 + (len - 0.1) * i / count, O: Vec2 = [centre[0] + u[0] * s, centre[1] + u[1] * s];
+  const even = Array.from({ length: count + 1 }, (_, i) => f.along[0] + 0.05 + (len - 0.1) * i / count);
+  for (const s of [...even, ...corners.filter(c => c > even[0] && c < even[count] && even.every(e => Math.abs(e - c) > 1e-3))].sort((a, b) => a - b)) {
+    const O: Vec2 = [centre[0] + u[0] * s, centre[1] + u[1] * s];
     let t0 = Infinity, t1 = -Infinity;
     for (let k = 0; k < n; k++) {
       const a = ring[k], b = ring[(k + 1) % n];
@@ -618,8 +654,9 @@ export function flatDeckAprons(ring: readonly Vec2[], overWater: WaterTest, axis
   const u = axis ?? footprintAxis(ring).u, f = ringFrame(ring, u), { centre, v } = f;
   const n = ring.length, len = f.along[1] - f.along[0];
   if (!(len > 0.2)) return [];
+  const sides = flatSides(ring, u);
   const step = Math.max(1, len / 40), count = Math.max(2, Math.ceil(len / step));
-  let first: { c: Vec2; L: Vec2; R: Vec2 } | null = null, last: { c: Vec2; L: Vec2; R: Vec2 } | null = null;
+  let first: { s: number; c: Vec2; L: Vec2; R: Vec2 } | null = null, last: { s: number; c: Vec2; L: Vec2; R: Vec2 } | null = null;
   for (let i = 0; i <= count; i++) {
     const s = f.along[0] + 0.05 + (len - 0.1) * i / count, O: Vec2 = [centre[0] + u[0] * s, centre[1] + u[1] * s];
     let t0 = Infinity, t1 = -Infinity;
@@ -632,15 +669,19 @@ export function flatDeckAprons(ring: readonly Vec2[], overWater: WaterTest, axis
     }
     if (!(t1 - t0 > 0.5)) continue;
     const L: Vec2 = [O[0] + v[0] * t1, O[1] + v[1] * t1], R: Vec2 = [O[0] + v[0] * t0, O[1] + v[1] * t0];
-    const row = { c: [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2] as Vec2, L, R };
+    const row = { s, c: [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2] as Vec2, L, R };
     if (!first) first = row;
     last = row;
   }
   if (!first || !last || first === last) return [];
   const out: Vec2[][] = [];
   for (const end of [0, 1] as const) {
-    const r = end === 0 ? first : last;
-    if (!overWater(r.c[0], r.c[1]) && !overWater(r.L[0], r.L[1]) && !overWater(r.R[0], r.R[1])) continue;
+    const e = end === 0 ? first : last;
+    if (!overWater(e.c[0], e.c[1]) && !overWater(e.L[0], e.L[1]) && !overWater(e.R[0], e.R[1])) continue;
+    // Squared off past each side's corner, as flatDeckBody draws it.
+    const past = sides.map(a => (a ? Math.max(0, end === 0 ? a.s[0] - e.s : e.s - a.s[1]) : 0));
+    const O: Vec2 = [centre[0] + u[0] * e.s, centre[1] + u[1] * e.s], put = (i: 0 | 1, was: Vec2): Vec2 => (past[i] > 1e-6 ? [O[0] + v[0] * sides[i]!.w[end], O[1] + v[1] * sides[i]!.w[end]] : was);
+    const L = put(0, e.L), R = put(1, e.R), r = { L, R, c: [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2] as Vec2 };
     const dir = end === 0 ? -1 : 1, hw: Vec2 = [(r.L[0] - r.R[0]) / 2, (r.L[1] - r.R[1]) / 2];
     let land = -1;
     for (let d = 0.5; d <= DECK_REACH_MAX_M; d += 0.5) {
@@ -649,7 +690,7 @@ export function flatDeckAprons(ring: readonly Vec2[], overWater: WaterTest, axis
     }
     if (land < 0) continue;
     // Overlap 0.2 m back into the footprint so the 1 m mask raster has no slit between ring and apron.
-    const back = -0.2, reach = land + ABUTMENT_DEPTH_M;
+    const back = -0.2 - Math.max(...past), reach = land + ABUTMENT_DEPTH_M;
     const L0: Vec2 = [r.L[0] + u[0] * dir * back, r.L[1] + u[1] * dir * back];
     const R0: Vec2 = [r.R[0] + u[0] * dir * back, r.R[1] + u[1] * dir * back];
     const R1: Vec2 = [r.R[0] + u[0] * dir * reach, r.R[1] + u[1] * dir * reach];
@@ -672,13 +713,25 @@ export function flatDeckBody(ring: readonly Vec2[], height: HeightFn, overWater:
   const flat = ring.flatMap(p => [p[0], p[1]]);
   drapeTriangles(top, flat, earcut(flat), height, topLift, 3, DECK_TOP);
   const u = opts.axis ?? footprintAxis(ring).u, lod = opts.railings === false ? 1 : 0;
+  const sides = flatSides(ring, u), { along: [f0, f1], centre: mid, v } = ringFrame(ring, u);
   // A station a metre apart, at most ~40 along a long footprint (a lock complex: BRU0246 is 85 m with 127 ring vertices).
-  const all = flatRows(ring, u, height, overWater, topLift, Math.max(1, (ringFrame(ring, u).along[1] - ringFrame(ring, u).along[0]) / 40), opts.plein);
+  const all = flatRows(ring, u, height, overWater, topLift, Math.max(1, (ringFrame(ring, u).along[1] - ringFrame(ring, u).along[0]) / 40), opts.plein, sides.flatMap(r => r?.s ?? []));
   // A footprint end still over water reaches on to the bank (ABUTMENT_DEPTH_M past the first land, at most DECK_REACH_MAX_M).
   let floating = 0;
   if (all.length >= 2) for (const end of [0, 1] as const) {
-    const r = end === 0 ? all[0] : all[all.length - 1], dir = end === 0 ? -1 : 1;
-    if (!r.water && !r.wL && !r.wR) continue;
+    const dir = end === 0 ? -1 : 1, e = end === 0 ? all[0] : all[all.length - 1];
+    if (!e.water && !e.wL && !e.wR) continue;
+    // An end cut at a slant is squared off first: past its corner each side runs straight on, so the reach is as wide as the deck.
+    let inner = end === 0 ? 0 : all.length - 1;
+    for (let k = inner; k >= 0 && k < all.length; k -= dir) {
+      const q = all[k], past = sides.map(a => !!a && (end === 0 ? q.s < a.s[0] - 1e-6 : q.s > a.s[1] + 1e-6));
+      if (!past[0] && !past[1]) break;
+      const O: Vec2 = [mid[0] + u[0] * q.s, mid[1] + u[1] * q.s], put = (i: 0 | 1, was: Vec2): Vec2 => (past[i] ? [O[0] + v[0] * sides[i]!.w[end], O[1] + v[1] * sides[i]!.w[end]] : was);
+      const L = put(0, q.L), R = put(1, q.R), c: Vec2 = [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2];
+      all[k] = { ...q, c, L, R, z: height(c[0], c[1]) + topLift, zL: height(L[0], L[1]) + topLift, zR: height(R[0], R[1]) + topLift, water: overWater(c[0], c[1]), wL: overWater(L[0], L[1]), wR: overWater(R[0], R[1]), gL: height(L[0], L[1]), gR: height(R[0], R[1]), ...waterOutside(L, R, q.n, overWater, opts.plein) };
+      inner = Math.max(0, Math.min(all.length - 1, k - dir));
+    }
+    const r = end === 0 ? all[0] : all[all.length - 1];
     const hw: Vec2 = [(r.L[0] - r.R[0]) / 2, (r.L[1] - r.R[1]) / 2];
     const at = (d: number): KitRow => {
       const c: Vec2 = [r.c[0] + u[0] * dir * d, r.c[1] + u[1] * dir * d], L: Vec2 = [c[0] + hw[0], c[1] + hw[1]], R: Vec2 = [c[0] - hw[0], c[1] - hw[1]];
@@ -692,7 +745,7 @@ export function flatDeckBody(ring: readonly Vec2[], height: HeightFn, overWater:
     for (let d = 1; d < land + ABUTMENT_DEPTH_M; d += 1) apron.push(at(d));
     apron.push(at(land + ABUTMENT_DEPTH_M));
     // The apron's top: quads from the end row out, at the deck's level until the bank.
-    const seq = [r, ...apron];
+    const seq = [...(end === 0 ? all.slice(0, inner + 1).reverse() : all.slice(inner)), ...apron];
     for (let k = 0; k + 1 < seq.length; k++) {
       const a = seq[k], b = seq[k + 1], i0 = vertex(top, a.L[0], a.L[1], a.zL, DECK_TOP), i1 = vertex(top, a.R[0], a.R[1], a.zR, DECK_TOP), i2 = vertex(top, b.R[0], b.R[1], b.zR, DECK_TOP), i3 = vertex(top, b.L[0], b.L[1], b.zL, DECK_TOP);
       // Counter-clockwise from above: L→R across, then outward along ±u.
@@ -722,9 +775,11 @@ export function flatDeckBody(ring: readonly Vec2[], height: HeightFn, overWater:
   const swingLeaf: [number, number] | null = !swing ? null : moving ? [moving.leaves[0][0], moving.leaves[moving.leaves.length - 1][1]] : [all[first].s - 0.3, all[last].s + 0.3];
   const leaves = swingLeaf ? [swingLeaf] : kind === 'bascule' ? singleLeafPlan(plan ?? basculeLeaves(ringFrame(ring, u).along), found?.id).leaves : undefined;
   const trim = found ? BASCULE_TRIM[found.id] : undefined;
+  // Each side's railing stops at the deck's own corner; an end that reaches on over the water (the apron above) keeps its railing to the bank.
+  const railSides = sides.map(r => [!r || all[0].s < f0 ? -Infinity : r.s[0], !r || all[all.length - 1].s > f1 ? Infinity : r.s[1]]) as [[number, number], [number, number]];
   const kitInput: KitInput = {
     id: found?.id ?? '', kind, material: kind === 'arch' ? 'masonry' : hint?.material ?? 'concrete', rows,
-    parapet: [all[first].s - 0.5, all[last].s + 0.5], spans, waterZ: Math.min(...rows.map(r => r.z)) - FLAT_FREEBOARD_M, lod, thickness: plan || swing ? Math.max(thickness, LEAF_DEPTH_M) : thickness,
+    parapet: [all[first].s - 0.5, all[last].s + 0.5], parapetSides: railSides, spans, waterZ: Math.min(...rows.map(r => r.z)) - FLAT_FREEBOARD_M, lod, thickness: plan || swing ? Math.max(thickness, LEAF_DEPTH_M) : thickness,
     leaves, colour: kind === 'bascule' ? (trim?.leaf ? KIT_COLOURS[trim.leaf] : basculeColour(hint, found?.id)) : undefined, lateralTol: 0.5, facts, ...(opts.crossing ? { crossing: opts.crossing } : {}),
     ...(kind === 'bascule' && trim?.rail ? { railColour: KIT_COLOURS[trim.rail] } : {}),
     ...(swing && swingLeaf ? { swing: { pivot: swingPivot(swing, swingLeaf, u), leafLen: swingLeaf[1] - swingLeaf[0], fenders: swing.fenders } } : {}),
