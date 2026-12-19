@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Undersides for every raised projecting facade part (2026-12-19)
+
+- 6494c6aa (David 2026-12-18, Haarlemmerdijk: "why didn't we fix (systemically) the missing bottom of balconies?"):
+  `ExtraSink.box` drew a bottom face only when the component asked, and only contact shade (off by default, capped at
+  120 triangles a building) added soffits. The sink now carries the wall's base (`undersideBase`, set by the mesher
+  for the walls plan and the extras draw): any box 12 cm or more out of the wall that starts 1.2 m or more above the
+  base gets its bottom face while the budget has room (a full budget keeps the box without it, as before).
+  `?extraUndersides=0` / `EXTRA_UNDERSIDES=0` turns it off. The reported Mr Nata deck itself was the dice access
+  gallery removed in PR 445; on main the house has none. Pinned in facadeNoDiceLines.test.ts; coplanar audit and
+  test:street-appearance pass.
+
 ## Rail viaducts have shade and edges (2026-12-19)
 
 - David: "the viaduct really needs some shading/texture". Every deck and pier of `railBridge.ts` was one flat grey.

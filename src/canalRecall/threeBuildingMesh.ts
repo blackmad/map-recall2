@@ -101,6 +101,7 @@ import { groupScaleFactor, houseScaleFactor, runLayoutScale } from './look/runDe
 import { remapStoneAccents, stoneAccentsOn } from './look/stoneAccents.js';
 import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, extraUsage, type ExtraContext } from './facadeExtras.js';
 import type { FlatTri, ShadeRect } from './facadeExtraCore.js';
+import { extraUndersidesOn } from './facadeExtraCore.js';
 import { roofDepthOn, roofSlopeCodes } from './look/roofDepth.js';
 import { CONTACT_SHADE, DOOR_RECESS, castDepth, contactShadeK, contactShadeOn, contactShadeUnder, shadeAt, sunCosOf, termsTouching, wallOpeningsDoors, wallShadeGrid, type ContactUnder, type PieceRect, type ShadeGrid, type ShadeTerm } from './wallShadeGrid.js';
 import { CROWN_CODE, encodeAo, encodeCrown, encodeFoot } from './look/contactShadeGlsl.js';
@@ -1367,6 +1368,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const shadePlan = shadeOn && mode === 'walls' && b.extras ? new ExtraSink(EXTRA_BUDGET.building) : null;
     const planSink = extraSink ?? shadePlan;
     if (shadeOn && planSink) planSink.contact = { rects: [], faces: [], base: b.minHeightM, crown: false };
+    // Undersides for raised projecting parts (facadeExtraCore.ts undersideBase, note 6494c6aa); the plan mirrors the draw.
+    if (planSink && extraUndersidesOn()) planSink.undersideBase = b.minHeightM;
     const shadeRects: ShadeRect[] = [];
     const wallExtraContexts: ExtraContext[] = [];
     const frontageTriangles: SignTri[] = [];
