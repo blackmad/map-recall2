@@ -6,7 +6,13 @@ import { cellBounds, elevationIndex } from '../game-cells.ts';
 const ROOT = 'public/data/extracts/amsterdam';
 type LngLat = [number, number];
 
-export function a10Ring(): LngLat[] {
+/** `CANAL_AREA=city`: the scans take every own-ground cell, not only those meeting the A10 ring (David, 2026-12-19: citywide). */
+export const CITYWIDE = process.env.CANAL_AREA === 'city';
+const ANYWHERE: LngLat[] = [[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]];
+
+/** The scans' area: the A10 ring, or everywhere with CANAL_AREA=city. `ringOnly` gives the ring itself. */
+export function a10Ring(ringOnly = false): LngLat[] {
+  if (CITYWIDE && !ringOnly) return ANYWHERE;
   return (JSON.parse(readFileSync(`${ROOT}/coverage-v1/a10-ring.json`, 'utf8')) as { geometry: { coordinates: LngLat[][] } }).geometry.coordinates[0];
 }
 
@@ -23,6 +29,7 @@ export function inRingLL(p: LngLat, ring: readonly LngLat[]): boolean {
 export function ringCells(): string[] {
   const index = elevationIndex(), ring = a10Ring();
   const cells = (JSON.parse(readFileSync(`${ROOT}/own-ground-osm-v1/cells.json`, 'utf8')) as { cells: string[] }).cells;
+  if (CITYWIDE) return cells.sort();
   return cells.filter(k => {
     const [x0, y0, x1, y1] = cellBounds(index, k);
     // A ring vertex in the cell, or a 5×5 sample of the cell in the ring.
