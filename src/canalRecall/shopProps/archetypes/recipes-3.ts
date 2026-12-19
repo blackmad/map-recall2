@@ -526,12 +526,13 @@ export function interiorPart3(c: InteriorCtx): boolean {
       }
     }
   } else if (tpl === 'books' || tpl === 'bruna' || tpl === 'bestseller') {
-    // COSY AMSTERDAM BOOKSHOP (4 distinct generative layouts for generic bookshops!)
-    const bkLayout = tpl === 'books' ? vi : 0;
+    // COSY AMSTERDAM BOOKSHOP (4 distinct generative layouts for generic bookshops and Bestseller branches!)
+    const bkLayout = tpl === 'books' || tpl === 'bestseller' ? vi : 0;
     addPendants([-hw * 0.5, 0, hw * 0.5], 0xffe0a0, 0xffbe60, 0x3a2818);
     const oak = M([0x5a3c22, 0x8a643c, 0x4a2a1e, 0x644c34][vi], 0, 0, 0.56, 0.05);
     const spines = [0, 1, 2, 3].map((si) => new THREE.MeshStandardMaterial({ map: makeBookSpineTex(si), roughness: 0.65, metalness: 0.08 }));
-    addBoard(hw * 1.0, 0.3, 0, z1 - 0.32, -1.68, 'BOEKEN • LITERATUUR', [['FICTIE • KUNST • REIZEN', '']], '#1f3828', '#f6efe0', '#c89838');
+    const boardBg = ['#1f3828', '#263448', '#4a1e24', '#344e3c'][vi];
+    addBoard(hw * 1.0, 0.3, 0, z1 - 0.32, -1.68, 'BOEKEN • LITERATUUR', [['FICTIE • KUNST • REIZEN', '']], boardBg, '#f6efe0', '#c89838');
     for (let r = 0; r < 4; r++) {
       const sy = z0 + 0.22 + r * 0.34;
       box(hw * 1.9, 0.04, 0.34, 0, sy, -1.5, oak);

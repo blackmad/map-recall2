@@ -33,6 +33,7 @@ import { noEmptyBoardOn } from './shopFixFlags.js';
 import { logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
+import { bestsellerPaletteFor } from './bestsellerPalette.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
 import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './retailChainFront.js';
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
@@ -1539,10 +1540,18 @@ export const GF_DEPTH = { pierOutStone: 0.08, pierOutPui: 0.04, recessMasonry: 0
 
 /** The template's look under a chain's board and letter colours (lane retail-real), and (lane shopfront-feedback-
  *  20261123) the chain's own goods kind where the template shows goods: Bever's sports gear, Samsonite's cases. */
-export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'>): TemplateLook {
+export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & Partial<Pick<RetailFrontInput, 'seed' | 'neutral'>>): TemplateLook {
   const t = TEMPLATE_LOOKS[input.template];
-  if (!input.chain) return t;
-  return { ...t, fascia: input.chain.fascia, letters: input.chain.letters, cap: undefined, word: undefined, face: undefined, ...(input.chain.goods && t.goods ? { goods: input.chain.goods } : {}) };
+  if (input.chain) {
+    return { ...t, fascia: input.chain.fascia, letters: input.chain.letters, cap: undefined, word: undefined, face: undefined, ...(input.chain.goods && t.goods ? { goods: input.chain.goods } : {}) };
+  }
+  // P1 #10 (lane storefronts-boutique-20261219): vary Bestseller bookshops' palette per shop (stable by id) across
+  // realistic Dutch bookshop colours; gated on frontToneOn() so the legacy template golden stays byte-identical off.
+  if (input.template === 'bestseller' && !input.neutral && input.seed && frontToneOn()) {
+    const p = bestsellerPaletteFor(input.seed);
+    return { ...t, fascia: p.fascia, letters: p.letters, frame: p.frame, ...(p.awning ? { awning: p.awning } : {}) };
+  }
+  return t;
 }
 function frontLook(input: RetailFrontInput): TemplateLook {
   const look0 = chainLook(input);
