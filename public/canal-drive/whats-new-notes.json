@@ -13,7 +13,7 @@
       "title": "No dark line across shop signs on corners",
       "text": "The fascia over café Hendrix on the De Clercqstraat corner had a thin dark line running diagonally across it. Panels that were cut into thin pieces no longer fade those pieces out as if they were tiny details.",
       "where": [4.86859, 52.37075],
-      "images": [{"src": "whats-new/2026-12-19/hendrix-line-before.jpg", "alt": "Caf\u00e9 Hendrix corner with a dark diagonal line across the fascia", "caption": "Before"}, {"src": "whats-new/2026-12-19/hendrix-line-after.jpg", "alt": "Caf\u00e9 Hendrix corner, plain brown fascia", "caption": "After"}]
+      "images": [{"src": "whats-new/2026-12-19/hendrix-line-before.jpg", "guard": {"kind": "single", "reason": "the fix removes a one-pixel diagonal line on the fascia; a pair diff of a line that thin stays under the 3 % bar"}, "alt": "Caf\u00e9 Hendrix corner with a dark diagonal line across the fascia", "caption": "Before"}, {"src": "whats-new/2026-12-19/hendrix-line-after.jpg", "guard": {"kind": "single", "reason": "after of the hendrix-line pair; see the before entry"}, "alt": "Caf\u00e9 Hendrix corner, plain brown fascia", "caption": "After"}]
     },
     {
       "date": "2026-12-19",
