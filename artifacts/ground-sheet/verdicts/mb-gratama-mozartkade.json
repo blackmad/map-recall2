@@ -1,0 +1,18 @@
+{
+ "pair": "mb-gratama-mozartkade",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/bases/sheet",
+ "n": 3,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "same building, plinth, doors and grass strip in both; only the light differs",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "242a2a9fedee5a3246a64ac54d51c09bfb1f1e65",
+   "after": "49a79a375da9b85d93cf2c4a66849afc62716e67"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/bases/answer.txt"
+}

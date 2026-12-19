@@ -1,0 +1,18 @@
+{
+ "pair": "mb-kinkerstraat-2-30",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/bases/sheet",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "shopfronts and corner door stand full height in 2 with the tables and plants visible; in 1 their lower part is cut off by the pavement",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "46adf340287d751985b6fa3924c88aab13036874",
+   "after": "c4f0f2be7ab84c4078cea1d242db938201d18d9c"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/bases/answer.txt"
+}

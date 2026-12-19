@@ -32,5 +32,5 @@ export function retailBayAnchor(id: string): LngLat | undefined {
  *  an anchor base (the engine's ground hook then takes that base); else the pand's own feature, as before. */
 export function retailBayGroundFeature<F extends { properties?: unknown }>(f: F, id: string): F {
   const anchor = retailBayAnchor(id);
-  return anchor ? { ...f, properties: { ...(f.properties as object | undefined), retailBayAnchor: anchor } } : f;
+  return anchor ? { ...f, properties: { ...(f.properties as object | undefined), retailBayAnchor: anchor, retailBayModel: openBaysOf(id)[0]?.model } } : f;
 }

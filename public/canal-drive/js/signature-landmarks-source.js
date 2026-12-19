@@ -1233,8 +1233,10 @@ export class SignatureLandmarks {
    * prototype's rule). `fn(anchor, halfM)` → metres, undefined while that
    * relief is not resident; models wait at street level until it is.
    */
-  setGroundBase(fn) {
+  setGroundBase(fn, slope) {
     this._groundBase = fn || null;
+    // `slope(id)` → [up per metre east, up per metre north] or null: a row of houses on a climbing street (modelBases.ts).
+    this._groundSlope = slope || null;
     this.refreshGroundBases();
   }
 
@@ -1266,10 +1268,15 @@ export class SignatureLandmarks {
     if (!entry.holder || !entry.units) return false;
     // Street chunks: each pand on its own relief (own-ground bundle helpers, src/canalRecall/ownGround/chunkBases.ts).
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) return this._applyChunkPandBases(entry);
-    const base = this._groundBase ? this._groundBase(entry.placement.anchor, 3) : 0;
+    const base = this._groundBase ? this._groundBase(entry.placement.anchor, 3, entry.spec.id) : 0;
     if (base === undefined || base === entry.groundBase) return false;
     entry.groundBase = base;
-    entry.holder.matrix.makeTranslation(0, 0, base * entry.units).multiply(entry.transform);
+    const slope = this._groundBase && this._groundSlope ? this._groundSlope(entry.spec.id) : null;
+    if (slope) {
+      // A shear about the anchor: walls stay upright, floors follow the street. The frame's y runs south.
+      const [gx, gy] = slope, ax = entry.transform.elements[12], ay = entry.transform.elements[13];
+      entry.holder.matrix.set(1, 0, 0, 0, 0, 1, 0, 0, gx, -gy, 1, base * entry.units - gx * ax + gy * ay, 0, 0, 0, 1).multiply(entry.transform);
+    } else entry.holder.matrix.makeTranslation(0, 0, base * entry.units).multiply(entry.transform);
     entry.holder.matrixWorldNeedsUpdate = true;
     if (entry.batched) entry.batched.forEach((mesh, i) => this._batch.setMatrix(entry.batchIds[i], this._batchMatrix(entry, mesh)));
     if (this._apertureBatch?.has(entry.spec.id) && entry.group && entry.imported) {

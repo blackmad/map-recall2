@@ -56,6 +56,7 @@ import { GROUND_LAYERS, PARK_RANK, type BuiltCell, type CellDetail, type GroundL
 import { gpuMeshBytes, isCompact, type GpuMesh } from './compactMesh.js';
 import { groundParticipant, GROUND_ORDER, ndcOf } from './sharedFrameGround.js';
 import { footprintBase, frontBase, FRONT_OUT_M } from './placement.js';
+import { modelBaseOf, modelRise } from './modelBases.js';
 import { bridgeHouseSeat, bridgeHousesOn, pierMesh, ringArea, BRIDGE_HOUSE_MAX_AREA_M2, BRIDGE_HOUSE_BESIDE_M, type BridgeHouseSeat } from './bridgeHouses.js';
 import { cutMesh, disposeTiles, setTileReach } from '../rendererShared/tiledGeometry.js';
 import { cellTileGrid, type CellTile } from './cellTiles.js';
@@ -1878,6 +1879,16 @@ export class OwnGround {
     for (const dx of [-halfM, 0, halfM]) for (const dy of [-halfM, 0, halfM]) z = Math.min(z, this.store.surface.ground(x + dx, y + dy));
     return z;
   }
+
+  /** A hand-built model's base at its anchor: pointBase with its correction (modelBases.ts); `at`: the height of its floor there (a shop front inside it). */
+  modelBase(id: string | undefined, anchor: LngLat, halfM: number, at?: LngLat): number | undefined {
+    const base = this.pointBase(anchor, halfM), m = base === undefined ? undefined : modelBaseOf(id);
+    if (base === undefined || !m) return base;
+    const [ax, ay] = toLocal(anchor[0], anchor[1]), [x, y] = at ? toLocal(at[0], at[1]) : [ax, ay];
+    return base + modelRise(m, x - ax, y - ay);
+  }
+  /** The slope such a model stands at: metres up per metre east and north. */
+  modelSlope(id: string): readonly [number, number] | null { const m = modelBaseOf(id); return m && (m.gx || m.gy) ? [m.gx, m.gy] : null; }
 
   /**
    * A street-furniture base: the riding surface (a measured deck's top, a tunnel cut's floor), never below the relief.
