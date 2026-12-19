@@ -27,6 +27,21 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 - After the arches change: `node --import tsx scripts/own-ground/build-arch-units.ts --check`.
 - A pale blue sliver (a hole in the pavement) beside the cycle path at about 4.8887,52.3830: there before and after this change.
 
+## Prinseneiland warehouses and Montessorischool de Eilanden (P2, parked 2026-12-19 for budget)
+
+David asked (2026-12-19, feedback 5ffc029b of 2026-12-17) for the Prinseneiland
+converted warehouses: today they draw as generic flat brick blocks with plain
+windows. Not started; ground work has the week's budget.
+
+- Survey the island's pakhuizen (monuments in `docs/reports/monument-join-20261123.json`,
+  e.g. Prinseneiland 11, 23) and pick the famous ones by ride visibility.
+- Most are one series: spout gable or straight cornice, hoist beam, centred
+  loading-door bay with shutters, small side windows. Build it as a warehouse
+  house type/row (house-line, `docs/house-line.md`), not one landmark each.
+- Montessorischool de Eilanden, Grote Bickersstraat 102 (red-brick block by the
+  Westerdok bridge): not in any landmark list or backlog. Add it to
+  `landmark-backlog.json` and model it in the same lane.
+
 ## Under rail bridges: what still crosses the rider (2026-12-19)
 
 - `npm run check:under-rail`: 52 of 124 streets still have something drawn in the rider's way: 17 piers on the line, 12 low
