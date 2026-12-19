@@ -230,6 +230,8 @@ export interface RailBuildInput {
   inCell: (x: number, y: number) => boolean;
   /** The riding surface (land grid, decks). */
   height: HeightFn;
+  /** The land the tracks stand on where it differs from `height`: a street's floor under a rail bridge lowers the land, not the bed (underRail.ts). */
+  bedLand?: HeightFn;
   /** Is this point a bridge way's end (a deck meets the track there)? A flat end there keeps the bed's lift. */
   bridgeEnd?: (p: Vec2) => boolean;
   /** Does this piece of track cross a street at grade (a level crossing): flat bed, rails only, at both its ends. `za`, `zb`: the bed's floor (the profile's level) at its ends, so a street far under it is not a crossing (UNDER_STREET_M). */
@@ -330,7 +332,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
     const total = along[n - 1];
     // Ground under the centreline; the bed's level from the profile (a bridge without one rides the straight line
     // between its ends' heights, never under the surface it crosses).
-    const ground = pts.map(p => input.height(p[0], p[1]));
+    const bedLand = input.bedLand ?? input.height, ground = pts.map(p => bedLand(p[0], p[1]));
     const bridge = way.bridge && !level?.plain;
     // A station on a deck: the bridge way's, or one inside a deck span over a street (railSpans.ts).
     const onSpan = spans?.length ? along.map(s => inSpan(spans, s)) : null;
@@ -398,8 +400,8 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       let deficit = 0;
       for (let j = 0; j <= k; j++) {
         const f = j / k, x = ax + (bx - ax) * f, y = ay + (by - ay) * f, chord = zb(i) * (1 - f) + zb(i + 1) * f;
-        const land = (o: number) => { const px = x + nx * o, py = y + ny * o; return o && input.onPlatform?.(px, py) ? -Infinity : input.height(px, py); };
-        for (const o of [-S.topHalf, 0, S.topHalf]) deficit = Math.max(deficit, land(o) - chord);
+        const landBy = (h: HeightFn) => (o: number) => { const px = x + nx * o, py = y + ny * o; return o && input.onPlatform?.(px, py) ? -Infinity : h(px, py); }, land = landBy(input.height), under = landBy(bedLand);
+        for (const o of [-S.topHalf, 0, S.topHalf]) deficit = Math.max(deficit, under(o) - chord);
         toeL[i] = Math.max(toeL[i], land(S.toeHalf));
         toeR[i] = Math.max(toeR[i], land(-S.toeHalf));
       }
@@ -416,7 +418,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
     const deckEnd = (i: number) => !way.bridge && (i === 0 || i === n - 1) && !!input.bridgeEnd?.(pts[i]);
     const top = (i: number) => base(i) + (flat[i] && !deckEnd(i) ? S.flatLift : S.topLift - (way.service ? S.serviceDrop : 0));
     // On a slab: a bridge, or a track lifted clear of the land across its bed (an approach over the fill's dip).
-    const across = (i: number) => { const [nx, ny, k] = normals[i]; return Math.max(ground[i], input.height(pts[i][0] + nx * S.topHalf * k, pts[i][1] + ny * S.topHalf * k), input.height(pts[i][0] - nx * S.topHalf * k, pts[i][1] - ny * S.topHalf * k)); };
+    const across = (i: number) => { const [nx, ny, k] = normals[i]; return Math.max(input.height(pts[i][0], pts[i][1]), input.height(pts[i][0] + nx * S.topHalf * k, pts[i][1] + ny * S.topHalf * k), input.height(pts[i][0] - nx * S.topHalf * k, pts[i][1] - ny * S.topHalf * k)); };
     const slabbed = (i: number) => decked(i) || (zb(i) - across(i) > RAISED_M);
     const at = (i: number, off: number): Vec2 => { const [nx, ny, k] = normals[i]; return [pts[i][0] + nx * off * k, pts[i][1] + ny * off * k]; };
     // Yard beds: the top runs on to the midpoint where a neighbouring track lies within RAIL_MERGE.maxM (not at a level crossing).

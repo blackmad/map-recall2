@@ -30,6 +30,8 @@ import type { Vec2 } from '../../src/canalRecall/ownGround/surface.ts';
 import { hitsAt, triIndex, type TriIndex } from './probe-rails-class.ts';
 import { readExtract } from './probe-rails.ts';
 
+/** How far a listed join's step may pass the one it was listed with, metres. */
+const WORSE_STEP_M = 0.1;
 export const ALLOW_FILE = 'scripts/own-ground/rail-joins-allow.json';
 
 /**
@@ -50,6 +52,7 @@ export const RAIL_JOIN_PINS: readonly RailJoinPin[] = [
   // 0.1-0.9. railBridge.ts eastTaperM drops the floor at the rail grade toward the box's east edge.
   { id: 'de-bogen-east-end', note: 'Haarlemmer Houttuinen (De Bogen) rail viaduct\'s east end onto the embankment toward Centraal, seven tracks at 4.8906-4.8910, 52.3822-52.3825', at: [4.8908, 52.38237], radiusM: 25, liveBefore: 7, maxAfter: 0 },
   { id: 'a10-ijburglaan-tram-deck-end', note: 'A10 Oost / IJburglaan over the IJburg tram: OSM 866749025 deck end in the void, 0.65-1.12 m over the ballast', at: [4.97226, 52.3673], radiusM: 20, liveBefore: 3, maxAfter: 0 },
+  { id: 'amstel-metro-beside-floors', note: 'The metro by Amstel station beside the levelled streets under it: the floors lowered the tracks too, steps of 0.27-0.51 m (PR 449); the slope of 0.112 at 4.91699,52.34779 is older and listed', at: [4.91679, 52.34776], radiusM: 12, liveBefore: 4, maxAfter: 1 },
 ];
 
 const BED = new Set<GroundLayer>(['ballast']);
@@ -191,9 +194,13 @@ async function main(): Promise<void> {
     // A shard sees only its cells: an allowed id it did not visit is not "fixed".
     const fixedHere = shard ? [] : fixed;
     console.log(`allow-list ${allow.length}: ${fresh.length} new failures, ${fixedHere.length} allowed ids now pass (remove them)`);
-    for (const f of fresh.slice(0, 40)) console.log(`  NEW ${f.id} ${f.detail?.lngLat} ${f.reasons.join('; ')}`);
-    for (const id of fixedHere.slice(0, 40)) console.log(`  PASSES (remove from allow-list) ${id}`);
-    if (fresh.length || fixedHere.length) failed = true;
+    for (const f of fresh) console.log(`  NEW ${f.id} ${f.detail?.lngLat} ${f.reasons.join('; ')}`);
+    for (const id of fixedHere) console.log(`  PASSES (remove from allow-list) ${id}`);
+    // A listed join may not get worse than the step it was listed with: PR 449 took one from 0.18 to 3.43 m unseen.
+    const listed = new Map(allow.map(x => [x.id, x.reason])), stepOf = (s: string) => Number(/step ([\d.]+) m/.exec(s)?.[1] ?? 0);
+    const worse = r.failures.filter(f => f.cls === 'join' && listed.has(f.id) && stepOf(f.reasons.join('; ')) > stepOf(listed.get(f.id)!) + WORSE_STEP_M);
+    for (const f of worse) console.log(`  WORSE ${f.id} ${f.detail?.lngLat} ${f.reasons.join('; ')} (listed: ${listed.get(f.id)})`);
+    if (fresh.length || fixedHere.length || worse.length) failed = true;
   }
   if (failed && !print) process.exit(1);
 }
