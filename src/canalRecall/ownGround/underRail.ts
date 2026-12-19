@@ -24,6 +24,48 @@ const BUCKET = 64, key = (i: number, j: number) => (i + 4096) * 8192 + (j + 4096
 
 /** With the crossing register's decks drawn (groundStore floorCapsOn), a record sets the street's level under its own deck: a floor this near its zone stands down, metres. */
 export const RECORD_NEAR_M = 10;
+/** Records whose own deck edges or street get worse with a floor beside them (check:viaducts), so the floors near them stand down. */
+export const FLOORS_OFF: ReadonlySet<string> = new Set([
+  'auto-footway-bridge-viaduct-layer-1-3522-4534',
+  'auto-nieuwe-haagseweg-5326-3466',
+  'auto-rail-1116-2460',
+  'auto-rail-1258-1837',
+  'auto-rail-1466-658',
+  'auto-rail-2069-1037',
+  'auto-rail-2079-1063',
+  'auto-rail-2088-977',
+  'auto-rail-2133-978',
+  'auto-rail-2158-978',
+  'auto-rail-2177-979',
+  'auto-rail-2197-222',
+  'auto-rail-2236-260',
+  'auto-rail-2248-53',
+  'auto-rail-2293-4860',
+  'auto-rail-289-823',
+  'auto-rail-308-855',
+  'auto-rail-3094-4786',
+  'auto-rail-3096-4800',
+  'auto-rail-3344-2095',
+  'auto-rail-3730-4441',
+  'auto-rail-3736-4451',
+  'auto-rail-4467-2680',
+  'auto-rail-5326-3477',
+  'auto-rail-5912-3534',
+  'auto-rail-service-4289-2368',
+  'auto-subway-1136-2455',
+  'auto-subway-1294-2906',
+  'auto-subway-2090-4508',
+  'auto-subway-2311-4850',
+  'auto-subway-3519-4528',
+  'auto-subway-3533-4554',
+  'auto-tram-5331-1356',
+  'delflandlaan-under-cornelis-lelylaan',
+  'europaboulevard-ring-decks',
+  'jan-van-galenstraat-ring-rail',
+  'kabelweg-ring-rail',
+  'piet-kranenbergpad-ring-decks',
+  'solitudolaan-rail',
+]);
 /** The floors no record owns (`zones`: the drawn records' zones, scene metres). One in the zone of a record left as the default draws it (`asDefault`, levelsOff) stays. */
 export function floorsOffRecords(zones: readonly (readonly Vec2[])[], floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[], asDefault: readonly (readonly Vec2[])[] = []): UnderRailFloor[] {
   const near = (zone: readonly Vec2[], [x, y]: Vec2): boolean => {

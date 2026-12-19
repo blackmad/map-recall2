@@ -233,6 +233,14 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
     and BANKS_KEPT (a5806a8e, auto-ringweg-zuid-133-4020).
   - `check:ground-spots --levels` fails at Overschiestraat (shards, no slot at the underpass) and Sportparklaan
     (shards), as it did with levels before this lane.
+  - Three pins got worse with levels on this night and the cause is open: a10-west-jan-van-galenstraat 6,607 -> 7,967 m2,
+    sloterdijk-radarweg-rails 5,592 -> 8,449, oudezijds-voorburgwal-pavement 277 -> 309. Switching off the land kept under
+    decks, the under-rail floors or the paving rule, one at a time, does not bring them back.
+  - `levels-envelope.ts --opts '{"levels":true}' --check` is over its ratchet: 7,501 m2 against 6,628, 43 records (mostly the
+    `levelsOff` ones, which the default draws with solid ground there).
+  - Streets under rail bridges with levels on: the floors stand down at 39 records (FLOORS_OFF in underRail.ts), whose own
+    street level then does not clear the rider. `npm run check:under-rail -- --levels`: 77 of 124 blocked, against 49 without levels. Fix before levels become the default: the records' street
+    levels under the deck have to meet the floor (solitudolaan-rail: the cycle path climbs into the embankment).
   - Class k (shallow paved slopes) is barely touched, and paving moved off a bank leaves steep land under it.
   - 34 untagged crossings stay unexplained (29 with approaches 1-2.5 m apart); no rule settles them without guessing.
   - Raised ways with no span: the Ringweg-West fly-over is fixed and pinned; the others are only classified

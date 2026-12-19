@@ -11,7 +11,7 @@ import type { UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.t
 const before = process.argv.includes('--before'), HALF = 0.6, LOW = 0.4, HIGH = 2.5;
 const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 const floors = JSON.parse(readFileSync('src/canalRecall/ownGround/underRailFloors.json', 'utf8')) as UnderRailFloor[];
-const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(before ? { underRail: false } : {}) });
+const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(before ? { underRail: false } : {}), ...(process.argv.includes('--levels') ? { levels: true } : {}) });
 await store.init();
 const cells = new Map<string, { f: UnderRailFloor; pts: [number, number][] }[]>();
 for (const f of floors) { const pts = f.pts.map(p => toLocal(p[0], p[1]) as [number, number]); for (const k of new Set(pts.map(p => store.cellAt(p[0], p[1])))) (cells.get(k) ?? cells.set(k, []).get(k)!).push({ f, pts }); }
