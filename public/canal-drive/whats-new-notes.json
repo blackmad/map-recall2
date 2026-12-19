@@ -2,6 +2,74 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-20",
+      "title": "Straight walls beside the underpasses",
+      "text": "The wall beside the Bijlmerdreef's cycle path zigzagged along its top. It and others like it now run straight, up to the bridge. The Oostertoegang had heaps of paving between its columns; it now has a wall beside the cycle path, as in the street photo.",
+      "where": [
+        4.948727,
+        52.311071
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20/wall-bijlmerdreef-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-20/wall-bijlmerdreef-after.png",
+            "target": [
+              0.15,
+              0.05,
+              0.33,
+              0.4
+            ]
+          },
+          "alt": "The Bijlmerdreef's cycle path under the railway: the wall on the left has a jagged top, well below the bridge",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20/wall-bijlmerdreef-after.png",
+          "alt": "The same wall with a straight top that meets the bridge",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-20/wall-oostertoegang-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-20/wall-oostertoegang-after.png",
+            "target": [
+              0.55,
+              0.2,
+              0.45,
+              0.35
+            ]
+          },
+          "alt": "The Oostertoegang under the railway: sloping heaps of paving between the columns on the right",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20/wall-oostertoegang-after.png",
+          "alt": "The same street with one wall beside the cycle path",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-20/wall-w37746966-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-20/wall-w37746966-after.png",
+            "target": [
+              0.5,
+              0,
+              0.5,
+              0.75
+            ]
+          },
+          "alt": "A cycle path under the tracks: a low, peaked wall with shards of paving at its foot",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20/wall-w37746966-after.png",
+          "alt": "The same path with a straight wall up to the bridge and clean paving",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "title": "No more sky through the railway viaducts at Muiderpoort",
       "text": "The railway viaducts at Muiderpoort stopped short of their real edge, so you could see sky through them. They now run the full width, and the mound that blocked the Oosterspoorplein below is gone. The same fix closes a gap east of Centraal Station and most of one at the Westerdokskade.",

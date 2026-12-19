@@ -1,0 +1,18 @@
+{
+ "pair": "uw-w1413821200",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/wallblind/sheet4",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the right wall reaches the deck in 2 as in the photo; in 1 it is cut low with a spike, open sky and a paved bank above it",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "b45a969a093558693737a07c73146194d82dd5c6",
+   "after": "6e9a580c694dbd3a75d49ebfe39acc7d842b3c1c"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/wallblind/answer4.txt"
+}

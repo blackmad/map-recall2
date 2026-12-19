@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Walls beside the streets under rail bridges have straight tops (2026-12-20)
+
+- David on the Bijlmerdreef: "what's with the zig-zagging of this wall?" The planner gave each wall the height of the bank behind it,
+  point by point. Under a deck that bank is AHN's guess, up and down by 2 m from one point to the next.
+- `stage-under-rail-walls.ts` runs after the planner. A street's walls share one top, the deck's underside over them, and step down
+  where they leave the deck. The street's level runs on 2 m behind a wall, so the bank's paving no longer comes through its foot.
+  Kept as planned: the Westerdokskade (its bank climbs) and w700438205 (its photo shows a low sloping bank).
+- The Oostertoegang had sloping heaps of paving between the columns; its photo shows a wall. It has one now, 4.9 m from the cycle
+  path's middle, where the surveyed pavement ends.
+- A raised track's side ran down to the street where track meets bridge, and slanted across the wall's face. In front of a wall it
+  now ends at the deck's depth (`beforeWalls`, underRail.ts).
+
 ## Railway decks run to their real edge (2026-12-19)
 
 - Muiderpoort: the closed deck between the tracks' slabs and the surveyed outline ended in a sawtooth with sky between its teeth.

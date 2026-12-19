@@ -1,0 +1,18 @@
+{
+ "pair": "uw-bijlmerdreef",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/wallblind/sheet4",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the left wall's top is jagged and dips away from the deck in 1; in 2 it runs up to the deck in a nearly straight line like the photo",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "27ef374437ae71eb3e62e9a1d4aa731e8d001daf",
+   "after": "fd7ae1cd1e7f59162b404ed4550a85c3c452cc5a"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/wallblind/answer4.txt"
+}

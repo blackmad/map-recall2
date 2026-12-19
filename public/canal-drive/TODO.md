@@ -128,6 +128,13 @@ windows. Not started; ground work has the week's budget.
   Westerdok bridge): not in any landmark list or backlog. Add it to
   `landmark-backlog.json` and model it in the same lane.
 
+## Walls beside the streets under rail bridges: what is left (2026-12-20)
+
+- Where a wall leaves the deck it steps down to a free-standing peak or fin, with the paved bank behind it (w35582942, w37746966, the
+  Oostertoegang's near end). Small paving slivers at the foot of w1413821200's left wall (4.93382,52.32604).
+- The Oostertoegang's left kerb has a corner where the real one curves: the drawn edge is the survey's polygon, checked 2026-12-19.
+- After any run of `stage-under-rail.ts`, run `stage-under-rail-walls.ts`: the planner writes the jagged tops again.
+
 ## Under rail bridges: what still crosses the rider (2026-12-19)
 
 - `npm run check:under-rail -- --where`: 35 of 125 streets still have something in the rider's way (15 wrong meshes, 9 piers, 11 low decks):

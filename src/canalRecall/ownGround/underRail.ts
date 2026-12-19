@@ -123,6 +123,25 @@ export function fillOnFloor(f: { pts: readonly Vec2[]; z: readonly number[]; dep
   return f.pts.some(([x, y], i) => drop(x, y) > HUMP_MIN_M && f.z[i] - relief(x, y) > f.depth + HUMP_MIN_M);
 }
 
+/** Whether a point lies between a street and a wall drawn beside it (underRailWalls). */
+export function beforeWalls(floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): (x: number, y: number) => boolean {
+  const near = (line: readonly Vec2[], x: number, y: number) => {
+    let d = Infinity, p: Vec2 = line[0], end = true;
+    for (let i = 0; i + 1 < line.length; i++) {
+      const [ax, ay] = line[i], bx = line[i + 1][0] - ax, by = line[i + 1][1] - ay, t0 = ((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by || 1e-9), t = Math.max(0, Math.min(1, t0)), q: Vec2 = [ax + bx * t, ay + by * t], e = Math.hypot(q[0] - x, q[1] - y);
+      if (e < d) { d = e; p = q; end = (i === 0 && t0 < 0) || (i === line.length - 2 && t0 > 1); }
+    }
+    return { d, p, end };
+  };
+  const walls = floors.flatMap(f => (f.pano ? f.walls ?? [] : []).map(w => ({ street: f.pts.map(q => toLocal(q[0], q[1]) as Vec2), wall: w.pts.map(q => toLocal(q[0], q[1]) as Vec2) })));
+  return (x, y) => walls.some(({ street, wall }) => {
+    if (Math.hypot(wall[0][0] - x, wall[0][1] - y) > 150) return false;
+    const w = near(wall, x, y); if (w.end) return false;
+    const wide = near(street, w.p[0], w.p[1]).d;
+    return w.d <= wide && near(street, x, y).d < wide;
+  });
+}
+
 /** Concrete, as the panoramas show the Westerdokskade's bank (TMX7316010203-002924_pano_0001_000041: grey panels from the road deck's abutment on; b_20241211_1256_Track14_Sphere_00119: painted over). It was brick red until 2026-12-19. */
 const CONCRETE: [number, number, number] = [0.56, 0.55, 0.52], COPING: [number, number, number] = [0.64, 0.62, 0.58];
 /** The walls under the decks whose stretches this cell owns (both faces, with a concrete top course). */

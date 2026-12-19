@@ -237,6 +237,8 @@ export interface RailBuildInput {
   height: HeightFn;
   /** The land the tracks stand on where it differs from `height`: a street's floor under a rail bridge lowers the land, not the bed (underRail.ts). */
   bedLand?: HeightFn;
+  /** On the street's side of a drawn wall under a rail bridge (underRail.ts beforeWalls). A raised track's side ends at its deck's depth there, as the bridge beside it does; down to the street it slanted across the Bijlmerdreef's wall. */
+  beforeWall?: (x: number, y: number) => boolean;
   /** Is this point a bridge way's end (a deck meets the track there)? A flat end there keeps the bed's lift. */
   bridgeEnd?: (p: Vec2) => boolean;
   /** Does this piece of track cross a street at grade (a level crossing): flat bed, rails only, at both its ends. `za`, `zb`: the bed's floor (the profile's level) at its ends, so a street far under it is not a crossing (UNDER_STREET_M). */
@@ -438,7 +440,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
     };
     // Per station: the bed's five vertices (toe, top edge, top edge, toe) and the rails.
     const bedReach: [number | null, number | null][] = [];
-    const bedIdx: number[][] = [], railIdx: number[][] = [], slabIdx: number[][] = [];
+    const bedIdx: number[][] = [], railIdx: number[][] = [], slabIdx: number[][] = [], onStreetSide = new Set<number>();
     for (let i = 0; i < n; i++) {
       if (!needed(i)) { bedReach.push([null, null]); bedIdx.push([]); railIdx.push([]); slabIdx.push([]); continue; }
       const t = top(i), vv = along[i], onSlab = slabbed(i);
@@ -478,7 +480,8 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
         // A yard of bridge tracks shares one deck: the slab runs on under the bed's yard run (no water between tracks).
         // A bridge's slab is slabDepth deep; a raised track's reaches down into the ground beside it.
         const sl = at(i, lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap), sr = at(i, -(rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap)), st = t - S.topLift;
-        const sb = decked(i) ? st - S.slabDepth : Math.min(st - S.slabDepth, input.height(sl[0], sl[1]), input.height(sr[0], sr[1])) - 0.2;
+        const open = [sl, sr].filter(p => !input.beforeWall?.(p[0], p[1])), sb = decked(i) ? st - S.slabDepth : Math.min(st - S.slabDepth, ...open.map(p => input.height(p[0], p[1]))) - 0.2;
+        if (open.length < 2) onStreetSide.add(i);
         slabIdx.push([
           v(slab, sl[0], sl[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sl[0], sl[1], sb, 0, vv, RAIL_COLOURS.foot),
           v(slab, sr[0], sr[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sr[0], sr[1], sb, 0, vv, RAIL_COLOURS.foot),
@@ -552,7 +555,14 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
         quad(track, ra[o], rb[o], rb[o + 1], ra[o + 1]);
         quad(track, ra[o + 1], rb[o + 1], rb[o + 2], ra[o + 2]);
       }
-      const sa = slabIdx[i], sb = slabIdx[i + 1];
+      // The piece that crosses a wall under the bridge keeps the deck's depth to its far end: sloping down to the bank behind
+      // the wall, it came out through the wall's top.
+      const level = (k: number, s: number[]) => {
+        if (!s.length || decked(k) || onStreetSide.has(k)) return s;
+        const P = slab.positions, z = P[s[0] * 3 + 2] - S.slabDepth - 0.2, low = (q: number, c: [number, number, number]) => v(slab, P[q * 3], P[q * 3 + 1], z, 0, along[k], c), c = k % 2 ? RAIL_COLOURS.rib : RAIL_COLOURS.soffit;
+        return [s[0], low(s[1], RAIL_COLOURS.foot), s[2], low(s[3], RAIL_COLOURS.foot), low(s[4], c), low(s[5], c), ...s.slice(6)];
+      };
+      const crosses = onStreetSide.has(i) !== onStreetSide.has(i + 1), sa = crosses ? level(i, slabIdx[i]) : slabIdx[i], sb = crosses ? level(i + 1, slabIdx[i + 1]) : slabIdx[i + 1];
       if (sa.length && sb.length) {
         quad(slab, sa[0], sa[1], sb[1], sb[0]); // left side (faces +normal)
         quad(slab, sa[3], sa[2], sb[2], sb[3]); // right side
