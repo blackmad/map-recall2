@@ -1,0 +1,18 @@
+{
+ "pair": "cv-ringweg-oost",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/sheet",
+ "n": 5,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "panel 1 is blocked by a huge asphalt wall; panel 2 has the deck overhead and open road, but spikes and leaning slabs at the far end",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "ef3f8eda46413e5b05938c4fd14eaeac3250d5c6",
+   "after": "2c01dcd9b1904af6888218ec1388f8415986c96a"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/answer3.txt"
+}

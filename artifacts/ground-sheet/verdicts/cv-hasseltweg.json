@@ -1,0 +1,18 @@
+{
+ "pair": "cv-hasseltweg",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/sheet",
+ "n": 6,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "both have a torn step across the junction; panel 1's is mostly sloped, panel 2 has vertical ribbed walls and a small hole by the kerb",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "76ab8f0f5037ad65658e906d770422f31280c991",
+   "after": "5b01a7506e11e7a42d00068923e912f0323af218"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/answer3.txt"
+}

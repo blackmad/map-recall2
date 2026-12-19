@@ -1,0 +1,18 @@
+{
+ "pair": "cv-bijlmerdreef",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/sheet",
+ "n": 9,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1 has a straight red path, left wall and columns like the photo; panel 2 has paving and a wall block across the path, plus a hole",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "f2adcd1da0571c460c0eafc80441f3d5d2d55f9a",
+   "after": "fe8e075e6c6f8520611df52781573a4455f20aa6"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/answer3.txt"
+}
