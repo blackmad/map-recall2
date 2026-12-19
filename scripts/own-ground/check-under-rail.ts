@@ -15,7 +15,7 @@ const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...
 await store.init();
 const cells = new Map<string, { f: UnderRailFloor; pts: [number, number][] }[]>();
 for (const f of floors) { const pts = f.pts.map(p => toLocal(p[0], p[1]) as [number, number]); for (const k of new Set(pts.map(p => store.cellAt(p[0], p[1])))) (cells.get(k) ?? cells.set(k, []).get(k)!).push({ f, pts }); }
-const blocked = new Map<string, Map<string, number>>();
+const blocked = new Map<string, Map<string, number>>(), walls = new Map<string, Set<number>>(); // walls: the half metres along a street with structure under 1.2 m up
 for (const [k, list] of cells) {
   const c = buildCell(await store.cellInput(k, 0));
   for (const [layer, m] of Object.entries(c.layers)) {
@@ -23,6 +23,7 @@ for (const [k, list] of cells) {
     const P = m.positions, I = m.indices;
     for (const { f, pts } of list) for (let i = 0; i + 1 < pts.length; i++) {
       const [ax, ay] = pts[i], L = Math.hypot(pts[i + 1][0] - ax, pts[i + 1][1] - ay), ux = (pts[i + 1][0] - ax) / L, uy = (pts[i + 1][1] - ay) / L;
+      const s0 = pts.slice(0, i).reduce((sum, p, n) => sum + Math.hypot(pts[n + 1][0] - p[0], pts[n + 1][1] - p[1]), 0);
       const z0 = f.nap[i] - store.surface.datumNAP, z1 = f.nap[i + 1] - store.surface.datumNAP;
       for (let t = 0; t < I.length; t += 3) {
         // The triangle clipped to the rider's box: (along, across, height over the street's own line).
@@ -36,6 +37,7 @@ for (const [k, list] of cells) {
         }
         if (poly.length < 3) continue;
         const b = blocked.get(f.id) ?? blocked.set(f.id, new Map()).get(f.id)!;
+        if (layer === 'deckBody') { const low = poly.filter(q => q[2] < 1.2).map(q => q[0]); if (low.length) { const w = walls.get(f.id) ?? walls.set(f.id, new Set()).get(f.id)!; for (let n = Math.floor((s0 + Math.min(...low)) * 2); n <= Math.floor((s0 + Math.max(...low)) * 2); n++) w.add(n); } }
         b.set(layer, Math.min(b.get(layer) ?? 99, ...poly.map(q => q[2])));
       }
     }
@@ -44,4 +46,17 @@ for (const [k, list] of cells) {
 console.log(`${before ? 'before' : 'now'}: ${floors.length} streets, ${blocked.size} with something drawn across the rider`);
 const by = new Map<string, number>(); for (const b of blocked.values()) for (const l of b.keys()) by.set(l, (by.get(l) ?? 0) + 1);
 console.log(`by layer ${JSON.stringify(Object.fromEntries(by))}`);
-if (!before) for (const [id, b] of blocked) console.log(`  ${id}: ${[...b].map(([l, z]) => `${l} from ${z.toFixed(1)} m`).join(', ')}`);
+// What it is: ground or paving across the rider is a wrong mesh, as is structure low down for over 3 m of the way on end (a wall);
+// a shorter piece is a pier on the line; structure only from 1.2 m up is a low deck.
+const kindOf = (id: string, b: Map<string, number>): string => {
+  if ([...b.keys()].some(l => l !== 'deckBody')) return 'wrong mesh';
+  const w = [...(walls.get(id) ?? [])].sort((p, q) => p - q); let run = 0, longest = 0;
+  w.forEach((n, i) => { run = i && n - w[i - 1] === 1 ? run + 1 : 1; longest = Math.max(longest, run); });
+  return !longest ? 'low deck' : longest > 6 ? 'wrong mesh' : 'pier';
+};
+if (!before) {
+  const kinds = new Map<string, string[]>();
+  for (const [id, b] of blocked) { const k = kindOf(id, b); (kinds.get(k) ?? kinds.set(k, []).get(k)!).push(`  ${k} ${id}: ${[...b].map(([l, z]) => `${l} from ${z.toFixed(1)} m`).join(', ')}`); }
+  console.log([...kinds].map(([k, l]) => `${k} ${l.length}`).join(', '));
+  for (const l of kinds.values()) console.log(l.join('\n'));
+}

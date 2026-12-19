@@ -18,9 +18,12 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## Under rail bridges: what still crosses the rider (2026-12-19)
 
-- `npm run check:under-rail`: 49 of 124 streets still have something drawn in the rider's way, mostly piers on the line and low decks.
+- `npm run check:under-rail`: 50 of 124 streets still have something drawn in the rider's way: 17 piers on the line, 13 low
+  decks (structure from 1.2 m up) and 20 wrong meshes, to be fixed. Lng,lat (way: layers):
+  4.8907,52.3825 (way 738234410, only where its floor runs on 12 m past the deck: the ramp of BRU0095 at 2.2 m), 4.9548,52.3299 (way 858175204: land cycle deckBody), 4.9579,52.3309 (way 1013192643: paving deckBody), 4.8955,52.3805 (way 1014938186: deckBody), 4.8960,52.3808 (way 526583461: deckBody), 4.8342,52.3521 (way 27715018: paving), 4.9368,52.4055 (way 408640599: cycle), 4.9367,52.4053 (way 1112816184: paving), 4.8905,52.3369 (way 117831958: land cycle deckBody), 4.8904,52.3370 (way 183435999: land paving deckBody), 4.8902,52.3370 (way 183558810: asphalt paving deckBody), 4.8913,52.3365 (way 66188104: cycle deckBody), 4.8913,52.3364 (way 1284599850: paving deckBody), 4.8684,52.3386 (way 119160865: cycle deckBody), 4.8689,52.3387 (way 27557629: cycle kerb deckBody), 4.8364,52.3761 (way 148819396: furniture), 4.8366,52.3766 (way 51202955: furniture), 4.9306,52.3605 (way 161975536: klinker deckBody), 4.8284,52.3385 (way 48798133: asphalt paving deckBody), 4.8814,52.3865 (way 739107380: land cycle paving kerb deckBody).
 - The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
-- Westerdokskade service road: one small pale paving sliver on the road; the bank between the railway and BRU0095 has no wall.
+- Westerdokskade service road: one small pale paving sliver on the road at 4.89062,52.38240 (one attempt to remove it, 2026-12-19).
+- Steel girder spans' wall piers are brick only by the Westerdok (panorama); the other girder bridges' material is unchecked.
 
 ## Decisions waiting to be carried out (2026-12-17)
 

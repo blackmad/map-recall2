@@ -15,11 +15,15 @@ const ROOT = 'public/data/extracts/amsterdam', RAIL_HALF_M = 2.6, JOIN_M = 12, R
 const HALF: Record<string, number> = { primary: 6, secondary: 5.5, tertiary: 4.5, residential: 3.5, unclassified: 3.5, living_street: 3, service: 2.5, pedestrian: 3, cycleway: 2, footway: 1.5, path: 1.5 };
 /** Streets left as AHN has them: on their floor the check still finds the track itself under 2.5 m up, so the rails' level there is not over a street (a yard, a ramp or a rail way wrongly tagged a bridge); check:under-rail, 2026-12-19. */
 const EXCLUDED = new Set([1023788384, 1024339129, 1024339130, 604727373, 112515068, 43278123, 532747587, 737950168, 1361458551, 1389653794, 35400277, 35400278]);
+/** Streets whose floor runs on past the deck beside a bank the panorama shows walled (metres): the Westerdokskade service road, on to the bridge BRU0095 (Track14_Sphere_00114). */
+const RUN_ON = new Map([[738234410, 12]]);
+/** A floor stops this far short of the next street's edge, so the step between the two levels lies on the pavement, not on the road. */
+const STEP_ROOM_M = 1.2;
 const read = async (p: string) => { const b = readFileSync(`${ROOT}/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 const store = new GroundStore(read, { parks: true, roads: true, rails: true, underRail: false });
 await store.init();
 const datum = store.surface.datumNAP;
-const out = new Map<string, UnderRailFloor & { hump: number; line: V[]; z: number[] }>(), allRails: V[][] = [], streets = new Map<number, { half: number; pts: V[] }>(), waters: ((x: number, y: number) => boolean)[] = [];
+const out = new Map<string, UnderRailFloor & { hump: number; line: V[]; z: number[]; runOn?: boolean[] }>(), allRails: V[][] = [], streets = new Map<number, { half: number; pts: V[] }>(), waters: ((x: number, y: number) => boolean)[] = [];
 for (const key of ringCells()) {
   const input = await store.cellInput(key, 0), rails = [...(input.rails ?? []), ...(input.railsAround ?? [])].filter(r => r.bridge).map(r => r.points as V[]);
   if (!rails.length) continue;
@@ -54,13 +58,16 @@ for (const key of ringCells()) {
       for (let i = a; i >= Math.max(0, a - RIM_M); i--) if (z[i] < z[i0]) i0 = i;
       for (let i = b; i <= Math.min(st.length - 1, b + RIM_M); i++) if (z[i] < z[i1]) i1 = i;
       if (i0 === a && a === 0 || i1 === b && b === st.length - 1 || i1 - i0 < 3) continue;
-      const at = (i: number) => z[i0] + (z[i1] - z[i0]) * (i - i0) / (i1 - i0);
+      const end0 = i1, at = (i: number) => z[i0] + (z[end0] - z[i0]) * (i - i0) / (end0 - i0);
+      const level = (i: number) => (i <= end0 ? at(i) : z[i]);
       let hump = 0; for (let i = i0; i <= i1; i++) hump = Math.max(hump, z[i] - at(i));
       if (hump < HUMP_MIN_M) continue;
       const mid = fromLocal(...st[(i0 + i1) >> 1]), id = `${mid[0].toFixed(4)},${mid[1].toFixed(4)}`;
+      // Past the deck the street is on its own relief: the floor only holds its sides to that level.
+      i1 = Math.min(st.length - 1, i1 + (RUN_ON.get(w.id) ?? 0));
       const keepPts = [i0, ...[...Array(i1 - i0 - 1).keys()].map(k => i0 + 1 + k).filter(i => (i - i0) % 6 === 0), i1];
       const old = out.get(id);
-      if (!old || old.half < w.half) out.set(id, { id: `w${w.id}@${id}`, pts: keepPts.map(i => fromLocal(...st[i]).map(v => +v.toFixed(6)) as V), nap: keepPts.map(i => +(at(i) + datum).toFixed(2)), half: w.half, l: [], r: [], hump, line: keepPts.map(i => st[i]), z: keepPts.map(at) });
+      if (!old || old.half < w.half) out.set(id, { id: `w${w.id}@${id}`, pts: keepPts.map(i => fromLocal(...st[i]).map(v => +v.toFixed(6)) as V), nap: keepPts.map(i => +(level(i) + datum).toFixed(2)), half: w.half, l: [], r: [], hump, line: keepPts.map(i => st[i]), z: keepPts.map(level), ...(i1 > end0 ? { runOn: keepPts.map(i => i > end0) } : {}) });
     }
   }
 }
@@ -79,15 +86,16 @@ for (const f of list) {
       const a = f.line[Math.max(0, i - 1)], b = f.line[Math.min(f.line.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n: V = [-(b[1] - a[1]) / l * side, (b[0] - a[0]) / l * side];
       const at = (d: number): V => [p[0] + n[0] * d, p[1] + n[1] * d], pad = f.half + FLOOR_PAD_M;
       let to = 0;
+      const on = !!f.runOn?.[i];
       if (near(allRails, p, 6)) for (let d = f.half + 0.5; d <= REACH_M && !to; d += 0.5) {
         const q = at(d);
-        if (waters.some(w => w(q[0], q[1])) || list.some(o => o !== f && o.line.some((c, k) => { const e = o.line[k + 1]; if (!e) return false; const h = toSeg(q, c, e); return h.d < o.half && Math.abs(o.z[k] + (o.z[k + 1] - o.z[k]) * h.t - f.z[i]) < SAME_LEVEL_M; }))) to = d;
+        if (waters.some(w => w(q[0], q[1]))) to = d; else if (list.some(o => o !== f && o.line.some((c, k) => { const e = o.line[k + 1]; if (!e) return false; const h = toSeg(q, c, e); return h.d < o.half && Math.abs(o.z[k] + (o.z[k + 1] - o.z[k]) * h.t - f.z[i]) < SAME_LEVEL_M; }))) to = Math.max(0.1, d - STEP_ROOM_M);
       }
       if (to) filled++;
       reach.push(+Math.max(pad, to).toFixed(1));
       const q = at(f.half + WALL_PAD_M), behind = at(pad + 2), hi = store.surface.relief(behind[0], behind[1]);
       const clear = ![...streets.values()].some(o => o.pts !== undefined && !f.line.some(c => near([o.pts], c, 0.3)) && near([o.pts], q, o.half + 1));
-      if (!to && hi - f.z[i] > WALL_MIN_M && near(allRails, q, 8) && clear) { wall ??= { pts: [], lo: [], hi: [] }; wall.pts.push(fromLocal(...q).map(v => +v.toFixed(6)) as V); wall.lo.push(+(f.z[i] + datum).toFixed(2)); wall.hi.push(+(hi + datum).toFixed(2)); } else end();
+      if (!to && hi - f.z[i] > WALL_MIN_M && (on || near(allRails, q, 8)) && clear) { wall ??= { pts: [], lo: [], hi: [] }; wall.pts.push(fromLocal(...q).map(v => +v.toFixed(6)) as V); wall.lo.push(+(f.z[i] + datum).toFixed(2)); wall.hi.push(+(hi + datum).toFixed(2)); } else end();
     });
     end();
   }
@@ -95,4 +103,4 @@ for (const f of list) {
 console.log(`${walls} walls, ${filled} points widened to the water or the next street`);
 const all = [...out.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 console.log(`${all.length} streets under a rail bridge on a hump of ${HUMP_MIN_M} m or more; highest ${all.slice().sort((a, b) => b.hump - a.hump).slice(0, 8).map(f => `${f.id} ${f.hump.toFixed(1)} m`).join(' | ')}; over 1 m: ${all.filter(f => f.hump >= 1).length}`);
-if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${all.map(({ hump: _h, line: _l, z: _z, ...f }) => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`);
+if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${all.map(({ hump: _h, line: _l, z: _z, runOn: _r, ...f }) => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`);
