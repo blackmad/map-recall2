@@ -18,6 +18,11 @@
   climbed 0.4 m or more under a rail bridge run on the line between their own levels either side. The floor goes on to the
   water or the next street, else ends at a brick wall (panorama Track14_Sphere_00114); on the Westerdokskade the wall runs on
   past the deck. The relief is only lowered.
+- Walls only where a panorama shows one (2026-12-19). The planner had put 103 brick walls on 82 streets from height alone; the blind
+  review of ten streets refused two of them (4 win, 4 tie, 2 loss). Now one is left, the Westerdokskade's, and a floor needs `pano`
+  to draw any (pinned in underRail.test.ts). The other banks slope back to the relief at 45 degrees where there is room (6 m).
+- 11 streets are drawn as before (`underRailBack.json`, each with its reason): ten whose bank would stand over 60 degrees without a
+  wall, and the path at 4.9369,52.4054, which climbs to the deck beside the floor.
 - A dry overpass is open over its whole `under` range, and the land is drawn under it (the sky showed through there).
 - `npm run check:under-rail` clips every drawn triangle to the rider's box (1.2 m wide, 0.4 to 2.5 m up) along each street:
   blocked 124 before, 49 now: 17 piers on the line, 13 low decks, 19 wrong meshes (TODO). The Westerdokskade is clear under the railway.

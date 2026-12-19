@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import { FLOOR_PAD_M, HUMP_MIN_M, WALL_PAD_M, type UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
+import { FLOOR_BLEND_M, FLOOR_PAD_M, HUMP_MIN_M, WALL_PAD_M, underRailRelief, type UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
 import { inPolygon } from '../../src/canalRecall/ownGround/levels/levels.ts';
 import { ringCells } from './levels/ringCells.ts';
 
@@ -17,6 +17,16 @@ const HALF: Record<string, number> = { primary: 6, secondary: 5.5, tertiary: 4.5
 const EXCLUDED = new Set([1023788384, 1024339129, 1024339130, 604727373, 112515068, 43278123, 532747587, 737950168, 1361458551, 1389653794, 35400277, 35400278]);
 /** Streets whose floor runs on past the deck beside a bank the panorama shows walled (metres): the Westerdokskade service road, on to the bridge BRU0095 (Track14_Sphere_00114). */
 const RUN_ON = new Map([[738234410, 4]]);
+/** Streets whose panorama shows a brick wall at the embankment: the only ones that get one. The rest slope back to the relief. */
+const PANORAMA = new Map([[738234410, 'Track14_Sphere_00114'], [388105845, 'Track14_Sphere_00114']]);
+/** Streets a floor does not help, drawn as today, each with its reason. */
+const AS_TODAY = new Map([[408640599, 'the cycle path climbs from -2.6 to 3.3 m NAP, the deck, just past the floor: a fault of the path, the floor changes nothing (lost the blind review of 2026-12-19)']]);
+/**
+ * A bank is made as wide as 45 degrees asks, up to BANK_MAX_M. Where the ground beside it still leaves more than 1 m2 over
+ * BANK_CLIFF (60 degrees) the street cannot close without a wall and is drawn as today (BACK, with the reason). The blind
+ * review of 2026-12-19 took an unwalled bank of 1.3 m/m and tied ones of 1.5 to 1.7; the two it refused stood at 2.0 and 2.4.
+ */
+const BANK_SLOPE = 1, BANK_CLIFF = 1.7, BANK_MAX_M = 6, BACK = 'src/canalRecall/ownGround/underRailBack.json';
 /** A floor stops this far short of the next street's edge, so the step between the two levels lies on the pavement, not on the road. */
 const STEP_ROOM_M = 1.2;
 const read = async (p: string) => { const b = readFileSync(`${ROOT}/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
@@ -100,7 +110,41 @@ for (const f of list) {
     end();
   }
 }
+// Banks: wide enough to slope back to the relief; a street that cannot goes back to today's drawing, with the reason.
+const wayOf = (f: { id: string }) => Number(/^w(\d+)@/.exec(f.id)![1]), today = store.surface.relief, back: Record<string, string> = {};
+for (const f of list) {
+  const pano = PANORAMA.get(wayOf(f));
+  if (pano) { f.pano = pano; continue; }
+  delete f.walls; f.bl = []; f.br = [];
+  const why = AS_TODAY.get(wayOf(f)); if (why) back[f.id] = why;
+  for (const [side, reach, out] of [[1, f.l, f.bl], [-1, f.r, f.br]] as const) {
+    const need = f.line.map((p, i) => {
+      const a = f.line[Math.max(0, i - 1)], b = f.line[Math.min(f.line.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      for (let w = FLOOR_BLEND_M; w < BANK_MAX_M; w += 0.5) { let top = 0; for (let d = 0; d <= w; d += 0.5) top = Math.max(top, today(p[0] - (b[1] - a[1]) / l * side * (reach[i] + d), p[1] + (b[0] - a[0]) / l * side * (reach[i] + d)) - f.z[i]); if (1.5 * top / w <= BANK_SLOPE) return w; }
+      return BANK_MAX_M;
+    });
+    need.forEach((w, i) => out.push(Math.max(w, need[i - 1] ?? 0, need[i + 1] ?? 0)));
+  }
+}
+const strip = ({ hump: _h, line: _l, z: _z, runOn: _r, ...f }: (typeof list)[number]): UnderRailFloor => f;
+for (let again = true; again;) {
+  again = false;
+  const now = underRailRelief(today, datum, list.filter(f => !back[f.id]).map(strip));
+  for (const f of list) {
+    if (back[f.id] || f.pano) continue;
+    const R = Math.max(...f.l, ...f.r) + BANK_MAX_M + 1, xs = f.line.map(p => p[0]), ys = f.line.map(p => p[1]); let steep = 0, worst = 0, at: V = [0, 0];
+    for (let x = Math.min(...xs) - R; x <= Math.max(...xs) + R; x += 0.5) for (let y = Math.min(...ys) - R; y <= Math.max(...ys) + R; y += 0.5) {
+      if (!(now(x, y) < today(x, y) - 0.05) || waters.some(w => w(x, y))) continue;
+      const g = (z: typeof now) => Math.hypot(z(x + 0.5, y) - z(x - 0.5, y), z(x, y + 0.5) - z(x, y - 0.5)), s = g(now);
+      if (s <= BANK_CLIFF || s <= g(today) + 0.1) continue;
+      steep += 0.25; if (s > worst) { worst = s; at = [x, y]; }
+    }
+    if (steep > 1) { back[f.id] = `its bank would stand ${worst.toFixed(1)} m/m over ${steep.toFixed(0)} m2 without a wall (at ${fromLocal(...at).map(v => v.toFixed(5)).join(',')})`; if (process.argv.includes('--why')) console.log(`  back ${f.id}: hump ${f.hump.toFixed(1)}, ${back[f.id]}`); }
+  }
+}
 console.log(`${walls} walls, ${filled} points widened to the water or the next street`);
-const all = [...out.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
+console.log(`${Object.keys(back).length} streets back to today's drawing`);
+const all = [...out.values()].filter(f => !back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1));
 console.log(`${all.length} streets under a rail bridge on a hump of ${HUMP_MIN_M} m or more; highest ${all.slice().sort((a, b) => b.hump - a.hump).slice(0, 8).map(f => `${f.id} ${f.hump.toFixed(1)} m`).join(' | ')}; over 1 m: ${all.filter(f => f.hump >= 1).length}`);
-if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${all.map(({ hump: _h, line: _l, z: _z, runOn: _r, ...f }) => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`);
+// BACK keeps their lines: check:under-rail still judges those streets.
+if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${all.map(f => `  ${JSON.stringify(strip(f))}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);

@@ -17,8 +17,10 @@ export const FLOOR_PAD_M = 2.5, WALL_PAD_M = 1.5, FLOOR_BLEND_M = 2;
 
 export interface UnderRailFloor { id: string; pts: [number, number][]; /** Metres NAP at each point. */ nap: number[]; half: number;
   /** How far the floor reaches left and right of each point, metres: past the street's edge, or on to the water or the next street under the same deck. */ l: number[]; r: number[];
-  /** Brick walls where the floor ends at the embankment under the deck (the Westerdokskade: panorama Track14_Sphere_00114): foot and top, metres NAP. */ walls?: { pts: [number, number][]; lo: number[]; hi: number[] }[] }
-interface Placed { pts: Vec2[]; z: number[]; l: number[]; r: number[]; box: [number, number, number, number] }
+  /** How wide the bank left and right of each point slopes back to the relief, metres (stage-under-rail.ts: 45 degrees where there is room); absent: FLOOR_BLEND_M. */ bl?: number[]; br?: number[];
+  /** The panorama that shows a brick wall where this floor ends at the embankment. Without one no wall is drawn. */ pano?: string;
+  /** Foot and top of those walls, metres NAP. */ walls?: { pts: [number, number][]; lo: number[]; hi: number[] }[] }
+interface Placed { pts: Vec2[]; z: number[]; l: number[]; r: number[]; bl?: number[]; br?: number[]; box: [number, number, number, number] }
 
 const BUCKET = 64, key = (i: number, j: number) => (i + 4096) * 8192 + (j + 4096);
 
@@ -86,8 +88,8 @@ export function underRailRelief(relief: (x: number, y: number) => number, datumN
   if (!floors.length) return relief;
   const buckets = new Map<number, Placed[]>();
   for (const f of floors) {
-    const pts = f.pts.map(p => toLocal(p[0], p[1]) as Vec2), r = Math.max(...f.l, ...f.r) + FLOOR_BLEND_M, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    const placed: Placed = { pts, z: f.nap.map(v => v - datumNAP), l: f.l, r: f.r, box: [Math.min(...xs) - r, Math.min(...ys) - r, Math.max(...xs) + r, Math.max(...ys) + r] };
+    const pts = f.pts.map(p => toLocal(p[0], p[1]) as Vec2), r = Math.max(...f.l, ...f.r) + Math.max(FLOOR_BLEND_M, ...(f.bl ?? []), ...(f.br ?? [])), xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const placed: Placed = { pts, z: f.nap.map(v => v - datumNAP), l: f.l, r: f.r, ...(f.bl && f.br ? { bl: f.bl, br: f.br } : {}), box: [Math.min(...xs) - r, Math.min(...ys) - r, Math.max(...xs) + r, Math.max(...ys) + r] };
     for (let i = Math.floor(placed.box[0] / BUCKET); i <= Math.floor(placed.box[2] / BUCKET); i++) for (let j = Math.floor(placed.box[1] / BUCKET); j <= Math.floor(placed.box[3] / BUCKET); j++) (buckets.get(key(i, j)) ?? buckets.set(key(i, j), []).get(key(i, j))!).push(placed);
   }
   return (x, y) => {
@@ -96,15 +98,15 @@ export function underRailRelief(relief: (x: number, y: number) => number, datumN
     let z = r;
     for (const f of list) {
       if (x < f.box[0] || x > f.box[2] || y < f.box[1] || y > f.box[3]) continue;
-      let d = Infinity, lz = 0, reach = 0, past = false;
+      let d = Infinity, lz = 0, reach = 0, past = false, blend = FLOOR_BLEND_M, over = 0;
       for (let i = 0; i + 1 < f.pts.length; i++) {
         const [ax, ay] = f.pts[i], bx = f.pts[i + 1][0] - ax, by = f.pts[i + 1][1] - ay, t0 = ((x - ax) * bx + (y - ay) * by) / (bx * bx + by * by || 1e-9), t = Math.max(0, Math.min(1, t0));
         const e = Math.hypot(ax + bx * t - x, ay + by * t - y);
-        if (e < d) { d = e; lz = f.z[i] + (f.z[i + 1] - f.z[i]) * t; const side = bx * (y - ay) - by * (x - ax) >= 0 ? f.l : f.r; reach = side[i] + (side[i + 1] - side[i]) * t; past = (i === 0 && t0 < 0) || (i === f.pts.length - 2 && t0 > 1); }
+        if (e < d) { d = e; lz = f.z[i] + (f.z[i + 1] - f.z[i]) * t; const side = bx * (y - ay) - by * (x - ax) >= 0 ? f.l : f.r; reach = side[i] + (side[i + 1] - side[i]) * t; past = (i === 0 && t0 < 0) || (i === f.pts.length - 2 && t0 > 1); if (f.bl && f.br) { const b = side === f.l ? f.bl : f.br; blend = b[i] + (b[i + 1] - b[i]) * t; over = past ? (t0 < 0 ? -t0 : t0 - 1) * Math.hypot(bx, by) : 0; } }
       }
-      // Its ends are on the relief already.
-      if (past || !(r > lz)) continue;
-      const w = Math.max(0, Math.min(1, 1 - (d - reach) / FLOOR_BLEND_M)), v = r + (lz - r) * (w * w * (3 - 2 * w));
+      // Its ends are on the relief already; the banks beside them are not, so a floor with its own bank widths runs out over that width.
+      if ((past && !f.bl) || !(r > lz)) continue;
+      const w = Math.max(0, Math.min(1, 1 - (d - reach) / blend)), e = past ? Math.max(0, 1 - over / blend) : 1, v = r + (lz - r) * (w * w * (3 - 2 * w)) * (e * e * (3 - 2 * e));
       if (v < z) z = v;
     }
     return z;
@@ -115,7 +117,7 @@ const BRICK: [number, number, number] = [0.46, 0.25, 0.20], COPING: [number, num
 /** The walls under the decks whose stretches this cell owns (both faces, with a concrete top course). */
 export function underRailWalls(owns: (x: number, y: number) => boolean, datumNAP: number, floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): MeshArrays {
   const m = emptyMesh(true);
-  for (const f of floors) for (const w of f.walls ?? []) {
+  for (const f of floors) for (const w of f.pano ? f.walls ?? [] : []) {
     const p = w.pts.map(q => toLocal(q[0], q[1]) as Vec2);
     for (let i = 0; i + 1 < p.length; i++) {
       if (!owns((p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2)) continue;

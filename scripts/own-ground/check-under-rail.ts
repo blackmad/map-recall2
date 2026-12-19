@@ -10,7 +10,10 @@ import type { UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.t
 
 const before = process.argv.includes('--before'), HALF = 0.6, LOW = 0.4, HIGH = 2.5;
 const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
-const floors = JSON.parse(readFileSync('src/canalRecall/ownGround/underRailFloors.json', 'utf8')) as UnderRailFloor[];
+const laid = JSON.parse(readFileSync('src/canalRecall/ownGround/underRailFloors.json', 'utf8')) as UnderRailFloor[];
+// The streets drawn as today (stage-under-rail.ts BACK) are judged on their own lines too.
+const back = JSON.parse(readFileSync('src/canalRecall/ownGround/underRailBack.json', 'utf8')) as Record<string, Omit<UnderRailFloor, 'id' | 'l' | 'r'>>;
+const floors: UnderRailFloor[] = [...laid, ...Object.entries(back).map(([id, b]) => ({ ...b, id, l: [], r: [] }))];
 const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(before ? { underRail: false } : {}), ...(process.argv.includes('--levels') ? { levels: true } : {}) });
 await store.init();
 const cells = new Map<string, { f: UnderRailFloor; pts: [number, number][] }[]>();
