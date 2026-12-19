@@ -460,6 +460,8 @@ const RAISED_ENTRY_COMPONENTS = new Set(['window-sills', 'white-window-frames', 
   'kroonlijst', 'console-cornice', 'white-fascia', 'floor-cornices', 'string-courses']);
 const ATOMIC = new Set(ORNAMENT_COMPONENTS.map(c => c.id));
 // Building-wide choices of the original set (shutters, balcony slabs) use the building's roll so all its walls agree.
+/** Floor-line bands a wall run shares (ExtraContext.bandRun, note 85ec8220). */
+export const RUN_BAND_IDS: ReadonlySet<string> = new Set(['floor-cornices', 'string-courses']);
 const WIDE = new Set(['shutters-3d', 'balcony-slabs', 'gallery-walkway', 'glass-balconies', 'brick-bands', 'cornice-brackets', 'gutter', 'plinth', 'flower-boxes']);
 const streetDressed = new WeakSet<ExtraSink>();
 /** Tuning hook (scripts only): sees every wall's context and the components it got. */
@@ -710,6 +712,12 @@ export function registerFirst<T extends { id: string }>(components: readonly T[]
  * wall budget on some members (Brederodestraat 32-60: the gutter on 21 of 55, the rest spent on balconies and boxes).
  * The budget is unchanged; a per-house part that no longer fits drops instead. Without a crown seed: unchanged.
  */
+/** Run bands (ExtraContext.bandRun) dress before the other dice parts: a terrace's shared stripes must not lose the
+ *  budget to one member's flower boxes, or the line breaks at that house (note 85ec8220). */
+export function runBandsFirst<T extends { id: string }>(components: readonly T[], c: Pick<ExtraContext, 'bandRun' | 'seriesId'>): readonly T[] {
+  if (!c.bandRun || c.seriesId) return components;
+  return [...components.filter(k => RUN_BAND_IDS.has(k.id)), ...components.filter(k => !RUN_BAND_IDS.has(k.id))];
+}
 export function crownFirst<T extends { id: string; group?: string }>(components: readonly T[], c: Pick<ExtraContext, 'crownSeed' | 'seriesId' | 'registerForce'>, keepFirst: boolean): readonly T[] {
   if (!c.crownSeed || c.seriesId) return components;
   const stated = new Set(c.registerForce ?? []), head = keepFirst ? components.slice(0, 1) : [], rest = keepFirst ? components.slice(1) : components;
@@ -792,7 +800,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   const historicAssembly = c.recipe?.facadeAssembly === 'stacked-iron-balcony';
   const defaultComponents = c.recipe?.trim ? PROFILE_COMPONENTS : WALL_COMPONENTS;
   const components = assembly ? [WALL_COMPONENTS.find(comp => comp.id === 'glass-balconies')!, ...defaultComponents.filter(comp => !['glass-balconies', 'balcony-slabs', 'gallery-walkway', 'vertical-fins'].includes(comp.id))] : historicAssembly ? [WALL_COMPONENTS.find(comp => comp.id === 'historic-balcony-stack')!, ...defaultComponents.filter(comp => !['historic-balcony-stack','iron-balconies','glass-balconies','balcony-slabs','gallery-walkway'].includes(comp.id))] : defaultComponents;
-  for (const comp of crownFirst(registerFirst(components, c.registerForce, assembly || historicAssembly), c, assembly || historicAssembly)) {
+  for (const comp of runBandsFirst(crownFirst(registerFirst(components, c.registerForce, assembly || historicAssembly), c, assembly || historicAssembly), c)) {
     const definingComponent = assembly && comp.id === 'glass-balconies' || historicAssembly && comp.id === 'historic-balcony-stack';
     if (c.recipe?.balconyPolicy === 'assembly-only' && !definingComponent && (comp.group === 'balcony' || ['glass-balconies','balcony-slabs','gallery-walkway','brick-balcony','juliet-balcony'].includes(comp.id))) continue;
     if (c.recipe?.detailPolicy === 'architectural' && !definingComponent && !DEFINING_TRIM.has(comp.id) && !['door-surround','hoist-beam','wall-anchors'].includes(comp.id)) continue;
@@ -829,8 +837,9 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     // One design per run (`?runDesign=1`): a run member's crown (cornice, brackets, fascia...) rolls on its run, in the
     // zeros replay and the drawn pass alike (both dress this context); a stated crown (registerForce) still wins below.
     const runCrown = comp.group === 'crown' && !!c.crownSeed && !c.seriesId;
-    const seed = runCrown ? c.crownSeed! : c.seriesId ?? c.id;
-    const roll = comp.wide || WIDE.has(comp.id) || c.seriesId || runCrown ? hash01(`${seed}:${comp.id}`) : hash01(`${seed}:${c.wallKey}:${comp.id}`);
+    const runBand = !!c.bandRun && !c.seriesId && RUN_BAND_IDS.has(comp.id);
+    const seed = runCrown ? c.crownSeed! : runBand ? c.bandRun!.seed : c.seriesId ?? c.id;
+    const roll = comp.wide || WIDE.has(comp.id) || c.seriesId || runCrown || runBand ? hash01(`${seed}:${comp.id}`) : hash01(`${seed}:${c.wallKey}:${comp.id}`);
     const localChance = RECIPE_TRIM_KEYS[comp.id] && c.recipe?.trim?.[RECIPE_TRIM_KEYS[comp.id]];
     let chance = (assembly && comp.id === 'glass-balconies' || historicAssembly && comp.id === 'historic-balcony-stack') ? 1 : typeof localChance === 'number' ? localChance : chanceFor(comp.p, asStyle);
     if (comp.id === 'door-surround' && c.recipe?.period === 'c19' && c.recipe.trimDensity !== 'ornate') chance *= .85;

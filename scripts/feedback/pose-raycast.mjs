@@ -93,6 +93,8 @@ await page.screenshot({ path: path.join(outDir, `${pose.name}-probe.jpg`), type:
   const P = new THREE.Matrix4().fromArray(f.camera.projectionMatrix.elements), Pi = P.clone().invert();
   const W = innerWidth, H = innerHeight;
   const drawn = new Set(f.lastDrawn?.main ?? []);
+  // --qs 'probeAll=1': walk every shared-frame participant, drawn this frame or not (the city chunks can miss `lastDrawn`).
+  const probeAll = /[?&]probeAll=1/.test(location.search);
   // Facade chunks (threeBuildingsBrowser.ts) carry no names: their building is found from the chunk's ranges.
   const tb = canalRecallGame.vectorMap._threeBuildings;
   const chunkOf = new Map();
@@ -119,7 +121,7 @@ await page.screenshot({ path: path.join(outDir, `${pose.name}-probe.jpg`), type:
     const list = [];
     const visit = obj => {
       // sharedFrame.ts wrappers are visible only while their participant draws; their children carry the real flag
-      if (/^shared-frame\//.test(obj.name)) { if (!drawn.has(obj.name.slice(13))) return; } else if (!obj.visible) return;
+      if (/^shared-frame\//.test(obj.name)) { if (/^shared-frame\/player-/.test(obj.name)) return; if (!probeAll && !drawn.has(obj.name.slice(13))) return; } else if (!obj.visible) return;
       if (obj.isMesh || obj.isInstancedMesh || obj.isBatchedMesh || obj.isLine) {
         try { const r = []; obj.raycast(rc, r); list.push(...r); } catch (err) { /* custom raycast */ }
       }

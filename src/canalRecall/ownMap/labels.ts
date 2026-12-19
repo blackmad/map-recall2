@@ -27,6 +27,12 @@ export interface LabelCandidate {
   maxZoom?: number;
   /** In place of the placement's `maxDepth` (the first-person view's short reach for street names and POIs). */
   maxDepth?: number;
+  /**
+   * Line labels: the world point (local metres, on `path`) the name's centre stood on last frame. Tried first, so a
+   * name stays put on the street as the eye moves instead of re-centring on the visible run every frame (first person,
+   * feedback of 2026-12-19: Korte Prinsengracht "stuttering/moving like crazy any time I move").
+   */
+  holdAt?: Vec2;
 }
 
 export interface Projected { x: number; y: number; depth: number }
@@ -55,6 +61,8 @@ export interface PlaceOptions {
    * after dropping the hidden winners (engine/overlays/labelLayer.ts occlusionInline).
    */
   admit?: (c: LabelCandidate) => boolean | Vec2;
+  /** Line labels: also return `centreAt` (first person's held names). */
+  centres?: boolean;
 }
 
 export interface PlacedGlyph { ch: string; x: number; y: number; angle: number }
@@ -66,6 +74,8 @@ export interface PlacedLabel {
   glyphs?: PlacedGlyph[];
   /** Line labels: the street points (local metres) under the first, middle and last glyph (occlusion tests them). */
   anchors?: Vec2[];
+  /** Line labels: the world point under the name's centre, perspective-correct (holdAt for the next frame). */
+  centreAt?: Vec2;
   /** Drawn at this opacity (labelFade.ts); absent: 1. */
   alpha?: number;
 }
@@ -119,6 +129,36 @@ function localAlong(run: readonly { q: Vec2 }[], cum: readonly number[], s: numb
   const len = cum[i + 1] - cum[i] || 1, t = Math.max(0, Math.min(1, (s - cum[i]) / len));
   const a = run[i].q, b = run[i + 1].q;
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+
+/** The world point at screen arc length `s` of a run, perspective-correct (screen t mapped through 1/depth). */
+export function worldAlong(run: readonly { q: Vec2; d: number }[], cum: readonly number[], s: number): Vec2 {
+  let i = 0;
+  while (i < cum.length - 2 && cum[i + 1] < s) i++;
+  const len = cum[i + 1] - cum[i] || 1, ts = Math.max(0, Math.min(1, (s - cum[i]) / len));
+  const da = run[i].d, db = run[i + 1].d, t = da > 0 && db > 0 ? (ts / db) / ((1 - ts) / da + ts / db) : ts;
+  const a = run[i].q, b = run[i + 1].q;
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+
+/**
+ * The run arc length (screen px) where `at` stands, when `at` lies on one of the run's world segments (within 0.5 m):
+ * a straight world segment projects to a straight screen segment, so the projected point lands on it exactly.
+ */
+export function heldCentre(run: readonly { x: number; y: number; q: Vec2 }[], cum: readonly number[], at: Vec2, project: (p: Vec2) => Projected): number | null {
+  let best = Infinity, seg = -1;
+  for (let i = 1; i < run.length; i++) {
+    const a = run[i - 1].q, b = run[i].q, dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
+    const t = l2 > 0 ? Math.max(0, Math.min(1, ((at[0] - a[0]) * dx + (at[1] - a[1]) * dy) / l2)) : 0;
+    const d = Math.hypot(a[0] + dx * t - at[0], a[1] + dy * t - at[1]);
+    if (d < best) { best = d; seg = i; }
+  }
+  if (seg < 0 || best > 0.5) return null;
+  const p = project(at);
+  if (!(p.depth > 0)) return null;
+  const a = run[seg - 1], b = run[seg], dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;
+  const t = l2 > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2)) : 0;
+  return cum[seg - 1] + (cum[seg] - cum[seg - 1]) * t;
 }
 
 export function placeLabels(candidates: readonly LabelCandidate[], opts: PlaceOptions): PlacedLabel[] {
@@ -206,11 +246,11 @@ export class LabelPlacement {
     }
     if (!c.path || c.path.length < 2) return;
     // Project; cut where the line goes behind the eye or past the horizon depth.
-    const runs: Array<Array<{ x: number; y: number; q: Vec2 }>> = [[]];
+    const runs: Array<Array<{ x: number; y: number; q: Vec2; d: number }>> = [[]];
     for (const q of c.path) {
       const p = opts.project(q);
       const ok = p.depth > 0 && (!maxDepth || p.depth < maxDepth);
-      if (ok) runs[runs.length - 1].push({ x: p.x, y: p.y, q });
+      if (ok) runs[runs.length - 1].push({ x: p.x, y: p.y, q, d: p.depth });
       else if (runs[runs.length - 1].length) runs.push([]);
     }
     let metrics: ReturnType<LabelPlacement['measure']> | null = null;
@@ -252,6 +292,7 @@ export class LabelPlacement {
         const reach = Math.max(Math.abs(lo - L / 2), Math.abs(hi - L / 2));
         if (lo <= hi) for (let d = textW; d < L / 2 && d <= reach + textW; d += textW) { if (ok(L / 2 - d)) tries.push(L / 2 - d); if (ok(L / 2 + d)) tries.push(L / 2 + d); }
       }
+      if (c.holdAt) { const held = heldCentre(run, cum, c.holdAt, opts.project); if (held !== null && held >= textW / 2 && held <= L - textW / 2) tries = [held, ...tries]; }
       for (const centre of tries) {
         const glyphs = glyphsAlong(run, cum, centre, advances, chars);
         if (!glyphs) continue;
@@ -268,7 +309,7 @@ export class LabelPlacement {
         if (boxes.some(b => !inside(b, W, H) || grid.hits(b)) || this.tooClose(c.text, mid.x, mid.y)) continue;
         for (const b of boxes) grid.insert(b);
         this.remember(c.text, mid.x, mid.y);
-        out.push({ id: c.id, text: c.text, kind: c.kind, size, glyphs, anchors: [centre - textW / 2, centre, centre + textW / 2].map(a => localAlong(run, cum, a)) });
+        out.push({ id: c.id, text: c.text, kind: c.kind, size, glyphs, anchors: [centre - textW / 2, centre, centre + textW / 2].map(a => localAlong(run, cum, a)), ...(c.holdAt !== undefined || opts.centres ? { centreAt: worldAlong(run, cum, centre) } : {}) });
         break;
       }
     }
