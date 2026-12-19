@@ -2,9 +2,10 @@
 // planned street's line, at rider width (+-0.6 m) and from 0.4 m over its ground to 2.5 m up, no drawn triangle of the deck,
 // its abutments, the ground or the paving crosses it.
 //   npm run check:under-rail [-- --before]     --before: the relief as AHN has it, judged on the same lines
+//   --only=51202955,w1413821200@4.9336,...  (ways, or whole ids separated by ;)   --where: every half metre blocked, with its layer, heights and place
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { fromLocal, GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell } from '../../src/canalRecall/ownGround/groundCell.ts';
 import type { UnderRailFloor } from '../../src/canalRecall/ownGround/underRail.ts';
 
@@ -13,7 +14,10 @@ const read = async (p: string) => { const b = readFileSync(`public/data/extracts
 const laid = JSON.parse(readFileSync('src/canalRecall/ownGround/underRailFloors.json', 'utf8')) as UnderRailFloor[];
 // The streets drawn as today (stage-under-rail.ts BACK) are judged on their own lines too.
 const back = JSON.parse(readFileSync('src/canalRecall/ownGround/underRailBack.json', 'utf8')) as Record<string, Omit<UnderRailFloor, 'id' | 'l' | 'r'>>;
-const floors: UnderRailFloor[] = [...laid, ...Object.entries(back).map(([id, b]) => ({ ...b, id, l: [], r: [] }))];
+const only = process.argv.find(a => a.startsWith('--only='))?.slice(7).split(/;|,(?=w?\d{5})/), where = process.argv.includes('--where');
+const floors: UnderRailFloor[] = [...laid, ...Object.entries(back).map(([id, b]) => ({ ...b, id, l: [], r: [] }))].filter(f => !only || only.some(o => f.id === o || f.id.startsWith(`w${o.replace(/^w/, '')}@`)));
+/** --where: per street, half metre and layer: the lowest and highest point of what crosses the rider there, and its place. */
+const spots = new Map<string, Map<string, { lo: number; hi: number; at: [number, number]; tone?: string }>>();
 const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(before ? { underRail: false } : {}), ...(process.argv.includes('--levels') ? { levels: true } : {}) });
 await store.init();
 const cells = new Map<string, { f: UnderRailFloor; pts: [number, number][] }[]>();
@@ -41,6 +45,12 @@ for (const [k, list] of cells) {
         if (poly.length < 3) continue;
         const b = blocked.get(f.id) ?? blocked.set(f.id, new Map()).get(f.id)!;
         if (layer === 'deckBody') { const low = poly.filter(q => q[2] < 1.2).map(q => q[0]); if (low.length) { const w = walls.get(f.id) ?? walls.set(f.id, new Set()).get(f.id)!; for (let n = Math.floor((s0 + Math.min(...low)) * 2); n <= Math.floor((s0 + Math.max(...low)) * 2); n++) w.add(n); } }
+        if (where) {
+          const list = spots.get(f.id) ?? spots.set(f.id, new Map()).get(f.id)!, sm = poly.reduce((a, q) => a + q[0], 0) / poly.length, k = `${String(Math.floor((s0 + sm) * 2) / 2).padStart(6)} ${layer}`, e = list.get(k) ?? { lo: 99, hi: -99, at: fromLocal(ax + ux * sm, ay + uy * sm) as [number, number] };
+          for (const q of poly) { e.lo = Math.min(e.lo, q[2]); e.hi = Math.max(e.hi, q[2]); }
+          if (m.colors) e.tone = [0, 1, 2].map(n => m.colors![I[t] * 3 + n].toFixed(2)).join('/');
+          list.set(k, e);
+        }
         b.set(layer, Math.min(b.get(layer) ?? 99, ...poly.map(q => q[2])));
       }
     }
@@ -63,3 +73,4 @@ if (!before) {
   console.log([...kinds].map(([k, l]) => `${k} ${l.length}`).join(', '));
   for (const l of kinds.values()) console.log(l.join('\n'));
 }
+for (const [id, list] of spots) { console.log(`${id} nap ${floors.find(f => f.id === id)!.nap[0]}`); for (const [k, e] of [...list].sort((a, b) => parseFloat(a[0]) - parseFloat(b[0]))) console.log(`  ${k} ${e.lo.toFixed(2)}..${e.hi.toFixed(2)} ${e.at.map(v => v.toFixed(6)).join(',')} ${e.tone ?? ''}`); }

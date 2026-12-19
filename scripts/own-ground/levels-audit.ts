@@ -16,7 +16,7 @@
 // Inputs: own-ground-osm-v1 cells (highways), the staged rail-levels-v1 (build-rail-levels.ts) and levels-bgt-v1
 // (build-levels-bgt.ts), the BGT wegdeel raw cells (2026-10-16 archive, every hoogteligging), the ground-height-v1 relief
 // for the step-2 facts (DTM-derived: a deck's top is not in it). AHN DSM is not read (not cached at 01, 08, 15, 18, 20).
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chooseStructure, stations, exceptions, findCrossings, alongFrom, osmLevel, wayClass, wayLevels, STACK_RULES, type Crossing, type StructureChoice, type Vec2, type WayLevels, type StackRule } from '../../src/canalRecall/ownGround/levels/levels.ts';
 import { CROSSING_FILES } from '../../src/canalRecall/ownGround/crossingFiles.ts';
@@ -92,6 +92,11 @@ async function main(): Promise<void> {
   { const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]); await relief.store.ensureRelief([Math.min(...xs) - 500, Math.min(...ys) - 500, Math.max(...xs) + 500, Math.max(...ys) + 500]); }
   const probes = { groundAt: relief.nap, dsmAt: dsmReader(), raisedAt: (p: Vec2) => index.at(p).filter(s => s.h > 0 || s.deck).map(s => s.id) };
   const crossings = findCrossings(all, signsAt, { near: keep, ...probes });
+  // Settled by eye (data/crossings/orders.json): every one so far is a level crossing.
+  const seen = new Set((JSON.parse(readFileSync('data/crossings/orders.json', 'utf8')) as { orders: { a: number; b: number; order: 'level' }[] }).orders.map(o => `${o.a},${o.b}`));
+  let reviewed = 0;
+  for (const c of crossings) if (c.source === 'untagged' && !c.rule && (seen.has(`${c.a},${c.b}`) || seen.has(`${c.b},${c.a}`))) { c.rule = 'same-level'; reviewed++; }
+  console.log(`${reviewed} unexplained crossings settled by review (data/crossings/orders.json)`);
   const bySource: Record<string, number> = {};
   for (const c of crossings) { const k = `${c.source}${c.rule === 'same-level' ? ':same-level' : c.upper === null ? ':unordered' : ''}`; bySource[k] = (bySource[k] ?? 0) + 1; }
   // The stack rule (plan section 11): how many same-rank BGT stacks each test settles, and the ones none does.

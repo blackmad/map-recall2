@@ -19,6 +19,7 @@ export interface UnderRailFloor { id: string; pts: [number, number][]; /** Metre
   /** How far the floor reaches left and right of each point, metres: past the street's edge, or on to the water or the next street under the same deck. */ l: number[]; r: number[];
   /** How wide the bank left and right of each point slopes back to the relief, metres (stage-under-rail.ts: 45 degrees where there is room); absent: FLOOR_BLEND_M. */ bl?: number[]; br?: number[];
   /** The panorama that shows a brick wall where this floor ends at the embankment. Without one no wall is drawn. */ pano?: string;
+  /** The wall's material where it is not the Westerdokskade's brick. */ look?: 'concrete';
   /** Foot and top of those walls, metres NAP. */ walls?: { pts: [number, number][]; lo: number[]; hi: number[] }[] }
 interface Placed { pts: Vec2[]; z: number[]; l: number[]; r: number[]; bl?: number[]; br?: number[]; box: [number, number, number, number] }
 
@@ -114,7 +115,7 @@ export function underRailRelief(relief: (x: number, y: number) => number, datumN
   };
 }
 
-const BRICK: [number, number, number] = [0.46, 0.25, 0.20], COPING: [number, number, number] = [0.64, 0.62, 0.58];
+const BRICK: [number, number, number] = [0.46, 0.25, 0.20], COPING: [number, number, number] = [0.64, 0.62, 0.58], CONCRETE: [number, number, number] = [0.60, 0.59, 0.56];
 /** The walls under the decks whose stretches this cell owns (both faces, with a concrete top course). */
 export function underRailWalls(owns: (x: number, y: number) => boolean, datumNAP: number, floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): MeshArrays {
   const m = emptyMesh(true);
@@ -127,7 +128,7 @@ export function underRailWalls(owns: (x: number, y: number) => boolean, datumNAP
         m.indices.push(v[0], v[1], v[2], v[0], v[2], v[3], v[0], v[2], v[1], v[0], v[3], v[2]);
       };
       const [l0, l1, h0, h1] = [w.lo[i] - datumNAP - 0.3, w.lo[i + 1] - datumNAP - 0.3, w.hi[i] - datumNAP, w.hi[i + 1] - datumNAP];
-      band(l0, l1, h0 - 0.25, h1 - 0.25, BRICK); band(h0 - 0.25, h1 - 0.25, h0, h1, COPING);
+      band(l0, l1, h0 - 0.25, h1 - 0.25, f.look === 'concrete' ? CONCRETE : BRICK); band(h0 - 0.25, h1 - 0.25, h0, h1, COPING);
     }
   }
   return m;
