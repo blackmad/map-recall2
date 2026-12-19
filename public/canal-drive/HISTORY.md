@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Shop tenants from David's 18 Dec ride (2026-12-19)
+
+- 11 note fixes are kept as data in `src/canalRecall/shopNoteFixes.ts` and applied to shop-templates.json by
+  `scripts/retail-ground/apply-note-fixes.ts` (idempotent; `shopNoteFixes.test.ts` checks the extract still carries them).
+  Fixed tenants: Fest, Dubble, Bestseller, Kringloop West, the kids' shop beside Ram's Roti, Nazar as a Turkish bakery,
+  Gideon Italiaander (new row, red), Aldi as its chain row (logo), Ekoplaza owning its corner with Snackcorner kept,
+  Evenstars as lingerie, and Gays & Gadgets.
+- Lingerie is now a generic category: OSM clothes=underwear/lingerie, lingerie-like names and the FSQ "Lingerie Store" label.
+  Gays & Gadgets and Underground Fetish get the leather/pride room that Mister B and ROB have.
+- Bikes outside shops are spaced by their own length, and big wheels are drawn with 12 sides instead of 6.
+- Source: Foursquare had the current tenant in every case where OSM was stale.
+
 ## Rail viaducts have shade and edges (2026-12-19)
 
 - David: "the viaduct really needs some shading/texture". Every deck and pier of `railBridge.ts` was one flat grey.
