@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## A terrace with shared bands shares its storey lines (2026-12-19)
+
+- David on the What's New "after" (note 85ec8220): "are the lines supposed to be continuous now? they don't seem to be".
+  The bands were on the run's lines, but in `?runDesign=houses` each house still multiplied the run's storey and ground
+  heights by its own factor (houseScaleFactor, 0.1-0.3 m steps), so the windows, sills and lintels stepped and the
+  bands broke round them. A house that takes run bands (no recipe, no row series, `?runBands` on) now uses the run's
+  scales alone; `?runBands=0` gives back the per-house factor. Lintels still differ a little where houses keep their own
+  window design (5.8-6.1 m on the Nassaukade run). runDesign.test.ts pins both.
+
 ## First-person street names: once in view, held on the street (2026-12-19)
 
 - David on Korte Prinsengracht (build 32fb98d): "why is this label here four times", and the labels were "stuttering/moving

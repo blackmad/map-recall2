@@ -156,7 +156,14 @@ test('houses: a house in no run is unchanged; a run member keeps crown and roof,
   const g = [...on.grids.values()].map(r => r.groundM), lim = (1 + GROUP_GROUND_SPREAD) / (1 - GROUP_GROUND_SPREAD) + 1e-9;
   assert.equal(g.length, 4);
   assert.ok(Math.max(...g) / Math.min(...g) <= lim, `ground heights within the house factor (${g})`);
-  assert.ok(new Set(g.map(x => x.toFixed(6))).size > 1, 'each house its own factor');
+  // Run bands on (default, note 85ec8220): a terrace shares its storey lines, so every member has the run's ground.
+  assert.equal(new Set(g.map(x => x.toFixed(6))).size, 1, `one storey line per run (${g})`);
+  const G = globalThis as { __canalRecallRunBands?: boolean };
+  G.__canalRecallRunBands = false;
+  let own: number[];
+  try { own = [...draw(row('fixture-run'), 'houses').grids.values()].map(r => r.groundM); } finally { delete G.__canalRecallRunBands; }
+  assert.ok(new Set(own.map(x => x.toFixed(6))).size > 1, '?runBands=0: each house its own factor');
+  assert.ok(Math.max(...own) / Math.min(...own) <= lim, `ground heights within the house factor (${own})`);
   resetRunDesignFlag('houses');
   let housesRoofs; try { housesRoofs = row('fixture-run').map(f => roofPlanForFeature(f as never)); } finally { resetRunDesignFlag(); }
   resetRunDesignFlag(false);
