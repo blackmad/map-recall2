@@ -617,9 +617,18 @@ export function flatSides(ring: readonly Vec2[], u: Vec2): ({ s: [number, number
   const stations = [...new Set(q.map(p => p[0]))].sort((a, b) => a - b);
   return ([1, -1] as const).map(side => {
     // Between two neighbouring corners the outermost edge is judged at the middle.
+    // A slanted end narrows the deck (both sides' slopes sum past END_CUT_SLOPE); a curved arm shifts both sides together at constant width.
     let i = 0, j = stations.length - 1;
-    while (i < j && outer((stations[i] + stations[i + 1]) / 2, side).slope > END_CUT_SLOPE) i++;
-    while (j > i && outer((stations[j - 1] + stations[j]) / 2, side).slope < -END_CUT_SLOPE) j--;
+    while (i < j) {
+      const mid = (stations[i] + stations[i + 1]) / 2, a = outer(mid, side).slope, b = outer(mid, -side as 1 | -1).slope;
+      if (a > END_CUT_SLOPE && a + b > END_CUT_SLOPE && a >= b) i++;
+      else break;
+    }
+    while (j > i) {
+      const mid = (stations[j - 1] + stations[j]) / 2, a = outer(mid, side).slope, b = outer(mid, -side as 1 | -1).slope;
+      if (a < -END_CUT_SLOPE && a + b < -END_CUT_SLOPE && a <= b) j--;
+      else break;
+    }
     if (j <= i) return undefined;
     const w = (s: number) => side * Math.max(...q.filter(p => p[0] === s).map(p => p[1] * side), outer(s, side).w);
     return { s: [stations[i], stations[j]], w: [w(stations[i]), w(stations[j])] };
@@ -638,6 +647,7 @@ function flatRows(ring: readonly Vec2[], u: Vec2, height: HeightFn, overWater: W
       const a = ring[k], b = ring[(k + 1) % n];
       // Signed along-distances of the edge's ends; it crosses the line where they change sign.
       const da = (a[0] - O[0]) * u[0] + (a[1] - O[1]) * u[1], db = (b[0] - O[0]) * u[0] + (b[1] - O[1]) * u[1];
+      if (Math.abs(da) < 1e-6) { const w = (a[0] - O[0]) * v[0] + (a[1] - O[1]) * v[1]; t0 = Math.min(t0, w); t1 = Math.max(t1, w); }
       if ((da > 0) === (db > 0) || da === db) continue;
       const t = da / (da - db), x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, w = (x - O[0]) * v[0] + (y - O[1]) * v[1];
       t0 = Math.min(t0, w); t1 = Math.max(t1, w);
@@ -648,6 +658,15 @@ function flatRows(ring: readonly Vec2[], u: Vec2, height: HeightFn, overWater: W
       water: overWater(c[0], c[1]), wL: overWater(L[0], L[1]), wR: overWater(R[0], R[1]), gL: height(L[0], L[1]), gR: height(R[0], R[1]), ...waterOutside(L, R, v, overWater, plein) });
   }
   return rows;
+}
+
+/** Local direction of a flat deck near `end` (0 = start, 1 = end): follows a curved/L-shaped arm instead of global `u`. */
+function endAxis(rows: readonly { s: number; c: Vec2 }[], end: 0 | 1, u: Vec2): Vec2 {
+  const r = end === 0 ? rows[0] : rows[rows.length - 1], dir = end === 0 ? -1 : 1;
+  const ref = end === 0 ? rows.find(q => q.s >= r.s + 2) ?? rows[rows.length - 1] : [...rows].reverse().find(q => q.s <= r.s - 2) ?? rows[0];
+  if (!ref || ref === r) return u;
+  const dx = (r.c[0] - ref.c[0]) * dir, dy = (r.c[1] - ref.c[1]) * dir, dl = Math.hypot(dx, dy);
+  return dl > 1 && (dx * u[0] + dy * u[1]) / dl > 0.5 ? [dx / dl, dy / dl] : u;
 }
 
 /**
@@ -662,45 +681,44 @@ export function flatDeckAprons(ring: readonly Vec2[], overWater: WaterTest, axis
   if (!(len > 0.2)) return [];
   const sides = flatSides(ring, u);
   const step = Math.max(1, len / 40), count = Math.max(2, Math.ceil(len / step));
-  let first: { s: number; c: Vec2; L: Vec2; R: Vec2 } | null = null, last: { s: number; c: Vec2; L: Vec2; R: Vec2 } | null = null;
+  const rows: { s: number; c: Vec2; L: Vec2; R: Vec2 }[] = [];
   for (let i = 0; i <= count; i++) {
     const s = f.along[0] + 0.05 + (len - 0.1) * i / count, O: Vec2 = [centre[0] + u[0] * s, centre[1] + u[1] * s];
     let t0 = Infinity, t1 = -Infinity;
     for (let k = 0; k < n; k++) {
       const a = ring[k], b = ring[(k + 1) % n];
       const da = (a[0] - O[0]) * u[0] + (a[1] - O[1]) * u[1], db = (b[0] - O[0]) * u[0] + (b[1] - O[1]) * u[1];
+      if (Math.abs(da) < 1e-6) { const w = (a[0] - O[0]) * v[0] + (a[1] - O[1]) * v[1]; t0 = Math.min(t0, w); t1 = Math.max(t1, w); }
       if ((da > 0) === (db > 0) || da === db) continue;
       const t = da / (da - db), x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, w = (x - O[0]) * v[0] + (y - O[1]) * v[1];
       t0 = Math.min(t0, w); t1 = Math.max(t1, w);
     }
     if (!(t1 - t0 > 0.5)) continue;
     const L: Vec2 = [O[0] + v[0] * t1, O[1] + v[1] * t1], R: Vec2 = [O[0] + v[0] * t0, O[1] + v[1] * t0];
-    const row = { s, c: [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2] as Vec2, L, R };
-    if (!first) first = row;
-    last = row;
+    rows.push({ s, c: [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2] as Vec2, L, R });
   }
-  if (!first || !last || first === last) return [];
+  if (rows.length < 2) return [];
   const out: Vec2[][] = [];
   for (const end of [0, 1] as const) {
-    const e = end === 0 ? first : last;
+    const e = end === 0 ? rows[0] : rows[rows.length - 1];
     if (!overWater(e.c[0], e.c[1]) && !overWater(e.L[0], e.L[1]) && !overWater(e.R[0], e.R[1])) continue;
     // Squared off past each side's corner, as flatDeckBody draws it.
     const past = sides.map(a => (a ? Math.max(0, end === 0 ? a.s[0] - e.s : e.s - a.s[1]) : 0));
     const O: Vec2 = [centre[0] + u[0] * e.s, centre[1] + u[1] * e.s], put = (i: 0 | 1, was: Vec2): Vec2 => (past[i] > 1e-6 ? [O[0] + v[0] * sides[i]!.w[end], O[1] + v[1] * sides[i]!.w[end]] : was);
     const L = put(0, e.L), R = put(1, e.R), r = { L, R, c: [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2] as Vec2 };
-    const dir = end === 0 ? -1 : 1, hw: Vec2 = [(r.L[0] - r.R[0]) / 2, (r.L[1] - r.R[1]) / 2];
+    const dir = end === 0 ? -1 : 1, hw: Vec2 = [(r.L[0] - r.R[0]) / 2, (r.L[1] - r.R[1]) / 2], eu = endAxis(rows, end, u);
     let land = -1;
     for (let d = 0.5; d <= DECK_REACH_MAX_M; d += 0.5) {
-      const cx = r.c[0] + u[0] * dir * d, cy = r.c[1] + u[1] * dir * d;
+      const cx = r.c[0] + eu[0] * dir * d, cy = r.c[1] + eu[1] * dir * d;
       if (!overWater(cx, cy) && !overWater(cx + hw[0], cy + hw[1]) && !overWater(cx - hw[0], cy - hw[1])) { land = d; break; }
     }
     if (land < 0) continue;
     // Overlap 0.2 m back into the footprint so the 1 m mask raster has no slit between ring and apron.
     const back = -0.2 - Math.max(...past), reach = land + ABUTMENT_DEPTH_M;
-    const L0: Vec2 = [r.L[0] + u[0] * dir * back, r.L[1] + u[1] * dir * back];
-    const R0: Vec2 = [r.R[0] + u[0] * dir * back, r.R[1] + u[1] * dir * back];
-    const R1: Vec2 = [r.R[0] + u[0] * dir * reach, r.R[1] + u[1] * dir * reach];
-    const L1: Vec2 = [r.L[0] + u[0] * dir * reach, r.L[1] + u[1] * dir * reach];
+    const L0: Vec2 = [r.L[0] + eu[0] * dir * back, r.L[1] + eu[1] * dir * back];
+    const R0: Vec2 = [r.R[0] + eu[0] * dir * back, r.R[1] + eu[1] * dir * back];
+    const R1: Vec2 = [r.R[0] + eu[0] * dir * reach, r.R[1] + eu[1] * dir * reach];
+    const L1: Vec2 = [r.L[0] + eu[0] * dir * reach, r.L[1] + eu[1] * dir * reach];
     const cross = (R0[0] - L0[0]) * (L1[1] - L0[1]) - (R0[1] - L0[1]) * (L1[0] - L0[0]);
     out.push(cross > 0 ? [L0, R0, R1, L1] : [L0, L1, R1, R0]);
   }
@@ -738,9 +756,9 @@ export function flatDeckBody(ring: readonly Vec2[], height: HeightFn, overWater:
       inner = Math.max(0, Math.min(all.length - 1, k - dir));
     }
     const r = end === 0 ? all[0] : all[all.length - 1];
-    const hw: Vec2 = [(r.L[0] - r.R[0]) / 2, (r.L[1] - r.R[1]) / 2];
+    const hw: Vec2 = [(r.L[0] - r.R[0]) / 2, (r.L[1] - r.R[1]) / 2], eu = endAxis(all, end, u);
     const at = (d: number): KitRow => {
-      const c: Vec2 = [r.c[0] + u[0] * dir * d, r.c[1] + u[1] * dir * d], L: Vec2 = [c[0] + hw[0], c[1] + hw[1]], R: Vec2 = [c[0] - hw[0], c[1] - hw[1]];
+      const c: Vec2 = [r.c[0] + eu[0] * dir * d, r.c[1] + eu[1] * dir * d], L: Vec2 = [c[0] + hw[0], c[1] + hw[1]], R: Vec2 = [c[0] - hw[0], c[1] - hw[1]];
       const z = Math.max(r.z, height(c[0], c[1]) + topLift), zL = Math.max(r.zL, height(L[0], L[1]) + topLift), zR = Math.max(r.zR, height(R[0], R[1]) + topLift);
       return { s: r.s + dir * d, c, n: r.n, L, R, z, zL, zR, water: overWater(c[0], c[1]), wL: overWater(L[0], L[1]), wR: overWater(R[0], R[1]), gL: height(L[0], L[1]), gR: height(R[0], R[1]), ...waterOutside(L, R, r.n, overWater, opts.plein) };
     };
