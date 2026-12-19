@@ -17,7 +17,7 @@ import type { MeshArrays } from './drape.js';
 import type { GroundLayer } from './groundCell.js';
 import { SURFACE_LAYERS } from './groundAudit.js';
 
-export const BED_RES_M = 0.5, BED_MIN_M2 = 1, BED_MAX_M2 = 60, BED_ENCLOSED = 0.8, BED_HIGH = 0.5, BED_UNDER_M = 0.045;
+export const BED_RES_M = 0.5, BED_MIN_M2 = 1, BED_MAX_M2 = 80, BED_ENCLOSED = 0.8, BED_HIGH = 0.5, BED_UNDER_M = 0.045;
 /** Steps under this are no pit; over BED_MAX_STEP_M they are another class (seamTears.ts SEAM_MAX_DZ_M). */
 export const BED_MIN_STEP_M = 0.05, BED_MAX_STEP_M = 0.3;
 /** Neighbouring green samples this far apart in height are two pieces (a verge at pavement height beside a bed). */
