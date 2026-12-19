@@ -561,7 +561,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // they hide no land: the ground below it is drawn, where no lower street turns out to cover it (underDeckLand.ts) (the Ringweg-West fly-over stood over a hole).
   const underDeckQuads = new UnderDeckQuads(step);
   // A dry overpass stands over an open street in the default drawing too: the Westerdokskade ran into a hole there (the sky showed through).
-  const overpasses = input.settle ? [] : surface.decks.filter(d => isDryOverpass(d.profile.id));
+  // So does a dry way deck over streets (wayDecks.ts passesUnder): its own polygons hid the land below, and the Ringweg-West's
+  // and Ringweg-Oost's cycle paths had strips of sky beside them.
+  const overpasses = input.settle ? [] : surface.decks.filter(d => isDryOverpass(d.profile.id) || (d.profile.family === DRY_WAY_DECK && !d.profile.registered && !!d.profile.under?.length && reachesCell(d.profile.bbox)));
   const landUnderDeck = (x: number, y: number, h: number) => (input.settle ? surface.decks.length > 0 && !keepsLandCulled(x, y) : overpasses.some(d => surface.streetUnder(d, x, y) && x > d.profile.bbox[0] - h && x < d.profile.bbox[2] + h && y > d.profile.bbox[1] - h && y < d.profile.bbox[3] + h)) && [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => surface.deckWeight(x + dx, y + dy) >= 1 && surface.height(x + dx, y + dy) - surface.ground(x + dx, y + dy) >= UNDER_DECK_LAND_M);
   // So does the land round such a deck's edge and on a street's floor under a rail bridge: where street and land part by
   // more than a kerb there, the sky showed through the step (underDeckSeal.ts, lane viaduct-soffit-20261219).

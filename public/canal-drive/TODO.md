@@ -50,6 +50,9 @@ windows. Not started; ground work has the week's budget.
   Isolatorweg (the photos show no wall at the bank), 858175204 Diemen Zuid (no photo within 45 m), 408640599 (the path itself climbs
   to the deck), and four at Holendrecht (1564763544, 181863416, 222610227, 222610230): the photo
   recording_2024-10-18_11-02-58_00093 shows a steep tiled slope up to the deck, not a wall. They need a slope steeper than the planner allows.
+- Under the ring roads' decks: the ground still heaves or has gaps at Ringweg-West (4.85585,52.40615), Ringweg-Oost (4.97235,52.36745),
+  the Klimopbrug (4.92298,52.39307) and Sloterdijk (4.83880,52.38770). Johan van Hasseltweg over the Nieuwe Leeuwarderweg
+  (4.91975,52.38945): the junction has steps across it; the road below lies 2 to 3 m under the deck in the relief, less than in reality.
 - Station sweep of 2026-12-19, not looked into yet: Ganzenhoef (pillar on the Strandvlietpad, 4.97157,52.32557), Sloterdijk (cycle path
   ends at a parapet, 4.83720,52.38759), RAI (low wall across a cycle path, 4.89087,52.33617), Muiderpoort (Oosterspoorplein heaves up,
   jagged deck edge, 4.93083,52.36041), strips of sky in the ground at Centraal west (4.89615,52.37995) and Duivendrecht
