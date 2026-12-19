@@ -1,0 +1,18 @@
+{
+ "pair": "ride-000",
+ "sheet": "artifacts/ground-sheet/soffit-blind",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "the cycle path runs through in 2; in 1 it stops short and paving spikes stand up against the wall; 2 still has one upright paving slab in the wall",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "29e4afd85c68cc8932fd9a269274da11c7765d8e",
+   "after": "1668d19fc3bead83f3485c8dbede45138ac82f3c"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/quay/answer.txt"
+}
