@@ -406,7 +406,8 @@ async function main(): Promise<void> {
   for (const r of after) {
     const known = KNOWN_FAILING[r.id];
     if (r.failures.length && !known) problems.push(`${r.id}: fails (${r.failures.join('; ')}) and is not in check-viaducts.known.json`);
-    if (!r.failures.length && known && !only) problems.push(`${r.id}: passes now: take it off check-viaducts.known.json`);
+    // The known list is the default's: one the level model mends is said, and stays on the list while the default fails it.
+    if (!r.failures.length && known && !only) { if (process.argv.includes('--levels')) console.log(`mended by the level model: ${r.id} (known to fail without it)`); else problems.push(`${r.id}: passes now: take it off check-viaducts.known.json`); }
   }
   // Edge faults: a ratchet on every measured record's reading (check-viaducts.edges.json).
   for (const r of after) {

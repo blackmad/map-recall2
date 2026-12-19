@@ -490,6 +490,9 @@ export class GroundStore {
       this.modelFolded = true;
       const L = (p: readonly [number, number]) => toLocal(p[0], p[1]);
       for (const e of this.modelEnvelopes.envelopes) {
+        // A way a dry overpass replaces (BRU0095, the Haarlemmer Houttuinen viaduct) is open by its own measured spans: the model's
+        // envelope only cut its end walls away (the sky showed through beside the Westerdokskade).
+        if (isDryOverpassReplaced(`OSM${e.upper}`)) continue;
         const ring = e.ring.map(L);
         this.envelopeList.push({ id: e.id, rings: [ring], top: e.top - datum, ...(e.rail ? { depth: RAIL_DECK_DEPTH_M } : {}), levels: [{ ring, z: e.nap - datum, grad: slopeOf(L(e.from), e.nap, L(e.to.at), e.to.nap) }] });
       }
@@ -642,7 +645,10 @@ export class GroundStore {
     // Streets under a rail bridge on their own level, not on AHN's climb to the embankment (underRail.ts).
     // The tunnel and street-dip planners keep reading AHN's own (street-dips-v1 was planned on it).
     if (this.options.underRail !== false) {
-      if (this.floorCapsOn && this.options.crossings !== false) this.underRailFloors = floorsOffRecords(this.drawnRecords.filter(r => r.reviewed && r.plan.decks.length).map(r => r.zone.map(p => toLocal(p[0], p[1]) as Vec2)));
+      if (this.floorCapsOn && this.options.crossings !== false) {
+        const zones = (list: readonly CrossingRuntime[]) => list.filter(r => r.reviewed && r.plan.decks.length).map(r => r.zone.map(p => toLocal(p[0], p[1]) as Vec2));
+        this.underRailFloors = floorsOffRecords(zones(this.drawnRecords), undefined, this.options.levels === true ? zones(this.records.filter(r => r.game?.levelsOff)) : []);
+      }
       this.plannerRelief ??= this.surface.relief; this.surface.relief = underRailRelief(this.surface.relief, relief.sceneDatumNAP, this.underRailFloors);
     }
     if (trialOn(this.options.trials, 'deckBisect')) this.surface.bisectStations = true;

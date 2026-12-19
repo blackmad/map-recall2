@@ -24,8 +24,8 @@ const BUCKET = 64, key = (i: number, j: number) => (i + 4096) * 8192 + (j + 4096
 
 /** With the crossing register's decks drawn (groundStore floorCapsOn), a record sets the street's level under its own deck: a floor this near its zone stands down, metres. */
 export const RECORD_NEAR_M = 10;
-/** The floors no record owns (`zones`: the drawn records' zones, scene metres). */
-export function floorsOffRecords(zones: readonly (readonly Vec2[])[], floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): UnderRailFloor[] {
+/** The floors no record owns (`zones`: the drawn records' zones, scene metres). One in the zone of a record left as the default draws it (`asDefault`, levelsOff) stays. */
+export function floorsOffRecords(zones: readonly (readonly Vec2[])[], floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[], asDefault: readonly (readonly Vec2[])[] = []): UnderRailFloor[] {
   const near = (zone: readonly Vec2[], [x, y]: Vec2): boolean => {
     let inside = false;
     for (let i = 0, j = zone.length - 1; i < zone.length; j = i++) {
@@ -35,7 +35,8 @@ export function floorsOffRecords(zones: readonly (readonly Vec2[])[], floors: re
     }
     return inside;
   };
-  return floors.filter(f => !f.pts.some(p => { const q = toLocal(p[0], p[1]) as Vec2; return zones.some(z => near(z, q)); }));
+  const meets = (f: UnderRailFloor, rings: readonly (readonly Vec2[])[]) => f.pts.some(p => { const q = toLocal(p[0], p[1]) as Vec2; return rings.some(z => near(z, q)); });
+  return floors.filter(f => !meets(f, zones) || meets(f, asDefault));
 }
 
 /** The relief with every floor applied: the same function where none lies. */

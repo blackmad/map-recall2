@@ -30,4 +30,5 @@ test('a floor stands down near a drawn crossing record\'s zone, whose own street
   assert.equal(floorsOffRecords([square(-5)], [floor]).length, 0, 'its start lies in the zone');
   assert.equal(floorsOffRecords([square(-18)], [floor]).length, 0, '8 m off');
   assert.equal(floorsOffRecords([square(-40)], [floor]).length, 1, '30 m off');
+  assert.equal(floorsOffRecords([square(-5)], [floor], [square(0)]).length, 1, 'kept for a record left as the default draws it');
 });
