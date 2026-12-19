@@ -3,6 +3,20 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "Underpasses open across the whole city",
+      "text": "At station RAI the street under the A10 is back; you looked through a hole in it at the sky. The Oostertoegang by Centraal is a steel bridge on brick piers now, with nothing standing in the road. Outside the ring, paths run level under the viaducts too, as by the ArenA.",
+      "where": [4.8903, 52.33646],
+      "images": [
+        {"src": "whats-new/2026-12-19/rai-street-before.png", "guard": {"after": "whats-new/2026-12-19/rai-street-after.png"}, "alt": "Riding to the A10 at station RAI: the street ends at a ledge at deck height, with a piece of sky in the ground", "caption": "Before"},
+        {"src": "whats-new/2026-12-19/rai-street-after.png", "alt": "The same spot: the street runs on between the columns under the A10", "caption": "After"},
+        {"src": "whats-new/2026-12-19/oostertoegang-before.png", "guard": {"after": "whats-new/2026-12-19/oostertoegang-after.png", "target": [0.28, 0.15, 0.6, 0.42]}, "alt": "The Oostertoegang by Centraal: cut-off brick arches and dark slabs stand across the road and cycle path", "caption": "Before"},
+        {"src": "whats-new/2026-12-19/oostertoegang-after.png", "alt": "The same spot: an open road under steel decks on brick piers", "caption": "After"},
+        {"src": "whats-new/2026-12-19/bijlmer-underpass-before.png", "guard": {"after": "whats-new/2026-12-19/bijlmer-underpass-after.png"}, "alt": "The cycle path by the ArenA under the tracks, torn and heaved, with paving and a wall block across it", "caption": "Before"},
+        {"src": "whats-new/2026-12-19/bijlmer-underpass-after.png", "alt": "The same path, level and straight beside a concrete wall", "caption": "After"}
+      ]
+    },
+    {
+      "date": "2026-12-19",
       "title": "More viaducts you can ride under",
       "text": "Station platforms no longer drop a wall across the street below, as on the Aletta Jacobslaan, and seven more streets run level under the tracks instead of over a hump.",
       "where": [

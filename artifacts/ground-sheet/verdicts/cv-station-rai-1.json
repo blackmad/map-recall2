@@ -1,0 +1,18 @@
+{
+ "pair": "cv-station-rai-1",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/sheet",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 2 rides under the wide deck between columns like the photo; panel 1's road ends at a raised edge with a sky-coloured hole at left",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "461ac540eca0a1b6979a2e101116749855ca4291",
+   "after": "6901b507eb12c4e8fe7ab611bc9042992ee66195"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/answer3.txt"
+}

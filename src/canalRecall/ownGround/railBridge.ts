@@ -198,6 +198,8 @@ export interface MasonryViaductBox {
    * and drew brick arch pieces hanging over the cycle path, a wall beside it and arches over the water.
    */
   archMaxX?: number;
+  /** The decks stand on brick piers with a stone cap right across them, not on concrete columns under a crosshead. */
+  brickPiers?: boolean;
 }
 
 /** Evidenced 19th-century brick-arch railway viaduct corridors (local metres). */
@@ -210,8 +212,10 @@ export const MASONRY_VIADUCT_BOXES: readonly MasonryViaductBox[] = [
   { id: 'haarlemmer-houttuinen-bogen', label: 'Haarlemmer Houttuinen brick-arch rail viaduct (De Bogen)', minX: -1088, maxX: -630, minY: 1300, maxY: 1747, eastTaperM: 80,
     // The Westerdok's west bank under the tracks (the water mask, x -710 at 4.88955, 52.38289): the arches end there.
     archMaxX: -710 },
-  // Oostertoegang historic brick-arch rail viaduct east of Centraal (4.9015..4.9065, 52.3770..52.3792).
-  { id: 'oostertoegang-viaduct', label: 'Oostertoegang brick-arch rail viaduct', minX: 102, maxX: 442, minY: 774, maxY: 1017 },
+  // Oostertoegang, east of Centraal (4.9015..4.9065, 52.3770..52.3792): steel decks on brick piers with stone caps and no
+  // arch anywhere (panoramas TMX7316010203-002532_pano_0000_001849 and _001584, 2022). Drawn as arches until 2026-12-19,
+  // with the shops' dark infill of De Bogen standing across the road.
+  { id: 'oostertoegang-viaduct', label: 'Oostertoegang steel decks on brick piers', minX: 102, maxX: 442, minY: 774, maxY: 1017, archMaxX: 102, brickPiers: true },
 ];
 
 /** Midpoints (local metres) of the ~1.1 m gaps between adjacent ~6 m under-viaduct retail bays along Haarlemmer Houttuinen (De Bogen). */
@@ -260,6 +264,9 @@ function placeMasonryPiers(sites: readonly { s: number }[], st: readonly RailDec
 
 /** A steel girder span's wall pier is brick by the Haarlemmer Houttuinen and the Westerdokskade (panorama Track14_Sphere_00114), where the corridor's arches have ended; concrete elsewhere. */
 const brickPierAt = (p: Vec2): boolean => MASONRY_VIADUCT_BOXES.some(b => b.archMaxX !== undefined && p[0] >= b.archMaxX && p[0] <= b.maxX + 30 && p[1] >= b.minY && p[1] <= b.maxY);
+
+/** Whether the pier at `p` is one of a box's brick piers (MasonryViaductBox.brickPiers). */
+const brickPierBox = (p: Vec2): boolean => MASONRY_VIADUCT_BOXES.some(b => b.brickPiers && p[0] >= b.minX && p[0] <= b.maxX && p[1] >= b.minY && p[1] <= b.maxY);
 
 export function isMasonryViaduct(x: number, y: number): boolean {
   return MASONRY_VIADUCT_BOXES.some(b => x >= b.minX && x <= Math.min(b.maxX, b.archMaxX ?? b.maxX) && y >= b.minY && y <= b.maxY);
@@ -339,6 +346,11 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
         // an impost-high pier left a hole through the spandrel over every pier).
         box(mesh, pc, q.n, pHalf, PIER.masonryHalfLen, springZ + PIER.impostH, q.soffit - ARCH_CROWN_M, C.brick, false);
       }
+    } else if (brickPierBox(q.p)) {
+      // Brick right across the deck, its stone cap under the girders.
+      const half = Math.max(0.5, width / 2 - 0.1), cap = input.far ? 0 : PIER.impostH;
+      shaft(mesh, c, q.n, half, PIER.masonryHalfLen, g, q.soffit - cap, C.brick, input.far);
+      if (cap) box(mesh, c, q.n, half + 0.05, PIER.masonryHalfLen + 0.06, q.soffit - cap, q.soffit, C.archTrim, false);
     } else if (input.far || (concreteGirder && !(q.soffit - g >= PIER_WALL_UNDER_M && besidePassage(q)))) {
       // A pier wall across the deck (girder spans on the banks; the far ring's columns).
       shaft(mesh, c, q.n, Math.max(0.5, width / 2 - 0.4), PIER.halfLen, g, q.soffit, brickPierAt(q.p) ? C.brick : C.pier, input.far);

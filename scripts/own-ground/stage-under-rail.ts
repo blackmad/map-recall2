@@ -2,7 +2,7 @@
 // under a rail bridge (underRail.ts). A street's centreline is sampled every metre; the stretch under rail bridge ways
 // (stretches closer than JOIN_M joined: the Westerdokskade passes under a dozen tracks) is widened at both ends to the
 // lowest ground within RIM_M, and where the relief stands HUMP_MIN_M over the line between those rims, the line is its floor.
-//   node --import tsx scripts/own-ground/stage-under-rail.ts [--dry]
+//   node --import tsx scripts/own-ground/stage-under-rail.ts [--dry] [--to=<folder>]     CANAL_AREA=city: every cell
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
@@ -11,7 +11,7 @@ import { inPolygon } from '../../src/canalRecall/ownGround/levels/levels.ts';
 import { ringCells } from './levels/ringCells.ts';
 
 type V = [number, number];
-const ROOT = 'public/data/extracts/amsterdam', RAIL_HALF_M = 2.6, JOIN_M = 12, RIM_M = 15, OUT = 'src/canalRecall/ownGround/underRailFloors.json';
+const ROOT = 'public/data/extracts/amsterdam', RAIL_HALF_M = 2.6, JOIN_M = 12, RIM_M = 15, TO = process.argv.find(a => a.startsWith('--to='))?.slice(5) ?? 'src/canalRecall/ownGround', OUT = `${TO}/underRailFloors.json`;
 const HALF: Record<string, number> = { primary: 6, secondary: 5.5, tertiary: 4.5, residential: 3.5, unclassified: 3.5, living_street: 3, service: 2.5, pedestrian: 3, cycleway: 2, footway: 1.5, path: 1.5 };
 /** Streets left as AHN has them: on their floor the check still finds the track itself under 2.5 m up, so the rails' level there is not over a street (a yard, a ramp or a rail way wrongly tagged a bridge); check:under-rail, 2026-12-19. */
 const EXCLUDED = new Set([1023788384, 1024339129, 1024339130, 604727373, 112515068, 43278123, 532747587, 737950168, 1361458551, 1389653794, 35400277, 35400278]);
@@ -27,6 +27,10 @@ const PANORAMA = new Map([
   // ... ribbed grey cladding, a pale painted abutment, and the grey panels of the station hall at Zuid.
   [35582942, 'TMX7316010203-002918_pano_0000_000110'], [1014938186, 'b_20241121_1354_Track01_Sphere_00269'],
   [1284599850, 'TMX7316010203-002473_pano_0005_001110'], [66188104, 'TMX7316010203-002473_pano_0005_001110'],
+  // Outside the ring, seen 2026-12-19: pale tiles up to the deck on both sides of the station at Bijlmer, jointed concrete north of it.
+  [1066645308, 'recording_2024-10-24_07-57-43_01983'], [1482305034, 'recording_2024-10-24_07-57-43_01996'], [7051327, 'recording_2024-10-24_07-57-43_01994'],
+  [700438205, 'TMX7316010203-002608_pano_0000_000633'],
+  // Not 38751333 (Van der Madeweg) nor 909763528 (Isolatorweg): the photos show the stations' own rooms set back, no wall at the bank.
 ]);
 /** Streets a floor does not help, drawn as today, each with its reason. */
 const AS_TODAY = new Map([[408640599, 'the cycle path climbs from -2.6 to 3.3 m NAP, the deck, just past the floor: a fault of the path, the floor changes nothing (lost the blind review of 2026-12-19)']]);
@@ -35,7 +39,7 @@ const AS_TODAY = new Map([[408640599, 'the cycle path climbs from -2.6 to 3.3 m 
  * BANK_CLIFF (60 degrees) the street cannot close without a wall and is drawn as today (BACK, with the reason). The blind
  * review of 2026-12-19 took an unwalled bank of 1.3 m/m and tied ones of 1.5 to 1.7; the two it refused stood at 2.0 and 2.4.
  */
-const BANK_SLOPE = 1, BANK_CLIFF = 1.7, BANK_MAX_M = 6, BACK = 'src/canalRecall/ownGround/underRailBack.json';
+const BANK_SLOPE = 1, BANK_CLIFF = 1.7, BANK_MAX_M = 6, BACK = `${TO}/underRailBack.json`;
 /** A floor stops this far short of the next street's edge, so the step between the two levels lies on the pavement, not on the road. */
 const STEP_ROOM_M = 1.2;
 const read = async (p: string) => { const b = readFileSync(`${ROOT}/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };

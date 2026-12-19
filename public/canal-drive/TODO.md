@@ -22,6 +22,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   lane/under-rail-20261219: `fitLightDeck`, `toBankTops`) lifts such decks level from bank to bank; it leaves a small gap behind the
   quay coping at the deck corners, and has no tests or ring check yet.
 - Still blocked near there (check:footbridge-ends, cell -4_0): ways 168588073, 975251428, 975251430, by a deck or paving.
+
+
 ## Hand-built models in the ground: what is left (2026-12-19)
 
 - 94 models still have over 30 % of their walls more than 0.3 m under the drawn ground (`stage-model-bases.ts` lists why each is left).
@@ -68,6 +70,21 @@ windows. Not started; ground work has the week's budget.
   - a raised track bed's side wall at a bridge's end across a skew street: 739107380, 30768416 (railTracks.ts: `decked` false, walls to the land).
   - Centraal's passage wall along the line: 1014938186; not looked at: 526583461, 777304341, 1150459011, 609828090, 83012559.
   - low decks at the Dijksgracht (1178529647, 738245705, 328849644): check the rail levels.
+- Streets still drawn as before under the tracks (`underRailBack.json`, whole city): 38751333 Van der Madeweg and 909763528
+  Isolatorweg (the photos show no wall at the bank), 858175204 Diemen Zuid (no photo within 45 m), 408640599 (the path itself climbs
+  to the deck), and four at Holendrecht (1564763544, 181863416, 222610227, 222610230): the photo
+  recording_2024-10-18_11-02-58_00093 shows a steep tiled slope up to the deck, not a wall. They need a slope steeper than the planner allows.
+- Under the ring roads' decks: the ground still heaves or has gaps at Ringweg-West (4.85585,52.40615), Ringweg-Oost (4.97235,52.36745),
+  the Klimopbrug (4.92298,52.39307) and Sloterdijk (4.83880,52.38770). Johan van Hasseltweg over the Nieuwe Leeuwarderweg
+  (4.91975,52.38945): the junction has steps across it; the road below lies 2 to 3 m under the deck in the relief, less than in reality.
+- `npm run check:deck-sky -- --places=…` also finds sky at Centraal east (554 rays near local 266,865) and Muiderpoort (2106,-986 and
+  2088,-1066), the same before and after the citywide change.
+- Station sweep of 2026-12-19, not looked into yet: Ganzenhoef (pillar on the Strandvlietpad, 4.97157,52.32557), Sloterdijk (cycle path
+  ends at a parapet, 4.83720,52.38759), RAI (low wall across a cycle path, 4.89087,52.33617), Muiderpoort (Oosterspoorplein heaves up,
+  jagged deck edge, 4.93083,52.36041), strips of sky in the ground at Centraal west (4.89615,52.37995) and Duivendrecht
+  (4.93519,52.32346), Noord (service road, 4.93299,52.40282), a floating roof slab at Gein (4.98821,52.29615). `rail-infra-buildings.json`
+  still lists arch infill for buildings at the Oostertoegang, if there are any: rebuild it when it is next published.
+
 - 4 streets wait for a panorama or a better bank (`underRailBack.json`): 38751333 and 909763528 (the photo shows no bank wall), 858175204
   (no photo within 45 m), 408640599 (the path itself climbs to the deck).
 - The new walls end as free-standing tips where the bank behind falls away (up-1413821200, up-35582942).
@@ -86,6 +103,8 @@ windows. Not started; ground work has the week's budget.
 - Haarlemmer Houttuinen west abutment (4.8892,52.3825): the concrete wall stands alone; the photo shows it running on along the ramp.
 - `npm run check:under-rail-edges`: one tall open edge, 1112816184 (4.93662,52.40548, 2.6 m); steps on the line at 27557629, 119160865,
   161975536, 183558810, 48798133, 66188104; the rest are single grid points.
+
+
 - **Viaduct soffit, piece 2 (David's ride on build 32fb98d):** one closed soffit under the rail decks at the Westerdok (panoramas
   show riveted beams, then a concrete slab; we draw separate girders with sky between), the generated wall only where the deck is,
   deck-end edges, and Tussen de Bogen (0.74 km: blank brown boxes, no arches, a blue strip in a sunken channel).

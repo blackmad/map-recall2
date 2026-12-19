@@ -1,14 +1,15 @@
 // Sky through the rail bridges' decks (lane viaduct-decks-20261219; David: "still seeing through to the sky"): from rider height a ray
 // straight up at every GRID_M inside a deck's surveyed outline (railDeckRings.json) and within REACH_M of its tracks' slabs; one that meets
 // no structure sees the sky. A place passes with none.
-//   node --import tsx scripts/own-ground/check-deck-sky.ts [--json=<file>]
+//   node --import tsx scripts/own-ground/check-deck-sky.ts [--json=<file>] [--places=<json of [name, lng, lat]>]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { buildCell, type BuiltCell } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 
 type V = [number, number];
-const PLACES: [string, number, number][] = [['westerdokskade', 4.8905, 52.38245], ['de-bogen-bickers', 4.8884, 52.3832], ['planciusstraat', 4.88418, 52.38556], ['muiderpoort', 4.9310, 52.3609], ['metro-amstel', 4.9179, 52.3462], ['houttuinen-road-deck', 4.89024, 52.38212]];
+const more = process.argv.find(a => a.startsWith('--places='))?.slice(9);
+const PLACES: [string, number, number][] = more ? JSON.parse(readFileSync(more, 'utf8')) : [['westerdokskade', 4.8905, 52.38245], ['de-bogen-bickers', 4.8884, 52.3832], ['planciusstraat', 4.88418, 52.38556], ['muiderpoort', 4.9310, 52.3609], ['metro-amstel', 4.9179, 52.3462], ['houttuinen-road-deck', 4.89024, 52.38212]];
 const GRID_M = 0.5, REACH_M = 7, HALF_M = 45, only = process.argv.find(a => a.startsWith('--only='))?.slice(7).split(',');
 const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 const decks = (JSON.parse(readFileSync(process.argv.find(a => a.startsWith('--rings='))?.slice(8) ?? 'src/canalRecall/ownGround/railDeckRings.json', 'utf8')) as { id: string; ring: V[] }[]).map(d => ({ id: d.id, ring: d.ring.map(p => toLocal(p[0], p[1]) as V) }));
