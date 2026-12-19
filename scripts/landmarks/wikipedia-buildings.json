@@ -1,0 +1,1309 @@
+{
+ "note": "Named buildings with a Dutch Wikipedia article that none of the landmark lists held (2026-12-19 review of an outside sweep). Identity checked against the article intro, the BAG pand under the Wikidata point (bag-tiles z14) and the models; identity \"check-pand\" means the article is right but the pand must be picked again before modelling. Ride visibility: scripts/building-recipes/ride-visibility.ts scorer, 600 routes, seed 7 (same scale as dominant-building-backlog.json, where rank 50 is about 500,000). Order: centre (<=1.2 km from the Dam), then 1.2-3 km, then 3-6 km, each by ride visibility.",
+ "skipped": [
+  {
+   "name": "Nieuwe Waalse Kerk",
+   "reason": "already modelled (nieuwe-waalse-kerk, PR 415)"
+  },
+  {
+   "name": "Cinema Parisien",
+   "reason": "defunct since 1987; the pand under the article point is a 1991 building, so the cinema building is gone"
+  },
+  {
+   "name": "Nöggerath Theater",
+   "reason": "part of the Tuschinski complex since 1986 (Reguliersbreestraat 34); belongs with the Tuschinski model, not a separate landmark"
+  },
+  {
+   "name": "VOC Lijnbaan (Kattenburg)",
+   "reason": "no Wikidata item with coordinates found under that name; the Admiraliteitslijnbaan is queued"
+  },
+  {
+   "name": "Gebouw Kosmos, Rozentheater, smallest house, KNAW, Stelling van Amsterdam",
+   "reason": "covered under other names or mislinked (outside sweep)"
+  }
+ ],
+ "buildings": [
+  {
+   "name": "Flesseman",
+   "wikidata": "Q124477709",
+   "nlwiki": "Flesseman",
+   "pandIds": [
+    "0363100012183062"
+   ],
+   "latLng": [
+    52.37195,
+    4.90074
+   ],
+   "articleYear": 1927,
+   "bag": {
+    "footprintM2": 553,
+    "heightM": 24.13,
+    "year": 1927
+   },
+   "damKm": 0.53,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 63044,
+    "routeMetres": 2795,
+    "routes": 33
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Rokin Plaza",
+   "wikidata": "Q2237418",
+   "nlwiki": "Rokin Plaza",
+   "pandIds": [
+    "0363100012165126"
+   ],
+   "latLng": [
+    52.3722,
+    4.89258
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 932,
+    "heightM": 24.57,
+    "year": 1982
+   },
+   "damKm": 0.11,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 60467,
+    "routeMetres": 4470,
+    "routes": 91
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Huis met de Kolommen",
+   "wikidata": "Q2433490",
+   "nlwiki": "Huis met de Kolommen",
+   "pandIds": [
+    "0363100012179338"
+   ],
+   "latLng": [
+    52.36486,
+    4.89344
+   ],
+   "articleYear": 1672,
+   "bag": {
+    "footprintM2": 377,
+    "heightM": 20.58,
+    "year": 1672
+   },
+   "damKm": 0.92,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 52765,
+    "routeMetres": 3540,
+    "routes": 62
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Hamer en Bouwershofje",
+   "wikidata": "Q32382170",
+   "nlwiki": "Hamer en Bouwershofje",
+   "pandIds": [
+    "0363100012168505"
+   ],
+   "latLng": [
+    52.37467,
+    4.87691
+   ],
+   "articleYear": 1878,
+   "bag": {
+    "footprintM2": 370,
+    "heightM": 12.23,
+    "year": 1876
+   },
+   "damKm": 1.12,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 30703,
+    "routeMetres": 1020,
+    "routes": 10
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Bloemgrachtkerk",
+   "wikidata": "Q17302687",
+   "nlwiki": "Bloemgrachtkerk",
+   "pandIds": [
+    "0363100012168159"
+   ],
+   "latLng": [
+    52.37475,
+    4.88023
+   ],
+   "articleYear": 1880,
+   "bag": {
+    "footprintM2": 279,
+    "heightM": 14.07,
+    "year": 1860
+   },
+   "damKm": 0.9,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 28788,
+    "routeMetres": 2530,
+    "routes": 22
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Nassaubioscoop",
+   "wikidata": "Q4342649",
+   "nlwiki": "Nassaubioscoop",
+   "pandIds": [
+    "0363100012168624"
+   ],
+   "latLng": [
+    52.38049,
+    4.88123
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 222,
+    "heightM": 10.81,
+    "year": 1848
+   },
+   "damKm": 1.16,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 21912,
+    "routeMetres": 1780,
+    "routes": 20
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Doelenzaal",
+   "wikidata": "Q2065999",
+   "nlwiki": "Doelenzaal",
+   "pandIds": [
+    "0363100012171184"
+   ],
+   "latLng": [
+    52.36925,
+    4.89775
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 706,
+    "heightM": 20.49,
+    "year": 1883
+   },
+   "damKm": 0.53,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 17736,
+    "routeMetres": 3385,
+    "routes": 43
+   },
+   "identity": "check-pand",
+   "note": "Article: the hall was housed at Kloveniersburgwal 87-89 (1883); confirm the building stands and is not already drawn by the ordinary models on the neighbouring pands."
+  },
+  {
+   "name": "Karthuizerhofje (Huiszittenweduwenhof)",
+   "wikidata": "Q2856405",
+   "nlwiki": "Huiszittenweduwenhof",
+   "pandIds": [
+    "0363100012169487"
+   ],
+   "latLng": [
+    52.37863,
+    4.88168
+   ],
+   "articleYear": 1650,
+   "bag": {
+    "footprintM2": 2374,
+    "heightM": 11.14,
+    "year": 1650
+   },
+   "damKm": 1,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 9411,
+    "routeMetres": 1180,
+    "routes": 18
+   },
+   "identity": "check-pand",
+   "note": "Hofje of 1650 by Daniel Stalpaert, Karthuizersstraat; the court is several pands around a garden."
+  },
+  {
+   "name": "Huis Van Brienen",
+   "wikidata": "Q17287512",
+   "nlwiki": "Huis Van Brienen",
+   "pandIds": [
+    "0363100012176740"
+   ],
+   "latLng": [
+    52.37067,
+    4.88653
+   ],
+   "articleYear": 1625,
+   "bag": {
+    "footprintM2": 258,
+    "heightM": 16.83,
+    "year": 1720
+   },
+   "damKm": 0.53,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 7802,
+    "routeMetres": 1115,
+    "routes": 15
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Candida",
+   "wikidata": "Q2178408",
+   "nlwiki": "Candida (Amsterdam)",
+   "pandIds": [
+    "0363100012168537"
+   ],
+   "latLng": [
+    52.37524,
+    4.89178
+   ],
+   "articleYear": 1932,
+   "bag": {
+    "footprintM2": 366,
+    "heightM": 32.83,
+    "year": 1932
+   },
+   "damKm": 0.26,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 7065,
+    "routeMetres": 890,
+    "routes": 7
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Armeens-Apostolische Kerk",
+   "wikidata": "Q17308161",
+   "nlwiki": "Armeens-Apostolische Kerk (Amsterdam)",
+   "pandIds": [
+    "0363100012182791"
+   ],
+   "latLng": [
+    52.37172,
+    4.90217
+   ],
+   "articleYear": 1713,
+   "bag": {
+    "footprintM2": 306,
+    "heightM": 16.86,
+    "year": 1714
+   },
+   "damKm": 0.63,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 6247,
+    "routeMetres": 230,
+    "routes": 2
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Makelaers Comptoir",
+   "wikidata": "Q2743668",
+   "nlwiki": "Makelaers Comptoir",
+   "pandIds": [
+    "0363100012168268"
+   ],
+   "latLng": [
+    52.37544,
+    4.89281
+   ],
+   "articleYear": 1634,
+   "bag": {
+    "footprintM2": 1283,
+    "heightM": 16.97,
+    "year": 1905
+   },
+   "damKm": 0.26,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 3204,
+    "routeMetres": 125,
+    "routes": 1
+   },
+   "identity": "check-pand",
+   "note": "Article: small 17th-century guild house at Nieuwezijds Voorburgwal 75 (corner Nieuwe Nieuwstraat), but the matched pand is 1,283 m2 built 1905. Pick the guild-house pand before modelling."
+  },
+  {
+   "name": "Vredenburgh",
+   "wikidata": "Q11721744",
+   "nlwiki": "Vredenburgh (Amsterdam)",
+   "pandIds": [
+    "0363100012171648"
+   ],
+   "latLng": [
+    52.37536,
+    4.90042
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 483,
+    "heightM": 12.85,
+    "year": 1746
+   },
+   "damKm": 0.55,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 2521,
+    "routeMetres": 105,
+    "routes": 1
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Accijnshuis",
+   "wikidata": "Q1837382",
+   "nlwiki": "Accijnshuis (Amsterdam)",
+   "pandIds": [
+    "0363100012172024"
+   ],
+   "latLng": [
+    52.37525,
+    4.89744
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 73,
+    "heightM": 14.83,
+    "year": 1638
+   },
+   "damKm": 0.37,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 2120,
+    "routeMetres": 360,
+    "routes": 5
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "De Drie Traancoopers",
+   "wikidata": "Q13571231",
+   "nlwiki": "De Drie Traancoopers",
+   "pandIds": [
+    "0363100012179749"
+   ],
+   "latLng": [
+    52.37755,
+    4.8909
+   ],
+   "articleYear": 1630,
+   "bag": {
+    "footprintM2": 80,
+    "heightM": 12.42,
+    "year": 1630
+   },
+   "damKm": 0.52,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 1916,
+    "routeMetres": 195,
+    "routes": 3
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Het Wapen van Riga",
+   "wikidata": "Q2605070",
+   "nlwiki": "Het Wapen van Riga",
+   "pandIds": [
+    "0363100012178027"
+   ],
+   "latLng": [
+    52.37553,
+    4.89981
+   ],
+   "articleYear": 1600,
+   "bag": {
+    "footprintM2": 68,
+    "heightM": 15.61,
+    "year": 1581
+   },
+   "damKm": 0.52,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 882,
+    "routeMetres": 105,
+    "routes": 1
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Torpedo Theater",
+   "wikidata": "Q123269493",
+   "nlwiki": "Torpedo Theater",
+   "pandIds": [
+    "0363100012180141"
+   ],
+   "latLng": [
+    52.37139,
+    4.89464
+   ],
+   "articleYear": 1993,
+   "bag": {
+    "footprintM2": 65,
+    "heightM": 10.92,
+    "year": 1863
+   },
+   "damKm": 0.21,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 122,
+    "routeMetres": 20,
+    "routes": 2
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Zon's Hofje",
+   "wikidata": "Q14942745",
+   "nlwiki": "Zon's Hofje",
+   "pandIds": [
+    "0363100012167728"
+   ],
+   "latLng": [
+    52.37806,
+    4.88722
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 90,
+    "heightM": 12.9,
+    "year": 1765
+   },
+   "damKm": 0.69,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "check-pand",
+   "note": "Courtyard almshouse behind Prinsengracht; the article point sits 1 m off a 90 m2 pand. Pick the hofje's pands."
+  },
+  {
+   "name": "Korenmetershuisje",
+   "wikidata": "Q2146115",
+   "nlwiki": "Korenmetershuisje (Amsterdam)",
+   "pandIds": [
+    "0363100012179894"
+   ],
+   "latLng": [
+    52.37611,
+    4.895
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 110,
+    "heightM": 14.66,
+    "year": 1742
+   },
+   "damKm": 0.36,
+   "zone": "centre",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Hugo de Vries-laboratorium",
+   "wikidata": "Q17302597",
+   "nlwiki": "Hugo de Vries-laboratorium",
+   "pandIds": [
+    "0363100012170497"
+   ],
+   "latLng": [
+    52.36711,
+    4.90877
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 1091,
+    "heightM": 12.74,
+    "year": 1650
+   },
+   "damKm": 1.25,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 308728,
+    "routeMetres": 5605,
+    "routes": 35
+   },
+   "identity": "check-pand",
+   "note": "Article: 1910-12 building by J.M. van der Mey (Plantage), but the matched pand reports 1650. Confirm the pand."
+  },
+  {
+   "name": "Admiraliteitslijnbaan",
+   "wikidata": "Q4802138",
+   "nlwiki": "Admiraliteitslijnbaan",
+   "pandIds": [
+    "0363100012180773"
+   ],
+   "latLng": [
+    52.36794,
+    4.92481
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 186,
+    "heightM": 8.61,
+    "year": 1900
+   },
+   "damKm": 2.22,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 115926,
+    "routeMetres": 5975,
+    "routes": 50
+   },
+   "identity": "check-pand",
+   "note": "Article: 1660 front building of the Admiralty ropewalk on the Oostenburgergracht; matched pand reports 1900. Confirm the pand."
+  },
+  {
+   "name": "Onderstation Westerpark",
+   "wikidata": "Q3335703",
+   "nlwiki": "Onderstation Westerpark",
+   "pandIds": [
+    "0363100012078545"
+   ],
+   "latLng": [
+    52.38597,
+    4.88208
+   ],
+   "articleYear": 1915,
+   "bag": {
+    "footprintM2": 678,
+    "heightM": 16.34,
+    "year": 1919
+   },
+   "damKm": 1.62,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 102659,
+    "routeMetres": 3525,
+    "routes": 25
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Remise Koninginneweg",
+   "wikidata": "Q17302114",
+   "nlwiki": "Remise Koninginneweg",
+   "pandIds": [
+    "0363100012237162"
+   ],
+   "latLng": [
+    52.35484,
+    4.86817
+   ],
+   "articleYear": 1893,
+   "bag": {
+    "footprintM2": 817,
+    "heightM": 8.7,
+    "year": 1893
+   },
+   "damKm": 2.65,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 64645,
+    "routeMetres": 1990,
+    "routes": 16
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Zuidelijk ventilatiegebouw IJ-tunnel",
+   "wikidata": "Q122225224",
+   "nlwiki": "Zuidelijk ventilatiegebouw IJ-tunnel",
+   "pandIds": [
+    "0363100012101157"
+   ],
+   "latLng": [
+    52.37728,
+    4.91158
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 210,
+    "heightM": 18.3,
+    "year": 1973
+   },
+   "damKm": 1.33,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 44191,
+    "routeMetres": 1990,
+    "routes": 15
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Raadhuis Nieuwer-Amstel",
+   "wikidata": "Q2196602",
+   "nlwiki": "Raadhuis van Nieuwer-Amstel",
+   "pandIds": [
+    "0363100012131061"
+   ],
+   "latLng": [
+    52.35333,
+    4.90694
+   ],
+   "articleYear": 1892,
+   "bag": {
+    "footprintM2": 844,
+    "heightM": 18.03,
+    "year": 1892
+   },
+   "damKm": 2.39,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 33252,
+    "routeMetres": 965,
+    "routes": 8
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Hillehuis",
+   "wikidata": "Q24575570",
+   "nlwiki": "Hillehuis",
+   "pandIds": [
+    "0363100012109321"
+   ],
+   "latLng": [
+    52.35542,
+    4.88318
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 92,
+    "heightM": 20,
+    "year": 1912
+   },
+   "damKm": 2.08,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 26904,
+    "routeMetres": 1950,
+    "routes": 16
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Villa Heineken",
+   "wikidata": "Q17291590",
+   "nlwiki": "Villa Heineken",
+   "pandIds": [
+    "0363100012168122"
+   ],
+   "latLng": [
+    52.35855,
+    4.89305
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 1680,
+    "heightM": 19.58,
+    "year": 1970
+   },
+   "damKm": 1.62,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 19515,
+    "routeMetres": 500,
+    "routes": 5
+   },
+   "identity": "check-pand",
+   "note": "Article: villa at Tweede Weteringplantsoen / Nicolaas Witsenkade, but the matched pand is 1,680 m2 built 1970. Confirm the pand."
+  },
+  {
+   "name": "Singelhoven",
+   "wikidata": "Q21336948",
+   "nlwiki": "Singelhoven",
+   "pandIds": [
+    "0363100012159553"
+   ],
+   "latLng": [
+    52.35812,
+    4.88984
+   ],
+   "articleYear": 1877,
+   "bag": {
+    "footprintM2": 96,
+    "heightM": 17.81,
+    "year": 1878
+   },
+   "damKm": 1.68,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 3689,
+    "routeMetres": 565,
+    "routes": 5
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Cartesius Lyceum",
+   "wikidata": "Q1934121",
+   "nlwiki": "Cartesius Lyceum",
+   "pandIds": [
+    "0363100012163104"
+   ],
+   "latLng": [
+    52.37802,
+    4.87627
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 1359,
+    "heightM": 13.55,
+    "year": 1899
+   },
+   "damKm": 1.27,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 1620,
+    "routeMetres": 200,
+    "routes": 8
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Sint-Ritakerk",
+   "wikidata": "Q15882050",
+   "nlwiki": "Sint-Ritakerk (Amsterdam)",
+   "pandIds": [
+    "0363100012132809"
+   ],
+   "latLng": [
+    52.3881,
+    4.91434
+   ],
+   "articleYear": 1920,
+   "bag": {
+    "footprintM2": 1577,
+    "heightM": 16.47,
+    "year": 1923
+   },
+   "damKm": 2.2,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 328,
+    "routeMetres": 25,
+    "routes": 1
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Polanentheater",
+   "wikidata": "Q118136719",
+   "nlwiki": "Polanentheater",
+   "pandIds": [
+    "0363100012147650"
+   ],
+   "latLng": [
+    52.39081,
+    4.87661
+   ],
+   "articleYear": 1921,
+   "bag": {
+    "footprintM2": 505,
+    "heightM": 12.76,
+    "year": 1922
+   },
+   "damKm": 2.27,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Witsenhuis",
+   "wikidata": "Q17292023",
+   "nlwiki": "Witsenhuis",
+   "pandIds": [
+    "0363100012165367"
+   ],
+   "latLng": [
+    52.35958,
+    4.92414
+   ],
+   "articleYear": 1884,
+   "bag": {
+    "footprintM2": 124,
+    "heightM": 17.69,
+    "year": 1884
+   },
+   "damKm": 2.58,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "De Volharding (Artis)",
+   "wikidata": "Q17302628",
+   "nlwiki": "De Volharding (Artis)",
+   "pandIds": [
+    "0363100012169098"
+   ],
+   "latLng": [
+    52.36604,
+    4.91877
+   ],
+   "articleYear": 1886,
+   "bag": {
+    "footprintM2": 903,
+    "heightM": 15.49,
+    "year": 1886
+   },
+   "damKm": 1.91,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Nijlpaardenhuis (Artis)",
+   "wikidata": "Q136564713",
+   "nlwiki": "Nijlpaardenhuis",
+   "pandIds": [
+    "0363100012169099"
+   ],
+   "latLng": [
+    52.36552,
+    4.91931
+   ],
+   "articleYear": 1967,
+   "bag": {
+    "footprintM2": 1211,
+    "heightM": 9.62,
+    "year": null
+   },
+   "damKm": 1.96,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Oost-Indisch Pakhuis (Pakhuis Oostenburg)",
+   "wikidata": "Q30126180",
+   "nlwiki": "Oost-Indisch Pakhuis (Amsterdam)",
+   "pandIds": [
+    "0363100012254087"
+   ],
+   "latLng": [
+    52.36964,
+    4.92567
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 1599,
+    "heightM": 20.45,
+    "year": 1723
+   },
+   "damKm": 2.24,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "check-pand",
+   "note": "Identity: the VOC warehouse on Oostenburgervoorstraat, since 1997 Pakhuis Oostenburg. Not the event venue \"Pakhuis Amsterdam\" on the Oostelijke Handelskade (OSM w157089326)."
+  },
+  {
+   "name": "Tolhuis",
+   "wikidata": "Q17302344",
+   "nlwiki": "Tolhuis (Amsterdam)",
+   "pandIds": [
+    "0363100012066897"
+   ],
+   "latLng": [
+    52.38319,
+    4.90477
+   ],
+   "articleYear": 1859,
+   "bag": {
+    "footprintM2": 643,
+    "heightM": 8.35,
+    "year": 1859
+   },
+   "damKm": 1.37,
+   "zone": "ring",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Herberg Zeeburg",
+   "wikidata": "Q17308377",
+   "nlwiki": "Herberg Zeeburg",
+   "pandIds": [
+    "0363100012096996"
+   ],
+   "latLng": [
+    52.3663,
+    4.95532
+   ],
+   "articleYear": 1675,
+   "bag": {
+    "footprintM2": 197,
+    "heightM": 6.95,
+    "year": 1675
+   },
+   "damKm": 4.29,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 157616,
+    "routeMetres": 8320,
+    "routes": 64
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Renaultgebouw",
+   "wikidata": "Q66307208",
+   "nlwiki": "Renaultgebouw",
+   "pandIds": [
+    "0363100012110168"
+   ],
+   "latLng": [
+    52.34879,
+    4.91713
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 5556,
+    "heightM": 20.02,
+    "year": 1960
+   },
+   "damKm": 3.16,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 72049,
+    "routeMetres": 1480,
+    "routes": 9
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Rechthuis Watergraafsmeer",
+   "wikidata": "Q2683565",
+   "nlwiki": "Rechthuis Watergraafsmeer",
+   "pandIds": [
+    "0363100012152633"
+   ],
+   "latLng": [
+    52.35488,
+    4.92838
+   ],
+   "articleYear": 1777,
+   "bag": {
+    "footprintM2": 636,
+    "heightM": 13.31,
+    "year": 1911
+   },
+   "damKm": 3.13,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 40651,
+    "routeMetres": 1830,
+    "routes": 14
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "The Curve",
+   "wikidata": "Q124707111",
+   "nlwiki": "The Curve (Amsterdam)",
+   "pandIds": [
+    "0363100012240291"
+   ],
+   "latLng": [
+    52.40516,
+    4.89237
+   ],
+   "articleYear": 2012,
+   "bag": {
+    "footprintM2": 1115,
+    "heightM": 27.22,
+    "year": 2011
+   },
+   "damKm": 3.57,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 30509,
+    "routeMetres": 695,
+    "routes": 6
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Westereindflat",
+   "wikidata": "Q1714860",
+   "nlwiki": "Westereindflat",
+   "pandIds": [
+    "0363100012141846"
+   ],
+   "latLng": [
+    52.38415,
+    4.83805
+   ],
+   "articleYear": 1950,
+   "bag": {
+    "footprintM2": 822,
+    "heightM": 29.47,
+    "year": 1958
+   },
+   "damKm": 3.94,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 11892,
+    "routeMetres": 575,
+    "routes": 7
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Persmuseum",
+   "wikidata": "Q2224691",
+   "nlwiki": "Persmuseum",
+   "pandIds": [
+    "0363100012070696"
+   ],
+   "latLng": [
+    52.3692,
+    4.94028
+   ],
+   "articleYear": 1915,
+   "bag": {
+    "footprintM2": 1635,
+    "heightM": 22.5,
+    "year": 1905
+   },
+   "damKm": 3.23,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 2954,
+    "routeMetres": 110,
+    "routes": 1
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Teslatoren",
+   "wikidata": "Q134140690",
+   "nlwiki": "Teslatoren",
+   "pandIds": [
+    "0363100012115528"
+   ],
+   "latLng": [
+    52.34779,
+    4.94101
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 581,
+    "heightM": 24.41,
+    "year": 1999
+   },
+   "damKm": 4.3,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 2568,
+    "routeMetres": 230,
+    "routes": 2
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Schellingwouderkerk",
+   "wikidata": "Q13771834",
+   "nlwiki": "Schellingwouderkerk",
+   "pandIds": [
+    "0363100012097194"
+   ],
+   "latLng": [
+    52.38356,
+    4.96539
+   ],
+   "articleYear": 1700,
+   "bag": {
+    "footprintM2": 149,
+    "heightM": 10.03,
+    "year": 1866
+   },
+   "damKm": 5.04,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 2130,
+    "routeMetres": 180,
+    "routes": 2
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Grote en Kleine Verfdoos",
+   "wikidata": "Q43290827",
+   "nlwiki": "Grote en Kleine Verfdoos",
+   "pandIds": [
+    "0363100012084488"
+   ],
+   "latLng": [
+    52.37736,
+    4.81917
+   ],
+   "articleYear": 1956,
+   "bag": {
+    "footprintM2": 282,
+    "heightM": 15.52,
+    "year": 1956
+   },
+   "damKm": 5.05,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Museumwoning Van Eesteren",
+   "wikidata": "Q18286337",
+   "nlwiki": "Museumwoning Van Eesteren",
+   "pandIds": [
+    "0363100012088896"
+   ],
+   "latLng": [
+    52.37935,
+    4.82882
+   ],
+   "articleYear": 1952,
+   "bag": {
+    "footprintM2": 105,
+    "heightM": 16.28,
+    "year": 1953
+   },
+   "damKm": 4.43,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Aula De Nieuwe Ooster",
+   "wikidata": "Q17292008",
+   "nlwiki": "Aula De Nieuwe Ooster",
+   "pandIds": [
+    "0363100012163594"
+   ],
+   "latLng": [
+    52.34595,
+    4.9395
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 1005,
+    "heightM": 8.49,
+    "year": 1922
+   },
+   "damKm": 4.36,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Spinnekop",
+   "wikidata": "Q107556056",
+   "nlwiki": "Spinnekop (Amsterdam)",
+   "pandIds": [
+    "0363100012081616"
+   ],
+   "latLng": [
+    52.41776,
+    4.89098
+   ],
+   "articleYear": null,
+   "bag": {
+    "footprintM2": 948,
+    "heightM": 31.13,
+    "year": 1968
+   },
+   "damKm": 4.97,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  },
+  {
+   "name": "Gemaal Zeeburg",
+   "wikidata": "Q42408000",
+   "nlwiki": "Gemaal Zeeburg",
+   "pandIds": [
+    "0363100012076661"
+   ],
+   "latLng": [
+    52.36697,
+    4.95297
+   ],
+   "articleYear": 1943,
+   "bag": {
+    "footprintM2": 933,
+    "heightM": 11.76,
+    "year": 1949
+   },
+   "damKm": 4.12,
+   "zone": "outer",
+   "rideVisibility": {
+    "score": 0,
+    "routeMetres": 0,
+    "routes": 0
+   },
+   "identity": "confirmed"
+  }
+ ]
+}
