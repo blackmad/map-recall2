@@ -3,6 +3,55 @@
   "notes": [
     {
       "date": "2026-12-20",
+      "title": "The road through Tussen de Bogen is clear",
+      "text": "Brick pillars stood in the road that passes under the railway at Tussen de Bogen. They are gone, and the bridge over that road is now a flat concrete beam, as in the street photos. The row of brick arches starts just beside it.",
+      "where": [
+        4.884993,
+        52.384945
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-20/bogen-east-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-20/bogen-east-after.png",
+            "target": [
+              0,
+              0.15,
+              0.5,
+              0.35
+            ]
+          },
+          "alt": "Tussen de Bogen: brick blocks stand across the road under the railway",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20/bogen-east-after.png",
+          "alt": "The same road, open, under a flat beam, with the brick arches starting beside it",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-20/bogen-passage-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-20/bogen-passage-after.png",
+            "target": [
+              0,
+              0.08,
+              1,
+              0.3
+            ]
+          },
+          "alt": "The shops west of that road, with red brick blocks behind their roofs",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-20/bogen-passage-after.png",
+          "alt": "The same shops under a plain concrete deck",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
       "title": "Straight walls beside the underpasses",
       "text": "The wall beside the Bijlmerdreef's cycle path zigzagged along its top. It and others like it now run straight, up to the bridge. The Oostertoegang had heaps of paving between its columns; it now has a wall beside the cycle path, as in the street photo.",
       "where": [

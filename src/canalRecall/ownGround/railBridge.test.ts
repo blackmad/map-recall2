@@ -141,6 +141,41 @@ test('rail bridge: the Oostertoegang is steel decks on brick piers with stone ca
   for (let i = 0; i < r.mesh.positions.length; i += 3) if (r.mesh.positions[i + 2] < 4) assert.ok(r.mesh.positions[i] <= x0 + 25 || r.mesh.positions[i] >= x0 + 35, `something stands on the road at ${r.mesh.positions[i] - x0}`);
 });
 
+test("De Bogen's arches begin at the road through the viaduct: none west of it (Tussen de Bogen)", async () => {
+  const { isMasonryViaduct } = await import('./railBridge.ts');
+  for (const [x, y, arch] of [[-985, 1655, true], [-978, 1665, true], [-900, 1570, true], [-1003, 1653, false], [-996, 1661, false], [-1030, 1684, false], [-1012, 1705, false], [-1060, 1715, false]] as const) assert.equal(isMasonryViaduct(x, y), arch, `${x},${y}`);
+});
+
+test('the first arch beside the road through the viaduct stands on a pier, and none hangs over the road', async () => {
+  const { RAIL_BRIDGE_COLOURS: C } = await import('./railBridge.ts');
+  const w = MASONRY_VIADUCT_BOXES.find(b => b.id === 'haarlemmer-houttuinen-bogen')!.archWest!, x0 = (w[0][0] + w[1][0]) / 2, y0 = (w[0][1] + w[1][1]) / 2;
+  const st = deck(40, 8).map(q => ({ ...q, p: [q.p[0] + x0, q.p[1] + y0] as [number, number] }));
+  // The road still runs under the row's first 6 m.
+  const m = railBridgeMesh({ stations: st, own: st.slice(1).map(() => true), ground: () => 0, under: x => (x < x0 + 6 ? 'road' : 'land'), far: false, style: 'masonry' }).mesh;
+  let foot = Infinity, vault = Infinity;
+  for (let i = 0; i < m.positions.length; i += 3) {
+    const x = m.positions[i] - x0; if (m.positions[i + 2] < 0.5) foot = Math.min(foot, x);
+    if (C.archShadow.every((c, k) => Math.abs(m.colors![i + k] - c) < 1e-6)) vault = Math.min(vault, x);
+  }
+  assert.ok(foot > 5.9 && foot < 8, `first pier at ${foot.toFixed(1)} m`);
+  assert.ok(vault > foot, `first arch at ${vault.toFixed(1)} m, its pier at ${foot.toFixed(1)} m`);
+});
+
+test('a road through the viaduct counts as under it, a tunnel and an arcade do not', async () => {
+  const { passesAtGrade } = await import('./railBridge.ts');
+  assert.ok(passesAtGrade({ highway: 'residential' }) && passesAtGrade({ highway: 'residential', tunnel: 'building_passage' }));
+  assert.ok(!passesAtGrade({ highway: 'residential', tunnel: 'yes' }) && !passesAtGrade({ highway: 'footway', tunnel: 'building_passage' }));
+});
+
+test('piers stand beside a pavement along a brick viaduct, never in a road that crosses it', async () => {
+  const { pierSites } = await import('./railBridge.ts');
+  const st = deck(60, 8), input = (under: (x: number, y: number) => UnderKind) => ({ stations: st, own: st.slice(1).map(() => true), ground: () => 0, under, far: false, style: 'masonry' as const });
+  const along = pierSites(input((_, y) => (y > st[0].left - 0.6 ? 'road' : 'land')));
+  assert.ok(along.length > 40, `${along.length} sites beside the pavement`);
+  const across = pierSites(input(x => (x > 25 && x < 35 ? 'road' : 'land')));
+  assert.ok(across.length > 20 && across.every(q => q.s < 25 || q.s > 35), 'the road stays clear');
+});
+
 test('rail bridge: masonry viaduct keeps brick over land/road even when part of the way crosses water', () => {
   const st = deck(40, 8, false);
   const own = st.slice(1).map(() => true);

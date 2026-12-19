@@ -1,0 +1,18 @@
+{
+ "pair": "bogen-middle",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/bogen/sheet3",
+ "n": 4,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "the two renders look the same; arches, piers and road are clean in both",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "ca8dd51d3c50f151fa7992d466a4f67ded83dcf1",
+   "after": "f65b0d11485e3f6aa78076de149779f50bf8dda7"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/bogen/answer3.txt"
+}

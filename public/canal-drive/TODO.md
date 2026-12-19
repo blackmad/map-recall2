@@ -114,8 +114,9 @@ Free for Antigravity:
   over 7 m arches) and the five wide western ones (12 to 18 m: 12171512, 12173025, 12173027, 12173028, 12173127). They need
   one front per arch, not one per unit. Tussen de Bogen is among them; the Oostertoegang has no registered unit.
 - The 49 fronts carry no shop name or interior (the photos show lettering on the glass): letter the glass from the POI.
-- railBridge.ts places no piers on the Houttuinen side for about 150 m and 72 m west of 4.8866 and draws one flat arch over
-  each; the bays hide it except at the western units.
+- West of the road through the viaduct (4.8850,52.3850) the five wide units are brick boxes with house windows; the photos show square
+  concrete frames with glass and shutters, and stepped beams under the deck. The one brick arch just west of the road is not drawn.
+- The brick is redder than in the photos, and the tall pale parapet over the arches is missing.
 - After the arches change: `node --import tsx scripts/own-ground/build-arch-units.ts --check`.
 - A pale blue sliver (a hole in the pavement) beside the cycle path at about 4.8887,52.3830: there before and after this change.
 
@@ -176,8 +177,7 @@ windows. Not started; ground work has the week's budget.
   (u-408640599 52.405444,4.936884; u-38751333 52.329092,4.930365); wall across the path (u-51202955 52.376649,4.836489;
   u-119160865 52.338453,4.868395; u-161975536 52.360511,4.930305). Sky shows between the deck beams where photos have a solid ceiling.
 - The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
-- Tussen de Bogen (4.8889,52.3829; David at 0.74 km: "this part is weird"): blank boxes in front of the arches and a blue strip in a
-  sunken channel. Not looked into. The boxes may be the arch buildings (lane/arch-units-20261219, PR 458).
+- Tussen de Bogen (4.8889,52.3829): a blue strip in a sunken channel, not looked into. The road and the arches' end: HISTORY 2026-12-20.
 - Railings that still close in at an end (`npm run check:rail-folds`, 203 bridges): most of those looked at are decks that narrow over
   the water, where the railing follows the drawn edge. Largest: BRU5034 (5.04203,52.30637, 1.5 m), BRU1936 (4.83482,52.38494), BRU0274
   (4.91442,52.37109), BRU0307 (4.84649,52.34235). The deck's own outline would have to run straight there.
