@@ -3,6 +3,16 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "More viaducts you can ride under",
+      "text": "Station platforms no longer drop a wall across the street below, as on the Aletta Jacobslaan, and seven more streets run level under the tracks instead of over a hump.",
+      "where": [
+        4.8343,
+        52.3469
+      ],
+      "images": []
+    },
+    {
+      "date": "2026-12-19",
       "title": "No more walls across park paths",
       "text": "Walls, fences and hedges now open where a path goes through them, as at both ends of the Geert Geertsenbrug.",
       "where": [
@@ -42,19 +52,6 @@
     },
     {
       "date": "2026-12-19",
-      "title": "Shops you reported now show the right business",
-      "text": "Eleven shops from riders' notes now show the business that's really there, including Fest, Dubble, Aldi with its logo, Ekoplaza on its own corner, Gideon Italiaander in red and Kringloop West. Lingerie shops get their own look, and Gays & Gadgets gets the same leather pride room as Mister B. Bikes parked outside shops no longer overlap and have rounder wheels.",
-      "where": [
-        4.8495353,
-        52.3729654
-      ],
-      "images": [
-        {"src": "whats-new/2026-12-19/shop-tenants-before.jpg", "alt": "Bilderdijkstraat 46-48 before: a blank white shop front and a coffee bar signed Monks Roasters", "caption": "Before: the clothes shop had no name and Dubble showed the old tenant"},
-        {"src": "whats-new/2026-12-19/shop-tenants-after.jpg", "alt": "Bilderdijkstraat 46-48 after: the fronts read BESTSELLER and Dubble", "caption": "After: Bestseller and Dubble, as they are today"}
-      ]
-    },
-    {
-      "date": "2026-12-19",
       "title": "The Westerdokskade path is whole",
       "text": "Under the railway and the Haarlemmer Houttuinen the red cycle path and the road beside it now run straight through, with solid ground around them. The gaps showing sky and water, the floating pieces and the paving stretched up the walls are gone, there and under other railway bridges.",
       "where": [
@@ -70,7 +67,26 @@
         4.89034,
         52.38244
       ],
-      "images": [{"src": "whats-new/2026-12-19/fps-labels-before.jpg", "guard": {"target": [0.79, 0.47, 0.13, 0.07]}, "alt": "Korte Prinsengracht in first person: the name drawn on the canal and again on the quay", "caption": "Before"}, {"src": "whats-new/2026-12-19/fps-labels-after.jpg", "alt": "Korte Prinsengracht in first person: the name drawn once", "caption": "After"}]
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/fps-labels-before.jpg",
+          "guard": {
+            "target": [
+              0.79,
+              0.47,
+              0.13,
+              0.07
+            ]
+          },
+          "alt": "Korte Prinsengracht in first person: the name drawn on the canal and again on the quay",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/fps-labels-after.jpg",
+          "alt": "Korte Prinsengracht in first person: the name drawn once",
+          "caption": "After"
+        }
+      ]
     },
     {
       "date": "2026-12-19",
@@ -104,7 +120,7 @@
     {
       "date": "2026-12-19",
       "title": "Terraces share their stripes",
-      "text": "A row of houses built as one terrace now shares its storey heights, so its windows, white brick bands and ledges run at the same heights from house to house, as on the Nassaukade, instead of each house picking its own. The cream stucco courses that looked like steps under the ground-floor windows are gone too.",
+      "text": "A row of houses built as one terrace now draws its white brick bands and ledges at the same heights from house to house, as on the Nassaukade, instead of each house picking its own. The cream stucco courses that looked like steps under the ground-floor windows are gone too.",
       "where": [
         4.87387,
         52.37246
@@ -112,28 +128,15 @@
       "images": [
         {
           "src": "whats-new/2026-12-19/nassaukade-stripes-before.jpg",
-          "guard": {
-            "after": "whats-new/2026-12-19/nassaukade-stripes-after-v2.jpg"
-          },
           "alt": "Nassaukade terrace with bands at different heights and stucco steps",
           "caption": "Before"
         },
         {
-          "src": "whats-new/2026-12-19/nassaukade-stripes-after-v2.jpg",
+          "src": "whats-new/2026-12-19/nassaukade-stripes-after.jpg",
           "alt": "Nassaukade terrace with aligned white bands",
           "caption": "After"
         }
       ]
-    },
-    {
-      "date": "2026-12-19",
-      "title": "Shops fit the arches on the Haarlemmer Houttuinen",
-      "text": "The shops under the railway no longer stand in front of the arches as flat-roofed boxes: each road-side arch is now filled by its own glazed front, with doors in the middle and glass up to the curve, as in the street photos.",
-      "where": [
-        4.88615,
-        52.38427
-      ],
-      "images": []
     },
     {
       "date": "2026-12-19",

@@ -1,0 +1,18 @@
+{
+ "pair": "up-61813737",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/under/sheet",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "2 runs open under the decks with rows of piers and a view through; in 1 a wall closes off the whole street",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "b4da0c307cb6f1d9d19ac96bb308c587c12b9af2",
+   "after": "489e507bab508a4e34974cd06727d25dbbea9fa5"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/under/answer.txt"
+}
