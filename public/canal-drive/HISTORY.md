@@ -22,6 +22,8 @@
 - `check:under-rail-edges` judges a faulty street with the cells round it: 90 hole points before, of which 89 were ground the next
   cell draws.
 
+
+
 ## Park walls open where a path crosses them (2026-12-19)
 
 - David on the Geert Geertsenbrug (feedback 9f353ddb): "this bridge has issues still (brown wall)". The survey's park wall ran
@@ -99,14 +101,23 @@
 - `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
   all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
 
-## Park walls open where a path crosses them (2026-12-19)
+## Under the tracks, the whole city (2026-12-19)
 
-- David on the Geert Geertsenbrug (feedback 9f353ddb): "this bridge has issues still (brown wall)". The survey's park wall ran
-  on across both ends of the footbridge, 0.8 m high.
-- `openForPaths` (parks.ts) opens a surveyed wall, fence or hedge by the path's width where a path crosses it, unless the path is
-  a bridge passing well over it or a tunnel. A line beside a path stays whole. Pinned on the real bridge in openForPaths.test.ts.
-- `npm run check:footbridge-ends` is a census of things drawn across foot and cycle bridges in the ring, not a gate: it rides each
-  bridge at the clearest offset, so it misses a wall across part of a deck.
+- David: "you gotta do this citywide". 33 stations with a viaduct looked at from the saddle; the scans take every cell with
+  `CANAL_AREA=city`.
+- Station RAI, the Europaboulevard under the A10: a hole with the sky in it. A road deck over a railway (`dry-way-deck`) kept no
+  record of the streets under it, so the street climbed onto the deck; the deck then looked "low over the ground" (deckCarry.ts
+  measured from the lifted ground) and the street under it was cut away. `passesUnder` (wayDecks.ts) records the stretches where
+  the deck stands 2 m or more clear of the relief with surveyed ground under its own polygon, across its width and in the neighbour
+  cells' streets too (the Ringweg-West's cycle path was cut away without them), and where a mapped
+  street crosses beneath (four of the Johan van Hasseltweg's decks lie over that road's own approach), the rise is measured from the street (`carryLand`), and such a deck has an
+  underside and edges but no guessed piers or solid ends (`slabOnly`, bridgeKit.ts: a guessed pier stood across the
+  Europaboulevard). The land under such a deck is kept
+  (`overpasses`, groundCell.ts): strips of sky lay beside the streets there. Points without ground, before and after, of 1089 around
+  each place: Ringweg-Oost 791 to 71, Ringweg-West 751 to 227, RAI 425 to 1. Around 4.8903,52.33646: 425 of 1089 points without ground before, 5 after.
+- The Oostertoegang had brick arches with De Bogen's dark shop infill standing across the road. It has no arch: steel decks on
+  brick piers with stone caps (panoramas TMX7316010203-002532_pano_0000_001849 and _001584). `brickPiers` in MASONRY_VIADUCT_BOXES.
+- `stage-under-rail.ts` plans the whole city. Walls only where a photo shows one.
 
 ## First-person street names: once in view, held on the street (2026-12-19)
 
@@ -144,17 +155,6 @@
 - db81c580 ("this ornament doesn't look great"): the dice rusticated plinth (cream courses under the ground-floor
   windows) read as a flight of steps. It is now never dice (`p: 0`); a recipe can still force it.
 - Pinned in facadeNoDiceLines.test.ts (one terrace one set of stripes; plinth never dice).
-## The tracks keep their level beside a levelled street (2026-12-19)
-
-- The floors under rail bridges (PR 449) lower the relief, and the tracks read that relief in three places: their levels, the
-  crossing ramps and the lift over the land. The metro by Amstel station (52.3478,4.9168) got steps of
-  0.27-0.51 m; the tracks at Muiderpoort station (52.36108,4.93172) dived up to 3.4 m to the street at the bridge's end.
-- `GroundSurface.floorDrop` says how far a floor lowers the land; the tracks stand on the land without it (`bedLand`,
-  railTracks.ts), while their banks and toes still reach the land as drawn. That land is
-  read off the drawn grid, as before the floors, so the joins at both stations measure what they did before PR 449.
-- `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
-  all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
-
 ## Shops set in De Bogen's arches (2026-12-19)
 
 - David, Haarlemmer Houttuinen: "buildings not fitting in arches". BAG's units there were 3.45 m flat-roofed boxes 0.15 to

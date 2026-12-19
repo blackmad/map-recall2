@@ -55,6 +55,9 @@ import type { RoadClass, RoadMesh } from './roadCells.js';
 import { coveredTopLayer } from './coveredTop.js';
 import { DRY_WAY_DECK } from './wayDecks.js';
 /** deckSideFine skips ground polygons within this of a deck with hole ranges (its box), metres. */
+/** A cell's street polygons reach at most this far (m) outside its square, for the decks they can pass under. */
+const STREET_REACH_M = 300;
+
 export const HOLE_FINE_PAD_M = 10;
 /** A road deck over land this far over the ground (metres) is one a track off the bridges passes under (groundCell railLand). */
 export const RAIL_UNDER_DECK_M = 2.5;
@@ -473,7 +476,11 @@ export function buildCell(input: CellInput): BuiltCell {
   // The ground under a way deck's hole ranges (lane F1b 2026-11-14, the Lelylaan cycle path 07ec0473): the survey's ground
   // polygons and their kerbs, the street bands, the area fills, park and open-ground surfaces drape on the relief there,
   // not the deck's lift and its lateral blend (they climbed to the deck's edge in torn sheets, the lawns under it too).
-  const holeStreets = input.holeStreets !== false && input.decks.some(d => d.profile.under);
+  // A street polygon is drawn whole by the cell of its centre and can run on under a neighbour cell's dry way deck
+  // (Ringweg-West 221205617: its cycle path, cell -4_4, was cut away under the deck of cell -3_4).
+  const reachesCell = (b: readonly number[]) => b[0] < rect[2] + STREET_REACH_M && b[2] > rect[0] - STREET_REACH_M && b[1] < rect[3] + STREET_REACH_M && b[3] > rect[1] - STREET_REACH_M;
+  const dryOverStreets = surface.decks.some(d => d.profile.family === DRY_WAY_DECK && !d.profile.registered && !!d.profile.under?.length && reachesCell(d.profile.bbox));
+  const holeStreets = input.holeStreets !== false && (dryOverStreets || input.decks.some(d => d.profile.under));
   const onStreet = !holeStreets ? onLand : (x: number, y: number) => {
     const w = surface.streetDeckWeight(x, y);
     if (w <= 0) { if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return f; } return landZ(x, y); }
@@ -528,7 +535,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // drape on the relief (holeStreets) and a finer split there sampled the deck's lateral blend (Lelylaan 07ec0473).
   const holeDeckBoxes = surface.decks.filter(d => d.profile.under?.length).map(d => d.profile.bbox);
   if (roadIndex && input.roads) {
-    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && input.decks.some(d => d.profile.registered) ? { carryLand: onStreet } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false), ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
+    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && (dryOverStreets || input.decks.some(d => d.profile.registered)) ? { carryLand: onStreet } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false), ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
     for (const [layer, m] of Object.entries(built.layers)) add(layer as GroundLayer, m!, 'bgtCarriage');
     // stopIslands: tram-stop platforms raised over the survey's pavement with kerb faces and a track-side line (stopIslands.ts).
     if (lod === 0 && trialOn(input.trials, 'stopIslands')) {
@@ -557,7 +564,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // they hide no land: the ground below it is drawn, where no lower street turns out to cover it (underDeckLand.ts) (the Ringweg-West fly-over stood over a hole).
   const underDeckQuads = new UnderDeckQuads(step);
   // A dry overpass stands over an open street in the default drawing too: the Westerdokskade ran into a hole there (the sky showed through).
-  const overpasses = input.settle ? [] : surface.decks.filter(d => isDryOverpass(d.profile.id));
+  // So does a dry way deck over streets (wayDecks.ts passesUnder): its own polygons hid the land below, and the Ringweg-West's
+  // and Ringweg-Oost's cycle paths had strips of sky beside them.
+  const overpasses = input.settle ? [] : surface.decks.filter(d => isDryOverpass(d.profile.id) || (d.profile.family === DRY_WAY_DECK && !d.profile.registered && !!d.profile.under?.length && reachesCell(d.profile.bbox)));
   const landUnderDeck = (x: number, y: number, h: number) => (input.settle ? surface.decks.length > 0 && !keepsLandCulled(x, y) : overpasses.some(d => surface.streetUnder(d, x, y) && x > d.profile.bbox[0] - h && x < d.profile.bbox[2] + h && y > d.profile.bbox[1] - h && y < d.profile.bbox[3] + h)) && [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => surface.deckWeight(x + dx, y + dy) >= 1 && surface.height(x + dx, y + dy) - surface.ground(x + dx, y + dy) >= UNDER_DECK_LAND_M);
   // So does the land round such a deck's edge and on a street's floor under a rail bridge: where street and land part by
   // more than a kerb there, the sky showed through the step (underDeckSeal.ts, lane viaduct-soffit-20261219).
@@ -1031,7 +1040,8 @@ export function buildCell(input: CellInput): BuiltCell {
     if (bespoke) (bridges.bespoke ??= []).push(deck.profile.id);
     // A dry way deck (bridgeGaps step 3) has no kit: the survey draws its surface, the structure under it is not modelled.
     // A registered one (registeredDecks.ts, `?dryWayDecks=registered`) has: its parapets stand over the streets under it.
-    else if (deck.profile.family !== 'dry-way-deck' || deck.profile.registered) add('deckBody', measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, xs[mid], ys[mid], CANAL_WATER_Z), surface.height, bridges.decks, lod === 0, reach, clip ? deckWidths(deck, overWater) : undefined, crossing, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) }), 'deck');
+    // So has one with streets passing under it (wayDecks.ts passesUnder): the rider below looks up at its underside.
+    else if (deck.profile.family !== 'dry-way-deck' || deck.profile.registered || deck.profile.under) add('deckBody', measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, xs[mid], ys[mid], CANAL_WATER_Z), surface.height, bridges.decks, lod === 0, reach, clip ? deckWidths(deck, overWater) : undefined, crossing, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) }), 'deck');
     // A bespoke model (bespokeBridges.ts) carries its own deck slab to its parapets: the top keeps to the road's half-width,
     // so the register outline's sides (BRU0236: 4 m north of the OSM/BGT bridge) never overhang the model's face.
     const covered = roadsOnDeck(deck);

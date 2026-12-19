@@ -99,6 +99,23 @@ test('rail bridge: masonry style draws brick piers, spandrel arches, and far sim
   assert.ok(hasBrick, 'masonry mesh should include brick-coloured vertices');
 });
 
+test('rail bridge: the Oostertoegang is steel decks on brick piers with stone caps, no arches and nothing on the road', async () => {
+  const { RAIL_BRIDGE_COLOURS: C, isMasonryViaduct } = await import('./railBridge.ts');
+  const box = MASONRY_VIADUCT_BOXES.find(b => b.id === 'oostertoegang-viaduct')!, x0 = 200, y0 = 900;
+  assert.ok(x0 > box.minX && x0 + 60 < box.maxX && y0 > box.minY && y0 < box.maxY);
+  assert.equal(isMasonryViaduct(x0, y0), false, 'no arch there (panorama TMX7316010203-002532_pano_0000_001849)');
+  assert.equal(masonryViaductFloor(x0, y0, 6.5, 0.02), 6.5, 'the tracks keep their level');
+  const st = deck(60, 8).map(q => ({ ...q, p: [q.p[0] + x0, y0] as [number, number] }));
+  const under = (x: number): UnderKind => (x > x0 + 25 && x < x0 + 35 ? 'road' : 'land');
+  const r = railBridgeMesh({ stations: st, own: st.slice(1).map(() => true), ground: () => 0, under, far: false });
+  assert.ok(r.stats.piers >= 3, `piers ${r.stats.piers}`);
+  assert.equal(r.stats.arches, 0);
+  const has = (c: readonly number[]) => r.mesh.colors!.some((v, i) => i % 3 === 0 && c.every((w, k) => Math.abs(r.mesh.colors![i + k] - w) < 1e-6));
+  assert.ok(has(C.brick) && has(C.archTrim), 'brick with a stone cap');
+  assert.ok(!has(C.pier) && !has(C.archInfill), 'no concrete column, no dark infill');
+  for (let i = 0; i < r.mesh.positions.length; i += 3) if (r.mesh.positions[i + 2] < 4) assert.ok(r.mesh.positions[i] <= x0 + 25 || r.mesh.positions[i] >= x0 + 35, `something stands on the road at ${r.mesh.positions[i] - x0}`);
+});
+
 test('rail bridge: masonry viaduct keeps brick over land/road even when part of the way crosses water', () => {
   const st = deck(40, 8, false);
   const own = st.slice(1).map(() => true);

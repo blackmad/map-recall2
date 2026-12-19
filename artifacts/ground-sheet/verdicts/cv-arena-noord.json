@@ -1,0 +1,18 @@
+{
+ "pair": "cv-arena-noord",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/sheet",
+ "n": 10,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 2 has a flat street with a distinct wall at right; panel 1's paving heaves up into a mound towards the deck, with a hanging spike",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "756fcd52856cf5e6919507554f3d0e10a7641d73",
+   "after": "3673c124e7cab72f962ec928e21666099b0af3ee"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/answer3.txt"
+}

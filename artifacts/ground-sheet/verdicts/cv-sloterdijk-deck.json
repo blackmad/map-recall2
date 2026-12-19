@@ -1,0 +1,18 @@
+{
+ "pair": "cv-sloterdijk-deck",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/sheet",
+ "n": 11,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "panel 1's street runs into tall heaved asphalt and paving walls; panel 2 is more open under the viaduct, but has torn ground and a low slab across",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "dd61e47cfadfb60a148a0b6c227f010d58d7dae9",
+   "after": "8da107dfa675847da08bde92f9ffe06f204cadd9"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/answer3.txt"
+}

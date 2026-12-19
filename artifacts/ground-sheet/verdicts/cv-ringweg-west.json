@@ -1,0 +1,18 @@
+{
+ "pair": "cv-ringweg-west",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/sheet",
+ "n": 8,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "panel 2 has the dark deck above the red path, though verges are heaved and torn; panel 1 has no deck and gaps cutting the path",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "01ae214d37560c95f8a83f2011d19418e517b4e3",
+   "after": "e065a3a80a4b2802c9d83b26a4649bc1e990a4d6"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/answer3.txt"
+}

@@ -89,6 +89,29 @@ test('a deck polygon half on a deck is drawn, without its triangles over a groun
   assert.equal(deckShare(flat, tris, () => false, () => false), null, 'off every deck: not drawn');
 });
 
+test('passesUnder: a dry way deck standing clear of the ground over a street; a slanted street under its edge counts, a ramp near the ground does not', async () => {
+  const { passesUnder } = await import('./wayDecks.js');
+  const n = 41, arr = (f: (i: number) => number) => Float64Array.from({ length: n }, (_, i) => f(i));
+  const line = { x: arr(i => i * 3), y: arr(() => 0), s: arr(i => i * 3), h: arr(() => 0), halfWidth: arr(() => 6), deck: [6, 114] as [number, number] };
+  // Banks at level 5, open ground at 0 between 30 and 60, a dip of 1 m only at 90..102.
+  const ground = (x: number) => (x >= 30 && x <= 60 ? 0 : x >= 90 && x <= 102 ? 4 : 5);
+  assert.deepEqual(passesUnder(line, ground, x => x >= 42 && x <= 48, [45]), [[30, 60]], 'runs on as far as the deck is clear');
+  assert.deepEqual(passesUnder(line, ground, (x, y) => x >= 42 && x <= 48 && y > 4, [45]), [[30, 60]], 'a street under the edge only');
+  assert.deepEqual(passesUnder(line, ground, x => x >= 90 && x <= 102, [96]), [], 'a ramp 1 m over the ground is its own road');
+  assert.deepEqual(passesUnder(line, ground, () => false, [45]), [], 'open ground with no street');
+  assert.deepEqual(passesUnder(line, ground, x => x >= 42 && x <= 48, [100]), [], 'the road\'s own approach: no street crosses');
+});
+
+test('a dry way deck over streets is a slab: nothing of it stands in the street, at the spans or past them', async () => {
+  const { measuredDeckBody } = await import('./decks.js');
+  // 60 m long, 24 m wide, 6 m over flat land; the centre line has a street under it at 10..50 only.
+  const n = 121, arr = (f: (i: number) => number) => Float64Array.from({ length: n }, (_, i) => f(i));
+  const deck = (registered: boolean) => ({ profile: { id: 'OSM1', name: 'motorway', family: 'dry-way-deck', x: arr(i => i / 2), y: arr(() => 0), s: arr(i => i / 2), h: arr(() => 6), halfWidth: arr(() => 12), water: null, deck: [0, 60], bbox: [0, -12, 60, 12], under: [[10, 50]], ...(registered ? { registered } : {}) }, z: arr(() => 6), span: [0, 60], ends: [6, 6] }) as never;
+  const lowest = (registered: boolean) => { const p = measuredDeckBody(deck(registered), () => 0, () => false, -1.77, () => 6).positions; let z = Infinity; for (let i = 2; i < p.length; i += 3) z = Math.min(z, p[i]); return z; };
+  assert.ok(lowest(false) > 3, `the slab's lowest point is ${lowest(false).toFixed(2)} m over the street`);
+  assert.ok(lowest(true) < 0.5, 'a registered deck keeps its piers');
+});
+
 test('dryWayDeckProfile: a deck over the dry run, ends open, no water, a claim inside keeps it off', async () => {
   const { dryWayDeckProfile } = await import('./wayDecks.js');
   const w = { id: 1, name: 'busway', points: [[0, 0], [60, 0]] as [number, number][], halfWidth: 3 };

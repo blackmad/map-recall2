@@ -1,0 +1,18 @@
+{
+ "pair": "cv-klimopbrug",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/sheet",
+ "n": 12,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1 has a solid dark wall across the motorway; panel 2 shows the slim bridge spanning an open road, with only a ragged right abutment",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "5d72dbe54097f23c6aa41dadde6da4cdd55f3ba5",
+   "after": "9b989bf7f844c16e11bc3a05f2f4109f842ecfca"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/cityblind/answer3.txt"
+}

@@ -242,6 +242,8 @@ export interface KitRow { s: number; c: Vec2; n: Vec2; L: Vec2; R: Vec2; z: numb
 export interface KitInput {
   /** A dry overpass (dryOverpasses.ts): one flat deck over its streets and the water between, on the column rows `columns` (distance along it at the left and the right edge). */
   dry?: { columns: readonly [number, number][] };
+  /** The slab alone: no bay piers, its ends closed to its own thickness only (a dry way deck over streets: where its columns stand is not known, and a guessed pier stood across the Europaboulevard). */
+  slabOnly?: boolean;
   id: string;
   kind: BridgeKind;
   material: BridgeMaterial;
@@ -762,18 +764,18 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
     if (rows[0].water) changes.push({ land: rows[0], toWater: 1 });
     if (rows[rows.length - 1].water) changes.push({ land: rows[rows.length - 1], toWater: -1 });
     for (const { land, toWater } of changes) {
-      const u = [land.n[1] * toWater, -land.n[0] * toWater, 0], ext = 0.4, top = Math.min(land.zL, land.zR) - 0.05, bot = waterZ - 0.4;
+      const u = [land.n[1] * toWater, -land.n[0] * toWater, 0], ext = 0.4, top = Math.min(land.zL, land.zR) - 0.05, bot = input.slabOnly ? top - thickness + 0.05 : waterZ - 0.4;
       const A: Vec2 = [land.L[0] + land.n[0] * ext, land.L[1] + land.n[1] * ext], B: Vec2 = [land.R[0] - land.n[0] * ext, land.R[1] - land.n[1] * ext];
       face(m, [[A[0], A[1], top], [B[0], B[1], top], [B[0], B[1], bot], [A[0], A[1], bot]], C.brick, u);
       info.abutments++;
     }
   }
   // Girder piers between the bays (arch piers are the walls between the arches).
-  for (const s of kind === 'arch' || !lv.land ? [] : piers) {
+  for (const s of kind === 'arch' || !lv.land || input.slabOnly ? [] : piers) {
     const r = rowAt(rows, s), hw = Math.hypot(r.L[0] - r.c[0], r.L[1] - r.c[1]);
     box(m, r.c, [r.n[1], -r.n[0]], PIER_LEN / 2, hw + 0.2, waterZ - 0.5, r.z - thickness + 0.02, C.pier, false); // its top is under the soffit
   }
-  info.piers = piers.length;
+  info.piers = input.slabOnly ? 0 : piers.length;
   if (input.swing) swingPier(m, input, input.swing, waterZ, thickness);
 
   const tEnds = m.indices.length / 3;
