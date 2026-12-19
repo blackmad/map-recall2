@@ -52,7 +52,7 @@ export const RAIL_JOIN_PINS: readonly RailJoinPin[] = [
   // 0.1-0.9. railBridge.ts eastTaperM drops the floor at the rail grade toward the box's east edge.
   { id: 'de-bogen-east-end', note: 'Haarlemmer Houttuinen (De Bogen) rail viaduct\'s east end onto the embankment toward Centraal, seven tracks at 4.8906-4.8910, 52.3822-52.3825', at: [4.8908, 52.38237], radiusM: 25, liveBefore: 7, maxAfter: 0 },
   { id: 'a10-ijburglaan-tram-deck-end', note: 'A10 Oost / IJburglaan over the IJburg tram: OSM 866749025 deck end in the void, 0.65-1.12 m over the ballast', at: [4.97226, 52.3673], radiusM: 20, liveBefore: 3, maxAfter: 0 },
-  { id: 'amstel-metro-beside-floors', note: 'The metro by Amstel station beside the levelled streets under it: the floors lowered the tracks too, steps of 0.27-0.51 m (PR 449)', at: [4.91679, 52.34776], radiusM: 12, liveBefore: 4, maxAfter: 0 },
+  { id: 'amstel-metro-beside-floors', note: 'The metro by Amstel station beside the levelled streets under it: the floors lowered the tracks too, steps of 0.27-0.51 m (PR 449); the slope of 0.112 at 4.91699,52.34779 is older and listed', at: [4.91679, 52.34776], radiusM: 12, liveBefore: 4, maxAfter: 1 },
 ];
 
 const BED = new Set<GroundLayer>(['ballast']);
