@@ -1,0 +1,18 @@
+{
+ "pair": "ride-074",
+ "sheet": "artifacts/ground-sheet/viaduct-decks",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "1 has a projecting deck edge above the brick arches as in the photo, though too dark and too deep; 2 has no deck edge and sky shows through the arch tops",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "19ac805cfb4f9969ff32703c7221325d1b914537",
+   "after": "8e48a1dbadc704387fc60988d2fc1f0f1e5612b7"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/decks/answer.txt"
+}

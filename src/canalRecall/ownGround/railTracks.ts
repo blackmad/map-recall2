@@ -31,6 +31,7 @@ import { emptyMesh, vertex, vertexNormals, type MeshArrays } from './drape.js';
 import { ABUTMENT_M, levelAt, RAIL_GRADE, type WayLevel } from './railProfile.js';
 import { inSpan, type RailSpan } from './railSpans.js';
 import { isMasonryViaduct, railBridgeMesh, type RailBridgeStats, type RailDeckStation, type UnderKind } from './railBridge.js';
+import { railDeckFill } from './railDecks.js';
 import type { HeightFn, Vec2 } from './surface.js';
 
 export const RAIL_VERSION = 1 as const;
@@ -222,7 +223,11 @@ export function yardReach(gap: number): number | null {
 }
 
 export interface RailMeshes { ballast: MeshArrays; track: MeshArrays; slab: MeshArrays; /** Piers, girders and railings under and beside the bridge decks (railBridge.ts; empty without `under`). */ structure: MeshArrays; stats: RailBuildStats }
-export interface RailBuildStats { /** Bridge runs split where their pieces change structural style (railBridge.ts MasonryViaductBox.archMaxX). */ styleSplits?: number; ways: number; metres: number; bridgeMetres: number; levelCrossingMetres: number; byKind: Record<string, number>; /** Bridge metres drawn on the relief without a slab (railProfile.ts `plain`: no approach places the deck). */ plainBridgeMetres?: number; /** Metres on a slab off a bridge (the envelope lifted the track over RAISED_M). */ raisedMetres?: number; /** railProfile.ts stats. */ profile?: import('./railProfile.js').RailProfileStats; /** platformMeshes stats. */ platforms?: PlatformBuildStats; /** railBridge.ts stats, summed over the runs. */ structure?: RailBridgeStats; /** railSpans.ts: deck spans over streets on tracks off the bridges, their own metres. */ spans?: number; spanMetres?: number; /** groundCell.ts: the deck spans whose street crossing is the cell's own: where, the street's clearance under the floor, the span's length. */ spanList?: { at: Vec2; clear: number; length: number }[] }
+export interface RailBuildStats {
+  /** The decks' closed area between the slabs and their outline's own edge (railDecks.ts). */
+  deckFillM2?: number;
+  deckEdgeM?: number;
+ /** Bridge runs split where their pieces change structural style (railBridge.ts MasonryViaductBox.archMaxX). */ styleSplits?: number; ways: number; metres: number; bridgeMetres: number; levelCrossingMetres: number; byKind: Record<string, number>; /** Bridge metres drawn on the relief without a slab (railProfile.ts `plain`: no approach places the deck). */ plainBridgeMetres?: number; /** Metres on a slab off a bridge (the envelope lifted the track over RAISED_M). */ raisedMetres?: number; /** railProfile.ts stats. */ profile?: import('./railProfile.js').RailProfileStats; /** platformMeshes stats. */ platforms?: PlatformBuildStats; /** railBridge.ts stats, summed over the runs. */ structure?: RailBridgeStats; /** railSpans.ts: deck spans over streets on tracks off the bridges, their own metres. */ spans?: number; spanMetres?: number; /** groundCell.ts: the deck spans whose street crossing is the cell's own: where, the street's clearance under the floor, the span's length. */ spanList?: { at: Vec2; clear: number; length: number }[] }
 
 export interface RailBuildInput {
   ways: readonly RailWay[];
@@ -291,7 +296,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
   const ballast = emptyMesh(), track = emptyMesh(), slab = emptyMesh(true), structure = emptyMesh(true);
   const stats: RailBuildStats = { ways: 0, metres: 0, bridgeMetres: 0, levelCrossingMetres: 0, byKind: {} };
   const drawRails = input.rails !== false && !input.far;
-  const segs = railSegIndex(input.ways);
+  const segs = railSegIndex(input.ways), deckRuns: RailDeckStation[][] = [];
   for (let wi = 0; wi < input.ways.length; wi++) {
     const way = input.ways[wi];
     const coarse = densifyEven(way.points, input.far ? RAIL_STEP_M.far : input.legacy ? RAIL_STEP_V1_M : RAIL_STEP_M.fine);
@@ -495,6 +500,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
         const [nx, ny, k] = normals[i], st = top(i) - S.topLift, lr = needed(i) ? bedReach[i][0] : reach(i, 1), rr = needed(i) ? bedReach[i][1] : reach(i, -1);
         deck.push({ p: pts[i], n: [nx, ny], k, s: along[i], top: st, soffit: st - S.slabDepth, left: lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap, right: rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap, sharedL: lr != null, sharedR: rr != null });
       }
+      deckRuns.push(deck);
       const style = pieceStyle(from);
       const b = railBridgeMesh({ stations: deck, own: runOwn, ground: input.height, under, far: !!input.far, style });
       if (b.stats.runs) {
@@ -548,11 +554,13 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       if (sa.length && sb.length) {
         quad(slab, sa[0], sa[1], sb[1], sb[0]); // left side (faces +normal)
         quad(slab, sa[3], sa[2], sb[2], sb[3]); // right side
-        quad(slab, sa[4], sa[5], sb[5], sb[4]); // soffit (faces down)
+        quad(slab, sa[4], sb[4], sb[5], sa[5]); // soffit: wound to face down (until 2026-12-19 it faced up, and from below the sky showed through every slab)
         quad(slab, sa[7], sb[7], sb[6], sa[6]); // top
       }
     }
   }
+  // The decks closed between the tracks' slabs, out to the surveyed outline (railDecks.ts).
+  if (deckRuns.length && !input.legacy) { const f = railDeckFill(deckRuns, input.inCell, !!input.far); appendMesh(structure, f.mesh); if (f.areaM2) { stats.deckFillM2 = Math.round(f.areaM2); stats.deckEdgeM = Math.round(f.edgeM); } }
   return { ballast, track, slab, structure, stats };
 }
 
@@ -668,34 +676,46 @@ export const PLATFORM_STEP_M = 10;
 /** Concrete platform top, its edge band and the wall under it (sRGB). */
 export const PLATFORM_COLOURS = { top: [0.64, 0.63, 0.6] as [number, number, number], wall: [0.5, 0.49, 0.47] as [number, number, number] };
 
-export interface PlatformBuildStats { platforms: number; skipped: number }
+export interface PlatformBuildStats { platforms: number; skipped: number; /** Platforms with a stretch over open ground (PLATFORM_OPEN_M). */ open?: number }
+/** Least headroom under a platform beside a track on a bridge for it to be a slab there, metres (the rider's clearance, check:under-rail). */
+export const PLATFORM_OPEN_M = 2.5;
 
 /**
  * Railway platforms beside heavy-rail track as blocks (vertex-coloured, the deckBody layer): the top `PLATFORM_HEIGHT_M`
  * over the rails of the nearest track (its level from railProfile.ts), walls down into the land. A platform with no
  * heavy-rail track beside it (a metro or tram stop: their heights differ and are not surveyed here) is left out.
  * A platform belongs to the cell holding its outline's mean point.
+ * Beside a track on a bridge (`onDeck`) with PLATFORM_OPEN_M of headroom it is a slab as deep as the track's deck, with an underside:
+ * its walls ran down to the street, 8 to 13 m, and stood across every path under a station (check:under-rail, 2026-12-19).
  */
-export function platformMeshes(platforms: readonly RailPlatform[], ways: readonly RailWay[], levels: ReadonlyMap<RailWay, WayLevel>, height: HeightFn, inCell: (x: number, y: number) => boolean): { mesh: MeshArrays; stats: PlatformBuildStats } {
+export function platformMeshes(platforms: readonly RailPlatform[], ways: readonly RailWay[], levels: ReadonlyMap<RailWay, WayLevel>, height: HeightFn, inCell: (x: number, y: number) => boolean, onDeck: (way: RailWay, s: number) => boolean = w => !!w.bridge): { mesh: MeshArrays; stats: PlatformBuildStats } {
   const mesh = emptyMesh(true), stats: PlatformBuildStats = { platforms: 0, skipped: 0 };
   const heavy = ways.filter(w => (w.kind === 'rail' || w.kind === 'narrow_gauge') && levels.has(w));
   const rise = RAIL_SECTION.topLift + RAIL_SECTION.railHeight + PLATFORM_HEIGHT_M;
   // The nearest heavy-rail track's rail level at p, or null.
-  const trackTop = (p: Vec2): { z: number; d: number } | null => {
-    let best: { z: number; d: number } | null = null;
+  const trackTop = (p: Vec2): { z: number; d: number; deck: boolean } | null => {
+    let best: { z: number; d: number; deck: boolean } | null = null;
     for (const w of heavy) {
       let acc = 0;
       for (let i = 0; i + 1 < w.points.length; i++) {
         const a = w.points[i], b = w.points[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy);
         if (l > 0 && Math.min(a[0], b[0]) - PLATFORM_TRACK_M <= p[0] && p[0] <= Math.max(a[0], b[0]) + PLATFORM_TRACK_M && Math.min(a[1], b[1]) - PLATFORM_TRACK_M <= p[1] && p[1] <= Math.max(a[1], b[1]) + PLATFORM_TRACK_M) {
           const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (l * l))), d = Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]);
-          if (d <= PLATFORM_TRACK_M && (!best || d < best.d)) best = { z: levelAt(levels.get(w)!, acc + t * l) + rise, d };
+          if (d <= PLATFORM_TRACK_M && (!best || d < best.d)) best = { z: levelAt(levels.get(w)!, acc + t * l) + rise, d, deck: onDeck(w, acc + t * l) };
         }
         acc += l;
       }
     }
     return best;
   };
+  // A bridge of any track beside p: a platform of the heavy rail may stand next to the metro's viaduct.
+  const bridges = ways.filter(w => w.bridge);
+  const byBridge = (p: Vec2) => bridges.some(w => w.points.some((a, i) => {
+    const b = w.points[i + 1];
+    if (!b) return false;
+    const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1e-9)));
+    return Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]) <= PLATFORM_TRACK_M;
+  }));
   for (const p of platforms) {
     const r = p.ring;
     const cx = r.reduce((s, q) => s + q[0], 0) / r.length, cy = r.reduce((s, q) => s + q[1], 0) / r.length;
@@ -723,13 +743,34 @@ export function platformMeshes(platforms: readonly RailPlatform[], ways: readonl
       const ccw = (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pb[1] - pa[1]) * (pc[0] - pa[0]) > 0;
       mesh.indices.push(top[a], ccw ? top[b] : top[c], ccw ? top[c] : top[b]);
     }
-    // Walls, outward (the ring runs counter-clockwise: outside on the right).
+    // The slab's underside, where any of the platform is open below: in the ground elsewhere.
+    const depth = rise + RAIL_SECTION.slabDepth, open = (q: Vec2, zq: number) => zq - depth - height(q[0], q[1]) >= PLATFORM_OPEN_M && (!!trackTop(q)?.deck || byBridge(q));
+    const opens = ring.map((q, i) => open(q, z[i])), raised = opens.some(Boolean);
+    if (raised) {
+      stats.open = (stats.open ?? 0) + 1;
+      const under = ring.map((q, i) => vertex(mesh, q[0], q[1], z[i] - depth, PLATFORM_COLOURS.wall));
+      for (let t = 0; t < tris.length; t += 3) {
+        const [a, b, c] = [tris[t], tris[t + 1], tris[t + 2]], [pa, pb, pc] = [ring[a], ring[b], ring[c]];
+        const ccw = (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pb[1] - pa[1]) * (pc[0] - pa[0]) > 0;
+        mesh.indices.push(under[a], ccw ? under[c] : under[b], ccw ? under[b] : under[c]);
+      }
+    }
+    // Walls, outward (the ring runs counter-clockwise: outside on the right). On a raised platform in 1 m pieces, each to the slab's
+    // underside or down to the land.
+    const wall: { a: Vec2; b: Vec2; za: number; zb: number; slab: boolean }[] = [];
     for (let i = 0; i < ring.length; i++) {
-      const j = (i + 1) % ring.length, [a, b] = [ring[i], ring[j]];
-      const bot = Math.min(height(a[0], a[1]), height(b[0], b[1]), height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) - 0.3;
-      if (bot >= Math.max(z[i], z[j])) continue;
-      const at = vertex(mesh, a[0], a[1], z[i], PLATFORM_COLOURS.wall), ab = vertex(mesh, a[0], a[1], bot, PLATFORM_COLOURS.wall);
-      const bt = vertex(mesh, b[0], b[1], z[j], PLATFORM_COLOURS.wall), bb = vertex(mesh, b[0], b[1], bot, PLATFORM_COLOURS.wall);
+      const j = (i + 1) % ring.length, [a, b] = [ring[i], ring[j]], n = raised ? Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]))) : 1;
+      for (let k = 0; k < n; k++) {
+        const mix = (f: number): Vec2 => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], f0 = k / n, f1 = (k + 1) / n, za = z[i] + (z[j] - z[i]) * f0, zb = z[i] + (z[j] - z[i]) * f1;
+        const slab = raised && open(mix((f0 + f1) / 2), (za + zb) / 2), last = wall[wall.length - 1];
+        if (k && last.slab === slab) { last.b = mix(f1); last.zb = zb; } else wall.push({ a: mix(f0), b: mix(f1), za, zb, slab });
+      }
+    }
+    for (const { a, b, za, zb, slab } of wall) {
+      const land = Math.min(height(a[0], a[1]), height(b[0], b[1]), height((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) - 0.3, ba = slab ? za - depth : land, bb0 = slab ? zb - depth : land;
+      if (!slab && land >= Math.max(za, zb)) continue;
+      const at = vertex(mesh, a[0], a[1], za, PLATFORM_COLOURS.wall), ab = vertex(mesh, a[0], a[1], ba, PLATFORM_COLOURS.wall);
+      const bt = vertex(mesh, b[0], b[1], zb, PLATFORM_COLOURS.wall), bb = vertex(mesh, b[0], b[1], bb0, PLATFORM_COLOURS.wall);
       mesh.indices.push(ab, bb, bt, ab, bt, at);
     }
   }

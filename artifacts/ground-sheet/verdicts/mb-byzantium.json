@@ -1,0 +1,18 @@
+{
+ "pair": "mb-byzantium",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/bases/sheet",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "nearly the same, but in 2 the glass front and its pillars come down to a visible base on the pavement; in 1 the bottom edge looks slightly swallowed",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "5f1f15dbccd8ac10143d37ffb54e8b7c96e27f8b",
+   "after": "1b6139e6bdbb9d3b519d3786f78a4818a308c897"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/bases/answer.txt"
+}

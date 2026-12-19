@@ -114,7 +114,8 @@ export function underRailRelief(relief: (x: number, y: number) => number, datumN
   };
 }
 
-const BRICK: [number, number, number] = [0.46, 0.25, 0.20], COPING: [number, number, number] = [0.64, 0.62, 0.58];
+/** Concrete, as the panoramas show the Westerdokskade's bank (TMX7316010203-002924_pano_0001_000041: grey panels from the road deck's abutment on; b_20241211_1256_Track14_Sphere_00119: painted over). It was brick red until 2026-12-19. */
+const CONCRETE: [number, number, number] = [0.56, 0.55, 0.52], COPING: [number, number, number] = [0.64, 0.62, 0.58];
 /** The walls under the decks whose stretches this cell owns (both faces, with a concrete top course). */
 export function underRailWalls(owns: (x: number, y: number) => boolean, datumNAP: number, floors: readonly UnderRailFloor[] = FLOORS as unknown as UnderRailFloor[]): MeshArrays {
   const m = emptyMesh(true);
@@ -127,7 +128,7 @@ export function underRailWalls(owns: (x: number, y: number) => boolean, datumNAP
         m.indices.push(v[0], v[1], v[2], v[0], v[2], v[3], v[0], v[2], v[1], v[0], v[3], v[2]);
       };
       const [l0, l1, h0, h1] = [w.lo[i] - datumNAP - 0.3, w.lo[i + 1] - datumNAP - 0.3, w.hi[i] - datumNAP, w.hi[i + 1] - datumNAP];
-      band(l0, l1, h0 - 0.25, h1 - 0.25, BRICK); band(h0 - 0.25, h1 - 0.25, h0, h1, COPING);
+      band(l0, l1, h0 - 0.25, h1 - 0.25, CONCRETE); band(h0 - 0.25, h1 - 0.25, h0, h1, COPING);
     }
   }
   return m;

@@ -1,0 +1,18 @@
+{
+ "pair": "beds-houttuinen",
+ "sheet": "artifacts/ground-sheet/green-beds-blind",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the bed lies nearly level with the paving in 1; in 2 a paving wall shows along the far edges, so it sits in a pit",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "5475618ef2cd6a17dbb222f91b3ae075dd87e83d",
+   "after": "981e6e5263a7d57aa876970fa31e3f09175a283b"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/beds/answer.txt"
+}
