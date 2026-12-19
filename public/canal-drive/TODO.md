@@ -15,6 +15,53 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Antigravity pickup, night of 2026-12-19 (read this first)
+
+Self-contained packets for Antigravity (Gemini) while Claude is out of quota. Read `GEMINI.md`, `AGENTS.md`, `CLAUDE.md`;
+for any model or building work also `docs/MODELING-GUIDE-antigravity.md`. Each packet: one lane branch, one PR, stop
+(the integrator merges; do not merge, do not edit `game.js`, bundles, `HISTORY.md`). Commit trailer `Agent: Antigravity (Gemini)`.
+
+Rules for every packet:
+- **Before/after frames from the default mode** (no `world=live`): the live game loads PRE-BUILT world cells. Building,
+  shop and ground changes only show there after `npm run world:compile`; compile on your branch for the frames, but
+  do not commit the cells (say in the PR that a recompile is needed). Same camera pose before and after, desktop and phone.
+- **What's New needs a before/after pair.** No note in `whats-new-notes.json` without both images, uploaded to
+  `blackmad/map-recall2-screenshots` and linked; put the pair in the PR body too.
+- Turn every place you fix into a named regression (coordinates or way/pand id) in the matching check; never loosen a check.
+- Report in the PR: what changed, the frames, checks run with results, and what is still wrong.
+
+### P0 ground (David's top priority; details in "Under rail bridges", "Lane 0" and "Footbridge decks" below)
+1. **Grey layer showing through paving / ground tears** (e.g. brick at bridge ends; Vossiusstraat seams). Find the
+   z-fighting or gap per spot, fix in the ground mesh code, pin each place in `check:ground-spots`.
+2. **Zig-zag wall tops and sawtooth paved slopes under the metro at the Droogbak** (see `ownGround/crossings.ts`), and the
+   **road edge zig-zag where the road meets the quay path**. Expect grid sampling of a sloped edge; snap to the edge line.
+3. **Sky through viaduct decks** (Westerdokskade, Centraal east, Muiderpoort, metro Amstel): `npm run check:deck-sky`.
+   Partly in progress; start from the TODO lines under "Under rail bridges".
+4. **Bridge railings folding in**: `npm run check:rail-folds` lists 203 bridges, plus 3 that got worse after #473
+   (5.01249,52.31211; 4.90621,52.40329; BRU2210). Fix the 3 regressions first.
+5. **32 pillars still standing in streets, plus the metro island pair**; **53 blocked rail underpasses**
+   (`npm run check:under-rail -- --where`).
+6. **RAI hole, Centraal east black slabs, Muiderpoort deck heave** (coordinates in "Under rail bridges").
+7. **Green/grey ground patchiness**: fix behind a URL flag, default off; frames with the flag on and off for David to choose.
+
+### P1 storefronts (code: `src/canalRecall/shopTrades.ts`, `shopGenericRefine.ts`, `scripts/kit-retail/`)
+8. **Refine the generic "Boutique" category (801 buildings)** into real trades, like the famGoods refine
+   (`shopGenericRefine.ts`, PR 440): clothing, shoes, jewellery, gifts, etc., from the POI name/tags.
+9. **Rework the Butcher and Deli templates** (75 buildings each).
+10. **Wine shop and bookshop fronts look like Western saloons** (grapedistrict too): rework toward Dutch shopfronts.
+11. **Bestseller bookshops always get a blue colour theme**: vary the palette per shop (stable by id).
+12. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
+    in the project files, ask David if you cannot reach it), then the leftovers in "Shop notes left from David's 18 Dec ride".
+
+### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
+13. **Prinseneiland warehouse type** (spout gables, hoist beams, shuttered loading-door bays) as a house type/row,
+    not one landmark each. See "Prinseneiland warehouses" below.
+14. **Montessorischool de Eilanden**, Grote Bickersstraat 102: add to `landmark-backlog.json` and model it.
+
+### P2 other
+15. **Ferry-to-bike transition feels awkward** (David): when the ferry lands and the ride switches back to the bike.
+    Record what happens now (camera, speed, HUD), propose a smoother handover, and send a short clip or frame strip.
+
 
 ## Footbridge decks that sag between their banks (2026-12-19)
 
