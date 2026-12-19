@@ -1,0 +1,369 @@
+{
+ "schemaVersion": 1,
+ "id": "montessorischool-de-eilanden",
+ "pand": "0363100012167589",
+ "brief": "scripts/landmarks/montessorischool-de-eilanden-brief.md",
+ "signature": [
+  "nw-cantilever-pilotis",
+  "w-glazed-conservatory",
+  "e-twin-conservatories",
+  "n-east-slatted-block",
+  "w-entrance-and-stair",
+  "sw-white-box-and-stair"
+ ],
+ "walls": [
+  {
+   "tag": "w01-178",
+   "bearing": 178,
+   "lengthM": 25.6,
+   "centre": [
+    4.8898695,
+    52.3866565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00338",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "note": "South facade of the west block (also seen from SE in TMX7316010203-001973_pano_0000_000291, 2021-01-21): two-storey pale-grey spandrel and continuous glazed ribbon base under the cantilevered two-storey red-brown slatted upper block with recessed framed windows and vertical shutter fins.",
+   "items": [
+    {
+     "id": "s-west-ribbon-base",
+     "kind": "window-shape",
+     "where": "continuous glazed ground and first-floor classroom ribbons with pale-grey spandrel band along the south west wing (y 0.8-6.8 m)",
+     "approxSizeM": [25.5, 6.0],
+     "plan": "modelled",
+     "how": "cut-in recessed glazed ribbons with aluminum mullions and projecting pale-grey spandrel band",
+     "seenIn": "recording_2025-06-17_11-17-15_00338"
+    },
+    {
+     "id": "s-west-upper-shutters",
+     "kind": "window-shape",
+     "where": "two upper storeys (y 6.8-13.28 m) of horizontal red-brown timber cladding with 5 bays of recessed windows flanked by vertical projecting shutter fins",
+     "approxSizeM": [19.8, 6.5],
+     "plan": "modelled",
+     "how": "holedWall recessed openings with frames, mullions, horizontal cladding ribs and projecting vertical side fins",
+     "seenIn": "TMX7316010203-001973_pano_0000_000291"
+    }
+   ]
+  },
+  {
+   "tag": "w02-5",
+   "bearing": 5,
+   "lengthM": 17.8,
+   "centre": [
+    4.890214,
+    52.3868565
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001973_pano_0000_000280",
+   "capturedAt": "2021-01-21",
+   "checked": true,
+   "note": "North canal-facing facade of the 4-storey east block (also seen in TMX7316010203-001973_pano_0000_000282): dark charcoal podium terrace (y 0-4.2 m) with light metal railing, recessed glazed first floor behind 3 blue-grey round pilotis columns, and 3-storey cantilevered red-brown slatted block with 1+3 window bays with vertical fins and 3 top-floor hooded clerestory openings.",
+   "items": [
+    {
+     "id": "n-east-slatted-block",
+     "kind": "window-shape",
+     "where": "3-storey cantilevered red-brown horizontal-slatted upper block (y 6.8-16.15 m) with 1+3 recessed window bays flanked by vertical fins on storeys 2-3 and 3 recessed top-floor clerestory windows under projecting dark sun-hoods",
+     "approxSizeM": [17.8, 9.3],
+     "plan": "modelled",
+     "how": "holedWall recessed openings with frames, projecting vertical side fins, horizontal cladding ribs, top-floor sun-hoods and curved parapet crown",
+     "seenIn": "TMX7316010203-001973_pano_0000_000280"
+    },
+    {
+     "id": "n-east-terrace-colonade",
+     "kind": "colonnade",
+     "where": "dark charcoal podium (y 0-4.2 m) with pale metal terrace balustrade, recessed glazed first-floor ribbon (y 4.2-6.8 m) and 3 round blue-grey pilotis columns supporting the overhang",
+     "approxSizeM": [17.6, 6.8],
+     "plan": "modelled",
+     "how": "dark brick podium with cut ground windows, metal terrace railing posts/rails, recessed glazed wall and 3 cylindrical blue-grey columns",
+     "seenIn": "TMX7316010203-001973_pano_0000_000280"
+    }
+   ]
+  },
+  {
+   "tag": "w03-177",
+   "bearing": 177,
+   "lengthM": 17.1,
+   "centre": [
+    4.8902335,
+    52.386664
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001973_pano_0000_000291",
+   "capturedAt": "2021-01-21",
+   "checked": true,
+   "note": "South facade of the 4-storey east block (also seen in TMX7316010203-001973_pano_0000_000289): recessed glazed ground and first floors with pale spandrel band behind blue-grey round pilotis columns, diagonal SE exterior staircase, and 3-storey cantilevered red-brown slatted block with 3+1 window bays + vertical fins and 3 hooded top clerestory openings.",
+   "items": [
+    {
+     "id": "s-east-slatted-block",
+     "kind": "window-shape",
+     "where": "3-storey cantilevered red-brown slatted upper block (y 6.8-16.15 m) with 3+1 bays of recessed windows with vertical fins and 3 hooded top clerestory windows",
+     "approxSizeM": [17.1, 9.3],
+     "plan": "modelled",
+     "how": "holedWall recessed openings with frames, vertical shutter fins, horizontal cladding ribs and top sun-hoods",
+     "seenIn": "TMX7316010203-001973_pano_0000_000291"
+    },
+    {
+     "id": "se-exterior-stair",
+     "kind": "other",
+     "where": "diagonal concrete/metal exterior stair rising up the SE charcoal brick corner from ground to first floor",
+     "approxSizeM": [5.5, 4.5],
+     "plan": "modelled",
+     "how": "angled stair stringer, balustrade wall and landing against the SE charcoal brick base",
+     "seenIn": "TMX7316010203-001973_pano_0000_000289"
+    }
+   ]
+  },
+  {
+   "tag": "w04-356",
+   "bearing": 356,
+   "lengthM": 14.8,
+   "centre": [
+    4.889976,
+    52.3868575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00365",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "note": "North-west street facade facing the Westerdok bridge (best unobstructed view in recording_2025-06-17_11-17-15_00363, 2025-06-17): cantilevered 2-storey red-brown slatted upper block with 3 bays of windows + vertical slatted shutters and horizontal corner louvres, supported by 3 tall round blue-grey pilotis columns on cylindrical grey plinths over recessed dark-charcoal brick ground wall with grey double doors and recessed glazed first-floor band.",
+   "items": [
+    {
+     "id": "nw-cantilever-pilotis",
+     "kind": "colonnade",
+     "where": "3 tall round blue-grey pilotis columns (y 0-6.8 m) on cylindrical grey plinths carrying the deep cantilevered red-brown NW wing over the dark charcoal base and glazed first floor",
+     "approxSizeM": [14.7, 6.8],
+     "plan": "modelled",
+     "how": "3 cylindrical blue-grey columns on concrete plinth bases, dark charcoal recessed core wall with double doors and low slit window, recessed glazed first-floor band",
+     "seenIn": "recording_2025-06-17_11-17-15_00363"
+    },
+    {
+     "id": "nw-slatted-windows",
+     "kind": "window-shape",
+     "where": "2 upper storeys (y 6.8-13.28 m) of horizontal red-brown timber cladding with 3 bays of wide recessed windows flanked by vertical slatted fins and horizontal louvre bands wrapping the NW corner",
+     "approxSizeM": [14.7, 6.5],
+     "plan": "modelled",
+     "how": "holedWall recessed openings with pale aluminum frames, vertical shutter fins, and projecting horizontal timber cladding ribs",
+     "seenIn": "recording_2025-06-17_11-17-15_00363"
+    }
+   ]
+  },
+  {
+   "tag": "w05-95",
+   "bearing": 95,
+   "lengthM": 8.6,
+   "centre": [
+    4.890364,
+    52.3867065
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001973_pano_0000_000285",
+   "capturedAt": "2021-01-21",
+   "checked": true,
+   "note": "South-east canal-facing end of the east block: 3-storey pale-grey metal-framed glazed conservatory/loggia (y 6.8-16.15 m) with recessed glazed bands and white interior railings over a dark-charcoal brick base.",
+   "items": [
+    {
+     "id": "e-twin-conservatories",
+     "kind": "window-shape",
+     "where": "twin 3-storey pale-grey aluminum-framed glazed end conservatories (SE and NE wings, y 6.8-16.15 m) separated by a vertical slot, each with 3 tall glazed bands, recessed interior mullions and thin white balustrades",
+     "approxSizeM": [17.5, 9.3],
+     "plan": "modelled",
+     "how": "holedWall deeply recessed 3-storey glazed bands in pale-grey frames with interior vertical mullions and white railings",
+     "seenIn": "TMX7316010203-001973_pano_0000_000285"
+    }
+   ]
+  },
+  {
+   "tag": "w06-275",
+   "bearing": 275,
+   "lengthM": 7.1,
+   "centre": [
+    4.8898635,
+    52.38682
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00359",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "note": "Iconic west end of the cantilevered NW wing on Grote Bickersstraat: 2-storey bowed pale-grey metal-framed glazed conservatory (y 6.8-13.28 m) with interior white railings and red-brown timber soffit floating on 3 round blue-grey columns, backed by the dark-charcoal brick stair core rising to 17.36 m with a square recessed window.",
+   "items": [
+    {
+     "id": "w-glazed-conservatory",
+     "kind": "window-shape",
+     "where": "2-storey cantilevered bowed glazed conservatory in pale blue-grey metal framing (y 6.8-13.28 m) with white interior railings, warm red-brown soffit and dark charcoal stair core (y 0-17.36 m) behind",
+     "approxSizeM": [7.2, 6.5],
+     "plan": "modelled",
+     "how": "faceted bowed pale-grey frame with deeply recessed 2-storey glazing, interior white railings, timber soffit and charcoal stair tower with recessed corner window",
+     "seenIn": "recording_2025-06-17_11-17-15_00359"
+    }
+   ]
+  },
+  {
+   "tag": "w07-275",
+   "bearing": 275,
+   "lengthM": 7.0,
+   "centre": [
+    4.8896865,
+    52.3866825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00355",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "note": "West street facade of the 2-storey SW wing: dark charcoal brick wall with diagonal perforated-metal exterior stair enclosure, projecting white cantilevered upper box on the left over a wide glazed ground window, and 2-storey glazed corner bay on the right.",
+   "items": [
+    {
+     "id": "sw-white-box-and-stair",
+     "kind": "other",
+     "where": "diagonal perforated-metal exterior stair enclosure across the dark charcoal brick west wall, flanked by the cantilevered white upper box over ground glazing (left) and 2-storey glazed corner bay (right)",
+     "approxSizeM": [10.1, 7.6],
+     "plan": "modelled",
+     "how": "angled metallic stair enclosure with frame ribs, cantilevered white upper stucco volume over recessed ground glazing, and recessed 2-storey SW glazed corner bay",
+     "seenIn": "recording_2025-06-17_11-17-15_00355"
+    }
+   ]
+  },
+  {
+   "tag": "w08-356",
+   "bearing": 356,
+   "lengthM": 6.4,
+   "centre": [
+    4.889725,
+    52.386744
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00359",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "note": "North face of the SW wing: dark charcoal brick ground floor with glazed NW corner window under the cantilevered white smooth-stucco upper box with a recessed horizontal strip window wrapping into a full-height glazed corner.",
+   "items": [
+    {
+     "id": "sw-white-strip-window",
+     "kind": "window-shape",
+     "where": "cantilevered white upper box (y 3.8-7.6 m) with horizontal recessed strip window turning into a tall glazed corner over the dark charcoal base and corner window",
+     "approxSizeM": [6.4, 7.6],
+     "plan": "modelled",
+     "how": "holedWall recessed horizontal strip and corner glazing in the cantilevered white box over recessed ground corner window",
+     "seenIn": "recording_2025-06-17_11-17-15_00359"
+    }
+   ]
+  },
+  {
+   "tag": "w09-5",
+   "bearing": 5,
+   "lengthM": 5.4,
+   "centre": [
+    4.8898195,
+    52.38679
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00361",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "note": "Main school entrance pavilion (Grote Bickersstraat 102): all-glass ground-floor entrance vestibule (y 0-3.45 m) with pale aluminum mullions, glass doors, mid-height grey transom bar, dark flat fascia, and an exterior glazed diagonal stair bridge rising behind/above it (y 3.45-7.5 m).",
+   "items": [
+    {
+     "id": "w-entrance-and-stair",
+     "kind": "canopy",
+     "where": "all-glass ground-floor entrance pavilion (y 0-3.45 m) with dark flat roof fascia and glazed doors, topped by the exterior glazed diagonal staircase bridge (y 3.45-7.5 m)",
+     "approxSizeM": [5.4, 7.5],
+     "plan": "modelled",
+     "how": "recessed glazed curtain-wall pavilion with aluminum mullions, entrance doors, dark overhanging fascia, and raked glazed diagonal stair enclosure above",
+     "seenIn": "recording_2025-06-17_11-17-15_00361"
+    }
+   ]
+  },
+  {
+   "tag": "w10-276",
+   "bearing": 276,
+   "lengthM": 5.1,
+   "centre": [
+    4.889776,
+    52.386769
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00357",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "note": "West face of the all-glass entrance pavilion (y 0-3.45 m) returning to the SW wing, with aluminum mullions, glass entrance bays and dark fascia.",
+   "items": [
+    {
+     "id": "w-pavilion-west",
+     "kind": "window-shape",
+     "where": "west glazed curtain wall of the ground-floor entrance pavilion (y 0-3.45 m)",
+     "approxSizeM": [5.1, 3.45],
+     "plan": "modelled",
+     "how": "recessed glazed curtain wall with pale aluminum mullions and dark roof fascia",
+     "seenIn": "recording_2025-06-17_11-17-15_00357"
+    }
+   ]
+  },
+  {
+   "tag": "w11-95",
+   "bearing": 95,
+   "lengthM": 4.7,
+   "centre": [
+    4.890389,
+    52.386766
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001973_pano_0000_000285",
+   "capturedAt": "2021-01-21",
+   "checked": true,
+   "note": "Projecting pale-grey/white stucco mid-level box (y 3.6-6.92 m) cantilevering between the twin east conservatories above a glazed ground recess on the Westerdok waterfront.",
+   "items": [
+    {
+     "id": "e-cantilever-white-box",
+     "kind": "other",
+     "where": "projecting pale-grey/white smooth-stucco box (y 3.6-6.92 m) cantilevering 1.1 m proud between the twin east conservatories, with a small side window on its north return and recessed ground glazing beneath",
+     "approxSizeM": [4.7, 3.3],
+     "plan": "modelled",
+     "how": "cantilevered white stucco prism over recessed dark brick and glazed ground bay",
+     "seenIn": "TMX7316010203-001973_pano_0000_000285"
+    }
+   ]
+  },
+  {
+   "tag": "w12-95",
+   "bearing": 95,
+   "lengthM": 4.4,
+   "centre": [
+    4.8903785,
+    52.3868065
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001973_pano_0000_000285",
+   "capturedAt": "2021-01-21",
+   "checked": true,
+   "note": "North-east canal-facing end of the east block: 3-storey pale-grey metal-framed glazed conservatory (y 6.8-16.15 m) over dark charcoal brick base with a first-floor recessed window and round blue-grey NE corner column.",
+   "items": [
+    {
+     "id": "ne-conservatory-end",
+     "kind": "window-shape",
+     "where": "north-east 3-storey glazed conservatory in pale-grey framing (y 6.8-16.15 m) over charcoal base with first-floor window and NE corner column",
+     "approxSizeM": [6.3, 9.3],
+     "plan": "modelled",
+     "how": "holedWall deeply recessed 3-storey glazed bands in pale-grey frames with interior mullions and white railings, plus recessed first-floor window below",
+     "seenIn": "TMX7316010203-001973_pano_0000_000285"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas (2025-06-17, 2021-01-21)",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG pand 0363100012167589",
+   "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+   "licence": "CC0"
+  },
+  {
+   "name": "3DBAG LoD2.2 NL.IMBAG.Pand.0363100012167589",
+   "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012167589",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
