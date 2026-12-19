@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## The level model is the default (2026-12-19)
+
+- `levelsFlag()` (gameGround.ts) is on unless `?levels=0` or `window.__canalRecallLevels = false`. One commit, so one revert
+  turns it off again. What it still draws wrong is in TODO (Ground night).
+
 ## Rail viaducts have shade and edges (2026-12-19)
 
 - David: "the viaduct really needs some shading/texture". Every deck and pier of `railBridge.ts` was one flat grey.

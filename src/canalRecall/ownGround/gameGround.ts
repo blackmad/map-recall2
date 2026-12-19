@@ -305,11 +305,11 @@ export function crossingsFlag(): boolean {
   return !/[?&]crossings=(0|false|off)\b/.test(g.location?.search ?? '');
 }
 /** The crossing register's covered passages (crossings.ts CrossingIndexOptions.coveredPassages, lane covered-passages-20261218 round 3): off by default, so those places draw as before the lane; `?coveredPassages=1` or `window.__canalRecallCoveredPassages = true` turns them on. */
-/** The level model (levels step 2, groundStore `levels`): off by default; `?levels=1` or `window.__canalRecallLevels = true`. */
+/** The level model (levels step 2, groundStore `levels`): on by default (2026-12-19); `?levels=0` or `window.__canalRecallLevels = false` turns it off. */
 export function levelsFlag(): boolean {
   const g = globalThis as { __canalRecallLevels?: boolean; location?: { search?: string } };
   if (typeof g.__canalRecallLevels === 'boolean') return g.__canalRecallLevels;
-  return /[?&]levels=(1|true|on)\b/.test(g.location?.search ?? '');
+  return !/[?&]levels=(0|false|off)\b/.test(g.location?.search ?? '');
 }
 /** With `?levels=1`, the records' sloped levels held straight, untapered (groundStore `levelsHold`, FloorCap.held): `?levelsHold=1`. */
 export function levelsHoldFlag(): boolean {
