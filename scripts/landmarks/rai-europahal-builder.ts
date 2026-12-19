@@ -2,6 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {openTopPrism,upwardRoofPlane} from './house-geometry';
 import source from './rai-europahal-footprints.json';
+import {planFacades,type HallVolume,type Pt} from './rai-hall-facades';
 /** Native complete BAG-parent treatment plus exact source-supported projecting physical parts.
  * Periods remain distinct: Europacomplex1961, Westhal1963, Amstelhal1969.
  * The broad installed compoundw807090334 is not a whole-owned replacement alias.
@@ -13,11 +14,11 @@ export function buildRaiEuropahal(_w:number,_d:number,b:BuildingTools):void {
   function shape(rings:number[][][]):T.Shape {const s=new T.Shape(rings[0].map(([x,z])=>new T.Vector2(x,z)));for(const r of rings.slice(1))s.holes.push(new T.Path(r.map(([x,z])=>new T.Vector2(x,z))));return s}
   for(const zone of source.zones) {
     // Named halls/Amstel glazing own their exact rings; parent cannot bury them.
-    for(const rings of zone.modeledSections){const s=shape(rings);add(openTopPrism(s,0,zone.height),'concrete');add(upwardRoofPlane(s,zone.height),'greyBrick')}
+    for(const rings of zone.modeledSections){const s=shape(rings);add(openTopPrism(s,0,zone.height),'concrete');add(upwardRoofPlane(s,zone.height),'slate')}
     for(const rings of zone.roofBandSections)add(upwardRoofPlane(shape(rings),zone.height+.10),'concrete');
   }
   for(const hall of source.namedFlatHalls) {
-    const s=shape(hall.rings);add(openTopPrism(s,0,hall.height),'concrete');add(upwardRoofPlane(s,hall.height),'greyBrick');
+    const s=shape(hall.rings);add(openTopPrism(s,0,hall.height),'concrete');add(upwardRoofPlane(s,hall.height),'slate');
     for(const rings of hall.roofBandSections)add(upwardRoofPlane(shape(rings),hall.height+.10),'concrete');
   }
   for(const strip of source.westernRoofStrips) {
@@ -72,19 +73,18 @@ export function buildRaiEuropahal(_w:number,_d:number,b:BuildingTools):void {
     // Source-supported outward inclined concrete constructive feet, no opaque entrance slab.
     for(const z of[q.zMin,q.zMax])beam(new T.Vector3(x+side*.5,0,z+(z<zc?-2.8:2.8)),new T.Vector3(x+side*.5,q.eaves,z),.65,'stone');
   }
-  // Surveyed eastern boundary chains own their panes, including the stepped northern frontage.
-  const perimeter=source.localParentRings[0];
-  for(let i=0;i<perimeter.length-1;i++) {
-    const a=perimeter[i],q=perimeter[i+1],dz=q[1]-a[1],dx=q[0]-a[0];
-    if(Math.abs(dz)<8||Math.abs(dx)>1||Math.min(a[0],q[0])<-55)continue;
-    const lo=Math.min(a[1],q[1]),hi=Math.max(a[1],q[1]);
-    for(let z=lo+1.8;z<hi-1;z+=3.4) {
-      if(z>source.barrel.zMin&&z<source.barrel.zMax)continue;
-      const x=a[0]+(z-a[1])*dx/dz;
-      const top=z<-207?9.6:z<-79.4?9.4:7.3;
-      box(x+.12,1,z,.16,top-1,2.9,'glass');
-      for(const y of[3.2,6.2])box(x+.22,y,z,.18,.16,3.35,'white');
-    }
+  // Every street side of the halls gets its facade from the panoramas (rai-hall-facades.ts, feedback 2a71d5b3 / 089363e3):
+  // the zones and named halls were bare concrete boxes. This replaces the glass-and-white-bar panes the east chains had.
+  const halls:HallVolume[]=[
+    ...source.zones.flatMap(z=>z.modeledSections.map(r=>({ring:r[0] as unknown as Pt[],height:z.height}))),
+    ...source.namedFlatHalls.map(h=>({ring:h.rings[0] as unknown as Pt[],height:h.height})),
+    ...source.westernRoofStrips.map(s=>({ring:s.modeledRings[0] as unknown as Pt[],height:s.eaves})),
+  ];
+  const vault:Pt[]=[[source.barrel.xMin,source.barrel.zMin],[source.barrel.xMax,source.barrel.zMin],[source.barrel.xMax,source.barrel.zMax],[source.barrel.xMin,source.barrel.zMax]];
+  for(const p of planFacades(source.localParentRings[0] as unknown as Pt[],halls,{blockers:[vault]})) {
+    const len=Math.hypot(p.b[0]-p.a[0],p.b[1]-p.a[1]),depth=p.d1-p.d0,out=(p.d0+p.d1)/2;
+    const g=new T.BoxGeometry(len,p.y1-p.y0,depth);g.rotateY(-Math.atan2(p.b[1]-p.a[1],p.b[0]-p.a[0]));
+    g.translate((p.a[0]+p.b[0])/2+p.normal[0]*out,(p.y0+p.y1)/2,(p.a[1]+p.b[1])/2+p.normal[1]*out);add(g,p.colour);
   }
   // Entrance K's projecting canopy uses repeated shallow folded panels, no identification paint.
   // The canopy is one closed folded slab (it was a single-sided sheet with open edges all round): top surface as surveyed, 12 cm thick, with side and end faces.
