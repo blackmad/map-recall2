@@ -707,6 +707,30 @@ export function flatDeckAprons(ring: readonly Vec2[], overWater: WaterTest, axis
   return out;
 }
 
+/** An edge of a flat top's triangles at most, metres (flatDeckBody's drapeTriangles). */
+const FLAT_TOP_EDGE_M = 3;
+/** How far under the riding surface a top with paving on every side lies: out of sight, and under any chord of the road. */
+const COVERED_DEEP_M = 0.18;
+type CrossTest = (x: number, y: number) => boolean;
+/**
+ * A bridge's plain top under the surveyed streets on it. The register's outline runs on over the bank, and the top stood
+ * 4 to 14 mm over the paving there (a measured deck's side strips, at the deck's own level, up to 16 cm): flat grey
+ * patches with the bricks coming through in jagged shapes wherever the two crossed (David 2026-12-19 on the Westerdok
+ * drawbridge at 4.8901,52.3883). A corner goes COVERED_TOP_SINK_M under the riding surface where a surveyed street lies
+ * within a triangle's edge of it, so no triangle that reaches paving keeps a corner over it. Where paving lies on every
+ * side it goes COVERED_DEEP_M down: the road's own chords dip up to 10 cm under the surface (IJburglaan, 4.97571,52.36573).
+ */
+export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn): number {
+  let n = 0;
+  for (let v = 0; v < top.positions.length; v += 3) {
+    const x = top.positions[v], y = top.positions[v + 1];
+    let hits = covered(x, y) ? 1 : 0;
+    for (const r of [FLAT_TOP_EDGE_M / 2, FLAT_TOP_EDGE_M]) for (let a = 0; a < 8; a++) if (covered(x + Math.cos(a * Math.PI / 4) * r, y + Math.sin(a * Math.PI / 4) * r)) hits++;
+    if (hits) { top.positions[v + 2] = Math.min(top.positions[v + 2], height(x, y) - (hits === 17 ? COVERED_DEEP_M : COVERED_TOP_SINK_M)); n++; }
+  }
+  return n;
+}
+
 /**
  * An unmeasured footprint (CCW ring, scene coords): its top draped on the
  * surface, and the kit's body over the stretch that crosses water (the
@@ -714,10 +738,10 @@ export function flatDeckAprons(ring: readonly Vec2[], overWater: WaterTest, axis
  * axis). Masonry footprints (the Torensluis) get arches, movable ones the
  * bascule leaf, narrow ones the footbridge, the rest a girder.
  */
-export function flatDeckBody(ring: readonly Vec2[], height: HeightFn, overWater: WaterTest, topLift = 0.02, thickness = 0.45, opts: { railings?: boolean; axis?: Vec2; movableWays?: readonly (readonly Vec2[])[]; crossing?: CrossingTest; /** Mapped water under a surveyed surface (a plein over a canal): no railing beside it (railingRuns.ts waterOutside `plein`). */ plein?: WaterTest } = {}): { top: MeshArrays; body: MeshArrays; railingPosts: number; kind: BridgeKind | null; triangles: number; level: number; floating: number } {
+export function flatDeckBody(ring: readonly Vec2[], height: HeightFn, overWater: WaterTest, topLift = 0.02, thickness = 0.45, opts: { /** Where the survey draws a surface of its own (a road, a path, a pavement): the hidden top sinks under it. */ covered?: CrossTest; railings?: boolean; axis?: Vec2; movableWays?: readonly (readonly Vec2[])[]; crossing?: CrossingTest; /** Mapped water under a surveyed surface (a plein over a canal): no railing beside it (railingRuns.ts waterOutside `plein`). */ plein?: WaterTest } = {}): { top: MeshArrays; body: MeshArrays; railingPosts: number; kind: BridgeKind | null; triangles: number; level: number; floating: number } {
   const top = emptyMesh(true);
   const flat = ring.flatMap(p => [p[0], p[1]]);
-  drapeTriangles(top, flat, earcut(flat), height, topLift, 3, DECK_TOP);
+  drapeTriangles(top, flat, earcut(flat), height, topLift, FLAT_TOP_EDGE_M, DECK_TOP);
   const u = opts.axis ?? footprintAxis(ring).u, lod = opts.railings === false ? 1 : 0;
   const sides = flatSides(ring, u), { along: [f0, f1], centre: mid, v } = ringFrame(ring, u);
   // A station a metre apart, at most ~40 along a long footprint (a lock complex: BRU0246 is 85 m with 127 ring vertices).
@@ -760,6 +784,7 @@ export function flatDeckBody(ring: readonly Vec2[], height: HeightFn, overWater:
     }
     if (end === 0) all.unshift(...apron.reverse()); else all.push(...apron);
   }
+  if (opts.covered) sinkCoveredTop(top, opts.covered, height);
   const first = all.findIndex(r => r.water), last = all.length - 1 - [...all].reverse().findIndex(r => r.water);
   if (first < 0) return { top, body: emptyMesh(true), railingPosts: 0, kind: null, triangles: 0, level: 0, floating };
   const rows = all.slice(Math.max(0, first - 1), Math.min(all.length, last + 2));

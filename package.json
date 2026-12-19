@@ -574,6 +574,7 @@
     "check:under-rail-edges": "node --import tsx scripts/own-ground/check-under-rail-edges.ts",
     "stage:model-bases": "node --import tsx scripts/own-ground/stage-model-bases.ts",
     "check:model-bases": "node --import tsx scripts/own-ground/stage-model-bases.ts --check",
+    "check:deck-tops": "node --import tsx scripts/own-ground/check-deck-tops.ts",
     "check:rail-folds": "node --import tsx scripts/own-ground/check-rail-folds.ts",
     "check:footbridge-ends": "node --import tsx scripts/own-ground/check-footbridge-ends.ts",
     "check:rider-level": "node --import tsx scripts/own-ground/rider-level-rides.ts",

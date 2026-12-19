@@ -1,0 +1,18 @@
+{
+ "pair": "dt-d1",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/topsblind/sheet",
+ "n": 5,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1 has a large ragged grey patch across the road; panel 2's asphalt is continuous; both show an overhead structure absent from the photo",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "4965e36a239386c63dc530a88551a2dcca8ec721",
+   "after": "d56d068a633a7f9a6efb1d4c543c4f342f98a9c5"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/topsblind/answer.txt"
+}

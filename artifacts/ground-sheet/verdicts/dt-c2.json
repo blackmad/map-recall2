@@ -1,0 +1,18 @@
+{
+ "pair": "dt-c2",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/topsblind/sheet",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 2 has a jagged grey patch across the road before the underpass; panel 1 has continuous dark asphalt as in the photo",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "076ca2691d11fc396d4f9dbf5019745ecd795340",
+   "after": "db10fedb422f3a915531ee574afa7238d61c4b3c"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/topsblind/answer.txt"
+}

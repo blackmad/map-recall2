@@ -33,7 +33,8 @@ const cached = (store: GroundStore) => {
 // bank tops closes most of the Kraaienplein and Langbroekdreef gaps on its own, so the before is without both.
 // And without the fb-bridges-20261119 options (groundFixes.ts): splitting ground across the deck side blend (deckSideFine)
 // closes part of the Nauernaseweg, Van der Madeweg and Langbroekdreef gaps on its own.
-const on = new GroundStore(read, { roads: true }), dryOn = new GroundStore(read, { roads: true, dryWayDecks: true }), off = new GroundStore(read, { roads: true, bridgeGaps: false, pleinRails: false, bankClimb: false, deckSideFine: false, wetNearDecks: false, coveredTopTone: false, railCentre: false });
+// And without the sunk tops (decks.ts sinkCoveredTop, 2026-12-19): the grey top over BRU0007's carriageway was part of its gap.
+const on = new GroundStore(read, { roads: true }), dryOn = new GroundStore(read, { roads: true, dryWayDecks: true }), off = new GroundStore(read, { roads: true, coveredTops: false, bridgeGaps: false, pleinRails: false, bankClimb: false, deckSideFine: false, wetNearDecks: false, coveredTopTone: false, railCentre: false });
 await on.init(); await dryOn.init(); await off.init();
 const cellOn = cached(on), cellDry = cached(dryOn), cellOff = cached(off);
 let failed = 0;

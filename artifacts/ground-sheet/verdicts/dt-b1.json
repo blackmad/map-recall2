@@ -1,0 +1,18 @@
+{
+ "pair": "dt-b1",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/topsblind/sheet",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1 has torn grey shards across the road and right cycle lane; panel 2 has continuous asphalt with clean lane edges like the photo",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "b6863b1478f86c7441ad7f315299fc002998f5d7",
+   "after": "f5f1ebcab18fcee3cc6c89466e53a5260074b3a4"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/topsblind/answer.txt"
+}

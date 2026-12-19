@@ -1,0 +1,18 @@
+{
+ "pair": "dt-a1",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/topsblind/sheet",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1's cycle path is mostly covered by a ragged grey sheet, road also patched; panel 2 has a continuous red path and clean road, though bridge arches are missing in both",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "2b2564eb8ebfb1a91f7674f3e6ee8461a61dfc65",
+   "after": "155222a8ff040168cbe1bf82cd50acabb526aeb8"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/topsblind/answer.txt"
+}
