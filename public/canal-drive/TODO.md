@@ -149,13 +149,12 @@ windows. Not started; ground work has the week's budget.
 - Under the ring roads' decks: the ground still heaves or has gaps at Ringweg-West (4.85585,52.40615), Ringweg-Oost (4.97235,52.36745),
   the Klimopbrug (4.92298,52.39307) and Sloterdijk (4.83880,52.38770). Johan van Hasseltweg over the Nieuwe Leeuwarderweg
   (4.91975,52.38945): the junction has steps across it; the road below lies 2 to 3 m under the deck in the relief, less than in reality.
-- `npm run check:deck-sky -- --places=…` also finds sky at Centraal east (554 rays near local 266,865) and Muiderpoort (2106,-986 and
-  2088,-1066), the same before and after the citywide change.
+- `npm run check:deck-sky` still finds sky at the Westerdokskade's east tip (22 rays near local -603,1389: the tracks have left the bridge
+  there, its outline runs on) and single rays at 2127,-984 (Muiderpoort) and 1173,-2609 (metro Amstel).
 - The metro viaduct at 4.83432,52.35156 has no pillars between the tram and the road (2026-12-19): the photo shows a pair on an
   island there, the survey has asphalt, so the rule that keeps pillars out of the road leaves them out. Needs the island drawn.
 - Station sweep of 2026-12-19, not looked into yet: Sloterdijk (cycle path
-  ends at a parapet, 4.83720,52.38759), RAI (low wall across a cycle path, 4.89087,52.33617), Muiderpoort (Oosterspoorplein heaves up,
-  jagged deck edge, 4.93083,52.36041), strips of sky in the ground at Centraal west (4.89615,52.37995) and Duivendrecht
+  ends at a parapet, 4.83720,52.38759), RAI (low wall across a cycle path, 4.89087,52.33617), strips of sky in the ground at Centraal west (4.89615,52.37995) and Duivendrecht
   (4.93519,52.32346), Noord (service road, 4.93299,52.40282), a floating roof slab at Gein (4.98821,52.29615). `rail-infra-buildings.json`
   still lists arch infill for buildings at the Oostertoegang, if there are any: rebuild it when it is next published.
 
@@ -178,8 +177,6 @@ windows. Not started; ground work has the week's budget.
   The footway at BRU2210 (4.90758,52.37557, way 1512307767) bends right at its deck's end, so its railing, which now reaches the end over
   the water, clips the mapped line for 1 m. Two footprint decks got a fold they did not have before the 2026-12-19 fix: 5.01249,52.31211
   (1.2 m and 0.5 m, at both corners of one end) and 4.90621,52.40329 (0.5 m).
-- `npm run check:deck-sky` still finds sky at Westerdokskade (253 rays near local -638,1409), Muiderpoort (91 near 2093,-1050) and metro
-  Amstel (1). Cause not checked. Likely the outline running on past the bridge way's end, where the track has no slab.
 - Haarlemmer Houttuinen west abutment (4.8892,52.3825): the concrete wall stands alone; the photo shows it running on along the ramp.
 - `npm run check:under-rail-edges`: one tall open edge, 1112816184 (4.93662,52.40548, 2.6 m); steps on the line at 27557629, 119160865,
   161975536, 183558810, 48798133, 66188104; the rest are single grid points.

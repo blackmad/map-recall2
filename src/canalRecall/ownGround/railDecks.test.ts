@@ -42,3 +42,19 @@ test('regression: a road\'s own viaduct over the metro is no rail deck (Nieuwe L
   const [x, y] = toLocal(4.93098, 52.40118);
   assert.ok(!railDeckRings().some(d => inRing(d.ring, x, y)));
 });
+
+test('the deck runs up to its outline\'s edge just past the reach, and is cut straight where the outline goes on (Muiderpoort\'s sawtooth)', () => {
+  // Slab edge at y = 2.45. An edge at 12.5 (10 m off) is reached everywhere; one at 30 leaves a straight cut at the reach.
+  const deckTo = (y: number): DeckRing => ({ ring: [[0, -4], [30, -4], [30, y], [0, y]], box: [0, -4, 30, y] });
+  const near = railDeckFill([run(0)], () => true, false, [deckTo(12.5)]).mesh, wide = railDeckFill([run(0)], () => true, false, [deckTo(30)]).mesh;
+  for (let x = 0.5; x < 30; x += 0.5) {
+    assert.ok(under(near, x, 12.4) >= 3.9, `closed to the edge at ${x}`);
+    assert.ok(under(wide, x, 2.45 + 7.9) >= 3.9, `closed to the reach at ${x}`);
+    assert.ok(Number.isNaN(under(wide, x, 2.45 + 8.1)), `and not past it at ${x}`);
+  }
+});
+
+test('two slabs 18 m apart on one deck leave no strip open between their fills (Centraal east)', () => {
+  const deck: DeckRing = { ring: [[0, -4], [30, -4], [30, 28], [0, 28]], box: [0, -4, 30, 28] }, { mesh } = railDeckFill([run(0), run(23)], () => true, false, [deck]);
+  for (let x = 0.7; x < 30; x += 1.3) for (let y = 2.6; y < 20.4; y += 0.7) assert.ok(under(mesh, x, y) >= 3.9, `closed at ${x.toFixed(1)},${y.toFixed(1)}`);
+});

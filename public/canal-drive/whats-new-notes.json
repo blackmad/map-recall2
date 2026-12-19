@@ -3,6 +3,55 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "No more sky through the railway viaducts at Muiderpoort",
+      "text": "The railway viaducts at Muiderpoort stopped short of their real edge, so you could see sky through them. They now run the full width, and the mound that blocked the Oosterspoorplein below is gone. The same fix closes a gap east of Centraal Station and most of one at the Westerdokskade.",
+      "where": [
+        4.930832,
+        52.360406
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/decks-oosterspoorplein-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/decks-oosterspoorplein-after.png",
+            "target": [
+              0,
+              0,
+              1,
+              0.1
+            ]
+          },
+          "alt": "Under the railway at Muiderpoort: the deck's near edge is a sawtooth with sky between the teeth, and a mound blocks the street",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/decks-oosterspoorplein-after.png",
+          "alt": "The same view: the deck is closed overhead and the street runs on",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/decks-wijttenbachstraat-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/decks-wijttenbachstraat-after.png",
+            "target": [
+              0.12,
+              0.17,
+              0.88,
+              0.13
+            ]
+          },
+          "alt": "The Wijttenbachstraat at the railway bridge: a thin deck that stops short of its real edge",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/decks-wijttenbachstraat-after.png",
+          "alt": "The same bridge with its full edge, as deep as the real one",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
       "title": "No more torn grey patches at bridges",
       "text": "At the ends of many bridges, flat grey patches with jagged edges lay over the bricks, the road or the cycle path. They were the hidden top of the bridge showing through. It now stays under the paving, all over the city.",
       "where": [
