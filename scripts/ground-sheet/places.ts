@@ -128,6 +128,22 @@ export const WESTERDOK_PLACES: readonly (PinnedPlace & { heading: number })[] = 
   { id: 'w-service', at: [4.89065, 52.38244], heading: -146, source: 'Westerdokskade service road under the rail deck' },
 ];
 
+/**
+ * Floored streets under rail bridges (`--set=underrail`, V1 on the default): the Westerdokskade poses and eight more (way id),
+ * 14 m before the floor's largest height change, looking at it. Seeded ones: sha1('under-rail-20261219' + floor id).
+ */
+export const UNDER_RAIL_PLACES: readonly (PinnedPlace & { heading: number })[] = [
+  ...WESTERDOK_PLACES,
+  { id: 'u-186638338', at: [4.93202, 52.401936], heading: 127, source: 'under rail, way 186638338: largest height change, 5.02 m' },
+  { id: 'u-408640599', at: [4.936884, 52.405444], heading: -53, source: 'under rail, way 408640599: largest height change, 4.21 m' },
+  { id: 'u-7378671', at: [4.864523, 52.392705], heading: -108, source: 'under rail, way 7378671: largest height change, 3.76 m' },
+  { id: 'u-66188104', at: [4.891472, 52.336611], heading: 40, source: 'under rail, way 66188104: check:under-rail wrong mesh' },
+  { id: 'u-51202955', at: [4.836489, 52.376649], heading: -77, source: 'under rail, way 51202955: check:under-rail wrong mesh' },
+  { id: 'u-118925030', at: [4.840822, 52.357967], heading: -2, source: 'under rail, way 118925030: seeded' },
+  { id: 'u-117931100', at: [4.937069, 52.323347], heading: 60, source: 'under rail, way 117931100: seeded' },
+  { id: 'u-69074312', at: [4.952695, 52.329371], heading: -29, source: 'under rail, way 69074312: seeded' },
+];
+
 function records(): Map<string, ReturnType<typeof runtimeOf>['records'][number]> {
   const rt = (JSON.parse(readFileSync('data/crossings/runtime.json', 'utf8')) as CrossingRuntimeFile).records;
   const covered = runtimeOf((JSON.parse(readFileSync('data/crossings/covered.json', 'utf8')) as CrossingFile).records).records;
@@ -163,7 +179,8 @@ export async function pinnedPlaces(set: string): Promise<Place[]> {
   if (set === 'levels') return LEVEL_PLACES.map(p => asPlace(p, recs));
   if (set === 'tonight') return [...[...LEVEL_PLACES, ...TONIGHT_PLACES].map(p => asPlace(p, recs)), ...MIX_NOTE_PLACES.filter(p => ['ab50459f', '0949a52a'].includes(p.note)).map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }))];
   if (set === 'westerdok') return WESTERDOK_PLACES.map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'David\'s pose' } }));
+  if (set === 'underrail') return UNDER_RAIL_PLACES.map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'under the rail deck' } }));
   if (set === 'ij') return IJ_NOTE_PLACES.map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }));
   if (set === 'v2') return v2Places(process.env.GROUND_V2_STAGING ?? 'artifacts/ground-v2/staging').map(p => asPlace(p, recs));
-  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight, westerdok)`);
+  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight, westerdok, underrail)`);
 }
