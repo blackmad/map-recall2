@@ -702,7 +702,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
 function setInArch(building: MeshBuilding, id: string): void {
   const row = archUnitOf(id);
   if (!row) return;
-  building.archUnit = { ...row, a: fromLocal(...row.a), b: fromLocal(...row.b) };
+  const name = building.retailFront?.word, letters = retailLogoLayer();
+  building.archUnit = { ...row, a: fromLocal(...row.a), b: fromLocal(...row.b), ...(name && letters !== null ? { name, letters } : {}) };
   building.polygons = building.polygons.map(poly => poly.map(ring => archUnitRing(row, ring.map(([lng, lat]) => toLocal(lng, lat))).map(([x, y]) => fromLocal(x, y))));
   // The bay is the whole front: no shopfront, sign or facade relief on the box behind it.
   building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;

@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## De Bogen's shops carry their names (2026-12-20)
+
+- `setInArch` (threeBuildingFeatures.ts) dropped a shop's name with its signboard. The name now stays on the bay, and `archUnitTris`
+  (archUnits.ts) letters it on the glass over the doors, in one line or two, between the transom and a second bar. The letters
+  come from the shop boards' own lettering texture (retailLogos.ts `glyphLayout`); block letters broke into specks from about 25 m and
+  lost a first blind review at one place of four. No signboard: the street photos show none. Second blind
+  review: better at 4 of 4. 23 of the 49 fronts have a shop in shop-templates.json; the others stay plain.
+
 ## Railway decks run to their real edge (2026-12-19)
 
 - Muiderpoort: the closed deck between the tracks' slabs and the surveyed outline ended in a sawtooth with sky between its teeth.

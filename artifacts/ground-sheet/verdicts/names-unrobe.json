@@ -1,0 +1,18 @@
+{
+ "pair": "names-unrobe",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/names/sheet2",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "clean legible white names suit the glazed fronts, as in the photo; 1 is blank glass; VERY GOODS is tight against the left frame in 2",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "816a77b7adbfdfc2ffad3b7725132fb289cf0dfd",
+   "after": "57480fb52180e99faafa5d2915552d71b56497f3"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/names/answer2.txt"
+}
