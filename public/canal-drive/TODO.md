@@ -42,6 +42,12 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   Houttuinen (local -799.1,1378.6) joins a lawn of 408 m2 (named in greenBeds.test.ts). Split pieces at narrow necks.
 - A few small beds behind paving strips under 0.5 m wide are missed by the grid (4.888243,52.382472; 4.889526,52.380163).
 
+## Hand-built models in the ground: what is left (2026-12-19)
+
+- 94 models still have over 30 % of their walls more than 0.3 m under the drawn ground (`stage-model-bases.ts` lists why each is left).
+- 261 models in the ring have no footprint and were not measured.
+- Seen in street frames: the 18 most-moved of the 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71).
+
 ## Prinseneiland warehouses and Montessorischool de Eilanden (P2, parked 2026-12-19 for budget)
 
 David asked (2026-12-19, feedback 5ffc029b of 2026-12-17) for the Prinseneiland

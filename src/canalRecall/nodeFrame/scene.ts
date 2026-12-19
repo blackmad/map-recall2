@@ -11,6 +11,7 @@
  *   sky      the clear colour (look/sunny.ts SKY.zenith); fog: the depth fade and draw limit (fog.ts).
  * The sun's shadow map covers the box the game fits about the view centre (shadow.ts).
  */
+import { modelBaseOf } from '../ownGround/modelBases.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { CameraFrame } from '../ownMap/mapCamera.ts';
@@ -356,7 +357,9 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
       // A street chunk (spec.chunkPands): every pand on its own base, the holder at street level
       // (signature-landmarks-source.js _applyChunkPandBases); other models on the anchor's base.
       const isChunk = !!(spec as any).chunkPands;
-      const M = modelMatrix(gf, placement, recentre, isChunk ? 0 : base);
+      const M = modelMatrix(gf, placement, recentre, isChunk ? 0 : base), rise = isChunk ? undefined : modelBaseOf(spec.id);
+      // Its correction (ownGround/modelBases.ts): the lift, and the street's slope as a shear about the anchor.
+      if (rise) { const [ax, ay] = worldOfLngLat(gf, placement.anchor[0], placement.anchor[1]); for (let c = 0; c < 4; c++) M[8 + c] += rise.gx * (M[c] - (c === 3 ? ax : 0)) + rise.gy * (M[4 + c] - (c === 3 ? ay : 0)) + (c === 3 ? rise.lift : 0); }
       // Lane retail-fit (default: published reads; `?retailFit=0` / env RETAIL_FIT=0 off): tenants inside the model's own
       // ground openings, full level only. In a street chunk the fit joins the GLB before the pand split, so its pand
       // ranges lift it with its own pand.
