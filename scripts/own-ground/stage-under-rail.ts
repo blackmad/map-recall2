@@ -20,7 +20,14 @@ const RUN_ON = new Map([[738234410, 4]]);
 /** Where a street's last wall runs on to, with its top (metres NAP): the Westerdokskade's bank wall meets the road deck BRU0095's abutment; the bank stood as a pale strip in the 1.7 m between them. */
 const WALL_TO = new Map<number, { at: V; hi: number }>([[738234410, { at: [4.890472, 52.382194], hi: 5.47 }]]);
 /** Streets whose panorama shows a wall at the embankment: the only ones that get one. The rest slope back to the relief. */
-const PANORAMA = new Map([[738234410, 'Track14_Sphere_00114'], [388105845, 'Track14_Sphere_00114']]);
+const PANORAMA = new Map([
+  [738234410, 'Track14_Sphere_00114'], [388105845, 'Track14_Sphere_00114'],
+  // Seen 2026-12-19, each aimed at the bank that could not stand without a wall: board-marked concrete to the deck ...
+  [1413821200, 'TMX7316010203-000834_pano_0000_002816'], [37746966, 'TMX7315120208-000110_pano_0000_002906'],
+  // ... ribbed grey cladding, a pale painted abutment, and the grey panels of the station hall at Zuid.
+  [35582942, 'TMX7316010203-002918_pano_0000_000110'], [1014938186, 'b_20241121_1354_Track01_Sphere_00269'],
+  [1284599850, 'TMX7316010203-002473_pano_0005_001110'], [66188104, 'TMX7316010203-002473_pano_0005_001110'],
+]);
 /** Streets a floor does not help, drawn as today, each with its reason. */
 const AS_TODAY = new Map([[408640599, 'the cycle path climbs from -2.6 to 3.3 m NAP, the deck, just past the floor: a fault of the path, the floor changes nothing (lost the blind review of 2026-12-19)']]);
 /**
