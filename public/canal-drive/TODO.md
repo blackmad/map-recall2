@@ -79,7 +79,9 @@ windows. Not started; ground work has the week's budget.
   (4.91975,52.38945): the junction has steps across it; the road below lies 2 to 3 m under the deck in the relief, less than in reality.
 - `npm run check:deck-sky -- --places=…` also finds sky at Centraal east (554 rays near local 266,865) and Muiderpoort (2106,-986 and
   2088,-1066), the same before and after the citywide change.
-- Station sweep of 2026-12-19, not looked into yet: Ganzenhoef (pillar on the Strandvlietpad, 4.97157,52.32557), Sloterdijk (cycle path
+- The metro viaduct at 4.83432,52.35156 has no pillars between the tram and the road (2026-12-19): the photo shows a pair on an
+  island there, the survey has asphalt, so the rule that keeps pillars out of the road leaves them out. Needs the island drawn.
+- Station sweep of 2026-12-19, not looked into yet: Sloterdijk (cycle path
   ends at a parapet, 4.83720,52.38759), RAI (low wall across a cycle path, 4.89087,52.33617), Muiderpoort (Oosterspoorplein heaves up,
   jagged deck edge, 4.93083,52.36041), strips of sky in the ground at Centraal west (4.89615,52.37995) and Duivendrecht
   (4.93519,52.32346), Noord (service road, 4.93299,52.40282), a floating roof slab at Gein (4.98821,52.29615). `rail-infra-buildings.json`

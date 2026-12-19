@@ -10,6 +10,18 @@
   the railing where that step begins, within its last 3 m and only where the deck's middle is off the water.
 - `npm run check:rail-folds` is a census of railing ends over the city: 378 bridges with a folding end before, 203 after. On footprint
   decks, the Geert Geertsenbrug's kind: 71 before, 9 after. Pinned in railEnds.test.ts (that bridge and three others).
+## Viaduct pillars keep out of the streets under them (2026-12-19)
+
+- Ganzenhoef: a pillar of the metro viaduct stood in the Strandvlietpad's cycle path. The pier test looked at the deck's two edges
+  and its middle, and knew a street only by its mapped line; the drawn path follows the survey, 3 m beside it.
+- `pierSites` (railBridge.ts) now tests right across the deck, against the mapped streets, paths mapped a layer down, and the
+  survey's roadway and cycle path polygons (`surveyedStreets`). A clear place in the far half of a span goes first; where there
+  is none, the columns in the street are left out and the crosshead carries over. Brick arches keep their photographed spacing.
+- The survey's gravel roadway is the tram's bed and stays free for pillars: the first blind review (6 of 8 places better) caught the
+  pillars at the Czaar Peterstraat gone, where the photo has them.
+- City, rail columns standing in a street: 196 before, 32 after (all inside a mapped street's width but off the surveyed roadway);
+  pier walls 28, now 0.
+- `check:under-rail -- --only=<way id>,…` judges just those streets.
 
 ## Underpasses opened: station platforms, and seven more floors (2026-12-19)
 

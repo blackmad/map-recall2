@@ -1,0 +1,18 @@
+{
+ "pair": "pp-6",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/sheet4",
+ "n": 5,
+ "outcome": "loss",
+ "why": "before looks more like the reference",
+ "reason": "panel 2 has the photo's twin-column capped pier, though one column stands on asphalt; panel 1 lacks that pier, leaving the near deck unsupported",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "369172a375c60473735a1bf487b66eba5ce6bba4",
+   "after": "73b2208c2238557bee7ff3990f0ca587c20f4645"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/answer4.txt"
+}

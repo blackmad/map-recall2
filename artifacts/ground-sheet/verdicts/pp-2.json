@@ -1,0 +1,18 @@
+{
+ "pair": "pp-2",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/sheet4",
+ "n": 11,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1 has a column standing in the red cycle path; panel 2 keeps the path clear with column rows either side, as in the photo",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "223c6c5b53429207560587481de68fa5aa31d2f6",
+   "after": "c293b56b542482edd6998c21ddcc232bc61b1015"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/answer4.txt"
+}

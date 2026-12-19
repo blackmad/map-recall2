@@ -23,7 +23,9 @@
 // and no girder on that side; each track draws the piers under its own half.
 
 import { box, face, type RGB } from './bridgeKit.js';
+import { pointInRing } from './decks.js';
 import { emptyMesh, type MeshArrays } from './drape.js';
+import { decodeRoadLine, type RoadCell } from './roadCells.js';
 import type { HeightFn, Vec2 } from './surface.js';
 
 type V3 = [number, number, number];
@@ -58,6 +60,8 @@ export interface RailBridgeInput {
   ground: HeightFn;
   /** What lies at (x, y) under the deck. */
   under: (x: number, y: number) => UnderKind;
+  /** The surveyed roadway or cycle path lies here (roads-v1 polygons at ground level): it can run metres beside the mapped line `under` knows. Read for concrete piers only. */
+  surveyed?: (x: number, y: number) => boolean;
   far: boolean;
   /** Viaduct structural style over land/road (default 'concrete'). */
   style?: RailBridgeStyle;
@@ -144,10 +148,12 @@ function at(st: readonly RailDeckStation[], s: number): RailDeckStation {
 
 /**
  * Where piers may stand along a run: every `step` metres, the distance where the land under the pier's footprint
- * (both edges and the centre, ± its half length plus margin) is land and clear of the soffit by MIN_CLEAR_M.
+ * (both edges and the centre, ± its half length plus margin) is land and clear of the soffit by MIN_CLEAR_M. `clear`:
+ * it is land right across too, by the survey as well, so no path runs between the edges and the centre (Ganzenhoef, 2026-12-19: a pillar stood
+ * in the cycle path under the metro). A site that is not clear still serves, its columns on the path left out.
  */
-export function pierSites(input: RailBridgeInput, step = 1): { s: number; ground: number }[] {
-  const st = input.stations, out: { s: number; ground: number }[] = [];
+export function pierSites(input: RailBridgeInput, step = 1): { s: number; ground: number; clear: boolean }[] {
+  const st = input.stations, out: { s: number; ground: number; clear: boolean }[] = [];
   if (st.length < 2) return out;
   const s0 = st[0].s, s1 = st[st.length - 1].s;
   for (let s = s0 + PIER.halfLen + PIER.margin; s <= s1 - PIER.halfLen - PIER.margin + 1e-9; s += step) {
@@ -162,20 +168,33 @@ export function pierSites(input: RailBridgeInput, step = 1): { s: number; ground
       }
       if (!ok) break;
     }
-    if (ok && c.soffit - low >= MIN_CLEAR_M) out.push({ s, ground: low });
+    if (!ok || c.soffit - low < MIN_CLEAR_M) continue;
+    const a = c.left - 0.3, b = -(c.right - 0.3), n = Math.max(1, Math.ceil((a - b) / PIER_ACROSS_M));
+    let clear = true;
+    for (let i = 0; i <= n && clear; i++) clear = standsClear(input, [c.p[0] + c.n[0] * (a + (b - a) * i / n) * c.k, c.p[1] + c.n[1] * (a + (b - a) * i / n) * c.k], t, PIER.halfLen + PIER.margin);
+    out.push({ s, ground: low, clear });
   }
   return out;
 }
 
-/** Greedy spacing: from the run's start, the farthest site within `span`; none within it, the nearest beyond. */
-export function placePiers(sites: readonly { s: number }[], start: number, end: number, span: number): number[] {
+/** Between the edges and the centre a pier's footprint is tested at this spacing (a cycle path is 2 m and more wide). */
+const PIER_ACROSS_M = 1;
+/** No street, path, track or water at `p` nor `reach` metres either way along `t`. */
+const standsClear = (input: RailBridgeInput, p: Vec2, t: Vec2, reach: number): boolean => [-reach, 0, reach].every(d => input.under(p[0] + t[0] * d, p[1] + t[1] * d) === 'land' && !input.surveyed?.(p[0] + t[0] * d, p[1] + t[1] * d));
+
+/**
+ * Greedy spacing: from the run's start, the farthest site within `span`; none within it, the nearest beyond. In the
+ * span's far half a site that is `clear` goes before one that is not.
+ */
+export function placePiers(sites: readonly { s: number; clear?: boolean }[], start: number, end: number, span: number): number[] {
   const out: number[] = [];
   let last = start;
   for (;;) {
     const within = sites.filter(q => q.s > last + 1 && q.s <= last + span);
     // The run's end is within the span: done (the abutment carries the deck).
     if (end - last <= span) break;
-    const next = within.length ? within[within.length - 1].s : sites.find(q => q.s > last + span)?.s;
+    const clear = within.filter(q => q.clear && q.s > last + span / 2);
+    const next = clear.length ? clear[clear.length - 1].s : within.length ? within[within.length - 1].s : sites.find(q => q.s > last + span)?.s;
     if (next === undefined) break;
     out.push(next);
     last = next;
@@ -308,7 +327,8 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   const isMasonrySeg = (i: number) => isMasonry && !segWater[i];
   const ownAt = (s: number) => { for (let i = 0; i + 1 < st.length; i++) if (s >= st[i].s && s <= st[i + 1].s) return input.own[i]; return false; };
   // Piers.
-  const sites = pierSites(input, isMasonry ? 0.5 : 1);
+  // Brick arches keep their even spacing: their piers stand where the photos show them.
+  const sites = isMasonry ? pierSites(input, 0.5).map(q => ({ ...q, clear: false })) : pierSites(input);
   // A way's end is an abutment where the deck meets its land (no clearance under the soffit); elsewhere the deck runs on
   // as the next bridge way, whose own piers stand about half a span off (the greedy starts that far back).
   const span = concreteGirder ? RAIL_PIER_SPAN_M.girder : isMasonry ? RAIL_PIER_SPAN_M.masonry : RAIL_PIER_SPAN_M.viaduct;
@@ -321,7 +341,7 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   const besidePassage = (q: RailDeckStation) => [1, -1].some(d => { const o = d * (PIER.halfLen + PIER_PASSAGE_M); return input.under(q.p[0] - q.n[1] * o, q.p[1] + q.n[0] * o) === 'road'; });
   for (const s of piers) {
     if (!ownAt(s)) continue;
-    const q = at(st, s), g = sites.find(x => x.s === s)!.ground - 0.3, u: Vec2 = [-q.n[1], q.n[0]];
+    const q = at(st, s), site = sites.find(x => x.s === s)!, g = site.ground - 0.3, u: Vec2 = [-q.n[1], q.n[0]];
     const width = (q.left + q.right) * q.k, mid = (q.left - q.right) / 2 * q.k, c: Vec2 = [q.p[0] + q.n[0] * mid, q.p[1] + q.n[1] * mid];
     stats.piers++;
     if (isMasonry) {
@@ -351,18 +371,21 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
       const half = Math.max(0.5, width / 2 - 0.1), cap = input.far ? 0 : PIER.impostH;
       shaft(mesh, c, q.n, half, PIER.masonryHalfLen, g, q.soffit - cap, C.brick, input.far);
       if (cap) box(mesh, c, q.n, half + 0.05, PIER.masonryHalfLen + 0.06, q.soffit - cap, q.soffit, C.archTrim, false);
-    } else if (input.far || (concreteGirder && !(q.soffit - g >= PIER_WALL_UNDER_M && besidePassage(q)))) {
+    } else if (input.far || (concreteGirder && site.clear && !(q.soffit - g >= PIER_WALL_UNDER_M && besidePassage(q)))) {
       // A pier wall across the deck (girder spans on the banks; the far ring's columns).
       shaft(mesh, c, q.n, Math.max(0.5, width / 2 - 0.4), PIER.halfLen, g, q.soffit, brickPierAt(q.p) ? C.brick : C.pier, input.far);
     } else {
       if (concreteGirder) stats.pierColumns++;
       // Columns under a crosshead (the Amstel viaduct): one per ~4 m of width.
-      const n = Math.max(2, Math.round(width / PIER.columnStep) + 1), half = width / 2 - 0.7;
-      box(mesh, c, q.n, width / 2 - 0.2, PIER.halfLen, q.soffit - PIER.crosshead, q.soffit, tone(C.pier, 0.82), false);
+      const n = Math.max(2, Math.round(width / PIER.columnStep) + 1), half = width / 2 - 0.7, columns: Vec2[] = [];
       for (let j = 0; j < n; j++) {
         const o = -half + (2 * half * j) / (n - 1), p: Vec2 = [c[0] + q.n[0] * o, c[1] + q.n[1] * o];
-        shaft(mesh, p, u, PIER.column, PIER.column, g, q.soffit - PIER.crosshead, C.pier);
+        // No column in a street or path that runs between the pier's ends; the crosshead carries over it.
+        if (site.clear || [-PIER.column, 0, PIER.column].every(d => standsClear(input, [p[0] + q.n[0] * d, p[1] + q.n[1] * d], u, PIER.column))) columns.push(p);
       }
+      if (!columns.length) { stats.piers--; if (concreteGirder) stats.pierColumns--; continue; }
+      box(mesh, c, q.n, width / 2 - 0.2, PIER.halfLen, q.soffit - PIER.crosshead, q.soffit, tone(C.pier, 0.82), false);
+      for (const p of columns) shaft(mesh, p, u, PIER.column, PIER.column, g, q.soffit - PIER.crosshead, C.pier);
     }
   }
   // Masonry arch spandrels between consecutive piers on outer sides.
@@ -494,4 +517,29 @@ export function underTest(water: (x: number, y: number) => boolean, streets: rea
     }
     return 'land';
   };
+}
+
+/** RailBridgeInput.surveyed from the roads-v1 cells: the ground-level roadway and cycle polygons near `runs`, on a 32 m grid; undefined when there are none. */
+export function surveyedStreets(cells: readonly (RoadCell | null | undefined)[], runs: readonly (readonly Vec2[])[]): ((x: number, y: number) => boolean) | undefined {
+  const G = 32, PAD = 1, near = new Set<string>(), grid = new Map<string, Vec2[][][]>();
+  for (const r of runs) for (let i = 0; i + 1 < r.length; i++) {
+    const a = r[i], b = r[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / G));
+    for (let j = 0; j <= n; j++) { const gx = Math.floor((a[0] + (b[0] - a[0]) * j / n) / G), gy = Math.floor((a[1] + (b[1] - a[1]) * j / n) / G); for (let u = -PAD; u <= PAD; u++) for (let v = -PAD; v <= PAD; v++) near.add(`${gx + u}:${gy + v}`); }
+  }
+  const seen = new Set<RoadCell>();
+  for (const cell of cells) {
+    if (!cell || seen.has(cell)) continue;
+    seen.add(cell);
+    for (const s of cell.surfaces) {
+      // Gravel is the tram's bed, where the real pillars stand (Czaar Peterstraat, blind review 2026-12-19).
+      if (s.h !== 0 || (s.c !== 'carriage' && s.c !== 'cycle') || s.k === 'gravel' || !s.r.length) continue;
+      const rings = s.r.map(decodeRoadLine) as Vec2[][], xs = rings[0].map(p => p[0]), ys = rings[0].map(p => p[1]);
+      for (let gx = Math.floor(Math.min(...xs) / G); gx <= Math.floor(Math.max(...xs) / G); gx++) for (let gy = Math.floor(Math.min(...ys) / G); gy <= Math.floor(Math.max(...ys) / G); gy++) {
+        const k = `${gx}:${gy}`;
+        if (near.has(k)) (grid.get(k) ?? grid.set(k, []).get(k)!).push(rings);
+      }
+    }
+  }
+  if (!grid.size) return undefined;
+  return (x, y) => (grid.get(`${Math.floor(x / G)}:${Math.floor(y / G)}`) ?? []).some(([outer, ...holes]) => pointInRing(outer, x, y) && !holes.some(h => pointInRing(h, x, y)));
 }

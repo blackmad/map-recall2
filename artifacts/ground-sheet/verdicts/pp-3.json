@@ -1,0 +1,18 @@
+{
+ "pair": "pp-3",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/sheet4",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1 has a row of columns standing in the carriageway; panel 2 keeps columns on the raised edge, road open as in the photo",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "c850acf19e3f06c80caf27d0b67feb1d80ac5ea8",
+   "after": "83cc323f816ead9ec2e991a7347ed8c6d56fb5eb"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/answer4.txt"
+}

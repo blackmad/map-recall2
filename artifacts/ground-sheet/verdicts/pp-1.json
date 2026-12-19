@@ -1,0 +1,18 @@
+{
+ "pair": "pp-1",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/sheet4",
+ "n": 10,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 2 has huge blocks filling the right carriageway and pavement and walling the waterside; panel 1 has open road, side wall and slim waterside columns like the photo",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "d2cb00b0879a7787fd1dbb942cd455297100de2e",
+   "after": "af92d13f6c812bdfc2e7ce5c183e2ada1a24d637"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/answer4.txt"
+}

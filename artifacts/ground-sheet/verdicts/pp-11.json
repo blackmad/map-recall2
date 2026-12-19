@@ -1,0 +1,18 @@
+{
+ "pair": "pp-11",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/sheet4",
+ "n": 8,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "panels look identical: same column row beside the tram track, cycle path and pavement open in both",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "cc871ea607d88083c8bdab694984f41250ced3b5",
+   "after": "c186fd864ab3074aae7bcc7b0e2d5e763a02ab85"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/answer4.txt"
+}
