@@ -3,6 +3,12 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "Railway viaducts have shade under them",
+      "text": "The railway bridges and their pillars are no longer one flat grey. The underside is dark, pillars darken where they meet the ground and the deck, and the edge beams catch the light along the top. By the Westerdok the solid piers are brick, as in real life.",
+      "where": [4.8905, 52.38238]
+    },
+    {
+      "date": "2026-12-19",
       "title": "The wall across the Westerdokskade path is gone",
       "text": "The cycle path under the railway by the Westerdok now runs level and open, with a brick wall beside the service road. The ground used to rise into the bridge there, so you rode through a solid wall. Many other streets under railway bridges inside the ring had the same rise and now run level; some still have a pillar in the way.",
       "where": [4.8906, 52.38248]

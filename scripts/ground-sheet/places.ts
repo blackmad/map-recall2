@@ -122,6 +122,12 @@ export const TONIGHT_PLACES: readonly PinnedPlace[] = [
   { id: 'j-noord-bank', at: [4.86706, 52.41691], source: 'undeclared steps class j (paving up an embankment)' },
 ];
 
+/** The Westerdokskade under the rail deck, default flags both sides (`--set=westerdok --before-bundles=<main's js>`): the wall over the path, the shade under the viaduct. */
+export const WESTERDOK_PLACES: readonly (PinnedPlace & { heading: number })[] = [
+  { id: 'w-path', at: [4.8905, 52.38238], heading: -138, source: 'Westerdokskade cycle path under the rail deck (David, 2026-12-18: an opaque wall he rides through)' },
+  { id: 'w-service', at: [4.89065, 52.38244], heading: -146, source: 'Westerdokskade service road under the rail deck' },
+];
+
 function records(): Map<string, ReturnType<typeof runtimeOf>['records'][number]> {
   const rt = (JSON.parse(readFileSync('data/crossings/runtime.json', 'utf8')) as CrossingRuntimeFile).records;
   const covered = runtimeOf((JSON.parse(readFileSync('data/crossings/covered.json', 'utf8')) as CrossingFile).records).records;
@@ -156,7 +162,8 @@ export async function pinnedPlaces(set: string): Promise<Place[]> {
   if (set === 'tears') return TEARS_PLACES.map(p => asPlace(p, recs));
   if (set === 'levels') return LEVEL_PLACES.map(p => asPlace(p, recs));
   if (set === 'tonight') return [...[...LEVEL_PLACES, ...TONIGHT_PLACES].map(p => asPlace(p, recs)), ...MIX_NOTE_PLACES.filter(p => ['ab50459f', '0949a52a'].includes(p.note)).map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }))];
+  if (set === 'westerdok') return WESTERDOK_PLACES.map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'David\'s pose' } }));
   if (set === 'ij') return IJ_NOTE_PLACES.map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }));
   if (set === 'v2') return v2Places(process.env.GROUND_V2_STAGING ?? 'artifacts/ground-v2/staging').map(p => asPlace(p, recs));
-  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight)`);
+  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight, westerdok)`);
 }

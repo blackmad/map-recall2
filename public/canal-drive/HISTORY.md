@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Rail viaducts have shade and edges (2026-12-19)
+
+- David: "the viaduct really needs some shading/texture". Every deck and pier of `railBridge.ts` was one flat grey.
+- `RAIL_SHADE`, in the vertex colours only (no texture, no new draw call): piers darken at the foot and under the crosshead;
+  the soffit is dark with a lighter rib every other station; edge beams and girders are dark below and light at the lip, each
+  length a little different. Wall piers by the Westerdokskade are brick (panorama Track14_Sphere_00114).
+- Cost: 0 to 4,900 triangles a 1 km cell (under 1 % of it), the same layers.
+
 ## Streets under rail bridges are clear to ride; the Westerdokskade wall is gone (2026-12-19)
 
 - David, on the Westerdokskade cycle path under the railway: "an opaque wall I can ride through".
@@ -8,10 +16,11 @@
   body closed both quays.
 - `ownGround/underRail.ts` + `underRailFloors.json` (`npm run stage:under-rail`): 124 streets inside the A10 ring that
   climbed 0.4 m or more under a rail bridge run on the line between their own levels either side. The floor goes on to the
-  water or the next street, else ends at a brick wall (panorama Track14_Sphere_00114). The relief is only lowered.
+  water or the next street, else ends at a brick wall (panorama Track14_Sphere_00114); on the Westerdokskade the wall runs on
+  past the deck. The relief is only lowered.
 - A dry overpass is open over its whole `under` range, and the land is drawn under it (the sky showed through there).
 - `npm run check:under-rail` clips every drawn triangle to the rider's box (1.2 m wide, 0.4 to 2.5 m up) along each street:
-  blocked 124 before, 49 now. The Westerdokskade path and service road are clear. The 49 are mostly piers on the line and low decks.
+  blocked 124 before, 50 now: 17 piers on the line, 13 low decks, 20 wrong meshes (TODO). The Westerdokskade is clear under the railway.
 - Left as AHN has them: 12 ways where the track itself is under 2.5 m up (EXCLUDED in the planner).
 
 ## The rider keeps his own level under a bridge (2026-12-18)
@@ -41,6 +50,8 @@
 - The car-road smoothing is back on, blended out near every deck (`smoothFade`).
 - Nine records fall back to the default drawing by name (`game.levelsOff`).
 - Everything is in the worker's cell build, and off without `?levels=1` (byte-identical).
+- 2026-12-19: a bank cut off the paving is dropped where a park's grass lies under it; the Cornelis Lelylaan (a5806a8e) keeps its paving
+  as before (`BANKS_KEPT`), and auto-ringweg-zuid-133-4020 keeps its registered heights. Seam slits on 7 cells: 84.6 to 22.8 m2.
 
 ## Seam skirts: no more tears between ground pieces (2026-12-18)
 

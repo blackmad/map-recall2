@@ -160,7 +160,7 @@ export function railStripes(): [number, number][] {
  * in the V where two beds part at a switch, and along the 0.15 m past each toe, the concrete read as pale wedges and
  * stripes on the ballast; on a real viaduct the ballast covers the deck from parapet to parapet.
  */
-export const RAIL_COLOURS = { slab: [0.6, 0.59, 0.56] as [number, number, number], soffit: [0.46, 0.46, 0.44] as [number, number, number], deckTop: [0.494, 0.459, 0.416] as [number, number, number] };
+export const RAIL_COLOURS = { slab: [0.6, 0.59, 0.56] as [number, number, number], /** Darker than its sides: no sky reaches it (stations alternate with `rib`, the cross girders' rhythm). */ soffit: [0.25, 0.25, 0.24] as [number, number, number], rib: [0.35, 0.35, 0.33] as [number, number, number], /** A side's lower edge. */ foot: [0.4, 0.39, 0.37] as [number, number, number], deckTop: [0.494, 0.459, 0.416] as [number, number, number] };
 
 /**
  * Yard beds (issue #145, Oostertoegang / Dijksgracht: separate beds with beige sand and water between them read as
@@ -471,9 +471,9 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
         const sl = at(i, lr == null ? S.slabHalf : lr + RAIL_MERGE.overlap), sr = at(i, -(rr == null ? S.slabHalf : rr + RAIL_MERGE.overlap)), st = t - S.topLift;
         const sb = decked(i) ? st - S.slabDepth : Math.min(st - S.slabDepth, input.height(sl[0], sl[1]), input.height(sr[0], sr[1])) - 0.2;
         slabIdx.push([
-          v(slab, sl[0], sl[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sl[0], sl[1], sb, 0, vv, RAIL_COLOURS.slab),
-          v(slab, sr[0], sr[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sr[0], sr[1], sb, 0, vv, RAIL_COLOURS.slab),
-          v(slab, sl[0], sl[1], sb, 0, vv, RAIL_COLOURS.soffit), v(slab, sr[0], sr[1], sb, 0, vv, RAIL_COLOURS.soffit),
+          v(slab, sl[0], sl[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sl[0], sl[1], sb, 0, vv, RAIL_COLOURS.foot),
+          v(slab, sr[0], sr[1], st, 0, vv, RAIL_COLOURS.slab), v(slab, sr[0], sr[1], sb, 0, vv, RAIL_COLOURS.foot),
+          v(slab, sl[0], sl[1], sb, 0, vv, i % 2 ? RAIL_COLOURS.rib : RAIL_COLOURS.soffit), v(slab, sr[0], sr[1], sb, 0, vv, i % 2 ? RAIL_COLOURS.rib : RAIL_COLOURS.soffit),
           // A deck top on the slab under the bed's toes (the bed's shoulders end on it).
           v(slab, sl[0], sl[1], st + 0.01, 0, vv, RAIL_COLOURS.deckTop), v(slab, sr[0], sr[1], st + 0.01, 0, vv, RAIL_COLOURS.deckTop),
         ]);

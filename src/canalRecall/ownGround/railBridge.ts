@@ -113,6 +113,27 @@ export function archRise(clear: number, crown: number, ground: number): number {
 const lerp = (a: number, b: number, f: number) => a + (b - a) * f;
 
 /** The station at distance `s` along the run (linear between stations). */
+/**
+ * Shade painted into the structure (David, 2026-12-18: "the viaduct really needs some shading/texture"): the sun and sky
+ * light every flat grey face alike and nothing casts a contact shade, so a pier ran into the paving and the deck without an
+ * edge. `foot`: a pier at the ground, easing to its own colour `footM` up; `head`: under the crosshead or the soffit; `under`:
+ * an edge beam's or girder's lower edge against its `lip`; `panel`: how far one precast length differs from the next.
+ */
+export const RAIL_SHADE = { foot: 0.5, footM: 0.7, head: 0.68, under: 0.66, lip: 1.16, panel: 0.07 } as const;
+const tone = (c: RGB, k: number): RGB => [Math.min(1, c[0] * k), Math.min(1, c[1] * k), Math.min(1, c[2] * k)];
+/** One length's own tone (1 +- RAIL_SHADE.panel), the same wherever it is built: from its place. */
+const panelTone = (p: Vec2): number => { const h = Math.sin(Math.round(p[0] * 2) * 12.9898 + Math.round(p[1] * 2) * 78.233) * 43758.5453; return 1 + RAIL_SHADE.panel * 2 * (h - Math.floor(h) - 0.5); };
+/** A pier's shaft: a box in three bands (contact shade, its own colour, the shade under the deck); one band in the far ring. */
+function shaft(m: MeshArrays, c: Vec2, u: Vec2, halfLen: number, halfWid: number, z0: number, z1: number, col: RGB, far = false): void {
+  const foot = z0 + 0.3 + RAIL_SHADE.footM, head = z1 - 0.8; // z0 lies 0.3 m in the ground
+  if (far || head <= foot) { box(m, c, u, halfLen, halfWid, z0, z1, col, false); return; }
+  const v: Vec2 = [-u[1], u[0]], at3 = (a: number, b: number, z: number): V3 => [c[0] + u[0] * a + v[0] * b, c[1] + u[1] * a + v[1] * b, z], L = halfLen, W = halfWid;
+  for (const [a, b, n] of [[[L, -W], [L, W], u], [[-L, -W], [-L, W], [-u[0], -u[1]]], [[-L, W], [L, W], v], [[-L, -W], [L, -W], [-v[0], -v[1]]]] as const)
+    for (const [za, zb, ka, kb] of [[z0, foot, RAIL_SHADE.foot, 1], [foot, head, 1, 1], [head, z1, 1, RAIL_SHADE.head]] as const) {
+      const ca = tone(col, ka), cb = tone(col, kb);
+      face(m, [at3(a[0], a[1], za), at3(b[0], b[1], za), at3(b[0], b[1], zb), at3(a[0], a[1], zb)], [ca, ca, cb, cb], [n[0], n[1], 0]);
+    }
+}
 function at(st: readonly RailDeckStation[], s: number): RailDeckStation {
   let i = 0;
   while (i + 2 < st.length && st[i + 1].s < s) i++;
@@ -237,6 +258,9 @@ function placeMasonryPiers(sites: readonly { s: number }[], st: readonly RailDec
   return out;
 }
 
+/** A steel girder span's wall pier is brick by the Haarlemmer Houttuinen and the Westerdokskade (panorama Track14_Sphere_00114), where the corridor's arches have ended; concrete elsewhere. */
+const brickPierAt = (p: Vec2): boolean => MASONRY_VIADUCT_BOXES.some(b => b.archMaxX !== undefined && p[0] >= b.archMaxX && p[0] <= b.maxX + 30 && p[1] >= b.minY && p[1] <= b.maxY);
+
 export function isMasonryViaduct(x: number, y: number): boolean {
   return MASONRY_VIADUCT_BOXES.some(b => x >= b.minX && x <= Math.min(b.maxX, b.archMaxX ?? b.maxX) && y >= b.minY && y <= b.maxY);
 }
@@ -309,7 +333,7 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
         const j = piers.indexOf(s), prevS = j > 0 ? piers[j - 1] : first.s, nextS = j + 1 < piers.length ? piers[j + 1] : last.s;
         const clear = Math.min(s - prevS, nextS - s) - 2 * PIER.masonryHalfLen, crown = q.soffit - ARCH_CROWN_M;
         const springZ = Math.max(g + 0.5, crown - archRise(clear, crown, g + 0.3));
-        box(mesh, pc, q.n, pHalf, PIER.masonryHalfLen, g, springZ, C.brick, false);
+        shaft(mesh, pc, q.n, pHalf, PIER.masonryHalfLen, g, springZ, C.brick);
         box(mesh, pc, q.n, pHalf + 0.05, PIER.masonryHalfLen + 0.06, springZ, springZ + PIER.impostH, C.archTrim, false);
         // Over the impost the pier runs on to the crown between its two arches' haunches (with the vaults' springing low,
         // an impost-high pier left a hole through the spandrel over every pier).
@@ -317,15 +341,15 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
       }
     } else if (input.far || (concreteGirder && !(q.soffit - g >= PIER_WALL_UNDER_M && besidePassage(q)))) {
       // A pier wall across the deck (girder spans on the banks; the far ring's columns).
-      box(mesh, c, q.n, Math.max(0.5, width / 2 - 0.4), PIER.halfLen, g, q.soffit, C.pier, false);
+      shaft(mesh, c, q.n, Math.max(0.5, width / 2 - 0.4), PIER.halfLen, g, q.soffit, brickPierAt(q.p) ? C.brick : C.pier, input.far);
     } else {
       if (concreteGirder) stats.pierColumns++;
       // Columns under a crosshead (the Amstel viaduct): one per ~4 m of width.
       const n = Math.max(2, Math.round(width / PIER.columnStep) + 1), half = width / 2 - 0.7;
-      box(mesh, c, q.n, width / 2 - 0.2, PIER.halfLen, q.soffit - PIER.crosshead, q.soffit, C.pier, false);
+      box(mesh, c, q.n, width / 2 - 0.2, PIER.halfLen, q.soffit - PIER.crosshead, q.soffit, tone(C.pier, 0.82), false);
       for (let j = 0; j < n; j++) {
         const o = -half + (2 * half * j) / (n - 1), p: Vec2 = [c[0] + q.n[0] * o, c[1] + q.n[1] * o];
-        box(mesh, p, u, PIER.column, PIER.column, g, q.soffit - PIER.crosshead, C.pier, false);
+        shaft(mesh, p, u, PIER.column, PIER.column, g, q.soffit - PIER.crosshead, C.pier);
       }
     }
   }
@@ -374,15 +398,17 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
     for (const side of [1, -1] as const) {
       if (side > 0 ? a.sharedL || b.sharedL : a.sharedR || b.sharedR) continue;
       const out: V3 = [a.n[0] * side, a.n[1] * side, 0];
+      // Lower edge in shade, upper edge catching the light, each length its own tone.
+      const pk = panelTone(a.p), lit = (c: RGB): RGB[] => { const lo = tone(c, pk * RAIL_SHADE.under), hi = tone(c, pk * RAIL_SHADE.lip); return [lo, lo, hi, hi]; };
       if (girder) {
         // A through plate girder on the slab's edge: outer face, top, inner face, underside.
         const ao = edgePoint(a, side, -GIRDER.half), bo = edgePoint(b, side, -GIRDER.half), ai = edgePoint(a, side, GIRDER.half), bi = edgePoint(b, side, GIRDER.half);
         const at0 = a.top + GIRDER.rise, bt0 = b.top + GIRDER.rise, ab = a.soffit - GIRDER.drop, bb = b.soffit - GIRDER.drop;
-        face(mesh, [[ao[0], ao[1], ab], [bo[0], bo[1], bb], [bo[0], bo[1], bt0], [ao[0], ao[1], at0]], C.girder, out);
+        face(mesh, [[ao[0], ao[1], ab], [bo[0], bo[1], bb], [bo[0], bo[1], bt0], [ao[0], ao[1], at0]], lit(C.girder), out);
         face(mesh, [[ai[0], ai[1], at0], [bi[0], bi[1], bt0], [bo[0], bo[1], bt0], [ao[0], ao[1], at0]], C.girder, [0, 0, 1]);
         if (!input.far) {
           face(mesh, [[ai[0], ai[1], a.top], [bi[0], bi[1], b.top], [bi[0], bi[1], bt0], [ai[0], ai[1], at0]], C.girder, [-out[0], -out[1], 0]);
-          face(mesh, [[ai[0], ai[1], ab], [bi[0], bi[1], bb], [bo[0], bo[1], bb], [ao[0], ao[1], ab]], C.girder, [0, 0, -1]);
+          face(mesh, [[ai[0], ai[1], ab], [bi[0], bi[1], bb], [bo[0], bo[1], bb], [ao[0], ao[1], ab]], tone(C.girder, RAIL_SHADE.under), [0, 0, -1]);
         }
       } else if (masonry) {
         // Brick spandrel parapet with stone coping along the viaduct edge.
@@ -407,8 +433,8 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
         // The viaduct: a dark edge beam over the slab's side, a low upstand and a steel railing on it.
         const ao = edgePoint(a, side, -0.02), bo = edgePoint(b, side, -0.02), ai = edgePoint(a, side, 0.25), bi = edgePoint(b, side, 0.25);
         const au = a.top + RAIL_RAILING.upstand, bu = b.top + RAIL_RAILING.upstand;
-        face(mesh, [[ao[0], ao[1], a.soffit - 0.15], [bo[0], bo[1], b.soffit - 0.15], [bo[0], bo[1], bu], [ao[0], ao[1], au]], C.edge, out);
-        face(mesh, [[ai[0], ai[1], au], [bi[0], bi[1], bu], [bo[0], bo[1], bu], [ao[0], ao[1], au]], C.edge, [0, 0, 1]);
+        face(mesh, [[ao[0], ao[1], a.soffit - 0.15], [bo[0], bo[1], b.soffit - 0.15], [bo[0], bo[1], bu], [ao[0], ao[1], au]], lit(C.edge), out);
+        face(mesh, [[ai[0], ai[1], au], [bi[0], bi[1], bu], [bo[0], bo[1], bu], [ao[0], ao[1], au]], tone(C.edge, 1.35), [0, 0, 1]);
         face(mesh, [[ai[0], ai[1], a.top], [bi[0], bi[1], b.top], [bi[0], bi[1], bu], [ai[0], ai[1], au]], C.edge, [-out[0], -out[1], 0]);
         stats.railingMetres += len;
         if (!input.far) {

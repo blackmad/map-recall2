@@ -35,7 +35,7 @@ import type { Vec2 } from './surface.js';
 import { railRuns, type CrossingTest } from './railingRuns.js';
 
 export type RGB = [number, number, number];
-type V3 = [number, number, number];
+export type V3 = [number, number, number];
 export const hex = (h: string): RGB => { const v = parseInt(h.slice(1), 16); return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255]; };
 
 export type BridgeKind = 'arch' | 'girder' | 'footbridge' | 'bascule';
@@ -198,11 +198,12 @@ export const materialOf = (family: string | undefined, hint: RegisterHint | null
 function quad(m: MeshArrays, a: number, b: number, c: number, d: number): void { m.indices.push(a, b, c, a, c, d); }
 
 /** A planar quad (corners in order round it), wound so its normal points along `want`. Own vertices: flat shading. */
-export function face(m: MeshArrays, p: readonly V3[], c: RGB, want: readonly number[]): void {
+export function face(m: MeshArrays, p: readonly V3[], c: RGB | readonly RGB[], want: readonly number[]): void {
   const u = [p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]], v = [p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]];
   const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
-  const pts = n[0] * want[0] + n[1] * want[1] + n[2] * want[2] < 0 ? [p[0], p[3], p[2], p[1]] : p;
-  const i = pts.map(q => vertex(m, q[0], q[1], q[2], c));
+  const order = n[0] * want[0] + n[1] * want[1] + n[2] * want[2] < 0 ? [0, 3, 2, 1] : [0, 1, 2, 3];
+  // `c`: one colour, or one a corner (a shade painted into the face).
+  const i = order.map(k => vertex(m, p[k][0], p[k][1], p[k][2], (typeof c[0] === 'number' ? c : c[k]) as RGB));
   quad(m, i[0], i[1], i[2], i[3]);
 }
 
