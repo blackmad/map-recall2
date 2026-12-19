@@ -189,7 +189,7 @@ export function roomFamilyForTemplate(template: RetailTemplate | string, goods?:
       return 'brownCafeAmber';
     case 'clothes': case 'shoes': case 'boutique': case 'optician': case 'furnishing': case 'jeweller': case 'gallery': case 'hema': case 'tailor': case 'toyShop': case 'daycare':
     // Lane shopdata-20261217: a calm bright room for a yoga studio (not the gym's), bags, carpets, children's clothing.
-    case 'yoga': case 'bags': case 'carpet': case 'kidsClothes':
+    case 'yoga': case 'bags': case 'carpet': case 'kidsClothes': case 'lingerie':
       return 'boutiqueMinimal';
     case 'books': case 'bruna': case 'bestseller': case 'tobacco': case 'souvenir': case 'duck': case 'famShops': case 'recordShop': case 'stationery': case 'musicStore':
       return 'bookshopWood';

@@ -51,6 +51,8 @@ export const INDIE_BREAKOUT_TEMPLATES = [
   // Lane shopdata-20261217 (shopKinds2.ts STUDIO_TRADE_TEMPLATES; notes 62dfcbce, 78ec4674, 6bc0a2d5, 0cfdfeb7, fd4b1574):
   // yoga/pilates studios, bag and luggage shops, carpet shops, children's clothing; appended last.
   'yoga', 'bags', 'carpet', 'kidsClothes',
+  // David 2026-12-19 (note b72d59e7 Evenstars): lingerie is its own generic kind, not a boutique. Appended last.
+  'lingerie',
 ] as const;
 export type IndieTemplate = (typeof INDIE_TEMPLATES)[number] | (typeof INDIE_BREAKOUT_TEMPLATES)[number];
 
@@ -299,6 +301,9 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   bags: { fascia: '#202226', letters: '#f2efe8', word: 'name', content: 'shelves', lit: true, goods: 'luggage', face: 'condensed', frame: '#1c1e22' },
   carpet: { fascia: '#6e1f22', letters: '#f2e2c4', word: 'name', content: 'shelves', lit: true, goods: 'furnishing', face: 'serif', frame: '#2a1e1a' },
   kidsClothes: { fascia: '#f6f1e6', letters: '#d0533e', word: 'name', content: 'shelves', lit: true, goods: 'clothing', face: 'condensed', frame: '#e6dccb' },
+  // Lingerie (Evenstars, Mary-Ann, Salon de Lingerie, Zardonni): a black board, blush script letters, a soft-lit room of
+  // dressed forms (shopProps 'lingerie' archetype).
+  lingerie: { fascia: '#1c181a', letters: '#f2cfd6', word: 'name', content: 'shelves', lit: true, goods: 'lingerie', face: 'script', frame: '#1c181a' },
 };
 
 /**

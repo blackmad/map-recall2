@@ -1,0 +1,18 @@
+{
+ "pair": "ride-007",
+ "sheet": "artifacts/ground-sheet/viaduct-decks",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the dark closed deck, row of columns on the water side and grey concrete wall in 2 match the photo; in 1 the deck is missing behind the edge beam, open sky shows and the wall is red",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "758505f14622c0e53cc505ef8aed93eb652123de",
+   "after": "bc216f04ab8617d33f0fad9651bc4e2d5c5146e0"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/decks/answer.txt"
+}

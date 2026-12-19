@@ -97,10 +97,12 @@ function sphTris(r: number, p: number[]): LTri[] {
 
 /** three.js TorusGeometry: in the xy plane round z, tube angle v, ring angle u up to `arc`. A thin tube (under 1.5 cm,
  *  a lens rim, a bangle) is a flat annulus in its plane, emitted facing both ways so the street-facing side survives. */
+/** A torus this big (m) is a wheel: drawn round. */
+const WHEEL_R = 0.15;
 function torusTris(R: number, tube: number, arc: number): LTri[] {
   const out: LTri[] = [];
   if (tube < 0.015) {
-    const nu = Math.max(2, Math.ceil((R < 0.05 ? 5 : 6) * arc / TAU));
+    const nu = Math.max(2, Math.ceil((R < 0.05 ? 5 : R >= WHEEL_R ? 12 : 6) * arc / TAU));
     const V = (u: number, rr: number): V3 => [rr * Math.cos(u), rr * Math.sin(u), 0];
     for (let i = 0; i < nu; i++) {
       const u0 = (i / nu) * arc, u1 = ((i + 1) / nu) * arc;
@@ -112,7 +114,9 @@ function torusTris(R: number, tube: number, arc: number): LTri[] {
     }
     return out;
   }
-  const nu = Math.max(2, Math.ceil(6 * arc / TAU)), nv = 4;
+  // A wheel-sized ring (a bike tyre, a car tyre on the wall) as a hexagon read as a nut, not a wheel (David 2026-12-18, note
+  // 4656f826): 12 sides round, 3 round the tube, 72 triangles instead of 48.
+  const big = R >= WHEEL_R, nu = Math.max(2, Math.ceil((big ? 12 : 6) * arc / TAU)), nv = big ? 3 : 4;
   const V = (u: number, v: number): V3 => [(R + tube * Math.cos(v)) * Math.cos(u), (R + tube * Math.cos(v)) * Math.sin(u), tube * Math.sin(v)];
   for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
     const u0 = (i / nu) * arc, u1 = ((i + 1) / nu) * arc, v0 = (j / nv) * TAU, v1 = ((j + 1) / nv) * TAU;

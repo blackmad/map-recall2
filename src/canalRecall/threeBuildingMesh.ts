@@ -88,6 +88,7 @@ import type { RedLightFront } from './groundParts/redLightFront.js';
 import type { BikeClass } from './retailBikes.js';
 import { annexDoorKind, annexDoorTris, depthBehind } from './annexDoors.js';
 import { clipTrisAlong, frontFitOn, frontLineBack, trimSetBackEnds } from './frontFit.js';
+import { archUnitTris, type ArchUnitRow } from './archUnits.js';
 import { cornerWall, retailFrontCandidates, retailPointDistM, shutsGround, steppedRun } from './retailHosting.js';
 import { shopRunsFor } from './shopRun.js';
 import { puiInteriorUv, PUI } from './retailTemplates.js';
@@ -262,6 +263,8 @@ export type MeshBuilding = {
   measuredRoof?: { furniture: readonly FurnitureItem[]; terrace: boolean };
   /** A garden room's glass front, joints and overhanging lid (gardenRooms.ts): flat colour, walls chunk only. */
   gardenRoom?: { tris: readonly FlatTri[] };
+  /** A shop in a viaduct's arch (archUnits.ts): the glazed bay on the viaduct's face, walls chunk only. Ends in lng/lat. */
+  archUnit?: ArchUnitRow;
   /** The contemporary family steps this building's top storey back (contemporaryFamily.ts; threeBuildingFeatures.ts withSetbackCrown). */
   setbackCrown?: boolean;
   /**
@@ -1357,9 +1360,13 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // floor lines meet its neighbours'; its bay width stays its own. A kit's stated scale wins; a recipe run keeps ownScale.
     // `?runDesign=groups`: a design group multiplies the run's scales by its own small factor (look/runDesign.ts).
     const runScale = b.runDesign && !b.layoutScale ? runLayoutScale(b.runDesign, b.storeyScale ?? 1) : null, gf = runScale && b.runGroup ? groupScaleFactor(b.runGroup) : null;
-    const houseRun = !runScale && b.runHouse && !b.layoutScale ? runLayoutScale(b.runHouse, b.storeyScale ?? 1) : null, hf = houseRun ? houseScaleFactor(b.id) : null;
+    // Run bands (note 85ec8220, David 2026-12-19 "are the lines supposed to be continuous now?"): a terrace that shares
+    // its bands also shares its storey lines, so the windows, sills and lintels line up with them; the per-house factor
+    // stays only for a house that does not take the run's bands.
+    const houseRun = !runScale && b.runHouse && !b.layoutScale ? runLayoutScale(b.runHouse, b.storeyScale ?? 1) : null;
+    const hf = houseRun && !(!b.recipe && !b.rowSeries && runBandsOn()) ? houseScaleFactor(b.id) : null;
     const scale = runScale ? { ...ownScale, ...(gf ? { storey: runScale.storey * gf.storey, ground: runScale.ground * gf.ground } : runScale) }
-      : houseRun && hf ? { ...ownScale, storey: houseRun.storey * hf.storey, ground: houseRun.ground * hf.ground } : ownScale;
+      : houseRun ? { ...ownScale, storey: houseRun.storey * (hf?.storey ?? 1), ground: houseRun.ground * (hf?.ground ?? 1) } : ownScale;
     const jitter = wallToneJitter(hash01(`${sid}:tone`), b.wallRun ? hash01(`${b.wallRun}:runTone`) : null);
     let walls = 0;
     const extraSink = mode === 'extras' && b.extras ? new ExtraSink(EXTRA_BUDGET.building) : null;
@@ -1979,6 +1986,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const exposed = edges.filter(e => !e.hole && !hiddenByNeighbour(e, b));
       const street = exposed.filter(e => doorAllowed.has(e));
       sign.push(...chainFrontTris(b.chain, street.length ? street : exposed.length ? exposed : edges, b.minHeightM, groundSeen < Infinity ? groundSeen : 3.2, origin));
+    }
+    if (walled && b.archUnit) {
+      const at = ([lng, lat]: readonly [number, number]): [number, number] => [(lng - origin.lng) * mPerDegLng(origin.lat), (lat - origin.lat) * M_PER_DEG_LAT];
+      for (const t of archUnitTris({ ...b.archUnit, a: at(b.archUnit.a), b: at(b.archUnit.b) })) sign.push({ ...t, p: t.p.map(([x, y, z]) => [x, y, z + b.minHeightM] as [number, number, number]) });
     }
     if (walled && b.gardenRoom) { sign.push(...b.gardenRoom.tris); gardenTotal += b.gardenRoom.tris.length; }
     if (walled && b.industrial && b.lid) sign.push(...industrialTris({ id: b.id, spec: b.industrial, wallHex: b.wallHex, edges, street: doorAllowed, hidden: e => hiddenByNeighbour(e as Edge, b), base: b.minHeightM, top: buildingTop }));

@@ -1,0 +1,41 @@
+// David's ride notes of 2026-12-18 (build fa3b91d; triage /mnt/project-files/reported-issues/feedback-20261219-triage.md):
+// tenant corrections applied to the published shop-templates extract by scripts/retail-ground/apply-note-fixes.ts, each
+// with the evidence that settled it. Foursquare OS Places (data/retail-ground/fsq-places-amsterdam-20261117.json) named
+// most of them. shopNoteFixes.test.ts checks that the published extract says what each fix says.
+
+export type NoteUnit = { template: string; word: string; /** Stretch the unit to end at another unit's far end (that unit is removed). */ through?: number };
+export type NoteFix = {
+  note: string; place: string; pand: string; why: string;
+  /** The pand's row: template and lettered word (`names`). `at` moves the row's anchor (a new row needs it). */
+  row?: { template: string; word: string; at?: [number, number] };
+  /** The drawn template through the `refine` map (generic kinds the published template list lacks). */
+  refine?: string;
+  /** Per-unit replacements by index (spans kept), or 'drop' for one front over the whole pand. */
+  units?: 'drop' | Record<number, NoteUnit>;
+  /** Pui paint (#rrggbb). */
+  paint?: string;
+};
+
+const P = (id: string) => `NL.IMBAG.Pand.0363100${id}`;
+export const NOTE_FIXES: readonly NoteFix[] = [
+  { note: '4da1aa58', place: 'De Clercqstraat 44', pand: P('012237236'), why: 'FSQ "Fest Amsterdam West", De Clercqstraat 44, refreshed 2026-07; Bilder & de Clercq and Pasta Bros (e12d68fc) are gone',
+    row: { template: 'furnishing', word: 'FEST' }, units: 'drop' },
+  { note: 'c85f5eb1', place: 'Bilderdijkstraat 46H', pand: P('012129802'), why: 'FSQ "Dubble", Bilderdijkstraat 46H, refreshed 2026-10-30 (Monks Roasters before)',
+    row: { template: 'coffeeBar', word: 'DUBBLE' } },
+  { note: '4470714d', place: 'De Clercqstraat 46-48', pand: P('012159268'), why: 'FSQ "Bestseller" (books and tobacco), De Clercqstraat 46-48, refreshed 2026-10-25; its wide unit was lettered MONKS ROASTERS',
+    row: { template: 'bestseller', word: 'BESTSELLER' }, units: { 1: { template: 'bestseller', word: 'BESTSELLER' } } },
+  { note: '56132337', place: 'Jan van Galenstraat 107', pand: P('012064954'), why: "David: the bay lettered Ram's Roti is a children's clothing shop; FSQ puts Ram's Roti West at 107F, the next bay east",
+    row: { template: 'toko', word: 'RAM S ROTI' }, units: { 0: { template: 'kidsClothes', word: '' }, 1: { template: 'toko', word: 'RAM S ROTI' } } },
+  { note: '9b7ffa89', place: 'Tweede Hugo de Grootstraat 66-68', pand: P('012236745'), why: 'FSQ "Kringloop West", vintage and thrift, refreshed 2026-09; the 703 m2 BAG unit at no. 68. Sensemillia is round the corner (Gillis van Ledenberchstraat 135)',
+    units: { 1: { template: 'secondHand', word: 'KRINGLOOP WEST' } } },
+  { note: '5e3630b3', place: 'Admiraal de Ruijterweg 69', pand: P('012160841'), why: 'David: Turkish; FSQ "Warme bakker Nazar"', refine: 'turkishBakery' },
+  { note: 'ef179f82', place: 'Jan van Galenstraat 168-172', pand: P('012141954'), why: 'FSQ "Gideon Italiaander", Jan van Galenstraat 172, refreshed 2026-08; second-hand appliances (press: fridges, a flea-market merchant); red per David',
+    row: { template: 'secondHand', word: 'GIDEON ITALIAANDER', at: [4.8495353, 52.3729654] }, refine: 'appliance', paint: '#c8102e' },
+  { note: 'b72d59e7', place: 'Haarlemmerdijk 21', pand: P('012177504'), why: 'Evenstars Lingerie: David 2026-12-19 "lingerie should be a generic category"', refine: 'lingerie' },
+  { note: '23503e0d', place: 'Admiraal de Ruijterweg (Aldi)', pand: P('012233643'), why: 'Aldi is the pand\'s supermarket, drawn as a lettered minimarket unit beside Club 8; the chain front draws only on the pand\'s own row',
+    row: { template: 'minimarket', word: 'ALDI' } },
+  { note: '186e6054', place: 'Haarlemmerstraat / Haarlemmerdijk corner (Ekoplaza)', pand: P('012169278'), why: 'David: Ekoplaza should own the corner, in its own lettering; the row was Snackcorner and Ekoplaza a small unit',
+    row: { template: 'minimarket', word: 'EKOPLAZA' }, units: { 1: { template: 'frites', word: 'SNACKCORNER' }, 2: { template: 'minimarket', word: 'EKOPLAZA', through: 3 } } },
+  { note: 'msg-20261219', place: 'Spuistraat 44 (Gays & Gadgets, Underground Fetish)', pand: P('012175124'), why: 'David 2026-12-19: model Gays & Gadgets and Underground Fetish too (FSQ: both at Spuistraat 44, refreshed 2026-10-26); the leather room, as Mister B and ROB',
+    row: { template: 'boutique', word: 'GAYS GADGETS' } },
+];

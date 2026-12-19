@@ -1,0 +1,18 @@
+{
+ "pair": "beds-elandsgracht",
+ "sheet": "artifacts/ground-sheet/green-beds-blind",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the middle bed meets the paving flush in 2; in 1 its back and left edges show a drop into a pit",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "093c0d6c41fe637df73d3bbab32dbe1bfbde4334",
+   "after": "ae80ffe34cb8ab7b13990041678cf85805c9bb09"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/beds/answer.txt"
+}

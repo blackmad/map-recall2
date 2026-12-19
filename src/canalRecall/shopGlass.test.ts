@@ -20,7 +20,9 @@ const BASE: Record<string, string> = {
   'hema:walls': 'b56868f060a8de1c', 'hema:rooms': '0b37fac839e357fb', 'hema:cellRooms': '2159da351e13bebc',
   // club:walls re-taken 2026-12-17 (was edbac1cfa1da5c73): the unflagged 12-13/14 storefront fixes on main (frontage clamp,
   // sign flush, fascia clearances) moved Club 204's walls; the other five digests did not move.
-  'club:walls': 'fc80b600153b75fa', 'club:rooms': '4f53cda18c2baa0c', 'club:cellRooms': '607afcad07c764c9',
+  // club:cellRooms re-taken 2026-12-19 (was 607afcad07c764c9): the unflagged wheel-sized torus in shopProps toTris.ts (PR 455,
+  // note 4656f826: 12 sides round, 3 round the tube) redraws a ring prop in Club 204's rooms; nothing else moved.
+  'club:walls': 'fc80b600153b75fa', 'club:rooms': '4f53cda18c2baa0c', 'club:cellRooms': '925aa4841851dfbd',
 };
 // Lane storefront-20261217's flags (frontFit, paneGlass, frontTone, roomFade; default on, pinned in frontFit.test.ts).
 const STOREFRONT_20261217_OFF = { frontFit: false, paneGlass: false, frontTone: false, roomFade: false } as const;

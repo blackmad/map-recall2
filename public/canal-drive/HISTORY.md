@@ -11,6 +11,37 @@
 - `check:under-rail-edges` judges a faulty street with the cells round it: 90 hole points before, of which 89 were ground the next
   cell draws.
 
+
+
+## Park walls open where a path crosses them (2026-12-19)
+
+- David on the Geert Geertsenbrug (feedback 9f353ddb): "this bridge has issues still (brown wall)". The survey's park wall ran
+  on across both ends of the footbridge, 0.8 m high.
+- `openForPaths` (parks.ts) opens a surveyed wall, fence or hedge by the path's width where a path crosses it, unless the path is
+  a bridge passing well over it or a tunnel. A line beside a path stays whole. Pinned on the real bridge in openForPaths.test.ts.
+- `npm run check:footbridge-ends` is a census of things drawn across foot and cycle bridges in the ring, not a gate: it rides each
+  bridge at the clearest offset, so it misses a wall across part of a deck.
+## Hand-built models stand on their street (2026-12-19)
+
+- David, riding the Hoofdweg (feedback e383d4e5): "building sinking into ground". Van der Mey's row (vdmey-hoofdweg-noord) is
+  129 m long and stood level on its anchor's base while its street slopes, so one end was buried to the window sills.
+- `stage-model-bases.ts` measures the drawn ground along every model's walls inside the A10 ring: of 651 models measured, 145 had over
+  30 % of their walls more than 0.3 m under the ground. 51 are moved in `modelBases.json` (a lift, and for rows the slope of
+  their street); the models, their shop fronts and the Node renderer read the same table (`modelBases.ts`).
+- The other 94 stay as they are. `npm run check:model-bases` checks the table.
+## Green beds lie level with the paving round them (2026-12-19)
+
+- David, riding the Haarlemmer Houttuinen: "weird green gaps". The small beds beside the kerb lay 11-15 cm under the
+  paving, like pits with walls.
+- Cause: the survey's sidewalks, squares and bermen are drawn 14 cm over the relief (SIDEWALK_TOP), every green fill
+  (OSM areas, parks, courtyards, open ground) about 2 cm over it, as the road is. The seam skirts (PR 443) drew the
+  pit's walls but did not make it, and the rail floors (PR 449) are not involved: both off, the same drops.
+- `greenBeds.ts` (default on, `?greenBeds=0` off) lifts a green piece of at most 80 m2, enclosed by paving and with
+  higher paving along at least half its border, as a whole to 4.5 cm under that paving, before the skirts. Banks, slopes,
+  larger lawns and parks keep their heights. Near cells only.
+- Inside the A10 ring (`scripts/own-ground/measure-green-beds.ts`, green pieces to 2000 m2 enclosed by paving):
+  before, 14,112 of 47,903 lay more than 5 cm under their paving. After, 6,129 of 47,792 (over 10 cm: 4,081).
+- Pinned at the Houttuinen in greenBeds.test.ts; sheet places `--set=greenbeds`.
 ## Rail viaducts are closed underneath (2026-12-19)
 
 - David under the Westerdokskade viaduct: "still seeing through to the sky". Every rail slab's underside was wound to face up, and the
@@ -23,6 +54,14 @@
 - `npm run check:deck-sky`: rays straight up from rider height, before and after: Westerdokskade 13045 -> 253, De Bogen 11528 -> 0,
   Planciusstraat 9160 -> 0, Muiderpoort 5997 -> 91, metro Amstel 2541 -> 1, the Houttuinen's road deck 2938 -> 0.
 
+## A terrace with shared bands shares its storey lines (2026-12-19)
+
+- David on the What's New "after" (note 85ec8220): "are the lines supposed to be continuous now? they don't seem to be".
+  The bands were on the run's lines, but in `?runDesign=houses` each house still multiplied the run's storey and ground
+  heights by its own factor (houseScaleFactor, 0.1-0.3 m steps), so the windows, sills and lintels stepped and the
+  bands broke round them. A house that takes run bands (no recipe, no row series, `?runBands` on) now uses the run's
+  scales alone; `?runBands=0` gives back the per-house factor. Lintels still differ a little where houses keep their own
+  window design (5.8-6.1 m on the Nassaukade run). runDesign.test.ts pins both.
 ## Whole paths under the decks at the Westerdokskade (2026-12-19)
 
 - David's ride on build 32fb98d ("path still looks broken", "even worse here", "bad underneath"). These flaws are older than the
@@ -69,15 +108,6 @@
   brick piers with stone caps (panoramas TMX7316010203-002532_pano_0000_001849 and _001584). `brickPiers` in MASONRY_VIADUCT_BOXES.
 - `stage-under-rail.ts` plans the whole city. Walls only where a photo shows one.
 
-## Park walls open where a path crosses them (2026-12-19)
-
-- David on the Geert Geertsenbrug (feedback 9f353ddb): "this bridge has issues still (brown wall)". The survey's park wall ran
-  on across both ends of the footbridge, 0.8 m high.
-- `openForPaths` (parks.ts) opens a surveyed wall, fence or hedge by the path's width where a path crosses it, unless the path is
-  a bridge passing well over it or a tunnel. A line beside a path stays whole. Pinned on the real bridge in openForPaths.test.ts.
-- `npm run check:footbridge-ends` is a census of things drawn across foot and cycle bridges in the ring, not a gate: it rides each
-  bridge at the clearest offset, so it misses a wall across part of a deck.
-
 ## First-person street names: once in view, held on the street (2026-12-19)
 
 - David on Korte Prinsengracht (build 32fb98d): "why is this label here four times", and the labels were "stuttering/moving
@@ -114,17 +144,18 @@
 - db81c580 ("this ornament doesn't look great"): the dice rusticated plinth (cream courses under the ground-floor
   windows) read as a flight of steps. It is now never dice (`p: 0`); a recipe can still force it.
 - Pinned in facadeNoDiceLines.test.ts (one terrace one set of stripes; plinth never dice).
-## The tracks keep their level beside a levelled street (2026-12-19)
+## Shops set in De Bogen's arches (2026-12-19)
 
-- The floors under rail bridges (PR 449) lower the relief, and the tracks read that relief in three places: their levels, the
-  crossing ramps and the lift over the land. The metro by Amstel station (52.3478,4.9168) got steps of
-  0.27-0.51 m; the tracks at Muiderpoort station (52.36108,4.93172) dived up to 3.4 m to the street at the bridge's end.
-- `GroundSurface.floorDrop` says how far a floor lowers the land; the tracks stand on the land without it (`bedLand`,
-  railTracks.ts), while their banks and toes still reach the land as drawn. That land is
-  read off the drawn grid, as before the floors, so the joins at both stations measure what they did before PR 449.
-- `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
-  all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
-
+- David, Haarlemmer Houttuinen: "buildings not fitting in arches". BAG's units there were 3.45 m flat-roofed boxes 0.15 to
+  1.6 m in front of the viaduct, the dark vault over them. 49 road-side units now draw one glazed bay each
+  (`archUnits.ts`): brick on the viaduct's face 0.2 m out (the piers stand 0.4 m out), the opening with the vaults' own
+  rise (`archRise`), glass to the curve, doors in the middle, a low plinth, no fascia (panorama
+  recording_2025-07-03_04-36-25_01829); the unit's box steps back 0.6 m behind the face.
+- The bays' places are baked from the drawn vaults: `scripts/own-ground/build-arch-units.ts` (`--check` tells when the
+  arches moved). Each bay carries its whole brick arch, so it also covers the two stretches where the viaduct draws no
+  piers and one flat arch (about 150 m and 72 m long).
+- The glass is a fan from the opening's middle: the building mesh fades thin triangles, and a corner fan's slivers showed
+  as a dashed line. Pinned in archUnits.test.ts. Sheet: `artifacts/ground-sheet/arch-units-blind/` (`--set=arch`).
 ## Undersides for every raised projecting facade part (2026-12-19)
 
 - 6494c6aa (David 2026-12-18, Haarlemmerdijk: "why didn't we fix (systemically) the missing bottom of balconies?"):
@@ -141,6 +172,17 @@
   (PRs 448, 449), so every ground PR landed with viaducts unchecked on CI. Ground now has 120 min.
 - The rail job died mid-run without a log on PRs 445, 447 and 449 ("the hosted runner lost communication … starves it
   for CPU/Memory", or a shutdown signal). Rail now runs 2 units at a time (`CHECK_CANAL_JOBS=2`) with a 90-min cap.
+## Shop tenants from David's 18 Dec ride (2026-12-19)
+
+- 11 note fixes are kept as data in `src/canalRecall/shopNoteFixes.ts` and applied to shop-templates.json by
+  `scripts/retail-ground/apply-note-fixes.ts` (idempotent; `shopNoteFixes.test.ts` checks the extract still carries them).
+  Fixed tenants: Fest, Dubble, Bestseller, Kringloop West, the kids' shop beside Ram's Roti, Nazar as a Turkish bakery,
+  Gideon Italiaander (new row, red), Aldi as its chain row (logo), Ekoplaza owning its corner with Snackcorner kept,
+  Evenstars as lingerie, and Gays & Gadgets.
+- Lingerie is now a generic category: OSM clothes=underwear/lingerie, lingerie-like names and the FSQ "Lingerie Store" label.
+  Gays & Gadgets and Underground Fetish get the leather/pride room that Mister B and ROB have.
+- Bikes outside shops are spaced by their own length, and big wheels are drawn with 12 sides instead of 6.
+- Source: Foursquare had the current tenant in every case where OSM was stale.
 
 ## Rail viaducts have shade and edges (2026-12-19)
 

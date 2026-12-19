@@ -1,18 +1,18 @@
 {
  "pair": "ride-000",
- "sheet": "artifacts/ground-sheet/viaduct-decks",
+ "sheet": "artifacts/ground-sheet/soffit-blind",
  "n": 1,
  "outcome": "win",
- "why": "after closer",
- "reason": "the dark deck is closed overhead in 1 like the photo; in 2 sky shows between separate pale deck strips, though its brick-red side wall is closer to the photo",
+ "why": "after closer, both broken",
+ "reason": "the cycle path runs through in 2; in 1 it stops short and paving spikes stand up against the wall; 2 still has one upright paving slab in the wall",
  "valid": true,
- "after": 1,
+ "after": 2,
  "pairs": [
   {
    "row": "desktop-under",
-   "before": "040b6a8c6048afd56f64a648622a0afffcc5a21b",
-   "after": "d54ae172d235128da0793fb75b16eda079b5f5cb"
+   "before": "29e4afd85c68cc8932fd9a269274da11c7765d8e",
+   "after": "1668d19fc3bead83f3485c8dbede45138ac82f3c"
   }
  ],
- "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/decks/answer.txt"
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/quay/answer.txt"
 }

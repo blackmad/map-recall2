@@ -1,0 +1,18 @@
+{
+ "pair": "mb-vdmey-hoofdweg-noord",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/bases/sheet",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "doors, shopfront and garage stand full height on the pavement in 1; in 2 the whole ground floor is sunk so only the door tops show",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "4ad93d03ab6e38ce4c459455ad476f20b0311c41",
+   "after": "cdc67d9e235788c8425a0185beb5922461e8729d"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/bases/answer.txt"
+}

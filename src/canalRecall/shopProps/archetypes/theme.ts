@@ -66,7 +66,8 @@ export function archetypeFor(tpl: string, id = ''): string {
   if (/^(dunkin)/.test(k)) return 'donuts';
   if (/^(hunkem|victoria-s-secret|livera|marlies-dekkers|intimissimi|sapph|superbra|lingerie|corset)/.test(k) || tpl === 'lingerie') return 'lingerie';
   // Owner 2026-12-18: Mister B and ROB are leather and fetish-gear outfitters (recipes-leather.ts), not the erotic room.
-  if (/^(mister-b|rob)(-amsterdam)?$/.test(k)) return 'leather';
+  // David 2026-12-19: Gays & Gadgets and Underground Fetish (Spuistraat 44) take the same friendly leather room.
+  if (/^(mister-b|rob)(-amsterdam)?$|^(gays-(and-)?gadgets|underground-fetish)$/.test(k)) return 'leather';
   if (/^(condomerie|christine-le-duc|beate-uhse|erotic|sexshop|sex-shop)/.test(k) || tpl === 'erotic') return 'erotic';
   if (/^(lucardi|pandora|siebel|swarovski)/.test(k)) return 'jeweller';
   if (/^(decathlon|jd-sports|bever)/.test(k)) return 'sports';

@@ -227,7 +227,7 @@ export const QUEER_BAR_PROPS: ShopPropsSpec = { outside: [{ props: [{ prop: 'pri
 
 /** Owner 2026-12-18 (Mister B, ROB: "leather pride flag and gay pride are important"): a leather and fetish-gear
  *  shop flies the rainbow flag and the leather pride flag, one each side of the door. Off with `?queerFlags=0`. */
-export const LEATHER_SHOP_NAMES = /^(mister ?b|rob)( amsterdam)?$/i;
+export const LEATHER_SHOP_NAMES = /^(mister ?b|rob)( amsterdam)?$|^(gays (& |and )?gadgets|underground fetish)$/i;
 export const LEATHER_SHOP_PROPS: ShopPropsSpec = {
   outside: [
     { props: [{ prop: 'prideFlag', weight: 1 }], pitchM: 1, y: 0.1, z: 3.4, beside: true, max: 1 },
@@ -378,13 +378,15 @@ export function outsideProps(spec: ShopPropsSpec, runs: ReadonlyArray<readonly [
         if (x + WIDTH[kind] > r1 + 1e-6 && kind !== 'bucketTier') kind = row.props[0].prop;
         const w = kind === 'bucketTier' ? Math.min(WIDTH.bucketTier, r1 - x - 0.05) : WIDTH[kind];
         if (w < 0.5 || x + w > r1 + 1e-6) break;
-        const step = Math.max(row.pitchM, kind === 'bike' || kind === 'bakfiets' ? 0 : w + 0.04);
+        // Side-on bikes park nose to tail, a hand's width apart: packed 0.65 m apart with their wheels through each other they
+        // read as a jumble (David 2026-12-18, note a13394c1 Rijwielhandel Oud West). A bakfiets keeps its packed pitch.
+        const step = Math.max(row.pitchM, kind === 'bakfiets' ? 0 : kind === 'bike' ? w + 0.12 : w + 0.04);
         const yaw = (r(K(`y${n}`, `${n}:yaw`)) - 0.5) * 2 * (row.yawJitter ?? 0), y = row.y + (n % 2 ? row.yAlt ?? 0 : 0);
         out.push(...posed(build(kind, r, seed, n, w), { x: x + w / 2, y, z, yaw, tilt: row.tilt, mirror: r(K(`m${n}`, `${n}:mirror`)) < (row.mirror ?? 0) }));
         placed.push({ kind, x: x + w / 2 });
         occupied.push({ x0: x, x1: x + w, yMin: y, yMax: y, z });
         // A bike row packs bikes side by side with their wheels overlapping (as parked); every other prop sits its width apart.
-        x += kind === 'bike' || kind === 'bakfiets' ? step + (r(K(`g${n}`, `${n}:gap`)) - 0.3) * 0.12 + (kind === 'bakfiets' ? 0.6 : 0) : step;
+        x += kind === 'bike' || kind === 'bakfiets' ? step + Math.max(0, r(K(`g${n}`, `${n}:gap`)) - 0.3) * 0.12 + (kind === 'bakfiets' ? 0.6 : 0) : step;
         n++;
       }
       if (placed.length && row.stand === 'rail') { const a = placed[0].x - 0.6, b = Math.min(r1, placed[placed.length - 1].x + 0.6); if (b - a > 0.4) out.push(...posed(rail(b - a), { x: (a + b) / 2, y: 0.18, z: 0 })); }
