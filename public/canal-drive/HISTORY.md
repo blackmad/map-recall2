@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The tracks keep their level beside a levelled street (2026-12-19)
+
+- The floors under rail bridges (PR 449) lower the relief, and the tracks' levels read that relief: the metro by Amstel station
+  (52.3478,4.9168) got steps of 0.27-0.51 m. The track levels now add back what the floor took (`GroundSurface.floorDrop`).
+- `check:rail-joins` printed at most 40 entries of each list, so CI showed neither the three new failures nor the full list of
+  stale ones; it prints all of them now. Pin `amstel-metro-beside-floors`.
+
 ## Rail viaducts have shade and edges (2026-12-19)
 
 - David: "the viaduct really needs some shading/texture". Every deck and pier of `railBridge.ts` was one flat grey.
