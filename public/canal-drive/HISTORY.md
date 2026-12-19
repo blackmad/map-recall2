@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Shop rooms asked for ahead of the rider (2026-12-18)
+
+David: storefronts "rez in at close distances". The two shop-room tiers (template `rooms:` z18 tiles, wanted within
+60 m; store `cellrooms:` z20 tiles, within 25 m) were centred on the rider, so a room was asked for only once the rider
+was nearly there, then meshed in the worker. Both now centre on a point led along the rider's heading (ROOM_LEAD_M 30,
+CELL_ROOM_LEAD_M 25; `?roomLead=0` is the old behaviour); the radius is unchanged, so tiles behind leave sooner and the
+room triangle load stays about the same, while a shop beside or just passed stays through the leave hysteresis.
+Median request distance on a straight approach (nearRoomsLead.test.ts, 300 shops 8 m off the line): template rooms
+110 -> 140 m, cell rooms 39 -> 64 m. Not measured on a real ride yet (TODO).
+
 ## Seam skirts: no more tears between ground pieces (2026-12-18)
 
 - David (0497d907, Vossiusstraat by the Vondelpark): "so many little tears in the ground": pale slivers along the
@@ -122,6 +132,50 @@ small windows was tried and dropped: flat brick colour beside the recipe's textu
 - **gerechtshof-ijdok** (`ijdock-builder.ts`): the three 3 m deep recesses (glazed base under the cantilever, the
   entrance) get a frosted pale-green back in 1.5 m panels instead of dark glass, and the entrance its doors and
   PALEIS VAN JUSTITIE (panorama recording_2025-06-17_09-10-34_01874). The perforated screens are still not modelled.
+## Shop bays black on the default world: world-v1 cells never baked the bay table (2026-12-18)
+
+The live site loads buildings from compiled world-v1 cells and adopts them without re-decorating
+(buildingTilesBrowser.styled), so `ownWorldView` fetching `retail-bays.json` changed nothing there: no cell carried
+`retailBays`, no `:bay` range was built and every open bay in a custom model drew its dark void lining (Haarlemmerdijk
+93-113, confirmed in real Chrome on the live build: 0 of 8,398 loaded buildings had bays; `?world=live` drew them, which
+is why every headless check, all run with `world=live`, passed). Fix: scripts/world/pipeline.ts installs
+`retail-bays.json` (a GLOBAL_INPUT now) before the templates stamp; retailBays/mesh.ts joined the shell code list;
+world-v1 recompiled with `--shell --against=none` (cells were from 2026-12-14 and also stale on shop-templates.json).
+After: the three Haarlemmerdijk bay pands get their `:bay` ranges in default mode, and default and `world=live` frames
+match. New guard `src/canalRecall/world/worldV1Inputs.test.ts` (in test:world-format): every extract ownWorldView fetches
+is a compiler input or listed runtime-only, and world-v1's recorded data-extract hashes match the files on disk.
+Still open: a dark void on the grey corner model near Haarlemmerplein (pose 4.886088,52.383067) draws the same in both
+modes, so it is a separate model issue (TODO).
+
+## Shop bays black on main: stale engine bundle (2026-12-18)
+
+Integrate merge a86aa7228 (PR 422 into integrate2) kept integrate2's `engine.bundle.js`, built before
+`ownWorldView.loadDecorationExtracts` fetched `retail-bays.json`; every later merge carried it, so the own engine never
+loaded the bay table and every open bay drew as a black void (feedback 9990deb9, 0f890833, 691932e6, 215f11ad).
+Rebuilt; `check:bundles-fresh` now also rebuilds and compares the engine bundle; `extracts.test.ts` asserts the
+committed engine bundle names every extract ownWorldView loads. Also: a bay pand with no live tenant returned before its
+bays were stamped (56 of 765) and now draws the vacant front instead of black.
+
+## No 2D storefronts, round 2: rooms, glare, baked names (2026-12-18)
+
+- David: "get rid of all the 2d storefront looks", "some of these are still flat?" (P.C. Hooftstraat), "gall & gall
+  looks like a shooting gallery", "this still has a baked in business?" (Heijestraat 108).
+- Bespoke rooms (`kitRetail/bespokeRooms*.ts`, extract `bespoke-rooms.json`, `?bespokeRooms=0`): a kept bespoke front's
+  glass is cut and a furnished room drawn behind it; rooms are lift-only so the per-pand ground lift measures the same
+  vertices. An empty room (lane/2d-i) read worse and was dropped.
+- The flat look on P.C. Hooftstraat was two opaque grey glare bars per pane, not missing rooms. A thin glint at the
+  pane's top still read as baked bars (David: "why baked glare bars?"), so `glassGlare.ts` / `glassGlareThree.ts`
+  (`?softGlare=0` off) draw no streaks at all and hide those baked into chunks at load. Far fallback panes keep their
+  one sheen streak (c441f508: an empty bay must not read pitch black). Block-face chunks are
+  quantised GLBs under a scaled node, so a load-time pass must work in the scene root's frame.
+- Baked tenants: 57 fronts stripped of name, sign and awning (architecture kept), Heijestraat 108 and Nieuwendijk 15/161
+  became arched retail slots (`RetailSlotIntent.head` round|segmental), and a compile gate refuses a baked tenant.
+  Evertsen 94-142 installs with slots; The Bulldog and Red Light Records open as bays; the Utrechtse curated fit is gone.
+- Poster lettering (`?vinylWords=0`) on 3 marked posters only (budget); bars keep a back bar in the first window and
+  tables elsewhere (`?barSeating=0`); Mister B and ROB route to the boutique front (shop-templates.json `trade` hand-edited
+  for 0363100012173990 and 0363100012178535 because the Overpass cache is not in the cloud).
+- PR 441 (merged): black bays were a stale engine bundle from integrate merge a86aa7228; `check:bundles-fresh` now covers
+  the engine bundle, and vacant bay pands draw an empty shop.
 
 ## The skipper's helm in boat first person (2026-12-18)
 

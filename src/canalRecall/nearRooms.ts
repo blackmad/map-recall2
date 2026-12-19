@@ -71,3 +71,25 @@ export function roomTileOfFeature(f: { properties: Record<string, unknown>; geom
 
 /** The pane range ids to hide for the shops a rooms chunk draws. */
 export const paneIdsOf = (ids: Iterable<string>): string[] => [...ids].map(id => id + PANE_SUFFIX);
+
+// Room look-ahead (David 2026-12-18: "I hate the way they rez-in at close distances"). The room tiers were wanted around
+// the rider, so a shop's room was only asked for once the rider was ROOM_NEAR_M (cell rooms: 25 m) from its tile, then
+// still had to be meshed in the worker: it appeared a few metres ahead. Centring both tiers on a point led along the
+// rider's heading asks for the rooms ahead that much earlier for the same radius (about the same triangles: the tiles
+// behind leave sooner instead). A shop beside or just passed stays through the leave hysteresis. `?roomLead=0` is the
+// rider-centred tiers.
+/** Metres the template-room tier's centre leads the rider. */
+export const ROOM_LEAD_M = 30;
+/** Metres the cell-room tier's centre leads the rider (shopCellRooms.ts). */
+export const CELL_ROOM_LEAD_M = 25;
+
+export function roomLeadOn(): boolean {
+  const g = globalThis as G;
+  return !/[?&]roomLead=0\b/.test(g.location?.search ?? '') && g.process?.env?.ROOM_LEAD !== '0';
+}
+
+/** The point `leadM` metres ahead of `at` along `direction` (a unit [east, north] vector), or `at` with no direction. */
+export function ledPoint(at: readonly [number, number], direction: readonly [number, number] | null | undefined, leadM: number): [number, number] {
+  if (!direction || !(leadM > 0) || !Number.isFinite(direction[0]) || !Number.isFinite(direction[1])) return [at[0], at[1]];
+  return [at[0] + direction[0] * leadM / mPerDegLng(at[1]), at[1] + direction[1] * leadM / M_PER_DEG_LAT];
+}

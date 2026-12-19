@@ -43,32 +43,18 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 1 module 1: orange DOPPIO letters on the canopy band; OSM node 5750117779 amenity=cafe",
-        "name": "Doppio Espresso"
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 1 module 1: orange DOPPIO letters on the canopy band; OSM node 5750117779 amenity=cafe"
        }
       },
       "share": 0.3753
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 1 module 2: MultiVlaai on the canopy band; OSM node 2809771472 shop=pastry",
-        "name": "MultiVlaai"
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 1 module 2: MultiVlaai on the canopy band; OSM node 2809771472 shop=pastry"
        }
       },
       "mirror": true,
@@ -76,14 +62,8 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 1 module 3: shop behind the arcade under the bay-window stack"
        }
       },
@@ -165,14 +145,8 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "none",
-        "glazing": "split",
-        "displayWindows": 1,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 2: shop under the bay-window stack"
        }
       },
@@ -201,16 +175,9 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 2: lit board on the canopy band (illegible); OSM node 2452226915 shop=seafood",
-        "name": "Volendam Vishandel"
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 2: lit board on the canopy band (illegible); OSM node 2452226915 shop=seafood"
        }
       },
       "mirror": false,
@@ -270,29 +237,16 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 3 left: red DISCENTER letters on the canopy band",
-        "name": "Discenter"
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 3 left: red DISCENTER letters on the canopy band"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 3 right: blue lettering on the canopy band (illegible); a delivery truck in front"
        }
       },
@@ -345,22 +299,9 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": true,
-      "fasciaColour": "#8a8f8c",
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 4: black board ULIVOTO FASHION; OSM node 4833026126 shop=clothes",
-      "name": "Ulivoto Fashion",
-      "sign": {
-       "text": "ULIVOTO FASHION",
-       "textColour": "#ffffff",
-       "mount": "fascia",
-       "background": "#1e1e1e"
-      }
+     "retailSlot": {
+      "paint": "#2f3433",
+      "evidence": "strip.jpg 2024-12-11 pand 4: black board ULIVOTO FASHION; OSM node 4833026126 shop=clothes"
      }
     }
    },
@@ -413,22 +354,9 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": true,
-      "fasciaColour": "#8a8f8c",
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 5: red B&B FEESTARTIKELEN letters; OSM node 4833026125 shop=gift",
-      "name": "B&B feestartikelen",
-      "sign": {
-       "text": "B&B FEESTARTIKELEN",
-       "textColour": "#d42a2a",
-       "mount": "fascia",
-       "background": "#e8e8e2"
-      }
+     "retailSlot": {
+      "paint": "#2f3433",
+      "evidence": "strip.jpg 2024-12-11 pand 5: red B&B FEESTARTIKELEN letters; OSM node 4833026125 shop=gift"
      }
     }
    },
@@ -483,16 +411,9 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": true,
-      "fasciaColour": "#8a8f8c",
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 6: dark shop behind the arcade; OSM node 2452226918 shop=photo",
-      "name": "Solleveld"
+     "retailSlot": {
+      "paint": "#2f3433",
+      "evidence": "strip.jpg 2024-12-11 pand 6: dark shop behind the arcade; OSM node 2452226918 shop=photo"
      }
     }
    },
@@ -547,36 +468,17 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 7 module 1: white KELLYS EXPAT SHOPPING on a black board; OSM node 2809772061 shop=convenience",
-        "name": "Kellys Expat Shopping",
-        "sign": {
-         "text": "KELLYS EXPAT SHOPPING",
-         "textColour": "#ffffff",
-         "mount": "fascia",
-         "background": "#1e1e1e"
-        }
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 7 module 1: white KELLYS EXPAT SHOPPING on a black board; OSM node 2809772061 shop=convenience"
        }
       },
       "share": 0.17086
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 7 module 2: Kellys (continued)"
        }
       },
@@ -585,30 +487,17 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 7 recessed middle: We Are Vintage script lettering; OSM node 7058869173 shop=clothes",
-        "name": "We Are Vintage"
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 7 recessed middle: We Are Vintage script lettering; OSM node 7058869173 shop=clothes"
        }
       },
       "share": 0.18195
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "We Are Vintage (continued)"
        }
       },
@@ -617,14 +506,8 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 7 right: shop with green displays"
        }
       },
@@ -632,14 +515,8 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 7 right: shop behind the arcade"
        }
       },
@@ -700,16 +577,9 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": true,
-      "fasciaColour": "#8a8f8c",
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "low",
-      "evidence": "strip.jpg 2024-12-11 pand 8: green Specsavers oval on the dark canopy band; OSM node 4733575071 shop=optician",
-      "name": "Specsavers"
+     "retailSlot": {
+      "paint": "#2f3433",
+      "evidence": "strip.jpg 2024-12-11 pand 8: green Specsavers oval on the dark canopy band; OSM node 4733575071 shop=optician"
      }
     }
    },
@@ -764,31 +634,17 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 9 left: green Pearle lettering; OSM node 4732828611 shop=optician",
-        "name": "Pearle"
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 9 left: green Pearle lettering; OSM node 4732828611 shop=optician"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 9 right: shop behind the arcade; OSM node 2452226922 craft=shoemaker",
-        "name": "Shoe Point"
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 9 right: shop behind the arcade; OSM node 2452226922 craft=shoemaker"
        }
       },
       "mirror": true
@@ -850,35 +706,16 @@
     "modules": [
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 10: C&A in white letters on the dark canopy band",
-        "name": "C&A",
-        "sign": {
-         "text": "C&A",
-         "textColour": "#ffffff",
-         "mount": "fascia",
-         "background": "#2a3438"
-        }
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 10: C&A in white letters on the dark canopy band"
        }
       }
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "C&A (continued)"
        }
       },
@@ -886,14 +723,8 @@
      },
      {
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#8a8f8c",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 2,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "C&A (continued)"
        }
       }

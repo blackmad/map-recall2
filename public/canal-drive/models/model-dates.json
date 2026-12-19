@@ -2677,12 +2677,12 @@
       "dateSource": "asset-update"
     },
     "dijkman-muziek.lod1": {
-      "updatedAt": "2026-12-17T22:36:44.606Z",
+      "updatedAt": "2026-12-18T07:40:33.051Z",
       "version": "c10d468538f5a9b1",
       "dateSource": "asset-update"
     },
     "dijkman-muziek.lod2": {
-      "updatedAt": "2026-12-17T22:36:47.934Z",
+      "updatedAt": "2026-12-18T07:40:33.051Z",
       "version": "5cbb46a224fe1423",
       "dateSource": "asset-update"
     },
@@ -2732,12 +2732,12 @@
       "dateSource": "asset-update"
     },
     "dominicuskerk.lod1": {
-      "updatedAt": "2026-12-17T22:36:44.542Z",
+      "updatedAt": "2026-12-18T07:40:33.051Z",
       "version": "9418ff51bfed73c8",
       "dateSource": "asset-update"
     },
     "dominicuskerk.lod2": {
-      "updatedAt": "2026-12-17T22:36:47.762Z",
+      "updatedAt": "2026-12-18T07:40:33.051Z",
       "version": "b246e68019566207",
       "dateSource": "asset-update"
     },
@@ -8627,7 +8627,7 @@
       "dateSource": "asset-update"
     },
     "nieuwe-waalse-kerk.lod1": {
-      "updatedAt": "2026-12-17T23:08:49.602Z",
+      "updatedAt": "2026-12-18T07:40:33.055Z",
       "version": "b4e4f807e547ea03",
       "dateSource": "asset-update"
     },
@@ -9402,8 +9402,8 @@
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-133-149": {
-      "updatedAt": "2026-12-18T01:19:47.554Z",
-      "version": "c0ca16f2510689c9",
+      "updatedAt": "2026-12-18T08:11:12.383Z",
+      "version": "141d66a82eec1649",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-133-149.lod1": {
@@ -9447,8 +9447,8 @@
       "dateSource": "asset-update"
     },
     "oudezijds-voorburgwal-92-160": {
-      "updatedAt": "2026-12-18T01:19:46.790Z",
-      "version": "f5c0e6d86f5720ca",
+      "updatedAt": "2026-12-18T08:11:12.139Z",
+      "version": "8b8443a859b09c85",
       "dateSource": "asset-update"
     },
     "oudezijds-voorburgwal-92-160.lod1": {
@@ -13869,6 +13869,11 @@
     "spinoza-lyceum.lod1": {
       "updatedAt": "2026-12-17T15:01:44.279Z",
       "version": "7ce8e83f4f5a19be",
+      "dateSource": "asset-update"
+    },
+    "astoria.lod2": {
+      "updatedAt": "2026-12-13T22:10:04.554Z",
+      "version": "0e2243c74d9d4d2c",
       "dateSource": "asset-update"
     },
     "mezrab-veemkade": {

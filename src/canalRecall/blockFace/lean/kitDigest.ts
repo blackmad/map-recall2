@@ -226,6 +226,7 @@ export function kitDigestText(d: KitDigest, minUsed = 1): string {
  * names the intent.ts field it explains.
  */
 export const KIT_GLOSSARY = [
+  'SHOPS (2026-12-18): an ordinary shop ground storey is a retailSlot (paint, residentialDoor, shopShare, bays, storeys, head round|segmental for arched shop openings, a rigid canopy): the live layer draws the tenant. Never write a business name, sign text or fabric awning: the compile refuses the face (baked-tenant). A shopfront only for a designer brand logo flagship or a measured display, with no name.',
   'WHAT THE CROWN AND BALCONY NUMBERS MEAN:',
   'crownRise: crown top over the eaves in UPPER-STOREY heights (0.5 = half a storey, about 1.6 m; 1.0 = one storey). Read it off the photo: the gable top over the cornice line divided by the top storey height.',
   'crownAt {from, to}: the share of the front width the gable covers, from the viewer\'s left; beside it the front ends at the eaves and its cornice runs there.',

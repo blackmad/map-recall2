@@ -38,16 +38,8 @@
        "bays": 1
       },
       "ground": {
-       "shopfront": {
-        "colour": "#26302e",
-        "fascia": true,
-        "entrance": "none",
-        "glazing": "single",
-        "stallriser": "none",
-        "awning": {
-         "style": "fabric-straight",
-         "colour": "#2a2f30"
-        },
+       "retailSlot": {
+        "paint": "#26302e",
         "evidence": "dark awning over the fruit display"
        }
       }
@@ -61,22 +53,8 @@
      }
     ],
     "ground": {
-     "shopfront": {
-      "colour": "#26302e",
-      "fascia": true,
-      "name": "Sener Groente Fruit",
-      "sign": {
-       "text": "GROENTE FRUIT SENER DELICATESSEN",
-       "textColour": "#e8e8e0",
-       "mount": "fascia"
-      },
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "none",
-      "awning": {
-       "style": "fabric-straight",
-       "colour": "#2a2f30"
-      },
+     "retailSlot": {
+      "paint": "#26302e",
       "evidence": "strip.jpg 2024-11-29 pand 1: dark fascia lettered GROENTE FRUIT SENER DELICATESSEN, dark awning over a fruit display; OSM node 2809443947 shop=greengrocer"
      }
     },
@@ -130,13 +108,8 @@
        "bays": 1
       },
       "ground": {
-       "shopfront": {
-        "colour": "#a8402e",
-        "fascia": true,
-        "fasciaColour": "#a8402e",
-        "entrance": "none",
-        "glazing": "single",
-        "stallriser": "medium",
+       "retailSlot": {
+        "paint": "#a8402e",
         "evidence": "red pui, left window"
        }
       }
@@ -148,14 +121,8 @@
        "bays": 2
       },
       "ground": {
-       "shopfront": {
-        "colour": "#a8402e",
-        "fascia": true,
-        "fasciaColour": "#a8402e",
-        "entrance": "none",
-        "glazing": "split",
-        "displayWindows": 3,
-        "stallriser": "medium",
+       "retailSlot": {
+        "paint": "#a8402e",
         "evidence": "red pui, three-light window"
        }
       }
@@ -174,32 +141,16 @@
        "bays": 2
       },
       "ground": {
-       "shopfront": {
-        "colour": "#a8402e",
-        "fascia": true,
-        "fasciaColour": "#a8402e",
-        "entrance": "none",
-        "glazing": "split",
-        "displayWindows": 3,
-        "stallriser": "medium",
+       "retailSlot": {
+        "paint": "#a8402e",
         "evidence": "red pui, three-light window"
        }
       }
      }
     ],
     "ground": {
-     "shopfront": {
-      "colour": "#a8402e",
-      "fascia": true,
-      "name": "Chez Rome",
-      "sign": {
-       "text": "CHEZ ROME",
-       "textColour": "#f0ece0",
-       "mount": "fascia"
-      },
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "#a8402e",
       "evidence": "strip.jpg 2024-11-29 pand 2: one red-painted pui over the whole 13 m front, white script CHEZ ROME (read on the zoom crop) over the recessed centre door; OSM node 2809444844 is Mano Bakery shop=bakery"
      }
     }
@@ -348,12 +299,8 @@
      "windowSurround": "keystone"
     },
     "ground": {
-     "shopfront": {
-      "colour": "white",
-      "fascia": true,
-      "entrance": "left",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "evidence": "strip.jpg 2024-11-29 pand 5: white fascia with a red logo, shutters down"
      }
     }
@@ -408,18 +355,8 @@
      "windowShare": 0.59
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": true,
-      "name": "De Kinker",
-      "sign": {
-       "text": "DE KINKER",
-       "textColour": "#f0ece0",
-       "mount": "fascia"
-      },
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "black",
       "residentialDoor": {
        "side": "right",
        "colour": "black"
@@ -479,18 +416,8 @@
      "windowShare": 0.61
     },
     "ground": {
-     "shopfront": {
-      "colour": "#1e2a33",
-      "fascia": true,
-      "name": "Hulp GSM",
-      "sign": {
-       "text": "HULP GSM",
-       "textColour": "#ffffff",
-       "mount": "fascia"
-      },
-      "entrance": "left",
-      "glazing": "single",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "#1e2a33",
       "evidence": "strip.jpg 2024-11-29 pand 7: dark fascia lettered HULP GSM (phone repair)"
      }
     }
@@ -528,12 +455,8 @@
      "windowSurround": "keystone"
     },
     "ground": {
-     "shopfront": {
-      "colour": "#b0611f",
-      "fascia": true,
-      "entrance": "left",
-      "glazing": "split",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "#b0611f",
       "evidence": "strip.jpg 2024-11-29 pand 8: orange-brown timber shopfront, gold lettering illegible"
      }
     },
@@ -596,18 +519,8 @@
      "windowShare": 0.64
     },
     "ground": {
-     "shopfront": {
-      "colour": "black",
-      "fascia": true,
-      "name": "Bakery Cafe Mensink",
-      "sign": {
-       "text": "BAKERY CAFE MENSINK",
-       "textColour": "#ffffff",
-       "mount": "fascia"
-      },
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "black",
       "evidence": "strip.jpg 2024-11-29 pand 9: black fascia lettered BAKERY CAFE MENSINK; OSM node 11411936971 shop=bakery"
      }
     }

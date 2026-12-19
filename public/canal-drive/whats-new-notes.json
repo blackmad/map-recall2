@@ -3,6 +3,11 @@
   "notes": [
     {
       "date": "2026-12-18",
+      "title": "Shop interiors load further ahead",
+      "text": "Shop interiors used to appear only when you were almost at the window. They are now requested ahead of you in the direction you ride, about 25 to 30 metres earlier, so they should be in place before you get close."
+    },
+    {
+      "date": "2026-12-18",
       "title": "Real arches under the Haarlemmer Houttuinen railway, and a steel deck over the Westerdokskade",
       "text": "The brick railway viaduct along the Haarlemmer Houttuinen now has proper round arches with the shop fronts showing dark through them, instead of a thin arch line over a blank brick wall, and the gaps in the brickwork over its piers and between the tracks' piers are closed. Where the tracks cross the Westerdok and the Westerdokskade, the deck is now steel girders on columns as it is there in real life, instead of pieces of brick arch hanging over the cycle path and a wall beside it.",
       "where": [
@@ -138,28 +143,202 @@
     },
     {
       "date": "2026-12-18",
-      "title": "No more green boxes by front doors",
-      "text": "The flat green blocks with pink tops that stood beside some front doors (meant as little facade gardens) are gone unless a house's description says it has one; they read as placeholder bins next to the buildings.",
-      "images": []
-    },
-    {
-      "date": "2026-12-18",
-      "title": "Search finds places by their full names",
-      "text": "Cmd-K now also finds a landmark by its other names: the alternative and official names in OpenStreetMap, its Wikipedia name and its building's name. The LJG synagogue on the Zuidelijke Wandelweg turns up for \"Liberaal Joodse Gemeente\", \"LJG Synagogue\" and \"reform synagogue\", not only \"LJG\".",
-      "images": []
-    },
-    {
-      "date": "2026-12-18",
-      "title": "Take the helm in first person on the canals",
-      "text": "In boat mode's first-person view you now sit at the helm of a small rental sloop: the cream gunwales run ahead to the bow tip, and a white console with a black wheel stands in front of you. The wheel turns as you steer. Add ?boatHud=0 to the address to hide it.",
+      "title": "Fewer mystery furniture shops",
+      "text": "Shops whose trade the map did not know all drew the same furniture showroom, 940 of them. Every one of them now shows its real trade, from business listings matched by house number or distance, and for the last 51 read from the shop's name: 111 clothing boutiques, 116 hair and beauty salons, 58 restaurants, 51 offices, 31 hardware stores, tailors, florists, cafés, copy shops and more. A shop the map still knows nothing about shows a plain neighbourhood shop with mixed goods instead of a sofa. Turkish bakeries now stack simit, the sesame bread rings, in their windows, and the sports shop window is full of kit: a rail of club shirts, two mannequins in running gear and a bench of trainers.",
       "images": [
         {
-          "src": "whats-new/2026-12-18-boat-helm-desktop.jpg",
-          "alt": "First-person boat view by the Sint Antoniessluis, before and after: the after frame shows the boat's bow, gunwales and steering wheel in the lower half"
+          "src": "whats-new/2026-12-18-generic-shops-before.jpg",
+          "alt": "Before: the unknown shop as a furniture showroom, a Turkish bakery with plain loaves, a sparse sports shop",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.06,
+              0.3,
+              0.88,
+              0.45
+            ]
+          }
         },
         {
-          "src": "whats-new/2026-12-18-boat-helm-iphone.jpg",
-          "alt": "The same on a phone: the bow and the console under the touch controls"
+          "src": "whats-new/2026-12-18-generic-shops-after.jpg",
+          "alt": "After: a plain mixed-goods shop, simit in the Turkish bakery window, a sports shop with shirts and mannequins",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Shop fronts in custom buildings no longer black",
+      "text": "On the normal ride, shops inside hand-built buildings (Haarlemmerdijk 93-113 and about 120 others) showed an empty black opening, while the test mode drew them. The city's pre-built building cells had been compiled without the shop-bay table. They are rebuilt with it now, and a check stops the cells going stale again.",
+      "where": [
+        4.8862,
+        52.3831
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "No more fake glare bars on shop windows",
+      "text": "Shop glass carried pale diagonal bars meant as reflections. With no see-through glass in the game they read as stickers, and on P.C. Hooftstraat they made the rooms behind look painted. They are gone from every shop window, so you look straight into the room. ?softGlare=0 brings them back.",
+      "where": [
+        4.8793,
+        52.3597
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-shop-glare2-before.jpg",
+          "alt": "Emporio Armani with pale diagonal bars across both windows",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.7,
+              0.35,
+              0.15,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-shop-glare2-after.jpg",
+          "alt": "Emporio Armani with clear windows onto the room",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Gall & Gall's posters say something",
+      "text": "The red posters in Gall & Gall's windows were blank squares that looked like targets. They now read ACTIE and 2e HALVE PRIJS. Bars also keep their back bar in the first window only; the other windows get tables. ?vinylWords=0 and ?barSeating=0 turn these off.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-gall-posters-before.jpg",
+          "alt": "Gall & Gall with blank red squares in the windows",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.465,
+              0.43,
+              0.04,
+              0.04
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-gall-posters-after.jpg",
+          "alt": "Gall & Gall with ACTIE posters in the windows",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Old shop names are gone from the buildings",
+      "text": "57 shopfronts had a tenant's name, sign and awning built into the house model, like Makelaar Bert on Jan Pieter Heijestraat 108. Those are stripped and the openings are now live shop slots, so the shop that is there today draws in them, with its own sign.",
+      "where": [
+        4.8586,
+        52.3637
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-baked-names2-before.jpg",
+          "alt": "Heijestraat 108 with an old business built into the facade",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.2,
+              1.0,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-baked-names2-after.jpg",
+          "alt": "Heijestraat 108 with the live Makelaar Bert front",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Mister B and ROB are boutiques",
+      "text": "Mister B and ROB sell leather and fetish clothing and used to get the pink sex-shop front. They now get a clothing boutique with their name on the fascia.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-mister-b.jpg",
+          "alt": "Mister B with a white fascia and clothes rails",
+          "caption": "Mister B",
+          "guard": {
+            "kind": "single",
+            "reason": "the before frame missed the shop"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-rob.jpg",
+          "alt": "ROB on Warmoesstraat with clothes rails behind the glass",
+          "caption": "ROB, Warmoesstraat",
+          "guard": {
+            "kind": "single",
+            "reason": "the before frame missed the shop"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Designer windows open onto rooms",
+      "text": "About 145 kept designer shopfronts, like those on P.C. Hooftstraat, showed a painted display behind flat glass. Their glass now opens onto a furnished 3D room. Evertsen 94-142 and two Oudezijds bars (The Bulldog, Red Light Records) now get live shops too. ?bespokeRooms=0 turns the rooms off.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-bespoke-rooms-before.jpg",
+          "alt": "A designer shopfront with a flat painted display",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.45,
+              0.3,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-bespoke-rooms-after.jpg",
+          "alt": "The same front with a furnished room behind the glass",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Shops are back in their open bays",
+      "text": "Shop bays in custom buildings drew black because the game shipped an old build that never loaded the shop list. They draw their shops again, and empty shop units now show an empty shop instead of a dark hole.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-18-shop-bays-filled-before.jpg",
+          "alt": "Black empty shop bays",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.25,
+              1.0,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-18-shop-bays-filled-after.jpg",
+          "alt": "The same bays with their shops",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-18-shop-bays-vacant.jpg",
+          "alt": "An empty shop unit with bare walls",
+          "caption": "Vacant unit",
+          "guard": {
+            "kind": "single",
+            "reason": "vacant units drew black before; the before is the pair above"
+          }
         }
       ]
     },
@@ -190,28 +369,30 @@
     },
     {
       "date": "2026-12-18",
-      "title": "Fewer mystery furniture shops",
-      "text": "Shops whose trade the map did not know all drew the same furniture showroom, 940 of them. Every one of them now shows its real trade, from business listings matched by house number or distance, and for the last 51 read from the shop's name: 111 clothing boutiques, 116 hair and beauty salons, 58 restaurants, 51 offices, 31 hardware stores, tailors, florists, cafés, copy shops and more. A shop the map still knows nothing about shows a plain neighbourhood shop with mixed goods instead of a sofa. Turkish bakeries now stack simit, the sesame bread rings, in their windows, and the sports shop window is full of kit: a rail of club shirts, two mannequins in running gear and a bench of trainers.",
+      "title": "Take the helm in first person on the canals",
+      "text": "In boat mode's first-person view you now sit at the helm of a small rental sloop: the cream gunwales run ahead to the bow tip, and a white console with a black wheel stands in front of you. The wheel turns as you steer. Add ?boatHud=0 to the address to hide it.",
       "images": [
         {
-          "src": "whats-new/2026-12-18-generic-shops-before.jpg",
-          "alt": "Before: the unknown shop as a furniture showroom, a Turkish bakery with plain loaves, a sparse sports shop",
-          "caption": "Before",
-          "guard": {
-            "target": [
-              0.06,
-              0.3,
-              0.88,
-              0.45
-            ]
-          }
+          "src": "whats-new/2026-12-18-boat-helm-desktop.jpg",
+          "alt": "First-person boat view by the Sint Antoniessluis, before and after: the after frame shows the boat's bow, gunwales and steering wheel in the lower half"
         },
         {
-          "src": "whats-new/2026-12-18-generic-shops-after.jpg",
-          "alt": "After: a plain mixed-goods shop, simit in the Turkish bakery window, a sports shop with shirts and mannequins",
-          "caption": "After"
+          "src": "whats-new/2026-12-18-boat-helm-iphone.jpg",
+          "alt": "The same on a phone: the bow and the console under the touch controls"
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "title": "No more green boxes by front doors",
+      "text": "The flat green blocks with pink tops that stood beside some front doors (meant as little facade gardens) are gone unless a house's description says it has one; they read as placeholder bins next to the buildings.",
+      "images": []
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Search finds places by their full names",
+      "text": "Cmd-K now also finds a landmark by its other names: the alternative and official names in OpenStreetMap, its Wikipedia name and its building's name. The LJG synagogue on the Zuidelijke Wandelweg turns up for \"Liberaal Joodse Gemeente\", \"LJG Synagogue\" and \"reform synagogue\", not only \"LJG\".",
+      "images": []
     },
     {
       "date": "2026-12-18",

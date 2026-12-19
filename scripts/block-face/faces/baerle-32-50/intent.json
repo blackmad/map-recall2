@@ -134,27 +134,12 @@
        "colour": "#e8e4da",
        "fascia": true,
        "fasciaColour": "#e8e4da",
-       "name": "Ace & Dik",
        "display": "#d8b070",
-       "sign": {
-        "text": "ACE & DIK",
-        "textColour": "#f0ece4",
-        "span": 0.8,
-        "mount": "awning"
-       },
        "entrance": "right",
        "glazing": "split",
        "displayWindows": 4,
        "stallriser": "low",
        "stallriserColour": "#e8e4da",
-       "awning": {
-        "style": "fabric-straight",
-        "colour": "#6e665e",
-        "extent": {
-         "from": 0.8,
-         "to": 0.97
-        }
-       },
        "evidence": "strip 2024-12-11 x 0-926: white pilasters and a white beam over several shop windows; at the right end a grey-brown awning lettered \"Ace & Dik\" in white; the left two thirds hidden by a parked van"
       }
      }
@@ -261,13 +246,7 @@
        "colour": "#1c1c1a",
        "fascia": true,
        "fasciaColour": "#1c1c1a",
-       "name": "Miele",
        "display": "#e8b8a0",
-       "sign": {
-        "text": "MIELE",
-        "textColour": "#c8202a",
-        "span": 0.3
-       },
        "entrance": "right",
        "glazing": "split",
        "displayWindows": 2,
@@ -535,14 +514,7 @@
       "shopfront": {
        "colour": "#d8d0bc",
        "fascia": false,
-       "name": "Joe & The Juice",
        "display": "#d8a860",
-       "sign": {
-        "text": "JOE & THE JUICE",
-        "textColour": "#2a2a28",
-        "span": 0.5,
-        "mount": "wall"
-       },
        "entrance": "right",
        "glazing": "single",
        "stallriser": "low",

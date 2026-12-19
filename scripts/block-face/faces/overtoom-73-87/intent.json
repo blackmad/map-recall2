@@ -420,8 +420,7 @@
       "shopfront": {
        "colour": "#201e1c",
        "fascia": true,
-       "fasciaColour": "#201e1c",
-       "sign": {"text": "EFFENDY", "textColour": "#e6e0d2"}
+       "fasciaColour": "#201e1c"
       }
      },
      {

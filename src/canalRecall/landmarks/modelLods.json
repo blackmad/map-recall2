@@ -9558,14 +9558,14 @@
   }
  },
  "oudezijds-voorburgwal-92-160": {
-  "sourceHash": "f5c0e6d86f5720ca",
+  "sourceHash": "8b8443a859b09c85",
   "buildVersion": 2,
-  "bytes": 47072,
+  "bytes": 47060,
   "triangles": 2152,
   "lod2": {
-   "sourceHash": "f5c0e6d86f5720ca",
+   "sourceHash": "8b8443a859b09c85",
    "buildVersion": 6,
-   "bytes": 17596,
+   "bytes": 17572,
    "triangles": 595,
    "cap": 600
   }
@@ -10407,14 +10407,14 @@
   }
  },
  "oudezijds-achterburgwal-133-149": {
-  "sourceHash": "c0ca16f2510689c9",
+  "sourceHash": "141d66a82eec1649",
   "buildVersion": 2,
-  "bytes": 87064,
-  "triangles": 4453,
+  "bytes": 87032,
+  "triangles": 4447,
   "lod2": {
-   "sourceHash": "c0ca16f2510689c9",
+   "sourceHash": "141d66a82eec1649",
    "buildVersion": 6,
-   "bytes": 14908,
+   "bytes": 14852,
    "triangles": 400,
    "cap": 400
   }

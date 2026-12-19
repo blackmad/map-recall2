@@ -95,7 +95,8 @@ export interface BespokeDecision {
  * on its pand (empty when none is on record).
  */
 export function decideBespoke(sf: Partial<ShopfrontIntent>, groundFront: boolean, live: readonly string[], logo: (text: string) => unknown = signLogoFor): BespokeAction {
-  const slotable = !sf.head && !groundFront && !sf.bespoke;
+  // An arched head is no bar since 2026-12-18: the slot keeps it (retailSlot.ts `retailFanlight`); a rigid canopy or a two-storey shop with one is.
+  const slotable = !(sf.head && (sf.awning?.style === 'rigid' || sf.storeys === 2)) && !groundFront && !sf.bespoke;
   const temporary = sf.evidence ? TEMPORARY_FRONT.exec(sf.evidence)?.[0] : undefined;
   if (temporary && slotable) {
     return live.length ? {kind: 'retail-slot', why: `temporary front on the photo (${temporary}); live ${live.join(' / ')}`}
@@ -107,7 +108,7 @@ export function decideBespoke(sf: Partial<ShopfrontIntent>, groundFront: boolean
     if (slotable) return {kind: 'retail-slot', why: `logo ${text} is not the live tenant (${live.join(' / ')})`};
     return {kind: 'keep', why: `logo ${text} is not the live tenant (${live.join(' / ')}), but a slot cannot express the front`};
   }
-  return {kind: 'keep', why: !slotable ? 'a slot cannot express the front (arched head, historic ground front or bespoke display)' : text && logo(text) ? (live.length ? `logo ${text} is the live tenant` : `logo ${text}, no named live record`) : 'measured display, no stale logo'};
+  return {kind: 'keep', why: !slotable ? 'a slot cannot express the front (historic ground front, bespoke display, or an arched head under a canopy or over two storeys)' : text && logo(text) ? (live.length ? `logo ${text} is the live tenant` : `logo ${text}, no named live record`) : 'measured display, no stale logo'};
 }
 
 export interface BespokeResult { intent: any; decisions: BespokeDecision[]; edits: ShopfrontEdit[] }

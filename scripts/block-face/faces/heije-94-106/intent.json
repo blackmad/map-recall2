@@ -45,14 +45,9 @@
       "dormerBody": "stone",
       "roofFront": "mansard",
       "partyClip": true,
-      "shopfront": {
-       "colour": "#dcdad2",
-       "fascia": true,
-       "fasciaColour": "#dcdad2",
-       "head": "round",
-       "displayWindows": 6,
-       "awning": {"style": "fabric-straight", "colour": "#204088"},
-       "sign": {"text": "MAKELAAR BERT", "textColour": "#204088"}
+      "retailSlot": {
+       "paint": "#dcdad2",
+       "head": "round"
       }
      }
     ],

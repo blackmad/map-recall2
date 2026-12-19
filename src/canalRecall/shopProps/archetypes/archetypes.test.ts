@@ -172,3 +172,13 @@ test('bespoke and enriched interiors meet richness counts and have zero coplanar
     assert.deepEqual(coplanarPairs(interiorTris(a, 1.6, Z0, Z1, null, v)), [], `${a} v${v}: catalog coplanar overlap`);
   }
 });
+
+test('leather (owner 2026-12-18): Mister B and ROB get the leather room; other shops starting "rob" do not', async () => {
+  assert.equal(archetypeFor('boutique', 'mister-b'), 'leather');
+  assert.equal(archetypeFor('boutique', 'rob'), 'leather');
+  assert.equal(archetypeFor('boutique', 'rob-amsterdam'), 'leather');
+  assert.notEqual(archetypeFor('boutique', 'rob-peetoom'), 'leather');
+  const {interiorTris} = await import('./toTris.ts');
+  const n = interiorTris('leather', 2.5, Z0, Z1, {id: 'mister-b', name: 'Mister B'}, 0).length;
+  assert.ok(n > 200 && n <= BUDGET, `${n} triangles`);
+});

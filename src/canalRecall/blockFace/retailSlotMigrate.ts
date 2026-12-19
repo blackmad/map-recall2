@@ -4,13 +4,14 @@
  * then cuts an open retail bay (buildingRecipe/retailSlot.ts) that the live shop layer fills, instead of baking a pui,
  * fascia and stick-font sign that go stale when the tenant changes.
  *
- * Kept on the slot (the architecture): `residentialDoor`, `shopShare`, `bays`, `storeys`, a rigid canopy (`awning`
- * style rigid, with its glass blocks and wall courses), and the pui paint (`shopfront.colour` -> `paint`). What the
+ * Kept on the slot (the architecture): `residentialDoor`, `shopShare`, `bays`, `storeys`, an arched `head` (since
+ * 2026-12-18: the slot keeps the arch as a fanlight over the open bay, retailSlot.ts `retailFanlight`), a rigid canopy
+ * (`awning` style rigid, with its glass blocks and wall courses), and the pui paint (`shopfront.colour` -> `paint`). What the
  * tenant owns (sign text and colours, fascia and riser colours, a fabric awning's colour, the name) leaves the intent and
  * is kept as a hint with its strip date (`FaceHint`), so nothing read off a photo is lost.
  *
  * Left baked and proposed as `bespoke` (the landmark safeguard, David 2026-12-17: "be careful not to ruin landmark
- * models by shoving a generic cafe in the bottom"): a front with an arched shop `head`, a measured luxury `display`, a
+ * models by shoving a generic cafe in the bottom"): a measured luxury `display`, a
  * sign whose brand logo is drawn (data/retail-ground/hooft-logos), a front marked `shopfront.bespoke`, and any house with
  * a historic `groundFront`. The migration never sets `bespoke` itself; it lists them.
  *
@@ -39,7 +40,6 @@ export interface MigrateResult {
 export function bespokeReasons(sf: Partial<ShopfrontIntent>, groundFront: boolean, logo: (text: string) => unknown = signLogoFor): string[] {
   const why: string[] = [];
   if (sf.bespoke) why.push('shopfront.bespoke');
-  if (sf.head) why.push(`arched head (${sf.head})`);
   if (sf.display) why.push('measured luxury display');
   if (sf.sign && typeof sf.sign === 'object' && sf.sign.text && logo(sf.sign.text)) why.push(`brand logo (${sf.sign.text})`);
   if (groundFront) why.push('historic groundFront');
@@ -51,7 +51,7 @@ export function slotOfShopfront(sf: Partial<ShopfrontIntent>): RetailSlotIntent 
   const aw = sf.awning?.style === 'rigid' ? sf.awning : undefined;
   return {...(sf.colour ? {paint: sf.colour} : {}), ...(aw ? {awning: aw} : {}), ...(sf.residentialDoor ? {residentialDoor: sf.residentialDoor} : {}),
     ...(sf.shopShare !== undefined ? {shopShare: sf.shopShare} : {}), ...(sf.bays ? {bays: sf.bays} : {}), ...(sf.storeys ? {storeys: sf.storeys as 1 | 2} : {}),
-    ...(sf.evidence ? {evidence: sf.evidence} : {})};
+    ...(sf.head ? {head: sf.head} : {}), ...(sf.evidence ? {evidence: sf.evidence} : {})};
 }
 
 /** What the tenant owned, as a hint. */

@@ -37,14 +37,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#e0c020",
-      "fascia": true,
-      "name": "Sleutelkluis",
-      "entrance": "right",
-      "glazing": "split",
-      "displayWindows": 2,
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "#e0c020",
       "evidence": "strip.jpg 2024-11-29 pand 1: yellow-painted shopfront and fascia, yellow lettering (...SLEUTEL... partly legible); OSM node 494157363 craft=key_cutter"
      }
     }
@@ -89,13 +83,8 @@
     "type": "kinker-1893-plain-step-gable",
     "crown": "step-3",
     "ground": {
-     "shopfront": {
-      "colour": "#1f4f8f",
-      "fascia": true,
-      "name": "Mount Everest",
-      "entrance": "centre",
-      "glazing": "split",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#1f4f8f",
       "residentialDoor": {
        "side": "left",
        "colour": "#2a2a2a"
@@ -164,18 +153,8 @@
        "windowSurround": "keystone"
       },
       "ground": {
-       "shopfront": {
-        "colour": "#202020",
-        "fascia": true,
-        "name": "Vitaminstore",
-        "sign": {
-         "text": "VITAMINSTORE",
-         "textColour": "#ffffff",
-         "mount": "fascia"
-        },
-        "entrance": "left",
-        "glazing": "single",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#202020",
         "evidence": "strip.jpg 2024-11-29 pand 3 left (69): black fascia lettered vitaminstore; OSM node 11395814497"
        }
       }
@@ -184,12 +163,8 @@
       "crown": "pediment-dormer",
       "share": 0.35,
       "ground": {
-       "shopfront": {
-        "colour": "#2f8f8a",
-        "fascia": true,
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f8f8a",
         "evidence": "strip.jpg 2024-11-29 pand 3 centre (71): teal fascia with white lettering (illegible)"
        }
       }
@@ -198,14 +173,8 @@
       "crown": "pediment-dormer",
       "share": 0.35,
       "ground": {
-       "shopfront": {
-        "colour": "#3a2a20",
-        "fascia": true,
-        "fasciaColour": "#e8e2cc",
-        "name": "Seoul Food",
-        "entrance": "centre",
-        "glazing": "split",
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#3a2a20",
         "evidence": "strip.jpg 2024-11-29 pand 3 right (73): cream board ...FOOD; OSM node 2809777617 amenity=restaurant"
        }
       }
@@ -294,15 +263,9 @@
      }
     },
     "ground": {
-     "shopfront": {
+     "retailSlot": {
+      "paint": "#c8c8c0",
       "storeys": 2,
-      "colour": "#c8c8c0",
-      "fascia": true,
-      "fasciaColour": "#c0281e",
-      "name": "Larry's",
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "low",
       "evidence": "strip.jpg 2024-11-29 pand 4: red board over a white pui with a mezzanine"
      }
     }
@@ -387,18 +350,13 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "storeys": 2,
-      "colour": "white",
-      "fascia": false,
-      "name": "Ja &Ro",
-      "entrance": "left",
-      "glazing": "single",
-      "stallriser": "medium",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "#2a2a2a"
       },
+      "storeys": 2,
       "evidence": "strip.jpg 2024-11-29 pand 5: white pui with a mezzanine light, no legible sign"
      }
     }
@@ -482,15 +440,9 @@
      }
     },
     "ground": {
-     "shopfront": {
+     "retailSlot": {
+      "paint": "#e0601e",
       "storeys": 2,
-      "colour": "#e0601e",
-      "fascia": true,
-      "fasciaColour": "#f0eee6",
-      "name": "Massage Salon Oranje",
-      "entrance": "left",
-      "glazing": "single",
-      "stallriser": "medium",
       "evidence": "strip.jpg 2024-11-29 pand 6: orange-painted shopfront under a white board, white mezzanine with arched lights"
      }
     }
@@ -575,19 +527,13 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "storeys": 2,
-      "colour": "white",
-      "fascia": true,
-      "fasciaColour": "#e8b818",
-      "name": "Wesile",
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "white",
       "residentialDoor": {
        "side": "right",
        "colour": "white"
       },
+      "storeys": 2,
       "evidence": "strip.jpg 2024-11-29 pand 7: yellow board over a white pui; three pointed (Gothic) lights in the white mezzanine over the house door"
      }
     }
@@ -674,20 +620,9 @@
      }
     },
     "ground": {
-     "shopfront": {
+     "retailSlot": {
+      "paint": "white",
       "storeys": 2,
-      "colour": "white",
-      "fascia": true,
-      "fasciaColour": "#f0eee6",
-      "name": "Vegan Sushi Bar",
-      "sign": {
-       "text": "VEGAN SUSHI BAR",
-       "textColour": "#2a9a3a",
-       "mount": "fascia"
-      },
-      "entrance": "left",
-      "glazing": "single",
-      "stallriser": "medium",
       "evidence": "strip.jpg 2024-11-29 pand 8: green VEGAN SUSHI BAR letters on a white board"
      }
     }
@@ -771,18 +706,9 @@
      }
     },
     "ground": {
-     "shopfront": {
+     "retailSlot": {
+      "paint": "#3a2a20",
       "storeys": 2,
-      "colour": "#3a2a20",
-      "fascia": false,
-      "name": "Couscous Bar",
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "low",
-      "awning": {
-       "style": "fabric-straight",
-       "colour": "#6a3a22"
-      },
       "evidence": "strip.jpg 2024-11-29 pand 9: brown awning over a dark front"
      }
     }
@@ -873,18 +799,9 @@
      }
     },
     "ground": {
-     "shopfront": {
+     "retailSlot": {
+      "paint": "#2a2a2a",
       "storeys": 2,
-      "colour": "#2a2a2a",
-      "fascia": false,
-      "name": "Bar Billie",
-      "entrance": "centre",
-      "glazing": "single",
-      "stallriser": "low",
-      "awning": {
-       "style": "fabric-straight",
-       "colour": "#c0281e"
-      },
       "evidence": "strip.jpg 2024-11-29 pand 10: red awning over a dark front (corner Bilderdijkkade)"
      }
     }

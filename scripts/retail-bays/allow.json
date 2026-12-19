@@ -1050,6 +1050,12 @@
       "kind": "shop-row",
       "why": "Bespoke slots (2D sweep 2026-12-18): PC Hooftstraat shop row; 2 stale brand logos (Loewe, Balenciaga) handed to the live layer; Bvlgari at 73 (live BULGARI) keeps its bespoke logo: same brand as live tenant (alias); Celine at 71 stays drawn (as a slot the GLB audit reads a sliver past No. 79's wall) and the hoarding at 77 stays (no named live tenant); the other luxury fronts keep their baked fronts as they were.",
       "approved": "2026-12-17"
+    },
+    "chunk-face-evertsen-94-142": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
+      "approved": "2026-12-17"
     }
   }
 }

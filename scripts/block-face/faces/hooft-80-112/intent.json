@@ -353,14 +353,7 @@
       "shopfront": {
        "colour": "#1a1d19",
        "fascia": false,
-       "name": "Philipp Plein",
        "display": "#b8b4a8",
-       "sign": {
-        "text": "PHILIPP PLEIN",
-        "textColour": "#d8d8d2",
-        "mount": "wall",
-        "span": 0.9
-       },
        "entrance": "centre-recessed",
        "glazing": "single",
        "stallriser": "none",
@@ -1176,7 +1169,6 @@
        "colour": "#3a1510",
        "fascia": true,
        "fasciaColour": "#1a1a19",
-       "name": "Moncler",
        "display": "#c0402e",
        "entrance": "right",
        "glazing": "single",
@@ -1388,13 +1380,7 @@
        "colour": "#2a1f17",
        "fascia": true,
        "fasciaColour": "#3a2a1c",
-       "name": "Gassan",
        "display": "#c9a874",
-       "sign": {
-        "text": "GASSAN",
-        "textColour": "#d8b45a",
-        "span": 0.4
-       },
        "entrance": "right",
        "glazing": "single",
        "stallriser": "low",

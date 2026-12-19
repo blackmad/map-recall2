@@ -8,7 +8,7 @@ import { nearRoomsOn } from '../nearRooms.js';
 import { K } from './kit.js';
 import { bakfiets, bakeryVitrine, barberStation, bistroBooth, bookcase, cafeBench, cafeTable, cheeseRack, donerSpit, duckDisplay, fastFoodKiosks, feboAutomatiek, garmentRack, gondolaAisle, hardwareRack, hemaVitrine, pharmacyCross, pizzaOven, plantFull, planterBox, ritualsSanctuary, stylingStation, bikeHex, bikeRack, BLOOMS, bucketTier, counter, crate, omafiets, OMAFIETS_SIZE, plant, postcardSpinner, PRODUCE, rail, shelfUnit, washBasin, wokBar, type Produce } from './props.js';
 
-export type PropKind = 'stylingStation' | 'bike' | 'perpBike' | 'windowBike' | 'bakfiets' | 'crate' | 'bucketTier' | 'plant' | 'barberStation' | 'washBasin' | 'counter' | 'shelfUnit' | 'postcardSpinner' | 'duckDisplay' | 'cheeseRack' | 'donerSpit' | 'bakeryVitrine' | 'bookcase' | 'gondolaAisle' | 'gondolaAH' | 'gondolaJumbo' | 'gondolaRed' | 'cafeTable' | 'garmentRack' | 'hemaVitrine' | 'feboAutomatiek' | 'wokBar' | 'ritualsSanctuary' | 'pizzaOven' | 'fastFoodKiosks' | 'pharmacyCross' | 'hardwareRack' | 'bistroBooth' | 'prideFlag' | 'cafeBench' | 'planterBox';
+export type PropKind = 'stylingStation' | 'bike' | 'perpBike' | 'windowBike' | 'bakfiets' | 'crate' | 'bucketTier' | 'plant' | 'barberStation' | 'washBasin' | 'counter' | 'shelfUnit' | 'postcardSpinner' | 'duckDisplay' | 'cheeseRack' | 'donerSpit' | 'bakeryVitrine' | 'bookcase' | 'gondolaAisle' | 'gondolaAH' | 'gondolaJumbo' | 'gondolaRed' | 'cafeTable' | 'garmentRack' | 'hemaVitrine' | 'feboAutomatiek' | 'wokBar' | 'ritualsSanctuary' | 'pizzaOven' | 'fastFoodKiosks' | 'pharmacyCross' | 'hardwareRack' | 'bistroBooth' | 'prideFlag' | 'leatherFlag' | 'cafeBench' | 'planterBox';
 
 /** A pavement row: props chosen by weight, laid along each run at about `pitchM`, `y` out from the wall (alternating by
  *  `yAlt`), turned up to `yawJitter`; `tilt` tips them towards the street; `stand` draws under or behind the row. */
@@ -205,7 +205,8 @@ const SHOP_PROPS_UPGRADES: Readonly<Record<string, ShopPropsSpec>> = {
 };
 
 /** The template's props: round 1's under `?shopPass=1`, Storefronts 2.0 3D interiors under `?shop3dInteriors=1`, else SHOP_PROPS. */
-export const shopPropsFor = (template: string): ShopPropsSpec | undefined => {
+export const shopPropsFor = (template: string, word?: string): ShopPropsSpec | undefined => {
+  if (word && LEATHER_SHOP_NAMES.test(word.trim()) && queerFlagsOn()) return LEATHER_SHOP_PROPS;
   const base = (shopPassOn() ? SHOP_PROPS_PASS[template] : undefined)
     ?? SHOP_PROPS[template]
     // Lane shop-interiors-20261211: under the near-room tier (nearRooms.ts, default) the rooms chunk draws the room, so the
@@ -224,6 +225,16 @@ export const shopPropsFor = (template: string): ShopPropsSpec | undefined => {
  *  Amsterdam fronts. */
 export const QUEER_BAR_PROPS: ShopPropsSpec = { outside: [{ props: [{ prop: 'prideFlag', weight: 1 }], pitchM: 1, y: 0.1, z: 3.4, beside: true, max: 1 }] };
 
+/** Owner 2026-12-18 (Mister B, ROB: "leather pride flag and gay pride are important"): a leather and fetish-gear
+ *  shop flies the rainbow flag and the leather pride flag, one each side of the door. Off with `?queerFlags=0`. */
+export const LEATHER_SHOP_NAMES = /^(mister ?b|rob)( amsterdam)?$/i;
+export const LEATHER_SHOP_PROPS: ShopPropsSpec = {
+  outside: [
+    { props: [{ prop: 'prideFlag', weight: 1 }], pitchM: 1, y: 0.1, z: 3.4, beside: true, max: 1 },
+    { props: [{ prop: 'leatherFlag', weight: 1 }], pitchM: 1, y: 0.1, z: 3.4, beside: true, max: 1 },
+  ],
+};
+
 /** The rainbow flag: a pole 1.1 m out of the wall, tipped up 15 degrees, a six-stripe flag 0.9 m long and 0.6 m deep
  *  hanging from it, drawn both sides (a flag is seen from both pavements). 2 + 24 tris. */
 function prideFlag(): PropTri[] {
@@ -239,7 +250,7 @@ function prideFlag(): PropTri[] {
 }
 
 /** What a prop takes along the wall (m). */
-const WIDTH: Record<PropKind, number> = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4, duckDisplay: 1.8, cheeseRack: 1.8, donerSpit: 1.3, bakeryVitrine: 1.7, bookcase: 1.8, gondolaAisle: 1.8, gondolaAH: 1.9, gondolaJumbo: 1.9, gondolaRed: 1.8, cafeTable: 1.2, garmentRack: 1.6, hemaVitrine: 1.8, feboAutomatiek: 1.8, wokBar: 1.7, ritualsSanctuary: 1.8, pizzaOven: 1.7, fastFoodKiosks: 1.7, pharmacyCross: 1.7, hardwareRack: 1.8, bistroBooth: 1.7, prideFlag: 0.3, cafeBench: 1.15, planterBox: 0.42 };
+const WIDTH: Record<PropKind, number> = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4, duckDisplay: 1.8, cheeseRack: 1.8, donerSpit: 1.3, bakeryVitrine: 1.7, bookcase: 1.8, gondolaAisle: 1.8, gondolaAH: 1.9, gondolaJumbo: 1.9, gondolaRed: 1.8, cafeTable: 1.2, garmentRack: 1.6, hemaVitrine: 1.8, feboAutomatiek: 1.8, wokBar: 1.7, ritualsSanctuary: 1.8, pizzaOven: 1.7, fastFoodKiosks: 1.7, pharmacyCross: 1.7, hardwareRack: 1.8, bistroBooth: 1.7, prideFlag: 0.3, leatherFlag: 0.3, cafeBench: 1.15, planterBox: 0.42 };
 const PRODUCE_ORDER = Object.keys(PRODUCE) as Produce[];
 const HAIR = ['#1d1d1b', '#7a1f2b', '#2b2b2b', '#3a2a22'] as const, PALETTE = ['#d8452f', '#f2b92e', '#3f8f4a', '#ee7f2c', '#7cb342', '#c0392b'] as const;
 
@@ -304,6 +315,7 @@ function build(kind: PropKind, r: (k: string) => number, seed: string, i: number
     case 'bistroBooth': return bistroBooth(widthM ?? WIDTH.bistroBooth, `${seed}:bb${i}`);
     // Feedback 515fd246: a real facade flag (flags/flagCloth.ts), its ripple seeded per bar.
     // Its holder 1 m over the old pole's 3.4 m, between the first-floor windows, so the hanging cloth clears the fascia.
+    case 'leatherFlag': return facadeFlagTris('leather', r(K(`f${i}`, `${i}:flag`))).map(t => ({ ...t, p: t.p.map(q => [q[0], q[1], q[2] + 1.0]) as PropTri['p'] }));
     case 'prideFlag': return flagClothOn() ? facadeFlagTris('rainbow', r(K(`f${i}`, `${i}:flag`))).map(t => ({ ...t, p: t.p.map(q => [q[0], q[1], q[2] + 1.0]) as PropTri['p'] })) : prideFlag();
   }
 }

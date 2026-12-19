@@ -61,14 +61,8 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#6a6c64",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 3,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 1 unit 1: shops behind the arcade, lettering illegible"
        }
       }
@@ -105,16 +99,9 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#6a6c64",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 3,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 1 unit 2: red vodafone Ziggo letters on the canopy; OSM node 4876549924 shop=mobile_phone",
-        "name": "Vodafone Ziggo"
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 1 unit 2: red vodafone Ziggo letters on the canopy; OSM node 4876549924 shop=mobile_phone"
        }
       }
      },
@@ -150,14 +137,8 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#6a6c64",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 3,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 1 unit 3: shops behind the arcade (Hans Anders, De Meesterslijpers in OSM), lettering illegible"
        }
       }
@@ -194,14 +175,8 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#6a6c64",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 3,
-        "stallriser": "low",
+       "retailSlot": {
+        "paint": "#2f3433",
         "evidence": "strip.jpg 2024-12-11 pand 1 half unit 4: shop behind the arcade"
        }
       }
@@ -286,14 +261,8 @@
      }
     },
     "ground": {
-     "shopfront": {
-      "colour": "#2f3433",
-      "fascia": true,
-      "fasciaColour": "#6a6c64",
-      "entrance": "centre",
-      "glazing": "split",
-      "displayWindows": 3,
-      "stallriser": "low",
+     "retailSlot": {
+      "paint": "#2f3433",
       "evidence": "strip.jpg 2024-12-11 pand 2: shop behind the arcade, unlit"
      }
     }
@@ -364,21 +333,9 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#6a6c64",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 3,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 3 unit 1: red HEMA letters on the canopy; OSM node 501817310 shop=department_store",
-        "name": "HEMA",
-        "sign": {
-         "text": "HEMA",
-         "textColour": "#e8281e",
-         "mount": "fascia"
-        }
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 3 unit 1: red HEMA letters on the canopy; OSM node 501817310 shop=department_store"
        }
       }
      },
@@ -414,21 +371,9 @@
        }
       },
       "ground": {
-       "shopfront": {
-        "colour": "#2f3433",
-        "fascia": true,
-        "fasciaColour": "#6a6c64",
-        "entrance": "centre",
-        "glazing": "split",
-        "displayWindows": 3,
-        "stallriser": "low",
-        "evidence": "strip.jpg 2024-12-11 pand 3 unit 2: HEMA (second entrance)",
-        "name": "HEMA",
-        "sign": {
-         "text": "HEMA",
-         "textColour": "#e8281e",
-         "mount": "fascia"
-        }
+       "retailSlot": {
+        "paint": "#2f3433",
+        "evidence": "strip.jpg 2024-12-11 pand 3 unit 2: HEMA (second entrance)"
        }
       }
      }

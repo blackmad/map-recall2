@@ -21,6 +21,9 @@ import { shopRoomBase } from '../../../src/canalRecall/retailPages.ts';
 import { retailLogoLayer } from '../../../src/canalRecall/retailLogos.ts';
 import { kitDressOn } from '../../../src/canalRecall/kitRetail/kitDress.ts';
 import { dressKitChunk, kitDressTable, scanKitChunk } from '../../../src/canalRecall/kitRetail/kitDressThree.ts';
+import { bespokeRoomsOn, installBespokeRooms } from '../../../src/canalRecall/kitRetail/bespokeRooms.ts';
+import { dressBespokeRooms } from '../../../src/canalRecall/kitRetail/bespokeRoomsThree.ts';
+import { softenBakedGlare } from '../../../src/canalRecall/glassGlareThree.ts';
 import { depthFadeFlag, depthFadeOptOut } from '../../../src/canalRecall/look/depthFade.ts';
 import { countsAsLandmark } from '../../../src/canalRecall/buildingCategory.ts';
 import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
@@ -1165,7 +1168,24 @@ export class SignatureLandmarks {
     // `?kitDress=1` (kitRetail/kitDress.ts): the live tenant's room behind a street chunk's own shop glass.
     const kitDress = city && spec?.chunkPands && kitDressOn() ? scanKitChunk(gltf.scene) : null;
     const ready = kitDress ? Promise.all([this._recipeLookReady, kitDressTable(new URL('../data/extracts/amsterdam/shop-templates.json', window.location.href).href)]).then(([look]) => look) : this._recipeLookReady;
-    return ready.then(look => {
+    // `?bespokeRooms=0` off (kitRetail/bespokeRooms.ts): a bespoke front's glass opens onto a furnished room, before the look.
+    const bespoke = spec?.chunkPands && bespokeRoomsOn();
+    if (bespoke && !this._bespokeRoomsReady) {
+      this._bespokeRoomsReady = fetch(new URL('../data/extracts/amsterdam/bespoke-rooms.json', window.location.href).href)
+        .then(r => (r.ok ? r.json() : null)).then(installBespokeRooms, () => installBespokeRooms(null));
+    }
+    // The rooms are furnished a slice at a time (a frame back between rooms); the chunk changes once they are all ready.
+    const dressed = bespoke
+      ? Promise.all([ready, this._bespokeRoomsReady]).then(([look]) => dressBespokeRooms(THREE, gltf.scene, spec.chunkPands, window.CanalRecallThreeBuildings?.bespokeRoomLocalTris, () => new Promise(resolve => setTimeout(resolve, 0)))
+        .then(report => { gltf.scene.userData.bespokeRooms = report; return look; }))
+      : ready;
+    return dressed.then(look => {
+      // `?softGlare=0` off (glassGlare.ts): a baked room's two opaque glare bars become a thin glint at the pane's top.
+      if (spec?.chunkPands) {
+        gltf.scene.userData.softGlare = softenBakedGlare(THREE, gltf.scene);
+        // When asked (`window.__canalRecallSoftGlareLog = []`): which chunks softened how many triangles.
+        window.__canalRecallSoftGlareLog?.push([spec.id, gltf.scene.userData.softGlare]);
+      }
       look.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null }); gltf.scene.userData.recipeLook = true;
       if (kitDress) gltf.scene.userData.kitDress = dressKitChunk(THREE, gltf.scene, kitDress, spec.chunkPands, retailLogoLayer() + shopRoomBase(), look.city?.uniforms);
       return gltf;
@@ -1283,6 +1303,8 @@ export class SignatureLandmarks {
     const bases = new Map();
     const v = new THREE.Vector3();
     for (const m of state.meshes) {
+      // A bespoke room (kitRetail/bespokeRoomsThree.ts) is lifted with its pand but never measured: its floor stands inside.
+      if (m.liftOnly) continue;
       // Each pand's ground-level points as lng/lat, once per mesh (the unlifted positions never change) and without
       // repeats: the primitives share their footprint corners, and every re-base used to redo the projections (#129).
       if (!m.groundPoints) {
@@ -1350,7 +1372,7 @@ export class SignatureLandmarks {
         for (let v = 0; v < sep.source.length; v++) { base[v * 3] = p.getX(sep.source[v]); base[v * 3 + 1] = p.getY(sep.source[v]); base[v * 3 + 2] = p.getZ(sep.source[v]); }
         const toMercator = new THREE.Matrix4().copy(entry.transform).multiply(entry.group.matrix).multiply(groupInverse).multiply(object.matrixWorld);
         const up = new THREE.Vector3(0, 0, entry.units).applyMatrix4(new THREE.Matrix4().copy(toMercator).invert().setPosition(0, 0, 0));
-        meshes.push({ geometry: null, owner: sep.owner, base, toMercator, dir: [up.x, up.y, up.z] });
+        meshes.push({ geometry: null, owner: sep.owner, base, toMercator, dir: [up.x, up.y, up.z], liftOnly: !!g.userData?.liftOnly });
         return;
       }
       // Position through the accessors as plain floats (the lift writes floats into it; glTF positions may be
@@ -1376,7 +1398,7 @@ export class SignatureLandmarks {
       // mesh-local → Mercator (holder space = Mercator; the holder's own lift stays 0 for chunks).
       const toMercator = new THREE.Matrix4().copy(entry.transform).multiply(entry.group.matrix).multiply(groupInverse).multiply(object.matrixWorld);
       const up = new THREE.Vector3(0, 0, entry.units).applyMatrix4(new THREE.Matrix4().copy(toMercator).invert().setPosition(0, 0, 0));
-      meshes.push({ geometry: g, owner: sep.owner, base: g.attributes.position.array.slice(), toMercator, dir: [up.x, up.y, up.z] });
+      meshes.push({ geometry: g, owner: sep.owner, base: g.attributes.position.array.slice(), toMercator, dir: [up.x, up.y, up.z], liftOnly: !!g.userData?.liftOnly });
     });
     return meshes;
   }
