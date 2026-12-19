@@ -3,6 +3,20 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "No dark line across shop signs on corners",
+      "text": "The fascia over café Hendrix on the De Clercqstraat corner had a thin dark line running diagonally across it. Panels that were cut into thin pieces no longer fade those pieces out as if they were tiny details.",
+      "where": [4.86859, 52.37075],
+      "images": [{"src": "whats-new/2026-12-19/hendrix-line-before.jpg", "alt": "Caf\u00e9 Hendrix corner with a dark diagonal line across the fascia", "caption": "Before"}, {"src": "whats-new/2026-12-19/hendrix-line-after.jpg", "alt": "Caf\u00e9 Hendrix corner, plain brown fascia", "caption": "After"}]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Terraces share their stripes",
+      "text": "A row of houses built as one terrace now draws its white brick bands and ledges at the same heights from house to house, as on the Nassaukade, instead of each house picking its own. The cream stucco courses that looked like steps under the ground-floor windows are gone too.",
+      "where": [4.87387, 52.37246],
+      "images": [{"src": "whats-new/2026-12-19/nassaukade-stripes-before.jpg", "alt": "Nassaukade terrace with bands at different heights and stucco steps", "caption": "Before"}, {"src": "whats-new/2026-12-19/nassaukade-stripes-after.jpg", "alt": "Nassaukade terrace with aligned white bands", "caption": "After"}]
+    },
+    {
+      "date": "2026-12-19",
       "title": "Balconies and ledges have undersides",
       "text": "Looking up at a balcony, a canopy or a projecting ledge no longer shows a hollow box: every raised part that sticks out from a wall now has a bottom.",
       "images": []
