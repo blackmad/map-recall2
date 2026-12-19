@@ -16,6 +16,14 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 ---
 
 
+## Green beds level with the paving: what is left (2026-12-19)
+
+- Beds over 80 m2 stay low: at 100 m2 lifting them fails check:ground-spots at the Spaarndammerstraat mound (its float test
+  counts green over 10 cm above the relief).
+- A bed that touches a lawn already level with its paving counts as one piece with it and stays low: 4 m2 on the Haarlemmer
+  Houttuinen (local -799.1,1378.6) joins a lawn of 408 m2 (named in greenBeds.test.ts). Split pieces at narrow necks.
+- A few small beds behind paving strips under 0.5 m wide are missed by the grid (4.888243,52.382472; 4.889526,52.380163).
+
 ## Prinseneiland warehouses and Montessorischool de Eilanden (P2, parked 2026-12-19 for budget)
 
 David asked (2026-12-19, feedback 5ffc029b of 2026-12-17) for the Prinseneiland

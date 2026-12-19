@@ -68,6 +68,7 @@ import { sealTJunctions } from './tjSeal.js';
 import { paveOffBanks } from './levels/slopePaving.js';
 import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
 import { seamTears, skirtSeams, type SeamEdge } from './seamTears.js';
+import { raiseGreenBeds } from './greenBeds.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
@@ -166,6 +167,8 @@ export interface CellInput {
   underRail?: readonly UnderRailFloor[];
   /** Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907); default on, off: `?seamSkirts=0`. */
   seamSkirts?: boolean;
+  /** Green beds enclosed by paving lifted level with it (greenBeds.ts, lane green-beds-20261219); default on, off: `?greenBeds=0`. */
+  greenBeds?: boolean;
   flatDecks: readonly Vec2[][];
   /** The flat footprints of the cell and its neighbours (bridgeGaps: deck polygons are drawn on them). */
   flatDecksAround?: readonly Vec2[][];
@@ -1142,6 +1145,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
   // Not with tracing (the per-triangle sources follow the unsplit lists), nor on a baked surface (one partition already).
   if (input.settle && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect);
+  // Green beds in the paving come up level with it (greenBeds.ts), before the skirts so they close what is left; near cells only (12 cm is not seen from afar).
+  const bedsFrom = input.greenBeds !== false && lod === 0 && !touch && !input.bakedSurface ? raiseGreenBeds(built, rect).from : null;
+  const restBy = new Map<GroundLayer, SeamEdge[]>();
   // Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907): a piece standing over its neighbour
   // across a seam with no face between hangs a strip of its own material down to it, so no slit shows the sky.
   // With tracing too (the traced build stays byte-identical): each skirt triangle takes its edge's triangle's source.
@@ -1152,11 +1158,10 @@ export function buildCell(input: CellInput): BuiltCell {
   if (input.seamSkirts !== false && !input.bakedSurface) {
     for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
-    // Settled ground: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
-    if (input.settle && !tracing) {
-      const rest = new Map<GroundLayer, SeamEdge[]>();
-      for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (rest.get(e.layer) ?? rest.set(e.layer, []).get(e.layer)!).push(e);
-      for (const [layer, list] of rest) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
+    // Settled ground and lifted beds: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
+    if ((input.settle && !tracing) || bedsFrom?.size) {
+      for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (restBy.get(e.layer) ?? restBy.set(e.layer, []).get(e.layer)!).push(e);
+      for (const [layer, list] of restBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     }
   }
   for (const layer of GROUND_LAYERS) {
@@ -1166,8 +1171,9 @@ export function buildCell(input: CellInput): BuiltCell {
     if (slope && SETTLE_RANK[layer] !== undefined) gradientNormals(p, slope);
     packed[layer] = p;
     if (tracing) {
-      const src = triangleSources(parts[layer]!, from[layer] ?? []), skirts = skirtsBy.get(layer);
-      sources[layer] = skirts ? Uint8Array.from([...src, ...skirts.flatMap(e => [src[e.tri], src[e.tri]])]) : src;
+      const laid = triangleSources(parts[layer]!, from[layer] ?? []), moved = bedsFrom?.get(layer), src = moved ? Uint8Array.from(moved, t => laid[t]) : laid, skirts = skirtsBy.get(layer);
+      const hung = skirts ? Uint8Array.from([...src, ...skirts.flatMap(e => [src[e.tri], src[e.tri]])]) : src, rest = restBy.get(layer);
+      sources[layer] = rest ? Uint8Array.from([...hung, ...rest.flatMap(e => [hung[e.tri], hung[e.tri]])]) : hung;
     }
     byLayer[layer] = packedTriangles(p);
     triangles += byLayer[layer];
