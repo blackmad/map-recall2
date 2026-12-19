@@ -44467,10 +44467,7 @@
     ],
     "at": "2026-12-17"
    },
-   "reviewed": null,
-   "game": {
-    "levelsOff": "levels-2026-12-19: deck edge faults 89.6 m2 > 76.7 + 5 % with the registered heights under levels too"
-   }
+   "reviewed": null
   },
   {
    "id": "auto-ringweg-west-3399-3424",
@@ -59162,10 +59159,7 @@
     ],
     "at": "2026-12-17"
    },
-   "reviewed": null,
-   "game": {
-    "levelsOff": "levels-2026-12-19: deck edge faults 119.1 m2 > 92.9 + 5 % (registered heights under levels too)"
-   }
+   "reviewed": null
   },
   {
    "id": "auto-ringweg-zuid-99-4050",
@@ -84139,9 +84133,6 @@
     "by": "lane 0-B2",
     "on": "2026-12-17",
     "verdict": "confirmed"
-   },
-   "game": {
-    "levelsOff": "levels-2026-12-19: deck edge faults 25.6 m2 > 16.9 + 5 %"
    }
   },
   {

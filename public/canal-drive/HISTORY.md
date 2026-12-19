@@ -20,9 +20,11 @@
   past the deck. The relief is only lowered.
 - A dry overpass is open over its whole `under` range, and the land is drawn under it (the sky showed through there).
 - `npm run check:under-rail` clips every drawn triangle to the rider's box (1.2 m wide, 0.4 to 2.5 m up) along each street:
-  blocked 124 before, 50 now: 17 piers on the line, 13 low decks, 20 wrong meshes (TODO). The Westerdokskade is clear under the railway.
+  blocked 124 before, 49 now: 17 piers on the line, 13 low decks, 19 wrong meshes (TODO). The Westerdokskade is clear under the railway.
 - With the register's decks drawn (`?levels=1`, registered), a floor within 10 m of a drawn record's zone stands down: the record
   sets that street's level (both at once put saddles of up to 2 m in ten records).
+- Levels: the model's clear envelopes cut the Haarlemmer Houttuinen viaduct's (BRU0095) end wall away beside the Westerdokskade;
+  a way a dry overpass replaces takes none now.
 - Left as AHN has them: 12 ways where the track itself is under 2.5 m up (EXCLUDED in the planner).
 
 ## The rider keeps his own level under a bridge (2026-12-18)

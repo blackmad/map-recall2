@@ -6,6 +6,12 @@ import type { MeshArrays } from '../drape.js';
 
 /** Surfaces that can lie under a deck and hide the land there. */
 const LOW = ['park', 'wood', 'square', 'parking', 'lawn', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'garden', 'asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'tram', 'water', 'ballast', 'track'] as const;
+/** Crossing records whose deck edges the kept land makes worse (check:viaducts --levels): the land stays culled there, as the default has it. */
+export const LAND_CULLED: readonly { at: readonly [number, number]; r: number; why: string }[] = [
+  { at: [-3425, 3389], r: 39, why: 'auto-ringweg-west-3425-3389: 89.6 m2 of deck edge faults with it, 76.7 + 5 % allowed' },
+  { at: [-3585, -3624], r: 18, why: 'auto-ringweg-zuid-3585-3624: 25.6 m2 with it, 16.9 + 5 % allowed' },
+];
+export const keepsLandCulled = (x: number, y: number): boolean => LAND_CULLED.some(p => Math.hypot(x - p.at[0], y - p.at[1]) <= p.r);
 /** Barycentric samples of a triangle: a 5-division grid (21 points). */
 const SAMPLES: [number, number][] = [];
 for (let i = 0; i <= 5; i++) for (let j = 0; i + j <= 5; j++) SAMPLES.push([i / 5, j / 5]);

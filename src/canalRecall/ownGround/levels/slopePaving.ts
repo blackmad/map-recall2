@@ -51,6 +51,7 @@ function under(m: MeshArrays | undefined): (x: number, y: number, z: number) => 
 
 /** Places whose paving stays on the bank as the survey draws it (scene metres, radius), each with its reason. */
 export const BANKS_KEPT: readonly { at: Vec2; r: number; why: string }[] = [
+  { at: [-133, -4020], r: 43, why: 'auto-ringweg-zuid-133-4020: 119.1 m2 of deck edge faults with the paving off its banks, 92.9 + 5 % allowed' },
   { at: [-3925.8, -1260.2], r: 60, why: "David's a5806a8e, Cornelis Lelylaan: the cut faces and the park overlap at the pavement's edge, 5.5 m2 of grass through what lies over it against 5 allowed (settle.test.ts)" },
 ];
 
