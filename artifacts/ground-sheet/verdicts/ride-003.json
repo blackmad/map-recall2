@@ -1,0 +1,18 @@
+{
+ "pair": "ride-003",
+ "sheet": "artifacts/ground-sheet/soffit-blind",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the red path runs continuously to the street in 2; in 1 it is missing except for a sliver, with sky-coloured gaps across the ground",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "33d66bf76c48ad5b5268c7e243d2fd8bef320b8f",
+   "after": "9be8df02600dbf785f4b6e70ae7c3f682014d107"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/quay/answer.txt"
+}
