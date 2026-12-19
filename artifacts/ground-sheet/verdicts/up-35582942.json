@@ -1,0 +1,18 @@
+{
+ "pair": "up-35582942",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/under/sheet",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the cycle path runs level and open under the decks in 1, though its wall slab on the left bank looks odd; in 2 the path climbs a hump that blocks the view through",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "d2c5737427bf5ac44230c08d14d10080ee4bea2a",
+   "after": "f448d779953529e8ed520a8f80c35be799564897"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/under/answer.txt"
+}

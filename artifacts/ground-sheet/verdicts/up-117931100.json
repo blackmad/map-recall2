@@ -1,0 +1,18 @@
+{
+ "pair": "up-117931100",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/under/sheet",
+ "n": 3,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "the two drawings look identical; both miss the blue-tiled wall, the row of round columns and the wide station deck overhead",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "32f13e2390fdad3d6a523b74d30e6f21262c81cd",
+   "after": "32f13e2390fdad3d6a523b74d30e6f21262c81cd"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/under/answer.txt"
+}

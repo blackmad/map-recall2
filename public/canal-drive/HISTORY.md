@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Underpasses opened: station platforms, and seven more floors (2026-12-19)
+
+- **Platforms.** `platformMeshes` drew every platform as a block with walls down to the land. At a station on a viaduct those walls
+  ran 8-13 m down and stood across every path below (Aletta Jacobslaan was closed by one). Beside a track on a bridge with 2.5 m
+  of headroom a platform is now a slab as deep as the track's deck, with an underside. Pinned in platformSlab.test.ts.
+- **Floors.** Seven streets that `stage-under-rail.ts` had put back, because their bank could not stand without a wall, got their floor
+  and wall: the city's panoramas show the wall there (PANORAMA in that file, one id each).
+- `check:under-rail`: 51 of 125 streets blocked before, 35 after. `--where` prints what stands where along each.
+- `check:under-rail-edges` judges a faulty street with the cells round it: 90 hole points before, of which 89 were ground the next
+  cell draws.
+
 ## Rail viaducts are closed underneath (2026-12-19)
 
 - David under the Westerdokskade viaduct: "still seeing through to the sky". Every rail slab's underside was wound to face up, and the
