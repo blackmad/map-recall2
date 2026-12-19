@@ -52,7 +52,15 @@ type Layers = Partial<Record<GroundLayer, { positions: ArrayLike<number>; indice
  * centimetres over the road beside it showed as the pale slivers at the Vossiusstraat lamp-post slab). */
 export const SEAM_LAYERS: readonly GroundLayer[] = [...SURFACE_LAYERS, 'kerb'];
 
-export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM_LAYERS): SeamTears {
+export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM_LAYERS): SeamTears { return seamPasses(layers, surface).first; }
+
+/**
+ * The measure, with a second pass after `skirtSeams` hung skirts on some of its edges. `after(skirted, layers)` gives the
+ * tears left on the edges that can have changed, as a whole new measure of `layers` (the skirted meshes) would list them:
+ * a skirt has no area in plan, so it adds no border, and the edge it hangs from is no border any more; its faces close
+ * seams (the kerb's). So only a neighbour of a skirted edge can gape anew; a tear the caller left unskirted is not listed.
+ */
+export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEAM_LAYERS): { first: SeamTears; after(skirted: ReadonlySet<SeamEdge>, layers: Layers): SeamEdge[] } {
   const out: SeamTears = { m2: 0, edges: 0, byLayer: {}, list: [] };
   const Q = 100, B = 2;
   const gkey = (gx: number, gy: number) => (gx + 32768) * 65536 + (gy + 32768);
@@ -97,10 +105,13 @@ export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM
   }
   // Faces already standing on seams: near-vertical triangles of the face layers, as plan segments.
   const faces: [number, number, number, number][] = [], fgrid = new Map<number, number[]>();
-  for (const layer of SEAM_FACE_LAYERS) {
+  const read: Partial<Record<GroundLayer, number>> = {};
+  /** The face layers' triangles not read yet (a skirted mesh appends its skirts). */
+  const addFaces = (layers: Layers) => { for (const layer of SEAM_FACE_LAYERS) {
     const m = layers[layer]; if (!m) continue;
-    const p = m.positions, ix = m.indices;
-    for (let t = 0; t < ix.length; t += 3) {
+    const p = m.positions, ix = m.indices, from = read[layer] ?? 0;
+    read[layer] = ix.length;
+    for (let t = from; t < ix.length; t += 3) {
       const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
       const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2];
       const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, nl = Math.hypot(nx, ny, nz);
@@ -114,7 +125,8 @@ export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM
       faces.push([xs[best[0]], ys[best[0]], xs[best[1]], ys[best[1]]]);
       bucketSeg(fgrid, xs[best[0]], ys[best[0]], xs[best[1]], ys[best[1]], f);
     }
-  }
+  } };
+  addFaces(layers);
   const segDist = (x: number, y: number, ax: number, ay: number, bx: number, by: number) => { const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy; const t = l2 > 0 ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)) : 0; return Math.hypot(ax + dx * t - x, ay + dy * t - y); };
   const faced = (x: number, y: number) => { for (const f of fgrid.get(gkey(Math.floor(x / B), Math.floor(y / B))) ?? []) { const s = faces[f]; if (segDist(x, y, s[0], s[1], s[2], s[3]) <= FACE_NEAR_M) return true; } return false; };
   // The neighbour across at a point of edge i: the highest opposite-running boundary edge through it.
@@ -146,16 +158,20 @@ export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM
     }
     return cand;
   };
-  for (let i = 0; i < edges.length; i++) {
+  // Each edge's neighbours across, for the second pass: edge i's are opps[from[i] .. from[i + 1]].
+  const opps: number[] = [], from = new Int32Array(edges.length + 1), listed: number[] = [];
+  const gone = new Uint8Array(edges.length);
+  /** Edge i's tear, or null; `again`: among its first-pass neighbours still standing. */
+  const tearOf = (i: number, again: boolean): SeamEdge | null => {
     const E = edges[i];
     // Points along E: its ends and the neighbours' ends on it.
     const ts = [0, 1];
     opp.length = 0;
-    for (const j of candidates(E, i)) {
+    for (const j of again ? opps.slice(from[i], from[i + 1]).filter(j => !gone[j]) : candidates(E, i)) {
       const F = edges[j];
-      if ((F.dx * E.dx + F.dy * E.dy) / (F.len * E.len) > -0.9) continue;
+      if (!again && (F.dx * E.dx + F.dy * E.dy) / (F.len * E.len) > -0.9) continue;
       // Within reach of E's line at all.
-      if (segDist(F.ax, F.ay, E.ax, E.ay, E.bx, E.by) > SEAM_ON_EDGE_M && segDist(F.bx, F.by, E.ax, E.ay, E.bx, E.by) > SEAM_ON_EDGE_M && segDist(E.ax, E.ay, F.ax, F.ay, F.bx, F.by) > SEAM_ON_EDGE_M && segDist(E.bx, E.by, F.ax, F.ay, F.bx, F.by) > SEAM_ON_EDGE_M) continue;
+      if (!again && segDist(F.ax, F.ay, E.ax, E.ay, E.bx, E.by) > SEAM_ON_EDGE_M && segDist(F.bx, F.by, E.ax, E.ay, E.bx, E.by) > SEAM_ON_EDGE_M && segDist(E.ax, E.ay, F.ax, F.ay, F.bx, F.by) > SEAM_ON_EDGE_M && segDist(E.bx, E.by, F.ax, F.ay, F.bx, F.by) > SEAM_ON_EDGE_M) continue;
       opp.push(j);
       for (const [x, y] of [[F.ax, F.ay], [F.bx, F.by]]) {
         const t = ((x - E.ax) * E.dx + (y - E.ay) * E.dy) / (E.len * E.len);
@@ -164,7 +180,8 @@ export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM
         ts.push(t);
       }
     }
-    if (!opp.length) continue;
+    if (!again) for (const j of opp) opps.push(j);
+    if (!opp.length) return null;
     ts.sort((a, b) => a - b);
     let area = 0, depth = 0, prevT = -1, prevD = 0;
     for (const t of ts) {
@@ -176,12 +193,34 @@ export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM
       if (d > depth) depth = d;
       prevT = t; prevD = d;
     }
-    if (!(depth > 0) || area <= 0) continue;
-    out.edges++; out.m2 += area;
-    out.byLayer[E.layer] = (out.byLayer[E.layer] ?? 0) + area;
-    out.list.push({ layer: E.layer, u: E.u, v: E.v, tri: E.tri, depth, m2: area, x: (E.ax + E.bx) / 2, y: (E.ay + E.by) / 2 });
+    if (!(depth > 0) || area <= 0) return null;
+    return { layer: E.layer, u: E.u, v: E.v, tri: E.tri, depth, m2: area, x: (E.ax + E.bx) / 2, y: (E.ay + E.by) / 2 };
+  };
+  for (let i = 0; i < edges.length; i++) {
+    from[i] = opps.length;
+    const e = tearOf(i, false);
+    if (!e) continue;
+    out.edges++; out.m2 += e.m2;
+    out.byLayer[e.layer] = (out.byLayer[e.layer] ?? 0) + e.m2;
+    out.list.push(e); listed.push(i);
   }
-  return out;
+  from[edges.length] = opps.length;
+  return {
+    first: out,
+    after(skirted, now) {
+      out.list.forEach((e, k) => { if (skirted.has(e)) gone[listed[k]] = 1; });
+      addFaces(now);
+      const left: SeamEdge[] = [];
+      for (let i = 0; i < edges.length; i++) {
+        if (gone[i]) continue;
+        let near = false;
+        for (let k = from[i]; k < from[i + 1] && !near; k++) near = gone[opps[k]] === 1;
+        const e = near ? tearOf(i, true) : null;
+        if (e) left.push(e);
+      }
+      return left;
+    },
+  };
 }
 
 /** An open-addressing table keyed by an int pair; `slot` finds or claims a key's slot, `val` is -1 when unset. */

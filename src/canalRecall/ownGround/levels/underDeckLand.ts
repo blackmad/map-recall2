@@ -3,6 +3,7 @@
 // cell's surfaces are built, the ones a lower street reaches go again: the street hides them, and their coarse
 // triangles would come up through it.
 import type { MeshArrays } from '../drape.js';
+import { ChunkSet } from './chunks.js';
 
 /** Surfaces that can lie under a deck and hide the land there. */
 const LOW = ['park', 'wood', 'square', 'parking', 'lawn', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'garden', 'asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'tram', 'water', 'ballast', 'track'] as const;
@@ -18,32 +19,28 @@ for (let i = 0; i <= 5; i++) for (let j = 0; i + j <= 5; j++) SAMPLES.push([i / 
 
 /** The quads kept under decks, by the land grid's own index. */
 export class UnderDeckQuads {
-  private readonly set = new Set<string>();
+  private readonly set = new ChunkSet();
   private origin: [number, number] | null = null;
   constructor(private readonly step: number) {}
-  private key(x: number, y: number): string {
-    const o = this.origin!;
-    return `${Math.round((x - o[0]) / this.step)},${Math.round((y - o[1]) / this.step)}`;
-  }
   get size(): number { return this.set.size; }
   /** A quad, by its centre. */
-  add(x: number, y: number): void { this.origin ??= [x, y]; this.set.add(this.key(x, y)); }
-  has(x: number, y: number): boolean { return this.origin !== null && this.set.has(this.key(x, y)); }
+  add(x: number, y: number): void { const o = this.origin ??= [x, y]; this.set.add(Math.round((x - o[0]) / this.step), Math.round((y - o[1]) / this.step)); }
+  has(x: number, y: number): boolean { const o = this.origin; return o !== null && this.set.has(Math.round((x - o[0]) / this.step), Math.round((y - o[1]) / this.step)); }
 }
 
 /** Drops the noted land triangles that a surface under the deck reaches. `isLow(x, y, z)`: z is under the deck there, not on it. */
 export function dropCoveredLand(built: Record<string, MeshArrays | undefined>, quads: UnderDeckQuads, isLow: (x: number, y: number, z: number) => boolean): void {
   const land = built.land;
   if (!land || !quads.size) return;
-  const G = 2, p = land.positions, ix = land.indices, want = new Set<string>(), mine: number[] = [];
+  const G = 2, p = land.positions, ix = land.indices, want = new ChunkSet(), mine: number[] = [];
   for (let t = 0; t < ix.length; t += 3) {
     const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
     if (!quads.has((p[a] + p[b] + p[c]) / 3, (p[a + 1] + p[b + 1] + p[c + 1]) / 3)) continue;
     mine.push(t);
-    for (const [u, v] of SAMPLES) want.add(`${Math.floor((p[a] + (p[b] - p[a]) * u + (p[c] - p[a]) * v) / G)},${Math.floor((p[a + 1] + (p[b + 1] - p[a + 1]) * u + (p[c + 1] - p[a + 1]) * v) / G)}`);
+    for (const [u, v] of SAMPLES) want.add(Math.floor((p[a] + (p[b] - p[a]) * u + (p[c] - p[a]) * v) / G), Math.floor((p[a + 1] + (p[b + 1] - p[a + 1]) * u + (p[c + 1] - p[a + 1]) * v) / G));
   }
   if (!mine.length) return;
-  const at = new Map<string, number[][]>();
+  const at = new Map<number, number[][]>(), key = (i: number, j: number) => (i + 1e6) * 4e6 + (j + 1e6);
   for (const l of LOW) {
     const m = built[l]; if (!m) continue;
     const q = m.positions, jx = m.indices;
@@ -52,15 +49,15 @@ export function dropCoveredLand(built: Record<string, MeshArrays | undefined>, q
       const x0 = Math.min(q[a], q[b], q[c]), x1 = Math.max(q[a], q[b], q[c]), y0 = Math.min(q[a + 1], q[b + 1], q[c + 1]), y1 = Math.max(q[a + 1], q[b + 1], q[c + 1]);
       let tri: number[] | null | undefined;
       for (let i = Math.floor(x0 / G); i <= Math.floor(x1 / G) && tri !== null; i++) for (let j = Math.floor(y0 / G); j <= Math.floor(y1 / G); j++) {
-        const k = `${i},${j}`;
-        if (!want.has(k)) continue;
+        if (!want.has(i, j)) continue;
         if (tri === undefined) tri = isLow((q[a] + q[b] + q[c]) / 3, (q[a + 1] + q[b + 1] + q[c + 1]) / 3, (q[a + 2] + q[b + 2] + q[c + 2]) / 3) ? [q[a], q[a + 1], q[b], q[b + 1], q[c], q[c + 1]] : null;
         if (tri === null) break;
+        const k = key(i, j);
         (at.get(k) ?? at.set(k, []).get(k)!).push(tri);
       }
     }
   }
-  const covered = (x: number, y: number) => (at.get(`${Math.floor(x / G)},${Math.floor(y / G)}`) ?? []).some(([ax, ay, bx, by, cx, cy]) => {
+  const covered = (x: number, y: number) => (at.get(key(Math.floor(x / G), Math.floor(y / G))) ?? []).some(([ax, ay, bx, by, cx, cy]) => {
     const d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
     if (Math.abs(d) < 1e-9) return false;
     const u = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / d, v = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / d;

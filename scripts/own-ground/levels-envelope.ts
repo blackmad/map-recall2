@@ -7,6 +7,7 @@
 //   npx tsx scripts/own-ground/levels-envelope.ts --opts '{"levels":true}' --out on.json [--records=a,b]
 //   npx tsx scripts/own-ground/levels-envelope.ts --opts '{"levels":true}' --check      # the ratchet (levels-envelope.ratchet.json)
 //   npx tsx scripts/own-ground/levels-envelope.ts --compare before.json after.json
+// With `levels` on, records marked `game.levelsOff` (drawn as the default draws them) are left out and named in the output.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -83,7 +84,12 @@ async function main(): Promise<void> {
   if (pinName && !pins[pinName]) throw new Error(`no pin ${pinName}`);
   const near = pinName ? pins[pinName].near : flag('near')?.split(',').map(Number);
   const nearOk = (p: readonly [number, number]) => !near || Math.hypot((p[0] - near[0]) * 68000, (p[1] - near[1]) * 111000) <= (near[2] ?? 80);
-  const recs = model.filter(r => heights.records[r.id] && r.reviewed && r.plan.decks.length && (!only || only.includes(r.id)) && nearOk(r.at));
+  const held = model.filter(r => heights.records[r.id] && r.reviewed && r.plan.decks.length && (!only || only.includes(r.id)) && nearOk(r.at));
+  // A record marked `game.levelsOff` is drawn as today's default draws it (levelHeights.ts levelsDrawn), solid ground and
+  // all: with the level model on it is no part of what the model draws, so it is left out of the measure and named here.
+  const leftOut = opts.levels === true ? held.filter(r => r.game?.levelsOff) : [];
+  for (const r of leftOut) console.log(`left out ${r.id}: game.levelsOff, drawn as the default draws it (${r.game!.levelsOff})`);
+  const recs = held.filter(r => !leftOut.includes(r));
   // The model's own envelopes (levels-envelopes-model.ts: ordered crossings no record holds), as records for the measure.
   const modelFile = existsSync(join(ROOT, MODEL_ENVELOPES_PATH)) ? JSON.parse(readFileSync(join(ROOT, MODEL_ENVELOPES_PATH), 'utf8')) as ModelEnvelopesFile : { envelopes: [] };
   const L = (p: readonly [number, number]) => toLocal(p[0], p[1]) as Vec2;
@@ -110,7 +116,10 @@ async function main(): Promise<void> {
     const worse = recOut.filter(r => r.solidM2 > ceil(r.id) + 1e-6).map(r => `${r.id}: ${r.solidM2} m² > ${ceil(r.id)}`);
     const total = (pinName ? out : recOut).reduce((s, r) => s + r.solidM2, 0);
     if (pinName) { worse.length = 0; if (total > pins[pinName].maxM2 + 1e-6) worse.push(`${pinName}: ${total} m² > ${pins[pinName].maxM2}`); }
-    if (!only && total > ratchet.totalM2 + 1e-6) worse.push(`total ${total} m² > ${ratchet.totalM2}`);
+    // The left-out records take their own ceilings with them, so leaving them out gives the others no room.
+    const gone = leftOut.reduce((s, r) => s + ceil(r.id), 0), totalMax = ratchet.totalM2 - gone;
+    if (gone) console.log(`total ceiling ${totalMax} m² (${ratchet.totalM2} less ${gone} of the ${leftOut.length} records left out)`);
+    if (!only && total > totalMax + 1e-6) worse.push(`total ${total} m² > ${totalMax}`);
     for (const w of worse) console.log(`FAIL ${w}`);
     if (worse.length) process.exitCode = 1; else console.log('levels-envelope: ok (ratchet holds)');
   }

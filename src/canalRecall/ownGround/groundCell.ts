@@ -67,7 +67,7 @@ import { CROSSINGS, crossingIndex } from './crossings.js';
 import { sealTJunctions } from './tjSeal.js';
 import { paveOffBanks } from './levels/slopePaving.js';
 import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
-import { seamTears, skirtSeams, type SeamEdge } from './seamTears.js';
+import { seamPasses, skirtSeams, type SeamEdge } from './seamTears.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
@@ -1138,12 +1138,13 @@ export function buildCell(input: CellInput): BuiltCell {
   // A surface pass (the bake's layers only): skipped with a baked surface, and never on an overlay layer such as ballast,
   // so every overlay stays byte-identical between the full and the baked-surface build (groundV2Runtime.test G2b).
   if (input.seamSkirts !== false && !input.bakedSurface) {
-    for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
+    const seams = seamPasses(built);
+    for (const e of seams.first.list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     // Settled ground: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
     if (input.settle && !tracing) {
       const rest = new Map<GroundLayer, SeamEdge[]>();
-      for (const e of seamTears(built).list) if (V2_SURFACE_LAYERS.has(e.layer)) (rest.get(e.layer) ?? rest.set(e.layer, []).get(e.layer)!).push(e);
+      for (const e of seams.after(new Set([...skirtsBy.values()].flat()), built)) if (V2_SURFACE_LAYERS.has(e.layer)) (rest.get(e.layer) ?? rest.set(e.layer, []).get(e.layer)!).push(e);
       for (const [layer, list] of rest) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     }
   }
