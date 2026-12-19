@@ -114,6 +114,15 @@ export function underRailRelief(relief: (x: number, y: number) => number, datumN
   };
 }
 
+/**
+ * Does a street dip's fill (streetDips.ts) stand on ground a floor has since lowered? The fills are planned on AHN's own
+ * relief: at Muiderpoort a station path's, 0.4 m deep up on the embankment, stood as a 6 m block in the Oosterspoorplein
+ * under the tracks (2026-12-19). `drop`: how far the floors lowered the relief at a point (surface.ts floorDrop).
+ */
+export function fillOnFloor(f: { pts: readonly Vec2[]; z: readonly number[]; depth: number }, relief: (x: number, y: number) => number, drop: (x: number, y: number) => number): boolean {
+  return f.pts.some(([x, y], i) => drop(x, y) > HUMP_MIN_M && f.z[i] - relief(x, y) > f.depth + HUMP_MIN_M);
+}
+
 /** Concrete, as the panoramas show the Westerdokskade's bank (TMX7316010203-002924_pano_0001_000041: grey panels from the road deck's abutment on; b_20241211_1256_Track14_Sphere_00119: painted over). It was brick red until 2026-12-19. */
 const CONCRETE: [number, number, number] = [0.56, 0.55, 0.52], COPING: [number, number, number] = [0.64, 0.62, 0.58];
 /** The walls under the decks whose stretches this cell owns (both faces, with a concrete top course). */

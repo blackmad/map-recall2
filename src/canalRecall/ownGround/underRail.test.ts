@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toLocal } from './groundStore.js';
-import { floorsOffRecords, underRailRelief, underRailWalls, type UnderRailFloor } from './underRail.js';
+import { fillOnFloor, floorsOffRecords, underRailRelief, underRailWalls, type UnderRailFloor } from './underRail.js';
 import FLOORS from './underRailFloors.json' with { type: 'json' };
 import BACK from './underRailBack.json' with { type: 'json' };
 
@@ -55,4 +55,12 @@ test('a floor with its own banks runs out sideways and past its ends without a c
   const [x0, y0] = toLocal(...base), [x1] = toLocal(...far), f: UnderRailFloor = { ...floor, bl: [5, 5], br: [5, 5] }, z = underRailRelief(() => 3, 0, [f]);
   for (let x = x0 - 12; x <= x1 + 12; x += 0.5) for (let y = y0 - 16; y <= y0 + 16; y += 0.5) { assert.ok(Math.abs(z(x + 0.5, y) - z(x, y)) < 0.45 && Math.abs(z(x, y + 0.5) - z(x, y)) < 0.45, `step at ${x - x0},${y - y0}`); }
   assert.equal(z(x0 - 6, y0), 3); assert.equal(z((x0 + x1) / 2, y0), 1);
+});
+
+test('a dip\'s fill planned on the embankment goes where the street under it was lowered (Muiderpoort); one on the street itself stays', () => {
+  const lowered = (x: number) => x > 10; // the floor took the relief from 4.9 to -1 past x = 10
+  const relief = (x: number) => (lowered(x) ? -1 : 4.9), drop = (x: number) => (lowered(x) ? 5.9 : 0);
+  assert.equal(fillOnFloor({ pts: [[5, 0], [15, 0]], z: [4.9, 4.9], depth: 0.43 }, relief, drop), true);
+  assert.equal(fillOnFloor({ pts: [[2, 0], [8, 0]], z: [4.9, 4.9], depth: 0.43 }, relief, drop), false, 'not over a floor');
+  assert.equal(fillOnFloor({ pts: [[12, 0], [18, 0]], z: [-0.7, -0.7], depth: 0.33 }, relief, drop), false, 'a dip in the lowered street itself');
 });

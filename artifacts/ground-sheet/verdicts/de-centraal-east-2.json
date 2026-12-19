@@ -1,0 +1,18 @@
+{
+ "pair": "de-centraal-east-2",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/sheet",
+ "n": 1,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "panels look identical; both show the far bridge as a solid grey wall down to the water, where the photo has a thin open deck",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "8116641060d2fb6b98287f6952d17b9b0feb31a8",
+   "after": "8116641060d2fb6b98287f6952d17b9b0feb31a8"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/answer.txt"
+}

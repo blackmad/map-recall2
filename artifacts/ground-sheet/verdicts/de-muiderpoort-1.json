@@ -1,0 +1,18 @@
+{
+ "pair": "de-muiderpoort-1",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/sheet",
+ "n": 2,
+ "outcome": "loss",
+ "why": "before looks more like the reference",
+ "reason": "panel 2 has sky before a straight deck edge, matching the open gap at A in the aerial; panel 1 roofs that gap over",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "cab3792cb3cbd1e6d290279ed04e55f43ab6213b",
+   "after": "37515bf12c8be1c81f34b62a5662604113f0eec1"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/answer.txt"
+}
