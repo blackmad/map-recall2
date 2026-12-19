@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { THIN_CLASS, THIN_OWNER_CLASSES, installThinFade, passHeightPx, patchThinShaders, projectionFocal11, thinCm, thinFadeCoverage, thinFocalPx, thinFocalUniform } from './thinFade.ts';
+import { THIN_CLASS, THIN_OWNER_CLASSES, installThinFade, passHeightPx, patchThinShaders, projectionFocal11, thinCm, thinFadeCoverage, thinFocalPx, panelThinCm, thinFocalUniform } from './thinFade.ts';
 import { createCityLookMaterial, createCityUniforms } from './cityLook.ts';
 import { createLitFacadeMaterial } from '../rendererShared/litFacadeMaterial.ts';
 import { buildFeatureChunk, ORIGIN } from '../threeBuildingFeatures.ts';
@@ -182,4 +182,19 @@ test('buildChunk: two bytes a vertex; walls and lids are never thin, extras stri
       assert.ok(![...classes.keys()].includes(THIN_CLASS.wall), 'extras: no wall quads');
     }
   }
+});
+
+test('a sliver of a panel is not a thin element (Hendrix, feedback fc2db7f2)', () => {
+  // The chamfer's fascia: 2 m wide, 0.6 m tall, its left edge split at 2.89 and its right at 3.47 (a 1 cm lip each).
+  const A = [0, 0, 2.88], B = [2, 0, 2.88], C = [2, 0, 3.47], D = [0, 0, 2.89], E = [2, 0, 3.48], F = [0, 0, 3.48];
+  const tris = [{ p: [A, B, C] }, { p: [A, C, D] }, { p: [D, C, E] }, { p: [D, E, F] }];
+  const own = tris.map(t => thinCm(t.p[0], t.p[1], t.p[2]));
+  assert.ok(own[1] <= 1 && own[2] <= 1, 'the slivers read as 1 cm alone');
+  const cm = panelThinCm(tris, () => 'brown');
+  assert.ok(cm.every(v => v === own[0]), `every piece takes the panel's size: ${cm}`);
+  // A different colour is a different part: the sliver stays thin.
+  assert.equal(panelThinCm(tris, i => (i === 1 ? 'dark' : 'brown'))[1], own[1]);
+  // A 5 cm strip of two thin halves stays thin.
+  const S = [{ p: [[0, 0, 0], [3, 0, 0], [3, 0, 0.05]] }, { p: [[0, 0, 0], [3, 0, 0.05], [0, 0, 0.05]] }];
+  assert.deepEqual(panelThinCm(S, () => 'x'), S.map(t => thinCm(t.p[0], t.p[1], t.p[2])));
 });

@@ -348,14 +348,28 @@ open, each checked again on main 32fb98d6e (in-game frames at the note poses, `s
   wall; between Kinki and Sleutelkoning a whole bay is open onto the next street. Both still show on main. A census
   is needed: shop bays whose room/back is missing, and pui frames narrower than their wall with no pier filling the rest.
 - **House-spec fronts on Haarlemmerdijk 13-45:** afa819d5 "weird imposing windows" (tall dark glass on no. 41,
-  spec-0363100012177663); 022a833a texture flicker above Evenstars (spec balcony vs wall). The front records do not
+  spec-0363100012177663). The front records do not
   feed `facadeStyle` yet, so the same houses still take postwar facade extras from a grey wall prior (HISTORY 9d56fb6a).
-- **Da Costabuurt block faces (face-nassau-145-152):** db81c580 stoop ornament looks poor; 85ec8220 the white brick
-  bands do not line up from house to house along the block; bf9e3654 balcony supports too narrow, landing on the white
-  brick.
-- fc2db7f2 a black diagonal line on the Hendrix corner (52.37075, 4.86859; raycast finds no landmark there, so a city chunk).
-- 6fac7be6 a seam where two building styles meet (52.37608, 4.84809, block model hoofdweg-458-576-105724).
-- ef179f82 a windowless building beside Domino's (Jan Evertsenstraat, 52.37293, 4.84945).
+- **Da Costabuurt block face (face-nassau-145-152):** bf9e3654 balcony supports too narrow, landing on the white brick:
+  the timber brackets of `buildingRecipe/oudWest.ts` timberBalconyGeometry are 8 cm thick. Widening them needs the face
+  recompiled and installed (`scripts/block-face/compile.ts --face=nassau-145-152 --install`); in the cloud the compile
+  fails gate 160273/triangle-budget, so run it where the gate is settled. (85ec8220 stripes and db81c580 plinth: done,
+  HISTORY 2026-12-19; both were city-chunk extras, not the face.)
+- 6fac7be6 "weird seam between two different building styles" (52.37608, 4.84809, block model
+  hoofdweg-458-576-105724). The seam is real: panorama 2025_10_02_06_52_49_00106 (headings 320-10) shows a blank brick
+  end wall meeting a curved front of grey-green metal panels with full-height glass and railings. The model draws the
+  brick part with windows and the grid in cream with small dark panes, so the join reads as a mistake. Rework the
+  model's grid (grey-green panels, storey-high glass, rails) and leave the brick end blank.
+- ef179f82 windowless building beside Domino's (Jan van Galenstraat, 52.37293, 4.84945): pand 0363100012070659, the
+  round corner tower in panorama recording_2025-06-18_10-57-50_01230 (windows all round it). BAG files the curve as a
+  jagged chain of 0.14-1.4 m edges whose joints turn both ways (-58, -39, -58, 0, -39, -28, 0, ... 15 degrees), so
+  wallRuns splits it at every turn over RUN_TURN_DEG and curvedFacets (one turning direction) never takes it: every
+  facet is too narrow for a window and draws plain. 234 of 21,474 footprints within 1.5 km of the Da Costabuurt have
+  such a chain of 1.5 m or more (edges under 0.6 m). Fix idea: let joints between edges under ~0.6 m not end a run and
+  read the chain's net turn, so the curve keeps the run's window grid (blind review on three such corners).
+- (fc2db7f2 Hendrix diagonal line: done, HISTORY 2026-12-19 "Slivers of a panel are not thin elements". 022a833a
+  texture flicker above Evenstars: the note's build fa3b91d predates PR 445, which took the flower box off the iron
+  balcony that fought it; on main the house draws no flower box there. Check a frame on the live build before closing.)
 
 All 191 open notes are triaged by screenshot (lane per note, what is visible, lat/lng). Round 1 landed (HISTORY
 "Reported issues round 1"); left, by lane:

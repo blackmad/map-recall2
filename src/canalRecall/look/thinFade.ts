@@ -103,6 +103,63 @@ export function thinFadeEnabled(): boolean {
   return !(asked === false || asked === '0' || asked === 'false' || asked === 'off');
 }
 
+/**
+ * `?thinPanels=0` (or `window.__canalRecallThinPanels = false`, THIN_PANELS=0) turns it off. Feedback fc2db7f2 (café
+ * Hendrix, Da Costabuurt, David: "what's the black diagonal line here about?"): a fascia panel on the corner's chamfer
+ * was cut into four triangles, two of them slivers along its diagonal (the panel's two edges stood 1 cm apart in height).
+ * thinCm read each sliver as a 1 cm element and the fade dithered it out, so a dark line ran across the panel at any
+ * distance. A triangle that shares an edge with a coplanar triangle of the same colour is part of that surface: it takes
+ * the thickest such neighbour's size (0, not thin, when a neighbour is not thin). A strip of two thin halves stays thin.
+ */
+export function thinPanelsOn(): boolean {
+  const g = globalThis as Record<string, unknown> & { process?: { env?: Record<string, string | undefined> } };
+  const asked = g.__canalRecallThinPanels ?? pageParam('thinPanels') ?? g.process?.env?.THIN_PANELS ?? null;
+  return !(asked === false || asked === '0' || asked === 'false' || asked === 'off');
+}
+
+/** Each triangle's thin size (thinCm, 0 = not thin) after panelling: see thinPanelsOn. `key` groups by colour. */
+export function panelThinCm(tris: ReadonlyArray<{ p: ReadonlyArray<readonly number[]> }>, key: (i: number) => string): number[] {
+  const own = tris.map(t => (t.p.length < 3 ? 0 : thinCm(t.p[0], t.p[1], t.p[2])));
+  const plane = tris.map(t => {
+    if (t.p.length < 3) return null;
+    const [a, b, c] = t.p, ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz);
+    return l > 1e-12 ? [nx / l, ny / l, nz / l, (nx * a[0] + ny * a[1] + nz * a[2]) / l] : null;
+  });
+  const vk = (q: readonly number[]) => `${Math.round(q[0] * 1000)},${Math.round(q[1] * 1000)},${Math.round(q[2] * 1000)}`;
+  const byEdge = new Map<string, number[]>();
+  tris.forEach((t, i) => {
+    if (!own[i] || !plane[i] || t.p.length !== 3) return;
+    for (let k = 0; k < 3; k++) {
+      const a = vk(t.p[k]), b = vk(t.p[(k + 1) % 3]), e = a < b ? `${a}|${b}` : `${b}|${a}`;
+      (byEdge.get(e) ?? byEdge.set(e, []).get(e)!).push(i);
+    }
+  });
+  if (!byEdge.size) return own;
+  // Every triangle, thin or not, can be a thin one's neighbour: index the others' edges only where they meet a thin one.
+  tris.forEach((t, i) => {
+    if (own[i] || !plane[i] || t.p.length !== 3) return;
+    for (let k = 0; k < 3; k++) {
+      const a = vk(t.p[k]), b = vk(t.p[(k + 1) % 3]), e = a < b ? `${a}|${b}` : `${b}|${a}`;
+      byEdge.get(e)?.push(i);
+    }
+  });
+  const out = own.slice();
+  for (const list of byEdge.values()) {
+    if (list.length < 2) continue;
+    for (const i of list) {
+      if (!own[i]) continue;
+      for (const j of list) {
+        if (j === i || key(i) !== key(j)) continue;
+        const p = plane[i]!, q = plane[j]!;
+        if (p[0] * q[0] + p[1] * q[1] + p[2] * q[2] < 0.9999 || Math.abs(p[3] - q[3]) > 0.002) continue;
+        if (!own[j]) out[i] = 0; else if (out[i]) out[i] = Math.max(out[i], own[j]);
+      }
+    }
+  }
+  return out;
+}
+
 /** `?thinDebug=owner` (or `window.__canalRecallThinDebug = 'owner'`). Off by default. */
 export function thinDebugMode(): 'owner' | null {
   const g = globalThis as Record<string, unknown>;
