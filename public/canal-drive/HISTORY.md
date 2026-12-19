@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Park walls open where a path crosses them (2026-12-19)
+
+- David on the Geert Geertsenbrug (feedback 9f353ddb): "this bridge has issues still (brown wall)". The survey's park wall ran
+  on across both ends of the footbridge, 0.8 m high.
+- `openForPaths` (parks.ts) opens a surveyed wall, fence or hedge by the path's width where a path crosses it, unless the path is
+  a bridge passing well over it or a tunnel. A line beside a path stays whole. Pinned on the real bridge in openForPaths.test.ts.
+- `npm run check:footbridge-ends` is a census of things drawn across foot and cycle bridges in the ring, not a gate: it rides each
+  bridge at the clearest offset, so it misses a wall across part of a deck.
+
 ## First-person street names: once in view, held on the street (2026-12-19)
 
 - David on Korte Prinsengracht (build 32fb98d): "why is this label here four times", and the labels were "stuttering/moving
