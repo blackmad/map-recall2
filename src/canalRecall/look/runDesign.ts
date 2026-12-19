@@ -186,3 +186,12 @@ export function runHouseSeedOf(p: Record<string, unknown> | null | undefined): s
 }
 /** The per-house factor on the run's scales in `houses` mode. */
 export const houseScaleFactor = (pandId: string) => groupScaleFactor(`house:${pandId}`);
+
+/** Run bands (facadeExtraCore.ts ExtraContext.bandRun, note 85ec8220): on by default; `?runBands=0`, RUN_BANDS=0 or
+ *  globalThis.__canalRecallRunBands = false give every house its own band dice and lines again. */
+export function runBandsOn(): boolean {
+  const g = globalThis as { __canalRecallRunBands?: unknown; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallRunBands === 'boolean') return g.__canalRecallRunBands;
+  if (/[?&]runBands=(0|false|off)\b/.test(g.location?.search ?? '')) return false;
+  return g.process?.env?.RUN_BANDS !== '0';
+}

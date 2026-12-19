@@ -1,5 +1,41 @@
 # Canal Recall — what is built
 
+## First-person street names: once in view, held on the street (2026-12-19)
+
+- David on Korte Prinsengracht (build 32fb98d): "why is this label here four times", and the labels were "stuttering/moving
+  like crazy any time I move". Two upright copies came from the quay's OSM pieces (labelLayer spaced copies 260 px
+  apart, a map's spacing; at eye level 45 m of quay fills the screen) and two italic ones from the canal of the same
+  name. Every frame re-placed each name at the middle of its visible run, so as the 45 m depth cut moved the name slid.
+- In first person (`fpsCaps`) a name is placed once in view (repeatDistance Infinity, street and water share the text)
+  and a placed street/water name keeps its world centre (`PlacedLabel.centreAt`, perspective-correct) as `holdAt` for
+  the next placement, tried first (`heldCentre`). `?fpsHold=0` turns both off. Pinned in ownMap/labelHold.test.ts.
+  Not yet checked in a live ride frame (the headless poses tried showed no earned names); David's ride is the check.
+
+## Slivers of a panel are not thin elements (2026-12-19)
+
+- fc2db7f2 (David, café Hendrix on the De Clercqstraat corner: "what's the black diagonal line here about?"). The
+  brownBar fascia on the corner's chamfer was one 2 x 0.6 m panel whose two edges were split 1 cm apart (2.88/2.89 on
+  the left, 3.47/3.48 on the right), so it was cut into two halves and two slivers along the diagonal. The thin fade
+  (look/thinFade.ts) sizes each triangle by its own shortest altitude: the slivers read as 1 cm parts and were dithered
+  out, and the dark shop behind showed through as a line at every distance.
+- `panelThinCm`: a storefront or extras triangle that shares an edge with a coplanar triangle of the same colour, layer
+  and tag takes the thickest such neighbour's size (not thin if that neighbour is not). A strip made of two thin halves
+  stays thin. `?thinPanels=0` / `THIN_PANELS=0` turns it off. Pinned in look/thinFade.test.ts; the line is gone at the
+  note pose (scripts/feedback/pose-raycast.mjs frame).
+
+## Terraces share their stripes; no dice stucco plinth (2026-12-19)
+
+- 85ec8220 (David, Nassaukade by the Da Costabuurt: "do all the buildings on this block really not line up consistently
+  with the white stripes?"). In the default 'houses' run mode every house diced its own floor-cornices and string-courses
+  from its own seed and drew them at its own storey heights, so a 1902 terrace (run `ka8sne`, six pands) had bands at
+  six heights or none. Now a house in a run (`b.runHouse`, no recipe, no row series) passes `bandRun` (run seed, the
+  run's scaled ground and storey heights) to the extras: the band components roll on the run seed, are tried first
+  (`runBandsFirst`; with a late slot the budget had 6-30 triangles left), and draw at `base + ground + k*storey`, holes
+  cut round the openings. Panorama recording_2025-06-18_08-56-14_01136 shows the real row with aligned white bands.
+  `?runBands=0` / `RUN_BANDS=0` turns it off.
+- db81c580 ("this ornament doesn't look great"): the dice rusticated plinth (cream courses under the ground-floor
+  windows) read as a flight of steps. It is now never dice (`p: 0`); a recipe can still force it.
+- Pinned in facadeNoDiceLines.test.ts (one terrace one set of stripes; plinth never dice).
 ## The tracks keep their level beside a levelled street (2026-12-19)
 
 - The floors under rail bridges (PR 449) lower the relief, and the tracks read that relief in three places: their levels, the
