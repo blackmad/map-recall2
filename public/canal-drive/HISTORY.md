@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## First-person street names: once in view, held on the street (2026-12-19)
+
+- David on Korte Prinsengracht (build 32fb98d): "why is this label here four times", and the labels were "stuttering/moving
+  like crazy any time I move". Two upright copies came from the quay's OSM pieces (labelLayer spaced copies 260 px
+  apart, a map's spacing; at eye level 45 m of quay fills the screen) and two italic ones from the canal of the same
+  name. Every frame re-placed each name at the middle of its visible run, so as the 45 m depth cut moved the name slid.
+- In first person (`fpsCaps`) a name is placed once in view (repeatDistance Infinity, street and water share the text)
+  and a placed street/water name keeps its world centre (`PlacedLabel.centreAt`, perspective-correct) as `holdAt` for
+  the next placement, tried first (`heldCentre`). `?fpsHold=0` turns both off. Pinned in ownMap/labelHold.test.ts.
+  Not yet checked in a live ride frame (the headless poses tried showed no earned names); David's ride is the check.
+
 ## Slivers of a panel are not thin elements (2026-12-19)
 
 - fc2db7f2 (David, café Hendrix on the De Clercqstraat corner: "what's the black diagonal line here about?"). The
