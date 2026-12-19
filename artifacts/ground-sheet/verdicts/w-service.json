@@ -1,0 +1,18 @@
+{
+ "pair": "w-service",
+ "sheet": "artifacts/ground-sheet/under-rail-blind",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "deck side wall blocks the whole street in 2; 1 is open with columns like the photo",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "2759335c61946595e5c4d6905984736f69949474",
+   "after": "bd4f3dd0b4b8f83e711eb87e14b832791e8ed0b4"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb-answer.txt"
+}

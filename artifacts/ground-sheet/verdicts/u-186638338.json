@@ -1,0 +1,18 @@
+{
+ "pair": "u-186638338",
+ "sheet": "artifacts/ground-sheet/under-rail-blind",
+ "n": 3,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "same layout, only girder shading and a slight height difference",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "f84ab61cc0f9b341a55563128dc0b5aefa571c90",
+   "after": "1a6def716318b12318db92db66f0aa20e36129df"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb-answer.txt"
+}

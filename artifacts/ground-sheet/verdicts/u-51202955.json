@@ -1,0 +1,18 @@
+{
+ "pair": "u-51202955",
+ "sheet": "artifacts/ground-sheet/under-rail-blind",
+ "n": 7,
+ "outcome": "tie",
+ "why": "tie, both broken",
+ "reason": "brick wall straight across the cycle path in both; 1 also tilts the path, 2 also adds a tall brick wall on the right",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "39a76d873e7b6018556d0d92532f4a7aebd2d8ce",
+   "after": "c61a1fa71ee0468a8b635db92aeae954675251a3"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb-answer.txt"
+}

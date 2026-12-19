@@ -1,0 +1,18 @@
+{
+ "pair": "u-66188104",
+ "sheet": "artifacts/ground-sheet/under-rail-blind",
+ "n": 6,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "practically identical; 2 has a slightly larger dark gap at the left kerb",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "0aeb05eaf3da137f44a7174c33a5fe11e58465cf",
+   "after": "e650cfbc3fac3ad3e4d4618c9cb1d99b4575ae2b"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb-answer.txt"
+}

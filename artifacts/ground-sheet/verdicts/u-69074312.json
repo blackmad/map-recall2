@@ -1,0 +1,18 @@
+{
+ "pair": "u-69074312",
+ "sheet": "artifacts/ground-sheet/under-rail-blind",
+ "n": 10,
+ "outcome": "loss",
+ "why": "before looks more like the reference",
+ "reason": "2 has an abrupt cut-off brick wall on the right; 1 has an open paved slope",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "366ca7b95e92487099edf0bb0c49935ff9946767",
+   "after": "45982a486a9abe6b29fc2d84b325f795131bdb54"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb-answer.txt"
+}

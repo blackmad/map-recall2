@@ -1,0 +1,18 @@
+{
+ "pair": "u-408640599",
+ "sheet": "artifacts/ground-sheet/under-rail-blind",
+ "n": 4,
+ "outcome": "loss",
+ "why": "before looks more like the reference",
+ "reason": "1 adds a jagged brick wall cutting into the footway; both have the path ramping steeply up to the deck and a pale void where the water should be",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "de0345ce3eaafe6836b02898b0490d82c256b304",
+   "after": "025d387ce2139e8af227e22bb4d6c9f31087a081"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/urb-answer.txt"
+}
