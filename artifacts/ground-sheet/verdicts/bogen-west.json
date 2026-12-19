@@ -1,0 +1,18 @@
+{
+ "pair": "bogen-west",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/bogen/sheet3",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "a red brick strip hangs under the deck along the whole viaduct in 1; the photo shows plain grey concrete, as in 2",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "760216bbd3da2e488b9256c1af01e86160e7d1b7",
+   "after": "31f1ad526e41c7327d241020141bfb3f47240825"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/bogen/answer3.txt"
+}

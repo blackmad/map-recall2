@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Tussen de Bogen: the road through the viaduct is clear, and the arches begin beside it (2026-12-20)
+
+- David at the Westerdok: "this part is weird". Brick piers stood in the road through the viaduct (OSM way 7378459). The pier test
+  skipped every way tagged `tunnel`, and this one is a `building_passage`. `passesAtGrade` (railBridge.ts) counts a carriageway's passage.
+- The photos show a flat concrete beam over that road, and square concrete shop fronts west of it. The brick arches now begin at the
+  road's east side (`archWest`), on a pier of their own (`ARCH_END_PIER_M`).
+- 150 m of the row had no piers: the pavement touches the deck's edge all along. A street that runs along the face no longer rules a pier out.
+- Blind review: 3 wins and 1 tie of 4. A first round lost two: the arches' end was set 20 m too far west, across the shop fronts.
+
 ## Railway decks run to their real edge (2026-12-19)
 
 - Muiderpoort: the closed deck between the tracks' slabs and the surveyed outline ended in a sawtooth with sky between its teeth.

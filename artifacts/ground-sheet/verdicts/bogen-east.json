@@ -1,0 +1,18 @@
+{
+ "pair": "bogen-east",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/bogen/sheet3",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "a red strip hangs under the deck and extra brick blocks crowd the underpass in 2; 1 is more open with a grey deck and parapet, though still too many brick blocks",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "fd8edec38beba1c2a294c239c612548770ff2ef3",
+   "after": "bef8d996810348ec14ffb987e61dac866e63b892"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/bogen/answer3.txt"
+}

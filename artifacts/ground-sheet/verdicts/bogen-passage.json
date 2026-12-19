@@ -1,0 +1,18 @@
+{
+ "pair": "bogen-passage",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/bogen/sheet3",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "red brick blocks and a red strip poke out between shop roofs and deck in 2; 1 has grey concrete there and a grey parapet above the deck edge, as in the photo",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "e1fca5176491821d6088c7cbce02e568e5de6ba8",
+   "after": "bf3af11a630d3b112e54d67316fc2331f147689f"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/bogen/answer3.txt"
+}
