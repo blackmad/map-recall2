@@ -15,6 +15,9 @@ const laid = JSON.parse(readFileSync('src/canalRecall/ownGround/underRailFloors.
 // The streets drawn as today (stage-under-rail.ts BACK) are judged on their own lines too.
 const back = JSON.parse(readFileSync('src/canalRecall/ownGround/underRailBack.json', 'utf8')) as Record<string, Omit<UnderRailFloor, 'id' | 'l' | 'r'>>;
 const floors: UnderRailFloor[] = [...laid, ...Object.entries(back).map(([id, b]) => ({ ...b, id, l: [], r: [] }))];
+// --only=<way id>,...: just those streets.
+const only = process.argv.find(a => a.startsWith('--only='))?.slice(7).split(',');
+if (only) floors.splice(0, floors.length, ...floors.filter(f => only.includes(/^w(\d+)@/.exec(f.id)![1])));
 const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(before ? { underRail: false } : {}), ...(process.argv.includes('--levels') ? { levels: true } : {}) });
 await store.init();
 const cells = new Map<string, { f: UnderRailFloor; pts: [number, number][] }[]>();

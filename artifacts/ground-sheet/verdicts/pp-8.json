@@ -1,0 +1,18 @@
+{
+ "pair": "pp-8",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/sheet4",
+ "n": 7,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1 has several columns standing in the carriageway; panel 2 leaves the road clear with piers on verge and median, as in the photo",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "7c2d844328c6b9785b225da62a8103d1049e27a0",
+   "after": "5a4892d359655242a490fa314d759a5e47575525"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/answer4.txt"
+}

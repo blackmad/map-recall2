@@ -1,0 +1,18 @@
+{
+ "pair": "pp-7",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/sheet4",
+ "n": 6,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1 has columns standing in the motorway lanes; panel 2 keeps them on the verge like the photo, though its pier cap overhangs one-sided",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "fcda0cd2a3b9692645a97fa0383816eee93bda90",
+   "after": "9f9f89d87e91b0276520825179fe698c853f778e"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/pierblind/answer4.txt"
+}

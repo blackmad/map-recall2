@@ -3,6 +3,74 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "Viaduct pillars no longer stand in the road",
+      "text": "Rail and metro viaducts often had pillars in the middle of the street or cycle path below, as at the Droogbak and Ganzenhoef. They now stand beside the road, or are left out where there is no room.",
+      "where": [
+        4.895707,
+        52.38057
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-19/pillars-droogbak-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/pillars-droogbak-after.png",
+            "target": [
+              0.3,
+              0.1,
+              0.7,
+              0.85
+            ]
+          },
+          "alt": "Under the railway at the Droogbak: a concrete pillar fills half the view in the middle of the road",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/pillars-droogbak-after.png",
+          "alt": "The same road under the railway, clear, with the pavement and wall beside it",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/pillars-amstelveenseweg-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/pillars-amstelveenseweg-after.png",
+            "target": [
+              0.02,
+              0.1,
+              0.54,
+              0.6
+            ]
+          },
+          "alt": "Under the Amstelveenseweg viaduct: a row of pillars stands in the roadway",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/pillars-amstelveenseweg-after.png",
+          "alt": "The same road with the pillars off the roadway",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-19/pillars-ganzenhoef-before.png",
+          "guard": {
+            "after": "whats-new/2026-12-19/pillars-ganzenhoef-after.png",
+            "target": [
+              0.48,
+              0.09,
+              0.17,
+              0.42
+            ]
+          },
+          "alt": "The Strandvlietpad at Ganzenhoef with a metro pillar in the middle of the cycle path",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-19/pillars-ganzenhoef-after.png",
+          "alt": "The same cycle path, clear, with the pillar on the grass beside it",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
       "title": "Underpasses open across the whole city",
       "text": "At station RAI the street under the A10 is back; you looked through a hole in it at the sky. The Oostertoegang by Centraal is a steel bridge on brick piers now, with nothing standing in the road. Outside the ring, paths run level under the viaducts too, as by the ArenA.",
       "where": [4.8903, 52.33646],

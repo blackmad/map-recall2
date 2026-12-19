@@ -2,7 +2,7 @@
 // no piers, girders or parapets").
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DE_BOGEN_PIER_HINTS, MASONRY_VIADUCT_BOXES, masonryViaductFloor, MIN_CLEAR_M, PIER, placePiers, pierSites, RAIL_PIER_SPAN_M, railBridgeMesh, underTest, type RailDeckStation, type UnderKind } from './railBridge.ts';
+import { surveyedStreets, DE_BOGEN_PIER_HINTS, MASONRY_VIADUCT_BOXES, masonryViaductFloor, MIN_CLEAR_M, PIER, placePiers, pierSites, RAIL_PIER_SPAN_M, railBridgeMesh, underTest, type RailDeckStation, type UnderKind } from './railBridge.ts';
 import { railMeshes, type RailWay } from './railTracks.ts';
 
 /** A straight deck along x from 0 to `len`, top at `top`, stations every 2 m. */
@@ -31,6 +31,31 @@ test('rail bridge: a viaduct over land and a road gets column piers within its s
   // Spacing: no gap over the span except where the road forces it.
   const sites = pierSites({ stations: st, own: [], ground: () => 0, under, far: false });
   assert.ok(sites.every(q => q.s < 25 - PIER.halfLen || q.s > 35 + PIER.halfLen));
+});
+
+test('rail bridge: no column in a cycle path that runs between a pier\'s edges and its middle', () => {
+  // A wide deck; the path crosses slantwise over part of it (x 20..30 only between y 2 and 4, where no edge or middle is).
+  const st = deck(60).map(q => ({ ...q, left: 6, right: 6 })), own = st.slice(1).map(() => true);
+  const pathOver = (x0: number, x1: number) => (x: number, y: number): UnderKind => (x > x0 && x < x1 && y > 2 && y < 4 ? 'road' : 'land');
+  for (const [x0, x1] of [[15, 22], [-100, 100]]) {
+    const under = pathOver(x0, x1), r = railBridgeMesh({ stations: st, own, ground: () => 0, under, far: false });
+    assert.ok(r.stats.piers >= 2, `piers ${r.stats.piers}`);
+    const P = r.mesh.positions;
+    let feet = 0;
+    for (let i = 0; i < P.length; i += 3) if (P[i + 2] < 2) { feet++; assert.notEqual(under(P[i], P[i + 1]), 'road', `a column at ${P[i]},${P[i + 1]} in the path`); }
+    assert.ok(feet > 0, 'columns still stand beside the path');
+  }
+});
+
+test('rail bridge: no column in the surveyed path beside its mapped line; a pier with no column left is not drawn', () => {
+  const st = deck(60).map(q => ({ ...q, left: 6, right: 6 })), own = st.slice(1).map(() => true);
+  const base = { stations: st, own, ground: () => 0, under: () => 'land' as const, far: false };
+  const inPath = (x: number, y: number) => y > 2 && y < 5, r = railBridgeMesh({ ...base, surveyed: inPath }), P = r.mesh.positions;
+  assert.ok(r.stats.piers >= 2, `piers ${r.stats.piers}`);
+  for (let i = 0; i < P.length; i += 3) if (P[i + 2] < 2) assert.ok(!inPath(P[i], P[i + 1]), `a column at ${P[i]},${P[i + 1]} in the surveyed path`);
+  const none = railBridgeMesh({ ...base, surveyed: () => true });
+  assert.equal(none.stats.piers, 0);
+  assert.ok(none.mesh.positions.every((z, i) => i % 3 !== 2 || z > 2), 'nothing stands under the deck');
 });
 
 test('rail bridge: over water a through girder spans bank to bank, never a pier in the water', async () => {
@@ -218,4 +243,11 @@ test('regression: De Bogen\'s brick arches end at the Westerdok (Westerdokskade,
   assert.ok(r.stats.styleSplits! >= 1, 'the run is split at the arches\' end');
   assert.equal(eastBrick, 0, 'brick east of the Westerdok\'s west bank');
   assert.ok(westBrick > 0, 'De Bogen side keeps its brick');
+});
+
+test('rail bridge: the surveyed roadway keeps pillars out, the tram\'s gravel bed does not (Czaar Peterstraat)', () => {
+  const square = (x: number) => [[x * 10, 0, 100, 0, 0, 100, -100, 0]]; // 10 x 10 m from (x, 0), in the cells' delta decimetres
+  const cell = { version: 3, key: '0_0', kerbs: [], coverWays: [], surfaces: [{ k: 'asphalt', c: 'carriage', h: 0, r: square(0) }, { k: 'gravel', c: 'carriage', h: 0, r: square(20) }, { k: 'asphalt', c: 'cycle', h: 0, r: square(40) }, { k: 'asphalt', c: 'carriage', h: 1, r: square(60) }] } as unknown as Parameters<typeof surveyedStreets>[0][number];
+  const at = surveyedStreets([cell], [[[0, 5], [80, 5]]])!;
+  assert.deepEqual([5, 25, 45, 65].map(x => at(x, 5)), [true, false, true, false]);
 });

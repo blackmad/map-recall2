@@ -259,6 +259,8 @@ export interface RailBuildInput {
   onPlatform?: (x: number, y: number) => boolean;
   /** What lies under a bridge deck (railBridge.ts underTest): with it, the decks get piers, girders and railings. */
   under?: (x: number, y: number) => UnderKind;
+  /** RailBridgeInput.surveyed. */
+  surveyed?: (x: number, y: number) => boolean;
   /** Deck spans of tracks off the bridges where a street passes under the bed (railSpans.ts underpassSpans): drawn as a bridge there. */
   spans?: ReadonlyMap<RailWay, readonly RailSpan[]>;
   /** The `under` test for the spans' structure (the promoted tracks themselves left out of its tracks at grade); default `under`. */
@@ -502,7 +504,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
       }
       deckRuns.push(deck);
       const style = pieceStyle(from);
-      const b = railBridgeMesh({ stations: deck, own: runOwn, ground: input.height, under, far: !!input.far, style });
+      const b = railBridgeMesh({ stations: deck, own: runOwn, ground: input.height, under, far: !!input.far, style, ...(input.surveyed ? { surveyed: input.surveyed } : {}) });
       if (b.stats.runs) {
         appendMesh(structure, b.mesh);
         const t = stats.structure ??= { runs: 0, piers: 0, girderMetres: 0, viaductMetres: 0, railingMetres: 0, triangles: 0, pierColumns: 0, arches: 0 };
