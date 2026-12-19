@@ -17,7 +17,9 @@ const HALF: Record<string, number> = { primary: 6, secondary: 5.5, tertiary: 4.5
 const EXCLUDED = new Set([1023788384, 1024339129, 1024339130, 604727373, 112515068, 43278123, 532747587, 737950168, 1361458551, 1389653794, 35400277, 35400278]);
 /** Streets whose floor runs on past the deck beside a bank the panorama shows walled (metres): the Westerdokskade service road, on to the bridge BRU0095 (Track14_Sphere_00114). */
 const RUN_ON = new Map([[738234410, 4]]);
-/** Streets whose panorama shows a brick wall at the embankment: the only ones that get one. The rest slope back to the relief. */
+/** Where a street's last wall runs on to, with its top (metres NAP): the Westerdokskade's bank wall meets the road deck BRU0095's abutment; the bank stood as a pale strip in the 1.7 m between them. */
+const WALL_TO = new Map<number, { at: V; hi: number }>([[738234410, { at: [4.890472, 52.382194], hi: 5.47 }]]);
+/** Streets whose panorama shows a wall at the embankment: the only ones that get one. The rest slope back to the relief. */
 const PANORAMA = new Map([[738234410, 'Track14_Sphere_00114'], [388105845, 'Track14_Sphere_00114']]);
 /** Streets a floor does not help, drawn as today, each with its reason. */
 const AS_TODAY = new Map([[408640599, 'the cycle path climbs from -2.6 to 3.3 m NAP, the deck, just past the floor: a fault of the path, the floor changes nothing (lost the blind review of 2026-12-19)']]);
@@ -114,6 +116,8 @@ for (const f of list) {
 const wayOf = (f: { id: string }) => Number(/^w(\d+)@/.exec(f.id)![1]), today = store.surface.relief, back: Record<string, string> = {};
 for (const f of list) {
   const pano = PANORAMA.get(wayOf(f));
+  const to = WALL_TO.get(wayOf(f)), last = f.walls?.[f.walls.length - 1];
+  if (to && last) { last.pts.push(to.at); last.lo.push(last.lo[last.lo.length - 1]); last.hi.push(to.hi); }
   if (pano) { f.pano = pano; continue; }
   delete f.walls; f.bl = []; f.br = [];
   const why = AS_TODAY.get(wayOf(f)); if (why) back[f.id] = why;

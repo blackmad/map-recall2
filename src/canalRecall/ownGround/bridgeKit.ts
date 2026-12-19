@@ -240,6 +240,8 @@ export function beam(m: MeshArrays, a: V3, b: V3, half: number, col: RGB, open =
 export interface KitRow { s: number; c: Vec2; n: Vec2; L: Vec2; R: Vec2; z: number; zL: number; zR: number; water: boolean; wL: boolean; wR: boolean; gL: number; gR: number; oL?: boolean; oR?: boolean; pL?: boolean; pR?: boolean }
 
 export interface KitInput {
+  /** A dry overpass (dryOverpasses.ts): one flat deck over its streets and the water between, on the column rows `columns` (distance along it at the left and the right edge). */
+  dry?: { columns: readonly [number, number][] };
   id: string;
   kind: BridgeKind;
   material: BridgeMaterial;
@@ -472,7 +474,8 @@ function sideWaterSpan(rows: readonly KitRow[], key: 'wL' | 'wR', p0: number, p1
 /** Build one bridge's body, coarsening until it fits the budget. */
 export function buildKit(raw: KitInput): { mesh: MeshArrays; info: KitInfo } {
   let sideSpans: [[number, number], [number, number]] | undefined;
-  if (raw.kind === 'arch' && !raw.facts?.openings?.length && raw.spans.length === 1) {
+  // A dry overpass opens over its streets, not over the water alone: each side's own water would close it at the quays.
+  if (raw.kind === 'arch' && !raw.dry && !raw.facts?.openings?.length && raw.spans.length === 1) {
     const [p0, p1] = raw.parapet, c0 = Math.max(p0, raw.spans[0][0]), c1 = Math.min(p1, raw.spans[0][1]);
     const sL = sideWaterSpan(raw.rows, 'wL', p0, p1), sR = sideWaterSpan(raw.rows, 'wR', p0, p1);
     const shifted = (sp: [number, number] | null) => !!sp && (Math.abs(sp[0] - c0) >= SKEW_ARCH_MIN_M || Math.abs(sp[1] - c1) >= SKEW_ARCH_MIN_M);
@@ -745,6 +748,13 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
     face(m, [[r.L[0], r.L[1], a.spring], [r.R[0], r.R[1], a.spring], [r.R[0], r.R[1], waterZ - 0.4], [r.L[0], r.L[1], waterZ - 0.4]], pal.pier, u);
   }
   if (kind === 'arch') info.abutments = arches.length ? 2 : 0;
+  // The column rows under a dry overpass, along the quays (panorama b_20241211_1256_Track14_Sphere_00119: steel columns at the water's edge).
+  if (input.dry && lv.land) for (const [sL, sR] of input.dry.columns) for (let j = 0; j < 4; j++) {
+    const f = (j + 0.5) / 4, r = rowAt(rows, sL + (sR - sL) * f), a = archOf(r.s);
+    if (!a) continue;
+    box(m, [r.L[0] + (r.R[0] - r.L[0]) * f, r.L[1] + (r.R[1] - r.L[1]) * f], [r.n[1], -r.n[0]], 0.3, 0.3, waterZ - 0.3, intrados(a, r.s) + 0.02, C.steel, false);
+    info.piers++;
+  }
   if ((kind !== 'arch' || !arches.length) && lv.land) {
     // Abutments: at each land/water change along the axis (and a deck end still over water), a wall across the deck down past the water, facing it.
     const changes: { land: KitRow; toWater: 1 | -1 }[] = [];

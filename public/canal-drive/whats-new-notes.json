@@ -3,6 +3,12 @@
   "notes": [
     {
       "date": "2026-12-19",
+      "title": "Railway viaducts have a ceiling",
+      "text": "Ride under a railway bridge and you now see the underside of the deck instead of the sky between the tracks. By the Westerdok the road bridge next to it is closed underneath too, on columns along the quay, and the walls beside the path are concrete, as in real life.",
+      "where": [4.8905, 52.38238]
+    },
+    {
+      "date": "2026-12-19",
       "title": "The Westerdokskade path is whole",
       "text": "Under the railway and the Haarlemmer Houttuinen the red cycle path and the road beside it now run straight through, with solid ground around them. The gaps showing sky and water, the floating pieces and the paving stretched up the walls are gone, there and under other railway bridges.",
       "where": [4.89025, 52.38215]

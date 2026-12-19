@@ -46,9 +46,11 @@ windows. Not started; ground work has the week's budget.
   (u-408640599 52.405444,4.936884; u-38751333 52.329092,4.930365); wall across the path (u-51202955 52.376649,4.836489;
   u-119160865 52.338453,4.868395; u-161975536 52.360511,4.930305). Sky shows between the deck beams where photos have a solid ceiling.
 - The 12 ways in `stage-under-rail.ts` EXCLUDED have the track itself under 2.5 m up: check their rail levels.
-- **Viaduct soffit, piece 2 (David's ride on build 32fb98d):** one closed soffit under the rail decks at the Westerdok (panoramas
-  show riveted beams, then a concrete slab; we draw separate girders with sky between), the generated wall only where the deck is,
-  deck-end edges, and Tussen de Bogen (0.74 km: blank brown boxes, no arches, a blue strip in a sunken channel).
+- Tussen de Bogen (4.8889,52.3829; David at 0.74 km: "this part is weird"): blank boxes in front of the arches and a blue strip in a
+  sunken channel. Not looked into. The boxes may be the arch buildings (lane/arch-units-20261219, PR 458).
+- `npm run check:deck-sky` still finds sky at Westerdokskade (253 rays near local -638,1409), Muiderpoort (91 near 2093,-1050) and metro
+  Amstel (1). Cause not checked. Likely the outline running on past the bridge way's end, where the track has no slab.
+- Haarlemmer Houttuinen west abutment (4.8892,52.3825): the concrete wall stands alone; the photo shows it running on along the ramp.
 - `npm run check:under-rail-edges`: levelled streets still not closed. None was put back: the old drawing is no better there.
   Holes: ways 984730110 (4.97059,52.34797) and 27715018 (4.83438,52.35204). Open edge: 1112816184 (4.93662,52.40548). Steps on the
   line: 27557629, 119160865, 161975536, 183558810, 48798133. The rest are single grid points.
