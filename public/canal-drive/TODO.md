@@ -18,9 +18,10 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## Under rail bridges: what still crosses the rider (2026-12-19)
 
-- `npm run check:under-rail`: 49 of 124 streets still have something drawn in the rider's way: 17 piers on the line, 13 low
-  decks (structure from 1.2 m up) and 19 wrong meshes, to be fixed. Lng,lat (way: layers):
-  4.9548,52.3299 (way 858175204: land cycle deckBody), 4.9579,52.3309 (way 1013192643: paving deckBody), 4.8955,52.3805 (way 1014938186: deckBody), 4.8960,52.3808 (way 526583461: deckBody), 4.8342,52.3521 (way 27715018: paving), 4.9368,52.4055 (way 408640599: cycle), 4.9367,52.4053 (way 1112816184: paving), 4.8905,52.3369 (way 117831958: land cycle deckBody), 4.8904,52.3370 (way 183435999: land paving deckBody), 4.8902,52.3370 (way 183558810: asphalt paving deckBody), 4.8913,52.3365 (way 66188104: cycle deckBody), 4.8913,52.3364 (way 1284599850: paving deckBody), 4.8684,52.3386 (way 119160865: cycle deckBody), 4.8689,52.3387 (way 27557629: cycle kerb deckBody), 4.8364,52.3761 (way 148819396: furniture), 4.8366,52.3766 (way 51202955: furniture), 4.9306,52.3605 (way 161975536: klinker deckBody), 4.8284,52.3385 (way 48798133: asphalt paving deckBody), 4.8814,52.3865 (way 739107380: land cycle paving kerb deckBody).
+- `npm run check:under-rail`: 52 of 124 streets still have something drawn in the rider's way: 17 piers on the line, 12 low
+  decks (structure from 1.2 m up) and 23 wrong meshes, to be fixed. It was 49 with the generated walls: ways 1413821200 (two
+  places), 37746966 and 38751333 went back to the old drawing (their banks need a wall), 1112816184 cleared. Lng,lat (way: layers):
+  4.9456,52.3266 (way 37746966: land cycle kerb), 4.9548,52.3299 (way 858175204: land cycle deckBody), 4.8342,52.3521 (way 27715018: paving), 4.9368,52.4055 (way 408640599: land cycle), 4.8506,52.3952 (way 909763528: land cycle deckBody), 4.8905,52.3369 (way 117831958: land cycle deckBody), 4.8904,52.3370 (way 183435999: land paving deckBody), 4.8913,52.3364 (way 1284599850: land paving deckBody), 4.8902,52.3370 (way 183558810: asphalt paving deckBody), 4.8913,52.3365 (way 66188104: cycle deckBody), 4.8572,52.3382 (way 35582942: land cycle paving kerb deckBody), 4.8684,52.3386 (way 119160865: cycle deckBody), 4.8689,52.3387 (way 27557629: cycle kerb deckBody), 4.8364,52.3761 (way 148819396: furniture), 4.8366,52.3766 (way 51202955: furniture), 4.9306,52.3605 (way 161975536: klinker deckBody), 4.8284,52.3385 (way 48798133: asphalt paving deckBody), 4.8814,52.3865 (way 739107380: land cycle paving kerb deckBody), 4.8955,52.3805 (way 1014938186: land paving deckBody), 4.8960,52.3808 (way 526583461: deckBody), 4.9336,52.3260 (way 1413821200: land asphalt), 4.9341,52.3261 (way 1413821200: land asphalt), 4.9307,52.3292 (way 38751333: land cycle).
 - 11 streets wait for a panorama or a better bank (`src/canalRecall/ownGround/underRailBack.json`): drawn as before the floors.
 - Left by the blind review of ten floored streets (2026-12-19, artifacts/ground-sheet/verdicts/u-*, w-*), on main's drawing too:
   - way 408640599 (4.9369,52.4054): the path climbs from -2.6 to 3.3 m NAP, the deck's level, just past the bridge, and a pale void stands where the water should be.
@@ -255,7 +256,7 @@ record by record (`dryWayDecks` gets a `registered` state); David rides the name
   - One of two scripted rides with `?levels=1` crashed the page (free-ride-hitches `--route vondel`, 2026-12-19; a renderer
     peaked near 8 GB on the second; cause not known). Cell builds take a median 21.0 s against 13.8 s (3 cells, Node).
   - Streets under rail bridges with levels on: the floors stand down at 39 records (FLOORS_OFF in underRail.ts), whose own
-    street level then does not clear the rider. `npm run check:under-rail -- --levels`: 77 of 124 blocked, against 49 without levels. Fix before levels become the default: the records' street
+    street level then does not clear the rider. `npm run check:under-rail -- --levels`: 77 of 124 blocked, against 49 without levels (2026-12-19, before the walls went; 52 without levels since). Fix before levels become the default: the records' street
     levels under the deck have to meet the floor (solitudolaan-rail: the cycle path climbs into the embankment).
   - Class k (shallow paved slopes) is barely touched, and paving moved off a bank leaves steep land under it.
   - 34 untagged crossings stay unexplained (29 with approaches 1-2.5 m apart); no rule settles them without guessing.
