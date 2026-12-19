@@ -29,6 +29,31 @@ class Near {
   has(x: number, y: number): boolean { return this.set.has(this.k(Math.floor(x / this.size), Math.floor(y / this.size))); }
 }
 
+/** A face this far over the park's own grass adds nothing to it, metres (a kerb's height and a little). */
+export const PARK_UNDER_M = 0.4;
+/** The mesh's height within PARK_UNDER_M under (or just over) a point, else NaN. */
+function under(m: MeshArrays | undefined): (x: number, y: number, z: number) => number {
+  if (!m?.indices.length) return () => NaN;
+  const CELL = 8, grid = new Map<number, number[]>(), p = m.positions, ix = m.indices, k = (i: number, j: number) => (i + 1e5) * 4e5 + (j + 1e5);
+  for (let t = 0; t < ix.length; t += 3) {
+    const xs = [p[ix[t] * 3], p[ix[t + 1] * 3], p[ix[t + 2] * 3]], ys = [p[ix[t] * 3 + 1], p[ix[t + 1] * 3 + 1], p[ix[t + 2] * 3 + 1]];
+    for (let i = Math.floor(Math.min(...xs) / CELL); i <= Math.floor(Math.max(...xs) / CELL); i++) for (let j = Math.floor(Math.min(...ys) / CELL); j <= Math.floor(Math.max(...ys) / CELL); j++) { const l = grid.get(k(i, j)); if (l) l.push(t); else grid.set(k(i, j), [t]); }
+  }
+  return (x, y, z) => { for (const t of grid.get(k(Math.floor(x / CELL), Math.floor(y / CELL))) ?? []) {
+    const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3, det = (p[b + 1] - p[c + 1]) * (p[a] - p[c]) + (p[c] - p[b]) * (p[a + 1] - p[c + 1]);
+    if (Math.abs(det) < 1e-9) continue;
+    const u = ((p[b + 1] - p[c + 1]) * (x - p[c]) + (p[c] - p[b]) * (y - p[c + 1])) / det, v = ((p[c + 1] - p[a + 1]) * (x - p[c]) + (p[a] - p[c]) * (y - p[c + 1])) / det;
+    if (u < -1e-4 || v < -1e-4 || u + v > 1 + 1e-4) continue;
+    const h = u * p[a + 2] + v * p[b + 2] + (1 - u - v) * p[c + 2];
+    if (z - h <= PARK_UNDER_M && z - h > -0.05) return h;
+  } return NaN; };
+}
+
+/** Places whose paving stays on the bank as the survey draws it (scene metres, radius), each with its reason. */
+export const BANKS_KEPT: readonly { at: Vec2; r: number; why: string }[] = [
+  { at: [-3925.8, -1260.2], r: 60, why: "David's a5806a8e, Cornelis Lelylaan: the cut faces and the park overlap at the pavement's edge, 5.5 m2 of grass through what lies over it against 5 allowed (settle.test.ts)" },
+];
+
 export interface BankStats { faces: number; m2: number }
 
 /** Move the paved faces on banks to BANK_LAYER, in place. `ways`: the ways' centrelines. */
@@ -50,7 +75,11 @@ export function paveOffBanks(layers: Partial<Record<string, MeshArrays>>, slope:
     }
     if (list.length) found.push([name, list]);
   }
-  if (!found.length) return stats;
+  for (const f of found) {
+    const m = layers[f[0]]!, p = m.positions, ix = m.indices;
+    f[1] = f[1].filter(t => !BANKS_KEPT.some(b => [0, 1, 2].some(e => Math.hypot(p[ix[t + e] * 3] - b.at[0], p[ix[t + e] * 3 + 1] - b.at[1]) <= b.r)));
+  }
+  if (!found.some(f => f[1].length)) return stats;
   const keep = new Near(1);
   for (const [name, reach] of [['deckTop', DECK_REACH_M], ['deckBody', DECK_REACH_M], ['quay', QUAY_REACH_M]] as const) {
     const m = layers[name]; if (!m) continue;
@@ -65,6 +94,9 @@ export function paveOffBanks(layers: Partial<Record<string, MeshArrays>>, slope:
     if (l < 1e-6) continue;
     for (let k = 0; k <= n; k++) { const x = ax + (bx - ax) * k / n, y = ay + (by - ay) * k / n, g = slope(x, y), s = g ? Math.hypot(g[0], g[1]) : 0; if (s > BANK_GRADE * 0.6 && Math.abs(g![0] * (bx - ax) + g![1] * (by - ay)) / (s * l) >= RAMP_ALONG) keep.add(x, y, RAMP_REACH_M); }
   }
+  // Where a park's grass already lies under the bank (the pavement's raised edge reached over it, David's a5806a8e), the cut
+  // face is dropped, not laid over the park as a second lawn; a face only partly over it goes under it there.
+  const parkAt = under(layers.park);
   const bank = (layers[BANK_LAYER] ??= { positions: [], uvs: [], indices: [] });
   type V = number[]; // x, y, z, u, v, [r, g, b], f
   for (const [name, list] of found) {
@@ -76,7 +108,7 @@ export function paveOffBanks(layers: Partial<Record<string, MeshArrays>>, slope:
     const paved = new Map<string, number>(), green = new Map<string, number>();
     const put = (v: V, toBank: boolean): number => {
       const seen = toBank ? green : paved, k = `${v[0]},${v[1]},${v[2]}`, had = seen.get(k); if (had !== undefined) return had;
-      const q = toBank ? bank : m; q.positions.push(v[0], v[1], v[2]); q.uvs.push(v[3], v[4]);
+      const q = toBank ? bank : m, park = toBank ? parkAt(v[0], v[1], v[2]) : NaN; q.positions.push(v[0], v[1], Number.isNaN(park) ? v[2] : Math.min(v[2], park - 0.03)); q.uvs.push(v[3], v[4]);
       if (q.colors) q.colors.push(...(toBank || !col ? [1, 1, 1] : [v[5], v[6], v[7]]));
       const i = q.positions.length / 3 - 1; seen.set(k, i); return i;
     };
@@ -84,6 +116,7 @@ export function paveOffBanks(layers: Partial<Record<string, MeshArrays>>, slope:
       for (let i = 2; i < poly.length; i++) {
         const [a, b, c] = [poly[0], poly[i - 1], poly[i]], area = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2;
         if (area < 1e-6) continue;
+        if (toBank && [a, b, c, a.map((v, k) => (v + b[k] + c[k]) / 3)].every(v => !Number.isNaN(parkAt(v[0], v[1], v[2])))) continue;
         (toBank ? bank.indices : out).push(put(a, toBank), put(b, toBank), put(c, toBank));
         if (toBank) { stats.faces++; stats.m2 += area; }
       }
