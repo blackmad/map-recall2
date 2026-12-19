@@ -212,7 +212,7 @@ export class CityExtras {
       // Terraces only when the flag built them: off, the staging is exactly as before (four steps).
       ...(this.terraces ? [() => this.terraces!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.flags ? [() => this.flags!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
-      () => this.signature?.setGroundBase?.((anchor: [number, number], halfM: number) => ground.pointBase(anchor, halfM)),
+      () => this.signature?.setGroundBase?.((anchor: [number, number], halfM: number, id?: string) => (id && ground.modelBase ? ground.modelBase(id, anchor, halfM) : ground.pointBase(anchor, halfM)), (id: string) => ground.modelSlope?.(id) ?? null),
     ];
     do steps[this.hookStep++](); while (!staged && this.hookStep < steps.length);
     if (this.hookStep >= steps.length) { this.hookedGround = ground; this.hookingGround = null; }

@@ -570,6 +570,8 @@
     "check:tunnels": "node --import tsx scripts/own-ground/check-tunnels.ts",
     "check:under-rail": "node --import tsx scripts/own-ground/check-under-rail.ts",
     "stage:under-rail": "node --import tsx scripts/own-ground/stage-under-rail.ts",
+    "stage:model-bases": "node --import tsx scripts/own-ground/stage-model-bases.ts",
+    "check:model-bases": "node --import tsx scripts/own-ground/stage-model-bases.ts --check",
     "check:rider-level": "node --import tsx scripts/own-ground/rider-level-rides.ts",
     "check:ground-spots": "node --import tsx scripts/own-ground/check-ground-spots.ts",
     "check:viaducts": "node --import tsx scripts/own-ground/check-viaducts.ts",
