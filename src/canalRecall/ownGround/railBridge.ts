@@ -80,6 +80,8 @@ export const PIER = { halfLen: 0.45, masonryHalfLen: 0.62, margin: 0.6, column: 
  */
 export const PIER_WALL_UNDER_M = 2.5;
 export const PIER_PASSAGE_M = 3;
+/** A street at a masonry deck's edge this far both ways along the track runs beside the viaduct, not under it (metres). */
+export const PIER_ALONG_M = 7;
 /** Through plate girder: its top over the slab top, its bottom under the soffit, its half thickness, metres. */
 export const GIRDER = { rise: 1.25, drop: 0.45, half: 0.22 } as const;
 /** Edge railing: height over the slab top, rail and post half sections, post step, metres. */
@@ -149,6 +151,9 @@ function at(st: readonly RailDeckStation[], s: number): RailDeckStation {
 export function pierSites(input: RailBridgeInput, step = 1): { s: number; ground: number }[] {
   const st = input.stations, out: { s: number; ground: number }[] = [];
   if (st.length < 2) return out;
+  // A pavement beside a brick viaduct touches its edge for its whole length (Tussen de Bogen: 150 m without one pier). It runs
+  // along the face, so the piers stand beside it; a street that crosses is met at the deck's middle as well.
+  const runsAlong = (x: number, y: number, t: Vec2): boolean => [-PIER_ALONG_M, PIER_ALONG_M].every(o => input.under(x + t[0] * o, y + t[1] * o) === 'road');
   const s0 = st[0].s, s1 = st[st.length - 1].s;
   for (let s = s0 + PIER.halfLen + PIER.margin; s <= s1 - PIER.halfLen - PIER.margin + 1e-9; s += step) {
     const c = at(st, s), j = st.findIndex((q, i) => i + 1 < st.length && st[i + 1].s >= s);
@@ -157,7 +162,8 @@ export function pierSites(input: RailBridgeInput, step = 1): { s: number; ground
     for (const along of [-(PIER.halfLen + PIER.margin), 0, PIER.halfLen + PIER.margin]) {
       for (const off of [c.left - 0.3, 0, -(c.right - 0.3)]) {
         const x = c.p[0] + c.n[0] * off * c.k + t[0] * along, y = c.p[1] + c.n[1] * off * c.k + t[1] * along;
-        if (input.under(x, y) !== 'land') { ok = false; break; }
+        const kind = input.under(x, y);
+        if (kind !== 'land' && !(kind === 'road' && off && input.style === 'masonry' && runsAlong(x, y, t))) { ok = false; break; }
         low = Math.min(low, input.ground(x, y));
       }
       if (!ok) break;
@@ -453,6 +459,16 @@ export function railBridgeMesh(input: RailBridgeInput): { mesh: MeshArrays; stat
   }
   stats.triangles = mesh.indices.length / 3;
   return { mesh, stats };
+}
+
+/**
+ * Whether a street runs at grade, so that a deck over it must leave it clear. A tunnel does not, but a carriageway's
+ * `building_passage` is the street itself under the viaduct (Tussen de Bogen's west end, OSM way 7378459: a pier stood in it).
+ * A walkway's is not counted: De Bogen's arcade (165287170) runs lengthwise through openings in every pier.
+ */
+export function passesAtGrade(tags: Readonly<Record<string, string | undefined>>): boolean {
+  if (!tags.tunnel || tags.tunnel === 'no') return true;
+  return tags.tunnel === 'building_passage' && !/^(pedestrian|footway|corridor|steps)$/.test(tags.highway ?? '');
 }
 
 /** Half widths (metres) of a street way's footprint for the pier test, from its cross-section's bands. */
