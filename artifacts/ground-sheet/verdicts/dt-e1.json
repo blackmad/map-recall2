@@ -1,0 +1,18 @@
+{
+ "pair": "dt-e1",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/topsblind/sheet",
+ "n": 6,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 1's grey sheet eats into the red path and covers the road; panel 2 has clean edges and markings, only a faint distant grey patch; street photo black",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "faa723073a7085741eddde1acd0a056aadb75581",
+   "after": "a55cac530a7c19bcbf00362243dd88e1503f97b0"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/topsblind/answer.txt"
+}
