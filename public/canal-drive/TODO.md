@@ -16,6 +16,17 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 ---
 
 
+## Shops in viaduct arches: what is left (2026-12-19) — HISTORY "Shops set in De Bogen's arches"
+
+- 31 of the 80 registered units keep their boxes: the rows on the viaduct's north side and between the tracks (14 m units
+  over 7 m arches) and the five wide western ones (12 to 18 m: 12171512, 12173025, 12173027, 12173028, 12173127). They need
+  one front per arch, not one per unit. Tussen de Bogen is among them; the Oostertoegang has no registered unit.
+- The 49 fronts carry no shop name or interior (the photos show lettering on the glass): letter the glass from the POI.
+- railBridge.ts places no piers on the Houttuinen side for about 150 m and 72 m west of 4.8866 and draws one flat arch over
+  each; the bays hide it except at the western units.
+- After the arches change: `node --import tsx scripts/own-ground/build-arch-units.ts --check`.
+- A pale blue sliver (a hole in the pavement) beside the cycle path at about 4.8887,52.3830: there before and after this change.
+
 ## Under rail bridges: what still crosses the rider (2026-12-19)
 
 - `npm run check:under-rail`: 52 of 124 streets still have something drawn in the rider's way: 17 piers on the line, 12 low
