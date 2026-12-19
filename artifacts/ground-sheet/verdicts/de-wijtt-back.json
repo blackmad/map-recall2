@@ -1,0 +1,18 @@
+{
+ "pair": "de-wijtt-back",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/sheet3",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 2 has a deep solid girder face like the photo's tall green girder; panel 1's deck is a thin slab with only a railing; streets equally clear",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "0a42375cdde97b4cad401e42dcb78809c307f534",
+   "after": "40f509acd5cabb87ac2e94a23b238819794bcef6"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/answer3.txt"
+}

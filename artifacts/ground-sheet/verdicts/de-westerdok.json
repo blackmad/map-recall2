@@ -1,0 +1,18 @@
+{
+ "pair": "de-westerdok",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/sheet3",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 2's far deck edge is slightly ragged against the sky; panel 1's edge is straight and clean; street is identical and clear in both",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "77328e3e0ab4540a49a166020c1a55a6ae7f46ed",
+   "after": "2874ba145dfae0f20553d0bdc852d9354aecdfbb"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/answer3.txt"
+}

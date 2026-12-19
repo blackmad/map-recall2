@@ -1,0 +1,18 @@
+{
+ "pair": "de-muiderpoort-2",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/sheet3",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "panel 2 has a mound and wall blocking the road and sawtooth sky gaps in the deck; panel 1 is closed and open through, as in the photo",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "26e2c4a16cf1bdb48bc2875315beac0adebda471",
+   "after": "9c4484d62773a7b331bfc8269bd00428c45a3913"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/answer3.txt"
+}

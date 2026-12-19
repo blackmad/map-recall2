@@ -99,7 +99,7 @@ const CLOSING_PHASES: ReadonlySet<string> = new Set(['parse:osm', 'parse:parks',
 import { deckReach, flatDeckAprons, footprintAxis, movableApproaches, pointInRing } from './decks.js';
 import { prepareWays, isBridgeWay } from './streets.js';
 import { DIP_BLEND_M, DIP_FOOT_REACH_M, DIP_MAX_M, DIP_PAD_M, DIP_STEP_M, emptyDipStats, loadFill, planStreetDips, STREET_DIPS_EXTRACT, type DipCellFile, type DipCellsManifest, type DipStats, type Fill } from './streetDips.js';
-import { FLOORS_OFF, floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
+import { FLOORS_OFF, fillOnFloor, floorsOffRecords, underRailRelief, type UnderRailFloor } from './underRail.js';
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
 import { APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
@@ -988,6 +988,8 @@ export class GroundStore {
         }
         // Floor caps on: no street dip fill under a reviewed deck (groundV2Caps.ts underFloorCap).
         if (this.floorCapList.length) fills = fills.filter(f => !underFloorCap(f.pts, this.floorCapList, f.half + DIP_PAD_M + DIP_BLEND_M));
+        const drop = this.surface.floorDrop;
+        if (drop) fills = fills.filter(f => !fillOnFloor(f, this.surface.relief, drop));
         for (const f of fills) { this.surface.addFill(f); if (f.of) { if (!f.id.endsWith(':verge')) this.dipStats.footways++; continue; } this.dipStats.dips++; this.dipStats.metres += (f.pts.length - 1) * DIP_STEP_M; if (f.culvert) this.dipStats.culverts++; for (const id of f.ways) this.dipWays.add(id); }
         this.dipStats.ways = this.dipWays.size;
       })();

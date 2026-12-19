@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Railway decks run to their real edge (2026-12-19)
+
+- Muiderpoort: the closed deck between the tracks' slabs and the surveyed outline ended in a sawtooth with sky between its teeth.
+  `railDeckFill` (railDecks.ts) dropped every triangle with a corner more than 8 m from a slab; the outline's edge lies 10 m out.
+- Triangles are now cut at the reach, with an upright face on the cut. The fill goes on past it where, straight out from the slab, the
+  outline ends or the next slab's fill begins within `DECK_TO_EDGE_M` (16 m): 1,900 m2 more deck in the city, 0.9 %.
+- `check:deck-sky`, rays from rider height that see sky through a deck: Muiderpoort 91 to 1, Centraal east 554 to 0, the
+  Westerdokskade 253 to 22.
+- The Oosterspoorplein's 6 m mound under the tracks: a street dip's fill, planned on the embankment before `underRailFloors.json`
+  lowered the street. `fillOnFloor` (underRail.ts) drops a fill that stands over a lowered street; 4 of the city's 425 did.
+- Blind review: 3 wins of 3 (Oosterspoorplein, Wijttenbachstraat, Westerdokskade). A first round had one loss at the
+  Wijttenbachstraat, from a rider standing right at the deck's edge; the two Centraal east views are ties.
+
 ## Railings no longer fold in across the path (2026-12-19)
 
 - David on the Geert Geertsenbrug: "why does the gate still fold in here?" The survey cuts the deck's end at a slant. The stations
@@ -10,6 +23,7 @@
   the railing where that step begins, within its last 3 m and only where the deck's middle is off the water.
 - `npm run check:rail-folds` is a census of railing ends over the city: 378 bridges with a folding end before, 203 after. On footprint
   decks, the Geert Geertsenbrug's kind: 71 before, 9 after. Pinned in railEnds.test.ts (that bridge and three others).
+
 ## Viaduct pillars keep out of the streets under them (2026-12-19)
 
 - Ganzenhoef: a pillar of the metro viaduct stood in the Strandvlietpad's cycle path. The pier test looked at the deck's two edges

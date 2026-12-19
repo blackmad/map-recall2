@@ -1,0 +1,18 @@
+{
+ "pair": "de-centraal-gap",
+ "sheet": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/sheet",
+ "n": 5,
+ "outcome": "tie",
+ "why": "tie, both broken",
+ "reason": "panels look identical; both have a grey wall across the road and tram track ahead, where the photo shows an open exit",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "e4e33b8ae6b1cfd79cb22d9b6b2942c68faa466e",
+   "after": "bfcee3ac622b0120a22ac3971b13fdde52b907e8"
+  }
+ ],
+ "answer": "/private/tmp/claude-501/s/845913831399/scratchpad/deckblind/answer.txt"
+}
