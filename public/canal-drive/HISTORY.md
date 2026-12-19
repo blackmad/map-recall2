@@ -2,10 +2,14 @@
 
 ## The tracks keep their level beside a levelled street (2026-12-19)
 
-- The floors under rail bridges (PR 449) lower the relief, and the tracks' levels read that relief: the metro by Amstel station
-  (52.3478,4.9168) got steps of 0.27-0.51 m. The track levels now add back what the floor took (`GroundSurface.floorDrop`).
-- `check:rail-joins` printed at most 40 entries of each list, so CI showed neither the three new failures nor the full list of
-  stale ones; it prints all of them now. Pin `amstel-metro-beside-floors`.
+- The floors under rail bridges (PR 449) lower the relief, and the tracks read that relief in three places: their levels, the
+  crossing ramps and the lift over the land. The metro by Amstel station (52.3478,4.9168) got steps of
+  0.27-0.51 m; the tracks at Muiderpoort station (52.36108,4.93172) dived up to 3.4 m to the street at the bridge's end.
+- `GroundSurface.floorDrop` says how far a floor lowers the land; the tracks stand on the land without it (`bedLand`,
+  railTracks.ts), while their banks and toes still reach the land as drawn. That land is
+  read off the drawn grid, as before the floors, so the joins at both stations measure what they did before PR 449.
+- `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
+  all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
 
 ## Rail viaducts have shade and edges (2026-12-19)
 
