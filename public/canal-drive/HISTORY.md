@@ -107,6 +107,18 @@
 - `check:rail-joins` hid both: it printed 40 entries of each list at most, and a listed join could get worse unseen. It prints
   all of them now, and fails when a listed join's step grows by more than 0.1 m. Pin `amstel-metro-beside-floors`.
 
+## Shops set in De Bogen's arches (2026-12-19)
+
+- David, Haarlemmer Houttuinen: "buildings not fitting in arches". BAG's units there were 3.45 m flat-roofed boxes 0.15 to
+  1.6 m in front of the viaduct, the dark vault over them. 49 road-side units now draw one glazed bay each
+  (`archUnits.ts`): brick on the viaduct's face 0.2 m out (the piers stand 0.4 m out), the opening with the vaults' own
+  rise (`archRise`), glass to the curve, doors in the middle, a low plinth, no fascia (panorama
+  recording_2025-07-03_04-36-25_01829); the unit's box steps back 0.6 m behind the face.
+- The bays' places are baked from the drawn vaults: `scripts/own-ground/build-arch-units.ts` (`--check` tells when the
+  arches moved). Each bay carries its whole brick arch, so it also covers the two stretches where the viaduct draws no
+  piers and one flat arch (about 150 m and 72 m long).
+- The glass is a fan from the opening's middle: the building mesh fades thin triangles, and a corner fan's slivers showed
+  as a dashed line. Pinned in archUnits.test.ts. Sheet: `artifacts/ground-sheet/arch-units-blind/` (`--set=arch`).
 ## Undersides for every raised projecting facade part (2026-12-19)
 
 - 6494c6aa (David 2026-12-18, Haarlemmerdijk: "why didn't we fix (systemically) the missing bottom of balconies?"):

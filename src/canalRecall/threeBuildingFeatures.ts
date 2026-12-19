@@ -60,6 +60,8 @@ import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallH
 import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
 import { SegmentGrid } from './streetFronts.js';
 import { annexesOn, annexHostOf } from './look/annexes.js';
+import { archUnitOf, archUnitRing } from './archUnits.js';
+import { fromLocal, toLocal } from './ownGround/groundStore.js';
 import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
 import { GARDEN_ROOM_TONES } from './look/palette.js';
 import { buurtProfileAt } from './buurtProfiles/data.js';
@@ -692,7 +694,19 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     building.parapetM = undefined;
     building.setbackCrown = false;
   }
+  if (p.underViaduct) setInArch(building, id);
   return building;
+}
+
+/** A shop in a brick viaduct's arch (archUnits.ts): its box steps back behind the viaduct's face and the glazed bay is its front. */
+function setInArch(building: MeshBuilding, id: string): void {
+  const row = archUnitOf(id);
+  if (!row) return;
+  building.archUnit = { ...row, a: fromLocal(...row.a), b: fromLocal(...row.b) };
+  building.polygons = building.polygons.map(poly => poly.map(ring => archUnitRing(row, ring.map(([lng, lat]) => toLocal(lng, lat))).map(([x, y]) => fromLocal(x, y))));
+  // The bay is the whole front: no shopfront, sign or facade relief on the box behind it.
+  building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
+  building.extras = false;
 }
 
 const VIADUCT_ARCH_MAX_H_M = 3.45;

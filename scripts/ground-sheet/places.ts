@@ -197,6 +197,13 @@ export function v2Places(staging: string): PinnedPlace[] {
   return out;
 }
 
+/** Shops in De Bogen's arches (archUnits.ts, 2026-12-19): David's "buildings not fitting in arches" at 0.41 km into his ride up the Houttuinen (the spot worked out from the HUD's distance, not a recorded pose), and two other bays. */
+export const ARCH_UNIT_PLACES: readonly (PinnedPlace & { heading: number })[] = [
+  { id: 'arch-houttuinen-041', at: [4.885653, 52.384545], heading: -42, source: 'Haarlemmer Houttuinen, 0.41 km into the ride ("buildings not fitting in arches")' },
+  { id: 'arch-houttuinen-mid', at: [4.886861, 52.383897], heading: -20, source: 'Haarlemmer Houttuinen, the middle bays' },
+  { id: 'arch-houttuinen-east', at: [4.88866, 52.382896], heading: 0, source: 'Haarlemmer Houttuinen, the eastern bays' },
+];
+
 export async function pinnedPlaces(set: string): Promise<Place[]> {
   const recs = records();
   if (set === 'places') return PLACES.map(p => asPlace(p, recs));
@@ -206,6 +213,11 @@ export async function pinnedPlaces(set: string): Promise<Place[]> {
   if (set === 'westerdok' || set === 'westerdok-ride') return (set === 'westerdok' ? WESTERDOK_PLACES : WESTERDOK_RIDE_PLACES).map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'David\'s pose' } }));
   if (set === 'underrail' || set === 'underrail2') return (set === 'underrail' ? UNDER_RAIL_PLACES : UNDER_RAIL_2_PLACES).map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'under the rail deck' } }));
   if (set === 'ij') return IJ_NOTE_PLACES.map(p => ({ id: p.id, at: p.at, source: `${p.source} (note ${p.note})`, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: `note ${p.note}` } }));
+  if (set === 'arch') return ARCH_UNIT_PLACES.map(p => ({ id: p.id, at: p.at, source: p.source, geometry: { at: p.at }, rider: { at: p.at, heading: p.heading, via: 'riding up the Houttuinen' } }));
   if (set === 'v2') return v2Places(process.env.GROUND_V2_STAGING ?? 'artifacts/ground-v2/staging').map(p => asPlace(p, recs));
+<<<<<<< HEAD
   throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight, westerdok, westerdok-ride, underrail, underrail2)`);
+=======
+  throw new Error(`unknown set ${set} (decks, places, levels, tears, v2, ij, tonight, westerdok, underrail, underrail2, arch)`);
+>>>>>>> lane/arch-units-20261219
 }
